@@ -3,7 +3,7 @@ slug: gifts
 title: Bohnen schenken
 summary: Jemandem Bohnen ohne Gegenleistung senden.
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: 9927e17d9a57c539
+source-hash: f68d4ba1248f428b
 ---
 
 ## Bevor du schenken kannst
@@ -20,8 +20,8 @@ Dein Vertrauensabzeichen spielt dabei keine Rolle.
 - Tippe auf **Buch**, dann auf **Wallet** und anschließend auf **Bohnen senden**.
 - Tippe auf **Empfänger auswählen...**, suche nach dem Namen der Person und tippe darauf.
 - Gib den **Betrag** ein. Füge nach Wunsch eine **Notiz** hinzu, wie etwa „Danke für die Tomaten“.
-- Prüfe **Empfänger erhält**. Geschenke sind gebührenfrei, der Empfänger erhält also den vollen Betrag.
-- Tippe auf **Übertragung bestätigen**. Auf dem Smartphone siehst du **Gesendet!**; in der Web-App schließt sich das Formular und das Geschenk erscheint in deinen Transaktionen.
+- Prüfe, was die Person bekommt; es steht unter der Notiz. Geschenke sind gebührenfrei, der Empfänger erhält also den vollen Betrag.
+- Tippe auf **Senden** (die Schaltfläche nennt die Zahl der Bohnen). Auf dem Smartphone siehst du **Gesendet!**; in der Web-App schließt sich das Formular und das Geschenk erscheint in deinen Transaktionen.
 
 Ein Geschenk kann nicht zurückgeholt werden. Prüfe den Namen genau, bevor du sendest.
 

@@ -3,7 +3,7 @@ slug: circulation-fee
 title: کارمزد گردش
 summary: کارمزد ماهانه کوچک روی موجودی‌های بالا برای به گردش درآوردن لوبیاها. ۲۰۰ تای اول رایگان است.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: f4415523bd1ca68b
+source-hash: d9172352db88cb24
 ---
 
 ## چرا

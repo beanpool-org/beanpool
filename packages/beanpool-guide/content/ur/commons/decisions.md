@@ -3,7 +3,7 @@ slug: decisions
 title: فیصلے پر ووٹنگ
 summary: کھلے فیصلے تلاش کریں، ووٹ دیں، اپنا ووٹ تبدیل کریں، اور نتائج دیکھیں۔
 related: proposing-a-decision, rules, polls, commons-fund, the-top-bar, beans-and-the-global-community
-source-hash: 14515121c418382d
+source-hash: 452e31ef4dab0c7b
 ---
 
 ## کہاں

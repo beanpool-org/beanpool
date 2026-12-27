@@ -4,7 +4,7 @@ title: Ваш баланс та історія
 summary: Скільки у вас бобів, що заблоковано, усі обміни й подарунки, і хто бачить ваш баланс.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: Ваші Боби: скільки є, скільки утримується в обміні, історія операцій. Кожен починає з нуля.
-source-hash: 9a2cebf4cdf0ea95
+source-hash: 37384dacdaea39e0
 ---
 
 ## Як відкрити

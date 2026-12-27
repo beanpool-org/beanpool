@@ -4,7 +4,7 @@ title: আপনার ব্যালেন্স ও ইতিহাস
 summary: আপনার কত শিম আছে, কী আটকে আছে, প্রতিটি লেনদেন ও উপহার, এবং কে আপনার ব্যালেন্স দেখতে পারেন।
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: আপনার শিম: আপনার কাছে কী আছে, চুক্তিতে কী আটকে আছে এবং প্রতিটি লেনদেন ও উপহার। সবাই শূন্য থেকে শুরু করে।
-source-hash: 9a2cebf4cdf0ea95
+source-hash: 37384dacdaea39e0
 ---
 
 ## এটি খোলা

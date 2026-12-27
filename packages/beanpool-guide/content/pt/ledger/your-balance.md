@@ -4,7 +4,7 @@ title: Seu saldo e histórico
 summary: Quantos feijões você tem, o que está retido, cada troca e presente, e quem pode ver seu saldo.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: Seus Feijões: o que você tem, o que está retido em acordos e cada troca ou presente. Todo mundo começa do zero.
-source-hash: 9a2cebf4cdf0ea95
+source-hash: 37384dacdaea39e0
 ---
 
 ## Como abrir

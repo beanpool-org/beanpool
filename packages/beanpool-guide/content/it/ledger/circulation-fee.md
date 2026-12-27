@@ -3,7 +3,7 @@ slug: circulation-fee
 title: Tassa di circolazione
 summary: Una piccola quota mensile sui saldi elevati per far circolare i fagioli. I primi 200 sono esenti.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: f4415523bd1ca68b
+source-hash: d9172352db88cb24
 ---
 
 ## Perché esiste

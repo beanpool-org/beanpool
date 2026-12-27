@@ -4,7 +4,7 @@ title: Bakiyeniz ve geçmişiniz
 summary: Kaç fasulyeniz var, ne kadarı bekletiliyor, her takas ve hediye, ve bakiyenizi kimlerin görebileceği.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: Fasulyeleriniz: Sahip olduklarınız, takasta tutulanlar, her takas ve hediye. Herkes sıfırdan başlar.
-source-hash: 9a2cebf4cdf0ea95
+source-hash: 37384dacdaea39e0
 ---
 
 ## Açma

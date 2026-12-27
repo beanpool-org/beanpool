@@ -4,7 +4,7 @@ title: رصيدك وسجلك
 summary: كم لديك من الفاصوليا، وما هو محجوز، وكل معاملة وهدية، ومن يمكنه رؤية رصيدك.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: فاصوليا الخاصة بك: ما لديك، وما هو محجوز في صفقة، وكل معاملة وهدية. يبدأ الجميع من الصفر.
-source-hash: 9a2cebf4cdf0ea95
+source-hash: 37384dacdaea39e0
 ---
 
 ## فتحه

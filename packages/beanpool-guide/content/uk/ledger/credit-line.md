@@ -3,7 +3,7 @@ slug: credit-line
 title: Ваша кредитна лінія
 summary: Наскільки ви можете піти в мінус і як збільшується цей ліміт.
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: aff4b0e294266e83
+source-hash: a5f90f2afc41fcef
 ---
 
 ## Що це таке

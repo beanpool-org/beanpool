@@ -3,7 +3,7 @@ slug: commons-fund
 title: Ang Komun
 summary: Ang pinagsasaluhang munggo ng iyong komunidad: saan nanggagaling, at paano ginagastos.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: 416fee7816ac0759
+source-hash: 6d835ebf45fbbe0a
 ---
 
 ## Ano ito

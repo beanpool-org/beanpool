@@ -3,7 +3,7 @@ slug: circulation-fee
 title: সঞ্চালন ফি
 summary: বড় ব্যালেন্সের ওপর একটি ছোট মাসিক ফি, যাতে শিম সর্বদা সচল থাকে। প্রথম ২০০টি বিনামূল্যে।
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: f4415523bd1ca68b
+source-hash: d9172352db88cb24
 ---
 
 ## কেন

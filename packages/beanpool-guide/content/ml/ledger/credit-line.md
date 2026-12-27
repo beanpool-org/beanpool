@@ -3,7 +3,7 @@ slug: credit-line
 title: നിങ്ങളുടെ ക്രെഡിറ്റ് ലൈൻ
 summary: പൂജ്യത്തിന് താഴേക്ക് എത്രത്തോളം പോകാം, ഇത് എങ്ങനെ വർദ്ധിക്കുന്നു.
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: aff4b0e294266e83
+source-hash: a5f90f2afc41fcef
 ---
 
 ## ഇത് എന്താണ്

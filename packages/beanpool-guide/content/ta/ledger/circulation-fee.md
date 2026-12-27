@@ -3,7 +3,7 @@ slug: circulation-fee
 title: சுழற்சிக் கட்டணம்
 summary: பயறுகள் புழக்கத்தில் இருக்கப் பெரிய இருப்புகளுக்குச் சிறிய மாதாந்திரக் கட்டணம். முதல் 200 இலவசம்.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: f4415523bd1ca68b
+source-hash: d9172352db88cb24
 ---
 
 ## ஏன்

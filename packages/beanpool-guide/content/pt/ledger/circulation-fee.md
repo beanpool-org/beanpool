@@ -3,7 +3,7 @@ slug: circulation-fee
 title: Taxa de circulação
 summary: Pequena taxa mensal sobre saldos altos, para que os feijões continuem circulando. Os primeiros 200 são isentos.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: f4415523bd1ca68b
+source-hash: d9172352db88cb24
 ---
 
 ## Por que existe

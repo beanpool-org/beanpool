@@ -4,7 +4,7 @@ title: Kontostand und Historie
 summary: Wie viele Bohnen du hast, was gebunden ist, jeder Handel und jedes Geschenk und wer deinen Kontostand sehen kann.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: Deine Bohnen: dein Guthaben, was in einem Deal gebunden ist, und jeder Handel sowie jedes Geschenk. Jeder startet bei null.
-source-hash: 9a2cebf4cdf0ea95
+source-hash: 37384dacdaea39e0
 ---
 
 ## Wie du es öffnest

@@ -3,7 +3,7 @@ slug: commons-fund
 title: Mali za Pamoja
 summary: Maharagwe ya pamoja ya jumuiya yako: yanatoka wapi, na jinsi yanavyotumika.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: 416fee7816ac0759
+source-hash: 6d835ebf45fbbe0a
 ---
 
 ## Ni nini

@@ -3,7 +3,7 @@ slug: decisions
 title: निर्णय पर मतदान
 summary: खुले निर्णय खोजें, वोट करें, अपना वोट बदलें, और परिणाम देखें।
 related: proposing-a-decision, rules, polls, commons-fund, the-top-bar, beans-and-the-global-community
-source-hash: 14515121c418382d
+source-hash: 452e31ef4dab0c7b
 ---
 
 ## कहाँ

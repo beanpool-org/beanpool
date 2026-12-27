@@ -4,7 +4,7 @@ title: Số dư và lịch sử giao dịch
 summary: Bạn có bao nhiêu đậu, số đang bị giữ, mọi giao dịch và quà tặng, và ai có thể thấy số dư của bạn.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: Đậu của bạn: số hiện có, số đang giữ trong giao dịch, mọi trao đổi và quà tặng. Ai cũng bắt đầu từ số 0.
-source-hash: 9a2cebf4cdf0ea95
+source-hash: 37384dacdaea39e0
 ---
 
 ## Cách mở

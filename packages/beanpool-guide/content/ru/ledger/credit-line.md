@@ -3,7 +3,7 @@ slug: credit-line
 title: Кредитная линия
 summary: До какого предела можно уходить в минус и как этот лимит увеличивается.
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: aff4b0e294266e83
+source-hash: a5f90f2afc41fcef
 ---
 
 ## Что это такое

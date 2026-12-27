@@ -4,7 +4,7 @@ title: Tu saldo e historial
 summary: Cuántos frijoles tienes, qué está retenido, cada intercambio y regalo, y quién puede ver tu saldo.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: Tus frijoles: lo que tienes, lo retenido en tratos y cada intercambio y regalo. Todos comienzan en cero.
-source-hash: 9a2cebf4cdf0ea95
+source-hash: 37384dacdaea39e0
 ---
 
 ## Cómo abrirlo

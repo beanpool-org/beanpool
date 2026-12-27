@@ -3,7 +3,7 @@ slug: circulation-fee
 title: Ada ya mzunguko
 summary: Ada ndogo ya kila mwezi kwa salio kubwa, ili maharagwe yaendelee kuzunguka. 200 ya kwanza ni bure.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: f4415523bd1ca68b
+source-hash: d9172352db88cb24
 ---
 
 ## Kwa nini

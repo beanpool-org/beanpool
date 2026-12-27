@@ -3,7 +3,7 @@ slug: commons-fund
 title: Общие проекты
 summary: Общие бобы вашего сообщества: откуда они берутся и на что расходуются.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: 416fee7816ac0759
+source-hash: 6d835ebf45fbbe0a
 ---
 
 ## Что это такое

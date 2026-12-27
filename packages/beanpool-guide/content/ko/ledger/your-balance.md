@@ -4,7 +4,7 @@ title: 내 잔액 및 내역
 summary: 보유 콩 수량, 보류 중인 수량, 모든 거래와 선물 내역, 그리고 내 잔액을 볼 수 있는 사람이에요.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: 내 콩 현황이에요. 보유 수량, 거래 중 묶여 있는 수량, 모든 거래와 선물 내역이 표시돼요. 모두 0에서 시작해요.
-source-hash: 9a2cebf4cdf0ea95
+source-hash: 37384dacdaea39e0
 ---
 
 ## 화면 열기

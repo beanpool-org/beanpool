@@ -4,7 +4,7 @@ title: موجودی و تاریخچه شما
 summary: چه مقدار لوبیا دارید، چه مقدار نگه داشته شده، هر معامله و هدیه، و اینکه چه کسی موجودی شما را می‌بیند.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: لوبیای شما: آنچه دارید، آنچه در معامله مسدود است، و هر دادوستد و هدیه. همه از صفر شروع می‌کنند.
-source-hash: 9a2cebf4cdf0ea95
+source-hash: 37384dacdaea39e0
 ---
 
 ## باز کردن آن

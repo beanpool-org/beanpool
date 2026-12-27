@@ -4,7 +4,7 @@ title: 餘額與帳目歷史
 summary: 你有多少豆子、暫扣了多少、每一筆交易與贈送，以及誰能看到你的餘額。
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: 你的豆子：目前擁有的、交易暫扣的，以及所有交易和贈送紀錄。每個人都從零開始。
-source-hash: 9a2cebf4cdf0ea95
+source-hash: 37384dacdaea39e0
 ---
 
 ## 如何開啟

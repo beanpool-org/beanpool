@@ -3,7 +3,7 @@ slug: credit-line
 title: Hạn mức tín dụng
 summary: Mức âm tối đa bạn có thể chi tiêu và cách hạn mức này tăng lên.
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: aff4b0e294266e83
+source-hash: a5f90f2afc41fcef
 ---
 
 ## Hạn mức tín dụng là gì

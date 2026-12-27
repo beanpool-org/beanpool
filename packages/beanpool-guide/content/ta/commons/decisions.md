@@ -3,7 +3,7 @@ slug: decisions
 title: முடிவுக்கு வாக்களித்தல்
 summary: திறந்திருக்கும் முடிவுகளைக் கண்டறிந்து, வாக்களித்து, உங்கள் வாக்கை மாற்றி, முடிவுகளைப் பாருங்கள்.
 related: proposing-a-decision, rules, polls, commons-fund, the-top-bar, beans-and-the-global-community
-source-hash: 14515121c418382d
+source-hash: 452e31ef4dab0c7b
 ---
 
 ## எங்கே

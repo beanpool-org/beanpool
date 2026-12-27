@@ -3,7 +3,7 @@ slug: circulation-fee
 title: Плата за обращение
 summary: Небольшой ежемесячный сбор с крупных остатков для стимуляции оборота бобов. Первые 200 не облагаются.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: f4415523bd1ca68b
+source-hash: d9172352db88cb24
 ---
 
 ## Зачем это нужно

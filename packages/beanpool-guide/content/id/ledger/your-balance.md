@@ -4,7 +4,7 @@ title: Saldo dan riwayatmu
 summary: Berapa banyak kacang milikmu, apa yang ditahan, setiap transaksi dan hadiah, dan siapa yang bisa melihat saldomu.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: Kacangmu: saldo milikmu, yang ditahan dalam transaksi, serta setiap pertukaran dan hadiah. Semua mulai dari nol.
-source-hash: 9a2cebf4cdf0ea95
+source-hash: 37384dacdaea39e0
 ---
 
 ## Membukanya

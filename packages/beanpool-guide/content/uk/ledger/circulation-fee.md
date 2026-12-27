@@ -3,7 +3,7 @@ slug: circulation-fee
 title: Внесок за обіг
 summary: Невеликий щомісячний внесок з великих балансів для підтримки руху бобів. Перші 200 безкоштовні.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: f4415523bd1ca68b
+source-hash: d9172352db88cb24
 ---
 
 ## Навіщо

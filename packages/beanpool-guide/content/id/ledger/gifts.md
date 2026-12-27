@@ -3,7 +3,7 @@ slug: gifts
 title: Mengirim hadiah
 summary: Kirim kacang ke seseorang tanpa pertukaran barang atau jasa.
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: 9927e17d9a57c539
+source-hash: f68d4ba1248f428b
 ---
 
 ## Syarat sebelum mengirim
@@ -20,8 +20,8 @@ Lencana percayamu tidak berpengaruh di sini.
 - Ketuk **Buku kas**, lalu **Dompet**, kemudian **Kirim Kacang**.
 - Ketuk **Pilih penerima...**, cari nama mereka dan ketuk namanya.
 - Ketik **Jumlah**. Tambahkan **Catatan** jika kamu mau, seperti "Terima kasih untuk tomatnya".
-- Periksa **Penerima memperoleh**. Hadiah tidak dikenakan biaya, jadi mereka menerima semuanya secara utuh.
-- Ketuk **Konfirmasi Transfer**. Di ponsel kamu akan melihat pesan **Terkirim!**; di web app formulir tertutup dan hadiah muncul di riwayat transaksimu.
+- Periksa jumlah yang mereka terima, yang ditampilkan di bawah catatan. Hadiah tidak dikenakan biaya, jadi mereka menerima semuanya secara utuh.
+- Ketuk **Kirim** (tombolnya menyebutkan berapa Kacang). Di ponsel kamu akan melihat pesan **Terkirim!**; di web app formulir tertutup dan hadiah muncul di riwayat transaksimu.
 
 Hadiah tidak dapat ditarik kembali. Periksa namanya baik-baik sebelum kamu mengirim.
 

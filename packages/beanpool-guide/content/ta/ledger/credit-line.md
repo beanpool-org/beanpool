@@ -3,7 +3,7 @@ slug: credit-line
 title: உங்கள் கடன் வரம்பு
 summary: பூஜ்ஜியத்திற்குக் கீழே நீங்கள் எவ்வளவு செல்லலாம் மற்றும் அது எவ்வாறு வளர்கிறது என்பது.
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: aff4b0e294266e83
+source-hash: a5f90f2afc41fcef
 ---
 
 ## இது என்ன

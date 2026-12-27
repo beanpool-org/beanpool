@@ -4,7 +4,7 @@ title: Salio lako na historia
 summary: Maharagwe mangapi unayo, yaliyozuiliwa, kila biashara na zawadi, na nani anaweza kuona salio lako.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: Maharagwe yako: uliyo nayo, yaliyozuiliwa katika makubaliano, na kila biashara na zawadi. Kila mtu huanzia sifuri.
-source-hash: 9a2cebf4cdf0ea95
+source-hash: 37384dacdaea39e0
 ---
 
 ## Kuifungua

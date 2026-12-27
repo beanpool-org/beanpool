@@ -3,7 +3,7 @@ slug: decisions
 title: 參與決策投票
 summary: 尋找進行中的決策、投票、更改你的投票並查看投票結果。
 related: proposing-a-decision, rules, polls, commons-fund, the-top-bar, beans-and-the-global-community
-source-hash: 14515121c418382d
+source-hash: 452e31ef4dab0c7b
 ---
 
 ## 哪裡查看

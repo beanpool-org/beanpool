@@ -4,7 +4,7 @@ title: Баланс и история
 summary: Сколько у вас бобов, сколько на удержании, каждая сделка и подарок, и кто может видеть ваш баланс.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: Ваши бобы: баланс, удержание по сделкам и история обменов и подарков. Все начинают с нуля.
-source-hash: 9a2cebf4cdf0ea95
+source-hash: 37384dacdaea39e0
 ---
 
 ## Как открыть

@@ -4,7 +4,7 @@ title: 残高と履歴
 summary: 保有している豆の数、保留中の分、すべての取引とギフト、そして残高を見られる人。
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: あなたの豆：保有額、取引で保留中の額、すべての取引とギフト。全員がゼロからスタートします。
-source-hash: 9a2cebf4cdf0ea95
+source-hash: 37384dacdaea39e0
 ---
 
 ## 開き方

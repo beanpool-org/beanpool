@@ -3,7 +3,7 @@ slug: commons-fund
 title: Les Communs
 summary: Les haricots partagés de votre communauté : d'où ils viennent et comment ils sont utilisés.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: 416fee7816ac0759
+source-hash: 6d835ebf45fbbe0a
 ---
 
 ## Ce que c'est

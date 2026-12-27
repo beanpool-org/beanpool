@@ -4,7 +4,7 @@ title: Saldo e cronologia
 summary: Quanti fagioli hai, cosa è bloccato, ogni scambio e regalo, e chi può vedere il tuo saldo.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: I tuoi Fagioli: saldo disponibile, importi bloccati in accordi, scambi e doni. Tutti partono da zero.
-source-hash: 9a2cebf4cdf0ea95
+source-hash: 37384dacdaea39e0
 ---
 
 ## Come aprirlo

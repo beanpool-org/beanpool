@@ -3,7 +3,7 @@ slug: decisions
 title: Voter une Décision
 summary: Trouver les Décisions ouvertes, voter, modifier votre vote et voir les résultats.
 related: proposing-a-decision, rules, polls, commons-fund, the-top-bar, beans-and-the-global-community
-source-hash: 14515121c418382d
+source-hash: 452e31ef4dab0c7b
 ---
 
 ## Où les trouver

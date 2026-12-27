@@ -3,7 +3,7 @@ slug: circulation-fee
 title: Dolaşım ücreti
 summary: Fasulyelerin dolaşımda kalması için büyük bakiyelerden alınan küçük bir aylık ücret. İlk 200 ücretsizdir.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: f4415523bd1ca68b
+source-hash: d9172352db88cb24
 ---
 
 ## Neden

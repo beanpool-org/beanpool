@@ -4,7 +4,7 @@ title: آپ کا بیلنس اور ہسٹری
 summary: آپ کے پاس کتنی پھلیاں ہیں، کتنی رکی ہوئی ہیں، ہر تجارت و تحفہ، اور آپ کا بیلنس کون دیکھ سکتا ہے۔
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: آپ کی پھلیاں: آپ کے پاس کیا ہے، سودے میں کیا رکا ہے، ہر تجارت اور تحفہ۔ ہر کوئی صفر سے شروع کرتا ہے۔
-source-hash: 9a2cebf4cdf0ea95
+source-hash: 37384dacdaea39e0
 ---
 
 ## اسے کھولنا

@@ -3,7 +3,7 @@ slug: circulation-fee
 title: La cuota de circulación
 summary: Una pequeña cuota mensual sobre saldos altos para que los frijoles circulen. Los primeros 200 están exentos.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: f4415523bd1ca68b
+source-hash: d9172352db88cb24
 ---
 
 ## Por qué

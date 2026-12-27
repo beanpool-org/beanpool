@@ -4,7 +4,7 @@ title: Υπόλοιπο και ιστορικό
 summary: Πόσα φασόλια έχετε, τι δεσμεύεται, κάθε συναλλαγή και δώρο, και ποιος μπορεί να δει το υπόλοιπό σας.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: Τα Φασόλια σας: τι έχετε, τι δεσμεύεται σε μια συμφωνία, και κάθε συναλλαγή και δώρο. Όλοι ξεκινούν από το μηδέν.
-source-hash: 9a2cebf4cdf0ea95
+source-hash: 37384dacdaea39e0
 ---
 
 ## Πώς το ανοίγετε

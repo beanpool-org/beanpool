@@ -4,7 +4,7 @@ title: Iyong balanse at kasaysayan
 summary: Ilang munggo ang mayroon ka, ano ang nakareserba, bawat kalakalan at regalo, at sino ang nakakakita ng balanse mo.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: Iyong Munggo: ano ang mayroon ka, ano ang nakareserba sa deal, at bawat kalakalan at regalo. Bawat isa ay nagsisimula sa zero.
-source-hash: 9a2cebf4cdf0ea95
+source-hash: 37384dacdaea39e0
 ---
 
 ## Pagbubukas nito

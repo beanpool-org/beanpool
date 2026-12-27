@@ -3,7 +3,7 @@ slug: credit-line
 title: 信用額度
 summary: 你的餘額最多可以透支多少，以及額度如何增長。
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: aff4b0e294266e83
+source-hash: a5f90f2afc41fcef
 ---
 
 ## 這是什麼

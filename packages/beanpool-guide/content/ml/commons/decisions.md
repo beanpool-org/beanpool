@@ -3,7 +3,7 @@ slug: decisions
 title: തീരുമാനത്തിൽ വോട്ട് ചെയ്യൽ
 summary: തുറന്ന തീരുമാനങ്ങൾ കണ്ടെത്തുക, വോട്ട് ചെയ്യുക, വോട്ട് മാറ്റുക, ഫലങ്ങൾ കാണുക.
 related: proposing-a-decision, rules, polls, commons-fund, the-top-bar, beans-and-the-global-community
-source-hash: 14515121c418382d
+source-hash: 452e31ef4dab0c7b
 ---
 
 ## എവിടെയാണ്

@@ -3,7 +3,7 @@ slug: credit-line
 title: 내 신용 한도
 summary: 잔액이 마이너스로 내려갈 수 있는 범위와 한도 상향 방식이에요.
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: aff4b0e294266e83
+source-hash: a5f90f2afc41fcef
 ---
 
 ## 신용 한도란?

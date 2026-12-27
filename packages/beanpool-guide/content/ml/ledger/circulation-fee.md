@@ -3,7 +3,7 @@ slug: circulation-fee
 title: സർക്കുലേഷൻ ഫീസ്
 summary: പയറുകൾ വിനിമയത്തിൽ തുടരാൻ വലിയ ബാലൻസുകൾക്ക് ചെറിയൊരു പ്രതിമാസ ഫീസ്. ആദ്യത്തെ 200 സൗജന്യമാണ്.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: f4415523bd1ca68b
+source-hash: d9172352db88cb24
 ---
 
 ## എന്തുകൊണ്ട്

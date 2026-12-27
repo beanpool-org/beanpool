@@ -3,7 +3,7 @@ slug: credit-line
 title: आपकी क्रेडिट सीमा
 summary: आप शून्य से कितना नीचे जा सकते हैं, और यह कैसे बढ़ती है।
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: aff4b0e294266e83
+source-hash: a5f90f2afc41fcef
 ---
 
 ## यह क्या है

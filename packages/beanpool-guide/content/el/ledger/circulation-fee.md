@@ -3,7 +3,7 @@ slug: circulation-fee
 title: Τέλος κυκλοφορίας
 summary: Μια μικρή μηνιαία χρέωση σε μεγάλα υπόλοιπα, ώστε τα φασόλια να κινούνται. Τα πρώτα 200 είναι δωρεάν.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: f4415523bd1ca68b
+source-hash: d9172352db88cb24
 ---
 
 ## Γιατί

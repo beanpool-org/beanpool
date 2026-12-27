@@ -3,7 +3,7 @@ slug: credit-line
 title: حد الائتمان الخاص بك
 summary: إلى أي مدى يمكنك النزول تحت الصفر، وكيف ينمو هذا الحد.
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: aff4b0e294266e83
+source-hash: a5f90f2afc41fcef
 ---
 
 ## ما هو

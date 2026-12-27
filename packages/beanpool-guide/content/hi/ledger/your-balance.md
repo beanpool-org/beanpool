@@ -4,7 +4,7 @@ title: आपका शेष और इतिहास
 summary: आपके पास कितनी फलियाँ हैं, क्या रोका गया है, हर व्यापार और उपहार, और आपका शेष कौन देख सकता है।
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: आपकी फलियाँ: आपके पास क्या है, सौदे में क्या रोका गया है, और हर व्यापार व उपहार। हर कोई शून्य से शुरू करता है।
-source-hash: 9a2cebf4cdf0ea95
+source-hash: 37384dacdaea39e0
 ---
 
 ## इसे खोलना

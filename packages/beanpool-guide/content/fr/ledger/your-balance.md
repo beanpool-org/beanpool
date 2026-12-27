@@ -4,7 +4,7 @@ title: Votre solde et historique
 summary: Combien de haricots vous avez, ce qui est retenu, chaque échange et don, et qui peut voir votre solde.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: Vos haricots : ce que vous possédez, ce qui est retenu lors d'un accord, et chaque échange ou don. Tout le monde commence à zéro.
-source-hash: 9a2cebf4cdf0ea95
+source-hash: 37384dacdaea39e0
 ---
 
 ## L'ouvrir

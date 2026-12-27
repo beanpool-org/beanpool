@@ -3,7 +3,7 @@ slug: circulation-fee
 title: Ang circulation fee
 summary: Maliit na buwanang bawas sa malalaking balanse upang patuloy na umikot ang munggo. Libre ang unang 200.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: f4415523bd1ca68b
+source-hash: d9172352db88cb24
 ---
 
 ## Bakit

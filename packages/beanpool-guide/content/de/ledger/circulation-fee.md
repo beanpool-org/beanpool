@@ -3,7 +3,7 @@ slug: circulation-fee
 title: Die Umlaufgebühr
 summary: Eine kleine monatliche Gebühr auf hohe Guthaben, damit Bohnen in Bewegung bleiben. Die ersten 200 sind frei.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: f4415523bd1ca68b
+source-hash: d9172352db88cb24
 ---
 
 ## Warum

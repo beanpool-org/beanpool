@@ -3,7 +3,7 @@ slug: credit-line
 title: Linea di credito
 summary: Quanto puoi andare sotto zero e come aumenta questa disponibilità.
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: aff4b0e294266e83
+source-hash: a5f90f2afc41fcef
 ---
 
 ## Che cos'è

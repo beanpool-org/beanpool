@@ -3,7 +3,7 @@ slug: circulation-fee
 title: گردشی فیس
 summary: بڑے بیلنس پر ایک چھوٹی ماہانہ فیس تاکہ پھلیاں گردش میں رہیں۔ پہلے 200 مفت ہیں۔
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: f4415523bd1ca68b
+source-hash: d9172352db88cb24
 ---
 
 ## کیوں

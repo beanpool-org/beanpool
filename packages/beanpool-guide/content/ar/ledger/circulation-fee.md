@@ -3,7 +3,7 @@ slug: circulation-fee
 title: رسوم التداول
 summary: رسوم شهرية صغيرة على الأرصدة الكبيرة، لكي تستمر الفاصوليا في الحركة. أول 200 مجانية.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: f4415523bd1ca68b
+source-hash: d9172352db88cb24
 ---
 
 ## لماذا

@@ -4224,6 +4224,7 @@
   "Checking your Ledger…": "Перевірка вашого Реєстру…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "Ваш Реєстр не показує цього платежу, тож він не пройшов. Тепер можна заплатити знову.",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "Сервер вашої спільноти не відповів, тож нічого не надіслано. Спробуйте знову, коли буде зв’язок.",
+  "Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.": "Сервер вашої спільноти не відповів, тож ваші зміни до події могли зберегтися, а могли й не зберегтися. Відкрийте подію, щоб перевірити.",
   "Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.": "Сервер вашої спільноти не відповів, тож цю людину, можливо, вже вилучено з ваших друзів. Натисніть «Вилучити» ще раз, щоб дізнатися.",
   "Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.": "Сервер вашої спільноти не відповів, тож ви, можливо, вже приєдналися. Спробуйте знову, щоб дізнатися: двічі ви ніколи не приєднаєтеся.",
   "{fee} fee to the Commons": "Внесок у Спільне: {fee}",

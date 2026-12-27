@@ -3717,6 +3717,7 @@
   "Checking your Ledger…": "Đang kiểm tra Sổ cái của bạn…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "Sổ cái của bạn không có khoản thanh toán này, nên nó chưa được thực hiện. Bạn có thể thanh toán lại ngay bây giờ.",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "Máy chủ cộng đồng của bạn không phản hồi, nên chưa có gì được gửi. Hãy thử lại khi có sóng.",
+  "Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.": "Máy chủ cộng đồng của bạn không phản hồi, nên các thay đổi của bạn đối với sự kiện có thể đã được lưu hoặc chưa. Hãy mở sự kiện để kiểm tra.",
   "Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.": "Máy chủ cộng đồng của bạn không phản hồi, nên người này có thể đã bị xóa khỏi danh sách bạn bè. Hãy Xóa lại để kiểm tra.",
   "Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.": "Máy chủ cộng đồng của bạn không phản hồi, nên có thể bạn đã tham gia rồi. Hãy thử lại để biết: bạn không bao giờ bị tham gia hai lần.",
   "{fee} fee to the Commons": "Phí {fee} cho Commons",

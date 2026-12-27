@@ -3886,6 +3886,7 @@
   "Checking your Ledger…": "در حال بررسی «دفتر کل» شما…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "«دفتر کل» شما این پرداخت را نشان نمی‌دهد، پس انجام نشده است. اکنون می‌توانید دوباره پرداخت کنید.",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "سرور جامعهٔ شما پاسخ نداد، بنابراین چیزی ارسال نشد. وقتی سیگنال داشتید دوباره تلاش کنید.",
+  "Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.": "سرور جامعهٔ شما پاسخ نداد، بنابراین ممکن است تغییرات شما در رویداد ذخیره شده باشد یا نشده باشد. برای بررسی، رویداد را باز کنید.",
   "Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.": "سرور جامعهٔ شما پاسخ نداد، بنابراین ممکن است این فرد از قبل از دوستانتان حذف شده باشد. دوباره «حذف» را بزنید تا مشخص شود.",
   "Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.": "سرور جامعهٔ شما پاسخ نداد، بنابراین ممکن است از قبل عضو شده باشید. دوباره تلاش کنید تا مشخص شود: هرگز دو بار عضو نمی‌شوید.",
   "{fee} fee to the Commons": "{fee} کارمزد به مشاع",

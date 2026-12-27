@@ -3717,6 +3717,7 @@
   "Checking your Ledger…": "正在檢查你的帳本…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "你的帳本裡沒有這筆付款，所以付款沒有成功。你現在可以再次付款。",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "你所在社群的伺服器沒有回應，因此什麼都沒有送出。請在有訊號時再試一次。",
+  "Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.": "你所在社群的伺服器沒有回應，因此你對活動的更改可能已儲存，也可能沒有儲存。請開啟活動查看。",
   "Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.": "你所在社群的伺服器沒有回應，因此對方可能已從你的好友中移除。請再按一次「移除」以查看結果。",
   "Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.": "你所在社群的伺服器沒有回應，因此你可能已經加入。請再試一次以查看結果：你絕不會被重複加入。",
   "{fee} fee to the Commons": "交給公共板塊的費用 {fee}",

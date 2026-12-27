@@ -3717,6 +3717,7 @@
   "Checking your Ledger…": "장부 확인 중…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "장부에 이 결제가 없으니 결제되지 않았어요. 지금 다시 결제할 수 있어요.",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "커뮤니티 서버가 응답하지 않아 아무것도 보내지 않았어요. 신호가 잡힐 때 다시 시도하세요.",
+  "Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.": "커뮤니티 서버가 응답하지 않아 행사 변경 내용이 저장되었을 수도, 저장되지 않았을 수도 있어요. 행사를 열어 확인하세요.",
   "Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.": "커뮤니티 서버가 응답하지 않아 이미 친구에서 제거되었을 수도 있어요. 다시 제거해서 알아보세요.",
   "Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.": "커뮤니티 서버가 응답하지 않아 이미 가입되었을 수도 있어요. 다시 시도해서 알아보세요: 절대 두 번 가입되지 않아요.",
   "{fee} fee to the Commons": "공유지로 가는 수수료 {fee}",

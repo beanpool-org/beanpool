@@ -3886,6 +3886,7 @@
   "Checking your Ledger…": "നിങ്ങളുടെ ലെഡ്ജർ പരിശോധിക്കുന്നു…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "നിങ്ങളുടെ ലെഡ്ജറിൽ ഈ പേയ്മെന്റ് കാണുന്നില്ല, അതിനാൽ അത് നടന്നില്ല. നിങ്ങൾക്ക് ഇപ്പോൾ വീണ്ടും അടയ്ക്കാം.",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ സെർവർ മറുപടി നൽകിയില്ല, അതിനാൽ ഒന്നും അയച്ചില്ല. സിഗ്നൽ ലഭിക്കുമ്പോൾ വീണ്ടും ശ്രമിക്കുക.",
+  "Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ സെർവർ മറുപടി നൽകിയില്ല, അതിനാൽ ഇവന്റിൽ നിങ്ങൾ വരുത്തിയ മാറ്റങ്ങൾ സേവ് ആയിരിക്കാം, ആയില്ലെന്നും വരാം. പരിശോധിക്കാൻ ഇവന്റ് തുറക്കുക.",
   "Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ സെർവർ മറുപടി നൽകിയില്ല, അതിനാൽ അവരെ നിങ്ങളുടെ സുഹൃത്തുക്കളിൽ നിന്ന് ഇതിനകം നീക്കിയിരിക്കാം. അറിയാൻ അവരെ വീണ്ടും നീക്കം ചെയ്യുക.",
   "Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ സെർവർ മറുപടി നൽകിയില്ല, അതിനാൽ നിങ്ങൾ ഇതിനകം ചേർന്നിരിക്കാം. അറിയാൻ വീണ്ടും ശ്രമിക്കുക: നിങ്ങൾ ഒരിക്കലും രണ്ടുതവണ ചേരില്ല.",
   "{fee} fee to the Commons": "കോമൺസിലേക്ക് {fee} ഫീസ്",

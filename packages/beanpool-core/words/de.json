@@ -3886,6 +3886,7 @@
   "Checking your Ledger…": "Dein Buch wird geprüft…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "Dein Buch zeigt diese Zahlung nicht, also ist sie nicht durchgegangen. Du kannst jetzt erneut zahlen.",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "Der Server deiner Community hat nicht geantwortet, daher wurde nichts gesendet. Versuche es erneut, wenn du Empfang hast.",
+  "Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.": "Der Server deiner Community hat nicht geantwortet, daher wurden deine Änderungen an der Veranstaltung vielleicht gespeichert, vielleicht auch nicht. Öffne die Veranstaltung, um nachzusehen.",
   "Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.": "Der Server deiner Community hat nicht geantwortet, daher ist diese Person vielleicht schon aus deiner Freundesliste entfernt. Tippe erneut auf Entfernen, um es herauszufinden.",
   "Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.": "Der Server deiner Community hat nicht geantwortet, daher bist du vielleicht schon beigetreten. Versuche es erneut, um es herauszufinden: Du trittst nie doppelt bei.",
   "{fee} fee to the Commons": "{fee} Gebühr an das Gemeingut",

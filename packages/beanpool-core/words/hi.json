@@ -3886,6 +3886,7 @@
   "Checking your Ledger…": "आपका खाता जाँचा जा रहा है…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "आपके खाते में यह भुगतान नहीं दिखता, इसलिए यह नहीं हुआ। अब आप फिर से भुगतान कर सकते हैं।",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "आपके समुदाय के सर्वर ने जवाब नहीं दिया, इसलिए कुछ नहीं भेजा गया। सिग्नल मिलने पर फिर कोशिश करें।",
+  "Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.": "आपके समुदाय के सर्वर ने जवाब नहीं दिया, इसलिए हो सकता है कार्यक्रम में आपके बदलाव सहेजे गए हों, या न सहेजे गए हों। देखने के लिए कार्यक्रम खोलें।",
   "Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.": "आपके समुदाय के सर्वर ने जवाब नहीं दिया, इसलिए हो सकता है वे आपके मित्रों से हटा दिए गए हों। यह जानने के लिए उन्हें फिर से हटाएँ।",
   "Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.": "आपके समुदाय के सर्वर ने जवाब नहीं दिया, इसलिए हो सकता है आप पहले ही जुड़ चुके हों। यह जानने के लिए फिर से कोशिश करें: आप कभी दो बार नहीं जुड़ते।",
   "{fee} fee to the Commons": "साझा को {fee} शुल्क",

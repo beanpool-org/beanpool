@@ -3886,6 +3886,7 @@
   "Checking your Ledger…": "Vérification de votre Registre…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "Votre Registre n’affiche pas ce paiement, il n’a donc pas abouti. Vous pouvez payer à nouveau.",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "Le serveur de votre communauté n’a pas répondu, donc rien n’a été envoyé. Réessayez quand vous aurez du réseau.",
+  "Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.": "Le serveur de votre communauté n’a pas répondu, vos modifications de l’événement ont donc peut-être été enregistrées, ou peut-être pas. Ouvrez l’événement pour vérifier.",
   "Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.": "Le serveur de votre communauté n’a pas répondu, cette personne a donc peut-être déjà été retirée de vos amis. Appuyez encore sur Retirer pour le savoir.",
   "Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.": "Le serveur de votre communauté n’a pas répondu, vous avez donc peut-être déjà rejoint. Réessayez pour le savoir : vous ne rejoignez jamais deux fois.",
   "{fee} fee to the Commons": "{fee} de frais pour les Communs",

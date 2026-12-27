@@ -3717,6 +3717,7 @@
   "Checking your Ledger…": "台帳を確認中…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "台帳にこの支払いが見当たらないため、支払いは行われていません。今からもう一度支払えます。",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "コミュニティのサーバーが応答しなかったため、何も送信されていません。電波のあるときにもう一度お試しください。",
+  "Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.": "コミュニティのサーバーが応答しなかったため、イベントの変更は保存された可能性も、保存されていない可能性もあります。イベントを開いて確かめてください。",
   "Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.": "コミュニティのサーバーが応答しなかったため、すでにフレンドから削除されている可能性があります。確かめるには、もう一度「削除」を押してください。",
   "Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.": "コミュニティのサーバーが応答しなかったため、すでに参加済みの可能性があります。確かめるには、もう一度お試しください：二重に参加することはありません。",
   "{fee} fee to the Commons": "コモンズへの手数料 {fee}",

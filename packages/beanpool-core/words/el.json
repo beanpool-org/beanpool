@@ -3886,6 +3886,7 @@
   "Checking your Ledger…": "Έλεγχος του Καθολικού σου…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "Το Καθολικό σου δεν δείχνει αυτή την πληρωμή, οπότε δεν έγινε. Μπορείς να πληρώσεις ξανά τώρα.",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "Ο διακομιστής της κοινότητάς σου δεν απάντησε, οπότε δεν στάλθηκε τίποτα. Δοκίμασε ξανά όταν έχεις σήμα.",
+  "Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.": "Ο διακομιστής της κοινότητάς σου δεν απάντησε, οπότε οι αλλαγές σου στην εκδήλωση ίσως αποθηκεύτηκαν, ίσως και όχι. Άνοιξε την εκδήλωση για να δεις.",
   "Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.": "Ο διακομιστής της κοινότητάς σου δεν απάντησε, οπότε αυτό το άτομο ίσως έχει ήδη αφαιρεθεί από τους φίλους σου. Πάτησε ξανά Αφαίρεση για να μάθεις.",
   "Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.": "Ο διακομιστής της κοινότητάς σου δεν απάντησε, οπότε ίσως έχεις ήδη γίνει μέλος. Δοκίμασε ξανά για να μάθεις: δεν γίνεσαι ποτέ μέλος δύο φορές.",
   "{fee} fee to the Commons": "{fee} τέλος στα Κοινά",

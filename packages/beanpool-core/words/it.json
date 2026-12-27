@@ -3886,6 +3886,7 @@
   "Checking your Ledger…": "Controllo del tuo Mastro…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "Il tuo Mastro non mostra questo pagamento, quindi non è andato a buon fine. Ora puoi pagare di nuovo.",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "Il server della tua comunità non ha risposto, quindi non è stato inviato nulla. Riprova quando hai segnale.",
+  "Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.": "Il server della tua comunità non ha risposto, quindi le tue modifiche all'evento potrebbero essere state salvate oppure no. Apri l'evento per controllare.",
   "Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.": "Il server della tua comunità non ha risposto, quindi questa persona potrebbe essere già stata rimossa dai tuoi amici. Premi di nuovo Rimuovi per scoprirlo.",
   "Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.": "Il server della tua comunità non ha risposto, quindi potresti già farne parte. Riprova per scoprirlo: non si entra mai due volte.",
   "{fee} fee to the Commons": "{fee} di commissione ai Beni comuni",

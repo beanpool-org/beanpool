@@ -19,8 +19,11 @@
  * A copy the phone app put there belongs to the phone's key, which a delete here leaves, so the panel says where to
  * remove it ({@link WEB_VAULT_COPY_LINE}); the phone app removes it at its own last community (native delete-here.ts).
  */
+import type { DeleteAskNotDone } from '@beanpool/core';
 import { fetchMembershipAt, getNodeApiUrl, purgeAccountApi, setNodeApiUrl } from './api';
 import { clearHomeCache } from './home-cache';
+import { heldAs, loadIdentityStrict, STORE_WOULD_NOT_OPEN_SENTENCE, type AccountHeld, type BeanPoolIdentity } from './identity';
+import { isNodeTooOldError } from './node-version-gate';
 import { clearOutsideChatsAt } from './outside-chat-store';
 
 /** How long the page's own node has to answer, as the phone waits for each community. */
@@ -117,48 +120,57 @@ export async function planWebDelete(publicKey: string, timeoutMs: number = MEMBE
     return membership === 'stranger' ? { kind: 'last', here } : { kind: 'this-one', here, keeps: { url: other, membership } };
 }
 
+/** Whether the web app still talks to the community `plan` names. An address that isn't http(s) is compared as written. */
+export function stillAt(plan: WebDeletePlan): boolean {
+    const now = thisCommunity();
+    return (originOf(now) ?? now) === (originOf(plan.here) ?? plan.here);
+}
+
+/** Whose account this browser holds now, read at the call, never from what a page loaded. Throws when the store won't open. */
+export async function accountHere(publicKey: string): Promise<AccountHeld> {
+    return heldAs(await loadIdentityStrict(), publicKey);
+}
+
+/** Nothing was sent, and `why`. */
+class NotAsked extends Error {
+    constructor(readonly why: DeleteAskNotDone) { super(why.kind); }
+}
+
+/** The dialog is about one account in one community: throws NotAsked unless this browser still holds that one and talks to it. */
+async function stillAsked(identity: BeanPoolIdentity, plan: WebDeletePlan): Promise<void> {
+    // A store that won't open may hold another account: nothing is sent on a guess.
+    const held = await accountHere(identity.publicKey).catch(() => { throw new NotAsked({ kind: 'not-sent', reason: STORE_WOULD_NOT_OPEN_SENTENCE }); });
+    if (held !== 'same') throw new NotAsked({ kind: held === 'none' ? 'signed-out' : 'other-account' });
+    if (!stillAt(plan)) throw new NotAsked({ kind: 'moved' });
+}
+
 /** How long the node has to answer Delete account before the web app stops waiting, as the phone (node-post.ts). */
 export const PURGE_TIMEOUT_MS = 20_000;
 
-/** The node didn't answer within {@link PURGE_TIMEOUT_MS}: nothing in this browser changed. */
-export const WEB_PURGE_NO_ANSWER =
-    "The community didn't answer. You can try again: if it deleted your account meanwhile, trying again finishes the " +
-    'delete in this browser.';
-
-/** A 2xx that isn't the purge route's `{ ok: true }` (a captive portal, a proxy's page). */
-export const WEB_PURGE_NOT_CONFIRMED = "The community's answer didn't confirm the delete. Try again.";
-
-/** The web app was pointed at another node since the panel was opened (another tab's Sovereign Node Connection). */
-export const WEB_COMMUNITY_CHANGED = 'This web app now talks to a different community. Open Delete account again.';
-
 /**
- * The delete at {@link WebDeletePlan} `here`, as the panel named it. `{ ok: true }` only when the node answered
- * `{ ok: true }` (routes/community.ts: every delete, and a retry's "Account is already pruned"); otherwise nothing in
- * this browser may change, and `reason` says why (PR #1303):
- * - the web app now talks to another node than `plan.here` (api.ts reads `bp_node_url` when it sends, and another tab
- *   can change it): nothing is sent (4128122372), as the phone checks (native delete-here.ts `deleteAccountHere`);
- * - any other answer, a 2xx included, or a body that isn't JSON, is no delete (4128110186);
- * - no answer within `timeoutMs` (4128119830).
+ * The delete of `identity`'s account at {@link WebDeletePlan} `here`, as the panel named it, and what its answer means
+ * (@beanpool/core readDeleteAnswer, the phone's reading too). Only `deleted` lets anything in this browser change; otherwise
+ * core's notDoneWords says what is known (PR #1303):
+ * - this browser holds another account by now, or none, or the web app talks to another node than `plan.here` (another tab
+ *   can change each; 4128122372): nothing is sent. Asked first, and again as the request goes, after every other wait.
+ *   Whatever slips past that, the request is signed by `identity`, so no other account can be deleted;
+ * - a server this app won't talk to (lib/node-version-gate.ts) is sent nothing either;
+ * - no answer within `timeoutMs`, or a request that failed on the way, is no answer (4128119830): it may have arrived.
  */
 export async function purgeHere(
-    plan: WebDeletePlan, timeoutMs: number = PURGE_TIMEOUT_MS,
-): Promise<{ ok: true } | { ok: false; reason: string }> {
-    // An address that isn't http(s) is compared as written.
-    const now = thisCommunity();
-    if ((originOf(now) ?? now) !== (originOf(plan.here) ?? plan.here)) return { ok: false, reason: WEB_COMMUNITY_CHANGED };
+    identity: BeanPoolIdentity, plan: WebDeletePlan, timeoutMs: number = PURGE_TIMEOUT_MS,
+): Promise<{ kind: 'deleted' } | DeleteAskNotDone> {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
-        const answer: unknown = await purgeAccountApi(controller.signal);
-        const confirmed = !!answer && typeof answer === 'object' && (answer as { ok?: unknown }).ok === true;
-        return confirmed ? { ok: true } : { ok: false, reason: WEB_PURGE_NOT_CONFIRMED };
+        const check = () => stillAsked(identity, plan);
+        await check();
+        const answer = await purgeAccountApi(identity, controller.signal, check);
+        // A wait that ran out while the body was read is no answer.
+        return answer.kind === 'unreadable' && controller.signal.aborted ? { kind: 'no-answer' } : answer;
     } catch (e) {
-        if (controller.signal.aborted) return { ok: false, reason: WEB_PURGE_NO_ANSWER };
-        // api.ts `request` reads a 2xx with res.json(): a page that isn't JSON throws a SyntaxError.
-        if (e instanceof SyntaxError) return { ok: false, reason: WEB_PURGE_NOT_CONFIRMED };
-        const reason = (e instanceof Error && e.message)
-            || 'Failed to purge account from node. Active deals holding Beans in trust may need to be resolved first.';
-        return { ok: false, reason };
+        if (e instanceof NotAsked) return e.why;
+        return isNodeTooOldError(e) ? { kind: 'not-sent', reason: e.message } : { kind: 'no-answer' };
     } finally {
         clearTimeout(timer);
     }
@@ -186,40 +198,10 @@ export async function leaveThisCommunity(): Promise<void> {
     await clearHomeCache('cleared');
 }
 
-// ── What the web app says ──────────────────────────────────────────────────────────────────────────────────────
-
-/** Settings' Permanently Delete Account card, before anything is asked. */
-export const WEB_DELETE_CARD_LINE =
-    'Permanently purges your account from this community node. Cancels active posts, clears push tokens, and settles ' +
-    'your balance with the Commons Pool. Your key leaves this browser unless another community this web app opens ' +
-    "still has you. The phone app, and other communities' web addresses, keep their own copy.";
-
-/** While the page's own node is asked. */
-export const WEB_DELETE_CHECKING_LINE = 'Checking whether this browser still needs your key…';
-
-/** What stays: the page's own node keeps the key. */
-export function webKeepsKeyLine(plan: Extract<WebDeletePlan, { kind: 'this-one' }>, hasWords: boolean): string {
-    const what = hasWords ? 'Your key and 12 words stay' : 'Your key stays';
-    const home = hostOf(plan.keeps.url);
-    const lines = [
-        `${what} in this browser, for ${home}, the community this web address belongs to.`,
-        `After the delete at ${hostOf(plan.here)}, the web app goes back to ${home}.`,
-    ];
-    if (plan.keeps.membership === 'unreachable') lines.push(`${home} couldn't be reached, so it counts as a community you are still in.`);
-    return lines.join(' ');
-}
-
-/** The last community this browser's copy serves: the key goes. */
-export function webLastCommunityLine(hasWords: boolean): string {
-    return hasWords
-        ? "Your key and 12 words leave this browser, for this web address. The phone app, and other communities' web " +
-          'addresses, keep their own copy. Write your 12 words down first if you use them anywhere else.'
-        : "Your key leaves this browser, for this web address. The phone app, and other communities' web addresses, " +
-          'keep their own copy.';
-}
+// ── What the web app says beside core's words (@beanpool/core delete-account.ts) ─────────────────────────────────
 
 /**
- * Under {@link webLastCommunityLine}: a copy at BeanPool's key vault, which only the phone app makes, stays. It is removed in
+ * At the last community: a copy at BeanPool's key vault, which only the phone app makes, stays. It is removed in
  * the phone app's "Where your account can be brought back from", whose list asks the vault whatever the community's rule
  * (apps/native/utils/delete-here.ts VAULT_COPIES_REMOVE_PATH, review of #3369): Account Protection's Disconnect reaches the
  * vault's copy only at a community whose rule is the vault's. Each step is the phone's own word for it.
@@ -228,13 +210,3 @@ export const WEB_VAULT_COPY_LINE =
     "If the phone app put a copy of your key in BeanPool's key vault, when you linked a sign-in there, deleting here " +
     "doesn't remove it. Remove it in the phone app first: Settings → Account Protection → Where your account can be " +
     'brought back from → Remove.';
-
-/** The node did not delete the account: nothing in this browser changed. */
-export function webDeleteFailedLine(reason: string): string {
-    return `${reason} Nothing was removed from this browser: your key is still here.`;
-}
-
-/** The node deleted the account, but this browser could not be cleared. */
-export function webDeletedButLine(reason: string): string {
-    return `Your account was deleted, but this browser couldn't be cleared (${reason}). Use Sign out of this browser to finish.`;
-}

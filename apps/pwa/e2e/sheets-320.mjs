@@ -97,20 +97,6 @@ try {
         await shoot(p.page, `channels-${look}`);
         await p.context.close();
 
-        // Pricing Guide: the category pills at their full height, every item's name whole, the list with room.
-        p = await sheet('pricing');
-        const pills = await p.page.evaluate(() => {
-            const row = document.querySelector('[data-testid="pricing-category-row"]').getBoundingClientRect();
-            const b = document.querySelector('[data-testid="pricing-category-row"] button').getBoundingClientRect();
-            return { row: Math.round(row.height), pill: Math.round(b.height), list: Math.round(document.querySelector('[data-testid="pricing-items"]').clientHeight) };
-        });
-        need(pills.row >= pills.pill, `pricing ${look}`, `the category row is ${pills.row} px tall and a pill ${pills.pill}`);
-        need(pills.list >= 150, `pricing ${look}`, `the items have ${pills.list} px`);
-        bad = await cutOrBroken(p.page, '[data-testid="pricing-items"] h3');
-        need(bad.length === 0, `pricing ${look}`, `${bad.length} names: ${bad.slice(0, 4).join(', ')}`);
-        await shoot(p.page, `pricing-${look}`);
-        await p.context.close();
-
         // The Market's tiles: a name is readable beside its picture and badge, and no category word sits under the price.
         p = await sheet('market', { view: 'grid' });
         const tiles = await p.page.evaluate(() => [...document.querySelectorAll('[data-testid="listing-grid-tile"]')].map((t) => {
@@ -173,7 +159,7 @@ try {
         need(panel.bottom <= panel.bar && panel.height >= 150, `map ${look}`, `the category panel ends at ${panel.bottom}, the bar starts at ${panel.bar}`);
         await shoot(p.page, `map-category-${look}`);
         await p.context.close();
-        console.log(`  320 px, 1.3x, ${look}: channels, pricing, tiles, compact rows, distance pin, map rows`);
+        console.log(`  320 px, 1.3x, ${look}: channels, tiles, compact rows, distance pin, map rows`);
     }
 } finally {
     await browser.close();

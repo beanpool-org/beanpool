@@ -40,7 +40,7 @@ import type { SealedShare } from '@beanpool/core';
 import { clearDB, seedDmPinsBeforeLeaving, seedDmPinsHere } from '../db';
 import { signOutOfThisPhone } from '../account-leaves-phone';
 import {
-    deleteAccountHere, finishLastDelete, lastCommunityLine, planDelete, vaultCopyStaysLine, type DeleteOutcome,
+    deleteAccountHere, finishLastDelete, planDelete, vaultCopyStaysLine, type DeleteOutcome,
 } from '../delete-here';
 import { draftIdentity, importIdentity, loadIdentity, type BeanPoolIdentity } from '../identity';
 import { SAVED_NODES_STORE_KEY, vaultCopyKnownStoreKey } from '../storage-keys';

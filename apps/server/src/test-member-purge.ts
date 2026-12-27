@@ -11,6 +11,8 @@
  * 7. Callsign becomes available for new members to claim.
  * 8. Re-purging an already pruned member is idempotent.
  * 9. Cryptographically signed POST /api/member/purge HTTP endpoint executes end-to-end.
+ * 10. A refusal answers 400 in a plain sentence and deletes nothing; a server fault answers 500, never 400, so no app takes
+ *     it for a no (core delete-account.ts readDeleteAnswer; account safety slice AS3).
  */
 
 // Self-signed cert in LAN mode → relax TLS verification for the test client.
@@ -22,6 +24,7 @@ import { db } from './db/db.js';
 import { putPushTokenRow } from './services/push-token-seal.js';
 import { ledger } from './engine/ledger.js';
 import { wrapCreatePost } from './post-test-helper.js';
+import { readDeleteAnswer } from '@beanpool/core';
 import { initStateEngine, seedGenesisMember, generateInvite, redeemInvite, createPost as rawCreatePost, updateProfile, purgeMemberSelf, getBalance, getMember, isCallsignAvailable, getCommonsBalance, runLedgerAudit, transfer, payFromCommons } from './state-engine.js';
 const createPost = wrapCreatePost(rawCreatePost);
 import { initTls } from './services/tls.js';
@@ -199,28 +202,56 @@ async function runTests() {
         return signRequest(privKey, canonical);
     }
 
-    const ts = Date.now();
-    const nonce = crypto.randomBytes(16).toString('hex');
-    const bodyObj = { action: 'purge_account' };
-    const bodyStr = JSON.stringify(bodyObj);
-    const signature = signPayload('POST', '/api/member/purge', ts, nonce, bodyStr, dave.privateKey);
+    /** Delete my account, as an app sends it, signed by `who`. */
+    function purgeAs(who: { pubKeyHex: string; privateKey: crypto.KeyObject }): Promise<Response> {
+        const ts = Date.now();
+        const nonce = crypto.randomBytes(16).toString('hex');
+        const bodyStr = JSON.stringify({ action: 'purge_account' });
+        return fetch(`https://localhost:${port}/api/member/purge`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Public-Key': who.pubKeyHex,
+                'X-Signature': signPayload('POST', '/api/member/purge', ts, nonce, bodyStr, who.privateKey),
+                [SIGNED_FOR_HEADER]: signedForHost(),
+                'X-Timestamp': String(ts),
+                'X-Nonce': nonce,
+            },
+            body: bodyStr,
+        });
+    }
+    const statusOf = (pk: string) => (db.prepare('SELECT status FROM members WHERE public_key = ?').get(pk) as any)?.status;
 
-    const res = await fetch(`https://localhost:${port}/api/member/purge`, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-Public-Key': dave.pubKeyHex,
-            'X-Signature': signature,
-            [SIGNED_FOR_HEADER]: signedForHost(),
-            'X-Timestamp': String(ts),
-            'X-Nonce': nonce,
-        },
-        body: bodyStr,
-    });
+    // 10. The refusals, over HTTP, each read by the rule both apps share: a no in plain words, and the account still there.
+    db.prepare(`INSERT INTO settlements (key, direction, peer_id, buyer_pubkey, seller_pubkey, amount_c, fee_c, state)
+                VALUES ('dave-pays', 'outbound', 'riverside', ?, 'someone-there', ?, 0, 'committed')`).run(dave.pubKeyHex, hc(5));
+    const refusals: [who: typeof dave, words: string, what: string][] = [
+        [dave, 'A payment between communities is still going through. Try again when it has finished.', 'a payment between communities on its way'],
+        [admin, "You are this community's only owner. Make someone else an owner first.", 'the only owner'],
+    ];
+    for (const [who, words, what] of refusals) {
+        const refused = await purgeAs(who);
+        const answer = readDeleteAnswer(refused.status, await refused.json());
+        assert(refused.status === 400 && answer.kind === 'refused' && answer.reason === words, `${what}: refused in plain words (${refused.status} ${JSON.stringify(answer)})`);
+        assert(statusOf(who.pubKeyHex) === 'active', `${what}: nothing was deleted`);
+    }
+    db.prepare("DELETE FROM settlements WHERE key = 'dave-pays'").run();
 
+    // A fault on the way is no refusal: 500, in general words, read by both apps as "can't tell".
+    db.exec("CREATE TEMP TRIGGER purge_fault BEFORE UPDATE OF status ON members BEGIN SELECT RAISE(ABORT, 'made up by the test'); END");
+    const faulted = await purgeAs(dave);
+    const faultBody = await faulted.json() as any;
+    db.exec('DROP TRIGGER purge_fault');
+    assert(faulted.status === 500 && readDeleteAnswer(faulted.status, faultBody).kind === 'unreadable', `a server fault is not a refusal (${faulted.status})`);
+    assert(faultBody.error === 'Something went wrong on the server. Please try again.', `and says nothing of the database (${faultBody.error})`);
+    assert(statusOf(dave.pubKeyHex) === 'active', 'the fault rolled the delete back');
+
+    const res = await purgeAs(dave);
     assert(res.status === 200, 'POST /api/member/purge returned 200 OK');
     const json = await res.json() as any;
     assert(json.ok === true, 'Response payload contains ok: true');
+    const again = await purgeAs(dave);
+    assert(readDeleteAnswer(again.status, await again.json()).kind === 'deleted', 'asked again, for an answer that was lost: still a yes');
 
     const daveRow = db.prepare("SELECT * FROM members WHERE public_key = ?").get(dave.pubKeyHex) as any;
     assert(daveRow?.status === 'pruned', 'Dave account was pruned via HTTP endpoint');

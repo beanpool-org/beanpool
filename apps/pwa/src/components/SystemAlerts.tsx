@@ -119,13 +119,15 @@ export interface SystemAlertsProps {
     isGuest?: boolean | null;
     /** Each alert as it is shown, or closed unread by "Close all": the app reads the member's standing again after a pause or a lift. */
     onShown?: (alert: ShownAlert) => void;
+    /** A delete is up (DeleteRunDialog), which has the screen, the keys and the focus: alerts wait their turn behind it. */
+    held?: boolean;
     /** For tests: the gap between two reads of the kept notices. */
     rereadGapMs?: number;
     /** For tests: how long the buttons ignore a press after an alert (or Close all) appears or a letter is typed. */
     pressGuardMs?: number;
 }
 
-export function SystemAlerts({ memberPubkey, isGuest, onShown, rereadGapMs = REREAD_GAP_MS, pressGuardMs = PRESS_GUARD_MS }: SystemAlertsProps) {
+export function SystemAlerts({ memberPubkey, isGuest, onShown, held = false, rereadGapMs = REREAD_GAP_MS, pressGuardMs = PRESS_GUARD_MS }: SystemAlertsProps) {
     const [queue, setQueue] = useState<ShownAlert[]>([]);
     /** Every kept copy queued or shown for this member in this tab: never queued twice. */
     const known = useRef(new Set<string>());
@@ -197,7 +199,7 @@ export function SystemAlerts({ memberPubkey, isGuest, onShown, rereadGapMs = RER
         if (ids.length > 0) markSeen(ids);
     };
 
-    const head = queue[0];
+    const head = held ? undefined : queue[0];
     const showing = !!head;
     /** More than one waiting: the "1 of" count above Acknowledge, and Close all below it. */
     const several = queue.length > 1;

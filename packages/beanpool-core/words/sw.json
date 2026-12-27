@@ -4034,6 +4034,10 @@
     "one": "Unalipa maharagwe {n}. Yanashikiliwa kwa amana hadi useme kazi imekamilika. Kisha {name} anapokea {net}. Ada ya soko ya {rate} huenda kwenye Mali za Pamoja.",
     "other": "Unalipa maharagwe {n}. Yanashikiliwa kwa amana hadi useme kazi imekamilika. Kisha {name} anapokea {net}. Ada ya soko ya {rate} huenda kwenye Mali za Pamoja."
   },
+  "Checking your other communities on this phone…": "Inakagua jumuiya zako zingine kwenye simu hii…",
+  "{items} and {last}": "{items} na {last}",
+  "Holiday Mode": "Hali ya Likizo",
+  "Not deleted": "Haijafutwa",
   "or all for {n} Bean|or all for {n} Beans": {
     "one": "au zote kwa Maharagwe {n}",
     "other": "au zote kwa Maharagwe {n}"

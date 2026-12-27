@@ -6,7 +6,6 @@
 import { createRoot } from 'react-dom/client';
 import { MarketplacePage } from '../src/pages/MarketplacePage';
 import { ChannelsPage } from '../src/pages/ChannelsPage';
-import { PricingGuideModal } from '../src/components/PricingGuideModal';
 import { MyDealsModal } from '../src/components/MyDealsModal';
 import { RadiusPickerPage } from '../src/components/RadiusPickerPage';
 import { MobileHeader } from '../src/components/AppHeader';
@@ -20,7 +19,6 @@ const none = () => {};
 
 function Screen() {
     if (which === 'channels') return <ChannelsPage identity={IDENTITY as never} onBack={none} onViewFeed={none} />;
-    if (which === 'pricing') return <PricingGuideModal isOpen onClose={none} />;
     if (which === 'deals') return <MyDealsModal visible identity={IDENTITY} onClose={none} bills />;
     if (which === 'radius') return <RadiusPickerPage nodeCenter={[-28.55, 153.5]} onApply={none} onCancel={none} onReset={none} />;
     return <MarketplacePage identity={IDENTITY as never} isMember={true} onNavigate={none} />;

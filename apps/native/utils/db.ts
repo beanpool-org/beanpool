@@ -3349,13 +3349,13 @@ async function askNodeForTransactions(database: SQLite.SQLiteDatabase, anchorUrl
 /** A ledger account of the node's own (a hold, a project's wallet, another community, the Commons), which core names. */
 const isNodeLedgerAccount = (key: string) => key === 'COMMONS_POOL' || /^(?:escrow|project|bridge)_/.test(key);
 
-/** One account as the node said it, kept: whether that changed anything. A name the node no longer gives is kept as last read. */
+/** One account as the node said it, kept: whether that changed anything. A name the node no longer gives (the enterprise was removed) goes. */
 async function keepLedgerAccount(database: SQLite.SQLiteDatabase, key: string, enterprise: { name?: unknown } | null): Promise<boolean> {
     const name = typeof enterprise?.name === 'string' && enterprise.name.trim() ? enterprise.name : null;
     const kept = await database.runAsync(
         `INSERT INTO ledger_accounts (public_key, enterprise, name) VALUES (?, ?, ?)
-         ON CONFLICT(public_key) DO UPDATE SET enterprise = excluded.enterprise, name = COALESCE(excluded.name, name)
-         WHERE enterprise != excluded.enterprise OR (excluded.name IS NOT NULL AND name IS NOT excluded.name)`,
+         ON CONFLICT(public_key) DO UPDATE SET enterprise = excluded.enterprise, name = excluded.name
+         WHERE enterprise != excluded.enterprise OR name IS NOT excluded.name`,
         [key, enterprise ? 1 : 0, name]
     );
     return kept.changes > 0;

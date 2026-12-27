@@ -8,7 +8,7 @@ import { DatabaseSync } from 'node:sqlite';
 // from the phone's real schema in an in-memory SQLite.
 
 const sql = new DatabaseSync(':memory:');
-// expo-sqlite ignores a bound value with no `?` to go to (getTransactions binds the key seven times for five); node:sqlite throws.
+// expo-sqlite ignores a bound value with no `?` to go to (some reads in db.ts bind more than they use); node:sqlite throws.
 const params = (q: string, p: unknown) => ((p === undefined ? [] : Array.isArray(p) ? p : [p]) as any[]).slice(0, (q.match(/\?/g) ?? []).length);
 const adapter = {
     runAsync: vi.fn(async (q: string, p?: unknown) => {
@@ -118,9 +118,9 @@ describe("the phone's Ledger names an enterprise", () => {
         });
         await applyDelta({ transactions: [row('t1', EGGS, { name: 'Riverside Farm' })] });
         expect((await names()).t1).toEqual(['Riverside Farm', true]);
-        // Removed from the community since: the name it had is kept.
+        // Removed from the community since: the node gives no name, so the phone holds none either, as on the web.
         await applyDelta({ transactions: [row('t1', EGGS, { name: null })] });
-        expect((await names()).t1).toEqual(['Riverside Farm', true]);
+        expect((await names()).t1).toEqual([null, true]);
     });
 
     it('an older node says nothing with the row: the phone asks by key, once, and only for accounts no list names', async () => {

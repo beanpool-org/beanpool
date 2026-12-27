@@ -4060,7 +4060,7 @@
     "one": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡിലുള്ള {n} നീക്കം ചെയ്യൽ",
     "other": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡിലുള്ള {n} നീക്കം ചെയ്യലുകൾ"
   },
-  "the node restarted after an unclean shutdown": "പ്രതീക്ഷിക്കാത്ത തകരാറിന് ശേഷം നോഡ് പുനരാരംഭിച്ചു",
+  "your community's server restarted after an unclean shutdown": "പ്രതീക്ഷിക്കാത്ത തകരാറിന് ശേഷം നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ സെർവർ പുനരാരംഭിച്ചു",
   "{n} person asked to join|{n} people asked to join": {
     "one": "{n} വ്യക്തി ചേരാൻ അഭ്യർത്ഥിച്ചു",
     "other": "{n} ആളുകൾ ചേരാൻ അഭ്യർത്ഥിച്ചു"

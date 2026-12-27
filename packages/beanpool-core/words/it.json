@@ -4064,7 +4064,7 @@
     "one": "{n} rimozione nel periodo di tolleranza di 7 giorni",
     "other": "{n} rimozioni nel periodo di tolleranza di 7 giorni"
   },
-  "the node restarted after an unclean shutdown": "il nodo si è riavviato dopo un arresto anomalo",
+  "your community's server restarted after an unclean shutdown": "il server della tua comunità si è riavviato dopo un arresto anomalo",
   "{n} person asked to join|{n} people asked to join": {
     "one": "{n} persona ha chiesto di unirsi",
     "other": "{n} persone hanno chiesto di unirsi"

@@ -4064,7 +4064,7 @@
     "one": "{n} expulsión en su periodo de gracia de 7 días",
     "other": "{n} expulsiones en su periodo de gracia de 7 días"
   },
-  "the node restarted after an unclean shutdown": "el nodo se reinició tras un apagado incorrecto",
+  "your community's server restarted after an unclean shutdown": "el servidor de tu comunidad se reinició tras un apagado incorrecto",
   "{n} person asked to join|{n} people asked to join": {
     "one": "{n} persona pidió unirse",
     "other": "{n} personas pidieron unirse"

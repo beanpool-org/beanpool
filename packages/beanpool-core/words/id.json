@@ -3865,7 +3865,7 @@
   "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
     "other": "{n} penghapusan dalam masa tenggang 7 hari"
   },
-  "the node restarted after an unclean shutdown": "node dimulai ulang setelah penutupan tidak wajar",
+  "your community's server restarted after an unclean shutdown": "server komunitasmu dimulai ulang setelah penutupan tidak wajar",
   "{n} person asked to join|{n} people asked to join": {
     "other": "{n} orang meminta bergabung"
   },

@@ -4064,7 +4064,7 @@
     "one": "{n}টি অপসারণ এর ৭ দিনের গ্রেস পিরিয়ডে",
     "other": "{n}টি অপসারণ তাদের ৭ দিনের গ্রেস পিরিয়ডে"
   },
-  "the node restarted after an unclean shutdown": "নোডটি অস্বাভাবিক শাটডাউনের পরে পুনরায় চালু হয়েছে",
+  "your community's server restarted after an unclean shutdown": "আপনার কমিউনিটির সার্ভার অস্বাভাবিক শাটডাউনের পরে পুনরায় চালু হয়েছে",
   "{n} person asked to join|{n} people asked to join": {
     "one": "{n} জন যোগ দেওয়ার অনুরোধ করেছেন",
     "other": "{n} জন যোগ দেওয়ার অনুরোধ করেছেন"

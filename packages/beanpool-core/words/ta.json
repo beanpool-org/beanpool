@@ -4060,7 +4060,7 @@
     "one": "அதன் 7 நாள் சலுகைக் காலத்தில் {n} நீக்கம்",
     "other": "அவற்றின் 7 நாள் சலுகைக் காலத்தில் {n} நீக்கங்கள்"
   },
-  "the node restarted after an unclean shutdown": "முறையற்ற பணிநிறுத்தத்திற்குப் பிறகு முனை மீண்டும் தொடங்கப்பட்டது",
+  "your community's server restarted after an unclean shutdown": "முறையற்ற பணிநிறுத்தத்திற்குப் பிறகு உங்கள் சமூகத்தின் சர்வர் மீண்டும் தொடங்கப்பட்டது",
   "{n} person asked to join|{n} people asked to join": {
     "one": "{n} நபர் சேரக் கேட்டுள்ளார்",
     "other": "{n} பேர் சேரக் கேட்டுள்ளனர்"

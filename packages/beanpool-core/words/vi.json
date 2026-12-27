@@ -3865,7 +3865,7 @@
   "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
     "other": "{n} trường hợp khai trừ trong thời gian ân hạn 7 ngày"
   },
-  "the node restarted after an unclean shutdown": "nút đã khởi động lại sau khi tắt đột ngột",
+  "your community's server restarted after an unclean shutdown": "máy chủ của cộng đồng bạn đã khởi động lại sau khi tắt đột ngột",
   "{n} person asked to join|{n} people asked to join": {
     "other": "{n} người đã xin tham gia"
   },

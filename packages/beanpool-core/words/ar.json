@@ -4852,7 +4852,7 @@
     "many": "{n} إزالة في فترة السماح البالغة 7 أيام",
     "other": "{n} إزالة في فترة السماح البالغة 7 أيام"
   },
-  "the node restarted after an unclean shutdown": "أعيد تشغيل العقدة بعد إيقاف تشغيل غير سليم",
+  "your community's server restarted after an unclean shutdown": "أعيد تشغيل خادم مجتمعك بعد إيقاف تشغيل غير سليم",
   "{n} person asked to join|{n} people asked to join": {
     "zero": "{n} شخص طلب الانضمام",
     "one": "شخص واحد طلب الانضمام",

@@ -4064,7 +4064,7 @@
     "one": "uondoaji {n} katika kipindi chake cha neema cha siku 7",
     "other": "uondoaji {n} katika vipindi vyao vya neema vya siku 7"
   },
-  "the node restarted after an unclean shutdown": "nodi ilianzishwa tena baada ya kuzimwa isivyo sahihi",
+  "your community's server restarted after an unclean shutdown": "seva ya jumuiya yako ilianzishwa tena baada ya kuzimwa isivyo sahihi",
   "{n} person asked to join|{n} people asked to join": {
     "one": "Mtu {n} ameomba kujiunga",
     "other": "Watu {n} wameomba kujiunga"

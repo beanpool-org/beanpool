@@ -4064,7 +4064,7 @@
     "one": "{n} απομάκρυνση στην 7ήμερη περίοδο χάριτος",
     "other": "{n} απομακρύνσεις στην 7ήμερη περίοδο χάριτος"
   },
-  "the node restarted after an unclean shutdown": "ο κόμβος επανεκκινήθηκε μετά από μη ομαλό τερματισμό",
+  "your community's server restarted after an unclean shutdown": "ο διακομιστής της κοινότητάς σας επανεκκινήθηκε μετά από μη ομαλό τερματισμό",
   "{n} person asked to join|{n} people asked to join": {
     "one": "{n} άτομο ζήτησε να συμμετάσχει",
     "other": "{n} άτομα ζήτησαν να συμμετάσχουν"

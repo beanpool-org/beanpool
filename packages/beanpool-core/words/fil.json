@@ -4064,7 +4064,7 @@
     "one": "{n} pag-alis sa 7-araw na palugit nito",
     "other": "{n} pag-alis sa 7-araw na palugit nito"
   },
-  "the node restarted after an unclean shutdown": "nag-restart ang node pagkatapos ng hindi maayos na shutdown",
+  "your community's server restarted after an unclean shutdown": "nag-restart ang server ng komunidad mo pagkatapos ng hindi maayos na shutdown",
   "{n} person asked to join|{n} people asked to join": {
     "one": "{n} tao ang humiling na sumali",
     "other": "{n} tao ang humiling na sumali"

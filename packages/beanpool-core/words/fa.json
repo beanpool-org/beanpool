@@ -4064,7 +4064,7 @@
     "one": "{n} اخراج در دوره مهلت ۷ روزه خود",
     "other": "{n} اخراج در دوره مهلت ۷ روزه خود"
   },
-  "the node restarted after an unclean shutdown": "گره پس از خاموش شدن نامناسب دوباره راه‌اندازی شد",
+  "your community's server restarted after an unclean shutdown": "سرور جامعه شما پس از خاموش شدن نامناسب دوباره راه‌اندازی شد",
   "{n} person asked to join|{n} people asked to join": {
     "one": "{n} نفر درخواست پیوستن داد",
     "other": "{n} نفر درخواست پیوستن دادند"

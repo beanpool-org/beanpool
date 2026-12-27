@@ -2090,7 +2090,7 @@ describe('Welcome says where you are and who brought you, by core\'s one rule (D
 describe('Needs you: the lines the node writes are worded in the member\'s language from its facts (walk of 1.4.11)', () => {
     const items = [
         {
-            kind: 'admin' as const, count: 3, accent: true, label: '1 report to review, the node restarted after an unclean shutdown and this server has alerts: 1',
+            kind: 'admin' as const, count: 3, accent: true, label: '1 report to review, your community\'s server restarted after an unclean shutdown and this server has alerts: 1',
             target: { to: 'admin' as const, section: 'moderation' as never }, decisions: true,
             queue: [{ kind: 'reports', count: 1, label: 'Reports to review' }, { kind: 'unclean_shutdown', count: 1, label: 'x' }, { kind: 'server_alert', count: 1, label: 'This server has alerts' }],
         },
@@ -2099,7 +2099,7 @@ describe('Needs you: the lines the node writes are worded in the member\'s langu
     const catalog = (dir: string, lang: string) => JSON.parse(readFileSync(resolve(__dirname, dir, `${lang}.json`), 'utf8'));
 
     const WORDED = {
-        de: ['1 Meldung zu prüfen, der Knoten wurde nach einem unsauberen Herunterfahren neu gestartet und dieser Server hat Warnungen: 1', '1 neue Zeile in Working bee'],
+        de: ['1 Meldung zu prüfen, der Server deiner Community wurde nach einem unsauberen Herunterfahren neu gestartet und dieser Server hat Warnungen: 1', '1 neue Zeile in Working bee'],
     } as const;
     it.each(['de', 'hi'] as const)('%s: no English left', (lang) => {
         setLanguage(lang, [catalog('../../words', lang), catalog('../../../../packages/beanpool-core/words', lang)]);
@@ -2119,7 +2119,7 @@ describe('Needs you: the lines the node writes are worded in the member\'s langu
 
     it('English: the same sentences the node wrote; a node that sends no facts keeps its own', () => {
         expect(mergeNeeds(items, localNeeds(ME, NOW, [], []), NOW).map(e => e.label))
-            .toEqual(['1 report to review, the node restarted after an unclean shutdown and this server has alerts: 1', '1 new line in Working bee']);
+            .toEqual(['1 report to review, your community\'s server restarted after an unclean shutdown and this server has alerts: 1', '1 new line in Working bee']);
         const bare = items.map(({ queue: _q, name: _n, lines: _l, ...rest }) => rest);
         expect(mergeNeeds(bare, localNeeds(ME, NOW, [], []), NOW).map(e => e.label)).toEqual(items.map(i => i.label));
     });

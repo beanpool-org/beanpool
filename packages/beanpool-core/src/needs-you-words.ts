@@ -29,7 +29,7 @@ export function adminQueueItemWords(i: AdminQueueCount, node: AdminQueueCommunit
             ? tn(n, '{n} emergency suspension in its 7 days', '{n} emergency suspensions in their 7 days')
             : tn(n, '{n} emergency suspension the community is voting on', '{n} emergency suspensions the community is voting on');
         case 'removals': return tn(n, '{n} removal in its 7-day grace period', '{n} removals in their 7-day grace period');
-        case 'unclean_shutdown': return t('the node restarted after an unclean shutdown');
+        case 'unclean_shutdown': return t("your community's server restarted after an unclean shutdown");
         case 'standby': return t('your standby server needs attention');
         case 'server_alert': return t('this server has alerts: {n}', { n });
         case 'agent_suggestions': return t('suggestions from your AI assistant to approve: {n}', { n });

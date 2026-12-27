@@ -4064,7 +4064,7 @@
     "one": "{n} برطرفی اپنی 7 روزہ رعایتی مدت میں",
     "other": "{n} برطرفیاں اپنی 7 روزہ رعایتی مدت میں"
   },
-  "the node restarted after an unclean shutdown": "غیر متوقع بندش کے بعد نوڈ دوبارہ شروع ہوا",
+  "your community's server restarted after an unclean shutdown": "غیر متوقع بندش کے بعد آپ کی کمیونٹی کا سرور دوبارہ شروع ہوا",
   "{n} person asked to join|{n} people asked to join": {
     "one": "{n} شخص نے شامل ہونے کی درخواست کی",
     "other": "{n} لوگوں نے شامل ہونے کی درخواست کی"

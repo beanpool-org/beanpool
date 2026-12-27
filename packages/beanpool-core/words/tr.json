@@ -4064,7 +4064,7 @@
     "one": "7 günlük ek süresindeki {n} çıkarma",
     "other": "7 günlük ek sürelerindeki {n} çıkarma"
   },
-  "the node restarted after an unclean shutdown": "düğüm düzensiz bir kapanmanın ardından yeniden başlatıldı",
+  "your community's server restarted after an unclean shutdown": "topluluğunun sunucusu düzensiz bir kapanmanın ardından yeniden başlatıldı",
   "{n} person asked to join|{n} people asked to join": {
     "one": "{n} kişi katılmak istedi",
     "other": "{n} kişi katılmak istedi"

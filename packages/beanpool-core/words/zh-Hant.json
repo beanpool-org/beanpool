@@ -3865,7 +3865,7 @@
   "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
     "other": "{n} 起除名處於7天寬限期內"
   },
-  "the node restarted after an unclean shutdown": "節點在非正常關閉後重新啟動",
+  "your community's server restarted after an unclean shutdown": "你社群的伺服器在非正常關閉後重新啟動",
   "{n} person asked to join|{n} people asked to join": {
     "other": "{n} 人申請加入"
   },

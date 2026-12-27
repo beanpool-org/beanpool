@@ -4064,7 +4064,7 @@
     "one": "{n} Ausschluss in der 7-tägigen Nachfrist",
     "other": "{n} Ausschlüsse in der 7-tägigen Nachfrist"
   },
-  "the node restarted after an unclean shutdown": "der Knoten wurde nach einem unsauberen Herunterfahren neu gestartet",
+  "your community's server restarted after an unclean shutdown": "der Server deiner Community wurde nach einem unsauberen Herunterfahren neu gestartet",
   "{n} person asked to join|{n} people asked to join": {
     "one": "{n} Person hat den Beitritt angefragt",
     "other": "{n} Personen haben den Beitritt angefragt"

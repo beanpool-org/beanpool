@@ -4462,7 +4462,7 @@
     "many": "{n} вилучень протягом 7-денного пільгового періоду",
     "other": "{n} вилучення протягом 7-денного пільгового періоду"
   },
-  "the node restarted after an unclean shutdown": "вузол перезапустився після аварійного вимкнення",
+  "your community's server restarted after an unclean shutdown": "сервер вашої спільноти перезапустився після аварійного вимкнення",
   "{n} person asked to join|{n} people asked to join": {
     "one": "{n} людина запитала вступ",
     "few": "{n} людини запитали вступ",

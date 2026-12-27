@@ -3865,7 +3865,7 @@
   "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
     "other": "7일 유예 기간 중인 제명 {n}건"
   },
-  "the node restarted after an unclean shutdown": "비정상 종료 후 노드가 다시 시작되었습니다",
+  "your community's server restarted after an unclean shutdown": "비정상 종료 후 커뮤니티의 서버가 다시 시작되었습니다",
   "{n} person asked to join|{n} people asked to join": {
     "other": "{n}명이 가입을 신청했어요"
   },

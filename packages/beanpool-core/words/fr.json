@@ -4063,7 +4063,7 @@
     "one": "{n} exclusion dans sa période de grâce de 7 jours",
     "other": "{n} exclusions dans leur période de grâce de 7 jours"
   },
-  "the node restarted after an unclean shutdown": "le nœud a redémarré après une interruption inattendue",
+  "your community's server restarted after an unclean shutdown": "le serveur de votre communauté a redémarré après une interruption inattendue",
   "{n} person asked to join|{n} people asked to join": {
     "one": "{n} personne a demandé à rejoindre",
     "other": "{n} personnes ont demandé à rejoindre"

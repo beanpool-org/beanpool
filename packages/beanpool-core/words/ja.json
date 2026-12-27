@@ -3865,7 +3865,7 @@
   "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
     "other": "7日間の猶予期間中の追放{n}件"
   },
-  "the node restarted after an unclean shutdown": "異常終了後にノードが再起動しました",
+  "your community's server restarted after an unclean shutdown": "異常終了後にコミュニティのサーバーが再起動しました",
   "{n} person asked to join|{n} people asked to join": {
     "other": "{n}人が参加を申請しました"
   },

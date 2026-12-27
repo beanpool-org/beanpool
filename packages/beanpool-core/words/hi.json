@@ -4064,7 +4064,7 @@
     "one": "अपनी 7-दिवसीय छूट अवधि में {n} निष्कासन",
     "other": "अपनी 7-दिवसीय छूट अवधि में {n} निष्कासन"
   },
-  "the node restarted after an unclean shutdown": "असामान्य शटडाउन के बाद नोड पुनः आरंभ हुआ",
+  "your community's server restarted after an unclean shutdown": "असामान्य शटडाउन के बाद आपके समुदाय का सर्वर पुनः आरंभ हुआ",
   "{n} person asked to join|{n} people asked to join": {
     "one": "{n} व्यक्ति ने जुड़ने का अनुरोध किया",
     "other": "{n} लोगों ने जुड़ने का अनुरोध किया"

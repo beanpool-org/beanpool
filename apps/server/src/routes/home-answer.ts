@@ -677,7 +677,7 @@ function adminItemInWords(i: Pick<AdminQueueItem, 'kind' | 'count' | 'label'>, d
             ? (n === 1 ? '1 emergency suspension in its 7 days' : `${n} emergency suspensions in their 7 days`)
             : `${plural(n, 'emergency suspension', 'emergency suspensions')} the community is voting on`;
         case 'removals': return n === 1 ? '1 removal in its 7-day grace period' : `${n} removals in their 7-day grace period`;
-        case 'unclean_shutdown': return 'the node restarted after an unclean shutdown';
+        case 'unclean_shutdown': return "your community's server restarted after an unclean shutdown";
         case 'agent_suggestions': return `${plural(n, 'suggestion', 'suggestions')} from your AI assistant to approve`;
         case 'knocks': return n === 1 ? '1 person asked to join' : `${n} people asked to join`;
         default: return `${i.label.charAt(0).toLowerCase()}${i.label.slice(1)}: ${n}`;

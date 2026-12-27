@@ -120,7 +120,6 @@
         "Your node did not send a sign-in nonce.",
         "Your node does not accept {provider} sign-in.",
         "Your node would not start a sign-in ({status}): {reason}",
-        "the node restarted after an unclean shutdown",
         "{bond} Open to members who have completed a trade, and to node admins. Open for 7 days. Closes and executes automatically.",
         "{name} has recorded no node activity for 30+ days. More than half of the other collaborators saying yes moves the leader role. Each proposal is open for 14 days. If the leader returns first, the proposal closes.",
         "{name} has recorded no node activity for 30+ days. More than half of the other keepers saying yes moves the lead role. Each proposal is open for 14 days. If the lead returns first, the proposal closes.",

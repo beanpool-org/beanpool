@@ -251,7 +251,7 @@ const FLOOR = [
     listing(1, { price_c: 0, title: 'A box of lemons', authorCallsign: 'Marianne Featherstonehaugh-Wetherby', repeatable: true }),
     listing(2, { price_c: 25000, authorPublicKey: IDENTITY.publicKey, authorCallsign: 'Ana', authorFoundingNeeded: true }),
     listing(3, { photos: [], authorBannerUrl: '/assets/header-bg.png', authorCallsign: "Damo's Sourdough Enterprise", title: 'Sourdough' }),
-    listing(4, { id: 'r-event', type: 'event', category: 'events', price_c: 0, title: 'Byron Bay Twilight Market - Every Saturday', eventStartAt: SOON.toISOString(), eventEndAt: new Date(SOON.getTime() + 2 * 3_600_000).toISOString(), eventState: 'scheduled', eventPlaceName: 'Railway Park, Jonson Street', goingCount: 4, interestedCount: 2 }),
+    listing(4, { id: 'r-event', type: 'event', category: 'events', price_c: 0, title: 'Riverside Twilight Market - Every Saturday', eventStartAt: SOON.toISOString(), eventEndAt: new Date(SOON.getTime() + 2 * 3_600_000).toISOString(), eventState: 'scheduled', eventPlaceName: 'Railway Park, Jonson Street', goingCount: 4, interestedCount: 2 }),
     listing(5, { id: 'r-poll', type: 'poll', category: 'community', price_c: 0, photos: [], title: 'What would make trading here easier for you this month?', pollClosesAt: SOON.toISOString(), totalVotes: 5, pollOptions: [{ id: 'a', text: 'Better matches', votes: 3, percentage: 60 }, { id: 'b', text: 'More events', votes: 2, percentage: 40 }] }),
 ].map((p) => ({ ...p, lat: HERE.lat + 0.011, lng: HERE.lng }));
 

@@ -15,6 +15,7 @@ vi.mock('react-native', () => {
         createElement(tag, { 'data-testid': testID, 'aria-label': accessibilityLabel, onClick: onPress, disabled, 'data-lines': numberOfLines }, children);
     return {
         View: el('div'), Text: el('span'), Pressable: el('button'), ActivityIndicator: () => null, ScrollView: el('div'),
+        useWindowDimensions: () => ({ width: 400, height: 800, scale: 2, fontScale: 1 }),
         Platform: { OS: 'android' }, Alert: { alert: vi.fn() }, StyleSheet: { create: <T,>(s: T) => s },
     };
 });

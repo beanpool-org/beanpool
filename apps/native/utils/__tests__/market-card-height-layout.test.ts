@@ -379,9 +379,11 @@ describe('an event in the list is the Offer card, and its own height', () => {
         expect(new Set(heightsAcross(card)).size).toBe(1);
         const l = lay(569);
         console.log(`event card ${l.height(card)} dp, Offer card ${l.height(offer)} dp at 320 x 1.3`);
-        expect(l.height(card)).toBeLessThanOrEqual(210);
-        // No more than two of its loud lines (20 dp at 1x) taller than the Offer card beside it.
-        expect(l.height(card) - l.height(offer)).toBeLessThanOrEqual(2 * 20 * 1.3);
+        // Its own height, which SM3 left alone: 202.5 dp (the bound was 210).
+        expect(l.height(card)).toBeLessThanOrEqual(203);
+        // No more than three of its loud lines (20 dp at 1x) taller than the Offer card beside it: it was two, and at the floor
+        // the Offer's card is now the short one (no category chip, no stars, the badge a picture), so it is the Offer that shrank.
+        expect(l.height(card) - l.height(offer)).toBeLessThanOrEqual(3 * 20 * 1.3);
     });
 
     it('nothing on the card is wider than the card, and no button but the card itself', async () => {

@@ -9,7 +9,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, createElement, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { MARKET_CARD_SHELL, gridTextBlockHeight } from '@beanpool/core';
+import { MARKET_CARD_SHELL, formatDate, gridTextBlockHeight } from '@beanpool/core';
 
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -119,15 +119,26 @@ describe('the phone grid\'s poll row', () => {
         expect(onOpen).toHaveBeenCalledTimes(1);
     });
 
-    it('draws the header, the question (2 lines), every answer with its percentage, and the footer', async () => {
+    it('before the member\'s vote: every answer, with no percentage and no bar', async () => {
         await mount(createElement(PollGridTile, { post: poll(), onOpen: vi.fn(), fontScale: 1 }));
+        expect(answers()).toEqual(four.map(o => o.text));
+        expect(all('poll-grid-bar')).toHaveLength(0);
+        expect(all('poll-grid-pct')).toHaveLength(0);
+        // The room of "100% ✓" stays, so a vote does not change what fits.
+        expect(all('poll-grid-pct-room')).toHaveLength(4);
+    });
+
+    it('once voted: the header, the question (2 lines), every answer with its percentage, and the footer', async () => {
+        await mount(createElement(PollGridTile, { post: poll({ userVotedOptionId: 'b' }), onOpen: vi.fn(), fontScale: 1 }));
+        expect(all('poll-grid-bar')).toHaveLength(4);
         expect(q('poll-badge')!.textContent).toBe('🗳️ POLL');
-        expect(q('poll-status')!.textContent).toBe('Closes in 10d');
+        expect(q('poll-status')!.textContent).toBe(`Closes ${formatDate(new Date(poll().poll_closes_at as string), 'day-month')}`);
         expect(q('poll-author')!.textContent).toBe('Damo (The IT guy)');
         expect(q('poll-grid-question')!.getAttribute('data-lines')).toBe('2');
         expect(answers()).toEqual([
-            'Better matches with what people need100%', 'Faster responses when I post an offer0%',
-            'A clearer idea of what beans are worth0%', "Not sure yet. I'm still finding my feet0%",
+            'Better matches with what people need100%', 'A clearer idea of what beans are worth0%', "Not sure yet. I'm still finding my feet0%",
+            // answers() lists the member's own row last (its own testID).
+            'Faster responses when I post an offer0% ✓',
         ]);
         expect(q('poll-grid-summary')!.textContent).toBe('1 vote · Anonymous');
         expect(q('poll-grid-action-vote')!.textContent).toBe('Tap to vote ›');
@@ -222,7 +233,8 @@ describe('the phone grid\'s poll tile, voted in place', () => {
         await layAll(3 * 44 + 2 * 5.2);
         // The tile is no button now: its answers are, each named as the vote it casts, and the footer opens the poll.
         expect(tileOf('poll_short').tagName).toBe('DIV');
-        expect(buttons().map(b => b.getAttribute('aria-label'))).toEqual(['Vote: Saturday, 60%', 'Vote: Sunday, 40%', 'Vote: Either, 0%', 'Open poll: Market day?']);
+        expect(buttons().map(b => b.getAttribute('aria-label'))).toEqual(['Vote: Saturday', 'Vote: Sunday', 'Vote: Either', 'Open poll: Market day?']);
+        expect(all('poll-grid-bar')).toHaveLength(0);
         expect(buttons().slice(0, 3).every(b => b.getAttribute('data-role') === 'button')).toBe(true);
         // Each row a finger's press tall at least.
         for (const b of buttons().slice(0, 3)) expect(styleOf(b).minHeight).toBeGreaterThanOrEqual(44);
@@ -369,7 +381,7 @@ describe('the phone grid\'s poll tile, voted in place', () => {
         await layOut(presses + 10);
         expect(q('poll-grid-foot')).not.toBeNull();
         // The rows are still the buttons pressed, each a finger's press tall; nothing hid one behind "+N more".
-        expect(buttons().map(b => b.getAttribute('aria-label'))).toEqual(['Vote: Saturday, 60%', 'Vote: Sunday, 40%', 'Open poll: Market day?']);
+        expect(buttons().map(b => b.getAttribute('aria-label'))).toEqual(['Vote: Saturday', 'Vote: Sunday', 'Open poll: Market day?']);
         for (const b of buttons().slice(0, 2)) expect(styleOf(b).minHeight).toBeGreaterThanOrEqual(44);
         expect(q('poll-grid-more')).toBeNull();
         // The next press clears the refusal; the head and the question come back.

@@ -404,29 +404,31 @@ export function PollCard({ post, currentPubkey, onVoteSuccess, informal = false,
         const status = formatTimeRemaining();
         const action = pollShortCardWords({ closed: isClosed, answered: hasAnswered });
         return (
-            <Pressable
-                style={[shell.card, styles.card]}
-                onPress={onOpen}
-                accessibilityRole="button"
-                accessibilityLabel={[t('Poll: {title}', { title: livePost.title }), status, action].filter(Boolean).join(', ')}
-                testID="poll-short-card"
-            >
-                <View style={shell.chipRow}>
-                    {pinned && <CardChip shell={shell} role="pinned" label={t('📌 PINNED')} testID="pinned-chip" />}
-                    <CardChip shell={shell} role="poll" label={t('🗳️ POLL')} testID="poll-badge" />
-                </View>
-                <Text testID="poll-short-question" style={[shell.loud, styles.shortQuestion]} numberOfLines={2}>{livePost.title}</Text>
-                {informal && (
-                    <Text style={styles.informalNote} testID="poll-informal-note">
-                        {t('💬 {note}', { note: t(LINES.informal) })}
-                    </Text>
-                )}
-                {informal && decisionsPreview && <LocalCommunityMark variant="line" feature="decisions" text={t(LOCAL_COMMUNITY_LINES.poll)} />}
-                <View style={styles.shortFoot}>
-                    <Text testID="poll-status" style={shell.distance}>{status}</Text>
-                    <Text testID="poll-short-action" style={[shell.mark, styles.shortAction]}>{action}</Text>
-                </View>
-            </Pressable>
+            <View testID="poll-card">
+                <Pressable
+                    style={[shell.card, styles.card]}
+                    onPress={onOpen}
+                    accessibilityRole="button"
+                    accessibilityLabel={[t('Poll: {title}', { title: livePost.title }), status, action].filter(Boolean).join(', ')}
+                    testID="poll-short-card"
+                >
+                    <View style={shell.chipRow}>
+                        {pinned && <CardChip shell={shell} role="pinned" label={t('📌 PINNED')} testID="pinned-chip" />}
+                        <CardChip shell={shell} role="poll" label={t('🗳️ POLL')} testID="poll-badge" />
+                    </View>
+                    <Text testID="poll-short-question" style={[shell.loud, styles.shortQuestion]} numberOfLines={2}>{livePost.title}</Text>
+                    {informal && (
+                        <Text style={styles.informalNote} testID="poll-informal-note">
+                            {t('💬 {note}', { note: t(LINES.informal) })}
+                        </Text>
+                    )}
+                    {informal && decisionsPreview && <LocalCommunityMark variant="line" feature="decisions" text={t(LOCAL_COMMUNITY_LINES.poll)} />}
+                    <View style={styles.shortFoot}>
+                        <Text testID="poll-status" style={shell.distance}>{status}</Text>
+                        <Text testID="poll-short-action" style={[shell.mark, styles.shortAction]}>{action}</Text>
+                    </View>
+                </Pressable>
+            </View>
         );
     }
 

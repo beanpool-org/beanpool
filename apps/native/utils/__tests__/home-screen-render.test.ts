@@ -242,6 +242,7 @@ import { EDGE_DP } from '../arrange-drag';
 import { KNOCKS_STORE_KEY, NOTIFICATION_PERMISSION_STORE_KEY, homeAnswerStoreKey, homeHintStoreKey, homeLayoutPhoneOnlySentStoreKey, homeLayoutPhoneOnlyStoreKey, homeLayoutStoreKey, homeTipsStoreKey, homeWelcomePartStoreKey } from '../storage-keys';
 import { HOME_TIPS, localDay, skyToday, translateV1 } from '@beanpool/core';
 import { INTEREST_IDS, setLanguage, type UiLang } from '@beanpool/core';
+import { formatDate } from '@beanpool/core';
 import { LanguageProvider } from '../../components/LanguageProvider';
 import { AccessibilityInfo, Alert, AppState, DeviceEventEmitter } from 'react-native';
 import { HOME_SAFETY_POLL_MS, SKY_NO_PLACE_LINE, decideOnNode, mergeNeeds, type HomeAnswer } from '../home-cards';
@@ -5790,7 +5791,7 @@ describe('Home slice W5: the phone draws the cards\' real content (at 320 x 569 
         expect(card.textContent).toContain('Poll: Market on Sundays?');
         expect(document.querySelector('[data-testid="home-decide-all"]')).not.toBeNull();
         expect(document.querySelector('[data-testid="home-decide-d1"]')!.getAttribute('aria-label')).toBe('Compost bay. closes in 8 hours, Not yet. Opens Decide.');
-        expect(document.querySelector('[data-testid="home-decide-poll"]')!.getAttribute('aria-label')).toBe('Poll: Market on Sundays? closes tomorrow. Opens the poll.');
+        expect(document.querySelector('[data-testid="home-decide-poll"]')!.getAttribute('aria-label')).toBe(`Poll: Market on Sundays? Closes ${formatDate(new Date(now + 24 * H), 'day-month')}. Opens the poll.`);
 
         // Tapping decision opens Commons -> Decide
         Object.values(nav.router).forEach(f => f.mockClear());
@@ -6081,8 +6082,8 @@ describe('Home slice W5: the phone draws the cards\' real content (at 320 x 569 
         expect(document.querySelector('[data-testid="home-decide-all"]')).toBeNull();
         const pollRow = document.querySelector('[data-testid="home-decide-poll"]')!;
         expect(pollRow.getAttribute('aria-label')).not.toContain('Closes closes');
-        expect(pollRow.getAttribute('aria-label')).toContain('closes tomorrow');
-        expect(pollRow.getAttribute('aria-label')).toBe('Poll: Sunday market? closes tomorrow. Opens the poll.');
+        expect(pollRow.getAttribute('aria-label')).toContain(`Closes ${formatDate(new Date(now + 24 * H), 'day-month')}`);
+        expect(pollRow.getAttribute('aria-label')).toBe(`Poll: Sunday market? Closes ${formatDate(new Date(now + 24 * H), 'day-month')}. Opens the poll.`);
     });
 
     it('beans card: frozen member sees spending paused warning even when month is present', async () => {
@@ -6199,7 +6200,7 @@ describe('Home slice 4: a pinned row leads its card with 📌 (DESIGN-pinning-fa
             expect((document.body.textContent!.match(/📌/g) ?? []).length).toBe(3);
             // A screen reader hears the rows as it did.
             expect(byLabel('Offer: Sourdough. 12 Beans. Goods. Opens the listing.')).not.toBeNull();
-            expect(byLabel('Poll: Market on Sundays? closes in 9 days. Opens the poll.')).not.toBeNull();
+            expect(byLabel(`Poll: Market on Sundays? Closes ${formatDate(new Date(now + 9 * 24 * H), 'day-month')}. Opens the poll.`)).not.toBeNull();
         });
     }
 

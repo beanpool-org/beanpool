@@ -12,7 +12,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { MARKET_CARD_SHELL, MARKET_CHIP, POLL_BALLOT_SEALED } from '@beanpool/core';
+import { MARKET_CARD_SHELL, MARKET_CHIP, POLL_BALLOT_SEALED, formatDate } from '@beanpool/core';
 
 (globalThis as any).__DEV__ = false;
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
@@ -33,6 +33,7 @@ vi.mock('react-native', () => {
         return createElement(tag, attrs, children);
     };
     return {
+        useWindowDimensions: () => ({ width: 400, height: 800, scale: 2, fontScale: 1 }),
         Platform: { OS: 'android', select: (o: any) => o.android ?? o.default },
         View: el('div'), Text: el('span'), Pressable: el('button'), ScrollView: el('div'), ActivityIndicator: () => null,
         TextInput: ({ testID }: any) => createElement('input', { 'data-testid': testID }),
@@ -72,7 +73,7 @@ import { darkColors, lightColors } from '../../constants/colors';
 
 const ME = 'me';
 const DAY = 86_400_000;
-// "Closes in 11d" counts days on the calendar (closing-days.ts), so the close sits at noon eleven dates ahead: now + 11 days
+// "Closes 12 Feb" names the close's calendar day (closing-days.ts); the close sits at noon eleven dates ahead: now + 11 days
 // + 1 hour read as 12 days whenever the run fell in the last hour before midnight (CI at 23:xx UTC, 26 Dec 2026).
 const elevenDaysAtNoon = () => { const d = new Date(); d.setDate(d.getDate() + 11); d.setHours(12, 0, 0, 0); return d.toISOString(); };
 const poll = (extra: Record<string, unknown> = {}) => ({
@@ -113,14 +114,14 @@ describe('a poll in the compact view is a compact row that opens its page', () =
         expect(row, 'the row').not.toBeNull();
         expect(byTestId('poll-card'), 'not the card').toBeNull();
         expect(row.textContent).toContain('What would make trading on BeanPool easier for you?');
-        expect(byTestId('poll-status')!.textContent).toBe('Closes in 11d');
+        expect(byTestId('poll-status')!.textContent).toBe(`Closes ${formatDate(new Date(poll().poll_closes_at), 'day-month')}`);
         // The mark on its own line: the answer (which gives way), then the ✓ (which never does).
         expect(byTestId('poll-mark')!.textContent).toBe('Better matches between offers and needs ✓');
         const [answer, tick] = Array.from(byTestId('poll-mark')!.children);
         expect([answer.textContent, styleOf(answer).flexShrink, answer.getAttribute('data-lines')]).toEqual(['Better matches between offers and needs', 1, '1']);
         expect([tick.textContent, styleOf(tick).flexShrink, tick.getAttribute('data-lines')]).toEqual([' ✓', 0, '1']);
         expect(byTestId('poll-badge')!.textContent).toBe('🗳️ POLL');
-        expect(row.getAttribute('aria-label')).toBe('Poll: What would make trading on BeanPool easier for you?, Closes in 11d, Better matches between offers and needs ✓');
+        expect(row.getAttribute('aria-label')).toBe(`Poll: What would make trading on BeanPool easier for you?, Closes ${formatDate(new Date(poll().poll_closes_at), 'day-month')}, Better matches between offers and needs ✓`);
         // The box's compact row, its 32 dp picture, the one chip.
         expect(styleOf(row)).toMatchObject({ flexDirection: 'row', borderRadius: MARKET_CARD_SHELL.radius, paddingVertical: 10, paddingHorizontal: 12, marginBottom: 8 });
         expect(styleOf(byTestId('compact-picture'))).toMatchObject({ width: 32, height: 32, borderRadius: 8 });

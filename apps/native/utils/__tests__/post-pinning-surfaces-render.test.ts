@@ -31,6 +31,7 @@ vi.mock('react-native', () => {
         return createElement(tag, attrs, children);
     };
     return {
+        useWindowDimensions: () => ({ width: 400, height: 800, scale: 2, fontScale: 1 }),
         Platform: { OS: 'android', select: (o: any) => o.android ?? o.default },
         View: el('div'), Text: el('span'), Pressable: el('button'), ScrollView: el('div'), TextInput: el('input'),
         ActivityIndicator: () => createElement('span', null, '…'),

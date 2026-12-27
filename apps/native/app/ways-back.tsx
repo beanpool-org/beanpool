@@ -32,9 +32,10 @@ import { SSO_PROVIDER_NAMES } from '../utils/sso-providers';
 import { anchorUrl } from '../utils/node-post';
 import { copiesAtFor } from '../utils/copies-rule';
 import {
-    beforeRemoving, listWaysBack, noteWordsWrittenDown, removeAdminsCopyFrom, removeCommunityCopyFrom, removeEverything, removeEverythingAsksVault, removeVaultCopy, removeVaultHalf,
+    beforeRemoving, listWaysBack, removeAdminsCopyFrom, removeCommunityCopyFrom, removeEverything, removeEverythingAsksVault, removeVaultCopy, removeVaultHalf,
     sameCommunity, vaultHalfOf, wordsWrittenDown, type BeforeRemoving, type CopyAt, type EverythingRemoved, type Removal, type WaysBack,
 } from '../utils/ways-back';
+import { sayWordsKept } from '../utils/words-kept';
 
 export { ErrorBoundary };
 
@@ -104,9 +105,9 @@ export default function WaysBackScreen() {
     const load = useCallback(async () => {
         if (!identity?.privateKey) return;
         const mine = ++turn.current;
-        const [found, said, here] = await Promise.all([
-            listWaysBack(identity), wordsWrittenDown(identity.publicKey), anchorUrl().then(copiesAtFor).catch(() => null),
-        ]);
+        const [found, here] = await Promise.all([listWaysBack(identity), anchorUrl().then(copiesAtFor).catch(() => null)]);
+        // Read last: the tick can be tapped while the keepers are asked, and a word read before the tap would undo it.
+        const said = await wordsWrittenDown(identity.publicKey);
         if (mine !== turn.current) return;
         setWays(found);
         setWrittenDown(said);
@@ -253,7 +254,7 @@ export default function WaysBackScreen() {
 
     const onWrittenDown = (yes: boolean) => {
         setWrittenDown(yes);
-        if (identity) void noteWordsWrittenDown(identity.publicKey, yes);
+        if (identity) void sayWordsKept(identity, yes);
     };
 
     return (

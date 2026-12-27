@@ -739,7 +739,7 @@ describe('the screens are wired to what is tested above (the screens can\'t rend
         expect(src('app/(tabs)/index.tsx')).toMatch(/<OneWayBackCard\s+place="landing"/);
         expect(src('app/(tabs)/market.tsx')).not.toContain('<OneWayBackCard');
         expect(src('app/(tabs)/settings.tsx')).toMatch(/wayBackNow\?\.kind === 'nothing' && \(\s*<OneWayBackCard place="settings" /);
-        expect(src('app/(tabs)/settings.tsx')).toContain('<OneWayBackCard place="screen" colors={colors} onLinked={checkWayBack} />');
+        expect(src('app/(tabs)/settings.tsx')).toContain('<OneWayBackCard place="screen" colors={colors} onLinked={() => { void fetchProtectionStatus(true); }} />');
         // A 12-words join starts it; a sign-in join never does.
         expect(src('app/welcome.tsx')).toContain("if (way === 'words') await startOneWayBack(identity.publicKey, GLOBAL_NODE_URL);");
     });

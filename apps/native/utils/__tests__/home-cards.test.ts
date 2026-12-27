@@ -940,6 +940,11 @@ describe('the safety card\'s schedule (two-doors §2.5) with the account\'s dism
         expect(firstSteps(said, { interests: [], now: NOW }).lines.find(l => l.id === 'words')?.done).toBe(true);
         expect(firstSteps(said, { interests: [], now: NOW }).left).toEqual([]);
         expect(firstSteps(said, { interests: [], now: NOW }).show).toBe(false);
+        // Taken back on this phone since: to do again, whichever way the node says it (`me.wordsKept`, or the line itself).
+        for (const line of [false, true]) {
+            const back = answer({ me: { ...me, wordsKept: true }, cards: { steps: { ...lastLine, words: line } } });
+            expect(firstSteps(back, { interests: [], now: NOW, wordsTakenBack: true })).toMatchObject({ left: [{ id: 'words', done: false }], show: true });
+        }
         // A line still open elsewhere keeps the card; the words line alone is ticked, and the count says so.
         const open = answer({ me: { ...me, wordsKept: true }, cards: { steps: steps({ words: false }) } });
         expect(firstSteps(open, { interests: [], now: NOW }).left.map(l => l.id)).not.toContain('words');

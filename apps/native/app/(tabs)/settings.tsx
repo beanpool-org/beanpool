@@ -98,8 +98,7 @@ import { communityName } from '../../utils/community-name';
 import { useGlobalEntry } from '../../utils/use-global-entry';
 import { useGlobalGuestVisit } from '../../utils/use-global-guest-visit';
 import { isGlobalInUse } from '../../utils/one-way-back';
-import { keepWords } from '../../utils/words-kept';
-import { noteWordsWrittenDown } from '../../utils/ways-back';
+import { sayWordsKept } from '../../utils/words-kept';
 import { readWayBackFacts } from '../../utils/sign-out-facts';
 import { OwnerWordsCard } from '../../components/OwnerWordsCard';
 import { OneWayBackCard } from '../../components/OneWayBackCard';
@@ -422,19 +421,15 @@ export default function SettingsScreen() {
 
     /**
      * The member's own word that the 12 words are kept safe: the tick under them, "I still have my 12 words", or their Yes
-     * after the recovery kit (the kit alone never counts). Kept on the account (DESIGN-home-default-fable.md §2.5), at `url` or
-     * the community in use. Taking the tick off is kept on this phone, as Ways back's tick is. One after another, so a tick on
-     * and off again ends off.
+     * after the recovery kit (the kit alone never counts). Kept on this phone and told to the community, or taken back, by the
+     * one place that does either (utils/words-kept.ts).
      */
-    const lastSaidRef = React.useRef<Promise<void>>(Promise.resolve());
-    const sayKept = (kept: boolean, url: string | null = null) => {
+    const sayKept = (kept: boolean) => {
         const who = identity;
         if (!who) return;
         wayBackTurnRef.current += 1; // an answer already on its way was asked before this
         setWayBack((known) => ({ saidKept: kept, signIns: known?.signIns ?? null }));
-        lastSaidRef.current = lastSaidRef.current
-            .then(async () => (kept ? keepWords(url ?? await getAnchorUrl().catch(() => null), who) : noteWordsWrittenDown(who.publicKey, false)))
-            .then(checkWayBack, checkWayBack);
+        void sayWordsKept(who, kept).then(checkWayBack);
     };
 
     // Resolves a human label for the node we are actually anchored to, preferring the
@@ -457,10 +452,14 @@ export default function SettingsScreen() {
         }
     }, []);
 
-    const fetchProtectionStatus = async () => {
-        try { await askProtectionStatus(); } finally { checkWayBack(); }
+    /**
+     * The sign-in block read again: the panel, and what its heading and the row go by. `quietly` after "Add a sign-in", whose
+     * sheet is inside that block: the spinner would take the sheet away with what it is saying.
+     */
+    const fetchProtectionStatus = async (quietly = false) => {
+        try { await askProtectionStatus(quietly); } finally { checkWayBack(); }
     };
-    const askProtectionStatus = async () => {
+    const askProtectionStatus = async (quietly: boolean) => {
         // Where a copy made here goes: the community's rule (vault rethink VR2, utils/copies-rule.ts), else this build's
         // place. A community that keeps none shows its sentence and offers nothing; one that keeps them itself, or a build
         // without a key vault, lists the community's copies, as before the vault.
@@ -474,8 +473,8 @@ export default function SettingsScreen() {
             return;
         }
         // The vault's own line (didn't answer, paused) never sits above the community's copies.
-        if (at === 'community') { setProtectionNote(null); return fetchCommunityProtectionStatus(); }
-        setProtectionLoading(true);
+        if (at === 'community') { setProtectionNote(null); return fetchCommunityProtectionStatus(quietly); }
+        if (!quietly) setProtectionLoading(true);
         try {
             if (!identity) return;
             resolveCommunityLabel().then(setProtectionNodeLabel).catch(() => {});
@@ -487,19 +486,19 @@ export default function SettingsScreen() {
             setProtectionNote(e instanceof VaultError ? e.message : VAULT_MESSAGES.unreachable);
             console.warn('[Protection] the key vault could not say:', (e as Error).message);
         } finally {
-            setProtectionLoading(false);
+            if (!quietly) setProtectionLoading(false);
         }
     };
 
     /** What protects this account at the community the phone is set to: a build without a key vault. */
-    const fetchCommunityProtectionStatus = async () => {
-        setProtectionLoading(true);
+    const fetchCommunityProtectionStatus = async (quietly: boolean) => {
+        if (!quietly) setProtectionLoading(true);
         try {
             const url = await getAnchorUrl();
-            if (!url || !identity) { setProtectionLoading(false); return; }
+            if (!url || !identity) return;
             resolveCommunityLabel().then(setProtectionNodeLabel).catch(() => {});
             const res = await signedPost(url, '/api/recovery/shares/status', {}, identity);
-            if (!res.ok) { setProtectionLoading(false); return; }
+            if (!res.ok) return;
             const body = await res.json() as {
                 keepers: { holderType: string; count: number }[];
                 enrolledSso?: string[];
@@ -531,7 +530,7 @@ export default function SettingsScreen() {
         } catch (e) {
             console.warn('[Protection] fetch failed:', e);
         } finally {
-            setProtectionLoading(false);
+            if (!quietly) setProtectionLoading(false);
         }
     };
 
@@ -2024,7 +2023,7 @@ export default function SettingsScreen() {
                 <VaultMoveCard onMoved={() => { void fetchProtectionStatus(); }} />
                 {/* Home's "Your way back in" card, here while nothing is kept; after that the row below says what is (design §2.2). */}
                 {wayBackNow?.kind === 'nothing' && (
-                    <OneWayBackCard place="settings" colors={colors} onShowWords={() => setMode('protection')} onStillHave={(url) => sayKept(true, url)} onLinked={checkWayBack} />
+                    <OneWayBackCard place="settings" colors={colors} onShowWords={() => setMode('protection')} onStillHave={() => sayKept(true)} onLinked={checkWayBack} />
                 )}
                 {/* Owners and admins only — the node answers the role; see components/NodeAdminEntry.tsx. */}
                 <NodeAdminEntry styles={styles} fallbackCommunityName={protectionNodeLabel} onAppLockTurnedOn={onAppLockTurnedOn} onRoleChange={(r) => setRoleAsk(canManageNode(r) ? 'role' : 'none')} activeFeatures={activeFeatures} />
@@ -2487,7 +2486,7 @@ export default function SettingsScreen() {
                                 )}
                                 {protectionPanel}
                                 {/* A 12-words account: a sign-in lifts its limits too, where the community takes one (two-doors §2.5). */}
-                                <OneWayBackCard place="screen" colors={colors} onLinked={checkWayBack} />
+                                <OneWayBackCard place="screen" colors={colors} onLinked={() => { void fetchProtectionStatus(true); }} />
                             </>
                         )}
                     >

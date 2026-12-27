@@ -170,7 +170,7 @@ vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => ({ identity: wh
 vi.mock('../../components/AvatarPickerSheet', () => ({ AvatarPickerSheet: () => null }));
 // The panel's stand-in carries where Settings says a copy goes (its `copiesAt`); the sheet's keeps what Settings hands it.
 vi.mock('../../components/KeeperProtectionPanel', () => ({
-    KeeperProtectionPanel: ({ copiesAt }: { copiesAt?: string }) => createElement('span', { 'data-later-sweep': 'KeeperProtectionPanel', 'data-copies-at': copiesAt }),
+    KeeperProtectionPanel: ({ copiesAt, protection }: { copiesAt?: string; protection: { state: string } }) => createElement('span', { 'data-later-sweep': 'KeeperProtectionPanel', 'data-copies-at': copiesAt, 'data-protection': protection.state }),
 }));
 vi.mock('../../components/AddWordsForm', () => ({
     AddWordsForm: ({ onAdded }: { onAdded: (to: unknown) => void }) => createElement('button', { 'data-later-sweep': 'AddWordsForm', onClick: () => { who.identity = { ...who.identity, mnemonic: WORDS }; onAdded(who.identity); } }),
@@ -180,10 +180,26 @@ const sheet = vi.hoisted(() => ({ props: null as null | { copiesAt?: string; onC
 vi.mock('../../components/SsoEnrolSheet', () => ({ SsoEnrolSheet: (props: { copiesAt?: string; onCopiesChanged?: () => void }) => { sheet.props = props; return null; } }));
 vi.mock('../../components/PricingGuideModal', () => ({ PricingGuideModal: () => null }));
 // The card: its place, and what Settings hands it to do (its own words are rest-words-render.test.ts's and one-way-back-card.test.ts's).
-vi.mock('../../components/OneWayBackCard', () => ({
-    OneWayBackCard: ({ place, onShowWords, onStillHave }: { place: string; onShowWords?: () => void; onStillHave?: (url: string | null) => void }) => createElement('div', { 'data-later-sweep': 'OneWayBackCard', 'data-place': place },
-        createElement('button', { 'data-testid': `card-${place}-show`, onClick: onShowWords }), createElement('button', { 'data-testid': `card-${place}-still-have`, onClick: () => onStillHave?.(null) })),
+// `card.real`: the card itself, with its sign-in sheet, where a case is about the two together.
+const card = vi.hoisted(() => ({ real: false }));
+vi.mock('../../components/OneWayBackCard', async (importOriginal) => {
+    const { OneWayBackCard: Real } = await importOriginal<typeof import('../../components/OneWayBackCard')>();
+    return {
+        OneWayBackCard: (props: { place: 'settings' | 'screen'; onShowWords?: () => void; onStillHave?: () => void }) => (card.real ? createElement(Real, props) : createElement('div', { 'data-later-sweep': 'OneWayBackCard', 'data-place': props.place },
+            createElement('button', { 'data-testid': `card-${props.place}-show`, onClick: props.onShowWords }), createElement('button', { 'data-testid': `card-${props.place}-still-have`, onClick: () => props.onStillHave?.() }))),
+    };
+});
+vi.mock('../../components/SsoButton', () => {
+    const button = ({ title, onPress }: { title: string; onPress: () => void }) => createElement('button', { onClick: onPress }, title);
+    return { GoogleButton: button, AppleButton: button, FacebookButton: button };
+});
+vi.mock('../sso-signin', () => ({
+    SsoSignInError: class extends Error { constructor(public reason: string, message: string) { super(message); } },
+    returnToApp: async () => {}, readNonceResponse: async () => null, signInWithProvider: async () => null,
 }));
+/** What adding a sign-in ends in, as utils/join-link.ts answers it. */
+const linking = vi.hoisted(() => ({ answer: null as unknown }));
+vi.mock('../join-link', async (importOriginal) => ({ ...(await importOriginal<object>()), linkSignIn: async () => linking.answer, doorCopiesAt: async () => 'community' }));
 vi.mock('../../components/WordsOnScreen', () => ({
     NoScreenCapture: ({ children }: { children?: unknown }) => createElement(Fragment, null, children as any),
     CopyClearsNote: () => null, NoScreenLockNote: () => null,
@@ -228,7 +244,13 @@ const node = vi.hoisted(() => ({
 }));
 const vault = vi.hoisted(() => ({ on: false, holds: [] as any[], offer: null as any, note: null as null | string }));
 /** What is kept as a way back, as each keeper answers (utils/sign-out-facts.ts, the real one, reads them): null is no answer. */
-const kept = vi.hoisted(() => ({ words: null as null | boolean, there: null as null | string[], vault: [] as string[], vaultAsked: 0, saved: [] as unknown[], knows: 'known' as string, hold: null as null | Promise<void> }));
+const kept = vi.hoisted(() => ({ words: null as null | boolean, there: null as null | string[], vault: [] as string[], vaultAsked: 0, saved: [] as unknown[], knows: 'known' as string, hold: null as null | Promise<void>,
+    /** The communities that heard `words_kept`, in order; `hears`: the one in use then says so, as a node does. */
+    told: [] as string[], hears: false,
+    /** `unreachable`: nothing arrives and nothing is answered. `lost`: a write arrives, and its answer doesn't. */
+    net: 'online' as 'online' | 'unreachable' | 'lost',
+    /** While set, no write is answered: what the screen says meanwhile is the phone's own. */
+    gate: null as null | Promise<void> }));
 vi.mock('../db', () => ({
     refreshOwnProfileFromNode: async () => false,
     getMemberProfile: async (pk: string) => (pk === 'mia-key' ? { callsign: 'Mia' } : { callsign: 'Ana', bio: 'Grows beans by the river', contact_value: '0400 000 000', contact_visibility: 'friends' }),
@@ -263,11 +285,20 @@ vi.mock('../callsign-suggest', async (importOriginal) => ({
 vi.mock('../node-post', async (importOriginal) => {
     const { PURGE_TIMEOUT_MS } = await importOriginal<typeof import('../node-post')>();
     return {
-        signedPost: async (_url: string, route: string, body: { preferences?: { words_kept?: boolean } }) => {
-            if (body?.preferences?.words_kept !== undefined) kept.saved.push([route, body.preferences]);
-            return new Response(JSON.stringify({ keepers: [], enrolledSso: [], threshold: 1, recoverable: false, total: 0 }), { status: 200 });
+        signedPost: async (url: string, route: string, body: { preferences?: { words_kept?: boolean } }) => {
+            if (body?.preferences?.words_kept !== undefined) {
+                if (kept.net !== 'unreachable') {
+                    kept.saved.push([route, body.preferences]);
+                    kept.told.push(url);
+                    if (kept.hears && url === store.map.get('beanpool_anchor_url')) kept.words = true;
+                }
+                await kept.gate;
+                if (kept.net !== 'online') throw new TypeError('Network request failed');
+            }
+            const there = kept.there ?? [];
+            return new Response(JSON.stringify({ keepers: there.length ? [{ holderType: 'sso', count: there.length }] : [], enrolledSso: there, threshold: 1, recoverable: there.length > 0, total: there.length }), { status: 200 });
         },
-        signedGet: async (_url: string, route: string) => (route === '/api/community/me' && node.me
+        signedGet: async (_url: string, route: string) => (kept.net === 'unreachable' ? Promise.reject(new TypeError('Network request failed')) : route === '/api/community/me' && node.me
             ? new Response(JSON.stringify({ features: node.me, ...node.meBeside }), { status: 200 })
             : route === '/api/home?cards=safety' && kept.words !== null
                 ? new Response(JSON.stringify({ profile: 'local', features: {}, cards: {}, me: { standing: 'member', wayBack: 'words', wordsKept: kept.words } }), { status: 200 })
@@ -332,14 +363,15 @@ vi.mock('../vault', async (importOriginal) => {
 vi.mock('../keeper-enrolment', async () => {
     const { VaultError, VAULT_MESSAGES } = await import('../vault');
     return {
-        vaultProtection: async () => { if (vault.note) throw new VaultError('locked', VAULT_MESSAGES.paused); return { enrolled: [], generation: 1, skipped: [], available: 0, enrolledSso: [], threshold: 1, isSingleBlob: true }; },
+        vaultProtection: async () => { if (vault.note) throw new VaultError('locked', VAULT_MESSAGES.paused); return { enrolled: kept.vault.map(() => 'sso'), generation: 1, skipped: [], available: kept.vault.length, enrolledSso: kept.vault, threshold: 1, isSingleBlob: true }; },
         enrolmentFromVault: () => ({ enrolled: [], generation: 1, skipped: [], available: 0, enrolledSso: [], threshold: 1, isSingleBlob: true }),
         disconnectSsoKeeper: async () => ({ success: true }),
+        findableFrom: () => ({}),
     };
 });
 vi.mock('../vault-move', () => ({
     vaultMoveOffer: async () => vault.offer, finishMove: async () => {}, moveLater: async () => {}, removeInstead: async () => true,
-    communityCopyStatus: async () => { await kept.hold; return kept.there ? { providers: kept.there, generation: 1 } : null; }, pendingCommunityRemovals: async () => [],
+    communityCopyStatus: async () => { await kept.hold; return kept.there && kept.net !== 'unreachable' ? { providers: kept.there, generation: 1 } : null; }, pendingCommunityRemovals: async () => [],
 }));
 vi.mock('../delete-here', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
@@ -379,7 +411,8 @@ import { lightColors, darkColors } from '../../constants/colors';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { addSavedNode, clearGuestNode, markGuestNode } from '../nodes';
 import { transferTarget } from '../pair-device-target';
-import { SAVED_NODES_STORE_KEY } from '../storage-keys';
+import { oneWayBackStoreKey, SAVED_NODES_STORE_KEY, wordsWrittenDownStoreKey } from '../storage-keys';
+import { resendWordsKept } from '../words-kept';
 
 const NODE = 'https://mullum.example';
 
@@ -438,7 +471,9 @@ beforeEach(() => {
     vault.holds = [];
     vault.offer = null;
     vault.note = null;
-    Object.assign(kept, { words: null, there: null, vault: [], vaultAsked: 0, saved: [], knows: 'known', hold: null });
+    Object.assign(kept, { words: null, there: null, vault: [], vaultAsked: 0, saved: [], knows: 'known', hold: null, told: [], hears: false, net: 'online', gate: null });
+    card.real = false;
+    linking.answer = null;
     globalThis.fetch = vi.fn(async (url: RequestInfo | URL) => {
         const u = String(url);
         if (u.includes('/api/members/preferences')) return new Response(JSON.stringify({ holiday_mode: 'false', ...node.prefsServed }), { status: 200 });
@@ -1244,6 +1279,150 @@ describe('"Your way back in": the row, the card above the list, and the screen',
         expect(row('Show my 12 words', 'en')).toBeNull();
         await back();
         expect(wayBackRow()).not.toBeNull();
+    });
+});
+
+/**
+ * The member's own word on their 12 words, wherever it is said in Settings (review of #3537, blocking): the real screen with the
+ * real card, over every record the phone may hold, every way the community may answer, and every way to say it. "I still have
+ * my 12 words" once did nothing where the record said `linked`: "Not kept safe yet" and the card came back after every tap.
+ */
+describe('the 12 words: what the member said holds, whatever the record and the network', () => {
+    const OTHER = 'https://castle.example';
+    const RECORDS = {
+        'no record': null,
+        'linked here': { url: NODE, done: 'linked' },
+        'linked at another community': { url: OTHER, done: 'linked' },
+        // Said once, then taken back.
+        checked: { url: NODE, done: 'checked' },
+        'not done, at another community': { url: OTHER, dismissedAt: 2 },
+    } as const;
+    const wayBackRow = () => host.querySelector('[data-testid="settings-way-back"]') as HTMLElement;
+    const card_ = () => host.querySelector('[data-testid="one-way-back-still-have"]');
+    const theTick = () => host.querySelector('[data-testid="way-back-written-down"]') as HTMLElement;
+    const back = async () => { await act(async () => { androidBack.asks.at(-1)!(); }); await settle(3); };
+    const openWords = async () => {
+        await click(wayBackRow(), 'Your way back in');
+        await click(row('Show my 12 words', 'en'), 'Show my 12 words');
+    };
+    /** The row, the card and the tick, from the list and back to it: opening the screen reads everything again. */
+    const says = async () => {
+        await openWords();
+        const ticked = theTick().getAttribute('aria-checked') === 'true';
+        expect(host.textContent!.includes('✓ Kept safe'), 'the heading and the tick say one thing').toBe(ticked);
+        await back();
+        return `${wayBackRow().textContent!.replace('🔑Your way back in', '').replace('›', '')} | ${card_() ? 'card' : 'no card'} | ${ticked ? 'ticked' : 'not ticked'}`;
+    };
+    const restart = async () => {
+        act(() => root.unmount());
+        root = createRoot(host);
+        await renderIn('en');
+    };
+    const KEPT = '12 words kept safe | no card | ticked';
+    const NOT_KEPT = '● Not kept safe yet | card | not ticked';
+    // A copy at the community may be a way back, so with no answer from it nothing is warned of: the row's own rule (core).
+    const NOT_HEARD = ' | no card | not ticked';
+
+    const rows = (Object.keys(RECORDS) as (keyof typeof RECORDS)[]).flatMap((record) => (['online', 'unreachable', 'lost'] as const).flatMap((net) =>
+        (['the card', 'the tick', 'the tick, on then off'] as const).map((way) => ({ record, net, way }))));
+
+    it.each(rows)('$record, $net, $way', async ({ record, net, way }) => {
+        card.real = true;
+        Object.assign(kept, { words: false, there: [], hears: true });
+        if (RECORDS[record]) store.map.set(oneWayBackStoreKey(KEY), JSON.stringify({ joinedAt: 1, ...RECORDS[record] }));
+        if (record === 'checked') store.map.set(wordsWrittenDownStoreKey(KEY), '0');
+        await renderIn('en');
+        await vi.waitFor(async () => { await settle(2); expect(card_()).not.toBeNull(); }, { timeout: 10_000 });
+        expect(await says()).toBe(NOT_KEPT);
+
+        // Said, with the community's answer still out.
+        let answered = () => {};
+        kept.gate = new Promise((r) => { answered = r; });
+        kept.net = net;
+        if (way === 'the card') await click(card_(), 'I still have my 12 words');
+        else {
+            await openWords();
+            await click(theTick(), 'the tick');
+            expect(theTick().getAttribute('aria-checked')).toBe('true');
+            if (way !== 'the tick') await click(theTick(), 'the tick, off');
+            await back();
+        }
+        const off = way === 'the tick, on then off';
+        const now = !off ? KEPT : net === 'unreachable' ? NOT_HEARD : NOT_KEPT;
+        expect(await says(), 'at once').toBe(now);
+        await act(async () => answered());
+        await settle(3);
+        expect(await says(), 'read again').toBe(now);
+        await restart();
+        expect(await says(), 'after a restart').toBe(now);
+
+        // Told: the community in use, and the record's where that is another. Then Home's landing at each, once they answer:
+        // what they are known to have heard is not sent again, and a word taken back is never sent.
+        const elsewhere = RECORDS[record]?.url === OTHER;
+        const told = () => [NODE, OTHER].map((url) => kept.told.filter((t) => t === url).length);
+        const first = net === 'unreachable' ? 0 : 1;
+        expect(told(), 'heard, here and there').toEqual([first, elsewhere ? first : 0]);
+        kept.net = 'online';
+        for (const url of [NODE, OTHER]) await resendWordsKept(url, who.identity);
+        const second = first + (net === 'online' || off ? 0 : 1);
+        expect(told(), 'after a landing on Home at each').toEqual([second, elsewhere ? second : 0]);
+        await restart();
+        expect(await says(), 'the community answering again').toBe(off ? NOT_KEPT : KEPT);
+    });
+
+    it("said kept on another device: the community's own record of it turns the warning off here, unless it was taken back here", async () => {
+        card.real = true;
+        Object.assign(kept, { words: true, there: [] });
+        await renderIn('en');
+        await vi.waitFor(async () => { await settle(2); expect(wayBackRow().textContent).toContain('12 words kept safe'); }, { timeout: 10_000 });
+        expect(await says()).toBe(KEPT);
+        await openWords();
+        await click(theTick(), 'the tick, off');
+        await back();
+        expect(await says()).toBe(NOT_KEPT);
+        expect(kept.told).toEqual([]);
+    });
+});
+
+/** Review of #3537, the minor: the heading said "✓ Connected" over a panel that still said no sign-in is connected. */
+describe('"Add a sign-in" on "Your way back in": the heading and the panel under it say the same, and the sheet stays while it is up', () => {
+    const block = () => host.querySelector('[data-testid="way-back-sign-in"]')!;
+    const heading = () => block().firstElementChild!.textContent!.replace('A sign-in', '');
+    const panel = () => block().querySelector('[data-protection]')?.getAttribute('data-protection');
+    const button = (label: string) => Array.from(host.querySelectorAll('button')).find((b) => b.textContent === label);
+    const start = async (at: 'vault' | 'community') => {
+        card.real = true;
+        vault.on = at === 'vault';
+        Object.assign(kept, { words: true, there: [] });
+        store.map.set(oneWayBackStoreKey(KEY), JSON.stringify({ url: NODE, joinedAt: 1, done: 'checked' }));
+        await renderIn('en');
+        await click(host.querySelector('[data-testid="settings-way-back"]'), 'Your way back in');
+        await vi.waitFor(async () => { await settle(2); expect([heading(), panel()]).toEqual(['Not connected', 'words-only']); }, { timeout: 10_000 });
+        await click(button('Add a sign-in'), 'Add a sign-in');
+    };
+    const landed = (at: 'vault' | 'community') => { if (at === 'vault') kept.vault = ['google']; else kept.there = ['google']; };
+
+    it.each(['vault', 'community'] as const)('added, its copy at the %s: both turn as the sheet is done', async (at) => {
+        await start(at);
+        linking.answer = { kind: 'linked', provider: 'google', enrolment: null };
+        landed(at);
+        await click(button('Continue with Google'), 'Continue with Google');
+        expect(host.textContent).toContain('✅ Sign-in added');
+        await click(button('Done'), 'Done');
+        expect([heading(), panel()]).toEqual(['✓ Connected', 'covered']);
+        expect(host.querySelector('[data-modal]')).toBeNull();
+    });
+
+    it.each(['vault', 'community'] as const)('already added elsewhere, its copy at the %s: the sheet says so until it is closed, then both turn', async (at) => {
+        await start(at);
+        linking.answer = { kind: 'refused', reason: 'already_linked', message: 'as it came' };
+        landed(at);
+        await click(button('Continue with Google'), 'Continue with Google');
+        await settle(20);
+        expect(host.querySelector('[data-modal]')!.textContent).toContain('as it came');
+        await click(button('Close'), 'Close');
+        expect([heading(), panel()]).toEqual(['✓ Connected', 'covered']);
+        expect(host.querySelector('[data-modal]')).toBeNull();
     });
 });
 

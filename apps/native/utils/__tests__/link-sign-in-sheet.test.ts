@@ -40,8 +40,10 @@ vi.mock('../sso-signin', () => ({
 vi.mock('../sso-providers', () => ({ SSO_PROVIDER_NAMES: { google: 'Google', apple: 'Apple', facebook: 'Facebook' } }));
 vi.mock('../LocalAuth', () => ({ authenticateUser: vi.fn(async () => true) }));
 const linked = { kind: 'linked', provider: 'google', enrolment: null } as const;
+const answer = vi.hoisted(() => ({ next: null as unknown }));
 vi.mock('../join-link', () => ({
-    linkSignIn: vi.fn(async () => linked),
+    linkSignIn: vi.fn(async () => answer.next ?? linked),
+    LINK_MESSAGES: { already_linked: 'Your account already has a sign-in. Nothing was changed.', unreachable: "Can't reach it." },
     linkedNotice: () => 'Your Google sign-in is added.',
     // Where the door keeps a copy (the sheet's words follow it, VR2): a community that keeps them.
     doorCopiesAt: async () => 'community',
@@ -58,6 +60,7 @@ afterEach(() => {
     host?.remove();
     root = null;
     host = null;
+    answer.next = null;
 });
 
 function buttonNamed(text: string): HTMLButtonElement {
@@ -66,7 +69,7 @@ function buttonNamed(text: string): HTMLButtonElement {
     return found as HTMLButtonElement;
 }
 
-async function addedSheet() {
+async function openSheet() {
     const onLinked = vi.fn();
     const onClose = vi.fn();
     host = document.createElement('div');
@@ -77,8 +80,12 @@ async function addedSheet() {
         root!.render(createElement(LinkSignInSheet, { visible: true, onClose, onLinked, identity: identity as any, url: 'https://global.test', askPhoneLock: false }) as unknown as Parameters<Root['render']>[0]);
     });
     await act(async () => { buttonNamed('Continue with Google').click(); });
-    expect(document.body.textContent).toContain('✅ Sign-in added');
     return { onLinked, onClose };
+}
+async function addedSheet() {
+    const told = await openSheet();
+    expect(document.body.textContent).toContain('✅ Sign-in added');
+    return told;
 }
 
 describe('the sign-in sheet at "✅ Sign-in added"', () => {
@@ -93,6 +100,28 @@ describe('the sign-in sheet at "✅ Sign-in added"', () => {
         const { onLinked, onClose } = await addedSheet();
         act(() => { buttonNamed('Done').click(); });
         expect(onLinked).toHaveBeenCalledWith(linked);
+        expect(onClose).toHaveBeenCalledTimes(1);
+    });
+});
+
+// The screen behind redraws when it is told, and may take this sheet away with what it is saying (review of #3537, the minor).
+describe('the sheet when the account already has a sign-in', () => {
+    it.each([['Close', () => buttonNamed('Close').click()], ["Android's Back", () => modal.requestClose!()]] as const)(
+        'the screen behind is told once, as the sheet goes (%s), never while the message is up', async (_, leave) => {
+            answer.next = { kind: 'refused', reason: 'already_linked', message: 'Your account already has a sign-in. Nothing was changed.' };
+            const { onLinked, onClose } = await openSheet();
+            expect(document.body.textContent).toContain('already has a sign-in');
+            expect(onLinked).not.toHaveBeenCalled();
+            act(() => { leave(); });
+            expect(onLinked.mock.calls).toEqual([[null]]);
+            expect(onClose).toHaveBeenCalledTimes(1);
+        });
+
+    it('control: any other refusal tells it nothing', async () => {
+        answer.next = { kind: 'refused', reason: 'unreachable', message: "Can't reach it." };
+        const { onLinked, onClose } = await openSheet();
+        act(() => { buttonNamed('Close').click(); });
+        expect(onLinked).not.toHaveBeenCalled();
         expect(onClose).toHaveBeenCalledTimes(1);
     });
 });

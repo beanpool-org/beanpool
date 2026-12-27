@@ -120,7 +120,7 @@ export function LinkSignInSheet({
 }: {
     visible: boolean;
     onClose: () => void;
-    /** Added (or the node says this account already has one): the card is done. */
+    /** Added (or the node says this account already has one): the card is done. Said as the sheet closes, never while it is up. */
     onLinked: (answer: Extract<LinkAnswer, { kind: 'linked' }> | null) => void;
     identity: BeanPoolIdentity | null;
     /** The address of the community whose door the member joined by: the global community's, unless `community` names another. */
@@ -142,6 +142,8 @@ export function LinkSignInSheet({
     /** Where a copy made at this door goes, as join-link.ts decides it: this build's place until the door's rule is read. */
     const [copiesAt, setCopiesAt] = useState<SignInCopies>(() => signInCopiesAt());
     const abortRef = useRef<AbortController | null>(null);
+    /** The node said this account already has a sign-in. */
+    const hadOne = useRef(false);
     const s = styles(colors);
 
     useEffect(() => {
@@ -150,6 +152,7 @@ export function LinkSignInSheet({
             setMessage('');
             setNotice(null);
             setLinked(null);
+            hadOne.current = false;
         }
     }, [visible]);
     // The door's rule as the door check kept it (vault rethink VR2): where its community keeps no copies, a sign-in here
@@ -167,6 +170,8 @@ export function LinkSignInSheet({
         // At "✅ Sign-in added", Android's Back is the Done button's path: the screen behind learns of the sign-in, or
         // Safety Backup keeps offering it (PR #1452 review, finding 5).
         if (step === 'done' && linked) onLinked(linked);
+        // Told only now, as at "added": what the screen behind redraws may be what draws this sheet, with its message on it.
+        else if (hadOne.current) onLinked(null);
         onClose();
     };
 
@@ -200,7 +205,7 @@ export function LinkSignInSheet({
             // The node says this account has a sign-in already: nothing more to add, and the card has no reason to stay.
             if (answer.reason === 'already_linked') {
                 await finishOneWayBack(identity.publicKey, 'linked');
-                onLinked(null);
+                hadOne.current = true;
             }
             setMessage(linkRefusalWords(answer, chosen, community));
             setStep('error');

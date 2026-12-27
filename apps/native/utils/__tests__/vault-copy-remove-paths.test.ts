@@ -100,7 +100,6 @@ vi.mock('../ways-back', async (importOriginal) => {
         ...real,
         listWaysBack: async () => fx.ways,
         wordsWrittenDown: async () => true,
-        noteWordsWrittenDown: async () => {},
         removeVaultCopy: async (_i: unknown, provider: string) => { fx.removed.push(['vault', provider]); return { removed: true }; },
         removeVaultHalf: async (_i: unknown, ref: string) => { fx.removed.push(['vault-half', ref]); return { removed: true }; },
         removeCommunityCopyFrom: async (_i: unknown, c: { url: string }, provider: string) => { fx.removed.push([c.url, provider]); return { removed: true }; },

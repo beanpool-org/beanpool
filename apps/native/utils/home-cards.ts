@@ -1023,6 +1023,8 @@ export interface HomeDrawContext {
      * steps drops its "Post your first Offer" line meanwhile, so Home asks once (DESIGN-credit-unlock-offer-fable.md §2.5).
      */
     giftUp?: boolean;
+    /** The member took their word on the 12 words back on this phone (utils/one-way-back.ts `wordsTakenBack`), over the account's; absent: not read. */
+    wordsTakenBack?: boolean;
 }
 
 /** The starter set as a Home never saved (DESIGN-getting-started-fable.md §1). */
@@ -1194,13 +1196,13 @@ export function probationSentence(p: HomeProbation | null | undefined): string |
  * (`me.joinedAt`, as the 30-day pin reads it; the node fills it and `steps.joinedAt` from the same row).
  */
 export function firstSteps(
-    answer: HomeAnswer, ctx: Pick<HomeDrawContext, 'interests' | 'role' | 'knocked' | 'now' | 'notify' | 'giftUp'>,
+    answer: HomeAnswer, ctx: Pick<HomeDrawContext, 'interests' | 'role' | 'knocked' | 'now' | 'notify' | 'giftUp' | 'wordsTakenBack'>,
 ): { lines: StepLine[]; left: StepLine[]; count: string; note: string | null; show: boolean } {
     const sent = answer.cards.steps;
     if (!sent) return { lines: [], left: [], count: '', note: null, show: false };
     // "Keep your 12 words safe" is ticked by the account's say-so as the card is ({@link wordsKeptOn}); a sign-in's copy
-    // linked here (`words` null) stays no line.
-    const s = sent.words === false && wordsKeptOn(answer) ? { ...sent, words: true } : sent;
+    // linked here (`words` null) stays no line. Taken back on this phone since, it is to do again: the account can't be told.
+    const s = typeof sent.words === 'boolean' ? { ...sent, words: !ctx.wordsTakenBack && wordsKeptOn(answer) } : sent;
     const global = answer.profile === 'global';
     const all = global
         ? globalStepLines(s, answer.cards.find, !!ctx.knocked, ctx.notify)

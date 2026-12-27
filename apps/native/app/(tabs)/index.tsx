@@ -23,6 +23,7 @@ import { useScreenShowing } from '../../components/NotifyLine';
 import { oneAskAtATime } from '../../utils/one-ask';
 import { closeTour, lendTourHome, readProgress, resendTourRecord, saveTourRecord, startTour, useTour } from '../../utils/tour-store';
 import { resendWordsKept } from '../../utils/words-kept';
+import { wordsTakenBack } from '../../utils/one-way-back';
 import { useTheme } from '../ThemeContext';
 import { useIdentity } from '../IdentityContext';
 import { PageTitle, useTabRetapScrollTop } from '../../components/PageTitle';
@@ -233,6 +234,16 @@ export default function HomeScreen() {
     // starred): the first star must not take away the card the member is picking "a few" on. It goes on leaving Home.
     const [tuneOpen, setTuneOpen] = useState(false);
     const [safetyUp, setSafetyUp] = useState(false);
+    // The tick on the 12 words taken back on this phone: First steps asks for them again. Read at each landing, and as the
+    // way-back card comes or goes (the word may have been said on it).
+    const [wordsBack, setWordsBack] = useState(false);
+    const accountKey = identity?.publicKey;
+    useFocusEffect(useCallback(() => {
+        let live = true;
+        if (accountKey) void wordsTakenBack(accountKey).then(back => { if (live) setWordsBack(back); });
+        else setWordsBack(false);
+        return () => { live = false; };
+    }, [accountKey, safetyUp]));
     const [local, setLocal] = useState<LocalNeeds | null>(null);
     const [menuFor, setMenuFor] = useState<HomeCardInstance | null>(null);
     const [shapeSheetOpen, setShapeSheetOpen] = useState(false);
@@ -1209,7 +1220,7 @@ export default function HomeScreen() {
         stars: interests, beans: answer.features.beans !== false, guide: giftGuide, expand: giftExpanded,
     }) : null;
     const giftUp = gift?.kind === 'card' || gift?.kind === 'band';
-    const drawn = answer ? cardsToDraw(answer, shown, { interests, tuneOpen, safetyUp, needs: needsEntries.length, role, knocked, hasOpenKnock, hasOpenWatch, now, tipsUp: !!tipsView, place, tourOver, tourOpen, notify, welcomeElsewhere, giftUp }) : [];
+    const drawn = answer ? cardsToDraw(answer, shown, { interests, tuneOpen, safetyUp, needs: needsEntries.length, role, knocked, hasOpenKnock, hasOpenWatch, now, tipsUp: !!tipsView, place, tourOver, tourOpen, notify, welcomeElsewhere, giftUp, wordsTakenBack: wordsBack }) : [];
     const welcomeDrawnHere = drawn.some(c => c.type === 'start');
     // The tile drawn here: the mark names this community, once, for the first community only.
     useEffect(() => {
@@ -1526,7 +1537,7 @@ export default function HomeScreen() {
             }
             case 'steps': {
                 if (!c.steps) return null;
-                const steps = firstSteps(answer, { interests, role, knocked, notify, giftUp });
+                const steps = firstSteps(answer, { interests, role, knocked, notify, giftUp, wordsTakenBack: wordsBack });
                 return frame(<StepsBody lines={steps.lines} left={steps.left} count={steps.count} note={steps.note} colors={colors} onStep={onStep} />);
             }
             case 'start': {

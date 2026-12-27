@@ -103,7 +103,6 @@ vi.mock('../ways-back', async (importOriginal) => {
         ...real,
         listWaysBack: async () => fx.ways,
         wordsWrittenDown: async () => fx.writtenDown,
-        noteWordsWrittenDown: async () => {},
         removeVaultCopy: async (_i: unknown, provider: string) => { fx.removed.push(['vault', provider]); return { removed: true }; },
         removeCommunityCopyFrom: async (_i: unknown, c: { url: string }, provider: string) => { fx.removed.push([c.url, provider]); return { removed: false, why: 'remembered' }; },
         removeEverything: async () => { fx.removed.push('everything'); return fx.everything; },

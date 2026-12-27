@@ -30,7 +30,7 @@ import { vaultSignInCopyKnown } from '../utils/vault';
 import { GLOBAL_NODE_URL } from '../utils/global-node-url';
 import { getSavedNodes } from '../utils/nodes';
 import { communityName } from '../utils/community-name';
-import { keepWords } from '../utils/words-kept';
+import { sayWordsKept } from '../utils/words-kept';
 import { formatHundredths, t, tn, word, wayBackLine, WAY_BACK_WORDS } from '@beanpool/core';
 
 /** "40 Beans", "1 Bean" from whole hundredths, as utils/home-cards.ts `beansAmount` writes them (that file is Home's, and heavy to load here). */
@@ -100,8 +100,8 @@ export interface OneWayBackActionsAt {
  *   Your Beans card was asked) and something else to lose (an open deal, a role). A live listing is read here, from the
  *   phone's own posts.
  *
- * In Settings: `onShowWords` opens "Your way back in", `onStillHave` keeps the say-so (at the community the record is about, where
- * there is one), and `onLinked` tells Settings to read again what is kept.
+ * In Settings: `onShowWords` opens "Your way back in", `onStillHave` keeps the say-so (utils/words-kept.ts, as the card does by
+ * itself on Home), and `onLinked` tells Settings to read again what is kept.
  */
 export function OneWayBackCard({ place, colors = lightColors, onActionsAt, homeWord, accountDismissedAt, onDismiss, onUp, settleFor = null, onSettled, band, toLose, onShowWords, onStillHave, onLinked }: {
     place: 'landing' | 'settings' | 'screen';
@@ -120,7 +120,7 @@ export function OneWayBackCard({ place, colors = lightColors, onActionsAt, homeW
      */
     band?: React.ReactNode;
     onShowWords?: () => void;
-    onStillHave?: (url: string | null) => void;
+    onStillHave?: () => void;
     onLinked?: () => void;
 }): React.JSX.Element | null {
     const { identity } = useIdentity();
@@ -295,8 +295,8 @@ export function OneWayBackCard({ place, colors = lightColors, onActionsAt, homeW
     const checkedLine = t(ONE_WAY_BACK_LINES.checked);
     // Said here, kept on the account so every device and the web agree (utils/words-kept.ts), then the card reads again.
     const stillHave = async () => {
-        if (onStillHave) return onStillHave(record?.url ?? null);
-        if (record) await keepWords(record.url, identity);
+        if (onStillHave) return onStillHave();
+        await sayWordsKept(identity, true);
         void refresh();
     };
 

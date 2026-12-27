@@ -46,6 +46,7 @@ import { disconnectCommunityCopy, disconnectFromVault, hasVault, vaultStatus, Va
 import { communityCopyStatus, deleteOrRemember, pendingCommunityRemovals, removeAdminsCopy, retryCommunityRemovals } from './vault-move';
 import { removeEverythingAsksVault, sameCommunity, type CommunityPart, type NotAnswered, type Removal, type VaultPart, type WaysBack } from './ways-back-state';
 
+export { wordsTakenBack } from './one-way-back';
 export {
     beforeRemoving, everyoneAnswered, isPending, knownCopies, otherHalfMissing, removeEverythingAsksVault, sameCommunity, strayVaultHalves, unopenableAdminsCopies, unplacedVaultHalves, vaultCopiesBySignIn, vaultHalfOf, vaultHalves, wordsOnly,
     type BeforeRemoving, type CommunityPart, type CopyAt, type NotAnswered, type Removal, type VaultPart, type WaysBack,
@@ -210,7 +211,7 @@ export async function removeEverything(identity: BeanPoolIdentity, w: WaysBack):
 }
 
 /**
- * The member's say-so that their 12 words are written down, kept on the phone per account. Never asked: an account
+ * The member's say-so that their 12 words are written down, kept on the phone per account (utils/words-kept.ts writes it). Never asked: an account
  * whose "one way back" card heard "I still have my 12 words" counts as written down until the member says otherwise.
  */
 export async function wordsWrittenDown(publicKey: string): Promise<boolean> {
@@ -222,13 +223,4 @@ export async function wordsWrittenDown(publicKey: string): Promise<boolean> {
         // Nothing read: as nothing said.
     }
     return (await readOneWayBack(publicKey))?.done === 'checked';
-}
-
-/** Whether the member's last word on it here was that they are not written down (Ways back's tick taken off). */
-export async function wordsTakenBack(publicKey: string): Promise<boolean> {
-    return (await AsyncStorage.getItem(wordsWrittenDownStoreKey(publicKey)).catch(() => null)) === '0';
-}
-
-export async function noteWordsWrittenDown(publicKey: string, writtenDown: boolean): Promise<void> {
-    await AsyncStorage.setItem(wordsWrittenDownStoreKey(publicKey), writtenDown ? '1' : '0').catch(() => {});
 }

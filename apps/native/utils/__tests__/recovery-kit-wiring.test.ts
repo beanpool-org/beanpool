@@ -71,16 +71,15 @@ describe("Settings: the one place that shows the 12 words", () => {
 
 // Review of #3113 (tier A; the director's rule): the kit coming back is never "kept" (components/RecoveryKitButtons.tsx asks
 // "Did you keep it somewhere safe?", and only Yes calls onKept: onboarding-components-words-render.test.ts). Every entry
-// to the kit hands it a Yes that records "I still have my 12 words" for its account (utils/words-kept.ts keepWords).
+// to the kit hands it a Yes that records "I still have my 12 words" for its account (utils/words-kept.ts sayWordsKept).
 describe('every entry to the kit records a Yes the same way', () => {
-    it('the joining step, and Settings\' "Your way back in" (where the Home card\'s Show my 12 words lands), pass onKept to keepWords', () => {
+    it('the joining step, and Settings\' "Your way back in" (where the Home card\'s Show my 12 words lands), pass onKept to sayWordsKept', () => {
         const welcome = slice(read('app/welcome.tsx'), "if (mode === 'seedBackup' && pendingIdentity)", "if (mode === 'ownerCard' && pendingIdentity)");
         expect(welcome).toContain('<RecoveryKitButtons words={pendingWords} colors={colors} onKept={keptFromKit} />');
-        expect(slice(welcome, 'const keptFromKit = () => {', '};')).toContain('keepWords(u, who)');
+        expect(slice(welcome, 'const keptFromKit = () => {', '};')).toContain('sayWordsKept(pendingIdentity, true)');
         const settings = read('app/(tabs)/settings.tsx');
         expect(count(settings, 'onKept={sayKept}')).toBe(1);
-        expect(slice(settings, 'const sayKept = (kept: boolean, url: string | null = null) => {', '\n    };'))
-            .toContain('(kept ? keepWords(url ?? await getAnchorUrl().catch(() => null), who) : noteWordsWrittenDown(who.publicKey, false))');
+        expect(slice(settings, 'const sayKept = (kept: boolean) => {', '\n    };')).toContain('void sayWordsKept(who, kept).then(checkWayBack);');
     });
 
     // The parity read of D2 against D3 (row 3): the web's tick "I've saved these words" records words_kept when the member
@@ -89,12 +88,17 @@ describe('every entry to the kit records a Yes the same way', () => {
     it('the tick "I\'ve saved these words", carried past Next, records it on the account the same way, and only when ticked', () => {
         const welcome = slice(read('app/welcome.tsx'), "if (mode === 'seedBackup' && pendingIdentity)", "if (mode === 'ownerCard' && pendingIdentity)");
         const next = slice(welcome, "recordOnboardingEvent('protection_choice'", 'void handOverFromWayBack();');
-        const ticked = slice(next, 'if (seedConfirmed) {', '}');
-        expect(ticked).toContain("AsyncStorage.getItem('beanpool_anchor_url')");
-        expect(ticked).toContain('keepWords(u, who)');
-        expect(count(next, 'keepWords(')).toBe(1);
-        // The tick itself only ticks: nothing is said until Next, so unticking first says nothing.
-        expect(slice(welcome, 'onPress={() => setSeedConfirmed(!seedConfirmed)}', 'accessibilityRole')).not.toContain('keepWords');
+        expect(next).toContain('if (seedConfirmed) void sayWordsKept(pendingIdentity, true);');
+        expect(count(next, 'sayWordsKept(')).toBe(1);
+        // The tick itself only ticks: nothing is said until Next, so unticking first says nothing. But a Yes after the kit was said
+        // already, and the tick taken off after it takes that back (review of #3537: a tick taken back is taken back everywhere).
+        expect(count(welcome, 'onPress={onSavedTick}')).toBe(1);
+        const tick = slice(welcome, 'const onSavedTick = () => {', '\n        };');
+        expect(count(tick, 'sayWordsKept(')).toBe(1);
+        expect(slice(tick, 'if (seedConfirmed && saidKeptOf.current === pendingIdentity.publicKey) {', '}')).toContain('sayWordsKept(pendingIdentity, false);');
+        expect(tick).toContain('setSeedConfirmed(!seedConfirmed);');
+        expect(count(welcome, 'saidKeptOf.current = pendingIdentity.publicKey;')).toBe(1);
+        expect(slice(welcome, 'const keptFromKit = () => {', '};')).toContain('saidKeptOf.current = pendingIdentity.publicKey;');
     });
 
     it('the buttons call onKept only from the Yes, never from the kit\'s own result', () => {

@@ -128,6 +128,14 @@ export async function wordsSaidWrittenDown(publicKey: string): Promise<boolean> 
     }
 }
 
+/**
+ * Whether the member's newest word on it here was that they are not (a tick taken back: utils/words-kept.ts `sayWordsKept`).
+ * The account can't be told so (its `words_kept` is one way), so on this phone it stands over the account's word.
+ */
+export async function wordsTakenBack(publicKey: string): Promise<boolean> {
+    return (await AsyncStorage.getItem(wordsWrittenDownStoreKey(publicKey)).catch(() => null)) === '0';
+}
+
 export async function readOneWayBack(publicKey: string | null | undefined): Promise<OneWayBack | null> {
     if (!publicKey) return null;
     try {
@@ -216,6 +224,16 @@ export async function finishOneWayBack(publicKey: string, how: 'linked' | 'check
     await write(publicKey, { ...record, done: how });
 }
 
+/** Not done after all (a tick taken back, or a sign-in the node says was never added): the reminder goes on where it was. */
+export async function reopenOneWayBack(publicKey: string): Promise<OneWayBack | null> {
+    const record = await readOneWayBack(publicKey);
+    if (!record?.done) return record;
+    const reopened: OneWayBack = { ...record };
+    delete reopened.done;
+    await write(publicKey, reopened);
+    return reopened;
+}
+
 /** What the community says of this account: came in with 12 words and has no sign-in (`words`), and when it joined. */
 export interface OneWayBackStanding {
     words: boolean;
@@ -270,7 +288,8 @@ export async function askOneWayBackStanding(
  *   deposit and a status read keep it, and so does a removal
  *   (vault rethink VR1: Remove everything records "none", and the list read after removing one copy says what is left),
  *   so once the last vault copy is removed the card is back where a 12-words account with no copy has it;
- * - the phone thought a sign-in was added and the node says not: opened again;
+ * - the phone thought a sign-in was added and the node says not, or the member took their word on the 12 words back here
+ *   ({@link wordsTakenBack}): opened again;
  * - the node says the account has a sign-in (added anywhere): done for good, over "I still have my 12 words" too, and
  *   written even with no record yet, so the phone stops asking (PR #1452 re-review, findings 1-3).
  * No word: the record as it is.
@@ -289,7 +308,9 @@ export async function oneWayBackFromNode(
     }
     // "I still have my 12 words" said on another device, or Yes after the kit there (kept on the account): done here too, also
     // over a sign-in this phone marked linked that the node keeps no copy for (the card asked once more, against sign-out: AS2).
-    if (standing.kept) {
+    // Never over a tick taken back here since.
+    const takenBack = await wordsTakenBack(publicKey);
+    if (standing.kept && !takenBack) {
         if (record?.done === 'checked') return record;
         const checked: OneWayBack = { ...(record ?? (standing.door === false ? putAwayRecord(url, standing.joinedAt ?? now) : { url, joinedAt: standing.joinedAt ?? now })), done: 'checked' };
         await write(publicKey, checked);
@@ -301,13 +322,7 @@ export async function oneWayBackFromNode(
         if (!options.vaultCopy) await write(publicKey, started);
         return started;
     }
-    if (record.done === 'linked') {
-        const reopened: OneWayBack = { ...record };
-        delete reopened.done;
-        await write(publicKey, reopened);
-        return reopened;
-    }
-    return record;
+    return record.done === 'linked' || takenBack ? reopenOneWayBack(publicKey) : record;
 }
 
 /** At most one ask of the node per account in this long (PR #1452 re-review, finding 3). */

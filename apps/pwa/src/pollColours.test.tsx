@@ -112,7 +112,7 @@ describe('the plum classes compile', () => {
         const named = [...new Set(all.match(/[\w:[\]-]*-bp-(?:ink-poll|poll-[a-z]+|chip-poll-[a-z]+)(?:\/\d+)?/g))];
         expect(named.length).toBeGreaterThan(8);
         const config = (await import(/* @vite-ignore */ pathToFileURL(path.resolve(SRC, '../tailwind.config.js')).href)).default;
-        const { css } = await postcss([tailwindcss({ ...config, content: [{ raw: all, extension: 'tsx' }] })])
+        const { css } = await postcss([tailwindcss({ ...config, content: [{ raw: all, extension: 'tsx' }] })] as never)
             .process('@tailwind utilities;', { from: undefined });
         const selectors = css.replace(/\\/g, '');
         expect(named.filter((cls) => !selectors.includes(`.${cls}`))).toEqual([]);

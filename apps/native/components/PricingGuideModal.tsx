@@ -500,21 +500,39 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
             (item.confidenceCount || 0) >= 3 ? palette.emerald500 : (item.confidenceCount || 0) >= 1 ? palette.amber500 : palette.red500;
         // It picks the item for an Offer, or (read-only) shows its description under the name.
         const open = !onSelectOfferItem && openItemId === item.id;
+        const press = () => {
+            if (!onSelectOfferItem) {
+                setOpenItemId(open ? null : item.id);
+                return;
+            }
+            Haptics.selectionAsync();
+            onSelectOfferItem(item, effectivePrice);
+            onClose();
+        };
 
         return (
             <View style={styles.itemRow} testID={`pricing-row-${item.id}`}>
                 <View style={styles.thumbCol}>
-                    <View style={styles.thumbnailWrap}>
+                    {/* The picture does what the row does; a screen reader reads the row alone, once. */}
+                    <Pressable
+                        style={styles.thumbnailWrap}
+                        onPress={press}
+                        accessible={false}
+                        accessibilityElementsHidden
+                        importantForAccessibility="no-hide-descendants"
+                        testID={`pricing-picture-${item.id}`}
+                    >
                         {item.thumbnailUrl ? (
                             <Image source={{ uri: item.thumbnailUrl }} style={styles.thumbnailImage} resizeMode="cover" />
                         ) : (
                             // A picture, not text: it keeps its size at large text so the name gets the room.
                             <Text style={styles.thumbnailEmoji} allowFontScaling={false}>{item.emoji}</Text>
                         )}
-                    </View>
+                    </Pressable>
                     <Pressable
                         style={styles.reportBtn}
-                        hitSlop={{ top: 8, bottom: 12, left: 10, right: 6 }}
+                        // None above: that is the picture, which picks the item.
+                        hitSlop={{ bottom: 12, left: 10, right: 6 }}
                         onPress={() => setReportingItem(item)}
                         accessibilityRole="button"
                         accessibilityLabel={t('Report price estimate for {name}', { name: item.name })}
@@ -525,15 +543,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
 
                 <Pressable
                     style={({ pressed }) => [styles.itemMain, pressed && { opacity: 0.75 }]}
-                    onPress={() => {
-                        if (!onSelectOfferItem) {
-                            setOpenItemId(open ? null : item.id);
-                            return;
-                        }
-                        Haptics.selectionAsync();
-                        onSelectOfferItem(item, effectivePrice);
-                        onClose();
-                    }}
+                    onPress={press}
                     accessibilityRole="button"
                     accessibilityState={onSelectOfferItem ? undefined : { expanded: open }}
                     // The items in the member's words (pricingItemWords, above); the Beans in the language's numbers.
@@ -570,9 +580,11 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
             visible={isOpen}
             animationType="slide"
             presentationStyle="pageSheet"
-            // Android's Back: a search first, then from a category to the tiles, from the tiles out.
+            // Android's Back: a search first, then from a category to the tiles, from the tiles out. On an iPhone this is the
+            // sheet pulled down, which closes it from anywhere, as on every other sheet; the header's ‹ goes back there.
             onRequestClose={() => {
-                if (searchQuery) setSearchQuery('');
+                if (Platform.OS === 'ios') onClose();
+                else if (searchQuery) setSearchQuery('');
                 else if (selectedCategory) setSelectedCategory(null);
                 else onClose();
             }}

@@ -32,6 +32,7 @@ const shared = vi.hoisted(() => ({ messages: [] as string[] }));
 // one to every box drawn, as a tablet gives it, so a box that picks its placeholder by its room (utils/words-that-fit.ts)
 // shows its long words too.
 const boxes = vi.hoisted(() => ({ layouts: new Set<{ current?: (e: unknown) => void }>() }));
+const sheets = vi.hoisted(() => ({ close: null as null | (() => void) }));
 vi.mock('react-native', async () => {
     const native = (await import('./profile-events-words-harness')).nativeMock(alerts);
     const { createElement: h, useEffect: effect, useRef: ref } = await import('react');
@@ -41,7 +42,12 @@ vi.mock('react-native', async () => {
         effect(() => { boxes.layouts.add(onLayout); return () => { boxes.layouts.delete(onLayout); }; }, []);
         return h(native.TextInput, props);
     }
-    return { ...native, TextInput, Share: { share: async (c: { message?: string }) => { if (c.message) shared.messages.push(c.message); return {}; } } };
+    // What the phone asks of the sheet that is up: Android's Back, or an iPhone's sheet pulled down.
+    function Modal(props: Record<string, any>) {
+        if (props.visible) sheets.close = props.onRequestClose ?? null;
+        return h(native.Modal, props as any);
+    }
+    return { ...native, TextInput, Modal, Share: { share: async (c: { message?: string }) => { if (c.message) shared.messages.push(c.message); return {}; } } };
 });
 vi.mock('react-native-safe-area-context', async () => {
     const { createElement: h } = await import('react');
@@ -279,8 +285,12 @@ describe('the Community Pricing Guide opens on the categories (design SM8)', () 
         await renderIn('en', guide());
         await openCategory('en', first.category);
         expect(host.textContent).not.toContain(first.description);
-        await click(row(first.id)!.querySelector('button:not([aria-label])'), 'the row');
+        const words = () => row(first.id)!.querySelector('button:not([aria-label]):not([data-testid])');
+        const picture = () => row(first.id)!.querySelector(`[data-testid="pricing-picture-${first.id}"]`);
+        await click(words(), 'the row');
         expect(host.textContent).toContain(first.description);
+        await click(picture(), 'its picture');
+        expect(host.textContent, 'the picture does what the row does').not.toContain(first.description);
 
         const picked = vi.fn();
         await renderIn('en', guide({ onSelectOfferItem: picked, key: 'offer' }));
@@ -289,6 +299,32 @@ describe('the Community Pricing Guide opens on the categories (design SM8)', () 
         const select = Array.from(host.querySelectorAll('button')).find((b) => b.getAttribute('aria-label') === `Select ${first.name} for 🫘 ${first.priceBeans}`);
         await click(select, 'the row');
         expect(picked).toHaveBeenCalledWith(expect.objectContaining({ id: first.id }), first.priceBeans);
+        await click(picture(), 'its picture');
+        expect(picked, 'the picture picks too').toHaveBeenCalledTimes(2);
+        expect(picked.mock.calls[1]).toEqual(picked.mock.calls[0]);
+    });
+
+    it("Android's Back goes a step at a time; an iPhone's sheet pulled down closes from anywhere", async () => {
+        const { Platform } = await import('react-native');
+        const was = Platform.OS;
+        const pull = async () => { await act(async () => { sheets.close!(); }); await settle(2); };
+        try {
+            for (const os of ['android', 'ios'] as const) {
+                Platform.OS = os;
+                const closed = vi.fn();
+                await renderIn('en', guide({ onClose: closed, key: os }));
+                await openCategory('en', 'food');
+                await type(host.querySelector('[placeholder="Search"]'), 'bread');
+                await pull();
+                if (os === 'ios') { expect(closed, os).toHaveBeenCalledTimes(1); continue; }
+                expect(closed, 'the search first').not.toHaveBeenCalled();
+                await pull();
+                expect(closed, 'then the tiles').not.toHaveBeenCalled();
+                expect(tile('en', 'food')).not.toBeNull();
+                await pull();
+                expect(closed, 'then out').toHaveBeenCalledTimes(1);
+            }
+        } finally { Platform.OS = was; }
     });
 
     it('opened again, it is back on the tiles', async () => {

@@ -100,7 +100,7 @@ import { useGlobalGuestVisit } from '../../utils/use-global-guest-visit';
 import { isGlobalInUse } from '../../utils/one-way-back';
 import { keepWords } from '../../utils/words-kept';
 import { noteWordsWrittenDown } from '../../utils/ways-back';
-import { readSignOutFacts } from '../../utils/sign-out-facts';
+import { readWayBackFacts } from '../../utils/sign-out-facts';
 import { OwnerWordsCard } from '../../components/OwnerWordsCard';
 import { OneWayBackCard } from '../../components/OneWayBackCard';
 import { BlockedFriendRemove } from '../../components/BlockedFriendRemove';
@@ -416,7 +416,7 @@ export default function SettingsScreen() {
     const checkWayBack = React.useCallback(() => {
         const turn = ++wayBackTurnRef.current;
         if (!identity) { setWayBack(null); return; }
-        void readSignOutFacts(identity, true).then((found) => { if (turn === wayBackTurnRef.current) setWayBack(found); });
+        void readWayBackFacts(identity).then((found) => { if (turn === wayBackTurnRef.current) setWayBack(found); });
     }, [identity]);
     useFocusEffect(checkWayBack);
 
@@ -2020,12 +2020,12 @@ export default function SettingsScreen() {
                     screen. An active recovery against this account must be visible
                     without first navigating into a sub-screen. */}
                 <RecoveryAlertBanner onStopSuccess={fetchProtectionStatus} />
+                {/* A sign-in copy a community still keeps, moved to BeanPool's key vault with one sign-in (utils/vault-move.ts). */}
+                <VaultMoveCard onMoved={() => { void fetchProtectionStatus(); }} />
                 {/* Home's "Your way back in" card, here while nothing is kept; after that the row below says what is (design §2.2). */}
                 {wayBackNow?.kind === 'nothing' && (
                     <OneWayBackCard place="settings" colors={colors} onShowWords={() => setMode('protection')} onStillHave={(url) => sayKept(true, url)} onLinked={checkWayBack} />
                 )}
-                {/* A sign-in copy a community still keeps, moved to BeanPool's key vault with one sign-in (utils/vault-move.ts). */}
-                <VaultMoveCard onMoved={() => { void fetchProtectionStatus(); }} />
                 {/* Owners and admins only — the node answers the role; see components/NodeAdminEntry.tsx. */}
                 <NodeAdminEntry styles={styles} fallbackCommunityName={protectionNodeLabel} onAppLockTurnedOn={onAppLockTurnedOn} onRoleChange={(r) => setRoleAsk(canManageNode(r) ? 'role' : 'none')} activeFeatures={activeFeatures} />
                 {/* Owners only: "Check your 12 words" (sealed-keys.md §7); see components/OwnerWordsCard.tsx. */}

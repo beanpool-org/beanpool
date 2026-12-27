@@ -4131,5 +4131,6 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "one": "En clôture (reste {n} jour)",
     "other": "En clôture (restent {n} jours)"
-  }
+  },
+  "My key code": "Mon code de clé"
 }

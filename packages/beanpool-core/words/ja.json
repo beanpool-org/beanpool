@@ -3926,5 +3926,6 @@
   },
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "other": "解散手続き中（残り{n}日）"
-  }
+  },
+  "My key code": "マイキーコード"
 }

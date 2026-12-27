@@ -187,9 +187,11 @@ describe('finding 3: on the vault\'s signed "no copy", a vault build restores at
         const settings = fs.readFileSync(path.resolve(__dirname, '../../app/(tabs)/settings.tsx'), 'utf8');
         const menu = settings.slice(settings.indexOf("{mode === 'menu' && ("));
         const top = menu.slice(0, menu.indexOf('<NodeAdminEntry'));
+        // Home's "Your way back in" card follows it (AS4), and only while nothing is kept: here the community keeps a copy.
+        expect(top).toMatch(/wayBackNow\?\.kind === 'nothing' && \(\s*<OneWayBackCard /);
         expect(top).toMatch(/<RecoveryAlertBanner /);
         expect(top).toMatch(/<VaultMoveCard /);
-        expect(top.replace(/\{\/\*[\s\S]*?\*\/\}/g, '').match(/<[A-Z]\w+ /g)).toEqual(['<RecoveryAlertBanner ', '<VaultMoveCard ']);
+        expect(top.replace(/\{\/\*[\s\S]*?\*\/\}/g, '').match(/<[A-Z]\w+ /g)).toEqual(['<RecoveryAlertBanner ', '<VaultMoveCard ', '<OneWayBackCard ']);
         // And the restore itself refuses in a vault build without the vault's signed "no copy" for that sign-in.
         const recovery = fs.readFileSync(path.resolve(__dirname, '../sso-recovery.ts'), 'utf8');
         const restore = recovery.slice(recovery.indexOf('export async function recoverAccountWithSso('));

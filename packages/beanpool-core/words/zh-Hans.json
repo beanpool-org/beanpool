@@ -3926,5 +3926,6 @@
   },
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "other": "清算中（剩余 {n} 天）"
-  }
+  },
+  "My key code": "我的密钥代码"
 }

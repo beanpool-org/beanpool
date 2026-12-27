@@ -897,7 +897,7 @@
   "If it passes, the group takes no new messages, posts or members, and its other open votes end. Its chat stays to read.": "如果通過，該群組將不再接收新訊息、貼文或新成員，其他進行中的投票亦會結束。其聊天紀錄將保留以供閱讀。",
   "If it's at someone's house, use {approximate} to round the location to roughly 100 m, and put the exact spot in the note for people who are going.": "如果活動在某人家裡,請使用{approximate},把位置模糊到約 100 公尺,並把確切地點寫在備註裡,讓要參加的人看到。",
   "If the host left a note (a gate code, parking, what to bring), it shows here once you tap Going.": "如果主辦人留下了備註（大門密碼、停車、攜帶物品等），點擊「參加」後會在此處顯示。",
-  "If the phone app put a copy of your key in BeanPool's key vault, when you linked a sign-in there, deleting here doesn't remove it. Remove it in the phone app first: Settings → Account Protection → Where your account can be brought back from → Remove.": "如果手機應用程式在你於該處關聯登入方式時，將你的金鑰副本存入了 BeanPool 金鑰保險庫，在此處刪除並不會將其移除。請先在手機應用程式中將其移除：「設定 → 帳號保護 → 你的帳號可以從哪裡找回 → 移除」。",
+  "If the phone app put a copy of your key in BeanPool's key vault, when you linked a sign-in there, deleting here doesn't remove it. Remove it in the phone app first: Settings → Your way back in → Where your account can be brought back from → Remove.": "如果手機應用程式在你於該處關聯登入方式時，將你的金鑰副本存入了 BeanPool 金鑰保險庫，在此處刪除並不會將其移除。請先在手機應用程式中將其移除：「設定 → 找回帳號方式 → 你的帳號可以從哪裡找回 → 移除」。",
   "If you have them written down, they bring your account back, and so does any sign-in connected to it.": "如果你已將助記詞抄下，它們能找回你的帳號，任何與之關聯的登入方式也可以。",
   "If you have them written down, they bring your account back. If you don't, only a phone that has this account can.": "如果你已將助記詞抄下，它們能找回你的帳號。若未抄下，則只有持有此帳號的手機才能找回。",
   "If you have them written down, they bring your account back. If you don't, signing in with {names} does.": "如果你已將助記詞抄下，它們能找回你的帳號。若未抄下，使用 {names} 登入也能找回。",

@@ -4132,5 +4132,6 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "one": "Tasfiye ediliyor ({n} gün kaldı)",
     "other": "Tasfiye ediliyor ({n} gün kaldı)"
-  }
+  },
+  "My key code": "Anahtar kodum"
 }

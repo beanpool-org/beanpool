@@ -172,12 +172,18 @@ vi.mock('../../components/AvatarPickerSheet', () => ({ AvatarPickerSheet: () => 
 vi.mock('../../components/KeeperProtectionPanel', () => ({
     KeeperProtectionPanel: ({ copiesAt }: { copiesAt?: string }) => createElement('span', { 'data-later-sweep': 'KeeperProtectionPanel', 'data-copies-at': copiesAt }),
 }));
-vi.mock('../../components/AddWordsForm', () => ({ AddWordsForm: () => createElement('span', { 'data-later-sweep': 'AddWordsForm' }) }));
-vi.mock('../../components/RecoveryKitButtons', () => ({ RecoveryKitButtons: () => createElement('span', { 'data-later-sweep': 'RecoveryKitButtons' }) }));
+vi.mock('../../components/AddWordsForm', () => ({
+    AddWordsForm: ({ onAdded }: { onAdded: (to: unknown) => void }) => createElement('button', { 'data-later-sweep': 'AddWordsForm', onClick: () => { who.identity = { ...who.identity, mnemonic: WORDS }; onAdded(who.identity); } }),
+}));
+vi.mock('../../components/RecoveryKitButtons', () => ({ RecoveryKitButtons: ({ onKept }: { onKept?: () => void }) => createElement('button', { 'data-later-sweep': 'RecoveryKitButtons', onClick: onKept }) }));
 const sheet = vi.hoisted(() => ({ props: null as null | { copiesAt?: string; onCopiesChanged?: () => void } }));
 vi.mock('../../components/SsoEnrolSheet', () => ({ SsoEnrolSheet: (props: { copiesAt?: string; onCopiesChanged?: () => void }) => { sheet.props = props; return null; } }));
 vi.mock('../../components/PricingGuideModal', () => ({ PricingGuideModal: () => null }));
-vi.mock('../../components/OneWayBackCard', () => ({ OneWayBackCard: () => createElement('span', { 'data-later-sweep': 'OneWayBackCard' }) }));
+// The card: its place, and what Settings hands it to do (its own words are rest-words-render.test.ts's and one-way-back-card.test.ts's).
+vi.mock('../../components/OneWayBackCard', () => ({
+    OneWayBackCard: ({ place, onShowWords, onStillHave }: { place: string; onShowWords?: () => void; onStillHave?: (url: string | null) => void }) => createElement('div', { 'data-later-sweep': 'OneWayBackCard', 'data-place': place },
+        createElement('button', { 'data-testid': `card-${place}-show`, onClick: onShowWords }), createElement('button', { 'data-testid': `card-${place}-still-have`, onClick: () => onStillHave?.(null) })),
+}));
 vi.mock('../../components/WordsOnScreen', () => ({
     NoScreenCapture: ({ children }: { children?: unknown }) => createElement(Fragment, null, children as any),
     CopyClearsNote: () => null, NoScreenLockNote: () => null,
@@ -221,6 +227,8 @@ const node = vi.hoisted(() => ({
     shareCounts: true,
 }));
 const vault = vi.hoisted(() => ({ on: false, holds: [] as any[], offer: null as any, note: null as null | string }));
+/** What is kept as a way back, as each keeper answers (utils/sign-out-facts.ts, the real one, reads them): null is no answer. */
+const kept = vi.hoisted(() => ({ words: null as null | boolean, there: null as null | string[], vault: [] as string[], vaultAsked: 0, saved: [] as unknown[], knows: 'known' as string, hold: null as null | Promise<void> }));
 vi.mock('../db', () => ({
     refreshOwnProfileFromNode: async () => false,
     getMemberProfile: async (pk: string) => (pk === 'mia-key' ? { callsign: 'Mia' } : { callsign: 'Ana', bio: 'Grows beans by the river', contact_value: '0400 000 000', contact_visibility: 'friends' }),
@@ -255,10 +263,15 @@ vi.mock('../callsign-suggest', async (importOriginal) => ({
 vi.mock('../node-post', async (importOriginal) => {
     const { PURGE_TIMEOUT_MS } = await importOriginal<typeof import('../node-post')>();
     return {
-        signedPost: async () => new Response(JSON.stringify({ keepers: [], enrolledSso: [], threshold: 1, recoverable: false, total: 0 }), { status: 200 }),
+        signedPost: async (_url: string, route: string, body: { preferences?: { words_kept?: boolean } }) => {
+            if (body?.preferences?.words_kept !== undefined) kept.saved.push([route, body.preferences]);
+            return new Response(JSON.stringify({ keepers: [], enrolledSso: [], threshold: 1, recoverable: false, total: 0 }), { status: 200 });
+        },
         signedGet: async (_url: string, route: string) => (route === '/api/community/me' && node.me
             ? new Response(JSON.stringify({ features: node.me, ...node.meBeside }), { status: 200 })
-            : new Response('{}', { status: 404 })),
+            : route === '/api/home?cards=safety' && kept.words !== null
+                ? new Response(JSON.stringify({ profile: 'local', features: {}, cards: {}, me: { standing: 'member', wayBack: 'words', wordsKept: kept.words } }), { status: 200 })
+                : new Response('{}', { status: 404 })),
         anchorUrl: async () => store.map.get('beanpool_anchor_url') ?? null,
         purgeAccountOnNode: async () => { deleting.asked += 1; return deleting.answer; },
         PURGE_TIMEOUT_MS,
@@ -310,8 +323,8 @@ vi.mock('../vault', async (importOriginal) => {
         hasVault: () => vault.on,
         // Where a copy goes (vault-config.ts signInCopiesAt, with a community's rule since vault rethink VR2): from the same switch.
         signInCopiesAt: (rule?: string | null) => (rule === 'none' ? 'none' : rule === 'server' ? 'community' : vault.on ? 'vault' : 'community'),
-        vaultCopyKnowledge: async () => 'known',
-        vaultStatus: async () => ({ holds: vault.holds }),
+        vaultCopyKnowledge: async () => kept.knows,
+        vaultStatus: async () => { kept.vaultAsked++; return { holds: vault.holds, providers: kept.vault }; },
         approvedHolds: async () => [],
         forgetEndedApprovals: async () => {},
     };
@@ -324,7 +337,10 @@ vi.mock('../keeper-enrolment', async () => {
         disconnectSsoKeeper: async () => ({ success: true }),
     };
 });
-vi.mock('../vault-move', () => ({ vaultMoveOffer: async () => vault.offer, finishMove: async () => {}, moveLater: async () => {}, removeInstead: async () => true }));
+vi.mock('../vault-move', () => ({
+    vaultMoveOffer: async () => vault.offer, finishMove: async () => {}, moveLater: async () => {}, removeInstead: async () => true,
+    communityCopyStatus: async () => { await kept.hold; return kept.there ? { providers: kept.there, generation: 1 } : null; }, pendingCommunityRemovals: async () => [],
+}));
 vi.mock('../delete-here', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
     planDelete: async () => (node.lastPlan
@@ -370,7 +386,7 @@ const NODE = 'https://mullum.example';
 /** Everything members, the community and the vault wrote, and what is typed or named as it is: shown as written. */
 const OTHERS = [
     'Ana', 'Mia', 'Grows beans by the river', '0400 000 000', 'Mullum Commons', 'Castlemaine', 'Hills', NODE, 'https://castle.example',
-    'beanpool.org', 'CONFIRM', 'DELETE', 'Google', 'mia-key', `${KEY.slice(0, 6)}...${KEY.slice(-6)}`, KEY.slice(0, 16),
+    'beanpool.org', 'DELETE', 'Google', 'mia-key', `${KEY.slice(0, 6)}...${KEY.slice(-6)}`, KEY.slice(0, 16),
     // "Use BeanPool on a computer" draws the address a piece to each dotted part ("mullum." "example"), without its https://.
     'yourtown.beanpool.org', 'INV-', 'mullum.example', 'mullum.', 'example', ...WORDS.split(' '),
 ].sort((a, b) => b.length - a.length);
@@ -422,6 +438,7 @@ beforeEach(() => {
     vault.holds = [];
     vault.offer = null;
     vault.note = null;
+    Object.assign(kept, { words: null, there: null, vault: [], vaultAsked: 0, saved: [], knows: 'known', hold: null });
     globalThis.fetch = vi.fn(async (url: RequestInfo | URL) => {
         const u = String(url);
         if (u.includes('/api/members/preferences')) return new Response(JSON.stringify({ holiday_mode: 'false', ...node.prefsServed }), { status: 200 });
@@ -515,11 +532,18 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         expect(bypassing()).toEqual([]);
     });
 
-    it('a phone without the 12 words: the View Recovery Phrase row says there is no copy', async () => {
+    it('a phone without the 12 words: "Your way back in" says there is no copy, and its button opens the form', async () => {
         who.identity = { publicKey: KEY, privateKey: 'me-priv', callsign: 'Ana' };
         await renderIn('xx');
-        expect(host.textContent).toContain(pseudoLocalise('No copy on this phone yet. Tap to add your 12 words.'));
-        expect(bypassing()).toEqual([]);
+        await click(row('Your way back in'), 'Your way back in');
+        expect(host.textContent).toContain(pseudoLocalise('This phone has no copy of your 12 words.'));
+        expect(row('Show my 12 words')).toBeNull();
+        namedByItsWords('Add my 12 words');
+        expect(bypassing(), 'the screen').toEqual([]);
+        await click(row('Add my 12 words'), 'Add my 12 words');
+        expect(host.querySelector('[data-later-sweep="AddWordsForm"]')).not.toBeNull();
+        expect(host.textContent).toContain(pseudoLocalise('Connect a sign-in'));
+        expect(bypassing(), 'the form').toEqual([]);
     });
 
     it('what only Settings draws: a recovery underway, a restore at the key vault, the move card, Community Admin and Community Keys', async () => {
@@ -548,52 +572,53 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         expect(bypassing()).toEqual([]);
     });
 
-    it('Account Protection: My key code, the vault\'s word when it can\'t say, the 12 words shown, copied and put away', async () => {
+    it('Your way back in: the vault\'s word when it can\'t say, the 12 words shown, copied and put away; My key code on its own page', async () => {
         vault.on = true;
         vault.note = 'paused';
         params.now = { section: 'protection' };
         await renderIn('xx');
-        expect(host.textContent).toContain(pseudoLocalise('🛡️ Account Protection'));
+        expect(host.textContent).toContain(pseudoLocalise('Your way back in'));
+        expect(host.textContent).toContain(pseudoLocalise('If this phone is lost, this is how you get back in.'));
         expect(host.textContent).toContain(pseudoLocalise('Getting back in with a sign-in is paused for a little while. Your 12 words work any time.'));
         expect(bypassing(), 'before Show').toEqual([]);
-        namedByItsWords('Show My 12 Recovery Words');
-        await click(row('Show My 12 Recovery Words'), 'Show');
+        namedByItsWords('Show my 12 words');
+        await click(row('Show my 12 words'), 'Show');
         expect(host.textContent).toContain('apple');
         expect(byLabel(pseudoLocalise('Word {n}: {word}').replace('{n}', '1').replace('{word}', 'apple'))).not.toBeNull();
-        await click(row('📋 Copy Words'), 'Copy');
+        namedByItsWords('Copy', 'Hide');
+        await click(row('Copy'), 'Copy');
+        expect(sent.copied).toEqual([WORDS]);
+        expect(host.textContent).toContain(pseudoLocalise('Copied'));
         expect(bypassing(), 'shown').toEqual([]);
+        await click(row('Hide'), 'Hide');
+        expect(host.textContent).not.toContain('apple');
+        await click(row('← Back'), 'Back');
+        await click(row('My key code'), 'My key code');
+        expect(host.textContent).toContain(pseudoLocalise("If a chat with you ever says your key changed, the other person can check this code against the one their phone shows. It isn't secret: it's safe to read out."));
+        expect(bypassing(), 'My key code').toEqual([]);
     });
 
-    // Vault rethink VR0 (design §4.5): Account Protection's ways back. With a key vault the 12 words are the first row and
-    // the sign-in row (the panel) follows; a build without a vault draws the panel above the words, as it always did.
-    it("Account Protection's ways back: with a key vault, the 12 words first and the sign-in row after; without one, exactly as before", async () => {
-        const panelAt = () => host.innerHTML.indexOf('data-later-sweep="KeeperProtectionPanel"');
+    // One order in every build (AS4, design §2.2): the 12 words, the sign-in block, the admins' row, then the way to every copy.
+    // Before, a build without a key vault drew the sign-in panel above the words, and each build had its own sentences.
+    it.each([true, false])('the 12 words first and the sign-in after, in the same words (key vault in the build: %s)', async (on) => {
+        const at = (what: string) => { const i = host.innerHTML.indexOf(what); expect(i, what).toBeGreaterThan(-1); return i; };
         params.now = { section: 'protection' };
-        vault.on = true;
+        vault.on = on;
         await renderIn('xx');
-        expect(host.textContent).toContain(pseudoLocalise('🔑 Your 12 words'));
-        expect(host.textContent).toContain(`${pseudoLocalise('Always work, anywhere.')} ${pseudoLocalise('On this phone: keep them private and never share them with anyone.')}`);
-        expect(host.textContent).not.toContain(pseudoLocalise('🔑 12 Recovery Words'));
-        expect(panelAt()).toBeGreaterThan(host.innerHTML.indexOf(pseudoLocalise('🔑 Your 12 words')));
-        expect(bypassing(), 'vault build').toEqual([]);
-
-        act(() => root.unmount());
-        root = createRoot(host);
-        vault.on = false;
-        await renderIn('xx');
-        expect(host.textContent).toContain(pseudoLocalise('🔑 12 Recovery Words'));
-        expect(host.textContent).toContain(pseudoLocalise('Your 12 recovery words can restore your account on any device. Keep them private and never share them with anyone.'));
-        expect(host.textContent).not.toContain(pseudoLocalise('🔑 Your 12 words'));
-        expect(host.textContent).not.toContain(pseudoLocalise('Always work, anywhere.'));
-        expect(panelAt()).toBeGreaterThan(-1);
-        expect(panelAt()).toBeLessThan(host.innerHTML.indexOf(pseudoLocalise('🔑 12 Recovery Words')));
+        const order = [pseudoLocalise('If this phone is lost, this is how you get back in.'), pseudoLocalise('Your 12 words'), pseudoLocalise('Show my 12 words'), pseudoLocalise('A sign-in'),
+            'data-later-sweep="KeeperProtectionPanel"', pseudoLocalise('Where your account can be brought back from')].map(at);
+        expect(order).toEqual([...order].sort((a, b) => a - b));
+        expect(host.textContent).toContain(pseudoLocalise('They open your account on any phone or computer.'));
+        expect(host.textContent).toContain(pseudoLocalise('Keep them private. Nobody from BeanPool or your community will ever ask for them.'));
+        expect(host.textContent).not.toContain('Recovery');
+        expect(bypassing()).toEqual([]);
     });
 
-    // Vault rethink VR2: Account Protection read the rule as the key vault, and the owners set `none` since. The sheet's
+    // Vault rethink VR2: "Your way back in" read the rule as the key vault, and the owners set `none` since. The sheet's
     // connect asked the rule afresh (copies-rule.ts copiesRuleNow, which keeps the answer) and linked nothing, and tells the
     // screen as it closes (components/SsoEnrolSheet.tsx onCopiesChanged): the screen reads the rule again, and its panel is
     // the community's no-copies row, which offers no sign-in.
-    it('Account Protection, told the rule moved to none as the sheet closes: reads it again, and offers no sign-in', async () => {
+    it('Your way back in, told the rule moved to none as the sheet closes: reads it again, and offers no sign-in', async () => {
         const panelSays = () => host.querySelector('[data-later-sweep="KeeperProtectionPanel"]')?.getAttribute('data-copies-at');
         vault.on = true;
         node.rule = 'vault';
@@ -610,24 +635,6 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         expect(panelSays()).toBe('none');
         expect(sheet.props?.copiesAt).toBe('none');
         expect(bypassing(), 'keeps none').toEqual([]);
-    });
-
-    it('View Recovery Phrase: the CONFIRM step and the words; on a phone with none, the add form\'s way to a sign-in', async () => {
-        await renderIn('xx');
-        await click(row('View Recovery Phrase'), 'View Recovery Phrase');
-        expect(host.textContent).toContain(pseudoLocalise("TYPE '{word}' TO VIEW SEED").replace('{word}', 'CONFIRM'));
-        await type(host.querySelector('input'), 'CONFIRM');
-        await click(row('Show Recovery Phrase'), 'Show Recovery Phrase');
-        expect(host.textContent).toContain('lemon');
-        expect(bypassing(), 'with words').toEqual([]);
-
-        act(() => root.unmount());
-        root = createRoot(host);
-        who.identity = { publicKey: KEY, privateKey: 'me-priv', callsign: 'Ana' };
-        await renderIn('xx');
-        await click(row('View Recovery Phrase'), 'View Recovery Phrase');
-        expect(host.textContent).toContain(pseudoLocalise('Connect a sign-in'));
-        expect(bypassing(), 'without').toEqual([]);
     });
 
     it('Edit Profile, Notification Preferences with the event reminders, Chat memory', async () => {
@@ -719,7 +726,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         await click(row(out, 'en'), out);
         const list = () => { expect(row('Sign out of this phone', 'en')).toBeTruthy(); expect(host.textContent).not.toContain('Keep your 12 words first'); };
         list();
-        await click(row('Account Protection', 'en'), 'Account Protection');
+        await click(row('Your way back in', 'en'), 'Your way back in');
         await click(row('← Back', 'en'), 'Back');
         list();
     });
@@ -886,14 +893,14 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         expect(deleting.asked).toBe(0);
     });
 
-    it('at the last community in a build with the key vault: its line is there, and with no 12 words here the way to Account Protection', async () => {
+    it('at the last community in a build with the key vault: its line is there, and with no 12 words here the way to "Your way back in"', async () => {
         node.lastPlan = true;
         vault.on = true;
         who.identity = { publicKey: KEY, privateKey: 'me-priv', callsign: 'Ana' };
         await openDelete('xx');
         expect(host.textContent).toContain(pseudoLocalise("If BeanPool's key vault keeps half of a locked copy of your key for your community's admins, or a copy from a sign-in you linked, it is removed first."));
         expect(host.textContent).not.toContain(pseudoLocalise('Show my 12 words'));
-        expect(host.querySelector('[data-later-sweep="NoWordsNotice"]')?.textContent).toBe(pseudoLocalise('Check Account Protection first'));
+        expect(host.querySelector('[data-later-sweep="NoWordsNotice"]')?.textContent).toBe(pseudoLocalise('Check your way back in first'));
         expect(bypassing()).toEqual([]);
     });
 
@@ -1059,13 +1066,184 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         node.role = 'owner';
         await renderIn('en');
         expect(bracketed()).toBe(0);
-        for (const english of ['ACCOUNT & IDENTITY', 'Re-run Setup', 'Account Protection', 'APP SETTINGS', 'Holiday Mode', 'Going away? Hide your offers and pause requests',
+        for (const english of ['ACCOUNT & IDENTITY', 'Re-run Setup', 'Your way back in', 'My key code', 'APP SETTINGS', 'Holiday Mode', 'Going away? Hide your offers and pause requests',
             'LEGAL & PRIVACY', 'Leaving', 'Sign out of this phone', 'Your account stays in your community', 'Delete my account', 'COMMUNITY ADMIN', 'Manage Mullum Commons', "You're an owner · opens the node's settings, signed in as you",
-            'Sign out everywhere', 'Same as phone', 'View Recovery Phrase', 'View your 12-word backup seed']) {
+            'Sign out everywhere', 'Same as phone']) {
             expect(host.textContent, english).toContain(english);
         }
         expect(byLabel('Edit profile')).not.toBeNull();
         expect(host.textContent).toMatch(/BEANPOOL OS \S+ \(Build \d+\)/);
+    });
+});
+
+// AS4 (DESIGN-account-safety-words-2612-fable.md §2.2 and §2.3): one row with its state line, one screen, one Show. The facts are
+// read by the real utils/sign-out-facts.ts from what each keeper answers (`kept`), so the row can't disagree with the sheet.
+describe('"Your way back in": the row, the card above the list, and the screen', () => {
+    const wayBackRow = () => host.querySelector('[data-testid="settings-way-back"]') as HTMLElement;
+    const cardUp = () => host.querySelector('[data-place="settings"]') !== null;
+    const open = async (lang: UiLang = 'en') => { await renderIn(lang); await click(wayBackRow(), 'Your way back in'); };
+    const back = async () => { await act(async () => { androidBack.asks.at(-1)!(); }); await settle(); };
+    const showButton = () => Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Show my 12 words');
+    const tick = () => host.querySelector('[data-testid="way-back-written-down"]') as HTMLElement;
+    const title = () => Array.from(host.querySelectorAll('[role="heading"]')).map((h) => h.textContent);
+    const shown = () => WORDS.split(' ').filter((w) => host.textContent!.includes(w)).length;
+
+    it.each([
+        ['said kept', { words: true, there: [] }, '12 words kept safe', false],
+        ['a sign-in', { words: false, there: ['google'] }, 'Google sign-in', false],
+        ['both', { words: true, there: ['google', 'apple'] }, '12 words kept safe · Google sign-in · Apple sign-in', false],
+        ['nothing', { words: false, there: [] }, '● Not kept safe yet', true],
+        ['the community not heard', { words: null, there: null }, '', false],
+        ['said not kept, and its copies not heard', { words: false, there: null }, '', false],
+    ] as const)('%s: the row says so, and Home\'s card is above the list only when nothing is kept', async (_, says, line, card) => {
+        Object.assign(kept, says);
+        await renderIn('en');
+        expect(wayBackRow().textContent).toBe(`🔑Your way back in${line}›`);
+        expect(cardUp()).toBe(card);
+        // Read aloud, the row says the same, without the dot.
+        expect(wayBackRow().getAttribute('aria-label')).toBe(['Your way back in', line.replace('● ', '')].filter(Boolean).join('. '));
+    });
+
+    it('while the first answer is out the row says Checking…, and no card warns', async () => {
+        Object.assign(kept, { words: false, there: [] });
+        let answered = () => {};
+        kept.hold = new Promise((r) => { answered = r; });
+        await renderIn('en');
+        expect(wayBackRow().textContent).toBe('🔑Your way back inChecking…›');
+        expect(cardUp()).toBe(false);
+        await act(async () => answered());
+        await settle();
+        expect(wayBackRow().textContent).toBe('🔑Your way back in● Not kept safe yet›');
+        expect(cardUp()).toBe(true);
+    });
+
+    // The key vault is off the everyday path: Settings asks it only where the phone knows, or can't say, that it keeps a copy.
+    it.each([['none', 0], ['known', 1], ['unknown', 1]] as const)('a phone whose note of the key vault is "%s": the row asks it %s times', async (knows, asks) => {
+        Object.assign(kept, { words: false, there: [], vault: knows === 'none' ? [] : ['google'], knows });
+        vault.on = true;
+        await renderIn('en');
+        const byRow = kept.vaultAsked;
+        expect(byRow > 0).toBe(asks > 0);
+        expect(wayBackRow().textContent).toContain(asks ? 'Google sign-in' : 'Not kept safe yet');
+    });
+
+    it('the card: Show my 12 words opens the screen with nothing shown; I still have my 12 words is kept, and the card goes', async () => {
+        Object.assign(kept, { words: false, there: [] });
+        await renderIn('en');
+        await click(host.querySelector('[data-testid="card-settings-show"]'), 'the card: Show my 12 words');
+        expect(title()).toContain('Your way back in');
+        expect(shown()).toBe(0);
+        await back();
+        await click(host.querySelector('[data-testid="card-settings-still-have"]'), 'the card: I still have my 12 words');
+        expect(cardUp()).toBe(false);
+        expect(wayBackRow().textContent).toContain('12 words kept safe');
+        expect(kept.saved).toEqual([['/api/members/preferences', { words_kept: true }]]);
+    });
+
+    it('the screen: Show asks the lock once and shows the 12 words, with no word to type; Hide and Back each put them away', async () => {
+        let asked = 0;
+        leaving.lock = async () => { asked++; return true; };
+        await open();
+        expect(title()).toEqual(expect.arrayContaining(['Your way back in', 'Your 12 words', 'A sign-in']));
+        expect(shown()).toBe(0);
+        expect(asked, 'opening the screen asks nothing').toBe(0);
+        expect(host.querySelector('input')).toBeNull();
+        await click(showButton(), 'Show my 12 words');
+        expect(asked).toBe(1);
+        expect(shown()).toBe(12);
+        await click(row('Hide', 'en'), 'Hide');
+        expect(shown()).toBe(0);
+        await click(showButton(), 'Show again');
+        expect(asked, 'each Show asks the lock').toBe(2);
+        expect(shown()).toBe(12);
+        await back();
+        expect(shown()).toBe(0);
+        expect(row('Sign out of this phone', 'en'), 'Back is Settings').toBeTruthy();
+        await click(wayBackRow(), 'Your way back in');
+        expect(shown(), 'opened again: put away').toBe(0);
+    });
+
+    it('a lock that is refused shows nothing; one that passes after the member left shows nothing', async () => {
+        leaving.lock = async () => false;
+        await open();
+        await click(showButton(), 'Show my 12 words');
+        expect(shown()).toBe(0);
+        let pass = (_: boolean) => {};
+        leaving.lock = () => new Promise((r) => { pass = r; });
+        await click(showButton(), 'Show my 12 words');
+        await back();
+        await act(async () => pass(true));
+        await settle();
+        expect(shown()).toBe(0);
+        expect(row('Sign out of this phone', 'en'), 'still on the list').toBeTruthy();
+    });
+
+    it("I've written them down: on is kept on the account, off is kept on this phone, and the row and the heading follow", async () => {
+        Object.assign(kept, { words: false, there: [] });
+        await open();
+        expect(tick(), 'only under the words').toBeNull();
+        await click(showButton(), 'Show my 12 words');
+        expect(tick().textContent).toBe("I've written them down");
+        expect(host.textContent).not.toContain('✓ Kept safe');
+        await click(tick(), 'the tick');
+        expect(host.textContent).toContain('✓ Kept safe');
+        expect(kept.saved).toEqual([['/api/members/preferences', { words_kept: true }]]);
+        await click(tick(), 'the tick, off');
+        expect(host.textContent).not.toContain('✓ Kept safe');
+        expect(kept.saved, 'nothing more is sent').toHaveLength(1);
+        // The kit alone never counts: its Yes does.
+        await click(host.querySelector('[data-later-sweep="RecoveryKitButtons"]'), 'the kit, then Yes');
+        expect(host.textContent).toContain('✓ Kept safe');
+        await back();
+        expect(wayBackRow().textContent).toContain('12 words kept safe');
+    });
+
+    it.each([[['google'], '✓ Connected'], [[], 'Not connected'], [null, '']] as const)('the sign-in heading with %j connected says "%s"', async (there, says) => {
+        Object.assign(kept, { words: false, there });
+        await open();
+        const heading = host.querySelector('[data-testid="way-back-sign-in"]')!.firstElementChild!;
+        expect(heading.textContent).toBe(`A sign-in${says}`);
+    });
+
+    it('a phone without the words: added, the screen says so once and can show them; Back from the form is the screen', async () => {
+        who.identity = { publicKey: KEY, privateKey: 'me-priv', callsign: 'Ana' };
+        await open();
+        await click(row('Add my 12 words', 'en'), 'Add my 12 words');
+        await back();
+        expect(title()).toContain('Your way back in');
+        await click(row('Add my 12 words', 'en'), 'Add my 12 words');
+        await click(host.querySelector('[data-later-sweep="AddWordsForm"]'), 'the form: saved');
+        const DONE = 'Your 12 words are on this phone again.';
+        expect(host.textContent).toContain(DONE);
+        expect(shown(), 'saved is not shown').toBe(0);
+        await click(showButton(), 'Show my 12 words');
+        expect(shown()).toBe(12);
+        await back();
+        await click(wayBackRow(), 'Your way back in');
+        expect(host.textContent, 'said once').not.toContain(DONE);
+    });
+
+    it('from the sign-out sheet: the lock, then the words; Back is the sheet, with nothing shown', async () => {
+        Object.assign(kept, { words: false, there: [] });
+        await renderIn('en');
+        await click(row('Sign out of this phone', 'en'), 'Sign out of this phone');
+        await checked();
+        await click(showButton(), 'Show my 12 words');
+        expect(shown()).toBe(12);
+        expect(title()).toContain('Your way back in');
+        await back();
+        await checked();
+        expect(host.textContent).toContain('Keep your 12 words first');
+        expect(shown()).toBe(0);
+    });
+
+    it('My key code is its own page, one tap from the list, with nothing of the account\'s way back on it', async () => {
+        await renderIn('en');
+        await click(host.querySelector('[data-testid="settings-my-key-code"]'), 'My key code');
+        expect(host.textContent).toContain('My key code');
+        expect(row('Show my 12 words', 'en')).toBeNull();
+        await back();
+        expect(wayBackRow()).not.toBeNull();
     });
 });
 

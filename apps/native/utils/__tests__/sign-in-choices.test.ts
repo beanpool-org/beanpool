@@ -141,7 +141,7 @@ describe('Account Protection offers only those', () => {
 
         const tree = panel(protection, true);
         const shown = everythingShown(tree);
-        expect(shown.match(/\w+ connected as a recovery provider/g)).toEqual(['Google connected as a recovery provider']);
+        expect(shown.match(/\b[A-Z]\w+ sign-in connected/g)).toEqual(['Google sign-in connected']);
         expect(shown).not.toMatch(/github/i);
         // Google is connected, so its button gives way to its row; the others are still offered.
         expect(protectButtons(tree).map((b) => b.props.accessibilityLabel)).toEqual(['Protect with Apple', 'Protect with Facebook']);
@@ -155,7 +155,7 @@ describe('Account Protection offers only those', () => {
         }), true);
         const shown = everythingShown(tree);
         expect(shown).not.toMatch(/github/i);
-        expect(shown).not.toMatch(/connected as a recovery provider/);
+        expect(shown).not.toMatch(/\b[A-Z]\w+ sign-in connected/);
         expect(protectButtons(tree).map((b) => b.props.accessibilityLabel)).toEqual(['Protect with Google', 'Protect with Facebook']);
     });
 });

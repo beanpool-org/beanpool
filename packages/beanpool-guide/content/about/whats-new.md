@@ -5,6 +5,14 @@ summary: What changed in the app, in plain words.
 related: home, the-bean, how-it-works, rules, faq, communities
 ---
 
+## Your way back in
+
+On the phone you get this with an up-to-date app.
+
+- **One place in Settings.** **Your way back in** has your 12 words, your sign-in and every copy of your account on one screen, in place of **Account Protection** and **View Recovery Phrase**. The line under its name says what is kept now. See "Your 12 words".
+- **One tap to see your words.** **Show my 12 words** asks for your phone's lock, and that is all. There is no word to type first.
+- **My key code** has its own row in **Settings**. See "If a chat says the key behind a name changed".
+
 ## Credit someone gave you
 
 On the phone you get these with an up-to-date app; in a web browser, when your community's server is updated.
@@ -66,10 +74,10 @@ On the phone you get these with an up-to-date app; in a web browser, when your c
 
 BeanPool's key vault is not running yet. Until it is, a sign-in you link in the phone app keeps its copy on your community's own server, and the app says so. What this section says about the key vault comes when it is live, and "Getting your account back" will say so.
 
-- **Said where it is made.** When you link Google, Apple or Facebook in the phone app, or join with one, **Safety Backup** and **Account Protection** now say, under **A sign-in you link**, where a locked copy of your key and 12 words is kept for it, and who can open that copy, with the whole answer under **Who can open it**. See "Getting your account back".
-- **Your 12 words first.** **Account Protection** lists **Your 12 words** first, then **A sign-in you link**.
+- **Said where it is made.** When you link Google, Apple or Facebook in the phone app, or join with one, **Safety Backup** and **Your way back in** now say, under **A sign-in you link**, where a locked copy of your key and 12 words is kept for it, and who can open that copy, with the whole answer under **Who can open it**. See "Getting your account back".
+- **Your 12 words first.** **Your way back in** lists **Your 12 words** first, then **A sign-in you link**.
 - **In a web browser.** **Safety Backup** and Settings say whether the community's server keeps a copy of your account: on the global community it does, for a sign-in you joined with. The web app never uses BeanPool's key vault.
-- **Where your account can be brought back from.** In **Account Protection**, a new screen lists every copy of your account your phone can find, at your communities' servers and, once it is live, at the key vault (with the day each was made), with **Remove** next to each and **Remove everything**. Before the last one goes, it asks **Show my 12 words first?**. The web app's Settings lists the copy that community's server keeps. See "Getting your account back".
+- **Where your account can be brought back from.** In **Your way back in**, a new screen lists every copy of your account your phone can find, at your communities' servers and, once it is live, at the key vault (with the day each was made), with **Remove** next to each and **Remove everything**. Before the last one goes, it asks **Show my 12 words first?**. The web app's Settings lists the copy that community's server keeps. See "Getting your account back".
 - **Your community chooses where copies go.** Its owners can keep members' copies at BeanPool's key vault, on the community's own server, or nowhere. The key vault isn't running yet: until it is, copies meant for it stay on the community's server. The app follows the choice when you link a sign-in, and a card on **Home** tells you when it changes. A copy you already have stays yours. See "Getting your account back".
 
 ## The global community, near you

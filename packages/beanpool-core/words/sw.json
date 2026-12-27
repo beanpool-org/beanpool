@@ -4132,5 +4132,6 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "one": "Inafungwa (siku {n} imebaki)",
     "other": "Inafungwa (siku {n} zimebaki)"
-  }
+  },
+  "My key code": "Msimbo wa ufunguo wangu"
 }

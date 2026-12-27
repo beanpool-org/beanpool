@@ -734,11 +734,12 @@ describe('the screens are wired to what is tested above (the screens can\'t rend
         expect(card).toMatch(/measureInWindow\?\.\(\(_x, y, _w, h\) => \{\s*if \(h > 0\) reportAt\.current\?\.\(\{ top: y, bottom: y \+ h \}\);/);
     });
 
-    it('the card is on the landing screen and in Account Protection', () => {
+    it('the card is on the landing screen and, while nothing is kept, at the top of Settings; its quiet sign-in is on "Your way back in"', () => {
         // Home, the landing screen since H2 (app/(tabs)/index.tsx); the Market no longer draws it.
         expect(src('app/(tabs)/index.tsx')).toMatch(/<OneWayBackCard\s+place="landing"/);
         expect(src('app/(tabs)/market.tsx')).not.toContain('<OneWayBackCard');
-        expect(src('app/(tabs)/settings.tsx')).toContain('<OneWayBackCard place="settings" colors={colors} />');
+        expect(src('app/(tabs)/settings.tsx')).toMatch(/wayBackNow\?\.kind === 'nothing' && \(\s*<OneWayBackCard place="settings" /);
+        expect(src('app/(tabs)/settings.tsx')).toContain('<OneWayBackCard place="screen" colors={colors} onLinked={checkWayBack} />');
         // A 12-words join starts it; a sign-in join never does.
         expect(src('app/welcome.tsx')).toContain("if (way === 'words') await startOneWayBack(identity.publicKey, GLOBAL_NODE_URL);");
     });

@@ -387,10 +387,10 @@ describe('linking a sign-in in a build without the key vault, at a community tha
 // Adding a sign-in later (utils/join-link.ts), for a member in by 12 words: where a copy goes is the door's rule as this
 // phone kept it (global-join.ts doorCopiesAt), and the one-way-back card opens the sheet long after that was kept. Where
 // the owners set `none` since, the link is made without a copy, and the member reads the rule's words: never "it couldn't
-// keep a copy … Account Protection in Settings can link it again", which Account Protection can't do under `none`.
+// keep a copy … To link it again: Settings → Your way back in", which that screen can't do under `none`.
 describe("adding a sign-in later, where the door's community set none since this phone kept its rule", () => {
     const NOTICE_NONE = "Your Facebook sign-in is added: your account now has the usual new-account limits. The global community keeps no copies of members' accounts, so your 12 words are still your way back.";
-    const NOTICE_NOT_KEPT = "Your Facebook sign-in is added: your account now has the usual new-account limits. It couldn't keep a copy of your account right now, so for getting back in, your 12 words are still the way: Account Protection in Settings can link it again.";
+    const NOTICE_NOT_KEPT = "Your Facebook sign-in is added: your account now has the usual new-account limits. It couldn't keep a copy of your account right now, so for getting back in, your 12 words are still the way. To link it again: Settings → Your way back in.";
     let door: RuledGlobal;
     const atGlobal = () => net.sent.filter((s) => s.origin === GLOBAL).map((s) => `${s.method} ${s.path}`);
     const sentLink = () => net.sent.find((s) => s.origin === GLOBAL && s.path === '/api/join/link')!.body;

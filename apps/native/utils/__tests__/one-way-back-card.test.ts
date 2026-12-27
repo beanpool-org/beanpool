@@ -7,7 +7,7 @@
  * PR #1452 re-review (03cd9d2a), findings 1-3:
  * 1. A sign-in added after "I still have my 12 words" (here or elsewhere) puts the offer away for good.
  * 2. Where the key vault keeps a copy of the key, the card never says "one way back"; adding a sign-in is still offered
- *    quietly in Settings (it lifts the 12-words limits).
+ *    quietly on Settings' "Your way back in" (place 'screen'; it lifts the 12-words limits).
  * 3. The asking is bounded: at most one ask per account every ONE_WAY_BACK_ASK_EVERY_MS, a guest's 403 and `ordinary`
  *    kept like any answer, a done record never asks, and a phone using another community never asks about a done one.
  *    The test prints requests per hour of Market use, a focus every 2 minutes.
@@ -119,7 +119,7 @@ async function settle() {
     for (let i = 0; i < 6; i++) await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
 }
 
-async function render(place: 'landing' | 'settings') {
+async function render(place: 'landing' | 'settings' | 'screen') {
     host = document.createElement('div');
     document.body.appendChild(host);
     root = createRoot(host);
@@ -175,10 +175,10 @@ describe('the sheet names the community the record is about', () => {
 });
 
 describe('finding 1: a sign-in added after "I still have my 12 words" puts the offer away for good', () => {
-    it('added from Settings\' quiet offer: gone, and the record says linked', async () => {
+    it('added from the quiet offer on "Your way back in": gone, and the record says linked', async () => {
         await startOneWayBack(who.identity.publicKey, GLOBAL);
         await finishOneWayBack(who.identity.publicKey, 'checked');
-        await render('settings');
+        await render('screen');
         expect(quietOffer()).toBe(true);
         await act(async () => { button(ONE_WAY_BACK_TEXT.addSignIn).click(); });
         await act(async () => { button('sheet: Done').click(); });
@@ -196,7 +196,7 @@ describe('finding 1: a sign-in added after "I still have my 12 words" puts the o
         await startOneWayBack(who.identity.publicKey, GLOBAL);
         await finishOneWayBack(who.identity.publicKey, 'checked');
         node.rules = 'ordinary';
-        await render('settings');
+        await render('screen');
         expect((await readOneWayBack(who.identity.publicKey))?.done).toBe('linked');
         expect(quietOffer()).toBe(false);
     });
@@ -210,13 +210,13 @@ describe('finding 2: the key vault keeps a copy: never "one way back"', () => {
         expect(await readOneWayBack(who.identity.publicKey)).toBeNull();
     });
 
-    it('a 12-words record, then Protect with on a vault build: the warning goes; Settings still offers a sign-in, quietly', async () => {
+    it('a 12-words record, then Protect with on a vault build: the warning goes; "Your way back in" still offers a sign-in, quietly', async () => {
         await startOneWayBack(who.identity.publicKey, GLOBAL);
         mem.vault.add(who.identity.publicKey);
         await render('landing');
         expect(warning()).toBe(false);
         act(() => root?.unmount());
-        await render('settings');
+        await render('screen');
         expect(warning()).toBe(false);
         expect(quietOffer()).toBe(true);
     });

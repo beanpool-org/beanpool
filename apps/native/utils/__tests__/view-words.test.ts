@@ -1,10 +1,10 @@
 /**
- * "View Recovery Phrase" on a phone without the 12 words, and the one check behind both places a member types
+ * "Your way back in" on a phone without the 12 words, and the one check behind both places a member types
  * them: the owners' "Check your 12 words" (utils/owner-words.ts) and "Add your 12 words to this phone"
  * (identity.ts addMnemonicToIdentity).
  *
- * - The row and the Account Protection button are there on every phone. With words they show them; without,
- *   they open the add form under one plain line.
+ * - The row and the screen are there on every phone. With words its button shows them; without, it opens the add form
+ *   under one plain line.
  * - Both screens ask one function (identity.ts checkWordsForAccount → @beanpool/core checkOwnerWords, which
  *   decides with recoveryWordsMatchPublicKey), so they can never give a member two answers for one set of words.
  * - The owners' screen, after a match on a phone without words, offers to save them, through the add form's save.
@@ -40,10 +40,10 @@ import { ed25519 } from '@noble/curves/ed25519.js';
 import { sha256 } from '@noble/hashes/sha2.js';
 import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js';
 import * as SecureStore from 'expo-secure-store';
-import { checkOwnerWords, toEd25519Pkcs8 } from '@beanpool/core';
+import { WAY_BACK_SCREEN_WORDS, checkOwnerWords, toEd25519Pkcs8 } from '@beanpool/core';
 import { addMnemonicToIdentity, getMnemonic, hasMnemonic, loadIdentity, type BeanPoolIdentity } from '../identity';
-import { ADD_WORDS_COPY, viewWordsOpens } from '../add-words';
-import { NO_WORDS_MENU, NO_WORDS_VIEW_LINE, VIEW_WORDS_MENU } from '../no-words-copy';
+import { ADD_WORDS_COPY } from '../add-words';
+import { NO_WORDS_VIEW_LINE } from '../no-words-copy';
 import {
     OWNER_WORDS_COPY, OWNER_WORDS_INITIAL, checkMyWords, ownerWordsFindThem, ownerWordsReducer, saveCheckedWords,
     shouldOfferSaveWords,
@@ -114,16 +114,16 @@ describe('one check, not two', () => {
     });
 });
 
-describe('"View Recovery Phrase" on a phone without the 12 words', () => {
-    it('reads as it does on a phone with words, and says this phone has no copy', () => {
-        expect(VIEW_WORDS_MENU).toEqual({ title: 'View Recovery Phrase', sub: 'View your 12-word backup seed' });
-        expect(NO_WORDS_MENU).toEqual({ title: 'View Recovery Phrase', sub: 'No copy on this phone yet. Tap to add your 12 words.' });
+describe('"Your way back in" on a phone without the 12 words', () => {
+    it('says this phone has no copy, and offers to add them', () => {
+        expect(WAY_BACK_SCREEN_WORDS.noCopy.phone).toBe('This phone has no copy of your 12 words.');
+        expect(WAY_BACK_SCREEN_WORDS.addWords).toBe('Add my 12 words');
     });
 
     it('opens the add form under one plain line; a phone with words is shown them, as before', () => {
-        expect(viewWordsOpens(WORDLESS)).toBe('add-words');
-        expect(viewWordsOpens({ ...WORDLESS, mnemonic: [] })).toBe('add-words');
-        expect(viewWordsOpens(WITH_WORDS)).toBe('show-words');
+        expect(hasMnemonic(WORDLESS)).toBe(false);
+        expect(hasMnemonic({ ...WORDLESS, mnemonic: [] })).toBe(false);
+        expect(hasMnemonic(WITH_WORDS)).toBe(true);
         expect(NO_WORDS_VIEW_LINE).toBe(
             'This phone has no copy of your 12 words. Typing them in checks them against this account and saves them on this phone. They are not sent anywhere.');
         expect(ADD_WORDS_COPY.intro).toBe(NO_WORDS_VIEW_LINE);
@@ -136,7 +136,7 @@ describe('"View Recovery Phrase" on a phone without the 12 words', () => {
 
         expect(result.ok).toBe(true);
         const saved = await loadIdentity();
-        expect(viewWordsOpens(saved)).toBe('show-words');
+        expect(hasMnemonic(saved)).toBe(true);
         expect(await getMnemonic(saved)).toEqual(WORDS);
     });
 
@@ -148,24 +148,24 @@ describe('"View Recovery Phrase" on a phone without the 12 words', () => {
         expect(SecureStore.setItemAsync).not.toHaveBeenCalled();
         const after = await loadIdentity();
         expect(after).toEqual(WORDLESS);
-        expect(viewWordsOpens(after)).toBe('add-words');
+        expect(hasMnemonic(after)).toBe(false);
     });
 
-    // The screen cannot be rendered here (vitest.config.ts): this checks it asks viewWordsOpens in both places.
-    it('Settings: the menu row and the Account Protection button are drawn on every phone and go where viewWordsOpens says', () => {
+    // Rendered in settings-words-render.test.ts; this holds the wiring: one question (hasMnemonic) decides row, button and form.
+    it('Settings: the row and the button are drawn on every phone, and hasMnemonic alone decides between Show and Add', () => {
         const src = fs.readFileSync(path.resolve(__dirname, '../../app/(tabs)/settings.tsx'), 'utf-8');
-        // The row: one label for both phones.
-        expect(src).toMatch(/const viewWordsRow = hasMnemonic\(identity\) \? VIEW_WORDS_MENU : NO_WORDS_MENU;/);
-        expect(src).toMatch(/<Text style=\{styles\.menuText\}>\{settingsLineWords\(viewWordsRow\.title\)\}<\/Text>/);
-        // Both entry points open the seed screen through one handler, and it asks viewWordsOpens what to show.
-        expect(src).toMatch(/const openViewWords = \(\) => \{[^}]*setMode\('seed'\);\s*\};/);
-        expect(src).toContain('onPress={openViewWords}');
-        expect(src).toMatch(/\{viewWordsOpens\(identity\) === 'add-words' \? \(\s*<>\s*\{\/\*[^]*?\*\/\}\s*<AddWordsForm/);
-        // Account Protection: the words block is no longer drawn only on a phone with words.
-        expect(src).not.toMatch(/\{hasMnemonic\(identity\) && \(\s*<View style=\{\{ marginTop: 24, paddingTop: 20/);
-        expect(src).toContain('onPress={hasMnemonic(identity) ? handleRevealWords : openViewWords}');
-        // The seed screen, on a phone without words, opens with the form and the one plain line.
-        expect(src).not.toContain('ADD_WORDS_COPY.fromProtection');
+        const screen = fs.readFileSync(path.resolve(__dirname, '../../components/settings/WayBackScreen.tsx'), 'utf-8');
+        expect(src).toContain('<Text style={styles.menuText}>{t(WAY_BACK_SCREEN_WORDS.title)}</Text>');
+        expect(src).toContain('wordsHere={hasMnemonic(identity)}');
+        expect(src).toContain("onAddWords={() => setMode('addWords')}");
+        expect(screen).toMatch(/\{!wordsHere \? \(\s*<SheetButton button=\{\{ label: t\(W\.addWords\), look: 'main' \}\} colors=\{colors\} onPress=\{onAddWords\} \/>\s*\) : !words \? \(\s*<SheetButton button=\{\{ label: t\(SIGN_OUT_WORDS\.showWords\)/);
+        // The form's page opens with the form and its one plain line, and nothing else asks for the words there.
+        const at = src.indexOf("{mode === 'addWords' && (");
+        const page = src.slice(at, src.indexOf('\n            )}\n', at));
+        expect(page).toContain('<AddWordsForm');
+        expect(page).not.toMatch(/readWordsBehindLock|shownWords/);
+        // The step that typed CONFIRM before the words, and the second place that showed them, are gone.
+        expect(src).not.toMatch(/CONFIRM|seedWords|mode === 'seed'/);
     });
 });
 
@@ -192,7 +192,7 @@ describe("the owners' check on a phone without the 12 words", () => {
         expect(JSON.stringify(checked(false))).not.toContain('legal');
         expect(JSON.stringify(checked(true, false))).not.toContain('legal');
         expect(OWNER_WORDS_COPY.saveOffer).toBe(
-            'This phone has no copy of your 12 words. Save them here and Settings → View Recovery Phrase shows them.');
+            'This phone has no copy of your 12 words. Save them here and Settings → Your way back in shows them.');
         expect(OWNER_WORDS_COPY.saveButton).toBe('Save them on this phone');
     });
 
@@ -217,7 +217,7 @@ describe("the owners' check on a phone without the 12 words", () => {
         expect(ownerWordsReducer(offered, { type: 'clear' })).toEqual(OWNER_WORDS_INITIAL);
     });
 
-    it('saves through the add form\'s save, and View Recovery Phrase then shows the words', async () => {
+    it('saves through the add form\'s save, and Settings then shows the words', async () => {
         putIdentity(WORDLESS);
         const offered = checked(true);
 
@@ -227,14 +227,13 @@ describe("the owners' check on a phone without the 12 words", () => {
         const saved = await loadIdentity();
         expect(hasMnemonic(saved)).toBe(true);
         expect(await getMnemonic(saved)).toEqual(WORDS);
-        expect(viewWordsOpens(saved)).toBe('show-words');
         // The same save: it checks again, with the one check.
         expect(vi.mocked(checkOwnerWords)).toHaveBeenCalledTimes(1);
     });
 
     it('"Can\'t find them?" stays true on a phone without words', () => {
         expect(ownerWordsFindThem(true)).toBe(OWNER_WORDS_COPY.findThem);
-        expect(OWNER_WORDS_COPY.findThem).toBe("Can't find them? If this phone still has them, Settings → View Recovery Phrase shows them.");
+        expect(OWNER_WORDS_COPY.findThem).toBe("Can't find them? If this phone still has them, Settings → Your way back in shows them.");
         expect(ownerWordsFindThem(false)).toBe(
             "Can't find them? This phone has no copy of them to show you. When you find them, check them here, then save them on this phone.");
     });

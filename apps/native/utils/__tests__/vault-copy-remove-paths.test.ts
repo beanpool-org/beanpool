@@ -109,7 +109,7 @@ vi.mock('../ways-back', async (importOriginal) => {
     };
 });
 
-import { setLanguage } from '@beanpool/core';
+import { WAY_BACK_SCREEN_WORDS, setLanguage } from '@beanpool/core';
 import { LanguageProvider } from '../../components/LanguageProvider';
 import { WAYS_BACK_LINES } from '../../components/WaysBackList';
 import WaysBackScreen from '../../app/ways-back';
@@ -201,12 +201,12 @@ function screenSteps(): string[] {
     const at = header.indexOf("accessibilityLabel={t('Settings')}");
     expect(at, "GlobalHeader's Settings button").toBeGreaterThan(-1);
     expect(header.slice(at, at + 600), 'it opens Settings').toContain("router.push('/(tabs)/settings')");
-    // Settings' Account Protection row, and, in it, the row that opens "Where your account can be brought back from".
+    // Settings' "Your way back in" row, and, in it, the row that opens "Where your account can be brought back from".
     const settings = read(path.join(NATIVE, 'app/(tabs)/settings.tsx'));
-    expect(settings).toMatch(/onPress=\{\(\) => \{ setMode\('protection'\); \}\}[^]{0,300}\{t\("Account Protection"\)\}/);
+    expect(settings).toMatch(/onPress=\{\(\) => setMode\('protection'\)\}[^]{0,600}<Text style=\{styles\.menuText\}>\{t\(WAY_BACK_SCREEN_WORDS\.title\)\}/);
     expect(settings).toMatch(/onPress=\{\(\) => router\.push\('\/ways-back'\)\}[^]{0,200}\{t\('Where your account can be brought back from'\)\}/);
     expect(WAYS_BACK_LINES.title).toBe('Where your account can be brought back from');
-    return ['Settings', 'Account Protection', WAYS_BACK_LINES.title, WAYS_BACK_LINES.remove];
+    return ['Settings', WAY_BACK_SCREEN_WORDS.title, WAYS_BACK_LINES.title, WAYS_BACK_LINES.remove];
 }
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -237,7 +237,7 @@ describe('a copy the key vault kept after a delete: the words name one path, and
 
     for (const row of ROWS) {
         describe(row.name, () => {
-            it('names that one path, and no other way out (never Account Protection → Remove or → Disconnect)', () => {
+            it('names that one path, and no other way out (never "Your way back in" → Remove or → Disconnect)', () => {
                 const line = row.line();
                 expect(line.split(VAULT_COPIES_REMOVE_PATH).length - 1, line).toBe(1);
                 expect(arrows(line), line).toBe(3);
@@ -270,10 +270,12 @@ describe('a copy the key vault kept after a delete: the words name one path, and
 
             it("every catalog's draft names the same path in that catalog's own words (the phone's, for the web app's line too)", () => {
                 const dirs = { native: path.join(NATIVE, 'words'), pwa: path.join(PWA, 'words') };
+                // The row's name is core's (way-back-screen.ts), so its translation is in core's catalog, which the phone reads too.
+                const CORE_WORDS = path.resolve(NATIVE, '../../packages/beanpool-core/words');
                 const langs = fs.readdirSync(dirs.native).filter((f) => /^[a-zA-Z-]+\.json$/.test(f)).map((f) => f.replace('.json', ''));
                 expect(langs).toHaveLength(24);
                 for (const lang of langs) {
-                    const phone: Record<string, string> = JSON.parse(read(path.join(dirs.native, `${lang}.json`)));
+                    const phone: Record<string, string> = { ...JSON.parse(read(path.join(CORE_WORDS, `${lang}.json`))), ...JSON.parse(read(path.join(dirs.native, `${lang}.json`))) };
                     const steps = screenSteps().map((s) => phone[s]);
                     steps.forEach((s, i) => expect(s, `${lang}: the phone's word for step ${i + 1}`).toBeTruthy());
                     for (const { at, key, path: names } of row.keys()) {

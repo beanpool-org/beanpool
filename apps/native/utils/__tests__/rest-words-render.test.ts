@@ -691,7 +691,7 @@ describe('the small ones in the pseudo-locale', () => {
         expect(bypassing(host)).toEqual([]);
     });
 
-    it('"one way back", in Settings: the card and, after "I still have my 12 words", the quiet line', async () => {
+    it('"one way back", in Settings: the card and, on "Your way back in", the quiet line', async () => {
         await renderIn('xx', createElement(OneWayBackCard, { place: 'settings', colors: lightColors }));
         expect(host.textContent).toContain(xx(ONE_WAY_BACK_LINES.body));
         expect(byLabel(xx(ONE_WAY_BACK_LINES.body))).not.toBeNull();
@@ -701,7 +701,7 @@ describe('the small ones in the pseudo-locale', () => {
         act(() => root.unmount());
         root = createRoot(host);
         oneWay.record = { ...oneWay.record, done: 'checked' };
-        await renderIn('xx', createElement(OneWayBackCard, { place: 'settings', colors: lightColors }));
+        await renderIn('xx', createElement(OneWayBackCard, { place: 'screen', colors: lightColors }));
         expect(host.textContent).toContain(xx('A sign-in can be a second way back, and it lifts the limits on new 12-words accounts.'));
         expect(bypassing(host)).toEqual([]);
     });

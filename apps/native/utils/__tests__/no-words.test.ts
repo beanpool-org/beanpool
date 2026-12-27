@@ -41,7 +41,7 @@ afterAll(() => noVault());
 import { NoWordsNotice } from '../../components/NoWordsNotice';
 import { protectionFrom } from '../protection-state';
 import {
-    NO_WORDS_WAY_BACK, NO_WORDS_MENU, NO_WORDS_CONNECT, SSO_WORDS_NOTE, noWordsBeforeWipe,
+    NO_WORDS_WAY_BACK, NO_WORDS_CONNECT, SSO_WORDS_NOTE, noWordsBeforeWipe,
 } from '../no-words-copy';
 
 type Host = { type: string; props: Record<string, any>; children: Node[] };
@@ -122,18 +122,10 @@ describe('what a phone with no 12 words is told', () => {
         expect(back.lines[1]).toBe('To come back, sign in with Google.');
         expect(back.lines.join(' ')).not.toMatch(/12 words/);
     });
-
-    // Was `not.toMatch(/view/i)`: #1147 hid "View" on a phone without words. Marty, 2026-09-25: the row stays, under
-    // the name it has on a phone with words, and opens the add form (view-words.test.ts). What that assertion was
-    // for still holds, pinned exactly: the line under it says there is no copy here, so it never promises words.
-    it('the Settings row keeps its name, and says this phone has no copy', () => {
-        expect(NO_WORDS_MENU).toEqual({ title: 'View Recovery Phrase', sub: 'No copy on this phone yet. Tap to add your 12 words.' });
-        expect(NO_WORDS_MENU.sub).not.toMatch(/view your|backup seed/i);
-    });
 });
 
 describe('KeeperProtectionPanel on a phone with no 12 words', () => {
-    it('says the one line instead of "your 12 words are your primary recovery", and offers every sign-in', () => {
+    it('says the one line instead of "your 12 words are your way back in", and offers every sign-in', () => {
         const onProtectSso = vi.fn();
         const tree = panel(WORDS_ONLY, false, onProtectSso);
         const text = textOf(tree);
@@ -142,6 +134,7 @@ describe('KeeperProtectionPanel on a phone with no 12 words', () => {
         expect(text).toContain(NO_WORDS_WAY_BACK);
         // Nothing else mentions words the phone doesn't have.
         expect(text.replace(NO_WORDS_WAY_BACK, '')).not.toMatch(/12 words|primary recovery|written down/i);
+        expect(text).toContain("You don't sign in with it day to day. It is only for getting your account back.");
 
         const buttons = findAll(tree, 'SsoButton');
         expect(buttons.map(b => b.props.name)).toEqual(['google', 'facebook']);
@@ -165,8 +158,10 @@ describe('KeeperProtectionPanel on a phone with no 12 words', () => {
     // now says which sign-ins give the words back, and everything else a member with words reads is unchanged.
     it('a phone with words is told which sign-ins give the words back, and otherwise reads as before', () => {
         const text = textOf(panel(WORDS_ONLY, true));
-        expect(text).toContain('🔑 Your 12 words are your primary recovery');
-        expect(text).toContain('Your 12 words are your primary key to your account. Write them down safely.');
+        // Were "primary recovery" and "operator-assisted re-enrolment by your node administrator" (AS4, design §3.5).
+        expect(text).toContain('🔑 Your 12 words are your way back in');
+        expect(text).toContain("Keep them written down somewhere safe. Without them, and with no sign-in connected, you can't get back into your account by yourself. You would have to ask your community's admins, and they may not be able to help.");
+        expect(text).not.toMatch(/primary|re-enrolment|node administrator|1-of-N|recovery provider/i);
         // Was "…restores your account on a new phone. [note] It only works while your hub is running — so keep the words
         // written down.": the hub sentence went with the copy moving to the key vault (V4); the words part stays. Was
         // SSO_GROUP_NOTE's two sentences: its second is the sign-in row's first now (VR0), so only the first is left here.
@@ -230,7 +225,7 @@ describe('KeeperProtectionPanel: who can open a sign-in copy', () => {
         const line = `${VAULT_COPY_OPENERS} ${SIGN_IN_COPY_WORDS_ONLY}`;
         expect(text.split('\n')).toContain(line);
         expect(text.indexOf('Facebook Connected')).toBeLessThan(text.indexOf(line));
-        expect(text.indexOf(line)).toBeLessThan(text.indexOf('This is not a login'));
+        expect(text.indexOf(line)).toBeLessThan(text.indexOf("You don't sign in with it day to day."));
     });
 
     it('on a phone with no 12 words: who can open it, and never "use only your 12 words"', () => {
@@ -358,8 +353,8 @@ describe('KeeperProtectionPanel, VR0: the sign-in row names the key vault where 
 
     it('Account Protection (waysBack), words on the phone, no sign-in yet: the sign-in row alone, the words being the row above', () => {
         const text = textOf(panel(WORDS_ONLY, true, vi.fn(), true));
-        expect(text).not.toContain('Your 12 words are your primary recovery');
-        expect(text).not.toContain('Your 12 words are your primary key to your account');
+        expect(text).not.toContain('Your 12 words are your way back in');
+        expect(text).not.toContain('Keep them written down somewhere safe.');
         expect(text.split('\n')[0]).toBe(SIGN_IN_ROW.title);
         expect(text).toContain(SIGN_IN_ROW.vaultKeeps);
         expect(text).toContain('Protect with Google');

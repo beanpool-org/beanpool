@@ -326,14 +326,17 @@ describe('the DM screen: the rule-5 line, the banner\'s name and its height', ()
         expect(src.indexOf('<ChatReplyBanner', box)).toBeGreaterThan(box);
         expect(src.indexOf('{isPeerBlocked ? (', box)).toBeGreaterThan(src.indexOf('<ChatReplyBanner', box));
     });
-    it('Settings shows My key code above the sign-in check\'s spinner, never behind it (#1873 review, finding 9)', async () => {
+    it('Settings shows My key code on a page of its own, one tap from the list, never behind the sign-in check (#1873 review, finding 9)', async () => {
         const { readFileSync } = await import('node:fs');
         const { join } = await import('node:path');
         const src = readFileSync(join(process.cwd(), 'app', '(tabs)', 'settings.tsx'), 'utf8');
         const card = src.indexOf('<MyKeyCodeCard publicKey={identity?.publicKey} />');
-        const spinner = src.indexOf('{protectionLoading ? (');
-        expect(card).toBeGreaterThan(src.indexOf("{mode === 'protection' && ("));
-        expect(card).toBeLessThan(spinner);
+        const page = src.indexOf("{mode === 'keyCode' && (");
+        expect(page).toBeGreaterThan(-1);
+        expect(card).toBeGreaterThan(page);
+        // Nothing on that page waits for an answer: it is over before the next page begins.
+        expect(src.slice(page, card)).not.toMatch(/Loading|ActivityIndicator|mode === '(?!keyCode)/);
+        expect(src).toContain("onPress={() => setMode('keyCode')}");
         expect(src.split('<MyKeyCodeCard').length - 1).toBe(1);
         // One keyCodeOf in the app: utils/key-code.ts's (the names list's twin is gone).
         expect(readFileSync(join(process.cwd(), 'utils', 'names-list.ts'), 'utf8')).not.toMatch(/export (const|function) keyCodeOf/);
@@ -479,7 +482,7 @@ describe('Signal\'s model: the verified card, the thread notice and the key code
         const ben = dmKeyCodeCopy('Ben');
         expect(ben.title).toBe('Key code');
         expect(ben.heading).toBe("Ben's key code");
-        expect(ben.howTo).toBe('Ask Ben to open Settings, then Account Protection, and read you My key code. Do it in person or on a call. If every digit matches, this chat is really with Ben.');
+        expect(ben.howTo).toBe('Ask Ben to open Settings, tap My key code and read it out to you. Do it in person or on a call. If every digit matches, this chat is really with Ben.');
         expect(ben.mark).toBe('Mark as verified');
         expect(ben.markNote).toBe('After that, this phone asks you before it sends to a new key for Ben, in every community on this phone. Kept on this phone only.');
         expect(ben.verified).toBe('Verified ✓');
@@ -493,7 +496,7 @@ describe('Signal\'s model: the verified card, the thread notice and the key code
         expect(dmKeyCodeCopy('Ben', true).removeConfirmBody).toBe("This chat will carry on with Ben's new key, without the check.");
         const nobody = dmKeyCodeCopy(null);
         expect(nobody.heading).toBe("This chat's key code");
-        expect(nobody.howTo).toBe('Ask the other person to open Settings, then Account Protection, and read you My key code. Do it in person or on a call. If every digit matches, this chat is really with them.');
+        expect(nobody.howTo).toBe('Ask the other person to open Settings, tap My key code and read it out to you. Do it in person or on a call. If every digit matches, this chat is really with them.');
         expect(nobody.markNote).toBe('After that, this phone asks you before it sends to a new key for this person, in every community on this phone. Kept on this phone only.');
         expect(nobody.verifiedNote).toBe('This phone asks you before it sends to a new key for this person, in every community on this phone. Kept on this phone only.');
         expect(nobody.paused).toBe("This chat's key changed. The new code is at the top of the chat.");

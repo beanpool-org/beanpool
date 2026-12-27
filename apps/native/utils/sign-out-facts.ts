@@ -12,9 +12,9 @@
  *
  * What isn't answered in {@link SIGN_OUT_CHECK_MS} is null, never "none". Nothing here is a gate: the sheet always lets go.
  *
- * Settings' "Your way back in" row reads the same answer for its state line (slice AS4), so the two can't disagree. It is read
- * whenever Settings is opened, and the key vault is off the everyday path (utils/vault.ts `vaultCopyKnowledge`): `everyday`
- * leaves the vault alone while the phone knows it keeps no copy, as Settings' recovery banner does.
+ * Settings' "Your way back in" row goes by the same two answers (`readWayBackFacts`, slice AS4), so the two can't disagree. It
+ * is read whenever Settings is opened, and the key vault is off the everyday path (utils/vault.ts `vaultCopyKnowledge`): there
+ * the vault is left alone while the phone knows it keeps no copy, as Settings' recovery banner leaves it.
  */
 import type { SignOutFacts } from '@beanpool/core';
 import { copiesAtFor } from './copies-rule';
@@ -60,25 +60,40 @@ async function copiesAtVault(identity: BeanPoolIdentity, everyday: boolean): Pro
     return (await vaultStatus(identity, SIGN_OUT_CHECK_MS)).providers;
 }
 
-export async function readSignOutFacts(identity: BeanPoolIdentity, everyday = false): Promise<SignOutFacts> {
+/** What is kept, from everyone who can say: the two answers the sheet and Settings' row both go by. */
+async function readKept(identity: BeanPoolIdentity, url: string | null, everyday: boolean): Promise<Pick<SignOutFacts, 'saidKept' | 'signIns'>> {
     const key = identity.publicKey;
-    const url = await inTime(anchorUrl);
-    const [here, takenBack, there, vault, community, at, saved] = await Promise.all([
+    const [here, takenBack, there, vault, community] = await Promise.all([
         inTime(() => wordsWrittenDown(key)),
         inTime(() => wordsTakenBack(key)),
         url ? inTime(() => saidAt(url, identity)) : null,
         inTime(() => copiesAtVault(identity, everyday)),
         url ? inTime(() => copiesAt(url, identity)) : null,
-        url ? inTime(() => copiesAtFor(url)) : null,
-        inTime(getSavedNodes),
     ]);
     const found = [...new Set(offeredProviders([...(vault ?? []), ...(community ?? [])]))].map((p) => SSO_PROVIDER_NAMES[p]);
     return {
-        on: 'phone',
-        wordsHere: hasMnemonic(identity),
         saidKept: takenBack ? false : here || there,
         // None found is "none" only when every keeper answered.
         signIns: found.length > 0 || (vault && community) ? found : null,
+    };
+}
+
+/** Settings' "Your way back in": what is kept, and nothing else asked. */
+export async function readWayBackFacts(identity: BeanPoolIdentity): Promise<Pick<SignOutFacts, 'saidKept' | 'signIns'>> {
+    return readKept(identity, await inTime(anchorUrl), true);
+}
+
+export async function readSignOutFacts(identity: BeanPoolIdentity): Promise<SignOutFacts> {
+    const url = await inTime(anchorUrl);
+    const [kept, at, saved] = await Promise.all([
+        readKept(identity, url, false),
+        url ? inTime(() => copiesAtFor(url)) : null,
+        inTime(getSavedNodes),
+    ]);
+    return {
+        on: 'phone',
+        wordsHere: hasMnemonic(identity),
+        ...kept,
         manyCommunities: (saved?.length ?? 0) > 1,
         canAddSignIn: at === 'vault' || at === 'community',
     };

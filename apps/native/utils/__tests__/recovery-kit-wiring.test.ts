@@ -55,20 +55,17 @@ describe('joining: the Safety Backup step', () => {
     });
 });
 
-describe("Settings: both reveals of the 12 words", () => {
-    const settings = () => read('app/(tabs)/settings.tsx');
+describe("Settings: the one place that shows the 12 words", () => {
+    const screen = () => read('components/settings/WayBackScreen.tsx');
 
-    it('offers the kit under Account Protection’s words and View Recovery Phrase’s words', () => {
-        const s = settings();
-        expect(count(s, '<RecoveryKitButtons')).toBe(2);
-        expect(s).toContain("<RecoveryKitButtons words={mnemonicWords ? mnemonicWords.split(' ') : null}");
-        expect(s).toContain('<RecoveryKitButtons words={seedWords}');
+    it('offers the kit under the words, once, and Settings draws none of its own', () => {
+        expect(count(screen(), '<RecoveryKitButtons')).toBe(1);
+        expect(screen()).toContain('<RecoveryKitButtons words={words} colors={colors} onKept={() => onKept(true)} />');
+        expect(read('app/(tabs)/settings.tsx')).not.toContain('<RecoveryKitButtons');
     });
 
-    it('keeps both word grids behind the screenshot block', () => {
-        const s = settings();
-        expect(s).toMatch(/<NoScreenCapture>\s*\{mnemonicWords\?\.split\(' '\)\.map/);
-        expect(s).toMatch(/<NoScreenCapture>\s*\{seedWords\?\.map/);
+    it('keeps the word grid behind the screenshot block', () => {
+        expect(screen()).toMatch(/<NoScreenCapture>\s*(?:\{\/\*.*?\*\/\}\s*)?\{words\.map/);
     });
 });
 
@@ -76,14 +73,14 @@ describe("Settings: both reveals of the 12 words", () => {
 // "Did you keep it somewhere safe?", and only Yes calls onKept: onboarding-components-words-render.test.ts). Every entry
 // to the kit hands it a Yes that records "I still have my 12 words" for its account (utils/words-kept.ts keepWords).
 describe('every entry to the kit records a Yes the same way', () => {
-    it('the joining step, and both of Settings\' reveals (where the Home card\'s Show my 12 words lands), pass onKept to keepWords', () => {
+    it('the joining step, and Settings\' "Your way back in" (where the Home card\'s Show my 12 words lands), pass onKept to keepWords', () => {
         const welcome = slice(read('app/welcome.tsx'), "if (mode === 'seedBackup' && pendingIdentity)", "if (mode === 'ownerCard' && pendingIdentity)");
         expect(welcome).toContain('<RecoveryKitButtons words={pendingWords} colors={colors} onKept={keptFromKit} />');
         expect(slice(welcome, 'const keptFromKit = () => {', '};')).toContain('keepWords(u, who)');
         const settings = read('app/(tabs)/settings.tsx');
-        expect(count(settings, 'onKept={keptFromKit}')).toBe(2);
-        expect(count(settings, '<RecoveryKitButtons')).toBe(2);
-        expect(slice(settings, 'const keptFromKit = () => {', '};')).toContain('keepWords(u, who)');
+        expect(count(settings, 'onKept={sayKept}')).toBe(1);
+        expect(slice(settings, 'const sayKept = (kept: boolean, url: string | null = null) => {', '\n    };'))
+            .toContain('(kept ? keepWords(url ?? await getAnchorUrl().catch(() => null), who) : noteWordsWrittenDown(who.publicKey, false))');
     });
 
     // The parity read of D2 against D3 (row 3): the web's tick "I've saved these words" records words_kept when the member

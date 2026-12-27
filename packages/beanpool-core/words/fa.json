@@ -4132,5 +4132,6 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "one": "در حال تصفیه ({n} روز باقی‌مانده)",
     "other": "در حال تصفیه ({n} روز باقی‌مانده)"
-  }
+  },
+  "My key code": "کد کلید من"
 }

@@ -181,6 +181,8 @@ describe('web-unread-badge: the Chat badge clears when a chat is read', () => {
         fireEvent.click(chatTab);
 
         // Group item should be visible in conversation list with badge 5
+        // Group, enterprise and event chats are under the Groups pane, as on the phone.
+        fireEvent.click(await screen.findByRole('button', { name: /^Groups/ }));
         const groupRow = await screen.findByText('Garden Crew');
         expect(screen.getAllByText('5').length).toBeGreaterThanOrEqual(1);
 
@@ -255,6 +257,8 @@ describe('web-unread-badge: the Chat badge clears when a chat is read', () => {
 
         fireEvent.click(chatTab);
 
+        // Group, enterprise and event chats are under the Groups pane, as on the phone.
+        fireEvent.click(await screen.findByRole('button', { name: /^Groups/ }));
         const groupRow = await screen.findByText('Quiet Group');
         const initialGetConversationsCalls = vi.mocked(api.getConversations).mock.calls.length;
         const initialGetMyUnreadCalls = vi.mocked(api.getMyUnread).mock.calls.length;
@@ -295,6 +299,8 @@ describe('web-unread-badge: the Chat badge clears when a chat is read', () => {
 
         fireEvent.click(chatTab);
 
+        // Group, enterprise and event chats are under the Groups pane, as on the phone.
+        fireEvent.click(await screen.findByRole('button', { name: /^Groups/ }));
         const eventRow = await screen.findByText('Community Garden Bee');
         fireEvent.click(eventRow);
 
@@ -329,6 +335,8 @@ describe('web-unread-badge: the Chat badge clears when a chat is read', () => {
 
         // Navigating to chat and opening it happens immediately (within 2 seconds of the initial poll)
         fireEvent.click(chatTab);
+        // Group, enterprise and event chats are under the Groups pane, as on the phone.
+        fireEvent.click(await screen.findByRole('button', { name: /^Groups/ }));
         const groupRow = await screen.findByText('Cooldown Group');
         fireEvent.click(groupRow);
 

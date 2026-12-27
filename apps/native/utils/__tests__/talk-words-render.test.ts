@@ -896,6 +896,38 @@ describe('Talk opened on Requests (review 4395541801)', () => {
         await click(buttonWithText('‹ Back to chats'), 'Back to chats');
         expect(host.textContent).toContain(MEMBER_WRITES_A_TABLE_SENTENCE);
     });
+
+    // Review of #3508, F2, on the phone: the header's unread icon, tapped there, left the requests showing.
+    it('the unread icon tapped while the requests show goes to the chats', async () => {
+        params.now = { filter: 'requests' };
+        net.answer = community({ getMessageRequests: ROSA_ASKS });
+        await renderIn('en');
+        expect(host.textContent).toContain('1 person wants to message you');
+        params.now = { view: 'messages', filter: 'unread' };
+        await renderIn('en');
+        expect(host.textContent).not.toContain('1 person wants to message you');
+        // The unread chats: Kofi's has two.
+        expect(host.textContent).toContain('Kofi');
+    });
+});
+
+// Review of #3508, F1, on the phone: the screen's search reads the titles of what the two people hold in trust.
+describe('Talk\'s search by listing title', () => {
+    it('finds the chat whose deal is on that listing, though the chat names none', async () => {
+        net.answer = community({
+            getConversations: CONVERSATIONS.map((c) => ({ ...c, postId: null, postTitle: null, dealTitles: c.id === 'c-ivo' ? ['Box of lemons'] : [] })),
+            getActionableDeals: [],
+        });
+        await renderIn('en');
+        const box = byLabel('Search chats, posts, partners') as HTMLInputElement;
+        await act(async () => {
+            Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(box, 'LEMON');
+            box.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+        await settle(4);
+        expect(host.textContent).toContain('Ivo');
+        for (const other of ['Kofi', 'Mia', 'Zoe', 'Ola', 'Una']) expect(host.textContent, other).not.toContain(other);
+    });
 });
 
 // ── Deals S7: the chip counts the deals whose step is the member's, as the web's does (#2607 deciding pass, Decision 2) ──

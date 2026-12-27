@@ -4973,5 +4973,13 @@
   "↑ Sent to {name}": "↑ அனுப்பப்பட்டது: {name}",
   "↓ Received from {name}": "↓ பெறப்பட்டது: {name}",
   "an enterprise": "ஒரு கூட்டு முயற்சி",
-  "Unknown\u0004a host with no name": "தெரியாதவர்"
+  "Unknown\u0004a host with no name": "தெரியாதவர்",
+  "Online\u0004sync": "ஆன்லைன்",
+  "Offline\u0004sync": "ஆஃப்லைன்",
+  "Guest": "விருந்தினர்",
+  "{n}s ago|{n}s ago": {
+    "one": "{n} வினாடிக்கு முன்",
+    "other": "{n} வினாடிகளுக்கு முன்"
+  },
+  "{state}, last synced {ago}": "{state}, கடைசியாக ஒத்திசைக்கப்பட்டது {ago}"
 }

@@ -56,6 +56,7 @@ import { chatsShown } from '../../utils/outside-mail';
 import type { OutsideChat } from '../../utils/outside-chat-store';
 import { GUEST_CHATS_UPDATED, loadGuestChats, syncGuestMailNow } from '../../utils/guest-chat-live';
 import { guestChatListed, type GuestChat } from '@beanpool/core';
+import { DEAL_WORDS } from '@beanpool/core';
 import { ForumPane } from '../../components/forum/ForumPane';
 import { ContactsInfoSheet } from '../../components/ContactsInfoSheet';
 import { useContactsRecord } from '../../utils/use-contacts';
@@ -592,10 +593,14 @@ export default function ChatsScreen() {
         let regular = list.map(c => {
             const conversationDeals = dealsByConvId.get(c.id) || [];
             let releaseCount = 0;
+            let freeReleaseCount = 0;
             let answerCount = 0;
             let reviewCount = 0;
             for (const d of conversationDeals) {
-                if (d.action === 'release') releaseCount++;
+                if (d.action === 'release') {
+                    releaseCount++;
+                    if (d.amount_c === 0) freeReleaseCount++;
+                }
                 else if (d.action === 'answer') answerCount++;
                 else if (d.action === 'review') reviewCount++;
             }
@@ -606,6 +611,7 @@ export default function ChatsScreen() {
                 actionableCount: releaseCount + answerCount,
                 conversationDeals,
                 releaseCount,
+                freeReleaseCount,
                 answerCount,
                 reviewCount
             };
@@ -736,7 +742,7 @@ export default function ChatsScreen() {
 
 
     const getActionLabel = (deal: any) => {
-        if (deal.action === 'release') return t('🔓 Release Beans');
+        if (deal.action === 'release') return deal.amount_c === 0 ? t(DEAL_WORDS.markDoneTick) : t('🔓 Release Beans');
         if (deal.action === 'answer') return t('Waiting on you: answer');
         if (deal.action === 'review') return t('⭐ Leave Review');
         return t('⚡ Action Required');
@@ -816,9 +822,13 @@ export default function ChatsScreen() {
         let actionText = '';
         let actionIcon: any = 'alert-circle-outline';
         // English writes one form for both; a language with more forms has them. The count is the deals whose step is mine
-        // (the web's chip, word for word): all Beans to release says so, anything with a request to answer says Action Required.
+        // (the web's chip, word for word): all Beans to release says so, all free deals say Mark as done, anything else (a
+        // request to answer, or the two kinds together) says Action Required.
         if (item.actionableCount > 0) {
-            if (item.answerCount === 0) {
+            if (item.answerCount === 0 && item.freeReleaseCount === item.releaseCount) {
+                actionText = tn(item.actionableCount, DEAL_WORDS.markDoneCount.one, DEAL_WORDS.markDoneCount.other);
+                actionIcon = 'check-circle-outline';
+            } else if (item.answerCount === 0 && item.freeReleaseCount === 0) {
                 actionText = tn(item.actionableCount, 'Release Beans ({n})', 'Release Beans ({n})');
                 actionIcon = 'lock-open-outline';
             } else {

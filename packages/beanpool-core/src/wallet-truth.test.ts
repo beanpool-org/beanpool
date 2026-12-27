@@ -66,6 +66,12 @@ describe('sentLine: what the member reads once the node has taken a send', () =>
         expect(sentLine(1250, 'Dana')).toBe('✓ Sent 12.50 Beans to Dana');
     });
 
+    it('one Bean is a Bean, in English and in a language that draws the two apart (walk of 27 Dec, also seen 2)', () => {
+        expect(sentLine(100, 'Rob')).toBe('✓ Sent 1 Bean to Rob');
+        expect(sentLine(100)).toBe('✓ Sent 1 Bean');
+        expect(sentLine(101, 'Rob')).toBe('✓ Sent 1.01 Beans to Rob');
+    });
+
     it('leaves the name out, never "to undefined", when the app holds none', () => {
         expect(sentLine(500, null)).toBe('✓ Sent 5 Beans');
         expect(sentLine(500, '  ')).toBe('✓ Sent 5 Beans');

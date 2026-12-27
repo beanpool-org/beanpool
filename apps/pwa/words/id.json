@@ -4795,5 +4795,12 @@
   "↑ Sent to {name}": "↑ Terkirim ke {name}",
   "↓ Received from {name}": "↓ Diterima dari {name}",
   "an enterprise": "sebuah usaha",
-  "Unknown\u0004a host with no name": "Tidak dikenal"
+  "Unknown\u0004a host with no name": "Tidak dikenal",
+  "Online\u0004sync": "Online",
+  "Offline\u0004sync": "Offline",
+  "Guest": "Tamu",
+  "{n}s ago|{n}s ago": {
+    "other": "{n} dtk lalu"
+  },
+  "{state}, last synced {ago}": "{state}, terakhir disinkronkan {ago}"
 }

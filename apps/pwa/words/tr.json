@@ -4973,5 +4973,13 @@
   "↑ Sent to {name}": "↑ Gönderilen: {name}",
   "↓ Received from {name}": "↓ Alınan: {name}",
   "an enterprise": "bir girişim",
-  "Unknown\u0004a host with no name": "Bilinmiyor"
+  "Unknown\u0004a host with no name": "Bilinmiyor",
+  "Online\u0004sync": "Çevrimiçi",
+  "Offline\u0004sync": "Çevrimdışı",
+  "Guest": "Misafir",
+  "{n}s ago|{n}s ago": {
+    "one": "{n} sn önce",
+    "other": "{n} sn önce"
+  },
+  "{state}, last synced {ago}": "{state}, son eşitleme {ago}"
 }

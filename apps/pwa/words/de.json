@@ -4973,5 +4973,13 @@
   "↑ Sent to {name}": "↑ Gesendet an: {name}",
   "↓ Received from {name}": "↓ Erhalten von: {name}",
   "an enterprise": "ein Betrieb",
-  "Unknown\u0004a host with no name": "Unbekannt"
+  "Unknown\u0004a host with no name": "Unbekannt",
+  "Online\u0004sync": "Online",
+  "Offline\u0004sync": "Offline",
+  "Guest": "Gast",
+  "{n}s ago|{n}s ago": {
+    "one": "vor {n} s",
+    "other": "vor {n} s"
+  },
+  "{state}, last synced {ago}": "{state}, zuletzt synchronisiert {ago}"
 }

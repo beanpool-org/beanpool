@@ -5329,5 +5329,15 @@
   "↑ Sent to {name}": "↑ Отправлено: {name}",
   "↓ Received from {name}": "↓ Получено: {name}",
   "an enterprise": "предприятие",
-  "Unknown\u0004a host with no name": "Неизвестно"
+  "Unknown\u0004a host with no name": "Неизвестно",
+  "Online\u0004sync": "В сети",
+  "Offline\u0004sync": "Не в сети",
+  "Guest": "Гость",
+  "{n}s ago|{n}s ago": {
+    "one": "{n} с назад",
+    "few": "{n} с назад",
+    "many": "{n} с назад",
+    "other": "{n} с назад"
+  },
+  "{state}, last synced {ago}": "{state}, синхр. {ago}"
 }

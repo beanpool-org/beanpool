@@ -5693,5 +5693,17 @@
   "↑ Sent to {name}": "↑ مُرسل إلى {name}",
   "↓ Received from {name}": "↓ مُستلَم من {name}",
   "an enterprise": "مؤسسة",
-  "Unknown\u0004a host with no name": "غير معروف"
+  "Unknown\u0004a host with no name": "غير معروف",
+  "Online\u0004sync": "متصل",
+  "Offline\u0004sync": "غير متصل",
+  "Guest": "ضيف",
+  "{n}s ago|{n}s ago": {
+    "zero": "منذ {n} ث",
+    "one": "منذ ثانية ({n} ث)",
+    "two": "منذ ثانيتين ({n} ث)",
+    "few": "منذ {n} ثوانٍ",
+    "many": "منذ {n} ثانية",
+    "other": "منذ {n} ثانية"
+  },
+  "{state}, last synced {ago}": "{state}، آخر مزامنة {ago}"
 }

@@ -46,6 +46,12 @@ const FIT = () => {
         small: targets.filter((e) => Math.round(e.getBoundingClientRect().height) < 44).map((e) => `${e.textContent.trim()} ${Math.round(e.getBoundingClientRect().height)}`),
         // Words drawn outside their own box: over what is above or below them.
         spilling: [...root.querySelectorAll('button, label, p, h2')].filter((e) => e.scrollHeight > e.clientHeight + 2 && e.clientHeight > 0).map((e) => e.textContent.trim()),
+        // A note box keeps the rows it asks for: a flex column with a height cap can squeeze it, and the words are cut.
+        squashed: [...root.querySelectorAll('textarea')].flatMap((e) => {
+            const s = window.getComputedStyle(e);
+            const want = e.rows * parseFloat(s.lineHeight) + parseFloat(s.paddingTop) + parseFloat(s.paddingBottom);
+            return e.clientHeight + 2 < want ? [`${e.clientHeight} of ${Math.round(want)}`] : [];
+        }),
         card: `${Math.round(r.width)}x${Math.round(r.height)}`,
     };
 };
@@ -79,6 +85,7 @@ try {
             if (!fit.footInView) failures.push(`${name}: its buttons are out of view`);
             if (fit.spilling.length) failures.push(`${name}: drawn over its neighbour: ${fit.spilling.join(', ')}`);
             if (fit.small.length) failures.push(`${name}: under 44 px: ${fit.small.join(', ')}`);
+            if (fit.squashed.length) failures.push(`${name}: the note box is squashed: ${fit.squashed.join(', ')}`);
             rows.push(`| ${name} | ${fit.card} |`);
             await page.close();
         }

@@ -4973,5 +4973,13 @@
   "↑ Sent to {name}": "↑ Στάλθηκαν: {name}",
   "↓ Received from {name}": "↓ Λήφθηκαν: {name}",
   "an enterprise": "ένα εγχείρημα",
-  "Unknown\u0004a host with no name": "Άγνωστος"
+  "Unknown\u0004a host with no name": "Άγνωστος",
+  "Online\u0004sync": "Σε σύνδεση",
+  "Offline\u0004sync": "Εκτός σύνδεσης",
+  "Guest": "Επισκέπτης",
+  "{n}s ago|{n}s ago": {
+    "one": "πριν από {n}δ",
+    "other": "πριν από {n}δ"
+  },
+  "{state}, last synced {ago}": "{state}, τελευταίος συγχρονισμός {ago}"
 }

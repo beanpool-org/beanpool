@@ -4795,5 +4795,12 @@
   "↑ Sent to {name}": "↑ Đã gửi đến {name}",
   "↓ Received from {name}": "↓ Đã nhận từ {name}",
   "an enterprise": "một doanh nghiệp",
-  "Unknown\u0004a host with no name": "Không rõ"
+  "Unknown\u0004a host with no name": "Không rõ",
+  "Online\u0004sync": "Trực tuyến",
+  "Offline\u0004sync": "Ngoại tuyến",
+  "Guest": "Khách",
+  "{n}s ago|{n}s ago": {
+    "other": "{n} giây trước"
+  },
+  "{state}, last synced {ago}": "{state}, đồng bộ lần cuối {ago}"
 }

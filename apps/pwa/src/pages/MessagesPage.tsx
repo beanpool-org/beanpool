@@ -40,7 +40,7 @@ import {
 } from '../lib/e2e-crypto';
 import { chatAuthorWords, chatLineWords } from '../lib/chat-line-words';
 import { dmKeyContext, dmListedPeer, lockForDm, lineMetadata, payloadForChat, isDmNotLocked, DmNotLockedError, dmNotLockedLine, isNodeReadableChat, type DmLineSeal, type LockedLine } from '../lib/dm-lock';
-import { chatAboutDrafts, chatAboutOfLine, hasChatAbout, metadataWithAbout, sealChatAbout, type ChatAbout, formatHundredths, dealChatLine, titledDealLine, cancelDealQuestion, dealCancelledLine, heldChipLine } from '@beanpool/core';
+import { chatAboutDrafts, chatAboutOfLine, hasChatAbout, metadataWithAbout, sealChatAbout, type ChatAbout, formatHundredths, dealChatLine, titledDealLine, cancelDealQuestion, dealCancelledLine, heldChipLine, DEAL_WORDS } from '@beanpool/core';
 import { holdConversation, lockedGroupsOrNull, sendRouteOf, groupIdKey, startedDm, GROUP_HOLD_STARTED_DM_TEXT, GROUP_HOLD_UNREAD_TEXT, GROUP_HOLD_UNREAD_OPEN_TEXT, GROUP_CHAT_IS_DM_TEXT } from '../lib/group-hold';
 import { encodePlaintext } from '../lib/e2e-crypto';
 import { groupKeyring, GroupChatKeyError, GroupKeysRequestError, GROUP_KEY_WAITING_TEXT, type GroupKeyring } from '../lib/group-chat-keys';
@@ -277,6 +277,19 @@ function GroupChatImageBubble({ photoKey, open, onOpen }: { photoKey: string; op
 
 /** A tab flicked back and forth asks global at most this often (the phone's ASK_EVERY_MS, apps/native utils/global-requests.ts). */
 const ASK_GLOBAL_EVERY_MS = 5 * 60 * 1000;
+
+/**
+ * A chat row's chip for the deals with this person that need me: Release Beans where every one is a release of Beans, Mark
+ * as done where every one is a free deal's (nothing held), else Action Required.
+ */
+function dealsToActChip(deals: readonly MarketplaceTransaction[], me: string): string {
+    const n = deals.length;
+    if (deals.every(tx => dealStep(tx, me).state === 'to-release')) {
+        if (deals.every(tx => tx.amount_c === 0)) return tn(n, DEAL_WORDS.markDoneCount.one, DEAL_WORDS.markDoneCount.other);
+        if (deals.every(tx => tx.amount_c !== 0)) return tn(n, 'Release Beans ({n})', 'Release Beans ({n})');
+    }
+    return tn(n, 'Action Required ({n})', 'Action Required ({n})');
+}
 
 export function MessagesPage({ identity, openConversationId, onConversationOpened, onNavigate, onOpenProfile, frame, homeNonce, openPane, onPaneOpened, shown = true, onChatPage, onPeople, onGroupsUnread }: Props) {
     const [conversations, setConversations] = useState<Conversation[]>([]);
@@ -989,11 +1002,14 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
 
     /** `amount_c`: the deal's whole hundredths (tx.amount_c), asked about as every figure is written. */
     async function handleReleaseCredits(txId: string, amount_c: number) {
-        if (!confirm(tn(amount_c / 100, 'Release {n} Bean to the provider? This action is final.', 'Release {n} Beans to the provider? This action is final.', { n: formatHundredths(amount_c) }))) return;
+        // A free deal (amount 0) has nothing to release: its payer says it is done.
+        const free = amount_c === 0;
+        if (!confirm(free ? t(DEAL_WORDS.markDoneAsk)
+            : tn(amount_c / 100, 'Release {n} Bean to the provider? This action is final.', 'Release {n} Beans to the provider? This action is final.', { n: formatHundredths(amount_c) }))) return;
         setActionLoading(true);
         try {
             await completeMarketplaceTransaction(txId, identity.publicKey);
-            alert(t('Payment released successfully!'));
+            alert(free ? t('That deal is done.') : t('Payment released successfully!'));
             await loadConversations();
             if (activeConv) await loadMessages(activeConv.id);
         } catch (e: any) {
@@ -2905,7 +2921,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                         {heldChipLine(pendingTx.amount_c)}
                                     </div>
                                     <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                                        {isBuyer ? t('Release the Beans once you receive your items.') : t('Waiting for the buyer to release the Beans.')}
+                                        {pendingTx.amount_c === 0 ? t('Waiting on you: mark it done') : isBuyer ? t('Release the Beans once you receive your items.') : t('Waiting for the buyer to release the Beans.')}
                                     </div>
                                 </div>
                                 {isBuyer ? (
@@ -2924,7 +2940,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                                 cursor: 'pointer'
                                             }}
                                         >
-                                            {actionLoading ? '…' : t('✅ Release Beans')}
+                                            {actionLoading ? '…' : pendingTx.amount_c === 0 ? t(DEAL_WORDS.markDoneTick) : t('✅ Release Beans')}
                                         </button>
                                         {activePendingMoves.cancelHold && <button
                                             onClick={() => handleCancelCredits(pendingTx.id)}
@@ -4427,9 +4443,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                             // The deals with this person whose next step is mine (core's dealsNeedingMe): the phone's per-deal
                             // Action Required. Beans of mine held in trust to release, or a request on my listing to answer.
                             const dealsToAct = convPeer ? (dealsNeedingMeByPeer.get(convPeer) ?? []) : [];
-                            const dealsToActWords = dealsToAct.every(tx => dealStep(tx, identity.publicKey).state === 'to-release')
-                                ? tn(dealsToAct.length, 'Release Beans ({n})', 'Release Beans ({n})')
-                                : tn(dealsToAct.length, 'Action Required ({n})', 'Action Required ({n})');
+                            const dealsToActWords = dealsToActChip(dealsToAct, identity.publicKey);
 
                             const unread = conv.unreadCount || 0;
                             const muted = isMutedNow(conv.mute);

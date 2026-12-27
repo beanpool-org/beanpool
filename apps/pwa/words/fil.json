@@ -4973,5 +4973,13 @@
   "↑ Sent to {name}": "↑ Naipadala kay {name}",
   "↓ Received from {name}": "↓ Natanggap mula kay {name}",
   "an enterprise": "isang negosyo",
-  "Unknown\u0004a host with no name": "Hindi kilala"
+  "Unknown\u0004a host with no name": "Hindi kilala",
+  "Online\u0004sync": "Online",
+  "Offline\u0004sync": "Offline",
+  "Guest": "Bisita",
+  "{n}s ago|{n}s ago": {
+    "one": "{n}s ang nakalipas",
+    "other": "{n}s ang nakalipas"
+  },
+  "{state}, last synced {ago}": "{state}, huling na-sync {ago}"
 }

@@ -20,21 +20,18 @@ const STATUS_CONFIG = {
         borderColor: 'var(--bp-chip-ok-tint)',
         color: 'var(--bp-ink-success)',
         dot: 'var(--bp-ink-success)',
-        label: 'Online',
         bg: 'var(--bg-card)',
     },
     guest: {
         borderColor: 'var(--bp-chip-warn-ink)',
         color: 'var(--bp-chip-warn-ink)',
         dot: 'var(--bp-chip-warn-ink)',
-        label: 'Guest',
         bg: 'var(--bp-chip-warn-tint)',
     },
     offline: {
         borderColor: 'var(--bp-chip-danger-tint)',
         color: 'var(--bp-ink-danger)',
         dot: 'var(--bp-ink-danger)',
-        label: 'Offline',
         bg: 'var(--bg-card)',
     },
 } as const;
@@ -56,10 +53,14 @@ export function SyncChip({
 }) {
     const config = STATUS_CONFIG[mode];
     const twoLines = stacked && !!ago;
-    const name = `${config.label}${ago ? `, last synced ${ago}` : ''}`;
+    // Asked at each draw, never kept: the word follows the language the app is in.
+    const state = mode === 'online' ? t('Online', undefined, 'sync')
+        : mode === 'guest' ? t('Guest')
+        : t('Offline', undefined, 'sync');
+    const name = ago ? t('{state}, last synced {ago}', { state, ago }) : state;
     const word = (
         <span style={{ color: config.color, whiteSpace: 'nowrap' }}>
-            {config.label}
+            {state}
         </span>
     );
     const when = ago && (

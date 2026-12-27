@@ -85,6 +85,13 @@ describe('reportRequestAndBlock', () => {
         expect(blockUser).toHaveBeenCalledWith('bo', ME, 'Child safety: they asked my age');
     });
 
+    it('their name goes with that report, to say whose it was if it never goes; a report that went as the line needs none', async () => {
+        await reportRequestAndBlock('c1', null, 'bo', 'Harassment', ME, undefined, 'Bo');
+        expect(blockUser).toHaveBeenLastCalledWith('bo', ME, 'Harassment', undefined, 'Bo');
+        await reportRequestAndBlock('c1', LINE, 'bo', 'Harassment', ME, undefined, 'Bo');
+        expect(blockUser).toHaveBeenLastCalledWith('bo');
+    });
+
     it('a refusal by the node never costs the block, and the block reports the person: what this phone holds may be a line the node has no more', async () => {
         for (const status of [404, 400, 403]) {
             vi.mocked(blockUser).mockClear();

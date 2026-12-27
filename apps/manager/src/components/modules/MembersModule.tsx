@@ -15,6 +15,7 @@ import { ModalBackdrop } from '../common/ModalBackdrop';
 import { LoadMoreRow } from '../../lib/node-data-pages';
 import type { NodeDataCounts } from '../../lib/node-client';
 import { beansFigure, parseBeans, beansRefusalText } from '../../lib/beans';
+import { blockedByLine } from '../../lib/blocked-by';
 import { OfferPhotoPicker } from '../common/OfferPhotoPicker';
 
 export interface MemberItem {
@@ -66,6 +67,8 @@ export interface SecurityFlagItem {
 export interface UserReportItem {
     id?: string;
     targetPubkey?: string;
+    /** How many members have blocked the member it is about, never who; not there on a report about the reader. */
+    blockedByCount?: number;
     reason?: string;
     isReport?: boolean;
     [key: string]: unknown;
@@ -690,6 +693,7 @@ export function MembersModule({
                                                 return `Target: ${target ? `${target.slice(0, 12)}...` : 'Unknown'}`;
                                             })()}
                                         </span>
+                                        {blockedByLine(report.blockedByCount) && <span className="text-xs text-nature-200" data-testid="blocked-by">{blockedByLine(report.blockedByCount)}</span>}
                                     </div>
                                     <p className="text-nature-200 m-0">Reason: {report.reason || 'Abuse or spam reported by member'}</p>
                                 </div>
@@ -869,6 +873,9 @@ export function MembersModule({
                                                         <code className="text-[10px] text-nature-500 font-mono truncate block">
                                                             {typeof pubkey === 'string' && pubkey ? `${pubkey.slice(0, 20)}...` : ''}
                                                         </code>
+                                                        {blockedByLine(m.blockedByCount) && (
+                                                            <span className="text-xs text-nature-300 block" data-testid="blocked-by">{blockedByLine(m.blockedByCount)}</span>
+                                                        )}
                                                     </div>
                                                 </div>
                                                 <div className="col-span-3 font-mono text-xs font-semibold uppercase">

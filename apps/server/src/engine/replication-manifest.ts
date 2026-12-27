@@ -919,6 +919,7 @@ export const NODE_CONFIG_KEYS: Record<string, SettingEntry> = {
     contact_copies: { kind: 'community-settings', reason: "whether members' locked contact lists are kept here: the owners' switch, off stored as `off` (config/contact-copies.ts)" },
     community_welcome: { kind: 'community-settings', reason: "the owners' welcome for new members: plain text members read on Home, never public (config/community-welcome.ts)" },
     gift_reminder: { kind: 'community-settings', reason: "when an owner last reminded members whose credit waits on a first Offer, which owner, how many: at most once in 30 days, so a take-over keeps it (engine/gift-reminder.ts)" },
+    block_notices: { kind: 'community-settings', reason: "whom the owners and admins were told several members have blocked, and when: once each in 30 days, so a take-over keeps it; never who blocked them (engine/blocked-by-count.ts)" },
     core_settings_lock: { kind: 'community-settings', reason: "the core settings confirmed and locked by an owner, when and by whom (config/core-settings.ts)" },
     commons_projects: {
         kind: 'community', gap: 'G3',

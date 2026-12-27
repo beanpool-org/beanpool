@@ -41,6 +41,7 @@ const STORES: Record<string, Kind> = {
     MARKET_REMEMBERED_STORE_KEY: PHONE,
     CANONICAL_PROFILE_STORE_KEY: PHONE,
     PENDING_ABUSE_REPORTS_STORE_KEY: PHONE,
+    reportsNotSentStoreKey: PHONE,
     blockedUsersStoreKey: PHONE,
     blockedKeyChainsStoreKey: PHONE,
     blockChangesStoreKey: PHONE,

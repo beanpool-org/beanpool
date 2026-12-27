@@ -165,3 +165,22 @@ describe('the one sheet', () => {
 
 // Keeps the React import used under the automatic JSX runtime.
 void React;
+
+// Deciding review of #3497, finding 2: the sheet went with the line, the outline stayed on "This message was deleted".
+describe('a line removed while its menu is open', () => {
+    it('loses the sheet and the outline at once', () => {
+        const draw = (item: ChatMessage) => act(() => {
+            root.render(createElement(ChatMessageRow, {
+                item, isMe: false, styles, kind: 'dm', actions: messageActions(item, { kind: 'dm', myPubkey: 'me-key', canPost: true }),
+                menuOpen: true, onPressBubble: () => {}, onCloseMenu: () => {}, ...done,
+            }) as unknown as Parameters<Root['render']>[0]);
+        });
+        const line = { id: 'gone', senderId: 'kofi-key', type: 'text', text: 'Is the ladder free?', timestamp: '10:00', rawTimestamp: new Date().toISOString() } as ChatMessage;
+        draw(line);
+        expect(host.querySelector('[data-testid="message-menu"]')).not.toBeNull();
+        expect(host.querySelector('[data-testid="bubble-highlight"]')).not.toBeNull();
+        draw({ ...line, type: 'removed', text: 'This message was deleted', metadata: { removed: true } } as ChatMessage);
+        expect(host.querySelector('[data-testid="message-menu"]')).toBeNull();
+        expect(host.querySelector('[data-testid="bubble-highlight"]')).toBeNull();
+    });
+});

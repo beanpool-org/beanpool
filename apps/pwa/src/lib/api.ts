@@ -1842,6 +1842,8 @@ export interface Transaction {
     fee_c?: number;
     memo: string;
     timestamp: string;
+    /** The enterprise on the row's other side, by the node's word (its name null when it has none to show); null when it is none. */
+    enterprise?: { name: string | null } | null;
 }
 
 export async function getBalance(publicKey: string): Promise<BalanceInfo> {

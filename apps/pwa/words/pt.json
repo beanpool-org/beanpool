@@ -2468,18 +2468,6 @@
   "Wind-up initiated. 7-day grace period has begun.": "Encerramento iniciado. O período de carência de 7 dias começou.",
   "Winding Up": "Em encerramento",
   "Winding up": "Em liquidação",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "Em encerramento (resta {n} dia · iniciado por um colaborador)",
-    "other": "Em encerramento (restam {n} dias · iniciado por um colaborador)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "Em encerramento (resta {n} dia · iniciado por um custódio)",
-    "other": "Em encerramento (restam {n} dias · iniciado por um custódio)"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "Em encerramento (resta {n} dia · iniciado por {name})",
-    "other": "Em encerramento (restam {n} dias · iniciado por {name})"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "O encerramento devolve {amount} feijões aos Bens comuns, libera {n} colaborador e fecha {name} permanentemente. Qualquer colaborador pode interromper isso nos próximos 7 dias.",
     "other": "O encerramento devolve {amount} feijões aos Bens comuns, libera {n} colaboradores e fecha {name} permanentemente. Qualquer colaborador pode interromper isso nos próximos 7 dias."
@@ -5127,5 +5115,9 @@
   "Pricing Guide": "Guia de preços",
   "Polls": "Votações",
   "Add a post": "Adicionar publicação",
-  "Filters": "Filtros"
+  "Filters": "Filtros",
+  "↑ Sent to {name}": "↑ Enviado para {name}",
+  "↓ Received from {name}": "↓ Recebido de {name}",
+  "an enterprise": "um empreendimento",
+  "Unknown\u0004a host with no name": "Desconhecido"
 }

@@ -1291,8 +1291,8 @@ export default function TreasuryDetailScreen() {
                             ) : (
                                 threadMessages.map((m: any, idx: number) => {
                                     const isRemoved = m.type === 'removed';
-                                    // A member's name as written, or the start of their key; the word only when there is neither.
-                                    const authorName = m.authorCallsign || (m.authorPubkey ? m.authorPubkey.slice(0, 8) : t('Member'));
+                                    // A member's name as written, or the word when there is none.
+                                    const authorName = m.authorCallsign || t('Member');
                                     const authorAvatar = m.authorAvatar;
                                     const textContent = decodeThreadMessage(m.ciphertext, m.type, project);
                                     return (

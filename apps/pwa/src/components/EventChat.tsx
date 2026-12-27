@@ -279,7 +279,7 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, onSent, refre
                                 );
                             }
                             const isRemoved = m.type === 'removed';
-                            const author = m.authorCallsign || m.authorPubkey?.slice(0, 8) || t('Member');
+                            const author = m.authorCallsign || t('Member');
                             // The words as drawn; nothing to copy on a removed line.
                             const copyWords = copyableChatText(decodeEventChatText(m.ciphertext, m.type, m.metadata), { removed: isRemoved });
                             const actions = messageActions({

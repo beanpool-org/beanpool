@@ -74,7 +74,7 @@ describe('the node search and near reads', () => {
     });
 
     it('a row with no name shows the key\'s first 8 characters', () => {
-        expect(asHeldRow({ publicKey: KEY, callsign: '' })?.callsign).toBe(KEY.slice(0, 8));
+        expect(asHeldRow({ publicKey: KEY, callsign: '' })?.callsign).toBe('A member');
         expect(asHeldRow({})).toBeNull();
     });
 });

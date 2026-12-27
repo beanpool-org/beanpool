@@ -213,9 +213,9 @@ export function juryOutcomeLine(
     return t('The jury kept {name}.', { name });
 }
 
-/** A juror as the closed lists name them: their name, or the start of their key where the node has no name. */
+/** A juror as the closed lists name them: their name, or "A member" where the node has no name. */
 function entryName(e: JuryEntry): string {
-    return e.callsign || e.publicKey.slice(0, 8);
+    return e.callsign || t('A member');
 }
 
 /** The two closed lists (call 2 point 2): who voted, and who didn't serve, never why. Null while the vote is open. */

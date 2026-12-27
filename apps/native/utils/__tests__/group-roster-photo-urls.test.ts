@@ -131,7 +131,7 @@ describe("a group's faces come from the node's photo URLs", () => {
         expect(inviteLandingConvenor(roster, card)).toBe('Lena');
         expect(inviteLandingConvenor(roster, { convenorCallsign: 'Someone else' })).toBe('Lena');
         expect(inviteLandingConvenor([], card)).toBe('Lena');
-        expect(inviteLandingConvenor([{ role: 'convenor', callsign: '', memberPubkey: LEAD }], null)).toBe(LEAD.slice(0, 6));
+        expect(inviteLandingConvenor([{ role: 'convenor', callsign: '', memberPubkey: LEAD }], null)).toBe('A member');
         expect(inviteLandingConvenor([], { convenorCallsign: '' })).toBeNull();
         expect(inviteLandingConvenor([], null)).toBeNull();
     });

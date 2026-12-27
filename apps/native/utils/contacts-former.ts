@@ -219,15 +219,16 @@ export function peopleToAdd(list: ContactsList, people: readonly BeanPoolPerson[
 /**
  * The list with each of `people` added as a contact: named by their callsign (the member renames them as they like), linked
  * by hand to `community`, where they were met. Run {@link peopleToAdd} on the list as it is then, so nobody is added twice.
+ * Someone with no callsign held is called `nameless`, the screen's words: this file is on the 12 words' key path and loads none.
  */
-export function withPeopleAdded(list: ContactsList, people: readonly BeanPoolPerson[], me: string, community: string, now: Date = new Date(), newId: () => string = newContactId): ContactsList {
+export function withPeopleAdded(list: ContactsList, people: readonly BeanPoolPerson[], me: string, community: string, nameless: string, now: Date = new Date(), newId: () => string = newContactId): ContactsList {
     const add = peopleToAdd(list, people, me);
     if (add.length === 0) return list;
     const at = now.toISOString();
     const contacts = add.map((p) => {
         // Core cuts a link's callsign to its limit by characters (contacts-list.ts readLink), never by halves of one.
         const callsign = cleanContactName(p.callsign);
-        return { id: newId(), name: callsign || `@${p.key.slice(0, 8)}`, phones: [], emails: [], note: '', links: [{ key: p.key, community, callsign, how: 'hand' as const, at }], invite: null, clock: 0 };
+        return { id: newId(), name: callsign || nameless, phones: [], emails: [], note: '', links: [{ key: p.key, community, callsign, how: 'hand' as const, at }], invite: null, clock: 0 };
     });
     return mergeContactsLists(list, { v: list.v, contacts, removed: [] });
 }

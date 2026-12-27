@@ -2422,15 +2422,6 @@
   "Wind-up initiated. 7-day grace period has begun.": "已启动清算。7 天宽限期已开始。",
   "Winding Up": "清算中",
   "Winding up": "清算中",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "other": "清算中（剩余 {n} 天 · 由协作者发起）"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "other": "清算中（剩余 {n} 天 · 由管理者发起）"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "other": "清算中（剩余 {n} 天 · 由 {name} 发起）"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "清算将把 {amount} 豆子归还公共资金池，解除 {n} 位协作者的职务，并永久关闭 {name}。任何协作者均可在接下来的 7 天内终止此操作。"
   },
@@ -4935,5 +4926,9 @@
   "Pricing Guide": "定价指南",
   "Polls": "投票",
   "Add a post": "发布内容",
-  "Filters": "筛选"
+  "Filters": "筛选",
+  "↑ Sent to {name}": "↑ 已发给 {name}",
+  "↓ Received from {name}": "↓ 已收到 {name} 的付款",
+  "an enterprise": "一家企业",
+  "Unknown\u0004a host with no name": "未知"
 }

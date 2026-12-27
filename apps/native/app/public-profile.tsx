@@ -33,7 +33,7 @@ import { cardNeedsFetch, fetchCardByKey } from '../utils/members-lookup';
 import { useShowcaseMode } from '../utils/use-reader-features';
 import { readsOwn } from '../utils/reads-own';
 import { LocalCommunityMark } from '../components/showcase/LocalCommunityMark';
-import { LOCAL_COMMUNITY_LINES, LOCAL_GUIDE_WORDS, formatDate, formatHundredths, formatNumber, freePriceWords, isHundredths, isLocalGuide, t, tn, type TierName, vouchMaxFor, vouchFor, raiseVouchFor } from '@beanpool/core';
+import { LOCAL_COMMUNITY_LINES, LOCAL_GUIDE_WORDS, formatDate, formatHundredths, formatNumber, freePriceWords, isHundredths, isLocalGuide, ledgerPeerName, t, tn, type TierName, vouchMaxFor, vouchFor, raiseVouchFor } from '@beanpool/core';
 import { beansOn, membersByKey } from '../utils/node-profile';
 import { enterprisesOn } from '../utils/commons-sections';
 import { meetingTips } from '../utils/market-global';
@@ -600,14 +600,19 @@ export default function PublicProfileScreen() {
     const ownShown = isSelf && own.read;
     // On a community that says `membersOnDemand` this phone may hold no card for the member: it is fetched by key when
     // missing or a day old (utils/members-lookup.ts). Offline with none held, the profile says so, and the name is never
-    // a blank (DESIGN-global-members-by-area §2.4): the name the caller passed, the card's, or the key's first 8 characters.
-    // Your own, once the row is read: the row's name, or the card's, or the key's first 8 characters where this community
+    // a blank (DESIGN-global-members-by-area §2.4): the name the caller passed, the card's, or plain words: "A member" once a
+    // card or the node's answer says it is one, and until then a key can be an enterprise's too.
+    // Your own, once the row is read: the row's name, or the card's, or "You" where this community
     // holds no name for you yet (nothing is drawn for a moment before the row is read, rather than another community's).
     const membersOnDemand = membersByKey(nodeProfile?.features);
     const passedName = Array.isArray(callsign) ? callsign[0] : callsign;
-    const callsignStr = isSelf
-        ? (ownShown ? own.callsign || profile?.callsign || pubKeyStr?.slice(0, 8) : undefined)
-        : passedName || (membersOnDemand ? profile?.callsign || pubKeyStr?.slice(0, 8) : undefined);
+    const knownName: string | undefined = (isSelf
+        ? (ownShown ? own.callsign || profile?.callsign : undefined)
+        : passedName || (membersOnDemand ? profile?.callsign : undefined)) || undefined;
+    const isPerson = profile?.public_key === pubKeyStr || trust?.publicKey === pubKeyStr || !enterprisesOn(nodeProfile?.features);
+    // What the title says; a sentence with words of its own for no name ("Hey there!") asks `knownName`.
+    const callsignStr = knownName
+        ?? (isSelf ? (ownShown ? t('You') : undefined) : membersOnDemand ? (isPerson ? t('A member') : ledgerPeerName({})) : undefined);
     const [cardUnreachable, setCardUnreachable] = useState(false);
 
     useEffect(() => {
@@ -972,7 +977,7 @@ export default function PublicProfileScreen() {
     // Someone is known to be behind this key: yourself, a card this phone holds, the node's answer for it (the tick's rule),
     // the name the door that opened it passed (it came from a list that holds them), or a community that reads its members
     // by key, where a phone holding no card is the design, not a sign nobody is there (DESIGN-global-members-by-area §2.4:
-    // the name, the key's first 8 characters, and "Connect to see more"). Until then nothing person-shaped is offered (walk
+    // the name, or plain words for none, and "Connect to see more"). Until then nothing person-shaped is offered (walk
     // of 26 Dec, "Also seen" 3: a random key opened offline, with no name, offered Message and "+ Add friend" under
     // "Couldn't reach your community"). The tick keeps its own, stricter rule below.
     const keyKnown = isSelf || hasCard || !!trust || !!passedName || membersOnDemand;
@@ -1375,8 +1380,8 @@ export default function PublicProfileScreen() {
                                                 <Text style={[styles.synergyInviteTitle, { flexShrink: 1 }]}>{t('Collaboration Chemistry')}</Text>
                                             </View>
                                             <Text style={styles.synergyInviteDesc}>
-                                                {callsignStr
-                                                    ? t('Take the 60-second quiz to get tips for working with {name}.', { name: callsignStr })
+                                                {knownName
+                                                    ? t('Take the 60-second quiz to get tips for working with {name}.', { name: knownName })
                                                     : t('Take the 60-second quiz to get tips for working with this member.')}
                                             </Text>
                                             <Pressable
@@ -1400,26 +1405,26 @@ export default function PublicProfileScreen() {
                                                 <Text style={[styles.synergyInviteTitle, { flexShrink: 1 }]}>{t('Collaboration Chemistry')}</Text>
                                             </View>
                                             <Text style={styles.synergyInviteDesc}>
-                                                {callsignStr
-                                                    ? t("{name} hasn't taken the working style quiz yet. Send a friendly nudge in chat to get tips for working together.", { name: callsignStr })
+                                                {knownName
+                                                    ? t("{name} hasn't taken the working style quiz yet. Send a friendly nudge in chat to get tips for working together.", { name: knownName })
                                                     : t("This member hasn't taken the working style quiz yet. Send a friendly nudge in chat to get tips for working together.")}
                                             </Text>
                                             <Pressable
                                                 accessibilityRole="button"
-                                                accessibilityLabel={callsignStr ? t('Nudge {name} to take the working style quiz', { name: callsignStr }) : t('Nudge member to take the working style quiz')}
+                                                accessibilityLabel={knownName ? t('Nudge {name} to take the working style quiz', { name: knownName }) : t('Nudge member to take the working style quiz')}
                                                 style={styles.synergyTakeQuizBtn}
                                                 onPress={() => {
                                                     if (pubKeyStr) {
                                                         // The message starts in the sender's language; they can change it before it goes.
-                                                        const prefill = callsignStr
-                                                            ? t('Hey {name}! Take the 60-second working style quiz on your profile so we can see how we work best together! ⚡', { name: callsignStr })
+                                                        const prefill = knownName
+                                                            ? t('Hey {name}! Take the 60-second working style quiz on your profile so we can see how we work best together! ⚡', { name: knownName })
                                                             : t('Hey there! Take the 60-second working style quiz on your profile so we can see how we work best together! ⚡');
                                                         handleOpenDm(prefill);
                                                     }
                                                 }}
                                             >
                                                 <Text style={styles.synergyTakeQuizBtnText}>
-                                                    {callsignStr ? t('💬 Nudge {name} in Chat', { name: callsignStr }) : t('💬 Nudge Member in Chat')}
+                                                    {knownName ? t('💬 Nudge {name} in Chat', { name: knownName }) : t('💬 Nudge Member in Chat')}
                                                 </Text>
                                             </Pressable>
                                         </View>
@@ -1434,8 +1439,8 @@ export default function PublicProfileScreen() {
                                                 <Text style={[styles.synergyInviteTitle, { flexShrink: 1 }]}>{t('Collaboration Chemistry')}</Text>
                                             </View>
                                             <Text style={styles.synergyInviteDesc}>
-                                                {callsignStr
-                                                    ? t('Take the 60-second quiz to get tips for working with {name}.', { name: callsignStr })
+                                                {knownName
+                                                    ? t('Take the 60-second quiz to get tips for working with {name}.', { name: knownName })
                                                     : t('Take the 60-second quiz to get tips for working with this member.')}
                                             </Text>
                                             <Pressable
@@ -1485,7 +1490,7 @@ export default function PublicProfileScreen() {
                                             onPress={() => router.push({ pathname: '/public-profile', params: { publicKey: m.publicKey, callsign: m.callsign || '' } })}
                                         >
                                             <MemberAvatar avatarUrl={m.avatarUrl} pubkey={m.publicKey} callsign={m.callsign || '?'} size={32} />
-                                            <Text style={styles.mutualName} numberOfLines={1}>{m.callsign || `${m.publicKey?.slice(0, 8)}…`}</Text>
+                                            <Text style={styles.mutualName} numberOfLines={1}>{m.callsign || t('A member')}</Text>
                                             <Text style={[styles.mutualAsk, { flexShrink: 1, maxWidth: '50%' }]} numberOfLines={2}>{t('Ask about them ›')}</Text>
                                         </Pressable>
                                     ))}
@@ -1951,7 +1956,7 @@ export default function PublicProfileScreen() {
                                             <View style={styles.reviewHeader}>
                                                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flex: 1 }}>
                                                     <MemberAvatar avatarUrl={r.target_avatar} pubkey={r.target_pubkey} callsign={r.target_callsign || '?'} size={28} />
-                                                    <Text style={styles.givenName} numberOfLines={1}>{r.target_callsign || `${r.target_pubkey?.slice(0, 8)}…`}</Text>
+                                                    <Text style={styles.givenName} numberOfLines={1}>{ledgerPeerName({ name: r.target_callsign })}</Text>
                                                 </View>
                                                 <Text style={styles.dateText}>
                                                     {fmtDay(r.created_at || new Date().toISOString(), true)}

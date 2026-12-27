@@ -241,7 +241,7 @@ export default function GroupInviteLanding() {
                         <Text style={styles.peopleText}>
                             {(() => {
                                 // The first names as members wrote them; the rest and the convenor in one sentence with them.
-                                const names = active.slice(0, 3).map(m => m.callsign || m.memberPubkey.slice(0, 6)).join(', ');
+                                const names = active.slice(0, 3).map(m => m.callsign || t('A member')).join(', ');
                                 const more = active.length - 3;
                                 if (more > 0) {
                                     return convenor

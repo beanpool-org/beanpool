@@ -3539,15 +3539,6 @@
   "This project has completed its purpose and wound up permanently. Surplus was returned to the Commons, collaborators were released, and listings are closed.": "이 프로젝트는 목적을 달성하고 영구히 정리되었습니다. 잉여금은 공유 공간으로 반환되었고, 협력자 지정이 해제되었으며 등록 항목은 마감되었어요.",
   "This enterprise has completed its purpose and wound up permanently. Surplus was returned to the Commons, keepers were released, and listings are closed.": "이 기업은 목적을 달성하고 영구히 정리되었습니다. 잉여금은 공유 공간으로 반환되었고, 운영자 지정이 해제되었으며 등록 항목은 마감되었어요.",
   "Winding Up": "정리 진행 중",
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "other": "정리 진행 중 ({n}일 남음 · {name}님이 시작)"
-  },
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "other": "정리 진행 중 ({n}일 남음 · 협력자가 시작)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "other": "정리 진행 중 ({n}일 남음 · 운영자가 시작)"
-  },
   "This project is winding down. Listings are inactive and cannot be bought. Any collaborator can stop this during the 7-day grace period.": "이 프로젝트는 정리 절차를 밟고 있습니다. 등록 항목은 비활성화되어 구매할 수 없어요. 7일간의 유예 기간 동안 협력자 누구나 이를 중단할 수 있어요.",
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "이 기업은 정리 절차를 밟고 있습니다. 등록 항목은 비활성화되어 구매할 수 없어요. 7일간의 유예 기간 동안 운영자 누구나 이를 중단할 수 있어요.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "7일간의 유예 기간이 지났습니다. 최종 정리할 준비가 되었어요.",

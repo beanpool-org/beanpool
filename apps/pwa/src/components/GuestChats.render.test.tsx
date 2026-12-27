@@ -170,7 +170,7 @@ describe("the guest's chat in a 320 px window", () => {
         ['a fellow guest removed, named by the roster\'s former', { former: { members: [], guests: [{ key: 'e'.repeat(64), home: 'eastside.example', name: 'Cy', state: 'removed' }] } }, {}, 'Cy · eastside.example · guest'],
         ['a member who left, named by the roster\'s former', { former: { members: [{ key: 'e'.repeat(64), name: 'Cy' }], guests: [] } }, {}, 'Cy'],
         ['a guest a roster named before, kept in this browser', {}, { names: { ['e'.repeat(64)]: { name: 'Cy', home: 'eastside.example', state: 'out', at: 1 } } }, 'Cy · eastside.example · guest'],
-        ['a key nobody named', {}, {}, 'eeeeeeee'],
+        ['a key nobody named', {}, {}, 'Someone'],
     ] as Array<[string, Record<string, unknown>, Partial<GuestChat>, string]>)('%s: the line reads "%s"', async (_what, roster, extra, name) => {
         const c = chat('in', extra);
         c.roster = { ...c.roster!, ...roster };

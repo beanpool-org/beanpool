@@ -7,7 +7,7 @@
  * of DESIGN-notify-and-backup-asks-fable-amend2.md §4.2): Android 13's pop-up does not appear until the app has at least
  * one channel (Expo's notifications page), and a new phone has none before its first token.
  */
-import { t } from '@beanpool/core';
+import { t, DEAL_WORDS } from '@beanpool/core';
 
 export interface NotificationChannel {
     id: 'default' | 'escrow' | 'chat' | 'marketplace' | 'recovery' | 'knocks';
@@ -23,7 +23,7 @@ export function notificationChannels(): NotificationChannel[] {
     return [
         { id: 'default', name: 'BeanPool', importance: 'MAX', vibrationPattern: [0, 250, 250, 250], lightColor: '#8b5cf6' },
         {
-            id: 'escrow', name: t('Held in Trust Alerts'), description: t('Alerts for trust events (credits locked, released, cancelled)'),
+            id: 'escrow', name: t('Held in Trust Alerts'), description: t(DEAL_WORDS.channelAlerts),
             importance: 'HIGH', vibrationPattern: [0, 500, 250, 500], lightColor: '#059669',
         },
         {

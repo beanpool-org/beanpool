@@ -113,7 +113,7 @@ describe('Your deals in the pseudo-locale', () => {
             .filter((w): w is string => typeof w === 'string');
         render(<MyDealsModal visible identity={null} preview onClose={() => {}} />);
         const card = screen.getByTestId('sample-deal-sample-deal-shelves');
-        expect(within(card).getByText(xx('A neighbour offered to do this. Approve to hold the Beans safely.'))).toBeInTheDocument();
+        expect(within(card).getByText(xx('A neighbour offered to do this. Approve to hold the Beans in trust.'))).toBeInTheDocument();
         expect(bypassing(document.body, { others: sampleWords })).toEqual([]);
         fireEvent.click(screen.getByRole('button', { name: new RegExp(xx('My Posts').replace(/[[\]~]/g, '.')) }));
         expect(bypassing(document.body, { others: sampleWords })).toEqual([]);

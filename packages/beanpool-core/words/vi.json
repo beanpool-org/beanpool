@@ -752,7 +752,6 @@
   "Taken up by someone else for now.": "Hiện người khác đã nhận.",
   "You've had this before · done {date}": "Bạn từng dùng cái này · xong ngày {date}",
   "⭐ Review": "⭐ Đánh giá",
-  "Transferring {amount} to {name}": "Đang chuyển {amount} cho {name}",
   "That deal is done.": "Giao dịch đó đã xong.",
   "That request was declined.": "Yêu cầu đó đã bị từ chối.",
   "That deal was cancelled.": "Giao dịch đó đã bị hủy.",
@@ -2333,9 +2332,6 @@
   "{count} × {price} = {n} Bean|{count} × {price} = {n} Beans": {
     "other": "{count} × {price} = {n} đậu"
   },
-  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
-    "other": "{n} đậu được giữ uỷ thác ngay bây giờ. {name} nhận {net} khi bạn giải phóng đậu (1.5% dành cho cộng đồng)."
-  },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
     "other": "Hiện chỉ còn {n}. Hãy chọn {n} hoặc ít hơn."
   },
@@ -2384,12 +2380,6 @@
   },
   "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "other": "Mua lẻ, {count} cái thành {n} đậu. Giá cho tất cả không được cao hơn."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
-    "other": "1.5% dành cho cộng đồng. Bạn nhận {n} đậu cho mỗi cái."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
-    "other": "1.5% dành cho cộng đồng. Bạn nhận {n} đậu cho mỗi cái, hoặc {all} đậu cho tất cả."
   },
   "Say how many you have: a whole number from 1 to {max}.": "Cho biết bạn có bao nhiêu: một số nguyên từ 1 đến {max}.",
   "A price for all of them needs 2 or more.": "Giá cho tất cả cần từ 2 cái trở lên.",
@@ -2927,7 +2917,6 @@
   "Beans held in trust.": "Đậu được giữ uỷ thác.",
   "Payment of Beans released to the provider.": "Khoản thanh toán bằng đậu đã được giải phóng cho bên cung cấp.",
   "Payment of Beans released to you.": "Khoản thanh toán bằng đậu đã được giải phóng cho bạn.",
-  "Trust hold cancelled and funds refunded.": "Lệnh giữ uỷ thác đã bị hủy và tiền đã được hoàn lại.",
   "{n} Bean held in trust.|{n} Beans held in trust.": {
     "other": "{n} đậu được giữ uỷ thác."
   },
@@ -3754,6 +3743,7 @@
   "Block {name}": "Chặn {name}",
   "Unblock {name}": "Bỏ chặn {name}",
   "Approve and hold in trust": "Duyệt và giữ an toàn",
+  "Approve": "Phê duyệt",
   "Cancel deal": "Hủy giao dịch",
   "{n} hour|{n} hours": {
     "other": "{n} giờ"
@@ -3811,6 +3801,43 @@
   "Paid {name}: {title}": "Đã trả cho {name}: {title}",
   "Held, then sent back: {title}": "Đã giữ, rồi trả lại: {title}",
   "the seller": "người bán",
+  "🤝 Held in trust": "🤝 Đang giữ uỷ thác",
+  "When Beans are held in trust, released or sent back": "Khi đậu được giữ uỷ thác, giải phóng hoặc trả lại",
+  "Beans held in trust, released or in dispute": "Đậu đang giữ uỷ thác, đã giải phóng hoặc đang tranh chấp",
+  "The {rate} market fee goes to the Commons.": "Phí chợ {rate} vào Commons.",
+  "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "Khi {name} đồng ý, {n} đậu của bạn được giữ uỷ thác cho đến khi bạn nói việc đã xong. Sau đó {name} nhận {net}. Phí chợ {rate} vào Commons."
+  },
+  "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
+    "other": "🤝 {n} đậu đang giữ uỷ thác"
+  },
+  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+    "other": "{n} đậu được giữ uỷ thác để trả cho {units}."
+  },
+  "{n} Bean is held in trust.|{n} Beans are held in trust.": {
+    "other": "{n} đậu được giữ uỷ thác."
+  },
+  "You asked for {n} Bean. After the {rate} market fee you get {net}.|You asked for {n} Beans. After the {rate} market fee you get {net}.": {
+    "other": "Bạn đã yêu cầu {n} đậu. Sau phí chợ {rate} bạn nhận {net}."
+  },
+  "Releasing {n} Bean to {name}|Releasing {n} Beans to {name}": {
+    "other": "Đang giải phóng {n} đậu cho {name}"
+  },
+  "After the {rate} market fee you get {n} Bean.|After the {rate} market fee you get {n} Beans.": {
+    "other": "Sau phí chợ {rate} bạn nhận {n} đậu."
+  },
+  "After the {rate} market fee, the person who helps you gets {n} Bean.|After the {rate} market fee, the person who helps you gets {n} Beans.": {
+    "other": "Sau phí chợ {rate}, người giúp bạn nhận {n} đậu."
+  },
+  "{n} Bean is held in trust now. {name} gets {net} when you release it. The {rate} market fee goes to the Commons.|{n} Beans are held in trust now. {name} gets {net} when you release them. The {rate} market fee goes to the Commons.": {
+    "other": "{n} đậu hiện được giữ uỷ thác. {name} nhận {net} khi bạn giải phóng. Phí chợ {rate} vào Commons."
+  },
+  "After the {rate} market fee you get {n} Bean for each one.|After the {rate} market fee you get {n} Beans for each one.": {
+    "other": "Sau phí chợ {rate} bạn nhận {n} đậu cho mỗi món."
+  },
+  "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
+    "other": "Sau phí chợ {rate} bạn nhận {n} đậu cho mỗi món, hoặc {all} đậu cho tất cả."
+  },
   "The Commons": "Commons",
   "Another community": "Một cộng đồng khác",
   "Purchase in another community": "Mua hàng ở cộng đồng khác",
@@ -3851,5 +3878,24 @@
   "{items} and {last}": "{items} và {last}",
   "your standby server needs attention": "máy chủ dự phòng của bạn cần được chú ý",
   "this server has alerts: {n}": "máy chủ này có cảnh báo: {n}",
-  "suggestions from your AI assistant to approve: {n}": "gợi ý từ trợ lý AI của bạn cần duyệt: {n}"
+  "suggestions from your AI assistant to approve: {n}": "gợi ý từ trợ lý AI của bạn cần duyệt: {n}",
+  "{rate}%": "{rate}%",
+  "The Beans are held in trust when you confirm.": "Đậu được giữ uỷ thác khi bạn xác nhận.",
+  "The Beans are held in trust when {name} says yes.": "Đậu được giữ uỷ thác khi {name} đồng ý.",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "Không có gì bị giữ cho đến khi {name} đồng ý. Sau đó phí được giữ uỷ thác cho đến khi bạn giải phóng, sau khi món đồ được trả lại. Phí chợ {rate} vào Commons.",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "Không có gì bị giữ cho đến khi {name} đồng ý. Sau đó {n} đậu được giữ uỷ thác. Khi món đồ được trả lại, bạn giải phóng và {name} nhận {net}. Phí chợ {rate} vào Commons."
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Làm đúng như đã thoả thuận, rồi nhờ {name} giải phóng đậu. Sau phí chợ {rate} bạn nhận {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Làm đúng như đã thoả thuận, rồi nhờ {name} giải phóng đậu.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Mượn miễn phí. Không có khoản nào bị giữ: người cho mượn đồng ý trước.",
+  "If this post still shows here, you have not had your Beans yet.": "Nếu bài đăng này vẫn còn ở đây, bạn chưa nhận được đậu của mình.",
+  "Cancel this deal? It is free, so no Beans move.": "Hủy giao dịch này? Giao dịch miễn phí nên không có đậu nào được chuyển.",
+  "Deal cancelled. It was free, so no Beans moved.": "Đã hủy giao dịch. Giao dịch miễn phí nên không có đậu nào được chuyển.",
+  "Cancel this deal? The Beans held in trust go back to you.": "Hủy giao dịch này? Đậu đang giữ uỷ thác sẽ trả lại cho bạn.",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "Hủy giao dịch này? Đậu đang giữ uỷ thác sẽ trả lại cho {name}.",
+  "Deal cancelled. The Beans went back to you.": "Đã hủy giao dịch. Đậu đã trả lại cho bạn.",
+  "Deal cancelled. The Beans went back to {name}.": "Đã hủy giao dịch. Đậu đã trả lại cho {name}.",
+  "the buyer": "người mua"
 }

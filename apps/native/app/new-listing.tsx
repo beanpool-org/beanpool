@@ -37,7 +37,7 @@ import { LINK_WORDS } from '../components/forum/forum-words';
 import { router, useLocalSearchParams, useNavigation } from 'expo-router';
 import { StackActions, useRoute } from '@react-navigation/native';
 import {
-    POST_TYPE_LINES, carryTotalToEach, feeOf, formatHundredths, parseHundredths, perItemCreateFields, perItemFeeLine, perItemLines,
+    POST_TYPE_LINES, carryTotalToEach, helperGetsLine, marketFeeLine, youGetLine, parseHundredths, perItemCreateFields, perItemFeeLine, perItemLines,
     isPriceUnit, priceUnitsOffered, t, tn, upperCase, type PerItemField, type PriceUnit,
     giftCard, giftSpendSheet, type GiftCardThanks, type GiftSpendSheet, type StarterRow,
 } from '@beanpool/core';
@@ -1209,15 +1209,11 @@ export default function NewListingScreen() {
                                         // Each: what the seller receives for one, and for all of them (core per-item-form).
                                         const eachFee = eachChosen ? perItemFeeLine({ price: postCredits, count: postItemCount, lot: postItemLot }) : null;
                                         if (eachFee) return eachFee;
-                                        // The price as typed, in whole hundredths (core parseHundredths), less the fee the node takes
-                                        // (core feeOf, truncated once): what reaches the one paid, exactly.
+                                        // The price as typed, in whole hundredths (core parseHundredths); core takes the fee the node
+                                        // does, truncated once, so what it says reaches the one paid is exact.
                                         const parsed = parseHundredths(postCredits);
-                                        if (parsed.ok && parsed.value > 0) {
-                                            const paid = parsed.value - feeOf(parsed.value);
-                                            const net = formatHundredths(paid);
-                                            return postType === 'offer' ? tn(paid / 100, '1.5% fee: You will receive {amount} Bean.', '1.5% fee: You will receive {amount} Beans.', { amount: net }) : tn(paid / 100, '1.5% fee: Fulfiller receives {amount} Bean.', '1.5% fee: Fulfiller receives {amount} Beans.', { amount: net });
-                                        }
-                                        return t('1.5% transaction fee funds community projects & solvency.');
+                                        if (parsed.ok && parsed.value > 0) return postType === 'offer' ? youGetLine(parsed.value) : helperGetsLine(parsed.value);
+                                        return marketFeeLine();
                                     })()}{' '}<Text style={{ color: colors.feedback.warning.fg, fontWeight: 'bold' }}>{t('Learn more ⓘ')}</Text>
                                     <Text style={{ color: colors.brand.primary, fontWeight: 'bold' }}> {t('(100% community owned)')}</Text>
                                 </Text>

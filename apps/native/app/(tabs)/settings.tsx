@@ -82,7 +82,7 @@ import { copiesRuleForScreen } from '../../utils/copies-rule';
 import { VaultMoveCard } from '../../components/VaultMoveCard';
 import { SSO_PROVIDER_NAMES, type SsoProvider } from '../../utils/sso-providers';
 import { signedPost, anchorUrl as getAnchorUrl } from '../../utils/node-post';
-import { ASKED_PUSH_WORDS, FEEDBACK_LIVE, FORUM_PUSH_WORDS, NEW_EVENT_PUSH_WORDS, askedPushOn, forumNoticesOn, forumPublicOn, newEventPushOn, beanPoolSettingsEntries, CONTACT_VALUE_LIMIT, knockSwitchShown, MEMBER_NAME_MAX, memberNameLine, NAME_BOX_WORDS, notANameIn, PEEK_WORDS, signInsToRefresh, settingSaver, t, word, formatNumber, type QuizResult, type ReadState, showInviterSwitchWords, SIGN_OUT_WORDS, deleteRowLine } from '@beanpool/core';
+import { DEAL_WORDS, ASKED_PUSH_WORDS, FEEDBACK_LIVE, FORUM_PUSH_WORDS, NEW_EVENT_PUSH_WORDS, askedPushOn, forumNoticesOn, forumPublicOn, newEventPushOn, beanPoolSettingsEntries, CONTACT_VALUE_LIMIT, knockSwitchShown, MEMBER_NAME_MAX, memberNameLine, NAME_BOX_WORDS, notANameIn, PEEK_WORDS, signInsToRefresh, settingSaver, t, word, formatNumber, type QuizResult, type ReadState, showInviterSwitchWords, SIGN_OUT_WORDS, deleteRowLine } from '@beanpool/core';
 import { openBeanPoolWebsite } from '../../utils/beanpool-links';
 import { PricingGuideModal } from '../../components/PricingGuideModal';
 import { useNodeProfile } from '../../utils/use-node-profile';
@@ -2894,7 +2894,7 @@ export default function SettingsScreen() {
                                 <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🔒</Text></View>
                                 <View style={styles.menuTextBesideSwitch}>
                                     <Text style={styles.menuText}>{t("Held in Trust & System")}</Text>
-                                    <Text style={styles.menuSub}>{t("Credits held in trust, released, or disputed")}</Text>
+                                    <Text style={styles.menuSub}>{t(DEAL_WORDS.settingsAlerts)}</Text>
                                 </View>
                                 <Pressable style={[styles.toggle, notifEscrow && styles.toggleOn]} accessibilityRole="button" accessibilityLabel={t("Held in trust and system notifications")} accessibilityState={{ checked: notifEscrow }} onPress={() => { void saveNotifSetting('notify_escrow', notifEscrow, !notifEscrow, setNotifEscrow); }}>
                                     <View style={[styles.toggleThumb, notifEscrow && styles.toggleThumbOn]} />

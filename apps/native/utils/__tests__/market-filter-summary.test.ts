@@ -8,7 +8,6 @@ import { marketFilterSummary, marketFiltersActive, DEFAULT_MARKET_FILTERS, type 
 
 const f = (over: Partial<MarketFilterState>): MarketFilterState => ({ ...DEFAULT_MARKET_FILTERS, ...over });
 const labels = {
-    trustLabel: (id: string) => ({ steward: 'Stewards', new: 'Newcomers' } as Record<string, string>)[id],
     groupName: (id: string) => ({ g1: 'Mullum Growers' } as Record<string, string>)[id],
 };
 
@@ -22,9 +21,9 @@ describe('marketFilterSummary', () => {
         expect(marketFilterSummary(f({ category: 'food', radiusKm: 5 }), 'honey')).toBe('🔍 honey · Food · 5km');
     });
 
-    it('names the type pill, trust, beans only and group', () => {
-        expect(marketFilterSummary(f({ type: 'offers', trust: 'steward', beansOnly: true, groupId: 'g1' }), '', labels))
-            .toBe('Offers · Stewards · Beans only · Mullum Growers');
+    it('names the type pill, new members, beans only and group', () => {
+        expect(marketFilterSummary(f({ type: 'offers', newMembers: true, beansOnly: true, groupId: 'g1' }), '', labels))
+            .toBe('Offers · New members · Beans only · Mullum Growers');
     });
 
     it('shows sub-kilometre radii in metres, as the distance chip does', () => {
@@ -43,9 +42,9 @@ describe('marketFilterSummary', () => {
         expect(s).toBe('Events · This weekend');
     });
 
-    it('under Polls leaves out the category and Beans only it does not show', () => {
-        expect(marketFilterSummary(f({ type: 'polls', category: 'food', beansOnly: true, trust: 'new' }), '', labels))
-            .toBe('Polls · Newcomers');
+    it('under Polls leaves out the category, Beans only and New members it does not offer', () => {
+        expect(marketFilterSummary(f({ type: 'polls', category: 'food', beansOnly: true, newMembers: true }), '', labels))
+            .toBe('Polls');
     });
 
     it('is non-null exactly when marketFiltersActive (or a search) says the feed is narrowed', () => {

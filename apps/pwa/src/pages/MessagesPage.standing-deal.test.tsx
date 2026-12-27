@@ -158,7 +158,7 @@ describe("the web chat: a standing deal's rows never show Release, Cancel or Hol
         render(<MessagesPage identity={me} />);
         fireEvent.click(await screen.findByText('Bob'));
         await new Promise(r => setTimeout(r, 80));
-        expect(screen.queryByText(/Trust Hold/)).toBeNull();
+        expect(screen.queryByText(/🤝 .*held in trust/)).toBeNull();
         expect(holdButtons()).toEqual([]);
         expect(screen.queryByTestId('chat-deal-sd-m3')).toBeNull();
         expect(screen.queryByTestId('chat-deal-sd-m2')).toBeNull();
@@ -170,7 +170,7 @@ describe("the web chat: a standing deal's rows never show Release, Cancel or Hol
         mockMessagesByConv = { 'conv-1': [] };
         render(<MessagesPage identity={me} />);
         fireEvent.click(await screen.findByText('Bob'));
-        await screen.findByText(/Trust Hold/);
+        await screen.findByText(/🤝 .*held in trust/);
         expect(holdButtons()).toEqual(['✅ Release Beans', 'Cancel']);
     });
 

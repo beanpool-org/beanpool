@@ -46,7 +46,7 @@ import { readGroupInvitations, type BillView, type GroupInvitations } from '@bea
 import { isOwnEmptyRequest } from '@beanpool/core';
 import { archetypeIsAfter, archetypeIsNewer, eventCopyColumn, mayChooseLongPolls, POLL_BALLOT_SEALED, POLL_NEXT_START_PATH, pollNextStartMs, reportKind, t, requestAfterOwnLine, requestAfterRead, freeTagsOf, listingFreeTags, postTagsOf, storedFreeTags, COUNTS_AS_UNREAD_SQL, countsAsUnreadSql, NOTIFY_WAITING_DAYS, type PinDays } from '@beanpool/core';
 import { dealAction } from './deal-rows';
-import { busyError, disputeRulingLine, isPersonAccount, personAccountSql, isBusyAnswer, isBusyStatus, refusalTextOf, retryAfterMs, waitBeforeRetry } from '@beanpool/core';
+import { busyError, dealChatLine, disputeRulingLine, isPersonAccount, personAccountSql, isBusyAnswer, isBusyStatus, refusalTextOf, retryAfterMs, waitBeforeRetry } from '@beanpool/core';
 import { hundredthsAsDecimalText, isHundredths, perItemOf, type TakeUpBody, type TakeUpEnterprise } from '@beanpool/core';
 import { photoFocusList, storedPhotoFocus } from '@beanpool/core';
 import { friendRemovalNoneThere, LOST_ANSWER_WORDS } from '@beanpool/core';
@@ -1857,6 +1857,8 @@ function formatSystemMessage(
     const beansStr = amount ? `${amount} Beans` : 'Beans';
 
     if (systemType === 'ESCROW_FUNDED') {
+        // The node writes this line for a free deal too: nothing is held, in core's words (already the member's language).
+        if (meta?.amount_c === 0) return dealChatLine('ESCROW_FUNDED', meta, myPubkey) as string;
         return `${beansStr} held in trust.`;
     }
     if (systemType === 'ESCROW_RELEASED') {
@@ -1869,7 +1871,9 @@ function formatSystemMessage(
         }
     }
     if (systemType === 'ESCROW_CANCELLED') {
-        return `Trust hold cancelled and funds refunded.`;
+        // Drawn from its data in the member's language (core deal-chat-lines.ts), as a ruling below: who the Beans went back
+        // to, and nothing for a free deal.
+        return dealChatLine('ESCROW_CANCELLED', meta, myPubkey) as string;
     }
     if (systemType === 'ESCROW_DISPUTE_RESOLVED') {
         // A settled dispute, from its data in the member's language (core deal-chat-lines.ts), never the node's English copy.
@@ -3372,6 +3376,7 @@ async function readTransactionsCopy(database: SQLite.SQLiteDatabase, pubkey: str
                CASE WHEN t.to_pubkey = ? THEN 'credit' ELSE 'debit' END as type,
                m_peer.callsign as peer_callsign,
                mt.post_title,
+               mt.status as deal_status,
                mt.id as deal_id,
                mt.post_id as deal_post_id,
                mt.buyer_pubkey,
@@ -3397,33 +3402,22 @@ async function readTransactionsCopy(database: SQLite.SQLiteDatabase, pubkey: str
     
     return rows.map(row => {
         let peerName = row.peer_pubkey.slice(0, 8).toUpperCase();
-        // A hold's name as parts too: the Ledger tab writes it in the member's language from them (app/(tabs)/ledger.tsx
-        // peerWords); `peer` stays the English.
-        // `dealId` and `postId` are the deal this hold belongs to, when this phone has it: the Ledger row opens it.
-        let held: { title: string | null; counterparty: string | null; toCounterparty: boolean; dealId?: string | null; postId?: string | null } | null = null;
+        // The deal a hold's row belongs to, when this phone has it: the Ledger tab names the row from it (core
+        // ledgerRowName) and opens it. A hold the phone has no deal for carries none.
+        let deal: { dealId: string; postId: string; status: string | null; title: string | null; name: string | null; buyer: boolean } | null = null;
         if (row.peer_pubkey.startsWith('escrow_')) {
-            peerName = 'Held in Trust';
-            held = { title: null, counterparty: null, toCounterparty: false };
-            if (row.post_title) {
-                const isBuyer = pubkey === row.buyer_pubkey;
-                const counterparty = isBuyer ? row.seller_callsign : row.buyer_callsign;
-                held = { title: row.post_title, counterparty: counterparty || null, toCounterparty: isBuyer, dealId: row.deal_id ?? null, postId: row.deal_post_id ?? null };
-                if (counterparty) {
-                    peerName = `Held in Trust: ${row.post_title} (${isBuyer ? 'to' : 'from'} ${counterparty})`;
-                } else {
-                    peerName = `Held in Trust: ${row.post_title}`;
-                }
+            if (row.deal_id) {
+                const buyer = pubkey === row.buyer_pubkey;
+                deal = {
+                    dealId: row.deal_id, postId: row.deal_post_id, status: row.deal_status ?? null, title: row.post_title ?? null,
+                    name: (buyer ? row.seller_callsign : row.buyer_callsign) ?? null, buyer,
+                };
             }
         } else if (row.peer_pubkey.startsWith('project_')) {
             peerName = 'Project Wallet';
         } else if (row.peer_callsign) {
             peerName = row.peer_callsign;
         }
-        
-        let displayMemo = row.memo || '';
-        displayMemo = displayMemo
-            .replace(/escrow hold/gi, 'Held in trust')
-            .replace(/escrow/gi, 'trust');
 
         return {
             id: row.id,
@@ -3432,15 +3426,15 @@ async function readTransactionsCopy(database: SQLite.SQLiteDatabase, pubkey: str
             amount_c: row.amount_c,
             fee_c: row.fee_c || 0,
             peer: peerName,
-            // The other account's key: the Ledger tab shows Beans from someone blocked on this phone without their note
-            // (utils/ledger-note.ts).
+            // The other account's key: the Ledger tab names a hold's and the Commons' rows from it, and shows Beans from
+            // someone blocked on this phone without their note (utils/ledger-note.ts).
             peerPubkey: row.peer_pubkey,
-            held,
+            deal,
             projectWallet: row.peer_pubkey.startsWith('project_'),
             timestamp: new Date(row.timestamp).toLocaleDateString(),
             // The node's time as it came, for the Ledger tab's date in the member's language (core's formatDate).
             at: row.timestamp,
-            memo: displayMemo
+            memo: row.memo || ''
         };
     });
 }

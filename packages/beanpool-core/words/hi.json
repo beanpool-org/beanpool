@@ -229,12 +229,9 @@
   },
   "BeanPool is neighbours helping neighbours. You offer what you can do or spare, and ask for what you need.": "BeanPool पड़ोसियों द्वारा पड़ोसियों की मदद है। आप वह पेश करते हैं जो आप कर सकते हैं या दे सकते हैं, और जो चाहिए वह मांगते हैं।",
   "Beans count help given and received. Everyone starts at zero, and zero is a fine place to be: it means you've given as much as you've got.": "फलियाँ दी और ली गई मदद को गिनती हैं। हर कोई शून्य से शुरू करता है, और शून्य एक अच्छी स्थिति है: इसका मतलब है कि आपने जितना लिया उतना दिया है।",
-  "A rough guide: 40 Beans is about an hour of someone's time. You and the other person agree the real price.": "एक मोटा अनुमान: 40 फलियाँ किसी के लगभग एक घंटे के समय के बराबर हैं। वास्तविक कीमत आप और दूसरा व्यक्ति तय करते हैं।",
   "Your 12 words are the key to your account, and there is no password. Write them on paper and keep it safe: nobody can reset them for you.": "आपके 12 शब्द आपके खाते की चाबी हैं, और कोई पासवर्ड नहीं है। उन्हें कागज़ पर लिखकर सुरक्षित रखें: कोई उन्हें रीसेट नहीं कर सकता।",
   "The Map shows what's near you: green pins are Offers, orange are Needs, purple are events. Your own pin can sit near your home rather than on it.": "नक्शा दिखाता है कि आपके निकट क्या है: हरे पिन ऑफ़र हैं, नारंगी ज़रूरतें हैं, बैंगनी कार्यक्रम हैं। आपका पिन आपके घर के ठीक ऊपर के बजाय पास रह सकता है।",
   "A chat with one person is locked end to end, so your community's server can't read it. Group, event and enterprise chats are not locked.": "एक व्यक्ति के साथ बातचीत शुरू से अंत तक सुरक्षित है, समुदाय का सर्वर इसे नहीं पढ़ सकता। समूह, कार्यक्रम और उपक्रम चैट लॉक नहीं हैं।",
-  "When a deal is agreed, the buyer's Beans are held until the job is done and confirmed. If a deal gets stuck, an admin can step in.": "सौदा तय होने पर, काम पूरा और पुष्ट होने तक खरीदार की फलियाँ रोकी जाती हैं। यदि सौदा अटक जाए, तो व्यवस्थापक हस्तक्षेप कर सकता है।",
-  "You can go below zero: your credit line opens with your first finished trade and grows as you trade with more people. Being below zero costs nothing.": "आप शून्य से नीचे जा सकते हैं: आपकी क्रेडिट लाइन पहले व्यापार से खुलती है और अधिक लोगों से व्यापार करने पर बढ़ती है। शून्य से नीचे होने का कोई शुल्क नहीं है।",
   "Levels are badges for the trust you build by trading: Newcomer, Resident, Steward, Elder. A level is recognition, not permission: every member can post, trade and vote.": "स्तर व्यापार से बनने वाले विश्वास के बैज हैं: नवागंतुक, निवासी, प्रबंधक, वरिष्ठ। स्तर सम्मान है, अनुमति नहीं: प्रत्येक सदस्य पोस्ट, व्यापार और वोट कर सकता है।",
   "Neighbours trade in a local community, with its own Beans. Find one near you on Home and ask to join: any member there can let you in.": "पड़ोसी स्थानीय समुदाय में अपनी फलियों से व्यापार करते हैं। होम पर अपने निकट का खोजें और जुड़ने का अनुरोध करें: वहाँ का कोई भी सदस्य जोड़ सकता है।",
   "Know someone who'd fit in? Invite them from Chat, People, Invites: an invite works once and lasts 30 days.": "किसी ऐसे को जानते हैं जो यहाँ फिट होगा? चैट, लोग, आमंत्रण से आमंत्रित करें: आमंत्रण एक बार काम करता है और 30 दिन रहता है।",
@@ -792,7 +789,6 @@
   "Taken up by someone else for now.": "अभी किसी और ने इसे लिया है।",
   "You've had this before · done {date}": "यह आपके पास पहले भी था · {date} को पूरा हुआ",
   "⭐ Review": "⭐ समीक्षा",
-  "Transferring {amount} to {name}": "{name} को {amount} स्थानांतरित कर रहे हैं",
   "That deal is done.": "वह सौदा पूरा हो गया।",
   "That request was declined.": "वह अनुरोध अस्वीकार कर दिया गया।",
   "That deal was cancelled.": "वह सौदा रद्द कर दिया गया।",
@@ -884,9 +880,7 @@
   "A figure is held back when fewer than {n} people are behind it, or fewer than {n} people separate the two columns.": "कोई संख्या तब रोकी जाती है जब उसके पीछे {n} से कम लोग हों, या दोनों कॉलम के बीच {n} से कम लोगों का अंतर हो।",
   "First trades go up in steps of {n}, so the number never points at one person.": "पहले लेन-देन {n} के चरणों में बढ़ते हैं, ताकि संख्या कभी किसी एक व्यक्ति की ओर इशारा न करे।",
   "{n} at this spot": "इस जगह पर {n}",
-  "Your balance and your trades are private. If your community has a rule on when the admins can see a balance, it's under How this community works.": "आपका बैलेंस और आपके व्यापार निजी हैं। अगर आपके समुदाय में यह नियम है कि एडमिन कब कोई बैलेंस देख सकते हैं, तो वह \"यह समुदाय कैसे काम करता है\" में मिलेगा।",
   "How this community works": "यह समुदाय कैसे काम करता है",
-  "**Confirmed members** can owe up to {amount} Beans (the known floor)": "**पुष्टि किए गए सदस्य** {amount} फलियाँ तक के कर्ज़दार हो सकते हैं (ज्ञात सीमा)",
   "The admins also keep a list of confirmed members who owe more than half their credit line, or are in debit and haven't made a sale for {days}.": "एडमिन उन पुष्टि किए गए सदस्यों की एक सूची भी रखते हैं जिन पर उनकी क्रेडिट लाइन के आधे से ज़्यादा कर्ज़ है, या जो कर्ज़ में हैं और जिन्होंने {days} से कोई बिक्री नहीं की है।",
   "The admins also keep a list of confirmed members who owe more than {pct}% of their credit line, or are in debit and haven't made a sale for {days}.": "एडमिन उन पुष्टि किए गए सदस्यों की एक सूची भी रखते हैं जिन पर उनकी क्रेडिट लाइन के {pct}% से ज़्यादा कर्ज़ है, या जो कर्ज़ में हैं और जिन्होंने {days} से कोई बिक्री नहीं की है।",
   "The line of {pct}% applies from {date}.": "{pct}% की सीमा {date} से लागू है।",
@@ -1016,8 +1010,6 @@
   "The first time, Android asks you to let your browser install apps. Allow it in the settings that open, then go back.": "पहली बार, Android आपसे अपने ब्राउज़र को ऐप इंस्टॉल करने की अनुमति देने को कहता है। खुलने वाली सेटिंग में अनुमति दें, फिर वापस जाएँ।",
   "Confirm the install. If BeanPool is already on your phone, Android calls it an update. Then open BeanPool.": "इंस्टॉल की पुष्टि करें। अगर BeanPool पहले से आपके फ़ोन पर है, तो Android इसे अपडेट कहता है। फिर BeanPool खोलें।",
   "This file is signed with the same key as BeanPool on Google Play. The SHA-256 fingerprint of its certificate is:": "यह फ़ाइल उसी कुंजी से साइन की गई है जिससे Google Play वाला BeanPool साइन होता है। इसके प्रमाणपत्र का SHA-256 फ़िंगरप्रिंट यह है:",
-  "**Beans:** off — no prices, no credit here": "**फलियाँ:** बंद — यहाँ कोई कीमत नहीं, कोई क्रेडिट नहीं",
-  "**Beans:** on — trades, credit and the Commons": "**फलियाँ:** चालू — व्यापार, क्रेडिट और साझा",
   "**Decisions:** members vote; anyone who has completed a trade, and the admins, can propose": "**निर्णय:** सदस्य वोट देते हैं; जिसने भी कोई लेनदेन पूरा किया है, और एडमिन, प्रस्ताव रख सकते हैं",
   "**Decisions:** off — the moderators look after this community": "**निर्णय:** बंद — इस समुदाय की देखभाल मॉडरेटर करते हैं",
   "**Joining:** any member can invite someone; nobody can ask to join": "**जुड़ना:** कोई भी सदस्य किसी को आमंत्रित कर सकता है; कोई भी जुड़ने का अनुरोध नहीं कर सकता",
@@ -1096,8 +1088,6 @@
   "Basil\u0004tag": "तुलसी",
   "Baskets\u0004tag": "टोकरियाँ",
   "Batteries\u0004tag": "बैटरियाँ",
-  "Beans off": "फलियाँ बंद",
-  "Beans on": "फलियाँ चालू",
   "Bedding and linen\u0004tag": "बिस्तर और चादरें",
   "Beds\u0004tag": "पलंग",
   "Beds and growing\u0004tag": "क्यारियाँ और उगाना",
@@ -1372,7 +1362,6 @@
   "Horses\u0004tag": "घोड़े",
   "Hot water\u0004tag": "गर्म पानी",
   "House sitting\u0004tag": "घर की देखभाल",
-  "How it works: {join} · {beans} · {votes} · {knocks}": "यह कैसे काम करता है: {join} · {beans} · {votes} · {knocks}",
   "How to get back in": "वापस कैसे आएं",
   "I asked to be told when a community started here.": "मैंने कहा था कि यहाँ कोई समुदाय शुरू होने पर मुझे बताया जाए।",
   "I have an invite": "मेरे पास आमंत्रण है",
@@ -1903,17 +1892,9 @@
   "Your tools": "आपके उपकरण",
   "Zucchini": "ज़ुकीनी",
   "Zucchini\u0004tag": "ज़ुकीनी",
-  "any member invites": "कोई भी सदस्य आमंत्रित करता है",
-  "anyone joins": "कोई भी जुड़ता है",
   "from {community}": "{community} से",
   "northern hemisphere": "उत्तरी गोलार्ध",
-  "only admins invite": "केवल एडमिन आमंत्रित करते हैं",
-  "paused": "रुका हुआ",
-  "requests to join off": "जुड़ने के अनुरोध बंद",
-  "requests to join on": "जुड़ने के अनुरोध चालू",
   "southern hemisphere": "दक्षिणी गोलार्ध",
-  "votes off": "वोट बंद",
-  "votes on": "वोट चालू",
   "{area}, within about {km} km": "{area}, लगभग {km} किमी के भीतर",
   "{from} to {to} weeks": "{from} से {to} सप्ताह",
   "{from} · {door}": "{from} · {door}",
@@ -2440,10 +2421,6 @@
     "one": "{count} × {price} = {n} फली",
     "other": "{count} × {price} = {n} फलियाँ"
   },
-  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
-    "one": "{n} फली अभी ट्रस्ट में सुरक्षित रखी जाती है। जब आप इसे जारी करेंगे, तो {name} को {net} मिलेगा (1.5% समुदाय को जाता है)।",
-    "other": "{n} फलियाँ अभी ट्रस्ट में सुरक्षित रखी जाती हैं। जब आप इन्हें जारी करेंगे, तो {name} को {net} मिलेगा (1.5% समुदाय को जाता है)।"
-  },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
     "one": "अब केवल {n} बचा है। {n} या उससे कम चुनें।",
     "other": "अब केवल {n} बचे हैं। {n} या उससे कम चुनें।"
@@ -2505,14 +2482,6 @@
   "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "one": "एक-एक करके {count} की {n} फली बनती है। सभी की कीमत इससे ज़्यादा नहीं हो सकती।",
     "other": "एक-एक करके {count} की {n} फलियाँ बनती हैं। सभी की कीमत इससे ज़्यादा नहीं हो सकती।"
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
-    "one": "1.5% समुदाय को जाता है। आपको हर एक पर {n} फली मिलती है।",
-    "other": "1.5% समुदाय को जाता है। आपको हर एक पर {n} फलियाँ मिलती हैं।"
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
-    "one": "1.5% समुदाय को जाता है। आपको हर एक पर {n} फली, या सभी पर {all} फलियाँ मिलती हैं।",
-    "other": "1.5% समुदाय को जाता है। आपको हर एक पर {n} फलियाँ, या सभी पर {all} फलियाँ मिलती हैं।"
   },
   "Say how many you have: a whole number from 1 to {max}.": "बताएँ आपके पास कितने हैं: 1 से {max} तक एक पूर्ण संख्या।",
   "A price for all of them needs 2 or more.": "सभी की कीमत के लिए 2 या अधिक चाहिए।",
@@ -3088,7 +3057,6 @@
   "Beans held in trust.": "फलियाँ ट्रस्ट में रखी गईं।",
   "Payment of Beans released to the provider.": "प्रदाता को फलियों का भुगतान जारी किया गया।",
   "Payment of Beans released to you.": "आपको फलियों का भुगतान जारी किया गया।",
-  "Trust hold cancelled and funds refunded.": "ट्रस्ट होल्ड रद्द किया गया और राशि वापस की गई।",
   "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} फली ट्रस्ट में रखी गई।",
     "other": "{n} फलियाँ ट्रस्ट में रखी गईं।"
@@ -3119,7 +3087,7 @@
   "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received": "{name} · {whatFor} · {n} फलियाँ · {date} को भुगतान हुआ · {net} फलियाँ मिलीं",
   "{name} · {whatFor} · {n} Beans · expired, not paid": "{name} · {whatFor} · {n} फलियाँ · समय-सीमा समाप्त, भुगतान नहीं हुआ",
   "{name} · {whatFor} · {n} Beans · withdrawn": "{name} · {whatFor} · {n} फलियाँ · वापस लिया गया",
-  "🧾 Bill from {name}": "🧾 {name} से बिल",
+  "📃 Bill from {name}": "📃 {name} से बिल",
   "{n} Beans": "{n} फलियाँ",
   "About: {title} ›": "संबंधित: {title} ›",
   "Sent {date} · waits until {until}": "{date} को भेजा गया · {until} तक प्रतीक्षा",
@@ -3136,7 +3104,7 @@
   "Post an Offer to open your credit line, then you can pay this.": "अपनी क्रेडिट लाइन खोलने के लिए एक ऑफ़र पोस्ट करें, फिर आप इसका भुगतान कर सकते हैं।",
   "A first bill from someone can only be paid with Beans you hold. You hold {held}. Earn Beans by selling or helping: post an Offer. The bill waits until {date}.": "किसी का पहला बिल केवल आपके पास मौजूद फलियों से ही चुकाया जा सकता है। आपके पास {held} हैं। बेचकर या मदद करके फलियाँ कमाएँ: एक ऑफ़र पोस्ट करें। यह बिल {date} तक प्रतीक्षा करेगा।",
   "You need {n} Beans to pay this. Earn Beans by selling or helping: post an Offer. The bill waits until {date}.": "इसे चुकाने के लिए आपको {n} फलियों की ज़रूरत है। बेचकर या मदद करके फलियाँ कमाएँ: एक ऑफ़र पोस्ट करें। यह बिल {date} तक प्रतीक्षा करेगा।",
-  "🧾 Bill": "🧾 बिल",
+  "📃 Bill": "📃 बिल",
   "{name} sent you a bill: {whatFor} · {n} Beans. You choose whether to pay.": "{name} ने आपको एक बिल भेजा है: {whatFor} · {n} फलियाँ। आप चुनते हैं कि भुगतान करना है या नहीं।",
   "Bill from {name}: {whatFor} · {n} Beans": "{name} से बिल: {whatFor} · {n} फलियाँ",
   "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans": "{name} से बिल, जिनसे आपने पहले सौदा नहीं किया है: {whatFor} · {n} फलियाँ",
@@ -3948,6 +3916,7 @@
   "Block {name}": "{name} को ब्लॉक करें",
   "Unblock {name}": "{name} को अनब्लॉक करें",
   "Approve and hold in trust": "स्वीकृत करें और सुरक्षित रखें",
+  "Approve": "स्वीकृत करें",
   "Cancel deal": "सौदा रद्द करें",
   "{n} hour|{n} hours": {
     "one": "{n} घंटा",
@@ -3973,9 +3942,126 @@
     "one": "{n} लेनदेन",
     "other": "{n} लेनदेन"
   },
+  "How Beans work": "फलियाँ कैसे काम करती हैं",
+  "More in the guide ›": "गाइड में और ›",
+  "How Beans work ›": "फलियाँ कैसे काम करती हैं ›",
+  "Beans are a record of help.": "फलियाँ मदद का हिसाब हैं।",
+  "You earn Beans when you help someone. You spend them when someone helps you. They are not money from a bank, and everyone starts at zero.": "किसी की मदद करने पर आपको फलियाँ मिलती हैं। कोई आपकी मदद करे तो आप उन्हें खर्च करते हैं। यह बैंक का पैसा नहीं है, और सब शून्य से शुरू करते हैं।",
+  "That is a rough guide. The two of you agree the price.": "यह एक मोटा अनुमान है। कीमत आप दोनों तय करते हैं।",
+  "Held in trust.": "अमानत में रखी गईं।",
+  "In a deal, the buyer's Beans are held in trust until the job is done. Then they go to the seller.": "सौदे में खरीदार की फलियाँ काम पूरा होने तक अमानत में रहती हैं। फिर विक्रेता को मिलती हैं।",
+  "Below zero is fine.": "शून्य से नीचे होना ठीक है।",
+  "A credit line lets you spend before you earn. Owing costs nothing: there is no interest.": "क्रेडिट लाइन आपको कमाने से पहले खर्च करने देती है। देनदारी का कोई खर्च नहीं: कोई ब्याज नहीं।",
+  "Share one Offer.": "एक पेशकश साझा करें।",
+  "Someone here can give you credit. It is yours to use once you have shared one Offer. You earn more credit by trading.": "यहाँ कोई आपको क्रेडिट दे सकता है। एक पेशकश साझा करने के बाद आप उसे इस्तेमाल कर सकते हैं। व्यापार से और क्रेडिट मिलता है।",
+  "The Commons.": "साझा कोष।",
+  "A small fee on each sale, and a monthly fee on Beans held above {free}, go to the Commons: the pool your community shares.": "हर बिक्री पर थोड़ा शुल्क, और {free} से ऊपर की फलियों पर मासिक शुल्क, साझा कोष में जाता है: वह कोष जो आपका समुदाय साझा करता है।",
+  "You can go below zero: that is your credit line. Credit someone gave you is yours to use once you have shared one Offer, and you earn more by trading. Being below zero costs nothing.": "आप शून्य से नीचे जा सकते हैं: यह आपकी क्रेडिट लाइन है। मिला हुआ क्रेडिट एक पेशकश साझा करने पर काम आता है, और व्यापार से और मिलता है। कोई शुल्क नहीं।",
+  "When a deal is agreed, the buyer's Beans are held in trust until the job is done and confirmed. If a deal gets stuck, an admin can step in.": "सौदा तय होने पर, काम पूरा और पुष्ट होने तक खरीदार की फलियाँ अमानत में रहती हैं। यदि सौदा अटक जाए, तो व्यवस्थापक हस्तक्षेप कर सकता है।",
+  "**Beans:** people here trade in Beans. There is credit, and a Commons.": "**फलियाँ:** यहाँ लोग फलियों में लेन-देन करते हैं। क्रेडिट है, और साझा कोष भी।",
+  "**Beans:** not used here. No prices and no credit.": "**फलियाँ:** यहाँ इस्तेमाल नहीं होतीं। न कीमतें, न क्रेडिट।",
+  "Who can join, Beans, decisions": "कौन जुड़ सकता है, फलियाँ, निर्णय",
+  "About {n} Bean for an hour's help.|About {n} Beans for an hour's help.": {
+    "one": "एक घंटे की मदद के लिए लगभग {n} फलियाँ।",
+    "other": "एक घंटे की मदद के लिए लगभग {n} फलियाँ।"
+  },
+  "A rough guide: {n} Bean is about an hour of someone's time. You and the other person agree the real price.|A rough guide: {n} Beans is about an hour of someone's time. You and the other person agree the real price.": {
+    "one": "एक मोटा अनुमान: {n} फलियाँ किसी के लगभग एक घंटे के समय के बराबर हैं। वास्तविक कीमत आप और दूसरा व्यक्ति तय करते हैं।",
+    "other": "एक मोटा अनुमान: {n} फलियाँ किसी के लगभग एक घंटे के समय के बराबर हैं। वास्तविक कीमत आप और दूसरा व्यक्ति तय करते हैं।"
+  },
+  "**Confirmed members** get a credit line of {amount} Bean.|**Confirmed members** get a credit line of {amount} Beans.": {
+    "one": "**पुष्टि किए गए सदस्यों** को {amount} फली की क्रेडिट लाइन मिलती है।",
+    "other": "**पुष्टि किए गए सदस्यों** को {amount} फलियों की क्रेडिट लाइन मिलती है।"
+  },
+  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "आपके सौदे निजी हैं। यहाँ क्रेडिट देने वाले लोग (मालिक, एडमिन और ज़मानतदार) आपका बैलेंस और आपकी क्रेडिट लाइन देख सकते हैं, और हर बार देखना दर्ज होता है।",
+  "Market deal: {title}": "बाज़ार का सौदा: {title}",
+  "Market deal": "बाज़ार का सौदा",
+  "Sent back to you: {title}": "आपको वापस भेजा गया: {title}",
+  "{name} paid you: {title}": "{name} ने आपको भुगतान किया: {title}",
+  "The buyer paid you: {title}": "खरीदार ने आपको भुगतान किया: {title}",
+  "Held in trust: {title} (for {name})": "सुरक्षित रखा गया: {title} ({name} के लिए)",
+  "Paid {name}: {title}": "{name} को भुगतान किया: {title}",
+  "Held, then sent back: {title}": "सुरक्षित रखा गया, फिर वापस भेजा गया: {title}",
+  "the seller": "विक्रेता",
+  "🤝 Held in trust": "🤝 ट्रस्ट में सुरक्षित",
+  "When Beans are held in trust, released or sent back": "जब फलियाँ ट्रस्ट में रखी, जारी या वापस भेजी जाती हैं",
+  "Beans held in trust, released or in dispute": "ट्रस्ट में रखी, जारी या विवाद में फलियाँ",
+  "The {rate} market fee goes to the Commons.": "{rate} बाज़ार शुल्क साझा संसाधन में जाता है।",
+  "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "{name} के हाँ कहने पर आपकी {n} फली तब तक ट्रस्ट में रहती है जब तक आप न कहें कि काम हो गया। फिर {name} को {net} मिलती हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।",
+    "other": "{name} के हाँ कहने पर आपकी {n} फलियाँ तब तक ट्रस्ट में रहती हैं जब तक आप न कहें कि काम हो गया। फिर {name} को {net} मिलती हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।"
+  },
+  "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
+    "one": "🤝 {n} फली ट्रस्ट में",
+    "other": "🤝 {n} फलियाँ ट्रस्ट में"
+  },
+  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+    "one": "{units} के बदले {n} फली ट्रस्ट में रखी है।",
+    "other": "{units} के बदले {n} फलियाँ ट्रस्ट में रखी हैं।"
+  },
+  "{n} Bean is held in trust.|{n} Beans are held in trust.": {
+    "one": "{n} फली ट्रस्ट में रखी है।",
+    "other": "{n} फलियाँ ट्रस्ट में रखी हैं।"
+  },
+  "You asked for {n} Bean. After the {rate} market fee you get {net}.|You asked for {n} Beans. After the {rate} market fee you get {net}.": {
+    "one": "आपने {n} फली माँगी। {rate} बाज़ार शुल्क के बाद आपको {net} मिलती हैं।",
+    "other": "आपने {n} फलियाँ माँगीं। {rate} बाज़ार शुल्क के बाद आपको {net} मिलती हैं।"
+  },
+  "Releasing {n} Bean to {name}|Releasing {n} Beans to {name}": {
+    "one": "{name} को {n} फली जारी की जा रही है",
+    "other": "{name} को {n} फलियाँ जारी की जा रही हैं"
+  },
+  "After the {rate} market fee you get {n} Bean.|After the {rate} market fee you get {n} Beans.": {
+    "one": "{rate} बाज़ार शुल्क के बाद आपको {n} फली मिलती है।",
+    "other": "{rate} बाज़ार शुल्क के बाद आपको {n} फलियाँ मिलती हैं।"
+  },
+  "After the {rate} market fee, the person who helps you gets {n} Bean.|After the {rate} market fee, the person who helps you gets {n} Beans.": {
+    "one": "{rate} बाज़ार शुल्क के बाद आपकी मदद करने वाले को {n} फली मिलती है।",
+    "other": "{rate} बाज़ार शुल्क के बाद आपकी मदद करने वाले को {n} फलियाँ मिलती हैं।"
+  },
+  "{n} Bean is held in trust now. {name} gets {net} when you release it. The {rate} market fee goes to the Commons.|{n} Beans are held in trust now. {name} gets {net} when you release them. The {rate} market fee goes to the Commons.": {
+    "one": "{n} फली अभी ट्रस्ट में रखी जाती है। आपके जारी करने पर {name} को {net} मिलती हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।",
+    "other": "{n} फलियाँ अभी ट्रस्ट में रखी जाती हैं। आपके जारी करने पर {name} को {net} मिलती हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।"
+  },
+  "After the {rate} market fee you get {n} Bean for each one.|After the {rate} market fee you get {n} Beans for each one.": {
+    "one": "{rate} बाज़ार शुल्क के बाद आपको हर एक के लिए {n} फली मिलती है।",
+    "other": "{rate} बाज़ार शुल्क के बाद आपको हर एक के लिए {n} फलियाँ मिलती हैं।"
+  },
+  "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
+    "one": "{rate} बाज़ार शुल्क के बाद आपको हर एक के लिए {n} फली, या सब के लिए {all} फलियाँ मिलती हैं।",
+    "other": "{rate} बाज़ार शुल्क के बाद आपको हर एक के लिए {n} फलियाँ, या सब के लिए {all} फलियाँ मिलती हैं।"
+  },
+  "The Commons": "साझा कोष",
+  "Another community": "एक दूसरा समुदाय",
+  "Purchase in another community": "दूसरे समुदाय में खरीदारी",
+  "Pledge returned: the project was cancelled": "वादा वापस: परियोजना रद्द कर दी गई",
+  "Pledges to the project": "परियोजना के लिए वादे",
+  "Pledge returned: {title} didn't reach its goal": "वादा वापस: {title} अपने लक्ष्य तक नहीं पहुँचा",
+  "Pledge returned: {title} had already reached its goal": "वादा वापस: {title} पहले ही अपने लक्ष्य तक पहुँच चुका था",
+  "Pledge to a project": "एक परियोजना के लिए वादा",
   "This one is free. No Beans move.": "यह मुफ़्त है। कोई फली इधर-उधर नहीं होती।",
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "आप {n} फली देते हैं। यह सुरक्षित रखी जाती है, जब तक आप न कहें कि काम हो गया। फिर {name} को {net} मिलते हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।",
     "other": "आप {n} फलियाँ देते हैं। ये सुरक्षित रखी जाती हैं, जब तक आप न कहें कि काम हो गया। फिर {name} को {net} मिलते हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।"
-  }
+  },
+  "{rate}%": "{rate}%",
+  "The Beans are held in trust when you confirm.": "आपके पुष्टि करने पर फलियाँ ट्रस्ट में रखी जाएँगी।",
+  "The Beans are held in trust when {name} says yes.": "{name} के हाँ कहने पर फलियाँ ट्रस्ट में रखी जाएँगी।",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "{name} के हाँ कहने तक कुछ भी रोका नहीं जाता। फिर शुल्क तब तक ट्रस्ट में रहता है जब तक चीज़ लौटने पर आप उसे जारी न करें। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "{name} के हाँ कहने तक कुछ भी रोका नहीं जाता। फिर {n} फली ट्रस्ट में रखी जाती है। चीज़ लौटने पर आप उसे जारी करते हैं और {name} को {net} मिलती है। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।",
+    "other": "{name} के हाँ कहने तक कुछ भी रोका नहीं जाता। फिर {n} फलियाँ ट्रस्ट में रखी जाती हैं। चीज़ लौटने पर आप उन्हें जारी करते हैं और {name} को {net} मिलती हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।"
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "जो तय हुआ वह करें, फिर {name} से फलियाँ जारी करने को कहें। {rate} बाज़ार शुल्क के बाद आपको {net} मिलती हैं।",
+  "Do what you agreed, then ask {name} to release the Beans.": "जो तय हुआ वह करें, फिर {name} से फलियाँ जारी करने को कहें।",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "उधार लेने के लिए मुफ़्त। कुछ भी रोका नहीं जाता: पहले उधार देने वाला हाँ कहता है।",
+  "If this post still shows here, you have not had your Beans yet.": "अगर यह पोस्ट अब भी यहाँ दिख रही है, तो आपको अपनी फलियाँ अभी नहीं मिली हैं।",
+  "Cancel this deal? It is free, so no Beans move.": "यह सौदा रद्द करें? यह मुफ़्त है, इसलिए कोई फली नहीं हिलती।",
+  "Deal cancelled. It was free, so no Beans moved.": "सौदा रद्द हो गया। यह मुफ़्त था, इसलिए कोई फली नहीं हिली।",
+  "Cancel this deal? The Beans held in trust go back to you.": "यह सौदा रद्द करें? ट्रस्ट में रखी फलियाँ आपको वापस मिलेंगी।",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "यह सौदा रद्द करें? ट्रस्ट में रखी फलियाँ {name} को वापस जाएँगी।",
+  "Deal cancelled. The Beans went back to you.": "सौदा रद्द हो गया। फलियाँ आपको वापस मिल गईं।",
+  "Deal cancelled. The Beans went back to {name}.": "सौदा रद्द हो गया। फलियाँ {name} को वापस चली गईं।",
+  "the buyer": "खरीदार"
 }

@@ -216,11 +216,11 @@ export function itemDealRow(tx: unknown, name: string, date: string): string | n
 
 /**
  * The buyer's line (§2.3): "✅ You took up 3 on 11 Nov · 900 Beans held in trust", "✅ You took up all 20 on 11 Nov · 5,500
- * Beans held in trust". Null for any other deal (it keeps its own line).
+ * Beans held in trust". Null for any other deal, and for one whose amount the app doesn't hold (it keeps its own line).
  */
 export function itemDealTakenLine(tx: unknown, date: string): string | null {
     const d = itemDealOf(tx);
-    return d ? perItemLines.youTookUp(d.option, d.count, date, d.amount_c ?? 0) : null;
+    return d && d.amount_c !== null ? perItemLines.youTookUp(d.option, d.count, date, d.amount_c) : null;
 }
 
 /**

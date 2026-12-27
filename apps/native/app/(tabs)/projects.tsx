@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useMemo, useEffect, useRef } from 'react';
-import { View, Text, StyleSheet, FlatList, Pressable, Alert, DeviceEventEmitter, RefreshControl, ScrollView, Platform } from 'react-native';
+import { View, Text, StyleSheet, FlatList, Pressable, Alert, DeviceEventEmitter, RefreshControl, ScrollView, Platform, useWindowDimensions } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { getBalance, getTreasuries, getDecisions, getAllCommunityMembers, fetchGroups, type DecisionWithTally, type MyPoolVoting, type TreasurySummary, type GroupItem } from '../../utils/db';
@@ -25,6 +25,9 @@ import { EnterpriseCard, commonsCardStyles } from '../../components/EnterpriseCa
 import { YoursEnterpriseRow } from '../../components/YoursEnterpriseRow';
 import { YourGroupRow } from '../../components/YourGroupRow';
 import { PageTitle, useTabRetapScrollTop } from '../../components/PageTitle';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { FloatingAddButton } from '../../components/FloatingAddButton';
+import { fabClearanceDp } from '../../utils/fab-band';
 import { sampleDecisions, samplePoolVoting } from '../../components/showcase/sample-screens';
 import { LocalCommunitySheet } from '../../components/showcase/LocalCommunityMark';
 import { StartSomethingSheet } from '../../components/StartSomethingSheet';
@@ -32,6 +35,7 @@ import { startRows, startTarget, type StartRowKey } from '../../utils/start-some
 import { formatHundredths, formatNumber, groupNameShown, inCapitalsOf, isHundredths, t, tn, word, type WordKey } from '@beanpool/core';
 import { memberShelves, phoneTools } from '../../tools/index';
 import { ToolRow } from '../../tools/ui';
+import { SWITCH_LABEL_MIN_SCALE, switchLines } from '../../utils/switch-label';
 
 /** A group's own role, kind and join policy as the node names them: word() keys, shown through t(). Any other name is
  *  shown as the node wrote it. The tables' own names only (a "constructor" is not one). */
@@ -54,6 +58,8 @@ const afterModal = (fn: () => void) => (Platform.OS === 'ios' ? void setTimeout(
 export default function ProjectsScreen() {
     const { theme, colors } = useTheme();
     const listRef = useRef<FlatList>(null);
+    const { fontScale } = useWindowDimensions();
+    const insets = useSafeAreaInsets();
     useTabRetapScrollTop(listRef);
     const [enterprises, setEnterprises] = useState<TreasurySummary[]>([]);
     const [loading, setLoading] = useState(true);
@@ -185,7 +191,7 @@ export default function ProjectsScreen() {
         sectionTabsRow: { flexDirection: 'row', gap: 8, marginBottom: 16 },
         sectionTabBtn: { flex: 1, minWidth: 0, minHeight: 56, alignItems: 'center', justifyContent: 'center', gap: 2, paddingVertical: 8, paddingHorizontal: 4, borderRadius: 14, backgroundColor: colors.surface.card, borderWidth: 1, borderColor: colors.border.default },
         sectionTabBtnActive: { backgroundColor: colors.brand.tint, borderColor: colors.brand.primary },
-        sectionTabText: { fontSize: 13, fontWeight: '700', color: colors.text.secondary },
+        sectionTabText: { textAlign: 'center', fontSize: 13, fontWeight: '700', color: colors.text.secondary },
         sectionTabTextActive: { color: colors.brand.primary },
         sectionBadge: { position: 'absolute', top: 4, right: 6, paddingHorizontal: 6, paddingVertical: 1, borderRadius: 10, backgroundColor: colors.brand.fill },
         sectionBadgeText: { color: colors.text.inverse, fontSize: 11, fontWeight: '800' },
@@ -199,7 +205,7 @@ export default function ProjectsScreen() {
         filterBtnText: { fontSize: 12, color: colors.text.secondary, fontWeight: '600' },
         filterBtnTextActive: { color: colors.text.inverse },
 
-        listContainer: { paddingHorizontal: 16, paddingTop: 0, paddingBottom: 100 },
+        listContainer: { paddingHorizontal: 16, paddingTop: 0 },
         // The Commons cards (components/EnterpriseCard.tsx): one style block for the enterprise card and the group card.
         ...commonsCardStyles({ theme, colors }),
 
@@ -213,24 +219,7 @@ export default function ProjectsScreen() {
         skeletonCard: { backgroundColor: colors.surface.card, borderRadius: 16, marginBottom: 16, borderWidth: 1, borderColor: colors.border.default, padding: 16, gap: 12 },
         skeletonLineTitle: { height: 18, width: '60%', borderRadius: 6, backgroundColor: theme === 'dark' ? colors.surface.subtle : palette.grayAlt100 },
         skeletonLineDesc: { height: 14, width: '90%', borderRadius: 4, backgroundColor: theme === 'dark' ? colors.surface.subtle : palette.grayAlt100 },
-        skeletonLineProgress: { height: 8, width: '100%', borderRadius: 4, backgroundColor: theme === 'dark' ? colors.surface.subtle : palette.grayAlt100, marginTop: 4 },
-
-        fab: {
-            position: 'absolute',
-            bottom: 24,
-            right: 24,
-            width: 60,
-            height: 60,
-            borderRadius: 30,
-            backgroundColor: colors.brand.fill,
-            justifyContent: 'center',
-            alignItems: 'center',
-            shadowColor: '#000',
-            shadowOffset: { width: 0, height: 4 },
-            shadowOpacity: 0.3,
-            shadowRadius: 5,
-            elevation: 6
-        }
+        skeletonLineProgress: { height: 8, width: '100%', borderRadius: 4, backgroundColor: theme === 'dark' ? colors.surface.subtle : palette.grayAlt100, marginTop: 4 }
     }));
 
     const loadData = useCallback(async () => {
@@ -503,7 +492,7 @@ export default function ProjectsScreen() {
                 renderItem={({ item: row }: { item: CommonsGroupRow<TreasurySummary> }) => (
                     row.kind === 'group' ? renderGroupItem({ item: row.item }) : renderEnterpriseItem({ item: row.item })
                 )}
-                contentContainerStyle={styles.listContainer}
+                contentContainerStyle={[styles.listContainer, { paddingBottom: fabClearanceDp(fontScale, insets.bottom) }]}
                 refreshControl={
                     <RefreshControl
                         refreshing={refreshing}
@@ -541,7 +530,7 @@ export default function ProjectsScreen() {
                         {/* Commons → Tools (DESIGN-tool-template-fable.md §1.5): above the pool and the Decide · Groups pills. */}
                         {toolsHere ? (
                             <View style={styles.toolsCard}>
-                                <ToolRow icon="🧰" title={t('Tools')} state={t('Things you can do on your own')} onPress={() => router.push('/tools')} testID="commons-tools-row" />
+                                <ToolRow icon="🛠️" title={t('Tools')} state={t('Things you can do on your own')} onPress={() => router.push('/tools')} testID="commons-tools-row" />
                             </View>
                         ) : null}
 
@@ -594,10 +583,9 @@ export default function ProjectsScreen() {
                                 />
                                 <Text
                                     style={[styles.sectionTabText, activeSection === 'decide' && styles.sectionTabTextActive]}
-                                    numberOfLines={1}
+                                    numberOfLines={switchLines(t('Decide'))}
                                     adjustsFontSizeToFit
-                                    minimumFontScale={0.8}
-                                    maxFontSizeMultiplier={1.1}
+                                    minimumFontScale={SWITCH_LABEL_MIN_SCALE}
                                 >
                                     {t('Decide')}
                                 </Text>
@@ -625,10 +613,9 @@ export default function ProjectsScreen() {
                                 />
                                 <Text
                                     style={[styles.sectionTabText, activeSection === 'groups' && styles.sectionTabTextActive]}
-                                    numberOfLines={1}
+                                    numberOfLines={switchLines(t('Groups'))}
                                     adjustsFontSizeToFit
-                                    minimumFontScale={0.8}
-                                    maxFontSizeMultiplier={1.1}
+                                    minimumFontScale={SWITCH_LABEL_MIN_SCALE}
                                 >
                                     {t('Groups')}
                                 </Text>
@@ -758,14 +745,12 @@ export default function ProjectsScreen() {
                     )
                 }
             />
-            <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={t('Start something')}
-                style={styles.fab}
+            <FloatingAddButton
+                label={t('Start something')}
+                fill={colors.brand.fill}
                 onPress={() => setShowStartSomething(true)}
-            >
-                <MaterialCommunityIcons name="plus" size={30} color={colors.text.inverse} />
-            </Pressable>
+                testID="commons-add"
+            />
 
             <CommonsInfoModal
                 isOpen={showCommonsInfo}

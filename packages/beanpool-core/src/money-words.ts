@@ -6,14 +6,17 @@
  * - {@link beansAmount} / {@link signedBeans}: how an amount is written (§2.2). Zero never has a sign.
  * - {@link helpTimeWords}: "about 40 minutes of help" (§2.10).
  * - {@link howBeansCard}: the How Beans work card (§2.5). {@link MONEY_TIP_WORDS} and {@link priceTip}: the tips (§2.6).
- * - The level words (§2.7), the deal sentences (§2.4), the Ledger's row names (§2.8) and Home's month line (§2.9).
+ * - The level words (§2.7), the deal sentences (§2.4), the Ledger's row names (§2.8: {@link ledgerRowName}, both apps'
+ *   Ledger) and Home's month line (§2.9).
  *
  * Every figure is whole hundredths of a Bean (`*_c`), and every rate and threshold is read from the module the node itself
  * reads (protocol, circulation, hundredths): none is typed into a sentence. A screen takes its sentence from here and
  * composes none. Pure: no I/O, no Node built-ins (the barrel is bundled for the phone).
  */
-import { formatCount, formatNumber, t, tn, word, type WordKey } from './words.js';
-import { FEE_DEN, FEE_NUM, feeOf, formatHundredths, isHundredths, isMoveAmount, type Hundredths } from './hundredths.js';
+import { formatCount, formatNumber, t, tn, word, wordn, type WordKey } from './words.js';
+import { FEE_DEN, FEE_NUM, dealAmountFor, feeOf, formatHundredths, isHundredths, isMoveAmount, type Hundredths } from './hundredths.js';
+import type { ParsedAmount } from './amount-input.js';
+import { priceUnitTakesQuantity } from './price-units.js';
 import { PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, type TierName } from './protocol.js';
 import { CIRCULATION_FREE_BEANS } from './circulation.js';
 import type { DealQuantityUnit } from './lending.js';
@@ -34,10 +37,13 @@ export function signedBeans(c: Hundredths): string {
     return tn(counted(c), '{n} Bean', '{n} Beans', { n: `+${formatHundredths(c)}` });
 }
 
-/** The market fee as it is written, "1.5%", from the rate the node charges (hundredths.ts FEE_NUM / FEE_DEN). */
+/**
+ * The market fee as it is written, "1.5%", from the rate the node charges (hundredths.ts FEE_NUM / FEE_DEN). The percent
+ * sign sits where the language puts it (Turkish "%1,5", French "1,5 %").
+ */
 export function marketFeeRate(): string {
     const percent = (FEE_NUM * 100) / FEE_DEN;
-    return `${formatNumber(percent, percent % 1 === 0 ? 0 : 1)}%`;
+    return t('{rate}%', { rate: formatNumber(percent, percent % 1 === 0 ? 0 : 1) });
 }
 
 /** The hour's rough rate in whole Beans (protocol REFERENCE_RATE): 40. */
@@ -126,10 +132,7 @@ export function howBeansCard(node: { beans: boolean; deals: boolean }): HowBeans
 
 // ── The tips (§2.6) ──────────────────────────────────────────────────────────────────────────────────────────────
 
-/**
- * The new words of three of Home's tips, by the tip's id (home-tips.ts). Slice MW4 puts them on the card; until then the
- * card keeps the words approved on 8 Oct.
- */
+/** The words of three of Home's tips, by the tip's id (home-tips.ts draws them). */
 export const MONEY_TIP_WORDS: Readonly<Record<'credit' | 'private' | 'deal', WordKey>> = {
     credit: word('You can go below zero: that is your credit line. Credit someone gave you is yours to use once you have shared one Offer, and you earn more by trading. Being below zero costs nothing.'),
     // The second sentence is the one the join screen shows (credit-sight CREDIT_SIGHT_WORDS.told).
@@ -137,13 +140,16 @@ export const MONEY_TIP_WORDS: Readonly<Record<'credit' | 'private' | 'deal', Wor
     deal: word("When a deal is agreed, the buyer's Beans are held in trust until the job is done and confirmed. If a deal gets stuck, an admin can step in."),
 };
 
+/** The "price" tip's two forms; {@link priceTip} fills the figure in. */
+export const PRICE_TIP_WORDS = wordn(
+    "A rough guide: {n} Bean is about an hour of someone's time. You and the other person agree the real price.",
+    "A rough guide: {n} Beans is about an hour of someone's time. You and the other person agree the real price.",
+);
+
 /** The "price" tip with the hour's rate read from the protocol, never typed. */
 export function priceTip(): string {
     const hour = hourBeans();
-    return tn(hour,
-        "A rough guide: {n} Bean is about an hour of someone's time. You and the other person agree the real price.",
-        "A rough guide: {n} Beans is about an hour of someone's time. You and the other person agree the real price.",
-        { n: formatCount(hour) });
+    return tn(hour, PRICE_TIP_WORDS.one, PRICE_TIP_WORDS.other, { n: formatCount(hour) });
 }
 
 // ── Levels (§2.7) ────────────────────────────────────────────────────────────────────────────────────────────────
@@ -246,11 +252,87 @@ export const DEAL_WORDS = {
     heldMeans: word('Held in trust: nobody can spend these Beans until the deal ends.'),
     free: word('This one is free. No Beans move.'),
     approve: word('Approve and hold in trust'),
+    /** The same button on a free request, where nothing is held. */
+    approveFree: word('Approve'),
     cancel: word('Cancel deal'),
+    /** The helper's warning: a listing still shown has paid nothing yet. */
+    notPaidYet: word('If this post still shows here, you have not had your Beans yet.'),
     /** The phone's notification channel, and the Settings row. */
     channelAlerts: word('When Beans are held in trust, released or sent back'),
     settingsAlerts: word('Beans held in trust, released or in dispute'),
 } as const;
+
+// What is known of a deal's Beans. A sentence says Beans are held, or names a figure, only from these two: 0 is a free deal
+// (nothing is held), null is a figure the app doesn't know, whose sentence has none. Never the price of one unit in its place.
+
+/** A listing as these words read it: its price as the app holds it, what the price is for, and whether the thing is lent. */
+export interface PricedListing {
+    price_c?: unknown;
+    priceType?: string | null;
+    lendable?: unknown;
+}
+
+/**
+ * What the reader's own deal holds: the deal's amount where the app has read the deal. While it is loading, or the read
+ * failed: 0 on a free listing, the price where the price is the whole deal (`fixed`; the node keeps it unchanged while the deal
+ * is open), and null for a price per hour, day, week, month, year, kilo or item, which is the price of one.
+ */
+export function heldFigure(deal_c: unknown, listing: PricedListing): Hundredths | null {
+    if (isMoveAmount(deal_c)) return deal_c;
+    const { price_c } = listing;
+    if (!isMoveAmount(price_c)) return null;
+    return price_c === 0 || (listing.priceType ?? 'fixed') === 'fixed' ? price_c : null;
+}
+
+/**
+ * What taking a listing up would hold: free by its price, whatever the quantity box says; the price times the quantity as the
+ * node counts it (dealAmountFor); the price itself where it takes no quantity. Null: the price or the quantity isn't known yet
+ * (`quantity` as parsed, null where none was read), or they come to more than a deal can hold.
+ */
+export function takeUpFigure(listing: PricedListing, quantity: ParsedAmount | null): Hundredths | null {
+    const { price_c } = listing;
+    if (!isMoveAmount(price_c)) return null;
+    if (price_c === 0 || !priceUnitTakesQuantity(listing.priceType)) return price_c;
+    if (!usable(quantity)) return null;
+    try {
+        return dealAmountFor(price_c, quantity.value);
+    } catch {
+        return null;
+    }
+}
+
+/** A quantity a deal can be made for: read, and above 0. */
+const usable = (quantity: ParsedAmount | null): quantity is { ok: true; value: number } => !!quantity?.ok && quantity.value > 0;
+
+/**
+ * The box of an Offer's Accept step (a thing lent included), both apps: its line, and its heading ("Held in trust", the phone's)
+ * only where Beans will be held. A quantity still to be typed: the line without a figure. No line (null) for a price the app
+ * doesn't hold, or a quantity past what a deal can be: the Accept press says why.
+ */
+export function offerStepWords(listing: PricedListing, quantity: ParsedAmount | null, ownerName?: string | null): { heading: string | null; line: string | null } {
+    const figure = takeUpFigure(listing, quantity);
+    if (figure === null && (!isMoveAmount(listing.price_c) || usable(quantity))) return { heading: null, line: null };
+    const loan = Boolean(listing.lendable);
+    if (figure === 0) return { heading: null, line: loan ? t('Free to borrow. Nothing is held: the lender says yes first.') : t(DEAL_WORDS.free) };
+    const line = loan ? loanAskLine(figure, ownerName) : figure === null ? heldWhenConfirmLine() : payNowLine(figure, ownerName);
+    return { heading: t(DEAL_WORDS.heldTitle), line };
+}
+
+/** Under a Need's quantity box: when its author's Beans are held. Null where none will be (a free Need), or its price isn't known. */
+export function needStepNote(listing: PricedListing, authorName?: string | null): string | null {
+    return isMoveAmount(listing.price_c) && listing.price_c > 0 ? heldWhenYesLine(authorName) : null;
+}
+
+/** The yes to a request: "Approve and hold in trust", and only "Approve" where the request is for nothing. */
+export function approveWords(amount_c: unknown): string {
+    return amount_c === 0 ? t(DEAL_WORDS.approveFree) : t(DEAL_WORDS.approve);
+}
+
+/** A deal's line in its chat, with the listing it is on where the chat holds its title: one chat carries every deal two people have. */
+export function titledDealLine(line: string, title: string | null | undefined): string {
+    const listing = title?.trim();
+    return listing ? t('{title}: {text}', { title: listing, text: line }) : line;
+}
 
 /**
  * The Accept step where the deal is made at once and the reader pays: the node takes the price into the deal's hold now
@@ -278,15 +360,53 @@ export function heldWhenYesLine(name?: string | null): string {
     return t('The Beans are held in trust when {name} says yes.', { name: nameOr(name, 'seller') });
 }
 
-/** Asked before a cancel. `buyerName` null or left out as `you`: the Beans go back to whoever paid (cancelPostTransaction). */
-export function cancelDealQuestion(buyer: { you: true } | { you?: false; name?: string | null }): string {
+/** The same, where the reader's own Confirm takes the hold (an Offer is accepted at once: engine/escrow.ts acceptPost). */
+export function heldWhenConfirmLine(): string {
+    return t('The Beans are held in trust when you confirm.');
+}
+
+/**
+ * Asking to borrow: nothing is held until the lender says yes (approvePostRequest), and only the borrower releases
+ * (completePostTransaction). `amount_c` null: the days are not typed yet. A free loan has its own words (offerStepWords).
+ */
+export function loanAskLine(amount_c: Hundredths | null, lenderName?: string | null): string {
+    const name = nameOr(lenderName, 'seller');
+    if (amount_c === null) {
+        return t('Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.',
+            { name, rate: marketFeeRate() });
+    }
+    if (amount_c === 0) return t(DEAL_WORDS.free);
+    return tn(counted(amount_c),
+        'Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.',
+        'Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.',
+        { n: formatHundredths(amount_c), name, net: beansAmount(netOf(amount_c)), rate: marketFeeRate() });
+}
+
+/**
+ * The one who does the job, while the Beans are held: what to do, and what reaches them when the payer releases. `held_c` is
+ * heldFigure's: null, a figure not known (yet), leaves it out.
+ */
+export function helperWaitingLine(held_c: Hundredths | null, buyerName?: string | null): string {
+    if (held_c === 0) return t(DEAL_WORDS.free);
+    if (!isMoveAmount(held_c)) return t('Do what you agreed, then ask {name} to release the Beans.', { name: nameOr(buyerName, 'buyer') });
+    return t('Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.',
+        { name: nameOr(buyerName, 'buyer'), rate: marketFeeRate(), net: beansAmount(netOf(held_c)) });
+}
+
+/**
+ * Asked before a cancel. `held_c`: what the deal holds (0 on a free one, where nothing goes back; not read: not free).
+ * `buyer`: whoever paid, the one the Beans go back to (cancelPostTransaction).
+ */
+export function cancelDealQuestion(held_c: Hundredths | null | undefined, buyer: { you: true } | { you?: false; name?: string | null }): string {
+    if (held_c === 0) return t('Cancel this deal? It is free, so no Beans move.');
     return buyer.you
         ? t('Cancel this deal? The Beans held in trust go back to you.')
         : t('Cancel this deal? The Beans held in trust go back to {name}.', { name: nameOr(buyer.name, 'buyer') });
 }
 
-/** The line after a cancel. */
-export function dealCancelledLine(buyer: { you: true } | { you?: false; name?: string | null }): string {
+/** The line after a cancel; `held_c` as cancelDealQuestion reads it. */
+export function dealCancelledLine(held_c: Hundredths | null | undefined, buyer: { you: true } | { you?: false; name?: string | null }): string {
+    if (held_c === 0) return t('Deal cancelled. It was free, so no Beans moved.');
     return buyer.you
         ? t('Deal cancelled. The Beans went back to you.')
         : t('Deal cancelled. The Beans went back to {name}.', { name: nameOr(buyer.name, 'buyer') });
@@ -312,9 +432,10 @@ function dealUnits(unit: DealQuantityUnit | null, count: number): string {
     }
 }
 
-/** What a deal holds, once it holds it: "30 Beans are held in trust for 2 days." */
-export function heldForLine(amount_c: Hundredths, unit: DealQuantityUnit | null = null, count = 0): string {
+/** What a deal holds, once it holds it: "30 Beans are held in trust for 2 days."; a figure not known: "Beans held in trust." */
+export function heldForLine(amount_c: Hundredths | null | undefined, unit: DealQuantityUnit | null = null, count = 0): string {
     if (amount_c === 0) return t(DEAL_WORDS.free);
+    if (!isMoveAmount(amount_c)) return t('Beans held in trust.');
     const n = formatHundredths(amount_c);
     const units = dealUnits(unit, count);
     return units
@@ -331,8 +452,12 @@ export function askedToEarnLine(amount_c: Hundredths): string {
         { n: formatHundredths(amount_c), net: beansAmount(netOf(amount_c)), rate: marketFeeRate() });
 }
 
-/** The payer's Release confirm: what moves, and to whom (the figure from deal-step's releaseAmount). */
-export function releasingLine(amount_c: Hundredths, name?: string | null): string {
+/**
+ * The payer's Release confirm: what moves, and to whom (the figure from deal-step's releaseAmount). `held_c`: what the deal
+ * holds, which alone says a deal is free: the figure released is also 0 for a paid deal whose time box is empty.
+ */
+export function releasingLine(amount_c: Hundredths, held_c: Hundredths | null | undefined, name?: string | null): string {
+    if (held_c === 0) return t(DEAL_WORDS.free);
     return tn(counted(amount_c), 'Releasing {n} Bean to {name}', 'Releasing {n} Beans to {name}',
         { n: formatHundredths(amount_c), name: nameOr(name, 'seller') });
 }
@@ -413,6 +538,94 @@ export function ledgerDealRowName(row: LedgerDealRow): LedgerRowName {
     if (status === 'pending') return { text: t('Held in trust: {title} (for {name})', { title: what, name: to }), quiet };
     if (status === 'completed') return { text: t('Paid {name}: {title}', { name: to, title: what }), quiet };
     return { text: t('Held, then sent back: {title}', { title: what }), quiet };
+}
+
+// ── Every Ledger row, both apps (§2.8) ───────────────────────────────────────────────────────────────────────────
+
+/**
+ * The notes the node itself writes on the rows of a hold's account (`escrow_<id>`): a Market deal's (engine/escrow.ts) and a
+ * project pledge's (db.ts). They are how a row is told apart when the app holds no deal for it: the account's id says
+ * nothing, a deal's and a project's being the same shape. __tests__/ledger-row-names.test.ts pins each to the server.
+ */
+const DEAL_NOTE = /^(?:Escrow (?:hold|payout|refund) |Adjust escrow |Refund unearned escrow |Dispute arbitrated by )/;
+const PLEDGE_DEFAULT_NOTES: ReadonlySet<string> = new Set(['Project Pledge', 'Enterprise Pledge']);
+const PLEDGE_CANCELLED_NOTE = 'Escrow Refund: Project Deleted';
+const PLEDGE_REACHED_NOTE = 'Escrow Release: Funding Goal Reached';
+const PLEDGE_SHORT_NOTE = /^Pledge returned: "([\s\S]*)" didn't reach its goal by its end date$/;
+const PLEDGE_LATE_NOTE = /^Pledge returned: "([\s\S]*)" had already reached its goal, so this pledge never reached it$/;
+/** A purchase from another community holds its Beans under the key this node made for it (`xn-…`, `xc-…`). */
+const OTHER_COMMUNITY_HOLD = /^escrow_x[nc]-/;
+/** An id in a note: a listing's, unless it is that key (`x[nc]-` before it). */
+const NOTE_ID = /(x[nc]-)?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i;
+/** The key as the node ends its own note with it. */
+const NOTE_KEY_END = /\s*\(x[nc]-[0-9a-f-]{36}\)$/i;
+
+export interface LedgerRowFacts {
+    /** The Beans came to the reader. */
+    incoming: boolean;
+    /** The other account on the row. */
+    account?: string | null;
+    /** The row's note as the node holds it. */
+    memo?: string | null;
+    /** The deal whose hold this is, where the app holds it. `buyer`: the reader is its buyer; `name`: the other person's. */
+    deal?: { status?: string | null; title?: string | null; name?: string | null; buyer: boolean } | null;
+}
+
+export interface LedgerRowTitle extends LedgerRowName {
+    /** The second line: a member's own words, or a node note the name doesn't replace; '' where the name says it all. */
+    note: string;
+}
+
+/**
+ * What core calls a Ledger row whose other side is the node's own account: a hold (a Market deal by its state, else a
+ * pledge or a purchase from another community), the Commons or another community. Null for a row between two people, which
+ * each app names by the person as before, with its note. Every row of a hold reads true with or without the deal, and none
+ * repeats the node's English note about it. A purchase in another community that was let go paid its whole hold back.
+ */
+export function ledgerRowName(row: LedgerRowFacts): LedgerRowTitle | null {
+    const account = row.account || '';
+    const memo = row.memo || '';
+    const named = (text: string, note = ''): LedgerRowTitle => ({ text, quiet: false, note });
+    // The node's own notes: a settlement's key at the end of one is not a word for the member.
+    if (account === 'COMMONS_POOL') return named(t('The Commons'), memo.replace(NOTE_KEY_END, ''));
+    if (account.startsWith('bridge_')) return named(t('Another community'), memo.replace(NOTE_KEY_END, ''));
+    if (!account.startsWith('escrow_')) return null;
+    if (row.deal) {
+        const flow: LedgerDealFlow = !row.incoming ? 'into-trust' : row.deal.buyer ? 'back-to-you' : 'paid-to-you';
+        return { ...ledgerDealRowName({ flow, status: row.deal.status, title: row.deal.title, name: row.deal.name }), note: '' };
+    }
+    if (OTHER_COMMUNITY_HOLD.test(account)) {
+        const what = t('Purchase in another community');
+        return named(row.incoming ? t('Sent back to you: {title}', { title: what }) : what);
+    }
+    if (memo === PLEDGE_CANCELLED_NOTE) return named(t('Pledge returned: the project was cancelled'));
+    if (memo === PLEDGE_REACHED_NOTE) return named(t('Pledges to the project'));
+    const short = PLEDGE_SHORT_NOTE.exec(memo);
+    if (short) return named(t("Pledge returned: {title} didn't reach its goal", { title: short[1]! }));
+    const late = PLEDGE_LATE_NOTE.exec(memo);
+    if (late) return named(t('Pledge returned: {title} had already reached its goal', { title: late[1]! }));
+    // Beans into a hold under a note no deal writes: a pledge, in the member's own words or the node's stock ones.
+    if (!row.incoming && memo && !DEAL_NOTE.test(memo)) return named(t('Pledge to a project'), PLEDGE_DEFAULT_NOTES.has(memo) ? '' : memo);
+    return { ...ledgerDealRowName({ flow: row.incoming ? 'back-to-you' : 'into-trust' }), note: '' };
+}
+
+/** The listing a Ledger row's note names, and the note's words on either side of it. */
+export interface LedgerNoteListing { id: string; before: string; after: string }
+
+/**
+ * The listing a row's note names, or null. The one place an id is read out of a note: a Market deal's own note names its
+ * listing, and so may a note between two people. An id in any other note is something else's (a purchase in another
+ * community carries its settlement's key), and a door made of it opens a listing that doesn't exist.
+ */
+export function ledgerNoteListing(row: Pick<LedgerRowFacts, 'account' | 'memo'>): LedgerNoteListing | null {
+    const account = row.account || '';
+    const memo = row.memo || '';
+    if (account === 'COMMONS_POOL' || account.startsWith('bridge_')) return null;
+    if (account.startsWith('escrow_') && (OTHER_COMMUNITY_HOLD.test(account) || !DEAL_NOTE.test(memo))) return null;
+    const found = NOTE_ID.exec(memo);
+    if (!found || found[1]) return null;
+    const id = found[2]!;
+    return { id, before: memo.slice(0, found.index), after: memo.slice(found.index + id.length) };
 }
 
 // ── Home's month line (§2.9) ─────────────────────────────────────────────────────────────────────────────────────

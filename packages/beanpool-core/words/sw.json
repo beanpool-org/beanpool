@@ -229,12 +229,9 @@
   },
   "BeanPool is neighbours helping neighbours. You offer what you can do or spare, and ask for what you need.": "BeanPool ni majirani wanaosaidiana. Unatoa kile unachoweza kufanya au ulicho nacho cha ziada, na unaomba unachohitaji.",
   "Beans count help given and received. Everyone starts at zero, and zero is a fine place to be: it means you've given as much as you've got.": "Maharagwe huhesabu msaada uliotolewa na kupokelewa. Kila mtu huanzia sifuri, na sifuri ni mahali pazuri: inamaanisha umetoa kiasi sawa na ulichopokea.",
-  "A rough guide: 40 Beans is about an hour of someone's time. You and the other person agree the real price.": "Mwongozo wa makadirio: Maharagwe 40 ni takriban saa moja ya muda wa mtu. Wewe na mtu mwingine mnakubaliana bei halisi.",
   "Your 12 words are the key to your account, and there is no password. Write them on paper and keep it safe: nobody can reset them for you.": "Maneno yako 12 ndio ufunguo wa akaunti yako, na hakuna nenosiri. Yaandike kwenye karatasi na uyaweke salama: hakuna anayeweza kuyarejesha kwa ajili yako.",
   "The Map shows what's near you: green pins are Offers, orange are Needs, purple are events. Your own pin can sit near your home rather than on it.": "Ramani inaonyesha kilicho karibu nawe: pini za kijani ni Ofa, za chungwa ni Mahitaji, za zambarau ni matukio. Pini yako inaweza kuwa karibu na nyumbani badala ya juu yake kabisa.",
   "A chat with one person is locked end to end, so your community's server can't read it. Group, event and enterprise chats are not locked.": "Gumzo na mtu mmoja limefungwa mwanzo hadi mwisho, hivyo seva ya jumuiya yako haiwezi kulisoma. Mazungumzo ya kikundi, tukio na mradi hayajafungwa hivyo.",
-  "When a deal is agreed, the buyer's Beans are held until the job is done and confirmed. If a deal gets stuck, an admin can step in.": "Makubaliano yakifikiwa, maharagwe ya mnunuzi hushikiliwa hadi kazi ikamilike na kuthibitishwa. Makubaliano yakikwama, msimamizi anaweza kuingilia kati.",
-  "You can go below zero: your credit line opens with your first finished trade and grows as you trade with more people. Being below zero costs nothing.": "Unaweza kwenda chini ya sifuri: kikomo chako cha mkopo hufunguka na biashara yako ya kwanza iliyokamilika na huongezeka unavyofanya biashara na watu wengi zaidi. Kuwa chini ya sifuri hakugharimu chochote.",
   "Levels are badges for the trust you build by trading: Newcomer, Resident, Steward, Elder. A level is recognition, not permission: every member can post, trade and vote.": "Viwango ni beji za uaminifu unaojenga kwa kufanya biashara: Mgeni, Mkazi, Msimamizi, Mzee. Kiwango ni utambuzi, si ruhusa: kila mwanachama anaweza kutangaza, kufanya biashara na kupiga kura.",
   "Neighbours trade in a local community, with its own Beans. Find one near you on Home and ask to join: any member there can let you in.": "Majirani hufanya biashara katika jumuiya ya eneo, yenye maharagwe yake yenyewe. Tafuta iliyo karibu nawe kwenye Nyumbani na uombe kujiunga: mwanachama yeyote huko anaweza kukukaribisha.",
   "Know someone who'd fit in? Invite them from Chat, People, Invites: an invite works once and lasts 30 days.": "Unamfahamu mtu anayefaa? Mwalike kutoka Gumzo, Watu, Mialiko: mwaliko hufanya kazi mara moja na hudumu siku 30.",
@@ -792,7 +789,6 @@
   "Taken up by someone else for now.": "Mtu mwingine amechukua kwa sasa.",
   "You've had this before · done {date}": "Umewahi kupata hiki · kilikamilika {date}",
   "⭐ Review": "⭐ Maoni",
-  "Transferring {amount} to {name}": "Inahamisha {amount} kwenda kwa {name}",
   "That deal is done.": "Mkataba huo umekamilika.",
   "That request was declined.": "Ombi hilo limekataliwa.",
   "That deal was cancelled.": "Mkataba huo umeghairiwa.",
@@ -884,9 +880,7 @@
   "A figure is held back when fewer than {n} people are behind it, or fewer than {n} people separate the two columns.": "Nambari huzuiwa ikiwa watu walio nyuma yake ni chini ya {n}, au ikiwa tofauti kati ya safu mbili ni chini ya watu {n}.",
   "First trades go up in steps of {n}, so the number never points at one person.": "Biashara za kwanza hupanda kwa hatua za {n}, ili nambari isimwonyeshe mtu mmoja kamwe.",
   "{n} at this spot": "{n} mahali hapa",
-  "Your balance and your trades are private. If your community has a rule on when the admins can see a balance, it's under How this community works.": "Salio lako na biashara zako ni za faragha. Ikiwa jumuiya yako ina kanuni kuhusu lini wasimamizi wanaweza kuona salio, iko kwenye Jinsi jumuiya hii inavyofanya kazi.",
   "How this community works": "Jinsi jumuiya hii inavyofanya kazi",
-  "**Confirmed members** can owe up to {amount} Beans (the known floor)": "**Wanachama waliothibitishwa** wanaweza kudaiwa hadi maharagwe {amount} (kikomo kinachojulikana)",
   "The admins also keep a list of confirmed members who owe more than half their credit line, or are in debit and haven't made a sale for {days}.": "Wasimamizi pia huweka orodha ya wanachama waliothibitishwa wanaodaiwa zaidi ya nusu ya kikomo chao cha mkopo, au walio na deni ambao hawajauza chochote kwa {days}.",
   "The admins also keep a list of confirmed members who owe more than {pct}% of their credit line, or are in debit and haven't made a sale for {days}.": "Wasimamizi pia huweka orodha ya wanachama waliothibitishwa wanaodaiwa zaidi ya {pct}% ya kikomo chao cha mkopo, au walio na deni ambao hawajauza chochote kwa {days}.",
   "The line of {pct}% applies from {date}.": "Kikomo cha {pct}% kinatumika kuanzia {date}.",
@@ -1016,8 +1010,6 @@
   "The first time, Android asks you to let your browser install apps. Allow it in the settings that open, then go back.": "Mara ya kwanza, Android inakuomba uruhusu kivinjari chako kusakinisha programu. Ruhusu kwenye mipangilio itakayofunguka, kisha rudi nyuma.",
   "Confirm the install. If BeanPool is already on your phone, Android calls it an update. Then open BeanPool.": "Thibitisha usakinishaji. Ikiwa BeanPool tayari iko kwenye simu yako, Android inaita hii sasisho. Kisha fungua BeanPool.",
   "This file is signed with the same key as BeanPool on Google Play. The SHA-256 fingerprint of its certificate is:": "Faili hili limetiwa sahihi kwa ufunguo uleule wa BeanPool kwenye Google Play. Alama ya kidole ya SHA-256 ya cheti chake ni:",
-  "**Beans:** off — no prices, no credit here": "**Maharagwe:** yamezimwa — hakuna bei, hakuna mkopo hapa",
-  "**Beans:** on — trades, credit and the Commons": "**Maharagwe:** yamewashwa — biashara, mkopo na Mali za Pamoja",
   "**Decisions:** members vote; anyone who has completed a trade, and the admins, can propose": "**Maamuzi:** wanachama hupiga kura; yeyote aliyekamilisha biashara, na wasimamizi, wanaweza kupendekeza",
   "**Decisions:** off — the moderators look after this community": "**Maamuzi:** yamezimwa — wasimamizi wanaitunza jumuiya hii",
   "**Joining:** any member can invite someone; nobody can ask to join": "**Kujiunga:** mwanachama yeyote anaweza kumwalika mtu; hakuna anayeweza kuomba kujiunga",
@@ -1096,8 +1088,6 @@
   "Basil\u0004tag": "Mrihani",
   "Baskets\u0004tag": "Vikapu",
   "Batteries\u0004tag": "Betri",
-  "Beans off": "Maharagwe yamezimwa",
-  "Beans on": "Maharagwe yamewashwa",
   "Bedding and linen\u0004tag": "Matandiko na shuka",
   "Beds\u0004tag": "Vitanda",
   "Beds and growing\u0004tag": "Vitanda na kilimo",
@@ -1372,7 +1362,6 @@
   "Horses\u0004tag": "Farasi",
   "Hot water\u0004tag": "Maji ya moto",
   "House sitting\u0004tag": "Kulinda nyumba",
-  "How it works: {join} · {beans} · {votes} · {knocks}": "Jinsi inavyofanya kazi: {join} · {beans} · {votes} · {knocks}",
   "How to get back in": "Jinsi ya kurudi ndani",
   "I asked to be told when a community started here.": "Niliomba kuambiwa jumuiya itakapoanza hapa.",
   "I have an invite": "Nina mwaliko",
@@ -1903,17 +1892,9 @@
   "Your tools": "Zana zako",
   "Zucchini": "Zukini",
   "Zucchini\u0004tag": "Zukini",
-  "any member invites": "mwanachama yeyote anaalika",
-  "anyone joins": "yeyote anajiunga",
   "from {community}": "kutoka {community}",
   "northern hemisphere": "nusutufe ya kaskazini",
-  "only admins invite": "wasimamizi pekee huwaalika",
-  "paused": "imesitishwa",
-  "requests to join off": "maombi ya kujiunga yamezimwa",
-  "requests to join on": "maombi ya kujiunga yamewashwa",
   "southern hemisphere": "nusutufe ya kusini",
-  "votes off": "kura zimezimwa",
-  "votes on": "kura zimewashwa",
   "{area}, within about {km} km": "{area}, ndani ya takriban km {km}",
   "{from} to {to} weeks": "wiki {from} hadi {to}",
   "{from} · {door}": "{from} · {door}",
@@ -2440,10 +2421,6 @@
     "one": "{count} × {price} = maharagwe {n}",
     "other": "{count} × {price} = maharagwe {n}"
   },
-  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
-    "one": "Maharagwe {n} yanawekwa kwa amana sasa. {name} atapokea {net} utakapoyatoa (1.5% huenda kwa jumuiya).",
-    "other": "Maharagwe {n} yanawekwa kwa amana sasa. {name} atapokea {net} utakapoyatoa (1.5% huenda kwa jumuiya)."
-  },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
     "one": "Baki ni {n} tu sasa. Chagua {n} au chini.",
     "other": "Baki ni {n} tu sasa. Chagua {n} au chini."
@@ -2505,14 +2482,6 @@
   "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "one": "Moja moja, {count} ni maharagwe {n}. Bei ya zote haiwezi kuwa juu zaidi ya hiyo.",
     "other": "Moja moja, {count} ni maharagwe {n}. Bei ya zote haiwezi kuwa juu zaidi ya hiyo."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
-    "one": "1.5% huenda kwa jumuiya. Unapokea maharagwe {n} kwa kila kimoja.",
-    "other": "1.5% huenda kwa jumuiya. Unapokea maharagwe {n} kwa kila kimoja."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
-    "one": "1.5% huenda kwa jumuiya. Unapokea maharagwe {n} kwa kila kimoja, au maharagwe {all} kwa zote.",
-    "other": "1.5% huenda kwa jumuiya. Unapokea maharagwe {n} kwa kila kimoja, au maharagwe {all} kwa zote."
   },
   "Say how many you have: a whole number from 1 to {max}.": "Sema una ngapi: nambari kamili kutoka 1 hadi {max}.",
   "A price for all of them needs 2 or more.": "Bei ya zote inahitaji 2 au zaidi.",
@@ -3088,7 +3057,6 @@
   "Beans held in trust.": "Maharagwe yameshikiliwa kwa amana.",
   "Payment of Beans released to the provider.": "Malipo ya maharagwe yametolewa kwa mtoa huduma.",
   "Payment of Beans released to you.": "Malipo ya maharagwe yametolewa kwako.",
-  "Trust hold cancelled and funds refunded.": "Uzuiaji wa amana umeghairiwa na fedha zimerejeshwa.",
   "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "Maharagwe {n} yameshikiliwa kwa amana.",
     "other": "Maharagwe {n} yameshikiliwa kwa amana."
@@ -3119,7 +3087,7 @@
   "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received": "{name} · {whatFor} · maharagwe {n} · imelipwa {date} · maharagwe {net} yamepokewa",
   "{name} · {whatFor} · {n} Beans · expired, not paid": "{name} · {whatFor} · maharagwe {n} · muda umeisha, haijalipwa",
   "{name} · {whatFor} · {n} Beans · withdrawn": "{name} · {whatFor} · maharagwe {n} · imeondolewa",
-  "🧾 Bill from {name}": "🧾 Bili kutoka kwa {name}",
+  "📃 Bill from {name}": "📃 Bili kutoka kwa {name}",
   "{n} Beans": "Maharagwe {n}",
   "About: {title} ›": "Kuhusu: {title} ›",
   "Sent {date} · waits until {until}": "Imetumwa {date} · inasubiri hadi {until}",
@@ -3136,7 +3104,7 @@
   "Post an Offer to open your credit line, then you can pay this.": "Chapisha Ofa ili kufungua kikomo chako cha mkopo, kisha unaweza kulipa hili.",
   "A first bill from someone can only be paid with Beans you hold. You hold {held}. Earn Beans by selling or helping: post an Offer. The bill waits until {date}.": "Bili ya kwanza kutoka kwa mtu inaweza kulipwa tu kwa maharagwe uliyo nayo. Unashikilia {held}. Chuma maharagwe kwa kuuza au kusaidia: chapisha Ofa. Bili inasubiri hadi {date}.",
   "You need {n} Beans to pay this. Earn Beans by selling or helping: post an Offer. The bill waits until {date}.": "Unahitaji maharagwe {n} ili kulipa hili. Chuma maharagwe kwa kuuza au kusaidia: chapisha Ofa. Bili inasubiri hadi {date}.",
-  "🧾 Bill": "🧾 Bili",
+  "📃 Bill": "📃 Bili",
   "{name} sent you a bill: {whatFor} · {n} Beans. You choose whether to pay.": "{name} amekutumia bili: {whatFor} · maharagwe {n}. Unachagua kama kulipa.",
   "Bill from {name}: {whatFor} · {n} Beans": "Bili kutoka kwa {name}: {whatFor} · maharagwe {n}",
   "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans": "Bili kutoka kwa {name}, ambaye hujawahi kufanya naye makubaliano: {whatFor} · maharagwe {n}",
@@ -3948,6 +3916,7 @@
   "Block {name}": "Mzuie {name}",
   "Unblock {name}": "Ondoa kizuizi kwa {name}",
   "Approve and hold in trust": "Idhinisha na ushikilie kwa amana",
+  "Approve": "Idhinisha",
   "Cancel deal": "Ghairi makubaliano",
   "{n} hour|{n} hours": {
     "one": "saa {n}",
@@ -3973,9 +3942,126 @@
     "one": "Biashara {n}",
     "other": "Biashara {n}"
   },
+  "How Beans work": "Jinsi Maharagwe yanavyofanya kazi",
+  "More in the guide ›": "Zaidi katika mwongozo ›",
+  "How Beans work ›": "Jinsi Maharagwe yanavyofanya kazi ›",
+  "Beans are a record of help.": "Maharagwe ni rekodi ya msaada.",
+  "You earn Beans when you help someone. You spend them when someone helps you. They are not money from a bank, and everyone starts at zero.": "Unapata Maharagwe unapomsaidia mtu. Unayatumia mtu anapokusaidia. Si pesa za benki, na kila mtu huanzia sifuri.",
+  "That is a rough guide. The two of you agree the price.": "Huo ni mwongozo wa makadirio. Ninyi wawili mnakubaliana bei.",
+  "Held in trust.": "Yameshikiliwa.",
+  "In a deal, the buyer's Beans are held in trust until the job is done. Then they go to the seller.": "Katika makubaliano, maharagwe ya mnunuzi hushikiliwa hadi kazi ikamilike. Kisha yanaenda kwa muuzaji.",
+  "Below zero is fine.": "Kuwa chini ya sifuri ni sawa.",
+  "A credit line lets you spend before you earn. Owing costs nothing: there is no interest.": "Kikomo cha mkopo hukuruhusu kutumia kabla ya kupata. Kudaiwa hakugharimu: hakuna riba.",
+  "Share one Offer.": "Shiriki Toleo moja.",
+  "Someone here can give you credit. It is yours to use once you have shared one Offer. You earn more credit by trading.": "Mtu hapa anaweza kukupa mkopo. Unaweza kuutumia ukishashiriki Toleo moja. Unapata mkopo zaidi kwa kufanya biashara.",
+  "The Commons.": "Mali za Pamoja.",
+  "A small fee on each sale, and a monthly fee on Beans held above {free}, go to the Commons: the pool your community shares.": "Ada ndogo kwa kila mauzo, na ada ya kila mwezi kwa Maharagwe yanayozidi {free}, huenda kwa Mali za Pamoja: hazina ambayo jumuiya yako inashiriki.",
+  "You can go below zero: that is your credit line. Credit someone gave you is yours to use once you have shared one Offer, and you earn more by trading. Being below zero costs nothing.": "Unaweza kwenda chini ya sifuri: hicho ni kikomo chako cha mkopo. Mkopo uliopewa hutumika ukishashiriki Toleo, na unapata zaidi kwa biashara. Haugharimu chochote.",
+  "When a deal is agreed, the buyer's Beans are held in trust until the job is done and confirmed. If a deal gets stuck, an admin can step in.": "Makubaliano yakifikiwa, maharagwe ya mnunuzi hushikiliwa hadi kazi ikamilike na kuthibitishwa. Makubaliano yakikwama, msimamizi anaweza kuingilia kati.",
+  "**Beans:** people here trade in Beans. There is credit, and a Commons.": "**Maharagwe:** hapa watu hufanya biashara kwa Maharagwe. Kuna mkopo, na Mali za Pamoja.",
+  "**Beans:** not used here. No prices and no credit.": "**Maharagwe:** hayatumiki hapa. Hakuna bei wala mkopo.",
+  "Who can join, Beans, decisions": "Nani anaweza kujiunga, Maharagwe, maamuzi",
+  "About {n} Bean for an hour's help.|About {n} Beans for an hour's help.": {
+    "one": "Takriban Haragwe {n} kwa saa moja ya msaada.",
+    "other": "Takriban Maharagwe {n} kwa saa moja ya msaada."
+  },
+  "A rough guide: {n} Bean is about an hour of someone's time. You and the other person agree the real price.|A rough guide: {n} Beans is about an hour of someone's time. You and the other person agree the real price.": {
+    "one": "Mwongozo wa makadirio: Haragwe {n} ni takriban saa moja ya muda wa mtu. Wewe na mtu mwingine mnakubaliana bei halisi.",
+    "other": "Mwongozo wa makadirio: Maharagwe {n} ni takriban saa moja ya muda wa mtu. Wewe na mtu mwingine mnakubaliana bei halisi."
+  },
+  "**Confirmed members** get a credit line of {amount} Bean.|**Confirmed members** get a credit line of {amount} Beans.": {
+    "one": "**Wanachama waliothibitishwa** wanapata kikomo cha mkopo cha Haragwe {amount}.",
+    "other": "**Wanachama waliothibitishwa** wanapata kikomo cha mkopo cha Maharagwe {amount}."
+  },
+  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Biashara zako ni za faragha. Wanaotoa mkopo hapa (wamiliki, wasimamizi na wadhamini) wanaweza kuona salio lako na kikomo chako cha mkopo, na kila kutazama kunarekodiwa.",
+  "Market deal: {title}": "Makubaliano ya Sokoni: {title}",
+  "Market deal": "Makubaliano ya Sokoni",
+  "Sent back to you: {title}": "Imerudishwa kwako: {title}",
+  "{name} paid you: {title}": "{name} amekulipa: {title}",
+  "The buyer paid you: {title}": "Mnunuzi amekulipa: {title}",
+  "Held in trust: {title} (for {name})": "Imeshikiliwa kwa amana: {title} (kwa {name})",
+  "Paid {name}: {title}": "Umemlipa {name}: {title}",
+  "Held, then sent back: {title}": "Ilishikiliwa, kisha ikarudishwa: {title}",
+  "the seller": "muuzaji",
+  "🤝 Held in trust": "🤝 Imeshikiliwa kwa amana",
+  "When Beans are held in trust, released or sent back": "Maharagwe yanaposhikiliwa kwa amana, yanapoachiliwa au kurudishwa",
+  "Beans held in trust, released or in dispute": "Maharagwe yaliyoshikiliwa kwa amana, yaliyoachiliwa au yenye mzozo",
+  "The {rate} market fee goes to the Commons.": "Ada ya soko ya {rate} inaenda kwenye Mali za Pamoja.",
+  "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "{name} akikubali, Maharagwe {n} yako yanashikiliwa kwa amana hadi useme kazi imekamilika. Kisha {name} anapata {net}. Ada ya soko ya {rate} inaenda kwenye Mali za Pamoja.",
+    "other": "{name} akikubali, Maharagwe {n} yako yanashikiliwa kwa amana hadi useme kazi imekamilika. Kisha {name} anapata {net}. Ada ya soko ya {rate} inaenda kwenye Mali za Pamoja."
+  },
+  "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
+    "one": "🤝 Maharagwe {n} yameshikiliwa kwa amana",
+    "other": "🤝 Maharagwe {n} yameshikiliwa kwa amana"
+  },
+  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+    "one": "Maharagwe {n} yameshikiliwa kwa amana kama malipo ya {units}.",
+    "other": "Maharagwe {n} yameshikiliwa kwa amana kama malipo ya {units}."
+  },
+  "{n} Bean is held in trust.|{n} Beans are held in trust.": {
+    "one": "Maharagwe {n} yameshikiliwa kwa amana.",
+    "other": "Maharagwe {n} yameshikiliwa kwa amana."
+  },
+  "You asked for {n} Bean. After the {rate} market fee you get {net}.|You asked for {n} Beans. After the {rate} market fee you get {net}.": {
+    "one": "Uliomba Maharagwe {n}. Baada ya ada ya soko ya {rate} unapata {net}.",
+    "other": "Uliomba Maharagwe {n}. Baada ya ada ya soko ya {rate} unapata {net}."
+  },
+  "Releasing {n} Bean to {name}|Releasing {n} Beans to {name}": {
+    "one": "Inaachilia Maharagwe {n} kwa {name}",
+    "other": "Inaachilia Maharagwe {n} kwa {name}"
+  },
+  "After the {rate} market fee you get {n} Bean.|After the {rate} market fee you get {n} Beans.": {
+    "one": "Baada ya ada ya soko ya {rate} unapata Maharagwe {n}.",
+    "other": "Baada ya ada ya soko ya {rate} unapata Maharagwe {n}."
+  },
+  "After the {rate} market fee, the person who helps you gets {n} Bean.|After the {rate} market fee, the person who helps you gets {n} Beans.": {
+    "one": "Baada ya ada ya soko ya {rate}, anayekusaidia anapata Maharagwe {n}.",
+    "other": "Baada ya ada ya soko ya {rate}, anayekusaidia anapata Maharagwe {n}."
+  },
+  "{n} Bean is held in trust now. {name} gets {net} when you release it. The {rate} market fee goes to the Commons.|{n} Beans are held in trust now. {name} gets {net} when you release them. The {rate} market fee goes to the Commons.": {
+    "one": "Maharagwe {n} yanashikiliwa kwa amana sasa. {name} anapata {net} unapoyaachilia. Ada ya soko ya {rate} inaenda kwenye Mali za Pamoja.",
+    "other": "Maharagwe {n} yanashikiliwa kwa amana sasa. {name} anapata {net} unapoyaachilia. Ada ya soko ya {rate} inaenda kwenye Mali za Pamoja."
+  },
+  "After the {rate} market fee you get {n} Bean for each one.|After the {rate} market fee you get {n} Beans for each one.": {
+    "one": "Baada ya ada ya soko ya {rate} unapata Maharagwe {n} kwa kila moja.",
+    "other": "Baada ya ada ya soko ya {rate} unapata Maharagwe {n} kwa kila moja."
+  },
+  "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
+    "one": "Baada ya ada ya soko ya {rate} unapata Maharagwe {n} kwa kila moja, au Maharagwe {all} kwa zote.",
+    "other": "Baada ya ada ya soko ya {rate} unapata Maharagwe {n} kwa kila moja, au Maharagwe {all} kwa zote."
+  },
+  "The Commons": "Mali za Pamoja",
+  "Another community": "Jumuiya nyingine",
+  "Purchase in another community": "Ununuzi katika jumuiya nyingine",
+  "Pledge returned: the project was cancelled": "Ahadi imerudishwa: mradi umefutwa",
+  "Pledges to the project": "Ahadi kwa mradi",
+  "Pledge returned: {title} didn't reach its goal": "Ahadi imerudishwa: {title} haukufikia lengo lake",
+  "Pledge returned: {title} had already reached its goal": "Ahadi imerudishwa: {title} ulikuwa umeshafikia lengo lake",
+  "Pledge to a project": "Ahadi kwa mradi fulani",
   "This one is free. No Beans move.": "Hiki ni bure. Hakuna maharagwe yanayohamishwa.",
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Unalipa maharagwe {n}. Yanashikiliwa kwa amana hadi useme kazi imekamilika. Kisha {name} anapokea {net}. Ada ya soko ya {rate} huenda kwenye Mali za Pamoja.",
     "other": "Unalipa maharagwe {n}. Yanashikiliwa kwa amana hadi useme kazi imekamilika. Kisha {name} anapokea {net}. Ada ya soko ya {rate} huenda kwenye Mali za Pamoja."
-  }
+  },
+  "{rate}%": "{rate}%",
+  "The Beans are held in trust when you confirm.": "Maharagwe yanashikiliwa kwa amana unapothibitisha.",
+  "The Beans are held in trust when {name} says yes.": "Maharagwe yanashikiliwa kwa amana {name} anapokubali.",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "Hakuna kinachoshikiliwa hadi {name} akubali. Kisha ada inashikiliwa kwa amana hadi uiachilie, baada ya kurudishwa. Ada ya soko ya {rate} inaenda kwenye Mali za Pamoja.",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Hakuna kinachoshikiliwa hadi {name} akubali. Kisha Maharagwe {n} yanashikiliwa kwa amana. Baada ya kurudishwa, unayaachilia na {name} anapata {net}. Ada ya soko ya {rate} inaenda kwenye Mali za Pamoja.",
+    "other": "Hakuna kinachoshikiliwa hadi {name} akubali. Kisha Maharagwe {n} yanashikiliwa kwa amana. Baada ya kurudishwa, unayaachilia na {name} anapata {net}. Ada ya soko ya {rate} inaenda kwenye Mali za Pamoja."
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Fanya mlichokubaliana, kisha mwombe {name} aachilie maharagwe. Baada ya ada ya soko ya {rate} unapata {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Fanya mlichokubaliana, kisha mwombe {name} aachilie maharagwe.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Bure kuazima. Hakuna kinachozuiliwa: mkopeshaji anakubali kwanza.",
+  "If this post still shows here, you have not had your Beans yet.": "Ikiwa chapisho hili bado linaonekana hapa, bado hujapata maharagwe yako.",
+  "Cancel this deal? It is free, so no Beans move.": "Ghairi makubaliano haya? Ni bure, kwa hivyo hakuna maharagwe yanayohamishwa.",
+  "Deal cancelled. It was free, so no Beans moved.": "Makubaliano yameghairiwa. Yalikuwa ya bure, kwa hivyo hakuna maharagwe yaliyohamishwa.",
+  "Cancel this deal? The Beans held in trust go back to you.": "Ghairi makubaliano haya? Maharagwe yaliyoshikiliwa kwa amana yanarudi kwako.",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "Ghairi makubaliano haya? Maharagwe yaliyoshikiliwa kwa amana yanarudi kwa {name}.",
+  "Deal cancelled. The Beans went back to you.": "Makubaliano yameghairiwa. Maharagwe yamerudi kwako.",
+  "Deal cancelled. The Beans went back to {name}.": "Makubaliano yameghairiwa. Maharagwe yamerudi kwa {name}.",
+  "the buyer": "mnunuzi"
 }

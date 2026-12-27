@@ -16,6 +16,7 @@ import { LedgerPage } from './LedgerPage';
 import type { BeanPoolIdentity } from '../lib/identity';
 import { getBalance, getMembers, getTransactions, sendTransfer, request } from '../lib/api';
 import { forgetRecentLookups } from '../lib/members-on-demand';
+import { communityInfoOnce } from '../lib/visitor-lobby-gate';
 
 vi.mock('../lib/sync', () => ({ onSyncActivity: vi.fn(() => () => {}) }));
 vi.mock('../components/CommonsInfoModal', () => ({ CommonsInfoModal: () => null }));
@@ -294,7 +295,8 @@ describe('a received row reads what arrived (owed web walk, 25 Dec 2026, Also se
         vi.mocked(getTransactions).mockResolvedValue([SENT, PAYOUT] as any);
         vi.mocked(getBalance).mockResolvedValue(balanceOf(49));
         await openWallet();
-        await screen.findByText('trust payout');
+        // The payout's row, by its name: a hold's row with no deal held reads "Market deal", with no line from the node's note.
+        await screen.findByText('Market deal');
         // Each row's figure (a <p> beside its note); the big balance above is a <span>.
         const rows = Array.from(document.querySelectorAll('p.text-lg.font-mono')).map(n => n.textContent?.replace(/\s+/g, ''));
         expect(rows).toEqual(['−0.50', '+0.99']);
@@ -304,7 +306,7 @@ describe('a received row reads what arrived (owed web walk, 25 Dec 2026, Also se
         const fee = screen.getByTestId('ledger-row-fee');
         expect(fee).toHaveClass('basis-full');
         expect(fee.parentElement).toHaveClass('flex-wrap');
-        expect(fee.parentElement?.contains(screen.getByText('trust payout'))).toBe(true);
+        expect(fee.parentElement?.contains(screen.getByText('Market deal'))).toBe(true);
     });
 });
 
@@ -366,6 +368,41 @@ describe('an unread standing is never 0 and never a level (re-walk of 26 Dec 202
             else expect(text('ledger-level-badge'), 'the header badge stays on the Wallet tab').toBe('🏛️Steward');
         });
     }
+});
+
+describe('How Beans work at the Wallet\'s foot (DESIGN-money-words §2.5)', () => {
+    it('is a quiet door, shut until tapped; "More in the guide ›" opens the guide\'s page', async () => {
+        const onNavigate = vi.fn();
+        render(<LedgerPage identity={identity} isMember={true} onNavigate={onNavigate} />);
+        await waitFor(() => expect(getMembers).toHaveBeenCalled());
+        fireEvent.click(await screen.findByRole('button', { name: /Wallet/ }));
+        const door = await screen.findByTestId('ledger-how-beans');
+        expect(door).toHaveTextContent('How Beans work ›');
+        expect(screen.queryByTestId('how-beans-sheet')).toBeNull();
+        fireEvent.click(door);
+        const sheet = screen.getByRole('dialog', { name: 'How Beans work' });
+        expect(within(sheet).getByTestId('how-beans-held')).toHaveTextContent("Held in trust.In a deal, the buyer's Beans are held in trust");
+        fireEvent.click(screen.getByTestId('how-beans-more'));
+        expect(onNavigate).toHaveBeenCalledWith('guide', 'how-it-works');
+        expect(screen.queryByTestId('how-beans-sheet')).toBeNull();
+    });
+
+    it.each([
+        ['deals off: no "Held in trust."', { beans: true, escrow: false }, true],
+        ['Beans off: no door', { beans: false, escrow: false }, false],
+    ])('%s', async (_what, features, offered) => {
+        vi.mocked(communityInfoOnce).mockResolvedValue({ profile: 'local', features } as any);
+        await openWallet();
+        if (!offered) {
+            await waitFor(() => expect(getTransactions).toHaveBeenCalled());
+            await settle();
+            expect(screen.queryByTestId('ledger-how-beans')).toBeNull();
+            return;
+        }
+        fireEvent.click(await screen.findByTestId('ledger-how-beans'));
+        expect(screen.queryByTestId('how-beans-held')).toBeNull();
+        expect(screen.getByTestId('how-beans-offer')).toBeInTheDocument();
+    });
 });
 
 describe('the hours under the credit line are worked from the credit line, never the balance (sweep W17, 23 Dec 2026)', () => {

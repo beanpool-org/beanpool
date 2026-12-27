@@ -52,6 +52,7 @@ import { GIFT_THANKED_EVENT, useGiftIdeas } from '../../components/GiftSheets';
 import { readPricingGuide } from '../../utils/starter-offers';
 import { CardSettingsSheet } from '../../components/home/CardSettingsSheet';
 import { CommunityShapeSheet } from '../../components/CommunityShapeSheet';
+import { HowBeansSheet } from '../../components/HowBeansSheet';
 import { FindCommunityBody } from '../../components/home/FindCommunityBody';
 import { LookAroundCard } from '../../components/LookAroundCard';
 import { lookingAroundHere } from '../../utils/look-around';
@@ -85,7 +86,9 @@ import { readGlobalHome } from '../../utils/community-directory';
 import { rememberedKnocks, knockStillAnswerable, withVisitCancelled, type RememberedKnock } from '../../utils/knock';
 import { getCachedNodeProfile, hiddenTabsFor } from '../../utils/node-profile';
 import { homeAccount, stillOnPhone, type HomeAccount } from '../../utils/home-account';
-import { fabClearanceDp, fabStepsAsideAny, type CardActionsAt } from '../../utils/fab-band';
+import { fabBottomDp, fabClearanceDp, fabStepsAsideAny, type CardActionsAt } from '../../utils/fab-band';
+import { FloatingAddButton } from '../../components/FloatingAddButton';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { anchorUrl, signedGet, signedPost } from '../../utils/node-post';
 import { cachedNodeRole } from '../../utils/node-admin';
 import { createConversationApi, fetchYourGroups, getConversations, getMarketplaceTransactions, getMyLinesWaiting, getMyPosts, getUnreadByConversation, groupKeyringFor, isKnownDmConversation, judgeHomeChatDmLines } from '../../utils/db';
@@ -212,6 +215,7 @@ export default function HomeScreen() {
     const { identity } = useIdentity();
     const lookingAround = useLookingAround();
     const { width: winW, height: winH, fontScale } = useWindowDimensions();
+    const insets = useSafeAreaInsets();
     const s = homeStyles(colors);
     const manage = useManageNode();
 
@@ -236,6 +240,8 @@ export default function HomeScreen() {
     const [local, setLocal] = useState<LocalNeeds | null>(null);
     const [menuFor, setMenuFor] = useState<HomeCardInstance | null>(null);
     const [shapeSheetOpen, setShapeSheetOpen] = useState(false);
+    // How Beans work (DESIGN-money-words §2.5): opened from the welcome tile's Beans line only.
+    const [howBeansOpen, setHowBeansOpen] = useState(false);
     // Arrange (DESIGN-home-arrange-in-place-fable.md): Home itself, its cards carrying their arrows and gone quiet.
     const [arranging, setArranging] = useState(false);
     /** The Home from before a Reset, while its "Home is back to how it started. Undo" line is up (§3); null: no line. */
@@ -518,9 +524,9 @@ export default function HomeScreen() {
     // the actions are measured in window coordinates, so the band is measured from it too. The window's height until measured.
     const sceneBottom = useRef<number | null>(null);
     const updateFab = useCallback(() => {
-        const aside = fabStepsAsideAny(regions.current.values(), scrollY.current, sceneBottom.current ?? winH);
+        const aside = fabStepsAsideAny(regions.current.values(), scrollY.current, sceneBottom.current ?? winH, insets.bottom);
         setFabAside(prev => (prev === aside ? prev : aside));
-    }, [winH]);
+    }, [winH, insets.bottom]);
     const measureScene = useCallback(() => {
         rootRef.current?.measureInWindow?.((_x, y, _w, h) => {
             if (h > 0 && sceneBottom.current !== y + h) { sceneBottom.current = y + h; updateFab(); }
@@ -1551,6 +1557,7 @@ export default function HomeScreen() {
                         }}
                         // Got it (and the band's ×) writes the tour record 'skipped': the record 1.4.7's Not now writes.
                         onGotIt={() => { closeTour(); void tourEnd('skipped'); }}
+                        onHowBeans={() => setHowBeansOpen(true)}
                     />
                 );
             }
@@ -1922,7 +1929,7 @@ export default function HomeScreen() {
                     // Off while a card is carried, so the list never takes the finger (the hold began with it still).
                     scrollEnabled={drag.scrollEnabled}
                     onContentSizeChange={(_w, h) => { drag.setContentHeight(h); setBandVersion(v => v + 1); }}
-                    contentContainerStyle={[st.content, { paddingBottom: fabClearanceDp(fontScale) }]}
+                    contentContainerStyle={[st.content, { paddingBottom: fabClearanceDp(fontScale, insets.bottom) }]}
                     // Off with it: Android's swipe-to-refresh wraps the list, ignores the list's own scrollEnabled and the drag's
                     // block, and would take a card carried down from the top (#2895 review).
                     refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onPull} enabled={drag.scrollEnabled} />}
@@ -2031,18 +2038,13 @@ export default function HomeScreen() {
 
                 {arrangeOn ? (
                     // Done takes the floating button's place, and never steps aside: it is the way out.
-                    <Pressable accessibilityRole="button" accessibilityLabel={t(ARRANGE_WORDS.done)} style={[st.fab, { backgroundColor: colors.action.fab }]} onPress={endArrange} testID="home-arrange-done">
+                    <Pressable accessibilityRole="button" accessibilityLabel={t(ARRANGE_WORDS.done)} style={[st.fab, { backgroundColor: colors.action.fab, bottom: fabBottomDp(insets.bottom) }]} onPress={endArrange} testID="home-arrange-done">
                         <Text style={{ color: colors.text.inverse, fontSize: 13, fontWeight: '800', letterSpacing: 0.5 }}>{t('Done')}</Text>
                     </Pressable>
                 ) : (
                     <>
                         {!fabAside && (
-                            <Pressable accessibilityRole="button" accessibilityLabel={t('Add a post')} style={[st.fab, { backgroundColor: colors.action.fab }]} onPress={() => setPostPicker(true)} testID="home-add-post">
-                                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                                    <Text style={{ color: colors.text.inverse, fontSize: 20, fontWeight: '400', marginTop: -2 }}>+</Text>
-                                    <Text style={{ color: colors.text.inverse, fontSize: 13, fontWeight: '800', letterSpacing: 0.5 }}>{t('ADD POST')}</Text>
-                                </View>
-                            </Pressable>
+                            <FloatingAddButton label={t('Add a post')} words={t('ADD POST')} onPress={() => setPostPicker(true)} testID="home-add-post" />
                         )}
                     </>
                 )}
@@ -2108,6 +2110,7 @@ export default function HomeScreen() {
                     visible={shapeSheetOpen}
                     onClose={() => setShapeSheetOpen(false)}
                 />
+                <HowBeansSheet visible={howBeansOpen} deals={answer?.features.escrow !== false} colors={colors} onClose={() => setHowBeansOpen(false)} />
                 {/* A member's first local community: bring their global listings (utils/bring-listings.ts). Then, with
                     nothing more on it, the listing they asked to join from (utils/listing-after-join.ts), once. */}
                 {!lookingAround && <BringListingsSheet onQuiet={openListingAfterJoin} />}

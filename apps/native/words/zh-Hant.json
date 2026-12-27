@@ -730,9 +730,6 @@
   "Filters": "篩選",
   "Filter by category": "依類別篩選",
   "Filter by distance": "依距離篩選",
-  "Filter by trust level": "依信任等級篩選",
-  "Show only listings that need no cash": "僅顯示無需現金的貼文",
-  "👥 All Groups & Public": "👥 所有群組與公開",
   "Dismiss": "關閉",
   "★ CUSTOMIZE INTERESTS": "★ 自訂興趣",
   "✕ HIDE": "✕ 隱藏",
@@ -796,7 +793,6 @@
   "Delete": "刪除",
   "Failed to delete post": "刪除貼文失敗",
   "Approved": "已核准",
-  "Funds locked in trust successfully.": "點數已成功鎖定在信任代管中。",
   "The chat could not be opened.": "無法開啟聊天。",
   "Offer declined": "已婉拒提供",
   "Your message wasn't sent. It's in the chat, ready to send again.": "訊息尚未送出。它已保留在聊天框中，隨時可以重試。",
@@ -830,25 +826,18 @@
   "CONFIRM ACTUAL UNITS WORKED": "確認實際工作單位",
   "Actual time worked": "實際工作時間",
   "e.g. {amount}": "例如 {amount}",
-  "Adjust the final time up or down if the scope changed. The final credits released will be calculated automatically.": "如果工作範圍有調整，請調整最終時間。最後撥付的信用額度將自動計算。",
   "Loading": "正在載入",
   "Trust transaction details are still loading. Please wait a moment and try again.": "代管交易詳細資訊仍在載入中。請稍候再試。",
   "Processing...": "正在處理...",
   "Release Beans": "撥付豆子",
   "✅ Release Beans": "✅ 撥付豆子",
   "⏳ Pending Release by {name}": "⏳ 等待 {name} 撥付",
-  "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "你是收款方。請完全依照約定履行項目，然後請付款方撥付信用額度。你將收到扣除 1.5% 交易手續費{owned}後的淨額（保留用於維持資金池平衡）。",
   "(100% community owned)": "（100% 社群所有）",
-  "Note: If this post is still visible here, you have not yet received your credits.": "備註：若此貼文仍顯示於此，代表你尚未收到信用額度。",
   "💬 Message {name}": "💬 發訊息給 {name}",
   "Cancels the transaction and returns the post to the market": "取消交易並將貼文放回市集",
-  "Cancel Transaction": "取消交易",
-  "Return post to the market?": "要將貼文放回市集嗎？",
   "No": "否",
-  "Yes, Cancel": "是，取消",
   "Already Updated": "已更新",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "此交易已在其他裝置上取消或完成。動態將自動重新整理。",
-  "❌ Cancel Trust Hold": "❌ 取消代管",
   "✅ Deal Completed": "✅ 交易已完成",
   "This deal has concluded successfully and credits have been processed on the Ledger.": "這筆交易已順利完成，信用額度已在帳本上記錄完畢。",
   "✏️ Edit Post": "✏️ 編輯貼文",
@@ -873,20 +862,12 @@
   "Activating…": "正在啟用…",
   "▶️ Activate Offer": "▶️ 啟用提供",
   "Deal Established": "交易已成立",
-  "You have committed {credits} credits ({hours} hours) to a Trust Wallet for this offer.": "你已為此提供向信任錢包預存了 {credits} 信用額度（{hours} 小時）。",
-  "You have committed {credits} credits to a Trust Wallet for this offer.": "你已為此提供向信任錢包預存了 {credits} 信用額度。",
-  "You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "你已申請透過滿足此需求賺取 {credits} 信用額度（{hours} 小時）（扣除 1.5% 交易手續費後實收 {net}）{owned}。",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "你已申請透過滿足此需求賺取 {credits} 信用額度（扣除 1.5% 交易手續費後實收 {net}）{owned}。",
   "Withdrawing...": "正在撤回...",
   "Withdraw Request": "撤回申請",
   "Accept this Offer?": "接受此提供？",
-  "🔒 Trust Wallet Protocol": "🔒 信任錢包協定",
-  "By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "繼續操作即表示你將 {credits} 信用額度預存至臨時信任錢包中。完成後，提供方將收到扣除 1.5% 交易手續費{owned}後的信用額度，費用用於資助公共資金池。",
-  "By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "繼續操作即表示你將已授權的信用額度預存至臨時信任錢包中。完成後，提供方將收到扣除 1.5% 交易手續費{owned}後的信用額度，費用用於資助公共資金池。",
   "TRUST COMMITMENT (HOURS)": "信任預存（小時）",
   "Trust commitment in hours": "以小時計算的信任預存",
   "Hours": "小時",
-  "Credits will be required upon approval.": "核准時需要存入信用額度。",
   "This post was already accepted or modified elsewhere. Refreshing your screen...": "此貼文已在其他地方被接受或修改。正在重新整理畫面...",
   "Confirm": "確認",
   "Finish your profile first": "請先設定你的個人檔案",
@@ -903,7 +884,6 @@
   "Offered to fulfill": "已提議協助",
   "💬 Message": "💬 發訊息",
   "Deny": "拒絕",
-  "Approve & Commit": "核准並預存",
   "★ Edit rating for {name}": "★ 修改對 {name} 的評價",
   "★ Rate {name}": "★ 評價 {name}",
   "Rate {n} star|Rate {n} stars": {
@@ -1091,13 +1071,6 @@
   "Skip for now": "暫時略過",
   "Updating rating...": "正在更新評價...",
   "Submitting rating...": "正在送出評價...",
-  "All Users": "所有使用者",
-  "Founding": "創始成員",
-  "Newcomers": "新人",
-  "Residents": "居民",
-  "Stewards": "總管",
-  "Elders": "長者",
-  "Filter by Trust Level": "依信任等級篩選",
   "Community Poll": "社群投票",
   "Event": "活動",
   "{title}: {description}": "{title}: {description}",
@@ -1133,9 +1106,6 @@
   "{n}km": "{n} 公里",
   "📍 Distance ▾": "📍 距離 ▾",
   "📍 {distance} ▾": "📍 {distance} ▾",
-  "🤝 Trust ▾": "🤝 信任 ▾",
-  "🫘 Beans only ✓": "🫘 僅限豆子 ✓",
-  "🫘 Beans only": "🫘 僅限豆子",
   "Beans only": "僅限豆子",
   "IN RETURN": "回饋要求",
   "Free, a swap, or ask": "免費、交換或面議",
@@ -1308,9 +1278,7 @@
   "Release {n} Bean to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
     "other": "要撥付 {n} 顆豆子給提供者嗎？此操作將無法變更。"
   },
-  "Cancel Deal": "取消交易",
   "Could not cancel.": "無法取消。",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "查看貼文",
   "Notice\u0004alert title": "通知",
   "Transaction details not found locally. Please try viewing the post.": "本機找不到交易詳細資訊。請嘗試查看貼文。",
@@ -1527,7 +1495,6 @@
   "Beans held in trust.": "豆子安全託管中。",
   "Payment of Beans released to you.": "豆子款項已撥付給你。",
   "Payment of Beans released to the provider.": "豆子款項已撥付給提供者。",
-  "Trust hold cancelled and funds refunded.": "代管已取消，款項已退還。",
   "🔒 This message couldn't be verified, so it isn't shown.": "🔒 此訊息無法驗證，因此未予顯示。",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ 此訊息未加密，因此 BeanPool 無法確認發送者身分。該訊息未予顯示。",
   "Shown out of the order it was written in.": "未按發送順序顯示。",
@@ -1766,7 +1733,6 @@
   "Public key copied to clipboard.": "公開金鑰已複製到剪貼簿。",
   "ACCOUNT & IDENTITY": "帳號與身分",
   "Re-run Setup": "重新執行設定",
-  "Update your name & photo, and how BeanPool works": "更新你的姓名和相片，以及 BeanPool 的運作方式",
   "Account Protection": "帳號保護",
   "Manage how you get back into your account": "管理找回並登入帳號的方式",
   "The Pulse community feed": "Pulse 社群動態",
@@ -1862,7 +1828,6 @@
   "Requests, approvals & rejections": "請求、核准與拒絕",
   "Marketplace activity notifications": "市集活動通知",
   "Held in Trust & System": "信任代管與系統",
-  "Credits held in trust, released, or disputed": "信用額度已代管、釋放或產生爭議",
   "Held in trust and system notifications": "信任代管與系統通知",
   "Event reminders": "活動提醒",
   "Before an event you are going to, or interested in, starts": "在你預計參加或感興趣的活動開始前",
@@ -2862,10 +2827,6 @@
   "This video could not play here.": "此影片無法在此處播放。",
   "Invite others to join": "邀請其他人加入",
   "Project Wallet": "專案錢包",
-  "Held in Trust": "信託託管中",
-  "Held in Trust: {title}": "信託託管中：{title}",
-  "Held in Trust: {title} (to {name})": "信託託管中：{title}（給 {name}）",
-  "Held in Trust: {title} (from {name})": "信託託管中：{title}（來自 {name}）",
   "Welcome. From day one you can browse, trade, receive credits and invite others — your first completed trade (or a community vouch) opens your credit line.": "歡迎。從第一天起，你就可以瀏覽、交易、接收信用額度並邀請他人 — 你的第一筆完成交易（或社群擔保）將開啟你的信用額度。",
   "Browse & trade the marketplace": "瀏覽市集並進行交易",
   "Receive credits": "接收信用額度",
@@ -3948,7 +3909,7 @@
   "Link your sign-in again": "重新連結你的登入方式",
   "A sign-in you had linked protected your old key, so it was removed. Link it again from this phone, so you can get back in if you lose it.": "你先前連結的登入方式是用於保護舊金鑰，因此已被移除。請從此手機重新連結，以便日後遺失手機時能找回帳號。",
   "Link my sign-in": "連結我的登入方式",
-  "🪪 An admin gave me a re-key code": "🪪 管理員給了我一組重新設定金鑰代碼",
+  "🎫 An admin gave me a re-key code": "🎫 管理員給了我一組重新設定金鑰代碼",
   "Lost your phone and your 12 words? An admin of your community checked it’s you and made a code. This phone takes over your account: your Beans, your name and your history.": "遺失了手機和 12 個助記詞？你社群的管理員已確認你本人身分並建立了代碼。此手機將接管你的帳號：包括你的豆子、名稱與歷史記錄。",
   "Scan the code on the admin’s screen": "掃描管理員螢幕上的代碼",
   "Its name or address": "其名稱或位址",
@@ -4390,7 +4351,7 @@
   "Go back to previous question": "返回上一題",
   "How you like to work": "你偏好的工作風格",
   "⚡ Quick Spark": "⚡ 快速火花",
-  "🧭 Deep Resonance": "🧭 深度共鳴",
+  "🎯 Deep Resonance": "🎯 深度共鳴",
   "✨ Your Working Style": "✨ 你的工作風格",
   "Close quiz modal": "關閉測驗視窗",
   "Community Working Style": "社群工作風格",
@@ -4414,7 +4375,7 @@
   "Saving archetype to profile": "正在儲存原型至個人檔案",
   "Done · Save to Profile": "完成 · 儲存至個人檔案",
   "Deepen with 27 Questions, approx 3 minutes": "透過 27 道題目深入評估，約 3 分鐘",
-  "🧭 Deepen with 27 Questions (~3 min)": "🧭 透過 27 題深入評估 (~3 分鐘)",
+  "🎯 Deepen with 27 Questions (~3 min)": "🎯 透過 27 題深入評估 (~3 分鐘)",
   "The people who run your community's server can open the copy of your account kept for your sign-in, because their server checks your sign-in. A stolen copy of the server's database can't, once the server has been updated for it.": "營運社群伺服器的人員可以解開為你的登入所保留的帳號複本，因為伺服器會驗證你的登入。在伺服器更新後，被盜取的伺服器資料庫複本將無法解開。",
   "If you would rather nobody but you could get in, use only your 12 words.": "如果你希望除了你之外無人能存取，請僅使用你的 12 個詞。",
   "BeanPool's key vault, a separate server outside any community, keeps the copy of your account that your sign-in opens. BeanPool can open these copies: for now one person, BeanPool's founder, looks after the vault, and it is moving to three people in different countries, two of whom must act together. The company that hosts it can read its memory while it runs. A court could order a copy opened, and anyone who takes over your sign-in account could get in.": "不屬於任何社群的獨立伺服器 BeanPool 金鑰庫保存著你登入開啟的帳號複本。BeanPool 可以解開這些複本：目前由 BeanPool 創辦人一人管理該保存庫，正逐步移交給不同國家的三人（需其中兩人共同操作）。主機代管公司可在伺服器運作時讀取其記憶體。法院可下令開啟複本，且任何掌控你登入帳號的人也都能登入。",
@@ -4580,13 +4541,6 @@
   "Price": "價格",
   "FREE": "免費",
   "Not sure what to charge? View the Community Pricing Guide": "不確定該訂多少價格？查看社群定價指南",
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "other": "1.5% 手續費：你將收到 {amount} 豆子。"
-  },
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "other": "1.5% 手續費：承接者將收到 {amount} 豆子。"
-  },
-  "1.5% transaction fee funds community projects & solvency.": "1.5% 交易手續費將用於資助社群專案與償付準備。",
   "Learn more ⓘ": "了解更多 ⓘ",
   "🔁 Repeatable — keep listing active for ongoing bookings": "🔁 可重複 — 保持刊登有效以持續接受預訂",
   "💸 Cash also needed — for fuel or materials": "💸 亦需現金 — 用於燃料或耗材",
@@ -4765,7 +4719,7 @@
   "💡 {label} {style}": "💡 {label} {style}",
   "How you work best:": "你最適合的工作方式：",
   "Take the longer 27 question quiz for a more accurate result": "進行更完整的 27 題測驗，獲得更精確的結果",
-  "🧭 More accurate": "🧭 更精確",
+  "🎯 More accurate": "🎯 更精確",
   "Retake community working style quiz": "重新進行社群工作風格測驗",
   "🔄 Retake": "🔄 重測",
   "Your Working Style": "你的工作風格",
@@ -5161,7 +5115,6 @@
   "Books: how it's going": "帳目：營運狀況",
   "Fee": "費用",
   "Free": "免費",
-  "Free to borrow. Nothing is held: the lender says yes first.": "免費借用。不扣留任何款項：須由出借人先同意。",
   "Go on": "繼續",
   "Go on to post": "繼續發布",
   "Go straight in and add what you keep.": "直接進入並新增你保存的物品。",
@@ -5179,7 +5132,6 @@
   "No thanks": "不用了，謝謝",
   "No tools here yet. They come with updates of the app.": "這裡目前還沒有工具。它們會隨應用程式更新推出。",
   "Nothing is held until the lender says yes.": "在出借人同意之前，不會扣留任何款項。",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "在出借人同意之前，不會扣留任何款項。同意後，費用會存入臨時信任錢包中，物品歸還後出借人將收到扣除 1.5% 交易手續費{owned}後的款項，費用用於資助公共資金池。",
   "Notifications are off for BeanPool on this phone, so reminders can't show.": "這支手機上的 BeanPool 已關閉通知，因此無法顯示提醒。",
   "Open {tool}": "開啟 {tool}",
   "Options for {tool}": "{tool} 的選項",
@@ -5205,24 +5157,6 @@
   "Update": "更新",
   "Update BeanPool to use it. Your version is shown at the foot of Settings.": "請更新 BeanPool 以使用它。你的版本顯示在「設定」的底部。",
   "You have an unfinished post on the map. Going on replaces it.": "你在地圖上有未完成的發文。繼續操作將會替換它。",
-  "You have committed {credits} credits ({n} day) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} days) to a Trust Wallet for this offer.": {
-    "other": "你已為此提供向信任錢包預存了 {credits} 信用額度（{n} 天）。"
-  },
-  "You have committed {credits} credits ({n} month) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} months) to a Trust Wallet for this offer.": {
-    "other": "你已為此提供向信任錢包預存了 {credits} 信用額度（{n} 個月）。"
-  },
-  "You have committed {credits} credits ({n} week) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} weeks) to a Trust Wallet for this offer.": {
-    "other": "你已為此提供向信任錢包預存了 {credits} 信用額度（{n} 週）。"
-  },
-  "You have requested to earn {credits} credits ({n} day) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "你已申請透過滿足此需求賺取 {credits} 信用額度（{n} 天）（扣除 1.5% 交易手續費後實收 {net}）{owned}。"
-  },
-  "You have requested to earn {credits} credits ({n} month) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "你已申請透過滿足此需求賺取 {credits} 信用額度（{n} 個月）（扣除 1.5% 交易手續費後實收 {net}）{owned}。"
-  },
-  "You have requested to earn {credits} credits ({n} week) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "你已申請透過滿足此需求賺取 {credits} 信用額度（{n} 週）（扣除 1.5% 交易手續費後實收 {net}）{owned}。"
-  },
   "Your community asks for a profile photo before you post.": "你的社群要求在發布前提供個人相片。",
   "Your community's server can't keep a copy yet, so for now it stays on this phone only.": "你的社群伺服器目前尚無法保存複本，因此現在僅保存在這支手機上。",
   "for {n} day|for {n} days": {
@@ -5445,11 +5379,6 @@
   "The purpose statement is what the community judges the project or enterprise against.": "宗旨聲明是社群評估該專案或企業的標準。",
   "Newest from elsewhere": "來自其他地方的最新內容",
   "{amount} · held in trust": "{amount} · 託管中",
-  "Cancel Hold": "取消託管",
-  "Are you sure you want to cancel this hold? The Beans held in trust will be refunded.": "你確定要取消這筆託管嗎？信用額度將會退還。",
-  "The hold has been cancelled and the Beans refunded.": "託管已取消，信用額度已退還。",
-  "Could not cancel the hold.": "無法取消託管。",
-  "Cancel this deal? The Beans held in trust will be refunded.": "要取消這筆交易嗎？託管款項將會退還。",
   "Failed to purge account from node. Active deals holding Beans in trust may need to be completed or cancelled first.": "從節點清除帳號失敗。可能需要先完成或取消進行中的信任代管交易。",
   "When a trade cannot be agreed upon, community administrators provide transparent dispute arbitration for deals held in trust and stalled over 7 days.": "當交易無法達成共識時，社群管理員會對停滯超過 7 天的託管資金提供透明的爭議仲裁。",
   "**Release to Seller:** Disburses the Beans held in trust to the seller (with standard community fee).": "**釋放給賣家：**向賣家發放託管信用額度（扣除標準社群費用）。",
@@ -5597,7 +5526,6 @@
   "Add {tool} to Your tools": "將 {tool} 新增到「你的工具」",
   "After this, no copy this phone knows of can bring your account back. Only your 12 words can, so write them down first.": "完成後，這支手機所知道的任何副本都無法找回你的帳號。只有你的 12 個助記詞可以，所以請先把它們寫下來。",
   "After this, no copy this phone knows of can bring your account back. Unless you have your 12 words written down, losing this phone loses your account: an admin can only move your Beans and name to a new key.": "完成後，這支手機所知道的任何副本都無法找回你的帳號。除非你已寫下 12 個助記詞，否則遺失這支手機就會遺失你的帳號：管理員只能把你的豆子和名字轉移到一把新金鑰上。",
-  "Alerts for trust events (credits locked, released, cancelled)": "代管事件提醒（信用額度已鎖定、已撥付、已取消）",
   "All crops": "所有作物",
   "All deals": "所有交易",
   "All deals, in the Market": "市集裡的所有交易",
@@ -6266,6 +6194,7 @@
   "…more\u0004shows the rest of a long message": "…更多",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ 豆子關閉後，你在這裡無法完成交易，所以也無法提出提案。伺服器管理員可以。",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ 你在 {date} 承接了這一筆 · {n} 顆豆子代管中",
+  "✅ You took this up on {date}": "✅ 你在 {date} 承接了這一筆",
   "👥 Your community's admins": "👥 你社群的管理員",
   "💻 Scan from a browser": "💻 從瀏覽器掃描",
   "📋 Copy": "📋 複製",
@@ -6928,9 +6857,6 @@
   "A code to sign a computer in": "用於在電腦上登入的代碼",
   "That code signs a computer in to your community's Settings. For owners, admins and moderators: open Settings → Manage this community from a computer (Moderate, for a moderator) and scan it there.": "該代碼用於讓電腦登入你所在社群的設定。擁有者、管理員與板主請前往「設定 → 在電腦上管理此社群」（板主請開啟「審核」），並在那裡掃描此代碼。",
   "Open Manage from a computer": "開啟「在電腦上管理」",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "other": "1.5% 手續費：協助者收到 {amount} 顆豆子。"
-  },
   "{n} partner|{n} partners": {
     "other": "{n} 位交易夥伴"
   },
@@ -7175,18 +7101,6 @@
   "{n} kilo|{n} kilos": {
     "other": "{n} 公斤"
   },
-  "You have committed {credits} credits ({n} year) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} years) to a Trust Wallet for this offer.": {
-    "other": "你已為此提供向信任錢包預存了 {credits} 信用額度（{n} 年）。"
-  },
-  "You have committed {credits} credits ({n} kilo) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} kilos) to a Trust Wallet for this offer.": {
-    "other": "你已為此提供向信任錢包預存了 {credits} 信用額度（{n} 公斤）。"
-  },
-  "You have requested to earn {credits} credits ({n} year) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "你已申請透過滿足此需求賺取 {credits} 信用額度（{n} 年）（扣除 1.5% 交易手續費後實收 {net}）{owned}。"
-  },
-  "You have requested to earn {credits} credits ({n} kilo) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "你已申請透過滿足此需求賺取 {credits} 信用額度（{n} 公斤）（扣除 1.5% 交易手續費後實收 {net}）{owned}。"
-  },
   "CONFIRM ACTUAL YEARS WORKED": "確認實際工作年數",
   "CONFIRM ACTUAL WEIGHT (KILOS)": "確認實際重量（公斤）",
   "TRUST COMMITMENT (UNITS)": "信任預存（單位）",
@@ -7246,6 +7160,8 @@
   "Couldn't load more posts.": "無法載入更多貼文。",
   "Phone or email": "電話或電子郵件",
   "🔍 Search": "🔍 搜尋",
+  "Adjust the final time up or down if the scope changed. The Beans released are worked out from it.": "如果範圍有變，請調高或調低最終時間。撥付的豆子以此計算。",
+  "Update your name & photo": "更新你的名字和照片",
   "To take BeanPool off this phone altogether, use {signOut}.": "若要從此手機徹底移除 BeanPool，請使用「{signOut}」。",
   "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "若要從此手機完全移除 BeanPool，請先切換社群，然後使用「設定 → 帳號刪除與登出 → {signOut}」。",
   "Your account at {here} was deleted, but this phone couldn't be cleared ({reason}). Use {signOut} to finish.": "你在 {here} 的帳號已被刪除，但此手機資料未能清除（{reason}）。請使用「{signOut}」來完成。",

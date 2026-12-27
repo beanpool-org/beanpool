@@ -55,7 +55,7 @@ describe('a deal line in its chat is drawn from its type and data (T5)', () => {
         ['released, read by the buyer', 'ESCROW_RELEASED', { amount_c: 500, sellerPubkey: OTHER }, ME, null, 'Payment of 5 Beans released to the provider.', []],
         ['released, the provider known from the deal', 'ESCROW_RELEASED', { amount_c: 500 }, ME, ME, 'Payment of 5 Beans released to you.', []],
         ['released, no figure, by nobody signed in', 'ESCROW_RELEASED', { sellerPubkey: ME }, null, null, 'Payment of Beans released to the provider.', []],
-        ['cancelled', 'ESCROW_CANCELLED', { amount_c: 500 }, ME, null, 'Trust hold cancelled and funds refunded.', []],
+        ['cancelled', 'ESCROW_CANCELLED', { amount_c: 500 }, ME, null, 'Deal cancelled. The Beans went back to the buyer.', []],
         ['ruled to the provider by a named admin', 'ESCROW_DISPUTE_RESOLVED', { resolution: 'release_to_seller', resolvedByName: 'Ada' }, ME, null,
             'Ada settled the dispute: the Beans went to the provider.', ['Ada']],
         ['refunded, no name, with a reason', 'ESCROW_DISPUTE_RESOLVED', JSON.stringify({ resolution: 'refund_to_buyer', reason: 'Nothing was delivered' }), ME, null,
@@ -94,6 +94,12 @@ describe('a deal line in its chat is drawn from its type and data (T5)', () => {
         expect(dealChatLine(type, kept, me, seller)).toBe(dealChatLine(type, meta, me, seller));
     });
 
+    it('a cancelled deal says who the Beans went back to, and a free one that none moved', () => {
+        expect(dealChatLine('ESCROW_CANCELLED', { amount_c: 500, buyerPubkey: ME }, ME)).toBe('Deal cancelled. The Beans went back to you.');
+        expect(dealChatLine('ESCROW_CANCELLED', { amount_c: 500, buyerPubkey: 'someone-else' }, ME, null, 'Wren')).toBe('Deal cancelled. The Beans went back to Wren.');
+        expect(dealChatLine('ESCROW_CANCELLED', { amount_c: 0, buyerPubkey: ME }, ME)).toBe('Deal cancelled. It was free, so no Beans moved.');
+    });
+
     it('a type it does not draw is left to the caller', () => {
         for (const type of ['STANDING_DEAL', 'BILL', 'member_joined', '', null, undefined]) expect(dealChatLine(type, { amount_c: 500 }, ME)).toBeNull();
     });
@@ -113,7 +119,7 @@ describe('one Bean, 2.5 Beans and no figure: every deal line type says its count
         ['released, read by the buyer', 'ESCROW_RELEASED', { sellerPubkey: OTHER }, ['Payment of {n} Bean released to the provider.', 'Payment of {n} Beans released to the provider.'],
             'Payment of 1 Bean released to the provider.', 'Payment of 2.50 Beans released to the provider.', 'Payment of Beans released to the provider.'],
         ['cancelled', 'ESCROW_CANCELLED', {}, null,
-            'Trust hold cancelled and funds refunded.', 'Trust hold cancelled and funds refunded.', 'Trust hold cancelled and funds refunded.'],
+            'Deal cancelled. The Beans went back to the buyer.', 'Deal cancelled. The Beans went back to the buyer.', 'Deal cancelled. The Beans went back to the buyer.'],
         ['a settled dispute', 'ESCROW_DISPUTE_RESOLVED', { resolution: 'split', resolvedByName: 'Ada' }, null, SETTLED, SETTLED, SETTLED],
     ];
     const coreCatalog = (lang: string) => JSON.parse(readFileSync(new URL(`../../words/${lang}.json`, import.meta.url), 'utf8')) as Catalog;
@@ -274,7 +280,7 @@ describe('the Pricing Guide\'s own items are drawn through t(), a community\'s c
     it('in English, exactly the catalog\'s words', () => {
         for (const item of DEFAULT_PRICING_CATALOG) {
             expect(pricingItemWords(item)).toEqual({
-                name: item.name, description: item.description,
+                emoji: item.emoji, name: item.name, description: item.description,
                 ...(item.seasonalityHint !== undefined ? { seasonalityHint: item.seasonalityHint } : {}),
                 ...(item.unit !== undefined ? { unit: item.unit } : {}),
             });
@@ -287,7 +293,7 @@ describe('the Pricing Guide\'s own items are drawn through t(), a community\'s c
         ['a renamed item keeps its new name', { ...base, name: 'Mending circle' }, ['Mending circle']],
         ['a rewritten description', { ...base, description: 'Bring your own thread' }, ['Bring your own thread']],
         ['a unit the community chose', { ...base, unit: 'fortnight' }, ['fortnight']],
-        ['an item the community added', { id: 'own-1', name: 'Sewing & Garment Mending Class (2hr)', description: 'Ours', unit: 'class' }, ['Sewing & Garment Mending Class (2hr)', 'Ours']],
+        ['an item the community added', { id: 'own-1', emoji: '🧵', name: 'Sewing & Garment Mending Class (2hr)', description: 'Ours', unit: 'class' }, ['Sewing & Garment Mending Class (2hr)', 'Ours']],
     ];
     it.each(changed)('%s', (_what, item, own) => {
         setLanguage(PSEUDO_LANG);

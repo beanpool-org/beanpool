@@ -129,8 +129,8 @@ describe('CommunityShapeSheet and Home summary (S5)', () => {
         expect(sheet?.textContent).toContain('How this community works');
         expect(sheet?.textContent).toContain('any member can invite someone');
         expect(sheet?.textContent).toContain('Private preview:');
-        expect(sheet?.textContent).toContain('Beans: on');
-        expect(sheet?.textContent).toContain('Confirmed members can owe up to 1,000 Beans (the known floor)');
+        expect(sheet?.textContent).toContain('Beans: people here trade in Beans. There is credit, and a Commons.');
+        expect(sheet?.textContent).toContain('Confirmed members get a credit line of 1,000 Beans.');
         expect(sheet?.textContent).toContain('Messages: a first message from someone new waits');
         expect(sheet?.textContent).toContain('Decisions: members vote');
         expect(sheet?.textContent).toContain('New accounts: limits for their first days');
@@ -157,10 +157,10 @@ describe('CommunityShapeSheet and Home summary (S5)', () => {
             theme.dark = dark;
             await render(createElement(CommunityShapeSheet, { features: FULL_FEATURES, visible: true, onClose: vi.fn(), forOwners: { core: { locked: true, at: '2026-11-03T10:00:00.000Z' } } }));
             // The sheet lists everyday settings too, so it is not itself called "Core settings"; only the lock line is, and it says what it covers.
-            expect(host.querySelector('[data-testid="community-shape-sheet"] [role="heading"]')?.textContent).toBe('🧭 How this community works');
+            expect(host.querySelector('[data-testid="community-shape-sheet"] [role="heading"]')?.textContent).toBe('📜 How this community works');
             expect(host.querySelector('[data-testid="community-shape-lock-line"]')?.textContent).toBe(`🔒 ${CORE} locked since 3 Nov. An owner unlocks one to change it, and every owner is told.`);
             expect(sheetText()).toContain('any member can invite someone');
-            expect(sheetText()).toContain('Beans: on');
+            expect(sheetText()).toContain('Beans: people here trade in Beans. There is credit, and a Commons.');
             expect(sheetText()).toContain('Read more in the guide');
             expect(host.querySelector('[data-testid="community-shape-footer"]')?.textContent).toBe(FOOTER);
             // The footer is the sheet's last line, after the guide button.
@@ -180,7 +180,7 @@ describe('CommunityShapeSheet and Home summary (S5)', () => {
         it('the node said nothing of the lock: no lock line, but still the footer', async () => {
             await render(createElement(CommunityShapeSheet, { features: FULL_FEATURES, visible: true, onClose: vi.fn(), forOwners: { core: null } }));
             expect(host.querySelector('[data-testid="community-shape-lock-line"]')).toBeNull();
-            expect(sheetText()).toContain('🧭 How this community works');
+            expect(sheetText()).toContain('📜 How this community works');
             expect(sheetText()).toContain(FOOTER);
         });
 
@@ -215,7 +215,7 @@ describe('CommunityShapeSheet and Home summary (S5)', () => {
         it('states it right after the floor, in the numbers features carries, with nothing to tap', async () => {
             stubRule({ known: true, knownFloor: 100000, debtLinePct: 50, quietDays: 60, debtLineFrom: null, quietDaysFrom: null });
             await render(createElement(CommunityShapeSheet, { features: { ...FULL_FEATURES, debtLinePct: 50, quietDays: 60 }, visible: true, onClose: vi.fn() }));
-            expect(sheetText()).toContain(`(the known floor)${SOURCE}`);
+            expect(sheetText()).toContain(`get a credit line of 1,000 Beans.${SOURCE}`);
             // The sheet's own two, and the backdrop that puts it away.
             expect(Array.from(host.querySelectorAll('button')).map(b => b.getAttribute('data-testid'))).toEqual([null, 'community-shape-close', 'community-shape-read-more']);
         });
@@ -231,7 +231,7 @@ describe('CommunityShapeSheet and Home summary (S5)', () => {
             stubRule(null);
             await render(createElement(CommunityShapeSheet, { features: FULL_FEATURES, visible: true, onClose: vi.fn() }));
             await act(async () => { await new Promise(r => setTimeout(r, 0)); });
-            expect(sheetText()).toContain('(the known floor)');
+            expect(sheetText()).toContain('get a credit line of 1,000 Beans.');
             expect(sheetText()).not.toContain('admins can see');
         });
 
@@ -284,7 +284,7 @@ describe('CommunityShapeSheet and Home summary (S5)', () => {
 
         const summaryRow = host.querySelector('[data-testid="home-community-shape-summary"]');
         expect(summaryRow).not.toBeNull();
-        expect(summaryRow?.textContent).toContain('How it works: any member invites · Beans on · votes on · requests to join on ›');
+        expect(summaryRow?.textContent).toContain('How this community works ›Who can join, Beans, decisions');
 
         await act(async () => {
             (summaryRow as HTMLElement).click();

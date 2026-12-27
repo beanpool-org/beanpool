@@ -184,6 +184,8 @@ const DAY = 24 * 60 * 60 * 1000;
 const iso = (ms: number) => new Date(ms).toISOString();
 const now = Date.now();
 const xx = (s: string) => pseudoLocalise(s);
+/** A fee line in the pseudo-locale: its own sentence, its rate written through t('{rate}%'), and the figure. */
+const xxFee = (line: string, n = '') => xx(line).replace('{rate}', xx('{rate}%').replace('{rate}', '1.5')).replace('{n}', n);
 
 /**
  * A small community on the map: an Elder's offer with no photo, a need, an event the host has changed. An author's
@@ -383,13 +385,13 @@ describe('the Map in the pseudo-locale: every word on it came through t() (words
         expect(host.querySelector(`input[placeholder="${xx('What do you need/offer?')}"]`)).not.toBeNull();
         expect(host.querySelector(`input[placeholder="${xx('Describe what you need/offer...')}"]`)).not.toBeNull();
         expect(host.textContent).toContain(upperCase(xx('{n}/5 photos').replace('{n}', '0'), 'xx'));
-        expect(host.textContent).toContain(xx('1.5% transaction fee funds community projects & solvency.'));
+        expect(host.textContent).toContain(xxFee('The {rate} market fee goes to the Commons.'));
         expect(byText(xx('📂 Select a category'))).not.toBeNull();
         expect(bypassing(), 'the form').toEqual([]);
 
         // The price: a figure gives the fee line with the amount in it; the unit button steps through its words.
         await type(byLabel(xx('Price')), '10');
-        expect(host.textContent).toContain(xx('1.5% fee: You will receive {amount} Beans.').replace('{amount}', '9.85'));
+        expect(host.textContent).toContain(xxFee('After the {rate} market fee you get {n} Beans.', '9.85'));
         await click(byText(xx('Total')), 'the unit button');
         expect(byText(xx('/ Hr'))).not.toBeNull();
         // Cash too, and the reach chooser's partners.
@@ -409,7 +411,7 @@ describe('the Map in the pseudo-locale: every word on it came through t() (words
         expect(host.textContent).not.toContain(xx('Cash is for fuel and consumables you paid for — not your time, not your tools. At cost, no markup. Agree the details in chat; the app never handles the money.'));
         expect(host.textContent).not.toContain(xx('💡 Contributions First'));
         expect(byText(xx('🟢 List an Offer first to post Needs'))).toBeNull();
-        expect(host.textContent).toContain(xx('1.5% fee: Fulfiller receives {amount} Beans.').replace('{amount}', '9.85'));
+        expect(host.textContent).toContain(xxFee('After the {rate} market fee, the person who helps you gets {n} Beans.', '9.85'));
         expect(bypassing(), 'the form, filled').toEqual([]);
         // The category sheet.
         await click(buttonHolding(xx('Select a category...')), 'the category field');
@@ -559,10 +561,10 @@ describe('the Map in English: the words are as they were', () => {
         }
         expect(host.textContent).toContain('0/5 PHOTOS');
         expect(host.textContent).toContain('🔁 Repeatable — keep listing active for ongoing bookings');
-        const fee = () => Array.from(host.querySelectorAll('span')).find((s) => s.textContent?.startsWith('1.5% '))!.textContent;
-        expect(fee()).toBe('1.5% transaction fee funds community projects & solvency. Learn more ⓘ (100% community owned)');
+        const fee = () => Array.from(host.querySelectorAll('span')).find((s) => /^(The|After the) 1\.5% market fee/.test(s.textContent ?? ''))!.textContent;
+        expect(fee()).toBe('The 1.5% market fee goes to the Commons. Learn more ⓘ (100% community owned)');
         await type(byLabel('Price'), '10');
-        expect(fee()).toBe('1.5% fee: You will receive 9.85 Beans. Learn more ⓘ (100% community owned)');
+        expect(fee()).toBe('After the 1.5% market fee you get 9.85 Beans. Learn more ⓘ (100% community owned)');
         expect(byText('Total')).not.toBeNull();
         expect(byText('FREE')).not.toBeNull();
         await click(byText('🤝 Chosen'), 'Chosen');
@@ -585,13 +587,13 @@ describe('the listing screen (app/new-listing.tsx): the form out of the map, ope
         expect(title(), 'the form').not.toBeNull();
         expect(host.textContent).not.toContain('Contributions First');
         await type(byLabel('Price'), '10');
-        expect(host.textContent).toContain('1.5% fee: Fulfiller receives 9.85 Beans.');
+        expect(host.textContent).toContain('After the 1.5% market fee, the person who helps you gets 9.85 Beans.');
         // Photos are asked for, as every Offer and Need asks.
         expect(Array.from(host.querySelectorAll('span')).some((x) => x.textContent === 'PHOTOS * (min 1)')).toBe(true);
     });
 
     // 1.01 less the node's 1.5% is exactly one Bean: the one price the fee line can write "1 Beans" at.
-    it.each([['offer', '1.5% fee: You will receive 1 Bean.'], ['need', '1.5% fee: Fulfiller receives 1 Bean.']] as const)('newPost=%s at 1.01: the fee line says one Bean', async (kind, line) => {
+    it.each([['offer', 'After the 1.5% market fee you get 1 Bean.'], ['need', 'After the 1.5% market fee, the person who helps you gets 1 Bean.']] as const)('newPost=%s at 1.01: the fee line says one Bean', async (kind, line) => {
         net.answer = community({ getBalance: { isBlockedFromTrading: false } });
         params.now = { newPost: kind };
         await renderIn('en', listing());

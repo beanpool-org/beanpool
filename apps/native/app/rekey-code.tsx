@@ -575,7 +575,7 @@ export default function RekeyCodeScreen() {
     } else {
         body = (
             <View>
-                <Text style={styles.title} accessibilityRole="header">{bringingBack ? t('🤝 My community can bring me back') : t('🪪 An admin gave me a re-key code')}</Text>
+                <Text style={styles.title} accessibilityRole="header">{bringingBack ? t('🤝 My community can bring me back') : t('🎫 An admin gave me a re-key code')}</Text>
                 <Text style={styles.lead}>
                     {bringingBack
                         ? t('Lost your phone and your 12 words? Go and see an admin of your community with this phone. They check it’s you and make a code. Your account comes back: the same key, your Beans, your chats and every community.')

@@ -40,7 +40,7 @@ import {
 } from '../lib/e2e-crypto';
 import { chatAuthorWords, chatLineWords } from '../lib/chat-line-words';
 import { dmKeyContext, dmListedPeer, lockForDm, lineMetadata, payloadForChat, isDmNotLocked, DmNotLockedError, dmNotLockedLine, isNodeReadableChat, type DmLineSeal, type LockedLine } from '../lib/dm-lock';
-import { chatAboutDrafts, chatAboutOfLine, hasChatAbout, metadataWithAbout, sealChatAbout, type ChatAbout, formatHundredths, dealChatLine } from '@beanpool/core';
+import { chatAboutDrafts, chatAboutOfLine, hasChatAbout, metadataWithAbout, sealChatAbout, type ChatAbout, formatHundredths, dealChatLine, titledDealLine, cancelDealQuestion, dealCancelledLine, heldChipLine } from '@beanpool/core';
 import { holdConversation, lockedGroupsOrNull, sendRouteOf, groupIdKey, startedDm, GROUP_HOLD_STARTED_DM_TEXT, GROUP_HOLD_UNREAD_TEXT, GROUP_HOLD_UNREAD_OPEN_TEXT, GROUP_CHAT_IS_DM_TEXT } from '../lib/group-hold';
 import { encodePlaintext } from '../lib/e2e-crypto';
 import { groupKeyring, GroupChatKeyError, GroupKeysRequestError, GROUP_KEY_WAITING_TEXT, type GroupKeyring } from '../lib/group-chat-keys';
@@ -188,13 +188,11 @@ function formatSystemMessage(msg: any, myPubkey: string, userTransactions: any[]
         if (msg.metadata) metaObj = JSON.parse(msg.metadata);
     } catch {}
 
-    const getSellerPublicKey = (postId?: string) => {
+    const dealOnPost = (postId?: string): MarketplaceTransaction | undefined => {
         if (!postId) return undefined;
-        if (userTransactions instanceof Map) {
-            return userTransactions.get(postId)?.sellerPublicKey;
-        }
-        return (userTransactions as any[]).find(t => t.postId === postId)?.sellerPublicKey;
+        return userTransactions instanceof Map ? userTransactions.get(postId) : (userTransactions as any[]).find(t => t.postId === postId);
     };
+    const getSellerPublicKey = (postId?: string) => dealOnPost(postId)?.sellerPublicKey;
 
     if (msg.systemType === 'ESCROW_FUNDED') {
         // A per-item deal's trust line carries how many, as its push does (DESIGN-per-item-price-fable.md §2.3): 'Dana took 3 of
@@ -206,9 +204,10 @@ function formatSystemMessage(msg: any, myPubkey: string, userTransactions: any[]
 
     // A deal's line (held in trust, released, cancelled, a settled dispute): from its type and data, in the member's
     // language (core deal-chat-lines.ts), never the node's English copy. The provider's key from the deal when the line
-    // doesn't carry it.
-    const dealLine = dealChatLine(msg.systemType, metaObj, myPubkey, metaObj?.sellerPubkey ? null : getSellerPublicKey(metaObj?.postId));
-    if (dealLine !== null) return dealLine;
+    // doesn't carry it. With the listing's title in front, as the phone's chat has it: one chat carries every deal the two have.
+    const lineDeal = typeof metaObj?.transactionId === 'string' ? dealsById?.get(metaObj.transactionId) : undefined;
+    const dealLine = dealChatLine(msg.systemType, metaObj, myPubkey, metaObj?.sellerPubkey ? null : getSellerPublicKey(metaObj?.postId), lineDeal?.buyerCallsign);
+    if (dealLine !== null) return titledDealLine(dealLine, (lineDeal ?? dealOnPost(metaObj?.postId))?.postTitle);
 
     // Fallback: clean up Ʀ or R in the ciphertext
     let txt = msg.ciphertext || '';
@@ -943,15 +942,17 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     }
 
     async function handleCancelCredits(txId: string) {
-        if (!confirm(t('Cancel this hold and refund the credits?'))) return;
+        const tx = userTransactionsById.get(txId);
+        const buyer = tx?.buyerPublicKey === identity.publicKey ? { you: true as const } : { name: tx?.buyerCallsign };
+        if (!confirm(cancelDealQuestion(tx?.amount_c, buyer))) return;
         setActionLoading(true);
         try {
             await cancelMarketplaceTransaction(txId, identity.publicKey);
-            alert(t('Hold cancelled and credits refunded.'));
+            alert(dealCancelledLine(tx?.amount_c, buyer));
             await loadConversations();
             if (activeConv) await loadMessages(activeConv.id);
         } catch (e: any) {
-            alert(e?.message || t('Failed to cancel hold.'));
+            alert(e?.message || t('Could not cancel.'));
         } finally {
             setActionLoading(false);
         }
@@ -2801,7 +2802,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                             }}>
                                 <div style={{ flex: '1 1 10rem', minWidth: 0 }}>
                                     <div style={{ fontWeight: 'bold', fontSize: '0.85rem', color: isBuyer ? 'var(--bp-ink-success)' : 'var(--bp-ink-warning)' }}>
-                                        {tn(pendingTx.amount_c / 100, '🔒 Trust Hold: {n} Bean', '🔒 Trust Hold: {n} Beans', { n: formatHundredths(pendingTx.amount_c) })}
+                                        {heldChipLine(pendingTx.amount_c)}
                                     </div>
                                     <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                                         {isBuyer ? t('Release the Beans once you receive your items.') : t('Waiting for the buyer to release the Beans.')}
@@ -2885,12 +2886,12 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                     display: 'flex', flexDirection: 'column', gap: '0.3rem',
                 }}>
                     {messages.length === 0 && pendingHere.length === 0 && (
-                        <p style={{ textAlign: 'center', color: 'var(--text-faint)', marginTop: '2rem' }}>
+                        <p style={{ textAlign: 'center', color: 'var(--text-muted)', marginTop: '2rem' }}>
                             {t('No messages yet. Say hello! 👋')}
                         </p>
                     )}
                     {chatSearch?.trim() && searchedMessages.length === 0 && (
-                        <p data-testid="group-chat-search-none" style={{ textAlign: 'center', color: 'var(--text-faint)', marginTop: '1rem' }}>
+                        <p data-testid="group-chat-search-none" style={{ textAlign: 'center', color: 'var(--text-muted)', marginTop: '1rem' }}>
                             {t('No messages in this chat match.')}
                         </p>
                     )}
@@ -4194,7 +4195,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                     aria-hidden="true"
                                     data-testid={`conversation-filter-count-${chip.id}`}
                                     style={{
-                                        background: 'var(--danger)', color: 'var(--on-danger)', fontSize: '0.7rem', fontWeight: 800,
+                                        background: 'var(--bp-danger-fill)', color: 'var(--bp-danger-on)', fontSize: '0.7rem', fontWeight: 800,
                                         minWidth: '18px', height: '18px', borderRadius: '9px', display: 'inline-flex', alignItems: 'center',
                                         justifyContent: 'center', padding: '0 5px', lineHeight: 1,
                                     }}
@@ -4224,7 +4225,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                         ✉️
                         {requestsUnseenNow && <span data-testid="message-requests-dot" style={{
                             position: 'absolute', top: 0, right: 0, width: '10px', height: '10px', borderRadius: '5px',
-                            background: 'var(--danger)', border: '1.5px solid var(--bg-card)',
+                            background: 'var(--bp-ink-danger)', border: '1.5px solid var(--bg-card)',
                         }} />}
                     </span>
                     <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>{t('Message requests')}</span>
@@ -4321,7 +4322,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                     </div>
                 </div>
             ) : conversations.length === 0 && outsideShown.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '3rem 1rem', color: 'var(--text-faint)' }}>
+                <div style={{ textAlign: 'center', padding: '3rem 1rem', color: 'var(--text-muted)' }}>
                     <p style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>💬</p>
                     <p>{t('No conversations yet.')}</p>
                     <p style={{ fontSize: '0.85rem' }}>{t('Start by sending a DM or creating a group.')}</p>
@@ -4382,9 +4383,9 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                         {(conv.unreadCount || 0) > 0 && (
                                             <span style={{
                                                 position: 'absolute', top: '-4px', left: '-4px',
-                                                background: 'var(--danger)', color: 'var(--on-danger, #fff)', fontSize: '0.6rem', fontWeight: 700,
+                                                background: 'var(--bp-danger-fill)', color: 'var(--bp-danger-on)', fontSize: '0.6rem', fontWeight: 700,
                                                 minWidth: '16px', height: '16px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                                padding: '0 3px', lineHeight: 1, boxShadow: '0 0 6px var(--danger)',
+                                                padding: '0 3px', lineHeight: 1, boxShadow: '0 0 6px var(--bp-danger-fill)',
                                             }}>{conv.unreadCount! > 99 ? '99+' : conv.unreadCount}</span>
                                         )}
                                     </div>
@@ -4396,9 +4397,9 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                         {(conv.unreadCount || 0) > 0 && (
                                             <span style={{
                                                 position: 'absolute', top: '-4px', right: '-4px',
-                                                background: 'var(--danger)', color: 'var(--on-danger, #fff)', fontSize: '0.6rem', fontWeight: 700,
+                                                background: 'var(--bp-danger-fill)', color: 'var(--bp-danger-on)', fontSize: '0.6rem', fontWeight: 700,
                                                 minWidth: '16px', height: '16px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                                padding: '0 3px', lineHeight: 1, boxShadow: '0 0 6px var(--danger)',
+                                                padding: '0 3px', lineHeight: 1, boxShadow: '0 0 6px var(--bp-danger-fill)',
                                             }}>{conv.unreadCount! > 99 ? '99+' : conv.unreadCount}</span>
                                         )}
                                     </div>

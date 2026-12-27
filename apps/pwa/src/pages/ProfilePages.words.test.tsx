@@ -9,7 +9,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PublicProfilePage } from './PublicProfilePage';
 import { ProfilePage } from './ProfilePage';
 import { ProfileSetup } from '../components/ProfileSetup';
-import { OnboardingGuide } from '../components/OnboardingGuide';
 import * as api from '../lib/api';
 import { isUserBlocked } from '../lib/blocklist';
 import { backToEnglish, bracketed, showIn, xx } from '../words-xx.test-support';
@@ -180,27 +179,16 @@ describe('the profile editor, the profile wizard and the how-it-works cards in t
         expect(unwrapped()).toEqual([]);
     });
 
-    it('the profile wizard: the name, the photo and how BeanPool works', async () => {
+    it('the profile wizard: the name and the photo', async () => {
         await showIn('xx');
         // A name too short to keep opens the wizard at its first step.
         render(<ProfileSetup identity={{ ...ME, callsign: 'A' }} onDone={() => {}} />);
         expect(await screen.findByText(xx('👋 Your name'))).toBeInTheDocument();
-        expect(screen.getByText(xx('Step {n} of {total}').replace('{n}', '1').replace('{total}', '3'))).toBeInTheDocument();
+        expect(screen.getByText(xx('Step {n} of {total}').replace('{n}', '1').replace('{total}', '2'))).toBeInTheDocument();
         expect(unwrapped()).toEqual([]);
         fireEvent.change(screen.getByLabelText(xx('Your name')), { target: { value: 'Ana' } });
         fireEvent.click(screen.getByText(xx('Next →')));
         expect(await screen.findByText(xx('📸 Choose your look'))).toBeInTheDocument();
-        expect(unwrapped()).toEqual([]);
-    });
-
-    it('the how-it-works cards: every card, the bold words inside their sentences, the emoji hidden from screen readers', async () => {
-        await showIn('xx');
-        render(<OnboardingGuide />);
-        expect(screen.getByRole('heading', { name: xx('Energy Exchange Marketplace') })).toBeInTheDocument();
-        // The bold word is drawn inside its sentence, which came through t() whole.
-        expect(document.body.textContent).toContain(xx('Explore the **Map** to find offers (green) and needs (orange) near you.').replace(/\*\*/g, ''));
-        expect([...document.querySelectorAll('strong')].map((s) => s.textContent)).toContain(xx('Explore the **Map** to find offers (green) and needs (orange) near you.').split('**')[1]);
-        expect(bracketed()).toBeGreaterThan(12);
         expect(unwrapped()).toEqual([]);
     });
 });

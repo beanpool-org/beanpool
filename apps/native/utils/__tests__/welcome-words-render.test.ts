@@ -938,7 +938,7 @@ describe("a known community's rule on Join BeanPool (Marty, 2 Nov: a sentence, n
 
     it('states it in the community\'s numbers, with nothing to tick and no button of its own', async () => {
         await atTheJoinStep('en', node(KNOWN));
-        expect(box()?.textContent).toContain('Confirmed members can owe up to 1,000 Beans (the known floor)');
+        expect(box()?.textContent).toContain('Confirmed members get a credit line of 1,000 Beans.');
         expect(box()?.textContent).toContain(HALF);
         expect(box()?.querySelectorAll('[role="checkbox"], button').length).toBe(0);
     });

@@ -34,7 +34,7 @@ const panels = (unitsLeft) => ({
 
 const STATES = [
     { id: 'number', needs: ['How many would you like?', 'Choose how many', '300 Beans each · 20 left', 'All 20 for 5,500 Beans', '500 less than one by one', '3 × 300 = 900 Beans', 'Rob receives 886.50'] },
-    { id: 'all', needs: ['All 20 for 5,500 Beans', '5,500 Beans go into trust now. Rob receives 5,417.50'] },
+    { id: 'all', needs: ['All 20 for 5,500 Beans', '5,500 Beans are held in trust now. Rob gets 5,417.50'] },
     { id: 'refusal', needs: ['Only 2 left now. Choose 2 or fewer.', '300 Beans each · 2 left'] },
 ];
 const failures = [];

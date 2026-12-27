@@ -215,7 +215,7 @@ export function BillsPanel({ me, openBillId, onBillOpened, onMessage, onOpenPost
                 : toPay.map(({ b, row }) => (
                     <Pressable key={b.id} accessibilityRole="button" testID={`bill-row-${b.id}`} style={[s.row, row!.accent && s.rowAccent]}
                         onPress={() => { setSaid(null); setOpen(billBinding(b)); }}>
-                        <Text style={s.rowText}>🧾 {row!.label}</Text>
+                        <Text style={s.rowText}>📃 {row!.label}</Text>
                     </Pressable>
                 )))}
             {side === 'sent' && !!bills && (sent.length === 0

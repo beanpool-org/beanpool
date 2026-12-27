@@ -263,12 +263,9 @@
   },
   "BeanPool is neighbours helping neighbours. You offer what you can do or spare, and ask for what you need.": "BeanPool — це взаємодопомога сусідів. Ви пропонуєте те, що можете зробити чи чим поділитися, і просите про те, що вам потрібно.",
   "Beans count help given and received. Everyone starts at zero, and zero is a fine place to be: it means you've given as much as you've got.": "Боби рахують надану й отриману допомогу. Усі починають із нуля, і нуль — це чудовий показник: це означає, що ви віддали стільки ж, скільки отримали.",
-  "A rough guide: 40 Beans is about an hour of someone's time. You and the other person agree the real price.": "Орієнтир: 40 бобів — це приблизно година чийогось часу. Ви домовляєтеся про справжню ціну безпосередньо з іншою людиною.",
   "Your 12 words are the key to your account, and there is no password. Write them on paper and keep it safe: nobody can reset them for you.": "Ваші 12 слів — це ключ до акаунта, пароля немає. Запишіть їх на папері та зберігайте в безпечному місці: ніхто не зможе відновити їх замість вас.",
   "The Map shows what's near you: green pins are Offers, orange are Needs, purple are events. Your own pin can sit near your home rather than on it.": "Карта показує те, що поруч: зелені мітки — це Пропозиції, помаранчеві — Потреби, фіолетові — події. Ваша мітка показується біля вашого дому, а не точно на ньому.",
   "A chat with one person is locked end to end, so your community's server can't read it. Group, event and enterprise chats are not locked.": "Особистий чат зашифровано наскрізним шифруванням, тож сервер спільноти не може його прочитати. Чати груп, подій та підприємств не шифруються.",
-  "When a deal is agreed, the buyer's Beans are held until the job is done and confirmed. If a deal gets stuck, an admin can step in.": "Коли домовленості досягнуто, боби покупця депонуються до виконання й підтвердження роботи. Якщо угода зайде в глухий кут, адміністратор може допомогти.",
-  "You can go below zero: your credit line opens with your first finished trade and grows as you trade with more people. Being below zero costs nothing.": "Ваш баланс може бути від'ємним: кредитна лінія відкривається після першого завершеного обміну та зростає з кожною новою людиною. Від'ємний баланс нічого не коштує.",
   "Levels are badges for the trust you build by trading: Newcomer, Resident, Steward, Elder. A level is recognition, not permission: every member can post, trade and vote.": "Рівні — це значки довіри за обміни: Новачок, Житель, Розпорядник, Старійшина. Рівень є визнанням, а не обмеженням прав: кожен учасник може публікувати, обмінюватися та голосувати.",
   "Neighbours trade in a local community, with its own Beans. Find one near you on Home and ask to join: any member there can let you in.": "Сусіди обмінюються в місцевій спільноті зі своїми бобами. Знайдіть найближчу на Головній і подайте запит: будь-який учасник може вас прийняти.",
   "Know someone who'd fit in? Invite them from Chat, People, Invites: an invite works once and lasts 30 days.": "Знаєте когось, хто підійде спільноті? Запросіть через Чат, Люди, Запрошення: запрошення діє один раз упродовж 30 днів.",
@@ -866,7 +863,6 @@
   "Taken up by someone else for now.": "Зараз це взяв хтось інший.",
   "You've had this before · done {date}": "У вас це вже було · завершено {date}",
   "⭐ Review": "⭐ Відгук",
-  "Transferring {amount} to {name}": "Переказ {amount} користувачеві {name}",
   "That deal is done.": "Ця угода завершена.",
   "That request was declined.": "Цей запит відхилено.",
   "That deal was cancelled.": "Цю угоду скасовано.",
@@ -962,9 +958,7 @@
   "A figure is held back when fewer than {n} people are behind it, or fewer than {n} people separate the two columns.": "Число приховується, якщо за ним стоїть менше {n} людей або якщо дві колонки різняться менш ніж на {n} людей.",
   "First trades go up in steps of {n}, so the number never points at one person.": "Перші обміни зростають кроками по {n}, тож число ніколи не вказує на одну людину.",
   "{n} at this spot": "У цьому місці: {n}",
-  "Your balance and your trades are private. If your community has a rule on when the admins can see a balance, it's under How this community works.": "Ваш баланс та обміни є приватними. Якщо у вашій спільноті є правило про те, коли адміністратори можуть бачити баланс, воно вказане в розділі «Як працює ця спільнота».",
   "How this community works": "Як працює ця спільнота",
-  "**Confirmed members** can owe up to {amount} Beans (the known floor)": "**Підтверджені учасники** можуть бути винні до {amount} бобів (відомий ліміт)",
   "The admins also keep a list of confirmed members who owe more than half their credit line, or are in debit and haven't made a sale for {days}.": "Адміністратори також ведуть список підтверджених учасників, чий борг перевищує половину їхньої кредитної лінії, або чий баланс у мінусі й продажів у них не було вже {days}.",
   "The admins also keep a list of confirmed members who owe more than {pct}% of their credit line, or are in debit and haven't made a sale for {days}.": "Адміністратори також ведуть список підтверджених учасників, чий борг перевищує {pct}% їхньої кредитної лінії, або чий баланс у мінусі й продажів у них не було вже {days}.",
   "The line of {pct}% applies from {date}.": "Поріг {pct}% діє з {date}.",
@@ -1098,8 +1092,6 @@
   "The first time, Android asks you to let your browser install apps. Allow it in the settings that open, then go back.": "Першого разу Android попросить дозволити браузеру встановлювати застосунки. Дозвольте це в налаштуваннях, що відкриються, і поверніться назад.",
   "Confirm the install. If BeanPool is already on your phone, Android calls it an update. Then open BeanPool.": "Підтвердьте встановлення. Якщо BeanPool уже є на телефоні, Android назве це оновленням. Потім відкрийте BeanPool.",
   "This file is signed with the same key as BeanPool on Google Play. The SHA-256 fingerprint of its certificate is:": "Цей файл підписано тим самим ключем, що й BeanPool у Google Play. SHA-256-відбиток його сертифіката:",
-  "**Beans:** off — no prices, no credit here": "**Боби:** вимкнено — тут немає цін і кредиту",
-  "**Beans:** on — trades, credit and the Commons": "**Боби:** увімкнено — обміни, кредит і Спільне",
   "**Decisions:** members vote; anyone who has completed a trade, and the admins, can propose": "**Рішення:** учасники голосують; пропонувати можуть ті, хто завершив обмін, та адміністратори",
   "**Decisions:** off — the moderators look after this community": "**Рішення:** вимкнено — за цією спільнотою стежать модератори",
   "**Joining:** any member can invite someone; nobody can ask to join": "**Вступ:** будь-який учасник може запросити когось; запитати вступ не можна",
@@ -1178,8 +1170,6 @@
   "Basil\u0004tag": "Базилік",
   "Baskets\u0004tag": "Кошики",
   "Batteries\u0004tag": "Батарейки",
-  "Beans off": "Боби вимкнено",
-  "Beans on": "Боби увімкнено",
   "Bedding and linen\u0004tag": "Постільна білизна",
   "Beds\u0004tag": "Ліжка",
   "Beds and growing\u0004tag": "Грядки та вирощування",
@@ -1454,7 +1444,6 @@
   "Horses\u0004tag": "Коні",
   "Hot water\u0004tag": "Гаряча вода",
   "House sitting\u0004tag": "Догляд за домом",
-  "How it works: {join} · {beans} · {votes} · {knocks}": "Як це працює: {join} · {beans} · {votes} · {knocks}",
   "How to get back in": "Як повернутися в акаунт",
   "I asked to be told when a community started here.": "Прохання повідомити, коли тут з’явиться спільнота, надіслано.",
   "I have an invite": "У мене є запрошення",
@@ -1995,17 +1984,9 @@
   "Your tools": "Ваші інструменти",
   "Zucchini": "Цукіні",
   "Zucchini\u0004tag": "Цукіні",
-  "any member invites": "запрошує будь-який учасник",
-  "anyone joins": "приєднується будь-хто",
   "from {community}": "із {community}",
   "northern hemisphere": "північна півкуля",
-  "only admins invite": "запрошують лише адміністратори",
-  "paused": "призупинено",
-  "requests to join off": "запити на вступ вимкнено",
-  "requests to join on": "запити на вступ увімкнено",
   "southern hemisphere": "південна півкуля",
-  "votes off": "голосування вимкнено",
-  "votes on": "голосування увімкнено",
   "{area}, within about {km} km": "{area}, у радіусі близько {km} км",
   "{from} to {to} weeks": "від {from} до {to} тижнів",
   "{from} · {door}": "{from} · {door}",
@@ -2618,12 +2599,6 @@
     "many": "{count} × {price} = {n} бобів",
     "other": "{count} × {price} = {n} боба"
   },
-  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
-    "one": "Зараз під захистом: {n} біб. {name} отримає {net}, коли ви виплатите боби (1.5% іде спільноті).",
-    "few": "Зараз під захистом: {n} боби. {name} отримає {net}, коли ви виплатите боби (1.5% іде спільноті).",
-    "many": "Зараз під захистом: {n} бобів. {name} отримає {net}, коли ви виплатите боби (1.5% іде спільноті).",
-    "other": "Зараз під захистом: {n} боба. {name} отримає {net}, коли ви виплатите боби (1.5% іде спільноті)."
-  },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
     "one": "Зараз залишилося лише {n}. Оберіть не більше {n}.",
     "few": "Зараз залишилося лише {n}. Оберіть не більше {n}.",
@@ -2711,18 +2686,6 @@
     "few": "Поодинці {count} виходить на {n} боби. Ціна за всі не може бути вищою.",
     "many": "Поодинці {count} виходить на {n} бобів. Ціна за всі не може бути вищою.",
     "other": "Поодинці {count} виходить на {n} боба. Ціна за всі не може бути вищою."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
-    "one": "1.5% іде спільноті. Ви отримуєте {n} біб за штуку.",
-    "few": "1.5% іде спільноті. Ви отримуєте {n} боби за штуку.",
-    "many": "1.5% іде спільноті. Ви отримуєте {n} бобів за штуку.",
-    "other": "1.5% іде спільноті. Ви отримуєте {n} боба за штуку."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
-    "one": "1.5% іде спільноті. Ви отримуєте {n} біб за штуку або {all} за всі.",
-    "few": "1.5% іде спільноті. Ви отримуєте {n} боби за штуку або {all} за всі.",
-    "many": "1.5% іде спільноті. Ви отримуєте {n} бобів за штуку або {all} за всі.",
-    "other": "1.5% іде спільноті. Ви отримуєте {n} боба за штуку або {all} за всі."
   },
   "Say how many you have: a whole number from 1 to {max}.": "Вкажіть, скільки у вас є: ціле число від 1 до {max}.",
   "A price for all of them needs 2 or more.": "Для ціни за всі потрібно 2 або більше.",
@@ -3374,7 +3337,6 @@
   "Beans held in trust.": "Боби заблоковано в трасті.",
   "Payment of Beans released to the provider.": "Оплату бобами переказано виконавцю.",
   "Payment of Beans released to you.": "Оплату бобами переказано вам.",
-  "Trust hold cancelled and funds refunded.": "Трастове утримання скасовано, а кошти повернуто.",
   "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} боб утримується в трасті.",
     "few": "{n} боби утримуються в трасті.",
@@ -3411,7 +3373,7 @@
   "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received": "{name} · {whatFor} · {n} бобів · сплачено {date} · отримано {net} бобів",
   "{name} · {whatFor} · {n} Beans · expired, not paid": "{name} · {whatFor} · {n} бобів · строк минув, не сплачено",
   "{name} · {whatFor} · {n} Beans · withdrawn": "{name} · {whatFor} · {n} бобів · відкликано",
-  "🧾 Bill from {name}": "🧾 Рахунок від {name}",
+  "📃 Bill from {name}": "📃 Рахунок від {name}",
   "{n} Beans": "{n} бобів",
   "About: {title} ›": "Про: {title} ›",
   "Sent {date} · waits until {until}": "Надіслано {date} · чекає до {until}",
@@ -3428,7 +3390,7 @@
   "Post an Offer to open your credit line, then you can pay this.": "Опублікуйте Пропозицію, щоб відкрити свою кредитну лінію, тоді ви зможете це сплатити.",
   "A first bill from someone can only be paid with Beans you hold. You hold {held}. Earn Beans by selling or helping: post an Offer. The bill waits until {date}.": "Перший рахунок від людини можна сплатити лише бобами, які ви вже маєте. У вас є {held}. Заробіть боби продажем або допомогою: опублікуйте Пропозицію. Рахунок чекає до {date}.",
   "You need {n} Beans to pay this. Earn Beans by selling or helping: post an Offer. The bill waits until {date}.": "Щоб сплатити це, вам потрібно {n} бобів. Заробіть боби продажем або допомогою: опублікуйте Пропозицію. Рахунок чекає до {date}.",
-  "🧾 Bill": "🧾 Рахунок",
+  "📃 Bill": "📃 Рахунок",
   "{name} sent you a bill: {whatFor} · {n} Beans. You choose whether to pay.": "Від {name} надійшов рахунок: {whatFor} · {n} бобів. Ви вирішуєте, чи сплачувати.",
   "Bill from {name}: {whatFor} · {n} Beans": "Рахунок від {name}: {whatFor} · {n} бобів",
   "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans": "Рахунок від {name}, з ким ви ще не мали угод: {whatFor} · {n} бобів",
@@ -4300,6 +4262,7 @@
   "Block {name}": "Заблокувати {name}",
   "Unblock {name}": "Розблокувати {name}",
   "Approve and hold in trust": "Схвалити та передати на довірче утримання",
+  "Approve": "Схвалити",
   "Cancel deal": "Скасувати обмін",
   "{n} hour|{n} hours": {
     "one": "{n} година",
@@ -4337,11 +4300,158 @@
     "many": "{n} угод",
     "other": "{n} угоди"
   },
+  "How Beans work": "Як влаштовані боби",
+  "More in the guide ›": "Докладніше в посібнику ›",
+  "How Beans work ›": "Як влаштовані боби ›",
+  "Beans are a record of help.": "Боби — це облік допомоги.",
+  "You earn Beans when you help someone. You spend them when someone helps you. They are not money from a bank, and everyone starts at zero.": "Ви отримуєте боби, коли допомагаєте. Ви витрачаєте їх, коли допомагають вам. Це не банківські гроші, і всі починають з нуля.",
+  "That is a rough guide. The two of you agree the price.": "Це лише орієнтир. Про ціну ви домовляєтеся вдвох.",
+  "Held in trust.": "На утриманні.",
+  "In a deal, the buyer's Beans are held in trust until the job is done. Then they go to the seller.": "В угоді боби покупця утримуються, доки роботу не виконано. Потім вони переходять продавцю.",
+  "Below zero is fine.": "Мінус — це нормально.",
+  "A credit line lets you spend before you earn. Owing costs nothing: there is no interest.": "Кредитна лінія дає витрачати раніше, ніж заробите. Борг нічого не коштує: відсотків немає.",
+  "Share one Offer.": "Поділіться однією Пропозицією.",
+  "Someone here can give you credit. It is yours to use once you have shared one Offer. You earn more credit by trading.": "Хтось тут може дати вам кредит. Ним можна користуватися, щойно ви поділитеся однією Пропозицією. Більше кредиту дає обмін.",
+  "The Commons.": "Спільне.",
+  "A small fee on each sale, and a monthly fee on Beans held above {free}, go to the Commons: the pool your community shares.": "Невелика плата з кожного продажу та щомісячна плата з бобів понад {free} йдуть у Спільне: спільний фонд вашої спільноти.",
+  "You can go below zero: that is your credit line. Credit someone gave you is yours to use once you have shared one Offer, and you earn more by trading. Being below zero costs nothing.": "Можна піти в мінус: це ваша кредитна лінія. Даний вам кредит доступний, щойно ви поділитеся Пропозицією, а обмін додає ще. Мінус нічого не коштує.",
+  "When a deal is agreed, the buyer's Beans are held in trust until the job is done and confirmed. If a deal gets stuck, an admin can step in.": "Коли угоду узгоджено, боби покупця утримуються, доки роботу не виконано й не підтверджено. Якщо угода зайде в глухий кут, може допомогти адміністратор.",
+  "**Beans:** people here trade in Beans. There is credit, and a Commons.": "**Боби:** тут обмінюються за боби. Є кредит і Спільне.",
+  "**Beans:** not used here. No prices and no credit.": "**Боби:** тут не використовуються. Ані цін, ані кредиту.",
+  "Who can join, Beans, decisions": "Хто може приєднатися, боби, рішення",
+  "About {n} Bean for an hour's help.|About {n} Beans for an hour's help.": {
+    "one": "Близько {n} боба за годину допомоги.",
+    "few": "Близько {n} бобів за годину допомоги.",
+    "many": "Близько {n} бобів за годину допомоги.",
+    "other": "Близько {n} боба за годину допомоги."
+  },
+  "A rough guide: {n} Bean is about an hour of someone's time. You and the other person agree the real price.|A rough guide: {n} Beans is about an hour of someone's time. You and the other person agree the real price.": {
+    "one": "Орієнтир: {n} біб — це приблизно година чийогось часу. Про справжню ціну ви домовляєтеся вдвох.",
+    "few": "Орієнтир: {n} боби — це приблизно година чийогось часу. Про справжню ціну ви домовляєтеся вдвох.",
+    "many": "Орієнтир: {n} бобів — це приблизно година чийогось часу. Про справжню ціну ви домовляєтеся вдвох.",
+    "other": "Орієнтир: {n} боба — це приблизно година чийогось часу. Про справжню ціну ви домовляєтеся вдвох."
+  },
+  "**Confirmed members** get a credit line of {amount} Bean.|**Confirmed members** get a credit line of {amount} Beans.": {
+    "one": "**Підтверджені учасники** отримують кредитну лінію {amount} біб.",
+    "few": "**Підтверджені учасники** отримують кредитну лінію {amount} боби.",
+    "many": "**Підтверджені учасники** отримують кредитну лінію {amount} бобів.",
+    "other": "**Підтверджені учасники** отримують кредитну лінію {amount} боба."
+  },
+  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Ваші обміни приватні. Ті, хто дає тут кредит (власники, адміністратори й поручителі), можуть бачити ваш баланс і вашу кредитну лінію, і кожен перегляд записується.",
+  "Market deal: {title}": "Угода на ринку: {title}",
+  "Market deal": "Угода на ринку",
+  "Sent back to you: {title}": "Повернено вам: {title}",
+  "{name} paid you: {title}": "{name} платить вам: {title}",
+  "The buyer paid you: {title}": "Покупець заплатив вам: {title}",
+  "Held in trust: {title} (for {name})": "На довірчому утриманні: {title} (для {name})",
+  "Paid {name}: {title}": "Оплата учаснику {name}: {title}",
+  "Held, then sent back: {title}": "Було на утриманні, потім повернено: {title}",
+  "the seller": "продавець",
+  "🤝 Held in trust": "🤝 У трасті",
+  "When Beans are held in trust, released or sent back": "Коли боби утримуються, виплачуються або повертаються",
+  "Beans held in trust, released or in dispute": "Боби в трасті, виплачені або в спорі",
+  "The {rate} market fee goes to the Commons.": "Ринковий збір {rate} іде до «Спільного».",
+  "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Коли {name} погодиться, буде утримано {n} ваш біб, доки ви не скажете, що роботу зроблено. Тоді {name} отримає {net}. Ринковий збір {rate} іде до «Спільного».",
+    "few": "Коли {name} погодиться, буде утримано {n} ваші боби, доки ви не скажете, що роботу зроблено. Тоді {name} отримає {net}. Ринковий збір {rate} іде до «Спільного».",
+    "many": "Коли {name} погодиться, буде утримано {n} ваших бобів, доки ви не скажете, що роботу зроблено. Тоді {name} отримає {net}. Ринковий збір {rate} іде до «Спільного».",
+    "other": "Коли {name} погодиться, буде утримано {n} вашого боба, доки ви не скажете, що роботу зроблено. Тоді {name} отримає {net}. Ринковий збір {rate} іде до «Спільного»."
+  },
+  "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
+    "one": "🤝 {n} біб у трасті",
+    "few": "🤝 {n} боби в трасті",
+    "many": "🤝 {n} бобів у трасті",
+    "other": "🤝 {n} боба в трасті"
+  },
+  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+    "one": "{n} біб утримується як плата за {units}.",
+    "few": "{n} боби утримуються як плата за {units}.",
+    "many": "{n} бобів утримується як плата за {units}.",
+    "other": "{n} боба утримується як плата за {units}."
+  },
+  "{n} Bean is held in trust.|{n} Beans are held in trust.": {
+    "one": "{n} біб у трасті.",
+    "few": "{n} боби в трасті.",
+    "many": "{n} бобів у трасті.",
+    "other": "{n} боба в трасті."
+  },
+  "You asked for {n} Bean. After the {rate} market fee you get {net}.|You asked for {n} Beans. After the {rate} market fee you get {net}.": {
+    "one": "Ви попросили {n} біб. Після ринкового збору {rate} ви отримаєте {net}.",
+    "few": "Ви попросили {n} боби. Після ринкового збору {rate} ви отримаєте {net}.",
+    "many": "Ви попросили {n} бобів. Після ринкового збору {rate} ви отримаєте {net}.",
+    "other": "Ви попросили {n} боба. Після ринкового збору {rate} ви отримаєте {net}."
+  },
+  "Releasing {n} Bean to {name}|Releasing {n} Beans to {name}": {
+    "one": "Виплачуємо {n} біб: {name}",
+    "few": "Виплачуємо {n} боби: {name}",
+    "many": "Виплачуємо {n} бобів: {name}",
+    "other": "Виплачуємо {n} боба: {name}"
+  },
+  "After the {rate} market fee you get {n} Bean.|After the {rate} market fee you get {n} Beans.": {
+    "one": "Після ринкового збору {rate} ви отримаєте {n} біб.",
+    "few": "Після ринкового збору {rate} ви отримаєте {n} боби.",
+    "many": "Після ринкового збору {rate} ви отримаєте {n} бобів.",
+    "other": "Після ринкового збору {rate} ви отримаєте {n} боба."
+  },
+  "After the {rate} market fee, the person who helps you gets {n} Bean.|After the {rate} market fee, the person who helps you gets {n} Beans.": {
+    "one": "Після ринкового збору {rate} той, хто вам допомагає, отримає {n} біб.",
+    "few": "Після ринкового збору {rate} той, хто вам допомагає, отримає {n} боби.",
+    "many": "Після ринкового збору {rate} той, хто вам допомагає, отримає {n} бобів.",
+    "other": "Після ринкового збору {rate} той, хто вам допомагає, отримає {n} боба."
+  },
+  "{n} Bean is held in trust now. {name} gets {net} when you release it. The {rate} market fee goes to the Commons.|{n} Beans are held in trust now. {name} gets {net} when you release them. The {rate} market fee goes to the Commons.": {
+    "one": "Зараз утримується {n} біб. {name} отримає {net}, коли ви його виплатите. Ринковий збір {rate} іде до «Спільного».",
+    "few": "Зараз утримуються {n} боби. {name} отримає {net}, коли ви їх виплатите. Ринковий збір {rate} іде до «Спільного».",
+    "many": "Зараз утримується {n} бобів. {name} отримає {net}, коли ви їх виплатите. Ринковий збір {rate} іде до «Спільного».",
+    "other": "Зараз утримується {n} боба. {name} отримає {net}, коли ви їх виплатите. Ринковий збір {rate} іде до «Спільного»."
+  },
+  "After the {rate} market fee you get {n} Bean for each one.|After the {rate} market fee you get {n} Beans for each one.": {
+    "one": "Після ринкового збору {rate} ви отримаєте {n} біб за кожен.",
+    "few": "Після ринкового збору {rate} ви отримаєте {n} боби за кожен.",
+    "many": "Після ринкового збору {rate} ви отримаєте {n} бобів за кожен.",
+    "other": "Після ринкового збору {rate} ви отримаєте {n} боба за кожен."
+  },
+  "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
+    "one": "Після ринкового збору {rate} ви отримаєте {n} біб за кожен або {all} бобів за всі.",
+    "few": "Після ринкового збору {rate} ви отримаєте {n} боби за кожен або {all} бобів за всі.",
+    "many": "Після ринкового збору {rate} ви отримаєте {n} бобів за кожен або {all} бобів за всі.",
+    "other": "Після ринкового збору {rate} ви отримаєте {n} боба за кожен або {all} бобів за всі."
+  },
+  "The Commons": "Спільне",
+  "Another community": "Інша спільнота",
+  "Purchase in another community": "Купівля в іншій спільноті",
+  "Pledge returned: the project was cancelled": "Внесок повернено: проєкт скасовано",
+  "Pledges to the project": "Внески в проєкт",
+  "Pledge returned: {title} didn't reach its goal": "Внесок повернено: {title} не досяг мети",
+  "Pledge returned: {title} had already reached its goal": "Внесок повернено: {title} уже досяг мети раніше",
+  "Pledge to a project": "Внесок у проєкт",
   "This one is free. No Beans move.": "Це безкоштовно. Боби не переказуються.",
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Ви платите {n} біб. Він перебуває під захистом, доки ви не скажете, що роботу виконано. Потім {name} отримує {net}. Ринкова комісія {rate} іде до Спільного.",
     "few": "Ви платите {n} боби. Вони перебувають під захистом, доки ви не скажете, що роботу виконано. Потім {name} отримує {net}. Ринкова комісія {rate} іде до Спільного.",
     "many": "Ви платите {n} бобів. Вони перебувають під захистом, доки ви не скажете, що роботу виконано. Потім {name} отримує {net}. Ринкова комісія {rate} іде до Спільного.",
     "other": "Ви платите {n} боба. Вони перебувають під захистом, доки ви не скажете, що роботу виконано. Потім {name} отримує {net}. Ринкова комісія {rate} іде до Спільного."
-  }
+  },
+  "{rate}%": "{rate}%",
+  "The Beans are held in trust when you confirm.": "Боби буде утримано, коли ви підтвердите.",
+  "The Beans are held in trust when {name} says yes.": "Боби буде утримано, коли {name} погодиться.",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "Нічого не утримується, доки {name} не погодиться. Потім плата утримується, доки ви не виплатите її після повернення. Ринковий збір {rate} іде до «Спільного».",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Нічого не утримується, доки {name} не погодиться. Потім утримується {n} біб. Після повернення ви виплачуєте його, і {name} отримує {net}. Ринковий збір {rate} іде до «Спільного».",
+    "few": "Нічого не утримується, доки {name} не погодиться. Потім утримуються {n} боби. Після повернення ви виплачуєте їх, і {name} отримує {net}. Ринковий збір {rate} іде до «Спільного».",
+    "many": "Нічого не утримується, доки {name} не погодиться. Потім утримується {n} бобів. Після повернення ви виплачуєте їх, і {name} отримує {net}. Ринковий збір {rate} іде до «Спільного».",
+    "other": "Нічого не утримується, доки {name} не погодиться. Потім утримується {n} боба. Після повернення ви виплачуєте їх, і {name} отримує {net}. Ринковий збір {rate} іде до «Спільного»."
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Зробіть домовлене, а потім попросіть {name} виплатити боби. Після ринкового збору {rate} ви отримаєте {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Зробіть домовлене, а потім попросіть {name} виплатити боби.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Позичання безкоштовне. Нічого не утримується: позикодавець спершу має погодитися.",
+  "If this post still shows here, you have not had your Beans yet.": "Якщо ця публікація ще тут, ви ще не отримали свої боби.",
+  "Cancel this deal? It is free, so no Beans move.": "Скасувати цей обмін? Він безкоштовний, тож боби не переходять.",
+  "Deal cancelled. It was free, so no Beans moved.": "Обмін скасовано. Він був безкоштовний, тож боби не переходили.",
+  "Cancel this deal? The Beans held in trust go back to you.": "Скасувати цей обмін? Утримані боби повернуться вам.",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "Скасувати цей обмін? Утримані боби повернуться: {name}.",
+  "Deal cancelled. The Beans went back to you.": "Обмін скасовано. Боби повернулися вам.",
+  "Deal cancelled. The Beans went back to {name}.": "Обмін скасовано. Боби повернулися: {name}.",
+  "the buyer": "покупець"
 }

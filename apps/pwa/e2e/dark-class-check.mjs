@@ -1,5 +1,7 @@
 /**
- * Dark mode, every class string in the web app, measured in Chromium (PR #1833, lane dark-pwa-fix5, 13 Oct 2026).
+ * The three looks (Light, Classic, Dark), every class string in the web app, measured in Chromium. It began as Dark mode's
+ * check (PR #1833, lane dark-pwa-fix5, 13 Oct 2026); Light joined it with the looks' slice S1 (Marty, 27 Dec 2026: three
+ * looks, each measured on both apps before a change merges). The name `dark-class-check` stays: CI and test-all call it.
  * Five review rounds on #1833 each found a new shape of one fault: a light hover fill with no dark partner, a dark hover
  * fill too close to the dark ink, then hover inks with no fill at all (check 4 §7: 2.20–4.25:1). Each round's test read
  * the class strings for the shape that round had found, so the next shape walked past it. This check reads no shapes:
@@ -14,7 +16,12 @@
  *   - The CSS: src/index.css built by the app's vite config (Tailwind over src, postcss, the minifier). That is byte for
  *     byte the app's rules in the shipped bundle, which only puts Leaflet's stylesheet in front; and it needs no other
  *     package built, so it runs beside the build in test-all.
- *   - Dark mode as the app sets it (html.dark.dark-theme), 320 px wide, on the dark page colour.
+ *   - Each look as the app sets it: Light with no class on <html>, Classic html.dark.dark-theme, Dark that and
+ *     data-bp-theme="night" (in code `dark` is Classic and `night` is Dark), 320 px wide, on that look's page colour.
+ *     One build, three measurements.
+ *   - A look fails when its count of places under AA is above the one recorded for it in e2e/class-check-ceiling.json
+ *     (a look with none recorded, Classic, allows none). A recorded count may only fall: when it has, lower the number
+ *     there in the same change. What is left in Light and Dark belongs to the looks' later slices (S2, S4).
  *   - States: at rest; under the pointer (:hover forced through the DevTools protocol on the element and every parent
  *     that has a hover class or is a `group`, as a pointer over the element hovers them all); with keyboard focus
  *     (:focus and :focus-visible) when the string has a focus class. `disabled:` never applies (WCAG exempts disabled
@@ -23,10 +30,10 @@
  *     (an element with only a fill and no text is a bar, a dot or a frame). An element holding only emoji is not judged
  *     (CSS colour does not reach an emoji). A placeholder: class is judged on an input's ::placeholder.
  *   - A branch with cursor-not-allowed is the app's disabled look, and WCAG exempts disabled controls.
- *   - A fill that is dark at rest and turns light under the pointer or with focus fails whatever its words read
- *     (a light-theme hover left in dark mode, check 3's shape).
- *   - A pair that comes out the same in light mode is the palette's, not dark mode's: it is listed, and does not fail
- *     (light is unchanged on purpose; white on emerald-500 is 2.54:1 in both themes).
+ *   - In the dark looks, a fill that is dark at rest and turns light under the pointer or with focus fails whatever its
+ *     words read (a light-theme hover left in dark mode, check 3's shape).
+ *   - In the dark looks, a pair that comes out the same in light is the palette's, not dark mode's: it is listed, and does
+ *     not fail there (white on emerald-500 is 2.54:1 in both themes). The Light measurement counts it.
  *   - What is behind the words: each layer from the element out to the page, gradients at every stop, the page's dark
  *     colour under all; opacity of the element and its parents. A background picture (the doodle wallpaper) counts as
  *     the colour it sits on, as dark-contrast-check.mjs counts it.
@@ -37,10 +44,11 @@
  *
  * Run:  pnpm --filter @beanpool/pwa dark-class-check
  *   DARK_CLASSES_PWA=<dir>  check another checkout's apps/pwa (fail-first on an older commit; its node_modules linked)
- *   DARK_CLASSES_ALL=1      also write every measurement to e2e/screenshots/dark-classes.json (dark, and under `light` the same
- *                           places in light: a colour-library change compares the two files before and after)
- *   DARK_CLASSES_JSON=<f>   also write the failures (and the palette's) to that file
- *   DARK_CLASSES_SET=night  measure the dark half in that set (data-bp-theme on <html>, as slice T3's picker sets it)
+ *   DARK_CLASSES_ALL=1      also write every measurement to e2e/screenshots/dark-classes-<look>.json (the look, and for a
+ *                           dark look the same places under `light`: a colour-library change compares the files before and after)
+ *   DARK_CLASSES_JSON=<f>   also write the failures (and the palette's), per look, to that file
+ *   DARK_CLASSES_SET=night  measure only that look (`light`, `dark` = Classic, `night` = Dark); the default is all three
+ *   DARK_CLASSES_LIST=1     list every place of a look even when its count is within the recorded one
  * Needs Chromium for Playwright once: pnpm --filter @beanpool/pwa exec playwright install --only-shell chromium
  */
 /* global console, process, document, getComputedStyle -- Node, and the page's side of evaluate() */
@@ -56,9 +64,16 @@ const HERE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PWA = process.env.DARK_CLASSES_PWA ? path.resolve(process.env.DARK_CLASSES_PWA) : HERE;
 const SRC = path.join(PWA, 'src');
 const started = Date.now();
-/** Which dark set to measure: `dark` (Classic, the default) or a further one the library writes a block for (`night`). */
-const SET = process.env.DARK_CLASSES_SET || 'dark';
-if (!/^[a-z]+$/.test(SET)) throw new Error(`DARK_CLASSES_SET must be a set's name, got ${SET}`);
+/** The looks to measure: all three (`light`, `dark` = Classic, `night` = Dark), or the one DARK_CLASSES_SET names. */
+const ALL_LOOKS = ['light', 'dark', 'night'];
+const LOOKS = process.env.DARK_CLASSES_SET ? [process.env.DARK_CLASSES_SET] : ALL_LOOKS;
+if (!LOOKS.every((l) => ALL_LOOKS.includes(l))) throw new Error(`DARK_CLASSES_SET must be one of ${ALL_LOOKS.join(', ')}, got ${process.env.DARK_CLASSES_SET}`);
+const LOOK_NAMES = { light: 'Light', dark: 'Classic', night: 'Dark' };
+/** Each look's recorded count of places under AA, which may only fall. A look not named allows none. */
+const CEILINGS = JSON.parse(fs.readFileSync(path.join(HERE, 'e2e/class-check-ceiling.json'), 'utf8'));
+if (!ALL_LOOKS.every((l) => CEILINGS[l] === undefined || (Number.isInteger(CEILINGS[l]) && CEILINGS[l] >= 0))) {
+    throw new Error('e2e/class-check-ceiling.json: each look\'s count must be a whole number');
+}
 
 /**
  * [file, a piece of the class string that marks the one place, why its dark words may read under AA]. The same four the
@@ -368,11 +383,13 @@ const APPLIES = (token, state) => {
     return variants.every((v) => v === 'dark' || (state === 'hover' && (v === 'hover' || v === 'group-hover')) || (state === 'focus' && (v === 'focus' || v === 'focus-visible')));
 };
 
-/** Draw places, measure rest, hover and focus; return the failures. */
-async function measurePlaces(browser, css, places) {
+/** Draw places, measure rest, hover and focus in one look; return the failures. */
+async function measurePlaces(browser, css, places, look) {
+    const isLight = look === 'light';
+    const htmlClass = isLight ? '' : 'dark dark-theme';
     const page = await browser.newPage({ viewport: { width: 320, height: 720 } });
-    // DARK_CLASSES_SET=night measures the dark half in that set (the colour library's Dark), as the picker will set it on <html>.
-    await page.setContent(`<!doctype html><html class="dark dark-theme"${SET === 'dark' ? '' : ` data-bp-theme="${SET}"`}><head><meta charset="utf-8"><style>${css}</style>
+    // `night` (Dark) is Classic's dark classes with data-bp-theme on <html>, as the picker sets it.
+    await page.setContent(`<!doctype html><html class="${htmlClass}"${look === 'night' ? ' data-bp-theme="night"' : ''}><head><meta charset="utf-8"><style>${css}</style>
 <style>*,*::before,*::after{transition:none!important;animation:none!important}
 #page{background-color:var(--pattern-bg,var(--bg-primary));color:var(--text-primary);padding:4px}
 #probe{color:rgb(1,2,3);background:none}</style></head><body><div id="probe"></div><div id="page"></div></body></html>`);
@@ -402,13 +419,17 @@ async function measurePlaces(browser, css, places) {
     };
 
     const theme = (cls) => page.evaluate((cls) => { document.documentElement.className = cls; }, cls);
-    /** One state in dark, and the same in light (a pair that is the same in light is the palette's, not dark mode's). */
+    /**
+     * One state in this look, and, for a dark look, the same in light (a pair that is the same in light is the palette's,
+     * not dark mode's).
+     */
     const both = async () => {
-        const dark = await page.evaluate(pageMeasure, drawn.length);
+        const seen = await page.evaluate(pageMeasure, drawn.length);
+        if (isLight) return [seen, []];
         await theme('');
         const light = await page.evaluate(pageMeasure, drawn.length);
-        await theme('dark dark-theme');
-        return [dark, light];
+        await theme(htmlClass);
+        return [seen, light];
     };
     const [rest, restLight] = await both();
     // A pointer over the element hovers it and every parent; only those with a hover class (or a group) change.
@@ -454,7 +475,7 @@ async function measurePlaces(browser, css, places) {
                 if (state !== 'rest' && base && base.ink === seen.ink && base.fill === seen.fill) continue;
                 // Dark at rest and light under the pointer: a light-theme fill flashing in dark mode fails even when its
                 // light-theme ink reads on it (that pair is light mode's, so the contrast alone would file it as the palette's).
-                if (state !== 'rest' && base && lightness(seen.fill) > 0.4 && lightness(base.fill) < 0.2) {
+                if (!isLight && state !== 'rest' && base && lightness(seen.fill) > 0.4 && lightness(base.fill) < 0.2) {
                     failures.push({ state, why: 'turns light', ratio: seen.ratio, need: need(m, which), at: `${p.rel}:${p.line}`, span: p.span, tag: p.tag || '(string)', ink: seen.ink, fill: seen.fill, cls: p.cls, fills: [base.fill, seen.fill] });
                     continue;
                 }
@@ -477,6 +498,13 @@ function lightness(rgb) {
 
 // ——— Canaries: each shape the rounds found must fail here, and its fix must pass ———
 
+/** Light's: pale grey words on a white card fail, the page's ink passes, and a pale placeholder fails. */
+const LIGHT_CANARIES = [
+    ['text-nature-400', 'span', ['bg-white'], 'rest'],
+    ['text-nature-900', 'span', ['bg-white'], null],
+    ['bg-white text-nature-900 placeholder:text-nature-400', 'input', [], 'rest placeholder'],
+];
+
 const CANARIES = [
     // [class string, tag, parents' classes (outermost first), the state that must fail, or null for must-pass]
     ['bg-white dark:bg-nature-800 text-nature-700 dark:text-nature-300 hover:bg-oat-200', 'button', [], 'hover'], // light hover fill, no dark partner (check 2)
@@ -497,21 +525,22 @@ const CANARIES = [
     ['bg-terra-500 dark:bg-terra-600 text-white dark:text-nature-900', 'button', [], 'rest'], // ...which does not excuse another ink
 ];
 
-async function canaries(browser, css) {
+async function canaries(browser, css, look) {
+    const list = look === 'light' ? LIGHT_CANARIES : CANARIES;
     // Tailwind writes a rule only for a class the source uses, so a canary may use only those.
     const escape = (token) => token.replace(/([:/[\]#.%!])/g, '\\$1');
-    const missing = [...new Set(CANARIES.flatMap(([cls, , parents]) => words([cls, ...parents].join(' '))))]
+    const missing = [...new Set(list.flatMap(([cls, , parents]) => words([cls, ...parents].join(' '))))]
         .filter((t) => COLOURISH.test(utilityOf(t)) && !css.includes(`.${escape(t)}`));
     if (missing.length) throw new Error(`a canary uses a class the app no longer uses, so the CSS has no rule for it (pick another): ${missing.join(' ')}`);
-    const places = CANARIES.map(([cls, tag, parents]) => ({ rel: 'canary', line: 0, cls, tag, holdsText: true, parents: parents.map((c) => ({ cls: c, tag: 'div' })) }));
-    const { failures } = await measurePlaces(browser, css, places);
+    const places = list.map(([cls, tag, parents]) => ({ rel: 'canary', line: 0, cls, tag, holdsText: true, parents: parents.map((c) => ({ cls: c, tag: 'div' })) }));
+    const { failures } = await measurePlaces(browser, css, places, look);
     const wrong = [];
-    CANARIES.forEach(([cls, , , expect]) => {
+    list.forEach(([cls, , , expect]) => {
         const got = failures.filter((f) => f.cls === cls).map((f) => f.state);
         if (expect ? !got.includes(expect) : got.length) wrong.push(`${cls} — expected ${expect ?? 'a pass'}, got ${got.join(', ') || 'a pass'}`);
     });
-    if (wrong.length) throw new Error(`the check did not see what it must see:\n  ${wrong.join('\n  ')}`);
-    return CANARIES.length;
+    if (wrong.length) throw new Error(`the check did not see what it must see in ${LOOK_NAMES[look]}:\n  ${wrong.join('\n  ')}`);
+    return list.length;
 }
 
 // ——— Run ———
@@ -519,7 +548,6 @@ async function canaries(browser, css) {
 const css = await builtCss();
 const browser = await chromium.launch();
 try {
-    const canaryCount = await canaries(browser, css);
     const all = classStrings();
     const unique = new Map();
     for (const p of all) {
@@ -527,7 +555,19 @@ try {
         if (!unique.has(key)) unique.set(key, p);
     }
     const places = [...unique.values()];
-    const result = await measurePlaces(browser, css, places);
+    const json = {};
+    for (const look of LOOKS) await measureLook(browser, places, look, json);
+    if (process.env.DARK_CLASSES_JSON) fs.writeFileSync(process.env.DARK_CLASSES_JSON, JSON.stringify(json, null, 1));
+} finally {
+    await browser.close();
+}
+
+/** One look: its canaries, then every place; prints what it found and sets the exit code when the look fails. */
+async function measureLook(browser, places, look, json) {
+    const name = LOOK_NAMES[look];
+    const canaryCount = await canaries(browser, css, look);
+    // Each measurement writes on its own copy of the places.
+    const result = await measurePlaces(browser, css, places.map((p) => ({ ...p })), look);
     const seen = new Set();
     const failures = result.failures.filter((f) => {
         const key = `${f.state} ${f.at} ${f.ink} ${f.fill}`;
@@ -535,29 +575,42 @@ try {
         seen.add(key);
         return true;
     }).sort((a, b) => a.at.localeCompare(b.at, 'en', { numeric: true }) || a.state.localeCompare(b.state));
-    if (process.env.DARK_CLASSES_JSON) fs.writeFileSync(process.env.DARK_CLASSES_JSON, JSON.stringify({ failures, palette: result.palette }, null, 1));
+    json[look] = { failures, palette: result.palette };
     if (process.env.DARK_CLASSES_ALL === '1') {
-        const file = path.join(HERE, 'e2e/screenshots/dark-classes.json');
+        const file = path.join(HERE, `e2e/screenshots/dark-classes-${look}.json`);
         fs.mkdirSync(path.dirname(file), { recursive: true });
         fs.writeFileSync(file, JSON.stringify(result.drawnPlaces.map((p, i) => ({ at: `${p.rel}:${p.line}`, cls: p.cls, tag: p.tag, rest: result.rest[i], hover: p.hovers ? result.hover[i] : undefined, focus: p.focuses ? result.focus[i] : undefined,
-            light: { rest: result.restLight[i], hover: p.hovers ? result.hoverLight[i] : undefined, focus: p.focuses ? result.focusLight[i] : undefined } })), null, 1));
+            light: look === 'light' ? undefined : { rest: result.restLight[i], hover: p.hovers ? result.hoverLight[i] : undefined, focus: p.focuses ? result.focusLight[i] : undefined } })), null, 1));
     }
     const secs = ((Date.now() - started) / 1000).toFixed(1);
-    console.log(`${canaryCount} canaries as expected; ${new Set(places.map((p) => p.cls)).size} class strings in ${places.length} places, ${result.drawn} drawn and measured in dark at rest, ${result.hovered} elements hovered, ${result.focused} focused (${secs} s).`);
+    console.log(`\n[${name}] ${canaryCount} canaries as expected; ${new Set(places.map((p) => p.cls)).size} class strings in ${places.length} places, ${result.drawn} drawn and measured at rest, ${result.hovered} elements hovered, ${result.focused} focused (${secs} s).`);
     const show = (f) => {
         const tokens = words(f.cls).filter((t) => /(?:^|:)(?:text|bg|from|via|to)-|placeholder:/.test(t) && !/^(?:sm|md|lg|xl|2xl):/.test(t));
         return `  ${f.at} ${f.state}${f.why ? ` (${f.why})` : ''} ${f.ratio.toFixed(2)}:1 (needs ${f.need}) <${f.tag}> ink ${f.ink} on ${f.fill} | ${tokens.join(' ')}`;
     };
-    const palette = [...new Set(result.palette.map(show))].sort();
-    console.log(`${palette.length} place(s) under AA read the same in light mode: the palette's, not dark mode's (DARK_CLASSES_PALETTE=1 lists them).`);
-    if (process.env.DARK_CLASSES_PALETTE === '1') console.log(palette.join('\n'));
-    if (failures.length) {
-        console.log(`\n${failures.length} place(s) whose words read under AA in dark mode:\n`);
-        for (const f of failures) console.log(show(f));
-        process.exitCode = 1;
-    } else {
-        console.log('Every class string reads at AA in dark mode, at rest, under the pointer and with focus.');
+    if (look !== 'light') {
+        const palette = [...new Set(result.palette.map(show))].sort();
+        console.log(`${palette.length} place(s) under AA read the same in light mode: the palette's, not ${name}'s (DARK_CLASSES_PALETTE=1 lists them).`);
+        if (process.env.DARK_CLASSES_PALETTE === '1') console.log(palette.join('\n'));
     }
-} finally {
-    await browser.close();
+    verdict(look, failures, show);
+}
+
+/** A look passes while its count of places under AA is no more than the recorded one (none, when none is recorded). */
+function verdict(look, failures, show) {
+    const name = LOOK_NAMES[look];
+    const ceiling = CEILINGS[look] ?? 0;
+    const over = failures.length > ceiling;
+    if (!failures.length && !ceiling) {
+        console.log(`Every class string reads at AA in ${name}, at rest, under the pointer and with focus.`);
+        return;
+    }
+    console.log(`${failures.length} place(s) whose words read under AA in ${name}; the recorded count is ${ceiling}.`);
+    if (over || process.env.DARK_CLASSES_LIST === '1') for (const f of failures) console.log(show(f));
+    if (over) {
+        console.log(`\n${name} fails: ${failures.length - ceiling} more than recorded. Fix the new ones (DARK_CLASSES_LIST=1 lists every place); a number in e2e/class-check-ceiling.json may only fall.`);
+        process.exitCode = 1;
+    } else if (failures.length < ceiling) {
+        console.log(`${name} got better: lower "${look}" in e2e/class-check-ceiling.json to ${failures.length}, in this change.`);
+    }
 }

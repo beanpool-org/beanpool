@@ -15,9 +15,9 @@ vi.mock('@react-native-async-storage/async-storage', () => ({
 }));
 vi.mock('../db', () => ({ signedGet: vi.fn() }));
 
-import { PRICE_UNITS, dealAmountFor, dealQuantityUnit, priceUnitTakesQuantity, priceUnitsOffered, setLanguage, type PriceUnit } from '@beanpool/core';
+import { PRICE_UNITS, askedToEarnLine, dealAmountFor, heldForLine, dealQuantityUnit, priceUnitTakesQuantity, priceUnitsOffered, setLanguage, type PriceUnit } from '@beanpool/core';
 import {
-    committedOfferWords, confirmWorkedLabel, enterpriseWorkedCopy, netWords, priceUnitWords, requestedNeedWords, requestQuantityWords, trustCommitmentCopy,
+    confirmWorkedLabel, enterpriseWorkedCopy, priceUnitWords, requestQuantityWords, trustCommitmentCopy,
 } from '../price-unit-words';
 import { readNodeProfile } from '../node-profile';
 import { askedUnit } from '../home-cards';
@@ -101,19 +101,19 @@ describe('phone labels for every price unit (old and new)', () => {
         expect(sections.find((s) => s.id === 'toBuy')?.listings.map((l) => l.id)).toEqual(['kg']);
     });
 
-    it('table: every unit has its own deal words on the phone (take-up box, commitment, request, release label, keeper prompt)', () => {
+    it('table: every unit has its own deal words on the phone (take-up box, held line, request, release label, keeper prompt)', () => {
         // One row per unit: what app/post/[id].tsx and app/treasury-manage.tsx draw for it (utils/price-unit-words.ts).
         const expected: Record<PriceUnit, {
-            suffix: string; box: string; a11y: string; placeholder: string; offer: string; need: string; request: string; release: string; heading: string; prompt: string;
+            suffix: string; box: string; a11y: string; placeholder: string; offer: string; request: string; release: string; heading: string; prompt: string;
         }> = {
-            fixed: { suffix: '', box: 'TRUST COMMITMENT (UNITS)', a11y: 'Trust commitment in units', placeholder: 'Units', offer: 'You have committed 18.75 credits to a Trust Wallet for this offer.', need: 'You have requested to earn 18.75 credits (18.47 net after 1.5% transaction fee) {owned} for fulfilling this need.', request: '', release: 'CONFIRM ACTUAL UNITS WORKED', heading: 'Confirm Units Worked', prompt: 'Enter actual units worked for "Eggs":' },
-            each: { suffix: '', box: 'TRUST COMMITMENT (UNITS)', a11y: 'Trust commitment in units', placeholder: 'Units', offer: 'You have committed 18.75 credits to a Trust Wallet for this offer.', need: 'You have requested to earn 18.75 credits (18.47 net after 1.5% transaction fee) {owned} for fulfilling this need.', request: '', release: 'CONFIRM ACTUAL UNITS WORKED', heading: 'Confirm Units Worked', prompt: 'Enter actual units worked for "Eggs":' },
-            hourly: { suffix: '/ Hr', box: 'TRUST COMMITMENT (HOURS)', a11y: 'Trust commitment in hours', placeholder: 'Hours', offer: 'You have committed 18.75 credits (2.5 hours) to a Trust Wallet for this offer.', need: 'You have requested to earn 18.75 credits (2.5 hours) (18.47 net after 1.5% transaction fee) {owned} for fulfilling this need.', request: '2.5 hours estimated', release: 'CONFIRM ACTUAL HOURS WORKED', heading: 'Confirm Hours Worked', prompt: 'Enter actual hours worked for "Eggs":' },
-            daily: { suffix: '/ Dy', box: 'TRUST COMMITMENT (DAYS)', a11y: 'Trust commitment in days', placeholder: 'Days', offer: 'You have committed 18.75 credits (2.5 days) to a Trust Wallet for this offer.', need: 'You have requested to earn 18.75 credits (2.5 days) (18.47 net after 1.5% transaction fee) {owned} for fulfilling this need.', request: '2.5 days', release: 'CONFIRM ACTUAL DAYS WORKED', heading: 'Confirm Days Worked', prompt: 'Enter actual days worked for "Eggs":' },
-            weekly: { suffix: '/ Wk', box: 'TRUST COMMITMENT (WEEKS)', a11y: 'Trust commitment in weeks', placeholder: 'Weeks', offer: 'You have committed 18.75 credits (2.5 weeks) to a Trust Wallet for this offer.', need: 'You have requested to earn 18.75 credits (2.5 weeks) (18.47 net after 1.5% transaction fee) {owned} for fulfilling this need.', request: '2.5 weeks', release: 'CONFIRM ACTUAL WEEKS WORKED', heading: 'Confirm Weeks Worked', prompt: 'Enter actual weeks worked for "Eggs":' },
-            monthly: { suffix: '/ Mo', box: 'TRUST COMMITMENT (MONTHS)', a11y: 'Trust commitment in months', placeholder: 'Months', offer: 'You have committed 18.75 credits (2.5 months) to a Trust Wallet for this offer.', need: 'You have requested to earn 18.75 credits (2.5 months) (18.47 net after 1.5% transaction fee) {owned} for fulfilling this need.', request: '2.5 months', release: 'CONFIRM ACTUAL MONTHS WORKED', heading: 'Confirm Months Worked', prompt: 'Enter actual months worked for "Eggs":' },
-            yearly: { suffix: '/ Yr', box: 'TRUST COMMITMENT (YEARS)', a11y: 'Trust commitment in years', placeholder: 'Years', offer: 'You have committed 18.75 credits (2.5 years) to a Trust Wallet for this offer.', need: 'You have requested to earn 18.75 credits (2.5 years) (18.47 net after 1.5% transaction fee) {owned} for fulfilling this need.', request: '2.5 years', release: 'CONFIRM ACTUAL YEARS WORKED', heading: 'Confirm Years Worked', prompt: 'Enter actual years worked for "Eggs":' },
-            per_kg: { suffix: '/ kg', box: 'WEIGHT (KILOS)', a11y: 'Weight in kilos', placeholder: 'Kilos', offer: 'You have committed 18.75 credits (2.5 kilos) to a Trust Wallet for this offer.', need: 'You have requested to earn 18.75 credits (2.5 kilos) (18.47 net after 1.5% transaction fee) {owned} for fulfilling this need.', request: '2.5 kilos', release: 'CONFIRM ACTUAL WEIGHT (KILOS)', heading: 'Confirm Weight (Kilos)', prompt: 'Enter the actual weight in kilos for "Eggs":' },
+            fixed: { suffix: '', box: 'TRUST COMMITMENT (UNITS)', a11y: 'Trust commitment in units', placeholder: 'Units', offer: '18.75 Beans are held in trust.', request: '', release: 'CONFIRM ACTUAL UNITS WORKED', heading: 'Confirm Units Worked', prompt: 'Enter actual units worked for "Eggs":' },
+            each: { suffix: '', box: 'TRUST COMMITMENT (UNITS)', a11y: 'Trust commitment in units', placeholder: 'Units', offer: '18.75 Beans are held in trust.', request: '', release: 'CONFIRM ACTUAL UNITS WORKED', heading: 'Confirm Units Worked', prompt: 'Enter actual units worked for "Eggs":' },
+            hourly: { suffix: '/ Hr', box: 'TRUST COMMITMENT (HOURS)', a11y: 'Trust commitment in hours', placeholder: 'Hours', offer: '18.75 Beans are held in trust for 2.5 hours.', request: '2.5 hours estimated', release: 'CONFIRM ACTUAL HOURS WORKED', heading: 'Confirm Hours Worked', prompt: 'Enter actual hours worked for "Eggs":' },
+            daily: { suffix: '/ Dy', box: 'TRUST COMMITMENT (DAYS)', a11y: 'Trust commitment in days', placeholder: 'Days', offer: '18.75 Beans are held in trust for 2.5 days.', request: '2.5 days', release: 'CONFIRM ACTUAL DAYS WORKED', heading: 'Confirm Days Worked', prompt: 'Enter actual days worked for "Eggs":' },
+            weekly: { suffix: '/ Wk', box: 'TRUST COMMITMENT (WEEKS)', a11y: 'Trust commitment in weeks', placeholder: 'Weeks', offer: '18.75 Beans are held in trust for 2.5 weeks.', request: '2.5 weeks', release: 'CONFIRM ACTUAL WEEKS WORKED', heading: 'Confirm Weeks Worked', prompt: 'Enter actual weeks worked for "Eggs":' },
+            monthly: { suffix: '/ Mo', box: 'TRUST COMMITMENT (MONTHS)', a11y: 'Trust commitment in months', placeholder: 'Months', offer: '18.75 Beans are held in trust for 2.5 months.', request: '2.5 months', release: 'CONFIRM ACTUAL MONTHS WORKED', heading: 'Confirm Months Worked', prompt: 'Enter actual months worked for "Eggs":' },
+            yearly: { suffix: '/ Yr', box: 'TRUST COMMITMENT (YEARS)', a11y: 'Trust commitment in years', placeholder: 'Years', offer: '18.75 Beans are held in trust for 2.5 years.', request: '2.5 years', release: 'CONFIRM ACTUAL YEARS WORKED', heading: 'Confirm Years Worked', prompt: 'Enter actual years worked for "Eggs":' },
+            per_kg: { suffix: '/ kg', box: 'WEIGHT (KILOS)', a11y: 'Weight in kilos', placeholder: 'Kilos', offer: '18.75 Beans are held in trust for 2.5 kilos.', request: '2.5 kilos', release: 'CONFIRM ACTUAL WEIGHT (KILOS)', heading: 'Confirm Weight (Kilos)', prompt: 'Enter the actual weight in kilos for "Eggs":' },
         };
         expect(Object.keys(expected)).toEqual([...PRICE_UNITS]);
         for (const unit of PRICE_UNITS) {
@@ -123,17 +123,19 @@ describe('phone labels for every price unit (old and new)', () => {
             expect(held).toBe(1875);
             expect(priceUnitWords(unit), unit).toBe(row.suffix);
             expect(trustCommitmentCopy(unit), unit).toEqual({ label: row.box, accessibilityLabel: row.a11y, placeholder: row.placeholder });
-            expect(committedOfferWords(dealQuantityUnit(unit), 2.5, held), unit).toBe(row.offer);
-            expect(requestedNeedWords(dealQuantityUnit(unit), 2.5, held), unit).toBe(row.need);
+            // What the deal holds once it holds it, in the price's own unit; a request says what will reach the helper.
+            expect(heldForLine(held, dealQuantityUnit(unit), 2.5), unit).toBe(row.offer);
+            expect(askedToEarnLine(held), unit).toBe('You asked for 18.75 Beans. After the 1.5% market fee you get 18.47 Beans.');
             expect(requestQuantityWords(dealQuantityUnit(unit), false, 2.5), unit).toBe(row.request);
             expect(confirmWorkedLabel(unit), unit).toBe(row.release);
             const keeper = enterpriseWorkedCopy(unit, 'Eggs');
             expect([keeper.heading, keeper.prompt], unit).toEqual([row.heading, row.prompt]);
             expect(row.request !== '', `${unit} names its quantity`).toBe(priceUnitTakesQuantity(unit));
         }
-        expect(committedOfferWords('kilo', 1, 750)).toBe('You have committed 7.50 credits (1 kilo) to a Trust Wallet for this offer.');
+        expect(heldForLine(750, 'kilo', 1)).toBe('7.50 Beans are held in trust for 1 kilo.');
         expect(enterpriseWorkedCopy('per_kg', 'Eggs').invalidMessage).toBe('Please enter a valid positive number of kilos.');
         expect(trustCommitmentCopy('per_litre').label).toBe('TRUST COMMITMENT (UNITS)');
-        expect(netWords(null)).toBe('—');
+        // A figure that is none is never written as a number.
+        expect(askedToEarnLine(Number.NaN)).toBe('You asked for — Beans. After the 1.5% market fee you get — Beans.');
     });
 });

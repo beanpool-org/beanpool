@@ -524,3 +524,6 @@ export function homeHintStoreKey(publicKey: string): string {
 export function homeTipsStoreKey(publicKey: string): string {
     return `${HOME_STORE_PREFIX}tips:${publicKey.toLowerCase()}`;
 }
+
+/** The Market's remembered view, distance and Beans only (utils/market-remember.ts). */
+export const MARKET_REMEMBERED_STORE_KEY = 'beanpool_market_remembered';

@@ -157,7 +157,13 @@ export const ChatComposer = forwardRef<ChatComposerHandle, Props>(function ChatC
             resetInputBox();
             scheduleClearSweep(prior);
         },
-        focus: () => inputRef.current?.focus(),
+        focus: () => {
+            const box = inputRef.current;
+            // Android 8 leaves the cursor in the box when the keyboard is closed, and focus() on a box that has it does
+            // nothing: it lets go first, so the keyboard comes up.
+            if (box?.isFocused()) box.blur();
+            box?.focus();
+        },
         currentText: () => draftRef.current.trim(),
     }));
 

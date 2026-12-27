@@ -4,6 +4,10 @@
  * real: app/chat/[id].tsx (one-to-one) and components/GroupChatView.tsx (a group), with the real composer, row and sheet. The
  * sheet closes the keyboard as it opens. If it was up, Reply or Edit puts the cursor back in the box, once the sheet's window
  * has gone; if it was down, the box is left alone. The harness is dm-requests-chat-render.test.ts's.
+ *
+ * Both kinds of Android, as walked on an emulator. A newer one takes the cursor out of the box as the keyboard closes.
+ * Android 8 leaves it there, and then two things differ: focus() on the box does nothing, and a ScrollView that does not say
+ * keyboardShouldPersistTaps takes the first tap on anything inside it for itself (react-native ScrollView.js).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // The shipped pictures' requires (utils/bundled-avatars.ts, through MemberAvatar and the picture sheet) load as a number.
@@ -20,8 +24,8 @@ import { createRoot, type Root } from 'react-dom/client';
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 
 const alerts = vi.hoisted(() => ({ said: [] as string[], opened: [] as string[] }));
-/** The phone's keyboard: up or down, and closed as the real one closes (the box loses the cursor). */
-const keyboard = vi.hoisted(() => ({ up: false }));
+/** The phone's keyboard: up or down. `keepsCursor` is Android 8, where closing it leaves the cursor in the box. */
+const keyboard = vi.hoisted(() => ({ up: false, keepsCursor: false }));
 
 vi.mock('react-native', () => {
     const roles: Record<string, string> = { header: 'heading', button: 'button', link: 'link', radio: 'radio', alert: 'alert', progressbar: 'progressbar' };
@@ -38,13 +42,27 @@ vi.mock('react-native', () => {
         if (onChangeText) {
             attrs.onChange = () => {};
             attrs.ref = (node: any) => {
-                if (node) Object.assign(node, { clear: () => { node.value = ''; }, setNativeProps: (p: { text: string }) => { node.value = p.text; } });
+                if (node && !node.isFocused) {
+                    Object.assign(node, { clear: () => { node.value = ''; }, setNativeProps: (p: { text: string }) => { node.value = p.text; }, isFocused: () => document.activeElement === node });
+                    // As on the phone, the keyboard comes up as the box takes the cursor, and only then: focus() on a box
+                    // that has it already is no event, here as in React Native.
+                    node.addEventListener('focus', () => { keyboard.up = true; });
+                }
                 if (typeof ref === 'function') ref(node); else if (ref) ref.current = node;
             };
         }
         return createElement(tag, attrs, onChangeText ? undefined : children);
     };
     const listener = () => ({ remove() {} });
+    const ScrollView = ({ children, keyboardShouldPersistTaps: persists, testID }: Record<string, any>) => createElement('div', {
+        'data-testid': testID,
+        onClickCapture: (e: { stopPropagation(): void }) => {
+            const held = document.activeElement as HTMLElement | null;
+            if (!keyboard.keepsCursor || (persists && persists !== 'never') || held?.tagName !== 'INPUT') return;
+            e.stopPropagation();
+            held.blur();
+        },
+    }, children);
     const FlatList = ({ data, renderItem, keyExtractor, ListHeaderComponent, ListFooterComponent, ListEmptyComponent }: Record<string, any>) => createElement('div', null,
         ListHeaderComponent,
         (data ?? []).length
@@ -56,7 +74,7 @@ vi.mock('react-native', () => {
         Image: el('img'),
         Dimensions: { get: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }) },
         FlatList,
-        View: el('div'), Text: el('span'), Pressable: el('button'), ScrollView: el('div'), TextInput: el('input'),
+        View: el('div'), Text: el('span'), Pressable: el('button'), ScrollView, TextInput: el('input'),
         TouchableOpacity: el('button'), SafeAreaView: el('div'), RefreshControl: () => null, ActivityIndicator: () => createElement('span', { 'data-spinner': 'true' }),
         Modal: ({ visible, children }: { visible: boolean; children?: unknown }) => (visible ? createElement('div', { 'data-modal': 'true' }, children as any) : null),
         StyleSheet: { create: (s: unknown) => s, hairlineWidth: 1, absoluteFill: {}, absoluteFillObject: {}, flatten: (s: unknown) => flat(s) },
@@ -125,7 +143,7 @@ vi.mock('react-native-keyboard-controller', () => {
     return {
         KeyboardAvoidingView: pass, KeyboardAwareScrollView: pass, KeyboardController: {
             isVisible: () => keyboard.up,
-            dismiss: async () => { keyboard.up = false; (document.activeElement as HTMLElement | null)?.blur(); },
+            dismiss: async () => { keyboard.up = false; if (!keyboard.keepsCursor) (document.activeElement as HTMLElement | null)?.blur(); },
             setInputMode: () => {}, setDefaultMode: () => {},
         },
         AndroidSoftInputModes: {}, useKeyboardState: (pick?: (s: { isVisible: boolean; height: number }) => unknown) => (pick ? pick({ isVisible: false, height: 0 }) : { isVisible: false, height: 0 }),
@@ -231,8 +249,8 @@ const box = () => host.querySelector<HTMLInputElement>('input[placeholder^="Mess
 const sheet = () => host.querySelector('[data-testid="message-menu"]');
 /** The member types (keyboard up, the cursor in the box), or has put the keyboard away. */
 function setKeyboard(up: boolean) {
+    act(() => { box().blur(); if (up) box().focus(); });
     keyboard.up = up;
-    act(() => { if (up) box().focus(); else box().blur(); });
 }
 /** The line's bubble, once the screen has read and drawn it (a busy machine takes longer than a fixed number of turns). */
 async function bubbleOf(words: string): Promise<HTMLElement> {
@@ -251,38 +269,44 @@ async function pick(words: string, row: 'reply' | 'edit' | 'close'): Promise<voi
     await settle(2);
     expect(sheet(), 'the sheet').not.toBeNull();
     // The sheet is up and the keyboard has gone from under it.
-    expect(document.activeElement).not.toBe(box());
+    expect(keyboard.up).toBe(false);
     const to = row === 'close' ? 'button[aria-label="Close menu"]' : `[data-testid="message-menu-${row}"]`;
     pressedAt = performance.now();
     await act(async () => { host.querySelector<HTMLElement>(to)!.click(); });
     await settle(2);
 }
 
-describe.each([['a one-to-one chat', openDm], ['a group chat', openGroup]] as const)('Reply and Edit in %s', (_name, openChat) => {
-    it.each([['reply', 'Is the ladder free?'], ['edit', 'Yes it is']] as const)('%s: the keyboard comes back if it was up, after the sheet has gone, and stays down otherwise', async (row, words) => {
-        await openChat();
+describe.each([['a newer Android', false], ['Android 8', true]] as const)('%s', (_phone, keepsCursor) => {
+    beforeEach(() => { keyboard.keepsCursor = keepsCursor; });
 
-        setKeyboard(true);
-        // Each time the box takes the cursor: how long after the press, and whether the sheet was still on the screen.
-        const took: Array<{ after: number; sheetUp: boolean }> = [];
-        box().addEventListener('focus', () => { took.push({ after: performance.now() - pressedAt, sheetUp: !!sheet() }); });
-        await pick(words, row);
-        expect(sheet()).toBeNull();
-        await wait(SHEET_GONE_MS + 50);
-        expect(document.activeElement, 'the cursor back in the box').toBe(box());
-        expect(took).toHaveLength(1);
-        expect(took[0].sheetUp).toBe(false);
-        expect(took[0].after, 'not while the sheet\'s window may still be there').toBeGreaterThanOrEqual(SHEET_GONE_MS - 5);
-        if (row === 'edit') expect(box().value).toBe(words);
+    describe.each([['a one-to-one chat', openDm], ['a group chat', openGroup]] as const)('Reply and Edit in %s', (_name, openChat) => {
+        it.each([['reply', 'Is the ladder free?'], ['edit', 'Yes it is']] as const)('%s: one tap on the row; the keyboard comes back if it was up, after the sheet has gone, and stays down otherwise', async (row, words) => {
+            await openChat();
 
-        setKeyboard(false);
-        await pick(words, row);
-        await wait(SHEET_GONE_MS + 50);
-        expect(document.activeElement, 'the keyboard was down: the box is left alone').not.toBe(box());
+            setKeyboard(true);
+            // Each time the box takes the cursor: how long after the press, and whether the sheet was still on the screen.
+            const took: Array<{ after: number; sheetUp: boolean }> = [];
+            box().addEventListener('focus', () => { took.push({ after: performance.now() - pressedAt, sheetUp: !!sheet() }); });
+            await pick(words, row);
+            expect(sheet(), 'one tap on the row closes the sheet').toBeNull();
+            await wait(SHEET_GONE_MS + 50);
+            expect(keyboard.up, 'the keyboard back').toBe(true);
+            expect(document.activeElement, 'the cursor in the box').toBe(box());
+            expect(took).toHaveLength(1);
+            expect(took[0].sheetUp).toBe(false);
+            expect(took[0].after, 'not while the sheet\'s window may still be there').toBeGreaterThanOrEqual(SHEET_GONE_MS - 5);
+            if (row === 'edit') expect(box().value).toBe(words);
 
-        setKeyboard(true);
-        await pick(words, 'close');
-        await wait(SHEET_GONE_MS + 50);
-        expect(document.activeElement, 'closed with neither: down').not.toBe(box());
+            setKeyboard(false);
+            await pick(words, row);
+            expect(sheet(), 'one tap on the row closes the sheet').toBeNull();
+            await wait(SHEET_GONE_MS + 50);
+            expect(keyboard.up, 'the keyboard was down: it stays down').toBe(false);
+
+            setKeyboard(true);
+            await pick(words, 'close');
+            await wait(SHEET_GONE_MS + 50);
+            expect(keyboard.up, 'closed with neither: down').toBe(false);
+        });
     });
 });

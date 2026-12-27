@@ -144,9 +144,7 @@ export const CategoryTile: React.FC<CategoryTileProps> = ({
 
             {showWord && (
                 <span
-                    // A grid tile below 360 px has no room for it between the type chip and the price, which covered it ("FO…"):
-                    // the picture says the category there, and the tile's own name still says the word.
-                    className={`font-extrabold uppercase select-none leading-tight truncate px-1 text-center${size === 'grid' ? ' max-[359px]:hidden' : ''}`}
+                    className="font-extrabold uppercase select-none leading-tight truncate px-1 text-center"
                     style={{
                         color: `var(--bp-tile-${tileKey}-ink)`,
                         fontSize: '10px',

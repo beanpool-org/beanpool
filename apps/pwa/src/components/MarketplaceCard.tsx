@@ -386,7 +386,9 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                 picture lies behind and clips itself, the type chip and the foot row are in the flow, so a three-line "each" price
                 (German, Tamil) never covers the chip and is never cut. */}
             <div className={GRID_PHOTO} style={{ overflow: 'visible' }}>
-                <div className="absolute inset-0 overflow-hidden">
+                {/* Below 360 px the category tile's word has no room between the type chip and the price, which covered it
+                    ("FO…"): the picture says the category, and the tile's own name still says the word. */}
+                <div className="absolute inset-0 overflow-hidden max-[359px]:[&_[data-testid=category-tile]>span]:hidden">
                     {displayImage ? (
                         cardPicture(<CategoryTile category={post.category} kind={tileKind} size="grid" />, focusCrop ?? GRID_CROP)
                     ) : (

@@ -379,7 +379,7 @@ describe('the screens draw Beans only behind that rule (source check)', () => {
         expect(close).toBeGreaterThan(open);
         const section = lines.slice(open, close).join('\n');
         // Its words go through t() (words S3m): the same parts in their t() form, each once; the fee in each of its sentences.
-        for (const part of ["accessibilityLabel={t('Price')}", "{ fixed: t('Total', undefined, 'price unit'), hourly: t('/ Hr', undefined, 'price per hour')", ">{t('FREE')}</Text>", 'onPress={showPricingGuide}', '1.5% fee: You will receive {amount} Beans.', '1.5% fee: Fulfiller receives {amount} Beans.', '1.5% transaction fee']) {
+        for (const part of ["accessibilityLabel={t('Price')}", "{ fixed: t('Total', undefined, 'price unit'), hourly: t('/ Hr', undefined, 'price per hour')", ">{t('FREE')}</Text>", 'onPress={showPricingGuide}', 'youGetLine(parsed.value)', 'helperGetsLine(parsed.value)', 'marketFeeLine()']) {
             expect(section).toContain(part);
             expect(src.split(part).length).toBe(2);
         }

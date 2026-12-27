@@ -25,6 +25,9 @@ trust points,"the number behind a level, built by trading in the Market",termino
 recovery kit,"the printed or saved page that carries the 12 words",safety,Kit de recuperación,Kit de recuperação,Kit de récupération,Набор для восстановления | набор~
 key vault,"BeanPool's vault that can bring a key back through a sign-in",safety,,,,
 sign-in,"a Google, Apple or Facebook account linked for recovery; never a password",safety,,,,
+your way back in,"how a member gets back into their account: the one name of the Settings row, its screen and the Home card",terminology;safety,tu forma de volver a entrar | forma de volver a entrar,sua forma de voltar | forma de voltar,votre accès de secours | accès de secours,способ вернуться
+name,"what a member is called in a community; a member screen never says callsign",terminology,,,,
+Account ID,"the long code that stands for an account, shown only under Details; a member screen never says public key",terminology,,,,
 recovery code,"a one-time code typed exactly as shown (bring-back or sealed backup)",safety,,,,
 invite,"a link, QR or code that lets one person join once, for 30 days",,Invitar | Invitación,Convidar | Convite,Inviter | Invitation,Пригласить | пригла~
 vouch,"a member standing for another's join request or ticket",,,,,

@@ -31,7 +31,6 @@ import {
 import { Alert } from '../utils/keyboard-alert';
 import { MemberAvatar } from './MemberAvatar';
 import { useTheme, useStyles, type ThemeContextType } from '../app/ThemeContext';
-import { palette } from '../constants/colors';
 import { votePoll, closePoll, isOwnerHere, unpinPostOnNode, getPost } from '../utils/db';
 import { isPostPinned, pinnedDetailLine, showPinMenu, pinFailureText } from '../utils/pins';
 import { usePinRole } from '../utils/use-pin-role';
@@ -496,7 +495,6 @@ export function PollCard({ post, currentPubkey, onVoteSuccess, informal = false,
                             style={[
                                 styles.optionRow,
                                 isVoted && styles.optionRowVoted,
-                                isClosed && styles.optionRowClosed,
                             ]}
                             accessibilityRole="button"
                             accessibilityState={{ selected: isVoted, disabled: isClosed || Boolean(votingOptionId) || answered }}
@@ -514,7 +512,7 @@ export function PollCard({ post, currentPubkey, onVoteSuccess, informal = false,
                             <View style={styles.optionContent}>
                                 <View style={styles.optionLeft}>
                                     {isVotingThis ? (
-                                        <ActivityIndicator size="small" color="#7c3aed" style={{ marginRight: 8 }} />
+                                        <ActivityIndicator size="small" color={colors.pollCard.ink} style={{ marginRight: 8 }} />
                                     ) : isVoted ? (
                                         <View style={styles.votedCheckBadge}>
                                             <Text style={styles.votedCheckText}>✓</Text>
@@ -696,9 +694,9 @@ const makeStyles = ({ colors }: ThemeContextType) =>
         },
         otherNoName: { marginTop: 6, fontSize: 12, fontWeight: '700', color: colors.text.body },
         otherActions: { marginTop: 8, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
-        otherSend: { minHeight: 44, paddingHorizontal: 14, borderRadius: 8, justifyContent: 'center', backgroundColor: palette.violet600 },
+        otherSend: { minHeight: 44, paddingHorizontal: 14, borderRadius: 8, justifyContent: 'center', backgroundColor: colors.pollCard.fill },
         otherSendOff: { opacity: 0.5 },
-        otherSendText: { fontSize: 13, fontWeight: '800', color: palette.white },
+        otherSendText: { fontSize: 13, fontWeight: '800', color: colors.pollCard.on },
         otherCancel: { minHeight: 44, paddingHorizontal: 10, justifyContent: 'center' },
         otherCancelText: { fontSize: 13, fontWeight: '700', color: colors.text.secondary },
         otherCount: { marginLeft: 'auto', fontSize: 11, color: colors.text.muted },
@@ -778,11 +776,8 @@ const makeStyles = ({ colors }: ThemeContextType) =>
             justifyContent: 'center',
         },
         optionRowVoted: {
-            borderColor: '#7c3aed',
+            borderColor: colors.pollCard.ink,
             borderWidth: 2,
-        },
-        optionRowClosed: {
-            opacity: 0.9,
         },
         progressBarFill: {
             position: 'absolute',
@@ -814,13 +809,16 @@ const makeStyles = ({ colors }: ThemeContextType) =>
             width: 18,
             height: 18,
             borderRadius: 9,
-            backgroundColor: '#7c3aed',
+            backgroundColor: colors.pollCard.fill,
+            // The ✓'s disc against the row: in the dark looks the deep fill alone is under 3:1 there.
+            borderWidth: 1,
+            borderColor: colors.pollCard.ink,
             alignItems: 'center',
             justifyContent: 'center',
             marginRight: 8,
         },
         votedCheckText: {
-            color: '#fff',
+            color: colors.pollCard.on,
             fontSize: 11,
             fontWeight: 'bold',
         },

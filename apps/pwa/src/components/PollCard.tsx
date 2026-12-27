@@ -324,7 +324,7 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                         type="button"
                         onClick={() => onOpenProfile(livePost.authorPublicKey)}
                         aria-label={t("View {name}'s profile", { name: authorName })}
-                        className="flex items-center gap-2 cursor-pointer group bg-transparent border-0 p-0 text-left rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+                        className="flex items-center gap-2 cursor-pointer group bg-transparent border-0 p-0 text-left rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-ink-poll"
                     >
                         <MemberAvatar avatarUrl={avatarSrc} pubkey={livePost.authorPublicKey} callsign={authorName} size={24} className="border border-nature-200 dark:border-nature-700" />
                         <span className="text-xs font-bold text-nature-600 dark:text-nature-300 group-hover:text-nature-900 dark:group-hover:text-white transition-colors">
@@ -380,8 +380,8 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                                 aria-label={t('{option}: {pct}% of votes', { option: optionText, pct })}
                                 className={`absolute top-0 bottom-0 left-0 transition-all duration-500 rounded-l-xl ${
                                     isVoted
-                                        ? 'bg-purple-200/70 dark:bg-purple-800/50'
-                                        : 'bg-purple-100/50 dark:bg-purple-900/25'
+                                        ? 'bg-bp-poll-fill opacity-[0.15] dark:opacity-[0.45]'
+                                        : 'bg-bp-chip-poll-tint'
                                 }`}
                                 style={{ width: `${pct}%` }}
                             />
@@ -395,13 +395,13 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                                         aria-hidden="true"
                                         className={`w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 border text-[9px] font-black ${
                                             isVoted
-                                                ? 'bg-purple-600 border-purple-600 text-white'
-                                                : 'border-nature-300 dark:border-nature-600 group-hover:border-purple-400'
+                                                ? 'bg-bp-poll-fill border-bp-ink-poll text-bp-poll-on'
+                                                : 'border-nature-300 dark:border-nature-600 group-hover:border-bp-ink-poll'
                                         }`}
                                     >
                                         {isVoted ? '✓' : null}
                                     </div>
-                                    <span className={`font-bold ${answersWhole ? 'break-words' : 'truncate'} ${isVoted ? 'text-purple-950 dark:text-purple-200' : 'text-nature-900 dark:text-white'}`}>
+                                    <span className={`font-bold ${answersWhole ? 'break-words' : 'truncate'} ${isVoted ? 'text-bp-ink-poll' : 'text-nature-900 dark:text-white'}`}>
                                         {optionText}
                                     </span>
                                 </div>
@@ -410,13 +410,13 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                                     <span className="font-black text-nature-700 dark:text-nature-300">
                                         {isVotingThis ? t('Voting...') : t('{rate}%', { rate: pct })}
                                     </span>
-                                    <span className="text-[10px] text-nature-400 dark:text-nature-400">
+                                    <span className="text-[10px] text-text-secondary">
                                         ({count})
                                     </span>
                                 </div>
                             </div>
                             {optionOrigins && (
-                            <span className="relative z-10 mt-1 pl-6 block text-[0.625rem] font-semibold text-nature-500 dark:text-nature-400 break-words" data-testid="poll-option-origins">
+                            <span className="relative z-10 mt-1 pl-6 block text-[0.625rem] font-semibold text-text-secondary break-words" data-testid="poll-option-origins">
                                 {optionOrigins}
                             </span>
                             )}
@@ -438,10 +438,10 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                             aria-pressed={isVoted}
                             disabled={isClosed || Boolean(votingOptionId) || answered}
                             onClick={() => (opt.other ? setTypingOther(v => !v) : handleVote(opt.id))}
-                            className={`w-full relative overflow-hidden rounded-xl border text-left transition-all p-3 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-1 ${
+                            className={`w-full relative overflow-hidden rounded-xl border text-left transition-all p-3 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-ink-poll focus-visible:ring-offset-1 ${
                                 isVoted
-                                    ? 'border-purple-500 ring-2 ring-purple-400/40 bg-purple-50/30 dark:bg-purple-950/30'
-                                    : 'border-nature-200 dark:border-nature-800 bg-white dark:bg-nature-900 hover:border-purple-300 dark:hover:border-purple-700'
+                                    ? 'border-bp-ink-poll ring-1 ring-bp-ink-poll bg-white dark:bg-nature-900'
+                                    : 'border-nature-200 dark:border-nature-800 bg-white dark:bg-nature-900 hover:border-bp-ink-poll'
                             } ${isClosed ? 'cursor-default' : ''}`}
                         >
                             {row}
@@ -455,7 +455,7 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                 const other = pollOtherOption(options)!;
                 const typed = otherWords.trim();
                 return (
-                    <div className="mb-3 p-3 rounded-xl border border-purple-200 dark:border-purple-800 bg-purple-50/40 dark:bg-purple-950/20" data-testid="poll-other-box">
+                    <div className="mb-3 p-3 rounded-xl border border-bp-chip-poll-tint dark:border-bp-poll-fill bg-white dark:bg-nature-900" data-testid="poll-other-box">
                         <input
                             type="text"
                             value={otherWords}
@@ -464,7 +464,7 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                             placeholder={pollOtherLines.placeholder()}
                             aria-label={pollOtherLines.placeholder()}
                             data-testid="poll-other-words"
-                            className="w-full min-w-0 rounded-lg border border-nature-300 dark:border-nature-700 bg-white dark:bg-nature-900 text-nature-900 dark:text-white text-sm p-2 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                            className="w-full min-w-0 rounded-lg border border-nature-300 dark:border-nature-700 bg-white dark:bg-nature-900 text-nature-900 dark:text-white text-sm p-2 focus:outline-none focus:ring-2 focus:ring-bp-ink-poll"
                         />
                         <p className="mt-1 text-[11px] font-bold text-nature-700 dark:text-nature-300 break-words" data-testid="poll-other-no-name">{pollOtherLines.noName()}</p>
                         {sealed && <p className="mt-0.5 text-[11px] text-nature-600 dark:text-nature-400 break-words">{pollOtherLines.sealedNote()}</p>}
@@ -474,14 +474,14 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                                 disabled={!typed || Boolean(votingOptionId)}
                                 onClick={() => handleVote(other.id, typed)}
                                 data-testid="poll-other-send"
-                                className="min-h-[44px] px-3 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+                                className="min-h-[44px] px-3 rounded-lg bg-bp-poll-fill hover:bg-bp-poll-hover text-bp-poll-on text-xs font-bold cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-ink-poll"
                             >
                                 {pollOtherLines.send()}
                             </button>
                             <button
                                 type="button"
                                 onClick={() => setTypingOther(false)}
-                                className="min-h-[44px] px-3 rounded-lg text-xs font-bold text-nature-600 dark:text-nature-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+                                className="min-h-[44px] px-3 rounded-lg text-xs font-bold text-nature-600 dark:text-nature-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-ink-poll"
                             >
                                 {pollOtherLines.cancel()}
                             </button>
@@ -491,14 +491,14 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                 );
             })()}
             {answered && (
-            <p className="mb-2 text-[11px] font-bold text-purple-700 dark:text-purple-300 break-words" data-testid="poll-answered">
+            <p className="mb-2 text-[11px] font-bold text-bp-ink-poll break-words" data-testid="poll-answered">
                 <span aria-hidden="true">✓ </span>{pollOtherLines.answered()}
             </p>
             )}
 
             {/* On the global community: a show of opinion, never a decision. Said to visitors too, before they join to vote. */}
             {informal && (
-            <p className="mb-1 text-[11px] font-semibold text-purple-700 dark:text-purple-300" data-testid="poll-informal-note">
+            <p className="mb-1 text-[11px] font-semibold text-bp-ink-poll" data-testid="poll-informal-note">
                 {/* lib/informal-polls.ts INFORMAL_POLL_NOTE, the phone's key (utils/node-profile.ts). */}
                 <span aria-hidden="true">💬 </span>{t('An informal poll; it decides nothing')}
             </p>
@@ -548,7 +548,7 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                         onClick={() => setShowVoters(v => !v)}
                         aria-expanded={showVoters}
                         aria-controls="poll-voters-list"
-                        className="text-xs font-bold text-purple-600 dark:text-purple-400 hover:underline cursor-pointer py-2 px-2.5 rounded-lg hover:bg-purple-50 dark:hover:bg-purple-950/40 min-h-[44px] flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+                        className="text-xs font-bold text-bp-ink-poll hover:underline cursor-pointer py-2 px-2.5 rounded-lg hover:bg-bp-chip-poll-tint min-h-[44px] flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-ink-poll"
                     >
                         {showVoters ? t('Hide Voters ▲') : t('Show Voters ({n}) ▼', { n: votesList.length })}
                     </button>
@@ -557,7 +557,7 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
 
             {/* Collapsible Open Ballot Public Voter List */}
             {!visitor && openVote && showVoters && votesList.length > 0 && (
-                <div id="poll-voters-list" className="mt-2.5 pt-2 border-t border-purple-100 dark:border-purple-900/40 max-h-36 overflow-y-auto space-y-1 text-xs">
+                <div id="poll-voters-list" className="mt-2.5 pt-2 border-t border-bp-chip-poll-tint max-h-36 overflow-y-auto space-y-1 text-xs">
                     <p className="text-[10px] uppercase tracking-wider font-extrabold text-nature-400 mb-1">
                         {t('Open vote')}
                     </p>
@@ -572,7 +572,7 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                                 <span className="font-bold text-nature-700 dark:text-nature-300">
                                     {voterName}
                                 </span>
-                                <span className="font-semibold text-purple-600 dark:text-purple-400">
+                                <span className="font-semibold text-bp-ink-poll">
                                     {opt ? (opt.other ? pollOtherLines.other() : opt.text) : vote.optionId}
                                 </span>
                             </div>

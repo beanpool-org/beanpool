@@ -53,13 +53,6 @@
   "1 member. You're first. Invite someone.": "メンバーは1人です。あなたが最初です。だれかを招待しましょう。",
   "1 of {waiting}": "{waiting}件中1件",
   "1 week before": "1週間前",
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "other": "手数料1.5%：応じた人は{amount} 豆を受け取ります。"
-  },
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "other": "手数料1.5%：あなたは{amount} 豆を受け取ります。"
-  },
-  "1.5% transaction fee funds community projects & solvency.": "取引手数料1.5%は、コミュニティのプロジェクトと財政の健全性のために使われます。",
   "100% Community-Owned: All collected fees remain inside the pool for local grants and solvency—never taken for private profit.": "100%コミュニティ所有：徴収されたすべての手数料は地域の助成金や健全性維持のためにプール内に留まり、私的な利益のために抜き取られることは決してありません。",
   "12 words checked {date}": "12個の単語を確認済み：{date}",
   "1y": "1年",
@@ -92,7 +85,6 @@
   "A leader, a goal, an end date": "リーダー、目標、期限",
   "A look around the app": "アプリの概要",
   "A member": "メンバー",
-  "A neighbour offered to do this. Approve to hold the Beans safely.": "近隣の仲間がこれを行うことを申し出ました。承認して豆を安全に預けましょう。",
   "A new post": "新しい投稿",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a collaborator.": "0のプレッジも有効です：実績をプレッジせずに運営を手伝う場合でも、協力者になれます。",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a keeper.": "0のプレッジも有効です：実績をプレッジせずに運営を手伝う場合でも、運営者になれます。",
@@ -226,7 +218,6 @@
   "Appearance": "外観",
   "Apply — {distance} radius": "適用 — 半径{distance}",
   "Approve": "承認",
-  "Approve & Hold in Trust": "承認して信託に預ける",
   "Approve Bid ({amount} 🫘)": "入札を承認（{amount} 🫘）",
   "Approve and hold in trust": "承認して預かり保管する",
   "Approve and release": "承認して支払いを実行",
@@ -353,8 +344,6 @@
   "Cancel this date": "この日程を中止する",
   "Cancel this date: {date}": "この日程を中止: {date}",
   "Cancel this event? Everyone will see it as cancelled.": "このイベントを中止しますか？全員に中止として表示されます。",
-  "Cancel this hold and refund the credits?": "この保留をキャンセルしてクレジットを返金しますか？",
-  "Cancel this transaction and return the post to the market?": "この取引をキャンセルして掲載をマーケットに戻しますか？",
   "Cancel {date} and make a one-off on another date?": "{date}を中止し、別の日程で単発イベントを作成しますか？",
   "Cancel {date}? Everyone going that day is told.": "{date}を中止しますか？その日の参加予定者全員に通知されます。",
   "Cancel, and keep near {town}": "キャンセルして{town}の近くのままにする",
@@ -577,7 +566,6 @@
   "Credit Line": "信用枠",
   "Credits (🫘 Beans)": "対価（🫘 豆）",
   "Credits transacted through community exchange": "コミュニティの取引を通じてやり取りされたクレジット",
-  "Credits will be reserved based on this estimate.": "この見積もりに基づいてクレジットが確保されます。",
   "Crystal": "水晶",
   "Current Commons Balance": "現在のコモンズ残高",
   "Customer: {name}": "依頼者：{name}",
@@ -718,7 +706,6 @@
   "Failed to approve member": "メンバーの承認に失敗しました",
   "Failed to approve offer. Check your balance.": "オファーを承認できませんでした。残高を確認してください。",
   "Failed to block user. Please try again.": "ユーザーのブロックに失敗しました。もう一度お試しください。",
-  "Failed to cancel hold.": "保留のキャンセルに失敗しました。",
   "Failed to cancel request": "リクエストのキャンセルに失敗しました",
   "Failed to cancel transaction": "取引をキャンセルできませんでした",
   "Failed to cancel wind-up": "解散手続きの取り消しに失敗しました",
@@ -817,7 +804,6 @@
   "Formula": "計算式",
   "Found a link to your {platform} channel. Would you like to share it to The Pulse?": "お使いの{platform}チャンネルへのリンクが見つかりました。The Pulseにシェアしますか？",
   "Founding": "創設メンバー",
-  "Free to borrow. Nothing is held: the lender says yes first.": "無料で借りられます。何も保留されません。まず貸し手が同意します。",
   "Free, a swap, or ask": "無料、物々交換、または相談",
   "Freeze Credit": "クレジットの凍結",
   "Friends": "フレンド",
@@ -885,7 +871,6 @@
   "Hide this post from feed?": "この投稿をフィードから非表示にしますか？",
   "Hide {name}'s 12 words": "{name}の12個の単語を隠す",
   "History": "履歴",
-  "Hold cancelled and credits refunded.": "保留がキャンセルされ、クレジットが返金されました。",
   "Holiday Mode": "お休みモード",
   "Home\u0004tab": "ホーム",
   "Home is full: remove a card to add one.": "ホームがいっぱいです：新しいカードを追加するには既存のカードを削除してください。",
@@ -1277,7 +1262,6 @@
   "Nothing has come from your phone yet. This code is from {host}. If your phone says it is from a server it doesn't use, open BeanPool at your own community's address, or join {host} on your phone first, then scan again. If your phone shows no digits, update the BeanPool app on it, then scan again.": "まだスマートフォンから何も届いていません。このコードは{host}のものです。スマートフォンに「使用していないサーバーのコード」と表示された場合は、自分のコミュニティのアドレスでBeanPoolを開くか、先にスマートフォンで{host}に参加してから、もう一度スキャンしてください。スマートフォンに数字が表示されない場合は、BeanPoolアプリを更新してから、もう一度スキャンしてください。",
   "Nothing here yet. Be the first:": "ここにはまだ何もありません。最初になりましょう:",
   "Nothing is held until the lender says yes.": "貸し手が同意するまで何も保留されません。",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "貸し手が同意するまで何も保留されません。同意後、利用料は一時的なトラストウォレットに預託され、返却されると貸し手はコモンズプール手数料1.5%{owned}を差し引いた額を受け取ります。",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "現在どちらにも貸し借りはありません。そのため、このリンクの上限内で新しい豆のツケが開始されます。",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "other": "現在どちらにも貸し借りはありません。そのため、このリンクの上限内で、最大{n}豆の新しいツケが開始されます。"
@@ -2480,7 +2464,6 @@
   "You already have an open decision (limit 1 open decision per author).": "すでに進行中の決定があります（作成者1人につき進行中の決定は1件までです）。",
   "You already have an open decision (limit 1 open per author).": "すでに進行中の決定事項があります（1人につき同時に1件まで）。",
   "You are already a member of this community.": "あなたはこのコミュニティのメンバーにすでになっています。",
-  "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).": "あなたは受取人です。合意通りに作業を完了すると、支払者がクレジットを解除します（1.5%の手数料{owned}を差し引いた純額を受け取ります）。",
   "You are the lead convenor of {group}. Hand the lead to someone else first, then you can leave.": "あなたは{group}の代表世話人です。退出する前に、他の誰かに代表権を引き継いでください。",
   "You are the lead convenor of {group}. Make one of the observers a member first, then hand the lead to them.": "あなたは{group}の代表まとめ役です。まずオブザーバーの1人をメンバーにしてから、リーダー役を引き継いでください。",
   "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
@@ -2875,7 +2858,6 @@
   "{n} credit|{n} credits": {
     "other": "{n}クレジット"
   },
-  "{n} d\u0004a number of days": "{n}日",
   "{n} day ago|{n} days ago": {
     "other": "{n}日前"
   },
@@ -2897,7 +2879,6 @@
   "{n} hour|{n} hours": {
     "other": "{n}時間"
   },
-  "{n} hr\u0004a number of hours": "{n}時間",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
     "other": "{n}件の品目とサービスをベンチマーク"
   },
@@ -2907,7 +2888,6 @@
   "{n} live offer|{n} live offers": {
     "other": "公開中の出品{n}件"
   },
-  "{n} m\u0004a number of months": "{n}か月",
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "other": "{n}人のメンバーが見つかりました（先頭の{limit}人を表示中：絞り込むには名前をさらに入力してください）"
   },
@@ -2958,7 +2938,6 @@
   "{n} vote|{n} votes": {
     "other": "{n}票"
   },
-  "{n} w\u0004a number of weeks": "{n}週間",
   "{n} waiting to be let in|{n} waiting to be let in": {
     "other": "{n}人が承認待ちです"
   },
@@ -3095,7 +3074,6 @@
   "✨ Generate New Invite": "✨ 新しい招待を作成",
   "✨ Highest level reached": "✨ 最高レベルに到達",
   "✨ Your Working Style": "✨ あなたのワークスタイル",
-  "❌ Cancel Hold": "❌ 保留を解除",
   "⬇️ Export mine": "⬇️ 自分の取引を出力",
   "⭐ Edit rating for {name} (as {role})": "⭐ {name}（{role}）への評価を編集",
   "⭐ Rate {name} as {role}": "⭐ {role}としての{name}を評価",
@@ -3182,9 +3160,6 @@
   "🔒 Send Beans (needs 1 completed trade)": "🔒 豆を送る（取引完了実績1件が必要）",
   "🔒 Send Beans (needs positive balance)": "🔒 豆を送る（プラスの残高が必要）",
   "🔒 This community's listings are for its members": "🔒 このコミュニティの投稿はメンバー限定です",
-  "🔒 Trust Hold: {n} Bean|🔒 Trust Hold: {n} Beans": {
-    "other": "🔒 保託保留: {n}豆"
-  },
   "🔒 You can only send beans you currently hold — direct sends require a positive balance.": "🔒 お持ちの豆のみ送金できます — 直接送金には残高がプラスである必要があります。",
   "🔔 Notification Preferences": "🔔 通知設定",
   "🔥 Purge Account": "🔥 アカウントを完全削除",
@@ -4112,6 +4087,7 @@
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ このメッセージは暗号化されていなかったため、BeanPoolは送信者を確認できませんでした。表示されません。",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ コミュニティを少なくともひとつチェックしてください。しないと、ここだけに残ります。",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ {date}に引き受けました · {n}豆が預かり中",
+  "✅ You took this up on {date}": "✅ {date}に引き受けました",
   "✏️ Add a title and start time": "✏️ タイトルと開始時刻を追加してください",
   "✏️ Fill required fields": "✏️ 必須項目を入力",
   "⭐ Review": "⭐ 評価",
@@ -4180,7 +4156,6 @@
   "Find a chat": "チャットを探す",
   "No chats yet.": "まだチャットはありません。",
   "Couldn't load your chats. Try again.": "チャットを読み込めませんでした。もう一度お試しください。",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "このお願いに応える対価として、{credits}クレジット（手数料1.5%控除後の手取り{net}）{owned}の受け取りを申請しました。",
   "Copied": "コピーしました",
   "Copy\u0004button: copy a message": "コピー",
   "Copy message": "メッセージをコピー",
@@ -4289,7 +4264,6 @@
   "Requests, approvals & rejections": "リクエスト、承認、拒否",
   "Marketplace activity notifications": "マーケットプレイスの動きの通知",
   "Held in Trust & System": "エスクロー預託とシステム",
-  "Credits held in trust, released, or disputed": "エスクローでの保留、解除、または異議申し立て",
   "Held in trust and system notifications": "エスクロー預託およびシステムの通知",
   "When someone asks to join your community": "だれかがコミュニティへの参加を申請したとき",
   "Control which push notifications wake up your device. Changes are saved automatically.": "どのプッシュ通知で端末を起動するかを管理します。変更は自動的に保存されます。",
@@ -4755,8 +4729,6 @@
   "ACTUAL WEIGHT (KILOS)": "実際の重さ（キロ）",
   "ESTIMATED YEARS": "予定年数",
   "WEIGHT (KILOS)": "重さ（キロ）",
-  "{n} yr\u0004a number of years": "{n}年",
-  "{n} kg\u0004a weight in kilos": "{n}kg",
   "{n} year|{n} years": {
     "other": "{n}年"
   },
@@ -4926,9 +4898,6 @@
   "/ kg\u0004price per kilo": "/ kg",
   "For {group} only. Who can see it stays as it is.": "{group}限定です。公開範囲はそのまま変わりません。",
   "Price unit": "価格単位",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "other": "手数料1.5%：手伝った人は{amount} 豆を受け取ります。"
-  },
   "👥 Your contacts": "👥 あなたの連絡先",
   "👥 Import contacts": "👥 連絡先を取り込む",
   "👥 Contacts": "👥 連絡先",
@@ -4947,6 +4916,8 @@
   "Yearly (/yr)": "年額（/年）",
   "Per kilo (/kg)": "キロ単価（/kg）",
   "Couldn't load more posts.": "続きの投稿を読み込めませんでした。",
+  "A neighbour offered to do this. Approve to hold the Beans in trust.": "近所の人がこれをやると申し出ています。承認すると豆が預かりになります。",
+  "Could not cancel.": "キャンセルできませんでした。",
   "Update your name & photo": "名前と写真を更新",
   "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "アカウントは削除されましたが、このブラウザのデータを消去できませんでした（{reason}）。「{signOut}」を使って完了してください。",
   "Beans only": "豆のみ",
@@ -4955,9 +4926,6 @@
   "Polls": "投票",
   "Add a post": "投稿を追加",
   "Filters": "フィルター",
-  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
-    "other": "貸し手が同意するまで何も保留されません。同意後、{n}豆が預かり中になり、品物が返却されると貸し手は{net}を受け取ります。{rate}の市場手数料はコモンズに送られます。"
-  },
   "↑ Sent to {name}": "↑ {name}に送金",
   "↓ Received from {name}": "↓ {name}から受取",
   "an enterprise": "事業体"

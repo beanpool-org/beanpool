@@ -257,7 +257,7 @@ describe("the buyer's box (§2.2): how many, or all of them", () => {
         await tap('each-more');
         expect((q('each-count') as HTMLInputElement).value).toBe('3');
         expect(q('each-total')?.textContent).toBe('3 × 300 = 900 Beans');
-        expect(q('each-trust')?.textContent).toBe('900 Beans go into trust now. Rob receives 886.50 when you release them (1.5% goes to the community).');
+        expect(q('each-trust')?.textContent).toBe('900 Beans are held in trust now. Rob gets 886.50 when you release them. The 1.5% market fee goes to the Commons.');
         await tap('each-confirm-btn');
         expect(said.accept).toEqual([['p-panels', ME.publicKey, 3, undefined, { itemOption: 'each', expect_c: 90000 }]]);
     });
@@ -267,7 +267,7 @@ describe("the buyer's box (§2.2): how many, or all of them", () => {
         await tap('post-take-up');
         await tap('each-all');
         expect(q('each-total')?.textContent).toBe('All 20 for 5,500 Beans');
-        expect(q('each-trust')?.textContent).toBe('5,500 Beans go into trust now. Rob receives 5,417.50 when you release them (1.5% goes to the community).');
+        expect(q('each-trust')?.textContent).toBe('5,500 Beans are held in trust now. Rob gets 5,417.50 when you release them. The 1.5% market fee goes to the Commons.');
         await tap('each-confirm-btn');
         expect(said.accept.at(-1)).toEqual(['p-panels', ME.publicKey, 20, undefined, { itemOption: 'lot', expect_c: 550000 }]);
         await reopen(PANELS);
@@ -342,7 +342,7 @@ describe('both sides of the deal (§2.3)', () => {
         expect(q('taker-line')?.textContent).toBe('✅ You took up 3 on 11 Nov · 900 Beans held in trust');
         await tap('release-open');
         expect(host.querySelector('[aria-label="Actual time worked"]')).toBeNull();
-        expect(q('release-line-panel')?.textContent).toBe('Transferring 900 Beans to Rob');
+        expect(q('release-line-panel')?.textContent).toBe('Releasing 900 Beans to Rob');
         await tap('release-confirm');
         expect(said.complete).toEqual([['tx-3', ME.publicKey, undefined]]);
     });

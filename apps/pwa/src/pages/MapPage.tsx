@@ -11,7 +11,7 @@
 
 import { offerNeedSubmit } from '../lib/offer-need-submit';
 import { placelessListingNoteText, looksLikeStreetAddress, PLACE_WORDS, POLL_DAYS_DEFAULT, pollOtherLines, pollWeekGroupNote, pollWeekNotice, type PollDays } from '@beanpool/core';
-import { POST_TYPE_LINES, own, upperCase, feeOf, formatHundredths, parseHundredths } from '@beanpool/core';
+import { POST_TYPE_LINES, own, upperCase, parseHundredths, helperGetsLine, marketFeeLine, youGetLine } from '@beanpool/core';
 import { photoFocusByPhoto, photoFocusForPhotos, storedPhotoFocus, type PhotoFocus } from '@beanpool/core';
 import { PhotoFocusDialog } from '../components/PhotoFocusDialog';
 import { cardObjectPosition, usePhotoFocusByPhoto } from '../lib/photo-focus';
@@ -3321,7 +3321,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             }}
                             className={`w-full py-3 rounded-xl border text-[15px] font-bold capitalize transition-all shadow-sm ${
                                 newPostType === tName
-                                    ? (tName === 'offer' ? 'bg-bp-commit-fill border-bp-commit-fill text-bp-commit-on shadow-md scale-[1.02]' : tName === 'need' ? 'bg-bp-action-fill border-bp-action-fill text-bp-action-on shadow-md scale-[1.02]' : tName === 'event' ? 'bg-violet-700 border-violet-700 text-white shadow-md scale-[1.02]' : 'bg-purple-600 border-purple-600 text-white shadow-md scale-[1.02]')
+                                    ? (tName === 'offer' ? 'bg-bp-commit-fill border-bp-commit-fill text-bp-commit-on shadow-md scale-[1.02]' : tName === 'need' ? 'bg-bp-action-fill border-bp-action-fill text-bp-action-on shadow-md scale-[1.02]' : tName === 'event' ? 'bg-violet-700 border-violet-700 text-white shadow-md scale-[1.02]' : 'bg-bp-poll-fill border-bp-ink-poll text-bp-poll-on shadow-md scale-[1.02]')
                                     : 'bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-500 dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
                             }`}
                         >
@@ -3771,7 +3771,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                     </div>
                 ) : newPostType === 'poll' ? (
                     pollWeekHolds && pollWaitUntil !== null ? (
-                    <p data-testid="poll-week-notice" role="status" className="m-0 mb-4 p-4 rounded-xl border border-purple-200 dark:border-purple-800 bg-purple-50 dark:bg-purple-950/30 text-[15px] leading-relaxed font-semibold text-purple-900 dark:text-purple-100" style={{ overflowWrap: 'anywhere' }}>
+                    <p data-testid="poll-week-notice" role="status" className="m-0 mb-4 p-4 rounded-xl border border-bp-chip-poll-tint dark:border-bp-poll-fill bg-bp-chip-poll-tint text-[15px] leading-relaxed font-semibold text-bp-ink-poll" style={{ overflowWrap: 'anywhere' }}>
                         🗳️ {pollWeekNotice(pollWaitUntil)}
                         {userGroups.length > 0 && <span data-testid="poll-week-group-note" className="block mt-2 font-medium">{pollWeekGroupNote()}</span>}
                     </p>
@@ -3785,7 +3785,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                 placeholder={t('What should our community decide?')}
                                 value={newPostTitle}
                                 onChange={e => { setNewPostTitle(e.target.value); setValidationErrors(prev => { const n = new Set(prev); n.delete('title'); return n; }); }}
-                                className={`w-full py-3 px-4 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-purple-300 shadow-sm transition-all ${
+                                className={`w-full py-3 px-4 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-bp-ink-poll shadow-sm transition-all ${
                                     validationErrors.has('title') ? 'border-red-400 bg-red-50 ring-1 ring-red-400' : 'border-nature-200 dark:border-nature-700'
                                 }`}
                             />
@@ -3800,7 +3800,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                 value={newPostDescription}
                                 onChange={e => setNewPostDescription(e.target.value)}
                                 rows={2}
-                                className="w-full py-2.5 px-3.5 rounded-xl border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-300"
+                                className="w-full py-2.5 px-3.5 rounded-xl border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-bp-ink-poll"
                             />
                         </div>
 
@@ -3822,7 +3822,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                                 setPollOptions(next);
                                                 setValidationErrors(prev => { const n = new Set(prev); n.delete('options'); return n; });
                                             }}
-                                            className="flex-1 min-w-0 py-2.5 px-3.5 rounded-xl border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-300"
+                                            className="flex-1 min-w-0 py-2.5 px-3.5 rounded-xl border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-bp-ink-poll"
                                         />
                                         {pollOptions.length > 2 && (
                                             <button
@@ -3842,7 +3842,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                 <button
                                     type="button"
                                     onClick={() => setPollOptions([...pollOptions, ''])}
-                                    className="mt-2 text-sm text-purple-600 dark:text-purple-300 hover:underline font-semibold flex items-center gap-1 min-h-[44px] py-2 px-1"
+                                    className="mt-2 text-sm text-bp-ink-poll hover:underline font-semibold flex items-center gap-1 min-h-[44px] py-2 px-1"
                                 >
                                     {t('+ Add option')}
                                 </button>
@@ -3872,7 +3872,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                         onClick={() => setPollDurationDays(days)}
                                         className={`grow basis-[28%] min-w-0 min-h-[44px] px-1 py-2 rounded-xl border text-sm font-semibold transition-all ${
                                             pollDays === days
-                                                ? 'bg-purple-600 border-purple-600 text-white shadow-sm'
+                                                ? 'bg-bp-poll-fill border-bp-ink-poll text-bp-poll-on shadow-sm'
                                                 : 'bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-600 dark:text-nature-300'
                                         }`}
                                     >
@@ -3882,12 +3882,12 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             </div>
                         </div>
 
-                        <label className="flex items-start gap-3 p-3 bg-purple-50 dark:bg-purple-950/20 rounded-xl border border-purple-200 dark:border-purple-800 text-xs text-purple-800 dark:text-purple-300 cursor-pointer">
+                        <label className="flex items-start gap-3 p-3 bg-bp-chip-poll-tint rounded-xl border border-bp-chip-poll-tint dark:border-bp-poll-fill text-xs text-bp-ink-poll cursor-pointer">
                             <input
                                 type="checkbox"
                                 checked={pollOpenVote}
                                 onChange={(e) => setPollOpenVote(e.target.checked)}
-                                className="mt-0.5 w-5 h-5 shrink-0 accent-purple-600"
+                                className="mt-0.5 w-5 h-5 shrink-0 accent-bp-ink-poll"
                                 data-testid="poll-open-vote"
                             />
                             <span className="min-w-0" style={{ overflowWrap: 'anywhere' }}>
@@ -3900,12 +3900,12 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             </span>
                         </label>
                         {nodeHasPollOther && (
-                        <label className="flex items-start gap-3 p-3 bg-purple-50 dark:bg-purple-950/20 rounded-xl border border-purple-200 dark:border-purple-800 text-xs text-nature-800 dark:text-nature-200 cursor-pointer">
+                        <label className="flex items-start gap-3 p-3 bg-bp-chip-poll-tint rounded-xl border border-bp-chip-poll-tint dark:border-bp-poll-fill text-xs text-nature-800 dark:text-nature-200 cursor-pointer">
                             <input
                                 type="checkbox"
                                 checked={pollOther}
                                 onChange={(e) => setPollOther(e.target.checked)}
-                                className="mt-0.5 w-5 h-5 shrink-0 accent-purple-600"
+                                className="mt-0.5 w-5 h-5 shrink-0 accent-bp-ink-poll"
                                 data-testid="poll-other"
                             />
                             <span className="min-w-0" style={{ overflowWrap: 'anywhere' }}>
@@ -4070,14 +4070,9 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                 const read = parseHundredths(newPostCredits);
                                 if (!read.ok && isAmbiguousAmount(read.refusal)) return `${amountRefusalWords(read.refusal)} `;
                                 const parsed = read.ok ? read.value : NaN;
-                                if (!isNaN(parsed) && parsed > 0) {
-                                    // The fee as the node takes it: core feeOf, whole hundredths, truncated once.
-                                    const net = parsed - feeOf(parsed);
-                                    return newPostType === 'offer'
-                                        ? tn(net / 100, '1.5% fee: You will receive {amount} Bean.', '1.5% fee: You will receive {amount} Beans.', { amount: formatHundredths(net) })
-                                        : tn(net / 100, '1.5% fee: Fulfiller receives {amount} Bean.', '1.5% fee: Fulfiller receives {amount} Beans.', { amount: formatHundredths(net) });
-                                }
-                                return t('1.5% transaction fee funds community projects & solvency.');
+                                // The fee as the node takes it (core feeOf, whole hundredths, truncated once).
+                                if (!isNaN(parsed) && parsed > 0) return newPostType === 'offer' ? youGetLine(parsed) : helperGetsLine(parsed);
+                                return marketFeeLine();
                             })()}{' '}<span className="text-amber-600 dark:text-amber-500 font-bold underline decoration-dotted underline-offset-2 ml-1">{t('Learn more ⓘ')}</span>
                             <span className="text-emerald-600 dark:text-emerald-400 font-bold ml-1">{t('(100% community owned)')}</span>
                         </p>}
@@ -4170,7 +4165,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                     className={`w-full p-3 min-h-[48px] rounded-xl font-semibold transition-all ${
                         submitDisabled
                             ? 'bg-oat-200 text-oat-500 dark:bg-nature-800 dark:text-nature-400 cursor-not-allowed'
-                            : (newPostType === 'poll' ? 'bg-purple-600 hover:bg-purple-700 text-white shadow-md' : newPostType === 'event' ? 'bg-violet-700 hover:bg-violet-800 text-white shadow-md' : 'bg-nature-600 text-white hover:bg-nature-700 shadow-md')
+                            : (newPostType === 'poll' ? 'bg-bp-poll-fill hover:bg-bp-poll-hover text-bp-poll-on shadow-md' : newPostType === 'event' ? 'bg-violet-700 hover:bg-violet-800 text-white shadow-md' : 'bg-nature-600 text-white hover:bg-nature-700 shadow-md')
                     }`}
                 >
                     {posting ? t('Posting...') :

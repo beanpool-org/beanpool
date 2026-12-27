@@ -93,11 +93,11 @@ Tap a post to open it. There is no separate VIEW button; tapping anywhere on the
 - **Message** and their name: ask a question before you commit.
 - Tap their name to see their profile, reviews and trust.
 - **Report Post** if it is a scam, offensive, misleading, or puts a child at risk (**Child safety**).
-- **Block User** to hide their posts and chats on your phone. It also tells your admins. See "Blocking someone".
+- **Block** and their name, to hide their posts and chats. It sends no report unless you tick the box for one. An older phone app says **Block User**, and it also tells your admins. See "Blocking someone".
 - Your deal on it, if you have one: what is held, whose step it is, and the buttons for it, in place of **Accept Offer** or **I can do this**. On your own post, every deal under way on it. See "A deal, step by step".
 - **Taken up by someone else for now.** if someone else has taken it up and it is not one that stays open.
 
-In the web app the buttons on a post are **💬 Message** and **🚩 Report**. Block someone from their profile.
+In the web app the buttons on a post are **💬 Message** and **🚩 Report**, with **Block** and their name beside them.
 
 On the global community a post has no price in Beans: it says what the person would like in return. Where the price would be, it says "🏘️ In a local community this is a price in Beans ›". In place of asking for it, the post shows **Request · Beans held safely 🏘️**: tap it to see how a deal works in a local community. Messaging the person works as anywhere. See "Beans and the global community".
 

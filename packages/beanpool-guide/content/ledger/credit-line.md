@@ -16,11 +16,13 @@ On the **Ledger**, at the top, a card shows **Your balance** as a bar, coloured 
 - the dot is where your balance is now;
 - **0**, in the middle, is **balanced**: you have given as much as you have received;
 - the left end is **your limit**: the lowest your balance can go;
-- **+200** is where the **fee starts**: hold more than 200 Beans and a small monthly fee starts on the part above (see "The circulation fee");
+- **+200** is where the **fee starts**: hold more than 200 Beans and a small monthly fee starts on the part above (see "The monthly fee");
 - the thin strip under the left half is what your credit line is made of: a solid block is credit you earned by trading, an outlined block is credit someone stands behind for you;
 - a striped part is closed for now: your live Offers open it.
 
 Before you have a credit line, the left half is striped and says **no credit yet**.
+
+If an admin has frozen your credit line, there is no bar and nothing to tap here. A card says **Your credit line is frozen** instead.
 
 In **Wallet**, under the tabs, two sentences give the totals, for example "You owe 50 Beans" and "You can spend 450 more of your 500 credit line." Under them, and any note, one line names the parts, and always the whole line, for example "Credit line 500: ■ Earned by trading 0 so far · □ @Jane vouched 500".
 

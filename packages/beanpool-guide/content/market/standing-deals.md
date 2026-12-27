@@ -17,7 +17,7 @@ Two names are used on this page. **The payer** is the person who pays: whoever t
 
 A one-off deal holds the payer's Beans in trust until the job is done. A standing deal holds nothing. Each week or month is **paid when it starts**, like rent paid in advance, so the provider has the Beans before the work.
 
-- There is no **Release Beans**, no **Cancel Trust Hold** and no **Hold back** on a standing deal. There is nothing held to release, so nobody has a tap to make each month.
+- There is no **Release Beans**, no **Cancel deal** and no **Hold back** on a standing deal. There is nothing held to release, so nobody has a tap to make each month.
 - The 1.5% market fee comes off what the provider is paid, as in any deal, and goes to your community's Commons.
 - A payment is final. If you pay for a month and get nothing, the most you lose is that month, because you can stop the rest with one tap. The app cannot take a paid month back, and with nothing held there is nothing for an admin to settle. See "When a deal goes wrong".
 
@@ -168,7 +168,7 @@ Before you post a weekly or monthly price, work out what the payer can really ea
 - **200 Beans a week is about 5 hours of work** that the payer has to sell to other members, every week, for as long as the deal runs: 10,400 Beans a year. To have 200 left after the 1.5% fee on their own sales, they need to sell about 203.
 - **A credit line covers a few weeks, once.** It is not an income: Beans spent from it are gone until they are earned back. Only the open part counts, and **Agree** is greyed out while it can't pay the first week or month. Credit someone gave the payer opens with their first Offer. What they earned opens with their live Offers: one live Offer opens the first 200 of it, which is one week at 200. A confirmed member's known floor, 1,000 Beans unless your community chose another amount, is five weeks. The deepest line, 2,000 Beans unless your community chose more, is ten weeks. See "Your credit line".
 - **Paying one person builds little credit.** Trade with any one person counts toward trust only up to 500 Beans. See "The 500-bean partner limit".
-- **The provider has to spend it too.** At 200 a week the provider receives 197 (3 go to the Commons), over 10,000 Beans a year to spend in the community. Beans held above 200 pay the monthly circulation fee on the part above. See "The circulation fee".
+- **The provider has to spend it too.** At 200 a week the provider receives 197 (3 go to the Commons), over 10,000 Beans a year to spend in the community. Beans held above 200 pay the monthly fee on the part above. See "The monthly fee".
 
 So put on the post the Beans you can spend and the payer can really earn, say 50 or 100 a week, and settle the rest between you outside BeanPool. Say so in the description, in your own words. Keep lowering a period for the odd bad week, not every week: it mends one week, and only the price on the post makes the deal work week after week.
 

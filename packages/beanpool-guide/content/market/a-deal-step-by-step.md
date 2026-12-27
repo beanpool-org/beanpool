@@ -7,7 +7,7 @@ related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals
 
 ## The idea
 
-When a deal starts, the person paying has their beans **held in trust**. Nobody can spend held beans. When the job is done, the person paying releases them and the other person is paid. The screens call the beans "credits" in a few places; they mean the same thing.
+When a deal starts, the person paying has their beans **held in trust**: nobody can spend these beans until the deal ends. When the job is done, the person paying releases them and the other person is paid.
 
 Most posts priced by the week or the month make a **standing deal** instead. It holds nothing: each week or month is paid when it starts. This page is about the other deals. For a standing deal, and which posts make one, see "Standing deals".
 
@@ -27,21 +27,21 @@ You can pay with the Beans you hold before you have shared an Offer. If paying n
 ## Helping with someone's Need
 
 - Open the Need and tap **I can do this**. Under it the app says in one sentence what you would be paid and what happens next, such as: **You'd do it for 40 Beans. Sam agrees, you do it, Sam confirms, and the Beans are yours.** A Need with nothing to pay says **You'd do it for free** instead. If it is priced by the hour or day, say how many first, and the amount follows. Then tap **Confirm**. A Need priced by the week or month asks nothing more: it is a standing deal, and the person who posted it chooses how long it runs. See "Standing deals".
-- Your request shows the market fee: **You have requested to earn 20 credits (19.70 net after 1.5% transaction fee)**. The fee goes to your community's Commons, and comes off when you are paid.
+- Your request shows the market fee and what you get, such as **You asked for 20 Beans. After the 1.5% market fee you get 19.70 Beans.** An older phone app says the same in longer words. The fee goes to your community's Commons, and comes off when you are paid.
 - The person who posted it decides. Until then you can tap **Withdraw Request**. If they do not answer in 7 days, the request ends by itself and you are both told.
-- They see your request under **Fulfillment Requests**, and can **Message** you, **Deny** it or **Approve & Commit**.
+- They see your request under **Fulfillment Requests**, and can **Message** you, **Deny** it or **Approve and hold in trust** (**Approve** when nothing is to pay; an older phone app says **Approve & Commit**).
 - When they approve, their beans are held. Unless the post is Repeatable, anyone else who offered sees their request marked declined.
 
-In the web app, **Withdraw Request** is **Cancel Offer** and **Approve & Commit** is **Approve & Hold in Trust**. The person who posted the Need can only **Deny** or approve there: a request has no **Message** button.
+In the web app, **Withdraw Request** is **Cancel Offer**. The person who posted the Need can only **Deny** or approve there: a request has no **Message** button.
 
 ## While the beans are held
 
 A standing deal holds nothing, so none of this applies to it: it has no **Release Beans** and no button to call a hold off. See "Standing deals".
 
-Both of you see a **Message** button to talk, and **Cancel Trust Hold** to call it off. In the web app, the button to call it off is **Cancel Hold**.
+Both of you see a **Message** button to talk, and **Cancel deal** to call it off (an older phone app says **Cancel Trust Hold**).
 
 - Do the job, or hand over the thing.
-- The person paying taps **Release Beans**, then **Release Beans** again to confirm. For hourly work they first enter the hours actually worked. If it was less, the rest goes back to them. If it was more, the extra is taken from them. Every hour is paid at the rate the deal was made at. Before they confirm, the app says how many beans will go and to whom, such as **Transferring 100 Beans to Kofi**.
+- The person paying taps **Release Beans**, then **Release Beans** again to confirm. For hourly work they first enter the hours actually worked. If it was less, the rest goes back to them. If it was more, the extra is taken from them. Every hour is paid at the rate the deal was made at. Before they confirm, the app says how many beans will go and to whom, such as **Releasing 100 Beans to Kofi** (an older phone app says **Transferring**).
 - The seller is paid at once, less the 1.5% market fee, which goes to your community's Commons.
 
 Only the person paying can release the beans. There is no time limit: beans stay held until they are released or the deal is cancelled. After a week, and every week after that, the person paying gets a reminder.

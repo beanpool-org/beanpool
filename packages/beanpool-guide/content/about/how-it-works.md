@@ -26,7 +26,7 @@ In a community with Beans, the Beans you hold are yours to spend: you can ask fo
 ## How a trade works
 
 - You find an Offer you want and ask for it, or someone takes up your Need.
-- When the trade is agreed, the buyer's beans are held safely. Nobody can spend them while the trade is going on.
+- When the trade is agreed, the buyer's beans are held in trust. Nobody can spend them while the trade is going on.
 - The job gets done.
 - The buyer confirms it is done. Then the beans go to the seller.
 
@@ -54,7 +54,7 @@ Your credit line grows with your **trust**:
 - Star ratings matter. If people rate you, your average rating scales the trust your trades earn: 5 stars keeps all of it, 1 star keeps 60%.
 - The deepest any credit line can go is 2,000 beans below zero. A community that confirms its members can allow more (see below).
 
-## Your Offers unlock your credit
+## Your first Offer opens your credit
 
 How much of your credit line you can use depends on your Offers.
 
@@ -80,8 +80,8 @@ A badge is recognition, nothing more. It does not unlock anything. Everyone can 
 Your community has a shared pool of beans called the **Commons**. Fees go into it. Members decide together how it is spent.
 
 - **Market fee:** 1.5% of every market payment goes to the Commons. It comes out of what the seller receives.
-- **Circulation fee:** beans are meant to move, not sit still. The first 200 beans you hold are always free. Above that, a small monthly fee goes to the Commons: 1% a month on beans between 200 and 500, 1.5% between 500 and 1,000, 2% between 1,000 and 2,000, and 2.5% above 2,000.
-- Balances below zero never pay the circulation fee. Gifts never pay a fee.
+- **Monthly fee:** beans are meant to move, not sit still. The first 200 beans you hold are always free. Above that, a small monthly fee goes to the Commons: 1% a month on beans between 200 and 500, 1.5% between 500 and 1,000, 2% between 1,000 and 2,000, and 2.5% above 2,000.
+- Balances below zero never pay the monthly fee. Gifts never pay a fee.
 
 ## Enterprises and groups
 

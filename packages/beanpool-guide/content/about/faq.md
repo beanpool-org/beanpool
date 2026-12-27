@@ -11,7 +11,7 @@ Your community runs itself. Its server is looked after by people your community 
 
 ## Is there interest on debt?
 
-No. Being below zero costs nothing. Only beans you hold above 200 pay the small circulation fee.
+No. Being below zero costs nothing. Only beans you hold above 200 pay the small monthly fee.
 
 ## Can I buy or sell beans for money?
 

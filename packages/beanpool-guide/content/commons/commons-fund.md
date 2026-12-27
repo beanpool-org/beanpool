@@ -12,7 +12,7 @@ The **Commons** is your community's shared pool of beans. It belongs to everyone
 Beans come into it from:
 
 - the 1.5% market fee on every completed trade;
-- the circulation fee on large balances. See "The circulation fee".
+- the monthly fee on large balances. See "The monthly fee".
 - members who pay in themselves, with **Pay the Commons** in the **Ledger**'s **Wallet** tab. A member paying back a debt to the Commons enters the pay-back code an admin shared, and the payment comes off the debt at once.
 
 ## Seeing it

@@ -114,9 +114,10 @@ async function render(bills = true) {
 }
 const byId = (id: string) => { const el = host.querySelector(`[data-testid="${id}"]`); expect(el, id).toBeTruthy(); return el!; };
 const styleOf = (el: Element) => JSON.parse(el.getAttribute('data-style') || '{}');
-function lay() {
+/** `words`: a Text measured run by run, for a row whose amount has its word small beside the figure. */
+function lay(words = false) {
     const screen = host.querySelector('[data-modal]')!;
-    const layout = layOut(screen, SCREEN, { fontScale: SCALE });
+    const layout = layOut(screen, SCREEN, { fontScale: SCALE, words });
     const at = (el: Element) => {
         let top = 0;
         for (let e: Element | null = el; e; e = e === screen ? null : e.parentElement) top += layout.box(e).top;
@@ -162,7 +163,7 @@ describe.each([false, true])('Your deals at 320 × 569 dp and 1.3x, dark: %s', (
 
     it('one whole card shows between the tabs and the navigation bar, with its not-seen line', async () => {
         await render();
-        const layout = lay();
+        const layout = lay(true);
         expect(host.querySelector('[data-testid="deal-not-seen-t-1"]')?.textContent).toContain('Not seen in 4 days');
         const list = layout.at(byId('deals-list'));
         // The card measured is the first one in the list, not the second.

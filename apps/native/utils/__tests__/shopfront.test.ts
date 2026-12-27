@@ -107,17 +107,17 @@ describe('the sections', () => {
         expect(shopSectionsOf([])).toEqual([]);
     });
     it('a price in words: a total, by the time, or none where the community shows no Beans', () => {
-        expect(listingPriceLine(listing({ price_c: 500 }), true)).toBe('5 🫘');
-        expect(listingPriceLine(listing({ price_c: 300, priceType: 'hourly' }), true)).toBe('3 🫘 an hour');
-        expect(listingPriceLine(listing({ price_c: 2000, priceType: 'daily' }), true)).toBe('20 🫘 a day');
+        expect(listingPriceLine(listing({ price_c: 500 }), true)).toBe('5 Beans');
+        expect(listingPriceLine(listing({ price_c: 300, priceType: 'hourly' }), true)).toBe('3 Beans an hour');
+        expect(listingPriceLine(listing({ price_c: 2000, priceType: 'daily' }), true)).toBe('20 Beans a day');
         expect(listingPriceLine(listing({ price_c: 0 }), true)).toBe('Free');
         expect(listingPriceLine(listing({ price_c: 500 }), false)).toBeNull();
         // Any figure as every figure is written; a price that isn't whole hundredths is no figure ("—"), never Free.
-        expect(listingPriceLine(listing({ price_c: 1 }), true)).toBe('0.01 🫘');
-        expect(listingPriceLine(listing({ price_c: 4925, priceType: 'hourly' }), true)).toBe('49.25 🫘 an hour');
-        expect(listingPriceLine(listing({ price_c: 50000 }), true)).toBe('500 🫘');
+        expect(listingPriceLine(listing({ price_c: 1 }), true)).toBe('0.01 Beans');
+        expect(listingPriceLine(listing({ price_c: 4925, priceType: 'hourly' }), true)).toBe('49.25 Beans an hour');
+        expect(listingPriceLine(listing({ price_c: 50000 }), true)).toBe('500 Beans');
         expect(listing({ price_c: 12.5 }).price_c).toBeNull();
-        expect(listingPriceLine(listing({ price_c: 12.5 }), true)).toBe('— 🫘');
+        expect(listingPriceLine(listing({ price_c: 12.5 }), true)).toBe('— Beans');
     });
 });
 

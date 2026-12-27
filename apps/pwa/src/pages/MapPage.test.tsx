@@ -511,11 +511,12 @@ describe('MapPage: guest balance and the pages that open over the map', () => {
 
         const previewWrapper = await view!.findByTestId('map-preview-card');
         expect(within(previewWrapper).getByTestId('listing-list-title')).toHaveTextContent(post.title);
-        // The price sits in the chip row (the card's first row), at its end, with the bean sign
+        // The price sits in the chip row (the card's first row), at its end, with the word Beans
         const head = within(previewWrapper).getByTestId('listing-list-head');
         // The figure as every figure is written (formatHundredths: 1200 hundredths read "12"), never the hundredths count.
         expect(within(head).getByTestId('listing-list-price')).toHaveTextContent(new RegExp(`^${formatHundredths(post.price_c)}(?!\\d)`));
-        expect(within(head).getByRole('img', { name: 'Beans' })).toBeInTheDocument();
+        expect(within(head).getByTestId('listing-list-price')).toHaveTextContent(/\bBeans\b/);
+        expect(within(head).queryByRole('img', { name: 'Beans' })).not.toBeInTheDocument();
         // That row stops short of the ✕ (the box's room, pe-8), and the ✕ is positioned separately, labelled, and outside the
         // card's tap target
         expect(head.className.split(/\s+/)).toContain('pe-8');

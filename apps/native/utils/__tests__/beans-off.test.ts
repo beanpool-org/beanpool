@@ -122,12 +122,14 @@ describe('the screens draw Beans only behind beansOn (source check)', () => {
         const src = read('components/MyDealsSheet.tsx');
         expect(src).toContain("initialTab = 'pending', showsBeans = true }: MyDealsSheetProps");
         const lines = src.split('\n');
-        const beans = lines.flatMap((l, i) => (l.includes("require('../assets/images/bean.png')") ? [i] : []));
+        const beans = lines.flatMap((l, i) => (/<(CurrencyDisplay|ListingPrice) /.test(l) ? [i] : []));
         expect(beans.length).toBe(2);
-        for (const i of beans) expect(lines.slice(i - 5, i).join('\n')).toContain('{showsBeans && (');
+        // The gate comes first; the listing's row adds that a poll has no price.
+        for (const i of beans) expect(lines.slice(i - 5, i).join('\n')).toMatch(/\{showsBeans && (item\.type !== 'poll' && )?\(/);
         // Each figure is whole hundredths of a Bean (a deal's amount_c, a listing's price_c), written by formatHundredths.
-        expect(block(src, '{showsBeans && (')).toContain("{movedNothing(item.status) ? '' : isBuyer ? '- ' : '+ '}{formatHundredths(item.amount_c)}");
-        expect(src.split('{showsBeans && (')[2]).toContain("{item.price_c === undefined ? '?' : formatHundredths(item.price_c)}");
+        expect(block(src, '{showsBeans && (')).toContain("amount={`${movedNothing(item.status) || !item.amount_c ? '' : isBuyer ? '−' : '+'}${formatHundredths(item.amount_c)}`}");
+        // The listing's is ListingPrice's, as on every card: "?" for a price never sent, Free at 0.
+        expect(block(src, "{showsBeans && item.type !== 'poll' && (")).toContain('<ListingPrice price_c={item.price_c} type={item.type}');
         const market = read('app/(tabs)/market.tsx');
         const mount = market.slice(market.indexOf('<MyDealsSheet'), market.indexOf('/>', market.indexOf('<MyDealsSheet')));
         // Where deals are previewed, the sample's amounts are Example Valley's Beans, drawn as a local community's are.
@@ -163,13 +165,14 @@ describe('the screens draw Beans only behind beansOn (source check)', () => {
         expect(card).toContain('styles.trustBalance');
         expect(src.split("router.push('/(tabs)/ledger')").length - 1).toBe(1);
         // The listing's figure sits in the showsBeans block that holds it (the Trust & safety panel has its own above it).
-        // The figure is the listing's price in whole hundredths (price_c), written by formatHundredths.
-        const figure = src.indexOf('{formatHundredths(p.price_c)}');
+        // The figure is the listing's price in whole hundredths (price_c), written by ListingPrice, the page's only one.
+        const figure = src.indexOf('<ListingPrice price_c={p.price_c ?? null}');
         expect(figure).toBeGreaterThan(-1);
         const listing = block(src.slice(src.lastIndexOf('\n', src.lastIndexOf('{showsBeans && (', figure)) + 1), '{showsBeans && (');
-        expect(listing).toContain('{formatHundredths(p.price_c)}');
-        expect(listing).toContain('bean.png');
-        expect(src.split('bean.png').length - 1).toBe(1);
+        expect(listing).toContain('<ListingPrice price_c={p.price_c ?? null}');
+        expect(src).not.toContain('<CurrencyDisplay');
+        expect(src.split('<ListingPrice').length - 1).toBe(1);
+        expect(src).not.toContain('bean.png');
     });
 
     it('Settings: no Community Pricing Guide (Beans estimates)', () => {

@@ -64,7 +64,8 @@ export function bypassing(root: ParentNode = document.body, { others = [], said 
         // A bold part of a sentence (BoldWords, Sentence: "Use **Approximate** to round") is read with its sentence: in
         // xx the bracket is around the whole sentence, not around the bold word inside it.
         let reader = parent;
-        while (reader && BOLD_PARTS.has(reader.tagName) && reader.parentElement) reader = reader.parentElement;
+        // An amount's small word (BeansAmount) likewise: it is one sentence with its figure, cut only to draw the word smaller.
+        while (reader && (BOLD_PARTS.has(reader.tagName) || reader.hasAttribute('data-amount-word')) && reader.parentElement) reader = reader.parentElement;
         const whole = reader?.textContent ?? n.nodeValue;
         if (outsideBrackets(whole, others)) out.add(`text: ${JSON.stringify(whole)}`);
     }

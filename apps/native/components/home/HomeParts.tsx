@@ -254,9 +254,11 @@ export function HomeCard({ id, caption, menuLabel, colors, onMenu, menuRef, righ
 }
 
 /** One line of a card: one target, the whole width, its whole text for the screen reader (§10 "One target per line"). */
-export function HomeRow({ text, sub, subBadge, a11y, onPress, left, right, colors, lines = 2, strong, testID }: {
+export function HomeRow({ text, sub, subWhole = false, subBadge, a11y, onPress, left, right, colors, lines = 2, strong, testID }: {
     text: string;
     sub?: string | null;
+    /** The second line says a price, so it is never cut: it takes the lines it needs (money words §2.2). Any other is two lines at most. */
+    subWhole?: boolean;
     /** Drawn at the start of the second line (a listing's OFFER/NEED), so the first line keeps the row's width. */
     subBadge?: React.ReactNode;
     a11y: string;
@@ -277,9 +279,9 @@ export function HomeRow({ text, sub, subBadge, a11y, onPress, left, right, color
                 {subBadge ? (
                     <View style={s.subRow}>
                         {subBadge}
-                        {!!sub && <Text style={[s.rowSub, s.subBeside]} numberOfLines={2}>{sub}</Text>}
+                        {!!sub && <Text style={[s.rowSub, s.subBeside]} numberOfLines={subWhole ? undefined : 2}>{sub}</Text>}
                     </View>
-                ) : !!sub && <Text style={s.rowSub} numberOfLines={2}>{sub}</Text>}
+                ) : !!sub && <Text style={s.rowSub} numberOfLines={subWhole ? undefined : 2}>{sub}</Text>}
             </View>
             {right}
         </>
@@ -393,7 +395,8 @@ function make(colors: AppColors) {
         rowLine: { fontSize: 15, lineHeight: 20, color: colors.text.body },
         rowStrong: { fontWeight: '700', color: colors.text.heading },
         rowSub: { fontSize: 13, lineHeight: 18, color: colors.text.secondary, marginTop: 1 },
-        subRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2 },
+        // A price with no room beside the OFFER / NEED chip takes the line under it (money words §2.2).
+        subRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 6, rowGap: 2, marginTop: 2 },
         subBeside: { flexShrink: 1, marginTop: 0 },
         link: { minHeight: HOME_TARGET_DP, alignItems: 'flex-end', justifyContent: 'center' },
         linkText: { fontSize: 14, fontWeight: '700', color: colors.text.link },

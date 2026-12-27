@@ -5679,7 +5679,7 @@ describe('Home slice W5: the phone draws the cards\' real content (at 320 x 569 
         expect(card).not.toBeNull();
         expect(card.textContent).toContain('Riverside Ceramics · enterprise');
         expect(card.textContent).toContain('Balance 340 Beans · 3 keepers');
-        expect(card.textContent).toContain('This month: 5 trades · +120 in · −60 out');
+        expect(card.textContent).toContain('This month: 5 trades · 120 in · 60 out');
         expect(card.textContent).toContain('Latest: +12 Beans from Ana');
         expect(card.textContent).toContain('3 requests to approve');
 
@@ -5897,7 +5897,7 @@ describe('Home slice W5: the phone draws the cards\' real content (at 320 x 569 
         const card = document.querySelector('[data-testid="home-card-beans"]')!;
         expect(card).not.toBeNull();
         expect(card.textContent).toContain('−35 Beans · room to spend 165');
-        expect(card.textContent).toContain('This month: 3 trades · +40 in · −25 out');
+        expect(card.textContent).toContain('This month: 3 trades · 40 in · 25 out');
         expect(card.textContent).toContain('Resident');
     });
 
@@ -5921,7 +5921,7 @@ describe('Home slice W5: the phone draws the cards\' real content (at 320 x 569 
         await render();
         const card = document.querySelector('[data-testid="home-card-beans"]')!;
         expect(card).not.toBeNull();
-        expect(card.textContent).toContain('This month (partial): 200 trades · +1,200 in · −800 out');
+        expect(card.textContent).toContain('This month so far: 200 trades · 1,200 in · 800 out');
     });
 
     it('community card: draws narrow rows on local community (members/joined, trades/commons, listings/events)', async () => {
@@ -6105,7 +6105,7 @@ describe('Home slice W5: the phone draws the cards\' real content (at 320 x 569 
         await render();
         const card = document.querySelector('[data-testid="home-card-beans"]')!;
         expect(card.textContent).toContain('Spending is paused for now. You can still receive and sell.');
-        expect(card.textContent).toContain('This month: 2 trades · +20 in · −10 out');
+        expect(card.textContent).toContain('This month: 2 trades · 20 in · 10 out');
     });
 
     it('community card: sole founder sees first-member onboarding prompt', async () => {

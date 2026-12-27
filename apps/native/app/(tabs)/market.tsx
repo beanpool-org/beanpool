@@ -93,26 +93,6 @@ const FOR_YOU_HEADING = word('★ For You Feed');
 /** A listing's type badge, in the member's language (the listing branch only: polls and events have cards of their own). */
 const typeBadge = (type: string): string => (type === 'offer' ? t('OFFER') : t('NEED'));
 
-/** The unit after a listing's price: per hour, day, week, month, year or kilo, or none for a total. */
-function priceUnit(priceType: string | null | undefined): string {
-    if (!isPriceUnit(priceType)) return '';
-    switch (priceType) {
-        case 'hourly': return t('/Hr', undefined, 'price per hour');
-        case 'daily': return t('/Dy', undefined, 'price per day');
-        case 'weekly': return t('/Wk', undefined, 'price per week');
-        case 'monthly': return t('/Mo', undefined, 'price per month');
-        case 'yearly': return t('/Yr', undefined, 'price per year');
-        case 'per_kg': return t('/kg', undefined, 'price per kilo');
-        case 'fixed':
-        case 'each':
-            return '';
-        default: {
-            const _exhaustive: never = priceType;
-            return _exhaustive;
-        }
-    }
-}
-
 /** The compact row's author line: whole sentences per variant, with the Elder mark and the member's own. */
 function byLine(name: string, elder: boolean, own: boolean): string {
     if (elder && own) return t('by {name} ⛰️ 👤 (You)', { name });
@@ -216,7 +196,7 @@ export default function MarketScreen() {
             shadowColor: colors.trust.star,
             shadowOpacity: 0.15,
         },
-        // The grid tile's photo, its type chip and its foot row of pills are the style box's (shell.gridImageWrapper and the
+        // The grid tile's photo, its type chip and its foot row of pills are the style box's (shell.gridPhoto and the
         // rest, components/market-card-shell.ts), shared with the event tile (EventCard, slice P3').
         price: { fontSize: 16, fontWeight: '800', color: colors.text.body },
         // The Pulse's door (DESIGN-pulse-home-fable.md §3.1, P2): the blue of the Pulse card's band on Home, so the Pulse has one
@@ -1650,7 +1630,6 @@ export default function MarketScreen() {
         const groupName = item.target_group_name || item.targetGroupName || t('Group');
         const groupScopeBadgeText = isGroupScope ? t('🔒 Only {group} can see this', { group: groupName }) : null;
 
-        const priceLabel = priceUnit(item.price_type);
         // A member's copy on the global community: where it is from and its price there, in words, where its author would be.
         const copy = eventCopyOf(item);
         // An Offer priced for each one (core per-item.ts, DESIGN-per-item-price-fable.md §2.1): "300 🫘 each" where the price stands and
@@ -1679,7 +1658,7 @@ export default function MarketScreen() {
                     accessibilityLabel={openLabel}
                     testID={`market-card-${item.id}`}
                 >
-                    <View style={shell.gridImageWrapper}>
+                    <View style={shell.gridPhoto} testID="grid-photo">
                         <MarketCardPicture
                             postId={item.id}
                             cover={coverImage}
@@ -1690,48 +1669,50 @@ export default function MarketScreen() {
                             contentPosition={cardContentPosition(item, picture, coverImage, MARKET_GRID_CROP)}
                             accessibilityLabel={item.title}
                             imageStyle={shell.gridImage}
+                            tileStyle={shell.gridImage}
                         />
-                        {/* One row along the photo's foot, the badges at its start and the price at its end. It wraps,
-                            growing upwards: RECURRING and YOU in a longer language (or at 320dp and 1.3x) stack instead
-                            of overlapping each other or the price, as fixed offsets did. */}
-                        <View style={shell.gridBadgeRow} testID="grid-badge-row">
-                        {(() => {
-                            if (item.status === 'pending') {
-                                return (
-                                    <View style={[shell.gridBadge, { backgroundColor: colors.feedback.warning.solid, borderColor: colors.feedback.warning.solid }]}>
-                                        <Text style={[shell.gridPriceText, { color: colors.text.onGold, fontWeight: '900' }]}>{t('⏳ PENDING')}</Text>
-                                    </View>
-                                );
-                            }
-                            if (isOwn) {
-                                return (
-                                    <View style={[shell.gridBadge, { backgroundColor: '#2563eb' }]}>
-                                        <Text style={shell.gridPriceText}>{t('👤 YOU')}</Text>
-                                    </View>
-                                );
-                            }
-                            return null;
-                        })()}
-                        {isPostPinned(item, Date.now()) && (
-                            <View style={shell.gridBadge} testID="pinned-chip">
-                                <Text style={shell.gridPinText}>{t('📌 PINNED')}</Text>
-                            </View>
-                        )}
-                        {dealChip && (
-                            <View testID="card-deal-chip" style={[shell.gridBadge, dealChip === 'in-trust'
-                                ? { backgroundColor: colors.feedback.success.solid, borderColor: colors.feedback.success.solid }
-                                : { backgroundColor: colors.feedback.warning.solid, borderColor: colors.feedback.warning.solid }]}>
-                                <Text style={[shell.gridPriceText, { color: dealChip === 'in-trust' ? colors.text.onBrand : colors.text.onGold, fontWeight: '900' }]}>{listingChipWords(dealChip)}</Text>
-                            </View>
-                        )}
-                        {showsBeans && !copy && (
-                            <View style={[shell.gridBadge, shell.gridPriceEnd]}>
-                                <ListingPrice price_c={item.price_c} type={item.type} unit={priceLabel || ''} style={shell.gridPriceText} listing={item} showAll />
-                            </View>
-                        )}
-                        </View>
-                        <View style={shell.gridTypeSlot}>
+                        <View style={shell.gridPhotoHeight} />
+                        <View style={shell.gridFace}>
                             <CardChip shell={shell} role={item.type === 'offer' ? 'offer' : 'need'} label={typeBadge(item.type)} testID="grid-type-chip" />
+                            {/* One row along the photo's foot, the badges at its start and the price at its end. It wraps:
+                                PINNED and YOU in a longer language (or at 320dp and 1.3x) stack instead of overlapping each other,
+                                the price or the type chip above, and the photo grows past 4:3 where they need it. */}
+                            <View style={shell.gridBadgeRow} testID="grid-badge-row">
+                            {(() => {
+                                if (item.status === 'pending') {
+                                    return (
+                                        <View style={[shell.gridBadge, { backgroundColor: colors.feedback.warning.solid, borderColor: colors.feedback.warning.solid }]}>
+                                            <Text style={[shell.gridPriceText, { color: colors.text.onGold, fontWeight: '900' }]}>{t('⏳ PENDING')}</Text>
+                                        </View>
+                                    );
+                                }
+                                if (isOwn) {
+                                    return (
+                                        <View style={[shell.gridBadge, { backgroundColor: '#2563eb' }]}>
+                                            <Text style={shell.gridPriceText}>{t('👤 YOU')}</Text>
+                                        </View>
+                                    );
+                                }
+                                return null;
+                            })()}
+                            {isPostPinned(item, Date.now()) && (
+                                <View style={shell.gridBadge} testID="pinned-chip">
+                                    <Text style={shell.gridPinText}>{t('📌 PINNED')}</Text>
+                                </View>
+                            )}
+                            {dealChip && (
+                                <View testID="card-deal-chip" style={[shell.gridBadge, dealChip === 'in-trust'
+                                    ? { backgroundColor: colors.feedback.success.solid, borderColor: colors.feedback.success.solid }
+                                    : { backgroundColor: colors.feedback.warning.solid, borderColor: colors.feedback.warning.solid }]}>
+                                    <Text style={[shell.gridPriceText, { color: dealChip === 'in-trust' ? colors.text.onBrand : colors.text.onGold, fontWeight: '900' }]}>{listingChipWords(dealChip)}</Text>
+                                </View>
+                            )}
+                            {showsBeans && !copy && (
+                                <View style={[shell.gridBadge, shell.gridPriceEnd]}>
+                                    <ListingPrice price_c={item.price_c} type={item.type} per={item.price_type} style={shell.gridPriceText} listing={item} showAll />
+                                </View>
+                            )}
+                            </View>
                         </View>
                     </View>
                     {/* The text block is always four rows, whatever the tile holds (DESIGN-market-grid-sizes-fable.md §2.2): the
@@ -1807,7 +1788,7 @@ export default function MarketScreen() {
                         </View>
                         <View style={shell.compactEnd}>
                             {showsBeans && !copy && (
-                                <ListingPrice price_c={item.price_c} type={item.type} unit={priceLabel || ''} style={shell.compactPrice} listing={item} showAll />
+                                <ListingPrice price_c={item.price_c} type={item.type} per={item.price_type} style={shell.compactPrice} listing={item} showAll />
                             )}
                             {/* The one chip (10/800, 6 x 2, corners 6): OFFER / NEED in their pairs. */}
                             <CardChip
@@ -1846,20 +1827,22 @@ export default function MarketScreen() {
                         tileBox={shell.listPhotoBox}
                     />
                     <View style={shell.listText}>
-                        <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 }}>
-                            <View style={[shell.chipRow, { flex: 1 }]}>
-                                <CardChip shell={shell} role={item.type === 'offer' ? 'offer' : 'need'} label={typeBadge(item.type)} />
-                                {isOwn && <CardChip shell={shell} role="info" label={t('👤 YOU')} />}
-                                {isPostPinned(item, Date.now()) && <CardChip shell={shell} role="pinned" label={t('📌 PINNED')} testID="pinned-chip" />}
-                                {dealChip && <CardChip shell={shell} role={dealChip === 'in-trust' ? 'ok' : 'warn'} label={listingChipWords(dealChip)} testID="card-deal-chip" />}
-                                <CardChip shell={shell} role="quiet" label={catEmoji + ' ' + catLabel} />
-                                {!!item.repeatable && <CardChip shell={shell} role="quiet" label={t('↻ RECURRING')} />}
-                                {/* #108: on the card, not just the detail view */}
-                                {item.cash_also_needed === 1 && <CardChip shell={shell} role="warn" label={t('💸 CASH TOO')} />}
-                                {groupScopeBadgeText && <CardChip shell={shell} role="quiet" label={groupScopeBadgeText} testID="card-group-chip" wrap />}
-                            </View>
+                        {/* The chips, then the price at the row's end: a price with no room beside them takes its own line, and a chip is
+                            never squeezed by one (shell.priceEnd). */}
+                        <View style={[shell.chipRow, { marginBottom: 4 }]}>
+                            <CardChip shell={shell} role={item.type === 'offer' ? 'offer' : 'need'} label={typeBadge(item.type)} />
+                            {isOwn && <CardChip shell={shell} role="info" label={t('👤 YOU')} />}
+                            {isPostPinned(item, Date.now()) && <CardChip shell={shell} role="pinned" label={t('📌 PINNED')} testID="pinned-chip" />}
+                            {dealChip && <CardChip shell={shell} role={dealChip === 'in-trust' ? 'ok' : 'warn'} label={listingChipWords(dealChip)} testID="card-deal-chip" />}
+                            <CardChip shell={shell} role="quiet" label={catEmoji + ' ' + catLabel} />
+                            {!!item.repeatable && <CardChip shell={shell} role="quiet" label={t('↻ RECURRING')} />}
+                            {/* #108: on the card, not just the detail view */}
+                            {item.cash_also_needed === 1 && <CardChip shell={shell} role="warn" label={t('💸 CASH TOO')} />}
+                            {groupScopeBadgeText && <CardChip shell={shell} role="quiet" label={groupScopeBadgeText} testID="card-group-chip" wrap />}
                             {showsBeans && !copy && (
-                                <ListingPrice price_c={item.price_c} type={item.type} unit={priceLabel || ''} style={[styles.price, { fontSize: 16 }]} listing={item} />
+                                <View style={shell.priceEnd}>
+                                    <ListingPrice price_c={item.price_c} type={item.type} per={item.price_type} style={[styles.price, { fontSize: 16 }]} listing={item} />
+                                </View>
                             )}
                         </View>
 

@@ -2387,18 +2387,6 @@
   },
   "All taken for now": "Tutti presi per ora",
   "Sold out": "Esaurito",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "one": "{n} 🫘 cadauno",
-    "other": "{n} 🫘 cadauno"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "one": "o tutti per {n} 🫘",
-    "other": "o tutti per {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "one": "tutti {n} 🫘",
-    "other": "tutti {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "one": "RESTA {n}",
     "other": "RESTANO {n}"
@@ -4046,6 +4034,17 @@
     "one": "Paghi {n} fagiolo. Resta trattenuto in garanzia finché non dici che il lavoro è fatto. Poi {name} riceve {net}. La commissione di mercato del {rate} va ai Beni comuni.",
     "other": "Paghi {n} fagioli. Restano trattenuti in garanzia finché non dici che il lavoro è fatto. Poi {name} riceve {net}. La commissione di mercato del {rate} va ai Beni comuni."
   },
+  "or all for {n} Bean|or all for {n} Beans": {
+    "one": "o tutti per {n} fagiolo",
+    "other": "o tutti per {n} fagioli"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "one": "tutti {n} fagiolo",
+    "other": "tutti {n} fagioli"
+  },
+  "This month: {trades} · {in} in · {out} out": "Questo mese: {trades} · {in} entrate · {out} uscite",
+  "This month so far: {trades} · {in} in · {out} out": "Questo mese (parziale): {trades} · {in} entrate · {out} uscite",
+  "This month: no trades yet.": "Questo mese: ancora nessuno scambio.",
   "An enterprise": "Un'impresa",
   "Someone": "Qualcuno",
   "A member or an enterprise": "Un membro o un'impresa",

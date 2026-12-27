@@ -40,7 +40,7 @@ interface Props {
     items: ChatListItem[];
     styles: ChatStyles;
     renderMessage: (item: any) => React.ReactElement | null;
-    /** Up while a line's menu is opening (useMessageMenu): the closing keyboard must not take the thread off that line. */
+    /** Up while a line's menu closes the keyboard, and while Reply or Edit brings it back (useMessageMenu): neither move may take the thread off that line. */
     keepPlaceRef?: React.RefObject<boolean>;
     onAtBottomChange?: (atBottom: boolean) => void;
     /** The oldest loaded message came into view: grow the window by a page. */

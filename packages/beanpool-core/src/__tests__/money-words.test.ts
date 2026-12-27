@@ -3,7 +3,7 @@
  * the node's own constants.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import {
     approveWords,
     askedToEarnLine,
@@ -20,6 +20,7 @@ import {
     helperGetsLine,
     helperWaitingLine,
     helpTimeWords,
+    keepSign,
     loanAskLine,
     HOW_BEANS_GUIDE,
     HOW_BEANS_WORDS,
@@ -52,9 +53,9 @@ import {
 import { CREDIT_SIGHT_WORDS } from '../credit-sight.js';
 import { parseAmount } from '../amount-input.js';
 import { dealChatLine } from '../deal-chat-lines.js';
-import { beans } from '../hundredths.js';
+import { beans, formatHundredths } from '../hundredths.js';
 import { TIER_LEVELS } from '../protocol.js';
-import { setLanguage, type Catalog } from '../words.js';
+import { setLanguage, type Catalog, type UiLang } from '../words.js';
 
 afterEach(() => setLanguage('en'));
 
@@ -80,6 +81,32 @@ describe('how an amount is written (§2.2)', () => {
         expect(signedBeans(0)).toBe('0 Beans');
         expect(signedBeans(-0)).toBe('0 Beans');
         expect(beansAmount(0)).toBe('0 Beans');
+    });
+
+    // Arabic writes one Bean and two Beans without a digit, and the sign that went in with the digit was lost: a person who had
+    // paid a Bean read "one Bean" (#3519 r2). Every language's one and two forms, so the next one that leaves the digit out is held too.
+    const EVERY = ['en', ...readdirSync(new URL('../../words/', import.meta.url)).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -'.json'.length))] as UiLang[];
+    it.each(EVERY)('one and two Beans keep their sign in every language: %s', (lang) => {
+        setLanguage(lang, lang === 'en' ? [] : [catalog(lang)]);
+        for (const c of [100, 200]) {
+            const plain = beansAmount(c);
+            const digits = plain.includes(formatHundredths(c));
+            // Where the words hold the digit the sign is beside it; where they don't, in front of them.
+            const signed = (sign: string) => (digits ? plain.replace(formatHundredths(c), `${sign}${formatHundredths(c)}`) : `${sign}${plain}`);
+            expect(plain).not.toMatch(/[+−]/);
+            expect(beansAmount(-c)).toBe(signed('−'));
+            expect(signedBeans(-c)).toBe(signed('−'));
+            expect(signedBeans(c)).toBe(signed('+'));
+        }
+    });
+
+    it('a sign is written in front only of words that lost it', () => {
+        expect(EVERY).toHaveLength(25);
+        expect(keepSign('−1', 'one Bean')).toBe('−one Bean');
+        expect(keepSign('+2', 'two Beans')).toBe('+two Beans');
+        expect(keepSign('−1', '−1 Bean')).toBe('−1 Bean');
+        expect(keepSign('1', 'one Bean')).toBe('one Bean');
+        expect(keepSign('—', '— Beans')).toBe('— Beans');
     });
 
     it('reads the market fee from the rate the node charges', () => {
@@ -273,6 +300,10 @@ describe('deals (§2.4)', () => {
             }
             // Past what a deal can hold: no sentence, and never a throw mid-render.
             expect(offerStepWords({ price_c: Number.MAX_SAFE_INTEGER, priceType: 'hourly' }, parseAmount('1000'), 'Ollie')).toEqual({ heading: null, line: null });
+            // A price and a quantity that come to under 0.01 (0.01 an hour, half an hour): only a price of 0 is free, so no line.
+            for (const lendable of [false, true]) {
+                expect(offerStepWords({ price_c: 1, priceType: 'hourly', lendable }, parseAmount('0.5'), 'Ollie')).toEqual({ heading: null, line: null });
+            }
         });
 
         it("a deal under way: its own amount; until it is read, only a price that is the whole deal", () => {

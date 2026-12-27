@@ -329,7 +329,7 @@ describe('the enterprise page in English', () => {
         expect(keeperRow('Cara')).toHaveTextContent('Suspended');
         expect(screen.getByText('Book a time (1)')).toBeInTheDocument();
         expect(screen.getByText('Looking for (1)')).toBeInTheDocument();
-        expect(screen.getByText('6 🫘 an hour')).toBeInTheDocument();
+        expect(screen.getByText('6 Beans an hour')).toBeInTheDocument();
         openMoney();
         expect(bracketed()).toBe(0);
         expect(screen.getByText('Enterprise Balance')).toBeInTheDocument();

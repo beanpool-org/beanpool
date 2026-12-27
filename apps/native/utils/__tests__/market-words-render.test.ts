@@ -299,7 +299,10 @@ function bypassing(): string[] {
     const out = new Set<string>();
     const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-        const whole = n.parentElement?.textContent ?? n.nodeValue;
+        // An amount's word is drawn small beside its figure (CurrencyDisplay `small`): one translated phrase in two sizes,
+        // so it is judged by the whole line it is part of.
+        const holder = n.parentElement?.getAttribute('data-testid') === 'amount-word' ? n.parentElement.parentElement : n.parentElement;
+        const whole = holder?.textContent ?? n.nodeValue;
         if (outsideBrackets(whole)) out.add(`text: ${JSON.stringify(whole)}`);
     }
     for (const [attr, kind] of [['aria-label', 'label'], ['data-hint', 'hint'], ['placeholder', 'placeholder']] as const) {

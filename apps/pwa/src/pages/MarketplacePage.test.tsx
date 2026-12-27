@@ -2017,13 +2017,12 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
             expect(box.textContent).not.toMatch(/\/|Hr|Dy|Wk|Mo/);
         });
 
-        it('a Need with a price keeps its label, its figure, its Beans sign and its unit', async () => {
+        it('a Need with a price keeps its label, its figure, and says its unit in words', async () => {
             await open(listing({ type: 'need', price_c: 2000, priceType: 'hourly' }), []);
             const box = screen.getByTestId('listing-price');
             expect(box).toHaveTextContent(/Willing to Pay/i);
-            expect(box).toHaveTextContent('20');
-            expect(box.querySelector('img')).not.toBeNull();
-            expect(box).toHaveTextContent('/Hr');
+            expect(box).toHaveTextContent('20 Beans an hour');
+            expect(box.querySelector('img')).toBeNull();
             expect(box.textContent).not.toContain('Free');
         });
 
@@ -2031,8 +2030,8 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
         it('an Offer priced for each one: 300 each, 20 left, or all 20 for 5,500 Beans, under the label it always had, with no hours line', async () => {
             await open(listing({ price_c: 30000, priceType: 'each', unitsLeft: 20, lot: { units: 20, price_c: 550000 } }), []);
             const box = screen.getByTestId('listing-price');
-            expect(box).toHaveTextContent(/^Asking Price300 each20 leftor all 20 for 5,500 Beans$/i);
-            expect(box.querySelector('img')).not.toBeNull();
+            expect(box).toHaveTextContent(/^Asking Price300 Beans each20 leftor all 20 for 5,500 Beans$/i);
+            expect(box.querySelector('img')).toBeNull();
             expect(screen.getByTestId('listing-each-stock')).toHaveTextContent('20 left');
             expect(screen.getByTestId('listing-each-lot')).toHaveTextContent('or all 20 for 5,500 Beans');
             expect(box.textContent).not.toMatch(/hrs|\/Hr/);
@@ -2040,13 +2039,13 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
 
         it('one taken singly: 19 left and the price for all is off; all taken for now says so', async () => {
             await open(listing({ price_c: 30000, priceType: 'each', unitsLeft: 19, lot: { units: 20, price_c: 550000 } }), []);
-            expect(screen.getByTestId('listing-price')).toHaveTextContent(/^Asking Price300 each19 left$/i);
+            expect(screen.getByTestId('listing-price')).toHaveTextContent(/^Asking Price300 Beans each19 left$/i);
             expect(screen.queryByTestId('listing-each-lot')).toBeNull();
         });
 
         it('all taken for now: words in place of the count', async () => {
             await open(listing({ price_c: 30000, priceType: 'each', unitsLeft: 0, lot: { units: 20, price_c: 550000 } }), []);
-            expect(screen.getByTestId('listing-price')).toHaveTextContent(/^Asking Price300 eachAll taken for now$/i);
+            expect(screen.getByTestId('listing-price')).toHaveTextContent(/^Asking Price300 Beans eachAll taken for now$/i);
         });
 
         it('a free one says Free with its count under it, and no Beans sign or price for all', async () => {

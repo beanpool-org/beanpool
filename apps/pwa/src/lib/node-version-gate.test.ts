@@ -8,8 +8,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ed25519 } from '@noble/curves/ed25519.js';
 import { bytesToHex, hexToBytes } from '@noble/hashes/utils.js';
 
-vi.mock('./identity', async () => ({ ...(await vi.importActual('./identity')), loadIdentity: vi.fn(async () => null) }));
-import { loadIdentity, type BeanPoolIdentity } from './identity';
+vi.mock('./identity', async () => ({
+    ...(await vi.importActual('./identity')), loadIdentity: vi.fn(async () => null), loadIdentityStrict: vi.fn(async () => null),
+}));
+import { loadIdentity, loadIdentityStrict, type BeanPoolIdentity } from './identity';
 import {
     HEALTH_READ_TIMEOUT_MS, MIN_NODE_VERSION, NodeTooOldError, isNodeTooOldError, nodeNotReadText, nodeTooOldText, nodeVersionBelowMinimum,
     refuseIfNodeTooOld, resetNodeVersionGateForTests,
@@ -51,6 +53,7 @@ beforeEach(() => {
     localStorage.clear();
     resetNodeVersionGateForTests();
     vi.mocked(loadIdentity).mockResolvedValue(null);
+    vi.mocked(loadIdentityStrict).mockResolvedValue(null);
 });
 afterEach(() => {
     vi.unstubAllGlobals();
@@ -326,8 +329,9 @@ describe('Delete account (lib/delete-here.ts)', () => {
 
     it('the delete at a node below 1.4.0 is not sent: nothing changes, and the line says why', async () => {
         localStorage.setItem('bp_node_url', OLD);
+        vi.mocked(loadIdentityStrict).mockResolvedValue(kim); // Kim is signed in here: the delete is about this account.
         const reached = communities({ [OLD]: '1.2.37' });
-        const out = await purgeHere({ kind: 'last', here: OLD });
+        const out = await purgeHere(kim, { kind: 'last', here: OLD });
         expect(out).toEqual({ kind: 'not-sent', reason: LINE_OLD });
         expect(reached).toEqual([`${OLD}/api/community/health`]);
     });

@@ -527,7 +527,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     const [reportingLine, setReportingLine] = useState<ApiMessage | null>(null);
     // The request whose Report is open: the report card reports its line and blocks its sender (lib/dm-line-report.ts).
     const [reportingRequest, setReportingRequest] = useState<(Conversation & { request: NonNullable<Conversation['request']> }) | null>(null);
-    const requestReported = useRef(false);
+    const requestReported = useRef<typeof reportingRequest>(null);
     const [chatMute, setChatMute] = useState<YourChatMute | null>(null);
     const [chatMenuOpen, setChatMenuOpen] = useState(false);
     const [muteDialogOpen, setMuteDialogOpen] = useState(false);
@@ -1073,7 +1073,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     const overChat = !!viewerUri || !!memberSheet || !!reportingLine || !!reportingRequest || chatMenuOpen || muteDialogOpen
         || !!confirmDeleteMsg || !!confirmRemoveMsg || !!activeEmojiPickerId;
     useOverChat(chatOnScreen && overChat, () => {
-        setViewerUri(null); setMemberSheet(null); setReportingLine(null); closeRequestReport(); setChatMenuOpen(false);
+        setViewerUri(null); setMemberSheet(null); setReportingLine(null); if (reportingRequest) closeRequestReport(); setChatMenuOpen(false);
         setMuteDialogOpen(false); setConfirmDeleteMsg(null); setConfirmRemoveMsg(null); setActiveEmojiPickerId(null);
     });
 
@@ -1502,9 +1502,11 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
 
     /** The report on a request put away, by its own button or by Back: to the requests if it was sent, else to where it was opened. */
     function closeRequestReport() {
+        // Only this report's own: one put away while it was still sending is marked later, with nothing up.
+        const sent = !!reportingRequest && requestReported.current === reportingRequest;
+        requestReported.current = null;
         setReportingRequest(null);
-        if (!requestReported.current) return;
-        requestReported.current = false;
+        if (!sent) return;
         setActiveConv(null);
         setActiveTab('requests');
         void loadConversations();
@@ -1524,7 +1526,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                 note={t("This community's moderators will see this one message and who sent it. Nothing else in this chat is shared with them. Reporting a request blocks its sender too.")}
                 onSubmitReason={async (reason) => {
                     const outcome = await reportRequestAndBlock(reportingRequest, identity, reason);
-                    requestReported.current = true;
+                    requestReported.current = reportingRequest;
                     if (outcome !== 'reported') throw new Error(requestReportNotSentWords(outcome));
                 }}
             />

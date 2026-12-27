@@ -52,7 +52,7 @@ import { getDatabaseFilenameForNode } from '../utils/nodes';
 import { keepUnsent, readUnsent } from '../utils/group-unsent';
 import { Alert } from '../utils/keyboard-alert';
 import { router, useFocusEffect } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
+import { ChatStatusBar } from './ChatStatusBar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { KeyboardAvoidingView, KeyboardController, useKeyboardState } from 'react-native-keyboard-controller';
 import { useChatSoftInputMode } from './chat/useChatSoftInputMode';
@@ -927,7 +927,7 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
     if (error && !view) {
         return (
             <View style={[styles.container, { paddingTop: insets.top }]}>
-                <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
+                <ChatStatusBar dark={theme === 'dark'} />
                 {header}
                 <Text style={chat.errorText} accessibilityRole="alert">{chatLineWords(error)}</Text>
                 <Pressable style={chat.retryBtn} onPress={() => { setError(null); loadDetails().catch(() => { }); load(); }} accessibilityRole="button">
@@ -946,7 +946,7 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
     if (!view) {
         return (
             <View style={[styles.container, { paddingTop: insets.top }]}>
-                <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
+                <ChatStatusBar dark={theme === 'dark'} />
                 {header}
                 {/* The chat's outline while it loads: the header already names it, from the tap. */}
                 <View style={chat.listContent} accessibilityRole="progressbar" accessibilityLabel={t('Loading the chat')}>
@@ -1100,7 +1100,7 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
 
     return (
         <KeyboardAvoidingView style={[styles.container, { paddingTop: insets.top }]} behavior="padding" keyboardVerticalOffset={screenKeyboard.keyboardVerticalOffset} onLayout={screenKeyboard.onScreenLayout}>
-            <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
+            <ChatStatusBar dark={theme === 'dark'} />
             {header}
 
             {!!view.readOnly && (

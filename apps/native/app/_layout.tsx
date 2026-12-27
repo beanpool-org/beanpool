@@ -37,6 +37,8 @@ import { lookingAroundHere } from '../utils/look-around';
 import { DEFAULT_MEMBER_LANDING, guestRedirect, memberRedirect, takeOpenAfterLanding } from '../utils/member-landing';
 import { notRecognisedStays } from '../utils/mismatch-plan';
 import { ThemeProvider, useTheme } from './ThemeContext';
+import { DrawnAsSheetContext } from '../components/ChatStatusBar';
+import { drawnAsSheet, type StackStateLike } from '../utils/screen-showing';
 import { DrawnInLanguage, LanguageProvider, useWords, whenLanguagePicked } from '../components/LanguageProvider';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Device from 'expo-device';
@@ -172,14 +174,24 @@ installLockCovers(RN);
 // Every screen draws App Lock's lock screen inside itself too (components/AppLock.tsx): on an
 // iPhone a sheet, and any screen pushed from one, is presented above this layout's own, so the
 // lock screen drawn around the navigator below never covered it.
-function patternScreenLayout({ options, children }: { options: { presentation?: string }; children: ReactNode }): ReactElement {
+function patternScreenLayout({ options, children, route, navigation }: {
+    options: { presentation?: string };
+    children: ReactNode;
+    route: { key: string };
+    navigation: { getState: () => StackStateLike | undefined };
+}): ReactElement {
     if (options.presentation && options.presentation !== 'card') return <AppLockSurface>{children}</AppLockSurface>;
+    // A plain screen pushed over a sheet is a sheet too on an iPhone, and its status bar sits over the header behind
+    // (components/ChatStatusBar.tsx reads this). Android has no sheets.
+    const asSheet = Platform.OS === 'ios' && drawnAsSheet(navigation.getState(), route.key);
     return (
         <AppLockSurface>
-            <View style={{ flex: 1 }}>
-                <PatternBackground />
-                {children}
-            </View>
+            <DrawnAsSheetContext.Provider value={asSheet}>
+                <View style={{ flex: 1 }}>
+                    <PatternBackground />
+                    {children}
+                </View>
+            </DrawnAsSheetContext.Provider>
         </AppLockSurface>
     );
 }

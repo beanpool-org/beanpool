@@ -28,7 +28,7 @@ import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { View, Text, StyleSheet, Pressable, FlatList, ActivityIndicator, Linking, Platform } from 'react-native';
 import { Alert } from '../utils/keyboard-alert';
 import { router, useFocusEffect } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
+import { ChatStatusBar } from './ChatStatusBar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { KeyboardAvoidingView, KeyboardController, useKeyboardState } from 'react-native-keyboard-controller';
 import { useChatSoftInputMode } from './chat/useChatSoftInputMode';
@@ -274,7 +274,7 @@ export function EventChatView({ eventId, inPlace }: Props) {
     // way back to it after it has left the feed (events round 2, A4).
     const header = (
         <>
-        <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
+        <ChatStatusBar dark={theme === 'dark'} />
         <ChatOwnerHeader
             kind="event"
             name={view?.title || t('Event chat')}

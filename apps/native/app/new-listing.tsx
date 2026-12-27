@@ -50,6 +50,7 @@ import { hasUsableAvatar as sharedHasUsableAvatar } from '../utils/profile-statu
 import { askForPostPhotos } from '../utils/post-photo';
 import { usePhotoFocusList } from '../utils/use-photo-focus-list';
 import { PhotoFocusAdjust } from '../components/PhotoFocusAdjust';
+import { useMapStatusBar } from '../utils/use-map-status-bar';
 import { useIdentity } from './IdentityContext';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { PricingInfoModal } from '../components/info-content/PricingInfoModal';
@@ -346,6 +347,7 @@ export default function NewListingScreen() {
     const [postLat, setPostLat] = useState<number | null>(null);
     const [postLng, setPostLng] = useState<number | null>(null);
     const [pinDropMode, setPinDropMode] = useState(false);
+    useMapStatusBar(pinDropMode && showNewPost, theme === 'dark');
     const [posting, setPosting] = useState(false);
     const [validationErrors, setValidationErrors] = useState<Set<string>>(new Set());
     const [validationToast, setValidationToast] = useState('');

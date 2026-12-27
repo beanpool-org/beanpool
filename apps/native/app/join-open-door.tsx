@@ -764,7 +764,7 @@ function OpenDoor({ door, thenParam, fromParam: fromRoute }: { door: DoorNode; t
                             <Text style={styles.label}>{say.nameLabel}</Text>
                             <TextInput
                                 style={styles.input}
-                                placeholder={t('Your name or nickname')}
+                                placeholder={t('Your name')}
                                 placeholderTextColor={colors.text.muted}
                                 value={name}
                                 onChangeText={(value) => { setName(value); if (suggestions.length) setSuggestions([]); }}

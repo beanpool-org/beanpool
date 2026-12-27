@@ -29,7 +29,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, createElement as h, type ReactElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { StackActions, StackRouter } from '@react-navigation/routers';
-import { SEE_THROUGH_SCREENS } from '../screen-showing';
+import { drawnAsSheet, SEE_THROUGH_SCREENS, SHEET_SCREENS } from '../screen-showing';
 
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -108,6 +108,7 @@ import { StatusBar } from 'expo-status-bar';
 import { Modal as NativeModal } from 'react-native';
 import { ScreenStatusBar } from '../../components/ScreenStatusBar';
 import { LightBarModal } from '../../components/LightBarModal';
+import { ChatStatusBar, DrawnAsSheetContext } from '../../components/ChatStatusBar';
 
 const NATIVE = path.resolve(__dirname, '../..');
 const APP = path.join(NATIVE, 'app');
@@ -116,7 +117,7 @@ const read = (file: string) => fs.readFileSync(file, 'utf8');
 type Theme = 'light' | 'dark';
 type Style = 'light' | 'dark';
 /** A bar as a file names it: the component, and its style per theme ('themed': dark icons on Light, light on dark). */
-type Bar = { component: 'StatusBar' | 'ScreenStatusBar'; kind: 'light' | 'dark' | 'themed' | string; file: string };
+type Bar = { component: 'StatusBar' | 'ScreenStatusBar' | 'ChatStatusBar'; kind: 'light' | 'dark' | 'themed' | string; file: string };
 
 // ---------------------------------------------------------------------------------------------------------------------------
 // The routes, from the file tree: every file under app/ that draws a screen (a default export, its own or another route's),
@@ -155,8 +156,11 @@ function styleKind(attrs: string, src: string): string {
 }
 function barsNamedIn(file: string): Bar[] {
     const src = read(file);
-    return [...src.matchAll(/<(ScreenStatusBar|StatusBar)\b([^>]*?)\/>/g)].map((m) => ({
-        component: m[1] as Bar['component'], kind: styleKind(m[2], src), file: path.relative(NATIVE, file),
+    return [...src.matchAll(/<(ScreenStatusBar|StatusBar|ChatStatusBar)\b([^>]*?)\/>/g)].map((m) => ({
+        // A chat's bar takes the drawn theme (opened from the tabs, as here, never over a sheet: see the sheet rows below).
+        component: m[1] as Bar['component'],
+        kind: m[1] === 'ChatStatusBar' ? (/^\s*dark=\{theme === 'dark'\}\s*$/.test(m[2]) ? 'themed' : `unread: ${m[2]}`) : styleKind(m[2], src),
+        file: path.relative(NATIVE, file),
     }));
 }
 function resolveImport(from: string, spec: string): string | null {
@@ -174,7 +178,8 @@ function barsOf(file: string, seen = new Set<string>()): Bar[] {
         const next = resolveImport(file, m[1]);
         const inApp = next && (next.startsWith(APP + path.sep) || next.startsWith(path.join(NATIVE, 'components') + path.sep));
         // A layout's bars are its own rows' (below); ScreenStatusBar's own StatusBar is the bar the importing file names.
-        if (next && inApp && !/\/_layout\.tsx$/.test(next) && path.basename(next) !== 'ScreenStatusBar.tsx') found.push(...barsOf(next, seen));
+        const itsOwnBar = next && ['ScreenStatusBar.tsx', 'ChatStatusBar.tsx'].includes(path.basename(next));
+        if (next && inApp && !/\/_layout\.tsx$/.test(next) && !itsOwnBar) found.push(...barsOf(next, seen));
     }
     return found;
 }
@@ -237,6 +242,7 @@ const pop = (state: any) => stepped(state, StackActions.pop());
 function drawBars(list: Bar[], theme: Theme, route: { key: string; name: string }, keyPrefix: string): ReactElement {
     return h(nav.RouteCtx.Provider, { key: keyPrefix, value: route }, ...list.map((b, i) => {
         const style = styleFor(b.kind, theme) as Style;
+        if (b.component === 'ChatStatusBar') return h(ChatStatusBar, { key: i, dark: theme === 'dark' });
         return b.component === 'ScreenStatusBar' ? h(ScreenStatusBar, { key: i, style }) : h(StatusBar, { key: i, style });
     }));
 }
@@ -440,5 +446,50 @@ describe('a Modal dark in every theme shows light icons, and gives the screen\'s
             // Closed: the screen's own bar again, and nothing left on the stack.
             expect({ file, theme, afterClose, entries }).toEqual({ file, theme, afterClose: themed, entries: ROOT_BARS.length });
         });
+    });
+});
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// A chat page on an iPhone, opened over a sheet (a post, a profile): the chat is drawn as a sheet too, and what is left
+// under the clock is the green header behind them. Its dark clock was unreadable in the light look (walk of 1.4.11).
+// ---------------------------------------------------------------------------------------------------------------------------
+describe('a chat drawn over a sheet shows light icons; full screen it follows the theme', () => {
+    const CHAT_FILES = ['app/chat/[id].tsx', 'components/GroupChatView.tsx', 'components/EventChatView.tsx'];
+    it('every chat page draws the chat\'s bar, never a plain one by theme', () => {
+        for (const file of CHAT_FILES) {
+            const src = read(path.join(NATIVE, file));
+            expect({ file, plain: /<StatusBar\b/.test(src) }).toEqual({ file, plain: false });
+            expect({ file, chat: /<ChatStatusBar\b/.test(src) }).toEqual({ file, chat: true });
+        }
+    });
+
+    it.each([['light', false, 'dark-content'], ['light', true, 'light-content'], ['dark', false, 'light-content'], ['dark', true, 'light-content']] as const)(
+        '%s, over a sheet: %s -> %s', (theme, sheet, want) => {
+            host = document.createElement('div');
+            document.body.appendChild(host);
+            root = createRoot(host);
+            act(() => root!.render(h(DrawnAsSheetContext.Provider, { value: sheet }, h(ChatStatusBar, { dark: theme === 'dark' }))));
+            expect(top()).toBe(want);
+        });
+
+    const stack = (...names: string[]) => ({ type: 'stack', index: names.length - 1, routes: names.map((name, i) => ({ key: `${name}-${i}`, name })) });
+    it.each([
+        [['(tabs)', 'chat/[id]'], false],
+        [['(tabs)', 'post/[id]', 'chat/[id]'], true],
+        [['(tabs)', 'public-profile', 'chat/[id]'], true],
+        [['(tabs)', 'new-message', 'chat/[id]'], false],
+        [['(tabs)', 'post/[id]', 'public-profile', 'chat/[id]'], true],
+    ] as Array<[string[], boolean]>)('%j draws the last as a sheet: %s', (names, sheet) => {
+        const state = stack(...names);
+        expect(drawnAsSheet(state, state.routes[state.index].key)).toBe(sheet);
+    });
+
+    it('the sheet screens are app/_layout.tsx\'s own, and the layout hands the answer to each screen', () => {
+        const layout = read(path.join(APP, '_layout.tsx'));
+        const sheets = [...layout.matchAll(/<Stack\.Screen\s+name="([^"]+)"\s+options=(\{sheetOptions\}|\{\{[^]*?\}\})\s*\/>/g)]
+            .filter((m) => m[2] === '{sheetOptions}' || /presentation: '(modal|transparentModal|containedModal|containedTransparentModal|fullScreenModal|formSheet|pageSheet)'/.test(m[2]))
+            .map((m) => m[1]);
+        expect(sheets.sort()).toEqual([...SHEET_SCREENS].sort());
+        expect(layout).toContain('<DrawnAsSheetContext.Provider value={asSheet}>');
     });
 });

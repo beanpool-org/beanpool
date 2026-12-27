@@ -10,7 +10,7 @@ related: your-balance, credit-line, how-it-works, a-deal-step-by-step
 - You need to have completed a trade in the market, however small.
 - You can only give beans you hold. A gift can never take you below zero.
 
-Until then the button says what is missing, like **needs 1 completed trade** or **needs positive balance**.
+Until then **Send Beans** is quiet, and a line under it says why: **You can send Beans after your first trade in the Market.** or **You can only send Beans you hold. You hold none right now.**
 
 Your trust badge does not matter.
 

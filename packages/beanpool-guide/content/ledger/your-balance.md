@@ -31,7 +31,7 @@ Every trade, gift and fee, newest first, with a note, the time, and plus or minu
 
 A line for beans held in a deal (or paid out or returned from one) opens that deal when you tap it, on the phone and in the web app. You land on the post, where you release or cancel the deal.
 
-The people who give credit here (the owners, admins and vouchers) can see your balance and your credit line, never these transactions, and each look is recorded. Members who don't give credit see neither, and these transactions are yours. **What people who give credit see**, on this screen, shows what they see about you. Your community's rules, including this one, are under "How this community works". See "What the admins can see" and "Your privacy" for the rest. **Export CSV** (**Export mine** in the web app) saves your own transactions as a file.
+The people who give credit here (the owners, admins and vouchers) can see your balance and your credit line, never these transactions, and each look is recorded. Members who don't give credit see neither, and these transactions are yours. **What people who give credit see**, on the **Levels** tab, shows what they see about you. Your community's rules, including this one, are under "How this community works". See "What the admins can see" and "Your privacy" for the rest. **Export CSV** (**Export mine** in the web app) saves your own transactions as a file.
 
 The list has no search or filters yet.
 

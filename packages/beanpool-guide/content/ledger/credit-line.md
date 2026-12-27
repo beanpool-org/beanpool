@@ -11,9 +11,7 @@ Your credit line lets you spend more beans than you have, and go below zero. It 
 
 ## Where to see it
 
-On the **Ledger**, at the top, a card shows where you are. Two sentences give the totals, for example "You owe 50 Beans" and "You can spend 450 more of your 500 credit line."
-
-Under them is a bar, coloured like a rainbow:
+On the **Ledger**, at the top, a card shows **Your balance** as a bar, coloured like a rainbow. It is above both tabs:
 
 - the dot is where your balance is now;
 - **0**, in the middle, is **balanced**: you have given as much as you have received;
@@ -22,7 +20,9 @@ Under them is a bar, coloured like a rainbow:
 - the thin strip under the left half is what your credit line is made of: a solid block is credit you earned by trading, an outlined block is credit someone stands behind for you;
 - a striped part is closed for now: your live Offers open it.
 
-One line under the bar names the parts, and always the whole line, for example "Credit line 500: ■ Earned by trading 0 so far · □ @Jane vouched 500". Before you have a credit line, the left half is striped and says **no credit yet**.
+Before you have a credit line, the left half is striped and says **no credit yet**.
+
+In **Wallet**, under the tabs, two sentences give the totals, for example "You owe 50 Beans" and "You can spend 450 more of your 500 credit line." Under them, and any note, one line names the parts, and always the whole line, for example "Credit line 500: ■ Earned by trading 0 so far · □ @Jane vouched 500".
 
 Tap the card, on the phone or the web, for **Your Beans and your credit line**, which explains each part.
 
@@ -47,7 +47,7 @@ How much of your credit line you can use depends on your Offers.
 - Your first Offer opens everything people stand behind for you (a vouch, a credit-line gift, the known floor), and it stays open: taking that Offer down later doesn't close it. See "Credit someone gave you".
 - What you earned by trading opens with your live Offers, in steps: 1 live Offer opens the first 200 of it, 2 open 500, 3 open 1,000, 4 open 1,500 and 5 open 2,000. With no live Offer, none of it is open.
 
-The card says what is open. For example: "You can spend 380 more: your live Offer opens 500 of your 900 credit line.", and under it "400 is closed for now. One more live Offer opens 800 of your 900, and 3 live Offers open all of it." Before your first Offer it says, for example, "Your 100 Beans from Marty are waiting. Share one thing you could offer, and they're yours to use." or "Your 500 credit line is asleep. Post one Offer and all of it opens."
+**Wallet** says what is open. For example: "You can spend 380 more: your live Offer opens 500 of your 900 credit line.", and under it "400 is closed for now. One more live Offer opens 800 of your 900, and 3 live Offers open all of it." Before your first Offer it says, for example, "Your 100 Beans from Marty are waiting. Share one thing you could offer, and they're yours to use." or "Your 500 credit line is asleep. Post one Offer and all of it opens."
 
 ## In a known community
 
@@ -67,7 +67,7 @@ In some communities any member can invite people, so the admins don't know every
 Your community's admins can freeze a member's credit line: all of it, or, in a known community, the part that comes from being a confirmed member.
 
 - If they freeze all of it, or the confirmed part is all the line you have, the Ledger says **Your credit line is frozen**: you can't spend into debit while it lasts, but you can still sell and receive Beans, and spend what you hold above zero. If you were in debit when they froze it, the Ledger also says how many Beans you are in debit: selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.
-- If they freeze the confirmed part and you also have credit from a vouch, a credit-line gift, trading or a grant, the bar stays, with a note under it that the confirmed part is frozen and the rest works as before. If you are below what is left, the Ledger says **Spending paused** too (below).
+- If they freeze the confirmed part and you also have credit from a vouch, a credit-line gift, trading or a grant, the bar stays, with a note in **Wallet** that the confirmed part is frozen and the rest works as before. If you are below what is left, the Ledger says **Spending paused** too (below).
 
 While your credit line is frozen, a voucher can't vouch for you, and the app tells them so.
 

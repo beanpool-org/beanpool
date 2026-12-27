@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, Text, Pressable } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, Pressable, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
 import type { AppColors } from '../../constants/colors';
 import { categoryEmoji, categoryLabel } from '../../constants/categories';
@@ -17,7 +17,7 @@ import {
     askedFacts, communitiesListed, decideOnNode, interestChips, timeAgoInWords, withPin,
     type HomeAnswer, type HomeCards, type HomeMarketItem, type HomeNeedItem, type HomeSearchCard, type StepLine,
 } from '../../utils/home-cards';
-import { LEARN_HOME_WORDS, learnFigureCount, pollClosesWords } from '@beanpool/core';
+import { INTERESTS_WORDS, LEARN_HOME_WORDS, foldInterestChips, learnFigureCount, pollClosesWords } from '@beanpool/core';
 import { monthLine, ARRANGE_WORDS, ASKED_PUSH_WORDS, HOME_DECIDE_ROWS_MAX, TIPS_DONT_SHOW, decisionShownTitle, TIPS_DONT_SHOW_LABEL, copyFromLine, eventCopyOf, formatCount, inviteAskNoticeHere, isHundredths, notifyInterestsPromise, readSearchSettings, signedBeans, t, tipText, tipsNextLabel, tn, communityShapeRow, type CommunityShapeFeatures, type Interest, type NotifyPhone, type SkyToday, type TipsView } from '@beanpool/core';
 import { useNotifyLine } from '../NotifyLine';
 import { TIER_WORDS } from '../../utils/trust-tier';
@@ -123,7 +123,7 @@ const ALLOWED_HERE: NotifyPhone = { available: true, granted: true, canAskAgain:
 const OLDER_SERVER_CHIPS = interestChips(null);
 
 /**
- * What are you into? `chips`: the interests this community keeps, in the picker's order (utils/home-cards.ts interestChips,
+ * What are you into? Eight chips, the member's stars first, then More. `chips`: the interests this community keeps, in the picker's order (utils/home-cards.ts interestChips,
  * from the answer's `features.interestIds`; #3408 slice I4), each drawn in core's short word so it fits the card whole at
  * 320dp and 1.3x. A star the community doesn't name is kept as it is, never drawn and never dropped by a tap on another.
  * `askedPush`: the community tells a member when a neighbour asks for something they starred (core
@@ -139,32 +139,63 @@ export function InterestsBody({ interests, chips = OLDER_SERVER_CHIPS, colors, o
     const s = homeStyles(colors);
     const notify = useNotifyLine(null, showing);
     const promise = notifyInterestsPromise(askedPush, notify.line?.state === 'done' ? ALLOWED_HERE : phone);
+    // Eight chips and More (core foldInterestChips, the web's rule too). The stars the card opened with lead; a tap after that
+    // stars a chip where it stands, and a chip tapped here stays when its star comes off again.
+    const [first] = useState<readonly string[]>(() => [...interests]);
+    const [tapped, setTapped] = useState<readonly string[]>([]);
+    const [more, setMore] = useState(false);
+    const at = foldInterestChips(chips, first, more ? first : [...interests, ...tapped]);
+    const drawn = more ? [...at.shown, ...at.rest] : at.shown;
+    // Small as the design has it: the window's width against the text size.
+    const { width, fontScale } = useWindowDimensions();
+    const tiles = width / fontScale < 360;
     const toggle = (id: string) => {
         const starring = !interests.includes(id);
+        setTapped(was => [...was, id]);
         onToggle(id);
         if (starring && askedPush) void notify.offer({ kind: 'star' });
     };
     return (
         <>
-            <Text style={s.note} testID="home-interests-note">{promise ? t(ASKED_PUSH_WORDS.interestsNote) : t('Tap a few. What you star comes first here and in the Market.')}</Text>
-            <FabAware id="interests:chips" style={s.chips}>
-                {chips.map(c => {
+            <Text style={s.note} testID="home-interests-note">{promise ? t(ASKED_PUSH_WORDS.interestsNote) : t(INTERESTS_WORDS.line)}</Text>
+            <FabAware id="interests:chips" style={[s.chips, tiles && s.tiles]}>
+                {drawn.map(c => {
                     const on = interests.includes(c.id);
                     const label = t(c.short);
                     return (
                         <Pressable
                             key={c.id}
                             onPress={() => toggle(c.id)}
-                            style={({ pressed }) => [s.chip, on && s.chipOn, pressed && !on && s.pressed]}
+                            style={({ pressed }) => [s.chip, tiles && s.tile, on && s.chipOn, pressed && !on && s.pressed]}
                             accessibilityRole="button"
                             accessibilityState={{ selected: on }}
                             accessibilityLabel={on ? t('{category}, starred', { category: label }) : t('{category}, not starred', { category: label })}
                             testID={`home-interest-${c.id}`}
                         >
-                            <Text style={[s.chipText, on && s.chipTextOn]}>{c.emoji} {label}{on ? ' ★' : ''}</Text>
+                            {tiles ? (
+                                <>
+                                    <Text style={[s.chipText, on && s.chipTextOn]}>{c.emoji}</Text>
+                                    {/* One word shrinks to its tile rather than breaking; two or more take two lines. */}
+                                    <Text style={[s.chipText, s.tileText, on && s.chipTextOn]} numberOfLines={label.includes(' ') ? 2 : 1} adjustsFontSizeToFit minimumFontScale={0.7}>{label}{on ? ' ★' : ''}</Text>
+                                </>
+                            ) : (
+                                <Text style={[s.chipText, on && s.chipTextOn]}>{c.emoji} {label}{on ? ' ★' : ''}</Text>
+                            )}
                         </Pressable>
                     );
                 })}
+                {!more && at.rest.length > 0 && (
+                    <Pressable
+                        onPress={() => setMore(true)}
+                        style={({ pressed }) => [s.chip, tiles && s.tile, s.chipMore, pressed && s.pressed]}
+                        accessibilityRole="button"
+                        accessibilityState={{ expanded: false }}
+                        testID="home-interest-more"
+                    >
+                        <Text style={s.chipText}>{t('More')}</Text>
+                        <Text style={s.chipText} importantForAccessibility="no">›</Text>
+                    </Pressable>
+                )}
             </FabAware>
             {notify.view}
         </>

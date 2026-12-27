@@ -129,9 +129,25 @@ describe('a card at 320dp × 1.3', () => {
         // The card draws exactly those chips in exactly those words (HomeCardBodies.tsx InterestsBody), never its own list.
         const body = read('components/home/HomeCardBodies.tsx');
         const interests = body.slice(body.indexOf('export function InterestsBody'), body.indexOf('export function DealsBody'));
-        expect(interests).toMatch(/\{chips\.map\(c => \{/);
+        // Eight of them and More, by core's one rule over the chips passed in (slice SM7).
+        expect(interests).toMatch(/foldInterestChips\(chips, /);
+        expect(interests).toMatch(/\{drawn\.map\(c => \{/);
         expect(interests).toMatch(/const label = t\(c\.short\);/);
         expect(interests).not.toMatch(/POST_CATEGORIES|CATEGORY_META|categoryLabel/);
+    });
+
+    it('as tiles, three go across the card, each tall enough to tap, and a single word shrinks to fit rather than breaking', () => {
+        const gap = num(s.tiles.gap);
+        const share = parseFloat(String(s.tile.width)) / 100;
+        expect(3 * share * CARD_INNER + 2 * gap).toBeLessThanOrEqual(CARD_INNER);
+        expect(num(s.chip.minHeight)).toBeGreaterThanOrEqual(HOME_TARGET_DP);
+        // Each chip's longest word, at the smallest the tile lets it shrink to (0.7), inside the tile.
+        const room = share * CARD_INNER - 2 * num(s.tile.paddingHorizontal) - 2 * num(s.chip.borderWidth);
+        for (const c of interestChips({ interestIds: [...INTEREST_IDS] })) {
+            expect(longestWord(`${c.short} ★`, num(s.tileText.fontSize) * 0.7), c.short).toBeLessThanOrEqual(room);
+        }
+        const body = read('components/home/HomeCardBodies.tsx');
+        expect(body).toContain("numberOfLines={label.includes(' ') ? 2 : 1} adjustsFontSizeToFit minimumFontScale={0.7}");
     });
 
     it('buttons keep their words and wrap to another row (§9 "flexShrink: 0"), each fitting the card', () => {

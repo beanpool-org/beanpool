@@ -519,7 +519,7 @@ describe('interests (§4.3, §6.2)', () => {
         vi.mocked(api.getHome).mockResolvedValue(fresh(answer({ me: { ...answer().me!, interests: [] } })));
         render(<HomePage identity={ME} onNavigate={vi.fn()} />);
         await screen.findByTestId('home-card-interests');
-        expect(screen.getByTestId('home-interests-note')).toHaveTextContent('Tap what you like: those come first on Home and in the Market. Nothing is hidden.');
+        expect(screen.getByTestId('home-interests-note')).toHaveTextContent('Star what you like to see it first.');
         expect(screen.getByTestId('home-interests-note')).not.toHaveTextContent(/neighbour/);
     });
 
@@ -580,10 +580,13 @@ describe('interests (§4.3, §6.2)', () => {
         ...over,
     }, cards);
 
+    const openMore = () => fireEvent.click(screen.getByTestId('home-interest-more'));
+
     it("the node's 22, in the picker's order, each with its emoji and short word; 17 where a node names none", async () => {
         vi.mocked(api.getHome).mockResolvedValue(fresh(withStars()));
         render(<HomePage identity={ME} onNavigate={vi.fn()} />);
         const card = await screen.findByTestId('home-card-interests');
+        openMore();
         const shown = chipIds(card);
         expect(shown).toEqual([...INTEREST_IDS]);
         expect(shown.slice(0, 8)).toEqual(['food', 'garden', 'music', 'sport', 'arts', 'clothing', 'fun', 'culture']);
@@ -601,10 +604,43 @@ describe('interests (§4.3, §6.2)', () => {
         vi.mocked(api.getHome).mockResolvedValue(fresh(answer({ me: { ...answer().me!, interests: [] } })));
         render(<HomePage identity={ME} onNavigate={vi.fn()} />);
         const older = await screen.findByTestId('home-card-interests');
+        openMore();
         const olderShown = chipIds(older);
         expect(olderShown).toEqual(interestsShown(undefined).map(i => i.id));
         expect(olderShown).toHaveLength(17);
         expect(screen.queryByTestId('home-interest-music')).toBeNull();
+    });
+
+    it('eight chips and More, which opens the rest in place without moving the eight and takes focus to the first of them', async () => {
+        vi.mocked(api.getHome).mockResolvedValue(fresh(withStars()));
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        const card = await screen.findByTestId('home-card-interests');
+        const eight = INTEREST_IDS.slice(0, 8);
+        expect(chipIds(card)).toEqual([...eight, 'more']);
+        openMore();
+        expect(chipIds(card)).toEqual([...INTEREST_IDS]);
+        expect(screen.getByTestId(`home-interest-${INTEREST_IDS[8]}`)).toHaveFocus();
+    });
+
+    it("the member's stars lead the eight, every star shows however many there are, and a tap moves no chip", async () => {
+        const many = INTEREST_IDS.slice(-9);
+        vi.mocked(api.getHome).mockResolvedValue(fresh(withStars({ me: { ...answer().me!, interests: ['general'] }, layout: v2(['interests', 'market']) as never })));
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        fireEvent.click(await screen.findByTestId('home-tune'));
+        let card = await screen.findByTestId('home-card-interests');
+        expect(chipIds(card)).toEqual(['general', ...INTEREST_IDS.slice(0, 7), 'more']);
+        // A star taken off stays where it is: nothing goes from under the finger.
+        fireEvent.click(screen.getByTestId('home-interest-general'));
+        expect(chipIds(card)).toEqual(['general', ...INTEREST_IDS.slice(0, 7), 'more']);
+        cleanup();
+        resetHomeCacheForTest();
+        localStorage.clear();
+        vi.stubGlobal('indexedDB', memoryIndexedDB());
+        vi.mocked(api.getHome).mockResolvedValue(fresh(withStars({ me: { ...answer().me!, interests: [...many] }, layout: v2(['interests', 'market']) as never })));
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        fireEvent.click(await screen.findByTestId('home-tune'));
+        card = await screen.findByTestId('home-card-interests');
+        expect(chipIds(card)).toEqual([...many, 'more']);
     });
 
     it('a node that names fewer draws only those: a chip is never drawn for a star that node would drop', async () => {
@@ -648,6 +684,8 @@ describe('interests (§4.3, §6.2)', () => {
             vi.mocked(api.getHome).mockResolvedValue(fresh(withStars()));
             render(<HomePage identity={ME} onNavigate={vi.fn()} />);
             const card = await screen.findByTestId('home-card-interests');
+            expect(screen.getByTestId('home-interest-more')).toHaveTextContent(xx('More'));
+            openMore();
             expect(screen.getByTestId('home-interest-music')).toHaveTextContent(xx('Music'));
             expect(screen.getByTestId('home-interest-food')).toHaveTextContent(xx('Food'));
             expect(screen.getByTestId('home-interest-clothing')).toHaveTextContent(xx('Clothing'));
@@ -805,10 +843,14 @@ describe('the cards say real things, plainly (§3, §6.3)', () => {
         expect(nav).toHaveBeenCalledWith('map-post');
         fireEvent.click(within(steps).getByRole('button', { name: 'To do: Add a photo to your profile' }));
         expect(nav).toHaveBeenCalledWith('settings-profile');
-        // Only what is left is drawn, under one quiet line of progress (DESIGN-home-default-fable.md §2.4): the interests line is done.
-        expect(within(steps).queryByRole('button', { name: 'Done: Pick a few things you like' })).toBeNull();
-        expect(within(steps).queryByText('Pick a few things you like')).toBeNull();
+        // The phone's tick list (small-screens design SM7): the done line is ticked and opens nothing.
+        expect(within(steps).queryByRole('button', { name: /Pick a few things you like/ })).toBeNull();
+        expect(within(steps).getByTestId('home-step-interests')).toHaveTextContent('Done: Pick a few things you like');
+        expect(within(within(steps).getByTestId('home-step-interests')).getByTestId('home-steps-tick-on')).toBeInTheDocument();
+        expect(within(within(steps).getByTestId('home-step-photo')).getByTestId('home-steps-tick-off')).toBeInTheDocument();
         expect(within(steps).getByTestId('home-steps-count')).toHaveTextContent('1 of 3 done');
+        // Its own button, as on the phone, while the first Offer is left.
+        expect(within(steps).getByTestId('home-step-post-offer')).toHaveTextContent('Post an Offer');
         // Invite only after the first Offer.
         expect(within(steps).queryByText('Invite someone')).toBeNull();
     });
@@ -1916,7 +1958,7 @@ describe('Arrange', () => {
         const page = screen.getByTestId('home-page');
         // A body is inert (jsdom does not take its buttons out of the tab order itself, a browser does): leave out what is inside one.
         const names = Array.from(page.querySelectorAll<HTMLElement>('button:not([disabled])')).filter(b => !b.closest('[inert]')).map(b => b.getAttribute('aria-label') ?? b.textContent)
-            .filter(name => name !== 'Dismiss'); // The "Use the phone app" card, above Arrange and no part of it.
+            .filter(name => name !== 'Dismiss' && !name?.includes('Get the phone app')); // The phone-app line, above Arrange and no part of it.
         // The one-time hint is not a card: it stays, after the first card, and its ✕ is Tab's next stop as it is on Home.
         expect(names).toEqual([
             'Done arranging Home', 'Move New in the Market down', 'Close this tip', 'Move Coming up up', 'Move Coming up down', 'Move The Pulse up',
@@ -5729,7 +5771,27 @@ describe('the web app draws the cards real content (DESIGN-home-wide-and-content
         expect(asideText.className).toContain('text-right');
     });
 
-    describe('Use the phone app card gating (front doors S4)', () => {
+    describe("Use the phone app: the one-line banner's gating (front doors S4)", () => {
+        it('the line opens the whole card as a sheet; Done closes it and the line stays; only the ✕ puts it away', async () => {
+            vi.mocked(api.getHome).mockResolvedValue(fresh(answer({ me: { ...answer().me!, firstOffer: true } })));
+            render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+            const banner = await screen.findByTestId('home-phone-banner');
+            expect(banner).toHaveTextContent('Get the phone app');
+            // One line: none of the card's words or badges until it is opened.
+            expect(within(banner).queryByTestId('store-badges')).toBeNull();
+            expect(screen.queryByText('Your account comes with you.')).toBeNull();
+            fireEvent.click(screen.getByTestId('home-phone-banner-open'));
+            const sheet = screen.getByRole('dialog', { name: 'Use the phone app' });
+            expect(within(sheet).getByTestId('store-badges')).toBeInTheDocument();
+            expect(within(sheet).getByText('Your account comes with you.')).toBeInTheDocument();
+            fireEvent.click(within(sheet).getByRole('button', { name: 'Done' }));
+            expect(screen.queryByRole('dialog', { name: 'Use the phone app' })).toBeNull();
+            expect(screen.getByTestId('home-phone-banner')).toBeInTheDocument();
+            fireEvent.click(within(screen.getByTestId('home-phone-banner')).getByRole('button', { name: 'Dismiss' }));
+            expect(screen.queryByTestId('home-phone-banner')).toBeNull();
+            expect(localStorage.getItem(`beanpool_use_phone_app_dismissed_${ME.publicKey}`)).toBe('1');
+        });
+
         it('local profile: a new member does not see the card on day one; member past a week does; member with a post does', async () => {
             const oneDayAgo = new Date(Date.now() - 1 * 86_400_000).toISOString();
             const localNewMember = answer({
@@ -5748,7 +5810,7 @@ describe('the web app draws the cards real content (DESIGN-home-wide-and-content
             vi.mocked(api.getHome).mockResolvedValue(fresh(localNewMember));
             const { unmount: unmount1 } = render(<HomePage identity={ME} onNavigate={vi.fn()} />);
             await screen.findByTestId('home-card-market');
-            expect(screen.queryByTestId('use-phone-app-card')).toBeNull();
+            expect(screen.queryByTestId('home-phone-banner')).toBeNull();
             unmount1();
 
             const localPostedMember = answer({
@@ -5767,7 +5829,7 @@ describe('the web app draws the cards real content (DESIGN-home-wide-and-content
             vi.mocked(api.getHome).mockResolvedValue(fresh(localPostedMember));
             const { unmount: unmount2 } = render(<HomePage identity={ME} onNavigate={vi.fn()} />);
             await screen.findByTestId('home-card-market');
-            expect(screen.getByTestId('use-phone-app-card')).toBeInTheDocument();
+            expect(screen.getByTestId('home-phone-banner')).toBeInTheDocument();
             unmount2();
 
             const eightDaysAgo = new Date(Date.now() - 8 * 86_400_000).toISOString();
@@ -5787,7 +5849,7 @@ describe('the web app draws the cards real content (DESIGN-home-wide-and-content
             vi.mocked(api.getHome).mockResolvedValue(fresh(localWeekOldMember));
             render(<HomePage identity={ME} onNavigate={vi.fn()} />);
             await screen.findByTestId('home-card-market');
-            expect(screen.getByTestId('use-phone-app-card')).toBeInTheDocument();
+            expect(screen.getByTestId('home-phone-banner')).toBeInTheDocument();
         });
 
         it('global profile: a new member does not see the card on day one; member past a week does; member with a post does', async () => {
@@ -5814,7 +5876,7 @@ describe('the web app draws the cards real content (DESIGN-home-wide-and-content
             vi.mocked(api.getHome).mockResolvedValue(fresh(globalNewMember));
             const { unmount: unmount1 } = render(<HomePage identity={ME} onNavigate={vi.fn()} />);
             await screen.findByTestId('home-card-market');
-            expect(screen.queryByTestId('use-phone-app-card')).toBeNull();
+            expect(screen.queryByTestId('home-phone-banner')).toBeNull();
             unmount1();
 
             const globalPostedMember = answer({
@@ -5839,7 +5901,7 @@ describe('the web app draws the cards real content (DESIGN-home-wide-and-content
             vi.mocked(api.getHome).mockResolvedValue(fresh(globalPostedMember));
             const { unmount: unmount2 } = render(<HomePage identity={ME} onNavigate={vi.fn()} />);
             await screen.findByTestId('home-card-market');
-            expect(screen.getByTestId('use-phone-app-card')).toBeInTheDocument();
+            expect(screen.getByTestId('home-phone-banner')).toBeInTheDocument();
             unmount2();
 
             const eightDaysAgo = new Date(Date.now() - 8 * 86_400_000).toISOString();
@@ -5865,7 +5927,7 @@ describe('the web app draws the cards real content (DESIGN-home-wide-and-content
             vi.mocked(api.getHome).mockResolvedValue(fresh(globalWeekOldMember));
             render(<HomePage identity={ME} onNavigate={vi.fn()} />);
             await screen.findByTestId('home-card-market');
-            expect(screen.getByTestId('use-phone-app-card')).toBeInTheDocument();
+            expect(screen.getByTestId('home-phone-banner')).toBeInTheDocument();
         });
 
         // Global yes Y1 (DESIGN-global-yes-join-fable.md §2.2): on a phone's browser, after the account was handed over from
@@ -5884,13 +5946,13 @@ describe('the web app draws the cards real content (DESIGN-home-wide-and-content
             vi.mocked(api.getHome).mockResolvedValue(fresh(dayOneMember()));
             const { unmount } = render(<HomePage identity={ME} onNavigate={vi.fn()} />);
             await screen.findByTestId('home-card-market');
-            expect(screen.getByTestId('use-phone-app-card')).toBeInTheDocument();
+            expect(screen.getByTestId('home-phone-banner')).toBeInTheDocument();
             expect(handedOverHere(ME.publicKey)).toBe(false);
             unmount();
             // Once: the next Home is the usual rule's (a member of a minute with no post: not yet).
             render(<HomePage identity={ME} onNavigate={vi.fn()} />);
             await screen.findByTestId('home-card-market');
-            expect(screen.queryByTestId('use-phone-app-card')).toBeNull();
+            expect(screen.queryByTestId('home-phone-banner')).toBeNull();
         });
 
         it('handed over and joined on a computer, another key handed over, or the card dismissed: not offered early', async () => {
@@ -5898,7 +5960,7 @@ describe('the web app draws the cards real content (DESIGN-home-wide-and-content
             markHandedOver(ME.publicKey);
             const computer = render(<HomePage identity={ME} onNavigate={vi.fn()} />);
             await screen.findByTestId('home-card-market');
-            expect(screen.queryByTestId('use-phone-app-card')).toBeNull();
+            expect(screen.queryByTestId('home-phone-banner')).toBeNull();
             // Taken all the same: a computer never offers it later from this mark.
             expect(handedOverHere(ME.publicKey)).toBe(false);
             computer.unmount();
@@ -5907,14 +5969,14 @@ describe('the web app draws the cards real content (DESIGN-home-wide-and-content
             markHandedOver('9'.repeat(64));
             const other = render(<HomePage identity={ME} onNavigate={vi.fn()} />);
             await screen.findByTestId('home-card-market');
-            expect(screen.queryByTestId('use-phone-app-card')).toBeNull();
+            expect(screen.queryByTestId('home-phone-banner')).toBeNull();
             other.unmount();
 
             localStorage.setItem(`beanpool_use_phone_app_dismissed_${ME.publicKey}`, '1');
             markHandedOver(ME.publicKey);
             render(<HomePage identity={ME} onNavigate={vi.fn()} />);
             await screen.findByTestId('home-card-market');
-            expect(screen.queryByTestId('use-phone-app-card')).toBeNull();
+            expect(screen.queryByTestId('home-phone-banner')).toBeNull();
         });
     });
 
@@ -6252,15 +6314,17 @@ describe('What could you offer? (cold start O2): the dialog First steps opens, t
     });
 
     // A done line is no longer drawn (DESIGN-home-default-fable.md §2.4), so the first Offer, once posted, opens nothing.
-    it('a step already done is not drawn: no line to open the dialog or the composer from', async () => {
+    it('a step already done is ticked and opens neither the dialog nor the composer', async () => {
         const a = localAnswer();
         vi.mocked(api.getHome).mockResolvedValue(fresh({ ...a, cards: { ...a.cards, steps: { ...STEPS, firstOffer: true, firstPost: true } } }));
         const nav = vi.fn();
         render(<HomePage identity={ME} onNavigate={nav} onComposer={vi.fn()} />);
         const steps = await screen.findByTestId('home-card-steps');
-        expect(within(steps).queryByRole('button', { name: 'Done: Post your first Offer' })).toBeNull();
-        expect(within(steps).queryByText('Post your first Offer')).toBeNull();
+        expect(within(steps).queryByRole('button', { name: /Post your first Offer/ })).toBeNull();
+        expect(within(steps).queryByTestId('home-step-post-offer')).toBeNull();
+        fireEvent.click(within(steps).getByTestId('home-step-firstOffer'));
         expect(screen.queryByTestId('home-starter-dialog')).toBeNull();
+        expect(nav).not.toHaveBeenCalled();
     });
 
     it('without a composer door to give a draft to, a row asks for the blank composer rather than do nothing', async () => {

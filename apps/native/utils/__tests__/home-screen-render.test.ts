@@ -430,6 +430,11 @@ async function render() {
 const cards = () => Array.from(document.querySelectorAll('[data-testid^="home-card-"]'))
     .map(e => e.getAttribute('data-testid')!.replace('home-card-', ''))
     .filter(id => !id.endsWith('-menu'));
+/** A chip past the eighth is behind More (slice SM7): open it first, as a member would. */
+async function openMore(id: string) {
+    if (document.querySelector(`[data-testid="home-interest-${id}"]`)) return;
+    await act(async () => { (document.querySelector('[data-testid="home-interest-more"]') as HTMLElement).click(); });
+}
 const byLabel = (label: string) => document.querySelector(`[aria-label="${label.replace(/"/g, '\\"')}"]`) as HTMLElement | null;
 const homeReads = () => node.requests.filter(r => new URL(r.url).pathname === '/api/home');
 /**
@@ -522,7 +527,7 @@ describe('Asked near you, and the First steps line for a Need (cold-start N2)', 
         ];
     };
     /** A local member whose list holds the card after the Market, with the Needs the node sent and First steps as it stands. */
-    function withAsked(over: { items?: Array<ReturnType<typeof NEEDS>[number] & { priceType?: string }> | null; firstNeed?: boolean; firstOffer?: boolean; stars?: string[] } = {}): HomeAnswer {
+    function withAsked(over: { items?: Array<ReturnType<typeof NEEDS>[number] & { priceType?: string; by?: string }> | null; firstNeed?: boolean; firstOffer?: boolean; stars?: string[] } = {}): HomeAnswer {
         const a = localMember();
         const list = a.layout!.cards;
         const at = list.findIndex(c => c.type === 'market');
@@ -584,6 +589,26 @@ describe('Asked near you, and the First steps line for a Need (cold-start N2)', 
         expect(nav.router.push).toHaveBeenCalledWith({ pathname: '/post/[id]', params: { id: 'n2' } });
         await act(async () => { (document.querySelector('[data-testid="home-asked-all"]') as HTMLElement).click(); });
         expect(nav.router.navigate).toHaveBeenCalledWith({ pathname: '/(tabs)/market', params: { filter: 'needs' } });
+    });
+
+    it('a row says who asked, and a Need asked more than 30 days ago is not listed; a card of only such Needs is not drawn (SM7)', async () => {
+        const [first, second] = NEEDS();
+        const aged = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
+        node.answer = withAsked({ items: [
+            { ...first, id: 'n1', by: 'Vic' },
+            { ...second, id: 'n2', by: 'Uma', createdAt: aged(29) },
+            { ...second, id: 'n3', createdAt: aged(31) },
+        ] });
+        await render();
+        expect(rowIds()).toEqual(['n1', 'n2']);
+        const row = document.querySelector('[data-testid="home-asked-n1"]') as HTMLElement;
+        expect(row.textContent).toContain('Vic · 20 Beans · 2h ago');
+        expect(row.getAttribute('aria-label')).toContain('Vic · 20 Beans · 2h ago');
+        await act(async () => { root!.unmount(); });
+        host!.remove();
+        node.answer = withAsked({ items: [{ ...first, createdAt: aged(31) }] });
+        await render();
+        expect(cards()).not.toContain('asked');
     });
 
     it('the member\'s stars first, the node\'s order inside each part', async () => {
@@ -802,6 +827,7 @@ describe('tailoring: the "…" menu, Arrange, interests', () => {
         expect(JSON.parse(mem.store.get('bp_fav_categories')!)).toEqual(['food']);
         // The card stays while Home is in front, so "a few" can be picked: the second star reorders again.
         expect((document.querySelector('[data-testid="home-interest-food"]') as HTMLElement).getAttribute('aria-selected')).toBe('true');
+        await openMore('labour');
         await act(async () => { (document.querySelector('[data-testid="home-interest-labour"]') as HTMLElement).click(); });
         await settle(3);
         expect(marketOrder()).toEqual(['p2', 'p3', 'p1']);
@@ -818,6 +844,8 @@ describe('tailoring: the "…" menu, Arrange, interests', () => {
             cards: { ...base.cards, market: { ...base.cards.market!, items: [base.cards.market!.items[0], base.cards.market!.items[1], guitar] } },
         };
         await render();
+        expect(chips()).toEqual([...INTEREST_IDS.slice(0, 8), 'more']);
+        await act(async () => { (document.querySelector('[data-testid="home-interest-more"]') as HTMLElement).click(); });
         expect(chips()).toEqual([...INTEREST_IDS]);
         expect(marketOrder()).toEqual(['p1', 'p2', 'p3']);
         node.hang = true;
@@ -835,6 +863,7 @@ describe('tailoring: the "…" menu, Arrange, interests', () => {
     it("a community from before it (1.4.7, no interestIds) draws the Market's 17, Mindset among them, and no theme a star of which it would drop", async () => {
         const chips = () => Array.from(document.querySelectorAll('[data-testid^="home-interest-"]')).map(e => e.getAttribute('data-testid')!.replace('home-interest-', ''));
         await render();
+        await act(async () => { (document.querySelector('[data-testid="home-interest-more"]') as HTMLElement).click(); });
         expect(chips()).toHaveLength(17);
         expect(chips()).toContain('mindset');
         for (const theme of ['music', 'sport', 'fun', 'clothing', 'culture']) expect(chips()).not.toContain(theme);
@@ -860,14 +889,14 @@ describe('tailoring: the "…" menu, Arrange, interests', () => {
             node.answer = { ...localMember(), features: { ...localMember().features, askedPush: true } as HomeAnswer['features'] };
             phoneSays.now = says;
             await render();
-            expect(note()).toBe('Tap a few. What you star comes first here and in the Market.');
+            expect(note()).toBe('Star what you like to see it first.');
         });
     }
 
     it('a community that says nothing of it (global, Beans off, a node from before N3): the note promises no push', async () => {
         const note = () => document.querySelector('[data-testid="home-interests-note"]')?.textContent;
         await render();
-        expect(note()).toBe('Tap a few. What you star comes first here and in the Market.');
+        expect(note()).toBe('Star what you like to see it first.');
     });
 });
 
@@ -879,6 +908,7 @@ describe('What are you into?: the named line at a star (slice N2b)', () => {
     const RECORD_KEY = NOTIFICATION_PERMISSION_STORE_KEY;
     const LINE = 'Hear when a neighbour asks for one of these.';
     const tapChip = async (id: string) => {
+        await openMore(id);
         await act(async () => { (document.querySelector(`[data-testid="home-interest-${id}"]`) as HTMLElement).click(); });
         await settle(6);
     };
@@ -3176,6 +3206,7 @@ describe('a landing that joins the read already out judges its answer by when th
         expect(marketOrder()).toEqual(['p3', 'p1', 'p2']);
         expect(phoneStars()).toEqual(['food']);
         // The member stars Labour: the row keeps both (the review measured ["labour"]).
+        await openMore('labour');
         await tap('home-interest-labour');
         expect(interestPosts()).toEqual([['food'], ['food', 'labour']]);
         expect(node.answer.me!.interests).toEqual(['food', 'labour']);

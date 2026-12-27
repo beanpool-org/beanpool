@@ -24,7 +24,8 @@ export function ChatHeader({ testId = 'chat-header', onBack, face, title, line, 
     const named = (
         <>
             {face && <span style={{ flexShrink: 0, display: 'inline-flex' }}>{face}</span>}
-            <span style={{ display: 'flex', flexDirection: 'column', minWidth: 0, textAlign: 'left' }}>
+            {/* Name and line together stay under Back's 48 px at 1.3x text, so they never make the row taller. */}
+            <span style={{ display: 'flex', flexDirection: 'column', minWidth: 0, textAlign: 'left', lineHeight: 1.3 }}>
                 <span className="truncate" style={{ fontWeight: 600, fontSize: '1rem' }}>{title}</span>
                 {line && (
                     <span data-testid={lineTestId} className={wholeLine ? undefined : 'truncate'} style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', ...(wholeLine ? { overflowWrap: 'anywhere' } : {}) }}>{line}</span>

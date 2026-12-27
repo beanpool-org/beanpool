@@ -263,7 +263,7 @@ describe('no balance read is never 0 Beans (owed web walk, 25 Dec 2026, Also see
     const cases: Array<{ name: string; read: 'fails' | number; earned: number; figure: string; send: RegExp; unreadCard: boolean }> = [
         { name: 'offline at open: a dash, Send waits with no reason', read: 'fails', earned: 200, figure: '—', send: /^Send Beans$/, unreadCard: true },
         { name: 'read: 9.85 held and a trade done', read: 985, earned: 200, figure: '+9.85', send: /Send Beans/, unreadCard: false },
-        { name: 'read: nothing held, no trade yet (the lock is true)', read: 0, earned: 0, figure: '+0', send: /needs 1 completed trade/, unreadCard: false },
+        { name: 'read: nothing held, no trade yet (the lock is true)', read: 0, earned: 0, figure: '0', send: /needs 1 completed trade/, unreadCard: false },
     ];
     for (const c of cases) {
         it(c.name, async () => {
@@ -296,8 +296,8 @@ describe('a received row reads what arrived (owed web walk, 25 Dec 2026, Also se
         await openWallet();
         await screen.findByText('trust payout');
         // Each row's figure (a <p> beside its note); the big balance above is a <span>.
-        const rows = Array.from(document.querySelectorAll('p.text-lg.font-mono')).map(n => n.textContent?.replace(/\s+/g, ''));
-        expect(rows).toEqual(['−0.50', '+0.99']);
+        const rows = Array.from(document.querySelectorAll('p.text-lg.font-mono')).map(n => n.textContent?.replace(/\s+/g, ' ').trim());
+        expect(rows).toEqual(['−0.50 Beans', '+0.99 Beans']);
         expect(screen.getAllByTestId('ledger-row-fee').map(n => n.textContent)).toEqual(['0.01 fee to the Commons']);
         // The fee is a line of its own under the row, never in the figure's column, where its words took the note's width and
         // wrapped it to four short lines at 320 px (re-walk of 26 Dec 2026, Also seen 5).
@@ -325,9 +325,9 @@ describe('an unread standing is never 0 and never a level (re-walk of 26 Dec 202
         ['the trust builders', () => text('trust-builders'), '💰—VALUE TRADED—👥—PARTNERSdiverse = faster⭐—RATING—', null],
     ];
     const TILES: Array<[string, string, string, string]> = [
-        ['the Credit line tile', 'ledger-tile-credit-line', '—', '3.83'],
+        ['the Credit line tile', 'ledger-tile-credit-line', '— Beans', '3.83 Beans'],
         ['its hours', 'ledger-tile-hours', '≈ — hrs capacity', '≈ 0.1 hrs capacity'],
-        ['the Commons Pool tile', 'ledger-tile-commons', '—', '0.16'],
+        ['the Commons Pool tile', 'ledger-tile-commons', '— Beans', '0.16 Beans'],
     ];
     // The whole page, less the two places that list every level by name as a catalogue (the shelf and the level it inspects),
     // names no level while the standing is unread: a level claimed anywhere else (a header, a card, a line added later) fails

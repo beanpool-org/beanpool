@@ -587,12 +587,12 @@ describe('deal title line: deleted listing fallback label', () => {
 
 describe('month summary line: partial month indication when more is set', () => {
     it('shows exact monthly figures when more is falsy', () => {
-        expect(monthSummaryLine({ trades: 3, in_c: 4000, out_c: 2500 })).toBe('This month: 3 trades · +40 in · −25 out');
-        expect(monthSummaryLine({ trades: 3, in_c: 4000, out_c: 2500, more: false })).toBe('This month: 3 trades · +40 in · −25 out');
+        expect(monthSummaryLine({ trades: 3, in_c: 4000, out_c: 2500 })).toBe('This month: 3 trades · 40 in · 25 out');
+        expect(monthSummaryLine({ trades: 3, in_c: 4000, out_c: 2500, more: false })).toBe('This month: 3 trades · 40 in · 25 out');
     });
 
     it('shows partial indicator when more is true', () => {
-        expect(monthSummaryLine({ trades: 200, in_c: 50000, out_c: 30000, more: true })).toBe('This month (partial): 200 trades · +500 in · −300 out');
+        expect(monthSummaryLine({ trades: 200, in_c: 50000, out_c: 30000, more: true })).toBe('This month so far: 200 trades · 500 in · 300 out');
     });
 });
 

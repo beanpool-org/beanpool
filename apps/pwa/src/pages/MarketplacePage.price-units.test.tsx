@@ -187,6 +187,49 @@ describe('every price unit × Offer and Need, taken up on the web: what is shown
     }
 });
 
+// The inline comment on #3503: with the quantity box empty or 0, a priced Offer's confirm read "This one is free. No Beans move."
+describe('an Offer is called free only when its price is 0, never because no quantity is typed yet', () => {
+    const boxUnits = PRICE_UNITS.filter(u => TAKE_UP[u] === 'box');
+    const FREE = /This one is free/;
+
+    for (const unit of boxUnits) {
+        it(`priced ${unit}: an empty box, 0 or a negative says nothing at all, and a quantity brings the price back`, async () => {
+            await openListing(listingOf('offer', unit));
+            fireEvent.click(takeUpButton('offer'));
+            await settle();
+            const box = quantityBox(unit);
+            for (const typed of ['', '0', '-1', '0.00']) {
+                fireEvent.change(box, { target: { value: typed } });
+                expect(screen.queryByText(FREE), `"${typed}"`).toBeNull();
+                expect(screen.queryByText(/^You pay/), `"${typed}"`).toBeNull();
+                expect(screen.queryByTestId('take-up-line'), `"${typed}": no empty box either`).toBeNull();
+                expect(confirmButton().disabled, `"${typed}"`).toBe(true);
+            }
+            fireEvent.change(box, { target: { value: '2' } });
+            expect(screen.getByTestId('take-up-line').textContent).toMatch(/^You pay 15 Beans\./);
+        });
+
+        it(`priced ${unit} at 0: it is free, quantity typed or not`, async () => {
+            await openListing(listingOf('offer', unit, { price_c: 0 }));
+            fireEvent.click(takeUpButton('offer'));
+            await settle();
+            for (const typed of ['1', '', '0']) {
+                fireEvent.change(quantityBox(unit), { target: { value: typed } });
+                expect(screen.getByText(FREE), `"${typed}"`).toBeInTheDocument();
+            }
+        });
+    }
+
+    it('a price and a quantity that come to under 0.01 Beans is not called free', async () => {
+        await openListing(listingOf('offer', 'hourly', { price_c: 1 }));
+        fireEvent.click(takeUpButton('offer'));
+        await settle();
+        fireEvent.change(quantityBox('hourly'), { target: { value: '0.5' } });
+        expect(screen.queryByText(FREE)).toBeNull();
+        expect(screen.queryByTestId('take-up-line')).toBeNull();
+    });
+});
+
 describe('a per-kilo take-up refuses what the hours box refuses, on both sides', () => {
     for (const kind of ['offer', 'need'] as const) {
         it(`${kind}: nothing, 0 or a negative weight leaves Confirm off and sends nothing; a decimal comma reads in the member's mark`, async () => {

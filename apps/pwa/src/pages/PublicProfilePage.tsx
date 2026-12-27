@@ -6,6 +6,7 @@ import {
 } from '../lib/api';
 import * as api from '../lib/api';
 import { type BeanPoolIdentity } from '../lib/identity';
+import { BeansAmount } from '../components/BeansAmount';
 import { resolveAvatarUrl } from '../lib/avatar';
 import { MemberAvatar } from '../components/MemberAvatar';
 import { ChannelChips } from '../components/ChannelChips';
@@ -734,7 +735,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                         </div>
                         <div className="flex items-center gap-1.5">
                             <div className="text-right">
-                                <span className="font-black text-emerald-600 dark:text-emerald-400 text-[15px]">{balanceInfo.balance_c >= 0 ? '+' : ''}{formatHundredths(balanceInfo.balance_c)}</span>
+                                <span className="font-black text-emerald-600 dark:text-emerald-400 text-[15px]">{balanceInfo.balance_c > 0 ? '+' : ''}{formatHundredths(balanceInfo.balance_c)}</span>
                                 <p className="text-[10px] font-bold text-nature-400 uppercase tracking-wider">{t('Beans')}</p>
                             </div>
                             <svg className="w-5 h-5 text-nature-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -1017,8 +1018,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                                                         <div className="flex items-center gap-1" data-testid="profile-listing-price">
                                                                             {/* Priced at 0 it reads Free, with no Beans mark: core listing-price.ts, as on every card. */}
                                                                             {freePriceWords(p.price_c, p.type) ? <span className="font-black text-sm text-indigo-600 dark:text-indigo-300">{freePriceWords(p.price_c, p.type)}</span> : <>
-                                                                            <span className="font-black text-sm text-indigo-600 dark:text-indigo-300">{typeof p.price_c === 'number' ? formatHundredths(p.price_c) : '?'}</span>
-                                                                            <span className="text-[10px]">🫘</span>
+                                                                            <BeansAmount amount_c={p.price_c} per={p.priceType} unknown="?" className="font-black text-sm text-indigo-600 dark:text-indigo-300" />
                                                                             </>}
                                                                         </div>
                                                                     )}

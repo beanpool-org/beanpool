@@ -979,8 +979,7 @@ describe('DP3: the listing page in the event page\'s order, at 320 × 569 and 1.
         await open(POTTERY({ price_type: 'hourly', price_c: 3000 }));
         const terms = byId('price-terms')!;
         expect(terms.textContent).toContain('ASKING PRICE');
-        expect(terms.textContent).toContain('30');
-        expect(terms.textContent).toContain('/ Hr');
+        expect(terms.textContent).toContain('30 Beans an hour');
         expect(byId('no-beans-terms')).toBeNull();
         const take = byId('post-take-up')!;
         expect(take.textContent).toBe('🤝 Accept Offer');

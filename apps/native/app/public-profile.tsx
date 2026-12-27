@@ -1878,7 +1878,7 @@ export default function PublicProfileScreen() {
                                                                     {/* Priced at 0 it reads Free, with no Beans sign (core listing-price.ts, as on every card). The price is
                                                                         whole hundredths (the copy's price_c): formatHundredths, "—" for one that isn't. */}
                                                                     {freePriceWords(p.price_c, p.type) ? <Text style={styles.creditAmount}>{freePriceWords(p.price_c, p.type)}</Text> : <>
-                                                                    <CurrencyDisplay amount={formatHundredths(p.price_c)} amount_c={p.price_c} small style={styles.creditAmount} />
+                                                                    <CurrencyDisplay amount={formatHundredths(p.price_c)} amount_c={p.price_c} per={p.price_type ?? p.priceType} small style={styles.creditAmount} />
                                                                     </>}
                                                                 </View>
                                                                 )}

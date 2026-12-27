@@ -263,8 +263,8 @@ describe('MyDealsModal Component & Keyboard Accessibility', () => {
             expect(cardOf('Help moving a couch').className).not.toContain('bg-emerald-50/10');
 
             // The buyer's amount is red, the seller's emerald
-            expect(screen.getByText('- 20')).toHaveClass('text-red-500', 'dark:text-red-300');
-            expect(screen.getByText('+ 10')).toHaveClass('text-emerald-500', 'dark:text-emerald-400');
+            expect(screen.getByText('−20').parentElement).toHaveClass('text-red-500', 'dark:text-red-300');
+            expect(screen.getByText('+10').parentElement).toHaveClass('text-emerald-500', 'dark:text-emerald-400');
 
             // Partner line is present on In Progress with bold callsign
             expect(screen.getAllByText(/Bought from/).length).toBeGreaterThanOrEqual(1);
@@ -292,10 +292,10 @@ describe('MyDealsModal Component & Keyboard Accessibility', () => {
             // A cancelled deal is greyed, as before the preview came
             expect(screen.getByText('cancelled').closest('[data-testid^="deal-card-"]')).toHaveClass('opacity-60', 'grayscale-[50%]');
             // A cancelled deal moved nothing (W19): its figure has no sign and no loss colour.
-            expect(screen.queryByText('- 8')).toBeNull();
-            expect(screen.getByTestId('deal-amount-tx-cancelled')).toHaveTextContent(/^8$/);
+            expect(screen.queryByText('−8')).toBeNull();
+            expect(screen.getByTestId('deal-amount-tx-cancelled')).toHaveTextContent(/^8 Beans$/);
             expect(screen.getByTestId('deal-amount-tx-cancelled').className).not.toMatch(/text-(red|emerald)/);
-            expect(screen.getByText('+ 15')).toHaveClass('text-emerald-500');
+            expect(screen.getByText('+15').parentElement).toHaveClass('text-emerald-500');
         });
 
         it('local mode, a member with nothing yet: each tab\'s empty state as before, My Posts\' "+ Create a Post" button too', () => {
@@ -550,12 +550,12 @@ describe('History: only a finished deal wears a sign and a colour (sweep W19, 23
         buyerPublicKey: bought ? ME : 'other', buyerCallsign: 'Bea', sellerPublicKey: bought ? 'other' : ME, sellerCallsign: 'Vic',
     });
     const cases: Array<[MarketplaceTransaction['status'], boolean, string, RegExp | null]> = [
-        ['completed', true, '- 2', /text-red/],
-        ['completed', false, '+ 2', /text-emerald/],
-        ['cancelled', true, '2', null],
-        ['cancelled', false, '2', null],
-        ['rejected', true, '2', null],
-        ['rejected', false, '2', null],
+        ['completed', true, '−2 Beans', /text-red/],
+        ['completed', false, '+2 Beans', /text-emerald/],
+        ['cancelled', true, '2 Beans', null],
+        ['cancelled', false, '2 Beans', null],
+        ['rejected', true, '2 Beans', null],
+        ['rejected', false, '2 Beans', null],
     ];
     for (const [status, bought, figure, colour] of cases) {
         it(`${status}, ${bought ? 'bought' : 'sold'}: "${figure}"`, () => {

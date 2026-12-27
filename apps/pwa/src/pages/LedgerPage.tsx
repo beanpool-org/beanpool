@@ -28,6 +28,7 @@ import { CommonsInfoModal } from '../components/CommonsInfoModal';
 import { MyBudgetModal } from '../components/MyBudgetModal';
 import { CreditBar } from '../components/CreditBar';
 import { CreditBarUnread } from '../components/CreditBarUnread';
+import { BeansAmount } from '../components/BeansAmount';
 import { CreditSheet } from '../components/CreditSheet';
 import { RepaymentCard, useMyRepayment } from '../components/RepaymentCard';
 import { CreditSeenByGivers } from '../components/CreditSeenByGivers';
@@ -1134,8 +1135,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                             <p className="text-nature-500 dark:text-nature-400 text-sm font-semibold mb-2">{t('Credit line')}</p>
                             {/* One name everywhere (credit bar R4): the card's "credit line", as a figure: 500, not −500. */}
                             <p className="text-2xl font-black font-mono text-nature-950 dark:text-white flex flex-wrap items-center justify-center gap-1 [overflow-wrap:anywhere]" data-testid="ledger-tile-credit-line">
-                                {fromStanding(creditLine)}
-                                <img src="/assets/bean.png" className="w-[18px] h-[18px]" alt={t('Beans')} />
+                                <BeansAmount amount_c={standingUnread ? null : creditLine} />
                             </p>
                             <p className="text-nature-400 text-[10px] mt-1 font-semibold" data-testid="ledger-tile-hours">
                                 {t('≈ {hours} hrs capacity', { hours: standingUnread ? WALLET_NO_FIGURE : formatNumber(hoursEquivalent, 1) })}
@@ -1150,8 +1150,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                 {t('Commons Pool')} <span className="text-xs text-nature-400 dark:text-nature-300">ⓘ</span>
                             </p>
                             <p className="text-2xl font-black font-mono text-amber-500 flex flex-wrap items-center justify-center gap-1 [overflow-wrap:anywhere]" data-testid="ledger-tile-commons">
-                                {fromStanding(balanceInfo?.commonsBalance_c ?? 0)}
-                                <img src="/assets/bean.png" className="w-[18px] h-[18px]" alt={t('Beans')} />
+                                <BeansAmount amount_c={standingUnread ? null : balanceInfo?.commonsBalance_c ?? 0} />
                             </p>
                             <p className="text-nature-500 dark:text-nature-300 text-[10px] mt-1 font-semibold">
                                 {t('🌱 View Solvency & Tax')}
@@ -1168,8 +1167,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                             >
                                 <p className="text-nature-500 dark:text-nature-300 text-sm font-semibold mb-2">{t('Held in Trust')}</p>
                                 <p className="text-2xl font-black font-mono text-amber-700 dark:text-amber-400 flex flex-wrap items-center justify-center gap-1 [overflow-wrap:anywhere]">
-                                    {formatHundredths(inTrust)}
-                                    <img src="/assets/bean.png" className="w-[18px] h-[18px]" alt={t('Beans')} />
+                                    <BeansAmount amount_c={inTrust} />
                                 </p>
                                 <p className="text-nature-500 dark:text-nature-300 text-[10px] mt-1 font-semibold">
                                     {t('Your deals in progress ›')}
@@ -1408,8 +1406,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                     <span className="text-[13px] font-bold"><span aria-hidden="true">🌿 </span>{t('Community Circulation')}</span>
                                     {monthly > 0 && (
                                         <span className="text-[13px] font-bold font-mono flex items-center" data-testid="ledger-circulation-amount">
-                                            −{formatHundredths(monthly)}
-                                            <img src="/assets/bean.png" className="w-[14px] h-[14px] ml-0.5" alt={t('Beans')} />
+                                            <BeansAmount amount_c={monthly} sign="−" />
                                         </span>
                                     )}
                                 </div>
@@ -1510,8 +1507,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                             </span>
                                             <span className="flex items-center gap-1 shrink-0">
                                                 <span style={{ whiteSpace: 'nowrap' }} className={`text-lg font-bold font-mono ${isSent ? 'text-red-500 dark:text-red-300' : 'text-emerald-500 dark:text-emerald-400'} flex items-center`}>
-                                                    {isSent ? '−' : '+'}{formatHundredths(amount)}
-                                                    <img src="/assets/bean.png" className="w-4 h-4 ml-1" alt={t('Beans')} />
+                                                    <BeansAmount amount_c={amount} sign={isSent ? '−' : '+'} />
                                                 </span>
                                                 <span aria-hidden="true" className="text-nature-400 text-lg leading-none">›</span>
                                             </span>
@@ -1541,8 +1537,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                             </p>
                                         </div>
                                         <p style={{ whiteSpace: 'nowrap' }} className={`shrink-0 text-lg font-bold font-mono ${isSent ? 'text-red-500 dark:text-red-300' : 'text-emerald-500 dark:text-emerald-400'} flex items-center`}>
-                                            {isSent ? '−' : '+'}{formatHundredths(amount)}
-                                            <img src="/assets/bean.png" className="w-4 h-4 ml-1" alt={t('Beans')} />
+                                            <BeansAmount amount_c={amount} sign={isSent ? '−' : '+'} />
                                         </p>
                                         {/* The fee under the row, at its right: beside the figure it took the note's width (as above). */}
                                         {feeLine && <p data-testid="ledger-row-fee" className="basis-full mt-1 text-[11px] text-nature-500 dark:text-nature-400 text-right">{feeLine}</p>}

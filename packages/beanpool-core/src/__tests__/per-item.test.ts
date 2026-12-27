@@ -186,7 +186,7 @@ describe('the price for all against one by one, over every case (Marty 16 Nov: "
         expect(itemTotal(same, { option: 'each', n: 10 })).toBe(c(100));
         expect(lotSaving(same)).toBe(0);
         expect(itemTakeUpOf(same, { n: 10, option: 'lot', expect_c: c(100) })).toEqual({ ok: true, take: { option: 'lot', n: 10, amount_c: c(100) } });
-        expect(perItemCard(same)?.orAll).toBe('or all for 100 🫘');
+        expect(perItemCard(same)?.orAll).toBe('or all for 100 Beans');
     });
 });
 
@@ -367,11 +367,11 @@ describe('perItemOf reads a listing priced for each one in every shape an app ho
 describe('perItemCard: the phrases a card, a row and the price box are drawn from', () => {
     it("Rob's panels: 300 each, 20 left, or all for 5,500 (red if a phrase changes or is glued to another)", () => {
         const card = perItemCard({ ...panels(20), status: 'active' })!;
-        expect(card.price).toBe('300 🫘 each');
+        expect(card.price).toBe('300 Beans each');
         expect(card.stock).toBe('20 left');
-        expect(card.orAll).toBe('or all for 5,500 🫘');
-        expect(card.allShort).toBe('all 5,500 🫘');
-        expect(card.line).toBe('20 left · or all for 5,500 🫘');
+        expect(card.orAll).toBe('or all for 5,500 Beans');
+        expect(card.allShort).toBe('all 5,500 Beans');
+        expect(card.line).toBe('20 left · or all for 5,500 Beans');
         expect(card.chip).toBe('20 LEFT');
         expect(card.boxLot).toBe('or all 20 for 5,500 Beans');
         expect(card.stockOut).toBe(false);
@@ -386,7 +386,7 @@ describe('perItemCard: the phrases a card, a row and the price box are drawn fro
         expect(nineteen.allShort).toBeNull();
         expect(nineteen.boxLot).toBeNull();
         expect(nineteen.line).toBe('19 left');
-        expect(perItemCard(panels(20))!.orAll).toBe('or all for 5,500 🫘');
+        expect(perItemCard(panels(20))!.orAll).toBe('or all for 5,500 Beans');
     });
     it('no lot set: one by one only', () => {
         const solo = perItemCard(panels(20, null))!;
@@ -415,14 +415,15 @@ describe('perItemCard: the phrases a card, a row and the price box are drawn fro
         expect(perItemCard({ priceType: 'fixed', price_c: c(300), unitsLeft: 5 })).toBeNull();
         expect(perItemCard({ priceType: 'hourly', price_c: c(30) })).toBeNull();
     });
-    it('every phrase is whole in another language, and the Beans sign is where the words put it', () => {
+    it('every phrase is whole in another language, and the Beans are the word there, never the emoji (money words §2.2)', () => {
         setLanguage('fr', catalogOf('fr'));
         const card = perItemCard(panels(20))!;
         for (const phrase of [card.price!, card.stock, card.orAll!, card.allShort!, card.chip, card.boxLot!, card.line, card.label]) {
             expect(phrase.length).toBeGreaterThan(0);
             expect(phrase).not.toMatch(/\{[A-Za-z0-9_]+\}/);
         }
-        expect(card.price).toContain('🫘');
+        expect(card.price).toBe('300 haricots l\'unité');
+        for (const phrase of [card.price!, card.orAll!, card.allShort!, card.line]) expect(phrase).not.toContain('🫘');
     });
 });
 

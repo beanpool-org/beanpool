@@ -81,7 +81,7 @@ describe('another member\'s listings on their profile', () => {
     it('Beans live (a local node): the price stays, as before', async () => {
         renderKofi();
         expect(await screen.findByText('Pottery lessons on Sundays')).toBeInTheDocument();
-        expect(screen.getByTestId('profile-listing-price')).toHaveTextContent('20🫘');
+        expect(screen.getByTestId('profile-listing-price')).toHaveTextContent('20 Beans');
         expect(screen.queryByTestId('profile-local-line')).toBeNull();
     });
 });

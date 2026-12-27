@@ -14,6 +14,7 @@ import { MARKETPLACE_CATEGORIES_BY_ID, POST_TYPE_COLORS, formatNodeName, typeWor
 import { PostAuthorTrust, isElder } from './PostAuthorTrust';
 import { copyPriceLine, eventCopyOf, formatNumber, freePriceWords, isPriceUnit, listingChipWords, perItemCard, pinLive, t, upperCase, type ListingChip, formatHundredths } from '@beanpool/core';
 import { Sentence } from './Sentence';
+import { BeansAmount } from './BeansAmount';
 import { BeansText } from './BeansText';
 import { CategoryTile } from './CategoryTile';
 import { styleUntilDrawn, useListPhotoSteps } from '../lib/use-list-photo-steps';
@@ -22,32 +23,6 @@ import { CARD_INK, COMPACT_END, COMPACT_LEAD, COMPACT_PICTURE, COMPACT_ROW, COMP
 
 /** The grid's 4:3 frame anchors upright photos towards the top third (market-card-43). */
 const GRID_CROP: CSSProperties = { objectPosition: '50% 33%' };
-
-/** The unit after a price ("/hr"), as the web card always wrote it; nothing for a fixed price. */
-function priceUnit(priceType: string | undefined): string {
-    if (!isPriceUnit(priceType)) return '';
-    switch (priceType) {
-        case 'hourly': return t('/hr', undefined, 'price per hour');
-        case 'daily': return t('/day', undefined, 'price per day');
-        case 'weekly': return t('/wk', undefined, 'price per week');
-        case 'monthly': return t('/mo', undefined, 'price per month');
-        case 'yearly': return t('/yr', undefined, 'price per year');
-        case 'per_kg': return t('/kg', undefined, 'price per kilo');
-        case 'fixed':
-        case 'each':
-            return '';
-        default: {
-            const _exhaustive: never = priceType;
-            return _exhaustive;
-        }
-    }
-}
-
-/** The price on a card: the language's decimal mark, English as before; "?" when the listing has none. */
-function priceAmount(price_c: number | null | undefined): string {
-    if (price_c === undefined) return '?';
-    return typeof price_c === 'number' ? formatHundredths(price_c) : String(price_c ?? '');
-}
 
 /**
  * "2.4 km" / "800 m", in the member's language, with the phone's words (utils/events.ts formatDistance): the same
@@ -266,13 +241,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                                 {each.allShort && (
                                     <span data-testid="compact-each-all" className="text-[10px] font-medium text-nature-600 dark:text-nature-300"><BeansText text={each.allShort} px={10} /></span>
                                 )}
-                            </>) : (<>
-                                {priceAmount(post.price_c)}
-                                <img src="/assets/bean.png" className="mx-0.5" style={{ width: '12px', height: '12px', flexShrink: 0 }} alt={t('Beans')} />
-                                <span className="text-[9px] text-nature-500 font-normal">
-                                    {priceUnit(post.priceType)}
-                                </span>
-                            </>))}
+                            </>) : <BeansAmount amount_c={post.price_c} per={post.priceType} unknown="?" />)}
                         </span>
                     )}
 
@@ -314,13 +283,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                     <div data-testid="listing-list-head" className={`flow-root min-w-0 leading-none -mb-1${popUp ? ` ${POP_UP_CLOSE_ROOM}` : ''}`}>
                         {showPrice && (
                             <span data-testid="listing-list-price" className={`float-right rtl:float-left ms-2 mb-1 flex flex-row items-center flex-nowrap ${LIST_TYPE.price} ${CARD_INK.title}`}>
-                                {freePrice ?? (each ? <BeansText text={each.price!} px={LIST_BEAN_PX} /> : (<>
-                                    {priceAmount(post.price_c)}
-                                    <img src="/assets/bean.png" className="mx-0.5" style={{ width: `${LIST_BEAN_PX}px`, height: `${LIST_BEAN_PX}px`, flexShrink: 0 }} alt={t('Beans')} />
-                                    <span className={`${LIST_TYPE.priceUnit} ${CARD_INK.secondary}`}>
-                                        {priceUnit(post.priceType)}
-                                    </span>
-                                </>))}
+                                {freePrice ?? (each ? <BeansText text={each.price!} px={LIST_BEAN_PX} /> : <BeansAmount amount_c={post.price_c} per={post.priceType} unknown="?" />)}
                             </span>
                         )}
                         <span data-testid="listing-list-chips" className="[&>span]:me-1 [&>span]:mb-1 [&>span]:align-top">
@@ -464,13 +427,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                                 </span>
                             ) : (
                             <span style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', flexWrap: 'nowrap' }}>
-                                {freePrice ? <span>{freePrice}</span> : (<>
-                                    <span>{priceAmount(post.price_c)}</span>
-                                    <span className="text-[10px] font-normal opacity-80 pl-0.5 flex items-center" style={{ flexShrink: 0 }}>
-                                        <img src="/assets/bean.png" style={{ width: '12px', height: '12px', marginLeft: '2px', marginRight: '2px', flexShrink: 0 }} alt={t('Beans')} />
-                                        {priceUnit(post.priceType)}
-                                    </span>
-                                </>)}
+                                {freePrice ? <span>{freePrice}</span> : <BeansAmount amount_c={post.price_c} per={post.priceType} unknown="?" />}
                             </span>
                             )}
                         </div>

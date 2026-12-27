@@ -27,7 +27,7 @@ import { CLIENT_POST_TYPES, EVENT_WINDOWS, eventsFeedFilter, formatDistance, hos
 import { CategoryPickerModal } from '../components/CategoryPickerModal';
 import { MyDealsModal, type DealsTab } from '../components/MyDealsModal';
 import { BILL_DOOR } from '../lib/bill-door';
-import { actualWorkedLabel, estimatedLabel, priceUnitSuffix, requestQuantityWords } from '../lib/price-unit-words';
+import { actualWorkedLabel, estimatedLabel, requestQuantityWords } from '../lib/price-unit-words';
 import { StandingPanel, StandingTakeUp, type StandingChoice, type StandingLowerStep } from '../components/StandingDeal';
 import { LocalCommunityAction, LocalCommunityLine } from '../components/LocalCommunityMark';
 import { MarketCircleLine } from '../components/MarketCircleLine';
@@ -79,6 +79,7 @@ import { PhotoFocusDialog } from '../components/PhotoFocusDialog';
 import { usePhotoFocusByPhoto } from '../lib/photo-focus';
 import { LISTING_AFTER_JOIN_WORDS } from '@beanpool/core';
 import { beansAmount, marketFeeRate, payNowLine } from '@beanpool/core';
+import { BeansAmount } from '../components/BeansAmount';
 import { BeansText } from '../components/BeansText';
 import {
     carryTotalToEach, itemsHeldIn, perItemAfterUnitsChanged, perItemEditFields, perItemEditStart, perItemFeeLine, perItemHeldNote, perItemLines,
@@ -2364,13 +2365,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     {freePriceLabel(selectedPost.price_c, selectedPost.type) ?? (selectedPost.type === 'offer' ? t('Asking Price') : t('Willing to Pay'))}
                                 </p>
                                 <div className={`flex flex-row flex-wrap items-center gap-x-1 min-w-0 ${PAGE_TYPE.price} text-nature-950 dark:text-white`}>
-                                    {freePriceWords(selectedPost.price_c, selectedPost.type, 'box') ?? (perItemCard(selectedPost) ? <BeansText text={perItemCard(selectedPost)!.price!} px={20} /> : (<>
-                                        <span>{formatHundredths(selectedPost.price_c)}</span>
-                                        <span className={`inline-flex items-center shrink-0 ${PAGE_TYPE.priceUnit} ${PAGE_INK.secondary}`}>
-                                            <img src="/assets/bean.png" style={{ width: '20px', height: '20px', marginRight: '2px', flexShrink: 0 }} alt={t('Beans')} />
-                                            {priceUnitSuffix(selectedPost.priceType)}
-                                        </span>
-                                    </>))}
+                                    {freePriceWords(selectedPost.price_c, selectedPost.type, 'box') ?? (perItemCard(selectedPost) ? <BeansText text={perItemCard(selectedPost)!.price!} px={20} /> : <BeansAmount amount_c={selectedPost.price_c} per={selectedPost.priceType} />)}
                                 </div>
                                 {/* An Offer priced for each one (DESIGN-per-item-price-fable.md §2.2): how many are left, then the price
                                     for all of them while it is on offer. The hours it comes to is for a price of a person's time, so an item
@@ -2857,11 +2852,15 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     </div>
                                 )}
 
-                                {/* A Need with no usable quantity yet has no sentence: no empty box either (as the phone). An ambiguous
-                                    quantity still shows its refusal words in the box. */}
-                                {!(selectedPost.type === 'need' && asksTime && !standingNeed && !(acceptHoursValue > 0)
+                                {/* A Need with no usable quantity yet has no sentence: no empty box either (as the phone). Nor has a priced Offer
+                                    whose total isn't known (no quantity yet, or one that comes to under 0.01): only a price of 0 is free.
+                                    An ambiguous quantity still shows its refusal words in the box. */}
+                                {!(asksTime && !standingNeed && !isLoan
+                                    && (selectedPost.type === 'need'
+                                        ? !(acceptHoursValue > 0)
+                                        : selectedPost.price_c !== 0 && !(acceptHoursValue > 0 && dealAmountOrNull(selectedPost.price_c, acceptHoursValue) !== 0))
                                     && (acceptHoursRead.ok || !isAmbiguousAmount(acceptHoursRead.refusal))) && (
-                                <div className="text-center mb-4 text-xs font-medium text-nature-700 dark:text-nature-300 bg-white dark:bg-nature-900 py-3 px-2 rounded-lg border border-nature-100 dark:border-nature-800">
+                                <div data-testid="take-up-line" className="text-center mb-4 text-xs font-medium text-nature-700 dark:text-nature-300 bg-white dark:bg-nature-900 py-3 px-2 rounded-lg border border-nature-100 dark:border-nature-800">
                                     {(() => {
                                         if (asksTime && !standingNeed && !acceptHoursRead.ok && isAmbiguousAmount(acceptHoursRead.refusal)) return amountRefusalWords(acceptHoursRead.refusal);
                                         const hrs = standingNeed ? 1 : (acceptHoursValue || 0);
@@ -2881,7 +2880,8 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                             return needAnswerLine(tot, selectedPost.authorCallsign);
                                         }
                                         // An Offer (a Need returned above): accepting takes the hold at once (node acceptPost), and core's
-                                        // sentence says so, a free one included (core money-words.ts).
+                                        // sentence says so, a free one included (core money-words.ts). A priced one whose total is still
+                                        // 0 never reaches here: the box above is not drawn.
                                         if (!isLoan) return payNowLine(tot, selectedPost.authorCallsign);
 
                                         // No days yet: the fee is not known, so it is not named.

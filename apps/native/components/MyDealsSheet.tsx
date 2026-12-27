@@ -757,7 +757,7 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
                             {/* The listing's price, whole hundredths: none sent reads "?", as it always did; one that isn't whole hundredths "—". */}
                             {showsBeans && (
                             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                <CurrencyDisplay amount={item.price_c === undefined ? '?' : formatHundredths(item.price_c)} amount_c={item.price_c} small style={styles.creditAmount} />
+                                <CurrencyDisplay amount={item.price_c === undefined ? '?' : formatHundredths(item.price_c)} amount_c={item.price_c} per={item.price_type} small style={styles.creditAmount} />
                             </View>
                             )}
                         </View>

@@ -17,8 +17,9 @@ import { createRoot, type Root } from 'react-dom/client';
 const alerts = vi.hoisted(() => [] as Array<{ title: string; msg?: string }>);
 vi.mock('react-native', () => {
     const el = (tag: string) => (props: Record<string, any>) => {
-        const { children, onPress, accessibilityLabel, accessibilityRole, accessibilityState, disabled, value, onChangeText } = props;
+        const { children, onPress, accessibilityLabel, accessibilityRole, accessibilityState, disabled, value, onChangeText, testID } = props;
         const attrs: Record<string, unknown> = {};
+        if (testID) attrs['data-testid'] = testID;
         if (onPress && !disabled) attrs.onClick = () => onPress();
         if (onChangeText) { attrs.onChange = (e: { target: { value: string } }) => onChangeText(e.target.value); attrs.value = value ?? ''; }
         if (accessibilityLabel) attrs['aria-label'] = accessibilityLabel;
@@ -31,6 +32,8 @@ vi.mock('react-native', () => {
         Platform: { OS: 'android', select: (o: any) => o.android ?? o.default },
         View: el('div'), Text: el('span'), Pressable: el('button'), ScrollView: el('div'), TextInput: el('input'),
         ActivityIndicator: () => createElement('span', null, '…'),
+        Modal: ({ visible, children }: { visible: boolean; children?: unknown }) => (visible ? createElement('div', null, children as any) : null),
+        Keyboard: { dismiss() {} },
         StyleSheet: { create: (s: unknown) => s, hairlineWidth: 1, absoluteFill: {}, flatten: (s: unknown) => s },
         Alert: { alert: (title: string, msg?: string) => { alerts.push({ title, msg }); } },
         Linking: { openURL: vi.fn() },
@@ -60,6 +63,10 @@ vi.mock('../db', () => ({
         return node.leftOut && String(a[2]).includes(': ') ? { success: true, wordsLeftOut: node.leftOut } : { success: true };
     },
 }));
+vi.mock('../../components/useModalKeyboardLift', () => ({ useModalKeyboardLift: () => ({ lift: 0, maxHeight: 500 }) }));
+const blocks = vi.hoisted(() => [] as unknown[][]);
+vi.mock('../blocklist', () => ({ blockAndReport: async (...a: unknown[]) => { blocks.push(a); return { made: true, report: a[1] ? 'sent' : 'none' }; }, isUserBlocked: async () => false }));
+vi.mock('../members-lookup', () => ({ memberSeesReports: async () => null }));
 vi.mock('../haptics', () => ({ hapticTick: () => {} }));
 vi.mock('../../components/PhotoCarousel', () => ({ PhotoCarousel: () => null }));
 // The page draws the photo viewer (a Modal with a close icon) only while a photo is open; the icon library cannot load outside a device.
@@ -79,6 +86,40 @@ const button = (name: string | RegExp) => Array.from(host.querySelectorAll('[rol
 const click = async (el: HTMLElement | undefined) => { expect(el).toBeTruthy(); await act(async () => { el!.click(); await new Promise((r) => setTimeout(r, 0)); }); };
 const type = async (v: string) => { const i = host.querySelector('input[aria-label="Add a few words (optional)"]') as HTMLInputElement; expect(i).toBeTruthy(); await act(async () => { const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!; set.call(i, v); i.dispatchEvent(new Event('input', { bubbles: true })); }); };
 const post = { id: 'ev-1', type: 'event', title: 'Working bee', description: 'Bring gloves', author_pubkey: 'host'.repeat(16), eventStartAt: new Date(Date.now() + 86_400_000).toISOString(), photos: [] };
+
+// Parity slice R1: no event had a Block. The same sheet as a listing's, about the host, never the event.
+describe('Block, beside Report event', () => {
+    const tap = async (id: string) => { await click(host.querySelector(`[data-testid="${id}"]`) as HTMLElement); };
+    const show = async (p: Record<string, unknown>) => { blocks.length = 0; await act(async () => { root.render(createElement(EventDetail, { post: p }) as unknown as Parameters<Root['render']>[0]); }); };
+    const hosted = { ...post, author_callsign: 'Sam' };
+
+    it('blocks the host and reports nobody; Child safety picked there goes with it as picked', async () => {
+        await show(hosted);
+        expect(button('Block Sam')).toBeTruthy();
+        await tap('event-block');
+        expect(host.textContent).toContain('Block Sam?');
+        await tap('member-sheet-submit');
+        expect(blocks).toEqual([['host'.repeat(16), null]]);
+        expect(node.sent).toEqual([]);
+        expect(host.textContent).toContain('Sam is blocked.');
+        await tap('member-sheet-ok');
+
+        blocks.length = 0;
+        await tap('event-block');
+        await tap('member-sheet-also');
+        await click(button('Child safety'));
+        await tap('member-sheet-submit');
+        expect(blocks).toEqual([['host'.repeat(16), { reporterPubkey: 'me'.repeat(32), reason: 'Child safety' }]]);
+    });
+
+    it('is not on your own event, nor where who hosts it is not shown', async () => {
+        await show({ ...hosted, author_pubkey: 'me'.repeat(32) });
+        expect(host.querySelector('[data-testid="event-block"]')).toBeNull();
+        await show({ ...hosted, author_pubkey: 'hidden', author_callsign: null });
+        expect(host.querySelector('[data-testid="event-block"]')).toBeNull();
+        expect(button('Report event')).toBeTruthy();
+    });
+});
 
 describe('the event screen reports through the shared box (drawn)', () => {
     it('Report event opens the box; Child safety with words goes to reportAbuse with the event id; the box closes', async () => {

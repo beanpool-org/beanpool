@@ -84,8 +84,8 @@ export const CANONICAL_PROFILE_STORE_KEY = 'beanpool_canonical_profile';
 export const PENDING_ABUSE_REPORTS_STORE_KEY = 'beanpool_pending_abuse_reports';
 
 /**
- * Reports one account queued while its node couldn't be reached, retried when the app returns (utils/blocklist.ts),
- * each with the community it was made at: sent only there, and only while that account is on the phone, signed by its
+ * Reports one account queued while its node couldn't be reached, tried again for 7 days (utils/blocklist.ts
+ * retryPendingReports), each with the community it was made at: sent only there, and only while that account is on the phone, signed by its
  * key. Kept when the account leaves the phone, with its block list.
  */
 export function pendingAbuseReportsStoreKey(publicKey: string): string {

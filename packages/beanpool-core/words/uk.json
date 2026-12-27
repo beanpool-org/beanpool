@@ -4291,6 +4291,8 @@
     "many": "залишилося {n} днів",
     "other": "залишилося {n} дня"
   },
+  "Block {name}": "Заблокувати {name}",
+  "Unblock {name}": "Розблокувати {name}",
   "Approve and hold in trust": "Схвалити та передати на довірче утримання",
   "Cancel deal": "Скасувати обмін",
   "{n} hour|{n} hours": {

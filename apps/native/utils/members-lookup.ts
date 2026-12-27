@@ -6,7 +6,7 @@
  * search they always had. An answer is shown, not kept: a card is kept when the member opens it (the profile by key,
  * §2.2.4), so the held cards stay the people this member has dealt with.
  */
-import { isHundredths } from '@beanpool/core';
+import { isHundredths, seesReports } from '@beanpool/core';
 import { applyDelta, copyForRead, signedGet } from './db';
 import { isMemberKey, membersKeysPath } from './members-on-demand';
 
@@ -111,6 +111,21 @@ export async function lookUpMembers(path: string, options?: { signal?: AbortSign
             if (recentLookups.size > RECENT_LOOKUPS_MAX) recentLookups.delete(recentLookups.keys().next().value!);
         }
         return rows;
+    } catch {
+        return null;
+    }
+}
+
+/**
+ * Whether a member can open this community's Reports queue (core seesReports), read from their card by key as it is now: the
+ * phone's copy keeps no roles. Null when the community couldn't be asked, or answered no card (an enterprise): not known.
+ */
+export async function memberSeesReports(key: string): Promise<boolean | null> {
+    if (!isMemberKey(key)) return null;
+    try {
+        const res = await signedGet(membersKeysPath([key]));
+        const body = res.ok ? await res.json() : null;
+        return Array.isArray(body) ? seesReports(body.find((m) => m?.publicKey === key)) : null;
     } catch {
         return null;
     }

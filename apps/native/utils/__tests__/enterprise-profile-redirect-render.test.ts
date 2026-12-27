@@ -32,6 +32,8 @@ import { createRoot, type Root } from 'react-dom/client';
 
 const { FONT_SCALE, WINDOW } = vi.hoisted(() => ({ FONT_SCALE: 1.3, WINDOW: { width: 320, height: 569, scale: 1.5, fontScale: 1.3 } }));
 
+// The Report and Block sheet is drawn in report-block-sheet-render.test.ts; here it only has to be a component.
+vi.mock('../../components/ReportBlockSheet', () => ({ ReportBlockSheet: () => null }));
 vi.mock('react-native', () => {
     const roles: Record<string, string> = { header: 'heading', button: 'button', link: 'link' };
     const flat = (style: unknown) => Object.assign({}, ...[style].flat(5).filter(s => s && typeof s === 'object'));

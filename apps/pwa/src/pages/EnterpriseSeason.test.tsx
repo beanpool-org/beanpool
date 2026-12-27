@@ -144,6 +144,7 @@ describe('Enterprise Season & Lifecycle (PWA)', () => {
                         counterparty: 'member-bob',
                         counterpartyName: 'Bob',
                         memo: 'Veggie box delivery',
+                        row: { incoming: true, kind: 'member', name: 'Bob', memo: 'Veggie box delivery' },
                         runningBalance: 15000,
                         authSigner: null,
                     },

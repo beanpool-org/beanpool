@@ -4128,5 +4128,25 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "one": "നിർത്തലാക്കുന്നു ({n} ദിവസം ബാക്കി)",
     "other": "നിർത്തലാക്കുന്നു ({n} ദിവസങ്ങൾ ബാക്കി)"
-  }
+  },
+  "{name} paid: {title}": "{name} പണം നൽകി: {title}",
+  "The buyer paid: {title}": "വാങ്ങുന്നയാൾ പണം നൽകി: {title}",
+  "Sent back: {title}": "തിരികെ അയച്ചു: {title}",
+  "Surplus sent to the Commons": "കോമൺസിലേക്ക് അയച്ച മിച്ചം",
+  "What was left when it wound up": "പ്രവർത്തനം അവസാനിപ്പിച്ചപ്പോൾ ബാക്കിയുണ്ടായിരുന്നത്",
+  "Grant: {title}": "ഗ്രാന്റ്: {title}",
+  "Debt written off: {title}": "എഴുതിത്തള്ളിയ കടം: {title}",
+  "Pay that was waiting": "കാത്തിരുന്ന വേതനം",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name} \"{title}\"-ന്റെ {count} എണ്ണം ഏറ്റെടുത്തു. ഇത് സൗജന്യമാണ്, അതിനാൽ പയർ കൈമാറില്ല.",
+  "Received from {name}": "ലഭിച്ചവ: {name}",
+  "Sent to {name}": "അയച്ചവ: {name}",
+  "Received\u0004Beans came in": "ലഭിച്ചത്",
+  "Sent\u0004Beans went out": "അയച്ചത്",
+  "Sale to another community": "മറ്റൊരു കമ്മ്യൂണിറ്റിക്കുള്ള വിൽപ്പന",
+  "To pay for a purchase in another community": "മറ്റൊരു കമ്മ്യൂണിറ്റിയിലെ വാങ്ങലിന് പണം നൽകാൻ",
+  "Sent back: the purchase could not be completed": "തിരികെ അയച്ചു: വാങ്ങൽ പൂർത്തിയാക്കാനായില്ല",
+  "Sent back: the other community had reached its credit limit": "തിരികെ അയച്ചു: മറ്റേ കമ്മ്യൂണിറ്റി അതിന്റെ ക്രെഡിറ്റ് പരിധിയിൽ എത്തിയിരുന്നു",
+  "Sent back: the other community did not complete the sale": "തിരികെ അയച്ചു: മറ്റേ കമ്മ്യൂണിറ്റി വിൽപ്പന പൂർത്തിയാക്കിയില്ല",
+  "Sent back: the purchase could not be confirmed with the other community": "തിരികെ അയച്ചു: മറ്റേ കമ്മ്യൂണിറ്റിയുമായി വാങ്ങൽ സ്ഥിരീകരിക്കാനായില്ല",
+  "Fee sent back for a purchase in another community": "മറ്റൊരു കമ്മ്യൂണിറ്റിയിലെ വാങ്ങലിന്റെ ഫീസ് തിരികെ അയച്ചു"
 }

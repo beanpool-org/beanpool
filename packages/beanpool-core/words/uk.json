@@ -4544,5 +4544,25 @@
     "few": "Ліквідація (залишилося {n} дні)",
     "many": "Ліквідація (залишилося {n} днів)",
     "other": "Ліквідація (залишилося {n} дня)"
-  }
+  },
+  "{name} paid: {title}": "{name} платить: {title}",
+  "The buyer paid: {title}": "Покупець заплатив: {title}",
+  "Sent back: {title}": "Повернено: {title}",
+  "Surplus sent to the Commons": "Надлишок, надісланий до Спільного фонду",
+  "What was left when it wound up": "Залишок під час закриття",
+  "Grant: {title}": "Грант: {title}",
+  "Debt written off: {title}": "Списаний борг: {title}",
+  "Pay that was waiting": "Оплата праці, що чекала",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name}: взято {count} із «{title}». Це безкоштовно, тож боби не переходять.",
+  "Received from {name}": "Отримано: {name}",
+  "Sent to {name}": "Надіслано: {name}",
+  "Received\u0004Beans came in": "Отримано",
+  "Sent\u0004Beans went out": "Надіслано",
+  "Sale to another community": "Продаж до іншої спільноти",
+  "To pay for a purchase in another community": "На оплату купівлі в іншій спільноті",
+  "Sent back: the purchase could not be completed": "Повернено: купівлю не вдалося завершити",
+  "Sent back: the other community had reached its credit limit": "Повернено: інша спільнота досягла свого кредитного ліміту",
+  "Sent back: the other community did not complete the sale": "Повернено: інша спільнота не завершила продаж",
+  "Sent back: the purchase could not be confirmed with the other community": "Повернено: купівлю не вдалося підтвердити з іншою спільнотою",
+  "Fee sent back for a purchase in another community": "Повернено комісію за купівлю в іншій спільноті"
 }

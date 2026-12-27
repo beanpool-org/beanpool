@@ -4132,5 +4132,25 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "one": "Em encerramento (resta {n} dia)",
     "other": "Em encerramento (restam {n} dias)"
-  }
+  },
+  "{name} paid: {title}": "{name} pagou: {title}",
+  "The buyer paid: {title}": "Quem comprou pagou: {title}",
+  "Sent back: {title}": "Devolvido: {title}",
+  "Surplus sent to the Commons": "Excedente enviado para os Bens comuns",
+  "What was left when it wound up": "O que sobrou no encerramento",
+  "Grant: {title}": "Subsídio: {title}",
+  "Debt written off: {title}": "Dívida dada como perdida: {title}",
+  "Pay that was waiting": "Pagamento que estava pendente",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name} pegou {count} de \"{title}\". É grátis, então nenhum feijão se move.",
+  "Received from {name}": "Recebido de {name}",
+  "Sent to {name}": "Enviado para {name}",
+  "Received\u0004Beans came in": "Recebidos",
+  "Sent\u0004Beans went out": "Enviados",
+  "Sale to another community": "Venda para outra comunidade",
+  "To pay for a purchase in another community": "Para pagar uma compra em outra comunidade",
+  "Sent back: the purchase could not be completed": "Devolvido: não foi possível concluir a compra",
+  "Sent back: the other community had reached its credit limit": "Devolvido: a outra comunidade tinha atingido seu limite de crédito",
+  "Sent back: the other community did not complete the sale": "Devolvido: a outra comunidade não concluiu a venda",
+  "Sent back: the purchase could not be confirmed with the other community": "Devolvido: não foi possível confirmar a compra com a outra comunidade",
+  "Fee sent back for a purchase in another community": "Taxa devolvida de uma compra em outra comunidade"
 }

@@ -4132,5 +4132,25 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "one": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি)",
     "other": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি)"
-  }
+  },
+  "{name} paid: {title}": "{name} পরিশোধ করেছেন: {title}",
+  "The buyer paid: {title}": "ক্রেতা পরিশোধ করেছেন: {title}",
+  "Sent back: {title}": "ফেরত দেওয়া হয়েছে: {title}",
+  "Surplus sent to the Commons": "যৌথ তহবিলে পাঠানো উদ্বৃত্ত",
+  "What was left when it wound up": "গুটিয়ে নেওয়ার সময় যা বাকি ছিল",
+  "Grant: {title}": "অনুদান: {title}",
+  "Debt written off: {title}": "মওকুফ করা দেনা: {title}",
+  "Pay that was waiting": "অপেক্ষায় থাকা পারিশ্রমিক",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name} \"{title}\"-এর {count}টি নিয়েছেন। এটি বিনামূল্যে, তাই কোনো শিম সরবে না।",
+  "Received from {name}": "{name}-এর কাছ থেকে গ্রহণ করা হয়েছে",
+  "Sent to {name}": "{name}-কে পাঠানো হয়েছে",
+  "Received\u0004Beans came in": "প্রাপ্ত",
+  "Sent\u0004Beans went out": "প্রেরিত",
+  "Sale to another community": "অন্য কমিউনিটির কাছে বিক্রি",
+  "To pay for a purchase in another community": "অন্য কমিউনিটিতে কেনাকাটার দাম দিতে",
+  "Sent back: the purchase could not be completed": "ফেরত দেওয়া হয়েছে: কেনাকাটাটি সম্পূর্ণ করা যায়নি",
+  "Sent back: the other community had reached its credit limit": "ফেরত দেওয়া হয়েছে: অন্য কমিউনিটি তার ক্রেডিট সীমায় পৌঁছে গিয়েছিল",
+  "Sent back: the other community did not complete the sale": "ফেরত দেওয়া হয়েছে: অন্য কমিউনিটি বিক্রিটি সম্পূর্ণ করেনি",
+  "Sent back: the purchase could not be confirmed with the other community": "ফেরত দেওয়া হয়েছে: অন্য কমিউনিটির সঙ্গে কেনাকাটাটি নিশ্চিত করা যায়নি",
+  "Fee sent back for a purchase in another community": "অন্য কমিউনিটিতে কেনাকাটার ফি ফেরত দেওয়া হয়েছে"
 }

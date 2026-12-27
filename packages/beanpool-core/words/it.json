@@ -4132,5 +4132,25 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "one": "In liquidazione ({n} giorno rimasto)",
     "other": "In liquidazione ({n} giorni rimasti)"
-  }
+  },
+  "{name} paid: {title}": "{name} ha pagato: {title}",
+  "The buyer paid: {title}": "Chi ha comprato ha pagato: {title}",
+  "Sent back: {title}": "Restituito: {title}",
+  "Surplus sent to the Commons": "Surplus inviato ai Beni comuni",
+  "What was left when it wound up": "Quello che restava alla chiusura",
+  "Grant: {title}": "Contributo: {title}",
+  "Debt written off: {title}": "Debito cancellato: {title}",
+  "Pay that was waiting": "Paga che era in attesa",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name} ha preso {count} di \"{title}\". È gratuito, quindi nessun fagiolo si sposta.",
+  "Received from {name}": "Ricevuti da {name}",
+  "Sent to {name}": "Inviati a {name}",
+  "Received\u0004Beans came in": "Ricevuti",
+  "Sent\u0004Beans went out": "Inviati",
+  "Sale to another community": "Vendita a un’altra comunità",
+  "To pay for a purchase in another community": "Per pagare un acquisto in un’altra comunità",
+  "Sent back: the purchase could not be completed": "Restituito: non è stato possibile completare l’acquisto",
+  "Sent back: the other community had reached its credit limit": "Restituito: l’altra comunità aveva raggiunto il suo limite di credito",
+  "Sent back: the other community did not complete the sale": "Restituito: l’altra comunità non ha completato la vendita",
+  "Sent back: the purchase could not be confirmed with the other community": "Restituito: non è stato possibile confermare l’acquisto con l’altra comunità",
+  "Fee sent back for a purchase in another community": "Commissione restituita per un acquisto in un’altra comunità"
 }

@@ -4132,5 +4132,25 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "one": "در حال تصفیه ({n} روز باقی‌مانده)",
     "other": "در حال تصفیه ({n} روز باقی‌مانده)"
-  }
+  },
+  "{name} paid: {title}": "{name} پرداخت کرد: {title}",
+  "The buyer paid: {title}": "خریدار پرداخت کرد: {title}",
+  "Sent back: {title}": "برگشت: {title}",
+  "Surplus sent to the Commons": "مازاد فرستاده‌شده به مشاع",
+  "What was left when it wound up": "آنچه هنگام تصفیه مانده بود",
+  "Grant: {title}": "کمک مالی: {title}",
+  "Debt written off: {title}": "بدهی حذف‌شده: {title}",
+  "Pay that was waiting": "دستمزدی که در انتظار بود",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name} تعداد {count} از «{title}» را گرفت. رایگان است، پس هیچ لوبیایی جابه‌جا نمی‌شود.",
+  "Received from {name}": "دریافتی از {name}",
+  "Sent to {name}": "ارسالی به {name}",
+  "Received\u0004Beans came in": "دریافتی",
+  "Sent\u0004Beans went out": "ارسالی",
+  "Sale to another community": "فروش به جامعه‌ای دیگر",
+  "To pay for a purchase in another community": "برای پرداخت خرید در جامعه‌ای دیگر",
+  "Sent back: the purchase could not be completed": "برگشت: خرید کامل نشد",
+  "Sent back: the other community had reached its credit limit": "برگشت: جامعهٔ دیگر به سقف اعتبار خود رسیده بود",
+  "Sent back: the other community did not complete the sale": "برگشت: جامعهٔ دیگر فروش را کامل نکرد",
+  "Sent back: the purchase could not be confirmed with the other community": "برگشت: خرید با جامعهٔ دیگر تأیید نشد",
+  "Fee sent back for a purchase in another community": "کارمزد برگشتی برای خرید در جامعه‌ای دیگر"
 }

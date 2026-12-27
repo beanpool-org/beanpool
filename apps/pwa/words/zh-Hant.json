@@ -4600,6 +4600,7 @@
   "See all {n} ›": "查看全部 {n} 則 ›",
   "Written in {language}": "以{language}撰寫",
   "This may be out of date.": "這則內容可能已經過時。",
+  "This may have been written for a group only. Pick who can see it before you post.": "這可能是只為某個群組寫的。發佈前，請選擇誰能看見。",
   "Marked {date}": "已於 {date} 標記",
   "Gathered with the assistant from the sources above. Checked by {name}.": "由助理依據上述來源彙整。已由 {name} 查核。",
   "Tap a photo to choose what its card shows.": "點按照片以選擇它在卡片上顯示的範圍。",

@@ -92,8 +92,8 @@ interface WebFieldRule {
 
 const WEB_CREATE_FIELDS: readonly WebFieldRule[] = [
     { field: 'type', createPattern: /setNewPostType\(/, editPattern: /data-testid="edit-type-readonly"/, mode: 'readonly-immutable' },
-    { field: 'audienceScope', createPattern: /setAudienceScope\(/, editPattern: /data-testid="edit-audience-readonly"/, mode: 'readonly-immutable' },
-    { field: 'targetGroupId', createPattern: /setTargetGroupId\(/, editPattern: /data-testid="edit-audience-readonly"/, mode: 'readonly-immutable' },
+    { field: 'audienceScope', createPattern: /onClick=\{\(\) => \{ setAudience\(EVERYONE\)/, editPattern: /data-testid="edit-audience-readonly"/, mode: 'readonly-immutable' },
+    { field: 'targetGroupId', createPattern: /setAudience\(\{ scope: 'group', groupId: e\.target\.value \}\)/, editPattern: /data-testid="edit-audience-readonly"/, mode: 'readonly-immutable' },
     { field: 'category', createPattern: /setNewPostCategory\(/, editPattern: /value=\{editCategory\}/, apiUpdatePattern: /category\?:\s*string/, mode: 'editable' },
     { field: 'tags', createPattern: /<TagPicker/, editPattern: /<TagPicker/, apiUpdatePattern: /tags\?:\s*string\[\]/, mode: 'editable' },
     { field: 'freeTags', createPattern: /freeTags=\{newPostFreeTags\}/, editPattern: /freeTags=\{editFreeTags\}/, apiUpdatePattern: /freeTags\?:\s*string\[\]/, mode: 'editable' },

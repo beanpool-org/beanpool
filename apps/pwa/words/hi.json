@@ -4922,6 +4922,7 @@
   "See all {n} ›": "सभी {n} देखें ›",
   "Written in {language}": "{language} में लिखा गया",
   "This may be out of date.": "यह पुराना हो सकता है।",
+  "This may have been written for a group only. Pick who can see it before you post.": "हो सकता है यह केवल किसी समूह के लिए लिखा गया हो। पोस्ट करने से पहले चुनें कि इसे कौन देख सकता है।",
   "Marked {date}": "{date} को चिह्नित",
   "Gathered with the assistant from the sources above. Checked by {name}.": "ऊपर दिए गए स्रोतों से सहायक के साथ एकत्रित। {name} द्वारा जाँचा गया।",
   "Written by": "लेखक",

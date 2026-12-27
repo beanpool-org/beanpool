@@ -127,6 +127,73 @@ describe("an enterprise's listing composer on the web: the units offered, the on
     });
 });
 
+/**
+ * An enterprise gives something away: 0 is a price here as on the member's own form (New Post), and the node takes it
+ * (routes/treasury.ts). The form used to refuse 0 by itself, in a line at the top of a dialog scrolled down to its button, so
+ * pressing the button did nothing a keeper could see (test walk, 28 Dec 2026). A price it does refuse is said right above it.
+ */
+describe("an enterprise's listing priced 0 on the web: posted as free, and a refusal is said at the button", () => {
+    async function filled(which: 'Post Offer' | 'Post Need', price: string) {
+        await openManage();
+        const form = await openForm(which);
+        const input = within(form).getByLabelText('Add photo') as HTMLInputElement;
+        await act(async () => { fireEvent.change(input, { target: { files: [new File(['raw'], 'eggs.jpg', { type: 'image/jpeg' })] } }); });
+        await waitFor(() => expect(within(form).getByText('Photos (1/5)')).toBeInTheDocument());
+        fireEvent.change(within(form).getByPlaceholderText(which === 'Post Offer' ? 'e.g. Dozen fresh eggs' : 'e.g. Tend the chicken coop'), { target: { value: 'Duck eggs' } });
+        fireEvent.change(within(form).getByPlaceholderText('20'), { target: { value: price } });
+        return form;
+    }
+    const publish = (form: HTMLElement) => act(async () => { fireEvent.click(within(form).getByRole('button', { name: 'Publish Listing' })); });
+
+    for (const [which, spy] of [['Post Offer', 'treasuryPostOffer'], ['Post Need', 'treasuryPostNeed']] as const) {
+        for (const unit of ['fixed', 'hourly'] as const) {
+            it(`${which} at 0, ${unit}: sent to the node at 0, and the form closes`, async () => {
+                const post = vi.spyOn(api, spy).mockResolvedValue({ success: true, post: { id: 'p9' } } as any);
+                const form = await filled(which, '0');
+                fireEvent.change(unitSelect(form), { target: { value: unit } });
+                await publish(form);
+                expect(post).toHaveBeenCalledTimes(1);
+                expect(post).toHaveBeenCalledWith(ENT, expect.objectContaining({ title: 'Duck eggs', price_c: 0, priceType: unit }));
+                await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+            });
+        }
+    }
+
+    it('an Offer at 0 for each one: sent with how many there are', async () => {
+        node.features = { perItem: true };
+        const post = vi.spyOn(api, 'treasuryPostOffer').mockResolvedValue({ success: true, post: { id: 'p9' } } as any);
+        const form = await filled('Post Offer', '');
+        fireEvent.change(unitSelect(form), { target: { value: 'each' } });
+        fireEvent.change(form.querySelector('#treasury-post-price')!, { target: { value: '0' } });
+        fireEvent.change(within(form).getByTestId('per-item-count'), { target: { value: '12' } });
+        await publish(form);
+        expect(post).toHaveBeenCalledWith(ENT, expect.objectContaining({ price_c: 0, priceType: 'each', unitsLeft: 12 }));
+    });
+
+    for (const bad of ['abc', '-1', ' ']) {
+        it(`a price of "${bad}" is refused where the keeper is looking: under the price, right above the button`, async () => {
+            const post = vi.spyOn(api, 'treasuryPostOffer').mockResolvedValue({ success: true, post: { id: 'p9' } } as any);
+            const form = await filled('Post Offer', bad);
+            await publish(form);
+            expect(post).not.toHaveBeenCalled();
+            const said = within(form).getByRole('alert');
+            expect(said).toHaveTextContent('Please enter a valid credit amount');
+            const button = within(form).getByRole('button', { name: 'Publish Listing' });
+            expect(said.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+            expect(said.nextElementSibling).toBe(button.parentElement);
+        });
+    }
+
+    it("the node's own refusal is said there too", async () => {
+        vi.spyOn(api, 'treasuryPostOffer').mockRejectedValue(new Error('This enterprise is paused.'));
+        const form = await filled('Post Offer', '0');
+        await publish(form);
+        const said = await within(form).findByRole('alert');
+        expect(said).toHaveTextContent('This enterprise is paused.');
+        expect(said.nextElementSibling).toBe(within(form).getByRole('button', { name: 'Publish Listing' }).parentElement);
+    });
+});
+
 describe("a keeper releasing an enterprise's deal on the web: asked in the deal's own unit, the answer sent as its quantity", () => {
     const deal = (price_type: string, hours: number | null) => ({
         id: `d-${price_type}`, post_id: 'p1', post_title: 'Duck eggs', amount_c: 1875, price_type, hours, action_required: 'release', peer_callsign: 'Kofi',

@@ -24,8 +24,19 @@ export interface KeptPin {
 }
 
 /**
- * What is kept of the post being written: its kind, words, category, tags, price, photos and their focus, its pin, and the
- * forum topic it was made from.
+ * Who a post is for. A group whose id is '' is one that can't be named: what is kept says nothing of who it was for, so it is
+ * never read as Everyone, and the member is asked (pages/MapPage.tsx THE AUDIENCE).
+ */
+export interface PostAudience {
+    scope: 'public' | 'group';
+    /** The group, '' for Everyone. */
+    groupId: string;
+}
+export const EVERYONE: PostAudience = { scope: 'public', groupId: '' };
+
+/**
+ * What is kept of the post being written: its kind, words, who it is for, category, tags, price, photos and their focus, its
+ * pin, and the forum topic it was made from.
  */
 export interface KeptPost {
     type: 'offer' | 'need';
@@ -57,6 +68,8 @@ export interface KeptPost {
      * ({@link keptPostClosed}), as its ✕ takes the pin off the map.
      */
     pin: KeptPin | null;
+    /** Who it was being written for, so words meant for a group never come back in a form set to Everyone. */
+    audience: PostAudience;
 }
 
 /** The community and account a kept post belongs to. */
@@ -76,10 +89,16 @@ function keptPin(v: unknown): KeptPin | null {
     return { lat, lng, approximate: approximate === true };
 }
 
+/** Who a kept post was for, as read back: Everyone only when it says so; anything else is a group, named or not. */
+function keptAudience(v: unknown): PostAudience {
+    const { scope, groupId } = (v && typeof v === 'object' ? v : {}) as Record<string, unknown>;
+    return scope === 'public' ? EVERYONE : { scope: 'group', groupId: scope === 'group' && typeof groupId === 'string' ? groupId : '' };
+}
+
 /** What the member could change of a post, in one string: the same post written twice reads the same (its focus aside). */
 export function keptPostPrint(p: Omit<KeptPost, 'door' | 'focus'>): string {
     const pin = p.pin ? [p.pin.lat, p.pin.lng, p.pin.approximate] : null;
-    return JSON.stringify([p.type, p.title, p.description, p.category, p.tags, p.freeTags, p.credits, p.priceType, p.repeatable, p.cashAlsoNeeded, p.photos, pin]);
+    return JSON.stringify([p.type, p.title, p.description, p.category, p.tags, p.freeTags, p.credits, p.priceType, p.repeatable, p.cashAlsoNeeded, p.photos, pin, p.audience.scope, p.audience.groupId]);
 }
 
 /** Whether a post holds anything worth keeping: a title, words or a photo (the phone's isRestorableDraft). */
@@ -120,6 +139,7 @@ export function readComposerPost(author: string): KeptPost | null {
             door: p.door === true,
             topic: typeof p.topic === 'string' && p.topic ? p.topic : null,
             pin: keptPin(p.pin),
+            audience: keptAudience(p.audience),
         };
         return keptPostHasWords(post) ? post : null;
     } catch {

@@ -3700,8 +3700,6 @@
   "Couldn't load your transactions.": "無法載入你的交易紀錄。",
   "Couldn't update your balance.": "無法更新你的餘額。",
   "Loading…": "載入中…",
-  "✓ Sent {amount} Beans to {name}": "✓ 已傳送 {amount} 顆豆子給 {name}",
-  "✓ Sent {amount} Beans": "✓ 已傳送 {amount} 顆豆子",
   "Closed\u0004poll": "已結束",
   "Active\u0004poll": "進行中",
   "Closes in {n}h": "{n} 小時後結束",
@@ -4028,6 +4026,19 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "other": "清算中（剩餘 {n} 天）"
   },
+  "✓ Sent {amount} to {name}": "✓ 已傳送 {amount}給 {name}",
+  "✓ Sent {amount}": "✓ 已傳送 {amount}",
+  "Mark as done": "標記為完成",
+  "Mark this deal as done? It is free, so no Beans move.": "要將這筆交易標記為完成嗎？它是免費的，不會移轉任何豆子。",
+  "Mark {title} as done": "將「{title}」標記為完成",
+  "Mark as done ({n})|Mark as done ({n})": {
+    "other": "標記為完成（{n}）"
+  },
+  "Waiting on you: mark it done": "等待你：標記為完成",
+  "Waiting on {name} to mark it done": "等待 {name} 標記為完成",
+  "Waiting on them to mark it done": "等待對方標記為完成",
+  "Your community’s server didn’t answer, so we couldn’t confirm this. Look in Your deals before you try again: a second one is never made.": "你所在社群的伺服器沒有回應，因此我們無法確認。再次嘗試前請查看你的交易：絕不會產生第二筆。",
+  "✅ Mark as done": "✅ 標記為完成",
   "{name} paid: {title}": "{name} 已付：{title}",
   "The buyer paid: {title}": "買家已付：{title}",
   "Sent back: {title}": "已退回：{title}",

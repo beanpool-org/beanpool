@@ -7,6 +7,7 @@
  */
 
 import { useState, useEffect, useId, useLayoutEffect, useReducer, useRef } from 'react';
+import { t, tn } from '@beanpool/core';
 import { onSyncChange, type SyncState } from '../lib/sync';
 import { checkMembership } from '../lib/api';
 import { loadIdentity } from '../lib/identity';
@@ -17,11 +18,11 @@ import { shiftIntoViewport } from '../lib/keep-in-viewport';
 
 function formatTimeAgo(timestamp: number): string {
     const seconds = Math.floor((Date.now() - timestamp) / 1000);
-    if (seconds < 60) return `${seconds}s ago`;
+    if (seconds < 60) return tn(seconds, '{n}s ago', '{n}s ago');
     const minutes = Math.floor(seconds / 60);
-    if (minutes < 60) return `${minutes}m ago`;
+    if (minutes < 60) return t('{n}m ago', { n: minutes });
     const hours = Math.floor(minutes / 60);
-    return `${hours}h ago`;
+    return t('{n}h ago', { n: hours });
 }
 
 interface SyncStatusProps {
@@ -121,7 +122,7 @@ export function SyncStatus({ isMember: propIsMember, stacked, dotOnly }: SyncSta
 
         const startTimer = () => {
             if (!timer) {
-                timer = setInterval(() => setTick((t) => t + 1), 10000);
+                timer = setInterval(() => setTick((n) => n + 1), 10000);
             }
         };
 
@@ -136,7 +137,7 @@ export function SyncStatus({ isMember: propIsMember, stacked, dotOnly }: SyncSta
             if (document.hidden) {
                 stopTimer();
             } else {
-                setTick((t) => t + 1);
+                setTick((n) => n + 1);
                 startTimer();
             }
         };

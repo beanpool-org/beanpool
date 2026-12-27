@@ -3700,8 +3700,6 @@
   "Couldn't load your transactions.": "거래 내역을 불러오지 못했어요.",
   "Couldn't update your balance.": "잔액을 업데이트하지 못했어요.",
   "Loading…": "불러오는 중…",
-  "✓ Sent {amount} Beans to {name}": "✓ {name} 님에게 {amount} 콩을 보냈어요",
-  "✓ Sent {amount} Beans": "✓ {amount} 콩을 보냈어요",
   "Closed\u0004poll": "종료됨",
   "Active\u0004poll": "진행 중",
   "Closes in {n}h": "{n}시간 후 마감",
@@ -4028,6 +4026,19 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "other": "정리 진행 중 ({n}일 남음)"
   },
+  "✓ Sent {amount} to {name}": "✓ {name} 님에게 보냈어요: {amount}",
+  "✓ Sent {amount}": "✓ 보냈어요: {amount}",
+  "Mark as done": "완료로 표시",
+  "Mark this deal as done? It is free, so no Beans move.": "이 거래를 완료로 표시할까요? 무료라서 콩은 움직이지 않아요.",
+  "Mark {title} as done": "{title} 완료로 표시",
+  "Mark as done ({n})|Mark as done ({n})": {
+    "other": "완료로 표시 ({n})"
+  },
+  "Waiting on you: mark it done": "내 차례: 완료로 표시하기",
+  "Waiting on {name} to mark it done": "{name}님이 완료로 표시하기를 기다리는 중",
+  "Waiting on them to mark it done": "상대방이 완료로 표시하기를 기다리는 중",
+  "Your community’s server didn’t answer, so we couldn’t confirm this. Look in Your deals before you try again: a second one is never made.": "커뮤니티 서버가 응답하지 않아 확인할 수 없었어요. 다시 시도하기 전에 내 거래를 확인하세요: 두 번째 거래는 절대 만들어지지 않아요.",
+  "✅ Mark as done": "✅ 완료로 표시",
   "{name} paid: {title}": "{name}님이 지급: {title}",
   "The buyer paid: {title}": "구매자가 지급: {title}",
   "Sent back: {title}": "돌아옴: {title}",

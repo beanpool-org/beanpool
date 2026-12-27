@@ -3700,8 +3700,6 @@
   "Couldn't load your transactions.": "Không thể tải các giao dịch của bạn.",
   "Couldn't update your balance.": "Không thể cập nhật số dư của bạn.",
   "Loading…": "Đang tải…",
-  "✓ Sent {amount} Beans to {name}": "✓ Đã gửi {amount} đậu cho {name}",
-  "✓ Sent {amount} Beans": "✓ Đã gửi {amount} đậu",
   "Closed\u0004poll": "Đã đóng",
   "Active\u0004poll": "Đang mở",
   "Closes in {n}h": "Đóng sau {n} giờ",
@@ -4028,6 +4026,19 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "other": "Đang giải thể (còn {n} ngày)"
   },
+  "✓ Sent {amount} to {name}": "✓ Đã gửi {amount} cho {name}",
+  "✓ Sent {amount}": "✓ Đã gửi {amount}",
+  "Mark as done": "Đánh dấu đã xong",
+  "Mark this deal as done? It is free, so no Beans move.": "Đánh dấu giao dịch này là đã xong? Giao dịch miễn phí nên không có đậu nào được chuyển.",
+  "Mark {title} as done": "Đánh dấu {title} đã xong",
+  "Mark as done ({n})|Mark as done ({n})": {
+    "other": "Đánh dấu đã xong ({n})"
+  },
+  "Waiting on you: mark it done": "Đang đợi bạn: đánh dấu đã xong",
+  "Waiting on {name} to mark it done": "Đang chờ {name} đánh dấu đã xong",
+  "Waiting on them to mark it done": "Đang chờ họ đánh dấu đã xong",
+  "Your community’s server didn’t answer, so we couldn’t confirm this. Look in Your deals before you try again: a second one is never made.": "Máy chủ cộng đồng của bạn không phản hồi, nên chúng tôi chưa thể xác nhận. Hãy xem Giao dịch của bạn trước khi thử lại: không bao giờ tạo ra cái thứ hai.",
+  "✅ Mark as done": "✅ Đánh dấu đã xong",
   "{name} paid: {title}": "{name} đã trả: {title}",
   "The buyer paid: {title}": "Người mua đã trả: {title}",
   "Sent back: {title}": "Đã trả lại: {title}",

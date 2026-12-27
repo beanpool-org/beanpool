@@ -76,7 +76,7 @@ import {
     onLivePostChange, registerLivePostTie, heldPostTie, applyLivePostChange, liveChangeMark, replayLiveChanges, postFitsList,
     type ListFilter,
 } from '../lib/live-posts';
-import { dealAmountFor, eventCopyOf, aboutOfPost, chatAboutDrafts, feeOf, formatHundredths, isHundredths, parseHundredths } from '@beanpool/core';
+import { LOST_ANSWER_WORDS, dealAmountFor, eventCopyOf, aboutOfPost, chatAboutDrafts, feeOf, formatHundredths, isHundredths, parseHundredths } from '@beanpool/core';
 // A price for each one: the price box's lines (slice P2; its own lines so a parallel slice's edits to the import above do not meet these).
 import { calendarNoEventsComingUpText, calendarStartOneText, forumOn, perItemCard } from '@beanpool/core';
 import { ReadFailed } from '../components/ReadFailed';
@@ -100,6 +100,7 @@ import {
 } from '@beanpool/core';
 import { PerItemTakeUp } from '../components/PerItemTakeUp';
 // "Buy for {enterprise}": a keeper takes up a member's Offer priced for each one for the enterprise (stall slice 2).
+import { writeAnswerLost } from '../lib/lost-answer';
 import { PAY_NOW_WORDS, payNowShown, takeUpButtons, type TakeUpAnswer, type TakeUpButton } from '@beanpool/core';
 import { EnterpriseTakeUp } from '../components/EnterpriseTakeUp';
 import { PayNow } from '../components/PayNow';
@@ -218,6 +219,12 @@ function explainTradeError(err: unknown): string {
         return t('🌴 Holiday mode is on — turn it off in Settings before trading.');
     }
     return raw.replace(/^[A-Z_]+:\s*/, '');
+}
+
+// What Accept (and an Ask, or a standing take-up) says when it throws. A lost answer may be a deal that was made: never the
+// browser's "Failed to fetch", and the node refuses a second one (core LOST_ANSWER_WORDS.takeUp).
+function takeUpFailedWords(err: unknown): string {
+    return writeAnswerLost(err) ? t(LOST_ANSWER_WORDS.takeUp) : explainTradeError(err);
 }
 
 /** How long ago a listing was posted (the phone's post/[id].tsx getTimeAgo, the same words). */
@@ -2079,7 +2086,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                     if (open.transactionId) setSelectedTxId(open.transactionId);
                     afterDealStep();
                 } else {
-                    if (!giftSheetFor(err)) alert(explainTradeError(err));
+                    // An approval (a Need's author paying the helper) is not Accept: its words stay as they were.
+                    if (!giftSheetFor(err)) alert(approveTxId ? explainTradeError(err) : takeUpFailedWords(err));
+                    if (writeAnswerLost(err)) afterDealStep();
                 }
             } finally {
                 setAccepting(false);
@@ -2113,7 +2122,8 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                     if (open.transactionId) setSelectedTxId(open.transactionId);
                     afterDealStep();
                 } else {
-                    if (!giftSheetFor(err)) alert(explainTradeError(err));
+                    if (!giftSheetFor(err)) alert(takeUpFailedWords(err));
+                    if (writeAnswerLost(err)) afterDealStep();
                 }
             } finally {
                 setAccepting(false);
@@ -2165,7 +2175,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                     </p>
                     {!m.release && (
                         <p className="text-xs font-semibold text-amber-700 dark:text-amber-400">
-                            {t('⏳ Pending Release by {name}', { name: otherName })}
+                            {tx.amount_c === 0 ? t('Waiting on {name} to mark it done', { name: otherName }) : t('⏳ Pending Release by {name}', { name: otherName })}
                         </p>
                     )}
                     {m.release && (confirming ? (
@@ -2201,7 +2211,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     disabled={accepting || (asksTime && !(completeHoursValue > 0))}
                                     className="flex-1 py-2 rounded-lg font-bold text-bp-commit-on text-sm bg-bp-commit-fill hover:bg-bp-commit-hover disabled:opacity-60"
                                 >
-                                    {accepting ? t('Processing...') : t('Release Beans')}
+                                    {accepting ? t('Processing...') : tx.amount_c === 0 ? t(DEAL_WORDS.markDone) : t('Release Beans')}
                                 </button>
                             </div>
                         </div>
@@ -2216,7 +2226,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             disabled={accepting}
                             className="w-full py-2.5 rounded-lg font-bold text-bp-commit-on text-sm bg-bp-commit-fill hover:bg-bp-commit-hover disabled:opacity-60"
                         >
-                            {t('✅ Release Beans')}
+                            {tx.amount_c === 0 ? t(DEAL_WORDS.markDoneTick) : t('✅ Release Beans')}
                         </button>
                     ))}
                     {m.cancelHold && (
@@ -2455,7 +2465,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                      </p>
                                  )}
                                  <p className="text-xs text-nature-500 text-center mb-2 px-4 shadow-sm">
-                                     {t("Release the Beans when it's done.")}
+                                     {held_c === 0 ? t('Waiting on you: mark it done') : t("Release the Beans when it's done.")}
                                  </p>
                                  {selectedPost.type === 'offer' && !!selectedPost.repeatable && (
                                      <p className="text-xs text-nature-500 text-center -mt-1 mb-2 px-4">
@@ -2541,7 +2551,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                          : 'bg-bp-commit-fill hover:bg-bp-commit-hover'
                                                  }`}
                                              >
-                                                 {accepting ? t('Processing...') : t('Release Beans')}
+                                                 {accepting ? t('Processing...') : held_c === 0 ? t(DEAL_WORDS.markDone) : t('Release Beans')}
                                              </button>
                                          </div>
                                      </div>
@@ -2559,7 +2569,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                              accepting ? 'bg-bp-commit-fill cursor-not-allowed opacity-60' : 'bg-bp-commit-fill hover:bg-bp-commit-hover'
                                          }`}
                                      >
-                                         {accepting ? t('Processing...') : t('✅ Release Beans')}
+                                         {accepting ? t('Processing...') : held_c === 0 ? t(DEAL_WORDS.markDoneTick) : t('✅ Release Beans')}
                                      </button>
                                  )}
                              </>
@@ -2572,7 +2582,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                      </p>
                                  )}
                                  <p className="text-amber-700 dark:text-amber-400 text-sm font-semibold text-center mt-2 mb-2">
-                                     {t('⏳ Pending Release by {name}', { name: targetPeerCallsign })}
+                                     {held_c === 0 ? t('Waiting on {name} to mark it done', { name: targetPeerCallsign }) : t('⏳ Pending Release by {name}', { name: targetPeerCallsign })}
                                  </p>
                                  <p className="text-xs text-nature-500 text-center mb-2 px-4 shadow-sm">
                                      {helperWaitingLine(held_c, targetPeerCallsign)}
@@ -2952,7 +2962,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                     refresh();
                                                     onRefreshTransactions?.();
                                                 } else {
-                                                    if (!giftSheetFor(err)) alert(explainTradeError(err));
+                                                    if (!giftSheetFor(err)) alert(takeUpFailedWords(err));
+                                                    // It may have been made: read the deals so the page shows it if it was.
+                                                    if (writeAnswerLost(err)) { refresh(); onRefreshTransactions?.(); }
                                                 }
                                             } finally {
                                                 setAccepting(false);

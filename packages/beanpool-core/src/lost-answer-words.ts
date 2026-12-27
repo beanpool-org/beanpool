@@ -24,6 +24,12 @@ export const LOST_ANSWER_WORDS = {
      * event, which shows what was saved.
      */
     eventEdit: word('Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.'),
+    /**
+     * Accept (POST /api/marketplace/posts/accept) and Ask (…/request): the node refuses a second deal by the same member on
+     * the listing (`deal_open`, apps/server engine/escrow.ts) and answers a waiting request with itself, so pressing again
+     * never makes a second one.
+     */
+    takeUp: word('Your community’s server didn’t answer, so we couldn’t confirm this. Look in Your deals before you try again: a second one is never made.'),
 } as const;
 
 /**

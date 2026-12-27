@@ -4794,5 +4794,12 @@
   "↑ Sent to {name}": "↑ 已发给 {name}",
   "↓ Received from {name}": "↓ 已收到 {name} 的付款",
   "an enterprise": "一家企业",
-  "Unknown\u0004a host with no name": "未知"
+  "Unknown\u0004a host with no name": "未知",
+  "Online\u0004sync": "在线",
+  "Offline\u0004sync": "离线",
+  "Guest": "访客",
+  "{n}s ago|{n}s ago": {
+    "other": "{n}秒前"
+  },
+  "{state}, last synced {ago}": "{state}，上次同步于 {ago}"
 }

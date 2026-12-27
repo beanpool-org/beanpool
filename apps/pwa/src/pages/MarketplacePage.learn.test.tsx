@@ -196,7 +196,7 @@ describe('the Market reads nothing about Local knowledge', () => {
     it('has the same six pills: no Learn pill', async () => {
         await openMarket({ onNavigate: vi.fn() });
         const pills = within6();
-        expect(pills).toEqual(['All', '★ For You', '🟢 Offers', '🟠 Needs', 'Events', '🗳️ Polls']);
+        expect(pills).toEqual(['All', '★ For You', 'Offers', 'Needs', 'Events', 'Polls']);
     });
 
     function within6(): string[] {

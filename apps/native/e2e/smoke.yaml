@@ -46,14 +46,14 @@ appId: org.beanpool.pillar
     id: "page-title-ledger"
     text: "Ledger"
 
-# Bean sheet: the balance info sheet off the Ledger tab's Wallet view.
+# Credit sheet: what the balance's ⓘ opens on the Ledger tab's Wallet view ("Your Beans and your credit line").
 - tapOn:
     id: "ledger-wallet-tab"
 - tapOn:
     id: "bean-sheet-open"
 - assertVisible:
-    id: "bean-sheet"
+    id: "credit-sheet"
 - tapOn:
-    id: "bean-sheet-close"
+    id: "credit-sheet-close"
 - assertNotVisible:
-    id: "bean-sheet"
+    id: "credit-sheet"

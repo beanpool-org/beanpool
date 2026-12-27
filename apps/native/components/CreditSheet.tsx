@@ -104,6 +104,7 @@ export function CreditSheet({ visible, answer, earning, colors, set, onClose, on
                             onPress={onClose}
                             hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                             style={s.close}
+                            testID="credit-sheet-close"
                         >
                             <Text style={{ fontSize: 16, color: colors.text.muted }}>✕</Text>
                         </Pressable>

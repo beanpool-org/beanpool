@@ -63,11 +63,11 @@ title fails the run, not just a missing element), then opens and closes the Ledg
   for this suite; no visual change. Map has no `PageTitle` (its own header UI is
   protected — `map.tsx` is off-limits), so it's asserted via the existing "Recenter map"
   button's `accessibilityLabel` instead.
-- **Bean sheet:** the balance info sheet reachable from Ledger → Wallet → the ⓘ next to
-  "YOUR BALANCE" (`BalanceInfoModal`, titled "Available Balance"). Added `testID`s:
-  `ledger-wallet-tab`, `bean-sheet-open` on the ⓘ button, and a generic `testID` /
-  `${testID}-close` pair on the shared `InfoModal` component (used by every info sheet,
-  not just this one) that `BalanceInfoModal` sets to `bean-sheet`.
+- **Credit sheet:** Ledger → Wallet → the ⓘ next to "YOUR BALANCE" opens "Your Beans and
+  your credit line" (`CreditSheet`). `testID`s: `ledger-wallet-tab`, `bean-sheet-open` on
+  the ⓘ button, `credit-sheet` and `credit-sheet-close` on the sheet. With no figures on
+  the phone yet (a new device that can't reach its community) the ⓘ opens the guide's
+  credit-line page instead, so run this against a community that answers.
 - **Cold start:** the flow waits (`extendedWaitUntil`, 90s) for the Home tab before
   interacting. On a loaded dev machine, Maestro's own UI-automation overhead measurably
   slows the JS engine's cold start — over 30s from "Activity displayed" to

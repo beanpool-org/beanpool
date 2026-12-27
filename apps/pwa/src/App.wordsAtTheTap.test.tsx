@@ -125,7 +125,7 @@ describe('before the tap', () => {
         render(<App />);
         fireEvent.click(await screen.findByText('Home: Show my 12 words'));
         await screen.findByTestId('way-back-screen');
-        expect(screen.getByRole('heading', { name: 'Your way back in' })).toHaveFocus();
+        await waitFor(() => expect(screen.getByRole('heading', { name: 'Your way back in' })).toHaveFocus());
         expect(handed.words).toBe(0);
         expect(everywhere()).toEqual(NOWHERE);
     });

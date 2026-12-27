@@ -62,7 +62,7 @@ async function settings() {
 }
 
 describe('every place says the same of the same answers', () => {
-    const LISTS = [[], ['google'], ['google', 'apple'], null] as const;
+    const LISTS: ReadonlyArray<readonly string[] | null> = [[], ['google'], ['google', 'apple'], null];
     const ROWS = ([true, false, undefined, null] as const).flatMap((said) => LISTS.flatMap((list) => (['words', 'covered'] as const).flatMap((linked) =>
         (['no', 'just now', 'not heard yet'] as const).map((here) => ({ said, list, linked, here })))))
         // One table answers both: a list that came names a sign-in exactly where Home says one is linked.
@@ -147,7 +147,7 @@ describe('what counts as an answer', () => {
         expect((await readWayBack(me)).kind).toBe(expected);
     });
 
-    it.each([['silent', 'fails'], ['never', 'never comes']] as const)('an answer that is %s (%s) is not known after its bound: nobody warns, nobody says it is kept', async (how) => {
+    it.each([{ how: 'silent', says: 'fails' }, { how: 'never', says: 'never comes' }] as const)('an answer that $says is not known after its bound: nobody warns, nobody says it is kept', async ({ how }) => {
         node.home = how;
         node.list = how;
         vi.useFakeTimers();

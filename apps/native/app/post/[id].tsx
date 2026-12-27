@@ -1939,7 +1939,7 @@ function PostDetailModal() {
                                     </Text>
                                 )}
                                 <Text style={{ color: colors.text.secondary, fontSize: 11, textAlign: 'center', marginBottom: post.type === 'offer' && !!post.repeatable ? 4 : 12, paddingHorizontal: 16 }}>
-                                    {held_c === 0 ? t(DEAL_WORDS.free) : t("Release the Beans when it's done.")}
+                                    {held_c === 0 ? t('Waiting on you: mark it done') : t("Release the Beans when it's done.")}
                                 </Text>
                                 {post.type === 'offer' && !!post.repeatable && (
                                     <Text style={{ color: colors.text.secondary, fontSize: 11, textAlign: 'center', marginBottom: 12, paddingHorizontal: 16 }}>

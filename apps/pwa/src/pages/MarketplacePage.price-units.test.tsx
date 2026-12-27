@@ -350,6 +350,11 @@ describe('what is held, and how much: never said where nothing is, never a figur
         await openListing(post, [dealOn(post.id, { amount_c: 0, buyerPublicKey: ME, sellerPublicKey: 'david-pk' })]);
         expect(screen.getByTestId('taker-line').textContent).toBe('✅ You took this up on 24 Oct');
         expect(document.body.textContent).not.toMatch(/held in trust/i);
+        // It says whose step it is; that no Beans move is the confirm box's answer, said once (review of #3535).
+        expect(screen.getByText('Waiting on you: mark it done')).toBeInTheDocument();
+        expect(screen.queryAllByText(FREE)).toHaveLength(0);
+        fireEvent.click(screen.getByRole('button', { name: '✅ Mark as done' }));
+        expect(screen.getAllByText(FREE)).toHaveLength(1);
     });
 
     it("the yes to a free request is \"Approve\", to a paid one \"Approve and hold in trust\"", async () => {

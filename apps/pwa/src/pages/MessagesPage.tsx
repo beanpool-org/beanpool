@@ -2905,7 +2905,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                         {heldChipLine(pendingTx.amount_c)}
                                     </div>
                                     <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                                        {pendingTx.amount_c === 0 ? t(DEAL_WORDS.free) : isBuyer ? t('Release the Beans once you receive your items.') : t('Waiting for the buyer to release the Beans.')}
+                                        {pendingTx.amount_c === 0 ? t('Waiting on you: mark it done') : isBuyer ? t('Release the Beans once you receive your items.') : t('Waiting for the buyer to release the Beans.')}
                                     </div>
                                 </div>
                                 {isBuyer ? (

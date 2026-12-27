@@ -2465,7 +2465,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                      </p>
                                  )}
                                  <p className="text-xs text-nature-500 text-center mb-2 px-4 shadow-sm">
-                                     {held_c === 0 ? t(DEAL_WORDS.free) : t("Release the Beans when it's done.")}
+                                     {held_c === 0 ? t('Waiting on you: mark it done') : t("Release the Beans when it's done.")}
                                  </p>
                                  {selectedPost.type === 'offer' && !!selectedPost.repeatable && (
                                      <p className="text-xs text-nature-500 text-center -mt-1 mb-2 px-4">

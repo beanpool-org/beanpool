@@ -1173,6 +1173,11 @@ describe('what is held, and how much: never said where nothing is, never a figur
         await open(listing({ price_c: 0, status: 'pending' }));
         expect(text('taker-line')).toBe('✅ You took this up on 24 Oct');
         expect(host.textContent).not.toMatch(/held in trust/i);
+        // It says whose step it is; that no Beans move is the confirm box's answer, said once (review of #3535).
+        expect(host.textContent).toContain('Waiting on you: mark it done');
+        expect(host.textContent!.split(FREE)).toHaveLength(1);
+        await press(host, '✅ Mark as done');
+        expect(host.textContent!.split(FREE)).toHaveLength(2);
     });
 });
 

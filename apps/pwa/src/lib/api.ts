@@ -875,8 +875,10 @@ export async function signedFetchAt(
 ): Promise<Response> {
     await refuseIfNodeTooOld(community);
     const signed = await signedHeaders(method, path, bodyString, identity.privateKey, identity.publicKey, community);
-    if (method === 'GET') return fetch(`${community}${path}`, { method, headers: { ...crossOriginLanguageHeaders(), ...signed }, cache: 'no-cache' });
-    return writeSaid(fetch(`${community}${path}`, { method, headers: { 'Content-Type': 'application/json', ...crossOriginLanguageHeaders(), ...signed }, body: bodyString }));
+    const asked = fetch(`${community}${path}`, method === 'GET'
+        ? { method, headers: { ...crossOriginLanguageHeaders(), ...signed }, cache: 'no-cache' }
+        : { method, headers: { 'Content-Type': 'application/json', ...crossOriginLanguageHeaders(), ...signed }, body: bodyString });
+    return method === 'GET' ? asked : writeSaid(asked);
 }
 
 /**

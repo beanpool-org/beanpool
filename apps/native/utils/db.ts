@@ -47,7 +47,7 @@ import { isOwnEmptyRequest } from '@beanpool/core';
 import { archetypeIsAfter, archetypeIsNewer, eventCopyColumn, mayChooseLongPolls, POLL_BALLOT_SEALED, POLL_NEXT_START_PATH, pollNextStartMs, reportKind, t, requestAfterOwnLine, requestAfterRead, freeTagsOf, listingFreeTags, postTagsOf, storedFreeTags, COUNTS_AS_UNREAD_SQL, countsAsUnreadSql, NOTIFY_WAITING_DAYS, type PinDays } from '@beanpool/core';
 import { dealAction } from './deal-rows';
 import { busyError, dealChatLine, disputeRulingLine, isPersonAccount, personAccountSql, isBusyAnswer, isBusyStatus, refusalTextOf, retryAfterMs, waitBeforeRetry } from '@beanpool/core';
-import { hundredthsAsDecimalText, isHundredths, perItemOf, type TakeUpBody, type TakeUpEnterprise } from '@beanpool/core';
+import { heldDealsByPeer, hundredthsAsDecimalText, isHundredths, perItemOf, type TakeUpBody, type TakeUpEnterprise } from '@beanpool/core';
 import { photoFocusList, storedPhotoFocus } from '@beanpool/core';
 import { friendRemovalNoneThere, LOST_ANSWER_WORDS } from '@beanpool/core';
 // A write's lost answer, read by one rule on the phone (a friend's removal: removeFriendOnNode).
@@ -1956,7 +1956,6 @@ export async function getConversations(myPubkey: string) {
                    p.status,
                    c.post_status
                ) as postStatus,
-               COALESCE(p.price_c, c.post_price_c) as postPrice_c,
                COALESCE(p.photos, c.post_photo) as postPhotos,
                m.ciphertext as lastMessage, m.nonce as lastNonce, m.type as lastMsgType, m.system_type as lastSysType, m.metadata as lastMetadata,
                m.id as lastId, m.author_pubkey as lastAuthor, MAX(m.timestamp) as timestamp,
@@ -1975,7 +1974,6 @@ export async function getConversations(myPubkey: string) {
          AND ${countsAsUnreadSql('msg')}
         ) as unreadCount,
         mt.id as pendingTxId,
-        mt.amount_c as pendingAmount_c,
         mt.buyer_pubkey as txBuyerPubkey,
         mt.seller_pubkey as txSellerPubkey,
         -- Has the current user already left a review for this post's trade?
@@ -2011,6 +2009,13 @@ export async function getConversations(myPubkey: string) {
         ORDER BY timestamp DESC
     `, [myPubkey, myPubkey, myPubkey, myPubkey, myPubkey, myPubkey, myPubkey, myPubkey, myPubkey, myPubkey]);
     
+    // What this member holds in trust with each person, for the Beans sorts and the search by listing title (core
+    // heldDealsByPeer, the web's rule too): by person, as a chat names no listing.
+    const heldByPeer = heldDealsByPeer(await database.getAllAsync<any>(`
+        SELECT buyer_pubkey as buyerPublicKey, seller_pubkey as sellerPublicKey, status, standing_id as standingId, amount_c, post_title as postTitle
+        FROM marketplace_transactions WHERE status = 'pending' AND (buyer_pubkey = ? OR seller_pubkey = ?) ORDER BY created_at DESC
+    `, [myPubkey, myPubkey]), myPubkey);
+
     // Pre-load identity so encrypted DM previews can be decrypted below.
     const previewIdentity = await loadIdentity();
     // A DM's newest line opens under the key this phone pinned for it (utils/dm-peer-pins.ts), as its thread does: never
@@ -2087,6 +2092,9 @@ export async function getConversations(myPubkey: string) {
 
         const isPayer = row.txBuyerPubkey === myPubkey;
         const isPayee = row.txSellerPubkey === myPubkey;
+        // A DM's other person under each key the chat lists them by (a re-key keeps the one before until a send).
+        const held = isDmType(row.convType) ? dmPeerKeys(row.otherKeys).flatMap((key) => heldByPeer.get(key) ?? []) : [];
+        const pending_c = held.reduce((sum, h) => sum + h.beans_c, 0);
 
         let parsedRequest = undefined;
         if (row.request) {
@@ -2110,7 +2118,6 @@ export async function getConversations(myPubkey: string) {
             postId: row.post_id,
             postTitle: row.postTitle,
             postStatus: row.postStatus,
-            postPrice_c: isHundredths(row.postPrice_c) ? row.postPrice_c : null,
             postPhoto,
             type: row.convType || 'dm',
             // No card held for the other member (a community that says `membersOnDemand`, before the cycle that fetches
@@ -2141,7 +2148,9 @@ export async function getConversations(myPubkey: string) {
             // Escrow role metadata for "Action Required" section
             isPayer,
             isPayee,
-            pendingAmount_c: isHundredths(row.pendingAmount_c) && row.pendingAmount_c > 0 ? row.pendingAmount_c : null,
+            pendingAmount_c: isHundredths(pending_c) && pending_c > 0 ? pending_c : null,
+            // The titles of those deals' listings, for the search (never drawn on the row).
+            dealTitles: held.flatMap((h) => h.titles),
             pendingTxId: row.pendingTxId || null,
             hasRated: row.hasRated > 0,
             dealCount: row.dealCount || 0,

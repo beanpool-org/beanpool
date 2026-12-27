@@ -112,7 +112,7 @@ describe('Messages with members on demand', () => {
 
     it('New DM: the people already talked to, then a search the node answers; never the whole directory', async () => {
         render(<MessagesPage identity={identity} />);
-        await act(async () => { fireEvent.click(await screen.findByRole('button', { name: /New DM/ })); });
+        await act(async () => { fireEvent.click(await screen.findByRole('button', { name: 'New message' })); });
         const recents = await screen.findByTestId('new-message-recents');
         expect(recents).toHaveTextContent('Bob');
         expect(recents).not.toHaveTextContent('Blocked');
@@ -147,7 +147,7 @@ describe('Messages with members on demand', () => {
         const friend = (publicKey: string, callsign: string) => ({ publicKey, callsign, addedAt: '2026-09-01T00:00:00Z', isGuardian: false, avatarUrl: null });
         vi.mocked(getFriends).mockResolvedValue([friend(CLEO, 'Cleo'), friend(BOB, 'Bob'), friend(BLOCKED, 'Blocked'), friend(DOV, 'Dov')]);
         render(<MessagesPage identity={identity} />);
-        await act(async () => { fireEvent.click(await screen.findByRole('button', { name: /New DM/ })); });
+        await act(async () => { fireEvent.click(await screen.findByRole('button', { name: 'New message' })); });
         const friends = await screen.findByTestId('new-message-friends');
         expect(getFriends).toHaveBeenCalledWith(ME);
         expect([...friends.querySelectorAll('[data-testid="dm-pick"]')].map(b => b.textContent))
@@ -165,7 +165,7 @@ describe('Messages with members on demand', () => {
     it("New DM: a friends list that couldn't be read says so; the search and the people talked to still work", async () => {
         vi.mocked(getFriends).mockRejectedValue(new TypeError('Failed to fetch'));
         render(<MessagesPage identity={identity} />);
-        await act(async () => { fireEvent.click(await screen.findByRole('button', { name: /New DM/ })); });
+        await act(async () => { fireEvent.click(await screen.findByRole('button', { name: 'New message' })); });
         expect(await screen.findByTestId('new-message-friends-failed')).toHaveTextContent("Couldn't load your friends just now.");
         expect(screen.getByTestId('new-message-recents')).toHaveTextContent('Bob');
         expect(screen.getByLabelText('Find someone by name')).toBeInTheDocument();
@@ -207,12 +207,12 @@ describe('Messages with members on demand', () => {
 
     it('an offline start on a community that said yes before still asks, never reads the whole directory (N2)', async () => {
         const first = render(<MessagesPage identity={identity} />);
-        await first.findByRole('button', { name: /New DM/ });
+        await first.findByRole('button', { name: 'New message' });
         await waitFor(() => expect(localStorage.getItem(`bp_members_on_demand:${window.location.origin}`)).toBe('1'));
         first.unmount();
         info.value = new TypeError('Failed to fetch');
         render(<MessagesPage identity={identity} />);
-        await act(async () => { fireEvent.click(await screen.findByRole('button', { name: /New DM/ })); });
+        await act(async () => { fireEvent.click(await screen.findByRole('button', { name: 'New message' })); });
         expect(await screen.findByTestId('new-message-recents')).toHaveTextContent('Bob');
         expect(screen.getByLabelText('Find someone by name')).toBeInTheDocument();
         expect(getMembers).not.toHaveBeenCalled();
@@ -222,7 +222,7 @@ describe('Messages with members on demand', () => {
         info.value = { profile: 'local', features: {} };
         render(<MessagesPage identity={identity} />);
         await waitFor(() => expect(getMembers).toHaveBeenCalled());
-        await act(async () => { fireEvent.click(await screen.findByRole('button', { name: /New DM/ })); });
+        await act(async () => { fireEvent.click(await screen.findByRole('button', { name: 'New message' })); });
         await screen.findByText('Choose someone to message:');
         expect(screen.getByText('Cleo')).toBeInTheDocument();
         expect(screen.queryByTestId('new-message-on-demand')).toBeNull();

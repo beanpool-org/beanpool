@@ -26,6 +26,7 @@ import { KNOCK_ROW_EVENT } from './lib/yes-bell';
 import { goToNoticeTarget } from './components/NeedsYouIcons';
 import { TELL_ME_WORDS } from './lib/web-push';
 import { setTitleUnread } from './lib/page-words';
+import type { ConversationTab } from './lib/conversation-tabs';
 import { useOwnAvatar } from './lib/useOwnAvatar';
 import { WelcomePage } from './pages/WelcomePage';
 import { GuestLobby } from './pages/GuestLobby';
@@ -385,6 +386,10 @@ export function App() {
     // with the flag, as openForumTopic is (ChatTabPage keeps it only while that Forum stays picked).
     const [forumDoor, setForumDoor] = useState<ForumDoor | null>(null);
     useEffect(() => { if (activeTab !== 'messages') { setOpenChatForum(false); setOpenForumTopic(null); setForumDoor(null); } }, [activeTab]);
+    // The Chat list's pane a way in names (`messages-groups`: the "your groups" rows; `messages-requests`: a request notice;
+    // `messages`: the unread row), taken once by MessagesPage.
+    const [openChatPane, setOpenChatPane] = useState<ConversationTab | null>(null);
+    useEffect(() => { if (activeTab !== 'messages') setOpenChatPane(null); }, [activeTab]);
     // Learn's "🫘 Thank {name}" (K8), and an enterprise's Send Beans (stall slice 3): the Ledger's Send form opens with the
     // recipient and the note filled in, taken once.
     const [ledgerSend, setLedgerSend] = useState<LedgerSendStart | null>(null);
@@ -802,9 +807,17 @@ export function App() {
             setOpenChatForum(true);
             return;
         }
+        // The Chat tab on its Groups pane (the "your groups" rows), or on its requests (a request notice).
+        if (tab === 'messages-groups' || tab === 'messages-requests') {
+            setActiveTab('messages');
+            setChatNavNonce(n => n + 1);
+            setOpenChatPane(tab === 'messages-groups' ? 'groups' : 'requests');
+            return;
+        }
         setActiveTab(tab as Tab);
         if (tab === 'messages') setChatNavNonce(n => n + 1);
         if (tab === 'messages' && contextId) setOpenConversationId(contextId);
+        else if (tab === 'messages') setOpenChatPane('messages');
         if (tab === 'marketplace' && contextId) { setOpenMarketPostSaysWhy(true); setOpenMarketPostId(contextId); setOpenMarketTxId(txId ?? null); }
         // An item a door opened from another tab: its Back returns there. Any other open of the Market has none: a bell row or a
         // web push tapped on the Map is its own door, and never takes the composer's way back (only an Edit's Save does,
@@ -1834,6 +1847,8 @@ export function App() {
                                     onComposer={openComposerFromTool}
                                     onForumOpened={() => { setOpenChatForum(false); setOpenForumTopic(null); setForumDoor(null); }}
                                     onConversationOpened={() => setOpenConversationId(null)}
+                                    openPane={openChatPane}
+                                    onPaneOpened={() => setOpenChatPane(null)}
                                     onNavigate={(tab, ctxId, txId) => navigateToTab(tab, ctxId, txId)}
                                     onOpenProfile={(pubkey) => setOpenProfilePubkey(pubkey)}
                                 />

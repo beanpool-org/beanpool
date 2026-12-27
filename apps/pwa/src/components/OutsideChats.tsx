@@ -9,9 +9,9 @@
  * sendOutsideChange). A tap on a line of theirs offers Report message in every state of the chat, a request's included (design
  * §3.5: Accept, Decline, Report; lib/outside-mail.ts reportOutsideLine). One rule, the phone's too: core outsideLineActions.
  */
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import {
-    ACROSS_FIRST_LINE_NOTE, OUTSIDE_LINE_TEXT_MAX, OUTSIDE_REACTIONS, OUTSIDE_WRITES_STAY_THERE, acrossFirstLineNoteUnder, outsideLineActions, outsideLineShown, t,
+    ACROSS_FIRST_LINE_NOTE, OUTSIDE_LINE_TEXT_MAX, OUTSIDE_REACTIONS, OUTSIDE_WRITES_STAY_THERE, acrossFirstLineNoteUnder, outsideLineActions, outsideLineShown, rowTime, t,
     type OutsideChange, type OutsideChangeKind,
 } from '@beanpool/core';
 import { blockUser } from '../lib/blocklist';
@@ -72,19 +72,25 @@ function stateWords(state: OutsideLineState | null): string | null {
 }
 
 /** A chat in the list: their name, their community on its own line, the newest line. */
-export function OutsideChatRow({ chat, onOpen }: { chat: OutsideChat; onOpen: () => void }) {
+export function OutsideChatRow({ chat, face, onOpen }: { chat: OutsideChat; face?: ReactNode; onOpen: () => void }) {
     return (
         <button type="button" data-testid="outside-chat-row" onClick={onOpen} style={{
-            display: 'block', width: '100%', textAlign: 'left', padding: '0.75rem 1rem', minHeight: '44px', background: 'none', border: 'none',
-            color: 'var(--text-primary)', font: 'inherit', cursor: 'pointer',
+            display: 'flex', alignItems: 'center', gap: '0.75rem', width: '100%', textAlign: 'left', padding: '0.5rem 1rem', minHeight: '44px',
+            background: 'none', border: 'none', color: 'var(--text-primary)', font: 'inherit', cursor: 'pointer',
         }}>
-            <span style={{ display: 'block', fontWeight: 600, fontSize: '0.95rem', ...wrap }}>{outsideName(chat)}</span>
-            <span data-testid="outside-chat-row-home" style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-secondary)', ...wrap }}>
-                <span aria-hidden="true">🌐 </span>{chat.peerHome}
+            {face}
+            <span style={{ flex: 1, minWidth: 0 }}>
+                <span style={{ display: 'flex', alignItems: 'baseline', gap: '0.4rem' }}>
+                    <span style={{ minWidth: 0, fontWeight: 600, fontSize: '0.95rem', ...wrap }}>{outsideName(chat)}</span>
+                    <span data-testid="chat-row-time" style={{ marginLeft: 'auto', flexShrink: 0, fontSize: '0.75rem', color: 'var(--text-muted)' }}>{rowTime(new Date(chat.lastAt ?? chat.updatedAt).toISOString())}</span>
+                </span>
+                <span data-testid="outside-chat-row-home" style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-secondary)', ...wrap }}>
+                    <span aria-hidden="true">🌐 </span>{chat.peerHome}
+                </span>
+                {chat.lastText && (
+                    <span style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{chat.lastText}</span>
+                )}
             </span>
-            {chat.lastText && (
-                <span style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{chat.lastText}</span>
-            )}
         </button>
     );
 }

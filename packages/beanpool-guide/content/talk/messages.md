@@ -22,7 +22,9 @@ Chats that belong to a group, an enterprise or an event are under **Groups**, no
 - On the phone, a chat with a deal that needs you has the same tag under the name as in the web app (below): **Action Required (2)**, or **Release Beans (2)** when every one of them is Beans of yours to release. A chat where you only have a finished deal to rate says **Review Needed**.
 - On the phone, if unread messages wait in another community you keep, a line at the top of **Chat** shows them (such as "3 new messages in Castlemaine · Switch"). Tap it to switch to that community's **Chat**. An event chat's messages there are not in that line: they are on the event's own row, under **Groups**. The count also shows on the BeanPool sheet beside that community.
 
-In the web app this is the **Chat** tab. It lists all your chats, groups' and events' too, with **All**, **Transactions**, **Direct** and **Groups** at the top, and it has no search or filter. A chat with a deal that needs you has a tag under the name, **Action Required (2)**, or **Release Beans (2)** when every one of them is Beans of yours to release. It counts only the deals where the next step is yours: Beans of yours held in trust, or a request on your listing waiting for your answer. A deal where you are the one being paid adds nothing to it. A chat with a finished deal you haven't rated also says **Action Needed: Review Partner**.
+In the web app this is the **Chat** tab, with **Messages** and **Groups** at the top, as on the phone. **Messages** has one row of tools: **Search**, the filter button (the same choices as on the phone), **Contacts** (or **Import contacts**) and **New message**.
+
+Each chat shows the time of its last message and how many you haven't read. Under the name it says what the last message was, such as **📷 Photo**, **🎤 Voice message** or **Message**; the words themselves are in the chat. A chat with a deal that needs you says **Action Required (2)** there instead, or **Release Beans (2)** when every one of them is Beans of yours to release. It counts only the deals where the next step is yours: Beans of yours held in trust, or a request on your listing waiting for your answer. A deal where you are the one being paid adds nothing to it. With no such step, a chat with a finished deal you haven't rated says **Action Needed: Review Partner**.
 
 At the top of a chat with one person, tapping their name opens their profile (an enterprise's page for an enterprise), on the phone and the web.
 
@@ -46,7 +48,7 @@ When you are paying for just one deal in the chat, it is in the bar above the me
 - From the members list: **Chat**, then **People**, and tap 💬 next to a member's name in **Community** or **Friends**.
 - From a post: tap **Message** and the person's name.
 
-In the web app, use **Message** on their profile, 💬 on their row under **People**, **✉️ New DM**, or the **💬 Message** button on a post.
+In the web app, use **Message** on their profile, 💬 on their row under **People**, the **New message** button in **Chat** (the pencil), or the **💬 Message** button on a post.
 
 ## Sending
 

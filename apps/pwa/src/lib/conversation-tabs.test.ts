@@ -3,20 +3,20 @@ import { inConversationTab, groupsUnreadCount, isMutedNow } from './conversation
 
 const NOW = new Date('2026-10-16T00:00:00Z');
 
-describe('conversation-tabs: the Messages chips (Groups as the phone\'s Talk → Groups)', () => {
-    it('each chat other than under All sits under one chip only', () => {
+describe('conversation-tabs: the panes (Messages and Groups, as the phone\'s Talk)', () => {
+    it('each chat sits in one pane only, a listing\'s chat with Messages', () => {
         const dm = { type: 'dm' as const };
         const trade = { type: 'dm' as const, postId: 'post-1' };
         const group = { type: 'group_thread' as const };
         const event = { type: 'event_thread' as const, postId: 'evt-1' };
         const enterprise = { type: 'enterprise_thread' as any };
-        const where = (c: any) => (['transactions', 'direct', 'groups'] as const).filter(tab => inConversationTab(c, tab));
-        expect(where(dm)).toEqual(['direct']);
-        expect(where(trade)).toEqual(['transactions']);
+        const where = (c: any) => (['messages', 'groups'] as const).filter(tab => inConversationTab(c, tab));
+        expect(where(dm)).toEqual(['messages']);
+        expect(where(trade)).toEqual(['messages']);
         expect(where(group)).toEqual(['groups']);
         expect(where(event)).toEqual(['groups']);
         expect(where(enterprise)).toEqual(['groups']);
-        for (const c of [dm, trade, group, event, enterprise]) expect(inConversationTab(c, 'all')).toBe(true);
+        for (const c of [dm, trade, group, event, enterprise]) expect(inConversationTab(c, 'requests')).toBe(false);
     });
 
     it("the Groups count adds the group chats' unread lines, but not a muted chat's (the phone's rule) nor a DM's", () => {

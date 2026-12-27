@@ -12,9 +12,7 @@ Tu línea de crédito te permite gastar más frijoles de los que tienes y pasar 
 
 ## Dónde verla
 
-En el **Registro**, arriba, una tarjeta muestra dónde te encuentras. Dos frases dan los totales, por ejemplo "Debes 50 frijoles" y "Puedes gastar 450 más de tu línea de crédito de 500."
-
-Debajo hay una barra, de colores como un arcoíris:
+En el **Registro**, arriba, una tarjeta muestra **Tu saldo** como una barra de colores como un arcoíris. Está encima de las dos pestañas:
 
 - el punto es donde está tu saldo ahora;
 - el **0**, en el medio, es **equilibrado**: has dado tanto como has recibido;
@@ -23,7 +21,9 @@ Debajo hay una barra, de colores como un arcoíris:
 - la franja delgada bajo la mitad izquierda muestra de qué se compone tu línea de crédito: un bloque sólido es crédito que ganaste intercambiando, un bloque con contorno es crédito que alguien respalda por ti;
 - una parte rayada está cerrada por ahora: tus Ofertas activas la abren.
 
-Una línea bajo la barra nombra las partes, y siempre la línea completa, por ejemplo "Línea de crédito 500: ■ Ganado intercambiando 0 hasta ahora · □ @Jane avaló 500". Antes de tener una línea de crédito, la mitad izquierda está rayada y dice **sin crédito aún**.
+Antes de tener una línea de crédito, la mitad izquierda está rayada y dice **sin crédito aún**.
+
+En **Billetera**, debajo de las pestañas, dos frases dan los totales, por ejemplo "Debes 50 frijoles" y "Puedes gastar 450 más de tu línea de crédito de 500." Debajo, y después de cualquier nota, una línea nombra las partes, y siempre la línea completa, por ejemplo "Línea de crédito 500: ■ Ganado intercambiando 0 hasta ahora · □ @Jane avaló 500".
 
 Toca la tarjeta, en el teléfono o en la web, para ver **Tus frijoles y tu línea de crédito**, que explica cada parte.
 
@@ -48,7 +48,7 @@ Cuánto de tu línea de crédito puedes usar depende de tus Ofertas.
 - Tu primera Oferta abre todo lo que otras personas respaldan por ti (un aval, una donación de línea de crédito, el piso conocido), y eso queda abierto: retirar esa Oferta más tarde no lo cierra. Consulta "Crédito que te dieron".
 - Lo que ganaste intercambiando se abre con tus Ofertas activas, por pasos: 1 Oferta activa abre los primeros 200, 2 abren 500, 3 abren 1,000, 4 abren 1,500 y 5 abren 2,000. Sin ninguna Oferta activa, nada de ello está abierto.
 
-La tarjeta dice qué está abierto. Por ejemplo: "Puedes gastar 380 más: tu Oferta activa abre 500 de tu línea de crédito de 900.", y debajo "400 está cerrado por ahora. Una Oferta activa más abre 800 de tus 900, y 3 Ofertas activas lo abren todo." Antes de tu primera Oferta dice, por ejemplo, "Tus 100 frijoles de Marty te están esperando. Comparte una cosa que podrías ofrecer y serán tuyos para usar." o "Tu línea de crédito de 500 está dormida. Publica una Oferta y se abre toda."
+**Billetera** dice qué está abierto. Por ejemplo: "Puedes gastar 380 más: tu Oferta activa abre 500 de tu línea de crédito de 900.", y debajo "400 está cerrado por ahora. Una Oferta activa más abre 800 de tus 900, y 3 Ofertas activas lo abren todo." Antes de tu primera Oferta dice, por ejemplo, "Tus 100 frijoles de Marty te están esperando. Comparte una cosa que podrías ofrecer y serán tuyos para usar." o "Tu línea de crédito de 500 está dormida. Publica una Oferta y se abre toda."
 
 ## En una comunidad conocida
 
@@ -68,7 +68,7 @@ En algunas comunidades cualquier miembro puede invitar a personas, así que los 
 Los administradores de tu comunidad pueden congelar la línea de crédito de un miembro: toda ella o, en una comunidad conocida, la parte que proviene de la confirmación.
 
 - Si congelan toda la línea, o la parte confirmada es toda la línea que tienes, el Registro dice **Tu línea de crédito está congelada**: mientras dure no puedes gastar por debajo de cero, pero aún puedes vender y recibir frijoles, y gastar lo que tengas por encima de cero. Si estabas por debajo de cero cuando la congelaron, el Registro también indica cuántos frijoles estás por debajo de cero: vender o recibir frijoles te hace subir, y una vez que estés por encima de cero puedes gastar lo que tengas.
-- Si congelan la parte confirmada y también tienes crédito de un aval, de una donación de línea de crédito, de intercambios o de un subsidio, la barra se mantiene, con una nota debajo que indica que la parte confirmada está congelada y que el resto funciona como antes. Si estás por debajo de lo que queda, el Registro también dice **Gasto en pausa** (más abajo).
+- Si congelan la parte confirmada y también tienes crédito de un aval, de una donación de línea de crédito, de intercambios o de un subsidio, la barra se mantiene, con una nota en **Billetera** que indica que la parte confirmada está congelada y que el resto funciona como antes. Si estás por debajo de lo que queda, el Registro también dice **Gasto en pausa** (más abajo).
 
 Mientras tu línea de crédito esté congelada, un avalista no puede avalarte, y la app se lo indica.
 

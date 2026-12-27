@@ -18,7 +18,7 @@ Los frijoles llegan aquí desde:
 
 ## Cómo verlo
 
-Toca **Bienes comunes**. En la parte superior, **Fondo de Bienes comunes** muestra cuántos frijoles tiene. En el teléfono, toca el **ⓘ** junto al título de Bienes comunes. En la app web, abre el **Registro**, toca **Billetera**, luego **Fondo de Bienes comunes ⓘ**. Cualquiera de los dos abre un panel con **Cómo funciona**, **Comisiones de circulación** y **Votación**.
+Toca **Bienes comunes**. En la parte superior, **Fondo de Bienes comunes** muestra cuántos frijoles tiene. En el teléfono, toca el **ⓘ** junto al título de Bienes comunes. En la app web, abre el **Registro**, toca **Billetera**, luego **Los Bienes comunes ⓘ**. Cualquiera de los dos abre un panel con **Cómo funciona**, **Comisiones de circulación** y **Votación**.
 
 Los emprendimientos, incluidos aquellos que funcionan para los Bienes comunes, están listados en **Bienes comunes**, bajo **Grupos**. Toca uno para ver su saldo y cada frijol entrante y saliente. Cada miembro ve los montos; quién pagó o recibió el pago, y la nota, solo lo ven sus custodios y ese miembro.
 

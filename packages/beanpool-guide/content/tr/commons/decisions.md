@@ -59,4 +59,4 @@ Henüz bir takas tamamlamadıysanız bunlarda oy kullanamazsınız. Diğer Karar
 
 ## Daha fazlası
 
-Ortak Alanın fasulyelerinin ve oylamanın nasıl çalıştığı hakkında telefonda Ortak başlığının yanındaki **ⓘ** işaretine dokunun. Web uygulamasında **Defter**'i açın, **Cüzdan**'a, ardından **Ortak Havuz ⓘ** seçeneğine dokunun.
+Ortak Alanın fasulyelerinin ve oylamanın nasıl çalıştığı hakkında telefonda Ortak başlığının yanındaki **ⓘ** işaretine dokunun. Web uygulamasında **Defter**'i açın, **Cüzdan**'a, ardından **Ortak Alan ⓘ** seçeneğine dokunun.

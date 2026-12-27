@@ -59,4 +59,4 @@ I-tap ang **Kasaysayan ng mga Desisyon**. Piliin ang **Lahat**, **Naipatupad**, 
 
 ## Higit Pa
 
-Sa telepono, i-tap ang **ⓘ** sa tabi ng pamagat ng Komun para sa kung paano gumagana ang munggo at pagboto sa Komun. Sa web app, buksan ang **Talaan**, i-tap ang **Wallet**, pagkatapos ay **Commons Pool ⓘ**.
+Sa telepono, i-tap ang **ⓘ** sa tabi ng pamagat ng Komun para sa kung paano gumagana ang munggo at pagboto sa Komun. Sa web app, buksan ang **Talaan**, i-tap ang **Wallet**, pagkatapos ay **Ang Komun ⓘ**.

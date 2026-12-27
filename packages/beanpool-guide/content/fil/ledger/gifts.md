@@ -11,7 +11,7 @@ source-hash: 9927e17d9a57c539
 - Kailangan mong makakumpleto ng isang kalakalan sa merkado, gaano man ito kaliit.
 - Maaari ka lamang magbigay ng mga munggo na hawak mo. Ang isang regalo ay hindi ka kailanman maaaring dalhin sa ilalim ng zero.
 
-Hanggang sa panahong iyon, sinasabi ng button kung ano ang kulang, tulad ng **kailangan ng 1 nakumpletong kalakalan** o **kailangan ng positibong balanse**.
+Hangga't hindi pa, naka-off ang **Magpadala ng Munggo**, at may linya sa ilalim na nagsasabi kung bakit: **Makapagpapadala ka ng munggo pagkatapos ng una mong kalakalan sa Merkado.** o **Munggo na hawak mo lang ang maipapadala mo. Wala kang hawak ngayon.**
 
 Hindi mahalaga ang iyong trust badge.
 

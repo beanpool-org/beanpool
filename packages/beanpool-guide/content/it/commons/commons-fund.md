@@ -18,7 +18,7 @@ I fagioli vi confluiscono da:
 
 ## Come vederli
 
-Tocca **Beni comuni**. In alto, **Fondo Comune** mostra quanti fagioli contiene. Sul telefono, tocca la **ⓘ** accanto al titolo dei Beni comuni. Nell'app web, apri il **Mastro**, tocca **Portafoglio**, poi **Fondo Comune ⓘ**. Entrambi aprono un pannello con **Come funziona**, **Commissioni di circolazione** e **Votazione**.
+Tocca **Beni comuni**. In alto, **Fondo Comune** mostra quanti fagioli contiene. Sul telefono, tocca la **ⓘ** accanto al titolo dei Beni comuni. Nell'app web, apri il **Mastro**, tocca **Portafoglio**, poi **I Beni comuni ⓘ**. Entrambi aprono un pannello con **Come funziona**, **Commissioni di circolazione** e **Votazione**.
 
 Le imprese, comprese quelle che operano per i Beni comuni, sono elencate in **Beni comuni**, sotto **Gruppi**. Toccane una per vedere il suo saldo e ogni fagiolo in entrata e in uscita. Ogni membro vede gli importi; chi ha pagato o è stato pagato, e la nota, sono visibili solo ai suoi custodi e a quel membro.
 

@@ -59,4 +59,4 @@ Nhấn **Lịch sử quyết định**. Chọn **Tất cả**, **Đã thực thi
 
 ## Xem thêm
 
-Trên điện thoại, nhấn vào biểu tượng **ⓘ** bên cạnh tiêu đề Commons để biết cách thức hoạt động của đậu trong Commons và việc bỏ phiếu. Trong ứng dụng web, mở **Sổ cái**, nhấn **Ví**, sau đó nhấn **Quỹ Commons ⓘ**.
+Trên điện thoại, nhấn vào biểu tượng **ⓘ** bên cạnh tiêu đề Commons để biết cách thức hoạt động của đậu trong Commons và việc bỏ phiếu. Trong ứng dụng web, mở **Sổ cái**, nhấn **Ví**, sau đó nhấn **Commons ⓘ**.

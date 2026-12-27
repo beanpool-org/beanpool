@@ -18,7 +18,7 @@ Bohnen fließen hinein durch:
 
 ## Wie du es siehst
 
-Tippe auf **Gemeingut**. Oben zeigt **Gemeinschaftspool**, wie viele Bohnen er enthält. Tippe auf dem Smartphone auf das **ⓘ** neben dem Titel „Gemeingut“. Öffne in der Web-App das **Buch**, tippe auf **Wallet** und dann auf **Gemeinschaftspool ⓘ**. Beides öffnet einen Bereich mit **So funktioniert's**, **Umlaufgebühren** und **Abstimmung**.
+Tippe auf **Gemeingut**. Oben zeigt **Gemeinschaftspool**, wie viele Bohnen er enthält. Tippe auf dem Smartphone auf das **ⓘ** neben dem Titel „Gemeingut“. Öffne in der Web-App das **Buch**, tippe auf **Wallet** und dann auf **Das Gemeingut ⓘ**. Beides öffnet einen Bereich mit **So funktioniert's**, **Umlaufgebühren** und **Abstimmung**.
 
 Betriebe, einschließlich solcher, die für das Gemeingut arbeiten, sind im **Gemeingut** unter **Gruppen** aufgeführt. Tippe auf einen Betrieb, um dessen Kontostand und jede ein- und ausgehende Bohne zu sehen. Jedes Mitglied sieht die Beträge; wer bezahlt hat oder bezahlt wurde sowie die Notiz sehen nur dessen Verwalter und das jeweilige Mitglied.
 

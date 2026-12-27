@@ -11,7 +11,7 @@ source-hash: 9927e17d9a57c539
 - Debes haber completado un intercambio en el mercado, por pequeño que sea.
 - Solo puedes regalar frijoles que tienes. Un regalo nunca puede dejarte por debajo de cero.
 
-Hasta entonces el botón indica qué falta, como **requiere 1 intercambio completado** o **requiere saldo positivo**.
+Hasta entonces **Enviar frijoles** está desactivado, y una línea debajo dice por qué: **Podrás enviar frijoles después de tu primer intercambio en el Mercado.** o **Solo puedes enviar los frijoles que tienes. Ahora no tienes ninguno.**
 
 Tu insignia de confianza no influye.
 

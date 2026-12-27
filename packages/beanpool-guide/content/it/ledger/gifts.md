@@ -11,7 +11,7 @@ source-hash: 9927e17d9a57c539
 - Devi aver completato uno scambio nel mercato, per quanto piccolo.
 - Puoi donare solo fagioli in tuo possesso. Un dono non può mai portarti sotto lo zero.
 
-Fino ad allora il pulsante indica cosa manca, come **richiede 1 scambio completato** o **richiede saldo positivo**.
+Fino ad allora **Invia fagioli** resta spento, e una riga sotto dice perché: **Potrai inviare fagioli dopo il tuo primo scambio nel Mercato.** o **Puoi inviare solo i fagioli che hai. Ora non ne hai.**
 
 Il tuo badge di fiducia non ha importanza.
 

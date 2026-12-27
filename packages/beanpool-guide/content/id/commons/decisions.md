@@ -59,4 +59,4 @@ Ketuk **Riwayat Keputusan**. Pilih **Semua**, **Dilaksanakan**, **Ditolak**, ata
 
 ## Lebih lanjut
 
-Di ponsel, ketuk tanda **ⓘ** di samping judul Sarana Bersama untuk mengetahui cara kerja kacang Sarana Bersama dan pemungutan suara. Di web app, buka **Buku kas**, ketuk **Dompet**, lalu **Pool Bersama ⓘ**.
+Di ponsel, ketuk tanda **ⓘ** di samping judul Sarana Bersama untuk mengetahui cara kerja kacang Sarana Bersama dan pemungutan suara. Di web app, buka **Buku kas**, ketuk **Dompet**, lalu **Sarana Bersama ⓘ**.

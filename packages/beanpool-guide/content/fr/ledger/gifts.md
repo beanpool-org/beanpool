@@ -11,7 +11,7 @@ source-hash: 9927e17d9a57c539
 - Vous devez avoir conclu un échange sur le marché, aussi petit soit-il.
 - Vous ne pouvez donner que les haricots que vous possédez. Un don ne peut jamais vous faire passer sous zéro.
 
-Jusque-là, le bouton indique ce qui manque, comme **1 échange réalisé requis** ou **solde positif requis**.
+Jusque-là, **Envoyer des haricots** reste grisé, et une ligne en dessous dit pourquoi : **Vous pourrez envoyer des haricots après votre premier échange sur le Marché.** ou **Vous ne pouvez envoyer que les haricots que vous détenez. Vous n'en avez aucun pour l'instant.**
 
 Votre badge de confiance n'a pas d'incidence ici.
 

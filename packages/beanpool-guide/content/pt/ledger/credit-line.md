@@ -12,9 +12,7 @@ Sua linha de crédito permite que você gaste mais feijões do que tem e fique a
 
 ## Onde encontrar
 
-No **Registro**, no topo, um cartão mostra onde você está. Duas frases dão os totais, por exemplo "Você deve 50 feijões" e "Você ainda pode gastar 450 da sua linha de crédito de 500."
-
-Abaixo delas há uma barra, colorida como um arco-íris:
+No **Registro**, no topo, um cartão mostra **Seu saldo** como uma barra com as cores do arco-íris. Ele fica acima das duas abas:
 
 - o ponto é onde seu saldo está agora;
 - o **0**, no meio, é **em equilíbrio**: você deu tanto quanto recebeu;
@@ -23,7 +21,9 @@ Abaixo delas há uma barra, colorida como um arco-íris:
 - a faixa fina sob a metade esquerda mostra de que é feita a sua linha de crédito: um bloco cheio é crédito que você conquistou negociando, um bloco só com contorno é crédito que alguém garante por você;
 - uma parte listrada está fechada por enquanto: suas Ofertas ativas a abrem.
 
-Uma linha sob a barra nomeia as partes, e sempre a linha inteira, por exemplo "Linha de crédito 500: ■ Conquistado negociando até agora 0 · □ @Jane recomendou 500". Antes de você ter uma linha de crédito, a metade esquerda fica listrada e diz **ainda sem crédito**.
+Antes de você ter uma linha de crédito, a metade esquerda fica listrada e diz **ainda sem crédito**.
+
+Em **Carteira**, abaixo das abas, duas frases dão os totais, por exemplo "Você deve 50 feijões" e "Você ainda pode gastar 450 da sua linha de crédito de 500." Abaixo delas, e de qualquer nota, uma linha nomeia as partes, e sempre a linha inteira, por exemplo "Linha de crédito 500: ■ Conquistado negociando até agora 0 · □ @Jane recomendou 500".
 
 Toque no cartão, no celular ou na web, para abrir **Seus feijões e sua linha de crédito**, que explica cada parte.
 
@@ -48,7 +48,7 @@ Quanto da sua linha de crédito você pode usar depende das suas Ofertas.
 - Sua primeira Oferta abre tudo o que as pessoas garantem por você (uma recomendação, uma doação de linha de crédito, o piso conhecido), e esse crédito continua aberto: retirar essa Oferta depois não o fecha. Consulte "Crédito que deram a você".
 - O que você conquistou negociando abre com as suas Ofertas ativas, em etapas: 1 Oferta ativa abre os primeiros 200 disso, 2 abrem 500, 3 abrem 1.000, 4 abrem 1.500 e 5 abrem 2.000. Sem nenhuma Oferta ativa, nada disso está aberto.
 
-O cartão diz o que está aberto. Por exemplo: "Você pode gastar mais 380: sua Oferta ativa abre 500 da sua linha de crédito de 900.", e abaixo "Fechados por enquanto: 400. Mais uma Oferta ativa abre 800 da sua linha de 900, e 3 Ofertas ativas abrem tudo." Antes da sua primeira Oferta, ele diz, por exemplo, "Seus 100 feijões de Marty estão esperando por você. Compartilhe uma coisa que você poderia oferecer, e eles serão seus para usar." ou "Sua linha de crédito de 500 está adormecida. Publique uma Oferta e tudo se abre."
+**Carteira** diz o que está aberto. Por exemplo: "Você pode gastar mais 380: sua Oferta ativa abre 500 da sua linha de crédito de 900.", e abaixo "Fechados por enquanto: 400. Mais uma Oferta ativa abre 800 da sua linha de 900, e 3 Ofertas ativas abrem tudo." Antes da sua primeira Oferta, ele diz, por exemplo, "Seus 100 feijões de Marty estão esperando por você. Compartilhe uma coisa que você poderia oferecer, e eles serão seus para usar." ou "Sua linha de crédito de 500 está adormecida. Publique uma Oferta e tudo se abre."
 
 ## Em uma comunidade de membros conhecidos
 
@@ -68,7 +68,7 @@ Em algumas comunidades, qualquer membro pode convidar pessoas, então os adminis
 Os administradores da sua comunidade podem congelar a linha de crédito de um membro: toda ela ou, em uma comunidade de membros conhecidos, a parte que vem de ser um membro confirmado.
 
 - Se congelarem toda a linha, ou se a parte confirmada for toda a linha que você tem, o Registro diz **Sua linha de crédito está congelada**: enquanto isso durar, você não pode gastar entrando no negativo, mas ainda pode vender e receber feijões, e gastar o que tiver acima de zero. Se você estava no negativo quando ela foi congelada, o Registro também diz quantos feijões você está no negativo: vender ou receber feijões faz você subir de novo e, assim que estiver acima de zero, você pode gastar o que tem.
-- Se congelarem a parte confirmada e você também tiver crédito de uma recomendação, de uma doação de linha de crédito, de trocas ou de uma concessão, a barra continua, com uma nota abaixo dizendo que a parte confirmada está congelada e que o restante funciona como antes. Se você estiver abaixo do que restou, o Registro também diz **Gastos pausados** (abaixo).
+- Se congelarem a parte confirmada e você também tiver crédito de uma recomendação, de uma doação de linha de crédito, de trocas ou de uma concessão, a barra continua, com uma nota em **Carteira** dizendo que a parte confirmada está congelada e que o restante funciona como antes. Se você estiver abaixo do que restou, o Registro também diz **Gastos pausados** (abaixo).
 
 Enquanto sua linha de crédito estiver congelada, um recomendador não pode recomendar você, e o aplicativo avisa essa pessoa disso.
 

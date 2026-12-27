@@ -11,7 +11,7 @@ source-hash: 9927e17d9a57c539
 - Bạn cần hoàn tất một giao dịch trên chợ, dù nhỏ đến đâu.
 - Bạn chỉ có thể tặng số đậu bạn đang có. Một món quà tặng không bao giờ có thể đưa số dư của bạn xuống dưới mức 0.
 
-Cho đến lúc đó, nút sẽ cho biết điều kiện còn thiếu, chẳng hạn như **cần 1 giao dịch hoàn tất** hoặc **cần có số dư dương**.
+Cho đến lúc đó **Gửi đậu** bị tắt, và một dòng bên dưới cho biết lý do: **Bạn có thể gửi đậu sau giao dịch đầu tiên ở Chợ.** hoặc **Bạn chỉ có thể gửi số đậu bạn đang có. Hiện bạn không có đậu nào.**
 
 Huy hiệu tin cậy của bạn không ảnh hưởng đến việc này.
 

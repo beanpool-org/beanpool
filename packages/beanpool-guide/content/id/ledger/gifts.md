@@ -11,7 +11,7 @@ source-hash: 9927e17d9a57c539
 - Kamu harus telah menyelesaikan satu transaksi di pasar, sekecil apa pun.
 - Kamu hanya dapat memberikan kacang yang kamu miliki. Hadiah tidak pernah bisa membuat saldomu berada di bawah nol.
 
-Sampai syarat tersebut terpenuhi, tombol akan menyebutkan apa yang kurang, seperti **perlu 1 transaksi selesai** atau **perlu saldo positif**.
+Sebelum itu **Kirim Kacang** tidak aktif, dan satu baris di bawahnya menjelaskan alasannya: **Anda dapat mengirim kacang setelah transaksi pertama Anda di Pasar.** atau **Anda hanya dapat mengirim kacang yang Anda miliki. Saat ini Anda tidak punya.**
 
 Lencana percayamu tidak berpengaruh di sini.
 

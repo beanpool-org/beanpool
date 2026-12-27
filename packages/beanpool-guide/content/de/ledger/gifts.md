@@ -11,7 +11,7 @@ source-hash: 9927e17d9a57c539
 - Du musst einen Handel im Markt abgeschlossen haben, wie klein auch immer.
 - Du kannst nur Bohnen verschenken, die du besitzt. Ein Geschenk kann dich niemals unter null bringen.
 
-Bis dahin gibt die Schaltfläche an, was fehlt, wie etwa **erfordert 1 Handel** oder **erfordert positives Guthaben**.
+Bis dahin ist **Bohnen senden** ausgegraut, und eine Zeile darunter sagt, warum: **Du kannst Bohnen nach deinem ersten Tausch im Markt senden.** oder **Du kannst nur Bohnen senden, die du hast. Gerade hast du keine.**
 
 Dein Vertrauensabzeichen spielt dabei keine Rolle.
 

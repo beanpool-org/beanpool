@@ -18,7 +18,7 @@ Les haricots y affluent depuis :
 
 ## Les consulter
 
-Touchez **Communs**. En haut, **Fonds des Communs** affiche le nombre de haricots qu'il contient. Sur le téléphone, touchez le **ⓘ** à côté du titre Communs. Dans l'application web, ouvrez le **Registre**, touchez **Portefeuille**, puis **Fonds des Communs ⓘ**. L'un comme l'autre ouvre un panneau avec **Comment ça marche**, **Frais de circulation** et **Vote**.
+Touchez **Communs**. En haut, **Fonds des Communs** affiche le nombre de haricots qu'il contient. Sur le téléphone, touchez le **ⓘ** à côté du titre Communs. Dans l'application web, ouvrez le **Registre**, touchez **Portefeuille**, puis **Les Communs ⓘ**. L'un comme l'autre ouvre un panneau avec **Comment ça marche**, **Frais de circulation** et **Vote**.
 
 Les entreprises, y compris celles qui œuvrent pour les Communs, sont répertoriées dans **Communs**, sous **Groupes**. Touchez-en une pour voir son solde ainsi que chaque haricot entrant et sortant. Chaque membre voit les montants ; qui a payé ou a été payé, ainsi que la note, ne sont visibles que par ses gestionnaires et ce membre.
 

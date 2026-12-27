@@ -13,19 +13,18 @@ Tocca **Mastro** nella riga delle schede. Il tuo saldo si trova in alto a destra
 
 Sulla comunità globale non ci sono fagioli, quindi il Mastro mostra un membro di esempio di una comunità locale, Example Valley, contrassegnato come **🏘️ Comunità locale**. I suoi pulsanti spiegano perché i fagioli risiedono in una comunità locale, e non inviano nulla. Vedi "Fagioli e comunità globale".
 
-Il Mastro ha due schede: **Livelli** (la tua fiducia, vedi "Badge di fiducia") e **Portafoglio**. Sul telefono, tocca il tuo saldo per andare direttamente a Portafoglio.
+Il Mastro si apre su **Portafoglio**. La seconda scheda è **Livelli** (la tua fiducia, vedi "Badge di fiducia"). Il tuo saldo e la sua barra stanno sopra entrambe.
 
 ## La scheda Portafoglio
 
-- **Il tuo saldo**, all'incirca a quante ore di aiuto corrisponde, a 40 fagioli l'ora, e la tua linea di credito.
-- **Beni comuni:** il fondo condiviso della tua comunità.
-- **Linea di credito:** quanto puoi scendere sotto lo zero, come cifra: 500 significa che puoi scendere fino a −500. Vedi "Linea di credito".
-- Quanti dei tuoi fagioli sono trattenuti in accordi in corso, se ce ne sono. Toccalo per aprire **I tuoi accordi** su **In corso**, dove si trovano quegli accordi. Sul web è il riquadro **In garanzia**.
-- **Circolazione nella comunità:** compare quando possiedi fagioli. Vedi "Tassa di circolazione".
+- **I Beni comuni:** il fondo condiviso della tua comunità.
+- **Linea di credito:** quanto puoi scendere sotto lo zero, come cifra: 500 significa che puoi scendere fino a −500. Dice anche all'incirca quanto aiuto è, a 40 fagioli l'ora. Vedi "Linea di credito".
+- Quanti dei tuoi fagioli sono trattenuti in accordi in corso, se ce ne sono. Toccalo per aprire **I tuoi accordi** su **In corso**, dove si trovano quegli accordi. Sul web è il riquadro **Trattenuto in garanzia**.
+- **Commissione mensile:** compare quando possiedi fagioli. Vedi "Tassa di circolazione".
 - **Promesse di progetto:** fagioli che hai promesso ai progetti, se presenti.
 - **Invia fagioli:** invia un dono. Vedi "Inviare un dono".
 
-Nell'app web la scheda Portafoglio è più breve: **Linea di credito**, **Fondo Comune**, **In garanzia** (quando ci sono fagioli vincolati), **Invia fagioli** e **Circolazione nella comunità**. Il tuo saldo si trova in cima al Mastro.
+Nell'app web la scheda Portafoglio è più breve: **Linea di credito**, **I Beni comuni**, **Trattenuto in garanzia** (quando ci sono fagioli vincolati), **Invia fagioli** e **Commissione mensile**. Il tuo saldo si trova in cima al Mastro.
 
 ## Transazioni recenti
 
@@ -33,7 +32,7 @@ Ogni scambio, dono e commissione, dalla voce più recente, con una nota, l'orari
 
 Una riga per fagioli vincolati in un accordo (o pagati o restituiti da un accordo) apre quell'accordo quando la tocchi, sul telefono e nell'app web. Arrivi sul post, dove sblocchi o annulli l'accordo.
 
-Le persone che danno credito qui (i proprietari, gli amministratori e i garanti) possono vedere il tuo saldo e la tua linea di credito, mai queste transazioni, e ogni consultazione viene registrata. I membri che non danno credito non vedono né l'uno né l'altra, e queste transazioni sono tue. **Cosa vede chi concede credito**, in questa schermata, mostra cosa vedono di te. Le regole della tua comunità, compresa questa, sono in "Come funziona questa comunità". Vedi "Cosa possono vedere gli admin" e "La tua privacy" per il resto. **Esporta CSV** (**Esporta i miei** nell'app web) salva le tue transazioni in un file.
+Le persone che danno credito qui (i proprietari, gli amministratori e i garanti) possono vedere il tuo saldo e la tua linea di credito, mai queste transazioni, e ogni consultazione viene registrata. I membri che non danno credito non vedono né l'uno né l'altra, e queste transazioni sono tue. **Cosa vede chi concede credito**, nella scheda **Livelli**, mostra cosa vedono di te. Le regole della tua comunità, compresa questa, sono in "Come funziona questa comunità". Vedi "Cosa possono vedere gli admin" e "La tua privacy" per il resto. **Esporta CSV** (**Esporta i miei** nell'app web) salva le tue transazioni in un file.
 
 L'elenco non include ancora funzioni di ricerca o filtri.
 

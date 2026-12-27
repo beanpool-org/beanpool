@@ -12,9 +12,7 @@ Votre ligne de crédit vous permet de dépenser plus de haricots que vous n'en a
 
 ## Où la voir
 
-Sur le **Registre**, en haut, une carte indique où vous en êtes. Deux phrases donnent les totaux, par exemple « Vous devez 50 haricots » et « Vous pouvez dépenser encore 450 sur votre ligne de crédit de 500. »
-
-En dessous se trouve une barre aux couleurs de l'arc-en-ciel :
+Sur le **Registre**, en haut, une carte présente **Votre solde** sous la forme d'une barre aux couleurs de l'arc-en-ciel. Elle est au-dessus des deux onglets :
 
 - le point indique où se trouve votre solde en ce moment ;
 - **0**, au milieu, signifie **équilibré** : vous avez donné autant que vous avez reçu ;
@@ -23,7 +21,9 @@ En dessous se trouve une barre aux couleurs de l'arc-en-ciel :
 - la fine bande sous la moitié gauche montre de quoi est faite votre ligne de crédit : un bloc plein est du crédit gagné par vos échanges, un bloc en contour est du crédit dont quelqu'un se porte garant pour vous ;
 - une partie rayée est fermée pour l'instant : vos Offres actives l'ouvrent.
 
-Une ligne sous la barre nomme les parts, et toujours la ligne entière, par exemple « Ligne de crédit 500 : ■ Gagné par les échanges 0 jusqu'ici · □ @Jane a parrainé 500 ». Tant que vous n'avez pas de ligne de crédit, la moitié gauche est rayée et indique **pas de crédit**.
+Tant que vous n'avez pas de ligne de crédit, la moitié gauche est rayée et indique **pas de crédit**.
+
+Dans **Portefeuille**, sous les onglets, deux phrases donnent les totaux, par exemple « Vous devez 50 haricots » et « Vous pouvez dépenser encore 450 sur votre ligne de crédit de 500. » En dessous, après l'éventuelle mention, une ligne nomme les parts, et toujours la ligne entière, par exemple « Ligne de crédit 500 : ■ Gagné par les échanges 0 jusqu'ici · □ @Jane a parrainé 500 ».
 
 Touchez la carte, sur le téléphone ou sur le web, pour **Vos haricots et votre ligne de crédit**, qui explique chaque partie.
 
@@ -48,7 +48,7 @@ La part de votre ligne de crédit que vous pouvez utiliser dépend de vos Offres
 - Votre première Offre ouvre tout ce dont des personnes se portent garantes pour vous (un parrainage, un don de ligne de crédit, le plancher connu), et cela reste ouvert : retirer cette Offre plus tard ne le referme pas. Voir « Crédit qu’on vous a accordé ».
 - Ce que vous avez gagné par vos échanges s'ouvre avec vos Offres actives, par paliers : 1 Offre active en ouvre les 200 premiers, 2 en ouvrent 500, 3 en ouvrent 1 000, 4 en ouvrent 1 500 et 5 en ouvrent 2 000. Sans Offre active, rien de cette part n'est ouvert.
 
-La carte dit ce qui est ouvert. Par exemple : « Vous pouvez dépenser 380 de plus : votre Offre active ouvre 500 de votre ligne de crédit de 900. », et dessous « 400 sont fermés pour l'instant. Une Offre active de plus ouvre 800 de votre ligne de 900, et 3 Offres actives l'ouvrent en entier. » Avant votre première Offre, elle dit par exemple « Vos 100 haricots de Marty vous attendent. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser. » ou « Votre ligne de crédit de 500 est en sommeil. Publiez une Offre et elle s'ouvre en entier. »
+**Portefeuille** dit ce qui est ouvert. Par exemple : « Vous pouvez dépenser 380 de plus : votre Offre active ouvre 500 de votre ligne de crédit de 900. », et dessous « 400 sont fermés pour l'instant. Une Offre active de plus ouvre 800 de votre ligne de 900, et 3 Offres actives l'ouvrent en entier. » Avant votre première Offre, elle dit par exemple « Vos 100 haricots de Marty vous attendent. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser. » ou « Votre ligne de crédit de 500 est en sommeil. Publiez une Offre et elle s'ouvre en entier. »
 
 ## Dans une communauté avec identités confirmées
 
@@ -68,7 +68,7 @@ Dans certaines communautés, tout membre peut inviter des personnes, si bien que
 Les administrateurs de votre communauté peuvent suspendre la ligne de crédit d'un membre : en totalité, ou, dans une communauté avec identités confirmées, la part qui vient du statut de membre confirmé.
 
 - S'ils suspendent la totalité, ou si la part confirmée constitue toute votre ligne, le Registre indique **Votre ligne de crédit est suspendue** : vous ne pouvez pas dépenser à découvert tant que cela dure, mais vous pouvez toujours vendre et recevoir des haricots, et dépenser ce que vous détenez au-dessus de zéro. Si vous étiez à découvert au moment de la suspension, le Registre indique aussi de combien de haricots vous êtes à découvert : vendre ou recevoir des haricots fait remonter votre solde, et dès que vous êtes au-dessus de zéro, vous pouvez dépenser ce que vous détenez.
-- S'ils suspendent la part confirmée et que vous avez aussi du crédit venant d'un parrainage, d'un don de ligne de crédit, d'échanges ou d'une subvention, la barre reste, avec une mention dessous indiquant que la part confirmée est suspendue et que le reste fonctionne comme avant. Si vous êtes en dessous de ce qui reste, le Registre indique aussi **Dépenses en pause** (voir plus bas).
+- S'ils suspendent la part confirmée et que vous avez aussi du crédit venant d'un parrainage, d'un don de ligne de crédit, d'échanges ou d'une subvention, la barre reste, avec une mention dans **Portefeuille** indiquant que la part confirmée est suspendue et que le reste fonctionne comme avant. Si vous êtes en dessous de ce qui reste, le Registre indique aussi **Dépenses en pause** (voir plus bas).
 
 Tant que votre ligne de crédit est suspendue, un parrain ne peut pas se porter garant pour vous, et l'application le lui indique.
 

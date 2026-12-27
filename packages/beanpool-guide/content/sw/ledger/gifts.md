@@ -11,7 +11,7 @@ source-hash: 9927e17d9a57c539
 - Unahitaji kuwa umekamilisha biashara sokoni, hata iwe ndogo kiasi gani.
 - Unaweza tu kutoa maharagwe unayoshikilia. Zawadi haiwezi kamwe kukupeleka chini ya sifuri.
 
-Hadi wakati huo kitufe husema kile kinachokosekana, kama vile **inahitaji biashara 1 iliyokamilika** au **inahitaji salio chanya**.
+Hadi hapo **Tuma Maharagwe** haifanyi kazi, na mstari chini yake unaeleza sababu: **Unaweza kutuma maharagwe baada ya biashara yako ya kwanza Sokoni.** au **Unaweza tu kutuma maharagwe uliyonayo. Kwa sasa huna.**
 
 Beji yako ya uaminifu haijalishi.
 

@@ -12,9 +12,7 @@ Hạn mức tín dụng cho phép bạn chi tiêu nhiều hơn số đậu bạn
 
 ## Nơi xem hạn mức tín dụng
 
-Trên **Sổ cái**, ở đầu trang, một thẻ cho bạn biết bạn đang ở đâu. Hai câu cho biết tổng số, ví dụ "Bạn nợ 50 Đậu" và "Bạn có thể chi thêm 450 trong hạn mức tín dụng 500."
-
-Bên dưới là một thanh có màu như cầu vồng:
+Trên **Sổ cái**, ở đầu trang, một thẻ hiển thị **Số dư của bạn** dưới dạng một thanh mang màu cầu vồng. Thẻ nằm phía trên cả hai tab:
 
 - chấm là vị trí số dư của bạn hiện tại;
 - **0**, ở giữa, là **cân bằng**: bạn đã cho đi bằng số bạn đã nhận;
@@ -23,7 +21,9 @@ Bên dưới là một thanh có màu như cầu vồng:
 - dải mỏng bên dưới nửa trái là thứ tạo nên hạn mức tín dụng của bạn: khối đặc là tín dụng bạn kiếm được qua giao dịch, khối viền là tín dụng có người đứng ra bảo lãnh cho bạn;
 - phần có sọc là phần tạm đóng: các Lời đề nghị đang đăng của bạn sẽ mở nó.
 
-Một dòng dưới thanh nêu tên các phần, và luôn là toàn bộ hạn mức, ví dụ "Hạn mức tín dụng 500: ■ Kiếm được qua giao dịch 0 cho đến nay · □ @Jane đã bảo lãnh 500". Trước khi bạn có hạn mức tín dụng, nửa bên trái có sọc và ghi **chưa có tín dụng**.
+Trước khi bạn có hạn mức tín dụng, nửa bên trái có sọc và ghi **chưa có tín dụng**.
+
+Trong **Ví**, bên dưới các tab, hai câu cho biết tổng số, ví dụ "Bạn nợ 50 Đậu" và "Bạn có thể chi thêm 450 trong hạn mức tín dụng 500." Bên dưới đó, và dưới ghi chú nếu có, một dòng nêu tên các phần, và luôn là toàn bộ hạn mức, ví dụ "Hạn mức tín dụng 500: ■ Kiếm được qua giao dịch 0 cho đến nay · □ @Jane đã bảo lãnh 500".
 
 Nhấn vào thẻ, trên điện thoại hoặc trên web, để xem **Đậu và hạn mức tín dụng của bạn**, nơi giải thích từng phần.
 
@@ -48,7 +48,7 @@ Bạn có thể sử dụng bao nhiêu trong hạn mức tín dụng của mình
 - Lời đề nghị đầu tiên của bạn mở toàn bộ phần có người đứng ra bảo lãnh cho bạn (lời bảo lãnh, quà tặng hạn mức tín dụng, mức sàn quy định), và phần này luôn mở: việc gỡ Lời đề nghị đó sau này không đóng nó lại. Xem "Tín dụng người khác cấp".
 - Phần bạn kiếm được qua giao dịch mở theo các Lời đề nghị đang đăng của bạn, theo từng bước: 1 Lời đề nghị đang đăng mở 200 đầu tiên trong đó, 2 mở 500, 3 mở 1.000, 4 mở 1.500 và 5 mở 2.000. Không có Lời đề nghị nào đang đăng thì không phần nào trong đó được mở.
 
-Thẻ cho biết phần nào đang mở. Ví dụ: "Bạn có thể chi thêm 380: 1 Lời đề nghị đang đăng của bạn mở 500 trong hạn mức tín dụng 900.", và bên dưới là "400 đang tạm đóng. Thêm một Lời đề nghị đang đăng mở 800 trong 900 của bạn, và 3 Lời đề nghị đang đăng mở toàn bộ." Trước Lời đề nghị đầu tiên của bạn, thẻ ghi, ví dụ, "100 đậu của bạn từ Marty đang chờ. Hãy chia sẻ một điều bạn có thể đề nghị, và bạn sẽ được dùng số đậu đó." hoặc "Hạn mức tín dụng 500 của bạn đang ngủ yên. Đăng một Lời đề nghị là toàn bộ được mở."
+**Ví** cho biết phần nào đang mở. Ví dụ: "Bạn có thể chi thêm 380: 1 Lời đề nghị đang đăng của bạn mở 500 trong hạn mức tín dụng 900.", và bên dưới là "400 đang tạm đóng. Thêm một Lời đề nghị đang đăng mở 800 trong 900 của bạn, và 3 Lời đề nghị đang đăng mở toàn bộ." Trước Lời đề nghị đầu tiên của bạn, thẻ ghi, ví dụ, "100 đậu của bạn từ Marty đang chờ. Hãy chia sẻ một điều bạn có thể đề nghị, và bạn sẽ được dùng số đậu đó." hoặc "Hạn mức tín dụng 500 của bạn đang ngủ yên. Đăng một Lời đề nghị là toàn bộ được mở."
 
 ## Trong cộng đồng quy định
 
@@ -68,7 +68,7 @@ Trong một số cộng đồng, bất kỳ thành viên nào cũng có thể m�
 Quản trị viên cộng đồng có thể đóng băng hạn mức tín dụng của một thành viên: toàn bộ hạn mức, hoặc trong một cộng đồng quy định, là phần đến từ việc là thành viên đã được xác nhận.
 
 - Nếu họ đóng băng toàn bộ, hoặc phần được xác nhận là tất cả hạn mức bạn có, Sổ cái sẽ báo **Hạn mức tín dụng của bạn đã bị đóng băng**: bạn không thể chi tiêu xuống mức âm trong thời gian này, nhưng bạn vẫn có thể bán và nhận Đậu, cũng như chi tiêu số đậu bạn đang có trên mức 0. Nếu bạn đang ở mức âm khi họ đóng băng, Sổ cái cũng cho biết bạn đang âm bao nhiêu Đậu: việc bán hàng hoặc nhận Đậu sẽ nâng số dư của bạn lên, và khi bạn đạt trên mức 0, bạn có thể chi tiêu số đậu bạn nắm giữ.
-- Nếu họ đóng băng phần được xác nhận và bạn cũng có tín dụng từ việc bảo lãnh, từ quà tặng hạn mức tín dụng, từ giao dịch hoặc từ một khoản tài trợ, thanh vẫn giữ nguyên, kèm theo ghi chú bên dưới rằng phần được xác nhận đã bị đóng băng và phần còn lại vẫn hoạt động như trước. Nếu bạn ở dưới mức còn lại, Sổ cái cũng sẽ báo **Đã tạm dừng chi tiêu** (bên dưới).
+- Nếu họ đóng băng phần được xác nhận và bạn cũng có tín dụng từ việc bảo lãnh, từ quà tặng hạn mức tín dụng, từ giao dịch hoặc từ một khoản tài trợ, thanh vẫn giữ nguyên, kèm theo ghi chú trong **Ví** rằng phần được xác nhận đã bị đóng băng và phần còn lại vẫn hoạt động như trước. Nếu bạn ở dưới mức còn lại, Sổ cái cũng sẽ báo **Đã tạm dừng chi tiêu** (bên dưới).
 
 Trong khi hạn mức tín dụng của bạn bị đóng băng, người bảo lãnh không thể bảo lãnh cho bạn, và ứng dụng sẽ báo cho họ biết điều đó.
 

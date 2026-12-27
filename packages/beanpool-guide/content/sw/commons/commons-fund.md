@@ -18,7 +18,7 @@ Maharagwe huingia ndani yake kutoka:
 
 ## Kuiona
 
-Gusa **Mali za Pamoja**. Juu kabisa, **Hazina ya Pamoja** huonyesha maharagwe mangapi yaliyomo. Kwenye simu, gusa **ⓘ** kando ya jina la Mali za Pamoja. Kwenye programu ya wavuti, fungua **Leja**, gusa **Mkoba**, kisha **Hazina ya Pamoja ⓘ**. Yoyote kati ya hizo hufungua kidirisha chenye **Jinsi Inavyofanya Kazi**, **Ada za Mzunguko** na **Upigaji Kura**.
+Gusa **Mali za Pamoja**. Juu kabisa, **Hazina ya Pamoja** huonyesha maharagwe mangapi yaliyomo. Kwenye simu, gusa **ⓘ** kando ya jina la Mali za Pamoja. Kwenye programu ya wavuti, fungua **Leja**, gusa **Mkoba**, kisha **Mali za Pamoja ⓘ**. Yoyote kati ya hizo hufungua kidirisha chenye **Jinsi Inavyofanya Kazi**, **Ada za Mzunguko** na **Upigaji Kura**.
 
 Miradi, ikijumuisha ile inayoendeshwa kwa ajili ya Mali za Pamoja, imeorodheshwa kwenye **Mali za Pamoja**, chini ya **Vikundi**. Gusa mradi mmoja ili kuona salio lake na kila haragwe linaloingia na kutoka. Kila mwanachama huona kiasi; nani aliyelipa au aliyelipwa, na ujumbe unaoandamana, huonekana tu na wasimamizi wake na mwanachama huyo.
 

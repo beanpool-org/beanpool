@@ -12,9 +12,7 @@ Kikomo chako cha mkopo kinakuruhusu kutumia maharagwe mengi zaidi kuliko uliyo n
 
 ## Mahali pa kukiona
 
-Kwenye **Leja**, juu kabisa, kadi inaonyesha mahali ulipo. Sentensi mbili zinatoa jumla, kwa mfano "Unadaiwa maharagwe 50" na "Unaweza kutumia 450 zaidi kati ya kikomo chako cha mkopo cha 500."
-
-Chini ya sentensi hizo kuna upau wenye rangi kama upinde wa mvua:
+Kwenye **Leja**, juu kabisa, kadi inaonyesha **Salio lako** kama upau wenye rangi za upinde wa mvua. Iko juu ya vichupo vyote viwili:
 
 - nukta ni mahali salio lako lilipo sasa;
 - **0**, katikati, ni **usawa**: umetoa kadiri ulivyopokea;
@@ -23,7 +21,9 @@ Chini ya sentensi hizo kuna upau wenye rangi kama upinde wa mvua:
 - mstari mwembamba chini ya nusu ya kushoto unaonyesha kikomo chako cha mkopo kimeundwa na nini: kizuizi kilichojazwa ni mkopo uliojipatia kwa biashara, kizuizi chenye mstari wa nje ni mkopo ambao mtu anakudhamini kwa ajili yake;
 - sehemu yenye mistari imefungwa kwa sasa: Ofa zako zinazotumika huifungua.
 
-Mstari mmoja chini ya upau hutaja sehemu, na daima kikomo chote, kwa mfano "Kikomo cha mkopo 500: ■ Kilichopatikana kwa biashara hadi sasa 0 · □ @Jane alidhamini 500". Kabla ya kuwa na kikomo cha mkopo, nusu ya kushoto ina mistari na inasema **bado hakuna mkopo**.
+Kabla ya kuwa na kikomo cha mkopo, nusu ya kushoto ina mistari na inasema **bado hakuna mkopo**.
+
+Kwenye **Mkoba**, chini ya vichupo, sentensi mbili zinatoa jumla, kwa mfano "Unadaiwa maharagwe 50" na "Unaweza kutumia 450 zaidi kati ya kikomo chako cha mkopo cha 500." Chini yake, na chini ya dokezo lolote, mstari mmoja unataja sehemu, na daima kikomo chote, kwa mfano "Kikomo cha mkopo 500: ■ Kilichopatikana kwa biashara hadi sasa 0 · □ @Jane alidhamini 500".
 
 Gusa kadi, kwenye simu au wavuti, kwa ajili ya **Maharagwe yako na kikomo chako cha mkopo**, inayoeleza kila sehemu.
 
@@ -48,7 +48,7 @@ Kiasi cha kikomo chako cha mkopo unachoweza kutumia kinategemea Ofa zako.
 - Ofa yako ya kwanza hufungua kila kitu ambacho watu wanakudhamini (dhamana, zawadi ya kikomo cha mkopo, kima cha chini kinachojulikana), na kinabaki wazi: kuiondoa Ofa hiyo baadaye hakukifungi. Tazama "Mkopo uliopewa na mtu".
 - Ulichojipatia kwa biashara hufunguka kwa Ofa zako zinazotumika, kwa hatua: Ofa 1 inayotumika hufungua 200 zake za kwanza, 2 hufungua 500, 3 hufungua 1,000, 4 hufungua 1,500 na 5 hufungua 2,000. Bila Ofa inayotumika, hakuna sehemu yake iliyo wazi.
 
-Kadi hukueleza kilichofunguka. Kwa mfano: "Unaweza kutumia 380 zaidi: Ofa yako inayotumika inafungua 500 ya kikomo chako cha mkopo cha 900.", na chini yake "400 imefungwa kwa sasa. Ofa moja zaidi inayotumika itafungua 800 kati ya 900 yako, na Ofa 3 zinazotumika zitafungua yote." Kabla ya Ofa yako ya kwanza inasema, kwa mfano, "Maharagwe yako 100 kutoka kwa Marty yanakusubiri. Shiriki kitu kimoja unachoweza kutoa, na yatakuwa yako kutumia." au "Kikomo chako cha mkopo cha 500 kimelala. Weka Ofa moja na kitafunguka chote."
+**Mkoba** hueleza kilichofunguka. Kwa mfano: "Unaweza kutumia 380 zaidi: Ofa yako inayotumika inafungua 500 ya kikomo chako cha mkopo cha 900.", na chini yake "400 imefungwa kwa sasa. Ofa moja zaidi inayotumika itafungua 800 kati ya 900 yako, na Ofa 3 zinazotumika zitafungua yote." Kabla ya Ofa yako ya kwanza inasema, kwa mfano, "Maharagwe yako 100 kutoka kwa Marty yanakusubiri. Shiriki kitu kimoja unachoweza kutoa, na yatakuwa yako kutumia." au "Kikomo chako cha mkopo cha 500 kimelala. Weka Ofa moja na kitafunguka chote."
 
 ## Katika jumuiya inayojulikana
 
@@ -68,7 +68,7 @@ Katika baadhi ya jumuiya mwanachama yeyote anaweza kualika watu, kwa hivyo wasim
 Wasimamizi wa jumuiya yako wanaweza kusimamisha kikomo cha mkopo cha mwanachama: chote, au, katika jumuiya inayojulikana, sehemu inayotokana na kuwa mwanachama aliyethibitishwa.
 
 - Wakikisimamisha chote, au sehemu iliyothibitishwa ikiwa ndicho kikomo chote ulicho nacho, Leja inasema **Mstari wako wa mkopo umesitishwa**: huwezi kutumia kuingia kwenye deni wakati kikiwa kimesitishwa, lakini bado unaweza kuuza na kupokea Maharagwe, na kutumia unayoshikilia zaidi ya sifuri. Ikiwa ulikuwa kwenye deni walipokisitisha, Leja pia inasema una deni la Maharagwe mangapi: kuuza au kupokea Maharagwe kunakurudisha juu, na mara unapokuwa juu ya sifuri unaweza kutumia unayoshikilia.
-- Wakigandisha sehemu iliyothibitishwa na ukiwa pia una mkopo kutokana na dhamana, zawadi ya kikomo cha mkopo, kufanya biashara au ruzuku, upau unabaki, kukiwa na dokezo chini yake kwamba sehemu iliyothibitishwa imegandishwa na yaliyosalia yanafanya kazi kama awali. Ikiwa uko chini ya kile kilichobaki, Leja inasema **Matumizi yamesitishwa** pia (hapa chini).
+- Wakigandisha sehemu iliyothibitishwa na ukiwa pia una mkopo kutokana na dhamana, zawadi ya kikomo cha mkopo, kufanya biashara au ruzuku, upau unabaki, kukiwa na dokezo kwenye **Mkoba** kwamba sehemu iliyothibitishwa imegandishwa na yaliyosalia yanafanya kazi kama awali. Ikiwa uko chini ya kile kilichobaki, Leja inasema **Matumizi yamesitishwa** pia (hapa chini).
 
 Wakati kikomo chako cha mkopo kimegandishwa, mdhamini hawezi kukudhamini, na programu humwambia hivyo.
 

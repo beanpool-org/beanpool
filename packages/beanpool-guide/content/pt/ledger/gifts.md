@@ -11,7 +11,7 @@ source-hash: 9927e17d9a57c539
 - Você precisa ter concluído uma troca no mercado, por menor que seja.
 - Você só pode dar feijões que possui. Um presente nunca pode deixar seu saldo abaixo de zero.
 
-Até lá, o botão informa o que está faltando, como **exige 1 troca concluída** ou **exige saldo positivo**.
+Até lá **Enviar feijões** fica desativado, e uma linha abaixo diz por quê: **Você pode enviar feijões depois da sua primeira troca no Mercado.** ou **Você só pode enviar os feijões que tem. Agora não tem nenhum.**
 
 Seu emblema de confiança não interfere nisso.
 

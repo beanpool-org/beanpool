@@ -59,4 +59,4 @@ Toca **Historial de decisiones**. Elige **Todos**, **Ejecutada**, **Rechazada** 
 
 ## Más
 
-En el teléfono, toca el **ⓘ** junto al título de Bienes comunes para conocer cómo funcionan los frijoles de los Bienes comunes y la votación. En la app web, abre el **Registro**, toca **Billetera**, luego **Fondo de Bienes comunes ⓘ**.
+En el teléfono, toca el **ⓘ** junto al título de Bienes comunes para conocer cómo funcionan los frijoles de los Bienes comunes y la votación. En la app web, abre el **Registro**, toca **Billetera**, luego **Los Bienes comunes ⓘ**.

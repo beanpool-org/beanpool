@@ -18,7 +18,7 @@ Fasulyeler buraya şunlardan gelir:
 
 ## Görüntüleme
 
-**Ortak** sekmesine dokunun. Üst kısımda **Ortak Havuz**, kaç fasulye tuttuğunu gösterir. Telefonda, Ortak başlığının yanındaki **ⓘ** işaretine dokunun. Web uygulamasında **Defter**'i açın, **Cüzdan**'a, ardından **Ortak Havuz ⓘ** seçeneğine dokunun. Her ikisi de **Nasıl Çalışır**, **Dolaşım Ücretleri** ve **Oylama** bölümlerini içeren bir panel açar.
+**Ortak** sekmesine dokunun. Üst kısımda **Ortak Havuz**, kaç fasulye tuttuğunu gösterir. Telefonda, Ortak başlığının yanındaki **ⓘ** işaretine dokunun. Web uygulamasında **Defter**'i açın, **Cüzdan**'a, ardından **Ortak Alan ⓘ** seçeneğine dokunun. Her ikisi de **Nasıl Çalışır**, **Dolaşım Ücretleri** ve **Oylama** bölümlerini içeren bir panel açar.
 
 Ortak Alan için çalışanlar da dahil olmak üzere girişimler, **Ortak** sekmesinde **Gruplar** altında listelenir. Bakiyesini ve giren çıkan her fasulyeyi görmek için birine dokunun. Her üye miktarları görür; kimin ödediğini veya kime ödendiğini ve notu ise yalnızca sorumluları ve o üye görür.
 

@@ -27,8 +27,8 @@ Lo que sí cambia con tu confianza es hasta dónde puede llegar tu línea de cr�
 
 ## Dónde verlas
 
-- **Registro**, luego **Niveles:** tu insignia, cuánta confianza tienes y cuánto más falta para la siguiente. **Todos los niveles** muestra todas las insignias. Una a la que aún no has llegado dice **Siguiente nivel** o **Más adelante**, indicando cuánta confianza requiere: algo hacia lo cual crecer, nunca algo que se te retenga.
-- **Qué construye tu confianza:** cuánto has intercambiado, con cuántas personas y tu valoración.
+- **Registro**, luego **Niveles:** tu insignia, tus puntos de confianza y cuántos faltan para el siguiente nivel. **Los cuatro niveles** muestra cada insignia y dónde empieza: algo hacia lo cual crecer, nunca algo que se te retenga.
+- **Qué suma a tus puntos de confianza:** cuánto has intercambiado en el Mercado, con cuántas personas y tus reseñas.
 - En publicaciones y perfiles, junto al nombre de cada miembro.
 
 En el teléfono, el filtro **Confianza** del Mercado puede mostrar solo publicaciones de miembros con cierta insignia o superior, solo **Recién llegados**, o solo miembros **Fundadores**, que aún no han intercambiado. En la app web, **🌱 Nuevos miembros** muestra publicaciones de miembros que aún no han intercambiado.

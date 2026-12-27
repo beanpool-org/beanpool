@@ -59,4 +59,4 @@ Gusa **Historia ya Maamuzi**. Chagua **Yote**, **Iliyotekelezwa**, **Iliyoshindw
 
 ## Zaidi
 
-Kwenye simu, gusa **ⓘ** kando ya jina la Mali za Pamoja kwa jinsi maharagwe ya Mali za Pamoja na upigaji kura unavyofanya kazi. Kwenye programu ya wavuti, fungua **Leja**, gusa **Mkoba**, kisha **Hazina ya Pamoja ⓘ**.
+Kwenye simu, gusa **ⓘ** kando ya jina la Mali za Pamoja kwa jinsi maharagwe ya Mali za Pamoja na upigaji kura unavyofanya kazi. Kwenye programu ya wavuti, fungua **Leja**, gusa **Mkoba**, kisha **Mali za Pamoja ⓘ**.

@@ -18,7 +18,7 @@ Os feijões entram nele por meio de:
 
 ## Como ver
 
-Toque em **Bens comuns**. No topo, o **Fundo dos Bens comuns** mostra quantos feijões ele possui. No celular, toque no **ⓘ** ao lado do título Bens comuns. No aplicativo web, abra o **Registro**, toque em **Carteira** e depois em **Fundo dos Bens comuns ⓘ**. Ambos abrem um painel com **Como funciona**, **Taxas de circulação** e **Votação**.
+Toque em **Bens comuns**. No topo, o **Fundo dos Bens comuns** mostra quantos feijões ele possui. No celular, toque no **ⓘ** ao lado do título Bens comuns. No aplicativo web, abra o **Registro**, toque em **Carteira** e depois em **Os Bens comuns ⓘ**. Ambos abrem um painel com **Como funciona**, **Taxas de circulação** e **Votação**.
 
 Os empreendimentos, incluindo os que atuam em prol dos Bens comuns, estão listados em **Bens comuns**, sob **Grupos**. Toque em um para ver seu saldo e cada feijão que entra e sai. Todos os membros veem os valores; quem pagou ou recebeu, e a observação, apenas seus custódios e aquele membro veem.
 

@@ -439,6 +439,7 @@ export function EventCard({ post, identity, distanceKm, viewMode = 'grid', onOpe
             <div data-testid="event-card" className={`${listCard()} flex-wrap`}>
                 <button
                     type="button"
+                    data-whole-card
                     onClick={onOpen}
                     disabled={!onOpen}
                     aria-label={copyLine ? `${label}, ${copyLine}` : label}
@@ -542,6 +543,7 @@ export function EventCard({ post, identity, distanceKm, viewMode = 'grid', onOpe
             <div data-testid="event-card" className="w-full min-w-0">
                 <button
                     type="button"
+                    data-whole-card
                     data-testid="event-compact-row"
                     onClick={onOpen}
                     disabled={!onOpen}
@@ -624,6 +626,7 @@ export function EventCard({ post, identity, distanceKm, viewMode = 'grid', onOpe
             <div data-testid="event-card" className={`${gridTile()} transition-shadow duration-300 hover:shadow-md`}>
                 <button
                     type="button"
+                    data-whole-card
                     onClick={onOpen}
                     disabled={!onOpen}
                     aria-label={tileLabel}

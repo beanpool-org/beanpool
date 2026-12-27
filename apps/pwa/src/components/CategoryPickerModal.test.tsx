@@ -1,36 +1,55 @@
-import { cleanup, render, screen, fireEvent } from '@testing-library/react';
+import { act, cleanup, render, screen, fireEvent } from '@testing-library/react';
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import React from 'react';
 import { MARKET_CATEGORIES } from '@beanpool/core';
 import { backToEnglish, showIn, xx } from '../words-xx.test-support';
 import { CategoryPickerModal } from './CategoryPickerModal';
+import { FIT_MIN_SCALE } from '../lib/fit-words';
 
 describe('CategoryPickerModal Component', () => {
-    it('renders with modal dialog ARIA attributes when visible', () => {
+    it('is a panel in the page, not a sheet over it, and Escape closes it (SM1, 27 Dec 2026)', () => {
         const handleClose = vi.fn();
-        const handleSelect = vi.fn();
+        render(<CategoryPickerModal visible={true} selected="food" onSelect={vi.fn()} onClose={handleClose} />);
 
-        render(
-            <CategoryPickerModal
-                visible={true}
-                selected="food"
-                onSelect={handleSelect}
-                onClose={handleClose}
-            />
-        );
+        expect(screen.queryByRole('dialog')).toBeNull();
+        const panel = screen.getByRole('group', { name: 'Category' });
+        expect(panel.className).not.toMatch(/\bfixed\b/);
+        // It stops above the bottom bar and scrolls inside.
+        expect(panel.className).toMatch(/\boverflow-y-auto\b/);
+        expect(panel.style.maxHeight).toContain('var(--bottom-nav-offset');
+        fireEvent.keyDown(window, { key: 'Escape' });
+        expect(handleClose).toHaveBeenCalledTimes(1);
+    });
 
-        const dialog = screen.getByRole('dialog');
-        expect(dialog).toBeInTheDocument();
-        expect(dialog).toHaveAttribute('aria-modal', 'true');
-        expect(dialog).toHaveAttribute('aria-labelledby', 'category-picker-title');
+    describe('its last row is above the bottom bar (N5, and the deciding review of #3504)', () => {
+        const roomOf = (panel: HTMLElement) => Number(/calc\((-?\d+)px/.exec(panel.style.maxHeight)?.[1]);
+        /** The panel in a page that scrolls (the app's <main>), its top 300 px down the window when the page is at the top. */
+        function openAt(scrolled: number, top = { px: 300 }) {
+            const main = document.createElement('main');
+            document.body.appendChild(main);
+            let at = scrolled;
+            Object.defineProperty(main, 'scrollTop', { get: () => at, set: (v: number) => { at = v; }, configurable: true });
+            const box = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) { return { top: top.px - at } as DOMRect; });
+            const view = render(<CategoryPickerModal visible selected="all" onSelect={() => {}} onClose={() => {}} />, { container: main });
+            return { panel: view.getByTestId('market-category-panel'), done: () => { view.unmount(); main.remove(); box.mockRestore(); } };
+        }
 
-        const title = screen.getByText('Category');
-        expect(title).toHaveAttribute('id', 'category-picker-title');
+        it.each([0, 40, 90, 200])('opened with the page scrolled %i px, it has the room it has at the top', (scrolled) => {
+            const { panel, done } = openAt(scrolled);
+            try { expect(roomOf(panel)).toBe(window.innerHeight - 300); } finally { done(); }
+        });
 
-        const closeBtn = screen.getByRole('button', { name: /Close category picker/i });
-        expect(closeBtn).toBeInTheDocument();
-        expect(closeBtn.className).toContain('min-w-[44px]');
-        expect(closeBtn.className).toContain('min-h-[44px]');
+        it('a row that appears above it takes its height from the panel', async () => {
+            const watchers: (() => void)[] = [];
+            vi.stubGlobal('ResizeObserver', class { constructor(cb: () => void) { watchers.push(cb); } observe() {} disconnect() {} });
+            const top = { px: 300 };
+            const { panel, done } = openAt(0, top);
+            try {
+                top.px = 350;
+                act(() => { watchers.forEach((look) => look()); });
+                expect(roomOf(panel)).toBe(window.innerHeight - 350);
+            } finally { done(); vi.unstubAllGlobals(); }
+        });
     });
 
     it('renders category buttons with correct aria-pressed states and hidden emojis', () => {
@@ -91,5 +110,22 @@ describe('CategoryPickerModal reads the one category list', () => {
         render(<CategoryPickerModal visible selected="all" onSelect={() => {}} onClose={() => {}} />);
         expect(screen.queryByText('Food')).toBeNull();
         expect(screen.getByText(xx('Food'))).toBeInTheDocument();
+    });
+
+    it('fits the names again when the language changes while the tiles are open, with no resize', async () => {
+        // jsdom has no layout: a name is as wide as its letters times its scale, in a tile with room for ten.
+        const scaleOf = (el: HTMLElement) => Number(el.style.getPropertyValue('--fit-scale') || 1);
+        const width = vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockImplementation(function (this: HTMLElement) { return (this.textContent ?? '').length * scaleOf(this); });
+        const room = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(10);
+        try {
+            const view = render(<CategoryPickerModal visible selected="all" onSelect={() => {}} onClose={() => {}} />);
+            const label = () => view.container.querySelector<HTMLElement>('[data-category="education"] [data-tile-label]')!;
+            expect(scaleOf(label())).toBe(1);
+            await showIn('xx');
+            view.rerender(<CategoryPickerModal visible selected="all" onSelect={() => {}} onClose={() => {}} />);
+            expect(label().textContent!.length).toBeGreaterThan(10);
+            expect(scaleOf(label())).toBeLessThan(1);
+            expect(scaleOf(label())).toBeGreaterThanOrEqual(FIT_MIN_SCALE);
+        } finally { width.mockRestore(); room.mockRestore(); }
     });
 });

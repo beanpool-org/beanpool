@@ -175,6 +175,7 @@ export function PollGridTile({ post, onOpen, testId, informal = false, identity 
             {/* The card holds blocks, so a role, not a <button> (as the listing tiles). */}
             <div
                 {...tileButton}
+                data-whole-card
                 data-testid="poll-grid-tile"
                 data-poll={livePost.id}
                 data-votable={votable ? 'true' : 'false'}

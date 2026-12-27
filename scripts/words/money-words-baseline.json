@@ -186,9 +186,7 @@
         "{n} 🫘 available",
         "{raised} of {goal} 🫘 raised",
         "⚠️ In Deficit: This enterprise is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.",
-        "⚠️ In Deficit: This project is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.",
-        "🫘 Beans only",
-        "🫘 Beans only ✓"
+        "⚠️ In Deficit: This project is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit."
       ],
       "core": [
         "all {n} 🫘",

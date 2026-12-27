@@ -135,6 +135,8 @@ import { HowBeansSheet } from '../components/HowBeansSheet';
 import { OneWayBackCard } from '../components/OneWayBack';
 import { keepWordsOnAccount, resendWordsKept } from '../lib/words-kept';
 import { UsePhoneAppCard, isUsePhoneAppDismissed } from '../components/UsePhoneAppCard';
+import { AddButton } from '../components/AddButton';
+import { useWideScreen } from '../lib/useWideScreen';
 import { ToolHomeCard } from '../tools/home-card';
 import { YourToolsCard } from '../tools/your-tools-card';
 import { toolOfCard } from '../tools/cards';
@@ -1669,6 +1671,7 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
     pointRef.current = point;
     const interestsCardRef = useRef<HTMLDivElement | null>(null);
     const pageRef = useRef<HTMLDivElement | null>(null);
+    const wideScreen = useWideScreen();
     const gridRef = useRef<HTMLDivElement | null>(null);
     const [measurePage, cols] = useHomeColumns();
     const setPage = useCallback((el: HTMLDivElement | null) => { pageRef.current = el; measurePage(el); }, [measurePage]);
@@ -3726,8 +3729,12 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
         document.body,
     ) : null;
 
+    // The Market's add button on a phone's width, as the phone app's Home has. Not while Arrange is open: Done is the way on there.
+    const addsPost = !wideScreen && !!publicKey && !isVisitor && !inArrange;
+
     return (
-        <div ref={setPage} className="px-4 pt-2 pb-6 min-w-0" data-testid="home-page" data-columns={cols}>
+        <div ref={setPage} className={`px-4 pt-2 min-w-0 ${addsPost ? 'pb-24' : 'pb-6'}`} data-testid="home-page" data-columns={cols}>
+            {addsPost && <AddButton testId="home-add-post" words={t('ADD POST')} name={t('Add a post')} onAdd={() => onNavigate('map-post')} />}
             <div className="mx-auto" style={{ maxWidth: gridWidth(cols) }}>
                 {reveal && <style>{HOME_CARD_IN_STYLE}</style>}
                 <p className="sr-only" aria-live="polite" data-testid="home-live">{live}</p>

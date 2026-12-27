@@ -78,6 +78,7 @@ import { SIGNED_FOR_HEADER, avatarUrlOf, hundredthsAsDecimalText, own, wordsFor 
 import { listStrandedEscrows, writeOffStrandedEscrow } from '../engine/escrow-write-off.js';
 import { describeRefundShortfall } from '../engine/posts.js';
 import { setMemberBadge, BadgeError } from '../engine/badges.js';
+import { blockedByCounts } from '../engine/blocked-by-count.js';
 import { FREE_TAG_OFFER_AUTHORS, FREE_TAG_OFFER_DAYS, FreeTagRuleError, freeTagCounts, setFreeTagRule } from '../engine/free-tags.js';
 import { emptyAccountRefusal, retireEmptyDuplicate, bringBackRetired, isRetiredKey, RETIRE_WORDS } from '../engine/retire-duplicate.js';
 import { StandbyLedgerError } from '../config/node-role.js';
@@ -917,10 +918,26 @@ function pageLimit(asked: unknown, fallback: number, max: number): number {
 }
 
 /**
- * The admins' rows of these members, as /admin/data has always sent them. Each push token's platform, read for `keys`
- * alone when given (a page) or every one (the whole list).
+ * Who may read how many members have blocked someone (engine/blocked-by-count.ts): the person signed in to Settings by their
+ * own key, an owner, an admin or (the reports only) a moderator. Null for an automation token, whoever made it, and for a
+ * request that names nobody: they are sent no number.
  */
-function adminMemberRows(members: Member[], keys?: string[]) {
+function blockCountReader(ctx: any): string | null {
+    const s = ctx.state ?? {};
+    return s.isKeySession === true && !s.automationTokenId && typeof s.actor === 'string' ? s.actor : null;
+}
+
+/** The reports, each with how many members have blocked the member it is about; none on a report about the reader. */
+function withBlockedByCount<T extends { targetPubkey?: string }>(ctx: any, reports: T[]): (T & { blockedByCount?: number })[] {
+    const counts = blockedByCounts(reports.map(r => r.targetPubkey), blockCountReader(ctx));
+    return reports.map(r => (r.targetPubkey && counts.has(r.targetPubkey) ? { ...r, blockedByCount: counts.get(r.targetPubkey) } : r));
+}
+
+/**
+ * The admins' rows of these members, as /admin/data has always sent them. Each push token's platform, read for `keys`
+ * alone when given (a page) or every one (the whole list). `reader`: {@link blockCountReader}, whose own row carries no count.
+ */
+function adminMemberRows(members: Member[], reader: string | null, keys?: string[]) {
     const pushTokenRows = ((keys
         ? db.prepare(`SELECT public_key, platform FROM push_tokens WHERE public_key IN (SELECT value FROM json_each(?))`).all(JSON.stringify(keys))
         : db.prepare(`SELECT public_key, platform FROM push_tokens`).all()) as any[]) || [];
@@ -945,6 +962,7 @@ function adminMemberRows(members: Member[], keys?: string[]) {
         ? db.prepare(`${STANDING_SQL} WHERE m.public_key IN (SELECT value FROM json_each(?))`).all(JSON.stringify(keys))
         : db.prepare(STANDING_SQL).all()) as Array<{ public_key: string; credit_frozen: number | null; retired_at: string | null }>;
     const standingOf = new Map(standingRows.map(r => [r.public_key, r]));
+    const blockedBy = blockedByCounts(members.map(m => m.publicKey), reader);
 
     return members.filter(m => m.status !== 'pruned').map(m => {
         // The member's real tier, from the same profile their own app shows. `m.earnedCredit` is only
@@ -972,6 +990,8 @@ function adminMemberRows(members: Member[], keys?: string[]) {
             platform: platformMap.get(m.publicKey) || (m as any).platform || 'unknown',
             creditFrozen: standingOf.get(m.publicKey)?.credit_frozen === 1,
             retiredAt: standingOf.get(m.publicKey)?.retired_at ?? null,
+            // How many members have blocked them, never who; not there on the reader's own row (engine/blocked-by-count.ts).
+            ...(blockedBy.has(m.publicKey) ? { blockedByCount: blockedBy.get(m.publicKey) } : {}),
         };
     });
 }
@@ -988,7 +1008,7 @@ router.post('/api/local/admin/data', async (ctx) => {
     const counts = getAdminMemberCounts();
     const summary = {
         health: healthFor(ctx),
-        reports: getReports().reports,
+        reports: withBlockedByCount(ctx, getReports().reports),
         reportCount: getReportCount(),
         escrowDisputesCount: (db.prepare(`
             SELECT COUNT(*)
@@ -1029,7 +1049,7 @@ router.post('/api/local/admin/data', async (ctx) => {
     await heavyRead(ctx, 'admin-data', () => {
         ctx.body = {
             ...summary,
-            members: adminMemberRows(getAllMembers()),
+            members: adminMemberRows(getAllMembers(), blockCountReader(ctx)),
             profiles: getAllProfiles(),
             // The admins see posts hidden by reports too (G3), marked hiddenByReportsAt. Polls carry their counts and not
             // who voted for what: that is for members (includeVoters), and the manager never shows it. A listing someone took
@@ -1067,7 +1087,7 @@ router.post('/api/local/admin/data/members', async (ctx) => {
     await heavyRead(ctx, heavyReadKey('admin-data-members', { limit }), () => {
         const page = getAdminMembersPage(after, limit, q || undefined);
         ctx.body = {
-            members: adminMemberRows(page.members, page.members.map(m => m.publicKey)),
+            members: adminMemberRows(page.members, blockCountReader(ctx), page.members.map(m => m.publicKey)),
             profiles: page.profiles,
             memberStats: page.stats,
             nextCursor: page.next,
@@ -2287,7 +2307,7 @@ router.get('/api/local/admin/reports', async (ctx) => {
         ctx.body = {
             success: true,
             // Whether this caller's restore of the reported post would work (restoreAnswer): each card draws Restore from it.
-            reports: result.reports.map((r: any) => {
+            reports: withBlockedByCount(ctx, result.reports).map((r: any) => {
                 const target = reportRestoreTarget(r);
                 return { ...r, restorable: !!target && restoreAnswer(ctx, target).status === 200 };
             }),

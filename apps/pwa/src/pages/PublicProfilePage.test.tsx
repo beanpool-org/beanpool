@@ -29,6 +29,15 @@ vi.mock('../components/ChannelChips', () => ({
     ChannelChips: () => null,
 }));
 
+// The member's private contacts: not open in this browser, but for the test that opens them.
+const contactsHere = vi.hoisted(() => ({ open: false }));
+vi.mock('../lib/contacts-store', async (importOriginal) => ({
+    ...await importOriginal<typeof import('../lib/contacts-store')>(),
+    openContacts: vi.fn(async () => {}),
+    changeContacts: vi.fn(async () => ({ contacts: [], removed: [] })),
+    useContacts: () => (contactsHere.open ? { key: 'my-user-pubkey', phase: 'ready', list: { contacts: [], removed: [] }, newer: false } : { key: null, phase: 'idle', list: null, newer: false }),
+}));
+
 vi.mock('../lib/blocked-here', () => ({ afterBlockWords: vi.fn(async (said: string) => said) }));
 vi.mock('../lib/blocklist', () => ({
     isUserBlocked: vi.fn(() => false),
@@ -82,6 +91,7 @@ const mockTreasuryDetail: any = {
 } as any;
 
 vi.mock('../lib/api', () => ({
+    nodeAddress: () => 'https://riverside.example',
     getMemberProfile: vi.fn(async () => mockProfile),
     updateMemberProfile: vi.fn(),
     getMemberRatings: vi.fn(async () => []),
@@ -300,6 +310,30 @@ describe('PublicProfilePage: a block or an unblock the community did not take is
         expect(document.body.textContent).not.toMatch(/instantly hide|Report Member/);
         fireEvent.click(more);
         expect(screen.getAllByRole('button', { name: /Report|Block/ }).map((b) => b.textContent)).toEqual(['Report Bob', 'Block Bob']);
+    });
+
+    // The deciding reviews of #3502 and #3509: the menu's row that opened the sheet is gone when it closes, so focus was lost.
+    it.each([
+        ['Cancel', () => fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))],
+        ['Escape', () => fireEvent.keyDown(window, { key: 'Escape' })],
+        ['Add', () => fireEvent.click(screen.getByRole('button', { name: 'Add' }))],
+    ] as const)('Add to my contacts opens with focus on its title, and closing it by %s returns focus to the ⋯ button', async (_how, close) => {
+        contactsHere.open = true;
+        try {
+            renderProfile();
+            const more = await screen.findByRole('button', { name: 'More options' });
+            more.focus();
+            fireEvent.click(more);
+            const row = screen.getByTestId('add-to-contacts');
+            row.focus();
+            fireEvent.click(row);
+            expect(screen.getByRole('heading', { name: 'Add @Bob to your contacts' })).toHaveFocus();
+            close();
+            await waitFor(() => expect(screen.queryByTestId('add-to-contacts-sheet')).toBeNull());
+            expect(more).toHaveFocus();
+        } finally {
+            contactsHere.open = false;
+        }
     });
 
     it.each([['Report Bob', 'report'], ['Block Bob', 'block']] as const)('Child safety from %s reaches the owners at once', async (row, kind) => {

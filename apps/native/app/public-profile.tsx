@@ -29,6 +29,7 @@ import { HIDDEN_AUTHOR, isHiddenAuthor } from '../utils/posts-view';
 import { useNodeProfile } from '../utils/use-node-profile';
 import { useOwnProfile } from '../utils/use-own-profile';
 import { ownRowOf } from '../utils/own-profile-anchor';
+import { leaveScreen } from '../utils/leave-screen';
 import { cardNeedsFetch, fetchCardByKey } from '../utils/members-lookup';
 import { useShowcaseMode } from '../utils/use-reader-features';
 import { readsOwn } from '../utils/reads-own';
@@ -991,7 +992,7 @@ export default function PublicProfileScreen() {
                     <Pressable
                         testID="profile-kind-pending-back"
                         accessibilityRole="button"
-                        onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)'))}
+                        onPress={() => leaveScreen(router, 'public-profile', { fallback: '/(tabs)' })}
                         style={styles.backButton}
                     >
                         <Text style={styles.backText}>←</Text>
@@ -1013,7 +1014,7 @@ export default function PublicProfileScreen() {
                 <View style={styles.header}>
                     <Pressable
                         accessibilityRole="button"
-                        onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)'))}
+                        onPress={() => leaveScreen(router, 'public-profile', { fallback: '/(tabs)' })}
                         style={styles.backButton}
                     >
                         <Text style={styles.backText}>←</Text>
@@ -1037,7 +1038,7 @@ export default function PublicProfileScreen() {
                 <View style={styles.header}>
                     <Pressable
                         accessibilityRole="button"
-                        onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)'))}
+                        onPress={() => leaveScreen(router, 'public-profile', { fallback: '/(tabs)' })}
                         style={styles.backButton}
                     >
                         <Text style={styles.backText}>←</Text>
@@ -1059,7 +1060,7 @@ export default function PublicProfileScreen() {
                 <View style={styles.header}>
                     <Pressable
                         accessibilityRole="button"
-                        onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)'))}
+                        onPress={() => leaveScreen(router, 'public-profile', { fallback: '/(tabs)' })}
                         style={styles.backButton}
                     >
                         <Text style={styles.backText}>←</Text>
@@ -1087,13 +1088,7 @@ export default function PublicProfileScreen() {
             <View style={styles.header}>
                 <Pressable
                     accessibilityRole="button"
-                    onPress={() => {
-                        if (router.canGoBack()) {
-                            router.back();
-                        } else {
-                            router.replace('/(tabs)/people');
-                        }
-                    }}
+                    onPress={() => leaveScreen(router, 'public-profile')}
                     style={styles.backButton}
                 >
                     <Text style={styles.backText}>←</Text>
@@ -2024,7 +2019,7 @@ export default function PublicProfileScreen() {
                     blocked={isBlocked}
                     onUnblock={() => { void handleUnblock(); }}
                     onClose={() => setMoreOpen(false)}
-                    onBlocked={() => { setMoreOpen(false); router.back(); }}
+                    onBlocked={() => { setMoreOpen(false); leaveScreen(router, 'public-profile'); }}
                 />
             )}
 

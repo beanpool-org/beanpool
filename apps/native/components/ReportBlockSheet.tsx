@@ -95,7 +95,7 @@ function SheetBody({ open, target, name, me, blocked = false, onUnblock, onClose
         setSending(true);
         setError(null);
         try {
-            const went = await sendReportOrBlock(me, target, plan.sends);
+            const went = await sendReportOrBlock(me, target, plan.sends, name);
             setSaid([
                 ...(block ? [blockSheet({ name, alsoReport: report }).done] : []),
                 ...(went === 'sent' ? [reportSheet({ name }).done] : []),

@@ -526,6 +526,7 @@ export const SUITES = [
     'test-own-key-lookups',
     'test-member-blocks',
     'test-member-blocks-standby',
+    'test-blocked-by-count',
     'test-tool-store',
     'test-shops',
     'test-shop-categories',

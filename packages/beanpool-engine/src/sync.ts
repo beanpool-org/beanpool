@@ -574,6 +574,8 @@ export interface SyncCommunitySettings {
         community_welcome?: string | null;
         /** The owners' last reminder about credit waiting on a first Offer, `{ at, by, count }` as JSON text, or null for none (apps/server engine/gift-reminder.ts). */
         gift_reminder?: string | null;
+        /** Whom the owners were told several members have blocked, and when, `{ "<key>": "<when>" }` as JSON text, or null for nobody; never who blocked them (apps/server engine/blocked-by-count.ts). */
+        block_notices?: string | null;
     };
     /** Fields of the `node_config` row's object: the service area and the directory's switches. */
     directory: {

@@ -14,7 +14,8 @@
  * and takes no touches, and Android's back button closes no pop-up. A pop-up's own state stays as it was, under it.
  *
  * An Alert can't be covered: an iPhone draws it in a window of its own above everything, and nothing can close one. Its
- * buttons do nothing while the lock screen or the cover is up, so an Alert left open behind the lock acts for nobody.
+ * buttons do nothing while the lock screen or the cover is up, so an Alert left open behind the lock acts for nobody. The
+ * press still closes it: whoever raised it can hear that much, and no more ({@link AlertOptionsLike} `onClosed`).
  */
 import React, { createElement, type ComponentType, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -146,21 +147,29 @@ interface AlertButtonLike {
 }
 interface AlertOptionsLike {
     onDismiss?: () => void;
+    /**
+     * The Alert has closed, by a button or without one, even behind the lock: for its raiser to know that it is off the screen
+     * (utils/reports-not-sent.ts). Never to act on: whoever pressed behind the lock may not be the member.
+     */
+    onClosed?: () => void;
 }
 type AlertFn = (title: string, message?: string, buttons?: AlertButtonLike[], options?: AlertOptionsLike) => void;
 
 /** `Alert.alert`, whose buttons, and whose dismissal, do nothing while App Lock's lock screen or cover shows. */
 export function lockAwareAlert(alert: AlertFn): AlertFn {
-    const whileShowing = <A extends unknown[]>(act: ((...args: A) => void) | undefined) =>
-        act && ((...args: A) => {
-            if (showsApp()) act(...args);
-        });
-    return (title, message, buttons, options) => alert(
-        title,
-        message,
-        buttons?.map((button) => (button.onPress ? { ...button, onPress: whileShowing(button.onPress) } : button)),
-        options?.onDismiss ? { ...options, onDismiss: whileShowing(options.onDismiss) } : options,
-    );
+    return (title, message, buttons, options) => {
+        const onClosed = options?.onClosed;
+        const whileShowing = <A extends unknown[]>(act: ((...args: A) => void) | undefined) => (...args: A) => {
+            onClosed?.();
+            if (showsApp()) act?.(...args);
+        };
+        alert(
+            title,
+            message,
+            buttons?.map((button) => (button.onPress || onClosed ? { ...button, onPress: whileShowing(button.onPress) } : button)),
+            options?.onDismiss || onClosed ? { ...options, onDismiss: whileShowing(options?.onDismiss) } : options,
+        );
+    };
 }
 
 interface ReactNativeExports {

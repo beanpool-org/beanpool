@@ -460,7 +460,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                     )}
                     {/* The member's private contacts (DESIGN-private-contacts-fable.md §3.7): added from the ⋯ menu; one already there is said here. */}
                     {!isSelf && !isBlocked && profile?.callsign && (
-                        <AddToContacts identity={identity} pubkey={pubkey} callsign={profile.callsign} open={addingContact} onClose={() => setAddingContact(false)} />
+                        <AddToContacts identity={identity} pubkey={pubkey} callsign={profile.callsign} open={addingContact} onClose={() => setAddingContact(false)} focusBack={() => moreButton.current} />
                     )}
 
                     {profile?.bio && (

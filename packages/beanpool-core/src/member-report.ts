@@ -71,12 +71,12 @@ export function planReportOrBlock({ report, block, reason, words }: ReportOrBloc
 }
 
 /**
- * Whether the moderators see how many members have blocked someone (design §2.5, slice R3). False until R3 ships that
- * count: the Block sheet says nothing of it before then, because it isn't so yet.
+ * Whether the moderators see how many members have blocked someone (design §2.5, slice R3): they do, as a number and never
+ * who (server engine/blocked-by-count.ts), so the Block sheet says so before a member blocks anyone.
  */
-export const MODERATORS_SEE_BLOCK_COUNT = false as boolean;
+export const MODERATORS_SEE_BLOCK_COUNT = true as boolean;
 
-/** The Block sheet's line about that count, or null while there is none. `shown` is for R3 and the tests: a screen reads {@link blockSheet}. */
+/** The Block sheet's line about that count, or null where there is none. `shown` is for the tests: a screen reads {@link blockSheet}. */
 export function blockCountLine(name: string | null | undefined, shown: boolean = MODERATORS_SEE_BLOCK_COUNT): string | null {
     if (!shown) return null;
     const who = cleanName(name);
@@ -131,7 +131,7 @@ const reportFields = (): ReportFieldWords => ({ why: t('Why?'), fewWords: t('A f
 export interface BlockSheetWords extends ReportFieldWords {
     title: string;
     body: string;
-    /** {@link blockCountLine}: null until slice R3. */
+    /** {@link blockCountLine}: what the moderators see of a block. */
     countLine: string | null;
     /** The tick, off when the sheet opens. */
     alsoReport: string;

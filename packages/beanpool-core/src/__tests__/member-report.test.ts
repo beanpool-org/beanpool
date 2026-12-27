@@ -118,7 +118,7 @@ describe('the Block sheet', () => {
         expect(blockSheet({ name: 'Sam', alsoReport: false })).toEqual({
             title: 'Block Sam?',
             body: "You won't see Sam's posts in the Market or get direct messages from them. You may still see Sam in group chats and some other places. Sam is not told.",
-            countLine: null,
+            countLine: 'Your moderators see how many members have blocked Sam, not who.',
             alsoReport: 'Also report Sam to the moderators',
             reportNote: null,
             why: 'Why?',
@@ -142,14 +142,15 @@ describe('the Block sheet', () => {
         }
     });
 
-    it('says nothing of a count the moderators cannot see yet (slice R3 turns it on)', () => {
-        expect(MODERATORS_SEE_BLOCK_COUNT).toBe(false);
-        for (const name of ['Sam', '', null]) for (const alsoReport of [true, false]) {
-            expect(blockSheet({ name, alsoReport }).countLine).toBeNull();
+    it('says the moderators see how many members blocked them, never who, whichever way the tick stands (slice R3)', () => {
+        expect(MODERATORS_SEE_BLOCK_COUNT).toBe(true);
+        for (const alsoReport of [true, false]) {
+            expect(blockSheet({ name: 'Sam', alsoReport }).countLine).toBe('Your moderators see how many members have blocked Sam, not who.');
+            for (const name of ['', null]) {
+                expect(blockSheet({ name, alsoReport }).countLine).toBe('Your moderators see how many members have blocked them, not who.');
+            }
         }
-        expect(blockCountLine('Sam')).toBeNull();
-        expect(blockCountLine('Sam', true)).toBe('Your moderators see how many members have blocked Sam, not who.');
-        expect(blockCountLine(null, true)).toBe('Your moderators see how many members have blocked them, not who.');
+        expect(blockCountLine('Sam', false)).toBeNull();
     });
 });
 

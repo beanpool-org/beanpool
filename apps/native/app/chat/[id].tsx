@@ -1619,7 +1619,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
         const { item, blocks } = reportingLine;
         try {
             let outcome: RequestReportOutcome = 'reported';
-            if (blocks) outcome = await reportRequestAndBlock(String(id), item, blocks, reason, identity?.publicKey ?? '', ...(at ? [at] as const : [] as const));
+            if (blocks) outcome = await reportRequestAndBlock(String(id), item, blocks, reason, identity?.publicKey ?? '', at ?? undefined, convRow ? peerName : null);
             else await reportDmLine(String(id), String(item.id), wordsOfLine(item), reason, at);
             hapticSuccess();
             const notSent = outcome === 'reported' ? null : requestReportNotSentWords(outcome);

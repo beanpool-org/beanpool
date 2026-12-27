@@ -485,6 +485,25 @@ export function ledgerRowName(row: LedgerRowFacts): LedgerRowTitle | null {
     return { ...ledgerDealRowName({ flow: row.incoming ? 'back-to-you' : 'into-trust' }), note: '' };
 }
 
+/** The other account of a row between two accounts, as far as the app knows it. */
+export interface LedgerPeer {
+    /** Its name: a member's from the member list, an enterprise's as the node sends it with the row. */
+    name?: string | null;
+    /** Whether it is an enterprise, by the node's word; none while no node has said. */
+    enterprise?: boolean | null;
+}
+
+/**
+ * What a Ledger row calls the other account: its name, else plain words for what is known of it, never a piece of its key.
+ * A person with no name here is no longer on the member list (they left, or never joined).
+ */
+export function ledgerPeerName(peer: LedgerPeer): string {
+    const name = peer.name?.trim();
+    if (name) return name;
+    if (peer.enterprise) return t('An enterprise');
+    return peer.enterprise === false ? t('Someone') : t('A member or an enterprise');
+}
+
 /** The listing a Ledger row's note names, and the note's words on either side of it. */
 export interface LedgerNoteListing { id: string; before: string; after: string }
 

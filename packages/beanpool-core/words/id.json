@@ -3811,5 +3811,8 @@
   "This one is free. No Beans move.": "Ini gratis. Tidak ada Kacang yang berpindah.",
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "Kamu membayar {n} Kacang. Kacang itu ditahan dalam jaminan sampai kamu menyatakan pekerjaannya selesai. Lalu {name} menerima {net}. Biaya pasar {rate} masuk ke sarana bersama."
-  }
+  },
+  "An enterprise": "Sebuah usaha",
+  "Someone": "Seseorang",
+  "A member or an enterprise": "Seorang anggota atau sebuah usaha"
 }

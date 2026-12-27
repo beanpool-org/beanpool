@@ -1993,7 +1993,8 @@ router.get('/api/ledger/transactions', async (ctx) => {
     }
     const limit = clampLimit(ctx.query.limit);
     const offset = clampOffset(ctx.query.offset);
-    ctx.body = getTransactions(publicKey, limit, offset);
+    // An enterprise is named on a row to whoever may read its page here: a member, or anyone where every read is open.
+    ctx.body = getTransactions(publicKey, limit, offset, !ENFORCE_READ_AUTH || passesReadGate(reader));
 });
 
 // The member's own export: the Community Pool, their balance and every transaction they are a party to. The whole node's

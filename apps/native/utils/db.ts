@@ -531,7 +531,7 @@ export const COPY_SCHEMA = 9;
 const CACHE_TABLES = [
     'messages', 'conversation_participants', 'conversations', 'posts', 'marketplace_transactions', 'transactions', 'accounts', 'members',
     'projects', 'friends', 'ratings', 'member_reviews_read', 'poll_votes', 'event_rsvps', 'nearby_tied', 'nearby_held', 'knowledge_posts',
-    'forum_kept',
+    'forum_kept', 'ledger_accounts',
 ] as const;
 const DROP_CACHE_TABLES_SQL = CACHE_TABLES.map((table) => `DROP TABLE IF EXISTS ${table};`).join(' ');
 /** The friends this phone added off-grid (6c) and those of them refused for good (6d): the account's own, dropped as it leaves. */
@@ -613,6 +613,10 @@ async function _doInitDB(database: SQLite.SQLiteDatabase, clear: CopyClear | nul
             memo TEXT,
             timestamp DATETIME DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
         );
+
+        -- 2b. The other account of a Ledger row, as the node says it (keepLedgerAccounts): whether it is an enterprise, and an
+        -- enterprise's name. The members table never holds an enterprise: the member directory lists none.
+        CREATE TABLE IF NOT EXISTS ledger_accounts (public_key TEXT PRIMARY KEY, enterprise INTEGER NOT NULL, name TEXT);
 
         CREATE INDEX IF NOT EXISTS idx_transactions_from ON transactions(from_pubkey);
         CREATE INDEX IF NOT EXISTS idx_transactions_to ON transactions(to_pubkey);
@@ -3324,6 +3328,7 @@ async function askNodeForTransactions(database: SQLite.SQLiteDatabase, anchorUrl
                                 if (result.changes > 0) newInserted = true;
                             } catch(e) {}
                         }
+                        if (await keepLedgerAccounts(database, pubkey, txns)) newInserted = true;
                     });
                 } finally {
                     releaseSyncLock();
@@ -3331,11 +3336,81 @@ async function askNodeForTransactions(database: SQLite.SQLiteDatabase, anchorUrl
                 if (newInserted) {
                     DeviceEventEmitter.emit('sync_data_updated');
                 }
+                // A node from before it said which rows are an enterprise's: asked by key, behind the list, which never waits on it.
+                if (txns.some((t: any) => t.enterprise === undefined)) void askLedgerAccountsByKey(database, anchorUrl, pubkey);
             }
         }
         return true;
     } catch (e) {
         return false;
+    }
+}
+
+/** A ledger account of the node's own (a hold, a project's wallet, another community, the Commons), which core names. */
+const isNodeLedgerAccount = (key: string) => key === 'COMMONS_POOL' || /^(?:escrow|project|bridge)_/.test(key);
+
+/** One account as the node said it, kept: whether that changed anything. A name the node no longer gives is kept as last read. */
+async function keepLedgerAccount(database: SQLite.SQLiteDatabase, key: string, enterprise: { name?: unknown } | null): Promise<boolean> {
+    const name = typeof enterprise?.name === 'string' && enterprise.name.trim() ? enterprise.name : null;
+    const kept = await database.runAsync(
+        `INSERT INTO ledger_accounts (public_key, enterprise, name) VALUES (?, ?, ?)
+         ON CONFLICT(public_key) DO UPDATE SET enterprise = excluded.enterprise, name = COALESCE(excluded.name, name)
+         WHERE enterprise != excluded.enterprise OR (excluded.name IS NOT NULL AND name IS NOT excluded.name)`,
+        [key, enterprise ? 1 : 0, name]
+    );
+    return kept.changes > 0;
+}
+
+/**
+ * What the node says of the other account on each of the member's rows (`enterprise`: `{ name }`, or null for one that is
+ * none), kept for the Ledger to name it by. Every read of the rows brings it, so rows already on the phone are named by the
+ * next one. Rows from a node that doesn't say it are left alone. Whether anything changed.
+ */
+async function keepLedgerAccounts(database: SQLite.SQLiteDatabase, me: string | null | undefined, rows: any[]): Promise<boolean> {
+    const said = new Map<string, { name?: unknown } | null>();
+    for (const t of rows) {
+        if (!t || t.enterprise === undefined) continue;
+        const from = t.from_pubkey || t.from, to = t.to_pubkey || t.to;
+        const peer = from === me ? to : from;
+        if (typeof peer === 'string' && peer && !isNodeLedgerAccount(peer) && !said.has(peer)) said.set(peer, t.enterprise);
+    }
+    let changed = false;
+    for (const [key, enterprise] of said) if (await keepLedgerAccount(database, key, enterprise)) changed = true;
+    return changed;
+}
+
+/** How many accounts one read of an older node's rows asks about; the next read asks the rest. */
+const LEDGER_ACCOUNTS_ASKED = 8;
+
+/**
+ * An older node's rows say nothing of an enterprise: the accounts of the latest rows that no member list names are asked by
+ * key, as Send asks (GET /api/treasury/:key). A 404 is an account that is no enterprise; no answer leaves it for the next read.
+ */
+async function askLedgerAccountsByKey(database: SQLite.SQLiteDatabase, anchorUrl: string, me: string): Promise<void> {
+    try {
+        const shown = await database.getAllAsync<{ peer: string }>(
+            `SELECT DISTINCT peer FROM (SELECT CASE WHEN from_pubkey = ? THEN to_pubkey ELSE from_pubkey END AS peer
+                FROM transactions WHERE from_pubkey = ? OR to_pubkey = ? ORDER BY timestamp DESC LIMIT 50)
+             WHERE peer NOT IN (SELECT public_key FROM members) AND peer NOT IN (SELECT public_key FROM ledger_accounts)`,
+            [me, me, me]
+        );
+        const unnamed = shown.map((r) => r.peer).filter((key) => !isNodeLedgerAccount(key)).slice(0, LEDGER_ACCOUNTS_ASKED);
+        const said = await Promise.all(unnamed.map(async (key) => {
+            const res = await signedGet(`/api/treasury/${encodeURIComponent(key)}`, { anchorUrl, deadlineMs: WALLET_READ_DEADLINE_MS }).catch(() => null);
+            if (res?.status === 404) return { key, enterprise: null };
+            const detail = res?.ok ? await res.json().catch(() => null) : null;
+            return detail?.publicKey === key ? { key, enterprise: { name: detail.name ?? detail.callsign } } : null;
+        }));
+        let changed = false;
+        await acquireSyncLock();
+        try {
+            for (const answer of said) if (answer && await keepLedgerAccount(database, answer.key, answer.enterprise)) changed = true;
+        } finally {
+            releaseSyncLock();
+        }
+        if (changed) require('react-native').DeviceEventEmitter.emit('sync_data_updated');
+    } catch (e) {
+        console.warn('[Ledger] Could not ask who an account is:', e);
     }
 }
 
@@ -3371,6 +3446,8 @@ async function readTransactionsCopy(database: SQLite.SQLiteDatabase, pubkey: str
                CASE WHEN t.from_pubkey = ? THEN t.to_pubkey ELSE t.from_pubkey END as peer_pubkey,
                CASE WHEN t.to_pubkey = ? THEN 'credit' ELSE 'debit' END as type,
                m_peer.callsign as peer_callsign,
+               la.enterprise as peer_enterprise,
+               la.name as enterprise_name,
                mt.post_title,
                mt.status as deal_status,
                mt.id as deal_id,
@@ -3383,6 +3460,7 @@ async function readTransactionsCopy(database: SQLite.SQLiteDatabase, pubkey: str
         LEFT JOIN members m_peer ON (
             CASE WHEN t.from_pubkey = ? THEN t.to_pubkey ELSE t.from_pubkey END = m_peer.public_key
         )
+        LEFT JOIN ledger_accounts la ON la.public_key = CASE WHEN t.from_pubkey = ? THEN t.to_pubkey ELSE t.from_pubkey END
         LEFT JOIN marketplace_transactions mt ON (
             (t.to_pubkey LIKE 'escrow_%' AND mt.id = SUBSTR(t.to_pubkey, 8)) OR
             (t.from_pubkey LIKE 'escrow_%' AND mt.id = SUBSTR(t.from_pubkey, 8)) OR
@@ -3394,10 +3472,11 @@ async function readTransactionsCopy(database: SQLite.SQLiteDatabase, pubkey: str
         WHERE t.from_pubkey = ? OR t.to_pubkey = ?
         ORDER BY t.timestamp DESC
         LIMIT 50
-    `, [pubkey, pubkey, pubkey, pubkey, pubkey, pubkey, pubkey]);
+    `, [pubkey, pubkey, pubkey, pubkey, pubkey, pubkey]);
     
     return rows.map(row => {
-        let peerName = row.peer_pubkey.slice(0, 8).toUpperCase();
+        // Its name where one is known, else null: the Ledger tab then says plain words (core ledgerPeerName), never its key.
+        const peerName: string | null = (row.peer_enterprise ? row.enterprise_name : null) ?? row.peer_callsign ?? null;
         // The deal a hold's row belongs to, when this phone has it: the Ledger tab names the row from it (core
         // ledgerRowName) and opens it. A hold the phone has no deal for carries none.
         let deal: { dealId: string; postId: string; status: string | null; title: string | null; name: string | null; buyer: boolean } | null = null;
@@ -3409,10 +3488,6 @@ async function readTransactionsCopy(database: SQLite.SQLiteDatabase, pubkey: str
                     name: (buyer ? row.seller_callsign : row.buyer_callsign) ?? null, buyer,
                 };
             }
-        } else if (row.peer_pubkey.startsWith('project_')) {
-            peerName = 'Project Wallet';
-        } else if (row.peer_callsign) {
-            peerName = row.peer_callsign;
         }
 
         return {
@@ -3422,6 +3497,8 @@ async function readTransactionsCopy(database: SQLite.SQLiteDatabase, pubkey: str
             amount_c: row.amount_c,
             fee_c: row.fee_c || 0,
             peer: peerName,
+            // Whether the other account is an enterprise, by the node's word; null while no node has said.
+            enterprise: row.peer_enterprise == null ? null : row.peer_enterprise === 1,
             // The other account's key: the Ledger tab names a hold's and the Commons' rows from it, and shows Beans from
             // someone blocked on this phone without their note (utils/ledger-note.ts).
             peerPubkey: row.peer_pubkey,
@@ -6355,6 +6432,7 @@ export async function applyDelta(delta: any, expectedDbName?: string, generation
                     [t.id ?? null, fromKey, toKey, t.amount_c, isHundredths(t.fee_c) ? t.fee_c : 0, t.memo ?? null, t.timestamp ?? null]
                 );
             }
+            await keepLedgerAccounts(txn, selfPubkey, delta.transactions);
         }
 
         if (delta.posts !== undefined) {

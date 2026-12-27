@@ -4978,5 +4978,8 @@
   "Filters": "필터",
   "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "빌려주는 사람이 수락할 때까지는 아무것도 보관되지 않아요. 수락하면 콩 {n}개가 안전 보관되고, 물건이 반납되면 빌려준 사람이 {net}를 받아요. {rate} 시장 수수료는 공유지로 가요."
-  }
+  },
+  "↑ Sent to {name}": "↑ {name}에게 보냄",
+  "↓ Received from {name}": "↓ {name}에게서 받음",
+  "an enterprise": "기업"
 }

@@ -254,6 +254,30 @@ async function main() {
             `its keeper reads its history (got ${keeperTx.status})`);
         const memberTx = await get(`/api/ledger/transactions?publicKey=${enterprise}`, carol);
         assert(memberTx.status === 403 && !memberTx.text.includes('Sentinel memo'), `a member who keeps nothing there is refused it (got ${memberTx.status})`);
+
+        // Each row names the enterprise on its other side and no person (engine/ledger-enterprise.ts), through the real reads.
+        tx('tx-priv-tip', enterprise, vera.pk, 1, 'Sentinel memo tip to vera');
+        const rowOf = async (who: Id, id: string, of = who.pk) => (await get(`/api/ledger/transactions?publicKey=${of}`, who)).body.find((t: any) => t.id === id);
+        const csvOf = async (who: Id, id: string) => String((await get('/api/ledger/export', who)).body?.transactionsCsv).split('\n').find(l => l.includes(id));
+        const bread = await rowOf(bob, 'tx-priv-bread');
+        assert(bread?.enterprise?.name === 'Priv Bakery' && Object.keys(bread.enterprise).join() === 'name', `Bob's row for the bread names the enterprise, and says nothing else of it (got ${JSON.stringify(bread?.enterprise)})`);
+        const toCarol = await rowOf(bob, 'tx-priv-bc');
+        assert(toCarol?.enterprise === null && !JSON.stringify(toCarol).includes('PrivCarol'), 'a row with a member says it is no enterprise, and names nobody');
+        assert((await rowOf(alice, 'tx-priv-bread', enterprise))?.enterprise === null, "the enterprise's own history, read by its keeper: Bob's row is no enterprise's");
+        assert((await rowOf(vera, 'tx-priv-tip'))?.enterprise?.name === null,
+            'a visitor, who may not read an enterprise here, is told it is one and not its name');
+        assert((await get('/api/ledger/export', vera)).status === 403, 'and has no export, so none names it');
+        const header = String((await get('/api/ledger/export', bob)).body?.transactionsCsv).split('\n')[0];
+        assert(header === 'Timestamp,Transaction_ID,From_Account,To_Account,Amount,Memo,Enterprise', `the export has a column for it, last (got ${header})`);
+        assert((await csvOf(bob, 'tx-priv-bread'))?.endsWith(',Priv Bakery') && (await csvOf(bob, 'tx-priv-bc'))?.endsWith(','), 'the export names the enterprise on its row, and nobody on a row with a member');
+        const setRow = (status: string, name = 'Priv Bakery') => db.prepare('UPDATE members SET status = ?, callsign = ? WHERE public_key = ?').run(status, name, enterprise);
+        setRow('completed');
+        assert((await rowOf(bob, 'tx-priv-bread'))?.enterprise?.name === 'Priv Bakery', 'wound up, it keeps its name on the row');
+        setRow('pruned');
+        assert((await rowOf(bob, 'tx-priv-bread'))?.enterprise?.name === null && (await csvOf(bob, 'tx-priv-bread'))?.endsWith(',An enterprise'), 'removed, it is an enterprise with no name');
+        setRow('active', '=SUM(A1), "Bread"');
+        assert((await csvOf(bob, 'tx-priv-bread'))?.endsWith(`,'=SUM(A1); 'Bread'`), `a name that starts like a formula is text in the export, in one column (got ${await csvOf(bob, 'tx-priv-bread')})`);
+        setRow('active');
         const list = await get('/api/treasuries');
         assert(list.status === 401 && list.body?.code === 'members_only' && !list.text.includes(enterprise),
             `the treasuries list is its members': a stranger is refused it, 401 members_only (got ${list.status} ${list.text.slice(0, 80)})`);

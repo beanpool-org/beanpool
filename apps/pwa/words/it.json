@@ -5175,5 +5175,8 @@
   "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Non viene trattenuto nulla finché chi presta non accetta. Poi {n} fagiolo resta trattenuto in garanzia e, una volta restituito l'oggetto, chi presta riceve {net}. La commissione di mercato del {rate} va ai Beni comuni.",
     "other": "Non viene trattenuto nulla finché chi presta non accetta. Poi {n} fagioli restano trattenuti in garanzia e, una volta restituito l'oggetto, chi presta riceve {net}. La commissione di mercato del {rate} va ai Beni comuni."
-  }
+  },
+  "↑ Sent to {name}": "↑ Inviati a {name}",
+  "↓ Received from {name}": "↓ Ricevuti da {name}",
+  "an enterprise": "un'impresa"
 }

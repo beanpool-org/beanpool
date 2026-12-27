@@ -3994,5 +3994,8 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "{n} fasulye ödersin. İş bitti diyene kadar güvencede tutulur. Sonra {name} {net} alır. {rate} pazar ücreti Ortak'a gider.",
     "other": "{n} fasulye ödersin. İş bitti diyene kadar güvencede tutulur. Sonra {name} {net} alır. {rate} pazar ücreti Ortak'a gider."
-  }
+  },
+  "An enterprise": "Bir girişim",
+  "Someone": "Biri",
+  "A member or an enterprise": "Bir üye veya bir girişim"
 }

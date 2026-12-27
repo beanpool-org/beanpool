@@ -3994,5 +3994,8 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "आप {n} फली देते हैं। यह सुरक्षित रखी जाती है, जब तक आप न कहें कि काम हो गया। फिर {name} को {net} मिलते हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।",
     "other": "आप {n} फलियाँ देते हैं। ये सुरक्षित रखी जाती हैं, जब तक आप न कहें कि काम हो गया। फिर {name} को {net} मिलते हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।"
-  }
+  },
+  "An enterprise": "एक उद्यम",
+  "Someone": "कोई",
+  "A member or an enterprise": "एक सदस्य या एक उद्यम"
 }

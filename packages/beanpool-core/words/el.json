@@ -3994,5 +3994,8 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Πληρώνετε {n} φασόλι. Μένει σε καταπίστευμα μέχρι να πείτε ότι η δουλειά έγινε. Τότε ο/η {name} λαμβάνει {net}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά.",
     "other": "Πληρώνετε {n} φασόλια. Μένουν σε καταπίστευμα μέχρι να πείτε ότι η δουλειά έγινε. Τότε ο/η {name} λαμβάνει {net}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά."
-  }
+  },
+  "An enterprise": "Ένα εγχείρημα",
+  "Someone": "Κάποιος",
+  "A member or an enterprise": "Ένα μέλος ή ένα εγχείρημα"
 }

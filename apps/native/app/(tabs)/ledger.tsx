@@ -39,7 +39,7 @@ import { palette } from '../../constants/colors';
 import {
     PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, memberLevel, monthlyCirculation, CIRCULATION_FREE_BEANS, beans,
     t, tn, word, formatDate, formatNumber, formatHundredths, parseHundredths, amountRefusalWords, isAmbiguousAmount, type TierName, type WordKey,
-    ledgerBudget, formatHistoryLine, VOUCH_PRESET_WORDS, creditStandingCard, sentLine, walletListView, walletBalanceView, walletFigure, isHundredths, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf, ledgerRowName, ledgerNoteListing,
+    ledgerBudget, formatHistoryLine, VOUCH_PRESET_WORDS, creditStandingCard, sentLine, walletListView, walletBalanceView, walletFigure, isHundredths, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf, ledgerRowName, ledgerPeerName, ledgerNoteListing,
     beansAmount,
 } from '@beanpool/core';
 import { askMyVouching, type MyVouching } from '../../utils/vouchers';
@@ -99,7 +99,7 @@ const INVITE_PERK = word('Invite others to join');
 /** A row of this phone's copy, as utils/db.ts getTransactions hands it back. */
 interface TxnDeal { dealId: string; postId: string; status: string | null; title: string | null; name: string | null; buyer: boolean }
 interface TxnRow {
-    type: string; peer: string; peerPubkey?: string | null; memo?: string | null; deal?: TxnDeal | null; projectWallet?: boolean;
+    type: string; peer: string | null; enterprise?: boolean | null; peerPubkey?: string | null; memo?: string | null; deal?: TxnDeal | null; projectWallet?: boolean;
 }
 
 /** What core calls a row whose other side is a hold, the Commons or another community (null: between two people). */
@@ -107,10 +107,10 @@ function rowTitle(item: TxnRow) {
     return ledgerRowName({ incoming: item.type === 'credit', account: item.peerPubkey, memo: item.memo, deal: item.deal });
 }
 
-/** A row's other side: core's name for it, else the member's name or key as it came. */
+/** A row's other side: core's name for it, else the member's or enterprise's name, else plain words (core ledgerPeerName). */
 function peerWords(item: TxnRow): string {
     if (item.projectWallet) return t('Project Wallet');
-    return rowTitle(item)?.text ?? item.peer;
+    return rowTitle(item)?.text ?? ledgerPeerName({ name: item.peer, enterprise: item.enterprise });
 }
 
 /**

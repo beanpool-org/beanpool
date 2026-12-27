@@ -25,6 +25,7 @@ import {
 import { mainLedgerAtLastCopy, type MainLedgerRecord } from './sync.js';
 import { PLAIN_TABLES } from './replication-manifest.js';
 import { noteAsReadBy, WITHHELD_NOTE_COLUMN, WITHHELD_NOTE_JOIN } from './withheld-notes.js';
+import { enterpriseOnRow, ENTERPRISE_COLUMNS, ENTERPRISE_JOIN } from './ledger-enterprise.js';
 
 export type { ReplicaConsistency, AuditSyncPayload };
 
@@ -416,7 +417,7 @@ export function exportLedgerAudit(): { balancesCsv: string; transactionsCsv: str
  * above, holding only what is theirs. Balances and trades are private (Marty, 2026-09-28): a member sees their own
  * balance and history and nobody else's, so the files carry the Community Pool (a community total, public), their own
  * balance, the Beans they hold in their own pending trades, and every transaction they are a party to. The full audit
- * above stays with the operator, who holds the database.
+ * above stays with the operator, who holds the database. A transaction with an enterprise names it in the last column.
  */
 export function exportLedgerFor(publicKey: string): { balancesCsv: string; transactionsCsv: string } {
     const member = db.prepare("SELECT callsign FROM members WHERE public_key = ?").get(publicKey) as { callsign: string } | undefined;
@@ -430,14 +431,17 @@ export function exportLedgerFor(publicKey: string): { balancesCsv: string; trans
         balancesCsv += `escrow_${tx.id},Escrow (Payer: ${(member?.callsign || 'you').replace(/,/g, '')}),Pending_Trade,${hundredthsAsDecimalText(tx.amount_c)}\n`;
     }
 
-    let transactionsCsv = 'Timestamp,Transaction_ID,From_Account,To_Account,Amount,Memo\n';
+    let transactionsCsv = 'Timestamp,Transaction_ID,From_Account,To_Account,Amount,Memo,Enterprise\n';
     // Each note as this member reads it: their own withheld note as they wrote it, BLOCKED_BEANS_NOTE in place of one kept
     // from them (engine/withheld-notes.ts).
-    const txHistory = db.prepare(`SELECT t.*, ${WITHHELD_NOTE_COLUMN} FROM transactions t ${WITHHELD_NOTE_JOIN}
-                                  WHERE t.from_pubkey = ? OR t.to_pubkey = ? ORDER BY t.timestamp ASC`).all(publicKey, publicKey) as any[];
+    const txHistory = db.prepare(`SELECT t.*, ${WITHHELD_NOTE_COLUMN}, ${ENTERPRISE_COLUMNS} FROM transactions t ${WITHHELD_NOTE_JOIN} ${ENTERPRISE_JOIN}
+                                  WHERE t.from_pubkey = ? OR t.to_pubkey = ? ORDER BY t.timestamp ASC`).all(publicKey, publicKey, publicKey) as any[];
     for (const tx of txHistory) {
         const memoSafe = noteAsReadBy(tx, publicKey).replace(/,/g, ';').replace(/\n/g, ' ').replace(/\r/g, '');
-        transactionsCsv += `${tx.timestamp},${tx.id},${tx.from_pubkey},${tx.to_pubkey},${hundredthsAsDecimalText(Number(tx.amount_c) || 0)},${memoSafe}\n`;
+        const enterprise = enterpriseOnRow(tx);
+        // Its keepers chose the name: a spreadsheet must read it as text, so one that starts like a formula gets a quote before it.
+        const enterpriseSafe = enterprise ? (enterprise.name ?? 'An enterprise').replace(/,/g, ';').replace(/"/g, "'").replace(/[\r\n]+/g, ' ').replace(/^(?=[=+\-@\t])/, "'") : '';
+        transactionsCsv += `${tx.timestamp},${tx.id},${tx.from_pubkey},${tx.to_pubkey},${hundredthsAsDecimalText(Number(tx.amount_c) || 0)},${memoSafe},${enterpriseSafe}\n`;
     }
 
     return { balancesCsv, transactionsCsv };

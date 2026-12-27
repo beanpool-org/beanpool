@@ -4978,5 +4978,8 @@
   "Filters": "Bộ lọc",
   "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "Không có khoản nào bị giữ cho đến khi người cho mượn đồng ý. Sau đó {n} Đậu được giữ uỷ thác, và khi món đồ được trả lại, người cho mượn nhận {net}. Phí chợ {rate} chuyển vào Commons."
-  }
+  },
+  "↑ Sent to {name}": "↑ Đã gửi đến {name}",
+  "↓ Received from {name}": "↓ Đã nhận từ {name}",
+  "an enterprise": "một doanh nghiệp"
 }

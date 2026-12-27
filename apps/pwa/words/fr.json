@@ -5175,5 +5175,8 @@
   "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Rien n'est retenu tant que la personne qui prête n'a pas accepté. Ensuite, {n} haricot est retenu en fiducie et, une fois l'objet rendu, la personne qui prête reçoit {net}. Les frais de marché de {rate} vont aux Communs.",
     "other": "Rien n'est retenu tant que la personne qui prête n'a pas accepté. Ensuite, {n} haricots sont retenus en fiducie et, une fois l'objet rendu, la personne qui prête reçoit {net}. Les frais de marché de {rate} vont aux Communs."
-  }
+  },
+  "↑ Sent to {name}": "↑ Envoyé à {name}",
+  "↓ Received from {name}": "↓ Reçu de {name}",
+  "an enterprise": "une entreprise"
 }

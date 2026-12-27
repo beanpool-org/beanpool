@@ -4978,5 +4978,8 @@
   "Filters": "フィルター",
   "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "貸し手が同意するまで何も保留されません。同意後、{n}豆が預かり中になり、品物が返却されると貸し手は{net}を受け取ります。{rate}の市場手数料はコモンズに送られます。"
-  }
+  },
+  "↑ Sent to {name}": "↑ {name}に送金",
+  "↓ Received from {name}": "↓ {name}から受取",
+  "an enterprise": "事業体"
 }

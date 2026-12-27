@@ -3994,5 +3994,8 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Pagas {n} frijol. Queda retenido en custodia hasta que digas que el trabajo está hecho. Entonces {name} recibe {net}. La cuota de mercado del {rate} va a Bienes comunes.",
     "other": "Pagas {n} frijoles. Quedan retenidos en custodia hasta que digas que el trabajo está hecho. Entonces {name} recibe {net}. La cuota de mercado del {rate} va a Bienes comunes."
-  }
+  },
+  "An enterprise": "Un emprendimiento",
+  "Someone": "Alguien",
+  "A member or an enterprise": "Un miembro o un emprendimiento"
 }

@@ -4978,5 +4978,8 @@
   "Filters": "Filter",
   "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "Tidak ada yang ditahan sampai pemberi pinjaman setuju. Lalu {n} Kacang ditahan dalam jaminan, dan setelah barang kembali, pemberi pinjaman menerima {net}. Biaya pasar {rate} masuk ke sarana bersama."
-  }
+  },
+  "↑ Sent to {name}": "↑ Terkirim ke {name}",
+  "↓ Received from {name}": "↓ Diterima dari {name}",
+  "an enterprise": "sebuah usaha"
 }

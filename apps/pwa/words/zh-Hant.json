@@ -4978,5 +4978,8 @@
   "Filters": "篩選",
   "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "在出借人同意之前，不會扣留任何豆子。同意後 {n} 顆豆子會先託管著，物品歸還後出借人收到 {net}。{rate} 的市場費歸入公共板塊。"
-  }
+  },
+  "↑ Sent to {name}": "↑ 已傳送給 {name}",
+  "↓ Received from {name}": "↓ 已收到 {name} 的付款",
+  "an enterprise": "一個在地事業"
 }

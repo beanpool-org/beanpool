@@ -3811,5 +3811,8 @@
   "This one is free. No Beans move.": "這個是免費的。不會轉移任何豆子。",
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "你支付 {n} 顆豆子。這些豆子會先託管著，直到你說事情做完了。然後 {name} 收到 {net}。{rate} 的市場費歸入公共板塊。"
-  }
+  },
+  "An enterprise": "一個在地事業",
+  "Someone": "某人",
+  "A member or an enterprise": "一位成員或一個在地事業"
 }

@@ -5173,5 +5173,8 @@
   "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Δεν δεσμεύεται τίποτα μέχρι να πει το ναι ο δανειστής. Τότε {n} φασόλι μπαίνει σε καταπίστευμα και, μόλις επιστραφεί το αντικείμενο, ο δανειστής λαμβάνει {net}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά.",
     "other": "Δεν δεσμεύεται τίποτα μέχρι να πει το ναι ο δανειστής. Τότε {n} φασόλια μπαίνουν σε καταπίστευμα και, μόλις επιστραφεί το αντικείμενο, ο δανειστής λαμβάνει {net}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά."
-  }
+  },
+  "↑ Sent to {name}": "↑ Στάλθηκαν: {name}",
+  "↓ Received from {name}": "↓ Λήφθηκαν: {name}",
+  "an enterprise": "ένα εγχείρημα"
 }

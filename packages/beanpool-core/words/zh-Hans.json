@@ -3811,5 +3811,8 @@
   "This one is free. No Beans move.": "这个是免费的。不会转移任何豆子。",
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "你支付 {n} 颗豆子。这些豆子会暂管着，直到你说事情做完了。然后 {name} 收到 {net}。{rate} 的市场费归入公共资金池。"
-  }
+  },
+  "An enterprise": "一家企业",
+  "Someone": "某人",
+  "A member or an enterprise": "一位成员或一家企业"
 }

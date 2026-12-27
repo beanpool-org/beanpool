@@ -5173,5 +5173,8 @@
   "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Ödünç veren evet diyene kadar hiçbir şey tutulmaz. Ardından {n} fasulye güvencede tutulur ve eşya geri verildiğinde ödünç veren {net} alır. {rate} pazar ücreti Ortak'a gider.",
     "other": "Ödünç veren evet diyene kadar hiçbir şey tutulmaz. Ardından {n} fasulye güvencede tutulur ve eşya geri verildiğinde ödünç veren {net} alır. {rate} pazar ücreti Ortak'a gider."
-  }
+  },
+  "↑ Sent to {name}": "↑ Gönderilen: {name}",
+  "↓ Received from {name}": "↓ Alınan: {name}",
+  "an enterprise": "bir girişim"
 }

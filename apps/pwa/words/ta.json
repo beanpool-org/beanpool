@@ -5173,5 +5173,8 @@
   "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "இரவல் தருபவர் ஒப்புக்கொள்ளும் வரை எதுவும் நிறுத்தி வைக்கப்படாது. பின்னர் {n} பயறு நம்பிக்கைப் பொறுப்பில் வைக்கப்படும்; பொருள் திரும்பியதும் இரவல் தருபவர் {net} பெறுவார். {rate} சந்தைக் கட்டணம் பொதுவுக்குச் செல்லும்.",
     "other": "இரவல் தருபவர் ஒப்புக்கொள்ளும் வரை எதுவும் நிறுத்தி வைக்கப்படாது. பின்னர் {n} பயறுகள் நம்பிக்கைப் பொறுப்பில் வைக்கப்படும்; பொருள் திரும்பியதும் இரவல் தருபவர் {net} பெறுவார். {rate} சந்தைக் கட்டணம் பொதுவுக்குச் செல்லும்."
-  }
+  },
+  "↑ Sent to {name}": "↑ அனுப்பப்பட்டது: {name}",
+  "↓ Received from {name}": "↓ பெறப்பட்டது: {name}",
+  "an enterprise": "ஒரு கூட்டு முயற்சி"
 }

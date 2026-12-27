@@ -5181,5 +5181,8 @@
   "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Hakuna kinachozuiliwa hadi mkopeshaji akubali. Kisha maharagwe {n} yanashikiliwa kwa amana, na kitu kikirudishwa mkopeshaji anapokea {net}. Ada ya soko ya {rate} huenda kwenye Mali za Pamoja.",
     "other": "Hakuna kinachozuiliwa hadi mkopeshaji akubali. Kisha maharagwe {n} yanashikiliwa kwa amana, na kitu kikirudishwa mkopeshaji anapokea {net}. Ada ya soko ya {rate} huenda kwenye Mali za Pamoja."
-  }
+  },
+  "↑ Sent to {name}": "↑ Zilizotumwa kwa {name}",
+  "↓ Received from {name}": "↓ Zilizopokewa kutoka kwa {name}",
+  "an enterprise": "biashara"
 }

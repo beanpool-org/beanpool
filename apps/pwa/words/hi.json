@@ -5181,5 +5181,8 @@
   "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "जब तक उधार देने वाला हाँ नहीं कहता, तब तक कुछ भी रोका नहीं जाता। फिर {n} फली सुरक्षित रखी जाती है, और वस्तु वापस आने पर उधार देने वाले को {net} मिलते हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।",
     "other": "जब तक उधार देने वाला हाँ नहीं कहता, तब तक कुछ भी रोका नहीं जाता। फिर {n} फलियाँ सुरक्षित रखी जाती हैं, और वस्तु वापस आने पर उधार देने वाले को {net} मिलते हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।"
-  }
+  },
+  "↑ Sent to {name}": "↑ {name} को भेजा गया",
+  "↓ Received from {name}": "↓ {name} से प्राप्त हुआ",
+  "an enterprise": "एक उद्यम"
 }

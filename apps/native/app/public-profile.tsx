@@ -47,6 +47,7 @@ import { CreditCard } from '../components/CreditCard';
 import { useCreditGiver } from '../utils/use-credit-giver';
 import { ReadFailed } from '../components/ReadFailed';
 import { trustReadOutcome, type TrustRead } from '../utils/profile-read';
+import { SWITCH_LABEL_MIN_SCALE, switchLines } from '../utils/switch-label';
 
 
 
@@ -387,12 +388,12 @@ export default function PublicProfileScreen() {
 
         // Tabs
         tabBar: {
-            flexDirection: 'row', backgroundColor: colors.surface.card,
+            flexDirection: 'row', flexWrap: 'wrap', backgroundColor: colors.surface.card,
             borderBottomWidth: 1, borderBottomColor: colors.border.default, paddingHorizontal: 16,
         },
-        tab: { flex: 1, paddingVertical: 14, alignItems: 'center', borderBottomWidth: 2, borderBottomColor: 'transparent' },
+        tab: { flexGrow: 1, flexShrink: 1, paddingHorizontal: 4, paddingVertical: 14, alignItems: 'center', borderBottomWidth: 2, borderBottomColor: 'transparent' },
         tabActive: { borderBottomColor: colors.brand.primary },
-        tabText: { fontSize: 14, fontWeight: '600', color: colors.text.muted },
+        tabText: { textAlign: 'center', fontSize: 14, fontWeight: '600', color: colors.text.muted },
         tabTextActive: { color: colors.brand.primary, fontWeight: '800' },
         tabContent: { padding: 16 },
 
@@ -1070,6 +1071,14 @@ export default function PublicProfileScreen() {
             </SafeAreaView>
         );
     }
+
+    // The three tabs' names. Each tab is as wide as its name, and one too long to sit beside the others takes a second
+    // line of the bar (utils/switch-label.ts).
+    const tabWords = {
+        listings: activePosts.length > 0 ? t('Listings ({n})', { n: activePosts.length }) : t('Listings'),
+        reviews: isSelf ? (ratings.length > 0 ? t('Received ({n})', { n: ratings.length }) : t('Received', undefined, 'reviews')) : (ratings.length > 0 ? t('Reviews ({n})', { n: ratings.length }) : t('Reviews')),
+        given: given.length > 0 ? t('Given ({n})', { n: given.length }) : t('Given', undefined, 'reviews'),
+    };
 
     return (
         <SafeAreaView style={styles.container}>
@@ -1806,8 +1815,8 @@ export default function PublicProfileScreen() {
                                 style={[styles.tab, activeTab === 'listings' && styles.tabActive]}
                                 onPress={() => setActiveTab('listings')}
                             >
-                                <Text style={[styles.tabText, activeTab === 'listings' && styles.tabTextActive]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} allowFontScaling={false}>
-                                    {activePosts.length > 0 ? t('Listings ({n})', { n: activePosts.length }) : t('Listings')}
+                                <Text style={[styles.tabText, activeTab === 'listings' && styles.tabTextActive]} numberOfLines={switchLines(tabWords.listings)} adjustsFontSizeToFit minimumFontScale={SWITCH_LABEL_MIN_SCALE}>
+                                    {tabWords.listings}
                                 </Text>
                             </Pressable>
                             <Pressable
@@ -1816,10 +1825,8 @@ export default function PublicProfileScreen() {
                                 style={[styles.tab, activeTab === 'reviews' && styles.tabActive]}
                                 onPress={() => setActiveTab('reviews')}
                             >
-                                <Text style={[styles.tabText, activeTab === 'reviews' && styles.tabTextActive]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} allowFontScaling={false}>
-                                    {isSelf
-                                        ? (ratings.length > 0 ? t('Received ({n})', { n: ratings.length }) : t('Received', undefined, 'reviews'))
-                                        : (ratings.length > 0 ? t('Reviews ({n})', { n: ratings.length }) : t('Reviews'))}
+                                <Text style={[styles.tabText, activeTab === 'reviews' && styles.tabTextActive]} numberOfLines={switchLines(tabWords.reviews)} adjustsFontSizeToFit minimumFontScale={SWITCH_LABEL_MIN_SCALE}>
+                                    {tabWords.reviews}
                                 </Text>
                             </Pressable>
                             {isSelf && (
@@ -1829,8 +1836,8 @@ export default function PublicProfileScreen() {
                                     style={[styles.tab, activeTab === 'given' && styles.tabActive]}
                                     onPress={() => setActiveTab('given')}
                                 >
-                                    <Text style={[styles.tabText, activeTab === 'given' && styles.tabTextActive]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} allowFontScaling={false}>
-                                        {given.length > 0 ? t('Given ({n})', { n: given.length }) : t('Given', undefined, 'reviews')}
+                                    <Text style={[styles.tabText, activeTab === 'given' && styles.tabTextActive]} numberOfLines={switchLines(tabWords.given)} adjustsFontSizeToFit minimumFontScale={SWITCH_LABEL_MIN_SCALE}>
+                                        {tabWords.given}
                                     </Text>
                                 </Pressable>
                             )}

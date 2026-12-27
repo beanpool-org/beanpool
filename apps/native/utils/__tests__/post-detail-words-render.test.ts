@@ -292,7 +292,7 @@ describe("a listing's page in the pseudo-locale: every word on it came through t
         await tapId('member-sheet-also');
         await act(async () => { Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Child safety')!.click(); });
         await tapId('member-sheet-submit');
-        expect(blocks.calls).toEqual([[OFFER.author_pubkey, { reporterPubkey: ME.publicKey, reason: 'Child safety' }]]);
+        expect(blocks.calls).toEqual([[OFFER.author_pubkey, { reporterPubkey: ME.publicKey, reason: 'Child safety', name: OFFER.author_callsign }]]);
     });
 
     it('an Offer by the hour: the confirmation asks the hours; a profile with no photo is asked for one first', async () => {

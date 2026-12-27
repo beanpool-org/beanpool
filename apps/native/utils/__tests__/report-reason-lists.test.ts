@@ -197,11 +197,12 @@ describe('the phone\'s report lists', () => {
         expect(calls.sort()).toEqual([
             'app/forum/[id].tsx: post.writer.publicKey',
             'components/Bills.tsx: bill.billerPublicKey',
-            'utils/member-report.ts: target, reason === undefined ? null : { reporterPubkey: me, reason }',
+            'utils/member-report.ts: target, reason === undefined ? null : { reporterPubkey: me, reason, ...(name ? { name } : {}) }',
             'utils/outside-chat-live.ts: key, undefined, undefined, found?.inPlace ?? undefined',
             'utils/request-report.ts: peer',
             'utils/request-report.ts: peer, myPubkey, reason',
             'utils/request-report.ts: peer, myPubkey, reason, community',
+            'utils/request-report.ts: peer, myPubkey, reason, community, name',
             'utils/request-report.ts: peer, undefined, undefined, community',
         ]);
     });

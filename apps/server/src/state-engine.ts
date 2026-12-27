@@ -74,6 +74,7 @@ import { dropKeptNoticesOf, tidyKeptNotices, markKeptNoticesSeen } from './engin
 import { dropKnowledgeOf } from './engine/knowledge-drafts.js';
 import { dropForumOf, removeForumPostAsModerator } from './engine/forum.js';
 import { tidyEndedPins } from './engine/pins.js';
+import { tellOwnersOfBlocks } from './engine/blocked-by-count.js';
 import {
     newPushNotice, keepPushNotices, tidyPushNotices, dropPushNoticesOf, neutralisePushNoticesNaming, markPushNoticesSeen, markPushNoticesSeenWhere, markAllPushNoticesSeen,
     keptNoticeIdsOf, type PushNoticeRow,
@@ -1592,6 +1593,15 @@ export function runMarketplaceHygiene(): void {
         if (cleared > 0) console.log(`📌 Cleared ${cleared} pin(s) that ended`);
     } catch (e) {
         console.warn('[Pins] Hygiene tidy failed:', e);
+    }
+
+    // 8. Someone 3 members have blocked in 30 days: one bell notice to the owners and admins, how many and never who
+    // (engine/blocked-by-count.ts). The line says how many people it was about, and no name.
+    try {
+        const about = tellOwnersOfBlocks({ deliverPushNotices });
+        if (about > 0) console.log(`🔔 Told the owners and admins of ${about} member(s) several people have blocked`);
+    } catch (e: any) {
+        console.warn('[Blocks] The look for the owners and admins failed:', e?.message || e);
     }
 }
 
@@ -11318,11 +11328,12 @@ export function setHolidayMode(publicKey: string, enabled: boolean): { ok: true;
 export type PushCategory = 'chat' | 'marketplace' | 'escrow' | 'recovery' | 'knocks' | 'forum';
 
 /**
- * Notices to a node's owners about the server itself (services/alerts.ts, services/standby-health.ts): sent whatever the
- * owner's category toggles say. They ride the marketplace category only for its Android channel; turning off
+ * Notices to a node's owners about the server itself (services/alerts.ts, services/standby-health.ts), and to its owners and
+ * admins about someone several members have blocked (engine/blocked-by-count.ts): sent whatever their category toggles say.
+ * They ride the marketplace category only for its Android channel; turning off
  * "Marketplace Activity" is about requests and approvals, not the server (#1738 review).
  */
-const OWNER_SERVER_KINDS: ReadonlySet<PushNoticeKind> = new Set<PushNoticeKind>(['owner.alert', 'owner.standby']);
+const OWNER_SERVER_KINDS: ReadonlySet<PushNoticeKind> = new Set<PushNoticeKind>(['owner.alert', 'owner.standby', 'owner.blocks']);
 
 /**
  * The kinds of push that carry a member's own line, which nobody who has blocked them gets (dispatchPushNotification). The

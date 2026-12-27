@@ -520,7 +520,7 @@ export type NoticeRoute = '/(tabs)' | '/(tabs)/market' | '/(tabs)/chats?view=mes
     | '/(tabs)/chats?filter=requests' | '/(tabs)/projects?section=decide'
     | '/(tabs)/people?view=community&credit=vouchers' | `/(tabs)/people?view=community&credit=vouchers&voucher=${string}`
     | `/post/${string}` | `/chat/${string}` | '/learn/mine' | '/learn/check'
-    | `/treasury-manage?publicKey=${string}` | `/group/${string}?invited=1` | `/(tabs)/market?dealsTab=bills&bill=${string}`;
+    | `/treasury-manage?publicKey=${string}` | `/public-profile?publicKey=${string}` | `/group/${string}?invited=1` | `/(tabs)/market?dealsTab=bills&bill=${string}`;
 
 /**
  * The Chat tab on Chats, at Messages: where a notice about messages lands when it names no chat or screen (the phone's own
@@ -572,8 +572,8 @@ const TAB_ROUTES: Record<PushNoticeTab, NoticeRoute> = {
 
 /**
  * Where a valid notice's tap lands, from what its community answered for it (`data` of `GET /api/notices/push/<id>`,
- * or nothing when it couldn't be had): a post or a chat when the answer names one by an id in the node's own shape, an
- * enterprise's keepers' console by its key (a keepers' vote opening: its Decisions block is there since slice S7), a group by its id (its members' vote opening), a group's invite landing by its id (an invitation), Settings when it says so, and otherwise the tab for the notice's kind; Home, where the app opens, for a kind this
+ * or nothing when it couldn't be had): a post or a chat when the answer names one by an id in the node's own shape, a
+ * member's profile by their key (someone several members have blocked, to an owner or admin), an enterprise's keepers' console by its key (a keepers' vote opening: its Decisions block is there since slice S7), a group by its id (its members' vote opening), a group's invite landing by its id (an invitation), Settings when it says so, and otherwise the tab for the notice's kind; Home, where the app opens, for a kind this
  * build doesn't know (`kind` null). Every route is one of a fixed few; the only text taken from the answer is an id that matched
  * {@link NODE_ID}.
  */
@@ -586,6 +586,8 @@ export function noticeRoute(kind: PushNoticeKind | null, details: unknown): Noti
     }
     if (d.screen === 'chat' && typeof d.conversationId === 'string' && NODE_ID.test(d.conversationId)) return `/chat/${d.conversationId}`;
     if (d.screen === 'enterprise' && typeof d.publicKey === 'string' && ENTERPRISE_KEY.test(d.publicKey)) return `/treasury-manage?publicKey=${d.publicKey}`;
+    // A member's profile: someone several members have blocked, to an owner or admin (owner.blocks, server engine/blocked-by-count.ts).
+    if (d.screen === 'profile' && typeof d.publicKey === 'string' && MEMBER_KEY.test(d.publicKey)) return `/public-profile?publicKey=${d.publicKey}`;
     // A group's vote opening: the group itself, its info sheet open on its Decisions block; never Talk (slice S3).
     if (d.screen === 'group' && typeof d.groupId === 'string' && NODE_ID.test(d.groupId)) return `/chat/${d.groupId}?group=1&info=1`;
     // An invitation to a group: its invite landing, opened as an invitation (utils/your-groups.ts inviteLandingHref), with

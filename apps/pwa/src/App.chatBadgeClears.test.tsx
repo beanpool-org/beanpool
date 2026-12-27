@@ -60,6 +60,8 @@ vi.mock('./lib/blocklist', () => ({
     getBlockedUsers: vi.fn(() => []),
     onBlocklistUpdated: vi.fn(() => () => {}),
     retryPendingReports: vi.fn(async () => {}),
+    REPORT_NEWS_EVENT: 'bp_report_news',
+    reportNews: () => ({ waiting: [], notSent: [] }),
     startBlocklist: vi.fn(),
 }));
 

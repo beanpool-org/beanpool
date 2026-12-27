@@ -226,19 +226,19 @@ for (const theme of ['light', 'dark'] as const) {
         it('the list card: "300 each" at the row\'s end, "20 left · or all for 5,500" under the title as two whole phrases', async () => {
             await renderMarket();
             const lot = cardOf('p-lot');
-            expect(words(lot.querySelector('[data-testid="listing-price-each"]'))).toBe('300 each');
+            expect(words(lot.querySelector('[data-testid="listing-price-each"]'))).toBe('300 Beans each');
             const line = lot.querySelector('[data-testid="listing-each-line"]')!;
-            expect(words(line)).toBe('20 left · or all for 5,500');
+            expect(words(line)).toBe('20 left · or all for 5,500 Beans');
             // The phrases are their own boxes, so a narrow screen breaks between them and never inside one.
             expect(words(line.querySelector('[data-testid="listing-each-stock"]'))).toBe('20 left ·');
-            expect(words(line.querySelector('[data-testid="listing-each-all"]'))).toBe('or all for 5,500');
+            expect(words(line.querySelector('[data-testid="listing-each-all"]'))).toBe('or all for 5,500 Beans');
             expect(line.getAttribute('data-wrap')).toBe('wrap');
             // Neither the price nor the line is clamped to a number of lines (no ellipsis).
             expect(lot.querySelector('[data-testid="listing-price-each"] [data-lines]')).toBeNull();
             expect(line.querySelector('[data-lines]')).toBeNull();
-            // The picture is the Beans sign's place: no emoji reaches a phone with no glyph for it.
+            // The unit is the word: no emoji reaches a phone with no glyph for it, and no picture stands for the Beans.
             expect(lot.textContent).not.toContain('🫘');
-            expect(lot.querySelectorAll('[data-testid="listing-price-each"] img')).toHaveLength(1);
+            expect(lot.querySelectorAll('[data-testid="listing-price-each"] img')).toHaveLength(0);
         });
 
         it('one taken singly: the price for all is gone; all held: words, not a count; a free one says Free and its count', async () => {
@@ -263,11 +263,11 @@ for (const theme of ['light', 'dark'] as const) {
             await renderMarket();
             await click(host.querySelector('[aria-label="Grid view"]'));
             const lot = cardOf('p-lot');
-            expect(words(lot.querySelector('[data-testid="listing-price-each"]'))).toBe('300 each all 5,500');
-            expect(words(lot.querySelector('[data-testid="listing-price-all"]'))).toBe('all 5,500');
+            expect(words(lot.querySelector('[data-testid="listing-price-each"]'))).toBe('300 Beans each all 5,500 Beans');
+            expect(words(lot.querySelector('[data-testid="listing-price-all"]'))).toBe('all 5,500 Beans');
             expect(words(lot.querySelector('[data-testid="card-stock-chip"]'))).toBe('20 LEFT');
             expect(lot.querySelector('[data-testid="card-stock-chip"]')!.closest('[data-testid="grid-last-row"]')).not.toBeNull();
-            expect(words(cardOf('p-nolot').querySelector('[data-testid="listing-price-each"]'))).toBe('300 each');
+            expect(words(cardOf('p-nolot').querySelector('[data-testid="listing-price-each"]'))).toBe('300 Beans each');
             expect(words(cardOf('p-nolot').querySelector('[data-testid="card-stock-chip"]'))).toBe('19 LEFT');
             expect(words(cardOf('p-out').querySelector('[data-testid="card-stock-chip"]'))).toBe('ALL TAKEN FOR NOW');
             expect(cardOf('p-plain').querySelector('[data-testid="card-stock-chip"]')).toBeNull();
@@ -279,7 +279,7 @@ for (const theme of ['light', 'dark'] as const) {
             await click(host.querySelector('[aria-label="Grid view"]'));
             await click(host.querySelector('[aria-label="Compact view"]'));
             const lot = cardOf('p-lot');
-            expect(words(lot.querySelector('[data-testid="listing-price-each"]'))).toBe('300 each all 5,500');
+            expect(words(lot.querySelector('[data-testid="listing-price-each"]'))).toBe('300 Beans each all 5,500 Beans');
             expect(words(lot.querySelector('[data-testid="card-stock"]'))).toBe('20 left');
             expect(words(cardOf('p-nolot').querySelector('[data-testid="card-stock"]'))).toBe('19 left');
             expect(cardOf('p-nolot').querySelector('[data-testid="listing-price-all"]')).toBeNull();

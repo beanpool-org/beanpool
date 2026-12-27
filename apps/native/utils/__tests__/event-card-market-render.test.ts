@@ -540,11 +540,16 @@ describe("the grid tile (P3'): the listing tile's shell, the four rows, the mark
         const colors = which === 'dark' ? darkColors : lightColors;
         await showTile(MARKET);
         const frame = blockEl().previousElementSibling!;
-        expect(styleOf(frame)).toEqual({ position: 'relative', width: '100%', aspectRatio: 4 / 3 });
+        // 4:3 at the least, as the listing's tile (#3519 r2): the strut is three quarters of the frame's width tall.
+        expect(styleOf(frame)).toEqual({ flexDirection: 'row', width: '100%', flexGrow: 1 });
+        expect(Array.from(frame.children).some((c) => styleOf(c).width === 0 && styleOf(c).paddingTop === '75%')).toBe(true);
         expect(frame.querySelector('img')?.getAttribute('data-src')).toContain('/api/marketplace/posts/ev-farmers/photos/0');
         const chip = byTestId('event-type-chip')!;
         expect(frame.contains(chip)).toBe(true);
-        expect(styleOf(chip.parentElement)).toEqual({ position: 'absolute', top: 8, left: 8 });
+        // First in the column of what is on the photo, 8 in from its top-left corner, the pills' row after it.
+        expect(styleOf(chip.parentElement)).toMatchObject({ flex: 1, padding: 8, justifyContent: 'space-between', alignItems: 'flex-start' });
+        expect(chip.parentElement!.firstElementChild).toBe(chip);
+        expect(chip.nextElementSibling).toBe(byTestId('grid-badge-row'));
         expect(styleOf(chip)).toMatchObject({ backgroundColor: colors.tile.event.tint, borderRadius: MARKET_CHIP.radius, paddingHorizontal: MARKET_CHIP.paddingHorizontal, paddingVertical: MARKET_CHIP.paddingVertical });
         expect(styleOf(chip.firstElementChild)).toMatchObject({ fontSize: 10, fontWeight: '800', color: colors.tile.event.ink });
         expect(chip.textContent).toBe('EVENT');

@@ -9,7 +9,7 @@
  * No `react-native` in this file: plain utils (utils/enterprise-season.ts) import it. The phone's version is handed in once
  * by components/LanguageProvider.tsx; until then, and in a test that hands in none, the sign is left as it is.
  */
-import { BEANS_SIGN, PER_ITEM_WORDS, beansAmount, formatHundredths, isHundredths, setSentenceAdapter, signedBeans, type Hundredths } from '@beanpool/core';
+import { BEANS_SIGN, beansAmount, formatHundredths, isHundredths, setSentenceAdapter, signedBeans, type Hundredths } from '@beanpool/core';
 
 /** The first Android that draws 🫘. */
 export const BEANS_EMOJI_API = 33;
@@ -33,11 +33,6 @@ const AFTER_A_FIGURE = new RegExp(`(${FIGURE})\\s*${BEANS_SIGN}`, 'g');
 const BEFORE_A_FIGURE = new RegExp(`${BEANS_SIGN}\\s*(${FIGURE})`, 'g');
 const ALONE_IN_BRACKETS = new RegExp(`([(（])\\s*${BEANS_SIGN}\\s*([)）])`, 'g');
 
-/** Sentences a screen draws with the Beans picture where the sign stands (components/BeansText.tsx): left as they are. */
-const DRAWN_AS_A_PICTURE: ReadonlySet<string> = new Set(
-    [PER_ITEM_WORDS.eachShort, PER_ITEM_WORDS.orAllForShort, PER_ITEM_WORDS.allShort].flatMap((w) => [w.one, w.other]),
-);
-
 /** One sentence as this phone can draw it, before its values go in: what the words layer asks of every `t` and `tn`. */
 export function sentenceThisPhoneDraws(
     sentence: string,
@@ -45,7 +40,7 @@ export function sentenceThisPhoneDraws(
     word: (source: string) => string,
     phone: PhoneFont = phoneFont,
 ): string {
-    if (!sentence.includes(BEANS_SIGN) || !lacksBeans(phone) || DRAWN_AS_A_PICTURE.has(english)) return sentence;
+    if (!sentence.includes(BEANS_SIGN) || !lacksBeans(phone)) return sentence;
     const beans = word('Beans');
     // A translation may already name Beans beside its figure ("Maharagwe {amount} 🫘"): the sign then only goes.
     const unsigned = sentence.split(BEANS_SIGN).join(' ').replace(/\s{2,}/g, ' ').toLowerCase();

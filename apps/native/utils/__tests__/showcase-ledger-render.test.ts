@@ -273,7 +273,7 @@ for (const scheme of ['light', 'dark'] as const) {
             await press(host.querySelector('[data-testid="ledger-wallet-tab"]')!);
             for (const t of SAMPLE_COMMUNITY.transactions) {
                 expect(text()).toContain(t.what);
-                expect(text()).toContain(`${t.amount < 0 ? '-' : '+'}${Math.abs(t.amount)}`);
+                expect(text()).toContain(`${t.amount < 0 ? '−' : '+'}${Math.abs(t.amount)} Beans`);
             }
             expect(text()).toContain('a neighbour');
             expect(text()).not.toContain('No transactions yet.');

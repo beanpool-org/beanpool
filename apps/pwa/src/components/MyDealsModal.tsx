@@ -14,13 +14,14 @@
 
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { getConversations, type Conversation, type MarketplacePost, type MarketplaceTransaction } from '../lib/api';
-import { billLines, dealsNeedingMe, openDeals, dealStep, dealStateWords, formatDate, formatNumber, itemDealTitle, notSeenOfDeal, notSeenWords, standingHistoryLine, standingLines, standingLoweredHistoryLine, standingPanel, t, word, type WordKey, formatHundredths } from '@beanpool/core';
+import { billLines, dealsNeedingMe, openDeals, dealStep, dealStateWords, formatDate, formatNumber, freePriceWords, itemDealTitle, notSeenOfDeal, notSeenWords, standingHistoryLine, standingLines, standingLoweredHistoryLine, standingPanel, perItemCard, t, word, type WordKey, formatHundredths } from '@beanpool/core';
 import { ListPhoto } from './ListPhoto';
 import { LocalCommunityAction, LocalCommunityStrip, LocalCommunitySheet, type LocalCommunityWays } from './LocalCommunityMark';
 import { StartCommunityScreen } from './StartCommunityScreen';
 import { SampleHeader, sampleDealChip, sampleDeals } from './ShowcasePreviews';
 import { Sentence } from './Sentence';
 import { BillsPanel } from './Bills';
+import { BeansAmount } from './BeansAmount';
 
 /** A marker's own sheet or Start screen (LocalCommunityAction draws them inside the card): its Escape is its own. */
 const MARKER_SHEET = '[data-testid="local-community-sheet"], [data-testid="start-community-screen"]';
@@ -58,6 +59,14 @@ const movedNothing = (status: string) => status === 'cancelled' || status === 'r
 /** A deal's amount (whole hundredths) as every figure is written; anything else as it came. */
 function beans(n: unknown): string {
     return typeof n === 'number' ? formatHundredths(n) : n === null || n === undefined ? '' : String(n);
+}
+
+/** A listing's price on My posts, as every card says it: Free at 0, "each" where it is priced for one (the phone's ListingPrice). */
+function PostPrice({ item }: { item: MarketplacePost }) {
+    if (item.type === 'poll') return null; // a poll has no price
+    const free = freePriceWords(item.price_c, item.type);
+    if (free) return <>{free}</>;
+    return <BeansAmount amount_c={item.price_c} per={item.priceType} words={perItemCard(item)?.price ?? undefined} unknown={beans(item.price_c ?? '?')} />;
 }
 
 interface Props extends LocalCommunityWays {
@@ -536,9 +545,8 @@ export function MyDealsModal({
                                                             <div className="flex items-center shrink-0 whitespace-nowrap ml-auto">
                                                                 {/* A cancelled or turned-down deal moved nothing: its figure has no sign and no loss colour (W19). */}
                                                                 <span data-testid={`deal-amount-${item.id}`} className={`font-black text-sm ${movedNothing(item.status) ? 'text-nature-500 dark:text-nature-400' : isBuyer ? 'text-red-500 dark:text-red-300' : 'text-emerald-500 dark:text-emerald-400'}`}>
-                                                                    {movedNothing(item.status) ? '' : isBuyer ? '- ' : '+ '}{beans(item.amount_c)}
+                                                                    <BeansAmount amount_c={item.amount_c} sign={movedNothing(item.status) ? '' : isBuyer ? '−' : '+'} unknown={beans(item.amount_c)} />
                                                                 </span>
-                                                                <img src="/assets/bean.png" className="w-3.5 h-3.5 ml-1" alt={t('Beans')} />
                                                             </div>
                                                         </div>
                                                         <h4 dir="auto" className="font-bold text-nature-950 dark:text-white text-[15px] truncate">
@@ -646,9 +654,8 @@ export function MyDealsModal({
                                                         </div>
                                                         <div className="flex items-center shrink-0 whitespace-nowrap ml-auto">
                                                             <span className={`font-black text-sm whitespace-nowrap shrink-0 ${movedNothing(item.status) ? 'text-nature-500 dark:text-nature-400' : isBuyer ? 'text-bp-ink-danger' : 'text-emerald-500 dark:text-emerald-400'}`}>
-                                                                {movedNothing(item.status) ? '' : isBuyer ? '- ' : '+ '}{beans(item.amount_c)}
+                                                                <BeansAmount amount_c={item.amount_c} sign={movedNothing(item.status) ? '' : isBuyer ? '−' : '+'} unknown={beans(item.amount_c)} />
                                                             </span>
-                                                            <img src="/assets/bean.png" className="w-3.5 h-3.5 ml-1 shrink-0" alt={t('Beans')} />
                                                         </div>
                                                     </div>
                                                     <h4 dir="auto" className="font-bold text-nature-950 dark:text-white text-[15px] line-clamp-2 leading-snug">
@@ -771,9 +778,8 @@ export function MyDealsModal({
                                                         </div>
                                                         <div className="flex items-center">
                                                             <span className="font-black text-sm text-indigo-500 dark:text-indigo-300">
-                                                                {beans(item.price_c ?? '?')}
+                                                                <PostPrice item={item} />
                                                             </span>
-                                                            <img src="/assets/bean.png" className="w-3.5 h-3.5 ml-1" alt={t('Beans')} />
                                                         </div>
                                                     </div>
                                                     <h4 dir="auto" className="font-bold text-nature-950 dark:text-white text-[15px] truncate mb-1">
@@ -831,18 +837,17 @@ export function MyDealsModal({
                                                 </div>
                                             )}
                                             <div className="flex-1 min-w-0 flex flex-col justify-center">
-                                                <div className="flex justify-between items-start gap-2 mb-1">
+                                                <div className="flex flex-wrap justify-between items-start gap-x-2 gap-y-1 mb-1">
                                                     <span className={`text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md shrink-0 whitespace-nowrap ${
                                                         item.type === 'offer' ? 'bg-bp-chip-ok-tint text-bp-chip-ok-ink'
                                                         : 'bg-bp-chip-need-tint text-bp-chip-need-ink'
                                                     }`}>
                                                         {postTypeWords(item.type)}
                                                     </span>
-                                                    <div className="flex items-center shrink-0 whitespace-nowrap ml-auto">
-                                                        <span className="font-black text-sm text-indigo-500 dark:text-indigo-300 whitespace-nowrap shrink-0">
-                                                            {beans(item.price_c ?? '?')}
+                                                    <div className="flex items-center ml-auto">
+                                                        <span className="font-black text-sm text-indigo-500 dark:text-indigo-300">
+                                                            <PostPrice item={item} />
                                                         </span>
-                                                        <img src="/assets/bean.png" className="w-3.5 h-3.5 ml-1 shrink-0" alt={t('Beans')} />
                                                     </div>
                                                 </div>
                                                 <h4 dir="auto" className="font-bold text-nature-950 dark:text-white text-[15px] line-clamp-2 leading-snug mb-1">

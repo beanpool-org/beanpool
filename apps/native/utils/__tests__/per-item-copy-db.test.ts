@@ -84,8 +84,8 @@ describe('a listing priced for each one in the phone\'s copy', () => {
         const fromList = (await getPosts()).find((p: any) => p.id === 'p-panels');
         const fromPage = await getPost('p-panels');
         for (const row of [fromList, fromPage]) {
-            expect(perItemCard(row)?.line, 'the row').toBe('20 left · or all for 5,500 🫘');
-            expect(perItemCard(row)?.price).toBe('300 🫘 each');
+            expect(perItemCard(row)?.line, 'the row').toBe('20 left · or all for 5,500 Beans');
+            expect(perItemCard(row)?.price).toBe('300 Beans each');
         }
     });
 

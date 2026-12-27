@@ -984,8 +984,7 @@ describe('DP3: the listing page in the event page\'s order, at 320 × 569 and 1.
         await open(POTTERY({ price_type: 'hourly', price_c: 3000 }));
         const terms = byId('price-terms')!;
         expect(terms.textContent).toContain('ASKING PRICE');
-        expect(terms.textContent).toContain('30');
-        expect(terms.textContent).toContain('/ Hr');
+        expect(terms.textContent).toContain('30 Beans an hour');
         expect(byId('no-beans-terms')).toBeNull();
         const take = byId('post-take-up')!;
         expect(take.textContent).toBe('🤝 Accept Offer');
@@ -1109,6 +1108,17 @@ describe('what is held, and how much: never said where nothing is, never a figur
     ];
     const text = (id: string) => host.querySelector(`[data-testid="${id}"]`)?.textContent ?? null;
     const paid = (n: string, net: string) => `You pay ${n} Beans. They are held in trust until you say the job is done. Then Damo gets ${net} Beans. The 1.5% market fee goes to the Commons.`;
+
+    for (const type of ['offer', 'need'] as const) {
+        it(`${type}: a price and a quantity that come to under 0.01 Beans is not called free`, async () => {
+            await open(listing({ type, price_c: 1, price_type: 'hourly' }));
+            await press(host, type === 'offer' ? '🤝 Accept Offer' : '✋ I can do this');
+            await typeInto(host.querySelector('input') as HTMLInputElement, '0.5');
+            expect(host.textContent).not.toMatch(/This one is free|for free/);
+            expect(text('accept-hold-line')).toBeNull();
+            expect(text('need-answer-line')).toBeNull();
+        });
+    }
 
     for (const { how, price_c, price_type, whole } of PRICES) {
         it(`taking an Offer up, ${how}: the quantity unread, emptied and typed`, async () => {

@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen, fireEvent, createEvent, within } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { MyDealsModal } from './MyDealsModal';
-import type { MarketplaceTransaction } from '../lib/api';
+import type { MarketplacePost, MarketplaceTransaction } from '../lib/api';
 
 describe('MyDealsModal Component & Keyboard Accessibility', () => {
     const mockIdentity = { publicKey: 'user-pubkey-123' };
@@ -263,8 +263,8 @@ describe('MyDealsModal Component & Keyboard Accessibility', () => {
             expect(cardOf('Help moving a couch').className).not.toContain('bg-emerald-50/10');
 
             // The buyer's amount is red, the seller's emerald
-            expect(screen.getByText('- 20')).toHaveClass('text-red-500', 'dark:text-red-300');
-            expect(screen.getByText('+ 10')).toHaveClass('text-emerald-500', 'dark:text-emerald-400');
+            expect(screen.getByText('−20').parentElement).toHaveClass('text-red-500', 'dark:text-red-300');
+            expect(screen.getByText('+10').parentElement).toHaveClass('text-emerald-500', 'dark:text-emerald-400');
 
             // Partner line is present on In Progress with bold callsign
             expect(screen.getAllByText(/Bought from/).length).toBeGreaterThanOrEqual(1);
@@ -292,10 +292,10 @@ describe('MyDealsModal Component & Keyboard Accessibility', () => {
             // A cancelled deal is greyed, as before the preview came
             expect(screen.getByText('cancelled').closest('[data-testid^="deal-card-"]')).toHaveClass('opacity-60', 'grayscale-[50%]');
             // A cancelled deal moved nothing (W19): its figure has no sign and no loss colour.
-            expect(screen.queryByText('- 8')).toBeNull();
-            expect(screen.getByTestId('deal-amount-tx-cancelled')).toHaveTextContent(/^8$/);
+            expect(screen.queryByText('−8')).toBeNull();
+            expect(screen.getByTestId('deal-amount-tx-cancelled')).toHaveTextContent(/^8 Beans$/);
             expect(screen.getByTestId('deal-amount-tx-cancelled').className).not.toMatch(/text-(red|emerald)/);
-            expect(screen.getByText('+ 15')).toHaveClass('text-emerald-500');
+            expect(screen.getByText('+15').parentElement).toHaveClass('text-emerald-500');
         });
 
         it('local mode, a member with nothing yet: each tab\'s empty state as before, My Posts\' "+ Create a Post" button too', () => {
@@ -550,12 +550,12 @@ describe('History: only a finished deal wears a sign and a colour (sweep W19, 23
         buyerPublicKey: bought ? ME : 'other', buyerCallsign: 'Bea', sellerPublicKey: bought ? 'other' : ME, sellerCallsign: 'Vic',
     });
     const cases: Array<[MarketplaceTransaction['status'], boolean, string, RegExp | null]> = [
-        ['completed', true, '- 2', /text-red/],
-        ['completed', false, '+ 2', /text-emerald/],
-        ['cancelled', true, '2', null],
-        ['cancelled', false, '2', null],
-        ['rejected', true, '2', null],
-        ['rejected', false, '2', null],
+        ['completed', true, '−2 Beans', /text-red/],
+        ['completed', false, '+2 Beans', /text-emerald/],
+        ['cancelled', true, '2 Beans', null],
+        ['cancelled', false, '2 Beans', null],
+        ['rejected', true, '2 Beans', null],
+        ['rejected', false, '2 Beans', null],
     ];
     for (const [status, bought, figure, colour] of cases) {
         it(`${status}, ${bought ? 'bought' : 'sold'}: "${figure}"`, () => {
@@ -566,4 +566,25 @@ describe('History: only a finished deal wears a sign and a colour (sweep W19, 23
             else expect(amount.className).not.toMatch(/text-(red|emerald)/);
         });
     }
+});
+
+describe("My Posts says a listing's price as its card does (#3519 r2)", () => {
+    const ME = 'pubkey-me';
+    it.each([
+        ['a price', { price_c: 1500, priceType: 'fixed' }, '15 Beans'],
+        ['each', { price_c: 30000, priceType: 'each', unitsLeft: 20 }, '300 Beans each'],
+        ['an hour', { price_c: 2000, priceType: 'hourly' }, '20 Beans an hour'],
+        ['free', { price_c: 0, priceType: 'fixed' }, 'Free'],
+    ])('%s: "%s"', (_kind, priced, says) => {
+        const mine = { id: 'p-mine', type: 'offer', title: 'Solar panels', authorPublicKey: ME, authorCallsign: 'Bea', status: 'active', photos: [], createdAt: '2026-10-10T00:00:00Z', category: 'services', description: '', active: true, repeatable: false, ...priced } as unknown as MarketplacePost;
+        render(<MyDealsModal visible identity={{ publicKey: ME }} onClose={vi.fn()} initialTab="active" posts={[mine]} transactions={[]} />);
+        expect(screen.getByTestId('deal-card-p-mine').textContent).toContain(`offer${says}`);
+    });
+
+    it('a poll has no price, so it never reads Free', () => {
+        const mine = { id: 'p-mine', type: 'poll', title: 'Solar panels', authorPublicKey: ME, authorCallsign: 'Bea', status: 'active', photos: [], createdAt: '2026-10-10T00:00:00Z', category: 'services', description: '', active: true, repeatable: false, price_c: 0, priceType: 'fixed' } as unknown as MarketplacePost;
+        render(<MyDealsModal visible identity={{ publicKey: ME }} onClose={vi.fn()} initialTab="active" posts={[mine]} transactions={[]} />);
+        expect(screen.getByTestId('deal-card-p-mine').textContent).toContain('Solar panels');
+        expect(screen.getByTestId('deal-card-p-mine').textContent).not.toMatch(/Free|Beans/);
+    });
 });

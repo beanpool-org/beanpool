@@ -262,7 +262,7 @@ for (const dark of [false, true]) {
             expect(styleOf(byId('shopfront-featured-p1')).width).toBe(136);
             expect(byId('shopfront-together')?.textContent).toContain('What we do together');
             expect(byId('shopfront-section-toBuy')?.textContent).toContain('To buy (2)');
-            expect(byId('shopfront-section-byTime')?.textContent).toContain('3 🫘 an hour');
+            expect(byId('shopfront-section-byTime')?.textContent).toContain('3 Beans an hour');
             expect(byId('shopfront-section-lookingFor')?.textContent).toContain('A workbench');
             expect(byId('shopfront-how')?.textContent).toContain(HOW);
             expect(byId('shopfront-message')?.textContent).toBe('Message Damo (lead keeper)');

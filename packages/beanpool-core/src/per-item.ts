@@ -157,9 +157,9 @@ export const PER_ITEM_WORDS = {
     orAllFor: wordn('or all for {n}', 'or all for {n}'),
     allTakenForNow: word('All taken for now'),
     soldOut: word('Sold out'),
-    eachShort: wordn('{n} 🫘 each', '{n} 🫘 each'),
-    orAllForShort: wordn('or all for {n} 🫘', 'or all for {n} 🫘'),
-    allShort: wordn('all {n} 🫘', 'all {n} 🫘'),
+    // A card's short forms. The Beans are always the word, never the emoji or a picture (money words §2.2).
+    orAllForShort: wordn('or all for {n} Bean', 'or all for {n} Beans'),
+    allShort: wordn('all {n} Bean', 'all {n} Beans'),
     leftChip: wordn('{n} LEFT', '{n} LEFT'),
     // §2.2 The item page, for a buyer
     orAllCountFor: wordn('or all {count} for {n} Bean', 'or all {count} for {n} Beans'),
@@ -230,7 +230,7 @@ export const perItemLines = {
     orAllFor: (price_c: Hundredths) => tn(beansOf(price_c), W.orAllFor.one, W.orAllFor.other, { n: fig(price_c) }),
     allTakenForNow: () => t(W.allTakenForNow),
     soldOut: () => t(W.soldOut),
-    eachShort: (price_c: Hundredths) => tn(beansOf(price_c), W.eachShort.one, W.eachShort.other, { n: fig(price_c) }),
+    eachShort: (price_c: Hundredths) => tn(beansOf(price_c), W.each.one, W.each.other, { n: fig(price_c) }),
     orAllForShort: (price_c: Hundredths) => tn(beansOf(price_c), W.orAllForShort.one, W.orAllForShort.other, { n: fig(price_c) }),
     allShort: (price_c: Hundredths) => tn(beansOf(price_c), W.allShort.one, W.allShort.other, { n: fig(price_c) }),
     leftChip: (n: number) => tn(n, W.leftChip.one, W.leftChip.other),

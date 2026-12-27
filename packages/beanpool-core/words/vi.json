@@ -2306,15 +2306,6 @@
   },
   "All taken for now": "Tạm thời đã nhận hết",
   "Sold out": "Đã bán hết",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "other": "{n} 🫘 mỗi cái"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "other": "hoặc tất cả {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "other": "tất cả {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "other": "CÒN {n}"
   },
@@ -3852,6 +3843,15 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "Bạn trả {n} Đậu. Số này được giữ uỷ thác cho đến khi bạn nói công việc đã xong. Sau đó {name} nhận {net}. Phí chợ {rate} chuyển vào Commons."
   },
+  "or all for {n} Bean|or all for {n} Beans": {
+    "other": "hoặc tất cả {n} Đậu"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "other": "tất cả {n} Đậu"
+  },
+  "This month: {trades} · {in} in · {out} out": "Tháng này: {trades} · {in} vào · {out} ra",
+  "This month so far: {trades} · {in} in · {out} out": "Tháng này (một phần): {trades} · {in} vào · {out} ra",
+  "This month: no trades yet.": "Tháng này: chưa có giao dịch nào.",
   "An enterprise": "Một doanh nghiệp",
   "Someone": "Ai đó",
   "A member or an enterprise": "Một thành viên hoặc một doanh nghiệp",

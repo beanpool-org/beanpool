@@ -83,7 +83,7 @@ const NO_BALANCE = {
 };
 
 /** A balance with its sign, from whole hundredths: "+49.25", "−9.82", "+500" (a true minus, as formatHundredths writes it). */
-const signedBalance = (c: number) => `${c >= 0 ? '+' : ''}${formatHundredths(c)}`;
+const signedBalance = (c: number) => `${c > 0 ? '+' : ''}${formatHundredths(c)}`;
 /** The transactions before the member's own have been read: null, never [], so nothing says "No transactions yet" (S5 = P33). */
 const NO_TXNS: any[] | null = null;
 
@@ -1201,6 +1201,8 @@ export default function LedgerScreen() {
                         asView
                         style={[styles.walletBigBalance, creditUnread ? { color: colors.text.muted } : isPositive ? styles.pos : styles.neg]}
                         amount={creditUnread ? walletFigure(null) : signedBalance(balanceState.balance_c)}
+                        amount_c={creditUnread ? undefined : balanceState.balance_c}
+                        small
                     />
                     {!creditUnread && (
                         <Text style={styles.heroSub}>
@@ -1213,7 +1215,7 @@ export default function LedgerScreen() {
                     <View style={styles.walletMetricRow}>
                         <Pressable style={styles.walletMetric} accessibilityRole="button" onPress={() => setShowCommonsInfo(true)}>
                             <MaterialCommunityIcons name="sprout" size={14} color={colors.feedback.warning.fg} />
-                            <CurrencyDisplay asView style={[styles.walletMetricVal, { color: colors.feedback.warning.fg }]} amount={fromStanding(balanceState.commons_c)} />
+                            <CurrencyDisplay asView style={[styles.walletMetricVal, { color: colors.feedback.warning.fg }]} amount={fromStanding(balanceState.commons_c)} amount_c={balanceState.commons_c} small />
                             <Text style={styles.walletMetricLabel}>{t('COMMONS ⓘ')}</Text>
                         </Pressable>
                         <View style={styles.walletMetricDivider} />
@@ -1239,7 +1241,7 @@ export default function LedgerScreen() {
                                     }}
                                 >
                                     <MaterialCommunityIcons name="lock-clock" size={14} color={colors.feedback.warning.fg} />
-                                    <Text style={[styles.walletMetricVal, { color: colors.feedback.warning.fg }]}>{formatHundredths(escrowTotal)}</Text>
+                                    <CurrencyDisplay asView style={[styles.walletMetricVal, { color: colors.feedback.warning.fg }]} amount={formatHundredths(escrowTotal)} amount_c={escrowTotal} small />
                                     <Text style={styles.walletMetricLabel}>{t('HELD IN TRUST')}</Text>
                                 </Pressable>
                             </>
@@ -1261,7 +1263,7 @@ export default function LedgerScreen() {
                             </View>
                             {monthly > 0 && (
                                 // Whole hundredths, written as every figure is: never below 0.01, never a zero that reads broken.
-                                <CurrencyDisplay style={[styles.circRate, amber && { color: colors.feedback.warning.fg }]} amount={formatHundredths(monthly)} />
+                                <CurrencyDisplay style={[styles.circRate, amber && { color: colors.feedback.warning.fg }]} amount={formatHundredths(monthly)} amount_c={monthly} />
                             )}
                         </View>
                         {monthly > 0 ? (
@@ -1393,7 +1395,7 @@ export default function LedgerScreen() {
                                             <View style={styles.taxBreakdown}>
                                                 <View style={styles.breakdownRow}>
                                                     <Text style={styles.breakdownLabel}>{t('Recipient receives:')}</Text>
-                                                    <CurrencyDisplay amount={formatHundredths(sendRead.value)} style={styles.breakdownValue} asView />
+                                                    <CurrencyDisplay amount={formatHundredths(sendRead.value)} amount_c={sendRead.value} style={styles.breakdownValue} asView />
                                                 </View>
                                             </View>
                                         );
@@ -1491,8 +1493,7 @@ export default function LedgerScreen() {
                 </View>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                        <Text style={[styles.txnAmount, quiet ? styles.quiet : isCredit ? styles.pos : styles.neg]}>{isCredit ? '+' : '-'}{formatHundredths(moved.amount_c)}</Text>
-                        <Image source={require('../../assets/images/bean.png')} accessibilityElementsHidden={true} importantForAccessibility="no-hide-descendants" style={{ width: 16, height: 16, marginLeft: 2, resizeMode: 'contain', flexShrink: 0 }} />
+                        <CurrencyDisplay amount={`${!moved.amount_c ? '' : isCredit ? '+' : '−'}${formatHundredths(moved.amount_c)}`} amount_c={moved.amount_c} small style={[styles.txnAmount, quiet ? styles.quiet : isCredit ? styles.pos : styles.neg]} />
                     </View>
                     {deal && <MaterialCommunityIcons name="chevron-right" size={18} color={colors.text.muted} />}
                 </View>
@@ -1544,11 +1545,10 @@ export default function LedgerScreen() {
 
                 {/* Balance — right side, intentionally large */}
                 <Pressable style={styles.balanceChunk} accessibilityRole="button" onPress={() => { setActiveTab('financials'); }}>
-                    <CurrencyDisplay
-                        asView
-                        style={[styles.bigBalance, creditUnread ? { color: colors.text.muted } : balanceState.balance_c >= 0 ? styles.pos : styles.neg]}
-                        amount={creditUnread ? walletFigure(null) : signedBalance(balanceState.balance_c)}
-                    />
+                    {/* A bare number: the word is written under it (money words §2.2, rule 6). */}
+                    <Text style={[styles.bigBalance, creditUnread ? { color: colors.text.muted } : balanceState.balance_c >= 0 ? styles.pos : styles.neg]}>
+                        {creditUnread ? walletFigure(null) : signedBalance(balanceState.balance_c)}
+                    </Text>
                     <Text style={styles.balanceWord}>{t('BEANS')}</Text>
                 </Pressable>
             </View>

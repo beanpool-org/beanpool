@@ -2092,7 +2092,8 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                                             )}
                                         </>
                                     )}
-                                    {moves?.step.state === 'to-deliver' && (
+                                    {/* A free deal has nothing to release: its meta line above already says whose step it is. */}
+                                    {moves?.step.state === 'to-deliver' && d.amount_c !== 0 && (
                                         <Text style={styles.dealAwaiting}>{t('⏳ Awaiting release')}</Text>
                                     )}
                                     {moves?.step.state === 'done-to-review' && (

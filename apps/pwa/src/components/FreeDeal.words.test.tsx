@@ -44,6 +44,13 @@ describe("a free deal in a chat's deal strip", () => {
         expect(document.body.textContent).not.toMatch(/release/i);
     });
 
+    it('the other side of a free deal is told whose step it is, never "Awaiting release"', () => {
+        render(<ChatDealStrip deals={[deal(0)]} me="seller-pk" peerName="Mia" showsBeans busy={false}
+            onOpen={vi.fn()} onRelease={vi.fn()} onCancel={vi.fn()} onReview={vi.fn()} />);
+        expect(document.body.textContent).toContain('Waiting on Mia to mark it done');
+        expect(document.body.textContent).not.toMatch(/release/i);
+    });
+
     it('a priced deal still says Release', () => {
         strip(500);
         expect(screen.getByRole('button', { name: /release/i })).toBeInTheDocument();

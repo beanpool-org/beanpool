@@ -113,7 +113,8 @@ export function ChatDealStrip({ deals, me, peerName, showsBeans, busy, onOpen, o
                                             </button>
                                         </>
                                     )}
-                                    {awaiting && (
+                                    {/* A free deal has nothing to release: its meta line above already says whose step it is. */}
+                                    {awaiting && tx.amount_c !== 0 && (
                                         <span style={{ fontSize: '0.75rem', fontWeight: 600, fontStyle: 'italic', color: 'var(--text-secondary)' }}>{t('⏳ Awaiting release')}</span>
                                     )}
                                     {reviewable && (

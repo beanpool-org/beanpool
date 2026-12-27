@@ -5,6 +5,9 @@
  * (transparentModal, app/_layout.tsx), so it still rises over the map from the map's + and over the Market or Home from
  * theirs.
  *
+ * One screen, two steps (DESIGN-market-small-screens-2612 §5.1): the chooser, then the form, both drawn as this screen's own
+ * content. Every + in the app opens it. Back from a form reached through the chooser shows the chooser, the form as it was.
+ *
  * `?newPost=` is the link the map read (utils/compose-options.ts parseNewPostParam): `true`, or nothing, opens the
  * chooser; a named type opens that form. Offer and Need open the sheet below; Poll and Event open their own modals, the
  * ones the Market and Home open. "Drop a pin" shows a map here to tap: the form's map was the Map tab itself.
@@ -18,10 +21,13 @@
  * It draws nothing until its chooser or form opens, so it must never be left on top with nothing shown (Rob, iOS, 9 Nov: the
  * Market stopped taking taps and scrolls). Two rules in utils/screen-presented.ts keep that true: nothing is presented on top
  * of this screen until its own presentation has finished (iOS refuses a Modal asked for mid-presentation, and React Native
- * never asks again), and a Modal that was asked for and never reports `onShow` sends the member back.
+ * never asks again), and a Modal that was asked for and never reports `onShow` sends the member back. Only Poll and Event
+ * are Modals: the chooser, the form and the category tiles are views here, which also keeps Android's bar in the look's
+ * colour (components/ScreenSheet.tsx). The chooser, a view, is drawn as the screen opens and fades in with it; what a row
+ * picked in that moment opens still waits for the screen to be up.
  */
 import React, { useEffect, useState, useRef, useCallback } from 'react';
-import { StyleSheet, View, Text, ScrollView, TextInput, Pressable, Dimensions, Image as RNImage, Keyboard, Linking, Modal, FlatList, Platform, DeviceEventEmitter } from 'react-native';
+import { StyleSheet, View, Text, ScrollView, TextInput, Pressable, Dimensions, Image as RNImage, Keyboard, Linking, Platform, DeviceEventEmitter } from 'react-native';
 import { Alert } from '../utils/keyboard-alert';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { useKeepCaretVisible } from '../components/useKeepCaretVisible';
@@ -37,8 +43,8 @@ import { LINK_WORDS } from '../components/forum/forum-words';
 import { router, useLocalSearchParams, useNavigation } from 'expo-router';
 import { StackActions, useRoute } from '@react-navigation/native';
 import {
-    POST_TYPE_LINES, carryTotalToEach, helperGetsLine, marketFeeLine, youGetLine, parseHundredths, perItemCreateFields, perItemFeeLine, perItemLines,
-    isPriceUnit, priceUnitsOffered, t, tn, upperCase, type PerItemField, type PriceUnit,
+    carryTotalToEach, helperGetsLine, marketFeeLine, youGetLine, parseHundredths, perItemCreateFields, perItemFeeLine, perItemLines,
+    isPriceUnit, priceUnitsOffered, t, tn, upperCase, type PerItemField, type PostField, type PriceUnit,
     giftCard, giftSpendSheet, type GiftCardThanks, type GiftSpendSheet, type StarterRow,
 } from '@beanpool/core';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -57,25 +63,27 @@ import { PricingGuideModal } from '../components/PricingGuideModal';
 import { useTheme, useStyles } from './ThemeContext';
 import { NewPollModal } from '../components/NewPollModal';
 import { NewEventModal } from '../components/NewEventModal';
-import { NewPostTypeSheet } from '../components/NewPostTypeSheet';
+import { NewPostChooser } from '../components/NewPostTypeSheet';
+import { ScreenSheet } from '../components/ScreenSheet';
+import { CategoryTiles } from '../components/CategoryPickerSheet';
+import { useInScreenBack } from '../utils/use-in-screen-back';
 import { TagPicker } from '../components/TagPicker';
 import { composeCarriesPin, composeTargetFor, parseNewPostParam, type ComposePostType, clearDraftToolMarker, decideDraftOpen } from '../utils/compose-options';
 import { palette } from '../constants/colors';
 import { useScreenPresented, useModalShowGuard } from '../utils/screen-presented';
 import { HAS_MAPS_KEY } from '../utils/maps';
 import { darkMapStyle, mapSchemeKey } from '../utils/map-scheme';
-import { POST_CATEGORIES, categoryEmoji, categoryLabel, normalizeCategory } from '../constants/categories';
+import { categoryEmoji, categoryLabel, normalizeCategory } from '../constants/categories';
 import { useNodeProfile } from '../utils/use-node-profile';
 import { ShowOnGlobalTick, TakeQuestionsTick, showEventOnGlobal, useTakeQuestionsTick } from '../components/ShowOnGlobalRow';
 import { getCachedNodeProfile } from '../utils/node-profile';
 import {
-    marketShowsBeans, postFormPrice_c, postFormPriceType, postFormPriceMissing, postFormPriceInvalid, postFormSubmitLabel, postFormRules, composerNeedsProfilePhoto,
+    marketShowsBeans, postFormPrice_c, postFormPriceType, postFormPriceInvalid, postFormButton, postFormRules, composerNeedsProfilePhoto,
     NO_BEANS_EDIT_NOTE,
 } from '../utils/market-global';
 import { twoParagraphs } from '../utils/alert-words';
 
 import { readDevicePosition } from '../utils/device-position';
-const CATEGORIES = POST_CATEGORIES;
 /** A line kept as word() in utils/market-global.ts, shown here in the member's language. */
 const LINES = { noBeansEditNote: NO_BEANS_EDIT_NOTE };
 
@@ -122,15 +130,13 @@ export default function NewListingScreen() {
         requiredStar: { color: colors.feedback.danger.fg, fontSize: 12 },
         sectionLabelHint: { color: colors.text.muted, fontSize: 11, fontWeight: '500', textTransform: 'none', letterSpacing: 0 },
 
-        // Type toggle — colours match map pins (green offer / orange need)
+        // Type toggle — one line, colours match map pins (green offer / orange need). The chooser has said what each is.
         typeRow: { flexDirection: 'row', gap: 10, marginBottom: 8 },
-        typeBtn: { flex: 1, paddingVertical: 8, borderRadius: 12, borderWidth: 2, borderColor: colors.border.default, backgroundColor: colors.surface.app, alignItems: 'center' },
+        typeBtn: { flex: 1, minHeight: 48, paddingVertical: 8, borderRadius: 12, borderWidth: 2, borderColor: colors.border.default, backgroundColor: colors.surface.app, alignItems: 'center', justifyContent: 'center' },
         typeBtnOffer: { backgroundColor: colors.brand.fill, borderColor: colors.brand.fill },
         typeBtnNeed: { backgroundColor: colors.action.fab, borderColor: colors.action.fab },
         typeBtnText: { fontSize: 15, fontWeight: '800', color: colors.text.secondary },
         typeBtnTextActive: { color: '#fff' },
-        // The one short line under each choice (core's POST_TYPE_LINES): centred, wrapping to the button's width at 320 dp x 1.3.
-        typeBtnHint: { fontSize: 12, fontWeight: '500', color: colors.text.secondary, textAlign: 'center', marginTop: 2, paddingHorizontal: 6 },
 
         // Category picker
         pickerWrap: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, height: 40, backgroundColor: colors.surface.app, borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, marginBottom: 6, overflow: 'hidden' },
@@ -139,16 +145,8 @@ export default function NewListingScreen() {
         pickerArrow: { color: colors.text.secondary, fontSize: 12 },
         picker: { color: colors.text.heading, height: 50 },
 
-        // Category modal sheet
-        categoryModalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'flex-end' },
-        categorySheet: { backgroundColor: colors.surface.card, borderTopLeftRadius: 20, borderTopRightRadius: 20, maxHeight: 480, paddingBottom: 32 },
-        categorySheetHeader: { padding: 16, borderBottomWidth: 1, borderBottomColor: colors.border.default },
-        categorySheetTitle: { color: colors.text.heading, fontSize: 16, fontWeight: '700', textAlign: 'center' },
-        categoryRow: { flexDirection: 'row', alignItems: 'center', padding: 14, borderBottomWidth: 1, borderBottomColor: colors.border.default, backgroundColor: 'transparent' },
-        categoryRowActive: { backgroundColor: colors.feedback.success.bg },
-        categoryRowEmoji: { fontSize: 20, marginRight: 12 },
-        categoryRowLabel: { color: colors.text.heading, fontSize: 15, fontWeight: '600' },
-        categoryRowCheck: { marginLeft: 'auto', color: colors.brand.primary, fontWeight: '800' },
+        // Category tiles sheet
+        categorySheetTitle: { color: colors.text.heading, fontSize: 16, fontWeight: '700', textAlign: 'center', marginBottom: 12 },
 
         // Title (full-width)
         titleInputFull: { backgroundColor: colors.surface.app, borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, paddingHorizontal: 12, paddingVertical: 8, color: colors.text.heading, fontSize: 14, marginBottom: 6 },
@@ -265,7 +263,7 @@ export default function NewListingScreen() {
         submitBtnOffer: { backgroundColor: colors.brand.fill },
         submitBtnNeed: { backgroundColor: colors.action.fab },
         submitBtnDisabled: { backgroundColor: colors.border.default },
-        submitBtnText: { color: '#fff', fontSize: 15, fontWeight: '800', letterSpacing: 0.5 },
+        submitBtnText: { color: '#fff', fontSize: 15, fontWeight: '800', letterSpacing: 0.5, textAlign: 'center', paddingHorizontal: 12 },
         submitBtnTextDisabled: { color: colors.text.muted },
     }));
 
@@ -284,9 +282,8 @@ export default function NewListingScreen() {
 
     // New Post state
     const [showNewPost, setShowNewPost] = useState(false);
-    // The one way to post: the + opens the same chooser as the Market tab, and Poll and Event open their
-    // own modals from here rather than the offer/need sheet.
-    const [showNewPostTypePicker, setShowNewPostTypePicker] = useState(false);
+    // Step one, the chooser every + opens (never with the form). Poll and Event open their own modals from here.
+    const [showChooser, setShowChooser] = useState(false);
     const [showNewPollModal, setShowNewPollModal] = useState(false);
     const [showNewEventModal, setShowNewEventModal] = useState(false);
     /** A pin already dropped on the map, handed to the event form as its place. */
@@ -321,6 +318,11 @@ export default function NewListingScreen() {
     /** The box a refusal of the two above is about, with its sentence under it. */
     const [itemRefusal, setItemRefusal] = useState<{ field: PerItemField; text: string } | null>(null);
     const priceInputRef = useRef<TextInput>(null);
+    const titleInputRef = useRef<TextInput>(null);
+    const descriptionInputRef = useRef<TextInput>(null);
+    /** Where each field starts in the form's scroll, for the button to take the member to the first one missing. */
+    const fieldTop = useRef<Partial<Record<PostField, number>>>({});
+    const placed = (field: PostField) => (e: { nativeEvent: { layout: { y: number } } }) => { fieldTop.current[field] = e.nativeEvent.layout.y; };
     // Where the community has Beans off (the global one), the form has no price and the preview no amount.
     const nodeProfile = useNodeProfile();
     const nodeFeatures = nodeProfile?.features;
@@ -387,6 +389,11 @@ export default function NewListingScreen() {
      * left in, it would draw nothing and still take every tap, a transparent full-window screen over the opener.
      */
     const left = useRef(false);
+    /** Gone without `leave`: the navigator's own Back, or a swipe, took this screen. */
+    const gone = useRef(false);
+    useEffect(() => { gone.current = false; return () => { gone.current = true; }; }, []);
+    /** The member has left this screen: after a wait, nothing here may ask them something, open over them or move them. */
+    const hasLeft = () => left.current || gone.current;
     const leave = () => {
         if (left.current) return;
         left.current = true;
@@ -396,11 +403,10 @@ export default function NewListingScreen() {
     };
 
     /**
-     * The empty screen is the failure: a Modal this screen asked for (the chooser, a poll, an event) that the platform
-     * refused leaves nothing drawn and every tap swallowed. Each Modal reports `onShow` when it is up; one that has not
+     * The empty screen is the failure: a Modal this screen asked for (a poll, an event) that the platform refused
+     * leaves nothing drawn and every tap swallowed. Each Modal reports `onShow` when it is up; one that has not
      * within MODAL_SHOW_GUARD_MS sends the member back to where they were.
      */
-    const chooserShown = useModalShowGuard(showNewPostTypePicker, leave);
     const pollShown = useModalShowGuard(showNewPollModal, leave);
     const eventShown = useModalShowGuard(showNewEventModal, leave);
     /** True once the stack has finished presenting this screen: only then is a Modal asked for. */
@@ -503,6 +509,8 @@ export default function NewListingScreen() {
         // this screen has the node's profile, the phone's saved copy decides (composerNeedsProfilePhoto).
         const readCachedProfile = async () => getCachedNodeProfile(await AsyncStorage.getItem('beanpool_anchor_url'));
         const avatarOk = !(await composerNeedsProfilePhoto(nodeFeatures, readCachedProfile)) || await hasUsableAvatar();
+        // Cancelled on the chooser while this was read: nothing more to open, and nothing to ask.
+        if (hasLeft()) return;
         if (!nameOk || !avatarOk) {
             const need = (!nameOk && !avatarOk) ? t("Your community likes to know who they're dealing with, so you need a name and a photo before you can post. It only takes a moment.")
                 : !nameOk ? t("Your community likes to know who they're dealing with, so you need a name before you can post. It only takes a moment.")
@@ -524,6 +532,7 @@ export default function NewListingScreen() {
             // A Need set aside at the Need door and not yet back in the form (§2.7): the form was closed, or the app shut,
             // while its Offer was being written (utils/need-aside.ts).
             const aside = await readNeedAside(anchorUrl);
+            if (hasLeft()) return;
             const d = raw ? JSON.parse(raw) : null;
             const decision = d ? decideDraftOpen(d, anchorUrl) : 'start-fresh';
             if (decision === 'open-tool') {
@@ -532,7 +541,7 @@ export default function NewListingScreen() {
                 // so and stops), so the post opened here beside one is an Offer.
                 if (aside) needAside.current = aside;
                 restoreDraft(d);
-                setShowNewPost(true);
+                showForm();
                 try {
                     await AsyncStorage.setItem(OFFER_DRAFT_KEY, JSON.stringify(clearDraftToolMarker(d)));
                 } catch { /* clearing tool marker from storage is best-effort */ }
@@ -547,6 +556,8 @@ export default function NewListingScreen() {
             // its way there. Read only when it decides something: never for a tool's draft (above), nor with no Offer to weigh.
             const offerFirst = !!aside && decision !== 'start-fresh' && d?.postType !== 'need'
                 && !(await needAsideComesBack(aside, identity?.publicKey));
+            // Up to 3 s (the node's balance answer): asked after the member left, Continue would lose the Need set aside.
+            if (hasLeft()) return;
             if (aside || decision === 'ask-unfinished') {
                 Alert.alert(
                     t('Unfinished post'),
@@ -555,7 +566,7 @@ export default function NewListingScreen() {
                         { text: t('Cancel'), style: 'cancel', onPress: leave },
                         // Start fresh honours the type just chosen in the chooser; Continue keeps the
                         // draft's own type, because that is the post the member asked to go back to.
-                        { text: t('Start fresh'), style: 'destructive', onPress: () => { clearDraft(); void dropNeedAside(); resetNewPost(); freshForm(type); setShowNewPost(true); } },
+                        { text: t('Start fresh'), style: 'destructive', onPress: () => { clearDraft(); void dropNeedAside(); resetNewPost(); freshForm(type); showForm(); } },
                         { text: t('Continue'), onPress: () => {
                             if (aside && !offerFirst) putNeedBack(aside);
                             else {
@@ -564,7 +575,7 @@ export default function NewListingScreen() {
                                 needSeed.current = null;
                                 restoreDraft(d);
                             }
-                            setShowNewPost(true);
+                            showForm();
                         } },
                     ],
                     { cancelable: true, onDismiss: leave }
@@ -573,8 +584,45 @@ export default function NewListingScreen() {
             }
         } catch { /* fall through to a blank composer */ }
         freshForm(type);
-        setShowNewPost(true);
+        showForm();
     };
+
+    /** Step two. The chooser stays drawn until this, so there is never a screen with neither (A29). */
+    const showForm = () => { setShowNewPost(true); setShowChooser(false); };
+    /** The form was reached through the chooser, so Back returns there. */
+    const fromChooser = useRef(false);
+    /** The form is waiting behind the chooser as it was: the next Offer or Need shows it again, asking nothing. */
+    const formHeld = useRef(false);
+    const picking = useRef(false);
+    /** A row picked while this screen was still coming up, waiting for it: run by the `presented` effect below. */
+    const whenPresented = useRef<(() => void) | null>(null);
+    const pickKind = async (type: ComposePostType) => {
+        if (picking.current) return;
+        picking.current = true;
+        try {
+            // What a pick opens (a Modal, an alert) waits for the screen, as a link's does: iOS refuses one asked for before.
+            if (!presented) {
+                await new Promise<void>((resolve) => { whenPresented.current = resolve; });
+                if (hasLeft()) return;
+            }
+            if (composeTargetFor(type) !== 'offer-need-form') { setShowChooser(false); await startCompose(type); return; }
+            fromChooser.current = true;
+            if (formHeld.current) { setPostType(type === 'need' ? 'need' : 'offer'); setItemRefusal(null); showForm(); return; }
+            await startCompose(type);
+        } finally {
+            picking.current = false;
+        }
+    };
+    const backToChooser = () => {
+        Keyboard.dismiss();
+        formHeld.current = true;
+        setShowNewPost(false);
+        setShowChooser(true);
+    };
+    const cancelPinDrop = () => { setPinDropMode(false); setPostLat(null); setPostLng(null); };
+    // Android's Back: out of "Drop a pin" first, then from the form to the chooser it came from. Otherwise it is the stack's, and so
+    // it is while a Post is sending: that Back leaves the screen, so what answers after it knows the member has gone (`hasLeft`).
+    useInScreenBack(showNewPost && pinDropMode ? cancelPinDrop : showNewPost && fromChooser.current && !posting ? backToChooser : null);
 
     /** A fresh form: the type asked for, with the topic's title and words when Make this a Need opened it. */
     const freshForm = (type?: 'offer' | 'need') => {
@@ -621,6 +669,7 @@ export default function NewListingScreen() {
         }
         if (target === 'event-modal') {
             setEventInitialPin(composeCarriesPin(type) ? await resolveDroppedPin() : null);
+            if (hasLeft()) return;
             setShowNewEventModal(true);
             return;
         }
@@ -637,6 +686,7 @@ export default function NewListingScreen() {
 
     const useMyLocation = async () => {
         const { status: initStatus, canAskAgain } = await Location.getForegroundPermissionsAsync();
+        if (hasLeft()) return;
         let status = initStatus;
         if (status !== 'granted') {
             if (canAskAgain) {
@@ -653,6 +703,7 @@ export default function NewListingScreen() {
         if (status !== 'granted') return;
         // Also on a phone without Google Play services, where expo-location alone finds nothing (utils/device-position.ts).
         const here = await readDevicePosition(Location);
+        if (hasLeft()) return;
         if (!here) { Alert.alert(t("Error"), t("Could not get your location. Try 'Drop a pin' instead.")); return; }
         const lat = Math.round(here.latitude * 10000) / 10000;
         const lng = Math.round(here.longitude * 10000) / 10000;
@@ -676,12 +727,15 @@ export default function NewListingScreen() {
         setValidationErrors(prev => { const n = new Set(prev); n.delete('location'); return n; });
     };
 
+    /** Required fields just filled, by whichever route: their red marks go. */
+    const filled = (...fields: string[]) => setValidationErrors(prev => { const n = new Set(prev); for (const f of fields) n.delete(f); return n; });
+
     const pickPhoto = async () => {
         if (postPhotos.length >= 5) return;
         // The shared sheet: Camera, Gallery, and Browse files on Android, closed by Back (utils/post-photo). Gallery and Browse
         // files pick up to the room left in one go, each photo handed over in the order picked.
         // The photos this pick added open Adjust by themselves, one after another (Marty, 28 Nov 2026).
-        askForPostPhotos(5 - postPhotos.length, (photo) => setPostPhotos(prev => (prev.length < 5 ? [...prev, photo] : prev)), undefined, photoFocus.added);
+        askForPostPhotos(5 - postPhotos.length, (photo) => { setPostPhotos(prev => (prev.length < 5 ? [...prev, photo] : prev)); filled('photos'); }, undefined, photoFocus.added);
     };
 
     const showPricingGuide = () => {
@@ -731,6 +785,7 @@ export default function NewListingScreen() {
         if (photoRequired && postPhotos.length < 1) errors.add('photos');
         setValidationErrors(errors);
         if (errors.size > 0) {
+            if (button.missing) goToField(button.missing);
             // Only a refused count or price for all: its own sentence (it is under the box too, which may be off screen).
             setValidationToast(item && !item.ok && errors.size === 1 ? item.refusal.text : t('⚠️ Please complete all required fields'));
             setTimeout(() => setValidationToast(''), 3000);
@@ -779,6 +834,9 @@ export default function NewListingScreen() {
             const aside = needAside.current;
             if (aside) {
                 noteNotifyMoment(LISTING_MOMENT, { kind: 'listing' });
+                // Closed while it was sending: the Offer stands, and the Need stays kept on the phone for the next time. Put
+                // back now, it would be dropped from the phone and put into a form that has gone.
+                if (hasLeft()) return;
                 putNeedBack(aside);
                 setPosting(false);
                 // "See my Offer" opens the Offer just posted, by its id, over this form; Back from it is the Need again.
@@ -801,10 +859,13 @@ export default function NewListingScreen() {
             }
             // Its named line, "Hear when someone answers." (slice N2a), is on Your deals, where the post lands.
             noteNotifyMoment(LISTING_MOMENT, { kind: 'listing' });
+            // Closed while it was sending: posted, and the member stays where they went.
+            if (hasLeft()) return;
             thank(made?.post?.id ?? newId, params.after === 'back'
                 // Opened from the middle of something (the spending sheet on a listing, §2.7): back there.
                 ? () => { resetNewPost(); setShowNewPost(false); setPosting(false); leave(); }
                 : () => setTimeout(() => {
+                    if (hasLeft()) return;
                     resetNewPost();
                     setShowNewPost(false);
                     setPosting(false);
@@ -819,8 +880,8 @@ export default function NewListingScreen() {
             console.error(e);
             setPosting(false);
             // The Need door (§2.7): the node's refusal draws the gift's sheet (GIFT_WAITING, OFFER_FIRST), never "Error";
-            // what was typed stays in the form.
-            const sheet = giftSpendSheet(e, community);
+            // what was typed stays in the form. A member who closed the form meanwhile is only told why it did not post.
+            const sheet = hasLeft() ? null : giftSpendSheet(e, community);
             if (sheet) { setDoorGift(e?.gift ?? null); setGiftSheet(sheet); return; }
             Alert.alert(e?.code === 'GIFT_WAITING' || e?.code === 'OFFER_FIRST' ? '' : t("Error"), e.message || t("Could not publish post."));
         }
@@ -887,12 +948,22 @@ export default function NewListingScreen() {
 
     const { photoRequired } = postFormRules(nodeFeatures, postType);
 
-    // Smart button label
-    const submitLabel = postFormSubmitLabel({
+    // The button names the first thing still missing, in the form's order (core postButton, the web's too).
+    const button = postFormButton({
         posting, postType, category: postCategory, hasLocation: postLat != null, photoCount: postPhotos.length, photoRequired,
         priceText: postCredits, title: postTitle, description: postDescription,
     }, nodeFeatures);
-    const submitDisabled = posting || postLat == null || !postTitle.trim() || !postDescription.trim() || postFormPriceMissing(postCredits, nodeFeatures) || !postCategory || (photoRequired && postPhotos.length < 1);
+
+    const openCategories = () => { Keyboard.dismiss(); setShowCategoryModal(true); };
+    /** A tap on the button with something missing: there, and opened. The place has two buttons of its own, so only there. */
+    const goToField = (field: PostField) => {
+        scrollViewRef.current?.scrollTo({ y: Math.max(0, (fieldTop.current[field] ?? 0) - 8), animated: true });
+        if (field === 'title') titleInputRef.current?.focus();
+        else if (field === 'category') openCategories();
+        else if (field === 'description') descriptionInputRef.current?.focus();
+        else if (field === 'photos') void pickPhoto();
+        else if (field === 'price') priceInputRef.current?.focus();
+    };
 
     // What the link asked for, once, as the screen opens (once even where effects run twice, so nothing is asked twice).
     // One listing screen at a time, for every door: a copy that opens straight over another (a second tap that came
@@ -901,6 +972,8 @@ export default function NewListingScreen() {
     const opened = useRef(false);
     /** This copy is the one that opens what the link asked for (not a second tap's copy, which went at once). */
     const isTheCopy = useRef(false);
+    /** What the link asked for has been opened. */
+    const asked = useRef(false);
     useEffect(() => {
         if (opened.current) return;
         opened.current = true;
@@ -908,18 +981,22 @@ export default function NewListingScreen() {
         const at = routes.findIndex((r) => r.key === route.key);
         if (at > 0 && routes[at - 1].name === route.name) { left.current = true; removeThisCopy(); return; }
         isTheCopy.current = true;
+        // The chooser is a view of this screen: drawn now, it fades in with it.
+        if ((parseNewPostParam(params.newPost) ?? 'chooser') === 'chooser') { asked.current = true; setShowChooser(true); }
     }, []);
 
-    // ...and it is asked for once the screen is up, not as it mounts: a Modal (the chooser, a poll, an event) asked for
-    // while this screen is still being presented is refused by iOS and never shown, which left this screen empty on top
-    // (see the header). The form is a view in this screen, and the alerts before it are windows of their own, so they wait too.
-    const asked = useRef(false);
+    // ...and anything else is asked for once the screen is up, not as it mounts: a Modal (a poll, an event) asked for while
+    // this screen is still being presented is refused by iOS and never shown, which left this screen empty on top (see the
+    // header). The form is a view in this screen, and the alerts before it are windows of their own, so they wait too. A
+    // chooser row picked before then waits here as well (`whenPresented`).
     useEffect(() => {
-        if (!presented || !isTheCopy.current || asked.current) return;
+        if (!presented) return;
+        whenPresented.current?.();
+        whenPresented.current = null;
+        if (!isTheCopy.current || asked.current) return;
         asked.current = true;
-        const wanted = parseNewPostParam(params.newPost) ?? 'chooser';
-        if (wanted === 'chooser') setShowNewPostTypePicker(true);
-        else startCompose(wanted);
+        const wanted = parseNewPostParam(params.newPost);
+        if (wanted && wanted !== 'chooser') void startCompose(wanted);
     }, [presented]);
 
     return (
@@ -968,7 +1045,7 @@ export default function NewListingScreen() {
                         <Pressable
                             accessibilityRole="button"
                             style={{ flex: 1, padding: 14, backgroundColor: colors.surface.subtle, borderRadius: 12, marginRight: 8, alignItems: 'center' }}
-                            onPress={() => { setPinDropMode(false); setPostLat(null); setPostLng(null); }}
+                            onPress={cancelPinDrop}
                         >
                             <Text style={{ color: colors.text.body, fontWeight: '700' }}>{t('Cancel')}</Text>
                         </Pressable>
@@ -996,6 +1073,7 @@ export default function NewListingScreen() {
                     style={[StyleSheet.absoluteFill, { zIndex: 500, justifyContent: 'flex-end', paddingTop: insets.top }]}
                     behavior="padding"
                     keyboardVerticalOffset={-insets.bottom}
+                    importantForAccessibility={showCategoryModal ? 'no-hide-descendants' : 'auto'} accessibilityElementsHidden={showCategoryModal}
                 >
                     <View style={[styles.sheet, styles.composerSheet, { paddingBottom: 16 + insets.bottom }]}>
                         <View style={styles.sheetHandle} />
@@ -1022,17 +1100,16 @@ export default function NewListingScreen() {
                             <View style={styles.typeRow}>
                                 <Pressable accessibilityRole="button" accessibilityState={{ selected: postType === 'offer' }} style={[styles.typeBtn, postType === 'offer' && styles.typeBtnOffer]} onPress={() => setPostType('offer')}>
                                     <Text style={[styles.typeBtnText, postType === 'offer' && styles.typeBtnTextActive]}><DotMark color={postType === 'offer' ? undefined : colors.market.offer.fg} /> {t('Offer')}</Text>
-                                    <Text style={[styles.typeBtnHint, postType === 'offer' && styles.typeBtnTextActive]} testID="type-hint-offer">{t(POST_TYPE_LINES.offer)}</Text>
                                 </Pressable>
                                 <Pressable accessibilityRole="button" accessibilityState={{ selected: postType === 'need' }} style={[styles.typeBtn, postType === 'need' && styles.typeBtnNeed]} onPress={() => { setPostType('need'); setItemRefusal(null); }}>
                                     <Text style={[styles.typeBtnText, postType === 'need' && styles.typeBtnTextActive]}><DotMark color={postType === 'need' ? undefined : colors.market.need.fg} /> {t('Need')}</Text>
-                                    <Text style={[styles.typeBtnHint, postType === 'need' && styles.typeBtnTextActive]} testID="type-hint-need">{t(POST_TYPE_LINES.need)}</Text>
                                 </Pressable>
                             </View>
 
                             {/* Title */}
-                            <Text style={styles.sectionLabel}>{upperCase(t('Title'))} <Text style={styles.requiredStar}>*</Text></Text>
+                            <Text style={styles.sectionLabel} onLayout={placed('title')}>{upperCase(t('Title'))} <Text style={styles.requiredStar}>*</Text></Text>
                             <TextInput
+                                ref={titleInputRef}
                                 accessibilityLabel={t('Title')}
                                 style={[styles.titleInputFull, fieldBorder('title')]}
                                 placeholder={t('What do you need/offer?')}
@@ -1043,40 +1120,13 @@ export default function NewListingScreen() {
                             />
 
                             {/* Category — unified modal picker, full-row tappable on both platforms */}
-                            <Text style={styles.sectionLabel}>{upperCase(t('Category'))} <Text style={styles.requiredStar}>*</Text></Text>
-                            <Pressable accessibilityRole="button" style={[styles.pickerWrap, fieldBorder('category')]} onPress={() => setShowCategoryModal(true)}>
+                            <Text style={styles.sectionLabel} onLayout={placed('category')}>{upperCase(t('Category'))} <Text style={styles.requiredStar}>*</Text></Text>
+                            <Pressable accessibilityRole="button" style={[styles.pickerWrap, fieldBorder('category')]} onPress={openCategories}>
                                 <Text style={[styles.pickerText, postCategory && styles.pickerTextActive]}>
                                     {postCategory ? t('{emoji} {label}', { emoji: categoryEmoji(postCategory), label: categoryLabel(postCategory) }) : t('Select a category...')}
                                 </Text>
                                 <Text style={styles.pickerArrow}>▼</Text>
                             </Pressable>
-                            <Modal visible={showCategoryModal} transparent animationType="slide" onRequestClose={() => setShowCategoryModal(false)}>
-                                <Pressable accessibilityRole="button" accessibilityLabel={t('Close category picker')} style={styles.categoryModalOverlay} onPress={() => setShowCategoryModal(false)}>
-                                    {/* Its list ends above the navigation bar: the Modal is drawn edge to edge, and 32 alone left the
-                                        last category under Android 8's 48 dp bar. */}
-                                    <View style={[styles.categorySheet, { paddingBottom: Math.max(32, insets.bottom + 16) }]}>
-                                        <View style={styles.categorySheetHeader}>
-                                            <Text style={styles.categorySheetTitle}>{t('Select Category')}</Text>
-                                        </View>
-                                        <FlatList
-                                            data={CATEGORIES}
-                                            keyExtractor={c => c.id}
-                                            renderItem={({ item: c }) => (
-                                                <Pressable
-                                                    accessibilityRole="button"
-                                                    accessibilityState={{ selected: postCategory === c.id }}
-                                                    style={[styles.categoryRow, postCategory === c.id && styles.categoryRowActive]}
-                                                    onPress={() => { setPostCategory(c.id); setShowCategoryModal(false); setValidationErrors(prev => { const n = new Set(prev); n.delete('category'); return n; }); }}
-                                                >
-                                                    <Text style={styles.categoryRowEmoji}>{c.emoji}</Text>
-                                                    <Text style={styles.categoryRowLabel}>{t(c.label)}</Text>
-                                                    {postCategory === c.id && <Text style={styles.categoryRowCheck}>✓</Text>}
-                                                </Pressable>
-                                            )}
-                                        />
-                                    </View>
-                                </Pressable>
-                            </Modal>
 
                             {/* Tags */}
                             <TagPicker
@@ -1090,8 +1140,9 @@ export default function NewListingScreen() {
                             />
 
                             {/* Description */}
-                            <Text style={styles.sectionLabel}>{upperCase(t('Description'))} <Text style={styles.requiredStar}>*</Text></Text>
+                            <Text style={styles.sectionLabel} onLayout={placed('description')}>{upperCase(t('Description'))} <Text style={styles.requiredStar}>*</Text></Text>
                             <TextInput
+                                ref={descriptionInputRef}
                                 accessibilityLabel={t('Description')}
                                 style={[styles.descriptionInput, fieldBorder('description')]}
                                 placeholder={t('Describe what you need/offer...')}
@@ -1103,7 +1154,7 @@ export default function NewListingScreen() {
                             />
 
                             {/* Photos */}
-                            <Text style={styles.sectionLabel}>{upperCase(t('Photos'))}{photoRequired ? <>{' '}<Text style={styles.requiredStar}>*</Text>{' '}<Text style={styles.sectionLabelHint}>{t('(min 1)')}</Text></> : null}</Text>
+                            <Text style={styles.sectionLabel} onLayout={placed('photos')}>{upperCase(t('Photos'))}{photoRequired ? <>{' '}<Text style={styles.requiredStar}>*</Text>{' '}<Text style={styles.sectionLabelHint}>{t('(min 1)')}</Text></> : null}</Text>
                             <View style={[styles.photosRow, fieldBorder('photos')]}>
                                 {postPhotos.map((uri, i) => (
                                     uri && typeof uri === 'string' && uri.trim() !== '' && uri !== 'null' && uri !== 'undefined' ? (
@@ -1138,13 +1189,15 @@ export default function NewListingScreen() {
                             />
 
                             {/* Location */}
-                            <ListingLocationRow
-                                hasLocation={postLat != null && postLng != null}
-                                pinDropActive={pinDropMode}
-                                invalid={validationErrors.has('location')}
-                                onUseMyLocation={useMyLocation}
-                                onDropPin={enterPinDrop}
-                            />
+                            <View onLayout={placed('location')}>
+                                <ListingLocationRow
+                                    hasLocation={postLat != null && postLng != null}
+                                    pinDropActive={pinDropMode}
+                                    invalid={validationErrors.has('location')}
+                                    onUseMyLocation={useMyLocation}
+                                    onDropPin={enterPinDrop}
+                                />
+                            </View>
 
                             {/* Where there are no Beans, a note instead of the price section below. */}
                             {!showsBeans && (
@@ -1152,7 +1205,7 @@ export default function NewListingScreen() {
                             )}
                             {showsBeans && (<>
                             {/* Price */}
-                            <Text style={styles.sectionLabel}>{upperCase(eachChosen ? perItemLines.priceForOne() : t('Price'))} <Text style={styles.requiredStar}>*</Text></Text>
+                            <Text style={styles.sectionLabel} onLayout={placed('price')}>{upperCase(eachChosen ? perItemLines.priceForOne() : t('Price'))} <Text style={styles.requiredStar}>*</Text></Text>
                             <View style={styles.priceInputRow}>
                                 <TextInput
                                     ref={priceInputRef}
@@ -1251,14 +1304,24 @@ export default function NewListingScreen() {
                         {/* Sticky Submit */}
                         <Pressable
                             accessibilityRole="button"
-                            style={[styles.submitBtn, submitDisabled ? styles.submitBtnDisabled : (postType === 'offer' ? styles.submitBtnOffer : styles.submitBtnNeed)]}
+                            style={[styles.submitBtn, button.disabled ? styles.submitBtnDisabled : (postType === 'offer' ? styles.submitBtnOffer : styles.submitBtnNeed)]}
                             onPress={handleSubmit}
                             disabled={posting}
                         >
-                            <Text style={[styles.submitBtnText, submitDisabled && styles.submitBtnTextDisabled]}>{submitLabel}</Text>
+                            <Text style={[styles.submitBtnText, button.disabled && styles.submitBtnTextDisabled]} testID="post-submit-words">{button.label}</Text>
                         </Pressable>
                     </View>
                 </KeyboardAvoidingView>
+            )}
+
+            {/* The category tiles, over the form: a view of this screen, so Android's bar keeps the look's colour. */}
+            {showNewPost && showCategoryModal && (
+                <ScreenSheet onClose={() => setShowCategoryModal(false)} closeLabel={t('Close category picker')} testID="category-tiles-sheet">
+                    <Text style={styles.categorySheetTitle} accessibilityRole="header">{t('Select Category')}</Text>
+                    <ScrollView style={{ flexShrink: 1 }} bounces={false}>
+                        <CategoryTiles selected={postCategory} inset={20} onSelect={(id) => { setPostCategory(id); setShowCategoryModal(false); setValidationErrors(prev => { const n = new Set(prev); n.delete('category'); return n; }); }} />
+                    </ScrollView>
+                </ScreenSheet>
             )}
 
             <PricingInfoModal
@@ -1277,21 +1340,15 @@ export default function NewListingScreen() {
                     setPostTitle(item.name);
                     setPostDescription(item.description);
                     setPostCredits(String(effectivePrice));
+                    filled('category', 'title', 'description', 'credits');
                     setShowNewPost(true);
                 }}
             />
 
-            {/* The one way to post: the same chooser the Market tab's + opens, with the same four
-                options in the same order, each opening the same form. */}
-            <NewPostTypeSheet
-                visible={showNewPostTypePicker}
-                onShow={chooserShown}
-                // A close with a choice behind it is not a leave (`choosing`): on iOS a Poll or Event choice arrives only once the
-                // chooser has gone, later than any timer here could wait (components/NewPostTypeSheet.tsx). A cancel leaves, a moment
-                // on so a close on its way to the look door is not taken for one.
-                onClose={(choosing) => { setShowNewPostTypePicker(false); if (!choosing) setTimeout(leave, 0); }}
-                onSelect={(type) => { startCompose(type); }}
-            />
+            {/* Step one. A cancel leaves a moment on, so a close on its way to the look door is not taken for one. */}
+            {showChooser && !showNewPost && (
+                <NewPostChooser onPick={(type) => { void pickKind(type); }} onClose={() => { setShowChooser(false); setTimeout(leave, 0); }} />
+            )}
 
             <NewPollModal
                 visible={showNewPollModal}

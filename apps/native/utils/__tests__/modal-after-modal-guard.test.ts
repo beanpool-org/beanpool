@@ -7,7 +7,7 @@
  * in one handler, and on an iPhone the Link picker never opened. Android's Dialogs stack and the web has no Modal, so only an
  * iPhone shows it, and the test harness (a Modal is a plain div there) never can.
  *
- * The fix is the one components/NewPostTypeSheet.tsx and components/SharePost.tsx use: on iOS hold the second Modal until the
+ * The fix is the one components/MarketMoreSheet.tsx and components/SharePost.tsx use: on iOS hold the second Modal until the
  * first one's `onDismiss` (useAfterDismiss's `release`, with its floor timer), and open it at once elsewhere.
  *
  * This guard reads every .tsx file of the phone app. It finds each Modal a screen draws (react-native's own, or a component of
@@ -20,7 +20,7 @@
  * anything fails too, so the list cannot rot.
  *
  * What it cannot see, and was checked by hand instead (PR #3250 lists them): a close and an open split across components (a
- * sheet that calls `onClose()` and then a parent callback that opens a Modal, which is NewPostTypeSheet's own case), and an
+ * sheet that calls `onClose()` and then a parent callback that opens a Modal, as the post chooser did while it was a Modal), and an
  * open that goes through a timer of the screen's own (Home's `afterModal`, 350 ms on iOS).
  */
 import { describe, it, expect } from 'vitest';
@@ -556,7 +556,7 @@ describe('phone app: no Modal opens while another closes in the same handler (iO
 
     it('every handler that closes one Modal and opens another goes through useAfterDismiss (or is a verified exception)', () => {
         const unexplained = findings.filter((f) => !(f.key in ALLOWED)).map((f) => `${f.rel}:${f.line} ${f.close}(closed) then ${f.open}(open) in one handler`);
-        expect(unexplained, 'hold the second Modal with useAfterDismiss on iOS (components/NewPostTypeSheet.tsx), or add a verified exception to ALLOWED').toEqual([]);
+        expect(unexplained, 'hold the second Modal with useAfterDismiss on iOS (components/MarketMoreSheet.tsx), or add a verified exception to ALLOWED').toEqual([]);
     });
 
     it('every exception in ALLOWED still matches a handler (no stale entries)', () => {

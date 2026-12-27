@@ -16,7 +16,7 @@
 import { beansOn, type NodeFeatures, type NodeProfile } from './node-profile';
 import { sectionsOfOrdered, type FeedSection } from './feed-sections';
 import { formatDistance } from './events';
-import { LOCAL_COMMUNITY_LINES, marketOrder, parseHundredths, postRulesFor, t, word } from '@beanpool/core';
+import { LOCAL_COMMUNITY_LINES, marketOrder, parseHundredths, postRulesFor, t, word, postButton } from '@beanpool/core';
 
 /** Whether the Market shows Beans: a price on each card and the "Beans only" filter. */
 export function marketShowsBeans(features: NodeFeatures | null | undefined): boolean {
@@ -138,15 +138,18 @@ export async function composerNeedsProfilePhoto(
     return postFormRules(known, 'offer').profilePhoto;
 }
 
-/** The submit button's words, in the member's language: the next thing missing, or Post Offer / Post Need. */
-export function postFormSubmitLabel(s: PostFormState, features: NodeFeatures | null | undefined): string {
-    return s.posting ? t('Posting...')
-        : (!s.category) ? t('📂 Select a category')
-        : (!s.hasLocation) ? t('📍 Set a location')
-        : (s.photoRequired !== false && s.photoCount < 1) ? t('📷 Add a photo')
-        : postFormPriceMissing(s.priceText, features) ? t('💰 Set a price')
-        : (!s.title.trim() || !s.description.trim()) ? t('✏️ Fill required fields')
-        : s.postType === 'offer' ? t('Post Offer') : t('Post Need');
+/** What the form's button reads of it: core's words and order (postButton), the same on the web. */
+export function postFormButton(s: PostFormState, features: NodeFeatures | null | undefined) {
+    return postButton({
+        type: s.postType,
+        title: s.title,
+        category: s.category,
+        description: s.description,
+        photoMissing: s.photoRequired !== false && s.photoCount < 1,
+        hasLocation: s.hasLocation,
+        priceMissing: postFormPriceMissing(s.priceText, features),
+        posting: s.posting,
+    });
 }
 
 /** Whether this node orders its listings from where the member is. */

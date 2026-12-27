@@ -7,8 +7,10 @@
 import { describe, it, expect } from 'vitest';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { composerNeedsProfilePhoto, postFormRules, postFormSubmitLabel, type PostFormState } from '../market-global';
+import { composerNeedsProfilePhoto, postFormRules, postFormButton, type PostFormState } from '../market-global';
 import { readNodeProfile } from '../node-profile';
+
+const postFormSubmitLabel = (s: PostFormState, features: Parameters<typeof postFormButton>[1]) => postFormButton(s, features).label;
 
 const GLOBAL = readNodeProfile({ profile: 'global', features: { beans: false, escrow: false } })!;
 const LOCAL = readNodeProfile({ profile: 'local', features: { beans: true, escrow: true } })!;
@@ -35,12 +37,12 @@ describe('postFormRules', () => {
 
     it('the button: a Need with no photo asks for one everywhere (Beans on and off), and never says "List an Offer first"', () => {
         const off = postFormRules(GLOBAL.features, 'need');
-        expect(postFormSubmitLabel({ ...needNoPhoto, photoRequired: off.photoRequired }, GLOBAL.features)).toBe('📷 Add a photo');
+        expect(postFormSubmitLabel({ ...needNoPhoto, photoRequired: off.photoRequired }, GLOBAL.features)).toBe('Add a photo');
         const on = postFormRules(LOCAL.features, 'need');
         // Where Beans are on the button walks the same steps for a newcomer as for anyone (D1: the node decides the Need):
         // the photo, then the price, then Post Need.
-        expect(postFormSubmitLabel({ ...needNoPhoto, photoRequired: on.photoRequired }, LOCAL.features)).toBe('📷 Add a photo');
-        expect(postFormSubmitLabel({ ...needNoPhoto, photoRequired: on.photoRequired, photoCount: 1 }, LOCAL.features)).toBe('💰 Set a price');
+        expect(postFormSubmitLabel({ ...needNoPhoto, photoRequired: on.photoRequired }, LOCAL.features)).toBe('Add a photo');
+        expect(postFormSubmitLabel({ ...needNoPhoto, photoRequired: on.photoRequired, photoCount: 1 }, LOCAL.features)).toBe('Set a price');
         expect(postFormSubmitLabel({ ...needNoPhoto, photoRequired: on.photoRequired, photoCount: 1, priceText: '5' }, LOCAL.features)).toBe('Post Need');
     });
 
@@ -48,7 +50,7 @@ describe('postFormRules', () => {
         const src = fs.readFileSync(path.resolve(__dirname, '../../app/new-listing.tsx'), 'utf-8');
         expect(src).toContain('const { photoRequired } = postFormRules(nodeFeatures, postType);');
         expect(src).toContain("if (photoRequired && postPhotos.length < 1) errors.add('photos');");
-        expect(src).toContain('|| !postCategory || (photoRequired && postPhotos.length < 1);');
+        expect(src).toContain('photoCount: postPhotos.length, photoRequired,');
         expect(src).toContain("const avatarOk = !(await composerNeedsProfilePhoto(nodeFeatures, readCachedProfile)) || await hasUsableAvatar();");
         expect(src).not.toContain('blockedFromTrading');
         expect(src).not.toContain('Contributions First');

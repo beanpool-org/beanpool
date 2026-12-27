@@ -268,7 +268,7 @@ describe('days and times in a chat', () => {
             conversation: conversations['dm-kofi'],
             messages: [
                 line('a', at(25, 9)), line('b', at(25, 10)),
-                line('c', at(26, 11), { type: 'system', authorPubkey: 'SYSTEM', systemType: 'ESCROW_FUNDED', metadata: JSON.stringify({ amount_c: 0 }) }),
+                line('c', at(26, 11), { type: 'system', authorPubkey: 'SYSTEM', systemType: 'ESCROW_FUNDED' as ApiMessage['systemType'], metadata: JSON.stringify({ amount_c: 0 }) }),
             ],
         });
         await show({ open: 'dm-kofi' });

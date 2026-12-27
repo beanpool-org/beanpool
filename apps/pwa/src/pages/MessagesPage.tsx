@@ -2653,9 +2653,10 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                 )}
                 {/* Chat header. Report and Block move under the name when both can't sit beside it (at 320 px with 1.3x text
                     the name was cut to its first letter, and to nothing in a longer language). */}
-                <div style={{
-                    display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', rowGap: '0.5rem',
-                    padding: '0.75rem 1rem', borderBottom: '1px solid var(--border-primary)',
+                {/* Under 768 px the rows sit close: the two rows of 44 px buttons leave the messages 400 px at 320 × 569 with 1.3x text. */}
+                <div data-testid="chat-header" className="px-4 py-0.5 md:py-3 gap-y-0 md:gap-y-2" style={{
+                    display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between',
+                    borderBottom: '1px solid var(--border-primary)',
                 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 'min(100%, 10rem)', flex: '1 1 auto' }}>
                         {/* Its own 44 x 44 target (a click anywhere in the square goes back), the arrow centred in it; the chat's
@@ -3073,7 +3074,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                     }}>
                                         {icon} {formatSystemMessage(msg, identity.publicKey, userTransactionsByPostId, userTransactionsById)}
                                     </div>
-                                    <ChatLineTime at={msg.timestamp} />
+                                    <ChatLineTime at={msg.timestamp} inside />
                                     
                                     {msg.systemType === 'ESCROW_FUNDED' && metaObj?.postId && (
                                         <button

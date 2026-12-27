@@ -274,7 +274,7 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, onSent, refre
                                 return (
                                     <li key={m.id} data-testid="event-chat-system-line" className="py-2 text-center text-xs text-nature-500 dark:text-nature-400 break-words">
                                         {eventChatSystemText(m.systemType, m.ciphertext)}
-                                        <ChatLineTime at={m.timestamp} />
+                                        <ChatLineTime at={m.timestamp} inside />
                                     </li>
                                 );
                             }
@@ -354,7 +354,7 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, onSent, refre
             {canPost && (
                 <form
                     onSubmit={send}
-                    className="flex-shrink-0 flex items-end gap-2 p-3 border-t border-nature-200 dark:border-nature-800"
+                    className="flex-shrink-0 flex items-end gap-2 px-3 py-1 md:py-3 border-t border-nature-200 dark:border-nature-800"
                     onDragOver={e => { if (dragCarriesFile(e.dataTransfer)) e.preventDefault(); }}
                     onDrop={e => {
                         // Text dropped into the textarea is the browser's own
@@ -405,16 +405,17 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, onSent, refre
                 </form>
             )}
 
-            <p data-testid="event-chat-notice" className="flex-shrink-0 m-0 px-3 pb-3 pt-2 text-[11px] text-nature-500 dark:text-nature-400 break-words">
+            <p data-testid="event-chat-notice" className="flex-shrink-0 m-0 px-3 py-1 md:pt-2 md:pb-3 text-[11px] text-nature-500 dark:text-nature-400 break-words">
                 {view.notice}
             </p>
         </div>
     );
 }
 
+// Under 768 px the chat's rows sit close (py-0.5, py-1): the messages get 400 px at 320 × 569 with 1.3x text.
 function ChatHeader({ title, onBack, onOpenEvent }: { title: string; onBack?: () => void; onOpenEvent?: () => void }) {
     return (
-        <div className="flex-shrink-0 flex items-center gap-2 px-3 py-2 border-b border-nature-200 dark:border-nature-800 min-w-0">
+        <div className="flex-shrink-0 flex items-center gap-2 px-3 py-0.5 md:py-2 border-b border-nature-200 dark:border-nature-800 min-w-0">
             {onBack && (
                 // Its own 44 x 48 target, the arrow centred in it (it was the arrow's width and 16 px: Marty, 16 Nov, "the tiny
                 // back arrow"). An event chat opens only inside Chat, so Back always lands on the chat list.

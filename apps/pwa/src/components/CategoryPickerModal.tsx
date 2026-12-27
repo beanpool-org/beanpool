@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { MARKET_CATEGORIES, t, word } from '@beanpool/core';
 import { fitWords, useFit } from '../lib/fit-words';
+import { PANEL_MIN_PX } from '../lib/category-panel';
 
 /**
  * The Market's category panel: "All" and core's 17, in place under the filter row, as the phone's (#895). No sheet over the page:
@@ -61,9 +62,6 @@ interface CategoryPickerModalProps {
     onSelect: (categoryId: string) => void;
     onClose: () => void;
 }
-
-/** The least the panel keeps when the window is very short (a phone on its side): the page scrolls there. */
-const PANEL_MIN_PX = 168;
 
 export function CategoryPickerModal({ visible, selected, onSelect, onClose }: CategoryPickerModalProps) {
     useEffect(() => {

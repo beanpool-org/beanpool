@@ -40,11 +40,15 @@ const browser = await chromium.launch();
 let failed = 0;
 const need = (ok, where, words) => { if (!ok) { failed++; console.error(`  ✗ ${where}: ${words}`); } };
 
-async function open(url, { dark, view } = {}) {
-    const context = await browser.newContext({ viewport: { width: 320, height: 640 }, reducedMotion: 'reduce' });
-    await context.addInitScript(([mode, v]) => {
-        try { localStorage.setItem('beanpool-theme-mode', mode); if (v) localStorage.setItem('marketplace_view_mode', v); } catch { /* the default look then */ }
-    }, [dark ? 'dark' : 'light', view ?? '']);
+async function open(url, { dark, view, size = [320, 640], lang } = {}) {
+    const context = await browser.newContext({ viewport: { width: size[0], height: size[1] }, reducedMotion: 'reduce' });
+    await context.addInitScript(([mode, v, l]) => {
+        try {
+            localStorage.setItem('beanpool-theme-mode', mode);
+            if (v) localStorage.setItem('marketplace_view_mode', v);
+            if (l) localStorage.setItem('beanpool-language', l);
+        } catch { /* the default look then */ }
+    }, [dark ? 'dark' : 'light', view ?? '', lang ?? '']);
     await context.addInitScript(textSizeFromTheStart, TEXT_SCALE_CSS(1.3));
     const lost = [];
     await context.route('**/api/**', (r) => {
@@ -84,6 +88,120 @@ const cutOrBroken = (page, selector) => page.evaluate((s) => [...document.queryS
     return out;
 }), selector);
 const shoot = (page, name) => (SHOTS ? page.screenshot({ path: path.join(SHOTS, `${name}.png`) }) : null);
+
+/**
+ * Where a tap does not land on the control it is aimed at: its centre, and a point in from each corner (a fifth of its
+ * shorter side, which is inside a round or pill-shaped button). A control scrolled partly out of its own row is skipped
+ * unless `whole` names it: rows of chips scroll, and that is not a fault.
+ */
+const untappable = (page, within, whole = []) => page.evaluate(([w, must]) => {
+    const out = [];
+    for (const b of document.querySelectorAll(`${w} button`)) {
+        const id = b.dataset.testid || b.getAttribute('aria-label') || b.textContent.trim();
+        const k = b.getBoundingClientRect();
+        const row = b.closest('[data-testid="map-filter-row"], [data-testid="event-window-chips"]');
+        const r = row?.getBoundingClientRect();
+        const hint = row?.parentElement.querySelector('[data-testid="map-more-hint"]')?.getBoundingClientRect();
+        const past = !!r && (k.left < r.left - 0.5 || k.right > (hint ? hint.left : r.right) + 0.5);
+        if (past && !must.includes(id)) continue;
+        if (past) { out.push(`${id} is past the edge of its row`); continue; }
+        const inset = Math.min(k.width, k.height) / 5;
+        const points = [[(k.left + k.right) / 2, (k.top + k.bottom) / 2], [k.left + inset, k.top + inset], [k.right - inset, k.top + inset], [k.left + inset, k.bottom - inset], [k.right - inset, k.bottom - inset]];
+        const missed = points.filter(([x, y]) => !b.contains(document.elementFromPoint(x, y)));
+        if (missed.length) out.push(`${id} (${missed.length} of 5 points covered)`);
+    }
+    for (const m of must) if (![...document.querySelectorAll(`${w} button`)].some((b) => [b.dataset.testid, b.getAttribute('aria-label'), b.textContent.trim()].includes(m))) out.push(`${m} is not there`);
+    return out;
+}, [within, whole]);
+
+/**
+ * The map on the shortest web screen the designs count on (320 x 545, DESIGN-market-small-screens-2612 §1.1): the filter bar
+ * is two rows and ends above the locate / zoom pill, in every state, and every control takes a tap.
+ */
+async function mapBar(dark, lang) {
+    const PILLS = ['map-type-all', 'map-type-offers', 'map-type-needs', 'map-type-events'];
+    const states = [
+        { name: 'All', taps: [], two: 'map-category-chip' },
+        { name: 'Offers', taps: ['map-type-offers'], two: 'map-category-chip', clear: true },
+        { name: 'Needs', taps: ['map-type-needs'], two: 'map-category-chip', clear: true },
+        { name: 'Offers, a category', taps: ['map-type-offers'], category: true, two: 'map-category-chip', clear: true },
+        { name: 'Events', taps: ['map-type-events'], two: 'first date chip', clear: true },
+    ];
+    for (const state of states) {
+        const where = `map bar ${lang || 'en'} ${dark ? 'classic' : 'light'}, ${state.name}`;
+        const p = await open(`map-type-filter-harness.html?bar=1${dark ? '&dark=1' : ''}`, { dark, size: [320, 545], lang });
+        for (const id of state.taps) await p.page.click(`[data-testid="${id}"]`);
+        if (state.category) {
+            await p.page.click('[data-testid="map-category-chip"]');
+            // The category with the longest name, which gives the tallest chip.
+            const tiles = p.page.locator('[data-testid="map-category-panel"] button');
+            const names = await tiles.locator('span:last-child').allTextContents();
+            await tiles.nth(names.reduce((best, n, i) => (i && n.length > names[best].length ? i : best), 1)).click();
+        }
+        await p.page.waitForTimeout(150);
+        const m = await p.page.evaluate(() => {
+            const bar = document.querySelector('[data-testid="map-filter-bar"]');
+            const rows = [...bar.children].map((c) => Math.round(c.getBoundingClientRect().height));
+            const first = document.querySelector('[data-testid="event-window-chips"] button');
+            return {
+                end: Math.round(bar.getBoundingClientRect().bottom),
+                pill: Math.round(document.querySelector('[aria-label][title]:not([data-testid]).w-12').parentElement.getBoundingClientRect().top),
+                rows,
+                first: first?.textContent.trim(),
+                // The words of a chip must be inside it: a long word may not spill out of its button.
+                spilt: [...bar.querySelectorAll('button')].filter((b) => b.scrollWidth > b.clientWidth + 1).map((b) => b.textContent.trim()),
+            };
+        });
+        need(m.end <= m.pill, where, `the bar ends at ${m.end}, the locate pill starts at ${m.pill}`);
+        need(m.rows.length === 2 && m.rows.every((h) => h <= 70), where, `the bar's rows are ${m.rows.join(', ')} px tall`);
+        need(m.spilt.length === 0, where, `words past their button: ${m.spilt.join(', ')}`);
+        const must = ['map-calendar-button', ...(state.clear ? ['map-filter-clear'] : [])];
+        must.push(state.two === 'first date chip' ? m.first : state.two);
+        // In longer languages the four pills are wider than one row: that row scrolls, as it did before.
+        if (!lang) must.push(...PILLS);
+        const missed = await untappable(p.page, '[data-testid="map-filter-bar"]', must);
+        need(missed.length === 0, where, missed.join('; '));
+        console.log(`  ${where}: bar ends ${m.end}, pill starts ${m.pill}`);
+        await shoot(p.page, `bar-${lang || 'en'}-${dark ? 'classic' : 'light'}-${state.name.replace(/[^A-Za-z]+/g, '-')}`);
+        await p.context.close();
+    }
+}
+
+/**
+ * The category panel in short windows (a phone on its side, and a browser tab on a 320 x 569 phone with a type chosen):
+ * it keeps enough height to tap tiles in, ends inside the window, takes taps over the bottom bar, and scrolls to the last.
+ */
+async function shortPanel(dark) {
+    for (const size of [[320, 441], [640, 320], [568, 290]]) {
+        const where = `category panel ${size.join(' x ')} ${dark ? 'classic' : 'light'}`;
+        const p = await open(`map-type-filter-harness.html?bar=1${dark ? '&dark=1' : ''}`, { dark, size });
+        await p.page.click('[data-testid="map-type-offers"]');
+        await p.page.click('[data-testid="map-category-chip"]');
+        await p.page.waitForTimeout(150);
+        const m = await p.page.evaluate(() => {
+            const el = document.querySelector('[data-testid="map-category-panel"]');
+            const box = el.getBoundingClientRect();
+            const tiles = [...el.querySelectorAll('button')];
+            const hit = (b) => {
+                const k = b.getBoundingClientRect();
+                const inset = Math.min(k.width, k.height) / 5;
+                return [[(k.left + k.right) / 2, (k.top + k.bottom) / 2], [k.left + inset, k.top + inset], [k.right - inset, k.top + inset], [k.left + inset, k.bottom - inset], [k.right - inset, k.bottom - inset]]
+                    .every(([x, y]) => b.contains(document.elementFromPoint(x, y)));
+            };
+            const now = tiles.filter(hit).length;
+            const never = tiles.filter((b) => { b.scrollIntoView({ block: 'nearest' }); return !hit(b); }).map((b) => b.textContent.trim());
+            el.scrollTop = 0;
+            return { height: el.clientHeight, top: Math.round(box.top), bottom: Math.round(box.bottom), foot: innerHeight, now, never, tile: Math.round(tiles[0].getBoundingClientRect().height) };
+        });
+        need(m.height >= Math.min(168, m.foot - m.top - 8) - 3 && m.height >= m.tile, where, `the panel is ${m.height} px tall, a tile ${m.tile}`);
+        need(m.bottom <= m.foot, where, `the panel ends at ${m.bottom}, the window at ${m.foot}`);
+        need(m.now >= 4, where, `${m.now} tiles take a tap`);
+        need(m.never.length === 0, where, `never tappable, even scrolled to: ${m.never.join(', ')}`);
+        console.log(`  ${where}: ${m.height} px tall, ${m.now} tiles tappable as it opens`);
+        await shoot(p.page, `panel-${size.join('x')}-${dark ? 'classic' : 'light'}`);
+        await p.context.close();
+    }
+}
 
 try {
     for (const dark of [true, false]) {
@@ -159,6 +277,8 @@ try {
         need(panel.bottom <= panel.bar && panel.height >= 150, `map ${look}`, `the category panel ends at ${panel.bottom}, the bar starts at ${panel.bar}`);
         await shoot(p.page, `map-category-${look}`);
         await p.context.close();
+        for (const lang of ['', 'de', 'ru']) await mapBar(dark, lang);
+        await shortPanel(dark);
         console.log(`  320 px, 1.3x, ${look}: channels, tiles, compact rows, distance pin, map rows`);
     }
 } finally {

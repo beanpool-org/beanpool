@@ -22,7 +22,7 @@ import {
 } from '../utils/db';
 import { beansOn, type NodeFeatures } from '../utils/node-profile';
 import { decisionTouchesFor, decisionEffectsFor, proposeTitlePlaceholder } from '../utils/beans-off';
-import { amountRefusalWords, inCapitalsOf, isAmbiguousAmount, isHundredths, keeperWords, parseHundredths, t, word, type WordKey } from '@beanpool/core';
+import { amountRefusalWords, inCapitalsOf, isAmbiguousAmount, isHundredths, keeperWords, parseHundredths, removalVoteNote, t, word, type WordKey } from '@beanpool/core';
 import { Sentence } from './Sentence';
 import { signedRequestWords } from './signed-request-lines';
 
@@ -484,11 +484,10 @@ export function ProposeDecisionModal({
                                 </Pressable>
                             ))}
                         </View>
-                        {/* Removal by vote S3: in place of proposing a removal, the way a member asks for one. The phone has no
-                            report button for a person: blocking them reports them (the guide's "Reporting a problem"). */}
+                        {/* Removal by vote S3: in place of proposing a removal, the way a member asks for one. */}
                         {touches === 'member' && (
                             <Text style={styles.removalNote} testID="removal-follows-a-pause">
-                                {t("A vote on removing a member opens only when an admin pauses them. To ask for one, tell your community's moderators: blocking someone reports them, as reporting one of their posts does.")}
+                                {removalVoteNote()}
                             </Text>
                         )}
 

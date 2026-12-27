@@ -16,6 +16,8 @@ import { parseQueryParams } from 'expo-router/build/fork/getStateFromPath-forks'
 
 const push = vi.hoisted(() => vi.fn());
 const dismissTo = vi.hoisted(() => vi.fn());
+// The Report and Block sheet is drawn in report-block-sheet-render.test.ts; here it only has to be a component.
+vi.mock('../../components/ReportBlockSheet', () => ({ ReportBlockSheet: () => null }));
 vi.mock('react-native', () => {
     const el = (tag: string) => (props: Record<string, any>) => {
         const { children, onPress, accessibilityLabel, accessibilityRole, disabled, testID } = props;

@@ -4,7 +4,7 @@
  * bracket bypassed t(). Shown as written: what members wrote (names, a bio, a listing's title, a review), a key's
  * first characters, and a tier's name, which the node sends and the Ledger's sweep (W2) words.
  */
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PublicProfilePage } from './PublicProfilePage';
 import { ProfilePage } from './ProfilePage';
@@ -90,17 +90,22 @@ describe('a member\'s profile in the pseudo-locale: every word on it came throug
         expect(await screen.findByText('Fixes bikes on Sundays', { exact: false })).toBeInTheDocument();
         expect(await screen.findByText(xx('Collaboration tip:'))).toBeInTheDocument();
         expect(await screen.findByText('Sourdough loaves')).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: xx('Block user {name}').replace('{name}', 'Bob') })).toBeInTheDocument();
-        expect(bracketed()).toBeGreaterThan(25);
+        expect(screen.getByRole('button', { name: xx('More options') })).toBeInTheDocument();
         expect(unwrapped()).toEqual([]);
         fireEvent.click(screen.getByText(xx('Reviews ({n})').replace('{n}', '2')));
         expect(await screen.findByText('"Lovely bread"')).toBeInTheDocument();
         expect(screen.getByText(xx('No comment provided.'))).toBeInTheDocument();
         expect(unwrapped()).toEqual([]);
-        // Block: the confirm in the member's language, the name as they wrote it.
-        fireEvent.click(screen.getByRole('button', { name: xx('Block user {name}').replace('{name}', 'Bob') }));
-        expect(said.at(-1)).toContain('Bob');
-        expect(unwrapped(said)).toEqual([]);
+        // Block: the ⋯ menu and its sheet in the member's language, the name as they wrote it; the browser asks nothing.
+        fireEvent.click(screen.getByRole('button', { name: xx('More options') }));
+        expect(unwrapped()).toEqual([]);
+        fireEvent.click(screen.getByRole('button', { name: xx('Block {name}').replace('{name}', 'Bob') }));
+        const sheet = screen.getByTestId('member-sheet-block');
+        expect(sheet.textContent).toContain('Bob');
+        fireEvent.click(within(sheet).getByTestId('also-report'));
+        expect(bracketed()).toBeGreaterThan(25);
+        expect(unwrapped()).toEqual([]);
+        expect(said).toEqual([]);
     });
 
     it('nothing on a profile says vouch (the reset, R0): another member\'s, and my own', async () => {
@@ -136,7 +141,9 @@ describe('a member\'s profile in the pseudo-locale: every word on it came throug
         await showIn('xx');
         openPeer();
         expect(await screen.findByText(xx('You have blocked this member. Messaging is disabled.'))).toBeInTheDocument();
-        expect(screen.getByText(xx('Unblock Member'))).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: xx('More options') }));
+        fireEvent.click(screen.getByRole('button', { name: xx('Unblock {name}').replace('{name}', 'Bob') }));
+        expect(screen.getByTestId('member-sheet-unblock').textContent).toContain(xx('Unblock {name}?').replace('{name}', 'Bob'));
         expect(unwrapped()).toEqual([]);
     });
 

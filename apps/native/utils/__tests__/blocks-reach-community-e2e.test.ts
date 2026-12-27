@@ -182,7 +182,7 @@ describe('a Block made on the phone, against a real community node', () => {
         expect(sent).toEqual([]);
 
         // 2. She blocks Dee from his profile: the community has it, and his new chat with her never reaches her list.
-        expect(await blockUser(dee.publicKey, ana.publicKey, 'Abusive user reported via Trust Profile')).toBe(true);
+        expect(await blockUser(dee.publicKey, ana.publicKey, 'Offensive content')).toBe(true);
         // Block doesn't wait for the community's answer: this waits for it, to read what reached the node.
         await blockSyncsEndedForTests();
         expect(await blockedAtNode(ana.publicKey)).toEqual([hal.publicKey, dee.publicKey, sol].sort());

@@ -3939,6 +3939,8 @@
     "one": "{n} araw ang natitira",
     "other": "{n} araw ang natitira"
   },
+  "Block {name}": "I-block si {name}",
+  "Unblock {name}": "I-unblock si {name}",
   "Approve and hold in trust": "Aprubahan at hawakan sa tiwala",
   "Cancel deal": "Kanselahin ang deal",
   "{n} hour|{n} hours": {

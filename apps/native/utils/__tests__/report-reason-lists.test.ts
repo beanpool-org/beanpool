@@ -91,6 +91,8 @@ describe('the phone\'s report lists', () => {
         expect(src).toContain("<Sentence text={t('{reason}: {hint}', { hint: t(LINES.childSafetyHint) })} parts={{ reason: <Text style={{ fontWeight: '700' }}>{t(LINES.childSafety)}</Text> }} />");
         expect(src).toContain('childSafety: CHILD_SAFETY_REASON, childSafetyHint: CHILD_SAFETY_HINT');
         expect(src).toContain("placeholder={t('Add a few words (optional)')}");
+        // The Report and Block sheets draw the same chips and line, never a list of their own (parity slice R1).
+        expect(read('components/ReportBlockSheet.tsx')).toMatch(/<ReportReasonFields /);
         expect(src).toContain('await onSubmit(reportReasonWithWords(reason, words));');
     });
 
@@ -181,6 +183,27 @@ describe('the phone\'s report lists', () => {
         expect(reportReasonWithWords(CHILD_SAFETY_REASON, '   ')).toBe('Child safety');
         expect(reportReasonWithWords(CHILD_SAFETY_REASON, ' messages to my daughter ')).toBe('Child safety: messages to my daughter');
         expect(reportReasonWithWords('Other', 'x')).toBe('Other: x');
+    });
+
+    // Parity slice R1 (DESIGN-web-phone-parity-2612-fable.md §2.3): a block files no reason of the app's own, and no Block
+    // door names a reporter but the two that hand over a reason the member picked.
+    it('no fixed reason is left for a block to file, and every other Block door reports nobody', () => {
+        const all = ['app', 'components', 'utils', 'services'].flatMap((d) => sourceFiles(path.join(APP, d))).map((f) => [path.relative(APP, f), fs.readFileSync(f, 'utf8')] as const);
+        expect(all.length).toBeGreaterThan(200);
+        const fixed = ['Abusive user reported', 'Abusive content reported', 'Blocked from the enterprise page', 'User Blocked by Member', 'notify moderation'];
+        expect(all.filter(([, src]) => fixed.some((s) => src.includes(s))).map(([f]) => f)).toEqual([]);
+        // What each call passes after the person: nothing, or no reporter and no reason, or the member's own reason.
+        const calls = all.filter(([f]) => f !== path.join('utils', 'blocklist.ts')).flatMap(([f, src]) => [...src.matchAll(/(?<![\w.])(?:blockUser|blockAndReport)\(([^()]*(?:\([^()]*\))?[^()]*)\)/g)].map((m) => `${f}: ${m[1]}`));
+        expect(calls.sort()).toEqual([
+            'app/forum/[id].tsx: post.writer.publicKey',
+            'components/Bills.tsx: bill.billerPublicKey',
+            'utils/member-report.ts: target, reason === undefined ? null : { reporterPubkey: me, reason }',
+            'utils/outside-chat-live.ts: key, undefined, undefined, found?.inPlace ?? undefined',
+            'utils/request-report.ts: peer',
+            'utils/request-report.ts: peer, myPubkey, reason',
+            'utils/request-report.ts: peer, myPubkey, reason, community',
+            'utils/request-report.ts: peer, undefined, undefined, community',
+        ]);
     });
 
     it('no screen spells out a list of its own', () => {

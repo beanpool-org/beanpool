@@ -30,7 +30,9 @@ export function HowBeansSheet({ visible, deals, colors, onClose }: {
                 <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel={t('Close')} />
                 <View style={[howBeansStyles.card, { backgroundColor: colors.surface.card, borderColor: colors.border.default }]} testID="how-beans-sheet">
                     <Text style={[howBeansStyles.title, { color: colors.text.heading }]} accessibilityRole="header">{card.title}</Text>
-                    <ScrollView style={howBeansStyles.scroll} contentContainerStyle={howBeansStyles.lines} testID="how-beans-lines">
+                    {/* The bar stays drawn (Android): on a small phone the lines can end cleanly at a block, with nothing else to say
+                        there is more below. */}
+                    <ScrollView style={howBeansStyles.scroll} contentContainerStyle={howBeansStyles.lines} persistentScrollbar testID="how-beans-lines">
                         {card.lines.map((line) => (
                             <View key={line.id} testID={`how-beans-${line.id}`}>
                                 <Text style={[howBeansStyles.heading, { color: colors.text.heading }]}>{line.heading}</Text>
@@ -61,7 +63,7 @@ export const howBeansStyles = StyleSheet.create({
     card: { width: '100%', maxWidth: 560, maxHeight: '94%', borderRadius: 16, padding: 16, borderWidth: 1 },
     title: { fontSize: 18, fontWeight: '800', paddingBottom: 8 },
     scroll: { flexGrow: 0, flexShrink: 1 },
-    lines: { paddingBottom: 4, gap: 12 },
+    lines: { paddingBottom: 4, paddingRight: 8, gap: 12 },
     heading: { fontSize: 15, lineHeight: 21, fontWeight: '800' },
     text: { fontSize: 15, lineHeight: 21 },
     button: { minHeight: 48, borderRadius: 12, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14, paddingVertical: 10, marginTop: 10 },

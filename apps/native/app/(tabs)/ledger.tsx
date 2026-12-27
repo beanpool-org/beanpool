@@ -336,7 +336,8 @@ export default function LedgerScreen() {
         howBeansDoor: { minHeight: 48, alignSelf: 'center', justifyContent: 'center', paddingHorizontal: 12, marginTop: 8 },
         howBeansDoorText: { fontSize: 14, fontWeight: '600', color: colors.text.secondary, textAlign: 'center' },
         balanceStaleRetryText: { fontSize: 13, fontWeight: '800', color: colors.feedback.info.fg, textDecorationLine: 'underline' },
-        profileChunk: { flexDirection: 'row', alignItems: 'center', gap: 10, flexGrow: 1, flexShrink: 1 },
+        // Shrinks and never grows: Yoga gives a row's one child that does both a starting width of 0, and the row never wraps.
+        profileChunk: { flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 },
         profileText: { flexShrink: 1 },
         avatarRing: { width: 56, height: 56, borderRadius: 28, borderWidth: 2.5, borderColor: colors.brand.primary, overflow: 'hidden', shadowColor: colors.brand.primary, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.2, shadowRadius: 4, elevation: 3 },
         profileName: { fontSize: 17, fontWeight: '800', color: colors.text.heading, marginBottom: 3 },

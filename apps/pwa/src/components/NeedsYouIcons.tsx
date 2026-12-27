@@ -272,7 +272,6 @@ export function NeedsYouIcons({
 
     // Filter out 'admin' (which requires phone unlock and has no web equivalent)
     const filterAndSort = useCallback((items: NeedsItem[]) => {
-        // The node writes a line in English; the two this app can say itself are said in the member's language.
         const supported = items.filter(i => (i.kind as string) !== 'admin')
             // Worded here from the facts the node sends, in the member's language (core needs-you-words.ts).
             .map(i => ({ ...i, label: nodeNeedsWords(i) ?? i.label }));

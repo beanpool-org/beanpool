@@ -115,8 +115,9 @@ describe('the Ledger header: the balance never draws over the level chip', () =>
     });
 
     it('keeps the name and chip at their own width until the row wraps, and lets a long name shrink', () => {
-        // flex: 1 gives the name a width of nothing to start from, so the row would never wrap.
-        expect(rule('profileChunk')).not.toMatch(/\bflex: 1\b/);
+        // The row's one child that both grows and shrinks (flex: 1, or the two by name) gets a width of nothing to start from
+        // in Yoga (CalculateLayout.cpp, singleFlexChild), so the row would never wrap.
+        expect(rule('profileChunk')).not.toMatch(/\bflex(Grow)?:/);
         expect(rule('profileChunk')).toContain('flexShrink: 1');
         expect(rule('profileText')).toContain('flexShrink: 1');
         expect(src).toContain('<View style={styles.profileText}>');

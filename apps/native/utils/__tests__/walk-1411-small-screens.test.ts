@@ -2,7 +2,7 @@
 /**
  * Small-phone slips from the 1.4.11 walk (Android 8, 320 dp, font 1.3, soft navigation bar; 27 Dec 2026):
  * the "what the card shows" sheet ran under the navigation bar, "Processing..." broke in two on the Pay now sheet, and the
- * join step's name placeholder was cut off. Each check names what it holds.
+ * join step's name placeholder was cut off, and the Ledger's balance drew over the level chip. Each check names what it holds.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as fs from 'node:fs';
@@ -102,5 +102,23 @@ describe('the join steps ask for a name in words that fit the box', () => {
         const src = fs.readFileSync(path.resolve(__dirname, '../..', file), 'utf8');
         expect(src).not.toContain("placeholder={t('Your name or nickname')}");
         expect(src).toContain("placeholder={t('Your name')}");
+    });
+});
+
+describe('the Ledger header: the balance never draws over the level chip', () => {
+    const src = fs.readFileSync(path.resolve(__dirname, '../../app/(tabs)/ledger.tsx'), 'utf8');
+    const rule = (name: string) => src.match(new RegExp(`\\n\\s+${name}: \\{([^\\n]*)\\},`))?.[1] ?? '';
+
+    it('lets the balance take its own line, against the right edge', () => {
+        expect(rule('topBar')).toContain("flexWrap: 'wrap'");
+        expect(rule('balanceChunk')).toContain("marginLeft: 'auto'");
+    });
+
+    it('keeps the name and chip at their own width until the row wraps, and lets a long name shrink', () => {
+        // flex: 1 gives the name a width of nothing to start from, so the row would never wrap.
+        expect(rule('profileChunk')).not.toMatch(/\bflex: 1\b/);
+        expect(rule('profileChunk')).toContain('flexShrink: 1');
+        expect(rule('profileText')).toContain('flexShrink: 1');
+        expect(src).toContain('<View style={styles.profileText}>');
     });
 });

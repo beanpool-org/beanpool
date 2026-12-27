@@ -100,7 +100,6 @@ export function SignInRecoveryLine({ enrolled, hasWords, phoneLater = [], keepsN
     const names = english ? signInNamesWords(english) : null;
     return (
         <div data-testid="signin-recovery" role="status" className="min-w-0 break-words text-nature-900 dark:text-white">
-            {/* nature-600: 500 on white is 3.3:1 (measured by e2e/signin-recovery-check.mjs, as the line below). */}
             <div data-testid="signin-recovery-way-back" className="text-sm leading-relaxed text-nature-800 dark:text-nature-100">
                 {names
                     ? hasWords
@@ -113,22 +112,22 @@ export function SignInRecoveryLine({ enrolled, hasWords, phoneLater = [], keepsN
             {/* Where the copy is, connected or not (VR0): said by the server's own list, so never a guess. "None" only
                 for an empty list: one naming only a sign-in this app no longer offers (GitHub) still has a copy. */}
             {(names || enrolled.length === 0) && (
-                <div data-testid="signin-recovery-where" className="mt-1.5 text-xs font-normal text-nature-600 dark:text-nature-400">
+                <div data-testid="signin-recovery-where" className="mt-1.5 text-xs font-normal text-nature-700 dark:text-nature-400">
                     {names
                         ? (keepsNoCopies ? twoSentences(t(LINE_WORDS.keptHere), t(LINE_WORDS.keptFromBefore)) : t(LINE_WORDS.keptHere))
                         : keepsNoCopies ? t(LINE_WORDS.keepsNoCopies) : t(LINE_WORDS.noneHere)}
                 </div>
             )}
             {names && (
-                // nature-600: 500 on white is 3.3:1, too faint for a sentence this long (measured by
-                // e2e/signin-recovery-check.mjs; 600 is 4.9:1, and dark's 400 on nature-900 is 4.6:1).
-                <div data-testid="signin-recovery-openers" className="mt-1.5 text-xs font-normal text-nature-600 dark:text-nature-400">
+                // nature-700, as the small lines beside it: this sits on the page's own colour, where 600 is 4.27:1
+                // (e2e/dark-class-check.mjs).
+                <div data-testid="signin-recovery-openers" className="mt-1.5 text-xs font-normal text-nature-700 dark:text-nature-400">
                     {hasWords ? twoSentences(t(LINE_WORDS.openers), t(LINE_WORDS.wordsOnly)) : t(LINE_WORDS.openers)}
                 </div>
             )}
             {identity && toRefresh.map((p) => <RefreshSignIn key={p} identity={identity} provider={p} navigate={navigate} origin={origin} />)}
             {phoneLater.length > 0 && (
-                <div data-testid="signin-recovery-phone-later" className="mt-1.5 text-xs font-normal text-nature-600 dark:text-nature-400">
+                <div data-testid="signin-recovery-phone-later" className="mt-1.5 text-xs font-normal text-nature-700 dark:text-nature-400">
                     {phoneLater.map((line) => <p key={line} className="m-0 mt-1 first:mt-0"><BoldWords text={line} /></p>)}
                 </div>
             )}

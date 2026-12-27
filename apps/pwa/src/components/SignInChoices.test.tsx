@@ -6,7 +6,7 @@
  * The node is a stubbed fetch; nothing leaves the test.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { WebJoin } from './WebJoin';
 import { WebRestore } from './WebRestore';
 import { SettingsPage } from '../pages/SettingsPage';
@@ -147,25 +147,29 @@ describe("the restore: the sign-ins offered are Google, Apple and Facebook only"
     });
 });
 
-describe("Settings: the sign-in recovery line names Google, Apple and Facebook only", () => {
-    function renderSettings() {
+describe("Settings, Your way back in: the sign-in block names Google, Apple and Facebook only", () => {
+    function renderWayBack() {
         const me = { ...identity, callsign: 'Me' };
         render(<SettingsPage identity={me} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+        fireEvent.click(screen.getByTestId('settings-way-back'));
     }
 
     it('a node that lists more names the three it may, and nothing else', async () => {
         vi.mocked(api.getSignInRecovery).mockResolvedValue(['google', 'github', 'apple', 'facebook']);
-        renderSettings();
-        expect(await screen.findByTestId('signin-recovery')).toHaveTextContent('Sign-in recovery: connected (Google, Apple and Facebook)');
-        expect(screen.getByTestId('signin-recovery')).not.toHaveTextContent(/git\s*hub/i);
+        renderWayBack();
+        expect(await screen.findByTestId('signin-recovery')).toHaveTextContent('Signing in with Google, Apple and Facebook also brings this account back');
+        const block = screen.getByTestId('way-back-sign-in');
+        expect(within(block).getByText('Connected', { exact: false, selector: 'span' })).toBeInTheDocument();
+        expect(block).not.toHaveTextContent(/git\s*hub/i);
     });
 
     it('a node that lists only GitHub: not connected, and the 12 words are the way back', async () => {
         vi.mocked(api.getSignInRecovery).mockResolvedValue(['github']);
-        renderSettings();
+        renderWayBack();
         const line = await screen.findByTestId('signin-recovery');
-        expect(line).toHaveTextContent('Sign-in recovery: not connected');
+        const block = screen.getByTestId('way-back-sign-in');
+        expect(within(block).getByText('Not connected')).toBeInTheDocument();
         expect(line).toHaveTextContent('Your 12 words are the way back to this account.');
-        expect(line).not.toHaveTextContent(/git\s*hub/i);
+        expect(block).not.toHaveTextContent(/git\s*hub/i);
     });
 });

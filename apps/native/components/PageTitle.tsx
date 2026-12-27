@@ -1,11 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { View, Text, LayoutAnimation, type NativeSyntheticEvent, type NativeScrollEvent } from 'react-native';
+import { View, Text, LayoutAnimation, useWindowDimensions, type NativeSyntheticEvent, type NativeScrollEvent } from 'react-native';
 import { useNavigation } from 'expo-router';
 import { useTheme } from '../app/ThemeContext';
+import { isSmallScreen } from '../utils/small-screen';
 
 // The header row no longer names the page, so each tabbed page (not the map) opens with its own large
 // title, as iOS large titles do. Capped at 1.3x so "Commons" still fits one line at 320dp with the
-// largest text setting.
+// largest text setting. On a small screen it does not grow at all and sits a little closer to what is
+// under it (DESIGN-market-small-screens-2612 §3.2): the first screen shows what the page is for.
 export const PAGE_TITLE_SIZE = 30;
 // ONE spacing for every large title (Market, Talk, Pulse, Commons, Ledger). The title owns the gap
 // above it and the gap to the first content row; pages add nothing of their own above that row while
@@ -26,14 +28,16 @@ export function PageTitle({ title, right, collapsed = false, inset = 16, testID 
     testID?: string;
 }) {
     const { colors } = useTheme();
+    const { width, fontScale } = useWindowDimensions();
+    const small = isSmallScreen(width, fontScale);
     if (collapsed) return null;
     return (
-        <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: inset, paddingTop: PAGE_TITLE_TOP, paddingBottom: PAGE_TITLE_BOTTOM }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: inset, paddingTop: PAGE_TITLE_TOP, paddingBottom: small ? PAGE_TITLE_BOTTOM / 2 : PAGE_TITLE_BOTTOM }}>
             <Text
                 testID={testID}
                 accessibilityRole="header"
                 numberOfLines={1}
-                maxFontSizeMultiplier={1.3}
+                maxFontSizeMultiplier={small ? 1 : 1.3}
                 style={{ flex: 1, fontSize: PAGE_TITLE_SIZE, lineHeight: PAGE_TITLE_LINE, includeFontPadding: false, fontWeight: '800', letterSpacing: -0.5, color: colors.text.heading }}
             >
                 {title}

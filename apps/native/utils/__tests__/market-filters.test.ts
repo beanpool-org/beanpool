@@ -9,7 +9,7 @@ import * as path from 'node:path';
 import { INTEREST_IDS, isStarred, postTagsOf, word } from '@beanpool/core';
 import {
     MARKET_TYPE_PILLS, marketSecondRow, feedPostVisible, forYouEmojis, forYouKeeps, marketFiltersActive, marketFeedQuery, DEFAULT_MARKET_FILTERS,
-    distanceChipLabel, trustChipLabel, beansChipLabel,
+    distanceChipLabel, moreChipLabel, marketMoreCount, marketMoreRows,
     type MarketFilterState,
     marketSearchFromLink, marketSearchQuery, marketAnswerStands, marketSearchMatches, marketSearchToSave, saveSearchParam, readSaveSearchParam,
 } from '../market-filters';
@@ -58,12 +58,12 @@ describe('the type row', () => {
 });
 
 describe('the second row per type', () => {
-    it.each(['all', 'for-you', 'offers', 'needs'] as const)('%s: the category chip, then Distance, Trust, Beans only', (type) => {
-        expect(marketSecondRow(type)).toEqual({ kind: 'filters', category: true, extras: ['distance', 'trust', 'beans'] });
+    it.each(['all', 'for-you', 'offers', 'needs'] as const)('%s: the category chip, then Distance; Beans only and New members in More', (type) => {
+        expect(marketSecondRow(type)).toEqual({ kind: 'filters', category: true, extras: ['distance', 'beans', 'newMembers'] });
     });
 
-    it('Polls: Distance and Trust only (polls have no goods category and no price)', () => {
-        expect(marketSecondRow('polls')).toEqual({ kind: 'filters', category: false, extras: ['distance', 'trust'] });
+    it('Polls: Distance only (polls have no goods category, no price, and are no first trade)', () => {
+        expect(marketSecondRow('polls')).toEqual({ kind: 'filters', category: false, extras: ['distance'] });
     });
 
     it("Events: the map's date chips and nothing else", () => {
@@ -112,8 +112,8 @@ describe('a remembered choice filters only while its chip is on screen', () => {
         expect(shown(state({ type: 'polls', category: 'food', beansOnly: true }))).toEqual(['vote']);
     });
 
-    it('Events ignores category, Trust and Beans only, and filters by date', () => {
-        const s = state({ type: 'events', category: 'food', trust: 'founding', beansOnly: true });
+    it('Events ignores category, New members and Beans only, and filters by date', () => {
+        const s = state({ type: 'events', category: 'food', newMembers: true, beansOnly: true });
         expect(shown(s)).toEqual(['market-today', 'working-bee-next-month']);
         expect(shown({ ...s, eventWindow: 'today' })).toEqual(['market-today']);
     });
@@ -132,12 +132,9 @@ describe("the feed's own filters still work", () => {
         expect(shown(state({ beansOnly: true }))).toEqual(['beans', 'fence', 'honey', 'ute']);
     });
 
-    it('Trust keeps authors at or past the level', () => {
-        expect(shown(state({ type: 'needs', trust: 'steward' }))).toEqual(['fence']);
-        expect(shown(state({ type: 'needs', trust: 'new' }))).toEqual(['beans']);
-        // Exact in hundredths: one hundredth short of a Steward's 600 Beans is not one.
-        const edge = [post('at', 'need', 'labour', { author_energy_cycled: 60000 }), post('short', 'need', 'labour', { author_energy_cycled: 59999 })];
-        expect(shown(state({ type: 'needs', trust: 'steward' }), edge)).toEqual(['at']);
+    it('New members keeps the posts of members still to make a first trade', () => {
+        const first = [post('first', 'need', 'labour', { authorFoundingNeeded: true }), post('traded', 'need', 'labour')];
+        expect(shown(state({ newMembers: true }), first)).toEqual(['first']);
     });
 
     it('Distance drops located posts outside the radius and keeps posts with no location', () => {
@@ -219,16 +216,35 @@ describe("the feed's own filters still work", () => {
 });
 
 describe('chip labels and the empty state', () => {
-    it('Distance, Trust and Beans only name their setting', () => {
+    it('Distance names its setting, and More says how many of its filters are on', () => {
         expect(distanceChipLabel(null)).toBe('📍 Distance ▾');
         expect(distanceChipLabel(5)).toBe('📍 5km ▾');
         expect(distanceChipLabel(0.5)).toBe('📍 500m ▾');
-        expect(trustChipLabel(undefined)).toBe('🤝 Trust ▾');
-        // The trust filter's label is a word() key since words S3b (TRUST_FILTERS), as the sheet gives it.
-        expect(trustChipLabel({ id: 'all', emoji: '👥', label: word('All Users') })).toBe('🤝 Trust ▾');
-        expect(trustChipLabel({ id: 'elder', emoji: '⛰️', label: word('Elders') })).toBe('⛰️ Elders ▾');
-        expect(beansChipLabel(false)).toBe('🫘 Beans only');
-        expect(beansChipLabel(true)).toBe('🫘 Beans only ✓');
+        expect(moreChipLabel(0)).toBe('More ▾');
+        expect(moreChipLabel(2)).toBe('More · 2 ▾');
+        expect(marketMoreCount(state({ beansOnly: true, newMembers: true, groupId: 'g1' }))).toBe(3);
+        // Under Polls and Events the two switches are not offered, so they don't count; the group does.
+        expect(marketMoreCount(state({ type: 'polls', beansOnly: true, newMembers: true }))).toBe(0);
+        expect(marketMoreCount(state({ type: 'events', beansOnly: true, groupId: 'g1' }))).toBe(1);
+    });
+
+    it.each([
+        ['all', true, true, ['beans', 'newMembers', 'who', 'pricing']],
+        ['offers', true, false, ['beans', 'newMembers', 'pricing']],
+        ['needs', false, false, []],
+        ['for-you', false, true, ['who']],
+        ['polls', true, true, ['who', 'pricing']],
+        ['polls', false, false, []],
+        ['events', true, true, ['who']],
+        ['events', true, false, []],
+    ] as const)('More under %s (Beans %s, in a group %s) holds %j', (type, showsBeans, inGroup, rows) => {
+        expect(marketMoreRows(type, { showsBeans, inGroup })).toEqual(rows);
+    });
+
+    // Where there are no Beans nobody has made a first trade, so "New members" would be everyone: like Beans only and the
+    // Pricing Guide it is not offered, under any type (the web hides it there too).
+    it.each(MARKET_TYPE_PILLS.flatMap(p => [[p.id, true], [p.id, false]] as const))('with no Beans, More under %s (in a group %s) offers at most the groups', (type, inGroup) => {
+        expect(marketMoreRows(type, { showsBeans: false, inGroup })).toEqual(inGroup ? ['who'] : []);
     });
 
     it('counts only filters on screen as narrowing the feed', () => {

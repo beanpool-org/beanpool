@@ -48,6 +48,8 @@ vi.mock('../../components/home/sheet-parts', () => ({
 }));
 vi.mock('@react-native-async-storage/async-storage', () => ({ default: { getItem: vi.fn(async () => null), setItem: vi.fn(), removeItem: vi.fn() } }));
 
+import { fabBottomDp } from '../fab-band';
+
 const { TourBar, TOUR_TARGET_DP, tourSceneInset } = await import('../../components/TourBar');
 const { readFileSync } = await import('node:fs');
 const { fileURLToPath } = await import('node:url');
@@ -174,6 +176,8 @@ describe('the tabs\' own bottom buttons ride above the bar (review B1: + ADD POS
     /** Each tab's bottom button, read from the screen's own style (map.tsx is read, never changed). */
     const FABS: [string, string][] = [['Market', '../../app/(tabs)/market.tsx'], ['Map', '../../app/(tabs)/map.tsx'], ['Commons', '../../app/(tabs)/projects.tsx']];
     const fabBottom = (rel: string) => {
+        // The Market's and Commons' are the one button (components/FloatingAddButton.tsx), 32 dp up with no system bar.
+        if (/<FloatingAddButton\b/.test(src(rel))) return fabBottomDp(0);
         const m = /\bfab:\s*\{\s*position:\s*'absolute',\s*bottom:\s*(\d+)/.exec(src(rel));
         expect(m, rel).not.toBeNull();
         return Number(m![1]);

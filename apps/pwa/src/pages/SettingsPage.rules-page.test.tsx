@@ -58,7 +58,7 @@ afterEach(() => {
 describe('Settings → "How this community works" (review of #2746)', () => {
     it('draws the floor, then the rule', async () => {
         const modal = await openRulesPage(WIRE);
-        await waitFor(() => expect(modal.textContent).toContain(`(the known floor)${RULE}`));
+        await waitFor(() => expect(modal.textContent).toContain(`get a credit line of 1,000 Beans.${RULE}`));
     });
 
     it('a line of its own, and a tightened line\'s date from the public route', async () => {
@@ -76,7 +76,7 @@ describe('Settings → "How this community works" (review of #2746)', () => {
     it('a node older than the rule: the floor alone', async () => {
         const { debtLinePct: _p, quietDays: _q, ...older } = WIRE;
         const modal = await openRulesPage(older);
-        await waitFor(() => expect(modal.textContent).toContain('(the known floor)'));
+        await waitFor(() => expect(modal.textContent).toContain('get a credit line of 1,000 Beans.'));
         expect(modal.textContent).not.toContain('admins can see');
     });
 });

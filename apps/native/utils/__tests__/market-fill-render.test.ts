@@ -108,7 +108,6 @@ vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => ({ identity: me
 // Stand-ins for what only draws what it is given.
 const { none } = vi.hoisted(() => ({ none: () => null }));
 vi.mock('../../components/RadiusPickerModal', () => ({ RadiusPickerModal: none }));
-vi.mock('../../components/TrustPickerSheet', () => ({ TrustPickerSheet: none, TRUST_FILTERS: [] }));
 // The author chip draws what it is given: its props are recorded, so a card's tier and founding key can be checked.
 vi.mock('../../components/PostAuthorTrust', () => ({
     PostAuthorTrust: ({ callsign, showTier = true, isFounding = false }: { callsign: string; showTier?: boolean; isFounding?: boolean }) =>

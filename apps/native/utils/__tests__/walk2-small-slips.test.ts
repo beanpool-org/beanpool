@@ -30,7 +30,7 @@ describe('11: an empty Market names filters only when the member set one', () =>
         ['All with a group', { groupId: 'g1' }, true],
         ['All with Beans only', { beansOnly: true }, true],
         ['All with a distance', { radiusKm: 5 }, true],
-        ['All with a trust level', { trust: 'friends' }, true],
+        ['All with New members', { newMembers: true }, true],
     ];
     it.each(cases)('%s', (_name, over, expected) => {
         expect(marketFilterSet(at(over))).toBe(expected);

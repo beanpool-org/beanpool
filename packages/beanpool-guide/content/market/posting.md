@@ -17,7 +17,7 @@ In a community with Beans you need a name and a profile photo. Where there are n
 
 ## Posting
 
-- Tap **+ ADD POST** on the Market tab or the Map.
+- Tap **+ ADD POST** on the Market tab or the Map. On a small phone the Market's button is a round **+**.
 - Choose **Offer** (something you'll give or do for others) or **Need** (something you're looking for). The line under each choice says the same. The form opens on the Map.
 - **Title:** a few words, up to 50 characters on the phone. "Sourdough loaf", "Lift to town on Fridays".
 - **Category:** pick the closest one.

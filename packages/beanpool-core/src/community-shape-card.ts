@@ -3,7 +3,7 @@
  * Generates the member-facing facts from `features` (+ `door`), the Home summary line,
  * and handles an old node that says nothing (produces no line).
  */
-import { formatCount, formatDate, t, tn, word } from './words.js';
+import { formatCount, formatDate, t, tn, word, wordn } from './words.js';
 import { formatHundredths } from './hundredths.js';
 import { removalDeciderLine } from './jury-card.js';
 import { CREDIT_SIGHT_WORDS } from './credit-sight.js';
@@ -67,19 +67,6 @@ export interface WaitingLines extends KnownRuleLines {
  * Exposed so tests and catalogs can refer to them.
  */
 export const COMMUNITY_SHAPE_CARD_WORDS = {
-    // Summary line parts
-    anyMemberInvites: word('any member invites'),
-    onlyAdminsInvite: word('only admins invite'),
-    paused: word('paused'),
-    anyoneJoins: word('anyone joins'),
-    beansOn: word('Beans on'),
-    beansOff: word('Beans off'),
-    votesOn: word('votes on'),
-    votesOff: word('votes off'),
-    knocksOn: word('requests to join on'),
-    knocksOff: word('requests to join off'),
-    summary: word('How it works: {join} · {beans} · {votes} · {knocks}'),
-
     // Table 4.2 lines
     joinMembersKnocksOn: word('**Joining:** any member can invite someone; people can ask to join'),
     joinMembersKnocksOff: word('**Joining:** any member can invite someone; nobody can ask to join'),
@@ -89,9 +76,8 @@ export const COMMUNITY_SHAPE_CARD_WORDS = {
     joinOpenWords: word('**Joining:** anyone, with 12 words or a sign-in'),
     joinOpenSso: word('**Joining:** anyone, with a sign-in'),
     preview: word('**Private preview:** only people the owner or an admin invites get in; visitors see nothing'),
-    beansOnLine: word('**Beans:** on — trades, credit and the Commons'),
-    beansOffLine: word('**Beans:** off — no prices, no credit here'),
-    knownFloorLine: word('**Confirmed members** can owe up to {amount} Beans (the known floor)'),
+    beansOnLine: word('**Beans:** people here trade in Beans. There is credit, and a Commons.'),
+    beansOffLine: word('**Beans:** not used here. No prices and no credit.'),
     // The rule (DESIGN-balance-rule-fable.md §2), reworded beside the sentence that every giver sees each balance
     // (DESIGN-credit-list-amend-fable.md §5.3, F7): the list itself, its two settings and the 14-day wait are untouched.
     // "Half" when the line is 50, as the design's Q-D; {days} is "60 days" in the language's own plural, so each line is
@@ -114,7 +100,17 @@ export const COMMUNITY_SHAPE_CARD_WORDS = {
     title: word('How this community works'),
     readMoreInGuide: word('Read more in the guide'),
     settingsRowSubtitle: word('Who can join, Beans, decisions and safety rules for this community'),
+    /** Under the title on Home's row that opens the rules. */
+    homeRowSubtitle: word('Who can join, Beans, decisions'),
 };
+
+/** The credit line a confirmed member gets (the owners' "known floor", a term no member reads). */
+const CONFIRMED_LINE_WORDS = wordn(
+    '**Confirmed members** get a credit line of {amount} Bean.',
+    '**Confirmed members** get a credit line of {amount} Beans.',
+);
+const confirmedLine = (floor_c: number): string =>
+    tn(floor_c / 100, CONFIRMED_LINE_WORDS.one, CONFIRMED_LINE_WORDS.other, { amount: formatHundredths(floor_c) });
 
 /**
  * Whether the features object is from an old node that says nothing about its shape (design §4, S5).
@@ -170,7 +166,7 @@ export function knownRuleLine(lines: (KnownRuleLines & { creditSight?: boolean }
 export function joinRuleLines(rule: KnownRuleLines & { knownFloor?: number; creditSight?: boolean } | null | undefined): string[] {
     const line = knownRuleLine(rule);
     if (line && typeof rule?.knownFloor === 'number') {
-        return [t('**Confirmed members** can owe up to {amount} Beans (the known floor)', { amount: formatHundredths(rule.knownFloor) }), line];
+        return [confirmedLine(rule.knownFloor), line];
     }
     const told = creditSightLine(rule?.creditSight);
     return told ? [told] : [];
@@ -234,9 +230,9 @@ export function communityShapeLines(features: CommunityShapeFeatures | null | un
 
     // 3. Beans
     if (features?.beans === false) {
-        lines.push(t('**Beans:** off — no prices, no credit here'));
+        lines.push(t(COMMUNITY_SHAPE_CARD_WORDS.beansOffLine));
     } else if (features?.beans === true || features?.beans === undefined) {
-        lines.push(t('**Beans:** on — trades, credit and the Commons'));
+        lines.push(t(COMMUNITY_SHAPE_CARD_WORDS.beansOnLine));
     }
 
     // 3b. Who sees each member's balance and credit line (DESIGN-credit-list-amend-fable.md §5.3): every node with Beans on.
@@ -248,7 +244,7 @@ export function communityShapeLines(features: CommunityShapeFeatures | null | un
 
     // 4. Known floor (only drawn when present, i.e. dial and beans are on)
     if (typeof features?.knownFloor === 'number') {
-        lines.push(t('**Confirmed members** can owe up to {amount} Beans (the known floor)', { amount: formatHundredths(features.knownFloor) }));
+        lines.push(confirmedLine(features.knownFloor));
         if (known) lines.push(known, ...waitingLineSentences(waiting));
     }
 
@@ -290,33 +286,10 @@ export function communityShapeLines(features: CommunityShapeFeatures | null | un
 }
 
 /**
- * The one-line summary for Home's community card (design §4.1).
- * "How it works: any member invites · Beans on · votes on · requests to join on"
+ * The row on Home's community card that opens "How this community works" (DESIGN-money-words-2612-fable.md §2.6).
  * Returns null if the node says nothing about its shape.
  */
-export function communityShapeSummary(features: CommunityShapeFeatures | null | undefined): string | null {
+export function communityShapeRow(features: CommunityShapeFeatures | null | undefined): { title: string; sub: string } | null {
     if (isOldNodeWithoutShape(features)) return null;
-
-    let joinText: string;
-    if (features?.openJoin === true || features?.door === 'open') {
-        joinText = t('anyone joins');
-    } else if (features?.invites === false) {
-        joinText = t('paused');
-    } else if (features?.door === 'admins') {
-        joinText = t('only admins invite');
-    } else {
-        joinText = t('any member invites');
-    }
-
-    const beansText = features?.beans === false ? t('Beans off') : t('Beans on');
-    const votesOn = features?.decisions === true || (features?.decisions === undefined && !features?.openJoin && features?.door !== 'open');
-    const votesText = votesOn ? t('votes on') : t('votes off');
-    const knocksText = features?.knocks === false ? t('requests to join off') : t('requests to join on');
-
-    return t('How it works: {join} · {beans} · {votes} · {knocks}', {
-        join: joinText,
-        beans: beansText,
-        votes: votesText,
-        knocks: knocksText,
-    });
+    return { title: t(COMMUNITY_SHAPE_CARD_WORDS.title), sub: t(COMMUNITY_SHAPE_CARD_WORDS.homeRowSubtitle) };
 }

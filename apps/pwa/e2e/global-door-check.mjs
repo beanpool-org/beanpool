@@ -215,9 +215,9 @@ async function wordsJoinThenLink(browser, origin, node, seen) {
         await page.getByTestId('join-words').click();
         await page.getByText(/Choose your look/).waitFor({ timeout: 30_000 });
         await scaleText(page);
-        // The dots (W1): the 12-words door stands in for Your name; the photo is the second of three.
+        // The dots (W1): the 12-words door stands in for Your name; the photo is the second of four, then the area.
         const bar = await page.getByTestId('step-dots-steps').textContent();
-        if (bar !== 'Step 2 of 3') throw new Failure(`a 12-words member's step bar says "${bar}"`);
+        if (bar !== 'Step 2 of 4') throw new Failure(`a 12-words member's step bar says "${bar}"`);
         await noSideScroll(page, 'photo step');
         await page.getByTestId('photo-step-choose').click();
         await page.getByTitle('Green Bean').click();

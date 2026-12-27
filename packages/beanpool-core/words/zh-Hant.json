@@ -3898,5 +3898,12 @@
   "Received from {name}": "已收到 {name} 的付款",
   "Sent to {name}": "已傳送給 {name}",
   "Received\u0004Beans came in": "已收到",
-  "Sent\u0004Beans went out": "已支付"
+  "Sent\u0004Beans went out": "已支付",
+  "Sale to another community": "向另一個社群的銷售",
+  "To pay for a purchase in another community": "用於支付在另一個社群的購買",
+  "Sent back: the purchase could not be completed": "已退回：購買未能完成",
+  "Sent back: the other community had reached its credit limit": "已退回：對方社群已達到其信用額度上限",
+  "Sent back: the other community did not complete the sale": "已退回：對方社群未完成這筆銷售",
+  "Sent back: the purchase could not be confirmed with the other community": "已退回：未能與對方社群確認這筆購買",
+  "Fee sent back for a purchase in another community": "在另一個社群購買的手續費已退回"
 }

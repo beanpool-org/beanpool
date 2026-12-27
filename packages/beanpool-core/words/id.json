@@ -3898,5 +3898,12 @@
   "Received from {name}": "Diterima dari {name}",
   "Sent to {name}": "Terkirim ke {name}",
   "Received\u0004Beans came in": "Diterima",
-  "Sent\u0004Beans went out": "Terkirim"
+  "Sent\u0004Beans went out": "Terkirim",
+  "Sale to another community": "Penjualan ke komunitas lain",
+  "To pay for a purchase in another community": "Untuk membayar pembelian di komunitas lain",
+  "Sent back: the purchase could not be completed": "Dikembalikan: pembelian tidak dapat diselesaikan",
+  "Sent back: the other community had reached its credit limit": "Dikembalikan: komunitas lain itu sudah mencapai batas kreditnya",
+  "Sent back: the other community did not complete the sale": "Dikembalikan: komunitas lain itu tidak menyelesaikan penjualan",
+  "Sent back: the purchase could not be confirmed with the other community": "Dikembalikan: pembelian tidak dapat dikonfirmasi dengan komunitas lain itu",
+  "Fee sent back for a purchase in another community": "Biaya yang dikembalikan untuk pembelian di komunitas lain"
 }

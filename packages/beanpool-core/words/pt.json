@@ -4096,5 +4096,12 @@
   "Received from {name}": "Recebido de {name}",
   "Sent to {name}": "Enviado para {name}",
   "Received\u0004Beans came in": "Recebidos",
-  "Sent\u0004Beans went out": "Enviados"
+  "Sent\u0004Beans went out": "Enviados",
+  "Sale to another community": "Venda para outra comunidade",
+  "To pay for a purchase in another community": "Para pagar uma compra em outra comunidade",
+  "Sent back: the purchase could not be completed": "Devolvido: não foi possível concluir a compra",
+  "Sent back: the other community had reached its credit limit": "Devolvido: a outra comunidade tinha atingido seu limite de crédito",
+  "Sent back: the other community did not complete the sale": "Devolvido: a outra comunidade não concluiu a venda",
+  "Sent back: the purchase could not be confirmed with the other community": "Devolvido: não foi possível confirmar a compra com a outra comunidade",
+  "Fee sent back for a purchase in another community": "Taxa devolvida de uma compra em outra comunidade"
 }

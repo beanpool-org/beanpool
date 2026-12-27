@@ -5,12 +5,20 @@
  */
 import { billLedgerNote } from './bills.js';
 import { ledgerDealRowName, ledgerPeerName, type LedgerDealFlow, type LedgerRowTitle } from './money-words.js';
+import { isSyntheticAccount } from './protocol.js';
 import { t } from './words.js';
 
 /** What is on the other side of an enterprise's row. `other`: an account the node has no more to say of. */
 export type EnterpriseRowKind = 'deal' | 'pledges' | 'purchase' | 'commons' | 'community' | 'enterprise' | 'member' | 'other';
 /** Why Beans moved, where the node wrote the row's note itself. The words are here; its English note is never shown. */
-export type EnterpriseRowReason = 'surplus' | 'wind-up' | 'grant' | 'write-off' | 'wage';
+export type EnterpriseRowReason = 'surplus' | 'wind-up' | 'grant' | 'write-off' | 'wage'
+    // With another community: a sale to it, Beans from the Commons to buy there, and a purchase there that came back, its fee too.
+    | 'sale' | 'commission' | 'back' | 'back-limit' | 'back-unfinished' | 'back-unconfirmed' | 'fee-back';
+
+/** The two notes the node writes itself on a row between two accounts: a keeper's wage paid once the enterprise could, under the listing's id. */
+export const ENTERPRISE_WAGE_NOTE = /^Deferred wage claim payout for /;
+/** And a leaving member's Beans, given to the enterprise. Every other note there is what a person wrote, or a bill's or a standing deal's words. */
+export const ENTERPRISE_LEAVING_GIFT_NOTE = /^Offboarding gift from /;
 
 /**
  * One row of an enterprise's account as the node tells it to one reader (apps/server engine/enterprise-rows.ts): only what
@@ -20,7 +28,7 @@ export type EnterpriseRowReason = 'surplus' | 'wind-up' | 'grant' | 'write-off' 
 export interface EnterpriseRowFacts {
     /** The Beans came to the enterprise. */
     incoming: boolean;
-    /** None: a node that doesn't say. The row then reads "Received" or "Sent". */
+    /** None: a node that doesn't say. The row then reads "Received" or "Sent", and its note, which may be the node's own, is not shown. */
     kind?: EnterpriseRowKind | null;
     /** The other side's name. */
     name?: string | null;
@@ -42,6 +50,13 @@ const REASON_WORDS: Readonly<Record<EnterpriseRowReason, (title: string) => stri
     grant: (title) => (title ? t('Grant: {title}', { title }) : ''),
     'write-off': (title) => (title ? t('Debt written off: {title}', { title }) : ''),
     wage: () => t('Pay that was waiting'),
+    sale: () => t('Sale to another community'),
+    commission: () => t('To pay for a purchase in another community'),
+    back: () => t('Sent back: the purchase could not be completed'),
+    'back-limit': () => t('Sent back: the other community had reached its credit limit'),
+    'back-unfinished': () => t('Sent back: the other community did not complete the sale'),
+    'back-unconfirmed': () => t('Sent back: the purchase could not be confirmed with the other community'),
+    'fee-back': () => t('Fee sent back for a purchase in another community'),
 };
 
 /**
@@ -51,7 +66,8 @@ const REASON_WORDS: Readonly<Record<EnterpriseRowReason, (title: string) => stri
 export function enterpriseRowName(row: EnterpriseRowFacts): EnterpriseRowTitle {
     const { incoming, kind, deal } = row;
     const name = row.name?.trim() || '';
-    const memo = row.memo?.trim() || '';
+    // Without a kind nothing says who wrote the note: a node that sends no facts sends its own ("Escrow hold for offer <id>").
+    const memo = (kind && row.memo?.trim()) || '';
     // A bill's note is the node's words round what the bill was for: said in the reader's language, as on their Ledger.
     const note = row.reason ? REASON_WORDS[row.reason]?.(memo) ?? '' : billLedgerNote(memo, !incoming, null) ?? memo;
     const plain = (text: string, who = text): EnterpriseRowTitle => ({ text, who, note, quiet: false });
@@ -76,4 +92,39 @@ export function enterpriseRowName(row: EnterpriseRowFacts): EnterpriseRowTitle {
             return plain(text, name || (kind === 'member' ? t('A member') : ledgerPeerName({ enterprise: kind ? kind === 'enterprise' : null })));
         }
     }
+}
+
+/** A line of Income & Spend as a node sends it (GET /api/treasury/:t/ledger). A node not updated yet sends no `row`. */
+export interface EnterpriseLedgerLine {
+    direction: 'income' | 'spend';
+    row?: EnterpriseRowFacts | null;
+    /** The other account; '' to a reader who may not know it. */
+    counterparty?: string | null;
+    counterpartyName?: string | null;
+    memo?: string | null;
+}
+
+/**
+ * The facts of a line of Income & Spend: the node's own, else what its account and name say. A name and a note are read only
+ * off a line with a member's or an enterprise's account, and never one of the two notes the node writes there. A line with one
+ * of the node's own accounts says which it is and no more: its name ("Escrow", a peer's id) and its note are the node's.
+ */
+export function enterpriseLineFacts(line: EnterpriseLedgerLine): EnterpriseRowFacts {
+    if (line.row) return line.row;
+    const incoming = line.direction === 'income';
+    const account = line.counterparty || '';
+    const name = line.counterpartyName || '';
+    // To a reader who may not know the account the node says only this much, in these words.
+    if (!account) return { incoming, kind: name === 'A deal' ? 'deal' : name === 'A member' ? 'member' : null };
+    if (account === 'COMMONS_POOL') return { incoming, kind: 'commons' };
+    if (account.startsWith('bridge_')) return { incoming, kind: 'community' };
+    if (account.startsWith('escrow_')) return { incoming, kind: /^escrow_x[nc]-/.test(account) ? 'purchase' : 'deal' };
+    if (isSyntheticAccount(account)) return { incoming, kind: 'other' };
+    const memo = line.memo || '';
+    return {
+        incoming, kind: 'other',
+        // An account with no name is called by the start of its key: no name for a reader.
+        name: name === `${account.slice(0, 8)}...` ? null : name,
+        memo: ENTERPRISE_WAGE_NOTE.test(memo) || ENTERPRISE_LEAVING_GIFT_NOTE.test(memo) ? '' : memo,
+    };
 }

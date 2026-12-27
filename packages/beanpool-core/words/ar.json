@@ -4880,5 +4880,12 @@
   "Received from {name}": "مُستلَم من {name}",
   "Sent to {name}": "مُرسل إلى {name}",
   "Received\u0004Beans came in": "وارد",
-  "Sent\u0004Beans went out": "صادر"
+  "Sent\u0004Beans went out": "صادر",
+  "Sale to another community": "بيع إلى مجتمع آخر",
+  "To pay for a purchase in another community": "لدفع ثمن شراء في مجتمع آخر",
+  "Sent back: the purchase could not be completed": "أُعيدت: تعذّر إتمام الشراء",
+  "Sent back: the other community had reached its credit limit": "أُعيدت: كان المجتمع الآخر قد بلغ حدّ ائتمانه",
+  "Sent back: the other community did not complete the sale": "أُعيدت: لم يُتمّ المجتمع الآخر البيع",
+  "Sent back: the purchase could not be confirmed with the other community": "أُعيدت: تعذّر تأكيد الشراء مع المجتمع الآخر",
+  "Fee sent back for a purchase in another community": "رسوم أُعيدت عن شراء في مجتمع آخر"
 }

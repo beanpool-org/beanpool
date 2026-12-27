@@ -4092,5 +4092,12 @@
   "Received from {name}": "ലഭിച്ചവ: {name}",
   "Sent to {name}": "അയച്ചവ: {name}",
   "Received\u0004Beans came in": "ലഭിച്ചത്",
-  "Sent\u0004Beans went out": "അയച്ചത്"
+  "Sent\u0004Beans went out": "അയച്ചത്",
+  "Sale to another community": "മറ്റൊരു കമ്മ്യൂണിറ്റിക്കുള്ള വിൽപ്പന",
+  "To pay for a purchase in another community": "മറ്റൊരു കമ്മ്യൂണിറ്റിയിലെ വാങ്ങലിന് പണം നൽകാൻ",
+  "Sent back: the purchase could not be completed": "തിരികെ അയച്ചു: വാങ്ങൽ പൂർത്തിയാക്കാനായില്ല",
+  "Sent back: the other community had reached its credit limit": "തിരികെ അയച്ചു: മറ്റേ കമ്മ്യൂണിറ്റി അതിന്റെ ക്രെഡിറ്റ് പരിധിയിൽ എത്തിയിരുന്നു",
+  "Sent back: the other community did not complete the sale": "തിരികെ അയച്ചു: മറ്റേ കമ്മ്യൂണിറ്റി വിൽപ്പന പൂർത്തിയാക്കിയില്ല",
+  "Sent back: the purchase could not be confirmed with the other community": "തിരികെ അയച്ചു: മറ്റേ കമ്മ്യൂണിറ്റിയുമായി വാങ്ങൽ സ്ഥിരീകരിക്കാനായില്ല",
+  "Fee sent back for a purchase in another community": "മറ്റൊരു കമ്മ്യൂണിറ്റിയിലെ വാങ്ങലിന്റെ ഫീസ് തിരികെ അയച്ചു"
 }

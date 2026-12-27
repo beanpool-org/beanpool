@@ -4096,5 +4096,12 @@
   "Received from {name}": "{name} से प्राप्त हुआ",
   "Sent to {name}": "{name} को भेजा गया",
   "Received\u0004Beans came in": "प्राप्त",
-  "Sent\u0004Beans went out": "भेजा गया"
+  "Sent\u0004Beans went out": "भेजा गया",
+  "Sale to another community": "दूसरे समुदाय को बिक्री",
+  "To pay for a purchase in another community": "दूसरे समुदाय में खरीदारी का भुगतान करने के लिए",
+  "Sent back: the purchase could not be completed": "वापस भेजा गया: खरीदारी पूरी नहीं हो सकी",
+  "Sent back: the other community had reached its credit limit": "वापस भेजा गया: दूसरा समुदाय अपनी क्रेडिट सीमा तक पहुँच चुका था",
+  "Sent back: the other community did not complete the sale": "वापस भेजा गया: दूसरे समुदाय ने बिक्री पूरी नहीं की",
+  "Sent back: the purchase could not be confirmed with the other community": "वापस भेजा गया: दूसरे समुदाय के साथ खरीदारी की पुष्टि नहीं हो सकी",
+  "Fee sent back for a purchase in another community": "दूसरे समुदाय में खरीदारी का शुल्क वापस भेजा गया"
 }

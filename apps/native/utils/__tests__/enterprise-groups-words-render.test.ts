@@ -578,6 +578,25 @@ describe('Recent Activity and Income & Spend say what happened, in the Ledger\'s
         for (const line of ['Held in trust: Market deal (for the seller)', 'The buyer paid: Market deal', 'Received from a member']) expect(said.split(line).length - 1, line).toBe(2);
         expect(said).not.toMatch(/escrow|05dcf638|Transfer/i);
     });
+
+    it('a node not updated yet: which way in Recent Activity, the names and people\'s notes in Income & Spend, never the node\'s note', async () => {
+        const older = [
+            { incoming: false, counterparty: 'escrow_05dcf638-2a56', counterpartyName: 'Escrow', memo: 'Escrow hold for offer 05dcf638-2a56' },
+            { incoming: true, counterparty: 'ab'.repeat(32), counterpartyName: 'Dan', memo: 'Veggie box' },
+        ];
+        net.answer = community({
+            // As it sends them: `flow` with the raw note and nothing of who, and the book with no `row`.
+            getTreasuryDetail: leadsView({ flow: older.map(({ incoming, memo }, i) => ({ amount_c: 2000, memo, timestamp: iso(now - i * DAY), incoming })) }),
+            getEnterpriseLedger: { ...LEDGER, entries: older.map(({ incoming, ...entry }, i) => ({ id: `e${i}`, timestamp: iso(now - i * DAY), direction: incoming ? 'income' : 'spend', amount_c: 2000, fee_c: 0,
+                netAmount: 2000, ...entry, runningBalance: 5000, authSigner: null })) },
+        });
+        await renderIn('en');
+        await openMoney();
+        const said = host.textContent ?? '';
+        expect(said.split('Veggie box').length - 1).toBe(1);
+        for (const line of ['Dan', 'Market deal', 'Sent', 'Received']) expect(said).toContain(line);
+        expect(said).not.toMatch(/escrow|05dcf638|Transfer/i);
+    });
 });
 
 describe('posting an enterprise\'s Offer or Need in the pseudo-locale (words S3h)', () => {

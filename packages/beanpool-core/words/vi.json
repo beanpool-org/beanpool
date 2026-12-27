@@ -3898,5 +3898,12 @@
   "Received from {name}": "Đã nhận từ {name}",
   "Sent to {name}": "Đã gửi đến {name}",
   "Received\u0004Beans came in": "Đã nhận",
-  "Sent\u0004Beans went out": "Đã gửi"
+  "Sent\u0004Beans went out": "Đã gửi",
+  "Sale to another community": "Bán cho cộng đồng khác",
+  "To pay for a purchase in another community": "Để trả cho việc mua hàng ở cộng đồng khác",
+  "Sent back: the purchase could not be completed": "Đã trả lại: không thể hoàn tất việc mua hàng",
+  "Sent back: the other community had reached its credit limit": "Đã trả lại: cộng đồng kia đã đạt hạn mức tín dụng",
+  "Sent back: the other community did not complete the sale": "Đã trả lại: cộng đồng kia không hoàn tất việc bán",
+  "Sent back: the purchase could not be confirmed with the other community": "Đã trả lại: không thể xác nhận việc mua hàng với cộng đồng kia",
+  "Fee sent back for a purchase in another community": "Phí được trả lại cho việc mua hàng ở cộng đồng khác"
 }

@@ -4096,5 +4096,12 @@
   "Received from {name}": "{name} سے موصول ہوئی",
   "Sent to {name}": "{name} کو بھیجی گئی",
   "Received\u0004Beans came in": "موصول شدہ",
-  "Sent\u0004Beans went out": "ارسال شدہ"
+  "Sent\u0004Beans went out": "ارسال شدہ",
+  "Sale to another community": "دوسری کمیونٹی کو فروخت",
+  "To pay for a purchase in another community": "دوسری کمیونٹی میں خریداری کی ادائیگی کے لیے",
+  "Sent back: the purchase could not be completed": "واپس بھیج دیا گیا: خریداری مکمل نہ ہو سکی",
+  "Sent back: the other community had reached its credit limit": "واپس بھیج دیا گیا: دوسری کمیونٹی اپنی کریڈٹ کی حد تک پہنچ چکی تھی",
+  "Sent back: the other community did not complete the sale": "واپس بھیج دیا گیا: دوسری کمیونٹی نے فروخت مکمل نہیں کی",
+  "Sent back: the purchase could not be confirmed with the other community": "واپس بھیج دیا گیا: دوسری کمیونٹی کے ساتھ خریداری کی تصدیق نہ ہو سکی",
+  "Fee sent back for a purchase in another community": "دوسری کمیونٹی میں خریداری کی فیس واپس بھیج دی گئی"
 }

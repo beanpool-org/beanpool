@@ -4092,5 +4092,12 @@
   "Received from {name}": "பெறப்பட்டது: {name}",
   "Sent to {name}": "அனுப்பப்பட்டது: {name}",
   "Received\u0004Beans came in": "வரவு",
-  "Sent\u0004Beans went out": "செலவு"
+  "Sent\u0004Beans went out": "செலவு",
+  "Sale to another community": "வேறொரு சமூகத்திற்கு விற்பனை",
+  "To pay for a purchase in another community": "வேறொரு சமூகத்தில் வாங்கியதற்குச் செலுத்த",
+  "Sent back: the purchase could not be completed": "திருப்பி அனுப்பப்பட்டது: வாங்குதலை முடிக்க முடியவில்லை",
+  "Sent back: the other community had reached its credit limit": "திருப்பி அனுப்பப்பட்டது: மற்ற சமூகம் அதன் கடன் வரம்பை எட்டியிருந்தது",
+  "Sent back: the other community did not complete the sale": "திருப்பி அனுப்பப்பட்டது: மற்ற சமூகம் விற்பனையை முடிக்கவில்லை",
+  "Sent back: the purchase could not be confirmed with the other community": "திருப்பி அனுப்பப்பட்டது: மற்ற சமூகத்துடன் வாங்குதலை உறுதிப்படுத்த முடியவில்லை",
+  "Fee sent back for a purchase in another community": "வேறொரு சமூகத்தில் வாங்கியதற்கான கட்டணம் திருப்பி அனுப்பப்பட்டது"
 }

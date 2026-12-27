@@ -4096,5 +4096,12 @@
   "Received from {name}": "Alınan: {name}",
   "Sent to {name}": "Gönderilen: {name}",
   "Received\u0004Beans came in": "Alınan",
-  "Sent\u0004Beans went out": "Gönderilen"
+  "Sent\u0004Beans went out": "Gönderilen",
+  "Sale to another community": "Başka bir topluluğa satış",
+  "To pay for a purchase in another community": "Başka bir topluluktaki alışverişi ödemek için",
+  "Sent back: the purchase could not be completed": "Geri gönderildi: alışveriş tamamlanamadı",
+  "Sent back: the other community had reached its credit limit": "Geri gönderildi: diğer topluluk kredi sınırına ulaşmıştı",
+  "Sent back: the other community did not complete the sale": "Geri gönderildi: diğer topluluk satışı tamamlamadı",
+  "Sent back: the purchase could not be confirmed with the other community": "Geri gönderildi: alışveriş diğer toplulukla doğrulanamadı",
+  "Fee sent back for a purchase in another community": "Başka bir topluluktaki alışverişin ücreti geri gönderildi"
 }

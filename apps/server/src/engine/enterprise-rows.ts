@@ -9,20 +9,38 @@
  * the enterprise's side is its keepers, the other side the member on the row. The Commons, the genesis grant, another
  * community and another enterprise are no person and stay named.
  */
-import { isSyntheticAccount, type EnterpriseRowFacts, type EnterpriseRowReason } from '@beanpool/core';
+import { ENTERPRISE_LEAVING_GIFT_NOTE, ENTERPRISE_WAGE_NOTE, isSyntheticAccount, type EnterpriseRowFacts, type EnterpriseRowReason } from '@beanpool/core';
 import { db } from '../db/db.js';
 
-/** The notes the node writes on an enterprise's own rows, and why each moved its Beans (the group: a Decision's title). */
-const NODE_NOTES: readonly (readonly [RegExp, EnterpriseRowReason])[] = [
+type NodeNotes = readonly (readonly [RegExp, EnterpriseRowReason])[];
+/**
+ * The notes the node writes on an enterprise's rows with the Commons, and why each moved its Beans (the group: a Decision's
+ * title). test-enterprise-row-words.ts lists every note the server writes on a Commons or another community's row, and goes
+ * red for a new one: an enterprise's needs its reason here and its words in core.
+ */
+const COMMONS_NOTES: NodeNotes = [
     [/^Surplus swept to Commons /, 'surplus'],
     [/^Final wind-up sweep from /, 'wind-up'],
     [/^Commons grant: ([\s\S]*)$/, 'grant'],
     [/^Deficit write-off: ([\s\S]*)$/, 'write-off'],
+    [/^Commissioning across the /, 'commission'],
+    [/^Refunded cross-community fee /, 'fee-back'],
 ];
-/** state-engine.ts processDeferredWageClaims: a keeper's wage paid once the enterprise could, under the listing's id. */
-const WAGE_NOTE = /^Deferred wage claim payout for /;
-/** engine/member-wizards.ts: a leaving member's Beans, given to the enterprise. The row names them already. */
-const LEAVING_GIFT_NOTE = /^Offboarding gift from /;
+/** And on its rows with another community: a sale to it, and its own purchase there that came back (federation-settlement-exchange.ts). */
+const COMMUNITY_NOTES: NodeNotes = [
+    [/^Cross-community sale /, 'sale'],
+    [/^Refunded — the other community had reached its credit limit /, 'back-limit'],
+    [/^Refunded — the other community did not complete the sale /, 'back-unfinished'],
+    [/^Refunded — this purchase could not be confirmed with the other community /, 'back-unconfirmed'],
+    [/^Refunded — /, 'back'],
+];
+const reasonOf = (notes: NodeNotes, memo: string): Pick<EnterpriseRowFacts, 'reason' | 'memo'> => {
+    for (const [note, reason] of notes) {
+        const said = note.exec(memo);
+        if (said) return { reason, ...(said[1] ? { memo: said[1] } : {}) };
+    }
+    return {};
+};
 
 interface Row { from_pubkey: string; to_pubkey: string; memo: string | null }
 interface Account { name: string | null; enterprise: boolean; visitor: boolean }
@@ -67,20 +85,14 @@ export function enterpriseRowsFor(enterprise: string, reader: string | undefined
         if (other === `escrow_${enterprise}`) return { incoming, kind: 'pledges' };
         if (/^escrow_x[nc]-/.test(other)) return { incoming, kind: 'purchase' };
         if (other.startsWith('escrow_')) return { incoming, kind: 'deal', ...dealOf(other) };
-        if (other.startsWith('bridge_')) return { incoming, kind: 'community' };
-        if (other === 'COMMONS_POOL') {
-            for (const [note, reason] of NODE_NOTES) {
-                const said = note.exec(memo);
-                if (said) return { incoming, kind: 'commons', reason, ...(said[1] ? { memo: said[1] } : {}) };
-            }
-            return { incoming, kind: 'commons' };
-        }
+        if (other.startsWith('bridge_')) return { incoming, kind: 'community', ...reasonOf(COMMUNITY_NOTES, memo) };
+        if (other === 'COMMONS_POOL') return { incoming, kind: 'commons', ...reasonOf(COMMONS_NOTES, memo) };
         const account = isSyntheticAccount(other) ? null : accountOf(other);
         const kind = account?.enterprise ? 'enterprise' : account && !account.visitor ? 'member' : 'other';
         if (!mayRead(other)) return { incoming, kind };
         const name = account?.name ?? null;
-        if (!incoming && WAGE_NOTE.test(memo)) return { incoming, kind, name, reason: 'wage' };
-        return { incoming, kind, name, memo: incoming && LEAVING_GIFT_NOTE.test(memo) ? '' : memo };
+        if (!incoming && ENTERPRISE_WAGE_NOTE.test(memo)) return { incoming, kind, name, reason: 'wage' };
+        return { incoming, kind, name, memo: incoming && ENTERPRISE_LEAVING_GIFT_NOTE.test(memo) ? '' : memo };
     };
     return { mayRead, factsOf };
 }

@@ -35,7 +35,7 @@ import {
     isAmbiguousAmount, parseAmount, type PriceUnit, type WordKey, BANNER_PICTURE, releaseAsksHours,
     carryTotalToEach, perItemCreateFields, perItemLines, priceUnitsOffered, upperCase, type PerItemField, enterpriseSendOffered,
     HOLD_CLOCK_SLACK_MS, HOLD_WORDS, sweepInLedger, transferInRows, windingUpLine,
-    canRemoveMessage, enterpriseRowName,
+    canRemoveMessage, enterpriseLineFacts, enterpriseRowName,
 } from '@beanpool/core';
 import { usePictureCrop } from '../components/PictureCropDialog';
 import { ReportModal } from '../components/ReportModal';
@@ -2800,7 +2800,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                         </thead>
                                                         <tbody className="block sm:table-row-group divide-y divide-nature-100 dark:divide-nature-800">
                                                             {ledgerData.entries.map((entry) => {
-                                                                const said = enterpriseRowName(entry.row ?? { incoming: entry.direction === 'income' });
+                                                                const said = enterpriseRowName(enterpriseLineFacts(entry));
                                                                 const what = said.note || said.text;
                                                                 return (
                                                                 <tr key={entry.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5 py-2.5 sm:py-0 sm:table-row hover:bg-nature-50/50 dark:hover:bg-nature-800/30 transition-colors" data-testid="ledger-entry">
@@ -2859,7 +2859,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                 return (
                                                     <div key={tx.id || `${tx.timestamp}-${idx}`} className="py-2.5 flex items-center justify-between gap-3 text-xs">
                                                         <div className="min-w-0 flex-1">
-                                                            <div className={`font-semibold [overflow-wrap:anywhere] ${quiet ? 'text-nature-500 dark:text-nature-400' : 'text-nature-800 dark:text-nature-200'}`}>
+                                                            <div className={`font-semibold [overflow-wrap:anywhere] ${quiet ? 'text-nature-600 dark:text-nature-300' : 'text-nature-800 dark:text-nature-200'}`}>
                                                                 {text}
                                                             </div>
                                                             {note && <div className="text-nature-600 dark:text-nature-300 [overflow-wrap:anywhere]">{note}</div>}
@@ -2867,7 +2867,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                 {formatTimestamp(tx.timestamp)}
                                                             </div>
                                                         </div>
-                                                        <div className={`font-black text-sm shrink-0 ${quiet ? 'text-nature-500 dark:text-nature-400' : isOut ? 'text-amber-500' : 'text-emerald-500 dark:text-emerald-400'}`}>
+                                                        <div className={`font-black text-sm shrink-0 ${quiet ? 'text-nature-600 dark:text-nature-300' : isOut ? 'text-amber-500' : 'text-emerald-500 dark:text-emerald-400'}`}>
                                                             {isOut ? '−' : '+'}{formatHundredths(tx.amount_c)} 🫘
                                                         </div>
                                                     </div>

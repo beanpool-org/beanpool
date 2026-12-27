@@ -4096,5 +4096,12 @@
   "Received from {name}": "{name}-এর কাছ থেকে গ্রহণ করা হয়েছে",
   "Sent to {name}": "{name}-কে পাঠানো হয়েছে",
   "Received\u0004Beans came in": "প্রাপ্ত",
-  "Sent\u0004Beans went out": "প্রেরিত"
+  "Sent\u0004Beans went out": "প্রেরিত",
+  "Sale to another community": "অন্য কমিউনিটির কাছে বিক্রি",
+  "To pay for a purchase in another community": "অন্য কমিউনিটিতে কেনাকাটার দাম দিতে",
+  "Sent back: the purchase could not be completed": "ফেরত দেওয়া হয়েছে: কেনাকাটাটি সম্পূর্ণ করা যায়নি",
+  "Sent back: the other community had reached its credit limit": "ফেরত দেওয়া হয়েছে: অন্য কমিউনিটি তার ক্রেডিট সীমায় পৌঁছে গিয়েছিল",
+  "Sent back: the other community did not complete the sale": "ফেরত দেওয়া হয়েছে: অন্য কমিউনিটি বিক্রিটি সম্পূর্ণ করেনি",
+  "Sent back: the purchase could not be confirmed with the other community": "ফেরত দেওয়া হয়েছে: অন্য কমিউনিটির সঙ্গে কেনাকাটাটি নিশ্চিত করা যায়নি",
+  "Fee sent back for a purchase in another community": "অন্য কমিউনিটিতে কেনাকাটার ফি ফেরত দেওয়া হয়েছে"
 }

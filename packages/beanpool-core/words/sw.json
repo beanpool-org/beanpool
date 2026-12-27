@@ -4096,5 +4096,12 @@
   "Received from {name}": "Zilizopokewa kutoka kwa {name}",
   "Sent to {name}": "Zilizotumwa kwa {name}",
   "Received\u0004Beans came in": "Yaliyopokelewa",
-  "Sent\u0004Beans went out": "Yaliyotumwa"
+  "Sent\u0004Beans went out": "Yaliyotumwa",
+  "Sale to another community": "Mauzo kwa jumuiya nyingine",
+  "To pay for a purchase in another community": "Kulipia ununuzi katika jumuiya nyingine",
+  "Sent back: the purchase could not be completed": "Imerudishwa: ununuzi haukuweza kukamilika",
+  "Sent back: the other community had reached its credit limit": "Imerudishwa: jumuiya nyingine ilikuwa imefikia kikomo chake cha mkopo",
+  "Sent back: the other community did not complete the sale": "Imerudishwa: jumuiya nyingine haikukamilisha mauzo",
+  "Sent back: the purchase could not be confirmed with the other community": "Imerudishwa: ununuzi haukuweza kuthibitishwa na jumuiya nyingine",
+  "Fee sent back for a purchase in another community": "Ada iliyorudishwa ya ununuzi katika jumuiya nyingine"
 }

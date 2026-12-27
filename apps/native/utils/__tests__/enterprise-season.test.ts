@@ -208,6 +208,12 @@ describe('P&L helpers', () => {
             .toEqual({ flow: 'Went out', with: 'the seller', what: 'Held in trust: Market deal (for the seller)' });
         // A node that says no more than which way the Beans went.
         expect(ledgerLineLabels({ direction: 'spend' })).toMatchObject({ flow: 'Went out', what: 'Sent' });
+        // A node not updated yet sends no `row`: the name and a person's note as it sent them, never a note of its own.
+        const dan = { counterparty: 'ab'.repeat(32), counterpartyName: 'Dan' };
+        expect(ledgerLineLabels({ direction: 'income', ...dan, memo: 'Veggie box' })).toEqual({ flow: 'Came in', with: 'Dan', what: 'Veggie box' });
+        expect(ledgerLineLabels({ direction: 'spend', ...dan, memo: '' })).toEqual({ flow: 'Went out', with: 'Dan', what: 'Sent to Dan' });
+        expect(ledgerLineLabels({ direction: 'spend', counterparty: 'escrow_11111111-2222', counterpartyName: 'Escrow', memo: 'Escrow hold for offer 11111111-2222' }))
+            .toEqual({ flow: 'Went out', with: 'Market deal', what: 'Market deal' });
         // The line's amount_c, whole hundredths: written as every figure is, a spend with the true minus.
         expect(signedBeans(1200, 'income')).toBe('+12 🫘');
         expect(signedBeans(350, 'spend')).toBe('−3.50 🫘');

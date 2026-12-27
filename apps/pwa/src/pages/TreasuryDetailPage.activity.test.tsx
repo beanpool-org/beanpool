@@ -33,19 +33,26 @@ const MEMBER_ROWS: EnterpriseRowFacts[] = [
     { incoming: false, kind: 'commons', reason: 'surplus' },
 ];
 
-async function open(reader: string, rows: EnterpriseRowFacts[], book: 'rows' | 'no rows' = 'rows') {
+/** What a node not updated yet sends a keeper of the same moves: `flow` with the raw note, and a book with no `row`. */
+const ID = '05dcf638-2a56-4c1e-9d3b-7f1f0a6b2c11';
+const OLDER = [
+    { incoming: false, counterparty: `escrow_${ID}`, counterpartyName: 'Escrow', memo: `Escrow hold for offer ${ID}` },
+    { incoming: true, counterparty: 'ab'.repeat(32), counterpartyName: 'Dan', memo: 'Veggie box' },
+    { incoming: true, counterparty: 'bridge_12D3KooWExamplePeer', counterpartyName: 'Federation Bridge (12D3KooWExamplePeer)', memo: `Cross-community sale (xn-${ID})` },
+];
+
+async function open(reader: string, rows: EnterpriseRowFacts[], older?: typeof OLDER) {
     vi.spyOn(api, 'getTreasury').mockResolvedValue({
         publicKey: ENT, name: 'Riverside Bakery', purpose: 'Bread', status: 'active', paused: false, lifecycle: 'ongoing', balance_c: 5000, creditLine_c: 0,
         keepers: [{ publicKey: 'keeper-kit', callsign: 'Kit', role: 'lead', backing_c: 0 }], posts: [],
-        flow: rows.map((facts, i) => ({ ...facts, amount_c: 2000, timestamp: at(i) })),
+        flow: older ? older.map(({ incoming, memo }, i) => ({ amount_c: 2000, memo, timestamp: at(i), incoming })) : rows.map((facts, i) => ({ ...facts, amount_c: 2000, timestamp: at(i) })),
     } as any);
     vi.spyOn(api, 'getEnterpriseLedger').mockResolvedValue({
         enterprise: { publicKey: ENT, name: 'Riverside Bakery', status: 'active', paused: false, balance_c: 5000 }, period: { since: null, until: null },
         summary: { totalIncome: 0, totalSpend: 0, netChange: 0, startingBalance: 0, endingBalance: 5000, transactionCount: rows.length },
         // The entry's own memo is the node's note, as it is kept: the page must not show it.
-        entries: rows.map((facts, i) => ({
-            id: `e${i}`, timestamp: at(i), direction: facts.incoming ? 'income' : 'spend', amount_c: 2000, fee_c: 0, netAmount: 2000, counterparty: 'escrow_x',
-            counterpartyName: 'Escrow', memo: 'Escrow hold for offer 05dcf638-2a56', ...(book === 'rows' ? { row: facts } : {}), runningBalance: 5000, authSigner: null,
+        entries: (older ?? rows.map(row => ({ incoming: row.incoming, counterparty: 'escrow_x', counterpartyName: 'Escrow', memo: `Escrow hold for offer ${ID}`, row }))).map(({ incoming, ...entry }, i) => ({
+            id: `e${i}`, timestamp: at(i), direction: incoming ? 'income' : 'spend', amount_c: 2000, fee_c: 0, netAmount: 2000, ...entry, runningBalance: 5000, authSigner: null,
         })),
     } as any);
     await act(async () => { render(<TreasuryDetailPage identity={{ publicKey: reader, callsign: 'Reader' } as any} pubkey={ENT} onBack={() => {}} />); });
@@ -78,13 +85,19 @@ describe("an enterprise's rows on its page", () => {
 
     it('a cancelled deal\'s row is quiet; the others keep the colour of the way they went', async () => {
         await open('keeper-kit', KEEPER_ROWS);
-        expect(screen.getAllByText('Held, then sent back: Yeast').some(el => el.className.includes('text-nature-500'))).toBe(true);
-        expect(screen.getAllByText('Rob paid: Rye loaf').every(el => !el.className.includes('text-nature-500'))).toBe(true);
+        // The quiet ink that still reads in Light (nature-500 on white is 3.28:1, under the 4.5 it needs).
+        expect(screen.getAllByText('Held, then sent back: Yeast').some(el => el.className.includes('text-nature-600'))).toBe(true);
+        expect(screen.getAllByText('Rob paid: Rye loaf').every(el => !el.className.includes('text-nature-600'))).toBe(true);
     });
 
-    it('a node that sends no facts gets "Received" and "Sent", never its note', async () => {
-        await open('keeper-kit', [{ incoming: true }, { incoming: false }], 'no rows');
-        expect(activity()).toMatch(/Received.*Sent/);
-        expect(document.body.textContent).not.toMatch(/escrow|05dcf638|Transfer/i);
+    it('a node not updated yet: "Received" and "Sent" in Recent Activity, the names and people\'s notes in Income & Spend, never the node\'s note', async () => {
+        await open('keeper-kit', [], OLDER);
+        expect(activity()).toMatch(/Sent.*Received.*Received/);
+        expect(activity()).not.toContain('Veggie box');
+        const [hold, dan, sale] = book();
+        expect(hold).toContain('Market deal');
+        expect(dan).toMatch(/Veggie box.*Dan/);
+        expect(sale).toContain('Another community');
+        expect(document.body.textContent).not.toMatch(/escrow|05dcf638|xn-|12D3|cross-community|Transfer/i);
     });
 });

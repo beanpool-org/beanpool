@@ -8,7 +8,7 @@
  * - The Forum side is the forum's own pane (slice F3 filled it): no chat list, no search, no Messages · Groups · People.
  * - Where the owners switched it off, or the server is from before the forum, there is no switch: the title "Chat", as before.
  * - **No height added** (the design's own claim, "T0's render test at 320 x 569 x 1.3 is the proof"): the switch's row is no
- *   taller than the title's row it replaces, read from the styles the screen really draws with.
+ *   taller than the title's row it replaces, read from the styles the screen really draws with, small screen or not.
  * - Both names fit their half of the row in every language, shrinking no further than the switch allows.
  * - The pull on the chat list and on Groups (slice P1, S10): each reads what its pane shows, its spinner turning until then.
  *
@@ -34,6 +34,8 @@ import { createRoot, type Root } from 'react-dom/client';
 const alerts = vi.hoisted(() => ({ said: [] as string[] }));
 /** The platform the screen is drawn for: Android unless a test says iOS. */
 const platform = vi.hoisted(() => ({ os: 'android' as 'android' | 'ios' }));
+/** The phone the screen is drawn for: 320 × 569 dp with 1.3x text unless a test says otherwise. */
+const device = vi.hoisted(() => ({ width: 320, fontScale: 1.3 }));
 /** Android's Back listeners, oldest first (utils/use-in-screen-back.ts adds one while a page inside the screen shows). */
 const androidBack = vi.hoisted(() => ({ listeners: [] as Array<() => boolean> }));
 
@@ -85,7 +87,7 @@ vi.mock('react-native', () => {
     return {
         Platform: { get OS() { return platform.os; }, select: (o: Record<string, unknown>) => o[platform.os] ?? o.default },
         Image: el('img'),
-        Dimensions: { get: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }) },
+        Dimensions: { get: () => ({ width: device.width, height: 569, scale: 1.5, fontScale: device.fontScale }) },
         FlatList,
         Animated: {
             FlatList, View: el('div'), ScrollView: ({ refreshControl, children, ...rest }: Record<string, any>) => createElement(el('div'), rest, refreshControl, children), Value, event: () => () => {}, timing: animation, spring: animation, decay: animation,
@@ -118,7 +120,7 @@ vi.mock('react-native', () => {
         LayoutAnimation: { configureNext() {}, create: () => ({}), Presets: { easeInEaseOut: {} } },
         I18nManager: { getConstants: () => ({ localeIdentifier: 'en_US' }), allowRTL: () => {}, forceRTL: () => {} },
         NativeModules: {},
-        useWindowDimensions: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }),
+        useWindowDimensions: () => ({ width: device.width, height: 569, scale: 1.5, fontScale: device.fontScale }),
     };
 });
 /** The Chat route's params, as expo-router keeps them for a mounted tab: a push or setParams changes them in place, and every
@@ -321,6 +323,7 @@ const WITH_FORUM = { ...LOCAL, forum: true };
 let host: HTMLDivElement;
 let root: Root;
 beforeEach(() => {
+    Object.assign(device, { width: 320, fontScale: 1.3 });
     host = document.createElement('div');
     document.body.appendChild(host);
     root = createRoot(host);
@@ -904,21 +907,29 @@ function switchRow(scale: number): number {
 }
 
 describe('the Chat tab at 320 dp × 569 dp with text at 1.3×', () => {
-    it('no height added: the switch\'s row is no taller than the title\'s row it replaces (at 1.3× text, and at 1×)', async () => {
+    // Small (utils/small-screen.ts: width / text size under 360) the title sits closer to what is under it (44 dp) and does
+    // not grow; from there up it is 48 dp, 58.8 dp with text at 1.3x. The switch follows it at every size.
+    it.each([
+        { width: 320, fontScale: 1.3, title: 44, switch: 44 },
+        { width: 320, fontScale: 1, title: 44, switch: 44 },
+        { width: 360, fontScale: 1.3, title: 44, switch: 44 },
+        { width: 412, fontScale: 1.3, title: 44, switch: 44 },
+        { width: 360, fontScale: 1, title: 48, switch: 48 },
+        { width: 412, fontScale: 1, title: 48, switch: 48 },
+        { width: 480, fontScale: 1.3, title: 58.8, switch: 48 },
+    ])('no height added at $width dp, text $fontScale×: the switch\'s row is no taller than the title\'s row it replaces', async (at) => {
+        Object.assign(device, { width: at.width, fontScale: at.fontScale });
         rememberProfile(LOCAL);
         await renderIn('en');
-        const title = { big: titleRow(1.3), plain: titleRow(1) };
-        // 4 dp + its 36 dp line + 8 dp; the line grows with the text, to its 1.3× cap.
-        expect(title.plain).toBe(48);
-        expect(title.big).toBeCloseTo(58.8, 5);
+        const title = titleRow(at.fontScale);
+        expect(title).toBeCloseTo(at.title, 5);
         const under = { radios: radios().length, search: !!search() };
 
         rememberProfile(WITH_FORUM);
         await reopenIn('en');
-        const sw = { big: switchRow(1.3), plain: switchRow(1) };
-        expect(sw.big).toBeLessThanOrEqual(title.big);
-        expect(sw.plain).toBeLessThanOrEqual(title.plain);
-        expect(sw).toEqual({ big: 48, plain: 48 });
+        const sw = switchRow(at.fontScale);
+        expect(sw).toBeLessThanOrEqual(title);
+        expect(sw).toBeCloseTo(at.switch, 5);
         // And the rows under it are the rows that were under the title: nothing added between the top and the list.
         expect({ radios: radios().length, search: !!search() }).toEqual(under);
     });
@@ -954,20 +965,20 @@ describe('the Chat tab at 320 dp × 569 dp with text at 1.3×', () => {
         expect(worst.filter(([lang]) => lang === 'en').map(([, , s]) => s)).toEqual([1, 1]);
     });
 
-    // Each name is one Text with numberOfLines={1}: a line broken at a space draws the first word alone and cuts the rest, as
-    // People's "🏘️ Community" did on Android (Marty, 28 Oct and 28 Nov 2026). Drawn with no-break spaces (utils/unbreakable.ts),
-    // there is no place to break it. Vietnamese has a space in three of the five names.
-    it('a name with a space (Vietnamese: "Diễn đàn", "Tin nhắn", "Mọi người") is drawn with no ordinary space, on both switches', async () => {
+    // A name with a space wraps there, onto two lines, before it shrinks (DESIGN-looks-colour-roles §5.2, which Marty
+    // approved on 27 Dec 2026). One word stays on one line, so Android never cuts it in two. Vietnamese has a space in
+    // three of the five names.
+    it('a name with a space (Vietnamese: "Diễn đàn", "Tin nhắn", "Mọi người") may wrap at it, on both switches; one word keeps one line', async () => {
         rememberProfile(WITH_FORUM);
         await renderIn('vi');
-        const sides = tabs().map((tb) => tb.querySelector('span[data-shrinks]')!.textContent!);
-        const panes = radios().map((r) => r.querySelector('span[data-shrinks]')!.textContent!);
-        // The same words as the catalogs', each space drawn as a no-break space.
-        expect(sides.map((n) => n.replace(/\u00A0/g, ' '))).toEqual(CHAT_SIDES.map((entry) => t(entry.label)));
-        expect(panes.map((n) => n.replace(/\u00A0/g, ' '))).toEqual([t('Messages', undefined, 'talk pane'), t('Groups', undefined, 'talk pane'), t('People', undefined, 'talk pane')]);
-        const names = [...sides, ...panes];
-        expect(names.filter((n) => n.includes('\u00A0')).length, JSON.stringify(names)).toBeGreaterThanOrEqual(3);
-        for (const name of names) expect(name, JSON.stringify(name)).not.toMatch(/ /);
+        const labels = [...tabs(), ...radios()].map((el) => el.querySelector('span[data-shrinks]')!);
+        const names = labels.map((l) => l.textContent!);
+        expect(names).toEqual([...CHAT_SIDES.map((entry) => t(entry.label)), t('Messages', undefined, 'talk pane'), t('Groups', undefined, 'talk pane'), t('People', undefined, 'talk pane')]);
+        expect(names.filter((n) => n.includes(' ')).length, JSON.stringify(names)).toBeGreaterThanOrEqual(3);
+        for (const label of labels) {
+            expect(label.getAttribute('data-lines'), label.textContent!).toBe(label.textContent!.includes(' ') ? '2' : '1');
+            expect(label.getAttribute('data-min-scale'), label.textContent!).toBe('0.85');
+        }
     });
 });
 

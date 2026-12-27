@@ -51,7 +51,7 @@ export function CommunityShapeModal({ isOpen, onClose, features, onOpenGuide }: 
                 {/* Header */}
                 <div className="sticky top-0 bg-nature-100/90 dark:bg-[#0d0d0d]/90 backdrop-blur-md p-4 border-b border-nature-200 dark:border-nature-800 flex items-center justify-between z-10">
                     <div className="flex items-center gap-2">
-                        <span className="text-xl" aria-hidden="true">🧭</span>
+                        <span className="text-xl" aria-hidden="true">📜</span>
                         <h2 id="community-shape-modal-title" className="font-bold text-nature-900 dark:text-white text-lg">
                             {t(COMMUNITY_SHAPE_CARD_WORDS.title)}
                         </h2>

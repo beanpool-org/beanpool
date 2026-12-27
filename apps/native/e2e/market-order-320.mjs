@@ -93,7 +93,7 @@ const STUB_FILES = [
     'app/IdentityContext', 'app/ThemeContext', 'utils/db', 'utils/node-post', 'utils/blocklist', 'utils/home-store', 'utils/tour-store',
     'utils/look-door', 'utils/use-looking-around', 'utils/use-global-guest-visit', 'utils/use-reader-features', 'utils/use-node-profile',
     'utils/members-only-listings', 'utils/market-fill', 'services/pillar-sync',
-    'components/RadiusPickerModal', 'components/TrustPickerSheet', 'components/MyDealsSheet', 'components/ActivityWaterfall',
+    'components/RadiusPickerModal', 'components/MyDealsSheet', 'components/ActivityWaterfall',
     'components/NewPollModal', 'components/NewEventModal', 'components/NewPostTypeSheet', 'components/OwnerWordsPrompt',
     'components/ExampleListings', 'components/MarketCircleLine', 'components/NoAreaLine', 'components/LookAroundCard',
     'components/SaveSearchButton', 'components/FilterChipRow', 'components/FilterChipPicker', 'components/QuickReturn',
@@ -163,7 +163,6 @@ const OVERRIDES = {
         ELSEWHERE_HEADING: `'Newest from elsewhere'`, fillWanted: `() => false`, readElsewhere: `async () => null`,
         marketServerFilter: `() => ''`, normalizeServerPosts: `(x) => x`,
     },
-    'components/TrustPickerSheet': { TRUST_FILTERS: `[]` },
     'components/MyDealsSheet': { usePendingDealsCount: `() => 0` },
     'components/PostAuthorTrust': {
         PostAuthorTrust: `({ callsign }) => React.createElement(RN.Text, { style: { fontSize: 13, color: globalThis.__theme.colors.text.secondary, fontWeight: '600' } }, 'by ' + callsign)`,

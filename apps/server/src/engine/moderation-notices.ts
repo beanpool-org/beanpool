@@ -70,7 +70,7 @@ export function reportedPostGoneBody(): string {
     return 'The post you reported is no longer up. Thank you for letting the moderators know.';
 }
 
-export const POSTS_CLEARED_TITLE = '🧹 Old listings cleared';
+export const POSTS_CLEARED_TITLE = '🗑️ Old listings cleared';
 
 /** Prune Stale Posts: routine tidying, worded so it never reads like a takedown. */
 export function postsClearedBody(count: number, olderThanDays?: number | null): string {

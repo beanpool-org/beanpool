@@ -390,7 +390,7 @@ describe('the member\'s own profile in the pseudo-locale', () => {
         expect(host.textContent).toContain(xx(ARCHETYPES.weaver.name));
         expect(host.textContent).toContain(xx(ARCHETYPES.weaver.superpowers[0]));
         expect(host.textContent).toContain(xx('How you work best:'));
-        expect(host.textContent).toContain(xx('🧭 More accurate'));
+        expect(host.textContent).toContain(xx('🎯 More accurate'));
         expect(host.textContent).toContain(xx('🔄 Retake'));
         expect(host.textContent).toContain(xx('No active listings.'));
         expect(bypassing(host, [...MEMBERS], said())).toEqual([]);
@@ -478,7 +478,7 @@ describe('in English nothing is bracketed, and the words are as they were', () =
 });
 
 describe('the profile at 320 dp with 1.3× text, in the pseudo-locale', () => {
-    it('another member: no word wider than the page, nothing stuck in a row; the tabs shrink to fit their third', async () => {
+    it('another member: no word wider than the page, nothing stuck in a row; the tabs take two lines before they shrink, and follow the text size', async () => {
         data.trust = TRUST({ vouchedInBy: { kind: 'member', publicKey: ROSA, callsign: 'Rosa', avatarUrl: null, tier: 'Elder' } });
         nav.params = { publicKey: KOFI, callsign: 'Kofi' };
         await renderIn('xx');
@@ -488,7 +488,7 @@ describe('the profile at 320 dp with 1.3× text, in the pseudo-locale', () => {
             const tab = Array.from(host.querySelectorAll('span')).find((s) => (s.textContent ?? '').startsWith(xx(english).split('{n}')[0]))!;
             expect(tab, english).toBeTruthy();
             expect(tab.getAttribute('data-shrinks'), english).toBe('true');
-            expect(tab.getAttribute('data-lines'), english).toBe('1');
+            expect(tab.getAttribute('data-lines'), english).toBe('2');
         }
     });
 

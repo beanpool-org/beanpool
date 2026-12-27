@@ -600,7 +600,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
 
                 {toolsHere && onNavigate && (
                     <div className="max-w-lg sm:max-w-2xl lg:max-w-4xl xl:max-w-7xl mx-auto w-full min-w-0 rounded-xl border border-nature-200 dark:border-nature-800 bg-white dark:bg-nature-900">
-                        <ToolRow icon="🧰" title={t('Tools')} state={t('Things you can do on your own')} onClick={() => onNavigate('tools')} testId="commons-tools-row" />
+                        <ToolRow icon="🛠️" title={t('Tools')} state={t('Things you can do on your own')} onClick={() => onNavigate('tools')} testId="commons-tools-row" />
                     </div>
                 )}
 

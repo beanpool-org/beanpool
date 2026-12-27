@@ -208,7 +208,7 @@ import { yourGroupsStore } from '../../components/useYourGroups';
 import { joinRequestMeta, wantsToJoinTitle, WANTS_TO_JOIN_HELP } from '../knock-inbox';
 import { KNOCK_MESSAGES } from '../knock';
 import { MyJoinRequests } from '../../components/MyJoinRequests';
-import { unbreakable } from '../unbreakable';
+import { switchLabel, switchLines } from '../switch-label';
 // People asks where the member is to end a Show credit visit (utils/people-visit.ts; its own test and people-show-credit-visit-render.test.ts): nothing here leaves the tab.
 vi.mock('../people-visit', () => ({ usePeopleVisitEnds: () => 0 }));
 import ChatsScreen from '../../app/(tabs)/chats';
@@ -377,6 +377,9 @@ function bypassing(): string[] {
 /** How many drawn texts came through t() (bracketed), so a check on an empty screen can't pass by itself. */
 const bracketed = () => Array.from(host.querySelectorAll('span')).filter((s) => /^\[.*\]$/su.test(s.textContent ?? '')).length;
 
+/** A People pill's name as drawn at 320 dp with text at 1.3×: too narrow for its emoji (utils/switch-label.ts). */
+const pillName = (words: string) => switchLabel(words, true);
+
 describe('Talk in the pseudo-locale: every word on it came through t() (words S3c)', () => {
     it('Messages: the switch, the search row, the trade rows waiting on the member, each conversation\'s pill, preview and time', async () => {
         await renderIn('xx');
@@ -449,15 +452,15 @@ describe('Talk in the pseudo-locale: every word on it came through t() (words S3
         knocks.list = KNOCKS;
         await renderIn('xx');
         await pane('People');
-        await click(buttonWithText(unbreakable(pseudoLocalise('👫 Friends'))), 'Friends');
+        await click(buttonWithText(pillName(pseudoLocalise('👫 Friends'))), 'Friends');
         expect(host.textContent).toContain('Rosa');
         expect(host.textContent).toContain(pseudoLocalise('Added recently'));
         expect(bypassing(), 'friends').toEqual([]);
-        await click(buttonWithText(unbreakable(pseudoLocalise('🏘️ Community'))), 'Community');
+        await click(buttonWithText(pillName(pseudoLocalise('🏘️ Community'))), 'Community');
         expect(host.textContent).toContain('Zoe');
         expect(host.textContent).toContain(pseudoLocalise('Joined today'));
         expect(bypassing(), 'community').toEqual([]);
-        await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.startsWith(unbreakable(pseudoLocalise('🎟️ Invites ({n})')).slice(0, 6))) ?? null, 'Invites');
+        await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.startsWith(pillName(pseudoLocalise('🎟️ Invites ({n})')).slice(0, 6))) ?? null, 'Invites');
         expect(host.textContent).toContain('I grow tomatoes');
         expect(host.textContent).toContain(pseudoLocalise('📤 Invite Someone'));
         expect(bypassing(), 'invites').toEqual([]);
@@ -467,7 +470,7 @@ describe('Talk in the pseudo-locale: every word on it came through t() (words S3
         knocks.list = KNOCKS;
         await renderIn('en');
         await pane('People');
-        await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.startsWith(unbreakable('🎟️ Invites'))) ?? null, 'Invites');
+        await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.startsWith(pillName('🎟️ Invites'))) ?? null, 'Invites');
         expect(host.textContent).toContain(`🚪 ${wantsToJoinTitle(1)}`);
         expect(host.textContent).toContain(WANTS_TO_JOIN_HELP);
         expect(host.textContent).toContain(joinRequestMeta(KNOCKS[0]));
@@ -477,7 +480,7 @@ describe('Talk in the pseudo-locale: every word on it came through t() (words S3
         knocks.unreachable = true;
         await renderIn('xx');
         await pane('People');
-        await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.startsWith(unbreakable(pseudoLocalise('🎟️ Invites')).slice(0, 6))) ?? null, 'Invites');
+        await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.startsWith(pillName(pseudoLocalise('🎟️ Invites')).slice(0, 6))) ?? null, 'Invites');
         expect(host.textContent).toContain(pseudoLocalise("Couldn't reach your community. Check your connection and try again."));
         expect(bypassing()).toEqual([]);
     });
@@ -512,7 +515,7 @@ describe('Talk in the pseudo-locale: every word on it came through t() (words S3
         membership.isMember = false;
         await renderIn('xx');
         await pane('People');
-        await click(buttonWithText(unbreakable(pseudoLocalise('🎟️ Register'))), 'Register');
+        await click(buttonWithText(pillName(pseudoLocalise('🎟️ Register'))), 'Register');
         expect(host.textContent).toContain(pseudoLocalise('⚠️ Guest Connection Mode'));
         expect(host.textContent).toContain(pseudoLocalise('🛠️ Connection Troubleshooting'));
         expect(bypassing(), 'a guest').toEqual([]);
@@ -524,7 +527,7 @@ describe('Talk in the pseudo-locale: every word on it came through t() (words S3
         globalDoor.entry = 'join';
         await renderIn('xx');
         await pane('People');
-        await click(buttonWithText(unbreakable(pseudoLocalise('🎟️ Register'))), 'Register');
+        await click(buttonWithText(pillName(pseudoLocalise('🎟️ Register'))), 'Register');
         expect(host.textContent).toContain(pseudoLocalise('🌍 Join with 12 words or a sign-in'));
         expect(bypassing(), 'the global door').toEqual([]);
     });
@@ -629,72 +632,51 @@ const glyphEm = (c: string) => (/\p{M}/u.test(c) || /[\uFE0F\u200B\u200C\u200D]/
 const widthOf = (text: string, px: number) => Array.from(text).reduce((w, c) => w + glyphEm(c) * px, 0);
 
 const layoutOf = (el: Element): Record<string, number | string> => JSON.parse(el.getAttribute('data-layout') ?? '{}');
+/** The widest word of a name: what no line can break. */
+const longestWord = (text: string) => text.split(/[\s\u200B]+/).reduce((a, b) => (widthOf(b, 1) > widthOf(a, 1) ? b : a), '');
 /**
- * How far each pill's text must shrink (1 = drawn full size) to stay on one line, with the row laid out as Yoga does it:
- * a pill's size before sharing is its flex-basis (its text when it has none) plus padding and border; free space goes by
- * flex-grow, a shortfall comes off by flex-shrink × that size. `labelDp` is each label's one-line width at full size.
+ * A switch's tab is as wide as its name (no flex: 1 thirds, no basis of its own) and its row wraps, so a name that does
+ * not fit beside the others takes a second line with the whole row to itself.
  */
-function scalesInRow(row: Element, pills: Element[], labelDp: number[]): number[] {
-    const inner = FLOOR - 2 * Number(layoutOf(row).padding ?? 0);
-    const items = pills.map((pill, i) => {
-        const l = layoutOf(pill);
-        // React Native: flex: n is flexGrow n, flexShrink 1 and flexBasis 0; a pill with none of them neither grows nor shrinks.
-        const frame = 2 * Number(l.paddingHorizontal ?? 0) + 2 * Number(l.borderWidth ?? 0);
-        const content = l.flexBasis !== undefined ? Number(l.flexBasis) : l.flex ? 0 : labelDp[i];
-        return { grow: Number(l.flexGrow ?? l.flex ?? 0), shrink: Number(l.flexShrink ?? (l.flex ? 1 : 0)), frame, base: content + frame, margin: 2 * Number(l.marginHorizontal ?? 0) };
-    });
-    const free = inner - items.reduce((n, it) => n + it.base + it.margin, 0);
-    const growth = items.reduce((n, it) => n + it.grow, 0);
-    const weight = items.reduce((n, it) => n + it.shrink * it.base, 0);
-    return items.map((it, i) => {
-        const share = free >= 0 ? (growth ? (free * it.grow) / growth : 0) : weight ? (free * it.shrink * it.base) / weight : 0;
-        return Math.min(1, Math.max(0, it.base + share - it.frame) / labelDp[i]);
-    });
+function sizedByItsName(tab: Element): void {
+    const l = layoutOf(tab);
+    expect(tab.parentElement!.getAttribute('data-wrap'), 'the row wraps').toBe('wrap');
+    expect({ flexGrow: l.flexGrow, flex: l.flex, flexBasis: l.flexBasis }).toEqual({ flexGrow: 1, flex: undefined, flexBasis: undefined });
 }
 
 describe('Talk at 320 dp with 1.3× text, in the pseudo-locale', () => {
-    it('the Messages / Groups / People switch: each name one line in its third, shrinking to fit', async () => {
+    it('the Messages / Groups / People switch: each tab as wide as its name, and the row wraps before a name is cut', async () => {
         await renderIn('xx');
         const tabs = Array.from(host.querySelectorAll('[role="radio"]'));
         expect(tabs.length).toBe(3);
-        // 16 dp gutters, 3 dp padding and gaps, 4 dp padding in each tab.
-        const third = (FLOOR - 32 - 6 - 6) / 3 - 8;
+        // 16 dp gutters and 3 dp padding each side, then 4 dp padding in the tab: the room of a tab alone on its line.
+        const alone = FLOOR - 32 - 6 - 8;
         for (const tab of tabs) {
+            sizedByItsName(tab);
             const label = tab.querySelector('span[data-shrinks]')!;
-            expect(label.getAttribute('data-lines')).toBe('1');
+            expect(label.getAttribute('data-lines')).toBe(String(switchLines(label.textContent!)));
             const min = Number(label.getAttribute('data-min-scale'));
-            // Plus one tilde at the smallest size: the pseudo pad rounds up to whole tildes (slice T4, 4 Nov 2026), so the
-            // 8-letter "Messages" carries 4 at 40 % where 35 % gave 3 (88.0 against 84 dp at the smallest size, over by 4 dp;
-            // a tilde is 6.3 dp there). A real language is held to the floor exactly in the next describe's tests.
-            expect(widthOf(label.textContent!, 13 * SCALE) * min, label.textContent!).toBeLessThanOrEqual(third + widthOf('~', 13 * SCALE) * min);
+            expect(min).toBe(0.85);
+            expect(widthOf(longestWord(label.textContent!), 13 * SCALE) * min, label.textContent!).toBeLessThanOrEqual(alone);
         }
     });
 
-    it('People\'s sub-nav names stay on one line and shrink together to fit the row; its sorts wrap rather than run past the edge', async () => {
+    it('People\'s sub-nav names each fit a line of the row; its sorts wrap rather than run past the edge', async () => {
         rememberProfile('local', { ...LOCAL, membersOnDemand: false });
         await renderIn('xx');
         await pane('People');
-        const row = buttonWithText(unbreakable(pseudoLocalise('🏘️ Community')))!.parentElement!;
+        const row = buttonWithText(pillName(pseudoLocalise('🏘️ Community')))!.parentElement!;
         const pills = Array.from(row.children);
         expect(pills.length).toBe(3);
-        const labels = pills.map((p) => p.querySelector(':scope > span[data-shrinks]')!);
-        // One line, and the whole name inside its pill. On one line a word cannot break, so the longest-word check below only
-        // fails when the name is cut by more than its own length; the real rule is that the pill leaves the name at least its
-        // smallest shrink (`scales[i] \u2265 min-scale`), or RN ellipsizes it. The pseudo-locale is a stress case, longer than
-        // any real language, and misses that floor by a hair (at the old 35 % pad: 0.5947 against 0.6 for the Community name,
-        // 0.5976 for the others; at the 40 % / 30 % pad of slice T4, 4 Nov 2026, which rounds up to one more tilde on some
-        // names: 0.5747 for the first name); the real languages are held to the floor exactly in the next describe. So allow
-        // PSEUDO_SLACK: a change that cuts more than that fails here.
-        const PSEUDO_SLACK = 0.03;
-        const dp = labels.map((l) => widthOf(l.textContent!, 11 * SCALE));
-        const scales = scalesInRow(row, pills, dp);
-        labels.forEach((label, i) => {
-            expect(label.getAttribute('data-lines')).toBe('1');
-            const longest = label.textContent!.split(/[\s\u200B]+/).reduce((a, b) => (widthOf(b, 1) > widthOf(a, 1) ? b : a), '');
-            expect(widthOf(longest, 11 * SCALE) * Number(label.getAttribute('data-min-scale')), longest).toBeLessThanOrEqual(scales[i] * dp[i]);
-            expect(scales[i], `name ${i + 1}`).toBeGreaterThanOrEqual(Number(label.getAttribute('data-min-scale')) - PSEUDO_SLACK);
-        });
-        await click(buttonWithText(unbreakable(pseudoLocalise('🏘️ Community'))), 'Community');
+        // 12 dp of row padding each side, then the pill's margin, padding and selected border.
+        const alone = FLOOR - 24 - 10;
+        for (const pill of pills) {
+            sizedByItsName(pill);
+            const label = pill.querySelector(':scope > span[data-shrinks]')!;
+            expect(label.getAttribute('data-lines')).toBe(String(switchLines(label.textContent!)));
+            expect(widthOf(longestWord(label.textContent!), 13 * SCALE) * Number(label.getAttribute('data-min-scale')), label.textContent!).toBeLessThanOrEqual(alone);
+        }
+        await click(buttonWithText(pillName(pseudoLocalise('🏘️ Community'))), 'Community');
         const sorts = buttonWithText(pseudoLocalise('Newest'))?.parentElement ?? Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.includes(pseudoLocalise('Newest')))!.parentElement!;
         expect(sorts.getAttribute('data-wrap')).toBe('wrap');
     });
@@ -711,21 +693,23 @@ describe('Talk at 320 dp with 1.3× text, in the pseudo-locale', () => {
 });
 
 /**
- * People's three sub-tabs at 320 dp with text at 1.3×, in all 25 languages (Marty, 28 Oct, Android 1.2.83: the middle tab read
- * as a lone 🏘️, its word gone). Widths are each label measured as Android draws it (people-pill-widths.json, from
- * scripts/words/measure-people-pills.mjs); the row is the real screen's styles, laid out as Yoga does. English's
- * "🏘️ Community" is 6.69 em: ~96 dp, more than the ~94 dp an equal third of the row gave it, so it wrapped.
+ * People's three sub-tabs at 320 dp with text at 1.3×, in all 25 languages (Marty, 28 Oct and 28 Nov 2026, Android: the
+ * middle tab read as a lone 🏘️, its word gone). Widths are each label measured as Android draws it (people-pill-widths.json,
+ * from scripts/words/measure-people-pills.mjs). Since DESIGN-looks-colour-roles §5.2 the names are 13 sp, drop the emoji
+ * on a screen this narrow, and the row takes a second line before any name is shrunk or cut.
  */
 describe('People\'s sub-nav at 320 dp with 1.3× text, in every language', () => {
-    const FONT = 11 * SCALE;
-    // The smallest a label may be drawn: 0.8 of its 11 sp, as the tab strip allows (8.8 dp, still readable).
-    const READABLE = (0.8 * 11) / FONT;
-    const measured: { widths: Record<string, Record<string, number>> } = JSON.parse(fs.readFileSync(path.resolve(__dirname, 'people-pill-widths.json'), 'utf8'));
+    const FONT = 13 * SCALE;
+    // 12 dp of row padding each side; a pill's margin, padding and selected border.
+    const ROW = FLOOR - 24;
+    const FRAME = 10;
+    const measured: { emoji: number; widths: Record<string, Record<string, number>> } = JSON.parse(fs.readFileSync(path.resolve(__dirname, 'people-pill-widths.json'), 'utf8'));
     const NATIVE_WORDS = path.resolve(__dirname, '../../words');
     const COUNT = '🎟️ Invites ({n})';
+    const NAMES = ['👫 Friends', '🏘️ Community', '🎟️ Invites'];
 
     /**
-     * The row as drawn with each of its three tabs selected in turn: the sub-nav, its tabs, and the layout each carries.
+     * The row as drawn with each of its three tabs selected in turn: the sub-nav's pills and the layout each carries.
      * React keeps the three tabs mounted, so each click rewrites the same nodes: the row is copied at the moment of the click,
      * or all three entries would carry the layout of the last selection (review 4408169606).
      */
@@ -734,12 +718,11 @@ describe('People\'s sub-nav at 320 dp with 1.3× text, in every language', () =>
         await renderIn('en');
         await pane('People');
         const rows: Array<{ row: Element; pills: Element[]; texts: string[]; lines: string[]; minScale: number[]; stretched: boolean[] }> = [];
-        for (const name of ['👫 Friends', '🏘️ Community', '🎟️ Invites']) {
-            await click(buttonWithText(unbreakable(name)), name);
-            const live = buttonWithText(unbreakable(name))!.parentElement!;
-            const labels = Array.from(live.children).map((p) => p.querySelector(':scope > span[data-shrinks]')!);
-            const row = live.cloneNode(true) as Element;
+        for (const name of NAMES) {
+            await click(buttonWithText(pillName(name)), name);
+            const row = buttonWithText(pillName(name))!.parentElement!.cloneNode(true) as Element;
             const pills = Array.from(row.children);
+            const labels = pills.map((p) => p.querySelector(':scope > span[data-shrinks]')!);
             rows.push({
                 row, pills,
                 texts: labels.map((l) => l.textContent!),
@@ -754,43 +737,49 @@ describe('People\'s sub-nav at 320 dp with 1.3× text, in every language', () =>
         });
         return rows;
     }
-    const emOf =(lang: string, label: string) => {
+    /** A label's words in dp at full size: the measured label less its emoji (its space is left in, on the safe side). */
+    const wordsDp = (lang: string, label: string) => {
         const em = measured.widths[lang]?.[label];
         if (em === undefined) throw new Error(`${lang}: no measured width for "${label}"; run scripts/words/measure-people-pills.mjs`);
-        return em;
+        return (em - measured.emoji) * FONT;
     };
 
     it('English: all three names whole, on one line, at full size, whichever tab is selected', async () => {
         for (const { row, pills, texts, lines, stretched } of await drawnRows()) {
-            // Drawn with no-break spaces (utils/unbreakable.ts): the same words, with no place to break them.
-            expect(texts).toEqual(['👫\u00A0Friends', '🏘️\u00A0Community', '🎟️\u00A0Invites']);
+            expect(texts).toEqual(['Friends', 'Community', 'Invites']);
             // Each name's box is its pill's width, not only its own words' measured width (the spare room absorbs a fraction of
             // a dp between Android's measuring and drawing).
             expect(stretched).toEqual([true, true, true]);
-            // The third tab also reads "🎟️ Invites ({n})" with requests waiting, and "🎟️ Register" for a guest: the widest of them.
-            const invites = Math.max(...['🎟️ Invites', COUNT, '🎟️ Register'].map((l) => emOf('en', l)));
-            const dp = [emOf('en', '👫 Friends'), emOf('en', '🏘️ Community'), invites].map((em) => em * FONT);
-            // Each name has the width it needs, so none wraps (the emoji alone on a line) or shrinks.
-            expect(scalesInRow(row, pills, dp)).toEqual([1, 1, 1]);
+            expect(row.getAttribute('data-wrap')).toBe('wrap');
+            pills.forEach(sizedByItsName);
+            // The third tab also reads "🎟️ Invites ({n})" with requests waiting, and "🎟️ Register" for a guest: the widest of
+            // them. All three side by side take less than the row, so none moves down, wraps or shrinks.
+            const invites = Math.max(...['🎟️ Invites', COUNT, '🎟️ Register'].map((l) => wordsDp('en', l)));
+            const dp = [wordsDp('en', '👫 Friends'), wordsDp('en', '🏘️ Community'), invites];
+            expect(dp.reduce((n, w) => n + w + FRAME, 0)).toBeLessThanOrEqual(ROW);
             expect(lines).toEqual(['1', '1', '1']);
         }
     });
 
     /**
-     * Marty, 28 Nov 2026 (Android 1.4.8; the second time after 28 Oct): the unselected middle tab read "🏘️" alone. One
-     * Text with numberOfLines={1} drew "🏘️ Community", Android broke the line at the ordinary space after the emoji, and the
-     * word on the second line was cut. Every name the sub-nav draws carries no ordinary space, so there is no place to break it.
+     * Marty, 28 Nov 2026 (Android 1.4.8; the second time after 28 Oct): the unselected middle tab read "🏘️" alone. Android
+     * broke the line at the space after the emoji and cut the word below. At this width no emoji is drawn (the wider
+     * screens' no-break space is held by switch-label.test.ts), and a one-word name keeps to one line.
      */
-    it('every name it draws is one unbreakable string: no ordinary space between the emoji and its words (Friends, Community, Invites, Invites with a count, Register)', async () => {
-        // The row found by the Friends pill whichever space it draws, so a plain space fails the assertions below, not the lookup.
-        const friends = () => Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.replace(/\u00A0/g, ' ') === '👫 Friends') ?? null;
-        const drawn = () => Array.from(friends()!.parentElement!.children).map((p) => p.querySelector(':scope > span[data-shrinks]')!.textContent!);
+    it('no emoji is left to stand alone above its word (Friends, Community, Invites, Invites with a count, Register)', async () => {
+        // The row found by the Friends pill whichever way it is drawn, so an emoji fails the assertions below, not the lookup.
+        const friends = () => Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.endsWith('Friends')) ?? null;
+        const drawn = () => Array.from(friends()!.parentElement!.children).map((p) => {
+            const label = p.querySelector(':scope > span[data-shrinks]')!;
+            expect(label.getAttribute('data-lines'), label.textContent!).toBe(label.textContent!.includes(' ') ? '2' : '1');
+            return label.textContent!;
+        });
         const names: string[] = [];
         rememberProfile('local', { ...LOCAL, membersOnDemand: false });
         await renderIn('en');
         await pane('People');
         names.push(...drawn());
-        expect(names).toEqual(['👫\u00A0Friends', '🏘️\u00A0Community', '🎟️\u00A0Invites']);
+        expect(names).toEqual(['Friends', 'Community', 'Invites']);
 
         act(() => root.unmount());
         root = createRoot(host);
@@ -798,7 +787,7 @@ describe('People\'s sub-nav at 320 dp with 1.3× text, in every language', () =>
         await renderIn('en');
         await pane('People');
         const withCount = drawn();
-        expect(withCount[2]).toBe(unbreakable(tn(KNOCKS.length, '🎟️ Invites ({n})', '🎟️ Invites ({n})')));
+        expect(withCount[2]).toBe(pillName(tn(KNOCKS.length, '🎟️ Invites ({n})', '🎟️ Invites ({n})')));
         names.push(...withCount);
 
         act(() => root.unmount());
@@ -808,35 +797,27 @@ describe('People\'s sub-nav at 320 dp with 1.3× text, in every language', () =>
         await renderIn('en');
         await pane('People');
         const asGuest = drawn();
-        expect(asGuest[2]).toBe('🎟️\u00A0Register');
+        expect(asGuest[2]).toBe('Register');
         names.push(...asGuest);
 
-        for (const name of names) {
-            expect(name, JSON.stringify(name)).not.toMatch(/ /);
-            // The emoji and its first word are joined by a no-break space, as one unit.
-            expect(name, JSON.stringify(name)).toMatch(/^\p{Extended_Pictographic}\uFE0F?\u00A0\S/u);
-        }
+        for (const name of names) expect(name, JSON.stringify(name)).not.toMatch(/\p{Extended_Pictographic}/u);
     });
 
-    it('every language: each name on one line, shrunk no further than it stays readable, whichever tab is selected', async () => {
+    it('every language: each name has a line of the row to itself if it needs one, and is drawn at full size there', async () => {
         const rows = await drawnRows();
         const languages = ['en', ...fs.readdirSync(NATIVE_WORDS).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, '')).sort()];
         expect(languages.length).toBe(25);
         expect(Object.keys(measured.widths).sort()).toEqual([...languages].sort());
+        for (const { row, pills, minScale } of rows) {
+            pills.forEach(sizedByItsName);
+            expect(minScale).toEqual([0.85, 0.85, 0.85]);
+        }
         for (const lang of languages) {
             const catalog: Record<string, string | Record<string, string>> = lang === 'en' ? {} : (phoneCatalog(lang) as Record<string, string | Record<string, string>>);
             const word = (english: string) => (lang === 'en' ? english : (catalog[english] as string));
             const counts: string[] = lang === 'en' ? [COUNT] : Array.from(new Set(Object.values(catalog[`${COUNT}|${COUNT}`] as Record<string, string>)));
-            const em = [
-                emOf(lang, word('👫 Friends')),
-                emOf(lang, word('🏘️ Community')),
-                Math.max(...[word('🎟️ Invites'), word('🎟️ Register'), ...counts].map((l) => emOf(lang, l))),
-            ];
-            for (const { row, pills, minScale } of rows) {
-                const scales = scalesInRow(row, pills, em.map((e) => e * FONT));
-                scales.forEach((scale, i) => {
-                    expect(scale, `${lang}, name ${i + 1}`).toBeGreaterThanOrEqual(Math.max(minScale[i], READABLE));
-                });
+            for (const label of [...NAMES.map(word), word('🎟️ Register'), ...counts]) {
+                expect(wordsDp(lang, label) + FRAME, `${lang}: "${label}"`).toBeLessThanOrEqual(ROW);
             }
         }
     });

@@ -2868,7 +2868,7 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo, onAsked, k
                                 disabled={loading}
                                 className="w-full rounded-2xl border border-sky-500/40 bg-sky-50/90 hover:bg-sky-100/90 active:scale-[0.98] dark:bg-sky-950/40 dark:hover:bg-sky-900/50 text-sky-900 dark:text-sky-300 font-bold text-base transition-all duration-150 flex items-center justify-center gap-2 mb-3 py-3.5 px-4 shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
                             >
-                                <span aria-hidden="true">🪪</span> {t('An admin gave me a re-key code')}
+                                <span aria-hidden="true">🎫</span> {t('An admin gave me a re-key code')}
                             </button>
 
                             {/* Never a dead end: a person who can't get back in may start new, told plainly that it makes a new

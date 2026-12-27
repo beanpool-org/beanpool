@@ -43,10 +43,22 @@ The row of buttons under the search chooses what you see:
 
 The second row narrows it down. On the phone:
 
-- **All Categories:** pick one category, like Food, Tools or Garden.
+- **Category:** pick one category, like Food, Tools or Garden.
 - **Distance:** only posts within a distance of a point. See "Finding things near you".
-- **Trust:** only posts by members who have not traded yet (**Founding**), by **Newcomers**, or by members with at least a certain trust badge.
+- **More:** the rest of the filters.
+
+While some of the filters under **More** are on, the button says how many, like **More · 2**. **More** holds:
+
 - **Beans only:** hides posts that also ask for some cash.
+- **New members:** only posts by members who have not traded yet.
+- **Everyone and my groups**, or one of your groups, if you belong to any.
+- **Pricing Guide:** what things usually cost here.
+
+Under **Polls** the second row is **Distance** and **More**. Under **Events** it is the date buttons and the calendar, with **More** if you belong to a group.
+
+The global community has no Beans, so it has no **New members**, **Beans only** or **Pricing Guide**, on the phone or in the web app. On the phone **More** holds only your groups there, and is there only if you belong to one.
+
+The phone remembers your distance, **Beans only** and how the list looks. While a filter is on, **Filters on** and **Clear** show above the first post.
 
 In the web app the second row has **Category**, **Distance** and **More**. **Category** opens the pictures under the row: tap one, or **All** for every category. **More** holds the rest, and each choice counts at once:
 
@@ -56,8 +68,6 @@ In the web app the second row has **Category**, **Distance** and **More**. **Cat
 - **Pricing Guide:** what things usually cost.
 
 There is no Trust filter in the web app. A **›** at the end of a row means there is more: slide the row sideways.
-
-On the phone, if you belong to groups, a row of group buttons appears too. **All Groups & Public** shows everything; a group's button shows only posts for that group.
 
 On the phone, if nothing matches, tap **Clear All Filters**. In the web app an empty list says **No items found**, with **Clear filters** under it. While a category, a distance or anything in **More** is on and there are posts to see, the web app says **Filters on** above the first one: tap **Clear** beside it to turn them off.
 

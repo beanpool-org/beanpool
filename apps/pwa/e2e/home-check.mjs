@@ -573,7 +573,7 @@ async function localMember(browser, root) {
         const needs = await page.getByTestId('home-card-needs').innerText();
         check(/Unread message from Kofi/.test(needs) && /Vote closes (tonight|today|tomorrow).*compost bay/i.test(needs), `Needs you says what waits, in words (${needs.replace(/\s+/g, ' ').slice(0, 120)})`);
         await noSideScroll(page, 'a member\'s Home');
-        await tabLabelsWhole(page, 'mobile-bottom-nav', 'the seven tabs');
+        await tabLabelsWhole(page, 'mobile-bottom-nav', 'the six tabs');
         await touchTargets(page, '[data-testid="home-page"]', 'a member\'s Home');
         await axeClean(page, '[data-testid="home-page"]', 'a member\'s Home (light)');
         await shot(page, '1-member-home');

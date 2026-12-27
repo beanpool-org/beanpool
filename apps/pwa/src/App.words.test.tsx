@@ -7,7 +7,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import React from 'react';
-import { App, NAV_LABEL_FONT_SIZE, NAV_LABEL_MIN_SCALE, navTabWeight } from './App';
+import { App, NAV_LABEL_FONT_SIZE, NAV_LABEL_MIN_SCALE, navTabWeight, NAV_TAB_MIN_WIDTH } from './App';
 import { contrastRatio } from '@beanpool/core';
 import { backToEnglish, bracketed, showIn, xx } from './words-xx.test-support';
 import { AS_WRITTEN, bypassing } from './words-w3.test-support';
@@ -54,7 +54,7 @@ vi.mock('./components/SyncStatus', () => ({ SyncStatus: () => <div data-testid="
 vi.mock('./pages/MarketplacePage', () => ({ MarketplacePage: () => <div data-testid="marketplace-page" /> }));
 vi.mock('./pages/HomePage', () => ({ HomePage: () => <div data-testid="home-page" /> }));
 
-const TAB_WORDS = ['Home', 'Market', 'Map', 'Commons', 'Chat', 'People', 'Ledger'];
+const TAB_WORDS = ['Home', 'Market', 'Map', 'Chat', 'Commons', 'Ledger'];
 
 beforeEach(() => { localStorage.clear(); });
 afterEach(() => { backToEnglish(); });
@@ -118,16 +118,16 @@ describe('the bottom bar\'s names (DESIGN-looks-colour-roles §5.2)', () => {
         expect(contrastRatio('#fefefe', `#${under}${under}${under}`)).toBeGreaterThanOrEqual(4.5);
     });
 
-    /** Seven tabs, laid out by hand: each name's own width at full size, and the share of the row its tab starts with. */
+    /** Six tabs, laid out by hand: each name's own width at full size, and the share of the row its tab starts with (a tab
+     *  is never under the 44px floor, whatever its share). */
     const LAYOUT: Record<string, { words: number; share: number; fit: 'untouched' | 'shrunk' | 'widened' }> = {
         Home: { words: 20.4, share: 40, fit: 'untouched' },
         Market: { words: 40, share: 40, fit: 'untouched' },
-        Map: { words: 33.11, share: 32.59, fit: 'shrunk' },
+        Map: { words: 45, share: 32.59, fit: 'shrunk' },
         Commons: { words: 46.23, share: 46, fit: 'shrunk' },
-        Chat: { words: 40.05, share: 40, fit: 'shrunk' },
-        People: { words: 60, share: 40, fit: 'widened' },
+        Chat: { words: 60, share: 40, fit: 'widened' },
         // Fits at the floor by 0.05px only: too close, so its tab gives it the spare.
-        Ledger: { words: 47, share: 40, fit: 'widened' },
+        Ledger: { words: 51.7, share: 40, fit: 'widened' },
     };
 
     /**
@@ -169,18 +169,18 @@ describe('the bottom bar\'s names (DESIGN-looks-colour-roles §5.2)', () => {
             const { scale, minWidth, need, room } = read(nav, name);
             expect(need, `${name} is not cut`).toBeLessThanOrEqual(room);
             if (fit === 'untouched') {
-                expect({ scale, minWidth }, name).toEqual({ scale: '', minWidth: '0px' });
+                expect({ scale, minWidth }, name).toEqual({ scale: '', minWidth: '44px' });
                 continue;
             }
             expect(Number(scale), `${name} is never under the floor`).toBeGreaterThanOrEqual(NAV_LABEL_MIN_SCALE);
             expect(room - need, `${name} is left some room`).toBeGreaterThanOrEqual(0.4);
-            expect(parseFloat(minWidth) > 0, `${name}'s tab is widened`).toBe(fit === 'widened');
+            expect(parseFloat(minWidth) > NAV_TAB_MIN_WIDTH, `${name}'s tab is widened`).toBe(fit === 'widened');
         }
     });
 
     it('are fitted again when another tab is lit, whose name is then bolder and wider', async () => {
         // Each name fits its tab by 0.5px until it is bold. Nothing tells the fit but the tab being lit.
-        const even = Object.fromEntries(Object.keys(LAYOUT).map((name) => [name, { words: 39.5, share: 40 }]));
+        const even = Object.fromEntries(Object.keys(LAYOUT).map((name) => [name, { words: 43.5, share: 40 }]));
         const read = layOut(even, 1.05);
         const nav = await openApp();
         expect(read(nav, 'Market').scale).toBe('');

@@ -98,7 +98,7 @@ vi.mock('../../app/ThemeContext', async () => {
     return { useTheme: () => ({ colors: lightColors, theme: 'light' }) };
 });
 
-import { BRAND_SETS, brandGrounds, contrastRatio, pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
+import { BRAND_SETS, MAIN_TABS, MAIN_TAB_ROUTES, brandGrounds, contrastRatio, pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
 import { LanguageProvider } from '../../components/LanguageProvider';
 import TabLayout from '../../app/(tabs)/_layout';
 import { COLOUR_SETS } from '../../constants/colors';
@@ -172,6 +172,10 @@ describe('the tab strip in English is as it was', () => {
             expect(tab(name).getAttribute('aria-label')).toBe(english);
         }
         expect(STRIP.map(([name]) => name)).toEqual(Array.from(host!.querySelectorAll('[data-tab]:not([data-off-strip])')).map((b) => b.getAttribute('data-tab')));
+    });
+
+    it('the bar is core\'s one list of main tabs, the one the web\'s bottom bar draws, in its order', () => {
+        expect(STRIP.map(([name]) => name)).toEqual(MAIN_TABS.map((id) => MAIN_TAB_ROUTES[id].phone));
     });
 });
 

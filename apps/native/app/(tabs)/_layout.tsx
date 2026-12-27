@@ -7,7 +7,7 @@ import { useState, useEffect, useRef, useCallback, createContext, useContext } f
 import { useIdentity } from '../IdentityContext';
 import { usePathname, router } from 'expo-router';
 import { useMemo } from 'react';
-import { FORUM_HOME_WORDS, dealsNeedingMe, forumOn, helpSheetFor, isOthersListingDoorbell, messageBackstopDue, MESSAGE_BACKSTOP_TICK_MS, phoneHelpKey, tourStepForTab, tourSteps as coreTourSteps, welcomeTileLines, word } from '@beanpool/core';
+import { FORUM_HOME_WORDS, dealsNeedingMe, forumOn, helpSheetFor, isOthersListingDoorbell, mainTabsFor, messageBackstopDue, MESSAGE_BACKSTOP_TICK_MS, phoneHelpKey, tourStepForTab, tourSteps as coreTourSteps, welcomeTileLines, word } from '@beanpool/core';
 import { webSocketAliveSince } from '../../services/ws-client';
 import { useWords } from '../../components/LanguageProvider';
 import { TourBar, tourSceneInset } from '../../components/TourBar';
@@ -322,8 +322,9 @@ export default function TabLayout() {
     const guide = useGuide();
     const isGlobal = strip.profile?.profile === 'global';
     const moneyShown = !hiddenTabs.includes('ledger');
-    // Six tabs, less those this community hides (the visitor's Forum only takes Chat's place).
-    const shownTabs = 6 - (['projects', 'ledger'] as const).filter(name => hiddenTabs.includes(name)).length;
+    // The one list of main tabs, both apps' (core main-tabs.ts), less those this community hides (the visitor's Forum only
+    // takes Chat's place). The screens below are written in its order (tab-bar-words-render.test.ts holds it).
+    const shownTabs = mainTabsFor(strip.profile?.features).length;
     const labelSize = tabLabelSize(useWindowDimensions().width, shownTabs);
     // Where the forum is on, the Chat step names both sides of the tab's Chats · Forum switch (core tourSteps).
     const forumShown = forumOn(strip.profile?.features);

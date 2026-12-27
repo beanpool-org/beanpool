@@ -155,6 +155,12 @@ const tab = (label) => async (page) => {
     await press(page.getByTestId('mobile-bottom-nav').getByRole('button', { name: label }).first());
     await wait(1_200);
 };
+/** People is a pane of the Chat tab: Chat, then the pane on its switch. */
+const people = async (page) => {
+    await tab('Chat')(page);
+    await press(page.getByTestId('conversation-filter-chips').getByRole('button', { name: /People/ }).first());
+    await wait(1_200);
+};
 /** The signed-out lobby has its own bottom nav. */
 const lobbyTab = (label) => async (page) => {
     await page.getByTestId('lobby-bottom-nav').waitFor({ timeout: 30_000 });
@@ -430,8 +436,8 @@ const SCREENS = [
     { name: 'member-commons-new-group', profile: 'local', who: 'member', go: steps(tab('Commons'), clickRole('button', /new group|create group|start a group/i)) },
     { name: 'member-chat', profile: 'local', who: 'member', check: true, go: tab('Chat') },
     { name: 'member-chat-dm', profile: 'local', who: 'member', go: steps(tab('Chat'), clickText('Kofi')) },
-    { name: 'member-people', profile: 'local', who: 'member', check: true, go: tab('People') },
-    { name: 'member-people-profile', profile: 'local', who: 'member', check: true, go: steps(tab('People'), clickRole('tab', /community/i), clickText('Kofi')) },
+    { name: 'member-people', profile: 'local', who: 'member', check: true, go: people },
+    { name: 'member-people-profile', profile: 'local', who: 'member', check: true, go: steps(people, clickRole('tab', /community/i), clickText('Kofi')) },
     { name: 'member-ledger', profile: 'local', who: 'member', check: true, go: tab('Ledger') },
     { name: 'member-settings', profile: 'local', who: 'member', check: true, go: clickRole('button', 'Settings') },
     // The Appearance list (components/AppearanceChoice.tsx), scrolled to its middle so all four rows show (slice T3).
@@ -441,10 +447,10 @@ const SCREENS = [
         await group.evaluate((el) => el.scrollIntoView({ block: 'center' }));
     }) },
     { name: 'member-settings-account', profile: 'local', who: 'member', go: steps(clickRole('button', 'Settings'), clickText('Sign out of this browser')) },
-    { name: 'member-invite', profile: 'local', who: 'member', check: true, go: steps(tab('People'), clickRole('tab', /invites/i)) },
+    { name: 'member-invite', profile: 'local', who: 'member', check: true, go: steps(people, clickRole('tab', /invites/i)) },
     { name: 'global-member-home', profile: 'global', who: 'member', check: true, ready: (p) => p.getByTestId('home-card-community').waitFor({ timeout: 30_000 }) },
     { name: 'global-member-market', profile: 'global', who: 'member', go: tab('Market') },
-    { name: 'global-member-people', profile: 'global', who: 'member', go: tab('People') },
+    { name: 'global-member-people', profile: 'global', who: 'member', go: people },
     { name: 'global-member-settings', profile: 'global', who: 'member', go: clickRole('button', 'Settings') },
 ];
 

@@ -297,7 +297,10 @@ async function tabTrappedInSheet(page, where, testId = 'local-community-sheet') 
 }
 
 async function tab(page, label) {
-    await page.locator('[data-testid="mobile-bottom-nav"] button', { hasText: label }).first().click();
+    // People is a pane of the Chat tab: Chat, then the pane on its switch.
+    const onBar = label === 'People' ? 'Chat' : label;
+    await page.locator('[data-testid="mobile-bottom-nav"] button', { hasText: onBar }).first().click();
+    if (label === 'People') await page.getByTestId('conversation-filter-chips').getByRole('button', { name: /People/ }).first().click();
 }
 
 async function closeSheet(page, where) {

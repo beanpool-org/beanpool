@@ -8,6 +8,7 @@ import {
     TOUR_STEP_MAX_CHARS, TOUR_WORDS, checkTourRecord, newcomerCards, readTourProgress, readTourRecord, resumeStep, startCardButton,
     tourEnded, tourRecord, tourStepCaption, tourStepForTab, tourSteps,
 } from '../tour.js';
+import { MAIN_TABS, MAIN_TAB_ROUTES } from '../main-tabs.js';
 import { HELP_LINE_MAX_CHARS, HELP_MAP, helpSheetFor, helpTargets, phoneHelpKey, webHelpKey } from '../help-map.js';
 import type { Guide, GuidePage } from '../member-guide.js';
 
@@ -22,9 +23,14 @@ describe('the tour: steps derived from the tabs this node shows (§2)', () => {
         expect(ids('phone', { global: true, beans: false, showcase: true })).toHaveLength(8);
     });
 
-    it('web: People gets its own step and Talk is Chat; Commons and Ledger only where they are tabs', () => {
-        expect(ids('web', { global: false, beans: true })).toEqual(['home', 'market', 'map', 'commons', 'chat', 'people', 'ledger', 'top', 'cards']);
-        expect(ids('web', { global: false, beans: false })).toEqual(['home', 'market', 'map', 'chat', 'people', 'top', 'cards']);
+    it('web: the same steps as the phone\'s, in the same tab order; Commons and Ledger only where they are tabs', () => {
+        for (const node of [{ global: false, beans: true }, { global: false, beans: false }, { global: true, beans: false, showcase: true }]) {
+            expect(ids('web', node)).toEqual(ids('phone', node));
+        }
+        expect(ids('web', { global: false, beans: true })).toEqual(['home', 'market', 'map', 'talk', 'commons', 'ledger', 'top', 'cards']);
+        // The web's tabs, in the order of the one list (main-tabs.ts).
+        expect(tourSteps('web', { global: false, beans: true }).slice(0, MAIN_TABS.length).map((s) => s.tab))
+            .toEqual(MAIN_TABS.map((id) => MAIN_TAB_ROUTES[id].web));
     });
 
     it('where the forum is on, the Chat step names Chats and the Forum on both apps, true on either side of the switch (T0)', () => {
@@ -34,7 +40,7 @@ describe('the tour: steps derived from the tabs this node shows (§2)', () => {
         expect(TOUR_WORDS.chatForum).toMatch(/Chats and the Forum/);
         // No forum (switched off, or a node that doesn't say): the words of the one side there is, as before.
         expect(words('phone', false)).toBe(TOUR_WORDS.talk);
-        expect(words('web', undefined)).toBe(TOUR_WORDS.chat);
+        expect(words('web', undefined)).toBe(TOUR_WORDS.talk);
         expect(ids('web', { global: false, beans: true, forum: true })).toEqual(ids('web', { global: false, beans: true }));
     });
 
@@ -45,7 +51,7 @@ describe('the tour: steps derived from the tabs this node shows (§2)', () => {
 
     it('each step names a real tab of its app, and the last is back on Home', () => {
         const phoneTabs = new Set(['index', 'market', 'map', 'chats', 'projects', 'ledger']);
-        const webTabs = new Set(['home', 'marketplace', 'map', 'projects', 'messages', 'people', 'ledger']);
+        const webTabs = new Set<string>(MAIN_TABS.map((id) => MAIN_TAB_ROUTES[id].web));
         for (const node of [{ global: false, beans: true }, { global: true, beans: false }]) {
             for (const s of tourSteps('phone', node)) expect(phoneTabs.has(s.tab), s.tab).toBe(true);
             for (const s of tourSteps('web', node)) expect(webTabs.has(s.tab), s.tab).toBe(true);

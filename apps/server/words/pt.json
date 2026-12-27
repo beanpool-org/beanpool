@@ -880,9 +880,6 @@
   "Your community's owners changed how it works: any member can invite people again.": "Os proprietários da sua comunidade mudaram o funcionamento dela: qualquer membro pode convidar pessoas de novo.",
   "Your community's owners changed how it works: community votes are off; the moderators look after things.": "Os proprietários da sua comunidade mudaram o funcionamento dela: as votações da comunidade estão desativadas; os moderadores cuidam das coisas.",
   "Your community's owners changed how it works: community votes are on.": "Os proprietários da sua comunidade mudaram o funcionamento dela: as votações da comunidade estão ativadas.",
-  "Your community's owners changed how it works: confirmed members can owe up to {floor} Beans now (the known floor).": "Os proprietários da sua comunidade mudaram o funcionamento dela: os membros confirmados agora podem dever até {floor} feijões (o piso conhecido).",
-  "Your community's owners changed how it works: confirmed members no longer have a known floor, and go back to the credit they have earned.": "Os proprietários da sua comunidade mudaram o funcionamento dela: os membros confirmados não têm mais um piso conhecido e voltam ao crédito que ganharam.",
-  "Your community's owners changed how it works: confirmed members' known floor is now {floor} Beans.": "Os proprietários da sua comunidade mudaram o funcionamento dela: o piso conhecido dos membros confirmados agora é de {floor} feijões.",
   "Your community's owners changed how it works: every message now arrives straight away.": "Os proprietários da sua comunidade mudaram o funcionamento dela: agora toda mensagem chega na hora.",
   "Your community's owners changed how it works: new accounts have limits for their first days.": "Os proprietários da sua comunidade mudaram o funcionamento dela: as contas novas têm limites nos primeiros dias.",
   "Your community's owners changed how it works: new accounts no longer have limits for their first days.": "Os proprietários da sua comunidade mudaram o funcionamento dela: as contas novas não têm mais limites nos primeiros dias.",
@@ -1581,5 +1578,14 @@
   "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
     "one": "{name} e mais {n} pessoa deram a você {beans} feijões de crédito",
     "other": "{name} e mais {n} pessoas deram a você {beans} feijões de crédito"
-  }
+  },
+  "Your community's owners changed how it works: confirmed members get a credit line of {floor} Bean now.|Your community's owners changed how it works: confirmed members get a credit line of {floor} Beans now.": {
+    "one": "Os proprietários da sua comunidade mudaram o funcionamento dela: os membros confirmados agora recebem uma linha de crédito de {floor} Feijão.",
+    "other": "Os proprietários da sua comunidade mudaram o funcionamento dela: os membros confirmados agora recebem uma linha de crédito de {floor} Feijões."
+  },
+  "Your community's owners changed how it works: confirmed members' credit line is now {floor} Bean.|Your community's owners changed how it works: confirmed members' credit line is now {floor} Beans.": {
+    "one": "Os proprietários da sua comunidade mudaram o funcionamento dela: a linha de crédito dos membros confirmados agora é de {floor} Feijão.",
+    "other": "Os proprietários da sua comunidade mudaram o funcionamento dela: a linha de crédito dos membros confirmados agora é de {floor} Feijões."
+  },
+  "Your community's owners changed how it works: confirmed members no longer get that credit line, and go back to the credit they have earned.": "Os proprietários da sua comunidade mudaram o funcionamento dela: os membros confirmados não recebem mais essa linha de crédito e voltam ao crédito que ganharam."
 }

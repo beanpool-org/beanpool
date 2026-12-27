@@ -1828,7 +1828,6 @@
   "Public key copied to clipboard.": "کلید عمومی در کلیپ‌بورد کپی شد.",
   "ACCOUNT & IDENTITY": "حساب و هویت",
   "Re-run Setup": "اجرای مجدد راه‌اندازی",
-  "Update your name & photo, and how BeanPool works": "نام و عکس خود را به‌روزرسانی کنید و با نحوه کار BeanPool آشنا شوید",
   "Account Protection": "محافظت از حساب",
   "Manage how you get back into your account": "مدیریت نحوه بازگشت به حسابتان",
   "The Pulse community feed": "فید جامعه نبض",
@@ -7473,6 +7472,7 @@
   "Couldn't load more posts.": "بارگیری پست‌های بیشتر ممکن نشد.",
   "Phone or email": "تلفن یا ایمیل",
   "🔍 Search": "🔍 جستجو",
+  "Update your name & photo": "نام و عکس خود را به‌روز کنید",
   "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "برای حذف کامل BeanPool از این تلفن، جابه‌جا شوید، سپس از تنظیمات ← {signOut} استفاده کنید.",
   "Manage Blocked Members": "مدیریت اعضای مسدودشده",
   "🚫 Blocked Members": "🚫 اعضای مسدودشده"

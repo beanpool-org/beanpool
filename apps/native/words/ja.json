@@ -1738,7 +1738,6 @@
   "Public key copied to clipboard.": "公開鍵をクリップボードにコピーしました。",
   "ACCOUNT & IDENTITY": "アカウントとID",
   "Re-run Setup": "初期設定を再実行",
-  "Update your name & photo, and how BeanPool works": "名前や写真、BeanPoolの仕組みの確認を更新",
   "Account Protection": "アカウント保護",
   "Manage how you get back into your account": "アカウントへのアクセス復元方法を管理",
   "The Pulse community feed": "コミュニティフィード The Pulse",
@@ -7185,6 +7184,7 @@
   "Couldn't load more posts.": "続きの投稿を読み込めませんでした。",
   "Phone or email": "電話番号またはメール",
   "🔍 Search": "🔍 検索",
+  "Update your name & photo": "名前と写真を更新",
   "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "この端末からBeanPoolを完全に削除するには、切り替えてから「設定 → {signOut}」を使用してください。",
   "Manage Blocked Members": "ブロックしたメンバーの管理",
   "🚫 Blocked Members": "🚫 ブロックしたメンバー"

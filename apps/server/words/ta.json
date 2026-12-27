@@ -880,9 +880,6 @@
   "Your community's owners changed how it works: any member can invite people again.": "உங்கள் சமூகத்தின் உரிமையாளர்கள் அது செயல்படும் விதத்தை மாற்றியுள்ளனர்: எந்த உறுப்பினரும் மீண்டும் மக்களை அழைக்கலாம்.",
   "Your community's owners changed how it works: community votes are off; the moderators look after things.": "உங்கள் சமூகத்தின் உரிமையாளர்கள் அது செயல்படும் விதத்தை மாற்றியுள்ளனர்: சமூக வாக்குகள் அணைக்கப்பட்டுள்ளன; நெறியாளர்கள் பார்த்துக்கொள்கிறார்கள்.",
   "Your community's owners changed how it works: community votes are on.": "உங்கள் சமூகத்தின் உரிமையாளர்கள் அது செயல்படும் விதத்தை மாற்றியுள்ளனர்: சமூக வாக்குகள் இயக்கப்பட்டுள்ளன.",
-  "Your community's owners changed how it works: confirmed members can owe up to {floor} Beans now (the known floor).": "உங்கள் சமூகத்தின் உரிமையாளர்கள் அது செயல்படும் விதத்தை மாற்றியுள்ளனர்: உறுதிசெய்யப்பட்ட உறுப்பினர்கள் இப்போது {floor} பயறுகள் வரை கடன்பட முடியும் (அறியப்பட்ட கீழ்வரம்பு).",
-  "Your community's owners changed how it works: confirmed members no longer have a known floor, and go back to the credit they have earned.": "உங்கள் சமூகத்தின் உரிமையாளர்கள் அது செயல்படும் விதத்தை மாற்றியுள்ளனர்: உறுதிசெய்யப்பட்ட உறுப்பினர்களுக்கு இனி அறியப்பட்ட கீழ்வரம்பு இல்லை, அவர்கள் தாங்கள் ஈட்டிய கடன் வரம்புக்கே திரும்புகிறார்கள்.",
-  "Your community's owners changed how it works: confirmed members' known floor is now {floor} Beans.": "உங்கள் சமூகத்தின் உரிமையாளர்கள் அது செயல்படும் விதத்தை மாற்றியுள்ளனர்: உறுதிசெய்யப்பட்ட உறுப்பினர்களின் அறியப்பட்ட கீழ்வரம்பு இப்போது {floor} பயறுகள்.",
   "Your community's owners changed how it works: every message now arrives straight away.": "உங்கள் சமூகத்தின் உரிமையாளர்கள் அது செயல்படும் விதத்தை மாற்றியுள்ளனர்: ஒவ்வொரு செய்தியும் இப்போது உடனே வந்து சேரும்.",
   "Your community's owners changed how it works: new accounts have limits for their first days.": "உங்கள் சமூகத்தின் உரிமையாளர்கள் அது செயல்படும் விதத்தை மாற்றியுள்ளனர்: புதிய கணக்குகளுக்கு முதல் சில நாட்களில் வரம்புகள் உண்டு.",
   "Your community's owners changed how it works: new accounts no longer have limits for their first days.": "உங்கள் சமூகத்தின் உரிமையாளர்கள் அது செயல்படும் விதத்தை மாற்றியுள்ளனர்: புதிய கணக்குகளுக்கு இனி முதல் சில நாட்களில் வரம்புகள் இல்லை.",
@@ -1581,5 +1578,14 @@
   "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
     "one": "{name} மற்றும் இன்னும் {n} நபர் உங்களுக்கு {beans} பயறு கடன் வரம்பு வழங்கினர்",
     "other": "{name} மற்றும் இன்னும் {n} பேர் உங்களுக்கு {beans} பயறு கடன் வரம்பு வழங்கினர்"
-  }
+  },
+  "Your community's owners changed how it works: confirmed members get a credit line of {floor} Bean now.|Your community's owners changed how it works: confirmed members get a credit line of {floor} Beans now.": {
+    "one": "உங்கள் சமூகத்தின் உரிமையாளர்கள் அது செயல்படும் விதத்தை மாற்றியுள்ளனர்: உறுதிசெய்யப்பட்ட உறுப்பினர்களுக்கு இப்போது {floor} பயறு கடன் வரம்பு கிடைக்கும்.",
+    "other": "உங்கள் சமூகத்தின் உரிமையாளர்கள் அது செயல்படும் விதத்தை மாற்றியுள்ளனர்: உறுதிசெய்யப்பட்ட உறுப்பினர்களுக்கு இப்போது {floor} பயறுகள் கடன் வரம்பு கிடைக்கும்."
+  },
+  "Your community's owners changed how it works: confirmed members' credit line is now {floor} Bean.|Your community's owners changed how it works: confirmed members' credit line is now {floor} Beans.": {
+    "one": "உங்கள் சமூகத்தின் உரிமையாளர்கள் அது செயல்படும் விதத்தை மாற்றியுள்ளனர்: உறுதிசெய்யப்பட்ட உறுப்பினர்களின் கடன் வரம்பு இப்போது {floor} பயறு.",
+    "other": "உங்கள் சமூகத்தின் உரிமையாளர்கள் அது செயல்படும் விதத்தை மாற்றியுள்ளனர்: உறுதிசெய்யப்பட்ட உறுப்பினர்களின் கடன் வரம்பு இப்போது {floor} பயறுகள்."
+  },
+  "Your community's owners changed how it works: confirmed members no longer get that credit line, and go back to the credit they have earned.": "உங்கள் சமூகத்தின் உரிமையாளர்கள் அது செயல்படும் விதத்தை மாற்றியுள்ளனர்: உறுதிசெய்யப்பட்ட உறுப்பினர்களுக்கு இனி அந்தக் கடன் வரம்பு கிடைக்காது, அவர்கள் தாங்கள் ஈட்டிய கடன் வரம்புக்கே திரும்புகிறார்கள்."
 }

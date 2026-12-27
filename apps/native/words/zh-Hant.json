@@ -1738,7 +1738,6 @@
   "Public key copied to clipboard.": "公開金鑰已複製到剪貼簿。",
   "ACCOUNT & IDENTITY": "帳號與身分",
   "Re-run Setup": "重新執行設定",
-  "Update your name & photo, and how BeanPool works": "更新你的姓名和相片，以及 BeanPool 的運作方式",
   "Account Protection": "帳號保護",
   "Manage how you get back into your account": "管理找回並登入帳號的方式",
   "The Pulse community feed": "Pulse 社群動態",
@@ -7185,6 +7184,7 @@
   "Couldn't load more posts.": "無法載入更多貼文。",
   "Phone or email": "電話或電子郵件",
   "🔍 Search": "🔍 搜尋",
+  "Update your name & photo": "更新你的名字和照片",
   "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "若要從此手機完全移除 BeanPool，請先切換社群，然後使用「設定 → 帳號刪除與登出 → {signOut}」。",
   "Manage Blocked Members": "管理已封鎖的成員",
   "🚫 Blocked Members": "🚫 已封鎖的成員"

@@ -1829,7 +1829,6 @@
   "Public key copied to clipboard.": "பொதுச் சாவி கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது.",
   "ACCOUNT & IDENTITY": "கணக்கு & அடையாளம்",
   "Re-run Setup": "அமைப்பை மீண்டும் இயக்கு",
-  "Update your name & photo, and how BeanPool works": "உங்கள் பெயர், படம் மற்றும் BeanPool செயல்படும் முறையைப் புதுப்பிக்கவும்",
   "Account Protection": "கணக்கு பாதுகாப்பு",
   "Manage how you get back into your account": "கணக்கை எவ்வாறு மீட்டெடுப்பது என்பதை நிர்வகிக்கவும்",
   "The Pulse community feed": "பல்ஸ் சமூக ஊட்டம்",
@@ -7469,6 +7468,7 @@
   "Couldn't load more posts.": "மேலும் இடுகைகளை ஏற்ற முடியவில்லை.",
   "Phone or email": "தொலைபேசி அல்லது மின்னஞ்சல்",
   "🔍 Search": "🔍 தேடுக",
+  "Update your name & photo": "உங்கள் பெயரையும் படத்தையும் புதுப்பிக்கவும்",
   "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "இந்தத் தொலைபேசியிலிருந்து BeanPool-ஐ முழுமையாக அகற்ற, சமூகத்தை மாற்றி, பின்னர் அமைப்புகள் → {signOut} என்பதைப் பயன்படுத்தவும்.",
   "Manage Blocked Members": "தடுக்கப்பட்ட உறுப்பினர்களை நிர்வகி",
   "🚫 Blocked Members": "🚫 தடுக்கப்பட்ட உறுப்பினர்கள்"

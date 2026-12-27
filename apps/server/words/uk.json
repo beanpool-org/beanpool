@@ -892,9 +892,6 @@
   "Your community's owners changed how it works: any member can invite people again.": "Власники вашої спільноти змінили, як вона працює: будь-який учасник знову може запрошувати людей.",
   "Your community's owners changed how it works: community votes are off; the moderators look after things.": "Власники вашої спільноти змінили, як вона працює: голосування спільноти вимкнено; про все дбають модератори.",
   "Your community's owners changed how it works: community votes are on.": "Власники вашої спільноти змінили, як вона працює: голосування спільноти ввімкнено.",
-  "Your community's owners changed how it works: confirmed members can owe up to {floor} Beans now (the known floor).": "Власники вашої спільноти змінили, як вона працює: підтверджені учасники тепер можуть заборгувати до {floor} бобів (відома нижня межа).",
-  "Your community's owners changed how it works: confirmed members no longer have a known floor, and go back to the credit they have earned.": "Власники вашої спільноти змінили, як вона працює: підтверджені учасники більше не мають відомої нижньої межі й повертаються до заробленого кредиту.",
-  "Your community's owners changed how it works: confirmed members' known floor is now {floor} Beans.": "Власники вашої спільноти змінили, як вона працює: відома нижня межа підтверджених учасників тепер {floor} бобів.",
   "Your community's owners changed how it works: every message now arrives straight away.": "Власники вашої спільноти змінили, як вона працює: кожне повідомлення тепер надходить одразу.",
   "Your community's owners changed how it works: new accounts have limits for their first days.": "Власники вашої спільноти змінили, як вона працює: нові акаунти мають обмеження в перші дні.",
   "Your community's owners changed how it works: new accounts no longer have limits for their first days.": "Власники вашої спільноти змінили, як вона працює: нові акаунти більше не мають обмежень у перші дні.",
@@ -1629,5 +1626,18 @@
     "few": "Кредит від {name} та ще {n} людей: {beans} боби",
     "many": "Кредит від {name} та ще {n} людей: {beans} боби",
     "other": "Кредит від {name} та ще {n} людини: {beans} боби"
-  }
+  },
+  "Your community's owners changed how it works: confirmed members get a credit line of {floor} Bean now.|Your community's owners changed how it works: confirmed members get a credit line of {floor} Beans now.": {
+    "one": "Власники вашої спільноти змінили, як вона працює: підтверджені учасники тепер отримують кредитну лінію {floor} біб.",
+    "few": "Власники вашої спільноти змінили, як вона працює: підтверджені учасники тепер отримують кредитну лінію {floor} боби.",
+    "many": "Власники вашої спільноти змінили, як вона працює: підтверджені учасники тепер отримують кредитну лінію {floor} бобів.",
+    "other": "Власники вашої спільноти змінили, як вона працює: підтверджені учасники тепер отримують кредитну лінію {floor} боба."
+  },
+  "Your community's owners changed how it works: confirmed members' credit line is now {floor} Bean.|Your community's owners changed how it works: confirmed members' credit line is now {floor} Beans.": {
+    "one": "Власники вашої спільноти змінили, як вона працює: кредитна лінія підтверджених учасників тепер {floor} біб.",
+    "few": "Власники вашої спільноти змінили, як вона працює: кредитна лінія підтверджених учасників тепер {floor} боби.",
+    "many": "Власники вашої спільноти змінили, як вона працює: кредитна лінія підтверджених учасників тепер {floor} бобів.",
+    "other": "Власники вашої спільноти змінили, як вона працює: кредитна лінія підтверджених учасників тепер {floor} боба."
+  },
+  "Your community's owners changed how it works: confirmed members no longer get that credit line, and go back to the credit they have earned.": "Власники вашої спільноти змінили, як вона працює: підтверджені учасники більше не отримують цієї кредитної лінії й повертаються до заробленого кредиту."
 }

@@ -1,6 +1,6 @@
 /**
- * ProfileSetup — the re-runnable Name → Avatar → "how BeanPool works" wizard for
- * the EXISTING identity. Reached from Settings ("Re-run Setup") and from the
+ * ProfileSetup — the re-runnable Name → Avatar wizard for the EXISTING identity, as the phone's setup: how Beans work is
+ * a card for whoever asks (components/HowBeansSheet.tsx), never a step to get past. Reached from Settings ("Re-run Setup") and from the
  * "finish your profile" gates on listing/accepting. Name + avatar are mandatory;
  * bio/contact/visibility (edited on the full Profile screen) are never sent from here,
  * and the photo only when the member chose another (core profileChangesToSend), so
@@ -20,13 +20,12 @@ import { resolveAvatarUrl } from '../lib/avatar';
 import { lastPhotoToOffer, lastPhotoFrom } from '../lib/last-photo';
 import { communityInfoOnce } from '../lib/visitor-lobby-gate';
 import { AvatarPresetPicker } from './AvatarPresetPicker';
-import { OnboardingGuide } from './OnboardingGuide';
 import { usePictureCrop } from './PictureCropDialog';
 import { NameLine } from './NameLine';
 import { useNameAvailability } from '../lib/use-name-availability';
 
-type Step = 'name' | 'avatar' | 'guide';
-const ORDER: Step[] = ['name', 'avatar', 'guide'];
+type Step = 'name' | 'avatar';
+const ORDER: Step[] = ['name', 'avatar'];
 
 interface Props {
     identity: BeanPoolIdentity;
@@ -102,9 +101,9 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
     const nameReady = nameOk && !nameLine?.blocksSave;
     const avatarOk = !!resolveAvatarUrl(avatar);
     // The wizard never says Done while the app still counts the profile unfinished here. Where this community asks for a
-    // photo, the photo step's Next waits for one the member picks (or the one it holds already): the default picture the
+    // photo, the photo step's Done waits for one the member picks (or the one it holds already): the default picture the
     // step shows is no photo to the post and accept gates (lib/profile-status.ts), and a Done that went on with it sent the
-    // member from the gate's "Set up profile" back to the same gate. Elsewhere Next goes on with the default.
+    // member from the gate's "Set up profile" back to the same gate. Elsewhere Done goes on with the default.
     const photoWaits = photoAsked && !avatarOk;
     // Ticked exactly while the offered photo is the pick: choosing another photo un-ticks it, and un-ticking takes it back
     // out (this community held none when it was offered, so none comes back).
@@ -139,7 +138,7 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
         if (!nameOk) return;
         // A name the node would refuse: back on the name step, where the line under the box says why.
         if (nameLine?.blocksSave) { setError(null); setStep('name'); return; }
-        // Not reached from the photo step while it waits (photoWaits); from a later step, back there, where the step says why.
+        // Done waits while the photo does (photoWaits), where the step says why.
         if (photoWaits) { setError(null); setStep('avatar'); return; }
         // The photo only when the member chose another than the one read; never the bio or the contact, which this wizard
         // neither shows nor edits. Nothing read, nothing sent (the wizard waits on Try again then).
@@ -300,41 +299,20 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
                             {cropper.dialog}
                         </div>
                         {error && <p className="text-red-500 dark:text-red-300 text-sm mt-3">{error}</p>}
-                        {/* Why Next waits: only while it does. */}
+                        {/* Why Done waits: only while it does. */}
                         {photoWaits && (
                             <p data-testid="photo-step-wait" aria-live="polite" className="text-sm text-center font-semibold text-nature-700 dark:text-nature-200 mb-3 leading-relaxed">
                                 {t('Posting here needs a photo you choose.')}
                             </p>
                         )}
                         <button
-                            onClick={() => { setError(null); setStep('guide'); }}
-                            disabled={photoWaits}
-                            className={`w-full py-3.5 rounded-xl font-bold text-[15px] transition-all shadow-md ${photoWaits ? 'bg-nature-300 dark:bg-nature-700 text-white/70 cursor-not-allowed' : 'bg-nature-900 dark:bg-white text-white dark:text-nature-900 hover:opacity-90 cursor-pointer'}`}
-                        >
-                            {t('Next →')}
-                        </button>
-                        <button onClick={() => { setError(null); setStep('name'); }} className="w-full mt-3 py-2 bg-transparent border-none text-nature-400 hover:text-nature-600 dark:hover:text-nature-300 text-sm font-semibold cursor-pointer">
-                            {t('← Back')}
-                        </button>
-                    </>
-                )}
-
-                {step === 'guide' && (
-                    <>
-                        <h2 className="text-xl font-bold text-nature-950 dark:text-white mb-1">{t('🫘 How BeanPool works')}</h2>
-                        <p className="text-sm text-nature-500 dark:text-nature-400 mb-5 leading-relaxed">
-                            {t('A quick look at this community economy.')}
-                        </p>
-                        <OnboardingGuide />
-                        {error && <p className="text-red-500 dark:text-red-300 text-sm mt-3">{error}</p>}
-                        <button
                             onClick={handleFinish}
-                            disabled={saving}
-                            className={`w-full mt-6 py-3.5 rounded-xl font-bold text-[15px] transition-all shadow-md ${saving ? 'bg-nature-400 text-white cursor-not-allowed' : 'bg-nature-900 dark:bg-white text-white dark:text-nature-900 hover:opacity-90 cursor-pointer'}`}
+                            disabled={photoWaits || saving}
+                            className={`w-full py-3.5 rounded-xl font-bold text-[15px] transition-all shadow-md ${photoWaits || saving ? 'bg-nature-300 dark:bg-nature-700 text-white/70 cursor-not-allowed' : 'bg-nature-900 dark:bg-white text-white dark:text-nature-900 hover:opacity-90 cursor-pointer'}`}
                         >
                             {saving ? t('Saving...') : t('Done ✓')}
                         </button>
-                        <button onClick={() => { setError(null); setStep('avatar'); }} disabled={saving} className="w-full mt-3 py-2 bg-transparent border-none text-nature-400 hover:text-nature-600 dark:hover:text-nature-300 text-sm font-semibold cursor-pointer">
+                        <button onClick={() => { setError(null); setStep('name'); }} disabled={saving} className="w-full mt-3 py-2 bg-transparent border-none text-nature-400 hover:text-nature-600 dark:hover:text-nature-300 text-sm font-semibold cursor-pointer">
                             {t('← Back')}
                         </button>
                     </>

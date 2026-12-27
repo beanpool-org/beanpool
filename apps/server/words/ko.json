@@ -874,9 +874,6 @@
   "Your community's owners changed how it works: any member can invite people again.": "커뮤니티 소유자가 운영 방식을 바꿨어요: 멤버는 누구나 다시 사람을 초대할 수 있어요.",
   "Your community's owners changed how it works: community votes are off; the moderators look after things.": "커뮤니티 소유자가 운영 방식을 바꿨어요: 커뮤니티 투표가 꺼졌어요. 중재자가 살펴봐요.",
   "Your community's owners changed how it works: community votes are on.": "커뮤니티 소유자가 운영 방식을 바꿨어요: 커뮤니티 투표가 켜졌어요.",
-  "Your community's owners changed how it works: confirmed members can owe up to {floor} Beans now (the known floor).": "커뮤니티 소유자가 운영 방식을 바꿨어요: 확인된 멤버는 이제 최대 {floor} 콩까지 빚질 수 있어요(알려진 하한).",
-  "Your community's owners changed how it works: confirmed members no longer have a known floor, and go back to the credit they have earned.": "커뮤니티 소유자가 운영 방식을 바꿨어요: 확인된 멤버에게는 더 이상 알려진 하한이 없고, 번 신용으로 돌아가요.",
-  "Your community's owners changed how it works: confirmed members' known floor is now {floor} Beans.": "커뮤니티 소유자가 운영 방식을 바꿨어요: 확인된 멤버의 알려진 하한이 이제 {floor} 콩이에요.",
   "Your community's owners changed how it works: every message now arrives straight away.": "커뮤니티 소유자가 운영 방식을 바꿨어요: 이제 모든 메시지가 바로 도착해요.",
   "Your community's owners changed how it works: new accounts have limits for their first days.": "커뮤니티 소유자가 운영 방식을 바꿨어요: 새 계정은 처음 며칠 동안 한도가 있어요.",
   "Your community's owners changed how it works: new accounts no longer have limits for their first days.": "커뮤니티 소유자가 운영 방식을 바꿨어요: 새 계정은 이제 처음 며칠 동안의 한도가 없어요.",
@@ -1557,5 +1554,12 @@
   "Invalid cryptographic signature structure": "잘못된 암호화 서명 구조예요",
   "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
     "other": "{name} 외 {n}명에게서 {beans} 콩 신용을 받았어요"
-  }
+  },
+  "Your community's owners changed how it works: confirmed members get a credit line of {floor} Bean now.|Your community's owners changed how it works: confirmed members get a credit line of {floor} Beans now.": {
+    "other": "커뮤니티 소유자가 운영 방식을 바꿨어요: 확인된 멤버는 이제 콩 {floor}개의 신용 한도를 받아요."
+  },
+  "Your community's owners changed how it works: confirmed members' credit line is now {floor} Bean.|Your community's owners changed how it works: confirmed members' credit line is now {floor} Beans.": {
+    "other": "커뮤니티 소유자가 운영 방식을 바꿨어요: 확인된 멤버의 신용 한도는 이제 콩 {floor}개예요."
+  },
+  "Your community's owners changed how it works: confirmed members no longer get that credit line, and go back to the credit they have earned.": "커뮤니티 소유자가 운영 방식을 바꿨어요: 확인된 멤버는 더 이상 그 신용 한도를 받지 않고, 번 신용으로 돌아가요."
 }

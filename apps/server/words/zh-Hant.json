@@ -874,9 +874,6 @@
   "Your community's owners changed how it works: any member can invite people again.": "你社群的所有者更改了它的運作方式：任何成員又可以邀請他人了。",
   "Your community's owners changed how it works: community votes are off; the moderators look after things.": "你社群的所有者更改了它的運作方式：社群投票已關閉；由版主負責處理事務。",
   "Your community's owners changed how it works: community votes are on.": "你社群的所有者更改了它的運作方式：社群投票已開啟。",
-  "Your community's owners changed how it works: confirmed members can owe up to {floor} Beans now (the known floor).": "你社群的所有者更改了它的運作方式：已確認成員現在最多可欠 {floor} 顆豆子（已知底線）。",
-  "Your community's owners changed how it works: confirmed members no longer have a known floor, and go back to the credit they have earned.": "你社群的所有者更改了它的運作方式：已確認成員不再有已知底線，恢復為他們已賺取的信用額度。",
-  "Your community's owners changed how it works: confirmed members' known floor is now {floor} Beans.": "你社群的所有者更改了它的運作方式：已確認成員的已知底線現在是 {floor} 顆豆子。",
   "Your community's owners changed how it works: every message now arrives straight away.": "你社群的所有者更改了它的運作方式：現在每則訊息都直接送達。",
   "Your community's owners changed how it works: new accounts have limits for their first days.": "你社群的所有者更改了它的運作方式：新帳號前幾天有額度限制。",
   "Your community's owners changed how it works: new accounts no longer have limits for their first days.": "你社群的所有者更改了它的運作方式：新帳號前幾天不再有額度限制。",
@@ -1557,5 +1554,12 @@
   "Invalid cryptographic signature structure": "加密簽章結構無效",
   "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
     "other": "{name} 和另外 {n} 人給了你 {beans} 豆子的信用額度"
-  }
+  },
+  "Your community's owners changed how it works: confirmed members get a credit line of {floor} Bean now.|Your community's owners changed how it works: confirmed members get a credit line of {floor} Beans now.": {
+    "other": "你社群的所有者更改了它的運作方式：已確認成員現在可獲得 {floor} 顆豆子的信用額度。"
+  },
+  "Your community's owners changed how it works: confirmed members' credit line is now {floor} Bean.|Your community's owners changed how it works: confirmed members' credit line is now {floor} Beans.": {
+    "other": "你社群的所有者更改了它的運作方式：已確認成員的信用額度現為 {floor} 顆豆子。"
+  },
+  "Your community's owners changed how it works: confirmed members no longer get that credit line, and go back to the credit they have earned.": "你社群的所有者更改了它的運作方式：已確認成員不再獲得該信用額度，恢復為他們已賺取的信用額度。"
 }

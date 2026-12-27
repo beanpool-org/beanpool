@@ -874,9 +874,6 @@
   "Your community's owners changed how it works: any member can invite people again.": "コミュニティのオーナーが運営のしかたを変更しました：どのメンバーも再び人を招待できます。",
   "Your community's owners changed how it works: community votes are off; the moderators look after things.": "コミュニティのオーナーが運営のしかたを変更しました：コミュニティの投票はオフです。モデレーターが見守ります。",
   "Your community's owners changed how it works: community votes are on.": "コミュニティのオーナーが運営のしかたを変更しました：コミュニティの投票がオンになりました。",
-  "Your community's owners changed how it works: confirmed members can owe up to {floor} Beans now (the known floor).": "コミュニティのオーナーが運営のしかたを変更しました：確認済みメンバーは最大{floor}豆まで借りられるようになりました（既知の下限）。",
-  "Your community's owners changed how it works: confirmed members no longer have a known floor, and go back to the credit they have earned.": "コミュニティのオーナーが運営のしかたを変更しました：確認済みメンバーには既知の下限がなくなり、稼いだクレジットに戻ります。",
-  "Your community's owners changed how it works: confirmed members' known floor is now {floor} Beans.": "コミュニティのオーナーが運営のしかたを変更しました：確認済みメンバーの既知の下限は{floor}豆になりました。",
   "Your community's owners changed how it works: every message now arrives straight away.": "コミュニティのオーナーが運営のしかたを変更しました：すべてのメッセージがすぐに届くようになりました。",
   "Your community's owners changed how it works: new accounts have limits for their first days.": "コミュニティのオーナーが運営のしかたを変更しました：新しいアカウントには、最初の数日間は制限があります。",
   "Your community's owners changed how it works: new accounts no longer have limits for their first days.": "コミュニティのオーナーが運営のしかたを変更しました：新しいアカウントには、最初の数日間の制限がなくなりました。",
@@ -1557,5 +1554,12 @@
   "Invalid cryptographic signature structure": "暗号署名の構造が無効です",
   "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
     "other": "{name} とほか {n} 人があなたに {beans} 豆のクレジットを渡しました"
-  }
+  },
+  "Your community's owners changed how it works: confirmed members get a credit line of {floor} Bean now.|Your community's owners changed how it works: confirmed members get a credit line of {floor} Beans now.": {
+    "other": "コミュニティのオーナーが運営のしかたを変更しました：確認済みメンバーに{floor}豆の信用枠が付くようになりました。"
+  },
+  "Your community's owners changed how it works: confirmed members' credit line is now {floor} Bean.|Your community's owners changed how it works: confirmed members' credit line is now {floor} Beans.": {
+    "other": "コミュニティのオーナーが運営のしかたを変更しました：確認済みメンバーの信用枠は{floor}豆になりました。"
+  },
+  "Your community's owners changed how it works: confirmed members no longer get that credit line, and go back to the credit they have earned.": "コミュニティのオーナーが運営のしかたを変更しました：確認済みメンバーにはその信用枠がなくなり、稼いだクレジットに戻ります。"
 }

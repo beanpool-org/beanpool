@@ -1829,7 +1829,6 @@
   "Public key copied to clipboard.": "सार्वजनिक चाबी क्लिपबोर्ड पर कॉपी की गई।",
   "ACCOUNT & IDENTITY": "खाता और पहचान",
   "Re-run Setup": "सेटअप पुन: चलाएं",
-  "Update your name & photo, and how BeanPool works": "अपना नाम और फ़ोटो अपडेट करें, और जानें कि BeanPool कैसे काम करता है",
   "Account Protection": "खाता सुरक्षा",
   "Manage how you get back into your account": "प्रबंधित करें कि आप अपने खाते में वापस कैसे आएं",
   "The Pulse community feed": "द पल्स समुदाय फ़ीड",
@@ -7473,6 +7472,7 @@
   "Couldn't load more posts.": "और पोस्ट लोड नहीं हो सकीं।",
   "Phone or email": "फ़ोन या ईमेल",
   "🔍 Search": "🔍 खोजें",
+  "Update your name & photo": "अपना नाम और फ़ोटो बदलें",
   "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "BeanPool को इस फ़ोन से पूरी तरह हटाने के लिए, स्विच करें, फिर सेटिंग्स → {signOut} का उपयोग करें।",
   "Manage Blocked Members": "ब्लॉक किए गए सदस्यों का प्रबंधन करें",
   "🚫 Blocked Members": "🚫 ब्लॉक किए गए सदस्य"

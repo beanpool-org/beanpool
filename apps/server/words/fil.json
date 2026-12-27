@@ -880,9 +880,6 @@
   "Your community's owners changed how it works: any member can invite people again.": "Binago ng mga may-ari ng iyong komunidad kung paano ito gumagana: maaari nang mag-imbita muli ng mga tao ang sinumang miyembro.",
   "Your community's owners changed how it works: community votes are off; the moderators look after things.": "Binago ng mga may-ari ng iyong komunidad kung paano ito gumagana: naka-off ang mga botohan ng komunidad; ang mga moderator ang nangangalaga.",
   "Your community's owners changed how it works: community votes are on.": "Binago ng mga may-ari ng iyong komunidad kung paano ito gumagana: naka-on ang mga botohan ng komunidad.",
-  "Your community's owners changed how it works: confirmed members can owe up to {floor} Beans now (the known floor).": "Binago ng mga may-ari ng iyong komunidad kung paano ito gumagana: maaari nang magkautang ng hanggang {floor} Munggo ang mga nakumpirmang miyembro (ang known floor).",
-  "Your community's owners changed how it works: confirmed members no longer have a known floor, and go back to the credit they have earned.": "Binago ng mga may-ari ng iyong komunidad kung paano ito gumagana: wala nang known floor ang mga nakumpirmang miyembro, at babalik sila sa credit na kanilang nakamit.",
-  "Your community's owners changed how it works: confirmed members' known floor is now {floor} Beans.": "Binago ng mga may-ari ng iyong komunidad kung paano ito gumagana: ang known floor ng mga nakumpirmang miyembro ay {floor} Munggo na ngayon.",
   "Your community's owners changed how it works: every message now arrives straight away.": "Binago ng mga may-ari ng iyong komunidad kung paano ito gumagana: dumarating na agad ngayon ang bawat mensahe.",
   "Your community's owners changed how it works: new accounts have limits for their first days.": "Binago ng mga may-ari ng iyong komunidad kung paano ito gumagana: may mga limitasyon na ang mga bagong account sa kanilang unang mga araw.",
   "Your community's owners changed how it works: new accounts no longer have limits for their first days.": "Binago ng mga may-ari ng iyong komunidad kung paano ito gumagana: wala nang mga limitasyon ang mga bagong account sa kanilang unang mga araw.",
@@ -1581,5 +1578,14 @@
   "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
     "one": "Binigyan ka nina {name} at {n} pang iba ng {beans} munggo na credit",
     "other": "Binigyan ka nina {name} at {n} pang iba ng {beans} munggo na credit"
-  }
+  },
+  "Your community's owners changed how it works: confirmed members get a credit line of {floor} Bean now.|Your community's owners changed how it works: confirmed members get a credit line of {floor} Beans now.": {
+    "one": "Binago ng mga may-ari ng iyong komunidad kung paano ito gumagana: ang mga nakumpirmang miyembro ay may credit line na {floor} Munggo na.",
+    "other": "Binago ng mga may-ari ng iyong komunidad kung paano ito gumagana: ang mga nakumpirmang miyembro ay may credit line na {floor} Munggo na."
+  },
+  "Your community's owners changed how it works: confirmed members' credit line is now {floor} Bean.|Your community's owners changed how it works: confirmed members' credit line is now {floor} Beans.": {
+    "one": "Binago ng mga may-ari ng iyong komunidad kung paano ito gumagana: ang credit line ng mga nakumpirmang miyembro ay {floor} Munggo na.",
+    "other": "Binago ng mga may-ari ng iyong komunidad kung paano ito gumagana: ang credit line ng mga nakumpirmang miyembro ay {floor} Munggo na."
+  },
+  "Your community's owners changed how it works: confirmed members no longer get that credit line, and go back to the credit they have earned.": "Binago ng mga may-ari ng iyong komunidad kung paano ito gumagana: wala na ang credit line na iyon sa mga nakumpirmang miyembro, at babalik sila sa credit na kanilang nakamit."
 }

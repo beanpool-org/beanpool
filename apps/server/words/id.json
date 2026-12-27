@@ -874,9 +874,6 @@
   "Your community's owners changed how it works: any member can invite people again.": "Pemilik komunitasmu mengubah cara kerjanya: anggota mana pun dapat mengundang orang lagi.",
   "Your community's owners changed how it works: community votes are off; the moderators look after things.": "Pemilik komunitasmu mengubah cara kerjanya: suara komunitas dimatikan; para moderator yang mengurus.",
   "Your community's owners changed how it works: community votes are on.": "Pemilik komunitasmu mengubah cara kerjanya: suara komunitas dinyalakan.",
-  "Your community's owners changed how it works: confirmed members can owe up to {floor} Beans now (the known floor).": "Pemilik komunitasmu mengubah cara kerjanya: anggota terkonfirmasi kini dapat berutang sampai {floor} Kacang (batas bawah yang dikenal).",
-  "Your community's owners changed how it works: confirmed members no longer have a known floor, and go back to the credit they have earned.": "Pemilik komunitasmu mengubah cara kerjanya: anggota terkonfirmasi tidak lagi memiliki batas bawah yang dikenal, dan kembali ke kredit yang telah mereka peroleh.",
-  "Your community's owners changed how it works: confirmed members' known floor is now {floor} Beans.": "Pemilik komunitasmu mengubah cara kerjanya: batas bawah yang dikenal bagi anggota terkonfirmasi kini {floor} Kacang.",
   "Your community's owners changed how it works: every message now arrives straight away.": "Pemilik komunitasmu mengubah cara kerjanya: setiap pesan kini langsung sampai.",
   "Your community's owners changed how it works: new accounts have limits for their first days.": "Pemilik komunitasmu mengubah cara kerjanya: akun baru punya batasan untuk hari-hari pertamanya.",
   "Your community's owners changed how it works: new accounts no longer have limits for their first days.": "Pemilik komunitasmu mengubah cara kerjanya: akun baru tidak lagi punya batasan untuk hari-hari pertamanya.",
@@ -1557,5 +1554,12 @@
   "Invalid cryptographic signature structure": "Struktur tanda tangan kriptografi tidak valid",
   "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
     "other": "{name} dan {n} orang lainnya memberimu kredit {beans} kacang"
-  }
+  },
+  "Your community's owners changed how it works: confirmed members get a credit line of {floor} Bean now.|Your community's owners changed how it works: confirmed members get a credit line of {floor} Beans now.": {
+    "other": "Pemilik komunitasmu mengubah cara kerjanya: anggota terkonfirmasi kini mendapat batas kredit {floor} Kacang."
+  },
+  "Your community's owners changed how it works: confirmed members' credit line is now {floor} Bean.|Your community's owners changed how it works: confirmed members' credit line is now {floor} Beans.": {
+    "other": "Pemilik komunitasmu mengubah cara kerjanya: batas kredit anggota terkonfirmasi kini {floor} Kacang."
+  },
+  "Your community's owners changed how it works: confirmed members no longer get that credit line, and go back to the credit they have earned.": "Pemilik komunitasmu mengubah cara kerjanya: anggota terkonfirmasi tidak lagi mendapat batas kredit itu, dan kembali ke kredit yang telah mereka peroleh."
 }

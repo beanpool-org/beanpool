@@ -892,9 +892,6 @@
   "Your community's owners changed how it works: any member can invite people again.": "Владельцы вашего сообщества изменили его работу: любой участник снова может приглашать людей.",
   "Your community's owners changed how it works: community votes are off; the moderators look after things.": "Владельцы вашего сообщества изменили его работу: голосования сообщества выключены; за порядком следят модераторы.",
   "Your community's owners changed how it works: community votes are on.": "Владельцы вашего сообщества изменили его работу: голосования сообщества включены.",
-  "Your community's owners changed how it works: confirmed members can owe up to {floor} Beans now (the known floor).": "Владельцы вашего сообщества изменили его работу: подтверждённые участники теперь могут быть должны до {floor} бобов (известный минимум).",
-  "Your community's owners changed how it works: confirmed members no longer have a known floor, and go back to the credit they have earned.": "Владельцы вашего сообщества изменили его работу: у подтверждённых участников больше нет известного минимума, и они возвращаются к заработанному кредиту.",
-  "Your community's owners changed how it works: confirmed members' known floor is now {floor} Beans.": "Владельцы вашего сообщества изменили его работу: известный минимум подтверждённых участников теперь {floor} бобов.",
   "Your community's owners changed how it works: every message now arrives straight away.": "Владельцы вашего сообщества изменили его работу: каждое сообщение теперь приходит сразу.",
   "Your community's owners changed how it works: new accounts have limits for their first days.": "Владельцы вашего сообщества изменили его работу: у новых аккаунтов есть ограничения в первые дни.",
   "Your community's owners changed how it works: new accounts no longer have limits for their first days.": "Владельцы вашего сообщества изменили его работу: у новых аккаунтов больше нет ограничений в первые дни.",
@@ -1629,5 +1626,18 @@
     "few": "Вы получили {beans} бобов кредита от {name} и ещё {n} человек",
     "many": "Вы получили {beans} бобов кредита от {name} и ещё {n} человек",
     "other": "Вы получили {beans} бобов кредита от {name} и ещё {n} человека"
-  }
+  },
+  "Your community's owners changed how it works: confirmed members get a credit line of {floor} Bean now.|Your community's owners changed how it works: confirmed members get a credit line of {floor} Beans now.": {
+    "one": "Владельцы вашего сообщества изменили его работу: подтверждённые участники теперь получают кредитную линию {floor} боб.",
+    "few": "Владельцы вашего сообщества изменили его работу: подтверждённые участники теперь получают кредитную линию {floor} боба.",
+    "many": "Владельцы вашего сообщества изменили его работу: подтверждённые участники теперь получают кредитную линию {floor} бобов.",
+    "other": "Владельцы вашего сообщества изменили его работу: подтверждённые участники теперь получают кредитную линию {floor} бобов."
+  },
+  "Your community's owners changed how it works: confirmed members' credit line is now {floor} Bean.|Your community's owners changed how it works: confirmed members' credit line is now {floor} Beans.": {
+    "one": "Владельцы вашего сообщества изменили его работу: кредитная линия подтверждённых участников теперь {floor} боб.",
+    "few": "Владельцы вашего сообщества изменили его работу: кредитная линия подтверждённых участников теперь {floor} боба.",
+    "many": "Владельцы вашего сообщества изменили его работу: кредитная линия подтверждённых участников теперь {floor} бобов.",
+    "other": "Владельцы вашего сообщества изменили его работу: кредитная линия подтверждённых участников теперь {floor} бобов."
+  },
+  "Your community's owners changed how it works: confirmed members no longer get that credit line, and go back to the credit they have earned.": "Владельцы вашего сообщества изменили его работу: подтверждённые участники больше не получают эту кредитную линию и возвращаются к заработанному кредиту."
 }

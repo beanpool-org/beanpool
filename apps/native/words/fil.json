@@ -1827,7 +1827,6 @@
   "Public key copied to clipboard.": "Nakopya ang pampublikong susi sa clipboard.",
   "ACCOUNT & IDENTITY": "ACCOUNT AT PAGKAKAKILANLAN",
   "Re-run Setup": "Muling Patakbuhin ang Setup",
-  "Update your name & photo, and how BeanPool works": "I-update ang iyong pangalan at larawan, at alamin kung paano gumagana ang BeanPool",
   "Account Protection": "Proteksyon ng Account",
   "Manage how you get back into your account": "Pamahalaan kung paano ka makakabalik sa iyong account",
   "The Pulse community feed": "Ang feed ng komunidad ng Pulse",
@@ -7469,6 +7468,7 @@
   "Couldn't load more posts.": "Hindi ma-load ang iba pang mga post.",
   "Phone or email": "Telepono o email",
   "🔍 Search": "🔍 Maghanap",
+  "Update your name & photo": "I-update ang pangalan at litrato mo",
   "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "Para ganap na alisin ang BeanPool sa teleponong ito, lumipat, pagkatapos ay gamitin ang Mga Setting → {signOut}.",
   "Manage Blocked Members": "Pamahalaan ang mga Naka-block na Miyembro",
   "🚫 Blocked Members": "🚫 Mga Naka-block na Miyembro"

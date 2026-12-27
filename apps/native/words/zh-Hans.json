@@ -1738,7 +1738,6 @@
   "Public key copied to clipboard.": "公钥已复制到剪贴板。",
   "ACCOUNT & IDENTITY": "账户与身份",
   "Re-run Setup": "重新运行设置",
-  "Update your name & photo, and how BeanPool works": "更新你的姓名和照片，以及 BeanPool 的运行方式",
   "Account Protection": "账户保护",
   "Manage how you get back into your account": "管理恢复并进入账户的方式",
   "The Pulse community feed": "动态社区动态",
@@ -7185,6 +7184,7 @@
   "Couldn't load more posts.": "无法加载更多帖子。",
   "Phone or email": "电话或电子邮件",
   "🔍 Search": "🔍 搜索",
+  "Update your name & photo": "更新你的名字和照片",
   "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "若要从此手机上彻底移除 BeanPool，请先切换社区，然后前往“设置”→“{signOut}”。",
   "Manage Blocked Members": "管理已屏蔽成员",
   "🚫 Blocked Members": "🚫 已屏蔽成员"

@@ -52,6 +52,7 @@ import { GIFT_THANKED_EVENT, useGiftIdeas } from '../../components/GiftSheets';
 import { readPricingGuide } from '../../utils/starter-offers';
 import { CardSettingsSheet } from '../../components/home/CardSettingsSheet';
 import { CommunityShapeSheet } from '../../components/CommunityShapeSheet';
+import { HowBeansSheet } from '../../components/HowBeansSheet';
 import { FindCommunityBody } from '../../components/home/FindCommunityBody';
 import { LookAroundCard } from '../../components/LookAroundCard';
 import { lookingAroundHere } from '../../utils/look-around';
@@ -239,6 +240,8 @@ export default function HomeScreen() {
     const [local, setLocal] = useState<LocalNeeds | null>(null);
     const [menuFor, setMenuFor] = useState<HomeCardInstance | null>(null);
     const [shapeSheetOpen, setShapeSheetOpen] = useState(false);
+    // How Beans work (DESIGN-money-words §2.5): opened from the welcome tile's Beans line only.
+    const [howBeansOpen, setHowBeansOpen] = useState(false);
     // Arrange (DESIGN-home-arrange-in-place-fable.md): Home itself, its cards carrying their arrows and gone quiet.
     const [arranging, setArranging] = useState(false);
     /** The Home from before a Reset, while its "Home is back to how it started. Undo" line is up (§3); null: no line. */
@@ -1554,6 +1557,7 @@ export default function HomeScreen() {
                         }}
                         // Got it (and the band's ×) writes the tour record 'skipped': the record 1.4.7's Not now writes.
                         onGotIt={() => { closeTour(); void tourEnd('skipped'); }}
+                        onHowBeans={() => setHowBeansOpen(true)}
                     />
                 );
             }
@@ -2106,6 +2110,7 @@ export default function HomeScreen() {
                     visible={shapeSheetOpen}
                     onClose={() => setShapeSheetOpen(false)}
                 />
+                <HowBeansSheet visible={howBeansOpen} deals={answer?.features.escrow !== false} colors={colors} onClose={() => setHowBeansOpen(false)} />
                 {/* A member's first local community: bring their global listings (utils/bring-listings.ts). Then, with
                     nothing more on it, the listing they asked to join from (utils/listing-after-join.ts), once. */}
                 {!lookingAround && <BringListingsSheet onQuiet={openListingAfterJoin} />}

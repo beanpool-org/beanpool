@@ -3114,11 +3114,11 @@
     "other": "Σε εποχική παύση. Το πιστωτικό όριο παραμένει σε {n} φασόλια."
   },
   "Listings are paused and cannot be bought right now.": "Οι καταχωρίσεις βρίσκονται σε παύση και δεν μπορούν να αγοραστούν αυτή τη στιγμή.",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "Η εκκαθάριση επιστρέφει {amount} φασόλια στα Κοινά, αποδεσμεύει {n} συνεργάτη και κλείνει οριστικά το {name}. Οποιοσδήποτε συνεργάτης μπορεί να το σταματήσει για τις επόμενες 7 ημέρες.",
     "other": "Η εκκαθάριση επιστρέφει {amount} φασόλια στα Κοινά, αποδεσμεύει {n} συνεργάτες και κλείνει οριστικά το {name}. Οποιοσδήποτε συνεργάτης μπορεί να το σταματήσει για τις επόμενες 7 ημέρες."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "Η εκκαθάριση επιστρέφει {amount} φασόλια στα Κοινά, αποδεσμεύει {n} υπεύθυνο και κλείνει οριστικά το {name}. Οποιοσδήποτε υπεύθυνος μπορεί να το σταματήσει για τις επόμενες 7 ημέρες.",
     "other": "Η εκκαθάριση επιστρέφει {amount} φασόλια στα Κοινά, αποδεσμεύει {n} υπευθύνους και κλείνει οριστικά το {name}. Οποιοσδήποτε υπεύθυνος μπορεί να το σταματήσει για τις επόμενες 7 ημέρες."
   },
@@ -3126,11 +3126,11 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Δεν είναι δυνατή η εκκαθάριση εγχειρήματος με έλλειμμα ({amount} 🫘). Το χρέος πρέπει πρώτα να διευθετηθεί ή να διαγραφεί.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "Η ακύρωση της εκκαθάρισης επαναφέρει αμέσως το {name} σε ενεργή κατάσταση. Οι συνεργάτες παραμένουν ορισμένοι και οι καταχωρίσεις μπορούν να συνεχιστούν.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "Η ακύρωση της εκκαθάρισης επαναφέρει αμέσως το {name} σε ενεργή κατάσταση. Οι υπεύθυνοι παραμένουν ορισμένοι και οι καταχωρίσεις μπορούν να συνεχιστούν.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "Η 7ήμερη περίοδος χάριτος παρήλθε. Η οριστικοποίηση μεταφέρει {n} φασόλι στα Κοινά, αποδεσμεύει όλους τους συνεργάτες και κλείνει οριστικά το {name}.",
     "other": "Η 7ήμερη περίοδος χάριτος παρήλθε. Η οριστικοποίηση μεταφέρει {n} φασόλια στα Κοινά, αποδεσμεύει όλους τους συνεργάτες και κλείνει οριστικά το {name}."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "Η 7ήμερη περίοδος χάριτος παρήλθε. Η οριστικοποίηση μεταφέρει {n} φασόλι στα Κοινά, αποδεσμεύει όλους τους υπευθύνους και κλείνει οριστικά το {name}.",
     "other": "Η 7ήμερη περίοδος χάριτος παρήλθε. Η οριστικοποίηση μεταφέρει {n} φασόλια στα Κοινά, αποδεσμεύει όλους τους υπευθύνους και κλείνει οριστικά το {name}."
   },
@@ -6110,7 +6110,10 @@
   "{zone} (chosen)": "{zone} (επιλεγμένο)",
   "…more\u0004shows the rest of a long message": "…περισσότερα",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Με απενεργοποιημένα τα φασόλια, δεν μπορείς να ολοκληρώσεις συναλλαγή εδώ, οπότε δεν μπορείς να προτείνεις. Μπορούν οι διαχειριστές του διακομιστή.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Το ανέλαβες στις {date} · {n} φασόλια σε καταπίστευμα",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ Το ανέλαβες στις {date} · {n} φασόλι σε καταπίστευμα",
+    "other": "✅ Το ανέλαβες στις {date} · {n} φασόλια σε καταπίστευμα"
+  },
   "✅ You took this up on {date}": "✅ Το ανέλαβες στις {date}",
   "👥 Your community's admins": "👥 Οι διαχειριστές της κοινότητάς σου",
   "💻 Scan from a browser": "💻 Σάρωση από πρόγραμμα περιήγησης",

@@ -3312,20 +3312,20 @@
     "other": "Tạm dừng theo mùa. Tín dụng được giữ ở mức {n} đậu."
   },
   "Listings are paused and cannot be bought right now.": "Các tin đăng đang tạm dừng và hiện không thể mua.",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "Giải thể sẽ hoàn trả {amount} đậu về Commons, giải phóng {n} cộng tác viên, và đóng {name} vĩnh viễn. Bất kỳ cộng tác viên nào cũng có thể dừng việc này trong vòng 7 ngày tới."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "other": "Giải thể sẽ hoàn trả {amount} đậu về Commons, giải phóng {n} người quản lý, và đóng {name} vĩnh viễn. Bất kỳ người quản lý nào cũng có thể dừng việc này trong vòng 7 ngày tới."
   },
   "Cannot wind up a project in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Không thể giải thể dự án đang thâm hụt ({amount} 🫘). Khoản nợ phải được giải quyết hoặc xóa nợ trước.",
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Không thể giải thể doanh nghiệp đang thâm hụt ({amount} 🫘). Khoản nợ phải được giải quyết hoặc xóa nợ trước.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "Hủy giải thể sẽ khôi phục trạng thái hoạt động của {name} ngay lập tức. Các cộng tác viên vẫn giữ nguyên vị trí và tin đăng có thể tiếp tục hoạt động.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "Hủy giải thể sẽ khôi phục trạng thái hoạt động của {name} ngay lập tức. Các người quản lý vẫn giữ nguyên vị trí và tin đăng có thể tiếp tục hoạt động.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "other": "Thời gian ân hạn 7 ngày đã kết thúc. Việc hoàn tất sẽ chuyển {n} đậu vào Commons, giải phóng tất cả cộng tác viên và đóng {name} vĩnh viễn."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "other": "Thời gian ân hạn 7 ngày đã kết thúc. Việc hoàn tất sẽ chuyển {n} đậu vào Commons, giải phóng tất cả người quản lý và đóng {name} vĩnh viễn."
   },
   "Project closed permanently.": "Dự án đã đóng vĩnh viễn.",
@@ -5898,7 +5898,9 @@
   "{zone} (chosen)": "{zone} (đã chọn)",
   "…more\u0004shows the rest of a long message": "…xem thêm",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Khi Đậu bị tắt, bạn không thể hoàn tất một giao dịch ở đây, nên bạn không thể đề xuất. Quản trị viên máy chủ thì có thể.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Bạn đã nhận việc này vào {date} · {n} Đậu đang giữ ủy thác",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "other": "✅ Bạn đã nhận việc này vào {date} · {n} Đậu đang giữ ủy thác"
+  },
   "✅ You took this up on {date}": "✅ Bạn đã nhận việc này vào {date}",
   "👥 Your community's admins": "👥 Các quản trị viên của cộng đồng bạn",
   "💻 Scan from a browser": "💻 Quét từ trình duyệt",

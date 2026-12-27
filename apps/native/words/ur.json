@@ -3441,11 +3441,11 @@
     "other": "موسم کے لیے موقوف۔ کریڈٹ {n} پھلیوں پر برقرار ہے۔"
   },
   "Listings are paused and cannot be bought right now.": "لسٹنگز موقوف ہیں اور فی الحال خریدی نہیں جا سکتیں۔",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "ختم کرنے سے کامنز کو {amount} پھلیاں واپس مل جاتی ہیں، {n} معاون کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی معاون اسے روک سکتا ہے۔",
     "other": "ختم کرنے سے کامنز کو {amount} پھلیاں واپس مل جاتی ہیں، {n} معاونین کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی معاون اسے روک سکتا ہے۔"
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "ختم کرنے سے کامنز کو {amount} پھلیاں واپس مل جاتی ہیں، {n} نگران کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی نگران اسے روک سکتا ہے۔",
     "other": "ختم کرنے سے کامنز کو {amount} پھلیاں واپس مل جاتی ہیں، {n} نگرانوں کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی نگران اسے روک سکتا ہے۔"
   },
@@ -3453,11 +3453,11 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "خسارے میں موجود انٹرپرائز ({amount} 🫘) کو ختم نہیں کیا جا سکتا۔ قرض پہلے ادا یا معاف کیا جانا چاہیے۔",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "ختم کرنے کا عمل منسوخ کرنے سے {name} فوری طور پر فعال حالت میں بحال ہو جاتا ہے۔ معاونین مقرر رہتے ہیں اور لسٹنگز دوبارہ شروع ہو سکتی ہیں۔",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "ختم کرنے کا عمل منسوخ کرنے سے {name} فوری طور پر فعال حالت میں بحال ہو جاتا ہے۔ نگران مقرر رہتے ہیں اور لسٹنگز دوبارہ شروع ہو سکتی ہیں۔",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "7 دن کی رعایتی مدت ختم ہو چکی ہے۔ حتمی شکل دینے سے {n} پھلی کامنز کو منتقل ہو جاتی ہے، تمام معاونین فارغ ہو جاتے ہیں، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔",
     "other": "7 دن کی رعایتی مدت ختم ہو چکی ہے۔ حتمی شکل دینے سے {n} پھلیاں کامنز کو منتقل ہو جاتی ہیں، تمام معاونین فارغ ہو جاتے ہیں، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔"
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "7 دن کی رعایتی مدت ختم ہو چکی ہے۔ حتمی شکل دینے سے {n} پھلی کامنز کو منتقل ہو جاتی ہے، تمام نگران فارغ ہو جاتے ہیں، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔",
     "other": "7 دن کی رعایتی مدت ختم ہو چکی ہے۔ حتمی شکل دینے سے {n} پھلیاں کامنز کو منتقل ہو جاتی ہیں، تمام نگران فارغ ہو جاتے ہیں، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔"
   },
@@ -6110,7 +6110,10 @@
   "{zone} (chosen)": "{zone} (منتخب)",
   "…more\u0004shows the rest of a long message": "…مزید",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ پھلیاں بند ہونے کی صورت میں آپ یہاں تبادلہ مکمل نہیں کر سکتے، اس لیے تجویز نہیں دے سکتے۔ نوڈ کے ایڈمنز دے سکتے ہیں۔",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ آپ نے یہ {date} کو لیا · {n} پھلیاں امانت میں محفوظ",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ آپ نے یہ {date} کو لیا · {n} پھلی امانت میں محفوظ",
+    "other": "✅ آپ نے یہ {date} کو لیا · {n} پھلیاں امانت میں محفوظ"
+  },
   "✅ You took this up on {date}": "✅ آپ نے یہ {date} کو لیا",
   "👥 Your community's admins": "👥 آپ کی کمیونٹی کے ایڈمنز",
   "💻 Scan from a browser": "💻 براؤزر سے اسکین کریں",

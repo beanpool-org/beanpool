@@ -739,11 +739,15 @@
   "Your first week": "最初の1週間",
   "🤝 IN TRUST": "🤝 預かり中",
   "✋ ASKED": "✋ 依頼中",
-  "{name} · {n} Beans held · since {date}": "{name} · {n}豆を預かり中 · {date}から",
+  "{name} · {n} Bean held · since {date}|{name} · {n} Beans held · since {date}": {
+    "other": "{name} · {n}豆を預かり中 · {date}から"
+  },
   "{name} · no Beans held · since {date}": "{name} · 預かり中の豆なし · {date}から",
   "Deals under way: {n}": "進行中の取引: {n}",
   "You act for {name} here.": "ここでは{name}として操作します。",
-  "You're helping with this · {n} Beans held for you": "あなたが手伝っています · あなたのために{n}豆を預かり中",
+  "You're helping with this · {n} Bean held for you|You're helping with this · {n} Beans held for you": {
+    "other": "あなたが手伝っています · あなたのために{n}豆を預かり中"
+  },
   "You're helping with this · no Beans held": "あなたが手伝っています · 預かり中の豆なし",
   "You offered to help · waiting on {name}": "手伝いを申し出ました · {name}の返事待ち",
   "You asked to borrow it · nothing is held until {name} says yes": "借りたいと申し込みました · {name}が承諾するまで何も預かりません",
@@ -3099,7 +3103,9 @@
     "other": "1キロ{price}豆で{n}キロ、合計{total}豆です。"
   },
   "Buy for {enterprise}": "{enterprise}のために購入",
-  "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": "{stall}が{seller}に「{title}」{count}点分として{n}豆を支払います。{seller}は{net}豆を受け取り、{fee}豆はコモンズに入ります。BeanPoolが動かすのは豆だけです。現金のやり取りはあなたと購入者の間で行ってください。",
+  "{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Bean goes to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.|{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": {
+    "other": "{stall}が{seller}に「{title}」{count}点分として{total}を支払います。{seller}は{net}を受け取り、{fee}豆はコモンズに入ります。BeanPoolが動かすのは豆だけです。現金のやり取りはあなたと購入者の間で行ってください。"
+  },
   "An enterprise can take up only an Offer priced for each one.": "事業体が引き受けられるのは、1つずつ価格が設定された提供だけです。",
   "That sale was cancelled, so nothing more was paid.": "その取引はキャンセルされたため、追加の支払いは行われませんでした。",
   "This Offer is no longer on the board, so nothing was paid.": "この提供はもう掲示板にないため、支払われませんでした。",
@@ -3234,7 +3240,9 @@
   "Clear": "消去",
   "Back": "戻る",
   "Pay now": "今すぐ支払う",
-  "This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand.": "これは{seller}に今すぐ支払います：{seller}は{net}豆を受け取り、{fee}豆はコモンズに入ります。品物を手にしてから使ってください。",
+  "This pays {seller} straight away: they get {net} and {fee} Bean goes to the Commons, so use it only with the goods in hand.|This pays {seller} straight away: they get {net} and {fee} Beans go to the Commons, so use it only with the goods in hand.": {
+    "other": "これは{seller}に今すぐ支払います：{seller}は{net}を受け取り、{fee}豆はコモンズに入ります。品物を手にしてから使ってください。"
+  },
   "Pay now is only for an Offer priced for each one. Take this one up and release it once you have what you paid for.": "「今すぐ支払う」は、1つずつ価格が設定された提供専用です。こちらは通常どおり引き受け、支払ったものを受け取ったら解放してください。",
   "You already have a deal under way on this Offer. Release it from Your deals once you have what you paid for.": "この提供ではすでに進行中の取引があります。支払ったものを受け取ったら、あなたの取引から解放してください。",
   "Pay now didn’t go through, so nothing was paid.": "「今すぐ支払う」は完了しなかったため、何も支払われませんでした。",

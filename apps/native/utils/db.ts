@@ -1860,7 +1860,7 @@ function formatSystemMessage(
     // The node's escrow lines carry the figure as whole hundredths (TypedMessagePayload amount_c); anything else, no figure.
     // Plain ASCII ("49.25"): this English is matched by utils/chat-line-words.ts, which writes the figure in the member's language.
     const amount = isHundredths(meta?.amount_c) && meta.amount_c > 0 ? hundredthsAsDecimalText(meta.amount_c) : '';
-    const beansStr = amount ? `${amount} Beans` : 'Beans';
+    const beansStr = amount ? `${amount} ${amount === '1' ? 'Bean' : 'Beans'}` : 'Beans';
 
     if (systemType === 'ESCROW_FUNDED') {
         // The node writes this line for a free deal too: nothing is held. Core's sentence, put in the member's language by chat-line-words.ts.
@@ -1899,9 +1899,9 @@ function formatSystemMessage(
         txt = txt.replace(/Payment of R(\d+) released to the provider\./g, (_: string, amt: string) => {
             const sellerPubkey = meta?.sellerPubkey || fallbackInfo.latestTxSeller || (fallbackInfo.postType === 'offer' ? fallbackInfo.postAuthor : null);
             const isSeller = myPubkey && sellerPubkey && myPubkey === sellerPubkey;
-            return `Payment of ${amt} Beans released to ${isSeller ? 'you' : 'the provider'}.`;
+            return `Payment of ${amt} ${amt === '1' ? 'Bean' : 'Beans'} released to ${isSeller ? 'you' : 'the provider'}.`;
         });
-        txt = txt.replace(/R(\d+) has been placed in escrow\./g, '$1 Beans held in trust.');
+        txt = txt.replace(/R(\d+) has been placed in escrow\./g, (_: string, amt: string) => `${amt} ${amt === '1' ? 'Bean' : 'Beans'} held in trust.`);
     }
     return txt;
 }

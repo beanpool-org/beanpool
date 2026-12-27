@@ -3441,11 +3441,11 @@
     "other": "Pausado para a temporada. Crédito mantido em {n} feijões."
   },
   "Listings are paused and cannot be bought right now.": "Os anúncios estão pausados e não podem ser comprados no momento.",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "O encerramento devolve {amount} feijões aos Bens comuns, libera {n} colaborador e fecha {name} permanentemente. Qualquer colaborador pode interromper isso nos próximos 7 dias.",
     "other": "O encerramento devolve {amount} feijões aos Bens comuns, libera {n} colaboradores e fecha {name} permanentemente. Qualquer colaborador pode interromper isso nos próximos 7 dias."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "O encerramento devolve {amount} feijões aos Bens comuns, libera {n} custódio e fecha {name} permanentemente. Qualquer custódio pode interromper isso nos próximos 7 dias.",
     "other": "O encerramento devolve {amount} feijões aos Bens comuns, libera {n} custódios e fecha {name} permanentemente. Qualquer custódio pode interromper isso nos próximos 7 dias."
   },
@@ -3453,11 +3453,11 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Não é possível encerrar um empreendimento em déficit ({amount} 🫘). A dívida deve ser quitada ou perdoada primeiro.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "Cancelar o encerramento restaura {name} para o status ativo imediatamente. Os colaboradores permanecem nomeados e os anúncios podem continuar.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "Cancelar o encerramento restaura {name} para o status ativo imediatamente. Os custódios permanecem nomeados e os anúncios podem continuar.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "O período de carência de 7 dias expirou. A finalização transfere {n} feijão para os Bens comuns, libera todos os colaboradores e fecha {name} em definitivo.",
     "other": "O período de carência de 7 dias expirou. A finalização transfere {n} feijões para os Bens comuns, libera todos os colaboradores e fecha {name} em definitivo."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "O período de carência de 7 dias expirou. A finalização transfere {n} feijão para os Bens comuns, libera todos os custódios e fecha {name} em definitivo.",
     "other": "O período de carência de 7 dias expirou. A finalização transfere {n} feijões para os Bens comuns, libera todos os custódios e fecha {name} em definitivo."
   },
@@ -6110,7 +6110,10 @@
   "{zone} (chosen)": "{zone} (escolhida)",
   "…more\u0004shows the rest of a long message": "…mais",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Com os feijões desativados, você não pode concluir uma troca aqui, então não pode propor. Os administradores do nó podem.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Você aceitou isto em {date} · {n} feijões retidos em custódia",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ Você aceitou isto em {date} · {n} feijão retido em custódia",
+    "other": "✅ Você aceitou isto em {date} · {n} feijões retidos em custódia"
+  },
   "✅ You took this up on {date}": "✅ Você aceitou isto em {date}",
   "👥 Your community's admins": "👥 Administração da sua comunidade",
   "💻 Scan from a browser": "💻 Escanear de um navegador",

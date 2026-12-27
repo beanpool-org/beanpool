@@ -739,11 +739,15 @@
   "Your first week": "你的第一周",
   "🤝 IN TRUST": "🤝 托管中",
   "✋ ASKED": "✋ 已申请",
-  "{name} · {n} Beans held · since {date}": "{name} · 托管 {n} 豆子 · 自 {date}",
+  "{name} · {n} Bean held · since {date}|{name} · {n} Beans held · since {date}": {
+    "other": "{name} · 托管 {n} 豆子 · 自 {date}"
+  },
   "{name} · no Beans held · since {date}": "{name} · 未托管豆子 · 自 {date}",
   "Deals under way: {n}": "进行中的交易：{n}",
   "You act for {name} here.": "你在这里代表 {name} 操作。",
-  "You're helping with this · {n} Beans held for you": "你在帮忙 · 为你托管 {n} 豆子",
+  "You're helping with this · {n} Bean held for you|You're helping with this · {n} Beans held for you": {
+    "other": "你在帮忙 · 为你托管 {n} 豆子"
+  },
   "You're helping with this · no Beans held": "你在帮忙 · 未托管豆子",
   "You offered to help · waiting on {name}": "你提出了帮忙 · 等待 {name}",
   "You asked to borrow it · nothing is held until {name} says yes": "你申请借用 · 在 {name} 同意前不托管任何东西",
@@ -3099,7 +3103,9 @@
     "other": "{n} 公斤，每公斤 {price} 豆子，共计 {total} 豆子。"
   },
   "Buy for {enterprise}": "为 {enterprise} 购买",
-  "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": "{stall} 向 {seller} 支付 {n} 豆子购买 {count} 份“{title}”。{seller} 获得 {net} 豆子；{fee} 豆子转入公共资金池。BeanPool 仅流转豆子。任何现金结算均在买卖双方之间自行处理。",
+  "{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Bean goes to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.|{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": {
+    "other": "{stall} 向 {seller} 支付 {total}购买 {count} 份“{title}”。{seller} 获得 {net}；{fee} 豆子转入公共资金池。BeanPool 仅流转豆子。任何现金结算均在买卖双方之间自行处理。"
+  },
   "An enterprise can take up only an Offer priced for each one.": "企业只能接受按单件计价的提供。",
   "That sale was cancelled, so nothing more was paid.": "该笔交易已取消，因此未再支付任何款项。",
   "This Offer is no longer on the board, so nothing was paid.": "此提供已不在列表中，因此未支付任何款项。",
@@ -3234,7 +3240,9 @@
   "Clear": "清除",
   "Back": "返回",
   "Pay now": "立即支付",
-  "This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand.": "这将立即向 {seller} 付款：对方获得 {net} 豆子，{fee} 豆子转入公共资金池，因此请在拿到物品后再使用。",
+  "This pays {seller} straight away: they get {net} and {fee} Bean goes to the Commons, so use it only with the goods in hand.|This pays {seller} straight away: they get {net} and {fee} Beans go to the Commons, so use it only with the goods in hand.": {
+    "other": "这将立即向 {seller} 付款：对方获得 {net}，{fee} 豆子转入公共资金池，因此请在拿到物品后再使用。"
+  },
   "Pay now is only for an Offer priced for each one. Take this one up and release it once you have what you paid for.": "“立即支付”仅适用于按单件计价的提供。请先接下此提供，并在收到物品或服务后释放款项。",
   "You already have a deal under way on this Offer. Release it from Your deals once you have what you paid for.": "你对此提供已有一笔进行中的交易。收到所购物品或服务后，请在“你的交易”中释放款项。",
   "Pay now didn’t go through, so nothing was paid.": "“立即支付”未成功，因此未支付任何款项。",

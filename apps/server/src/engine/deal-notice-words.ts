@@ -12,14 +12,16 @@ import type { EscrowDisputeAction } from './escrow.js';
 /** A chat line's data and sendPushNotification's may leave the figure out; formatHundredths then writes its dash. */
 type Amount = number | undefined;
 
-const beans = (amount_c: Amount): string => `${formatHundredths(amount_c, 'en')} Beans`;
+/** Exactly one Bean is "1 Bean", and it "is" held: the only figure English says in the singular. */
+const beans = (amount_c: Amount): string => `${formatHundredths(amount_c, 'en')} ${amount_c === 100 ? 'Bean' : 'Beans'}`;
+const beansAreHeld = (amount_c: Amount): string => `${beans(amount_c)} ${amount_c === 100 ? 'is' : 'are'} held in trust`;
 /** Known to be free: a caller that knows no amount gets the words of a deal in Beans. */
 const isFree = (amount_c: Amount): boolean => amount_c === 0;
 
 export const dealNotice = {
     /** An Offer taken up at once: what its price did. */
     accepted: (who: string, title: string, amount_c: Amount): string =>
-        `${who} accepted "${title}". ${isFree(amount_c) ? 'It is free, so no Beans move.' : `${beans(amount_c)} are held in trust.`}`,
+        `${who} accepted "${title}". ${isFree(amount_c) ? 'It is free, so no Beans move.' : `${beansAreHeld(amount_c)}.`}`,
     /** `amount_c`: what the deal held. `paid_c`: what reached the seller, after the fee (0 too where a few cents an hour were confirmed for minutes). */
     released: (title: string, amount_c: Amount, paid_c: Amount): string => (isFree(amount_c)
         ? `The deal for "${title}" is done. It was free, so no Beans moved.`
@@ -33,7 +35,7 @@ export const dealNotice = {
         : `Dispute arbitrated by ${by}: ${ruledBeans(action)} for "${title}"`),
     /** The two of state-engine.ts sendPushNotification, which knows a line's amount only. */
     held: (title: string, amount_c: Amount): string => (isFree(amount_c)
-        ? `The deal for "${title}" is under way. It is free, so no Beans move.` : `${beans(amount_c)} are held in trust for "${title}"`),
+        ? `The deal for "${title}" is under way. It is free, so no Beans move.` : `${beansAreHeld(amount_c)} for "${title}"`),
     paidOut: (title: string, paid_c: Amount): string => (isFree(paid_c) ? `The deal for "${title}" is done.` : `Payment of ${beans(paid_c)} released for "${title}"`),
     /** The buyer's nudge about a deal still open after `days` (a loan has its own: state-engine.ts loanNudgeBody). */
     stillOpen: (title: string | null | undefined, days: number, amount_c: Amount): string =>

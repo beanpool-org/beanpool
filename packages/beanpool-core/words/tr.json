@@ -776,11 +776,17 @@
   "Your first week": "İlk haftan",
   "🤝 IN TRUST": "🤝 GÜVENCEDE",
   "✋ ASKED": "✋ İSTENDİ",
-  "{name} · {n} Beans held · since {date}": "{name} · {n} Fasulye tutuluyor · {date} tarihinden beri",
+  "{name} · {n} Bean held · since {date}|{name} · {n} Beans held · since {date}": {
+    "one": "{name} · {n} Fasulye tutuluyor · {date} tarihinden beri",
+    "other": "{name} · {n} Fasulye tutuluyor · {date} tarihinden beri"
+  },
   "{name} · no Beans held · since {date}": "{name} · tutulan Fasulye yok · {date} tarihinden beri",
   "Deals under way: {n}": "Süren anlaşmalar: {n}",
   "You act for {name} here.": "Burada {name} adına hareket ediyorsunuz.",
-  "You're helping with this · {n} Beans held for you": "Buna yardım ediyorsunuz · sizin için {n} Fasulye tutuluyor",
+  "You're helping with this · {n} Bean held for you|You're helping with this · {n} Beans held for you": {
+    "one": "Buna yardım ediyorsunuz · sizin için {n} Fasulye tutuluyor",
+    "other": "Buna yardım ediyorsunuz · sizin için {n} Fasulye tutuluyor"
+  },
   "You're helping with this · no Beans held": "Buna yardım ediyorsunuz · tutulan Fasulye yok",
   "You offered to help · waiting on {name}": "Yardım teklif ettiniz · {name} bekleniyor",
   "You asked to borrow it · nothing is held until {name} says yes": "Ödünç istediniz · {name} kabul edene kadar hiçbir şey tutulmaz",
@@ -3252,7 +3258,10 @@
     "other": "Kilosu {price} Fasulyeden {n} kilo toplam {total} Fasulye eder."
   },
   "Buy for {enterprise}": "{enterprise} için satın al",
-  "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": "{stall}, {count} adet “{title}” için {seller} kişisine {n} Fasulye öder. {seller} {net} Fasulye alır; {fee} Fasulye Ortak Alan'a gider. BeanPool yalnızca Fasulye aktarır. Nakit ödemeler yalnızca seninle alıcı arasındadır.",
+  "{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Bean goes to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.|{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": {
+    "one": "{stall}, {count} adet “{title}” için {seller} kişisine {total} öder. {seller} {net} alır; {fee} Fasulye Ortak Alan'a gider. BeanPool yalnızca Fasulye aktarır. Nakit ödemeler yalnızca seninle alıcı arasındadır.",
+    "other": "{stall}, {count} adet “{title}” için {seller} kişisine {total} öder. {seller} {net} alır; {fee} Fasulye Ortak Alan'a gider. BeanPool yalnızca Fasulye aktarır. Nakit ödemeler yalnızca seninle alıcı arasındadır."
+  },
   "An enterprise can take up only an Offer priced for each one.": "Bir girişim yalnızca birim başına fiyatlandırılmış bir Teklifi alabilir.",
   "That sale was cancelled, so nothing more was paid.": "Bu satış iptal edildi, bu yüzden başka ödeme yapılmadı.",
   "This Offer is no longer on the board, so nothing was paid.": "Bu Teklif artık panoda değil, bu yüzden ödeme yapılmadı.",
@@ -3392,7 +3401,10 @@
   "Clear": "Temizle",
   "Back": "Geri",
   "Pay now": "Şimdi öde",
-  "This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand.": "Bu, {seller} kişisine hemen ödeme yapar: kendisi {net} Fasulye alır ve {fee} Fasulye Ortak Alan'a gider, bu yüzden yalnızca ürün elindeyken kullan.",
+  "This pays {seller} straight away: they get {net} and {fee} Bean goes to the Commons, so use it only with the goods in hand.|This pays {seller} straight away: they get {net} and {fee} Beans go to the Commons, so use it only with the goods in hand.": {
+    "one": "Bu, {seller} kişisine hemen ödeme yapar: kendisi {net} alır ve {fee} Fasulye Ortak Alan'a gider, bu yüzden yalnızca ürün elindeyken kullan.",
+    "other": "Bu, {seller} kişisine hemen ödeme yapar: kendisi {net} alır ve {fee} Fasulye Ortak Alan'a gider, bu yüzden yalnızca ürün elindeyken kullan."
+  },
   "Pay now is only for an Offer priced for each one. Take this one up and release it once you have what you paid for.": "Şimdi öde yalnızca birim başına fiyatlandırılmış bir Teklif içindir. Bunu kabul et ve ödediğin şeyi aldığında serbest bırak.",
   "You already have a deal under way on this Offer. Release it from Your deals once you have what you paid for.": "Bu Teklif üzerinde zaten süren bir anlaşman var. Ödediğin şeyi aldığında Anlaşmaların bölümünden serbest bırak.",
   "Pay now didn’t go through, so nothing was paid.": "Şimdi öde gerçekleşmedi, bu yüzden hiçbir ödeme yapılmadı.",

@@ -2003,13 +2003,13 @@
     "other": "Введено {n} слова. Введите все 12 по порядку."
   },
   "The 14 days ran out before a majority said yes.": "14 дней истекли до того, как большинство высказалось «за».",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "7-дневный льготный период истёк. Завершение переводит {n} боб в Общие проекты, освобождает всех сотрудников и навсегда закрывает {name}.",
     "few": "7-дневный льготный период истёк. Завершение переводит {n} боба в Общие проекты, освобождает всех сотрудников и навсегда закрывает {name}.",
     "many": "7-дневный льготный период истёк. Завершение переводит {n} бобов в Общие проекты, освобождает всех сотрудников и навсегда закрывает {name}.",
     "other": "7-дневный льготный период истёк. Завершение переводит {n} боба в Общие проекты, освобождает всех сотрудников и навсегда закрывает {name}."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "7-дневный льготный период истёк. Завершение переводит {n} боб в Общие проекты, освобождает всех хранителей и навсегда закрывает {name}.",
     "few": "7-дневный льготный период истёк. Завершение переводит {n} боба в Общие проекты, освобождает всех хранителей и навсегда закрывает {name}.",
     "many": "7-дневный льготный период истёк. Завершение переводит {n} бобов в Общие проекты, освобождает всех хранителей и навсегда закрывает {name}.",
@@ -2473,13 +2473,13 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "Закрытие завершено. {amount} 🫘 переведено в Общие проекты, хранители освобождены.",
   "Wind-up initiated. 7-day grace period has begun.": "Закрытие начато. Пошёл 7-дневный льготный период.",
   "Winding Up": "Закрытие",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "Закрытие возвращает {amount} бобов в Общие проекты, освобождает {n} сотрудника и навсегда закрывает {name}. Любой сотрудник может отменить это в течение следующих 7 дней.",
     "few": "Закрытие возвращает {amount} бобов в Общие проекты, освобождает {n} сотрудников и навсегда закрывает {name}. Любой сотрудник может отменить это в течение следующих 7 дней.",
     "many": "Закрытие возвращает {amount} бобов в Общие проекты, освобождает {n} сотрудников и навсегда закрывает {name}. Любой сотрудник может отменить это в течение следующих 7 дней.",
     "other": "Закрытие возвращает {amount} бобов в Общие проекты, освобождает {n} сотрудников и навсегда закрывает {name}. Любой сотрудник может отменить это в течение следующих 7 дней."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "Закрытие возвращает {amount} бобов в Общие проекты, освобождает {n} хранителя и навсегда закрывает {name}. Любой хранитель может отменить это в течение следующих 7 дней.",
     "few": "Закрытие возвращает {amount} бобов в Общие проекты, освобождает {n} хранителей и навсегда закрывает {name}. Любой хранитель может отменить это в течение следующих 7 дней.",
     "many": "Закрытие возвращает {amount} бобов в Общие проекты, освобождает {n} хранителей и навсегда закрывает {name}. Любой хранитель может отменить это в течение следующих 7 дней.",
@@ -4391,7 +4391,12 @@
   "⏸️ PAUSED": "⏸️ ПРИОСТАНОВЛЕНО",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Сообщение не зашифровано, поэтому BeanPool не может подтвердить автора. Оно не показано.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ Отметьте хотя бы одно сообщество, иначе это останется здесь.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Вы взялись за это {date} · {n} бобов удержано в сделке",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ Вы взялись за это {date} · {n} боб удержан в сделке",
+    "few": "✅ Вы взялись за это {date} · {n} боба удержано в сделке",
+    "many": "✅ Вы взялись за это {date} · {n} бобов удержано в сделке",
+    "other": "✅ Вы взялись за это {date} · {n} боба удержано в сделке"
+  },
   "✅ You took this up on {date}": "✅ Вы взялись за это {date}",
   "✏️ Add a title and start time": "✏️ Добавьте название и время начала",
   "⭐ Review": "⭐ Отзыв",

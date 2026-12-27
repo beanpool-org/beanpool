@@ -250,6 +250,22 @@ async function main(): Promise<void> {
         const wrong = freeTold.filter(t => HELD_OR_MOVED.test(t));
         assert(freeTold.length >= 25 && wrong.length === 0, `${freeTold.length} notices and chat lines of free deals read, and none says Beans are held, paid or sent back (${JSON.stringify(wrong)})`);
 
+        // ── 1b. Exactly one Bean ────────────────────────────────────────────────────────────────────────────────────
+        console.log('\n--- A deal of exactly 1.00 reads "1 Bean" ---');
+        const { dealNotice, dealChatCopy } = await import('./engine/deal-notice-words.js');
+        const one: Array<[string, string]> = [
+            [dealNotice.accepted('Bea', 'Jam', 100), 'Bea accepted "Jam". 1 Bean is held in trust.'],
+            [dealNotice.held('Jam', 100), '1 Bean is held in trust for "Jam"'],
+            [dealNotice.released('Jam', 200, 100), 'Payment of 1 Bean was released for "Jam"'],
+            [dealNotice.paidOut('Jam', 100), 'Payment of 1 Bean released for "Jam"'],
+            [dealChatCopy.held(100), '1 Bean held in trust.'],
+            [dealChatCopy.released(100), 'Payment of 1 Bean released to the seller.'],
+            // Its neighbours keep the plural.
+            [dealChatCopy.held(101), '1.01 Beans held in trust.'],
+            [dealNotice.held('Jam', 99), '0.99 Beans are held in trust for "Jam"'],
+        ];
+        for (const [said, want] of one) assert(said === want, `${want} (${said})`);
+
         // ── 2. The memos ────────────────────────────────────────────────────────────────────────────────────────────
         console.log('\n--- 2. The ledger\'s memos are records, not reworded here ---');
         const memosOf = (title: string) => {

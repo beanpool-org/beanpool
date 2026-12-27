@@ -291,7 +291,7 @@ describe('Enterprise Season & Lifecycle (PWA)', () => {
             fireEvent.click(screen.getByText(/Start Wind-Up/i));
 
             // Verify the EXACT plain words explanation before tap
-            expect(screen.getByText(/Winding up returns 41\.50 beans to the Commons, releases 3 keepers, and closes Garden Crew for good\. Any keeper can stop this for the next 7 days\./i)).toBeInTheDocument();
+            expect(screen.getByText(/Winding up returns 41\.50 Beans to the Commons, releases 3 keepers, and closes Garden Crew for good\. Any keeper can stop this for the next 7 days\./i)).toBeInTheDocument();
         });
     });
 

@@ -50,14 +50,17 @@ type Row = {
     expected: Outcome;
 };
 
+/** A write's lost answer in the member's words: never the browser's own, never "try again" without checking first. */
+const WRITE_LINE = 'Your community’s server didn’t answer, so this may or may not have gone through. Check before you try again.';
+
 const ROWS: Row[] = [
     { name: 'Chrome offline: TypeError "Failed to fetch"', method: 'GET', fetch: async () => { throw new TypeError('Failed to fetch'); }, expected: { kind: 'no-answer' } },
     { name: 'Safari offline: TypeError "Load failed"', method: 'GET', fetch: async () => { throw new TypeError('Load failed'); }, expected: { kind: 'no-answer' } },
     { name: 'Firefox offline: TypeError "NetworkError…"', method: 'GET', fetch: async () => { throw new TypeError('NetworkError when attempting to fetch resource.'); }, expected: { kind: 'no-answer' } },
     // A write's fetch that throws may have left first (a connection cut after the ask went): it comes back as it came.
-    { name: 'a write whose fetch throws comes back as it came, never the line', method: 'POST', fetch: async () => { throw new TypeError('Failed to fetch'); }, expected: { kind: 'as-it-came', name: 'TypeError', message: 'Failed to fetch' } },
-    { name: 'a DELETE whose fetch throws in Safari\'s words comes back as it came', method: 'DELETE', fetch: async () => { throw new TypeError('Load failed'); }, expected: { kind: 'as-it-came', name: 'TypeError', message: 'Load failed' } },
-    { name: 'a write the node answered 200, cut off mid-body: as it came (it went through)', method: 'POST', fetch: async () => ({ ok: true, status: 200, statusText: '', json: async () => { throw new TypeError('network error'); } }), expected: { kind: 'as-it-came', name: 'TypeError', message: 'network error' } },
+    { name: 'a write whose fetch throws comes back as the TypeError it came, never the line', method: 'POST', fetch: async () => { throw new TypeError('Failed to fetch'); }, expected: { kind: 'as-it-came', name: 'TypeError', message: WRITE_LINE } },
+    { name: 'a DELETE whose fetch throws in Safari\'s words comes back as the TypeError it came', method: 'DELETE', fetch: async () => { throw new TypeError('Load failed'); }, expected: { kind: 'as-it-came', name: 'TypeError', message: WRITE_LINE } },
+    { name: 'a write the node answered 200, cut off mid-body: as it came (it went through)', method: 'POST', fetch: async () => ({ ok: true, status: 200, statusText: '', json: async () => { throw new TypeError('network error'); } }), expected: { kind: 'as-it-came', name: 'TypeError', message: WRITE_LINE } },
     { name: 'a read that never answers: given up at the limit', method: 'GET', fetch: never, after: READ_TIMEOUT_MS, expected: { kind: 'no-answer' } },
     { name: 'a read that never answers: still waiting just before the limit', method: 'GET', fetch: never, after: READ_TIMEOUT_MS - 100, expected: { kind: 'still-waiting' } },
     { name: 'a read whose headers came and whose body never does', method: 'GET', fetch: async () => ({ ok: true, status: 200, statusText: '', json: never }), after: READ_TIMEOUT_MS, expected: { kind: 'no-answer' } },
@@ -233,7 +236,7 @@ describe('request(): no answer is one translated line, marked offline (B5)', () 
         ];
         for (const e of thrown) {
             expect(e).toBeInstanceOf(TypeError);
-            expect((e as Error).message).toBe('Load failed');
+            expect((e as Error).message).toBe(WRITE_LINE);
             expect(isNoAnswer(e)).toBe(false);
         }
     });

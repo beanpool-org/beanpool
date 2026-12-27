@@ -93,6 +93,22 @@ describe('the request', () => {
         expect(calls[0].init?.credentials).toBe('omit');
     });
 
+    it('a server that can\'t be reached is said by its name, never in the browser\'s words', async () => {
+        const s = await standby();
+        globalThis.fetch = vi.fn(async () => { throw new TypeError('Failed to fetch'); }) as typeof fetch;
+        expect(await lookupUnlock(s.qr, me, null)).toEqual({ kind: 'error', message: 'Could not reach standby.example.org.' });
+    });
+
+    // The approval too, and by the same name: it goes to the standby, so "your community's server" would blame the wrong one.
+    it('an approval that gets no answer names the server it was sent to', async () => {
+        const s = await standby();
+        mockFetch([{ status: 200, body: { purpose: 'takeover', header: s.header, takeover: {} } }]);
+        const look = await lookupUnlock(s.qr, me, null);
+        if (look.kind !== 'ok') throw new Error(look.kind);
+        globalThis.fetch = vi.fn(async () => { throw new TypeError('Failed to fetch'); }) as typeof fetch;
+        expect(await approveUnlock(s.qr, look.check, me)).toEqual({ kind: 'error', message: 'Could not reach standby.example.org.' });
+    });
+
     it('unlocks, and says a server refusal in the owner\'s words', async () => {
         const s = await standby('restore');
         mockFetch([{ status: 200, body: { purpose: 'restore', header: s.header, restore: { backup: {}, databaseOnly: false } } }]);

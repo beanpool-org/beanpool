@@ -1910,10 +1910,10 @@
     "other": "Đó mới là {n} từ. Hãy nhập đủ 12 từ, theo thứ tự."
   },
   "The 14 days ran out before a majority said yes.": "Đã hết thời hạn 14 ngày trước khi đa số đồng ý.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "other": "Thời gian ân hạn 7 ngày đã kết thúc. Việc hoàn tất sẽ chuyển {n} đậu vào Commons, giải phóng tất cả cộng tác viên và đóng {name} vĩnh viễn."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "other": "Thời gian ân hạn 7 ngày đã kết thúc. Việc hoàn tất sẽ chuyển {n} đậu vào Commons, giải phóng tất cả người quản lý và đóng {name} vĩnh viễn."
   },
   "The 7-day grace period has elapsed. Ready to be finalised.": "Thời gian ân hạn 7 ngày đã trôi qua. Đã sẵn sàng để hoàn tất.",
@@ -2347,10 +2347,10 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "Đã hoàn tất giải thể. Đã chuyển {amount} 🫘 vào Commons và giải phóng các người quản lý.",
   "Wind-up initiated. 7-day grace period has begun.": "Đã khởi tạo giải thể. Thời gian ân hạn 7 ngày đã bắt đầu.",
   "Winding Up": "Đang giải thể",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "Giải thể sẽ hoàn trả {amount} đậu về Commons, giải phóng {n} cộng tác viên, và đóng {name} vĩnh viễn. Bất kỳ cộng tác viên nào cũng có thể dừng việc này trong vòng 7 ngày tới."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "other": "Giải thể sẽ hoàn trả {amount} đậu về Commons, giải phóng {n} người quản lý, và đóng {name} vĩnh viễn. Bất kỳ người quản lý nào cũng có thể dừng việc này trong vòng 7 ngày tới."
   },
   "Winding up — posting new listings is disabled.": "Đang giải thể — tính năng đăng tin mới đã bị tắt.",
@@ -3947,7 +3947,9 @@
   "⏸️ PAUSED": "⏸️ TẠM DỪNG",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Tin nhắn này không được mã hóa, nên BeanPool không thể xác nhận ai đã viết nó. Tin nhắn không được hiển thị.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ Hãy đánh dấu ít nhất một cộng đồng, nếu không nó sẽ chỉ ở lại đây.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Bạn đã nhận việc này vào {date} · {n} Đậu giữ ủy thác",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "other": "✅ Bạn đã nhận việc này vào {date} · {n} Đậu giữ ủy thác"
+  },
   "✅ You took this up on {date}": "✅ Bạn đã nhận việc này vào {date}",
   "✏️ Add a title and start time": "✏️ Thêm tiêu đề và giờ bắt đầu",
   "⭐ Review": "⭐ Đánh giá",

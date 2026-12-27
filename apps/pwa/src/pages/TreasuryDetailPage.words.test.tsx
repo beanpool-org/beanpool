@@ -380,7 +380,7 @@ describe('the enterprise page in English', () => {
 
         fireEvent.click(screen.getByRole('button', { name: /Start Wind-Up/ }));
         expect(screen.getByText('Cannot wind up an enterprise in deficit (−12.50 🫘). Debt must be resolved or written off first.')).toBeInTheDocument();
-        expect(screen.getByText(/^Winding up returns/).textContent).toBe('Winding up returns 0 beans to the Commons, releases 3 keepers, and closes Community Eggs for good. Any keeper can stop this for the next 7 days.');
+        expect(screen.getByText(/^Winding up returns/).textContent).toBe('Winding up returns 0 Beans to the Commons, releases 3 keepers, and closes Community Eggs for good. Any keeper can stop this for the next 7 days.');
     });
 
     it("a project's words: the funding, asking to join, and the collaborators", async () => {

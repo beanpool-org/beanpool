@@ -3312,20 +3312,20 @@
     "other": "因季节暂停。信用额度保持在 {n} 豆子。"
   },
   "Listings are paused and cannot be bought right now.": "刊登目前处于暂停状态，暂时无法购买。",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "清算将把 {amount} 豆子归还公共资金池，解除 {n} 位协作者的职务，并永久关闭 {name}。任何协作者均可在接下来的 7 天内终止此操作。"
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "other": "清算将把 {amount} 豆子归还公共资金池，解除 {n} 位管理者的职务，并永久关闭 {name}。任何管理者均可在接下来的 7 天内终止此操作。"
   },
   "Cannot wind up a project in deficit ({amount} 🫘). Debt must be resolved or written off first.": "无法清算处于赤字状态的项目（{amount} 🫘）。必须先解决或注销债务。",
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "无法清算处于赤字状态的企业（{amount} 🫘）。必须先解决或注销债务。",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "取消清算将立即恢复 {name} 为活跃状态。协作者继续留任，刊登可恢复进行。",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "取消清算将立即恢复 {name} 为活跃状态。管理者继续留任，刊登可恢复进行。",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "other": "7 天宽限期已过。最终清算将划转 {n} 豆子至公共资金池，解除所有协作者职务，并永久关闭 {name}。"
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "other": "7 天宽限期已过。最终清算将划转 {n} 豆子至公共资金池，解除所有管理者职务，并永久关闭 {name}。"
   },
   "Project closed permanently.": "项目已永久关闭。",
@@ -5898,7 +5898,9 @@
   "{zone} (chosen)": "{zone}（已选择）",
   "…more\u0004shows the rest of a long message": "…更多",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ 豆子关闭后，你在这里无法完成交易，所以也无法发起提议。节点管理员可以。",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ 你在 {date} 承接了这一笔 · {n} 颗豆子托管中",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "other": "✅ 你在 {date} 承接了这一笔 · {n} 颗豆子托管中"
+  },
   "✅ You took this up on {date}": "✅ 你在 {date} 承接了这一笔",
   "👥 Your community's admins": "👥 你社区的管理员",
   "💻 Scan from a browser": "💻 从浏览器扫描",

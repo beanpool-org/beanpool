@@ -1910,10 +1910,10 @@
     "other": "目前僅輸入了 {n} 個詞。請依序輸入全部 12 個詞。"
   },
   "The 14 days ran out before a majority said yes.": "14 天期限已過，未達過半數贊成。",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "other": "7 天寬限期已過。完成清算會將 {n} 顆豆子劃轉至公共板塊，解除所有協作者身分，並永久關閉 {name}。"
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "other": "7 天寬限期已過。完成清算會將 {n} 顆豆子劃轉至公共板塊，解除所有管理人身分，並永久關閉 {name}。"
   },
   "The 7-day grace period has elapsed. Ready to be finalised.": "7 天寬限期已過。已可完成清算。",
@@ -2347,10 +2347,10 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "清算完成。已將 {amount} 🫘 劃轉至公共板塊，並解除管理人身分。",
   "Wind-up initiated. 7-day grace period has begun.": "清算程序已啟動。7 天寬限期已開始。",
   "Winding Up": "清算中",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "清算會將 {amount} 顆豆子歸還公共板塊，解除 {n} 位協作者的身分，並永久關閉 {name}。在接下來的 7 天內，任何協作者皆可終止此程序。"
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "other": "清算會將 {amount} 顆豆子歸還公共板塊，解除 {n} 位管理人的身分，並永久關閉 {name}。在接下來的 7 天內，任何管理人皆可終止此程序。"
   },
   "Winding up — posting new listings is disabled.": "清算中 — 已停用發布新刊登功能。",
@@ -3947,7 +3947,9 @@
   "⏸️ PAUSED": "⏸️ 已暫停",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ 此訊息未加密，因此 BeanPool 無法確認發送者身分。該訊息未予顯示。",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ 請至少勾選一個社群，否則它只會保留在這裡。",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ 你在 {date} 承接了這一筆 · {n} 顆豆子代管中",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "other": "✅ 你在 {date} 承接了這一筆 · {n} 顆豆子代管中"
+  },
   "✅ You took this up on {date}": "✅ 你在 {date} 承接了這一筆",
   "✏️ Add a title and start time": "✏️ 請新增標題和開始時間",
   "⭐ Review": "⭐ 評價",

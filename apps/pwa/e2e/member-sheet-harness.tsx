@@ -1,6 +1,6 @@
 /**
  * The app's own ⋯ menu, Report / Block / Unblock sheet, the Block beside an event's Report and the bar of a report that did not
- * go, for e2e/member-sheet-shots.mjs. `?view=menu|report|block|unblock|event|news`. Nothing here talks to a node: the driver answers or aborts every /api request.
+ * go, for e2e/member-sheet-shots.mjs. `?view=menu|report|block|unblock|event|news|modal`. Nothing here talks to a node: the driver answers or aborts every /api request.
  */
 import { createRoot } from 'react-dom/client';
 import { EventDetail } from '../src/components/EventCard';
@@ -9,9 +9,14 @@ import { MemberSheet, type MemberSheetKind } from '../src/components/MemberSheet
 import { ReportNewsBar } from '../src/components/ReportNewsBar';
 import { queueReportForRetry, startBlocklist } from '../src/lib/blocklist';
 import { useTheme } from '../src/lib/useTheme';
+import { ReportModal } from '../src/components/ReportModal';
+import { showLanguage } from '../src/lib/language';
+import type { UiLang } from '@beanpool/core';
 import '../src/index.css';
 
 const view = new URLSearchParams(location.search).get('view') ?? 'block';
+const lang = new URLSearchParams(location.search).get('lang');
+if (lang) await showLanguage(lang as UiLang);
 const ME = 'a'.repeat(64);
 const THEM = 'b'.repeat(64);
 const NAME = 'Bartholomew Featherstonehaugh';
@@ -35,6 +40,7 @@ function Harness() {
     useTheme();
     const none = () => {};
     if (view === 'menu') return <MemberMoreMenu name={NAME} blocked={false} onAddToContacts={none} onPick={none} onClose={none} />;
+    if (view === 'modal') return <ReportModal isOpen onClose={none} reporterPubkey={ME} targetPubkey={THEM} targetName={NAME} />;
     if (view === 'news') return <div className="flex flex-col h-screen"><ReportNewsBar /></div>;
     if (view === 'event') return <div className="p-4"><EventDetail post={event as never} identity={{ publicKey: ME, privateKey: 'k', callsign: 'Mia', createdAt: '' }} onBlocked={none} /></div>;
     return <MemberSheet kind={view as MemberSheetKind} me={ME} targetPubkey={THEM} name={NAME} onClose={none} />;

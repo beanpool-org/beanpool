@@ -3441,11 +3441,11 @@
     "other": "Imesitishwa kwa msimu. Mkopo umeshikiliwa kwa maharagwe {n}."
   },
   "Listings are paused and cannot be bought right now.": "Matangazo yamesitishwa na hayawezi kununuliwa sasa hivi.",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "Ufungaji unarejesha maharagwe {amount} kwenye Mali za Pamoja, unamwachilia mshiriki {n}, na kufunga {name} kabisa. Mshiriki yeyote anaweza kusimamisha hili kwa siku 7 zijazo.",
     "other": "Ufungaji unarejesha maharagwe {amount} kwenye Mali za Pamoja, unawaachilia washiriki {n}, na kufunga {name} kabisa. Mshiriki yeyote anaweza kusimamisha hili kwa siku 7 zijazo."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "Ufungaji unarejesha maharagwe {amount} kwenye Mali za Pamoja, unamwachilia msimamizi {n}, na kufunga {name} kabisa. Msimamizi yeyote anaweza kusimamisha hili kwa siku 7 zijazo.",
     "other": "Ufungaji unarejesha maharagwe {amount} kwenye Mali za Pamoja, unawaachilia wasimamizi {n}, na kufunga {name} kabisa. Msimamizi yeyote anaweza kusimamisha hili kwa siku 7 zijazo."
   },
@@ -3453,11 +3453,11 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Haikuweza kufunga biashara iliyo kwenye nakisi ({amount} 🫘). Deni lazima lilipwe au lifutwe kwanza.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "Kughairi ufungaji kunarejesha {name} kuwa amilifu mara moja. Washiriki wanabaki wameteuliwa na matangazo yanaweza kuendelea.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "Kughairi ufungaji kunarejesha {name} kuwa amilifu mara moja. Wasimamizi wanabaki wameteuliwa na matangazo yanaweza kuendelea.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "Kipindi cha siku 7 cha kusubiri kimekwisha. Kukamilisha kunahamisha maharagwe {n} kwenye Mali za Pamoja, kuwaachilia washiriki wote, na kufunga {name} kabisa.",
     "other": "Kipindi cha siku 7 cha kusubiri kimekwisha. Kukamilisha kunahamisha maharagwe {n} kwenye Mali za Pamoja, kuwaachilia washiriki wote, na kufunga {name} kabisa."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "Kipindi cha siku 7 cha kusubiri kimekwisha. Kukamilisha kunahamisha maharagwe {n} kwenye Mali za Pamoja, kuwaachilia wasimamizi wote, na kufunga {name} kabisa.",
     "other": "Kipindi cha siku 7 cha kusubiri kimekwisha. Kukamilisha kunahamisha maharagwe {n} kwenye Mali za Pamoja, kuwaachilia wasimamizi wote, na kufunga {name} kabisa."
   },
@@ -6110,7 +6110,10 @@
   "{zone} (chosen)": "{zone} (imechaguliwa)",
   "…more\u0004shows the rest of a long message": "…zaidi",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Maharagwe yakiwa yamezimwa, huwezi kukamilisha biashara hapa, kwa hivyo huwezi kupendekeza. Wasimamizi wa seva wanaweza.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Ulichukua hili tarehe {date} · Maharagwe {n} yameshikiliwa kwa amana",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ Ulichukua hili tarehe {date} · Maharagwe {n} yameshikiliwa kwa amana",
+    "other": "✅ Ulichukua hili tarehe {date} · Maharagwe {n} yameshikiliwa kwa amana"
+  },
   "✅ You took this up on {date}": "✅ Ulichukua hili tarehe {date}",
   "👥 Your community's admins": "👥 Wasimamizi wa jumuiya yako",
   "💻 Scan from a browser": "💻 Changanua kutoka kivinjari",

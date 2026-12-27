@@ -114,8 +114,9 @@ export async function lookupUnlock(qr: OwnerUnlockQr, identity: Keys, pin: Commu
     try {
         res = await fetch(`${qr.serverUrl}/api/local/admin/unlock/${qr.sessionId}`, { headers: { Accept: 'application/json' }, credentials: 'omit' });
         body = await res.json().catch(() => ({}));
-    } catch (e: any) {
-        return { kind: 'error', message: e?.message || `Could not reach ${host}.` };
+    } catch {
+        // Only the fetch can throw here: no answer, said by the server's name, never in the browser's words.
+        return { kind: 'error', message: `Could not reach ${host}.` };
     }
     if (!res.ok) {
         const message = typeof body?.error === 'string' ? body.error : `${host} did not answer (${res.status}).`;
@@ -164,8 +165,10 @@ export async function approveUnlock(qr: OwnerUnlockQr, check: OwnerUnlockCheck, 
         if (res.ok && body.success) return { kind: 'unlocked', purpose: qr.purpose };
         if (body.reason) return { kind: 'refused', message: unlockRefusalMessage(body.reason, host) };
         return { kind: res.status >= 500 || res.status === 429 ? 'error' : 'refused', message: body.error || `${host} did not answer (${res.status}).` };
-    } catch (e: any) {
-        return { kind: 'error', message: e?.message || `Could not reach ${host}.` };
+    } catch {
+        // No answer, named by the server it was sent to, as the lookup says it: this is the standby (or the server being
+        // restored), so the app's own "your community's server" line (lib/no-answer.ts) would blame the wrong one.
+        return { kind: 'error', message: `Could not reach ${host}.` };
     }
 }
 

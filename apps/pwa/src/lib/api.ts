@@ -47,7 +47,7 @@ import { wrapLng } from './listings-near';
 import { NOTICES_SEEN_EVENT, type HomeAnswer, type HomeCommunity } from './home-cards';
 import { ringProfileSaved } from './profile-saved';
 import { refuseIfNodeTooOld } from './node-version-gate';
-import { answerWait, isGatewayStatus, isReadMethod, NO_ANSWER_WORDS, READ_TIMEOUT_MS } from './no-answer';
+import { answerWait, isGatewayStatus, isReadMethod, NO_ANSWER_WORDS, READ_TIMEOUT_MS, writeSaid } from './no-answer';
 import { isDmEncryptedNonce } from '@beanpool/core';
 import { noteAnsweredLocked } from './group-chat-keys';
 import { answerShowsLock } from './group-chat-lines';
@@ -875,9 +875,10 @@ export async function signedFetchAt(
 ): Promise<Response> {
     await refuseIfNodeTooOld(community);
     const signed = await signedHeaders(method, path, bodyString, identity.privateKey, identity.publicKey, community);
-    return fetch(`${community}${path}`, method === 'GET'
+    const asked = fetch(`${community}${path}`, method === 'GET'
         ? { method, headers: { ...crossOriginLanguageHeaders(), ...signed }, cache: 'no-cache' }
         : { method, headers: { 'Content-Type': 'application/json', ...crossOriginLanguageHeaders(), ...signed }, body: bodyString });
+    return method === 'GET' ? asked : writeSaid(asked);
 }
 
 /**
@@ -904,10 +905,11 @@ export async function signedCopyFetch(
     const bodyString = body === undefined ? '' : JSON.stringify(body);
     await refuseIfNodeTooOld(community, signal);
     const signed = await signedHeaders(method, path, bodyString, identity.privateKey, identity.publicKey, community);
-    return fetch(`${community}${path}`, {
+    const asked = fetch(`${community}${path}`, {
         method, headers: { 'Content-Type': 'application/json', 'Accept-Language': 'en', ...signed }, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
         ...(body === undefined ? {} : { body: bodyString }), ...(signal ? { signal } : {}),
     });
+    return method === 'GET' ? asked : writeSaid(asked, signal);
 }
 
 /**
@@ -923,10 +925,11 @@ export async function signedMailFetch(
     const bodyString = body === undefined ? '' : JSON.stringify(body);
     await refuseIfNodeTooOld(community, signal);
     const signed = await signedHeaders(method, path, bodyString, identity.privateKey, identity.publicKey, community);
-    return fetch(`${community}${path}`, {
+    const asked = fetch(`${community}${path}`, {
         method, headers: { 'Content-Type': 'application/json', ...languageHeaders(community), ...signed }, cache: 'no-store',
         ...(body === undefined ? {} : { body: bodyString }), ...(signal ? { signal } : {}),
     });
+    return method === 'GET' ? asked : writeSaid(asked, signal);
 }
 
 /** The member's address card, signed in this browser by core's builder under its own tag (core outside-chat.ts). */
@@ -3041,11 +3044,11 @@ export async function sendRemoteTransfer(
 ): Promise<{ success: boolean; transaction: Transaction }> {
     assertHttpsPeerUrl(baseUrl);
     await refuseIfNodeTooOld(baseUrl);
-    const res = await fetch(`${baseUrl}/api/ledger/transfer`, {
+    const res = await writeSaid(fetch(`${baseUrl}/api/ledger/transfer`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ from, to, amount_c, memo }),
-    });
+    }));
     if (!res.ok) {
         const err = await res.json().catch(() => ({ error: 'Transfer failed' }));
         throw new Error(err.error || 'Remote transfer failed');
@@ -4134,9 +4137,9 @@ export async function pollPairingToPhoneApi(sessionId: string): Promise<{
 export async function sendToPhoneApi(sessionId: string, nonceHex: string, ciphertextHex: string): Promise<{ ok: boolean; status: number }> {
     const base = getNodeApiUrl();
     if (base) await refuseIfNodeTooOld(base);
-    const res = await fetch(`${base}/api/pair/send`, {
+    const res = await writeSaid(fetch(`${base}/api/pair/send`, {
         method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sessionId, nonceHex, ciphertextHex }),
-    });
+    }));
     return { ok: res.ok, status: res.status };
 }
 
@@ -4147,9 +4150,9 @@ export async function sendToPhoneApi(sessionId: string, nonceHex: string, cipher
 export async function confirmPairingApi(sessionId: string, code: string): Promise<{ result: 'released' | 'wrong' | 'burned' | 'wrong-browser' | 'expired' | 'not-confirming'; triesLeft?: number }> {
     const base = getNodeApiUrl();
     if (base) await refuseIfNodeTooOld(base);
-    const res = await fetch(`${base}/api/pair/confirm`, {
+    const res = await writeSaid(fetch(`${base}/api/pair/confirm`, {
         method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sessionId, code }),
-    });
+    }));
     return res.json().catch(() => ({ result: 'expired' as const }));
 }
 

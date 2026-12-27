@@ -61,6 +61,10 @@ describe('every web screen that calls a write that moves Beans with no payment i
         if (button === 'gift-confirm') {
             expect(tag).toContain('disabled={off}');
             expect(src).toMatch(/const off = sending \|\| payHold\.held \|\|/);
+        } else if (button === 'send-confirm') {
+            // Named, so the sentence under the button can read the same condition.
+            expect(tag).toContain('disabled={sendOff}');
+            expect(src).toMatch(/const sendOff = sending \|\| payHold\.held \|\|/);
         } else {
             expect(tag).toMatch(new RegExp(`disabled=\\{[^}]*${hold}\\.held`));
         }

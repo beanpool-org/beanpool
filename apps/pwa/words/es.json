@@ -1941,11 +1941,11 @@
     "other": "Esas son {n} palabras. Escribe las 12, en orden."
   },
   "The 14 days ran out before a majority said yes.": "Los 14 días transcurrieron antes de que una mayoría votara que sí.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "El período de gracia de 7 días ha transcurrido. La finalización transfiere {n} frijol a Bienes comunes, libera a todos los colaboradores y cierra {name} definitivamente.",
     "other": "El período de gracia de 7 días ha transcurrido. La finalización transfiere {n} frijoles a Bienes comunes, libera a todos los colaboradores y cierra {name} definitivamente."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "El período de gracia de 7 días ha transcurrido. La finalización transfiere {n} frijol a Bienes comunes, libera a todos los custodios y cierra {name} definitivamente.",
     "other": "El período de gracia de 7 días ha transcurrido. La finalización transfiere {n} frijoles a Bienes comunes, libera a todos los custodios y cierra {name} definitivamente."
   },
@@ -2389,11 +2389,11 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "Liquidación finalizada. Se transfirieron {amount} 🫘 a Bienes comunes y se liberó a los custodios.",
   "Wind-up initiated. 7-day grace period has begun.": "Liquidación iniciada. Ha comenzado el período de gracia de 7 días.",
   "Winding Up": "En liquidación",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "La liquidación devuelve {amount} frijoles a Bienes comunes, libera a {n} colaborador y cierra {name} definitivamente. Cualquier colaborador puede detener esto durante los próximos 7 días.",
     "other": "La liquidación devuelve {amount} frijoles a Bienes comunes, libera a {n} colaboradores y cierra {name} definitivamente. Cualquier colaborador puede detener esto durante los próximos 7 días."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "La liquidación devuelve {amount} frijoles a Bienes comunes, libera a {n} custodio y cierra {name} definitivamente. Cualquier custodio puede detener esto durante los próximos 7 días.",
     "other": "La liquidación devuelve {amount} frijoles a Bienes comunes, libera a {n} custodios y cierra {name} definitivamente. Cualquier custodio puede detener esto durante los próximos 7 días."
   },
@@ -4095,7 +4095,10 @@
   "⏸️ PAUSED": "⏸️ PAUSADO",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Este mensaje no estaba cifrado, así que BeanPool no puede confirmar quién lo escribió. No se muestra.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ Marca al menos una comunidad, o se queda aquí.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Tomaste esto el {date} · {n} frijoles retenidos en custodia",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ Tomaste esto el {date} · {n} frijol retenido en custodia",
+    "other": "✅ Tomaste esto el {date} · {n} frijoles retenidos en custodia"
+  },
   "✅ You took this up on {date}": "✅ Tomaste esto el {date}",
   "✏️ Add a title and start time": "✏️ Añade un título y una hora de inicio",
   "⭐ Review": "⭐ Reseña",

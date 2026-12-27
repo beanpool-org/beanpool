@@ -9,7 +9,8 @@
  *
  * Pure: no I/O, no Node built-ins (the barrel is bundled for the phone).
  */
-import { t, word, type WordKey } from './words.js';
+import { t, tn, word, wordn, type WordKey } from './words.js';
+import { beansAmount } from './money-words.js';
 import { feeOf, formatHundredths, isHundredths, type Hundredths } from './hundredths.js';
 import { EACH, ITEM_TAKE_UP_REFUSALS, sellerReceives } from './per-item.js';
 import { priceUnitTakesQuantity } from './price-units.js';
@@ -21,8 +22,12 @@ import { MONEY_RESEND_HOURS, moneyResendable } from './money-retry.js';
 export const TAKE_UP_WORDS = {
     /** The button, one for each enterprise the reader keeps. */
     button: word('Buy for {enterprise}'),
-    /** The confirm sheet (design §5.6), word for word. {n} is the total the enterprise pays; {net} what the seller gets. */
-    sheet: word('{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.'),
+    /**
+     * The confirm sheet (design §5.6), word for word. {total} is what the enterprise pays and {net} what the seller gets, each
+     * with its own word (beansAmount); counted by the fee, so "1 Bean goes".
+     */
+    sheet: wordn('{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Bean goes to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.',
+        '{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.'),
     // The door's refusals that carry a code and whose words the node says for a member's own take-up, not a keeper's.
     eachOnly: word('An enterprise can take up only an Offer priced for each one.'),
     cancelled: word('That sale was cancelled, so nothing more was paid.'),
@@ -130,9 +135,9 @@ export function takeUpSheet(send: ItemTakeUpSend | null | undefined, names: { st
     const total_c = send.expect_c;
     const fee_c = feeOf(total_c);
     const net_c = sellerReceives(total_c);
-    const sentence = t(W.sheet, {
+    const sentence = tn(fee_c / 100, W.sheet.one, W.sheet.other, {
         stall: names.stall, seller: names.seller, title: names.title, count: send.hours,
-        n: formatHundredths(total_c), net: formatHundredths(net_c), fee: formatHundredths(fee_c),
+        total: beansAmount(total_c), net: beansAmount(net_c), fee: formatHundredths(fee_c),
     });
     return { sentence, total_c, fee_c, net_c };
 }
@@ -319,7 +324,7 @@ export function takeUpAgedLine(names: { stall: string; seller: string }): string
  * knows (when a daily limit lets up, which switch is off). A refusal with no code (not a keeper, no room, Rules 5 and 6, a
  * member away) is the node's own sentence too: it speaks of the enterprise only.
  */
-export const TAKE_UP_REFUSALS: Readonly<Record<string, { line: (typeof W)[keyof typeof W] } | 'count' | 'node'>> = Object.freeze({
+export const TAKE_UP_REFUSALS: Readonly<Record<string, { line: WordKey } | 'count' | 'node'>> = Object.freeze({
     // The door's own (routes/treasury.ts).
     take_up_each_only: { line: W.eachOnly },
     take_up_cancelled: { line: W.cancelled },

@@ -1562,7 +1562,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                     placeholder={t('Sweep surplus…')}
                                                     value={sweepAmount}
                                                     onChange={(e) => setSweepAmount(e.target.value)}
-                                                    className="flex-1 min-w-[8rem] bg-white dark:bg-nature-900 border border-nature-300 dark:border-nature-700 rounded-xl px-4 py-2.5 text-sm font-bold text-nature-900 dark:text-white placeholder-nature-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                                                    className="flex-1 min-w-[min(12rem,100%)] bg-white dark:bg-nature-900 border border-nature-300 dark:border-nature-700 rounded-xl px-4 py-2.5 text-sm font-bold text-nature-900 dark:text-white placeholder-nature-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                                                 />
                                                 <button
                                                     type="submit"
@@ -1814,8 +1814,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                 </div>
                                                                 <p className="text-xs text-red-900 dark:text-red-200 leading-relaxed font-semibold">
                                                                     {project
-                                                                        ? tn(keeperCount, 'Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.', 'Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.', { amount: formatHundredths(Math.max(0, balance)), name })
-                                                                        : tn(keeperCount, 'Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.', 'Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.', { amount: formatHundredths(Math.max(0, balance)), name })}
+                                                                        ? tn(keeperCount, 'Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.', 'Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.', { amount: formatHundredths(Math.max(0, balance)), name })
+                                                                        : tn(keeperCount, 'Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.', 'Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.', { amount: formatHundredths(Math.max(0, balance)), name })}
                                                                 </p>
                                                                 {balance < 0 && (
                                                                     <p className="text-xs text-amber-700 dark:text-amber-400 font-bold">
@@ -1887,8 +1887,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                 <p className="text-xs text-red-900 dark:text-red-200 leading-relaxed font-semibold">
                                                                     {/* {n} is the amount from whole hundredths ("12.50"); the count, in Beans, only picks the form. */}
                                                                     {project
-                                                                        ? tn(Math.max(0, balance) / 100, 'The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.', 'The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.', { n: formatHundredths(Math.max(0, balance)), name })
-                                                                        : tn(Math.max(0, balance) / 100, 'The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.', 'The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.', { n: formatHundredths(Math.max(0, balance)), name })}
+                                                                        ? tn(Math.max(0, balance) / 100, 'The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.', 'The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.', { n: formatHundredths(Math.max(0, balance)), name })
+                                                                        : tn(Math.max(0, balance) / 100, 'The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.', 'The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.', { n: formatHundredths(Math.max(0, balance)), name })}
                                                                 </p>
                                                                 <div className="flex gap-2 pt-1">
                                                                     <button

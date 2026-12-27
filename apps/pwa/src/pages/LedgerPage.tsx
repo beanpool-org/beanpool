@@ -185,6 +185,12 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
     // after it that fails never takes its place (bug sweep B2, S11: the form went with nothing said, and a failed re-read put
     // "Failed to load balance" up, so a member could send again).
     const [sentNote, setSentNote] = useState<string | null>(null);
+    // Why a Send didn't go: said at the Send button, brought into view and focused. At the page's foot, where it was, a
+    // press seemed to do nothing on a phone screen (the walk of 28 Dec). `error` is the page's own line, for its reads.
+    const [sendProblem, setSendProblem] = useState<string | null>(null);
+    const sendProblemRef = useRef<HTMLDivElement>(null);
+    // A lost answer's lines, or "not there" after the check (both above the fields), brought to the reader the same way.
+    const sendHeldRef = useRef<HTMLDivElement>(null);
     // The Credit line tab beside Beans on Send (slice G1, lib/credit-gift.ts): the node's answer at each refresh, never a
     // copy; null (or not offered) is no tab. `sendKind`: which tab the form is on; `giftNote`: the node's refusal or the
     // given line, in the form.
@@ -420,35 +426,51 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
         };
     }, [refresh, preview]);
 
+    useEffect(() => {
+        if (!sendProblem) return;
+        sendProblemRef.current?.scrollIntoView?.({ block: 'center' });
+        sendProblemRef.current?.focus({ preventScroll: true });
+    }, [sendProblem]);
+    useEffect(() => {
+        if (!payHold.held && !payNotThere) return;
+        sendHeldRef.current?.scrollIntoView?.({ block: 'center' });
+        sendHeldRef.current?.focus({ preventScroll: true });
+    }, [payHold.held, payNotThere]);
+
     // The typed amount, read once to whole hundredths (core parseHundredths): what handleSend sends is what "Recipient
     // receives" shows, in the language's decimal mark (fr "12,5" is 1,250). A third decimal is refused in words, never rounded.
     const sendRead = parseHundredths(sendAmount);
+
+    function overHeldWords(): string {
+        return t('You can only send Beans you hold — your balance is {balance}.', { balance: beansAmount(balanceInfo?.balance_c ?? 0) });
+    }
 
     async function handleSend() {
         if (!sendTo || !sendAmount) return;
         // What could be a thousand ("1.000" in French) is refused in words that say so; anything else not an amount, as before.
         if (!sendRead.ok && isAmbiguousAmount(sendRead.refusal)) {
-            setError(amountRefusalWords(sendRead.refusal));
+            setSendProblem(amountRefusalWords(sendRead.refusal));
             return;
         }
         if (!sendRead.ok) {
-            setError(amountRefusalWords(sendRead.refusal));
+            setSendProblem(amountRefusalWords(sendRead.refusal));
             return;
         }
         const amount = sendRead.value;
         if (amount <= 0) {
-            setError(t('The amount is a number of Beans above 0, to the cent.'));
+            setSendProblem(t('The amount is a number of Beans above 0, to the cent.'));
             return;
         }
         // Sends are positive-balance only — you can only send beans you actually hold. Your credit
         // line (overdraft) is for trading, not for gifting yourself into debt.
         if (amount > balance) {
-            setError(t('You can only send Beans you hold — your balance is {balance}.', { balance: beansAmount(balance) }));
+            setSendProblem(overHeldWords());
             return;
         }
         if (payHold.held) return;
         setSending(true);
         setError(null);
+        setSendProblem(null);
         setSentNote(null);
         setPayNotThere(false);
         // Named before the form is cleared: who the node was asked to send to.
@@ -457,7 +479,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
         // Every row of the member's from before the press must be known (core FormRows): until the Wallet's list has been
         // read since the page opened and since its last lost answer, read them now, and send only once the node answers.
         if (!payHold.rowsKnown() && !(await payHold.readOwnRows(() => getTransactions(myKey, 20)))) {
-            setError(t(HOLD_WORDS.notRead));
+            setSendProblem(t(HOLD_WORDS.notRead));
             setSending(false);
             return;
         }
@@ -467,6 +489,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
         // The node has taken it: from here nothing can say it failed (S11).
         const sent = () => {
             setError(null);
+            setSendProblem(null);
             setSentNote(sentLine(amount, sentTo));
             closeSend();
             setSendTo('');
@@ -481,7 +504,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
             setSending(false);
             if (!writeAnswerLost(e)) {
                 // A refusal: the node's words (paymentFailedWords: never "try again" for a lost answer).
-                setError(paymentFailedWords(e, t('Transfer failed')));
+                setSendProblem(paymentFailedWords(e, t('Transfer failed')));
                 return;
             }
             // A Send carries no payment id, so a second one pays twice: a lost answer may have paid. The form keeps what was
@@ -652,8 +675,19 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
     function closeSend() {
         setShowSend(false);
         setGiftNote(null);
+        setSendProblem(null);
         if (toEnterprise) { setSendTo(''); setPickedCard(null); }
     }
+    // More than is held, known before the press from the balance on screen: said at the button, which waits (the node
+    // would refuse it, and handleSend does too).
+    const overHeld = !!balanceInfo && sendRead.ok && sendRead.value > balance;
+    const sendOff = sending || payHold.held || !sendTo || !sendAmount || overHeld;
+    const sendProblemBox = sendProblem && (
+        <div ref={sendProblemRef} tabIndex={-1} role="alert" data-testid="send-error"
+            className="rounded-xl p-3 mt-3 text-sm font-bold text-center break-words border bg-red-50 dark:bg-red-950/30 border-red-200 dark:border-red-900 text-red-700 dark:text-red-300 outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+            {sendProblem}
+        </div>
+    );
     const ts = balanceInfo?.trustStats;
     const uniquePartners = ts?.uniquePartners ?? 0;
 
@@ -1052,6 +1086,8 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                             </button>
                         )}
 
+                        {!showSend && sendProblemBox}
+
                         {/* The node has taken a send: said here, where the form was, until Send opens again (S11). */}
                         {sentNote && !showSend && (
                             <p data-testid="ledger-sent-note" role="status" className="rounded-xl p-3 mt-4 text-sm font-bold text-center break-words border bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300">
@@ -1071,7 +1107,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                                 role="tab"
                                                 aria-selected={sendKind === kind}
                                                 data-testid={`send-kind-${kind}`}
-                                                onClick={() => { setSendKind(kind); setGiftNote(null); }}
+                                                onClick={() => { setSendKind(kind); setGiftNote(null); setSendProblem(null); }}
                                                 className={`flex-1 min-w-0 min-h-[44px] px-2 py-2 rounded-xl border text-sm font-bold break-words cursor-pointer transition-all ${
                                                     sendKind === kind
                                                         ? 'bg-bp-commit-fill text-bp-commit-on border-transparent'
@@ -1112,7 +1148,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                                 pickable.map(m => (
                                                     <button
                                                         key={m.publicKey}
-                                                        onClick={() => { setSendTo(m.publicKey); setPickedCard({ publicKey: m.publicKey, callsign: m.callsign }); setShowMemberPicker(false); setMemberSearch(''); }}
+                                                        onClick={() => { setSendTo(m.publicKey); setPickedCard({ publicKey: m.publicKey, callsign: m.callsign }); setShowMemberPicker(false); setMemberSearch(''); setSendProblem(null); }}
                                                         className={`w-full p-3 text-left text-sm hover:bg-nature-50 dark:hover:bg-nature-900 flex justify-between items-center cursor-pointer border-none bg-transparent ${sendTo === m.publicKey ? 'bg-emerald-50 dark:bg-emerald-950/20 text-emerald-600 dark:text-emerald-400' : 'text-nature-900 dark:text-white'}`}
                                                     >
                                                         <span className="font-bold">{m.callsign}</span>
@@ -1126,12 +1162,14 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
 
                                 {/* A payment whose answer was lost, held on both tabs (lib/payment-hold.ts): drawn from the hold, so it
                                     stays when the form is closed and opened again, and both buttons below are off under it. */}
-                                <PaymentHeld phase={payHold.phase} onCheckAgain={payHold.checkAgain} testId="send-held" />
-                                {payNotThere && !payHold.held && (
-                                    <p data-testid="send-not-there" role="status" className="rounded-xl p-3 mb-4 text-sm font-bold text-center break-words border bg-nature-100 dark:bg-nature-900 border-nature-200 dark:border-nature-800 text-nature-800 dark:text-nature-200">
-                                        {t(HOLD_WORDS.notThere)}
-                                    </p>
-                                )}
+                                <div ref={sendHeldRef} tabIndex={-1} className="outline-none rounded-xl focus-visible:ring-2 focus-visible:ring-red-500">
+                                    <PaymentHeld phase={payHold.phase} onCheckAgain={payHold.checkAgain} testId="send-held" />
+                                    {payNotThere && !payHold.held && (
+                                        <p data-testid="send-not-there" role="status" className="rounded-xl p-3 mb-4 text-sm font-bold text-center break-words border bg-nature-100 dark:bg-nature-900 border-nature-200 dark:border-nature-800 text-nature-800 dark:text-nature-200">
+                                            {t(HOLD_WORDS.notThere)}
+                                        </p>
+                                    )}
+                                </div>
                                 {sendKind === 'credit' ? (() => {
                                     const canGive = giftOffer?.canGive ?? 0;
                                     // Off while a payment whose answer was lost is held (payHold), whichever tab the form is on.
@@ -1186,7 +1224,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                     inputMode="decimal"
                                     placeholder={t('Amount in Beans')}
                                     value={sendAmount}
-                                    onChange={(e) => setSendAmount(e.target.value)}
+                                    onChange={(e) => { setSendAmount(e.target.value); setSendProblem(null); }}
                                     className="w-full p-3.5 rounded-xl border border-nature-200 dark:border-nature-800 bg-white dark:bg-nature-950 text-nature-900 dark:text-white text-[15px] font-medium mb-3 focus:ring-2 focus:ring-[#d97757] outline-none shadow-sm transition-all"
                                 />
                                 <input
@@ -1214,16 +1252,21 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                 <button
                                     data-testid="send-confirm"
                                     onClick={handleSend}
-                                    disabled={sending || payHold.held || !sendTo || !sendAmount}
+                                    disabled={sendOff}
+                                    aria-describedby={overHeld ? 'send-why' : undefined}
                                     className={`w-full p-3.5 rounded-xl text-[15px] font-bold border-none transition-all shadow-md ${
-                                        sending || payHold.held || !sendTo || !sendAmount
+                                        sendOff
                                             ? 'bg-nature-300 dark:bg-nature-800 text-nature-500 cursor-not-allowed'
                                             : 'bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on cursor-pointer'
                                     }`}
                                 >
                                     {sending ? t('Sending...') : sendButtonWords(sendRead.ok ? sendRead.value : 0)}
                                 </button>
+                                {overHeld && !sendProblem && (
+                                    <p id="send-why" data-testid="send-why" role="status" className="m-0 mt-2 text-sm text-center break-words text-nature-700 dark:text-nature-300 font-medium">{overHeldWords()}</p>
+                                )}
                                 </>)}
+                                {sendKind === 'beans' && sendProblemBox}
                             </div>
                         )}
                     </div>

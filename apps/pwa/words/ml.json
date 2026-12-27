@@ -1941,11 +1941,11 @@
     "other": "അത് {n} വാക്കുകളാണ്. ക്രമത്തിൽ 12 എണ്ണവും ടൈപ്പ് ചെയ്യുക."
   },
   "The 14 days ran out before a majority said yes.": "ഭൂരിപക്ഷം പേർ അനുകൂലിക്കുന്നതിന് മുമ്പ് 14 ദിവസത്തെ കാലാവധി കഴിഞ്ഞു.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് കഴിഞ്ഞു. പൂർത്തിയാക്കുമ്പോൾ {n} പയർ കോമൺസിലേക്ക് മാറ്റുകയും, എല്ലാ സഹകാരികളെയും ഒഴിവാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു.",
     "other": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് കഴിഞ്ഞു. പൂർത്തിയാക്കുമ്പോൾ {n} പയർ കോമൺസിലേക്ക് മാറ്റുകയും, എല്ലാ സഹകാരികളെയും ഒഴിവാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് കഴിഞ്ഞു. പൂർത്തിയാക്കുമ്പോൾ {n} പയർ കോമൺസിലേക്ക് മാറ്റുകയും, എല്ലാ സൂക്ഷിപ്പുകാരെയും ഒഴിവാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു.",
     "other": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് കഴിഞ്ഞു. പൂർത്തിയാക്കുമ്പോൾ {n} പയർ കോമൺസിലേക്ക് മാറ്റുകയും, എല്ലാ സൂക്ഷിപ്പുകാരെയും ഒഴിവാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു."
   },
@@ -2389,11 +2389,11 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "നിർത്തലാക്കൽ പൂർത്തിയായി. {amount} 🫘 കോമൺസിലേക്ക് മാറ്റി സൂക്ഷിപ്പുകാരെ സ്വതന്ത്രരാക്കി.",
   "Wind-up initiated. 7-day grace period has begun.": "നിർത്തലാക്കൽ ആരംഭിച്ചു. 7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് തുടങ്ങി.",
   "Winding Up": "നിർത്തലാക്കുന്നു",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "നിർത്തലാക്കൽ {amount} പയർ കോമൺസിലേക്ക് തിരികെ നൽകുകയും, {n} സഹകാരിയെ സ്വതന്ത്രമാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു. അടുത്ത 7 ദിവസത്തേക്ക് ഏത് സഹകാരിക്കും ഇത് നിർത്താനാകും.",
     "other": "നിർത്തലാക്കൽ {amount} പയർ കോമൺസിലേക്ക് തിരികെ നൽകുകയും, {n} സഹകാരികളെ സ്വതന്ത്രമാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു. അടുത്ത 7 ദിവസത്തേക്ക് ഏത് സഹകാരിക്കും ഇത് നിർത്താനാകും."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "നിർത്തലാക്കൽ {amount} പയർ കോമൺസിലേക്ക് തിരികെ നൽകുകയും, {n} സൂക്ഷിപ്പുകാരനെ സ്വതന്ത്രമാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു. അടുത്ത 7 ദിവസത്തേക്ക് ഏത് സൂക്ഷിപ്പുകാരനും ഇത് നിർത്താനാകും.",
     "other": "നിർത്തലാക്കൽ {amount} പയർ കോമൺസിലേക്ക് തിരികെ നൽകുകയും, {n} സൂക്ഷിപ്പുകാരെ സ്വതന്ത്രമാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു. അടുത്ത 7 ദിവസത്തേക്ക് ഏത് സൂക്ഷിപ്പുകാരനും ഇത് നിർത്താനാകും."
   },
@@ -4095,7 +4095,10 @@
   "⏸️ PAUSED": "⏸️ താൽക്കാലിക നിർത്തൽ",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ ഈ സന്ദേശം എൻക്രിപ്റ്റ് ചെയ്തിട്ടില്ല, അതിനാൽ ആരാണ് എഴുതിയതെന്ന് BeanPool-ന് സ്ഥിരീകരിക്കാൻ കഴിയില്ല. ഇത് കാണിക്കുന്നില്ല.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ ഒരു കമ്മ്യൂണിറ്റിയെങ്കിലും ടിക്ക് ചെയ്യുക, അല്ലെങ്കിൽ ഇത് ഇവിടെ തന്നെ നിൽക്കും.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ നിങ്ങൾ ഇത് {date}ന് ഏറ്റെടുത്തു · {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ നിങ്ങൾ ഇത് {date}ന് ഏറ്റെടുത്തു · {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു",
+    "other": "✅ നിങ്ങൾ ഇത് {date}ന് ഏറ്റെടുത്തു · {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു"
+  },
   "✅ You took this up on {date}": "✅ നിങ്ങൾ ഇത് {date}ന് ഏറ്റെടുത്തു",
   "✏️ Add a title and start time": "✏️ തലക്കെട്ടും ആരംഭ സമയവും ചേർക്കുക",
   "⭐ Review": "⭐ അവലോകനം",

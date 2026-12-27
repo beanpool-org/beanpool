@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { reportAbuse } from '../lib/api';
 import { useCoversScreen } from '../lib/screen-cover';
-import { REPORT_WORDS } from '../lib/reportReasons';
+import { REPORT_WORDS, reportFailureText, reportUrgentLines } from '../lib/reportReasons';
 import { t } from '@beanpool/core';
 import { ReportReasons } from './ReportReasons';
 
@@ -18,9 +18,11 @@ interface Props {
     onReported?: () => void;
     /**
      * Sends the report another way than POST /api/reports, with the reason as it goes to the node: one line of a locked group
-     * chat, with its key (MessagesPage, lib/group-chat-lines.ts reportSealedGroupLine). Throws the node's refusal.
+     * chat, with its key (MessagesPage, lib/group-chat-lines.ts reportSealedGroupLine). Throws the node's refusal. Resolves
+     * with a sentence when it is done but the report did not go as asked (a message request's deleted line): that sentence is
+     * said in place of the form, as a sent report's is.
      */
-    onSubmitReason?: (reason: string) => Promise<void>;
+    onSubmitReason?: (reason: string) => Promise<void | string>;
     /** The card's title in place of "Report {name}". */
     title?: string;
     /** One sentence under the title: what the moderators get with this report. */
@@ -47,9 +49,21 @@ export function ReportModal({
     const [details, setDetails] = useState('');
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
-    // The node took it: the card says so in place of the form, and Done closes (rehearsal 14 Oct N3, was an alert()).
-    const [sent, setSent] = useState(false);
+    // Child safety that did not go: the emergency line, beside what says so.
+    const [urgent, setUrgent] = useState<string[]>([]);
+    // It is done: the card says so in place of the form, and Done closes (rehearsal 14 Oct N3, was an alert()). The sentence
+    // is the sent one, or what onSubmitReason resolved with.
+    const [sent, setSent] = useState<string | null>(null);
+    // That sentence says the report did not go as asked: never in the success green.
+    const [notAsAsked, setNotAsAsked] = useState(false);
     const modalCardRef = useRef<HTMLDivElement>(null);
+    // What became of a send: brought into view and focused, so a small screen never keeps it above the fold.
+    const outcomeRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        if (!sent && !error) return;
+        outcomeRef.current?.scrollIntoView?.({ block: 'center' });
+        outcomeRef.current?.focus({ preventScroll: true });
+    }, [sent, error]);
 
     // Reset draft state and errors cleanly whenever modal opens, and establish focus
     useEffect(() => {
@@ -58,7 +72,9 @@ export function ReportModal({
             setDetails('');
             setSubmitting(false);
             setError(null);
-            setSent(false);
+            setUrgent([]);
+            setSent(null);
+            setNotAsAsked(false);
             const timer = setTimeout(() => {
                 modalCardRef.current?.focus();
             }, 50);
@@ -91,17 +107,22 @@ export function ReportModal({
         if (!selectedReason || submitting) return;
         setSubmitting(true);
         setError(null);
+        setUrgent([]);
+        const finalReason = details.trim()
+            ? `${selectedReason}: ${details.trim()}`
+            : selectedReason;
         try {
-            const finalReason = details.trim()
-                ? `${selectedReason}: ${details.trim()}`
-                : selectedReason;
-
-            if (onSubmitReason) await onSubmitReason(finalReason);
+            let said: void | string = undefined;
+            if (onSubmitReason) said = await onSubmitReason(finalReason);
             else await reportAbuse(reporterPubkey, targetPubkey, finalReason, targetPostId, targetPulseItemId);
-            setSent(true);
-        } catch (e: any) {
+            // A sentence of its own says the report did not go as asked.
+            if (said) setUrgent(reportUrgentLines(finalReason));
+            setNotAsAsked(!!said);
+            setSent(said || t(REPORT_WORDS.sent));
+        } catch (e) {
             // The choice and the words stay, so the member can send again without retyping.
-            setError(e?.message || t('Failed to submit report. Please try again.'));
+            setUrgent(reportUrgentLines(finalReason));
+            setError(reportFailureText(e, t('Failed to submit report. Please try again.')));
         } finally {
             setSubmitting(false);
         }
@@ -122,7 +143,7 @@ export function ReportModal({
                 className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl w-full max-w-md max-h-full overflow-y-auto scroll-pb-24 p-5 sm:p-6 shadow-xl flex flex-col gap-4 outline-none"
             >
                 <div className="flex items-center justify-between border-b border-nature-100 dark:border-nature-800 pb-3">
-                    <h3 id="report-modal-title" className="text-base font-bold text-nature-950 dark:text-white flex items-center gap-2">
+                    <h3 id="report-modal-title" className="min-w-0 break-words text-base font-bold text-nature-950 dark:text-white flex items-center gap-2">
                         <span aria-hidden="true">🚩</span> {title ?? t('Report {name}', { name: targetName })}
                     </h3>
                     <button
@@ -141,9 +162,10 @@ export function ReportModal({
                 )}
                 {sent ? (
                     <>
-                        <p role="status" data-testid="report-sent" className="m-0 text-sm font-semibold text-bp-ink-success">
-                            {t(REPORT_WORDS.sent)}
-                        </p>
+                        <div ref={outcomeRef} tabIndex={-1} role="status" data-testid="report-sent" className={`flex flex-col gap-2 text-sm font-semibold outline-none ${notAsAsked ? 'text-bp-ink-warning' : 'text-bp-ink-success'}`}>
+                            {urgent.map((line) => <p key={line} className="m-0 text-bp-ink-danger">{line}</p>)}
+                            <p className="m-0">{sent}</p>
+                        </div>
                         <button
                             type="button"
                             onClick={close}
@@ -154,8 +176,9 @@ export function ReportModal({
                     </>
                 ) : (<>
                 {error && (
-                    <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-xs text-red-600 dark:text-red-400 font-medium">
-                        {error}
+                    <div ref={outcomeRef} tabIndex={-1} role="alert" data-testid="report-error" className="flex flex-col gap-2 p-3 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-xs text-red-600 dark:text-red-400 font-medium outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+                        {urgent.map((line) => <p key={line} className="m-0 font-bold">{line}</p>)}
+                        <p className="m-0">{error}</p>
                     </div>
                 )}
 
@@ -187,12 +210,12 @@ export function ReportModal({
                   * fade to their picked colours, at once where the member asks for less motion (walk 2, 15 Nov: caught
                   * mid-fade, a picked reason's Submit read as still off).
                   */}
-                <div data-testid="report-actions" className="sticky -bottom-5 sm:-bottom-6 -mx-5 sm:-mx-6 -mb-5 sm:-mb-6 px-5 sm:px-6 pb-5 sm:pb-6 pt-3 flex gap-2 bg-white dark:bg-nature-900 border-t border-nature-100 dark:border-nature-800 rounded-b-2xl">
+                <div data-testid="report-actions" className="sticky -bottom-5 sm:-bottom-6 -mx-5 sm:-mx-6 -mb-5 sm:-mb-6 px-5 sm:px-6 pb-5 sm:pb-6 pt-3 flex flex-wrap gap-2 bg-white dark:bg-nature-900 border-t border-nature-100 dark:border-nature-800 rounded-b-2xl">
                     <button
                         type="button"
                         onClick={onClose}
                         disabled={submitting}
-                        className="flex-1 min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-xs bg-nature-100 dark:bg-nature-800 text-nature-700 dark:text-nature-300 hover:bg-nature-200 dark:hover:bg-nature-700 dark:hover:text-nature-200 border-none cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nature-400"
+                        className="grow basis-[min-content] max-w-full break-words break-keep min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-xs bg-nature-100 dark:bg-nature-800 text-nature-700 dark:text-nature-300 hover:bg-nature-200 dark:hover:bg-nature-700 dark:hover:text-nature-200 border-none cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nature-400"
                     >
                         {t('Cancel')}
                     </button>
@@ -200,7 +223,7 @@ export function ReportModal({
                         type="button"
                         onClick={handleSubmit}
                         disabled={submitting || !selectedReason}
-                        className={`flex-1 min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-xs border-none transition-all motion-reduce:transition-none flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
+                        className={`grow basis-[min-content] max-w-full break-words break-keep min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-xs border-none transition-all motion-reduce:transition-none flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
                             selectedReason
                                 ? 'bg-bp-danger-fill hover:bg-bp-danger-hover text-bp-danger-on disabled:opacity-60 cursor-pointer shadow-sm'
                                 : 'bg-bg-hover text-text-muted cursor-not-allowed'

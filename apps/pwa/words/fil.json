@@ -1941,11 +1941,11 @@
     "other": "{n} na salita iyan. I-type ang lahat ng 12, ayon sa pagkakasunod-sunod."
   },
   "The 14 days ran out before a majority said yes.": "Naubos ang 14 araw bago mayorya ang nagsabi ng oo.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "Lumipas na ang 7-araw na palugit. Ang pagtatapos ay naglilipat ng {n} munggo sa Komun, nagpapalaya sa lahat ng katuwang, at nagsasara nang tuluyan sa {name}.",
     "other": "Lumipas na ang 7-araw na palugit. Ang pagtatapos ay naglilipat ng {n} munggo sa Komun, nagpapalaya sa lahat ng katuwang, at nagsasara nang tuluyan sa {name}."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "Lumipas na ang 7-araw na palugit. Ang pagtatapos ay naglilipat ng {n} munggo sa Komun, nagpapalaya sa lahat ng tagapangalaga, at nagsasara nang tuluyan sa {name}.",
     "other": "Lumipas na ang 7-araw na palugit. Ang pagtatapos ay naglilipat ng {n} munggo sa Komun, nagpapalaya sa lahat ng tagapangalaga, at nagsasara nang tuluyan sa {name}."
   },
@@ -2389,11 +2389,11 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "Natapos ang pagsasara. Inilipat ang {amount} 🫘 sa Komun at pinalaya ang mga tagapangalaga.",
   "Wind-up initiated. 7-day grace period has begun.": "Sinimulan ang pagsasara. Nagsimula na ang 7-araw na palugit.",
   "Winding Up": "Nagsasara",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "Ang pagsasara ay nagbabalik ng {amount} munggo sa Komun, nagpapalaya sa {n} katuwang, at nagsasara nang tuluyan sa {name}. Maaari itong pigilan ng sinumang katuwang sa susunod na 7 araw.",
     "other": "Ang pagsasara ay nagbabalik ng {amount} munggo sa Komun, nagpapalaya sa {n} katuwang, at nagsasara nang tuluyan sa {name}. Maaari itong pigilan ng sinumang katuwang sa susunod na 7 araw."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "Ang pagsasara ay nagbabalik ng {amount} munggo sa Komun, nagpapalaya sa {n} tagapangalaga, at nagsasara nang tuluyan sa {name}. Maaari itong pigilan ng sinumang tagapangalaga sa susunod na 7 araw.",
     "other": "Ang pagsasara ay nagbabalik ng {amount} munggo sa Komun, nagpapalaya sa {n} tagapangalaga, at nagsasara nang tuluyan sa {name}. Maaari itong pigilan ng sinumang tagapangalaga sa susunod na 7 araw."
   },
@@ -4095,7 +4095,10 @@
   "⏸️ PAUSED": "⏸️ NAKA-PAUSE",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Hindi naka-encrypt ang mensaheng ito, kaya hindi makumpirma ng BeanPool kung sino ang sumulat nito. Hindi ito ipinapakita.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ Lagyan ng tsek ang kahit isang komunidad, o mananatili ito rito.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Kinuha mo ito noong {date} · {n} Munggo na hawak sa tiwala",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ Kinuha mo ito noong {date} · {n} Munggo na hawak sa tiwala",
+    "other": "✅ Kinuha mo ito noong {date} · {n} Munggo na hawak sa tiwala"
+  },
   "✅ You took this up on {date}": "✅ Kinuha mo ito noong {date}",
   "✏️ Add a title and start time": "✏️ Magdagdag ng pamagat at oras ng simula",
   "⭐ Review": "⭐ Review",

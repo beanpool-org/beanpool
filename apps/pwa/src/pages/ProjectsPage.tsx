@@ -678,7 +678,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
 
             {/* Section Switcher: Decide vs Groups — the one sticky row, where Decide is available (live or preview). */}
             {hasDecide && (
-            <div className="sticky top-0 z-40 px-4 py-2" data-testid="commons-section-tabs">
+            <div className="sticky top-0 z-40 px-4 py-2 bg-bg-primary" data-testid="commons-section-tabs">
                 {/* Emoji over label below `sm`: side by side, the three tabs need ~400px and pushed
                     Groups off a 320px screen at 1.3x text. */}
                 <div className="max-w-lg sm:max-w-2xl lg:max-w-4xl xl:max-w-7xl mx-auto w-full flex gap-2 rounded-xl dark:gap-0 dark:bg-nature-950 dark:p-1 dark:border dark:border-nature-800">

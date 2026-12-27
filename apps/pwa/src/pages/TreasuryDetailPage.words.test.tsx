@@ -75,8 +75,8 @@ function busy(over: Record<string, unknown> = {}) {
             { id: 'p2', type: 'need', title: 'Coop cleaning', price_c: 1000 },
         ],
         flow: [
-            { id: 'f1', memo: 'Egg sale', amount_c: 600, incoming: true, timestamp: at(-2 * DAY) },
-            { id: 'f2', memo: '', amount_c: 200, incoming: false, timestamp: at(-DAY) },
+            { id: 'f1', kind: 'member', name: 'Dan', memo: 'Egg sale', amount_c: 600, incoming: true, timestamp: at(-2 * DAY) },
+            { id: 'f2', kind: 'deal', deal: { status: 'completed', buyer: true }, amount_c: 200, incoming: false, timestamp: at(-DAY) },
         ],
         lat: -28.55, lng: 153.5,
         ...over,
@@ -88,8 +88,8 @@ const LEDGER = {
     period: { since: null, until: null },
     summary: { totalIncome: 12000, totalSpend: 4000, netChange: 7800, startingBalance: -9050, endingBalance: -1250, transactionCount: 3 },
     entries: [
-        { id: 'e1', timestamp: at(-3 * DAY), direction: 'income', amount_c: 12000, fee_c: 200, netAmount: 11800, counterparty: 'member-dan', counterpartyName: 'Dan', memo: 'Veggie box', runningBalance: 2950 },
-        { id: 'e2', timestamp: at(-2 * DAY), direction: 'spend', amount_c: 4000, fee_c: 0, netAmount: 4000, counterparty: 'member-eve', counterpartyName: '', memo: '', runningBalance: -1250 },
+        { id: 'e1', timestamp: at(-3 * DAY), direction: 'income', amount_c: 12000, fee_c: 200, netAmount: 11800, counterparty: 'member-dan', counterpartyName: 'Dan', memo: 'Veggie box', row: { incoming: true, kind: 'member', name: 'Dan', memo: 'Veggie box' }, runningBalance: 2950 },
+        { id: 'e2', timestamp: at(-2 * DAY), direction: 'spend', amount_c: 4000, fee_c: 0, netAmount: 4000, counterparty: 'member-eve', counterpartyName: 'A deal', memo: '', row: { incoming: false, kind: 'deal', deal: { status: 'completed', buyer: true } }, runningBalance: -1250 },
     ],
 };
 
@@ -343,7 +343,10 @@ describe('the enterprise page in English', () => {
         expect(screen.getAllByText('+120 🫘')).toHaveLength(2);
         expect(screen.getAllByText('−40 🫘')).toHaveLength(2);
         expect(screen.getAllByText('Starting balance:', { exact: false })[0].textContent).toBe('Starting balance: −90.50 🫘');
-        expect(screen.getAllByText('Transfer')).toHaveLength(2);
+        // What each row was, in the Ledger's words (core enterpriseRowName): once in Income & Spend, once in Recent Activity.
+        expect(screen.getAllByText('Paid the seller: Market deal')).toHaveLength(2);
+        expect(screen.getByText('Received from Dan')).toBeInTheDocument();
+        expect(screen.queryByText('Transfer')).toBeNull();
         expect(screen.getByText('removed by a keeper')).toBeInTheDocument();
         expect(screen.getByText('This message was deleted')).toBeInTheDocument();
         expect(screen.getByRole('textbox', { name: 'Message the enterprise' })).toHaveAttribute('placeholder', 'Message the enterprise...');

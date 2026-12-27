@@ -200,8 +200,14 @@ describe('P&L helpers', () => {
     });
 
     it('came in / went out, with the counterparty name', () => {
-        expect(ledgerLineLabels({ direction: 'income', counterpartyName: 'Alice', memo: 'Bread x2' })).toEqual({ flow: 'Came in', with: 'Alice', what: 'Bread x2' });
-        expect(ledgerLineLabels({ direction: 'spend', counterpartyName: '', memo: '' })).toEqual({ flow: 'Went out', with: 'Member', what: 'Transfer' });
+        expect(ledgerLineLabels({ direction: 'income', row: { incoming: true, kind: 'member', name: 'Alice', memo: 'Bread x2' } })).toEqual({ flow: 'Came in', with: 'Alice', what: 'Bread x2' });
+        // A deal says what happened to its Beans, by name to its keepers; to others it says the same with no name or title.
+        expect(ledgerLineLabels({ direction: 'spend', row: { incoming: false, kind: 'deal', name: 'Mia', deal: { status: 'completed', buyer: true, title: 'Flour' } } }))
+            .toEqual({ flow: 'Went out', with: 'Mia', what: 'Paid Mia: Flour' });
+        expect(ledgerLineLabels({ direction: 'spend', row: { incoming: false, kind: 'deal', deal: { status: 'pending', buyer: true } } }))
+            .toEqual({ flow: 'Went out', with: 'the seller', what: 'Held in trust: Market deal (for the seller)' });
+        // A node that says no more than which way the Beans went.
+        expect(ledgerLineLabels({ direction: 'spend' })).toMatchObject({ flow: 'Went out', what: 'Sent' });
         // The line's amount_c, whole hundredths: written as every figure is, a spend with the true minus.
         expect(signedBeans(1200, 'income')).toBe('+12 🫘');
         expect(signedBeans(350, 'spend')).toBe('−3.50 🫘');

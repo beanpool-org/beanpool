@@ -9,40 +9,44 @@
 import { formatHundredths } from '@beanpool/core';
 import type { EscrowDisputeAction } from './escrow.js';
 
-const beans = (amount_c: number): string => `${formatHundredths(amount_c, 'en')} Beans`;
-const isFree = (amount_c: number): boolean => amount_c === 0;
+/** A chat line's data and sendPushNotification's may leave the figure out; formatHundredths then writes its dash. */
+type Amount = number | undefined;
+
+const beans = (amount_c: Amount): string => `${formatHundredths(amount_c, 'en')} Beans`;
+/** Known to be free: a caller that knows no amount gets the words of a deal in Beans. */
+const isFree = (amount_c: Amount): boolean => amount_c === 0;
 
 export const dealNotice = {
     /** An Offer taken up at once: what its price did. */
-    accepted: (who: string, title: string, amount_c: number): string =>
+    accepted: (who: string, title: string, amount_c: Amount): string =>
         `${who} accepted "${title}". ${isFree(amount_c) ? 'It is free, so no Beans move.' : `${beans(amount_c)} are held in trust.`}`,
     /** `amount_c`: what the deal held. `paid_c`: what reached the seller, after the fee (0 too where a few cents an hour were confirmed for minutes). */
-    released: (title: string, amount_c: number, paid_c: number): string => (isFree(amount_c)
+    released: (title: string, amount_c: Amount, paid_c: Amount): string => (isFree(amount_c)
         ? `The deal for "${title}" is done. It was free, so no Beans moved.`
         : isFree(paid_c)
         ? `The deal for "${title}" is done. The Beans held in trust went back to the buyer.`
         : `Payment of ${beans(paid_c)} was released for "${title}"`),
-    cancelled: (title: string, amount_c: number): string =>
+    cancelled: (title: string, amount_c: Amount): string =>
         `Deal for "${title}" was cancelled. ${isFree(amount_c) ? 'It was free, so no Beans moved.' : 'Any Beans held in trust went back to the buyer.'}`,
-    ruled: (by: string, action: EscrowDisputeAction, title: string, amount_c: number): string => (isFree(amount_c)
+    ruled: (by: string, action: EscrowDisputeAction, title: string, amount_c: Amount): string => (isFree(amount_c)
         ? `Dispute arbitrated by ${by}: the deal for "${title}" is ${ruledEnd(action)}. It was free, so no Beans moved.`
         : `Dispute arbitrated by ${by}: ${ruledBeans(action)} for "${title}"`),
     /** The two of state-engine.ts sendPushNotification, which knows a line's amount only. */
-    held: (title: string, amount_c: number): string => (isFree(amount_c)
+    held: (title: string, amount_c: Amount): string => (isFree(amount_c)
         ? `The deal for "${title}" is under way. It is free, so no Beans move.` : `${beans(amount_c)} are held in trust for "${title}"`),
-    paidOut: (title: string, paid_c: number): string => (isFree(paid_c) ? `The deal for "${title}" is done.` : `Payment of ${beans(paid_c)} released for "${title}"`),
+    paidOut: (title: string, paid_c: Amount): string => (isFree(paid_c) ? `The deal for "${title}" is done.` : `Payment of ${beans(paid_c)} released for "${title}"`),
     /** The buyer's nudge about a deal still open after `days` (a loan has its own: state-engine.ts loanNudgeBody). */
-    stillOpen: (title: string | null | undefined, days: number, amount_c: number): string =>
+    stillOpen: (title: string | null | undefined, days: number, amount_c: Amount): string =>
         `"${title || 'A deal'}" has been under way for over ${days} days. ${isFree(amount_c) ? 'Say it is done, or cancel the deal.' : 'Release the Beans to the seller, or cancel the deal.'}`,
 };
 
 /** The English copy stored beside each of a deal's chat lines. */
 export const dealChatCopy = {
-    held: (amount_c: number): string => (isFree(amount_c) ? 'This one is free. No Beans move.' : `${beans(amount_c)} held in trust.`),
+    held: (amount_c: Amount): string => (isFree(amount_c) ? 'This one is free. No Beans move.' : `${beans(amount_c)} held in trust.`),
     /** `paid_c` is all the line's data has: what reached the seller, after the fee. */
-    released: (paid_c: number): string => (isFree(paid_c) ? 'The deal is done.' : `Payment of ${beans(paid_c)} released to the seller.`),
-    cancelled: (amount_c: number): string => (isFree(amount_c) ? 'Deal cancelled. It was free, so no Beans moved.' : 'Deal cancelled. Any Beans held in trust went back to the buyer.'),
-    ruled: (by: string, action: string | undefined, amount_c: number, reason?: string): string =>
+    released: (paid_c: Amount): string => (isFree(paid_c) ? 'The deal is done.' : `Payment of ${beans(paid_c)} released to the seller.`),
+    cancelled: (amount_c: Amount): string => (isFree(amount_c) ? 'Deal cancelled. It was free, so no Beans moved.' : 'Deal cancelled. Any Beans held in trust went back to the buyer.'),
+    ruled: (by: string, action: string | undefined, amount_c: Amount, reason?: string): string =>
         `Dispute arbitrated by ${by}: ${isFree(amount_c) ? `the deal is ${ruledEnd(action)}, and it was free, so no Beans moved` : ruledBeans(action)}${reason ? ` — ${reason}` : ''}.`,
 };
 

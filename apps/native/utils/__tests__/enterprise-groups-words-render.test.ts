@@ -223,7 +223,7 @@ function leadsView(over: Record<string, unknown> = {}) {
         ],
         deferredClaims: [{ id: 'w1', status: 'pending', amount_c: 1800 }],
         posts: LISTINGS,
-        flow: [{ incoming: true, amount_c: 800, memo: 'loaf sale', timestamp: iso(now - DAY) }, { incoming: false, amount_c: 500, memo: '', timestamp: iso(now - 2 * DAY) }],
+        flow: [{ incoming: true, kind: 'member', name: 'Zoe', amount_c: 800, memo: 'loaf sale', timestamp: iso(now - DAY) }, { incoming: false, kind: 'deal', deal: { status: 'completed', buyer: true }, amount_c: 500, timestamp: iso(now - 2 * DAY) }],
         pendingBids: [{ id: 'b1', post_title: 'Oven repair', peer_callsign: 'Ivo', amount_c: 3000 }],
         activeDeals: [
             { id: 'd1', post_id: 'p1', post_title: 'Sourdough loaf', peer_callsign: 'Zoe', amount_c: 400, action_required: 'fulfill' },
@@ -535,6 +535,48 @@ describe('the enterprise page in the pseudo-locale: every word on it came throug
         expect(host.textContent).toContain('Votes among this enterprise\'s keepers. More than half must vote.');
         expect(byLabel('Vote Yes on Pay Mia for the oven door')).not.toBeNull();
         expect(host.textContent).toContain('removed by a keeper');
+    });
+});
+
+describe('Recent Activity and Income & Spend say what happened, in the Ledger\'s words (sweep 23 Dec, row D)', () => {
+    const deal = (status: string, buyer: boolean, title?: string) => ({ status, buyer, ...(title ? { title } : {}) });
+    const page = async (rows: Record<string, unknown>[]) => {
+        net.answer = community({
+            getTreasuryDetail: leadsView({ flow: rows.map((r, i) => ({ ...r, amount_c: 2000, timestamp: iso(now - i * DAY) })) }),
+            // The entry's own memo is the node's note, as it is kept: the page must not show it.
+            getEnterpriseLedger: { ...LEDGER, entries: rows.map((row, i) => ({ id: `e${i}`, timestamp: iso(now - i * DAY), direction: row.incoming ? 'income' : 'spend', amount_c: 2000, fee_c: 0,
+                netAmount: 2000, counterparty: 'escrow_x', counterpartyName: 'Escrow', memo: 'Escrow hold for offer 05dcf638-2a56', row, runningBalance: 5000 })) },
+        });
+        await renderIn('en');
+        await openMoney();
+        return host.textContent ?? '';
+    };
+
+    it('to a keeper: held, sent back, paid and by whom, with the deal\'s name', async () => {
+        const said = await page([
+            { incoming: false, kind: 'deal', name: 'Mia', deal: deal('pending', true, 'Flour') },
+            { incoming: true, kind: 'deal', name: 'Mia', deal: deal('cancelled', true, 'Yeast') },
+            { incoming: true, kind: 'deal', name: 'Zoe', deal: deal('completed', false, 'Rye loaf') },
+            { incoming: true, kind: 'member', name: 'Zoe', memo: 'For the oven' },
+            { incoming: false, kind: 'commons', reason: 'surplus' },
+        ]);
+        // Each twice: once in Income & Spend, once in Recent Activity.
+        for (const line of ['Held in trust: Flour (for Mia)', 'Sent back: Yeast', 'Zoe paid: Rye loaf', 'For the oven', 'Surplus sent to the Commons']) expect(said.split(line).length - 1, line).toBe(2);
+        expect(said).toContain('Received from Zoe');
+        expect(said).not.toMatch(/escrow|05dcf638|Transfer/i);
+        // A line is as long as it needs: nothing of it is cut off at one line.
+        const row = Array.from(host.querySelectorAll('span')).filter((el) => el.textContent === 'Held in trust: Flour (for Mia)').pop()!;
+        expect(row.getAttribute('data-lines')).toBeNull();
+    });
+
+    it('to any other member: what happened to the Beans, with no name and no title', async () => {
+        const said = await page([
+            { incoming: false, kind: 'deal', deal: deal('pending', true) },
+            { incoming: true, kind: 'deal', deal: deal('completed', false) },
+            { incoming: true, kind: 'member' },
+        ]);
+        for (const line of ['Held in trust: Market deal (for the seller)', 'The buyer paid: Market deal', 'Received from a member']) expect(said.split(line).length - 1, line).toBe(2);
+        expect(said).not.toMatch(/escrow|05dcf638|Transfer/i);
     });
 });
 

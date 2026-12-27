@@ -66,7 +66,7 @@ describe('the join step', () => {
         render(<WelcomePage onComplete={() => {}} />);
         await fillIn();
         const box = await screen.findByTestId('join-rule');
-        expect(within(box).getByText(/can owe up to 1,000 Beans \(the known floor\)/)).toBeInTheDocument();
+        expect(within(box).getByText(/get a credit line of 1,000 Beans\./)).toBeInTheDocument();
         expect(within(box).getByText("The admins also keep a list of confirmed members who owe more than half their credit line, or are in debit and haven't made a sale for 60 days.")).toBeInTheDocument();
         expect(within(box).queryByRole('checkbox')).toBeNull();
     });

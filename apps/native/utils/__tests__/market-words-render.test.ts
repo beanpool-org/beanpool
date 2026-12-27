@@ -2,7 +2,7 @@
 /**
  * The Market in the member's language (words slice S3, sweep B1): app/(tabs)/market.tsx rendered for real inside the real
  * LanguageProvider, with the components only the Market uses drawn for real too (the cards, the filter rows and their
- * tiles, the trust and distance pickers, Your deals, the poll and event cards, the activity feed, the example cards, the
+ * tiles, the More and the distance picker, Your deals, the poll and event cards, the activity feed, the example cards, the
  * new-post chooser). React Native's host components are plain tags carrying their accessibility props, placeholders and
  * the few layout props the 320 dp checks read; the node is the net-spy stand-in for utils/db, answering a small community.
  *
@@ -101,11 +101,13 @@ vi.mock('react-native', async () => {
 });
 const params = vi.hoisted(() => ({ now: {} as Record<string, string> }));
 const nav = vi.hoisted(() => ({ pushed: [] as unknown[] }));
+/** What the mounted screen reads again on coming back into view (expo-router's focus): a test runs it as that return does. */
+const focus = vi.hoisted(() => ({ heard: new Set<() => void | (() => void)>() }));
 vi.mock('expo-router', async () => {
     const { useEffect: effect } = await import('react');
     return {
         router: { push(to: unknown) { nav.pushed.push(to); }, navigate() {}, setParams() {} },
-        useFocusEffect: (cb: () => void | (() => void)) => effect(() => cb(), [cb]),
+        useFocusEffect: (cb: () => void | (() => void)) => effect(() => { focus.heard.add(cb); const off = cb(); return () => { focus.heard.delete(cb); off?.(); }; }, [cb]),
         useNavigation: () => ({ addListener: () => () => {}, isFocused: () => true }),
         useLocalSearchParams: () => params.now,
     };
@@ -167,6 +169,7 @@ vi.mock('../node-post', () => ({
     signedGet: () => new Promise(() => {}), signedPost: () => new Promise(() => {}),
     anchorUrl: async () => store.map.get('beanpool_anchor_url') ?? null,
 }));
+vi.mock('../../components/PricingGuideModal', () => ({ PricingGuideModal: () => createElement('div', { 'data-testid': 'pricing-guide' }) }));
 vi.mock('../blocklist', () => ({ getBlockedUsers: async () => [], BLOCKLIST_UPDATED_EVENT: 'blocklist_updated' }));
 const net = vi.hoisted(() => ({ calls: [] as string[], answer: null as null | ((name: string, args: unknown[]) => Promise<unknown> | undefined) }));
 vi.mock('../db', async () => (await import('./net-spy-db')).dbStandIn(net.calls, (name, args) => net.answer?.(name, args)));
@@ -311,6 +314,83 @@ function bypassing(): string[] {
 /** How many drawn texts came through t() (bracketed), so a check on an empty screen can't pass by itself. */
 const bracketed = () => Array.from(host.querySelectorAll('span')).filter((s) => /^\[.*\]$/su.test(s.textContent ?? '')).length;
 
+/** SM2 (DESIGN-market-small-screens-2612 §3.1, §3.4), on the screen itself: at this file's 320 × 569 dp with 1.3× text. */
+describe('the Market as this member left it', () => {
+    const KEY = 'beanpool_market_remembered';
+
+    it('opens in the remembered view with Beans only on and says so; Clear turns it off and remembers that', async () => {
+        store.map.set(KEY, JSON.stringify({ view: 'grid', beansOnly: true }));
+        await renderIn('en');
+        expect(byLabel('Compact view'), 'the grid is open, so the button offers the next view').not.toBeNull();
+        expect(byTestId('market-filters-on')).not.toBeNull();
+        await click(byTestId('market-filters-clear'), 'Clear');
+        expect(byTestId('market-filters-on')).toBeNull();
+        expect(JSON.parse(store.map.get(KEY)!)).toMatchObject({ view: 'grid', beansOnly: false });
+    });
+
+    it('New members picked in a community with Beans does nothing in one without, and More offers none there', async () => {
+        const traded = () => host.textContent!.includes('Maths tutoring');
+        await renderIn('en');
+        expect(traded()).toBe(true);
+        await click(byLabel('More filters'), 'the More chip');
+        await click(byTestId('market-more-newMembers'), 'New members');
+        await click(byTestId('market-more-done'), 'Done');
+        expect(traded(), 'only posts by members still to trade').toBe(false);
+        expect(byTestId('market-filters-on')).not.toBeNull();
+
+        // The same screen, back in view on a community with no Beans (the worldwide one).
+        const elsewhere = 'https://worldwide.example';
+        store.map.set('beanpool_anchor_url', elsewhere);
+        store.map.set('beanpool_node_profiles', JSON.stringify({ [elsewhere]: { profile: 'global', features: { beans: false, escrow: false }, checkedAt: new Date().toISOString() } }));
+        await act(async () => { for (const again of [...focus.heard]) again(); });
+        await settle();
+        expect(traded()).toBe(true);
+        expect(byTestId('market-filters-on')).toBeNull();
+        await click(byLabel('More filters'), 'the More chip');
+        expect(byTestId('market-more-who-all'), 'the sheet is open, with the groups').not.toBeNull();
+        expect(byTestId('market-more-newMembers')).toBeNull();
+        expect(byTestId('market-more-beans')).toBeNull();
+        expect(byTestId('market-more-pricing')).toBeNull();
+    });
+
+    it('a view picked is remembered', async () => {
+        await renderIn('en');
+        expect(byTestId('market-filters-on'), 'a new phone has no filter on').toBeNull();
+        await click(byLabel('Grid view'), 'the view button');
+        expect(JSON.parse(store.map.get(KEY)!)).toEqual({ view: 'grid' });
+    });
+
+    it('the add button is a round + with no words, read out with them', async () => {
+        await renderIn('en');
+        expect(byLabel('Add a post')!.textContent).toBe('+');
+    });
+});
+
+/** More's Pricing Guide is a window of its own, opened from a window: as the chooser's Poll and Event are. */
+describe('More › Pricing Guide opens its window once More has gone', () => {
+    const openMore = async () => { await click(byLabel('More filters'), 'the More chip'); };
+    const guide = () => host.querySelector('[data-testid="pricing-guide"]');
+
+    it('iOS: not asked for while More is still closing, which iOS would refuse for good', async () => {
+        modalControl.ios = true;
+        await renderIn('en');
+        await openMore();
+        await click(host.querySelector('[data-testid="market-more-pricing"]'), 'Pricing Guide');
+        expect(host.querySelector('[data-testid="market-more-sheet"]'), 'More is going').toBeNull();
+        expect(guide()).toBeNull();
+        await act(async () => { modalControl.finishClosing(); });
+        await settle();
+        expect(guide()).not.toBeNull();
+    });
+
+    it('Android: at once', async () => {
+        await renderIn('en');
+        await openMore();
+        await click(host.querySelector('[data-testid="market-more-pricing"]'), 'Pricing Guide');
+        expect(guide()).not.toBeNull();
+    });
+});
+
 /**
  * The Market's post buttons (Rob, iOS, 9 Nov: the Market stopped taking taps and scrolls). "Post your first Offer", the empty
  * feed's "+ Create First Post" and the filtered feed's "+ Post a Deal" used to push the listing screen with `newPost=true`,
@@ -343,7 +423,7 @@ describe('the Market\'s post buttons open its own chooser: no listing screen is 
         await renderIn('en');
         expect(host.textContent).not.toContain('One step to unlock trading');
         expect(buttonHolding('Post your first Offer')).toBeNull();
-        await opensTheChooser('ADD POST', () => buttonHolding('ADD POST'));
+        await opensTheChooser('the +', () => byLabel('Add a post'));
         // A pick hands its own type to the listing screen, as the + does: Need is a Need, not an Offer.
         await click(host.querySelector('[data-modal] [aria-label^="Need:"]'), 'Need in the chooser');
         expect(nav.pushed).toEqual([{ pathname: '/new-listing', params: { newPost: 'need' } }]);
@@ -378,7 +458,7 @@ describe('the Market\'s post buttons open its own chooser: no listing screen is 
 
     it('Poll and Event in that chooser open the Market\'s own forms, as the + does: no listing screen at all', async () => {
         await renderIn('en');
-        await click(buttonHolding('ADD POST'), 'ADD POST');
+        await click(byLabel('Add a post'), 'the +');
         await click(host.querySelector('[data-modal] [aria-label^="Community Poll:"]'), 'Poll in the chooser');
         expect(nav.pushed).toEqual([]);
         expect(chooser()).toBeNull();
@@ -394,7 +474,7 @@ describe('the Market\'s post buttons open its own chooser: no listing screen is 
     describe('iOS: a Poll or Event pick opens its form once the chooser has finished closing, and can be opened again', () => {
         const form = (type: 'poll' | 'event') => host.querySelector(`[data-testid="${type}-form"]`);
         const dismissalEnds = async () => { await act(async () => { modalControl.finishClosing(); }); await settle(); };
-        const chooserOpenedBy = async () => { await click(buttonHolding('ADD POST'), 'ADD POST'); };
+        const chooserOpenedBy = async () => { await click(byLabel('Add a post'), 'the +'); };
         const pick = (label: string) => click(host.querySelector(`[data-modal] [aria-label^="${label}:"]`), `${label} in the chooser`);
 
         for (const [type, label] of [['poll', 'Community Poll'], ['event', 'Event']] as const) {
@@ -516,7 +596,7 @@ describe('the Market in the pseudo-locale: every word on it came through t() (wo
         expect(bypassing()).toEqual([]);
     });
 
-    it('the Events and Polls pills: the date chips, the Distance and Trust chips', async () => {
+    it('the Events and Polls pills: the date chips, Distance and More', async () => {
         await renderIn('xx');
         for (const pill of ['Events', 'Polls']) {
             await click(Array.from(host.querySelectorAll('button')).find((b) => b.getAttribute('aria-label') === pseudoLocalise(pill)) ?? null, pill);
@@ -524,17 +604,18 @@ describe('the Market in the pseudo-locale: every word on it came through t() (wo
         }
     });
 
-    it('the category tiles, the trust picker, the distance picker, Your deals (every tab) and the new-post chooser', async () => {
+    it('the category tiles, More, the distance picker, Your deals (every tab) and the new-post chooser', async () => {
         await renderIn('xx');
         await click(byLabel(pseudoLocalise('Filter by category')), 'the category chip');
         expect(host.textContent).toContain(pseudoLocalise('Education'));
         expect(bypassing(), 'tiles').toEqual([]);
         await click(byLabel(pseudoLocalise('Close categories')), 'a tap on the feed');
 
-        await click(byLabel(pseudoLocalise('Filter by trust level')), 'the Trust chip');
-        expect(host.textContent).toContain(pseudoLocalise('Filter by Trust Level'));
-        expect(bypassing(), 'trust').toEqual([]);
-        await click(host.querySelector('[data-modal] [aria-label]'), 'the sheet\'s backdrop');
+        await click(byLabel(pseudoLocalise('More filters')), 'the More chip');
+        expect(host.textContent).toContain(pseudoLocalise('New members'));
+        expect(host.textContent).toContain(pseudoLocalise('Everyone and my groups'));
+        expect(bypassing(), 'more').toEqual([]);
+        await click(host.querySelector('[data-testid="market-more-done"]'), 'Done');
 
         await click(byLabel(pseudoLocalise('Filter by distance')), 'the Distance chip');
         expect(host.textContent).toContain(pseudoLocalise('Search radius'));
@@ -552,7 +633,7 @@ describe('the Market in the pseudo-locale: every word on it came through t() (wo
         expect(byTestId('deal-card-tx-done')).not.toBeNull();
         await click(host.querySelector(`[data-modal] [aria-label="${pseudoLocalise('Close')}"]`), 'close Your deals');
 
-        await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.includes(pseudoLocalise('ADD POST'))) ?? null, 'ADD POST');
+        await click(byLabel(pseudoLocalise('Add a post')), 'the +');
         expect(host.textContent).toContain(pseudoLocalise('Create New Post'));
         expect(bypassing(), 'the chooser').toEqual([]);
     });
@@ -642,20 +723,6 @@ describe('the Market at 320 dp with 1.3× text, in the pseudo-locale', () => {
         for (const tile of xx.tiles) expect(tile.querySelector('span[data-lines]')!.getAttribute('data-lines')).toBe('2');
     });
 
-    it('the trust picker\'s labels shrink to one line in their third of the sheet, and the longest fits at the smallest', async () => {
-        await renderIn('xx');
-        await click(byLabel(pseudoLocalise('Filter by trust level')), 'the Trust chip');
-        const items = Array.from(host.querySelectorAll('[data-modal] button')).filter((b) => b.querySelector(':scope > span[data-shrinks]'));
-        expect(items.length).toBe(6);
-        const itemWidth = (FLOOR - 48 - 24) / 3;
-        for (const item of items) {
-            const label = item.querySelector('span[data-shrinks]')!;
-            expect(label.getAttribute('data-lines')).toBe('1');
-            const min = Number(label.getAttribute('data-min-scale'));
-            expect(widthOf(label.textContent!, 11 * SCALE) * min, label.textContent!).toBeLessThanOrEqual(itemWidth);
-        }
-    });
-
     it('Your deals in the search row is capped and shrinks its words, so the search keeps room; its words fit at the smallest', async () => {
         await renderIn('xx');
         const pill = host.querySelector(`[aria-label^="${pseudoLocalise('Your deals, {n} pending').slice(0, 6)}"]`)!;
@@ -672,7 +739,7 @@ describe('the Market at 320 dp with 1.3× text, in the pseudo-locale', () => {
     it('the rows that hold words side by side wrap instead of running past the edge; the chip rows scroll sideways', async () => {
         await renderIn('xx');
         // The type pills and the filter chips: one line each that scrolls (FilterChipBar), never clipped.
-        expect(host.querySelectorAll('[data-horizontal="true"]').length).toBeGreaterThanOrEqual(3);
+        expect(host.querySelectorAll('[data-horizontal="true"]').length).toBeGreaterThanOrEqual(2);
         // A list card's badges (type, category, RECURRING, CASH TOO, the group's) and the author's tier and FOUNDING.
         const eggs = Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.includes('Fresh duck eggs'))!;
         expect(eggs.querySelectorAll('[data-wrap="wrap"]').length).toBeGreaterThanOrEqual(2);
@@ -717,14 +784,15 @@ describe('the Market follows a language picked in Settings', () => {
         await settle();
         const pills = () => Array.from(host.querySelectorAll('button')).map((b) => b.getAttribute('aria-label'));
         expect(pills()).toContain('Offers');
-        expect(host.textContent).toContain('🏷️ All Categories ▾');
+        expect(host.textContent).toContain('🏷️ Category ▾');
         await click(byTestId('settings-language'), 'Settings → Language');
         await click(byTestId('language-fr'), 'Français');
         expect(fr['Offers']).toBeTruthy();
         expect(pills()).toContain(fr['Offers']);
         expect(pills()).toContain(fr['Needs']);
         expect(pills()).not.toContain('Offers');
-        expect(host.textContent).toContain(`🏷️ ${fr['All Categories']} ▾`);
+        expect(fr['Category']).toBeTruthy();
+        expect(host.textContent).toContain(`🏷️ ${fr['Category']} ▾`);
         expect(host.textContent).toContain(fr['OFFER']);
         expect(host.textContent).toContain('Fresh duck eggs');
     });

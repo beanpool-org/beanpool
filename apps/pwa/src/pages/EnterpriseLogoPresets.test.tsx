@@ -274,10 +274,7 @@ describe('enterprise logo presets (web)', () => {
 
             fireEvent.click(mountainPreset);
 
-            // Next step: guide
-            fireEvent.click(screen.getByRole('button', { name: /Next/i }));
-
-            // Finish setup
+            // Finish setup: the photo step is the wizard's last.
             const doneBtn = screen.getByRole('button', { name: /Done/i });
             fireEvent.click(doneBtn);
 

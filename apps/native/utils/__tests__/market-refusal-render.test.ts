@@ -171,7 +171,6 @@ vi.mock('../../app/ThemeContext', async () => {
 vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => ({ identity: { publicKey: 'a-stranger-key', callsign: 'Visitor' } }) }));
 const { none } = vi.hoisted(() => ({ none: () => null }));
 vi.mock('../../components/RadiusPickerModal', () => ({ RadiusPickerModal: none }));
-vi.mock('../../components/TrustPickerSheet', () => ({ TrustPickerSheet: none, TRUST_FILTERS: [] }));
 vi.mock('../../components/PostAuthorTrust', () => ({ PostAuthorTrust: none, isElder: () => false }));
 // The feed's foot: what the Market draws once a first sync has landed with nothing to list.
 vi.mock('../../components/ActivityWaterfall', () => ({ ActivityWaterfall: () => createElement('div', { 'data-testid': 'market-feed' }) }));

@@ -3528,7 +3528,9 @@ describe("W2: the WELCOME TO BEANPOOL! tile and the community's welcome on the w
             expect(within(tile).getByTestId('home-welcome-where')).toHaveTextContent("You're in Riverside.");
             expect(within(tile).getAllByRole('listitem').map(li => li.querySelector('span:last-child')!.textContent)).toEqual([
                 'Offer something first. Then ask for anything.',
-                "Beans keep score: about 40 for an hour's help.",
+                // The Beans line is the door to How Beans work: it ends with "›" (DESIGN-money-words §2.5), joined to the last word
+                // by a no-break space, so the arrow never takes a line of its own and the tile is no taller.
+                "Beans keep score: about 40 for an hour's help.\u00a0›",
                 'Zero is a good balance: you give as much as you get.',
             ]);
             // The shapes are out of the reader's way, and the fills are the brand's tokens: the same tile in light and dark.
@@ -3582,6 +3584,45 @@ describe("W2: the WELCOME TO BEANPOOL! tile and the community's welcome on the w
             fireEvent.click(await screen.findByTestId('home-welcome-band-x'));
             await waitFor(() => expect(tourWrites()).toEqual([expect.objectContaining({ state: 'skipped' })]));
             await waitFor(() => expect(screen.queryByTestId('home-welcome-tile')).toBeNull());
+        });
+
+        it(`${mode}: the Beans line is the one door on the tile: a tap opens How Beans work, which nothing opens by itself; Got it shuts it`, async () => {
+            at320(dark);
+            const onNavigate = vi.fn();
+            vi.mocked(api.getHome).mockResolvedValue(fresh(joinedAgo(0)));
+            render(<HomePage identity={ME} onNavigate={onNavigate} />);
+            const door = await screen.findByTestId('home-welcome-how-beans');
+            expect(door.textContent).toContain("Beans keep score: about 40 for an hour's help.");
+            expect(within(screen.getByTestId('home-welcome-tile')).getAllByRole('button').filter(b => b.closest('li'))).toEqual([door]);
+            expect(screen.queryByTestId('how-beans-sheet')).toBeNull();
+            fireEvent.click(door);
+            const sheet = screen.getByRole('dialog', { name: 'How Beans work' });
+            expect(within(sheet).getAllByTestId(/^how-beans-(record|hour|held|below|offer|commons)$/).map(el => el.getAttribute('data-testid')))
+                .toEqual(['how-beans-record', 'how-beans-hour', 'how-beans-held', 'how-beans-below', 'how-beans-offer', 'how-beans-commons']);
+            expect(sheet.textContent).toContain('About 40 Beans for an hour\'s help.');
+            fireEvent.click(within(sheet).getByRole('button', { name: 'Got it' }));
+            expect(screen.queryByTestId('how-beans-sheet')).toBeNull();
+            // Reading it, or not, writes nothing: no step to get past.
+            expect(api.saveHomePreferences).not.toHaveBeenCalled();
+            fireEvent.click(door);
+            fireEvent.click(screen.getByTestId('how-beans-more'));
+            expect(onNavigate).toHaveBeenCalledWith('guide', 'how-it-works');
+            expect(screen.queryByTestId('how-beans-sheet')).toBeNull();
+        });
+
+        it(`${mode}: where the community has no deals the card leaves "Held in trust." out; with no Beans there is no door`, async () => {
+            at320(dark);
+            const base = joinedAgo(0);
+            vi.mocked(api.getHome).mockResolvedValue(fresh({ ...base, features: { ...base.features, escrow: false } } as HomeAnswer));
+            render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+            fireEvent.click(await screen.findByTestId('home-welcome-how-beans'));
+            expect(screen.queryByTestId('how-beans-held')).toBeNull();
+            expect(screen.getByTestId('how-beans-below')).toBeInTheDocument();
+            cleanup();
+            vi.mocked(api.getHome).mockResolvedValue(fresh({ ...base, features: { ...base.features, beans: false } } as HomeAnswer));
+            render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+            await screen.findByTestId('home-welcome-tile');
+            expect(screen.queryByTestId('home-welcome-how-beans')).toBeNull();
         });
 
         it(`${mode}: day 31: no tile, no band, no community welcome; the Home is the member's own`, async () => {

@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import { CommunityShapeModal } from '../src/components/CommunityShapeModal';
 import { BeanPoolSettingsGroup } from '../src/pages/SettingsPage';
-import { communityShapeSummary, type CommunityShapeFeatures } from '@beanpool/core';
+import { communityShapeRow, type CommunityShapeFeatures } from '@beanpool/core';
 import '../src/index.css';
 
 const params = new URLSearchParams(window.location.search);
@@ -28,7 +28,7 @@ const sampleFeatures: CommunityShapeFeatures = {
 
 function Harness() {
     if (view === 'card') {
-        const summary = communityShapeSummary(sampleFeatures);
+        const row = communityShapeRow(sampleFeatures);
         return (
             <div className="max-w-md mx-auto p-4 bg-white dark:bg-nature-900 rounded-2xl shadow-sm border border-nature-200 dark:border-nature-800 text-nature-900 dark:text-white">
                 <div className="flex items-center gap-2 mb-3">
@@ -43,7 +43,7 @@ function Harness() {
                     className="w-full text-left p-0 mb-3 bg-transparent border-none cursor-pointer flex items-center justify-between gap-2 text-sm text-text-secondary hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
                     data-testid="home-community-shape-summary"
                 >
-                    <span className="break-words">{summary}</span>
+                    <span className="min-w-0 break-words"><span className="block font-bold text-text-primary">{row?.title}</span><span className="block">{row?.sub}</span></span>
                     <span className="text-text-muted text-base shrink-0 select-none">›</span>
                 </button>
             </div>

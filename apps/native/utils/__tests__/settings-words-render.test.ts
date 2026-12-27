@@ -1457,7 +1457,7 @@ describe('Settings → Community admin: an owner\'s and admin\'s row is "Core se
         // Only the row is "Core settings": the sheet also lists everyday settings, so its lock line names what it covers (review of #2809).
         expect(sheet).toContain('📜 How this community works');
         expect(sheet).toContain('🔒 Core settings (who can join, Beans, votes, sharing outside, where copies go) locked since 3 Nov.');
-        expect(sheet).toContain('Beans: on');
+        expect(sheet).toContain('Beans: people here trade in Beans. There is credit, and a Commons.');
         expect(sheet).toContain('Change them on a computer, or press Manage: Settings opens there.');
     });
 
@@ -1487,7 +1487,7 @@ describe('Settings → "How this community works": the floor and the rule throug
         expect(host.textContent).toContain('COMMUNITY');
         expect(host.textContent).not.toContain('COMMUNITY ADMIN');
         await open();
-        expect(shapeSheet()).toContain(`(the known floor)${RULE}`);
+        expect(shapeSheet()).toContain(`get a credit line of 10 Beans.${RULE}`);
     });
 
     it.each([['owner', 'COMMUNITY ADMIN'], ['admin', 'COMMUNITY ADMIN'], ['moderator', 'COMMUNITY MODERATION']] as const)('a role holder (%s), from the group NodeAdminEntry draws: the floor, then the rule', async (role, group) => {
@@ -1496,7 +1496,7 @@ describe('Settings → "How this community works": the floor and the rule throug
         await renderIn('en');
         expect(host.textContent).toContain(group);
         await open();
-        expect(shapeSheet()).toContain(`(the known floor)${RULE}`);
+        expect(shapeSheet()).toContain(`get a credit line of 10 Beans.${RULE}`);
     });
 
     it.each([['member', null], ['role holder', 'admin']] as const)('a line of its own and a tightened date reach the %s too', async (_who, role) => {
@@ -1513,7 +1513,7 @@ describe('Settings → "How this community works": the floor and the rule throug
         node.me = { beans: true, escrow: true, door: 'members', knownFloor: 1000 };
         await renderIn('en');
         await open();
-        expect(shapeSheet()).toContain('(the known floor)');
+        expect(shapeSheet()).toContain('get a credit line of 10 Beans.');
         expect(shapeSheet()).not.toContain('admins can see');
     });
 
@@ -1522,7 +1522,7 @@ describe('Settings → "How this community works": the floor and the rule throug
         await renderIn('en');
         await open();
         expect(shapeSheet()).toContain('How this community works');
-        expect(shapeSheet()).not.toContain('(the known floor)');
+        expect(shapeSheet()).not.toContain('get a credit line of 10 Beans.');
         expect(shapeSheet()).not.toContain('admins can see');
     });
 

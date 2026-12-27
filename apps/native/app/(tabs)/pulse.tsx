@@ -57,7 +57,9 @@ import { pulseLineWords } from '../../components/pulse-lines';
 import { pulseVideoViewabilityChanged } from '../../utils/pulse-video-player';
 import { PageTitle, useTabRetapScrollTop } from '../../components/PageTitle';
 import { useNodeProfile } from '../../utils/use-node-profile';
-import { FAB_BAND_DP } from '../../utils/fab-band';
+import { fabClearanceDp } from '../../utils/fab-band';
+import { FloatingAddButton } from '../../components/FloatingAddButton';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useQuickReturn, QuickReturnBlock } from '../../components/QuickReturn';
 import { SWITCH_LABEL_MIN_SCALE, switchLabel, switchLines } from '../../utils/switch-label';
 
@@ -91,6 +93,7 @@ export default function PulseScreen() {
     const addsHere = pulseAddsHere(useNodeProfile()?.profile);
     // The rule the feed card's header uses: under 360 dp of room once text is scaled, the lane names need the icons' room.
     const { width: windowWidth, fontScale } = useWindowDimensions();
+    const insets = useSafeAreaInsets();
     const compactLanes = windowWidth / fontScale < 360;
     const [lane, setLane] = useState<LaneId>('neighbours');
     const [items, setItems] = useState<PulseFeedItem[]>([]);
@@ -597,7 +600,7 @@ export default function PulseScreen() {
                             nodeUrl={nodeUrl}
                         />
                     )}
-                    contentContainerStyle={[styles.listContent, { paddingTop: styles.listContent.padding + qr.listInset }]}
+                    contentContainerStyle={[styles.listContent, { paddingTop: styles.listContent.padding + qr.listInset, paddingBottom: fabClearanceDp(fontScale, insets.bottom) }]}
                     ListHeaderComponent={errorBox}
                     refreshControl={
                         <RefreshControl
@@ -622,15 +625,12 @@ export default function PulseScreen() {
             {/* The one add button, the Market's ADD POST in shape and place (§3.2). On a quiet week it is in the middle of
                 the page instead, so there is still one. */}
             {addsHere && !quiet && (
-                <Pressable
+                <FloatingAddButton
                     testID="pulse-add"
-                    accessibilityRole="button"
-                    accessibilityLabel={t(PULSE_PAGE_WORDS.add)}
+                    label={t(PULSE_PAGE_WORDS.add)}
+                    words={t(PULSE_PAGE_WORDS.add)}
                     onPress={() => router.push('/pulse-intake')}
-                    style={styles.fab}
-                >
-                    <Text style={styles.fabText} numberOfLines={1} maxFontSizeMultiplier={1.3}>{t(PULSE_PAGE_WORDS.add)}</Text>
-                </Pressable>
+                />
             )}
             </View>
         </SafeAreaView>
@@ -818,15 +818,8 @@ const makeStyles = ({ colors, theme }: { colors: any; theme: string }) =>
         },
         listContent: {
             padding: 16,
-            // The last card clears the add button's band (utils/fab-band.ts), as the Market's does.
-            paddingBottom: FAB_BAND_DP,
             flexGrow: 1,
         },
-        fab: {
-            position: 'absolute', bottom: 32, right: 24, maxWidth: '70%', backgroundColor: colors.action.fab, paddingVertical: 14, paddingHorizontal: 20,
-            borderRadius: 28, shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.2, shadowRadius: 6, elevation: 8, zIndex: 100,
-        },
-        fabText: { color: colors.text.inverse, fontSize: 13, fontWeight: '800', letterSpacing: 0.5 },
         learnLink: { marginTop: 20, minHeight: 44, justifyContent: 'center' },
         learnLinkText: { fontSize: 14, lineHeight: 21, color: colors.text.link, textAlign: 'center' },
         footerLoader: {

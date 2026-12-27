@@ -115,6 +115,7 @@ vi.mock('../node-post', () => ({
     signedPost: (_url: string, path: string) => { net.calls.push(`signedPost ${path}`); return new Promise(() => {}); },
     anchorUrl: async () => store.map.get('beanpool_anchor_url') ?? null,
 }));
+vi.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 24, bottom: 0, left: 0, right: 0 }) }));
 
 import ProjectsScreen from '../../app/(tabs)/projects';
 

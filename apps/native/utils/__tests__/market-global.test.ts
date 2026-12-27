@@ -16,7 +16,7 @@ vi.mock('@react-native-async-storage/async-storage', () => ({
 }));
 import * as path from 'node:path';
 import {
-    marketShowsBeans, marketExtras, marketSearchDistanceParams, nearestFirst, marketFeedSections, sortsByDistance,
+    marketShowsBeans, marketSearchDistanceParams, nearestFirst, marketFeedSections, sortsByDistance,
     nearbyCircle, newestWithinLine, distancesFrom, marketStream,
     NO_BEANS_TERMS, NO_BEANS_EDIT_NOTE,
     postFormPrice_c, postFormPriceType, postFormPriceMissing, postFormPriceInvalid, postFormSubmitLabel, type PostFormState,
@@ -27,6 +27,8 @@ import { KNOCK_MESSAGES } from '../knock';
 import { WANTS_TO_JOIN_HELP } from '../knock-inbox';
 
 const GLOBAL = readNodeProfile({ profile: 'global', features: { beans: false, escrow: false, distanceSearch: true } })!;
+import { marketMoreRows } from '../market-filters';
+
 const LOCAL = readNodeProfile({ profile: 'local', features: { beans: true, escrow: true, distanceSearch: false } })!;
 const OLD = readNodeProfile({})!;
 
@@ -35,12 +37,12 @@ describe('Beans on the Market', () => {
         expect(marketShowsBeans(LOCAL.features)).toBe(true);
         expect(marketShowsBeans(OLD.features)).toBe(true);
         expect(marketShowsBeans(null)).toBe(true);
-        expect(marketExtras(['distance', 'trust', 'beans'], LOCAL.features)).toEqual(['distance', 'trust', 'beans']);
+        expect(marketMoreRows('all', { showsBeans: marketShowsBeans(LOCAL.features), inGroup: false })).toContain('beans');
     });
 
     it('are not shown where the node says Beans are off: no price, no "Beans only" filter', () => {
         expect(marketShowsBeans(GLOBAL.features)).toBe(false);
-        expect(marketExtras(['distance', 'trust', 'beans'], GLOBAL.features)).toEqual(['distance', 'trust']);
+        expect(marketMoreRows('all', { showsBeans: marketShowsBeans(GLOBAL.features), inGroup: false })).not.toContain('beans');
     });
 
     it('where a price was, the post says free, a swap, or ask, without a word of Beans', () => {
@@ -323,8 +325,9 @@ describe('the screens draw Beans only behind that rule (source check)', () => {
             // The condition that draws it sits on one of the few lines above the tag.
             expect(lines.slice(Math.max(0, i - 3), i).join('\n')).toContain('showsBeans');
         }
-        expect(src).toContain("{rowExtras.includes('beans') && (");
-        expect(src).not.toContain("secondRow.extras.includes('beans')");
+        // The switch is offered only through marketMoreRows, and a remembered one does nothing where Beans are off.
+        expect(src).toContain('const beansOnly = beansPicked && showsBeans;');
+        expect(src).toContain('marketMoreRows(filter, { showsBeans,');
         // "One step to unlock trading" went with D1 (DESIGN-credit-unlock-offer-fable.md §2.5): Home's gift card asks instead.
         expect(src).not.toContain('showFirstOfferQuest');
         expect(src).not.toContain('One step to unlock trading');

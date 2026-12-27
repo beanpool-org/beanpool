@@ -74,7 +74,7 @@ import { copiesRuleForScreen } from '../../utils/copies-rule';
 import { VaultMoveCard } from '../../components/VaultMoveCard';
 import { SSO_PROVIDER_NAMES, type SsoProvider } from '../../utils/sso-providers';
 import { signedPost, anchorUrl as getAnchorUrl } from '../../utils/node-post';
-import { DEAL_WORDS, ASKED_PUSH_WORDS, FEEDBACK_LIVE, FORUM_PUSH_WORDS, NEW_EVENT_PUSH_WORDS, askedPushOn, forumNoticesOn, forumPublicOn, newEventPushOn, beanPoolSettingsEntries, CONTACT_VALUE_LIMIT, knockSwitchShown, ledgerPeerName, MEMBER_NAME_MAX, memberNameLine, NAME_BOX_WORDS, notANameIn, PEEK_WORDS, signInsToRefresh, settingSaver, t, word, formatNumber, type QuizResult, type ReadState, showInviterSwitchWords, SIGN_OUT_WORDS, deleteRowLine, deletedButWords, deletedWords, notDoneWords, typedToDelete, type DeleteAskNotDone, type DeleteSaid, MY_KEY_CODE_ROW_WORDS, WAY_BACK_SCREEN_WORDS, wayBackState, type SignOutFacts } from '@beanpool/core';
+import { DEAL_WORDS, ASKED_PUSH_WORDS, FEEDBACK_LIVE, FORUM_PUSH_WORDS, NEW_EVENT_PUSH_WORDS, askedPushOn, forumNoticesOn, forumPublicOn, newEventPushOn, beanPoolSettingsEntries, CONTACT_VALUE_LIMIT, knockSwitchShown, ledgerPeerName, MEMBER_NAME_MAX, memberNameLine, NAME_BOX_WORDS, notANameIn, PEEK_WORDS, signInsToRefresh, settingSaver, t, word, formatNumber, type QuizResult, type ReadState, showInviterSwitchWords, SIGN_OUT_WORDS, deleteRowLine, deletedButWords, deletedWords, notDoneWords, typedToDelete, type DeleteAskNotDone, type DeleteSaid, MY_KEY_CODE_ROW_WORDS, WAY_BACK_SCREEN_WORDS, signInElsewhereLine, wayBackSignedIn, wayBackState } from '@beanpool/core';
 import { openBeanPoolWebsite } from '../../utils/beanpool-links';
 import { PricingGuideModal } from '../../components/PricingGuideModal';
 import { useNodeProfile } from '../../utils/use-node-profile';
@@ -99,7 +99,7 @@ import { useGlobalEntry } from '../../utils/use-global-entry';
 import { useGlobalGuestVisit } from '../../utils/use-global-guest-visit';
 import { isGlobalInUse } from '../../utils/one-way-back';
 import { sayWordsKept } from '../../utils/words-kept';
-import { readWayBackFacts } from '../../utils/sign-out-facts';
+import { readWayBack, type WayBackFacts } from '../../utils/way-back-answer';
 import { OwnerWordsCard } from '../../components/OwnerWordsCard';
 import { OneWayBackCard } from '../../components/OneWayBackCard';
 import { BlockedFriendRemove } from '../../components/BlockedFriendRemove';
@@ -341,7 +341,7 @@ export default function SettingsScreen() {
     // The add form (a phone with no copy of the words) just saved them: the screen says so once.
     const [wordsJustAdded, setWordsJustAdded] = useState(false);
     /** What is kept as a way back, for the row's line, the card above the list and the screen; null until it is first read. */
-    const [wayBack, setWayBack] = useState<Pick<SignOutFacts, 'saidKept' | 'signIns'> | null>(null);
+    const [wayBack, setWayBack] = useState<WayBackFacts | null>(null);
     const [showPricingGuide, setShowPricingGuide] = useState(false);
     // Whether this member holds a role, as NodeAdminEntry's ask of the node answered it. 'unknown' until it answers (or the
     // ask fails): a role holder's "How this community works" row sits in the Community admin group, so the plain COMMUNITY
@@ -408,14 +408,14 @@ export default function SettingsScreen() {
     };
 
     /**
-     * What is kept as a way back, read again: as Settings comes into view, and after anything that may change it. The sign-out
-     * sheet's own answer (utils/sign-out-facts.ts), without asking the key vault where the phone knows it keeps no copy.
+     * What is kept as a way back, read again: as Settings comes into view, and after anything that may change it. The one
+     * answer (utils/way-back-answer.ts), the sign-out sheet's too: the row, the card and the screen's headings are drawn from it.
      */
     const wayBackTurnRef = React.useRef(0);
     const checkWayBack = React.useCallback(() => {
         const turn = ++wayBackTurnRef.current;
         if (!identity) { setWayBack(null); return; }
-        void readWayBackFacts(identity).then((found) => { if (turn === wayBackTurnRef.current) setWayBack(found); });
+        void readWayBack(identity, 'settings').then((found) => { if (turn === wayBackTurnRef.current) setWayBack(found); });
     }, [identity]);
     useFocusEffect(checkWayBack);
 
@@ -428,7 +428,7 @@ export default function SettingsScreen() {
         const who = identity;
         if (!who) return;
         wayBackTurnRef.current += 1; // an answer already on its way was asked before this
-        setWayBack((known) => ({ saidKept: kept, signIns: known?.signIns ?? null }));
+        setWayBack((known) => ({ signIns: null, ...known, saidKept: kept }));
         void sayWordsKept(who, kept).then(checkWayBack);
     };
 
@@ -1902,6 +1902,7 @@ export default function SettingsScreen() {
     const waysBack = hasVault();
     const wayBackNow = wayBack && wayBackState(wayBack);
     const wayBackLineNow = wayBackNow ? wayBackNow.line : t('Checking…');
+    const signInElsewhere = wayBack && signInElsewhereLine(wayBack);
     const protectionPanel = (
         <KeeperProtectionPanel
             colors={colors}
@@ -1909,6 +1910,8 @@ export default function SettingsScreen() {
             communityName={protectionNodeLabel || undefined}
             hasWords={hasMnemonic(identity)}
             waysBack={waysBack}
+            // A sign-in kept at another community is said above it: the panel is this one's row, never "your 12 words are your way back".
+            rowAlone={!!signInElsewhere}
             copiesAt={copiesAt}
             onProtectSso={Platform.OS !== 'web' ? (prov, listCommunities) => {
                 if (prov) setSsoEnrolProvider(prov);
@@ -2463,7 +2466,8 @@ export default function SettingsScreen() {
                         colors={colors}
                         wordsHere={hasMnemonic(identity)}
                         kept={wayBack?.saidKept === true}
-                        signedIn={wayBack?.signIns ? wayBack.signIns.length > 0 : null}
+                        signedIn={wayBack && wayBackSignedIn(wayBack)}
+                        signInElsewhere={signInElsewhere}
                         words={shownWords}
                         asking={askingLock}
                         copied={copiedWords}

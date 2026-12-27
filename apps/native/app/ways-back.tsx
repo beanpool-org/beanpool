@@ -33,9 +33,10 @@ import { anchorUrl } from '../utils/node-post';
 import { copiesAtFor } from '../utils/copies-rule';
 import {
     beforeRemoving, listWaysBack, removeAdminsCopyFrom, removeCommunityCopyFrom, removeEverything, removeEverythingAsksVault, removeVaultCopy, removeVaultHalf,
-    sameCommunity, vaultHalfOf, wordsWrittenDown, type BeforeRemoving, type CopyAt, type EverythingRemoved, type Removal, type WaysBack,
+    sameCommunity, vaultHalfOf, type BeforeRemoving, type CopyAt, type EverythingRemoved, type Removal, type WaysBack,
 } from '../utils/ways-back';
 import { sayWordsKept } from '../utils/words-kept';
+import { accountSaidKept, readSaidKept } from '../utils/way-back-answer';
 
 export { ErrorBoundary };
 
@@ -105,12 +106,13 @@ export default function WaysBackScreen() {
     const load = useCallback(async () => {
         if (!identity?.privateKey) return;
         const mine = ++turn.current;
-        const [found, here] = await Promise.all([listWaysBack(identity), anchorUrl().then(copiesAtFor).catch(() => null)]);
-        // Read last: the tick can be tapped while the keepers are asked, and a word read before the tap would undo it.
-        const said = await wordsWrittenDown(identity.publicKey);
+        const [found, here, account] = await Promise.all([listWaysBack(identity), anchorUrl().then(copiesAtFor).catch(() => null), accountSaidKept(identity)]);
+        // Settings' own answer. The phone's part is read last: the tick can be tapped while the keepers are asked, and a word
+        // read before the tap would undo it.
+        const said = await readSaidKept(identity, account);
         if (mine !== turn.current) return;
         setWays(found);
-        setWrittenDown(said);
+        setWrittenDown(said === true);
         setNoCopiesHere(here === 'none');
     }, [identity]);
 

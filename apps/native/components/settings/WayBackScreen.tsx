@@ -17,7 +17,7 @@ import { CopyClearsNote, NoScreenCapture, NoScreenLockNote } from '../WordsOnScr
 import { settingsLineWords } from './settings-lines';
 import { SheetButton } from './SignOutSheet';
 
-export function WayBackScreen({ colors, wordsHere, kept, signedIn, words, asking, copied, justAdded, onShow, onHide, onCopy, onKept, onAddWords, alert, signIn, children }: {
+export function WayBackScreen({ colors, wordsHere, kept, signedIn, signInElsewhere, words, asking, copied, justAdded, onShow, onHide, onCopy, onKept, onAddWords, alert, signIn, children }: {
     colors: AppColors;
     /** This phone holds the 12 words (utils/identity.ts `hasMnemonic`). */
     wordsHere: boolean;
@@ -25,6 +25,8 @@ export function WayBackScreen({ colors, wordsHere, kept, signedIn, words, asking
     kept: boolean;
     /** Whether a sign-in brings this account back; null when that isn't known: nothing is said. */
     signedIn: boolean | null;
+    /** Where the only one that does has its copy at another community: core's sentence that names it. The block below is about this one. */
+    signInElsewhere: string | null;
     /** The 12 words, once the phone's lock let them through; null while they are put away. */
     words: readonly string[] | null;
     /** The phone's lock is being asked. */
@@ -111,6 +113,7 @@ export function WayBackScreen({ colors, wordsHere, kept, signedIn, words, asking
 
             <View style={styles.block} testID="way-back-sign-in">
                 {heading(t(W.signInTitle), signedIn === null ? null : signedIn ? t(W.signInOn) : t(W.signInNone), signedIn === true)}
+                {signInElsewhere && <Text style={line}>{signInElsewhere}</Text>}
                 {signIn}
             </View>
             {children}

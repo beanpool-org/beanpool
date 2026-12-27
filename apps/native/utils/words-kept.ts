@@ -29,7 +29,7 @@ import { communityRecordsReady } from './community-record';
 import type { BeanPoolIdentity } from './identity';
 
 /** Whether two addresses are one community: compared by the name each is kept under (community-index.ts). */
-const sameUrl = (a: string, b: string) => {
+export const sameUrl = (a: string, b: string): boolean => {
     const one = (u: string) => communityKeyOf(u).trim().replace(/\/+$/, '').toLowerCase();
     return one(a) === one(b);
 };

@@ -491,7 +491,7 @@ export function NeedsYouIcons({ sheetTop }: { sheetTop: number }) {
                             {/* While this phone can't buzz: the way to turn notifications on (DESIGN-home-default-fable.md §2.5). */}
                             {sheet && <NotificationsOffLine publicKey={me} colors={colors} />}
                             {/* After Home's way-back card is put away, until a way back is kept (core way-back-schedule.ts `bell`, slice B1). */}
-                            {sheet && <WayBackBellLine publicKey={me} colors={colors} onOpen={closeSheet} />}
+                            {sheet && <WayBackBellLine identity={identity} colors={colors} onOpen={closeSheet} />}
                         </ScrollView>
                         </>)}
                     </View>

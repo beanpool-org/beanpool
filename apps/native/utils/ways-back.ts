@@ -8,7 +8,8 @@
  * - **BeanPool's key vault**, in a build that has one: its signed status (utils/vault.ts `vaultStatus`), each sign-in's
  *   copy with `since`. Paused, or an answer the phone can't check: `unknown`, and nothing about its copies is shown as
  *   kept or as gone.
- * - **Every community saved on this phone** (utils/nodes.ts): `/api/recovery/shares/status`, signed by the key
+ * - **Every community saved on this phone** (utils/nodes.ts), and the one the "one way back" record is about where it isn't
+ *   saved, since a copy there counts (utils/way-back-answer.ts): `/api/recovery/shares/status`, signed by the key
  *   (utils/vault-move.ts `communityCopyStatus`). A community that gives no answer in time is `null`, never "none".
  *   A community's copy has no "since": its server rewrites every row of the member's copies whenever one is linked or
  *   removed there, so the only date it has is the last change, not the copy's. The same answer lists the copy its admins
@@ -77,9 +78,9 @@ function nameOf(url: string, alias?: string): string {
  */
 export async function listWaysBack(identity: BeanPoolIdentity): Promise<WaysBack> {
     await retryCommunityRemovals(identity);
-    const saved = await getSavedNodes();
+    const [saved, record] = await Promise.all([getSavedNodes(), readOneWayBack(identity.publicKey)]);
     const places: { url: string; name: string }[] = [];
-    for (const n of saved) {
+    for (const n of [...saved, ...(record ? [{ url: record.url, alias: undefined }] : [])]) {
         if (!places.some(p => sameCommunity(p.url, n.url))) places.push({ url: n.url, name: nameOf(n.url, n.alias) });
     }
     const [vault, communities, pending] = await Promise.all([

@@ -51,19 +51,35 @@ export interface WayBackState {
     line: string | null;
 }
 
+type Facts = Pick<SignOutFacts, 'saidKept' | 'signIns' | 'elsewhere'>;
+
+/** Every sign-in that brings the account back, by name, wherever its copy is. */
+const signInsOf = (f: Pick<Facts, 'signIns' | 'elsewhere'>): string[] => [...new Set([...(f.signIns ?? []), ...(f.elsewhere?.signIns ?? [])].filter((name) => name.trim() !== ''))];
+
 /**
- * The row's state. "Nothing" only when both answers came back and both are no: this line warns, and a warning made of a
- * failed read would be false on every bad connection. (The sign-out sheet, where a miss costs an account, warns then too.)
+ * Whether a way back is kept, for every place that warns or doesn't. "Nothing" only when both answers came back and both are
+ * no: a warning made of a failed read would be false on every bad connection. (The sign-out sheet, where a miss costs an
+ * account, warns then too.)
  */
-export function wayBackState(facts: Pick<SignOutFacts, 'saidKept' | 'signIns'>): WayBackState {
-    const signIns = (facts.signIns ?? []).filter((name) => name.trim() !== '');
-    if (wayBackKept({ saidKept: facts.saidKept, signIn: signIns.length > 0 })) {
+export function wayBackKind(facts: Facts): WayBackState['kind'] {
+    if (wayBackKept({ saidKept: facts.saidKept, signIn: signInsOf(facts).length > 0 })) return 'kept';
+    return facts.saidKept === false && Array.isArray(facts.signIns) ? 'nothing' : 'unknown';
+}
+
+/** The screen's "A sign-in" heading: whether one brings the account back, wherever its copy is; null: not known, nothing said. */
+export function wayBackSignedIn(facts: Pick<Facts, 'signIns' | 'elsewhere'>): boolean | null {
+    return signInsOf(facts).length > 0 ? true : facts.signIns ? false : null;
+}
+
+/** The row's state. */
+export function wayBackState(facts: Facts): WayBackState {
+    const kind = wayBackKind(facts);
+    if (kind === 'kept') {
+        const signIns = signInsOf(facts);
         const parts = [...(facts.saidKept === true ? [t(W.rowWords)] : []), ...signIns.map((signIn) => t(W.rowSignIn, { signIn }))];
-        return { kind: 'kept', line: parts.join(' · ') };
+        return { kind, line: parts.join(' · ') };
     }
-    return facts.saidKept === false && Array.isArray(facts.signIns)
-        ? { kind: 'nothing', line: t(W.rowNothing) }
-        : { kind: 'unknown', line: null };
+    return { kind, line: kind === 'nothing' ? t(W.rowNothing) : null };
 }
 
 /** The My key code row, and what a member is told to ask a friend for. One path, true on both apps. */

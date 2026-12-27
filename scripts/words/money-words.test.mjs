@@ -14,14 +14,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, baselineAt, baselineBase, extractRepo } from './words.mjs';
+import { ROOT, baselineAt, baselineBase, extractRepoOnce } from './words.mjs';
+import { minus, rows, ruleBreaks, says, sentences, shrinkAsked, shrinkList } from './word-rules.mjs';
 import { countedBeansOneForm } from './counted-beans.test.mjs';
 
 export const MONEY_WORDS_BASELINE = 'scripts/words/money-words-baseline.json';
-
-/** A sentence without its placeholders, so a slot named {beans} or {funds} is no word a member reads. */
-const read = (text) => text.replace(/\{[A-Za-z_0-9]+\}/g, ' ');
-const says = (pattern) => (text) => pattern.test(read(text));
 
 /** Each rule: the name in the list, what to write instead, and whether a sentence breaks it. */
 export const RULES = [
@@ -46,51 +43,15 @@ export const RULES = [
 
 const AREAS = { phone: ['native'], web: ['pwa'], core: ['core'], node: ['server', 'engine'] };
 
-/** The sentences of one call: its text, and a plural's other form. */
-const sentences = (call) => [call.text, call.other].filter((s) => typeof s === 'string');
-
 /** { rule: { area: [sentence, …] } }, sorted, only what breaks. */
-export function moneyWordsBreaks(extracted = extractRepo()) {
-    const out = {};
-    for (const rule of RULES) {
-        for (const [area, packages] of Object.entries(AREAS)) {
-            const found = new Set();
-            for (const pkg of extracted.filter((p) => packages.includes(p.name))) {
-                for (const call of pkg.calls) {
-                    // A plural call is one entry, its other form when that breaks: giving a listed sentence its form for
-                    // one Bean writes no new retired word.
-                    const broken = sentences(call).filter((text) => rule.breaks(text, call));
-                    if (broken.length) found.add(broken.at(-1));
-                }
-            }
-            if (found.size) (out[rule.name] ??= {})[area] = [...found].sort();
-        }
-    }
-    return out;
-}
+export const moneyWordsBreaks = (extracted = extractRepoOnce()) => ruleBreaks(RULES, AREAS, extracted);
 
-/** "rule | area | sentence" for every entry of a list. */
-const rows = (entries) => Object.entries(entries ?? {}).flatMap(([rule, areas]) =>
-    Object.entries(areas).flatMap(([area, list]) => list.map((s) => `${rule} | ${area} | ${s}`)));
-const minus = (a, b) => { const has = new Set(b); return a.filter((x) => !has.has(x)); };
-
-const extracted = extractRepo();
+const extracted = extractRepoOnce();
 const now = moneyWordsBreaks(extracted);
 const file = path.join(ROOT, MONEY_WORDS_BASELINE);
 const committed = () => JSON.parse(fs.readFileSync(file, 'utf8'));
 
-if (process.env.MONEY_WORDS_SHRINK === '1') {
-    const doc = committed();
-    const still = new Set(rows(now));
-    for (const [rule, areas] of Object.entries(doc.entries)) {
-        for (const [area, list] of Object.entries(areas)) {
-            areas[area] = list.filter((s) => still.has(`${rule} | ${area} | ${s}`));
-            if (!areas[area].length) delete areas[area];
-        }
-        if (!Object.keys(areas).length) delete doc.entries[rule];
-    }
-    fs.writeFileSync(file, `${JSON.stringify(doc, null, 2)}\n`);
-}
+if (shrinkAsked()) shrinkList(file, now);
 
 test('each rule, case by case: what is retired and what is not', () => {
     const breaking = (text, fn = 't') => RULES.filter((r) => r.breaks(text, { fn, text })).map((r) => r.name);

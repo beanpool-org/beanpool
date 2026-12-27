@@ -56,6 +56,22 @@ A member's app shows a node's refusal as it comes (`{ error: '…' }` on a 4xx o
 
 ---
 
+## 1d. Plain words (the fourth rule of `words:lint`)
+
+A member sentence (each `t()`/`tn()`/`word()`/`wordn()` of the phone, the web app and core, without its `{placeholders}`)
+may not have a word on the list in `plain-words.mjs` (node, callsign, public key, purge, ticket, ...). The sentences that
+had one already are in `plain-words-baseline.json`, per word and per app, and that list only shrinks: `words:lint` fails
+on a sentence that is not on it, and `plain-words.test.mjs` also fails on an entry that is gone or clean.
+
+- After rewording: `WORDS_SHRINK=1 node --test scripts/words/plain-words.test.mjs` takes the clean ones off. It never adds.
+- A new sentence that truly needs a listed word (an event "ticket"): add it to the list and say why in the same file,
+  `"raises": [{ "date": "…", "reason": "…", "rows": ["ticket | web | Buy a ticket"] }]`.
+- Files only an owner, admin or moderator is offered, and dev diagnostics, are in `EXEMPT_FILES`, each with its reason.
+
+`word-rules.mjs` is the reader and the shrink step this shares with the money words (`money-words.test.mjs`).
+
+---
+
 ## 2. Drafting Tool: `words:draft`
 
 ### 2.1 Heartbeat Reporting

@@ -93,6 +93,7 @@ import { YourShopPage } from './pages/YourShopPage';
 import { ShopDetailPage } from './pages/ShopDetailPage';
 import { takeShopParam } from './lib/shop';
 import { GiftMomentHost } from './components/GiftCard';
+import { ReportNewsBar } from './components/ReportNewsBar';
 
 // `pulse` and `learn` are pages with no entry in the nav: a card on Home, a line in the Market and a door open them. The type
 // lives with the doors' way back (lib/door-return.ts).
@@ -715,6 +716,11 @@ function AppScreens() {
             if (contextId) setOpenTreasuryPubkey(contextId);
             return;
         }
+        // A bell row about a member (components/NeedsYouIcons.tsx goToNoticeTarget): their profile, over the page they are on.
+        if (tab === 'member-profile') {
+            if (contextId) setOpenProfilePubkey(contextId);
+            return;
+        }
         if (tab === 'shop-mine') {
             setOpenYourShop(true);
             return;
@@ -1033,9 +1039,12 @@ function AppScreens() {
             retryPendingReports().catch(() => {});
         };
         window.addEventListener('online', handleOnline);
+        // A community that was down with the network up says nothing when it is back.
+        const reportsAgain = setInterval(handleOnline, 5 * 60 * 1000);
 
         return () => {
             mounted = false;
+            clearInterval(reportsAgain);
             window.removeEventListener('online', handleOnline);
         };
     }, []);
@@ -1620,6 +1629,8 @@ function AppScreens() {
                             className="min-w-[48px] min-h-[48px] -my-2 -mr-2 flex items-center justify-center bg-transparent border-none cursor-pointer text-bp-gold-on text-lg shrink-0">✕</button>
                     </div>
                 )}
+                {/* A report of the member's that waits, or was given up on: said once (lib/blocklist.ts) */}
+                <ReportNewsBar />
                 {/* This page is older than the server it came from: Refresh loads the server's own (non-dismissible) */}
                 {serverVersionAhead && (
                     <div

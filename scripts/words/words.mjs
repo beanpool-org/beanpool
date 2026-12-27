@@ -14,6 +14,8 @@
 //                                          arguments) outside t(), and English sentence constants that reach a screen
 //                                          (README "On-screen constants"), per directory, may only go down. --update records
 //                                          a fall; a rise is refused unless --raise "<reason>", which the file records.
+//                                          It also fails on a sentence with a word members should not read that is not on
+//                                          plain-words-baseline.json (plain-words.mjs).
 //   node scripts/words/words.mjs extract   writes <package>/words/en.sources.json (key → file:line), the drafting lane's
 //                                          context. Not tracked: line numbers would conflict in every PR.
 //   node scripts/words/words.mjs count     the user-facing strings per package (--json for the raw numbers).
@@ -29,6 +31,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { readGlossary } from './glossary.mjs';
+import { PLAIN_WORDS_BASELINE, explain, plainWordsBreaks, plainWordsCompare } from './plain-words.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const BASELINE = 'scripts/words/lint-baseline.json';
@@ -578,6 +581,10 @@ export function extractRepo(root = ROOT, packages = PACKAGES) {
     });
 }
 
+let repoRead;
+/** extractRepo() of this tree, read once a process: for the checks that only look (the word lists). */
+export const extractRepoOnce = () => (repoRead ??= extractRepo());
+
 // ── Core's checks, compiled in memory ───────────────────────────────────────────────────────────────────────────
 
 const corePromises = new Map();
@@ -1079,6 +1086,12 @@ async function main(argv) {
             console.error('matches on (test-member-words.ts holds those). scripts/words/README.md, "Refusals". Not recorded:');
             for (const r of refusalRises) console.error(`  (refusals) ${r.dir}${r.was ? `: ${r.was} → ${r.is}` : ''}`);
         }
+        // The plain-words list (plain-words.mjs): a member sentence with a listed word that is not on it.
+        const plain = plainWordsCompare(JSON.parse(fs.readFileSync(path.join(ROOT, PLAIN_WORDS_BASELINE), 'utf8')), plainWordsBreaks(extracted));
+        if (plain.added.length) {
+            console.error(`words:lint — a sentence a member reads has a word they should not have to (scripts/words/STYLE.md §6, ${PLAIN_WORDS_BASELINE}):`);
+            for (const row of plain.added) console.error(`  ${explain(row)}`);
+        }
         if (rises.length || constantRises.length) {
             console.error('words:lint — more English outside t() than recorded. Wrap the new text in t() from @beanpool/core');
             console.error("(in English it returns the sentence unchanged): t('Save'), t('{name} joined', { name }).");
@@ -1090,11 +1103,12 @@ async function main(argv) {
             }
             return 1;
         }
-        if (refusalRises.length) return 1;
+        if (refusalRises.length || plain.added.length) return 1;
+        if (plain.gone.length) console.log(`  (plain words) ${plain.gone.length} listed sentence(s) are clean now (lower: WORDS_SHRINK=1 node --test scripts/words/plain-words.test.mjs)`);
         for (const f of falls) console.log(`  ${f.dir}: ${f.was} → ${f.is} (lower: run with --update to keep it there)`);
         for (const f of constantFalls) console.log(`  (constants) ${f.dir}: ${f.was} → ${f.is} (lower: run with --update to keep it there)`);
         if (refusalFalls.length) console.log(`  (refusals) ${refusalFalls.length} recorded bare refusal(s) are marked now (lower: run with --update to keep them gone)`);
-        console.log(`words:lint — ok: ${sum(now)} literals outside t() in ${Object.keys(now).length} directories, ${sum(nowConstants)} on-screen sentence constants in ${Object.keys(nowConstants).length} and ${sum(flatRefusals(nowRefusals))} bare refusals in ${Object.keys(nowRefusals).length} files, none above the baseline`);
+        console.log(`words:lint — ok: ${sum(now)} literals outside t() in ${Object.keys(now).length} directories, ${sum(nowConstants)} on-screen sentence constants in ${Object.keys(nowConstants).length} and ${sum(flatRefusals(nowRefusals))} bare refusals in ${Object.keys(nowRefusals).length} files, none above the baseline; no new word on the plain-words list`);
         return 0;
     }
     if (cmd === 'extract') {

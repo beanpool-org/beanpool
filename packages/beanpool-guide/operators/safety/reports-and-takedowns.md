@@ -30,6 +30,12 @@ Owners and admins: **People & Safety**, then **Triage & Moderation**. Moderators
 
 ![The Triage and Moderation screen in Settings](images/people-moderation.webp)
 
+## How many members have blocked someone
+
+**Blocked by 3 members**, on a report about a person and beside their name in the member list, is how many members have blocked them. No screen says who: a block is private, and members are told that you see the number and not the names. It counts active members only, there is no line when nobody has blocked them, and you never see one about yourself. In a small community even "Blocked by 1 member" can point at somebody, so keep the number to yourself.
+
+When 3 members have blocked the same person within 30 days, the owners and admins get one notice in the app, **Blocked by several members**, with who and how many. It opens that person's profile. It is not a report, nothing happens to the person, and they are not told. You get at most one about the same person in 30 days.
+
 ## What each action does
 
 - **Dismiss Flag**: marks the report reviewed. Nothing happens to the person. If the report was about a post or an event, the member who reported it is told it was "reviewed and kept". If its author had already taken it down, or an assistant's takedown has it on hold, they are told instead that it "is no longer up". A dismissal doesn't bring a post on hold back: **Put back**, under **Taken down by assistants**, does.

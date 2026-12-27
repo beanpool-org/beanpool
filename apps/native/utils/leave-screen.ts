@@ -36,6 +36,8 @@ export const FIRST_SCREEN_EXITS = {
     'learn/check/[id]': '/learn/check',
     // An enterprise's keepers' console, from its vote's notice.
     'treasury-manage': '/(tabs)',
+    // A member's profile, from an owner's or admin's notice that several members have blocked them: the People tab.
+    'public-profile': '/(tabs)/people',
     // Shared outside, from the notice that someone asked to join after a shared listing: the app's start, where the root guard
     // lands an account on Home.
     'shared-outside': '/',

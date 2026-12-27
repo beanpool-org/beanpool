@@ -286,7 +286,8 @@ describe('phone Edit Post form behaviour', () => {
     it.each([['offer', '1.5% fee: You will receive 1 Bean.'], ['need', '1.5% fee: Helper receives 1 Bean.']] as const)('the %s form priced 1.01: the fee line says one Bean', async (type, line) => {
         await openEdit({ type, price_c: 101, cash_also_needed: 0 });
         expect(host.textContent).toContain(line);
-        expect(host.textContent).not.toContain('1 Beans');
+        // The price itself is "1.01 Beans"; the fee line's one Bean never reads "1 Beans".
+        expect(host.textContent).not.toMatch(/(?<![\d.,])1 Beans/);
     });
 
     it('shows cash-also-needed ticked with Offer wording & nudge, unticking saves cash_also_needed: 0, and updates location & reach', async () => {

@@ -422,7 +422,10 @@ function bypassing(): string[] {
     const out = new Set<string>();
     const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-        const whole = n.parentElement?.textContent ?? n.nodeValue;
+        // An amount's small word is drawn in a text of its own inside the amount's: read the amount whole.
+        let el = n.parentElement;
+        while (el?.getAttribute('data-testid') === 'amount-word') el = el.parentElement;
+        const whole = el?.textContent ?? n.nodeValue;
         if (outsideBrackets(whole)) out.add(`text: ${JSON.stringify(whole)}`);
     }
     for (const [attr, kind] of [['aria-label', 'label'], ['data-hint', 'hint'], ['placeholder', 'placeholder']] as const) {

@@ -8,9 +8,9 @@
  */
 
 import { t } from '@beanpool/core';
-import { POST_TYPE_COLORS } from '../lib/marketplace';
 import { EXAMPLE_LISTINGS, EXAMPLE_WORDS, exampleLabel } from '../lib/example-listings';
 import { CategoryTile } from './CategoryTile';
+import { typeInk } from './VisitorListing';
 
 /**
  * The cards' columns. `lg:grid-cols-4` follows the WINDOW, so it is right only where the cards have the page's width (the grid
@@ -51,7 +51,7 @@ export function ExampleListings({ narrow = false }: { narrow?: boolean }) {
                                     <span data-testid="example-badge" className="text-[11px] font-black uppercase tracking-wide px-2 py-0.5 rounded-full bg-oat-200 text-oat-900 dark:bg-oat-800 dark:text-oat-100">
                                         {t(EXAMPLE_WORDS.badge)}
                                     </span>
-                                    <span className="text-xs font-black uppercase tracking-wide" style={{ color: POST_TYPE_COLORS[example.type] }}>
+                                    <span className="text-xs font-black uppercase tracking-wide" style={{ color: typeInk(example.type) }}>
                                         {example.type === 'offer' ? t('Offer', undefined, 'listing type') : t('Need', undefined, 'listing type')}
                                     </span>
                                 </span>

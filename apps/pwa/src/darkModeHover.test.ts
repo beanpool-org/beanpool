@@ -93,7 +93,7 @@ function hex(value: string): Rgba | null {
     return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16), 1];
 }
 
-/** The app's palette (tailwind.config.js over Tailwind's own), the brand library's dark roles and the `:root.dark-theme` variables in index.css. */
+/** The app's palette (tailwind.config.js over Tailwind's own), the brand library's dark roles and the variables index.css gives a dark page: `:root`, then `:root.dark-theme` over it. */
 async function darkPalette(): Promise<Palette> {
     const configUrl = pathToFileURL(path.resolve(SRC, '../tailwind.config.js')).href;
     const { default: config, webSetVariableMap } = await import(/* @vite-ignore */ configUrl);
@@ -110,8 +110,11 @@ async function darkPalette(): Promise<Palette> {
     // variables, which tailwind.config.js adds to index.css.
     const vars = new Map<string, string>(Object.entries({ ...brandCssVariableMap('dark'), ...webSetVariableMap('dark') }));
     const css = fs.readFileSync(path.join(SRC, 'index.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-    for (const block of css.matchAll(/:root\.dark-theme\s*\{([^}]*)\}/g)) {
-        for (const decl of block[1].matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) vars.set(decl[1], decl[2].trim());
+    for (const selector of [':root', ':root.dark-theme']) {
+        for (const block of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+            if (block[1].trim() !== selector) continue;
+            for (const decl of block[2].matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) vars.set(decl[1], decl[2].trim());
+        }
     }
     const value = (v: string, depth = 0): Rgba | null => {
         const ref = /^var\((--[\w-]+)\)$/.exec(v.trim());

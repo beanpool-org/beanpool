@@ -39,7 +39,7 @@ import { CreditBarUnread } from '../../components/CreditBarUnread';
 import { useTheme, useStyles } from '../ThemeContext';
 import { palette, type AppColors } from '../../constants/colors';
 import {
-    HOW_BEANS_WORDS, PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, memberLevel, monthlyCirculation, CIRCULATION_FREE_BEANS, beans,
+    HOW_BEANS_WORDS, PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, memberLevel, monthlyCirculation, beans,
     t, tn, word, formatDate, formatNumber, formatHundredths, parseHundredths, amountRefusalWords, isAmbiguousAmount, 
     ledgerBudget, formatHistoryLine, VOUCH_PRESET_WORDS, creditStandingCard, sentLine, walletListView, walletBalanceView, walletFigure, isHundredths, walletSendGate, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf, ledgerRowName, ledgerNoteListing,
     beansAmount, LEVEL_WORDS, LEVEL_NAME_WORDS, levelPlaceLine, trustPointsLine, trustPointsToGoLine, levelAboutLine, toReachLine, trustGrowsLine, moreToTradeLine, badgeWasGiven,
@@ -707,8 +707,7 @@ export default function LedgerScreen() {
         } finally { setSending(false); }
     };
 
-    // Open the Send flow from anywhere (Levels hero or Wallet). Surfaces the form in the Wallet tab. With Beans locked
-    // and part of the credit line to give, it opens on the Credit line tab.
+    // Opens the Send form on the Wallet tab, on Beans or on the Credit line tab, whichever button asked.
     /** Why Beans can't go yet: the first trade, else none held (the line under a quiet Send). */
     const cantSendWords = () => sendGate === 'needsTrade' ? t(WALLET_WORDS.sendAfterTrade) : t(WALLET_WORDS.sendNoneHeld);
     const sayCantSendYet = () => {

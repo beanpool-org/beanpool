@@ -5811,6 +5811,22 @@ describe('MapPage: New Post is a chooser, then a full-screen form (SM4)', () => 
         expect(within(panel).getByText('✓ Location set')).toBeTruthy();
     });
 
+    it("brings the node's refusal into view: the button is held below the part that scrolls", async () => {
+        const seen = vi.fn();
+        Element.prototype.scrollIntoView = function (this: Element) { seen(this.getAttribute('data-testid')); };
+        vi.spyOn(api, 'createMarketplacePost').mockRejectedValue(Object.assign(new Error('Muted until Friday'), { status: 403, code: 'moderation_muted' }));
+        const { panel } = await byPlus();
+        await press(within(panel).getByRole('button', { name: '🗳️ Poll' }));
+        fireEvent.change(panel.querySelector('textarea, input:not([type="checkbox"])')!, { target: { value: 'Which day?' } });
+        const boxes = within(panel).getAllByPlaceholderText(/Option/);
+        fireEvent.change(boxes[0], { target: { value: 'Saturday' } });
+        fireEvent.change(boxes[1], { target: { value: 'Sunday' } });
+        await press(within(panel).getByRole('button', { name: '🗳️ Create Poll' }));
+        await waitFor(() => expect(within(panel).getByTestId('post-refusal')).toBeTruthy());
+        expect(seen).toHaveBeenCalledWith('post-refusal');
+        delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView;
+    });
+
     it('a reload keeps the words typed a moment before it', async () => {
         const { panel } = await byPlus();
         await press(within(panel).getByRole('button', { name: '🟢 Offer' }));

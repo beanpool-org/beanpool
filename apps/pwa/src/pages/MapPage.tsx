@@ -801,6 +801,10 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // form above the button, and the limits card for a limit. Cleared when the form closes.
     const [postRefusal, setPostRefusal] = useState<NodeRefusal | null>(null);
     useEffect(() => { if (!showNewPost) setPostRefusal(null); }, [showNewPost]);
+    // The button is held below the form's scrolling part, so a refusal is brought into view.
+    useEffect(() => {
+        if (postRefusal) document.querySelector('[data-testid="post-refusal"]')?.scrollIntoView?.({ block: 'center' });
+    }, [postRefusal]);
     // On a node that shows visitors its listings (the global one), the composer says so under the photos (G9a §7). Read
     // when the composer first opens, from the page's one shared read of /api/community/info; said only when it answers.
     const [visitorNote, setVisitorNote] = useState<string | null>(null);

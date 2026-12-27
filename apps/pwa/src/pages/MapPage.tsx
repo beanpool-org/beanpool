@@ -2899,7 +2899,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             <>
             {/* One short line under each choice (core's POST_TYPE_LINES, as the phone's chooser says it): the button's own name stays
                 its title, and the line is its description. Two columns, so a line has room at 320 px with 1.3x text. */}
-            <div className="grid grid-cols-2 gap-2 mb-4">
+            <div className="grid grid-cols-2 gap-2 mb-4 bg-white dark:bg-nature-900">
                 {(['offer', 'need', 'poll', 'event'] as const).map(tName => (
                     <div key={tName} className="min-w-0">
                     <button
@@ -2915,7 +2915,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                     >
                         {tName === 'offer' ? t('🟢 Offer') : tName === 'need' ? t('🟠 Need') : tName === 'event' ? t('Event') : t('🗳️ Poll')}
                     </button>
-                    <p id={`new-post-type-line-${tName}`} data-testid={`new-post-type-line-${tName}`} className="m-0 mt-1 px-1 text-center text-xs leading-snug text-nature-700 dark:text-nature-300 break-words">
+                    <p id={`new-post-type-line-${tName}`} data-testid={`new-post-type-line-${tName}`} className="m-0 mt-1 px-1 text-center text-xs leading-snug text-nature-600 dark:text-nature-300 break-words">
                         {t(POST_TYPE_LINES[tName])}
                     </p>
                     </div>
@@ -2928,7 +2928,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             className="w-full py-3 rounded-xl border text-[15px] font-bold transition-all shadow-sm bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-500 dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-700 dark:hover:text-nature-200">
                             {t('📖 Local knowledge')}
                         </button>
-                        <p id="new-post-type-line-knowledge" className="m-0 mt-1 px-1 text-center text-xs leading-snug text-nature-700 dark:text-nature-300 break-words">
+                        <p id="new-post-type-line-knowledge" className="m-0 mt-1 px-1 text-center text-xs leading-snug text-nature-600 dark:text-nature-300 break-words">
                             {t(POST_TYPE_LINES.knowledge)}
                         </p>
                     </div>

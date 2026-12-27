@@ -117,18 +117,6 @@ export async function noteOneWayBackBeans(publicKey: string, balance_c: number |
 }
 
 /**
- * Whether the member said, in Ways back ("Where your account can be brought back from"), that the 12 words are written
- * down: '1' only (utils/ways-back.ts `wordsWrittenDown` reads the same key, the one S4's way-back step counts as kept).
- */
-export async function wordsSaidWrittenDown(publicKey: string): Promise<boolean> {
-    try {
-        return (await AsyncStorage.getItem(wordsWrittenDownStoreKey(publicKey))) === '1';
-    } catch {
-        return false;
-    }
-}
-
-/**
  * Whether the member's newest word on it here was that they are not (a tick taken back: utils/words-kept.ts `sayWordsKept`).
  * The account can't be told so (its `words_kept` is one way), so on this phone it stands over the account's word.
  */

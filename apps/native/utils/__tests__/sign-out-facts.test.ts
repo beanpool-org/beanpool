@@ -1,7 +1,8 @@
 /**
- * What signing out goes by on the phone (utils/sign-out-facts.ts, slice AS2), over what the community, the key vault and the
+ * What signing out goes by on the phone (utils/sign-out-facts.ts, slice AS2), over what the communities, the key vault and the
  * phone's own notes can say, and held to Home's "Your way back in" card: both rules are the real ones (core signOutSheet;
- * home-cards.ts safetyWord, one-way-back.ts oneWayBackFromNode and oneWayBackSchedule).
+ * the one answer at a glance, utils/way-back-answer.ts, over home-cards.ts safetyWord, one-way-back.ts oneWayBackFromNode and
+ * oneWayBackSchedule, as components/OneWayBackCard.tsx puts them together).
  *
  * - Every keeper heard: the card still asks exactly where sign-out warns.
  * - One not heard, a copy waiting to be removed, or the say-so taken back: sign-out may warn where the card is quiet, never
@@ -23,7 +24,7 @@ vi.mock('@react-native-async-storage/async-storage', () => ({
 }));
 const HERE = 'https://riverside.example';
 /** What each keeper answers: null is no answer. */
-const says = vi.hoisted(() => ({ home: null as null | object, there: null as null | string[], vault: null as null | string[], hasVault: true, pending: [] as string[], rule: 'community' as string, never: false, knows: 'known' as string, asked: [] as string[] }));
+const says = vi.hoisted(() => ({ home: null as null | object, there: null as null | string[], away: null as null | string[], vault: null as null | string[], hasVault: true, pending: [] as string[], rule: 'community' as string, never: false, knows: 'known' as string, asked: [] as string[] }));
 vi.mock('../node-post', () => ({
     anchorUrl: async () => 'https://riverside.example',
     signedGet: async (_url: string, path: string) => {
@@ -40,15 +41,20 @@ vi.mock('../vault', async (original) => ({
     vaultStatus: async () => { says.asked.push('vault'); if (says.never) return new Promise(() => {}); if (!says.vault) throw new Error('no answer'); return { providers: says.vault, copies: [], holds: [] }; },
 }));
 vi.mock('../vault-move', () => ({
-    communityCopyStatus: async () => (says.there ? { providers: says.there, generation: 1 } : null),
+    communityCopyStatus: async (_who: unknown, url: string) => {
+        const at = url.startsWith('https://riverside.example') ? says.there : says.away;
+        says.asked.push(url);
+        return at ? { providers: at, generation: 1 } : null;
+    },
     pendingCommunityRemovals: async () => says.pending.map((provider) => ({ url: 'https://riverside.example/', provider })),
 }));
 vi.mock('../copies-rule', () => ({ copiesAtFor: async () => { says.asked.push('rule'); return says.rule; } }));
 
-import { readHomeAnswer, safetyWord } from '../home-cards';
-import { oneWayBackFromNode, oneWayBackSchedule, wordsSaidWrittenDown } from '../one-way-back';
-import { readSignOutFacts, readWayBackFacts, SIGN_OUT_CHECK_MS } from '../sign-out-facts';
+import { heardAtHome, readHomeAnswer, safetyWord } from '../home-cards';
+import { oneWayBackFromNode, oneWayBackSchedule } from '../one-way-back';
+import { readSignOutFacts, SIGN_OUT_CHECK_MS } from '../sign-out-facts';
 import { oneWayBackStoreKey, wordsWrittenDownStoreKey } from '../storage-keys';
+import { readWayBack, resetWayBackAnswersForTests } from '../way-back-answer';
 import { sayWordsKept } from '../words-kept';
 
 const KEY = 'cd'.repeat(32);
@@ -60,16 +66,18 @@ const home = (wayBack: 'words' | 'covered', wordsKept: boolean) =>
 
 /** Whether Home's card still asks this member to keep a way back: up now, or put away with its line in the bell. */
 async function cardAsks(vaultCopy: boolean): Promise<boolean> {
-    const word = says.home ? safetyWord(readHomeAnswer(says.home)!, ['safety']) : null;
-    const record = await oneWayBackFromNode(KEY, HERE, word, NOW, { vaultCopy });
-    const s = oneWayBackSchedule(record, NOW, { kept: vaultCopy || await wordsSaidWrittenDown(KEY) });
+    const answer = says.home ? readHomeAnswer(says.home)! : null;
+    const record = await oneWayBackFromNode(KEY, HERE, answer && safetyWord(answer, ['safety']), NOW, { vaultCopy });
+    const { kind: found } = await readWayBack(ME, 'glance', answer && heardAtHome(HERE, answer));
+    const s = oneWayBackSchedule(record, NOW, { kept: found !== 'nothing' });
     return !!s && (s.show || s.bell);
 }
 const kind = async (who = ME) => signOutSheet(await readSignOutFacts(who)).kind;
 
 beforeEach(() => {
     store.map.clear();
-    Object.assign(says, { home: null, there: null, vault: null, hasVault: true, pending: [], rule: 'community', never: false, knows: 'known', asked: [] });
+    resetWayBackAnswersForTests();
+    Object.assign(says, { home: null, there: null, away: null, vault: null, hasVault: true, pending: [], rule: 'community', never: false, knows: 'known', asked: [] });
 });
 
 describe("sign-out and Home's card, by one answer", () => {
@@ -169,12 +177,12 @@ it('a sign-in is offered only where the community takes one', async () => {
     }
 });
 
-// Settings' "Your way back in" (slice AS4) reads the same two answers each time Settings is opened.
+// Settings' "Your way back in" (slice AS4) reads the same answer each time Settings is opened.
 describe("Settings' row", () => {
     it.each((['known', 'unknown', 'none'] as const).flatMap((knows) => [true, false].flatMap((kept) => [null, [], ['google']].map((there) => ({ knows, kept, there })))))(
         'vault copy $knows, said $kept, community $there: says kept only where the sheet lets go, and warns only where the sheet warns', async ({ knows, kept, there }) => {
             Object.assign(says, { knows, home: home('words', kept), there, vault: knows === 'none' ? [] : ['apple'] });
-            const row = wayBackState(await readWayBackFacts(ME)).kind;
+            const row = wayBackState(await readWayBack(ME, 'settings')).kind;
             const sheet = await kind();
             if (row === 'kept') expect(sheet).toBe('ready');
             if (row === 'nothing') expect(sheet).toBe('keep-words');
@@ -183,16 +191,60 @@ describe("Settings' row", () => {
 
     it('the key vault is not asked where the phone knows it keeps no copy; nor is the rule for a new one, ever', async () => {
         Object.assign(says, { home: home('words', false), there: [], vault: ['google'], knows: 'none' });
-        expect(await readWayBackFacts(ME)).toEqual({ saidKept: false, signIns: [] });
-        expect(says.asked).toEqual([]);
+        expect(await readWayBack(ME, 'settings')).toEqual({ saidKept: false, signIns: [], elsewhere: null, kind: 'nothing' });
+        expect(says.asked).toEqual([HERE]);
         for (const knows of ['known', 'unknown']) {
             says.asked = [];
             says.knows = knows;
-            expect((await readWayBackFacts(ME)).signIns).toEqual(['Google']);
-            expect(says.asked).toEqual(['vault']);
+            expect((await readWayBack(ME, 'settings')).signIns).toEqual(['Google']);
+            expect(says.asked.sort()).toEqual([HERE, 'vault']);
         }
         // Signing out asks it whatever the phone remembers: a miss there costs an account.
         says.knows = 'none';
         expect((await readSignOutFacts(ME)).signIns).toEqual(['Google']);
+    });
+});
+
+// A sign-in's copy at another community, the one the record is about ("Add a sign-in" adds it there), is a real way back: the
+// account's key is one key. The sheet names that community, never a plain "sign in with Google" (review 3 of #3537).
+describe('a sign-in kept at another community', () => {
+    const AWAY = 'https://castle.example';
+    const about = (url: string, done?: 'linked' | 'checked') =>
+        store.map.set(oneWayBackStoreKey(KEY), JSON.stringify({ url, joinedAt: 1, ...(done ? { done } : {}) }));
+    const linesOf = async () => JSON.stringify(signOutSheet(await readSignOutFacts(ME)));
+
+    it.each([[['google'], 'ready', { community: 'castle.example', signIns: ['Google'] }], [[], 'keep-words', null], [null, 'keep-words', null]] as const)(
+        'that community lists %j: %s', async (away, sheet, elsewhere) => {
+            Object.assign(says, { home: home('words', false), there: [], vault: [], away });
+            about(AWAY);
+            const facts = await readSignOutFacts(ME);
+            expect(facts).toMatchObject({ saidKept: false, elsewhere, signIns: away ? [] : null });
+            expect(signOutSheet(facts).kind).toBe(sheet);
+            expect(says.asked).toEqual(expect.arrayContaining([HERE, AWAY]));
+            expect((await readWayBack(ME, 'settings')).kind).toBe(away === null ? 'unknown' : away.length ? 'kept' : 'nothing');
+        });
+
+    it('by its saved name, else its host; the global community by its own words', async () => {
+        Object.assign(says, { home: home('words', false), there: [], vault: [], away: ['google'] });
+        about(AWAY);
+        expect(await linesOf()).toContain('To get back into castle.example, sign in with Google.');
+        store.map.set('beanpool_saved_nodes', JSON.stringify([{ url: `${AWAY}/`, alias: 'Castle Hill' }]));
+        expect(await linesOf()).toContain('To get back into Castle Hill, sign in with Google.');
+        about('https://global.beanpool.org');
+        expect(await linesOf()).toContain('To get back into the global community, sign in with Google.');
+    });
+
+    it('marked linked there: asked all the same, and nothing kept there is nothing kept', async () => {
+        Object.assign(says, { home: home('words', false), there: [], vault: [], away: [] });
+        about(AWAY, 'linked');
+        expect(await kind()).toBe('keep-words');
+        expect(says.asked).toContain(AWAY);
+    });
+
+    it('about the community in use, however its address is written: asked once, and never "elsewhere"', async () => {
+        Object.assign(says, { home: home('words', false), there: ['google'], vault: [] });
+        about(`${HERE}/`);
+        expect(await readSignOutFacts(ME)).toMatchObject({ signIns: ['Google'], elsewhere: null });
+        expect(says.asked.filter((a) => a.startsWith(HERE))).toHaveLength(1);
     });
 });

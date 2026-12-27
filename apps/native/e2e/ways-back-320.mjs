@@ -174,7 +174,7 @@ fs.writeFileSync(entry, `
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { Alert, View, Text } from 'react-native';
-import { t } from '@beanpool/core';
+import { signInElsewhereLine, t } from '@beanpool/core';
 import { lightColors, darkColors } from ${JSON.stringify(path.join(NATIVE, 'constants/colors'))};
 import { RestoreMenu } from ${JSON.stringify(path.join(NATIVE, 'components/welcome/RestoreMenu'))};
 import { KeeperProtectionPanel } from ${JSON.stringify(path.join(NATIVE, 'components/KeeperProtectionPanel'))};
@@ -217,6 +217,8 @@ globalThis.__copy = shared ? shared[0] : q.get('copy') === 'on' ? { kept: true, 
     : CANT_OPEN ? { kept: false, since: null, offered: globalThis.__offered, unopenable: { since: '2026-10-29T04:05:06.000Z', reason: CANT_OPEN } }
     : { kept: false, since: null, offered: globalThis.__offered };
 const protection = q.get('signin') === 'google' ? covered(['google']) : protectionFrom(null);
+// The sign-in's only copy is at another community (utils/way-back-answer.ts, elsewhere).
+const elsewhere = q.get('signin') === 'elsewhere';
 const noop = () => {};
 
 /** "Where your account can be brought back from": what utils/ways-back.ts finds, in each state drawn. */
@@ -378,10 +380,11 @@ const Page = () => {
         <View style={{ backgroundColor: colors.surface.page, padding: 20, paddingTop: 16 }}>
             <View style={{ backgroundColor: colors.surface.card, borderRadius: 16, padding: 20 }}>
                 <WayBackScreen
-                    colors={colors} wordsHere={hasWords} kept={q.get('kept') === 'yes'} signedIn={q.get('signin') === 'google'}
+                    colors={colors} wordsHere={hasWords} kept={q.get('kept') === 'yes'} signedIn={q.get('signin') === 'google' || elsewhere}
+                    signInElsewhere={elsewhere ? signInElsewhereLine({ signIns: [], elsewhere: { community: 'Riverside and the Upper Valley', signIns: ['Google'] } }) : null}
                     words={q.get('shown') === 'yes' ? Array(12).fill('mountain') : null} asking={false} copied={false} justAdded={q.get('added') === 'yes'}
                     onShow={noop} onHide={noop} onCopy={noop} onKept={noop} onAddWords={noop} alert={null}
-                    signIn={<KeeperProtectionPanel colors={colors} protection={protection} hasWords={hasWords} waysBack={globalThis.__vault} copiesAt={copiesAt} communityName="Mullumbimby" onProtectSso={noop} onDisconnectSso={noop} />}
+                    signIn={<KeeperProtectionPanel colors={colors} protection={protection} hasWords={hasWords} rowAlone={elsewhere} waysBack={globalThis.__vault} copiesAt={copiesAt} communityName="Mullumbimby" onProtectSso={noop} onDisconnectSso={noop} />}
                 >
                     <View>{place === 'admins' && <CommunityAdminsRow communityName="Mullumbimby" />}</View>
                 </WayBackScreen>
@@ -521,6 +524,7 @@ try {
             ['shown=yes&kept=yes&signin=google', 'Your way back in, the 12 words shown and kept safe, Google connected', 'Kept safe'],
             ['added=yes', 'Your way back in, the 12 words just added', 'Your 12 words are on this phone again.'],
             ['words=none', 'Your way back in, no 12 words on the phone', 'This phone has no copy of your 12 words.'],
+            ['signin=elsewhere', "Your way back in, a sign-in's copy at another community", 'To get back into Riverside and the Upper Valley, sign in with Google.'],
             ['vault=off', 'Your way back in, a build without a key vault', 'Your sign-ins'],
         ]) {
             await open(`place=protection&${query}&scheme=${scheme}`);

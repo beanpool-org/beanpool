@@ -1,7 +1,7 @@
 /** "Your way back in" in Settings: the row's state over every pair of answers, and that it never disagrees with the sign-out sheet. */
 import { describe, expect, it } from 'vitest';
-import { signOutSheet } from '../sign-out-sheet.js';
-import { MY_KEY_CODE_ROW_WORDS, WAY_BACK_SCREEN_WORDS, wayBackState, type WayBackState } from '../way-back-screen.js';
+import { signInElsewhereLine, signOutSheet } from '../sign-out-sheet.js';
+import { MY_KEY_CODE_ROW_WORDS, WAY_BACK_SCREEN_WORDS, wayBackKind, wayBackSignedIn, wayBackState, type WayBackState } from '../way-back-screen.js';
 
 const KEPT = [true, false, null] as const;
 const SIGN_INS = [[], ['Google'], ['Google', 'Apple'], null] as const;
@@ -37,6 +37,35 @@ describe('the state line under Your way back in', () => {
             const ready = signOutSheet({ on: 'phone', wordsHere, saidKept, signIns }).kind === 'ready';
             expect(ready).toBe(state.kind === 'kept');
         }
+    });
+});
+
+// A copy at another community is as real a way back (the account's key is one key): the row counts it, the heading says
+// Connected, and the sentence with that community's name is there only where no plain "sign in with" would be true.
+describe('a sign-in whose copy is at another community', () => {
+    const AT = { community: 'castle.example', signIns: ['Google'] };
+    it.each(TABLE)('said kept %s, sign-ins %j: kept, whatever else is known, on the row and on the sheet', (saidKept, signIns) => {
+        const facts = { saidKept, signIns, elsewhere: AT };
+        expect(wayBackKind(facts)).toBe('kept');
+        expect(wayBackSignedIn(facts)).toBe(true);
+        const { kind, line } = wayBackState(facts);
+        expect(kind).toBe('kept');
+        // Said once, however many places keep it.
+        expect(line!.split(' · ').filter((part) => part === 'Google sign-in')).toHaveLength(1);
+        expect(line!.includes('12 words kept safe')).toBe(saidKept === true);
+        for (const wordsHere of [true, false]) expect(signOutSheet({ on: 'phone', wordsHere, ...facts }).kind).toBe('ready');
+        expect(signInElsewhereLine(facts)).toBe(signIns?.length ? null : 'To get back into castle.example, sign in with Google.');
+    });
+    it.each([[null], [{ community: 'castle.example', signIns: [] }], [{ community: null, signIns: [' '] }]])('%j there is nothing there', (elsewhere) => {
+        for (const [saidKept, signIns, state] of TABLE) {
+            const facts = { saidKept, signIns, elsewhere };
+            expect(wayBackState(facts)).toEqual(state);
+            expect(wayBackKind(facts)).toBe(state.kind);
+            expect(signInElsewhereLine(facts)).toBeNull();
+        }
+    });
+    it('the heading: connected, not connected, or nothing said where it is not known', () => {
+        expect([['Google'], [], null].map((signIns) => wayBackSignedIn({ signIns }))).toEqual([true, false, null]);
     });
 });
 

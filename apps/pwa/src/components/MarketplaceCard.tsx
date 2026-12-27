@@ -19,7 +19,7 @@ import { BeansText } from './BeansText';
 import { CategoryTile } from './CategoryTile';
 import { styleUntilDrawn, useListPhotoSteps } from '../lib/use-list-photo-steps';
 import { cardObjectPosition } from '../lib/photo-focus';
-import { CARD_INK, COMPACT_END, COMPACT_LEAD, COMPACT_PICTURE, COMPACT_ROW, COMPACT_TEXT, COMPACT_TITLE, GRID_PHOTO, GRID_ROW, GRID_SCRIM_PILL, GRID_TEXT, GRID_TITLE, LIST_BEAN_PX, LIST_PHOTO, LIST_PHOTO_FILL, LIST_TEXT, LIST_TYPE, POP_UP_CLOSE_ROOM, chip, gridChip, gridTile, listCard } from './market-card-shell';
+import { CARD_INK, COMPACT_END, COMPACT_LEAD, COMPACT_PICTURE, COMPACT_ROW, COMPACT_TEXT, COMPACT_TITLE, GRID_PHOTO, GRID_ROW, GRID_SCRIM_PILL, GRID_TEXT, GRID_TITLE, LIST_PHOTO, LIST_PHOTO_FILL, LIST_TEXT, LIST_TYPE, POP_UP_CLOSE_ROOM, chip, gridChip, gridTile, listCard } from './market-card-shell';
 
 /** The grid's 4:3 frame anchors upright photos towards the top third (market-card-43). */
 const GRID_CROP: CSSProperties = { objectPosition: '50% 33%' };
@@ -237,9 +237,9 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                     {showPrice && (
                         <span data-testid={each ? 'compact-each-price' : undefined} className={`font-black text-sm text-nature-950 dark:text-white flex ${each ? 'flex-col items-end' : 'items-center'}`}>
                             {freePrice ?? (each ? (<>
-                                <BeansText text={each.price!} />
+                                <BeansAmount amount_c={post.price_c} words={each.price!} />
                                 {each.allShort && (
-                                    <span data-testid="compact-each-all" className="text-[10px] font-medium text-nature-600 dark:text-nature-300"><BeansText text={each.allShort} px={10} /></span>
+                                    <span data-testid="compact-each-all" className="text-[10px] font-medium text-nature-600 dark:text-nature-300"><BeansAmount amount_c={post.lot?.price_c} words={each.allShort} /></span>
                                 )}
                             </>) : <BeansAmount amount_c={post.price_c} per={post.priceType} unknown="?" />)}
                         </span>
@@ -283,7 +283,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                     <div data-testid="listing-list-head" className={`flow-root min-w-0 leading-none -mb-1${popUp ? ` ${POP_UP_CLOSE_ROOM}` : ''}`}>
                         {showPrice && (
                             <span data-testid="listing-list-price" className={`float-right rtl:float-left ms-2 mb-1 flex flex-row items-center flex-nowrap ${LIST_TYPE.price} ${CARD_INK.title}`}>
-                                {freePrice ?? (each ? <BeansText text={each.price!} px={LIST_BEAN_PX} /> : <BeansAmount amount_c={post.price_c} per={post.priceType} unknown="?" />)}
+                                {freePrice ?? (each ? <BeansAmount amount_c={post.price_c} words={each.price!} /> : <BeansAmount amount_c={post.price_c} per={post.priceType} unknown="?" />)}
                             </span>
                         )}
                         <span data-testid="listing-list-chips" className="[&>span]:me-1 [&>span]:mb-1 [&>span]:align-top">
@@ -419,11 +419,11 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
 
                     {/* Price pill bottom-trailing */}
                     {showPrice && (
-                        <div className={`ml-auto bg-nature-900/90 backdrop-blur-md text-white font-bold tracking-tight shadow-md bottom-2 ${each && !freePrice ? 'px-2' : 'px-2.5'} py-1 rounded-lg text-sm pointer-events-auto`}>
+                        <div className={`ml-auto bg-nature-900/90 backdrop-blur-md text-white font-bold tracking-tight shadow-md bottom-2 ${each && !freePrice ? 'px-2' : 'px-2.5'} py-1 rounded-lg text-sm leading-tight pointer-events-auto`}>
                             {each && !freePrice ? (
                                 <span data-testid="grid-each-price" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
-                                    <BeansText text={each.price!} className="whitespace-nowrap" />
-                                    {each.allShort && <BeansText text={each.allShort} px={10} className="text-[10px] font-normal opacity-80 whitespace-nowrap leading-none" />}
+                                    <BeansAmount amount_c={post.price_c} words={each.price!} className="text-right" />
+                                    {each.allShort && <BeansAmount amount_c={post.lot?.price_c} words={each.allShort} className="text-[10px] font-normal opacity-80 text-right leading-tight" />}
                                 </span>
                             ) : (
                             <span style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', flexWrap: 'nowrap' }}>

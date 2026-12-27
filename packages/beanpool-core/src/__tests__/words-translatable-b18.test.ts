@@ -55,6 +55,8 @@ describe('a deal line in its chat is drawn from its type and data (T5)', () => {
         ['released, read by the buyer', 'ESCROW_RELEASED', { amount_c: 500, sellerPubkey: OTHER }, ME, null, 'Payment of 5 Beans released to the provider.', []],
         ['released, the provider known from the deal', 'ESCROW_RELEASED', { amount_c: 500 }, ME, ME, 'Payment of 5 Beans released to you.', []],
         ['released, no figure, by nobody signed in', 'ESCROW_RELEASED', { sellerPubkey: ME }, null, null, 'Payment of Beans released to the provider.', []],
+        ['a free deal done, read by the provider', 'ESCROW_RELEASED', { amount_c: 0, sellerPubkey: ME }, ME, null, 'That deal is done.', []],
+        ['a free deal done, read by the buyer', 'ESCROW_RELEASED', { amount_c: 0, sellerPubkey: OTHER }, ME, null, 'That deal is done.', []],
         ['cancelled', 'ESCROW_CANCELLED', { amount_c: 500 }, ME, null, 'Deal cancelled. The Beans went back to the buyer.', []],
         ['ruled to the provider by a named admin', 'ESCROW_DISPUTE_RESOLVED', { resolution: 'release_to_seller', resolvedByName: 'Ada' }, ME, null,
             'Ada settled the dispute: the Beans went to the provider.', ['Ada']],

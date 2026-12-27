@@ -94,6 +94,8 @@ export function dealChatLine(systemType: string | null | undefined, metadata: un
             if (c === 0) return t(DEAL_WORDS.free);
             return sum ? tn(sum.n, '{n} Bean held in trust.', '{n} Beans held in trust.', sum.values) : t('Beans held in trust.');
         case 'ESCROW_RELEASED': {
+            // A free deal ends with the same line, amount_c 0: nobody was paid. A figure that isn't there is not free.
+            if (c === 0) return t('That deal is done.');
             const provider = textOf(meta.sellerPubkey) ?? textOf(seller);
             if (!!me && provider === me) {
                 return sum ? tn(sum.n, 'Payment of {n} Bean released to you.', 'Payment of {n} Beans released to you.', sum.values) : t('Payment of Beans released to you.');

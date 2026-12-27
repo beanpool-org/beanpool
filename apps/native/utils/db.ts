@@ -1868,6 +1868,8 @@ function formatSystemMessage(
         return `${beansStr} held in trust.`;
     }
     if (systemType === 'ESCROW_RELEASED') {
+        // A free deal's end, as its start above: nobody was paid, in core's words.
+        if (meta?.amount_c === 0) return dealChatLine('ESCROW_RELEASED', meta, myPubkey) as string;
         const sellerPubkey = meta?.sellerPubkey || fallbackInfo.latestTxSeller || (fallbackInfo.postType === 'offer' ? fallbackInfo.postAuthor : null);
         const isSeller = myPubkey && sellerPubkey && myPubkey === sellerPubkey;
         if (isSeller) {

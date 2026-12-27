@@ -856,6 +856,17 @@ describe('the inbox preview in another language: only what BeanPool wrote is tra
         expect(await shownInXx(ben)).toBe(pseudoLocalise('Notice: {text}').replace('{text}', pseudoLocalise(TABLE_SENTENCE)));
         written(dm, ana, '', '00000', { type: 'system', systemType: 'ESCROW_FUNDED', metadata: JSON.stringify({ amount_c: 500 }) });
         expect(await shownInXx(ben)).toBe(pseudoLocalise('Notice: {text}').replace('{text}', pseudoLocalise('{n} Beans held in trust.').replace('{n}', '5')));
+        // A free deal's end: nobody was paid, so never "Payment of Beans released" (walk of 28 Dec).
+        written(dm, ana, '', '00000', { type: 'system', systemType: 'ESCROW_RELEASED', metadata: JSON.stringify({ amount_c: 0, sellerPubkey: ben.publicKey }) });
+        // Drawn from its data as it is read (core dealChatLine), so it is read here in the member's language, as the app does.
+        await syncMessages(h.me.publicKey);
+        setLanguage('xx');
+        try {
+            const row = (await getConversations(ben.publicKey)).find((c: any) => c.id === dm.id);
+            expect(chatPreviewWords(row!)).toBe(pseudoLocalise('Notice: {text}').replace('{text}', pseudoLocalise('That deal is done.')));
+        } finally {
+            setLanguage('en');
+        }
     });
 
     it('what stands in for a line: one that didn\'t open, one not encrypted, a deleted one, in the member\'s language', async () => {

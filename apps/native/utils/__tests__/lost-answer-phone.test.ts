@@ -15,7 +15,9 @@ import { welcomeLineWords } from '../../components/welcome/welcome-lines';
 // The web's rule itself (apps/pwa/src/lib/lost-answer.ts), compared with the phone's below. Its payment words come from the
 // web's lib/debts.ts, which loads the web's whole api.ts; the rule never reads them, so they are stood in for here.
 vi.mock('../../../pwa/src/lib/debts', () => ({ PAY_WORDS: { unanswered: 'paid?', unansweredRetry: 'paid? retry', refusedUnsaid: 'refused' } }));
-import { writeAnswerLost as webWriteAnswerLost } from '../../../pwa/src/lib/lost-answer';
+// By importActual, whose path the type check does not follow: an import here put the web's api.ts and its 24 word lists into
+// the phone's `tsc`, which then ran out of memory (web-words-stay-out.test.ts).
+const { writeAnswerLost: webWriteAnswerLost } = await vi.importActual<{ writeAnswerLost(e: unknown): boolean }>('../../../pwa/src/lib/lost-answer');
 
 const db = fs.readFileSync(path.resolve(__dirname, '../db.ts'), 'utf8');
 

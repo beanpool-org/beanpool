@@ -3,7 +3,7 @@
  * Commons S3 (DESIGN-commons-ux-fable.md §3.1, §5 S3):
  * The phone's Groups section shows YOURS first:
  * - Kept enterprises and projects first (lead first), then groups you are in.
- * - Kept enterprise row: role word ('Lead keeper'), 'Balance 40 🫘 · 3 live offers', Manage pill pushing /treasury-manage, row pushing /treasury-detail.
+ * - Kept enterprise row: role word ('Lead keeper'), 'Balance +40 Beans · 3 live offers', Manage pill pushing /treasury-manage, row pushing /treasury-detail.
  * - Group row: role word ('Convenor'), tap pushes its chat.
  * - Events you are going to are NOT in Yours (and not drawn on Commons).
  * - The explainer card is deleted.
@@ -308,7 +308,7 @@ describe('Commons S3 — Yours first, Find named, explainer gone (phone)', () =>
         // Kept enterprise: "Community Eggs" is present
         expect(host.textContent).toContain('Community Eggs');
         expect(host.textContent).toContain('Lead keeper');
-        expect(host.textContent).toContain('Balance 40 🫘 · 3 live offers');
+        expect(host.textContent).toContain('Balance +40 Beans · 3 live offers');
 
         // Manage pill pushing /treasury-manage
         const manageBtn = Array.from(host.querySelectorAll('button')).find(b => (b.textContent ?? '').includes('Manage'));
@@ -382,7 +382,7 @@ describe('Commons S3 — Yours first, Find named, explainer gone (phone)', () =>
         expect(nameEl?.getAttribute('data-lines')).toBe('2');
 
         // Line 2 is not clamped to 1 line (no numberOfLines={1} clamp that cuts it off)
-        const line2El = Array.from(host.querySelectorAll('span')).find(el => (el.textContent ?? '').includes('Balance 40 🫘 · 3 live offers'));
+        const line2El = Array.from(host.querySelectorAll('span')).find(el => (el.textContent ?? '').includes('Balance +40 Beans · 3 live offers'));
         expect(line2El).toBeTruthy();
         expect(line2El?.getAttribute('data-lines')).not.toBe('1');
 
@@ -402,7 +402,7 @@ describe('Commons S3 — Yours first, Find named, explainer gone (phone)', () =>
         expect(a11y).toContain('Community Eggs');
         expect(a11y).toContain('lead keeper');
         expect(a11y).toContain('paused');
-        expect(a11y).toContain('Balance 40 🫘 · 3 live offers');
+        expect(a11y).toContain('Balance +40 Beans · 3 live offers');
 
         // Group row spoken name contains "convenor" for a convenor
         const groupRow = Array.from(host.querySelectorAll('button')).find(b => (b.textContent ?? '').includes('Garden Crew'));
@@ -416,6 +416,6 @@ describe('Commons S3 — Yours first, Find named, explainer gone (phone)', () =>
         await click(byLabel('Groups Section'), 'Groups');
 
         expect(host.textContent).toContain('Community Eggs');
-        expect(host.textContent).not.toContain('Balance 0 🫘');
+        expect(host.textContent).not.toContain('Balance 0 Beans');
     });
 });

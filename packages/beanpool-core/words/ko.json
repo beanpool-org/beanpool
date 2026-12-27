@@ -3906,6 +3906,45 @@
   "Deal cancelled. The Beans went back to you.": "거래가 취소됐어요. 콩이 나에게 돌아왔어요.",
   "Deal cancelled. The Beans went back to {name}.": "거래가 취소됐어요. 콩이 {name}님에게 돌아갔어요.",
   "the buyer": "구매자",
+  "CLOSED": "마감됨",
+  "⏳ WINDING UP": "⏳ 정리 중",
+  "⏸️ PAUSED": "⏸️ 일시 중지됨",
+  "🎉 FUNDED": "🎉 펀딩 완료",
+  "🌱 PROJECT": "🌱 프로젝트",
+  "🏛️ ENTERPRISE": "🏛️ 공동체 사업",
+  "Completed · Closed": "완료됨 · 종료됨",
+  "Winding up": "정리 절차 진행 중",
+  "Paused for season": "시즌 일시 중단",
+  "{n} live offer|{n} live offers": {
+    "other": "등록된 제안 {n}개"
+  },
+  "{n} keeper|{n} keepers": {
+    "other": "관리자 {n}명"
+  },
+  "No stated purpose yet.": "아직 명시된 목적이 없어요.",
+  "Balance": "잔액",
+  "in deficit (keepers eat last)": "적자 상태 (운영자가 마지막에 정산)",
+  "Expired": "만료됨",
+  "Ends today": "오늘 마감",
+  "Pledge Beans": "콩 약정하기",
+  "No other groups to join": "가입할 다른 모임이 없어요",
+  "Start one: a social circle, a working group, a guild.": "친목 모임, 실무 그룹, 길드 등 모임을 시작해 보세요.",
+  "No projects to back yet": "아직 후원할 프로젝트가 없어요",
+  "Got an idea that needs Beans? Start a project.": "콩이 필요한 좋은 아이디어가 있나요? 프로젝트를 시작해 보세요.",
+  "No enterprises yet": "아직 기업이 없어요",
+  "Something that keeps going and trades? Start an enterprise.": "지속적으로 거래하며 운영하고 싶다면? 기업을 시작해 보세요.",
+  "No others yet": "아직 다른 사람이 없어요",
+  "Start one with +: a chat group, a project or an enterprise.": "+ 버튼으로 대화 모임, 프로젝트 또는 기업을 시작해 보세요.",
+  "We owe them {n} Bean of work|We owe them {n} Beans of work": {
+    "other": "우리 커뮤니티가 상대 커뮤니티에 {n} 콩의 노동을 빚지고 있어요"
+  },
+  "They owe us {n} Bean of work|They owe us {n} Beans of work": {
+    "other": "상대 커뮤니티가 우리 커뮤니티에 {n} 콩의 노동을 빚지고 있어요"
+  },
+  "Earned Surplus: {amount}": "벌어들인 잉여금: {amount}",
+  "{amount} raised of {goal}": "{goal} 중 {amount} 모금됨",
+  "Balance {amount}": "잔액 {amount}",
+  "Polls open: {n}": "진행 중인 투표: {n}",
   "Add a title": "제목 추가",
   "Add a description": "설명 추가",
   "Pick a category": "카테고리 선택",

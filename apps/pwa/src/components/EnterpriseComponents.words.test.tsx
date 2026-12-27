@@ -204,18 +204,19 @@ describe("an enterprise's card in the pseudo-locale", () => {
                 <EnterpriseCard treasury={treasury({ publicKey: 'e9', name: 'Seed library', goalAmount_c: 50000, currentAmount_c: 2000, deadlineAt: new Date(Date.now() - 3600_000).toISOString() })} />
             </div>,
         );
-        // The line under the name: the handle as its keepers wrote it, then two facts, each a whole sentence.
-        expect(screen.getAllByText(`@bakery · ${xx('{n} live offer').replace('{n}', '1')} · ${xx('{n} keepers').replace('{n}', '2')}`).length).toBeGreaterThan(0);
+        // The line under the name: two facts, each a whole sentence (the phone's line: the handle only repeated the name).
+        expect(screen.getAllByText(`${xx('{n} live offer').replace('{n}', '1')} · ${xx('{n} keepers').replace('{n}', '2')}`).length).toBeGreaterThan(0);
         expect(screen.getByText(xx('{n} live offers').replace('{n}', '3'))).toBeInTheDocument();
-        expect(screen.getByText(xx('Community enterprise'))).toBeInTheDocument();
-        expect(screen.getByText(xx('They owe us {n} bean of work').replace('{n}', '1'))).toBeInTheDocument();
-        expect(screen.getByText(xx('Square — nothing owed either way'))).toBeInTheDocument();
+        expect(screen.getByText(xx('No stated purpose yet.'))).toBeInTheDocument();
+        expect(screen.getByText(xx('They owe us {n} Bean of work').replace('{n}', '1'))).toBeInTheDocument();
+        // A balance of zero (e5) is not written on the small card: no sentence and no balance row for it.
+        expect(document.querySelectorAll('[role="button"]')[4].querySelector('[data-testid="enterprise-line-balance"], [data-testid="enterprise-line-owe"]')).toBeNull();
         expect(screen.getByText(xx('in deficit (keepers eat last)'))).toBeInTheDocument();
         expect(screen.getByText(xx('Expired'), { exact: false })).toBeInTheDocument();
         expect(screen.getByText(xx('Ends today'), { exact: false })).toBeInTheDocument();
         expect(screen.getByText(xx('{n} days left').replace('{n}', '5'), { exact: false })).toBeInTheDocument();
         expect(screen.getAllByText(xx('Pledge Beans')).length).toBeGreaterThan(0);
-        expect(screen.getByText(xx('Closed'))).toBeInTheDocument();
+        expect(screen.getByText(xx('CLOSED'))).toBeInTheDocument();
         expect(bracketed()).toBeGreaterThan(30);
         expect(bypassing(document.body, { others: CARD_WORDS })).toEqual([]);
     });
@@ -294,11 +295,11 @@ describe('the same components in English', () => {
         expect(within(block).getByRole('button', { name: 'Vote Yes on Pay Cat for the oven' }).textContent).toBe('Yes');
         fireEvent.click(within(block).getByRole('button', { name: 'Propose a vote' }));
         expect(screen.getByText('It holds 120 Beans now.')).toBeInTheDocument();
-        expect(screen.getByText('@bakery · 1 live offer · 2 keepers')).toBeInTheDocument();
-        expect(screen.getByText('We owe them 2.50 beans of work')).toBeInTheDocument();
+        expect(screen.getByText('1 live offer · 2 keepers')).toBeInTheDocument();
+        expect(screen.getByText('We owe them 2.50 Beans of work')).toBeInTheDocument();
         expect(screen.getByText('2 days left', { exact: false }).textContent).toBe('⏳ 2 days left');
-        expect(screen.getByText('raised of 500 🫘', { exact: false }).textContent).toBe('120 🫘 raised of 500 🫘');
-        expect(screen.getByText('🌱 Project')).toBeInTheDocument();
+        expect(screen.getByText('raised of 500 Beans', { exact: false }).textContent).toBe('120 raised of 500 Beans');
+        expect(screen.getByText('🌱 PROJECT')).toBeInTheDocument();
         expect(screen.getByText('Lat: -28.54900')).toBeInTheDocument();
         expect(screen.getByTestId('enterprise-location-visibility').textContent).toContain('The flock, shed, or garden is often at someone’s house. Use Approximate to round the location to roughly 100 m.');
         expect(within(screen.getByTestId('enterprise-location-visibility')).getByText('Approximate', { selector: 'strong' })).toBeInTheDocument();
@@ -312,7 +313,7 @@ describe('the same components in English', () => {
                 <GroupDecisions groupId="grp" myPubkey="ada" people={people} joinPolicy="open" />
             </div>,
         );
-        expect(screen.getByText('We owe them 1 bean of work')).toBeInTheDocument();
+        expect(screen.getByText('We owe them 1 Bean of work')).toBeInTheDocument();
         fireEvent.click(await screen.findByRole('button', { name: 'Propose a vote' }));
         const form = screen.getByTestId('propose-group-decision');
         // A member may name themself as the new lead: shown with "(you)" after the name, as before.

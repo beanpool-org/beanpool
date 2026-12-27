@@ -30,6 +30,8 @@ function slice(s: string, start: string, end: string): string {
     return s.slice(from, to);
 }
 
+const CORE_CARD = '../../../../packages/beanpool-core/src/enterprise-card.ts';
+
 describe('pledgeClosedLine: the node takes a pledge only while an enterprise is active', () => {
     it('is null for an active enterprise, or one whose status is not known', () => {
         expect(pledgeClosedLine('active')).toBeNull();
@@ -218,7 +220,13 @@ describe('The Commons card says "Pledge Beans" only while the enterprise takes p
     it('the card shows its Pledge Beans line from takesPledges', () => {
         // The card is its own component (the Commons list and its preview draw the same one: review of #2063, B2).
         const card = code(fs.readFileSync(path.resolve(__dirname, '../../components/EnterpriseCard.tsx'), 'utf-8'));
-        expect(card).toContain('{takesPledges && (');
+        // The card draws core's lines (design §4.3); core puts the Pledge Beans line there from takesPledges alone.
+        expect(card).toContain('enterpriseCardView(item)');
+        expect(card).not.toContain("t('Pledge Beans')");
+        const core = code(fs.readFileSync(path.resolve(__dirname, CORE_CARD), 'utf-8'));
+        expect(core).toContain('const pledges = takesPledges({');
+        expect(core).toContain("if (pledges) add('pledge', t('Pledge Beans'));");
+        expect(core.match(/t\('Pledge Beans'\)/g)).toHaveLength(1);
         expect(card).not.toContain('{hasGoal && !isFunded && (');
         expect(source('(tabs)/projects.tsx')).toContain('const renderEnterpriseItem = ({ item }: { item: TreasurySummary }) => <EnterpriseCard item={item} />;');
         expect(source('(tabs)/projects.tsx')).not.toContain('Pledge Beans');
@@ -227,9 +235,25 @@ describe('The Commons card says "Pledge Beans" only while the enterprise takes p
 
 describe("The phone's three deadline badges count with core's deadlineDaysRemaining, the pledge gate's own rule", () => {
     // The card and the Yours row are rendered in enterprise-deadline-badge-render.test.ts; the screen is read here.
+    // The card and the Yours row take the badge's words from core's one card (enterpriseCardView, enterpriseRowLine).
     it.each([
-        ['components/EnterpriseCard.tsx', 'function getDaysRemaining('],
-        ['components/YoursEnterpriseRow.tsx', 'function getDaysRemaining('],
+        ['components/EnterpriseCard.tsx', 'enterpriseCardView(item)'],
+        ['components/YoursEnterpriseRow.tsx', 'enterpriseRowLine(item.summary)'],
+    ])('%s: no arithmetic of its own, no words of its own', (file, call) => {
+        const drawn = code(fs.readFileSync(path.resolve(__dirname, '../..', file), 'utf-8'));
+        expect(drawn).toContain(call);
+        expect(drawn).not.toMatch(/deadlineDaysRemaining|Ends today|day left|getTime\(|Date\.now\(|new Date\(/);
+    });
+
+    it("core's card: no arithmetic of its own", () => {
+        const badge = slice(code(fs.readFileSync(path.resolve(__dirname, CORE_CARD), 'utf-8')), 'function deadlineWords(', "tn(days, '{n} day left', '{n} days left')");
+        expect(badge).toContain('const days = deadlineDaysRemaining(deadline, now);');
+        expect(badge).toContain("if (days < 0) return { text: t('Expired'), expired: true };");
+        expect(badge).toContain("if (days === 0) return { text: t('Ends today'), expired: false };");
+        expect(badge).not.toMatch(/Math\.|getTime\(|Date\.now\(|new Date\(/);
+    });
+
+    it.each([
         ['app/treasury-detail.tsx', 'const getDaysRemaining = ('],
     ])('%s: no arithmetic of its own', (file, start) => {
         const badge = slice(code(fs.readFileSync(path.resolve(__dirname, '../..', file), 'utf-8')), start, "tn(days, '{n} day left', '{n} days left')");

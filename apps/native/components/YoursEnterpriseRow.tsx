@@ -8,28 +8,20 @@
  * - Avatar: 46 dp.
  * - Name: 15/800, allows wrapping to 2 lines.
  * - Pills row: status badges (PAUSED, WINDING UP, CLOSED, FUNDED), kind pill (Enterprise / Project), role pill (Lead keeper, Keeper, Leader, Collaborator).
- * - Line 2: 12/secondary — enterprise: "Balance {amount} 🫘 · {n} live offers"; project: "{raised} of {goal} 🫘 raised · {days}".
+ * - Line 2: 12/secondary — core's enterpriseRowLine.
  * - Manage pill: keeps ≥44 dp touch target, under line 2 (so line 2 has the row's width at 320 dp × 1.3).
  */
 
 import React from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { router } from 'expo-router';
-import { deadlineDaysRemaining, formatHundredths, isHundredths, t, tn } from '@beanpool/core';
+import { enterpriseRowLine, t } from '@beanpool/core';
 import { useStyles } from '../app/ThemeContext';
 import { palette } from '../constants/colors';
 import { MemberAvatar } from './MemberAvatar';
 import { enterpriseCardStatus } from '../utils/enterprise-card';
 import { ownerKindName, rowRoleWord, rowSpokenName, type YourChat } from '../utils/your-groups';
 import type { TreasurySummary } from '../utils/db';
-
-function getDaysRemaining(deadline: string | null | undefined): { text: string; expired: boolean } | null {
-    if (!deadline) return null;
-    const days = deadlineDaysRemaining(deadline);
-    if (days < 0) return { text: t('Expired'), expired: true };
-    if (days === 0) return { text: t('Ends today'), expired: false };
-    return { text: tn(days, '{n} day left', '{n} days left'), expired: false };
-}
 
 export interface YoursEnterpriseRowItem {
     chat: YourChat;
@@ -214,40 +206,8 @@ export function YoursEnterpriseRow({ item, onPress, onManage, flush }: Props) {
     const kindName = ownerKindName(item.chat.kind, item.chat.lifecycle);
     const roleWord = rowRoleWord(item.chat);
 
-    // Line 2 wording. Every figure is whole hundredths of a Bean (the node's `*_c` fields), written by formatHundredths: a
-    // balance that isn't one reads "—", never a number.
-    let line2: string | null = null;
-    if (item.summary) {
-        const balance_c = isHundredths(item.summary.balance_c) ? item.summary.balance_c : null;
-        if (isProject) {
-            const raised = isHundredths(item.summary.currentAmount_c)
-                ? item.summary.currentAmount_c
-                : Math.max(0, balance_c ?? 0);
-            const goal = isHundredths(item.summary.goalAmount_c) ? item.summary.goalAmount_c : 0;
-            const daysRemaining = getDaysRemaining(item.summary.deadlineAt);
-            if (goal > 0) {
-                line2 = daysRemaining
-                    ? t('{raised} of {goal} 🫘 raised · {days}', {
-                        raised: formatHundredths(raised),
-                        goal: formatHundredths(goal),
-                        days: daysRemaining.text,
-                    })
-                    : t('{raised} of {goal} 🫘 raised', {
-                        raised: formatHundredths(raised),
-                        goal: formatHundredths(goal),
-                    });
-            } else {
-                line2 = t('Balance {amount} 🫘', { amount: formatHundredths(balance_c) });
-            }
-        } else {
-            const liveOffers = item.summary.liveOffers ?? 0;
-            const offersText = tn(liveOffers, '{n} live offer', '{n} live offers');
-            line2 = t('Balance {amount} 🫘 · {offers}', {
-                amount: formatHundredths(balance_c),
-                offers: offersText,
-            });
-        }
-    }
+    // Line 2 is core's (enterpriseRowLine), the same as the web's: a balance of zero is not written on it.
+    const line2 = item.summary ? enterpriseRowLine(item.summary) : null;
 
     // Every badge drawn is spoken: a closed project that was funded says both.
     const spokenState = stateBadge === 'paused'

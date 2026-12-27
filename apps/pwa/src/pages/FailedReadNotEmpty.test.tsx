@@ -1,7 +1,7 @@
 /**
  * A failed read is not an empty list (B4 of the 23 Dec 2026 sweep: S7 = P43, S6, P42), on the web.
  *
- * The invariant: a read that did not answer is never drawn as its empty state ("No groups found", "No others yet",
+ * The invariant: a read that did not answer is never drawn as its empty state ("No other groups to join", "No others yet",
  * "No open decisions right now", "No active listings."), as a pool of 0, or as a "Loading..." that never ends. The screen
  * says it couldn't reach the community, with Try again, and keeps what it had.
  *
@@ -92,10 +92,10 @@ type Row = {
 };
 
 const ROWS: Row[] = [
-    { name: 'Commons, groups (S7): "No groups found" never stands in', unreachable: ['getGroups'], screen: 'commons-groups', never: ['No groups found', 'No others yet'], says: 'commons-find-failed' },
+    { name: 'Commons, groups (S7): "No other groups to join" never stands in', unreachable: ['getGroups'], screen: 'commons-groups', never: ['No other groups to join', 'No others yet'], says: 'commons-find-failed' },
     { name: 'Commons, enterprises (S7 = P43): the Projects chip never says "No projects to back yet"', unreachable: ['getTreasuries'], screen: 'commons-projects', never: ['No projects to back yet', 'Start a project'], says: 'commons-find-failed' },
     { name: 'Commons, Decide (S7): never "No open decisions right now"', unreachable: ['getDecisions'], screen: 'commons-decide', never: ['No open decisions right now'], says: 'decide-failed', credits: '—' },
-    { name: 'Commons, the pool (S7): unknown is a dash, never 0', unreachable: ['communityInfo', 'getBalance', 'getCommonsBalance', 'getTreasuries', 'getGroups'], screen: 'commons-groups', never: ['No groups found', 'No others yet'], says: 'commons-find-failed', pool: '—' },
+    { name: 'Commons, the pool (S7): unknown is a dash, never 0', unreachable: ['communityInfo', 'getBalance', 'getCommonsBalance', 'getTreasuries', 'getGroups'], screen: 'commons-groups', never: ['No other groups to join', 'No others yet'], says: 'commons-find-failed', pool: '—' },
     { name: 'A member\'s profile (S6): never "Loading..." once the read is over', unreachable: ['getMemberProfile'], screen: 'profile', never: ['Loading...'], says: 'profile-read-failed' },
     { name: 'A member\'s profile, their listings: never "No active listings."', unreachable: ['getMarketplacePosts'], screen: 'profile', never: ['No active listings.'], says: 'profile-read-failed' },
 ];
@@ -144,7 +144,7 @@ describe('a failed read is not an empty list, on the web (B4)', () => {
     it('control: every read answers with nothing, so the Commons shows ONE empty card under All (P42) and the pool as read', async () => {
         await open('commons-groups');
         await screen.findByText('No others yet');
-        expect(screen.queryByText('No groups found'), 'a second empty card under the first').toBeNull();
+        expect(screen.queryByText('No other groups to join'), 'a second empty card under the first').toBeNull();
         expect(screen.queryByTestId('commons-find-failed')).toBeNull();
         expect(screen.getByTestId('commons-pool-figure').textContent).toContain('123.45');
     });
@@ -152,7 +152,7 @@ describe('a failed read is not an empty list, on the web (B4)', () => {
     it('control: the chat chip keeps its own empty card', async () => {
         await open('commons-groups');
         fireEvent.click(within(await screen.findByTestId('group-filter-chips')).getByRole('button', { name: '👥 Chat groups' }));
-        await screen.findByText('No groups found');
+        await screen.findByText('No other groups to join');
     });
 
     it('control: Decide keeps its own empty card', async () => {

@@ -2505,7 +2505,8 @@ router.post('/api/reports', async (ctx) => {
     const report = submitReport(activeReporter, targetPubkey, reason, targetPostId, targetPulseItemId || undefined, forumPostId);
     if (!report) {
         ctx.status = 400;
-        ctx.body = { error: word('Failed — must be a registered member, cannot report yourself') };
+        // The apps read the code (core report-retry.ts): the sentence goes out in the member's language (member-words.ts).
+        ctx.body = { error: word('Failed — must be a registered member, cannot report yourself'), code: 'report_refused' };
         return;
     }
     if (bill) noteBillReported(bill, report.id);

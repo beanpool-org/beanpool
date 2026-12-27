@@ -711,7 +711,7 @@ describe('a request card', () => {
         render(<MessagesPage identity={idOf(ann)} />);
         const card = await submitReport();
         expect(await within(card).findByText('That message was deleted, so your report of them goes without its words. They are blocked.')).toBeInTheDocument();
-        expect(blockUser).toHaveBeenCalledWith(bo.publicKey, ann.publicKey, expect.stringContaining('Spam or scam'));
+        expect(blockUser).toHaveBeenCalledWith(bo.publicKey, ann.publicKey, expect.stringContaining('Spam or scam'), undefined, bo.name);
         expect(reportDmLineApi).not.toHaveBeenCalled();
         fireEvent.click(within(card).getByRole('button', { name: 'Cancel' }));
         expect(await screen.findByText("No requests. A first message from someone you haven't added or talked to arrives here.")).toBeInTheDocument();
@@ -733,7 +733,7 @@ describe('a request card', () => {
         vi.mocked(reportDmLineApi).mockRejectedValueOnce(Object.assign(new Error('A report of a direct message names it'), { status: 404, code: 'not_found' }));
         render(<MessagesPage identity={idOf(ann)} />);
         const card = await submitReport();
-        await waitFor(() => expect(blockUser).toHaveBeenCalledWith(bo.publicKey, ann.publicKey, expect.stringContaining('Spam or scam')));
+        await waitFor(() => expect(blockUser).toHaveBeenCalledWith(bo.publicKey, ann.publicKey, expect.stringContaining('Spam or scam'), undefined, bo.name));
         expect(await within(card).findByText('Your community did not take that message, so your report of them goes without its words. They are blocked.')).toBeInTheDocument();
     });
 

@@ -77,6 +77,8 @@ import {
     onBlocklistUpdated,
     retryPendingReports,
     queueReportForRetry,
+    reportNews,
+    reportNewsRead,
     resetBlocklistForTests,
     BlocklistError,
 } from './blocklist';
@@ -357,6 +359,88 @@ describe('the block list the community keeps for the account', () => {
         // With nothing being sent: a later report takes an earlier one's place, but not a Child safety one's.
         queueReportForRetry(report('Other'));
         expect(getPendingReports().map((r) => r.reason)).toEqual(['Child safety: b']);
+    });
+
+    /** Reports of `ME`'s queued `days` ago, and the node's answer to a report: its own JSON refusal as lib/api.ts throws it, or none. */
+    const DAY = 24 * 60 * 60 * 1000;
+    const mine = (target: string, reason: string, days = 0, name = 'Sam') => ({ reporterPubkey: ME, targetPubkey: target, name, reason, timestamp: Date.now() - days * DAY });
+    const refusal = (status: number, code?: string) => Object.assign(new Error('Échec'), { status, code });
+    async function signedIn() {
+        startBlocklist(ME);
+        await vi.waitFor(() => expect(getBlocklistStatus().loaded).toBe(true));
+    }
+
+    it('a Child safety report is tried until it goes, however old; any other for 7 days, and then the member is told, once', async () => {
+        await signedIn();
+        vi.mocked(api.reportAbuse).mockRejectedValue(new Error('Network error'));
+        queueReportForRetry(mine(K1, 'Child safety: a', 30));
+        queueReportForRetry(mine(K2, 'Other', 6, 'Kit'));
+        await retryPendingReports();
+        // Child safety first.
+        expect(vi.mocked(api.reportAbuse).mock.calls.map((c) => c[2])).toEqual(['Child safety: a', 'Other']);
+        expect(getPendingReports()).toHaveLength(2);
+        expect(reportNews().notSent).toEqual([]);
+
+        vi.useFakeTimers({ toFake: ['Date'], now: Date.now() + 2 * DAY });
+        try {
+            await retryPendingReports();
+            expect(getPendingReports().map((r) => r.reason)).toEqual(['Child safety: a']);
+            expect(reportNews().notSent).toEqual([{ name: 'Kit', childSafety: false }]);
+            reportNewsRead();
+            await retryPendingReports();
+            expect(reportNews()).toEqual({ waiting: [], notSent: [] });
+        } finally {
+            vi.useRealTimers();
+        }
+        vi.mocked(api.reportAbuse).mockResolvedValue({ success: true });
+        await retryPendingReports();
+        expect(api.reportAbuse).toHaveBeenLastCalledWith(ME, K1, 'Child safety: a', undefined);
+        expect(getPendingReports()).toEqual([]);
+    });
+
+    it('a report the community refuses for good is not sent again, and the member is told; a refusal that may pass waits', async () => {
+        await signedIn();
+        for (const [e, stays] of [[refusal(400, 'report_refused'), false], [refusal(403, 'not_a_member'), false], [refusal(429, 'rate_limited'), true], [refusal(502), true]] as const) {
+            for (const at of ['with the block', 'on a retry']) {
+                resetBlocklistForTests();
+                node.list = [];
+                await signedIn();
+                vi.mocked(api.reportAbuse).mockReset().mockRejectedValue(at === 'with the block' ? e : new Error('Network error'));
+                await blockUser(K1, ME, 'Child safety: a', undefined, 'Sam');
+                if (at === 'on a retry') {
+                    vi.mocked(api.reportAbuse).mockRejectedValue(e);
+                    await retryPendingReports();
+                }
+                expect(getPendingReports().length, `${e.status} ${at}`).toBe(stays ? 1 : 0);
+                expect(reportNews(), `${e.status} ${at}`).toEqual(stays
+                    ? { waiting: [{ name: 'Sam', childSafety: true }], notSent: [] }
+                    : { waiting: [], notSent: [{ name: 'Sam', childSafety: true }] });
+            }
+        }
+        vi.mocked(api.reportAbuse).mockReset().mockResolvedValue({ success: true });
+    });
+
+    it('nothing that waits is dropped to make room: the next one is told not to have gone, and a Child safety one is kept all the same', async () => {
+        await signedIn();
+        for (let i = 0; i < 50; i += 1) expect(queueReportForRetry(mine((0x40 + i).toString(16).repeat(32), 'Other'))).toBe(true);
+        reportNewsRead();
+        vi.mocked(api.reportAbuse).mockRejectedValue(new Error('Network error'));
+        await blockUser(K1, ME, 'Other', undefined, 'Kit');
+        expect(getPendingReports()).toHaveLength(50);
+        expect(reportNews()).toEqual({ waiting: [], notSent: [{ name: 'Kit', childSafety: false }] });
+        await blockUser(K2, ME, 'Child safety: b', undefined, 'Sam');
+        expect(getPendingReports()).toHaveLength(51);
+        expect(reportNews().waiting).toEqual([{ name: 'Sam', childSafety: true }]);
+        vi.mocked(api.reportAbuse).mockResolvedValue({ success: true });
+    });
+
+    it("told of this account's reports only, and nothing of them is kept in the browser", async () => {
+        queueReportForRetry({ ...mine(K1, 'Other', 6, 'Theirs'), reporterPubkey: 'f6'.repeat(32) });
+        await signedIn();
+        expect(reportNews()).toEqual({ waiting: [], notSent: [] });
+        queueReportForRetry(mine(K2, 'Other'));
+        expect(reportNews().waiting).toEqual([{ name: 'Sam', childSafety: false }]);
+        expect(storedAboutBlocks()).toEqual([]);
     });
 
     it('once the account is known, only its own reports go: one queued here for another account is never sent from it', async () => {

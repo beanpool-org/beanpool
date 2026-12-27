@@ -8,7 +8,7 @@
  * Report on a request always blocks. A line its sender deleted leaves a tombstone and the request waiting: nothing is left to
  * hand over (`no_line`). A line the node refuses blocks too (`refused`). In both the block carries a report of the person,
  * with the member's reason, so a sender can't take the moderators out of it by deleting their line: Child safety still alerts,
- * and a report that can't be sent yet is queued (blocklist.ts). Over the hourly limit (the node's own JSON 429,
+ * and a report that can't be sent yet is queued, and the member told (blocklist.ts). Over the hourly limit (the node's own JSON 429,
  * `over_limit`) it blocks with no report: someone flooded with requests is who reaches it. A report that went needs no second
  * one. Only no answer from the node at all stops it, and that is tried again. A busy network's 429 (core busyError: the proxy
  * in front of the node answered, not the node) is no answer from the node: it is not the hourly limit, blocks nobody and
@@ -47,7 +47,8 @@ export async function reportRequestAndBlock(conv: Conversation & { request: NonN
         }
     }
     try {
-        await (outcome === 'no_line' || outcome === 'refused' ? blockUser(conv.request.from, me.publicKey, reason) : blockUser(conv.request.from));
+        // Their name, as the card shows it, goes with a report that waits, so the member can be told whose it is.
+        await (outcome === 'no_line' || outcome === 'refused' ? blockUser(conv.request.from, me.publicKey, reason, undefined, conv.peerCallsign) : blockUser(conv.request.from));
     } catch (e) {
         // The node's own refusal, the limit of 500 blocks above all, which trying again won't change: its sentence, as Block
         // shows it (a BlocklistError carries the status). No answer from the node is what a second try is for.

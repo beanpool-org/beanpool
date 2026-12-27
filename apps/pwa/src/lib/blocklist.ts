@@ -14,10 +14,12 @@
  * way together may cross before they reach the node, so a block either answer holds stays shown until a read asked after
  * both has answered, unless the member unblocked them here (takeNodeAnswer).
  *
- * A report that goes with a block and can't reach the node waits in memory for the next try (retryPendingReports). Once the
- * account is known, only its own reports are sent.
+ * A report that goes with a block and can't reach the node waits in this page's memory for the next try (retryPendingReports):
+ * a Child safety one until the community takes or refuses it, any other for 7 days (core report-retry.ts). It goes with the
+ * page, so the member is told that it waits, and once if it is given up on, never neither (reportNews, drawn by
+ * components/ReportNewsBar.tsx). Once the account is known, only its own reports are sent.
  */
-import { reportKind, t, word } from '@beanpool/core';
+import { isChildSafetyReport, reportRefusedForGood, reportStillTried, t, word, type ReportNotSent } from '@beanpool/core';
 import { reportAbuse, getBlockList, addToBlockList, removeFromBlockList, clearBlockList, type BlockList } from './api';
 import { BLOCKLIST_DOORBELL_EVENT } from './blocklist-doorbell';
 
@@ -26,6 +28,8 @@ export const BLOCKLIST_UPDATED_EVENT = 'bp_blocklist_updated';
 export interface PendingReport {
     reporterPubkey: string;
     targetPubkey: string;
+    /** Their name as the screen had it, to tell the member whose report it is. Never sent. */
+    name?: string;
     reason: string;
     postId?: string;
     timestamp: number;
@@ -274,14 +278,15 @@ export function startBlocklist(ownerPubkey: string): () => void {
 /**
  * Blocks a member: the node keeps it for this account, and the screens are told. A block is private: a report goes to the
  * community's moderators with it only where the member picked a `reason` for one (lib/dm-line-report.ts: Report on a message
- * request), never with a sentence of the app's own, and waits in memory if it can't go now. Resolves true once the block is
- * in place; throws a BlocklistError, with nothing changed here, when the node didn't take it.
+ * request), never with a sentence of the app's own, and waits in memory if it can't go now (`name`: theirs as the screen has
+ * it, to tell the member of it). Resolves true once the block is in place; throws a BlocklistError, with nothing changed here, when the node didn't take it.
  */
 export async function blockUser(
     targetPubkey: string,
     reporterPubkey?: string,
     reason?: string,
-    postId?: string
+    postId?: string,
+    name?: string
 ): Promise<boolean> {
     if (!targetPubkey) return false;
     const asked = ++ticks;
@@ -297,8 +302,9 @@ export async function blockUser(
         try {
             await reportAbuse(reporterPubkey, targetPubkey, reason, postId);
         } catch (err) {
-            console.warn('[blocklist] Failed to send reportAbuse on block, queuing for retry:', err);
-            queueReportForRetry({ reporterPubkey, targetPubkey, reason, postId, timestamp: Date.now() });
+            console.warn('[blocklist] The report sent with the block did not go:', err);
+            const report: PendingReport = { reporterPubkey, targetPubkey, ...(name ? { name } : {}), reason, postId, timestamp: Date.now() };
+            if (refusedForGood(err) || !queueReportForRetry(report)) giveUp([report]);
         }
     }
     return true;
@@ -340,28 +346,57 @@ export async function clearBlocklist(): Promise<void> {
 
 // ── reports that could not go when the block was made ─────────────────────────────────────────
 
-const REPORT_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 const MAX_PENDING_REPORTS = 50;
+
+/** What became of the reports changed: one waits, went, was given up on, or the member read of it (components/ReportNewsBar.tsx). */
+export const REPORT_NEWS_EVENT = 'bp_report_news';
 
 /** Reports waiting for the next try, in this page's memory only. */
 let pendingReports: PendingReport[] = [];
+/** Reports given up on and not yet told to the member, whoever's they are. */
+let notSent: PendingReport[] = [];
+/** Waiting reports the member has read about, so the page says it once of each. */
+let readOf = new WeakSet<PendingReport>();
 
-const isChildSafety = (report: PendingReport): boolean => reportKind(report.reason) === 'child safety';
+const sayNews = () => { if (typeof window !== 'undefined') window.dispatchEvent(new Event(REPORT_NEWS_EVENT)); };
+
+/** The same member's report of the same person: one waits, the latest. */
+const samePerson = (a: PendingReport, b: PendingReport): boolean => a.reporterPubkey === b.reporterPubkey && a.targetPubkey === b.targetPubkey;
+
+/** Whether the node itself refused the report for good (core): with no words of its own, its error is the message. */
+function refusedForGood(e: unknown): boolean {
+    const err = e as { status?: unknown; code?: unknown; message?: unknown } | null | undefined;
+    return reportRefusedForGood({ status: err?.status, code: err?.code, error: err?.message });
+}
+
+/** These will not be sent again: the member is told, unless a later report of the same person waits in one's place. */
+function giveUp(reports: PendingReport[]): void {
+    notSent.push(...reports.filter(r => !pendingReports.some(p => samePerson(p, r))));
+    sayNews();
+}
+
+/** Takes out the reports whose time is up (core reportStillTried: never a Child safety one). */
+function giveUpOld(): void {
+    const old = pendingReports.filter(p => !reportStillTried(p));
+    if (old.length === 0) return;
+    pendingReports = pendingReports.filter(p => !old.includes(p));
+    giveUp(old);
+}
 
 /**
- * Queues a moderation report in memory to retry when the network is back.
- * Deduplicates by targetPubkey, enforces a 7-day TTL, and caps at 50 entries. As on the phone, a Child safety report waiting
- * is never replaced by one with another reason, nor a newer report by an older one a retry puts back.
+ * Queues a moderation report in memory, to be sent when the network is back. One waits per person, the latest, but, as on the
+ * phone, never in place of a Child safety one. False when 50 wait already and this one can't, so the caller gives it up: nothing
+ * waiting is dropped to make room, and a Child safety report is kept all the same.
  */
-export function queueReportForRetry(report: PendingReport) {
-    const now = Date.now();
-    const waiting = pendingReports.find(p => p.targetPubkey === report.targetPubkey && now - p.timestamp < REPORT_TTL_MS);
-    if (waiting && (isChildSafety(waiting) !== isChildSafety(report) ? isChildSafety(waiting) : waiting.timestamp > report.timestamp)) return;
-    pendingReports = pendingReports
-        .filter(p => now - p.timestamp < REPORT_TTL_MS)
-        .filter(p => p.targetPubkey !== report.targetPubkey);
-    if (pendingReports.length >= MAX_PENDING_REPORTS) pendingReports.shift();
-    pendingReports.push(report);
+export function queueReportForRetry(report: PendingReport): boolean {
+    const waiting = pendingReports.find(p => samePerson(p, report));
+    if (waiting && isChildSafetyReport(waiting) && !isChildSafetyReport(report)) return true;
+    const others = pendingReports.filter(p => p !== waiting);
+    if (others.length >= MAX_PENDING_REPORTS && !isChildSafetyReport(report)) return false;
+    pendingReports = [...others, report];
+    giveUpOld();
+    sayNews();
+    return true;
 }
 
 /** The reports waiting in memory (for tests and diagnostics). */
@@ -369,22 +404,49 @@ export function getPendingReports(): PendingReport[] {
     return [...pendingReports];
 }
 
+/** The retry under way, if any: one at a time, so no report is sent twice over. */
+let retrying: Promise<void> | null = null;
+
 /**
- * Retries sending queued reports to the server. Once the signed-in account is known (startBlocklist), only its own go: the
- * node refuses a report that names anyone else as its reporter.
+ * Retries sending queued reports to the server: as the page starts, whenever the network is back and every 5 minutes (App.tsx).
+ * Once the signed-in account is known (startBlocklist), only its own go: the node refuses a report that names anyone else as its
+ * reporter. Each waits until the node has taken it or refused it for good. Never throws.
  */
-export async function retryPendingReports(): Promise<void> {
-    const now = Date.now();
-    const live = pendingReports.filter(p => now - p.timestamp < REPORT_TTL_MS);
-    const due = owner ? live.filter(p => p.reporterPubkey === owner) : live;
-    pendingReports = owner ? live.filter(p => p.reporterPubkey !== owner) : [];
-    for (const item of due) {
+export function retryPendingReports(): Promise<void> {
+    retrying ??= sendWaitingReports().finally(() => { retrying = null; });
+    return retrying;
+}
+
+async function sendWaitingReports(): Promise<void> {
+    giveUpOld();
+    const due = pendingReports.filter(p => !owner || p.reporterPubkey === owner);
+    for (const item of [...due.filter(isChildSafetyReport), ...due.filter(p => !isChildSafetyReport(p))]) {
+        // A later report of the same person took its place while another was out: that one goes on the next try.
+        if (!pendingReports.includes(item)) continue;
+        let refused = false;
         try {
             await reportAbuse(item.reporterPubkey, item.targetPubkey, item.reason, item.postId);
-        } catch {
-            queueReportForRetry(item);
+        } catch (e) {
+            if (!refusedForGood(e)) continue;
+            refused = true;
         }
+        pendingReports = pendingReports.filter(p => p !== item);
+        if (refused) giveUp([item]);
+        else sayNews();
     }
+}
+
+/** What the signed-in member has yet to read of their reports: those waiting in this page, and those given up on. */
+export function reportNews(): { waiting: ReportNotSent[]; notSent: ReportNotSent[] } {
+    const shown = (reports: PendingReport[]) => reports.filter(r => r.reporterPubkey === owner).map(r => ({ name: r.name, childSafety: isChildSafetyReport(r) }));
+    return { waiting: shown(pendingReports.filter(p => !readOf.has(p))), notSent: shown(notSent) };
+}
+
+/** The member has read it: a report that waits is told again only if it is given up on, and one given up on never. */
+export function reportNewsRead(): void {
+    pendingReports.filter(p => p.reporterPubkey === owner).forEach(p => readOf.add(p));
+    notSent = notSent.filter(r => r.reporterPubkey !== owner);
+    sayNews();
 }
 
 /** Subscribes to changes of the list in this page. */
@@ -414,4 +476,7 @@ export function resetBlocklistForTests(): void {
     reading = null;
     readAgain = false;
     pendingReports = [];
+    notSent = [];
+    readOf = new WeakSet();
+    retrying = null;
 }

@@ -2070,6 +2070,7 @@
   "See results ›": "查看結果 ›",
   "You answered ✓": "你已回答 ✓",
   "Tap to vote ›": "去投票 ›",
+  "Vote ›": "去投票 ›",
   "{n} answer|{n} answers": {
     "other": "{n} 個選項"
   },
@@ -2127,6 +2128,7 @@
   "−{amount} vouched for @{name}": "−{amount} 已擔保給 @{name}",
   "Tap an answer to vote": "點一個答案即可投票",
   "Open poll ›": "開啟投票 ›",
+  "Vote: {answer}": "去投票：{answer}",
   "Vote: {answer}, {rate}%": "去投票：{answer}，{rate}%",
   "Open poll: {title}": "開啟投票：{title}",
   "Someone in your community asked for something you're into.": "你的社群裡有人在求助你感興趣的事。",
@@ -3708,8 +3710,7 @@
   "Loading…": "載入中…",
   "Closed\u0004poll": "已結束",
   "Active\u0004poll": "進行中",
-  "Closes in {n}h": "{n} 小時後結束",
-  "Closes in {n}d": "{n} 天後結束",
+  "Closes {date}": "{date} 截止",
   "Closing now": "即將截止",
   "{n}m left|{n}m left": {
     "other": "剩餘 {n} 分鐘"

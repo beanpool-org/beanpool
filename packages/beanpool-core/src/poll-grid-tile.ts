@@ -107,13 +107,34 @@ export function pollTileRowsThatFit(room: number, row: number, gap: number): num
 }
 
 /**
+ * Whether a poll draws its running result (the bars, percentages and each answer's count): once the member has answered it, or
+ * once it has closed (Marty, 27 Dec 2026, DESIGN-market-small-screens-2612 question 8). One rule for the card, the grid tile
+ * and the poll's page on both apps, so a vote is the member's own. `answered`: their open vote is known, or a sealed poll has
+ * their answer. A visitor has no vote to cast and reads the counts as before: the caller's to say.
+ */
+export function pollResultShown({ closed, answered }: { closed: boolean; answered: boolean }): boolean {
+    return closed || answered;
+}
+
+/**
+ * What a tap does on the small screen's short poll card (the question, the close date and these words; §3.3): "Vote ›" while
+ * the member has a vote to cast, then that they answered, and once closed the results.
+ */
+export function pollShortCardWords({ closed, answered }: { closed: boolean; answered: boolean }): string {
+    if (closed) return t('See results ›');
+    if (answered) return t('You answered ✓');
+    return t('Vote ›');
+}
+
+/**
  * What the tile lists. `fit` = the rows that fit (pollTileRowsThatFit), or null before it is measured. Every answer fits: all
  * of them, in the card's order. They do not: as many as fit less one (at least none), the leading answers by votes and then
- * in the card's order, and `more` = how many are left, the "+N more" row.
+ * in the card's order, and `more` = how many are left, the "+N more" row. Where the result is not shown (`resultShown` false,
+ * pollResultShown) they are the first answers in the card's order: leading by votes would give the result away.
  */
 export function pollTileAnswers(
     options: readonly PollTileOption[],
-    { totalVotes, userVotedOptionId, sealed, fit }: { totalVotes?: number | null; userVotedOptionId?: string | null; sealed: boolean; fit: number | null },
+    { totalVotes, userVotedOptionId, sealed, fit, resultShown = true }: { totalVotes?: number | null; userVotedOptionId?: string | null; sealed: boolean; fit: number | null; resultShown?: boolean },
 ): { answers: PollTileAnswer[]; more: number } {
     const total = pollTileTotal(options, totalVotes);
     const all: PollTileAnswer[] = options.map((option, index) => ({
@@ -126,7 +147,7 @@ export function pollTileAnswers(
     }));
     if (fit === null || fit >= all.length) return { answers: all, more: 0 };
     const shown = Math.max(0, fit - 1);
-    const leading = [...all].sort((a, b) => (b.votes - a.votes) || (b.pct - a.pct) || (a.index - b.index)).slice(0, shown);
+    const leading = (resultShown ? [...all].sort((a, b) => (b.votes - a.votes) || (b.pct - a.pct) || (a.index - b.index)) : all).slice(0, shown);
     return { answers: leading, more: all.length - shown };
 }
 
@@ -232,9 +253,12 @@ export function pollTileVoteBlock(f: PollTileVoteFacts): PollTileVoteBlock | nul
     return null;
 }
 
-/** An answer row's name as a screen reader reads its button on a tile voted in place: "Vote: Saturday, 60%". */
-export function pollTileAnswerLabel(answer: string, pct: number): string {
-    return t('Vote: {answer}, {rate}%', { answer, rate: pct });
+/**
+ * An answer row's name as a screen reader reads its button on a tile voted in place: "Vote: Saturday, 60%", and before the
+ * member's vote (pct null: no running result, pollResultShown) "Vote: Saturday".
+ */
+export function pollTileAnswerLabel(answer: string, pct: number | null): string {
+    return pct === null ? t('Vote: {answer}', { answer }) : t('Vote: {answer}, {rate}%', { answer, rate: pct });
 }
 
 /** The footer's name as a screen reader reads it on a tile voted in place: it opens the poll's page. */

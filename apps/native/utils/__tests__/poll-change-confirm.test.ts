@@ -17,6 +17,7 @@ vi.mock('react-native', () => {
         createElement(tag, { 'data-testid': testID, 'aria-label': accessibilityLabel, onClick: onPress, disabled }, children);
     return {
         View: el('div'), Text: el('span'), Pressable: el('button'), ActivityIndicator: () => null, ScrollView: el('div'), Modal: ({ visible, children }: any) => (visible ? createElement('div', null, children) : null),
+        useWindowDimensions: () => ({ width: 400, height: 800, scale: 2, fontScale: 1 }),
         KeyboardAvoidingView: el('div'), Platform: { OS: 'android' },
         TextInput: ({ testID, value, maxLength, onChangeText, placeholder }: any) => createElement('input', { 'data-testid': testID, value: value ?? '', maxLength, placeholder, onChange: (e: any) => onChangeText?.(e.target.value) }),
         Alert: { alert: vi.fn() }, StyleSheet: { create: <T,>(s: T) => s },

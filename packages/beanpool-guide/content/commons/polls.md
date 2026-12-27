@@ -38,7 +38,7 @@ You can have one poll open at a time, and you can start one poll for the whole c
 Polls are in the Market. Tap **Polls** in the top row to see only polls. A poll is listed again once, under **Today**, the day before it closes.
 
 - Tap an answer to choose it. Tap another to change your mind, until the poll closes: the app asks first. Tap **Change**, or **Keep my vote** to leave it (**OK** or **Cancel** in the web app).
-- The card shows how many chose each answer.
+- You see how many chose each answer once you have voted, or once the poll has closed. Until then you see how many votes there are in all. On a small phone, or with large text, the Market's list shows a short card with the question and **Vote ›**: tap it to open the poll, where you vote.
 - If a poll offers **Other**, tap it, type a short line (at most 140 characters) and tap **Send my answer**. Don't put your name.
 
 On an anonymous poll that offers Other, your answer is final, whichever you choose. Nothing links it to you, so nothing can find it to change it. The phone you answered on remembers which you chose. The web app and any other device can say only that you have answered.
@@ -47,14 +47,14 @@ On an anonymous poll that offers Other, your answer is final, whichever you choo
 
 Each poll says which kind it is, above the turnout:
 
-- **Anonymous** (the usual kind): everyone sees only how many chose each answer. Nobody sees who chose what, the person who started it included.
-- **Open vote:** the person who started it chose to show the voters. Members can tap **View voters** (**Show Voters** in the web app) to see who chose what. A member who is suspended sees only the totals, until the suspension ends.
+- **Anonymous** (the usual kind): everyone sees only how many chose each answer, once they have voted or the poll has closed. Nobody sees who chose what, the person who started it included.
+- **Open vote:** the person who started it chose to show the voters. Once they have voted, or the poll has closed, members can tap **View voters** (**Show Voters** in the web app) to see who chose what. A member who is suspended sees only the totals, until the suspension ends.
 
 The owners and admins who run your community's server can still see every vote stored there, except on an anonymous poll that offers Other, where the server keeps no link between a person and an answer.
 
 ## Who reads a typed answer
 
-Everyone who can see the poll sees how many chose **Other**. Only the person who started the poll and the community's owners can read the words. Admins, moderators and other members can't.
+Everyone who can see the poll sees how many chose **Other**, once they have voted or the poll has closed. Only the person who started the poll and the community's owners can read the words. Admins, moderators and other members can't.
 
 On an anonymous poll the words stay hidden until the poll closes, then show with no name, no time and in no order, so nobody can match a line to who was around when it came in. The server keeps them apart from who answered: it holds that you answered, and separately what was answered, with nothing that leads from one to the other. If only one person answers, that one answer is still theirs, so keep names and details out of it. If you delete your account, a typed answer stays, because nothing says it was yours. An owner can remove it.
 

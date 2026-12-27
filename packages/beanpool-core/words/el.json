@@ -2139,6 +2139,7 @@
   "See results ›": "Δείτε τα αποτελέσματα ›",
   "You answered ✓": "Απαντήσατε ✓",
   "Tap to vote ›": "Ψηφίστε ›",
+  "Vote ›": "Ψηφίστε ›",
   "{n} answer|{n} answers": {
     "one": "{n} απάντηση",
     "other": "{n} απαντήσεις"
@@ -2198,6 +2199,7 @@
   "−{amount} vouched for @{name}": "−{amount} δόθηκε εγγύηση για @{name}",
   "Tap an answer to vote": "Πατήστε μια απάντηση για να ψηφίσετε",
   "Open poll ›": "Άνοιγμα ψηφοφορίας ›",
+  "Vote: {answer}": "Ψηφίστε: {answer}",
   "Vote: {answer}, {rate}%": "Ψηφίστε: {answer}, {rate}%",
   "Open poll: {title}": "Άνοιγμα ψηφοφορίας: {title}",
   "Someone in your community asked for something you're into.": "Κάποιος από την κοινότητά σας ζήτησε κάτι που σας ενδιαφέρει.",
@@ -3879,8 +3881,7 @@
   "Loading…": "Φόρτωση…",
   "Closed\u0004poll": "Έκλεισε",
   "Active\u0004poll": "Ενεργή",
-  "Closes in {n}h": "Κλείνει σε {n}ω",
-  "Closes in {n}d": "Κλείνει σε {n}ημ",
+  "Closes {date}": "Κλείνει στις {date}",
   "Closing now": "Κλείνει τώρα",
   "{n}m left|{n}m left": {
     "one": "Απομένει {n}λ",

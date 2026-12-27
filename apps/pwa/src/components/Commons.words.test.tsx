@@ -8,6 +8,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { formatDate } from '@beanpool/core';
 import { backToEnglish, bracketed, bypassing, showIn, xx } from '../words-w2.test-support';
 
 vi.mock('../lib/api', async (importOriginal) => ({
@@ -98,7 +99,7 @@ describe('a poll card in the pseudo-locale', () => {
         await showIn('xx');
         render(<PollCard post={poll()} identity={ME} />);
         expect(screen.getByText(xx('POLL'))).toBeInTheDocument();
-        expect(screen.getByText(xx('Closes in {n}d').replace('{n}', '6'))).toBeInTheDocument();
+        expect(screen.getByText(xx('Closes {date}').replace('{date}', formatDate(new Date(poll().pollClosesAt), 'day-month')))).toBeInTheDocument();
         expect(screen.getByText(xx('(You)'))).toBeInTheDocument();
         expect(screen.getByRole('progressbar', { name: xx('{option}: {pct}% of votes').replace('{option}', 'North Gate').replace('{pct}', '60') })).toBeInTheDocument();
         fireEvent.click(screen.getByRole('button', { name: xx('Show Voters ({n}) ▼').replace('{n}', '2') }));
@@ -121,8 +122,9 @@ describe('a poll card in the pseudo-locale', () => {
         expect(bypassing(document.body, { others: POLL_OTHERS })).toEqual([]);
         cleanup();
 
-        render(<PollCard post={poll({ authorPublicKey: 'someone', pollClosesAt: new Date(Date.now() + 2.5 * 3_600_000).toISOString(), userVotedOptionId: null })} identity={null} />);
-        expect(screen.getByText(xx('Closes in {n}h').replace('{n}', '2'))).toBeInTheDocument();
+        const soon = new Date(Date.now() + 2.5 * 3_600_000);
+        render(<PollCard post={poll({ authorPublicKey: 'someone', pollClosesAt: soon.toISOString(), userVotedOptionId: null })} identity={null} />);
+        expect(screen.getByText(xx('Closes {date}').replace('{date}', formatDate(soon, 'day-month')))).toBeInTheDocument();
         fireEvent.click(screen.getByText('South Barn').closest('button')!);
         expect(screen.getByText(xx('Please connect your member identity to vote.'))).toBeInTheDocument();
         expect(bypassing(document.body, { others: POLL_OTHERS })).toEqual([]);
@@ -147,7 +149,7 @@ describe('a poll card in English', () => {
         render(<PollCard post={poll()} identity={ME} />);
         expect(bracketed()).toBe(0);
         expect(screen.getByText('POLL').textContent).toBe('🗳️ POLL');
-        expect(screen.getByText('Closes in 6d')).toBeInTheDocument();
+        expect(screen.getByText(`Closes ${formatDate(new Date(poll().pollClosesAt), 'day-month')}`)).toBeInTheDocument();
         expect(screen.getByText(/5 votes cast/).textContent).toBe('📊 5 votes cast');
         expect(screen.getByRole('button', { name: 'Show Voters (2) ▼' })).toBeInTheDocument();
         expect(screen.getByText(/Re-voting overwrites choice/).textContent).toBe('ℹ️ Open vote · Re-voting overwrites choice');

@@ -29,7 +29,7 @@ import {
 } from 'react-native';
 import {
     MARKET_CARD_SHELL as SHELL, POLL_GRID_TILE, POLL_TILE_PRESS, gridTextBlockHeight, pollOtherLines, pollOtherOption, pollTileAction,
-    pollTileAnswerLabel, pollTileAnswers, pollTileLabel, pollTileMore, pollTileOpenLabel, pollTilePressesFit, pollTileQuestionLines,
+    pollTileAnswerLabel, pollResultShown, pollTileAnswers, pollTileLabel, pollTileMore, pollTileOpenLabel, pollTilePressesFit, pollTileQuestionLines,
     pollTileRowGrow, pollTileRowsThatFit, pollTileSummary, pollTileVoteBlock, t, type PollTileVoteBlock,
 } from '@beanpool/core';
 import { useStyles, type ThemeContextType } from '../app/ThemeContext';
@@ -83,7 +83,9 @@ export function PollGridTile({ post, onOpen, fontScale, informal = false, curren
     const heldFit = useRef(fit);
     if (!holding) heldFit.current = fit;
     const shownFit = holding ? heldFit.current : fit;
-    const { answers, more } = pollTileAnswers(options, { totalVotes, userVotedOptionId, sealed, fit: shownFit });
+    // No running result before the member's own vote (core pollResultShown): no bar, no percentage, the card's order.
+    const resultShown = pollResultShown({ closed: isClosed, answered: answered || Boolean(userVotedOptionId) });
+    const { answers, more } = pollTileAnswers(options, { totalVotes, userVotedOptionId, sealed, fit: shownFit, resultShown });
     const live = pollTileVoteBlock({
         closed: isClosed,
         canVote: Boolean(currentPubkey),
@@ -177,7 +179,7 @@ export function PollGridTile({ post, onOpen, fontScale, informal = false, curren
                         const optionId = a.option.id;
                         const inner = (
                             <>
-                                <View style={[styles.bar, { width: `${a.pct}%` }]} />
+                                {resultShown && <View testID="poll-grid-bar" style={[styles.bar, { width: `${a.pct}%` }]} />}
                                 <View style={styles.words}>
                                     <Text style={styles.answerText} numberOfLines={1}>{words}</Text>
                                     {/* The same words unclamped at the same width, out of sight: more than one line is a cut answer. */}
@@ -194,7 +196,7 @@ export function PollGridTile({ post, onOpen, fontScale, informal = false, curren
                                 {/* The room of "100% ✓" on every row, voted or not (drawn with no height, out of sight), and what is shown at its end. */}
                                 <View style={styles.pctColumn} testID="poll-grid-pct-column">
                                     <Text style={[styles.pct, styles.pctRoom]} importantForAccessibility="no" accessibilityElementsHidden testID="poll-grid-pct-room">{pctRoom}</Text>
-                                    <Text style={styles.pct} testID="poll-grid-pct">{a.pct}%{a.chosen ? ' ✓' : ''}</Text>
+                                    {resultShown && <Text style={styles.pct} testID="poll-grid-pct">{a.pct}%{a.chosen ? ' ✓' : ''}</Text>}
                                 </View>
                             </>
                         );
@@ -208,7 +210,7 @@ export function PollGridTile({ post, onOpen, fontScale, informal = false, curren
                                     style={({ pressed }: { pressed: boolean }) => [...rowStyle, (pressed || busy) && styles.rowPressed]}
                                     onPress={() => { if (!votingOptionId) void handleVote(optionId); }}
                                     accessibilityRole="button"
-                                    accessibilityLabel={pollTileAnswerLabel(words ?? '', a.pct)}
+                                    accessibilityLabel={pollTileAnswerLabel(words ?? '', resultShown ? a.pct : null)}
                                     accessibilityState={{ selected: a.chosen, busy, disabled: Boolean(votingOptionId) }}
                                     testID={testID}
                                 >

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-    POLL_GRID_TILE, POLL_TILE_PRESS, pollTileAction, pollTileAnswerLabel, pollTileAnswers, pollTileLabel, pollTileMore, pollTileOpenLabel,
+    POLL_GRID_TILE, POLL_TILE_PRESS, pollResultShown, pollShortCardWords, pollTileAction, pollTileAnswerLabel, pollTileAnswers, pollTileLabel, pollTileMore, pollTileOpenLabel,
     pollTilePercent, pollTilePressesFit, pollTileQuestionLines, pollTileRowGrow, pollTileRowsThatFit, pollTileSummary, pollTileTotal,
     pollTileVoteBlock, type PollTileVoteFacts,
 } from '../poll-grid-tile.js';
@@ -192,5 +192,30 @@ describe('the words on a tile voted in place', () => {
     it('each answer\'s button reads out as the vote it casts; the footer as what it opens', () => {
         expect(pollTileAnswerLabel('Saturday', 60)).toBe('Vote: Saturday, 60%');
         expect(pollTileOpenLabel('Market day: Saturday or Sunday?')).toBe('Open poll: Market day: Saturday or Sunday?');
+    });
+});
+
+describe('no result before the member\'s own vote', () => {
+    it('shows once they have answered, or the poll has closed, and not before', () => {
+        expect(pollResultShown({ closed: false, answered: false })).toBe(false);
+        expect(pollResultShown({ closed: false, answered: true })).toBe(true);
+        expect(pollResultShown({ closed: true, answered: false })).toBe(true);
+    });
+
+    it('when the rows do not fit, a tile then lists the card\'s first answers, never the leading ones', () => {
+        const before = pollTileAnswers(four, { totalVotes: 7, sealed: false, fit: 3, resultShown: false });
+        expect(before.answers.map(a => a.key)).toEqual(['a', 'b']);
+        expect(before.more).toBe(2);
+    });
+
+    it('an answer\'s button reads out as the vote it casts, with no percentage', () => {
+        expect(pollTileAnswerLabel('Saturday', null)).toBe('Vote: Saturday');
+    });
+
+    it('the short card\'s door says what opening it does', () => {
+        expect(pollShortCardWords({ closed: false, answered: false })).toBe('Vote ›');
+        expect(pollShortCardWords({ closed: false, answered: true })).toBe('You answered ✓');
+        expect(pollShortCardWords({ closed: true, answered: false })).toBe('See results ›');
+        expect(pollShortCardWords({ closed: true, answered: true })).toBe('See results ›');
     });
 });

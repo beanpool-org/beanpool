@@ -12,6 +12,7 @@
 import { type CSSProperties, type ReactNode } from 'react';
 import { MARKETPLACE_CATEGORIES_BY_ID, POST_TYPE_COLORS, formatNodeName, typeWords, type MarketplacePost } from '../lib/marketplace';
 import { PostAuthorTrust, isElder } from './PostAuthorTrust';
+import { useSmallScreen } from '../lib/useSmallScreen';
 import { copyPriceLine, eventCopyOf, formatNumber, freePriceWords, isPriceUnit, listingChipWords, perItemCard, pinLive, t, upperCase, type ListingChip, formatHundredths } from '@beanpool/core';
 import { Sentence } from './Sentence';
 import { BeansAmount } from './BeansAmount';
@@ -65,6 +66,7 @@ interface Props {
 }
 
 export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAvatarUrl, remoteNode, viewMode = 'grid', isOwnPost, distanceKm, beansMarked = false, dealChip = null, popUp = false }: Props) {
+    const small = useSmallScreen();
     const categoryConfig = MARKETPLACE_CATEGORIES_BY_ID.get(post.category);
 
     const nodeBadge = formatNodeName(
@@ -260,6 +262,29 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
         // the chips the one chip in the box's order (type · PINNED · YOU · category · RECURRING · CASH TOO · PAUSED · group ·
         // deal) with the price at the row's end, the title, who, and how far. The card takes the height its lines need.
         const tileKind = post.type === 'event' ? 'event' : 'listing';
+        // The card at the floor (DESIGN-market-small-screens-2612 §3.3, slice SM3): the kind, You and the price; the title on two
+        // lines; the poster's photo and name, then how far. The category, the stars and the badge's word are on the listing's
+        // page. The map's pop-up keeps the card it had.
+        const floor = small && !popUp;
+        const hasDistance = typeof distanceKm === 'number' && Number.isFinite(distanceKm);
+        const author = copyLine || <PostAuthorTrust
+            callsign={authorName}
+            energyCycled={authorEnergy}
+            rating={authorRating}
+            avatarUrl={authorAvatarUrl}
+            publicKey={post.authorPublicKey}
+            mode={floor ? 'floor' : 'full'}
+            showTier={!beansMarked}
+            isFounding={!beansMarked && !!post.authorFoundingNeeded}
+        />;
+        /* How far, as the node measured it (S5): under who, as on the phone; at the floor, at the end of who's line where it
+           fits there. Nothing without a number. */
+        const distance = hasDistance && (
+            <span data-testid="card-distance" className={`flex items-center gap-1 min-w-0 truncate ${floor ? 'ms-auto ' : ''}${LIST_TYPE.distance} ${CARD_INK.secondary}`}>
+                <span aria-hidden="true">📍</span>
+                <span className="truncate">{distanceWords(distanceKm!)}</span>
+            </span>
+        );
         return (
             <div
                 data-testid="listing-list-card"
@@ -292,8 +317,8 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                                 <span data-testid="card-pinned-chip" className={chip('pinned')}>{t('📌 PINNED')}</span>
                             )}
                             {isOwnPost && <span className={chip('info')}>{upperCase(t('👤 You'))}</span>}
-                            {categoryConfig && (
-                                <span className={chip('quiet')}>{categoryConfig.emoji} <span>{t(categoryConfig.label)}</span></span>
+                            {categoryConfig && !floor && (
+                                <span data-testid="card-category-chip" className={chip('quiet')}>{categoryConfig.emoji} <span>{t(categoryConfig.label)}</span></span>
                             )}
                             {post.repeatable && <span className={chip('quiet')}>{t('↻ RECURRING')}</span>}
                             {/* #108: on the card, not just the detail view — the point of the flag is
@@ -311,7 +336,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                                     {upperCase(listingChipWords(dealChip))}
                                 </span>
                             )}
-                            {popUp && nodeBadge && <span data-testid="card-node-chip" className={chip('quiet')}>🌐 {nodeBadge}</span>}
+                            {(popUp || floor) && nodeBadge && <span data-testid="card-node-chip" className={chip('quiet')}>🌐 {nodeBadge}</span>}
                         </span>
                     </div>
 
@@ -329,28 +354,20 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                         </p>
                     )}
 
-                    {copyLine || <PostAuthorTrust
-                        callsign={authorName}
-                        energyCycled={authorEnergy}
-                        rating={authorRating}
-                        avatarUrl={authorAvatarUrl}
-                        publicKey={post.authorPublicKey}
-                        mode="full"
-                        showTier={!beansMarked}
-                        isFounding={!beansMarked && !!post.authorFoundingNeeded}
-                    />}
-
-                    {/* How far, as the node measured it (S5): its own line under who, as on the phone; nothing without a number. */}
-                    {typeof distanceKm === 'number' && Number.isFinite(distanceKm) && (
-                        <span data-testid="card-distance" className={`flex items-center gap-1 min-w-0 truncate ${LIST_TYPE.distance} ${CARD_INK.secondary}`}>
-                            <span aria-hidden="true">📍</span>
-                            <span className="truncate">{distanceWords(distanceKm)}</span>
-                        </span>
-                    )}
+                    {floor ? (
+                        // The name takes the line's room; a distance with no room beside it goes under it, never over it.
+                        <div data-testid="listing-list-who" className="flex flex-wrap items-center gap-x-1.5 gap-y-1 min-w-0">
+                            <div className="flex-auto min-w-0 max-w-full">{author}</div>
+                            {distance}
+                        </div>
+                    ) : (<>
+                        {author}
+                        {distance}
+                    </>)}
                 </div>
 
                 {/* Node Overlays - Top Right floating if remote (in the pop-up, a chip: the ✕ has this corner) */}
-                {nodeBadge && !popUp && (
+                {nodeBadge && !popUp && !floor && (
                     <div className="absolute top-2 right-2 font-bold bg-indigo-500/90 text-white backdrop-blur-sm rounded-lg shadow-sm text-[0.6rem] px-1.5 py-0.5">
                         🌐 {nodeBadge}
                     </div>

@@ -2139,6 +2139,7 @@
   "See results ›": "Ver resultados ›",
   "You answered ✓": "Você respondeu ✓",
   "Tap to vote ›": "Votar ›",
+  "Vote ›": "Votar ›",
   "{n} answer|{n} answers": {
     "one": "{n} resposta",
     "other": "{n} respostas"
@@ -2198,6 +2199,7 @@
   "−{amount} vouched for @{name}": "−{amount} recomendado para @{name}",
   "Tap an answer to vote": "Toque numa resposta para votar",
   "Open poll ›": "Abrir votação ›",
+  "Vote: {answer}": "Votar: {answer}",
   "Vote: {answer}, {rate}%": "Votar: {answer}, {rate}%",
   "Open poll: {title}": "Abrir votação: {title}",
   "Someone in your community asked for something you're into.": "Alguém da sua comunidade pediu algo de que você gosta.",
@@ -3879,8 +3881,7 @@
   "Loading…": "Carregando…",
   "Closed\u0004poll": "Encerrada",
   "Active\u0004poll": "Ativa",
-  "Closes in {n}h": "Encerra em {n} h",
-  "Closes in {n}d": "Encerra em {n} d",
+  "Closes {date}": "Encerra em {date}",
   "Closing now": "Encerrando agora",
   "{n}m left|{n}m left": {
     "one": "resta {n} min",

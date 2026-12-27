@@ -2070,6 +2070,7 @@
   "See results ›": "Lihat hasil ›",
   "You answered ✓": "Anda sudah menjawab ✓",
   "Tap to vote ›": "Beri suara ›",
+  "Vote ›": "Beri suara ›",
   "{n} answer|{n} answers": {
     "other": "{n} jawaban"
   },
@@ -2127,6 +2128,7 @@
   "−{amount} vouched for @{name}": "−{amount} dijamin untuk @{name}",
   "Tap an answer to vote": "Ketuk jawaban untuk memberi suara",
   "Open poll ›": "Buka jajak pendapat ›",
+  "Vote: {answer}": "Beri suara: {answer}",
   "Vote: {answer}, {rate}%": "Beri suara: {answer}, {rate}%",
   "Open poll: {title}": "Buka jajak pendapat: {title}",
   "Someone in your community asked for something you're into.": "Seseorang di komunitasmu meminta sesuatu yang kamu minati.",
@@ -3708,8 +3710,7 @@
   "Loading…": "Memuat…",
   "Closed\u0004poll": "Ditutup",
   "Active\u0004poll": "Aktif",
-  "Closes in {n}h": "Tutup dalam {n} jam",
-  "Closes in {n}d": "Tutup dalam {n} hari",
+  "Closes {date}": "Berakhir {date}",
   "Closing now": "Segera ditutup",
   "{n}m left|{n}m left": {
     "other": "Sisa {n}m"

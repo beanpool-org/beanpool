@@ -231,14 +231,20 @@ describe('chip labels and the empty state', () => {
     it.each([
         ['all', true, true, ['beans', 'newMembers', 'who', 'pricing']],
         ['offers', true, false, ['beans', 'newMembers', 'pricing']],
-        ['needs', false, false, ['newMembers']],
-        ['for-you', false, true, ['newMembers', 'who']],
+        ['needs', false, false, []],
+        ['for-you', false, true, ['who']],
         ['polls', true, true, ['who', 'pricing']],
         ['polls', false, false, []],
         ['events', true, true, ['who']],
         ['events', true, false, []],
     ] as const)('More under %s (Beans %s, in a group %s) holds %j', (type, showsBeans, inGroup, rows) => {
         expect(marketMoreRows(type, { showsBeans, inGroup })).toEqual(rows);
+    });
+
+    // Where there are no Beans nobody has made a first trade, so "New members" would be everyone: like Beans only and the
+    // Pricing Guide it is not offered, under any type (the web hides it there too).
+    it.each(MARKET_TYPE_PILLS.flatMap(p => [[p.id, true], [p.id, false]] as const))('with no Beans, More under %s (in a group %s) offers at most the groups', (type, inGroup) => {
+        expect(marketMoreRows(type, { showsBeans: false, inGroup })).toEqual(inGroup ? ['who'] : []);
     });
 
     it('counts only filters on screen as narrowing the feed', () => {

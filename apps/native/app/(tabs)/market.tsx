@@ -401,10 +401,12 @@ export default function MarketScreen() {
         calendarButton: { minWidth: 44, minHeight: 44, paddingHorizontal: 10, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
     }));
 
-    const [newMembers, setNewMembers] = useState(false);
+    const [newMembersPicked, setNewMembers] = useState(false);
     const [beansPicked, setBeansOnly] = useState(false);  // #108: hide listings that also need cash
-    // A filter the member cannot see never hides a post: a remembered Beans only does nothing where there are no Beans.
+    // A filter the member cannot see never hides a post: where there are no Beans a remembered Beans only does nothing, nor
+    // does a New members picked in another community (no one there has a first trade, so it would be everyone).
     const beansOnly = beansPicked && showsBeans;
+    const newMembers = newMembersPicked && showsBeans;
     const [showMore, setShowMore] = useState(false);
     const [showPricingGuide, setShowPricingGuide] = useState(false);
     const [viewMode, setViewMode] = useState<MarketView>('list');

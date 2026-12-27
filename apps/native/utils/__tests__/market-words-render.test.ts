@@ -101,11 +101,13 @@ vi.mock('react-native', async () => {
 });
 const params = vi.hoisted(() => ({ now: {} as Record<string, string> }));
 const nav = vi.hoisted(() => ({ pushed: [] as unknown[] }));
+/** What the mounted screen reads again on coming back into view (expo-router's focus): a test runs it as that return does. */
+const focus = vi.hoisted(() => ({ heard: new Set<() => void | (() => void)>() }));
 vi.mock('expo-router', async () => {
     const { useEffect: effect } = await import('react');
     return {
         router: { push(to: unknown) { nav.pushed.push(to); }, navigate() {}, setParams() {} },
-        useFocusEffect: (cb: () => void | (() => void)) => effect(() => cb(), [cb]),
+        useFocusEffect: (cb: () => void | (() => void)) => effect(() => { focus.heard.add(cb); const off = cb(); return () => { focus.heard.delete(cb); off?.(); }; }, [cb]),
         useNavigation: () => ({ addListener: () => () => {}, isFocused: () => true }),
         useLocalSearchParams: () => params.now,
     };
@@ -324,6 +326,31 @@ describe('the Market as this member left it', () => {
         await click(byTestId('market-filters-clear'), 'Clear');
         expect(byTestId('market-filters-on')).toBeNull();
         expect(JSON.parse(store.map.get(KEY)!)).toMatchObject({ view: 'grid', beansOnly: false });
+    });
+
+    it('New members picked in a community with Beans does nothing in one without, and More offers none there', async () => {
+        const traded = () => host.textContent!.includes('Maths tutoring');
+        await renderIn('en');
+        expect(traded()).toBe(true);
+        await click(byLabel('More filters'), 'the More chip');
+        await click(byTestId('market-more-newMembers'), 'New members');
+        await click(byTestId('market-more-done'), 'Done');
+        expect(traded(), 'only posts by members still to trade').toBe(false);
+        expect(byTestId('market-filters-on')).not.toBeNull();
+
+        // The same screen, back in view on a community with no Beans (the worldwide one).
+        const elsewhere = 'https://worldwide.example';
+        store.map.set('beanpool_anchor_url', elsewhere);
+        store.map.set('beanpool_node_profiles', JSON.stringify({ [elsewhere]: { profile: 'global', features: { beans: false, escrow: false }, checkedAt: new Date().toISOString() } }));
+        await act(async () => { for (const again of [...focus.heard]) again(); });
+        await settle();
+        expect(traded()).toBe(true);
+        expect(byTestId('market-filters-on')).toBeNull();
+        await click(byLabel('More filters'), 'the More chip');
+        expect(byTestId('market-more-who-all'), 'the sheet is open, with the groups').not.toBeNull();
+        expect(byTestId('market-more-newMembers')).toBeNull();
+        expect(byTestId('market-more-beans')).toBeNull();
+        expect(byTestId('market-more-pricing')).toBeNull();
     });
 
     it('a view picked is remembered', async () => {

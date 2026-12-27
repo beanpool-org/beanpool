@@ -8,7 +8,8 @@
  * Second row, always in the same place, changes with the type:
  * - All, For You, Offers, Needs: Category (one chip naming the current category, opening a panel of every
  *   category as tiles), 📍 Distance, and More (components/MarketMoreSheet.tsx: Beans only, New members, my
- *   groups, the Pricing Guide). DESIGN-market-small-screens-2612 §3.1, slice SM2.
+ *   groups, the Pricing Guide; only my groups where the community has no Beans). DESIGN-market-small-screens-2612 §3.1,
+ *   slice SM2.
  * - Polls: Distance and More. Polls carry no goods category and no price, and are not a first trade, so Category,
  *   Beans only and New members are not offered there.
  * - Events: the map's date chips (All / Today / This weekend / Next 7 days); More only for a member in a group.
@@ -329,14 +330,16 @@ export type MarketMoreRow = 'beans' | 'newMembers' | 'who' | 'pricing';
 
 /**
  * What More offers under this type (§3.1): the switches the type answers to, my groups for a member in one, and the Pricing
- * Guide where the community trades in Beans. Under Events only the group choice, which narrows events too.
+ * Guide. Beans only, New members and the Pricing Guide are there only where the community trades in Beans: without them
+ * nobody has made a first trade, so "New members" would be everyone (the web hides it there too). Under Events only the
+ * group choice, which narrows events too.
  */
 export function marketMoreRows(type: MarketTypeFilter, { showsBeans, inGroup }: { showsBeans: boolean; inGroup: boolean }): MarketMoreRow[] {
     const row = marketSecondRow(type);
     if (row.kind !== 'filters') return inGroup ? ['who'] : [];
     const out: MarketMoreRow[] = [];
     if (showsBeans && row.extras.includes('beans')) out.push('beans');
-    if (row.extras.includes('newMembers')) out.push('newMembers');
+    if (showsBeans && row.extras.includes('newMembers')) out.push('newMembers');
     if (inGroup) out.push('who');
     if (showsBeans) out.push('pricing');
     return out;

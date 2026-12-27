@@ -197,7 +197,6 @@ vi.mock('../../components/NewEventModal', () => ({ NewEventModal: () => null }))
 vi.mock('../../components/NewPostTypeSheet', () => ({ NewPostTypeSheet: () => null }));
 vi.mock('../../components/MyDealsSheet', () => ({ MyDealsSheet: () => null, usePendingDealsCount: () => 1 }));
 vi.mock('../../components/RadiusPickerModal', () => ({ RadiusPickerModal: () => null }));
-vi.mock('../../components/TrustPickerSheet', () => ({ TrustPickerSheet: () => null, TRUST_FILTERS: [] }));
 vi.mock('../home-store', () => ({ readPhoneInterests: async () => [], saveInterests: async () => {} }));
 vi.mock('../node-post', () => ({
     signedGet: () => new Promise(() => {}), signedPost: () => new Promise(() => {}),

@@ -56,6 +56,8 @@ While some of the filters under **More** are on, the button says how many, like 
 
 Under **Polls** the second row is **Distance** and **More**. Under **Events** it is the date buttons and the calendar, with **More** if you belong to a group.
 
+The global community has no Beans, so it has no **New members**, **Beans only** or **Pricing Guide**, on the phone or in the web app. On the phone **More** holds only your groups there, and is there only if you belong to one.
+
 The phone remembers your distance, **Beans only** and how the list looks. While a filter is on, **Filters on** and **Clear** show above the first post.
 
 In the web app the buttons are **Category**, **Distance**, **🌱 New members** (members who have not traded yet) and **🫘 Beans only**. There is no Trust filter.

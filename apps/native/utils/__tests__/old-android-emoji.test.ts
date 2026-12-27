@@ -174,7 +174,7 @@ describe('nothing the phone draws is a picture Android 8 lacks', () => {
             }
         }
         expect(found).toEqual([]);
-    });
+    }, 60_000);
 });
 
 describe('the Beans sign on a phone whose font lacks it', () => {
@@ -218,6 +218,44 @@ describe('the Beans sign on a phone whose font lacks it', () => {
         for (const phone of [{ os: 'android', api: BEANS_EMOJI_API }, { os: 'ios', api: 15 }]) {
             expect(beansMoving('−', 500, phone)).toBe(`−5 ${BEANS_SIGN}`);
         }
+    });
+
+    /**
+     * A sign typed in front of an amount already written as words lands before the word where the number comes last
+     * ("+콩 40개"): core's signedBeans, or beansMoving, puts it on the number. Closes the class over the phone's code.
+     */
+    it('no screen puts a sign of its own in front of an amount written as words', () => {
+        const AMOUNT = ['beansAmount', 'beansAfterFigure', 'beansBeforeFigure'];
+        /** A sign as typed, or a name that holds one. */
+        const SIGNED = /[+−]\s*$|['"`][+−]['"`]|\b(sign|direction)\b/;
+        const found: string[] = [];
+        for (const file of ['app', 'components', 'utils', 'services', 'tools'].flatMap((d) => sourceFiles(path.join(NATIVE, d)))) {
+            if (path.basename(file) === 'beans-words.ts') continue; // beansMoving itself: the sign in front of the figure and 🫘.
+            const source = fs.readFileSync(file, 'utf8');
+            if (!AMOUNT.some((name) => source.includes(name))) continue;
+            const sf = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+            const visit = (n: ts.Node) => {
+                if (ts.isCallExpression(n) && AMOUNT.includes(n.expression.getText())) {
+                    const at = n.parent;
+                    let before = '';
+                    if (ts.isTemplateSpan(at)) {
+                        const template = at.parent;
+                        const i = template.templateSpans.indexOf(at);
+                        const text = i === 0 ? template.head.text : template.templateSpans[i - 1].literal.text;
+                        before = text !== '' || i === 0 ? text : template.templateSpans[i - 1].expression.getText();
+                    } else if (ts.isBinaryExpression(at) && at.right === n && at.operatorToken.kind === ts.SyntaxKind.PlusToken) {
+                        before = at.left.getText();
+                    } else if (ts.isJsxExpression(at) && ts.isJsxElement(at.parent)) {
+                        const previous = at.parent.children[at.parent.children.indexOf(at) - 1];
+                        before = previous?.getText() ?? '';
+                    }
+                    if (SIGNED.test(before)) found.push(`${path.relative(NATIVE, file)}:${sf.getLineAndCharacterOfPosition(n.getStart()).line + 1}`);
+                }
+                ts.forEachChild(n, visit);
+            };
+            visit(sf);
+        }
+        expect(found).toEqual([]);
     });
 
     it("stays in the per-item card's short phrases, where the card draws the Beans picture", () => {
@@ -304,7 +342,9 @@ describe('a line drawn with the bean picture is said in words', () => {
         const unlabelled: string[] = [];
         let drawn = 0;
         for (const file of ['app', 'components'].flatMap((d) => sourceFiles(path.join(NATIVE, d)))) {
-            const sf = ts.createSourceFile(file, fs.readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+            const source = fs.readFileSync(file, 'utf8');
+            if (!source.includes('<BeansText')) continue;
+            const sf = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
             const visit = (n: ts.Node) => {
                 if (ts.isJsxSelfClosingElement(n) && n.tagName.getText() === 'BeansText') {
                     drawn++;

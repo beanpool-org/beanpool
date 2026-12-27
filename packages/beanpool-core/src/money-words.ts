@@ -281,6 +281,15 @@ export const DEAL_WORDS = {
     /** The same button on a free request, where nothing is held. */
     approveFree: word('Approve'),
     cancel: word('Cancel deal'),
+    /** A free deal has nothing to release: its payer says it is done instead (the button, and the question it asks). */
+    markDone: word('Mark as done'),
+    /** The same on the big buttons that carry a tick, one sentence so it is translated whole. */
+    markDoneTick: word('✅ Mark as done'),
+    markDoneAsk: word('Mark this deal as done? It is free, so no Beans move.'),
+    /** A screen reader's name for that button on one deal's card. */
+    markDoneFor: word('Mark {title} as done'),
+    /** A chat row where every deal to act on is free. */
+    markDoneCount: wordn('Mark as done ({n})', 'Mark as done ({n})'),
     /** The helper's warning: a listing still shown has paid nothing yet. */
     notPaidYet: word('If this post still shows here, you have not had your Beans yet.'),
     /** The phone's notification channel, and the Settings row. */

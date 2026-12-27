@@ -3869,8 +3869,6 @@
   "Couldn't load your transactions.": "आपके लेन-देन लोड नहीं हो सके।",
   "Couldn't update your balance.": "आपका बैलेंस अपडेट नहीं हो सका।",
   "Loading…": "लोड हो रहा है…",
-  "✓ Sent {amount} Beans to {name}": "✓ {name} को {amount} फलियाँ भेजी गईं",
-  "✓ Sent {amount} Beans": "✓ {amount} फलियाँ भेजी गईं",
   "Closed\u0004poll": "बंद",
   "Active\u0004poll": "सक्रिय",
   "Closes in {n}h": "{n} घंटे में बंद होगा",
@@ -4083,5 +4081,19 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "one": "समापन जारी ({n} दिन शेष)",
     "other": "समापन जारी ({n} दिन शेष)"
-  }
+  },
+  "✓ Sent {amount} to {name}": "✓ {name} को भेजा गया: {amount}",
+  "✓ Sent {amount}": "✓ भेजा गया: {amount}",
+  "Mark as done": "पूरा हुआ मानें",
+  "Mark this deal as done? It is free, so no Beans move.": "इस सौदे को पूरा हुआ मानें? यह मुफ़्त है, इसलिए कोई फली नहीं हिलती।",
+  "Mark {title} as done": "{title} को पूरा हुआ मानें",
+  "Mark as done ({n})|Mark as done ({n})": {
+    "one": "पूरा हुआ मानें ({n})",
+    "other": "पूरा हुआ मानें ({n})"
+  },
+  "Waiting on you: mark it done": "आपका इंतज़ार है: पूरा हुआ मानें",
+  "Waiting on {name} to mark it done": "{name} के पूरा हुआ मानने का इंतज़ार",
+  "Waiting on them to mark it done": "उनके पूरा हुआ मानने का इंतज़ार",
+  "Your community’s server didn’t answer, so we couldn’t confirm this. Look in Your deals before you try again: a second one is never made.": "आपके समुदाय के सर्वर ने जवाब नहीं दिया, इसलिए हम इसकी पुष्टि नहीं कर सके। दोबारा कोशिश करने से पहले आपके सौदे में देखें: दूसरा कभी नहीं बनता।",
+  "✅ Mark as done": "✅ पूरा हुआ मानें"
 }

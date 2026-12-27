@@ -2,7 +2,7 @@
  * The Wallet tells the truth, on the phone and the web: one rule for both (bug sweep 23 Dec 2026, bundle B2: S11, S5 = P33).
  *
  * - **An action's line comes from that action's own answer.** Once the node has taken a send, the member reads
- *   "✓ Sent {amount} Beans to {name}" ({@link sentLine}). A read made after it (the balance, the list) that fails is a read
+ *   "✓ Sent {amount} to {name}" ({@link sentLine}; the amount carries "Bean" or "Beans"). A read made after it (the balance, the list) that fails is a read
  *   that failed: it never stands in for the send, so the member is never led to send again.
  * - **A read that failed is never an empty list.** The transactions list is `null` until it has been read. A failed read keeps
  *   the last list there was and says it couldn't load, with Try again; "No transactions yet" is said only by a read that
@@ -20,6 +20,7 @@
  * Pure: no figure is worked out here; the amount is what the member sent, in whole hundredths of a Bean.
  */
 import { formatHundredths, type Hundredths } from './hundredths.js';
+import { beansAmount } from './money-words.js';
 import { PROTOCOL_CONSTANTS } from './protocol.js';
 import { t, word } from './words.js';
 
@@ -156,9 +157,9 @@ export function walletBalanceView(held: boolean, failed: boolean): WalletBalance
     return failed ? 'stale' : 'current';
 }
 
-/** The line once the node has taken a send: "✓ Sent 20 Beans to Rob" (the name left out when the app holds none). */
+/** The line once the node has taken a send: "✓ Sent 20 Beans to Rob", "✓ Sent 1 Bean to Rob" (the name left out when the app holds none). */
 export function sentLine(amount_c: Hundredths, name?: string | null): string {
-    const amount = formatHundredths(amount_c);
+    const amount = beansAmount(amount_c);
     const who = name?.trim();
-    return who ? t('✓ Sent {amount} Beans to {name}', { amount, name: who }) : t('✓ Sent {amount} Beans', { amount });
+    return who ? t('✓ Sent {amount} to {name}', { amount, name: who }) : t('✓ Sent {amount}', { amount });
 }

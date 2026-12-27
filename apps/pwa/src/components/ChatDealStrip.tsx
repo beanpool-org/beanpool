@@ -14,7 +14,7 @@
  * says which deal it acts on; colours are the shared library's roles (light and dark come with them).
  */
 
-import { dealMoves, dealStateWords, dealStep, itemDealTitle, t, tn, formatHundredths } from '@beanpool/core';
+import { dealMoves, dealStateWords, dealStep, itemDealTitle, t, tn, formatHundredths, DEAL_WORDS } from '@beanpool/core';
 import type { MarketplaceTransaction } from '../lib/api';
 
 interface Props {
@@ -96,10 +96,11 @@ export function ChatDealStrip({ deals, me, peerName, showsBeans, busy, onOpen, o
                                                 type="button"
                                                 disabled={busy}
                                                 onClick={() => onRelease(tx)}
-                                                aria-label={tx.postTitle ? t('Release Beans for {title}', { title: tx.postTitle }) : t('Release Beans for deal')}
+                                                aria-label={tx.amount_c === 0 ? (tx.postTitle ? t(DEAL_WORDS.markDoneFor, { title: tx.postTitle }) : t(DEAL_WORDS.markDone))
+                                                    : tx.postTitle ? t('Release Beans for {title}', { title: tx.postTitle }) : t('Release Beans for deal')}
                                                 style={{ ...buttonBase, flex: 1, border: 'none', background: 'var(--bp-commit-fill)', color: 'var(--bp-commit-on)' }}
                                             >
-                                                {busy ? '…' : t('Release')}
+                                                {busy ? '…' : tx.amount_c === 0 ? t(DEAL_WORDS.markDone) : t('Release')}
                                             </button>
                                             <button
                                                 type="button"

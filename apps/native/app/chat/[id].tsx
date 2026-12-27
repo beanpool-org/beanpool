@@ -1263,21 +1263,23 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
         // In place (slice S6c) it is released in the deal's own community, by name (`at`), never in the one in use.
         if (!pendingTx || !identity?.publicKey) return;
         await KeyboardController.dismiss(); // Alert = separate window; see review-modal note
-        // "1 Bean" for one, "Beans" for more; a language with more forms has them.
+        // "1 Bean" for one, "Beans" for more; a language with more forms has them. A free deal holds nothing: it is marked done.
+        const free = pendingTx.amount_c === 0;
         Alert.alert(
-            t('Release Beans'),
-            tn((pendingTx.amount_c ?? 0) / 100, 'Release {n} Bean to the provider? This action cannot be undone.', 'Release {n} Beans to the provider? This action cannot be undone.', { n: formatHundredths(pendingTx.amount_c) }),
+            free ? t(DEAL_WORDS.markDone) : t('Release Beans'),
+            free ? t(DEAL_WORDS.markDoneAsk)
+                : tn((pendingTx.amount_c ?? 0) / 100, 'Release {n} Bean to the provider? This action cannot be undone.', 'Release {n} Beans to the provider? This action cannot be undone.', { n: formatHundredths(pendingTx.amount_c) }),
             [
                 { text: t('Cancel'), style: 'cancel' },
                 {
-                    text: t('Release'),
+                    text: free ? t(DEAL_WORDS.markDone) : t('Release'),
                     style: 'destructive',
                     onPress: async () => {
                         setActionLoading(true);
                         try {
                             await whileChatInPlace(at, () => completeMarketplaceTransaction(pendingTx.id, identity.publicKey, undefined, at));
                             hapticSuccess();
-                            Alert.alert(t('Success'), t('The Beans have been released!'));
+                            Alert.alert(t('Success'), free ? t('That deal is done.') : t('The Beans have been released!'));
                             
                             // Immediately prompt for review
                             const targetPubkey = peerPubkey;
@@ -1430,9 +1432,11 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
     const handleReleaseDeal = async (txId: string, amount_c: number | null) => {
         if (!identity?.publicKey) return;
         await KeyboardController.dismiss();
-        Alert.alert(t('Release Beans'), tn((amount_c ?? 0) / 100, 'Release {n} Bean to the provider? This action is final.', 'Release {n} Beans to the provider? This action is final.', { n: formatHundredths(amount_c) }), [
+        const free = amount_c === 0;
+        Alert.alert(free ? t(DEAL_WORDS.markDone) : t('Release Beans'), free ? t(DEAL_WORDS.markDoneAsk)
+            : tn((amount_c ?? 0) / 100, 'Release {n} Bean to the provider? This action is final.', 'Release {n} Beans to the provider? This action is final.', { n: formatHundredths(amount_c) }), [
             { text: t('Cancel'), style: 'cancel' },
-            { text: t('Release'), style: 'destructive', onPress: async () => {
+            { text: free ? t(DEAL_WORDS.markDone) : t('Release'), style: 'destructive', onPress: async () => {
                 setActionLoading(true);
                 try {
                     await whileChatInPlace(at, () => completeMarketplaceTransaction(txId, identity.publicKey, undefined, at));
@@ -2076,8 +2080,9 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                                     )}
                                     {moves?.release && (
                                         <>
-                                            <Pressable accessibilityRole="button" accessibilityLabel={d.postTitle ? t('Release Beans for {title}', { title: d.postTitle }) : t('Release Beans for deal')} style={[styles.dealBtn, styles.dealBtnRelease]} disabled={actionLoading} onPress={() => handleReleaseDeal(d.txId, d.amount_c ?? null)}>
-                                                <Text style={styles.dealBtnReleaseText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{actionLoading ? '…' : t('Release')}</Text>
+                                            <Pressable accessibilityRole="button" accessibilityLabel={d.amount_c === 0 ? (d.postTitle ? t(DEAL_WORDS.markDoneFor, { title: d.postTitle }) : t(DEAL_WORDS.markDone))
+                                                : d.postTitle ? t('Release Beans for {title}', { title: d.postTitle }) : t('Release Beans for deal')} style={[styles.dealBtn, styles.dealBtnRelease]} disabled={actionLoading} onPress={() => handleReleaseDeal(d.txId, d.amount_c ?? null)}>
+                                                <Text style={styles.dealBtnReleaseText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{actionLoading ? '…' : d.amount_c === 0 ? t(DEAL_WORDS.markDone) : t('Release')}</Text>
                                             </Pressable>
                                             {moves.cancelHold && (
                                             <Pressable accessibilityRole="button" accessibilityLabel={t('Cancel deal')} style={[styles.dealBtn, styles.dealBtnCancel]} disabled={actionLoading} onPress={() => handleCancelDeal(d.txId)}>
@@ -2155,10 +2160,10 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                 <View style={[styles.inlineActionBar, { flexDirection: 'column' }]}>
                     <View style={{ width: '100%', marginBottom: 10 }}>
                         <Text style={{ color: colors.feedback.warning.fg, fontSize: 13, fontWeight: '700', textAlign: 'center', marginBottom: 4 }}>
-                            {t('⚠️ Action needed: release the Beans')}
+                            {pendingTx.amount_c === 0 ? t('Waiting on you: mark it done') : t('⚠️ Action needed: release the Beans')}
                         </Text>
                         <Text style={{ color: theme === 'dark' ? colors.text.body : palette.amber900, fontSize: 11, textAlign: 'center', paddingHorizontal: 16 }}>
-                            {t("Only release the Beans once the provider has done what you agreed. This can't be undone.")}
+                            {pendingTx.amount_c === 0 ? t(DEAL_WORDS.free) : t("Only release the Beans once the provider has done what you agreed. This can't be undone.")}
                         </Text>
                     </View>
                     <View style={{ flexDirection: 'row', gap: 8 }}>
@@ -2170,7 +2175,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                         >
                             <MaterialCommunityIcons name="check-circle-outline" size={18} color={colors.text.inverse} style={{ marginRight: 6 }} />
                             <Text style={[styles.inlineActionReleaseText, { flexShrink: 1 }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
-                                {actionLoading ? t('Processing...') : (
+                                {actionLoading ? t('Processing...') : pendingTx.amount_c === 0 ? t(DEAL_WORDS.markDone) : (
                                     <Sentence text={t('Release {amount}')} parts={{ amount: <CurrencyDisplay amount={formatHundredths(pendingTx.amount_c)} amount_c={pendingTx.amount_c} style={styles.inlineActionReleaseText} /> }} />
                                 )}
                             </Text>

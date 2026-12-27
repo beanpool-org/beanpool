@@ -4203,8 +4203,6 @@
   "Couldn't load your transactions.": "Не вдалося завантажити ваші транзакції.",
   "Couldn't update your balance.": "Не вдалося оновити ваш баланс.",
   "Loading…": "Завантаження…",
-  "✓ Sent {amount} Beans to {name}": "✓ Надіслано {amount} бобів до {name}",
-  "✓ Sent {amount} Beans": "✓ Надіслано {amount} бобів",
   "Closed\u0004poll": "Завершено",
   "Active\u0004poll": "Активне",
   "Closes in {n}h": "Завершується через {n} год",
@@ -4479,5 +4477,21 @@
     "few": "Ліквідація (залишилося {n} дні)",
     "many": "Ліквідація (залишилося {n} днів)",
     "other": "Ліквідація (залишилося {n} дня)"
-  }
+  },
+  "✓ Sent {amount} to {name}": "✓ Надіслано: {amount} до {name}",
+  "✓ Sent {amount}": "✓ Надіслано: {amount}",
+  "Mark as done": "Позначити як виконану",
+  "Mark this deal as done? It is free, so no Beans move.": "Позначити цю угоду як виконану? Вона безкоштовна, тож боби не переходять.",
+  "Mark {title} as done": "Позначити «{title}» як виконану",
+  "Mark as done ({n})|Mark as done ({n})": {
+    "one": "Позначити як виконані ({n})",
+    "few": "Позначити як виконані ({n})",
+    "many": "Позначити як виконані ({n})",
+    "other": "Позначити як виконані ({n})"
+  },
+  "Waiting on you: mark it done": "Чекає на вас: позначити як виконану",
+  "Waiting on {name} to mark it done": "Чекаємо, поки {name} позначить угоду виконаною",
+  "Waiting on them to mark it done": "Чекаємо, поки інша сторона позначить угоду виконаною",
+  "Your community’s server didn’t answer, so we couldn’t confirm this. Look in Your deals before you try again: a second one is never made.": "Сервер вашої спільноти не відповів, тож ми не змогли це підтвердити. Загляньте у «Ваші угоди», перш ніж пробувати знову: друга ніколи не створюється.",
+  "✅ Mark as done": "✅ Позначити як виконану"
 }

@@ -30,6 +30,7 @@ import { chatMoment, noteNotifyMoment, useScreenShowing } from '../../components
 import { PerItemTakeUp } from '../../components/PerItemTakeUp';
 // "Buy for {enterprise}": a keeper takes up a member's Offer priced for each one for the enterprise (stall slice 2).
 import { EnterpriseTakeUp } from '../../components/EnterpriseTakeUp';
+import { LOST_ANSWER_TITLE_WORDS, LOST_ANSWER_WORDS } from '@beanpool/core';
 import { enterpriseTakeUpOffered, takeUpButtons, TAKE_UP_WORDS, PAY_NOW_WORDS, payNowShown, giftSpendSheet, type GiftSpendSheet, type TakeUpAnswer, type TakeUpButton, type TakeUpEnterprise } from '@beanpool/core';
 import { PayNow } from '../../components/PayNow';
 import { GiftSpendSheetView, useCommunityHere, useGiftIdeas } from '../../components/GiftSheets';
@@ -93,7 +94,7 @@ import { isDmNotLocked, dmNotLockedLine } from '../../utils/dm-lock';
 import { REPORT_REASONS, CHILD_SAFETY_REASON, CHILD_SAFETY_HINT, reportedAlertBody } from '../../utils/reportReasons';
 import { changedElsewhere } from '../../utils/changed-elsewhere';
 import { requestSync } from '../../services/pillar-sync';
-import { signedRequestWords } from '../../components/signed-request-lines';
+import { writeAnswerLost, signedRequestWords } from '../../components/signed-request-lines';
 import { useOpenDm } from '../../utils/open-dm';
 import { eventLineWords } from '../../components/event-lines';
 import { openLookDoor } from '../../utils/look-door';
@@ -119,6 +120,11 @@ function explainTradeError(e: any): { title: string; message: string } {
 
 /** Lines kept as word() elsewhere (utils/market-global.ts, core), shown here in the member's language. */
 const LINES = { noBeansEditNote: NO_BEANS_EDIT_NOTE, childSafety: CHILD_SAFETY_REASON, childSafetyHint: CHILD_SAFETY_HINT };
+
+/** What Accept or an Ask says when it throws: a lost answer may be a deal that was made (core LOST_ANSWER_WORDS.takeUp). */
+function takeUpFailedAlert(e: unknown): { title: string; message: string } {
+    return writeAnswerLost(e) ? { title: t(LOST_ANSWER_TITLE_WORDS.title), message: t(LOST_ANSWER_WORDS.takeUp) } : explainTradeError(e);
+}
 
 function PostDetailModal() {
     const insets = useSafeAreaInsets();
@@ -1144,8 +1150,10 @@ function PostDetailModal() {
                 requestSync().catch(console.error);
                 setShowAcceptConfirm(false);
             } else if (!giftRefused(e)) {
-                const x = explainTradeError(e);
+                // An approval (a Need's author paying the helper) is not Accept: its words stay as they were.
+                const x = approveTxId ? explainTradeError(e) : takeUpFailedAlert(e);
                 Alert.alert(x.title, x.message);
+                if (writeAnswerLost(e)) requestSync().catch(console.error);
             }
         } finally { setAccepting(false); }
     };
@@ -1185,8 +1193,9 @@ function PostDetailModal() {
                 requestSync().catch(console.error);
                 setShowAcceptConfirm(false);
             } else if (!giftRefused(e)) {
-                const x = explainTradeError(e);
+                const x = takeUpFailedAlert(e);
                 Alert.alert(x.title, x.message);
+                if (writeAnswerLost(e)) requestSync().catch(console.error);
             }
         } finally {
             setAccepting(false);
@@ -1326,7 +1335,7 @@ function PostDetailModal() {
                 </Text>
                 {!m.release && (
                     <Text style={{ color: colors.feedback.warning.fg, fontSize: 13, fontWeight: '700' }}>
-                        {t('⏳ Pending Release by {name}', { name: otherName })}
+                        {(tx as any).amount_c === 0 ? t('Waiting on {name} to mark it done', { name: otherName }) : t('⏳ Pending Release by {name}', { name: otherName })}
                     </Text>
                 )}
                 {m.release && (confirming ? (
@@ -1338,13 +1347,13 @@ function PostDetailModal() {
                                 <Text style={styles.cancelActionBtnText} numberOfLines={1}>{t('Cancel')}</Text>
                             </Pressable>
                             <Pressable accessibilityRole="button" style={[styles.confirmActionBtn, styles.confirmActionBtnGreen]} disabled={accepting || (asksTime && !completeHours)} onPress={() => releaseRow(m)}>
-                                <Text style={styles.confirmActionBtnText}>{accepting ? t('Processing...') : t('Release Beans')}</Text>
+                                <Text style={styles.confirmActionBtnText}>{accepting ? t('Processing...') : (tx as any).amount_c === 0 ? t(DEAL_WORDS.markDone) : t('Release Beans')}</Text>
                             </Pressable>
                         </View>
                     </View>
                 ) : (
                     <Pressable accessibilityRole="button" style={[styles.acceptBtn, styles.acceptBtnOffer]} onPress={() => { setReleaseRowId(tx.id!); setShowCompleteConfirm(true); if (asksTime) setCompleteHours((tx as any).hours ? formatNumber((tx as any).hours) : '1'); }}>
-                        <Text style={styles.acceptBtnText}>{t('✅ Release Beans')}</Text>
+                        <Text style={styles.acceptBtnText}>{(tx as any).amount_c === 0 ? t(DEAL_WORDS.markDoneTick) : t('✅ Release Beans')}</Text>
                     </Pressable>
                 ))}
                 {m.cancelHold && (
@@ -1930,7 +1939,7 @@ function PostDetailModal() {
                                     </Text>
                                 )}
                                 <Text style={{ color: colors.text.secondary, fontSize: 11, textAlign: 'center', marginBottom: post.type === 'offer' && !!post.repeatable ? 4 : 12, paddingHorizontal: 16 }}>
-                                    {t("Release the Beans when it's done.")}
+                                    {held_c === 0 ? t(DEAL_WORDS.free) : t("Release the Beans when it's done.")}
                                 </Text>
                                 {post.type === 'offer' && !!post.repeatable && (
                                     <Text style={{ color: colors.text.secondary, fontSize: 11, textAlign: 'center', marginBottom: 12, paddingHorizontal: 16 }}>
@@ -1977,13 +1986,13 @@ function PostDetailModal() {
                                                     hapticSuccess();
                                                 } catch(e: any) { hapticWarning(); Alert.alert(t('Error'), signedRequestWords(e.message)); } finally { setAccepting(false); }
                                             }}>
-                                                <Text style={styles.confirmActionBtnText}>{accepting ? t('Processing...') : t('Release Beans')}</Text>
+                                                <Text style={styles.confirmActionBtnText}>{accepting ? t('Processing...') : held_c === 0 ? t(DEAL_WORDS.markDone) : t('Release Beans')}</Text>
                                             </Pressable>
                                         </View>
                                     </View>
                                 ) : (
                                     <Pressable accessibilityRole="button" testID="release-open" style={[styles.acceptBtn, styles.acceptBtnOffer]} onPress={() => { setShowCompleteConfirm(true); if(asksTime && !completeHours) setCompleteHours(activeTx?.hours ? formatNumber(activeTx.hours) : '1'); }}>
-                                        <Text style={styles.acceptBtnText}>{t('✅ Release Beans')}</Text>
+                                        <Text style={styles.acceptBtnText}>{held_c === 0 ? t(DEAL_WORDS.markDoneTick) : t('✅ Release Beans')}</Text>
                                     </Pressable>
                                 )}
                             </>
@@ -1996,7 +2005,7 @@ function PostDetailModal() {
                                     </Text>
                                 )}
                                 <Text style={{ color: colors.feedback.warning.fg, fontSize: 13, fontWeight: '700', textAlign: 'center', marginTop: 8, marginBottom: 8 }}>
-                                    {t('⏳ Pending Release by {name}', { name: targetPeerCallsign })}
+                                    {held_c === 0 ? t('Waiting on {name} to mark it done', { name: targetPeerCallsign }) : t('⏳ Pending Release by {name}', { name: targetPeerCallsign })}
                                 </Text>
                                 <View style={{ paddingHorizontal: 16, marginBottom: 16, gap: 8 }}>
                                     <Text style={{ color: colors.text.body, fontSize: 14, textAlign: 'center', fontWeight: '600', lineHeight: 20 }}>
@@ -2541,8 +2550,10 @@ function PostDetailModal() {
                                                 requestSync().catch(console.error);
                                                 setShowAcceptConfirm(false);
                                             } else if (!giftRefused(e)) {
-                                                const x = explainTradeError(e);
+                                                const x = takeUpFailedAlert(e);
                                                 Alert.alert(x.title, x.message);
+                                                // It may have been made: sync so the page shows it if it was.
+                                                if (writeAnswerLost(e)) requestSync().catch(console.error);
                                             }
                                         } finally {
                                             setAccepting(false); 

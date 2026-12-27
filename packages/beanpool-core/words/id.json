@@ -3702,8 +3702,6 @@
   "Couldn't load your transactions.": "Tidak bisa memuat transaksimu.",
   "Couldn't update your balance.": "Tidak bisa memperbarui saldomu.",
   "Loading…": "Memuat…",
-  "✓ Sent {amount} Beans to {name}": "✓ {amount} Kacang terkirim ke {name}",
-  "✓ Sent {amount} Beans": "✓ Terkirim {amount} Kacang",
   "Closed\u0004poll": "Ditutup",
   "Active\u0004poll": "Aktif",
   "Closes in {n}h": "Tutup dalam {n} jam",
@@ -3885,5 +3883,18 @@
   },
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "other": "Sedang ditutup (tersisa {n} hari)"
-  }
+  },
+  "✓ Sent {amount} to {name}": "✓ Terkirim ke {name}: {amount}",
+  "✓ Sent {amount}": "✓ Terkirim: {amount}",
+  "Mark as done": "Tandai selesai",
+  "Mark this deal as done? It is free, so no Beans move.": "Tandai kesepakatan ini selesai? Ini gratis, jadi tidak ada kacang yang berpindah.",
+  "Mark {title} as done": "Tandai {title} selesai",
+  "Mark as done ({n})|Mark as done ({n})": {
+    "other": "Tandai selesai ({n})"
+  },
+  "Waiting on you: mark it done": "Menunggu kamu: tandai selesai",
+  "Waiting on {name} to mark it done": "Menunggu {name} menandainya selesai",
+  "Waiting on them to mark it done": "Menunggu mereka menandainya selesai",
+  "Your community’s server didn’t answer, so we couldn’t confirm this. Look in Your deals before you try again: a second one is never made.": "Server komunitasmu tidak menjawab, jadi kami tidak bisa memastikannya. Lihat di Kesepakatan Anda sebelum mencoba lagi: yang kedua tidak pernah dibuat.",
+  "✅ Mark as done": "✅ Tandai selesai"
 }

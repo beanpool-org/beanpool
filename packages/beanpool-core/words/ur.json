@@ -3869,8 +3869,6 @@
   "Couldn't load your transactions.": "آپ کے لین دین لوڈ نہیں ہو سکے۔",
   "Couldn't update your balance.": "آپ کا بیلنس اپ ڈیٹ نہیں ہو سکا۔",
   "Loading…": "لوڈ ہو رہا ہے…",
-  "✓ Sent {amount} Beans to {name}": "✓ {name} کو {amount} پھلیاں بھیج دی گئیں",
-  "✓ Sent {amount} Beans": "✓ {amount} پھلیاں بھیج دی گئیں",
   "Closed\u0004poll": "بند",
   "Active\u0004poll": "فعال",
   "Closes in {n}h": "{n} گھنٹے میں بند ہوگا",
@@ -4083,5 +4081,19 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "one": "ختم کرنے کا عمل جاری ہے ({n} دن باقی)",
     "other": "ختم کرنے کا عمل جاری ہے ({n} دن باقی)"
-  }
+  },
+  "✓ Sent {amount} to {name}": "✓ {name} کو بھیجا گیا: {amount}",
+  "✓ Sent {amount}": "✓ بھیجا گیا: {amount}",
+  "Mark as done": "مکمل کے طور پر نشان زد کریں",
+  "Mark this deal as done? It is free, so no Beans move.": "اس سودے کو مکمل کے طور پر نشان زد کریں؟ یہ مفت ہے، اس لیے کوئی پھلی منتقل نہیں ہوتی۔",
+  "Mark {title} as done": "{title} کو مکمل کے طور پر نشان زد کریں",
+  "Mark as done ({n})|Mark as done ({n})": {
+    "one": "مکمل کے طور پر نشان زد کریں ({n})",
+    "other": "مکمل کے طور پر نشان زد کریں ({n})"
+  },
+  "Waiting on you: mark it done": "آپ کا انتظار ہے: مکمل کے طور پر نشان زد کریں",
+  "Waiting on {name} to mark it done": "{name} کے مکمل نشان زد کرنے کا انتظار ہے",
+  "Waiting on them to mark it done": "ان کے مکمل نشان زد کرنے کا انتظار ہے",
+  "Your community’s server didn’t answer, so we couldn’t confirm this. Look in Your deals before you try again: a second one is never made.": "آپ کی کمیونٹی کے سرور نے جواب نہیں دیا، اس لیے ہم اس کی تصدیق نہیں کر سکے۔ دوبارہ کوشش کرنے سے پہلے آپ کے معاہدے دیکھیں: دوسرا کبھی نہیں بنتا۔",
+  "✅ Mark as done": "✅ مکمل کے طور پر نشان زد کریں"
 }

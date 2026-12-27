@@ -3,7 +3,7 @@ slug: proposing-a-decision
 title: തീരുമാനം നിർദ്ദേശിക്കൽ
 summary: നിർബന്ധിതമായ ഒരു കാര്യത്തിൽ തീരുമാനം എടുക്കാൻ കമ്മ്യൂണിറ്റിയോട് ആവശ്യപ്പെടുക.
 related: decisions, rules, polls, enterprises
-source-hash: 1588570bbda816b3
+source-hash: f9af97be590071b2
 ---
 
 ## ആരംഭിക്കുന്നതിന് മുമ്പ്

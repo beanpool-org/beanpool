@@ -3,7 +3,7 @@ slug: proposing-a-decision
 title: Beschluss vorschlagen
 summary: Die Community bitten, eine verbindliche Entscheidung zu treffen.
 related: decisions, rules, polls, enterprises
-source-hash: 1588570bbda816b3
+source-hash: f9af97be590071b2
 ---
 
 ## Bevor du beginnst

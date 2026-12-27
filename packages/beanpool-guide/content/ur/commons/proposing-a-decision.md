@@ -3,7 +3,7 @@ slug: proposing-a-decision
 title: فیصلہ تجویز کرنا
 summary: کمیونٹی سے کسی لازمی معاملے پر فیصلہ کرنے کی درخواست کریں۔
 related: decisions, rules, polls, enterprises
-source-hash: 1588570bbda816b3
+source-hash: f9af97be590071b2
 ---
 
 ## شروع کرنے سے پہلے

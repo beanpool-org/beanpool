@@ -3,7 +3,7 @@ slug: commons-fund
 title: Das Gemeingut
 summary: Die geteilten Bohnen deiner Community: woher sie kommen und wie sie verwendet werden.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: efcdc480eba14521
+source-hash: 4fb6c634052c1098
 ---
 
 ## Was es ist

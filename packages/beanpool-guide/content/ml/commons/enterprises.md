@@ -3,7 +3,7 @@ slug: enterprises
 title: പ്രോജക്റ്റുകളും സംരംഭങ്ങളും
 summary: സ്വന്തമായി പയറുകളുള്ള സംരംഭങ്ങൾ: ഒരെണ്ണം കണ്ടെത്തുക, പിന്തുണയ്ക്കുക, അല്ലെങ്കിൽ ആരംഭിക്കുക.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: ca043d6a7ffc5247
+source-hash: 85ae4dffe71f15d0
 ---
 
 ## അവ എന്താണ്

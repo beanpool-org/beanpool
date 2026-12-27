@@ -3,7 +3,7 @@ slug: proposing-a-decision
 title: Внесение Решения
 summary: Предложите сообществу принять обязательное общее решение.
 related: decisions, rules, polls, enterprises
-source-hash: 1588570bbda816b3
+source-hash: f9af97be590071b2
 ---
 
 ## Перед началом

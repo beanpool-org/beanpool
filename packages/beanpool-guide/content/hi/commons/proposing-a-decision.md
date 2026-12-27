@@ -3,7 +3,7 @@ slug: proposing-a-decision
 title: निर्णय का प्रस्ताव
 summary: समुदाय से किसी बाध्यकारी बात पर निर्णय लेने के लिए कहें।
 related: decisions, rules, polls, enterprises
-source-hash: 1588570bbda816b3
+source-hash: f9af97be590071b2
 ---
 
 ## शुरू करने से पहले

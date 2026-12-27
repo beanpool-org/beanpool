@@ -3,7 +3,7 @@ slug: proposing-a-decision
 title: Kupendekeza Uamuzi
 summary: Iombe jumuiya kuamua jambo lenye masharti ya kisheria au wajibu.
 related: decisions, rules, polls, enterprises
-source-hash: 1588570bbda816b3
+source-hash: f9af97be590071b2
 ---
 
 ## Kabla hujaanza

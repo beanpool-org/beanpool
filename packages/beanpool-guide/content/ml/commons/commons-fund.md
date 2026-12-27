@@ -3,7 +3,7 @@ slug: commons-fund
 title: കോമൺസ് ഫണ്ട്
 summary: കമ്മ്യൂണിറ്റിയുടെ പങ്കിട്ട പയറുകൾ: അവ എവിടെ നിന്ന് വരുന്നു, എങ്ങനെ ചിലവഴിക്കുന്നു.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: efcdc480eba14521
+source-hash: 4fb6c634052c1098
 ---
 
 ## ഇത് എന്താണ്

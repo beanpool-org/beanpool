@@ -34,7 +34,7 @@ Voting opens at once and runs for 7 days.
 A grant to an enterprise or a hardship grant can't be bigger than the Commons could pay. The most you can ask for is:
 
 - what the Commons holds now,
-- plus every bean that came into it over the last 30 days: the market fee, the monthly fee, and any other Beans paid in.
+- plus every Bean that came into it over the last 30 days: the market fee, the monthly fee, and any other Beans paid in.
 
 Beans paid out of the Commons in those 30 days are not taken off. If you ask for more, the app says no before anyone votes, and tells you the most you can ask for now. That amount goes up as Beans come into the Commons.
 

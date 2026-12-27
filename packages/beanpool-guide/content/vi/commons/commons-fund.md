@@ -3,7 +3,7 @@ slug: commons-fund
 title: Quỹ Commons
 summary: Số đậu chung của cộng đồng: nguồn gốc từ đâu và được chi tiêu như thế nào.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: efcdc480eba14521
+source-hash: 4fb6c634052c1098
 ---
 
 ## Quỹ Commons là gì

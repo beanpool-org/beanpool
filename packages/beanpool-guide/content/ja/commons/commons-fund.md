@@ -3,7 +3,7 @@ slug: commons-fund
 title: コモンズ
 summary: コミュニティで共有される豆の出所と使い道について説明します。
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: efcdc480eba14521
+source-hash: 4fb6c634052c1098
 ---
 
 ## コモンズとは

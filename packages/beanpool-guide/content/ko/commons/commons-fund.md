@@ -3,7 +3,7 @@ slug: commons-fund
 title: 공유지 기금
 summary: 커뮤니티의 공유 콩: 기금의 출처와 사용 방법 안내예요.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: efcdc480eba14521
+source-hash: 4fb6c634052c1098
 ---
 
 ## 공유지 기금이란

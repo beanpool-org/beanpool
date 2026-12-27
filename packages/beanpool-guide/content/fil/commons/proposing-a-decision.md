@@ -3,7 +3,7 @@ slug: proposing-a-decision
 title: Pagpanukala ng Desisyon
 summary: Hilingin sa komunidad na magdesisyon ng bagay na may bisa.
 related: decisions, rules, polls, enterprises
-source-hash: 1588570bbda816b3
+source-hash: f9af97be590071b2
 ---
 
 ## Bago ka magsimula

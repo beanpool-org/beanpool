@@ -3,7 +3,7 @@ slug: enterprises
 title: المشاريع والمؤسسات
 summary: مشاريع مشتركة لها فاصوليا خاصة بها: اعثر على واحدة، أو ادعمها، أو أنشئ واحدة.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: ca043d6a7ffc5247
+source-hash: 85ae4dffe71f15d0
 ---
 
 ## ما هي

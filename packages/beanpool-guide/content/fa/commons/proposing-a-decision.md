@@ -3,7 +3,7 @@ slug: proposing-a-decision
 title: پیشنهاد یک تصمیم
 summary: از جامعه بخواهید تصمیمی الزام‌آور بگیرد.
 related: decisions, rules, polls, enterprises
-source-hash: 1588570bbda816b3
+source-hash: f9af97be590071b2
 ---
 
 ## قبل از شروع

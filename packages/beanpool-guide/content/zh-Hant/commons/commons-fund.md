@@ -3,7 +3,7 @@ slug: commons-fund
 title: 公共資金
 summary: 你所在社群的共享豆子：它們從何而來，以及如何支出運用。
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: efcdc480eba14521
+source-hash: 4fb6c634052c1098
 ---
 
 ## 這是什麼

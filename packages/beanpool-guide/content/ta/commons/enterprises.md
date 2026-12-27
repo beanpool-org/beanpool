@@ -3,7 +3,7 @@ slug: enterprises
 title: திட்டங்களும் கூட்டு முயற்சிகளும்
 summary: தமக்கென சொந்தப் பயறுகளைக் கொண்ட கூட்டு முயற்சிகள்: ஒன்றைக் கண்டறியுங்கள், ஆதரவளியுங்கள் அல்லது தொடங்குங்கள்.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: ca043d6a7ffc5247
+source-hash: 85ae4dffe71f15d0
 ---
 
 ## அவை என்ன

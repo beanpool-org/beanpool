@@ -3,7 +3,7 @@ slug: proposing-a-decision
 title: সিদ্ধান্ত প্রস্তাব করা
 summary: কমিউনিটিকে কোনো বিষয়ে বাধ্যতামূলক সিদ্ধান্ত নিতে বলুন।
 related: decisions, rules, polls, enterprises
-source-hash: 1588570bbda816b3
+source-hash: f9af97be590071b2
 ---
 
 ## আপনি শুরু করার আগে

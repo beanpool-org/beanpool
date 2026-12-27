@@ -3,7 +3,7 @@ slug: commons-fund
 title: مشترکہ فنڈ
 summary: آپ کی کمیونٹی کی مشترکہ پھلیاں: وہ کہاں سے آتی ہیں، اور کیسے خرچ ہوتی ہیں۔
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: efcdc480eba14521
+source-hash: 4fb6c634052c1098
 ---
 
 ## یہ کیا ہے

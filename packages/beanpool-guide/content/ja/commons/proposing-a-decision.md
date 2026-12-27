@@ -3,7 +3,7 @@ slug: proposing-a-decision
 title: 決定の提案
 summary: コミュニティ全体に拘束力のある決定事項を提案します。
 related: decisions, rules, polls, enterprises
-source-hash: 1588570bbda816b3
+source-hash: f9af97be590071b2
 ---
 
 ## 開始する前に

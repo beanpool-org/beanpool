@@ -3,7 +3,7 @@ slug: commons-fund
 title: Τα Κοινά
 summary: Τα κοινά φασόλια της κοινότητάς σας: από πού προέρχονται και πώς δαπανώνται.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: efcdc480eba14521
+source-hash: 4fb6c634052c1098
 ---
 
 ## Τι είναι

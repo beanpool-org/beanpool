@@ -3,7 +3,7 @@ slug: proposing-a-decision
 title: 의사결정 제안하기
 summary: 커뮤니티에 구속력 있는 결정을 제안해 보세요.
 related: decisions, rules, polls, enterprises
-source-hash: 1588570bbda816b3
+source-hash: f9af97be590071b2
 ---
 
 ## 시작하기 전에

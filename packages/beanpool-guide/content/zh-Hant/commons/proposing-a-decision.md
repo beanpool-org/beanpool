@@ -3,7 +3,7 @@ slug: proposing-a-decision
 title: 發起決策提案
 summary: 提請社群共同做出具約束力的決定。
 related: decisions, rules, polls, enterprises
-source-hash: 1588570bbda816b3
+source-hash: f9af97be590071b2
 ---
 
 ## 開始之前

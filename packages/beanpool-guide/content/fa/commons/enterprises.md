@@ -3,7 +3,7 @@ slug: enterprises
 title: پروژه‌ها و طرح‌های تجاری
 summary: کسب‌وکارهای اشتراکی با لوبیای مخصوص خود: یکی بیابید، حمایت کنید یا بسازید.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: ca043d6a7ffc5247
+source-hash: 85ae4dffe71f15d0
 ---
 
 ## تعریف آن‌ها

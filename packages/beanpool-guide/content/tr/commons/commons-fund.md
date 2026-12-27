@@ -3,7 +3,7 @@ slug: commons-fund
 title: Ortak Alan Fonu
 summary: Topluluğunuzun ortak fasulyeleri: nereden gelirler ve nasıl harcanırlar.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: efcdc480eba14521
+source-hash: 4fb6c634052c1098
 ---
 
 ## Nedir

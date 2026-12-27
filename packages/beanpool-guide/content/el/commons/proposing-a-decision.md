@@ -3,7 +3,7 @@ slug: proposing-a-decision
 title: Πρόταση απόφασης
 summary: Ζητήστε από την κοινότητα να πάρει μια δεσμευτική απόφαση.
 related: decisions, rules, polls, enterprises
-source-hash: 1588570bbda816b3
+source-hash: f9af97be590071b2
 ---
 
 ## Πριν ξεκινήσετε

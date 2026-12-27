@@ -3,7 +3,7 @@ slug: enterprises
 title: প্রকল্প এবং উদ্যোগ
 summary: নিজস্ব শিম সহ যৌথ উদ্যোগ: একটি খুঁজুন, সমর্থন দিন বা নিজে শুরু করুন।
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: ca043d6a7ffc5247
+source-hash: 85ae4dffe71f15d0
 ---
 
 ## এগুলো কী

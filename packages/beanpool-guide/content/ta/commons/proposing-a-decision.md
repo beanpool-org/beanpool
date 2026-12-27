@@ -3,7 +3,7 @@ slug: proposing-a-decision
 title: முடிவை முன்மொழிதல்
 summary: கட்டுப்பாடான ஒரு முடிவை எடுக்குமாறு சமூகத்தைக் கேளுங்கள்.
 related: decisions, rules, polls, enterprises
-source-hash: 1588570bbda816b3
+source-hash: f9af97be590071b2
 ---
 
 ## நீங்கள் தொடங்குவதற்கு முன்

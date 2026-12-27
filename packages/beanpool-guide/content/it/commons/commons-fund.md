@@ -3,7 +3,7 @@ slug: commons-fund
 title: I Beni comuni
 summary: I fagioli condivisi della tua comunità: da dove arrivano e come vengono spesi.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: efcdc480eba14521
+source-hash: 4fb6c634052c1098
 ---
 
 ## Che cosa sono

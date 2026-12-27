@@ -3,7 +3,7 @@ slug: commons-fund
 title: Bens comuns
 summary: Os feijões compartilhados da sua comunidade: de onde vêm e como são usados.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: efcdc480eba14521
+source-hash: 4fb6c634052c1098
 ---
 
 ## O que é

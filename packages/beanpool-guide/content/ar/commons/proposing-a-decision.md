@@ -3,7 +3,7 @@ slug: proposing-a-decision
 title: اقتراح قرار
 summary: اطلب من المجتمع اتخاذ قرار ملزم بشأن شيء ما.
 related: decisions, rules, polls, enterprises
-source-hash: 1588570bbda816b3
+source-hash: f9af97be590071b2
 ---
 
 ## قبل أن تبدأ

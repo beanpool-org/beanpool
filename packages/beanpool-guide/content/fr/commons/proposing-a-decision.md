@@ -3,7 +3,7 @@ slug: proposing-a-decision
 title: Proposer une Décision
 summary: Demander à la communauté de voter une décision contraignante.
 related: decisions, rules, polls, enterprises
-source-hash: 1588570bbda816b3
+source-hash: f9af97be590071b2
 ---
 
 ## Avant de commencer

@@ -3,7 +3,7 @@ slug: commons-fund
 title: साझा कोष
 summary: आपके समुदाय की साझा फलियाँ: वे कहाँ से आती हैं, और उन्हें कैसे खर्च किया जाता है।
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: efcdc480eba14521
+source-hash: 4fb6c634052c1098
 ---
 
 ## यह क्या है

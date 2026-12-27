@@ -3,7 +3,7 @@ slug: commons-fund
 title: مشاع
 summary: لوبیای مشترک جامعه شما: از کجا می‌آید و چگونه هزینه می‌شود.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: efcdc480eba14521
+source-hash: 4fb6c634052c1098
 ---
 
 ## مشاع چیست

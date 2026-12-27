@@ -3,7 +3,7 @@ slug: commons-fund
 title: Sarana Bersama
 summary: Kacang bersama milik komunitasmu: dari mana asalnya, dan bagaimana penggunaannya.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: efcdc480eba14521
+source-hash: 4fb6c634052c1098
 ---
 
 ## Apa itu Sarana Bersama

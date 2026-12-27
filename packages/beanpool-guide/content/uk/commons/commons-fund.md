@@ -3,7 +3,7 @@ slug: commons-fund
 title: Спільний фонд
 summary: Спільні боби вашої спільноти: звідки вони надходять і як витрачаються.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: efcdc480eba14521
+source-hash: 4fb6c634052c1098
 ---
 
 ## Що це таке

@@ -3,7 +3,7 @@ slug: proposing-a-decision
 title: Пропонування Рішення
 summary: Запропонуйте спільноті прийняти обов'язкове спільне рішення.
 related: decisions, rules, polls, enterprises
-source-hash: 1588570bbda816b3
+source-hash: f9af97be590071b2
 ---
 
 ## Перед початком

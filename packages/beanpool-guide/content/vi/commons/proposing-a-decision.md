@@ -3,7 +3,7 @@ slug: proposing-a-decision
 title: Đề xuất một Quyết định
 summary: Yêu cầu cộng đồng cùng đưa ra một quyết định có tính ràng buộc.
 related: decisions, rules, polls, enterprises
-source-hash: 1588570bbda816b3
+source-hash: f9af97be590071b2
 ---
 
 ## Trước khi bắt đầu

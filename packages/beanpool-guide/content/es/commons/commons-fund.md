@@ -3,7 +3,7 @@ slug: commons-fund
 title: Bienes comunes
 summary: Los frijoles compartidos de tu comunidad: de dónde vienen y cómo se usan.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: efcdc480eba14521
+source-hash: 4fb6c634052c1098
 ---
 
 ## Qué es

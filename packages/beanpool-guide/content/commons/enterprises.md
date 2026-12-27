@@ -34,7 +34,7 @@ An enterprise's page is its shop front. Every member sees, from the top:
 - its listings, in sections: **To buy**, **Book a time**, **To borrow** and **Looking for**. Tap one to open it;
 - **How we deal**;
 - **Message**, which opens a chat with its lead keeper (its leader on a project);
-- its balance and credit line in one line. Tap **Money and backing** to see its live Offers, surplus and capital ceiling, what its keepers back it with, and **Income & Spend**: every bean in and out. Its keepers see who paid or was paid and the note with it; other members see the amounts, and their own payments in full;
+- its balance and credit line in one line. Tap **Money and backing** to see its live Offers, surplus and capital ceiling, what its keepers back it with, and **Income & Spend**: every Bean in and out. Its keepers see who paid or was paid and the note with it; other members see the amounts, and their own payments in full;
 - **Recent activity** and a **Discussion** you can write in.
 
 Where a community lets people who are not members read its pages, they see its logo, name and category, what it is for, its keepers' names, About and a project's goal, but not its banner photo, listings, badges or money. Most communities don't: there, only members can open the page.

@@ -3,7 +3,7 @@ slug: proposing-a-decision
 title: Bir Karar önerme
 summary: Topluluktan bağlayıcı bir karar almasını isteyin.
 related: decisions, rules, polls, enterprises
-source-hash: 1588570bbda816b3
+source-hash: f9af97be590071b2
 ---
 
 ## Başlamadan önce

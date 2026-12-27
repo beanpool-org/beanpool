@@ -3,7 +3,7 @@ slug: commons-fund
 title: பொது நிதி
 summary: உங்கள் சமூகத்தின் பகிரப்பட்ட பயறுகள்: அவை எங்கிருந்து வருகின்றன, எவ்வாறு செலவிடப்படுகின்றன என்பது.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: efcdc480eba14521
+source-hash: 4fb6c634052c1098
 ---
 
 ## இது என்ன

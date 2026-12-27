@@ -3,7 +3,7 @@ slug: proposing-a-decision
 title: 发起决策提案
 summary: 提请社区共同做出具有约束力的决定。
 related: decisions, rules, polls, enterprises
-source-hash: 1588570bbda816b3
+source-hash: f9af97be590071b2
 ---
 
 ## 开始之前

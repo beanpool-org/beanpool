@@ -3,7 +3,7 @@ slug: proposing-a-decision
 title: Mengajukan Keputusan
 summary: Minta komunitas mengambil keputusan yang mengikat.
 related: decisions, rules, polls, enterprises
-source-hash: 1588570bbda816b3
+source-hash: f9af97be590071b2
 ---
 
 ## Sebelum memulai

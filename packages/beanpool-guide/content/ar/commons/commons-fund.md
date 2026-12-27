@@ -3,7 +3,7 @@ slug: commons-fund
 title: المشاع
 summary: الفاصوليا المشتركة لمجتمعك: من أين تأتي، وكيف يتم إنفاقها.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: efcdc480eba14521
+source-hash: 4fb6c634052c1098
 ---
 
 ## ما هو

@@ -130,7 +130,7 @@ Before you remove the last copy your phone knows of, the app asks **Show my 12 w
 
 Nothing is lost by removing a copy: to have that way back again, link the sign-in account in **Your way back in** (see "Protecting your account now"). In a community that keeps no copies, the screen says so in place of **Link a sign-in**: any copy it lists was made before, there or in another community, and is yours until you remove it.
 
-In the web app, **Settings** has **Where your account can be brought back from** too. It lists whether that browser has your 12 words and the copies that community's server keeps, the copy for its admins too, each with **Remove**. The web app can't reach the key vault, so it says **Copies in BeanPool's key vault are managed in the phone app**. For the same reason, half of a copy you made on your phone is listed there with no **Remove**.
+In the web app, **Settings**, **Your way back in** has **Where your account can be brought back from** too. It lists whether that browser has your 12 words and the copies that community's server keeps, the copy for its admins too, each with **Remove**. The web app can't reach the key vault, so it says **Copies in BeanPool's key vault are managed in the phone app**. For the same reason, half of a copy you made on your phone is listed there with no **Remove**.
 
 ## What the key vault keeps about you
 
@@ -204,7 +204,7 @@ Where your copy is kept depends on your community's choice (see "Where your comm
 
 Either way:
 
-- Turn it on in **Settings**, **Your way back in**, **Your community's admins**: tap **Turn on** and pass your phone's lock screen check. In the web app it is in **Settings**, under your ways back. The row then says **On** and since when. Where the key vault keeps half, it says **On** only once your community and the key vault both have their half. If only one does, it says **Not finished: tap to try again**.
+- Turn it on in **Settings**, **Your way back in**, **Your community's admins**: tap **Turn on** and pass your phone's lock screen check. In the web app it is in the same place, and there is no lock to pass. The row then says **On** and since when. Where the key vault keeps half, it says **On** only once your community and the key vault both have their half. If only one does, it says **Not finished: tap to try again**.
 - To get back in on a new phone, go and see an admin in person. They make a **bring-back code** (it starts BB-): tap **I've used BeanPool before**, then **My community can bring me back**, and scan or type it. Your phone shows two digits; the admin types them. **The same key** comes back, your Beans, your name, your chats and every community you are in, with your 12 words when the copy has them. Nothing is moved, and your other phones keep working. If the new phone already has another account, the app asks **Replace this phone's account?** first.
 - Where your community keeps the whole copy, your account comes back at once. Where the key vault keeps half, your new phone waits a day, or less if another phone of yours taps **Yes, it's me**. You can close the app while it waits. The admin's code ends after a day, but the wait goes on without it.
 - When an admin makes a code for you, your phones are told ("An admin is bringing your account back on a new phone…"), and again when it goes through. Where the key vault keeps half, it tells them, and they can stop it (see "If someone else tries"). If that wasn't you, tell an owner at once.

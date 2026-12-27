@@ -7,10 +7,10 @@ related: home, the-bean, how-it-works, rules, faq, communities
 
 ## Your way back in
 
-On the phone you get this with an up-to-date app.
+On the phone you get this with an up-to-date app. The web app has the same screen.
 
 - **One place in Settings.** **Your way back in** has your 12 words, your sign-in and every copy of your account on one screen, in place of **Account Protection** and **View Recovery Phrase**. The line under its name says what is kept now. See "Your 12 words".
-- **One tap to see your words.** **Show my 12 words** asks for your phone's lock, and that is all. There is no word to type first.
+- **One tap to see your words.** **Show my 12 words** asks for your phone's lock, and that is all. There is no word to type first. In the web app they show at the tap, and are never on the page before it.
 - **My key code** has its own row in **Settings**. See "If a chat says the key behind a name changed".
 
 ## Credit someone gave you

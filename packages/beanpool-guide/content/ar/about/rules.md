@@ -3,7 +3,7 @@ slug: rules
 title: القواعد وكيفية اتخاذ القرارات
 summary: التصويت، ونسبة المشاركة، والاقتراع السري، ومن يحق له التصويت، والتعليق، وإزالة عضو، والمجتمعات الصغيرة، والمسؤولون، والمنسقون والمنسقون الرئيسيون.
 related: decisions, proposing-a-decision, polls, keepers, groups, people
-source-hash: bae1cf96508788d8
+source-hash: 15ab2ff449fcc8fe
 ---
 
 ## طريقتان لسؤال المجتمع

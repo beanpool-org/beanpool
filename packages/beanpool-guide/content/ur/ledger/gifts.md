@@ -3,7 +3,7 @@ slug: gifts
 title: تحفہ بھیجنا
 summary: کسی کو بغیر کسی تجارت کے پھلیاں تحفے میں بھیجیں۔
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: f68d4ba1248f428b
+source-hash: 6681292968dd3a14
 ---
 
 ## اس سے پہلے کہ آپ بھیج سکیں

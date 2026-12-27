@@ -4,7 +4,7 @@ title: Saldo e cronologia
 summary: Quanti fagioli hai, cosa è bloccato, ogni scambio e regalo, e chi può vedere il tuo saldo.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: I tuoi Fagioli: saldo disponibile, importi bloccati in accordi, scambi e doni. Tutti partono da zero.
-source-hash: 37384dacdaea39e0
+source-hash: 5d526b4d7dedf8d5
 ---
 
 ## Come aprirlo
@@ -20,7 +20,7 @@ Il Mastro si apre su **Portafoglio**. La seconda scheda è **Livelli** (la tua f
 - **I Beni comuni:** il fondo condiviso della tua comunità.
 - **Linea di credito:** quanto puoi scendere sotto lo zero, come cifra: 500 significa che puoi scendere fino a −500. Dice anche all'incirca quanto aiuto è, a 40 fagioli l'ora. Vedi "Linea di credito".
 - Quanti dei tuoi fagioli sono trattenuti in accordi in corso, se ce ne sono. Toccalo per aprire **I tuoi accordi** su **In corso**, dove si trovano quegli accordi. Sul web è il riquadro **Trattenuto in garanzia**.
-- **Commissione mensile:** compare quando possiedi fagioli. Vedi "Tassa di circolazione".
+- **Commissione mensile:** compare quando possiedi fagioli. Vedi "Commissione mensile".
 - **Promesse di progetto:** fagioli che hai promesso ai progetti, se presenti.
 - **Invia fagioli:** invia un dono. Vedi "Inviare un dono".
 
@@ -38,4 +38,4 @@ L'elenco non include ancora funzioni di ricerca o filtri.
 
 ## Pulsanti ⓘ
 
-Sul telefono, tocca la **ⓘ** accanto a Il tuo saldo per una breve spiegazione del saldo e della tua linea di credito. La scheda in cima al Mastro si spiega da sola: toccala, sul telefono o sul web, per aprire **I tuoi fagioli e la tua linea di credito**.
+Sul telefono, tocca la **ⓘ** accanto a Il tuo saldo per una breve spiegazione del saldo e della tua linea di credito. La scheda in cima al Mastro si spiega da sola: toccala, sul telefono o sul web, per aprire **I tuoi fagioli e la tua linea di credito**. Se un amministratore ha congelato la tua linea di credito, al posto della barra lo dice una scheda, e toccarla non fa nulla.

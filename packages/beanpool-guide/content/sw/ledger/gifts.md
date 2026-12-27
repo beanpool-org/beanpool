@@ -3,7 +3,7 @@ slug: gifts
 title: Kutuma zawadi
 summary: Tuma maharagwe kwa mtu, bila kufanya biashara.
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: f68d4ba1248f428b
+source-hash: 6681292968dd3a14
 ---
 
 ## Kabla hujaweza

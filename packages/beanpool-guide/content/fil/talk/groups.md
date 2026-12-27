@@ -4,7 +4,7 @@ title: Mga Grupo
 summary: Iyong mga grupo at kanilang mga chat, pakikipag-usap sa mga ito, pagsisimula ng grupo, pag-imbita ng tao, pagsali sa pamamagitan ng imbitasyon, at sariling botohan ng grupo.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Iyong mga grupo at kanilang mga chat. Magsimula ng grupo, mag-imbita ng mga tao, o magbukas ng isa upang mag-usap at sama-samang bumoto.
-source-hash: 93d0257be9c09b36
+source-hash: 7ca23cbb2b8388ba
 ---
 
 ## Ano ang isang grupo
@@ -73,14 +73,15 @@ Sa web app ang iyong mga group chat ay nasa **Usapan**, na minarkahang 👥. Maa
 
 ## Pakikipag-usap sa chat ng grupo
 
-Ang chat ng isang grupo ay gumagana nang eksakto tulad ng isang chat sa isang tao. I-tap ang isang mensahe at may lilitaw na maliliit na bilog na button sa tabi nito:
+Ang chat ng isang grupo ay gumagana nang eksakto tulad ng isang chat sa isang tao. Sa telepono, i-tap ang isang mensahe, o pindutin ito nang matagal, at may bubukas na menu mula sa ibaba (sa web app, nasa ilalim ng bawat mensahe ang mga salita):
 
 - Ang **Sumagot** ay nagko-quote nito sa itaas ng susunod mong isusulat. I-tap ang quote upang lumukso pabalik sa sinasagot nito.
-- Binubuksan ng **Mag-react** ang pitong emoji. Isa para sa bawat isa; i-tap ito muli upang bawiin. Ipinapakita ang mga reaksyon bilang isang badge sa ilalim ng mensahe.
+- **Mag-react**: sa telepono, ang pitong emoji sa itaas ng menu. Isa para sa bawat isa; i-tap ito muli upang bawiin. Ipinapakita ang mga reaksyon bilang isang badge sa ilalim ng mensahe.
+- **Kopyahin**: inilalagay ang mga salita ng mensahe sa iyong clipboard.
 - **I-edit**, sa sarili mong mga mensahe, sa loob ng 15 minuto. Ipinapakita ng mensahe pagkatapos ang **na-edit**. Hindi maaaring i-edit ang mga larawan.
 - **Burahin**, sa sarili mong mga mensahe, anumang oras. Nagtatanong ito ng **Burahin para sa lahat?** nang isang beses, at ang mensahe ay mababasang **Binura ang mensaheng ito** sa lahat sa grupo.
 - **Alisin**, para sa mga tagapag-ugnay, sa mensahe ng sinumang iba pa. Nagtatanong ito nang isang beses, at ang mensahe ay mababasang **Inalis ng convenor**. Ang sarili mong mensahe ay isang **Burahin**, hindi isang **Alisin**.
-- **I-report** (isang bandila), sa mensahe ng sinumang iba. Pumili ng dahilan, magdagdag ng ilang salita kung gusto mo, at i-tap ang **Isumite ang ulat**. Matatanggap ng mga moderator ng iyong komunidad ang isang mensaheng iyon, kasama ang larawan nito kung mayroon, at kung sino ang nagpadala, at wala nang iba pa sa chat. Tingnan ang "Pag-ulat ng problema".
+- **I-report**, sa mensahe ng sinumang iba. Pumili ng dahilan, magdagdag ng ilang salita kung gusto mo, at i-tap ang **Isumite ang ulat**. Matatanggap ng mga moderator ng iyong komunidad ang isang mensaheng iyon, kasama ang larawan nito kung mayroon, at kung sino ang nagpadala, at wala nang iba pa sa chat. Tingnan ang "Pag-ulat ng problema".
 
 Ang dalawa o higit pang mensahe na magkakasunod na binura ng kanilang mga may-akda ay ipinapakita bilang isang linya, tulad ng **3 mensahe ang binura**. Ang dalawa o higit pa na inalis ng isang tagapag-ugnay ay ipinapakita bilang **3 mensahe ang inalis ng convenor**.
 

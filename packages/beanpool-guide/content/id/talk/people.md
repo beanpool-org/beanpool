@@ -4,12 +4,12 @@ title: Orang dan teman
 summary: Cari anggota komunitasmu, tambahkan teman, dan, jika kamu memberi kredit, lihat batas kredit orang dan jamin seseorang.
 related: messages, your-profile, joining, blocking, credit-line, credit-risk, what-the-admins-can-see
 help: Anggota komunitasmu dan teman-temanmu. Ketuk seseorang untuk melihat profilnya, atau ketuk 💬 di samping anggota untuk mengirim pesan.
-source-hash: 900b58b2585806ae
+source-hash: 04ef15bab79d0f23
 ---
 
 ## Menemukan orang
 
-Ketuk **Obrolan**, lalu **Orang**. Di aplikasi web, ketuk **Orang** pada deretan tab. Terdapat tiga tombol:
+Ketuk **Obrolan**, lalu **Orang**, di ponsel dan di aplikasi web. Di layar lebar, aplikasi web juga memiliki **Orang** di menu sampingnya. Terdapat tiga tombol:
 
 - **Teman:** orang-orang yang telah kamu tambahkan.
 - **Komunitas:** setiap anggota. Cari berdasarkan nama. Di ponsel, urutkan berdasarkan **Terbaru**, **Nama**, **Teman**, **Tepercaya**, atau **Aktif**. Pada komunitas global, daftar ini menampilkan anggota yang paling dekat dengan wilayahmu: ketik setidaknya 2 huruf dari nama untuk menemukan orang lain.

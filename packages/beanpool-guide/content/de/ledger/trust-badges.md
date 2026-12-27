@@ -3,7 +3,7 @@ slug: trust-badges
 title: Vertrauensstufen
 summary: Neuling, Bewohner, Verwalter und Ältester. Was sie bedeuten und warum sie nichts freischalten.
 related: credit-line, trading-partner-limit, your-profile, how-it-works
-source-hash: 02666fe9d2a39450
+source-hash: adb2e88c9f9a3f59
 ---
 
 ## Was sie sind
@@ -31,7 +31,7 @@ Was dein Vertrauen jedoch ändert, ist, wie weit dein Kreditrahmen ins Minus geh
 - **Woraus deine Vertrauenspunkte entstehen:** wie viel du im Markt getauscht hast, mit wie vielen Menschen, und deine Bewertungen.
 - Auf Beiträgen und Profilen neben dem Namen jedes Mitglieds.
 
-Auf dem Smartphone kann der Filter **Vertrauen** im Markt nur Beiträge von Mitgliedern mit einem bestimmten Abzeichen oder höher anzeigen, nur **Neulinge** oder nur **Gründer**, die noch nicht gehandelt haben. In der Web-App zeigt **🌱 Neue Mitglieder** Beiträge von Mitgliedern an, die noch keinen Handel abgeschlossen haben.
+Abzeichen filtern den Markt nicht. Tippe auf dem Smartphone und in der Web-App auf **Mehr** und schalte **Neue Mitglieder** ein, um Beiträge von Mitgliedern zu sehen, die noch nicht gehandelt haben.
 
 ## Admins und Abzeichen
 

@@ -1,12 +1,14 @@
 ---
 slug: circulation-fee
-title: Dolaşım ücreti
+title: Aylık ücret
 summary: Fasulyelerin dolaşımda kalması için büyük bakiyelerden alınan küçük bir aylık ücret. İlk 200 ücretsizdir.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: d9172352db88cb24
+source-hash: 9190c817e37687c0
 ---
 
 ## Neden
+
+Ortak Alan panelinde adı **Dolaşım Ücretleri** olarak geçer.
 
 Fasulyeler biriktirilmek için değil, kullanılmak içindir. Büyük bakiyelerden alınan küçük bir ücret, fasulyelerin topluluk içinde dolaşmasını sağlar. Herkes için Ortak'a gider.
 
@@ -32,6 +34,8 @@ Sıfırın altındaki bir bakiye hiçbir şey ödemez. Hiç kimse borç için fa
 
 **Defter** sekmesinde, en üstteki kart çubuğunda **+200** noktasını işaretler: **ücret başlar**. 200'den fazlasını tuttuğunuzda sekmelerin altında **Cüzdan** bunu söyler, örneğin "Fasulyelerinizin 400 kısmı 200'ün üzerinde. Bunlara uygulanan küçük bir aylık ücret Ortak'a gider: bu ay yaklaşık 4,50." **Fasulyeleriniz ve kredi limitiniz** için karta dokunun: onun **İki ücret** bölümü her oranı verir.
 
-**Cüzdan** sekmesinde **Aylık ücret** kutusu bu ay yaklaşık ne kadar ödeyeceğinizi gösterir. Yalnızca fasulyeniz varken görünür. 1.000 fasulyenin üzerinde kehribar rengine döner ve bir kısmını harcamanızı önerir. Telefonda üzerine dokunarak ücreti açıklayan **Sistem Dolaşımı** penceresini açabilirsiniz.
+**Cüzdan** sekmesinde **Aylık ücret** kutusu bu ay yaklaşık ne kadar ödeyeceğinizi gösterir. Yalnızca fasulyeniz varken görünür. 1.000 fasulyenin üzerinde kehribar rengine döner ve bir kısmını harcamanızı önerir. Telefonda üzerine dokunarak ücret hakkında daha fazlasını okuyabilirsiniz.
+
+Bir yönetici kredi limitinizi dondurduysa ne çubuk ne de dokunulacak bir kart vardır ve **Cüzdan** bu cümleleri sekmelerin altında göstermez. **Aylık ücret** kutusu yine de yaklaşık ne kadar ödeyeceğinizi gösterir.
 
 Tatil Modu ücreti duraklatmaz.

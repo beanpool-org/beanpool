@@ -4,7 +4,7 @@ title: الإشعارات
 summary: اختر التنبيهات التي تصل إلى هاتفك أو متصفحك، وموعد تذكيرك بالفعاليات.
 related: mute, messages, my-deals, events, holiday-mode, the-top-bar, communities
 help: اختر التنبيهات التي تصل إليك، وموعد تذكيرك بالفعاليات.
-source-hash: c6705c8c503941e0
+source-hash: 500da2fc28b078f5
 ---
 
 ## اختيار تنبيهاتك

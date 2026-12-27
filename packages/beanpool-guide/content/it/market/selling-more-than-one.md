@@ -3,7 +3,7 @@ slug: selling-more-than-one
 title: Vendere più di uno
 summary: Dai a un'Offerta un prezzo unitario, indica quanti ne hai e aggiungi un prezzo per tutti. Come chi compra sceglie una quantità e come cambia il conteggio quando gli accordi iniziano, finiscono o vengono annullati.
 related: posting, a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, browsing-the-market
-source-hash: 4f612d292f73d833
+source-hash: c1b21439cee09436
 ---
 
 ## Quando usarlo
@@ -32,7 +32,7 @@ Una riga sotto l'ultima casella ti dice a che punto sei:
 - Un buon prezzo, inferiore o uguale a quello uno a uno: **Tutti i 20 per 5.500 fagioli. Uno a uno fanno 6.000.**
 - Più che comprarli uno a uno: **Uno a uno, 20 fanno 6.000 fagioli. Il prezzo per tutti non può essere più alto.** Il post viene rifiutato finché non lo abbassi.
 
-Sotto il prezzo, l'app mostra cosa ricevi dopo la commissione di mercato dell'1,5%, per uno e per tutti: **L'1,5% va alla comunità. Ricevi 295,50 fagioli per ciascuno, o 5.417,50 fagioli per tutti.** Un post gratuito non ha un prezzo per tutti, e un prezzo per tutti vale per 2 o più articoli.
+Sotto il prezzo, l'app mostra cosa ricevi dopo la commissione di mercato dell'1,5%, per uno e per tutti: **Dopo la tariffa di mercato del 1,5% ricevi 295,50 fagioli per ciascuno, o 5.417,50 fagioli per tutti.** Una versione più vecchia dell'app per telefono lo dice con altre parole. Un post gratuito non ha un prezzo per tutti, e un prezzo per tutti vale per 2 o più articoli.
 
 Se avevi già scritto il prezzo intero come **Totale** e poi scegli **Cadauno**, quella cifra passa nella casella per tutti, e la casella per uno resta vuota perché tu la compili.
 
@@ -40,7 +40,7 @@ Il resto del modulo è come per qualsiasi Offerta: almeno una foto, i tag, un lu
 
 ## Cosa vede chi compra
 
-Su una scheda, la riga dice **300 fagioli cadauno · restano 20 · o tutti per 5.500**. Su una scheda piccola, il prezzo sta alla fine della riga come **300 🫘 cadauno**, con **restano 20 · o tutti per 5.500 🫘** sotto il titolo, e un riquadro mostra **RESTANO 20**. Uno gratuito dice **Gratuito** con **restano 20** sotto. Nel post stesso, il riquadro del prezzo mostra il prezzo per uno, quanti ne restano e **o tutti i 20 per 5.500 fagioli**.
+Su una scheda, la riga dice **300 fagioli cadauno · restano 20 · o tutti per 5.500**. Su una scheda piccola, il prezzo sta alla fine della riga come **300 fagioli cadauno**, con **restano 20 · o tutti per 5.500 fagioli** sotto il titolo (una versione più vecchia dell'app per telefono disegna un fagiolo al posto della parola), e un riquadro mostra **RESTANO 20**. Uno gratuito dice **Gratuito** con **restano 20** sotto. Nel post stesso, il riquadro del prezzo mostra il prezzo per uno, quanti ne restano e **o tutti i 20 per 5.500 fagioli**.
 
 Il prezzo per tutti vale esattamente per quel numero. Si vede solo finché ci sono ancora tutti:
 
@@ -57,7 +57,7 @@ Apri l'Offerta e tocca **🤝 Accetta Offerta**. Una finestra chiede **Quanti ne
 - **Scegli quanti:** usa **−** e **+**, o scrivi il numero. È un numero intero da 1 a quanti ne restano, e la finestra mostra il prezzo per uno e quanti ne restano.
 - **Tutti i 20 per 5.500 fagioli:** si vede solo finché il prezzo per tutti è disponibile, con quanto costa in meno rispetto a uno a uno (nient'altro quando il prezzo è lo stesso). Salire fino a tutti e 20 sceglie questa opzione per te, così nessuno paga 6.000 dove ne vengono offerti 5.500.
 
-Sotto le opzioni, la finestra mostra cosa pagherai e cosa succede a quei fagioli: **3 × 300 = 900 fagioli**, poi **Ora 900 fagioli vanno in garanzia. Rob riceve 886,50 quando li sblocchi (l'1,5% va alla comunità).** Per tutti: **Tutti i 20 per 5.500 fagioli**, e **Ora 5.500 fagioli vanno in garanzia. Rob riceve 5.417,50 quando li sblocchi (l'1,5% va alla comunità).**
+Sotto le opzioni, la finestra mostra cosa pagherai e cosa succede a quei fagioli: **3 × 300 = 900 fagioli**, poi **900 fagioli vanno ora in garanzia. Rob riceve 886,50 quando li sblocchi. La tariffa di mercato del 1,5% va ai Beni comuni.** Per tutti: **Tutti i 20 per 5.500 fagioli**, e **5.500 fagioli vanno ora in garanzia. Rob riceve 5.417,50 quando li sblocchi. La tariffa di mercato del 1,5% va ai Beni comuni.** Una versione più vecchia dell'app per telefono lo dice con altre parole.
 
 Tocca **Conferma**. Vengono vincolati esattamente i fagioli mostrati, e nello stesso passaggio quegli articoli escono dal conteggio, così nessun altro può prenderli. Non c'è da aspettare che chi vende dica di sì, e non c'è modo di chiedere prima e accordarsi dopo. Come per qualsiasi Offerta, puoi avere un solo accordo alla volta sullo stesso post.
 

@@ -3,7 +3,7 @@ slug: beans-and-the-global-community
 title: Munggo at pandaigdigang komunidad
 summary: Para saan ang pandaigdigang komunidad, isang komunidad sa marami, at ano ang makikita roon: ang marker na 🏘️ Komunidad, ang halimbawang komunidad na Example Valley, bakit naghihintay ang Munggo roon, at paano magsimula o humanap ng lokal na komunidad.
 related: finding-a-community, how-it-works, joining, communities, your-balance, decisions
-source-hash: 55de617338c84bd8
+source-hash: 0d235f6fbf279f35
 ---
 
 ## Para saan ang pandaigdigang komunidad
@@ -31,7 +31,7 @@ Ang isang lokal na komunidad ay nagdaragdag ng talaan kung sino ang tumulong kan
 Ang ilang bahagi ng BeanPool ay naninirahan sa isang lokal na komunidad:
 
 - Munggo at ang iyong Talaan;
-- mga deal, kung saan ligtas na itinatabi ang mga munggo hanggang sa matapos ang gawain;
+- mga deal, kung saan hawak sa tiwala ang mga munggo hanggang sa matapos ang gawain;
 - mga negosyo, at ang pinagsasaluhang munggo ng Komun;
 - Mga Desisyon, ang mga botohan na nagbubuklod sa isang komunidad;
 - mga imbitasyon.
@@ -55,7 +55,7 @@ Ipinapakita ng mga screen na may marker ang **Lambak ng Halimbawa**: isang katha
 
 - **Talaan:** isang halimbawang miyembro na may 85 munggo, puwang para gumastos hanggang sa −200, isang trust badge, at ilang kamakailang kalakalan, tulad ng tinapay, isang oras ng paghahalaman at ilang punla.
 - **Komun:** ang Example Valley Bakery, isang negosyo na pinangangalagaan ng mga miyembro nito, at isang Desisyon: isang compost bay, na binayaran mula sa pinagsasaluhang munggo ng Komun.
-- **Mga kasunduan mo,** sa Merkado: tatlong halimbawang deal: isa na naghihintay sa iyo, isa kung saan ligtas na nakatabi ang munggo, at isa na tapos na.
+- **Mga kasunduan mo,** sa Merkado: tatlong halimbawang deal: isa na naghihintay sa iyo, isa kung saan hawak sa tiwala ang munggo, at isa na tapos na.
 
 Walang sinuman sa Example Valley ang may pangalan. Makikita mo ang "isang kapitbahay", "ang Komun" o "ang Example Valley Bakery". Walang totoo rito, at wala rito ang sa iyo.
 

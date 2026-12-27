@@ -3,7 +3,7 @@ slug: your-12-words
 title: كلماتك الـ 12
 summary: الكلمات الـ 12 هي مفتاح حسابك. لماذا هي مهمة، وأين تجدها، وكيف تحافظ عليها بأمان، وإضافة تسجيل دخول كطريقة ثانية للوصول.
 related: recovery, joining, communities, faq
-source-hash: 3128703acde3849f
+source-hash: ecc6f7737daaccbe
 ---
 
 ## أهميتها

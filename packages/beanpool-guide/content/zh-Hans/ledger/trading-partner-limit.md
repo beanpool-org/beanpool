@@ -3,7 +3,7 @@ slug: trading-partner-limit
 title: 500 豆伙伴限额
 summary: 为什么与多人进行交易比与单一对象大量交易更能建立社区信任。
 related: credit-line, trust-badges, decisions, how-it-works
-source-hash: 832590eb930c9b0a
+source-hash: b11e8bdc6a07da9f
 ---
 
 ## 限制的内容

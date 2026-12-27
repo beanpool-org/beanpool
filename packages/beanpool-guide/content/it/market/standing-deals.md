@@ -3,7 +3,7 @@ slug: standing-deals
 title: Accordi ricorrenti
 summary: Pagare qualcosa a settimana o a mese. Ogni settimana o mese si paga quando inizia, nulla viene bloccato e ognuno di voi può interromperlo.
 related: a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, posting, credit-line, holiday-mode, notifications, bills
-source-hash: 25b552b9f17d782c
+source-hash: be27c7a5c40d2f97
 ---
 
 ## Cos'è un accordo ricorrente
@@ -18,7 +18,7 @@ In questa pagina si usano due nomi. **Chi paga** è la persona che paga: chi acc
 
 Un accordo singolo vincola i fagioli di chi paga finché il lavoro non è concluso. Un accordo ricorrente non vincola nulla. Ogni settimana o mese viene **pagato quando inizia**, come un affitto pagato in anticipo, quindi chi fornisce ha i fagioli prima del lavoro.
 
-- In un accordo ricorrente non ci sono **Sblocca fagioli**, **Annulla vincolo di garanzia** né **Trattieni**. Non c'è nulla di vincolato da sbloccare, quindi nessuno deve toccare un pulsante ogni mese.
+- In un accordo ricorrente non ci sono **Sblocca fagioli**, **Annulla accordo** né **Trattieni**. Non c'è nulla di vincolato da sbloccare, quindi nessuno deve toccare un pulsante ogni mese.
 - La commissione di mercato dell'1,5% viene tolta da ciò che riceve chi fornisce, come in qualsiasi accordo, e va ai Beni comuni della tua comunità.
 - Un pagamento è definitivo. Se paghi per un mese e non ricevi nulla, al massimo perdi quel mese, perché puoi fermare il resto con un tocco. L'app non può riprendersi un mese pagato e, senza nulla di vincolato, non c'è niente che un amministratore possa dirimere. Vedi "Se un accordo va storto".
 
@@ -38,7 +38,7 @@ Se non hai il margine per pagare il primo periodo, il pulsante **Accetta** è in
 ## Aiutare con una Richiesta
 
 - Su una Richiesta con prezzo a settimana o al mese, tocca **Posso farlo io** come per qualsiasi Richiesta. Non ti viene chiesto per quante settimane o mesi. Ti offri di aiutare, e chi ha pubblicato la Richiesta sceglie quanto dura.
-- Chi ha pubblicato la Richiesta vede la tua richiesta e tocca **Approva e impegna** (nell'app web, **Approva e vincola**, anche se in un accordo ricorrente nulla viene vincolato). Dalla sua parte si apre la stessa schermata **Accettare questo accordo?**, e lì tocca **Accetta e paga**.
+- Chi ha pubblicato la Richiesta vede la tua richiesta e tocca **Approva e trattiene in garanzia** (una versione più vecchia dell'app per telefono dice **Approva e impegna**; anche se in un accordo ricorrente nulla viene vincolato). Dalla sua parte si apre la stessa schermata **Accettare questo accordo?**, e lì tocca **Accetta e paga**.
 - Chi ha pubblicato la Richiesta è chi paga. Ti paga subito il primo periodo, e ciascuno dei successivi al suo inizio.
 
 ## Cosa vede ciascuno di voi
@@ -169,7 +169,7 @@ Prima di pubblicare un prezzo settimanale o mensile, valuta quanto chi paga può
 - **200 fagioli a settimana sono circa 5 ore di lavoro** che chi paga deve vendere ad altri membri, ogni settimana, per tutta la durata dell'accordo: 10.400 fagioli all'anno. Per restare con 200 dopo la commissione dell'1,5% sulle proprie vendite, deve venderne circa 203.
 - **Una linea di credito copre qualche settimana, una volta sola.** Non è un reddito: i fagioli spesi da essa non ci sono più finché non vengono guadagnati di nuovo. Conta solo la parte aperta, e **Accetta** è in grigio finché non basta a pagare la prima settimana o il primo mese. Il credito che altri hanno dato a chi paga si apre con la sua prima Offerta. Ciò che ha guadagnato si apre con le sue Offerte attive: un'Offerta attiva ne apre i primi 200, cioè una settimana a 200. La soglia nota di un membro confermato, 1.000 fagioli a meno che la tua comunità non abbia scelto un altro importo, equivale a 5 settimane. La linea più profonda, 2.000 fagioli a meno che la tua comunità non abbia scelto di più, equivale a 10 settimane. Vedi "Linea di credito".
 - **Pagare una sola persona costruisce poco credito.** Gli scambi con una singola persona contano per la fiducia solo fino a 500 fagioli. Vedi "Limite di 500 fagioli per partner".
-- **Anche chi fornisce deve spenderli.** A 200 a settimana chi fornisce riceve 197 (3 vanno ai Beni comuni), oltre 10.000 fagioli all'anno da spendere nella comunità. Sui fagioli posseduti oltre 200 si paga la tassa di circolazione mensile, sulla parte eccedente. Vedi "Tassa di circolazione".
+- **Anche chi fornisce deve spenderli.** A 200 a settimana chi fornisce riceve 197 (3 vanno ai Beni comuni), oltre 10.000 fagioli all'anno da spendere nella comunità. Sui fagioli posseduti oltre 200 si paga la commissione mensile, sulla parte eccedente. Vedi "Commissione mensile".
 
 Quindi metti sul post i fagioli che puoi spendere e che chi paga può davvero guadagnare, diciamo 50 o 100 a settimana, e sistemate il resto tra voi fuori da BeanPool. Scrivilo nella descrizione, con parole tue. Riserva l'abbassamento di un periodo alla settimana storta occasionale, non a ogni settimana: ripara una settimana, e solo il prezzo sul post fa funzionare l'accordo settimana dopo settimana.
 

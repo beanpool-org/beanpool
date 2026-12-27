@@ -67,7 +67,7 @@
       },
       "summary": {
         "text": "Decisiones y votación, frijoles compartidos, tus grupos, emprendimientos y custodios, y Conocimiento local en Aprender. Las encuestas y eventos también están aquí; los hallas en el Mercado.",
-        "sourceHash": "a3c8efef442da129"
+        "sourceHash": "4c18123741017999"
       }
     },
     "ledger": {
@@ -76,8 +76,8 @@
         "sourceHash": "ee69eb4afc76aae0"
       },
       "summary": {
-        "text": "Tu saldo, tu línea de crédito, el crédito que te dieron, regalos, insignias de confianza, el límite por socio comercial y la cuota de circulación.",
-        "sourceHash": "0679e50652aea260"
+        "text": "Tu saldo, tu línea de crédito, el crédito que te dieron, regalos, insignias de confianza, el límite por socio comercial y la cuota mensual.",
+        "sourceHash": "b9d005994c3e407c"
       }
     },
     "settings": {
@@ -519,7 +519,7 @@
       },
       "summary": {
         "text": "Iniciativas compartidas con frijoles propios: encuentra una, apóyala o inicia la tuya.",
-        "sourceHash": "8302886bb796749e"
+        "sourceHash": "93f5b276d29a9a3d"
       }
     },
     "keepers": {
@@ -539,7 +539,7 @@
       },
       "summary": {
         "text": "Los frijoles compartidos de tu comunidad: de dónde vienen y cómo se usan.",
-        "sourceHash": "aaf9158560e5d6aa"
+        "sourceHash": "7617235a393ec01d"
       }
     },
     "your-balance": {
@@ -549,7 +549,7 @@
       },
       "summary": {
         "text": "Cuántos frijoles tienes, qué está retenido, cada intercambio y regalo, y quién puede ver tu saldo.",
-        "sourceHash": "f5611dc44bab8855"
+        "sourceHash": "a5d194bb67f8e628"
       },
       "help": {
         "text": "Tus frijoles: lo que tienes, lo retenido en tratos y cada intercambio y regalo. Todos comienzan en cero.",
@@ -573,7 +573,7 @@
       },
       "summary": {
         "text": "Envía frijoles a alguien, sin ningún intercambio de por medio.",
-        "sourceHash": "7eaddf0c6cd54a04"
+        "sourceHash": "3264f9ef49e9b4d9"
       }
     },
     "trust-badges": {
@@ -598,12 +598,12 @@
     },
     "circulation-fee": {
       "title": {
-        "text": "La cuota de circulación",
-        "sourceHash": "e237d280aa62b186"
+        "text": "La cuota mensual",
+        "sourceHash": "878fd5ac843eb105"
       },
       "summary": {
         "text": "Una pequeña cuota mensual sobre saldos altos para que los frijoles circulen. Los primeros 200 están exentos.",
-        "sourceHash": "c9efbe6aa5cb9873"
+        "sourceHash": "edfe490a2e42a16a"
       }
     },
     "privacy": {
@@ -723,7 +723,7 @@
       },
       "summary": {
         "text": "Cierra sesión en este teléfono o elimina tu cuenta definitivamente, y qué ocurre con tus frijoles.",
-        "sourceHash": "d28cb71428dd6615"
+        "sourceHash": "b012c3f160034f4b"
       }
     },
     "recovery": {

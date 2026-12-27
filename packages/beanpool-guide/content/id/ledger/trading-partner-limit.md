@@ -3,7 +3,7 @@ slug: trading-partner-limit
 title: Batas mitra 500 kacang
 summary: Mengapa bertransaksi dengan banyak orang membangun kepercayaan lebih besar daripada bertransaksi banyak hanya dengan satu orang.
 related: credit-line, trust-badges, decisions, how-it-works
-source-hash: 832590eb930c9b0a
+source-hash: b11e8bdc6a07da9f
 ---
 
 ## Apa yang dibatasi

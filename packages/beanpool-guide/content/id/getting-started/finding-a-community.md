@@ -3,7 +3,7 @@ slug: finding-a-community
 title: Menemukan komunitas di dekatmu
 summary: Dari komunitas global, temukan komunitas di dekatmu dan minta bergabung, dapatkan kabar saat ada yang baru dibuka, atau buat sendiri.
 related: joining, home, communities, beans-and-the-global-community, near-you, recovery
-source-hash: 6078ea7696e69fac
+source-hash: 4e6fd6968c6d9a2d
 ---
 
 ## Mengapa komunitas lokal
@@ -129,7 +129,7 @@ Saat sebuah komunitas yang tercantum dimulai dalam radius sekitar 25 km, semua o
 
 Orang dapat meminta bergabung dengan komunitasmu dari komunitas global, atau dari layar pertama aplikasi ponsel dengan alamat komunitasmu. Saat seseorang meminta, pemilik dan admin mendapat notifikasi (**Seseorang meminta bergabung ke komunitasmu.**) dan hitungan di **Beranda** di bawah **Membutuhkanmu** (**2 orang meminta bergabung**). Di komunitas yang membolehkan anggota mana pun mengundang, anggota yang mengaktifkan **Permintaan bergabung** di bawah **Preferensi Notifikasi** juga diberi tahu, dan jika tidak ada yang menjawab dalam 3 hari, hitungan itu ditampilkan kepada setiap anggota di **Beranda** agar seseorang bisa menyambut mereka.
 
-Notifikasi membuka aplikasi ponsel. Mengetuk baris itu membuka **Orang**, lalu **Undangan**, di aplikasi mana pun yang sedang kamu pakai. Untuk ke sana sendiri, ketuk **Obrolan**, lalu **Orang**, lalu **Undangan** di aplikasi ponsel, atau buka **Orang**, lalu **Undangan** di aplikasi web. Permintaan dicantumkan di bawah **Ingin bergabung**, beserta nama mereka, kata-kata mereka, dan dari mana mereka berasal, dengan dua tombol yang sama di kedua aplikasi.
+Notifikasi membuka aplikasi ponsel. Mengetuk baris itu membuka **Orang**, lalu **Undangan**, di aplikasi mana pun yang sedang kamu pakai. Untuk ke sana sendiri, ketuk **Obrolan**, lalu **Orang**, lalu **Undangan**, di kedua aplikasi. Permintaan dicantumkan di bawah **Ingin bergabung**, beserta nama mereka, kata-kata mereka, dan dari mana mereka berasal, dengan dua tombol yang sama di kedua aplikasi.
 
 - **Undang:** membuat undangan yang hanya dapat digunakan oleh akun mereka. Aplikasi mereka menemukannya dengan sendirinya, dan mereka bergabung dengan satu ketukan.
 - **Nanti saja:** mereka tidak diberi tahu. Mereka tetap melihat pesan "belum ada jawaban", dan tidak dapat meminta lagi selama 30 hari.

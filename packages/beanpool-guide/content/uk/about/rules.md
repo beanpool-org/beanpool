@@ -3,7 +3,7 @@ slug: rules
 title: Правила та прийняття рішень
 summary: Голосування, явка, таємне голосування, хто має право голосу, призупинення, вилучення учасника, малі спільноти, доглядачі, координатори та головні координатори.
 related: decisions, proposing-a-decision, polls, keepers, groups, people
-source-hash: bae1cf96508788d8
+source-hash: 15ab2ff449fcc8fe
 ---
 
 ## Два способи запитати спільноту

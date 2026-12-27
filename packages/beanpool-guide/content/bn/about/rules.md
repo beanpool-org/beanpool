@@ -3,7 +3,7 @@ slug: rules
 title: নিয়ম ও সিদ্ধান্ত যেভাবে হয়
 summary: ভোটদান, উপস্থিতি, গোপন ব্যালট, কারা ভোট দিতে পারবেন, স্থগিতাদেশ, সদস্য অপসারণ, ছোট কমিউনিটি, রক্ষক এবং আহ্বায়ক ও প্রধান আহ্বায়ক।
 related: decisions, proposing-a-decision, polls, keepers, groups, people
-source-hash: bae1cf96508788d8
+source-hash: 15ab2ff449fcc8fe
 ---
 
 ## সম্প্রদায়কে জিজ্ঞাসা করার দুটি উপায়

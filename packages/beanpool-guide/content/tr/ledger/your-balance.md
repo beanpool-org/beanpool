@@ -4,7 +4,7 @@ title: Bakiyeniz ve geçmişiniz
 summary: Kaç fasulyeniz var, ne kadarı bekletiliyor, her takas ve hediye, ve bakiyenizi kimlerin görebileceği.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: Fasulyeleriniz: Sahip olduklarınız, takasta tutulanlar, her takas ve hediye. Herkes sıfırdan başlar.
-source-hash: 37384dacdaea39e0
+source-hash: 5d526b4d7dedf8d5
 ---
 
 ## Açma
@@ -20,7 +20,7 @@ Defter, **Cüzdan** sekmesinde açılır. İkinci sekmesi **Seviyeler** (güveni
 - **Ortak Alan:** topluluğunuzun paylaşılan havuzu.
 - **Kredi limiti:** sıfırın ne kadar altına inebileceğiniz, bir rakam olarak: 500, −500'e kadar inebileceğiniz anlamına gelir. Ayrıca bunun yaklaşık ne kadar yardım ettiği de yazar; saati 40 fasulyeden. "Kredi limitiniz" bölümüne bakın.
 - Varsa, devam eden anlaşmalarda tutulan fasulyelerinizin kaç tane olduğu. **Anlaşmaların** ekranını bu anlaşmaların bulunduğu **Devam Ediyor** bölümünde açmak için ona dokunun. Web'de bu, **Güvencede tutuluyor** kutusudur.
-- **Aylık ücret:** fasulye tuttuğunuzda görünür. "Dolaşım ücreti" bölümüne bakın.
+- **Aylık ücret:** fasulye tuttuğunuzda görünür. "Aylık ücret" bölümüne bakın.
 - **Proje taahhütleri:** varsa projelere taahhüt ettiğiniz fasulyeler.
 - **Fasulye Gönder:** hediye gönderin. "Hediye gönderme" bölümüne bakın.
 
@@ -38,4 +38,4 @@ Listede henüz arama veya filtreler bulunmamaktadır.
 
 ## ⓘ düğmeleri
 
-Telefonda bakiyeniz ve kredi limitiniz hakkında kısa bir açıklama için Bakiyeniz yanındaki **ⓘ** işaretine dokunun. Defter'in en üstündeki kart kendini açıklar: telefonda da web'de de ona dokunun, **Fasulyeleriniz ve kredi limitiniz** açılır.
+Telefonda bakiyeniz ve kredi limitiniz hakkında kısa bir açıklama için Bakiyeniz yanındaki **ⓘ** işaretine dokunun. Defter'in en üstündeki kart kendini açıklar: telefonda da web'de de ona dokunun, **Fasulyeleriniz ve kredi limitiniz** açılır. Bir yönetici kredi limitinizi dondurduysa çubuğun yerine bunu söyleyen bir kart gelir ve ona dokunmak bir şey yapmaz.

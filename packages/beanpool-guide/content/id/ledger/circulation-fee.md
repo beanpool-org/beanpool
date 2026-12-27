@@ -1,12 +1,14 @@
 ---
 slug: circulation-fee
-title: Biaya peredaran
+title: Biaya bulanan
 summary: Biaya bulanan kecil untuk saldo besar agar kacang tetap berputar. 200 kacang pertama bebas biaya.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: d9172352db88cb24
+source-hash: 9190c817e37687c0
 ---
 
 ## Mengapa ada biaya ini
+
+Di panel Sarana Bersama, namanya **Biaya Sirkulasi**.
 
 Kacang dibuat untuk digunakan, bukan untuk ditimbun. Biaya kecil pada saldo besar menjaga perputaran kacang di seluruh komunitas. Biaya ini disalurkan ke Sarana Bersama, untuk semua orang.
 
@@ -32,6 +34,8 @@ Biaya bertambah dari hari ke hari dan diambil sedikit demi sedikit, setiap kali 
 
 Di **Buku kas**, kartu di bagian atas menandai **+200** pada bilahnya: **biaya mulai**. Saat kamu memegang lebih dari 200, **Dompet** menyebutkannya di bawah tab, misalnya "400 kacang Anda berada di atas 200. Biaya bulanan kecil atasnya masuk ke Sarana Bersama: sekitar 4,50 bulan ini." Ketuk kartu untuk membuka **Kacang dan batas kredit Anda**: bagian **Dua biaya** memberikan setiap tarifnya.
 
-Di **Dompet**, kotak **Biaya bulanan** menunjukkan kira-kira berapa yang akan kamu bayar bulan ini. Kotak ini hanya muncul saat kamu memegang kacang. Di atas 1.000 kacang warnanya menjadi kuning ambar dan menyarankan membelanjakan sebagian. Di ponsel kamu bisa mengetuknya untuk membuka **Sirkulasi Sistem**, yang menjelaskan biaya ini.
+Di **Dompet**, kotak **Biaya bulanan** menunjukkan kira-kira berapa yang akan kamu bayar bulan ini. Kotak ini hanya muncul saat kamu memegang kacang. Di atas 1.000 kacang warnanya menjadi kuning ambar dan menyarankan membelanjakan sebagian. Di ponsel kamu bisa mengetuknya untuk membaca lebih lanjut tentang biaya ini.
+
+Jika admin telah membekukan batas kreditmu, tidak ada bilah dan tidak ada kartu untuk diketuk, dan **Dompet** tidak menampilkan kalimat-kalimat itu di bawah tab. Kotak **Biaya bulanan** tetap menunjukkan kira-kira berapa yang akan kamu bayar.
 
 Mode Liburan tidak menjeda biaya ini.

@@ -3,7 +3,7 @@ slug: the-top-bar
 title: Barra in alto
 summary: Il fagiolo, le piccole icone che segnalano quando qualcosa richiede attenzione e i pulsanti in alto a destra.
 related: home, the-bean, communities, my-deals, decisions, messages, notifications
-source-hash: 1ee73b439768b273
+source-hash: ac72478518cebac2
 ---
 
 ## Cosa contiene
@@ -14,13 +14,13 @@ Sul telefono, la barra nella parte superiore dello schermo è la stessa in ogni 
 - **Le icone "richiede il tuo intervento":** solo quando qualcosa è in attesa di te.
 - **L'icona ?, l'icona di invito, Impostazioni e la tua foto.**
 
-In un browser web la barra in alto è più semplice. Presenta lo stato della connessione a sinistra, il nome della pagina e il tuo profilo, il **?** e le Impostazioni a destra. Non ha il pannello del fagiolo né l'icona di invito: **Inviti** si trova sotto **Persone**. Le schede sono disposte lungo la parte inferiore, oppure sul lato sinistro su uno schermo ampio.
+In un browser web la barra in alto è più semplice. Presenta lo stato della connessione a sinistra, il nome della pagina e il tuo profilo, il **?**, l'icona di invito e le Impostazioni a destra. Non ha il pannello del fagiolo. Le schede sono disposte lungo la parte inferiore, oppure sul lato sinistro su uno schermo ampio.
 
 Anche la web app ha le icone "richiede il tuo intervento", dove c'è spazio per mostrarle:
 
 - **Su un telefono:** nella barra in alto, tra il nome della pagina e il tuo profilo. Il nome della pagina viene sempre per primo. Dove non c'è spazio per ogni icona, le ultime si raccolgono in **•••**. Dove c'è spazio per meno di un'icona, un piccolo numero mostra quante cose richiedono il tuo intervento. Dove non c'è spazio affatto, non compaiono. Tocca **•••** o il numero per vederle tutte.
 - **Nella scheda Mappa su un telefono:** non compaiono, così non coprono mai **BeanPool** in alto.
-- **Su uno schermo ampio:** in fondo alla barra laterale, sopra lo stato della connessione, il **?** e le Impostazioni.
+- **Su uno schermo ampio:** in fondo alla barra laterale, sopra lo stato della connessione, il **?**, l'icona di invito e le Impostazioni.
 
 ## Il fagiolo
 

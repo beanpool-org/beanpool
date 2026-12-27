@@ -3,7 +3,7 @@ slug: finding-a-community
 title: Paghahanap ng kalapit na komunidad
 summary: Mula sa pandaigdigang komunidad, humanap ng komunidad na malapit sa iyo at humiling na sumali, maabisuhan kapag may nagsimula sa malapit, o magsimula ng sarili.
 related: joining, home, communities, beans-and-the-global-community, near-you, recovery
-source-hash: 6078ea7696e69fac
+source-hash: 4e6fd6968c6d9a2d
 ---
 
 ## Bakit isang lokal na komunidad
@@ -129,7 +129,7 @@ Kapag may nakalistang komunidad na nagsimula sa loob ng mga 25 km, sinasabihan a
 
 Maaaring humiling ang mga tao na sumali sa iyong komunidad mula sa pandaigdigang komunidad, o mula sa unang screen ng app sa telepono gamit ang address ng iyong komunidad. Kapag may humiling, makakatanggap ang mga may-ari at admin ng notification (**May humiling na sumali sa komunidad mo.**) at ng bilang sa **Home** sa ilalim ng **Kailangan ka** (**2 tao ang humiling na sumali**). Sa isang komunidad kung saan maaaring mag-imbita ang sinumang miyembro, inaabisuhan din ang mga miyembrong nag-on ng **Mga kahilingang sumali** sa ilalim ng **Mga Kagustuhan sa Notification**, at kung walang sumagot sa loob ng 3 araw, ipinapakita ang bilang sa bawat miyembro sa **Home** para may sumalubong sa kanila.
 
-Binubuksan ng notification ang app sa telepono. Ang pag-tap sa hanay ay nagbubukas ng **Mga Tao**, pagkatapos ay **Mga Imbitasyon**, sa alinmang app na ginagamit mo. Para pumunta roon nang mag-isa, i-tap ang **Usapan**, pagkatapos ay **Mga Tao**, pagkatapos ay **Mga Imbitasyon** sa app sa telepono, o buksan ang **Mga Tao**, pagkatapos ay **Mga Imbitasyon** sa web app. Nakalista ang mga kahilingan sa ilalim ng **Gustong sumali**, kasama ang kanilang pangalan, kanilang mga salita at kung saan sila nagmula, at ang parehong dalawang button sa parehong app.
+Binubuksan ng notification ang app sa telepono. Ang pag-tap sa hanay ay nagbubukas ng **Mga Tao**, pagkatapos ay **Mga Imbitasyon**, sa alinmang app na ginagamit mo. Para pumunta roon nang mag-isa, i-tap ang **Usapan**, pagkatapos ay **Mga Tao**, pagkatapos ay **Mga Imbitasyon**, sa alinmang app. Nakalista ang mga kahilingan sa ilalim ng **Gustong sumali**, kasama ang kanilang pangalan, kanilang mga salita at kung saan sila nagmula, at ang parehong dalawang button sa parehong app.
 
 - **Imbitahan:** gumagawa ng imbitasyon na ang kanilang account lamang ang maaaring gumamit. Kusa itong nahahanap ng kanilang app, at sumasali sila sa isang tap.
 - **Huwag muna:** hindi sila sinasabihan. Patuloy nilang nakikita ang "wala pang sagot", at hindi makakahiling muli sa loob ng 30 araw.

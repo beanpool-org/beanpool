@@ -4,7 +4,7 @@ title: Recuperare il tuo account
 summary: Ripristina il tuo account su un nuovo telefono e proteggilo con un metodo di accesso collegato.
 related: your-12-words, leaving-or-deleting, communities, faq, key-changed
 help: Come recuperare l'account su un nuovo telefono: le 12 parole o un account di accesso collegato.
-source-hash: 3571caa8330e7a93
+source-hash: 85c7ba0f27adc9e2
 ---
 
 ## Su un nuovo telefono
@@ -221,7 +221,7 @@ Senza le tue 12 parole e senza un account di accesso collegato, un amministrator
 - L'amministratore genera un codice di rinnovo della chiave sul proprio schermo. Se il tuo vecchio telefono ha ancora l'app, riceverà la notifica che un amministratore ha iniziato a trasferire il tuo account.
 - Sul tuo nuovo telefono, apri BeanPool, tocca **Ho già usato BeanPool**, poi **Un amministratore mi ha dato un codice per rinnovare la chiave**. Inquadra il QR sullo schermo dell'amministratore, oppure digita il codice (inizia con RK-) e il nome della tua comunità. In un browser, il link del codice QR apre la stessa schermata; oppure apri l'app web della tua comunità, tocca **Ho già usato BeanPool** (o **Hai già BeanPool?**, dove la pagina mostra invece quello), poi **Un amministratore mi ha dato un codice per rinnovare la chiave**, e scrivi il codice.
 - Il telefono mostra un numero di due cifre e, sotto di esso, l'indirizzo della comunità interrogata. Mostra entrambi all'amministratore: inserirà il numero sul proprio schermo. Il numero garantisce che venga associato il tuo telefono e non quello di qualcun altro che ha visto il codice. **Non ora** interrompe la procedura del numero: il telefono mantiene la posizione e lo stesso codice mostrerà nuovamente lo stesso numero.
-- Se il nuovo telefono non aveva un account BeanPool, mostrerà le 12 parole della tua **nuova** chiave. Trascrivile su carta: le tue vecchie parole non funzioneranno più e il vecchio telefono smetterà definitivamente di funzionare. Un telefono che conteneva già un account (per un'altra comunità) mantiene le 12 parole di quell'account, che ora ripristineranno anche questo account.
+- Se il nuovo telefono non aveva un account BeanPool, mostrerà le 12 parole della tua **nuova** chiave. Trascrivile su carta e spunta **Ho trascritto le mie 12 parole**: le tue vecchie parole non funzioneranno più e il vecchio telefono smetterà definitivamente di funzionare. Puoi andare avanti senza spuntare. Allora l'app te lo chiede di nuovo: ciò che hai detto delle vecchie parole non vale per le nuove, quindi **Come rientrare** può ricomparire in **Home**, e uscendo ti viene ricordato di conservarle prima. Un telefono che conteneva già un account (per un'altra comunità) mantiene le 12 parole di quell'account, che ora ripristineranno anche questo account.
 - Se avevi collegato un account di accesso, il telefono ti chiederà di collegarlo di nuovo in Protezione dell'account: quello precedente proteggeva la vecchia chiave, quindi è stato rimosso.
 - Il tuo elenco privato dei contatti era protetto con la tua vecchia chiave, quindi la nuova chiave non può aprirlo. La tua comunità conserva quel vecchio elenco protetto per un anno: se ritrovi le tue vecchie 12 parole, aprilo da **Contatti** sul telefono. Vedi "I tuoi contatti privati".
 - Le persone con cui chatti vedranno che la tua chiave è cambiata. Di' loro che eri tu e leggi loro il codice in **Il mio codice chiave**, in **Impostazioni** sotto **Protezione dell'account** sul telefono. Vedi "Quando cambia una chiave o un nome".

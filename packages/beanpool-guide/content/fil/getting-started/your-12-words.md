@@ -3,7 +3,7 @@ slug: your-12-words
 title: Iyong 12 salita
 summary: Ang 12 salita ang susi sa iyong account. Bakit mahalaga ang mga ito, saan mahahanap, paano panatilihing ligtas, at pagdaragdag ng sign-in bilang pangalawang paraan pabalik.
 related: recovery, joining, communities, faq
-source-hash: 3128703acde3849f
+source-hash: ecc6f7737daaccbe
 ---
 
 ## Bakit mahalaga ang mga ito

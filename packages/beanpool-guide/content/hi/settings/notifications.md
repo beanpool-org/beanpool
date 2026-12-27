@@ -4,7 +4,7 @@ title: सूचनाएं
 summary: चुनें कि कौन से अलर्ट आपके फ़ोन या ब्राउज़र तक पहुंचें, और कार्यक्रम आपको कब याद दिलाएं।
 related: mute, messages, my-deals, events, holiday-mode, the-top-bar, communities
 help: चुनें कि कौन से अलर्ट आप तक पहुंचें, और कार्यक्रम आपको कब याद दिलाएं।
-source-hash: c6705c8c503941e0
+source-hash: 500da2fc28b078f5
 ---
 
 ## अपने अलर्ट चुनना

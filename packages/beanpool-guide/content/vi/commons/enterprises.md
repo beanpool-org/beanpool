@@ -3,7 +3,7 @@ slug: enterprises
 title: Dự án và sáng kiến chung
 summary: Các dự án chung có quỹ đậu riêng: tìm kiếm, ủng hộ hoặc khởi tạo một dự án.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: ca043d6a7ffc5247
+source-hash: 85ae4dffe71f15d0
 ---
 
 ## Dự án và doanh nghiệp là gì

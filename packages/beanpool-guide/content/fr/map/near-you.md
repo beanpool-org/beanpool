@@ -3,7 +3,7 @@ slug: near-you
 title: Trouver près de chez vous
 summary: Afficher uniquement les annonces à une certaine distance de vous ou d'un lieu choisi.
 related: browsing-the-market, map-pins, pin-locations, events, your-area
-source-hash: f519dd5b8dbe3492
+source-hash: 692ded6c8164867a
 ---
 
 ## Dans l'onglet Marché
@@ -12,7 +12,7 @@ source-hash: f519dd5b8dbe3492
 - **Lieu et rayon** s'ouvre (**Définir l'emplacement et le rayon** dans l'application web). Pour utiliser votre position actuelle, touchez le bouton de la cible. Vous pouvez aussi toucher la carte ou faire glisser le repère pour choisir un autre centre.
 - Choisissez la distance avec le **Rayon de recherche** : de 100 mètres à 50 kilomètres.
 - Touchez **Appliquer**. Le bouton affiche alors la distance, comme **5km**.
-- Pour revenir à l'affichage global, ouvrez-le à nouveau et touchez **Réinitialiser**. Dans l'application web, vous pouvez aussi toucher la croix **✕** sur **Distance**.
+- Pour revenir à l'affichage global, ouvrez-le à nouveau et touchez **Réinitialiser**. Dans l'application web, vous pouvez aussi toucher **Effacer** à côté de **Filtres actifs**, au-dessus de la première publication. Cela désactive aussi vos autres filtres.
 
 Sur le téléphone, les publications sans localisation sont toujours affichées. Dans l'application web, choisir une **Distance** les masque, à l'exception des sondages. Sur la communauté globale, l'application web les exclut également lorsque la liste est centrée près de chez vous (voir ci-dessous).
 

@@ -3,7 +3,7 @@ slug: your-12-words
 title: あなたの12個の単語
 summary: 12個の単語はアカウントの鍵です。その重要性、確認場所、安全な保管方法、復元のバックアップ手段としてサインインを追加する方法を説明します。
 related: recovery, joining, communities, faq
-source-hash: 3128703acde3849f
+source-hash: ecc6f7737daaccbe
 ---
 
 ## なぜ大切なのか

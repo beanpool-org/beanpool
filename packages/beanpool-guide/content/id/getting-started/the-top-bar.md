@@ -3,7 +3,7 @@ slug: the-top-bar
 title: Bilah atas
 summary: Ikon kacang, ikon kecil saat ada hal penting, dan tombol di kanan atas.
 related: home, the-bean, communities, my-deals, decisions, messages, notifications
-source-hash: 1ee73b439768b273
+source-hash: ac72478518cebac2
 ---
 
 ## Apa isinya
@@ -14,13 +14,13 @@ Di ponsel, bilah di bagian atas layar sama pada setiap tab. Dari kiri ke kanan:
 - **Ikon "membutuhkanmu":** hanya muncul saat ada sesuatu yang menunggumu.
 - **Ikon ?, ikon undangan, Pengaturan, dan fotomu.**
 
-Di browser web bilah atas lebih sederhana. Bilah tersebut memiliki status koneksi di sebelah kiri, nama halaman, serta profilmu, tanda **?**, dan Pengaturan di sebelah kanan. Browser web tidak memiliki lembar kacang dan tidak ada ikon undangan: **Undangan** berada di bawah **Orang**. Tab-tab berada di sepanjang bagian bawah, atau di sisi kiri pada layar lebar.
+Di browser web bilah atas lebih sederhana. Bilah tersebut memiliki status koneksi di sebelah kiri, nama halaman, serta profilmu, tanda **?**, ikon undangan, dan Pengaturan di sebelah kanan. Browser web tidak memiliki lembar kacang. Tab-tab berada di sepanjang bagian bawah, atau di sisi kiri pada layar lebar.
 
 Web app juga memiliki ikon-ikon "membutuhkanmu", di tempat yang cukup ruang untuknya:
 
 - **Di ponsel:** di bilah atas, di antara nama halaman dan profilmu. Nama halaman selalu ada lebih dulu. Jika tidak ada cukup ruang untuk setiap ikon, ikon-ikon terakhir dilipat ke dalam **•••**. Jika ruangnya kurang dari satu ikon, angka kecil menunjukkan berapa banyak hal yang membutuhkanmu. Jika tidak ada ruang sama sekali, ikon-ikon itu tidak muncul. Ketuk **•••** atau angka tersebut untuk melihat semuanya.
 - **Di tab Peta pada ponsel:** ikon-ikon itu tidak muncul, sehingga tidak pernah menutupi **BeanPool** di bagian atas.
-- **Di layar lebar:** di bagian bawah bilah samping, di atas status koneksi, tanda **?**, dan Pengaturan.
+- **Di layar lebar:** di bagian bawah bilah samping, di atas status koneksi, tanda **?**, ikon undangan, dan Pengaturan.
 
 ## Ikon kacang
 

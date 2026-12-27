@@ -4,7 +4,7 @@ title: Mga pribadong contact mo
 summary: Isang listahan ng mga contact na ikaw lang ang makakabukas, sa anumang telepono o browser at sa bawat komunidad na kinabibilangan mo. Pagdadala ng mga tao, pag-imbita sa kanila, at kung ano ang nakikita at hindi nakikita ng server ng komunidad mo.
 related: messages, people, blocking, privacy, recovery, leaving-or-deleting
 help: Ang iyong mga pribadong contact. Ikaw lang ang makakabukas ng listahan. Magdala mula sa telepono o contacts file, magdagdag nang mano-mano, o mag-imbita.
-source-hash: 15d39b6f9561da20
+source-hash: 67becbdadf5f8512
 ---
 
 ## Ano ito
@@ -18,7 +18,7 @@ Hindi ito katulad ng Mga Kaibigan. Ang kaibigan ay nasa isang komunidad, at naki
 I-tap ang **Usapan**.
 
 - **Sa telepono:** i-tap ang button ng mga tao sa tabi ng lapis, sa hanay na may search box. Hangga't hindi mo ito ginagamit o isinasara, may linya sa ilalim ng hanay na iyon na nagsasabing **Dalhin ang mga contact mo.**, kasama ang **Mag-import ng mga contact** at ⓘ.
-- **Sa web app:** i-tap ang **👥 Mag-import ng mga contact** sa tabi ng **✉️ Bagong DM**. Magiging **👥 Mga contact** ito kapag may tao ka na sa listahan mo. Sinasabi ng ⓘ sa tabi nito kung paano iniingatan ang listahan.
+- **Sa web app:** i-tap ang button na mga tao sa tabi ng lapis, sa hanay na may search box. **Mag-import ng mga contact** ito hanggang may tao ka na sa listahan mo, pagkatapos ay **Mga contact**. Sinasabi ng ⓘ sa pahinang iyon kung paano iniingatan ang listahan.
 
 Binubuksan din ito ng unang hanay ng **Bagong Mensahe**, sa dalawang app.
 

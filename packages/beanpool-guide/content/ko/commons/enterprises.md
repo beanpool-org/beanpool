@@ -3,7 +3,7 @@ slug: enterprises
 title: 프로젝트 및 기업
 summary: 자체 콩을 보유한 공동 사업: 프로젝트나 기업을 찾고, 후원하거나, 직접 시작해 보세요.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: ca043d6a7ffc5247
+source-hash: 85ae4dffe71f15d0
 ---
 
 ## 정의

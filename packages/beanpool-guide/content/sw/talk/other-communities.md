@@ -4,7 +4,7 @@ title: Watu wa jumuiya nyingine
 summary: Mtumie ujumbe mtu aliye wa jumuiya nyingine. Kadi yako ya anwani, swichi zinazowawezesha watu kukufikia, kumpata mtu kwa jina lake kamili, na kile kila jumuiya inachohifadhi.
 related: messages, contacts, blocking, privacy, communities
 help: Onyesha kadi yako ya anwani, au mtafute mtu kwa jina lake kamili ikiwa amekubali. Ujumbe wake wa kwanza ni ombi: wewe ndiye unayechagua kama utaukubali.
-source-hash: 56dd1696cf5d1a1e
+source-hash: f694e2768b1b6114
 ---
 
 ## Ni nini
@@ -18,7 +18,7 @@ Inafanya kazi tu pale jumuiya zote mbili zinapopokea ujumbe kutoka jumuiya nying
 Kadi yako ya anwani ni msimbo wa QR na kiungo chenye jina lako na jumuiya yako. Yeyote unayemwonyesha anaweza kukutumia ombi moja la ujumbe kutoka jumuiya yake mwenyewe.
 
 - **Kwenye simu:** fungua **Mipangilio**, kisha **Kadi yangu ya anwani**. Gusa **Onyesha kadi yangu**, kisha onyesha msimbo, au gusa **Shiriki kadi yangu** ili kutuma kiungo.
-- **Kwenye programu ya wavuti:** fungua **Gumzo**, kisha **✉️ Ujumbe Mpya wa Moja kwa Moja**, kisha **🌐 Mtu wa jumuiya nyingine**. Gusa **Onyesha kadi yangu**, kisha **Nakili kiungo** au **Shiriki kadi yangu**.
+- **Kwenye programu ya wavuti:** fungua **Gumzo**, kisha **Ujumbe mpya** (penseli), kisha **🌐 Mtu wa jumuiya nyingine**. Gusa **Onyesha kadi yangu**, kisha **Nakili kiungo** au **Shiriki kadi yangu**.
 
 Chini ya kadi kuna swichi: **Watu wa jumuiya nyingine wanaweza kunitumia ombi la ujumbe kwenye simu hii** (kwenye programu ya wavuti, **kwenye kivinjari hiki**). Kila simu au kivinjari unachotumia kina swichi yake. Ikiwa imezimwa, hakuna mtu wa jumuiya nyingine anayeweza kukufikia hapo.
 
@@ -32,7 +32,7 @@ Kisha mtu wa jumuiya nyingine anayeandika jina lako kamili, kama unavyolitumia h
 
 Ikiwa yuko kwenye orodha yako ya anwani, huhitaji kadi: katika **Anwani**, gusa **Tuma ujumbe** kando ya jina lake. Gumzo ulilo nalo naye hufunguka, au, ikiwa hamshiriki jumuiya yoyote, gumzo jipya kati ya jumuiya hizo. Chini ya ujumbe wako wa kwanza inasema **Wataona ujumbe huu ikiwa wanapokea ujumbe kutoka jumuiya nyingine.**
 
-Vinginevyo, katika **Gumzo**, fungua **Ujumbe Mpya** (kitufe cha penseli; kwenye programu ya wavuti **✉️ Ujumbe Mpya wa Moja kwa Moja**), kisha **Mtu wa jumuiya nyingine**.
+Vinginevyo, katika **Gumzo**, fungua **Ujumbe Mpya** (kitufe cha penseli), kisha **Mtu wa jumuiya nyingine**.
 
 - **Kadi yake:** gusa **Changanua kadi** na uelekeze kamera kwenye msimbo wa QR wa kadi yake, au bandika kiungo alichokutumia chini ya **Bandika kiungo cha kadi**, kisha gusa **Soma kadi**. Kwenye programu ya wavuti, **Changanua kadi** huonekana tu pale ambapo kivinjari kinaweza kusoma msimbo wa QR.
 - **Jina lake:** chini ya **Mtu wa jumuiya nyingine**, andika **Anwani ya jumuiya yake**, kisha **Jina lake kamili**, na uguse **Tafuta**. Ni watu waliokubali pekee wanaoweza kupatikana.

@@ -3,7 +3,7 @@ slug: keepers
 title: Pengurus
 summary: Orang-orang yang menjalankan dan bertanggung jawab atas usaha. Cara bergabung, mengajukan keberatan, dan mengundurkan diri.
 related: enterprises, rules, credit-line, commons-fund
-source-hash: da08d42d0c24207b
+source-hash: 7413c0f4e6022597
 ---
 
 ## Apa yang dilakukan pengurus

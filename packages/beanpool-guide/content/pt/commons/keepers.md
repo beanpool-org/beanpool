@@ -3,7 +3,7 @@ slug: keepers
 title: Custódios
 summary: As pessoas que administram um empreendimento e respondem por ele. Como entrar, contestar e sair.
 related: enterprises, rules, credit-line, commons-fund
-source-hash: da08d42d0c24207b
+source-hash: 7413c0f4e6022597
 ---
 
 ## O que faz um custódio

@@ -4,12 +4,12 @@ title: Jinsi jumuiya hii inavyoendeshwa
 summary: Kanuni na mipangilio ya jumuiya yako: nani anaweza kujiunga, maharagwe, maamuzi, maombi ya ujumbe, na usalama.
 related: home, joining, rules, messages, what-the-admins-can-see, credit-risk
 help: Ukurasa huu unaeleza mipangilio kwenye kadi ya jumuiya yako: jinsi watu wanavyojiunga, maharagwe, maombi ya ujumbe, kura na kanuni za usalama.
-source-hash: 8b5467c14a87ad0d
+source-hash: cb066aff72b2c8d8
 ---
 
 ## Jinsi jumuiya hii inavyofanya kazi
 
-Kila jumuiya ya BeanPool huchagua kanuni na mipangilio yake yenyewe. Unaweza kuangalia kanuni za jumuiya yako wakati wowote kwenye Nyumbani, kwenye kadi ya chini kabisa chini ya takwimu, kwa kugusa **Jinsi inavyofanya kazi**, au katika **Mipangilio → Jinsi jumuiya hii inavyofanya kazi**.
+Kila jumuiya ya BeanPool huchagua kanuni na mipangilio yake yenyewe. Unaweza kuangalia kanuni za jumuiya yako wakati wowote kwenye Nyumbani, kwenye kadi ya chini kabisa chini ya takwimu, kwa kugusa **Jinsi jumuiya hii inavyofanya kazi**, au katika **Mipangilio → Jinsi jumuiya hii inavyofanya kazi**.
 
 Hivi ndivyo kila kanuni inavyomaanisha.
 
@@ -29,9 +29,9 @@ Hivi ndivyo kila kanuni inavyomaanisha.
 
 Katika jumuiya yenye Maharagwe ukurasa huu unasema: "Wanaotoa mkopo hapa (wamiliki, wasimamizi na wadhamini) wanaweza kuona salio lako na kikomo chako cha mkopo, na kila kutazama kunarekodiwa." Hakuna cha kuteua. Tazama "Wanachoweza kuona wasimamizi" kwa kile wanachokiona na "Hatari ya mkopo: inatokana na nini".
 
-## Wanachama waliothibitishwa na kiwango cha chini kinachojulikana
+## Kikomo cha mkopo cha wanachama waliothibitishwa
 
-Katika jumuiya ambazo Maharagwe na uthibitishaji wa wanachama vinatumika, **wanachama waliothibitishwa** wanaweza kudaiwa hadi kiasi kilichokubaliwa cha Maharagwe — kiwango cha chini kinachojulikana — wakati wanaendelea kuwa na ofa iliyoorodheshwa. Hili huwapa wanachama ujasiri wa kuanza kufanya biashara tangu siku ya kwanza. Kisha ukurasa unaeleza kile ambacho wasimamizi hukifuatilia: "Wasimamizi pia huweka orodha ya wanachama waliothibitishwa wanaodaiwa zaidi ya nusu ya kikomo chao cha mkopo, au walio na deni ambao hawajauza chochote kwa siku 60", kwa namba za jumuiya yako yenyewe.
+Katika jumuiya ambazo Maharagwe na uthibitishaji wa wanachama vinatumika, **wanachama waliothibitishwa** hupata kikomo cha mkopo cha idadi iliyokubaliwa ya Maharagwe, ambacho wanaweza kukitumia mara wanaposhiriki Ofa moja. Hili huwapa wanachama ujasiri wa kuanza kufanya biashara tangu siku ya kwanza. Kisha ukurasa unaeleza kile ambacho wasimamizi hukifuatilia: "Wasimamizi pia huweka orodha ya wanachama waliothibitishwa wanaodaiwa zaidi ya nusu ya kikomo chao cha mkopo, au walio na deni ambao hawajauza chochote kwa siku 60", kwa namba za jumuiya yako yenyewe.
 
 ## Ujumbe
 

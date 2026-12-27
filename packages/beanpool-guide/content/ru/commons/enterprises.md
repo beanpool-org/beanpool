@@ -3,7 +3,7 @@ slug: enterprises
 title: Проекты и предприятия
 summary: Совместные дела с отдельным балансом бобов: находите, поддерживайте или запускайте свои.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: ca043d6a7ffc5247
+source-hash: 85ae4dffe71f15d0
 ---
 
 ## Что это такое

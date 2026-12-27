@@ -4,12 +4,12 @@ title: Mọi người và bạn bè
 summary: Tìm thành viên trong cộng đồng, kết bạn, và nếu bạn cấp tín dụng, xem hạn mức tín dụng của mọi người và bảo lãnh cho một người.
 related: messages, your-profile, joining, blocking, credit-line, credit-risk, what-the-admins-can-see
 help: Thành viên cộng đồng và bạn bè của bạn. Nhấn vào ai đó để xem hồ sơ, hoặc nhấn 💬 bên cạnh một thành viên để nhắn tin cho họ.
-source-hash: 900b58b2585806ae
+source-hash: 04ef15bab79d0f23
 ---
 
 ## Tìm kiếm mọi người
 
-Nhấn vào **Chat**, sau đó chọn **Mọi người**. Trong ứng dụng web, hãy nhấn vào **Mọi người** trong hàng thẻ. Có ba nút:
+Nhấn vào **Chat**, sau đó chọn **Mọi người**, trên điện thoại và trong ứng dụng web. Trên màn hình rộng, ứng dụng web cũng có **Mọi người** trong menu bên. Có ba nút:
 
 - **Bạn bè:** những người bạn đã thêm.
 - **Cộng đồng:** mọi thành viên. Tìm kiếm theo tên. Trên điện thoại, sắp xếp theo **Mới nhất**, **Tên**, **Bạn bè**, **Được tin cậy** hoặc **Hoạt động**. Trên cộng đồng toàn cầu, ứng dụng hiển thị các thành viên ở gần khu vực của bạn nhất: nhập ít nhất 2 chữ cái trong tên để tìm bất kỳ ai khác.

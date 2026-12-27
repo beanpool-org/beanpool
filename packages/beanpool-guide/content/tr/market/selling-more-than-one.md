@@ -3,7 +3,7 @@ slug: selling-more-than-one
 title: Birden fazla satmak
 summary: Bir Teklif için tane başına fiyat verin, kaç tane olduğunu söyleyin ve hepsi için bir fiyat ekleyin. Alıcının nasıl adet seçtiği ve takaslar başlayıp biterken ya da iptal edilirken sayının nasıl değiştiği.
 related: posting, a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, browsing-the-market
-source-hash: 4f612d292f73d833
+source-hash: c1b21439cee09436
 ---
 
 ## Ne zaman kullanılır
@@ -32,7 +32,7 @@ Son kutunun altındaki bir satır size durumunuzu söyler:
 - İyi bir fiyat, tek tek satıştan az veya aynı: **20 adedin tamamı 5.500 fasulye. Tek tek 6.000 tutar.**
 - Tek tek satın almaktan fazla: **Tek tek 20 adet 6.000 fasulye eder. Hepsi için fiyat bundan yüksek olamaz.** Siz fiyatı düşürene kadar gönderi reddedilir.
 
-Fiyatın altında uygulama, %1,5 pazar ücretinden sonra bir tanesi ve tamamı için ne alacağınızı gösterir: **%1,5 topluluğa gider. Her biri için 295,50 fasulye ya da hepsi için 5.417,50 fasulye alırsın.** Ücretsiz bir gönderinin hepsi için fiyatı olmaz ve hepsi için fiyat 2 veya daha fazla ürün içindir.
+Fiyatın altında uygulama, %1,5 pazar ücretinden sonra bir tanesi ve tamamı için ne alacağınızı gösterir: **%1,5 pazar ücretinden sonra her biri için 295,50 fasulye veya tümü için 5.417,50 fasulye alırsınız.** Eski bir telefon uygulaması aynı şeyi başka sözlerle söyler. Ücretsiz bir gönderinin hepsi için fiyatı olmaz ve hepsi için fiyat 2 veya daha fazla ürün içindir.
 
 Tüm fiyatı zaten **Toplam** olarak yazdıysanız ve ardından **Tanesi** seçeneğini seçerseniz, o rakam hepsi için olan kutuya taşınır ve bir tanesi için olan kutu sizin doldurmanız için boş bırakılır.
 
@@ -40,7 +40,7 @@ Formun geri kalanı her Teklif için olduğu gibidir: en az bir fotoğraf, etike
 
 ## Alıcıların gördükleri
 
-Bir kartta satır **tanesi 300 fasulye · 20 kaldı · ya da hepsi 5.500** şeklinde okunur. Küçük bir kartta fiyat satırın sonunda **tanesi 300 🫘** olarak durur, başlığın altında **20 kaldı · ya da hepsi 5.500 🫘** yazar ve bir kutucukta **20 KALDI** görünür. Ücretsiz olan **Ücretsiz** yazar ve altında **20 kaldı** bulunur. Gönderinin kendisinde fiyat kutusu bir tanesinin fiyatını, kaç tane kaldığını ve **ya da 20 adedin tamamı 5.500 fasulye** bilgisini gösterir.
+Bir kartta satır **tanesi 300 fasulye · 20 kaldı · ya da hepsi 5.500** şeklinde okunur. Küçük bir kartta fiyat satırın sonunda **tanesi 300 fasulye** olarak durur, başlığın altında **20 kaldı · ya da hepsi 5.500 fasulye** yazar (eski bir telefon uygulaması sözcüğün yerine fasulye resmi çizer) ve bir kutucukta **20 KALDI** görünür. Ücretsiz olan **Ücretsiz** yazar ve altında **20 kaldı** bulunur. Gönderinin kendisinde fiyat kutusu bir tanesinin fiyatını, kaç tane kaldığını ve **ya da 20 adedin tamamı 5.500 fasulye** bilgisini gösterir.
 
 Hepsi için fiyat tam olarak o sayı içindir. Yalnızca her biri hâlâ oradayken görünür:
 
@@ -57,7 +57,7 @@ Teklifi açın ve **Teklifi Kabul Et** seçeneğine dokunun. Bir kutu **Kaç tan
 - **Adedi seç:** **−** ve **+** düğmelerini kullanın veya sayıyı yazın. 1 ile kalan sayı arasında bir tam sayıdır ve kutu bir tanesinin fiyatını ve kaç tane kaldığını gösterir.
 - **20 adedin tamamı 5.500 fasulye:** yalnızca hepsi için fiyat sunulurken, tek tek almaktan ne kadar az olduğuyla birlikte gösterilir (fiyat aynıysa başka bir şey yazmaz). 20'nin tamamına çıkmak bu seçeneği sizin için seçer; böylece 5.500 sunulurken kimse 6.000 ödemez.
 
-Seçeneklerin altında kutu ne ödeyeceğinizi ve buna ne olacağını gösterir: **3 × 300 = 900 fasulye**, ardından **900 fasulye şimdi güvencede tutuluyor. Sen serbest bıraktığında Rob 886,50 alır (%1,5 topluluğa gider).** Hepsi için: **20 adedin tamamı 5.500 fasulye** ve **5.500 fasulye şimdi güvencede tutuluyor. Sen serbest bıraktığında Rob 5.417,50 alır (%1,5 topluluğa gider).**
+Seçeneklerin altında kutu ne ödeyeceğinizi ve buna ne olacağını gösterir: **3 × 300 = 900 fasulye**, ardından **900 fasulye şimdi güvenceye alınır. Serbest bıraktığınızda Rob 886,50 alır. %1,5 pazar ücreti Ortak Alan’a gider.** Hepsi için: **20 adedin tamamı 5.500 fasulye** ve **5.500 fasulye şimdi güvenceye alınır. Serbest bıraktığınızda Rob 5.417,50 alır. %1,5 pazar ücreti Ortak Alan’a gider.** Eski bir telefon uygulaması aynı şeyi başka sözlerle söyler.
 
 **Onayla** seçeneğine dokunun. Tam olarak gösterilen Fasulyeler güvencede tutulur ve aynı adımda o ürünler adetten düşer, böylece başka kimse onları alamaz. Satıcının evet demesini beklemek yoktur ve önce sorup sonra anlaşmanın bir yolu da yoktur. Her Teklifte olduğu gibi, aynı gönderide aynı anda tek bir anlaşmanız olabilir.
 

@@ -3,42 +3,48 @@ slug: leaving-or-deleting
 title: Sair ou excluir sua conta
 summary: Saia deste celular ou exclua sua conta em definitivo, e veja o que acontece com seus feijões.
 related: recovery, communities, holiday-mode, your-12-words
-source-hash: e973cebb2a5a92e7
+source-hash: 0b1f70ae4317fe59
 ---
 
 ## Duas opções
 
-Abra as **Configurações** e toque em **Exclusão de conta e desconexão**, na parte inferior. Você pode:
+Abra as **Configurações**. Na parte inferior, em **Leaving**, você pode:
 
-- **Remover apenas deste aparelho:** desconecta este celular. Sua conta permanece na sua comunidade. Você pode voltar com suas 12 palavras ou com uma conta de login vinculada.
-- **Excluir conta permanentemente:** exclui sua conta nesta comunidade de vez. O celular mantém sua chave para as outras comunidades.
+- **Sign out of this phone** (no app web, **Sign out of this browser**): sua conta sai deste celular e permanece na sua comunidade. Você pode voltar com suas 12 palavras ou com uma conta de login vinculada.
+- **Delete my account:** exclui sua conta nesta comunidade de vez. O celular mantém sua chave para as outras comunidades.
 
 Vai se ausentar por um tempo? O Modo férias pode ser o que você procura. Veja "Ausentar-se".
 
-## Desconectando deste celular
+## Saindo da conta
 
-- Toque em **Sair (somente deste aparelho)**.
-- Digite **WIPE** e toque em **Confirmar saída**.
-- Passe pela verificação da tela de bloqueio do seu celular e toque em **Sair** para confirmar.
+Toque em **Sign out of this phone**. O app primeiro verifica se você tem uma forma de voltar à sua conta: suas 12 palavras guardadas, ou uma conta de login vinculada. Ele nunca impede você de sair.
 
-No app web, toque em **Sair (somente deste aparelho)** e, em seguida, em **Confirmar saída**. Não há a palavra **WIPE** para digitar nem etapa de tela de bloqueio.
+- **Você tem uma forma de voltar.** O app diz como você volta. Toque em **Sign out**.
+- **Você não disse que guardou suas 12 palavras, e nenhuma conta de login está vinculada.** O app diz **Keep your 12 words first**. Toque em **Mostrar minhas 12 palavras** e anote-as, ou toque em **Ainda tenho minhas 12 palavras** se você as tiver.
+- **Este celular não tem cópia das suas 12 palavras, e nenhuma conta de login está vinculada.** O app diz **Keep a way back in first**. Toque em **Conectar um login**, onde sua comunidade aceitar, ou toque em **Ainda tenho minhas 12 palavras** se as tiver no papel.
+- **Para sair sem uma forma de voltar,** toque em **Sign out without them** (ou **Sair mesmo assim**) e depois em **Sair mesmo assim**. Você não conseguirá voltar por conta própria. Teria de pedir aos administradores da sua comunidade, e eles podem não conseguir ajudar.
 
-Sua conta e todas as comunidades que você salvou são removidas deste celular. O mesmo acontece com os links para o Instagram ou TikTok que você criou para seus canais, e com o que você marcou com estrela em **Para Você**. No app de celular, sua comunidade mantém suas estrelas com sua conta, para que retornem quando você voltar. Sua lista de bloqueios permanece no celular, guardada para sua conta: volte com a mesma conta e seus bloqueios ainda estarão lá. Outra conta neste celular não tem acesso a eles. No app web, sua comunidade mantém seus bloqueios com sua conta: entre novamente, em qualquer navegador, e eles estarão de volta. Nada sobre eles fica no computador. **Sem suas 12 palavras, você não conseguirá entrar novamente.** Verifique se você as tem em mãos primeiro.
+Se o app não conseguir falar com sua comunidade, não consegue verificar, e diz isso. Então pede que você guarde primeiro uma forma de voltar, mesmo que já tenha uma.
 
-Um celular restaurado com uma conta de login pode não ter 12 palavras. As Configurações informam isso. Nesse caso, **sem uma conta de login vinculada, você não conseguirá entrar novamente.** O app avisa isso antes de você sair, e **Verifique a Proteção da conta primeiro** leva você até lá. Se você tiver as palavras anotadas, adicione-as ao celular primeiro (veja "Suas 12 palavras").
+O celular pede a verificação da tela de bloqueio antes de sair. O app web não tem tela de bloqueio para pedir, e sai na hora.
+
+Sua conta e todas as comunidades que você salvou são removidas deste celular. O mesmo acontece com os links para o Instagram ou TikTok que você criou para seus canais, e com o que você marcou com estrela em **Para Você**. No app de celular, sua comunidade mantém suas estrelas com sua conta, para que retornem quando você voltar. Sua lista de bloqueios permanece no celular, guardada para sua conta: volte com a mesma conta e seus bloqueios ainda estarão lá. Outra conta neste celular não tem acesso a eles. No app web, sua comunidade mantém seus bloqueios com sua conta: entre novamente, em qualquer navegador, e eles estarão de volta. Nada sobre eles fica no computador.
 
 ## Excluindo sua conta
 
-- Toque em **Excluir conta permanentemente**.
-- O app verifica as outras comunidades neste celular e informa o que permanece. Aguarde.
-- Digite **DELETE** ou seu nome e toque em **Purgar conta permanentemente**.
-- Passe pela verificação da tela de bloqueio do celular e toque em **Purgar permanentemente** para confirmar.
+- Toque em **Delete my account**. Uma tela diz o que some e o que fica neste celular.
+- O app verifica primeiro as outras comunidades neste celular. Aguarde.
+- Digite seu nome, como a tela o mostra, ou digite **DELETE**.
+- Toque em **Delete my account** e depois passe pela verificação da tela de bloqueio do celular. Nada mais é pedido depois disso.
 
-No app web, digite **DELETE** ou seu nome e toque em **Purgar conta**. Não há etapa de tela de bloqueio.
+O app web tem a mesma tela. Ele não tem tela de bloqueio para pedir, então exclui quando você toca em **Delete my account**.
+
+A tela também tem duas saídas mais suaves: **Sign out instead** e **Modo férias**.
 
 Isso não pode ser desfeito, mesmo com suas 12 palavras.
 
-- Você não pode excluir enquanto tiver um acordo em andamento. Conclua ou cancele-o primeiro.
+- Você não pode excluir enquanto tiver um acordo em andamento, ou um pedido esperando resposta. Conclua ou cancele-o primeiro.
+- Você não pode excluir enquanto um pagamento entre comunidades ainda estiver em andamento. Tente novamente quando ele terminar.
 - Se você tiver feijões, eles irão para os Bens comuns.
 - Se seu saldo estiver negativo, os Bens comuns cobrem a dívida.
 - Se um administrador tiver confirmado você e você dever feijões, a lista de nomes dos administradores mantém uma anotação sobre o que você devia por 3 anos, e ninguém pode ser confirmado com base nesse registro até que a dívida seja quitada. Veja "O que administradores veem".
@@ -77,8 +83,9 @@ O servidor da sua comunidade exclui tudo o que foi citado acima de uma só vez, 
 - **Se esta for a última comunidade neste celular da qual você é membro,** sua chave e as 12 palavras também saem do celular, como quando você se desconecta. Anote suas 12 palavras primeiro: elas permitem recuperar o acesso a qualquer comunidade não listada neste celular.
 - **Se o cofre de chaves do BeanPool mantiver uma cópia da sua chave,** a partir de uma conta de login vinculada, o app a remove primeiro, enquanto sua chave ainda estiver no aparelho. Apenas sua chave pode removê-la; depois disso, ninguém mais conseguiria. O cofre a exclui de imediato, e dos backups em até 30 dias.
 - Se o cofre não confirmar a remoção, o app avisará, e sua chave permanecerá no celular por enquanto. Toque em **Tentar novamente** ou em **Excluir mesmo assim**: sua chave sairá do celular e a cópia no cofre permanecerá, vinculada à sua conta de login. Para removê-la mais tarde, você precisará ter sua chave de volta (com suas 12 palavras ou essa conta de login) e uma comunidade que ainda tenha você como membro: em **Proteção da conta**, abra **De onde sua conta pode ser trazida de volta** e toque em **Remover** ao lado dela.
-- Para remover o BeanPool do celular por completo, use **Sair (somente deste aparelho)**.
+- Para remover o BeanPool do celular por completo, use **Sign out of this phone**.
 - Se a comunidade recusar a exclusão ou não responder em 20 segundos, nada no celular será alterado. O app informará isso e você poderá tentar novamente.
+- Se nenhuma resposta clara chegou, o app não sabe se sua conta ali foi excluída, e diz **No clear answer**. Tente novamente: se ela foi excluída, isso termina o processo no celular.
 
 O app web mantém sua chave no navegador para o endereço web de cada comunidade, e a exclusão remove a chave apenas para esse endereço. O app de celular e os endereços web de outras comunidades mantêm suas próprias cópias. Se você apontou o app web para outra comunidade em **Avançado / Subsistema**, e a comunidade daquele endereço web ainda tiver você como membro, a chave permanece e o app web retorna para essa comunidade. Se o app de celular colocou uma cópia da sua chave no cofre de chaves do BeanPool, a exclusão no app web não a remove: remova-a primeiro no app de celular: em **Proteção da conta**, abra **De onde sua conta pode ser trazida de volta** e toque em **Remover** ao lado dela.
 
@@ -89,7 +96,7 @@ Quando o celular está configurado para uma comunidade que não tem você como m
 - **Você ainda não é membro aqui**, na comunidade global, em que qualquer pessoa pode entrar. Sua conta está intacta: toque em **Entrar com esta conta** para ingressar com a chave e as 12 palavras que você já possui, ou alterne para uma das suas comunidades. Para tentar uma comunidade diferente, toque em **Não é esta comunidade? Digite outro endereço**.
 - **Esta comunidade não reconhece você**, em uma comunidade que aceita pessoas por convite. Geralmente o endereço está errado ou você ainda não entrou nela. Alterne para uma das suas comunidades, digite outro endereço e toque em **Reconectar**, ou toque em **Colar um convite** e em **Entrar com este convite**, se tiver um. A comunidade global também é oferecida, com uma linha dizendo se você pode entrar nela agora.
 - Em uma comunidade em prévia privada, a frase correspondente, **Esta comunidade está em uma prévia privada. Peça um convite ao dono dela.**, com um campo para inserir o convite do proprietário ou de um administrador.
-- **Sua conta em** (nome da comunidade) **foi encerrada**, quando você a excluiu lá ou a comunidade a removeu. Suas outras comunidades não são afetadas: alterne para uma delas ou, onde o app oferecer essa opção, entre na comunidade global. Se a comunidade removeu você, ela ainda mantém seu perfil: toque em **Excluir minha conta em** (nome dela) para apagá-lo. Isso abre as **Configurações** em **Excluir conta permanentemente**, seguindo os passos acima. As Configurações são o único local que o app ainda abre para essa comunidade; qualquer outra tela traz você de volta a esta página.
+- **Sua conta em** (nome da comunidade) **foi encerrada**, quando você a excluiu lá ou a comunidade a removeu. Suas outras comunidades não são afetadas: alterne para uma delas ou, onde o app oferecer essa opção, entre na comunidade global. Se a comunidade removeu você, ela ainda mantém seu perfil: toque em **Excluir minha conta em** (nome dela) para apagá-lo. Isso abre as **Configurações** em **Delete my account**, seguindo os passos acima. As Configurações são o único local que o app ainda abre para essa comunidade; qualquer outra tela traz você de volta a esta página.
 
 **Reconectar** e a escolha de uma das suas comunidades consultam primeiro essa comunidade. O celular só muda de comunidade se ela tiver você como membro (ou se você optar por visitá-la como convidado). Se ela não tiver você, nada muda: o celular continua na comunidade em que estava, sua lista de comunidades permanece como estava e o app exibe a página dessa comunidade, informando que seu celular ainda está onde estava e nada foi alterado.
 
@@ -97,7 +104,7 @@ Se outra comunidade neste celular ainda tiver você como membro, ou não puder s
 
 ### Se sua comunidade removeu você
 
-Quando uma comunidade remove um membro, ela mantém o perfil dele para que uma votação possa trazê-lo de volta. Você ainda pode excluir sua conta. No app de celular, a página informando que sua conta foi encerrada exibe **Excluir minha conta em** (nome da comunidade), que abre **Excluir conta permanentemente** nas **Configurações**: as etapas descritas acima. Em seguida:
+Quando uma comunidade remove um membro, ela mantém o perfil dele para que uma votação possa trazê-lo de volta. Você ainda pode excluir sua conta. No app de celular, a página informando que sua conta foi encerrada exibe **Excluir minha conta em** (nome da comunidade), que abre **Delete my account** nas **Configurações**: as etapas descritas acima. Em seguida:
 
 - Seu nome, foto, biografia, dados de contato, amigos e cópias de recuperação de login são apagados, assim como as palavras, fotos e locais das suas publicações, exceto suas enquetes.
 - Todas as mensagens que você escreveu passam a exibir **Esta mensagem foi apagada**, e as fotos que você enviou são excluídas.

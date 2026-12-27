@@ -32,11 +32,11 @@ Under **Contact details** you can add a phone number, an email or a WhatsApp num
 Once you add one, choose **Who can see this?**:
 
 - **Hidden:** nobody.
-- **Trade Partners:** members you have a deal with. It counts from the moment one of you taps **Accept Offer** or **I can do this** on the other's post, even if the deal is later cancelled or turned down. Sending beans on their own is not a deal.
+- **Trade Partners:** members you have a deal with. It counts from the moment one of you taps **Accept Offer** or **I can do this** on the other's post, even if the deal is later cancelled or turned down. Sending Beans on their own is not a deal.
 - **Friends:** people you have added as friends.
 - **Community:** every member of your community.
 
-A member who is suspended sees none of them while the suspension lasts. Nor does anyone who has not joined your community, even someone a member has messaged or sent beans to.
+A member who is suspended sees none of them while the suspension lasts. Nor does anyone who has not joined your community, even someone a member has messaged or sent Beans to.
 
 Today the web app can show your contact details on your posts. The phone app does not show other members' contact details yet.
 

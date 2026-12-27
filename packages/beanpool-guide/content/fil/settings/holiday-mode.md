@@ -3,7 +3,7 @@ slug: holiday-mode
 title: Pag-alis
 summary: Itinatago ng Holiday Mode ang iyong Mga Alok at ipinapahinga ang mga bagong kahilingan habang wala ka.
 related: my-deals, notifications, credit-line, leaving-or-deleting
-source-hash: b0101b7a6dffbb40
+source-hash: 96038d93d1ff84a4
 ---
 
 ## Pag-on nito
@@ -17,7 +17,7 @@ source-hash: b0101b7a6dffbb40
 - Walang sinumang makakapagpadala sa iyo ng mga bagong kahilingan.
 - Hindi ka maaaring mag-post o magsimula ng kasunduan mismo.
 - Ang iyong balanse at ang iyong linya ng kredito ay mananatili kung ano ang mga ito.
-- Gumagana pa rin ang mga regalo, at nalalapat pa rin ang bayad sa sirkulasyon sa malalaking balanse.
+- Gumagana pa rin ang mga regalo, at nalalapat pa rin ang buwanang bayad sa malalaking balanse.
 
 ## Pagbalik
 

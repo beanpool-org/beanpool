@@ -3,7 +3,7 @@ slug: communities
 title: Mehrere Communitys
 summary: Mit einem Konto zu mehreren Communitys gehören, wechseln, einer Community zu einer neuen Adresse folgen und die globale Ansicht nutzen.
 related: joining, finding-a-community, your-area, leaving-or-deleting, your-12-words, faq, the-top-bar, notifications
-source-hash: bd64e66d11c821a8
+source-hash: 3f9d22bbaf26b5ac
 ---
 
 ## Ein Konto, mehrere Communitys
@@ -103,7 +103,7 @@ Eine Community kann unter mehr als einer Adresse antworten, und ihre Eigentümer
 
 Beides löscht dein Konto dort nicht, und deine anderen Communitys sind nicht betroffen.
 
-Um dein Konto in einer Community zu löschen, öffne sie und nutze **Konto endgültig löschen** in den Einstellungen. Das Telefon behält deinen Schlüssel für deine anderen Communitys. Siehe „Konto verlassen oder löschen“.
+Um dein Konto in einer Community zu löschen, öffne sie und nutze **Mein Konto löschen** in den Einstellungen. Das Telefon behält deinen Schlüssel für deine anderen Communitys. Siehe „Konto verlassen oder löschen“.
 
 ## Als Gast besuchen
 

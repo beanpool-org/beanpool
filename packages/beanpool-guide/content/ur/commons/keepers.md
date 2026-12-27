@@ -3,7 +3,7 @@ slug: keepers
 title: نگران
 summary: وہ لوگ جو انٹرپرائز چلاتے ہیں اور اس کی ذمہ داری لیتے ہیں۔ شامل ہونے، اعتراض کرنے اور دستبردار ہونے کا طریقہ۔
 related: enterprises, rules, credit-line, commons-fund
-source-hash: da08d42d0c24207b
+source-hash: 7413c0f4e6022597
 ---
 
 ## نگران کیا کرتا ہے

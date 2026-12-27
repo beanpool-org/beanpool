@@ -4,7 +4,7 @@ title: I tuoi contatti privati
 summary: Un elenco di contatti che solo tu puoi aprire, su qualsiasi telefono o browser e in ogni comunità di cui fai parte. Portare dentro le persone, invitarle e cosa può e non può vedere il server della tua comunità.
 related: messages, people, blocking, privacy, recovery, leaving-or-deleting
 help: I tuoi contatti privati. Solo tu puoi aprire l'elenco. Porta dentro le persone dal telefono o da un file di contatti, aggiungi qualcuno a mano o invitalo.
-source-hash: 15d39b6f9561da20
+source-hash: 67becbdadf5f8512
 ---
 
 ## Che cos'è
@@ -18,7 +18,7 @@ Non è la stessa cosa di Amici. Un'amicizia appartiene a una sola comunità, e l
 Tocca **Chat**.
 
 - **Sul telefono:** tocca il pulsante delle persone accanto alla matita, nella riga con la casella di ricerca. Finché non la usi o non la chiudi, sotto quella riga ce n'è un'altra che dice **Porta i tuoi contatti con te.**, con **Importa contatti** e ⓘ.
-- **Nell'app web:** tocca **👥 Importa contatti** accanto a **✉️ Nuovo messaggio diretto**. Diventa **👥 Contatti** quando hai qualcuno nel tuo elenco. La ⓘ accanto spiega come viene conservato l'elenco.
+- **Nell'app web:** tocca il pulsante delle persone accanto alla matita, nella riga con la casella di ricerca. È **Importa contatti** finché non hai qualcuno nel tuo elenco, poi **Contatti**. La ⓘ in quella pagina spiega come viene conservato l'elenco.
 
 Anche la prima riga di **Nuovo messaggio**, in entrambe le app, lo apre.
 

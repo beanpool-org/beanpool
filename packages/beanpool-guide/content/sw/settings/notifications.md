@@ -4,7 +4,7 @@ title: Arifa
 summary: Chagua arifa zinazofika kwenye simu yako au kivinjari chako, na wakati matukio yanakukumbusha.
 related: mute, messages, my-deals, events, holiday-mode, the-top-bar, communities
 help: Chagua arifa zinazokufikia, na wakati matukio yanakukumbusha.
-source-hash: c6705c8c503941e0
+source-hash: 500da2fc28b078f5
 ---
 
 ## Kuchagua arifa zako

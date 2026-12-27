@@ -3,7 +3,7 @@ slug: trust-badges
 title: Lencana percaya
 summary: Pendatang Baru, Warga, Pengelola, dan Tetua. Artinya, dan mengapa lencana tidak membuka hak istimewa.
 related: credit-line, trading-partner-limit, your-profile, how-it-works
-source-hash: 02666fe9d2a39450
+source-hash: adb2e88c9f9a3f59
 ---
 
 ## Apa itu lencana percaya
@@ -31,7 +31,7 @@ Hal yang diubah oleh kepercayaanmu adalah seberapa jauh batas kreditmu bisa bert
 - **Yang membentuk poin kepercayaan Anda:** seberapa banyak kamu bertransaksi di Pasar, dengan berapa orang, dan ulasan untukmu.
 - Pada postingan dan profil, di samping nama setiap anggota.
 
-Di ponsel, filter **Kepercayaan** di Pasar dapat menampilkan hanya postingan dari anggota dengan lencana tertentu atau lebih tinggi, hanya **Pendatang Baru**, atau hanya anggota **Pendiri**, yang belum pernah bertransaksi. Di web app, **🌱 Anggota baru** menampilkan postingan dari anggota yang belum pernah bertransaksi.
+Lencana tidak menyaring Pasar. Di ponsel dan di web app, ketuk **Lainnya** dan nyalakan **Anggota baru** untuk melihat postingan dari anggota yang belum pernah bertransaksi.
 
 ## Admin dan lencana
 

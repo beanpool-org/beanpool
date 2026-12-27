@@ -3,7 +3,7 @@ slug: communities
 title: Zaidi ya jumuiya moja
 summary: Kuwa wa jumuiya kadhaa kwa akaunti moja, kubadili kati yao, kufuata jumuiya yako kwenye anwani mpya, na kuona kile jumuiya ya kimataifa inakuonyesha.
 related: joining, finding-a-community, your-area, leaving-or-deleting, your-12-words, faq, the-top-bar, notifications
-source-hash: bd64e66d11c821a8
+source-hash: 3f9d22bbaf26b5ac
 ---
 
 ## Akaunti moja, jumuiya kadhaa
@@ -103,7 +103,7 @@ Jumuiya inaweza kujibu kwenye anwani zaidi ya moja, na wamiliki wake huchagua ip
 
 Hakuna kati ya hayo kinachofuta akaunti yako huko, na jumuiya zako nyingine haziathiriwi.
 
-Ili kufuta akaunti yako katika jumuiya moja, ifungue na utumie **Futa Akaunti Kabisa** katika Mipangilio. Simu huweka ufunguo wako kwa ajili ya jumuiya zako nyingine. Tazama "Kuondoka au kufuta akaunti yako".
+Ili kufuta akaunti yako katika jumuiya moja, ifungue na utumie **Futa akaunti yangu** katika Mipangilio. Simu huweka ufunguo wako kwa ajili ya jumuiya zako nyingine. Tazama "Kuondoka au kufuta akaunti yako".
 
 ## Kutembelea kama mgeni
 

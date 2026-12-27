@@ -3,7 +3,7 @@ slug: rules
 title: قواعد اور فیصلوں کا طریقہ کار
 summary: ووٹنگ، ٹرن آؤٹ، خفیہ رائے شماری، کون ووٹ دے سکتا ہے، معطلی، رکن کو ہٹانا، چھوٹی کمیونٹیز، نگران، اور کنوینرز و سربراہ کنوینرز۔
 related: decisions, proposing-a-decision, polls, keepers, groups, people
-source-hash: bae1cf96508788d8
+source-hash: 15ab2ff449fcc8fe
 ---
 
 ## کمیونٹی سے پوچھنے کے دو طریقے

@@ -4,7 +4,7 @@ title: 알림
 summary: 휴대폰이나 브라우저로 받을 알림과 행사 미리림 시점을 선택하세요.
 related: mute, messages, my-deals, events, holiday-mode, the-top-bar, communities
 help: 받을 알림과 행사 미리림 시점을 선택하세요.
-source-hash: c6705c8c503941e0
+source-hash: 500da2fc28b078f5
 ---
 
 ## 알림 선택하기

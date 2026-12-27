@@ -3,7 +3,7 @@ slug: credit-line
 title: Linea di credito
 summary: Quanto puoi andare sotto zero e come aumenta questa disponibilità.
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: a5f90f2afc41fcef
+source-hash: 5220e31b412ada33
 ---
 
 ## Che cos'è
@@ -17,11 +17,13 @@ Nel **Mastro**, in alto, una scheda mostra **Il tuo saldo** come una barra dai c
 - il punto è dove si trova ora il tuo saldo;
 - **0**, al centro, è **in pari**: hai dato tanto quanto hai ricevuto;
 - l'estremità sinistra è **il tuo limite**: il punto più basso che il tuo saldo può toccare;
-- **+200** è dove **inizia la quota**: se hai più di 200 fagioli, sulla parte oltre inizia una piccola commissione mensile (vedi "Tassa di circolazione");
+- **+200** è dove **inizia la quota**: se hai più di 200 fagioli, sulla parte oltre inizia una piccola commissione mensile (vedi "Commissione mensile");
 - la sottile striscia sotto la metà sinistra mostra di cosa è fatta la tua linea di credito: un blocco pieno è credito che hai guadagnato scambiando, un blocco con il solo contorno è credito per cui qualcuno garantisce per te;
 - una parte a strisce è chiusa per ora: la aprono le tue Offerte attive.
 
 Prima di avere una linea di credito, la metà sinistra è a strisce e riporta **ancora niente credito**.
+
+Se un amministratore ha congelato la tua linea di credito, qui non c'è la barra e non c'è nulla da toccare. Al suo posto una scheda dice **La tua linea di credito è congelata**.
 
 In **Portafoglio**, sotto le schede, due frasi danno i totali, ad esempio "Devi 50 fagioli" e "Puoi spendere ancora 450 della tua linea di credito da 500." Sotto, e dopo l'eventuale nota, una riga nomina le parti, e sempre l'intera linea, ad esempio "Linea di credito 500: ■ Guadagnati scambiando finora 0 · □ @Jane ha garantito 500".
 

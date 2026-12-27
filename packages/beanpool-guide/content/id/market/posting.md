@@ -3,7 +3,7 @@ slug: posting
 title: Memasang Penawaran atau Permintaan
 summary: Pasang sesuatu yang akan kamu berikan atau lakukan untuk orang lain, atau sesuatu yang kamu cari.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: aedd45896f8e91c0
+source-hash: 2297dad8baa5be49
 ---
 
 ## Penawaran pertamamu
@@ -18,26 +18,27 @@ Di komunitas dengan Kacang kamu memerlukan nama dan foto profil. Di tempat yang 
 
 ## Memasang postingan
 
-- Ketuk **+ TAMBAH POSTINGAN** pada tab Pasar atau Peta.
-- Pilih **Penawaran** (sesuatu yang akan kamu berikan atau lakukan untuk orang lain) atau **Permintaan** (sesuatu yang sedang kamu cari). Baris di bawah setiap pilihan menyatakan hal yang sama. Formulir terbuka di Peta.
+- Ketuk **+ TAMBAH POSTINGAN** pada tab Pasar atau Peta. Di ponsel kecil, tombol di Pasar berupa **+** bulat.
+- Pilih **Penawaran** (sesuatu yang akan kamu berikan atau lakukan untuk orang lain) atau **Permintaan** (sesuatu yang sedang kamu cari). Baris di bawah setiap pilihan menyatakan hal yang sama. Di ponsel, tombol Back Android membawamu dari formulir kembali ke pilihan-pilihan ini.
 - **Judul:** beberapa kata, hingga 50 karakter di ponsel. "Roti sourdough", "Tumpangan ke kota setiap Jumat".
-- **Kategori:** pilih yang paling mendekati.
+- **Kategori:** pilih yang paling mendekati. Di ponsel, kategori ditampilkan sebagai petak.
 - **Deskripsi:** apa, kapan, di mana, dan apa pun yang perlu diketahui orang lain.
 - **Foto:** setidaknya satu, hingga lima. Ketuk **Kamera**, **Galeri** (yang terbuka di **Album**), atau **Jelajahi file** (untuk memilih dari folder mana pun di perangkat). Setiap Penawaran dan Permintaan memerlukan setidaknya satu foto.
 - **Lokasi:** ketuk **Lokasiku**, atau **Pasang pin** dan ketuk peta, lalu **Konfirmasi Pin**. Setiap anggota komunitasmu dapat melihat pin tersebut, jadi pasanglah di dekatmu daripada persis di pintu depan rumahmu jika kamu menginginkannya. Lihat "Lokasi pin kamu".
 - **Harga:** sejumlah kacang. Ketuk tombol satuan untuk memilih **Total**, **Jam**, **Hari**, **Minggu**, atau **Bulan**. Ketuk **GRATIS** untuk memberikannya secara cuma-cuma. Listing dengan harga 0 tertulis **Gratis** di mana pun harganya ditampilkan, tanpa tanda Kacang, dan Permintaan dengan harga 0 tertulis **Dicari bantuan gratis** di halamannya sendiri. Postingan dengan harga di atas 0 per **Minggu** atau per **Bulan** menjadi kesepakatan tetap saat seseorang mengambilnya: setiap minggu atau bulan dibayar saat dimulai. Postingan gratis, atau barang yang kamu pinjamkan dengan biaya mingguan, tidak demikian. Lihat "Kesepakatan tetap". Pada Penawaran berisi beberapa barang yang sama, pilih **Satuan**: kamu menentukan harga untuk satu barang, menyebutkan berapa banyak yang kamu miliki, dan dapat menambahkan harga untuk semuanya. Lihat "Menjual lebih dari satu".
 - Ketuk **Pasang Penawaran** atau **Pasang Permintaan**.
 
-Sampai semua yang dibutuhkan terisi, tombol akan memberi tahu apa yang kurang, seperti **Tambah foto** atau **Tentukan harga**.
+Sampai semua yang dibutuhkan terisi, tombol menyebutkan hal pertama yang masih kurang, dari atas formulir ke bawah: **Tambah judul**, **Pilih kategori**, **Tambah deskripsi**, **Tambah foto**, **Atur lokasi**, **Tentukan harga**. Mengetuknya akan membawamu ke sana.
 
 Di web app langkah-langkahnya sedikit berbeda:
 
-- Ketuk tombol **+** di Peta (bernama **Postingan Baru**), atau **+ TAMBAH POSTINGAN** di Pasar.
-- Untuk meletakkan pin, ketuk **Lokasiku**, atau ketuk **Pasang pin** lalu ketuk peta. Tidak ada tombol **Konfirmasi Pin**.
-- Harga berupa kotak angka dan daftar satuan (**Total**, **Jam**, **Hari**, **Minggu**, **Bulan**). Tidak ada tombol **GRATIS**: ketik 0 untuk memberikannya secara cuma-cuma.
+- Ketuk tombol **+** di Peta (bernama **Postingan Baru**), atau **+ TAMBAH POSTINGAN** di Pasar. Pada jendela kecil, tombol di Pasar berupa **+** bulat, dan Beranda juga memilikinya.
+- Pilih apa yang kamu posting: **Penawaran**, **Permintaan**, **Jajak Pendapat**, atau **Acara**. Tombol **‹** di bagian atas membawamu kembali ke pilihan itu.
+- Formulirnya mengikuti urutan di ponsel: judul, kategori, tag, deskripsi, foto, tempat, harga. Pada jendela kecil, formulir memenuhi layar.
+- Untuk meletakkan pin, ketuk **Lokasiku**, atau ketuk **Pasang pin**, ketuk peta, lalu **Konfirmasi**.
+- Harga berupa kotak angka dan daftar satuan (**Total**, **Jam**, **Hari**, **Minggu**, **Bulan**). Ketuk **GRATIS** untuk memberikannya secara cuma-cuma.
 - Judul tidak memiliki batasan 50 karakter.
-- Tombol menyatakan **Lokasi peta wajib** atau **Isi bidang yang diperlukan** selama ada yang kurang. Tombol juga tetap berwarna abu-abu sampai kamu menambahkan setidaknya satu foto.
-- Formulir tidak menyimpan draf.
+- Penawaran atau Permintaan yang belum selesai disimpan di browsermu, dan muncul lagi saat kamu memposting berikutnya.
 
 ## Di komunitas global
 
@@ -61,7 +62,7 @@ Hapus centangnya dan namamu langsung dihilangkan. Pesan yang sudah terkirim teta
 
 ## Tidak yakin berapa biayanya?
 
-Di ponsel, ketuk **Tidak yakin berapa biayanya?** di bawah harga. Di web app formulir tidak memiliki baris tersebut: buka **💡 Panduan Harga** di Pasar sebagai gantinya. Panduan perkiraan: 40 kacang setara dengan sekitar satu jam waktu seseorang. **Panduan Harga Komunitas** memiliki estimasi untuk banyak hal sehari-hari. Di ponsel, mengetuk salah satunya akan mengisikan Penawaran untukmu. Di web app, mengetuk salah satunya membuka formulir Postingan Baru di Peta tanpa mengisi apa pun.
+Di ponsel, ketuk **Tidak yakin berapa biayanya?** di bawah harga. Di web app formulir tidak memiliki baris tersebut: di Pasar, ketuk **Lainnya**, lalu **Panduan Harga** sebagai gantinya. Panduan perkiraan: 40 kacang setara dengan sekitar satu jam waktu seseorang. **Panduan Harga Komunitas** memiliki estimasi untuk banyak hal sehari-hari. Di ponsel, mengetuk salah satunya akan mengisikan Penawaran untukmu. Di web app, mengetuk salah satunya membuka formulir Postingan Baru di Peta tanpa mengisi apa pun.
 
 Di bawah harga kamu akan melihat apa yang akan kamu terima setelah dipotong biaya pasar 1,5%. Hadiah tidak dikenakan biaya.
 

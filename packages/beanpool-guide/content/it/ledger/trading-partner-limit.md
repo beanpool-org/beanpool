@@ -3,7 +3,7 @@ slug: trading-partner-limit
 title: Limite di 500 fagioli per partner
 summary: Perché scambiare con molte persone crea più fiducia rispetto a fare molti scambi con una sola.
 related: credit-line, trust-badges, decisions, how-it-works
-source-hash: 832590eb930c9b0a
+source-hash: b11e8bdc6a07da9f
 ---
 
 ## Cosa limita

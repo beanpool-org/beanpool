@@ -3,7 +3,7 @@ slug: your-12-words
 title: Ваші 12 слів
 summary: 12 слів — це ключ до вашого облікового запису. Чому вони важливі, де їх знайти, як надійно зберігати та додавання входу як резервного способу відновлення.
 related: recovery, joining, communities, faq
-source-hash: 3128703acde3849f
+source-hash: ecc6f7737daaccbe
 ---
 
 ## Чому вони важливі

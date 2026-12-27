@@ -79,10 +79,10 @@ The button next to **Your deals** changes how the list looks: a list, a grid, or
 
 - a photo, or a coloured tile with the category's picture and name;
 - **OFFER** or **NEED**;
-- the price in beans, with **/Hr** if it is priced by the hour;
+- the price in Beans, with **/Hr** if it is priced by the hour;
 - **RECURRING** if it stays open after each deal;
 - **CASH TOO** if some cash changes hands too, for fuel or materials: on an Offer the person also needs it, on a Need they will pay it;
-- **🤝 IN TRUST** if you have a deal on it with beans held, or **✋ ASKED** if you have asked for it, or someone has asked for yours. Only the two people in the deal see this: nobody else is told who traded;
+- **🤝 IN TRUST** if you have a deal on it with Beans held, or **✋ ASKED** if you have asked for it, or someone has asked for yours. Only the two people in the deal see this: nobody else is told who traded;
 - a lock and a group name if only that group can see it;
 - who posted it, with their trust badge and stars. A member who has not traded yet shows 🔑 on their author line.
 
@@ -93,11 +93,11 @@ Tap a post to open it. There is no separate VIEW button; tapping anywhere on the
 - **Message** and their name: ask a question before you commit.
 - Tap their name to see their profile, reviews and trust.
 - **Report Post** if it is a scam, offensive, misleading, or puts a child at risk (**Child safety**).
-- **Block User** to hide their posts and chats on your phone. It also tells your admins. See "Blocking someone".
+- **Block** and their name, to hide their posts and chats. It sends no report unless you tick the box for one. An older phone app says **Block User**, and it also tells your admins. See "Blocking someone".
 - Your deal on it, if you have one: what is held, whose step it is, and the buttons for it, in place of **Accept Offer** or **I can do this**. On your own post, every deal under way on it. See "A deal, step by step".
 - **Taken up by someone else for now.** if someone else has taken it up and it is not one that stays open.
 
-In the web app the buttons on a post are **💬 Message** and **🚩 Report**. Block someone from their profile.
+In the web app the buttons on a post are **💬 Message** and **🚩 Report**, with **Block** and their name beside them.
 
 On the global community a post has no price in Beans: it says what the person would like in return. Where the price would be, it says "🏘️ In a local community this is a price in Beans ›". In place of asking for it, the post shows **Request · Beans held safely 🏘️**: tap it to see how a deal works in a local community. Messaging the person works as anywhere. See "Beans and the global community".
 

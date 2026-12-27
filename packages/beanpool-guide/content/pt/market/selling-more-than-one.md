@@ -3,7 +3,7 @@ slug: selling-more-than-one
 title: Vender mais de um
 summary: Dê a uma Oferta um preço por unidade, diga quantos você tem e adicione um preço para todos. Como quem compra escolhe uma quantidade e como a contagem muda quando acordos começam, terminam ou são cancelados.
 related: posting, a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, browsing-the-market
-source-hash: 4f612d292f73d833
+source-hash: c1b21439cee09436
 ---
 
 ## Quando usar
@@ -32,7 +32,7 @@ Uma linha abaixo da última caixa diz como você está:
 - Um bom preço, menor que um a um ou igual: **Todos os 20 por 5.500 feijões. Um a um somam 6.000.**
 - Mais caro do que comprar um a um: **Um a um, 20 somam 6.000 feijões. O preço por todos não pode ser maior.** A publicação é recusada até você baixar o preço.
 
-Abaixo do preço, o aplicativo mostra o que você recebe depois da taxa de mercado de 1,5%, por um e por todos: **1.5% vai para a comunidade. Você recebe 295,50 feijões por cada um, ou 5.417,50 feijões por todos.** Uma publicação grátis não tem preço por todos, e um preço por todos vale para 2 itens ou mais.
+Abaixo do preço, o aplicativo mostra o que você recebe depois da taxa de mercado de 1,5%, por um e por todos: **Depois da taxa de mercado de 1,5% você recebe 295,50 feijões por cada um, ou 5.417,50 feijões por todos.** Um aplicativo de celular antigo diz o mesmo com outras palavras. Uma publicação grátis não tem preço por todos, e um preço por todos vale para 2 itens ou mais.
 
 Se você já tinha digitado o preço inteiro como **Total** e depois escolhe **Unidade**, esse valor passa para a caixa de todos, e a caixa de um fica vazia para você preencher.
 
@@ -40,7 +40,7 @@ O resto do formulário é como em qualquer Oferta: pelo menos uma foto, etiqueta
 
 ## O que quem compra vê
 
-Em um cartão, a linha diz **300 feijões cada um · restam 20 · ou todos por 5.500**. Em um cartão pequeno, o preço fica no fim da linha como **300 🫘 cada**, com **restam 20 · ou todos por 5.500 🫘** abaixo do título, e um bloco mostra **RESTAM 20**. Um item grátis diz **Grátis** com **restam 20** abaixo. Na própria publicação, a caixa de preço mostra o preço por um, quantos restam e **ou todos os 20 por 5.500 feijões**.
+Em um cartão, a linha diz **300 feijões cada um · restam 20 · ou todos por 5.500**. Em um cartão pequeno, o preço fica no fim da linha como **300 feijões cada um**, com **restam 20 · ou todos por 5.500 feijões** abaixo do título (um aplicativo de celular antigo desenha um feijão no lugar da palavra), e um bloco mostra **RESTAM 20**. Um item grátis diz **Grátis** com **restam 20** abaixo. Na própria publicação, a caixa de preço mostra o preço por um, quantos restam e **ou todos os 20 por 5.500 feijões**.
 
 O preço por todos vale para exatamente essa quantidade. Ele só aparece enquanto todos ainda estão disponíveis:
 
@@ -57,7 +57,7 @@ Abra a Oferta e toque em **🤝 Aceitar Oferta**. Uma caixa pergunta **Quantos v
 - **Escolha quantos:** use **−** e **+**, ou digite o número. É um número inteiro de 1 até o que resta, e a caixa mostra o preço por um e quantos restam.
 - **Todos os 20 por 5.500 feijões:** aparece só enquanto o preço por todos está valendo, com quanto ele é menor do que um a um (nada mais quando é o mesmo preço). Subir até os 20 escolhe esta opção para você, para que ninguém pague 6.000 onde 5.500 é oferecido.
 
-Abaixo das opções, a caixa mostra quanto você vai pagar e o que acontece com isso: **3 × 300 = 900 feijões**, depois **900 feijões ficam em custódia agora. Rob recebe 886,50 quando você liberar (1.5% vai para a comunidade).** Para todos: **Todos os 20 por 5.500 feijões**, e **5.500 feijões ficam em custódia agora. Rob recebe 5.417,50 quando você liberar (1.5% vai para a comunidade).**
+Abaixo das opções, a caixa mostra quanto você vai pagar e o que acontece com isso: **3 × 300 = 900 feijões**, depois **900 feijões ficam agora em custódia. Rob recebe 886,50 quando você os liberar. A taxa de mercado de 1,5% vai para os Bens comuns.** Para todos: **Todos os 20 por 5.500 feijões**, e **5.500 feijões ficam agora em custódia. Rob recebe 5.417,50 quando você os liberar. A taxa de mercado de 1,5% vai para os Bens comuns.** Um aplicativo de celular antigo diz o mesmo com outras palavras.
 
 Toque em **Confirmar**. Exatamente os feijões mostrados ficam retidos em custódia e, no mesmo passo, esses itens saem da contagem, para que ninguém mais possa levá-los. Não há espera pelo sim de quem vende, nem como pedir primeiro e combinar depois. Como em qualquer Oferta, você pode ter um acordo por vez na mesma publicação.
 

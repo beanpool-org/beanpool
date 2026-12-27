@@ -3,7 +3,7 @@ slug: your-profile
 title: Hồ sơ của bạn
 summary: Tên, ảnh đại diện, vài dòng giới thiệu về bạn và ai có thể xem thông tin liên hệ của bạn.
 related: privacy, trust-badges, joining, people
-source-hash: 6b9c624f3bd6e64f
+source-hash: f5f3066a28166444
 ---
 
 ## Thay đổi tên, ảnh hoặc phần giới thiệu
@@ -20,7 +20,7 @@ Trong ứng dụng web, nhấn **Chỉnh sửa hồ sơ**, thay đổi ảnh b�
 
 Trên điện thoại, thẻ của bạn hiển thị tên của bạn trong cộng đồng đang hoạt động, chẳng hạn như "Tên của bạn trong Sydney". Kéo xuống để làm mới hồ sơ của bạn từ cộng đồng nếu tên của bạn đã được thay đổi trên một thiết bị khác.
 
-Bạn cũng có thể nhấn **Chạy lại thiết lập** trong Cài đặt. Ứng dụng sẽ hướng dẫn lại bạn qua các bước đặt tên và chọn ảnh, ước chừng vị trí của bạn (trên cộng đồng toàn cầu, trong ứng dụng điện thoại), và chuyến tham quan ngắn về cách thức hoạt động của BeanPool. Trong trình duyệt web, hãy đặt khu vực của bạn trong **Cài đặt**, dưới mục **Khu vực của bạn**.
+Bạn cũng có thể nhấn **Chạy lại thiết lập** trong Cài đặt. Ứng dụng sẽ hướng dẫn lại bạn qua các bước đặt tên và chọn ảnh, và, trên cộng đồng toàn cầu trong ứng dụng điện thoại, ước chừng vị trí của bạn. Trong trình duyệt web, hãy đặt khu vực của bạn trong **Cài đặt**, dưới mục **Khu vực của bạn**.
 
 ## Trước khi bạn đăng bài
 

@@ -4,7 +4,7 @@ title: Hesabınızı geri alma
 summary: Hesabınızı yeni bir telefonda geri yükleyin ve bağlı bir giriş hesabıyla koruyun.
 related: your-12-words, leaving-or-deleting, communities, faq, key-changed
 help: Hesabınızı yeni telefonda geri alma: 12 kelimeniz veya bağladığınız giriş hesabı.
-source-hash: 3571caa8330e7a93
+source-hash: 85c7ba0f27adc9e2
 ---
 
 ## Yeni bir telefonda
@@ -221,7 +221,7 @@ Her iki durumda da:
 - Yönetici kendi ekranında bir anahtar yenileme kodu oluşturur. Eski telefonunuzda uygulama hâlâ duruyorsa bir yöneticinin hesabınızı taşımaya başladığına dair bildirim alır.
 - Yeni telefonunuzda BeanPool'u açın, **BeanPool'u daha önce kullandım** seçeneğine, ardından **Bir yönetici bana anahtar yenileme kodu verdi** seçeneğine dokunun. Yöneticinin ekranındaki QR'ı tarayın veya kodu (RK- ile başlar) ve topluluğunuzun adını yazın. Bir tarayıcıda QR bağlantısı aynı ekranı açar; veya topluluğunuzun web uygulamasını açın, **BeanPool'u daha önce kullandım** seçeneğine (ya da sayfa onun yerine bunu gösteriyorsa **Zaten BeanPool hesabınız var mı?** seçeneğine), ardından **Bir yönetici bana anahtar yenileme kodu verdi** seçeneğine dokunun ve kodu yazın.
 - Telefonunuz iki basamaklı bir sayı ve altında sorguladığı topluluğun adresini gösterir. İkisini de yöneticiye gösterin: sayıyı kendi ekranına yazar. Sayı, kodun gördüğü başka birini değil, sizin telefonunuzu bağladıklarından emin olmalarını sağlar. **Şimdi değil** sayıdan çıkar: telefonunuz yerini korur ve aynı kod aynı sayıyı tekrar gösterir.
-- Yeni telefonda BeanPool hesabı yoksa, ardından **yeni** anahtarınızın 12 kelimesini gösterir. Onları bir yere yazın: eski kelimeleriniz artık çalışmaz ve eski telefonunuz tamamen çalışmayı durdurur. Zaten bir hesabı olan bir telefon (başka bir topluluk için) o hesabın 12 kelimesini korur ve bunlar artık bu hesabı da geri getirir.
+- Yeni telefonda BeanPool hesabı yoksa, ardından **yeni** anahtarınızın 12 kelimesini gösterir. Onları bir yere yazın ve **12 kelimemi bir yere yazdım** kutusunu işaretleyin: eski kelimeleriniz artık çalışmaz ve eski telefonunuz tamamen çalışmayı durdurur. İşaretlemeden de devam edebilirsiniz. O zaman uygulama yeniden sorar: eski kelimeler için söyledikleriniz yenileri için geçerli sayılmaz; bu yüzden **Hesabına geri dönüş yolu** yeniden **Ana Sayfa**'da görünebilir ve çıkış yaparken önce onları saklamanız hatırlatılır. Zaten bir hesabı olan bir telefon (başka bir topluluk için) o hesabın 12 kelimesini korur ve bunlar artık bu hesabı da geri getirir.
 - Bir oturum açma hesabı bağladıysanız, telefonunuz bunu Hesap Koruması'nda yeniden bağlamanızı ister: daha önce sahip olduğunuz hesap eski anahtarınızı koruyordu, bu nedenle kaldırıldı.
 - Özel kişi listeniz eski anahtarınızla kilitlenmişti, bu yüzden yeni anahtarınız onu açamaz. Topluluğunuz o eski kilitli listeyi bir yıl saklar: eski 12 kelimenizi bulursanız telefonda **Kişiler** bölümünden onu açın. Bkz. "Özel kişi listeniz".
 - Sohbet ettiğiniz kişiler anahtarınızın değiştiğini görür. Onlara bunun siz olduğunu söyleyin ve telefonda **Ayarlar** altında **Hesap Koruması** bölümünde bulunan **Anahtar kodum** bilginizi onlara okuyun. Bkz. "Sohbette anahtarın değiştiği uyarısı çıkarsa".

@@ -3,42 +3,48 @@ slug: leaving-or-deleting
 title: Pag-alis o pagbura ng account
 summary: Mag-sign out sa teleponong ito, o burahin ang account nang tuluyan, at ano ang mangyayari sa iyong munggo.
 related: recovery, communities, holiday-mode, your-12-words
-source-hash: e973cebb2a5a92e7
+source-hash: 0b1f70ae4317fe59
 ---
 
 ## Dalawang pagpipilian
 
-Buksan ang **Mga Setting** at i-tap ang **Pagtanggal ng Account at Pag-sign Out**, sa ibaba. Maaari mong:
+Buksan ang **Mga Setting**. Sa ibaba, sa ilalim ng **Leaving**, maaari mong:
 
-- **Alisin sa Device na Ito Lamang:** i-sign out ang teleponong ito. Mananatili ang iyong account sa iyong komunidad. Maaari kang bumalik gamit ang iyong 12 salita, o gamit ang naka-link na sign-in account.
-- **Permanenteng Tanggalin ang Account:** burahin nang tuluyan ang iyong account sa komunidad na ito. Pananatilihin ng telepono ang iyong susi para sa iba mo pang mga komunidad.
+- **Sign out of this phone** (sa web app, **Sign out of this browser**): aalisin ang iyong account sa teleponong ito at mananatili sa iyong komunidad. Maaari kang bumalik gamit ang iyong 12 salita, o gamit ang naka-link na sign-in account.
+- **Delete my account:** burahin nang tuluyan ang iyong account sa komunidad na ito. Pananatilihin ng telepono ang iyong susi para sa iba mo pang mga komunidad.
 
 Aalis ka ba nang ilang sandali? Maaaring ang Holiday Mode ang gusto mo. Tingnan ang "Pag-alis".
 
-## Pag-sign out sa teleponong ito
+## Pag-sign out
 
-- I-tap ang **Mag-sign Out (Device Lang)**.
-- I-type ang **WIPE** at i-tap ang **Kumpirmahin ang Pag-sign Out**.
-- Ipasa ang pagsusuri sa lock screen ng iyong telepono, pagkatapos ay i-tap ang **Mag-sign Out** upang kumpirmahin.
+I-tap ang **Sign out of this phone**. Sinusuri muna ng app na may paraan ka pabalik sa iyong account: naitagong 12 salita, o naka-link na sign-in account. Hindi ka nito kailanman pinipigilang mag-sign out.
 
-Sa web app, i-tap ang **Mag-sign Out (Device Lang)**, pagkatapos ay **Kumpirmahin ang Pag-sign Out**. Walang **WIPE** na ita-type at walang hakbang sa lock screen.
+- **May paraan ka pabalik.** Sinasabi ng app kung paano ka babalik. I-tap ang **Sign out**.
+- **Hindi mo pa nasasabing naitago mo ang iyong 12 salita, at walang naka-link na sign-in account.** Sinasabi ng app ang **Keep your 12 words first**. I-tap ang **Ipakita ang aking 12 salita** at isulat ang mga ito, o i-tap ang **Hawak ko pa ang aking 12 salita** kung nasa iyo ang mga ito.
+- **Walang kopya ng iyong 12 salita ang teleponong ito, at walang naka-link na sign-in account.** Sinasabi ng app ang **Keep a way back in first**. I-tap ang **Magkonekta ng sign-in**, kung tumatanggap ang iyong komunidad nito, o i-tap ang **Hawak ko pa ang aking 12 salita** kung nasa papel mo ang mga ito.
+- **Para umalis nang walang paraan pabalik,** i-tap ang **Sign out without them** (o **Mag-sign out pa rin**), pagkatapos ay **Mag-sign out pa rin**. Hindi ka makakabalik nang mag-isa. Kailangan mong magtanong sa mga admin ng iyong komunidad, at maaaring hindi ka nila matulungan.
 
-Ang iyong account at bawat komunidad na iyong na-save ay aalisin sa teleponong ito. Gayundin ang mga link sa Instagram o TikTok na ginawa mo para sa iyong mga channel, at ang mga binigyan mo ng bituin sa ilalim ng **Para sa Iyo**. Sa app sa telepono, itinatago ng iyong komunidad ang iyong mga bituin kasama ng iyong account, kaya bumabalik ang mga ito kapag bumalik ka. Mananatili sa telepono ang iyong listahan ng block, na nakatago para sa iyong account: bumalik gamit ang parehong account at naroroon pa rin ang iyong mga block. Ang ibang account sa teleponong ito ay hindi makakakuha sa mga ito. Sa web app, itinatago ng iyong komunidad ang iyong mga block kasama ng iyong account: mag-sign in muli, sa anumang browser, at naroroon na muli ang mga ito. Walang anuman tungkol sa mga ito ang mananatili sa computer. **Kung wala ang iyong 12 salita, hindi ka makakapasok muli.** Tiyaking nasa iyo muna ang mga ito.
+Kung hindi maabot ng app ang iyong komunidad, hindi ito makakapagsuri, at sinasabi iyon. Pagkatapos ay hinihiling nitong magtabi ka muna ng paraan pabalik, kahit mayroon ka na.
 
-Maaaring walang 12 salita ang isang teleponong naibalik gamit ang sign-in account. Sinasabi ito ng Mga Setting. Doon, **kung walang naka-link na sign-in account, hindi ka makakapasok muli.** Sinasabi ito ng app bago ka mag-sign out, at dadalhin ka roon ng **Suriin muna ang Proteksyon ng Account**. Kung nakasulat ang mga salita, idagdag muna ang mga ito sa telepono (tingnan ang "Iyong 12 salita").
+Hinihingi ng telepono ang pagsusuri sa lock screen bago ito mag-sign out. Walang lock screen na mahihingi ang web app, kaya agad itong nagsa-sign out.
+
+Ang iyong account at bawat komunidad na iyong na-save ay aalisin sa teleponong ito. Gayundin ang mga link sa Instagram o TikTok na ginawa mo para sa iyong mga channel, at ang mga binigyan mo ng bituin sa ilalim ng **Para sa Iyo**. Sa app sa telepono, itinatago ng iyong komunidad ang iyong mga bituin kasama ng iyong account, kaya bumabalik ang mga ito kapag bumalik ka. Mananatili sa telepono ang iyong listahan ng block, na nakatago para sa iyong account: bumalik gamit ang parehong account at naroroon pa rin ang iyong mga block. Ang ibang account sa teleponong ito ay hindi makakakuha sa mga ito. Sa web app, itinatago ng iyong komunidad ang iyong mga block kasama ng iyong account: mag-sign in muli, sa anumang browser, at naroroon na muli ang mga ito. Walang anuman tungkol sa mga ito ang mananatili sa computer.
 
 ## Pagbura sa iyong account
 
-- I-tap ang **Permanenteng Tanggalin ang Account**.
-- Sinusuri ng app ang iba pang mga komunidad sa teleponong ito at sinasabi kung ano ang mananatili. Hintayin ito.
-- I-type ang **DELETE** o ang iyong pangalan at i-tap ang **Permanenteng I-purge ang Account**.
-- Ipasa ang pagsusuri sa lock screen ng iyong telepono, pagkatapos ay i-tap ang **Permanenteng I-purge** upang kumpirmahin.
+- I-tap ang **Delete my account**. Sinasabi ng isang screen kung ano ang mawawala, at kung ano ang mananatili sa teleponong ito.
+- Sinusuri muna ng app ang iba pang mga komunidad sa teleponong ito. Hintayin ito.
+- I-type ang iyong pangalan, ayon sa ipinapakita ng screen, o i-type ang **DELETE**.
+- I-tap ang **Delete my account**, pagkatapos ay ipasa ang pagsusuri sa lock screen ng iyong telepono. Wala nang iba pang hihingin pagkatapos noon.
 
-Sa web app, i-type ang **DELETE** o ang iyong pangalan at i-tap ang **I-purge ang Account**. Walang hakbang sa lock screen.
+May parehong screen ang web app. Wala itong lock screen na mahihingi, kaya nagbubura ito kapag na-tap mo ang **Delete my account**.
+
+May dalawa ring mas banayad na paraan sa screen: **Sign out instead**, at **Holiday Mode**.
 
 Hindi na ito mababawi, kahit pa gamit ang iyong 12 salita.
 
-- Hindi ka maaaring magbura habang mayroon kang kasunduang isinasagawa. Tapusin o kanselahin muna ito.
+- Hindi ka maaaring magbura habang mayroon kang kasunduang isinasagawa, o kahilingang naghihintay ng sagot. Tapusin o kanselahin muna ito.
+- Hindi ka maaaring magbura habang may bayad sa pagitan ng mga komunidad na dumaraan pa. Subukan muli kapag natapos na ito.
 - Kung may hawak kang munggo, mapupunta ang mga ito sa Komun.
 - Kung ikaw ay mas mababa sa zero, sasagutin ng Komun ang utang.
 - Kung nakumpirma ka ng isang admin at may utang kang Munggo, magtatago ang listahan ng mga pangalan ng mga admin ng tala ng iyong utang sa loob ng 3 taon, at walang sinuman ang maaaring makumpirma laban sa entry na iyon hanggang sa ito ay maayos. Tingnan ang "Makikita ng mga admin".
@@ -77,8 +83,9 @@ Binubura ng server ng iyong komunidad ang lahat ng nasa itaas nang sabay-sabay, 
 - **Kung ito ang huling komunidad sa teleponong ito kung saan ikaw ay miyembro,** mawawala rin sa telepono ang iyong susi at 12 salita, tulad ng kapag nag-sign out ka. Isulat muna ang iyong 12 salita: ibinabalik ka ng mga ito sa anumang komunidad na hindi nakalista sa teleponong ito.
 - **Kung nagtatago ng kopya ng iyong susi ang key vault ng BeanPool,** mula sa isang naka-link na sign-in account, aalisin muna ito ng app, habang nasa telepono pa ang iyong susi. Ang iyong susi lamang ang makakaalis nito, kaya pagkatapos ay wala nang makakagawa nito. Agad itong buburahin ng vault, at mula sa mga backup nito sa loob ng 30 araw.
 - Kung hindi ito makumpirma ng vault, sinasabi ito ng app, at mananatili ang iyong susi sa telepono sa ngayon. I-tap ang **Subukang Muli**, o **Tanggalin Pa Rin**: aalis ang iyong susi sa telepono at mananatili ang kopya sa vault, na naka-lock sa iyong sign-in account. Upang alisin ito sa ibang pagkakataon, kailangan mo muli ang iyong susi, gamit ang iyong 12 salita o ang sign-in account na iyon, at isang komunidad kung saan naroroon ka: sa **Proteksyon ng Account**, buksan ang **Saan maibabalik ang iyong account** at i-tap ang **Alisin** sa tabi nito.
-- Upang tuluyang alisin ang BeanPool sa telepono, gamitin ang **Mag-sign Out (Device Lang)**.
+- Upang tuluyang alisin ang BeanPool sa telepono, gamitin ang **Sign out of this phone**.
 - Kung tatanggihan ng komunidad ang pagbura, o hindi sumagot sa loob ng 20 segundo, walang magbabago sa telepono. Sinasabi ito ng app, at maaari mong subukang muli.
+- Kung walang malinaw na sagot na dumating, hindi masabi ng app kung nabura ang iyong account doon, at sinasabi ang **No clear answer**. Subukan muli: kung nabura na ito, tinatapos nito iyon sa telepono.
 
 Itinatago ng web app ang iyong susi sa browser para sa web address ng bawat komunidad, at inaalis lamang ito ng pagbura para sa address na iyon. Ang app sa telepono at ang mga web address ng ibang mga komunidad ay nagpapanatili ng sarili nilang kopya. Kung itinutok mo ang web app sa isa pang komunidad sa ilalim ng **Advanced / Subsystem**, at kasama ka pa rin ng komunidad na may-ari ng web address nito, mananatili ang susi at babalik ang web app sa komunidad na iyon. Kung naglagay ang app sa telepono ng kopya ng iyong susi sa key vault ng BeanPool, hindi ito aalisin ng pagbura sa web app: alisin muna ito sa app sa telepono: sa **Proteksyon ng Account**, buksan ang **Saan maibabalik ang iyong account** at i-tap ang **Alisin** sa tabi nito.
 
@@ -89,7 +96,7 @@ Kapag ang komunidad kung saan nakatakda ang telepono ay wala ka bilang isang miy
 - **Hindi ka pa miyembro rito**, sa pandaigdigang komunidad, kung saan maaaring sumali ang sinuman. Maayos ang iyong account: i-tap ang **Sumali gamit ang account na ito** upang sumali rito gamit ang susi at 12 salita na mayroon ka na, o lumipat sa isa sa iyong mga komunidad. Upang sumubok ng ibang komunidad, i-tap ang **Hindi ang komunidad na ito? Maglagay ng ibang address**.
 - **Hindi ka kinikilala ng komunidad na ito**, sa isang komunidad na nagsasama ng mga tao sa pamamagitan ng imbitasyon. Karaniwang mali ang address, o hindi ka pa sumasali rito. Lumipat sa isa sa iyong mga komunidad, maglagay ng ibang address at i-tap ang **Muling kumonekta**, o i-tap ang **I-paste ang imbitasyon** at **Sumali gamit ang imbitasyong ito** kung mayroon ka nito. Inaalok din ang pandaigdigang komunidad, na may linyang nagsasabi kung maaari kang sumali rito ngayon.
 - Sa isang komunidad na nasa pribadong preview, ang sarili nitong pangungusap, **Nasa pribadong preview ang komunidad na ito. Humingi ng imbitasyon sa may-ari nito.**, na may lugar para sa isang imbitasyon mula sa may-ari nito o isang admin.
-- **Isinara ang iyong account sa** (pangalan ng komunidad), kapag binura mo ito roon o inalis ito ng komunidad. Hindi apektado ang iba mo pang mga komunidad: lumipat sa isa sa mga ito o, kung saan ito inaalok ng app, sumali sa pandaigdigang komunidad. Kung inalis ka ng komunidad, itinatago pa rin nito ang iyong profile: i-tap ang **Tanggalin ang aking account sa** (pangalan nito) upang burahin ito. Bubuksan niyon ang **Mga Setting** sa **Permanenteng Tanggalin ang Account**, ang mga hakbang sa itaas. Ang Mga Setting ang tanging lugar na binubuksan pa rin ng app para sa komunidad na ito; ibinabalik ka ng anumang iba pang screen sa pahinang ito.
+- **Isinara ang iyong account sa** (pangalan ng komunidad), kapag binura mo ito roon o inalis ito ng komunidad. Hindi apektado ang iba mo pang mga komunidad: lumipat sa isa sa mga ito o, kung saan ito inaalok ng app, sumali sa pandaigdigang komunidad. Kung inalis ka ng komunidad, itinatago pa rin nito ang iyong profile: i-tap ang **Tanggalin ang aking account sa** (pangalan nito) upang burahin ito. Bubuksan niyon ang **Mga Setting** sa **Delete my account**, ang mga hakbang sa itaas. Ang Mga Setting ang tanging lugar na binubuksan pa rin ng app para sa komunidad na ito; ibinabalik ka ng anumang iba pang screen sa pahinang ito.
 
 Ang **Muling kumonekta**, at pagpili sa isa sa iyong mga komunidad, ay nagtatanong muna sa komunidad na iyon. Lilipat lamang ang telepono kung mayroon ka nito bilang isang miyembro (o pinili mong bisitahin ito bilang bisita). Kung wala, walang magbabago: mananatili ang telepono sa komunidad kung saan ito naroroon, mananatili ang iyong listahan ng mga komunidad tulad ng dati, at ipinapakita ng app ang pahina ng komunidad na iyon, na nagsasabing ang iyong telepono ay naroroon pa rin kung nasaan ito at walang binago.
 
@@ -97,7 +104,7 @@ Kung mayroon ka pa rin sa isa pang komunidad sa teleponong ito, o hindi ito maab
 
 ### Kung inalis ka ng iyong komunidad
 
-Kapag nag-alis ang isang komunidad ng isang miyembro, itinatago nito ang kanilang profile, upang maibalik sila ng isang boto. Maaari mo pa ring burahin ang iyong account. Sa app sa telepono, ang pahinang nagsasabing isinara roon ang iyong account ay may **Tanggalin ang aking account sa** (pangalan ng komunidad), na nagbubukas ng **Permanenteng Tanggalin ang Account** sa **Mga Setting**: ang mga hakbang sa itaas. Pagkatapos:
+Kapag nag-alis ang isang komunidad ng isang miyembro, itinatago nito ang kanilang profile, upang maibalik sila ng isang boto. Maaari mo pa ring burahin ang iyong account. Sa app sa telepono, ang pahinang nagsasabing isinara roon ang iyong account ay may **Tanggalin ang aking account sa** (pangalan ng komunidad), na nagbubukas ng **Delete my account** sa **Mga Setting**: ang mga hakbang sa itaas. Pagkatapos:
 
 - Ang iyong pangalan, larawan, bio, mga detalye ng contact, mga kaibigan, at mga kopya sa pagbawi sa sign-in ay buburahin, at gayundin ang mga salita, larawan, at lugar ng iyong mga post, maliban sa iyong mga botohan.
 - Bawat mensaheng isinulat mo ay mababasang **Binura ang mensaheng ito**, at ang mga larawang ipinadala mo ay mabubura.

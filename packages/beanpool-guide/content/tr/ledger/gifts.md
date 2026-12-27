@@ -3,7 +3,7 @@ slug: gifts
 title: Hediye gönderme
 summary: Karşılığında takas olmadan birine fasulye gönderin.
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: f68d4ba1248f428b
+source-hash: 6681292968dd3a14
 ---
 
 ## Yapabilmeniz için gerekenler

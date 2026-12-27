@@ -3,7 +3,7 @@ slug: your-12-words
 title: Le tue 12 parole
 summary: Le 12 parole sono la chiave del tuo account. Perché sono importanti, dove trovarle, come custodirle e come aggiungere un accesso come metodo secondario.
 related: recovery, joining, communities, faq
-source-hash: 3128703acde3849f
+source-hash: ecc6f7737daaccbe
 ---
 
 ## Perché sono importanti

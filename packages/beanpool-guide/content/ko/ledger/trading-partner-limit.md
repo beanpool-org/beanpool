@@ -3,7 +3,7 @@ slug: trading-partner-limit
 title: 500콩 거래 상대 한도
 summary: 한 사람과 많이 거래하는 것보다 여러 이웃과 거래할 때 신뢰가 더 쌓이는 이유예요.
 related: credit-line, trust-badges, decisions, how-it-works
-source-hash: 832590eb930c9b0a
+source-hash: b11e8bdc6a07da9f
 ---
 
 ## 한도가 적용되는 부분

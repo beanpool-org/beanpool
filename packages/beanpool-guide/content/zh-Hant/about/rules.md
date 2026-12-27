@@ -3,7 +3,7 @@ slug: rules
 title: 規則與決策機制
 summary: 投票、投票率、無記名投票、投票資格、暫停資格、移除成員、小型社群、管理人以及召集人和首席召集人。
 related: decisions, proposing-a-decision, polls, keepers, groups, people
-source-hash: bae1cf96508788d8
+source-hash: 15ab2ff449fcc8fe
 ---
 
 ## 徵詢社群意見的兩種方式

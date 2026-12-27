@@ -3,16 +3,17 @@ slug: reporting
 title: Segnalare un problema
 summary: Segnala ai moderatori della comunità un post, un evento, un post su Polso, un progetto, un'impresa, un messaggio in una chat o un post nel forum.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 77e1731812e4509a
+source-hash: 6a5efc2c890b213f
 ---
 
 ## Cosa puoi segnalare
 
+- **Una persona:** apri il suo profilo, tocca **⋯** (**Altre opzioni**), poi **Segnala** e il suo nome. Spunta **Blocca anche …** se vuoi anche quello. Una versione più vecchia dell'app per telefono non ha questa segnalazione: bloccare la persona lì ne invia una. Vedi "Bloccare qualcuno".
 - **Un annuncio nel Mercato:** aprilo e tocca **Segnala annuncio** (nella web app, **Segnala**).
 - **Un evento:** aprilo e tocca **Segnala evento**.
 - **Un post nel Pulse:** tocca la bandierina su di esso.
 - **Un progetto o un'impresa:** aprilo e tocca in fondo **Segnala progetto** o **Segnala impresa**.
-- **Un messaggio in una chat:** in una chat di gruppo o in una chat con una persona, sul telefono, tocca il messaggio, poi la bandierina (**Segnala messaggio**). Nella web app, tocca **Segnala** sotto il messaggio. Puoi segnalare i messaggi di chiunque, tranne i tuoi.
+- **Un messaggio in una chat:** in una chat di gruppo o in una chat con una persona, sul telefono, tocca il messaggio, poi **Segnala** nel menu che si apre. Nella web app, tocca **Segnala** sotto il messaggio. Puoi segnalare i messaggi di chiunque, tranne i tuoi.
 - **Un post nel forum:** tocca **⋯** sul post, poi **Segnala**. Vedi "Il forum".
 - **Una richiesta di messaggio:** tocca **Segnala** sulla richiesta. In questo modo blocchi anche la persona che l'ha inviata. Se quella persona ha eliminato il messaggio, o se la tua comunità non lo accetta, la tua segnalazione parte senza le parole del messaggio. La persona resta comunque bloccata.
 
@@ -30,9 +31,7 @@ Anche una chat con una persona è crittografata end-to-end, ma non ha una chiave
 
 Un messaggio vocale si segnala come qualsiasi altro messaggio. I moderatori della tua comunità non possono ancora ascoltare un messaggio vocale segnalato in Impostazioni: vedono che è stato segnalato, chi lo ha inviato e il tuo motivo. Vedi "Messaggi vocali".
 
-Per segnalare una persona nell'app per telefono, invece di un messaggio, bloccala: il blocco invia anche una segnalazione ai moderatori della tua comunità. Vedi "Bloccare qualcuno".
-
-Nella web app, una chat con una persona ha un pulsante di segnalazione in alto: una bandierina, con la parola **Segnala** su schermi ampi. Anche il profilo di un membro nella web app ne ha uno: la bandierina in alto, oppure **Segnala membro** più in basso. Entrambi utilizzano gli stessi motivi.
+Nella web app, una chat con una persona ha un pulsante di segnalazione in alto: una bandierina, con la parola **Segnala** su schermi ampi. Il profilo di un membro ha **Segnala** sotto **⋯**, come sul telefono. Entrambi utilizzano gli stessi motivi.
 
 ## Cosa succede dopo
 

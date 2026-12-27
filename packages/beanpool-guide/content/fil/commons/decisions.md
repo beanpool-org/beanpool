@@ -3,7 +3,7 @@ slug: decisions
 title: Pagboto sa Desisyon
 summary: Maghanap ng bukas na Mga Desisyon, bumoto, baguhin ang iyong boto, at tingnan ang mga resulta.
 related: proposing-a-decision, rules, polls, commons-fund, the-top-bar, beans-and-the-global-community
-source-hash: 452e31ef4dab0c7b
+source-hash: ef17e7029ef2c6b4
 ---
 
 ## Saan

@@ -3,7 +3,7 @@ slug: enterprises
 title: Proyek dan usaha
 summary: Inisiatif bersama dengan kacang mandiri: cari, dukung, atau mulai sendiri.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: ca043d6a7ffc5247
+source-hash: 85ae4dffe71f15d0
 ---
 
 ## Apa itu proyek dan usaha

@@ -1,12 +1,14 @@
 ---
 slug: circulation-fee
-title: Ang circulation fee
+title: Ang buwanang bayad
 summary: Maliit na buwanang bawas sa malalaking balanse upang patuloy na umikot ang munggo. Libre ang unang 200.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: d9172352db88cb24
+source-hash: 9190c817e37687c0
 ---
 
 ## Bakit
+
+Sa panel ng Komun, **Mga Bayad sa Sirkulasyon** ang tawag dito.
 
 Ang mga munggo ay para gamitin, hindi para ipunin. Ang isang maliit na bayad sa malalaking balanse ay nagpapanatili sa mga ito na umiikot sa komunidad. Napupunta ito sa Komun, para sa lahat.
 
@@ -32,6 +34,8 @@ Araw-araw na naiipon ang bayad at kinukuha nang paunti-unti, tuwing susunod na g
 
 Sa **Talaan**, minamarkahan ng card sa itaas ang **+200** sa bar nito: **simula ng bayad**. Kapag humawak ka ng higit sa 200, sinasabi ito ng **Wallet** sa ilalim ng mga tab, halimbawa "400 ng iyong munggo ay lampas sa 200. Napupunta sa Komun ang maliit na buwanang bayad dito: mga 4.50 ngayong buwan." I-tap ang card para sa **Iyong munggo at iyong credit line**: ang bahagi nitong **Ang dalawang bayad** ang nagbibigay ng bawat rate.
 
-Sa **Wallet**, ipinapakita ng kahong **Buwanang bayad** kung humigit-kumulang magkano ang babayaran mo ngayong buwan. Lumalabas lang ito kapag may hawak kang munggo. Kapag lampas 1,000 munggo, nagiging amber ito at nagmumungkahing gumastos. Sa telepono, maaari mo itong i-tap para sa **Sirkulasyon ng Sistema**, na nagpapaliwanag sa bayad.
+Sa **Wallet**, ipinapakita ng kahong **Buwanang bayad** kung humigit-kumulang magkano ang babayaran mo ngayong buwan. Lumalabas lang ito kapag may hawak kang munggo. Kapag lampas 1,000 munggo, nagiging amber ito at nagmumungkahing gumastos. Sa telepono, maaari mo itong i-tap para magbasa pa tungkol sa bayad.
+
+Kung na-freeze ng isang admin ang iyong credit line, walang bar at walang card na mata-tap, at hindi ipinapakita ng **Wallet** ang mga pangungusap na iyon sa ilalim ng mga tab. Ipinapakita pa rin ng kahong **Buwanang bayad** kung humigit-kumulang magkano ang babayaran mo.
 
 Hindi ipinopausa ng Holiday Mode ang bayad.

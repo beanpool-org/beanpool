@@ -3,7 +3,7 @@ slug: your-12-words
 title: Deine 12 Wörter
 summary: Die 12 Wörter sind der Schlüssel zu deinem Konto. Warum sie wichtig sind, wo du sie findest, wie du sie schützt und ein Login als zweiten Weg hinzufügst.
 related: recovery, joining, communities, faq
-source-hash: 3128703acde3849f
+source-hash: ecc6f7737daaccbe
 ---
 
 ## Warum sie wichtig sind

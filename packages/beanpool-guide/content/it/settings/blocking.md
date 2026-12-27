@@ -4,16 +4,16 @@ title: Bloccare qualcuno
 summary: Nascondi i post e i messaggi di qualcuno e ripristinali in seguito se lo desideri.
 related: reporting, messages, privacy, getting-help
 help: Persone che hai bloccato. I loro post e messaggi sono nascosti; sblocca qualcuno qui.
-source-hash: d1dac7cc33d37214
+source-hash: 4ba520b93dec17a1
 ---
 
 ## Come bloccare
 
-- Sul loro profilo: tocca **Blocca**, oppure **Blocca** e il loro nome più in basso.
-- Su uno dei loro post (app per telefono): tocca **Blocca utente**. Un post nell'app web non ha il pulsante di blocco.
-- Da una chat: tocca il loro nome in alto per aprire il profilo (la pagina dell'impresa, per un'impresa), sul telefono e sul web, poi **Blocca**. Nell'app web, una chat con una persona ha anch'essa **Blocca** in alto.
+- Sul loro profilo: tocca **⋯** (**Altre opzioni**), poi **Blocca** e il loro nome. In una versione più vecchia dell'app per telefono, tocca **Blocca**, oppure **Blocca** e il loro nome più in basso.
+- Su uno dei loro post o eventi: tocca **Blocca** e il loro nome in fondo. Una versione più vecchia dell'app per telefono ha **Blocca utente** su un post, e nessun blocco su un evento.
+- Da una chat: tocca il loro nome in alto per aprire il profilo (la pagina dell'impresa, per un'impresa), sul telefono e sul web, e blocca lì la persona. Nell'app web, una chat con una persona ha anch'essa **Blocca** in alto.
 
-Nell'app per telefono, conferma con **Blocca utente** (**Blocca** sulla pagina di un'impresa). Nell'app web, il browser ti chiede di confermare: tocca **OK**.
+Un riquadro ti chiede di confermare: tocca **Blocca**. C'è una casella, **Segnala anche … ai moderatori**, spenta finché non la tocchi. Con la casella spuntata, scegli un motivo, e il pulsante dice **Blocca e segnala**. In una versione più vecchia dell'app per telefono, conferma con **Blocca utente** (**Blocca** sulla pagina di un'impresa).
 
 ## Cosa comporta
 
@@ -22,7 +22,7 @@ Nell'app per telefono, conferma con **Blocca utente** (**Blocca** sulla pagina d
 - Scompaiono dalle tue chat e dall'elenco Persone, e non potete inviarvi messaggi. Nell'app per telefono, una persona che avevi aggiunto compare ancora nella scheda **Amici**: vedi sotto "Cosa non comporta". L'app web li nasconde da ogni elenco.
 - I loro post nel Polso continuano a essere visibili. Sul telefono, anche i loro pin sulla Mappa restano visibili. La Mappa dell'app web li nasconde.
 - Nel tuo Mastro, i fagioli provenienti da loro mostrano la dicitura "Fagioli da un membro che hai bloccato" invece della nota che avevano inviato.
-- Viene inviata una segnalazione ai moderatori della tua comunità, che possono esaminare la situazione.
+- Bloccare non accusa nessuno: non parte alcuna segnalazione se non la chiedi tu. Una versione più vecchia dell'app per telefono è diversa: lì bloccare invia anche una segnalazione ai moderatori della tua comunità.
 
 ## Cosa fa la tua comunità al riguardo
 
@@ -58,6 +58,7 @@ Se il server della tua comunità è troppo vecchio per conservare i blocchi, un 
 - Nell'app per telefono, se reinstalli l'app o usi un altro telefono, la tua comunità conserva comunque i tuoi blocchi, quindi i loro messaggi continuano a non raggiungerti. L'app per telefono non recupera il tuo elenco: bloccali di nuovo lì per nascondere i loro post.
 - Nell'app web, la tua comunità conserva i tuoi blocchi collegati al tuo account. Accedi da qualsiasi browser e torneranno. Uscire non lascia alcuna traccia su quel computer. Vedi "Usare BeanPool nel browser web".
 - I gestori del server della tua comunità possono vedere chi hai bloccato, in entrambe le app, così come possono vedere le segnalazioni.
+- I moderatori della tua comunità vedono quanti membri hanno bloccato una persona, non chi. Quando più membri bloccano la stessa persona nell'arco di un mese, i proprietari e gli amministratori vengono informati di quel numero. In una comunità piccola un numero può essere facile da indovinare.
 - Un blocco effettuato nell'app per telefono compare anche nell'app web. Un blocco effettuato nell'app web non compare nell'app per telefono, ma la tua comunità lo conserva, quindi i loro messaggi non ti raggiungono in nessuna delle due. Anche l'app per telefono lo legge: non mostra alcuna richiesta di messaggio da quella persona, in nessuna comunità sul telefono, e non ne accetta mai una per te.
 - Un blocco effettuato nell'app web vale solo in quella comunità. Per bloccare qualcuno in tutte le tue comunità, bloccalo nell'app per telefono.
 - Se sblocchi nell'app web qualcuno che avevi bloccato nell'app per telefono, sbloccalo anche nell'app per telefono. Il telefono conserva il proprio elenco e continua a nascondere quella persona.

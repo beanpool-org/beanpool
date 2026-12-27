@@ -3,7 +3,7 @@ slug: how-it-works
 title: Como o BeanPool funciona
 summary: Feijões, trocas, ofertas e pedidos, e crédito, em palavras simples.
 related: posting, a-deal-step-by-step, credit-line, gifts, circulation-fee, trust-badges
-source-hash: 91bafbe76166fabc
+source-hash: 31cd238b2fd4f6bb
 ---
 
 ## Feijões
@@ -27,7 +27,7 @@ Em uma comunidade com feijões, os feijões que você tem são seus para gastar:
 ## Como funciona uma troca
 
 - Você encontra uma Oferta que deseja e a solicita, ou alguém atende ao seu Pedido.
-- Quando a troca é combinada, os feijões de quem compra ficam retidos com segurança. Ninguém pode gastá-los enquanto a troca estiver em andamento.
+- Quando a troca é combinada, os feijões de quem compra ficam retidos em custódia. Ninguém pode gastá-los enquanto a troca estiver em andamento.
 - O trabalho é feito.
 - Quem compra confirma que foi feito. Então os feijões vão para quem vende.
 
@@ -55,7 +55,7 @@ Sua linha de crédito cresce com a sua **confiança**:
 - Avaliações em estrelas são importantes. Se as pessoas avaliarem você, sua média de avaliação ajusta a confiança que as suas trocas geram: 5 estrelas mantêm tudo, 1 estrela mantém 60%.
 - O limite máximo que qualquer linha de crédito pode atingir é de 2.000 feijões abaixo de zero. Uma comunidade que confirma seus membros pode permitir mais (veja abaixo).
 
-## Suas Ofertas liberam seu crédito
+## Sua primeira Oferta libera seu crédito
 
 Quanto da sua linha de crédito você pode usar depende das suas Ofertas.
 
@@ -81,8 +81,8 @@ Um emblema é um reconhecimento, nada mais. Ele não libera nada. Todos podem ne
 Sua comunidade tem um fundo compartilhado de feijões chamado **Bens comuns**. As taxas vão para ele. Os membros decidem juntos como ele é gasto.
 
 - **Taxa de mercado:** 1,5% de cada pagamento no mercado vai para os Bens comuns. Ela sai do valor que quem vende recebe.
-- **Taxa de circulação:** feijões são feitos para circular, não para ficar parados. Os primeiros 200 feijões que você tem são sempre isentos. Acima disso, uma pequena taxa mensal vai para os Bens comuns: 1% ao mês sobre feijões entre 200 e 500, 1,5% entre 500 e 1.000, 2% entre 1.000 e 2.000, e 2,5% acima de 2.000.
-- Saldos abaixo de zero nunca pagam a taxa de circulação. Presentes nunca pagam taxa.
+- **Taxa mensal:** feijões são feitos para circular, não para ficar parados. Os primeiros 200 feijões que você tem são sempre isentos. Acima disso, uma pequena taxa mensal vai para os Bens comuns: 1% ao mês sobre feijões entre 200 e 500, 1,5% entre 500 e 1.000, 2% entre 1.000 e 2.000, e 2,5% acima de 2.000.
+- Saldos abaixo de zero nunca pagam a taxa mensal. Presentes nunca pagam taxa.
 
 ## Empreendimentos e grupos
 

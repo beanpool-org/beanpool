@@ -3,7 +3,7 @@ slug: beans-and-the-global-community
 title: Frijoles y la comunidad global
 summary: Para qué sirve la comunidad global, una entre muchas, y qué ves allí: el marcador 🏘️ Comunidad local, la comunidad de muestra Example Valley, por qué los frijoles esperan allí y cómo iniciar o buscar una comunidad local.
 related: finding-a-community, how-it-works, joining, communities, your-balance, decisions
-source-hash: 55de617338c84bd8
+source-hash: 0d235f6fbf279f35
 ---
 
 ## Para qué sirve la comunidad global
@@ -31,7 +31,7 @@ Una comunidad local añade un registro de quién ayudó a quién, en **Frijoles*
 Algunas partes de BeanPool residen en una comunidad local:
 
 - Los Frijoles y tu Registro;
-- los tratos, donde los frijoles se retienen de forma segura hasta completar la tarea;
+- los tratos, donde los frijoles quedan retenidos en custodia hasta completar la tarea;
 - los emprendimientos y los frijoles compartidos de Bienes comunes;
 - las Decisiones, las votaciones que comprometen a una comunidad;
 - las invitaciones.
@@ -55,7 +55,7 @@ Las pantallas con el marcador muestran **Valle de Ejemplo**: una comunidad ficti
 
 - **Registro:** un miembro de ejemplo con 85 frijoles, margen para gastar hasta −200, una insignia de confianza y algunos intercambios recientes, como pan, una hora de jardinería y algunos plantines.
 - **Bienes comunes:** Example Valley Bakery, un emprendimiento que sus miembros custodian, y una Decisión: un área de compostaje, pagada con los frijoles compartidos de Bienes comunes.
-- **Tus tratos,** en el Mercado: tres tratos de ejemplo: uno esperando por ti, uno con los frijoles retenidos de forma segura y uno completado.
+- **Tus tratos,** en el Mercado: tres tratos de ejemplo: uno esperando por ti, uno con los frijoles retenidos en custodia y uno completado.
 
 Nadie en Example Valley tiene nombre propio. Verás "un vecino", "Bienes comunes" o "Panadería de Valle de Ejemplo". Nada de esto es real ni te pertenece.
 

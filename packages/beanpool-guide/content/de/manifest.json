@@ -67,7 +67,7 @@
       },
       "summary": {
         "text": "Entscheidungen und Abstimmungen, die gemeinsamen Bohnen, deine Gruppen, Betriebe und Verwalter, und Ortswissen in Lernen. Umfragen und Veranstaltungen sind auch hier; du findest sie im Markt.",
-        "sourceHash": "a3c8efef442da129"
+        "sourceHash": "4c18123741017999"
       }
     },
     "ledger": {
@@ -76,8 +76,8 @@
         "sourceHash": "ee69eb4afc76aae0"
       },
       "summary": {
-        "text": "Dein Kontostand, Kreditrahmen, Kredit, den du bekommen hast, Geschenke, Vertrauensabzeichen, das Limit je Handelspartner und die Umlaufgebühr.",
-        "sourceHash": "0679e50652aea260"
+        "text": "Dein Kontostand, Kreditrahmen, Kredit, den du bekommen hast, Geschenke, Vertrauensabzeichen, das Limit je Handelspartner und die Monatsgebühr.",
+        "sourceHash": "b9d005994c3e407c"
       }
     },
     "settings": {
@@ -519,7 +519,7 @@
       },
       "summary": {
         "text": "Gemeinsame Unternehmungen mit eigenen Bohnen: finden, unterstützen oder selbst gründen.",
-        "sourceHash": "8302886bb796749e"
+        "sourceHash": "93f5b276d29a9a3d"
       }
     },
     "keepers": {
@@ -539,7 +539,7 @@
       },
       "summary": {
         "text": "Die geteilten Bohnen deiner Community: woher sie kommen und wie sie verwendet werden.",
-        "sourceHash": "aaf9158560e5d6aa"
+        "sourceHash": "7617235a393ec01d"
       }
     },
     "your-balance": {
@@ -549,7 +549,7 @@
       },
       "summary": {
         "text": "Wie viele Bohnen du hast, was gebunden ist, jeder Handel und jedes Geschenk und wer deinen Kontostand sehen kann.",
-        "sourceHash": "f5611dc44bab8855"
+        "sourceHash": "a5d194bb67f8e628"
       },
       "help": {
         "text": "Deine Bohnen: dein Guthaben, was in einem Deal gebunden ist, und jeder Handel sowie jedes Geschenk. Jeder startet bei null.",
@@ -573,7 +573,7 @@
       },
       "summary": {
         "text": "Jemandem Bohnen ohne Gegenleistung senden.",
-        "sourceHash": "7eaddf0c6cd54a04"
+        "sourceHash": "3264f9ef49e9b4d9"
       }
     },
     "trust-badges": {
@@ -598,12 +598,12 @@
     },
     "circulation-fee": {
       "title": {
-        "text": "Die Umlaufgebühr",
-        "sourceHash": "e237d280aa62b186"
+        "text": "Die Monatsgebühr",
+        "sourceHash": "878fd5ac843eb105"
       },
       "summary": {
         "text": "Eine kleine monatliche Gebühr auf hohe Guthaben, damit Bohnen in Bewegung bleiben. Die ersten 200 sind frei.",
-        "sourceHash": "c9efbe6aa5cb9873"
+        "sourceHash": "edfe490a2e42a16a"
       }
     },
     "privacy": {
@@ -723,7 +723,7 @@
       },
       "summary": {
         "text": "Auf diesem Handy abmelden oder dein Konto dauerhaft löschen, und was mit deinen Bohnen passiert.",
-        "sourceHash": "d28cb71428dd6615"
+        "sourceHash": "b012c3f160034f4b"
       }
     },
     "recovery": {

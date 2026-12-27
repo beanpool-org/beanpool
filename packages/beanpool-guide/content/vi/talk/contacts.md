@@ -4,7 +4,7 @@ title: Danh bạ riêng của bạn
 summary: Một danh bạ chỉ mình bạn mở được, trên mọi điện thoại hay trình duyệt và trong mọi cộng đồng bạn tham gia. Cách đưa mọi người vào, mời họ, và những gì máy chủ của cộng đồng bạn thấy được và không thấy được.
 related: messages, people, blocking, privacy, recovery, leaving-or-deleting
 help: Danh bạ riêng của bạn. Chỉ bạn mở được danh sách. Đưa người từ điện thoại hoặc tệp danh bạ vào, thêm ai đó thủ công, hoặc mời họ.
-source-hash: 15d39b6f9561da20
+source-hash: 67becbdadf5f8512
 ---
 
 ## Danh bạ là gì
@@ -18,7 +18,7 @@ Danh bạ không giống Bạn bè. Một người bạn thuộc về một cộ
 Nhấn vào **Chat**.
 
 - **Trên điện thoại:** nhấn nút hình người bên cạnh cây bút chì, trong hàng có ô tìm kiếm. Cho đến khi bạn dùng nút này hoặc đóng nó, một dòng bên dưới hàng đó ghi **Mang danh bạ theo cùng bạn.**, kèm **Nhập danh bạ** và ⓘ.
-- **Trong ứng dụng web:** nhấn **👥 Nhập danh bạ** bên cạnh **✉️ Tin nhắn trực tiếp mới**. Nút này ghi **👥 Danh bạ** khi bạn đã có ai đó trong danh sách. ⓘ bên cạnh cho biết danh sách được lưu giữ như thế nào.
+- **Trong ứng dụng web:** nhấn nút hình người bên cạnh cây bút, ở hàng có ô tìm kiếm. Nút là **Nhập danh bạ** cho đến khi danh sách của bạn có ai đó, sau đó là **Danh bạ**. ⓘ trên trang đó cho biết danh sách được lưu giữ như thế nào.
 
 Hàng đầu tiên của **Tin nhắn mới**, trong cả hai ứng dụng, cũng mở được danh bạ.
 

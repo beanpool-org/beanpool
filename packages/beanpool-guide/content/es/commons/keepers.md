@@ -3,7 +3,7 @@ slug: keepers
 title: Custodios
 summary: Las personas que gestionan un emprendimiento y responden por él. Cómo unirse, objetar y retirarse.
 related: enterprises, rules, credit-line, commons-fund
-source-hash: da08d42d0c24207b
+source-hash: 7413c0f4e6022597
 ---
 
 ## Qué hace un custodio

@@ -3,7 +3,7 @@ slug: your-profile
 title: Iyong profile
 summary: Iyong pangalan, larawan, ilang salita tungkol sa iyo, at sino ang makakakita sa iyong mga detalye sa pakikipag-ugnayan.
 related: privacy, trust-badges, joining, people
-source-hash: 6b9c624f3bd6e64f
+source-hash: f5f3066a28166444
 ---
 
 ## Palitan ang iyong pangalan, larawan o bio
@@ -20,7 +20,7 @@ Sa web app, i-tap ang **I-edit ang Profile**, palitan ang larawan gamit ang **Ka
 
 Sa telepono, ipinapakita ng iyong card ang iyong pangalan sa aktibong komunidad, tulad ng "Iyong pangalan sa Sydney". Hilahin pababa upang i-refresh ang iyong profile mula sa komunidad kung napalitan ang iyong pangalan sa ibang device.
 
-Maaari mo ring i-tap ang **Muling Patakbuhin ang Setup** sa Mga Setting. Gagabayan ka nitong muli sa iyong pangalan at larawan, humigit-kumulang kung nasaan ka (sa pandaigdigang komunidad, sa app sa telepono), at ang maikling tour kung paano gumagana ang BeanPool. Sa isang web browser, itakda ang iyong lugar sa **Mga Setting**, sa ilalim ng **Iyong lugar**.
+Maaari mo ring i-tap ang **Muling Patakbuhin ang Setup** sa Mga Setting. Gagabayan ka nitong muli sa iyong pangalan at larawan, at, sa pandaigdigang komunidad sa app sa telepono, humigit-kumulang kung nasaan ka. Sa isang web browser, itakda ang iyong lugar sa **Mga Setting**, sa ilalim ng **Iyong lugar**.
 
 ## Bago ka mag-post
 

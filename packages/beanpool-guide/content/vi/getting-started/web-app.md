@@ -3,7 +3,7 @@ slug: web-app
 title: Dùng BeanPool trên trình duyệt web
 summary: Ứng dụng web làm được hầu hết những gì ứng dụng điện thoại làm. Tham gia cộng đồng toàn cầu trên trình duyệt, khôi phục tài khoản, đồng bộ sang điện thoại và các tên nút khác biệt.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: 10e5c4f48205f396
+source-hash: b0c46c2f602d69cb
 ---
 
 ## Cùng một tài khoản, một màn hình khác
@@ -45,7 +45,7 @@ Nếu ai đó ở đây đã dùng tên bạn chọn, bạn sẽ nhận được
 
 Nếu bạn đóng trang giữa chừng, hãy mở lại trong vòng 10 phút và trang sẽ tiếp tục với cùng tên đó.
 
-**Một tài khoản cho mỗi trình duyệt.** Nếu bạn tham gia ở hai tab cùng một lúc, tab thứ hai sẽ báo **Trình duyệt này đã có một tài khoản** và đưa ra nút **Mở** kèm theo tên tài khoản đó. Không có gì thay thế nó. Nếu việc tham gia của tab thứ hai cũng đã thành công, tài khoản đó cũng được lưu trên trình duyệt này, và nút **Hiển thị** (tên của nó) **12 từ** sẽ hiển thị các từ của nó: hãy viết chúng ra giấy nếu bạn muốn giữ lại tài khoản đó. Để sử dụng tài khoản đó thay thế, hãy đăng xuất trong Cài đặt (**Chỉ xóa khỏi thiết bị này**), sau đó khôi phục bằng những từ đó.
+**Một tài khoản cho mỗi trình duyệt.** Nếu bạn tham gia ở hai tab cùng một lúc, tab thứ hai sẽ báo **Trình duyệt này đã có một tài khoản** và đưa ra nút **Mở** kèm theo tên tài khoản đó. Không có gì thay thế nó. Nếu việc tham gia của tab thứ hai cũng đã thành công, tài khoản đó cũng được lưu trên trình duyệt này, và nút **Hiển thị** (tên của nó) **12 từ** sẽ hiển thị các từ của nó: hãy viết chúng ra giấy nếu bạn muốn giữ lại tài khoản đó. Để sử dụng tài khoản đó thay thế, hãy đăng xuất trong Cài đặt (**Sign out of this browser**), sau đó khôi phục bằng những từ đó.
 
 **Lần tham gia đã gửi đi luôn được ưu tiên.** Nếu trình duyệt này đã gửi đi một yêu cầu tham gia có thể đã thành công, trang web sẽ hỏi cộng đồng về yêu cầu đó trước mọi thao tác khác, ngay cả trước lời mời hoặc khôi phục tài khoản khác. Nếu bạn đã vào trong, bạn tiếp tục sử dụng. Nếu yêu cầu vẫn có thể được xử lý, trang sẽ yêu cầu bạn chờ vài phút, sau đó nhấn **Kiểm tra lại**. Điều này vẫn áp dụng ngay cả khi cộng đồng đã ngừng tiếp nhận thành viên mới.
 
@@ -96,13 +96,13 @@ Nếu 12 từ là cách duy nhất để bạn vào lại (bạn tham gia chỉ 
 ## Tên gọi và vị trí khác biệt
 
 - **Tham gia bằng lời mời:** nếu ai đó ở đây đã có tên bạn chọn, bạn sẽ nhận được tên đó kèm theo một con số, và bước **Ảnh của bạn** sẽ cho biết điều đó. **‹** trên bước **Ảnh của bạn** hiển thị riêng tên của bạn, cùng nút **Tiếp →**: hãy đổi tên (tối đa 20 ký tự) hoặc giữ nguyên, trên cùng một tài khoản. Nếu ai đó đã có tên mới, trang sẽ thông báo và gợi ý những tên khác.
-- **Các tab:** ứng dụng web có các tab **Trang chủ**, **Chợ**, **Bản đồ**, **Chung**, **Chat**, **Mọi người** và **Sổ cái**. Cả hai ứng dụng đều gọi tab này là **Chat**, và trên web **Mọi người** có tab riêng.
-- **Cài đặt và hồ sơ của bạn:** các nút nhỏ ở trên cùng bên phải: hồ sơ của bạn, dấu **?**, sau đó là Cài đặt. Trên màn hình rộng, chúng nằm ở cuối menu bên trái.
-- **Đăng Lời đề nghị hoặc Nhu cầu:** sử dụng nút **Bài đăng mới** trên trang **Bản đồ**.
+- **Các tab:** sáu tab giống như trên điện thoại, theo cùng thứ tự: **Trang chủ**, **Chợ**, **Bản đồ**, **Chat**, **Chung** và **Sổ cái**. **Mọi người** nằm trong **Chat**. Trên màn hình rộng, menu bên trái cũng liệt kê **Mọi người** và **Nhịp đập**.
+- **Cài đặt và hồ sơ của bạn:** các nút nhỏ ở trên cùng bên phải: hồ sơ của bạn, dấu **?**, mời (một người có dấu cộng), sau đó là Cài đặt. Trên màn hình rộng, chúng nằm ở cuối menu bên trái.
+- **Đăng Lời đề nghị hoặc Nhu cầu:** nhấn **+ ĐĂNG TIN** trên **Trang chủ** hoặc **Chợ** (trên cửa sổ nhỏ là nút **+** tròn). Trên màn hình rộng, Trang chủ không có nút này. Trên **Bản đồ**, sử dụng **Bài đăng mới**.
 - **Giao diện:** tùy chọn được gọi là **Giống như thiết bị** thay vì "Giống như điện thoại".
 - **Chặn:** Cài đặt ghi **Quản lý thành viên bị chặn**. Cộng đồng của bạn lưu giữ danh sách chặn cùng tài khoản của bạn, vì vậy chúng sẽ quay lại khi bạn đăng nhập trên bất kỳ trình duyệt nào, và việc đăng xuất sẽ không để lại thông tin gì về chúng trên máy tính. Những người vận hành máy chủ cộng đồng của bạn có thể thấy bạn đã chặn ai. Việc chặn và bỏ chặn cần có kết nối mạng: khi không có kết nối, ứng dụng web sẽ thông báo và không có gì thay đổi. Các lượt chặn thực hiện trong ứng dụng điện thoại cũng hiển thị ở đây, khi điện thoại đã trực tuyến. Một lượt chặn thực hiện ở đây không hiển thị trong ứng dụng điện thoại, nhưng cộng đồng của bạn vẫn lưu giữ nó, nên tin nhắn của họ không đến được với bạn trên cả hai. Xem "Chặn một người".
 - **Các cuộc trò chuyện:** phần chat trên web có các nút **Báo cáo** và **Chặn** ở trên cùng. Trong cuộc trò chuyện của một nhóm, **Báo cáo** dưới tin nhắn của ai đó sẽ báo cáo riêng tin nhắn đó.
-- **Xin tham gia và trả lời:** trên cộng đồng toàn cầu, **Xin tham gia** nằm dưới mỗi cộng đồng trên thẻ **Tìm cộng đồng của bạn** ở Trang chủ, và trang riêng của một cộng đồng sẽ đưa bạn đến đó với cộng đồng ấy ở đầu. Trên cộng đồng của bạn, các yêu cầu tham gia nằm trong **Mọi người**, rồi **Lời mời**, **Muốn tham gia**. Xem "Tìm một cộng đồng gần bạn".
+- **Xin tham gia và trả lời:** trên cộng đồng toàn cầu, **Xin tham gia** nằm dưới mỗi cộng đồng trên thẻ **Tìm cộng đồng của bạn** ở Trang chủ, và trang riêng của một cộng đồng sẽ đưa bạn đến đó với cộng đồng ấy ở đầu. Trên cộng đồng của bạn, các yêu cầu tham gia nằm trong **Chat**, rồi **Mọi người**, **Lời mời**, **Muốn tham gia**. Xem "Tìm một cộng đồng gần bạn".
 - **Khu vực của bạn:** trên cộng đồng toàn cầu, Cài đặt của ứng dụng web cũng có mục **Khu vực của bạn**, và Chợ cùng Bản đồ của nó sẽ bắt đầu từ khu vực đó. Xem "Khu vực bạn".
 - **Cộng đồng toàn cầu:** trên một cộng đồng địa phương, Cài đặt có một hàng **Cộng đồng toàn cầu** dưới mục **BEANPOOL**, kèm theo địa chỉ của nó và dòng chữ **Cộng đồng toàn cầu chỉ là một trong nhiều cộng đồng. Cộng đồng riêng của bạn chạy trên máy chủ riêng và không bao giờ phụ thuộc vào nó.** Mục này sẽ mở cộng đồng toàn cầu mà máy chủ của cộng đồng bạn chỉ định, trong một tab mới. Tài khoản của bạn chưa có ở đó cho đến khi bạn mang nó sang: trong tab đó, nhấn **Tham gia**, sau đó chọn **Tôi có 12 từ của mình**. Nếu cộng đồng của bạn không chỉ định cộng đồng nào, hàng này sẽ không xuất hiện.
 
@@ -155,4 +155,4 @@ Trên máy tính, bạn có thể cài đặt ứng dụng web để nó mở tr
 
 Các trình duyệt đôi khi xóa dữ liệu đã lưu, ví dụ như Safari sau một tuần không truy cập. Cho đến khi bạn đã xem 12 từ của mình, Cài đặt của ứng dụng web sẽ hiển thị một cảnh báo kèm theo nút **Xem & Lưu cụm từ khôi phục**. Hãy thực hiện và viết chúng ra giấy.
 
-Một trình duyệt đã lấy lại tài khoản của bạn bằng phương thức đăng nhập mà bản sao không lưu giữ 12 từ sẽ không có chúng, do đó nó không hiển thị cảnh báo như vậy. Ở đó, mục **Xem cụm từ khôi phục** sẽ báo **Chưa được lưu trong trình duyệt này**, và mở ra trang giải thích những gì có thể giúp lấy lại tài khoản của bạn thay thế: 12 từ của bạn, nếu bạn đã viết chúng ra giấy, hoặc phương thức đăng nhập mà Cài đặt hiển thị là đã kết nối. Nếu không có cả hai, chỉ ứng dụng điện thoại mới có thể làm được, nếu tài khoản cũng đang có trên điện thoại của bạn. Nút **Chỉ xóa khỏi thiết bị này** cũng nói điều tương tự trước khi bạn đăng xuất.
+Một trình duyệt đã lấy lại tài khoản của bạn bằng phương thức đăng nhập mà bản sao không lưu giữ 12 từ sẽ không có chúng, do đó nó không hiển thị cảnh báo như vậy. Ở đó, mục **Xem cụm từ khôi phục** sẽ báo **Chưa được lưu trong trình duyệt này**, và mở ra trang giải thích những gì có thể giúp lấy lại tài khoản của bạn thay thế: 12 từ của bạn, nếu bạn đã viết chúng ra giấy, hoặc phương thức đăng nhập mà Cài đặt hiển thị là đã kết nối. Nếu không có cả hai, chỉ ứng dụng điện thoại mới có thể làm được, nếu tài khoản cũng đang có trên điện thoại của bạn. Trước khi bạn đăng xuất, **Sign out of this browser** sẽ kiểm tra việc này giúp bạn, và cảnh báo nếu chưa giữ cách nào để quay lại.

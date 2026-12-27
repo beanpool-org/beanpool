@@ -3,7 +3,7 @@ slug: trading-partner-limit
 title: Ліміт 500 бобів на партнера
 summary: Чому обмін з багатьма людьми будує більше довіри, ніж часті угоди з кимось одним.
 related: credit-line, trust-badges, decisions, how-it-works
-source-hash: 832590eb930c9b0a
+source-hash: b11e8bdc6a07da9f
 ---
 
 ## Що він обмежує

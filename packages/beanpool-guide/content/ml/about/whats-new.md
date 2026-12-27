@@ -3,7 +3,7 @@ slug: whats-new
 title: പുതിയ വിശേഷങ്ങൾ
 summary: ആപ്പിൽ മാറിയ കാര്യങ്ങൾ ലളിതമായ വാക്കുകളിൽ.
 related: home, the-bean, how-it-works, rules, faq, communities
-source-hash: bfd19e808b52b169
+source-hash: 2ea738c8433a1855
 ---
 
 ## ഒരാൾ നൽകിയ ക്രെഡിറ്റ്

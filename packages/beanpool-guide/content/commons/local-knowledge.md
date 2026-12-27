@@ -51,7 +51,7 @@ A member who wrote 3 pages that are in Learn now, each of which helped at least 
 
 ## Thanking the writer
 
-Under a page someone else wrote, tap the button with their name, such as **🫘 Thank Ada**. It opens the Ledger's ordinary form for sending Beans, with the writer chosen and a note such as **Thanks for "Bus to town"** filled in. Change the amount or the note, then send it as any gift of your own Beans. Nobody else pays anything. The button shows only where your community uses Beans, and not on a page put together with an AI assistant. See "Sending a gift".
+Under a page someone else wrote, tap the button with their name, such as **Thank Ada**. It opens the Ledger's ordinary form for sending Beans, with the writer chosen and a note such as **Thanks for "Bus to town"** filled in. Change the amount or the note, then send it as any gift of your own Beans. Nobody else pays anything. The button shows only where your community uses Beans, and not on a page put together with an AI assistant. See "Sending a gift".
 
 ## Suggesting a page
 

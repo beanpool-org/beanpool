@@ -4,12 +4,12 @@ title: Fonctionnement de la communauté
 summary: Les règles et réglages de votre communauté : qui peut rejoindre, haricots, décisions, demandes de message et sécurité.
 related: home, joining, rules, messages, what-the-admins-can-see, credit-risk
 help: Cette page explique les réglages de la carte de votre communauté : comment on rejoint, haricots, demandes de message, votes et règles de sécurité.
-source-hash: 8b5467c14a87ad0d
+source-hash: cb066aff72b2c8d8
 ---
 
 ## Comment fonctionne cette communauté
 
-Chaque communauté BeanPool choisit ses propres règles et réglages. Vous pouvez consulter les règles de votre communauté à tout moment sur l'Accueil, sur la carte du bas sous les chiffres, en touchant **Comment ça marche**, ou dans **Paramètres → Comment fonctionne cette communauté**.
+Chaque communauté BeanPool choisit ses propres règles et réglages. Vous pouvez consulter les règles de votre communauté à tout moment sur l'Accueil, sur la carte du bas sous les chiffres, en touchant **Comment fonctionne cette communauté**, ou dans **Paramètres → Comment fonctionne cette communauté**.
 
 Voici ce que signifie chaque règle.
 
@@ -29,9 +29,9 @@ Les **haricots** sont la monnaie de crédit mutuel de la communauté. Quand les 
 
 Dans une communauté avec des haricots, cette page indique : « Les personnes qui accordent du crédit ici (les propriétaires, les administrateurs et les parrains) peuvent voir votre solde et votre ligne de crédit, et chaque consultation est enregistrée. » Rien à cocher. Voir « Ce que voient les admins » pour ce qu'elles voient, et « Risque de crédit : d’où il vient ».
 
-## Membres confirmés et plancher connu
+## La ligne de crédit des membres confirmés
 
-Dans les communautés où les haricots et la confirmation des membres sont activés, les **membres confirmés** peuvent devoir jusqu'à un montant convenu de haricots — le plancher connu — tout en gardant une Offre publiée. Cela donne aux membres la confiance nécessaire pour commencer à échanger dès le premier jour. La page indique ensuite ce que surveillent les administrateurs : « Les administrateurs tiennent aussi une liste des membres confirmés dont la dette dépasse la moitié de leur ligne de crédit, ou dont le solde est en débit sans aucune vente depuis 60 jours », avec les chiffres de votre communauté.
+Dans les communautés où les haricots et la confirmation des membres sont activés, les **membres confirmés** reçoivent une ligne de crédit d'un nombre convenu de haricots, qu'ils peuvent utiliser dès qu'ils ont partagé une Offre. Cela donne aux membres la confiance nécessaire pour commencer à échanger dès le premier jour. La page indique ensuite ce que surveillent les administrateurs : « Les administrateurs tiennent aussi une liste des membres confirmés dont la dette dépasse la moitié de leur ligne de crédit, ou dont le solde est en débit sans aucune vente depuis 60 jours », avec les chiffres de votre communauté.
 
 ## Messages
 

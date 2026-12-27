@@ -3,7 +3,7 @@ slug: finding-a-community
 title: Buscar una comunidad cerca
 summary: Desde la comunidad global, encuentra una comunidad cerca y pide unirte, recibe un aviso si surge una cerca o inicia una tú mismo.
 related: joining, home, communities, beans-and-the-global-community, near-you, recovery
-source-hash: 6078ea7696e69fac
+source-hash: 4e6fd6968c6d9a2d
 ---
 
 ## Por qué una comunidad local
@@ -129,7 +129,7 @@ Cuando empieza una comunidad listada a menos de unos 25 km, se avisa a todos en 
 
 Las personas pueden pedir unirse a tu comunidad desde la comunidad global, o desde la primera pantalla de la app del teléfono con la dirección de tu comunidad. Cuando alguien lo pide, los propietarios y administradores reciben una notificación (**Alguien pidió unirse a tu comunidad.**) y un recuento en **Inicio**, en **Te necesita** (**2 personas pidieron unirse**). En una comunidad donde cualquier miembro puede invitar, también se avisa a los miembros que activaron **Solicitudes para unirse** en **Preferencias de notificaciones**, y si nadie responde en 3 días, el recuento se muestra a todos los miembros en **Inicio** para que alguien pueda darles la bienvenida.
 
-La notificación abre la app del teléfono. Al tocar la línea se abre **Personas** y luego **Invitaciones**, en la app que estés usando. Para ir por tu cuenta, toca **Chat**, luego **Personas** y luego **Invitaciones** en la app del teléfono, o abre **Personas** y luego **Invitaciones** en la app web. Las solicitudes aparecen bajo **Quiere unirse**, con su nombre, sus palabras y de dónde vienen, y los mismos dos botones en ambas apps.
+La notificación abre la app del teléfono. Al tocar la línea se abre **Personas** y luego **Invitaciones**, en la app que estés usando. Para ir por tu cuenta, toca **Chat**, luego **Personas** y luego **Invitaciones**, en cualquiera de las dos apps. Las solicitudes aparecen bajo **Quiere unirse**, con su nombre, sus palabras y de dónde vienen, y los mismos dos botones en ambas apps.
 
 - **Invitar:** crea una invitación que solo su cuenta puede usar. Su app la encuentra por sí sola, y esa persona se une con un solo toque.
 - **Ahora no:** no se le avisa. Sigue viendo "sin respuesta todavía" y no puede volver a pedirlo durante 30 días.

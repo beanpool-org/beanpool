@@ -21,7 +21,7 @@ For now, the one place to send a bill is an invite: you can add a bill for the p
 
 ## Adding a bill to an invite
 
-- Open **Invites**: on the phone, the person with a plus at the top right; in the web app, **People**, then **Invites**. See "Joining BeanPool".
+- Open **Invites**: on the phone, the person with a plus at the top right; in the web app, the same icon, or **Chat**, then **People**, then **Invites**. See "Joining BeanPool".
 - Under the note (and under **Vouch for them**, if you are a voucher), tap **Add a bill for them (optional)**. Two boxes open: **What is it for?** and **How many Beans?**
 - Under them it says what you would receive, such as **You receive 59.10 of 60 Beans: 1.5% goes to the community.**, and **They choose whether to pay, once they have joined. Nothing is taken by itself.**
 - Tap **Generate Ticket** (in the web app, **Generate New Invite**). The bill goes with the invite only while the fold is open: close it and the invite goes without a bill. What you typed stays, in case you open it again.
@@ -39,7 +39,7 @@ For now, the one place to send a bill is an invite: you can add a bill for the p
 These are the rules your community's server keeps for every bill.
 
 - Paying moves the Beans at once and for good. It can't be undone.
-- The 1.5% community fee comes off what the sender receives, as in any deal. A bill of 60 Beans gives the sender 59.10, and 0.90 goes to your community's Commons.
+- The 1.5% market fee comes off what the sender receives, as in any deal. A bill of 60 Beans gives the sender 59.10, and 0.90 goes to your community's Commons.
 - **A first bill uses Beans you hold.** If you and the sender have finished a deal on a listing (either of you paying), or have a standing deal running, you can pay their bill from your credit line, as far as it is open (see "Your credit line"). Otherwise, a bill from them can only be paid with Beans you hold: it can never take you below zero.
 - Saying no is quiet. The sender is not told: their bill reads "not paid" until it expires.
 - A bill waits 30 days from reaching you, then expires. Until it is paid, the sender can withdraw it.

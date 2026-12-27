@@ -3,7 +3,7 @@ slug: keepers
 title: Sorumlular
 summary: Bir girişimi yöneten ve arkasında duran kişiler. Nasıl katılınır, itiraz edilir ve ayrılınır.
 related: enterprises, rules, credit-line, commons-fund
-source-hash: da08d42d0c24207b
+source-hash: 7413c0f4e6022597
 ---
 
 ## Bir sorumlu ne yapar

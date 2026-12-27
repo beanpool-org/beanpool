@@ -3,7 +3,7 @@ slug: whats-new
 title: 最新动态
 summary: 用通俗易懂的话介绍应用的最新变化。
 related: home, the-bean, how-it-works, rules, faq, communities
-source-hash: bfd19e808b52b169
+source-hash: 2ea738c8433a1855
 ---
 
 ## 他人给你的信用

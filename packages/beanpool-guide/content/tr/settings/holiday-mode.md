@@ -3,7 +3,7 @@ slug: holiday-mode
 title: Tatil Modu
 summary: Tatil Modu siz uzaktayken Tekliflerinizi gizler ve yeni talepleri duraklatır.
 related: my-deals, notifications, credit-line, leaving-or-deleting
-source-hash: b0101b7a6dffbb40
+source-hash: 96038d93d1ff84a4
 ---
 
 ## Açma
@@ -17,7 +17,7 @@ source-hash: b0101b7a6dffbb40
 - Hiç kimse size yeni talep gönderemez.
 - Kendiniz bir gönderi paylaşamaz veya bir takas başlatamazsınız.
 - Bakiyeniz ve kredi limitiniz olduğu gibi kalır.
-- Hediyeler çalışmaya devam eder ve büyük bakiyelerdeki dolaşım ücreti geçerliliğini korur.
+- Hediyeler çalışmaya devam eder ve büyük bakiyelerdeki aylık ücret geçerliliğini korur.
 
 ## Geri dönme
 

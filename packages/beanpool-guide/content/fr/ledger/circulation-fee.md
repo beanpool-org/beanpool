@@ -1,12 +1,14 @@
 ---
 slug: circulation-fee
-title: Frais de circulation
+title: Frais mensuels
 summary: Une petite contribution mensuelle sur les soldes élevés pour faire circuler les haricots. Les 200 premiers sont exemptés.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: d9172352db88cb24
+source-hash: 9190c817e37687c0
 ---
 
 ## Pourquoi
+
+Dans le panneau des Communs, on les appelle **Frais de circulation**.
 
 Les haricots sont faits pour être utilisés, pas pour être accumulés. De petits frais sur les soldes élevés les maintiennent en circulation dans la communauté. Ils vont aux Communs, au bénéfice de tous.
 
@@ -32,6 +34,8 @@ Les frais s'accumulent jour après jour et sont prélevés par petites fractions
 
 Sur le **Registre**, la carte en haut marque **+200** sur sa barre : **début des frais**. Quand vous détenez plus de 200, **Portefeuille** le dit sous les onglets, par exemple « 400 de vos haricots sont au-dessus de 200. De petits frais mensuels sur ceux-ci vont aux Communs : environ 4,50 ce mois-ci. » Touchez la carte pour **Vos haricots et votre ligne de crédit** : sa partie **Les deux frais** donne chaque taux.
 
-Dans **Portefeuille**, l'encadré **Frais mensuels** indique approximativement ce que vous paierez ce mois-ci. Il ne s'affiche que lorsque vous détenez des haricots. Au-delà de 1 000 haricots, il devient orange et suggère d'en dépenser une partie. Sur le téléphone, vous pouvez le toucher pour ouvrir **Circulation du système**, qui explique ces frais.
+Dans **Portefeuille**, l'encadré **Frais mensuels** indique approximativement ce que vous paierez ce mois-ci. Il ne s'affiche que lorsque vous détenez des haricots. Au-delà de 1 000 haricots, il devient orange et suggère d'en dépenser une partie. Sur le téléphone, vous pouvez le toucher pour en savoir plus sur ces frais.
+
+Si un administrateur a suspendu votre ligne de crédit, il n'y a ni barre ni carte à toucher, et **Portefeuille** n'affiche pas ces phrases sous les onglets. L'encadré **Frais mensuels** indique toujours à peu près ce que vous paierez.
 
 Le Mode vacances ne suspend pas ces frais.

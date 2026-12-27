@@ -3,7 +3,7 @@ slug: finding-a-community
 title: Achar uma comunidade próxima
 summary: A partir da comunidade global, encontre uma comunidade perto de você e peça para entrar, receba aviso quando surgir uma ou crie a sua.
 related: joining, home, communities, beans-and-the-global-community, near-you, recovery
-source-hash: 6078ea7696e69fac
+source-hash: 4e6fd6968c6d9a2d
 ---
 
 ## Por que uma comunidade local
@@ -129,7 +129,7 @@ Quando uma comunidade listada começa a até cerca de 25 km, todo mundo no círc
 
 As pessoas podem pedir para entrar na sua comunidade pela comunidade global, ou pela primeira tela do aplicativo para celular com o endereço da sua comunidade. Quando alguém pede, os proprietários e administradores recebem uma notificação (**Alguém pediu para entrar na sua comunidade.**) e uma contagem no **Início** em **Precisa de você** (**2 pessoas pediram para entrar**). Em uma comunidade onde qualquer membro pode convidar, os membros que ativaram **Pedidos para entrar** em **Preferências de notificação** também recebem a notificação, e se ninguém responder em 3 dias, a contagem aparece para todos os membros no **Início**, para que alguém possa dar as boas-vindas.
 
-A notificação abre o aplicativo para celular. Tocar na linha abre **Pessoas** e depois **Convites**, em qualquer um dos aplicativos que você estiver usando. Para ir até lá por conta própria, toque em **Bate-papo**, depois em **Pessoas** e depois em **Convites** no aplicativo para celular, ou abra **Pessoas** e depois **Convites** no aplicativo web. Os pedidos aparecem em **Quer entrar**, com o nome, as palavras da pessoa e de onde ela veio, e os mesmos dois botões nos dois aplicativos.
+A notificação abre o aplicativo para celular. Tocar na linha abre **Pessoas** e depois **Convites**, em qualquer um dos aplicativos que você estiver usando. Para ir até lá por conta própria, toque em **Bate-papo**, depois em **Pessoas** e depois em **Convites**, em qualquer um dos dois aplicativos. Os pedidos aparecem em **Quer entrar**, com o nome, as palavras da pessoa e de onde ela veio, e os mesmos dois botões nos dois aplicativos.
 
 - **Convidar:** cria um convite que só a conta da pessoa pode usar. O aplicativo dela o encontra sozinho, e ela entra com um toque.
 - **Agora não:** a pessoa não é avisada. Ela continua vendo "Nenhuma resposta ainda" e não pode pedir de novo por 30 dias.

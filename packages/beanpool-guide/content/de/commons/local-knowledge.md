@@ -3,7 +3,7 @@ slug: local-knowledge
 title: Ortswissen
 summary: Lernen, das Regal deiner Community mit Wissenswertem: eine Seite finden, eine vorschlagen, sie aktuell halten und wie ein Eigentümer oder Admin jede einzelne prüft.
 related: home, the-pulse, browsing-the-market, reporting, admins-ai-assistants, gifts
-source-hash: 2705787026927df5
+source-hash: b5e648807b8b0c63
 ---
 
 ## Was es ist
@@ -52,7 +52,7 @@ Ein Mitglied, das 3 Seiten geschrieben hat, die jetzt in Lernen stehen und von d
 
 ## Der Autorin oder dem Autor danken
 
-Tippe unter einer Seite, die jemand anderes geschrieben hat, auf die Schaltfläche mit dem Namen, zum Beispiel **🫘 Ada danken**. Sie öffnet das gewöhnliche Formular im Buch zum Senden von Bohnen, mit der Autorin oder dem Autor schon ausgewählt und einer Notiz wie **Danke für „Bus in die Stadt“** schon eingetragen. Ändere den Betrag oder die Notiz und sende es dann wie jedes Geschenk deiner eigenen Bohnen. Niemand sonst zahlt etwas. Die Schaltfläche erscheint nur, wo deine Community Bohnen nutzt, und nicht auf einer Seite, die mit einem KI-Assistenten zusammengestellt wurde. Siehe „Bohnen schenken“.
+Tippe unter einer Seite, die jemand anderes geschrieben hat, auf die Schaltfläche mit dem Namen, zum Beispiel **Ada danken**. Sie öffnet das gewöhnliche Formular im Buch zum Senden von Bohnen, mit der Autorin oder dem Autor schon ausgewählt und einer Notiz wie **Danke für „Bus in die Stadt“** schon eingetragen. Ändere den Betrag oder die Notiz und sende es dann wie jedes Geschenk deiner eigenen Bohnen. Niemand sonst zahlt etwas. Die Schaltfläche erscheint nur, wo deine Community Bohnen nutzt, und nicht auf einer Seite, die mit einem KI-Assistenten zusammengestellt wurde. Siehe „Bohnen schenken“.
 
 ## Eine Seite vorschlagen
 

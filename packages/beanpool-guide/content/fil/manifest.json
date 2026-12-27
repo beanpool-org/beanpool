@@ -67,7 +67,7 @@
       },
       "summary": {
         "text": "Mga Desisyon at botohan, pinagsasaluhang munggo, iyong mga grupo, mga negosyo at mga tagapangalaga, at Lokal na kaalaman sa Alamin. Narito rin ang mga poll at event; mahahanap ang mga ito sa Merkado.",
-        "sourceHash": "a3c8efef442da129"
+        "sourceHash": "4c18123741017999"
       }
     },
     "ledger": {
@@ -76,8 +76,8 @@
         "sourceHash": "ee69eb4afc76aae0"
       },
       "summary": {
-        "text": "Iyong balanse, iyong credit line, credit na ibinigay sa iyo, mga regalo, mga trust badge, limitasyon bawat partner sa kalakalan, at ang circulation fee.",
-        "sourceHash": "0679e50652aea260"
+        "text": "Iyong balanse, iyong credit line, credit na ibinigay sa iyo, mga regalo, mga trust badge, limitasyon bawat partner sa kalakalan, at ang buwanang bayad.",
+        "sourceHash": "b9d005994c3e407c"
       }
     },
     "settings": {
@@ -519,7 +519,7 @@
       },
       "summary": {
         "text": "Pinagsasaluhang negosyo na may sariling munggo: maghanap ng isa, sumuporta sa isa, o magsimula ng isa.",
-        "sourceHash": "8302886bb796749e"
+        "sourceHash": "93f5b276d29a9a3d"
       }
     },
     "keepers": {
@@ -539,7 +539,7 @@
       },
       "summary": {
         "text": "Ang pinagsasaluhang munggo ng iyong komunidad: saan nanggagaling, at paano ginagastos.",
-        "sourceHash": "aaf9158560e5d6aa"
+        "sourceHash": "7617235a393ec01d"
       }
     },
     "your-balance": {
@@ -549,7 +549,7 @@
       },
       "summary": {
         "text": "Ilang munggo ang mayroon ka, ano ang nakareserba, bawat kalakalan at regalo, at sino ang nakakakita ng balanse mo.",
-        "sourceHash": "f5611dc44bab8855"
+        "sourceHash": "a5d194bb67f8e628"
       },
       "help": {
         "text": "Iyong Munggo: ano ang mayroon ka, ano ang nakareserba sa deal, at bawat kalakalan at regalo. Bawat isa ay nagsisimula sa zero.",
@@ -573,7 +573,7 @@
       },
       "summary": {
         "text": "Magpadala ng munggo sa isang tao, nang walang kalakalan.",
-        "sourceHash": "7eaddf0c6cd54a04"
+        "sourceHash": "3264f9ef49e9b4d9"
       }
     },
     "trust-badges": {
@@ -598,12 +598,12 @@
     },
     "circulation-fee": {
       "title": {
-        "text": "Ang circulation fee",
-        "sourceHash": "e237d280aa62b186"
+        "text": "Ang buwanang bayad",
+        "sourceHash": "878fd5ac843eb105"
       },
       "summary": {
         "text": "Maliit na buwanang bawas sa malalaking balanse upang patuloy na umikot ang munggo. Libre ang unang 200.",
-        "sourceHash": "c9efbe6aa5cb9873"
+        "sourceHash": "edfe490a2e42a16a"
       }
     },
     "privacy": {
@@ -723,7 +723,7 @@
       },
       "summary": {
         "text": "Mag-sign out sa teleponong ito, o burahin ang account nang tuluyan, at ano ang mangyayari sa iyong munggo.",
-        "sourceHash": "d28cb71428dd6615"
+        "sourceHash": "b012c3f160034f4b"
       }
     },
     "recovery": {

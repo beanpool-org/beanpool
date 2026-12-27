@@ -4,7 +4,7 @@ title: Nachrichten
 summary: Einen Chat starten, Fotos senden, antworten, reagieren, bearbeiten, löschen, stummschalten und Privatsphäre.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Deine Chats. Einzelchats sind Ende-zu-Ende verschlüsselt. Tippe auf einen Chat zum Öffnen oder auf + zum Starten.
-source-hash: 09dfbf2ab7785329
+source-hash: 30521e9533523f53
 ---
 
 ## Deine Chats
@@ -23,7 +23,9 @@ Chats, die zu einer Gruppe, einem Betrieb oder einer Veranstaltung gehören, bef
 - Auf dem Telefon hat ein Chat mit einem Deal, der dich braucht, unter dem Namen dieselbe Markierung wie in der Web-App (unten): **Aktionen erforderlich (2)** oder **Bohnen freigeben (2)**, wenn es bei allen davon um deine Bohnen geht, die du freigeben musst. Ein Chat, in dem du nur einen abgeschlossenen Deal zu bewerten hast, zeigt **Review Needed**.
 - Wenn auf dem Telefon ungelesene Nachrichten in einer anderen Community warten, die du hast, zeigt eine Zeile oben im **Chat** sie an (etwa „3 neue Nachrichten in Castlemaine · Wechseln“). Tippe darauf, um zum **Chat** dieser Community zu wechseln. Nachrichten aus einem Veranstaltungs-Chat dort sind nicht in dieser Zeile: Sie stehen in der eigenen Zeile der Veranstaltung unter **Gruppen**. Die Zahl erscheint auch im BeanPool-Fenster neben dieser Community.
 
-In der Web-App ist dies der Reiter **Chat**. Er listet alle deine Chats auf, auch Gruppen- und Veranstaltungs-Chats, mit **Alle**, **Transaktionen**, **Direkt** und **Gruppen** ganz oben, und bietet keine Such- oder Filterfunktion. Ein Chat mit einem Deal, der dich braucht, hat unter dem Namen eine Markierung, **Aktionen erforderlich (2)**, oder **Bohnen freigeben (2)**, wenn es bei allen davon um deine Bohnen geht, die du freigeben musst. Sie zählt nur die Deals, bei denen der nächste Schritt bei dir liegt: deine Bohnen, die treuhänderisch gehalten werden, oder eine Anfrage zu deinem Eintrag, die auf deine Antwort wartet. Ein Deal, bei dem du bezahlt wirst, zählt nicht mit. Ein Chat mit einem abgeschlossenen Deal, den du noch nicht bewertet hast, zeigt außerdem **Aktion erforderlich: Tauschpartner bewerten**.
+In der Web-App ist dies der Reiter **Chat**, mit **Nachrichten** und **Gruppen** ganz oben, wie auf dem Smartphone. **Nachrichten** hat eine Zeile mit Werkzeugen: **Suchen**, die Filter-Schaltfläche (dieselbe Auswahl wie auf dem Smartphone), **Kontakte** (oder **Kontakte importieren**) und **Neue Nachricht**.
+
+Jeder Chat zeigt die Uhrzeit seiner letzten Nachricht und wie viele du nicht gelesen hast. Unter dem Namen steht, was die letzte Nachricht war, zum Beispiel **📷 Foto**, **🎤 Sprachnachricht** oder **Nachricht**; der Text selbst steht im Chat. Ein Chat mit einem Deal, der dich braucht, zeigt dort stattdessen **Aktionen erforderlich (2)**, oder **Bohnen freigeben (2)**, wenn es bei allen davon um deine Bohnen geht, die du freigeben musst. Gezählt werden nur die Deals, bei denen der nächste Schritt bei dir liegt: deine Bohnen, die treuhänderisch verwahrt werden, oder eine Anfrage zu deinem Eintrag, die auf deine Antwort wartet. Ein Deal, bei dem du bezahlt wirst, zählt nicht mit. Gibt es keinen solchen Schritt, zeigt ein Chat mit einem abgeschlossenen Deal, den du noch nicht bewertet hast, **Aktion erforderlich: Tauschpartner bewerten**.
 
 Oben in einem Chat mit einer Person öffnet ein Tippen auf ihren Namen ihr Profil (bei einem Betrieb die Seite des Betriebs), auf dem Telefon und im Web.
 
@@ -38,7 +40,7 @@ Wenn du und die andere Person einen Deal habt, ist er über den Nachrichten ange
 
 Auf dem Telefon zeigt ein Chat mit jemandem aus einer anderen Community, der du darauf beigetreten bist, auch die Deals, die du dort hast, sobald diese Community dazu geantwortet hat. **Freigeben**, **Abbrechen**, **⭐ Bewerten** und **Stopp** bei einer Dauervereinbarung geschehen alle in dieser Community: Dein Telefon bleibt, wo es ist, und nichts wird an die Community gesendet, in der du gerade bist. Um den Eintrag zu öffnen oder jemandem zu antworten, der deinen angefragt hat, tippe auf die Karte oder auf **Öffnen** mit dem Namen dieser Community: Dein Telefon wechselt dorthin.
 
-Wenn du im Chat nur für einen Deal bezahlst, steht er statt in einer Karte in der Leiste über den Nachrichten: **⚠️ Handlung nötig: Bohnen freigeben** mit **Freigeben** und **Abbrechen** auf dem Telefon, **🔒 Trust Hold** mit **✅ Bohnen freigeben** und **Abbrechen** in der Web-App. Wenn du für mehrere bezahlst, zeigt die Leiste den neuesten und die Karten die übrigen.
+Wenn du im Chat nur für einen Deal bezahlst, steht er statt in einer Karte in der Leiste über den Nachrichten: **⚠️ Handlung nötig: Bohnen freigeben** mit **Freigeben** und **Abbrechen** auf dem Telefon, eine Zeile wie **🤝 45 Bohnen verwahrt** mit **✅ Bohnen freigeben** und **Abbrechen** in der Web-App. Wenn du für mehrere bezahlst, zeigt die Leiste den neuesten und die Karten die übrigen.
 
 ## Einen Chat starten
 
@@ -47,7 +49,7 @@ Wenn du im Chat nur für einen Deal bezahlst, steht er statt in einer Karte in d
 - Aus der Mitgliederliste: **Chat**, dann **Personen**, und tippe auf 💬 neben dem Namen eines Mitglieds unter **Community** oder **Freunde**.
 - Aus einem Beitrag: Tippe auf **Nachricht** und den Namen der Person.
 
-Verwende in der Web-App **Nachricht** im Profil der Person, 💬 in ihrer Zeile unter **Leute**, **✉️ Neue Direktnachricht** oder die Schaltfläche **💬 Nachricht** an einem Beitrag.
+Verwende in der Web-App **Nachricht** im Profil der Person, 💬 in ihrer Zeile unter **Chat**, dann **Personen**, die Schaltfläche **Neue Nachricht** im **Chat** (der Stift) oder die Schaltfläche **💬 Nachricht** an einem Beitrag.
 
 ## Senden
 
@@ -66,14 +68,15 @@ Nutze diese, statt die Nachricht neu zu tippen: Wenn sie den Server deiner Commu
 
 ## Antworten, reagieren, bearbeiten, löschen
 
-Tippe auf dem Telefon auf eine Nachricht. Daneben erscheinen kleine runde Schaltflächen:
+Tippe auf dem Telefon auf eine Nachricht oder halte sie gedrückt. Von unten öffnet sich ein Menü: die gewählte Zeile, sieben Emojis, dann diese Punkte, jeder nur dort, wo er passt:
 
 - **Antworten** zitiert die Nachricht über deiner nächsten Eingabe. Tippe in einer gesendeten Nachricht auf das Zitat, um zur beantworteten Nachricht zurückzuspringen.
-- **Reagieren** öffnet sieben Emojis. Tippe auf eines, um es hinzuzufügen, tippe erneut darauf, um es zurückzunehmen. Eine Reaktion pro Person; das Antippen eines anderen Emojis tauscht es aus. Die Reaktionen erscheinen als kleines Abzeichen unter der Nachricht.
+- **Die Emojis** reagieren auf die Nachricht. Tippe auf eines, um es hinzuzufügen, tippe erneut auf dasselbe, um es zurückzunehmen. Eine Reaktion pro Person; das Antippen eines anderen tauscht es aus. Die Reaktionen erscheinen als kleines Abzeichen unter der Nachricht.
+- **Kopieren** legt den Text der Nachricht in die Zwischenablage.
 - **Bearbeiten**, bei eigenen Nachrichten, 15 Minuten lang nach dem Senden. Die Nachricht zeigt danach **bearbeitet**. Fotos können nicht bearbeitet werden.
 - **Löschen**, bei eigenen Nachrichten, jederzeit – es gibt kein Zeitlimit. Es erfolgt eine einmalige Nachfrage: **Für alle löschen?**. Die Nachricht lautet danach für euch beide: **Diese Nachricht wurde gelöscht**, und niemand kann mehr darauf reagieren oder antworten.
 
-Dieselben Schaltflächen gibt es im Gruppenchat. Siehe „Gruppen“.
+Dasselbe Menü gibt es im Gruppenchat. Siehe „Gruppen“. Tippe daneben oder nutze **Zurück** auf deinem Smartphone, um es zu schließen.
 
 Beide Apps haben **Antworten**, **Reagieren**, **Bearbeiten** und **Löschen** (in der Web-App sind das kleine Wörter an jeder Nachricht).
 
@@ -109,7 +112,7 @@ Tippe oben rechts auf **⋯** (**⋮** in einem Gruppenchat), dann auf **Benachr
 
 ## Jemanden aus einem Chat heraus blockieren
 
-Tippe oben im Chat auf den Namen der Person, um ihr Profil zu öffnen (bei einem Betrieb die Seite des Betriebs), auf dem Telefon und im Web. Tippe auf **Blockieren** und bestätige dann: **Benutzer blockieren** in der Telefon-App (**Blockieren** auf der Seite eines Betriebs), **OK** in der Web-App. In der Web-App kannst du auch oben im Chat auf **Blockieren** tippen, dann auf **OK**. Siehe „Jemanden blockieren“.
+Tippe oben im Chat auf den Namen der Person, um ihr Profil zu öffnen (bei einem Betrieb die Seite des Betriebs), auf dem Telefon und im Web. Auf dem Profil einer Person steht **Blockieren** unter **⋯** (eine ältere Telefon-App zeigt **Blockieren** auf der Seite). Bestätige dann mit **Blockieren**. Eine ältere Telefon-App sagt **Benutzer blockieren**. In der Web-App kannst du auch oben im Chat auf **Blockieren** tippen. Siehe „Jemanden blockieren“.
 
 ## Nachrichtenanfragen
 

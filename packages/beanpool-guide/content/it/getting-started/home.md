@@ -4,7 +4,7 @@ title: Home
 summary: Cos'è la Home, quali schede mostra su telefono e app web, come aggiungerle, spostarle o rimuoverle, scegliere i tuoi interessi e la privacy quando esci.
 related: the-top-bar, browsing-the-market, your-profile, finding-a-community, beans-and-the-global-community
 help: Questa è la tua Home: alcune schede su ciò che aspetta te e su ciò che c'è nei dintorni. Aggiungi una scheda in fondo o tieni premuta una scheda per sistemarle.
-source-hash: d9a071406c49491b
+source-hash: 42e8c1653fefc5f6
 ---
 
 ## Che cos'è la Home
@@ -154,7 +154,7 @@ Sul sito web della comunità globale, prima di unirti o effettuare l'accesso, un
 
 ## Privacy e disconnessione
 
-- Quando esci da un dispositivo (nell'app web, **Esci (solo dispositivo)**, denominato anche **Rimuovi solo da questo dispositivo**), le copie della tua Home conservate da quel dispositivo vengono rimosse da esso: la sua ultima risposta, la tua disposizione e le tue stelle. Nell'app web, **Forza cancellazione e risincronizzazione** e l'eliminazione del tuo account cancellano le stesse copie.
+- Quando esci da un telefono o da un browser (**Sign out of this phone** o **Sign out of this browser**, in Impostazioni), le copie della tua Home che conservava vengono rimosse: la sua ultima risposta, la tua disposizione e le tue stelle. Nell'app web, **Forza cancellazione e risincronizzazione** e l'eliminazione del tuo account cancellano le stesse copie.
 - La tua disposizione e ciò che hai contrassegnato con la stella vengono salvati anche sul tuo account presso la tua comunità. Se accedi di nuovo, su questo dispositivo o su un altro, li ritrovi. Un account diverso inizia con la propria disposizione e le proprie stelle.
 - Nell'app web, uscire in un'altra scheda cancella immediatamente la Home dal browser.
 - Se metti **Una chat** sulla Home, il server della tua comunità conserva quali chat hai fissato (al massimo tre), mai cosa dicono. Sa già in quali chat sei. Una chat tra due persone, o la chat di un gruppo protetto, arriva ancora protetta, e solo il tuo telefono o browser la apre. La chat di un evento o di un'impresa, o la chat di un gruppo su un server che non può ancora proteggere le chat di gruppo, è leggibile dal server, come in **Chat**. La copia della Home conservata da un dispositivo mantiene protette quelle protette, mai aperte.

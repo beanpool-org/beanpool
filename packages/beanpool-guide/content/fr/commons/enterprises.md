@@ -3,7 +3,7 @@ slug: enterprises
 title: Projets et entreprises
 summary: Initiatives partagées avec leurs propres haricots : en trouver une, en soutenir une ou en lancer une.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: ca043d6a7ffc5247
+source-hash: 85ae4dffe71f15d0
 ---
 
 ## Ce que c'est

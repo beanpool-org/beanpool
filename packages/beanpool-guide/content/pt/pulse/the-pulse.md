@@ -4,7 +4,7 @@ title: O Pulso
 summary: O que seus vizinhos criam e compartilham em outros lugares, em um só feed.
 related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Links criados ou compartilhados por vizinhos em outros lugares, em um só feed. Toque em um para abrir.
-source-hash: cc47452d4994c32f
+source-hash: e1f03770457af4c5
 ---
 
 ## O que é
@@ -43,6 +43,6 @@ Você não pode ocultar a publicação de outra pessoa apenas para você.
 
 ## Adicionar a sua
 
-Toque em **Adicionar ao Pulso** no canto inferior direito. Quando o Pulso está vazio, o botão fica no meio da página. Para compartilhar uma publicação, adicione primeiro o canal em que ela está: toque em **Seus canais** no topo. Consulte "Compartilhar canais".
+Toque em **Adicionar ao Pulso** no canto inferior direito. Em um celular pequeno, o botão é um **+** redondo. Quando o Pulso está vazio, o botão fica no meio da página. Para compartilhar uma publicação, adicione primeiro o canal em que ela está: toque em **Seus canais** no topo. Consulte "Compartilhar canais".
 
 Na comunidade global, o Pulso ainda não pede nada de você: não há **Adicionar ao Pulso**, e o aplicativo web não sugere publicações para compartilhar. Isso fica para quando adicionar ali tiver regras para novos membros. **Seus canais** funciona lá como em qualquer comunidade: adicione um canal e as publicações dele continuam chegando, e você pode compartilhar uma publicação de lá.

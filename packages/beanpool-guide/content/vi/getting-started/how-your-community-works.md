@@ -4,12 +4,12 @@ title: Cộng đồng này hoạt động thế nào
 summary: Quy tắc và cài đặt của cộng đồng bạn: ai có thể tham gia, đậu, quyết định, yêu cầu nhắn tin và an toàn.
 related: home, joining, rules, messages, what-the-admins-can-see, credit-risk
 help: Trang này giải thích các cài đặt trên thẻ cộng đồng của bạn: cách tham gia, đậu, yêu cầu nhắn tin, bỏ phiếu và quy tắc an toàn.
-source-hash: 8b5467c14a87ad0d
+source-hash: cb066aff72b2c8d8
 ---
 
 ## Cộng đồng này hoạt động như thế nào
 
-Mỗi cộng đồng BeanPool tự chọn quy tắc và cài đặt của riêng mình. Bạn có thể xem quy tắc của cộng đồng mình bất cứ lúc nào trên Trang chủ, ở thẻ cuối cùng bên dưới các con số, bằng cách nhấn **Cách thức hoạt động**, hoặc trong **Cài đặt → Cách cộng đồng này hoạt động**.
+Mỗi cộng đồng BeanPool tự chọn quy tắc và cài đặt của riêng mình. Bạn có thể xem quy tắc của cộng đồng mình bất cứ lúc nào trên Trang chủ, ở thẻ cuối cùng bên dưới các con số, bằng cách nhấn **Cộng đồng này hoạt động thế nào**, hoặc trong **Cài đặt → Cách cộng đồng này hoạt động**.
 
 Dưới đây là ý nghĩa của từng quy tắc.
 
@@ -29,9 +29,9 @@ Khi **Xem trước riêng tư** đang bật, cộng đồng đang chuẩn bị. 
 
 Trong một cộng đồng có Đậu, trang này ghi: "Những người cấp tín dụng ở đây (chủ sở hữu, quản trị viên và người bảo lãnh) có thể thấy số dư và hạn mức tín dụng của bạn, và mỗi lần xem đều được ghi lại." Không có gì để đánh dấu. Xem "Quản trị viên có thể thấy gì" để biết họ thấy những gì, và "Rủi ro tín dụng: dựa trên gì".
 
-## Thành viên đã được xác nhận và mức sàn quy định
+## Hạn mức tín dụng của thành viên đã được xác nhận
 
-Ở những cộng đồng bật Đậu và xác nhận thành viên, **thành viên đã được xác nhận** có thể nợ đến một số Đậu đã thỏa thuận — mức sàn quy định — trong khi vẫn có một Lời đề nghị đang đăng. Điều này giúp thành viên tự tin bắt đầu giao dịch ngay từ ngày đầu. Sau đó trang này cho biết những gì quản trị viên theo dõi: "Quản trị viên cũng giữ một danh sách các thành viên đã được xác nhận đang nợ hơn một nửa hạn mức tín dụng của họ, hoặc đang âm và chưa bán được gì trong 60 ngày", theo các con số của chính cộng đồng bạn.
+Ở những cộng đồng bật Đậu và xác nhận thành viên, **thành viên đã được xác nhận** được cấp một hạn mức tín dụng với số Đậu đã thỏa thuận, dùng được sau khi họ đã chia sẻ một Lời đề nghị. Điều này giúp thành viên tự tin bắt đầu giao dịch ngay từ ngày đầu. Sau đó trang này cho biết những gì quản trị viên theo dõi: "Quản trị viên cũng giữ một danh sách các thành viên đã được xác nhận đang nợ hơn một nửa hạn mức tín dụng của họ, hoặc đang âm và chưa bán được gì trong 60 ngày", theo các con số của chính cộng đồng bạn.
 
 ## Tin nhắn
 

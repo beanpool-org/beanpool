@@ -3,7 +3,7 @@ slug: finding-a-community
 title: Yakınınızda bir topluluk bulma
 summary: Küresel topluluktan yakınınızdaki bir topluluğu bulup katılma isteği gönderin, yakınınızda yeni bir topluluk başladığında bildirim alın veya kendiniz başlatın.
 related: joining, home, communities, beans-and-the-global-community, near-you, recovery
-source-hash: 6078ea7696e69fac
+source-hash: 4e6fd6968c6d9a2d
 ---
 
 ## Neden yerel bir topluluk
@@ -129,7 +129,7 @@ Listelenen bir topluluk yaklaşık 25 km içinde başladığında dairedeki herk
 
 İnsanlar topluluğunuza küresel topluluktan ya da telefon uygulamasının ilk ekranından, topluluğunuzun adresiyle katılma isteği gönderebilir. Biri istediğinde sahipler ve yöneticiler bir bildirim (**Biri topluluğuna katılmayı istedi.**) ve **Ana Sayfa**'da **Sana ihtiyacı var** altında bir sayı (**2 kişi katılmak istedi**) alır. Her üyenin davet edebildiği bir toplulukta **Bildirim Tercihleri** altında **Katılma istekleri**'ni açmış üyelere de haber verilir ve 3 gün içinde kimse yanıt vermezse sayı, biri onları karşılayabilsin diye **Ana Sayfa**'da her üyeye gösterilir.
 
-Bildirim telefon uygulamasını açar. Satıra dokunmak, hangi uygulamayı kullanıyorsanız onda **Kişiler**'i, ardından **Davetler**'i açar. Oraya kendiniz gitmek için telefon uygulamasında **Sohbet**'e, ardından **Kişiler**'e, sonra **Davetler**'e dokunun; web uygulamasında ise **Kişiler**'i, ardından **Davetler**'i açın. İstekler, adları, sözleri ve nereden geldikleriyle birlikte **Katılmak istiyor** altında listelenir ve iki uygulamada da aynı iki düğme vardır.
+Bildirim telefon uygulamasını açar. Satıra dokunmak, hangi uygulamayı kullanıyorsanız onda **Kişiler**'i, ardından **Davetler**'i açar. Oraya kendiniz gitmek için telefon uygulamasında **Sohbet**'e, ardından **Kişiler**'e, sonra **Davetler**'e dokunun; iki uygulamada da böyledir. İstekler, adları, sözleri ve nereden geldikleriyle birlikte **Katılmak istiyor** altında listelenir ve iki uygulamada da aynı iki düğme vardır.
 
 - **Davet et:** yalnızca o kişinin hesabının kullanabileceği bir davet oluşturur. Uygulaması bunu kendiliğinden bulur ve tek dokunuşla katılır.
 - **Şimdi değil:** o kişiye söylenmez. "Henüz yanıt yok" görmeye devam eder ve 30 gün boyunca yeniden isteyemez.

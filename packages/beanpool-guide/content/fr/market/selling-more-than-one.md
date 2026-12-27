@@ -3,7 +3,7 @@ slug: selling-more-than-one
 title: Vendre plusieurs exemplaires
 summary: Fixez le prix d’une Offre à l’unité, dites combien vous en avez et ajoutez un prix pour le tout. Comment un acheteur choisit une quantité, et comment le compte évolue quand des accords commencent, se terminent ou sont annulés.
 related: posting, a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, browsing-the-market
-source-hash: 4f612d292f73d833
+source-hash: c1b21439cee09436
 ---
 
 ## Quand l'utiliser
@@ -32,7 +32,7 @@ Une ligne sous la dernière case vous indique où vous en êtes :
 - Un bon prix, inférieur ou égal au total à l'unité : **Tous les 20 pour 5 500 haricots. À l'unité, cela fait 6 000.**
 - Plus cher qu'à l'unité : **À l'unité, 20 font 6 000 haricots. Le prix pour le tout ne peut pas être supérieur.** La publication est refusée tant que vous ne le baissez pas.
 
-Sous le prix, l'application montre ce que vous recevez après les frais de marché de 1,5 %, pour un et pour le tout : **1,5 % va à la communauté. Vous recevez 295,50 haricots pour chacun, ou 5 417,50 haricots pour le tout.** Une publication gratuite n'a pas de prix pour le tout, et un prix pour le tout concerne 2 exemplaires ou plus.
+Sous le prix, l'application montre ce que vous recevez après les frais de marché de 1,5 %, pour un et pour le tout : **Après les frais de marché de 1,5 %, vous recevez 295,50 haricots pour chacun, ou 5 417,50 haricots pour le tout.** Une ancienne application mobile le dit en d'autres mots. Une publication gratuite n'a pas de prix pour le tout, et un prix pour le tout concerne 2 exemplaires ou plus.
 
 Si vous aviez déjà tapé le prix entier en **Total** puis choisissez **Pièce**, ce montant passe dans la case du prix pour le tout, et la case du prix pour un reste vide pour que vous la remplissiez.
 
@@ -40,7 +40,7 @@ Le reste du formulaire est comme pour toute Offre : au moins une photo, des éti
 
 ## Ce que voient les acheteurs
 
-Sur une carte, la ligne indique **300 haricots l'unité · 20 dispo · ou le tout pour 5 500**. Sur une petite carte, le prix se place en bout de ligne sous la forme **300 🫘 l'unité**, avec **20 dispo · ou le tout pour 5 500 🫘** sous le titre, et une vignette affiche **20 DISPO**. Une Offre gratuite affiche **Gratuit** avec **20 dispo** en dessous. Sur la publication elle-même, l'encadré du prix montre le prix pour un, combien il en reste, et **ou les 20 pour 5 500 haricots**.
+Sur une carte, la ligne indique **300 haricots l'unité · 20 dispo · ou le tout pour 5 500**. Sur une petite carte, le prix se place en bout de ligne sous la forme **300 haricots l'unité**, avec **20 dispo · ou le tout pour 5 500 haricots** sous le titre (une ancienne application mobile dessine un haricot à la place du mot), et une vignette affiche **20 DISPO**. Une Offre gratuite affiche **Gratuit** avec **20 dispo** en dessous. Sur la publication elle-même, l'encadré du prix montre le prix pour un, combien il en reste, et **ou les 20 pour 5 500 haricots**.
 
 Le prix pour le tout vaut pour exactement ce nombre. Il ne s'affiche que tant que tous les exemplaires sont encore là :
 
@@ -57,7 +57,7 @@ Ouvrez l'Offre et touchez **🤝 Accepter l'Offre**. Une fenêtre demande **Comb
 - **Choisissez la quantité :** utilisez **−** et **+**, ou tapez le nombre. C'est un nombre entier de 1 jusqu'à ce qui reste, et la fenêtre montre le prix pour un et combien il en reste.
 - **Tous les 20 pour 5 500 haricots :** affiché seulement tant que le prix pour le tout est proposé, avec l'économie par rapport au prix à l'unité (rien de plus quand c'est le même prix). Monter jusqu'à 20 choisit cette option pour vous, afin que personne ne paie 6 000 quand 5 500 est proposé.
 
-Sous les choix, la fenêtre montre ce que vous allez payer et ce qu'il en advient : **3 × 300 = 900 haricots**, puis **900 haricots passent en fiducie maintenant. Rob reçoit 886,50 quand vous les débloquez (1,5 % va à la communauté).** Pour le tout : **Tous les 20 pour 5 500 haricots**, et **5 500 haricots passent en fiducie maintenant. Rob reçoit 5 417,50 quand vous les débloquez (1,5 % va à la communauté).**
+Sous les choix, la fenêtre montre ce que vous allez payer et ce qu'il en advient : **3 × 300 = 900 haricots**, puis **900 haricots sont maintenant en fiducie. Rob reçoit 886,50 quand vous les débloquez. Les frais de marché de 1,5 % vont aux Communs.** Pour le tout : **Tous les 20 pour 5 500 haricots**, et **5 500 haricots sont maintenant en fiducie. Rob reçoit 5 417,50 quand vous les débloquez. Les frais de marché de 1,5 % vont aux Communs.** Une ancienne application mobile le dit en d'autres mots.
 
 Touchez **Confirmer**. Exactement les haricots affichés sont retenus en fiducie, et dans la même étape ces exemplaires quittent le compteur, si bien que personne d'autre ne peut les prendre. Il n'y a pas à attendre que la personne qui vend dise oui, et pas moyen de demander d'abord pour se mettre d'accord ensuite. Comme pour toute Offre, vous pouvez avoir un seul accord à la fois sur la même publication.
 

@@ -3,7 +3,7 @@ slug: keepers
 title: व्यवस्थापक
 summary: वे लोग जो उपक्रम चलाते हैं और इसके पीछे खड़े होते हैं। कैसे जुड़ें, आपत्ति करें, और पद छोड़ें।
 related: enterprises, rules, credit-line, commons-fund
-source-hash: da08d42d0c24207b
+source-hash: 7413c0f4e6022597
 ---
 
 ## व्यवस्थापक क्या करता है

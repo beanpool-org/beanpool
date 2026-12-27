@@ -3,7 +3,7 @@ slug: enterprises
 title: 專案與事業
 summary: 擁有獨立豆子帳目的共同事業：尋找、支持或自己發起一個專案或事業。
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: ca043d6a7ffc5247
+source-hash: 85ae4dffe71f15d0
 ---
 
 ## 這是什麼

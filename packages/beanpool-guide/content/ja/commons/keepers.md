@@ -3,7 +3,7 @@ slug: keepers
 title: 運営者
 summary: 事業体を運営し責任を持つ人々です。参加、異議申し立て、辞任の手続きについて説明します。
 related: enterprises, rules, credit-line, commons-fund
-source-hash: da08d42d0c24207b
+source-hash: 7413c0f4e6022597
 ---
 
 ## 運営者の役割

@@ -4,7 +4,7 @@ title: Tin nhắn
 summary: Bắt đầu cuộc trò chuyện, gửi tin nhắn và ảnh, trả lời, thả cảm xúc, chỉnh sửa, xóa, tắt thông báo và tính riêng tư.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Các đoạn chat. Chat 1-1 được mã hóa đầu cuối. Nhấn để mở, hoặc bắt đầu từ một bài đăng hay từ bạn bè.
-source-hash: 09dfbf2ab7785329
+source-hash: 30521e9533523f53
 ---
 
 ## Cuộc trò chuyện của bạn
@@ -23,7 +23,9 @@ Các cuộc trò chuyện thuộc về một nhóm, một doanh nghiệp hoặc 
 - Trên điện thoại, cuộc trò chuyện có giao dịch cần bạn xử lý sẽ có cùng nhãn bên dưới tên như trong ứng dụng web (bên dưới): **Cần hành động (2)**, hoặc **Giải phóng đậu (2)** khi tất cả các giao dịch đó đều là Đậu của bạn cần giải phóng. Cuộc trò chuyện mà bạn chỉ có một giao dịch đã hoàn tất cần đánh giá sẽ ghi **Cần đánh giá**.
 - Trên điện thoại, nếu có tin nhắn chưa đọc đang chờ ở một cộng đồng khác mà bạn có, một dòng ở đầu **Chat** sẽ hiển thị chúng (chẳng hạn như "3 tin nhắn mới trong Castlemaine · Chuyển"). Nhấn vào đó để chuyển sang **Chat** của cộng đồng đó. Tin nhắn của chat sự kiện ở đó không nằm trong dòng này: chúng nằm trên hàng riêng của sự kiện, trong **Nhóm**. Số lượng cũng hiển thị trên bảng BeanPool bên cạnh cộng đồng đó.
 
-Trong ứng dụng web, đây là tab **Chat**. Tab này liệt kê tất cả cuộc trò chuyện của bạn, kể cả của các nhóm và sự kiện, với **Tất cả**, **Giao dịch**, **Trực tiếp** và **Nhóm** ở trên cùng, và không có tìm kiếm hay bộ lọc. Cuộc trò chuyện có giao dịch cần bạn xử lý sẽ có một nhãn bên dưới tên, **Cần hành động (2)**, hoặc **Giải phóng đậu (2)** khi tất cả các giao dịch đó đều là Đậu của bạn cần giải phóng. Nhãn chỉ đếm các giao dịch mà bước tiếp theo là của bạn: Đậu của bạn đang được giữ ủy thác, hoặc một yêu cầu trên tin đăng của bạn đang chờ bạn trả lời. Giao dịch mà bạn là người được thanh toán không làm tăng số đếm. Cuộc trò chuyện có giao dịch đã hoàn tất mà bạn chưa đánh giá cũng sẽ ghi **Cần hành động: Đánh giá đối tác**.
+Trong ứng dụng web, đây là tab **Chat**, với **Tin nhắn** và **Nhóm** ở trên cùng, giống như trên điện thoại. **Tin nhắn** có một hàng công cụ: **Tìm kiếm**, nút lọc (cùng các lựa chọn như trên điện thoại), **Danh bạ** (hoặc **Nhập danh bạ**) và **Tin nhắn mới**.
+
+Mỗi cuộc trò chuyện hiển thị thời gian của tin nhắn cuối và số tin bạn chưa đọc. Dưới tên, nó cho biết tin cuối là gì, chẳng hạn **📷 Ảnh**, **🎤 Tin nhắn thoại** hoặc **Tin nhắn**; nội dung nằm trong cuộc trò chuyện. Cuộc trò chuyện có giao dịch cần bạn xử lý sẽ ghi **Cần hành động (2)** ở đó, hoặc **Giải phóng đậu (2)** khi tất cả các giao dịch đó đều là Đậu của bạn cần giải phóng. Số này chỉ đếm các giao dịch mà bước tiếp theo là của bạn: Đậu của bạn đang được giữ uỷ thác, hoặc một yêu cầu trên tin đăng của bạn đang chờ bạn trả lời. Giao dịch mà bạn là người được thanh toán không làm tăng số đếm. Khi không có bước nào như vậy, cuộc trò chuyện có giao dịch đã hoàn tất mà bạn chưa đánh giá sẽ ghi **Cần hành động: Đánh giá đối tác**.
 
 Ở đầu cuộc trò chuyện với một người, nhấn vào tên của họ sẽ mở hồ sơ của họ (trang của doanh nghiệp đối với một doanh nghiệp), trên điện thoại và trên web.
 
@@ -38,7 +40,7 @@ Khi bạn và người kia có một giao dịch, giao dịch đó được ghim
 
 Trên điện thoại, cuộc trò chuyện với một người ở một cộng đồng khác mà bạn đã tham gia trên điện thoại cũng hiển thị các giao dịch bạn có ở đó, khi cộng đồng đó đã phản hồi về chúng. **Giải phóng**, **Hủy**, **⭐ Đánh giá** và **Dừng** của một giao dịch định kỳ đều diễn ra trong cộng đồng đó: điện thoại của bạn vẫn ở nguyên chỗ, và không có gì được gửi đến cộng đồng bạn đang ở. Để mở tin đăng, hoặc để trả lời người đã yêu cầu tin đăng của bạn, hãy nhấn vào thẻ, hoặc **Mở** kèm tên cộng đồng đó: điện thoại của bạn sẽ chuyển sang đó.
 
-Khi bạn chỉ thanh toán cho một giao dịch trong cuộc trò chuyện, giao dịch đó nằm trong thanh phía trên các tin nhắn thay vì một thẻ: **⚠️ Cần thực hiện: giải phóng đậu** với **Giải phóng** và **Hủy** trên điện thoại, **🔒 Giữ ký quỹ** với **✅ Giải phóng đậu** và **Hủy** trong ứng dụng web. Nếu bạn thanh toán cho nhiều giao dịch, thanh này hiển thị giao dịch mới nhất và các thẻ hiển thị phần còn lại.
+Khi bạn chỉ thanh toán cho một giao dịch trong cuộc trò chuyện, giao dịch đó nằm trong thanh phía trên các tin nhắn thay vì một thẻ: **⚠️ Cần thực hiện: giải phóng đậu** với **Giải phóng** và **Hủy** trên điện thoại, một dòng như **🤝 45 đậu đang giữ uỷ thác** với **✅ Giải phóng đậu** và **Hủy** trong ứng dụng web. Nếu bạn thanh toán cho nhiều giao dịch, thanh này hiển thị giao dịch mới nhất và các thẻ hiển thị phần còn lại.
 
 ## Bắt đầu cuộc trò chuyện
 
@@ -47,7 +49,7 @@ Khi bạn chỉ thanh toán cho một giao dịch trong cuộc trò chuyện, gi
 - Từ danh sách thành viên: **Chat**, sau đó chọn **Mọi người**, và nhấn 💬 bên cạnh tên một thành viên trong **Cộng đồng** hoặc **Bạn bè**.
 - Từ một bài đăng: nhấn vào **Nhắn tin** và tên của người đó.
 
-Trong ứng dụng web, hãy dùng **Nhắn tin** trên hồ sơ của họ, 💬 trên hàng của họ trong **Mọi người**, **✉️ Tin nhắn trực tiếp mới**, hoặc nút **💬 Nhắn tin** trên một bài đăng.
+Trong ứng dụng web, hãy dùng **Nhắn tin** trên hồ sơ của họ, 💬 trên hàng của họ trong **Chat**, rồi **Mọi người**, nút **Tin nhắn mới** trong **Chat** (cây bút), hoặc nút **💬 Nhắn tin** trên một bài đăng.
 
 ## Gửi
 
@@ -66,14 +68,15 @@ Hãy dùng các nút này thay vì nhập lại tin nhắn: nếu tin nhắn đ�
 
 ## Trả lời, bày tỏ cảm xúc, chỉnh sửa, xóa
 
-Trên điện thoại, hãy nhấn vào một tin nhắn. Các nút tròn nhỏ sẽ xuất hiện bên cạnh tin nhắn:
+Trên điện thoại, hãy nhấn vào một tin nhắn, hoặc nhấn giữ. Một menu mở ra từ phía dưới: dòng bạn đã chọn, bảy biểu tượng cảm xúc, rồi các mục sau, mỗi mục chỉ có khi phù hợp:
 
 - **Trả lời** trích dẫn tin nhắn đó phía trên nội dung bạn viết tiếp theo. Nhấn vào phần trích dẫn trong một tin nhắn đã gửi để quay lại tin nhắn mà nó trả lời.
-- **Bày tỏ cảm xúc** mở ra bảy biểu tượng cảm xúc. Nhấn vào một biểu tượng để thêm vào, nhấn lần nữa để gỡ bỏ. Mỗi người chỉ có một biểu tượng cảm xúc; nhấn vào biểu tượng khác sẽ đổi biểu tượng. Các lượt bày tỏ cảm xúc hiển thị dưới dạng một huy hiệu nhỏ bên dưới tin nhắn.
+- **Các biểu tượng cảm xúc** dùng để bày tỏ cảm xúc với tin đó. Nhấn một biểu tượng để thêm vào, nhấn lại chính nó để gỡ bỏ. Mỗi người chỉ có một biểu tượng cảm xúc; nhấn vào biểu tượng khác sẽ đổi biểu tượng. Các lượt bày tỏ cảm xúc hiển thị dưới dạng một huy hiệu nhỏ bên dưới tin nhắn.
+- **Sao chép** đưa chữ của tin nhắn vào bảng nhớ tạm.
 - **Chỉnh sửa**, trên các tin nhắn của chính bạn, trong vòng 15 phút sau khi gửi. Tin nhắn sau đó sẽ hiển thị **đã sửa**. Ảnh không thể chỉnh sửa được.
 - **Xóa**, trên các tin nhắn của chính bạn, vào bất kỳ lúc nào — không có giới hạn thời gian. Ứng dụng sẽ hỏi **Xóa cho mọi người?** một lần. Tin nhắn sau đó hiển thị **Tin nhắn này đã bị xóa** cho cả hai bạn, và không ai có thể bày tỏ cảm xúc hay trả lời tin nhắn đó.
 
-Các nút tương tự cũng có trong đoạn chat của một nhóm. Xem "Nhóm".
+Menu tương tự cũng có trong đoạn chat của một nhóm. Xem "Nhóm". Nhấn ra ngoài menu, hoặc dùng nút **Quay lại** của điện thoại, để đóng nó.
 
 Cả hai ứng dụng đều có **Trả lời**, **Bày tỏ cảm xúc**, **Chỉnh sửa** và **Xóa** (trong ứng dụng web, chúng là các chữ nhỏ trên mỗi tin nhắn).
 
@@ -109,7 +112,7 @@ Nhấn vào **⋯** ở trên cùng bên phải (**⋮** trong đoạn chat nhó
 
 ## Chặn ai đó khỏi cuộc trò chuyện
 
-Nhấn vào tên của họ ở đầu cuộc trò chuyện để mở hồ sơ của họ (trang của doanh nghiệp đối với một doanh nghiệp), trên điện thoại và trên web. Nhấn vào **Chặn**, sau đó xác nhận: **Chặn người dùng** trong ứng dụng điện thoại (**Chặn** trên trang của doanh nghiệp), **OK** trong ứng dụng web. Trong ứng dụng web, bạn cũng có thể nhấn vào **Chặn** ở đầu cuộc trò chuyện, sau đó chọn **OK**. Xem "Chặn một người".
+Nhấn vào tên của họ ở đầu cuộc trò chuyện để mở hồ sơ của họ (trang của doanh nghiệp đối với một doanh nghiệp), trên điện thoại và trên web. Trên hồ sơ của một người, **Chặn** nằm dưới **⋯** (ứng dụng điện thoại cũ hơn hiện **Chặn** ngay trên trang). Sau đó xác nhận bằng **Chặn**. Ứng dụng điện thoại cũ hơn ghi **Chặn người dùng**. Trong ứng dụng web, bạn cũng có thể nhấn **Chặn** ở đầu cuộc trò chuyện. Xem "Chặn một người".
 
 ## Yêu cầu nhắn tin
 

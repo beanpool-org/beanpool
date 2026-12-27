@@ -3,7 +3,7 @@ slug: enterprises
 title: Проєкти та підприємства
 summary: Спільні ініціативи з власними бобами: знаходьте, підтримуйте або започатковуйте власні.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: ca043d6a7ffc5247
+source-hash: 85ae4dffe71f15d0
 ---
 
 ## Що це таке

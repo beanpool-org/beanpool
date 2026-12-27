@@ -3,7 +3,7 @@ slug: trading-partner-limit
 title: Limit je Handelspartner
 summary: Warum der Handel mit vielen Personen mehr Vertrauen schafft als viel Handel mit einer Person.
 related: credit-line, trust-badges, decisions, how-it-works
-source-hash: 832590eb930c9b0a
+source-hash: b11e8bdc6a07da9f
 ---
 
 ## Was begrenzt wird

@@ -4,7 +4,7 @@ title: 通知設定
 summary: スマートフォンやブラウザに届く通知と、イベントのリマインダーを受け取るタイミングを選択します。
 related: mute, messages, my-deals, events, holiday-mode, the-top-bar, communities
 help: 受け取る通知や、イベントのリマインダーを受け取るタイミングを選択できます。
-source-hash: c6705c8c503941e0
+source-hash: 500da2fc28b078f5
 ---
 
 ## 通知の選択

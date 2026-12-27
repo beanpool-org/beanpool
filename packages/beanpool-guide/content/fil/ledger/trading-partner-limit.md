@@ -3,7 +3,7 @@ slug: trading-partner-limit
 title: Limitasyon sa kalakalan na 500
 summary: Bakit ang pakikipagkalakalan sa maraming tao ay nagtatatag ng higit na tiwala kaysa sa maramihang kalakalan sa iisa lamang.
 related: credit-line, trust-badges, decisions, how-it-works
-source-hash: 832590eb930c9b0a
+source-hash: b11e8bdc6a07da9f
 ---
 
 ## Kung ano ang nililimitahan nito

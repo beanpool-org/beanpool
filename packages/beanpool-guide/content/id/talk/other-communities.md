@@ -4,7 +4,7 @@ title: Orang dari komunitas lain
 summary: Kirim pesan ke seseorang yang menjadi anggota komunitas lain. Kartu alamatmu, sakelar yang membuat orang bisa menghubungimu, menemukan seseorang lewat nama persisnya, dan apa yang disimpan tiap komunitas.
 related: messages, contacts, blocking, privacy, communities
 help: Tunjukkan kartu alamatmu, atau cari orang lewat nama persisnya jika mereka setuju. Pesan pertamanya berupa permintaan: kamu memilih menerimanya atau tidak.
-source-hash: 56dd1696cf5d1a1e
+source-hash: f694e2768b1b6114
 ---
 
 ## Apa itu
@@ -18,7 +18,7 @@ Ini hanya berfungsi jika kedua komunitas menerima pesan dari komunitas lain. Pem
 Kartu alamatmu adalah kode QR dan tautan berisi namamu dan komunitasmu. Siapa pun yang kamu tunjukkan kartu itu bisa mengirimimu satu permintaan pesan dari komunitas mereka sendiri.
 
 - **Di ponsel:** buka **Pengaturan**, lalu **Kartu alamatku**. Ketuk **Tunjukkan kartuku**, lalu tunjukkan kodenya, atau ketuk **Bagikan kartuku** untuk mengirim tautannya.
-- **Di aplikasi web:** buka **Obrolan**, lalu **✉️ DM Baru**, lalu **🌐 Seseorang di komunitas lain**. Ketuk **Tunjukkan kartuku**, lalu **Salin tautannya** atau **Bagikan kartuku**.
+- **Di aplikasi web:** buka **Obrolan**, lalu **Pesan baru** (pensil), lalu **🌐 Seseorang di komunitas lain**. Ketuk **Tunjukkan kartuku**, lalu **Salin tautannya** atau **Bagikan kartuku**.
 
 Di bawah kartu ada sakelar: **Orang dari komunitas lain bisa mengirimiku permintaan pesan di ponsel ini** (di aplikasi web, **di browser ini**). Setiap ponsel atau browser yang kamu pakai punya sakelarnya sendiri. Jika sakelar itu nonaktif, tidak ada orang dari komunitas lain yang bisa menghubungimu di sana.
 
@@ -32,7 +32,7 @@ Setelah itu, seseorang di komunitas lain yang mengetik nama persismu, seperti ya
 
 Jika mereka ada di kontakmu, kamu tidak memerlukan kartu: di **Kontak**, ketuk **Pesan** di samping nama mereka. Obrolan yang sudah kamu miliki dengan mereka akan terbuka, atau, jika kalian tidak berada di komunitas yang sama, obrolan baru lintas komunitas. Di bawah pesan pertamamu tertulis **Mereka akan melihat ini jika mereka menerima pesan dari komunitas lain.**
 
-Jika tidak, di **Obrolan**, buka **Pesan Baru** (tombol pensil; di aplikasi web **✉️ DM Baru**), lalu **Seseorang di komunitas lain**.
+Jika tidak, di **Obrolan**, buka **Pesan Baru** (tombol pensil), lalu **Seseorang di komunitas lain**.
 
 - **Kartu mereka:** ketuk **Pindai kartu** dan arahkan kamera ke kode QR di kartu mereka, atau tempel tautan yang mereka kirim di bawah **Tempel tautan kartu**, lalu ketuk **Baca kartunya**. Di aplikasi web, **Pindai kartu** hanya muncul jika browser bisa membaca kode QR.
 - **Nama mereka:** di bawah **Seseorang di komunitas lain**, isi **Alamat komunitasnya**, lalu **Nama persisnya**, dan ketuk **Cari**. Hanya orang yang sudah setuju yang bisa ditemukan.

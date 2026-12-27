@@ -3,7 +3,7 @@ slug: bills
 title: Mga singil
 summary: Paghiling sa isang tao na bayaran ka ng munggo para sa isang bagay. Hindi nagbabayad nang kusa ang singil; ang tao ang pipili kung magbabayad. Sa ngayon, puwedeng sumama ang singil sa isang imbitasyon.
 related: joining, standing-deals, credit-line, a-deal-step-by-step, blocking, reporting
-source-hash: 2ec43d1271fd4011
+source-hash: c76de56523d172b9
 ---
 
 ## Ano ang singil
@@ -22,7 +22,7 @@ Sa ngayon, ang tanging lugar para magpadala ng singil ay isang imbitasyon: puwed
 
 ## Pagdaragdag ng singil sa imbitasyon
 
-- Buksan ang **Mga Imbitasyon**: sa telepono, ang icon ng tao na may plus sa itaas na kanan; sa web app, **Mga Tao**, pagkatapos ay **Mga Imbitasyon**. Tingnan ang "Pagsali sa BeanPool".
+- Buksan ang **Mga Imbitasyon**: sa telepono, ang icon ng tao na may plus sa itaas na kanan; sa web app, ang parehong icon, o **Usapan**, pagkatapos ay **Mga Tao**, pagkatapos ay **Mga Imbitasyon**. Tingnan ang "Pagsali sa BeanPool".
 - Sa ilalim ng tala (at sa ilalim ng **Magpatunay para sa kanila**, kung tagapagpatunay ka), i-tap ang **Magdagdag ng singil para sa kanila (opsyonal)**. Dalawang kahon ang bubukas: **Para saan ito?** at **Ilang munggo?**
 - Sa ilalim nito, sinasabi kung ano ang matatanggap mo, tulad ng **Natatanggap mo ang 59.10 sa 60 munggo: 1.5% ang napupunta sa komunidad.**, at **Sila ang pipili kung magbabayad, kapag nakasali na sila. Walang kinukuha nang kusa.**
 - I-tap ang **Gumawa ng Ticket** (sa web app, **Gumawa ng Bagong Imbitasyon**). Sumasama ang singil sa imbitasyon habang bukas lang ang seksyon: isara ito at aalis ang imbitasyon nang walang singil. Nananatili ang tinype mo, kung sakaling buksan mo ulit.
@@ -40,7 +40,7 @@ Sa ngayon, ang tanging lugar para magpadala ng singil ay isang imbitasyon: puwed
 Ito ang mga patakarang sinusunod ng server ng komunidad mo para sa bawat singil.
 
 - Inililipat ng pagbabayad ang munggo agad at habambuhay. Hindi ito mababawi.
-- Ang 1.5% na bayad ng komunidad ay ibinabawas sa natatanggap ng nagpadala, tulad ng sa anumang kasunduan. Ang singil na 60 munggo ay nagbibigay sa nagpadala ng 59.10, at 0.90 ang napupunta sa Komun ng komunidad mo.
+- Ang 1.5% na bayad sa merkado ay ibinabawas sa natatanggap ng nagpadala, tulad ng sa anumang kasunduan. Ang singil na 60 munggo ay nagbibigay sa nagpadala ng 59.10, at 0.90 ang napupunta sa Komun ng komunidad mo.
 - **Ang unang singil ay gumagamit ng munggong hawak mo.** Kung natapos na ninyo ng nagpadala ang isang kasunduan sa isang listing (sino man sa inyo ang nagbayad), o may tuloy-tuloy na kasunduan kayong tumatakbo, mababayaran mo ang singil niya mula sa iyong credit line, hangga't bukas ito (tingnan ang "Iyong credit line"). Kung hindi, ang singil mula sa kanya ay mababayaran lang gamit ang munggong hawak mo: hindi ka nito kailanman ibababa sa ilalim ng zero.
 - Tahimik ang pagtanggi. Hindi sinasabihan ang nagpadala: "hindi bayad" ang mababasa sa singil niya hanggang mag-expire.
 - Naghihintay ang singil ng 30 araw mula nang makarating sa iyo, pagkatapos ay mag-e-expire. Hangga't hindi bayad, puwede itong bawiin ng nagpadala.

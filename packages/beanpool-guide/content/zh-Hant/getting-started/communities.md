@@ -3,7 +3,7 @@ slug: communities
 title: 加入多個社群
 summary: 用一個帳號加入多個社群、在它們之間切換、跟隨你的社群遷移到新位址，以及查看全球社群向你展示的內容。
 related: joining, finding-a-community, your-area, leaving-or-deleting, your-12-words, faq, the-top-bar, notifications
-source-hash: bd64e66d11c821a8
+source-hash: 3f9d22bbaf26b5ac
 ---
 
 ## 一個帳號，多個社群
@@ -103,7 +103,7 @@ source-hash: bd64e66d11c821a8
 
 這兩種方式都不會刪除你在該社群中的帳號，你的其他社群也不會受到任何影響。
 
-若要刪除你在某個社群中的帳號，請開啟該社群並使用「設定」中的**永久刪除帳號**。手機會為你的其他社群保留你的金鑰。參見「離開或刪除帳號」。
+若要刪除你在某個社群中的帳號，請開啟該社群並使用「設定」中的**刪除我的帳號**。手機會為你的其他社群保留你的金鑰。參見「離開或刪除帳號」。
 
 ## 以訪客身分瀏覽
 

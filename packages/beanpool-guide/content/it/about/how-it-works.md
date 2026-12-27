@@ -3,7 +3,7 @@ slug: how-it-works
 title: Come funziona BeanPool
 summary: Fagioli, scambi, offerte e richieste, e credito, in parole semplici.
 related: posting, a-deal-step-by-step, credit-line, gifts, circulation-fee, trust-badges
-source-hash: 91bafbe76166fabc
+source-hash: 31cd238b2fd4f6bb
 ---
 
 ## Fagioli
@@ -27,7 +27,7 @@ In una comunità con i fagioli, i fagioli che hai sono tuoi da spendere: puoi us
 ## Come funziona uno scambio
 
 - Trovi un'Offerta che ti interessa e la richiedi, oppure qualcuno risponde alla tua Richiesta.
-- Quando lo scambio è concordato, i fagioli di chi compra vengono custoditi al sicuro. Nessuno può spenderli mentre lo scambio è in corso.
+- Quando lo scambio è concordato, i fagioli di chi compra vengono trattenuti in garanzia. Nessuno può spenderli mentre lo scambio è in corso.
 - Il lavoro viene svolto.
 - Chi compra conferma che è fatto. Allora i fagioli passano a chi vende.
 
@@ -55,7 +55,7 @@ La tua linea di credito cresce con la tua **fiducia**:
 - Le valutazioni a stelle contano. Se le persone ti valutano, la tua valutazione media scala la fiducia guadagnata dai tuoi scambi: 5 stelle la mantengono tutta, 1 stella ne mantiene il 60%.
 - Il punto più profondo a cui può arrivare qualsiasi linea di credito è 2.000 fagioli sotto zero. Una comunità che conferma i propri membri può consentire di più (vedi sotto).
 
-## Le tue Offerte aprono il tuo credito
+## La tua prima Offerta apre il tuo credito
 
 Quanto della tua linea di credito puoi usare dipende dalle tue Offerte.
 
@@ -81,8 +81,8 @@ Un badge è un riconoscimento, niente di più. Non sblocca nulla. Tutti possono 
 La tua comunità ha un fondo condiviso di fagioli chiamato **Beni comuni**. Le commissioni confluiscono al suo interno. I membri decidono insieme come spenderle.
 
 - **Commissione del mercato:** l'1,5% di ogni pagamento nel mercato va ai Beni comuni. Viene detratto da ciò che riceve chi vende.
-- **Commissione di circolazione:** i fagioli sono fatti per circolare, non per rimanere fermi. I primi 200 fagioli che possiedi sono sempre esenti. Oltre questa soglia, una piccola commissione mensile va ai Beni comuni: l'1% al mese sui fagioli tra 200 e 500, l'1,5% tra 500 e 1.000, il 2% tra 1.000 e 2.000 e il 2,5% oltre 2.000.
-- I saldi sotto zero non pagano mai la commissione di circolazione. I doni non pagano mai alcuna commissione.
+- **Commissione mensile:** i fagioli sono fatti per circolare, non per rimanere fermi. I primi 200 fagioli che possiedi sono sempre esenti. Oltre questa soglia, una piccola commissione mensile va ai Beni comuni: l'1% al mese sui fagioli tra 200 e 500, l'1,5% tra 500 e 1.000, il 2% tra 1.000 e 2.000 e il 2,5% oltre 2.000.
+- I saldi sotto zero non pagano mai la commissione mensile. I doni non pagano mai alcuna commissione.
 
 ## Imprese e gruppi
 

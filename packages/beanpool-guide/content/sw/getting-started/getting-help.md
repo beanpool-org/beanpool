@@ -3,7 +3,7 @@ slug: getting-help
 title: Kupata usaidizi
 summary: Mahali pa kuangalia unapokwama, na nani wa kumwuliza.
 related: the-bean, reporting, faq, blocking, the-top-bar
-source-hash: 2a475cab42cf4dfd
+source-hash: 1697e0a9744f3f7c
 ---
 
 ## Tafuta maelezo
@@ -11,7 +11,7 @@ source-hash: 2a475cab42cf4dfd
 - **Alama ya ? iliyo juu:** kwenye kila kichupo, gusa **?** kwa maelezo mafupi kuhusu skrini uliyopo. Kutoka hapo, **Soma ukurasa wa mwongozo** hufungua ukurasa unaohusika, **Tafuta kwenye mwongozo** hufungua utafutaji wa mwongozo huu, na **Fanya ziara tena** hukuonyesha vichupo hivyo kwa mara nyingine tena.
 - **Mwongozo huu:** utafute kwa neno moja, kama vile "zawadi" au "picha".
 - **Vitufe vya ⓘ:** skrini nyingi zina ⓘ ndogo. Iguse kwa maelezo mafupi ya skrini hiyo. Leja ina kadhaa.
-- **Mwongozo wa bei:** kwenye simu, katika **Mipangilio**, chini ya **Mwongozo wa Bei wa Jumuiya**, gusa **Vinjari Makadirio ya Vitu 500+** ili kuona kile ambacho vitu hugharimu kwa kawaida katika Maharagwe. Kwenye programu ya wavuti, gusa **💡 Mwongozo wa Bei** katika Soko. Kwenye simu upo pale tu ambapo jumuiya yako inatumia Maharagwe; programu ya wavuti huuficha kwenye jumuiya ya kimataifa.
+- **Mwongozo wa bei:** kwenye simu, katika **Mipangilio**, chini ya **Mwongozo wa Bei wa Jumuiya**, gusa **Vinjari Makadirio ya Vitu 500+** ili kuona kile ambacho vitu hugharimu kwa kawaida katika Maharagwe. Kwenye programu ya wavuti, gusa **Zaidi** katika Soko, kisha **Mwongozo wa Bei**. Kwenye simu upo pale tu ambapo jumuiya yako inatumia Maharagwe; programu ya wavuti huuficha kwenye jumuiya ya kimataifa.
 
 ## Muulize mtu
 

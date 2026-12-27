@@ -3,7 +3,7 @@ slug: your-12-words
 title: 你的 12 个助记词
 summary: 这 12 个助记词是你账户的密钥。它们为何重要、在哪里找到、如何安全保存，以及添加登录方式作为备用找回途径。
 related: recovery, joining, communities, faq
-source-hash: 3128703acde3849f
+source-hash: ecc6f7737daaccbe
 ---
 
 ## 为什么它们至关重要

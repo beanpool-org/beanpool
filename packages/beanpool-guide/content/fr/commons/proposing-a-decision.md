@@ -3,13 +3,13 @@ slug: proposing-a-decision
 title: Proposer une Décision
 summary: Demander à la communauté de voter une décision contraignante.
 related: decisions, rules, polls, enterprises
-source-hash: 1415ed4b1b50784e
+source-hash: f9af97be590071b2
 ---
 
 ## Avant de commencer
 
 - Une Décision concerne une action que le serveur de votre communauté peut exécuter : suspendre un membre ou le réintégrer, geler ou dégeler le crédit de quelqu'un, ou verser des haricots depuis les Communs. Pour toute autre question, lancez plutôt un Sondage.
-- Personne ne propose l'exclusion d'un membre. Ce vote ne s'ouvre que lorsqu'un administrateur suspend quelqu'un, et la communauté décide alors. Pour le demander, signalez la personne (voir « Signaler un problème »).
+- Personne ne propose l'exclusion d'un membre. Ce vote ne s'ouvre que lorsqu'un administrateur suspend quelqu'un, et la communauté décide alors. Pour le demander, signalez la personne depuis son profil (voir « Signaler un problème »).
 - Une Décision ne peut ni exclure ni suspendre un propriétaire ou un administrateur du serveur de votre communauté. Voir « Règles et décisions ».
 - Vous pouvez faire une proposition dès que vous avez conclu un échange. Les administrateurs de votre communauté peuvent toujours proposer. Un badge de confiance ne suffit pas.
 - Dans une communauté où les haricots sont désactivés, personne ne peut conclure de nouvel échange : ses administrateurs peuvent donc proposer, tout comme les membres qui ont conclu un échange avant la désactivation des haricots.
@@ -35,7 +35,7 @@ Le vote s'ouvre immédiatement et dure 7 jours.
 Une subvention à une entreprise ou une aide d'urgence ne peut pas dépasser ce que les Communs sont en mesure de payer. Le montant maximal que vous pouvez demander correspond à :
 
 - ce que les Communs détiennent actuellement,
-- plus chaque haricot entré dans le fonds au cours des 30 derniers jours : les frais de marché, les frais de circulation et tout autre versement de haricots.
+- plus chaque haricot entré dans le fonds au cours des 30 derniers jours : les frais de marché, les frais mensuels et tout autre versement de haricots.
 
 Les haricots versés par les Communs au cours de ces 30 jours ne sont pas déduits. Si vous demandez davantage, l'application refuse avant que quiconque ne vote, et vous indique le montant maximal que vous pouvez demander à ce moment-là. Ce montant augmente à mesure que des haricots entrent dans les Communs.
 
@@ -47,7 +47,7 @@ Cela évite d'encombrer la file d'attente. Si une subvention est adoptée alors 
 - **Pas d'échanges ici** (sur le téléphone) : votre communauté a désactivé les haricots, vous ne pouvez donc pas conclure l'échange nécessaire. Ses administrateurs peuvent proposer.
 - **Limite atteinte** (sur le téléphone) : vous avez déjà une Décision en cours. Attendez sa clôture. Dans l'application web, le bouton est également grisé ici, avec une ligne expliquant pourquoi.
 - **Un vote de la communauté ne peut ni exclure ni suspendre un propriétaire ou un administrateur du serveur de cette communauté :** la personne sélectionnée gère le serveur. Un propriétaire peut lui retirer son rôle au préalable.
-- **Un vote pour retirer un membre ne s’ouvre que lorsqu’un administrateur met ce membre en pause :** personne n'en propose. Signalez plutôt le membre.
+- **Un vote pour retirer un membre ne s’ouvre que lorsqu’un administrateur met ce membre en pause :** personne n'en propose. Signalez plutôt le membre, depuis son profil. Dans une ancienne application mobile, bloquer cette personne envoie le signalement.
 - **Cette aide dépasse ce que les Communs peuvent verser :** ne demandez pas plus que le montant indiqué, ou attendez que d'autres haricots arrivent.
 - **Montant non valide** (dans l'application web, « Veuillez saisir un montant de subvention positif et valide en haricots ») : renseignez le nombre de haricots.
 - **Erreur :** vérifiez que votre description comporte au moins 10 caractères.

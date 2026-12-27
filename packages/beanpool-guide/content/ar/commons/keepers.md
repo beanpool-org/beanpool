@@ -3,7 +3,7 @@ slug: keepers
 title: المسؤولون
 summary: الأشخاص الذين يديرون مؤسسة ويقفون وراءها. كيفية الانضمام والاعتراض والتنحي.
 related: enterprises, rules, credit-line, commons-fund
-source-hash: da08d42d0c24207b
+source-hash: 7413c0f4e6022597
 ---
 
 ## ما يفعله المسؤول

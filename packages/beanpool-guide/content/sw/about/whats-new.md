@@ -3,7 +3,7 @@ slug: whats-new
 title: Mambo mapya
 summary: Kilichobadilika katika programu, kwa maneno rahisi.
 related: home, the-bean, how-it-works, rules, faq, communities
-source-hash: bfd19e808b52b169
+source-hash: 2ea738c8433a1855
 ---
 
 ## Mkopo uliopewa na mtu

@@ -3,7 +3,7 @@ slug: gifts
 title: Inviare un dono
 summary: Invia fagioli a qualcuno, senza alcuno scambio.
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: f68d4ba1248f428b
+source-hash: 6681292968dd3a14
 ---
 
 ## Prima di poterlo fare

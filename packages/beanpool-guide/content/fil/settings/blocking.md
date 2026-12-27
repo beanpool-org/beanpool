@@ -4,16 +4,16 @@ title: Pag-block sa isang tao
 summary: Itago ang mga post at mensahe ng isang tao mula sa iyo, at bawiin ito sa ibang pagkakataon.
 related: reporting, messages, privacy, getting-help
 help: Mga taong na-block mo. Nakatago sa iyo ang kanilang mga post at mensahe; mag-unblock ng tao rito.
-source-hash: d1dac7cc33d37214
+source-hash: 4ba520b93dec17a1
 ---
 
 ## Pag-block
 
-- Sa kanilang profile: i-tap ang **I-block**, o **I-block** at ang kanilang pangalan sa ibaba.
-- Sa isa sa kanilang mga post (app sa telepono): i-tap ang **I-block ang User**. Ang isang post sa web app ay walang button ng pag-block.
-- Mula sa isang chat: i-tap ang kanilang pangalan sa itaas upang buksan ang kanilang profile (ang pahina ng negosyo para sa isang negosyo), sa telepono at sa web, pagkatapos ay **I-block**. Sa web app, ang isang chat sa isang tao ay mayroon ding **I-block** sa itaas.
+- Sa kanilang profile: i-tap ang **⋯** (**Higit pang opsyon**), pagkatapos ay **I-block** at ang kanilang pangalan. Sa mas lumang app sa telepono, i-tap ang **I-block**, o **I-block** at ang kanilang pangalan sa ibaba.
+- Sa isa sa kanilang mga post o event: i-tap ang **I-block** at ang kanilang pangalan sa paanan. Ang mas lumang app sa telepono ay may **I-block ang User** sa isang post, at walang pag-block sa isang event.
+- Mula sa isang chat: i-tap ang kanilang pangalan sa itaas upang buksan ang kanilang profile (ang pahina ng negosyo para sa isang negosyo), sa telepono at sa web, at doon sila i-block. Sa web app, ang isang chat sa isang tao ay mayroon ding **I-block** sa itaas.
 
-Sa app sa telepono, kumpirmahin gamit ang **I-block ang User** (**I-block** sa pahina ng isang negosyo). Sa web app, hihilingin sa iyo ng iyong browser na kumpirmahin: i-tap ang **OK**.
+May kahon na humihingi ng kumpirmasyon: i-tap ang **I-block**. Mayroon itong tsek, **I-report din si … sa mga moderator**, na naka-off hanggang i-tap mo. Kapag naka-on ang tsek, pumili ng dahilan, at **I-block at i-report** ang sinasabi ng button. Sa mas lumang app sa telepono, kumpirmahin gamit ang **I-block ang User** (**I-block** sa pahina ng isang negosyo).
 
 ## Ano ang ginagawa nito
 
@@ -22,7 +22,7 @@ Sa app sa telepono, kumpirmahin gamit ang **I-block ang User** (**I-block** sa p
 - Nawawala sila sa iyong mga chat at mula sa listahan ng mga Tao, at hindi kayo maaaring magpadala ng mensahe sa isa't isa. Sa app sa telepono, ang isang taong idinagdag mo ay lumalabas pa rin sa iyong tab ng **Mga Kaibigan**: tingnan ang "Kung ano ang hindi nito ginagawa" sa ibaba. Itinatago sila ng web app mula sa bawat listahan.
 - Ang kanilang mga post sa Pulse ay lumalabas pa rin. Sa telepono, ang kanilang mga pin sa Mapa ay lumalabas pa rin. Itinatago sila ng Mapa ng web app.
 - Sa iyong Talaan, ang mga Munggo mula sa kanila ay nagpapakita ng "Munggo mula sa miyembrong na-block mo" sa halip na anumang talang ipinadala nila.
-- Ang isang ulat ay napupunta sa mga moderator ng iyong komunidad, na maaaring mag-imbestiga rito.
+- Walang inaakusahan ang pag-block: walang ulat na ipinapadala maliban kung hilingin mo. Iba ang mas lumang app sa telepono: ang pag-block doon ay nagpapadala rin ng ulat sa mga moderator ng iyong komunidad.
 
 ## Kung ano ang ginagawa ng iyong komunidad tungkol dito
 
@@ -58,6 +58,7 @@ Kung masyadong luma ang server ng iyong komunidad para magtago ng mga block, nan
 - Sa app sa telepono, kung i-reinstall mo ang app o gumamit ng ibang telepono, itinatago pa rin ng iyong komunidad ang iyong mga block, kaya hindi pa rin nakakarating sa iyo ang kanilang mga mensahe. Hindi naibabalik sa app sa telepono ang iyong listahan: i-block silang muli roon upang itago ang kanilang mga post.
 - Sa web app, itinatago ng iyong komunidad ang iyong mga block kasama ng iyong account. Mag-sign in sa anumang browser at babalik ang mga ito. Ang pag-sign out ay walang iniiwang anuman tungkol sa kanila sa computer na iyon. Tingnan ang "Paggamit ng BeanPool sa web browser".
 - Makikita ng mga taong nagpapatakbo ng server ng iyong komunidad kung sino ang na-block mo, sa alinmang app, tulad ng nakikita nila ang mga ulat.
+- Nakikita ng mga moderator ng iyong komunidad kung ilang miyembro ang nag-block sa isang tao, hindi kung sino. Kapag ilang miyembro ang nag-block sa iisang tao sa loob ng isang buwan, sinasabihan ang mga may-ari at admin ng bilang na iyon. Sa maliit na komunidad, maaaring madaling hulaan mula sa isang bilang.
 - Lumalabas din sa web app ang block na ginawa sa app sa telepono. Hindi lumalabas sa app sa telepono ang block na ginawa sa web app, ngunit itinatago ito ng iyong komunidad, kaya hindi nakakarating sa iyo ang kanilang mga mensahe sa alinman sa dalawa. Binabasa rin ito ng app sa telepono: hindi ito nagpapakita ng kahilingan sa mensahe mula sa kanila, sa alinmang komunidad sa telepono, at hindi kailanman tumatanggap ng isa para sa iyo.
 - Ang block na ginawa sa web app ay umiiral sa komunidad na iyon lamang. Upang i-block ang isang tao sa lahat ng iyong komunidad, i-block sila sa app sa telepono.
 - Kung i-unblock mo sa web app ang isang taong na-block mo sa app sa telepono, i-unblock din sila sa app sa telepono. May sariling listahan ang telepono, at itinatago pa rin sila nito.

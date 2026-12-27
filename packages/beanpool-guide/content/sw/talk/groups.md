@@ -4,7 +4,7 @@ title: Vikundi
 summary: Vikundi vyako na soga zao, kuzungumza ndani yake, kuanzisha kikundi, kualika watu, kujiunga kwa mwaliko, na kura za kikundi.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Vikundi vyako na soga zao. Anzisha kikundi, alika watu, au fungua ili kuzungumza na kupiga kura pamoja.
-source-hash: 93d0257be9c09b36
+source-hash: 7ca23cbb2b8388ba
 ---
 
 ## Kikundi ni nini
@@ -73,14 +73,15 @@ Kwenye programu ya wavuti gumzo zako za kikundi zipo katika **Gumzo**, zikiwa zi
 
 ## Kuzungumza katika gumzo la kikundi
 
-Gumzo la kikundi hufanya kazi sawa kabisa na gumzo na mtu mmoja. Gusa ujumbe na vitufe vidogo vya duara vitaonekana kando yake:
+Gumzo la kikundi hufanya kazi sawa kabisa na gumzo na mtu mmoja. Kwenye simu, gusa ujumbe, au ubonyeze na ushikilie, na menyu inafunguka kutoka chini (kwenye programu ya wavuti maneno yako chini ya kila ujumbe):
 
 - **Jibu** hulinukuu juu ya kile utakachoandika baadaye. Gusa nukuu ili kurudi kwenye kile inachojibu.
-- **Itikia** hufungua emoji saba. Moja kwa kila mtu; iguse tena ili kuiondoa. Hisia huonekana kama beji chini ya ujumbe.
+- **Itikia**: kwenye simu, emoji saba juu ya menyu. Moja kwa kila mtu; iguse tena ili kuiondoa. Hisia huonekana kama beji chini ya ujumbe.
+- **Nakili**: huweka maneno ya ujumbe kwenye ubao wako wa kunakili.
 - **Hariri**, kwenye jumbe zako mwenyewe, kwa dakika 15. Ujumbe basi huonyesha **imehaririwa**. Picha haziwezi kuhaririwa.
 - **Futa**, kwenye jumbe zako mwenyewe, wakati wowote. Huuliza **Futa kwa kila mtu?** mara moja, na ujumbe basi unasomeka **Ujumbe huu ulifutwa** kwa kila mtu katika kikundi.
 - **Ondoa**, kwa waratibu, kwenye ujumbe wa mtu mwingine yeyote. Huuliza mara moja, na ujumbe basi unasomeka **Umeondolewa na mratibu**. Ujumbe wako mwenyewe ni **Futa**, si **Ondoa**.
-- **Ripoti** (bendera), kwenye ujumbe wa mtu mwingine yeyote. Chagua sababu, ongeza maneno machache ukipenda, na uguse **Wasilisha ripoti**. Wasimamizi wa jumuiya yako wanapata ujumbe huo mmoja, pamoja na picha yake ikiwa ina picha, na aliyeutuma, na hakuna kingine kwenye gumzo. Tazama "Kuripoti tatizo".
+- **Ripoti**, kwenye ujumbe wa mtu mwingine yeyote. Chagua sababu, ongeza maneno machache ukipenda, na uguse **Wasilisha ripoti**. Wasimamizi wa jumuiya yako wanapata ujumbe huo mmoja, pamoja na picha yake ikiwa ina picha, na aliyeutuma, na hakuna kingine kwenye gumzo. Tazama "Kuripoti tatizo".
 
 Jumbe mbili au zaidi mfululizo ambazo waandishi wake walizifuta huonekana kama mstari mmoja, kama vile **Jumbe 3 zilifutwa**. Mbili au zaidi ambazo mratibu aliziondoa huonekana kama **Jumbe 3 ziliondolewa na mratibu**.
 

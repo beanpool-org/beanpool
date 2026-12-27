@@ -4,7 +4,7 @@ title: Pessoas de outras comunidades
 summary: Envie mensagens para alguém que pertence a outra comunidade. Seu cartão de endereço, os interruptores que permitem que as pessoas falem com você, como encontrar alguém pelo nome exato e o que cada comunidade guarda.
 related: messages, contacts, blocking, privacy, communities
 help: Mostre seu cartão de endereço, ou encontre alguém pelo nome exato, se a pessoa disse sim. A primeira mensagem dela é um pedido: você escolhe se aceita.
-source-hash: 56dd1696cf5d1a1e
+source-hash: f694e2768b1b6114
 ---
 
 ## O que é
@@ -18,7 +18,7 @@ Só funciona quando as duas comunidades recebem mensagens de outras comunidades.
 Seu cartão de endereço é um código QR e um link com o seu nome e a sua comunidade. Qualquer pessoa para quem você o mostrar pode enviar um pedido de mensagem para você a partir da comunidade dela.
 
 - **No celular:** abra **Configurações** e depois **Meu cartão de endereço**. Toque em **Mostrar meu cartão** e mostre o código, ou toque em **Compartilhar meu cartão** para enviar o link.
-- **No app web:** abra **Bate-papo**, depois **✉️ Nova mensagem direta** e depois **🌐 Alguém de outra comunidade**. Toque em **Mostrar meu cartão** e depois em **Copiar o link** ou **Compartilhar meu cartão**.
+- **No app web:** abra **Bate-papo**, depois **Nova mensagem** (o lápis) e depois **🌐 Alguém de outra comunidade**. Toque em **Mostrar meu cartão** e depois em **Copiar o link** ou **Compartilhar meu cartão**.
 
 Abaixo do cartão há um interruptor: **Pessoas de outras comunidades podem me enviar um pedido de mensagem neste celular** (no app web, **neste navegador**). Cada celular ou navegador que você usa tem o seu próprio interruptor. Com ele desligado, ninguém de outra comunidade consegue falar com você ali.
 
@@ -32,7 +32,7 @@ Então, alguém de outra comunidade que digitar seu nome exato, como você o usa
 
 Se a pessoa estiver nos seus contatos, você não precisa de cartão: em **Contatos**, toque em **Mensagem** ao lado do nome dela. Abre-se uma conversa que você já tem com ela ou, se vocês não compartilham nenhuma comunidade, uma nova conversa entre comunidades. Abaixo da sua primeira mensagem aparece **Vão ver isto se receberem mensagens de outras comunidades.**
 
-Caso contrário, em **Bate-papo**, abra **Nova mensagem** (o botão de lápis; no app web, **✉️ Nova mensagem direta**) e depois **Alguém de outra comunidade**.
+Caso contrário, em **Bate-papo**, abra **Nova mensagem** (o botão de lápis) e depois **Alguém de outra comunidade**.
 
 - **O cartão da pessoa:** toque em **Escanear um cartão** e aponte a câmera para o código QR do cartão dela, ou cole o link que ela enviou em **Colar o link de um cartão** e depois toque em **Ler o cartão**. No app web, **Escanear um cartão** só aparece onde o navegador consegue ler um código QR.
 - **O nome da pessoa:** em **Alguém de outra comunidade**, digite **Endereço da comunidade da pessoa**, depois **Nome exato da pessoa**, e toque em **Buscar**. Só podem ser encontradas as pessoas que disseram sim.

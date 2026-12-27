@@ -3,7 +3,7 @@ slug: commons-fund
 title: 公共资金
 summary: 你所在社区的共享豆子：它们从何而来，以及如何支出使用。
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: 6d835ebf45fbbe0a
+source-hash: 4fb6c634052c1098
 ---
 
 ## 什么是公共资金
@@ -13,7 +13,7 @@ source-hash: 6d835ebf45fbbe0a
 豆子通过以下途径流入其中：
 
 - 每笔已完成交易收取的 1.5% 市集手续费；
-- 对大额余额收取的流通费。参见“流通费”。
+- 对大额余额收取的月费。参见“月费”。
 - 成员自行存入，使用**账本**的**钱包**标签页中的**向公共资金池付款**。偿还公共资金池债务的成员输入管理员分享的偿还代码，付款将立即从债务中扣除。
 
 ## 查看公共资金

@@ -3,7 +3,7 @@ slug: holiday-mode
 title: 休假模式
 summary: 在外出時，休假模式會隱藏你的「提供」並暫停接收新的請求。
 related: my-deals, notifications, credit-line, leaving-or-deleting
-source-hash: b0101b7a6dffbb40
+source-hash: 96038d93d1ff84a4
 ---
 
 ## 開啟休假模式
@@ -17,7 +17,7 @@ source-hash: b0101b7a6dffbb40
 - 任何人都無法向你傳送新的交易請求。
 - 你自己無法發布刊登或發起新交易。
 - 你的餘額與信用額度維持不變。
-- 贈送豆子功能依然可用，且針對大額餘額的流通費依然正常計算扣除。
+- 贈送豆子功能依然可用，且針對大額餘額的月費依然正常計算扣除。
 
 ## 結束休假
 

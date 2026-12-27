@@ -3,16 +3,17 @@ slug: reporting
 title: Sorun bildirme
 summary: Bir ilan, etkinlik, Nabız paylaşımı, proje, girişim, sohbetteki bir mesaj veya forumdaki bir gönderi hakkında topluluk moderatörlerine bildirimde bulunun.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 77e1731812e4509a
+source-hash: 6a5efc2c890b213f
 ---
 
 ## Neleri bildirebilirsiniz
 
+- **Bir kişi:** profilini açın, **⋯** (**Daha fazla seçenek**), ardından **Bildir** ve kişinin adına dokunun. Bunu da istiyorsanız **… adlı kişiyi de engelle** kutusunu işaretleyin. Eski bir telefon uygulamasında böyle bir bildirim yoktur: onu engellemek gönderir. "Birini engelleme" bölümüne bakın.
 - **Pazardaki bir ilan:** ilanı açın ve **İlanı Bildir** seçeneğine (web uygulamasında **Bildir**) dokunun.
 - **Bir etkinlik:** etkinliği açın ve **Etkinliği bildir** seçeneğine dokunun.
 - **Bir Nabız gönderisi:** üzerindeki bayrağa dokunun.
 - **Bir proje veya girişim:** projeyi veya girişimi açın ve en alttaki **Projeyi Bildir** ya da **Girişimi Bildir** seçeneğine dokunun.
-- **Bir sohbetteki mesaj:** bir grubun sohbetinde veya bir kişiyle yapılan sohbette, telefonda mesaja, ardından bayrağa (**Mesajı bildir**) dokunun. Web uygulamasında mesajın altındaki **Bildir** seçeneğine dokunun. Kendi mesajınız dışında herkesin mesajını bildirebilirsiniz.
+- **Bir sohbetteki mesaj:** bir grubun sohbetinde veya bir kişiyle yapılan sohbette, telefonda mesaja, ardından açılan menüde **Bildir** seçeneğine dokunun. Web uygulamasında mesajın altındaki **Bildir** seçeneğine dokunun. Kendi mesajınız dışında herkesin mesajını bildirebilirsiniz.
 - **Forumdaki bir gönderi:** üzerindeki **⋯** simgesine, ardından **Bildir** seçeneğine dokunun. Bkz. "Forum".
 - **Bir mesaj isteği:** istekteki **Bildir** seçeneğine dokunun. Bu, isteği gönderen kişiyi de engeller. Kişi mesajı silmişse veya topluluğunuz onu almıyorsa, o kişi hakkındaki bildiriminiz mesajın kelimeleri olmadan gider. Kişi yine de engellenir.
 
@@ -30,9 +31,7 @@ Bir kişiyle yapılan sohbet de uçtan uca şifrelidir, ancak tek bir mesaj içi
 
 Sesli mesaj da diğer mesajlar gibi bildirilir. Topluluğunuzun moderatörleri, bildirilen bir sesli mesajı Ayarlar'da henüz oynatamaz: bildirildiğini, kimin gönderdiğini ve nedeninizi görürler. Bkz. "Sesli mesajlar".
 
-Telefon uygulamasında bir mesaj yerine bir kişiyi bildirmek için o kişiyi engelleyin: engellemek aynı zamanda topluluğunuzun moderatörlerine bir bildirim gönderir. Bkz. "Birini engelleme".
-
-Web uygulamasında tek bir kişiyle yapılan sohbetin üst kısmında bir bildirim düğmesi vardır: geniş bir ekranda **Bildir** sözcüğüyle birlikte bir bayrak. Web uygulamasında bir üyenin profilinde de bir tane bulunur: üstteki bayrak veya daha altta **Üyeyi Bildir**. Her ikisi de aynı nedenleri kullanır.
+Web uygulamasında tek bir kişiyle yapılan sohbetin üst kısmında bir bildirim düğmesi vardır: geniş bir ekranda **Bildir** sözcüğüyle birlikte bir bayrak. Bir üyenin profilinde **Bildir**, telefondaki gibi **⋯** altındadır. Her ikisi de aynı nedenleri kullanır.
 
 ## Sonrasında ne olur
 

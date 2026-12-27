@@ -4,12 +4,12 @@ title: Cómo funciona esta comunidad
 summary: Las reglas y los ajustes de tu comunidad: quién puede unirse, frijoles, decisiones, solicitudes de mensaje y seguridad.
 related: home, joining, rules, messages, what-the-admins-can-see, credit-risk
 help: Esta página explica los ajustes de la tarjeta de tu comunidad: cómo se une la gente, frijoles, solicitudes de mensaje, votaciones y reglas de seguridad.
-source-hash: 8b5467c14a87ad0d
+source-hash: cb066aff72b2c8d8
 ---
 
 ## Cómo funciona esta comunidad
 
-Cada comunidad de BeanPool elige sus propias reglas y ajustes. Puedes consultar las reglas de tu comunidad en cualquier momento en Inicio, en la tarjeta de abajo, debajo de las cifras, tocando **Cómo funciona**, o en **Ajustes → Cómo funciona esta comunidad**.
+Cada comunidad de BeanPool elige sus propias reglas y ajustes. Puedes consultar las reglas de tu comunidad en cualquier momento en Inicio, en la tarjeta de abajo, debajo de las cifras, tocando **Cómo funciona esta comunidad**, o en **Ajustes → Cómo funciona esta comunidad**.
 
 Esto es lo que significa cada regla.
 
@@ -29,9 +29,9 @@ Los **Frijoles** son la moneda de crédito mutuo de la comunidad. Cuando los fri
 
 En una comunidad con frijoles, esta página dice: "Quienes dan crédito aquí (los propietarios, los administradores y los avalistas) pueden ver tu saldo y tu línea de crédito, y cada consulta queda registrada." No hay nada que marcar. Consulta "Qué ven los administradores" para saber qué ven, y "Riesgo crediticio: en qué se basa".
 
-## Miembros confirmados y el piso conocido
+## La línea de crédito de los miembros confirmados
 
-En las comunidades donde los frijoles y la confirmación de miembros están activos, los **miembros confirmados** pueden deber hasta una cantidad acordada de frijoles (el piso conocido) mientras mantengan una oferta publicada. Así los miembros tienen la confianza para empezar a intercambiar desde el primer día. La página dice entonces qué vigilan los administradores: "Los administradores también llevan una lista de los miembros confirmados que deben más de la mitad de su línea de crédito, o que están en débito y no han hecho ninguna venta en 60 días", con las cifras de tu comunidad.
+En las comunidades donde los frijoles y la confirmación de miembros están activos, los **miembros confirmados** reciben una línea de crédito de una cantidad acordada de frijoles, que pueden usar en cuanto hayan compartido una Oferta. Así los miembros tienen la confianza para empezar a intercambiar desde el primer día. La página dice entonces qué vigilan los administradores: "Los administradores también llevan una lista de los miembros confirmados que deben más de la mitad de su línea de crédito, o que están en débito y no han hecho ninguna venta en 60 días", con las cifras de tu comunidad.
 
 ## Mensajes
 

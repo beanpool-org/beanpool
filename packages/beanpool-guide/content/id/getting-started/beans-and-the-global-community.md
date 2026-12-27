@@ -3,7 +3,7 @@ slug: beans-and-the-global-community
 title: Kacang dan komunitas global
 summary: Untuk apa komunitas global, satu komunitas di antara banyak komunitas, dan apa yang kamu lihat: penanda 🏘️ Komunitas, contoh komunitas Example Valley, mengapa Kacang menunggu di sana, dan cara mencari atau memulai komunitas lokal.
 related: finding-a-community, how-it-works, joining, communities, your-balance, decisions
-source-hash: 55de617338c84bd8
+source-hash: 0d235f6fbf279f35
 ---
 
 ## Untuk apa komunitas global
@@ -31,7 +31,7 @@ Komunitas lokal menambahkan catatan tentang siapa membantu siapa, dalam **Kacang
 Beberapa bagian BeanPool berada di komunitas lokal:
 
 - Kacang dan Buku kasmu;
-- kesepakatan, di mana Kacang disimpan dengan aman hingga pekerjaan selesai;
+- kesepakatan, di mana Kacang ditahan dalam jaminan hingga pekerjaan selesai;
 - usaha, dan Kacang bersama milik Sarana Bersama;
 - Keputusan, pemungutan suara yang mengikat komunitas;
 - undangan.
@@ -55,7 +55,7 @@ Layar dengan penanda tersebut menampilkan **Lembah Contoh**: sebuah komunitas fi
 
 - **Buku kas:** contoh anggota dengan 85 Kacang, batas untuk berbelanja hingga −200, lencana kepercayaan, dan beberapa transaksi terkini, seperti roti, satu jam berkebun, dan beberapa bibit tanaman.
 - **Sarana Bersama:** Example Valley Bakery, sebuah usaha yang dikelola anggotanya, dan satu Keputusan: tempat pengomposan, dibiayai dari Kacang bersama milik Sarana Bersama.
-- **Kesepakatan Anda,** di Pasar: tiga contoh kesepakatan: satu menunggu tindakanmu, satu dengan Kacang yang disimpan dengan aman, dan satu selesai.
+- **Kesepakatan Anda,** di Pasar: tiga contoh kesepakatan: satu menunggu tindakanmu, satu dengan Kacang yang ditahan dalam jaminan, dan satu selesai.
 
 Tidak seorang pun di Example Valley yang memiliki nama asli. Kamu melihat "seorang tetangga", "Sarana Bersama", atau "Toko Roti Lembah Contoh". Tidak ada yang nyata, dan tidak ada yang milikmu.
 

@@ -4,7 +4,7 @@ title: Entrar no BeanPool
 summary: Duas formas de entrar: uma comunidade com convite de membro, ou a comunidade global se estiver aberta, com 12 palavras secretas ou login. Pedir entrada e convidar outros.
 related: home, finding-a-community, your-12-words, your-profile, communities, how-it-works, web-app, bills
 help: Entre em uma comunidade com convite de um membro ou na comunidade global com 12 palavras secretas ou um login.
-source-hash: 41d024c04829895d
+source-hash: 1c74bd7fffec2f71
 ---
 
 ## Duas formas de entrar
@@ -108,7 +108,7 @@ Qualquer membro pode convidar pessoas, a menos que a comunidade tenha escolhido 
 - Se quiser, escreva para quem é o convite, só para o seu próprio controle.
 - Toque em **Gerar bilhete**. Sem conexão, o botão diz **Gerar bilhete offline**, e isso também funciona.
 - Mostre o código QR à pessoa ou toque em **Compartilhar convite** para enviar o link e o código.
-- No app web, abra **Pessoas**, depois **Convites**, e toque em **Gerar novo convite**. Depois, toque em **Copiar** ou **Compartilhar**.
+- No app web, abra **Bate-papo**, depois **Pessoas**, depois **Convites**, e toque em **Gerar novo convite**. Depois, toque em **Copiar** ou **Compartilhar**.
 - Os convites que ninguém usou ainda aparecem em **Pendente**, cada um com **Compartilhar** para enviá-lo de novo.
 - Você pode criar 20 convites por dia e ter 50 que ninguém usou ainda. Para um proprietário ou administrador, os dois números passam a ser o **Owner and admin limit** dos proprietários (100, a menos que um proprietário o altere). Um convite que ninguém usa é excluído depois dos seus 30 dias e sai de **Pendente**.
 

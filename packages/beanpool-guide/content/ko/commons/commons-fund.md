@@ -3,7 +3,7 @@ slug: commons-fund
 title: 공유지 기금
 summary: 커뮤니티의 공유 콩: 기금의 출처와 사용 방법 안내예요.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: 6d835ebf45fbbe0a
+source-hash: 4fb6c634052c1098
 ---
 
 ## 공유지 기금이란
@@ -13,7 +13,7 @@ source-hash: 6d835ebf45fbbe0a
 다음에서 콩이 모여요:
 
 - 모든 완료된 거래에 부과되는 1.5%의 장터 수수료;
-- 큰 잔액에 부과되는 유통 수수료. "유통 수수료"를 참조하세요.
+- 큰 잔액에 부과되는 월 수수료. "월 수수료"를 참조하세요.
 - **장부**의 **지갑** 탭에서 **공유 공간에 지급**으로 멤버들이 직접 납부하는 콩. 공유지에 대한 빚을 갚는 멤버는 관리자가 공유해 준 변제 코드를 입력하며, 납부한 금액은 빚에서 즉시 차감돼요.
 
 ## 기금 확인하기

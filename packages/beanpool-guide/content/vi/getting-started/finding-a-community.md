@@ -3,7 +3,7 @@ slug: finding-a-community
 title: Tìm một cộng đồng gần bạn
 summary: Từ cộng đồng toàn cầu, tìm một cộng đồng gần bạn và xin gia nhập, nhận thông báo khi có cộng đồng mới ở gần, hoặc tự tạo một cộng đồng.
 related: joining, home, communities, beans-and-the-global-community, near-you, recovery
-source-hash: 6078ea7696e69fac
+source-hash: 4e6fd6968c6d9a2d
 ---
 
 ## Lý do nên tham gia một cộng đồng địa phương
@@ -129,7 +129,7 @@ Khi một cộng đồng có trong danh sách được thành lập trong phạm
 
 Mọi người có thể xin gia nhập cộng đồng của bạn từ cộng đồng toàn cầu, hoặc từ màn hình đầu tiên của ứng dụng điện thoại bằng địa chỉ cộng đồng của bạn. Khi có người xin, chủ sở hữu và quản trị viên sẽ nhận được thông báo (**Có người đã xin tham gia cộng đồng của bạn.**) và một con số trên **Trang chủ** dưới mục **Cần bạn xử lý** (**2 người đã xin tham gia**). Trong một cộng đồng mà bất kỳ thành viên nào cũng có thể mời, những thành viên đã bật **Yêu cầu tham gia** trong **Tùy chọn thông báo** cũng được thông báo, và nếu không ai trả lời trong vòng 3 ngày, con số này sẽ hiển thị cho mọi thành viên trên **Trang chủ** để ai đó có thể chào đón họ.
 
-Thông báo sẽ mở ứng dụng điện thoại. Nhấn vào dòng đó sẽ mở **Mọi người**, rồi **Lời mời**, trong ứng dụng bạn đang dùng. Để tự vào đó, hãy nhấn **Chat**, sau đó **Mọi người**, rồi **Lời mời** trong ứng dụng điện thoại, hoặc mở **Mọi người**, rồi **Lời mời** trong ứng dụng web. Các yêu cầu được liệt kê dưới mục **Muốn tham gia**, kèm theo tên, lời nhắn và nơi họ đến, với cùng hai nút trong cả hai ứng dụng.
+Thông báo sẽ mở ứng dụng điện thoại. Nhấn vào dòng đó sẽ mở **Mọi người**, rồi **Lời mời**, trong ứng dụng bạn đang dùng. Để tự vào đó, hãy nhấn **Chat**, sau đó **Mọi người**, rồi **Lời mời**, trong cả hai ứng dụng. Các yêu cầu được liệt kê dưới mục **Muốn tham gia**, kèm theo tên, lời nhắn và nơi họ đến, với cùng hai nút trong cả hai ứng dụng.
 
 - **Mời:** tạo một lời mời mà chỉ tài khoản của họ mới có thể sử dụng. Ứng dụng của họ sẽ tự tìm thấy lời mời, và họ tham gia chỉ với một lần nhấn.
 - **Không phải bây giờ:** họ không được báo. Họ sẽ tiếp tục nhìn thấy "chưa có câu trả lời", và không thể xin lại trong vòng 30 ngày.

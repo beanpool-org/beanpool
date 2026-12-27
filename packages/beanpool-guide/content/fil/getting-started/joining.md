@@ -4,7 +4,7 @@ title: Pagsali sa BeanPool
 summary: Dalawang paraan: isang komunidad, gamit ang imbitasyon ng miyembro, o ang pandaigdigang komunidad kapag bukas, gamit ang 12 lihim na salita o isang sign-in. Paghiling na sumali sa komunidad, at paano mag-imbita ng iba.
 related: home, finding-a-community, your-12-words, your-profile, communities, how-it-works, web-app, bills
 help: Sumali sa komunidad gamit ang imbitasyon ng miyembro, o sa pandaigdigang komunidad gamit ang 12 lihim na salita o isang sign-in.
-source-hash: 41d024c04829895d
+source-hash: 1c74bd7fffec2f71
 ---
 
 ## Dalawang paraan para makapasok
@@ -108,7 +108,7 @@ Maaaring mag-imbita ng mga tao ang sinumang miyembro, maliban kung pinili ng kom
 - Kung gusto mo, isulat kung para kanino ang imbitasyon, para lamang sa sarili mong talaan.
 - I-tap ang **✨ Gumawa ng Ticket**. Nang walang koneksyon, sinasabi ng button ang **Gumawa ng Offline Ticket**, at gumagana rin iyon.
 - Ipakita sa kanila ang QR code, o i-tap ang **📤 Ibahagi ang Imbitasyon** upang ipadala ang link at ang code.
-- Sa web app, buksan ang **Mga Tao**, pagkatapos ay **Mga Imbitasyon**, at i-tap ang **Gumawa ng Bagong Imbitasyon**. Pagkatapos ay i-tap ang **Kopyahin** o **Ibahagi**.
+- Sa web app, buksan ang **Usapan**, pagkatapos ay **Mga Tao**, pagkatapos ay **Mga Imbitasyon**, at i-tap ang **Gumawa ng Bagong Imbitasyon**. Pagkatapos ay i-tap ang **Kopyahin** o **Ibahagi**.
 - Ang mga imbitasyong hindi pa nagagamit ng sinuman ay nakalista sa ilalim ng **Nakabinbin**, bawat isa ay may **Ibahagi** upang ipadala itong muli.
 - Maaari kang gumawa ng 20 imbitasyon sa isang araw, at magkaroon ng 50 na hindi pa nagagamit ng sinuman. Para sa isang may-ari o admin, ang dalawang bilang ay ang **Owner and admin limit** ng mga may-ari sa halip (100 maliban kung binago ito ng isang may-ari). Ang imbitasyong walang gumagamit ay binubura pagkatapos ng 30 araw nito, at umaalis sa **Nakabinbin**.
 

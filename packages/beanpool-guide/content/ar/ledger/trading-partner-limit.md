@@ -3,7 +3,7 @@ slug: trading-partner-limit
 title: حد الـ 500 فاصوليا للشريك
 summary: لماذا يبني التداول مع العديد من الأشخاص ثقة أكبر من التداول كثيرًا مع شخص واحد.
 related: credit-line, trust-badges, decisions, how-it-works
-source-hash: 832590eb930c9b0a
+source-hash: b11e8bdc6a07da9f
 ---
 
 ## ما الذي يحد منه

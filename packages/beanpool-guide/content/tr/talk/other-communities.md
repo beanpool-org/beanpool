@@ -4,7 +4,7 @@ title: Diğer topluluklardaki kişiler
 summary: Başka bir topluluğa ait birine mesaj gönderin. Adres kartınız, insanların size ulaşmasını sağlayan anahtarlar, birini tam adıyla bulmak ve her topluluğun neleri sakladığı.
 related: messages, contacts, blocking, privacy, communities
 help: Adres kartınızı gösterin ya da buna izin verdiyse birini tam adıyla bulun. Size gelen ilk mesaj bir istektir: kabul edip etmeyeceğinizi siz seçersiniz.
-source-hash: 56dd1696cf5d1a1e
+source-hash: f694e2768b1b6114
 ---
 
 ## Nedir
@@ -18,7 +18,7 @@ Bu yalnızca iki topluluğun da diğer topluluklardan mesaj aldığı yerde çal
 Adres kartınız, adınızı ve topluluğunuzu taşıyan bir QR kodu ve bir bağlantıdır. Onu gösterdiğiniz herkes, kendi topluluğundan size bir mesaj isteği gönderebilir.
 
 - **Telefonda:** **Ayarlar**'ı, ardından **Adres kartım**'ı açın. **Kartımı göster**'e dokunup kodu gösterin ya da bağlantıyı göndermek için **Kartımı paylaş**'a dokunun.
-- **Web uygulamasında:** **Sohbet**'i, ardından **✉️ Yeni Doğrudan Mesaj**'ı, ardından **🌐 Başka bir topluluktan biri** seçeneğini açın. **Kartımı göster**'e, ardından **Bağlantıyı kopyala** ya da **Kartımı paylaş** düğmesine dokunun.
+- **Web uygulamasında:** **Sohbet**'i, ardından **Yeni mesaj**'ı (kalem), ardından **🌐 Başka bir topluluktan biri** seçeneğini açın. **Kartımı göster**'e, ardından **Bağlantıyı kopyala** ya da **Kartımı paylaş** düğmesine dokunun.
 
 Kartın altında bir anahtar vardır: **Diğer topluluklardaki kişiler bu telefonda bana mesaj isteği gönderebilir** (web uygulamasında **bu tarayıcıda**). Kullandığınız her telefonun ya da tarayıcının kendi anahtarı vardır. Kapalıyken başka bir topluluktan hiç kimse size orada ulaşamaz.
 
@@ -32,7 +32,7 @@ Bundan sonra başka bir topluluktan biri adınızı burada kullandığınız şe
 
 Kişi, kişileriniz arasındaysa karta ihtiyacınız yoktur: **Kişiler** içinde adının yanındaki **Mesaj Gönder** seçeneğine dokunun. Onunla olan bir sohbetiniz açılır ya da ortak bir topluluğunuz yoksa topluluklar arası yeni bir sohbet açılır. İlk mesajınızın altında **Diğer topluluklardan mesaj alıyorlarsa bunu görecekler.** yazar.
 
-Aksi takdirde **Sohbet**'te **Yeni Mesaj**'ı (kalem düğmesi; web uygulamasında **✉️ Yeni Doğrudan Mesaj**), ardından **Başka bir topluluktan biri** seçeneğini açın.
+Aksi takdirde **Sohbet**'te **Yeni Mesaj**'ı (kalem düğmesi), ardından **Başka bir topluluktan biri** seçeneğini açın.
 
 - **Onun kartı:** **Kart tara**'ya dokunup kamerayı kartındaki QR koduna tutun ya da size gönderdiği bağlantıyı **Kart bağlantısını yapıştır** altına yapıştırın, sonra **Kartı oku**'ya dokunun. Web uygulamasında **Kart tara** yalnızca tarayıcının QR kodu okuyabildiği yerde görünür.
 - **Onun adı:** **Başka bir topluluktan biri** altında **Topluluğunun adresi** alanına, ardından **Tam adı** alanına yazın ve **Bul**'a dokunun. Yalnızca evet diyen kişiler bulunabilir.

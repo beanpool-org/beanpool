@@ -3,7 +3,7 @@ slug: your-12-words
 title: Ваши 12 слов
 summary: 12 слов — главный ключ к аккаунту. Зачем они нужны, где их найти, как сберечь и как привязать вход через сторонний аккаунт.
 related: recovery, joining, communities, faq
-source-hash: 3128703acde3849f
+source-hash: ecc6f7737daaccbe
 ---
 
 ## Почему они важны

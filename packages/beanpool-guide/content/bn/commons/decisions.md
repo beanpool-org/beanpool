@@ -3,7 +3,7 @@ slug: decisions
 title: সিদ্ধান্তে ভোট দেওয়া
 summary: উন্মুক্ত সিদ্ধান্তসমূহ খুঁজুন, ভোট দিন, আপনার ভোট পরিবর্তন করুন এবং ফলাফল দেখুন।
 related: proposing-a-decision, rules, polls, commons-fund, the-top-bar, beans-and-the-global-community
-source-hash: 452e31ef4dab0c7b
+source-hash: ef17e7029ef2c6b4
 ---
 
 ## কোথায়

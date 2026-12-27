@@ -4,7 +4,7 @@ title: Deine privaten Kontakte
 summary: Eine Kontaktliste, die nur du öffnen kannst, auf jedem Telefon oder Browser und in jeder Community, der du angehörst. Leute herholen, sie einladen und was der Server deiner Community sehen kann und was nicht.
 related: messages, people, blocking, privacy, recovery, leaving-or-deleting
 help: Deine privaten Kontakte. Nur du kannst die Liste öffnen. Hole Leute vom Telefon oder aus einer Kontaktdatei, füge jemanden von Hand hinzu oder lade ihn ein.
-source-hash: 15d39b6f9561da20
+source-hash: 67becbdadf5f8512
 ---
 
 ## Was es ist
@@ -18,7 +18,7 @@ Sie ist nicht dasselbe wie Freunde. Eine Freundschaft gilt in einer Community, u
 Tippe auf **Chat**.
 
 - **Auf dem Telefon:** Tippe auf die Personen-Schaltfläche neben dem Stift, in der Zeile mit dem Suchfeld. Bis du sie benutzt oder schließt, steht unter dieser Zeile **Nimm deine Kontakte mit.**, mit **Kontakte importieren** und ⓘ.
-- **In der Web-App:** Tippe auf **👥 Kontakte importieren** neben **✉️ Neue Direktnachricht**. Dort steht **👥 Kontakte**, sobald du jemanden in deiner Liste hast. Das ⓘ daneben sagt, wie die Liste aufbewahrt wird.
+- **In der Web-App:** Tippe auf die Personen-Schaltfläche neben dem Stift, in der Zeile mit dem Suchfeld. Sie heißt **Kontakte importieren**, bis du jemanden in deiner Liste hast, danach **Kontakte**. Das ⓘ auf dieser Seite sagt, wie die Liste aufbewahrt wird.
 
 Die erste Zeile von **Neue Nachricht** öffnet sie in beiden Apps ebenfalls.
 

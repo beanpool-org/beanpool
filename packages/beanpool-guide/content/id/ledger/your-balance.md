@@ -4,7 +4,7 @@ title: Saldo dan riwayatmu
 summary: Berapa banyak kacang milikmu, apa yang ditahan, setiap transaksi dan hadiah, dan siapa yang bisa melihat saldomu.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: Kacangmu: saldo milikmu, yang ditahan dalam transaksi, serta setiap pertukaran dan hadiah. Semua mulai dari nol.
-source-hash: 37384dacdaea39e0
+source-hash: 5d526b4d7dedf8d5
 ---
 
 ## Membukanya
@@ -20,7 +20,7 @@ Buku kas terbuka di **Dompet**. Tab keduanya adalah **Level** (kepercayaanmu, li
 - **Sarana Bersama:** penampungan bersama milik komunitasmu.
 - **Batas kredit:** seberapa jauh di bawah nol kamu bisa turun, dalam bentuk angka: 500 berarti kamu bisa turun sampai −500. Tertulis juga kira-kira berapa banyak bantuan nilainya, dengan 40 kacang per jam. Lihat "Batas kreditmu".
 - Berapa banyak kacangmu yang ditahan dalam kesepakatan yang sedang berjalan, jika ada. Ketuk untuk membuka **Kesepakatan Anda** pada **Sedang Berlangsung**, tempat kesepakatan-kesepakatan itu berada. Di web, ini adalah kotak **Ditahan dalam jaminan**.
-- **Biaya bulanan:** muncul saat kamu memiliki kacang. Lihat "Biaya peredaran".
+- **Biaya bulanan:** muncul saat kamu memiliki kacang. Lihat "Biaya bulanan".
 - **Komitmen proyek:** kacang yang telah kamu komitmenkan ke proyek, jika ada.
 - **Kirim Kacang:** mengirim hadiah. Lihat "Mengirim hadiah".
 
@@ -38,4 +38,4 @@ Daftar ini belum memiliki fitur pencarian atau filter.
 
 ## Tombol ⓘ
 
-Di ponsel, ketuk **ⓘ** di samping Saldo Anda untuk penjelasan singkat tentang saldomu dan batas kreditmu. Kartu di bagian atas Buku kas menjelaskan dirinya sendiri: ketuk kartu itu, di ponsel maupun di web, untuk membuka **Kacang dan batas kredit Anda**.
+Di ponsel, ketuk **ⓘ** di samping Saldo Anda untuk penjelasan singkat tentang saldomu dan batas kreditmu. Kartu di bagian atas Buku kas menjelaskan dirinya sendiri: ketuk kartu itu, di ponsel maupun di web, untuk membuka **Kacang dan batas kredit Anda**. Jika admin telah membekukan batas kreditmu, sebuah kartu menyatakannya sebagai ganti bilah, dan mengetuknya tidak melakukan apa-apa.

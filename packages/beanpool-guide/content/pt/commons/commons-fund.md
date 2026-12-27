@@ -3,7 +3,7 @@ slug: commons-fund
 title: Bens comuns
 summary: Os feijões compartilhados da sua comunidade: de onde vêm e como são usados.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: 6d835ebf45fbbe0a
+source-hash: 4fb6c634052c1098
 ---
 
 ## O que é
@@ -13,7 +13,7 @@ Os **Bens comuns** são o fundo compartilhado de feijões da sua comunidade. Ele
 Os feijões entram nele por meio de:
 
 - a taxa de mercado de 1,5% em cada troca concluída;
-- a taxa de circulação sobre saldos altos. Consulte "Taxa de circulação".
+- a taxa mensal sobre saldos altos. Consulte "A taxa mensal".
 - membros que pagam por conta própria, usando **Pagar aos Bens comuns** na aba **Carteira** do **Registro**. Um membro pagando uma dívida com os Bens comuns digita o código de pagamento compartilhado por um administrador, e o pagamento é abatido da dívida imediatamente.
 
 ## Como ver

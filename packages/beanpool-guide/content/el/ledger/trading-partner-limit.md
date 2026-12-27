@@ -3,7 +3,7 @@ slug: trading-partner-limit
 title: Όριο 500 φασολιών ανά συνεργάτη
 summary: Γιατί η συναλλαγή με πολλά άτομα χτίζει περισσότερη εμπιστοσύνη από πολλές συναλλαγές με ένα μόνο.
 related: credit-line, trust-badges, decisions, how-it-works
-source-hash: 832590eb930c9b0a
+source-hash: b11e8bdc6a07da9f
 ---
 
 ## Τι περιορίζει

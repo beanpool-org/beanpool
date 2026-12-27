@@ -3,7 +3,7 @@ slug: faq
 title: Domande
 summary: Brevi risposte alle domande più frequenti dei membri.
 related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
-source-hash: 6a368d5a9317d6a0
+source-hash: 7b234582d6adc1f1
 ---
 
 ## Chi gestisce la mia comunità?
@@ -12,7 +12,7 @@ La tua comunità si autogestisce. Il suo server è curato da persone scelte dall
 
 ## Ci sono interessi sul debito?
 
-No. Andare sotto zero non costa nulla. Solo i fagioli che possiedi oltre i 200 pagano la piccola commissione di circolazione.
+No. Andare sotto zero non costa nulla. Solo i fagioli che possiedi oltre i 200 pagano la piccola commissione mensile.
 
 ## Posso comprare o vendere fagioli con denaro reale?
 
@@ -82,4 +82,4 @@ Puoi eliminare il tuo account nelle Impostazioni. Prima completa o annulla event
 
 ## Qualcosa non va o potrebbe funzionare meglio. A chi lo segnalo?
 
-Per problemi con una persona o uno scambio, parla con gli amministratori della tua comunità. Per segnalare un annuncio, un evento o un post del Pulse, tocca la sua bandierina 🚩 **Segnala** (sul telefono, il pulsante di un annuncio indica **Segnala annuncio**). Nella chat di un gruppo, tocca un messaggio e poi la bandierina per segnalarlo (nell'app web, **Segnala** sotto il messaggio). Nell'app web anche una chat con una singola persona ha un pulsante **Segnala**. Gli amministratori della tua comunità vengono avvisati. Scegli **Sicurezza dei minori** se un minore potrebbe essere a rischio. Vedi "Segnalare un problema". Per idee sull'app in sé, visita beanpool.org.
+Per problemi con una persona o uno scambio, parla con gli amministratori della tua comunità. Per segnalare un annuncio, un evento o un post del Pulse, tocca la sua bandierina 🚩 **Segnala** (sul telefono, il pulsante di un annuncio indica **Segnala annuncio**). Nella chat di un gruppo, tocca un messaggio e poi **Segnala** per segnalarlo (nell'app web, **Segnala** sotto il messaggio). Nell'app web anche una chat con una singola persona ha un pulsante **Segnala**. Gli amministratori della tua comunità vengono avvisati. Scegli **Sicurezza dei minori** se un minore potrebbe essere a rischio. Vedi "Segnalare un problema". Per idee sull'app in sé, visita beanpool.org.

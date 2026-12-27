@@ -4,12 +4,12 @@ title: Mga tao at kaibigan
 summary: Hanapin ang mga miyembro ng komunidad mo, magdagdag ng kaibigan, at, kung nagbibigay ka ng credit, tingnan ang credit line ng mga tao at magpatunay para sa isang tao.
 related: messages, your-profile, joining, blocking, credit-line, credit-risk, what-the-admins-can-see
 help: Mga miyembro ng komunidad mo at mga kaibigan mo. I-tap ang isang tao para makita ang profile, o ang 💬 sa tabi ng miyembro para magmensahe.
-source-hash: 900b58b2585806ae
+source-hash: 04ef15bab79d0f23
 ---
 
 ## Paghahanap ng mga tao
 
-I-tap ang **Usapan**, pagkatapos ay **Mga Tao**. Sa web app, i-tap ang **Mga Tao** sa hanay ng mga tab. May tatlong button:
+I-tap ang **Usapan**, pagkatapos ay **Mga Tao**. Ganoon din sa telepono at sa web app. Sa malapad na screen, may **Mga Tao** rin ang web app sa menu sa gilid. May tatlong button:
 
 - **Mga kaibigan:** mga taong idinagdag mo.
 - **Komunidad:** bawat miyembro. Maghanap ayon sa pangalan. Sa telepono, i-sort ayon sa **Pinakabago**, **Pangalan**, **Mga kaibigan**, **Pinagkakatiwalaan** o **Aktibo**. Sa pandaigdigang komunidad ipinapakita nito ang mga miyembrong pinakamalapit sa iyong lugar: mag-type ng hindi bababa sa 2 titik ng pangalan upang mahanap ang sinumang iba pa.

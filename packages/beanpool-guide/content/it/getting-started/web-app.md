@@ -3,7 +3,7 @@ slug: web-app
 title: Usare BeanPool nel browser web
 summary: L'app web fa quasi tutto ciò che fa l'app per telefono. Accedere alla comunità globale da browser, recuperare l'account con il login, sincronizzarlo sul telefono e dove i pulsanti hanno nomi diversi.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: 10e5c4f48205f396
+source-hash: b0c46c2f602d69cb
 ---
 
 ## Lo stesso account, uno schermo diverso
@@ -45,7 +45,7 @@ Se qualcun altro qui ha già il nome che hai scelto, lo ricevi con un numero agg
 
 Se chiudi la pagina a metà, riaprila entro 10 minuti e riprenderà con lo stesso nome.
 
-**Un solo account per browser.** Se ti iscrivi in due schede contemporaneamente, la seconda dice **Questo browser ha già un account** e propone **Apri** con il nome di quell'account. Nulla lo sostituisce. Se anche l'iscrizione della seconda scheda è andata a buon fine, quell'account viene conservato anche in questo browser, e il pulsante che inizia con **Mostra** (**Mostra le 12 parole di** seguito dal suo nome) ne mostra le parole: annotale se vuoi conservarlo. Per usarlo al suo posto, esci nelle Impostazioni (**Rimuovi solo da questo dispositivo**), poi ripristinalo con quelle parole.
+**Un solo account per browser.** Se ti iscrivi in due schede contemporaneamente, la seconda dice **Questo browser ha già un account** e propone **Apri** con il nome di quell'account. Nulla lo sostituisce. Se anche l'iscrizione della seconda scheda è andata a buon fine, quell'account viene conservato anche in questo browser, e il pulsante che inizia con **Mostra** (**Mostra le 12 parole di** seguito dal suo nome) ne mostra le parole: annotale se vuoi conservarlo. Per usarlo al suo posto, esci nelle Impostazioni (**Sign out of this browser**), poi ripristinalo con quelle parole.
 
 **Un'iscrizione già inviata ha la precedenza.** Se questo browser ha inviato un'iscrizione che potrebbe essere andata a buon fine, la pagina lo chiede alla comunità prima di qualsiasi altra cosa, persino prima di un invito o del ripristino di un altro account. Se sei dentro, prosegui. Se potrebbe ancora andare a buon fine, la pagina ti chiede di attendere qualche minuto, poi di toccare **Verifica di nuovo**. Questo vale anche quando la comunità ha smesso di accettare nuovi membri.
 
@@ -96,13 +96,13 @@ Se le tue 12 parole sono la tua unica via di ritorno (hai scelto solo le 12 paro
 ## Nomi e posizioni differenti
 
 - **Iscriversi con un invito:** se qualcuno qui ha già il nome che hai scelto, lo ricevi con un numero aggiunto, e **La tua foto** lo indica. **‹** su **La tua foto** mostra solo il tuo nome, con **Avanti →**: modificalo (fino a 20 caratteri) o tienilo, sullo stesso account. Se qualcuno ha già il nuovo nome, la pagina lo dice e ne suggerisce altri.
-- **Schede:** l'app web ha **Home**, **Mercato**, **Mappa**, **Beni comuni**, **Chat**, **Persone** e **Mastro**. Entrambe le app chiamano questa scheda **Chat**, e sul web **Persone** ha una propria scheda.
-- **Impostazioni e il tuo profilo:** i piccoli pulsanti in alto a destra: il tuo profilo, il **?**, poi Impostazioni. Su uno schermo ampio si trovano in fondo al menu sulla sinistra.
-- **Pubblicare un'Offerta o una Richiesta:** usa **Nuovo annuncio** nella pagina **Mappa**.
+- **Schede:** le stesse sei del telefono, nello stesso ordine: **Home**, **Mercato**, **Mappa**, **Chat**, **Beni comuni** e **Mastro**. **Persone** sta dentro **Chat**. Su uno schermo ampio il menu a sinistra elenca anche **Persone** e **Polso**.
+- **Impostazioni e il tuo profilo:** i piccoli pulsanti in alto a destra: il tuo profilo, il **?**, l'invito (una persona con un più), poi Impostazioni. Su uno schermo ampio si trovano in fondo al menu sulla sinistra.
+- **Pubblicare un'Offerta o una Richiesta:** tocca **+ PUBBLICA** in **Home** o nel **Mercato** (in una finestra piccola è un **+** rotondo). Su uno schermo largo, la Home non ha questo pulsante. Sulla **Mappa**, usa **Nuovo annuncio**.
 - **Aspetto:** l'opzione si chiama **Come il dispositivo** anziché "Come il telefono".
 - **Bloccare:** le Impostazioni indicano **Gestisci membri bloccati**. La tua comunità conserva i tuoi blocchi con il tuo account, così tornano quando accedi da qualsiasi browser, e uscire non lascia nulla su di essi nel computer. Le persone che gestiscono il server della tua comunità possono vedere chi hai bloccato. Bloccare e sbloccare richiedono una connessione: senza, l'app web lo dice e non cambia nulla. I blocchi fatti nell'app per telefono compaiono anche qui, una volta che il telefono è stato online. Un blocco fatto qui non compare nell'app per telefono, ma la tua comunità lo conserva, quindi i messaggi della persona bloccata non ti raggiungono in nessuna delle due. Vedi "Bloccare qualcuno".
 - **Chat:** la chat web ha i pulsanti **Segnala** e **Blocca** in alto. Nella chat di un gruppo, **Segnala** sotto il messaggio di qualcuno segnala solo quel messaggio.
-- **Chiedere di entrare e rispondere:** sulla comunità globale, **Chiedi di unirti** si trova sotto ogni comunità nella scheda **Trova la tua comunità** della Home, e la pagina di una comunità ti porta lì con quella comunità per prima. Nella tua comunità, le richieste di adesione si trovano in **Persone**, poi **Inviti**, **Vogliono entrare**. Vedi "Trovare una comunità vicina".
+- **Chiedere di entrare e rispondere:** sulla comunità globale, **Chiedi di unirti** si trova sotto ogni comunità nella scheda **Trova la tua comunità** della Home, e la pagina di una comunità ti porta lì con quella comunità per prima. Nella tua comunità, le richieste di adesione si trovano in **Chat**, poi **Persone**, **Inviti**, **Vogliono entrare**. Vedi "Trovare una comunità vicina".
 - **La tua zona:** sulla comunità globale anche le Impostazioni dell'app web hanno **La tua zona**, e il suo Mercato e la sua Mappa partono da lì. Vedi "La tua zona".
 - **Comunità globale:** in una comunità locale, le Impostazioni hanno una riga **Comunità globale** sotto **BEANPOOL**, con il suo indirizzo e **La comunità globale è una comunità tra tante. La tua comunità gira sul proprio server e non ne ha mai bisogno.** Apre in una nuova scheda del browser la comunità mondiale indicata dal server della tua comunità. Il tuo account non è lì finché non lo porti: in quella scheda, **Partecipa**, poi **Ho le mie 12 parole**. Se la tua comunità non ne indica nessuna, la riga non c'è.
 
@@ -155,4 +155,4 @@ Su un computer, puoi installare l'app web così che si apra in una propria fines
 
 I browser a volte cancellano i dati salvati, ad esempio Safari dopo una settimana senza visite. Finché non hai guardato le tue 12 parole, le Impostazioni dell'app web mostrano un avviso con **Visualizza e salva frase di recupero**. Fallo e scrivile su carta.
 
-Un browser che ha recuperato il tuo account con un accesso la cui copia non conservava le tue 12 parole non le ha, quindi non mostra tale avviso. In quel caso, **Visualizza frase di recupero** indica **Non salvata in questo browser** e apre una pagina che spiega cosa riporta invece il tuo account: le tue 12 parole, se le hai scritte su carta, o l'accesso che le Impostazioni mostrano come collegato. Senza nessuno dei due, può farlo solo l'app per telefono, se il tuo account è anche sul telefono. **Rimuovi solo da questo dispositivo** dice la stessa cosa prima che tu esca.
+Un browser che ha recuperato il tuo account con un accesso la cui copia non conservava le tue 12 parole non le ha, quindi non mostra tale avviso. In quel caso, **Visualizza frase di recupero** indica **Non salvata in questo browser** e apre una pagina che spiega cosa riporta invece il tuo account: le tue 12 parole, se le hai scritte su carta, o l'accesso che le Impostazioni mostrano come collegato. Senza nessuno dei due, può farlo solo l'app per telefono, se il tuo account è anche sul telefono. Prima che tu esca, **Sign out of this browser** controlla questo per te e ti avvisa se non è conservata alcuna via per rientrare.

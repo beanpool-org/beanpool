@@ -7,6 +7,7 @@ related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-com
 
 ## What you can report
 
+- **A person:** open their profile, tap **⋯** (**More options**), then **Report** and their name. Tick **Also block** if you want that too. An older phone app has no such report: blocking them there sends one. See "Blocking someone".
 - **A post in the Market:** open it and tap **Report Post** (in the web app, **Report**).
 - **An event:** open it and tap **Report event**.
 - **A Pulse post:** tap the flag on it.
@@ -29,9 +30,7 @@ A chat with one person is end-to-end encrypted too, but it has no key for one me
 
 A voice message is reported like any other message. Your community's moderators can't play a reported voice message in Settings yet: they see that it was reported, who sent it and your reason. See "Voice messages".
 
-To report a person in the phone app, rather than a message, block them: blocking also sends a report to your community's moderators. See "Blocking someone".
-
-In the web app, a chat with one person has a report button at the top: a flag, with the word **Report** on a wide screen. A member's profile in the web app has one too: the flag at the top, or **Report Member** lower down. Both use the same reasons.
+In the web app, a chat with one person has a report button at the top: a flag, with the word **Report** on a wide screen. A member's profile has **Report** under **⋯**, the same as on the phone. Both use the same reasons.
 
 ## What happens next
 

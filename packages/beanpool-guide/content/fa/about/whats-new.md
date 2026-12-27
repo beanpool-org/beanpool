@@ -3,7 +3,7 @@ slug: whats-new
 title: تازه‌ها
 summary: آنچه در برنامه تغییر کرده است، به زبان ساده.
 related: home, the-bean, how-it-works, rules, faq, communities
-source-hash: bfd19e808b52b169
+source-hash: 2ea738c8433a1855
 ---
 
 ## اعتباری که کسی به شما داد

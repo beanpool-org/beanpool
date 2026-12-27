@@ -3,7 +3,7 @@ slug: the-top-bar
 title: Upau wa juu
 summary: Haragwe, aikoni ndogo zinazoonyesha jambo linapokuhitaji, na vitufe vilivyo juu kulia.
 related: home, the-bean, communities, my-deals, decisions, messages, notifications
-source-hash: 1ee73b439768b273
+source-hash: ac72478518cebac2
 ---
 
 ## Kilichomo ndani yake
@@ -14,13 +14,13 @@ Kwenye simu, upau ulio juu ya skrini ni uleule kwenye kila kichupo. Kutoka kusho
 - **Aikoni za "inakuhitaji":** wakati tu kuna jambo linalokungoja.
 - **Aikoni ya ?, aikoni ya mwaliko, Mipangilio na picha yako.**
 
-Kwenye kivinjari cha wavuti upau wa juu ni rahisi zaidi. Una hali ya muunganisho upande wa kushoto, jina la ukurasa, na wasifu wako, **?** na Mipangilio upande wa kulia. Hauna ukurasa wa haragwe na hauna aikoni ya mwaliko: **Mialiko** iko chini ya **Watu**. Vichupo viko chini, au kando ya upande wa kushoto kwenye skrini pana.
+Kwenye kivinjari cha wavuti upau wa juu ni rahisi zaidi. Una hali ya muunganisho upande wa kushoto, jina la ukurasa, na wasifu wako, **?**, aikoni ya mwaliko na Mipangilio upande wa kulia. Hauna ukurasa wa haragwe. Vichupo viko chini, au kando ya upande wa kushoto kwenye skrini pana.
 
 Programu ya wavuti ina aikoni za "inakuhitaji" pia, pale ambapo kuna nafasi kwa ajili yake:
 
 - **Kwenye simu:** kwenye upau wa juu, kati ya jina la ukurasa na wasifu wako. Jina la ukurasa daima huja kwanza. Pale ambapo hakuna nafasi kwa kila aikoni, za mwisho hukunjwa ndani ya **•••**. Pale ambapo kuna nafasi chini ya aikoni moja, nambari ndogo huonyesha mambo mangapi yanakuhitaji. Pale ambapo hakuna nafasi kabisa, hazionekani. Gusa **•••** au nambari ili kuziona zote.
 - **Kwenye kichupo cha Ramani kwenye simu:** hazionekani, ili zisifunike kamwe **BeanPool** iliyo juu.
-- **Kwenye skrini pana:** chini ya upau wa pembeni, juu ya hali ya muunganisho, **?** na Mipangilio.
+- **Kwenye skrini pana:** chini ya upau wa pembeni, juu ya hali ya muunganisho, **?**, aikoni ya mwaliko na Mipangilio.
 
 ## Haragwe
 

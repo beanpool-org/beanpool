@@ -4,7 +4,7 @@ title: Anwani zako za faragha
 summary: Orodha ya anwani ambayo wewe tu unaweza kuifungua, kwenye simu au kivinjari chochote na katika kila jumuiya uliyomo. Kuleta watu, kuwaalika, na kile ambacho seva ya jumuiya yako inaweza kuona na isichoweza.
 related: messages, people, blocking, privacy, recovery, leaving-or-deleting
 help: Anwani zako za faragha. Wewe tu unaweza kufungua orodha. Leta watu kutoka simuni au faili ya anwani, ongeza mtu kwa mkono, au waalike.
-source-hash: 15d39b6f9561da20
+source-hash: 67becbdadf5f8512
 ---
 
 ## Ni nini
@@ -18,7 +18,7 @@ Si sawa na Marafiki. Rafiki ni wa jumuiya moja, na anaona kwamba umemwongeza. An
 Gusa **Gumzo**.
 
 - **Kwenye simu:** gusa kitufe cha watu kando ya penseli, kwenye safu yenye kisanduku cha kutafuta. Hadi utakapokitumia au kukifunga, mstari chini ya safu hiyo unasema **Leta anwani zako pamoja nawe.**, pamoja na **Leta anwani** na ⓘ.
-- **Kwenye programu ya wavuti:** gusa **👥 Leta anwani** kando ya **✉️ Ujumbe Mpya wa Moja kwa Moja**. Kinasomeka **👥 Anwani** ukishakuwa na mtu kwenye orodha yako. ⓘ kando yake inasema orodha inatunzwa vipi.
+- **Kwenye programu ya wavuti:** gusa kitufe cha watu kando ya penseli, kwenye safu yenye kisanduku cha kutafuta. Ni **Leta anwani** hadi uwe na mtu kwenye orodha yako, kisha **Anwani**. ⓘ kwenye ukurasa huo inasema orodha inatunzwa vipi.
 
 Safu ya kwanza ya **Ujumbe Mpya**, katika programu zote mbili, pia inaifungua.
 

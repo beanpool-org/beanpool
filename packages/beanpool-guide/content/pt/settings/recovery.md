@@ -4,7 +4,7 @@ title: Recuperar sua conta
 summary: Restaure sua conta em um celular novo e proteja-a vinculando um login.
 related: your-12-words, leaving-or-deleting, communities, faq, key-changed
 help: Como recuperar sua conta em um celular novo: suas 12 palavras ou um login vinculado.
-source-hash: 3571caa8330e7a93
+source-hash: 85c7ba0f27adc9e2
 ---
 
 ## Em um celular novo
@@ -221,7 +221,7 @@ Sem suas 12 palavras e sem uma conta de login vinculada, um administrador da sua
 - O administrador gera um código de troca de chave na tela dele. Se o celular antigo ainda tiver o aplicativo, receberá um aviso de que um administrador começou a transferir sua conta.
 - No celular novo, abra o BeanPool, toque em **Já usei o BeanPool** e, em seguida, em **Um administrador me deu um código de troca de chave**. Escaneie o QR na tela do administrador ou digite o código (que começa com RK-) e o nome da sua comunidade. No navegador, o link do QR abre a mesma tela; ou abra o app web da sua comunidade, toque em **Já usei o BeanPool** (ou em **Já usa o BeanPool?**, onde a página mostrar isso no lugar), depois em **Um administrador me deu um código de troca de chave**, e digite o código.
 - Seu celular exibe um número de dois dígitos e, abaixo dele, o endereço da comunidade consultada. Mostre ambos ao administrador: ele digita o número na tela dele. O número garante que é o seu celular que ele está vinculando, e não o de alguém que viu o código. **Agora não** sai dessa tela de número: seu celular mantém o lugar onde estava, e o mesmo código exibe o mesmo número novamente.
-- Se o novo celular não tinha conta do BeanPool, ele exibirá as 12 palavras da sua **nova** chave (essas palavras são em inglês). Anote-as: suas palavras antigas não funcionam mais e seu celular antigo para de funcionar em definitivo. Um celular que já tinha uma conta (de outra comunidade) mantém as 12 palavras dessa conta, e elas agora passam a recuperar esta conta também.
+- Se o novo celular não tinha conta do BeanPool, ele exibirá as 12 palavras da sua **nova** chave (essas palavras são em inglês). Anote-as e marque **Eu anotei minhas 12 palavras**: suas palavras antigas não funcionam mais e seu celular antigo para de funcionar em definitivo. Você pode continuar sem marcar. Então o app pergunta de novo: o que você disse sobre as palavras antigas não vale para as novas, por isso **Sua forma de voltar** pode voltar a aparecer no **Início**, e ao sair da conta você é lembrado de guardá-las primeiro. Um celular que já tinha uma conta (de outra comunidade) mantém as 12 palavras dessa conta, e elas agora passam a recuperar esta conta também.
 - Se você tinha vinculado uma conta de login, seu celular pedirá para vinculá-la novamente em Proteção da conta: a que você tinha protegia a chave antiga, por isso foi removida.
 - Sua lista de contatos privados foi trancada com sua chave antiga, então sua nova chave não consegue abri-la. Sua comunidade guarda essa lista antiga trancada por um ano: se você encontrar suas 12 palavras antigas, abra-a em **Contatos** no celular. Veja "Seus contatos privados".
 - As pessoas com quem você conversa verão que sua chave mudou. Diga a elas que foi você e leia para elas o seu **Meu código de chave**, em **Configurações** sob **Proteção da conta** no celular. Veja "Se a chave do chat mudou".

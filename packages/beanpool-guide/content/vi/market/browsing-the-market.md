@@ -4,7 +4,7 @@ title: Xem qua chợ
 summary: Tìm Lời đề nghị và Nhu cầu bằng tìm kiếm, bộ lọc và khoảng cách.
 related: home, posting, a-deal-step-by-step, near-you, trust-badges, beans-and-the-global-community
 help: Lời đề nghị và Nhu cầu từ mọi người gần bạn. Tìm kiếm, lọc theo danh mục hoặc khoảng cách, hoặc nhấn ĐĂNG TIN để đăng tin của bạn.
-source-hash: de9d50b34370980b
+source-hash: 63686394e17ff34a
 ---
 
 ## Tab Chợ
@@ -18,7 +18,7 @@ Nhấn **Chợ** trong hàng các tab. Bạn sẽ thấy những gì mọi ngư�
 - **Một dòng cho biết bạn đã dừng ở đâu.** **Mới kể từ lần xem trước của bạn** nằm phía trên bài đăng đầu tiên đã được đăng khi bạn rời Chợ lần gần nhất trên điện thoại này hoặc trong trình duyệt này; dòng này không có ở lần đầu, khi không có gì mới hơn, hay khi bạn đang tìm kiếm hoặc lọc, và lưới trên điện thoại cũng không vẽ nó.
 - **Bài đăng mà chủ sở hữu đã ghim** nằm trên cùng, dưới **Đã ghim**, dù cũ đến đâu.
 
-Ở chế độ xem danh sách và thu gọn, bạn thấy các tiêu đề ngày. Chế độ lưới cho thấy cùng thứ tự đó mà không có chúng. Trên điện thoại, Chợ mở ra dưới dạng danh sách; trong ứng dụng web, dưới dạng các thẻ. **Dành cho bạn** giữ thứ tự riêng của nó. Dưới **Sự kiện**, sự kiện sớm nhất hiển thị trước, cùng với **Hôm nay**, **Cuối tuần này** và **7 ngày tới**. Tìm kiếm hiển thị các bài đăng khớp nhất với từ của bạn. Trên điện thoại, kéo danh sách xuống để làm mới.
+Ở chế độ xem danh sách và thu gọn, bạn thấy các tiêu đề ngày. Chế độ lưới cho thấy cùng thứ tự đó mà không có chúng. Chợ mở ra dưới dạng danh sách trên điện thoại, và trong ứng dụng web khi cửa sổ nhỏ; khi cửa sổ rộng hơn, ứng dụng web mở ra dưới dạng các thẻ. Khi bạn đã chọn một kiểu hiển thị khác, kiểu đó được giữ nguyên. **Dành cho bạn** giữ thứ tự riêng của nó. Dưới **Sự kiện**, sự kiện sớm nhất hiển thị trước, cùng với **Hôm nay**, **Cuối tuần này** và **7 ngày tới**. Tìm kiếm hiển thị các bài đăng khớp nhất với từ của bạn. Trên điện thoại, kéo danh sách xuống để làm mới.
 
 Trên cộng đồng toàn cầu, Chợ hiển thị những bài mới nhất trong vòng 250 km quanh khu vực của bạn (vị trí gần đúng bạn cung cấp cho cộng đồng khi tham gia, hoặc trong **Cài đặt**), mỗi bài kèm khoảng cách bao xa. Một dòng phía trên danh sách cho biết điều đó: **Mới nhất trong vòng 250 km quanh khu vực của bạn.** Điều này giống nhau trên điện thoại và trong ứng dụng web, và trên điện thoại không cần bạn cho phép ứng dụng sử dụng vị trí của bạn. Với **Khoảng cách**, cả hai ứng dụng hiển thị những bài mới nhất trong khoảng đó. Trong ứng dụng web, dòng này khi ấy ghi **Mới nhất trong vòng 5 km quanh nơi bạn đã chọn.**, và mỗi bài kèm khoảng cách bao xa. Trong ứng dụng web, ở chế độ gần khu vực của bạn, dòng này có nút **Hiện tất cả mọi nơi** để xem những bài mới nhất từ mọi nơi. Khi đã chọn **Khoảng cách**, hãy mở **Khoảng cách** và nhấn **Đặt lại** để quay lại khu vực của bạn, sau đó nhấn **Hiện tất cả mọi nơi**. Khi có ít hơn 8 bài ở gần bạn, những bài mới nhất từ nơi khác xuất hiện bên dưới, dưới mục **Mới nhất từ nơi khác**, trên điện thoại và trong ứng dụng web. Chúng không xuất hiện khi bạn đã chọn **Khoảng cách**, đã gõ tìm kiếm, hoặc đang xem **Sự kiện**. Xem "Tìm kiếm thứ ở gần bạn".
 
@@ -44,16 +44,33 @@ Hàng nút bên dưới ô tìm kiếm chọn những gì bạn thấy:
 
 Hàng thứ hai thu hẹp phạm vi. Trên điện thoại:
 
-- **Tất cả danh mục:** chọn một danh mục, chẳng hạn như Đồ ăn, Dụng cụ hoặc Làm vườn.
+- **Danh mục:** chọn một danh mục, chẳng hạn như Đồ ăn, Dụng cụ hoặc Làm vườn.
 - **Khoảng cách:** chỉ các bài đăng trong một khoảng cách tính từ một điểm. Xem "Tìm kiếm thứ ở gần bạn".
-- **Tin cậy:** chỉ các bài đăng của những thành viên chưa từng giao dịch (**Sáng lập**), của **Người mới**, hoặc của các thành viên có ít nhất một huy hiệu tin cậy nhất định.
-- **Chỉ dùng đậu:** ẩn các bài đăng có yêu cầu thêm một ít tiền mặt.
+- **Thêm:** các bộ lọc còn lại.
 
-Trong ứng dụng web, các nút là **Danh mục**, **Khoảng cách**, **🌱 Thành viên mới** (thành viên chưa từng giao dịch) và **🫘 Chỉ dùng đậu**. Ứng dụng web không có bộ lọc Tin cậy.
+Khi một số bộ lọc trong **Thêm** đang bật, nút cho biết có bao nhiêu, chẳng hạn **Thêm · 2**. **Thêm** gồm:
 
-Nếu bạn thuộc về các nhóm, một hàng các nút nhóm cũng sẽ xuất hiện. Nút **Tất cả các nhóm & Công khai** hiển thị mọi thứ; nút của một nhóm chỉ hiển thị các bài đăng dành cho nhóm đó. Trong ứng dụng web, các nhóm nằm trong một menu thả xuống thay vì một hàng nút.
+- **Chỉ dùng đậu:** ẩn các bài đăng cũng yêu cầu thêm tiền mặt.
+- **Thành viên mới:** chỉ bài đăng của những thành viên chưa từng giao dịch.
+- **Mọi người và các nhóm của tôi**, hoặc một trong các nhóm của bạn, nếu bạn thuộc nhóm nào đó.
+- **Hướng dẫn định giá:** những thứ thường có giá bao nhiêu ở đây.
 
-Trên điện thoại, nếu không có kết quả phù hợp, hãy nhấn **Xóa tất cả bộ lọc**. Trong ứng dụng web, một danh sách trống sẽ báo **Không tìm thấy mục nào**, và không có nút này.
+Trong **Thăm dò**, hàng thứ hai gồm **Khoảng cách** và **Thêm**. Trong **Sự kiện**, đó là các nút ngày và lịch, kèm **Thêm** nếu bạn thuộc một nhóm.
+
+Cộng đồng toàn cầu không có Đậu, nên không có **Thành viên mới**, **Chỉ dùng đậu** hay **Hướng dẫn định giá**, cả trên điện thoại lẫn trong ứng dụng web. Trên điện thoại, **Thêm** ở đó chỉ gồm các nhóm của bạn, và chỉ có khi bạn thuộc một nhóm.
+
+Điện thoại ghi nhớ khoảng cách, **Chỉ dùng đậu** và cách hiển thị danh sách của bạn. Khi một bộ lọc đang bật, **Đang lọc** và **Xóa** hiện phía trên bài đăng đầu tiên.
+
+Trong ứng dụng web, hàng thứ hai có **Danh mục**, **Khoảng cách** và **Thêm**. **Danh mục** mở các hình bên dưới hàng: nhấn một hình, hoặc **Tất cả** để xem mọi danh mục. **Thêm** chứa phần còn lại, và mỗi lựa chọn có hiệu lực ngay:
+
+- **Chỉ dùng đậu:** ẩn các tin cũng cần tiền mặt.
+- **Thành viên mới:** chỉ bài đăng của những người còn đang chờ giao dịch đầu tiên.
+- **Mọi người và các nhóm của tôi**, nếu bạn thuộc một nhóm: nhấn để chọn một nhóm.
+- **Hướng dẫn định giá:** những thứ thường có giá bao nhiêu.
+
+Ứng dụng web không có bộ lọc Tin cậy. Dấu **›** ở cuối hàng nghĩa là còn nữa: hãy trượt hàng sang ngang.
+
+Trên điện thoại, nếu không có kết quả phù hợp, hãy nhấn **Xóa tất cả bộ lọc**. Trong ứng dụng web, một danh sách trống sẽ báo **Không tìm thấy mục nào**, kèm **Xóa bộ lọc** bên dưới. Khi một danh mục, một khoảng cách hoặc bất cứ mục nào trong **Thêm** đang bật và có bài đăng để xem, ứng dụng web hiện **Đang lọc** phía trên bài đầu tiên: nhấn **Xóa** bên cạnh để tắt chúng.
 
 Trên điện thoại, khi bạn đã cuộn xuống và đang bật tìm kiếm hoặc bộ lọc, một thẻ nhỏ ở trên cùng sẽ cho biết đó là gì. Nhấn vào thẻ để thay đổi. Nhấn **✕** trên thẻ để xóa tìm kiếm và mọi bộ lọc.
 
@@ -77,11 +94,11 @@ Nhấn vào bài đăng để mở bài đó. Không có nút XEM riêng; nhấn
 - **Nhắn tin** và tên của họ: đặt câu hỏi trước khi bạn cam kết.
 - Nhấn vào tên của họ để xem hồ sơ, các đánh giá và mức uy tín của họ.
 - **Báo cáo bài đăng** nếu bài đăng là lừa đảo, xúc phạm, gây hiểu lầm hoặc gây nguy hiểm cho trẻ em (**An toàn cho trẻ em**).
-- **Chặn người dùng** để ẩn các bài đăng và đoạn chat của họ trên điện thoại của bạn. Thao tác này cũng thông báo cho quản trị viên của bạn. Xem "Chặn một người".
+- **Chặn** và tên của họ, để ẩn các bài đăng và đoạn chat của họ. Không gửi báo cáo nào trừ khi bạn đánh dấu vào ô đó. Ứng dụng điện thoại cũ hơn ghi **Chặn người dùng**, và cũng thông báo cho quản trị viên của bạn. Xem "Chặn một người".
 - Giao dịch của bạn trên bài đăng đó, nếu có: những gì đang được giữ, đến lượt ai, và các nút cho giao dịch đó, thay cho **Chấp nhận chia sẻ** hoặc **Tôi làm được việc này**. Trên bài đăng của chính bạn: mọi giao dịch đang diễn ra trên bài đó. Xem "Giao dịch từng bước một".
 - **Hiện người khác đã nhận.** nếu người khác đã nhận bài đăng này và đây không phải loại bài vẫn mở sau mỗi giao dịch.
 
-Trong ứng dụng web, các nút trên bài đăng là **💬 Nhắn tin** và **🚩 Báo cáo**. Chặn một người từ hồ sơ của họ.
+Trong ứng dụng web, các nút trên bài đăng là **💬 Nhắn tin** và **🚩 Báo cáo**, với **Chặn** và tên của họ bên cạnh.
 
 Trên cộng đồng toàn cầu, một bài đăng không có giá tính bằng Đậu: nó nêu những gì người đăng mong muốn nhận lại. Tại vị trí thường hiển thị giá, bài đăng ghi "🏘️ Trong cộng đồng địa phương, đây là giá tính bằng đậu ›". Thay vì yêu cầu, bài đăng hiển thị **Yêu cầu · Đậu được giữ an toàn 🏘️**: nhấn vào đó để xem cách một giao dịch diễn ra trong cộng đồng địa phương. Nhắn tin cho người đó vẫn hoạt động như ở mọi nơi. Xem "Đậu và cộng đồng toàn cầu".
 

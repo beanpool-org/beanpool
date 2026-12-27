@@ -4,12 +4,12 @@ title: Membres et amis
 summary: Trouver des membres de votre communauté, ajouter des amis et, si vous accordez du crédit, voir les lignes de crédit des gens et parrainer quelqu’un.
 related: messages, your-profile, joining, blocking, credit-line, credit-risk, what-the-admins-can-see
 help: Les membres de votre communauté et vos amis. Touchez une personne pour voir son profil, ou touchez 💬 près d'un membre pour lui écrire.
-source-hash: 900b58b2585806ae
+source-hash: 04ef15bab79d0f23
 ---
 
 ## Trouver des personnes
 
-Touchez **Chat**, puis **Membres**. Dans l'application web, touchez **Membres** dans la rangée d'onglets. Il y a trois boutons :
+Touchez **Chat**, puis **Membres**, sur le téléphone et dans l'application web. Sur grand écran, l'application web a aussi **Membres** dans son menu latéral. Il y a trois boutons :
 
 - **Amis :** les personnes que vous avez ajoutées.
 - **Communauté :** chaque membre. Recherchez par nom. Sur le téléphone, triez par **Récents**, **Nom**, **Amis**, **De confiance** ou **Actifs**. Sur la communauté globale, cela affiche les membres les plus proches de votre zone : saisissez au moins 2 lettres d'un nom pour trouver n'importe qui d'autre.

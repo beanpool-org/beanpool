@@ -3,7 +3,7 @@ slug: posting
 title: Teklif veya İhtiyaç paylaşma
 summary: Başkaları için vereceğiniz ya da yapacağınız bir şeyi veya aradığınız bir şeyi paylaşın.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: aedd45896f8e91c0
+source-hash: 2297dad8baa5be49
 ---
 
 ## İlk Teklifiniz
@@ -18,26 +18,27 @@ Fasulyeli bir toplulukta bir ada ve bir profil fotoğrafına ihtiyacınız vard�
 
 ## Paylaşma
 
-- Pazar sekmesinde veya Harita'da **+ İLAN EKLE**'ye dokunun.
-- **Teklif** (başkaları için vereceğiniz veya yapacağınız bir şey) ya da **İhtiyaç** (aradığınız bir şey) seçin. Her seçeneğin altındaki satır da aynısını söyler. Form Harita üzerinde açılır.
+- Pazar sekmesinde veya Harita'da **+ İLAN EKLE**'ye dokunun. Küçük bir telefonda Pazar'ın düğmesi yuvarlak bir **+** olur.
+- **Teklif** (başkaları için vereceğiniz veya yapacağınız bir şey) ya da **İhtiyaç** (aradığınız bir şey) seçin. Her seçeneğin altındaki satır da aynısını söyler. Telefonda Android'in Geri düğmesi sizi formdan bu seçeneklere geri götürür.
 - **Başlık:** telefonda en fazla 50 karakter olmak üzere birkaç kelime. "Ekşi mayalı ekmek", "Cuma günleri şehre arabayla bırakma".
-- **Kategori:** en yakın olanı seçin.
+- **Kategori:** en yakın olanı seçin. Telefonda kategoriler kutucuklar halindedir.
 - **Açıklama:** ne, ne zaman, nerede ve insanların bilmesi gereken her şey.
 - **Fotoğraflar:** en az bir, en fazla beş. **Kamera**, **Galeri** (**Albümler** üzerinde açılır) veya **Dosyalara göz at** (cihazdaki herhangi bir klasörden seçmek için) seçeneğine dokunun. Her Teklif ve İhtiyaç için en az bir fotoğraf gerekir.
 - **Konum:** **Konumum** seçeneğine veya **İğne bırak** seçeneğine dokunup haritaya dokunun, ardından **İğneyi Onayla** seçeneğine dokunun. Topluluğunuzun her üyesi iğneyi görebilir; bu nedenle tercih ederseniz kapınızın tam üstüne koymak yerine yakınınızdaki bir yere bırakın. "İşaretinizin konumu" bölümüne bakın.
 - **Fiyat:** bir fasulye miktarı. **Toplam**, **saat**, **gün**, **hafta** veya **ay** seçmek için birim düğmesine dokunun. Karşılıksız vermek için **ÜCRETSİZ** seçeneğine dokunun. 0 fiyatlı bir ilan, fiyatının gösterildiği her yerde Fasulye işareti olmadan **Ücretsiz** olarak görünür; 0 fiyatlı bir İhtiyaç ise kendi sayfasında **Ücretsiz yardım aranıyor** olarak görünür. 0'ın üzerinde bir fiyatla **hafta** veya **ay** başına fiyatlandırılmış bir ilan, biri onu üstlendiğinde düzenli bir takas başlatır: her hafta veya ay başladığında ödenir. Ücretsiz bir ilan veya haftalık ücretle ödünç verdiğiniz bir eşya bunu yapmaz. "Düzenli takaslar" bölümüne bakın. Aynı şeyden birkaç tane olan bir Teklifte **Tanesi** seçeneğini seçin: bir tanesi için fiyat belirlersiniz, kaç taneniz olduğunu söylersiniz ve hepsi için bir fiyat ekleyebilirsiniz. "Birden fazla satmak" bölümüne bakın.
 - **Teklif Paylaş** veya **İhtiyaç Paylaş** seçeneğine dokunun.
 
-Gerekli her şey doldurulana kadar düğme **Fotoğraf ekle** veya **Bir fiyat belirleyin** gibi neyin eksik olduğunu söyler.
+Gerekli her şey doldurulana kadar düğme, formun üstünden aşağıya doğru hâlâ eksik olan ilk şeyi söyler: **Başlık ekle**, **Bir kategori seçin**, **Açıklama ekle**, **Fotoğraf ekle**, **Bir konum belirleyin**, **Bir fiyat belirleyin**. Ona dokunmak sizi oraya götürür.
 
 Web uygulamasında adımlar biraz farklıdır:
 
-- Harita'daki **+** düğmesine (**Yeni Gönderi** adlı) veya Pazar'daki **+ İLAN EKLE**'ye dokunun.
-- İğnenizi yerleştirmek için **Konumum** seçeneğine veya **İğne bırak** seçeneğine ve ardından haritaya dokunun. **İğneyi Onayla** yoktur.
-- Fiyat bir sayı kutusu ve bir birim listesidir (**Toplam**, **saat**, **gün**, **hafta**, **ay**). **ÜCRETSİZ** düğmesi yoktur: karşılıksız vermek için 0 yazın.
+- Harita'daki **+** düğmesine (**Yeni Gönderi** adlı) veya Pazar'daki **+ İLAN EKLE**'ye dokunun. Küçük bir pencerede Pazar'ınki yuvarlak bir **+** olur ve Ana Sayfa'da da vardır.
+- Ne paylaşacağınızı seçin: **Teklif**, **İhtiyaç**, **Anket** veya **Etkinlik**. Üstteki **‹** düğmesi bu seçime geri döner.
+- Form telefondaki sırayı izler: başlık, kategori, etiketler, açıklama, fotoğraflar, yer, fiyat. Küçük bir pencerede ekranı doldurur.
+- İğnenizi yerleştirmek için **Konumum** seçeneğine dokunun veya **İğne bırak** seçeneğine, haritaya ve ardından **Onayla** düğmesine dokunun.
+- Fiyat bir sayı kutusu ve bir birim listesidir (**Toplam**, **saat**, **gün**, **hafta**, **ay**). Karşılıksız vermek için **ÜCRETSİZ** seçeneğine dokunun.
 - Başlıkta 50 karakter sınırı yoktur.
-- Bir şey eksikken düğme **Konum gerekli** veya **Gerekli alanları doldurun** der. Ayrıca en az bir fotoğraf ekleyene kadar gri kalır.
-- Form taslak tutmaz.
+- Yarım kalan bir Teklif veya İhtiyaç tarayıcınızda saklanır ve bir sonraki paylaşımınızda geri gelir.
 
 ## Küresel toplulukta
 
@@ -61,7 +62,7 @@ Orada kimse onu satın alamaz, üstlenemez veya onun üzerinde bir takas başlat
 
 ## Ne kadar ücret belirleyeceğinizden emin değil misiniz?
 
-Telefonda fiyatın altındaki **Ne kadar isteyeceğinizden emin değil misiniz?** seçeneğine dokunun. Web uygulamasında formda böyle bir satır yoktur: bunun yerine Pazar'da **💡 Fiyatlandırma Kılavuzu**'nu açın. Yaklaşık bir kılavuz: 40 fasulye, birinin yaklaşık bir saatlik zamanıdır. **Topluluk Fiyat Rehberi**, birçok günlük şey için tahminler içerir. Telefonda birine dokunmak sizin için bir Teklif doldurur. Web uygulamasında birine dokunmak, hiçbir şey doldurmadan Harita üzerinde Yeni Gönderi formunu açar.
+Telefonda fiyatın altındaki **Ne kadar isteyeceğinizden emin değil misiniz?** seçeneğine dokunun. Web uygulamasında formda böyle bir satır yoktur: bunun yerine Pazar'da **Daha fazla**'ya, ardından **Fiyatlandırma Kılavuzu**'na dokunun. Yaklaşık bir kılavuz: 40 fasulye, birinin yaklaşık bir saatlik zamanıdır. **Topluluk Fiyat Rehberi**, birçok günlük şey için tahminler içerir. Telefonda birine dokunmak sizin için bir Teklif doldurur. Web uygulamasında birine dokunmak, hiçbir şey doldurmadan Harita üzerinde Yeni Gönderi formunu açar.
 
 Fiyatın altında, %1,5 pazar ücretinden sonra ne alacağınızı görürsünüz. Hediyelerin ücreti yoktur.
 

@@ -3,7 +3,7 @@ slug: gifts
 title: Gửi quà tặng
 summary: Gửi đậu cho ai đó mà không cần giao dịch trao đổi.
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: f68d4ba1248f428b
+source-hash: 6681292968dd3a14
 ---
 
 ## Điều kiện cần trước khi gửi

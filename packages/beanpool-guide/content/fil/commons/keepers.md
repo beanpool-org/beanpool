@@ -3,7 +3,7 @@ slug: keepers
 title: Tagapangalaga
 summary: Ang mga taong nagpapatakbo ng negosyo at naninindigan para dito. Paano sumali, tumutol, at bumaba sa tungkulin.
 related: enterprises, rules, credit-line, commons-fund
-source-hash: da08d42d0c24207b
+source-hash: 7413c0f4e6022597
 ---
 
 ## Ginagawa ng isang tagapangalaga

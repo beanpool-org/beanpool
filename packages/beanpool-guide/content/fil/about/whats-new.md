@@ -3,7 +3,7 @@ slug: whats-new
 title: Mga bago
 summary: Ang nagbago sa app, sa simpleng pananalita.
 related: home, the-bean, how-it-works, rules, faq, communities
-source-hash: bfd19e808b52b169
+source-hash: 2ea738c8433a1855
 ---
 
 ## Credit na ibinigay sa iyo

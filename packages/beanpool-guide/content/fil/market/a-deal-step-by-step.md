@@ -3,12 +3,12 @@ slug: a-deal-step-by-step
 title: Ang deal, hakbang-hakbang
 summary: Mula paghingi hanggang sa mabayaran, para sa Alok at para sa Kahilingan, at pag-iwan ng review.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 2a2ee310136167e2
+source-hash: e23597162b0325e0
 ---
 
 ## Ang ideya
 
-Kapag nagsimula ang isang deal, ang taong nagbabayad ay may mga munggo na **hawak sa tiwala**. Walang makakagastos sa mga hawak na munggo. Kapag tapos na ang gawain, ibinubukas ng nagbabayad ang mga ito at binabayaran ang kabilang tao. Tinatawag ng mga screen ang mga munggo na "kredito" sa ilang lugar; pareho ang kahulugan ng mga ito.
+Kapag nagsimula ang isang deal, ang taong nagbabayad ay may mga munggo na **hawak sa tiwala**: walang makakagastos sa mga munggong ito hanggang matapos ang deal. Kapag tapos na ang gawain, ibinubukas ng nagbabayad ang mga ito at binabayaran ang kabilang tao.
 
 Karamihan sa mga post na may presyo bawat linggo o bawat buwan ay gumagawa ng **kasunduang regular** sa halip. Wala itong itinatabi: binabayaran ang bawat linggo o buwan kapag nagsimula ito. Ang pahinang ito ay tungkol sa ibang mga deal. Para sa kasunduang regular, at kung aling mga post ang gumagawa nito, tingnan ang "Kasunduang regular".
 
@@ -28,21 +28,21 @@ Maaari kang magbayad gamit ang mga munggo na hawak mo bago ka pa makapagbahagi n
 ## Pagtulong sa Kahilingan ng isang tao
 
 - Buksan ang Kahilingan at i-tap ang **Kaya kong gawin ito**. Sa ilalim nito, sinasabi ng app sa isang pangungusap kung magkano ang ibabayad sa iyo at ano ang susunod na mangyayari, tulad ng: **Gagawin mo ito para sa 40 Munggo. Sasang-ayon si Sam, gagawin mo, kukumpirmahin ni Sam, at sa iyo na ang mga Munggo.** Ang Kahilingang walang babayaran ay nagsasabi ng **Gagawin mo ito nang libre** sa halip. Kung ang presyo ay bawat oras o araw, sabihin muna kung ilan, at susunod ang halaga. Pagkatapos ay i-tap ang **Kumpirmahin**. Ang Kahilingang may presyo bawat linggo o buwan ay wala nang ibang itinatanong: isa itong kasunduang regular, at ang taong nag-post nito ang pipili kung gaano ito katagal. Tingnan ang "Kasunduang regular".
-- Ipinapakita ng iyong kahilingan ang bayad sa merkado: **Humiling kang kumita ng 20 kredito (19.70 net pagkatapos ng 1.5% bayad sa transaksyon)**. Napupunta ang bayad sa Komun ng iyong komunidad, at ibinabawas ito kapag binayaran ka.
+- Ipinapakita ng iyong kahilingan ang bayad sa merkado at kung ano ang matatanggap mo, tulad ng **Humiling ka ng 20 munggo. Pagkatapos ng 1.5% bayad sa pamilihan, makukuha mo ang 19.70 munggo.** Mas mahaba ang mga salita ng mas lumang app sa telepono para sa parehong bagay. Napupunta ang bayad sa Komun ng iyong komunidad, at ibinabawas ito kapag binayaran ka.
 - Ang taong nag-post nito ang magpapasya. Hanggang sa panahong iyon ay maaari mong i-tap ang **Bawiin ang Kahilingan**. Kung hindi sila sumagot sa loob ng 7 araw, kusang magtatapos ang kahilingan at pareho kayong aabisuhan.
-- Makikita nila ang iyong kahilingan sa ilalim ng **Mga Kahilingan sa Pagtupad**, at maaari nilang i-tap ang **Mensahe** para kausapin ka, ang **Tanggihan** ito, o ang **Aprubahan at Mag-commit**.
+- Makikita nila ang iyong kahilingan sa ilalim ng **Mga Kahilingan sa Pagtupad**, at maaari nilang i-tap ang **Mensahe** para kausapin ka, ang **Tanggihan** ito, o ang **Aprubahan at hawakan sa tiwala** (**Aprubahan** kapag walang babayaran; sa mas lumang app sa telepono, **Aprubahan at Mag-commit**).
 - Kapag nag-apruba sila, ang kanilang mga munggo ay itinatabi. Maliban kung ang post ay Nauulit, sinumang iba pang nag-alok ay makakakita sa kanilang kahilingan na minarkahang tinanggihan.
 
-Sa web app, ang **Bawiin ang Kahilingan** ay **Kanselahin ang Alok** at ang **Aprubahan at Mag-commit** ay **Aprubahan at I-hold sa Trust**. Ang taong nag-post ng Kahilingan ay maaari lamang **Tanggihan** o mag-apruba roon: walang button na **Mensahe** ang isang kahilingan.
+Sa web app, ang **Bawiin ang Kahilingan** ay **Kanselahin ang Alok**. Ang taong nag-post ng Kahilingan ay maaari lamang **Tanggihan** o mag-apruba roon: walang button na **Mensahe** ang isang kahilingan.
 
 ## Habang hawak ang mga munggo
 
 Walang itinatabi ang kasunduang regular, kaya wala rito ang nalalapat dito: wala itong **I-release ang munggo** at walang button para kanselahin ang hold. Tingnan ang "Kasunduang regular".
 
-Pareho ninyong makikita ang button na **Mensahe** upang mag-usap, at **Kanselahin ang Trust Hold** upang kanselahin ito. Sa web app, ang button upang kanselahin ito ay **Kanselahin ang Hold**.
+Pareho ninyong makikita ang button na **Mensahe** upang mag-usap, at **Kanselahin ang deal** upang kanselahin ito (sa mas lumang app sa telepono, **Kanselahin ang Trust Hold**).
 
 - Gawin ang trabaho, o ibigay ang bagay.
-- I-tap ng nagbabayad ang **I-release ang munggo**, pagkatapos ay **I-release ang munggo** muli upang kumpirmahin. Para sa trabahong bawat oras ay inilalagay muna nila ang mga oras na aktwal na nagtrabaho. Kung mas kaunti, ang natitira ay babalik sa kanila. Kung mas marami, ang dagdag ay kukunin sa kanila. Bawat oras ay binabayaran sa rate kung kailan ginawa ang deal. Bago sila magkumpirma, sinasabi ng app kung ilang munggo ang mapupunta at kanino, tulad ng **Inililipat ang 100 Munggo kay Kofi**.
+- I-tap ng nagbabayad ang **I-release ang munggo**, pagkatapos ay **I-release ang munggo** muli upang kumpirmahin. Para sa trabahong bawat oras ay inilalagay muna nila ang mga oras na aktwal na nagtrabaho. Kung mas kaunti, ang natitira ay babalik sa kanila. Kung mas marami, ang dagdag ay kukunin sa kanila. Bawat oras ay binabayaran sa rate kung kailan ginawa ang deal. Bago sila magkumpirma, sinasabi ng app kung ilang munggo ang mapupunta at kanino, tulad ng **Nire-release ang 100 munggo kay Kofi** (sa mas lumang app sa telepono, **Inililipat**).
 - Agad na binabayaran ang nagbebenta, bawas ang 1.5% bayad sa merkado, na napupunta sa Komun ng iyong komunidad.
 
 Ang taong nagbabayad lamang ang maaaring mag-release ng mga munggo. Walang limitasyon sa oras: ang mga munggo ay nananatiling hawak hanggang sa ma-release ang mga ito o makansela ang deal. Pagkalipas ng isang linggo, at bawat linggo pagkatapos noon, makakatanggap ng paalala ang taong nagbabayad.
@@ -54,9 +54,9 @@ Ang presyo sa post ay hindi maaaring magbago habang may humihiling nito o habang
 Ipinapakita mismo ng post ang iyong deal, kaya hindi mo na ito kailangang hanapin. Pareho ang sinasabi nito sa app sa telepono at sa web app.
 
 - **Kinuha mo ang Alok ng isang tao:** **Kinuha mo ito noong 24 Okt · 45 Munggo na hawak sa tiwala**, kasama ang **I-release ang munggo** at ang button para kanselahin ito.
-- **Tumutulong ka sa Kahilingan ng isang tao, at pumayag sila:** **Tumutulong ka rito · 20 Munggo na hawak para sa iyo**, o **walang Munggo na hawak** sa isang libreng Kahilingan, at **Nakabinbing Pag-release ni** at ang pangalan nila. Gawin ang trabaho; sila ang magre-release ng mga munggo.
+- **Tumutulong ka sa Kahilingan ng isang tao, at pumayag sila:** **Tumutulong ka rito · 20 Munggo na hawak para sa iyo**, at **Nakabinbing Pag-release ni** at ang pangalan nila. Gawin ang trabaho; sila ang magre-release ng mga munggo. Sa libreng Kahilingan, sinasabi nito ang **walang Munggo na hawak** at **Hinihintay si … na markahan ito bilang tapos**, at sila ang magta-tap ng **Markahan bilang tapos**.
 - **Nag-alok kang tumulong, at hindi pa sila sumasagot:** **Nag-alok kang tumulong · hinihintay si** at ang pangalan nila, at ang button para bawiin ito.
-- **Ikaw ang nag-post nito:** **Mga kasunduang nagaganap**, isang linya para sa bawat deal, tulad ng **Ana · 45 Munggo na hawak · mula 24 Okt**, o **walang Munggo na hawak** sa isang deal na walang bayad, tulad ng bagay na libre mong ipinahiram. Maaaring magkaroon ng ilan ang isang Nauulit na post. Kung saan ikaw ang nagbabayad (isang Kahilingang ipinost mo), may **I-release ang munggo** ang bawat linya at ang button para kanselahin ito; kung saan ikaw ang binabayaran, sinasabi nito ang **Nakabinbing Pag-release ni** at ang pangalan nila. May **Mensahe** ang bawat linya para sa tao sa deal na iyon, at nasa ilalim nila ang **Lahat ng deal mo ›**.
+- **Ikaw ang nag-post nito:** **Mga kasunduang nagaganap**, isang linya para sa bawat deal, tulad ng **Ana · 45 Munggo na hawak · mula 24 Okt**, o **walang Munggo na hawak** sa isang deal na walang bayad, tulad ng bagay na libre mong ipinahiram. Maaaring magkaroon ng ilan ang isang Nauulit na post. Kung saan ikaw ang nagbabayad (isang Kahilingang ipinost mo), may **I-release ang munggo** ang bawat linya at ang button para kanselahin ito; kung saan ikaw ang binabayaran, sinasabi nito ang **Nakabinbing Pag-release ni** at ang pangalan nila. May **Mensahe** ang bawat linya para sa tao sa deal na iyon, at nasa ilalim nila ang **Lahat ng deal mo ›**. Sa libreng deal, **Markahan bilang tapos** ang makikita mo sa halip na **I-release ang munggo**, at **Hinihintay si … na markahan ito bilang tapos** sa halip na **Nakabinbing Pag-release ni** (ipinapakita ng mas lumang app sa telepono ang karaniwang mga salita).
 - **May kasunduang regular na tumatakbo rito:** **🔁 Tuloy-tuloy na kasunduan mula 9 Nob · 50 Munggo bawat buwan**, pagkatapos ay kung kailan binayaran ang buwang ito at kung kailan mapupunta ang susunod, kasama ang **Ihinto…** at **Mensahe**. Pareho ninyo itong nakikita, at wala sa inyo ang may **I-release ang munggo**. Tingnan ang "Kasunduang regular".
 - **May ibang kumuha nito:** **May ibang kumuha nito sa ngayon.** Wala kang nakikita sa kanilang deal.
 - **Natapos mo ang isang deal sa isang Nauulit na Alok:** **Nakuha mo na ito dati · natapos noong 20 Okt**, kasama ang **⭐ Review** kung hindi mo pa ito nire-review, at maaari mo itong kunin muli.

@@ -4,12 +4,12 @@ title: Ang takbo ng komunidad na ito
 summary: Ang mga patakaran at setting ng komunidad mo: sino ang puwedeng sumali, munggo, mga desisyon, mga kahilingan sa mensahe, at kaligtasan.
 related: home, joining, rules, messages, what-the-admins-can-see, credit-risk
 help: Ipinapaliwanag nito ang mga setting sa card ng komunidad mo: paano sumasali ang tao, munggo, mga kahilingan sa mensahe, boto at patakaran sa kaligtasan.
-source-hash: 8b5467c14a87ad0d
+source-hash: cb066aff72b2c8d8
 ---
 
 ## Paano gumagana ang komunidad na ito
 
-Ang bawat komunidad sa BeanPool ay pumipili ng sarili nitong mga tuntunin at setting. Maaari mong tingnan ang mga tuntunin ng iyong komunidad anumang oras sa Home, sa pinakaibabang card sa ilalim ng mga bilang, sa pag-tap sa **Paano ito gumagana**, o sa **Mga Setting → Paano gumagana ang komunidad na ito**.
+Ang bawat komunidad sa BeanPool ay pumipili ng sarili nitong mga tuntunin at setting. Maaari mong tingnan ang mga tuntunin ng iyong komunidad anumang oras sa Home, sa pinakaibabang card sa ilalim ng mga bilang, sa pag-tap sa **Paano gumagana ang komunidad na ito**, o sa **Mga Setting → Paano gumagana ang komunidad na ito**.
 
 Narito ang ibig sabihin ng bawat tuntunin.
 
@@ -29,9 +29,9 @@ Ang **Munggo** ay ang pera ng komunidad na nakabatay sa mutual credit. Kapag nak
 
 Sa isang komunidad na may Munggo, sinasabi ng pahinang ito: "Makikita ng mga nagbibigay ng credit dito (ang mga owner, admin at voucher) ang iyong balanse at credit line, at itinatala ang bawat pagtingin." Walang kailangang i-tick. Tingnan ang "Makikita ng mga admin" para sa kung ano ang nakikita nila at ang "Panganib sa credit: saan nakabatay".
 
-## Mga kumpirmadong miyembro at ang kilalang floor
+## Credit line ng mga kumpirmadong miyembro
 
-Sa mga komunidad kung saan aktibo ang Munggo at ang pagkumpirma ng miyembro, ang **mga kumpirmadong miyembro** ay maaaring magkautang ng hanggang sa napagkasunduang halaga ng Munggo — ang kilalang floor — habang may nakalistang alok. Binibigyan nito ang mga miyembro ng kumpiyansang magsimulang makipagkalakalan mula sa unang araw. Pagkatapos ay sinasabi ng pahina kung ano ang binabantayan ng mga admin: "May listahan din ang mga admin ng mga kumpirmadong miyembro na may utang na higit sa kalahati ng kanilang credit line, o may utang at walang benta sa nakalipas na 60 araw", sa sariling mga numero ng iyong komunidad.
+Sa mga komunidad kung saan aktibo ang Munggo at ang pagkumpirma ng miyembro, ang **mga kumpirmadong miyembro** ay nakakakuha ng credit line na may napagkasunduang bilang ng Munggo, na magagamit nila kapag nakapagbahagi na sila ng isang Alok. Binibigyan nito ang mga miyembro ng kumpiyansang magsimulang makipagkalakalan mula sa unang araw. Pagkatapos ay sinasabi ng pahina kung ano ang binabantayan ng mga admin: "May listahan din ang mga admin ng mga kumpirmadong miyembro na may utang na higit sa kalahati ng kanilang credit line, o may utang at walang benta sa nakalipas na 60 araw", sa sariling mga numero ng iyong komunidad.
 
 ## Mga Mensahe
 

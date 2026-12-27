@@ -3,7 +3,7 @@ slug: how-it-works
 title: Paggana ng BeanPool
 summary: Munggo, kalakalan, mga alok at kahilingan, at kredito, sa simpleng salita.
 related: posting, a-deal-step-by-step, credit-line, gifts, circulation-fee, trust-badges
-source-hash: 91bafbe76166fabc
+source-hash: 31cd238b2fd4f6bb
 ---
 
 ## Munggo
@@ -27,7 +27,7 @@ Sa isang komunidad na may Munggo, ang munggong hawak mo ay sa iyo para gastusin:
 ## Paano gumagana ang isang kalakalan
 
 - Nakahanap ka ng Alok na gusto mo at hihilingin ito, o may kukuha sa iyong Kahilingan.
-- Kapag napagkasunduan ang kalakalan, ligtas na itinatabi ang mga munggo ng mamimili. Walang sinuman ang maaaring gumastos sa mga ito habang nagpapatuloy ang kalakalan.
+- Kapag napagkasunduan ang kalakalan, hawak sa tiwala ang mga munggo ng mamimili. Walang sinuman ang maaaring gumastos sa mga ito habang nagpapatuloy ang kalakalan.
 - Natatapos ang gawain.
 - Kinukumpirma ng mamimili na tapos na ito. Pagkatapos ay mapupunta ang munggo sa nagbebenta.
 
@@ -55,7 +55,7 @@ Lumalago ang iyong linya ng kredito kasama ng iyong **tiwala**:
 - Mahalaga ang mga star rating. Kung nirere-rate ka ng mga tao, ang iyong karaniwang rating ay sumusukat sa tiwala na kinikita ng iyong mga kalakalan: pinapanatili ng 5 bituin ang lahat ng ito, pinapanatili ng 1 bituin ang 60%.
 - Ang pinakamalalim na maaaring puntahan ng anumang linya ng kredito ay 2,000 munggo sa ilalim ng zero. Ang isang komunidad na nagpapatunay sa mga miyembro nito ay maaaring magpahintulot ng higit pa (tingnan sa ibaba).
 
-## Binubuksan ng iyong Mga Alok ang iyong kredito
+## Binubuksan ng iyong unang Alok ang iyong kredito
 
 Kung gaano kalaki ng iyong linya ng kredito ang magagamit mo ay nakadepende sa iyong Mga Alok.
 
@@ -81,8 +81,8 @@ Ang badge ay pagkilala, wala nang iba pa. Hindi ito nagbubukas ng anuman. Lahat 
 Ang iyong komunidad ay may pinagsasaluhang pondo ng munggo na tinatawag na **Komun**. Napupunta rito ang mga bayad. Magkakasamang nagpapasya ang mga miyembro kung paano ito gagastusin.
 
 - **Bayad sa merkado:** 1.5% ng bawat pagbabayad sa merkado ay napupunta sa Komun. Ibabawas ito sa natatanggap ng nagbebenta.
-- **Bayad sa sirkulasyon:** ang mga munggo ay nilalayong umikot, hindi manatiling nakatengga. Ang unang 200 munggo na hawak mo ay palaging libre. Higit pa roon, isang maliit na buwanang bayad ang napupunta sa Komun: 1% bawat buwan sa munggo sa pagitan ng 200 at 500, 1.5% sa pagitan ng 500 at 1,000, 2% sa pagitan ng 1,000 at 2,000, at 2.5% higit sa 2,000.
-- Ang mga balanse sa ilalim ng zero ay hindi kailanman nagbabayad ng bayad sa sirkulasyon. Ang mga regalo ay hindi kailanman nagbabayad ng anumang bayad.
+- **Buwanang bayad:** ang mga munggo ay nilalayong umikot, hindi manatiling nakatengga. Ang unang 200 munggo na hawak mo ay palaging libre. Higit pa roon, isang maliit na buwanang bayad ang napupunta sa Komun: 1% bawat buwan sa munggo sa pagitan ng 200 at 500, 1.5% sa pagitan ng 500 at 1,000, 2% sa pagitan ng 1,000 at 2,000, at 2.5% higit sa 2,000.
+- Ang mga balanse sa ilalim ng zero ay hindi kailanman nagbabayad ng buwanang bayad. Ang mga regalo ay hindi kailanman nagbabayad ng anumang bayad.
 
 ## Mga negosyo at mga grupo
 

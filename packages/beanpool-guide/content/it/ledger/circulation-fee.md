@@ -1,12 +1,14 @@
 ---
 slug: circulation-fee
-title: Tassa di circolazione
+title: Commissione mensile
 summary: Una piccola quota mensile sui saldi elevati per far circolare i fagioli. I primi 200 sono esenti.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: d9172352db88cb24
+source-hash: 9190c817e37687c0
 ---
 
 ## Perché esiste
+
+Nel pannello dei Beni comuni si chiama **Commissioni di circolazione**.
 
 I fagioli servono per essere usati, non per essere accumulati. Una piccola commissione sui saldi elevati li mantiene in movimento nella comunità. Va ai Beni comuni, a beneficio di tutti.
 
@@ -32,6 +34,8 @@ La commissione si accumula giorno per giorno e viene prelevata poco alla volta, 
 
 Nel **Mastro**, la scheda in alto segna **+200** sulla sua barra: **inizia la quota**. Quando possiedi più di 200 fagioli, **Portafoglio** lo dice sotto le schede, ad esempio "400 dei tuoi fagioli sono oltre 200. Una piccola commissione mensile su di essi va ai Beni comuni: circa 4,50 questo mese." Tocca la scheda per aprire **I tuoi fagioli e la tua linea di credito**: la sua parte **Le due commissioni** dà ogni aliquota.
 
-In **Portafoglio**, il riquadro **Commissione mensile** mostra all'incirca quanto pagherai questo mese. Compare solo quando hai fagioli. Sopra i 1.000 fagioli diventa ambra e suggerisce di spenderne un po'. Sul telefono puoi toccarlo per aprire **Circolazione del sistema**, che spiega la commissione.
+In **Portafoglio**, il riquadro **Commissione mensile** mostra all'incirca quanto pagherai questo mese. Compare solo quando hai fagioli. Sopra i 1.000 fagioli diventa ambra e suggerisce di spenderne un po'. Sul telefono puoi toccarlo per leggere di più sulla commissione.
+
+Se un amministratore ha congelato la tua linea di credito, non c'è la barra né la scheda da toccare, e **Portafoglio** non mostra quelle frasi sotto le schede. Il riquadro **Commissione mensile** mostra comunque all'incirca quanto pagherai.
 
 La Modalità vacanza non sospende la commissione.

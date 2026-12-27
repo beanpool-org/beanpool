@@ -3,7 +3,7 @@ slug: when-a-deal-goes-wrong
 title: Kapag nagkaproblema sa deal
 summary: Pagkansela ng deal, at kung ano ang mangyayari kapag hindi kayo magkasundo.
 related: a-deal-step-by-step, standing-deals, getting-help, reporting, rules
-source-hash: 61847c0e30c0aca7
+source-hash: cb682ba6f8ef21da
 ---
 
 ## Mag-usap muna
@@ -13,10 +13,10 @@ Karamihan sa mga problema ay hindi pagkakaunawaan lamang. I-tap ang **Mensahe** 
 ## Pagkansela
 
 - **Bago ito mapagkasunduan:** ang taong humiling ay magta-tap ng **Bawiin ang Kahilingan**. Ang taong nag-post ng Kahilingan ay magta-tap ng **Tanggihan**, pagkatapos ay **Tanggihan**, at maaaring magdagdag ng maikling mensahe. Ang isang kahilingan na walang sumasagot ay kusang magtatapos pagkalipas ng 7 araw.
-- **Habang hawak ang mga munggo:** alinman sa inyo ay maaaring mag-tap ng **Kanselahin ang Trust Hold**, pagkatapos ay **Oo, Kanselahin**. Ang lahat ng hawak na munggo ay babalik sa taong nagbabayad, at ang post ay babalik sa merkado. Aabisuhan ang kabilang tao.
+- **Habang hawak ang mga munggo:** alinman sa inyo ay maaaring mag-tap ng **Kanselahin ang deal**, pagkatapos ay kumpirmahin. Sa mas lumang app sa telepono, **Kanselahin ang Trust Hold**, pagkatapos ay **Oo, Kanselahin**. Ang lahat ng hawak na munggo ay babalik sa taong nagbabayad, at ang post ay babalik sa merkado. Aabisuhan ang kabilang tao.
 - **Isang kasunduang regular:** walang hawak, kaya walang hold na kakanselahin. Alinman sa inyo ay maaaring mag-tap ng **Ihinto…** anumang oras, pagkatapos ay **Ihinto ito** (**OK** sa web app). Nananatiling bayad ang linggo o buwang nabayaran na, at wala nang kukunin pa. Kung hindi kayang bayaran ang susunod, sinasabi ng button ang **Ihinto na**, at magtatapos ito agad nang walang utang sa pamamagitan ng app. Tingnan ang "Kasunduang regular".
 
-Sa web app, ang **Bawiin ang Kahilingan** ay **Kanselahin ang Alok**, at ang **Tanggihan** ay agad na tumatanggi, nang walang mensahe. Upang kanselahin ang isang hawak na deal doon, i-tap ang **Kanselahin ang Hold**, pagkatapos ay **OK**.
+Sa web app, ang **Bawiin ang Kahilingan** ay **Kanselahin ang Alok**, at ang **Tanggihan** ay agad na tumatanggi, nang walang mensahe. Upang kanselahin ang isang hawak na deal doon, i-tap ang **Kanselahin ang deal**, pagkatapos ay **OK**.
 
 Maaaring magkansela ang alinmang tao nang mag-isa, sa anumang oras bago mai-release ang mga munggo. Kabilang doon ang pagkatapos matapos ang gawain. Kung mangyari iyon sa iyo, makipag-usap sa kanila, at pagkatapos ay sa mga admin ng iyong komunidad.
 

@@ -3,7 +3,7 @@ slug: local-knowledge
 title: Conhecimento local
 summary: Aprender, a estante da sua comunidade com o que vale a pena saber: encontrar uma página, sugerir uma, mantê-la correta e como um proprietário ou administrador confere cada uma.
 related: home, the-pulse, browsing-the-market, reporting, admins-ai-assistants, gifts
-source-hash: 2705787026927df5
+source-hash: b5e648807b8b0c63
 ---
 
 ## O que é
@@ -52,7 +52,7 @@ Um membro que escreveu 3 páginas que estão em Aprender agora, e cada uma delas
 
 ## Agradecendo a quem escreveu
 
-Abaixo de uma página que outra pessoa escreveu, toque no botão com o nome dela, como **🫘 Agradecer a Ada**. Ele abre o formulário normal do Registro para enviar feijões, com quem escreveu já escolhido e uma nota como **Agradeço por “Ônibus para a cidade”** já preenchida. Mude o valor ou a nota e depois envie como qualquer presente dos seus próprios feijões. Ninguém mais paga nada. O botão só aparece onde a sua comunidade usa feijões, e não numa página montada com um assistente de IA. Veja "Enviar um presente".
+Abaixo de uma página que outra pessoa escreveu, toque no botão com o nome dela, como **Agradecer a Ada**. Ele abre o formulário normal do Registro para enviar feijões, com quem escreveu já escolhido e uma nota como **Agradeço por “Ônibus para a cidade”** já preenchida. Mude o valor ou a nota e depois envie como qualquer presente dos seus próprios feijões. Ninguém mais paga nada. O botão só aparece onde a sua comunidade usa feijões, e não numa página montada com um assistente de IA. Veja "Enviar um presente".
 
 ## Sugerindo uma página
 

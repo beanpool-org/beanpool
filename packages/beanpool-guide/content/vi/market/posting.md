@@ -3,7 +3,7 @@ slug: posting
 title: Đăng Lời đề nghị hoặc Nhu cầu
 summary: Đăng thứ bạn sẽ trao hoặc làm cho người khác, hoặc thứ bạn đang tìm kiếm.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: aedd45896f8e91c0
+source-hash: 2297dad8baa5be49
 ---
 
 ## Lời đề nghị đầu tiên của bạn
@@ -18,26 +18,27 @@ Trong một cộng đồng có sử dụng Đậu, bạn cần có tên và ản
 
 ## Đăng tin
 
-- Nhấn **+ ĐĂNG TIN** trên tab Chợ hoặc trên Bản đồ.
-- Chọn **Chia sẻ** (điều bạn sẽ trao tặng hoặc làm cho người khác) hoặc **Nhu cầu** (điều bạn đang tìm kiếm). Dòng chữ dưới mỗi lựa chọn cũng nói như vậy. Biểu mẫu mở trên Bản đồ.
+- Nhấn **+ ĐĂNG TIN** trên tab Chợ hoặc trên Bản đồ. Trên điện thoại nhỏ, nút của Chợ là một nút **+** tròn.
+- Chọn **Chia sẻ** (điều bạn sẽ trao tặng hoặc làm cho người khác) hoặc **Nhu cầu** (điều bạn đang tìm kiếm). Dòng chữ dưới mỗi lựa chọn cũng nói như vậy. Trên điện thoại, nút Back của Android đưa bạn từ biểu mẫu trở lại các lựa chọn này.
 - **Tiêu đề:** một vài từ, tối đa 50 ký tự trên điện thoại. "Ổ bánh mì bột chua", "Cho đi nhờ xe vào thị trấn các ngày thứ Sáu".
-- **Danh mục:** chọn danh mục gần nhất.
+- **Danh mục:** chọn danh mục gần nhất. Trên điện thoại, các danh mục hiện dưới dạng ô.
 - **Mô tả:** cái gì, khi nào, ở đâu, bất cứ điều gì mọi người nên biết.
 - **Ảnh:** ít nhất một ảnh, tối đa năm ảnh. Nhấn **Máy ảnh**, **Thư viện ảnh** (mở ở mục **Album**), hoặc **Duyệt tệp** (để chọn từ bất kỳ thư mục nào trên thiết bị). Mỗi Lời đề nghị và Nhu cầu đều cần ít nhất một ảnh.
 - **Vị trí:** nhấn **Vị trí của tôi**, hoặc **Thả ghim** và nhấn lên bản đồ, sau đó nhấn **Xác nhận ghim**. Mọi thành viên trong cộng đồng của bạn đều có thể thấy ghim, vì vậy hãy thả ghim gần chỗ bạn thay vì ngay cửa nhà nếu bạn muốn. Xem "Vị trí ghim của bạn".
 - **Giá:** số lượng đậu. Nhấn nút đơn vị để chọn **Tổng cộng**, **giờ**, **ngày**, **tuần** hoặc **tháng**. Nhấn **MIỄN PHÍ** để tặng miễn phí. Một tin đăng có giá 0 sẽ hiển thị là **Miễn phí** ở mọi nơi hiện giá của nó, không có ký hiệu Đậu, và một Nhu cầu có giá 0 sẽ hiển thị **Cần người giúp miễn phí** trên trang riêng của nó. Một bài đăng có giá trên 0 theo **tuần** hoặc **tháng** sẽ tạo ra một giao dịch định kỳ khi có người nhận: mỗi tuần hoặc mỗi tháng được thanh toán khi tuần hoặc tháng đó bắt đầu. Một bài đăng miễn phí, hoặc một món đồ bạn cho mượn với phí hằng tuần, thì không tạo ra giao dịch định kỳ. Xem "Giao dịch định kỳ". Với một Lời đề nghị gồm nhiều món giống nhau, hãy chọn **Mỗi cái**: bạn đặt giá cho một món, cho biết bạn có bao nhiêu món, và có thể thêm giá cho tất cả số món đó. Xem "Bán nhiều hơn một".
 - Nhấn **Đăng lời đề nghị** hoặc **Đăng nhu cầu**.
 
-Cho đến khi mọi thông tin cần thiết được điền đầy đủ, nút sẽ cho bạn biết còn thiếu những gì, chẳng hạn như **Thêm ảnh** hoặc **💰 Đặt giá**.
+Cho đến khi mọi thông tin cần thiết được điền đầy đủ, nút nêu mục đầu tiên còn thiếu, tính từ đầu biểu mẫu trở xuống: **Thêm tiêu đề**, **Chọn một danh mục**, **Thêm mô tả**, **Thêm ảnh**, **Đặt vị trí**, **Đặt giá**. Nhấn vào đó sẽ đưa bạn đến chỗ đó.
 
 Trong ứng dụng web, các bước có đôi chút khác biệt:
 
-- Nhấn nút **+** trên Bản đồ (có tên là **Bài đăng mới**), hoặc **+ ĐĂNG TIN** trên Chợ.
-- Để đặt ghim của bạn, hãy nhấn **Vị trí của tôi**, hoặc nhấn **Thả ghim** rồi nhấn lên bản đồ. Ứng dụng web không có nút **Xác nhận ghim**.
-- Giá là một ô nhập số và danh sách đơn vị (**Tổng cộng**, **giờ**, **ngày**, **tuần**, **tháng**). Không có nút **MIỄN PHÍ**: hãy nhập 0 để tặng miễn phí.
+- Nhấn nút **+** trên Bản đồ (có tên là **Bài đăng mới**), hoặc **+ ĐĂNG TIN** trên Chợ. Trên cửa sổ nhỏ, nút của Chợ là một nút **+** tròn, và Trang chủ cũng có.
+- Chọn thứ bạn muốn đăng: **Chia sẻ**, **Nhu cầu**, **Thăm dò** hoặc **Sự kiện**. Nút **‹** ở trên cùng đưa bạn trở lại lựa chọn đó.
+- Biểu mẫu theo thứ tự như trên điện thoại: tiêu đề, danh mục, thẻ, mô tả, ảnh, địa điểm, giá. Trên cửa sổ nhỏ, biểu mẫu chiếm toàn màn hình.
+- Để đặt ghim của bạn, hãy nhấn **Vị trí của tôi**, hoặc nhấn **Thả ghim**, nhấn lên bản đồ, rồi **Xác nhận**.
+- Giá là một ô nhập số và danh sách đơn vị (**Tổng cộng**, **giờ**, **ngày**, **tuần**, **tháng**). Nhấn **MIỄN PHÍ** để tặng miễn phí.
 - Tiêu đề không có giới hạn 50 ký tự.
-- Nút sẽ thông báo **Cần có vị trí trên bản đồ** hoặc **✏️ Điền các trường bắt buộc** khi còn thiếu thông tin. Nút cũng sẽ giữ màu xám cho đến khi bạn đã thêm ít nhất một ảnh.
-- Biểu mẫu không lưu bản nháp.
+- Chia sẻ hoặc Nhu cầu chưa hoàn tất được giữ trong trình duyệt của bạn, và hiện lại vào lần đăng tiếp theo.
 
 ## Trên cộng đồng toàn cầu
 
@@ -61,7 +62,7 @@ Bỏ tích và tên bạn sẽ được gỡ ngay lập tức. Một tin nhắn 
 
 ## Chưa chắc về giá?
 
-Trên điện thoại, nhấn **Chưa chắc về giá? Xem Hướng dẫn định giá cộng đồng** ở bên dưới mức giá. Trong ứng dụng web biểu mẫu không có dòng này: thay vào đó hãy mở **💡 Hướng dẫn định giá** trên Chợ. Hướng dẫn ước tính: 40 đậu tương đương khoảng một giờ công của ai đó. **Cẩm nang giá cộng đồng** có ước tính cho nhiều thứ hàng ngày. Trên điện thoại, nhấn vào một mục sẽ tự động điền sẵn một Lời đề nghị cho bạn. Trong ứng dụng web, nhấn vào một mục sẽ mở biểu mẫu Bài đăng mới trên Bản đồ mà không điền sẵn thông tin gì.
+Trên điện thoại, nhấn **Chưa chắc về giá? Xem Hướng dẫn định giá cộng đồng** ở bên dưới mức giá. Trong ứng dụng web biểu mẫu không có dòng này: thay vào đó, trong Chợ hãy nhấn **Thêm**, rồi **Hướng dẫn định giá**. Hướng dẫn ước tính: 40 đậu tương đương khoảng một giờ công của ai đó. **Cẩm nang giá cộng đồng** có ước tính cho nhiều thứ hàng ngày. Trên điện thoại, nhấn vào một mục sẽ tự động điền sẵn một Lời đề nghị cho bạn. Trong ứng dụng web, nhấn vào một mục sẽ mở biểu mẫu Bài đăng mới trên Bản đồ mà không điền sẵn thông tin gì.
 
 Bên dưới mức giá, bạn sẽ thấy số tiền bạn nhận được sau khi trừ 1,5% phí chợ. Quà tặng không mất phí.
 

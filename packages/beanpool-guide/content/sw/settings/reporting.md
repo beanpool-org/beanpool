@@ -3,16 +3,17 @@ slug: reporting
 title: Kuripoti tatizo
 summary: Waambie wasimamizi wa jumuiya yako kuhusu chapisho, tukio, chapisho la Mwenendo, mradi, biashara, ujumbe kwenye gumzo au chapisho kwenye jukwaa.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 77e1731812e4509a
+source-hash: 6a5efc2c890b213f
 ---
 
 ## Kile unachoweza kuripoti
 
+- **Mtu:** fungua wasifu wake, gusa **⋯** (**Chaguo zaidi**), kisha **Ripoti** na jina lake. Tia tiki **Pia mzuie …** ukitaka hilo pia. Programu ya simu ya zamani haina ripoti kama hiyo: kumzuia huko ndiko kunakotuma ripoti. Tazama "Kuzuia mtu".
 - **Tangazo Sokoni:** lifungue na uguse **Ripoti Tangazo** (kwenye programu ya wavuti, **Ripoti**).
 - **Tukio:** lifungue na uguse **Ripoti tukio**.
 - **Chapisho la Mwenendo:** gusa bendera iliyo juu yake.
 - **Mradi au biashara ya kijamii:** ifungue na uguse **Ripoti Mradi** au **Ripoti Biashara** chini kabisa.
-- **Ujumbe katika gumzo:** katika gumzo la kikundi au gumzo na mtu mmoja, kwenye simu, gusa ujumbe, kisha bendera (**Ripoti ujumbe**). Kwenye programu ya wavuti, gusa **Ripoti** chini yake. Unaweza kuripoti ujumbe wa mtu yeyote isipokuwa wako mwenyewe.
+- **Ujumbe katika gumzo:** katika gumzo la kikundi au gumzo na mtu mmoja, kwenye simu, gusa ujumbe, kisha **Ripoti** kwenye menyu inayofunguka. Kwenye programu ya wavuti, gusa **Ripoti** chini yake. Unaweza kuripoti ujumbe wa mtu yeyote isipokuwa wako mwenyewe.
 - **Chapisho kwenye jukwaa:** gusa **⋯** juu yake, kisha **Ripoti**. Tazama "Jukwaa".
 - **Ombi la ujumbe:** gusa **Ripoti** kwenye ombi hilo. Hii pia humzuia mtu aliyelituma. Ikiwa amefuta ujumbe, au jumuiya yako haiupokei, ripoti yako kumhusu huenda bila maneno yake. Bado anabaki amezuiwa.
 
@@ -30,9 +31,7 @@ Gumzo na mtu mmoja limesimbwa mwanzo hadi mwisho pia, lakini halina ufunguo wa u
 
 Ujumbe wa sauti huripotiwa kama ujumbe mwingine wowote. Wasimamizi wa jumuiya yako bado hawawezi kucheza ujumbe wa sauti ulioripotiwa katika Mipangilio: wanaona kwamba uliripotiwa, nani aliyeutuma na sababu yako. Tazama "Jumbe za sauti".
 
-Ili kuripoti mtu katika programu ya simu, badala ya ujumbe, mzuie: kumzuia mtu pia hutuma ripoti kwa wasimamizi wa jumuiya yako. Tazama "Kuzuia mtu".
-
-Kwenye programu ya wavuti, gumzo na mtu mmoja ina kitufe cha kuripoti juu: bendera, yenye neno **Ripoti** kwenye skrini pana. Wasifu wa mwanachama katika programu ya wavuti una moja pia: bendera iliyo juu, au **Ripoti Mwanachama** chini kidogo. Zote mbili zinatumia sababu hizohizo.
+Kwenye programu ya wavuti, gumzo na mtu mmoja ina kitufe cha kuripoti juu: bendera, yenye neno **Ripoti** kwenye skrini pana. Wasifu wa mwanachama una **Ripoti** chini ya **⋯**, sawa na kwenye simu. Zote mbili zinatumia sababu hizohizo.
 
 ## Nini kinachotokea baadaye
 

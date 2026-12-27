@@ -3,7 +3,7 @@ slug: whats-new
 title: 更新情報
 summary: アプリの変更点をわかりやすく説明します。
 related: home, the-bean, how-it-works, rules, faq, communities
-source-hash: bfd19e808b52b169
+source-hash: 2ea738c8433a1855
 ---
 
 ## 人から渡されたクレジット

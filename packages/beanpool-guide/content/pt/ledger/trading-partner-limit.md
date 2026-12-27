@@ -3,7 +3,7 @@ slug: trading-partner-limit
 title: Limite de 500 feijões
 summary: Por que negociar com várias pessoas constrói mais confiança do que negociar muito com apenas uma.
 related: credit-line, trust-badges, decisions, how-it-works
-source-hash: 832590eb930c9b0a
+source-hash: b11e8bdc6a07da9f
 ---
 
 ## O que ele limita

@@ -4,7 +4,7 @@ title: Tu saldo e historial
 summary: Cuántos frijoles tienes, qué está retenido, cada intercambio y regalo, y quién puede ver tu saldo.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: Tus frijoles: lo que tienes, lo retenido en tratos y cada intercambio y regalo. Todos comienzan en cero.
-source-hash: 37384dacdaea39e0
+source-hash: 5d526b4d7dedf8d5
 ---
 
 ## Cómo abrirlo
@@ -20,7 +20,7 @@ El Registro se abre en **Billetera**. Su segunda pestaña es **Niveles** (tu con
 - **Los Bienes comunes:** el fondo compartido de tu comunidad.
 - **Línea de crédito:** qué tan por debajo de cero puedes llegar, como una cifra: 500 significa que puedes bajar hasta −500. También dice cuánta ayuda es eso aproximadamente, a 40 frijoles por hora. Consulta "Tu línea de crédito".
 - Cuántos de tus frijoles están retenidos en tratos en curso, cuando los hay. Tócalo para abrir **Tus tratos** en **En curso**, donde están esos tratos. En la web es el recuadro **Retenido en custodia**.
-- **Cuota mensual:** se muestra cuando tienes frijoles. Consulta "La cuota de circulación".
+- **Cuota mensual:** se muestra cuando tienes frijoles. Consulta "La cuota mensual".
 - **Aportes a proyectos:** frijoles que has comprometido para proyectos, si los hay.
 - **Enviar frijoles:** envía un regalo. Consulta "Enviar un regalo".
 
@@ -38,4 +38,4 @@ La lista aún no cuenta con búsqueda ni filtros.
 
 ## Botones ⓘ
 
-En el teléfono, toca el **ⓘ** junto a Tu saldo para ver una breve explicación de tu saldo y tu línea de crédito. La tarjeta de la parte superior del Registro se explica sola: tócala, en el teléfono o en la web, para ver **Tus frijoles y tu línea de crédito**.
+En el teléfono, toca el **ⓘ** junto a Tu saldo para ver una breve explicación de tu saldo y tu línea de crédito. La tarjeta de la parte superior del Registro se explica sola: tócala, en el teléfono o en la web, para ver **Tus frijoles y tu línea de crédito**. Si un administrador ha congelado tu línea de crédito, una tarjeta lo dice en lugar de la barra, y tocarla no hace nada.

@@ -352,7 +352,7 @@ const ACTS: Act[] = [
         held: (m, p) => m === 'POST' && p === '/api/messages/report',
         before: previewThere,
         act: () => reportRequestAndBlock(req.id, { id: askerLine.id, text: ASKER_WORDS }, asker.publicKey, 'Spam or scam', me.publicKey, A),
-        landed: (_a, r) => r === 'reported' && h.blocks.length === 1 && h.blocks[0][0] === asker.publicKey && h.blocks[0][4] === A,
+        landed: (_a, r) => r === 'reported' && h.blocks.length === 1 && h.blocks[0][0] === asker.publicKey && h.blocks[0][3] === A,
     },
 ];
 

@@ -4293,6 +4293,8 @@
   },
   "Messages\u0004talk pane": "Повідомлення",
   "Groups\u0004talk pane": "Групи",
+  "Block {name}": "Заблокувати {name}",
+  "Unblock {name}": "Розблокувати {name}",
   "Approve and hold in trust": "Схвалити та передати на довірче утримання",
   "Cancel deal": "Скасувати обмін",
   "{n} hour|{n} hours": {

@@ -24,6 +24,8 @@ const { push, rating, themeIs } = vi.hoisted(() => ({
     rating: { answer: { average: 0, count: 0 } as { average: number; count: number } | 'unreadable', asked: [] as string[] },
     themeIs: { now: 'light' as 'light' | 'dark' },
 }));
+// The Report and Block sheet is drawn in report-block-sheet-render.test.ts; here it only has to be a component.
+vi.mock('../../components/ReportBlockSheet', () => ({ ReportBlockSheet: () => null }));
 vi.mock('react-native', () => {
     const flat = (style: unknown) => Object.assign({}, ...[style].flat(Infinity).filter(Boolean));
     const el = (tag: string) => (props: Record<string, any>) => {

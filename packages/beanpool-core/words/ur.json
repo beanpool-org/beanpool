@@ -3941,6 +3941,8 @@
   },
   "Messages\u0004talk pane": "پیغامات",
   "Groups\u0004talk pane": "گروپس",
+  "Block {name}": "{name} کو بلاک کریں",
+  "Unblock {name}": "{name} کو ان بلاک کریں",
   "Approve and hold in trust": "منظور کریں اور امانت میں رکھیں",
   "Cancel deal": "سودا منسوخ کریں",
   "{n} hour|{n} hours": {

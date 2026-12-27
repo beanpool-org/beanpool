@@ -3941,6 +3941,8 @@
   },
   "Messages\u0004talk pane": "پیام‌ها",
   "Groups\u0004talk pane": "گروه‌ها",
+  "Block {name}": "مسدود کردن {name}",
+  "Unblock {name}": "رفع مسدودیت {name}",
   "Approve and hold in trust": "تأیید و نگهداری در امانت",
   "Cancel deal": "لغو معامله",
   "{n} hour|{n} hours": {

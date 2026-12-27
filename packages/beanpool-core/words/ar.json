@@ -4645,6 +4645,8 @@
   },
   "Messages\u0004talk pane": "الرسائل",
   "Groups\u0004talk pane": "المجموعات",
+  "Block {name}": "حظر {name}",
+  "Unblock {name}": "إلغاء حظر {name}",
   "Approve and hold in trust": "الموافقة والحفظ في الأمانة",
   "Cancel deal": "إلغاء الصفقة",
   "{n} week|{n} weeks": {

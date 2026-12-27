@@ -35,7 +35,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { useTheme, useStyles, type ThemeContextType } from '../app/ThemeContext';
 import { useIdentity } from '../app/IdentityContext';
-import { copyFromLine, eventCopyOf, eventPageOffers, notifyEventLineWords, t, tn, placeShownRoughly, PLACE_WORDS, seriesMovedFromLine, upperCase, MARKET_CARD_SHELL as SHELL } from '@beanpool/core';
+import { copyFromLine, eventCopyOf, eventPageOffers, memberMenu, notifyEventLineWords, t, tn, placeShownRoughly, PLACE_WORDS, seriesMovedFromLine, upperCase, MARKET_CARD_SHELL as SHELL } from '@beanpool/core';
 import { fetchEventDetail, rsvpEvent, deletePost, reportAbuse, letInToEvent, unpinPostOnNode } from '../utils/db';
 import { isPostPinned, pinnedDetailLine, showPinMenu, pinFailureText } from '../utils/pins';
 import { usePinRole } from '../utils/use-pin-role';
@@ -56,6 +56,7 @@ import { EventCopyDoor } from './EventCopyDoor';
 import { AuthorCard, useMemberRating } from './AuthorCard';
 import { ShowOnGlobalHostRow } from './ShowOnGlobalRow';
 import { ReportReasonBox } from './ReportReasonBox';
+import { ReportBlockSheet } from './ReportBlockSheet';
 import { eventLineWords } from './event-lines';
 import { reportedAlertBody } from '../utils/reportReasons';
 import { isHiddenAuthor } from '../utils/posts-view';
@@ -339,6 +340,11 @@ export function EventDetail({ post, openMembership = false, onLocalCommunity = f
 
     // The same short reason list as a post (ReportReasonBox): "Child safety" is told to the owners at once.
     const [reporting, setReporting] = useState(false);
+    const [blockSheetOpen, setBlockSheetOpen] = useState(false);
+    // Block whoever hosts it, beside Report: not yourself, a visitors' view's hidden host, nor a copy, which names none.
+    const canBlockHost = !isHost && !copy && canOpenHost && !!identity?.publicKey;
+    const hostCallsign: string | undefined = p.authorCallsign || p.author_callsign;
+    const blockHostLabel = memberMenu({ name: hostCallsign }).block;
     const report = async (reason: string) => {
         if (!identity?.publicKey) return;
         try {
@@ -722,17 +728,34 @@ export function EventDetail({ post, openMembership = false, onLocalCommunity = f
                     </View>
                 )}
 
-                {/* 13. Report, last. */}
+                {/* 13. Report and Block, last. */}
                 {!isHost && identity?.publicKey && (
                     <>
-                        <Pressable onPress={() => setReporting((r) => !r)} style={styles.reportBtn} accessibilityRole="button" accessibilityLabel={t('Report event')} accessibilityState={{ expanded: reporting }}>
-                            <Text style={styles.reportText}>{t('🚩 Report event')}</Text>
-                        </Pressable>
+                        <View style={styles.reportRow}>
+                            <Pressable onPress={() => setReporting((r) => !r)} style={styles.reportBtn} accessibilityRole="button" accessibilityLabel={t('Report event')} accessibilityState={{ expanded: reporting }}>
+                                <Text style={styles.reportText}>{t('🚩 Report event')}</Text>
+                            </Pressable>
+                            {canBlockHost && (
+                                <Pressable testID="event-block" onPress={() => setBlockSheetOpen(true)} style={[styles.reportBtn, { flexShrink: 1 }]} accessibilityRole="button" accessibilityLabel={blockHostLabel}>
+                                    <Text style={styles.reportText}><Text aria-hidden={true} importantForAccessibility="no">🚫 </Text>{blockHostLabel}</Text>
+                                </Pressable>
+                            )}
+                        </View>
                         {reporting && <ReportReasonBox onSubmit={report} onCancel={() => setReporting(false)} />}
                     </>
                 )}
             </KeyboardAwareScrollView>
 
+            {canBlockHost && (
+                <ReportBlockSheet
+                    open={blockSheetOpen ? 'block' : null}
+                    target={hostKey}
+                    name={hostCallsign}
+                    me={identity!.publicKey}
+                    onClose={() => setBlockSheetOpen(false)}
+                    onBlocked={() => { setBlockSheetOpen(false); goBack(); }}
+                />
+            )}
             <NewEventModal
                 visible={!!copyDraft}
                 prefill={copyDraft}
@@ -875,6 +898,7 @@ const makeStyles = ({ colors }: ThemeContextType) =>
         copyText: { fontSize: 15, fontWeight: '700', color: colors.event.ink },
         cancelBtn: { minHeight: 48, justifyContent: 'center', alignItems: 'center', borderTopWidth: 1, borderTopColor: colors.border.default, marginTop: 4 },
         cancelText: { fontSize: 15, fontWeight: '700', color: colors.feedback.danger.fg },
+        reportRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 16 },
         reportBtn: { minHeight: 48, justifyContent: 'center', alignSelf: 'flex-start' },
         reportText: { fontSize: 13, fontWeight: '700', color: colors.feedback.danger.fg },
     });

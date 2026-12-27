@@ -3765,6 +3765,8 @@
   },
   "Messages\u0004talk pane": "메시지",
   "Groups\u0004talk pane": "모임",
+  "Block {name}": "{name}님 차단",
+  "Unblock {name}": "{name}님 차단 해제",
   "Approve and hold in trust": "승인하고 안전 보관하기",
   "Cancel deal": "거래 취소",
   "{n} hour|{n} hours": {

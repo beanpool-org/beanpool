@@ -3941,6 +3941,8 @@
   },
   "Messages\u0004talk pane": "संदेश",
   "Groups\u0004talk pane": "समूह",
+  "Block {name}": "{name} को ब्लॉक करें",
+  "Unblock {name}": "{name} को अनब्लॉक करें",
   "Approve and hold in trust": "स्वीकृत करें और सुरक्षित रखें",
   "Cancel deal": "सौदा रद्द करें",
   "{n} hour|{n} hours": {

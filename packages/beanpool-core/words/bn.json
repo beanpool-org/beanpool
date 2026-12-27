@@ -3941,6 +3941,8 @@
   },
   "Messages\u0004talk pane": "বার্তা",
   "Groups\u0004talk pane": "গ্রুপ",
+  "Block {name}": "{name}-কে ব্লক করুন",
+  "Unblock {name}": "{name}-কে আনব্লক করুন",
   "Approve and hold in trust": "অনুমোদন করুন এবং আমানতে রাখুন",
   "Cancel deal": "চুক্তি বাতিল করুন",
   "{n} hour|{n} hours": {

@@ -3941,6 +3941,8 @@
   },
   "Messages\u0004talk pane": "Nachrichten",
   "Groups\u0004talk pane": "Gruppen",
+  "Block {name}": "{name} blockieren",
+  "Unblock {name}": "{name} freigeben",
   "Approve and hold in trust": "Bestätigen und treuhänderisch verwahren",
   "Cancel deal": "Deal abbrechen",
   "{n} hour|{n} hours": {

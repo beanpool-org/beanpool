@@ -3765,6 +3765,8 @@
   },
   "Messages\u0004talk pane": "メッセージ",
   "Groups\u0004talk pane": "グループ",
+  "Block {name}": "{name}をブロック",
+  "Unblock {name}": "{name}のブロックを解除",
   "Approve and hold in trust": "承認して預かり保管する",
   "Cancel deal": "取引をキャンセル",
   "{n} hour|{n} hours": {

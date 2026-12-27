@@ -3941,6 +3941,8 @@
   },
   "Messages\u0004talk pane": "സന്ദേശങ്ങൾ",
   "Groups\u0004talk pane": "ഗ്രൂപ്പുകൾ",
+  "Block {name}": "{name}-നെ ബ്ലോക്ക് ചെയ്യുക",
+  "Unblock {name}": "{name}-നെ അൺബ്ലോക്ക് ചെയ്യുക",
   "Approve and hold in trust": "അംഗീകരിച്ച് സുരക്ഷിതമായി സൂക്ഷിക്കുക",
   "Cancel deal": "ഇടപാട് റദ്ദാക്കുക",
   "{n} week|{n} weeks": {

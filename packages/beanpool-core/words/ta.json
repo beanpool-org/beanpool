@@ -3988,5 +3988,16 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "நீங்கள் {n} பயறு செலுத்துகிறீர்கள். அது நம்பிக்கைப் பொறுப்பில் வைக்கப்படும், வேலை முடிந்தது என்று நீங்கள் சொல்லும் வரை. பின்னர் {name} {net} பெறுவார். {rate} சந்தைக் கட்டணம் பொதுவுக்குச் செல்லும்.",
     "other": "நீங்கள் {n} பயறுகள் செலுத்துகிறீர்கள். அவை நம்பிக்கைப் பொறுப்பில் வைக்கப்படும், வேலை முடிந்தது என்று நீங்கள் சொல்லும் வரை. பின்னர் {name} {net} பெறுவார். {rate} சந்தைக் கட்டணம் பொதுவுக்குச் செல்லும்."
-  }
+  },
+  "Your balance": "உங்கள் இருப்பு",
+  "You can send Beans after your first trade in the Market.": "சந்தையில் உங்கள் முதல் பரிமாற்றத்துக்குப் பிறகு Beans அனுப்பலாம்.",
+  "You can only send Beans you hold. You hold none right now.": "உங்களிடம் உள்ள Beans மட்டுமே அனுப்ப முடியும். இப்போது எதுவும் இல்லை.",
+  "About the Commons ›": "பொதுநிதி பற்றி ›",
+  "Monthly fee": "மாதக் கட்டணம்",
+  "fee starts": "கட்டணம் தொடங்கும்",
+  "no credit yet": "இன்னும் கடன் இல்லை",
+  "None this month.": "இந்த மாதம் எதுவும் இல்லை.",
+  "Your trust level": "உங்கள் நம்பிக்கை நிலை",
+  "You are here": "நீங்கள் இங்கே",
+  "{name} gets:": "{name} பெறுவது:"
 }

@@ -97,7 +97,7 @@ export type DeleteAnswer =
     | { kind: 'refused'; reason: string }
     /** Nothing came back in time, or at all. The account may or may not be deleted. */
     | { kind: 'no-answer' }
-    /** Something came back that is neither: a gateway's page, a fault on the server, a yes with no `ok`. The same. */
+    /** Something came back that is neither: a gateway's page, a fault on the server, a yes with no `ok`, a no to a second copy. The same. */
     | { kind: 'unreadable' };
 
 /** Why this device's copy was left alone: the answer, or why nothing was sent (`moved`, `not-sent`). */
@@ -114,6 +114,8 @@ export type DeleteNotDone =
  *
  * - A 2xx is a yes only with `ok: true`: a captive portal or a proxy answers 200 with a page of its own (#1303).
  * - A 4xx with a sentence of the community's is a no. One without is not the route's, so it is not taken for one.
+ * - But for one: "nonce already used" (server engine/member-signature.ts) says this very request got there before. A network
+ *   layer sends a POST again by itself when the connection drops, and the first copy may have deleted the account: can't tell.
  * - A busy network's 429 never reached the community, so it is a no in our own words (busy-answer.ts).
  * - A 5xx is never a no, whatever it says: the delete may have been written before the fault, or behind the gateway.
  */
@@ -123,6 +125,7 @@ export function readDeleteAnswer(status: number | null, body?: unknown): DeleteA
     if (status >= 200 && status < 300) return json.ok === true ? { kind: 'deleted' } : { kind: 'unreadable' };
     if (status < 400 || status >= 500) return { kind: 'unreadable' };
     const said = [json.error, json.message].find((v): v is string => typeof v === 'string' && v.trim() !== '');
+    if (said && /nonce already used/i.test(said)) return { kind: 'unreadable' };
     if (said) return { kind: 'refused', reason: said };
     return isBusyAnswer(status, body) ? { kind: 'refused', reason: busyWords() } : { kind: 'unreadable' };
 }

@@ -197,6 +197,7 @@ const ANSWERS: [string, (signal?: AbortSignal | null) => Response | Promise<Resp
     ["a proxy's 403 page", page(403), { kind: 'unreadable' }],
     ["a fault on the server", json(500, { error: 'Something went wrong on the server.' }), { kind: 'unreadable' }],
     ["a gateway's page", page(502), { kind: 'unreadable' }],
+    ['a copy sent again on the way: the community had the first', json(403, { error: 'Replay detected: nonce already used' }), { kind: 'unreadable' }],
     ['a request that failed on the way', () => { throw new TypeError('Failed to fetch'); }, { kind: 'no-answer' }],
     // 4128119830: a node that accepts the connection and never answers.
     ['silence', (signal) => new Promise((_resolve, reject) => { signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError'))); }), { kind: 'no-answer' }],

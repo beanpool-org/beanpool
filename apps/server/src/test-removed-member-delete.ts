@@ -55,6 +55,7 @@ import { startHttpsServer } from './https-server.js';
 import { resetGatewayRateLimit } from './gateway-rate-limit.js';
 import { ownerTokenHeaders } from './admin-auth-test-harness.js';
 import { db } from './db/db.js';
+import { readDeleteAnswer } from '@beanpool/core';
 import { setMemberPhoto } from '@beanpool/engine';
 import { lockedDm } from './dm-test-payload.js';
 import { signRequest, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
@@ -419,6 +420,9 @@ async function main(): Promise<void> {
         const replay = await send(own);
         assert(first.status === 200 && erased(ray.pk) && replay.status === 403 && /Replay detected/.test(replay.body?.error ?? ''),
             `Ray's own request erases his row once; sent again it is refused as a replay (${show(first)} | ${show(replay)})`);
+        // A network layer may send that copy itself when the first answer is lost: the account is gone, so no app may read it as a no.
+        assert(readDeleteAnswer(replay.status, replay.body).kind === 'unreadable',
+            `and both apps read that refusal as "can't tell", never as "not deleted" (${JSON.stringify(readDeleteAnswer(replay.status, replay.body))})`);
     }
 
     // ── 6. A keeper deletes their account ──────────────────────────────────────────────────────────

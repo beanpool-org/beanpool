@@ -387,6 +387,7 @@ const NOT_A_YES: Array<[string, Purge, [DeleteNotDone, string, string[]]]> = [
     ['a 404 page', page(404), UNREADABLE],
     ['a fault on the server, which may have come after the delete', json(500, { error: 'Something went wrong on the server. Please try again.' }), UNREADABLE],
     ['a gateway in the way', page(502), UNREADABLE],
+    ['a copy sent again on the way: the community had the first', json(403, { error: 'Replay detected: nonce already used' }), UNREADABLE],
     ['a server too old: nothing was sent', () => { throw new NodeTooOldError('1.3.0'); }, [{ kind: 'not-sent', reason: TOO_OLD }, 'Not deleted', [TOO_OLD, NOTHING]]],
 ];
 

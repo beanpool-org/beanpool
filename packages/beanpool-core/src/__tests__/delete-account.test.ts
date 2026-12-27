@@ -25,6 +25,7 @@ const ANSWERS: Array<[what: string, status: number | null, body: unknown, means:
     ['refused: no longer this key', 403, { message: 'This key was replaced.' }, { kind: 'refused', reason: 'This key was replaced.' }],
     ['the server\'s own limit', 429, { error: 'Try again in an hour.' }, { kind: 'refused', reason: 'Try again in an hour.' }],
     ['a busy network, before the community', 429, undefined, { kind: 'refused', reason: BUSY }],
+    ['a second copy of one request: the community had the first, whose answer was lost', 403, { error: 'Replay detected: nonce already used' }, { kind: 'unreadable' }],
     ['nothing came back, or not in time', null, undefined, { kind: 'no-answer' }],
     ['a 200 that is some other page', 200, undefined, { kind: 'unreadable' }],
     ['a 200 with JSON and no ok', 200, {}, { kind: 'unreadable' }],

@@ -3202,7 +3202,7 @@ describe('Welcome in the web app (DESIGN-home-default-fable.md §2.3): first on 
         expect(tourStore.tourHome()!.chips).toEqual([]);
     });
 
-    it('on global with the showcase on, the tour has the Commons and Ledger preview steps, as the phone\'s does (T5): 9 steps, not 7', async () => {
+    it('on global with the showcase on, the tour has the Commons and Ledger preview steps, as the phone\'s does (T5): 8 steps, not 6', async () => {
         const features = { beans: false, escrow: false, enterprises: false, invites: false, decisions: false, guestListingsOnly: true };
         const stepsFor = async (over: Record<string, unknown>) => {
             tourStore.closeTour();
@@ -3214,10 +3214,10 @@ describe('Welcome in the web app (DESIGN-home-default-fable.md §2.3): first on 
             return { node: run.node, steps: tourSteps('web', run.node) };
         };
         const off = await stepsFor({});
-        expect(off.steps.map(s => s.id)).toEqual(['home', 'market', 'map', 'chat', 'people', 'top', 'cards']);
+        expect(off.steps.map(s => s.id)).toEqual(['home', 'market', 'map', 'talk', 'top', 'cards']);
         expect(off.node.showcase).toBeFalsy();
         const on = await stepsFor({ showcase: true });
-        expect(on.steps.map(s => s.id)).toEqual(['home', 'market', 'map', 'commons', 'chat', 'people', 'ledger', 'top', 'cards']);
+        expect(on.steps.map(s => s.id)).toEqual(['home', 'market', 'map', 'talk', 'commons', 'ledger', 'top', 'cards']);
         expect(on.node).toMatchObject({ global: true, beans: false, showcase: true });
         // The previews' own words: an example, in a local community.
         expect(on.steps.find(s => s.id === 'commons')).toMatchObject({ tab: 'projects', words: TOUR_WORDS.commonsGlobal });

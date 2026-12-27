@@ -1,7 +1,7 @@
 /**
  * What the community turned off stays off the web's strips (bug + UX sweep, 23 Dec 2026, B7/P2): a node with Beans off,
  * and no previews, takes Ledger off the bottom bar and the side menu (and Commons where Decisions are off too), by core's
- * hiddenTabsFor, the rule the phone's tab bar reads. Before this the web drew all seven whatever the node said.
+ * hiddenTabsFor, the rule the phone's tab bar reads. Before this the web drew every tab whatever the node said.
  *
  * The whole App, with the pages stood in for and the node's reads mocked at lib/api.
  */
@@ -67,14 +67,16 @@ vi.mock('./lib/api', () => ({
     markNoticesSeen: vi.fn(),
 }));
 
-const ALL = ['Home', 'Market', 'Map', 'Commons', 'Chat', 'People', 'Ledger'];
+const ALL = ['Home', 'Market', 'Map', 'Chat', 'Commons', 'Ledger'];
 const without = (...gone: string[]) => ALL.filter(l => !gone.includes(l));
+/** The side menu has a People row of its own, after Chat. */
+const sideOf = (tabs: readonly string[]) => tabs.flatMap(l => (l === 'Chat' ? [l, 'People'] : [l]));
 
 /** Each strip's tab names, in order: the bottom bar's, and the side menu's without its own Pulse. */
 function strips(): { bottom: string[]; side: string[] } {
     const names = (buttons: NodeListOf<HTMLButtonElement> | undefined) => [...(buttons ?? [])].map(b => {
         const spans = [...b.querySelectorAll('span')].map(s => s.textContent?.trim() ?? '');
-        return ALL.find(l => spans.includes(l)) ?? null;
+        return [...ALL, 'People'].find(l => spans.includes(l)) ?? null;
     }).filter((l): l is string => !!l);
     return {
         bottom: names(document.querySelector('nav.bottom-nav-bar')?.querySelectorAll('button')),
@@ -104,11 +106,11 @@ describe('the web\'s tabs follow the node, as the phone\'s do', () => {
             await waitFor(() => {
                 const { bottom, side } = strips();
                 expect(bottom).toEqual(c.tabs);
-                expect(side).toEqual(c.tabs);
+                expect(side).toEqual(sideOf(c.tabs));
             });
             // Settled, not passing on the way: the node's answer has landed and the strips still say the same.
             await new Promise(r => setTimeout(r, 20));
-            expect(strips()).toEqual({ bottom: c.tabs, side: c.tabs });
+            expect(strips()).toEqual({ bottom: c.tabs, side: sideOf(c.tabs) });
         });
     }
 });

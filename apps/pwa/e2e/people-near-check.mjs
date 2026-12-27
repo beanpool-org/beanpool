@@ -147,6 +147,11 @@ const shortControls = (page, selector) => page.evaluate((sel) => [...document.qu
 const small = (reads) => reads.filter((r) => r.path === '/api/members' && (r.params.get('q') || r.params.get('keys') || r.params.get('limit')));
 const whole = (reads) => reads.filter((r) => r.path === '/api/community/members' || (r.path === '/api/members' && !r.params.get('q') && !r.params.get('keys') && !r.params.get('limit')));
 const tab = (page, name) => page.locator('[data-testid="mobile-bottom-nav"] button').filter({ hasText: new RegExp(`${name}$`) });
+/** People is a pane of the Chat tab: Chat, then the pane on its switch. */
+const openPeople = async (page) => {
+    await tab(page, 'Chat').click();
+    await page.getByTestId('conversation-filter-chips').getByRole('button', { name: /People/ }).first().click();
+};
 
 
 async function globalMembers(browser, root) {
@@ -165,7 +170,7 @@ async function globalMembers(browser, root) {
         const adaeze = people.find((p) => p.id.callsign === 'Adaeze').id;
         await node.ask({ op: 'sql', sql: 'INSERT INTO friends (owner_pubkey, friend_pubkey, added_at) VALUES (?, ?, ?)', params: [ana.publicKey, adaeze.publicKey, new Date().toISOString()] });
         const m = await openMember(browser, node.origin, ana);
-        await tab(m.page, 'People').click();
+        await openPeople(m.page);
         await m.page.getByRole('tab', { name: /Community/ }).click();
         const near = m.page.getByTestId('people-near');
         await near.waitFor({ timeout: 20_000 });
@@ -235,6 +240,8 @@ async function globalMembers(browser, root) {
         await until(async () => (await picker.count()) === 0, 10_000);
         check((await picker.count()) === 0, 'tapping Bodhi opens the chat');
 
+        // A chat is the whole screen on a phone (no tab bar): Back to the list first.
+        await m.page.goBack();
         await tab(m.page, 'Market').click();
         await wait(2_500);
         check(whole(m.reads).length === 0, `the whole directory is never read in the visit (${whole(m.reads).map((r) => `${r.path}?${r.params}`).join(' ; ') || 'none'})`);
@@ -244,7 +251,7 @@ async function globalMembers(browser, root) {
         console.log('A member with no area on the global node:');
         const cy = people.find((p) => p.id.callsign === 'Cy').id;
         const c = await openMember(browser, node.origin, cy);
-        await tab(c.page, 'People').click();
+        await openPeople(c.page);
         await c.page.getByRole('tab', { name: /Community/ }).click();
         await c.page.getByTestId('people-no-area').waitFor({ timeout: 20_000 });
         check(small(c.reads).every((r) => !r.params.get('lat')), 'no nearness read without an area');
@@ -270,7 +277,7 @@ async function localMember(browser, root) {
     try {
         await node.ask({ op: 'sql', sql: 'UPDATE members SET area_lat = ?, area_lng = ? WHERE public_key = ?', params: [BYRON.lat, BYRON.lng, bea.publicKey] });
         const m = await openMember(browser, node.origin, bea);
-        await tab(m.page, 'People').click();
+        await openPeople(m.page);
         await m.page.getByRole('tab', { name: /Community/ }).click();
         await m.page.getByText('All members on this node.', { exact: false }).waitFor({ timeout: 20_000 });
         await m.page.getByText('Cal', { exact: true }).first().waitFor({ timeout: 20_000 });

@@ -4,7 +4,9 @@
  *
  * - **Where this community's forum is on** (`features.forum` in its info; core chatSides: every local community from the
  *   start, members only), the Chats · Forum switch sits at the top of the tab, above today's list: its heading, its chips
- *   and "Message requests", where every outside thing will wait (X4, G2). People stays its own tab here.
+ *   and "Message requests", where every outside thing will wait (X4, G2).
+ * - **People** is the Chat tab's third pane, Messages · Groups · People, as on the phone (slice N1): App gives it as `people`
+ *   and it is drawn under the switches. MessagesPage stays mounted and hidden under it, so its list and unread counts stay.
  * - **Chats** is MessagesPage, unchanged: the switch is handed to it as `frame` and drawn at the top of its list only, so an
  *   open conversation keeps the whole height it has today. **Forum** is the forum's own page (ForumPage, slice F4).
  * - **No forum** (switched off by its owners, a server from before it, or before the info arrives): MessagesPage exactly as
@@ -19,10 +21,12 @@
  *   closes whatever is open over the list; on the Forum, ForumPage goes back from a topic, a new topic or the first looks to
  *   its topic list. The phone's tab tap does the same (app/(tabs)/chats.tsx).
  */
-import { useEffect, useState, type ComponentProps } from 'react';
+import { useEffect, useState, type ComponentProps, type ReactNode } from 'react';
 import { chatSides, chatSideShown, t, type ChatSide, type ChatSideEntry } from '@beanpool/core';
 import { useCommunityInfo } from '../lib/features';
 import { MessagesPage } from './MessagesPage';
+import { ChatListPanes } from '../components/ChatListTools';
+import type { ConversationTab } from '../lib/conversation-tabs';
 import { ForumPage, type ForumDoor } from './ForumPage';
 import type { ComposerDraft } from '../tools/builder';
 
@@ -62,7 +66,11 @@ export function ChatFrameSwitch({ sides, side, onChange }: {
     );
 }
 
-export function ChatTabPage({ navNonce, openForum, openForumTopic = null, openForumDoor = null, onComposer, onForumOpened, homeNonce, ...props }: ComponentProps<typeof MessagesPage> & {
+export function ChatTabPage({ navNonce, openForum, openForumTopic = null, openForumDoor = null, onComposer, onForumOpened, homeNonce, people, onPeople, onChatPane, ...props }: Omit<ComponentProps<typeof MessagesPage>, 'onGroupsUnread' | 'frame' | 'shown'> & {
+    /** The People pane's page while it is the one showing; undefined for the chat lists. */
+    people?: ReactNode;
+    /** A chat list's pane chosen from over People: App shows that list. */
+    onChatPane?: (pane: ConversationTab) => void;
     /** Changes at every arrival at the tab from elsewhere (App's navigateToTab), with a conversation or without one. */
     navNonce?: number;
     /** The arrival was for the Forum (a forum notice, slice F5): the Forum side, once; {@link onForumOpened} then clears it. */
@@ -85,7 +93,9 @@ export function ChatTabPage({ navNonce, openForum, openForumTopic = null, openFo
     // And a door from elsewhere (slice F9), the same way: taken with its arrival, gone at Chats (round 2, #3252: the Chats side
     // and back opened it again), and let go of once the Forum has taken it (onDoorTaken).
     const [door, setDoor] = useState<ForumDoor | null>(null);
-    const side = chatSideShown(picked, features);
+    // People is on the Chats side.
+    const side = people ? 'chats' : chatSideShown(picked, features);
+    const [groupsUnread, setGroupsUnread] = useState(0);
     const toChats = () => { setPicked('chats'); setDoorTopic(null); setDoor(null); };
     useEffect(() => { toChats(); }, [navNonce]);
     useEffect(() => { if (props.openConversationId) toChats(); }, [props.openConversationId]);
@@ -98,14 +108,31 @@ export function ChatTabPage({ navNonce, openForum, openForumTopic = null, openFo
         setDoor(openForumDoor);
         onForumOpened?.();
     }, [openForum]);
-    const pick = (next: ChatSide) => { if (next === 'forum') setPicked(next); else toChats(); };
+    // Arriving at People shows the Chats side from then on, whichever side the member had left the tab on.
+    useEffect(() => { if (people) toChats(); }, [!!people]);
+    const pick = (next: ChatSide) => {
+        if (next !== 'forum') { toChats(); return; }
+        setPicked(next);
+        if (people) onChatPane?.('messages');
+    };
     const frame = sides.length ? <ChatFrameSwitch sides={sides} side={side} onChange={pick} /> : undefined;
     return (
         <>
-            <div data-testid="chat-side-chats-page" style={{ display: side === 'chats' ? 'contents' : 'none' }}>
-                {/* Only while Chats shows: the Forum side draws its own, so the page never holds two. */}
-                <MessagesPage {...props} homeNonce={homeNonce} frame={side === 'chats' ? frame : undefined} shown={side === 'chats'} />
+            <div data-testid="chat-side-chats-page" style={{ display: side === 'chats' && !people ? 'contents' : 'none' }}>
+                {/* Only while the chat lists show: the Forum side and People draw their own, so the page never holds two. */}
+                <MessagesPage {...props} homeNonce={homeNonce} onPeople={onPeople} onGroupsUnread={setGroupsUnread}
+                    frame={side === 'chats' && !people ? frame : undefined} shown={side === 'chats' && !people} />
             </div>
+            {people && (
+                <>
+                    {/* MessagesPage's list padding and width, so the switches stay where they were. */}
+                    <div data-testid="chat-side-people-page" className="px-4 pt-4 md:px-6 md:pt-6 max-w-4xl lg:max-w-6xl xl:max-w-7xl mx-auto w-full">
+                        {frame}
+                        <ChatListPanes pane="people" people groupsUnread={groupsUnread} onPane={(pane) => { if (pane !== 'people') onChatPane?.(pane); }} />
+                    </div>
+                    {people}
+                </>
+            )}
             {side === 'forum' && (
                 // MessagesPage's list padding and width, so the switch stays where it was.
                 <div className="p-4 md:p-6 max-w-4xl lg:max-w-6xl xl:max-w-7xl mx-auto w-full">

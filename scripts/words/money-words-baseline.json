@@ -3,19 +3,13 @@
   "entries": {
     "credits": {
       "phone": [
-        "**Sending credits** unlocks the moment you complete that first trade",
         "**🌱 100% Community-Owned:** This fee is never taken for private profit. All collected credits remain fully inside the Commons Pool to support local project grants and guarantee system solvency.",
         "BeanPool uses a mutual credit system. Since credits represent real value and time, we recommend following this general pricing guide for your offers and needs.",
-        "Browse & trade the marketplace, receive credits",
-        "Credits in BeanPool are backed by real community trust and exchange, not fiat currency.",
         "Credits transacted through community exchange",
         "HOW CREDITS ARE EARNED",
         "Please provide a title, category, and price/credits.",
         "The **1.5% fee** is only applied when credits are successfully released to the recipient. Trust wallet deposits and cancellations (refunds) are completely fee-exempt.",
-        "The {currency} credits are **locked in a Trust Wallet** (they leave the buyer's account but aren't given to the seller yet).",
         "This deal has concluded successfully and credits have been processed on the Ledger.",
-        "To return to a **positive balance**, you must offer goods or services to the community. When you earn credits, they will automatically pay down your **negative balance** until you reach **zero**.",
-        "Unlike interest which rewards hoarding, circulation fees reward spending. It encourages you to spend your credits on community services!",
         "Votes: {count} (Cost: {n} credits)",
         "{n} credits"
       ],
@@ -28,14 +22,7 @@
     },
     "trust wallet": {
       "phone": [
-        "BeanPool uses a **Trust Wallet** system to protect both buyers and sellers during a transaction.",
-        "The **1.5% fee** is only applied when credits are successfully released to the recipient. Trust wallet deposits and cancellations (refunds) are completely fee-exempt.",
-        "The {currency} credits are **locked in a Trust Wallet** (they leave the buyer's account but aren't given to the seller yet)."
-      ]
-    },
-    "trust hold": {
-      "phone": [
-        "Your deals & Trust Hold"
+        "The **1.5% fee** is only applied when credits are successfully released to the recipient. Trust wallet deposits and cancellations (refunds) are completely fee-exempt."
       ]
     },
     "bean emoji": {
@@ -161,17 +148,10 @@
         "Transaction Fee"
       ]
     },
-    "community fee": {
-      "phone": [
-        "**Release to Seller:** Disburses the Beans held in trust to the seller (with standard community fee)."
-      ]
-    },
     "funds": {
       "phone": [
-        "100% of collected fees go directly into the **Community Commons**. These funds are then distributed to community-approved enterprises and projects through community Decisions.",
         "5. At close, passed Decisions execute automatically — the node transfers approved funds to the enterprise account.",
         "PASSED QUEUED FOR FUNDS",
-        "The Buyer **releases the funds** held in trust to complete the deal.",
         "🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account.",
         "🎉 This project reached its funding goal! Pledged funds are held securely in the project's account."
       ],
@@ -260,10 +240,7 @@
     },
     "tier": {
       "phone": [
-        "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each tier is charged at that tier's rate.",
-        "OPEN TO EVERYONE — NO TIER REQUIRED",
-        "Tiers & Perks",
-        "Tiers are **recognition milestones** — they mark how far your trust has grown, or a badge your community gave you. A tier gives no credit: your **credit line** (how far below zero you can spend) grows with the value you trade and what your community gives you; the tiers are just the signposts along the way."
+        "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each tier is charged at that tier's rate."
       ],
       "web": [
         "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each tier is charged at that tier's rate."

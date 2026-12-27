@@ -204,29 +204,11 @@ describe('the 24 copies name the sheet and the marks in their own words', () => 
     });
 });
 
-// Fix round 1, finding 2: the phone's Trust & Tiers ⓘ says how a line opens before any trade. It lists no preset
-// figures (an owner vouches 200 or 500 too) and names the other two ways: a member's credit-line gift and the known floor.
-describe("the phone's Trust & Tiers lines name every way a line opens before a trade", () => {
-    const file = join(ROOT, 'apps/native/components/info-content/TrustInfoModal.tsx');
-    const lines = wordsLiterals(file).filter((s) => /^Your credit line (stays|opens)/.test(s));
-
-    it('both lines name a vouch, a credit-line gift and the known floor, and no vouch figures', () => {
-        expect(lines).toHaveLength(2);
-        for (const s of lines) {
-            expect(s, s).toContain('someone vouches for you');
-            expect(s, s).toContain('a member gives you part of the credit line someone gave them');
-            expect(s, s).toContain('(the known floor)');
-            expect(s, s).not.toMatch(/\b(25|50|75|100|200|500)\b/);
-        }
-        expect(readFileSync(file, 'utf8')).not.toContain('25, 50, 75 or 100 Beans');
-    });
-
-    it.each(LANGS)('%s: the phone catalog has both lines, the first keeping {line}', (lang) => {
-        const words = catalog('apps/native/words', lang);
-        for (const s of lines) {
-            expect(typeof words[s], `${lang}: ${s}`).toBe('string');
-            if (s.includes('{line}')) expect(words[s] as string).toContain('{line}');
-        }
+// The phone's four long money explainers are gone (money words MW7; Marty, 27 Dec 2026). Their ⓘ opens the one credit sheet
+// (above) or a guide page. Trust & Tiers, whose lines this file held to every way a line opens, is one of the four.
+describe('the phone has no long money explainer of its own', () => {
+    it.each(['Balance', 'Circulation', 'Deals', 'Trust'])('no %sInfoModal', (name) => {
+        expect(existsSync(join(ROOT, `apps/native/components/info-content/${name}InfoModal.tsx`))).toBe(false);
     });
 });
 

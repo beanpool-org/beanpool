@@ -42,7 +42,12 @@ export const WELCOME_TILE_WORDS = {
 
 /** Which picture a tile line wears (the app maps it to an icon it bundles): give and take, the scales, zero, people. */
 export type WelcomeTileIcon = 'swap' | 'scale' | 'zero' | 'meet' | 'none';
-export interface WelcomeTileLine { icon: WelcomeTileIcon; text: string }
+export interface WelcomeTileLine {
+    icon: WelcomeTileIcon;
+    text: string;
+    /** The Beans line: the whole of it is a door to How Beans work (money-words `howBeansCard`), drawn with a "›". */
+    opensHowBeans?: true;
+}
 
 /**
  * The tile's lines, in the member's language. Where Beans are on: offer first, the hour's rate, zero is good (the rate is
@@ -61,7 +66,7 @@ export function welcomeTileLines(where: { profile: string; beans: boolean }): We
     if (!where.beans) return [offer];
     return [
         offer,
-        { icon: 'scale', text: t(WELCOME_TILE_WORDS.beans, { n: Math.round(PROTOCOL_CONSTANTS.REFERENCE_RATE / 100) }) },
+        { icon: 'scale', text: t(WELCOME_TILE_WORDS.beans, { n: Math.round(PROTOCOL_CONSTANTS.REFERENCE_RATE / 100) }), opensHowBeans: true },
         { icon: 'zero', text: t(WELCOME_TILE_WORDS.zero) },
     ];
 }

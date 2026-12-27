@@ -1030,7 +1030,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                                         }}
                                                         className="flex-1 min-w-0 py-2.5 px-3 rounded-xl text-xs font-bold bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on border-none cursor-pointer transition-colors shadow-sm break-words"
                                                     >
-                                                        {t('🧭 More accurate')}
+                                                        {t('🎯 More accurate')}
                                                     </button>
                                                 )}
                                                 <button
@@ -1118,7 +1118,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                         <span className="text-xl">✨</span>
                                         <div className="flex-1">
                                             <div className="text-[15px] font-bold">{t('Re-run Setup')}</div>
-                                            <div className="text-xs font-normal text-nature-500 dark:text-nature-300">{t('Update your name & photo, and how BeanPool works')}</div>
+                                            <div className="text-xs font-normal text-nature-500 dark:text-nature-300">{t('Update your name & photo')}</div>
                                         </div>
                                         <span className="text-nature-400 dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
                                     </button>
@@ -2300,7 +2300,7 @@ export function BeanPoolSettingsGroup({ onHelp, onSuggest, feedbackLive = FEEDBA
                     data-testid="settings-how-this-community-works"
                     aria-label={t(COMMUNITY_SHAPE_CARD_WORDS.title)}
                 >
-                    <span className="text-xl" aria-hidden="true">🧭</span>
+                    <span className="text-xl" aria-hidden="true">📜</span>
                     <span className="flex-1 min-w-0">
                         <span className="block">{t(COMMUNITY_SHAPE_CARD_WORDS.title)}</span>
                         <span className="block text-xs font-normal text-nature-600 dark:text-nature-300">

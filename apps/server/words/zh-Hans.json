@@ -876,9 +876,6 @@
   "Your community's owners changed how it works: any member can invite people again.": "你社区的所有者更改了它的运作方式：任何成员又可以邀请他人了。",
   "Your community's owners changed how it works: community votes are off; the moderators look after things.": "你社区的所有者更改了它的运作方式：社区投票已关闭；由版主负责处理事务。",
   "Your community's owners changed how it works: community votes are on.": "你社区的所有者更改了它的运作方式：社区投票已开启。",
-  "Your community's owners changed how it works: confirmed members can owe up to {floor} Beans now (the known floor).": "你社区的所有者更改了它的运作方式：已确认成员现在最多可欠 {floor} 颗豆子（已知底线）。",
-  "Your community's owners changed how it works: confirmed members no longer have a known floor, and go back to the credit they have earned.": "你社区的所有者更改了它的运作方式：已确认成员不再有已知底线，恢复为他们已赚取的信用额度。",
-  "Your community's owners changed how it works: confirmed members' known floor is now {floor} Beans.": "你社区的所有者更改了它的运作方式：已确认成员的已知底线现在是 {floor} 颗豆子。",
   "Your community's owners changed how it works: every message now arrives straight away.": "你社区的所有者更改了它的运作方式：现在每条消息都直接送达。",
   "Your community's owners changed how it works: new accounts have limits for their first days.": "你社区的所有者更改了它的运作方式：新账户头几天有额度限制。",
   "Your community's owners changed how it works: new accounts no longer have limits for their first days.": "你社区的所有者更改了它的运作方式：新账户头几天不再有额度限制。",
@@ -1559,5 +1556,12 @@
   "A group notice comes from its group's host, which signs it.": "群组通知来自其群组的主机，并由其签名。",
   "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
     "other": "{name} 和另外 {n} 人给了你 {beans} 豆子的信用额度"
-  }
+  },
+  "Your community's owners changed how it works: confirmed members get a credit line of {floor} Bean now.|Your community's owners changed how it works: confirmed members get a credit line of {floor} Beans now.": {
+    "other": "你社区的所有者更改了它的运作方式：已确认成员现在可获得 {floor} 颗豆子的信用额度。"
+  },
+  "Your community's owners changed how it works: confirmed members' credit line is now {floor} Bean.|Your community's owners changed how it works: confirmed members' credit line is now {floor} Beans.": {
+    "other": "你社区的所有者更改了它的运作方式：已确认成员的信用额度现为 {floor} 颗豆子。"
+  },
+  "Your community's owners changed how it works: confirmed members no longer get that credit line, and go back to the credit they have earned.": "你社区的所有者更改了它的运作方式：已确认成员不再获得该信用额度，恢复为他们已赚取的信用额度。"
 }

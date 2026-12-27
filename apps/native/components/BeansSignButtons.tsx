@@ -39,10 +39,10 @@ export function BeansSignButtons({ colors = lightColors, make = shareBeansSign }
         <View style={s.block} testID="beans-sign">
             <Text style={s.heading} accessibilityRole="header">{t(W.heading)}</Text>
             <Pressable style={[s.btn, busy && s.disabled]} onPress={() => run('a4')} disabled={busy} accessibilityRole="button" accessibilityLabel={a4Label} testID="beans-sign-a4">
-                <Text style={s.btnText}>🪟 {a4Label}</Text>
+                <Text style={s.btnText}>🖼️ {a4Label}</Text>
             </Pressable>
             <Pressable style={[s.btn, busy && s.disabled]} onPress={() => run('a6')} disabled={busy} accessibilityRole="button" accessibilityLabel={a6Label} testID="beans-sign-a6">
-                <Text style={s.btnText}>🧺 {a6Label}</Text>
+                <Text style={s.btnText}>🏷️ {a6Label}</Text>
             </Pressable>
         </View>
     );
@@ -67,7 +67,7 @@ function make(colors: AppColors) {
             backgroundColor: colors.surface.card, borderColor: colors.border.default, borderWidth: 1, borderRadius: 10,
             paddingHorizontal: 14, paddingVertical: 10,
         },
-        btnText: { flexShrink: 1, color: colors.text.heading, fontSize: 15, fontWeight: '600', textAlign: 'center' },
+        btnText: { alignSelf: 'stretch', flexShrink: 1, color: colors.text.heading, fontSize: 15, fontWeight: '600', textAlign: 'center' },
         disabled: { opacity: 0.5 },
     });
 }

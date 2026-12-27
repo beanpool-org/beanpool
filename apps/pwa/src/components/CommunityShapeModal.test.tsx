@@ -73,7 +73,7 @@ describe('CommunityShapeModal', () => {
             stubRule({ known: true, knownFloor: 100000, debtLinePct: 50, quietDays: 60, debtLineFrom: null, quietDaysFrom: null });
             render(<CommunityShapeModal isOpen={true} onClose={vi.fn()} features={{ ...FULL_FEATURES, debtLinePct: 50, quietDays: 60 }} />);
             const line = screen.getByText(SOURCE);
-            expect(line.previousElementSibling?.textContent).toMatch(/\(the known floor\)/);
+            expect(line.previousElementSibling?.textContent).toMatch(/get a credit line of 1,000 Beans\./);
             expect(screen.getByRole('dialog').querySelector('input')).toBeNull();
             expect(screen.getAllByRole('button').map(b => b.getAttribute('data-testid'))).toEqual(['community-shape-close', 'community-shape-read-more']);
         });

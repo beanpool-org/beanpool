@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, Pressable, ScrollView, TextInput, ActivityIndicator, Share, Linking, Platform, AppState, Modal, RefreshControl } from 'react-native';
+import { View, Text, StyleSheet, Pressable, ScrollView, TextInput, ActivityIndicator, Share, Linking, Platform, AppState, Modal, RefreshControl, Image } from 'react-native';
 import { Alert } from '../../utils/keyboard-alert';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import type { KeyboardAwareScrollViewRef } from 'react-native-keyboard-controller';
@@ -219,6 +219,7 @@ export default function SettingsScreen() {
             justifyContent: 'center', alignItems: 'center', marginRight: 12,
         },
         menuIcon: { fontSize: 18 },
+        menuBeanIcon: { width: 20, height: 20, resizeMode: 'contain' },
         menuText: { fontSize: 15, fontWeight: '600', color: colors.text.body },
         menuSub: { fontSize: 12, color: colors.text.muted, marginTop: 1 },
         // The text column of a row that ends in a switch (every `toggle` row): it takes the room the switch leaves and its
@@ -2108,7 +2109,7 @@ export default function SettingsScreen() {
                                 accessibilityLabel={howThisCommunityWorksLabelWords()}
                                 testID="settings-how-this-community-works"
                             >
-                                <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🧭</Text></View>
+                                <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>📜</Text></View>
                                 <View style={{ flex: 1 }}>
                                     <Text style={styles.menuText}>{howThisCommunityWorksLabelWords()}</Text>
                                     <Text style={styles.menuSub}>{howThisCommunityWorksSubtitleWords()}</Text>
@@ -2124,7 +2125,7 @@ export default function SettingsScreen() {
                         <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>✨</Text></View>
                         <View style={{ flex: 1 }}>
                             <Text style={styles.menuText}>{t("Re-run Setup")}</Text>
-                            <Text style={styles.menuSub}>{t("Update your name & photo, and how BeanPool works")}</Text>
+                            <Text style={styles.menuSub}>{t("Update your name & photo")}</Text>
                         </View>
                         <Text style={styles.menuChevron}>›</Text>
                     </Pressable>
@@ -2368,7 +2369,7 @@ export default function SettingsScreen() {
                         const last = i === all.length - 1 ? styles.menuBtnLast : null;
                         if (entry === 'help') return (
                             <Pressable key={entry} style={[styles.menuBtn, last]} onPress={() => router.push('/beanpool')} accessibilityRole="button" accessibilityLabel={t("BeanPool: help and how it works")}>
-                                <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🫘</Text></View>
+                                <View style={styles.menuIconWrap}><Image source={require('../../assets/images/bean.png')} style={styles.menuBeanIcon} /></View>
                                 <View style={{ flex: 1 }}>
                                     <Text style={styles.menuText}>{t("Help & how it works")}</Text>
                                     <Text style={styles.menuSub}>{t("How to use every part of the app, the rules, questions")}</Text>
@@ -2436,7 +2437,7 @@ export default function SettingsScreen() {
                     )}
                     {outsideMessagesOn(nodeProfile?.features) && (
                         <Pressable style={styles.menuBtn} onPress={() => router.push('/address-card')} accessibilityRole="button" testID="settings-address-card">
-                            <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🪪</Text></View>
+                            <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>📨</Text></View>
                             <View style={styles.menuTextBesideSwitch}>
                                 <Text style={styles.menuText}>{t('My address card')}</Text>
                                 <Text style={styles.menuSub}>{t('Who in other communities can send you a message request')}</Text>

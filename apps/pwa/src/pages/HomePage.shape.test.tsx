@@ -2,7 +2,7 @@
  * Tests for the community shape summary line and modal on HomePage (design §4, slice S5).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { within, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { HomeAnswer } from '../lib/home-cards';
 import type { BeanPoolIdentity } from '../lib/identity';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
@@ -97,14 +97,15 @@ describe('HomePage community shape line and modal (S5)', () => {
         });
 
         const summaryBtn = screen.getByTestId('home-community-shape-summary');
-        expect(summaryBtn).toHaveTextContent('How it works: any member invites · Beans on · votes on · requests to join on');
+        expect(summaryBtn).toHaveTextContent('How this community works');
+        expect(summaryBtn).toHaveTextContent('Who can join, Beans, decisions');
 
         // Click summary opens modal
         fireEvent.click(summaryBtn);
 
         const modal = screen.getByTestId('community-shape-modal');
         expect(modal).toBeInTheDocument();
-        expect(screen.getByText('How this community works')).toBeInTheDocument();
+        expect(within(modal).getByText('How this community works')).toBeInTheDocument();
         expect(screen.getByText('Confirmed members')).toBeInTheDocument();
 
         // Click Read more in guide
@@ -123,7 +124,7 @@ describe('HomePage community shape line and modal (S5)', () => {
         render(<HomePage identity={ME} onNavigate={() => {}} onSeeWords={() => {}} />);
         fireEvent.click(await screen.findByTestId('home-community-shape-summary'));
         expect(screen.getByTestId('community-shape-modal').textContent)
-            .toContain("(the known floor)People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded. The admins also keep a list of confirmed members who owe more than half their credit line, or are in debit and haven't made a sale for 60 days.");
+            .toContain("get a credit line of 1,000 Beans.People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded. The admins also keep a list of confirmed members who owe more than half their credit line, or are in debit and haven't made a sale for 60 days.");
     });
 
     it('says who decides a removal, from beside the features a member\'s Home says (removal jury J3)', async () => {

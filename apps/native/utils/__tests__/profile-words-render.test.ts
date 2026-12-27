@@ -390,7 +390,7 @@ describe('the member\'s own profile in the pseudo-locale', () => {
         expect(host.textContent).toContain(xx(ARCHETYPES.weaver.name));
         expect(host.textContent).toContain(xx(ARCHETYPES.weaver.superpowers[0]));
         expect(host.textContent).toContain(xx('How you work best:'));
-        expect(host.textContent).toContain(xx('🧭 More accurate'));
+        expect(host.textContent).toContain(xx('🎯 More accurate'));
         expect(host.textContent).toContain(xx('🔄 Retake'));
         expect(host.textContent).toContain(xx('No active listings.'));
         expect(bypassing(host, [...MEMBERS], said())).toEqual([]);

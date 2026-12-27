@@ -188,16 +188,16 @@ export function DecideSection({
         const name = item.subject?.slice(0, 8) || t('a member');
         return (
             <>
-                {proposedBy && <p className="text-xs text-nature-400" data-testid="removal-proposed-by">{proposedBy}</p>}
+                {proposedBy && <p className="text-xs text-text-muted" data-testid="removal-proposed-by">{proposedBy}</p>}
                 {takenDown && (
-                    <p className="text-sm text-amber-200 leading-relaxed break-words" data-testid="removal-reply-taken-down">
+                    <p className="text-sm text-bp-ink-warning dark:text-amber-200 leading-relaxed break-words" data-testid="removal-reply-taken-down">
                         {replyTakenDownLine(item.params, name, mine, item.replyHiddenReason)}
                     </p>
                 )}
                 {item.subjectReply && !editing && (
                     <div className="bg-sky-500/10 border border-sky-500/30 rounded-xl p-3 space-y-1" data-testid="removal-reply">
-                        <div className="text-xs font-bold text-sky-200">{replyHeading(item.params, name, mine)}</div>
-                        <p className="text-sm text-nature-200 whitespace-pre-wrap break-words">{item.subjectReply}</p>
+                        <div className="text-xs font-bold text-bp-ink-info dark:text-sky-200">{replyHeading(item.params, name, mine)}</div>
+                        <p className="text-sm text-text-secondary whitespace-pre-wrap break-words">{item.subjectReply}</p>
                         {mine && open && (
                             <button
                                 type="button"
@@ -205,7 +205,7 @@ export function DecideSection({
                                     setReplyDrafts(prev => ({ ...prev, [item.id]: item.subjectReply ?? '' }));
                                     setReplyEditing(prev => ({ ...prev, [item.id]: true }));
                                 }}
-                                className="text-xs font-bold text-sky-300 underline min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded"
+                                className="text-xs font-bold text-bp-ink-info dark:text-sky-300 underline min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded"
                             >
                                 {t('Change your reply')}
                             </button>
@@ -214,17 +214,17 @@ export function DecideSection({
                 )}
                 {editing && (
                     <div className="bg-sky-500/10 border border-sky-500/30 rounded-xl p-3 space-y-2" data-testid="removal-reply-form">
-                        <label htmlFor={`removal-reply-${item.id}`} className="block text-xs font-bold text-sky-200">
+                        <label htmlFor={`removal-reply-${item.id}`} className="block text-xs font-bold text-bp-ink-info dark:text-sky-200">
                             {item.subjectReply ? t('Change your reply') : t('Reply to this case')}
                         </label>
-                        <p className="text-xs text-nature-300">{t('Everyone who reads this vote sees your reply beside the case.')}</p>
+                        <p className="text-xs text-text-secondary dark:text-nature-300">{t('Everyone who reads this vote sees your reply beside the case.')}</p>
                         <textarea
                             id={`removal-reply-${item.id}`}
                             value={draft}
                             maxLength={1000}
                             rows={4}
                             onChange={(e) => setReplyDrafts(prev => ({ ...prev, [item.id]: e.target.value }))}
-                            className="w-full rounded-xl bg-nature-950 border border-nature-700 text-sm text-white p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                            className="w-full rounded-xl bg-white dark:bg-nature-950 border border-border-input dark:border-nature-700 text-sm text-text-primary dark:text-white p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
                         />
                         <div className="flex flex-wrap items-center gap-2">
                             <button
@@ -239,7 +239,7 @@ export function DecideSection({
                                 <button
                                     type="button"
                                     onClick={() => setReplyEditing(prev => ({ ...prev, [item.id]: false }))}
-                                    className="py-2.5 px-4 rounded-xl bg-nature-800 text-nature-200 font-semibold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                                    className="py-2.5 px-4 rounded-xl bg-nature-200 dark:bg-nature-800 text-text-secondary font-semibold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                                 >
                                     {t('Cancel')}
                                 </button>
@@ -249,14 +249,14 @@ export function DecideSection({
                 )}
                 {mine && item.proposer?.kind !== 'password' && (
                     reportedCases[item.id] ? (
-                        <p className="text-xs font-semibold text-emerald-300" data-testid="removal-case-reported">
+                        <p className="text-xs font-semibold text-bp-ink-success dark:text-emerald-300" data-testid="removal-case-reported">
                             {t('Reported. The admins and owners will look at it.')}
                         </p>
                     ) : (
                         <button
                             type="button"
                             onClick={() => handleReportCase(item)}
-                            className="text-xs font-semibold text-red-300 underline min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 rounded"
+                            className="text-xs font-semibold text-bp-ink-danger underline min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 rounded"
                             data-testid="removal-case-report"
                         >
                             {t('Report this case as false')}
@@ -304,7 +304,7 @@ export function DecideSection({
                     className={`flex-1 min-w-0 py-2.5 px-1.5 rounded-xl border text-sm font-bold flex flex-wrap items-center justify-center gap-1 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
                         activeView === 'open'
                             ? 'bg-emerald-50 dark:bg-emerald-500/20 border-emerald-500 text-emerald-800 dark:text-emerald-300 shadow-sm'
-                            : 'bg-nature-900 border-nature-800 text-nature-400 hover:border-nature-700'
+                            : 'bg-white dark:bg-nature-900 border-border-primary text-text-muted hover:border-nature-300 dark:hover:border-nature-700'
                     }`}
                 >
                     {/* A longer language wraps inside the tab rather than pushing the other tab off a 320 px screen. The words start
@@ -327,7 +327,7 @@ export function DecideSection({
                     className={`flex-1 min-w-0 py-2.5 px-1.5 rounded-xl border text-sm font-bold flex items-center justify-center gap-1 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
                         activeView === 'history'
                             ? 'bg-emerald-50 dark:bg-emerald-500/20 border-emerald-500 text-emerald-800 dark:text-emerald-300 shadow-sm'
-                            : 'bg-nature-900 border-nature-800 text-nature-400 hover:border-nature-700'
+                            : 'bg-white dark:bg-nature-900 border-border-primary text-text-muted hover:border-nature-300 dark:hover:border-nature-700'
                     }`}
                 >
                     <span className="min-w-0 break-words text-center"><span aria-hidden="true">📜 </span>{t('Decisions History')}</span>
@@ -338,22 +338,22 @@ export function DecideSection({
             {activeView === 'open' && (
                 <div role="tabpanel" id="panel-open-decisions" aria-labelledby="tab-open-decisions" className="space-y-4">
                     {/* Propose Action Banner */}
-                    <div className="bg-nature-900 border border-nature-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+                    <div className="bg-white dark:bg-nature-900 border border-border-primary rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
                         <div>
                             <div className="flex items-center gap-2">
-                                <h3 className="text-white font-bold text-base"><span aria-hidden="true">🌱 </span>{t('Propose Community Action')}</h3>
-                                <span className="text-xs text-nature-400 font-medium">{t('No bond required')}</span>
+                                <h3 className="text-text-primary dark:text-white font-bold text-base"><span aria-hidden="true">🌱 </span>{t('Propose Community Action')}</h3>
+                                <span className="text-xs text-text-muted font-medium">{t('No bond required')}</span>
                             </div>
-                            <p className="text-nature-400 text-xs sm:text-sm mt-1 max-w-xl">
+                            <p className="text-text-muted text-xs sm:text-sm mt-1 max-w-xl">
                                 {t('Binding decisions execute automatically upon passing (§3.7). Open to members who have completed a trade, and to node admins.')}
                             </p>
                             {!preview && !canPropose && (
-                                <p className="text-amber-400 text-xs font-semibold mt-1">
+                                <p className="text-bp-ink-warning text-xs font-semibold mt-1">
                                     <span aria-hidden="true">⚠️ </span>{t('You can propose once you have completed a trade.')}
                                 </p>
                             )}
                             {!preview && canPropose && hasOpenDecision && (
-                                <p className="text-sky-400 text-xs font-semibold mt-1">
+                                <p className="text-bp-ink-info dark:text-sky-400 text-xs font-semibold mt-1">
                                     <span aria-hidden="true">ℹ️ </span>{t('You already have an open decision (limit 1 open per author).')}
                                 </p>
                             )}
@@ -369,7 +369,7 @@ export function DecideSection({
                                 className={`w-full sm:w-auto py-2.5 px-5 rounded-xl font-bold text-sm shadow-md transition-all active:scale-95 break-words sm:whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
                                     canPropose && !hasOpenDecision
                                         ? 'bg-bp-sage-fill hover:bg-bp-sage-hover text-bp-sage-on'
-                                        : 'bg-nature-800 text-nature-500 cursor-not-allowed border border-nature-700/50'
+                                        : 'bg-nature-100 dark:bg-nature-800 text-text-muted dark:text-nature-500 cursor-not-allowed border border-border-primary dark:border-nature-700/50'
                                 }`}
                             >
                                 {t('+ Propose Decision')}
@@ -379,9 +379,9 @@ export function DecideSection({
 
                     {/* Decisions List */}
                     {openDecisions.length === 0 ? (
-                        readFailed ? null : <div className="bg-nature-900 border border-nature-800 rounded-2xl p-8 text-center text-nature-400 flex flex-col items-center gap-2">
+                        readFailed ? null : <div className="bg-white dark:bg-nature-900 border border-border-primary rounded-2xl p-8 text-center text-text-muted flex flex-col items-center gap-2">
                             <span className="text-4xl opacity-40" aria-hidden="true">🗳️</span>
-                            <div className="text-white font-bold text-base mt-2">{t('No open decisions right now')}</div>
+                            <div className="text-text-primary dark:text-white font-bold text-base mt-2">{t('No open decisions right now')}</div>
                             <div className="text-sm max-w-md">
                                 {t('Decisions appear here when members propose community actions. Propose one or check back later.')}
                             </div>
@@ -446,23 +446,23 @@ export function DecideSection({
                                 return (
                                     <div
                                         key={item.id}
-                                        className="bg-nature-900 border border-nature-800 rounded-2xl p-5 shadow-sm space-y-3"
+                                        className="bg-white dark:bg-nature-900 border border-border-primary rounded-2xl p-5 shadow-sm space-y-3"
                                         data-testid={preview ? 'sample-decision' : undefined}
                                     >
                                         {/* Card Header: Touches, Effect, Franchise, Time Left */}
                                         <div className="flex flex-wrap items-center justify-between gap-2">
                                             <div className="flex flex-wrap items-center gap-2">
-                                                <span className="bg-emerald-500/20 text-emerald-400 text-xs font-bold px-2.5 py-1 rounded-lg uppercase tracking-wider">
+                                                <span className="bg-bp-chip-ok-tint text-bp-chip-ok-ink dark:bg-emerald-500/20 dark:text-emerald-300 text-xs font-bold px-2.5 py-1 rounded-lg uppercase tracking-wider">
                                                     {touchesWords(item.touches)}
                                                 </span>
-                                                <span className="bg-nature-800 text-nature-300 text-xs font-semibold px-2.5 py-1 rounded-lg border border-nature-700/60">
+                                                <span className="bg-bp-chip-quiet-tint text-bp-chip-quiet-ink text-xs font-semibold px-2.5 py-1 rounded-lg border border-transparent dark:border-nature-700/60">
                                                     {formatEffectLabel(item.effect)}
                                                 </span>
-                                                <span className="bg-nature-800 text-nature-300 text-xs font-semibold px-2.5 py-1 rounded-lg border border-nature-700/60">
+                                                <span className="bg-bp-chip-quiet-tint text-bp-chip-quiet-ink text-xs font-semibold px-2.5 py-1 rounded-lg border border-transparent dark:border-nature-700/60">
                                                     {item.franchise === 'quadratic_trade' ? t('Quadratic on Trade') : t('1 Member 1 Vote')}
                                                 </span>
                                             </div>
-                                            <div className="flex items-center gap-1.5 bg-amber-500/15 text-amber-300 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-500/20">
+                                            <div className="flex items-center gap-1.5 bg-bp-chip-warn-tint text-bp-chip-warn-ink dark:bg-amber-500/15 dark:text-amber-300 text-xs font-bold px-2.5 py-1 rounded-lg border border-transparent dark:border-amber-500/20">
                                                 <span aria-hidden="true">⏱️</span>
                                                 <span>{decisionTimeLeft(item.closesAt)}</span>
                                             </div>
@@ -470,15 +470,15 @@ export function DecideSection({
 
                                         {/* Title & Description; a case an admin hid as false, in its place (Amendment A point 4) */}
                                         <div>
-                                            <h4 className="text-white font-extrabold text-lg tracking-tight">
+                                            <h4 className="text-text-primary dark:text-white font-extrabold text-lg tracking-tight">
                                                 {decisionShownWords(item).title}
                                             </h4>
                                             {item.caseHiddenAt ? (
-                                                <p className="text-amber-200 text-sm mt-1 leading-relaxed" data-testid="removal-case-hidden">
+                                                <p className="text-bp-ink-warning dark:text-amber-200 text-sm mt-1 leading-relaxed" data-testid="removal-case-hidden">
                                                     {caseHiddenLine(item.caseHiddenReason)}
                                                 </p>
                                             ) : (
-                                                <p className="text-nature-300 text-sm mt-1 leading-relaxed">
+                                                <p className="text-text-secondary dark:text-nature-300 text-sm mt-1 leading-relaxed">
                                                     {decisionShownWords(item).description}
                                                 </p>
                                             )}
@@ -487,10 +487,10 @@ export function DecideSection({
                                         {/* Emergency suspension: the node opened this vote when an admin suspended someone (answer L) */}
                                         {item.effect === 'keep_suspension' && (
                                             <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 my-2 space-y-1" data-testid="keep-suspension-box">
-                                                <div className="text-sm font-bold text-amber-200">
+                                                <div className="text-sm font-bold text-bp-ink-warning dark:text-amber-200">
                                                     {keepSuspensionHeadline(item.params, item.subject?.slice(0, 8) || t('a member'))}
                                                 </div>
-                                                <div className="text-xs text-nature-300">
+                                                <div className="text-xs text-text-secondary dark:text-nature-300">
                                                     {t("Vote Yes to keep it. If this vote doesn't pass, the suspension lifts by itself.")}
                                                 </div>
                                             </div>
@@ -499,23 +499,23 @@ export function DecideSection({
                                         {/* A pause's own vote: the node opened it when an admin paused someone (removal by vote S2) */}
                                         {isPauseVote(item) && (
                                             <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 my-2 space-y-1" data-testid="pause-vote-box">
-                                                <div className="text-sm font-bold text-amber-200">
+                                                <div className="text-sm font-bold text-bp-ink-warning dark:text-amber-200">
                                                     {pauseVoteHeadline(item.params, item.subject?.slice(0, 8) || t('a member'), item.proposer)}
                                                 </div>
                                                 {/* A second pause within 30 days of a vote that didn't remove them (removal by vote S4) */}
                                                 {secondPauseLine(item.params) && (
-                                                    <div className="text-sm font-bold text-amber-200" data-testid="second-pause-line">
+                                                    <div className="text-sm font-bold text-bp-ink-warning dark:text-amber-200" data-testid="second-pause-line">
                                                         {secondPauseLine(item.params)}
                                                     </div>
                                                 )}
                                                 {pauseVoteBody(item.params, item.subject?.slice(0, 8) || t('a member'), tally) && (
-                                                    <div className="text-xs text-nature-300">
+                                                    <div className="text-xs text-text-secondary dark:text-nature-300">
                                                         {pauseVoteBody(item.params, item.subject?.slice(0, 8) || t('a member'), tally)}
                                                     </div>
                                                 )}
                                                 {/* Too few can vote: the owner decides when it closes (removal by vote S6) */}
                                                 {ownerDecisionLine(item, tally, item.subject?.slice(0, 8) || t('a member')) && (
-                                                    <div className="text-sm font-bold text-amber-200 break-words" data-testid="owner-decision-line">
+                                                    <div className="text-sm font-bold text-bp-ink-warning dark:text-amber-200 break-words" data-testid="owner-decision-line">
                                                         {ownerDecisionLine(item, tally, item.subject?.slice(0, 8) || t('a member'))}
                                                     </div>
                                                 )}
@@ -530,11 +530,11 @@ export function DecideSection({
                                                 className="bg-red-500/10 border border-red-500/30 rounded-xl p-3 my-2"
                                                 data-testid="removal-debt-write-off-box"
                                             >
-                                                <div className="text-xs font-bold text-red-400 uppercase tracking-wider mb-0.5">
+                                                <div className="text-xs font-bold text-bp-ink-danger uppercase tracking-wider mb-0.5">
                                                     {t('Mandatory Debt Disclosure (§3.8)')}
                                                 </div>
                                                 <div
-                                                    className="text-sm font-semibold text-red-200"
+                                                    className="text-sm font-semibold text-bp-ink-danger dark:text-red-200"
                                                     data-testid="removal-debt-write-off-line"
                                                 >
                                                     {debtWriteOffLine}
@@ -544,18 +544,18 @@ export function DecideSection({
 
                                         {/* Metrics: Quorum Progress and Tally; a jury's count of jurors, never a split */}
                                         {jury ? (
-                                            <div className="bg-nature-800/40 border border-nature-700/50 rounded-xl p-3.5 space-y-3">
+                                            <div className="bg-nature-100 dark:bg-nature-800/40 border border-border-primary dark:border-nature-700/50 rounded-xl p-3.5 space-y-3">
                                                 <JuryTurnoutBox decision={item} name={targetName} />
                                             </div>
                                         ) : (
-                                        <div className="bg-nature-800/40 border border-nature-700/50 rounded-xl p-3.5 space-y-3">
+                                        <div className="bg-nature-100 dark:bg-nature-800/40 border border-border-primary dark:border-nature-700/50 rounded-xl p-3.5 space-y-3">
                                             {/* Quorum */}
                                             <div>
                                                 <div className="flex justify-between text-xs font-semibold mb-1">
-                                                    <span className="text-nature-400">
+                                                    <span className="text-text-muted dark:text-nature-300">
                                                         {t('Turnout: {line}', { line: turnoutLine(tally) })}
                                                     </span>
-                                                    <span className={tally.quorumMet ? 'text-emerald-400' : 'text-nature-400'}>
+                                                    <span className={tally.quorumMet ? 'text-bp-ink-success' : 'text-text-muted dark:text-nature-300'}>
                                                         {tally.quorumMet ? t('Quorum Met ✅') : t('Pending Quorum')}
                                                     </span>
                                                 </div>
@@ -565,23 +565,23 @@ export function DecideSection({
                                                     aria-valuemin={0}
                                                     aria-valuemax={100}
                                                     aria-label={t('Quorum progress')}
-                                                    className="h-2 bg-nature-800 rounded-full overflow-hidden"
+                                                    className="h-2 bg-nature-200 dark:bg-nature-800 rounded-full overflow-hidden"
                                                 >
                                                     <div
-                                                        className={`h-full rounded-full transition-all duration-300 ${tally.quorumMet ? 'bg-emerald-500' : 'bg-sky-500'}`}
+                                                        className={`h-full rounded-full transition-all duration-300 ${tally.quorumMet ? 'bg-bp-commit-fill dark:bg-emerald-500' : 'bg-bp-ink-info dark:bg-sky-500'}`}
                                                         style={{ width: `${quorumPct}%` }}
                                                     />
                                                 </div>
-                                                <div className="text-xs text-nature-300 mt-1">{electorateLine(tally)}</div>
+                                                <div className="text-xs text-text-secondary dark:text-nature-300 mt-1">{electorateLine(tally)}</div>
                                             </div>
 
                                             {/* Tally & Support */}
                                             <div>
                                                 <div className="flex justify-between text-xs font-semibold mb-1">
-                                                    <span className="text-nature-300">
+                                                    <span className="text-text-secondary dark:text-nature-300">
                                                         {t('Tally: Yes {yes} ({pct}%) · No {no}', { yes: tally.yesWeight, pct: supportPct, no: tally.noWeight })}
                                                     </span>
-                                                    <span className="text-nature-400">
+                                                    <span className="text-text-muted dark:text-nature-300">
                                                         {t('Threshold required: {pct}%', { pct: thresholdPct })}
                                                     </span>
                                                 </div>
@@ -591,29 +591,29 @@ export function DecideSection({
                                                     aria-valuemin={0}
                                                     aria-valuemax={100}
                                                     aria-label={t('Support progress')}
-                                                    className="h-2 bg-nature-800 rounded-full overflow-hidden"
+                                                    className="h-2 bg-nature-200 dark:bg-nature-800 rounded-full overflow-hidden"
                                                 >
                                                     <div
-                                                        className={`h-full rounded-full transition-all duration-300 ${tally.passed ? 'bg-emerald-500' : 'bg-amber-500'}`}
+                                                        className={`h-full rounded-full transition-all duration-300 ${tally.passed ? 'bg-bp-commit-fill dark:bg-emerald-500' : 'bg-bp-ink-warning dark:bg-amber-500'}`}
                                                         style={{ width: `${supportPct}%` }}
                                                     />
                                                 </div>
-                                                {minYesLine(tally) && <div className="text-xs text-nature-300 mt-1" data-testid="min-yes-line">{minYesLine(tally)}</div>}
+                                                {minYesLine(tally) && <div className="text-xs text-text-secondary dark:text-nature-300 mt-1" data-testid="min-yes-line">{minYesLine(tally)}</div>}
                                             </div>
                                         </div>
                                         )}
 
                                         {/* Voting Action Section */}
-                                        <div className="pt-2 border-t border-nature-800 flex flex-col gap-2.5">
+                                        <div className="pt-2 border-t border-border-primary flex flex-col gap-2.5">
                                             {item.franchise === 'quadratic_trade' && (
-                                                <div className="flex items-center justify-between bg-nature-800/60 border border-nature-700/60 rounded-xl px-3 py-2 text-xs">
-                                                    <span className="text-nature-300 font-medium">
+                                                <div className="flex items-center justify-between bg-nature-100 dark:bg-nature-800/60 border border-border-primary dark:border-nature-700/60 rounded-xl px-3 py-2 text-xs">
+                                                    <span className="text-text-secondary dark:text-nature-300 font-medium">
                                                         <Sentence
                                                             text={t('Vote Count: {count} (Cost: {cost})')}
                                                             parts={{
-                                                                count: <strong className="text-white">{currentCount}</strong>,
+                                                                count: <strong className="text-text-primary dark:text-white">{currentCount}</strong>,
                                                                 // "1 credit" for one, "credits" for more; a language with more forms has them.
-                                                                cost: <strong className="text-emerald-400">{tn(currentCount * currentCount, '{n} credit', '{n} credits')}</strong>,
+                                                                cost: <strong className="text-bp-ink-success">{tn(currentCount * currentCount, '{n} credit', '{n} credits')}</strong>,
                                                             }}
                                                         />
                                                     </span>
@@ -624,7 +624,7 @@ export function DecideSection({
                                                                 ...prev,
                                                                 [item.id]: Math.max(1, startingVoteCount(prev[item.id], item.myVote) - 1),
                                                             }))}
-                                                            className="w-11 h-11 rounded-xl text-base bg-nature-700 text-white font-bold hover:bg-nature-600 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                                                            className="w-11 h-11 rounded-xl text-base bg-bg-card border border-border-input text-text-primary hover:bg-nature-200 dark:border-0 dark:bg-nature-700 dark:text-white dark:hover:bg-nature-600 font-bold flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                                                             aria-label={t('Decrease votes')}
                                                         >
                                                             -
@@ -635,7 +635,7 @@ export function DecideSection({
                                                                 ...prev,
                                                                 [item.id]: startingVoteCount(prev[item.id], item.myVote) + 1,
                                                             }))}
-                                                            className="w-11 h-11 rounded-xl text-base bg-nature-700 text-white font-bold hover:bg-nature-600 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                                                            className="w-11 h-11 rounded-xl text-base bg-bg-card border border-border-input text-text-primary hover:bg-nature-200 dark:border-0 dark:bg-nature-700 dark:text-white dark:hover:bg-nature-600 font-bold flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                                                             aria-label={t('Increase votes')}
                                                         >
                                                             +
@@ -645,14 +645,14 @@ export function DecideSection({
                                             )}
 
                                             {blocker && (
-                                                <p className="text-sm font-semibold text-amber-300" data-testid="pool-vote-blocker">{blocker}</p>
+                                                <p className="text-sm font-semibold text-bp-ink-warning dark:text-amber-300" data-testid="pool-vote-blocker">{blocker}</p>
                                             )}
                                             {!blocker && creditsLine && (
-                                                <p className="text-xs text-nature-400">{creditsLine}</p>
+                                                <p className="text-xs text-text-muted">{creditsLine}</p>
                                             )}
 
                                             {myVoteLine && (
-                                                <p className="text-sm font-bold text-emerald-300 flex items-center gap-1.5">
+                                                <p className="text-sm font-bold text-bp-ink-success dark:text-emerald-300 flex items-center gap-1.5">
                                                     <span aria-hidden="true">✓</span>
                                                     <span>{myVoteLine}</span>
                                                 </p>
@@ -665,7 +665,7 @@ export function DecideSection({
                                                 </div>
                                             ) : isOwnRemoval(item, identity?.publicKey) ? (
                                                 <>
-                                                    <p className="text-sm font-semibold text-amber-300" data-testid="own-removal-note">
+                                                    <p className="text-sm font-semibold text-bp-ink-warning dark:text-amber-300" data-testid="own-removal-note">
                                                         {t("This vote is about you, so you can't vote on it.")}
                                                     </p>
                                                     {jury && <JuryPanel decision={item} open me={identity?.publicKey} name={targetName} onRefresh={onRefresh} />}
@@ -675,7 +675,7 @@ export function DecideSection({
                                             ) : (
                                                 voteButtons
                                             )}
-                                            <p className="text-[11px] text-nature-500" data-testid="secret-ballot-note">
+                                            <p className="text-[11px] text-text-muted" data-testid="secret-ballot-note">
                                                 {preview ? t('Secret ballot: members see the totals, never who voted how.') : t('🔒 Secret ballot: members see the totals, never who voted how.')}
                                             </p>
                                         </div>
@@ -700,7 +700,7 @@ export function DecideSection({
                                 className={`py-1.5 px-3 rounded-xl text-xs font-bold border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
                                     historyFilter === f
                                         ? 'bg-bp-commit-fill text-bp-commit-on border-bp-commit-fill'
-                                        : 'bg-nature-900 text-nature-400 border-nature-800 hover:border-nature-700'
+                                        : 'bg-white dark:bg-nature-900 text-text-muted border-border-primary hover:border-nature-300 dark:hover:border-nature-700'
                                 }`}
                             >
                                 {upperCase(t(HISTORY_FILTER_WORDS[f]))}
@@ -709,9 +709,9 @@ export function DecideSection({
                     </div>
 
                     {filteredPastDecisions.length === 0 ? (
-                        readFailed ? null : <div className="bg-nature-900 border border-nature-800 rounded-2xl p-8 text-center text-nature-400">
+                        readFailed ? null : <div className="bg-white dark:bg-nature-900 border border-border-primary rounded-2xl p-8 text-center text-text-muted">
                             <span className="text-3xl opacity-40" aria-hidden="true">📜</span>
-                            <div className="text-white font-bold text-base mt-2">{t('No history records found')}</div>
+                            <div className="text-text-primary dark:text-white font-bold text-base mt-2">{t('No history records found')}</div>
                             <div className="text-sm mt-1">
                                 {t('Past decisions, tallies, and executed effect provenances will be listed here.')}
                             </div>
@@ -725,26 +725,26 @@ export function DecideSection({
                                 const juryTurnout = isJuryVote(item) ? juryTurnoutOf(tally) : null;
                                 const turnoutWords = juryTurnout ? juryTurnoutLine(juryTurnout) : turnoutLine(tally);
 
-                                let badgeColor = 'bg-red-500/20 text-red-300 border-red-500/40';
+                                let badgeColor = 'bg-bp-chip-danger-tint text-bp-chip-danger-ink border-transparent dark:bg-red-500/20 dark:text-red-300 dark:border-red-500/40';
                                 if (item.status === 'executed' || item.status === 'passed') {
-                                    badgeColor = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+                                    badgeColor = 'bg-bp-chip-ok-tint text-bp-chip-ok-ink border-transparent dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/40';
                                 } else if (item.status === 'execution_pending_grace') {
-                                    badgeColor = 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40';
+                                    badgeColor = 'bg-bp-chip-info-tint text-bp-chip-info-ink border-transparent dark:bg-indigo-500/20 dark:text-indigo-300 dark:border-indigo-500/40';
                                 } else if (item.status === 'execution_void' || item.status === 'admin_halted') {
-                                    badgeColor = 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+                                    badgeColor = 'bg-bp-chip-warn-tint text-bp-chip-warn-ink border-transparent dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/40';
                                 }
 
                                 return (
                                     <div
                                         key={item.id}
-                                        className="bg-nature-900 border border-nature-800 rounded-2xl p-5 shadow-sm space-y-3"
+                                        className="bg-white dark:bg-nature-900 border border-border-primary rounded-2xl p-5 shadow-sm space-y-3"
                                     >
                                         <div className="flex flex-wrap items-center justify-between gap-2">
                                             <div className="flex items-center gap-2">
-                                                <span className="bg-nature-800 text-nature-300 text-xs font-semibold px-2.5 py-1 rounded-lg border border-nature-700/60">
+                                                <span className="bg-bp-chip-quiet-tint text-bp-chip-quiet-ink text-xs font-semibold px-2.5 py-1 rounded-lg border border-transparent dark:border-nature-700/60">
                                                     {touchesWords(item.touches)}
                                                 </span>
-                                                <span className="bg-nature-800 text-nature-300 text-xs font-semibold px-2.5 py-1 rounded-lg border border-nature-700/60">
+                                                <span className="bg-bp-chip-quiet-tint text-bp-chip-quiet-ink text-xs font-semibold px-2.5 py-1 rounded-lg border border-transparent dark:border-nature-700/60">
                                                     {formatEffectLabel(item.effect)}
                                                 </span>
                                             </div>
@@ -754,15 +754,15 @@ export function DecideSection({
                                         </div>
 
                                         <div>
-                                            <h4 className="text-white font-extrabold text-base">
+                                            <h4 className="text-text-primary dark:text-white font-extrabold text-base">
                                                 {decisionShownWords(item).title}
                                             </h4>
                                             {item.caseHiddenAt ? (
-                                                <p className="text-amber-200 text-xs sm:text-sm mt-0.5 leading-relaxed" data-testid="removal-case-hidden">
+                                                <p className="text-bp-ink-warning dark:text-amber-200 text-xs sm:text-sm mt-0.5 leading-relaxed" data-testid="removal-case-hidden">
                                                     {caseHiddenLine(item.caseHiddenReason)}
                                                 </p>
                                             ) : (
-                                                <p className="text-nature-300 text-xs sm:text-sm mt-0.5 leading-relaxed">
+                                                <p className="text-text-secondary dark:text-nature-300 text-xs sm:text-sm mt-0.5 leading-relaxed">
                                                     {decisionShownWords(item).description}
                                                 </p>
                                             )}
@@ -771,7 +771,7 @@ export function DecideSection({
                                         {removalCaseParts(item, false)}
 
                                         {/* Final Tally */}
-                                        <div className="bg-nature-800/40 border border-nature-700/50 rounded-xl p-3 text-xs text-nature-300 flex justify-between items-center">
+                                        <div className="bg-nature-100 dark:bg-nature-800/40 border border-border-primary dark:border-nature-700/50 rounded-xl p-3 text-xs text-text-secondary dark:text-nature-300 flex justify-between items-center">
                                             <span>
                                                 {tally.quorumMet ? t('Turnout: {line} (Met ✅)', { line: turnoutWords }) : t('Turnout: {line} (Unmet ❌)', { line: turnoutWords })}
                                             </span>
@@ -791,50 +791,50 @@ export function DecideSection({
                                         )}
 
                                         {/* Who Authorised Each Executed Effect (§3.7, §3.8) */}
-                                        <div className="bg-nature-800/60 border border-nature-700/60 rounded-xl p-3 text-xs space-y-1">
-                                            <div className="text-xs font-bold uppercase tracking-wider text-nature-400">
+                                        <div className="bg-nature-100 dark:bg-nature-800/60 border border-border-primary dark:border-nature-700/60 rounded-xl p-3 text-xs space-y-1">
+                                            <div className="text-xs font-bold uppercase tracking-wider text-text-muted dark:text-nature-300">
                                                 {t('Authorisation & Provenance')}
                                             </div>
                                             {/* Too few could vote, and an owner decided it (removal by vote S6): not the community's vote */}
                                             {item.ownerDecisionCarriedAt && (
-                                                <div className="text-amber-300 font-semibold break-words" data-testid="owner-decision-line">
+                                                <div className="text-bp-ink-warning dark:text-amber-300 font-semibold break-words" data-testid="owner-decision-line">
                                                     {ownerDecisionLine(item, tally, item.subject?.slice(0, 8) || t('a member'))}
                                                 </div>
                                             )}
                                             {item.status === 'executed' && (
                                                 <>
                                                     {!item.ownerDecisionCarriedAt && (
-                                                        <div className="text-emerald-300 font-semibold">
+                                                        <div className="text-bp-ink-success dark:text-emerald-300 font-semibold">
                                                             {t('Authorised by: Community Vote ({ref})', { ref: `system:decision:${item.id.slice(0, 8)}` })}
                                                         </div>
                                                     )}
-                                                    <div className="text-nature-400 font-mono text-[11px]">
+                                                    <div className="text-text-muted dark:text-nature-300 font-mono text-[11px]">
                                                         {t('Provenance: {ref} · {reason}', { ref: `system:decision:${item.id}`, reason: item.executionReason || t('Executed successfully') })}
                                                     </div>
                                                 </>
                                             )}
                                             {item.status === 'admin_halted' && (
-                                                <div className="text-amber-300 font-semibold">
+                                                <div className="text-bp-ink-warning dark:text-amber-300 font-semibold">
                                                     {t('Halted by an admin — Reason: {reason}', { reason: item.adminHaltReason ?? '' })}
                                                 </div>
                                             )}
                                             {item.status === 'execution_pending_grace' && (
-                                                <div className="text-indigo-300 font-semibold">
+                                                <div className="text-bp-chip-info-ink dark:text-indigo-300 font-semibold">
                                                     {t('In 7-day Grace Window: Scheduled for removal on {date}', { date: formatDate(new Date(item.gracePeriodEndsAt!), 'day-month-year') })}
                                                 </div>
                                             )}
                                             {item.status === 'execution_void' && (
-                                                <div className="text-amber-300">
+                                                <div className="text-bp-ink-warning dark:text-amber-300">
                                                     {t('Void: {reason}', { reason: item.executionReason || t('Subject no longer exists or was pruned') })}
                                                 </div>
                                             )}
                                             {item.status === 'failed' && (
-                                                <div className="text-red-300">
+                                                <div className="text-bp-ink-danger">
                                                     {notExecutedLine(tally, item)}
                                                 </div>
                                             )}
                                             {item.status === 'unresolved' && (
-                                                <div className="text-nature-400">
+                                                <div className="text-text-muted dark:text-nature-300">
                                                     {t('Expired unresolved: Quorum not reached')}
                                                 </div>
                                             )}

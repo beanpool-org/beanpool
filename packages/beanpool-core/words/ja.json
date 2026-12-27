@@ -3877,10 +3877,13 @@
   "New lines in {n} of your groups|New lines in {n} of your groups": {
     "other": "参加中グループのうち{n}件に新着メッセージ"
   },
+  "Checking your other communities on this phone…": "この端末の他のコミュニティを確認中…",
   "{items} and {last}": "{items}および{last}",
   "your standby server needs attention": "スタンバイサーバーの対応が必要です",
   "this server has alerts: {n}": "このサーバーのアラート: {n}",
   "suggestions from your AI assistant to approve: {n}": "承認待ちのAIアシスタントからの提案: {n}",
+  "Holiday Mode": "お休みモード",
+  "Not deleted": "削除されませんでした",
   "An enterprise": "事業体",
   "Someone": "誰か",
   "A member or an enterprise": "メンバーまたは事業体",

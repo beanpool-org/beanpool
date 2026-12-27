@@ -4075,10 +4075,13 @@
     "one": "നിങ്ങളുടെ {n} ഗ്രൂപ്പിൽ പുതിയ വരികൾ",
     "other": "നിങ്ങളുടെ {n} ഗ്രൂപ്പുകളിൽ പുതിയ വരികൾ"
   },
+  "Checking your other communities on this phone…": "ഈ ഫോണിലെ നിങ്ങളുടെ മറ്റ് കമ്മ്യൂണിറ്റികൾ പരിശോധിക്കുന്നു…",
   "{items} and {last}": "{items}, {last} എന്നിവ",
   "your standby server needs attention": "നിങ്ങളുടെ സ്റ്റാൻഡ്‌ബൈ സെർവറിന് ശ്രദ്ധ ആവശ്യമുണ്ട്",
   "this server has alerts: {n}": "ഈ സെർവറിൽ മുന്നറിയിപ്പുകളുണ്ട്: {n}",
   "suggestions from your AI assistant to approve: {n}": "അംഗീകരിക്കാനുള്ള നിങ്ങളുടെ AI അസിസ്റ്റന്റിന്റെ നിർദ്ദേശങ്ങൾ: {n}",
+  "Holiday Mode": "അവധി മോഡ്",
+  "Not deleted": "ഇല്ലാതാക്കിയില്ല",
   "An enterprise": "ഒരു സംരംഭം",
   "Someone": "ആരോ",
   "A member or an enterprise": "ഒരു അംഗം അല്ലെങ്കിൽ ഒരു സംരംഭം",

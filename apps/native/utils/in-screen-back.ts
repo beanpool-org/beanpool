@@ -15,30 +15,35 @@ export type SettingsMode =
     | 'menu' | 'profile' | 'seed' | 'advanced' | 'signOut' | 'delete' | 'notifications' | 'diagnostics' | 'protection' | 'chatMemory' | 'copyProfile';
 
 /**
- * The sign-out sheet (settings.tsx `signOutStep`): not open, the sheet, or the question behind its quiet link. It stays open
- * under a page opened from it (the 12 words, a sign-in), so Back from there comes back to it.
+ * The way out that is open (settings.tsx `signOutStep`): none, the sign-out sheet, the question behind its quiet link, or
+ * the delete page. It stays open under a page opened from it (the 12 words, a sign-in), so Back from there comes back to it.
  */
-export type SignOutStep = 'closed' | 'sheet' | 'question';
+export type SignOutStep = 'closed' | 'sheet' | 'question' | 'delete';
 
 export type SettingsPlace = { mode: SettingsMode; signOutStep: SignOutStep };
 
 /**
- * One step back inside Settings, as its buttons go: the question to the sheet, the sheet to the list, a page opened from the
- * sheet to the sheet, any other page ("← Back", "Cancel", "← Back to Settings") to the list. The list itself: null.
+ * One step back inside Settings, as its buttons go: the question to the sheet, the sheet and the delete page to the list, a
+ * page opened from either to it, any other page ("← Back", "Cancel", "← Back to Settings") to the list. The list itself: null.
  */
 export function settingsBack({ mode, signOutStep }: SettingsPlace): SettingsPlace | null {
     if (mode === 'menu') return null;
+    if (signOutStep === 'delete') {
+        return mode === 'seed' || mode === 'protection' ? { mode: 'delete', signOutStep: 'delete' } : { mode: 'menu', signOutStep: 'closed' };
+    }
     const toSheet = mode === 'signOut' ? signOutStep === 'question' : signOutStep !== 'closed';
     return toSheet ? { mode: 'signOut', signOutStep: 'sheet' } : { mode: 'menu', signOutStep: 'closed' };
 }
 
 /**
- * The sign-out step once `mode` shows: kept on the sheet's own page and the two it opens (the 12 words, a sign-in), closed by
- * any other. The profile card is drawn above every page, so its Edit or photo leaves the sheet without its Cancel: left open,
- * Back from the next page went to the sheet and not to the list (deciding review of #3499).
+ * The step once `mode` shows: kept on the sheet's or the delete page's own page and on the two they open (the 12 words, a
+ * sign-in), closed by any other. The profile card is drawn above every page, so its Edit or photo leaves the sheet without
+ * its Cancel: left open, Back from the next page went to the sheet and not to the list (deciding review of #3499).
  */
 export function signOutStepOn(mode: SettingsMode, step: SignOutStep): SignOutStep {
-    return mode === 'signOut' || mode === 'seed' || mode === 'protection' ? step : 'closed';
+    if (mode === 'seed' || mode === 'protection') return step;
+    if (mode === 'delete') return step === 'delete' ? step : 'closed';
+    return mode === 'signOut' && step !== 'delete' ? step : 'closed';
 }
 
 /** Chat's Messages (app/(tabs)/chats.tsx `messagesFilter`): every chat, or the Message requests page opened from its row. */

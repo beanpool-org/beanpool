@@ -4079,10 +4079,13 @@
     "one": "Mensajes nuevos en {n} de tus grupos",
     "other": "Mensajes nuevos en {n} de tus grupos"
   },
+  "Checking your other communities on this phone…": "Comprobando tus otras comunidades en este teléfono…",
   "{items} and {last}": "{items} y {last}",
   "your standby server needs attention": "tu servidor de reserva necesita atención",
   "this server has alerts: {n}": "este servidor tiene alertas: {n}",
   "suggestions from your AI assistant to approve: {n}": "sugerencias de tu asistente de IA por aprobar: {n}",
+  "Holiday Mode": "Modo vacaciones",
+  "Not deleted": "No se eliminó",
   "An enterprise": "Un emprendimiento",
   "Someone": "Alguien",
   "A member or an enterprise": "Un miembro o un emprendimiento",

@@ -3877,10 +3877,13 @@
   "New lines in {n} of your groups|New lines in {n} of your groups": {
     "other": "你的 {n} 個群組中有新發言"
   },
+  "Checking your other communities on this phone…": "正在檢查此手機上的其他社群…",
   "{items} and {last}": "{items} 與 {last}",
   "your standby server needs attention": "你的備援伺服器需要處理",
   "this server has alerts: {n}": "此伺服器有警示：{n}",
   "suggestions from your AI assistant to approve: {n}": "等待核准的 AI 助理建議：{n}",
+  "Holiday Mode": "休假模式",
+  "Not deleted": "未刪除",
   "An enterprise": "一個在地事業",
   "Someone": "某人",
   "A member or an enterprise": "一位成員或一個在地事業",

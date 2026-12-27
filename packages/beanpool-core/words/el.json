@@ -4079,10 +4079,13 @@
     "one": "Νέες γραμμές σε {n} από τις ομάδες σας",
     "other": "Νέες γραμμές σε {n} από τις ομάδες σας"
   },
+  "Checking your other communities on this phone…": "Έλεγχος των άλλων κοινοτήτων σου σε αυτό το τηλέφωνο…",
   "{items} and {last}": "{items} και {last}",
   "your standby server needs attention": "ο εφεδρικός διακομιστής σας χρειάζεται προσοχή",
   "this server has alerts: {n}": "αυτός ο διακομιστής έχει ειδοποιήσεις: {n}",
   "suggestions from your AI assistant to approve: {n}": "προτάσεις του βοηθού τεχνητής νοημοσύνης σας προς έγκριση: {n}",
+  "Holiday Mode": "Λειτουργία διακοπών",
+  "Not deleted": "Δεν διαγράφηκε",
   "An enterprise": "Ένα εγχείρημα",
   "Someone": "Κάποιος",
   "A member or an enterprise": "Ένα μέλος ή ένα εγχείρημα",

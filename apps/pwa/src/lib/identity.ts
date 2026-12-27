@@ -251,6 +251,13 @@ export async function loadIdentityStrict(): Promise<BeanPoolIdentity | null> {
     }
 }
 
+/** Whose account this browser holds, for a page that is about one: that one, another (another tab signed it in), or none. */
+export type AccountHeld = 'same' | 'another' | 'none';
+
+export function heldAs(stored: BeanPoolIdentity | null | undefined, publicKey: string): AccountHeld {
+    return !stored?.publicKey ? 'none' : stored.publicKey === publicKey ? 'same' : 'another';
+}
+
 /**
  * The one way to read a user's recovery words. Mirrors `getMnemonic` in the native app
  * deliberately — the two clients show the same words in the same places, and a seam that
@@ -960,17 +967,30 @@ export async function checkIdentitySave(identity: BeanPoolIdentity, options: Sav
  * after the user asks for it to be destroyed. A pending join goes with it, sent or not: it holds a key and 12 words
  * too, and this is the member's own "delete everything on this device" (the one way past releaseSentPendingJoin). A
  * pending restore goes too, and so does a key an invite was sent with, for the same reason.
+ * `only` (a delete's yes, which can land late): only while this browser holds that account, read in the transaction that
+ * deletes, so an account another tab has signed in since keeps its key. Returns whose it holds; but for 'same', nothing went.
  */
-export async function wipeIdentity(): Promise<void> {
+export async function wipeIdentity(only?: string): Promise<AccountHeld> {
     const db = await openDb();
-    await new Promise<void>((resolve, reject) => {
+    return new Promise<AccountHeld>((resolve, reject) => {
         const tx = db.transaction(STORE_NAME, 'readwrite');
         const store = tx.objectStore(STORE_NAME);
-        store.delete(KEY_ID);
-        store.delete(PENDING_JOIN_ID);
-        store.delete(PENDING_RESTORE_ID);
-        store.delete(INVITE_SENT_ID);
-        tx.oncomplete = () => resolve();
+        let held: AccountHeld = 'same';
+        const wipe = () => {
+            store.delete(KEY_ID);
+            store.delete(PENDING_JOIN_ID);
+            store.delete(PENDING_RESTORE_ID);
+            store.delete(INVITE_SENT_ID);
+        };
+        if (only === undefined) wipe();
+        else {
+            const stored = store.get(KEY_ID);
+            stored.onsuccess = () => {
+                held = heldAs(stored.result as BeanPoolIdentity | undefined, only);
+                if (held === 'same') wipe();
+            };
+        }
+        tx.oncomplete = () => resolve(held);
         tx.onerror = () => reject(tx.error);
         tx.onabort = () => reject(tx.error ?? new Error('IndexedDB transaction aborted'));
     });

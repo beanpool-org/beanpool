@@ -11,6 +11,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SettingsPage } from './SettingsPage';
 import { HomePage } from './HomePage';
+import { resetDeleteRunForTest } from '../lib/delete-run';
 import * as api from '../lib/api';
 import { memoryIndexedDB, type MemoryIndexedDB } from '../lib/memory-indexeddb';
 import { clearHomeCache, homeCacheKey, readCachedHome, resetHomeCacheForTest, writeCachedHome } from '../lib/home-cache';
@@ -32,13 +33,14 @@ vi.mock('../lib/api', async () => {
         getNodeStats: vi.fn(async () => null),
         getCommunityHealth: vi.fn(async () => ({})),
         getSignInRecovery: vi.fn(async () => null),
-        purgeAccountApi: vi.fn(async () => ({ ok: true, message: 'Account purged' })),
+        purgeAccountApi: vi.fn(async () => ({ kind: 'deleted' })),
         getHome: vi.fn(),
     };
 });
 vi.mock('../lib/identity', async () => {
     const actual = await vi.importActual('../lib/identity');
-    return { ...actual, wipeIdentity: vi.fn(async () => {}), loadIdentity: vi.fn(async () => null) };
+    // The delete asks whose account the store holds before it goes (lib/delete-here.ts accountHere): Kim's.
+    return { ...actual, wipeIdentity: vi.fn(async () => 'same'), loadIdentity: vi.fn(async () => null), loadIdentityStrict: vi.fn(async () => ({ publicKey: 'me-pk' })) };
 });
 
 const WORDS = ['abandon', 'ability', 'able', 'about', 'above', 'absent', 'absorb', 'abstract', 'absurd', 'abuse', 'access', 'accident'];
@@ -95,7 +97,7 @@ function openSettings() {
 async function openDelete() {
     openSettings();
     fireEvent.click(await screen.findByRole('button', { name: /Delete my account/ }));
-    fireEvent.change(screen.getByLabelText(/Type callsign Kim or DELETE/), { target: { value: 'DELETE' } });
+    fireEvent.change(screen.getByLabelText('Type your name, Kim, to delete your account'), { target: { value: 'DELETE' } });
 }
 
 beforeEach(() => {
@@ -108,7 +110,8 @@ beforeEach(() => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
 });
 afterEach(() => {
-    // The reload the page schedules after a sign-out or a delete never runs here.
+    // The reload the page schedules after a sign-out or a delete never runs here, so the page's end is said.
+    resetDeleteRunForTest();
     vi.clearAllTimers();
     vi.useRealTimers();
     vi.unstubAllGlobals();
@@ -131,8 +134,8 @@ describe("every path that clears this browser's account storage takes the cached
         pageNode('member');
         const key = await keepKimsHome();
         await openDelete();
-        await waitFor(() => expect(screen.getByTestId('delete-key-plan')).toHaveTextContent('Your key and 12 words leave this browser'));
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Purge Account/ })); });
+        await waitFor(() => expect(screen.getByTestId('delete-stays')).toHaveTextContent('This is your only community in this browser, so the app signs out too.'));
+        await act(async () => { fireEvent.click(screen.getByTestId('delete-button')); });
         expect(api.purgeAccountApi).toHaveBeenCalledTimes(1);
         await expectNoHomeLeft(key);
     });
@@ -143,8 +146,8 @@ describe("every path that clears this browser's account storage takes the cached
         const key = await keepKimsHome();
         expect(key).toBe(`${CASTLEMAINE}|me-pk`);
         await openDelete();
-        await screen.findByText(/Your key and 12 words stay in this browser/);
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Purge Account/ })); });
+        await screen.findByText(/^You stay signed in on this browser for /);
+        await act(async () => { fireEvent.click(screen.getByTestId('delete-button')); });
         expect(localStorage.getItem('bp_node_url')).toBeNull();
         await expectNoHomeLeft(key);
     });
@@ -224,8 +227,8 @@ describe('a Home still open when each path runs (another tab of this browser) dr
         const key = homeCacheKey(identity.publicKey);
         await homeOpen(key);
         await openDelete();
-        await waitFor(() => expect(screen.getByTestId('delete-key-plan')).toHaveTextContent('Your key and 12 words leave this browser'));
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Purge Account/ })); });
+        await waitFor(() => expect(screen.getByTestId('delete-stays')).toHaveTextContent('This is your only community in this browser, so the app signs out too.'));
+        await act(async () => { fireEvent.click(screen.getByTestId('delete-button')); });
         await expectHomeSignedOut();
         await expectNoHomeLeft(key);
     });
@@ -237,8 +240,8 @@ describe('a Home still open when each path runs (another tab of this browser) dr
         expect(key).toBe(`${CASTLEMAINE}|me-pk`);
         await homeOpen(key);
         await openDelete();
-        await screen.findByText(/Your key and 12 words stay in this browser/);
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Purge Account/ })); });
+        await screen.findByText(/^You stay signed in on this browser for /);
+        await act(async () => { fireEvent.click(screen.getByTestId('delete-button')); });
         await expectHomeReadAfresh();
         await act(async () => { await new Promise(r => setTimeout(r, 30)); });
         expect(idb.peek('beanpool-home', 'answers', key)).toBeUndefined();

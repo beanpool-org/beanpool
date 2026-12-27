@@ -4079,10 +4079,13 @@
     "one": "আপনার {n}টি দলে নতুন বার্তা",
     "other": "আপনার {n}টি দলে নতুন বার্তা"
   },
+  "Checking your other communities on this phone…": "এই ফোনে আপনার অন্যান্য কমিউনিটিগুলি পরীক্ষা করা হচ্ছে…",
   "{items} and {last}": "{items} এবং {last}",
   "your standby server needs attention": "আপনার স্ট্যান্ডবাই সার্ভারে মনোযোগ দরকার",
   "this server has alerts: {n}": "এই সার্ভারে সতর্কতা আছে: {n}",
   "suggestions from your AI assistant to approve: {n}": "আপনার AI অ্যাসিস্ট্যান্টের অনুমোদনের অপেক্ষায় থাকা পরামর্শ: {n}",
+  "Holiday Mode": "ছুটির মোড",
+  "Not deleted": "মুছে ফেলা হয়নি",
   "An enterprise": "একটি উদ্যোগ",
   "Someone": "কেউ একজন",
   "A member or an enterprise": "একজন সদস্য বা একটি উদ্যোগ",

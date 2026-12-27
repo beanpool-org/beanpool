@@ -3,8 +3,7 @@
  * The phone's sentences from shared code that reached a screen without t() (words: member-visible sentences in shared
  * code), in the member's language: the calm line a forged notification's
  * tap shows and its OK, Android's notification channels as the phone's settings list them, a claim the phone stops before
- * it is sent (components/key-lines.ts), a delete the community refused with only a status and a sign-in it wouldn't
- * disconnect (components/settings/settings-lines.ts), and the phone's own lock prompt, which carries no English label of
+ * it is sent (components/key-lines.ts), a sign-in the community wouldn't disconnect (components/settings/settings-lines.ts), and the phone's own lock prompt, which carries no English label of
  * ours (iOS words its own buttons).
  *
  * Each is shown in Portuguese from a catalog that has it (the words round drafts the real ones after merge), in the
@@ -83,8 +82,6 @@ const PT: Catalog = {
     "The server's answer can't be used.": 'A resposta do servidor não pode ser usada.',
     "This phone's key can't be read.": 'A chave deste telemóvel não pode ser lida.',
     "This version of the app can't check claim codes safely.": 'Esta versão da app não consegue verificar códigos de reivindicação com segurança.',
-    'No community node connection found.': 'Não foi encontrada nenhuma ligação a uma comunidade.',
-    'Server returned {status}': 'O servidor respondeu {status}',
     'Could not disconnect {provider}: {reason}': 'Não foi possível desligar {provider}: {reason}',
 };
 
@@ -185,20 +182,13 @@ describe('a claim the phone stops before it is sent (utils/node-claim.ts buildCl
     });
 });
 
-describe('Settings: a delete the community refused with only a status, and a sign-in it wouldn\'t disconnect', () => {
-    it('the same English as node-post.ts and keeper-enrolment.ts write it; the status and the community\'s own answer as they came', () => {
-        expect(source('utils/node-post.ts')).toContain("throw new Error('No community node connection found.')");
-        expect(source('utils/node-post.ts')).toContain('`Server returned ${res.status}`');
+describe('Settings: a sign-in the community wouldn\'t disconnect', () => {
+    it('the same English as keeper-enrolment.ts writes it; the community\'s own answer as it came', () => {
         expect(source('utils/keeper-enrolment.ts')).toContain('`Could not disconnect ${provider}: ${detail.slice(0, 150)}`');
-        for (const english of ['No community node connection found.', 'Server returned 503', 'Could not disconnect google: {"error":"not_found"}']) {
-            expect(settingsLineWords(english)).toBe(english);
-        }
+        const english = 'Could not disconnect google: {"error":"not_found"}';
+        expect(settingsLineWords(english)).toBe(english);
         setLanguage('pt', [PT]);
-        expect(settingsLineWords('No community node connection found.')).toBe('Não foi encontrada nenhuma ligação a uma comunidade.');
-        expect(settingsLineWords('Server returned 503')).toBe('O servidor respondeu 503');
-        expect(settingsLineWords('Could not disconnect google: {"error":"not_found"}')).toBe('Não foi possível desligar google: {"error":"not_found"}');
-        setLanguage('xx');
-        expect(settingsLineWords('Server returned 503')).toBe(pseudoLocalise('Server returned {status}').replace('{status}', '503'));
+        expect(settingsLineWords(english)).toBe('Não foi possível desligar google: {"error":"not_found"}');
     });
 });
 

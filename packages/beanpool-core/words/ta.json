@@ -4075,10 +4075,13 @@
     "one": "உங்கள் {n} குழுவில் புதிய வரிகள்",
     "other": "உங்கள் {n} குழுக்களில் புதிய வரிகள்"
   },
+  "Checking your other communities on this phone…": "இந்தத் தொலைபேசியில் உள்ள உங்கள் பிற சமூகங்களைச் சரிபார்க்கிறது…",
   "{items} and {last}": "{items} மற்றும் {last}",
   "your standby server needs attention": "உங்கள் காத்திருப்பு சர்வருக்கு கவனம் தேவை",
   "this server has alerts: {n}": "இந்த சர்வரில் எச்சரிக்கைகள் உள்ளன: {n}",
   "suggestions from your AI assistant to approve: {n}": "ஒப்புதலுக்கான உங்கள் AI உதவியாளரின் பரிந்துரைகள்: {n}",
+  "Holiday Mode": "விடுமுறை முறை",
+  "Not deleted": "நீக்கப்படவில்லை",
   "An enterprise": "ஒரு கூட்டு முயற்சி",
   "Someone": "யாரோ ஒருவர்",
   "A member or an enterprise": "ஓர் உறுப்பினர் அல்லது ஒரு கூட்டு முயற்சி",

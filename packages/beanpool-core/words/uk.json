@@ -4483,10 +4483,13 @@
     "many": "Нові репліки в {n} ваших групах",
     "other": "Нові репліки в {n} ваших групах"
   },
+  "Checking your other communities on this phone…": "Перевірка інших спільнот на цьому телефоні…",
   "{items} and {last}": "{items} і {last}",
   "your standby server needs attention": "ваш резервний сервер потребує уваги",
   "this server has alerts: {n}": "на цьому сервері є сповіщення: {n}",
   "suggestions from your AI assistant to approve: {n}": "пропозиції вашого ШІ-асистента на схвалення: {n}",
+  "Holiday Mode": "Режим відпустки",
+  "Not deleted": "Не видалено",
   "An enterprise": "Підприємство",
   "Someone": "Хтось",
   "A member or an enterprise": "Учасник або підприємство",

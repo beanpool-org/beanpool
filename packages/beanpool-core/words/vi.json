@@ -3877,10 +3877,13 @@
   "New lines in {n} of your groups|New lines in {n} of your groups": {
     "other": "Có tin mới trong {n} nhóm của bạn"
   },
+  "Checking your other communities on this phone…": "Đang kiểm tra các cộng đồng khác của bạn trên điện thoại này…",
   "{items} and {last}": "{items} và {last}",
   "your standby server needs attention": "máy chủ dự phòng của bạn cần được chú ý",
   "this server has alerts: {n}": "máy chủ này có cảnh báo: {n}",
   "suggestions from your AI assistant to approve: {n}": "gợi ý từ trợ lý AI của bạn cần duyệt: {n}",
+  "Holiday Mode": "Chế độ nghỉ lễ",
+  "Not deleted": "Chưa xóa",
   "An enterprise": "Một doanh nghiệp",
   "Someone": "Ai đó",
   "A member or an enterprise": "Một thành viên hoặc một doanh nghiệp",

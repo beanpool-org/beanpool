@@ -4079,10 +4079,13 @@
     "one": "پیام‌های جدید در {n} گروه شما",
     "other": "پیام‌های جدید در {n} گروه شما"
   },
+  "Checking your other communities on this phone…": "در حال بررسی سایر جوامع شما در این تلفن…",
   "{items} and {last}": "{items} و {last}",
   "your standby server needs attention": "سرور پشتیبان شما به رسیدگی نیاز دارد",
   "this server has alerts: {n}": "هشدارهای این سرور: {n}",
   "suggestions from your AI assistant to approve: {n}": "پیشنهادهای دستیار هوش مصنوعی شما در انتظار تأیید: {n}",
+  "Holiday Mode": "حالت تعطیلات",
+  "Not deleted": "حذف نشد",
   "An enterprise": "یک طرح تجاری",
   "Someone": "یک نفر",
   "A member or an enterprise": "یک عضو یا یک طرح تجاری",

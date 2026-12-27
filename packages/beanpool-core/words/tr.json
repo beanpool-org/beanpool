@@ -4079,10 +4079,13 @@
     "one": "{n} grubunda yeni satırlar",
     "other": "{n} grubunda yeni satırlar"
   },
+  "Checking your other communities on this phone…": "Bu telefondaki diğer topluluklarınız kontrol ediliyor…",
   "{items} and {last}": "{items} ve {last}",
   "your standby server needs attention": "yedek sunucunun ilgilenilmesi gerekiyor",
   "this server has alerts: {n}": "bu sunucuda uyarılar var: {n}",
   "suggestions from your AI assistant to approve: {n}": "yapay zekâ asistanının onay bekleyen önerileri: {n}",
+  "Holiday Mode": "Tatil Modu",
+  "Not deleted": "Silinmedi",
   "An enterprise": "Bir girişim",
   "Someone": "Biri",
   "A member or an enterprise": "Bir üye veya bir girişim",

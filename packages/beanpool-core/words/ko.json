@@ -3877,10 +3877,13 @@
   "New lines in {n} of your groups|New lines in {n} of your groups": {
     "other": "내 모임 {n}곳의 새 메시지"
   },
+  "Checking your other communities on this phone…": "이 휴대폰의 다른 커뮤니티를 확인하는 중…",
   "{items} and {last}": "{items} 및 {last}",
   "your standby server needs attention": "대기 서버를 확인해야 해요",
   "this server has alerts: {n}": "이 서버의 경고: {n}",
   "suggestions from your AI assistant to approve: {n}": "승인할 AI 어시스턴트의 제안: {n}",
+  "Holiday Mode": "휴가 모드",
+  "Not deleted": "삭제되지 않음",
   "An enterprise": "기업",
   "Someone": "누군가",
   "A member or an enterprise": "멤버 또는 기업",

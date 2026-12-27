@@ -4079,10 +4079,13 @@
     "one": "آپ کے {n} گروپ میں نئی سطریں",
     "other": "آپ کے {n} گروپس میں نئی سطریں"
   },
+  "Checking your other communities on this phone…": "اس فون پر آپ کی دیگر کمیونٹیز کی جانچ ہو رہی ہے…",
   "{items} and {last}": "{items} اور {last}",
   "your standby server needs attention": "آپ کے اسٹینڈ بائی سرور کو توجہ درکار ہے",
   "this server has alerts: {n}": "اس سرور پر الرٹس ہیں: {n}",
   "suggestions from your AI assistant to approve: {n}": "منظوری کے لیے آپ کے AI معاون کی تجاویز: {n}",
+  "Holiday Mode": "تعطیلاتی موڈ",
+  "Not deleted": "حذف نہیں کیا گیا",
   "An enterprise": "ایک انٹرپرائز",
   "Someone": "کوئی",
   "A member or an enterprise": "ایک رکن یا ایک انٹرپرائز",

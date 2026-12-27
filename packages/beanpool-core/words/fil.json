@@ -4079,10 +4079,13 @@
     "one": "Mga bagong mensahe sa {n} sa iyong mga grupo",
     "other": "Mga bagong mensahe sa {n} sa iyong mga grupo"
   },
+  "Checking your other communities on this phone…": "Sinisiyasat ang iyong iba pang mga komunidad sa teleponong ito…",
   "{items} and {last}": "{items} at {last}",
   "your standby server needs attention": "kailangan ng pansin ang standby server mo",
   "this server has alerts: {n}": "may mga alerto ang server na ito: {n}",
   "suggestions from your AI assistant to approve: {n}": "mga mungkahi ng AI assistant mo na aaprubahan: {n}",
+  "Holiday Mode": "Holiday Mode",
+  "Not deleted": "Hindi binura",
   "An enterprise": "Isang negosyo",
   "Someone": "May isa",
   "A member or an enterprise": "Isang miyembro o isang negosyo",

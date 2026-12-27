@@ -565,7 +565,7 @@ const APP_MATCHES: { phrase: RegExp; where: string }[] = [
     { phrase: /relationship not found/i, where: 'apps/native/utils/db.ts' },
     { phrase: /^Request failed/, where: 'apps/native/utils/chat-line-words.ts' },
     { phrase: /NAT-4/, where: 'apps/native/utils/node-request-signing.ts' },
-    { phrase: /nonce already used/i, where: 'apps/native/utils/rekey-redeem.ts, apps/pwa lib/web-rekey.ts' },
+    { phrase: /nonce already used/i, where: 'apps/native/utils/rekey-redeem.ts, apps/pwa lib/web-rekey.ts, packages/beanpool-core/src/delete-account.ts' },
     { phrase: /owners are asked|owners can read|no owner|no recovery|not locked/i, where: 'apps/pwa lib/owner-words.ts, lib/takeover-unlock.ts' },
     { phrase: /^Quorum not met/, where: 'packages/beanpool-core/src/scoped-decision.ts' },
     { phrase: /^Epoch record refused|commits to|^Top-up refused|^An unsigned wrap/, where: 'apps/native utils/group-chat-keys.ts, apps/pwa lib/group-chat-keys.ts' },

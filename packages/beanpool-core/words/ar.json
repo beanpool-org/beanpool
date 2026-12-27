@@ -4879,10 +4879,13 @@
     "many": "أسطر جديدة في {n} من مجموعاتك",
     "other": "أسطر جديدة في {n} من مجموعاتك"
   },
+  "Checking your other communities on this phone…": "جارٍ التحقق من مجتمعاتك الأخرى على هذا الهاتف…",
   "{items} and {last}": "{items} و{last}",
   "your standby server needs attention": "خادم الاحتياط الخاص بك يحتاج إلى عناية",
   "this server has alerts: {n}": "تنبيهات هذا الخادم: {n}",
   "suggestions from your AI assistant to approve: {n}": "اقتراحات من مساعد الذكاء الاصطناعي بانتظار موافقتك: {n}",
+  "Holiday Mode": "وضع العطلة",
+  "Not deleted": "لم يُحذف",
   "An enterprise": "مؤسسة",
   "Someone": "شخص ما",
   "A member or an enterprise": "عضو أو مؤسسة",

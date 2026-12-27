@@ -4483,10 +4483,13 @@
     "many": "Новые сообщения в {n} ваших группах",
     "other": "Новые сообщения в {n} ваших группах"
   },
+  "Checking your other communities on this phone…": "Проверка других сообществ на этом телефоне…",
   "{items} and {last}": "{items} и {last}",
   "your standby server needs attention": "ваш резервный сервер требует внимания",
   "this server has alerts: {n}": "на этом сервере есть предупреждения: {n}",
   "suggestions from your AI assistant to approve: {n}": "предложения вашего ИИ-ассистента на одобрение: {n}",
+  "Holiday Mode": "Режим отпуска",
+  "Not deleted": "Не удалено",
   "An enterprise": "Предприятие",
   "Someone": "Кто-то",
   "A member or an enterprise": "Участник или предприятие",

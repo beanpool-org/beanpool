@@ -3877,10 +3877,13 @@
   "New lines in {n} of your groups|New lines in {n} of your groups": {
     "other": "Pesan baru di {n} grup Anda"
   },
+  "Checking your other communities on this phone…": "Memeriksa komunitasmu yang lain di ponsel ini…",
   "{items} and {last}": "{items} dan {last}",
   "your standby server needs attention": "server siagamu perlu diperhatikan",
   "this server has alerts: {n}": "server ini punya peringatan: {n}",
   "suggestions from your AI assistant to approve: {n}": "saran dari asisten AI-mu untuk disetujui: {n}",
+  "Holiday Mode": "Mode Liburan",
+  "Not deleted": "Tidak dihapus",
   "An enterprise": "Sebuah usaha",
   "Someone": "Seseorang",
   "A member or an enterprise": "Seorang anggota atau sebuah usaha",

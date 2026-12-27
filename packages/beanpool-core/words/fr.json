@@ -4078,10 +4078,13 @@
     "one": "Nouveaux messages dans {n} de vos groupes",
     "other": "Nouveaux messages dans {n} de vos groupes"
   },
+  "Checking your other communities on this phone…": "Vérification de vos autres communautés sur ce téléphone…",
   "{items} and {last}": "{items} et {last}",
   "your standby server needs attention": "votre serveur de secours demande votre attention",
   "this server has alerts: {n}": "ce serveur a des alertes : {n}",
   "suggestions from your AI assistant to approve: {n}": "suggestions de votre assistant IA à approuver : {n}",
+  "Holiday Mode": "Mode vacances",
+  "Not deleted": "Non supprimé",
   "An enterprise": "Une entreprise",
   "Someone": "Quelqu'un",
   "A member or an enterprise": "Un membre ou une entreprise",

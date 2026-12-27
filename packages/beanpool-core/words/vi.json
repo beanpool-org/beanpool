@@ -3752,6 +3752,8 @@
   "{n} day left|{n} days left": {
     "other": "còn {n} ngày"
   },
+  "Block {name}": "Chặn {name}",
+  "Unblock {name}": "Bỏ chặn {name}",
   "Approve and hold in trust": "Duyệt và giữ an toàn",
   "Cancel deal": "Hủy giao dịch",
   "{n} hour|{n} hours": {

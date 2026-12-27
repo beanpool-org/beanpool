@@ -442,7 +442,7 @@ describe('a request waiting for this member, on the phone', () => {
         expect(reported).toEqual([['dm1', 'k1', 'hello Ana', 'Spam or scam', RIVER]]);
         expect(blocks.made).toEqual(['kofi-key']);
         // The line's report went, so the block adds no report of its own; it goes to that community, named.
-        expect(blocks.reports).toEqual([[undefined, undefined, undefined, RIVER]]);
+        expect(blocks.reports).toEqual([[undefined, undefined, RIVER]]);
     });
 
     it('a request with no line here and no word from the node: Report waits, for this phone can\'t yet tell deleted from not here yet', async () => {

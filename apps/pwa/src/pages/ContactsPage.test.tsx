@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { ed25519 } from '@noble/curves/ed25519.js';
@@ -7,7 +8,7 @@ import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { importIdentity, type BeanPoolIdentity } from '../lib/identity';
 import { changeContacts, contactsSnapshot, resetContactsStoreForTest, saveContactsNow } from '../lib/contacts-store';
 import { ContactsPage } from './ContactsPage';
-import { AddToContacts } from '../components/AddToContacts';
+import { AddToContacts, useCanAddToContacts } from '../components/AddToContacts';
 import { ContactsSignOutNote } from '../components/ContactsSignOutNote';
 import { ContactsInfo } from '../components/ContactsInfo';
 
@@ -78,6 +79,18 @@ afterEach(() => {
     delete (window as unknown as Record<string, unknown>).ContactsManager;
     delete (navigator as unknown as Record<string, unknown>).contacts;
 });
+
+/** As the profile page draws it: the ⋯ menu's row while they can be added, then the line or the sheet (PublicProfilePage). */
+function OnTheirProfile() {
+    const [open, setOpen] = useState(false);
+    const can = useCanAddToContacts(me, sam, true);
+    return (
+        <>
+            {can && <button type="button" data-testid="add-to-contacts" onClick={() => setOpen(true)}>＋ Add to my contacts</button>}
+            <AddToContacts identity={me} pubkey={sam} callsign="sam_j" open={open} onClose={() => setOpen(false)} />
+        </>
+    );
+}
 
 describe('Contacts on the web', () => {
     it('imports a file from each kind of phone: three cards first, everyone ticked, Done, and nothing named in any request', async () => {
@@ -203,7 +216,7 @@ describe('Contacts on the web', () => {
         await screen.findByTestId('contacts-done');
         unmount();
 
-        render(<AddToContacts identity={me} pubkey={sam} callsign="sam_j" />);
+        render(<OnTheirProfile />);
         fireEvent.click(await screen.findByTestId('add-to-contacts'));
         expect(screen.getByText("@sam_j isn't told. This is different from Friends: a friend can see you added them.")).toBeInTheDocument();
         fireEvent.change(screen.getByLabelText('Name (only you see it)'), { target: { value: 'sam jones' } });
@@ -217,7 +230,7 @@ describe('Contacts on the web', () => {
     });
 
     it('a linked member in this community is messaged from the list', async () => {
-        render(<AddToContacts identity={me} pubkey={sam} callsign="sam_j" />);
+        render(<OnTheirProfile />);
         fireEvent.click(await screen.findByTestId('add-to-contacts'));
         fireEvent.click(screen.getByRole('button', { name: 'Add' }));
         await screen.findByTestId('in-your-contacts');

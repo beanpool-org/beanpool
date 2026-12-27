@@ -3925,6 +3925,8 @@
     "one": "απομένει {n} ημέρα",
     "other": "απομένουν {n} ημέρες"
   },
+  "Block {name}": "Αποκλεισμός: {name}",
+  "Unblock {name}": "Ξεμπλοκάρισμα {name}",
   "Approve and hold in trust": "Έγκριση και κράτηση σε καταπίστευμα",
   "Cancel deal": "Ακύρωση συμφωνίας",
   "{n} hour|{n} hours": {

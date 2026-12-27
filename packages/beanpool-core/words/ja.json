@@ -3752,6 +3752,8 @@
   "{n} day left|{n} days left": {
     "other": "残り{n}日"
   },
+  "Block {name}": "{name}をブロック",
+  "Unblock {name}": "{name}のブロックを解除",
   "Approve and hold in trust": "承認して預かり保管する",
   "Cancel deal": "取引をキャンセル",
   "{n} hour|{n} hours": {

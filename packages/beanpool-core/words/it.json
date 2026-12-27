@@ -3925,6 +3925,8 @@
     "one": "{n} giorno rimasto",
     "other": "{n} giorni rimasti"
   },
+  "Block {name}": "Blocca {name}",
+  "Unblock {name}": "Sblocca {name}",
   "Approve and hold in trust": "Approva e trattiene in garanzia",
   "Cancel deal": "Annulla accordo",
   "{n} hour|{n} hours": {

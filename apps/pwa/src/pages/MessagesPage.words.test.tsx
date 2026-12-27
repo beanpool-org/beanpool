@@ -180,15 +180,18 @@ describe('Talk on the web in the pseudo-locale', () => {
         expect(bracketed()).toBeGreaterThan(15);
         expect(bypassing(document.body, { others: OTHERS })).toEqual([]);
 
-        // The deal's two actions and Block ask first, in the member's language.
+        // The deal's two actions ask first, and Block on the app's own sheet, in the member's language.
         fireEvent.click(screen.getByRole('button', { name: xx('✅ Release Beans') }));
         fireEvent.click(screen.getByRole('button', { name: xx('Cancel') }));
         fireEvent.click(screen.getByRole('button', { name: xx('Block user') }));
         expect(said).toEqual([
             xx('Release {n} Beans to the provider? This action is final.').replace('{n}', '3'),
             xx('Cancel this deal? The Beans held in trust go back to you.'),
-            xx('Block {name}?\n\nThis will hide their messages and posts, and notify moderation.').replace('{name}', 'Bob'),
         ]);
+        const sheet = screen.getByTestId('member-sheet-block');
+        expect(sheet.textContent).toContain(xx('Block {name}?').replace('{name}', 'Bob'));
+        expect(bypassing(document.body, { others: OTHERS })).toEqual([]);
+        fireEvent.click(within(sheet).getByRole('button', { name: xx('Cancel') }));
 
         fireEvent.click(screen.getAllByRole('button', { name: xx('React to message') })[0]);
         expect(screen.getByRole('button', { name: xx('React with {emoji}').replace('{emoji}', '😂') })).toBeInTheDocument();
@@ -216,7 +219,8 @@ describe('Talk on the web in the pseudo-locale', () => {
         render(<MessagesPage identity={me} openConversationId="conv-1" />);
         const banner = await screen.findByText(xx('You have blocked this user. Messaging is disabled.'));
         fireEvent.click(within(banner.closest('[role="alert"]') as HTMLElement).getByRole('button', { name: xx('Unblock') }));
-        expect(said).toEqual([xx('Unblock {name}?').replace('{name}', 'Bob')]);
+        expect(screen.getByTestId('member-sheet-unblock').textContent).toContain(xx('Unblock {name}?').replace('{name}', 'Bob'));
+        expect(said).toEqual([]);
         expect(bypassing(document.body, { others: OTHERS, said })).toEqual([]);
     });
 

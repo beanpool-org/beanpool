@@ -13,7 +13,7 @@
  * chat states x lines says what a tap offers (core outsideLineActions, the phone's table too).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { ed25519 } from '@noble/curves/ed25519.js';
 import { bytesToHex, hexToBytes } from '@noble/hashes/utils.js';
 import {
@@ -169,6 +169,28 @@ describe('the chat (OutsideChatThread)', () => {
         expect(await screen.findByTestId('outside-chat-input')).toBeTruthy();
         expect((await here.ctx.store.chat(BEN.key, chatId))?.state).toBe('open');
         expect(onAccepted).toHaveBeenCalledTimes(1);
+    });
+
+    it.each(['request', 'open'] as const)('Block on %s asks in the app\'s own dialog: Cancel blocks nothing, Block blocks and leaves', async (state) => {
+        await here.ctx.store.writeTheirs(BEN.key, { id: crypto.randomUUID(), chatId, author: SOL.key, text: 'Hello Ben', replyTo: null, at: Date.now(), sealed: '{}' }, { home: SOL_HOME, name: 'Sol' }, 'request');
+        if (state === 'open') await here.ctx.store.decide(BEN.key, chatId, 'open');
+        const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+        const onBack = vi.fn();
+        render(<OutsideChatThread chatId={chatId} onBack={onBack} />);
+        const door = await screen.findByTestId(state === 'request' ? 'outside-request-block' : 'outside-chat-block');
+        fireEvent.click(door);
+        const dialog = screen.getByRole('dialog');
+        expect(within(dialog).getByRole('heading').textContent).toMatch(/^Block .*Sol.*\?$/);
+        expect(dialog.textContent).toContain("They won't be told. Nothing more from them will reach you.");
+        fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+        expect(screen.queryByRole('dialog')).toBeNull();
+        expect(here.blocked.size).toBe(0);
+        fireEvent.click(door);
+        fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Block' }));
+        await waitFor(() => expect(onBack).toHaveBeenCalled());
+        expect(here.blocked.has(SOL.key)).toBe(true);
+        expect(confirm).not.toHaveBeenCalled();
+        confirm.mockRestore();
     });
 
     // The deciding review of #3285 (the guest chat's twin is GuestChats.render.test.tsx): this page scrolled its newest line

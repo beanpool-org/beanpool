@@ -84,10 +84,11 @@ vi.mock('../db', () => ({
     getTrustProfile: vi.fn(async () => data.trust),
     updateMemberProfile: vi.fn(async () => undefined),
 }));
+vi.mock('../../components/useModalKeyboardLift', () => ({ useModalKeyboardLift: () => ({ lift: 0, maxHeight: 500 }) }));
 vi.mock('../blocklist', () => ({
     BLOCKLIST_UPDATED_EVENT: 'beanpool_blocklist_updated',
     // A block that happened, as blocklist.ts answers one: the screen reads the answer before it says so.
-    blockUser: vi.fn(async () => true),
+    blockAndReport: vi.fn(async () => ({ made: true, report: 'none' })),
     unblockUser: vi.fn(async () => true),
     isUserBlocked: vi.fn(async () => false),
 }));
@@ -101,7 +102,7 @@ vi.mock('../use-node-profile', () => ({
 }));
 vi.mock('../use-reader-features', () => ({ useShowcaseMode: () => (community.preview ? 'preview' : 'off') }));
 vi.mock('../reads-own', () => ({ readsOwn: vi.fn(async () => true) }));
-vi.mock('../members-lookup', () => ({ cardNeedsFetch: () => false, fetchCardByKey: vi.fn(async () => 'fresh') }));
+vi.mock('../members-lookup', () => ({ cardNeedsFetch: () => false, fetchCardByKey: vi.fn(async () => 'fresh'), memberSeesReports: vi.fn(async () => null) }));
 vi.mock('../image-processing', () => ({ avatarUri: (url: string | null) => url }));
 vi.mock('../node-post', () => ({ anchorUrl: async () => null, getCachedAnchorUrl: () => 'https://mullum.example' }));
 vi.mock('../bundled-avatars', () => ({ resolveBundledAvatar: () => null }));
@@ -218,7 +219,10 @@ describe('another member\'s profile in the pseudo-locale: every word came throug
         expect(host.textContent).toContain(xx('OVERALL'));
         expect(host.textContent).toContain(xx('Listings ({n})').replace('{n}', '2'));
         expect(host.textContent).toContain(xx('OFFER'));
-        expect(host.querySelector(`[aria-label="${xx('Block user {name}').replace('{name}', 'Kofi')}"]`)).not.toBeNull();
+        expect(host.querySelector(`[data-testid="profile-more"]`)?.getAttribute('aria-label')).toBe(xx('More options'));
+        // Report and Block are in its ⋯ menu since parity slice R1, so it is open for the count.
+        await click(host.querySelector('[data-testid="profile-more"]'), 'More options');
+        expect(host.textContent).toContain(xx('Report {name}').replace('{name}', 'Kofi'));
         expect(bracketed(host)).toBeGreaterThan(30);
         expect(bypassing(host, [...NODE_WORDS, ...MEMBERS], said())).toEqual([]);
 
@@ -246,13 +250,13 @@ describe('another member\'s profile in the pseudo-locale: every word came throug
         expect(host.textContent).toContain(xx('👥 {n} connections in common').replace('{n}', '2'));
         expect(bypassing(host, [...NODE_WORDS, ...MEMBERS, '4'.repeat(8)], said())).toEqual([]);
 
+        await click(host.querySelector('[data-testid="profile-more"]'), 'More options');
         await click(buttonReading(xx('Block {name}').replace('{name}', 'Kofi')), 'Block Kofi');
-        expect(said()).toEqual([xx('Block this user?'),
-            xx('This will instantly hide all posts, offers, and messages from {name}, and notify moderation.').replace('{name}', 'Kofi'), xx('Cancel'), xx('Block User')]);
-        alerts.said.length = 0;
-        await act(async () => { await alerts.buttons[1].onPress?.(); });
-        await settle();
-        expect(said()).toEqual([xx('User Blocked'), xx('{name} has been blocked and removed from your feed.').replace('{name}', 'Kofi'), xx('OK')]);
+        expect(host.textContent).toContain(xx('Block {name}?').replace('{name}', 'Kofi'));
+        expect(bypassing(host, [...NODE_WORDS, ...MEMBERS, '4'.repeat(8)], said())).toEqual([]);
+        await click(host.querySelector('[data-testid="member-sheet-submit"]'), 'Block');
+        expect(host.textContent).toContain(xx('{name} is blocked. You can unblock them in Settings, under Blocked members.').replace('{name}', 'Kofi'));
+        expect(said()).toEqual([]);
         expect(bypassing(host, [...NODE_WORDS, ...MEMBERS, '4'.repeat(8)], said())).toEqual([]);
     });
 
@@ -315,8 +319,9 @@ describe('another member\'s profile in the pseudo-locale: every word came throug
         nav.params = { publicKey: KOFI };
         await renderIn('xx');
         expect(host.textContent).toContain(xx('Take the 60-second quiz to get tips for working with this member.'));
-        expect(host.querySelector(`[aria-label="${xx('Block user')}"]`)).not.toBeNull();
-        expect(host.textContent).toContain(xx('Block User'));
+        await click(host.querySelector('[data-testid="profile-more"]'), 'More options');
+        expect(host.textContent).toContain(xx('Report this member'));
+        expect(host.textContent).toContain(xx('Block this member'));
         expect(bypassing(host, [...NODE_WORDS, ...MEMBERS], said())).toEqual([]);
     });
 
@@ -417,9 +422,11 @@ describe('in English nothing is bracketed, and the words are as they were', () =
         for (const english of ['Trust Profile', '50% Reciprocity Health', 'Newcomer', '0 Trust Points', 'Member since 1 Mar 2026 · Active 3d ago',
             '⚠️ Mixed Track Record: Completed 4 trades with a 50% completion rate across 1 partner.', '👥 1 connection in common',
             'Take the 60-second quiz to get tips for working with Kofi.', '⚡ Take 60s Quiz', 'Trades', 'Partner', 'Completion', 'Listings (2)', 'Reviews (2)',
-            'OVERALL', 'AS PROVIDER', 'OFFER', 'NEED', 'Active', 'Block Kofi', 'Blocking will instantly hide their content from your feed and notify moderation.', '📅 Joined 1 Mar 2026']) {
+            'OVERALL', 'AS PROVIDER', 'OFFER', 'NEED', 'Active', '📅 Joined 1 Mar 2026']) {
             expect(host.textContent, english).toContain(english);
         }
+        await click(host.querySelector('[data-testid="profile-more"]'), 'More options');
+        expect(host.querySelector('[data-testid="member-more-menu"]')?.textContent).toBe('Report KofiBlock Kofi');
         // One partner's tile says Partner, never "1 Partners" (sweep A9): 4 trades keep Trades.
         expect(host.textContent, 'the tile for 1 partner').not.toContain('Partners');
     });

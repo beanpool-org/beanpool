@@ -342,7 +342,8 @@ describe('a line drawn with the bean picture is said in words', () => {
             };
             visit(sf);
         }
-        expect(drawn).toBeGreaterThan(3);
+        // Three left: a listing's own price (ListingPrice) says Beans in words and draws no picture now (#3519 r2).
+        expect(drawn).toBeGreaterThan(2);
         expect([...new Set(unlabelled)]).toEqual(Object.keys(SAID_ELSEWHERE));
     });
 });

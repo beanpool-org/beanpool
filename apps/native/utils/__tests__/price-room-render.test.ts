@@ -141,13 +141,15 @@ const KINDS = {
     free: { price_c: 0, price_type: 'fixed' },
 } as const;
 type Listing = Record<string, any> & { id: string; type: 'offer' | 'need'; price_c: number; price_type: string };
+/** When every listing was made: one read of the clock, a minute ago. */
+const ASKED_AT = new Date(Date.now() - 60_000).toISOString();
 /** One listing for each way of pricing, an Offer and (where it can be) a Need. */
 const listings = (over: Record<string, unknown> = {}): Array<{ kind: string; post: Listing }> => Object.entries(KINDS).flatMap(([kind, priced]) =>
     (priced.price_type === 'each' ? ['offer'] as const : ['offer', 'need'] as const).map((type) => ({
         kind: `${kind}, ${type}`,
         post: {
             id: `${kind}-${type}`.replace(/[^a-z]+/g, '-'), type, status: 'active', title: `Listing ${kind} ${type}`, description: '', category: 'garden',
-            author_pubkey: KOFI, author_callsign: 'Kofi', author_energy_cycled: 0, photos: [], created_at: new Date(Date.now() - 60_000).toISOString(), ...priced, ...over,
+            author_pubkey: KOFI, author_callsign: 'Kofi', author_energy_cycled: 0, photos: [], created_at: ASKED_AT, ...priced, ...over,
         },
     })));
 /** The same listing as the node sends it to Home and to a shop. */
@@ -254,8 +256,9 @@ async function market(lang: UiLang, posts: Listing[], view: 'list' | 'grid' | 'c
     store.map.delete('beanpool_market_remembered');
     db.answers = { getPosts: posts, getMarketplaceTransactions: [], getMyPosts: [], fetchMyEvents: [], getBalance: { isBlockedFromTrading: true }, fetchGroups: [], getMemberRatings: { average: 0, count: 0 } };
     await draw(lang, createElement(MarketScreen));
-    for (const label of view === 'list' ? [] : view === 'grid' ? ['Grid view'] : ['Grid view', 'Compact view']) {
-        const toggle = host.querySelector(`[aria-label="${t(label)}"]`);
+    const presses: Record<typeof view, string[]> = { list: [], grid: [t('Grid view')], compact: [t('Grid view'), t('Compact view')] };
+    for (const label of presses[view]) {
+        const toggle = host.querySelector(`[aria-label="${label}"]`);
         expect(toggle, `the Market's ${label} button`).not.toBeNull();
         await act(async () => { (toggle as HTMLElement).click(); });
         await settle(2);

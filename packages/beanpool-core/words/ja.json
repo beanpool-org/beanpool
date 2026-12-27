@@ -3700,8 +3700,6 @@
   "Couldn't load your transactions.": "取引履歴を読み込めませんでした。",
   "Couldn't update your balance.": "残高を更新できませんでした。",
   "Loading…": "読み込み中…",
-  "✓ Sent {amount} Beans to {name}": "✓ {name}に{amount}豆を送りました",
-  "✓ Sent {amount} Beans": "✓ {amount}豆を送りました",
   "Closed\u0004poll": "終了",
   "Active\u0004poll": "受付中",
   "Closes in {n}h": "あと{n}時間で終了",
@@ -4028,6 +4026,19 @@
     "other": "解散手続き中（残り{n}日）"
   },
   "My key code": "マイキーコード",
+  "✓ Sent {amount} to {name}": "✓ {name}に{amount}を送りました",
+  "✓ Sent {amount}": "✓ {amount}を送りました",
+  "Mark as done": "完了にする",
+  "Mark this deal as done? It is free, so no Beans move.": "この取引を完了にしますか？無料なので豆は動きません。",
+  "Mark {title} as done": "「{title}」を完了にする",
+  "Mark as done ({n})|Mark as done ({n})": {
+    "other": "完了にする（{n}）"
+  },
+  "Waiting on you: mark it done": "あなたの番：完了にする",
+  "Waiting on {name} to mark it done": "{name}さんが完了にするのを待っています",
+  "Waiting on them to mark it done": "相手が完了にするのを待っています",
+  "Your community’s server didn’t answer, so we couldn’t confirm this. Look in Your deals before you try again: a second one is never made.": "コミュニティのサーバーが応答しなかったため、確認できませんでした。もう一度お試しの前に「あなたの取引」をご確認ください：二つ目が作られることはありません。",
+  "✅ Mark as done": "✅ 完了にする",
   "{name} paid: {title}": "{name}が支払いました: {title}",
   "The buyer paid: {title}": "購入者が支払いました: {title}",
   "Sent back: {title}": "戻りました: {title}",

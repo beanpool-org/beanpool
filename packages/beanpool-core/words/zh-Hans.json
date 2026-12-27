@@ -3700,8 +3700,6 @@
   "Couldn't load your transactions.": "无法加载你的交易记录。",
   "Couldn't update your balance.": "无法更新你的余额。",
   "Loading…": "加载中…",
-  "✓ Sent {amount} Beans to {name}": "✓ 已向 {name} 发送 {amount} 豆子",
-  "✓ Sent {amount} Beans": "✓ 已发送 {amount} 豆子",
   "Closed\u0004poll": "已截止",
   "Active\u0004poll": "进行中",
   "Closes in {n}h": "{n} 小时后截止",
@@ -4028,6 +4026,19 @@
     "other": "清算中（剩余 {n} 天）"
   },
   "My key code": "我的密钥代码",
+  "✓ Sent {amount} to {name}": "✓ 已向 {name} 发送 {amount}",
+  "✓ Sent {amount}": "✓ 已发送 {amount}",
+  "Mark as done": "标记为完成",
+  "Mark this deal as done? It is free, so no Beans move.": "将这笔交易标记为完成吗？它是免费的，不会转移任何豆子。",
+  "Mark {title} as done": "将“{title}”标记为完成",
+  "Mark as done ({n})|Mark as done ({n})": {
+    "other": "标记为完成（{n}）"
+  },
+  "Waiting on you: mark it done": "等待你：标记为完成",
+  "Waiting on {name} to mark it done": "等待 {name} 标记为完成",
+  "Waiting on them to mark it done": "等待对方标记为完成",
+  "Your community’s server didn’t answer, so we couldn’t confirm this. Look in Your deals before you try again: a second one is never made.": "你所在社区的服务器没有应答，因此我们无法确认。再次尝试前请查看你的交易：绝不会生成第二笔。",
+  "✅ Mark as done": "✅ 标记为完成",
   "{name} paid: {title}": "{name} 已付：{title}",
   "The buyer paid: {title}": "买家已付：{title}",
   "Sent back: {title}": "已退回：{title}",

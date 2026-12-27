@@ -432,8 +432,6 @@
         "⚠️ This week's {n} Beans couldn't be paid · {n} needed by {date} or it ends",
         "⚠️ {name} asks to pay {n} Beans for the month from {date}",
         "⚠️ {name} asks to pay {n} Beans for the week from {date}",
-        "✓ Sent {amount} Beans",
-        "✓ Sent {amount} Beans to {name}",
         "🔁 Standing deal since {date} · {n} Beans a month",
         "🔁 Standing deal since {date} · {n} Beans a week"
       ],

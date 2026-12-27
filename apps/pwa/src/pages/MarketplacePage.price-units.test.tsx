@@ -330,7 +330,8 @@ describe('what is held, and how much: never said where nothing is, never a figur
                 const asked = vi.spyOn(window, 'confirm').mockReturnValue(false);
                 const post = listingOf('need', unit, { price_c, status: 'pending', acceptedBy: ME, pendingTransactionId: 'tx-1' });
                 await openListing(post, read === 'loaded' ? [dealOn(post.id, { amount_c: deal_c })] : read === 'failed' ? [] : undefined);
-                expect(screen.getByText('⏳ Pending Release by David')).toBeInTheDocument();
+                // A free deal holds nothing, so nothing is released: it is marked done (walk of 27 Dec, also seen 4).
+                expect(screen.getByText(price_c ? '⏳ Pending Release by David' : 'Waiting on David to mark it done')).toBeInTheDocument();
                 const ask = 'Do what you agreed, then ask David to release the Beans.';
                 expect(screen.getByText(!price_c ? FREE
                     : read === 'loaded' && !whole ? `${ask} After the 1.5% market fee you get 118.20 Beans.`
@@ -349,6 +350,11 @@ describe('what is held, and how much: never said where nothing is, never a figur
         await openListing(post, [dealOn(post.id, { amount_c: 0, buyerPublicKey: ME, sellerPublicKey: 'david-pk' })]);
         expect(screen.getByTestId('taker-line').textContent).toBe('✅ You took this up on 24 Oct');
         expect(document.body.textContent).not.toMatch(/held in trust/i);
+        // It says whose step it is; that no Beans move is the confirm box's answer, said once (review of #3535).
+        expect(screen.getByText('Waiting on you: mark it done')).toBeInTheDocument();
+        expect(screen.queryAllByText(FREE)).toHaveLength(0);
+        fireEvent.click(screen.getByRole('button', { name: '✅ Mark as done' }));
+        expect(screen.getAllByText(FREE)).toHaveLength(1);
     });
 
     it("the yes to a free request is \"Approve\", to a paid one \"Approve and hold in trust\"", async () => {

@@ -149,7 +149,9 @@ describe('the ledger: every web write in src/lib, placed', () => {
     /** Worded above. */
     const WORDED_HERE = ['sendTransfer', 'giveCreditLine', 'treasuryPledge', 'treasurySweep', 'removeFriendApi'];
     /** Already said in their own words, held by their own tests (core billLines, PAY_UNANSWERED_RETRY, payNowLostLine, takeUpLostLine). */
-    const SAID = ['payBill', 'declineBill', 'withdrawBill', 'payTheCommons', 'payNowMarketplacePost', 'treasuryTakeUp'];
+    const SAID = ['payBill', 'declineBill', 'withdrawBill', 'payTheCommons', 'payNowMarketplacePost', 'treasuryTakeUp',
+        // MarketplacePage's takeUpFailedWords (core LOST_ANSWER_WORDS.takeUp), held by MarketplacePage.accept-lost.test.tsx.
+        'acceptMarketplacePost', 'requestMarketplacePost'];
     /**
      * Moves value, or changes who is in or connected, and some caller still shows the browser's words or says nothing
      * happened when the answer was lost: the next slice (PR body, "What splits off"). Only ever shrinks.
@@ -157,7 +159,7 @@ describe('the ledger: every web write in src/lib, placed', () => {
     const OWED = [
         // Value.
         'vouchForMember', 'raiseKnownFloor', 'setVoucherBudget', 'stopVoucher', 'makeVoucher', 'completeMarketplaceTransaction',
-        'cancelMarketplaceTransaction', 'acceptMarketplacePost', 'requestMarketplacePost', 'approveMarketplaceRequest',
+        'cancelMarketplaceTransaction', 'approveMarketplaceRequest',
         'rejectMarketplaceRequest', 'cancelMarketplaceRequest', 'treasuryApprove', 'treasuryReject', 'treasuryComplete',
         'stopStandingDeal', 'lowerStandingPeriod', 'answerStandingAsk', 'withdrawStandingAsk', 'commissionListing',
         'deleteCrowdfundProject', 'initiateWindUp', 'cancelWindUp', 'finaliseWindUp', 'requestToJoinEnterprise',

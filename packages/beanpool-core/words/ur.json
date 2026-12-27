@@ -3105,7 +3105,7 @@
   "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received": "{name} · {whatFor} · {n} پھلیاں · {date} کو ادا ہوا · {net} پھلیاں موصول ہوئیں",
   "{name} · {whatFor} · {n} Beans · expired, not paid": "{name} · {whatFor} · {n} پھلیاں · میعاد ختم، ادا نہیں ہوا",
   "{name} · {whatFor} · {n} Beans · withdrawn": "{name} · {whatFor} · {n} پھلیاں · واپس لے لیا گیا",
-  "🧾 Bill from {name}": "🧾 {name} کی طرف سے بل",
+  "📃 Bill from {name}": "📃 {name} کی طرف سے بل",
   "{n} Beans": "{n} پھلیاں",
   "About: {title} ›": "متعلق: {title} ›",
   "Sent {date} · waits until {until}": "{date} کو بھیجا گیا · {until} تک منتظر",
@@ -3122,7 +3122,7 @@
   "Post an Offer to open your credit line, then you can pay this.": "اپنی کریڈٹ لائن کھولنے کے لیے ایک پیشکش پوسٹ کریں، پھر آپ اسے ادا کر سکتے ہیں۔",
   "A first bill from someone can only be paid with Beans you hold. You hold {held}. Earn Beans by selling or helping: post an Offer. The bill waits until {date}.": "کسی کی طرف سے پہلا بل صرف ان پھلیوں سے ادا کیا جا سکتا ہے جو آپ کے پاس موجود ہیں۔ آپ کے پاس {held} ہیں۔ بیچ کر یا مدد کر کے پھلیاں کمائیں: پیشکش پوسٹ کریں۔ بل {date} تک انتظار کرتا ہے۔",
   "You need {n} Beans to pay this. Earn Beans by selling or helping: post an Offer. The bill waits until {date}.": "اسے ادا کرنے کے لیے آپ کو {n} پھلیوں کی ضرورت ہے۔ بیچ کر یا مدد کر کے پھلیاں کمائیں: پیشکش پوسٹ کریں۔ بل {date} تک انتظار کرتا ہے۔",
-  "🧾 Bill": "🧾 بل",
+  "📃 Bill": "📃 بل",
   "{name} sent you a bill: {whatFor} · {n} Beans. You choose whether to pay.": "{name} نے آپ کو بل بھیجا: {whatFor} · {n} پھلیاں۔ ادائیگی کرنے یا نہ کرنے کا انتخاب آپ کا ہے۔",
   "Bill from {name}: {whatFor} · {n} Beans": "{name} کی طرف سے بل: {whatFor} · {n} پھلیاں",
   "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans": "{name} کی طرف سے بل، جن کے ساتھ آپ نے پہلے لین دین نہیں کیا: {whatFor} · {n} پھلیاں",
@@ -3968,31 +3968,6 @@
   "Held in trust: {title} (for {name})": "امانت میں محفوظ: {title} (برائے {name})",
   "Paid {name}: {title}": "{name} کو ادا کیا: {title}",
   "Held, then sent back: {title}": "امانت میں رکھا گیا، پھر واپس بھیجا گیا: {title}",
-  "This one is free. No Beans move.": "یہ مفت ہے۔ کوئی پھلی منتقل نہیں ہوتی۔",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "آپ {n} پھلی دیتے ہیں۔ یہ امانت میں محفوظ رہتی ہے جب تک آپ نہ کہیں کہ کام ہو گیا۔ پھر {name} کو {net} ملتی ہیں۔ {rate} مارکیٹ فیس کامنز میں جاتی ہے۔",
-    "other": "آپ {n} پھلیاں دیتے ہیں۔ یہ امانت میں محفوظ رہتی ہیں جب تک آپ نہ کہیں کہ کام ہو گیا۔ پھر {name} کو {net} ملتی ہیں۔ {rate} مارکیٹ فیس کامنز میں جاتی ہے۔"
-  },
-  "{rate}%": "{rate}%",
-  "The Beans are held in trust when you confirm.": "آپ کی تصدیق پر پھلیاں امانت میں رکھی جائیں گی۔",
-  "The Beans are held in trust when {name} says yes.": "{name} کے ہاں کہنے پر پھلیاں امانت میں رکھی جائیں گی۔",
-  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "{name} کے ہاں کہنے تک کچھ بھی روکا نہیں جاتا۔ پھر چیز واپس آنے پر آپ کے جاری کرنے تک فیس امانت میں رہتی ہے۔ {rate} بازار فیس مشترکہ سیکشن میں جاتی ہے۔",
-  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "{name} کے ہاں کہنے تک کچھ بھی روکا نہیں جاتا۔ پھر {n} پھلی امانت میں رکھی جاتی ہے۔ واپسی پر آپ اسے جاری کرتے ہیں اور {name} کو {net} ملتی ہیں۔ {rate} بازار فیس مشترکہ سیکشن میں جاتی ہے۔",
-    "other": "{name} کے ہاں کہنے تک کچھ بھی روکا نہیں جاتا۔ پھر {n} پھلیاں امانت میں رکھی جاتی ہیں۔ واپسی پر آپ انہیں جاری کرتے ہیں اور {name} کو {net} ملتی ہیں۔ {rate} بازار فیس مشترکہ سیکشن میں جاتی ہے۔"
-  },
-  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "جو طے ہوا وہ کریں، پھر {name} سے پھلیاں جاری کرنے کو کہیں۔ {rate} بازار فیس کے بعد آپ کو {net} ملتی ہیں۔",
-  "Do what you agreed, then ask {name} to release the Beans.": "جو طے ہوا وہ کریں، پھر {name} سے پھلیاں جاری کرنے کو کہیں۔",
-  "{title}: {text}": "{title}: {text}",
-  "Free to borrow. Nothing is held: the lender says yes first.": "ادھار لینا مفت ہے۔ کچھ بھی روکا نہیں جاتا: ادھار دینے والا پہلے ہاں کہتا ہے۔",
-  "If this post still shows here, you have not had your Beans yet.": "اگر یہ پوسٹ ابھی تک یہاں نظر آ رہی ہے تو آپ کو اپنی پھلیاں ابھی نہیں ملیں۔",
-  "Cancel this deal? It is free, so no Beans move.": "یہ سودا منسوخ کریں؟ یہ مفت ہے، اس لیے کوئی پھلی منتقل نہیں ہوتی۔",
-  "Deal cancelled. It was free, so no Beans moved.": "سودا منسوخ ہو گیا۔ یہ مفت تھا، اس لیے کوئی پھلی منتقل نہیں ہوئی۔",
-  "Cancel this deal? The Beans held in trust go back to you.": "یہ سودا منسوخ کریں؟ امانت میں رکھی پھلیاں آپ کو واپس مل جائیں گی۔",
-  "Cancel this deal? The Beans held in trust go back to {name}.": "یہ سودا منسوخ کریں؟ امانت میں رکھی پھلیاں {name} کو واپس جائیں گی۔",
-  "Deal cancelled. The Beans went back to you.": "سودا منسوخ ہو گیا۔ پھلیاں آپ کو واپس مل گئیں۔",
-  "Deal cancelled. The Beans went back to {name}.": "سودا منسوخ ہو گیا۔ پھلیاں {name} کو واپس چلی گئیں۔",
-  "the buyer": "خریدار",
   "the seller": "فروخت کنندہ",
   "The Commons": "کامنز",
   "Another community": "ایک اور کمیونٹی",
@@ -4049,5 +4024,30 @@
   "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
     "one": "{rate} بازار فیس کے بعد آپ کو ہر ایک کے لیے {n} پھلی، یا سب کے لیے {all} پھلیاں ملتی ہیں۔",
     "other": "{rate} بازار فیس کے بعد آپ کو ہر ایک کے لیے {n} پھلیاں، یا سب کے لیے {all} پھلیاں ملتی ہیں۔"
-  }
+  },
+  "This one is free. No Beans move.": "یہ مفت ہے۔ کوئی پھلی منتقل نہیں ہوتی۔",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "آپ {n} پھلی دیتے ہیں۔ یہ امانت میں محفوظ رہتی ہے جب تک آپ نہ کہیں کہ کام ہو گیا۔ پھر {name} کو {net} ملتی ہیں۔ {rate} مارکیٹ فیس کامنز میں جاتی ہے۔",
+    "other": "آپ {n} پھلیاں دیتے ہیں۔ یہ امانت میں محفوظ رہتی ہیں جب تک آپ نہ کہیں کہ کام ہو گیا۔ پھر {name} کو {net} ملتی ہیں۔ {rate} مارکیٹ فیس کامنز میں جاتی ہے۔"
+  },
+  "{rate}%": "{rate}%",
+  "The Beans are held in trust when you confirm.": "آپ کی تصدیق پر پھلیاں امانت میں رکھی جائیں گی۔",
+  "The Beans are held in trust when {name} says yes.": "{name} کے ہاں کہنے پر پھلیاں امانت میں رکھی جائیں گی۔",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "{name} کے ہاں کہنے تک کچھ بھی روکا نہیں جاتا۔ پھر چیز واپس آنے پر آپ کے جاری کرنے تک فیس امانت میں رہتی ہے۔ {rate} بازار فیس مشترکہ سیکشن میں جاتی ہے۔",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "{name} کے ہاں کہنے تک کچھ بھی روکا نہیں جاتا۔ پھر {n} پھلی امانت میں رکھی جاتی ہے۔ واپسی پر آپ اسے جاری کرتے ہیں اور {name} کو {net} ملتی ہیں۔ {rate} بازار فیس مشترکہ سیکشن میں جاتی ہے۔",
+    "other": "{name} کے ہاں کہنے تک کچھ بھی روکا نہیں جاتا۔ پھر {n} پھلیاں امانت میں رکھی جاتی ہیں۔ واپسی پر آپ انہیں جاری کرتے ہیں اور {name} کو {net} ملتی ہیں۔ {rate} بازار فیس مشترکہ سیکشن میں جاتی ہے۔"
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "جو طے ہوا وہ کریں، پھر {name} سے پھلیاں جاری کرنے کو کہیں۔ {rate} بازار فیس کے بعد آپ کو {net} ملتی ہیں۔",
+  "Do what you agreed, then ask {name} to release the Beans.": "جو طے ہوا وہ کریں، پھر {name} سے پھلیاں جاری کرنے کو کہیں۔",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "ادھار لینا مفت ہے۔ کچھ بھی روکا نہیں جاتا: ادھار دینے والا پہلے ہاں کہتا ہے۔",
+  "If this post still shows here, you have not had your Beans yet.": "اگر یہ پوسٹ ابھی تک یہاں نظر آ رہی ہے تو آپ کو اپنی پھلیاں ابھی نہیں ملیں۔",
+  "Cancel this deal? It is free, so no Beans move.": "یہ سودا منسوخ کریں؟ یہ مفت ہے، اس لیے کوئی پھلی منتقل نہیں ہوتی۔",
+  "Deal cancelled. It was free, so no Beans moved.": "سودا منسوخ ہو گیا۔ یہ مفت تھا، اس لیے کوئی پھلی منتقل نہیں ہوئی۔",
+  "Cancel this deal? The Beans held in trust go back to you.": "یہ سودا منسوخ کریں؟ امانت میں رکھی پھلیاں آپ کو واپس مل جائیں گی۔",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "یہ سودا منسوخ کریں؟ امانت میں رکھی پھلیاں {name} کو واپس جائیں گی۔",
+  "Deal cancelled. The Beans went back to you.": "سودا منسوخ ہو گیا۔ پھلیاں آپ کو واپس مل گئیں۔",
+  "Deal cancelled. The Beans went back to {name}.": "سودا منسوخ ہو گیا۔ پھلیاں {name} کو واپس چلی گئیں۔",
+  "the buyer": "خریدار"
 }

@@ -99,7 +99,7 @@ export const ARCHETYPES: Record<ArchetypeKey, ArchetypeInfo> = {
     sage: {
         key: 'sage',
         name: word('The Sage'),
-        emoji: '🧭',
+        emoji: '🦉',
         tagline: word('Insight, Systems & Deep Knowledge'),
         description: word('You prefer to understand how things work before acting, and to build tools others can use. Works best with time to think and clear written information.'),
         superpowers: [
@@ -144,7 +144,7 @@ export const ARCHETYPES: Record<ArchetypeKey, ArchetypeInfo> = {
     champion: {
         key: 'champion',
         name: word('The Champion'),
-        emoji: '🪵',
+        emoji: '🦁',
         tagline: word('Advocacy, Courage & Direct Action'),
         description: word('You prefer direct action, plain talk and standing up for what is fair. Works best when people say what they mean and stand behind their word.'),
         superpowers: [
@@ -200,7 +200,7 @@ export const QUICK_SPARK_QUESTIONS: QuizQuestion[] = [
         prompt: word('How do you prefer to bring value to a shared effort?'),
         options: [
             { text: word('Crafting the creative identity, story, and meaningful details'), emoji: '🎨', target: 'artisan' },
-            { text: word('Researching the best tools, systems, and technical approaches'), emoji: '🧭', target: 'sage' },
+            { text: word('Researching the best tools, systems, and technical approaches'), emoji: '🦉', target: 'sage' },
             { text: word('Identifying potential roadblocks and building trust among the team'), emoji: '🛡️', target: 'guardian' },
         ],
     },
@@ -209,7 +209,7 @@ export const QUICK_SPARK_QUESTIONS: QuizQuestion[] = [
         prompt: word('What kind of contribution brings you the most energy?'),
         options: [
             { text: word('Brainstorming fresh ideas and exploring possibilities'), emoji: '✨', target: 'spark' },
-            { text: word('Tackling tough challenges and making decisive things happen'), emoji: '🪵', target: 'champion' },
+            { text: word('Tackling tough challenges and making decisive things happen'), emoji: '🦁', target: 'champion' },
             { text: word('Bringing people together to find peaceful, shared consensus'), emoji: '🕊️', target: 'harmonizer' },
         ],
     },
@@ -227,8 +227,8 @@ export const QUICK_SPARK_QUESTIONS: QuizQuestion[] = [
         prompt: word('If a challenge or disagreement arises in a group, your instinct is to:'),
         options: [
             { text: word('Listen to everyone patiently and find common ground'), emoji: '🕊️', target: 'harmonizer' },
-            { text: word('Address the issue directly and advocate for fairness'), emoji: '🪵', target: 'champion' },
-            { text: word('Take a step back to analyze the root causes and data'), emoji: '🧭', target: 'sage' },
+            { text: word('Address the issue directly and advocate for fairness'), emoji: '🦁', target: 'champion' },
+            { text: word('Take a step back to analyze the root causes and data'), emoji: '🦉', target: 'sage' },
         ],
     },
     {
@@ -253,7 +253,7 @@ export const QUICK_SPARK_QUESTIONS: QuizQuestion[] = [
         id: 'q8',
         prompt: word('When exploring new tools or resources for the community, you love to:'),
         options: [
-            { text: word('Deep-dive into documentation and understand how it works'), emoji: '🧭', target: 'sage' },
+            { text: word('Deep-dive into documentation and understand how it works'), emoji: '🦉', target: 'sage' },
             { text: word('Dream up exciting new ways the community can use it'), emoji: '✨', target: 'spark' },
             { text: word('Ensure the tool is secure and protects members\' privacy'), emoji: '🛡️', target: 'guardian' },
         ],
@@ -262,7 +262,7 @@ export const QUICK_SPARK_QUESTIONS: QuizQuestion[] = [
         id: 'q9',
         prompt: word('What principle matters most to you in local cooperation?'),
         options: [
-            { text: word('Standing strong for fairness and standing up for others'), emoji: '🪵', target: 'champion' },
+            { text: word('Standing strong for fairness and standing up for others'), emoji: '🦁', target: 'champion' },
             { text: word('Creating an atmosphere of peace, patience, and inclusion'), emoji: '🕊️', target: 'harmonizer' },
             { text: word('Cultivating authentic beauty, expression, and uniqueness'), emoji: '🎨', target: 'artisan' },
         ],

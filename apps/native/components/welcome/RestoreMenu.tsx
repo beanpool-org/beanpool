@@ -43,7 +43,7 @@ export function RestoreMenu({ colors, dark, logos, onSocial, onWords, onCommunit
             </Pressable>
             {/* Lost the phone and the words: an admin's re-key code (app/rekey-code.tsx, #1768). */}
             <Pressable style={styles.recoverBtn} onPress={onRekey} accessibilityRole="button">
-                <Text style={styles.recoverBtnText}>{t('🪪 An admin gave me a re-key code')}</Text>
+                <Text style={styles.recoverBtnText}>{t('🎫 An admin gave me a re-key code')}</Text>
             </Pressable>
             {/* Signed in on the web: that browser shows a code, this phone scans it (front doors S9). */}
             <Pressable style={styles.recoverBtn} onPress={onBrowser} accessibilityRole="button" accessibilityHint={t('For an account you use in a web browser.')}>

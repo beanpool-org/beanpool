@@ -3897,8 +3897,8 @@
   "🌱 You were invited by {name} · admin": "🌱 Du wurdest von {name} eingeladen · Admin",
   "🌱 You were invited by {name} · owner": "🌱 Du wurdest von {name} eingeladen · Eigentümer",
   "📷 Add a photo": "📷 Foto hinzufügen",
-  "🧾 Bill": "🧾 Rechnung",
-  "🧾 Bill from {name}": "🧾 Rechnung von {name}",
+  "📃 Bill": "📃 Rechnung",
+  "📃 Bill from {name}": "📃 Rechnung von {name}",
   "＋ Add local knowledge": "＋ Lokales Wissen hinzufügen",
   "＋ Suggest knowledge": "＋ Wissen vorschlagen",
   "Closed\u0004poll": "Geschlossen",
@@ -3968,31 +3968,6 @@
   "Held in trust: {title} (for {name})": "Treuhänderisch verwahrt: {title} (für {name})",
   "Paid {name}: {title}": "{name} bezahlt: {title}",
   "Held, then sent back: {title}": "Verwahrt, dann zurückgegangen: {title}",
-  "This one is free. No Beans move.": "Das ist kostenlos. Es werden keine Bohnen übertragen.",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "Du zahlst {n} Bohne. Sie wird treuhänderisch verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut.",
-    "other": "Du zahlst {n} Bohnen. Sie werden treuhänderisch verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut."
-  },
-  "{rate}%": "{rate} %",
-  "The Beans are held in trust when you confirm.": "Die Bohnen werden treuhänderisch verwahrt, wenn du bestätigst.",
-  "The Beans are held in trust when {name} says yes.": "Die Bohnen werden treuhänderisch verwahrt, wenn {name} Ja sagt.",
-  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "Nichts wird einbehalten, bis {name} Ja sagt. Dann wird die Gebühr treuhänderisch verwahrt, bis du sie nach der Rückgabe freigibst. Die Marktgebühr von {rate} geht an das Gemeingut.",
-  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "Nichts wird einbehalten, bis {name} Ja sagt. Dann wird {n} Bohne treuhänderisch verwahrt. Nach der Rückgabe gibst du sie frei und {name} erhält {net}. Die Marktgebühr von {rate} geht an das Gemeingut.",
-    "other": "Nichts wird einbehalten, bis {name} Ja sagt. Dann werden {n} Bohnen treuhänderisch verwahrt. Nach der Rückgabe gibst du sie frei und {name} erhält {net}. Die Marktgebühr von {rate} geht an das Gemeingut."
-  },
-  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Tu, was vereinbart ist, und bitte dann {name}, die Bohnen freizugeben. Nach der Marktgebühr von {rate} erhältst du {net}.",
-  "Do what you agreed, then ask {name} to release the Beans.": "Tu, was vereinbart ist, und bitte dann {name}, die Bohnen freizugeben.",
-  "{title}: {text}": "{title}: {text}",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Kostenlos auszuleihen. Nichts wird einbehalten: Wer verleiht, stimmt zuerst zu.",
-  "If this post still shows here, you have not had your Beans yet.": "Wenn dieser Beitrag noch hier steht, hast du deine Bohnen noch nicht erhalten.",
-  "Cancel this deal? It is free, so no Beans move.": "Diesen Deal abbrechen? Er ist kostenlos, es bewegen sich keine Bohnen.",
-  "Deal cancelled. It was free, so no Beans moved.": "Deal abgebrochen. Er war kostenlos, es haben sich keine Bohnen bewegt.",
-  "Cancel this deal? The Beans held in trust go back to you.": "Diesen Deal abbrechen? Die verwahrten Bohnen gehen an dich zurück.",
-  "Cancel this deal? The Beans held in trust go back to {name}.": "Diesen Deal abbrechen? Die verwahrten Bohnen gehen an {name} zurück.",
-  "Deal cancelled. The Beans went back to you.": "Deal abgebrochen. Die Bohnen sind an dich zurückgegangen.",
-  "Deal cancelled. The Beans went back to {name}.": "Deal abgebrochen. Die Bohnen sind an {name} zurückgegangen.",
-  "the buyer": "die kaufende Person",
   "the seller": "die verkaufende Person",
   "The Commons": "Das Gemeingut",
   "Another community": "Eine andere Community",
@@ -4049,5 +4024,30 @@
   "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
     "one": "Nach der Marktgebühr von {rate} erhältst du {n} Bohne je Stück oder {all} Bohnen für alle.",
     "other": "Nach der Marktgebühr von {rate} erhältst du {n} Bohnen je Stück oder {all} Bohnen für alle."
-  }
+  },
+  "This one is free. No Beans move.": "Das ist kostenlos. Es werden keine Bohnen übertragen.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Du zahlst {n} Bohne. Sie wird treuhänderisch verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut.",
+    "other": "Du zahlst {n} Bohnen. Sie werden treuhänderisch verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut."
+  },
+  "{rate}%": "{rate} %",
+  "The Beans are held in trust when you confirm.": "Die Bohnen werden treuhänderisch verwahrt, wenn du bestätigst.",
+  "The Beans are held in trust when {name} says yes.": "Die Bohnen werden treuhänderisch verwahrt, wenn {name} Ja sagt.",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "Nichts wird einbehalten, bis {name} Ja sagt. Dann wird die Gebühr treuhänderisch verwahrt, bis du sie nach der Rückgabe freigibst. Die Marktgebühr von {rate} geht an das Gemeingut.",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Nichts wird einbehalten, bis {name} Ja sagt. Dann wird {n} Bohne treuhänderisch verwahrt. Nach der Rückgabe gibst du sie frei und {name} erhält {net}. Die Marktgebühr von {rate} geht an das Gemeingut.",
+    "other": "Nichts wird einbehalten, bis {name} Ja sagt. Dann werden {n} Bohnen treuhänderisch verwahrt. Nach der Rückgabe gibst du sie frei und {name} erhält {net}. Die Marktgebühr von {rate} geht an das Gemeingut."
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Tu, was vereinbart ist, und bitte dann {name}, die Bohnen freizugeben. Nach der Marktgebühr von {rate} erhältst du {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Tu, was vereinbart ist, und bitte dann {name}, die Bohnen freizugeben.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Kostenlos auszuleihen. Nichts wird einbehalten: Wer verleiht, stimmt zuerst zu.",
+  "If this post still shows here, you have not had your Beans yet.": "Wenn dieser Beitrag noch hier steht, hast du deine Bohnen noch nicht erhalten.",
+  "Cancel this deal? It is free, so no Beans move.": "Diesen Deal abbrechen? Er ist kostenlos, es bewegen sich keine Bohnen.",
+  "Deal cancelled. It was free, so no Beans moved.": "Deal abgebrochen. Er war kostenlos, es haben sich keine Bohnen bewegt.",
+  "Cancel this deal? The Beans held in trust go back to you.": "Diesen Deal abbrechen? Die verwahrten Bohnen gehen an dich zurück.",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "Diesen Deal abbrechen? Die verwahrten Bohnen gehen an {name} zurück.",
+  "Deal cancelled. The Beans went back to you.": "Deal abgebrochen. Die Bohnen sind an dich zurückgegangen.",
+  "Deal cancelled. The Beans went back to {name}.": "Deal abgebrochen. Die Bohnen sind an {name} zurückgegangen.",
+  "the buyer": "die kaufende Person"
 }

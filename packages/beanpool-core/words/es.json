@@ -3105,7 +3105,7 @@
   "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received": "{name} · {whatFor} · {n} frijoles · pagado {date} · {net} frijoles recibidos",
   "{name} · {whatFor} · {n} Beans · expired, not paid": "{name} · {whatFor} · {n} frijoles · vencido, sin pagar",
   "{name} · {whatFor} · {n} Beans · withdrawn": "{name} · {whatFor} · {n} frijoles · retirado",
-  "🧾 Bill from {name}": "🧾 Cobro de {name}",
+  "📃 Bill from {name}": "📃 Cobro de {name}",
   "{n} Beans": "{n} frijoles",
   "About: {title} ›": "Sobre: {title} ›",
   "Sent {date} · waits until {until}": "Enviado {date} · espera hasta {until}",
@@ -3122,7 +3122,7 @@
   "Post an Offer to open your credit line, then you can pay this.": "Publica una Oferta para abrir tu línea de crédito; luego podrás pagar esto.",
   "A first bill from someone can only be paid with Beans you hold. You hold {held}. Earn Beans by selling or helping: post an Offer. The bill waits until {date}.": "Un primer cobro de alguien solo se puede pagar con frijoles que ya tienes. Tienes {held}. Gana frijoles vendiendo o ayudando: publica una Oferta. El cobro espera hasta el {date}.",
   "You need {n} Beans to pay this. Earn Beans by selling or helping: post an Offer. The bill waits until {date}.": "Necesitas {n} frijoles para pagar esto. Gana frijoles vendiendo o ayudando: publica una Oferta. El cobro espera hasta el {date}.",
-  "🧾 Bill": "🧾 Cobro",
+  "📃 Bill": "📃 Cobro",
   "{name} sent you a bill: {whatFor} · {n} Beans. You choose whether to pay.": "{name} te envió un cobro: {whatFor} · {n} frijoles. Tú decides si pagas.",
   "Bill from {name}: {whatFor} · {n} Beans": "Cobro de {name}: {whatFor} · {n} frijoles",
   "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans": "Cobro de {name}, con quien no has hecho tratos: {whatFor} · {n} frijoles",
@@ -3968,31 +3968,6 @@
   "Held in trust: {title} (for {name})": "Retenido en custodia: {title} (para {name})",
   "Paid {name}: {title}": "Pagaste a {name}: {title}",
   "Held, then sent back: {title}": "Retenido y luego devuelto: {title}",
-  "This one is free. No Beans move.": "Esto es gratis. No se mueven frijoles.",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "Pagas {n} frijol. Queda retenido en custodia hasta que digas que el trabajo está hecho. Entonces {name} recibe {net}. La cuota de mercado del {rate} va a Bienes comunes.",
-    "other": "Pagas {n} frijoles. Quedan retenidos en custodia hasta que digas que el trabajo está hecho. Entonces {name} recibe {net}. La cuota de mercado del {rate} va a Bienes comunes."
-  },
-  "{rate}%": "{rate}%",
-  "The Beans are held in trust when you confirm.": "Los frijoles quedan en custodia cuando confirmas.",
-  "The Beans are held in trust when {name} says yes.": "Los frijoles quedan en custodia cuando {name} diga que sí.",
-  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "No se retiene nada hasta que {name} diga que sí. Entonces la tarifa queda en custodia hasta que la liberes, cuando lo hayas devuelto. La cuota de mercado del {rate} va a los Bienes comunes.",
-  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "No se retiene nada hasta que {name} diga que sí. Entonces {n} frijol queda en custodia. Cuando lo hayas devuelto, liberas el frijol y {name} recibe {net}. La cuota de mercado del {rate} va a los Bienes comunes.",
-    "other": "No se retiene nada hasta que {name} diga que sí. Entonces {n} frijoles quedan en custodia. Cuando lo hayas devuelto, liberas los frijoles y {name} recibe {net}. La cuota de mercado del {rate} va a los Bienes comunes."
-  },
-  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Haz lo acordado y pide a {name} que libere los frijoles. Tras la cuota de mercado del {rate} recibes {net}.",
-  "Do what you agreed, then ask {name} to release the Beans.": "Haz lo acordado y pide a {name} que libere los frijoles.",
-  "{title}: {text}": "{title}: {text}",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Gratis para pedir prestado. No se retiene nada: quien presta dice que sí primero.",
-  "If this post still shows here, you have not had your Beans yet.": "Si esta publicación sigue aquí, todavía no has recibido tus frijoles.",
-  "Cancel this deal? It is free, so no Beans move.": "¿Cancelar este trato? Es gratis, así que no se mueve ningún frijol.",
-  "Deal cancelled. It was free, so no Beans moved.": "Trato cancelado. Era gratis, así que no se movió ningún frijol.",
-  "Cancel this deal? The Beans held in trust go back to you.": "¿Cancelar este trato? Los frijoles en custodia vuelven a ti.",
-  "Cancel this deal? The Beans held in trust go back to {name}.": "¿Cancelar este trato? Los frijoles en custodia vuelven a {name}.",
-  "Deal cancelled. The Beans went back to you.": "Trato cancelado. Los frijoles volvieron a ti.",
-  "Deal cancelled. The Beans went back to {name}.": "Trato cancelado. Los frijoles volvieron a {name}.",
-  "the buyer": "quien compra",
   "the seller": "quien vende",
   "The Commons": "Los Bienes comunes",
   "Another community": "Otra comunidad",
@@ -4049,5 +4024,30 @@
   "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
     "one": "Tras la cuota de mercado del {rate} recibes {n} frijol por cada uno, o {all} frijoles por todos.",
     "other": "Tras la cuota de mercado del {rate} recibes {n} frijoles por cada uno, o {all} frijoles por todos."
-  }
+  },
+  "This one is free. No Beans move.": "Esto es gratis. No se mueven frijoles.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Pagas {n} frijol. Queda retenido en custodia hasta que digas que el trabajo está hecho. Entonces {name} recibe {net}. La cuota de mercado del {rate} va a Bienes comunes.",
+    "other": "Pagas {n} frijoles. Quedan retenidos en custodia hasta que digas que el trabajo está hecho. Entonces {name} recibe {net}. La cuota de mercado del {rate} va a Bienes comunes."
+  },
+  "{rate}%": "{rate}%",
+  "The Beans are held in trust when you confirm.": "Los frijoles quedan en custodia cuando confirmas.",
+  "The Beans are held in trust when {name} says yes.": "Los frijoles quedan en custodia cuando {name} diga que sí.",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "No se retiene nada hasta que {name} diga que sí. Entonces la tarifa queda en custodia hasta que la liberes, cuando lo hayas devuelto. La cuota de mercado del {rate} va a los Bienes comunes.",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "No se retiene nada hasta que {name} diga que sí. Entonces {n} frijol queda en custodia. Cuando lo hayas devuelto, liberas el frijol y {name} recibe {net}. La cuota de mercado del {rate} va a los Bienes comunes.",
+    "other": "No se retiene nada hasta que {name} diga que sí. Entonces {n} frijoles quedan en custodia. Cuando lo hayas devuelto, liberas los frijoles y {name} recibe {net}. La cuota de mercado del {rate} va a los Bienes comunes."
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Haz lo acordado y pide a {name} que libere los frijoles. Tras la cuota de mercado del {rate} recibes {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Haz lo acordado y pide a {name} que libere los frijoles.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Gratis para pedir prestado. No se retiene nada: quien presta dice que sí primero.",
+  "If this post still shows here, you have not had your Beans yet.": "Si esta publicación sigue aquí, todavía no has recibido tus frijoles.",
+  "Cancel this deal? It is free, so no Beans move.": "¿Cancelar este trato? Es gratis, así que no se mueve ningún frijol.",
+  "Deal cancelled. It was free, so no Beans moved.": "Trato cancelado. Era gratis, así que no se movió ningún frijol.",
+  "Cancel this deal? The Beans held in trust go back to you.": "¿Cancelar este trato? Los frijoles en custodia vuelven a ti.",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "¿Cancelar este trato? Los frijoles en custodia vuelven a {name}.",
+  "Deal cancelled. The Beans went back to you.": "Trato cancelado. Los frijoles volvieron a ti.",
+  "Deal cancelled. The Beans went back to {name}.": "Trato cancelado. Los frijoles volvieron a {name}.",
+  "the buyer": "quien compra"
 }

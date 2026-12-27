@@ -280,7 +280,7 @@ describe('the Pricing Guide\'s own items are drawn through t(), a community\'s c
     it('in English, exactly the catalog\'s words', () => {
         for (const item of DEFAULT_PRICING_CATALOG) {
             expect(pricingItemWords(item)).toEqual({
-                name: item.name, description: item.description,
+                emoji: item.emoji, name: item.name, description: item.description,
                 ...(item.seasonalityHint !== undefined ? { seasonalityHint: item.seasonalityHint } : {}),
                 ...(item.unit !== undefined ? { unit: item.unit } : {}),
             });
@@ -293,7 +293,7 @@ describe('the Pricing Guide\'s own items are drawn through t(), a community\'s c
         ['a renamed item keeps its new name', { ...base, name: 'Mending circle' }, ['Mending circle']],
         ['a rewritten description', { ...base, description: 'Bring your own thread' }, ['Bring your own thread']],
         ['a unit the community chose', { ...base, unit: 'fortnight' }, ['fortnight']],
-        ['an item the community added', { id: 'own-1', name: 'Sewing & Garment Mending Class (2hr)', description: 'Ours', unit: 'class' }, ['Sewing & Garment Mending Class (2hr)', 'Ours']],
+        ['an item the community added', { id: 'own-1', emoji: '🧵', name: 'Sewing & Garment Mending Class (2hr)', description: 'Ours', unit: 'class' }, ['Sewing & Garment Mending Class (2hr)', 'Ours']],
     ];
     it.each(changed)('%s', (_what, item, own) => {
         setLanguage(PSEUDO_LANG);

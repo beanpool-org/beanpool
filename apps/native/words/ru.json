@@ -5510,7 +5510,6 @@
   "A sign-in can be a second way back, and it lifts the limits on new 12-words accounts.": "Привязанный вход может стать вторым способом восстановления и снимает ограничения с новых аккаунтов на 12 словах.",
   "Says you checked you still have your 12 words written down": "Подтверждает, что вы проверили сохранность записанных 12 слов",
   "Select {name} for 🫘 {price}": "Выбрать {name} за 🫘 {price}",
-  "Offer →": "Предложить →",
   "Report price estimate for {name}": "Сообщить об ошибке оценки цены для {name}",
   "💡 Community Pricing Guide": "💡 Справочник цен сообщества",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
@@ -7730,7 +7729,6 @@
   "Photo with the card frame over it": "Фото с рамкой карточки поверх",
   "Drag or tap to move the frame": "Перетащите или нажмите, чтобы сдвинуть рамку",
   "On the card": "На карточке",
-  "All Items": "Все позиции",
   "This item": "Эта запись",
   "Untitled": "Без названия",
   "Tags used here": "Метки здесь",

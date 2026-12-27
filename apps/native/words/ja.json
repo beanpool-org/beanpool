@@ -4661,7 +4661,6 @@
   "Update available — v{version} has the latest community features.": "アップデートがあります — v{version}で最新のコミュニティ機能が利用できます。",
   "Upgrade": "アップグレード",
   "Select {name} for 🫘 {price}": "🫘 {price}で{name}を選択",
-  "Offer →": "オファー →",
   "Report price estimate for {name}": "{name}の目安価格を通報",
   "💡 Community Pricing Guide": "💡 コミュニティ価格ガイド",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
@@ -6950,7 +6949,6 @@
   "Photo with the card frame over it": "カードの枠が重なった写真",
   "Drag or tap to move the frame": "ドラッグまたはタップして枠を移動",
   "On the card": "カードでの表示",
-  "All Items": "すべての品目",
   "This item": "この項目",
   "Untitled": "無題",
   "Tags used here": "ここで使われているタグ",

@@ -409,13 +409,19 @@ describe("Android's Back on a sheet (A3): every phone <Modal> has onRequestClose
         'components/MyDealsSheet.tsx',
         'components/CategoryPickerSheet.tsx',
         'components/ReviewModal.tsx',
-        'app/new-listing.tsx',
         'app/(tabs)/settings.tsx',
         'components/CreateGroupModal.tsx',
     ])('%s: each of its Modals answers Back', (rel) => {
         const here = ALL_MODALS.filter((m) => m.where.startsWith(`${rel}:`));
         expect(here.length).toBeGreaterThan(0);
         expect(here.filter((m) => m.problem)).toEqual([]);
+    });
+
+    // New Post's chooser and category tiles are sheets drawn in the screen, not Modals (components/ScreenSheet.tsx): Back
+    // reaches them through the screen's own listener. new-post-one-screen-render.test.ts presses it.
+    it('New Post\'s own sheets answer Back through useInScreenBack', () => {
+        expect(read('components/ScreenSheet.tsx')).toContain('useInScreenBack(onClose);');
+        expect(ALL_MODALS.filter((m) => m.where.startsWith('app/new-listing.tsx:'))).toEqual([]);
     });
 
     it('none anywhere in the phone app ignores Back', () => {

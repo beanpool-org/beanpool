@@ -687,12 +687,14 @@ describe('MapPage: an Offer or a Need asks for its category, as on the phone (P6
         const select = within(panel).getByTestId('new-post-category') as HTMLSelectElement;
         expect(select).toHaveValue('');
         expect(within(panel).getByRole('option', { name: '📂 Select a category' })).toBeDisabled();
-        const submit = within(panel).getByRole('button', { name: '📂 Select a category' });
+        const submit = within(panel).getByRole('button', { name: 'Add a title' });
         expect(submit).toBeDisabled();
+        fireEvent.change(within(panel).getByPlaceholderText(/What do you/), { target: { value: 'A ladder' } });
+        expect(within(panel).getByRole('button', { name: 'Pick a category' })).toBeDisabled();
         pickCategory(panel, 'tools');
         expect(select).toHaveValue('tools');
-        expect(within(panel).queryByRole('button', { name: '📂 Select a category' })).toBeNull();
-        expect(within(panel).getByRole('button', { name: '📍 Map location required' })).toBeDisabled();
+        expect(within(panel).queryByRole('button', { name: 'Pick a category' })).toBeNull();
+        expect(within(panel).getByRole('button', { name: 'Add a description' })).toBeDisabled();
     });
 });
 
@@ -3234,7 +3236,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
     it('Beans off (global, no price box): a Need with no photo asks for a photo, and with one goes up free', async () => {
         const { panel, create } = await fillNeed(false, true);
         expect(within(panel).queryByPlaceholderText('Beans')).toBeNull();
-        const send = within(panel).getByRole('button', { name: '📷 Add a photo' });
+        const send = within(panel).getByRole('button', { name: 'Add a photo' });
         expect(send).toBeDisabled();
         await act(async () => { fireEvent.click(send); });
         expect(create).not.toHaveBeenCalled();
@@ -3433,7 +3435,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
         showGiftMoment(null);
         const { panel, create } = await fillNeed(true, true);
         expect(within(panel).queryByText(/List an Offer first/)).toBeNull();
-        expect(within(panel).getByRole('button', { name: '📷 Add a photo' })).toBeDisabled();
+        expect(within(panel).getByRole('button', { name: 'Add a photo' })).toBeDisabled();
         create.mockRejectedValueOnce(Object.assign(new Error('Share one thing you could offer first. Then ask for anything.'), { code: 'OFFER_FIRST' }));
         window.alert = vi.fn();
         await pickPhoto(panel);
@@ -4290,7 +4292,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
     it('Beans on: a Need with a price and no photo stays disabled until a photo is added', async () => {
         const { panel, create } = await fillNeed(true, false);
         expect(within(panel).getByText(/0\/5 photos/)).toHaveTextContent('(at least 1 required)');
-        const send = within(panel).getByRole('button', { name: '📷 Add a photo' });
+        const send = within(panel).getByRole('button', { name: 'Add a photo' });
         expect(send).toBeDisabled();
         await act(async () => { fireEvent.click(send); });
         expect(create).not.toHaveBeenCalled();

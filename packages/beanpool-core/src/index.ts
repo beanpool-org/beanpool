@@ -67,6 +67,8 @@ export * from './notify-reach.js';
 export * from './need-answer-words.js';
 export * from './listing-price.js';
 export * from './price-units.js';
+// The words on the Offer / Need form's button, one rule for both apps.
+export * from './post-button.js';
 export * from './post-type-lines.js';
 export * from './knowledge.js';
 export * from './knowledge-write-words.js';

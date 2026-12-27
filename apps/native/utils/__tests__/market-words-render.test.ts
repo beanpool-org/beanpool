@@ -392,14 +392,12 @@ describe('More › Pricing Guide opens its window once More has gone', () => {
 });
 
 /**
- * The Market's post buttons (Rob, iOS, 9 Nov: the Market stopped taking taps and scrolls). "Post your first Offer", the empty
- * feed's "+ Create First Post" and the filtered feed's "+ Post a Deal" used to push the listing screen with `newPost=true`,
- * a full-window transparentModal that drew nothing until its own chooser opened; on iOS that chooser was refused and the empty
- * screen stayed on top. They open the Market's own chooser now (the one the + and ADD POST open); no screen is pushed until a
- * pick is made, and each pick opens the same form as before.
+ * The Market's post buttons (Rob, iOS, 9 Nov: the Market stopped taking taps and scrolls). "+ ADD POST", the empty feed's
+ * "+ Create First Post" and the filtered feed's "+ Post a Deal" each open the one New Post screen on its first step
+ * (app/new-listing.tsx, newPost=true). That screen's chooser is a view in it, not a Modal, so iOS has nothing to refuse while
+ * the screen arrives: what froze the Market on 9 Nov, held in map-words-render.test.ts.
  */
-describe('the Market\'s post buttons open its own chooser: no listing screen is pushed until a pick', () => {
-    const chooser = () => Array.from(host.querySelectorAll('[data-modal]')).find((m) => m.textContent?.includes('Create New Post')) ?? null;
+describe('the Market\'s post buttons open the one New Post screen', () => {
     const buttonHolding = (shown: string) => Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.includes(shown)) ?? null;
     const searchFor = async (text: string) => {
         const search = host.querySelector('input[placeholder]') as HTMLInputElement;
@@ -409,12 +407,13 @@ describe('the Market\'s post buttons open its own chooser: no listing screen is 
         });
         await settle();
     };
+    const theChooser = [{ pathname: '/new-listing', params: { newPost: 'true' } }];
 
-    async function opensTheChooser(what: string, button: () => Element | null) {
-        expect(chooser(), `${what}: closed to begin with`).toBeNull();
+    async function opensTheScreen(what: string, button: () => Element | null) {
+        expect(nav.pushed, `${what}: nothing pushed to begin with`).toEqual([]);
         await click(button(), what);
-        expect(chooser(), `${what} opens the chooser`).not.toBeNull();
-        expect(nav.pushed, `${what} pushes no listing screen`).toEqual([]);
+        expect(nav.pushed, `${what} opens New Post on its chooser`).toEqual(theChooser);
+        expect(host.querySelector('[data-testid="new-post-type-sheet"]'), 'no chooser of the Market\'s own').toBeNull();
     }
 
     // "➕ Post your first Offer" went with the Market's "One step to unlock trading" banner (D1, Marty 5 Dec 2026): credit
@@ -423,18 +422,13 @@ describe('the Market\'s post buttons open its own chooser: no listing screen is 
         await renderIn('en');
         expect(host.textContent).not.toContain('One step to unlock trading');
         expect(buttonHolding('Post your first Offer')).toBeNull();
-        await opensTheChooser('the +', () => byLabel('Add a post'));
-        // A pick hands its own type to the listing screen, as the + does: Need is a Need, not an Offer.
-        await click(host.querySelector('[data-modal] [aria-label^="Need:"]'), 'Need in the chooser');
-        expect(nav.pushed).toEqual([{ pathname: '/new-listing', params: { newPost: 'need' } }]);
+        await opensTheScreen('the +', () => byLabel('Add a post'));
     });
 
     it('"+ Post a Deal" (a search with no matches)', async () => {
         await renderIn('en');
         await searchFor('zzzz');
-        await opensTheChooser('+ Post a Deal', () => buttonHolding('+ Post a Deal'));
-        await click(host.querySelector('[data-modal] [aria-label^="Offer:"]'), 'Offer in the chooser');
-        expect(nav.pushed).toEqual([{ pathname: '/new-listing', params: { newPost: 'offer' } }]);
+        await opensTheScreen('+ Post a Deal', () => buttonHolding('+ Post a Deal'));
     });
 
     it('the Events pill with no events: says so, and Start one opens the event form, not the chooser (sweep A11)', async () => {
@@ -444,7 +438,6 @@ describe('the Market\'s post buttons open its own chooser: no listing screen is 
         expect(host.textContent).toContain('No events coming up yet.');
         expect(buttonHolding('+ Post a Deal')).toBeNull();
         await click(buttonHolding('Start one ›'), 'Start one');
-        expect(chooser()).toBeNull();
         expect(nav.pushed).toEqual([]);
         expect(host.querySelector('[data-testid="event-form"]'), 'the event form is up').not.toBeNull();
     });
@@ -453,60 +446,7 @@ describe('the Market\'s post buttons open its own chooser: no listing screen is 
         net.answer = community({ getPosts: [], getMarketplaceTransactions: [], signedGet: { status: 200, ok: true, json: async () => ({ feed: [] }) } });
         sync.landed = true;
         await renderIn('en');
-        await opensTheChooser('Create First Post', () => byLabel('Create First Post'));
-    });
-
-    it('Poll and Event in that chooser open the Market\'s own forms, as the + does: no listing screen at all', async () => {
-        await renderIn('en');
-        await click(byLabel('Add a post'), 'the +');
-        await click(host.querySelector('[data-modal] [aria-label^="Community Poll:"]'), 'Poll in the chooser');
-        expect(nav.pushed).toEqual([]);
-        expect(chooser()).toBeNull();
-        expect(host.querySelector('[data-testid="poll-form"]'), 'the poll form is up (Android)').not.toBeNull();
-    });
-
-    /**
-     * Round 2 of #2984. The chooser's pick asked for the poll or event Modal in the same commit that began closing the chooser.
-     * iOS cannot present while another controller is still being dismissed; React Native then holds the Modal as presented and
-     * never asks again, so nothing was drawn, `showNewPollModal` stayed true, and every later Poll tap (the +, ADD POST, these
-     * buttons) set true on true and did nothing until the Market remounted. On iOS the pick waits for the chooser's `onDismiss`.
-     */
-    describe('iOS: a Poll or Event pick opens its form once the chooser has finished closing, and can be opened again', () => {
-        const form = (type: 'poll' | 'event') => host.querySelector(`[data-testid="${type}-form"]`);
-        const dismissalEnds = async () => { await act(async () => { modalControl.finishClosing(); }); await settle(); };
-        const chooserOpenedBy = async () => { await click(byLabel('Add a post'), 'the +'); };
-        const pick = (label: string) => click(host.querySelector(`[data-modal] [aria-label^="${label}:"]`), `${label} in the chooser`);
-
-        for (const [type, label] of [['poll', 'Community Poll'], ['event', 'Event']] as const) {
-            it(`${label}: waits for the chooser to go, opens, and opens again after it is closed`, async () => {
-                modalControl.ios = true;
-                await renderIn('en');
-                await chooserOpenedBy();
-                await pick(label);
-                expect(chooser(), 'the chooser is going').toBeNull();
-                expect(form(type), 'not asked for while the chooser is still closing').toBeNull();
-                await dismissalEnds();
-                expect(form(type), `the ${type} form is up`).not.toBeNull();
-                expect(nav.pushed, 'no listing screen').toEqual([]);
-
-                // ✕ on the form, then the same pick again: the second time it must open too (it never did once refused).
-                await click(form(type), `✕ on the ${type} form`);
-                expect(form(type)).toBeNull();
-                await dismissalEnds();
-                await chooserOpenedBy();
-                await pick(label);
-                await dismissalEnds();
-                expect(form(type), `the ${type} form opens a second time`).not.toBeNull();
-            });
-        }
-
-        it('an Offer or a Need is not held: the listing screen is pushed at once', async () => {
-            modalControl.ios = true;
-            await renderIn('en');
-            await chooserOpenedBy();
-            await pick('Need');
-            expect(nav.pushed).toEqual([{ pathname: '/new-listing', params: { newPost: 'need' } }]);
-        });
+        await opensTheScreen('Create First Post', () => byLabel('Create First Post'));
     });
 });
 
@@ -604,7 +544,7 @@ describe('the Market in the pseudo-locale: every word on it came through t() (wo
         }
     });
 
-    it('the category tiles, More, the distance picker, Your deals (every tab) and the new-post chooser', async () => {
+    it('the category tiles, More, the distance picker, Your deals (every tab) and the +', async () => {
         await renderIn('xx');
         await click(byLabel(pseudoLocalise('Filter by category')), 'the category chip');
         expect(host.textContent).toContain(pseudoLocalise('Education'));
@@ -633,9 +573,9 @@ describe('the Market in the pseudo-locale: every word on it came through t() (wo
         expect(byTestId('deal-card-tx-done')).not.toBeNull();
         await click(host.querySelector(`[data-modal] [aria-label="${pseudoLocalise('Close')}"]`), 'close Your deals');
 
+        // The chooser is the New Post screen's (map-words-render.test.ts reads its words); the + opens it.
         await click(byLabel(pseudoLocalise('Add a post')), 'the +');
-        expect(host.textContent).toContain(pseudoLocalise('Create New Post'));
-        expect(bypassing(), 'the chooser').toEqual([]);
+        expect(nav.pushed.at(-1)).toEqual({ pathname: '/new-listing', params: { newPost: 'true' } });
     });
 
     it('a search: the active-filter summary\'s words, Save this search to Home, and no matches', async () => {

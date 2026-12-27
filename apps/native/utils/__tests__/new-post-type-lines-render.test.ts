@@ -8,19 +8,28 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import { act, createElement, useState } from 'react';
+import { act, createElement, useEffect } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 
 (globalThis as any).__DEV__ = false;
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 
-const sent = vi.hoisted(() => ({ identity: true, picked: [] as string[], learn: 'hidden' as 'live' | 'preview' | 'hidden' | undefined }));
+const sent = vi.hoisted(() => ({ identity: true, closed: 0, picked: [] as string[], learn: 'hidden' as 'live' | 'preview' | 'hidden' | undefined }));
 vi.mock('../use-learn-mode', () => ({ useLearnMode: () => sent.learn }));
 vi.mock('react-native', async () => {
     // Modal and Platform are the shared harness's: iOS's dismissals are `modalControl`'s (profile-events-words-harness.ts).
     const { modalStandIn, platformStandIn } = await import('./profile-events-words-harness');
     const el = (tag: string) => function Host(props: Record<string, any>) {
-        const { children, onPress, accessibilityLabel, testID, numberOfLines } = props;
+        const { children, onPress, accessibilityLabel, testID, numberOfLines, onLayout, onContentSizeChange } = props;
+        // The sheet's scroll: told its room, then each height its content takes as lines give way.
+        useEffect(() => {
+            if (!onContentSizeChange || !measured.room) return;
+            onLayout?.({ nativeEvent: { layout: { height: measured.room } } });
+        }, []);
+        useEffect(() => {
+            if (!onContentSizeChange || !measured.content.length) return;
+            onContentSizeChange(280, measured.content.shift());
+        });
         const attrs: Record<string, unknown> = {};
         if (testID) attrs['data-testid'] = testID;
         if (accessibilityLabel) attrs['aria-label'] = accessibilityLabel;
@@ -30,6 +39,7 @@ vi.mock('react-native', async () => {
     };
     return {
         Modal: modalStandIn, Platform: platformStandIn(),
+        Dimensions: { get: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }) },
         Pressable: el('button'), Text: el('span'), View: el('div'), ScrollView: el('div'),
         StyleSheet: { create: (s: unknown) => s },
     };
@@ -39,20 +49,20 @@ vi.mock('../../app/ThemeContext', async () => {
     const { lightColors } = await import('../../constants/colors');
     return { useStyles: (make: (t: { theme: string; colors: unknown }) => unknown) => make({ theme: 'light', colors: lightColors }) };
 });
+vi.mock('../use-in-screen-back', () => ({ useInScreenBack: () => {} }));
 vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => ({ identity: sent.identity ? { publicKey: 'me', callsign: 'Ana', privateKey: 'p' } : null }) }));
 vi.mock('../look-door', () => ({ openLookDoor: () => {} }));
 
 import { pseudoLocalise, setLanguage } from '@beanpool/core';
-import { NewPostTypeSheet } from '../../components/NewPostTypeSheet';
-import { AFTER_DISMISS_FALLBACK_MS } from '../screen-presented';
+import { NewPostChooser } from '../../components/NewPostTypeSheet';
 import { modalControl } from './profile-events-words-harness';
 
 let host: HTMLDivElement;
 let root: Root;
-beforeEach(() => { host = document.createElement('div'); document.body.appendChild(host); root = createRoot(host); sent.identity = true; sent.picked.length = 0; sent.learn = 'hidden'; });
-afterEach(() => { vi.useRealTimers(); modalControl.reset(); act(() => root.unmount()); host.remove(); setLanguage('en'); });
+beforeEach(() => { host = document.createElement('div'); document.body.appendChild(host); root = createRoot(host); sent.identity = true; sent.picked.length = 0; sent.closed = 0; sent.learn = 'hidden'; measured.room = 0; measured.content = []; });
+afterEach(() => { modalControl.reset(); act(() => root.unmount()); host.remove(); setLanguage('en'); });
 
-const show = async () => { await act(async () => { root.render(createElement(NewPostTypeSheet as any, { visible: true, onClose: () => {}, onSelect: (t: string) => { sent.picked.push(t); } }) as any); }); };
+const show = async () => { await act(async () => { root.render(createElement(NewPostChooser as any, { onClose: () => { sent.closed++; }, onPick: (t: string) => { sent.picked.push(t); } }) as any); }); };
 /** The choice rows: the buttons whose screen-reader label is "Title: line" (not the backdrop, the sheet itself or Cancel). */
 const rows = () => Array.from(host.querySelectorAll('button')).filter((b) => b.getAttribute('aria-label')?.includes(': '));
 
@@ -144,137 +154,74 @@ describe('the fifth row, 📖 Local knowledge (slice K4): only where Learn is li
         expect(host.textContent).toContain(pseudoLocalise('Local knowledge'));
     });
 
-    it('on iOS it waits for the chooser to go before the screen is pushed, as the Poll and Event forms do', async () => {
+    it('on iOS too it is handed over at once: there is no window to wait for', async () => {
         sent.learn = 'live';
         modalControl.ios = true;
-        const closed: boolean[] = [];
-        await ask(closed);
-        await act(async () => { row('Local knowledge').click(); });
-        expect(closed).toEqual([true]);
-        expect(sent.picked).toEqual([]);
-        await dismissalEnds();
+        await show();
+        await act(async () => { rows()[4].click(); });
         expect(sent.picked).toEqual(['knowledge']);
     });
 });
 
-/**
- * The chooser as a screen holds it: open until it is asked to close (what Market, Map and Home do with `onClose`), so the Modal
- * really goes and, on iOS, really spends time closing (`modalControl`). `closed` is what `onClose` was told: true when a choice
- * is behind the close, false for a Cancel or a tap outside.
- */
-function Screen({ closed }: { closed: boolean[] }) {
-    const [open, setOpen] = useState(true);
-    return createElement(NewPostTypeSheet as any, {
-        visible: open,
-        onClose: (choosing?: boolean) => { closed.push(choosing === true); setOpen(false); },
-        onSelect: (t: string) => { sent.picked.push(t); },
-    });
-}
-/** The screen opens its chooser; a different `visit` is a fresh screen (the chooser open again, as a member opens it a second time). */
-const ask = async (closed: boolean[], visit = 0) => { await act(async () => { root.render(createElement(Screen, { closed, key: visit }) as any); }); };
-const row = (label: string) => rows().find((b) => b.getAttribute('aria-label')?.startsWith(`${label}:`))!;
-const chooserIsUp = () => host.querySelector('[data-modal]') !== null;
-/** The chooser's close ending, as iOS reports it: each closed Modal's `onDismiss` fires. */
-const dismissalEnds = async () => { await act(async () => { modalControl.finishClosing(); }); };
+/** The chooser's sheet measures what it holds against the room it has: here, told both. */
+const measured = vi.hoisted(() => ({ room: 0, content: [] as number[] }));
 
-describe('choosing a row: the sequence each platform runs (round 3 of #2984)', () => {
-    describe('Android and the web: every kind arrives at once (a Dialog opens over a Dialog)', () => {
-        for (const [label, kind] of [['Offer', 'offer'], ['Need', 'need'], ['Community Poll', 'poll'], ['Event', 'event']] as const) {
-            it(`${label}: the chooser is asked to close with a choice behind it, and ${kind} arrives with no wait`, async () => {
-                const closed: boolean[] = [];
-                await ask(closed);
-                expect(chooserIsUp()).toBe(true);
-                await act(async () => { row(label).click(); });
-                expect(closed, 'asked to close, with a choice behind it').toEqual([true]);
-                expect(chooserIsUp(), 'the chooser has gone').toBe(false);
-                expect(sent.picked, 'no onDismiss was needed').toEqual([kind]);
-            });
-        }
+describe('at 320 dp with 1.3x text every choice and Cancel show: the lines give way a step at a time (A12)', () => {
+    const lines = () => rows().map((r) => r.textContent!.includes('Something') || /Ask a question|A gathering/.test(r.textContent!));
+
+    it('with room for all of it, every line shows', async () => {
+        measured.room = 400; measured.content = [380];
+        await show();
+        expect(lines()).toEqual([true, true, true, true]);
     });
 
-    describe('iOS: a view in the screen is not held, a Modal of its own waits for the chooser to go', () => {
-        for (const [label, kind] of [['Offer', 'offer'], ['Need', 'need']] as const) {
-            it(`${label}: arrives at once, while the chooser is still closing`, async () => {
-                modalControl.ios = true;
-                const closed: boolean[] = [];
-                await ask(closed);
-                await act(async () => { row(label).click(); });
-                expect(closed).toEqual([true]);
-                expect(sent.picked, 'before the dismissal has ended').toEqual([kind]);
-                await dismissalEnds();
-                expect(sent.picked, 'and the dismissal adds nothing').toEqual([kind]);
-            });
-        }
+    it('too tall: Poll\'s and Event\'s lines give way first; Offer\'s and Need\'s stay', async () => {
+        measured.room = 300; measured.content = [380, 290];
+        await show();
+        expect(lines()).toEqual([true, true, false, false]);
+        expect(rows()[2].getAttribute('aria-label'), 'a screen reader still hears it').toBe('Community Poll: Ask a question with 2–4 options in the feed');
+    });
 
-        for (const [label, kind] of [['Community Poll', 'poll'], ['Event', 'event']] as const) {
-            it(`${label}: held while the chooser closes, then arrives once its onDismiss fires, and only once`, async () => {
-                modalControl.ios = true;
-                const closed: boolean[] = [];
-                await ask(closed);
-                await act(async () => { row(label).click(); });
-                expect(closed, 'asked to close, with a choice behind it').toEqual([true]);
-                expect(chooserIsUp(), 'the chooser has gone from the screen').toBe(false);
-                expect(sent.picked, 'UIKit would refuse a Modal now: not asked for yet').toEqual([]);
-                await dismissalEnds();
-                expect(sent.picked, 'the chooser has gone: now the form may open').toEqual([kind]);
-                await dismissalEnds();
-                expect(sent.picked, 'once').toEqual([kind]);
-            });
-
-            it(`${label}: if the dismissal event never comes, it arrives after the floor, not before, and not twice`, async () => {
-                modalControl.ios = true;
-                await ask([]);
-                vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-                act(() => { row(label).click(); });
-                act(() => { vi.advanceTimersByTime(AFTER_DISMISS_FALLBACK_MS - 1); });
-                expect(sent.picked, 'still inside the floor').toEqual([]);
-                act(() => { vi.advanceTimersByTime(1); });
-                expect(sent.picked, 'the floor ran it').toEqual([kind]);
-                await dismissalEnds();
-                expect(sent.picked, 'a late onDismiss runs nothing again').toEqual([kind]);
-            });
-        }
-
-        it('a Cancel, or a tap outside the sheet, picks nothing: not at once, not after the dismissal, not after the floor', async () => {
-            modalControl.ios = true;
-            // Fake timers from the start, so a pick wrongly held by either close would have its floor timer advanced below.
-            vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-            const closed: boolean[] = [];
-            await ask(closed);
-            await act(async () => { host.querySelector<HTMLElement>('[aria-label="Cancel"]')!.click(); });
-            await dismissalEnds();
-            await ask(closed, 1);
-            expect(chooserIsUp(), 'opened a second time').toBe(true);
-            await act(async () => { host.querySelector<HTMLElement>('[aria-label="Close create post sheet"]')!.click(); });
-            await dismissalEnds();
-            act(() => { vi.advanceTimersByTime(AFTER_DISMISS_FALLBACK_MS * 2); });
-            expect(sent.picked).toEqual([]);
-            expect(closed, 'told each time that no choice is behind the close').toEqual([false, false]);
-        });
+    it('still too tall: every line goes, and every name is still there', async () => {
+        measured.room = 200; measured.content = [380, 290, 190];
+        await show();
+        expect(lines()).toEqual([false, false, false, false]);
+        expect(rows()).toHaveLength(4);
+        expect(host.querySelector('[aria-label="Cancel"]')).not.toBeNull();
     });
 });
 
-describe('the new-listing form: its Offer / Need toggle says the same two lines (source check: the form has no render harness)', () => {
-    const src = fs.readFileSync(path.resolve(__dirname, '../../app/new-listing.tsx'), 'utf-8');
-    const lines = src.split('\n');
-    const at = (needle: string) => lines.findIndex((l) => l.includes(needle));
-
-    it("each button's own line is core's, drawn inside the button, right under its title", () => {
-        for (const kind of ['offer', 'need'] as const) {
-            // The title: a drawn dot (components/DotMark.tsx; 🟢 / 🟠 are a box on Android 8) and the word.
-            const title = at(kind === 'offer' ? "<DotMark color={postType === 'offer' ? undefined : colors.market.offer.fg} /> {t('Offer')}</Text>" : "<DotMark color={postType === 'need' ? undefined : colors.market.need.fg} /> {t('Need')}</Text>");
-            const hint = at(`t(POST_TYPE_LINES.${kind})`);
-            expect(title, kind).toBeGreaterThan(0);
-            expect(hint, kind).toBe(title + 1);
-            expect(lines[hint]).toContain(`testID="type-hint-${kind}"`);
-            expect(lines[hint]).toContain('styles.typeBtnHint');
+describe('choosing a row: it arrives at once on every platform (the chooser is no window of its own)', () => {
+    for (const ios of [true, false]) {
+        for (const [label, kind] of [['Offer', 'offer'], ['Need', 'need'], ['Community Poll', 'poll'], ['Event', 'event']] as const) {
+            it(`${ios ? 'iOS' : 'Android'}: ${label} hands over ${kind} with nothing to wait for`, async () => {
+                modalControl.ios = ios;
+                await show();
+                expect(host.querySelector('[data-modal]'), 'no Modal').toBeNull();
+                await act(async () => { rows().find((b) => b.getAttribute('aria-label')?.startsWith(`${label}:`))!.click(); });
+                expect(sent.picked).toEqual([kind]);
+            });
         }
-    });
+    }
 
-    it('the hint wraps (no numberOfLines) and takes its colour from the central tokens', () => {
-        const hint = lines.find((l) => l.includes('typeBtnHint: {')) ?? '';
-        expect(hint).toContain('colors.text.secondary');
-        expect(hint).not.toContain('numberOfLines');
-        expect(lines.filter((l) => l.includes('styles.typeBtnHint')).every((l) => !l.includes('numberOfLines'))).toBe(true);
+    it('Cancel, or a tap outside the sheet, picks nothing and says so', async () => {
+        await show();
+        await act(async () => { host.querySelector<HTMLElement>('[aria-label="Cancel"]')!.click(); });
+        await act(async () => { host.querySelector<HTMLElement>('[aria-label="Close create post sheet"]')!.click(); });
+        expect(sent.picked).toEqual([]);
+        expect(sent.closed).toBe(2);
+    });
+});
+
+describe('the new-listing form: its Offer / Need switch is one line (source check)', () => {
+    const src = fs.readFileSync(path.resolve(__dirname, '../../app/new-listing.tsx'), 'utf-8');
+
+    it('each button holds its dot and its word only: the chooser has just said what each is', () => {
+        for (const kind of ['offer', 'need'] as const) {
+            expect(src).toContain(`<DotMark color={postType === '${kind}' ? undefined : colors.market.${kind}.fg} /> {t('${kind === 'offer' ? 'Offer' : 'Need'}')}</Text>`);
+        }
+        expect(src).not.toContain('POST_TYPE_LINES');
+        expect(src).not.toContain('typeBtnHint');
+        expect(src).toContain('typeBtn: { flex: 1, minHeight: 48,');
     });
 });

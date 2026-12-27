@@ -44,11 +44,9 @@ import { cardContentPosition } from '../../utils/photo-focus';
 import { CardChip, gridTextBlock, useCardShell } from '../../components/market-card-shell';
 import { gridRows, type GridRow } from '../../utils/market-grid-rows';
 import { NewEventModal } from '../../components/NewEventModal';
-import { NewPostTypeSheet } from '../../components/NewPostTypeSheet';
 import { OwnerWordsPrompt } from '../../components/OwnerWordsPrompt';
 import { PageTitle, useTabRetapScrollTop } from '../../components/PageTitle';
 import { useQuickReturn, QuickReturnBlock, ActiveFilterChip } from '../../components/QuickReturn';
-import { composeTargetFor } from '../../utils/compose-options';
 import { EVENT_TYPES_QUERY, type EventWindow } from '../../utils/events';
 import { myEventAsPost, type MyEvent } from '../../utils/event-extras';
 import { FilterChipRow, FilterChipBar } from '../../components/FilterChipRow';
@@ -648,12 +646,9 @@ export default function MarketScreen() {
     const [showNewEventModal, setShowNewEventModal] = useState(false);
     // For the distance on event cards. Read only when location is already allowed; the feed never prompts.
     const [myLocation, setMyLocation] = useState<{ lat: number; lng: number } | null>(null);
-    const [showNewPostTypePicker, setShowNewPostTypePicker] = useState(false);
-    // "Post your first Offer", the activity list's create and the empty feed's "+ Post a Deal" open this screen's own chooser (the
-    // one the + and ADD POST open), not a chooser on the listing screen. That screen is a full-window transparentModal that
-    // drew nothing until its chooser opened, and on iOS a chooser asked for while it was still being presented was refused:
-    // the empty screen stayed on top and took every tap and scroll (Rob, 9 Nov). Each pick below opens the same form as before.
-    const openNewPostChooser = () => setShowNewPostTypePicker(true);
+    // Every + on this screen opens the one New Post screen on its first step (app/new-listing.tsx). Its chooser is a view
+    // there, not a window, so iOS has nothing to refuse while the screen arrives (the freeze of 9 Nov).
+    const openNewPostChooser = () => router.push({ pathname: '/new-listing', params: { newPost: 'true' } });
     const [myTransactions, setMyTransactions] = useState<any[]>([]);
 
     // In preview the pill counts none of the reader's own deals, even one read before the switch that lands after it.
@@ -2099,7 +2094,7 @@ export default function MarketScreen() {
                                 <Pressable
                                     accessibilityRole="button"
                                     style={{ backgroundColor: colors.action.fab || palette.gray900, paddingHorizontal: 24, paddingVertical: 12, borderRadius: 24, marginBottom: 10 }}
-                                    onPress={() => setShowNewPostTypePicker(true)}
+                                    onPress={openNewPostChooser}
                                 >
                                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                                         <Text style={{ color: colors.text.inverse, fontSize: 16, fontWeight: '700' }}>+</Text>
@@ -2168,7 +2163,7 @@ export default function MarketScreen() {
                 <FloatingAddButton
                     label={identity ? t('Add a post') : t('Join to post')}
                     words={identity ? t('ADD POST') : t('Join to post')}
-                    onPress={() => (identity ? setShowNewPostTypePicker(true) : openLookDoor())}
+                    onPress={() => (identity ? openNewPostChooser() : openLookDoor())}
                     testID="market-add-post"
                 />
             )}
@@ -2216,22 +2211,6 @@ export default function MarketScreen() {
                 bills={identity && (reader.node?.bills === true || dealsInitialTab === 'bills')
                     ? (leave) => <BillsGiftTab me={identity.publicKey} openBillId={openBillId} onBillOpened={clearOpenBill} leave={leave} />
                     : null}
-            />
-
-            {/* The one way to post: the same chooser the map's + opens (components/NewPostTypeSheet). */}
-            <NewPostTypeSheet
-                visible={showNewPostTypePicker}
-                onClose={() => setShowNewPostTypePicker(false)}
-                onSelect={(type) => {
-                    const target = composeTargetFor(type);
-                    if (target === 'poll-modal') { setShowNewPollModal(true); return; }
-                    if (target === 'event-modal') { setShowNewEventModal(true); return; }
-                    if (target === 'knowledge-screen') { router.push('/learn/new'); return; }
-                    // The offer/need form is its own screen (app/new-listing.tsx), so this hands the chosen type
-                    // over in the link. It used to push a bare `newPost=true`, which dropped the choice and
-                    // opened the form on Offer even when the member had picked Need.
-                    router.push({ pathname: '/new-listing', params: { newPost: type } });
-                }}
             />
 
             <NewPollModal

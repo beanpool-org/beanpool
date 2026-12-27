@@ -18,16 +18,18 @@ interface FrameProps {
     onBack?: () => void;
     /** The button, held at the bottom; left out where there is none. */
     footer?: ReactNode;
+    /** The surface the form sits on. Written where the fields are, so dark-class-check measures them against it. */
+    className: string;
     children: ReactNode;
 }
 
-export function NewPostFrame({ title, hidden, onClose, onBack, footer, children }: FrameProps) {
-    const icon = 'bg-transparent border-none text-nature-500 dark:text-nature-300 hover:text-nature-700 dark:hover:text-nature-100 text-2xl leading-none cursor-pointer w-[44px] h-[44px] shrink-0 flex items-center justify-center rounded-full hover:bg-nature-50 dark:hover:bg-nature-800';
+export function NewPostFrame({ title, hidden, onClose, onBack, footer, className, children }: FrameProps) {
+    const icon = 'bg-transparent border-none text-nature-600 dark:text-nature-300 hover:text-nature-800 dark:hover:text-nature-100 text-2xl leading-none cursor-pointer w-[44px] h-[44px] shrink-0 flex items-center justify-center rounded-full hover:bg-nature-50 dark:hover:bg-nature-800';
     return (
         <div className="fixed inset-0 z-[1000] flex items-center justify-center md:bg-black/40" style={hidden ? { display: 'none' } : undefined}>
             <div
                 data-testid="map-new-post-panel"
-                className="flex flex-col w-full h-full min-w-0 md:w-[30rem] md:max-w-[calc(100vw-2rem)] md:h-auto md:max-h-[90vh] bg-white dark:bg-nature-900 md:rounded-3xl md:border md:border-nature-200 md:dark:border-nature-800 shadow-soft"
+                className={`flex flex-col w-full h-full min-w-0 md:w-[30rem] md:max-w-[calc(100vw-2rem)] md:h-auto md:max-h-[90vh] md:rounded-3xl md:border md:border-nature-200 md:dark:border-nature-800 shadow-soft ${className}`}
                 style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
             >
                 <div className="flex items-center gap-1 px-4 py-[2px] shrink-0">
@@ -89,7 +91,7 @@ export function CategoryField({ value, invalid, open, onOpen, onClose, onSelect 
                 aria-expanded={open}
                 onClick={onOpen}
                 className={`w-full mb-3 min-h-[48px] py-2 px-3 rounded-xl border bg-white dark:bg-nature-800 text-left text-[15px] flex items-center gap-2 shadow-sm cursor-pointer ${
-                    picked ? 'text-nature-900 dark:text-white' : 'text-nature-500 dark:text-nature-300'
+                    picked ? 'text-nature-900 dark:text-white' : 'text-nature-600 dark:text-nature-300'
                 } ${invalid ? 'border-red-400 ring-1 ring-red-400' : 'border-nature-200 dark:border-nature-700'}`}
             >
                 <span className="flex-1 min-w-0 break-words">{picked ? t('{emoji} {label}', { emoji: picked.emoji, label: t(picked.short) }) : t('📂 Select a category')}</span>
@@ -119,7 +121,7 @@ export function PostFieldBox({ field, label, required, children }: { field: stri
     return (
         <div data-field={field} className="min-w-0 scroll-mt-2">
             {label && (
-                <span className="block text-xs font-bold text-nature-600 dark:text-nature-300 uppercase tracking-wider mb-1">
+                <span className="block text-xs font-bold text-nature-700 dark:text-nature-300 uppercase tracking-wider mb-1">
                     {label}{required && <span className="text-bp-ink-danger"> *</span>}
                 </span>
             )}

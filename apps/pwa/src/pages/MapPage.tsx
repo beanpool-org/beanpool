@@ -2915,7 +2915,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                     >
                         {tName === 'offer' ? t('🟢 Offer') : tName === 'need' ? t('🟠 Need') : tName === 'event' ? t('Event') : t('🗳️ Poll')}
                     </button>
-                    <p id={`new-post-type-line-${tName}`} data-testid={`new-post-type-line-${tName}`} className="m-0 mt-1 px-1 text-center text-xs leading-snug text-nature-600 dark:text-nature-300 break-words">
+                    <p id={`new-post-type-line-${tName}`} data-testid={`new-post-type-line-${tName}`} className="m-0 mt-1 px-1 text-center text-xs leading-snug text-nature-700 dark:text-nature-300 break-words">
                         {t(POST_TYPE_LINES[tName])}
                     </p>
                     </div>
@@ -2928,7 +2928,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             className="w-full py-3 rounded-xl border text-[15px] font-bold transition-all shadow-sm bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-500 dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-700 dark:hover:text-nature-200">
                             {t('📖 Local knowledge')}
                         </button>
-                        <p id="new-post-type-line-knowledge" className="m-0 mt-1 px-1 text-center text-xs leading-snug text-nature-600 dark:text-nature-300 break-words">
+                        <p id="new-post-type-line-knowledge" className="m-0 mt-1 px-1 text-center text-xs leading-snug text-nature-700 dark:text-nature-300 break-words">
                             {t(POST_TYPE_LINES.knowledge)}
                         </p>
                     </div>
@@ -2942,7 +2942,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         if (eventEdit) return null;
         return (
             <div className="mb-4">
-                <label className="block text-xs font-bold text-nature-600 dark:text-nature-300 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-nature-700 dark:text-nature-300 uppercase tracking-wider mb-1.5">
                     {t('Audience Scope')}
                 </label>
                 <div className="flex gap-2 mb-2">
@@ -2982,7 +2982,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 </div>
                 {/* Said plainly rather than left as a greyed-out button nobody can explain. */}
                 {enterpriseHostsEvent && (
-                    <p data-testid="event-enterprise-audience-note" className="m-0 mb-2 text-xs font-semibold text-nature-600 dark:text-nature-400">
+                    <p data-testid="event-enterprise-audience-note" className="m-0 mb-2 text-xs font-semibold text-nature-700 dark:text-nature-400">
                         {t('{host} hosts for the whole community, so this event is not group-only.', { host: keeperNames[eventHost.slice(4)] || t('The enterprise') })}
                     </p>
                 )}
@@ -3059,7 +3059,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             aria-disabled={submitDisabled}
             className={`w-full p-3 min-h-[48px] rounded-xl font-semibold transition-all ${
                 submitDisabled
-                    ? `bg-oat-200 text-oat-500 dark:bg-nature-800 dark:text-nature-300 ${offerNeed && !posting ? 'cursor-pointer' : 'cursor-not-allowed'}`
+                    // A held Offer or Need can be pressed (it goes to what is missing), so its words are read as any button's.
+                    ? (offerNeed && !posting ? 'bg-oat-200 text-nature-700 dark:bg-nature-800 dark:text-nature-300 cursor-pointer' : 'bg-oat-200 text-oat-500 dark:bg-nature-800 dark:text-nature-300 cursor-not-allowed')
                     : (newPostType === 'poll' ? 'bg-bp-poll-fill hover:bg-bp-poll-hover text-bp-poll-on shadow-md' : newPostType === 'event' ? 'bg-violet-700 hover:bg-violet-800 text-white shadow-md' : 'bg-nature-600 text-white hover:bg-nature-700 shadow-md')
             }`}
         >
@@ -3519,6 +3520,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         )}
         {showNewPost && (
             <NewPostFrame
+                className="bg-white dark:bg-nature-900"
                 title={eventEdit ? t('Edit Event') : eventIsCopy ? t('Copy Event') : t('New Post')}
                 hidden={covered || pinDropMode}
                 onClose={closeNewPost}
@@ -3589,7 +3591,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                         {(['offer', 'need'] as const).map(tName => (
                             <button key={tName} type="button" aria-pressed={newPostType === tName} onClick={() => pickKind(tName)}
                                 className={`flex-1 min-w-0 min-h-[44px] rounded-xl border text-[15px] font-bold cursor-pointer ${
-                                    newPostType !== tName ? 'bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-500 dark:text-nature-300'
+                                    newPostType !== tName ? 'bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-600 dark:text-nature-300'
                                         : tName === 'offer' ? 'bg-bp-commit-fill border-bp-commit-fill text-bp-commit-on' : 'bg-bp-action-fill border-bp-action-fill text-bp-action-on'
                                 }`}>
                                 {tName === 'offer' ? t('🟢 Offer') : t('🟠 Need')}

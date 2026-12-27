@@ -329,8 +329,7 @@ describe("a member's own avatar: a square in a circle, 512 px (the web's old 128
         fireEvent.click(within(dialog).getByRole('button', { name: 'Done' }));
         await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
         expect(lastDraw()).toEqual({ from: [200, 0, 1200, 1200], to: [0, 0, 512, 512], canvas: { width: 512, height: 512 } });
-        fireEvent.click(screen.getByRole('button', { name: /Next/i }));
-        fireEvent.click(screen.getByRole('button', { name: /Done/i }));
+        fireEvent.click(screen.getByRole('button', { name: 'Done ✓' }));
         await waitFor(() => expect(api.updateMemberProfile).toHaveBeenCalledWith(identity.publicKey, expect.objectContaining({ avatar: CROPPED })));
     });
 });

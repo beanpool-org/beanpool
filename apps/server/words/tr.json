@@ -882,9 +882,6 @@
   "Your community's owners changed how it works: any member can invite people again.": "Topluluğunun sahipleri nasıl işlediğini değiştirdi: herhangi bir üye yeniden insanları davet edebilir.",
   "Your community's owners changed how it works: community votes are off; the moderators look after things.": "Topluluğunun sahipleri nasıl işlediğini değiştirdi: topluluk oylamaları kapalı; moderatörler ilgilenir.",
   "Your community's owners changed how it works: community votes are on.": "Topluluğunun sahipleri nasıl işlediğini değiştirdi: topluluk oylamaları açık.",
-  "Your community's owners changed how it works: confirmed members can owe up to {floor} Beans now (the known floor).": "Topluluğunun sahipleri nasıl işlediğini değiştirdi: onaylı üyeler artık {floor} Fasulyeye kadar borçlanabilir (bilinen taban).",
-  "Your community's owners changed how it works: confirmed members no longer have a known floor, and go back to the credit they have earned.": "Topluluğunun sahipleri nasıl işlediğini değiştirdi: onaylı üyelerin artık bilinen tabanı yok ve kazandıkları krediye dönüyorlar.",
-  "Your community's owners changed how it works: confirmed members' known floor is now {floor} Beans.": "Topluluğunun sahipleri nasıl işlediğini değiştirdi: onaylı üyelerin bilinen tabanı artık {floor} Fasulye.",
   "Your community's owners changed how it works: every message now arrives straight away.": "Topluluğunun sahipleri nasıl işlediğini değiştirdi: her mesaj artık hemen ulaşıyor.",
   "Your community's owners changed how it works: new accounts have limits for their first days.": "Topluluğunun sahipleri nasıl işlediğini değiştirdi: yeni hesapların ilk günleri için sınırları var.",
   "Your community's owners changed how it works: new accounts no longer have limits for their first days.": "Topluluğunun sahipleri nasıl işlediğini değiştirdi: yeni hesapların artık ilk günleri için sınırları yok.",
@@ -1583,5 +1580,14 @@
   "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
     "one": "{name} ve {n} kişi daha sana {beans} fasulye kredi verdi",
     "other": "{name} ve {n} kişi daha sana {beans} fasulye kredi verdi"
-  }
+  },
+  "Your community's owners changed how it works: confirmed members get a credit line of {floor} Bean now.|Your community's owners changed how it works: confirmed members get a credit line of {floor} Beans now.": {
+    "one": "Topluluğunun sahipleri nasıl işlediğini değiştirdi: onaylı üyeler artık {floor} Fasulyelik kredi limiti alıyor.",
+    "other": "Topluluğunun sahipleri nasıl işlediğini değiştirdi: onaylı üyeler artık {floor} Fasulyelik kredi limiti alıyor."
+  },
+  "Your community's owners changed how it works: confirmed members' credit line is now {floor} Bean.|Your community's owners changed how it works: confirmed members' credit line is now {floor} Beans.": {
+    "one": "Topluluğunun sahipleri nasıl işlediğini değiştirdi: onaylı üyelerin kredi limiti artık {floor} Fasulye.",
+    "other": "Topluluğunun sahipleri nasıl işlediğini değiştirdi: onaylı üyelerin kredi limiti artık {floor} Fasulye."
+  },
+  "Your community's owners changed how it works: confirmed members no longer get that credit line, and go back to the credit they have earned.": "Topluluğunun sahipleri nasıl işlediğini değiştirdi: onaylı üyeler artık o kredi limitini almıyor ve kazandıkları krediye dönüyor."
 }

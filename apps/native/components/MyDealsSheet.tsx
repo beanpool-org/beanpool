@@ -33,8 +33,11 @@ function dealStatusWords(status: string): string {
     return DEAL_STATUS_WORDS[status] ? t(DEAL_STATUS_WORDS[status]) : String(status ?? '').toUpperCase();
 }
 
-/** A deal that ended with no Beans going anywhere: what it held, if anything, went back to the payer. */
-const movedNothing = (status: string) => status === 'cancelled' || status === 'rejected';
+/**
+ * A deal that moves no Beans: ended with what it held, if anything, gone back to the payer, or free (amount 0). Its figure
+ * carries no sign and no loss colour.
+ */
+const movesNoBeans = (deal: { status: string; amount_c?: number | null }) => deal.status === 'cancelled' || deal.status === 'rejected' || deal.amount_c === 0;
 
 /** The day a deal began, as core writes dates ("3 Oct 2026"), in the member's language; nothing for a date it can't read. */
 function dealDate(iso: string | null | undefined): string {
@@ -628,7 +631,7 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
                                 turned-down deal moved nothing: no sign and no loss colour (W19). */}
                             {showsBeans && (
                             <View testID={`deal-amount-${item.id}`} style={{ flexDirection: 'row', alignItems: 'center', marginLeft: 'auto', flexShrink: 0, maxWidth: '100%' }}>
-                                <CurrencyDisplay amount={`${movedNothing(item.status) || !item.amount_c ? '' : isBuyer ? '−' : '+'}${formatHundredths(item.amount_c)}`} amount_c={item.amount_c} small style={[styles.creditAmount, { color: movedNothing(item.status) ? colors.text.muted : isBuyer ? colors.feedback.danger.fg : colors.brand.primary }]} />
+                                <CurrencyDisplay amount={`${movesNoBeans(item) || !item.amount_c ? '' : isBuyer ? '−' : '+'}${formatHundredths(item.amount_c)}`} amount_c={item.amount_c} small style={[styles.creditAmount, { color: movesNoBeans(item) ? colors.text.muted : isBuyer ? colors.feedback.danger.fg : colors.brand.primary }]} />
                             </View>
                             )}
                         </View>

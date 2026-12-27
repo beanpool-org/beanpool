@@ -309,6 +309,15 @@ describe('Talk on the web in English', () => {
         expect(said).toEqual(['Release 3 Beans to the provider? This action is final.']);
         expect(bracketed()).toBe(0);
     });
+
+    it("a free deal's bar says it is free once, and that it waits on you (review of #3535)", async () => {
+        state.txs = [trade('tx-held', 'pending', 0, false)];
+        render(<MessagesPage identity={me} openConversationId="conv-1" />);
+        await screen.findAllByText('Is the ladder still free?');
+        expect(screen.getAllByText('This one is free. No Beans move.')).toHaveLength(1);
+        expect(screen.getByText('Waiting on you: mark it done')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: '✅ Mark as done' })).toBeInTheDocument();
+    });
 });
 
 describe('Talk follows a language switch live (Settings → Language, the first screen\'s switch)', () => {

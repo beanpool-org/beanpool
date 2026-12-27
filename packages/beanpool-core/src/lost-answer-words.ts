@@ -19,6 +19,12 @@ export const LOST_ANSWER_WORDS = {
      * the same key as a member already (apps/server engine/invites.ts `alreadyMember`), and spends no second invite.
      */
     join: word('Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.'),
+    /**
+     * Accept (POST /api/marketplace/posts/accept) and Ask (…/request): the node refuses a second deal by the same member on
+     * the listing (`deal_open`, apps/server engine/escrow.ts) and answers a waiting request with itself, so pressing again
+     * never makes a second one.
+     */
+    takeUp: word('Your community’s server didn’t answer, so we couldn’t confirm this. Look in Your deals before you try again: a second one is never made.'),
 } as const;
 
 /**

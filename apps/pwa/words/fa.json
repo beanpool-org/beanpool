@@ -4980,5 +4980,13 @@
   "↑ Sent to {name}": "↑ ارسالی به {name}",
   "↓ Received from {name}": "↓ دریافتی از {name}",
   "an enterprise": "یک طرح تجاری",
-  "Unknown\u0004a host with no name": "ناشناس"
+  "Unknown\u0004a host with no name": "ناشناس",
+  "Online\u0004sync": "آنلاین",
+  "Offline\u0004sync": "آفلاین",
+  "Guest": "مهمان",
+  "{n}s ago|{n}s ago": {
+    "one": "{n} ثانیه پیش",
+    "other": "{n} ثانیه پیش"
+  },
+  "{state}, last synced {ago}": "{state}، آخرین همگام‌سازی {ago}"
 }

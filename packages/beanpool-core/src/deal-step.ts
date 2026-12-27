@@ -32,6 +32,8 @@ export interface DealStep {
     needsMe: boolean;
     pressing: boolean;
     dueSince: string | null;
+    /** The deal holds nothing (amount 0, known): there is no release to say, only that it is done. */
+    free?: boolean;
 }
 
 export interface DealRow {
@@ -145,7 +147,8 @@ export function dealStep(tx: DealRow, me: string, now: number = Date.now()): Dea
 
     const dueSince = needsMe ? (tx.createdAt ?? null) : null;
 
-    return { role, state, needsMe, pressing, dueSince };
+    // Only an amount of exactly 0 is free: none known (a stale row) says the words of a deal in Beans.
+    return { role, state, needsMe, pressing, dueSince, ...(tx.amount_c === 0 ? { free: true } : {}) };
 }
 
 /**
@@ -176,12 +179,12 @@ export function dealStateWords(step: DealStep, otherName: string | null, until?:
             if (until) {
                 return t('You have it until {date}', { date: until });
             }
-            return t('Waiting on you: release');
+            return step.free ? t('Waiting on you: mark it done') : t('Waiting on you: release');
         case 'to-deliver':
             if (otherName) {
-                return t('Waiting on {name} to release', { name: otherName });
+                return step.free ? t('Waiting on {name} to mark it done', { name: otherName }) : t('Waiting on {name} to release', { name: otherName });
             }
-            return t('Waiting on them to release');
+            return step.free ? t('Waiting on them to mark it done') : t('Waiting on them to release');
         case 'asked':
             if (otherName) {
                 return t('You asked · waiting on {name}', { name: otherName });

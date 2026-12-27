@@ -285,6 +285,32 @@ describe('a deal already under way on the listing (deal_open)', () => {
     });
 });
 
+describe('a lost answer to Accept or Ask (walk of 27 Dec, also seen 3)', () => {
+    const LOST = 'Your community’s server didn’t answer, so we couldn’t confirm this. Look in Your deals before you try again: a second one is never made.';
+    const noAnswer = () => new TypeError('Network request failed');
+
+    for (const [name, post, button] of [['Accept', COURSE, '🤝 Accept Offer'], ['an offer to help', STALL, '✋ I can do this']] as const) {
+        it(`${name}: says we could not confirm it, never the network's words, and asks for the deals again`, async () => {
+            await open(post, noAnswer);
+            await press(button);
+            await press('Confirm');
+            expect(alerts.said).toEqual(['No answer', LOST]);
+            expect(sync.asked).toBe(1);
+        });
+    }
+});
+
+describe('a free deal under way (walk of 27 Dec, also seen 4)', () => {
+    it('the panel says Mark as done and that no Beans move, never Release', async () => {
+        await open({ ...COURSE, price_c: 0 }, () => dealOpen('tx-course'));
+        await press('🤝 Accept Offer');
+        await press('Confirm');
+        await syncLands({ ...COURSE_DEAL, amount_c: 0 });
+        expect(host.textContent).toContain('Mark as done');
+        expect(host.textContent).not.toMatch(/Release/);
+    });
+});
+
 /**
  * "I can do this" on a Need (cold start N4): the confirmation says the plain thing, with the deal's own amount and the name the
  * Need shows. The 1.5% fee is not on it; it is on the deal, the helper's request card.

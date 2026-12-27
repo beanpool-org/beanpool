@@ -53,8 +53,11 @@ function dealDate(iso: string | null | undefined): string {
 }
 
 /** A Beans amount on a card, the language's way (English as before: String(n)); anything else as it came. */
-/** A deal that ended with no Beans going anywhere: what it held, if anything, went back to the payer. */
-const movedNothing = (status: string) => status === 'cancelled' || status === 'rejected';
+/**
+ * A deal that moves no Beans: ended with what it held, if anything, gone back to the payer, or free (amount 0). Its figure
+ * carries no sign and no loss colour.
+ */
+const movesNoBeans = (deal: { status: string; amount_c?: number | null }) => deal.status === 'cancelled' || deal.status === 'rejected' || deal.amount_c === 0;
 
 /** A deal's amount (whole hundredths) as every figure is written; anything else as it came. */
 function beans(n: unknown): string {
@@ -544,8 +547,8 @@ export function MyDealsModal({
                                                             </div>
                                                             <div className="flex items-center shrink-0 whitespace-nowrap ml-auto">
                                                                 {/* A cancelled or turned-down deal moved nothing: its figure has no sign and no loss colour (W19). */}
-                                                                <span data-testid={`deal-amount-${item.id}`} className={`font-black text-sm ${movedNothing(item.status) ? 'text-nature-500 dark:text-nature-400' : isBuyer ? 'text-red-500 dark:text-red-300' : 'text-emerald-500 dark:text-emerald-400'}`}>
-                                                                    <BeansAmount amount_c={item.amount_c} sign={movedNothing(item.status) ? '' : isBuyer ? '−' : '+'} unknown={beans(item.amount_c)} />
+                                                                <span data-testid={`deal-amount-${item.id}`} className={`font-black text-sm ${movesNoBeans(item) ? 'text-nature-500 dark:text-nature-400' : isBuyer ? 'text-red-500 dark:text-red-300' : 'text-emerald-500 dark:text-emerald-400'}`}>
+                                                                    <BeansAmount amount_c={item.amount_c} sign={movesNoBeans(item) ? '' : isBuyer ? '−' : '+'} unknown={beans(item.amount_c)} />
                                                                 </span>
                                                             </div>
                                                         </div>
@@ -653,8 +656,8 @@ export function MyDealsModal({
                                                             </span>
                                                         </div>
                                                         <div className="flex items-center shrink-0 whitespace-nowrap ml-auto">
-                                                            <span className={`font-black text-sm whitespace-nowrap shrink-0 ${movedNothing(item.status) ? 'text-nature-500 dark:text-nature-400' : isBuyer ? 'text-bp-ink-danger' : 'text-emerald-500 dark:text-emerald-400'}`}>
-                                                                <BeansAmount amount_c={item.amount_c} sign={movedNothing(item.status) ? '' : isBuyer ? '−' : '+'} unknown={beans(item.amount_c)} />
+                                                            <span className={`font-black text-sm whitespace-nowrap shrink-0 ${movesNoBeans(item) ? 'text-nature-500 dark:text-nature-400' : isBuyer ? 'text-bp-ink-danger' : 'text-emerald-500 dark:text-emerald-400'}`}>
+                                                                <BeansAmount amount_c={item.amount_c} sign={movesNoBeans(item) ? '' : isBuyer ? '−' : '+'} unknown={beans(item.amount_c)} />
                                                             </span>
                                                         </div>
                                                     </div>

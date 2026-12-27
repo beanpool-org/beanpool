@@ -12,6 +12,8 @@ export interface LocalDealRow {
     postId?: string | null;
     postTitle?: string | null;
     status: string;
+    /** What the deal holds, whole hundredths (0 on a free one; null where the phone holds no figure). */
+    amount_c?: number | null;
     buyerPubkey: string;
     sellerPubkey: string;
     createdAt?: string | null;
@@ -33,6 +35,8 @@ export function localDealRow(r: LocalDealRow, me: string): DealRow {
         postId: r.postId ?? undefined,
         postTitle: r.postTitle ?? null,
         status: r.status,
+        // Read so a free deal (0) says "mark it done", never "release"; standingOfRow below may carry its own.
+        amount_c: r.amount_c ?? null,
         buyerPublicKey: r.buyerPubkey,
         sellerPublicKey: r.sellerPubkey,
         createdAt: r.createdAt ?? null,

@@ -4980,5 +4980,13 @@
   "↑ Sent to {name}": "↑ {name}-কে পাঠানো হয়েছে",
   "↓ Received from {name}": "↓ {name}-এর কাছ থেকে গ্রহণ করা হয়েছে",
   "an enterprise": "একটি উদ্যোগ",
-  "Unknown\u0004a host with no name": "অজানা"
+  "Unknown\u0004a host with no name": "অজানা",
+  "Online\u0004sync": "অনলাইন",
+  "Offline\u0004sync": "অফলাইন",
+  "Guest": "অতিথি",
+  "{n}s ago|{n}s ago": {
+    "one": "{n} সেকেন্ড আগে",
+    "other": "{n} সেকেন্ড আগে"
+  },
+  "{state}, last synced {ago}": "{state}, সর্বশেষ সিঙ্ক হয়েছে {ago}"
 }

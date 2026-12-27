@@ -4980,5 +4980,13 @@
   "↑ Sent to {name}": "↑ Zilizotumwa kwa {name}",
   "↓ Received from {name}": "↓ Zilizopokewa kutoka kwa {name}",
   "an enterprise": "biashara",
-  "Unknown\u0004a host with no name": "Asiyejulikana"
+  "Unknown\u0004a host with no name": "Asiyejulikana",
+  "Online\u0004sync": "Mtandaoni",
+  "Offline\u0004sync": "Nje ya mtandao",
+  "Guest": "Mgeni",
+  "{n}s ago|{n}s ago": {
+    "one": "sekunde {n} iliyopita",
+    "other": "sekunde {n} zilizopita"
+  },
+  "{state}, last synced {ago}": "{state}, mara ya mwisho kusawazishwa {ago}"
 }

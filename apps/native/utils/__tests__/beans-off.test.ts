@@ -127,7 +127,7 @@ describe('the screens draw Beans only behind beansOn (source check)', () => {
         // The gate comes first; the listing's row adds that a poll has no price.
         for (const i of beans) expect(lines.slice(i - 5, i).join('\n')).toMatch(/\{showsBeans && (item\.type !== 'poll' && )?\(/);
         // Each figure is whole hundredths of a Bean (a deal's amount_c, a listing's price_c), written by formatHundredths.
-        expect(block(src, '{showsBeans && (')).toContain("amount={`${movedNothing(item.status) || !item.amount_c ? '' : isBuyer ? '−' : '+'}${formatHundredths(item.amount_c)}`}");
+        expect(block(src, '{showsBeans && (')).toContain("amount={`${movesNoBeans(item) || !item.amount_c ? '' : isBuyer ? '−' : '+'}${formatHundredths(item.amount_c)}`}");
         // The listing's is ListingPrice's, as on every card: "?" for a price never sent, Free at 0.
         expect(block(src, "{showsBeans && item.type !== 'poll' && (")).toContain('<ListingPrice price_c={item.price_c} type={item.type}');
         const market = read('app/(tabs)/market.tsx');

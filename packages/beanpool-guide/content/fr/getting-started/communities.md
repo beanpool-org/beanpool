@@ -103,7 +103,7 @@ Une communauté peut répondre à plus d'une adresse, et ses propriétaires choi
 
 Aucune de ces actions ne supprime votre compte là-bas, et vos autres communautés ne sont pas touchées.
 
-Pour supprimer votre compte dans une communauté donnée, ouvrez-la et utilisez **Delete my account** dans les Paramètres. Le téléphone conserve votre clé pour vos autres communautés. Voir « Quitter ou supprimer le compte ».
+Pour supprimer votre compte dans une communauté donnée, ouvrez-la et utilisez **Supprimer mon compte** dans les Paramètres. Le téléphone conserve votre clé pour vos autres communautés. Voir « Quitter ou supprimer le compte ».
 
 ## Visiter en mode invité
 

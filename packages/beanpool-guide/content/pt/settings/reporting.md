@@ -8,7 +8,7 @@ source-hash: 6a5efc2c890b213f
 
 ## O que você pode denunciar
 
-- **Uma pessoa:** abra o perfil dela, toque em **⋯** (**Mais opções**), depois em **Denunciar** e o nome dela. Marque **Also block** se quiser isso também. Um aplicativo de celular antigo não tem essa denúncia: bloquear a pessoa ali envia uma. Veja "Bloquear alguém".
+- **Uma pessoa:** abra o perfil dela, toque em **⋯** (**Mais opções**), depois em **Denunciar** e o nome dela. Marque **Bloquear … também** se quiser isso também. Um aplicativo de celular antigo não tem essa denúncia: bloquear a pessoa ali envia uma. Veja "Bloquear alguém".
 - **Um anúncio no Mercado:** abra-o e toque em **Denunciar anúncio** (no app web, **Denunciar**).
 - **Um evento:** abra-o e toque em **Denunciar evento**.
 - **Uma publicação no Pulso:** toque na bandeira que aparece nela.

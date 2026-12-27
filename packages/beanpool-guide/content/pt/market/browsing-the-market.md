@@ -52,25 +52,25 @@ Enquanto alguns filtros em **Mais** estão ligados, o botão diz quantos, como *
 
 - **Apenas feijões:** esconde publicações que também pedem algum dinheiro.
 - **Novos membros:** só publicações de membros que ainda não fizeram trocas.
-- **Everyone and my groups**, ou um dos seus grupos, se você participa de algum.
+- **Todos e meus grupos**, ou um dos seus grupos, se você participa de algum.
 - **Guia de preços:** quanto as coisas costumam custar aqui.
 
 Em **Enquetes**, a segunda linha é **Distância** e **Mais**. Em **Eventos** são os botões de data e o calendário, com **Mais** se você participa de um grupo.
 
 A comunidade global não tem feijões, então não tem **Novos membros**, **Apenas feijões** nem **Guia de preços**, no celular ou no aplicativo web. No celular, **Mais** ali contém só os seus grupos, e só aparece se você participa de algum.
 
-O celular lembra a sua distância, **Apenas feijões** e a aparência da lista. Enquanto um filtro está ligado, **Filters on** e **Limpar** aparecem acima da primeira publicação.
+O celular lembra a sua distância, **Apenas feijões** e a aparência da lista. Enquanto um filtro está ligado, **Filtros ativos** e **Limpar** aparecem acima da primeira publicação.
 
 No aplicativo web, a segunda linha tem **Categoria**, **Distância** e **Mais**. **Categoria** abre as imagens abaixo da linha: toque em uma, ou em **Tudo** para todas as categorias. **Mais** contém o resto, e cada escolha vale na hora:
 
 - **Apenas feijões:** esconde anúncios que também precisam de dinheiro.
 - **Novos membros:** só publicações de pessoas que ainda esperam a primeira troca.
-- **Everyone and my groups**, se você participa de um grupo: toque para escolher um grupo.
+- **Todos e meus grupos**, se você participa de um grupo: toque para escolher um grupo.
 - **Guia de preços:** quanto as coisas costumam custar.
 
 Não há filtro de Confiança no aplicativo web. Um **›** no fim de uma linha significa que há mais: deslize a linha para o lado.
 
-No celular, se nada corresponder, toque em **Limpar todos os filtros**. No aplicativo web, uma lista vazia diz **Nenhum anúncio encontrado**, com **Limpar filtros** abaixo. Enquanto uma categoria, uma distância ou algo em **Mais** está ligado e há publicações para ver, o aplicativo web diz **Filters on** acima da primeira: toque em **Limpar** ao lado para desligá-los.
+No celular, se nada corresponder, toque em **Limpar todos os filtros**. No aplicativo web, uma lista vazia diz **Nenhum anúncio encontrado**, com **Limpar filtros** abaixo. Enquanto uma categoria, uma distância ou algo em **Mais** está ligado e há publicações para ver, o aplicativo web diz **Filtros ativos** acima da primeira: toque em **Limpar** ao lado para desligá-los.
 
 No celular, quando você rolou para baixo e há uma busca ou um filtro ativo, um pequeno botão no topo mostra qual é. Toque nele para mudar. Toque no **✕** nele para limpar a busca e todos os filtros.
 

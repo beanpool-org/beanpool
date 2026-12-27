@@ -12,7 +12,7 @@ source-hash: 692ded6c8164867a
 - Bubukas ang **Lokasyon at Saklaw** (**Itakda ang Lokasyon at Radius** sa web app). Upang gamitin kung nasaan ka, i-tap ang target button. O i-tap ang mapa, o hilahin ang pin, upang pumili ng ibang gitna.
 - Piliin kung gaano kalayo gamit ang **Saklaw ng paghahanap**: mula 100 metro hanggang 50 kilometro.
 - I-tap ang **Ilapat**. Ipinapakita pagkatapos ng button ang distansya, tulad ng **5km**.
-- Upang bumalik sa lahat, buksan itong muli at i-tap ang **I-reset**. Sa web app maaari mo ring i-tap ang **Burahin** sa tabi ng **Filters on**, sa itaas ng unang post. Pinapatay din nito ang iba mo pang mga filter.
+- Upang bumalik sa lahat, buksan itong muli at i-tap ang **I-reset**. Sa web app maaari mo ring i-tap ang **Burahin** sa tabi ng **May filter**, sa itaas ng unang post. Pinapatay din nito ang iba mo pang mga filter.
 
 Sa telepono, ang mga post na walang lokasyon ay palaging ipinapakita. Sa web app itinatago ang mga ito ng **Distansya**, maliban sa mga botohan. Sa pandaigdigang komunidad iniiwan din ng web app ang mga ito habang ang listahan ay malapit sa iyo (sa ibaba).
 

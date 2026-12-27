@@ -12,7 +12,7 @@ source-hash: 692ded6c8164867a
 - Si apre **Posizione e raggio** (**Imposta posizione e raggio** nell'app web). Per usare la tua posizione attuale, tocca il pulsante del mirino. Oppure tocca la mappa o trascina il pin per scegliere un altro punto centrale.
 - Scegli la distanza con **Raggio di ricerca**: da 100 metri a 50 chilometri.
 - Tocca **Applica**. Il pulsante mostra quindi la distanza, come **5km**.
-- Per tornare a visualizzare tutto, aprilo di nuovo e tocca **Reimposta**. Nell'app web puoi anche toccare **Cancella** accanto a **Filters on**, sopra il primo annuncio. Questo disattiva anche gli altri filtri.
+- Per tornare a visualizzare tutto, aprilo di nuovo e tocca **Reimposta**. Nell'app web puoi anche toccare **Cancella** accanto a **Filtri attivi**, sopra il primo annuncio. Questo disattiva anche gli altri filtri.
 
 Sul telefono, i post privi di posizione vengono sempre mostrati. Nell'app web un filtro **Distanza** li nasconde, ad eccezione dei sondaggi. Sulla comunità globale l'app web li omette anche quando l'elenco è impostato vicino a te (sotto).
 

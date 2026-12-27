@@ -8,7 +8,7 @@ source-hash: 6a5efc2c890b213f
 
 ## Cosa puoi segnalare
 
-- **Una persona:** apri il suo profilo, tocca **⋯** (**Altre opzioni**), poi **Segnala** e il suo nome. Spunta **Also block** se vuoi anche quello. Una versione più vecchia dell'app per telefono non ha questa segnalazione: bloccare la persona lì ne invia una. Vedi "Bloccare qualcuno".
+- **Una persona:** apri il suo profilo, tocca **⋯** (**Altre opzioni**), poi **Segnala** e il suo nome. Spunta **Blocca anche …** se vuoi anche quello. Una versione più vecchia dell'app per telefono non ha questa segnalazione: bloccare la persona lì ne invia una. Vedi "Bloccare qualcuno".
 - **Un annuncio nel Mercato:** aprilo e tocca **Segnala annuncio** (nella web app, **Segnala**).
 - **Un evento:** aprilo e tocca **Segnala evento**.
 - **Un post nel Pulse:** tocca la bandierina su di esso.

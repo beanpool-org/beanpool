@@ -8,7 +8,7 @@ source-hash: 6a5efc2c890b213f
 
 ## Kile unachoweza kuripoti
 
-- **Mtu:** fungua wasifu wake, gusa **⋯** (**Chaguo zaidi**), kisha **Ripoti** na jina lake. Tia tiki **Also block** ukitaka hilo pia. Programu ya simu ya zamani haina ripoti kama hiyo: kumzuia huko ndiko kunakotuma ripoti. Tazama "Kuzuia mtu".
+- **Mtu:** fungua wasifu wake, gusa **⋯** (**Chaguo zaidi**), kisha **Ripoti** na jina lake. Tia tiki **Pia mzuie …** ukitaka hilo pia. Programu ya simu ya zamani haina ripoti kama hiyo: kumzuia huko ndiko kunakotuma ripoti. Tazama "Kuzuia mtu".
 - **Tangazo Sokoni:** lifungue na uguse **Ripoti Tangazo** (kwenye programu ya wavuti, **Ripoti**).
 - **Tukio:** lifungue na uguse **Ripoti tukio**.
 - **Chapisho la Mwenendo:** gusa bendera iliyo juu yake.

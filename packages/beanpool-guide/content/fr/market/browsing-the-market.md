@@ -52,25 +52,25 @@ Quand certains filtres sous **Plus** sont actifs, le bouton indique combien, com
 
 - **Haricots uniquement :** masque les publications qui demandent aussi un peu d'argent liquide.
 - **Nouveaux membres :** uniquement les publications des membres qui n'ont pas encore échangé.
-- **Everyone and my groups**, ou l’un de vos groupes, si vous en faites partie.
+- **Tout le monde et mes groupes**, ou l’un de vos groupes, si vous en faites partie.
 - **Guide des prix :** ce que coûtent habituellement les choses ici.
 
 Sous **Sondages**, la deuxième rangée est **Distance** et **Plus**. Sous **Événements**, ce sont les boutons de date et le calendrier, avec **Plus** si vous appartenez à un groupe.
 
 La communauté globale n'a pas de haricots, elle n'a donc ni **Nouveaux membres**, ni **Haricots uniquement**, ni **Guide des prix**, sur le téléphone comme dans l'application web. Sur le téléphone, **Plus** n'y contient que vos groupes, et n'apparaît que si vous en faites partie.
 
-Le téléphone se souvient de votre distance, de **Haricots uniquement** et de l’apparence de la liste. Quand un filtre est actif, **Filters on** et **Effacer** s’affichent au-dessus de la première publication.
+Le téléphone se souvient de votre distance, de **Haricots uniquement** et de l’apparence de la liste. Quand un filtre est actif, **Filtres actifs** et **Effacer** s’affichent au-dessus de la première publication.
 
 Dans l'application web, la deuxième rangée contient **Catégorie**, **Distance** et **Plus**. **Catégorie** ouvre les images sous la rangée : touchez-en une, ou **Tout** pour toutes les catégories. **Plus** contient le reste, et chaque choix s'applique aussitôt :
 
 - **Haricots uniquement :** masque les annonces qui demandent aussi de l'argent liquide.
 - **Nouveaux membres :** uniquement les publications des personnes qui attendent encore leur premier échange.
-- **Everyone and my groups**, si vous appartenez à un groupe : touchez-le pour choisir un groupe.
+- **Tout le monde et mes groupes**, si vous appartenez à un groupe : touchez-le pour choisir un groupe.
 - **Guide des prix :** ce que coûtent habituellement les choses.
 
 Il n'y a pas de filtre Confiance dans l'application web. Un **›** au bout d'une rangée signifie qu'il y a plus : faites glisser la rangée sur le côté.
 
-Sur le téléphone, si rien ne correspond, touchez **Effacer tous les filtres**. Dans l'application web, une liste vide indique **Aucune annonce trouvée**, avec **Effacer les filtres** en dessous. Quand une catégorie, une distance ou un élément de **Plus** est actif et qu'il y a des publications à voir, l'application web indique **Filters on** au-dessus de la première : touchez **Effacer** à côté pour les désactiver.
+Sur le téléphone, si rien ne correspond, touchez **Effacer tous les filtres**. Dans l'application web, une liste vide indique **Aucune annonce trouvée**, avec **Effacer les filtres** en dessous. Quand une catégorie, une distance ou un élément de **Plus** est actif et qu'il y a des publications à voir, l'application web indique **Filtres actifs** au-dessus de la première : touchez **Effacer** à côté pour les désactiver.
 
 Sur le téléphone, après avoir fait défiler la page alors qu'une recherche ou un filtre est actif, une petite pastille en haut rappelle de quoi il s'agit. Touchez la pastille pour le modifier. Touchez **✕** dessus pour effacer la recherche et tous les filtres.
 

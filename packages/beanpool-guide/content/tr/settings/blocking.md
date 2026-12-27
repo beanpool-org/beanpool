@@ -13,7 +13,7 @@ source-hash: 4ba520b93dec17a1
 - Gönderilerinden veya etkinliklerinden birinde: en alttaki **Engelle** ve adlarına dokunun. Eski bir telefon uygulamasında gönderide **Kullanıcıyı Engelle** vardır, etkinlikte ise engelleme yoktur.
 - Bir sohbetten: telefonda ve web'de profillerini (bir girişim için girişimin sayfasını) açmak için üstteki adlarına dokunun ve oradan engelleyin. Web uygulamasında tek bir kişiyle yapılan sohbetin üst kısmında da **Engelle** bulunur.
 
-Bir kutu onaylamanızı ister: **Engelle**'ye dokunun. Kutuda bir onay işareti vardır: **Also report** (ad) **to the moderators** (o kişiyi moderatörlere de bildir). Siz dokunana kadar kapalıdır. İşaret açıksa bir neden seçin; düğmede **Block and report** (Engelle ve bildir) yazar. Eski bir telefon uygulamasında **Kullanıcıyı Engelle** ile (bir girişimin sayfasında **Engelle** ile) onaylayın.
+Bir kutu onaylamanızı ister: **Engelle**'ye dokunun. Kutuda bir onay işareti vardır: **… kişisini moderatörlere de bildir**. Siz dokunana kadar kapalıdır. İşaret açıksa bir neden seçin; düğmede **Engelle ve bildir** yazar. Eski bir telefon uygulamasında **Kullanıcıyı Engelle** ile (bir girişimin sayfasında **Engelle** ile) onaylayın.
 
 ## Neler yapar
 

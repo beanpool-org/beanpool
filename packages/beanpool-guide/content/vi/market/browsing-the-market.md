@@ -52,25 +52,25 @@ Khi một số bộ lọc trong **Thêm** đang bật, nút cho biết có bao n
 
 - **Chỉ dùng đậu:** ẩn các bài đăng cũng yêu cầu thêm tiền mặt.
 - **Thành viên mới:** chỉ bài đăng của những thành viên chưa từng giao dịch.
-- **Everyone and my groups**, hoặc một trong các nhóm của bạn, nếu bạn thuộc nhóm nào đó.
+- **Mọi người và các nhóm của tôi**, hoặc một trong các nhóm của bạn, nếu bạn thuộc nhóm nào đó.
 - **Hướng dẫn định giá:** những thứ thường có giá bao nhiêu ở đây.
 
 Trong **Thăm dò**, hàng thứ hai gồm **Khoảng cách** và **Thêm**. Trong **Sự kiện**, đó là các nút ngày và lịch, kèm **Thêm** nếu bạn thuộc một nhóm.
 
 Cộng đồng toàn cầu không có Đậu, nên không có **Thành viên mới**, **Chỉ dùng đậu** hay **Hướng dẫn định giá**, cả trên điện thoại lẫn trong ứng dụng web. Trên điện thoại, **Thêm** ở đó chỉ gồm các nhóm của bạn, và chỉ có khi bạn thuộc một nhóm.
 
-Điện thoại ghi nhớ khoảng cách, **Chỉ dùng đậu** và cách hiển thị danh sách của bạn. Khi một bộ lọc đang bật, **Filters on** và **Xóa** hiện phía trên bài đăng đầu tiên.
+Điện thoại ghi nhớ khoảng cách, **Chỉ dùng đậu** và cách hiển thị danh sách của bạn. Khi một bộ lọc đang bật, **Đang lọc** và **Xóa** hiện phía trên bài đăng đầu tiên.
 
 Trong ứng dụng web, hàng thứ hai có **Danh mục**, **Khoảng cách** và **Thêm**. **Danh mục** mở các hình bên dưới hàng: nhấn một hình, hoặc **Tất cả** để xem mọi danh mục. **Thêm** chứa phần còn lại, và mỗi lựa chọn có hiệu lực ngay:
 
 - **Chỉ dùng đậu:** ẩn các tin cũng cần tiền mặt.
 - **Thành viên mới:** chỉ bài đăng của những người còn đang chờ giao dịch đầu tiên.
-- **Everyone and my groups**, nếu bạn thuộc một nhóm: nhấn để chọn một nhóm.
+- **Mọi người và các nhóm của tôi**, nếu bạn thuộc một nhóm: nhấn để chọn một nhóm.
 - **Hướng dẫn định giá:** những thứ thường có giá bao nhiêu.
 
 Ứng dụng web không có bộ lọc Tin cậy. Dấu **›** ở cuối hàng nghĩa là còn nữa: hãy trượt hàng sang ngang.
 
-Trên điện thoại, nếu không có kết quả phù hợp, hãy nhấn **Xóa tất cả bộ lọc**. Trong ứng dụng web, một danh sách trống sẽ báo **Không tìm thấy mục nào**, kèm **Xóa bộ lọc** bên dưới. Khi một danh mục, một khoảng cách hoặc bất cứ mục nào trong **Thêm** đang bật và có bài đăng để xem, ứng dụng web hiện **Filters on** phía trên bài đầu tiên: nhấn **Xóa** bên cạnh để tắt chúng.
+Trên điện thoại, nếu không có kết quả phù hợp, hãy nhấn **Xóa tất cả bộ lọc**. Trong ứng dụng web, một danh sách trống sẽ báo **Không tìm thấy mục nào**, kèm **Xóa bộ lọc** bên dưới. Khi một danh mục, một khoảng cách hoặc bất cứ mục nào trong **Thêm** đang bật và có bài đăng để xem, ứng dụng web hiện **Đang lọc** phía trên bài đầu tiên: nhấn **Xóa** bên cạnh để tắt chúng.
 
 Trên điện thoại, khi bạn đã cuộn xuống và đang bật tìm kiếm hoặc bộ lọc, một thẻ nhỏ ở trên cùng sẽ cho biết đó là gì. Nhấn vào thẻ để thay đổi. Nhấn **✕** trên thẻ để xóa tìm kiếm và mọi bộ lọc.
 

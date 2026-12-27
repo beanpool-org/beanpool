@@ -52,25 +52,25 @@ Baadhi ya vichujio chini ya **Zaidi** vikiwa vimewashwa, kitufe husema ni vingap
 
 - **Maharagwe pekee:** huficha machapisho ambayo pia yanaomba pesa taslimu kiasi.
 - **Wanachama wapya:** machapisho ya wanachama ambao bado hawajafanya biashara pekee.
-- **Everyone and my groups**, au mojawapo ya vikundi vyako, ikiwa wewe ni mwanachama wa vyovyote.
+- **Kila mtu na vikundi vyangu**, au mojawapo ya vikundi vyako, ikiwa wewe ni mwanachama wa vyovyote.
 - **Mwongozo wa Bei:** vitu kwa kawaida hugharimu nini hapa.
 
 Chini ya **Kura za maoni**, safu ya pili ni **Umbali** na **Zaidi**. Chini ya **Matukio** ni vitufe vya tarehe na kalenda, pamoja na **Zaidi** ikiwa wewe ni mwanachama wa kikundi.
 
 Jumuiya ya kimataifa haina Maharagwe, kwa hivyo haina **Wanachama wapya**, **Maharagwe pekee** wala **Mwongozo wa Bei**, kwenye simu au kwenye programu ya wavuti. Kwenye simu, **Zaidi** huko ina vikundi vyako tu, na ipo tu ikiwa wewe ni mwanachama wa kikundi.
 
-Simu hukumbuka umbali wako, **Maharagwe pekee** na jinsi orodha inavyoonekana. Kichujio kikiwa kimewashwa, **Filters on** na **Futa** huonekana juu ya chapisho la kwanza.
+Simu hukumbuka umbali wako, **Maharagwe pekee** na jinsi orodha inavyoonekana. Kichujio kikiwa kimewashwa, **Vichujio vimewashwa** na **Futa** huonekana juu ya chapisho la kwanza.
 
 Kwenye programu ya wavuti safu ya pili ina **Kitengo**, **Umbali** na **Zaidi**. **Kitengo** hufungua picha chini ya safu: gusa moja, au **Zote** kwa kategoria zote. **Zaidi** ina vilivyobaki, na kila chaguo huanza kufanya kazi mara moja:
 
 - **Maharagwe pekee:** huficha matangazo ambayo pia yanahitaji pesa taslimu.
 - **Wanachama wapya:** machapisho ya watu ambao bado wanasubiri biashara yao ya kwanza pekee.
-- **Everyone and my groups**, ikiwa wewe ni mwanachama wa kikundi: igusa ili kuchagua kikundi kimoja.
+- **Kila mtu na vikundi vyangu**, ikiwa wewe ni mwanachama wa kikundi: igusa ili kuchagua kikundi kimoja.
 - **Mwongozo wa Bei:** vitu kwa kawaida hugharimu nini.
 
 Hakuna kichujio cha Uaminifu kwenye programu ya wavuti. **›** mwishoni mwa safu inamaanisha kuna zaidi: telezesha safu kuelekea pembeni.
 
-Kwenye simu, ikiwa hakuna kinacholingana, gusa **Futa Vichujio Vyote**. Kwenye programu ya wavuti orodha tupu husema **Hakuna vitu vilivyopatikana**, na **Futa vichujio** chini yake. Kategoria, umbali au chochote katika **Zaidi** kikiwa kimewashwa na kuna machapisho ya kuona, programu ya wavuti husema **Filters on** juu ya lile la kwanza: gusa **Futa** kando yake ili kuvizima.
+Kwenye simu, ikiwa hakuna kinacholingana, gusa **Futa Vichujio Vyote**. Kwenye programu ya wavuti orodha tupu husema **Hakuna vitu vilivyopatikana**, na **Futa vichujio** chini yake. Kategoria, umbali au chochote katika **Zaidi** kikiwa kimewashwa na kuna machapisho ya kuona, programu ya wavuti husema **Vichujio vimewashwa** juu ya lile la kwanza: gusa **Futa** kando yake ili kuvizima.
 
 Kwenye simu, unaposogeza chini na utafutaji au kichujio kikiwa kimewashwa, kibandiko kidogo juu huonyesha ni nini. Gusa kibandiko ili kukibadilisha. Gusa **✕** juu yake ili kufuta utafutaji na kila kichujio.
 

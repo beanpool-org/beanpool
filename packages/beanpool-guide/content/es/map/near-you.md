@@ -12,7 +12,7 @@ source-hash: 692ded6c8164867a
 - Se abre **Ubicación y radio** (**Establecer ubicación y radio** en la app web). Para usar dónde estás, toca el botón de la diana. O toca el mapa, o arrastra el pin, para elegir otro centro.
 - Elige qué tan lejos con **Radio de búsqueda**: desde 100 metros hasta 50 kilómetros.
 - Toca **Aplicar**. El botón muestra entonces la distancia, como **5km**.
-- Para volver a ver todo, ábrelo de nuevo y toca **Restablecer**. En la app web también puedes tocar **Borrar** junto a **Filters on**, encima de la primera publicación. Eso también desactiva tus otros filtros.
+- Para volver a ver todo, ábrelo de nuevo y toca **Restablecer**. En la app web también puedes tocar **Borrar** junto a **Filtros activos**, encima de la primera publicación. Eso también desactiva tus otros filtros.
 
 En el teléfono, las publicaciones sin ubicación siempre se muestran. En la app web, una **Distancia** las oculta, excepto las encuestas. En la comunidad global la app web también las excluye mientras la lista esté cerca de ti (más abajo).
 

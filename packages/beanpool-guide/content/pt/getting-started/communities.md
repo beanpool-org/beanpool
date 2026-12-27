@@ -103,7 +103,7 @@ Uma comunidade pode responder em mais de um endereço, e os proprietários dela 
 
 Nenhuma das duas opções exclui sua conta lá, e suas outras comunidades não são afetadas.
 
-Para excluir sua conta em uma comunidade, abra-a e use **Delete my account** em Configurações. O celular mantém sua chave para as suas outras comunidades. Veja "Sair ou excluir sua conta".
+Para excluir sua conta em uma comunidade, abra-a e use **Excluir minha conta** em Configurações. O celular mantém sua chave para as suas outras comunidades. Veja "Sair ou excluir sua conta".
 
 ## Como visitante
 

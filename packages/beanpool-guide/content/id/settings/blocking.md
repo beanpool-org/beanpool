@@ -13,7 +13,7 @@ source-hash: 4ba520b93dec17a1
 - Di salah satu postingan atau acara mereka: ketuk **Blokir** dan nama mereka di bagian bawah. Aplikasi ponsel versi lama memiliki **Blokir Pengguna** pada postingan, dan tidak ada blokir pada acara.
 - Dari obrolan: ketuk nama mereka di bagian atas untuk membuka profil mereka (halaman usaha untuk sebuah usaha), di ponsel maupun di web, lalu blokir mereka di sana. Di aplikasi web, obrolan dengan satu orang juga memiliki **Blokir** di bagian atas.
 
-Sebuah kotak memintamu mengonfirmasi: ketuk **Blokir**. Kotak itu punya centang, **Also report** (nama mereka) **to the moderators**, yang mati sampai kamu mengetuknya. Jika centang aktif, pilih alasan, dan tombolnya bertuliskan **Block and report**. Di aplikasi ponsel versi lama, konfirmasikan dengan **Blokir Pengguna** (**Blokir** di halaman usaha).
+Sebuah kotak memintamu mengonfirmasi: ketuk **Blokir**. Kotak itu punya centang, **Laporkan juga … ke moderator**, yang mati sampai kamu mengetuknya. Jika centang aktif, pilih alasan, dan tombolnya bertuliskan **Blokir dan laporkan**. Di aplikasi ponsel versi lama, konfirmasikan dengan **Blokir Pengguna** (**Blokir** di halaman usaha).
 
 ## Yang dilakukannya
 

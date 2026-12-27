@@ -52,25 +52,25 @@ Solange einige der Filter unter **Mehr** aktiv sind, sagt die Schaltfläche, wie
 
 - **Nur Bohnen:** Blendet Beiträge aus, die zusätzlich etwas Bargeld verlangen.
 - **Neue Mitglieder:** nur Beiträge von Mitgliedern, die noch nicht gehandelt haben.
-- **Everyone and my groups** oder eine deiner Gruppen, falls du welchen angehörst.
+- **Alle und meine Gruppen** oder eine deiner Gruppen, falls du welchen angehörst.
 - **Preisleitfaden:** was Dinge hier üblicherweise kosten.
 
 Unter **Umfragen** besteht die zweite Zeile aus **Entfernung** und **Mehr**. Unter **Veranstaltungen** sind es die Datumsschaltflächen und der Kalender, mit **Mehr**, wenn du einer Gruppe angehörst.
 
 Die globale Community hat keine Bohnen, daher gibt es dort weder **Neue Mitglieder** noch **Nur Bohnen** oder **Preisleitfaden**, weder auf dem Smartphone noch in der Web-App. Auf dem Smartphone enthält **Mehr** dort nur deine Gruppen und ist nur da, wenn du einer angehörst.
 
-Das Smartphone merkt sich deine Entfernung, **Nur Bohnen** und das Aussehen der Liste. Solange ein Filter aktiv ist, stehen **Filters on** und **Löschen** über dem ersten Beitrag.
+Das Smartphone merkt sich deine Entfernung, **Nur Bohnen** und das Aussehen der Liste. Solange ein Filter aktiv ist, stehen **Filter aktiv** und **Löschen** über dem ersten Beitrag.
 
 In der Web-App hat die zweite Zeile **Kategorie**, **Entfernung** und **Mehr**. **Kategorie** öffnet die Bilder unter der Zeile: Tippe auf eines oder auf **Alle** für alle Kategorien. **Mehr** enthält den Rest, und jede Wahl gilt sofort:
 
 - **Nur Bohnen:** Blendet Einträge aus, die auch Bargeld brauchen.
 - **Neue Mitglieder:** nur Beiträge von Personen, die noch auf ihren ersten Handel warten.
-- **Everyone and my groups**, falls du einer Gruppe angehörst: Tippe darauf, um eine Gruppe zu wählen.
+- **Alle und meine Gruppen**, falls du einer Gruppe angehörst: Tippe darauf, um eine Gruppe zu wählen.
 - **Preisleitfaden:** was Dinge üblicherweise kosten.
 
 Einen Vertrauensfilter gibt es in der Web-App nicht. Ein **›** am Ende einer Zeile bedeutet, dass es mehr gibt: Schiebe die Zeile zur Seite.
 
-Wenn auf dem Smartphone nichts passt, tippe auf **Alle Filter zurücksetzen**. In der Web-App meldet eine leere Liste **Keine Einträge gefunden**, mit **Filter zurücksetzen** darunter. Solange eine Kategorie, eine Entfernung oder etwas unter **Mehr** aktiv ist und es Beiträge zu sehen gibt, sagt die Web-App über dem ersten **Filters on**: Tippe daneben auf **Löschen**, um sie auszuschalten.
+Wenn auf dem Smartphone nichts passt, tippe auf **Alle Filter zurücksetzen**. In der Web-App meldet eine leere Liste **Keine Einträge gefunden**, mit **Filter zurücksetzen** darunter. Solange eine Kategorie, eine Entfernung oder etwas unter **Mehr** aktiv ist und es Beiträge zu sehen gibt, sagt die Web-App über dem ersten **Filter aktiv**: Tippe daneben auf **Löschen**, um sie auszuschalten.
 
 Wenn du auf dem Smartphone nach unten gescrollt hast und eine Suche oder ein Filter aktiv ist, zeigt ein kleiner Chip oben an, worum es sich handelt. Tippe auf den Chip, um ihn zu ändern. Tippe auf das **✕** darauf, um die Suche und alle Filter zurückzusetzen.
 

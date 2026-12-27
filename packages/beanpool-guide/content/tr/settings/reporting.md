@@ -8,7 +8,7 @@ source-hash: 6a5efc2c890b213f
 
 ## Neleri bildirebilirsiniz
 
-- **Bir kişi:** profilini açın, **⋯** (**Daha fazla seçenek**), ardından **Bildir** ve kişinin adına dokunun. Bunu da istiyorsanız **Also block** (Ayrıca engelle) kutusunu işaretleyin. Eski bir telefon uygulamasında böyle bir bildirim yoktur: onu engellemek gönderir. "Birini engelleme" bölümüne bakın.
+- **Bir kişi:** profilini açın, **⋯** (**Daha fazla seçenek**), ardından **Bildir** ve kişinin adına dokunun. Bunu da istiyorsanız **… adlı kişiyi de engelle** kutusunu işaretleyin. Eski bir telefon uygulamasında böyle bir bildirim yoktur: onu engellemek gönderir. "Birini engelleme" bölümüne bakın.
 - **Pazardaki bir ilan:** ilanı açın ve **İlanı Bildir** seçeneğine (web uygulamasında **Bildir**) dokunun.
 - **Bir etkinlik:** etkinliği açın ve **Etkinliği bildir** seçeneğine dokunun.
 - **Bir Nabız gönderisi:** üzerindeki bayrağa dokunun.

@@ -103,7 +103,7 @@ Jumuiya inaweza kujibu kwenye anwani zaidi ya moja, na wamiliki wake huchagua ip
 
 Hakuna kati ya hayo kinachofuta akaunti yako huko, na jumuiya zako nyingine haziathiriwi.
 
-Ili kufuta akaunti yako katika jumuiya moja, ifungue na utumie **Delete my account** katika Mipangilio. Simu huweka ufunguo wako kwa ajili ya jumuiya zako nyingine. Tazama "Kuondoka au kufuta akaunti yako".
+Ili kufuta akaunti yako katika jumuiya moja, ifungue na utumie **Futa akaunti yangu** katika Mipangilio. Simu huweka ufunguo wako kwa ajili ya jumuiya zako nyingine. Tazama "Kuondoka au kufuta akaunti yako".
 
 ## Kutembelea kama mgeni
 

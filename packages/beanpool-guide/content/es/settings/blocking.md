@@ -13,7 +13,7 @@ source-hash: 4ba520b93dec17a1
 - En una de sus publicaciones o eventos: toca **Bloquear** y su nombre al pie. Una app de teléfono antigua tiene **Bloquear usuario** en una publicación, y no tiene bloqueo en un evento.
 - Desde un chat: toca su nombre en la parte superior para abrir su perfil (la página del emprendimiento, si es un emprendimiento), en el teléfono y en la web, y bloquéale allí. En la app web, un chat con una persona también tiene **Bloquear** en la parte superior.
 
-Un cuadro te pide confirmar: toca **Bloquear**. Tiene una casilla, **Also report** (su nombre) **to the moderators**, que está desmarcada hasta que la tocas. Con la casilla marcada, elige un motivo, y el botón dice **Block and report**. En una app de teléfono antigua, confirma con **Bloquear usuario** (**Bloquear** en la página de un emprendimiento).
+Un cuadro te pide confirmar: toca **Bloquear**. Tiene una casilla, **También denunciar a … ante los moderadores**, que está desmarcada hasta que la tocas. Con la casilla marcada, elige un motivo, y el botón dice **Bloquear y denunciar**. En una app de teléfono antigua, confirma con **Bloquear usuario** (**Bloquear** en la página de un emprendimiento).
 
 ## Qué hace
 

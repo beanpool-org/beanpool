@@ -8,7 +8,7 @@ source-hash: 6a5efc2c890b213f
 
 ## Những gì bạn có thể báo cáo
 
-- **Một người:** mở hồ sơ của họ, nhấn **⋯** (**Tùy chọn khác**), rồi **Báo cáo** và tên của họ. Đánh dấu **Also block** nếu bạn cũng muốn chặn. Ứng dụng điện thoại cũ hơn không có báo cáo này: chặn họ ở đó sẽ gửi một báo cáo. Xem "Chặn một người".
+- **Một người:** mở hồ sơ của họ, nhấn **⋯** (**Tùy chọn khác**), rồi **Báo cáo** và tên của họ. Đánh dấu **Đồng thời chặn …** nếu bạn cũng muốn chặn. Ứng dụng điện thoại cũ hơn không có báo cáo này: chặn họ ở đó sẽ gửi một báo cáo. Xem "Chặn một người".
 - **Một bài đăng trên Chợ:** mở bài đăng và nhấn **Báo cáo bài đăng** (trong ứng dụng web là **Báo cáo**).
 - **Một sự kiện:** mở sự kiện và nhấn **Báo cáo sự kiện**.
 - **Một bài đăng Nhịp đập:** nhấn vào biểu tượng lá cờ trên bài đăng.

@@ -12,7 +12,7 @@ source-hash: 692ded6c8164867a
 - **Konum ve Yarıçap** açılır (web uygulamasında **Konum ve Yarıçapı Belirle**). Bulunduğunuz yeri kullanmak için hedef düğmesine dokunun. Ya da başka bir merkez seçmek için haritaya dokunun veya iğneyi sürükleyin.
 - **Arama yarıçapı** ile mesafeyi seçin: 100 metreden 50 kilometreye kadar.
 - **Uygula**'ya dokunun. Düğme daha sonra **5km** gibi mesafeyi gösterir.
-- Her şeye geri dönmek için tekrar açın ve **Sıfırla**'ya dokunun. Web uygulamasında ayrıca ilk gönderinin üzerindeki **Filters on** (Filtreler açık) yazısının yanındaki **Temizle**'ye de dokunabilirsiniz. Bu, diğer filtrelerinizi de kapatır.
+- Her şeye geri dönmek için tekrar açın ve **Sıfırla**'ya dokunun. Web uygulamasında ayrıca ilk gönderinin üzerindeki **Filtreler açık** yazısının yanındaki **Temizle**'ye de dokunabilirsiniz. Bu, diğer filtrelerinizi de kapatır.
 
 Telefonda, konumu olmayan gönderiler her zaman gösterilir. Web uygulamasında anketler hariç olmak üzere bir **Mesafe** bunları gizler. Küresel toplulukta web uygulaması liste yakınınızdayken de bunları dışarıda bırakır (aşağıda).
 

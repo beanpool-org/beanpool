@@ -13,7 +13,7 @@ source-hash: 4ba520b93dec17a1
 - Sa isa sa kanilang mga post o event: i-tap ang **I-block** at ang kanilang pangalan sa paanan. Ang mas lumang app sa telepono ay may **I-block ang User** sa isang post, at walang pag-block sa isang event.
 - Mula sa isang chat: i-tap ang kanilang pangalan sa itaas upang buksan ang kanilang profile (ang pahina ng negosyo para sa isang negosyo), sa telepono at sa web, at doon sila i-block. Sa web app, ang isang chat sa isang tao ay mayroon ding **I-block** sa itaas.
 
-May kahon na humihingi ng kumpirmasyon: i-tap ang **I-block**. Mayroon itong tsek, **Also report** (pangalan) **to the moderators**, na naka-off hanggang i-tap mo. Kapag naka-on ang tsek, pumili ng dahilan, at **Block and report** ang sinasabi ng button. Sa mas lumang app sa telepono, kumpirmahin gamit ang **I-block ang User** (**I-block** sa pahina ng isang negosyo).
+May kahon na humihingi ng kumpirmasyon: i-tap ang **I-block**. Mayroon itong tsek, **I-report din si … sa mga moderator**, na naka-off hanggang i-tap mo. Kapag naka-on ang tsek, pumili ng dahilan, at **I-block at i-report** ang sinasabi ng button. Sa mas lumang app sa telepono, kumpirmahin gamit ang **I-block ang User** (**I-block** sa pahina ng isang negosyo).
 
 ## Ano ang ginagawa nito
 

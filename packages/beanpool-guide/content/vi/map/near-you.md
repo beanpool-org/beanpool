@@ -12,7 +12,7 @@ source-hash: 692ded6c8164867a
 - Hộp thoại **📍 Vị trí & Bán kính** sẽ mở ra (**📍 Đặt vị trí & Bán kính** trong ứng dụng web). Để dùng vị trí hiện tại của bạn, hãy nhấn vào nút hồng tâm. Hoặc nhấn vào bản đồ, hay kéo ghim để chọn một điểm trung tâm khác.
 - Chọn khoảng cách mong muốn với thanh **Bán kính tìm kiếm**: từ 100 mét đến 50 kilômét.
 - Nhấn **Áp dụng**. Sau đó, nút sẽ hiển thị khoảng cách đã chọn, chẳng hạn như **5km**.
-- Để quay lại xem tất cả, hãy mở lại và nhấn **Đặt lại**. Trong ứng dụng web, bạn cũng có thể nhấn **Xóa** bên cạnh **Filters on**, phía trên bài đăng đầu tiên. Thao tác đó cũng tắt các bộ lọc khác của bạn.
+- Để quay lại xem tất cả, hãy mở lại và nhấn **Đặt lại**. Trong ứng dụng web, bạn cũng có thể nhấn **Xóa** bên cạnh **Đang lọc**, phía trên bài đăng đầu tiên. Thao tác đó cũng tắt các bộ lọc khác của bạn.
 
 Trên điện thoại, các bài đăng không có vị trí luôn luôn được hiển thị. Trong ứng dụng web, việc chọn **Khoảng cách** sẽ ẩn các bài này đi, ngoại trừ các cuộc thăm dò ý kiến. Trên cộng đồng toàn cầu, ứng dụng web cũng ẩn chúng khi danh sách đang hiển thị các mục ở gần bạn (xem bên dưới).
 

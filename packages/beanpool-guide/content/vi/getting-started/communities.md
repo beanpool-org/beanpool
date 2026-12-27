@@ -103,7 +103,7 @@ Một cộng đồng có thể trả lời ở nhiều hơn một địa chỉ, 
 
 Cả hai thao tác đều không xóa tài khoản của bạn ở đó, và các cộng đồng khác của bạn không bị ảnh hưởng.
 
-Để xóa tài khoản của bạn trong một cộng đồng, hãy mở cộng đồng đó và dùng **Delete my account** trong Cài đặt. Điện thoại vẫn giữ chiếc khóa của bạn cho các cộng đồng khác. Xem "Rời khỏi hoặc xóa tài khoản".
+Để xóa tài khoản của bạn trong một cộng đồng, hãy mở cộng đồng đó và dùng **Xóa tài khoản của tôi** trong Cài đặt. Điện thoại vẫn giữ chiếc khóa của bạn cho các cộng đồng khác. Xem "Rời khỏi hoặc xóa tài khoản".
 
 ## Ghé thăm với tư cách khách
 

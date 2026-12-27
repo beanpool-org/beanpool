@@ -52,25 +52,25 @@ Mientras algunos filtros de **Más** están activos, el botón indica cuántos, 
 
 - **Solo frijoles:** oculta las publicaciones que también piden algo de efectivo.
 - **Nuevos miembros:** solo publicaciones de miembros que aún no han intercambiado.
-- **Everyone and my groups**, o uno de tus grupos, si perteneces a alguno.
+- **Todos y mis grupos**, o uno de tus grupos, si perteneces a alguno.
 - **Guía de precios:** cuánto suelen costar las cosas aquí.
 
 En **Encuestas** la segunda fila es **Distancia** y **Más**. En **Eventos** son los botones de fecha y el calendario, con **Más** si perteneces a un grupo.
 
 La comunidad global no tiene frijoles, así que no tiene **Nuevos miembros**, **Solo frijoles** ni **Guía de precios**, ni en el teléfono ni en la app web. En el teléfono, allí **Más** solo contiene tus grupos, y solo aparece si perteneces a alguno.
 
-El teléfono recuerda tu distancia, **Solo frijoles** y cómo se ve la lista. Mientras un filtro está activo, **Filters on** y **Borrar** aparecen encima de la primera publicación.
+El teléfono recuerda tu distancia, **Solo frijoles** y cómo se ve la lista. Mientras un filtro está activo, **Filtros activos** y **Borrar** aparecen encima de la primera publicación.
 
 En la app web la segunda fila tiene **Categoría**, **Distancia** y **Más**. **Categoría** abre las imágenes debajo de la fila: toca una, o **Todo** para todas las categorías. **Más** contiene el resto, y cada elección se aplica al momento:
 
 - **Solo frijoles:** oculta las publicaciones que también necesitan efectivo.
 - **Nuevos miembros:** solo publicaciones de personas que todavía esperan su primer intercambio.
-- **Everyone and my groups**, si perteneces a un grupo: tócalo para elegir un grupo.
+- **Todos y mis grupos**, si perteneces a un grupo: tócalo para elegir un grupo.
 - **Guía de precios:** cuánto suelen costar las cosas.
 
 En la app web no hay filtro de Confianza. Una **›** al final de una fila indica que hay más: desliza la fila hacia un lado.
 
-En el teléfono, si nada coincide, toca **Borrar todos los filtros**. En la app web una lista vacía dice **No se encontraron publicaciones**, con **Borrar filtros** debajo. Mientras haya activa una categoría, una distancia o algo de **Más** y haya publicaciones para ver, la app web dice **Filters on** encima de la primera: toca **Borrar** al lado para desactivarlos.
+En el teléfono, si nada coincide, toca **Borrar todos los filtros**. En la app web una lista vacía dice **No se encontraron publicaciones**, con **Borrar filtros** debajo. Mientras haya activa una categoría, una distancia o algo de **Más** y haya publicaciones para ver, la app web dice **Filtros activos** encima de la primera: toca **Borrar** al lado para desactivarlos.
 
 En el teléfono, cuando te has desplazado hacia abajo y hay una búsqueda o un filtro activo, una pequeña etiqueta en la parte superior muestra cuál es. Toca la etiqueta para cambiarlo. Toca **✕** en ella para borrar la búsqueda y todos los filtros.
 

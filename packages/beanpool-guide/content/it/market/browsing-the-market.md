@@ -52,25 +52,25 @@ Quando alcuni filtri sotto **Altro** sono attivi, il pulsante dice quanti, per e
 
 - **Solo fagioli:** nasconde gli annunci che chiedono anche un po' di contanti.
 - **Nuovi membri:** solo annunci di membri che non hanno ancora scambiato.
-- **Everyone and my groups**, oppure uno dei tuoi gruppi, se ne fai parte.
+- **Tutti e i miei gruppi**, oppure uno dei tuoi gruppi, se ne fai parte.
 - **Guida ai prezzi:** quanto costano di solito le cose qui.
 
 Sotto **Sondaggi** la seconda riga è **Distanza** e **Altro**. Sotto **Eventi** ci sono i pulsanti delle date e il calendario, con **Altro** se fai parte di un gruppo.
 
 La comunità globale non ha fagioli, quindi non ha **Nuovi membri**, **Solo fagioli** né **Guida ai prezzi**, sul telefono o nell'app web. Sul telefono lì **Altro** contiene solo i tuoi gruppi, e c'è solo se fai parte di un gruppo.
 
-Il telefono ricorda la tua distanza, **Solo fagioli** e l'aspetto dell'elenco. Quando un filtro è attivo, **Filters on** e **Cancella** compaiono sopra il primo annuncio.
+Il telefono ricorda la tua distanza, **Solo fagioli** e l'aspetto dell'elenco. Quando un filtro è attivo, **Filtri attivi** e **Cancella** compaiono sopra il primo annuncio.
 
 Nell'app web la seconda riga ha **Categoria**, **Distanza** e **Altro**. **Categoria** apre le immagini sotto la riga: toccane una, o **Tutti** per ogni categoria. **Altro** contiene il resto, e ogni scelta vale subito:
 
 - **Solo fagioli:** nasconde gli annunci che richiedono anche contanti.
 - **Nuovi membri:** solo annunci di persone ancora in attesa del primo scambio.
-- **Everyone and my groups**, se fai parte di un gruppo: toccalo per scegliere un gruppo.
+- **Tutti e i miei gruppi**, se fai parte di un gruppo: toccalo per scegliere un gruppo.
 - **Guida ai prezzi:** quanto costano di solito le cose.
 
 Nell'app web non c'è un filtro Fiducia. Una **›** in fondo a una riga significa che c'è altro: fai scorrere la riga di lato.
 
-Sul telefono, se non corrisponde nulla, tocca **Cancella tutti i filtri**. Nell'app web un elenco vuoto dice **Nessun elemento trovato**, con **Cancella filtri** sotto. Quando è attiva una categoria, una distanza o qualcosa in **Altro** e ci sono annunci da vedere, l'app web dice **Filters on** sopra il primo: tocca **Cancella** accanto per disattivarli.
+Sul telefono, se non corrisponde nulla, tocca **Cancella tutti i filtri**. Nell'app web un elenco vuoto dice **Nessun elemento trovato**, con **Cancella filtri** sotto. Quando è attiva una categoria, una distanza o qualcosa in **Altro** e ci sono annunci da vedere, l'app web dice **Filtri attivi** sopra il primo: tocca **Cancella** accanto per disattivarli.
 
 Sul telefono, quando hai fatto scorrere verso il basso con una ricerca o un filtro attivo, un piccolo indicatore in alto mostra qual è. Tocca l'indicatore per cambiarlo. Tocca **✕** su di esso per cancellare la ricerca e tutti i filtri.
 

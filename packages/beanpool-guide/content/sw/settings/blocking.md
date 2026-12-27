@@ -13,7 +13,7 @@ source-hash: 4ba520b93dec17a1
 - Kwenye mojawapo ya machapisho au matukio yake: gusa **Zuia** na jina lake chini kabisa. Programu ya simu ya zamani ina **Mzuie Mtumiaji** kwenye chapisho, na haina kuzuia kwenye tukio.
 - Kutoka kwenye gumzo: gusa jina lake juu ili kufungua wasifu wake (ukurasa wa shirika kwa shirika), kwenye simu na kwenye wavuti, na umzuie huko. Kwenye programu ya wavuti, gumzo na mtu mmoja pia lina **Zuia** juu kabisa.
 
-Kisanduku kinakuomba uthibitishe: gusa **Zuia**. Kina alama ya tiki, **Also report** (jina) **to the moderators**, ambayo imezimwa hadi uiguse. Alama ikiwa imewekwa, chagua sababu, na kitufe kinasoma **Block and report**. Katika programu ya simu ya zamani, thibitisha kwa **Mzuie Mtumiaji** (**Zuia** kwenye ukurasa wa shirika).
+Kisanduku kinakuomba uthibitishe: gusa **Zuia**. Kina alama ya tiki, **Pia mripoti … kwa wasimamizi**, ambayo imezimwa hadi uiguse. Alama ikiwa imewekwa, chagua sababu, na kitufe kinasoma **Zuia na uripoti**. Katika programu ya simu ya zamani, thibitisha kwa **Mzuie Mtumiaji** (**Zuia** kwenye ukurasa wa shirika).
 
 ## Kile inachofanya
 

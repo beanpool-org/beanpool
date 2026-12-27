@@ -13,7 +13,7 @@ source-hash: 4ba520b93dec17a1
 - Trên một bài đăng hoặc sự kiện của họ: nhấn **Chặn** và tên của họ ở cuối trang. Ứng dụng điện thoại cũ hơn có **Chặn người dùng** trên bài đăng, và không có chặn trên sự kiện.
 - Từ một cuộc trò chuyện: nhấn vào tên của họ ở trên cùng để mở hồ sơ của họ (với một doanh nghiệp thì là trang của doanh nghiệp đó), trên điện thoại và trên web, và chặn họ ở đó. Trong ứng dụng web, cuộc trò chuyện với một người cũng có nút **Chặn** ở trên cùng.
 
-Một hộp yêu cầu bạn xác nhận: nhấn **Chặn**. Hộp có một ô đánh dấu, **Also report** (tên họ) **to the moderators**, ô này tắt cho đến khi bạn nhấn vào. Khi ô được bật, hãy chọn một lý do, và nút ghi **Block and report**. Trong ứng dụng điện thoại cũ hơn, hãy xác nhận bằng **Chặn người dùng** (**Chặn** trên trang của một doanh nghiệp).
+Một hộp yêu cầu bạn xác nhận: nhấn **Chặn**. Hộp có một ô đánh dấu, **Đồng thời báo cáo … cho điều hành viên**, ô này tắt cho đến khi bạn nhấn vào. Khi ô được bật, hãy chọn một lý do, và nút ghi **Chặn và báo cáo**. Trong ứng dụng điện thoại cũ hơn, hãy xác nhận bằng **Chặn người dùng** (**Chặn** trên trang của một doanh nghiệp).
 
 ## Những tác vụ được thực hiện
 

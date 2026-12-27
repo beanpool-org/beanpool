@@ -13,7 +13,7 @@ source-hash: 4ba520b93dec17a1
 - Sur l'une de ses annonces ou l'un de ses événements : touchez **Bloquer** et son nom tout en bas. Une ancienne application mobile a **Bloquer l'utilisateur** sur une annonce, et aucun blocage sur un événement.
 - Depuis une discussion : touchez son nom en haut pour ouvrir son profil (la page de l'entreprise s'il s'agit d'une entreprise), sur le téléphone comme sur le web, et bloquez la personne là. Dans l'application web, une discussion avec une personne comporte également le bouton **Bloquer** en haut.
 
-Une boîte vous demande de confirmer : touchez **Bloquer**. Elle contient une case, **Also report** (son nom) **to the moderators**, qui reste décochée tant que vous ne la touchez pas. Une fois la case cochée, choisissez un motif, et le bouton indique **Block and report**. Dans une ancienne application mobile, confirmez avec **Bloquer l'utilisateur** (**Bloquer** sur la page d'une entreprise).
+Une boîte vous demande de confirmer : touchez **Bloquer**. Elle contient une case, **Signaler aussi … aux modérateurs**, qui reste décochée tant que vous ne la touchez pas. Une fois la case cochée, choisissez un motif, et le bouton indique **Bloquer et signaler**. Dans une ancienne application mobile, confirmez avec **Bloquer l'utilisateur** (**Bloquer** sur la page d'une entreprise).
 
 ## Ce que cela fait
 

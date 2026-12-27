@@ -8,7 +8,7 @@ source-hash: 6a5efc2c890b213f
 
 ## Qué puedes reportar
 
-- **Una persona:** abre su perfil, toca **⋯** (**Más opciones**) y luego **Reportar** y su nombre. Marca **Also block** si también quieres eso. Una app de teléfono antigua no tiene este reporte: bloquear a la persona allí envía uno. Consulta "Bloquear a alguien".
+- **Una persona:** abre su perfil, toca **⋯** (**Más opciones**) y luego **Reportar** y su nombre. Marca **También bloquear a …** si también quieres eso. Una app de teléfono antigua no tiene este reporte: bloquear a la persona allí envía uno. Consulta "Bloquear a alguien".
 - **Una publicación en el Mercado:** ábrela y toca **Reportar publicación** (en la aplicación web, **Reportar**).
 - **Un evento:** ábrelo y toca **Reportar evento**.
 - **Una publicación de Pulso:** toca la bandera en ella.

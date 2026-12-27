@@ -13,7 +13,7 @@ source-hash: 4ba520b93dec17a1
 - Su uno dei loro post o eventi: tocca **Blocca** e il loro nome in fondo. Una versione più vecchia dell'app per telefono ha **Blocca utente** su un post, e nessun blocco su un evento.
 - Da una chat: tocca il loro nome in alto per aprire il profilo (la pagina dell'impresa, per un'impresa), sul telefono e sul web, e blocca lì la persona. Nell'app web, una chat con una persona ha anch'essa **Blocca** in alto.
 
-Un riquadro ti chiede di confermare: tocca **Blocca**. C'è una casella, **Also report** (il nome) **to the moderators**, spenta finché non la tocchi. Con la casella spuntata, scegli un motivo, e il pulsante dice **Block and report**. In una versione più vecchia dell'app per telefono, conferma con **Blocca utente** (**Blocca** sulla pagina di un'impresa).
+Un riquadro ti chiede di confermare: tocca **Blocca**. C'è una casella, **Segnala anche … ai moderatori**, spenta finché non la tocchi. Con la casella spuntata, scegli un motivo, e il pulsante dice **Blocca e segnala**. In una versione più vecchia dell'app per telefono, conferma con **Blocca utente** (**Blocca** sulla pagina di un'impresa).
 
 ## Cosa comporta
 

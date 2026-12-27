@@ -13,7 +13,7 @@ source-hash: 4ba520b93dec17a1
 - Em uma das publicações ou eventos da pessoa: toque em **Bloquear** e o nome dela no rodapé. Um aplicativo de celular antigo tem **Bloquear usuário** em uma publicação, e nenhum bloqueio em um evento.
 - A partir de uma conversa: toque no nome da pessoa no topo para abrir o perfil dela (a página do empreendimento, no caso de um empreendimento), no celular e na web, e bloqueie a pessoa ali. No aplicativo web, uma conversa com uma pessoa também tem **Bloquear** no topo.
 
-Uma caixa pede a sua confirmação: toque em **Bloquear**. Ela tem uma opção, **Also report** (o nome da pessoa) **to the moderators**, que fica desmarcada até você tocar nela. Com a opção marcada, escolha um motivo, e o botão diz **Block and report**. Em um aplicativo de celular antigo, confirme com **Bloquear usuário** (**Bloquear** na página de um empreendimento).
+Uma caixa pede a sua confirmação: toque em **Bloquear**. Ela tem uma opção, **Denunciar … aos moderadores também**, que fica desmarcada até você tocar nela. Com a opção marcada, escolha um motivo, e o botão diz **Bloquear e denunciar**. Em um aplicativo de celular antigo, confirme com **Bloquear usuário** (**Bloquear** na página de um empreendimento).
 
 ## O que isso faz
 

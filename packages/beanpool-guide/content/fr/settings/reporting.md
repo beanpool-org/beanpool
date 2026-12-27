@@ -8,7 +8,7 @@ source-hash: 6a5efc2c890b213f
 
 ## Ce que vous pouvez signaler
 
-- **Une personne :** ouvrez son profil, touchez **⋯** (**Plus d'options**), puis **Signaler** et son nom. Cochez **Also block** si vous le voulez aussi. Une ancienne application mobile n'a pas ce signalement : y bloquer la personne en envoie un. Voir « Bloquer quelqu'un ».
+- **Une personne :** ouvrez son profil, touchez **⋯** (**Plus d'options**), puis **Signaler** et son nom. Cochez **Bloquer aussi …** si vous le voulez aussi. Une ancienne application mobile n'a pas ce signalement : y bloquer la personne en envoie un. Voir « Bloquer quelqu'un ».
 - **Une annonce sur le Marché :** ouvrez-la et touchez **Signaler l'annonce** (dans l'application web, **Signaler**).
 - **Un événement :** ouvrez-le et touchez **Signaler l'événement**.
 - **Une publication du Pouls :** touchez le petit drapeau dessus.

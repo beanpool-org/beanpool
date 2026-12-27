@@ -8,7 +8,7 @@ source-hash: 6a5efc2c890b213f
 
 ## Kung ano ang maaari mong iulat
 
-- **Isang tao:** buksan ang kanilang profile, i-tap ang **⋯** (**Higit pang opsyon**), pagkatapos ay **Iulat** at ang kanilang pangalan. Lagyan ng tsek ang **Also block** kung gusto mo rin iyon. Walang ganoong ulat ang mas lumang app sa telepono: ang pag-block sa kanila roon ang nagpapadala ng ulat. Tingnan ang "Pag-block sa isang tao".
+- **Isang tao:** buksan ang kanilang profile, i-tap ang **⋯** (**Higit pang opsyon**), pagkatapos ay **Iulat** at ang kanilang pangalan. Lagyan ng tsek ang **I-block din si …** kung gusto mo rin iyon. Walang ganoong ulat ang mas lumang app sa telepono: ang pag-block sa kanila roon ang nagpapadala ng ulat. Tingnan ang "Pag-block sa isang tao".
 - **Isang post sa Merkado:** buksan ito at i-tap ang **I-report ang Post** (sa web app, **Iulat**).
 - **Isang kaganapan:** buksan ito at i-tap ang **Iulat ang event**.
 - **Isang post sa Pulse:** i-tap ang watawat (flag) dito.

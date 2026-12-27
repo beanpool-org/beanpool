@@ -103,7 +103,7 @@ Una comunidad puede responder en más de una dirección, y sus propietarios elig
 
 Ninguna de las dos opciones elimina tu cuenta allí, y tus otras comunidades no se ven afectadas.
 
-Para eliminar tu cuenta en una comunidad, ábrela y usa **Delete my account** en Ajustes. El teléfono conserva tu clave para tus otras comunidades. Consulta «Salir o eliminar tu cuenta».
+Para eliminar tu cuenta en una comunidad, ábrela y usa **Eliminar mi cuenta** en Ajustes. El teléfono conserva tu clave para tus otras comunidades. Consulta «Salir o eliminar tu cuenta».
 
 ## Visitar como invitado
 

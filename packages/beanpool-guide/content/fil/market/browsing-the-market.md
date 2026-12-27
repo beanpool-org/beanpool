@@ -48,29 +48,29 @@ Pinapakipot ito ng ikalawang hanay. Sa telepono:
 - **Distansya:** mga post lamang sa loob ng distansya mula sa isang punto. Tingnan ang "Paghahanap ng bagay sa malapit".
 - **Higit pa:** ang iba pang mga filter.
 
-Habang naka-on ang ilan sa mga filter sa ilalim ng **Higit pa**, sinasabi ng button kung ilan, tulad ng **Higit pa · 2**. Laman ng **Higit pa**:
+Habang naka-on ang ilan sa mga filter sa ilalim ng **Higit pa**, sinasabi ng button kung ilan, tulad ng **Higit · 2**. Laman ng **Higit pa**:
 
 - **Munggo lang:** itinatago ang mga post na humihingi rin ng kaunting cash.
 - **Mga bagong miyembro:** mga post lamang ng mga miyembrong hindi pa nakikipagkalakalan.
-- **Everyone and my groups**, o isa sa iyong mga grupo, kung kabilang ka sa anuman.
+- **Lahat at aking mga grupo**, o isa sa iyong mga grupo, kung kabilang ka sa anuman.
 - **Gabay sa Presyo:** kung ano ang karaniwang halaga ng mga bagay rito.
 
 Sa ilalim ng **Mga Poll**, ang ikalawang hanay ay **Distansya** at **Higit pa**. Sa ilalim ng **Mga Event**, ang mga button ng petsa at ang kalendaryo, na may **Higit pa** kung kabilang ka sa isang grupo.
 
 Walang Munggo ang pandaigdigang komunidad, kaya wala itong **Mga bagong miyembro**, **Munggo lang** o **Gabay sa Presyo**, sa telepono man o sa web app. Sa telepono, ang mga grupo mo lang ang laman ng **Higit pa** roon, at naroon lang ito kung kabilang ka sa isa.
 
-Naaalala ng telepono ang iyong distansya, **Munggo lang** at ang itsura ng listahan. Habang may naka-on na filter, lumalabas ang **Filters on** at **Burahin** sa itaas ng unang post.
+Naaalala ng telepono ang iyong distansya, **Munggo lang** at ang itsura ng listahan. Habang may naka-on na filter, lumalabas ang **May filter** at **Burahin** sa itaas ng unang post.
 
 Sa web app, ang ikalawang hanay ay may **Kategorya**, **Distansya** at **Higit pa**. Binubuksan ng **Kategorya** ang mga larawan sa ilalim ng hanay: i-tap ang isa, o **Lahat** para sa bawat kategorya. Laman ng **Higit pa** ang iba pa, at agad na umiiral ang bawat pinili:
 
 - **Munggo lang:** itinatago ang mga listing na nangangailangan din ng cash.
 - **Mga bagong miyembro:** mga post lamang ng mga taong naghihintay pa ng unang kalakalan.
-- **Everyone and my groups**, kung kabilang ka sa isang grupo: i-tap ito para pumili ng isang grupo.
+- **Lahat at aking mga grupo**, kung kabilang ka sa isang grupo: i-tap ito para pumili ng isang grupo.
 - **Gabay sa Presyo:** kung ano ang karaniwang halaga ng mga bagay.
 
 Walang filter ng Tiwala sa web app. Ang **›** sa dulo ng isang hanay ay nangangahulugang may kasunod pa: i-slide ang hanay patagilid.
 
-Sa telepono, kung walang tumugma, i-tap ang **I-clear ang Lahat ng Filter**. Sa web app ang walang lamang listahan ay nagsasabing **Walang nahanap na item**, na may **I-clear ang mga filter** sa ilalim nito. Habang may naka-on na kategorya, distansya o anuman sa **Higit pa** at may mga post na makikita, sinasabi ng web app ang **Filters on** sa itaas ng una: i-tap ang **Burahin** sa tabi nito para patayin ang mga ito.
+Sa telepono, kung walang tumugma, i-tap ang **I-clear ang Lahat ng Filter**. Sa web app ang walang lamang listahan ay nagsasabing **Walang nahanap na item**, na may **I-clear ang mga filter** sa ilalim nito. Habang may naka-on na kategorya, distansya o anuman sa **Higit pa** at may mga post na makikita, sinasabi ng web app ang **May filter** sa itaas ng una: i-tap ang **Burahin** sa tabi nito para patayin ang mga ito.
 
 Sa telepono, kapag nag-scroll ka pababa at may naka-on na paghahanap o filter, isang maliit na chip sa itaas ang nagpapakita kung ano ito. I-tap ang chip upang baguhin ito. I-tap ang **✕** dito upang i-clear ang paghahanap at bawat filter.
 

@@ -13,7 +13,7 @@ source-hash: 4ba520b93dec17a1
 - Bei einem ihrer Beiträge oder Veranstaltungen: Tippe unten auf **Blockieren** und ihren Namen. Eine ältere Telefon-App hat bei einem Beitrag **Benutzer blockieren** und bei einer Veranstaltung keine Blockierung.
 - Aus einem Chat: Tippe oben auf den Namen, um das Profil zu öffnen (bei einem Betrieb dessen Seite), auf dem Smartphone und im Web, und blockiere sie dort. In der Web-App bietet ein Einzel-Chat oben ebenfalls **Blockieren**.
 
-Ein Fenster bittet dich um Bestätigung: Tippe auf **Blockieren**. Darin ist ein Haken, **Also report** (der Name) **to the moderators**, der aus ist, bis du ihn antippst. Mit Haken wählst du einen Grund, und die Schaltfläche heißt **Block and report**. In einer älteren Telefon-App bestätige mit **Benutzer blockieren** (auf der Seite eines Betriebs mit **Blockieren**).
+Ein Fenster bittet dich um Bestätigung: Tippe auf **Blockieren**. Darin ist ein Haken, **… auch den Moderatoren melden**, der aus ist, bis du ihn antippst. Mit Haken wählst du einen Grund, und die Schaltfläche heißt **Blockieren & melden**. In einer älteren Telefon-App bestätige mit **Benutzer blockieren** (auf der Seite eines Betriebs mit **Blockieren**).
 
 ## Was es bewirkt
 

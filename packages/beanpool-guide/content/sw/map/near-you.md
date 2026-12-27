@@ -12,7 +12,7 @@ source-hash: 692ded6c8164867a
 - **Eneo na Masafa** hufunguka (**Weka Eneo na Kipenyo** kwenye programu ya wavuti). Ili kutumia mahali ulipo, gusa kitufe cha shabaha. Au gusa ramani, au buruta pini, ili kuchagua kitovu kingine.
 - Chagua umbali gani kwa **Masafa ya utafutaji**: kuanzia mita 100 hadi kilomita 50.
 - Gusa **Tumia**. Kitufe kisha huonyesha umbali, kama vile **5km**.
-- Ili kurudi kwenye kila kitu, ifungue tena na uguse **Weka upya**. Kwenye programu ya wavuti unaweza pia kugusa **Futa** kando ya **Filters on**, juu ya chapisho la kwanza. Hiyo huzima vichujio vyako vingine pia.
+- Ili kurudi kwenye kila kitu, ifungue tena na uguse **Weka upya**. Kwenye programu ya wavuti unaweza pia kugusa **Futa** kando ya **Vichujio vimewashwa**, juu ya chapisho la kwanza. Hiyo huzima vichujio vyako vingine pia.
 
 Kwenye simu, machapisho yasiyo na eneo huonyeshwa kila wakati. Kwenye programu ya wavuti **Umbali** huyaficha, isipokuwa kura za maoni. Kwenye jumuiya ya kimataifa programu ya wavuti pia huyaacha wakati orodha inapokuwa karibu nawe (hapa chini).
 

@@ -103,7 +103,7 @@ Una comunità può rispondere a più di un indirizzo, e i suoi proprietari scelg
 
 Nessuna delle due cose elimina il tuo account lì, e le tue altre comunità non ne risentono.
 
-Per eliminare il tuo account in una comunità, aprila e usa **Delete my account** in Impostazioni. Il telefono conserva la tua chiave per le altre tue comunità. Vedi "Lasciare o eliminare l'account".
+Per eliminare il tuo account in una comunità, aprila e usa **Elimina il mio account** in Impostazioni. Il telefono conserva la tua chiave per le altre tue comunità. Vedi "Lasciare o eliminare l'account".
 
 ## Visitare come ospite
 

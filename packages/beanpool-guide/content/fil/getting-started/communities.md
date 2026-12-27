@@ -103,7 +103,7 @@ Maaaring sumagot ang isang komunidad sa higit sa isang address, at pinipili ng m
 
 Wala sa dalawa ang nagbubura ng iyong account doon, at hindi apektado ang iba mo pang mga komunidad.
 
-Upang burahin ang iyong account sa isang komunidad, buksan ito at gamitin ang **Delete my account** sa Mga Setting. Pinapanatili ng telepono ang iyong susi para sa iba mo pang mga komunidad. Tingnan ang "Pag-alis o pagbura ng account".
+Upang burahin ang iyong account sa isang komunidad, buksan ito at gamitin ang **Burahin ang aking account** sa Mga Setting. Pinapanatili ng telepono ang iyong susi para sa iba mo pang mga komunidad. Tingnan ang "Pag-alis o pagbura ng account".
 
 ## Pagbisita bilang bisita
 

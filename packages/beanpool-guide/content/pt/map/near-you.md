@@ -12,7 +12,7 @@ source-hash: 692ded6c8164867a
 - Abre-se **Localização e raio** (**Definir localização e raio** no aplicativo web). Para usar sua localização atual, toque no botão da mira. Ou toque no mapa, ou arraste o marcador, para escolher outro ponto central.
 - Escolha a distância em **Raio de busca**: de 100 metros a 50 quilômetros.
 - Toque em **Aplicar**. O botão passará a exibir a distância, como **5km**.
-- Para voltar a ver tudo, abra novamente e toque em **Redefinir**. No aplicativo web você também pode tocar em **Limpar** ao lado de **Filters on**, acima da primeira publicação. Isso desliga também os seus outros filtros.
+- Para voltar a ver tudo, abra novamente e toque em **Redefinir**. No aplicativo web você também pode tocar em **Limpar** ao lado de **Filtros ativos**, acima da primeira publicação. Isso desliga também os seus outros filtros.
 
 No celular, publicações sem localização são sempre exibidas. No aplicativo web, definir uma **Distância** as oculta, exceto enquetes. Na comunidade global, o aplicativo web também as omite enquanto a lista estiver configurada para perto de você (veja abaixo).
 

@@ -8,7 +8,7 @@ source-hash: 6a5efc2c890b213f
 
 ## Apa yang dapat kamu laporkan
 
-- **Seseorang:** buka profilnya, ketuk **⋯** (**Opsi lainnya**), lalu **Laporkan** dan namanya. Centang **Also block** jika kamu juga menginginkannya. Aplikasi ponsel versi lama tidak punya laporan seperti ini: memblokirnya di sana sudah mengirim laporan. Lihat "Memblokir seseorang".
+- **Seseorang:** buka profilnya, ketuk **⋯** (**Opsi lainnya**), lalu **Laporkan** dan namanya. Centang **Blokir juga …** jika kamu juga menginginkannya. Aplikasi ponsel versi lama tidak punya laporan seperti ini: memblokirnya di sana sudah mengirim laporan. Lihat "Memblokir seseorang".
 - **Postingan di Pasar:** buka postingan tersebut dan ketuk **Laporkan Postingan** (di aplikasi web, **Laporkan**).
 - **Acara:** buka acara tersebut dan ketuk **Laporkan acara**.
 - **Postingan Kabar:** ketuk bendera pada postingan tersebut.

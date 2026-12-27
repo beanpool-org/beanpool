@@ -103,7 +103,7 @@ Eine Community kann unter mehr als einer Adresse antworten, und ihre Eigentümer
 
 Beides löscht dein Konto dort nicht, und deine anderen Communitys sind nicht betroffen.
 
-Um dein Konto in einer Community zu löschen, öffne sie und nutze **Delete my account** in den Einstellungen. Das Telefon behält deinen Schlüssel für deine anderen Communitys. Siehe „Konto verlassen oder löschen“.
+Um dein Konto in einer Community zu löschen, öffne sie und nutze **Mein Konto löschen** in den Einstellungen. Das Telefon behält deinen Schlüssel für deine anderen Communitys. Siehe „Konto verlassen oder löschen“.
 
 ## Als Gast besuchen
 

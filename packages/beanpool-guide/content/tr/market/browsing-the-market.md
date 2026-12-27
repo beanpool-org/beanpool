@@ -52,25 +52,25 @@ Aramanın altındaki düğme satırı ne göreceğinizi seçer:
 
 - **Yalnızca fasulye:** biraz nakit de isteyen gönderileri gizler.
 - **Yeni üyeler:** yalnızca henüz takas yapmamış üyelerin gönderileri.
-- **Everyone and my groups** (Herkes ve gruplarım) ya da varsa üyesi olduğunuz gruplardan biri.
+- **Herkes ve gruplarım** ya da varsa üyesi olduğunuz gruplardan biri.
 - **Fiyatlandırma Kılavuzu:** burada şeylerin genellikle ne kadar tuttuğu.
 
 **Anketler** altında ikinci satır **Mesafe** ve **Daha fazla** şeklindedir. **Etkinlikler** altında tarih düğmeleri ve takvim vardır; bir gruba üyeyseniz **Daha fazla** da bulunur.
 
 Küresel toplulukta Fasulye yoktur; bu yüzden ne telefonda ne web uygulamasında **Yeni üyeler**, **Yalnızca fasulye** veya **Fiyatlandırma Kılavuzu** vardır. Telefonda orada **Daha fazla** yalnızca gruplarınızı tutar ve ancak bir gruba üyeyseniz görünür.
 
-Telefon mesafenizi, **Yalnızca fasulye** seçimini ve listenin görünüşünü hatırlar. Bir filtre açıkken ilk gönderinin üzerinde **Filters on** (Filtreler açık) ve **Temizle** görünür.
+Telefon mesafenizi, **Yalnızca fasulye** seçimini ve listenin görünüşünü hatırlar. Bir filtre açıkken ilk gönderinin üzerinde **Filtreler açık** ve **Temizle** görünür.
 
 Web uygulamasında ikinci satırda **Kategori**, **Mesafe** ve **Daha fazla** vardır. **Kategori**, satırın altında resimleri açar: birine ya da her kategori için **Tümü**'ne dokunun. **Daha fazla** geri kalanını tutar ve her seçim hemen geçerli olur:
 
 - **Yalnızca fasulye:** nakit de isteyen ilanları gizler.
 - **Yeni üyeler:** yalnızca ilk takasını hâlâ bekleyen kişilerin gönderileri.
-- **Everyone and my groups**, bir gruba üyeyseniz: bir grup seçmek için dokunun.
+- **Herkes ve gruplarım**, bir gruba üyeyseniz: bir grup seçmek için dokunun.
 - **Fiyatlandırma Kılavuzu:** şeylerin genellikle ne kadar tuttuğu.
 
 Web uygulamasında Güven filtresi yoktur. Bir satırın sonundaki **›** daha fazlası olduğu anlamına gelir: satırı yana kaydırın.
 
-Telefonda hiçbir şey eşleşmezse **Tüm Filtreleri Temizle** seçeneğine dokunun. Web uygulamasında boş bir liste **Öğe bulunamadı** der ve altında **Filtreleri temizle** bulunur. Bir kategori, bir mesafe ya da **Daha fazla** içinden bir şey açıkken görülecek gönderi varsa web uygulaması ilk gönderinin üzerinde **Filters on** der: kapatmak için yanındaki **Temizle**'ye dokunun.
+Telefonda hiçbir şey eşleşmezse **Tüm Filtreleri Temizle** seçeneğine dokunun. Web uygulamasında boş bir liste **Öğe bulunamadı** der ve altında **Filtreleri temizle** bulunur. Bir kategori, bir mesafe ya da **Daha fazla** içinden bir şey açıkken görülecek gönderi varsa web uygulaması ilk gönderinin üzerinde **Filtreler açık** der: kapatmak için yanındaki **Temizle**'ye dokunun.
 
 Telefonda aşağı kaydırdığınızda ve bir arama veya filtre açık olduğunda, üstteki küçük bir etiket bunun ne olduğunu gösterir. Değiştirmek için etikete dokunun. Aramayı ve her filtreyi temizlemek için üzerindeki **✕** işaretine dokunun.
 

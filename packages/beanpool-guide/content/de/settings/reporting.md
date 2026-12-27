@@ -8,7 +8,7 @@ source-hash: 6a5efc2c890b213f
 
 ## Was du melden kannst
 
-- **Eine Person:** Öffne ihr Profil, tippe auf **⋯** (**Weitere Optionen**), dann auf **Melden** und ihren Namen. Hake **Also block** an, wenn du das auch willst. Eine ältere Telefon-App hat keine solche Meldung: Dort sendet das Blockieren eine. Siehe „Jemanden blockieren“.
+- **Eine Person:** Öffne ihr Profil, tippe auf **⋯** (**Weitere Optionen**), dann auf **Melden** und ihren Namen. Hake **… auch blockieren** an, wenn du das auch willst. Eine ältere Telefon-App hat keine solche Meldung: Dort sendet das Blockieren eine. Siehe „Jemanden blockieren“.
 - **Ein Beitrag im Markt:** Öffne ihn und tippe auf **Beitrag melden** (in der Web-App **Melden**).
 - **Eine Veranstaltung:** Öffne sie und tippe auf **Veranstaltung melden**.
 - **Ein Puls-Beitrag:** Tippe auf die Flagge darauf.

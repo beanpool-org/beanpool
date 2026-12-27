@@ -103,7 +103,7 @@ Sebuah komunitas bisa menjawab di lebih dari satu alamat, dan pemiliknya memilih
 
 Keduanya tidak menghapus akunmu di sana, dan komunitasmu yang lain tidak terpengaruh.
 
-Untuk menghapus akunmu di salah satu komunitas, buka komunitas tersebut dan gunakan **Delete my account** di Pengaturan. Ponsel tetap menyimpan kuncimu untuk komunitasmu yang lain. Lihat "Keluar atau menghapus akun".
+Untuk menghapus akunmu di salah satu komunitas, buka komunitas tersebut dan gunakan **Hapus akun saya** di Pengaturan. Ponsel tetap menyimpan kuncimu untuk komunitasmu yang lain. Lihat "Keluar atau menghapus akun".
 
 ## Berkunjung sebagai tamu
 

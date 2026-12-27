@@ -52,25 +52,25 @@ Saat beberapa filter di bawah **Lainnya** aktif, tombolnya menyebutkan berapa ba
 
 - **Hanya kacang:** menyembunyikan postingan yang juga meminta sejumlah uang tunai.
 - **Anggota baru:** hanya postingan oleh anggota yang belum pernah bertransaksi.
-- **Everyone and my groups**, atau salah satu grupmu, jika kamu tergabung dalam grup.
+- **Semua orang dan grupku**, atau salah satu grupmu, jika kamu tergabung dalam grup.
 - **Panduan Harga:** berapa harga barang biasanya di sini.
 
 Di bawah **Jajak Pendapat**, baris kedua berisi **Jarak** dan **Lainnya**. Di bawah **Acara**, isinya tombol tanggal dan kalender, dengan **Lainnya** jika kamu tergabung dalam grup.
 
 Komunitas global tidak punya Kacang, sehingga di sana tidak ada **Anggota baru**, **Hanya kacang**, atau **Panduan Harga**, di ponsel maupun di web app. Di ponsel, **Lainnya** di sana hanya berisi grupmu, dan hanya ada jika kamu tergabung dalam grup.
 
-Ponsel mengingat jarakmu, **Hanya kacang**, dan tampilan daftarnya. Saat sebuah filter aktif, **Filters on** dan **Hapus** muncul di atas postingan pertama.
+Ponsel mengingat jarakmu, **Hanya kacang**, dan tampilan daftarnya. Saat sebuah filter aktif, **Filter aktif** dan **Hapus** muncul di atas postingan pertama.
 
 Di web app baris kedua berisi **Kategori**, **Jarak**, dan **Lainnya**. **Kategori** membuka gambar-gambar di bawah baris: ketuk salah satu, atau **Semua** untuk setiap kategori. **Lainnya** berisi selebihnya, dan setiap pilihan langsung berlaku:
 
 - **Hanya kacang:** menyembunyikan listing yang juga memerlukan uang tunai.
 - **Anggota baru:** hanya postingan dari orang yang masih menunggu transaksi pertamanya.
-- **Everyone and my groups**, jika kamu tergabung dalam grup: ketuk untuk memilih satu grup.
+- **Semua orang dan grupku**, jika kamu tergabung dalam grup: ketuk untuk memilih satu grup.
 - **Panduan Harga:** berapa harga barang biasanya.
 
 Tidak ada filter Kepercayaan di web app. Tanda **›** di ujung baris berarti masih ada lagi: geser baris itu ke samping.
 
-Di ponsel, jika tidak ada yang cocok, ketuk **Hapus Semua Filter**. Di web app daftar yang kosong menyatakan **Tidak ada item ditemukan**, dengan **Hapus filter** di bawahnya. Saat sebuah kategori, jarak, atau apa pun di **Lainnya** aktif dan ada postingan untuk dilihat, web app menampilkan **Filters on** di atas postingan pertama: ketuk **Hapus** di sampingnya untuk mematikannya.
+Di ponsel, jika tidak ada yang cocok, ketuk **Hapus Semua Filter**. Di web app daftar yang kosong menyatakan **Tidak ada item ditemukan**, dengan **Hapus filter** di bawahnya. Saat sebuah kategori, jarak, atau apa pun di **Lainnya** aktif dan ada postingan untuk dilihat, web app menampilkan **Filter aktif** di atas postingan pertama: ketuk **Hapus** di sampingnya untuk mematikannya.
 
 Di ponsel, ketika kamu menggulir ke bawah dan pencarian atau filter sedang aktif, sebuah chip kecil di bagian atas menunjukkan filter apa itu. Ketuk chip tersebut untuk mengubahnya. Ketuk **✕** pada chip untuk menghapus pencarian dan semua filter.
 

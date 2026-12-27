@@ -12,7 +12,7 @@ source-hash: 692ded6c8164867a
 - **Lokasi & Radius** akan terbuka (**Atur Lokasi & Radius** di web app). Untuk menggunakan posisimu saat ini, ketuk tombol target. Atau ketuk peta, atau geser pin, untuk memilih titik pusat lainnya.
 - Tentukan seberapa jauh dengan **Radius pencarian**: mulai dari 100 meter hingga 50 kilometer.
 - Ketuk **Terapkan**. Tombol kemudian menampilkan jaraknya, seperti **5km**.
-- Untuk kembali menampilkan semuanya, buka kembali dan ketuk **Atur ulang**. Di web app kamu juga dapat mengetuk **Hapus** di samping **Filters on**, di atas postingan pertama. Itu juga mematikan filtermu yang lain.
+- Untuk kembali menampilkan semuanya, buka kembali dan ketuk **Atur ulang**. Di web app kamu juga dapat mengetuk **Hapus** di samping **Filter aktif**, di atas postingan pertama. Itu juga mematikan filtermu yang lain.
 
 Di ponsel, postingan tanpa lokasi selalu ditampilkan. Di web app, filter **Jarak** menyembunyikannya, kecuali jajak pendapat. Di komunitas global, web app juga menyaringnya saat daftar berada di dekatmu (di bawah).
 

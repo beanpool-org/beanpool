@@ -157,11 +157,11 @@ describe('keeper controls follow the server', () => {
 describe('plain words before the tap', () => {
     it('start wind-up says what it returns, who it releases and that it is for good', () => {
         expect(windUpConfirmText(enterprise(), 'Bread Co-op')).toBe(
-            'Winding up returns 120.50 beans to the Commons, releases 3 keepers, and closes Bread Co-op for good. Any keeper can stop this for the next 7 days.'
+            'Winding up returns 120.50 Beans to the Commons, releases 3 keepers, and closes Bread Co-op for good. Any keeper can stop this for the next 7 days.'
         );
         // Nothing to return reads "0", as every whole figure is written (formatHundredths: no decimals when whole).
         expect(windUpConfirmText(enterprise({ keepers: [LEAD], balance_c: 0 }), 'Bread Co-op')).toBe(
-            'Winding up returns 0 beans to the Commons, releases 1 keeper, and closes Bread Co-op for good. Any keeper can stop this for the next 7 days.'
+            'Winding up returns 0 Beans to the Commons, releases 1 keeper, and closes Bread Co-op for good. Any keeper can stop this for the next 7 days.'
         );
     });
 

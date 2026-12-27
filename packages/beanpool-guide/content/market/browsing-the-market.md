@@ -84,7 +84,7 @@ The button next to **Your deals** changes how the list looks: a list, a grid, or
 - **CASH TOO** if some cash changes hands too, for fuel or materials: on an Offer the person also needs it, on a Need they will pay it;
 - **🤝 IN TRUST** if you have a deal on it with beans held, or **✋ ASKED** if you have asked for it, or someone has asked for yours. Only the two people in the deal see this: nobody else is told who traded;
 - a lock and a group name if only that group can see it;
-- who posted it, with their trust badge and stars. A member who has not traded yet shows 🔑 on their author line.
+- who posted it, with their trust badge and stars (on a small phone, or with large text, the list shows the badge as a picture and leaves the stars out). A member who has not traded yet shows 🔑 on their author line.
 
 Tap a post to open it. There is no separate VIEW button; tapping anywhere on the card opens it.
 

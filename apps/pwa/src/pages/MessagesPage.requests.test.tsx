@@ -762,7 +762,9 @@ describe('a request card', () => {
         expect(await within(card).findByText('That message was deleted, so your report of them goes without its words. They are blocked.')).toBeInTheDocument();
         expect(blockUser).toHaveBeenCalledWith(bo.publicKey, ann.publicKey, expect.stringContaining('Spam or scam'), undefined, bo.name);
         expect(reportDmLineApi).not.toHaveBeenCalled();
-        fireEvent.click(within(card).getByRole('button', { name: 'Cancel' }));
+        // There is nothing to send again: the card offers Done, never Submit (the walk of 28 Dec).
+        expect(within(card).queryByRole('button', { name: 'Submit report' })).toBeNull();
+        fireEvent.click(within(card).getByRole('button', { name: 'Done' }));
         expect(await screen.findByText("No requests. A first message from someone you haven't added or talked to arrives here.")).toBeInTheDocument();
     });
 

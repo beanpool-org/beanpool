@@ -134,7 +134,7 @@ import { ListingCopyFooter } from '../components/ListingCopyFooter';
 import { ForumLinkedTopics, LINK_WORDS } from '../components/forum/ForumLinks';
 import { readBrowserInterests, shareInterests } from '../lib/home-interests';
 import { accountEpochHolds } from '../lib/account-epoch';
-import { REPORT_REASONS, REPORT_WORDS } from '../lib/reportReasons';
+import { REPORT_REASONS, REPORT_WORDS, reportFailureText, reportUrgentLines } from '../lib/reportReasons';
 import { ShopToggle, type ShopToggleState } from '../components/shop/ShopToggle';
 import { PhotosLeftOut, pickedPostPhotos, usePhotosLeftOut } from '../components/PostPhotoPicker';
 import { readListingShopId, readMyShop, shopIdForEdit, shopToggleState } from '../lib/shop';
@@ -933,7 +933,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
     const [reportReason, setReportReason] = useState('');
     const [submittingReport, setSubmittingReport] = useState(false);
     // What became of the last report, said under it (rehearsal 14 Oct N3: it was an alert()); gone with the listing.
-    const [reportNote, setReportNote] = useState<{ sent: boolean; text: string } | null>(null);
+    const [reportNote, setReportNote] = useState<{ sent: boolean; text: string; urgent?: string[] } | null>(null);
     useEffect(() => setReportNote(null), [selectedPost?.id]);
 
 
@@ -4067,7 +4067,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                     setReportReason('');
                                                 } catch (e: any) {
                                                     // The reason stays picked, so a second tap sends it again.
-                                                    setReportNote({ sent: false, text: e?.message || t('Failed to submit report. Please try again.') });
+                                                    setReportNote({ sent: false, text: reportFailureText(e, t('Failed to submit report. Please try again.')), urgent: reportUrgentLines(reportReason) });
                                                 } finally {
                                                     setSubmittingReport(false);
                                                 }
@@ -4084,6 +4084,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                 {reportNote && (
                                     <p data-testid="report-note" role={reportNote.sent ? 'status' : 'alert'}
                                         className={`m-0 text-sm font-semibold ${reportNote.sent ? 'text-bp-ink-success' : 'text-bp-ink-danger'}`}>
+                                        {reportNote.urgent?.map((line) => <span key={line} className="block mb-1">{line}</span>)}
                                         {reportNote.text}
                                     </p>
                                 )}

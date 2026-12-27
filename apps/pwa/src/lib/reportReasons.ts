@@ -1,4 +1,4 @@
-import { word } from '@beanpool/core';
+import { childInDangerLines, isBusyError, isChildSafetyReport, word } from '@beanpool/core';
 
 /**
  * The reasons a member picks when reporting. "Child safety" is read by the server as it is picked (services/alerts.ts
@@ -28,3 +28,18 @@ export const REPORT_WORDS = {
     childSafety: CHILD_SAFETY_REASON,
     childSafetyHint: CHILD_SAFETY_HINT,
 } as const;
+
+/**
+ * What a report that did not go says: the node's refusal, or the app's own error, as it stands; our own sentence (`fallback`)
+ * for a network error (the fetch's TypeError) and for a gateway's page in the node's place (`unsaid`, api.ts refusalError).
+ */
+export function reportFailureText(e: unknown, fallback: string): string {
+    const err = e as { message?: unknown; unsaid?: unknown } | null;
+    if (e instanceof TypeError || (err?.unsaid === true && !isBusyError(e))) return fallback;
+    return typeof err?.message === 'string' && err.message ? err.message : fallback;
+}
+
+/** The emergency line under a Child safety report that did not go (core report-retry.ts), as the chat's bar says it. */
+export function reportUrgentLines(reason: string): string[] {
+    return childInDangerLines([{ childSafety: isChildSafetyReport({ reason }) }]);
+}

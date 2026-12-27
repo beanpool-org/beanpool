@@ -1559,7 +1559,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                 onSubmitReason={async (reason) => {
                     const outcome = await reportRequestAndBlock(reportingRequest, identity, reason);
                     requestReported.current = reportingRequest;
-                    if (outcome !== 'reported') throw new Error(requestReportNotSentWords(outcome));
+                    // They are blocked and there is nothing to send again: the card says what became of the report.
+                    if (outcome !== 'reported') return requestReportNotSentWords(outcome);
                 }}
             />
         );
@@ -4145,6 +4146,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                     groupId: groupIdKey(openGroup.id), messageId: reportingLine.id, view: openGroup.thread?.views.get(reportingLine.id), reason,
                                 });
                             } catch (e) {
+                                // A network error stays one, for the card's own sentence (lib/reportReasons.ts reportFailureText).
+                                if (e instanceof TypeError) throw e;
                                 // This browser's own sentence in the member's language; the node's words as it sent them.
                                 throw new Error(chatLineWords(e instanceof Error ? e.message : '') || t('Could not reach the node.'));
                             }

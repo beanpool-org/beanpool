@@ -2430,18 +2430,6 @@
   "Wind-up initiated. 7-day grace period has begun.": "تصفیه آغاز شد. مهلت ۷ روزه شروع شده است.",
   "Winding Up": "در حال تصفیه",
   "Winding up": "در حال تعطیلی",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط یک همکار)",
-    "other": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط یک همکار)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط یک مدیر)",
-    "other": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط یک مدیر)"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط {name})",
-    "other": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط {name})"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "تصفیه {amount} لوبیا را به مشاع بازمی‌گرداند، {n} همکار را آزاد می‌کند، و {name} را برای همیشه می‌بندد. هر همکاری می‌تواند طی ۷ روز آینده آن را متوقف کند.",
     "other": "تصفیه {amount} لوبیا را به مشاع بازمی‌گرداند، {n} همکار را آزاد می‌کند، و {name} را برای همیشه می‌بندد. هر همکاری می‌تواند طی ۷ روز آینده آن را متوقف کند."
@@ -5058,5 +5046,9 @@
   "Add a post": "افزودن پست",
   "Filters": "فیلترها",
   "{rating} ★ · {reviews}": "{rating} ★ · {reviews}",
-  "How trust works": "اعتماد چگونه کار می‌کند"
+  "How trust works": "اعتماد چگونه کار می‌کند",
+  "↑ Sent to {name}": "↑ ارسالی به {name}",
+  "↓ Received from {name}": "↓ دریافتی از {name}",
+  "an enterprise": "یک طرح تجاری",
+  "Unknown\u0004a host with no name": "ناشناس"
 }

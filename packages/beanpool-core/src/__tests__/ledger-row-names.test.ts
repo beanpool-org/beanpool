@@ -7,7 +7,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { ledgerNoteListing, ledgerRowName, type LedgerRowFacts } from '../money-words.js';
+import { ledgerNoteListing, ledgerPeerName, ledgerRowName, type LedgerRowFacts } from '../money-words.js';
 
 const SERVER = new URL('../../../../apps/server/src/', import.meta.url);
 const server = (file: string) => readFileSync(new URL(file, SERVER), 'utf8');
@@ -278,4 +278,15 @@ describe('every call in the server that writes a Ledger row', () => {
         expect(calls).toBeGreaterThan(40);
         expect(HANDED_ON.map(([f, piece]) => `${f} ${piece}`).filter((k) => !used.has(k)), 'handed on, but no longer there').toEqual([]);
     });
+});
+
+describe('what a row between two accounts calls the other one', () => {
+    it.each([
+        ['a member on the list', { name: 'Mia', enterprise: false }, 'Mia'],
+        ['a member, before any node said', { name: 'Mia' }, 'Mia'],
+        ['an enterprise', { name: 'Riverside Eggs', enterprise: true }, 'Riverside Eggs'],
+        ['an enterprise with no name to show', { name: null, enterprise: true }, 'An enterprise'],
+        ['a person no longer on the list', { name: null, enterprise: false }, 'Someone'],
+        ['an account nobody has said anything of', { name: ' ', enterprise: null }, 'A member or an enterprise'],
+    ])('%s', (_who, peer, want) => expect(ledgerPeerName(peer)).toBe(want));
 });

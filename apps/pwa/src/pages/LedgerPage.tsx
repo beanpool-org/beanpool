@@ -703,11 +703,13 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
             incoming: !isSent, account: peer, memo: tx.memo,
             deal: deal ? { status: deal.status, title: deal.postTitle, name: buyer ? deal.sellerCallsign : deal.buyerCallsign, buyer } : null,
         });
+        // An enterprise is on no member list, so the node names it with the row; plain words stand in for no name.
+        const enterprise = tx.enterprise ? tx.enterprise.name?.trim() || t('an enterprise') : null;
         return {
             id: tx.id,
             sent: isSent,
             account: peer,
-            title: named?.text,
+            title: named?.text ?? (enterprise ? (isSent ? t('↑ Sent to {name}', { name: enterprise }) : t('↓ Received from {name}', { name: enterprise })) : undefined),
             quiet: named?.quiet,
             note: named ? named.note : billNote ?? note,
             // "1 Oct 2026, 9:00": core's date and time in the member's language, never the browser's own locale.

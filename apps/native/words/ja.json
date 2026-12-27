@@ -3481,15 +3481,6 @@
   "This project has completed its purpose and wound up permanently. Surplus was returned to the Commons, collaborators were released, and listings are closed.": "このプロジェクトは目的を完了し、恒久的に解散しました。余剰金はコモンズに返還され、協力者は解放され、出品は終了しました。",
   "This enterprise has completed its purpose and wound up permanently. Surplus was returned to the Commons, keepers were released, and listings are closed.": "この事業体は目的を完了し、恒久的に解散しました。余剰金はコモンズに返還され、運営者は解放され、出品は終了しました。",
   "Winding Up": "解散手続き中",
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "other": "解散手続き中（残り{n}日 · 開始者：{name}）"
-  },
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "other": "解散手続き中（残り{n}日 · 開始者：協力者）"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "other": "解散手続き中（残り{n}日 · 開始者：運営者）"
-  },
   "This project is winding down. Listings are inactive and cannot be bought. Any collaborator can stop this during the 7-day grace period.": "このプロジェクトは恒久的な解散前の7日間の猶予期間中です。協力者はいつでも解散を取り消すことができます。",
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "この事業体は恒久的な解散前の7日間の猶予期間中です。運営者はいつでも解散を取り消すことができます。",
   "The 7-day grace period has elapsed. Ready to be finalised.": "7日間の猶予期間が経過しました。完了処理が可能です。",

@@ -4044,6 +4044,9 @@
     "one": "आप {n} फली देते हैं। यह सुरक्षित रखी जाती है, जब तक आप न कहें कि काम हो गया। फिर {name} को {net} मिलते हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।",
     "other": "आप {n} फलियाँ देते हैं। ये सुरक्षित रखी जाती हैं, जब तक आप न कहें कि काम हो गया। फिर {name} को {net} मिलते हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।"
   },
+  "An enterprise": "एक उद्यम",
+  "Someone": "कोई",
+  "A member or an enterprise": "एक सदस्य या एक उद्यम",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "आपके पुष्टि करने पर फलियाँ ट्रस्ट में रखी जाएँगी।",
   "The Beans are held in trust when {name} says yes.": "{name} के हाँ कहने पर फलियाँ ट्रस्ट में रखी जाएँगी।",
@@ -4135,5 +4138,21 @@
   "Resident\u0004trust tier": "निवासी",
   "Steward\u0004trust tier": "प्रबंधक",
   "Elder\u0004trust tier": "वरिष्ठ",
-  "Send Beans": "फलियाँ भेजें"
+  "Send Beans": "फलियाँ भेजें",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "one": "समापन जारी ({n} दिन शेष · {name} द्वारा शुरू किया गया)",
+    "other": "समापन जारी ({n} दिन शेष · {name} द्वारा शुरू किया गया)"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "one": "समापन जारी ({n} दिन शेष · एक व्यवस्थापक द्वारा शुरू किया गया)",
+    "other": "समापन जारी ({n} दिन शेष · एक व्यवस्थापक द्वारा शुरू किया गया)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "one": "समापन जारी ({n} दिन शेष · एक सहयोगी द्वारा शुरू किया गया)",
+    "other": "समापन जारी ({n} दिन शेष · एक सहयोगी द्वारा शुरू किया गया)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "one": "समापन जारी ({n} दिन शेष)",
+    "other": "समापन जारी ({n} दिन शेष)"
+  }
 }

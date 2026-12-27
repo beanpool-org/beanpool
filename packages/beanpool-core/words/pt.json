@@ -4044,6 +4044,9 @@
     "one": "Você paga {n} feijão. Ele fica retido em custódia até você dizer que o trabalho foi feito. Depois {name} recebe {net}. A taxa de mercado de {rate} vai para os Bens comuns.",
     "other": "Você paga {n} feijões. Eles ficam retidos em custódia até você dizer que o trabalho foi feito. Depois {name} recebe {net}. A taxa de mercado de {rate} vai para os Bens comuns."
   },
+  "An enterprise": "Um empreendimento",
+  "Someone": "Alguém",
+  "A member or an enterprise": "Um membro ou um empreendimento",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "Os feijões ficam em custódia quando você confirmar.",
   "The Beans are held in trust when {name} says yes.": "Os feijões ficam em custódia quando {name} disser que sim.",
@@ -4135,5 +4138,21 @@
   "Resident\u0004trust tier": "Morador",
   "Steward\u0004trust tier": "Guardião",
   "Elder\u0004trust tier": "Ancião",
-  "Send Beans": "Enviar feijões"
+  "Send Beans": "Enviar feijões",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "one": "Em encerramento (resta {n} dia · iniciado por {name})",
+    "other": "Em encerramento (restam {n} dias · iniciado por {name})"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "one": "Em encerramento (resta {n} dia · iniciado por um custódio)",
+    "other": "Em encerramento (restam {n} dias · iniciado por um custódio)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "one": "Em encerramento (resta {n} dia · iniciado por um colaborador)",
+    "other": "Em encerramento (restam {n} dias · iniciado por um colaborador)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "one": "Em encerramento (resta {n} dia)",
+    "other": "Em encerramento (restam {n} dias)"
+  }
 }

@@ -165,6 +165,12 @@ describe("an event's page: the host is a box like a listing's \"Posted by\"", ()
         expect(screen.queryByTestId('event-host-audience')).toBeNull();
     });
 
+    it('a host with no name is "Unknown", as on the phone: an enterprise can host, so never "A member"', () => {
+        render(<EventDetail post={{ ...event, authorCallsign: '' }} identity={identity} />);
+        expect(hostBox()).toHaveTextContent('Unknown');
+        expect(hostBox()).not.toHaveTextContent('A member');
+    });
+
     it("a member's copy of an event has no host to show: no box, and the node is never asked about a host", () => {
         const copy = { ...event, authorPublicKey: 'hidden', authorCallsign: '', shownCopy: true, shownFrom: { host: 'mullum.example.org', postId: 'home-1', name: 'Mullumbimby', url: 'https://mullum.example.org', door: 'ask' } };
         render(<EventDetail post={copy} identity={identity} />);

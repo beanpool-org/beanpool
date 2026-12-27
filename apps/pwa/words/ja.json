@@ -2386,15 +2386,6 @@
   "Wind-up initiated. 7-day grace period has begun.": "解散手続きを開始しました。7日間の猶予期間が始まりました。",
   "Winding Up": "解散手続き中",
   "Winding up": "清算中",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "other": "解散手続き中（残り{n}日 · 開始者：協力者）"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "other": "解散手続き中（残り{n}日 · 開始者：運営者）"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "other": "解散手続き中（残り{n}日 · 開始者：{name}）"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "解散すると{amount}豆がコモンズに返還され、{n}名の協力者が解放され、{name}は完全に終了します。協力者は今後7日間いつでもこれを停止できます。"
   },
@@ -4866,5 +4857,9 @@
   "Add a post": "投稿を追加",
   "Filters": "フィルター",
   "{rating} ★ · {reviews}": "{rating} ★ · {reviews}",
-  "How trust works": "信用の仕組み"
+  "How trust works": "信用の仕組み",
+  "↑ Sent to {name}": "↑ {name}に送金",
+  "↓ Received from {name}": "↓ {name}から受取",
+  "an enterprise": "事業体",
+  "Unknown\u0004a host with no name": "名前未設定"
 }

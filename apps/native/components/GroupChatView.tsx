@@ -782,7 +782,7 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
     };
 
     const removeMessage = async (item: ChatMessage) => {
-        const author = chatAuthorWords(item.authorName) || (item.senderId || '').slice(0, 8);
+        const author = chatAuthorWords(item.authorName) || t('A member');
         await Promise.race([KeyboardController.dismiss(), new Promise(r => setTimeout(r, 400))]);
         Alert.alert(t('Remove this message?'), t('It will read "Removed by a convenor" to everyone in the chat.'), [
             { text: t('Keep it'), style: 'cancel' },
@@ -1016,7 +1016,7 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
                 : isTombstone(parent) ? tombstoneWords(parent, kind) : parent.unattributed ? chatLineWords(parent.text) : parent.type === 'image' ? t('🔒 Photo') : parent.type === 'voice' ? t('🎤 Voice message') : parent.text;
             const parentAuthor = !parent
                 ? t('Someone')
-                : (me && parent.senderId === me) ? t('You') : (chatAuthorWords(parent.authorName) || (parent.senderId || '').slice(0, 8) || t('Someone'));
+                : (me && parent.senderId === me) ? t('You') : (chatAuthorWords(parent.authorName) || t('Someone'));
             return {
                 author: parentAuthor,
                 text: parentText,
@@ -1065,7 +1065,7 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
                 menuOpen={messageMenu.openId === item.id}
                 onCloseMenu={messageMenu.close}
                 bottomInset={insets.bottom}
-                menuAuthor={chatAuthorWords(item.authorName) || (item.senderId || '').slice(0, 8)}
+                menuAuthor={chatAuthorWords(item.authorName) || t('A member')}
                 // The message's details, in its menu: an earlier key of the member's, or a name on a new key (§6).
                 menuNote={item.integrityNote ? chatLineWords(item.integrityNote) : null}
                 onPressBubble={() => {
@@ -1092,7 +1092,7 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
                 onPickEmoji={emoji => react(item.id, emoji)}
                 onPressUrl={openUrl}
                 // A name the line code wrote ("A former member") in the member's language; a member's own name as it is.
-                authorLabel={showAuthorById.get(item.id) ? (chatAuthorWords(item.authorName) || (item.senderId || '').slice(0, 8)) : null}
+                authorLabel={showAuthorById.get(item.id) ? (chatAuthorWords(item.authorName) || t('A member')) : null}
                 quote={quote}
                 editing={editingMessage?.id === item.id}
                 mark={mark}

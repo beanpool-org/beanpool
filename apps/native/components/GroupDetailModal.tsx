@@ -434,7 +434,7 @@ export function GroupDetailModal({
     // Everyone in the group now, for the Decisions block's names and pickers (the lead as 'lead').
     const people: GroupPerson[] = activeMembers.map(m => ({
         pubkey: m.memberPubkey,
-        name: m.callsign || m.memberPubkey.slice(0, 10),
+        name: m.callsign || t('A member'),
         role: m.memberPubkey === groupData.leadPubkey ? 'lead' : m.role,
     }));
 
@@ -473,7 +473,7 @@ export function GroupDetailModal({
      * "Make lead" button — the person whose row you pressed is the person who gets it, however long the roster.
      */
     const handleHandOverLeadTo = (targetPubkey: string, callsign?: string) => {
-        const who = callsign || targetPubkey.slice(0, 10);
+        const who = callsign || t('A member');
         Alert.alert(
             t('Hand Over Lead'),
             t('Make {name} the lead convenor of {group}? They can remove and demote convenors, and you cannot take the lead back.', { name: who, group: groupData.name }),
@@ -508,7 +508,7 @@ export function GroupDetailModal({
                 // A long roster would overflow an Alert, so it offers the first few; everyone else is reachable by
                 // the shield on their own row. 320dp-safe either way: an Alert lays its buttons out vertically.
                 ...candidates.slice(0, 6).map(c => ({
-                    text: c.callsign || c.memberPubkey.slice(0, 10),
+                    text: c.callsign || t('A member'),
                     onPress: () => { void performHandOverLead(c.memberPubkey); },
                 })),
                 { text: t('Cancel'), style: 'cancel' as const },
@@ -882,13 +882,13 @@ export function GroupDetailModal({
                                                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                                                     <MemberAvatar avatarUrl={p.avatarUrl} pubkey={p.memberPubkey} callsign={p.callsign || '?'} size={28} />
                                                     <Text style={{ flex: 1, fontSize: 13, fontWeight: '700', color: colors.text.heading, marginLeft: 8 }} numberOfLines={1}>
-                                                        {p.callsign || p.memberPubkey.slice(0, 10)}
+                                                        {p.callsign || t('A member')}
                                                     </Text>
                                                 </View>
                                                 <View style={styles.pendingActions}>
                                                     <Pressable
                                                         accessibilityRole="button"
-                                                        accessibilityLabel={t('Approve join request from {name}', { name: p.callsign || p.memberPubkey.slice(0, 10) })}
+                                                        accessibilityLabel={t('Approve join request from {name}', { name: p.callsign || t('A member') })}
                                                         disabled={actionLoading}
                                                         style={[styles.approveBtn, actionLoading && { opacity: 0.6 }]}
                                                         onPress={() => handleApprove(p.memberPubkey)}
@@ -897,7 +897,7 @@ export function GroupDetailModal({
                                                     </Pressable>
                                                     <Pressable
                                                         accessibilityRole="button"
-                                                        accessibilityLabel={t('Decline join request from {name}', { name: p.callsign || p.memberPubkey.slice(0, 10) })}
+                                                        accessibilityLabel={t('Decline join request from {name}', { name: p.callsign || t('A member') })}
                                                         disabled={actionLoading}
                                                         style={[styles.declineBtn, actionLoading && { opacity: 0.6 }]}
                                                         onPress={() => handleRemoveMember(p.memberPubkey, p.callsign, 'decline')}
@@ -946,8 +946,8 @@ export function GroupDetailModal({
                                             <View style={styles.memberInfo}>
                                                 <Text style={styles.memberCallsign} numberOfLines={1}>
                                                     {row.isYou
-                                                        ? t('{name} (You)', { name: m.callsign || m.memberPubkey.slice(0, 10) })
-                                                        : (m.callsign || m.memberPubkey.slice(0, 10))}
+                                                        ? t('{name} (You)', { name: m.callsign || t('A member') })
+                                                        : (m.callsign || t('A member'))}
                                                 </Text>
                                                 {/* The badge says LEAD on the one row it belongs to. It wraps rather than
                                                     squeezing the callsign at 320dp with 1.3× text. */}

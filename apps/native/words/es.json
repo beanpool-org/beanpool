@@ -3617,18 +3617,6 @@
   "This project has completed its purpose and wound up permanently. Surplus was returned to the Commons, collaborators were released, and listings are closed.": "Este proyecto ha cumplido su propósito y se ha liquidado definitivamente. El excedente se devolvió a Bienes comunes, se liberó a los colaboradores y los anuncios se han cerrado.",
   "This enterprise has completed its purpose and wound up permanently. Surplus was returned to the Commons, keepers were released, and listings are closed.": "Este emprendimiento ha cumplido su propósito y se ha liquidado definitivamente. El excedente se devolvió a Bienes comunes, se liberó a los custodios y los anuncios se han cerrado.",
   "Winding Up": "En liquidación",
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "En liquidación (queda {n} día · iniciado por {name})",
-    "other": "En liquidación (quedan {n} días · iniciado por {name})"
-  },
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "En liquidación (queda {n} día · iniciado por un colaborador)",
-    "other": "En liquidación (quedan {n} días · iniciado por un colaborador)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "En liquidación (queda {n} día · iniciado por un custodio)",
-    "other": "En liquidación (quedan {n} días · iniciado por un custodio)"
-  },
   "This project is winding down. Listings are inactive and cannot be bought. Any collaborator can stop this during the 7-day grace period.": "Este proyecto está finalizando. Los anuncios están inactivos y no se pueden comprar. Cualquier colaborador puede detener esto durante el período de gracia de 7 días.",
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Este emprendimiento está finalizando. Los anuncios están inactivos y no se pueden comprar. Cualquier custodio puede detener esto durante el período de gracia de 7 días.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "El período de gracia de 7 días ha transcurrido. Listo para finalizar.",

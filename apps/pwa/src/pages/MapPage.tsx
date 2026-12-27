@@ -3472,8 +3472,9 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                     className="w-full py-3 px-4 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-violet-300 shadow-sm transition-all border-nature-200 dark:border-nature-700 appearance-auto cursor-pointer"
                                 >
                                     <option value="me">{t('Me')}</option>
-                                    {keeperOf.map(pk => (
-                                        <option key={pk} value={`ent:${pk}`}>{keeperNames[pk] || t('Enterprise {id}', { id: pk.slice(0, 6) })}</option>
+                                    {/* With no name: its place in the list, which tells two apart; never a bit of its key. */}
+                                    {keeperOf.map((pk, i) => (
+                                        <option key={pk} value={`ent:${pk}`}>{keeperNames[pk] || t('Enterprise {id}', { id: i + 1 })}</option>
                                     ))}
                                     {convenorGroups.map(g => (
                                         <option key={g.id} value={`group:${g.id}`}>{g.name}</option>

@@ -1262,8 +1262,8 @@ export default function TreasuryManageScreen() {
                                 const isRemoved = m.type === 'removed';
                                 // Core's rule on what a message offers, as the web's Manage asks it.
                                 const mayRemove = canRemoveMessage({ senderId: m.authorPubkey, type: m.type, systemType: m.systemType, metadata: m.metadata }, { kind: 'enterprise', myPubkey, canPost: true, isModerator: isKeeperOfThis });
-                                // A member's name as written, or the start of their key; the word only when there is neither.
-                                const authorName = m.authorCallsign || (m.authorPubkey ? m.authorPubkey.slice(0, 8) : t('Member'));
+                                // A member's name as written, or the word when there is none.
+                                const authorName = m.authorCallsign || t('Member');
                                 return (
                                     <View key={m.id} style={[styles.threadMsgRow, idx === threadMessages.length - 1 && { borderBottomWidth: 0 }]}>
                                         <MemberAvatar avatarUrl={m.authorAvatar} pubkey={m.authorPubkey} callsign={authorName} size={32} />

@@ -3850,6 +3850,9 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "{n}豆を支払います。仕事が終わったと伝えるまで預かり中になります。その後、{name}が{net}を受け取ります。{rate}の市場手数料はコモンズに送られます。"
   },
+  "An enterprise": "事業体",
+  "Someone": "誰か",
+  "A member or an enterprise": "メンバーまたは事業体",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "確定すると豆が預かりになります。",
   "The Beans are held in trust when {name} says yes.": "{name}さんが承諾すると豆が預かりになります。",
@@ -3931,5 +3934,17 @@
   "Resident\u0004trust tier": "住民",
   "Steward\u0004trust tier": "世話人",
   "Elder\u0004trust tier": "長老",
-  "Send Beans": "豆を送る"
+  "Send Beans": "豆を送る",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "other": "解散手続き中（残り{n}日 · 開始者：{name}）"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "other": "解散手続き中（残り{n}日 · 開始者：運営者）"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "other": "解散手続き中（残り{n}日 · 開始者：協力者）"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "other": "解散手続き中（残り{n}日）"
+  }
 }

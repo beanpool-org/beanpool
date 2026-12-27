@@ -4044,6 +4044,9 @@
     "one": "Pagas {n} frijol. Queda retenido en custodia hasta que digas que el trabajo está hecho. Entonces {name} recibe {net}. La cuota de mercado del {rate} va a Bienes comunes.",
     "other": "Pagas {n} frijoles. Quedan retenidos en custodia hasta que digas que el trabajo está hecho. Entonces {name} recibe {net}. La cuota de mercado del {rate} va a Bienes comunes."
   },
+  "An enterprise": "Un emprendimiento",
+  "Someone": "Alguien",
+  "A member or an enterprise": "Un miembro o un emprendimiento",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "Los frijoles quedan en custodia cuando confirmas.",
   "The Beans are held in trust when {name} says yes.": "Los frijoles quedan en custodia cuando {name} diga que sí.",
@@ -4135,5 +4138,21 @@
   "Resident\u0004trust tier": "Residente",
   "Steward\u0004trust tier": "Cuidador",
   "Elder\u0004trust tier": "Anciano",
-  "Send Beans": "Enviar frijoles"
+  "Send Beans": "Enviar frijoles",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "one": "En liquidación (queda {n} día · iniciado por {name})",
+    "other": "En liquidación (quedan {n} días · iniciado por {name})"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "one": "En liquidación (queda {n} día · iniciado por un custodio)",
+    "other": "En liquidación (quedan {n} días · iniciado por un custodio)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "one": "En liquidación (queda {n} día · iniciado por un colaborador)",
+    "other": "En liquidación (quedan {n} días · iniciado por un colaborador)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "one": "En liquidación (queda {n} día)",
+    "other": "En liquidación (quedan {n} días)"
+  }
 }

@@ -1075,11 +1075,16 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
                     if (!hasAnyAction(actions)) return;
                     void messageMenu.open(item.id);
                 }}
-                onReply={() => { setReplyToMessage(item); setEditingMessage(null); }}
+                onReply={() => {
+                    setReplyToMessage(item);
+                    setEditingMessage(null);
+                    messageMenu.backToBox(() => composerRef.current?.focus());
+                }}
                 onEdit={() => {
                     setEditingMessage(item);
                     setReplyToMessage(null);
                     composerRef.current?.setText(item.text || '');
+                    messageMenu.backToBox(() => composerRef.current?.focus());
                 }}
                 onDelete={() => deleteMessage(item)}
                 onRemove={() => removeMessage(item)}

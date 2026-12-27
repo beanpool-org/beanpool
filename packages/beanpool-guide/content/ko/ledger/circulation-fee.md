@@ -3,10 +3,12 @@ slug: circulation-fee
 title: 월 수수료
 summary: 콩의 활발한 유통을 위해 큰 잔액에 부과되는 소액의 월간 수수료예요. 처음 200콩까지는 무료예요.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: c0eaa0469df116ef
+source-hash: 9190c817e37687c0
 ---
 
 ## 도입 이유
+
+공유지 패널에서는 **유통 수수료**라고 해요.
 
 콩은 쌓아두기 위한 것이 아니라 사용하기 위한 것이에요. 큰 잔액에 부과되는 소액의 수수료는 콩이 커뮤니티 안에서 계속 순환하도록 도와줘요. 이 수수료는 모두를 위해 공유지로 들어가요.
 

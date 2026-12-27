@@ -3,10 +3,12 @@ slug: circulation-fee
 title: Die Monatsgebühr
 summary: Eine kleine monatliche Gebühr auf hohe Guthaben, damit Bohnen in Bewegung bleiben. Die ersten 200 sind frei.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: c0eaa0469df116ef
+source-hash: 9190c817e37687c0
 ---
 
 ## Warum
+
+Im Fenster zum Gemeingut heißt sie **Umlaufgebühren**.
 
 Bohnen sind zum Verwenden da, nicht zum Anhäufen. Eine kleine Gebühr auf hohe Guthaben hält sie in der Community in Bewegung. Sie fließt an das Gemeingut, für alle.
 

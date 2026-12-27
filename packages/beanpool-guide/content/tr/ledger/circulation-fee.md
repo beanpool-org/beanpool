@@ -3,10 +3,12 @@ slug: circulation-fee
 title: Aylık ücret
 summary: Fasulyelerin dolaşımda kalması için büyük bakiyelerden alınan küçük bir aylık ücret. İlk 200 ücretsizdir.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: c0eaa0469df116ef
+source-hash: 9190c817e37687c0
 ---
 
 ## Neden
+
+Ortak Alan panelinde adı **Dolaşım Ücretleri** olarak geçer.
 
 Fasulyeler biriktirilmek için değil, kullanılmak içindir. Büyük bakiyelerden alınan küçük bir ücret, fasulyelerin topluluk içinde dolaşmasını sağlar. Herkes için Ortak'a gider.
 

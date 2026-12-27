@@ -3,10 +3,12 @@ slug: circulation-fee
 title: 月費
 summary: 對高額餘額每月收取的小額費用，以促使豆子保持流通。前 200 豆免收費用。
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: c0eaa0469df116ef
+source-hash: 9190c817e37687c0
 ---
 
 ## 為什麼收取
+
+在公共板塊的面板裡，它叫 **流通費**。
 
 豆子是用來使用的，而不是用來累積的。對大額餘額收取少許費用，有助於讓豆子在社群中保持流動。這筆費用將歸入公共板塊，為所有人共享。
 

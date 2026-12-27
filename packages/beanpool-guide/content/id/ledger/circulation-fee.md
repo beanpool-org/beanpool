@@ -3,10 +3,12 @@ slug: circulation-fee
 title: Biaya bulanan
 summary: Biaya bulanan kecil untuk saldo besar agar kacang tetap berputar. 200 kacang pertama bebas biaya.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: c0eaa0469df116ef
+source-hash: 9190c817e37687c0
 ---
 
 ## Mengapa ada biaya ini
+
+Di panel Sarana Bersama, namanya **Biaya Sirkulasi**.
 
 Kacang dibuat untuk digunakan, bukan untuk ditimbun. Biaya kecil pada saldo besar menjaga perputaran kacang di seluruh komunitas. Biaya ini disalurkan ke Sarana Bersama, untuk semua orang.
 

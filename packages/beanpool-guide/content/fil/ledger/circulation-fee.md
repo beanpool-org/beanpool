@@ -3,10 +3,12 @@ slug: circulation-fee
 title: Ang buwanang bayad
 summary: Maliit na buwanang bawas sa malalaking balanse upang patuloy na umikot ang munggo. Libre ang unang 200.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: c0eaa0469df116ef
+source-hash: 9190c817e37687c0
 ---
 
 ## Bakit
+
+Sa panel ng Komun, **Mga Bayad sa Sirkulasyon** ang tawag dito.
 
 Ang mga munggo ay para gamitin, hindi para ipunin. Ang isang maliit na bayad sa malalaking balanse ay nagpapanatili sa mga ito na umiikot sa komunidad. Napupunta ito sa Komun, para sa lahat.
 

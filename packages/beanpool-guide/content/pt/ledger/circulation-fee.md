@@ -3,10 +3,12 @@ slug: circulation-fee
 title: A taxa mensal
 summary: Pequena taxa mensal sobre saldos altos, para que os feijões continuem circulando. Os primeiros 200 são isentos.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: c0eaa0469df116ef
+source-hash: 9190c817e37687c0
 ---
 
 ## Por que existe
+
+No painel dos Bens comuns ela aparece como **Taxas de circulação**.
 
 Feijões existem para serem usados, não acumulados. Uma pequena taxa sobre saldos altos mantém os feijões em movimento pela comunidade. Ela vai para os Bens comuns, em benefício de todos.
 

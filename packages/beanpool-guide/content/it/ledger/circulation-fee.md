@@ -3,10 +3,12 @@ slug: circulation-fee
 title: Commissione mensile
 summary: Una piccola quota mensile sui saldi elevati per far circolare i fagioli. I primi 200 sono esenti.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: c0eaa0469df116ef
+source-hash: 9190c817e37687c0
 ---
 
 ## Perché esiste
+
+Nel pannello dei Beni comuni si chiama **Commissioni di circolazione**.
 
 I fagioli servono per essere usati, non per essere accumulati. Una piccola commissione sui saldi elevati li mantiene in movimento nella comunità. Va ai Beni comuni, a beneficio di tutti.
 

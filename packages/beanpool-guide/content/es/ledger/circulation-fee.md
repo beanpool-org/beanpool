@@ -3,10 +3,12 @@ slug: circulation-fee
 title: La cuota mensual
 summary: Una pequeña cuota mensual sobre saldos altos para que los frijoles circulen. Los primeros 200 están exentos.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: c0eaa0469df116ef
+source-hash: 9190c817e37687c0
 ---
 
 ## Por qué
+
+En el panel de los Bienes comunes aparece como **Comisiones de circulación**.
 
 Los frijoles son para usarse, no para acumularse. Una pequeña cuota sobre saldos grandes los mantiene en movimiento por la comunidad. Va a los Bienes comunes, para beneficio de todos.
 

@@ -7,6 +7,8 @@ related: your-balance, commons-fund, credit-line, how-it-works
 
 ## Why
 
+This is the circulation fee: the Commons panel calls it **Circulation Fees**.
+
 Beans are for using, not for piling up. A small fee on large balances keeps them moving around the community. It goes to the Commons, for everyone.
 
 ## How much

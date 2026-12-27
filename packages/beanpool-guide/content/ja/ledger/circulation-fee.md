@@ -3,10 +3,12 @@ slug: circulation-fee
 title: 月額手数料
 summary: 豆の循環を促すための、高額残高に対する少額の月額手数料です。最初の200豆は無料です。
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: c0eaa0469df116ef
+source-hash: 9190c817e37687c0
 ---
 
 ## 理由
+
+コモンズのパネルでは **循環手数料** という名前です。
 
 豆は貯め込むためのものではなく、使うためのものです。高額な残高に少額の手数料を課すことで、コミュニティ内で豆が循環し続けるようにします。手数料は全員のためにコモンズに入ります。
 

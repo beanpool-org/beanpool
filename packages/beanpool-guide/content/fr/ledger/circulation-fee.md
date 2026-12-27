@@ -3,10 +3,12 @@ slug: circulation-fee
 title: Frais mensuels
 summary: Une petite contribution mensuelle sur les soldes élevés pour faire circuler les haricots. Les 200 premiers sont exemptés.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: c0eaa0469df116ef
+source-hash: 9190c817e37687c0
 ---
 
 ## Pourquoi
+
+Dans le panneau des Communs, on les appelle **Frais de circulation**.
 
 Les haricots sont faits pour être utilisés, pas pour être accumulés. De petits frais sur les soldes élevés les maintiennent en circulation dans la communauté. Ils vont aux Communs, au bénéfice de tous.
 

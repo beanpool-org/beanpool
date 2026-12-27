@@ -258,7 +258,7 @@ describe('no guide page, in any language, keeps the old Offer list or the F23 se
     });
 
     it('how-it-works says what credit-line says: the first Offer opens what people stand behind, live Offers the earned steps', () => {
-        const offers = section(readFileSync(join(GUIDE, 'about/how-it-works.md'), 'utf8'), 'Your Offers unlock your credit');
+        const offers = section(readFileSync(join(GUIDE, 'about/how-it-works.md'), 'utf8'), 'Your first Offer opens your credit');
         const rule = section(english('credit-line'), 'Your Offers set how much you can use');
         const bullets = rule.split('\n').filter(isBullet);
         expect(bullets).toHaveLength(2);

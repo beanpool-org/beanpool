@@ -3,10 +3,12 @@ slug: circulation-fee
 title: Phí hằng tháng
 summary: Khoản phí nhỏ hàng tháng cho số dư lớn để đậu luôn được luân chuyển. 200 đậu đầu tiên miễn phí.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: c0eaa0469df116ef
+source-hash: 9190c817e37687c0
 ---
 
 ## Lý do
+
+Trong bảng Commons, phí này có tên **Phí lưu thông**.
 
 Đậu dùng để sử dụng, không phải để tích trữ. Một khoản phí nhỏ đánh trên các số dư lớn giúp đậu luôn được luân chuyển trong cộng đồng. Khoản phí này được chuyển vào Commons, vì lợi ích của mọi người.
 

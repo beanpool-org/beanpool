@@ -3,10 +3,12 @@ slug: circulation-fee
 title: Ada ya kila mwezi
 summary: Ada ndogo ya kila mwezi kwa salio kubwa, ili maharagwe yaendelee kuzunguka. 200 ya kwanza ni bure.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: c0eaa0469df116ef
+source-hash: 9190c817e37687c0
 ---
 
 ## Kwa nini
+
+Kwenye paneli ya Mali za Pamoja inaitwa **Ada za Mzunguko**.
 
 Maharagwe ni kwa ajili ya kutumiwa, si kwa ajili ya kurundikwa. Ada ndogo kwenye salio kubwa huyafanya yaendelee kuzunguka katika jumuiya. Huenda kwenye Mali za Pamoja, kwa ajili ya kila mtu.
 

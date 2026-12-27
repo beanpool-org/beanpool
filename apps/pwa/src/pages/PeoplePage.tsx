@@ -393,7 +393,7 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
     );
 
     /** Everything a row writes: a change to any of it measures the row again. */
-    const rowContent = (name: string, line: string, friend: boolean) => [name, line, friend, t('+ Add'), t('✓ Friend'), t('Remove')].join('\n');
+    const rowContent = (name: string, line: string, friend: boolean) => JSON.stringify([name, line, friend, t('+ Add'), t('✓ Friend'), t('Remove')]);
 
     /** One person on the by-area view: face and name open the profile; every control at least 44 px. */
     const personRow = (m: MemberCard, distance: boolean) => {

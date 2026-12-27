@@ -82,7 +82,7 @@ async function fillSend() {
     fireEvent.click(await screen.findByText('Dana'));
     fireEvent.change(screen.getByPlaceholderText('Amount in Beans'), { target: { value: '20' } });
 }
-const confirm = async () => { await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Confirm Transfer' })); }); };
+const confirm = async () => { await act(async () => { fireEvent.click(screen.getByTestId('send-confirm')); }); };
 /** Lets the reads after an action land. */
 const settle = async () => { await act(async () => { await new Promise(r => setTimeout(r, 0)); }); };
 
@@ -117,7 +117,7 @@ describe('the Wallet after Send: every case of the send\'s answer and the reads 
                 expect(sent).toHaveTextContent('✓ Sent 20 Beans to Dana');
                 expect(sent).toHaveAttribute('role', 'status');
                 // The send's form is gone: nothing to tap twice.
-                expect(screen.queryByRole('button', { name: 'Confirm Transfer' })).toBeNull();
+                expect(screen.queryByTestId('send-confirm')).toBeNull();
             } else {
                 expect(sent).toBeNull();
             }
@@ -260,11 +260,10 @@ describe('the Credit line gift after the node took it (the same rule as Send)', 
 describe('no balance read is never 0 Beans (owed web walk, 25 Dec 2026, Also seen 1)', () => {
     // [what the balance read answers] → the big figure, and what Send says. A member offline at open held 9.85 and had a
     // completed trade: the page read "+0B" and "🔒 Send Beans (needs 1 completed trade)", with a pink box saying the same.
-    const NEEDS_TRADE = '🔒 Send Beans (needs 1 completed trade)';
-    const cases: Array<{ name: string; read: 'fails' | number; earned: number; figure: string; send: RegExp; unreadCard: boolean }> = [
+    const cases: Array<{ name: string; read: 'fails' | number; earned: number; figure: string; send: RegExp; unreadCard: boolean; why?: string }> = [
         { name: 'offline at open: a dash, Send waits with no reason', read: 'fails', earned: 200, figure: '—', send: /^Send Beans$/, unreadCard: true },
         { name: 'read: 9.85 held and a trade done', read: 985, earned: 200, figure: '+9.85', send: /Send Beans/, unreadCard: false },
-        { name: 'read: nothing held, no trade yet (the lock is true)', read: 0, earned: 0, figure: '0', send: /needs 1 completed trade/, unreadCard: false },
+        { name: 'read: nothing held, no trade yet (the lock is true)', read: 0, earned: 0, figure: '0', send: /^Send Beans$/, unreadCard: false, why: 'You can send Beans after your first trade in the Market.' },
     ];
     for (const c of cases) {
         it(c.name, async () => {
@@ -276,14 +275,15 @@ describe('no balance read is never 0 Beans (owed web walk, 25 Dec 2026, Also see
             expect(screen.getByTestId('ledger-balance').textContent).toBe(c.figure);
             if (c.read === 'fails') {
                 expect(screen.getByTestId('ledger-balance').textContent).not.toMatch(/\d/);
-                expect(screen.queryByText(NEEDS_TRADE)).toBeNull();
-                expect(screen.queryByText(/Direct sends unlock/)).toBeNull();
                 // One line says it, where the balance is, with Try again: never a second pink box saying the same.
                 expect(screen.queryByText('Failed to load balance')).toBeNull();
             }
             expect(!!screen.queryByTestId('credit-card-unread')).toBe(c.unreadCard);
-            const send = screen.getAllByRole('button').find(b => /Send Beans/.test(b.textContent ?? '') && b.tagName === 'BUTTON' && b.className.includes('w-full p-4'));
-            expect(send?.textContent?.replace(/\s+/g, ' ').trim()).toMatch(c.send);
+            const send = screen.getByTestId('ledger-send');
+            expect(send.textContent?.trim()).toMatch(c.send);
+            // Why it waits is one line under it: never for a standing that was not read, and never while it can send.
+            expect(screen.queryByTestId('ledger-send-why')?.textContent ?? null).toBe(c.why ?? null);
+            expect((send as HTMLButtonElement).disabled).toBe(c.read === 'fails' || !!c.why);
         });
     }
 });
@@ -320,24 +320,26 @@ describe('an unread standing is never 0 and never a level (re-walk of 26 Dec 202
     const LEVELS: Array<[string, () => string | null, string | null, string | null]> = [
         ['the header badge', () => text('ledger-level-badge'), null, '🏛️Steward'],
         ["the trust card's level", () => text('ledger-level-name'), '—', 'Steward'],
-        ["the trust card's line", () => text('ledger-level-line'), 'Level — of 4 · credit line — Beans', 'Level 3 of 4 · credit line 3.83 Beans'],
-        ['"more trust to" the next level', () => screen.queryByText(/more trust to/)?.textContent ?? null, null, '700 more trust to ⛰️ Elder'],
-        ["\"You're here\" (the shelf's and the level card's)", () => (screen.queryAllByText("You're here").length > 0 ? "You're here" : null), null, "You're here"],
-        ['the next level card', () => screen.queryByText(/🚀 Reach/)?.textContent ?? null, null, '🚀 Reach ⛰️ Elder'],
-        ['the trust builders', () => text('trust-builders'), '💰—VALUE TRADED—👥—PARTNERSdiverse = faster⭐—RATING—', null],
+        ["the trust card's line", () => text('ledger-level-line'), null, 'Level 3 of 4'],
+        ['the trust points', () => text('ledger-trust-points'), null, '700 trust points'],
+        ['the way to the next level', () => text('ledger-trust-to-go'), null, '700 more to ⛰️ Elder'],
+        ['"You are here"', () => text('level-here'), null, 'You are here'],
+        ['the next level card', () => screen.queryByText(/^To reach/)?.textContent ?? null, null, 'To reach ⛰️ Elder'],
+        ['the trust builders', () => text('ledger-trust-builders')?.replace(/Trust points grow quickly.*$/, '') ?? null,
+            'What builds your trust pointsTraded in the Market—People you have traded with—Your reviews—', null],
     ];
-    const TILES: Array<[string, string, string, string]> = [
+    const TILES: Array<[string, string, string | null, string]> = [
         ['the Credit line tile', 'ledger-tile-credit-line', '— Beans', '3.83 Beans'],
-        ['its hours', 'ledger-tile-hours', '≈ — hrs capacity', '≈ 0.1 hrs capacity'],
-        ['the Commons Pool tile', 'ledger-tile-commons', '— Beans', '0.16 Beans'],
+        ['its size in help', 'ledger-tile-hours', null, 'about 5 minutes of help'],
+        ['the Commons tile', 'ledger-tile-commons', '— Beans', '0.16 Beans'],
     ];
-    // The whole page, less the two places that list every level by name as a catalogue (the shelf and the level it inspects),
+    // The whole page, less the one place that lists every level by name as a catalogue (the four levels),
     // names no level while the standing is unread: a level claimed anywhere else (a header, a card, a line added later) fails
     // here, not only the ones listed above (deciding review of #3475, which found the phone's header chip so).
     const LEVEL_NAME = /Newcomer|Resident|Steward|Elder/;
     const claims = () => {
         const copy = document.body.cloneNode(true) as HTMLElement;
-        for (const id of ['levels-shelf', 'level-detail']) copy.querySelector(`[data-testid="${id}"]`)?.remove();
+        for (const id of ['levels-list']) copy.querySelector(`[data-testid="${id}"]`)?.remove();
         return copy.textContent ?? '';
     };
     for (const read of ['unread', 'read'] as const) {
@@ -348,15 +350,15 @@ describe('an unread standing is never 0 and never a level (re-walk of 26 Dec 202
             render(<LedgerPage identity={identity} isMember={true} />);
             await waitFor(() => expect(getMembers).toHaveBeenCalled());
             await waitFor(() => expect(screen.queryByTestId('credit-card-reading')).toBeNull());
+            fireEvent.click(screen.getByRole('button', { name: /Levels/ }));
             for (const [what, get, unread, steward] of LEVELS) {
                 const got = get();
                 if (read === 'unread') expect(got, what).toBe(unread);
                 else if (steward !== null) expect(got, what).toBe(steward);
             }
-            expect(screen.queryByTestId('levels-shelf'), 'the shelf is drawn (so the whole-page check is not vacuous)').toBeTruthy();
+            expect(screen.queryByTestId('levels-list'), 'the list is drawn (so the whole-page check is not vacuous)').toBeTruthy();
             if (read === 'unread') {
-                expect(screen.queryByText('Reached')).toBeNull();
-                expect(screen.queryByText(/to go\)/)).toBeNull();
+                expect(screen.queryByText(/more to /)).toBeNull();
                 expect(text('ledger-trust-card')).not.toMatch(/Newcomer|credit line \d|\b0 Beans/);
                 expect(claims(), 'the Levels tab, outside the list of levels').not.toMatch(LEVEL_NAME);
             } else {
@@ -407,18 +409,19 @@ describe('How Beans work at the Wallet\'s foot (DESIGN-money-words §2.5)', () =
 
 describe('the hours under the credit line are worked from the credit line, never the balance (sweep W17, 23 Dec 2026)', () => {
     // At 40 Beans an hour. [the balance, the floor the node sends] → the line under the Credit line tile.
-    const cases: Array<[number, number, string]> = [
-        [0, -2500, '≈ 0.6 hrs capacity'],
-        [-2000, -2500, '≈ 0.6 hrs capacity'],
-        [99900, -2500, '≈ 0.6 hrs capacity'],
-        [99900, 0, '≈ 0.0 hrs capacity'],
-        [0, -50000, '≈ 12.5 hrs capacity'],
+    const cases: Array<[number, number, string | null]> = [
+        [0, -2500, 'about 40 minutes of help'],
+        [-2000, -2500, 'about 40 minutes of help'],
+        [99900, -2500, 'about 40 minutes of help'],
+        [99900, 0, null],
+        [0, -50000, 'about 13 hours of help'],
     ];
     for (const [balance_c, floor_c, want] of cases) {
-        it(`balance ${balance_c}, floor ${floor_c}: ${want}`, async () => {
+        it(`balance ${balance_c}, floor ${floor_c}: ${want ?? 'no line'}`, async () => {
             vi.mocked(getBalance).mockResolvedValue({ ...balanceOf(balance_c), floor_c });
             await openWallet();
-            await waitFor(() => expect(screen.getByTestId('ledger-tile-hours')).toHaveTextContent(want));
+            await waitFor(() => expect(screen.getByTestId('ledger-tile-credit-line')).not.toHaveTextContent('—'));
+            expect(screen.queryByTestId('ledger-tile-hours')?.textContent ?? null).toBe(want);
         });
     }
 });

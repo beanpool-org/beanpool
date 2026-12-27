@@ -3,7 +3,7 @@ slug: gifts
 title: Envoyer un don
 summary: Envoyer des haricots à quelqu'un, sans aucun échange en retour.
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: 9927e17d9a57c539
+source-hash: f68d4ba1248f428b
 ---
 
 ## Conditions préalables
@@ -11,7 +11,7 @@ source-hash: 9927e17d9a57c539
 - Vous devez avoir conclu un échange sur le marché, aussi petit soit-il.
 - Vous ne pouvez donner que les haricots que vous possédez. Un don ne peut jamais vous faire passer sous zéro.
 
-Jusque-là, le bouton indique ce qui manque, comme **1 échange réalisé requis** ou **solde positif requis**.
+Jusque-là, **Envoyer des haricots** reste grisé, et une ligne en dessous dit pourquoi : **Vous pourrez envoyer des haricots après votre premier échange sur le Marché.** ou **Vous ne pouvez envoyer que les haricots que vous détenez. Vous n'en avez aucun pour l'instant.**
 
 Votre badge de confiance n'a pas d'incidence ici.
 
@@ -20,8 +20,8 @@ Votre badge de confiance n'a pas d'incidence ici.
 - Touchez **Registre**, puis **Portefeuille**, puis **Envoyer des haricots**.
 - Touchez **Sélectionner le destinataire...**, recherchez son nom et touchez-le.
 - Saisissez le **Montant**. Ajoutez une **Note** si vous le souhaitez, comme « Merci pour les tomates ».
-- Vérifiez **Le destinataire reçoit**. Les dons sont exempts de frais, le destinataire reçoit donc la totalité.
-- Touchez **Confirmer le transfert**. Sur le téléphone, vous voyez **Envoyé !** ; dans l'application web, le formulaire se ferme et le don apparaît dans vos transactions.
+- Vérifiez ce que la personne reçoit, affiché sous la note. Les dons sont exempts de frais, le destinataire reçoit donc la totalité.
+- Touchez **Envoyer** (le bouton indique combien de haricots). Sur le téléphone, vous voyez **Envoyé !** ; dans l'application web, le formulaire se ferme et le don apparaît dans vos transactions.
 
 Un don ne peut pas être annulé. Vérifiez bien le nom avant d'envoyer.
 

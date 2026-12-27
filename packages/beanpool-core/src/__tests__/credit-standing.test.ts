@@ -159,7 +159,7 @@ describe('(4) the picture', () => {
         const pic = creditBarPicture({ balance_c: b(40), floor_c: 0 });
         expect(pic.noLine).toBe(true);
         expect(pic.stripes).toEqual({ from: BAR_LIMIT_AT, width: BAR_ZERO_AT - BAR_LIMIT_AT });
-        expect([pic.marks.limit.figure, pic.marks.limit.words]).toEqual(['', 'no credit line yet']);
+        expect([pic.marks.limit.figure, pic.marks.limit.words]).toEqual(['', 'no credit yet']);
     });
     it('the label: "−50 Beans", red at nine tenths, gold above 200', () => {
         expect(creditBarPicture(MARTY).label).toBe('−50 Beans');
@@ -170,12 +170,12 @@ describe('(4) the picture', () => {
         expect(creditBarPicture({ ...MARTY, balance_c: b(260) }).label).toBe('+260 Beans');
         expect(creditBarPicture({ ...MARTY, balance_c: b(200) }).tone).toBe('calm');
     });
-    it('the marks: −500 your limit, 0 balanced, +200 monthly fee starts', () => {
+    it('the marks: −500 your limit, 0 balanced, +200 fee starts', () => {
         const m = creditBarPicture(MARTY).marks;
         expect([m.limit.figure, m.limit.words, m.limit.at]).toEqual(['−500', 'your limit', 4]);
         expect(m.fee.line).toBe('Hold more than 200 Beans and a small monthly fee starts on the part above.');
         expect([m.zero.figure, m.zero.words, m.zero.at]).toEqual(['0', 'balanced', 50]);
-        expect([m.fee.figure, m.fee.words, m.fee.at]).toEqual(['+200', 'monthly fee starts', 68]);
+        expect([m.fee.figure, m.fee.words, m.fee.at]).toEqual(['+200', 'fee starts', 68]);
     });
 });
 

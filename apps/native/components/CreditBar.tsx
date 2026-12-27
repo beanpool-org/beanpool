@@ -10,8 +10,7 @@ import {
     creditNoteColours,
     creditStandingCard,
     type BrandSet,
-    type CreditStandingAnswer,
-} from '@beanpool/core';
+    type CreditStandingAnswer, t, WALLET_WORDS } from '@beanpool/core';
 
 /**
  * CreditBar (phone): the member's own credit card on the Ledger (DESIGN-credit-bar-amend-fable.md, slice R1; Marty, 14 Nov
@@ -25,7 +24,11 @@ import {
  * readers. Colours: the rainbow is core's picture (CREDIT_RAINBOW); everything else a library role for the look (`set`).
  * Every money figure in `answer` is whole hundredths of a Bean, as the node sends it.
  */
-export function CreditBar({ answer, colors, set }: { answer: CreditStandingAnswer; colors: any; set: BrandSet }) {
+/**
+ * `part`: the Ledger draws the card in two (design §2.7, so its tabs are on a small first screen): 'bar', above the tabs,
+ * is "Your balance", the ⓘ and the bar with its labels; 'words', in the Wallet, is the sentences, the note and the parts.
+ */
+export function CreditBar({ answer, colors, set, part }: { answer: CreditStandingAnswer; colors: any; set: BrandSet; part?: 'bar' | 'words' }) {
     const card = creditStandingCard(answer);
     const pic = creditBarPicture(answer);
     const meter = creditMeterColours(set);
@@ -43,15 +46,15 @@ export function CreditBar({ answer, colors, set }: { answer: CreditStandingAnswe
     return (
         <View>
             <View style={s.headRow}>
-                <Text style={s.headline} testID="credit-headline">{card.headline}</Text>
-                <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+                <Text style={s.headline} testID={part === 'bar' ? 'credit-title' : 'credit-headline'}>{part === 'bar' ? t(WALLET_WORDS.yourBalance) : card.headline}</Text>
+                {part !== 'words' && <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
                     <MaterialCommunityIcons name="information-outline" size={20} color={colors.text.secondary} />
-                </View>
+                </View>}
             </View>
-            <Text style={s.sentence} testID="credit-sentence">{card.sentence}</Text>
+            {part !== 'bar' && <Text style={s.sentence} testID="credit-sentence">{card.sentence}</Text>}
 
             {/* The drawing: hidden from screen readers, whose label (the button's) says it all. */}
-            <View
+            {part !== 'words' && <View
                 style={[s.drawing, { paddingTop: tag.h + 7 }]}
                 importantForAccessibility="no-hide-descendants"
                 accessibilityElementsHidden
@@ -110,15 +113,15 @@ export function CreditBar({ answer, colors, set }: { answer: CreditStandingAnswe
                         <Text style={s.words}>{fee.words}</Text>
                     </View>
                 </View>
-            </View>
+            </View>}
 
-            {note && (
+            {part !== 'bar' && note && (
                 <View style={[s.note, { backgroundColor: note.tint }]} testID="credit-note">
                     <Text style={[s.noteMark, { color: note.ink }]}>{note.icon}</Text>
                     <Text style={[s.noteText, { color: note.ink }]}>{note.text}</Text>
                 </View>
             )}
-            {card.parts && <Text style={s.parts} testID="credit-parts">{card.parts}</Text>}
+            {part !== 'bar' && card.parts && <Text style={s.parts} testID="credit-parts">{card.parts}</Text>}
         </View>
     );
 }

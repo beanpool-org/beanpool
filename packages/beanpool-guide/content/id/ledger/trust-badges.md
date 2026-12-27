@@ -27,8 +27,8 @@ Hal yang diubah oleh kepercayaanmu adalah seberapa jauh batas kreditmu bisa bert
 
 ## Di mana melihatnya
 
-- **Buku kas**, lalu **Level:** lencanamu, berapa banyak kepercayaan yang kamu miliki, dan berapa banyak lagi untuk mencapai lencana berikutnya. **Semua level** menampilkan setiap lencana. Lencana yang belum kamu capai bertuliskan **Level berikutnya** atau **Di depan**, disertai dengan berapa banyak kepercayaan yang dibutuhkan: sesuatu untuk dicapai seiring berjalannya waktu, tidak pernah sebagai sesuatu yang dihalangi darimu.
-- **Hal yang membangun kepercayaan Anda:** seberapa banyak kamu telah bertransaksi, dengan berapa banyak orang, dan penilaianmu.
+- **Buku kas**, lalu **Level:** lencanamu, poin kepercayaanmu, dan berapa lagi untuk level berikutnya. **Empat tingkat** menampilkan setiap lencana dan mulai dari mana: sesuatu untuk dicapai seiring waktu, tidak pernah sesuatu yang dihalangi darimu.
+- **Yang membentuk poin kepercayaan Anda:** seberapa banyak kamu bertransaksi di Pasar, dengan berapa orang, dan ulasan untukmu.
 - Pada postingan dan profil, di samping nama setiap anggota.
 
 Di ponsel, filter **Kepercayaan** di Pasar dapat menampilkan hanya postingan dari anggota dengan lencana tertentu atau lebih tinggi, hanya **Pendatang Baru**, atau hanya anggota **Pendiri**, yang belum pernah bertransaksi. Di web app, **🌱 Anggota baru** menampilkan postingan dari anggota yang belum pernah bertransaksi.

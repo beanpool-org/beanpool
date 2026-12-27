@@ -22,6 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { CREDIT_SHEET_WORDS } from '../credit-sheet.js';
 import { beans } from '../hundredths.js';
+import { WALLET_WORDS } from '../money-words.js';
 import { earnedCreditFromValue } from '../protocol.js';
 import { CREDIT_STANDING_WORDS, creditBarPicture, creditLineParts, creditStandingCard, type CreditStandingAnswer } from '../credit-standing.js';
 import { VOUCH_PRESET_WORDS } from '../vouch-presets.js';
@@ -72,8 +73,10 @@ describe('one name: no screen says "Overdraft Floor" or "Credit Floor"', () => {
         // The Wallet tiles themselves (the design's §9 row), by their own words.
         const phone = readFileSync(join(ROOT, 'apps/native/app/(tabs)/ledger.tsx'), 'utf8');
         const web = readFileSync(join(ROOT, 'apps/pwa/src/pages/LedgerPage.tsx'), 'utf8');
-        expect(phone).toContain("t('CREDIT LINE')");
-        expect(web).toContain("t('Credit line')");
+        // MW5: both take the tile's words from core's one list.
+        expect(String(WALLET_WORDS.creditLine)).toBe('Credit line');
+        expect(phone).toContain('t(WALLET_WORDS.creditLine)');
+        expect(web).toContain('t(WALLET_WORDS.creditLine)');
         expect(phone).not.toMatch(/t\('CREDIT FLOOR'\)|Floor \{floor\}|Your current floor/);
         expect(web).not.toMatch(/t\('Overdraft Floor'\)|Your current floor/);
     });

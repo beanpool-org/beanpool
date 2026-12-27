@@ -261,7 +261,7 @@ const FIGURES = {
 } as const;
 type Reader = keyof typeof FIGURES;
 const recipient = () => Array.from(host.querySelectorAll('button')).find((b) => /\b(Ada|Bea)\b|Select recipient\.\.\./.test(b.textContent ?? '')) ?? null;
-const confirm = () => buttonSaying('Confirm Transfer') ?? Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes('Confirm')) ?? null;
+const confirm = () => host.querySelector('[data-testid="send-confirm"]');
 const formOpen = () => byLabel('Amount to send') !== null;
 
 describe('where a prefilled Send can come from (review of #3243: never a route param a link can fill)', () => {
@@ -344,8 +344,8 @@ describe('Send opened by Learn\'s Thank (K8)', () => {
         } else {
             // Today's alert, word for word, and no form.
             expect(alerts.said).toEqual(outcome === 'first-trade'
-                ? ['First trade required', 'Direct sends are unlocked after your first completed trade on the Marketplace, and require a positive balance.', 'OK']
-                : ['Positive balance required', 'You can only send beans you currently hold — direct sends require a positive balance.', 'OK']);
+                ? ['Send Beans', 'You can send Beans after your first trade in the Market.', 'OK']
+                : ['Send Beans', 'You can only send Beans you hold. You hold none right now.', 'OK']);
             expect(byLabel('Memo')).toBeNull();
             expect(byLabel('Amount to send')).toBeNull();
         }
@@ -467,9 +467,8 @@ describe('Send opened by an enterprise\'s page (stall slice 3)', () => {
         await act(async () => { for (const [name, fn] of events.on.slice()) if (name === 'sync_data_updated') fn(); });
         await settle();
         // Red if the enterprise stays the recipient once the form is gone (review of #3419): it keeps the Credit line away for the
-        // session, so Send reads "Send Beans (needs positive balance)" and a tap alerts "Positive balance required".
-        expect(text()).not.toContain('Send Beans (needs positive balance)');
-        await click(byLabel('Give part of your credit line'), 'Give part of your credit line');
+        // session, so Send waits, disabled, and nothing of the credit line can be given.
+        await click(host.querySelector('[data-testid="ledger-give-credit"]'), 'Give part of your credit line');
         // As before the enterprise asked: the form on the Credit line tab, nobody chosen, no logo.
         expect(alerts.said).toEqual([]);
         expect(byTestId('send-kind-credit')).toBeTruthy();
@@ -496,8 +495,8 @@ describe('Send opened by an enterprise\'s page (stall slice 3)', () => {
         await render();
         // Red if the enterprise send skips the locks every send has, or words them anew.
         expect(alerts.said).toEqual(reader === 'first trade required'
-            ? ['First trade required', 'Direct sends are unlocked after your first completed trade on the Marketplace, and require a positive balance.', 'OK']
-            : ['Positive balance required', 'You can only send beans you currently hold — direct sends require a positive balance.', 'OK']);
+            ? ['Send Beans', 'You can send Beans after your first trade in the Market.', 'OK']
+            : ['Send Beans', 'You can only send Beans you hold. You hold none right now.', 'OK']);
         expect(formOpen()).toBe(false);
         expect(node.sends).toEqual([]);
     });

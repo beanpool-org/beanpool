@@ -8,9 +8,9 @@
  * Fails on a sideways scroll at 320 px or anything cut off past its right edge (fix round 2), a marker that looks locked, a showcase control under 44 x 44 px, any request
  * about the reader's own ledger (balance, transactions, members, export) from the preview, or any write.
  *
- * The Wallet's Community Circulation box (fix round 1): in the preview (85 Beans) a sentence that nothing goes to the
- * Commons; on the local node (Ana holds 750) the month's amount and share; in both themes a card of the page's own tone,
- * never a bright box on the dark page.
+ * The Wallet's Monthly fee box (fix round 1): in the preview (85 Beans) the sentence that there is no fee at 200 Beans or
+ * less; on the local node (Ana holds 750) the month's amount; in both themes a card of the page's own tone, never a
+ * bright box on the dark page. The Ledger opens on Wallet; Levels is the second tab.
  *
  * Run: node e2e/ledger-preview-shots.mjs   (LEDGER_SHOTS: where the pictures go; LEDGER_WHEN=before: the local node only,
  * for a build of main's sources; LEDGER_SUFFIX: added to every picture's name, e.g. -fix1)
@@ -36,7 +36,7 @@ const WHEN = process.env.LEDGER_WHEN === 'before' ? 'before' : 'after';
 const VIEW = { width: 320, height: 720 };
 const TEXT_SCALE = 1.3;
 const SUFFIX = process.env.LEDGER_SUFFIX || '';
-/** The local member's Beans, in whole hundredths (750 Beans): over 300, so the Circulation box shows a month's amount. */
+/** The local member's Beans, in whole hundredths (750 Beans): over 300, so the Monthly fee box shows a month's amount. */
 const LOCAL_BALANCE = 75000;
 
 const failures = [];
@@ -182,20 +182,20 @@ async function targetsAtLeast44(page, where) {
 }
 
 /**
- * The Wallet's Community Circulation box: its words (`want`) and, in dark, a deep ground (relative luminance under 0.1)
+ * The Wallet's Monthly fee box: its words (`want`) and, in dark, a deep ground (relative luminance under 0.1)
  * rather than a bright tint; in light a pale one. Its colours come from the chip roles, so no inline colour either.
  */
 async function circulationBox(page, where, dark, want) {
     const box = page.getByTestId('ledger-circulation');
     const text = (await box.innerText()).replace(/\s+/g, ' ');
-    check(want.every((w) => (w instanceof RegExp ? w.test(text) : text.includes(w))), `${where}: Circulation box reads "${text}"`);
+    check(want.every((w) => (w instanceof RegExp ? w.test(text) : text.includes(w))), `${where}: Monthly fee box reads "${text}"`);
     const { lum, inline } = await box.evaluate((el) => {
         const [r, g, b] = getComputedStyle(el).backgroundColor.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number)
             .map((c) => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; });
         return { lum: 0.2126 * r + 0.7152 * g + 0.0722 * b, inline: [el, ...el.querySelectorAll('*')].some((e) => /color|background/.test(e.getAttribute('style') || '')) };
     });
-    check(dark ? lum < 0.1 : lum > 0.5, `${where}: Circulation box ground fits the ${dark ? 'dark' : 'light'} page (luminance ${lum.toFixed(3)})`);
-    check(!inline, `${where}: Circulation box has no inline colour`);
+    check(dark ? lum < 0.1 : lum > 0.5, `${where}: Monthly fee box ground fits the ${dark ? 'dark' : 'light'} page (luminance ${lum.toFixed(3)})`);
+    check(!inline, `${where}: Monthly fee box has no inline colour`);
 }
 
 async function tab(page, label) {
@@ -244,19 +244,12 @@ async function globalMember(browser, root, dark) {
         await page.getByTestId('ledger-preview').waitFor({ timeout: 10_000 });
         await wait(1_500);
         const text = await page.getByTestId('ledger-preview').innerText();
-        check(/an example member/.test(text) && /\+85B/.test(text), 'Ledger: Example Valley\'s example member, +85B');
-        check(/Level 2 of 4 · credit line 200 Beans/.test(text), 'Levels: Level 2 of 4 · credit line 200 Beans');
+        check(/an example member/.test(text) && /\+85 Beans/.test(text), 'Ledger: Example Valley\'s example member, +85 Beans');
         check(!/Rua/.test(text), 'the reader\'s own name never shows');
-        check(await page.getByTestId('levels-shelf').locator('button').count() === 4, 'Levels: the four tiles');
-        await noSideScroll(page, 'Ledger preview, Levels');
-        await targetsAtLeast44(page, 'Ledger preview, Levels');
-        await markersNeverLocked(page, 'Ledger preview, Levels');
-        await shots(page, `global-levels-320-${scheme}`, 320);
-        await page.getByRole('button', { name: /Wallet/ }).click();
         await page.getByTestId('ledger-wallet').waitFor();
         const wallet = await page.getByTestId('ledger-wallet').innerText();
-        check(/A loaf of bread/.test(wallet) && /FROM A NEIGHBOUR · YESTERDAY/i.test(wallet), 'Wallet: the sample rows, who and when');
-        await circulationBox(page, 'Ledger preview, Wallet', dark, ['Nothing goes to the Commons while you hold 200 Beans or less.']);
+        check(/A loaf of bread/.test(wallet) && /FROM A NEIGHBOUR · YESTERDAY/i.test(wallet), 'Wallet (the Ledger opens on it): the sample rows, who and when');
+        await circulationBox(page, 'Ledger preview, Wallet', dark, ['None. You hold 200 Beans or less.']);
         check(!/0\.00|%/.test(await page.getByTestId('ledger-circulation').innerText()), 'Ledger preview, Wallet: no zero amount or rate under the line');
         await noSideScroll(page, 'Ledger preview, Wallet');
         await targetsAtLeast44(page, 'Ledger preview, Wallet');
@@ -269,6 +262,16 @@ async function globalMember(browser, root, dark) {
         await page.getByRole('button', { name: /Export mine/ }).click();
         await page.getByTestId('local-community-sheet').waitFor();
         await page.getByTestId('local-community-sheet').getByRole('button', { name: 'Close' }).click();
+        await page.getByRole('button', { name: /Levels/ }).click();
+        await page.getByTestId('levels-list').waitFor();
+        check(await page.getByTestId('ledger-level-line').innerText() === 'Level 2 of 4', 'Levels: Level 2 of 4');
+        check(await page.getByTestId('levels-list').locator('li').count() === 4, 'Levels: the four levels');
+        await noSideScroll(page, 'Ledger preview, Levels');
+        await targetsAtLeast44(page, 'Ledger preview, Levels');
+        await markersNeverLocked(page, 'Ledger preview, Levels');
+        await shots(page, `global-levels-320-${scheme}`, 320);
+        await page.getByRole('button', { name: /Wallet/ }).click();
+        await page.getByTestId('ledger-wallet').waitFor();
         // Wide: 1280 px, both tabs (text at 100%: the browser's default).
         await page.evaluate(() => { for (const s of document.querySelectorAll('style')) if (/font-size: 130%/.test(s.textContent || '')) s.remove(); });
         await shots(page, `global-wallet-1280-${scheme}`, 1280);
@@ -300,16 +303,23 @@ async function localMember(browser, root, dark) {
         await wait(3_000);
         check(await page.getByTestId('ledger-preview').count() === 0 && await page.getByTestId('local-community-strip').count() === 0, 'Ledger: the real one, no strip');
         check(/Ana/.test(await page.locator('main').innerText()), 'Ledger: the member\'s own name');
-        if (WHEN === 'after') await noSideScroll(page, 'Local Ledger, Levels');
-        await shots(page, `local-levels-320-${scheme}-${WHEN}`, 320);
-        await page.getByRole('button', { name: /Wallet/ }).click();
-        await wait(800);
         if (WHEN === 'after') {
-            // 750: 300 at 1 % + 250 at 1.5 % = 6.75 a month, 0.90 % of the balance.
-            await circulationBox(page, 'Local Ledger, Wallet', dark, ['−6.75', 'about 0.90% of your balance']);
+            // The Ledger opens on Wallet. 750: 300 at 1 % + 250 at 1.5 % = 6.75 a month.
+            await circulationBox(page, 'Local Ledger, Wallet', dark, ['6.75 Beans a month, to the Commons']);
             await noSideScroll(page, 'Local Ledger, Wallet');
+        } else {
+            // main's build (before this layout): its Wallet is behind its tab.
+            await page.getByRole('button', { name: /Wallet/ }).click();
+            await wait(800);
         }
         await shots(page, `local-wallet-320-${scheme}-${WHEN}`, 320);
+        if (WHEN === 'after') {
+            await page.getByRole('button', { name: /Levels/ }).click();
+            await page.getByTestId('levels-list').waitFor();
+            await noSideScroll(page, 'Local Ledger, Levels');
+            await shots(page, `local-levels-320-${scheme}-${WHEN}`, 320);
+            await page.getByRole('button', { name: /Wallet/ }).click();
+        }
         await page.evaluate(() => { for (const s of document.querySelectorAll('style')) if (/font-size: 130%/.test(s.textContent || '')) s.remove(); });
         await shots(page, `local-wallet-1280-${scheme}-${WHEN}`, 1280);
     } finally {

@@ -144,6 +144,8 @@ describe('R3: the vouching budget, and Pay the Commons', () => {
     it('with no debt and no pay-back link nothing about the Commons is drawn above the tabs; the Wallet has the row with its line', async () => {
         await open();
         await waitFor(() => expect(debts.getMyRepayment).toHaveBeenCalled());
+        // Levels draws only what is above the tabs and its own cards: nothing about the Commons there.
+        fireEvent.click(screen.getByRole('button', { name: /Levels/ }));
         expect(screen.queryByTestId('ledger-repayment')).toBeNull();
         expect(screen.queryByRole('button', { name: 'Pay the Commons' })).toBeNull();
         expect(screen.queryByText('Pay the Commons')).toBeNull();

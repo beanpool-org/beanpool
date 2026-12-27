@@ -3,7 +3,7 @@ slug: decisions
 title: Pagboto sa Desisyon
 summary: Maghanap ng bukas na Mga Desisyon, bumoto, baguhin ang iyong boto, at tingnan ang mga resulta.
 related: proposing-a-decision, rules, polls, commons-fund, the-top-bar, beans-and-the-global-community
-source-hash: 14515121c418382d
+source-hash: 452e31ef4dab0c7b
 ---
 
 ## Saan
@@ -59,4 +59,4 @@ I-tap ang **Kasaysayan ng mga Desisyon**. Piliin ang **Lahat**, **Naipatupad**, 
 
 ## Higit Pa
 
-Sa telepono, i-tap ang **ⓘ** sa tabi ng pamagat ng Komun para sa kung paano gumagana ang munggo at pagboto sa Komun. Sa web app, buksan ang **Talaan**, i-tap ang **Wallet**, pagkatapos ay **Commons Pool ⓘ**.
+Sa telepono, i-tap ang **ⓘ** sa tabi ng pamagat ng Komun para sa kung paano gumagana ang munggo at pagboto sa Komun. Sa web app, buksan ang **Talaan**, i-tap ang **Wallet**, pagkatapos ay **Ang Komun ⓘ**.

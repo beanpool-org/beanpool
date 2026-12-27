@@ -3,7 +3,7 @@ slug: commons-fund
 title: Sarana Bersama
 summary: Kacang bersama milik komunitasmu: dari mana asalnya, dan bagaimana penggunaannya.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: 416fee7816ac0759
+source-hash: 6d835ebf45fbbe0a
 ---
 
 ## Apa itu Sarana Bersama
@@ -18,7 +18,7 @@ Kacang masuk ke dalamnya dari:
 
 ## Melihatnya
 
-Ketuk **Sarana Bersama**. Di bagian atas, **Pool Bersama** menampilkan berapa banyak kacang yang disimpannya. Di ponsel, ketuk **ⓘ** di samping judul Sarana Bersama. Di web app, buka **Buku kas**, ketuk **Dompet**, lalu **Pool Bersama ⓘ**. Keduanya membuka panel dengan **Cara Kerja**, **Biaya Sirkulasi**, dan **Pemungutan Suara**.
+Ketuk **Sarana Bersama**. Di bagian atas, **Pool Bersama** menampilkan berapa banyak kacang yang disimpannya. Di ponsel, ketuk **ⓘ** di samping judul Sarana Bersama. Di web app, buka **Buku kas**, ketuk **Dompet**, lalu **Sarana Bersama ⓘ**. Keduanya membuka panel dengan **Cara Kerja**, **Biaya Sirkulasi**, dan **Pemungutan Suara**.
 
 Usaha, termasuk yang berjalan untuk Sarana Bersama, terdaftar di **Sarana Bersama**, di bawah **Grup**. Ketuk salah satu untuk melihat saldonya dan setiap kacang yang masuk dan keluar. Setiap anggota melihat jumlahnya; siapa yang membayar atau dibayar, dan catatannya, hanya dilihat oleh para pengurusnya dan anggota tersebut.
 

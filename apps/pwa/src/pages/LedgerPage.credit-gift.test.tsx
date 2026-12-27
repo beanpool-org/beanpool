@@ -155,12 +155,14 @@ describe('the Credit line tab beside Beans on Send (G1), on the web', () => {
     it('Beans locked (nothing held) but part of the line to give: Send opens on the Credit line tab, the Beans tab says why', async () => {
         vi.mocked(getBalance).mockResolvedValue({ balance_c: 0, earnedCredit_c: 200, floor_c: 0, commonsBalance_c: 0, callsign: 'Visitor', tier: { name: 'Newcomer' } } as any);
         await openWallet();
-        expect(screen.queryByRole('button', { name: /^💸 Send Beans$/ })).toBeNull();
+        // Beans can't go: Send Beans waits, with why under it; giving part of the line is its own button (design §2.7).
+        expect(screen.getByTestId('ledger-send')).toBeDisabled();
+        expect(screen.getByTestId('ledger-send-why')).toHaveTextContent('You can only send Beans you hold. You hold none right now.');
         fireEvent.click(await screen.findByRole('button', { name: 'Give part of your credit line' }));
         expect(screen.getByTestId('credit-gift-words')).toBeInTheDocument();
         fireEvent.click(screen.getByTestId('send-kind-beans'));
-        expect(screen.getByTestId('send-beans-locked')).toHaveTextContent('You can only send beans you currently hold — direct sends require a positive balance.');
-        expect(screen.queryByRole('button', { name: 'Confirm Transfer' })).toBeNull();
+        expect(screen.getByTestId('send-beans-locked')).toHaveTextContent('You can only send Beans you hold. You hold none right now.');
+        expect(screen.queryByTestId('send-confirm')).toBeNull();
     });
 
     it('Beans locked, and all of it given: the node\'s sentence for that, and Cancel closes the form (round 2)', async () => {
@@ -180,10 +182,10 @@ describe('the Credit line tab beside Beans on Send (G1), on the web', () => {
         // Nothing left to send or give, the form still open: its button is Cancel, never the lock, and it closes the form.
         const cancel = screen.getByRole('button', { name: '✕ Cancel' });
         expect(cancel).not.toBeDisabled();
-        expect(screen.queryByRole('button', { name: /Send Beans \(needs positive balance\)/ })).toBeNull();
+        expect(screen.queryByTestId('ledger-send-why')).toBeNull();
         fireEvent.click(cancel);
         expect(screen.queryByTestId('credit-gift-words')).toBeNull();
-        expect(screen.getByRole('button', { name: /Send Beans \(needs positive balance\)/ })).toBeDisabled();
+        expect(screen.getByTestId('ledger-send')).toBeDisabled();
     });
 
     it('a gift closes the form on its own after "✓ Given!" is read, as on the phone', async () => {
@@ -200,7 +202,8 @@ describe('the Credit line tab beside Beans on Send (G1), on the web', () => {
         vi.mocked(getBalance).mockResolvedValue({ balance_c: 0, earnedCredit_c: 200, floor_c: 0, commonsBalance_c: 0, callsign: 'Visitor', tier: { name: 'Newcomer' } } as any);
         node.offer = { offered: true, max: 10000, room: 5000, canGive: 0, why: 'You’re using the credit line someone gave you, so none of it is free to give now.' };
         await openWallet();
-        expect(await screen.findByRole('button', { name: /Send Beans \(needs positive balance\)/ })).toBeDisabled();
+        expect(await screen.findByTestId('ledger-send-why')).toHaveTextContent('You hold none right now.');
+        expect(screen.getByTestId('ledger-send')).toBeDisabled();
         expect(screen.queryByRole('button', { name: 'Give part of your credit line' })).toBeNull();
     });
 

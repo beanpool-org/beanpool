@@ -27,8 +27,8 @@ Ciò che la tua fiducia modifica è fino a quanto in profondità può scendere l
 
 ## Dove vederli
 
-- **Mastro**, poi **Livelli:** il tuo badge, quanta fiducia possiedi e quanta ne manca al successivo. **Tutti i livelli** mostra ogni badge. Uno che non hai ancora raggiunto riporta **Livello successivo** o **Più avanti**, con la quantità di fiducia richiesta: un traguardo a cui arrivare, mai qualcosa che ti viene negato.
-- **Cosa costruisce la tua fiducia:** quanto hai scambiato, con quante persone e la tua valutazione.
+- **Mastro**, poi **Livelli:** il tuo badge, i tuoi punti fiducia e quanti ne mancano al livello successivo. **I quattro livelli** mostra ogni badge e da dove comincia: un traguardo a cui arrivare, mai qualcosa che ti viene negato.
+- **Cosa forma i tuoi punti fiducia:** quanto hai scambiato nel Mercato, con quante persone, e le tue recensioni.
 - Sui post e sui profili, accanto al nome di ciascun membro.
 
 Sul telefono, il filtro **Fiducia** del Mercato può mostrare solo i post di membri con un determinato badge o superiore, solo **Nuovi arrivati**, o solo membri **Fondatori**, che non hanno ancora scambiato. Nell'app web, **🌱 Nuovi membri** mostra i post dei membri che non hanno ancora scambiato.

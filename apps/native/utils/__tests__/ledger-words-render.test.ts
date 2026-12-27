@@ -3,9 +3,9 @@
  * The Ledger tab and its info sheets in the member's language (words slice S3, sweep B8): app/(tabs)/ledger.tsx rendered
  * for real inside the real LanguageProvider, with what only the Ledger draws drawn for real too: the frozen card's and
  * the bar's lines (utils/credit-line-card.ts), the rows' holds and dates, Example Valley's rows in preview, and every
- * sheet it opens (Trust & Reputation, Your Beans and your credit line, Available Balance, System Circulation) with their frame
- * (components/InfoModal.tsx). The sheets nothing on the Ledger opens (Pricing & Fees, Your deals & Trust Hold, Invites &
- * Vouching) are rendered on their own. React Native's host components are plain tags carrying their accessibility props,
+ * sheet it opens (Your Beans and your credit line, Available Balance, System Circulation) with their frame
+ * (components/InfoModal.tsx). The sheets nothing on the Ledger opens (Trust & Reputation, Pricing & Fees, Your deals & Trust
+ * Hold, Invites & Vouching) are rendered on their own. React Native's host components are plain tags carrying their accessibility props,
  * placeholders and the layout props the 320 dp checks read; the node client answers a member's ledger.
  *
  * In the pseudo-locale (`xx`: every sentence accented, padded ~35 % and bracketed) any text, screen-reader label,
@@ -54,7 +54,7 @@ vi.mock('react-native', () => {
     return {
         Platform: { OS: 'android', select: (o: Record<string, unknown>) => o.android ?? o.default },
         Image: el('img'),
-        Dimensions: { get: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }) },
+        Dimensions: { get: () => ({ scale: 1.5, ...display }) },
         FlatList: ({ data, renderItem, keyExtractor, ListHeaderComponent, ListEmptyComponent }: Record<string, any>) => createElement('div', null,
             ListHeaderComponent,
             data.length
@@ -78,13 +78,16 @@ vi.mock('react-native', () => {
         LayoutAnimation: { configureNext() {}, create: () => ({}), Presets: { easeInEaseOut: {} } },
         I18nManager: { getConstants: () => ({ localeIdentifier: 'en_US' }), allowRTL: () => {}, forceRTL: () => {} },
         NativeModules: {},
-        useWindowDimensions: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }),
+        useWindowDimensions: () => ({ scale: 1.5, ...display }),
     };
 });
+const pushes = vi.hoisted(() => [] as unknown[]);
+// The phone's screen. The floor the app is drawn for: 320 dp with 1.3x text.
+const display = vi.hoisted(() => ({ width: 320, height: 569, fontScale: 1.3 }));
 vi.mock('expo-router', async () => {
     const { useEffect: effect } = await import('react');
     return {
-        router: { push() {}, navigate() {}, replace() {}, back() {} },
+        router: { push: (to: unknown) => { pushes.push(to); }, navigate() {}, replace() {}, back() {} },
         useFocusEffect: (cb: () => void | (() => void)) => effect(() => cb(), [cb]),
         useNavigation: () => ({ addListener: () => () => {}, isFocused: () => true }),
         useLocalSearchParams: () => ({}),
@@ -136,11 +139,13 @@ vi.mock('../../components/showcase/LocalCommunityMark', () => ({
 vi.mock('../../components/MemberAvatar', () => ({ MemberAvatar: () => createElement('span', { 'data-avatar': 'true' }) }));
 vi.mock('../../components/TrustBadge', () => ({ TrustBadge: ({ level }: { level: string }) => createElement('span', { 'data-badge': level }) }));
 
-import { BLOCKED_BEANS_NOTE, CIRCULATION_FREE_BEANS, CREDIT_SHEET_PARTS, SAMPLE_COMMUNITY, TIER_LEVELS, beansAmount, creditSheet, formatHundredths, formatNumber, pseudoLocalise, setLanguage, wordsFor, type UiLang } from '@beanpool/core';
+import { BLOCKED_BEANS_NOTE, CIRCULATION_FREE_BEANS, CREDIT_SHEET_PARTS, SAMPLE_COMMUNITY, TIER_LEVELS, beansAmount, creditSheet, formatHundredths, formatNumber, monthlyCirculation, pseudoLocalise, setLanguage, wordsFor, type UiLang } from '@beanpool/core';
 import { catalogsFor } from '../words-catalogs';
 import { DrawnInLanguage, LanguageProvider } from '../../components/LanguageProvider';
 import { LanguageRow } from '../../components/LanguagePicker';
 import { PricingInfoModal } from '../../components/info-content/PricingInfoModal';
+import { TrustInfoModal } from '../../components/info-content/TrustInfoModal';
+import { handOverSend } from '../send-handoff';
 import { DealsInfoModal } from '../../components/info-content/DealsInfoModal';
 import { InviteInfoModal } from '../../components/info-content/InviteInfoModal';
 import { KNOWN_FROZEN, frozenDebitLine } from '../credit-line-card';
@@ -186,6 +191,8 @@ beforeEach(() => {
     root = createRoot(host);
     alerts.said.length = 0;
     alerts.buttons.length = 0;
+    pushes.length = 0;
+    Object.assign(display, { width: 320, height: 569, fontScale: 1.3 });
     net.calls.length = 0;
     blocked.keys = ['rex-key'];
     ledger.balance = RESIDENT;
@@ -237,6 +244,10 @@ const type = async (el: Element | null | undefined, text: string) => {
     await settle(2);
 };
 const xx = (english: string) => pseudoLocalise(english);
+/** A catalog sentence in the pseudo-locale with its `{holes}` filled. */
+const xxf = (english: string, holes: Record<string, string>) => Object.entries(holes).reduce((s, [k, v]) => s.replace(`{${k}}`, v), xx(english));
+/** The Ledger opens on the Wallet; the level is on its second tab. */
+const openLevels = (word = xx('Levels')) => click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent === word), 'Levels');
 /** The button whose words include `english` in the pseudo-locale. */
 const row = (english: string) => Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes(xx(english))) ?? null;
 const byLabel = (label: string) => host.querySelector(`[aria-label="${label.replace(/"/g, '\\"')}"]`);
@@ -281,27 +292,30 @@ function bypassing(others: readonly string[] = OTHERS): string[] {
 const bracketed = () => Array.from(host.querySelectorAll('span')).filter((s) => /^\[.*\]$/su.test(s.textContent ?? '')).length;
 
 describe('the Ledger in the pseudo-locale: every word on it came through t() (words S3i)', () => {
-    it('Levels: the standing hero, the quick actions, every level on the shelf and its card, the way to the next level, what builds trust', async () => {
+    it('Levels: the level card, the four levels, the way to the next one, what builds trust points; no money, no lock', async () => {
         await renderIn('xx');
-        expect(text()).toContain(xx('YOUR TRUST LEVEL'));
-        expect(text()).toContain(xx('Resident'));
-        expect(text()).toContain(xx('Level {level} of {levels} · credit line {n} Beans').replace('{level}', '2').replace('{levels}', '4').replace('{n}', '200'));
-        expect(text()).toContain(xx('Send Beans'));
-        expect(text()).toContain(xx('Invite Members'));
-        expect(text()).toContain(xx('Recognised by the community for the value you bring. A level is recognition only: it gives no credit.'));
-        expect(text()).toContain(xx('WHAT BUILDS YOUR TRUST'));
-        expect(byTestId('page-title-ledger')?.textContent ?? text()).toContain(xx('Ledger'));
-        expect(bracketed()).toBeGreaterThan(30);
-        expect(bypassing(), 'Resident, the own level').toEqual([]);
-        for (const tier of ['Newcomer', 'Steward', 'Elder']) {
-            const shelf = Array.from(host.querySelectorAll('button')).find((b) => b.getAttribute('aria-label') === null && (b.textContent ?? '').startsWith(xx(tier)));
-            await click(shelf, tier);
-            expect(bypassing(), tier).toEqual([]);
+        await openLevels();
+        expect(byTestId('ledger-level-name')?.textContent).toBe(xx('Resident'));
+        expect(byTestId('ledger-level-line')?.textContent).toBe(xxf('Level {n} of {total}', { n: '2', total: '4' }));
+        expect(byTestId('ledger-trust-points')?.textContent).toBe(xxf('{n} trust points', { n: '200' }));
+        expect(byTestId('ledger-trust-to-go')?.textContent).toBe(xxf('{n} more to {emoji} {level}', { n: '400', emoji: '🏛️', level: xx('Steward') }));
+        for (const english of ['Your trust level', 'A level is recognition, not permission. It gives no credit.', 'The four levels', 'You are here',
+            'Where everyone starts.', 'What builds your trust points', 'Traded in the Market', 'People you have traded with', 'Your reviews',
+            'Trust points grow quickly at first, then more slowly. Gifts add none.']) {
+            expect(text(), english).toContain(xx(english));
         }
-        // Steward, the next level: how far to go, in words.
-        await click(Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').startsWith(xx('Steward'))), 'Steward');
-        expect(text()).toContain(xx('Next level'));
-        expect(text()).toContain(xx('Reach {min} trust ({left} to go) from the real value you trade.').replace('{min}', '600').replace('{left}', '400'));
+        for (const name of ['Newcomer', 'Resident', 'Steward', 'Elder']) {
+            expect(byTestId(`level-row-${name.toLowerCase()}`)?.textContent, name).toContain(xx(name));
+        }
+        expect(byTestId('ledger-to-reach')?.textContent).toContain(xxf('To reach {emoji} {level}', { emoji: '🏛️', level: xx('Steward') }));
+        expect(byTestId('page-title-ledger')?.textContent ?? text()).toContain(xx('Ledger'));
+        expect(byTestId('ledger-send')).toBeNull();
+        expect(text()).not.toContain('🔒');
+        expect(bracketed()).toBeGreaterThan(30);
+        expect(bypassing(), 'Levels').toEqual([]);
+        // The ⓘ goes to the guide's page about levels; the sheet it used to open is no longer the Ledger's.
+        await click(byLabel(xx('How trust works')), 'How trust works');
+        expect(pushes).toEqual([{ pathname: '/guide/[slug]', params: { slug: 'trust-badges' } }]);
     });
 
     it('the credit card: one button labelled with core\'s spoken sentence, the known part frozen; it opens the sheet, six parts, every word through t()', async () => {
@@ -346,8 +360,7 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
     });
 
     it('Trust & Reputation: the trust formula and the tiers, every number in place', async () => {
-        await renderIn('xx');
-        await click(byLabel(xx('How trust works')), 'How trust works');
+        await renderIn('xx', createElement(TrustInfoModal, { isOpen: true, onClose() {} }));
         expect(text()).toContain(xx('Trust & Reputation'));
         expect(text()).toContain(xx('2. REPUTATION MULTIPLIER'));
         expect(text()).toContain(xx('**{n} stars** = **{share}%** of score').replace('{n}', '5.0').replace('{share}', '100').replace(/\*\*/g, ''));
@@ -370,8 +383,13 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
         await renderIn('xx');
         await click(byTestId('ledger-wallet-tab'), 'Wallet');
         expect(text()).toContain(xx('YOUR BALANCE'));
-        expect(text()).toContain(xx('HELD IN TRUST'));
-        expect(text()).toContain(xx('⚠️ Balance above 1000 — consider spending!'));
+        expect(text()).toContain(xx('Held in trust'));
+        expect(text()).toContain(xx('The Commons'));
+        expect(byTestId('ledger-metric-credit-line')?.textContent).toBe(formatHundredths(20000, 'xx'));
+        expect(byTestId('ledger-credit-size')?.textContent).toBe(xxf('about {n} hours of help', { n: '5' }));
+        // 1,200 Beans: the month's charge is core's own figure, and over 1,000 the plain sentence about it.
+        expect(byTestId('ledger-circulation-fee')?.textContent).toBe(xxf('{n} Beans a month, to the Commons', { n: formatHundredths(monthlyCirculation(120000), 'xx') }));
+        expect(text()).toContain(xxf('You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.', { n: formatHundredths(100000, 'xx') }));
         expect(text()).toContain(xx('{n} Beans').replace('{n}', '−25'));
         expect(text()).toContain(xx('Held in trust: {title} (for {name})').replace('{title}', 'Fix the gate').replace('{name}', 'Mia'));
         expect(text()).toContain(xx('{name} paid you: {title}').replace('{title}', 'Bike repair').replace('{name}', 'Mia'));
@@ -401,19 +419,22 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
         await type(byPlaceholder('Search members...'), '');
         await click(Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').startsWith('Mia')), 'Mia');
         await type(byPlaceholder('Amount'), '5000');
-        expect(text()).toContain(xx('Recipient receives:'));
-        await click(row('Confirm Transfer'), 'Confirm Transfer');
+        expect(text()).toContain(xxf('{name} gets:', { name: 'Mia' }));
+        // The button says what it will send.
+        expect(byTestId('send-confirm')?.textContent).toBe(xxf('Send {n} Beans', { n: formatHundredths(500000, 'xx') }));
+        await click(byTestId('send-confirm'), 'Send');
         // The balance as every figure is written (core formatHundredths): no decimals when whole ("1200.00" before).
         expect(text()).toContain(xx('You can only send Beans you hold — your balance is {balance}.').replace('{balance}', xx('{n} Beans').replace('{n}', '1200')));
         await type(byPlaceholder('Amount'), 'abc');
-        await click(row('Confirm Transfer'), 'Confirm Transfer');
+        expect(byTestId('send-confirm')?.textContent).toBe(xx('Send Beans'));
+        await click(byTestId('send-confirm'), 'Send');
         expect(text()).toContain(xx('Enter a valid amount'));
         await type(byPlaceholder('Amount'), '1.234');
-        await click(row('Confirm Transfer'), 'Confirm Transfer');
+        await click(byTestId('send-confirm'), 'Send');
         expect(text()).toContain(xx('The amount is a number of Beans above 0, to the cent.'));
         expect(bypassing(), 'refused').toEqual([]);
         await type(byPlaceholder('Amount'), '5');
-        await click(row('Confirm Transfer'), 'Confirm Transfer');
+        await click(byTestId('send-confirm'), 'Send');
         // The amount is its own plural sentence, so 1 Bean reads "1 Bean" (core beansAmount, walk of 27 Dec).
         expect(text()).toContain(xx('✓ Sent {amount} to {name}').replace('{amount}', xx('{n} Beans').replace('{n}', '5')).replace('{name}', 'Mia'));
         expect(bypassing(), 'sent').toEqual([]);
@@ -429,7 +450,7 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
         expect(text()).toContain(xx('WHY A CREDIT LINE?'));
         expect(bypassing(), 'Credit line').toEqual([]);
         await click(byLabel(xx('Close')), 'Close');
-        await click(row('Community Circulation ⓘ'), 'Community Circulation');
+        await click(row('Monthly fee'), 'Monthly fee');
         expect(text()).toContain(xx('System Circulation'));
         expect(bypassing(), 'the circulation fee').toEqual([]);
         await click(row('Debt Recovery'), 'Debt Recovery');
@@ -437,33 +458,40 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
         expect(bypassing(), 'Debt Recovery').toEqual([]);
     });
 
-    it('a member with no credit line and no trade yet: the starter card, the sends that wait for a first trade and their question, no rows yet', async () => {
+    it('a member with no credit line and no trade yet: the starter card, a quiet Send with its reason, the same words when another page asks, no rows yet', async () => {
         ledger.balance = { ...RESIDENT, balance_c: 0, floor_c: 0, usableFloor_c: 0, liveOffers: 0, activated: false, frozen: false, knownFrozen: false, tier: { name: 'Newcomer', emoji: '🌱' }, tierCredit_c: 0, earnedCredit_c: 0, qualifiedValue_c: 0, reviewCount: 0, avgRating: 0, commons_c: 0, trustStats: { uniquePartners: 0 } };
         ledger.rows = [];
         ledger.escrow = 0;
+        // Learn's "Thank Mia" asks for Send: the one way left to the question a locked Send answers with.
+        handOverSend({ to: 'mia-key', note: '' });
         await renderIn('xx');
-        // Slice R1: a newcomer sees the credit card too (its left half striped, "no credit line yet": CreditBar's own tests).
+        // Slice R1: a newcomer sees the credit card too (its left half striped, "no credit yet": CreditBar's own tests).
         expect(byTestId('credit-card')).not.toBeNull();
-        expect(text()).toContain(xx('no reviews yet'));
-        await click(row('Send (needs 1st trade)'), 'Send (needs 1st trade)');
-        expect(alerts.said).toEqual([xx('First trade required'), xx('Direct sends are unlocked after your first completed trade on the Marketplace, and require a positive balance.'), xx('OK')]);
-        expect(bypassing(), 'Levels').toEqual([]);
-        await click(byTestId('ledger-wallet-tab'), 'Wallet');
-        expect(text()).toContain(xx('Send Beans (needs 1 completed trade)'));
+        expect(byTestId('ledger-send-why')?.textContent).toBe(xx('You can send Beans after your first trade in the Market.'));
+        expect(alerts.said).toEqual([xx('Send Beans'), xx('You can send Beans after your first trade in the Market.'), xx('OK')]);
+        expect(byTestId('send-confirm')).toBeNull();
         expect(text()).toContain(xx('No transactions yet.'));
         expect(bypassing(), 'Wallet').toEqual([]);
+        await openLevels();
+        expect(text()).toContain(xx('No reviews yet'));
+        expect(bypassing(), 'Levels').toEqual([]);
     });
 
-    it('a line the admins froze, in debit; the highest level; a send that needs Beans held', async () => {
+    it('a line the admins froze, in debit; a send that needs Beans held; the highest level', async () => {
         ledger.balance = { ...RESIDENT, balance_c: -4000, creditFrozen: true, frozen: false, knownFrozen: false, tier: { name: 'Elder', emoji: '⛰️' }, tierCredit_c: 150000, earnedCredit_c: 90000 };
+        handOverSend({ to: 'mia-key', note: '' });
         await renderIn('xx');
         expect(text()).toContain(xx(KNOWN_FROZEN.title));
         expect(text()).toContain(xx(KNOWN_FROZEN.body));
         expect(text()).toContain(xx('You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.').replace('{n}', '40'));
-        expect(text()).toContain(xx('✨ Highest level reached'));
-        await click(row('Send (needs +ve balance)'), 'Send (needs +ve balance)');
-        expect(alerts.said[0]).toBe(xx('Positive balance required'));
-        expect(bypassing()).toEqual([]);
+        expect(byTestId('ledger-send-why')?.textContent).toBe(xx('You can only send Beans you hold. You hold none right now.'));
+        expect(alerts.said).toEqual([xx('Send Beans'), xx('You can only send Beans you hold. You hold none right now.'), xx('OK')]);
+        expect(bypassing(), 'Wallet').toEqual([]);
+        await openLevels();
+        expect(byTestId('ledger-level-name')?.textContent).toBe(xx('Elder'));
+        expect(byTestId('ledger-trust-to-go')?.textContent).toBe(xx('This is the highest level.'));
+        expect(byTestId('ledger-to-reach')).toBeNull();
+        expect(bypassing(), 'Levels').toEqual([]);
     });
 
     it('a confirmed member (floor -1,000, 0 Trust Points): sees no level promising a floor, and their own line once', async () => {
@@ -473,39 +501,19 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
             trustStats: { uniquePartners: 0 },
         };
         await renderIn('en');
-        // Own line shown once from their real floor (-1000), as the card names it (credit bar R4): "Your credit line" and a
-        // figure, never below zero, grouped in English ("Your current floor −1,000" before, "-1000" before that)
-        expect(text()).toContain('Your credit lineGrows as you trade more1,000');
-        expect(text()).not.toContain('Your current floor');
-        expect(text()).not.toContain('Floor starts at');
-        expect(text()).not.toContain('Floor from this tier');
-        // Their line is open already: no 'your first completed trade … opens your credit line' above it
-        expect(text()).toContain('and your credit line is already open.');
-        expect(text()).not.toContain('opens your credit line');
+        // Their own line, once, from their real floor (-1000), as a figure that is never below zero, grouped in English.
+        expect(host.querySelectorAll('[data-testid="ledger-metric-credit-line"]')).toHaveLength(1);
+        expect(byTestId('ledger-metric-credit-line')?.textContent).toBe('1,000');
+        for (const gone of ['Your current floor', 'Floor starts at', 'Floor from this tier', 'opens your credit line']) expect(text(), gone).not.toContain(gone);
 
-        // Tap Resident shelf button
-        const residentBtn = Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes('Resident'));
-        await click(residentBtn, 'Resident');
-        expect(text()).toContain('from 200 trust');
-        expect(text()).not.toContain('Floor starts at');
-        expect(text()).not.toContain('Floor from this tier');
-        expect(text()).not.toMatch(/[-−]200\b/);
-
-        // Tap Steward shelf button
-        const stewardBtn = Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes('Steward'));
-        await click(stewardBtn, 'Steward');
-        expect(text()).toContain('from 600 trust');
-        expect(text()).not.toContain('Floor starts at');
-        expect(text()).not.toContain('Floor from this tier');
-        expect(text()).not.toMatch(/[-−]600\b/);
-
-        // Tap Elder shelf button
-        const elderBtn = Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes('Elder'));
-        await click(elderBtn, 'Elder');
-        // Trust as every figure is written (core formatHundredths), grouped in English ("from 1400 trust" before).
-        expect(text()).toContain('from 1,400 trust');
-        expect(text()).not.toContain('Floor starts at');
-        expect(text()).not.toContain('Floor from this tier');
+        await openLevels('Levels');
+        expect(byTestId('ledger-level-name')?.textContent).toBe('Newcomer');
+        expect(byTestId('ledger-trust-points')?.textContent).toBe('0 trust points');
+        expect(byTestId('ledger-trust-to-go')?.textContent).toBe('200 more to 🏠 Resident');
+        // Where each level starts, in trust points (grouped in English), and never a floor or a figure of credit beside it.
+        for (const starts of ['From 200 trust points.', 'From 600.', 'From 1,400.']) expect(text(), starts).toContain(starts);
+        expect(text()).not.toMatch(/credit line|Floor starts at|Floor from this tier/i);
+        expect(text()).not.toMatch(/[-−]\d/);
     });
 
     it('a phone that has lost its community: Send asks to connect first', async () => {
@@ -550,23 +558,23 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
     it('in English nothing is bracketed, and the words are as they were', async () => {
         await renderIn('en');
         expect(bracketed()).toBe(0);
-        for (const english of ['YOUR TRUST LEVEL', 'Resident', 'Level 2 of 4 · credit line 200 Beans', '400 more trust to 🏛️ Steward', 'Send Beans', 'Invite Members', 'ALL LEVELS',
-            "You're here", '600 trust', 'Your credit line', 'Recognised as a community Resident', 'Invite others to join', '🚀 Reach 🏛️ Steward', 'Trust Manual', '400 trust to go',
-            'beans of value to trade', 'THE LEVER', 'new partners (roughly)', 'WHAT BUILDS YOUR TRUST', 'VALUE TRADED', '+150 trust', '3 reviews', 'diverse = faster', 'BEANS', 'Levels', 'Wallet',
-            KNOWN_FROZEN.part]) {
-            expect(text(), english).toContain(english);
-        }
-        await click(byTestId('ledger-wallet-tab'), 'Wallet');
-        // The floor and the balance as every figure is written (core formatHundredths): a true minus, no decimals when whole,
-        // grouped in English ("Floor -200" and "+1200.0" before).
-        for (const english of ['YOUR BALANCE', '≈ 30.0 hrs of value · Credit line 200', 'COMMONS ⓘ', 'CREDIT LINE', 'HELD IN TRUST', 'Community Circulation ⓘ', 'per month → commons pool',
-            'PROJECT PLEDGES', '−25 Beans', '3 Oct 2026', 'RECENT TRANSACTIONS', 'Export CSV', 'Held in trust: Fix the gate (for Mia)', 'Mia paid you: Bike repair',
-            'Market deal', 'Project Wallet', BLOCKED_BEANS_NOTE, 'View Offer', '+1,200']) {
+        // The floor and the balance as every figure is written (core formatHundredths): grouped in English.
+        for (const english of ['YOUR BALANCE', 'about 5 hours of help', 'The Commons', 'Credit line', 'Held in trust', 'Monthly fee', 'Beans a month, to the Commons',
+            'You hold more than 1,000 Beans.', 'PROJECT PLEDGES', '−25 Beans', '3 Oct 2026', 'RECENT TRANSACTIONS', 'Export CSV', 'Held in trust: Fix the gate (for Mia)',
+            'Mia paid you: Bike repair', 'Market deal', 'Project Wallet', BLOCKED_BEANS_NOTE, 'View Offer', '+1,200', 'BEANS', 'Levels', 'Wallet', KNOWN_FROZEN.part]) {
             expect(text(), english).toContain(english);
         }
         expect(text()).toMatch(/\d{1,2} [A-Z][a-z]{2} · \d+d/);
         expect(byLabel('About your balance')).not.toBeNull();
         expect(byLabel('Send Beans')).not.toBeNull();
+        await openLevels('Levels');
+        for (const english of ['Your trust level', 'Resident', 'Level 2 of 4', '200 trust points', '400 more to 🏛️ Steward',
+            'A level is recognition, not permission. It gives no credit.', 'The four levels', 'You are here', 'From 200 trust points. You have traded with your neighbours.',
+            "From 1,400. Your community's highest recognition.", 'To reach 🏛️ Steward', 'What builds your trust points', 'Traded in the Market',
+            'People you have traded with', 'Your reviews', '4.5 ★ · 3 reviews']) {
+            expect(text(), english).toContain(english);
+        }
+        expect(bracketed()).toBe(0);
     });
 });
 
@@ -583,61 +591,47 @@ describe('the lines the Ledger takes from utils/credit-line-card.ts, in English 
 });
 
 // ── 320 dp with text at 1.3×: longer languages never push words past an edge (checked with the pseudo-locale) ─────────
-const SCALE = 1.3;
-const glyphEm = (c: string) => (/\p{M}/u.test(c) || /[\uFE0F\u200B\u200C\u200D]/.test(c) ? 0 : /\p{Extended_Pictographic}/u.test(c) ? 1.25 : 0.62);
-const widthOf = (value: string, px: number) => Array.from(value).reduce((w, c) => w + glyphEm(c) * px, 0);
-/** The longest word, without the pseudo-locale's brackets: they mark a sentence; its ~35 % pad models a longer language. */
-const longestWord = (value: string) => value.split(/[\s\u200B]+/).map((w) => w.replace(/^\[+|\]+$/g, '')).reduce((a, b) => (widthOf(b, 1) > widthOf(a, 1) ? b : a), '');
-
 describe('the Ledger at 320 dp with 1.3× text, in the pseudo-locale', () => {
-    /** Words held to `lines` lines in a column `width` wide: each word fits at the smallest size, and the whole fits the lines. */
-    function fitsShrinking(span: Element, width: number, lines: number) {
-        const words = span.textContent ?? '';
-        expect(span.getAttribute('data-lines'), words).toBe(String(lines));
-        expect(span.getAttribute('data-shrinks'), words).toBe('true');
-        const px = Number(span.getAttribute('data-font')) * SCALE * Number(span.getAttribute('data-min-scale'));
-        expect(widthOf(longestWord(words), px), longestWord(words)).toBeLessThanOrEqual(width);
-        // Plus one tilde at the smallest size: the pseudo pad rounds up to whole tildes (slice T4, 4 Nov 2026), so the 23-letter
-        // "beans of value to trade" carries 10 at 40 % / 30 % where 35 % gave 9 (232.7 against 230.4 dp; a tilde is 6.7 dp).
-        expect(widthOf(words, px), words).toBeLessThanOrEqual(lines * width * 0.9 + widthOf('~', px));
-    }
-
-    it('the shelf\'s four states, the three achievement labels and the two path labels take a second line and shrink, never cut short', async () => {
+    it('on Levels only the level\'s name is held to a line, and it shrinks; a builder\'s figure wraps under its name', async () => {
         await renderIn('xx');
-        // 320 - 2 × 16 (the page) - 3 × 8 (the gaps), a quarter, less 2 × 2 (an item's padding).
-        const quarter = (320 - 32 - 24) / 4 - 4;
-        const states = [xx("You're here"), xx('Reached'), xx('{n} trust').replace('{n}', '600'), xx('{n} trust').replace('{n}', '1400')].map(spanSaying);
-        for (const s of states) fitsShrinking(s!, quarter, 2);
-        // 320 - 2 × 16 - 2 × 10 (the gaps), a third, less 2 × 12 (a card's padding).
-        const third = (320 - 32 - 20) / 3 - 24;
-        for (const label of ['VALUE TRADED', 'PARTNERS', 'RATING']) fitsShrinking(spanSaying(xx(label))!, third, 2);
-        // 320 - 2 × 16 - 2 × 16 (the card's padding), a half.
-        const half = (320 - 32 - 32) / 2;
-        for (const label of ['beans of value to trade', 'new partners (roughly)']) fitsShrinking(spanSaying(xx(label))!, half, 2);
+        await openLevels();
+        // The tab's own four blocks (the page's title and the header above them are not the tab's).
+        const held = ['ledger-trust-card', 'levels-list', 'ledger-to-reach', 'ledger-trust-builders']
+            .flatMap((id) => Array.from(byTestId(id)!.querySelectorAll('[data-lines]')));
+        expect(held.map((e) => e.getAttribute('data-testid'))).toEqual(['ledger-level-name']);
+        expect(held[0]!.getAttribute('data-shrinks')).toBe('true');
+        expect(Number(held[0]!.getAttribute('data-min-scale'))).toBeLessThanOrEqual(0.7);
+        for (const name of ['Traded in the Market', 'People you have traded with', 'Your reviews']) {
+            expect(styleOf(spanSaying(xx(name))!.parentElement).flexWrap, name).toBe('wrap');
+        }
+    });
+
+    it('the Wallet\'s tiles go one under another, and sit side by side on a wide screen', async () => {
+        const tiles = () => Array.from(byTestId('ledger-metrics')!.querySelectorAll(':scope > button, :scope > div'))
+            .filter((e) => e.textContent).map((e) => styleOf(e).flex);
+        await renderIn('xx');
+        expect(styleOf(byTestId('ledger-metrics')).flexDirection).toBe('column');
+        expect(tiles()).toEqual([undefined, undefined, undefined]);
+        Object.assign(display, { width: 412, fontScale: 1 });
+        await renderIn('xx');
+        expect(styleOf(byTestId('ledger-metrics')).flexDirection).toBe('row');
+        expect(tiles()).toEqual([1, 1, 1]);
     });
 
     it('the rows that hold words side by side let them wrap rather than run past the edge', async () => {
         await renderIn('xx');
-        // Levels: the quick-action pills wrap their words inside the pill; the path card's header shares its row.
-        for (const words of ['Send Beans', 'Invite Members']) {
-            const span = spanSaying(xx(words))!;
-            expect(styleOf(span).flexShrink, words).toBe(1);
-            expect(styleOf(span.parentElement).maxWidth, words).toBe('100%');
-        }
-        expect(styleOf(spanSaying(xx('🚀 Reach {emoji} {tier}').replace('{emoji}', '🏛️').replace('{tier}', xx('Steward')))).flexShrink).toBe(1);
-        expect(styleOf(spanSaying(xx('Trust Manual'))).flexShrink).toBe(1);
-        // Wallet: Community Circulation's two rows, the transactions heading beside Export, Send Beans, Recipient receives.
-        await click(byTestId('ledger-wallet-tab'), 'Wallet');
-        expect(styleOf(spanSaying(xx('Community Circulation ⓘ'))).flexShrink).toBe(1);
-        expect(styleOf(spanSaying(xx('Community Circulation ⓘ'))!.parentElement).flexShrink).toBe(1);
-        expect(styleOf(spanSaying(xx('per month → commons pool'))).flexShrink).toBe(1);
+        // The monthly fee's name and figure, the transactions heading beside Export, Send, and what the recipient gets.
+        expect(styleOf(spanSaying(xx('Monthly fee'))).flexShrink).toBe(1);
+        expect(styleOf(spanSaying(xx('Monthly fee'))!.parentElement).flexShrink).toBe(1);
+        expect(styleOf(byTestId('ledger-circulation-fee')).flexShrink).toBe(1);
         expect(styleOf(spanSaying(xx('RECENT TRANSACTIONS'))).flexShrink).toBe(1);
+        expect(styleOf(spanSaying(xx('Send Beans'))).flexShrink).toBe(1);
         await click(byLabel(xx('Send Beans')), 'Send Beans');
         expect(styleOf(spanSaying(xx('Cancel'))).flexShrink).toBe(1);
         await click(row('Select recipient...'), 'Select recipient');
         await click(Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').startsWith('Mia')), 'Mia');
         await type(byPlaceholder('Amount'), '5');
-        expect(styleOf(spanSaying(xx('Recipient receives:'))).flexShrink).toBe(1);
+        expect(styleOf(spanSaying(xxf('{name} gets:', { name: 'Mia' }))).flexShrink).toBe(1);
         // A sheet's title wraps beside its close button; its bracket rows wrap on their own side.
         await click(byTestId('bean-sheet-open'), 'About your balance');
         const title = spanSaying(xx('Available Balance'))!;
@@ -655,37 +649,28 @@ describe('the Ledger at 320 dp with 1.3× text, in the pseudo-locale', () => {
 
     it('labels in capitals carry their own capitals: none is upper-cased by the phone', async () => {
         await renderIn('xx');
-        const levels = Array.from(host.querySelectorAll('span')).filter((s) => styleOf(s).textTransform);
-        await click(byTestId('ledger-wallet-tab'), 'Wallet');
-        const wallet = Array.from(host.querySelectorAll('span')).filter((s) => styleOf(s).textTransform);
-        expect([...levels, ...wallet].map((s) => s.textContent)).toEqual([]);
-        for (const label of ['YOUR BALANCE', 'COMMONS ⓘ', 'CREDIT LINE', 'HELD IN TRUST', 'RECENT TRANSACTIONS']) expect(text(), label).toContain(xx(label));
+        const capitalised = () => Array.from(host.querySelectorAll('span')).filter((s) => styleOf(s).textTransform).map((s) => s.textContent);
+        expect(capitalised(), 'Wallet').toEqual([]);
+        for (const label of ['YOUR BALANCE', 'RECENT TRANSACTIONS', 'PROJECT PLEDGES']) expect(text(), label).toContain(xx(label));
+        await openLevels();
+        expect(capitalised(), 'Levels').toEqual([]);
     });
 
-    it('a confirmed member\'s levels card at 320 dp with 1.3× text in the pseudo-locale', async () => {
+    it('a confirmed member\'s Wallet and Levels at 320 dp with 1.3× text in the pseudo-locale', async () => {
         ledger.balance = {
             balance_c: 0, floor_c: -100000, usableFloor_c: -100000, liveOffers: 0, activated: true, frozen: false, creditFrozen: false, knownFrozen: false, knownGrant_c: 100000,
             tier: { name: 'Newcomer', emoji: '🌱' }, tierCredit_c: 0, earnedCredit_c: 0, qualifiedValue_c: 0, avgRating: 0, reviewCount: 0, commons_c: 0,
             trustStats: { uniquePartners: 0 },
         };
         await renderIn('xx');
-        expect(bypassing()).toEqual([]);
-        expect(text()).toContain(xx('Your credit line'));
+        expect(bypassing(), 'Wallet').toEqual([]);
+        expect(byTestId('ledger-metric-credit-line')?.textContent).toBe(formatHundredths(100000, 'xx'));
+        await openLevels();
+        expect(bypassing(), 'Levels').toEqual([]);
+        expect(byTestId('level-row-resident')?.textContent).toContain(xxf('From {n} trust points. You have traded with your neighbours.', { n: formatNumber(200, undefined, 'xx') }));
+        expect(byTestId('level-row-elder')?.textContent).toContain(xxf("From {n}. Your community's highest recognition.", { n: formatNumber(1400, undefined, 'xx') }));
         expect(text()).not.toContain(xx('Floor starts at'));
-
-        const residentBtn = Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes(xx('Resident')));
-        await click(residentBtn, 'Resident');
-        expect(bypassing()).toEqual([]);
-        const residentTrust = spanSaying(xx('from {n} trust').replace('{n}', '200'))!;
-        expect(residentTrust).not.toBeNull();
-        expect(text()).not.toContain(xx('Floor starts at'));
-
-        const elderBtn = Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes(xx('Elder')));
-        await click(elderBtn, 'Elder');
-        expect(bypassing()).toEqual([]);
-        const elderTrust = spanSaying(xx('from {n} trust').replace('{n}', formatNumber(1400, undefined, 'xx')))!;
-        expect(elderTrust).not.toBeNull();
-        expect(text()).not.toContain(xx('Floor starts at'));
+        expect(text()).not.toContain(xx('Credit line'));
     });
 });
 
@@ -700,7 +685,7 @@ const frShown = (key: string): string => {
 };
 
 describe('the Ledger follows a language picked in Settings', () => {
-    const fr = { 'Send Beans': frShown('Send Beans'), 'Resident\u0004trust tier': frShown('Resident\u0004trust tier'), 'Nothing goes to the Commons while you hold {free} Beans or less.': frShown('Nothing goes to the Commons while you hold {free} Beans or less.') };
+    const fr = { 'Send Beans': frShown('Send Beans'), 'Resident\u0004trust tier': frShown('Resident\u0004trust tier'), 'None. You hold {free} Beans or less.': wordsFor('fr', catalogsFor('fr')).tn(CIRCULATION_FREE_BEANS / 100, 'None. You hold {free} Bean or less.', 'None. You hold {free} Beans or less.', { free: formatHundredths(CIRCULATION_FREE_BEANS, 'fr') }) };
     const MENU = { menuBtn: {}, menuIconWrap: {}, menuIcon: {}, menuText: {}, menuSub: {}, menuChevron: {} };
 
     it('a pick redraws it in the new language: the tier, Send Beans, the Commons line, with nothing by hand', async () => {
@@ -718,11 +703,12 @@ describe('the Ledger follows a language picked in Settings', () => {
         // Both are translated (a French that fell back to the English would prove nothing here).
         expect(fr['Send Beans']).not.toBe('Send Beans');
         expect(fr['Resident\u0004trust tier']).not.toBe('Resident');
+        expect(fr['None. You hold {free} Beans or less.']).not.toContain('None.');
         expect(text()).toContain(fr['Send Beans']);
         expect(text()).toContain(fr['Resident\u0004trust tier']);
         expect(text()).not.toContain('Send Beans');
         await click(byTestId('ledger-wallet-tab'), 'Wallet');
-        expect(text()).toContain(fr['Nothing goes to the Commons while you hold {free} Beans or less.'].replace('{free}', formatHundredths(CIRCULATION_FREE_BEANS, 'fr')));
+        expect(text()).toContain(fr['None. You hold {free} Beans or less.']);
         expect(text()).toContain('Ana');
     });
 });
@@ -730,6 +716,9 @@ describe('the Ledger follows a language picked in Settings', () => {
 describe('Send Beans reads the amount in the member\'s language (#2202)', () => {
     /** A sentence as the screen draws it in `lang`: as the phone shows it (frShown), or the English. */
     const said = (lang: 'en' | 'fr', english: string) => (lang === 'fr' ? frShown(english) : english);
+
+    /** The form's own button (its words are the amount: "Send 5 Beans"). */
+    const pressSend = () => click(byTestId('send-confirm'), 'Send');
 
     /** Opens Send Beans in `lang`, picks Mia, types `amount`; returns what sendTransfer was handed. */
     async function sendIn(lang: 'en' | 'fr', amount: string, confirm = true) {
@@ -742,8 +731,9 @@ describe('Send Beans reads the amount in the member\'s language (#2202)', () => 
         await click(Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes(said(lang, 'Select recipient...'))), 'Select recipient');
         await click(Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').startsWith('Mia')), 'Mia');
         await type(byLabel(said(lang, 'Amount to send')), amount);
-        const receives = Array.from(host.querySelectorAll('span')).find((el) => el.textContent === said(lang, 'Recipient receives:'))?.parentElement?.textContent ?? null;
-        if (confirm) await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent === said(lang, 'Confirm Transfer')), 'Confirm Transfer');
+        const gets = said(lang, '{name} gets:').replace('{name}', 'Mia');
+        const receives = Array.from(host.querySelectorAll('span')).find((el) => el.textContent === gets)?.parentElement?.textContent ?? null;
+        if (confirm) await pressSend();
         return { sent, receives };
     }
 
@@ -783,7 +773,7 @@ describe('Send Beans reads the amount in the member\'s language (#2202)', () => 
         expect(cents.sent).toEqual([]);
         expect(text()).toContain('The amount is a number of Beans above 0, to the cent.');
         await type(byLabel('Amount to send'), 'abc');
-        await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Confirm Transfer'), 'Confirm Transfer');
+        await pressSend();
         expect(text()).toContain('Enter a valid amount');
         expect(cents.sent).toEqual([]);
     });
@@ -794,7 +784,7 @@ describe('Send Beans reads the amount in the member\'s language (#2202)', () => 
         try {
             await sendIn('en', '5', false);
             vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-            await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Confirm Transfer'), 'Confirm Transfer');
+            await pressSend();
             expect(text()).toContain('✓ Sent 5 Beans to Mia');
             expect(vi.getTimerCount()).toBe(1);
 
@@ -813,14 +803,14 @@ describe('Send Beans reads the amount in the member\'s language (#2202)', () => 
         try {
             await sendIn('en', '5', false);
             vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-            await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Confirm Transfer'), 'Confirm Transfer');
+            await pressSend();
             expect(text()).toContain('✓ Sent 5 Beans to Mia');
             expect(vi.getTimerCount()).toBe(1);
 
             await click(Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes('Select recipient...')), 'Select recipient');
             await click(Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').startsWith('Mia')), 'Mia');
             await type(byLabel('Amount to send'), '3');
-            await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Confirm Transfer'), 'Confirm Transfer');
+            await pressSend();
             expect(text()).toContain('✓ Sent 3 Beans to Mia');
             expect(vi.getTimerCount()).toBe(1);
         } finally {
@@ -833,7 +823,7 @@ describe('Send Beans reads the amount in the member\'s language (#2202)', () => 
         try {
             await sendIn('en', '5', false);
             vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-            await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Confirm Transfer'), 'Confirm Transfer');
+            await pressSend();
             expect(text()).toContain('✓ Sent 5 Beans to Mia');
             expect(vi.getTimerCount()).toBe(1);
 
@@ -849,7 +839,7 @@ describe('Send Beans reads the amount in the member\'s language (#2202)', () => 
                 return answer(name, args);
             };
 
-            await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Confirm Transfer'), 'Confirm Transfer');
+            await pressSend();
             expect(vi.getTimerCount()).toBe(0);
             expect(text()).toContain('Sending...');
 
@@ -869,7 +859,7 @@ describe('Send Beans reads the amount in the member\'s language (#2202)', () => 
         try {
             await sendIn('en', '5', false);
             vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-            await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Confirm Transfer'), 'Confirm Transfer');
+            await pressSend();
             expect(text()).toContain('✓ Sent 5 Beans to Mia');
             expect(vi.getTimerCount()).toBe(1);
 
@@ -877,10 +867,10 @@ describe('Send Beans reads the amount in the member\'s language (#2202)', () => 
             expect(vi.getTimerCount()).toBe(0);
 
             await click(byLabel('Send Beans'), 'Send Beans');
-            expect(text()).toContain('Confirm Transfer');
+            expect(byTestId('send-confirm')).not.toBeNull();
 
             await act(async () => { vi.advanceTimersByTime(2000); });
-            expect(text()).toContain('Confirm Transfer');
+            expect(byTestId('send-confirm')).not.toBeNull();
         } finally {
             vi.useRealTimers();
         }
@@ -902,7 +892,7 @@ describe("the member's balance on the Ledger is whole hundredths, written as eve
 
 describe('the credit card before the member\'s own line is in (round 2 of #3134): never a credit fact from an answer that isn\'t there', () => {
     /** Words the card would say from an empty answer: the starter card's, untrue for a member with a line. */
-    const EMPTY_ANSWER_WORDS = /no credit line yet|nothing to spend|You are at zero|Your credit line opens with/i;
+    const EMPTY_ANSWER_WORDS = /no credit (line )?yet|nothing to spend|You are at zero|Your credit line opens with/i;
     /** Every word on the screen and in every screen-reader label. */
     const allSaid = () => [text(), ...Array.from(host.querySelectorAll('[aria-label]')).map((e) => e.getAttribute('aria-label') ?? '')].join('\n');
     /** The node client answers as the default, but for the calls given here. */

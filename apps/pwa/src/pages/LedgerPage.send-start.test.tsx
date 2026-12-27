@@ -150,7 +150,7 @@ describe('Send opened by Learn\'s Thank (K8)', () => {
             expect(screen.getByRole('button', { name: /\bBea\b/ })).toBeInTheDocument();
             expect(document.body.textContent).not.toContain('from a link');
             fireEvent.change(amount()!, { target: { value: '1' } });
-            await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Confirm Transfer' })); });
+            await act(async () => { fireEvent.click(screen.getByTestId('send-confirm')); });
             expect(sendTransfer).toHaveBeenCalledWith('viewer-pubkey', BEA, 100, NOTE);
         });
     });
@@ -175,11 +175,11 @@ describe('Send opened by Learn\'s Thank (K8)', () => {
         } else {
             // Today's words, as the form says them to a member who can't send Beans yet; no amount, no note, no Confirm.
             expect(locked()?.textContent).toBe(outcome === 'first-trade'
-                ? '🔒 Direct sends unlock after your first completed trade on the Marketplace, and require a positive balance.'
-                : '🔒 You can only send beans you currently hold — direct sends require a positive balance.');
+                ? 'You can send Beans after your first trade in the Market.'
+                : 'You can only send Beans you hold. You hold none right now.');
             expect(amount()).toBeNull();
             expect(memo()).toBeNull();
-            expect(screen.queryByRole('button', { name: 'Confirm Transfer' })).toBeNull();
+            expect(screen.queryByTestId('send-confirm')).toBeNull();
         }
         expect(sendTransfer).not.toHaveBeenCalled();
     });
@@ -198,7 +198,7 @@ describe('Send opened by Learn\'s Thank (K8)', () => {
         await open();
         await waitFor(() => expect(memo()?.value).toBe(THANK.note));
         fireEvent.change(amount()!, { target: { value: '5' } });
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Confirm Transfer' })); });
+        await act(async () => { fireEvent.click(screen.getByTestId('send-confirm')); });
         expect(sendTransfer).toHaveBeenCalledWith('viewer-pubkey', ADA, 500, THANK.note);
     });
 
@@ -210,7 +210,7 @@ describe('Send opened by Learn\'s Thank (K8)', () => {
         fireEvent.click(screen.getByRole('button', { name: /Ada/ }));
         fireEvent.click(await screen.findByText('Dana'));
         fireEvent.change(amount()!, { target: { value: '2' } });
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Confirm Transfer' })); });
+        await act(async () => { fireEvent.click(screen.getByTestId('send-confirm')); });
         expect(sendTransfer).toHaveBeenCalledWith('viewer-pubkey', DANA, 200, 'Ta!');
     });
 

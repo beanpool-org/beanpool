@@ -49,13 +49,17 @@ import {
     trustPointsLine,
     trustPointsToGoLine,
     youGetLine,
+    monthlyFeeLine,
+    highBalanceLine,
+    badgeWasGiven,
 } from '../money-words.js';
+import { monthlyCirculation } from '../circulation.js';
 import { CREDIT_SIGHT_WORDS } from '../credit-sight.js';
 import { parseAmount } from '../amount-input.js';
 import { dealChatLine } from '../deal-chat-lines.js';
 import { beans, formatHundredths } from '../hundredths.js';
 import { TIER_LEVELS } from '../protocol.js';
-import { setLanguage, type Catalog, type UiLang } from '../words.js';
+import { setLanguage, t, word, type Catalog, type UiLang } from '../words.js';
 
 afterEach(() => setLanguage('en'));
 
@@ -193,7 +197,7 @@ describe('levels (§2.7)', () => {
             'From 600. You trade often, with many people.',
             "From 1,400. Your community's highest recognition.",
         ]);
-        expect(TIER_LEVELS.map((l) => LEVEL_NAME_WORDS[l.name])).toEqual(TIER_LEVELS.map((l) => l.name));
+        expect(TIER_LEVELS.map((l) => t(LEVEL_NAME_WORDS[l.name]))).toEqual(TIER_LEVELS.map((l) => l.name));
         expect(LEVEL_WORDS.recognition).toBe('A level is recognition, not permission. It gives no credit.');
     });
 
@@ -422,5 +426,34 @@ describe('Home\'s month line (§2.9)', () => {
         expect(monthLine({ trades: 0, in_c: 0, out_c: 0 })).toBe('This month: no trades yet.');
         expect(monthLine({ trades: 0, in_c: 1000, out_c: 0 })).toBe('This month: 0 trades · 10 in · 0 out');
         expect(monthLine({ trades: 0, in_c: 0, out_c: 0, more: true })).toBe('This month so far: 0 trades · 0 in · 0 out');
+    });
+});
+
+describe("the Ledger's Levels and Wallet (§2.7)", () => {
+    it("asks for a level's name under the context both apps' catalogs translate it in", () => {
+        // Without the context the Ledger read "Resident" in every language: no catalog has that key alone.
+        expect(TIER_LEVELS.map((l) => LEVEL_NAME_WORDS[l.name])).toEqual([
+            word('Newcomer', 'trust tier'), word('Resident', 'trust tier'), word('Steward', 'trust tier'), word('Elder', 'trust tier'),
+        ]);
+    });
+
+    it('says what goes to the Commons this month, or why nothing does', () => {
+        expect(monthlyFeeLine(19999)).toBe('None. You hold 200 Beans or less.');
+        expect(monthlyFeeLine(20000)).toBe('None. You hold 200 Beans or less.');
+        expect(monthlyFeeLine(-4000)).toBe('None. You hold 200 Beans or less.');
+        expect(monthlyFeeLine(120000)).toBe(`${formatHundredths(monthlyCirculation(120000))} Beans a month, to the Commons`);
+    });
+
+    it('adds the plain sentence only over 1,000 Beans', () => {
+        expect(highBalanceLine(100000)).toBeNull();
+        expect(highBalanceLine(100001)).toBe('You hold more than 1,000 Beans. The monthly fee takes a bigger share here. Beans are for using.');
+        expect(highBalanceLine(Number.NaN)).toBeNull();
+    });
+
+    it('says a badge was given only when the level shown is above what the trust points read', () => {
+        expect(badgeWasGiven(1, 0)).toBe(true);
+        expect(badgeWasGiven(1, TIER_LEVELS[1]!.minCredit)).toBe(false);
+        expect(badgeWasGiven(0, 0)).toBe(false);
+        expect(badgeWasGiven(3, Number.NaN)).toBe(false);
     });
 });

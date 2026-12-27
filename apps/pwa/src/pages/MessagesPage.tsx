@@ -191,6 +191,19 @@ interface Props {
     shown?: boolean;
     /** A chat came onto the screen or left it: below 768 px App gives it the whole screen (slice CH3). */
     onChatPage?: (open: boolean) => void;
+    /** People, the third pane of the Chat tab (ChatTabPage): the pane switch shows it where this is given. */
+    onPeople?: () => void;
+    /** The Groups pane's unread count, for the switch drawn over People while this page is hidden under it. */
+    onGroupsUnread?: (count: number) => void;
+}
+
+/**
+ * The conversations the list shows. A request of the member's own with no line in it, one they cancelled or never wrote in,
+ * is no row (core isOwnEmptyRequest), as on the phone.
+ */
+function listedChats(conversations: Conversation[], me: string): Conversation[] {
+    return conversations.filter(c => ((c.unreadCount || 0) > 0 || c.createdAt)
+        && !isOwnEmptyRequest(c.request, me, !!c.lastMsgType || !!c.lastMessageAt || (c.unreadCount || 0) > 0));
 }
 
 // ⚡ Bolt: O(1) Map lookup helper for transaction seller resolution in system messages
@@ -278,7 +291,7 @@ function dealsToActChip(deals: readonly MarketplaceTransaction[], me: string): s
     return tn(n, 'Action Required ({n})', 'Action Required ({n})');
 }
 
-export function MessagesPage({ identity, openConversationId, onConversationOpened, onNavigate, onOpenProfile, frame, homeNonce, openPane, onPaneOpened, shown = true, onChatPage }: Props) {
+export function MessagesPage({ identity, openConversationId, onConversationOpened, onNavigate, onOpenProfile, frame, homeNonce, openPane, onPaneOpened, shown = true, onChatPage, onPeople, onGroupsUnread }: Props) {
     const [conversations, setConversations] = useState<Conversation[]>([]);
     // The message requests waiting for this member (lib/dm-requests.ts), as the node lists them apart from their chats;
     // null where the community has requests off (its list has no `requests`).
@@ -1092,6 +1105,9 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         setViewerUri(null); setMemberSheet(null); setReportingLine(null); if (reportingRequest) closeRequestReport(); setChatMenuOpen(false);
         setMuteDialogOpen(false); setConfirmDeleteMsg(null); setConfirmRemoveMsg(null); setActiveEmojiPickerId(null);
     });
+
+    const groupsUnread = groupsUnreadCount(listedChats(conversations, identity.publicKey));
+    useEffect(() => { onGroupsUnread?.(groupsUnread); }, [groupsUnread]);
 
     useEffect(() => {
         if (homeNonce === homeSeenRef.current) return;
@@ -4187,13 +4203,10 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         );
     }
 
-    // The rows the list shows, and the Groups chip's unread count from them. A request of the member's own with no line in
-    // it, one they cancelled or never wrote in, is no row (core isOwnEmptyRequest), as on the phone.
-    const listedConversations = conversations.filter(c => ((c.unreadCount || 0) > 0 || c.createdAt)
-        && !isOwnEmptyRequest(c.request, identity.publicKey, !!c.lastMsgType || !!c.lastMessageAt || (c.unreadCount || 0) > 0));
+    // The rows the list shows (listedChats), which the Groups chip's unread count (above) is read from.
+    const listedConversations = listedChats(conversations, identity.publicKey);
     // The chats holding a line that couldn't go, which may have failed after the member left them.
     const chatsNotDelivered = new Set(pendingChatLines.filter(l => l.state === 'failed' && l.owner === identity.publicKey).map(l => l.conversationId));
-    const groupsUnread = groupsUnreadCount(listedConversations);
     const hasGroups = listedConversations.some(isGroupLikeChat);
     const headerButtonStyle: CSSProperties = {
         padding: '0.4rem 0.75rem', borderRadius: '8px', minHeight: '36px',
@@ -4246,8 +4259,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
             {!showingRequests && (<>
             {/* The Chat tab's Chats · Forum switch where this community's forum is on (pages/ChatTabPage.tsx): the list's top only. */}
             {frame}
-            <ChatListPanes pane={activeTab === 'groups' ? 'groups' : 'messages'} groupsUnread={groupsUnread}
-                onPane={(pane) => { setActiveTab(pane); setFilterSheetOpen(false); }} />
+            <ChatListPanes pane={activeTab === 'groups' ? 'groups' : 'messages'} groupsUnread={groupsUnread} people={!!onPeople}
+                onPane={(pane) => { if (pane === 'people') onPeople?.(); else setActiveTab(pane); setFilterSheetOpen(false); }} />
             {activeTab === 'messages' ? (
                 <ChatListTools
                     query={listQuery} onQuery={setListQuery}

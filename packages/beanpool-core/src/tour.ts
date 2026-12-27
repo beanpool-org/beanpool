@@ -18,13 +18,13 @@ import { t, word, type WordKey } from './words.js';
 // ── The steps ─────────────────────────────────────────────────────────────────────────────────────────────────────
 
 export type TourApp = 'phone' | 'web';
-export type TourStepId = 'home' | 'market' | 'map' | 'talk' | 'chat' | 'people' | 'commons' | 'ledger' | 'top' | 'cards';
+export type TourStepId = 'home' | 'market' | 'map' | 'talk' | 'commons' | 'ledger' | 'top' | 'cards';
 
 export interface TourStep {
     id: TourStepId;
     /**
      * The tab the app shows for this step, in its own words: the phone's route name (`index`, `market`, `map`, `chats`,
-     * `projects`, `ledger`) or the web app's tab (`home`, `marketplace`, `map`, `projects`, `messages`, `people`, `ledger`).
+     * `projects`, `ledger`) or the web app's tab (`home`, `marketplace`, `map`, `messages`, `projects`, `ledger`).
      * The top-bar step stays on Home; the last step is Home.
      */
     tab: string;
@@ -60,11 +60,9 @@ export const TOUR_WORDS = {
     marketGlobal: word('People post things free or for swap here. Tap + ADD POST to put up your own.'),
     map: word('What\'s near you: green pins are Offers, orange are Needs, purple are events.'),
     talk: word('Messages, Groups and People live here. A chat with one person is locked end to end.'),
-    chat: word('Your messages. A chat with one person is locked end to end.'),
     // Where the forum is on, the Chat tab's top is a switch (slice T0), on both apps: the step says both sides, so it is true
     // whichever side the member left the tab on.
     chatForum: word('Chats and the Forum, switched at the top. A chat with one person is locked end to end.'),
-    people: word('Members, friends and invites.'),
     commons: word('Where your community decides things together: Decisions, events and shared enterprises.'),
     commonsGlobal: word('Where a local community decides things together. This one is an example.'),
     ledger: word('Beans count help given and received. Everyone starts at zero, and zero is a fine place to be.'),
@@ -81,27 +79,20 @@ export const TOUR_WORDS = {
  */
 export function tourSteps(app: TourApp, node: TourNodeFacts): TourStep[] {
     const g = node.global;
+    // Commons and Ledger only where they are tabs: Beans on, or global's previews.
     const moneyTabs = node.beans || (g && node.showcase === true);
-    const steps: TourStep[] = [{ id: 'home', tab: app === 'phone' ? 'index' : 'home', words: TOUR_WORDS.home }];
-    steps.push({ id: 'market', tab: app === 'phone' ? 'market' : 'marketplace', words: g ? TOUR_WORDS.marketGlobal : TOUR_WORDS.market });
+    const phone = app === 'phone';
+    // Both apps have the same six tabs in the same order (main-tabs.ts MAIN_TABS); People is a pane in Chat.
+    const steps: TourStep[] = [{ id: 'home', tab: phone ? 'index' : 'home', words: TOUR_WORDS.home }];
+    steps.push({ id: 'market', tab: phone ? 'market' : 'marketplace', words: g ? TOUR_WORDS.marketGlobal : TOUR_WORDS.market });
     steps.push({ id: 'map', tab: 'map', words: TOUR_WORDS.map });
-    const commons: TourStep = { id: 'commons', tab: 'projects', words: g ? TOUR_WORDS.commonsGlobal : TOUR_WORDS.commons };
-    const ledger: TourStep = { id: 'ledger', tab: 'ledger', words: g ? TOUR_WORDS.ledgerGlobal : TOUR_WORDS.ledger };
-    if (app === 'phone') {
-        // The phone's tabs: Home · Market · Map · Talk · Commons · Ledger.
-        steps.push({ id: 'talk', tab: 'chats', words: node.forum ? TOUR_WORDS.chatForum : TOUR_WORDS.talk });
-        if (moneyTabs) steps.push(commons, ledger);
-        steps.push({ id: 'top', tab: 'index', words: TOUR_WORDS.topPhone });
-        steps.push({ id: 'cards', tab: 'index', words: TOUR_WORDS.cards });
-    } else {
-        // The web app's: Home · Market · Map · Commons · Chat · People · Ledger.
-        if (moneyTabs) steps.push(commons);
-        steps.push({ id: 'chat', tab: 'messages', words: node.forum ? TOUR_WORDS.chatForum : TOUR_WORDS.chat });
-        steps.push({ id: 'people', tab: 'people', words: TOUR_WORDS.people });
-        if (moneyTabs) steps.push(ledger);
-        steps.push({ id: 'top', tab: 'home', words: TOUR_WORDS.topWeb });
-        steps.push({ id: 'cards', tab: 'home', words: TOUR_WORDS.cards });
+    steps.push({ id: 'talk', tab: phone ? 'chats' : 'messages', words: node.forum ? TOUR_WORDS.chatForum : TOUR_WORDS.talk });
+    if (moneyTabs) {
+        steps.push({ id: 'commons', tab: 'projects', words: g ? TOUR_WORDS.commonsGlobal : TOUR_WORDS.commons });
+        steps.push({ id: 'ledger', tab: 'ledger', words: g ? TOUR_WORDS.ledgerGlobal : TOUR_WORDS.ledger });
     }
+    steps.push({ id: 'top', tab: phone ? 'index' : 'home', words: phone ? TOUR_WORDS.topPhone : TOUR_WORDS.topWeb });
+    steps.push({ id: 'cards', tab: phone ? 'index' : 'home', words: TOUR_WORDS.cards });
     return steps;
 }
 

@@ -168,6 +168,7 @@ export * from './tools/index.js';
 export * from './home-save-search.js';
 export * from './sample-community.js';
 export * from './features.js';
+export * from './main-tabs.js';
 export * from './sky.js';
 export * from './scoped-decision.js';
 // How many days away a poll's or a vote's close is, on the reader's calendar: the one count every "closes in" line uses.

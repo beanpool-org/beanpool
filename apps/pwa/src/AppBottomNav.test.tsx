@@ -257,14 +257,16 @@ describe('App mobile bottom nav labels on a 320px phone at 1.3x text', () => {
 
         const bottomNav = screen.getByTestId('mobile-bottom-nav');
         const labels = Array.from(bottomNav.querySelectorAll<HTMLElement>('[data-nav-label]'));
-        // Home first, the Pulse folded into a card on Home (design §8, §13 Q1): seven tabs, as before.
-        expect(labels.map(l => l.textContent?.trim())).toEqual(['Home', 'Market', 'Map', 'Commons', 'Chat', 'People', 'Ledger']);
+        // Home first, the Pulse folded into a card on Home (design §8, §13 Q1): the phone's six, in its order; People is a
+        // pane of Chat.
+        expect(labels.map(l => l.textContent?.trim())).toEqual(['Home', 'Market', 'Map', 'Chat', 'Commons', 'Ledger']);
 
         for (const label of labels) {
             const button = label.closest('button') as HTMLButtonElement;
             expect(button.style.flexGrow).toBe(String(navTabWeight(label.textContent!.trim())));
             expect(button.style.flexBasis).toBe('0px');
-            expect(button.style.minWidth).toBe('0px');
+            // No narrower than a thumb's target.
+            expect(button.style.minWidth).toBe('44px');
         }
     });
 });

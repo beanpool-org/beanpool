@@ -384,9 +384,14 @@ describe.each([['a newer Android', false], ['Android 8', true]] as const)('%s', 
             }
 
             if (row !== 'reply') return;
-            for (const up of [true, false]) {
+            // A different line each time: the line sent first may still be on the fresh screen, quoting the one it answered.
+            for (const [up, answered] of [[true, words], [false, 'Yes it is']] as const) {
+                // A fresh screen for each: a group's line stays "sending" against this stand-in network, and Send waits for it.
+                act(() => root.unmount());
+                root = createRoot(host);
+                await openChat();
                 if (up) { setKeyboard(true); await wait(SETTLED_MS); } else await putAway();
-                await pick(words, row);
+                await pick(answered, row);
                 // Sent as soon as the keyboard could be back, inside the hold on the thread's place.
                 await wait(SHEET_GONE_MS + 20);
                 scrolled.length = 0;

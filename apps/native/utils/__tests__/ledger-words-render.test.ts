@@ -901,7 +901,7 @@ describe("the member's balance on the Ledger is whole hundredths, written as eve
 
 describe('the credit card before the member\'s own line is in (round 2 of #3134): never a credit fact from an answer that isn\'t there', () => {
     /** Words the card would say from an empty answer: the starter card's, untrue for a member with a line. */
-    const EMPTY_ANSWER_WORDS = /no credit line yet|nothing to spend|You are at zero|Your credit line opens with/i;
+    const EMPTY_ANSWER_WORDS = /no credit (line )?yet|nothing to spend|You are at zero|Your credit line opens with/i;
     /** Every word on the screen and in every screen-reader label. */
     const allSaid = () => [text(), ...Array.from(host.querySelectorAll('[aria-label]')).map((e) => e.getAttribute('aria-label') ?? '')].join('\n');
     /** The node client answers as the default, but for the calls given here. */

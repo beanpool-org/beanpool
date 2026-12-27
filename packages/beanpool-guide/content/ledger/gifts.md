@@ -19,8 +19,8 @@ Your trust badge does not matter.
 - Tap **Ledger**, then **Wallet**, then **Send Beans**.
 - Tap **Select recipient...**, search for their name and tap it.
 - Type the **Amount**. Add a **Memo** if you like, such as "Thanks for the tomatoes".
-- Check **Recipient receives**. Gifts have no fee, so they get it all.
-- Tap **Confirm Transfer**. On the phone you see **Sent!**; in the web app the form closes and the gift shows in your transactions.
+- Check what they get, shown under the memo. Gifts have no fee, so they get it all.
+- Tap **Send** (the button says how many Beans). On the phone you see **Sent!**; in the web app the form closes and the gift shows in your transactions.
 
 A gift cannot be taken back. Check the name before you send.
 

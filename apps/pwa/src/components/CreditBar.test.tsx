@@ -75,10 +75,10 @@ describe('the web credit card is one button, its words core\'s', () => {
         expect(onOpen).toHaveBeenCalledTimes(1);
     });
 
-    it('a newcomer sees the bar, its left half striped, "no credit line yet", and the note', () => {
+    it('a newcomer sees the bar, its left half striped, "no credit yet", and the note', () => {
         render(<CreditBar answer={{ balance_c: 0, floor_c: 0, activated: false } as CreditStandingAnswer} />);
         expect(screen.getByTestId('credit-stripes')).toBeInTheDocument();
-        expect(screen.getByText('no credit line yet')).toBeInTheDocument();
+        expect(screen.getByText('no credit yet')).toBeInTheDocument();
         expect(screen.getByTestId('credit-note').textContent).toContain('Your credit line opens with your first completed trade');
     });
 });

@@ -18,17 +18,17 @@ Under them is a bar, coloured like a rainbow:
 - the dot is where your balance is now;
 - **0**, in the middle, is **balanced**: you have given as much as you have received;
 - the left end is **your limit**: the lowest your balance can go;
-- **+200** is where the **monthly fee starts**: hold more than 200 Beans and a small monthly fee starts on the part above (see "The circulation fee");
+- **+200** is where the **fee starts**: hold more than 200 Beans and a small monthly fee starts on the part above (see "The circulation fee");
 - the thin strip under the left half is what your credit line is made of: a solid block is credit you earned by trading, an outlined block is credit someone stands behind for you;
 - a striped part is closed for now: your live Offers open it.
 
-One line under the bar names the parts, and always the whole line, for example "Credit line 500: ■ Earned by trading 0 so far · □ @Jane vouched 500". Before you have a credit line, the left half is striped and says **no credit line yet**.
+One line under the bar names the parts, and always the whole line, for example "Credit line 500: ■ Earned by trading 0 so far · □ @Jane vouched 500". Before you have a credit line, the left half is striped and says **no credit yet**.
 
 Tap the card, on the phone or the web, for **Your Beans and your credit line**, which explains each part.
 
 ## How it opens
 
-It starts at zero. It opens when you complete your first trade in the market, however small, or when a voucher vouches for you on the invite that brought you in or on your profile. Until then the card says **no credit line yet**. You can still trade with beans you hold.
+It starts at zero. It opens when you complete your first trade in the market, however small, or when a voucher vouches for you on the invite that brought you in or on your profile. Until then the card says **no credit yet**. You can still trade with beans you hold.
 
 ## Who can see it
 

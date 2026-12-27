@@ -26,8 +26,8 @@ What your trust does change is how deep your credit line can go. See "Your credi
 
 ## Where to see them
 
-- **Ledger**, then **Levels:** your badge, how much trust you have, and how much more to the next. **All levels** shows every badge. One you have not reached yet says **Next level** or **Up ahead**, with how much trust it takes: something to grow into, never something kept from you.
-- **What builds your trust:** how much you have traded, with how many people, and your rating.
+- **Ledger**, then **Levels:** your badge, your trust points, and how many more to the next level. **The four levels** shows every badge and where it starts: something to grow into, never something kept from you.
+- **What builds your trust points:** how much you have traded in the Market, with how many people, and your reviews.
 - On posts and profiles, next to each member's name.
 
 Badges do not filter the Market. On the phone and in the web app, tap **More** and turn on **New members** for posts from members who have not traded yet.

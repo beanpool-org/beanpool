@@ -304,7 +304,7 @@ describe('a switch to Russian redraws the Ledger', () => {
 
 describe('the credit card before the balance is in (round 2 of #3134): never a credit fact from an answer that isn\'t there', () => {
     /** Words the card would say from an empty answer: the starter card's, untrue for a member with a line. */
-    const EMPTY_ANSWER_WORDS = /no credit line yet|nothing to spend|You are at zero|Your credit line opens with/i;
+    const EMPTY_ANSWER_WORDS = /no credit (line )?yet|nothing to spend|You are at zero|Your credit line opens with/i;
 
     it('while the balance is being read: the card\'s shape and "Loading…", no figure, no sentence, no note', async () => {
         vi.mocked(getBalance).mockReturnValue(new Promise(() => {}) as any);

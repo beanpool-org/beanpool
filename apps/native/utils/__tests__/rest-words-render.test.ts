@@ -285,7 +285,7 @@ describe('the credit card in the pseudo-locale, and its English word for word (s
         // live Offer opens 25.
         await renderIn('xx', bar({ balance_c: 1250, floor_c: -10000, usableFloor_c: -2500, liveOffers: 1, knownGrant_c: 0, earnedCredit_c: 10000 }));
         expect(host.querySelector('[data-testid="credit-bar-label"]')!.textContent).toBe(xx('{amount} Beans').replace('{amount}', '+12.50'));
-        for (const english of ['your limit', 'balanced', 'monthly fee starts']) expect(host.textContent, english).toContain(xx(english));
+        for (const english of ['your limit', 'balanced', 'fee starts']) expect(host.textContent, english).toContain(xx(english));
         for (const old of ['sweet spot', 'fee-free', '← carry credit', 'hold credit →']) expect(host.textContent, old).not.toContain(old);
         expect(bypassing(host)).toEqual([]);
     });

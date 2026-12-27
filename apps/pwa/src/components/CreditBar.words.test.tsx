@@ -19,7 +19,7 @@ describe('the credit card in the pseudo-locale', () => {
         render(<CreditBar answer={PART_CLOSED} />);
         expect(screen.getByText(xx('your limit'))).toBeInTheDocument();
         expect(screen.getByText(xx('balanced'))).toBeInTheDocument();
-        expect(screen.getByText(xx('monthly fee starts'))).toBeInTheDocument();
+        expect(screen.getByText(xx('fee starts'))).toBeInTheDocument();
         expect(bracketed()).toBeGreaterThan(5);
         expect(bypassing(document.body, { others: ['Damo'] })).toEqual([]);
     });
@@ -27,7 +27,7 @@ describe('the credit card in the pseudo-locale', () => {
     it('with no line yet, and above 200: the same', async () => {
         await showIn('xx');
         render(<CreditBar answer={{ balance_c: 0, floor_c: 0 }} />);
-        expect(screen.getByText(xx('no credit line yet'))).toBeInTheDocument();
+        expect(screen.getByText(xx('no credit yet'))).toBeInTheDocument();
         expect(bypassing()).toEqual([]);
         cleanup();
         render(<CreditBar answer={{ balance_c: 60000, floor_c: -50000, usableFloor_c: -50000, liveOffers: 1, roomHeld_c: 50000 }} />);
@@ -42,7 +42,7 @@ describe('the credit card in English', () => {
         expect(screen.getByTestId('credit-headline').textContent).toBe('You owe 120 Beans');
         expect(screen.getByTestId('credit-sentence').textContent).toBe('You can spend 380 more: your live Offer opens 500 of your 900 credit line.');
         expect(screen.getByTestId('credit-note').textContent).toBe('🔒400 is closed for now. One more live Offer opens 800 of your 900, and 3 live Offers open all of it.');
-        for (const w of ['your limit', 'balanced', 'monthly fee starts']) expect(screen.getByText(w)).toBeInTheDocument();
+        for (const w of ['your limit', 'balanced', 'fee starts']) expect(screen.getByText(w)).toBeInTheDocument();
         const all = document.body.textContent ?? '';
         for (const old of ['sweet spot', 'fee-free', 'carry credit', 'hold credit', 'fee/mo', '🎣', 'unlocks']) expect(all).not.toContain(old);
         cleanup();

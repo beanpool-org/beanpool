@@ -43,7 +43,7 @@ You, and the people who give credit in a community with Beans: its owners, admin
 
 ## I lost my phone. Is my account gone?
 
-No, if you kept your 12-word recovery phrase. Install the app and restore your account with those 12 words. If you linked a sign-in account in Account Protection, you can also use that. Keep your 12 words somewhere safe and private. Anyone who has them can use your account.
+No, if you kept your 12-word recovery phrase. Install the app and restore your account with those 12 words. If you linked a sign-in account in **Settings**, **Your way back in**, you can also use that. Keep your 12 words somewhere safe and private. Anyone who has them can use your account.
 
 Lost your 12 words too? An admin of your community can move your account to a new phone, in person: see "Lost your phone and your 12 words" in "Getting your account back".
 

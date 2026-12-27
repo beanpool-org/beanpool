@@ -4024,6 +4024,7 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "other": "清算中（剩余 {n} 天）"
   },
+  "My key code": "我的密钥代码",
   "✓ Sent {amount} to {name}": "✓ 已向 {name} 发送 {amount}",
   "✓ Sent {amount}": "✓ 已发送 {amount}",
   "Mark as done": "标记为完成",

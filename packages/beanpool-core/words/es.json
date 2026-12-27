@@ -4239,6 +4239,7 @@
     "one": "En liquidación (queda {n} día)",
     "other": "En liquidación (quedan {n} días)"
   },
+  "My key code": "Mi código de clave",
   "✓ Sent {amount} to {name}": "✓ Envío hecho: {amount} a {name}",
   "✓ Sent {amount}": "✓ Envío hecho: {amount}",
   "Mark as done": "Marcar como hecho",

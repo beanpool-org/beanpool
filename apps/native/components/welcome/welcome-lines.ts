@@ -277,7 +277,7 @@ export function linkedNoticeWords(answer: Extract<LinkAnswer, { kind: 'linked' }
                 ? t("Your {name} sign-in is added: your account now has the usual new-account limits. {community} keeps no copies of members' accounts, so your 12 words are still your way back.", { name, community })
                 : t("Your {name} sign-in is added: your account now has the usual new-account limits. The global community keeps no copies of members' accounts, so your 12 words are still your way back.", { name });
         }
-        return t("Your {name} sign-in is added: your account now has the usual new-account limits. It couldn't keep a copy of your account right now, so for getting back in, your 12 words are still the way: Account Protection in Settings can link it again.", { name });
+        return t("Your {name} sign-in is added: your account now has the usual new-account limits. It couldn't keep a copy of your account right now, so for getting back in, your 12 words are still the way. To link it again: Settings → Your way back in.", { name });
     }
     // As utils/join-link.ts linkedAtVault: where the deposit said, else this build's place.
     if (answer.enrolment.keptAt ? answer.enrolment.keptAt === 'vault' : signInCopiesAt() === 'vault') {

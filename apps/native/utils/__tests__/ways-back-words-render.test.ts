@@ -103,7 +103,6 @@ vi.mock('../ways-back', async (importOriginal) => {
         ...real,
         listWaysBack: async () => fx.ways,
         wordsWrittenDown: async () => fx.writtenDown,
-        noteWordsWrittenDown: async () => {},
         removeVaultCopy: async (_i: unknown, provider: string) => { fx.removed.push(['vault', provider]); return { removed: true }; },
         removeCommunityCopyFrom: async (_i: unknown, c: { url: string }, provider: string) => { fx.removed.push([c.url, provider]); return { removed: false, why: 'remembered' }; },
         removeEverything: async () => { fx.removed.push('everything'); return fx.everything; },
@@ -178,7 +177,7 @@ const STRAY_REMOVE = `Remove ${STRAY_NAME}`;
 const STRAY_LINE = 'Half of a locked copy. No community on this phone holds its other half.';
 const NOT_PLACED_NAME = 'Half a copy for a community';
 const NOT_PLACED_LINE = "Half of a locked copy. This phone can't tell yet whether one of your communities holds its other half. Open this screen again later.";
-const MISSING_LINE = "The other half isn't at BeanPool's key vault, so this can't bring your account back. Account Protection can try again.";
+const MISSING_LINE = "The other half isn't at BeanPool's key vault, so this can't bring your account back. You can try again in Settings → Your way back in.";
 const PAIR_LINE = 'A locked copy your community can open with its half, after a day.';
 const ASK_BOTH = "Mullumbimby's server and BeanPool's key vault delete their halves of your copy. Your admins can no longer bring you back; your 12 words still work.";
 const ASK_COMMUNITY = "Mullumbimby's server deletes its copy of your account. Your admins can no longer bring you back; your 12 words still work.";
@@ -324,7 +323,7 @@ describe('every sentence through t(), in every state and every confirm (pseudo-l
         buttonsFit("a copy its server can't open");
         act(() => root?.unmount());
         await mount('en');
-        expect(host!.textContent).toContain("Its server can't open this copy now, so it can't bring your account back. Account Protection says what can be done. Your 12 words still work.");
+        expect(host!.textContent).toContain("Its server can't open this copy now, so it can't bring your account back. Settings → Your way back in says what can be done. Your 12 words still work.");
         expect(host!.textContent, 'kept, so never "nothing is kept"').not.toContain('Nothing is kept anywhere this phone can ask');
         expect(host!.textContent).not.toContain('Keeps no copy of your account.');
         await click(buttonNamed("Remove the copy at Mullumbimby that its server can't open"), "the copy's Remove");

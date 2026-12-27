@@ -4238,6 +4238,7 @@
     "one": "En clôture (reste {n} jour)",
     "other": "En clôture (restent {n} jours)"
   },
+  "My key code": "Mon code de clé",
   "✓ Sent {amount} to {name}": "✓ Envoi effectué : {amount} à {name}",
   "✓ Sent {amount}": "✓ Envoi effectué : {amount}",
   "Mark as done": "Marquer comme terminé",

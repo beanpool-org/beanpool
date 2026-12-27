@@ -397,7 +397,7 @@ function OpenDoor({ door, thenParam, fromParam: fromRoute }: { door: DoorNode; t
                 return;
             }
             setKey(account);
-            // The sign-in also links to the phone's account, so the phone's lock first, as Account Protection's connect asks
+            // The sign-in also links to the phone's account, so the phone's lock first, as "Your way back in"'s connect asks
             // it. A check that doesn't pass starts nothing.
             if (!account.createdHere && !(await authenticateUser(t('Confirm authentication to link a sign-in to your account.')))) return;
             const result = await signInAtDoor(provider, doorUrl, account.identity);

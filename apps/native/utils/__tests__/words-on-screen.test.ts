@@ -224,8 +224,7 @@ describe('every screen that draws the words blocks capture with them', () => {
         ["Replace this phone's account?", 'app/welcome.tsx', 'outgoingWords?.map('],
         // Recover with 12 Words and the old-words unlock type them in the one shared entry (welcome.tsx, old-words-unlock.tsx).
         ['Recover with 12 Words (typed)', 'components/RecoveryWordsEntry.tsx', 'words.map((word, i) => ('],
-        ['Account Protection', 'app/(tabs)/settings.tsx', "mnemonicWords?.split(' ').map("],
-        ['View Recovery Phrase', 'app/(tabs)/settings.tsx', 'seedWords?.map('],
+        ["Settings' \"Your way back in\"", 'components/settings/WayBackScreen.tsx', 'words.map((word, i) => ('],
         ["node-mismatch's delete", 'app/node-mismatch.tsx', 'words.map((w, i) => ('],
         ['Add your 12 words (typed)', 'components/AddWordsForm.tsx', 'boxes.map('],
         ['Check your 12 words (typed)', 'app/owner-words-check.tsx', '<TextInput'],
@@ -254,11 +253,17 @@ describe('every screen that draws the words blocks capture with them', () => {
     });
 
     it('no screen reads the words for display without blocking capture: each file that shows them holds it', () => {
-        for (const file of ['app/welcome.tsx', 'app/(tabs)/settings.tsx', 'app/node-mismatch.tsx', 'components/ForceUpdateBlock.tsx']) {
-            const src = read(file);
-            expect(src.includes('readWordsBehindLock(')).toBe(true);
-            expect(src).toContain('<NoScreenCapture>');
+        // Settings reads them and hands them to the one screen that draws them; the others do both in one file.
+        for (const [reads, draws] of [
+            ['app/welcome.tsx', 'app/welcome.tsx'], ['app/(tabs)/settings.tsx', 'components/settings/WayBackScreen.tsx'],
+            ['app/node-mismatch.tsx', 'app/node-mismatch.tsx'], ['components/ForceUpdateBlock.tsx', 'components/ForceUpdateBlock.tsx'],
+        ]) {
+            expect(read(reads).includes('readWordsBehindLock(')).toBe(true);
+            expect(read(draws)).toContain('<NoScreenCapture>');
         }
+        const settings = read('app/(tabs)/settings.tsx');
+        expect(settings, 'handed to that screen, never drawn in Settings itself').not.toMatch(/shownWords\??\.(map|join)[^]{0,80}<|<Text[^>]*>\s*\{shownWords/);
+        expect(settings).toContain('words={shownWords}');
     });
 
     it('drawn above the screens ("Update required"): held while mounted, and on Android in a window opened after the block', () => {

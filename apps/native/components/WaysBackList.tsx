@@ -40,7 +40,7 @@ export const WAYS_BACK_LINES = {
     notYetRemoved: word('Not removed yet. The app tries again each time it opens.'),
     communityUnknown: word("Didn't answer, so what it keeps can't be listed here."),
     linkSignIn: word('Link a sign-in'),
-    linkSignInLine: word('A sign-in you link is a way back again, in Account Protection.'),
+    linkSignInLine: word('A sign-in you link in Settings → Your way back in is a way back again.'),
     // The community the phone is on keeps no copies (its rule, vault rethink VR2, design §5.3): nothing is offered, and
     // what is listed was made elsewhere.
     keepsNoCopies: word("This community keeps no copies of members' accounts and doesn't use BeanPool's key vault, so no sign-in can be linked here. Your 12 words are your way back here."),
@@ -49,10 +49,10 @@ export const WAYS_BACK_LINES = {
     admins: word("Your community's admins"),
     adminsLine: word('A locked copy an admin can bring your account back from, when they see you in person.'),
     // One its server keeps but can't open now (its key gone, or another): listed and removable, never a way back.
-    adminsCantOpen: word("Its server can't open this copy now, so it can't bring your account back. Account Protection says what can be done. Your 12 words still work."),
+    adminsCantOpen: word("Its server can't open this copy now, so it can't bring your account back. Settings → Your way back in says what can be done. Your 12 words still work."),
     // The shared placement (vault rethink VR4): half at the vault, half at the community, one way back.
     adminsHalfLine: word("Half of a locked copy, with the other half at BeanPool's key vault. It takes both for an admin to bring your account back, when they see you in person."),
-    adminsHalfMissing: word("The other half isn't at BeanPool's key vault, so this can't bring your account back. Account Protection can try again."),
+    adminsHalfMissing: word("The other half isn't at BeanPool's key vault, so this can't bring your account back. You can try again in Settings → Your way back in."),
     vaultHalf: word('Half a copy for {community}'),
     vaultHalfStray: word('Half a copy for another community'),
     vaultHalfLine: word('A locked copy your community can open with its half, after a day.'),

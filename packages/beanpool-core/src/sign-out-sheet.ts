@@ -36,6 +36,11 @@ export interface SignOutFacts {
      * is only remembered. Empty: none is connected. null: none was found and a keeper couldn't be asked.
      */
     signIns: readonly string[] | null;
+    /**
+     * Sign-ins whose copy is kept at another community, which the account can be brought back into (the phone's: a browser only
+     * asks its own). As real a way back, and always said with that community's name; `community` null is the global community.
+     */
+    elsewhere?: { community: string | null; signIns: readonly string[] } | null;
     /** The phone holds more than one community: signing out takes the account off it for all of them. */
     manyCommunities?: boolean;
     /** The community takes a sign-in from this member, and it would bring the account back. */
@@ -71,6 +76,8 @@ export const SIGN_OUT_WORDS = {
     backWithSignIn: word('To come back, sign in with {signIn}.'),
     backWithBoth: word('To come back, use your 12 words or sign in with {signIn}.'),
     either: word('{items} or {last}'),
+    backElsewhere: word('To get back into {community}, sign in with {signIn}.'),
+    globalCommunity: word('the global community'),
 
     keepWordsTitle: word('Keep your 12 words first'),
     keepWords: word("Your 12 words are the only way back into your account, and you haven't said you've kept them."),
@@ -117,18 +124,29 @@ function anyOf(names: readonly string[]): string {
     return names.length === 1 ? names[0] : t(W.either, { items: names.slice(0, -1).join(', '), last: names[names.length - 1] });
 }
 
+const named = (names: readonly string[] | null | undefined): string[] => (names ?? []).filter((name) => name.trim() !== '');
+
+/** Where the only sign-in that brings the account back is another community's: the sentence that names it. Else null. */
+export function signInElsewhereLine(f: Pick<SignOutFacts, 'signIns' | 'elsewhere'>): string | null {
+    const away = named(f.elsewhere?.signIns);
+    if (away.length === 0 || named(f.signIns).length > 0) return null;
+    return t(W.backElsewhere, { community: f.elsewhere?.community?.trim() || t(W.globalCommunity), signIn: anyOf(away) });
+}
+
 /** The sheet for what is known now. */
 export function signOutSheet(f: SignOutFacts): SignOutSheet {
-    const signIns = (f.signIns ?? []).filter((name) => name.trim() !== '');
+    const signIns = named(f.signIns);
+    const elsewhere = signInElsewhereLine(f);
     const wordsHere = f.wordsHere === true;
 
-    if (wayBackKept({ saidKept: f.saidKept, signIn: signIns.length > 0 })) {
-        const back = signIns.length === 0 ? t(W.backWithWords)
-            : f.saidKept === true ? t(W.backWithBoth, { signIn: anyOf(signIns) }) : t(W.backWithSignIn, { signIn: anyOf(signIns) });
+    if (wayBackKept({ saidKept: f.saidKept, signIn: signIns.length > 0 || elsewhere !== null })) {
+        const back = signIns.length > 0
+            ? [f.saidKept === true ? t(W.backWithBoth, { signIn: anyOf(signIns) }) : t(W.backWithSignIn, { signIn: anyOf(signIns) })]
+            : [...(f.saidKept === true ? [t(W.backWithWords)] : []), ...(elsewhere ? [elsewhere] : [])];
         return {
             kind: 'ready',
             title: t(W.readyTitle[f.on]),
-            lines: [f.manyCommunities && f.on === 'phone' ? t(W.readyMany) : t(W.ready[f.on]), back],
+            lines: [f.manyCommunities && f.on === 'phone' ? t(W.readyMany) : t(W.ready[f.on]), ...back],
             buttons: [button('sign-out', t(W.signOut), 'main'), button('cancel', t(W.cancel), 'plain')],
         };
     }

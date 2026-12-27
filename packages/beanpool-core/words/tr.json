@@ -4243,6 +4243,7 @@
     "one": "Tasfiye ediliyor ({n} gün kaldı)",
     "other": "Tasfiye ediliyor ({n} gün kaldı)"
   },
+  "My key code": "Anahtar kodum",
   "✓ Sent {amount} to {name}": "✓ {name} kişisine gönderildi: {amount}",
   "✓ Sent {amount}": "✓ Gönderildi: {amount}",
   "Mark as done": "Tamamlandı olarak işaretle",

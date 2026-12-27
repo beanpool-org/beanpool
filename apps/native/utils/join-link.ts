@@ -1,6 +1,6 @@
 /**
  * Adding a sign-in later, for a member who joined the global community with 12 words (two-doors design §2.5): from
- * Safety Backup ("Add a sign-in as a second way back") and from Settings (Account Protection, and the "one way back"
+ * Safety Backup ("Add a sign-in as a second way back") and from Settings ("Your way back in", and the "one way back"
  * card, utils/one-way-back.ts).
  *
  * One sign-in, two jobs, as at the door: `POST /api/join/link/sso-nonce` then `POST /api/join/link` (apps/server
@@ -282,6 +282,6 @@ export function linkedNotice(answer: Extract<LinkAnswer, { kind: 'linked' }>, co
             : ` If you lose this phone, sign in with ${name} to get back into ${community ?? 'the global community'}.`)
         : answer.noCopies
             ? ` ${community ?? 'The global community'} keeps no copies of members' accounts, so your 12 words are still your way back.`
-            : ' It couldn\'t keep a copy of your account right now, so for getting back in, your 12 words are still the way: Account Protection in Settings can link it again.';
+            : ' It couldn\'t keep a copy of your account right now, so for getting back in, your 12 words are still the way. To link it again: Settings → Your way back in.';
     return `Your ${name} sign-in is added: your account now has the usual new-account limits.${copy}`;
 }

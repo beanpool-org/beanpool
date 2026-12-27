@@ -940,6 +940,21 @@ describe('the safety card\'s schedule (two-doors §2.5) with the account\'s dism
         expect(firstSteps(said, { interests: [], now: NOW }).lines.find(l => l.id === 'words')?.done).toBe(true);
         expect(firstSteps(said, { interests: [], now: NOW }).left).toEqual([]);
         expect(firstSteps(said, { interests: [], now: NOW }).show).toBe(false);
+        // Taken back on this phone since: to do again, whichever way the node says it (`me.wordsKept`, or the line itself).
+        for (const line of [false, true]) {
+            const back = answer({ me: { ...me, wordsKept: true }, cards: { steps: { ...lastLine, words: line } } });
+            expect(firstSteps(back, { interests: [], now: NOW, wayBack: { kind: 'nothing', saidKept: false } })).toMatchObject({ left: [{ id: 'words', done: false }], show: true });
+        }
+        // The one answer (utils/way-back-answer.ts): said on this phone → ticked before the account's own answer says so; a
+        // sign-in kept, at another community too → the words aren't the only way back, so no line, as on a covered account;
+        // not known → the line as the community has it.
+        const wayBack = (kind: 'kept' | 'nothing' | 'unknown', saidKept: boolean | null) =>
+            firstSteps(notSaid, { interests: [], now: NOW, wayBack: { kind, saidKept } }).lines.filter(l => l.id === 'words').map(l => l.done);
+        expect(wayBack('kept', true)).toEqual([true]);
+        expect(wayBack('kept', false)).toEqual([]);
+        expect(wayBack('unknown', false)).toEqual([false]);
+        expect(wayBack('nothing', false)).toEqual([false]);
+        expect(firstSteps(said, { interests: [], now: NOW, wayBack: { kind: 'unknown', saidKept: null } }).lines.find(l => l.id === 'words')?.done).toBe(true);
         // A line still open elsewhere keeps the card; the words line alone is ticked, and the count says so.
         const open = answer({ me: { ...me, wordsKept: true }, cards: { steps: steps({ words: false }) } });
         expect(firstSteps(open, { interests: [], now: NOW }).left.map(l => l.id)).not.toContain('words');

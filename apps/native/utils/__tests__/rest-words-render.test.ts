@@ -128,7 +128,18 @@ vi.mock('../one-way-back', async (importOriginal) => ({
     dismissOneWayBack: vi.fn(async () => {}),
     finishOneWayBack: vi.fn(async () => {}),
 }));
-vi.mock('../vault', () => ({ vaultSignInCopyKnown: vi.fn(async () => oneWay.vault) }));
+vi.mock('../vault', () => ({
+    hasVault: () => false, vaultCopyKnowledge: async () => 'none', vaultSignInCopyKnown: vi.fn(async () => oneWay.vault),
+    vaultStatus: async () => { throw new Error('a build without a key vault asks none'); },
+}));
+/** The communities, asked what they keep for this account: nothing, so Home's card is due (utils/way-back-answer.ts). */
+const nothingKept = async (url: unknown) => {
+    const path = new URL(String(url)).pathname;
+    if (path === '/api/recovery/shares/status') return new Response(JSON.stringify({ enrolledSso: [], generation: 1 }), { status: 200 });
+    if (path !== '/api/home') throw new TypeError('offline');
+    const me = { standing: 'member', joinedAt: '2026-11-01T00:00:00Z', wayBack: 'words', wordsKept: false };
+    return new Response(JSON.stringify({ generatedAt: '', profile: 'local', features: {}, cards: {}, layout: null, me }), { status: 200 });
+};
 // The sign-in sheet is the key sweep's.
 vi.mock('../../components/LinkSignInSheet', () => ({ LinkSignInSheet: () => null }));
 vi.mock('../../services/pillar-sync', () => ({ getLastSyncTime: async () => Date.now() - 90_000 }));
@@ -183,6 +194,8 @@ beforeEach(() => {
 afterEach(() => { act(() => root.unmount()); host.remove(); setLanguage('en'); });
 
 const settle = async (n = 8) => { for (let i = 0; i < n; i++) await act(async () => { await new Promise((r) => setTimeout(r, 0)); }); };
+/** Until something is drawn: Home's card asks its keepers first, which takes a busy machine more turns than {@link settle} gives. */
+const drawn = async () => { for (let i = 0; i < 500 && !host.textContent; i++) await act(async () => { await new Promise((r) => setTimeout(r, 10)); }); };
 async function renderIn(lang: UiLang, element: unknown) {
     await act(async () => { root.render(createElement(LanguageProvider as any, { deviceTags: ['en-US'], initial: lang }, element as any) as any); });
     await settle();
@@ -691,7 +704,7 @@ describe('the small ones in the pseudo-locale', () => {
         expect(bypassing(host)).toEqual([]);
     });
 
-    it('"one way back", in Settings: the card and, after "I still have my 12 words", the quiet line', async () => {
+    it('"one way back", in Settings: the card and, on "Your way back in", the quiet line', async () => {
         await renderIn('xx', createElement(OneWayBackCard, { place: 'settings', colors: lightColors }));
         expect(host.textContent).toContain(xx(ONE_WAY_BACK_LINES.body));
         expect(byLabel(xx(ONE_WAY_BACK_LINES.body))).not.toBeNull();
@@ -701,14 +714,16 @@ describe('the small ones in the pseudo-locale', () => {
         act(() => root.unmount());
         root = createRoot(host);
         oneWay.record = { ...oneWay.record, done: 'checked' };
-        await renderIn('xx', createElement(OneWayBackCard, { place: 'settings', colors: lightColors }));
+        await renderIn('xx', createElement(OneWayBackCard, { place: 'screen', colors: lightColors }));
         expect(host.textContent).toContain(xx('A sign-in can be a second way back, and it lifts the limits on new 12-words accounts.'));
         expect(bypassing(host)).toEqual([]);
     });
 
     it('a local community\'s 12-words door: the one sentence, its name for TalkBack the same, on Home with I still have my 12 words', async () => {
         oneWay.record = { url: 'https://mullum.example', joinedAt: Date.now() - 86_400_000, done: null };
+        globalThis.fetch = nothingKept as typeof fetch;
         await renderIn('xx', createElement(OneWayBackCard, { place: 'landing', colors: lightColors }));
+        await drawn();
         expect(host.textContent).toContain(xx(ONE_WAY_BACK_LINES.body));
         expect(byLabel(xx(ONE_WAY_BACK_LINES.body))).not.toBeNull();
         expect(host.textContent).toContain(xx(ONE_WAY_BACK_LINES.addSignIn));
@@ -718,7 +733,9 @@ describe('the small ones in the pseudo-locale', () => {
 
     it('back at the first Beans (B1): the fact through t(), its amount in the Beans\' own words', async () => {
         oneWay.record = { url: 'https://riverside.example', joinedAt: Date.now() - 5 * 86_400_000, dismissedAt: Date.now() - 4 * 86_400_000, beansAt: Date.now() - 60_000 };
+        globalThis.fetch = nothingKept as typeof fetch;
         await renderIn('xx', createElement(OneWayBackCard, { place: 'landing', colors: lightColors, toLose: { balance_c: 4000, holds: false } }));
+        await drawn();
         const fact = xx(WAY_BACK_WORDS.beans).replace('{amount}', xx('{n} Beans').replace('{n}', '40'));
         expect(host.textContent).toContain(fact);
         expect(byLabel(fact)).not.toBeNull();

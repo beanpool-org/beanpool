@@ -4,13 +4,13 @@
  * Where the sign-in copy is, said where it is made (vault rethink VR0, DESIGN-vault-rethink-fable.md §4.5, §7), at the
  * floor (memory product-audience-small-screens: 320dp wide, the phone's text at 1.3×), in the light and the dark
  * scheme, rendered for real: the app's own KeeperProtectionPanel and WhoCanOpen through react-native-web in headless
- * Chromium, inside a card as welcome's Safety Backup (24dp page, 24dp card) and Settings' Account Protection (20dp, 20dp)
- * draw it. Account Protection's 12 words row is settings.tsx's own heading and line, drawn here from the same t() keys
- * and styles: the Settings screen itself can't be mounted outside the app (utils/__tests__/settings-words-render.test.ts
- * renders it, and holds the order and the words).
+ * Chromium, inside a card as welcome's Safety Backup (24dp page, 24dp card) and Settings' "Your way back in" (20dp, 20dp)
+ * draw it. "Your way back in" is the app's own components/settings/WayBackScreen.tsx (AS4) with the panel in its place; the
+ * Settings screen around it can't be mounted outside the app (utils/__tests__/settings-words-render.test.ts renders it, and
+ * holds what each tap does). Where it draws the 12 words, they are one made-up filler twelve times, never a real set.
  *
  * States, each closed and with "Who can open it" opened: Safety Backup after an invite (no sign-in yet), after the
- * global door with a sign-in (covered), Account Protection with no sign-in and with Google connected, a phone with no
+ * global door with a sign-in (covered), Your way back in with no sign-in and with Google connected, a phone with no
  * 12 words, and a build without a vault (Safety Backup after an invite, as it always read).
  *
  * And "Where your account can be brought back from" (vault rethink VR1, §5.1): components/WaysBackList.tsx inside
@@ -21,7 +21,7 @@
  *
  * And "Your community's admins" (vault rethink VR3, §4.3, §4.5): the copy a community keeps for its admins in the list
  * above (under its community, with since when; alone, the last copy), its line in Remove everything's result, and
- * Account Protection's row (components/CommunityAdminsRow.tsx) offered, turned on just now, on since a date, and kept at a
+ * Your way back in's row (components/CommunityAdminsRow.tsx) offered, turned on just now, on since a date, and kept at a
  * community that no longer offers it.
  *
  * And the shared placement (vault rethink VR4, §4.3): the row offered, on, "Not finished", and a Remove that stopped halfway; the list with half a copy
@@ -46,6 +46,7 @@ import http from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { chromium } from 'playwright';
+import { BIP39_ENGLISH } from '@beanpool/core';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const NATIVE = path.resolve(HERE, '..');
@@ -56,6 +57,13 @@ const shotsAt = process.argv.indexOf('--shots');
 const SHOTS = shotsAt > 0 ? path.resolve(process.argv[shotsAt + 1]) : null;
 
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'ways-back-320-'));
+
+/** A sentence as its own file says it (that file loads the phone's modules, so it is read, not imported). */
+const constantOf = (file, name) => {
+    const m = new RegExp(`export const ${name} = (["'])(.*)\\1;`).exec(fs.readFileSync(path.join(NATIVE, file), 'utf8'));
+    if (!m) throw new Error(`${name} is not in ${file}`);
+    return m[2];
+};
 
 const STUBS = {
     'react-native': `
@@ -91,6 +99,7 @@ const STUBS = {
     'expo-router': `
         import React from 'react';
         export const useFocusEffect = (cb) => React.useEffect(cb, []);
+        export const useIsFocused = () => true;
         export const router = { push() {}, replace() {}, back() {} };
     `,
     'IdentityContext': `export const useIdentity = () => ({ identity: { publicKey: 'ab'.repeat(32), privateKey: 'cd'.repeat(32), callsign: 'Sam' } });`,
@@ -104,7 +113,7 @@ const STUBS = {
     `,
     'identity': `export const hasMnemonic = () => globalThis.__hasWords !== false;`,
     'SsoEnrolSheet': `export const SsoEnrolSheet = () => null;`,
-    // Account Protection's "Your community's admins" row (VR3): the community's rule, its answer about the copy (the
+    // "Your community's admins" row on Your way back in (VR3): the community's rule, its answer about the copy (the
     // page's query), the phone's lock (always yes) and the turn-on, all here; nothing is sealed or sent.
     // This phone turned it on here (the row's marker) whenever the community keeps the copy: the row then asks even where it
     // is no longer offered.
@@ -137,7 +146,22 @@ STUBS['community-recovery'] = `
         throw new Error(COMMUNITY_RECOVERY_TEXT.offHalfway);
     };
 `;
-const STUB_BASENAMES = new Set(['vault-config', 'IdentityContext', 'ThemeContext', 'node-post', 'vault-move', 'identity', 'SsoEnrolSheet', 'LocalAuth', 'copies-rule', 'community-copy', 'community-recovery']);
+// What "Your way back in" reaches beside its own drawing (WayBackScreen.tsx): the clipboard, the screenshot block and the phone's
+// lock, the kit's printer, and the two readers its shared button's file asks at sign-out. None of it runs here.
+STUBS['words-clipboard'] = `export const COPY_CLEARS_LINE = ${JSON.stringify(constantOf('utils/words-clipboard.ts', 'COPY_CLEARS_LINE'))};`;
+STUBS['words-on-screen'] = `
+    export const NO_SCREEN_LOCK_LINE = ${JSON.stringify(constantOf('utils/words-on-screen.ts', 'NO_SCREEN_LOCK_LINE'))};
+    export const holdNoScreenCapture = () => ({ answered: Promise.resolve(), release() {} });
+    export const useNoScreenLock = () => true;
+`;
+STUBS['nodes'] = `export const getSavedNodes = async () => [];`;
+STUBS['sign-out-facts'] = `export const readSignOutFacts = async () => null;`;
+// The admins' row reads itself again when the phone moves to another community: nothing moves here (the real one loads the whole app).
+STUBS['community-switch'] = `export const onCommunitySwitched = () => () => {};`;
+// The tick for the list of communities, on, as a phone that never unticked it.
+STUBS['copy-communities'] = `export const copyListsCommunities = async () => true; export const setCopyListsCommunities = async () => {};`;
+STUBS['names-list'] = `export const NAMES_COPY = {};`;
+const STUB_BASENAMES = new Set(['community-switch', 'copy-communities', 'words-clipboard', 'words-on-screen', 'nodes', 'sign-out-facts', 'names-list', 'vault-config', 'IdentityContext', 'ThemeContext', 'node-post', 'vault-move', 'identity', 'SsoEnrolSheet', 'LocalAuth', 'copies-rule', 'community-copy', 'community-recovery']);
 const stubFor = (spec) => {
     if (STUBS[spec]) return spec;
     if (!spec.startsWith('.')) return null;
@@ -150,12 +174,12 @@ fs.writeFileSync(entry, `
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { Alert, View, Text } from 'react-native';
-import { t } from '@beanpool/core';
+import { signInElsewhereLine, t } from '@beanpool/core';
 import { lightColors, darkColors } from ${JSON.stringify(path.join(NATIVE, 'constants/colors'))};
 import { RestoreMenu } from ${JSON.stringify(path.join(NATIVE, 'components/welcome/RestoreMenu'))};
 import { KeeperProtectionPanel } from ${JSON.stringify(path.join(NATIVE, 'components/KeeperProtectionPanel'))};
 import { protectionFrom } from ${JSON.stringify(path.join(NATIVE, 'utils/protection-state'))};
-import { NO_WORDS_VIEW_LINE } from ${JSON.stringify(path.join(NATIVE, 'utils/no-words-copy'))};
+import { WayBackScreen } from ${JSON.stringify(path.join(NATIVE, 'components/settings/WayBackScreen'))};
 import { WaysBackList } from ${JSON.stringify(path.join(NATIVE, 'components/WaysBackList'))};
 import { onboardingColors } from ${JSON.stringify(path.join(NATIVE, 'utils/onboarding-colors'))};
 import { VaultMoveCard } from ${JSON.stringify(path.join(NATIVE, 'components/VaultMoveCard'))};
@@ -193,21 +217,9 @@ globalThis.__copy = shared ? shared[0] : q.get('copy') === 'on' ? { kept: true, 
     : CANT_OPEN ? { kept: false, since: null, offered: globalThis.__offered, unopenable: { since: '2026-10-29T04:05:06.000Z', reason: CANT_OPEN } }
     : { kept: false, since: null, offered: globalThis.__offered };
 const protection = q.get('signin') === 'google' ? covered(['google']) : protectionFrom(null);
+// The sign-in's only copy is at another community (utils/way-back-answer.ts, elsewhere).
+const elsewhere = q.get('signin') === 'elsewhere';
 const noop = () => {};
-
-/** Account Protection's 12 words row, as settings.tsx draws it with a key vault (its heading and line). */
-const WordsRow = () => (
-    <View style={{ marginTop: 12, marginBottom: 16 }}>
-        <Text style={{ color: colors.text.heading, fontSize: 16, fontWeight: 'bold', marginBottom: 8 }}>{t('🔑 Your 12 words')}</Text>
-        <Text style={{ color: colors.text.secondary, fontSize: 13, lineHeight: 18, marginBottom: 12 }}>
-            <Text>{t('Always work, anywhere.')}</Text>{' '}
-            {hasWords ? t('On this phone: keep them private and never share them with anyone.') : NO_WORDS_VIEW_LINE}
-        </Text>
-        <View style={{ backgroundColor: colors.surface.card, borderColor: colors.border.default, borderWidth: 1, borderRadius: 12, padding: 14, alignItems: 'center' }}>
-            <Text style={{ color: colors.text.heading, fontWeight: '600', fontSize: 15 }}>👁️ {t('Show My 12 Recovery Words')}</Text>
-        </View>
-    </View>
-);
 
 /** "Where your account can be brought back from": what utils/ways-back.ts finds, in each state drawn. */
 const MULLUM = 'https://mullumbimby.beanpool.org';
@@ -367,11 +379,15 @@ const Page = () => {
     return (
         <View style={{ backgroundColor: colors.surface.page, padding: 20, paddingTop: 16 }}>
             <View style={{ backgroundColor: colors.surface.card, borderRadius: 16, padding: 20 }}>
-                <Text style={{ fontSize: 18, fontWeight: 'bold', color: colors.text.heading, marginBottom: 16 }}>{t('🛡️ Account Protection')}</Text>
-                <Text style={{ fontSize: 14, color: colors.text.secondary, marginBottom: 16, lineHeight: 20 }}>{t('This is how you get back into your account if you lose your phone.')}</Text>
-                <WordsRow />
-                <KeeperProtectionPanel colors={colors} protection={protection} hasWords={hasWords} waysBack copiesAt={copiesAt} communityName="Mullumbimby" onProtectSso={noop} onDisconnectSso={noop} />
-                {place === 'admins' && <CommunityAdminsRow communityName="Mullumbimby" />}
+                <WayBackScreen
+                    colors={colors} wordsHere={hasWords} kept={q.get('kept') === 'yes'} signedIn={q.get('signin') === 'google' || elsewhere}
+                    signInElsewhere={elsewhere ? signInElsewhereLine({ signIns: [], elsewhere: { community: 'Riverside and the Upper Valley', signIns: ['Google'] } }) : null}
+                    words={q.get('shown') === 'yes' ? Array(12).fill('mountain') : null} asking={false} copied={false} justAdded={q.get('added') === 'yes'}
+                    onShow={noop} onHide={noop} onCopy={noop} onKept={noop} onAddWords={noop} alert={null}
+                    signIn={<KeeperProtectionPanel colors={colors} protection={protection} hasWords={hasWords} rowAlone={elsewhere} waysBack={globalThis.__vault} copiesAt={copiesAt} communityName="Mullumbimby" onProtectSso={noop} onDisconnectSso={noop} />}
+                >
+                    <View>{place === 'admins' && <CommunityAdminsRow communityName="Mullumbimby" />}</View>
+                </WayBackScreen>
             </View>
         </View>
     );
@@ -488,9 +504,9 @@ try {
         ['place=backup', 'Safety Backup, after an invite, no sign-in yet'],
         ['place=backup&os=ios', 'Safety Backup, after an invite, on an iPhone'],
         ['place=backup&signin=google', 'Safety Backup, joined the global community with Google'],
-        ['place=protection', 'Account Protection, no sign-in yet'],
-        ['place=protection&signin=google', 'Account Protection, Google connected'],
-        ['place=protection&signin=google&words=none', 'Account Protection, Google connected, no 12 words on the phone'],
+        ['place=protection', 'Your way back in, no sign-in yet'],
+        ['place=protection&signin=google', 'Your way back in, Google connected'],
+        ['place=protection&signin=google&words=none', 'Your way back in, Google connected, no 12 words on the phone'],
     ];
     for (const scheme of ['light', 'dark']) {
         for (const [query, label] of CASES) {
@@ -502,9 +518,36 @@ try {
             await page.getByText(OPENERS).first().waitFor();
             await measure(`${scheme} · ${label} · Who can open it, opened`);
         }
+        // "Your way back in" (AS4) with the 12 words on the screen, kept safe or not, and once the form has just saved them.
+        for (const [query, label, shows] of [
+            ['shown=yes', 'Your way back in, the 12 words shown', "I've written them down"],
+            ['shown=yes&kept=yes&signin=google', 'Your way back in, the 12 words shown and kept safe, Google connected', 'Kept safe'],
+            ['added=yes', 'Your way back in, the 12 words just added', 'Your 12 words are on this phone again.'],
+            ['words=none', 'Your way back in, no 12 words on the phone', 'This phone has no copy of your 12 words.'],
+            ['signin=elsewhere', "Your way back in, a sign-in's copy at another community", 'To get back into Riverside and the Upper Valley, sign in with Google.'],
+            ['vault=off', 'Your way back in, a build without a key vault', 'Your sign-ins'],
+        ]) {
+            await open(`place=protection&${query}&scheme=${scheme}`);
+            await page.getByText(shows).first().waitFor();
+            // Each of the 12 words whole inside its box, whichever word it is: the widest of the list, beside each number.
+            if (query.includes('shown=yes')) {
+                const boxes = page.getByLabel(/^Word \d+: /);
+                if ((await boxes.count()) !== 12) problems.push(`${scheme} · ${label}: ${await boxes.count()} words drawn, not 12`);
+                const out = await boxes.evaluateAll((els, list) => els.flatMap((el) => {
+                    const text = el.lastElementChild;
+                    const was = text.textContent;
+                    const room = el.getBoundingClientRect().right - parseFloat(getComputedStyle(el).paddingRight);
+                    const wide = list.filter((w) => { text.textContent = w; return text.scrollWidth > text.clientWidth + 0.5 || text.getBoundingClientRect().right > room + 0.5; });
+                    text.textContent = was;
+                    return wide.map((w) => `${el.firstElementChild.textContent} ${w}`);
+                }), BIP39_ENGLISH.filter((w) => w.length >= 7));
+                if (out.length) problems.push(`${scheme} · ${label}: ${out.length} words don't fit their box, such as ${out.slice(0, 4).join(', ')}`);
+            }
+            await measure(`${scheme} · ${label}`);
+        }
         // A build without a vault: as it always read, none of VR0's row.
         await open(`place=backup&vault=off&scheme=${scheme}`);
-        await page.getByText('Sign-In Recovery Providers (1-of-N)').waitFor();
+        await page.getByText('Your sign-ins').waitFor();
         if (await page.getByText(/key vault|Iceland|A sign-in you link|Who can open it/).count()) problems.push(`${scheme} · a build without a vault: VR0's words drawn`);
         await measure(`${scheme} · Safety Backup, a build without a key vault, after an invite`);
 
@@ -533,14 +576,14 @@ try {
         }
 
         // Where members' copies go, by the community's rule (vault rethink VR2, design §5.3): the panel at Safety Backup
-        // and Account Protection under "nowhere" and "this server", the move card's reverse in Settings, Home's card for
+        // and Your way back in under "nowhere" and "this server", the move card's reverse in Settings, Home's card for
         // each change, and the ways back screen at a community that keeps none. Under "nowhere" no sign-in is offered.
         const RULE_CASES = [
             ['place=backup&copies=none', 'Safety Backup, a community that keeps no copies', /This community keeps no copies of members' accounts/],
             ['place=backup&copies=none&words=none', 'Safety Backup, a community that keeps no copies, no 12 words on the phone', /This phone has no 12 words: if you lose it/],
-            ['place=protection&copies=none', 'Account Protection, a community that keeps no copies', /This community keeps no copies of members' accounts/],
-            ['place=backup&copies=community', 'Safety Backup, a community that keeps copies itself', /Sign-In Recovery Providers/],
-            ['place=protection&copies=community&signin=google', 'Account Protection, a community that keeps copies itself, Google kept there', /You're covered on Mullumbimby/],
+            ['place=protection&copies=none', 'Your way back in, a community that keeps no copies', /This community keeps no copies of members' accounts/],
+            ['place=backup&copies=community', 'Safety Backup, a community that keeps copies itself', /Your sign-ins/],
+            ['place=protection&copies=community&signin=google', 'Your way back in, a community that keeps copies itself, Google kept there', /You're covered on Mullumbimby/],
             ['place=movecard&offer=keep-here', 'Settings, the move card, keep your Google copy with your community', /Keep your Google recovery with your community/],
             ['place=rulecard&to=community&move=yes', 'Home, the rule changed, the community keeps copies itself, Move mine', /Mullumbimby keeps members' copies itself now/],
             ['place=rulecard&to=none', 'Home, the rule changed, the community keeps no copies', /Mullumbimby keeps no copies now/],
@@ -555,19 +598,19 @@ try {
             await measure(`${scheme} · ${label}`);
         }
 
-        // "Your community's admins" (VR3): Account Protection's third row, in each of its states.
+        // "Your community's admins" (VR3): Your way back in's third row, in each of its states.
         const ADMINS_CASES = [
-            ['copy=off', "Account Protection, your community's admins, offered", /Turn on/],
-            ['copy=on', "Account Protection, your community's admins, on since a date", /On in Mullumbimby since/],
-            ['copy=on&offered=no', "Account Protection, your community's admins, kept where it is no longer offered", /no longer offers this to new members/],
+            ['copy=off', "Your way back in, your community's admins, offered", /Turn on/],
+            ['copy=on', "Your way back in, your community's admins, on since a date", /On in Mullumbimby since/],
+            ['copy=on&offered=no', "Your way back in, your community's admins, kept where it is no longer offered", /no longer offers this to new members/],
             // A copy its server keeps but can't open (#2626): never On, and what can be done.
-            ['copy=cantopen-key', "Account Protection, your community's admins, kept but its server's key is gone", /The people who run it can put that key back/],
-            ['copy=cantopen-other', "Account Protection, your community's admins, kept under another key, offered", /Turn it on again to make a copy it can open/],
-            ['copy=cantopen-other&offered=no', "Account Protection, your community's admins, kept under another key, no longer offered", /no longer makes new copies/],
+            ['copy=cantopen-key', "Your way back in, your community's admins, kept but its server's key is gone", /The people who run it can put that key back/],
+            ['copy=cantopen-other', "Your way back in, your community's admins, kept under another key, offered", /Turn it on again to make a copy it can open/],
+            ['copy=cantopen-other&offered=no', "Your way back in, your community's admins, kept under another key, no longer offered", /no longer makes new copies/],
             // The shared placement (VR4).
-            ['copy=shared-off&offered=no', "Account Protection, your community's admins, half and half, offered", /each keep half of a locked copy/],
-            ['copy=shared-on&offered=no', "Account Protection, your community's admins, half and half, on", /On in Mullumbimby since/],
-            ['copy=shared-half&offered=no', "Account Protection, your community's admins, half and half, not finished", /Not finished: tap to try again/],
+            ['copy=shared-off&offered=no', "Your way back in, your community's admins, half and half, offered", /each keep half of a locked copy/],
+            ['copy=shared-on&offered=no', "Your way back in, your community's admins, half and half, on", /On in Mullumbimby since/],
+            ['copy=shared-half&offered=no', "Your way back in, your community's admins, half and half, not finished", /Not finished: tap to try again/],
         ];
         for (const [query, label, shows] of ADMINS_CASES) {
             await open(`place=admins&${query}&scheme=${scheme}`);
@@ -577,13 +620,13 @@ try {
         await open(`place=admins&copy=off&scheme=${scheme}`);
         await page.getByRole('button', { name: 'Turn on' }).click();
         await page.getByText(/If you lose this phone, go and see one of your admins/).waitFor();
-        await measure(`${scheme} · Account Protection, your community's admins, turned on just now`);
+        await measure(`${scheme} · Your way back in, your community's admins, turned on just now`);
         // A Remove that stopped halfway (#2683 deciding pass): the longest line this row says, under "Not finished".
         await open(`place=admins&copy=shared-stops&offered=no&scheme=${scheme}`);
         await page.getByRole('button', { name: 'Remove' }).click();
         await page.getByText(/no longer keeps its half/).waitFor();
         await page.getByText(/Not finished: tap to try again/).waitFor();
-        await measure(`${scheme} · Account Protection, your community's admins, half and half, a Remove that stopped halfway`);
+        await measure(`${scheme} · Your way back in, your community's admins, half and half, a Remove that stopped halfway`);
 
         // Restore your account's five rows (VR4; S9 adds Scan from a browser).
         await open(`place=restore&scheme=${scheme}`);

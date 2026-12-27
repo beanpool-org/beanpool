@@ -2819,8 +2819,8 @@
   "Voted Yes": "A voté Oui",
   "Voted No": "A voté Non",
   "{n} keeper|{n} keepers": {
-    "one": "{n} gérant",
-    "other": "{n} gérants"
+    "one": "{n} gestionnaire",
+    "other": "{n} gestionnaires"
   },
   "The global community isn't available right now. You can still join a community with an invite.": "La communauté globale n'est pas disponible pour l'instant. Vous pouvez toujours rejoindre une communauté via une invitation.",
   "The global community isn't taking new members right now. You can still join a community with an invite.": "La communauté globale n'accepte pas de nouveaux membres pour l'instant. Vous pouvez toujours rejoindre une communauté via une invitation.",

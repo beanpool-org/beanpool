@@ -2854,8 +2854,8 @@
     "other": "{n} articles et services de référence"
   },
   "{n} keeper|{n} keepers": {
-    "one": "{n} gérant",
-    "other": "{n} gérants"
+    "one": "{n} gestionnaire",
+    "other": "{n} gestionnaires"
   },
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "one": "{n} membre trouvé (les {limit} premiers : tapez plus de lettres du nom pour affiner)",

@@ -116,7 +116,7 @@ export function PulsePreviewCard({
                     <h4
                         dir="auto"
                         className={`font-semibold text-sm sm:text-base text-nature-950 dark:text-white line-clamp-3 leading-snug mb-1.5 ${
-                            !isOptedIn ? 'line-through text-text-muted' : ''
+                            !isOptedIn ? 'line-through' : ''
                         }`}
                     >
                         {preview.title || t('Untitled Post')}

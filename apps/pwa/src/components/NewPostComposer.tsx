@@ -27,8 +27,6 @@ export function NewPostFrame({ title, hidden, onClose, onBack, footer, children 
         <div className="fixed inset-0 z-[1000] flex items-center justify-center md:bg-black/40" style={hidden ? { display: 'none' } : undefined}>
             <div
                 data-testid="map-new-post-panel"
-                role="dialog"
-                aria-label={title}
                 className="flex flex-col w-full h-full min-w-0 md:w-[30rem] md:max-w-[calc(100vw-2rem)] md:h-auto md:max-h-[90vh] bg-white dark:bg-nature-900 md:rounded-3xl md:border md:border-nature-200 md:dark:border-nature-800 shadow-soft"
                 style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
             >

@@ -326,6 +326,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // `newPostType` stands for nothing until this is true.
     const [kindPicked, setKindPicked] = useState(false);
     const categorySheet = useCategorySheet();
+    // The kind of the form Back was pressed on: the chooser shows it pressed. None on a new opening.
+    const [chooserFrom, setChooserFrom] = useState<'offer' | 'need' | 'poll' | 'event' | null>(null);
     // The pin as it was when "Drop a pin" was tapped, for the pin step's Cancel.
     const pinBeforeRef = useRef<{ lat: number; lng: number; approximate: boolean; exact: { lat: number; lng: number } | null } | null>(null);
     // Which opening of the composer this is: a send that answers after the member left it asks and opens nothing.
@@ -511,6 +513,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         if (showNewPost) { composerWasOpen.current = true; return; }
         composerSession.current += 1;
         categorySheet.hide();
+        setChooserFrom(null);
         draftTopicRef.current = null;
         // Closed with a door's question still open (D, below): the kept post goes back to wait outside the form, as it was,
         // its topic too, as the phone's Cancel leaves its draft; the next + or visit brings it back.
@@ -2895,14 +2898,10 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                     <div key={tName} className="min-w-0">
                     <button
                         type="button"
-                        aria-pressed={newPostType === tName}
                         aria-describedby={`new-post-type-line-${tName}`}
                         onClick={() => pickKind(tName)}
-                        className={`w-full py-3 rounded-xl border text-[15px] font-bold capitalize transition-all shadow-sm ${
-                            newPostType === tName
-                                ? (tName === 'offer' ? 'bg-bp-commit-fill border-bp-commit-fill text-bp-commit-on shadow-md scale-[1.02]' : tName === 'need' ? 'bg-bp-action-fill border-bp-action-fill text-bp-action-on shadow-md scale-[1.02]' : tName === 'event' ? 'bg-violet-700 border-violet-700 text-white shadow-md scale-[1.02]' : 'bg-bp-poll-fill border-bp-ink-poll text-bp-poll-on shadow-md scale-[1.02]')
-                                : 'bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-500 dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
-                        }`}
+                        aria-pressed={chooserFrom === tName}
+                        className="w-full py-3 rounded-xl border text-[15px] font-bold capitalize transition-all shadow-sm aria-pressed:ring-2 aria-pressed:ring-nature-500 bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-700 dark:text-nature-200 hover:bg-oat-50 dark:hover:bg-nature-700"
                     >
                         {tName === 'offer' ? t('🟢 Offer') : tName === 'need' ? t('🟠 Need') : tName === 'event' ? t('Event') : t('🗳️ Poll')}
                     </button>
@@ -3023,6 +3022,13 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 )}
             </div>
         );
+    }
+
+    /** From a form to the chooser, everything typed kept. */
+    function backToChooser() {
+        setValidationErrors(new Set());
+        setChooserFrom(newPostType);
+        setKindPicked(false);
     }
 
     /** The first thing missing, from the button: in view and, for the category, opened. */
@@ -3506,7 +3512,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 title={eventEdit ? t('Edit Event') : eventIsCopy ? t('Copy Event') : t('New Post')}
                 hidden={covered || pinDropMode}
                 onClose={closeNewPost}
-                onBack={kindPicked && !eventEdit && !eventIsCopy ? () => { setValidationErrors(new Set()); setKindPicked(false); } : undefined}
+                onBack={kindPicked && !eventEdit ? backToChooser : undefined}
                 footer={kindPicked && !pollWeekHolds ? renderSubmit() : undefined}
             >
                 {/* A post started earlier and kept in this browser (lib/composer-draft.ts), back in the form: the phone's
@@ -3579,6 +3585,13 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             </button>
                         ))}
                     </div>
+                )}
+                {/* A poll or an event says its kind the same way; a tap on it goes back to the chooser. */}
+                {!eventEdit && (newPostType === 'poll' || newPostType === 'event') && (
+                    <button type="button" aria-pressed onClick={backToChooser}
+                        className={`w-full min-h-[44px] mb-3 rounded-xl border text-[15px] font-bold cursor-pointer ${newPostType === 'event' ? 'bg-violet-700 border-violet-700 text-white' : 'bg-bp-poll-fill border-bp-ink-poll text-bp-poll-on'}`}>
+                        {newPostType === 'event' ? t('Event') : t('🗳️ Poll')}
+                    </button>
                 )}
                 {(newPostType === 'poll' || newPostType === 'event') && renderAudience()}
 
@@ -4130,7 +4143,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             {renderLocationPicker()}
                         </PostFieldBox>
 
-                        <PostFieldBox field="price" label={priceMarked ? undefined : upperCase(eachChosen ? perItemLines.priceForOne() : t('Price'))} required={!priceMarked}>
+                        <PostFieldBox field="price" label={priceMarked || eachChosen ? undefined : upperCase(t('Price'))} required={!priceMarked}>
                         {!priceMarked && (
                         <div className="flex flex-wrap gap-2 mb-3">
                             {/* The box, "Beans" and the unit stay together on one line; Free wraps under them where there is no room. */}

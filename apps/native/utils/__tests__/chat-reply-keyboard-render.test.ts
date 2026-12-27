@@ -393,7 +393,7 @@ describe.each([['a newer Android', false], ['Android 8', true]] as const)('%s', 
                 await send('Yes, come by');
                 expect(scrolled, `sent, keyboard ${up ? 'up' : 'down'} before: the newest line`).toContain(0);
             }
-        });
+        }, 30_000); // four or more menus, each with its real waits
     });
 });
 

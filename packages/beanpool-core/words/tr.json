@@ -3945,6 +3945,8 @@
   "Connect a sign-in": "Bir giriş bağlayın",
   "Sign out anyway": "Yine de çıkış yap",
   "Go back": "Geri dön",
+  "Block {name}": "{name} adlı kişiyi engelle",
+  "Unblock {name}": "{name} engelini kaldır",
   "Approve and hold in trust": "Onayla ve güvencede tut",
   "Cancel deal": "Takası iptal et",
   "{n} hour|{n} hours": {

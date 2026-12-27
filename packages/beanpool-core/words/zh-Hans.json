@@ -3769,6 +3769,8 @@
   "Connect a sign-in": "连接登录方式",
   "Sign out anyway": "仍要退出登录",
   "Go back": "返回",
+  "Block {name}": "屏蔽 {name}",
+  "Unblock {name}": "取消屏蔽 {name}",
   "Approve and hold in trust": "批准并暂管",
   "Cancel deal": "取消交易",
   "{n} hour|{n} hours": {

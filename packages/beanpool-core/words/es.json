@@ -3945,6 +3945,8 @@
   "Connect a sign-in": "Conectar un inicio de sesión",
   "Sign out anyway": "Cerrar sesión de todos modos",
   "Go back": "Volver",
+  "Block {name}": "Bloquear a {name}",
+  "Unblock {name}": "Desbloquear a {name}",
   "Approve and hold in trust": "Aprobar y retener en custodia",
   "Cancel deal": "Cancelar trato",
   "{n} hour|{n} hours": {

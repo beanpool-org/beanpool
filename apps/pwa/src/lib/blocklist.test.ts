@@ -335,6 +335,30 @@ describe('the block list the community keeps for the account', () => {
         expect(getPendingReports()).toEqual([]);
     });
 
+    it('a report queued while an older one of the same person is being sent again stays when that one fails, and Child safety is never replaced by another reason', async () => {
+        const report = (reason: string, age = 0) => ({ reporterPubkey: ME, targetPubkey: K1, reason, timestamp: Date.now() - age });
+        // [being sent again, queued meanwhile, the one that waits once the first has failed]
+        for (const [first, then, waits] of [
+            ['Other', 'Child safety: a', 'Child safety: a'],
+            ['Other', 'Spam or scam', 'Spam or scam'],
+            ['Child safety: a', 'Other', 'Child safety: a'],
+            ['Child safety: a', 'Child safety: b', 'Child safety: b'],
+        ]) {
+            resetBlocklistForTests();
+            queueReportForRetry(report(first, 60_000));
+            let fail!: (e: Error) => void;
+            vi.mocked(api.reportAbuse).mockImplementationOnce(() => new Promise((_, reject) => { fail = reject; }));
+            const retry = retryPendingReports();
+            queueReportForRetry(report(then));
+            fail(new Error('Network error'));
+            await retry;
+            expect(getPendingReports().map((r) => r.reason), `${first}, then ${then}`).toEqual([waits]);
+        }
+        // With nothing being sent: a later report takes an earlier one's place, but not a Child safety one's.
+        queueReportForRetry(report('Other'));
+        expect(getPendingReports().map((r) => r.reason)).toEqual(['Child safety: b']);
+    });
+
     it('once the account is known, only its own reports go: one queued here for another account is never sent from it', async () => {
         const OTHER = 'f6'.repeat(32);
         queueReportForRetry({ reporterPubkey: OTHER, targetPubkey: K1, reason: 'Theirs', timestamp: Date.now() });

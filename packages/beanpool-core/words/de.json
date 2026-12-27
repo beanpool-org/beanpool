@@ -3945,6 +3945,8 @@
   "Connect a sign-in": "Anmeldung verbinden",
   "Sign out anyway": "Trotzdem abmelden",
   "Go back": "Zurück",
+  "Block {name}": "{name} blockieren",
+  "Unblock {name}": "{name} freigeben",
   "Approve and hold in trust": "Bestätigen und treuhänderisch verwahren",
   "Cancel deal": "Deal abbrechen",
   "{n} hour|{n} hours": {

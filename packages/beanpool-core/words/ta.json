@@ -3945,6 +3945,8 @@
   "Connect a sign-in": "உள்நுழைவை இணை",
   "Sign out anyway": "இருப்பினும் வெளியேறு",
   "Go back": "பின்னே செல்",
+  "Block {name}": "{name}-ஐத் தடு",
+  "Unblock {name}": "{name}-இன் தடையை நீக்கு",
   "Approve and hold in trust": "ஒப்புதல் அளித்து நம்பிக்கையுடன் வைக்கவும்",
   "Cancel deal": "ஒப்பந்தத்தை ரத்து செய்",
   "{n} week|{n} weeks": {

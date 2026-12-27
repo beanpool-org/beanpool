@@ -3945,6 +3945,8 @@
   "Connect a sign-in": "Associer un compte de connexion",
   "Sign out anyway": "Se déconnecter quand même",
   "Go back": "Retour",
+  "Block {name}": "Bloquer {name}",
+  "Unblock {name}": "Débloquer {name}",
   "Approve and hold in trust": "Approuver et retenir en fiducie",
   "{n} hour|{n} hours": {
     "one": "{n} heure",

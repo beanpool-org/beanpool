@@ -4297,6 +4297,8 @@
   "Connect a sign-in": "Подключить вход",
   "Sign out anyway": "Всё равно выйти",
   "Go back": "Назад",
+  "Block {name}": "Заблокировать {name}",
+  "Unblock {name}": "Разблокировать {name}",
   "Approve and hold in trust": "Подтвердить и удержать",
   "Cancel deal": "Отменить сделку",
   "{n} hour|{n} hours": {

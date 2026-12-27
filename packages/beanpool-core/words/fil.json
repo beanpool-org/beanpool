@@ -3945,6 +3945,8 @@
   "Connect a sign-in": "Magkonekta ng sign-in",
   "Sign out anyway": "Mag-sign out pa rin",
   "Go back": "Bumalik",
+  "Block {name}": "I-block si {name}",
+  "Unblock {name}": "I-unblock si {name}",
   "Approve and hold in trust": "Aprubahan at hawakan sa tiwala",
   "Cancel deal": "Kanselahin ang deal",
   "{n} hour|{n} hours": {

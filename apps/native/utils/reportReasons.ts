@@ -43,6 +43,9 @@ export const REPORT_CHILD_SAFETY_CLASSIFIED_TEXT = REPORTED_WORDS.childSafetyCla
 export const REPORT_CHILD_SAFETY_CLASSIFIED_ALERTED_TEXT = REPORTED_WORDS.childSafetyClassifiedAlerted;
 export const CHILD_IN_DANGER_TEXT = REPORTED_WORDS.childInDanger;
 
+/** {@link CHILD_IN_DANGER_TEXT}, in the member's language. */
+export const childInDangerLine = (): string => t(REPORTED_WORDS.childInDanger);
+
 /** True when `reason` (as the screen sent it, words and all) was Child safety: as the server reads it, by the prefix. */
 export function pickedChildSafety(reason: string): boolean {
     return reason === CHILD_SAFETY_REASON || reason.startsWith(`${CHILD_SAFETY_REASON}:`);

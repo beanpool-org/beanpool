@@ -130,9 +130,10 @@ const net = vi.hoisted(() => ({ calls: [] as string[], answer: null as null | ((
 vi.mock('../db', async () => (await import('./net-spy-db')).dbStandIn(net.calls, (name, args) => net.answer?.(name, args)));
 const blocks = vi.hoisted(() => ({ calls: [] as unknown[][], blocked: false }));
 vi.mock('../blocklist', () => ({
-    blockUser: async (...args: unknown[]) => { blocks.calls.push(args); return true; },
+    blockAndReport: async (...args: unknown[]) => { blocks.calls.push(args); return { made: true, report: args[1] ? 'sent' : 'none' }; },
     isUserBlocked: async () => blocks.blocked,
 }));
+vi.mock('../members-lookup', () => ({ memberSeesReports: async () => null }));
 
 import { pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
 import { LanguageProvider } from '../../components/LanguageProvider';
@@ -201,12 +202,7 @@ const click = async (el: Element | null | undefined, what: string) => {
     await act(async () => { (el as HTMLElement).click(); });
     await settle(4);
 };
-const pressAlertButton = async (text: string) => {
-    const b = alerts.last.find((x) => x.text === text);
-    expect(b, `the alert's ${text}`).toBeTruthy();
-    await act(async () => { b!.onPress?.(); });
-    await settle(4);
-};
+const byTest = (id: string) => host.querySelector(`[data-testid="${id}"]`);
 const styleOf = (el: Element | null) => JSON.parse(el?.getAttribute('data-style') ?? '{}');
 
 for (const dark of [false, true]) {
@@ -240,27 +236,34 @@ for (const dark of [false, true]) {
             expect(styleOf(block!.querySelector('span')).flexShrink).toBe(1);
             expect(styleOf(block).minHeight).toBeGreaterThanOrEqual(44);
 
+            // Asked first, in the sheet every Block on the phone opens (parity slice R1): the block alone, with no report.
             await click(block, 'Block');
-            expect(alerts.said).toEqual([
-                'Block',
-                `This will instantly hide all posts, offers, and messages from ${NAME}, and notify moderation.`,
-                'Cancel', 'Block',
-            ]);
+            expect(byTest('member-sheet-block')?.textContent).toContain(`Block ${NAME}?`);
             expect(blocks.calls).toEqual([]);
-            await pressAlertButton('Block');
-            expect(blocks.calls).toHaveLength(1);
-            expect(blocks.calls[0][0]).toBe(ENT);
-            expect(blocks.calls[0][1]).toBe(ME);
-            expect(alerts.said).toContain(`${NAME} has been blocked and removed from your feed.`);
-            await pressAlertButton('OK');
+            await click(byTest('member-sheet-submit'), 'the sheet\'s Block');
+            expect(blocks.calls).toEqual([[ENT, null]]);
+            expect(byTest('member-sheet-done')?.textContent).toContain(`${NAME} is blocked.`);
+            expect(nav.backs).toBe(0);
+            await click(byTest('member-sheet-ok'), 'OK');
             expect(nav.backs).toBe(1);
+            expect(alerts.said).toEqual([]);
+        });
+
+        it('Child safety picked on that sheet goes with the block, as picked: a report of the enterprise', async () => {
+            await renderIn();
+            await click(byLabel('More options'), 'More options');
+            await click(byLabel(`Block ${NAME}`), 'Block');
+            await click(byTest('member-sheet-also'), 'Also report');
+            await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Child safety'), 'Child safety');
+            await click(byTest('member-sheet-submit'), 'Block and report');
+            expect(blocks.calls).toEqual([[ENT, { reporterPubkey: ME, reason: 'Child safety' }]]);
         });
 
         it('Cancel blocks nothing', async () => {
             await renderIn();
             await click(byLabel('More options'), 'More options');
             await click(byLabel(`Block ${NAME}`), 'Block');
-            await pressAlertButton('Cancel');
+            await click(byTest('member-sheet-cancel'), 'Cancel');
             expect(blocks.calls).toEqual([]);
             expect(nav.backs).toBe(0);
         });
@@ -299,12 +302,8 @@ describe('the "…" menu in the pseudo-locale: every word through t()', () => {
         const xx = (s: string, values: Record<string, string> = {}) => Object.entries(values).reduce((acc, [k, v]) => acc.replace(`{${k}}`, v), pseudoLocalise(s));
         await click(byLabel(xx('More options')), 'More options');
         await click(byLabel(xx('Block {name}', { name: NAME })), 'Block');
-        expect(alerts.said).toEqual([
-            xx('Block'),
-            xx('This will instantly hide all posts, offers, and messages from {name}, and notify moderation.', { name: NAME }),
-            xx('Cancel'), xx('Block'),
-        ]);
-        await pressAlertButton(xx('Block'));
-        expect(alerts.said).toContain(xx('{name} has been blocked and removed from your feed.', { name: NAME }));
+        expect(byTest('member-sheet-block')?.textContent).toContain(xx('Block {name}?', { name: NAME }));
+        await click(byTest('member-sheet-submit'), 'Block');
+        expect(byTest('member-sheet-done')?.textContent).toContain(xx('{name} is blocked. You can unblock them in Settings, under Blocked members.', { name: NAME }));
     });
 });

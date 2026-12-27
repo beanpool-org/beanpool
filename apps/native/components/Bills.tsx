@@ -304,7 +304,8 @@ export function BillSheet({ bill, me, onDone, onRefused, onClose, onMessage, onO
         if (busy) return;
         setBusy(true);
         try {
-            await blockUser(bill.billerPublicKey, me);
+            // A block alone: it reports nobody (parity slice R1). Report, beside it, is the bill's own.
+            await blockUser(bill.billerPublicKey);
         } finally {
             setBusy(false);
         }

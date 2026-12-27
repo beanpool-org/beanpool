@@ -44,7 +44,7 @@
 import { db } from '../db/db.js';
 import { getNodeRole } from './sync.js';
 import { NODE_ROLE_ACTS } from './node-roles.js';
-import { word, wordsFor, type PushNoticeKind } from '@beanpool/core';
+import { wordsFor, type PushNoticeKind } from '@beanpool/core';
 
 const { t: tr, tn: trn } = wordsFor('en');
 
@@ -61,8 +61,6 @@ const WINDOW_MS = BLOCK_NOTICE_DAYS * DAY_MS;
 const KEY = /^[0-9a-f]{64}$/;
 /** More marks than 30 days of notices can leave, a re-key's included. */
 const MARKS_MAX = 400;
-
-const TITLE = word('Blocked by several members');
 
 /** An active member here: whose block counts, and about whom a notice may go (the same rule as a role that acts). */
 const ACTIVE = (m: string) => `${m}.status = 'active' AND ${m}.is_visitor = 0`;
@@ -146,7 +144,7 @@ export function tellOwnersOfBlocks(cb: BlockNoticeCallbacks, now: number = Date.
             if (left <= 0) break;
             const to = helpers.filter(h => h !== p.pk);
             if (to.length === 0) continue;
-            const sent = cb.deliverPushNotices(to, 'SYSTEM', tr(TITLE), blockNoticeBody(p.name, p.n), { screen: 'profile', publicKey: p.pk },
+            const sent = cb.deliverPushNotices(to, 'SYSTEM', tr('Blocked by several members'), blockNoticeBody(p.name, p.n), { screen: 'profile', publicKey: p.pk },
                 'marketplace', 'owner.blocks', false, { bellOnly: true });
             if (sent.told === 0) continue;
             marks[p.pk] = new Date(now).toISOString();

@@ -359,6 +359,12 @@ describe('deals (§2.4)', () => {
             notPaidYet: 'If this post still shows here, you have not had your Beans yet.',
             channelAlerts: 'When Beans are held in trust, released or sent back',
             settingsAlerts: 'Beans held in trust, released or in dispute',
+            // A free deal holds nothing, so its step is "done", never "release".
+            markDone: 'Mark as done',
+            markDoneTick: '✅ Mark as done',
+            markDoneAsk: 'Mark this deal as done? It is free, so no Beans move.',
+            markDoneFor: 'Mark {title} as done',
+            markDoneCount: { one: 'Mark as done ({n})', other: 'Mark as done ({n})' },
         });
     });
 });

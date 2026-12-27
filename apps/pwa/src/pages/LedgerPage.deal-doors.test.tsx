@@ -66,7 +66,7 @@ describe('the Ledger opens the deals behind what is held in trust (deals S6)', (
         vi.mocked(getBalance).mockResolvedValue({ balance_c: 500, floor_c: 0, commonsBalance_c: 0, callsign: 'Visitor', tier: { name: 'Newcomer' } } as any);
     });
 
-    it('the Held in Trust total is a button, at least 44 px, that opens Your deals on In Progress', async () => {
+    it('the Held in trust total is a button, at least 44 px, that opens Your deals on In Progress', async () => {
         // Two deals held as the payer (30 + 12.50), a request (holds nothing), a deal held from the other side, and a finished one.
         const onNavigate = await wallet([
             deal('d1', LISTING, 'pending', 3000),
@@ -78,7 +78,7 @@ describe('the Ledger opens the deals behind what is held in trust (deals S6)', (
         const total = await screen.findByTestId('ledger-in-escrow');
         expect(total.tagName).toBe('BUTTON');
         expect(total).toHaveClass('min-h-[44px]');
-        expect(total).toHaveTextContent('Held in Trust');
+        expect(total).toHaveTextContent('Held in trust');
         expect(total).toHaveTextContent('42.50');
         expect(total).toHaveTextContent('Your deals in progress');
 
@@ -89,7 +89,7 @@ describe('the Ledger opens the deals behind what is held in trust (deals S6)', (
 
     it('nothing held, no total and no door', async () => {
         await wallet([deal('d1', LISTING, 'requested', 3000), deal('d2', LISTING, 'completed', 3000), deal('d3', LISTING, 'pending', 3000, { buyer: MIA, seller: ME })]);
-        await screen.findByText('Commons Pool');
+        await screen.findByTestId('ledger-tile-commons');
         expect(screen.queryByTestId('ledger-in-escrow')).not.toBeInTheDocument();
     });
 
@@ -162,7 +162,8 @@ describe('the Ledger opens the deals behind what is held in trust (deals S6)', (
         ] as any);
         await wallet([]);
         for (const name of ['Purchase in another community', 'Sent back to you: Purchase in another community', 'Another community', 'The Commons', 'Pledge to a project']) {
-            expect((await screen.findByText(name)).closest('button'), name).toBeNull();
+            // The row's own name (the Wallet's Commons tile is a button too, and says "The Commons").
+            expect((await screen.findByText(name, { selector: 'span.font-bold, p.font-bold' })).closest('button'), name).toBeNull();
         }
         expect(screen.queryByTestId('ledger-held-row')).not.toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'View Offer' })).not.toBeInTheDocument();
@@ -174,7 +175,7 @@ describe('the Ledger opens the deals behind what is held in trust (deals S6)', (
         render(<LedgerPage identity={identity} isMember={true} deals={[deal('d1', LISTING, 'pending', 3000)]} />);
         await waitFor(() => expect(getTransactions).toHaveBeenCalled());
         fireEvent.click(await screen.findByRole('button', { name: /Wallet/ }));
-        await screen.findByText('Commons Pool');
+        await screen.findByTestId('ledger-tile-commons');
         expect(screen.queryByTestId('ledger-in-escrow')).not.toBeInTheDocument();
         expect(screen.queryByTestId('ledger-held-row')).not.toBeInTheDocument();
     });

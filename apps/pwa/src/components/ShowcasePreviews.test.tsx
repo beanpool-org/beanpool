@@ -69,7 +69,7 @@ describe('preview mode asks the node for its info and nothing else, and writes n
             expect(screen.getByText(LOCAL_COMMUNITY_STRIP.header)).toBeInTheDocument();
             expect(screen.queryByText('RealMember')).toBeNull();
 
-            // Levels: Send Beans is the marker's action; then the Wallet: Send Beans and Export mine.
+            // It opens on the Wallet: Send Beans and Export mine are the marker's actions. Levels has none.
             const actions = () => screen.getAllByTestId('local-community-action');
             const press = async (name: RegExp) => {
                 fireEvent.click(screen.getByRole('button', { name }));
@@ -77,7 +77,7 @@ describe('preview mode asks the node for its info and nothing else, and writes n
                 expect(sheet).toHaveTextContent(LOCAL_COMMUNITY_SHEET.features.beans);
                 expect(sheet).toHaveTextContent(LOCAL_COMMUNITY_SHEET.common);
             };
-            expect(actions()).toHaveLength(1);
+            expect(actions()).toHaveLength(2);
             await press(/^Send Beans/);
             // Start a community opens the in-app Start screen, whose link is the node's own start link.
             fireEvent.click(screen.getByTestId('local-community-start'));
@@ -85,6 +85,8 @@ describe('preview mode asks the node for its info and nothing else, and writes n
             fireEvent.click(screen.getByRole('button', { name: 'Back' }));
             expect(screen.queryByTestId('start-community-screen')).toBeNull();
 
+            fireEvent.click(screen.getByRole('button', { name: /Levels/ }));
+            expect(screen.queryAllByTestId('local-community-action')).toHaveLength(0);
             fireEvent.click(screen.getByRole('button', { name: /Wallet/ }));
             expect(screen.getByTestId('ledger-wallet')).toBeInTheDocument();
             expect(actions()).toHaveLength(2);
@@ -102,7 +104,7 @@ describe('preview mode asks the node for its info and nothing else, and writes n
             expect(screen.queryByPlaceholderText('Amount in Beans')).toBeNull();
             expect(screen.queryByText('Select recipient...')).toBeNull();
             // The explainers stay live: the Commons pool opens its modal with the sample's pool.
-            fireEvent.click(screen.getByRole('button', { name: /Commons Pool/ }));
+            fireEvent.click(screen.getByRole('button', { name: /The Commons/ }));
 
             fireEvent.click(screen.getByTestId('local-community-strip-start'));
             expect(await screen.findByTestId('start-community-screen')).toBeInTheDocument();
@@ -290,25 +292,29 @@ describe('the Ledger in preview is the member\'s real screen, drawn from Example
     const tier = TIER_LEVELS[S.level - 1];
     const next = TIER_LEVELS[S.level];
 
-    it('Levels: the example member with their tier chip and balance, the credit bar, level 2 of 4 with the sample\'s credit line, the four tiles', () => {
+    it('Levels: the example member with their tier chip and balance, the credit bar, level 2 of 4 and the four levels', () => {
         render(<LedgerPage identity={MEMBER} preview />);
         expect(screen.getByTestId('sample-header')).toHaveTextContent(`${S.name} · ${S.member}`);
         expect(screen.getByRole('heading', { name: S.member })).toBeInTheDocument();
-        expect(screen.getAllByText(tier.name).length).toBeGreaterThanOrEqual(2);
         expect(screen.getByTestId('ledger-balance')).toHaveTextContent(`+${formatHundredths(S.balance * 100)}`);
         // The credit card, as a member's (slice R1): 0 balanced, the monthly fee's start at +200, one button.
         expect(screen.getByText('balanced')).toBeInTheDocument();
-        expect(screen.getByText('monthly fee starts')).toBeInTheDocument();
+        expect(screen.getByText('fee starts')).toBeInTheDocument();
         expect(screen.getByTestId('credit-card')).toBeInTheDocument();
         // The sample's figures are whole Beans; the screen writes them from hundredths (formatHundredths), as a node's.
-        expect(screen.getByText(`Level ${S.level} of ${S.levels} · credit line ${formatHundredths(-S.floor * 100)} Beans`)).toBeInTheDocument();
-        expect(document.body.textContent).toContain(`${formatHundredths(next.minCredit - S.trust * 100)} more trust to ${next.emoji} ${next.name}`);
-        const tiles = within(screen.getByTestId('levels-shelf')).getAllByRole('button');
-        expect(tiles.map(b => b.textContent)).toEqual(TIER_LEVELS.map((l, i) =>
-            `${l.emoji}${l.name}${i === S.level - 1 ? "You're here" : i < S.level - 1 ? 'Reached' : `${formatHundredths(l.minCredit)} trust`}`));
-        const builders = screen.getByTestId('trust-builders');
-        expect(builders).toHaveTextContent(formatHundredths(S.valueTraded * 100));
-        expect(builders).toHaveTextContent(`+${formatHundredths(S.trust * 100)} trust`);
+        fireEvent.click(screen.getByRole('button', { name: /Levels/ }));
+        // The header's chip and the level card both name it.
+        expect(screen.getAllByText(tier.name).length).toBeGreaterThanOrEqual(2);
+        expect(screen.getByTestId('ledger-level-line')).toHaveTextContent(`Level ${S.level} of ${S.levels}`);
+        expect(screen.getByTestId('ledger-trust-to-go')).toHaveTextContent(`${next.minCredit / 100 - S.trust} more to ${next.emoji} ${next.name}`);
+        const rows = within(screen.getByTestId('levels-list')).getAllByRole('listitem');
+        expect(rows).toHaveLength(TIER_LEVELS.length);
+        rows.forEach((row, i) => {
+            expect(row).toHaveTextContent(TIER_LEVELS[i].name);
+            expect(within(row).queryByText('You are here') !== null).toBe(i === S.level - 1);
+        });
+        const builders = screen.getByTestId('ledger-trust-builders');
+        expect(builders).toHaveTextContent(`${formatHundredths(S.valueTraded * 100)} Beans`);
         expect(builders).toHaveTextContent(String(S.partners));
         expect(builders).toHaveTextContent(S.rating.toFixed(1));
         expect(builders).toHaveTextContent(`${S.reviews} reviews`);
@@ -319,7 +325,7 @@ describe('the Ledger in preview is the member\'s real screen, drawn from Example
         fireEvent.click(screen.getByRole('button', { name: /Wallet/ }));
         const wallet = screen.getByTestId('ledger-wallet');
         expect(wallet).toHaveTextContent(`Credit line${formatHundredths(-S.floor * 100)}`);
-        expect(wallet).toHaveTextContent(`Commons Pool ⓘ${formatHundredths(S.pool * 100)}`);
+        expect(wallet).toHaveTextContent(`The Commons ⓘ${formatHundredths(S.pool * 100)}`);
         for (const tx of S.transactions) {
             expect(wallet).toHaveTextContent(tx.what);
             expect(wallet).toHaveTextContent(`${tx.amount < 0 ? '−' : '+'}${formatHundredths(Math.abs(tx.amount) * 100)}`);

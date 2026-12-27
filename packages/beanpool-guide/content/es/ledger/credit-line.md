@@ -19,17 +19,17 @@ Debajo hay una barra, de colores como un arcoíris:
 - el punto es donde está tu saldo ahora;
 - el **0**, en el medio, es **equilibrado**: has dado tanto como has recibido;
 - el extremo izquierdo es **tu límite**: lo más bajo que puede llegar tu saldo;
-- **+200** es donde **empieza la cuota mensual**: si tienes más de 200 frijoles, empieza una pequeña cuota mensual sobre la parte que queda por encima (consulta "La cuota de circulación");
+- **+200** es donde **empieza la cuota**: si tienes más de 200 frijoles, empieza una pequeña cuota mensual sobre la parte que queda por encima (consulta "La cuota de circulación");
 - la franja delgada bajo la mitad izquierda muestra de qué se compone tu línea de crédito: un bloque sólido es crédito que ganaste intercambiando, un bloque con contorno es crédito que alguien respalda por ti;
 - una parte rayada está cerrada por ahora: tus Ofertas activas la abren.
 
-Una línea bajo la barra nombra las partes, y siempre la línea completa, por ejemplo "Línea de crédito 500: ■ Ganado intercambiando 0 hasta ahora · □ @Jane avaló 500". Antes de tener una línea de crédito, la mitad izquierda está rayada y dice **aún sin línea de crédito**.
+Una línea bajo la barra nombra las partes, y siempre la línea completa, por ejemplo "Línea de crédito 500: ■ Ganado intercambiando 0 hasta ahora · □ @Jane avaló 500". Antes de tener una línea de crédito, la mitad izquierda está rayada y dice **sin crédito aún**.
 
 Toca la tarjeta, en el teléfono o en la web, para ver **Tus frijoles y tu línea de crédito**, que explica cada parte.
 
 ## Cómo se abre
 
-Comienza en cero. Se abre cuando completas tu primer intercambio en el mercado, por pequeño que sea, o cuando un avalista te avala en la invitación que te trajo o en tu perfil. Hasta entonces, la tarjeta dice **aún sin línea de crédito**. Aun así puedes intercambiar con los frijoles que tienes.
+Comienza en cero. Se abre cuando completas tu primer intercambio en el mercado, por pequeño que sea, o cuando un avalista te avala en la invitación que te trajo o en tu perfil. Hasta entonces, la tarjeta dice **sin crédito aún**. Aun así puedes intercambiar con los frijoles que tienes.
 
 ## Quién puede verla
 

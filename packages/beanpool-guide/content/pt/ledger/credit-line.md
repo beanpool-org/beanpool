@@ -19,17 +19,17 @@ Abaixo delas há uma barra, colorida como um arco-íris:
 - o ponto é onde seu saldo está agora;
 - o **0**, no meio, é **em equilíbrio**: você deu tanto quanto recebeu;
 - a extremidade esquerda é o **seu limite**: o valor mais baixo que seu saldo pode atingir;
-- **+200** é onde a **taxa mensal começa**: com mais de 200 feijões, uma pequena taxa mensal começa a valer sobre a parte acima disso (consulte "Taxa de circulação");
+- **+200** é onde a **começa a taxa**: com mais de 200 feijões, uma pequena começa a taxa a valer sobre a parte acima disso (consulte "Taxa de circulação");
 - a faixa fina sob a metade esquerda mostra de que é feita a sua linha de crédito: um bloco cheio é crédito que você conquistou negociando, um bloco só com contorno é crédito que alguém garante por você;
 - uma parte listrada está fechada por enquanto: suas Ofertas ativas a abrem.
 
-Uma linha sob a barra nomeia as partes, e sempre a linha inteira, por exemplo "Linha de crédito 500: ■ Conquistado negociando até agora 0 · □ @Jane recomendou 500". Antes de você ter uma linha de crédito, a metade esquerda fica listrada e diz **sem linha de crédito ainda**.
+Uma linha sob a barra nomeia as partes, e sempre a linha inteira, por exemplo "Linha de crédito 500: ■ Conquistado negociando até agora 0 · □ @Jane recomendou 500". Antes de você ter uma linha de crédito, a metade esquerda fica listrada e diz **ainda sem crédito**.
 
 Toque no cartão, no celular ou na web, para abrir **Seus feijões e sua linha de crédito**, que explica cada parte.
 
 ## Como é liberada
 
-Ela começa no zero. É liberada quando você conclui sua primeira troca no mercado, por menor que seja, ou quando um recomendador recomenda você no convite com que você entrou ou no seu perfil. Até lá, o cartão diz **sem linha de crédito ainda**. Você ainda pode negociar com os feijões que tem.
+Ela começa no zero. É liberada quando você conclui sua primeira troca no mercado, por menor que seja, ou quando um recomendador recomenda você no convite com que você entrou ou no seu perfil. Até lá, o cartão diz **ainda sem crédito**. Você ainda pode negociar com os feijões que tem.
 
 ## Quem pode ver
 

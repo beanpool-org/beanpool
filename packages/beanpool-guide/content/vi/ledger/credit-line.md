@@ -19,17 +19,17 @@ Bên dưới là một thanh có màu như cầu vồng:
 - chấm là vị trí số dư của bạn hiện tại;
 - **0**, ở giữa, là **cân bằng**: bạn đã cho đi bằng số bạn đã nhận;
 - đầu bên trái là **hạn mức của bạn**: mức thấp nhất số dư của bạn có thể xuống;
-- **+200** là nơi **bắt đầu tính phí tháng**: nếu bạn giữ hơn 200 Đậu, một khoản phí hằng tháng nhỏ sẽ bắt đầu tính trên phần vượt quá (xem "Phí lưu thông");
+- **+200** là nơi **bắt đầu tính phí**: nếu bạn giữ hơn 200 Đậu, một khoản phí hằng tháng nhỏ sẽ bắt đầu tính trên phần vượt quá (xem "Phí lưu thông");
 - dải mỏng bên dưới nửa trái là thứ tạo nên hạn mức tín dụng của bạn: khối đặc là tín dụng bạn kiếm được qua giao dịch, khối viền là tín dụng có người đứng ra bảo lãnh cho bạn;
 - phần có sọc là phần tạm đóng: các Lời đề nghị đang đăng của bạn sẽ mở nó.
 
-Một dòng dưới thanh nêu tên các phần, và luôn là toàn bộ hạn mức, ví dụ "Hạn mức tín dụng 500: ■ Kiếm được qua giao dịch 0 cho đến nay · □ @Jane đã bảo lãnh 500". Trước khi bạn có hạn mức tín dụng, nửa bên trái có sọc và ghi **chưa có hạn mức tín dụng**.
+Một dòng dưới thanh nêu tên các phần, và luôn là toàn bộ hạn mức, ví dụ "Hạn mức tín dụng 500: ■ Kiếm được qua giao dịch 0 cho đến nay · □ @Jane đã bảo lãnh 500". Trước khi bạn có hạn mức tín dụng, nửa bên trái có sọc và ghi **chưa có tín dụng**.
 
 Nhấn vào thẻ, trên điện thoại hoặc trên web, để xem **Đậu và hạn mức tín dụng của bạn**, nơi giải thích từng phần.
 
 ## Cách mở hạn mức
 
-Hạn mức bắt đầu từ số 0. Nó mở ra khi bạn hoàn thành giao dịch đầu tiên trên chợ, dù nhỏ đến đâu, hoặc khi một người bảo lãnh bảo lãnh cho bạn trên lời mời đưa bạn vào hoặc trên hồ sơ của bạn. Cho đến lúc đó, thẻ ghi **chưa có hạn mức tín dụng**. Bạn vẫn có thể giao dịch bằng số đậu bạn đang có.
+Hạn mức bắt đầu từ số 0. Nó mở ra khi bạn hoàn thành giao dịch đầu tiên trên chợ, dù nhỏ đến đâu, hoặc khi một người bảo lãnh bảo lãnh cho bạn trên lời mời đưa bạn vào hoặc trên hồ sơ của bạn. Cho đến lúc đó, thẻ ghi **chưa có tín dụng**. Bạn vẫn có thể giao dịch bằng số đậu bạn đang có.
 
 ## Ai có thể thấy hạn mức
 

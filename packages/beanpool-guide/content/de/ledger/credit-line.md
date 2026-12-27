@@ -19,17 +19,17 @@ Darunter ist eine Leiste in Regenbogenfarben:
 - der Punkt zeigt, wo dein Kontostand jetzt steht;
 - **0**, in der Mitte, ist **ausgeglichen**: Du hast so viel gegeben, wie du erhalten hast;
 - das linke Ende ist **dein Limit**: das Tiefste, bis zu dem dein Kontostand gehen kann;
-- bei **+200** steht **Monatsgebühr beginnt**: Hältst du mehr als 200 Bohnen, fällt auf den Teil darüber eine kleine Monatsgebühr an (siehe „Die Umlaufgebühr“);
+- bei **+200** steht **Gebühr beginnt**: Hältst du mehr als 200 Bohnen, fällt auf den Teil darüber eine kleine Monatsgebühr an (siehe „Die Umlaufgebühr“);
 - der dünne Streifen unter der linken Hälfte zeigt, woraus dein Kreditrahmen besteht: Ein voller Block ist Kredit, den du durch Handeln erarbeitet hast, ein umrandeter Block ist Kredit, für den jemand für dich einsteht;
 - ein gestreifter Teil ist vorerst geschlossen: Deine aktiven Angebote öffnen ihn.
 
-Eine Zeile unter der Leiste nennt die Teile und immer den ganzen Rahmen, zum Beispiel „Kreditrahmen 500: ■ Durch Handeln bisher erarbeitet 0 · □ @Jane hat mit 500 gebürgt“. Bevor du einen Kreditrahmen hast, ist die linke Hälfte gestreift und zeigt **noch kein Kreditrahmen**.
+Eine Zeile unter der Leiste nennt die Teile und immer den ganzen Rahmen, zum Beispiel „Kreditrahmen 500: ■ Durch Handeln bisher erarbeitet 0 · □ @Jane hat mit 500 gebürgt“. Bevor du einen Kreditrahmen hast, ist die linke Hälfte gestreift und zeigt **noch kein Kredit**.
 
 Tippe auf die Karte, auf dem Smartphone oder im Web, um **Deine Bohnen und dein Kreditrahmen** zu öffnen, wo jeder Teil erklärt wird.
 
 ## Wie er sich öffnet
 
-Er beginnt bei null. Er öffnet sich, sobald du deinen ersten Handel im Markt abschließt, wie klein er auch ist, oder wenn ein Bürge für dich bürgt, in der Einladung, über die du gekommen bist, oder auf deinem Profil. Bis dahin steht auf der Karte **noch kein Kreditrahmen**. Mit Bohnen, die du hältst, kannst du trotzdem handeln.
+Er beginnt bei null. Er öffnet sich, sobald du deinen ersten Handel im Markt abschließt, wie klein er auch ist, oder wenn ein Bürge für dich bürgt, in der Einladung, über die du gekommen bist, oder auf deinem Profil. Bis dahin steht auf der Karte **noch kein Kredit**. Mit Bohnen, die du hältst, kannst du trotzdem handeln.
 
 ## Wer ihn sehen kann
 

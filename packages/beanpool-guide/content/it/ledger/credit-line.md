@@ -19,17 +19,17 @@ Sotto c'è una barra, colorata come un arcobaleno:
 - il punto è dove si trova ora il tuo saldo;
 - **0**, al centro, è **in pari**: hai dato tanto quanto hai ricevuto;
 - l'estremità sinistra è **il tuo limite**: il punto più basso che il tuo saldo può toccare;
-- **+200** è dove **inizia la commissione mensile**: se hai più di 200 fagioli, sulla parte oltre inizia una piccola commissione mensile (vedi "Tassa di circolazione");
+- **+200** è dove **inizia la quota**: se hai più di 200 fagioli, sulla parte oltre inizia una piccola commissione mensile (vedi "Tassa di circolazione");
 - la sottile striscia sotto la metà sinistra mostra di cosa è fatta la tua linea di credito: un blocco pieno è credito che hai guadagnato scambiando, un blocco con il solo contorno è credito per cui qualcuno garantisce per te;
 - una parte a strisce è chiusa per ora: la aprono le tue Offerte attive.
 
-Una riga sotto la barra elenca le parti, e sempre l'intera linea, ad esempio "Linea di credito 500: ■ Guadagnati scambiando finora 0 · □ @Jane ha garantito 500". Prima di avere una linea di credito, la metà sinistra è a strisce e riporta **ancora nessuna linea di credito**.
+Una riga sotto la barra elenca le parti, e sempre l'intera linea, ad esempio "Linea di credito 500: ■ Guadagnati scambiando finora 0 · □ @Jane ha garantito 500". Prima di avere una linea di credito, la metà sinistra è a strisce e riporta **ancora niente credito**.
 
 Tocca la scheda, sul telefono o sul web, per aprire **I tuoi fagioli e la tua linea di credito**, che spiega ogni parte.
 
 ## Come si apre
 
-Parte da zero. Si apre quando completi il tuo primo scambio nel mercato, per quanto piccolo, o quando un garante garantisce per te sull'invito che ti ha portato qui o sul tuo profilo. Fino ad allora la scheda riporta **ancora nessuna linea di credito**. Puoi comunque scambiare con i fagioli che hai.
+Parte da zero. Si apre quando completi il tuo primo scambio nel mercato, per quanto piccolo, o quando un garante garantisce per te sull'invito che ti ha portato qui o sul tuo profilo. Fino ad allora la scheda riporta **ancora niente credito**. Puoi comunque scambiare con i fagioli che hai.
 
 ## Chi può vederla
 

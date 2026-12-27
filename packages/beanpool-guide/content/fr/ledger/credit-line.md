@@ -19,17 +19,17 @@ En dessous se trouve une barre aux couleurs de l'arc-en-ciel :
 - le point indique où se trouve votre solde en ce moment ;
 - **0**, au milieu, signifie **équilibré** : vous avez donné autant que vous avez reçu ;
 - l'extrémité gauche est **votre limite** : le plus bas que votre solde puisse descendre ;
-- **+200** marque le **début des frais mensuels** : détenez plus de 200 haricots et de petits frais mensuels s'appliquent à la part au-dessus (voir « Frais de circulation ») ;
+- **+200** marque le **début des frais** : détenez plus de 200 haricots et de petits frais mensuels s'appliquent à la part au-dessus (voir « Frais de circulation ») ;
 - la fine bande sous la moitié gauche montre de quoi est faite votre ligne de crédit : un bloc plein est du crédit gagné par vos échanges, un bloc en contour est du crédit dont quelqu'un se porte garant pour vous ;
 - une partie rayée est fermée pour l'instant : vos Offres actives l'ouvrent.
 
-Une ligne sous la barre nomme les parts, et toujours la ligne entière, par exemple « Ligne de crédit 500 : ■ Gagné par les échanges 0 jusqu'ici · □ @Jane a parrainé 500 ». Tant que vous n'avez pas de ligne de crédit, la moitié gauche est rayée et indique **pas encore de ligne de crédit**.
+Une ligne sous la barre nomme les parts, et toujours la ligne entière, par exemple « Ligne de crédit 500 : ■ Gagné par les échanges 0 jusqu'ici · □ @Jane a parrainé 500 ». Tant que vous n'avez pas de ligne de crédit, la moitié gauche est rayée et indique **pas de crédit**.
 
 Touchez la carte, sur le téléphone ou sur le web, pour **Vos haricots et votre ligne de crédit**, qui explique chaque partie.
 
 ## Comment elle s'ouvre
 
-Elle commence à zéro. Elle s'ouvre dès que vous concluez votre premier échange sur le marché, aussi petit soit-il, ou lorsqu'un parrain se porte garant pour vous, sur l'invitation qui vous a fait entrer ou sur votre profil. Jusque-là, la carte indique **pas encore de ligne de crédit**. Vous pouvez toujours échanger avec les haricots que vous détenez.
+Elle commence à zéro. Elle s'ouvre dès que vous concluez votre premier échange sur le marché, aussi petit soit-il, ou lorsqu'un parrain se porte garant pour vous, sur l'invitation qui vous a fait entrer ou sur votre profil. Jusque-là, la carte indique **pas de crédit**. Vous pouvez toujours échanger avec les haricots que vous détenez.
 
 ## Qui peut la voir
 

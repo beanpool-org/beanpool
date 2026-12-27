@@ -19,17 +19,17 @@ Sa ilalim ng mga ito ay may bar na may kulay ng bahaghari:
 - ang tuldok ay kung nasaan ang iyong balanse ngayon;
 - ang **0**, sa gitna, ay **patas**: nagbigay ka ng kasing dami ng natanggap mo;
 - ang kaliwang dulo ay **iyong limitasyon**: ang pinakamababang maaabot ng balanse mo;
-- ang **+200** ay kung saan **simula ng buwanang bayad**: kapag humawak ka ng higit sa 200 munggo, may maliit na buwanang bayad na magsisimula sa bahaging lampas dito (tingnan ang "Ang circulation fee");
+- ang **+200** ay kung saan **simula ng bayad**: kapag humawak ka ng higit sa 200 munggo, may maliit na buwanang bayad na magsisimula sa bahaging lampas dito (tingnan ang "Ang circulation fee");
 - ang manipis na strip sa ilalim ng kaliwang kalahati ay kung ano ang bumubuo sa iyong credit line: ang solid na bloke ay credit na kinita mo sa pakikipagkalakalan, ang bloke na may balangkas lang ay credit na may sumasagot para sa iyo;
 - ang may guhit na bahagi ay sarado muna: binubuksan ito ng mga live mong Alok.
 
-Isang linya sa ilalim ng bar ang nagpapangalan ng mga bahagi, at laging ang buong line, halimbawa "Credit line 500: ■ Kinita sa kalakalan 0 sa ngayon · □ Nagpatunay si @Jane ng 500". Bago ka magkaroon ng credit line, may guhit ang kaliwang kalahati at sinasabi nitong **wala pang credit line**.
+Isang linya sa ilalim ng bar ang nagpapangalan ng mga bahagi, at laging ang buong line, halimbawa "Credit line 500: ■ Kinita sa kalakalan 0 sa ngayon · □ Nagpatunay si @Jane ng 500". Bago ka magkaroon ng credit line, may guhit ang kaliwang kalahati at sinasabi nitong **wala pang credit**.
 
 I-tap ang card, sa telepono o sa web, para sa **Iyong munggo at iyong credit line**, na nagpapaliwanag sa bawat bahagi.
 
 ## Paano ito nagbubukas
 
-Nagsisimula ito sa zero. Nagbubukas ito kapag nakumpleto mo ang iyong unang kalakalan sa merkado, gaano man ito kaliit, o kapag nagpatunay para sa iyo ang isang tagapagpatunay sa imbitasyong nagdala sa iyo o sa iyong profile. Hanggang sa panahong iyon sinasabi ng card na **wala pang credit line**. Maaari ka pa ring makipagkalakalan gamit ang mga munggo na hawak mo.
+Nagsisimula ito sa zero. Nagbubukas ito kapag nakumpleto mo ang iyong unang kalakalan sa merkado, gaano man ito kaliit, o kapag nagpatunay para sa iyo ang isang tagapagpatunay sa imbitasyong nagdala sa iyo o sa iyong profile. Hanggang sa panahong iyon sinasabi ng card na **wala pang credit**. Maaari ka pa ring makipagkalakalan gamit ang mga munggo na hawak mo.
 
 ## Sino ang makakakita nito
 

@@ -86,7 +86,8 @@ describe('walletFigure: no balance read is never 0 Beans (owed web walk, 25 Dec 
         ['its read failed, none held', undefined, WALLET_NO_FIGURE],
         ['a figure that is no number', Number.NaN, WALLET_NO_FIGURE],
         ['read: 9.85 held', 985, '+9.85'],
-        ['read: none held', 0, '+0'],
+        // A zero wears no sign (money words §2.7): there is nothing in credit and nothing owed.
+        ['read: none held', 0, '0'],
         ['read: in credit by 1', -100, '−1'],
     ];
     for (const [name, held, want] of cases) {

@@ -19,17 +19,17 @@ Chini ya sentensi hizo kuna upau wenye rangi kama upinde wa mvua:
 - nukta ni mahali salio lako lilipo sasa;
 - **0**, katikati, ni **usawa**: umetoa kadiri ulivyopokea;
 - upande wa kushoto kabisa ni **kikomo chako**: kiwango cha chini kabisa ambacho salio lako linaweza kufika;
-- **+200** ni mahali **ada ya mwezi inaanza**: ukishikilia zaidi ya maharagwe 200, ada ndogo ya kila mwezi huanza kwenye sehemu iliyo juu yake (tazama "Ada ya mzunguko");
+- **+200** ni mahali **ada inaanza**: ukishikilia zaidi ya maharagwe 200, ada ndogo ya kila mwezi huanza kwenye sehemu iliyo juu yake (tazama "Ada ya mzunguko");
 - mstari mwembamba chini ya nusu ya kushoto unaonyesha kikomo chako cha mkopo kimeundwa na nini: kizuizi kilichojazwa ni mkopo uliojipatia kwa biashara, kizuizi chenye mstari wa nje ni mkopo ambao mtu anakudhamini kwa ajili yake;
 - sehemu yenye mistari imefungwa kwa sasa: Ofa zako zinazotumika huifungua.
 
-Mstari mmoja chini ya upau hutaja sehemu, na daima kikomo chote, kwa mfano "Kikomo cha mkopo 500: ■ Kilichopatikana kwa biashara hadi sasa 0 · □ @Jane alidhamini 500". Kabla ya kuwa na kikomo cha mkopo, nusu ya kushoto ina mistari na inasema **bado hakuna kikomo cha mkopo**.
+Mstari mmoja chini ya upau hutaja sehemu, na daima kikomo chote, kwa mfano "Kikomo cha mkopo 500: ■ Kilichopatikana kwa biashara hadi sasa 0 · □ @Jane alidhamini 500". Kabla ya kuwa na kikomo cha mkopo, nusu ya kushoto ina mistari na inasema **bado hakuna mkopo**.
 
 Gusa kadi, kwenye simu au wavuti, kwa ajili ya **Maharagwe yako na kikomo chako cha mkopo**, inayoeleza kila sehemu.
 
 ## Jinsi kinavyofunguka
 
-Huanzia sifuri. Hufunguka unapokamilisha biashara yako ya kwanza sokoni, hata iwe ndogo kiasi gani, au mdhamini anapokudhamini kwenye mwaliko uliokuleta au kwenye wasifu wako. Hadi wakati huo kadi husema **bado hakuna kikomo cha mkopo**. Bado unaweza kufanya biashara kwa maharagwe unayoshikilia.
+Huanzia sifuri. Hufunguka unapokamilisha biashara yako ya kwanza sokoni, hata iwe ndogo kiasi gani, au mdhamini anapokudhamini kwenye mwaliko uliokuleta au kwenye wasifu wako. Hadi wakati huo kadi husema **bado hakuna mkopo**. Bado unaweza kufanya biashara kwa maharagwe unayoshikilia.
 
 ## Nani anaweza kukiona
 

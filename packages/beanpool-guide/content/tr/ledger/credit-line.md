@@ -19,17 +19,17 @@ Altlarında gökkuşağı gibi renklendirilmiş bir çubuk vardır:
 - nokta, bakiyenizin şu an olduğu yerdir;
 - ortadaki **0**, **dengede** demektir: aldığınız kadar verdiniz;
 - sol uç **limitiniz**dir: bakiyenizin inebileceği en düşük nokta;
-- **+200**, **aylık ücret başlıyor** noktasıdır: 200 Fasulyeden fazlasını tutarsanız üzerindeki kısma küçük bir aylık ücret başlar ("Dolaşım ücreti" bölümüne bakın);
+- **+200**, **ücret başlar** noktasıdır: 200 Fasulyeden fazlasını tutarsanız üzerindeki kısma küçük bir aylık ücret başlar ("Dolaşım ücreti" bölümüne bakın);
 - sol yarının altındaki ince şerit kredi limitinizin neyden oluştuğunu gösterir: dolu blok takasla kazandığınız kredidir, çerçeveli blok birinin sizin için arkanızda durduğu kredidir;
 - çizgili bir kısım şimdilik kapalıdır: yayındaki Teklifleriniz onu açar.
 
-Çubuğun altındaki bir satır parçaları adlandırır ve her zaman limitin tamamını verir, örneğin "Kredi limiti 500: ■ Takasla şimdiye kadar kazanılan 0 · □ @Jane 500 kefil oldu". Kredi limitiniz olmadan önce sol yarı çizgilidir ve **henüz kredi limiti yok** yazar.
+Çubuğun altındaki bir satır parçaları adlandırır ve her zaman limitin tamamını verir, örneğin "Kredi limiti 500: ■ Takasla şimdiye kadar kazanılan 0 · □ @Jane 500 kefil oldu". Kredi limitiniz olmadan önce sol yarı çizgilidir ve **henüz kredi yok** yazar.
 
 Her bölümü açıklayan **Fasulyeleriniz ve kredi limitiniz** için telefonda ya da webde karta dokunun.
 
 ## Nasıl açılır
 
-Sıfırdan başlar. Pazarda ilk takasınızı tamamladığınızda, ne kadar küçük olursa olsun, ya da sizi içeri alan davette veya profilinizde bir kefil size kefil olduğunda açılır. O zamana kadar kart **henüz kredi limiti yok** der. Elinizde tuttuğunuz Fasulyelerle yine de takas yapabilirsiniz.
+Sıfırdan başlar. Pazarda ilk takasınızı tamamladığınızda, ne kadar küçük olursa olsun, ya da sizi içeri alan davette veya profilinizde bir kefil size kefil olduğunda açılır. O zamana kadar kart **henüz kredi yok** der. Elinizde tuttuğunuz Fasulyelerle yine de takas yapabilirsiniz.
 
 ## Kimler görebilir
 

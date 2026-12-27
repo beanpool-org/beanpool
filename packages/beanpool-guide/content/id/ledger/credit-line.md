@@ -19,17 +19,17 @@ Di bawahnya ada bilah berwarna seperti pelangi:
 - titiknya adalah posisi saldomu sekarang;
 - **0**, di tengah, berarti **seimbang**: kamu telah memberi sebanyak yang kamu terima;
 - ujung kiri adalah **batasmu**: posisi terendah yang bisa dicapai saldomu;
-- **+200** adalah tempat **biaya bulanan dimulai**: jika kamu memegang lebih dari 200 Kacang, biaya bulanan kecil mulai berlaku pada bagian di atasnya (lihat "Biaya peredaran");
+- **+200** adalah tempat **biaya mulai**: jika kamu memegang lebih dari 200 Kacang, biaya bulanan kecil mulai berlaku pada bagian di atasnya (lihat "Biaya peredaran");
 - strip tipis di bawah separuh kiri adalah isi batas kreditmu: blok penuh adalah kredit yang kamu peroleh lewat transaksi, blok berbingkai adalah kredit yang dijamin orang lain untukmu;
 - bagian bergaris-garis tertutup untuk sekarang: Penawaran aktifmu yang membukanya.
 
-Satu baris di bawah bilah menyebutkan bagian-bagiannya, dan selalu seluruh batasnya, misalnya "Batas kredit 500: ■ Diperoleh dari transaksi 0 sejauh ini · □ @Jane menjamin 500". Sebelum kamu punya batas kredit, separuh kiri bergaris-garis dan bertuliskan **belum ada batas kredit**.
+Satu baris di bawah bilah menyebutkan bagian-bagiannya, dan selalu seluruh batasnya, misalnya "Batas kredit 500: ■ Diperoleh dari transaksi 0 sejauh ini · □ @Jane menjamin 500". Sebelum kamu punya batas kredit, separuh kiri bergaris-garis dan bertuliskan **belum ada kredit**.
 
 Ketuk kartu itu, di ponsel maupun di web, untuk membuka **Kacang dan batas kredit Anda**, yang menjelaskan setiap bagiannya.
 
 ## Cara membukanya
 
-Batas kredit dimulai dari nol. Batas ini terbuka ketika kamu menyelesaikan transaksi pertamamu di pasar, sekecil apa pun, atau ketika seorang penjamin memberikan jaminan untukmu pada undangan yang membawamu masuk atau di profilmu. Sampai saat itu kartu menyatakan **belum ada batas kredit**. Kamu tetap dapat bertransaksi dengan kacang yang kamu miliki.
+Batas kredit dimulai dari nol. Batas ini terbuka ketika kamu menyelesaikan transaksi pertamamu di pasar, sekecil apa pun, atau ketika seorang penjamin memberikan jaminan untukmu pada undangan yang membawamu masuk atau di profilmu. Sampai saat itu kartu menyatakan **belum ada kredit**. Kamu tetap dapat bertransaksi dengan kacang yang kamu miliki.
 
 ## Siapa yang bisa melihatnya
 

@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 const TOLD = 'People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.';
 import {
     communityShapeLines,
-    communityShapeSummary,
+    communityShapeRow,
     isOldNodeWithoutShape,
     shapeFeaturesOf,
     COMMUNITY_SHAPE_CARD_WORDS,
@@ -54,7 +54,7 @@ describe('communityShapeCard (design §4, slice S5)', () => {
             };
             expect(communityShapeLines(f)).toEqual([
                 '**Joining:** any member can invite someone; people can ask to join',
-                '**Beans:** on — trades, credit and the Commons',
+                '**Beans:** people here trade in Beans. There is credit, and a Commons.',
                 TOLD,
                 '**Decisions:** members vote; anyone who has completed a trade, and the admins, can propose',
             ]);
@@ -69,7 +69,7 @@ describe('communityShapeCard (design §4, slice S5)', () => {
             };
             expect(communityShapeLines(f)).toEqual([
                 '**Joining:** any member can invite someone; nobody can ask to join',
-                '**Beans:** on — trades, credit and the Commons',
+                '**Beans:** people here trade in Beans. There is credit, and a Commons.',
                 TOLD,
                 '**Decisions:** members vote; anyone who has completed a trade, and the admins, can propose',
             ]);
@@ -84,7 +84,7 @@ describe('communityShapeCard (design §4, slice S5)', () => {
             };
             expect(communityShapeLines(f)).toEqual([
                 '**Joining:** only the admins invite people; people can ask to join',
-                '**Beans:** on — trades, credit and the Commons',
+                '**Beans:** people here trade in Beans. There is credit, and a Commons.',
                 TOLD,
                 '**Decisions:** members vote; anyone who has completed a trade, and the admins, can propose',
             ]);
@@ -99,7 +99,7 @@ describe('communityShapeCard (design §4, slice S5)', () => {
             };
             expect(communityShapeLines(f)).toEqual([
                 '**Joining:** only the admins invite people',
-                '**Beans:** on — trades, credit and the Commons',
+                '**Beans:** people here trade in Beans. There is credit, and a Commons.',
                 TOLD,
                 '**Decisions:** members vote; anyone who has completed a trade, and the admins, can propose',
             ]);
@@ -115,7 +115,7 @@ describe('communityShapeCard (design §4, slice S5)', () => {
             };
             expect(communityShapeLines(f)).toEqual([
                 '**Joining:** paused — no new members for now',
-                '**Beans:** on — trades, credit and the Commons',
+                '**Beans:** people here trade in Beans. There is credit, and a Commons.',
                 TOLD,
                 '**Decisions:** members vote; anyone who has completed a trade, and the admins, can propose',
             ]);
@@ -134,7 +134,7 @@ describe('communityShapeCard (design §4, slice S5)', () => {
             };
             expect(communityShapeLines(f)).toEqual([
                 '**Joining:** anyone, with 12 words or a sign-in',
-                '**Beans:** off — no prices, no credit here',
+                '**Beans:** not used here. No prices and no credit.',
                 '**Messages:** a first message from someone new waits until you accept it',
                 '**Decisions:** off — the moderators look after this community',
                 '**New accounts:** limits for their first days',
@@ -152,7 +152,7 @@ describe('communityShapeCard (design §4, slice S5)', () => {
             };
             expect(communityShapeLines(f)).toEqual([
                 '**Joining:** anyone, with a sign-in',
-                '**Beans:** off — no prices, no credit here',
+                '**Beans:** not used here. No prices and no credit.',
                 '**Decisions:** off — the moderators look after this community',
             ]);
         });
@@ -190,7 +190,7 @@ describe('communityShapeCard (design §4, slice S5)', () => {
                 decisions: true,
                 knownFloor: 100000,
             };
-            expect(communityShapeLines(f)).toContain('**Confirmed members** can owe up to 1,000 Beans (the known floor)');
+            expect(communityShapeLines(f)).toContain('**Confirmed members** get a credit line of 1,000 Beans.');
         });
 
         it('confirmed members custom known floor formatted with commas', () => {
@@ -200,12 +200,12 @@ describe('communityShapeCard (design §4, slice S5)', () => {
                 decisions: true,
                 knownFloor: 150000,
             };
-            expect(communityShapeLines(f)).toContain('**Confirmed members** can owe up to 1,500 Beans (the known floor)');
+            expect(communityShapeLines(f)).toContain('**Confirmed members** get a credit line of 1,500 Beans.');
         });
 
         it('the known floor is whole hundredths: 2550 reads 25.50', () => {
             const f: CommunityShapeFeatures = { door: 'members', beans: true, decisions: true, knownFloor: 2550 };
-            expect(communityShapeLines(f)).toContain('**Confirmed members** can owe up to 25.50 Beans (the known floor)');
+            expect(communityShapeLines(f)).toContain('**Confirmed members** get a credit line of 25.50 Beans.');
         });
 
         it('dmRequests off: messages arrive straight away', () => {
@@ -219,62 +219,23 @@ describe('communityShapeCard (design §4, slice S5)', () => {
         });
     });
 
-    describe('communityShapeSummary (Home card one-line)', () => {
-        it('an old node that says nothing returns null (no line drawn on Home)', () => {
-            expect(communityShapeSummary(null)).toBeNull();
-            expect(communityShapeSummary(undefined)).toBeNull();
-            expect(communityShapeSummary({})).toBeNull();
+    describe('communityShapeRow (Home card\'s row)', () => {
+        it('an old node that says nothing returns null (no row drawn on Home)', () => {
+            expect(communityShapeRow(null)).toBeNull();
+            expect(communityShapeRow(undefined)).toBeNull();
+            expect(communityShapeRow({})).toBeNull();
         });
 
-        it('standard local community', () => {
-            const f: CommunityShapeFeatures = {
-                door: 'members',
-                knocks: true,
-                beans: true,
-                decisions: true,
-            };
-            expect(communityShapeSummary(f)).toBe('How it works: any member invites · Beans on · votes on · requests to join on');
+        it('every node that says its shape reads the same two lines: the rules page\'s title and what is in it', () => {
+            const row = { title: 'How this community works', sub: 'Who can join, Beans, decisions' };
+            expect(communityShapeRow({ door: 'members', knocks: true, beans: true, decisions: true })).toEqual(row);
+            expect(communityShapeRow({ door: 'admins', invites: false, knocks: false, beans: true })).toEqual(row);
+            expect(communityShapeRow({ door: 'open', knocks: false, beans: false, decisions: false })).toEqual(row);
         });
+    });
 
-        it('known community with knocks off', () => {
-            const f: CommunityShapeFeatures = {
-                door: 'admins',
-                knocks: false,
-                beans: true,
-                decisions: true,
-            };
-            expect(communityShapeSummary(f)).toBe('How it works: only admins invite · Beans on · votes on · requests to join off');
-        });
-
-        it('paused community', () => {
-            const f: CommunityShapeFeatures = {
-                door: 'members',
-                invites: false,
-                knocks: false,
-                beans: true,
-                decisions: true,
-            };
-            expect(communityShapeSummary(f)).toBe('How it works: paused · Beans on · votes on · requests to join off');
-        });
-
-        it('global community (open door, beans off, decisions off, knocks off)', () => {
-            const f: CommunityShapeFeatures = {
-                door: 'open',
-                knocks: false,
-                beans: false,
-                decisions: false,
-            };
-            expect(communityShapeSummary(f)).toBe('How it works: anyone joins · Beans off · votes off · requests to join off');
-        });
-
-        it('open door community without explicit decisions defaults votes to votes off', () => {
-            const f: CommunityShapeFeatures = {
-                door: 'open',
-                knocks: false,
-                beans: false,
-            };
-            expect(communityShapeSummary(f)).toBe('How it works: anyone joins · Beans off · votes off · requests to join off');
-        });
+    it('a credit line of one Bean has its own form', () => {
+        expect(communityShapeLines({ beans: true, knownFloor: 100 })).toContain('**Confirmed members** get a credit line of 1 Bean.');
     });
 });
 

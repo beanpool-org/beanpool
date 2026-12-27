@@ -135,7 +135,7 @@ describe('post-pinning-market (slice 2 pure rules and logic)', () => {
 
         const filterCtx = { blockedUsers: [] as string[], favCategories: [] as string[], nowMs: now };
         const stateOf = (over: Partial<MarketFilterState> = {}): MarketFilterState => ({
-            type: 'all', category: 'all', eventWindow: 'all', trust: 'all', beansOnly: false, radiusKm: null, center: null, groupId: 'all', ...over,
+            type: 'all', category: 'all', eventWindow: 'all', newMembers: false, beansOnly: false, radiusKm: null, center: null, groupId: 'all', ...over,
         });
         // The screen's rule itself (utils/pins.ts marketPins), not a copy of it.
         const run = (over: Partial<MarketFilterState> = {}, narrowed = false, feed: any[] = posts) =>

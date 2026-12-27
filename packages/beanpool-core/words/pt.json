@@ -792,7 +792,7 @@
   "Taken up by someone else for now.": "Outra pessoa pegou por enquanto.",
   "You've had this before · done {date}": "Você já teve isto antes · concluído em {date}",
   "⭐ Review": "⭐ Avaliação",
-  "Transferring {n} B to {name}": "Transferindo {n} B para {name}",
+  "Transferring {amount} to {name}": "Transferindo {amount} para {name}",
   "That deal is done.": "Esse negócio foi concluído.",
   "That request was declined.": "Essa solicitação foi recusada.",
   "That deal was cancelled.": "Esse negócio foi cancelado.",
@@ -3939,6 +3939,8 @@
     "one": "resta {n} dia",
     "other": "restam {n} dias"
   },
+  "Block {name}": "Bloquear {name}",
+  "Unblock {name}": "Desbloquear {name}",
   "Approve and hold in trust": "Aprovar e reter em custódia",
   "Cancel deal": "Cancelar acordo",
   "{n} hour|{n} hours": {
@@ -3964,5 +3966,10 @@
   "{n} trade|{n} trades": {
     "one": "{n} troca",
     "other": "{n} trocas"
+  },
+  "This one is free. No Beans move.": "Este é gratuito. Nenhum feijão é movido.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Você paga {n} feijão. Ele fica retido em custódia até você dizer que o trabalho foi feito. Depois {name} recebe {net}. A taxa de mercado de {rate} vai para os Bens comuns.",
+    "other": "Você paga {n} feijões. Eles ficam retidos em custódia até você dizer que o trabalho foi feito. Depois {name} recebe {net}. A taxa de mercado de {rate} vai para os Bens comuns."
   }
 }

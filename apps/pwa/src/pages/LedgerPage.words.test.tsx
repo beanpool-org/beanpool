@@ -167,16 +167,16 @@ describe('the Ledger in the pseudo-locale', () => {
         expect(screen.getByTestId('ledger-picker-note').textContent).toBe(xx('No members found'));
         fireEvent.change(screen.getByPlaceholderText(xx('Search members...')), { target: { value: '' } });
         fireEvent.click(screen.getByRole('button', { name: /Dana/ }));
-        fireEvent.change(screen.getByPlaceholderText(xx('Amount (B)')), { target: { value: '9999' } });
+        fireEvent.change(screen.getByPlaceholderText(xx('Amount in Beans')), { target: { value: '9999' } });
         expect(screen.getByText(xx('Recipient receives:'))).toBeInTheDocument();
         expect(bypassing(document.body, { others: [...OTHERS, ...barBold(), 'zzz', '9999'] })).toEqual([]);
 
         // More than they hold: refused in words, before anything is sent.
         await act(async () => { fireEvent.click(screen.getByRole('button', { name: xx('Confirm Transfer') })); });
-        expect(screen.getByText(xx('You can only send beans you hold — your balance is {balance}B.').replace('{balance}', '450'))).toBeInTheDocument();
+        expect(screen.getByText(xx('You can only send Beans you hold — your balance is {balance}.').replace('{balance}', xx('{n} Beans').replace('{n}', '450')))).toBeInTheDocument();
         expect(sendTransfer).not.toHaveBeenCalled();
         // A send the node refused with no words of its own.
-        fireEvent.change(screen.getByPlaceholderText(xx('Amount (B)')), { target: { value: '5' } });
+        fireEvent.change(screen.getByPlaceholderText(xx('Amount in Beans')), { target: { value: '5' } });
         vi.mocked(sendTransfer).mockRejectedValueOnce(new Error(''));
         await act(async () => { fireEvent.click(screen.getByRole('button', { name: xx('Confirm Transfer') })); });
         expect(await screen.findByText(xx('Transfer failed'))).toBeInTheDocument();
@@ -235,7 +235,7 @@ describe('the Ledger in English', () => {
     it('nothing bracketed, and the words as they were', async () => {
         await open(RESIDENT);
         expect(bracketed()).toBe(0);
-        expect(screen.getByTestId('ledger-balance').textContent).toBe('+450B');
+        expect(screen.getByTestId('ledger-balance').textContent).toBe('+450');
         expect(screen.getByText('Level 2 of 4 · credit line 1,000 Beans')).toBeInTheDocument();
         expect(document.body.textContent).toContain('more trust to');
         // The credit card's words (slice R1), core's: holding 450, one live Offer opening 200 of the 1,000 line.
@@ -246,7 +246,7 @@ describe('the Ledger in English', () => {
         expect(screen.getByRole('button', { name: '🛡️ Levels' })).toBeInTheDocument();
         fireEvent.click(screen.getByRole('button', { name: '💸 Wallet' }));
         expect(await screen.findByText('Credit line')).toBeInTheDocument();
-        expect(screen.getByText('≈ 11.3 hrs capacity')).toBeInTheDocument();
+        expect(screen.getByText('≈ 25.0 hrs capacity')).toBeInTheDocument();
         expect(screen.getByText('🌱 View Solvency & Tax')).toBeInTheDocument();
         expect(screen.getByText('Recent Transactions')).toBeInTheDocument();
         expect(screen.getByText('No transactions yet. Start trading on the Marketplace!')).toBeInTheDocument();

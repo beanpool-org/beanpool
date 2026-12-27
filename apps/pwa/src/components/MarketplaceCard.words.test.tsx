@@ -49,7 +49,7 @@ describe('a Market card in the pseudo-locale', () => {
             </div>,
         );
         expect(screen.getAllByText('Sourdough loaf').length).toBeGreaterThan(0);
-        expect(screen.getAllByAltText(xx('B')).length).toBeGreaterThan(0);
+        expect(screen.getAllByAltText(xx('Beans')).length).toBeGreaterThan(0);
         expect(bracketed()).toBeGreaterThan(5);
         expect(bypassing(document.body, { others })).toEqual([]);
     });
@@ -113,7 +113,7 @@ describe('a Market card in the pseudo-locale', () => {
         // the tile's (W2, G2), not the lowercase key under a CSS `uppercase` rule.
         expect(screen.getAllByText('OFFER').length).toBeGreaterThan(0);
         expect(screen.queryByText('offer')).toBeNull();
-        expect(screen.getAllByAltText('B').length).toBeGreaterThan(0);
+        expect(screen.getAllByAltText('Beans').length).toBeGreaterThan(0);
         expect(screen.getByAltText('Sourdough loaf')).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: /enlarged/ })).toBeNull();
     });

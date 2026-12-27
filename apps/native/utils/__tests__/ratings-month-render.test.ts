@@ -17,6 +17,8 @@ import { formatDate, setLanguage } from '@beanpool/core';
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 
 const alerts = vi.hoisted(() => ({ said: [] as string[], buttons: [] as Array<{ text?: string; onPress?: () => unknown }> }));
+// The Report and Block sheet is drawn in report-block-sheet-render.test.ts; here it only has to be a component.
+vi.mock('../../components/ReportBlockSheet', () => ({ ReportBlockSheet: () => null }));
 vi.mock('react-native', async () => (await import('./profile-events-words-harness')).nativeMock(alerts));
 
 const nav = vi.hoisted(() => ({ params: {} as Record<string, string>, pushed: [] as unknown[] }));

@@ -1,5 +1,5 @@
 import { render, screen, act, waitFor, fireEvent, createEvent, cleanup, within } from '@testing-library/react';
-import { describe, it, expect, vi, beforeEach, afterEach, onTestFinished } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach, onTestFinished, type Mock } from 'vitest';
 import React from 'react';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -7,9 +7,10 @@ import { setLanguage } from '@beanpool/core';
 import { BRAND_SETS, brandCssVariableMap, contrastRatio } from '@beanpool/core/brand-colours';
 import { MessagesPage } from './MessagesPage';
 import type { BeanPoolIdentity } from '../lib/identity';
-import { getConversations, getConversationMessages, getEventChat, postEventChatMessage, createConversationApi, sendMessageApi, editMessageApi, createGroup, getGroupChat, type Conversation, type ApiMessage } from '../lib/api';
+import { getConversations, getConversationMessages, getEventChat, postEventChatMessage, createConversationApi, sendMessageApi, editMessageApi, createGroup, getGroupChat, reportAbuse, type Conversation, type ApiMessage } from '../lib/api';
 import { resetChatListSendsForTest } from '../lib/chat-list-order';
 import { blockUser, unblockUser, isUserBlocked } from '../lib/blocklist';
+import { childSafetyGoesAtOnce } from '../member-sheet.test-support';
 import { consumeChatPrefill } from '../lib/archetypes';
 import { sealDmLine, encodePlaintext } from '../lib/e2e-crypto';
 import { dmNotLockedLine } from '../lib/dm-lock';
@@ -82,7 +83,9 @@ let mockConversations: Conversation[] = [];
 let mockMessagesByConv: Record<string, ApiMessage[]> = {};
 let mockConversationDetails: Record<string, Conversation> = {};
 
+vi.mock('../lib/blocked-here', () => ({ afterBlockWords: vi.fn(async (said: string) => said) }));
 vi.mock('../lib/api', () => ({
+    reportAbuse: vi.fn(async () => ({ success: true })),
     getConversations: vi.fn(async () => ({
         conversations: mockConversations,
         totalUnread: mockConversations.reduce((sum, c) => sum + (c.unreadCount || 0), 0),
@@ -1917,10 +1920,21 @@ describe('MessagesPage: a block or an unblock the community did not take is said
         vi.mocked(blockUser).mockRejectedValueOnce(new Error(OFFLINE_BLOCK));
         render(<MessagesPage identity={mockIdentity} openConversationId="conv-1" />);
         fireEvent.click(await screen.findByRole('button', { name: 'Block user' }));
-        await waitFor(() => expect(window.alert).toHaveBeenCalledWith(OFFLINE_BLOCK));
-        expect(blockUser).toHaveBeenCalledWith('peer-pubkey', 'my-pubkey', 'Abusive user reported via Chat');
+        fireEvent.click(within(screen.getByTestId('member-sheet-block')).getByTestId('member-sheet-go'));
+        await waitFor(() => expect(screen.getByTestId('member-sheet-error')).toHaveTextContent(OFFLINE_BLOCK));
+        // A block alone sends no report (it sent 'Abusive user reported via Chat'), and the browser asks and says nothing.
+        expect(blockUser).toHaveBeenCalledWith('peer-pubkey');
+        expect(window.confirm).not.toHaveBeenCalled();
+        expect(window.alert).not.toHaveBeenCalled();
+        fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
         expect(screen.queryByText(/You have blocked this user/)).toBeNull();
         expect(screen.getByRole('button', { name: 'Block user' })).toBeInTheDocument();
+    });
+
+    it.each([['Report user', 'report'], ['Block user', 'block']] as const)('Child safety from %s in the chat header reaches the owners at once', async (name, kind) => {
+        render(<MessagesPage identity={mockIdentity} openConversationId="conv-1" />);
+        fireEvent.click(await screen.findByRole('button', { name }));
+        await childSafetyGoesAtOnce(kind, 'peer-pubkey', vi.mocked(reportAbuse) as unknown as Mock, vi.mocked(blockUser) as unknown as Mock);
     });
 
     it('Unblock under a blocked chat that failed: the community\'s words, and it stays blocked', async () => {
@@ -1929,8 +1943,11 @@ describe('MessagesPage: a block or an unblock the community did not take is said
         render(<MessagesPage identity={mockIdentity} openConversationId="conv-1" />);
         const banner = await screen.findByText(/You have blocked this user/);
         fireEvent.click(within(banner.closest('[role="alert"]') as HTMLElement).getByRole('button', { name: 'Unblock' }));
-        await waitFor(() => expect(window.alert).toHaveBeenCalledWith(OFFLINE_UNBLOCK));
+        fireEvent.click(within(screen.getByTestId('member-sheet-unblock')).getByTestId('member-sheet-go'));
+        await waitFor(() => expect(screen.getByTestId('member-sheet-error')).toHaveTextContent(OFFLINE_UNBLOCK));
         expect(unblockUser).toHaveBeenCalledWith('peer-pubkey');
+        expect(window.confirm).not.toHaveBeenCalled();
+        expect(window.alert).not.toHaveBeenCalled();
         expect(screen.getByText(/You have blocked this user/)).toBeInTheDocument();
     });
 

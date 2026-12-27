@@ -9,6 +9,8 @@ import { createRoot, type Root } from 'react-dom/client';
 (globalThis as any).__DEV__ = false;
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 
+// The Report and Block sheet is drawn in report-block-sheet-render.test.ts; here it only has to be a component.
+vi.mock('../../components/ReportBlockSheet', () => ({ ReportBlockSheet: () => null }));
 vi.mock('react-native', () => {
     const roles: Record<string, string> = { header: 'heading', button: 'button' };
     const el = (tag: string) => (props: Record<string, any>) => {

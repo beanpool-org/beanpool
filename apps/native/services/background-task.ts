@@ -44,6 +44,20 @@ TaskManager.defineTask(TASK_NAME, async () => {
             console.warn('[Pillar] The sync\'s notices were not posted:', e);
         }
 
+        // A report the member was told this phone keeps trying to send (utils/blocklist.ts retryPendingReports), before the mail:
+        // the owners hear of a Child safety report only once it arrives. Inside what is left of the window, as the mail is.
+        // None waiting, nothing sent.
+        try {
+            const [{ backgroundMailBudget }, { retryPendingReports }] = await Promise.all([
+                import('../utils/outside-chat-live'),
+                import('../utils/blocklist'),
+            ]);
+            const budget = backgroundMailBudget(Date.now() - wokeAt);
+            if (budget > 0) await retryPendingReports(budget);
+        } catch (e) {
+            console.warn('[Pillar] Reports still waiting go with the next round:', e);
+        }
+
         // Mail from other communities (slice X3): fetched, written on this phone, then confirmed, so it is deleted there. Under
         // its own budget, inside what is left of iOS's ~30 seconds (utils/outside-chat-live.ts backgroundMailBudget); skipped
         // when too little is left, so the mail waits for the next wake or the app. Then the across mail of the phone's other

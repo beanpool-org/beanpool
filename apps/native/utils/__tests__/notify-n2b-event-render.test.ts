@@ -26,6 +26,8 @@ import { layOut } from './yoga-dom-layout';
 const themeIs = vi.hoisted(() => ({ now: 'light' as 'light' | 'dark' }));
 /** The one line before the phone's settings (utils/notification-permission.ts settingsPrompt), and the settings opened. */
 const rn = vi.hoisted(() => ({ alerts: [] as Array<{ title: string; body?: string; buttons?: Array<{ text: string; onPress?: () => void }> }>, openSettings: vi.fn(async () => {}) }));
+// The Report and Block sheet is drawn in report-block-sheet-render.test.ts; here it only has to be a component.
+vi.mock('../../components/ReportBlockSheet', () => ({ ReportBlockSheet: () => null }));
 vi.mock('react-native', () => {
     const roles: Record<string, string> = { header: 'heading', button: 'button', link: 'link', checkbox: 'checkbox' };
     const flat = (style: unknown): Record<string, any> => Object.assign({}, ...[style].flat(8).filter((x) => x && typeof x === 'object'));

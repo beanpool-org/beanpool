@@ -3927,6 +3927,8 @@
     "one": "queda {n} día",
     "other": "quedan {n} días"
   },
+  "Block {name}": "Bloquear a {name}",
+  "Unblock {name}": "Desbloquear a {name}",
   "Approve and hold in trust": "Aprobar y retener en custodia",
   "Cancel deal": "Cancelar trato",
   "{n} hour|{n} hours": {

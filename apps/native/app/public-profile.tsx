@@ -9,7 +9,8 @@ import { MemberAvatar } from '../components/MemberAvatar';
 import { DOT } from '../components/DotMark';
 import { getMemberProfile, getMemberRatings, getMemberPosts, getBalance, getRatingsGiven, getFriendsLocal, isFriendLocal, addFriendLocal, createConversationApi, getTrustProfile, updateMemberProfile, pushWaitingArchetype } from '../utils/db';
 import { askRemoveFriend } from '../components/friend-remove-ask';
-import { blockUser, unblockUser, isUserBlocked, BLOCKLIST_UPDATED_EVENT } from '../utils/blocklist';
+import { unblockUser, isUserBlocked, BLOCKLIST_UPDATED_EVENT } from '../utils/blocklist';
+import { ReportBlockSheet } from '../components/ReportBlockSheet';
 import { useIdentity } from './IdentityContext';
 import { ReviewModal } from '../components/ReviewModal';
 import { ArchetypeQuizModal } from '../components/ArchetypeQuizModal';
@@ -867,7 +868,8 @@ export default function PublicProfileScreen() {
         return '★'.repeat(rounded) + '☆'.repeat(5 - rounded);
     };
 
-    const [isBlocking, setIsBlocking] = useState(false);
+    /** The ⋯ menu (Report, Block or Unblock) and the sheet it opens. */
+    const [moreOpen, setMoreOpen] = useState(false);
     const [isBlocked, setIsBlocked] = useState(false);
     const [isFriend, setIsFriend] = useState(false);
     const [isMessaging, setIsMessaging] = useState(false);
@@ -956,46 +958,6 @@ export default function PublicProfileScreen() {
         } finally {
             setTogglingFriend(false);
         }
-    };
-
-    const handleBlockUser = () => {
-        // Someone already blocked: the row under the banner says so and offers Unblock. A second block changes nothing and
-        // files no report, so it is never confirmed or announced.
-        if (!pubKeyStr || isBlocking || isBlocked) return;
-        // Whole sentences with the member's name or without it ("this user"), never a stand-in glued into a sentence.
-        const name = callsignStr;
-        Alert.alert(
-            t('Block this user?'),
-            name
-                ? t('This will instantly hide all posts, offers, and messages from {name}, and notify moderation.', { name })
-                : t('This will instantly hide all posts, offers, and messages from this user, and notify moderation.'),
-            [
-                { text: t('Cancel'), style: 'cancel' },
-                {
-                    text: t('Block User'),
-                    style: 'destructive',
-                    onPress: async () => {
-                        try {
-                            setIsBlocking(true);
-                            // The reason goes to the node as written (moderators read it), not in the member's language.
-                            const blocked = await blockUser(pubKeyStr, identity?.publicKey, 'Abusive user reported via Trust Profile', undefined);
-                            // blockUser says false rather than throwing (no account on the phone, the list not written): the
-                            // list is read back, so a block that didn't happen is never announced.
-                            if (!blocked && !(await isUserBlocked(pubKeyStr))) throw new Error('Not blocked');
-                            Alert.alert(t('User Blocked'), name
-                                ? t('{name} has been blocked and removed from your feed.', { name })
-                                : t('this user has been blocked and removed from your feed.'), [
-                                { text: t('OK'), onPress: () => router.back() }
-                            ]);
-                        } catch (e) {
-                            Alert.alert(t('Error'), t('Failed to block user. Please try again.'));
-                        } finally {
-                            setIsBlocking(false);
-                        }
-                    }
-                }
-            ]
-        );
     };
 
     // An enterprise's key opens the enterprise page, never this one (DESIGN-shops-round3-enterprise-shopfront §1.1,
@@ -1134,25 +1096,19 @@ export default function PublicProfileScreen() {
                         <MaterialCommunityIcons name="pencil" size={15} color={colors.brand.primary} />
                         <Text style={styles.editBtnText}>{t('Edit')}</Text>
                     </Pressable>
-                ) : !keyKnown ? (
-                    // Block waits, as Message and "+ Add friend" do, until someone is known to be behind the key.
+                ) : !keyKnown || !identity?.publicKey ? (
+                    // The ⋯ menu waits, as Message and "+ Add friend" do, until someone is known to be behind the key.
                     <View style={{ minWidth: 44 }} />
                 ) : (
                     <Pressable
+                        testID="profile-more"
                         accessibilityRole="button"
-                        accessibilityLabel={callsignStr ? t('Block user {name}', { name: callsignStr }) : t('Block user')}
-                        accessibilityState={{ busy: isBlocking, disabled: isBlocked }}
-                        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                        disabled={isBlocking || isBlocked}
-                        style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 44, minWidth: 44, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, backgroundColor: colors.feedback.danger.bg, borderWidth: 1, borderColor: colors.feedback.danger.border, opacity: isBlocking ? 0.6 : 1 }}
-                        onPress={handleBlockUser}
+                        accessibilityLabel={t('More options')}
+                        accessibilityState={{ expanded: moreOpen }}
+                        style={{ alignItems: 'center', justifyContent: 'center', minHeight: 44, minWidth: 44 }}
+                        onPress={() => setMoreOpen(true)}
                     >
-                        {isBlocking ? (
-                            <ActivityIndicator size="small" color={colors.feedback.danger.fg} />
-                        ) : (
-                            <MaterialCommunityIcons name="shield-alert-outline" size={15} color={colors.feedback.danger.fg} />
-                        )}
-                        <Text style={{ fontSize: 12, fontWeight: '700', color: colors.feedback.danger.fg }} numberOfLines={1}>{isBlocking ? t('Blocking…') : t('Block')}</Text>
+                        <MaterialCommunityIcons name="dots-horizontal" size={26} color={colors.text.secondary} />
                     </Pressable>
                 )}
             </View>
@@ -2031,44 +1987,6 @@ export default function PublicProfileScreen() {
                                 )}
                             </View>
                         )}
-                        {/* Not for someone already blocked: their row offers Unblock, and this would promise a block and a report that never happen.
-                            Nor for a key nobody has answered for yet (keyKnown), as with the header's Block. */}
-                        {!isSelf && !isBlocked && keyKnown && (
-                            <View style={{ marginHorizontal: 16, marginTop: 24, marginBottom: 32 }}>
-                                <Pressable
-                                    accessibilityRole="button"
-                                    accessibilityLabel={callsignStr ? t('Block user {name}', { name: callsignStr }) : t('Block user')}
-                                    accessibilityState={{ busy: isBlocking }}
-                                    hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-                                    disabled={isBlocking}
-                                    style={{
-                                        flexDirection: 'row',
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                        gap: 8,
-                                        paddingVertical: 14,
-                                        borderRadius: 12,
-                                        backgroundColor: colors.feedback.danger.bg,
-                                        borderWidth: 1,
-                                        borderColor: colors.feedback.danger.border,
-                                        opacity: isBlocking ? 0.6 : 1
-                                    }}
-                                    onPress={handleBlockUser}
-                                >
-                                    {isBlocking ? (
-                                        <ActivityIndicator size="small" color={colors.feedback.danger.fg} />
-                                    ) : (
-                                        <MaterialCommunityIcons name="shield-alert" size={18} color={colors.feedback.danger.fg} />
-                                    )}
-                                    <Text style={{ color: colors.feedback.danger.fg, fontWeight: '800', fontSize: 14, flexShrink: 1, textAlign: 'center' }}>
-                                        {isBlocking ? t('Blocking…') : callsignStr ? t('Block {name}', { name: callsignStr }) : t('Block User')}
-                                    </Text>
-                                </Pressable>
-                                <Text style={{ textAlign: 'center', color: colors.text.muted, fontSize: 11, marginTop: 6 }}>
-                                    {t('Blocking will instantly hide their content from your feed and notify moderation.')}
-                                </Text>
-                            </View>
-                        )}
                     </>
                 )}
             </ScrollView>
@@ -2087,6 +2005,19 @@ export default function PublicProfileScreen() {
                             setGiven(givenRatings);
                         }
                     }}
+                />
+            )}
+
+            {!!pubKeyStr && !!identity?.publicKey && (
+                <ReportBlockSheet
+                    open={moreOpen ? 'menu' : null}
+                    target={pubKeyStr}
+                    name={callsignStr}
+                    me={identity.publicKey}
+                    blocked={isBlocked}
+                    onUnblock={() => { void handleUnblock(); }}
+                    onClose={() => setMoreOpen(false)}
+                    onBlocked={() => { setMoreOpen(false); router.back(); }}
                 />
             )}
 

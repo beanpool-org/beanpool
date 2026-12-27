@@ -3927,6 +3927,8 @@
     "one": "{n} gün kaldı",
     "other": "{n} gün kaldı"
   },
+  "Block {name}": "{name} adlı kişiyi engelle",
+  "Unblock {name}": "{name} engelini kaldır",
   "Approve and hold in trust": "Onayla ve güvencede tut",
   "Cancel deal": "Takası iptal et",
   "{n} hour|{n} hours": {

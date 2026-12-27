@@ -3754,6 +3754,8 @@
   "{n} day left|{n} days left": {
     "other": "tersisa {n} hari"
   },
+  "Block {name}": "Blokir {name}",
+  "Unblock {name}": "Buka blokir {name}",
   "Approve and hold in trust": "Setujui dan tahan dalam jaminan",
   "Cancel deal": "Batalkan kesepakatan",
   "{n} hour|{n} hours": {

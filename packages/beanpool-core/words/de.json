@@ -3927,6 +3927,8 @@
     "one": "noch {n} Tag",
     "other": "noch {n} Tage"
   },
+  "Block {name}": "{name} blockieren",
+  "Unblock {name}": "{name} freigeben",
   "Approve and hold in trust": "Bestätigen und treuhänderisch verwahren",
   "Cancel deal": "Deal abbrechen",
   "{n} hour|{n} hours": {

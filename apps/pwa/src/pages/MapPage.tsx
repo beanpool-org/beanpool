@@ -820,6 +820,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         const pending = keptPending.current?.post;
         if (landed && pending && sameWords(landed, { kind: pending.type, title: pending.title, description: pending.description, own: [] })) keptPending.current = null;
         if (landed && !eventEdit && sameWords(landed, formWords())) emptySentForm(author);
+        // The kept post was the one that went up, and the form has gone on to another kind: it holds no kept post any more.
+        else if (landed && formKept.current && !keptPending.current && !readComposerPost(author)) { formKept.current = null; setResumed(false); }
         drawSends(n => n + 1);
     };
     useEffect(() => watchSends((author, landed) => onSend.current(author, landed)), []);

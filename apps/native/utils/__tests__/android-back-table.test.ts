@@ -29,7 +29,7 @@ import { act, createElement as h } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { TabRouter } from '@react-navigation/routers';
 import { tabRouterOverride } from 'expo-router/build/layouts/TabRouter';
-import { chatMessagesBack, chatRequestsShown, settingsBack, type ChatPlace, type SettingsMode, type SettingsPlace } from '../in-screen-back';
+import { chatMessagesBack, chatRequestsShown, settingsBack, signOutStepOn, type ChatPlace, type SettingsMode, type SettingsPlace, type SignOutStep } from '../in-screen-back';
 import { useInScreenBack } from '../use-in-screen-back';
 
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
@@ -156,7 +156,7 @@ const SETTINGS = read('app/(tabs)/settings.tsx');
 const CHATS = read('app/(tabs)/chats.tsx');
 /** Every page settings.tsx draws (`mode === '…'`), the list included. */
 const SETTINGS_MODES = [...new Set([...SETTINGS.matchAll(/\bmode === '([a-zA-Z]+)'/g)].map((m) => m[1]))].sort();
-const ALL_MODES: SettingsMode[] = ['menu', 'profile', 'seed', 'advanced', 'wipe', 'notifications', 'diagnostics', 'protection', 'chatMemory', 'copyProfile'];
+const ALL_MODES: SettingsMode[] = ['menu', 'profile', 'seed', 'advanced', 'signOut', 'delete', 'notifications', 'diagnostics', 'protection', 'chatMemory', 'copyProfile'];
 
 /** Back pressed until the page is the screen's first: each step's place, then 'navigator' (the tabs' Back takes over). */
 function settingsBacks(place: SettingsPlace): string[] {
@@ -164,7 +164,7 @@ function settingsBacks(place: SettingsPlace): string[] {
     let at: SettingsPlace | null = place;
     for (let i = 0; i < 5 && at; i++) {
         at = settingsBack(at);
-        out.push(at ? (at.mode === 'wipe' ? `wipe:${at.wipeType}` : at.mode) : 'navigator');
+        out.push(at ? (at.mode === 'signOut' ? `signOut:${at.signOutStep}` : at.mode) : 'navigator');
     }
     return out;
 }
@@ -174,26 +174,54 @@ describe("Android's Back on a page inside a screen (A2)", () => {
         expect(SETTINGS_MODES).toEqual([...ALL_MODES].sort());
         // The screen's state is that type, so a new page is a type error until it is in the rule.
         expect(SETTINGS).toMatch(/useState<SettingsMode>\('menu'\)/);
-        expect(SETTINGS).toMatch(/useState<WipeStep>\('options'\)/);
-        // Every step of Account Deletion & Sign Out the page draws is a WipeStep.
-        expect([...new Set([...SETTINGS.matchAll(/\bwipeType === '([a-zA-Z]+)'/g)].map((m) => m[1]))].sort()).toEqual(['local', 'options', 'purge']);
+        expect(SETTINGS).toMatch(/useState<SignOutStep>\('closed'\)/);
     });
 
-    it.each(ALL_MODES.filter((m) => m !== 'menu' && m !== 'wipe'))('Settings → %s → Back is the list, then the tabs', (mode) => {
-        expect(settingsBacks({ mode, wipeType: 'options' })).toEqual(['menu', 'navigator']);
+    it.each(ALL_MODES.filter((m) => m !== 'menu' && m !== 'signOut'))('Settings → %s → Back is the list, then the tabs', (mode) => {
+        expect(settingsBacks({ mode, signOutStep: 'closed' })).toEqual(['menu', 'navigator']);
     });
 
+    // The sign-out sheet (AS2): Back closes the sheet, never the app; from the question behind its quiet link, the sheet first.
     it.each([
-        { wipeType: 'options' as const, back: ['menu', 'navigator'] },
-        // Its "← Choose Another Option" first, as the page's own button goes.
-        { wipeType: 'local' as const, back: ['wipe:options', 'menu', 'navigator'] },
-        { wipeType: 'purge' as const, back: ['wipe:options', 'menu', 'navigator'] },
-    ])('Settings → Account Deletion & Sign Out ($wipeType) → Back is $back', ({ wipeType, back }) => {
-        expect(settingsBacks({ mode: 'wipe', wipeType })).toEqual(back);
+        { signOutStep: 'sheet' as const, back: ['menu', 'navigator'] },
+        { signOutStep: 'question' as const, back: ['signOut:sheet', 'menu', 'navigator'] },
+    ])('Settings → Sign out of this phone ($signOutStep) → Back is $back', ({ signOutStep, back }) => {
+        expect(settingsBacks({ mode: 'signOut', signOutStep })).toEqual(back);
     });
 
-    it('Settings → the list → Back is the tabs (where Settings was opened from)', () => {
-        expect(settingsBack({ mode: 'menu', wipeType: 'options' })).toBeNull();
+    it.each(['seed', 'protection'] as const)('the sign-out sheet → %s → Back is the sheet again, then the list', (mode) => {
+        expect(settingsBacks({ mode, signOutStep: 'sheet' })).toEqual(['signOut:sheet', 'menu', 'navigator']);
+        // Its own Back button, too: both pages' go where Android's does.
+        const from = SETTINGS.indexOf(`{mode === '${mode}' && (`);
+        const page = SETTINGS.slice(from, SETTINGS.indexOf('\n            )}\n', from));
+        expect(page).toMatch(/onPress=\{goBack\}[\s\S]{0,160}← Back/);
+        expect(page).not.toMatch(/setMode\('menu'\)/);
+    });
+
+    it('the list closes the sheet: the next page opened from it goes back to the list', () => {
+        expect(settingsBack({ mode: 'signOut', signOutStep: 'sheet' })).toEqual({ mode: 'menu', signOutStep: 'closed' });
+        expect(SETTINGS).toMatch(/onClose=\{\(\) => \{ setMode\('menu'\); setSignOutStep\('closed'\); \}\}/);
+        expect(settingsBack({ mode: 'menu', signOutStep: 'closed' })).toBeNull();
+    });
+
+    // The profile card is above every page, so any page can be reached with the sheet still up (deciding review of #3499): every
+    // page × every step. The sheet lasts only where it is drawn and on the two pages it opens; from any other, the list.
+    it.each(ALL_MODES.flatMap((mode) => (['closed', 'sheet', 'question'] as SignOutStep[]).map((step) => ({ mode, step }))))(
+        'the sheet at $step, then the page $mode: it is kept only where the sheet leads',
+        ({ mode, step }) => {
+            const under = signOutStepOn(mode, step);
+            expect(under).toBe(['signOut', 'seed', 'protection'].includes(mode) ? step : 'closed');
+            if (!['signOut', 'seed', 'protection'].includes(mode)) {
+                expect(settingsBacks({ mode, signOutStep: under })).toEqual(mode === 'menu' ? ['navigator'] : ['menu', 'navigator']);
+            }
+            // The list always ends it: no page opened from the list goes back to a sheet.
+            expect(signOutStepOn('menu', under)).toBe('closed');
+        },
+    );
+
+    it('Settings runs that rule on every change of page', () => {
+        const from = SETTINGS.indexOf("if (mode !== 'protection') putProtectionWordsAway();");
+        expect(SETTINGS.slice(from, SETTINGS.indexOf('}, [mode,', from))).toContain('setSignOutStep((step) => signOutStepOn(mode, step));');
     });
 
     // Chat, every place it can be in: the side, the pane, Messages' filter, and whether there are requests to draw. What the
@@ -231,7 +259,7 @@ describe("Android's Back on a page inside a screen (A2)", () => {
     );
 
     it('both screens hand their rule to Android while they are in front', () => {
-        expect(SETTINGS).toMatch(/settingsBack\(\{ mode, wipeType \}\)/);
+        expect(SETTINGS).toMatch(/settingsBack\(\{ mode, signOutStep \}\)/);
         expect(SETTINGS).toMatch(/useInScreenBack\(backStep \? /);
         // Chat hands Android its rule for the place it is in, and draws Message requests on the same test. On the real
         // screen: utils/__tests__/chat-frame-render.test.ts ("Android's Back in Chat").

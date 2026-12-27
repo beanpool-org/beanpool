@@ -30,7 +30,7 @@ What your trust does change is how deep your credit line can go. See "Your credi
 - **What builds your trust:** how much you have traded, with how many people, and your rating.
 - On posts and profiles, next to each member's name.
 
-Badges do not filter the Market. **New members** (on the phone under **More**, in the web app **🌱 New members**) shows posts from members who have not traded yet.
+Badges do not filter the Market. On the phone and in the web app, tap **More** and turn on **New members** for posts from members who have not traded yet.
 
 ## Admins and badges
 

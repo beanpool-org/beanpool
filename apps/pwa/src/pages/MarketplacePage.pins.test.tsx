@@ -14,6 +14,9 @@ import React from 'react';
 import { MarketplacePage } from './MarketplacePage';
 import type { BeanPoolIdentity } from '../lib/identity';
 import * as api from '../lib/api';
+import { wideWindow } from '../wide-window.test-support';
+
+wideWindow();
 
 const info = vi.hoisted(() => ({ current: {} as Record<string, unknown> }));
 const radiusMock = vi.hoisted(() => ({ current: null as any }));

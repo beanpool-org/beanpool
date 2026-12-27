@@ -7,28 +7,31 @@ related: recovery, communities, holiday-mode, your-12-words
 
 ## Two choices
 
-Open **Settings** and tap **Account Deletion & Sign Out**, at the bottom. You can:
+Open **Settings**. At the bottom, under **Leaving**, you can:
 
-- **Remove from This Device Only:** sign this phone out. Your account stays in your community. You can come back with your 12 words, or with a linked sign-in account.
-- **Permanently Delete Account:** delete your account in this community for good. The phone keeps your key for your other communities.
+- **Sign out of this phone** (in the web app, **Sign out of this browser**): your account comes off this phone and stays in your community. You can come back with your 12 words, or with a linked sign-in account.
+- **Delete my account:** delete your account in this community for good. The phone keeps your key for your other communities.
 
 Going away for a while? Holiday Mode may be what you want. See "Going away".
 
-## Signing out of this phone
+## Signing out
 
-- Tap **Sign Out (Device Only)**.
-- Type **WIPE** and tap **Confirm Sign Out**.
-- Pass your phone's lock screen check, then tap **Sign Out** to confirm.
+Tap **Sign out of this phone**. The app first checks that you have a way back into your account: your 12 words kept, or a sign-in account linked. It never stops you from signing out.
 
-In the web app, tap **Sign Out (Device Only)**, then **Confirm Sign Out**. There is no **WIPE** to type and no lock screen step.
+- **You have a way back.** The app says how you come back. Tap **Sign out**.
+- **You haven't said you kept your 12 words, and no sign-in account is linked.** The app says **Keep your 12 words first**. Tap **Show my 12 words** and write them down, or tap **I still have my 12 words** if you have them.
+- **This phone has no copy of your 12 words, and no sign-in account is linked.** The app says **Keep a way back in first**. Tap **Connect a sign-in**, where your community takes one, or tap **I still have my 12 words** if you have them on paper.
+- **To leave without a way back,** tap **Sign out without them** (or **Sign out anyway**), then **Sign out anyway**. You won't be able to get back in by yourself. You would have to ask your community's admins, and they may not be able to help.
 
-Your account and every community you saved are removed from this phone. So are the links to Instagram or TikTok you made for your channels, and what you starred under **For You**. In the phone app, your community keeps your stars with your account, so they come back when you do. Your block list stays on the phone, kept for your account: come back with the same account and your blocks are still there. Another account on this phone does not get them. In the web app, your community keeps your blocks with your account: sign in again, on any browser, and they are back. Nothing about them stays on the computer. **Without your 12 words you cannot get back in.** Check you have them first.
+If the app can't reach your community, it can't check, and says so. It then asks you to keep a way back first, even if you have one.
 
-A phone restored with a sign-in account may have no 12 words. Settings says so. There, **without a linked sign-in account you cannot get back in.** The app says so before you sign out, and **Check Account Protection first** takes you there. If you have the words written down, add them to the phone first (see "Your 12 words").
+The phone asks for your lock screen check before it signs out. The web app has no lock screen to ask, and signs out at once.
+
+Your account and every community you saved are removed from this phone. So are the links to Instagram or TikTok you made for your channels, and what you starred under **For You**. In the phone app, your community keeps your stars with your account, so they come back when you do. Your block list stays on the phone, kept for your account: come back with the same account and your blocks are still there. Another account on this phone does not get them. In the web app, your community keeps your blocks with your account: sign in again, on any browser, and they are back. Nothing about them stays on the computer.
 
 ## Deleting your account
 
-- Tap **Permanently Delete Account**.
+- Tap **Delete my account**.
 - The app checks the other communities on this phone and says what stays. Wait for it.
 - Type **DELETE** or your name and tap **Permanently Purge Account**.
 - Pass your phone's lock screen check, then tap **Permanently Purge** to confirm.
@@ -76,7 +79,7 @@ Your community's server deletes all of the above at once, apart from a message s
 - **If this is the last community on this phone where you are a member,** your key and 12 words go from the phone too, as when you sign out. Write your 12 words down first: they get you back into any community this phone does not list.
 - **If BeanPool's key vault keeps a copy of your key,** from a sign-in account you linked, the app removes it first, while your key is still on the phone. Only your key can remove it, so afterwards nobody could. The vault deletes it at once, and from its backups within 30 days.
 - If the vault does not confirm it, the app says so, and your key stays on the phone for now. Tap **Try Again**, or **Delete Anyway**: your key leaves the phone and the vault copy stays, locked to your sign-in account. To remove it later, you need your key back, with your 12 words or that sign-in account, and a community that has you: in **Account Protection**, open **Where your account can be brought back from** and tap **Remove** next to it.
-- To take BeanPool off the phone altogether, use **Sign Out (Device Only)**.
+- To take BeanPool off the phone altogether, use **Sign out of this phone**.
 - If the community refuses the delete, or does not answer within 20 seconds, nothing on the phone changes. The app says so, and you can try again.
 
 The web app keeps your key in the browser for each community's web address, and deleting removes it for that address only. The phone app and other communities' web addresses keep their own copy. If you pointed the web app at another community under **Advanced / Subsystem**, and the community whose web address it is still has you, the key stays and the web app goes back to that community. If the phone app put a copy of your key in BeanPool's key vault, deleting in the web app does not remove it: remove it in the phone app first: in **Account Protection**, open **Where your account can be brought back from** and tap **Remove** next to it.
@@ -88,7 +91,7 @@ When the community the phone is set to does not have you as a member, the app as
 - **You're not a member here yet**, on the global community, which anyone can join. Your account is fine: tap **Join with this account** to join it with the key and 12 words you already have, or switch to one of your communities. To try a different community, tap **Not this community? Enter another address**.
 - **This community doesn't recognise you**, on a community that joins people by invite. Usually the address is wrong, or you haven't joined it yet. Switch to one of your communities, enter another address and tap **Reconnect**, or tap **Paste an invite** and **Join with this invite** if you have one. The global community is offered too, with a line saying whether you can join it now.
 - On a community in a private preview, its own sentence, **This community is in a private preview. Ask its owner for an invite.**, with a place for an invite from its owner or an admin.
-- **Your account in** (the community's name) **was closed**, when you deleted it there or the community removed it. Your other communities are not affected: switch to one of them or, where the app offers it, join the global community. If the community removed you, it still keeps your profile: tap **Delete my account at** (its name) to erase it. That opens **Settings** at **Permanently Delete Account**, the steps above. Settings is the one place the app still opens for this community; any other screen brings you back to this page.
+- **Your account in** (the community's name) **was closed**, when you deleted it there or the community removed it. Your other communities are not affected: switch to one of them or, where the app offers it, join the global community. If the community removed you, it still keeps your profile: tap **Delete my account at** (its name) to erase it. That opens **Settings** at **Delete my account**, the steps above. Settings is the one place the app still opens for this community; any other screen brings you back to this page.
 
 **Reconnect**, and picking one of your communities, ask that community first. The phone moves only if it has you as a member (or you chose to visit it as a guest). If it doesn't, nothing changes: the phone stays on the community it was on, your list of communities stays as it was, and the app shows that community's page, saying your phone is still where it was and nothing was changed.
 
@@ -96,7 +99,7 @@ If another community on this phone still has you, or can't be reached, the app l
 
 ### If your community removed you
 
-When a community removes a member, it keeps their profile, so that a vote can bring them back. You can still delete your account. In the phone app, the page that says your account there was closed has **Delete my account at** (the community's name), which opens **Permanently Delete Account** in **Settings**: the steps above. Then:
+When a community removes a member, it keeps their profile, so that a vote can bring them back. You can still delete your account. In the phone app, the page that says your account there was closed has **Delete my account at** (the community's name), which opens **Delete my account** in **Settings**: the steps above. Then:
 
 - Your name, photo, bio, contact details, friends and sign-in recovery copies are erased, and so are the words, photos and places of your posts, except your polls.
 - Every message you wrote reads **This message was deleted**, and the photos you sent are deleted.

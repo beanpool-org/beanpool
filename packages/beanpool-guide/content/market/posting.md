@@ -31,7 +31,7 @@ Until everything needed is filled in, the button tells you what is missing, like
 
 In the web app the steps are a little different:
 
-- Tap the **+** button on the Map (named **New Post**), or **+ ADD POST** on the Market.
+- Tap the **+** button on the Map (named **New Post**), or **+ ADD POST** on the Market. On a small window the Market's is a round **+**, and Home has it too.
 - To place your pin, tap **My location**, or tap **Drop a pin** and then tap the map. There is no **Confirm Pin**.
 - The price is a number box and a unit list (**Total**, **/ Hr**, **/ Dy**, **/ Wk**, **/ Mo**). There is no **FREE** button: type 0 to give it away.
 - The title has no 50-character limit.
@@ -60,7 +60,7 @@ Untick it and your name comes off at once. A message already sent stays yours to
 
 ## Not sure what to charge?
 
-On the phone, tap **Not sure what to charge?** under the price. In the web app the form has no such line: open **💡 Pricing Guide** on the Market instead. A rough guide: 40 beans is about an hour of someone's time. The **Community Pricing Guide** has estimates for many everyday things. On the phone, tapping one fills in an Offer for you. In the web app, tapping one opens the New Post form on the Map without filling anything in.
+On the phone, tap **Not sure what to charge?** under the price. In the web app the form has no such line: on the Market, tap **More**, then **Pricing Guide** instead. A rough guide: 40 beans is about an hour of someone's time. The **Community Pricing Guide** has estimates for many everyday things. On the phone, tapping one fills in an Offer for you. In the web app, tapping one opens the New Post form on the Map without filling anything in.
 
 Below the price you see what you will receive after the 1.5% market fee. Gifts have no fee.
 

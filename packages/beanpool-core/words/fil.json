@@ -3939,6 +3939,12 @@
     "one": "{n} araw ang natitira",
     "other": "{n} araw ang natitira"
   },
+  "Show my 12 words": "Ipakita ang aking 12 salita",
+  "I still have my 12 words": "Hawak ko pa ang aking 12 salita",
+  "Add a sign-in": "Magdagdag ng sign-in",
+  "Connect a sign-in": "Magkonekta ng sign-in",
+  "Sign out anyway": "Mag-sign out pa rin",
+  "Go back": "Bumalik",
   "Block {name}": "I-block si {name}",
   "Unblock {name}": "I-unblock si {name}",
   "Approve and hold in trust": "Aprubahan at hawakan sa tiwala",

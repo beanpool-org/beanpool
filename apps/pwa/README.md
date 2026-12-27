@@ -13,7 +13,7 @@
 - **Ledger:** Mutual credit balances, transaction fee warnings, solvency transparency, 0% fee Green Zone (0–200 Beans), and CSV export.
 - **Profile:** Editable profiles with camera/gallery avatar uploads, callsigns, bios, and 3-tier visibility settings.
 - **Identity:** Deterministic Ed25519 identity generation and 12-word seed phrase recovery locally stored in IndexedDB. The 12 words are the sole recovery path on the PWA (SSO recovery is native-only; keeper/social recovery was scrapped in September 2026).
-- **Security:** Private key viewer (reveal/hide + copy), identity wipe with double-confirm, and backup reminder.
+- **Security:** Signing out asks first whether a way back (the 12 words, or a sign-in) is kept, and never blocks; a backup reminder. No screen shows the private key.
 - **Community Status:** Health popover on header tap showing node online/offline status, member count, and membership badge.
 - **Guest Mode:** UI indicators when visiting a node you're not a member of (header badge + sync status).
 - **Detached PWA Architecture:** Make API target configurable (`getNodeApiUrl()`) and derive WebSocket endpoints (`getNodeWsUrl()`). The PWA can be served by the node or deployed on a global CDN/static server while pointing at any sovereign node API.

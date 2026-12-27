@@ -296,7 +296,6 @@
         "85d15dbaf2",
         "8d666c915f",
         "b905142f89",
-        "d6c12adc08",
         "e392efcfb5"
       ],
       "untranslatable": [
@@ -517,11 +516,6 @@
         "d3a52ae719",
         "d51aa4c123",
         "d51c8993b0"
-      ]
-    },
-    "apps/native/words/sw": {
-      "numbers": [
-        "d6c12adc08"
       ]
     },
     "apps/native/words/ta": {

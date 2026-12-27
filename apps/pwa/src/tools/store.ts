@@ -329,7 +329,7 @@ const CLEAR_WAIT_MS = 2_000;
 
 /**
  * Every tool's document, for every community and owner in this browser, gone, and the database with them: part of
- * lib/device-prefs.ts `clearAccountStorage` (Sign Out (Device Only), the delete at the last community). That routine
+ * lib/device-prefs.ts `clearAccountStorage` (Sign out of this browser, the delete at the last community). That routine
  * ends the account's epoch first, so no page writes one back. The store is emptied through a connection (which works
  * even while another tab holds the database open), then the database is deleted; other tabs let go of it when asked.
  * Never throws, and never waits long: a browser with no IndexedDB has nothing to clear.

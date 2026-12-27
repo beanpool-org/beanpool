@@ -49,7 +49,7 @@ export function epochEndsInAnotherTab(end: 'signed-out' | 'cleared', { heard = t
     if (heard) window.dispatchEvent(new StorageEvent('storage', { key: ACCOUNT_EPOCH_KEY, newValue: raw }));
 }
 
-/** Sign Out (Device Only) in another tab: localStorage wiped (the new epoch kept), the event sent, Home's store emptied. */
+/** Sign out of this browser in another tab: localStorage wiped (the new epoch kept), the event sent, Home's store emptied. */
 export async function signOutInAnotherTab(tab: AnotherTab = {}): Promise<void> {
     epochEndsInAnotherTab('signed-out', tab);
     await emptyHomeStore();

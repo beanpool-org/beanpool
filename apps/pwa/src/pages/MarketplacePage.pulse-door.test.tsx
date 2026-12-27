@@ -112,10 +112,12 @@ describe('the Pulse door under the type pills (P3)', () => {
         const d = door()!;
         expect(d).not.toBeNull();
         expect(d.parentElement!.firstElementChild).toBe(d);
-        // The row under the type pills, and the row wraps rather than scrolling sideways (320 px).
+        // The row under the type pills: one line, the door whole and the filters beside it scrolling sideways (27 Dec 2026).
         const pills = screen.getByTestId('feed-type-filter');
         expect(pills.compareDocumentPosition(d) & Node.DOCUMENT_POSITION_FOLLOWING).not.toBe(0);
-        expect(d.parentElement!.className).toMatch(/\bflex-wrap\b/);
+        expect(d.parentElement!.className).not.toMatch(/\bflex-wrap\b/);
+        expect(d.className).toMatch(/\bshrink-0\b/);
+        expect(d.nextElementSibling!.contains(screen.getByTestId('market-filter-chips'))).toBe(true);
         expect(d.textContent).toBe('📡 Pulse ›');
         expect(d).toHaveAttribute('aria-label', 'Open the Pulse');
         expect(d.style.backgroundColor).toBe('var(--bp-card-blue-tint)');
@@ -131,7 +133,7 @@ describe('the Pulse door under the type pills (P3)', () => {
     it('is still there, still first, under Events; the six pills are as they were', async () => {
         await openMarket({ onNavigate: vi.fn() });
         expect(Array.from(screen.getByTestId('feed-type-filter').querySelectorAll('button')).map((b) => b.textContent ?? ''))
-            .toEqual(['All', '★ For You', '🟢 Offers', '🟠 Needs', 'Events', '🗳️ Polls']);
+            .toEqual(['All', '★ For You', 'Offers', 'Needs', 'Events', 'Polls']);
         fireEvent.click(screen.getByRole('button', { name: 'Events' }));
         await wait(30);
         const d = door()!;

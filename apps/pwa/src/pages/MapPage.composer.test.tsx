@@ -9,6 +9,8 @@
  * - SENT: the post goes to exactly who the Who sees it row showed as the button was pressed (DESIGN-market-small-screens-2612
  *   §5.4). Read off what is sent, never off the form's state: every kind x every answer the row can show x every way to it; a
  *   group left or closed meanwhile; a member of no group; an event's Copy and Edit; a photo that is ready late.
+ * - HOST AND AUDIENCE: after any refusal, reload, lost role, closed group or lost connection, the next press sends exactly the host
+ *   and the audience the form shows, or nothing. Who hosts x how the form was opened x what changed under it.
  * - PINS: one way into the pin step. Every way in x Cancel or Confirm x the pins there were before; and a late answer from My
  *   location after each thing that can happen to the pin first.
  * - PRESSES: a live button whose press is refused goes to the first field that is wrong.
@@ -1228,6 +1230,180 @@ describe('SENT: a post goes to exactly who the row showed when the button was pr
         await fill('event', 'Lemons');
         await post(bodies, 'Everyone');
         expect(hosted).not.toHaveBeenCalled();
+    });
+
+    // ── HOST AND AUDIENCE (the review of #3549; the phone's table is who-sees-it-sent-render.test.ts) ──
+    const MINE = { ...CHOIR, viewerRole: 'convenor' };
+    const CHANGES: Record<string, { why: string; asks: boolean; now: () => void }> = {
+        nothing: { why: 'nothing changed', asks: false, now: () => {} },
+        closed: { why: 'Choir closed', asks: true, now: () => { groups([CREW, { ...MINE, closedAt: '2026-12-01T00:00:00Z' }]); } },
+        convenor: { why: 'they no longer convene Choir', asks: false, now: () => { groups([CREW, CHOIR]); } },
+        left: { why: 'they are no longer in Choir', asks: true, now: () => { groups([CREW]); } },
+        // The list read before stands until another is read.
+        offline: { why: 'no connection', asks: false, now: () => { vi.spyOn(api, 'getGroups').mockRejectedValue(new TypeError('Failed to fetch')); } },
+        keeper: { why: 'they no longer keep the hall', asks: false, now: () => { keeps([]); } },
+    };
+    const OF_CHOIR = ['nothing', 'closed', 'convenor', 'left', 'offline'];
+    const keeps = (keys: string[]) => {
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false, keeperOf: keys } as any);
+        vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: keys.map(publicKey => ({ publicKey, name: 'The hall' })) } as any);
+    };
+    const hostBox = () => within(form()).queryByLabelText('Post as') as HTMLSelectElement | null;
+    /** Who hosts, as Post as shows it; with nothing to pick, the member. */
+    const hostShown = () => hostBox()?.selectedOptions[0]?.textContent ?? 'Me';
+    const BY: Record<string, string> = { Me: 'me', Choir: 'me', 'The hall': 'ent-1', 'The enterprise': 'ent-1' };
+    /** Every post asked of the node, by the member or as an enterprise; each refused. */
+    function refusing() {
+        const sent: Array<[string, string]> = [];
+        vi.spyOn(api, 'createMarketplacePost').mockImplementation(async (body) => { sent.push(['me', sentTo(body)]); throw REFUSED(); });
+        vi.spyOn(api, 'treasuryPostEvent').mockImplementation(async (enterprise, body) => { sent.push([enterprise, sentTo(body)]); throw REFUSED(); });
+        return sent;
+    }
+    /** Presses the button: what goes is what the form shows, or nothing while it asks. */
+    async function tap(sent: Array<[string, string]>, kind: Kind) {
+        const [by, who] = [kind === 'event' ? hostShown() : 'Me', whoSees()];
+        const before = sent.length;
+        await press(submit()!);
+        expect(sent.slice(before), `the form: ${by}, ${who}`).toEqual(who === 'ask' ? [] : [[BY[by], who === 'no row' ? 'Everyone' : who]]);
+    }
+    /** From a filled form for `who`: the change, two presses the node refuses, then the member's own answers. */
+    async function throughTheChange(sent: Array<[string, string]>, kind: Kind, change: string, who: Who, reopen?: () => Promise<void>) {
+        const shows = who === 'Choir' && CHANGES[change].asks ? 'ask' : who;
+        expect(whoSees()).toBe(who);
+        CHANGES[change].now();
+        await tap(sent, kind);
+        await waitFor(() => expect(whoSees()).toBe(shows));
+        await tap(sent, kind);
+        if (reopen) { await reopen(); await tap(sent, kind); }
+        expect(whoSees(), 'nobody has picked since').toBe(shows);
+        if (shows === 'ask') expect(within(form()).getByTestId('audience-held')).toHaveTextContent(HELD_WORDS);
+        // Their own answer stands, also when the list turns round again under it: Choir is back, and theirs.
+        if (kind !== 'event' || BY[hostShown()] === 'me') {
+            await choose('Garden Crew');
+            groups([CREW, MINE]);
+            await tap(sent, kind);
+            await tap(sent, kind);
+            expect(whoSees()).toBe('Garden Crew');
+        }
+        await choose('Everyone');
+        await tap(sent, kind);
+        expect(whoSees()).toBe('Everyone');
+    }
+    /** An event's Copy, opened by its door. */
+    async function openCopy(of: object) {
+        vi.spyOn(api, 'getMarketplacePosts').mockImplementation(async (filter?: any) => (filter?.id === HOSTED.id ? [{ ...HOSTED, ...of }] : []) as any);
+        await show({ copyEventPostId: HOSTED.id, onCopyEventHandled: () => {} });
+        await waitFor(() => expect(box(TITLE_BOX.event)?.value).toBe('Working bee'));
+    }
+    const COPIES: Record<string, { of: object; who: Who; host: string }> = {
+        'a Copy of their own for Everyone': { of: {}, who: 'Everyone', host: 'Me' },
+        "a Copy of Choir's": { of: { audienceScope: 'group', targetGroupId: 'g2' }, who: 'Choir', host: 'Choir' },
+        'a Copy of one for Garden Crew': { of: { audienceScope: 'group', targetGroupId: 'g1' }, who: 'Garden Crew', host: 'Me' },
+        "a Copy of the hall's": { of: { authorPublicKey: 'ent-1' }, who: 'Everyone', host: 'The hall' },
+    };
+    const EVENTS = ['new', ...Object.keys(COPIES)].flatMap(opened => ['left alone', 'Me', 'Choir', 'The hall'].flatMap(picked => {
+        const of = [COPIES[opened]?.host ?? 'Me', picked];
+        const changes = ['nothing', ...(of.includes('Choir') ? OF_CHOIR.slice(1) : []), ...(of.includes('The hall') ? ['keeper'] : [])];
+        return changes.map(change => ({ opened, picked, change, why: CHANGES[change].why }));
+    }));
+    it.each(EVENTS)('host and audience: an event, $opened, Post as $picked: $why', async ({ opened, picked, change }) => {
+        groups([CREW, MINE]);
+        keeps(['ent-1']);
+        const sent = refusing();
+        const copy = COPIES[opened];
+        if (copy) await openCopy(copy.of);
+        else { await show(); await plus(); await pick('event'); }
+        await waitFor(() => expect([...hostBox()!.options].map(o => o.textContent)).toEqual(['Me', 'The hall', 'Choir']));
+        await fill('event', 'Lemons');
+        if (picked !== 'left alone') await act(async () => { fireEvent.change(hostBox()!, { target: { value: [...hostBox()!.options].find(o => o.textContent === picked)!.value } }); });
+        const as = picked === 'left alone' ? copy?.host ?? 'Me' : picked;
+        expect(hostShown()).toBe(as);
+        const who = as === 'Choir' ? 'Choir' : as === 'The hall' ? 'Everyone' : copy?.who ?? 'Everyone';
+        // Put away and opened again with its words. A Copy put away is gone.
+        await throughTheChange(sent, 'event', change, who, copy ? undefined : async () => { await CLOSE(); await plus(); await pick('event'); await fill('event', 'Lemons'); });
+    });
+
+    it.each([['before the lists of theirs answer', null], ['once they no longer keep it', []]] as const)("host and audience: a Copy of the hall's, sent %s: Post as names the enterprise it goes out from", async (_when, keys) => {
+        if (keys) keeps([...keys]);
+        else vi.spyOn(api, 'getBalance').mockReturnValue(new Promise(() => {}));
+        const sent = refusing();
+        await openCopy({ authorPublicKey: 'ent-1' });
+        await fill('event', 'Lemons');
+        expect(hostShown()).toBe('The enterprise');
+        await tap(sent, 'event');
+        await tap(sent, 'event');
+        expect(sent).toHaveLength(2);
+        await act(async () => { fireEvent.change(hostBox()!, { target: { value: 'me' } }); });
+        await tap(sent, 'event');
+        expect(sent.at(-1)).toEqual(['me', 'Everyone']);
+    });
+
+    const LISTINGS = [['offer', 'new'], ['offer', 'a kept draft'], ['offer', "the List sheet's"], ['need', 'new'], ['need', 'a kept draft'], ['poll', 'new']] as Array<[Kind, string]>;
+    it.each(LISTINGS.flatMap(([kind, opened]) => OF_CHOIR.map(change => ({ kind, opened, change, why: CHANGES[change].why }))))('host and audience: $kind for Choir, $opened: $why', async ({ kind, opened, change }) => {
+        groups([CREW, MINE]);
+        const sent = refusing();
+        if (opened === "the List sheet's") await show({ openDraft: { type: 'offer', title: 'Lemons', description: 'A box', category: 'food', credits: 2, priceType: 'fixed', repeatable: false, cashAlsoNeeded: false } });
+        else { await show(); await plus(); }
+        await fill(kind, 'Lemons');
+        await listed();
+        await choose('Choir');
+        if (opened === 'a kept draft') { page.unmount(); await show(); await plus(); expect(box(TITLE_BOX[kind])!.value).toBe('Lemons'); await fill(kind, 'Lemons'); await listed(); }
+        await throughTheChange(sent, kind, change, 'Choir');
+    });
+
+    // A tool's Offer ticked for the shop, then for a group: the tick's place says why it isn't going in, it goes without the shop, and
+    // the next Offer is no part of it (the phone's half: shop-composer-offer.test.ts).
+    it("an Offer ticked for the shop, then for a group: says why it doesn't go in, and the next Offer has no shop left over", async () => {
+        const SAYS = "An Offer for a group doesn't go in your shop: a shop shows only what everyone can see.";
+        groups([CREW, CHOIR]);
+        vi.stubGlobal('fetch', async (url: string) => (url.endsWith('/api/shops/mine')
+            ? { ok: true, status: 200, json: async () => ({ shop: { id: 'shop-1', name: 'Wren', ownerName: 'Wren', ownerPublicKey: ME.publicKey, category: 'tools', counts: { things: 1, available: 1, toBorrow: 0, toBuy: 1, out: 0, newThisWeek: 0 }, paused: false, backOn: null, photoUrl: null } }) }
+            : { ok: false, status: 404, json: async () => ({}) }));
+        try {
+            const bodies = node();
+            await show({ openDraft: { type: 'offer', title: 'Lemons', description: 'A box', category: 'food', credits: 2, priceType: 'fixed', repeatable: false, cashAlsoNeeded: false, shop: true } });
+            await fill('offer', 'Lemons');
+            const tick = () => within(form()).queryByTestId('composer-shop-toggle');
+            const note = () => within(form()).queryByTestId('composer-shop-group-note');
+            await waitFor(() => expect(tick()).toHaveAttribute('aria-checked', 'true'));
+            await listed();
+            expect(note()).toBeNull();
+            await choose('Choir');
+            expect([tick(), note()?.textContent]).toEqual([null, SAYS]);
+            await choose('Everyone');
+            expect(note()).toBeNull();
+            expect(tick(), 'as they left it').toHaveAttribute('aria-checked', 'true');
+            // Unticked: nothing was asked for, so nothing is said.
+            await press(tick()!);
+            await choose('Choir');
+            expect(note()).toBeNull();
+            await choose('Everyone');
+            await press(tick()!);
+            await choose('Choir');
+            await post(bodies, 'Choir');
+            expect(bodies[0]).not.toHaveProperty('shopId');
+            await plus();
+            await fill('offer', 'Limes');
+            expect([tick(), note()]).toEqual([null, null]);
+            await post(bodies, 'Everyone');
+            expect(bodies[1]).not.toHaveProperty('shopId');
+        } finally { vi.unstubAllGlobals(); }
+    });
+
+    it.each(Object.keys(CHANGES))("host and audience: an event's Edit, saved again after a refusal (%s): neither is ever sent", async (change) => {
+        groups([CREW, MINE]);
+        keeps(['ent-1']);
+        const edit = vi.spyOn(api, 'updateMarketplacePost').mockRejectedValueOnce(REFUSED()).mockResolvedValue({ success: true, post: HOSTED } as any);
+        vi.spyOn(api, 'getMarketplacePosts').mockImplementation(async (filter?: any) => (filter?.id === HOSTED.id ? [{ ...HOSTED, audienceScope: 'group', targetGroupId: 'g2' }] : []) as any);
+        await show({ editEventPostId: HOSTED.id, onEditEventHandled: () => {} });
+        await waitFor(() => expect(box(TITLE_BOX.event)?.value).toBe('Working bee'));
+        type(box(TITLE_BOX.event)!, 'Lemons');
+        CHANGES[change].now();
+        await press(submit()!);
+        expect([whoSees(), hostBox()]).toEqual(['no row', null]);
+        await press(submit()!);
+        expect(edit).toHaveBeenCalledTimes(2);
+        expect(JSON.stringify(edit.mock.calls.map(c => c[2]))).not.toMatch(/audience|targetGroup|author|ent-1|g2/i);
     });
 
     // A photo still being prepared as the form changes hands: `then` is the form it finds when it is ready.

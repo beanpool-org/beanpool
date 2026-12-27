@@ -80,7 +80,7 @@ import { AddressSearch } from '../components/AddressSearch';
 import { NewAccountCard } from '../components/NewAccountCard';
 import { nodeRefusal, PROBATION_LIMIT, type NodeRefusal } from '../lib/node-refusal';
 import { giftSheetFor, giftThanksFor } from '../lib/gift-moment';
-import { AUDIENCE_WORDS, audienceOfGroup, audienceSent, EVERYONE, groupNameShown, groupsToPostTo, mustAskAudience, sameAudience, type PostAudience } from '@beanpool/core';
+import { AUDIENCE_WORDS, audienceOfGroup, audienceSent, EVERYONE, groupNameShown, groupsToPostTo, hostFits, mustAskAudience, sameAudience, type PostAudience } from '@beanpool/core';
 import { dropComposerPost, keepComposerPost, keptPostClosed, keptPostHasWords, keptPostPrint, readComposerPost, type KeptPost } from '../lib/composer-draft';
 import { composerVisitorNote, visitorsSeeListings } from '../lib/visitor-lobby';
 import { communityInfoOnce } from '../lib/visitor-lobby-gate';
@@ -221,10 +221,6 @@ function visibleMapFrame(map: L.Map): MapFrame {
  * there is no group to offer.
  */
 interface Audience extends PostAudience { kept?: boolean; answered?: boolean }
-
-/** Whether an event's host (Post as) can host for this audience: an enterprise for Everyone, a group for itself, Me for any. */
-const hostFits = (host: string, audience: PostAudience) =>
-    host.startsWith('ent:') ? audience.scope === 'public' : !host.startsWith('group:') || sameAudience(audience, audienceOfGroup(host.slice('group:'.length)));
 
 /** A Need as the member typed it, kept while an Offer is written in its place (the Need door, DESIGN-credit-unlock-offer-fable.md §2.7). */
 interface NeedAside {
@@ -1087,6 +1083,9 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // The host the form stands by: an enterprise hosts for everyone, a group for itself, so a host left from another audience
     // is Me. Else an event written for a group went out to everyone, the enterprise's.
     const hostNow = hostFits(eventHost, audience) ? eventHost : 'me';
+    // The enterprise a copy names, when the list of theirs doesn't have it (not answered, or no longer theirs): Post as still names
+    // it, for the event goes out from it. A select with no option for its value would show Me.
+    const hostUnlisted = hostNow.startsWith('ent:') && !keeperOf.includes(hostNow.slice(4));
     // An enterprise is hosting this event, so its audience is the whole community and nothing else (#1054).
     const enterpriseHostsEvent = newPostType === 'event' && !eventEdit && hostNow.startsWith('ent:');
 
@@ -3724,7 +3723,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                 {t('Copied from your last one. Pick the new date and time. The photo is not copied — add one again if you want.')}
                             </p>
                         )}
-                        {!eventEdit && (keeperOf.length > 0 || convenorGroups.length > 0) && (
+                        {!eventEdit && (keeperOf.length > 0 || convenorGroups.length > 0 || hostUnlisted) && (
                             <div>
                                 <label htmlFor="event-host" className="block text-xs font-bold text-nature-600 dark:text-nature-300 uppercase tracking-wider mb-1">{t('Post as')}</label>
                                 <select
@@ -3747,6 +3746,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                     {keeperOf.map((pk, i) => (
                                         <option key={pk} value={`ent:${pk}`}>{keeperNames[pk] || t('Enterprise {id}', { id: i + 1 })}</option>
                                     ))}
+                                    {hostUnlisted && <option value={hostNow}>{t('The enterprise')}</option>}
                                     {convenorGroups.map(g => (
                                         <option key={g.id} value={`group:${g.id}`}>{g.name}</option>
                                     ))}
@@ -4406,6 +4406,10 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                     testId="composer-shop-toggle"
                                 />
                             </div>
+                        )}
+                        {/* Ticked, then turned to a group: the tick goes, and this says why. Back on Everyone it is as they left it. */}
+                        {newPostType === 'offer' && audienceGroup && composerInShop && (
+                            <p data-testid="composer-shop-group-note" role="status" className="m-0 py-2 px-1 text-sm text-nature-700 dark:text-nature-300 break-words">{t(AUDIENCE_WORDS.notInShop)}</p>
                         )}
 
                         {/* #143 step 4 — how far this listing travels (shared with edit form). */}

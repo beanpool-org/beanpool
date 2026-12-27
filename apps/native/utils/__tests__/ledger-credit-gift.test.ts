@@ -251,7 +251,9 @@ const buttonSaying = (words: string) => Array.from(host.querySelectorAll('button
 const text = () => host.textContent ?? '';
 /** Each piece of text drawn on its own (a leaf): the Send tab is the words "Credit line" alone, while the Ledger's own line under
  *  the balance names the credit line inside a longer sentence ("≈ 3.0 hrs of value · Credit line 150", credit bar R4). */
-const pieces = () => Array.from(host.querySelectorAll('*')).filter((el) => el.children.length === 0).map((el) => (el.textContent ?? '').trim());
+// The Wallet's strip names the member's own "Credit line" (core WALLET_WORDS), as the web's tile does: not the Send tab.
+const inStrip = (el: Element) => !!el.parentElement?.querySelector(':scope > [data-testid="ledger-metric-credit-line"]');
+const pieces = () => Array.from(host.querySelectorAll('*')).filter((el) => el.children.length === 0 && !inStrip(el)).map((el) => (el.textContent ?? '').trim());
 const styleOf = (el: Element | null | undefined) => JSON.parse(el?.getAttribute('data-style') || '{}');
 
 async function openSend(label = 'Send Beans') {
@@ -326,12 +328,13 @@ describe('the Credit line tab beside Beans on Send (G1)', () => {
         node.balance = { ...HOLDER, balance_c: 0 };
         await render();
         await click(byTestId('ledger-wallet-tab'), 'Wallet');
-        expect(byLabel('Send Beans')).toBeNull();
-        await click(byLabel('Give part of your credit line'), 'Give part of your credit line');
+        // Beans can't go: Send Beans waits, with why under it; giving part of the line is its own button (design §2.7).
+        expect(byTestId('ledger-send-why')?.textContent).toBe('You can only send Beans you hold. You hold none right now.');
+        await click(byTestId('ledger-give-credit'), 'Give part of your credit line');
         expect(byTestId('credit-gift-words')).not.toBeNull();
         await click(byTestId('send-kind-beans'), 'Beans');
-        expect(byTestId('send-beans-locked')?.textContent).toBe('You can only send beans you currently hold — direct sends require a positive balance.');
-        expect(buttonSaying('Confirm Transfer')).toBeNull();
+        expect(byTestId('send-beans-locked')?.textContent).toBe('You can only send Beans you hold. You hold none right now.');
+        expect(byTestId('send-confirm')).toBeNull();
     });
 
     it('Beans locked, and all of it given: the node\'s sentence for that, and Cancel still closes the form (round 2)', async () => {
@@ -339,7 +342,7 @@ describe('the Credit line tab beside Beans on Send (G1)', () => {
         node.offer = { offered: true, max: 10000, room: 2500, canGive: 2500, why: null };
         await render();
         await click(byTestId('ledger-wallet-tab'), 'Wallet');
-        await click(byLabel('Give part of your credit line'), 'Give part of your credit line');
+        await click(byTestId('ledger-give-credit'), 'Give part of your credit line');
         await pickMia();
         await type(byLabel('Credit line to give'), '25');
         const allGiven = 'You’ve no credit line left to give: only credit line someone gave you can be passed on. Your known floor and the credit you earned stay yours.';
@@ -350,10 +353,10 @@ describe('the Credit line tab beside Beans on Send (G1)', () => {
         expect(byTestId('credit-gift-words')?.textContent).toBe(allGiven);
         expect(text()).not.toContain('nobody has given you any');
         // Nothing left to send or give, and the form still open: its button is Cancel, never the lock, and it closes it.
-        expect(text()).not.toContain('Send Beans (needs positive balance)');
+        expect(byTestId('ledger-send-why')).toBeNull();
         await click(byLabel('Cancel'), 'Cancel');
         expect(byTestId('credit-gift-words')).toBeNull();
-        expect(text()).toContain('Send Beans (needs positive balance)');
+        expect(byTestId('ledger-send-why')?.textContent).toContain('You hold none right now.');
     });
 
     it('Beans locked and nothing to give: Send stays locked as before', async () => {
@@ -361,8 +364,9 @@ describe('the Credit line tab beside Beans on Send (G1)', () => {
         node.offer = { offered: true, max: 10000, room: 5000, canGive: 0, why: 'You’re using the credit line someone gave you, so none of it is free to give now.' };
         await render();
         await click(byTestId('ledger-wallet-tab'), 'Wallet');
-        expect(text()).toContain('Send Beans (needs positive balance)');
-        expect(byLabel('Give part of your credit line')).toBeNull();
+        expect(byTestId('ledger-send')?.textContent).toBe('Send Beans');
+        expect(byTestId('ledger-send-why')?.textContent).toContain('You hold none right now.');
+        expect(byTestId('ledger-give-credit')).toBeNull();
     });
 
     it('at 320 dp with 1.3× text the two tabs share the row and each wraps its words, never cut short', async () => {

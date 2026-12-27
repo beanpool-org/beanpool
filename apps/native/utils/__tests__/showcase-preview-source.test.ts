@@ -77,13 +77,13 @@ describe('the preview sources', () => {
     it("the member's own Ledger in preview: every path to a node or a transfer returns first, and Send and Export are the marker", () => {
         const ledger = read('app/(tabs)/ledger.tsx');
         // Each of these reads the node or moves Beans; in preview each one's first line returns (or opens the sheet).
-        for (const fn of ['loadMembers = () =>', 'handleSend = async () =>', 'handleGift = async () =>', 'handleExport = async () =>', 'openSend = async () =>']) {
+        for (const fn of ['loadMembers = () =>', 'handleSend = async () =>', 'handleGift = async () =>', 'handleExport = async () =>', "openSend = async (kind: 'beans' | 'credit' = 'beans') =>"]) {
             const at = ledger.indexOf(fn);
             expect(at, fn).toBeGreaterThan(-1);
             expect(ledger.slice(at, at + 140), fn).toMatch(/\{\s*if \(preview( \|\| beansMode === undefined)?\) (return;|\{ setSheetOpen\(true\); return; \})/);
         }
-        // Send is the marker's action on both tabs: Levels' quick Send and the Wallet's.
-        expect(ledger.match(/\{preview \? <LocalCommunityMark variant="action" feature="beans" label=\{t\('Send Beans'\)\} \/> : <Pressable/g)).toHaveLength(2);
+        // Send is the marker's action: the Wallet's Send (Levels shows a level and nothing else).
+        expect(ledger.match(/\{preview \? <LocalCommunityMark variant="action" feature="beans" label=\{t\('Send Beans'\)\} \/> : <Pressable/g)).toHaveLength(1);
         // Export: the member's own button only when not in preview, and in preview the marker on a row of its own (it ran off
         // the edge beside the heading at 320 dp: scratch/global-previews-audit/PHONE.md §3 item 3).
         expect(ledger).toMatch(/\{!preview && \(\s*<Pressable style=\{styles\.exportBtn\}/);

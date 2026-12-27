@@ -3,7 +3,7 @@ slug: commons-fund
 title: Ang Komun
 summary: Ang pinagsasaluhang munggo ng iyong komunidad: saan nanggagaling, at paano ginagastos.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: 416fee7816ac0759
+source-hash: 6d835ebf45fbbe0a
 ---
 
 ## Ano ito
@@ -18,7 +18,7 @@ Pumapasok dito ang mga munggo mula sa:
 
 ## Pagtingin dito
 
-I-tap ang **Komun**. Sa itaas, ipinapakita ng **Commons Pool** kung gaano karaming munggo ang hawak nito. Sa telepono, i-tap ang **ⓘ** sa tabi ng pamagat ng Komun. Sa web app, buksan ang **Talaan**, i-tap ang **Wallet**, pagkatapos ay **Commons Pool ⓘ**. Ang alinman dito ay magbubukas ng panel na may **Paano Ito Gumagana**, **Mga Bayad sa Sirkulasyon** at **Pagboto**.
+I-tap ang **Komun**. Sa itaas, ipinapakita ng **Commons Pool** kung gaano karaming munggo ang hawak nito. Sa telepono, i-tap ang **ⓘ** sa tabi ng pamagat ng Komun. Sa web app, buksan ang **Talaan**, i-tap ang **Wallet**, pagkatapos ay **Ang Komun ⓘ**. Ang alinman dito ay magbubukas ng panel na may **Paano Ito Gumagana**, **Mga Bayad sa Sirkulasyon** at **Pagboto**.
 
 Ang mga negosyo, kabilang ang mga tumatakbo para sa Komun, ay nakalista sa **Komun**, sa ilalim ng **Mga Grupo**. I-tap ang isa upang makita ang balanse nito at bawat munggo na pumasok at lumabas. Nakikita ng bawat miyembro ang mga halaga; kung sino ang nagbayad o binayaran, at ang tala, ang mga tagapangalaga lamang nito at ang miyembrong iyon ang nakakakita.
 

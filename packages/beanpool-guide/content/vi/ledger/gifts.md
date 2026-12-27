@@ -3,7 +3,7 @@ slug: gifts
 title: Gửi quà tặng
 summary: Gửi đậu cho ai đó mà không cần giao dịch trao đổi.
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: 9927e17d9a57c539
+source-hash: f68d4ba1248f428b
 ---
 
 ## Điều kiện cần trước khi gửi
@@ -11,7 +11,7 @@ source-hash: 9927e17d9a57c539
 - Bạn cần hoàn tất một giao dịch trên chợ, dù nhỏ đến đâu.
 - Bạn chỉ có thể tặng số đậu bạn đang có. Một món quà tặng không bao giờ có thể đưa số dư của bạn xuống dưới mức 0.
 
-Cho đến lúc đó, nút sẽ cho biết điều kiện còn thiếu, chẳng hạn như **cần 1 giao dịch hoàn tất** hoặc **cần có số dư dương**.
+Cho đến lúc đó **Gửi đậu** bị tắt, và một dòng bên dưới cho biết lý do: **Bạn có thể gửi đậu sau giao dịch đầu tiên ở Chợ.** hoặc **Bạn chỉ có thể gửi số đậu bạn đang có. Hiện bạn không có đậu nào.**
 
 Huy hiệu tin cậy của bạn không ảnh hưởng đến việc này.
 
@@ -20,8 +20,8 @@ Huy hiệu tin cậy của bạn không ảnh hưởng đến việc này.
 - Nhấn **Sổ cái**, sau đó nhấn **Ví**, rồi nhấn **Gửi đậu**.
 - Nhấn **Chọn người nhận...**, tìm kiếm tên của họ và nhấn vào đó.
 - Nhập **Số lượng**. Thêm **Ghi chú** nếu bạn thích, chẳng hạn như "Cảm ơn vì số cà chua".
-- Kiểm tra lại mục **Người nhận nhận được:**. Quà tặng không mất phí, vì vậy họ sẽ nhận được toàn bộ số tiền.
-- Nhấn **Xác nhận chuyển**. Trên điện thoại bạn sẽ thấy **✓ Đã gửi!**; trong ứng dụng web biểu mẫu sẽ đóng lại và món quà tặng sẽ hiển thị trong các giao dịch của bạn.
+- Kiểm tra số người nhận sẽ nhận được, hiển thị bên dưới ghi chú. Quà tặng không mất phí, vì vậy họ sẽ nhận được toàn bộ số tiền.
+- Nhấn **Gửi** (nút ghi rõ bao nhiêu đậu). Trên điện thoại bạn sẽ thấy **✓ Đã gửi!**; trong ứng dụng web biểu mẫu sẽ đóng lại và món quà tặng sẽ hiển thị trong các giao dịch của bạn.
 
 Một món quà tặng không thể thu hồi lại. Hãy kiểm tra kỹ tên người nhận trước khi gửi.
 

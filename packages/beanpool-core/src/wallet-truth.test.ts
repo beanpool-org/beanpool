@@ -3,7 +3,7 @@
  * node took says so, with its amount and who it went to.
  */
 import { describe, it, expect, afterEach } from 'vitest';
-import { walletListView, walletBalanceView, sentLine, WALLET_TRUTH_WORDS, walletFigure, WALLET_NO_FIGURE, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine, standingFigure, creditLineOf } from './wallet-truth.js';
+import { walletListView, walletBalanceView, sentLine, WALLET_TRUTH_WORDS, walletFigure, WALLET_NO_FIGURE, walletSendGate, walletRowAmount, walletRowFeeLine, standingFigure, creditLineOf } from './wallet-truth.js';
 import { setLanguage, t } from './words.js';
 
 const ROW = { id: 'tx1' };
@@ -86,6 +86,7 @@ describe('walletFigure: no balance read is never 0 Beans (owed web walk, 25 Dec 
         ['its read failed, none held', undefined, WALLET_NO_FIGURE],
         ['a figure that is no number', Number.NaN, WALLET_NO_FIGURE],
         ['read: 9.85 held', 985, '+9.85'],
+        // A zero wears no sign (money words §2.7): there is nothing in credit and nothing owed.
         ['read: none held', 0, '0'],
         ['read: in credit by 1', -100, '−1'],
     ];
@@ -134,23 +135,6 @@ describe('walletSendGate: every case of a standing read, or not', () => {
     ];
     for (const [name, standing, want] of cases) {
         it(name, () => expect(walletSendGate(standing)).toBe(want));
-    }
-});
-
-describe('walletSendPill: every gate, with part of the credit line open to give or not (review of #3467)', () => {
-    // [gate, giftOpen, what the pill says]. The credit line comes before an unread standing: the press opens its form.
-    const cases: Array<[ReturnType<typeof walletSendGate>, boolean, ReturnType<typeof walletSendPill>]> = [
-        ['open', false, 'send'],
-        ['open', true, 'send'],
-        ['unread', false, 'send'],
-        ['unread', true, 'gift'],
-        ['needsTrade', false, 'needsTrade'],
-        ['needsTrade', true, 'gift'],
-        ['needsBalance', false, 'needsBalance'],
-        ['needsBalance', true, 'gift'],
-    ];
-    for (const [gate, giftOpen, want] of cases) {
-        it(`${gate}, ${giftOpen ? 'part of the credit line open' : 'no credit line to give'}: ${want}`, () => expect(walletSendPill(gate, giftOpen)).toBe(want));
     }
 });
 

@@ -27,8 +27,8 @@ O que a sua confiança realmente altera é o quanto a sua linha de crédito pode
 
 ## Onde encontrar
 
-- **Registro**, depois **Níveis:** seu emblema, quanta confiança você tem e quanto falta para o próximo. **TODOS OS NÍVEIS** mostra todos os emblemas. Aquele que você ainda não alcançou exibe **Próximo nível** ou **Mais adiante**, com a quantidade de confiança necessária: algo para você alcançar com o tempo, nunca algo que esteja sendo negado a você.
-- **O QUE CONSTRÓI SUA CONFIANÇA:** o quanto você negociou, com quantas pessoas e a sua avaliação.
+- **Registro**, depois **Níveis:** seu emblema, seus pontos de confiança e quantos faltam para o próximo nível. **Os quatro níveis** mostra cada emblema e onde ele começa: algo para alcançar com o tempo, nunca algo negado a você.
+- **O que forma seus pontos de confiança:** quanto você trocou no Mercado, com quantas pessoas, e as suas avaliações.
 - Em publicações e perfis, ao lado do nome de cada membro.
 
 No celular, o filtro **Confiança** do Mercado pode mostrar apenas publicações de membros com determinado emblema ou superior, apenas **Recém-chegados** ou apenas membros com **Fundadores**, que ainda não negociaram. No aplicativo web, **🌱 Novos membros** mostra publicações de membros que ainda não negociaram.

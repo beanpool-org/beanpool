@@ -3,7 +3,7 @@ slug: decisions
 title: Voter une Décision
 summary: Trouver les Décisions ouvertes, voter, modifier votre vote et voir les résultats.
 related: proposing-a-decision, rules, polls, commons-fund, the-top-bar, beans-and-the-global-community
-source-hash: 14515121c418382d
+source-hash: 452e31ef4dab0c7b
 ---
 
 ## Où les trouver
@@ -59,4 +59,4 @@ Touchez **Historique des décisions**. Choisissez **Tout**, **Exécutée**, **Re
 
 ## En savoir plus
 
-Sur le téléphone, touchez le **ⓘ** à côté du titre Communs pour comprendre le fonctionnement des haricots des Communs et du vote. Dans l'application web, ouvrez le **Registre**, touchez **Portefeuille**, puis **Fonds des Communs ⓘ**.
+Sur le téléphone, touchez le **ⓘ** à côté du titre Communs pour comprendre le fonctionnement des haricots des Communs et du vote. Dans l'application web, ouvrez le **Registre**, touchez **Portefeuille**, puis **Les Communs ⓘ**.

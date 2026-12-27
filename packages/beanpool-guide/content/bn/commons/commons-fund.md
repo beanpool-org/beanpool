@@ -3,7 +3,7 @@ slug: commons-fund
 title: যৌথ তহবিল
 summary: আপনার কমিউনিটির অংশীদারী শিম: এগুলো কোথা থেকে আসে এবং কীভাবে ব্যয় করা হয়।
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: 416fee7816ac0759
+source-hash: 6d835ebf45fbbe0a
 ---
 
 ## এটি কী

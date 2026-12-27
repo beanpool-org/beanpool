@@ -17,6 +17,8 @@ import {
     creditNoteColours,
     creditStandingCard,
     type CreditStandingAnswer,
+    t,
+    WALLET_WORDS,
 } from '@beanpool/core';
 
 const METER = creditMeterCss();
@@ -31,31 +33,30 @@ interface Props {
     /** What a tap opens. */
     onOpen?: () => void;
     className?: string;
+    /**
+     * The Ledger draws the card in two (design §2.7, so its tabs are on a small first screen): 'bar', above the tabs, is
+     * "Your balance", the ⓘ and the bar with its labels; 'words', in the Wallet, is the sentences, the note and the parts.
+     */
+    part?: 'bar' | 'words';
 }
 
-export function CreditBar({ answer, onOpen, className = '' }: Props) {
+export function CreditBar({ answer, onOpen, className = '', part }: Props) {
     const card = creditStandingCard(answer);
     const pic = creditBarPicture(answer);
     const label = creditLabelColours(pic.tone, METER);
     const note = card.note ? { ...card.note, ...creditNoteColours(card.note.tone, METER) } : null;
     const { limit, zero, fee } = pic.marks;
-    return (
-        <button
-            type="button"
-            onClick={onOpen}
-            aria-label={card.spoken}
-            data-testid="credit-card"
-            className={`block w-full min-h-[44px] text-left bg-transparent border-0 p-0 m-0 cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${className}`}
-        >
+    const body = (
+        <>
             <span className="flex items-start justify-between gap-2">
-                <span className="text-base leading-tight font-extrabold text-nature-950 dark:text-white" data-testid="credit-headline">{card.headline}</span>
+                <span className="text-base leading-tight font-extrabold text-nature-950 dark:text-white" data-testid={part === 'bar' ? 'credit-title' : 'credit-headline'}>{part === 'bar' ? t(WALLET_WORDS.yourBalance) : card.headline}</span>
                 {/* The small "i": the card is a button. Drawn by CSS, so no letter sits outside the words layer. */}
-                <span aria-hidden="true" data-testid="credit-info" className="shrink-0 w-5 h-5 rounded-full border-[1.5px] border-solid border-nature-600 dark:border-nature-300 text-nature-600 dark:text-nature-300 text-xs leading-[1.0625rem] text-center italic font-bold font-serif after:content-['i']" />
+                {part !== 'words' && <span aria-hidden="true" data-testid="credit-info" className="shrink-0 w-5 h-5 rounded-full border-[1.5px] border-solid border-nature-600 dark:border-nature-300 text-nature-600 dark:text-nature-300 text-xs leading-[1.0625rem] text-center italic font-bold font-serif after:content-['i']" />}
             </span>
-            <span className="block mt-1 text-[0.84375rem] leading-snug text-nature-700 dark:text-nature-200" data-testid="credit-sentence">{card.sentence}</span>
+            {part !== 'bar' && <span className="block mt-1 text-[0.84375rem] leading-snug text-nature-700 dark:text-nature-200" data-testid="credit-sentence">{card.sentence}</span>}
 
             {/* The drawing: hidden from screen readers, whose label above says it all. */}
-            <span aria-hidden="true" className="block relative mt-2 pt-7 select-none" data-testid="credit-drawing">
+            {part !== 'words' && <span aria-hidden="true" className="block relative mt-2 pt-7 select-none" data-testid="credit-drawing">
                 <span className="block relative h-[15px] rounded-[9px]" style={{ background: RAINBOW }}>
                     <span className="absolute inset-0 rounded-[9px] overflow-hidden">
                         {pic.stripes && (
@@ -117,19 +118,32 @@ export function CreditBar({ answer, onOpen, className = '' }: Props) {
                     <span className="min-w-0 [overflow-wrap:break-word] text-center px-1.5">{zero.words}<span className="hidden sm:block mt-[3px]">{zero.line}</span></span>
                     <span className="min-w-0 [overflow-wrap:break-word] pl-1.5">{fee.words}<span className="hidden sm:block mt-[3px]">{fee.line}</span></span>
                 </span>
-            </span>
+            </span>}
 
-            {note && (
+            {part !== 'bar' && note && (
                 <span className="flex gap-2 items-start mt-2.5 px-2.5 py-2 rounded-[9px] text-[0.78125rem] leading-snug" style={{ background: note.tint, color: note.ink }} data-testid="credit-note">
                     <span aria-hidden="true" className="shrink-0 font-extrabold min-w-[1.1em] text-center">{note.icon}</span>
                     <span>{note.text}</span>
                 </span>
             )}
-            {card.parts && (
+            {part !== 'bar' && card.parts && (
                 <span className="block mt-2.5 pt-2 border-0 border-t border-solid border-nature-200 dark:border-nature-800 text-[0.78125rem] leading-normal text-nature-700 dark:text-nature-200" data-testid="credit-parts">
                     {card.parts}
                 </span>
             )}
+        </>
+    );
+    // The words alone say what the bar above them already opens: not a second button.
+    if (part === 'words') return <div className={className} data-testid="credit-words">{body}</div>;
+    return (
+        <button
+            type="button"
+            onClick={onOpen}
+            aria-label={card.spoken}
+            data-testid="credit-card"
+            className={`block w-full min-h-[44px] text-left bg-transparent border-0 p-0 m-0 cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${className}`}
+        >
+            {body}
         </button>
     );
 }

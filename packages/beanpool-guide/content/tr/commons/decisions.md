@@ -3,7 +3,7 @@ slug: decisions
 title: Karara oy verme
 summary: Açık Kararları bulun, oy verin, oyunuzu değiştirin ve sonuçları görün.
 related: proposing-a-decision, rules, polls, commons-fund, the-top-bar, beans-and-the-global-community
-source-hash: 14515121c418382d
+source-hash: 452e31ef4dab0c7b
 ---
 
 ## Nerede
@@ -59,4 +59,4 @@ Henüz bir takas tamamlamadıysanız bunlarda oy kullanamazsınız. Diğer Karar
 
 ## Daha fazlası
 
-Ortak Alanın fasulyelerinin ve oylamanın nasıl çalıştığı hakkında telefonda Ortak başlığının yanındaki **ⓘ** işaretine dokunun. Web uygulamasında **Defter**'i açın, **Cüzdan**'a, ardından **Ortak Havuz ⓘ** seçeneğine dokunun.
+Ortak Alanın fasulyelerinin ve oylamanın nasıl çalıştığı hakkında telefonda Ortak başlığının yanındaki **ⓘ** işaretine dokunun. Web uygulamasında **Defter**'i açın, **Cüzdan**'a, ardından **Ortak Alan ⓘ** seçeneğine dokunun.

@@ -3,7 +3,7 @@ slug: gifts
 title: Hediye gönderme
 summary: Karşılığında takas olmadan birine fasulye gönderin.
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: 9927e17d9a57c539
+source-hash: f68d4ba1248f428b
 ---
 
 ## Yapabilmeniz için gerekenler
@@ -11,7 +11,7 @@ source-hash: 9927e17d9a57c539
 - Pazarda, ne kadar küçük olursa olsun, bir takas tamamlamış olmanız gerekir.
 - Yalnızca sahip olduğunuz fasulyeleri verebilirsiniz. Bir hediye sizi asla sıfırın altına düşüremez.
 
-O zamana kadar düğme **1 tamamlanmış takas gerekir** veya **pozitif bakiye gerekir** gibi neyin eksik olduğunu söyler.
+O zamana kadar **Fasulye Gönder** pasiftir ve altındaki bir satır nedenini söyler: **Pazar'daki ilk takasınızdan sonra fasulye gönderebilirsiniz.** veya **Yalnızca sahip olduğunuz fasulyeleri gönderebilirsiniz. Şu anda hiç yok.**
 
 Güven rozetiniz fark etmez.
 
@@ -20,8 +20,8 @@ Güven rozetiniz fark etmez.
 - **Defter** sekmesine, ardından **Cüzdan**'a, sonra **Fasulye Gönder** seçeneğine dokunun.
 - **Alıcı seçin...** seçeneğine dokunun, adını arayın ve üzerine dokunun.
 - **Tutar**ı yazın. İsterseniz "Domatesler için teşekkürler" gibi bir **Not** ekleyin.
-- **Alıcının alacağı** kısmını kontrol edin. Hediyelerin ücreti yoktur, bu nedenle tamamını alırlar.
-- **Transferi Onayla** seçeneğine dokunun. Telefonda **Gönderildi!** ifadesini görürsünüz; web uygulamasında form kapanır ve hediye işlemlerinizde görünür.
+- Notun altında gösterilen, karşı tarafın alacağı miktarı kontrol edin. Hediyelerin ücreti yoktur, bu nedenle tamamını alırlar.
+- **Gönder** düğmesine dokunun (düğmede kaç Fasulye olduğu yazar). Telefonda **Gönderildi!** ifadesini görürsünüz; web uygulamasında form kapanır ve hediye işlemlerinizde görünür.
 
 Bir hediye geri alınamaz. Göndermeden önce adı kontrol edin.
 

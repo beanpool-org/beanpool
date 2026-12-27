@@ -4003,7 +4003,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
          */
         describe('the kept post x every door that opens the composer', () => {
             const KEY = 'beanpool_composer_draft';
-            const base = { category: 'general', tags: [] as string[], freeTags: [] as string[], priceType: 'fixed', repeatable: false, cashAlsoNeeded: false, photos: [] as string[], focus: null, door: false, pin: null };
+            const base = { category: 'general', tags: [] as string[], freeTags: [] as string[], priceType: 'fixed', repeatable: false, cashAlsoNeeded: false, photos: [] as string[], focus: null, door: false, pin: null, audience: { scope: 'public' as const, groupId: '' } };
             const KEPT: Record<string, KeptPost | null> = {
                 'an Offer': { ...base, type: 'offer', title: 'Spare jars', description: 'A box of them', credits: '3', topic: null },
                 'a Need': { ...base, type: 'need', title: 'Help moving a couch', description: 'Saturday morning', credits: '5', topic: null },

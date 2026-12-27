@@ -924,11 +924,25 @@
   "Your first week": "أسبوعك الأول",
   "🤝 IN TRUST": "🤝 في الضمان",
   "✋ ASKED": "✋ مطلوب",
-  "{name} · {n} Beans held · since {date}": "{name} · {n} فاصوليا محفوظة · منذ {date}",
+  "{name} · {n} Bean held · since {date}|{name} · {n} Beans held · since {date}": {
+    "zero": "{name} · {n} فاصوليا محفوظة · منذ {date}",
+    "one": "{name} · حبة فاصوليا واحدة محفوظة · منذ {date}",
+    "two": "{name} · حبتا فاصوليا محفوظتان · منذ {date}",
+    "few": "{name} · {n} فاصوليا محفوظة · منذ {date}",
+    "many": "{name} · {n} فاصوليا محفوظة · منذ {date}",
+    "other": "{name} · {n} فاصوليا محفوظة · منذ {date}"
+  },
   "{name} · no Beans held · since {date}": "{name} · لا فاصوليا محفوظة · منذ {date}",
   "Deals under way: {n}": "صفقات جارية: {n}",
   "You act for {name} here.": "أنت تتصرف باسم {name} هنا.",
-  "You're helping with this · {n} Beans held for you": "أنت تساعد في هذا · {n} فاصوليا محفوظة لك",
+  "You're helping with this · {n} Bean held for you|You're helping with this · {n} Beans held for you": {
+    "zero": "أنت تساعد في هذا · {n} فاصوليا محفوظة لك",
+    "one": "أنت تساعد في هذا · حبة فاصوليا واحدة محفوظة لك",
+    "two": "أنت تساعد في هذا · حبتا فاصوليا محفوظتان لك",
+    "few": "أنت تساعد في هذا · {n} فاصوليا محفوظة لك",
+    "many": "أنت تساعد في هذا · {n} فاصوليا محفوظة لك",
+    "other": "أنت تساعد في هذا · {n} فاصوليا محفوظة لك"
+  },
   "You're helping with this · no Beans held": "أنت تساعد في هذا · لا فاصوليا محفوظة",
   "You offered to help · waiting on {name}": "عرضت المساعدة · بانتظار {name}",
   "You asked to borrow it · nothing is held until {name} says yes": "طلبت استعارته · لا شيء محفوظ حتى يوافق {name}",
@@ -3864,7 +3878,14 @@
     "other": "{n} كيلوغرام بسعر {price} فاصوليا للكيلو يساوي {total} فاصوليا."
   },
   "Buy for {enterprise}": "شراء لصالح {enterprise}",
-  "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": "يدفع {stall} لـ {seller} {n} فاصوليا مقابل {count} من “{title}”. يحصل {seller} على {net} فاصوليا؛ وتذهب {fee} فاصوليا إلى المشاع. ينقل BeanPool الفاصوليا فقط. أي مبلغ نقدي يكون بينك وبين المشتري.",
+  "{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Bean goes to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.|{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": {
+    "zero": "يدفع {stall} لـ {seller} {total} مقابل {count} من “{title}”. يحصل {seller} على {net}؛ وتذهب {fee} فاصوليا إلى المشاع. ينقل BeanPool الفاصوليا فقط. أي مبلغ نقدي يكون بينك وبين المشتري.",
+    "one": "يدفع {stall} لـ {seller} {total} مقابل {count} من “{title}”. يحصل {seller} على {net}؛ وتذهب {fee} حبة فاصوليا إلى المشاع. ينقل BeanPool الفاصوليا فقط. أي مبلغ نقدي يكون بينك وبين المشتري.",
+    "two": "يدفع {stall} لـ {seller} {total} مقابل {count} من “{title}”. يحصل {seller} على {net}؛ وتذهب {fee} فاصوليا إلى المشاع. ينقل BeanPool الفاصوليا فقط. أي مبلغ نقدي يكون بينك وبين المشتري.",
+    "few": "يدفع {stall} لـ {seller} {total} مقابل {count} من “{title}”. يحصل {seller} على {net}؛ وتذهب {fee} فاصوليا إلى المشاع. ينقل BeanPool الفاصوليا فقط. أي مبلغ نقدي يكون بينك وبين المشتري.",
+    "many": "يدفع {stall} لـ {seller} {total} مقابل {count} من “{title}”. يحصل {seller} على {net}؛ وتذهب {fee} فاصوليا إلى المشاع. ينقل BeanPool الفاصوليا فقط. أي مبلغ نقدي يكون بينك وبين المشتري.",
+    "other": "يدفع {stall} لـ {seller} {total} مقابل {count} من “{title}”. يحصل {seller} على {net}؛ وتذهب {fee} فاصوليا إلى المشاع. ينقل BeanPool الفاصوليا فقط. أي مبلغ نقدي يكون بينك وبين المشتري."
+  },
   "An enterprise can take up only an Offer priced for each one.": "لا يمكن للمؤسسة قبول إلا عرض مسعّر للقطعة الواحدة.",
   "That sale was cancelled, so nothing more was paid.": "أُلغي ذلك البيع، لذا لم يُدفع أي شيء إضافي.",
   "This Offer is no longer on the board, so nothing was paid.": "لم يعد هذا العرض على اللوحة، لذا لم يُدفع شيء.",
@@ -4024,7 +4045,14 @@
   "Clear": "مسح",
   "Back": "رجوع",
   "Pay now": "ادفع الآن",
-  "This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand.": "يدفع هذا لـ {seller} فورًا: يحصل على {net} فاصوليا وتذهب {fee} فاصوليا إلى المشاع، لذا استخدمه فقط عند استلام البضاعة بيدك.",
+  "This pays {seller} straight away: they get {net} and {fee} Bean goes to the Commons, so use it only with the goods in hand.|This pays {seller} straight away: they get {net} and {fee} Beans go to the Commons, so use it only with the goods in hand.": {
+    "zero": "يدفع هذا لـ {seller} فورًا: يحصل على {net} وتذهب {fee} فاصوليا إلى المشاع، لذا استخدمه فقط عند استلام البضاعة بيدك.",
+    "one": "يدفع هذا لـ {seller} فورًا: يحصل على {net} وتذهب {fee} حبة فاصوليا إلى المشاع، لذا استخدمه فقط عند استلام البضاعة بيدك.",
+    "two": "يدفع هذا لـ {seller} فورًا: يحصل على {net} وتذهب {fee} فاصوليا إلى المشاع، لذا استخدمه فقط عند استلام البضاعة بيدك.",
+    "few": "يدفع هذا لـ {seller} فورًا: يحصل على {net} وتذهب {fee} فاصوليا إلى المشاع، لذا استخدمه فقط عند استلام البضاعة بيدك.",
+    "many": "يدفع هذا لـ {seller} فورًا: يحصل على {net} وتذهب {fee} فاصوليا إلى المشاع، لذا استخدمه فقط عند استلام البضاعة بيدك.",
+    "other": "يدفع هذا لـ {seller} فورًا: يحصل على {net} وتذهب {fee} فاصوليا إلى المشاع، لذا استخدمه فقط عند استلام البضاعة بيدك."
+  },
   "Pay now is only for an Offer priced for each one. Take this one up and release it once you have what you paid for.": "«ادفع الآن» مخصص فقط للعرض المسعّر للقطعة الواحدة. اقبل هذا العرض وحرّره بمجرد حصولك على ما دفعت مقابله.",
   "You already have a deal under way on this Offer. Release it from Your deals once you have what you paid for.": "لديك صفقة جارية بالفعل على هذا العرض. حرّرها من صفقاتك بمجرد حصولك على ما دفعت مقابله.",
   "Pay now didn’t go through, so nothing was paid.": "لم يكتمل «ادفع الآن»، لذا لم يُدفع شيء.",

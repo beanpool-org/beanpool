@@ -5937,7 +5937,9 @@
   "{zone} (chosen)": "{zone}(선택됨)",
   "…more\u0004shows the rest of a long message": "…더 보기",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ 콩이 꺼져 있어서 여기서는 거래를 마칠 수 없으므로 제안할 수 없어요. 노드 관리자는 할 수 있어요.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ {date}에 맡았어요 · {n} 콩 신뢰 보관 중",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "other": "✅ {date}에 맡았어요 · {n} 콩 신뢰 보관 중"
+  },
   "✅ You took this up on {date}": "✅ {date}에 맡았어요",
   "👥 Your community's admins": "👥 내 커뮤니티의 관리자",
   "💻 Scan from a browser": "💻 브라우저에서 스캔",

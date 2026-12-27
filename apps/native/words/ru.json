@@ -6573,7 +6573,12 @@
   "{zone} (chosen)": "{zone} (выбрано)",
   "…more\u0004shows the rest of a long message": "…ещё",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Когда бобы выключены, здесь нельзя совершать сделки, поэтому вы не можете предлагать. Администраторы узла могут.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Вы взялись за это {date} · {n} бобов удержано в сделке",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ Вы взялись за это {date} · {n} боб удержан в сделке",
+    "few": "✅ Вы взялись за это {date} · {n} боба удержано в сделке",
+    "many": "✅ Вы взялись за это {date} · {n} бобов удержано в сделке",
+    "other": "✅ Вы взялись за это {date} · {n} боба удержано в сделке"
+  },
   "✅ You took this up on {date}": "✅ Вы взялись за это {date}",
   "👥 Your community's admins": "👥 Администраторы вашего сообщества",
   "💻 Scan from a browser": "💻 Сканировать из браузера",

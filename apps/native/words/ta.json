@@ -6149,7 +6149,10 @@
   "{zone} (chosen)": "{zone} (தேர்ந்தெடுக்கப்பட்டது)",
   "…more\u0004shows the rest of a long message": "…மேலும்",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ பயறுகள் அணைக்கப்பட்டுள்ளதால், இங்கே உங்களால் வர்த்தகத்தை முடிக்க முடியாது, எனவே முன்மொழிய முடியாது. முனை நிர்வாகிகளால் முடியும்.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ நீங்கள் இதை {date} அன்று எடுத்துக்கொண்டீர்கள் · {n} பயறுகள் நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளன",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ நீங்கள் இதை {date} அன்று எடுத்துக்கொண்டீர்கள் · {n} பயறு நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளது",
+    "other": "✅ நீங்கள் இதை {date} அன்று எடுத்துக்கொண்டீர்கள் · {n} பயறுகள் நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளன"
+  },
   "✅ You took this up on {date}": "✅ நீங்கள் இதை {date} அன்று எடுத்துக்கொண்டீர்கள்",
   "👥 Your community's admins": "👥 உங்கள் சமூகத்தின் நிர்வாகிகள்",
   "💻 Scan from a browser": "💻 உலாவியிலிருந்து ஸ்கேன் செய்யவும்",

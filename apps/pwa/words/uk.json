@@ -4391,7 +4391,12 @@
   "⏸️ PAUSED": "⏸️ ПРИЗУПИНЕНО",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Це повідомлення не було зашифроване, тому BeanPool не може підтвердити автора. Воно не відображається.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ Позначте принаймні одну спільноту, інакше це залишиться тут.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Ви взялися за це {date} · {n} бобів на довірчому утриманні",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ Ви взялися за це {date} · {n} біб на довірчому утриманні",
+    "few": "✅ Ви взялися за це {date} · {n} боби на довірчому утриманні",
+    "many": "✅ Ви взялися за це {date} · {n} бобів на довірчому утриманні",
+    "other": "✅ Ви взялися за це {date} · {n} боба на довірчому утриманні"
+  },
   "✅ You took this up on {date}": "✅ Ви взялися за це {date}",
   "✏️ Add a title and start time": "✏️ Додайте назву й час початку",
   "⭐ Review": "⭐ Відгук",

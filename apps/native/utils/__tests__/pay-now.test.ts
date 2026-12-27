@@ -47,7 +47,7 @@ vi.mock('@react-native-async-storage/async-storage', () => ({
 import { PayNow } from '../../components/PayNow';
 import { readNodeProfile } from '../node-profile';
 import {
-    MONEY_RESEND_HOURS, PAY_NOW_WORDS, busyError, feeOf, formatHundredths, payNowRefusalText, payNowShown, sellerReceives, t, takeUpListingMoved,
+    MONEY_RESEND_HOURS, PAY_NOW_WORDS, beansAmount, busyError, feeOf, formatHundredths, payNowRefusalText, payNowShown, sellerReceives, t, tn, takeUpListingMoved,
     takeUpOutcomeOf, takeUpUnansweredBook,
 } from '@beanpool/core';
 import { lightColors, darkColors } from '../../constants/colors';
@@ -56,7 +56,7 @@ const read = (rel: string) => fs.readFileSync(path.resolve(__dirname, rel), 'utf
 const ME = 'kim-key';
 // The phone's row of a member's Offer: 20 Beans each, 3 left.
 const APPLES = { id: 'p1', type: 'offer', price_type: 'each', price_c: 2000, units_left: 3, status: 'active', author_pubkey: 'alice-key', title: 'Apples' };
-const SENTENCE = (total: number) => t(PAY_NOW_WORDS.sheet, { seller: 'Alice', net: formatHundredths(sellerReceives(total)), fee: formatHundredths(feeOf(total)) });
+const SENTENCE = (total: number) => tn(feeOf(total) / 100, PAY_NOW_WORDS.sheet.one, PAY_NOW_WORDS.sheet.other, { seller: 'Alice', net: beansAmount(sellerReceives(total)), fee: formatHundredths(feeOf(total)) });
 const LOST_LINE = 'Your community’s server didn’t answer, so you may have paid Alice already. Press Confirm again to find out: it is never paid twice.';
 
 let root: Root | null = null;

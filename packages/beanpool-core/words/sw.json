@@ -776,11 +776,17 @@
   "Your first week": "Wiki yako ya kwanza",
   "🤝 IN TRUST": "🤝 KWA AMANA",
   "✋ ASKED": "✋ IMEOMBWA",
-  "{name} · {n} Beans held · since {date}": "{name} · Maharagwe {n} yameshikiliwa · tangu {date}",
+  "{name} · {n} Bean held · since {date}|{name} · {n} Beans held · since {date}": {
+    "one": "{name} · Maharagwe {n} yameshikiliwa · tangu {date}",
+    "other": "{name} · Maharagwe {n} yameshikiliwa · tangu {date}"
+  },
   "{name} · no Beans held · since {date}": "{name} · hakuna Maharagwe yaliyoshikiliwa · tangu {date}",
   "Deals under way: {n}": "Mikataba inayoendelea: {n}",
   "You act for {name} here.": "Hapa unatenda kwa niaba ya {name}.",
-  "You're helping with this · {n} Beans held for you": "Unasaidia na hili · Maharagwe {n} yameshikiliwa kwa ajili yako",
+  "You're helping with this · {n} Bean held for you|You're helping with this · {n} Beans held for you": {
+    "one": "Unasaidia na hili · Maharagwe {n} yameshikiliwa kwa ajili yako",
+    "other": "Unasaidia na hili · Maharagwe {n} yameshikiliwa kwa ajili yako"
+  },
   "You're helping with this · no Beans held": "Unasaidia na hili · hakuna Maharagwe yaliyoshikiliwa",
   "You offered to help · waiting on {name}": "Umejitolea kusaidia · unamsubiri {name}",
   "You asked to borrow it · nothing is held until {name} says yes": "Umeomba kuazima · hakuna kinachoshikiliwa hadi {name} akubali",
@@ -3252,7 +3258,10 @@
     "other": "Kilo {n} kwa maharagwe {price} kwa kilo ni jumla ya maharagwe {total}."
   },
   "Buy for {enterprise}": "Nunua kwa ajili ya {enterprise}",
-  "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": "{stall} inamlipa {seller} maharagwe {n} kwa {count} ya “{title}”. {seller} anapata maharagwe {net}; maharagwe {fee} yanaenda kwenye Mali za Pamoja. BeanPool inahamisha maharagwe pekee. Pesa yoyote taslimu ni kati yako na mnunuzi.",
+  "{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Bean goes to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.|{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": {
+    "one": "{stall} inamlipa {seller} {total} kwa {count} ya “{title}”. {seller} anapata {net}; maharagwe {fee} yanaenda kwenye Mali za Pamoja. BeanPool inahamisha maharagwe pekee. Pesa yoyote taslimu ni kati yako na mnunuzi.",
+    "other": "{stall} inamlipa {seller} {total} kwa {count} ya “{title}”. {seller} anapata {net}; maharagwe {fee} yanaenda kwenye Mali za Pamoja. BeanPool inahamisha maharagwe pekee. Pesa yoyote taslimu ni kati yako na mnunuzi."
+  },
   "An enterprise can take up only an Offer priced for each one.": "Biashara inaweza kuchukua tu Ofa iliyowekewa bei ya kila kimoja.",
   "That sale was cancelled, so nothing more was paid.": "Mauzo hayo yalighairiwa, kwa hivyo hakuna zaidi kilicholipwa.",
   "This Offer is no longer on the board, so nothing was paid.": "Ofa hii haiko tena kwenye ubao, kwa hivyo hakuna kilicholipwa.",
@@ -3392,7 +3401,10 @@
   "Clear": "Futa",
   "Back": "Rudi",
   "Pay now": "Lipa sasa",
-  "This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand.": "Hili linamlipa {seller} moja kwa moja: anapata maharagwe {net} na maharagwe {fee} yanaenda kwenye Mali za Pamoja, kwa hivyo tumia tu ukiwa na bidhaa mkononi.",
+  "This pays {seller} straight away: they get {net} and {fee} Bean goes to the Commons, so use it only with the goods in hand.|This pays {seller} straight away: they get {net} and {fee} Beans go to the Commons, so use it only with the goods in hand.": {
+    "one": "Hili linamlipa {seller} moja kwa moja: anapata {net} na maharagwe {fee} yanaenda kwenye Mali za Pamoja, kwa hivyo tumia tu ukiwa na bidhaa mkononi.",
+    "other": "Hili linamlipa {seller} moja kwa moja: anapata {net} na maharagwe {fee} yanaenda kwenye Mali za Pamoja, kwa hivyo tumia tu ukiwa na bidhaa mkononi."
+  },
   "Pay now is only for an Offer priced for each one. Take this one up and release it once you have what you paid for.": "Lipa sasa ni kwa ajili ya Ofa iliyowekewa bei ya kila kimoja pekee. Chukua hii na uachilie malipo ukishapata ulicholipia.",
   "You already have a deal under way on this Offer. Release it from Your deals once you have what you paid for.": "Tayari una makubaliano yanayoendelea kwenye Ofa hii. Yaachilie kutoka Makubaliano yako ukishapata ulicholipia.",
   "Pay now didn’t go through, so nothing was paid.": "Lipa sasa haikufanikiwa, kwa hivyo hakuna kilicholipwa.",

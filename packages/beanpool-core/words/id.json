@@ -739,11 +739,15 @@
   "Your first week": "Minggu pertamamu",
   "🤝 IN TRUST": "🤝 DALAM JAMINAN",
   "✋ ASKED": "✋ DIMINTA",
-  "{name} · {n} Beans held · since {date}": "{name} · {n} Kacang ditahan · sejak {date}",
+  "{name} · {n} Bean held · since {date}|{name} · {n} Beans held · since {date}": {
+    "other": "{name} · {n} Kacang ditahan · sejak {date}"
+  },
   "{name} · no Beans held · since {date}": "{name} · tidak ada Kacang ditahan · sejak {date}",
   "Deals under way: {n}": "Kesepakatan berjalan: {n}",
   "You act for {name} here.": "Di sini Anda bertindak untuk {name}.",
-  "You're helping with this · {n} Beans held for you": "Anda membantu ini · {n} Kacang ditahan untuk Anda",
+  "You're helping with this · {n} Bean held for you|You're helping with this · {n} Beans held for you": {
+    "other": "Anda membantu ini · {n} Kacang ditahan untuk Anda"
+  },
   "You're helping with this · no Beans held": "Anda membantu ini · tidak ada Kacang ditahan",
   "You offered to help · waiting on {name}": "Anda menawarkan bantuan · menunggu {name}",
   "You asked to borrow it · nothing is held until {name} says yes": "Anda meminta meminjamnya · tidak ada yang ditahan sampai {name} setuju",
@@ -3099,7 +3103,9 @@
     "other": "{n} kilo seharga {price} Kacang per kilo menjadi {total} Kacang."
   },
   "Buy for {enterprise}": "Beli untuk {enterprise}",
-  "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": "{stall} membayar {seller} {n} Kacang untuk {count} dari “{title}”. {seller} mendapat {net} Kacang; {fee} Kacang masuk ke Sarana Bersama. BeanPool hanya memindahkan Kacang. Uang tunai apa pun adalah urusan antara kamu dan pembeli.",
+  "{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Bean goes to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.|{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": {
+    "other": "{stall} membayar {seller} {total} untuk {count} dari “{title}”. {seller} mendapat {net}; {fee} Kacang masuk ke Sarana Bersama. BeanPool hanya memindahkan Kacang. Uang tunai apa pun adalah urusan antara kamu dan pembeli."
+  },
   "An enterprise can take up only an Offer priced for each one.": "Usaha hanya bisa mengambil Penawaran yang diberi harga per satuan.",
   "That sale was cancelled, so nothing more was paid.": "Penjualan itu dibatalkan, jadi tidak ada lagi yang dibayar.",
   "This Offer is no longer on the board, so nothing was paid.": "Penawaran ini sudah tidak ada di papan, jadi tidak ada yang dibayar.",
@@ -3234,7 +3240,9 @@
   "Clear": "Hapus",
   "Back": "Kembali",
   "Pay now": "Bayar sekarang",
-  "This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand.": "Ini langsung membayar {seller}: ia menerima {net} Kacang dan {fee} Kacang masuk ke Sarana Bersama, jadi gunakan hanya saat barang sudah di tangan.",
+  "This pays {seller} straight away: they get {net} and {fee} Bean goes to the Commons, so use it only with the goods in hand.|This pays {seller} straight away: they get {net} and {fee} Beans go to the Commons, so use it only with the goods in hand.": {
+    "other": "Ini langsung membayar {seller}: ia menerima {net} dan {fee} Kacang masuk ke Sarana Bersama, jadi gunakan hanya saat barang sudah di tangan."
+  },
   "Pay now is only for an Offer priced for each one. Take this one up and release it once you have what you paid for.": "Bayar sekarang hanya untuk Penawaran yang diberi harga per satuan. Ambil penawaran ini dan lepaskan setelah kamu menerima barang yang kamu bayar.",
   "You already have a deal under way on this Offer. Release it from Your deals once you have what you paid for.": "Kamu sudah punya kesepakatan yang sedang berjalan pada Penawaran ini. Lepaskan dari Kesepakatan Anda setelah kamu menerima barang yang kamu bayar.",
   "Pay now didn’t go through, so nothing was paid.": "Bayar sekarang tidak berhasil, jadi tidak ada yang dibayar.",

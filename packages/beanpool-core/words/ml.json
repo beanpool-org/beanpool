@@ -776,11 +776,17 @@
   "Your first week": "നിങ്ങളുടെ ആദ്യ ആഴ്ച",
   "🤝 IN TRUST": "🤝 ട്രസ്റ്റിൽ",
   "✋ ASKED": "✋ ചോദിച്ചു",
-  "{name} · {n} Beans held · since {date}": "{name} · {n} പയർ സൂക്ഷിച്ചിരിക്കുന്നു · {date} മുതൽ",
+  "{name} · {n} Bean held · since {date}|{name} · {n} Beans held · since {date}": {
+    "one": "{name} · {n} പയർ സൂക്ഷിച്ചിരിക്കുന്നു · {date} മുതൽ",
+    "other": "{name} · {n} പയർ സൂക്ഷിച്ചിരിക്കുന്നു · {date} മുതൽ"
+  },
   "{name} · no Beans held · since {date}": "{name} · പയർ ഒന്നും സൂക്ഷിച്ചിട്ടില്ല · {date} മുതൽ",
   "Deals under way: {n}": "നടക്കുന്ന ഇടപാടുകൾ: {n}",
   "You act for {name} here.": "ഇവിടെ നിങ്ങൾ {name}-നു വേണ്ടി പ്രവർത്തിക്കുന്നു.",
-  "You're helping with this · {n} Beans held for you": "നിങ്ങൾ ഇതിൽ സഹായിക്കുന്നു · നിങ്ങൾക്കായി {n} പയർ സൂക്ഷിച്ചിരിക്കുന്നു",
+  "You're helping with this · {n} Bean held for you|You're helping with this · {n} Beans held for you": {
+    "one": "നിങ്ങൾ ഇതിൽ സഹായിക്കുന്നു · നിങ്ങൾക്കായി {n} പയർ സൂക്ഷിച്ചിരിക്കുന്നു",
+    "other": "നിങ്ങൾ ഇതിൽ സഹായിക്കുന്നു · നിങ്ങൾക്കായി {n} പയർ സൂക്ഷിച്ചിരിക്കുന്നു"
+  },
   "You're helping with this · no Beans held": "നിങ്ങൾ ഇതിൽ സഹായിക്കുന്നു · പയർ ഒന്നും സൂക്ഷിച്ചിട്ടില്ല",
   "You offered to help · waiting on {name}": "നിങ്ങൾ സഹായം വാഗ്ദാനം ചെയ്തു · {name}-നായി കാത്തിരിക്കുന്നു",
   "You asked to borrow it · nothing is held until {name} says yes": "നിങ്ങൾ ഇത് കടം ചോദിച്ചു · {name} സമ്മതിക്കും വരെ ഒന്നും സൂക്ഷിക്കില്ല",
@@ -3252,7 +3258,10 @@
     "other": "കിലോയ്ക്ക് {price} പയർ നിരക്കിൽ {n} കിലോയ്ക്ക് ആകെ {total} പയർ."
   },
   "Buy for {enterprise}": "{enterprise}-നായി വാങ്ങുക",
-  "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": "{stall}, “{title}”-ന്റെ {count} എണ്ണത്തിനായി {seller}-ന് {n} പയർ നൽകുന്നു. {seller}-ന് {net} പയർ ലഭിക്കും; {fee} പയർ കോമൺസിലേക്ക് പോകും. BeanPool പയർ മാത്രമേ കൈമാറൂ. ഏതൊരു പണമിടപാടും നിങ്ങളും വാങ്ങുന്നയാളും തമ്മിലാണ്.",
+  "{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Bean goes to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.|{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": {
+    "one": "{stall}, “{title}”-ന്റെ {count} എണ്ണത്തിനായി {seller}-ന് {total} നൽകുന്നു. {seller}-ന് {net} ലഭിക്കും; {fee} പയർ കോമൺസിലേക്ക് പോകും. BeanPool പയർ മാത്രമേ കൈമാറൂ. ഏതൊരു പണമിടപാടും നിങ്ങളും വാങ്ങുന്നയാളും തമ്മിലാണ്.",
+    "other": "{stall}, “{title}”-ന്റെ {count} എണ്ണത്തിനായി {seller}-ന് {total} നൽകുന്നു. {seller}-ന് {net} ലഭിക്കും; {fee} പയർ കോമൺസിലേക്ക് പോകും. BeanPool പയർ മാത്രമേ കൈമാറൂ. ഏതൊരു പണമിടപാടും നിങ്ങളും വാങ്ങുന്നയാളും തമ്മിലാണ്."
+  },
   "An enterprise can take up only an Offer priced for each one.": "ഓരോന്നിനും പ്രത്യേകം വിലയിട്ട ഓഫർ മാത്രമേ ഒരു സംരംഭത്തിന് ഏറ്റെടുക്കാനാകൂ.",
   "That sale was cancelled, so nothing more was paid.": "ആ വിൽപ്പന റദ്ദാക്കി, അതിനാൽ കൂടുതൽ ഒന്നും നൽകിയില്ല.",
   "This Offer is no longer on the board, so nothing was paid.": "ഈ ഓഫർ ഇനി ബോർഡിൽ ഇല്ല, അതിനാൽ ഒന്നും നൽകിയില്ല.",
@@ -3392,7 +3401,10 @@
   "Clear": "മായ്ക്കുക",
   "Back": "തിരികെ",
   "Pay now": "ഇപ്പോൾ നൽകുക",
-  "This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand.": "ഇത് {seller}-ന് ഉടനടി പണം നൽകുന്നു: അവർക്ക് {net} പയറും കോമൺസിലേക്ക് {fee} പയറും ലഭിക്കും, അതിനാൽ സാധനങ്ങൾ കയ്യിൽ കിട്ടിയാൽ മാത്രം ഇത് ഉപയോഗിക്കുക.",
+  "This pays {seller} straight away: they get {net} and {fee} Bean goes to the Commons, so use it only with the goods in hand.|This pays {seller} straight away: they get {net} and {fee} Beans go to the Commons, so use it only with the goods in hand.": {
+    "one": "ഇത് {seller}-ന് ഉടനടി പണം നൽകുന്നു: അവർക്ക് {net}-ഉം കോമൺസിലേക്ക് {fee} പയറും ലഭിക്കും, അതിനാൽ സാധനങ്ങൾ കയ്യിൽ കിട്ടിയാൽ മാത്രം ഇത് ഉപയോഗിക്കുക.",
+    "other": "ഇത് {seller}-ന് ഉടനടി പണം നൽകുന്നു: അവർക്ക് {net}-ഉം കോമൺസിലേക്ക് {fee} പയറും ലഭിക്കും, അതിനാൽ സാധനങ്ങൾ കയ്യിൽ കിട്ടിയാൽ മാത്രം ഇത് ഉപയോഗിക്കുക."
+  },
   "Pay now is only for an Offer priced for each one. Take this one up and release it once you have what you paid for.": "ഓരോന്നിനും പ്രത്യേകം വിലയിട്ട ഓഫറിന് മാത്രമാണ് ഇപ്പോൾ നൽകുക എന്നുള്ളത്. ഇത് ഏറ്റെടുത്ത് നിങ്ങൾ പണം നൽകിയ സാധനം ലഭിച്ചുകഴിഞ്ഞാൽ തുക വിട്ടയയ്ക്കുക.",
   "You already have a deal under way on this Offer. Release it from Your deals once you have what you paid for.": "ഈ ഓഫറിൽ നിങ്ങൾക്ക് ഇതിനകം ഒരു ഇടപാട് നടക്കുന്നുണ്ട്. നിങ്ങൾ പണം നൽകിയ സാധനം ലഭിച്ചുകഴിഞ്ഞാൽ നിങ്ങളുടെ ഇടപാടുകൾ എന്നതിൽ നിന്ന് അത് വിട്ടയയ്ക്കുക.",
   "Pay now didn’t go through, so nothing was paid.": "ഇപ്പോൾ നൽകുക എന്നത് നടന്നില്ല, അതിനാൽ ഒന്നും നൽകിയില്ല.",

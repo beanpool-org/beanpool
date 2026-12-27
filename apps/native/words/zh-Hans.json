@@ -5937,7 +5937,9 @@
   "{zone} (chosen)": "{zone}（已选择）",
   "…more\u0004shows the rest of a long message": "…更多",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ 豆子关闭后，你在这里无法完成交易，所以也无法发起提议。节点管理员可以。",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ 你在 {date} 承接了这一笔 · {n} 颗豆子托管中",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "other": "✅ 你在 {date} 承接了这一笔 · {n} 颗豆子托管中"
+  },
   "✅ You took this up on {date}": "✅ 你在 {date} 承接了这一笔",
   "👥 Your community's admins": "👥 你社区的管理员",
   "💻 Scan from a browser": "💻 从浏览器扫描",

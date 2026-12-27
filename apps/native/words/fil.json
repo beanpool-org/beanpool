@@ -6149,7 +6149,10 @@
   "{zone} (chosen)": "{zone} (napili)",
   "…more\u0004shows the rest of a long message": "…higit pa",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Kapag naka-off ang Munggo, hindi ka makakakumpleto ng palitan dito, kaya hindi ka makapagmumungkahi. Magagawa ito ng mga admin ng server.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Tinanggap mo ito noong {date} · {n} Munggo ang hawak sa tiwala",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ Tinanggap mo ito noong {date} · {n} Munggo ang hawak sa tiwala",
+    "other": "✅ Tinanggap mo ito noong {date} · {n} Munggo ang hawak sa tiwala"
+  },
   "✅ You took this up on {date}": "✅ Tinanggap mo ito noong {date}",
   "👥 Your community's admins": "👥 Ang mga admin ng iyong komunidad",
   "💻 Scan from a browser": "💻 I-scan mula sa browser",

@@ -4095,7 +4095,10 @@
   "⏸️ PAUSED": "⏸️ IMESITISHWA",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Ujumbe huu haukusimbwa, kwa hivyo BeanPool haiwezi kuthibitisha nani aliuandika. Haujaonyeshwa.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ Weka alama kwenye angalau jumuiya moja, la sivyo inabaki hapa.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Ulilichukua hili tarehe {date} · Maharagwe {n} yaliyoshikiliwa kwa amana",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ Ulilichukua hili tarehe {date} · Maharagwe {n} yaliyoshikiliwa kwa amana",
+    "other": "✅ Ulilichukua hili tarehe {date} · Maharagwe {n} yaliyoshikiliwa kwa amana"
+  },
   "✅ You took this up on {date}": "✅ Ulilichukua hili tarehe {date}",
   "✏️ Add a title and start time": "✏️ Ongeza kichwa na wakati wa kuanza",
   "⭐ Review": "⭐ Maoni",

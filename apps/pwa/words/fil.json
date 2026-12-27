@@ -4095,7 +4095,10 @@
   "⏸️ PAUSED": "⏸️ NAKA-PAUSE",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Hindi naka-encrypt ang mensaheng ito, kaya hindi makumpirma ng BeanPool kung sino ang sumulat nito. Hindi ito ipinapakita.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ Lagyan ng tsek ang kahit isang komunidad, o mananatili ito rito.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Kinuha mo ito noong {date} · {n} Munggo na hawak sa tiwala",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ Kinuha mo ito noong {date} · {n} Munggo na hawak sa tiwala",
+    "other": "✅ Kinuha mo ito noong {date} · {n} Munggo na hawak sa tiwala"
+  },
   "✅ You took this up on {date}": "✅ Kinuha mo ito noong {date}",
   "✏️ Add a title and start time": "✏️ Magdagdag ng pamagat at oras ng simula",
   "⭐ Review": "⭐ Review",

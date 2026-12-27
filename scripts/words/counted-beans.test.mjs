@@ -41,13 +41,17 @@ const MOVED = [
     // once in core since the deal words (slice MW2).
     ['packages/beanpool-core/src/money-words.ts', 'After the {rate} market fee you get {n} Bean.', 'After the {rate} market fee you get {n} Beans.'],
     ['packages/beanpool-core/src/money-words.ts', 'After the {rate} market fee, the person who helps you gets {n} Bean.', 'After the {rate} market fee, the person who helps you gets {n} Beans.'],
+    // A deal's own lines at exactly 1.00 (the walk of 28 Dec): the taker's line on the listing page and the deal rows.
+    ['apps/native/app/post/[id].tsx', '✅ You took this up on {date} · {n} Bean held in trust', '✅ You took this up on {date} · {n} Beans held in trust'],
+    ['apps/pwa/src/pages/MarketplacePage.tsx', '✅ You took this up on {date} · {n} Bean held in trust', '✅ You took this up on {date} · {n} Beans held in trust'],
+    ['packages/beanpool-core/src/deal-step.ts', '{name} · {n} Bean held · since {date}', '{name} · {n} Beans held · since {date}'],
+    ['packages/beanpool-core/src/deal-step.ts', "You're helping with this · {n} Bean held for you", "You're helping with this · {n} Beans held for you"],
 ];
 
 /** [file, key]: one-form counted Beans on main before this slice, for the next words slice. Only shrinks. */
 const NEXT = [
     ["apps/native/app/names-list.tsx", "Made @{callsign} a voucher with a budget of {amount} Beans."],
     ["apps/native/app/names-list.tsx", "They get a budget of {amount} Beans to vouch for the people they invite, up to 100 each. Every owner and admin can see this in the known floor’s log."],
-    ["apps/native/app/post/[id].tsx", "✅ You took this up on {date} · {n} Beans held in trust"],
     ["apps/native/app/public-profile.tsx", "Raised vouch for @{name} to {total} Beans."],
     ["apps/native/app/public-profile.tsx", "Vouched {amount} Beans for @{name}."],
     ["apps/native/app/public-profile.tsx", "You already vouched {prior} Beans for @{name}. You can raise it up to {max} Beans."],
@@ -67,7 +71,6 @@ const NEXT = [
     ["apps/pwa/src/lib/credit-sight.ts", "Raised the known floor for @{name} to {amount} Beans."],
     ["apps/pwa/src/lib/credit-sight.ts", "Raised vouch for @{name} to {total} Beans."],
     ["apps/pwa/src/lib/credit-sight.ts", "Vouched {amount} Beans for @{name}."],
-    ["apps/pwa/src/pages/MarketplacePage.tsx", "✅ You took this up on {date} · {n} Beans held in trust"],
     ["apps/pwa/src/pages/PublicProfilePage.tsx", "Raised vouch for @{name} to {total} Beans."],
     ["apps/pwa/src/pages/PublicProfilePage.tsx", "Vouched {amount} Beans for @{name}."],
     ["apps/pwa/src/pages/PublicProfilePage.tsx", "You already vouched {prior} Beans for @{name}. You can raise it up to {max} Beans."],
@@ -139,10 +142,6 @@ const NEXT = [
     ["packages/beanpool-core/src/credit-standing.ts", "You can spend the {held} Beans you hold. You can’t spend below zero yet."],
     ["packages/beanpool-core/src/credit-standing.ts", "You hold {amount} Beans"],
     ["packages/beanpool-core/src/credit-standing.ts", "You owe {amount} Beans"],
-    ["packages/beanpool-core/src/deal-step.ts", "{name} · {n} Beans held · since {date}"],
-    ["packages/beanpool-core/src/deal-step.ts", "You're helping with this · {n} Beans held for you"],
-    ["packages/beanpool-core/src/enterprise-take-up.ts", "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer."],
-    ["packages/beanpool-core/src/pay-now.ts", "This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand."],
     ["packages/beanpool-core/src/standing-deal.ts", "{beans} Beans for {title} came in from {name} · month {n}"],
     ["packages/beanpool-core/src/standing-deal.ts", "{beans} Beans for {title} came in from {name} · week {n}"],
     ["packages/beanpool-core/src/standing-deal.ts", "{n} Beans (half)"],

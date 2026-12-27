@@ -6149,7 +6149,10 @@
   "{zone} (chosen)": "{zone} (gewählt)",
   "…more\u0004shows the rest of a long message": "…mehr",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Bei abgeschalteten Bohnen kannst du hier keinen Tausch abschließen, daher kannst du nichts vorschlagen. Server-Admins können es.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Du hast das am {date} übernommen · {n} Bohnen treuhänderisch verwahrt",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ Du hast das am {date} übernommen · {n} Bohne treuhänderisch verwahrt",
+    "other": "✅ Du hast das am {date} übernommen · {n} Bohnen treuhänderisch verwahrt"
+  },
   "✅ You took this up on {date}": "✅ Du hast das am {date} übernommen",
   "👥 Your community's admins": "👥 Die Admins deiner Community",
   "💻 Scan from a browser": "💻 Aus einem Browser scannen",

@@ -269,8 +269,7 @@
         "You already vouched {prior} Beans for @{name}. You can raise it up to {max} Beans.",
         "Your community's price guide says about {beans} Beans a day for something like this. Free is fine too.",
         "Your community's price guide says about {beans} Beans a week for something like this. Free is fine too.",
-        "{amount} Beans from the pool: {what}.",
-        "✅ You took this up on {date} · {n} Beans held in trust"
+        "{amount} Beans from the pool: {what}."
       ],
       "web": [
         "Adds the known floor: {floor} Beans ›",
@@ -282,8 +281,7 @@
         "Your community's price guide says about {beans} Beans a week for something like this. Free is fine too.",
         "{amount} Beans (raised) · {source}",
         "{amount} Beans from the pool: {what}.",
-        "{amount} Beans · {source}",
-        "✅ You took this up on {date} · {n} Beans held in trust"
+        "{amount} Beans · {source}"
       ],
       "core": [
         "Agree and pay {n} Beans",
@@ -312,7 +310,6 @@
         "This month is 0 Beans by agreement · next month is {due} Beans by agreement, on {next}",
         "This month's {m} went to {name} on {paid} (by agreement, not {n}) · next month is {due} Beans by agreement, on {next}",
         "This month's {n} went to {name} on {paid} · next month is {due} Beans by agreement, on {next}",
-        "This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand.",
         "This takes you to {below} Beans below zero. Your line goes to {line}.",
         "This week is 0 Beans by agreement · next week is {due} Beans by agreement, on {next}",
         "This week's {m} went to {name} on {paid} (by agreement, not {n}) · next week is {due} Beans by agreement, on {next}",
@@ -332,7 +329,6 @@
         "You need {n} Beans to pay this. Earn Beans by selling or helping: post an Offer. The bill waits until {date}.",
         "You owe {amount} Beans",
         "You receive {net} of {n} Beans: 1.5% goes to the community.",
-        "You're helping with this · {n} Beans held for you",
         "bill {n} Beans",
         "{amount} Beans",
         "{beans} Beans for {title} came in from {name} · month {n}",
@@ -355,7 +351,6 @@
         "{name} stopped {title}. This month's {n} Beans weren't paid; nothing is owed through the app for the days since {date}.",
         "{name} stopped {title}. This week's {n} Beans aren't taken; nothing is owed through the app. Talk to {name} about it.",
         "{name} stopped {title}. This week's {n} Beans weren't paid; nothing is owed through the app for the days since {date}.",
-        "{name} · {n} Beans held · since {date}",
         "{name} · {whatFor} · {n} Beans · expired, not paid",
         "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received",
         "{name} · {whatFor} · {n} Beans · sent {date} · not paid",
@@ -384,7 +379,6 @@
         "{n} Beans go to {name} now for the first month ({from} – {to}), then {n} at the start of each month, until one of you stops it.",
         "{n} Beans go to {name} now for the first week ({from} – {to}), then {n} at the start of each week, until one of you stops it.",
         "{n} Beans instead of {price}",
-        "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.",
         "{title} ends on {date} unless {n} Beans reach {name} by then.",
         "{title} · the month from {date} · {n} Beans",
         "{title} · the week from {date} · {n} Beans",

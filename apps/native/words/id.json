@@ -5937,7 +5937,9 @@
   "{zone} (chosen)": "{zone} (dipilih)",
   "…more\u0004shows the rest of a long message": "…selengkapnya",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Dengan Kacang dinonaktifkan, kamu tidak bisa menyelesaikan transaksi di sini, jadi kamu tidak bisa mengusulkan. Admin node bisa.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Kamu mengambil ini pada {date} · {n} Kacang disimpan dalam jaminan",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "other": "✅ Kamu mengambil ini pada {date} · {n} Kacang disimpan dalam jaminan"
+  },
   "✅ You took this up on {date}": "✅ Kamu mengambil ini pada {date}",
   "👥 Your community's admins": "👥 Admin komunitasmu",
   "💻 Scan from a browser": "💻 Pindai dari browser",

@@ -4095,7 +4095,10 @@
   "⏸️ PAUSED": "⏸️ বিরতিতে",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ এই বার্তা এনক্রিপ্ট করা ছিল না, তাই কে লিখেছেন তা BeanPool নিশ্চিত করতে পারে না। এটি দেখানো হচ্ছে না।",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ কমপক্ষে একটি কমিউনিটিতে টিক দিন, নইলে এটি এখানেই থাকবে।",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ আপনি {date} তারিখে এটি নিয়েছেন · {n}টি শিম আস্থায় রাখা আছে",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ আপনি {date} তারিখে এটি নিয়েছেন · {n}টি শিম আস্থায় রাখা আছে",
+    "other": "✅ আপনি {date} তারিখে এটি নিয়েছেন · {n}টি শিম আস্থায় রাখা আছে"
+  },
   "✅ You took this up on {date}": "✅ আপনি {date} তারিখে এটি নিয়েছেন",
   "✏️ Add a title and start time": "✏️ একটি শিরোনাম ও শুরুর সময় যোগ করুন",
   "⭐ Review": "⭐ পর্যালোচনা",

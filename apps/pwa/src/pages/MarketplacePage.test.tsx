@@ -1030,6 +1030,17 @@ describe('MarketplacePage (deals-s1): recurring Offer and deal visibility', () =
         expect(screen.queryByRole('button', { name: /Accept Offer/i })).not.toBeInTheDocument();
     });
 
+    it('a deal of exactly 1.00 reads "1 Bean held in trust", never "1 Beans" (the walk of 28 Dec)', async () => {
+        const myPendingTx: api.MarketplaceTransaction = {
+            id: 'tx-one', postId: 'post-rec', postTitle: 'Gardening Mentorship', amount_c: 100, status: 'pending',
+            buyerPublicKey: identity.publicKey, buyerCallsign: identity.callsign, sellerPublicKey: 'damo-pk', sellerCallsign: 'Damo',
+            createdAt: '2026-10-24T10:00:00.000Z',
+        };
+        render(<MarketplacePage identity={identity} openPostId="post-rec" transactions={[myPendingTx]} />);
+        const line = await screen.findByTestId('taker-line', {}, { timeout: 5000 });
+        expect(line.textContent).toMatch(/1 Bean held in trust$/);
+    });
+
     // Deciding review on 9bf7d11d, finding 1: the link opens the deals sheet from the listing page itself.
     it('"All your deals ›" on the listing page opens Your deals there', async () => {
         const myPendingTx: api.MarketplaceTransaction = {

@@ -6149,7 +6149,10 @@
   "{zone} (chosen)": "{zone} (imechaguliwa)",
   "…more\u0004shows the rest of a long message": "…zaidi",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Maharagwe yakiwa yamezimwa, huwezi kukamilisha biashara hapa, kwa hivyo huwezi kupendekeza. Wasimamizi wa seva wanaweza.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Ulichukua hili tarehe {date} · Maharagwe {n} yameshikiliwa kwa amana",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ Ulichukua hili tarehe {date} · Maharagwe {n} yameshikiliwa kwa amana",
+    "other": "✅ Ulichukua hili tarehe {date} · Maharagwe {n} yameshikiliwa kwa amana"
+  },
   "✅ You took this up on {date}": "✅ Ulichukua hili tarehe {date}",
   "👥 Your community's admins": "👥 Wasimamizi wa jumuiya yako",
   "💻 Scan from a browser": "💻 Changanua kutoka kivinjari",

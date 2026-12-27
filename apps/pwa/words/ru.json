@@ -4391,7 +4391,12 @@
   "⏸️ PAUSED": "⏸️ ПРИОСТАНОВЛЕНО",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Сообщение не зашифровано, поэтому BeanPool не может подтвердить автора. Оно не показано.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ Отметьте хотя бы одно сообщество, иначе это останется здесь.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Вы взялись за это {date} · {n} бобов удержано в сделке",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ Вы взялись за это {date} · {n} боб удержан в сделке",
+    "few": "✅ Вы взялись за это {date} · {n} боба удержано в сделке",
+    "many": "✅ Вы взялись за это {date} · {n} бобов удержано в сделке",
+    "other": "✅ Вы взялись за это {date} · {n} боба удержано в сделке"
+  },
   "✅ You took this up on {date}": "✅ Вы взялись за это {date}",
   "✏️ Add a title and start time": "✏️ Добавьте название и время начала",
   "⭐ Review": "⭐ Отзыв",

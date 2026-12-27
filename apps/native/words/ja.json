@@ -5937,7 +5937,9 @@
   "{zone} (chosen)": "{zone}（選択済み）",
   "…more\u0004shows the rest of a long message": "…もっと見る",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ 豆がオフのため、ここでは取引を完了できず、提案もできません。ノード管理者は提案できます。",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ {date}に引き受けました · {n}豆が預かり中",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "other": "✅ {date}に引き受けました · {n}豆が預かり中"
+  },
   "✅ You took this up on {date}": "✅ {date}に引き受けました",
   "👥 Your community's admins": "👥 コミュニティの管理者",
   "💻 Scan from a browser": "💻 ブラウザからスキャン",

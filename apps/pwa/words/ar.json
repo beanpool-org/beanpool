@@ -4687,7 +4687,14 @@
   "⏸️ PAUSED": "⏸️ متوقف مؤقتًا",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ لم تكن هذه الرسالة مشفرة، لذا لا يمكن لـ BeanPool تأكيد كاتبها. لم يتم عرضها.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ حدد مجتمعًا واحدًا على الأقل، وإلا يبقى هنا.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ قبلت هذا في {date} · {n} فاصوليا محفوظة بالأمانة",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "zero": "✅ قبلت هذا في {date} · {n} فاصوليا محفوظة بالأمانة",
+    "one": "✅ قبلت هذا في {date} · حبة فاصوليا واحدة محفوظة بالأمانة",
+    "two": "✅ قبلت هذا في {date} · حبتا فاصوليا محفوظتان بالأمانة",
+    "few": "✅ قبلت هذا في {date} · {n} فاصوليا محفوظة بالأمانة",
+    "many": "✅ قبلت هذا في {date} · {n} فاصوليا محفوظة بالأمانة",
+    "other": "✅ قبلت هذا في {date} · {n} فاصوليا محفوظة بالأمانة"
+  },
   "✅ You took this up on {date}": "✅ قبلت هذا في {date}",
   "✏️ Add a title and start time": "✏️ أضف عنوانًا ووقت بدء",
   "⭐ Review": "⭐ تقييم",

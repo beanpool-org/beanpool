@@ -3947,7 +3947,9 @@
   "⏸️ PAUSED": "⏸️ 已暂停",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ 此消息未加密，因此 BeanPool 无法确认发送者。未予显示。",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ 请至少勾选一个社区，否则它只会保留在这里。",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ 你在 {date} 承接了这一笔 · {n} 颗豆子托管中",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "other": "✅ 你在 {date} 承接了这一笔 · {n} 颗豆子托管中"
+  },
   "✅ You took this up on {date}": "✅ 你在 {date} 承接了这一笔",
   "✏️ Add a title and start time": "✏️ 请添加标题和开始时间",
   "⭐ Review": "⭐ 评价",

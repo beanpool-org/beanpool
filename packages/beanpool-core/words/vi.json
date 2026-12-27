@@ -739,11 +739,15 @@
   "Your first week": "Tuần đầu tiên của bạn",
   "🤝 IN TRUST": "🤝 ĐANG ỦY THÁC",
   "✋ ASKED": "✋ ĐÃ HỎI",
-  "{name} · {n} Beans held · since {date}": "{name} · {n} Đậu đang giữ · từ {date}",
+  "{name} · {n} Bean held · since {date}|{name} · {n} Beans held · since {date}": {
+    "other": "{name} · {n} Đậu đang giữ · từ {date}"
+  },
   "{name} · no Beans held · since {date}": "{name} · không giữ Đậu nào · từ {date}",
   "Deals under way: {n}": "Giao dịch đang diễn ra: {n}",
   "You act for {name} here.": "Ở đây bạn thay mặt {name}.",
-  "You're helping with this · {n} Beans held for you": "Bạn đang giúp việc này · {n} Đậu đang giữ cho bạn",
+  "You're helping with this · {n} Bean held for you|You're helping with this · {n} Beans held for you": {
+    "other": "Bạn đang giúp việc này · {n} Đậu đang giữ cho bạn"
+  },
   "You're helping with this · no Beans held": "Bạn đang giúp việc này · không giữ Đậu nào",
   "You offered to help · waiting on {name}": "Bạn đã đề nghị giúp · đang chờ {name}",
   "You asked to borrow it · nothing is held until {name} says yes": "Bạn đã hỏi mượn · không giữ gì cho đến khi {name} đồng ý",
@@ -3099,7 +3103,9 @@
     "other": "{n} ký với giá {price} đậu mỗi ký thành {total} đậu."
   },
   "Buy for {enterprise}": "Mua cho {enterprise}",
-  "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": "{stall} trả cho {seller} {n} đậu cho {count} mục “{title}”. {seller} nhận {net} đậu; {fee} đậu chuyển vào Quỹ Commons. BeanPool chỉ chuyển đậu. Mọi khoản tiền mặt là việc riêng giữa bạn và người mua.",
+  "{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Bean goes to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.|{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": {
+    "other": "{stall} trả cho {seller} {total} cho {count} mục “{title}”. {seller} nhận {net}; {fee} đậu chuyển vào Quỹ Commons. BeanPool chỉ chuyển đậu. Mọi khoản tiền mặt là việc riêng giữa bạn và người mua."
+  },
   "An enterprise can take up only an Offer priced for each one.": "Doanh nghiệp chỉ có thể nhận Chia sẻ được định giá theo từng đơn vị.",
   "That sale was cancelled, so nothing more was paid.": "Giao dịch bán đó đã bị hủy, nên không có gì thêm được thanh toán.",
   "This Offer is no longer on the board, so nothing was paid.": "Chia sẻ này không còn trên bảng nữa, nên chưa có khoản nào được thanh toán.",
@@ -3234,7 +3240,9 @@
   "Clear": "Xóa",
   "Back": "Quay lại",
   "Pay now": "Trả ngay",
-  "This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand.": "Thao tác này trả ngay cho {seller}: họ nhận {net} đậu và {fee} đậu chuyển vào Quỹ Commons, vì vậy chỉ dùng khi bạn đã cầm hàng trên tay.",
+  "This pays {seller} straight away: they get {net} and {fee} Bean goes to the Commons, so use it only with the goods in hand.|This pays {seller} straight away: they get {net} and {fee} Beans go to the Commons, so use it only with the goods in hand.": {
+    "other": "Thao tác này trả ngay cho {seller}: họ nhận {net} và {fee} đậu chuyển vào Quỹ Commons, vì vậy chỉ dùng khi bạn đã cầm hàng trên tay."
+  },
   "Pay now is only for an Offer priced for each one. Take this one up and release it once you have what you paid for.": "Trả ngay chỉ dành cho Chia sẻ có giá theo từng đơn vị. Hãy nhận tin đăng này và giải phóng đậu khi bạn đã nhận được thứ mình trả tiền.",
   "You already have a deal under way on this Offer. Release it from Your deals once you have what you paid for.": "Bạn đã có một giao dịch đang tiến hành cho Chia sẻ này. Hãy giải phóng đậu từ Giao dịch của bạn khi bạn đã nhận được thứ mình trả tiền.",
   "Pay now didn’t go through, so nothing was paid.": "Trả ngay chưa thực hiện được, nên chưa có khoản nào được thanh toán.",

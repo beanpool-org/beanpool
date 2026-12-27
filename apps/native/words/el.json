@@ -6149,7 +6149,10 @@
   "{zone} (chosen)": "{zone} (επιλεγμένο)",
   "…more\u0004shows the rest of a long message": "…περισσότερα",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Με απενεργοποιημένα τα φασόλια, δεν μπορείς να ολοκληρώσεις συναλλαγή εδώ, οπότε δεν μπορείς να προτείνεις. Μπορούν οι διαχειριστές του διακομιστή.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Το ανέλαβες στις {date} · {n} φασόλια σε καταπίστευμα",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ Το ανέλαβες στις {date} · {n} φασόλι σε καταπίστευμα",
+    "other": "✅ Το ανέλαβες στις {date} · {n} φασόλια σε καταπίστευμα"
+  },
   "✅ You took this up on {date}": "✅ Το ανέλαβες στις {date}",
   "👥 Your community's admins": "👥 Οι διαχειριστές της κοινότητάς σου",
   "💻 Scan from a browser": "💻 Σάρωση από πρόγραμμα περιήγησης",

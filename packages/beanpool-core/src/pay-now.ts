@@ -13,7 +13,8 @@
  *
  * Pure: no I/O, no Node built-ins (the barrel is bundled for the phone).
  */
-import { t, word, type WordKey } from './words.js';
+import { t, tn, word, wordn, type WordKey } from './words.js';
+import { beansAmount } from './money-words.js';
 import { feeOf, formatHundredths, isHundredths } from './hundredths.js';
 import { ITEM_TAKE_UP_REFUSALS, perItemOf, sellerReceives } from './per-item.js';
 import type { ItemTakeUpSend } from './per-item-deal.js';
@@ -24,9 +25,11 @@ export const PAY_NOW_WORDS = {
     button: word('Pay now'),
     /**
      * The take-up sheet's one extra sentence, in place of the member's own "into trust … when you release them", which Pay
-     * now doesn't do. {net} and {fee} are core's sellerReceives and feeOf on the total the sheet shows.
+     * now doesn't do. {net} and {fee} are core's sellerReceives and feeOf on the total the sheet shows. Counted by the fee,
+     * so "1 Bean goes"; {net} comes with its own word (beansAmount).
      */
-    sheet: word('This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand.'),
+    sheet: wordn('This pays {seller} straight away: they get {net} and {fee} Bean goes to the Commons, so use it only with the goods in hand.',
+        'This pays {seller} straight away: they get {net} and {fee} Beans go to the Commons, so use it only with the goods in hand.'),
     // The door's own refusals and the engine's, in the member's words. The first is the node's own sentence, the same words.
     eachOnly: word('Pay now is only for an Offer priced for each one. Take this one up and release it once you have what you paid for.'),
     dealOpen: word('You already have a deal under way on this Offer. Release it from Your deals once you have what you paid for.'),
@@ -87,7 +90,8 @@ export function payNowShown(args: {
  */
 export function payNowSentence(send: ItemTakeUpSend | null | undefined, seller: string): string | null {
     if (!send || !isHundredths(send.expect_c) || send.expect_c <= 0) return null;
-    return t(W.sheet, { seller, net: formatHundredths(sellerReceives(send.expect_c)), fee: formatHundredths(feeOf(send.expect_c)) });
+    const fee_c = feeOf(send.expect_c);
+    return tn(fee_c / 100, W.sheet.one, W.sheet.other, { seller, net: beansAmount(sellerReceives(send.expect_c)), fee: formatHundredths(fee_c) });
 }
 
 /** The sheet's line while a sale is kept unanswered: the member may have paid already, and Confirm finds out. */

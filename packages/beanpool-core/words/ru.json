@@ -850,11 +850,21 @@
   "Your first week": "Ваша первая неделя",
   "🤝 IN TRUST": "🤝 НА ДОВЕРИИ",
   "✋ ASKED": "✋ ЗАПРОШЕНО",
-  "{name} · {n} Beans held · since {date}": "{name} · {n} Бобов удерживается · с {date}",
+  "{name} · {n} Bean held · since {date}|{name} · {n} Beans held · since {date}": {
+    "one": "{name} · {n} Боб удерживается · с {date}",
+    "few": "{name} · {n} Боба удерживаются · с {date}",
+    "many": "{name} · {n} Бобов удерживается · с {date}",
+    "other": "{name} · {n} Боба удерживается · с {date}"
+  },
   "{name} · no Beans held · since {date}": "{name} · Бобы не удерживаются · с {date}",
   "Deals under way: {n}": "Сделки в процессе: {n}",
   "You act for {name} here.": "Здесь вы действуете от имени {name}.",
-  "You're helping with this · {n} Beans held for you": "Вы помогаете с этим · для вас удерживается {n} Бобов",
+  "You're helping with this · {n} Bean held for you|You're helping with this · {n} Beans held for you": {
+    "one": "Вы помогаете с этим · для вас удерживается {n} Боб",
+    "few": "Вы помогаете с этим · для вас удерживаются {n} Боба",
+    "many": "Вы помогаете с этим · для вас удерживается {n} Бобов",
+    "other": "Вы помогаете с этим · для вас удерживается {n} Боба"
+  },
   "You're helping with this · no Beans held": "Вы помогаете с этим · Бобы не удерживаются",
   "You offered to help · waiting on {name}": "Вы предложили помощь · ждём {name}",
   "You asked to borrow it · nothing is held until {name} says yes": "Вы попросили взять это на время · ничего не удерживается, пока {name} не согласится",
@@ -3558,7 +3568,12 @@
     "other": "{n} кг по {price} бобов за кг — итого {total} бобов."
   },
   "Buy for {enterprise}": "Купить для {enterprise}",
-  "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": "{stall} платит {seller} {n} бобов за {count} шт. «{title}». {seller} получает {net} бобов; {fee} бобов идут в Общие проекты. BeanPool переводит только бобы. Любые расчёты наличными — только между вами и покупателем.",
+  "{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Bean goes to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.|{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": {
+    "one": "{stall} платит {seller} {total} за {count} шт. «{title}». {seller} получает {net}; {fee} боб идёт в Общие проекты. BeanPool переводит только бобы. Любые расчёты наличными — только между вами и покупателем.",
+    "few": "{stall} платит {seller} {total} за {count} шт. «{title}». {seller} получает {net}; {fee} боба идут в Общие проекты. BeanPool переводит только бобы. Любые расчёты наличными — только между вами и покупателем.",
+    "many": "{stall} платит {seller} {total} за {count} шт. «{title}». {seller} получает {net}; {fee} бобов идут в Общие проекты. BeanPool переводит только бобы. Любые расчёты наличными — только между вами и покупателем.",
+    "other": "{stall} платит {seller} {total} за {count} шт. «{title}». {seller} получает {net}; {fee} боба идут в Общие проекты. BeanPool переводит только бобы. Любые расчёты наличными — только между вами и покупателем."
+  },
   "An enterprise can take up only an Offer priced for each one.": "Предприятие может принять только Предложение с ценой за штуку.",
   "That sale was cancelled, so nothing more was paid.": "Эта продажа отменена, поэтому больше ничего не оплачено.",
   "This Offer is no longer on the board, so nothing was paid.": "Этого Предложения больше нет на доске, поэтому ничего не оплачено.",
@@ -3708,7 +3723,12 @@
   "Clear": "Очистить",
   "Back": "Назад",
   "Pay now": "Оплатить сейчас",
-  "This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand.": "Это сразу переводит оплату {seller}: они получают {net} бобов, а {fee} бобов идут в Общие проекты, поэтому используйте это, только когда товар уже у вас в руках.",
+  "This pays {seller} straight away: they get {net} and {fee} Bean goes to the Commons, so use it only with the goods in hand.|This pays {seller} straight away: they get {net} and {fee} Beans go to the Commons, so use it only with the goods in hand.": {
+    "one": "Это сразу переводит оплату {seller}: они получают {net}, а {fee} боб идёт в Общие проекты, поэтому используйте это, только когда товар уже у вас в руках.",
+    "few": "Это сразу переводит оплату {seller}: они получают {net}, а {fee} боба идут в Общие проекты, поэтому используйте это, только когда товар уже у вас в руках.",
+    "many": "Это сразу переводит оплату {seller}: они получают {net}, а {fee} бобов идут в Общие проекты, поэтому используйте это, только когда товар уже у вас в руках.",
+    "other": "Это сразу переводит оплату {seller}: они получают {net}, а {fee} боба идут в Общие проекты, поэтому используйте это, только когда товар уже у вас в руках."
+  },
   "Pay now is only for an Offer priced for each one. Take this one up and release it once you have what you paid for.": "«Оплатить сейчас» подходит только для Предложения с ценой за штуку. Откликнитесь на него и переведите оплату, когда получите оплаченное.",
   "You already have a deal under way on this Offer. Release it from Your deals once you have what you paid for.": "У вас уже есть активная сделка по этому Предложению. Переведите оплату из раздела «Ваши сделки», когда получите оплаченное.",
   "Pay now didn’t go through, so nothing was paid.": "Мгновенная оплата не прошла, поэтому ничего не списано.",

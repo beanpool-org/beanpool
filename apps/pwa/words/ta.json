@@ -4095,7 +4095,10 @@
   "⏸️ PAUSED": "⏸️ இடைநிறுத்தப்பட்டது",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ இந்தச் செய்தி குறியாக்கம் செய்யப்படவில்லை, எனவே இதை யார் எழுதினார் என்பதை BeanPool-ஆல் உறுதிசெய்ய முடியாது. இது காட்டப்படவில்லை.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ குறைந்தது ஒரு சமூகத்தையாவது டிக் செய்யவும், இல்லையெனில் இது இங்கேயே இருக்கும்.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ நீங்கள் இதை {date} அன்று ஏற்றுக்கொண்டீர்கள் · {n} பயறுகள் நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளன",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ நீங்கள் இதை {date} அன்று ஏற்றுக்கொண்டீர்கள் · {n} பயறு நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளது",
+    "other": "✅ நீங்கள் இதை {date} அன்று ஏற்றுக்கொண்டீர்கள் · {n} பயறுகள் நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளன"
+  },
   "✅ You took this up on {date}": "✅ நீங்கள் இதை {date} அன்று ஏற்றுக்கொண்டீர்கள்",
   "✏️ Add a title and start time": "✏️ தலைப்பையும் தொடக்க நேரத்தையும் சேர்க்கவும்",
   "⭐ Review": "⭐ மதிப்பாய்வு",

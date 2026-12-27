@@ -4095,7 +4095,10 @@
   "⏸️ PAUSED": "⏸️ PAUSADO",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Esta mensagem não estava criptografada, por isso o BeanPool não pode confirmar o autor. Ela não é exibida.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ Marque pelo menos uma comunidade, ou isto fica só aqui.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Você aceitou isto em {date} · {n} feijões retidos em custódia",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ Você aceitou isto em {date} · {n} feijão retido em custódia",
+    "other": "✅ Você aceitou isto em {date} · {n} feijões retidos em custódia"
+  },
   "✅ You took this up on {date}": "✅ Você aceitou isto em {date}",
   "✏️ Add a title and start time": "✏️ Adicione um título e a hora de início",
   "⭐ Review": "⭐ Avaliação",

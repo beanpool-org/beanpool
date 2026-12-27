@@ -6997,7 +6997,14 @@
   "{zone} (chosen)": "{zone} (مختار)",
   "…more\u0004shows the rest of a long message": "…المزيد",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ مع إيقاف الفاصوليا، لا يمكنك إتمام عملية تداول هنا، لذا لا يمكنك الاقتراح. يستطيع مسؤولو الخادم ذلك.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ قبلت هذا في {date} · {n} فاصوليا محفوظة بالأمانة",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "zero": "✅ قبلت هذا في {date} · {n} فاصوليا محفوظة بالأمانة",
+    "one": "✅ قبلت هذا في {date} · حبة فاصوليا واحدة محفوظة بالأمانة",
+    "two": "✅ قبلت هذا في {date} · حبتا فاصوليا محفوظتان بالأمانة",
+    "few": "✅ قبلت هذا في {date} · {n} فاصوليا محفوظة بالأمانة",
+    "many": "✅ قبلت هذا في {date} · {n} فاصوليا محفوظة بالأمانة",
+    "other": "✅ قبلت هذا في {date} · {n} فاصوليا محفوظة بالأمانة"
+  },
   "✅ You took this up on {date}": "✅ قبلت هذا في {date}",
   "👥 Your community's admins": "👥 مسؤولو مجتمعك",
   "💻 Scan from a browser": "💻 امسح من متصفح",

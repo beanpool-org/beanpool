@@ -396,14 +396,14 @@ export const listingDealLines = {
      * for nothing, a free Offer taken up) has nothing held, and says so rather than "0 Beans held".
      */
     heldRow: (name: string, held: number, date: string) => (held > 0
-        ? t('{name} · {n} Beans held · since {date}', { name, n: formatHundredths(held), date })
+        ? tn(held / 100, '{name} · {n} Bean held · since {date}', '{name} · {n} Beans held · since {date}', { name, n: formatHundredths(held), date })
         : t('{name} · no Beans held · since {date}', { name, date })),
     underWay: (n: number) => t('Deals under way: {n}', { n }),
     /** A keeper's note: the steps on this listing are taken as the enterprise. */
     actingFor: (name: string) => t('You act for {name} here.', { name }),
     /** A helper on a Need, approved, from the deal's own amount: the Beans are held for them, and on a free Need none are. */
     helping: (held: number) => (held > 0
-        ? t("You're helping with this · {n} Beans held for you", { n: formatHundredths(held) })
+        ? tn(held / 100, "You're helping with this · {n} Bean held for you", "You're helping with this · {n} Beans held for you", { n: formatHundredths(held) })
         : t("You're helping with this · no Beans held")),
     offeredToHelp: (name: string) => t('You offered to help · waiting on {name}', { name }),
     askedToBorrow: (name: string) => t('You asked to borrow it · nothing is held until {name} says yes', { name }),

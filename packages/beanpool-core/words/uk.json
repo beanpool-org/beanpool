@@ -850,11 +850,21 @@
   "Your first week": "Ваш перший тиждень",
   "🤝 IN TRUST": "🤝 У ТРАСТІ",
   "✋ ASKED": "✋ ЗАПИТАНО",
-  "{name} · {n} Beans held · since {date}": "{name} · {n} Бобів заблоковано · з {date}",
+  "{name} · {n} Bean held · since {date}|{name} · {n} Beans held · since {date}": {
+    "one": "{name} · {n} Біб заблоковано · з {date}",
+    "few": "{name} · {n} Боби заблоковано · з {date}",
+    "many": "{name} · {n} Бобів заблоковано · з {date}",
+    "other": "{name} · {n} Боба заблоковано · з {date}"
+  },
   "{name} · no Beans held · since {date}": "{name} · Боби не заблоковано · з {date}",
   "Deals under way: {n}": "Угоди в процесі: {n}",
   "You act for {name} here.": "Тут ви дієте від імені {name}.",
-  "You're helping with this · {n} Beans held for you": "Ви допомагаєте з цим · для вас заблоковано {n} Бобів",
+  "You're helping with this · {n} Bean held for you|You're helping with this · {n} Beans held for you": {
+    "one": "Ви допомагаєте з цим · для вас заблоковано {n} Біб",
+    "few": "Ви допомагаєте з цим · для вас заблоковано {n} Боби",
+    "many": "Ви допомагаєте з цим · для вас заблоковано {n} Бобів",
+    "other": "Ви допомагаєте з цим · для вас заблоковано {n} Боба"
+  },
   "You're helping with this · no Beans held": "Ви допомагаєте з цим · Боби не заблоковано",
   "You offered to help · waiting on {name}": "Ви запропонували допомогу · чекаємо на {name}",
   "You asked to borrow it · nothing is held until {name} says yes": "Ви попросили позичити · нічого не блокується, доки {name} не погодиться",
@@ -3558,7 +3568,12 @@
     "other": "{n} кілограма по {price} бобів за кілограм — разом {total} бобів."
   },
   "Buy for {enterprise}": "Купити для {enterprise}",
-  "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": "{stall} сплачує {seller} {n} бобів за {count} «{title}». {seller} отримує {net} бобів; {fee} бобів іде до Спільного. BeanPool переказує лише боби. Будь-які розрахунки готівкою — лише між вами й покупцем.",
+  "{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Bean goes to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.|{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": {
+    "one": "{stall} сплачує {seller} {total} за {count} «{title}». {seller} отримує {net}; {fee} біб іде до Спільного. BeanPool переказує лише боби. Будь-які розрахунки готівкою — лише між вами й покупцем.",
+    "few": "{stall} сплачує {seller} {total} за {count} «{title}». {seller} отримує {net}; {fee} боби ідуть до Спільного. BeanPool переказує лише боби. Будь-які розрахунки готівкою — лише між вами й покупцем.",
+    "many": "{stall} сплачує {seller} {total} за {count} «{title}». {seller} отримує {net}; {fee} бобів іде до Спільного. BeanPool переказує лише боби. Будь-які розрахунки готівкою — лише між вами й покупцем.",
+    "other": "{stall} сплачує {seller} {total} за {count} «{title}». {seller} отримує {net}; {fee} боба іде до Спільного. BeanPool переказує лише боби. Будь-які розрахунки готівкою — лише між вами й покупцем."
+  },
   "An enterprise can take up only an Offer priced for each one.": "Підприємство може взяти лише Пропозицію з ціною за одиницю.",
   "That sale was cancelled, so nothing more was paid.": "Цей продаж було скасовано, тому більше нічого не сплачено.",
   "This Offer is no longer on the board, so nothing was paid.": "Цієї Пропозиції більше немає на дошці, тому нічого не сплачено.",
@@ -3708,7 +3723,12 @@
   "Clear": "Очистити",
   "Back": "Назад",
   "Pay now": "Сплатити зараз",
-  "This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand.": "Це одразу сплачує {seller}: продавець отримує {net} бобів, а {fee} бобів іде до Спільного, тож користуйтеся цим лише тоді, коли товар уже у вас на руках.",
+  "This pays {seller} straight away: they get {net} and {fee} Bean goes to the Commons, so use it only with the goods in hand.|This pays {seller} straight away: they get {net} and {fee} Beans go to the Commons, so use it only with the goods in hand.": {
+    "one": "Це одразу сплачує {seller}: продавець отримує {net}, а {fee} біб іде до Спільного, тож користуйтеся цим лише тоді, коли товар уже у вас на руках.",
+    "few": "Це одразу сплачує {seller}: продавець отримує {net}, а {fee} боби ідуть до Спільного, тож користуйтеся цим лише тоді, коли товар уже у вас на руках.",
+    "many": "Це одразу сплачує {seller}: продавець отримує {net}, а {fee} бобів іде до Спільного, тож користуйтеся цим лише тоді, коли товар уже у вас на руках.",
+    "other": "Це одразу сплачує {seller}: продавець отримує {net}, а {fee} боба іде до Спільного, тож користуйтеся цим лише тоді, коли товар уже у вас на руках."
+  },
   "Pay now is only for an Offer priced for each one. Take this one up and release it once you have what you paid for.": "«Сплатити зараз» діє лише для Пропозиції з ціною за одиницю. Візьміть її в роботу й відпустіть оплату, щойно отримаєте те, за що сплатили.",
   "You already have a deal under way on this Offer. Release it from Your deals once you have what you paid for.": "У вас уже триває угода за цією Пропозицією. Відпустіть оплату у «Ваших угодах», щойно отримаєте те, за що сплатили.",
   "Pay now didn’t go through, so nothing was paid.": "«Сплатити зараз» не пройшло, тож нічого не сплачено.",

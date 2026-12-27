@@ -3947,7 +3947,9 @@
   "⏸️ PAUSED": "⏸️ DIJEDA",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Pesan ini tidak dienkripsi, jadi BeanPool tidak dapat memastikan siapa penulisnya. Pesan ini tidak ditampilkan.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ Centang setidaknya satu komunitas, atau ia tetap di sini.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Kamu mengambil ini pada {date} · {n} Kacang disimpan dalam jaminan",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "other": "✅ Kamu mengambil ini pada {date} · {n} Kacang disimpan dalam jaminan"
+  },
   "✅ You took this up on {date}": "✅ Kamu mengambil ini pada {date}",
   "✏️ Add a title and start time": "✏️ Tambahkan judul dan waktu mulai",
   "⭐ Review": "⭐ Ulasan",

@@ -3947,7 +3947,9 @@
   "⏸️ PAUSED": "⏸️ TẠM DỪNG",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Tin nhắn này không được mã hóa, nên BeanPool không thể xác nhận ai đã viết nó. Tin nhắn không được hiển thị.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ Hãy đánh dấu ít nhất một cộng đồng, nếu không nó sẽ chỉ ở lại đây.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Bạn đã nhận việc này vào {date} · {n} Đậu giữ ủy thác",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "other": "✅ Bạn đã nhận việc này vào {date} · {n} Đậu giữ ủy thác"
+  },
   "✅ You took this up on {date}": "✅ Bạn đã nhận việc này vào {date}",
   "✏️ Add a title and start time": "✏️ Thêm tiêu đề và giờ bắt đầu",
   "⭐ Review": "⭐ Đánh giá",

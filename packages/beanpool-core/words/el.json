@@ -776,11 +776,17 @@
   "Your first week": "Η πρώτη σου εβδομάδα",
   "🤝 IN TRUST": "🤝 ΣΕ ΚΑΤΑΠΙΣΤΕΥΜΑ",
   "✋ ASKED": "✋ ΖΗΤΗΘΗΚΕ",
-  "{name} · {n} Beans held · since {date}": "{name} · {n} Φασόλια δεσμευμένα · από {date}",
+  "{name} · {n} Bean held · since {date}|{name} · {n} Beans held · since {date}": {
+    "one": "{name} · {n} Φασόλι δεσμευμένο · από {date}",
+    "other": "{name} · {n} Φασόλια δεσμευμένα · από {date}"
+  },
   "{name} · no Beans held · since {date}": "{name} · κανένα Φασόλι δεσμευμένο · από {date}",
   "Deals under way: {n}": "Συναλλαγές σε εξέλιξη: {n}",
   "You act for {name} here.": "Εδώ ενεργείς για λογαριασμό του {name}.",
-  "You're helping with this · {n} Beans held for you": "Βοηθάς σε αυτό · {n} Φασόλια δεσμευμένα για σένα",
+  "You're helping with this · {n} Bean held for you|You're helping with this · {n} Beans held for you": {
+    "one": "Βοηθάς σε αυτό · {n} Φασόλι δεσμευμένο για σένα",
+    "other": "Βοηθάς σε αυτό · {n} Φασόλια δεσμευμένα για σένα"
+  },
   "You're helping with this · no Beans held": "Βοηθάς σε αυτό · κανένα Φασόλι δεσμευμένο",
   "You offered to help · waiting on {name}": "Προσφέρθηκες να βοηθήσεις · αναμονή για {name}",
   "You asked to borrow it · nothing is held until {name} says yes": "Ζήτησες να το δανειστείς · τίποτα δεν δεσμεύεται μέχρι να πει ναι ο/η {name}",
@@ -3252,7 +3258,10 @@
     "other": "{n} κιλά προς {price} φασόλια το κιλό κάνουν {total} φασόλια."
   },
   "Buy for {enterprise}": "Αγορά για {enterprise}",
-  "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": "Το {stall} πληρώνει στον/στην {seller} {n} φασόλια για {count} από «{title}». Ο/Η {seller} παίρνει {net} φασόλια· {fee} φασόλια πηγαίνουν στα Κοινά. Το BeanPool μεταφέρει μόνο φασόλια. Τυχόν μετρητά αφορούν μόνο εσάς και τον αγοραστή.",
+  "{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Bean goes to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.|{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": {
+    "one": "Το {stall} πληρώνει στον/στην {seller} {total} για {count} από «{title}». Ο/Η {seller} παίρνει {net}· {fee} φασόλι πηγαίνει στα Κοινά. Το BeanPool μεταφέρει μόνο φασόλια. Τυχόν μετρητά αφορούν μόνο εσάς και τον αγοραστή.",
+    "other": "Το {stall} πληρώνει στον/στην {seller} {total} για {count} από «{title}». Ο/Η {seller} παίρνει {net}· {fee} φασόλια πηγαίνουν στα Κοινά. Το BeanPool μεταφέρει μόνο φασόλια. Τυχόν μετρητά αφορούν μόνο εσάς και τον αγοραστή."
+  },
   "An enterprise can take up only an Offer priced for each one.": "Ένα εγχείρημα μπορεί να αναλάβει μόνο Προσφορά με τιμή ανά τεμάχιο.",
   "That sale was cancelled, so nothing more was paid.": "Αυτή η πώληση ακυρώθηκε, οπότε δεν πληρώθηκε τίποτα επιπλέον.",
   "This Offer is no longer on the board, so nothing was paid.": "Αυτή η Προσφορά δεν βρίσκεται πλέον στον πίνακα, οπότε δεν πληρώθηκε τίποτα.",
@@ -3392,7 +3401,10 @@
   "Clear": "Διαγραφή",
   "Back": "Πίσω",
   "Pay now": "Πληρωμή τώρα",
-  "This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand.": "Αυτό πληρώνει αμέσως τον/την {seller}: παίρνει {net} φασόλια και {fee} φασόλια πηγαίνουν στα Κοινά, οπότε χρησιμοποίησέ το μόνο έχοντας τα αγαθά στα χέρια σου.",
+  "This pays {seller} straight away: they get {net} and {fee} Bean goes to the Commons, so use it only with the goods in hand.|This pays {seller} straight away: they get {net} and {fee} Beans go to the Commons, so use it only with the goods in hand.": {
+    "one": "Αυτό πληρώνει αμέσως τον/την {seller}: παίρνει {net} και {fee} φασόλι πηγαίνει στα Κοινά, οπότε χρησιμοποίησέ το μόνο έχοντας τα αγαθά στα χέρια σου.",
+    "other": "Αυτό πληρώνει αμέσως τον/την {seller}: παίρνει {net} και {fee} φασόλια πηγαίνουν στα Κοινά, οπότε χρησιμοποίησέ το μόνο έχοντας τα αγαθά στα χέρια σου."
+  },
   "Pay now is only for an Offer priced for each one. Take this one up and release it once you have what you paid for.": "Η «Πληρωμή τώρα» ισχύει μόνο για Προσφορά με τιμή ανά τεμάχιο. Ανάλαβε αυτήν και αποδέσμευσέ την μόλις παραλάβεις ό,τι πλήρωσες.",
   "You already have a deal under way on this Offer. Release it from Your deals once you have what you paid for.": "Έχεις ήδη μια συμφωνία σε εξέλιξη για αυτή την Προσφορά. Αποδέσμευσέ την από το «Οι συμφωνίες σας» μόλις παραλάβεις ό,τι πλήρωσες.",
   "Pay now didn’t go through, so nothing was paid.": "Η «Πληρωμή τώρα» δεν ολοκληρώθηκε, οπότε δεν πληρώθηκε τίποτα.",

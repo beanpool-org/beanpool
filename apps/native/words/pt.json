@@ -6149,7 +6149,10 @@
   "{zone} (chosen)": "{zone} (escolhida)",
   "…more\u0004shows the rest of a long message": "…mais",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Com os feijões desativados, você não pode concluir uma troca aqui, então não pode propor. Os administradores do nó podem.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Você aceitou isto em {date} · {n} feijões retidos em custódia",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ Você aceitou isto em {date} · {n} feijão retido em custódia",
+    "other": "✅ Você aceitou isto em {date} · {n} feijões retidos em custódia"
+  },
   "✅ You took this up on {date}": "✅ Você aceitou isto em {date}",
   "👥 Your community's admins": "👥 Administração da sua comunidade",
   "💻 Scan from a browser": "💻 Escanear de um navegador",

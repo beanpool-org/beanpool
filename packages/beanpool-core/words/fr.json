@@ -776,11 +776,17 @@
   "Your first week": "Votre première semaine",
   "🤝 IN TRUST": "🤝 EN FIDUCIE",
   "✋ ASKED": "✋ DEMANDÉ",
-  "{name} · {n} Beans held · since {date}": "{name} · {n} Haricots retenus · depuis le {date}",
+  "{name} · {n} Bean held · since {date}|{name} · {n} Beans held · since {date}": {
+    "one": "{name} · {n} Haricot retenu · depuis le {date}",
+    "other": "{name} · {n} Haricots retenus · depuis le {date}"
+  },
   "{name} · no Beans held · since {date}": "{name} · aucun Haricot retenu · depuis le {date}",
   "Deals under way: {n}": "Échanges en cours : {n}",
   "You act for {name} here.": "Ici, vous agissez pour {name}.",
-  "You're helping with this · {n} Beans held for you": "Vous aidez pour ceci · {n} Haricots retenus pour vous",
+  "You're helping with this · {n} Bean held for you|You're helping with this · {n} Beans held for you": {
+    "one": "Vous aidez pour ceci · {n} Haricot retenu pour vous",
+    "other": "Vous aidez pour ceci · {n} Haricots retenus pour vous"
+  },
   "You're helping with this · no Beans held": "Vous aidez pour ceci · aucun Haricot retenu",
   "You offered to help · waiting on {name}": "Vous avez proposé votre aide · en attente de {name}",
   "You asked to borrow it · nothing is held until {name} says yes": "Vous avez demandé à l'emprunter · rien n'est retenu tant que {name} n'a pas dit oui",
@@ -3252,7 +3258,10 @@
     "other": "{n} kilos à {price} haricots le kilo fait {total} haricots."
   },
   "Buy for {enterprise}": "Acheter pour {enterprise}",
-  "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": "{stall} paie {n} haricots à {seller} pour {count} « {title} ». {seller} reçoit {net} haricots ; {fee} haricots vont aux Communs. BeanPool transfère uniquement des haricots. Tout paiement en espèces se règle entre vous et l’acheteur.",
+  "{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Bean goes to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.|{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": {
+    "one": "{stall} paie {total} à {seller} pour {count} « {title} ». {seller} reçoit {net} ; {fee} haricot va aux Communs. BeanPool transfère uniquement des haricots. Tout paiement en espèces se règle entre vous et l’acheteur.",
+    "other": "{stall} paie {total} à {seller} pour {count} « {title} ». {seller} reçoit {net} ; {fee} haricots vont aux Communs. BeanPool transfère uniquement des haricots. Tout paiement en espèces se règle entre vous et l’acheteur."
+  },
   "An enterprise can take up only an Offer priced for each one.": "Une entreprise ne peut prendre qu’une Offre tarifée à l’unité.",
   "That sale was cancelled, so nothing more was paid.": "Cette vente a été annulée, rien d’autre n’a donc été payé.",
   "This Offer is no longer on the board, so nothing was paid.": "Cette Offre n’est plus affichée, rien n’a donc été payé.",
@@ -3392,7 +3401,10 @@
   "Clear": "Effacer",
   "Back": "Retour",
   "Pay now": "Payer maintenant",
-  "This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand.": "Ceci paie {seller} tout de suite : {net} haricots lui sont versés et {fee} haricots vont aux Communs, ne l’utilisez donc qu’avec les biens en main.",
+  "This pays {seller} straight away: they get {net} and {fee} Bean goes to the Commons, so use it only with the goods in hand.|This pays {seller} straight away: they get {net} and {fee} Beans go to the Commons, so use it only with the goods in hand.": {
+    "one": "Ceci paie {seller} tout de suite : {seller} reçoit {net} et {fee} haricot va aux Communs, ne l’utilisez donc qu’avec les biens en main.",
+    "other": "Ceci paie {seller} tout de suite : {seller} reçoit {net} et {fee} haricots vont aux Communs, ne l’utilisez donc qu’avec les biens en main."
+  },
   "Pay now is only for an Offer priced for each one. Take this one up and release it once you have what you paid for.": "Payer maintenant ne s’applique qu’à une Offre tarifée à l’unité. Prenez celle-ci et libérez le paiement une fois ce que vous avez payé en main.",
   "You already have a deal under way on this Offer. Release it from Your deals once you have what you paid for.": "Vous avez déjà un accord en cours sur cette Offre. Libérez-le depuis Vos accords une fois ce que vous avez payé en main.",
   "Pay now didn’t go through, so nothing was paid.": "Payer maintenant n’a pas abouti, rien n’a donc été payé.",

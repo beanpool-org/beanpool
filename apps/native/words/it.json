@@ -6149,7 +6149,10 @@
   "{zone} (chosen)": "{zone} (scelta)",
   "…more\u0004shows the rest of a long message": "…altro",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Con i fagioli disattivati qui non puoi concludere uno scambio, quindi non puoi proporre. Gli amministratori del nodo possono.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Hai accettato l'annuncio il {date} · {n} fagioli vincolati in garanzia",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ Hai accettato l'annuncio il {date} · {n} fagiolo vincolato in garanzia",
+    "other": "✅ Hai accettato l'annuncio il {date} · {n} fagioli vincolati in garanzia"
+  },
   "✅ You took this up on {date}": "✅ Hai accettato l'annuncio il {date}",
   "👥 Your community's admins": "👥 Gli amministratori della tua comunità",
   "💻 Scan from a browser": "💻 Scansiona da un browser",

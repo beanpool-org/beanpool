@@ -6149,7 +6149,10 @@
   "{zone} (chosen)": "{zone} (منتخب)",
   "…more\u0004shows the rest of a long message": "…مزید",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ پھلیاں بند ہونے کی صورت میں آپ یہاں تبادلہ مکمل نہیں کر سکتے، اس لیے تجویز نہیں دے سکتے۔ نوڈ کے ایڈمنز دے سکتے ہیں۔",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ آپ نے یہ {date} کو لیا · {n} پھلیاں امانت میں محفوظ",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ آپ نے یہ {date} کو لیا · {n} پھلی امانت میں محفوظ",
+    "other": "✅ آپ نے یہ {date} کو لیا · {n} پھلیاں امانت میں محفوظ"
+  },
   "✅ You took this up on {date}": "✅ آپ نے یہ {date} کو لیا",
   "👥 Your community's admins": "👥 آپ کی کمیونٹی کے ایڈمنز",
   "💻 Scan from a browser": "💻 براؤزر سے اسکین کریں",

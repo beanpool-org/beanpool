@@ -222,6 +222,7 @@ async function wordsJoinThenLink(browser, origin, node, seen) {
         await page.getByTestId('photo-step-choose').click();
         await page.getByTitle('Green Bean').click();
         await page.getByTestId('photo-step-next').click();
+        await page.getByTestId('area-skip').click();
         await page.getByText('Your Safety Backup').waitFor();
         const panel = await page.getByTestId('backup-words-only').innerText();
         if (!/These 12 words are your account\. Nobody can reset them: not us, not this community\. If you lose them and this device, the account is gone for good\./i.test(panel.replace(/\s+/g, ' '))) {
@@ -413,12 +414,11 @@ async function keyLetGo(browser, origin, node, seen) {
 
 /** The header's Settings button (the sidebar's is hidden at 320 px). */
 const settingsButton = (page) => page.locator('button[aria-label="Settings"]:visible').first();
-const WORDS_ON_SCREEN = 'Anyone with these words can control your account.';
 
 async function settingsOpensOnMenu(page, how) {
     await settingsButton(page).click();
-    await page.getByText('View Recovery Phrase').or(page.getByText(WORDS_ON_SCREEN)).first().waitFor({ timeout: 10_000 });
-    if (await page.getByText(WORDS_ON_SCREEN).count()) throw new Failure(`Settings opened from the header (${how}) on the 12 words, not the menu`);
+    await page.getByTestId('settings-way-back').or(page.getByTestId('way-back-screen')).first().waitFor({ timeout: 10_000 });
+    if (await page.getByTestId('way-back-screen').count()) throw new Failure(`Settings opened from the header (${how}) on the 12 words, not the menu`);
 }
 
 async function seeWordsThenSettings(browser, origin, node, seen) {
@@ -430,23 +430,29 @@ async function seeWordsThenSettings(browser, origin, node, seen) {
         await page.getByTestId('photo-step-choose').click();
         await page.getByTitle('Green Bean').click();
         await page.getByTestId('photo-step-next').click();
+        await page.getByTestId('area-skip').click();
         await page.getByText('Your Safety Backup').waitFor();
         await page.getByRole('button', { name: 'Next →' }).click();
         await page.getByTestId('one-way-back-words').waitFor({ timeout: 30_000 });
         await scaleText(page);
         await page.getByTestId('one-way-back-words').click();
-        await page.getByText(WORDS_ON_SCREEN).waitFor({ timeout: 10_000 });
+        // The screen opens with them put away: its own button is the tap they are read at.
+        await page.getByTestId('way-back-show').waitFor({ timeout: 10_000 });
+        if (await page.getByTestId('seed-words').count()) throw new Failure('the 12 words were on the screen before the tap');
+        await page.getByTestId('way-back-show').click();
+        await page.getByTestId('seed-words').waitFor({ timeout: 10_000 });
+        if ((await page.getByTestId('seed-words').getByRole('listitem').count()) !== 12) throw new Failure('the 12 words were not all shown');
         // Closed with Settings' own ← Back, then opened from the header: the menu.
         await page.getByRole('button', { name: '← Back', exact: true }).first().click();
-        await page.getByText('View Recovery Phrase').waitFor({ state: 'detached', timeout: 10_000 });
+        await page.getByTestId('way-back-screen').waitFor({ state: 'detached', timeout: 10_000 });
         await settingsOpensOnMenu(page, "after Settings' ← Back");
         // Closed by going to the Map tab, then opened again: the menu.
         await page.getByTestId('mobile-bottom-nav').getByRole('button', { name: /Map/ }).click();
-        await page.getByText('View Recovery Phrase').waitFor({ state: 'detached', timeout: 10_000 });
+        await page.getByTestId('settings-way-back').waitFor({ state: 'detached', timeout: 10_000 });
         await settingsOpensOnMenu(page, 'after the Map tab');
         await noSideScroll(page, 'Settings, opened from the header');
         await shot(page, '7-settings-menu');
-        console.log('  ✓ "See my 12 words" opens the words once; Settings opened from the header afterwards shows the menu (after Settings\' ← Back, and after the Map tab)');
+        console.log('  ✓ "Show my 12 words" opens their screen, one tap shows them; Settings opened from the header afterwards shows the menu (after Settings\' ← Back, and after the Map tab)');
     } finally {
         await context.close();
     }
@@ -477,7 +483,7 @@ async function main() {
             ['the busy level', busyLevel],
             ['"Setting up your account…" and the way back', settingUpWayBack],
             ['a key let go by ← Back', keyLetGo],
-            ['"See my 12 words", then Settings from the header', seeWordsThenSettings],
+            ['"Show my 12 words", then Settings from the header', seeWordsThenSettings],
         ];
         for (const [name, run] of scenarios) {
             if (process.env.GLOBAL_DOOR_ONLY && !name.includes(process.env.GLOBAL_DOOR_ONLY)) continue;

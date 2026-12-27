@@ -1373,7 +1373,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                 )}
 
                 {ownHeading && (
-                    <div className="bg-white dark:bg-nature-900 rounded-2xl p-5 shadow-soft border border-nature-200 dark:border-nature-800 space-y-6">
+                    <div className="bg-white dark:bg-nature-900 rounded-2xl p-4 sm:p-5 shadow-soft border border-nature-200 dark:border-nature-800 space-y-6">
                         {mode === 'key-code' ? <MyKeyCodeCard publicKey={identity.publicKey} /> : (
                             <WayBackScreen
                                 identity={identity} answer={wayBack} showNow={showWordsNow} covered={covered} onKept={sayKept}

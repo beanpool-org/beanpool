@@ -156,12 +156,13 @@ export function WayBackScreen({ identity, answer, showNow = 0, covered = false, 
                 )}
                 {drawn && (
                     <>
-                        {/* Two to a row on a phone: copied onto paper from here, a word is never cut or broken. English in every
-                            language, so the browser's page translation may not rewrite them (#1947 confirmation N-B). */}
+                        {/* Two to a row on a phone, each under its number: copied onto paper from here, a word is never cut or broken
+                            (the widest of the list is 94 px at 320 px and 1.3x text). English in every language, so the
+                            browser's page translation may not rewrite them (#1947 confirmation N-B). */}
                         <ol data-testid="seed-words" translate="no" className="notranslate m-0 p-0 list-none grid grid-cols-2 sm:grid-cols-3 gap-2">
                             {drawn.map((w, i) => (
                                 <li key={i} aria-label={t('Word {n}: {word}', { n: i + 1, word: w })}
-                                    className="min-w-0 flex items-baseline gap-1 px-2 py-2.5 rounded-xl bg-oat-50 dark:bg-nature-950/60 border border-nature-200 dark:border-nature-800">
+                                    className="min-w-0 flex flex-col items-center sm:flex-row sm:items-baseline sm:gap-1 px-1 sm:px-2 py-2 sm:py-2.5 rounded-xl bg-oat-50 dark:bg-nature-950/60 border border-nature-200 dark:border-nature-800">
                                     <span className="shrink-0 text-[11px] text-nature-600 dark:text-nature-300">{i + 1}.</span>
                                     <span className="text-sm font-semibold text-nature-950 dark:text-white">{w}</span>
                                 </li>

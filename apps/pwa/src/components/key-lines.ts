@@ -94,7 +94,7 @@ const FIXED: Readonly<Record<string, WordKey>> = {
     'Too many tries from this network. Please try again later.': word('Too many tries from this network. Please try again later.'),
     // lib/delete-here.ts: Settings' Delete my account, the key vault's copy.
     "If the phone app put a copy of your key in BeanPool's key vault, when you linked a sign-in there, deleting here doesn't remove it. Remove it in the phone app first: Settings → Your way back in → Where your account can be brought back from → Remove.": word("If the phone app put a copy of your key in BeanPool's key vault, when you linked a sign-in there, deleting here doesn't remove it. Remove it in the phone app first: Settings → Your way back in → Where your account can be brought back from → Remove."),
-    // lib/words-clipboard.ts: under Copy All Words.
+    // lib/words-clipboard.ts: under Copy.
     'If you stay on this screen, the copy clears from your clipboard after a minute. On an iPhone or iPad, in Safari or in Firefox, it clears at your first tap or key press after that minute. If you leave this screen or switch to another app or tab first, it stays: copy something else over it.': word('If you stay on this screen, the copy clears from your clipboard after a minute. On an iPhone or iPad, in Safari or in Firefox, it clears at your first tap or key press after that minute. If you leave this screen or switch to another app or tab first, it stays: copy something else over it.'),
 };
 

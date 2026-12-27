@@ -18,6 +18,7 @@ import { resetChatListSendsForTest } from '../lib/chat-list-order';
 import { consumeChatPrefill } from '../lib/archetypes';
 import { postEventChatMessage } from '../lib/api';
 import { sendRouteOf } from '../lib/group-hold';
+import type { ConversationTab } from '../lib/conversation-tabs';
 import type { BeanPoolIdentity } from '../lib/identity';
 import type { Conversation, ApiMessage } from '../lib/api';
 
@@ -87,6 +88,14 @@ vi.mock('../lib/outside-mail', async (importOriginal) => {
     };
 });
 
+/** A group chat another community hosts, as its guest (lib/guest-chat-live.ts): in the list only for the tests that put it there. */
+const guest = vi.hoisted(() => ({ chats: {} as Record<string, unknown> }));
+vi.mock('../lib/guest-chat-live', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('../lib/guest-chat-live')>()),
+    loadGuestChats: async () => guest.chats,
+    syncGuestMailNow: async () => true,
+}));
+
 const conversations: Record<string, Conversation> = {
     'dm-kofi': {
         id: 'dm-kofi', type: 'dm', name: null, participants: [ME.publicKey, KOFI], createdBy: ME.publicKey,
@@ -140,17 +149,20 @@ vi.mock('../lib/api', () => ({
     getPublicChannels: vi.fn(async () => ({ channels: [] })),
     groupKeysNet: { get: vi.fn(), post: vi.fn() },
     getMyVouching: vi.fn(async () => null),
+    // What Contacts asks of this community (lib/contacts-store.ts): nothing kept there.
+    nodeAddress: () => 'https://riverside.example',
+    signedFetchWithKey: vi.fn(async () => new Response('{}', { status: 404 })),
 }));
 
-type Props = { open: string | null; home: number };
+type Props = { open: string | null; home: number; pane?: ConversationTab | null };
 let view: ReturnType<typeof render> | null = null;
-const draw = (p: Props) => <MessagesPage identity={ME} openConversationId={p.open} homeNonce={p.home} onConversationOpened={() => {}} />;
+const draw = (p: Props) => <MessagesPage identity={ME} openConversationId={p.open} homeNonce={p.home} openPane={p.pane ?? null} onConversationOpened={() => {}} />;
 async function show(p: Props) {
     if (!view) view = render(draw(p));
     else view.rerender(draw(p));
     await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
 }
-/** The chat list: its filter chips, nothing open over it. */
+/** The chat list: its panes, nothing open over it. */
 async function onTheList(where: string) {
     expect(await screen.findByTestId('conversation-filter-chips'), where).toBeInTheDocument();
     expect(screen.queryByTestId('chat-back'), where).toBeNull();
@@ -216,24 +228,24 @@ describe('Chat chosen in the menu while Chat shows: the chat list, the draft kep
         expect(await screen.findByTestId('message-requests')).toBeInTheDocument();
         await chooseChatInTheMenu();
         await onTheList('message requests');
-        // The list on All, as the requests' own Back leaves it.
-        expect(screen.getByRole('button', { name: 'All' })).toHaveAttribute('aria-pressed', 'true');
+        // The list on Messages, as the requests' own Back leaves it.
+        expect(screen.getByRole('button', { name: 'Messages' })).toHaveAttribute('aria-pressed', 'true');
     });
 
     it('from New DM', async () => {
         await show({ open: null, home: nonce });
-        fireEvent.click(await screen.findByRole('button', { name: /New DM/ }));
+        fireEvent.click(await screen.findByRole('button', { name: 'New message' }));
         await waitFor(() => expect(screen.queryByTestId('conversation-filter-chips')).toBeNull());
         await chooseChatInTheMenu();
         await onTheList('new DM');
     });
 
-    it('on the chat list: it stays, with the filter chip the member picked', async () => {
+    it('on the chat list: it stays, on the pane the member picked', async () => {
         await show({ open: null, home: nonce });
-        fireEvent.click(await screen.findByRole('button', { name: 'Direct' }));
+        fireEvent.click(await screen.findByRole('button', { name: 'Groups' }));
         await chooseChatInTheMenu();
         await onTheList('the list');
-        expect(screen.getByRole('button', { name: 'Direct' })).toHaveAttribute('aria-pressed', 'true');
+        expect(screen.getByRole('button', { name: 'Groups' })).toHaveAttribute('aria-pressed', 'true');
     });
 
     it('a chat sent from is not kept as a draft; an edit under way is never kept as one', async () => {
@@ -244,6 +256,96 @@ describe('Chat chosen in the menu while Chat shows: the chat list, the draft kep
         await onTheList('cleared');
         await show({ open: 'dm-kofi', home: nonce });
         expect((await waitFor(box)).value).toBe('');
+    });
+});
+
+/**
+ * A row in the bell, tapped while something is open over the list (review of #3508, F2: it changed the pane under the open
+ * chat, so nothing showed until Back). One table, what is open x the way in: the list shows, on the pane the way in names,
+ * and words typed are kept as Back keeps them. A request notice leaves Message requests as it is; unread messages do not.
+ */
+describe('a way in that names the list closes what is open over it', () => {
+    const GUEST = {
+        id: 'grp-tools@hills.example', host: 'hills.example', group: 'grp-tools', name: 'Tool Library', invitedBy: { key: KOFI, name: 'Kofi' },
+        state: 'in', roster: { name: 'Tool Library', members: [], guests: [], epoch: null }, keys: {}, epochSent: null, why: null, updatedAt: 1, held: [],
+        lines: [{ id: 'l1', author: KOFI, text: 'Welcome', at: 1 }],
+    };
+    beforeEach(() => { nonce = 0; guest.chats = { [GUEST.id]: GUEST }; });
+    afterEach(() => { guest.chats = {}; });
+
+    const press = (name: string) => async () => { fireEvent.click(await screen.findByRole('button', { name })); };
+    /** What can be over the list: how it opens, what says it is open, and whether it has a box of its own here. */
+    const OVER: Array<{ where: string; open: () => Promise<unknown>; shown: string; box?: boolean }> = [
+        ...CHATS.map((c) => ({ ...c, shown: c.where === 'an event chat' ? 'event-chat' : c.where === 'an outside chat' ? 'outside-chat' : 'chat-back', box: true })),
+        { where: 'a group chat elsewhere, as a guest', open: async () => { fireEvent.click(await screen.findByTestId('guest-chat-row')); }, shown: 'guest-chat' },
+        { where: 'New message', open: press('New message'), shown: 'new-message-contacts' },
+        { where: 'Contacts', open: press('Import contacts'), shown: 'contacts-page' },
+    ];
+    const WAYS: Array<{ way: string; go: () => Promise<void>; pane: 'Messages' | 'Groups' }> = [
+        { way: "the bell's your groups", go: () => show({ open: null, home: nonce, pane: 'groups' }), pane: 'Groups' },
+        { way: "the bell's unread messages", go: () => show({ open: null, home: nonce, pane: 'messages' }), pane: 'Messages' },
+        { way: 'a request notice', go: () => show({ open: null, home: nonce, pane: 'requests' }), pane: 'Messages' },
+    ];
+    const picked = (pane: string) => expect(screen.getByRole('button', { name: pane })).toHaveAttribute('aria-pressed', 'true');
+
+    for (const over of OVER) {
+        for (const { way, go, pane } of WAYS) {
+            it(`${over.where}, then ${way}: the list, on ${pane}`, async () => {
+                await show({ open: null, home: nonce });
+                await onTheList('before');
+                await over.open();
+                expect(await screen.findByTestId(over.shown)).toBeInTheDocument();
+                if (over.box) await type(`half a thought in ${over.where}`);
+                await go();
+                await onTheList(over.where);
+                expect(screen.queryByTestId(over.shown)).toBeNull();
+                picked(pane);
+                if (!over.box) return;
+                await show({ open: null, home: nonce });
+                if (pane === 'Groups') fireEvent.click(screen.getByRole('button', { name: 'Messages' }));
+                await over.open();
+                expect((await waitFor(box)).value).toBe(`half a thought in ${over.where}`);
+            });
+        }
+
+        it(`${over.where}, then Chat in the menu: the list`, async () => {
+            await show({ open: null, home: nonce });
+            await over.open();
+            await screen.findByTestId(over.shown);
+            await chooseChatInTheMenu();
+            await onTheList(over.where);
+            expect(screen.queryByTestId(over.shown)).toBeNull();
+        });
+
+        it(`${over.where}, then a notice that names a chat: that chat, not held behind it`, async () => {
+            await show({ open: null, home: nonce });
+            await over.open();
+            await screen.findByTestId(over.shown);
+            await show({ open: null, home: nonce });
+            await show({ open: 'dm-kofi', home: nonce });
+            // A DM's own menu: Kofi's is the only DM here.
+            expect(await screen.findByTestId('dm-chat-menu-toggle')).toBeInTheDocument();
+            if (over.shown !== 'chat-back') expect(screen.queryByTestId(over.shown)).toBeNull();
+        });
+    }
+
+    it.each([['groups', 'Groups'], ['messages', 'Messages'], ['requests', null]] as const)('from Message requests, the pane %s', async (pane, lands) => {
+        await show({ open: null, home: nonce });
+        fireEvent.click(await screen.findByTestId('message-requests-row'));
+        await screen.findByTestId('message-requests');
+        await show({ open: null, home: nonce, pane });
+        if (lands) { await onTheList(pane); picked(lands); }
+        else expect(screen.getByTestId('message-requests')).toBeInTheDocument();
+    });
+
+    it('a chat still being found when the pane is asked for does not open over it', async () => {
+        await act(async () => { view = render(draw({ open: null, home: 0 })); });
+        await screen.findByTestId('conversation-filter-chips');
+        view!.rerender(draw({ open: 'dm-kofi', home: 0 }));
+        view!.rerender(draw({ open: 'dm-kofi', home: 0, pane: 'groups' }));
+        await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
+        await onTheList('found late');
+        picked('Groups');
     });
 });
 
@@ -355,8 +457,8 @@ describe('the event chat: a send that lands after the member left', () => {
  */
 describe('the event chat: a line that lands after Back both lifts its chat and lets go of its words', () => {
     const SENT = 'Bringing gloves';
-    const NAMES = ['Sol', 'Kofi', 'Garden crew', 'Working bee'];
-    /** The rows' names in the order the list draws them. */
+    const NAMES = ['Garden crew', 'Working bee'];
+    /** The rows' names in the order Groups draws them. */
     const rowNames = () => {
         const list = screen.getByTestId('chat-list');
         const at = (name: string) => within(list).queryByText(name);
@@ -372,15 +474,15 @@ describe('the event chat: a line that lands after Back both lifts its chat and l
                 land = () => (outcome === 'taken' ? resolve({} as never) : reject(new Error('offline')));
             }));
             await show({ open: null, home: 0 });
+            fireEvent.click(await screen.findByRole('button', { name: 'Groups' }));
             await screen.findByTestId('chat-list');
             const before = await waitFor(() => {
                 const names = rowNames();
                 expect(names).toHaveLength(NAMES.length);
                 return names;
             });
-            // The chat with another community has the newest line; the event chat, none yet, is below it.
-            expect(before[0]).toBe('Sol');
-            expect(before.indexOf('Working bee')).toBeGreaterThan(0);
+            // Neither has a line yet (made the same day, as listed): the event chat is below the group's.
+            expect(before).toEqual(['Garden crew', 'Working bee']);
 
             await show({ open: EVENT_ID, home: 0 });
             await type(SENT);

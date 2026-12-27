@@ -4251,6 +4251,8 @@
     "many": "осталось {n} дней",
     "other": "осталось {n} дня"
   },
+  "Messages\u0004talk pane": "Сообщения",
+  "Groups\u0004talk pane": "Группы",
   "Show my 12 words": "Показать мои 12 слов",
   "I still have my 12 words": "Мои 12 слов у меня",
   "Add a sign-in": "Привязать способ входа",

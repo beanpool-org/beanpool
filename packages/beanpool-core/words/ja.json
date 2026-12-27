@@ -3732,6 +3732,8 @@
   "{n} day left|{n} days left": {
     "other": "残り{n}日"
   },
+  "Messages\u0004talk pane": "メッセージ",
+  "Groups\u0004talk pane": "グループ",
   "Show my 12 words": "自分の12個の単語を表示",
   "I still have my 12 words": "12個の単語を手元に保管しています",
   "Add a sign-in": "サインイン方法を追加",

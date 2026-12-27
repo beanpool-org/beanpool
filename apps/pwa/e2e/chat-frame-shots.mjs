@@ -5,10 +5,10 @@
  * and Dark (English, the pseudo-locale, German, Tamil), with the community's forum on, it photographs Chats and Forum and
  * CHECKS what jsdom can't:
  *   1. nothing of this slice runs off sideways: nothing in the switch or the Forum's page passes the page's edge, and
- *      neither name runs past its tab or takes a second line (the list's own heading row is main's: what of it passes the edge is reported, and
+ *      neither name runs past its tab or takes a second line (the list's own tool row is its own: what of it passes the edge is reported, and
  *      the same page with the forum off is photographed to show it is not the switch's);
  *   2. each tab is a 44 px target or more, inside the page's width, and the page holds one switch;
- *   3. on Chats the switch sits above the list's heading and chips; on Forum the Forum's page is under it and the list hidden;
+ *   3. on Chats the switch sits above the list's panes; on Forum the Forum's page is under it and the list hidden;
  *   4. both names read against the page: 4.5:1, or 3:1 where WCAG counts them as large text (18.66 px bold);
  * and with the forum off, that no switch is drawn at all. It prints a table (markdown) and exits non-zero on any failed
  * check. Nothing here touches a BeanPool node.
@@ -104,8 +104,7 @@ function measure() {
     }
     const top = list.getBoundingClientRect().top;
     const chips = document.querySelector('[data-testid="conversation-filter-chips"]');
-    const heading = document.querySelector('h2');
-    out.aboveList = !!chips && chips.offsetParent !== null && chips.getBoundingClientRect().top > top && !!heading && heading.getBoundingClientRect().top > top;
+    out.aboveList = !!chips && chips.offsetParent !== null && chips.getBoundingClientRect().top > top;
     const forum = document.querySelector('[data-testid="forum-page"]');
     out.forumUnder = !!forum && forum.getBoundingClientRect().top >= list.getBoundingClientRect().bottom - 1;
     out.listHidden = !chips || chips.offsetParent === null;

@@ -44,6 +44,7 @@ import { chatAboutDrafts, chatAboutOfLine, hasChatAbout, metadataWithAbout, seal
 import { holdConversation, lockedGroupsOrNull, sendRouteOf, groupIdKey, startedDm, GROUP_HOLD_STARTED_DM_TEXT, GROUP_HOLD_UNREAD_TEXT, GROUP_HOLD_UNREAD_OPEN_TEXT, GROUP_CHAT_IS_DM_TEXT } from '../lib/group-hold';
 import { encodePlaintext } from '../lib/e2e-crypto';
 import { groupKeyring, GroupChatKeyError, GroupKeysRequestError, GROUP_KEY_WAITING_TEXT, type GroupKeyring } from '../lib/group-chat-keys';
+import { chatListKeeps, chatListMatches, chatListSortAllowed, heldDealsByPeer, NO_CHAT_LIST_FILTERS, rowTime, sortChatRows, type ChatListFilters } from '@beanpool/core';
 import { indexedDbGroupLockStore } from '../lib/group-chat-lock-store';
 import {
     chatIsLocked, groupChatNotice, groupChatSendPlan, heldGroupRefusal, sendSealedGroupLine, editSealedGroupLine, openGroupThread,
@@ -79,7 +80,6 @@ import { ChatDealStrip } from '../components/ChatDealStrip';
 import { ChatMenuModal } from '../components/ChatMenuModal';
 import { DmChatMenu } from '../components/DmChatMenu';
 import { ContactsPage } from './ContactsPage';
-import { ContactsInfo, contactsHoverLine } from '../components/ContactsInfo';
 import { clearContactsRestored, openContacts, useContacts } from '../lib/contacts-store';
 import { isMuted, groupHeaderDetail, chatMuteFromAnswer } from '../lib/chat-mute';
 import { EventChat } from '../components/EventChat';
@@ -89,9 +89,11 @@ import { ChatTick } from '../components/ChatTick';
 import { CopyMessageButton } from '../components/CopyMessageButton';
 import { copyableChatText } from '../lib/copy-chat-text';
 import { CreateGroupModal } from '../components/CreateGroupModal';
-import { groupsUnreadCount, isGroupLikeChat, type ConversationTab } from '../lib/conversation-tabs';
-import { chatListAskBegins, noteLineSentHere, orderChatList, settleChatListSends, useChatListSends } from '../lib/chat-list-order';
+import { groupsUnreadCount, isGroupLikeChat, isMutedNow, type ConversationTab } from '../lib/conversation-tabs';
+import { chatListAskBegins, chatListRowMovedAt, noteLineSentHere, orderChatList, settleChatListSends, useChatListSends } from '../lib/chat-list-order';
 import { ListPhoto } from '../components/ListPhoto';
+import { ChatListPanes, ChatListTools } from '../components/ChatListTools';
+import { lastLineKindWords } from '../lib/chat-list-row';
 import { bundledGroupEmblem, dealMoves, dealStep, dealsNeedingMe, formatDate, itemTrustLine, groupClosedShown, groupNameShown, messageBackstopDue, MESSAGE_BACKSTOP_TICK_MS, removedRunText, t, tn, word, type WordKey } from '@beanpool/core';
 import { systemLineColours } from '../lib/systemLineColours';
 import { readsOwn, useCommunityInfo } from '../lib/features';
@@ -175,10 +177,13 @@ interface Props {
     frame?: ReactNode;
     /**
      * Changes each time the member chooses Chat in the menu while Chat already shows (App's chatHomeNonce): the list again,
-     * whatever was open over it (a chat, an outside chat, the address cards, Message requests, New DM, Contacts), with the
-     * filter chip the member picked. A chat's unsent words wait in its box for the next time it opens (lib/chat-drafts.ts).
+     * whatever was open over it (a chat, an outside or guest chat, the address cards, Message requests, New DM, Contacts), with the
+     * pane the member picked. A chat's unsent words wait in its box for the next time it opens (lib/chat-drafts.ts).
      */
     homeNonce?: number;
+    /** A way in that names a pane ("your groups", unread messages, a request notice): taken once, over whatever is open. */
+    openPane?: ConversationTab | null;
+    onPaneOpened?: () => void;
 }
 
 // ⚡ Bolt: O(1) Map lookup helper for transaction seller resolution in system messages
@@ -253,7 +258,7 @@ function GroupChatImageBubble({ photoKey, open, onOpen }: { photoKey: string; op
 /** A tab flicked back and forth asks global at most this often (the phone's ASK_EVERY_MS, apps/native utils/global-requests.ts). */
 const ASK_GLOBAL_EVERY_MS = 5 * 60 * 1000;
 
-export function MessagesPage({ identity, openConversationId, onConversationOpened, onNavigate, onOpenProfile, frame, homeNonce }: Props) {
+export function MessagesPage({ identity, openConversationId, onConversationOpened, onNavigate, onOpenProfile, frame, homeNonce, openPane, onPaneOpened }: Props) {
     const [conversations, setConversations] = useState<Conversation[]>([]);
     // The message requests waiting for this member (lib/dm-requests.ts), as the node lists them apart from their chats;
     // null where the community has requests off (its list has no `requests`).
@@ -325,15 +330,44 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     const guestChats = useGuestChats(identity.publicKey);
     const guestInvites = guestChats.filter((c) => c.state === 'invited');
     const [openGuest, setOpenGuest] = useState<string | null>(null);
-    // A way in that names a conversation (a notice, a profile's Message) is never held behind an outside chat or the cards.
-    useEffect(() => { if (openConversationId) { setOpenOutside(null); setShowCard(false); setOpenGuest(null); } }, [openConversationId]);
+    // The pages drawn before an open chat: an outside or a guest chat, the address cards, New message and Contacts.
+    const closePagesOver = () => { setOpenOutside(null); setOpenGuest(null); setShowCard(false); setShowNewDm(false); setShowContacts(null); };
+    // A way in that names a conversation (a notice, a profile's Message) is never held behind one of them.
+    useEffect(() => { if (openConversationId) closePagesOver(); }, [openConversationId]);
     // Chat chosen in the menu while Chat shows (homeNonce): back to the list. Counted, so a chat a way in was still finding
     // when the member chose Chat (the effect below, after its reads) does not open over the list they asked for.
     const homeSeenRef = useRef(homeNonce);
     const homeCountRef = useRef(0);
-    const [activeTab, setActiveTab] = useState<ConversationTab>('all');
-    // Requests turned off while the member is on them: the pill goes, so the list goes back to All, never to no chip.
-    useEffect(() => { if (!requests && !onGlobal && !outsideRequests.length && !guestInvites.length && activeTab === 'requests') setActiveTab('all'); }, [requests, onGlobal, outsideRequests.length, guestInvites.length, activeTab]);
+    // `requests` (a request notice): Messages, whose top row opens them, or Message requests as it is where that shows.
+    const [activeTab, setActiveTab] = useState<ConversationTab>(openPane === 'groups' ? 'groups' : 'messages');
+    // A way in that names a pane (the bell's rows): while Chat already shows, it closes what is open over the list first.
+    const shownRef = useRef(false);
+    useEffect(() => {
+        if (openPane) {
+            if (shownRef.current) backToList();
+            setActiveTab((tab) => (openPane !== 'requests' ? openPane : tab === 'requests' ? tab : 'messages'));
+            onPaneOpened?.();
+        }
+        shownRef.current = true;
+    }, [openPane]);
+    // Requests turned off while the member is on them: the row goes, so the list goes back to Messages.
+    useEffect(() => { if (!requests && !onGlobal && !outsideRequests.length && !guestInvites.length && activeTab === 'requests') setActiveTab('messages'); }, [requests, onGlobal, outsideRequests.length, guestInvites.length, activeTab]);
+    // Messages' search and "Filter and sort" (core chat-list-view.ts, the phone's rules).
+    const [listQuery, setListQuery] = useState('');
+    const [listFilters, setListFilters] = useState<ChatListFilters>({ ...NO_CHAT_LIST_FILTERS });
+    const [filterSheetOpen, setFilterSheetOpen] = useState(false);
+    // The member's friends' keys for "Friends Only", read while the sheet is open or the choice is on.
+    const [friendKeys, setFriendKeys] = useState<ReadonlySet<string> | 'failed' | null>(null);
+    const wantsFriends = filterSheetOpen || listFilters.friendsOnly;
+    useEffect(() => {
+        if (!wantsFriends) return;
+        let cancelled = false;
+        Promise.resolve()
+            .then(() => getFriends(identity.publicKey))
+            .then((list) => { if (!cancelled) setFriendKeys(new Set((Array.isArray(list) ? list : []).map((f) => f.publicKey))); })
+            .catch(() => { if (!cancelled) setFriendKeys((held) => (held instanceof Set ? held : 'failed')); });
+        return () => { cancelled = true; };
+    }, [wantsFriends, identity.publicKey]);
     // The Message requests row's count and red dot (core dm-requests.ts requestsRowCount, lib/requests-seen.ts): every kind
     // waiting behind the row; the dot goes once the list has been open since the newest came.
     const requestsWaiting = { here: requests, onGlobal: onGlobal === undefined ? null : onGlobal?.count ?? 0, outside: outsideRequests, guestInvites };
@@ -364,6 +398,13 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     useEffect(() => { setViewerUri(null); }, [activeConv?.id]);
     const activeConvRef = useRef<Conversation | null>(null);
     useLayoutEffect(() => { activeConvRef.current = activeConv; }, [activeConv]);
+    // Back from a chat lands on the pane that lists it, however it was opened (a notice, Commons, Home). A request's own
+    // chat stays with the requests.
+    useEffect(() => {
+        if (!activeConv) return;
+        const pane = isGroupLikeChat(activeConv) ? 'groups' : 'messages';
+        setActiveTab((tab) => (tab === 'requests' ? tab : pane));
+    }, [activeConv?.id]);
     // Whether the open DM still waits on the other person reading the member's newest line. No doorbell rings for a read
     // (POST /api/messages/mark-read broadcasts nothing), so while a "✓" can still turn "✓✓" the backstop below reads every
     // 30 s, as it did before slice L0, socket or not (review of #2558).
@@ -414,9 +455,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     const chatListSends = useChatListSends();
     const [showNewDm, setShowNewDm] = useState(false);
     // The member's private contacts (DESIGN-private-contacts-fable.md §3.1, slice C4): the page, opened on its list or on
-    // Import, and the ⓘ. The button reads Import contacts until there is someone in the list.
+    // Import. The button reads Import contacts until there is someone in the list; the ⓘ is on that page.
     const [showContacts, setShowContacts] = useState<null | 'list' | 'import'>(null);
-    const [contactsInfo, setContactsInfo] = useState(false);
     const contacts = useContacts();
     useEffect(() => { void openContacts(identity); }, [identity]);
     const hasContacts = contacts.key === identity.publicKey.toLowerCase() && (contacts.list?.contacts.length ?? 0) > 0;
@@ -763,6 +803,9 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         }
         return byPeer;
     }, [userTransactions, identity.publicKey]);
+    // What we hold in trust, by the other person (core, the phone's rule too): the list's Beans sorts and its search by
+    // listing title. Never by the chat's listing: the node lists every chat on none.
+    const heldByPeer = useMemo(() => heldDealsByPeer(userTransactions, identity.publicKey), [userTransactions, identity.publicKey]);
 
     // The composer grows with the draft up to five lines and is one line again after a send; a scrollbar
     // only past five (lib/use-growing-composer.ts). It is fitted the moment a chat opens, too.
@@ -1002,17 +1045,19 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         } catch { /* offline */ }
     }
 
+    /** The list, with nothing open over it nor opening late; words typed in a chat's box are kept, as its Back keeps them. */
+    function backToList() {
+        homeCountRef.current += 1;
+        setActiveConv(null);
+        closePagesOver();
+        void loadConversations();
+    }
+
     useEffect(() => {
         if (homeNonce === homeSeenRef.current) return;
         homeSeenRef.current = homeNonce;
-        homeCountRef.current += 1;
-        setActiveConv(null);
-        setOpenOutside(null);
-        setShowCard(false);
-        setShowNewDm(false);
-        setShowContacts(null);
-        setActiveTab((tab) => (tab === 'requests' ? 'all' : tab));
-        void loadConversations();
+        backToList();
+        setActiveTab((tab) => (tab === 'requests' ? 'messages' : tab));
     }, [homeNonce]);
 
     // Auto-open conversation when navigating from Market "Message" button or profile chat
@@ -2309,7 +2354,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     // Someone in another community (X4): their chat, or the address cards, each a page of its own as on the phone.
     if (openOutside) {
         // Accepted from the requests: Back goes on to the chats, as an accepted community request's does (onAccepted below).
-        return <OutsideChatThread chatId={openOutside} onBack={() => setOpenOutside(null)} onAccepted={() => setActiveTab('all')} />;
+        return <OutsideChatThread chatId={openOutside} onBack={() => setOpenOutside(null)} onAccepted={() => setActiveTab('messages')} />;
     }
     if (openGuest) {
         return <GuestChatThread chatId={openGuest} onBack={() => setOpenGuest(null)} />;
@@ -4097,12 +4142,6 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     };
     // Find groups: Commons, which opens on its Groups (the phone's FIND_GROUPS_HREF).
     const findGroups = () => onNavigate?.('projects');
-    const filterChips: Array<{ id: ConversationTab; label: string; count: number }> = [
-        { id: 'all', label: t('All'), count: 0 },
-        { id: 'transactions', label: t('Transactions'), count: 0 },
-        { id: 'direct', label: t('Direct'), count: 0 },
-        { id: 'groups', label: t('Groups'), count: groupsUnread },
-    ];
     // Requests (lib/dm-requests.ts): one row at the top of Chat, where the community has them on and one is waiting; every
     // kind of outside request waits behind it (Marty, 1 Nov 2026). Marty, 19 Nov 2026, after Damo's global test ("I thought
     // that was a heading for the chat not a menu!!!"): it reads as a button, with how many wait and a small red dot until the
@@ -4110,13 +4149,28 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     // and nothing in the tab's badge, the title's count or the unread count: a stranger's line rings nobody.
     const requestCount = requests?.count ?? 0;
     const showingRequests = activeTab === 'requests' && (!!requests || !!onGlobal || outsideRequests.length > 0 || guestInvites.length > 0);
-    // Open chats with people in other communities, in All and Direct, above the community's own (kept in this browser only),
-    // and group chats elsewhere as a guest in All (G2), each by its newest line.
+    // Open chats with people in other communities (kept in this browser only) and group chats elsewhere as a guest (G2)
+    // sit under Messages, as on the phone, each by its newest line.
     const guestIds = new Set(guestChats.map((c) => c.id));
-    const outsideShown = [
-        ...(activeTab === 'all' || activeTab === 'direct' ? outsideChats.filter((c) => c.state === 'open') : []),
-        ...(activeTab === 'all' ? guestChats.filter(guestChatListed).map(guestChatAsListed) : []),
+    const outsideShown = activeTab !== 'messages' ? [] : [
+        ...outsideChats.filter((c) => c.state === 'open'),
+        ...guestChats.filter(guestChatListed).map(guestChatAsListed),
     ];
+    const paneRows = orderChatList(listedConversations, outsideShown, activeTab, chatListSends);
+    // Search, "Filter and sort" (core chat-list-view.ts): Messages only, as the phone's.
+    const heldWith = (conv: Conversation) => heldByPeer.get(conv.participants?.find((p) => p !== identity.publicKey) ?? '');
+    const friendsWanted = activeTab === 'messages' && listFilters.friendsOnly;
+    const shownRows = activeTab !== 'messages' ? paneRows : sortChatRows(paneRows.filter((row) => {
+        const words = row.kind === 'chat' ? [getConversationTitle(row.conv), row.conv.postTitle, ...(heldWith(row.conv)?.titles ?? [])] : [row.chat.peerName, row.chat.lastText];
+        const kept = row.kind === 'chat'
+            ? { unread: row.conv.unreadCount, peerKey: row.conv.participants?.find((p) => p !== identity.publicKey) }
+            : { unread: 0, peerKey: row.chat.peerKey };
+        return chatListMatches(listQuery, words) && chatListKeeps(kept, listFilters, friendKeys instanceof Set ? friendKeys : new Set());
+    }), chatListSortAllowed(listFilters.sort, beansOn), {
+        movedAt: (row) => chatListRowMovedAt(row, chatListSends),
+        unread: (row) => (row.kind === 'chat' ? row.conv.unreadCount ?? 0 : 0),
+        beans: (row) => (row.kind === 'chat' ? heldWith(row.conv)?.beans_c ?? 0 : 0),
+    });
     // When a person joined, on a request card, where this page holds their card.
     const joinedWordsOf = (pubkey: string): string | null => {
         const joinedAt = membersByPublicKey.get(pubkey)?.joinedAt;
@@ -4131,41 +4185,28 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
             {!showingRequests && (<>
             {/* The Chat tab's Chats · Forum switch where this community's forum is on (pages/ChatTabPage.tsx): the list's top only. */}
             {frame}
-            {/* Wraps: at 320px with 1.3x text, Groups' two buttons go under the title rather than squeeze it. */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-                <h2 style={{ fontSize: '1.3rem', margin: 0 }}>{t('💬 Messages')}</h2>
-                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: '0.5rem', marginLeft: 'auto' }}>
-                    {activeTab !== 'groups' ? (
-                        <>
-                            {/* Private contacts (design §3.1): left of New DM, hidden on Groups as New DM is; the hover line is
-                                its title and its aria-description, and the ⓘ says the rest. */}
-                            <span style={{ display: 'inline-flex', gap: '0.25rem' }}>
-                                <button type="button" data-testid="contacts-button" onClick={openContactsPage} style={headerButtonStyle}
-                                    title={contactsHoverLine()} {...{ 'aria-description': contactsHoverLine() }}>
-                                    {hasContacts ? t('👥 Contacts') : t('👥 Import contacts')}
-                                </button>
-                                <button type="button" data-testid="contacts-info-button" onClick={() => setContactsInfo(true)} aria-label={t('About your private contacts')}
-                                    style={{ ...headerButtonStyle, minWidth: '36px', padding: '0.4rem 0.5rem' }}>ⓘ</button>
-                            </span>
-                            <button onClick={() => { setShowNewDm(true); loadMembers(); }} style={headerButtonStyle}>
-                                {t('✉️ New DM')}
-                            </button>
-                        </>
-                    ) : hasGroups && (
-                        // As the phone's Groups: the empty view has its own two, so these show with a list.
-                        <>
-                            <button onClick={findGroups} style={headerButtonStyle}>
-                                <span aria-hidden="true">🔍 </span>{t('Find groups')}
-                            </button>
-                            <button onClick={() => setShowCreateGroup(true)} style={headerButtonStyle}>
-                                <span aria-hidden="true">+ </span>{t('New group')}
-                            </button>
-                        </>
-                    )}
+            <ChatListPanes pane={activeTab === 'groups' ? 'groups' : 'messages'} groupsUnread={groupsUnread}
+                onPane={(pane) => { setActiveTab(pane); setFilterSheetOpen(false); }} />
+            {activeTab === 'messages' ? (
+                <ChatListTools
+                    query={listQuery} onQuery={setListQuery}
+                    filters={{ ...listFilters, sort: chatListSortAllowed(listFilters.sort, beansOn) }} onFilters={setListFilters}
+                    sheetOpen={filterSheetOpen} onSheet={setFilterSheetOpen}
+                    showsBeans={beansOn} hasContacts={hasContacts} onContacts={openContactsPage}
+                    onNewMessage={() => { setShowNewDm(true); loadMembers(); }}
+                />
+            ) : hasGroups && (
+                // As the phone's Groups: the empty view has its own two, so these show with a list.
+                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: '0.5rem', marginBottom: '0.75rem' }}>
+                    <button onClick={findGroups} style={headerButtonStyle}>
+                        <span aria-hidden="true">🔍 </span>{t('Find groups')}
+                    </button>
+                    <button onClick={() => setShowCreateGroup(true)} style={headerButtonStyle}>
+                        <span aria-hidden="true">+ </span>{t('New group')}
+                    </button>
                 </div>
-            </div>
+            )}
 
-            {contactsInfo && <ContactsInfo onClose={() => setContactsInfo(false)} />}
             {contacts.restored !== null && contacts.key === identity.publicKey.toLowerCase() && (
                 <div role="status" data-testid="contacts-restored" style={{
                     display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem', padding: '0.25rem 0.25rem 0.25rem 1rem',
@@ -4176,45 +4217,16 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                 </div>
             )}
 
-            {/* Wraps instead of scrolling: at 320px with 1.3x text the four chips need ~470px, and a sideways
-                scroller hid "Direct" behind a grey scrollbar. scrollbar-none in case a translation still overflows. */}
-            <div className="scrollbar-none" data-testid="conversation-filter-chips" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem', borderBottom: '1px solid var(--border-primary)', paddingBottom: '1rem', overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
-                {filterChips.map(chip => {
-                    const active = activeTab === chip.id;
-                    return (
-                        <button
-                            key={chip.id}
-                            onClick={() => setActiveTab(chip.id)}
-                            aria-pressed={active}
-                            aria-label={chip.count > 0 ? t('{label}, {count} unread', { label: chip.label, count: chip.count }) : undefined}
-                            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', whiteSpace: 'nowrap', background: active ? 'var(--text-primary)' : 'var(--bg-hover)', color: active ? 'var(--bg-primary)' : 'var(--text-primary)', border: 'none', padding: '0.5rem 1.25rem', borderRadius: '20px', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}
-                        >
-                            {chip.label}
-                            {chip.count > 0 && (
-                                <span
-                                    aria-hidden="true"
-                                    data-testid={`conversation-filter-count-${chip.id}`}
-                                    style={{
-                                        background: 'var(--bp-danger-fill)', color: 'var(--bp-danger-on)', fontSize: '0.7rem', fontWeight: 800,
-                                        minWidth: '18px', height: '18px', borderRadius: '9px', display: 'inline-flex', alignItems: 'center',
-                                        justifyContent: 'center', padding: '0 5px', lineHeight: 1,
-                                    }}
-                                >{chip.count > 99 ? '99+' : chip.count}</span>
-                            )}
-                        </button>
-                    );
-                })}
-            </div>
             </>)}
 
-            {requestsRowTotal > 0 && !showingRequests && (
+            {requestsRowTotal > 0 && activeTab === 'messages' && (
                 <button type="button" data-testid="message-requests-row" onClick={() => setActiveTab('requests')}
                     aria-label={tn(requestsRowTotal, 'Message requests: {n} waiting', 'Message requests: {n} waiting')}
                     {...(requestsUnseenNow ? { 'aria-description': t('New since you last looked') } : {})}
                     className="hover:brightness-95 dark:hover:brightness-110"
                     style={{
                         display: 'flex', alignItems: 'center', gap: '0.75rem', width: '100%', minHeight: '52px', padding: '0.5rem 0.875rem',
-                        marginBottom: '1rem', background: 'var(--bg-card)', border: '1px solid var(--border-primary)', borderRadius: '12px',
+                        marginBottom: '0.5rem', background: 'var(--bg-card)', border: '1px solid var(--border-primary)', borderRadius: '12px',
                         color: 'var(--text-primary)', font: 'inherit', fontWeight: 700, cursor: 'pointer', textAlign: 'left',
                         boxShadow: '0 1px 2px rgba(0, 0, 0, 0.06)',
                     }}>
@@ -4281,15 +4293,15 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                     onOpen={(entry) => { setActiveConv(entry); loadMembers(); }}
                     onOpenProfile={onOpenProfile}
                     onAccepted={(entry, request) => {
-                        // Accepted: an ordinary chat now, opened (design §4.5), found under All when they come back.
-                        setActiveTab('all');
+                        // Accepted: an ordinary chat now, opened (design §4.5), found under Messages when they come back.
+                        setActiveTab('messages');
                         setActiveConv({ ...entry, request });
                         loadMembers();
                         void loadConversations();
                     }}
                     onChanged={() => { void loadConversations(); }}
                     onReport={(entry) => setReportingRequest(entry)}
-                    onBack={() => setActiveTab('all')}
+                    onBack={() => setActiveTab('messages')}
                 />
             ) : activeTab === 'groups' && !hasGroups ? (
                 // On a card as the list is, so the words never sit on the page's doodles.
@@ -4321,24 +4333,33 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                         </button>
                     </div>
                 </div>
-            ) : conversations.length === 0 && outsideShown.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '3rem 1rem', color: 'var(--text-muted)' }}>
-                    <p style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>💬</p>
+            ) : paneRows.length === 0 ? (
+                <div style={{ textAlign: 'center', padding: '2rem 1rem', color: 'var(--text-muted)' }}>
+                    <p aria-hidden="true" style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>💬</p>
                     <p>{t('No conversations yet.')}</p>
-                    <p style={{ fontSize: '0.85rem' }}>{t('Start by sending a DM or creating a group.')}</p>
+                    <button type="button" onClick={() => onNavigate?.('marketplace')} style={{
+                        marginTop: '0.75rem', minHeight: '44px', padding: '0.5rem 1.25rem', borderRadius: '10px', border: 'none',
+                        background: 'var(--bp-accent-fill)', color: 'var(--bp-accent-on)', font: 'inherit', fontWeight: 700, cursor: 'pointer',
+                    }}>{t('Browse Market')}</button>
                 </div>
+            ) : friendsWanted && !(friendKeys instanceof Set) ? (
+                <p role="status" style={{ textAlign: 'center', padding: '2rem 1rem', color: 'var(--text-muted)' }}>
+                    {friendKeys === 'failed' ? t("Couldn't load your friends just now.") : t('Loading...')}
+                </p>
+            ) : shownRows.length === 0 ? (
+                <p role="status" style={{ textAlign: 'center', padding: '2rem 1rem', color: 'var(--text-muted)' }}>{t('Nothing found')}</p>
             ) : (
                 <div data-testid="chat-list" className="bg-white dark:bg-nature-900 rounded-2xl border border-nature-200 dark:border-nature-800 shadow-sm divide-y divide-nature-100 dark:divide-nature-800 overflow-hidden">
                     {/* Every chat by its newest line, the member's own included, newest first; a chat with another community among
                         them (lib/chat-list-order.ts, both apps' rule; Marty, 16 Nov 2026). Unread is the badge and the bold, never
-                        the order. Transactions keeps a live listing above the rest. */}
-                    {orderChatList(listedConversations, outsideShown, activeTab, chatListSends)
+                        the order, unless "Filter and sort" asks for it. */}
+                    {shownRows
                         .map(row => {
                             if (row.kind === 'outside' && guestIds.has(row.chat.id)) {
                                 const g = guestChats.find((c) => c.id === row.chat.id)!;
-                                return <GuestChatRow key={g.id} chat={g} onOpen={() => setOpenGuest(g.id)} />;
+                                return <GuestChatRow key={g.id} chat={g} face={renderAvatar(null, g.id, 44)} onOpen={() => setOpenGuest(g.id)} />;
                             }
-                            if (row.kind === 'outside') return <OutsideChatRow key={row.chat.id} chat={row.chat} onOpen={() => setOpenOutside(row.chat.id)} />;
+                            if (row.kind === 'outside') return <OutsideChatRow key={row.chat.id} chat={row.chat} face={renderAvatar(null, row.chat.peerKey, 44)} onOpen={() => setOpenOutside(row.chat.id)} />;
                             const conv = row.conv;
                             // A finished trade with this DM's other person that I haven't rated (lib/trade-review) — the
                             // same answer the chat's rate button gives, as the phone's chat list does. Not the thread's
@@ -4352,11 +4373,15 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                 ? tn(dealsToAct.length, 'Release Beans ({n})', 'Release Beans ({n})')
                                 : tn(dealsToAct.length, 'Action Required ({n})', 'Action Required ({n})');
 
+                            const unread = conv.unreadCount || 0;
+                            const muted = isMutedNow(conv.mute);
+                            const time = conv.lastMessageAt ? rowTime(conv.lastMessageAt) : conv.lastMsgType ? '' : t('New', undefined, 'conversation');
+
                             return (
                             <div
                                 key={conv.id}
                                 onClick={() => { setActiveConv(conv); loadMembers(); }}
-                                className={`p-3 px-4 flex items-center gap-3 cursor-pointer transition-colors hover:bg-oat-50/50 dark:hover:bg-nature-800/30 ${
+                                className={`py-2 px-4 flex items-center gap-3 cursor-pointer transition-colors hover:bg-oat-50/50 dark:hover:bg-nature-800/30 ${
                                     needsReview || dealsToAct.length > 0 ? 'bg-amber-50/40 dark:bg-amber-950/10 border-l-4 border-amber-500 pl-3' : ''
                                 }`}
                             >
@@ -4380,34 +4405,18 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                         }}>
                                             {renderAvatar(conv.peerAvatar, chatFaceKey(conv), 22)}
                                         </div>
-                                        {(conv.unreadCount || 0) > 0 && (
-                                            <span style={{
-                                                position: 'absolute', top: '-4px', left: '-4px',
-                                                background: 'var(--bp-danger-fill)', color: 'var(--bp-danger-on)', fontSize: '0.6rem', fontWeight: 700,
-                                                minWidth: '16px', height: '16px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                                padding: '0 3px', lineHeight: 1, boxShadow: '0 0 6px var(--bp-danger-fill)',
-                                            }}>{conv.unreadCount! > 99 ? '99+' : conv.unreadCount}</span>
-                                        )}
                                     </div>
                                 ) : (
                                     <div style={{ position: 'relative', flexShrink: 0 }}>
                                         {conv.type === 'group_thread'
                                             ? renderAvatar(groupChatPicture(conv), conv.id, 44, { border: '1px solid var(--border-primary)' })
                                             : renderAvatar(conv.peerAvatar, chatFaceKey(conv), 44)}
-                                        {(conv.unreadCount || 0) > 0 && (
-                                            <span style={{
-                                                position: 'absolute', top: '-4px', right: '-4px',
-                                                background: 'var(--bp-danger-fill)', color: 'var(--bp-danger-on)', fontSize: '0.6rem', fontWeight: 700,
-                                                minWidth: '16px', height: '16px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                                padding: '0 3px', lineHeight: 1, boxShadow: '0 0 6px var(--bp-danger-fill)',
-                                            }}>{conv.unreadCount! > 99 ? '99+' : conv.unreadCount}</span>
-                                        )}
                                     </div>
                                 )}
     
                                 <div style={{ flex: 1, minWidth: 0 }}>
-                                    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: '0.4rem', fontWeight: (conv.unreadCount || 0) > 0 ? 700 : 600, fontSize: '0.95rem' }}>
-                                        <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{getConversationTitle(conv)}</span>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.95rem' }}>
+                                        <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: unread > 0 ? 800 : 600 }}>{getConversationTitle(conv)}</span>
                                         {/* The member's own request, not accepted yet (design §4.4): a small tag, and nothing more.
                                             Only once the chat has a line: the node makes the request's row at the open, before
                                             they type, and nobody is asked anything until they write (engine/dm-requests.ts). */}
@@ -4419,6 +4428,12 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                                 {t('request', undefined, "tag: the member's own message request, still waiting")}
                                             </span>
                                         )}
+                                        {muted && (
+                                            <svg role="img" aria-label={t('muted', undefined, 'chat')} data-testid="chat-row-muted" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="var(--text-muted)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+                                                <path d="M6 9a6 6 0 0 1 12 0v4l2 4H4l2-4zM10 20h4M3 3l18 18" />
+                                            </svg>
+                                        )}
+                                        <span data-testid="chat-row-time" style={{ marginLeft: 'auto', flexShrink: 0, fontSize: '0.75rem', fontWeight: unread > 0 ? 700 : 500, color: unread > 0 ? 'var(--bp-ink-accent)' : 'var(--text-muted)' }}>{time}</span>
                                     </div>
                                     {/* The listing's title, then its status: the status drops under the title rather than squeezing it
                                         (a longer language's status at 320 px left the title a few pixels wide). */}
@@ -4438,32 +4453,38 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                             )}
                                         </div>
                                     )}
-                                    {!conv.postTitle && (
-                                        <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                                            {conv.type === 'group_thread' ? tn(conv.participants.length, '{n} member', '{n} members') : conversationDate(conv.createdAt)}
+                                    {/* One line: your step in a deal, else a line that couldn't go, else a review to leave, else the
+                                        last line's kind (CH10 opens its words); the unread count beside it. */}
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.15rem' }}>
+                                        <div style={{ flex: 1, minWidth: 0, fontSize: '0.8rem' }}>
+                                            {dealsToAct.length > 0 ? (
+                                                <span data-testid="deal-action-chip" style={{
+                                                    display: 'inline-flex', alignItems: 'center', gap: '0.25rem', padding: '2px 8px', borderRadius: '12px',
+                                                    fontSize: '0.75rem', fontWeight: 700, background: 'var(--bp-chip-warn-tint)', color: 'var(--bp-chip-warn-ink)',
+                                                }}>
+                                                    <span aria-hidden="true">⚡</span><span>{dealsToActWords}</span>
+                                                </span>
+                                            ) : chatsNotDelivered.has(conv.id) ? (
+                                                <span data-testid="chat-row-not-delivered" style={{ fontWeight: 700, color: 'var(--bp-ink-danger)' }}>{t('! not delivered')}</span>
+                                            ) : needsReview ? (
+                                                // Asked of nobody, and it can wait for ever: never over a line that couldn't go.
+                                                <span style={{ fontWeight: 700, color: 'var(--bp-ink-warning)' }}>
+                                                    <span aria-hidden="true">⭐ </span>{t('Action Needed: Review Partner')}
+                                                </span>
+                                            ) : (
+                                                <div data-testid="chat-row-last-line" style={{ color: unread > 0 ? 'var(--text-primary)' : 'var(--text-muted)', fontWeight: unread > 0 ? 700 : 400, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                                    {lastLineKindWords(conv, identity.publicKey) ?? t('No messages yet')}
+                                                </div>
+                                            )}
                                         </div>
-                                    )}
-                                    
-                                    {chatsNotDelivered.has(conv.id) && (
-                                        <div data-testid="chat-row-not-delivered" style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--bp-ink-danger)', marginTop: '0.25rem' }}>
-                                            {t('! not delivered')}
-                                        </div>
-                                    )}
-                                    {needsReview && (
-                                        <div style={{ fontSize: '0.75rem', color: '#d97706', fontWeight: 700, marginTop: '0.25rem', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-                                            <span style={{ fontSize: '0.8rem' }}>⭐</span> {t('Action Needed: Review Partner')}
-                                        </div>
-                                    )}
-                                    {dealsToAct.length > 0 && (
-                                        <div style={{ marginTop: '0.25rem' }}>
-                                            <span data-testid="deal-action-chip" style={{
-                                                display: 'inline-flex', alignItems: 'center', gap: '0.25rem', padding: '2px 8px', borderRadius: '12px',
-                                                fontSize: '0.75rem', fontWeight: 700, background: 'var(--bp-chip-warn-tint)', color: 'var(--bp-chip-warn-ink)',
-                                            }}>
-                                                <span aria-hidden="true">⚡</span><span>{dealsToActWords}</span>
-                                            </span>
-                                        </div>
-                                    )}
+                                        {unread > 0 && (
+                                            <span data-testid="chat-row-unread" style={{
+                                                flexShrink: 0, minWidth: '20px', height: '20px', borderRadius: '10px', padding: '0 6px', lineHeight: 1,
+                                                display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem', fontWeight: 800,
+                                                background: muted ? 'var(--bg-hover)' : 'var(--bp-accent-fill)', color: muted ? 'var(--text-secondary)' : 'var(--bp-accent-on)',
+                                            }}>{unread > 99 ? '99+' : unread}</span>
+                                        )}
+                                    </div>
                                 </div>
                             </div>
                             );

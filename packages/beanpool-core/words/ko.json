@@ -3732,6 +3732,8 @@
   "{n} day left|{n} days left": {
     "other": "{n}일 남음"
   },
+  "Messages\u0004talk pane": "메시지",
+  "Groups\u0004talk pane": "모임",
   "Show my 12 words": "내 12개 단어 보기",
   "I still have my 12 words": "12개 단어를 아직 가지고 있어요",
   "Add a sign-in": "로그인 추가",

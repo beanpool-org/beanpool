@@ -708,7 +708,7 @@ describe('goToNoticeTarget: where a row lands, as the phone\'s push tap', () => 
             ['group.invite', { screen: 'invite', groupId: 'g2' }, ['group', 'g2']],
             ['community.removal-vote', { screen: 'decide' }, ['projects', 'decide']],
             ['account.recovery-started', { screen: 'settings' }, ['settings']],
-            ['chat.message', { screen: 'requests' }, ['messages']],
+            ['chat.message', { screen: 'requests' }, ['messages-requests']],
             // A request to join: Invites as a notice's visit (the phone's from=notice, #3003); an answered invite-ask: Invites.
             ['community.knock', {}, ['people-invites', 'asked']],
             ['community.invite-ask', {}, ['people-invites']],

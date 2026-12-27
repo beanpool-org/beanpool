@@ -17,11 +17,9 @@ import { describe, expect, it } from 'vitest';
 const SRC = __dirname;
 
 const NOT_DONE = [
-    'App.tsx',
     'components/CategoryPickerModal.tsx',
     'components/CommonsInfoModal.tsx',
     'components/DecideSection.tsx',
-    'components/EventChat.tsx',
     'components/MarketplaceCard.tsx',
     'components/MyDealsModal.tsx',
     'components/PostAuthorTrust.tsx',

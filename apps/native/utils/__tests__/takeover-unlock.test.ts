@@ -221,6 +221,15 @@ describe('the request', () => {
         expect(calls).toHaveLength(1);
     });
 
+    it('a server that can\'t be reached is said by its name, never "Network request failed": the lookup and the approval', async () => {
+        const s = await standby();
+        (globalThis as any).fetch = vi.fn(async () => { throw new TypeError('Network request failed'); });
+        const unreached = { kind: 'error', message: 'Could not reach standby.example.org.' };
+        expect(await lookupUnlock(s.qr, owner, null)).toEqual(unreached);
+        const check = { header: s.header, stanza: s.header.recipients[0] as any, signer: 'unpinned' as const };
+        expect(await approveUnlock({ qr: s.qr, check, identity: owner, communityName: 'Anna Town' })).toEqual(unreached);
+    });
+
     it('a refusal from the server is said in the owner\'s words', async () => {
         const s = await standby();
         mockFetch([{ status: 410, body: { error: 'x', reason: 'used' } }]);

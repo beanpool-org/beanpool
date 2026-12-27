@@ -190,8 +190,8 @@ describe('on Home: the community\'s word from Home\'s answer, and no ask of the 
 
     it('a word about another community is not taken: the card asks the one it is about', async () => {
         await startOneWayBack(who.identity.publicKey, GLOBAL);
-        mem.anchor = 'https://mullum.beanpool.org';
-        const words = { url: 'https://mullum.beanpool.org', standing: { words: true, joinedAt: null, kept: false } };
+        mem.anchor = 'https://riverside.example';
+        const words = { url: 'https://riverside.example', standing: { words: true, joinedAt: null, kept: false } };
         await render({ homeWord: words });
         expect(node.asks).toBe(1);
         expect(document.body.textContent).toContain(ONE_WAY_BACK_TEXT.body);
@@ -201,8 +201,8 @@ describe('on Home: the community\'s word from Home\'s answer, and no ask of the 
 
     it('a sign-in kept at the community in use is a way back whichever community the reminder is about: no card (review 3 of #3537)', async () => {
         await startOneWayBack(who.identity.publicKey, GLOBAL);
-        mem.anchor = 'https://mullum.beanpool.org';
-        await render({ homeWord: { url: 'https://mullum.beanpool.org', standing: { words: false, joinedAt: null } } });
+        mem.anchor = 'https://riverside.example';
+        await render({ homeWord: { url: 'https://riverside.example', standing: { words: false, joinedAt: null } } });
         // The reminder is still the one global moves, so global is still asked how this account stands there.
         expect(node.asks).toBe(1);
         expect(document.body.textContent).not.toContain(ONE_WAY_BACK_TEXT.body);

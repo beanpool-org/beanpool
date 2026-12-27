@@ -50,6 +50,7 @@ vi.mock('../vault-move', () => ({
 }));
 vi.mock('../copies-rule', () => ({ copiesAtFor: async () => { says.asked.push('rule'); return says.rule; } }));
 
+import { GLOBAL_NODE_URL } from '../global-node-url';
 import { heardAtHome, readHomeAnswer, safetyWord } from '../home-cards';
 import { oneWayBackFromNode, oneWayBackSchedule } from '../one-way-back';
 import { readSignOutFacts, SIGN_OUT_CHECK_MS } from '../sign-out-facts';
@@ -230,7 +231,7 @@ describe('a sign-in kept at another community', () => {
         expect(await linesOf()).toContain('To get back into castle.example, sign in with Google.');
         store.map.set('beanpool_saved_nodes', JSON.stringify([{ url: `${AWAY}/`, alias: 'Castle Hill' }]));
         expect(await linesOf()).toContain('To get back into Castle Hill, sign in with Google.');
-        about('https://global.beanpool.org');
+        about(GLOBAL_NODE_URL);
         expect(await linesOf()).toContain('To get back into the global community, sign in with Google.');
     });
 

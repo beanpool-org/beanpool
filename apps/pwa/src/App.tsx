@@ -367,7 +367,8 @@ function AppScreens() {
         if (!tourTab) return;
         setShowSettings(false);
         closePagesOver();
-        setActiveTab(tourTab as Tab);
+        // People is a pane of Chat: a member who opened it brought the tour to Chat's step, and stays where they went.
+        setActiveTab((now) => (tourTab === 'messages' && now === 'people' ? now : tourTab as Tab));
     }, [tourTab, tourIndex]);
     // A tab the member opens during the tour moves the tour to that tab's step: it follows, never scolds.
     useEffect(() => {

@@ -5,10 +5,11 @@
  * The whole App with the real ChatTabPage and pane switch; MessagesPage (its own pane switch drawn as it draws it),
  * PeoplePage and the other pages stood in, the node's reads mocked at lib/api.
  */
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import React from 'react';
 import { App } from './App';
+import { closeTour, startTour } from './lib/tour-store';
 
 if (typeof window !== 'undefined') {
     window.matchMedia = window.matchMedia || ((media: string) => ({
@@ -97,7 +98,7 @@ async function toPeopleFromChat() {
 }
 
 describe('People is a pane of Chat on the web, as on the phone', () => {
-    beforeEach(() => { vi.clearAllMocks(); localStorage.clear(); info.features = { beans: true, decisions: true, invites: true }; });
+    beforeEach(() => { closeTour(); vi.clearAllMocks(); localStorage.clear(); info.features = { beans: true, decisions: true, invites: true }; });
 
     it('the bottom bar has no People tab', async () => {
         await open();
@@ -170,5 +171,26 @@ describe('People is a pane of Chat on the web, as on the phone', () => {
         expect(await screen.findByTestId('forum-page')).toBeInTheDocument();
         expect(screen.queryByTestId('people-page')).toBeNull();
         expect(lit()).toEqual(['Chat']);
+    });
+
+    // Review of #3539: the tour moved to Chat's step, and its effect then took the member from People to the chat list.
+    describe('during the tour, People still opens, on the first tap', () => {
+        const PEOPLE_WAYS: Array<[string, () => void, string]> = [
+            ["the header's Invite button", () => fireEvent.click(screen.getByTestId('header-invite')), 'invites'],
+            ["the side menu's People row", () => fireEvent.click(within(document.querySelector('aside') as HTMLElement).getByRole('button', { name: /People/ })), 'friends'],
+        ];
+        it.each(PEOPLE_WAYS)('%s', async (_way, tap, view) => {
+            await open();
+            act(() => { startTour('my-user-pubkey', { global: false, beans: true, showcase: false }, 0); });
+            tap();
+            expect(await screen.findByTestId('people-page')).toHaveAttribute('data-initial-view', view);
+            await act(async () => {});
+            expect(screen.getByTestId('people-page')).toBeInTheDocument();
+            expect(lit()).toEqual(['Chat']);
+            // The tour followed to Chat's step, so Chat's own tab is the list again.
+            fireEvent.click(tab('Chat'));
+            expect(screen.queryByTestId('people-page')).toBeNull();
+            expect(messages()).toHaveAttribute('data-shown', 'true');
+        });
     });
 });

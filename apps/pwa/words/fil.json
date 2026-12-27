@@ -290,7 +290,6 @@
   "Blank: it repeats until you cancel it.": "Blangko: uulit ito hanggang sa kanselahin mo ito.",
   "Block": "I-block",
   "Block\u0004button: block a member": "I-block",
-  "Block user": "I-block ang user",
   "Block {name}": "I-block si {name}",
   "Both": "Pares",
   "Both — I post different things": "Pareho — magkaibang bagay ang ipinopost ko",
@@ -1634,7 +1633,6 @@
   "Report price for {name}": "I-ulat ang presyo para sa {name}",
   "Report sent. This community's operator will review it. Thank you for helping keep it safe.": "Naipadala na ang ulat. Susuriin ito ng operator ng komunidad na ito. Salamat sa pagtulong na panatilihin itong ligtas.",
   "Report this post": "I-report ang post na ito",
-  "Report user": "I-report ang user",
   "Report {name}": "I-report si {name}",
   "Reports from your members come to you. The data folder is yours to back up, with a recovery code. Keep two owners, and keep the server on and up to date.": "Dumarating sa iyo ang mga ulat mula sa iyong mga miyembro. Sa iyo ang data folder para i-back up, gamit ang isang recovery code. Magpanatili ng dalawang may-ari, at panatilihing bukas at updated ang server.",
   "Request Pending Approval": "Naghihintay ng Pag-apruba ang Kahilingan",
@@ -2240,7 +2238,6 @@
   "Unblock": "I-unblock",
   "Unblock All": "I-unblock Lahat",
   "Unblock member": "I-unblock ang miyembro",
-  "Unblock user": "I-unblock ang user",
   "Unblock {name}": "I-unblock si {name}",
   "Unblock {name}?": "I-unblock si {name}?",
   "Unblocking…": "Nag-u-unblock…",
@@ -5000,5 +4997,7 @@
   "FREE": "LIBRE",
   "More · {n}": "Higit · {n}",
   "Filters on": "May filter",
-  "Couldn't load your friends just now.": "Hindi ma-load ang iyong mga kaibigan ngayon."
+  "Couldn't load your friends just now.": "Hindi ma-load ang iyong mga kaibigan ngayon.",
+  "🔒 End-to-end encrypted": "🔒 End-to-end encrypted",
+  "View profile": "Tingnan ang profile"
 }

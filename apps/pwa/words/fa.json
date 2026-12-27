@@ -290,7 +290,6 @@
   "Blank: it repeats until you cancel it.": "خالی: تا زمانی که آن را لغو کنید تکرار می‌شود.",
   "Block": "مسدود کردن",
   "Block\u0004button: block a member": "مسدود کردن",
-  "Block user": "مسدود کردن کاربر",
   "Block {name}": "مسدود کردن {name}",
   "Both": "هر دو",
   "Both — I post different things": "هر دو — من چیزهای متفاوتی پست می‌کنم",
@@ -1634,7 +1633,6 @@
   "Report price for {name}": "گزارش قیمت برای {name}",
   "Report sent. This community's operator will review it. Thank you for helping keep it safe.": "گزارش ارسال شد. گردانندهٔ این جامعه آن را بررسی می‌کند. از اینکه به امن ماندن آن کمک می‌کنید سپاسگزاریم.",
   "Report this post": "گزارش این پست",
-  "Report user": "گزارش کاربر",
   "Report {name}": "گزارش {name}",
   "Reports from your members come to you. The data folder is yours to back up, with a recovery code. Keep two owners, and keep the server on and up to date.": "گزارش‌های اعضا به دست شما می‌رسد. تهیه نسخه پشتیبان از پوشه داده‌ها با کد بازیابی بر عهده شماست. دو مالک برای سرور تعیین کنید، و سرور را روشن و به‌روز نگه دارید.",
   "Request Pending Approval": "درخواست در انتظار تأیید",
@@ -2240,7 +2238,6 @@
   "Unblock": "رفع مسدودیت",
   "Unblock All": "رفع مسدودیت همه",
   "Unblock member": "رفع مسدودی عضو",
-  "Unblock user": "رفع مسدودی کاربر",
   "Unblock {name}": "رفع مسدودیت {name}",
   "Unblock {name}?": "رفع مسدودی {name}؟",
   "Unblocking…": "در حال رفع مسدودی…",
@@ -5008,5 +5005,7 @@
   "FREE": "رایگان",
   "More · {n}": "بیشتر · {n}",
   "Filters on": "فیلترها روشن",
-  "Couldn't load your friends just now.": "بارگیری دوستانتان همین الان انجام نشد."
+  "Couldn't load your friends just now.": "بارگیری دوستانتان همین الان انجام نشد.",
+  "🔒 End-to-end encrypted": "🔒 رمزگذاری سرتاسری",
+  "View profile": "مشاهده پروفایل"
 }

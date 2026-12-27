@@ -290,7 +290,6 @@
   "Blank: it repeats until you cancel it.": "வெற்றிடம்: நீங்கள் ரத்துசெய்யும் வரை மீண்டும் நிகழும்.",
   "Block": "தடு",
   "Block\u0004button: block a member": "தடு",
-  "Block user": "பயனரை முடக்கு",
   "Block {name}": "{name}-ஐத் தடு",
   "Both": "இரண்டும்",
   "Both — I post different things": "இரண்டும் — நான் வெவ்வேறு விஷயங்களை இடுகிறேன்",
@@ -1633,7 +1632,6 @@
   "Report price for {name}": "{name}-க்கான விலையைப் புகாரளி",
   "Report sent. This community's operator will review it. Thank you for helping keep it safe.": "புகார் அனுப்பப்பட்டது. இந்தச் சமூகத்தின் இயக்குநர் அதை மதிப்பாய்வு செய்வார். இதைப் பாதுகாப்பாக வைக்க உதவியதற்கு நன்றி.",
   "Report this post": "இந்தப் பதிவைப் புகாரளி",
-  "Report user": "பயனரைப் புகாரளி",
   "Report {name}": "{name}-ஐப் புகாரளி",
   "Reports from your members come to you. The data folder is yours to back up, with a recovery code. Keep two owners, and keep the server on and up to date.": "உங்கள் உறுப்பினர்களின் புகார்கள் உங்களுக்கு வரும். மீட்புக் குறியீட்டைக் கொண்டு தரவு கோப்புறையைக் காப்புப் பிரதி எடுப்பது உங்கள் பொறுப்பு. இரண்டு உரிமையாளர்களை வைத்திருங்கள், மேலும் சர்வரை இயங்க வைத்துப் புதுப்பித்த நிலையில் வைத்திருங்கள்.",
   "Request Pending Approval": "கோரிக்கை ஒப்புதலுக்காக நிலுவையில் உள்ளது",
@@ -2239,7 +2237,6 @@
   "Unblock": "தடையை நீக்கு",
   "Unblock All": "அனைத்துத் தடைகளையும் நீக்கு",
   "Unblock member": "உறுப்பினரைத் தடுப்பிலிருந்து நீக்கு",
-  "Unblock user": "பயனர் தடையை நீக்கு",
   "Unblock {name}": "{name}-இன் தடையை நீக்கு",
   "Unblock {name}?": "{name}-இன் தடையை நீக்கவா?",
   "Unblocking…": "தடுப்பிலிருந்து நீக்குகிறது…",
@@ -5000,5 +4997,7 @@
   "FREE": "இலவசம்",
   "More · {n}": "மேலும் · {n}",
   "Filters on": "வடிகட்டிகள் ஆன்",
-  "Couldn't load your friends just now.": "உங்கள் நண்பர்களை இப்போது ஏற்ற முடியவில்லை."
+  "Couldn't load your friends just now.": "உங்கள் நண்பர்களை இப்போது ஏற்ற முடியவில்லை.",
+  "🔒 End-to-end encrypted": "🔒 தொடக்கம் முதல் இறுதி வரை குறியாக்கம் செய்யப்பட்டது",
+  "View profile": "சுயவிவரத்தைக் காண்க"
 }

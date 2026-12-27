@@ -7,8 +7,8 @@
  * message, as a keeper may in an enterprise thread. When the event ends or is cancelled the composer goes and
  * the banner says which.
  *
- * Built for 320px at 130% text: the header truncates, every button is at least 48px and nothing wraps under
- * the composer.
+ * Built for 320px at 130% text: the header is one row (ChatHeader.tsx), every button in the chat is at least 48px and
+ * nothing wraps under the composer.
  */
 
 import { useCallback, useEffect, useRef, useState, Fragment } from 'react';
@@ -31,6 +31,9 @@ import { useGrowingComposer } from '../lib/use-growing-composer';
 import { draftKey, draftSent, useKeptDraft } from '../lib/chat-drafts';
 import { chatDayStarts } from '../lib/chat-days';
 import { ChatDayPill, ChatLineTime } from './ChatLineTimes';
+import { ChatHeader } from './ChatHeader';
+import { ChatMenu, muteItem } from './ChatMenu';
+import type { MuteDuration } from '../lib/chat-mute';
 
 /**
  * Messages are stored base64 `plaintext-v1`: node-readable by design, not end-to-end encrypted. A removed one is the
@@ -63,16 +66,18 @@ interface Props {
     onBack?: () => void;
     /**
      * Opens the event's own page. The chat is often the only way back to an event that has left the feed —
-     * after it ends, or after the host cancels it — so the header always carries the way to it.
+     * after it ends, or after the host cancels it — so the header always carries the way to it: its name, and the ⋮ menu.
      */
     onOpenEvent?: () => void;
+    /** This chat's mute, for the ⋮ menu; undefined while this browser doesn't know it, and no row then. */
+    mute?: { muted: boolean; onPick: (duration: MuteDuration) => void };
     /** The node took a line of the member's: the chat list puts this chat at the top at once (lib/chat-list-order.ts). */
     onSent?: () => void;
     /** Poll interval while the chat is open; 0 turns it off (tests). */
     refreshMs?: number;
 }
 
-export function EventChat({ postId, identity, onBack, onOpenEvent, onSent, refreshMs = 12000 }: Props) {
+export function EventChat({ postId, identity, onBack, onOpenEvent, mute, onSent, refreshMs = 12000 }: Props) {
     const [view, setView] = useState<EventThreadView | null>(null);
     const [loadError, setLoadError] = useState<string | null>(null);
     const [draft, setDraft] = useState('');
@@ -199,10 +204,24 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, onSent, refre
         }
     };
 
+    const header = (
+        <ChatHeader
+            testId="event-chat-header"
+            onBack={onBack}
+            title={view?.title ?? t('Event chat')}
+            line={t('Event chat')}
+            owner={onOpenEvent ? { onOpen: onOpenEvent, testId: 'event-chat-owner' } : null}
+            menu={<ChatMenu key={postId} testId="event-chat-menu-toggle" items={[
+                onOpenEvent && { testId: 'event-chat-open-event', label: t('View event'), onPress: onOpenEvent },
+                view && mute && muteItem(mute.muted, mute.onPick),
+            ]} />}
+        />
+    );
+
     if (loadError && !view) {
         return (
             <div data-testid="event-chat" className="h-full w-full flex flex-col">
-                <ChatHeader title={t('Event chat')} onBack={onBack} onOpenEvent={onOpenEvent} />
+                {header}
                 <p role="alert" data-testid="event-chat-error" className="m-4 text-sm text-nature-700 dark:text-nature-300">
                     {loadError}
                 </p>
@@ -213,7 +232,7 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, onSent, refre
     if (!view) {
         return (
             <div data-testid="event-chat" className="h-full w-full flex flex-col">
-                <ChatHeader title={t('Event chat')} onBack={onBack} onOpenEvent={onOpenEvent} />
+                {header}
                 <p className="m-4 text-sm text-text-muted">{t('Opening the chat…')}</p>
             </div>
         );
@@ -233,7 +252,7 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, onSent, refre
 
     return (
         <div data-testid="event-chat" className="h-full max-w-4xl mx-auto w-full flex flex-col min-w-0">
-            <ChatHeader title={view.title} onBack={onBack} onOpenEvent={onOpenEvent} />
+            {header}
 
             {view.privateNote && (
                 <div
@@ -408,41 +427,6 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, onSent, refre
             <p data-testid="event-chat-notice" className="flex-shrink-0 m-0 px-3 py-1 md:pt-2 md:pb-3 text-[11px] text-text-muted break-words">
                 {view.notice}
             </p>
-        </div>
-    );
-}
-
-// Under 768 px the chat's rows sit close (py-0.5, py-1): the messages get 400 px at 320 × 569 with 1.3x text.
-function ChatHeader({ title, onBack, onOpenEvent }: { title: string; onBack?: () => void; onOpenEvent?: () => void }) {
-    return (
-        <div className="flex-shrink-0 flex items-center gap-2 px-3 py-0.5 md:py-2 border-b border-nature-200 dark:border-nature-800 min-w-0">
-            {onBack && (
-                // Its own 44 x 48 target, the arrow centred in it (it was the arrow's width and 16 px: Marty, 16 Nov, "the tiny
-                // back arrow"). An event chat opens only inside Chat, so Back always lands on the chat list.
-                <button
-                    type="button"
-                    data-testid="chat-back"
-                    onClick={onBack}
-                    aria-label={t('Back to chats')}
-                    className="flex-shrink-0 inline-flex items-center justify-center min-w-[44px] min-h-[48px] p-0 rounded-lg bg-transparent border-0 text-violet-700 dark:text-violet-300 text-base cursor-pointer"
-                >
-                    <span aria-hidden="true">←</span>
-                </button>
-            )}
-            <div className="min-w-0 flex-1">
-                <p className="m-0 truncate text-base font-extrabold text-nature-950 dark:text-white">{title}</p>
-                <p className="m-0 text-[11px] font-semibold text-violet-700 dark:text-violet-300">{t('Event chat')}</p>
-            </div>
-            {onOpenEvent && (
-                <button
-                    type="button"
-                    data-testid="event-chat-open-event"
-                    onClick={onOpenEvent}
-                    className="min-w-0 max-w-[40%] min-h-[48px] px-3 rounded-xl border border-violet-300 dark:border-violet-800 bg-transparent text-sm font-bold leading-tight break-words text-violet-800 dark:text-violet-200 cursor-pointer"
-                >
-                    {t('View event')}
-                </button>
-            )}
         </div>
     );
 }

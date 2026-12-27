@@ -284,7 +284,6 @@
   "Blank: it repeats until you cancel it.": "空欄の場合：キャンセルするまで繰り返されます。",
   "Block": "ブロック",
   "Block\u0004button: block a member": "ブロック",
-  "Block user": "ユーザーをブロック",
   "Block {name}": "{name}をブロック",
   "Both": "両方",
   "Both — I post different things": "両方残す — 異なる内容を投稿しています",
@@ -1609,7 +1608,6 @@
   "Report price for {name}": "{name}の価格を報告",
   "Report sent. This community's operator will review it. Thank you for helping keep it safe.": "通報を送信しました。このコミュニティの運営者が確認します。安全を守るためのご協力に感謝します。",
   "Report this post": "この投稿を通報",
-  "Report user": "ユーザーを通報",
   "Report {name}": "{name}を通報",
   "Reports from your members come to you. The data folder is yours to back up, with a recovery code. Keep two owners, and keep the server on and up to date.": "メンバーからの通報が届きます。データフォルダは復元コードを使って自身でバックアップします。オーナーは2人体制にし、サーバーを常時稼働させて最新に保ってください。",
   "Request Pending Approval": "参加申請の承認待ち",
@@ -2200,7 +2198,6 @@
   "Unblock": "ブロック解除",
   "Unblock All": "すべてブロック解除",
   "Unblock member": "メンバーのブロックを解除",
-  "Unblock user": "ブロック解除",
   "Unblock {name}": "{name}のブロックを解除",
   "Unblock {name}?": "{name}のブロックを解除しますか？",
   "Unblocking…": "ブロック解除中…",
@@ -4820,5 +4817,7 @@
   "FREE": "無料",
   "More · {n}": "もっと見る · {n}",
   "Filters on": "フィルター適用中",
-  "Couldn't load your friends just now.": "フレンドを読み込めませんでした。"
+  "Couldn't load your friends just now.": "フレンドを読み込めませんでした。",
+  "🔒 End-to-end encrypted": "🔒 エンドツーエンド暗号化",
+  "View profile": "プロフィールを見る"
 }

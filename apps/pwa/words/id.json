@@ -284,7 +284,6 @@
   "Blank: it repeats until you cancel it.": "Kosong: berulang sampai kamu batalkan.",
   "Block": "Blokir",
   "Block\u0004button: block a member": "Blokir",
-  "Block user": "Blokir pengguna",
   "Block {name}": "Blokir {name}",
   "Both": "Keduanya",
   "Both — I post different things": "Keduanya — saya memposting hal berbeda",
@@ -1609,7 +1608,6 @@
   "Report price for {name}": "Laporkan harga untuk {name}",
   "Report sent. This community's operator will review it. Thank you for helping keep it safe.": "Laporan terkirim. Operator komunitas ini akan meninjaunya. Terima kasih sudah membantu menjaganya tetap aman.",
   "Report this post": "Laporkan postingan ini",
-  "Report user": "Laporkan pengguna",
   "Report {name}": "Laporkan {name}",
   "Reports from your members come to you. The data folder is yours to back up, with a recovery code. Keep two owners, and keep the server on and up to date.": "Laporan dari anggotamu masuk kepadamu. Folder data adalah milikmu untuk dicadangkan, dengan kode pemulihan. Pertahankan dua pemilik, dan jaga agar server tetap menyala serta diperbarui.",
   "Request Pending Approval": "Permintaan Menunggu Persetujuan",
@@ -2200,7 +2198,6 @@
   "Unblock": "Buka blokir",
   "Unblock All": "Buka Blokir Semua",
   "Unblock member": "Buka blokir anggota",
-  "Unblock user": "Buka blokir pengguna",
   "Unblock {name}": "Buka blokir {name}",
   "Unblock {name}?": "Buka blokir {name}?",
   "Unblocking…": "Membuka blokir…",
@@ -4820,5 +4817,7 @@
   "FREE": "GRATIS",
   "More · {n}": "Lainnya · {n}",
   "Filters on": "Filter aktif",
-  "Couldn't load your friends just now.": "Tidak bisa memuat temanmu saat ini."
+  "Couldn't load your friends just now.": "Tidak bisa memuat temanmu saat ini.",
+  "🔒 End-to-end encrypted": "🔒 Terenkripsi ujung-ke-ujung",
+  "View profile": "Lihat profil"
 }

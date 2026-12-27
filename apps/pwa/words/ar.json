@@ -314,7 +314,6 @@
   "Blank: it repeats until you cancel it.": "فارغ: يتكرر حتى تقوم بإلغائه.",
   "Block": "حظر",
   "Block\u0004button: block a member": "حظر",
-  "Block user": "حظر المستخدم",
   "Block {name}": "حظر {name}",
   "Both": "كلاهما",
   "Both — I post different things": "كلاهما — أنشر أشياء مختلفة",
@@ -1734,7 +1733,6 @@
   "Report price for {name}": "الإبلاغ عن سعر {name}",
   "Report sent. This community's operator will review it. Thank you for helping keep it safe.": "تم إرسال البلاغ. سيراجعه مشغّل هذا المجتمع. شكرًا لمساعدتك في الحفاظ على سلامته.",
   "Report this post": "الإبلاغ عن هذا المنشور",
-  "Report user": "إبلاغ عن المستخدم",
   "Report {name}": "إبلاغ عن {name}",
   "Reports from your members come to you. The data folder is yours to back up, with a recovery code. Keep two owners, and keep the server on and up to date.": "تصل إليك بلاغات أعضائك. ومجلد البيانات ملكك لنسخه احتياطيًا مع رمز الاسترداد. احتفظ بمالكين اثنين، وأبقِ الخادم قيد التشغيل ومحدثًا.",
   "Request Pending Approval": "الطلب قيد الموافقة",
@@ -2400,7 +2398,6 @@
   "Unblock": "إلغاء الحظر",
   "Unblock All": "إلغاء حظر الكل",
   "Unblock member": "إلغاء حظر العضو",
-  "Unblock user": "إلغاء حظر المستخدم",
   "Unblock {name}": "إلغاء حظر {name}",
   "Unblock {name}?": "إلغاء حظر {name}؟",
   "Unblocking…": "جارٍ إلغاء الحظر…",
@@ -5728,5 +5725,7 @@
   "This member is not blocked any more.": "لم يعد هذا العضو محظورًا.",
   "What things usually cost here": "ما تكلفه الأشياء هنا عادةً",
   "Your report about a member has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "لم يُرسل بلاغك عن أحد الأعضاء بعد. أبقِ هذه الصفحة مفتوحة وستُعاد المحاولة. إذا أغلقتها، فأبلغ عنه مجددًا.",
-  "Your report about {name} has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "لم يُرسل بلاغك عن {name} بعد. أبقِ هذه الصفحة مفتوحة وستُعاد المحاولة. إذا أغلقتها، فأبلغ عنه مجددًا."
+  "Your report about {name} has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "لم يُرسل بلاغك عن {name} بعد. أبقِ هذه الصفحة مفتوحة وستُعاد المحاولة. إذا أغلقتها، فأبلغ عنه مجددًا.",
+  "🔒 End-to-end encrypted": "🔒 تشفير تام بين الطرفين",
+  "View profile": "عرض الملف الشخصي"
 }

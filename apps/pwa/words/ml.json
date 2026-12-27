@@ -290,7 +290,6 @@
   "Blank: it repeats until you cancel it.": "ശൂന്യമാക്കിയാൽ: നിങ്ങൾ റദ്ദാക്കുന്നത് വരെ ആവർത്തിക്കും.",
   "Block": "ബ്ലോക്ക് ചെയ്യുക",
   "Block\u0004button: block a member": "ബ്ലോക്ക് ചെയ്യുക",
-  "Block user": "ഉപയോക്താവിനെ ബ്ലോക്ക് ചെയ്യുക",
   "Block {name}": "{name}-നെ ബ്ലോക്ക് ചെയ്യുക",
   "Both": "രണ്ടും",
   "Both — I post different things": "രണ്ടും — ഞാൻ വ്യത്യസ്ത കാര്യങ്ങളാണ് പോസ്റ്റ് ചെയ്യുന്നത്",
@@ -1634,7 +1633,6 @@
   "Report price for {name}": "{name}-ന്റെ വില റിപ്പോർട്ട് ചെയ്യുക",
   "Report sent. This community's operator will review it. Thank you for helping keep it safe.": "റിപ്പോർട്ട് അയച്ചു. ഈ കമ്മ്യൂണിറ്റിയുടെ ഓപ്പറേറ്റർ ഇത് പരിശോധിക്കും. ഇത് സുരക്ഷിതമായി നിലനിർത്താൻ സഹായിച്ചതിന് നന്ദി.",
   "Report this post": "ഈ പോസ്റ്റ് റിപ്പോർട്ട് ചെയ്യുക",
-  "Report user": "ഉപയോക്താവിനെ റിപ്പോർട്ട് ചെയ്യുക",
   "Report {name}": "{name}-നെ റിപ്പോർട്ട് ചെയ്യുക",
   "Reports from your members come to you. The data folder is yours to back up, with a recovery code. Keep two owners, and keep the server on and up to date.": "നിങ്ങളുടെ അംഗങ്ങളിൽ നിന്നുള്ള റിപ്പോർട്ടുകൾ നിങ്ങളുടെ അടുത്തേക്ക് വരുന്നു. ഒരു റിക്കവറി കോഡ് ഉപയോഗിച്ച് ഡാറ്റാ ഫോൾഡർ ബാക്കപ്പ് ചെയ്യേണ്ടത് നിങ്ങളുടെ ഉത്തരവാദിത്തമാണ്. രണ്ട് ഉടമകളെ നിലനിർത്തുക, സെർവർ എപ്പോഴും പ്രവർത്തിപ്പിക്കുകയും അപ്‌ഡേറ്റ് ചെയ്യുകയും ചെയ്യുക.",
   "Request Pending Approval": "അഭ്യർത്ഥന അംഗീകാരത്തിനായി കാത്തിരിക്കുന്നു",
@@ -2240,7 +2238,6 @@
   "Unblock": "അൺബ്ലോക്ക് ചെയ്യുക",
   "Unblock All": "എല്ലാം അൺബ്ലോക്ക് ചെയ്യുക",
   "Unblock member": "അംഗത്തിന്റെ ബ്ലോക്ക് മാറ്റുക",
-  "Unblock user": "ഉപയോക്താവിന്റെ ബ്ലോക്ക് മാറ്റുക",
   "Unblock {name}": "{name}-നെ അൺബ്ലോക്ക് ചെയ്യുക",
   "Unblock {name}?": "{name}-ന്റെ ബ്ലോക്ക് മാറ്റണോ?",
   "Unblocking…": "ബ്ലോക്ക് മാറ്റുന്നു…",
@@ -5000,5 +4997,7 @@
   "FREE": "സൗജന്യം",
   "More · {n}": "കൂടുതൽ · {n}",
   "Filters on": "ഫിൽട്ടറുകൾ ഓൺ",
-  "Couldn't load your friends just now.": "ഇപ്പോൾ നിങ്ങളുടെ സുഹൃത്തുക്കളെ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല."
+  "Couldn't load your friends just now.": "ഇപ്പോൾ നിങ്ങളുടെ സുഹൃത്തുക്കളെ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല.",
+  "🔒 End-to-end encrypted": "🔒 എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തത്",
+  "View profile": "പ്രൊഫൈൽ കാണുക"
 }

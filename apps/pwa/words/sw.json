@@ -290,7 +290,6 @@
   "Blank: it repeats until you cancel it.": "Tupu: hujirudia hadi utakapoghairi.",
   "Block": "Zuia",
   "Block\u0004button: block a member": "Zuia",
-  "Block user": "Mzuie mtumiaji",
   "Block {name}": "Mzuie {name}",
   "Both": "Zote mbili",
   "Both — I post different things": "Zote mbili — ninachapisha vitu tofauti",
@@ -1634,7 +1633,6 @@
   "Report price for {name}": "Ripoti bei ya {name}",
   "Report sent. This community's operator will review it. Thank you for helping keep it safe.": "Ripoti imetumwa. Mwendeshaji wa jamii hii ataipitia. Asante kwa kusaidia kuiweka salama.",
   "Report this post": "Ripoti chapisho hili",
-  "Report user": "Ripoti mtumiaji",
   "Report {name}": "Ripoti {name}",
   "Reports from your members come to you. The data folder is yours to back up, with a recovery code. Keep two owners, and keep the server on and up to date.": "Ripoti kutoka kwa wanachama wako huja kwako. Folda ya data ni yako kuihifadhi nakala rudufu, kwa msimbo wa kurejesha. Wekeni wamiliki wawili, na muweke seva ikiwaka na kusasishwa.",
   "Request Pending Approval": "Ombi Linasubiri Uidhinisho",
@@ -2240,7 +2238,6 @@
   "Unblock": "Ondoa kizuizi",
   "Unblock All": "Ondoa Vizuizi Vyote",
   "Unblock member": "Fungua mwanachama",
-  "Unblock user": "Ondoa kizuizi kwa mtumiaji",
   "Unblock {name}": "Ondoa kizuizi kwa {name}",
   "Unblock {name}?": "Ondoa kizuizi kwa {name}?",
   "Unblocking…": "Inafungua…",
@@ -5008,5 +5005,7 @@
   "FREE": "BURE",
   "More · {n}": "Zaidi · {n}",
   "Filters on": "Vichujio vimewashwa",
-  "Couldn't load your friends just now.": "Haikuweza kupakia marafiki wako sasa hivi."
+  "Couldn't load your friends just now.": "Haikuweza kupakia marafiki wako sasa hivi.",
+  "🔒 End-to-end encrypted": "🔒 Imesimbwa mwanzo hadi mwisho",
+  "View profile": "Tazama wasifu"
 }

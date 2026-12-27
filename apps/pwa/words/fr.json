@@ -290,7 +290,6 @@
   "Blank: it repeats until you cancel it.": "Vide : l'événement se répète jusqu'à ce que vous l'annuliez.",
   "Block": "Bloquer",
   "Block\u0004button: block a member": "Bloquer",
-  "Block user": "Bloquer l'utilisateur",
   "Block {name}": "Bloquer {name}",
   "Both": "Les deux",
   "Both — I post different things": "Les deux — je publie des contenus différents",
@@ -1634,7 +1633,6 @@
   "Report price for {name}": "Signaler le prix pour {name}",
   "Report sent. This community's operator will review it. Thank you for helping keep it safe.": "Signalement envoyé. L'opérateur de cette communauté va l'examiner. Merci d'aider à la garder sûre.",
   "Report this post": "Signaler cette publication",
-  "Report user": "Signaler l'utilisateur",
   "Report {name}": "Signaler {name}",
   "Reports from your members come to you. The data folder is yours to back up, with a recovery code. Keep two owners, and keep the server on and up to date.": "Les signalements de vos membres vous parviennent. Le dossier de données est à votre charge pour les sauvegardes, avec un code de récupération. Conservez deux propriétaires, et maintenez le serveur allumé et à jour.",
   "Request Pending Approval": "Demande en attente d'approbation",
@@ -2240,7 +2238,6 @@
   "Unblock": "Débloquer",
   "Unblock All": "Tout débloquer",
   "Unblock member": "Débloquer le membre",
-  "Unblock user": "Débloquer l'utilisateur",
   "Unblock {name}": "Débloquer {name}",
   "Unblock {name}?": "Débloquer {name} ?",
   "Unblocking…": "Déblocage en cours…",
@@ -5002,5 +4999,7 @@
   "This member is not blocked any more.": "Ce membre n'est plus bloqué.",
   "What things usually cost here": "Ce que les choses coûtent habituellement ici",
   "Your report about a member has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "Votre signalement concernant un membre n'est pas encore parti. Gardez cette page ouverte pour qu'il soit renvoyé. Si vous la fermez, signalez ce membre de nouveau.",
-  "Your report about {name} has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "Votre signalement concernant {name} n'est pas encore parti. Gardez cette page ouverte pour qu'il soit renvoyé. Si vous la fermez, signalez {name} de nouveau."
+  "Your report about {name} has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "Votre signalement concernant {name} n'est pas encore parti. Gardez cette page ouverte pour qu'il soit renvoyé. Si vous la fermez, signalez {name} de nouveau.",
+  "🔒 End-to-end encrypted": "🔒 Chiffrement de bout en bout",
+  "View profile": "Voir le profil"
 }

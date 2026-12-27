@@ -290,7 +290,6 @@
   "Blank: it repeats until you cancel it.": "Em branco: repete até você cancelar.",
   "Block": "Bloquear",
   "Block\u0004button: block a member": "Bloquear",
-  "Block user": "Bloquear usuário",
   "Block {name}": "Bloquear {name}",
   "Both": "Ambos",
   "Both — I post different things": "Ambos — eu publico coisas diferentes",
@@ -1634,7 +1633,6 @@
   "Report price for {name}": "Informar preço de {name}",
   "Report sent. This community's operator will review it. Thank you for helping keep it safe.": "Denúncia enviada. O operador desta comunidade vai analisá-la. Agradecemos sua ajuda para mantê-la segura.",
   "Report this post": "Denunciar esta publicação",
-  "Report user": "Denunciar usuário",
   "Report {name}": "Denunciar {name}",
   "Reports from your members come to you. The data folder is yours to back up, with a recovery code. Keep two owners, and keep the server on and up to date.": "Denúncias dos seus membros chegam até você. A pasta de dados é sua responsabilidade para fazer backup com um código de recuperação. Mantenha dois proprietários e conserve o servidor ligado e atualizado.",
   "Request Pending Approval": "Pedido pendente de aprovação",
@@ -2240,7 +2238,6 @@
   "Unblock": "Desbloquear",
   "Unblock All": "Desbloquear todos",
   "Unblock member": "Desbloquear membro",
-  "Unblock user": "Desbloquear usuário",
   "Unblock {name}": "Desbloquear {name}",
   "Unblock {name}?": "Desbloquear {name}?",
   "Unblocking…": "Desbloqueando…",
@@ -5002,5 +4999,7 @@
   "This member is not blocked any more.": "Este membro não está mais bloqueado.",
   "What things usually cost here": "Quanto as coisas costumam custar aqui",
   "Your report about a member has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "Sua denúncia sobre um membro ainda não foi enviada. Mantenha esta página aberta para tentar novamente. Se fechá-la, denuncie a pessoa de novo.",
-  "Your report about {name} has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "Sua denúncia sobre {name} ainda não foi enviada. Mantenha esta página aberta para tentar novamente. Se fechá-la, denuncie {name} de novo."
+  "Your report about {name} has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "Sua denúncia sobre {name} ainda não foi enviada. Mantenha esta página aberta para tentar novamente. Se fechá-la, denuncie {name} de novo.",
+  "🔒 End-to-end encrypted": "🔒 Criptografia de ponta a ponta",
+  "View profile": "Ver perfil"
 }

@@ -284,7 +284,6 @@
   "Blank: it repeats until you cancel it.": "비워두면: 취소할 때까지 반복돼요.",
   "Block": "차단",
   "Block\u0004button: block a member": "차단",
-  "Block user": "사용자 차단",
   "Block {name}": "{name}님 차단",
   "Both": "둘 다",
   "Both — I post different things": "둘 다 유지 — 다른 내용을 올려요",
@@ -1609,7 +1608,6 @@
   "Report price for {name}": "{name} 가격 제보",
   "Report sent. This community's operator will review it. Thank you for helping keep it safe.": "신고를 보냈어요. 이 커뮤니티의 운영자가 검토할 거예요. 안전하게 지키는 데 도움을 주셔서 고마워요.",
   "Report this post": "이 게시물 신고",
-  "Report user": "사용자 신고",
   "Report {name}": "{name}님 신고",
   "Reports from your members come to you. The data folder is yours to back up, with a recovery code. Keep two owners, and keep the server on and up to date.": "멤버들의 신고가 운영자에게 전달돼요. 복구 코드를 사용해 데이터 폴더를 백업하고, 두 명의 소유자를 지정하며, 서버를 켜두고 최신 상태로 유지하세요.",
   "Request Pending Approval": "가입 신청 승인 대기 중",
@@ -2200,7 +2198,6 @@
   "Unblock": "차단 해제",
   "Unblock All": "모두 차단 해제",
   "Unblock member": "멤버 차단 해제",
-  "Unblock user": "사용자 차단 해제",
   "Unblock {name}": "{name}님 차단 해제",
   "Unblock {name}?": "{name}님의 차단을 해제할까요?",
   "Unblocking…": "차단 해제 중…",
@@ -4820,5 +4817,7 @@
   "FREE": "무료",
   "More · {n}": "더 보기 · {n}",
   "Filters on": "필터 켜짐",
-  "Couldn't load your friends just now.": "지금은 친구 목록을 불러오지 못했어요."
+  "Couldn't load your friends just now.": "지금은 친구 목록을 불러오지 못했어요.",
+  "🔒 End-to-end encrypted": "🔒 종단간 암호화됨",
+  "View profile": "프로필 보기"
 }

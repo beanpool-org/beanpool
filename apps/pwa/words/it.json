@@ -290,7 +290,6 @@
   "Blank: it repeats until you cancel it.": "Vuoto: si ripete finché non lo annulli.",
   "Block": "Blocca",
   "Block\u0004button: block a member": "Blocca",
-  "Block user": "Blocca utente",
   "Block {name}": "Blocca {name}",
   "Both": "Entrambi",
   "Both — I post different things": "Entrambi — pubblico cose diverse",
@@ -1634,7 +1633,6 @@
   "Report price for {name}": "Segnala prezzo per {name}",
   "Report sent. This community's operator will review it. Thank you for helping keep it safe.": "Segnalazione inviata. L'operatore di questa comunità la esaminerà. Grazie per aiutare a mantenerla sicura.",
   "Report this post": "Segnala questo post",
-  "Report user": "Segnala utente",
   "Report {name}": "Segnala {name}",
   "Reports from your members come to you. The data folder is yours to back up, with a recovery code. Keep two owners, and keep the server on and up to date.": "Le segnalazioni dei membri arrivano a te. La cartella dei dati è da salvare con un codice di recupero. Mantieni due proprietari e tieni il server acceso e aggiornato.",
   "Request Pending Approval": "Richiesta in attesa di approvazione",
@@ -2240,7 +2238,6 @@
   "Unblock": "Sblocca",
   "Unblock All": "Sblocca tutti",
   "Unblock member": "Sblocca membro",
-  "Unblock user": "Sblocca utente",
   "Unblock {name}": "Sblocca {name}",
   "Unblock {name}?": "Sbloccare {name}?",
   "Unblocking…": "Sblocco in corso…",
@@ -5002,5 +4999,7 @@
   "FREE": "GRATIS",
   "More · {n}": "Altro · {n}",
   "Filters on": "Filtri attivi",
-  "Couldn't load your friends just now.": "Impossibile caricare i tuoi amici in questo momento."
+  "Couldn't load your friends just now.": "Impossibile caricare i tuoi amici in questo momento.",
+  "🔒 End-to-end encrypted": "🔒 Crittografia end-to-end",
+  "View profile": "Visualizza profilo"
 }

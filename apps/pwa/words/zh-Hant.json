@@ -284,7 +284,6 @@
   "Blank: it repeats until you cancel it.": "留空：將一直重複直到你取消為止。",
   "Block": "封鎖",
   "Block\u0004button: block a member": "封鎖",
-  "Block user": "封鎖使用者",
   "Block {name}": "封鎖 {name}",
   "Both": "兩者皆有",
   "Both — I post different things": "兩者都保留 — 我發布不同的內容",
@@ -1609,7 +1608,6 @@
   "Report price for {name}": "回報 {name} 的價格",
   "Report sent. This community's operator will review it. Thank you for helping keep it safe.": "檢舉已送出。此社區的營運者會進行審核。感謝你協助維護社區安全。",
   "Report this post": "檢舉此貼文",
-  "Report user": "檢舉使用者",
   "Report {name}": "檢舉 {name}",
   "Reports from your members come to you. The data folder is yours to back up, with a recovery code. Keep two owners, and keep the server on and up to date.": "成員的檢舉回報會傳送給你。資料夾由你負責使用復原代碼進行備份。請設定兩位所有者，並保持伺服器開機且維持在最新版本。",
   "Request Pending Approval": "申請待審核",
@@ -2200,7 +2198,6 @@
   "Unblock": "解除封鎖",
   "Unblock All": "全部解除封鎖",
   "Unblock member": "解除封鎖成員",
-  "Unblock user": "解除封鎖使用者",
   "Unblock {name}": "解除封鎖 {name}",
   "Unblock {name}?": "解除封鎖 {name}？",
   "Unblocking…": "正在解除封鎖…",
@@ -4820,5 +4817,7 @@
   "This member is not blocked any more.": "這位成員已不再被封鎖。",
   "What things usually cost here": "這裡各項事物通常的價格",
   "Your report about a member has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "你對一位成員的檢舉尚未送出。請保持此頁面開啟，系統會再次嘗試送出。如果關閉此頁面，請重新檢舉對方。",
-  "Your report about {name} has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "你對 {name} 的檢舉尚未送出。請保持此頁面開啟，系統會再次嘗試送出。如果關閉此頁面，請重新檢舉對方。"
+  "Your report about {name} has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "你對 {name} 的檢舉尚未送出。請保持此頁面開啟，系統會再次嘗試送出。如果關閉此頁面，請重新檢舉對方。",
+  "🔒 End-to-end encrypted": "🔒 端對端加密",
+  "View profile": "查看個人檔案"
 }

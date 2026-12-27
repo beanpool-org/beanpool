@@ -284,7 +284,6 @@
   "Blank: it repeats until you cancel it.": "留空：将一直重复直到你取消。",
   "Block": "屏蔽",
   "Block\u0004button: block a member": "屏蔽",
-  "Block user": "屏蔽用户",
   "Block {name}": "屏蔽 {name}",
   "Both": "两者兼有",
   "Both — I post different things": "两者都保留 — 我发布的内容不同",
@@ -1609,7 +1608,6 @@
   "Report price for {name}": "反馈 {name} 的价格",
   "Report sent. This community's operator will review it. Thank you for helping keep it safe.": "举报已发送。此社区的运营者会进行审核。感谢你帮助维护社区安全。",
   "Report this post": "举报此帖子",
-  "Report user": "举报用户",
   "Report {name}": "举报 {name}",
   "Reports from your members come to you. The data folder is yours to back up, with a recovery code. Keep two owners, and keep the server on and up to date.": "成员提交的举报会发送给你。数据文件夹由你使用恢复代码进行备份。请保持有两位所有者，并确保服务器持续运行且保持更新。",
   "Request Pending Approval": "申请待批准",
@@ -2200,7 +2198,6 @@
   "Unblock": "取消屏蔽",
   "Unblock All": "全部取消屏蔽",
   "Unblock member": "解除屏蔽成员",
-  "Unblock user": "解除屏蔽用户",
   "Unblock {name}": "取消屏蔽 {name}",
   "Unblock {name}?": "解除屏蔽 {name}？",
   "Unblocking…": "正在解除屏蔽…",
@@ -4820,5 +4817,7 @@
   "This member is not blocked any more.": "此成员已不再被屏蔽。",
   "What things usually cost here": "这里的东西通常什么价",
   "Your report about a member has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "你对某位成员的举报尚未发出。保持此页面打开，系统会重试。如果你关闭了页面，请重新举报对方。",
-  "Your report about {name} has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "你对 {name} 的举报尚未发出。保持此页面打开，系统会重试。如果你关闭了页面，请重新举报 {name}。"
+  "Your report about {name} has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "你对 {name} 的举报尚未发出。保持此页面打开，系统会重试。如果你关闭了页面，请重新举报 {name}。",
+  "🔒 End-to-end encrypted": "🔒 端到端加密",
+  "View profile": "查看个人资料"
 }

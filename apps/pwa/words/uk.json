@@ -302,7 +302,6 @@
   "Blank: it repeats until you cancel it.": "Порожньо: повторюється, доки ви не скасуєте.",
   "Block": "Заблокувати",
   "Block\u0004button: block a member": "Заблокувати",
-  "Block user": "Заблокувати користувача",
   "Block {name}": "Заблокувати {name}",
   "Both": "Обидва",
   "Both — I post different things": "Обидва — я публікую різне",
@@ -1684,7 +1683,6 @@
   "Report price for {name}": "Повідомити про ціну для {name}",
   "Report sent. This community's operator will review it. Thank you for helping keep it safe.": "Скаргу надіслано. Оператор цієї спільноти її розгляне. Дякуємо, що допомагаєте берегти її безпеку.",
   "Report this post": "Поскаржитися на цей допис",
-  "Report user": "Поскаржитися на користувача",
   "Report {name}": "Поскаржитися на {name}",
   "Reports from your members come to you. The data folder is yours to back up, with a recovery code. Keep two owners, and keep the server on and up to date.": "Скарги учасників надходять до вас. Папка з даними резервується за допомогою коду відновлення. Майте двох власників, тримайте сервер увімкненим та оновленим.",
   "Request Pending Approval": "Запит очікує на схвалення",
@@ -2320,7 +2318,6 @@
   "Unblock": "Розблокувати",
   "Unblock All": "Розблокувати всіх",
   "Unblock member": "Розблокувати учасника",
-  "Unblock user": "Розблокувати користувача",
   "Unblock {name}": "Розблокувати {name}",
   "Unblock {name}?": "Розблокувати {name}?",
   "Unblocking…": "Розблокування…",
@@ -5360,5 +5357,7 @@
   "FREE": "БЕЗКОШТОВНО",
   "More · {n}": "Ще · {n}",
   "Filters on": "Фільтри увімк.",
-  "Couldn't load your friends just now.": "Зараз не вдалося завантажити ваших друзів."
+  "Couldn't load your friends just now.": "Зараз не вдалося завантажити ваших друзів.",
+  "🔒 End-to-end encrypted": "🔒 Наскрізне шифрування",
+  "View profile": "Переглянути профіль"
 }

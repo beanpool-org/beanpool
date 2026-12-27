@@ -290,7 +290,6 @@
   "Blank: it repeats until you cancel it.": "Boş: siz iptal edene kadar tekrarlanır.",
   "Block": "Engelle",
   "Block\u0004button: block a member": "Engelle",
-  "Block user": "Kullanıcıyı engelle",
   "Block {name}": "{name} adlı kişiyi engelle",
   "Both": "İkisi de",
   "Both — I post different things": "İkisi de — farklı şeyler paylaşıyorum",
@@ -1634,7 +1633,6 @@
   "Report price for {name}": "{name} için fiyat bildir",
   "Report sent. This community's operator will review it. Thank you for helping keep it safe.": "Bildirim gönderildi. Bu topluluğun işletmecisi inceleyecek. Güvende tutmaya yardım ettiğiniz için teşekkürler.",
   "Report this post": "Bu gönderiyi bildir",
-  "Report user": "Kullanıcıyı bildir",
   "Report {name}": "{name} kişisini bildir",
   "Reports from your members come to you. The data folder is yours to back up, with a recovery code. Keep two owners, and keep the server on and up to date.": "Üyelerinizden gelen bildirimler size ulaşır. Kurtarma koduyla veri klasörünü yedeklemek sizin sorumluluğunuzdadır. İki sahip bulundurun ve sunucuyu sürekli açık ve güncel tutun.",
   "Request Pending Approval": "Onay Bekleyen İstek",
@@ -2240,7 +2238,6 @@
   "Unblock": "Engeli Kaldır",
   "Unblock All": "Tümünün Engelini Kaldır",
   "Unblock member": "Üyenin engelini kaldır",
-  "Unblock user": "Kullanıcının engelini kaldır",
   "Unblock {name}": "{name} engelini kaldır",
   "Unblock {name}?": "{name} engelini kaldır?",
   "Unblocking…": "Engel kaldırılıyor…",
@@ -5000,5 +4997,7 @@
   "FREE": "ÜCRETSİZ",
   "More · {n}": "Daha fazla · {n}",
   "Filters on": "Filtreler açık",
-  "Couldn't load your friends just now.": "Arkadaşların şu an yüklenemedi."
+  "Couldn't load your friends just now.": "Arkadaşların şu an yüklenemedi.",
+  "🔒 End-to-end encrypted": "🔒 Uçtan uca şifreli",
+  "View profile": "Profili görüntüle"
 }

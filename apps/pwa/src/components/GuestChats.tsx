@@ -24,6 +24,9 @@ import { chatDayStarts } from '../lib/chat-days';
 import { useOverChat } from '../lib/chat-back';
 import { ChatDayPill } from './ChatLineTimes';
 import { chatTopRow } from './chat-top-row';
+import { ChatHeader } from './ChatHeader';
+import { ChatMenu } from './ChatMenu';
+import { MemberAvatar } from './MemberAvatar';
 
 const W = GUEST_CHAT_WORDS;
 const POLL_MS = 15_000;
@@ -219,31 +222,35 @@ export function GuestChatThread({ chatId, onBack }: { chatId: string; onBack: ()
     return (
         <div data-testid="guest-chat" className="p-4 max-w-3xl mx-auto w-full" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             {/* Stays at the top as the chat scrolls: below 768 px there is no tab bar to leave by (slice CH3). */}
-            <div data-testid="chat-top-row" style={chatTopRow}>
-                <button type="button" data-testid="chat-back" onClick={onBack} style={{ ...button, flex: '0 0 auto', background: 'none', border: 'none', paddingLeft: 0, minHeight: '44px', minWidth: '44px' }}>
-                    <span aria-hidden="true">‹ </span>{t('Back to chats')}
-                </button>
-            </div>
+            <ChatHeader
+                testId="chat-top-row"
+                style={chatTopRow}
+                onBack={onBack}
+                face={chat && <MemberAvatar pubkey={chat.id} size={32} alt="" />}
+                title={chat ? chat.name || t('Group chat') : ''}
+                line={chat?.host}
+                lineTestId="guest-chat-from"
+                wholeLine
+                menu={<ChatMenu testId="guest-chat-menu-toggle" items={[
+                    canLeave && { testId: 'guest-chat-leave', label: t(W.leave), disabled: busy, onPress: () => setAskLeave(true) },
+                ]} />}
+            />
             {!chat ? (
                 <p style={{ color: 'var(--text-secondary)' }}>{t('This chat is not in this browser.')}</p>
             ) : (
                 <>
-                    <div>
-                        <h2 style={{ margin: 0, fontSize: '1.2rem', ...wrap }}>{chat.name || t('Group chat')}</h2>
-                        <p data-testid="guest-chat-from" style={{ margin: '0.15rem 0 0', fontSize: '0.85rem', color: 'var(--text-secondary)', ...wrap }}>{chat.host}</p>
-                        {/* The names in the chat: one line until tapped (then every name, wrapping), a 44 px target; a screen
-                            reader hears them all either way (the button's words are the whole list). */}
-                        {names && (
-                            <button type="button" data-testid="guest-chat-names" aria-expanded={namesOpen} title={names} onClick={() => setNamesOpen((open) => !open)}
-                                style={{
-                                    display: 'block', width: '100%', minHeight: '44px', margin: 0, padding: 0, border: 'none', background: 'none', cursor: 'pointer',
-                                    textAlign: 'left', fontFamily: 'inherit', fontSize: '0.85rem', color: 'var(--text-secondary)', ...wrap,
-                                    ...(namesOpen ? {} : { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }),
-                                }}>
-                                {names}
-                            </button>
-                        )}
-                    </div>
+                    {/* The names in the chat: one line until tapped (then every name, wrapping), a 44 px target; a screen
+                        reader hears them all either way (the button's words are the whole list). */}
+                    {names && (
+                        <button type="button" data-testid="guest-chat-names" aria-expanded={namesOpen} title={names} onClick={() => setNamesOpen((open) => !open)}
+                            style={{
+                                display: 'block', width: '100%', minHeight: '44px', margin: 0, padding: 0, border: 'none', background: 'none', cursor: 'pointer',
+                                textAlign: 'left', fontFamily: 'inherit', fontSize: '0.85rem', color: 'var(--text-secondary)', ...wrap,
+                                ...(namesOpen ? {} : { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }),
+                            }}>
+                            {names}
+                        </button>
+                    )}
                     {chat.state === 'invited' ? (
                         <div data-testid="guest-invitation" style={{ padding: '0.85rem', borderRadius: '12px', background: 'var(--bg-card)', border: '1px solid var(--border-primary)' }}>
                             <p style={{ margin: '0 0 0.4rem', fontSize: '0.9rem', ...wrap }}>
@@ -322,12 +329,6 @@ export function GuestChatThread({ chatId, onBack }: { chatId: string; onBack: ()
                                 {t('Send')}
                             </button>
                         </form>
-                    )}
-                    {canLeave && (
-                        <button type="button" data-testid="guest-chat-leave" disabled={busy} style={{ ...button, width: '100%', flex: '0 0 auto', opacity: busy ? 0.6 : 1 }}
-                            onClick={() => setAskLeave(true)}>
-                            {t(W.leave)}
-                        </button>
                     )}
                     {/* Clear of the bottom bar: <main> pads for it, but a scroll into view goes by the scroll margin, not padding. */}
                     <div ref={endRef} data-testid="guest-chat-end" style={{ scrollMarginBottom: 'var(--bottom-nav-offset)' }} />

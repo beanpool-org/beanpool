@@ -290,7 +290,6 @@
   "Blank: it repeats until you cancel it.": "En blanco: se repite hasta que lo canceles.",
   "Block": "Bloquear",
   "Block\u0004button: block a member": "Bloquear",
-  "Block user": "Bloquear usuario",
   "Block {name}": "Bloquear a {name}",
   "Both": "Ambos",
   "Both — I post different things": "Ambos: publico cosas diferentes",
@@ -1634,7 +1633,6 @@
   "Report price for {name}": "Reportar precio de {name}",
   "Report sent. This community's operator will review it. Thank you for helping keep it safe.": "Reporte enviado. El operador de esta comunidad lo revisará. Gracias por ayudar a mantenerla segura.",
   "Report this post": "Reportar esta publicación",
-  "Report user": "Reportar usuario",
   "Report {name}": "Reportar a {name}",
   "Reports from your members come to you. The data folder is yours to back up, with a recovery code. Keep two owners, and keep the server on and up to date.": "Los reportes de tus miembros llegan a ti. La carpeta de datos es tuya para respaldar, con un código de recuperación. Mantén dos propietarios y conserva el servidor encendido y actualizado.",
   "Request Pending Approval": "Solicitud pendiente de aprobación",
@@ -2240,7 +2238,6 @@
   "Unblock": "Desbloquear",
   "Unblock All": "Desbloquear a todos",
   "Unblock member": "Desbloquear miembro",
-  "Unblock user": "Desbloquear usuario",
   "Unblock {name}": "Desbloquear a {name}",
   "Unblock {name}?": "¿Desbloquear a {name}?",
   "Unblocking…": "Desbloqueando…",
@@ -5002,5 +4999,7 @@
   "FREE": "GRATIS",
   "More · {n}": "Más · {n}",
   "Filters on": "Filtros activos",
-  "Couldn't load your friends just now.": "No se pudieron cargar tus amigos ahora mismo."
+  "Couldn't load your friends just now.": "No se pudieron cargar tus amigos ahora mismo.",
+  "🔒 End-to-end encrypted": "🔒 Cifrado de extremo a extremo",
+  "View profile": "Ver perfil"
 }

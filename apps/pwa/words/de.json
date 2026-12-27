@@ -290,7 +290,6 @@
   "Blank: it repeats until you cancel it.": "Leer: wiederholt sich, bis du es abbrichst.",
   "Block": "Blockieren",
   "Block\u0004button: block a member": "Blockieren",
-  "Block user": "Benutzer blockieren",
   "Block {name}": "{name} blockieren",
   "Both": "Beide",
   "Both — I post different things": "Beide — ich veröffentliche unterschiedliche Dinge",
@@ -1634,7 +1633,6 @@
   "Report price for {name}": "Preis für {name} melden",
   "Report sent. This community's operator will review it. Thank you for helping keep it safe.": "Meldung gesendet. Der Betreiber dieser Gemeinschaft prüft sie. Danke, dass du hilfst, sie sicher zu halten.",
   "Report this post": "Diesen Beitrag melden",
-  "Report user": "Mitglied melden",
   "Report {name}": "{name} melden",
   "Reports from your members come to you. The data folder is yours to back up, with a recovery code. Keep two owners, and keep the server on and up to date.": "Meldungen von Mitgliedern gehen bei dir ein. Den Datenordner sicherst du mit einem Wiederherstellungs-Code. Behalte zwei Eigentümer bei und halte den Server aktiv und aktuell.",
   "Request Pending Approval": "Anfrage wartet auf Bestätigung",
@@ -2240,7 +2238,6 @@
   "Unblock": "Freigeben",
   "Unblock All": "Alle freigeben",
   "Unblock member": "Mitglied entblockieren",
-  "Unblock user": "Mitglied entsperren",
   "Unblock {name}": "{name} freigeben",
   "Unblock {name}?": "{name} entsperren?",
   "Unblocking…": "Wird entblockiert…",
@@ -5000,5 +4997,7 @@
   "FREE": "KOSTENLOS",
   "More · {n}": "Mehr · {n}",
   "Filters on": "Filter aktiv",
-  "Couldn't load your friends just now.": "Deine Freunde konnten gerade nicht geladen werden."
+  "Couldn't load your friends just now.": "Deine Freunde konnten gerade nicht geladen werden.",
+  "🔒 End-to-end encrypted": "🔒 Ende-zu-Ende-verschlüsselt",
+  "View profile": "Profil ansehen"
 }

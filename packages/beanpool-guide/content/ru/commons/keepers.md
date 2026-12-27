@@ -3,7 +3,7 @@ slug: keepers
 title: Хранители
 summary: Люди, которые ведут предприятие и отвечают за него. Как присоединиться, заявить возражение или выйти.
 related: enterprises, rules, credit-line, commons-fund
-source-hash: da08d42d0c24207b
+source-hash: 7413c0f4e6022597
 ---
 
 ## Что делает хранитель

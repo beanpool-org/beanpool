@@ -4,7 +4,7 @@ title: Entrare in BeanPool
 summary: Due modi per entrare: una comunità, con l'invito di un membro, o la comunità globale se aperta, con 12 parole segrete o un accesso. Chiedere di entrare e invitare altri.
 related: home, finding-a-community, your-12-words, your-profile, communities, how-it-works, web-app, bills
 help: Unisciti a una comunità con l'invito di un membro o alla comunità globale con 12 parole segrete o un account collegato.
-source-hash: 41d024c04829895d
+source-hash: 1c74bd7fffec2f71
 ---
 
 ## Due modi per entrare
@@ -108,7 +108,7 @@ Qualsiasi membro può invitare persone, a meno che la comunità non abbia stabil
 - Se vuoi, scrivi per chi è l'invito, solo per i tuoi appunti personali.
 - Tocca **Genera biglietto**. Senza connessione, il pulsante dice **Genera biglietto offline**, e funziona ugualmente.
 - Mostra il codice QR, oppure tocca **Condividi invito** per inviare il link e il codice.
-- Nell'app web, apri **Persone**, poi **Inviti**, e tocca **Genera nuovo invito**. Quindi seleziona **Copia** o **Condividi**.
+- Nell'app web, apri **Chat**, poi **Persone**, poi **Inviti**, e tocca **Genera nuovo invito**. Quindi seleziona **Copia** o **Condividi**.
 - Gli inviti che nessuno ha ancora utilizzato sono elencati sotto **In attesa**, ciascuno con l'opzione **Condividi** per inviarlo di nuovo.
 - Puoi creare 20 inviti al giorno e averne fino a 50 che nessuno ha ancora usato. Per un proprietario o un amministratore, entrambi i numeri sono invece il limite **Owner and admin limit** fissato dai proprietari (100 a meno che un proprietario non lo cambi). Un invito non utilizzato da nessuno viene eliminato dopo i suoi 30 giorni e scompare da **In attesa**.
 

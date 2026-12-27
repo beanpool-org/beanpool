@@ -3,7 +3,7 @@ slug: rules
 title: Regole e decisioni
 summary: Votazioni, partecipazione, voto segreto, chi può votare, sospensione, rimozione di un membro, piccole comunità, custodi, coordinatori e coordinatori principali.
 related: decisions, proposing-a-decision, polls, keepers, groups, people
-source-hash: bae1cf96508788d8
+source-hash: 15ab2ff449fcc8fe
 ---
 
 ## Due modi per interpellare la comunità

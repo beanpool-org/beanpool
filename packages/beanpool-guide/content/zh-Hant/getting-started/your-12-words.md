@@ -3,7 +3,7 @@ slug: your-12-words
 title: 你的 12 個助記詞
 summary: 這 12 個助記词是你帳號的金鑰。它們為何重要、在哪裡找到、如何安全保存，以及新增登入方式作為備用復原途徑。
 related: recovery, joining, communities, faq
-source-hash: 3128703acde3849f
+source-hash: ecc6f7737daaccbe
 ---
 
 ## 它們為何重要

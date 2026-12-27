@@ -3,7 +3,7 @@ slug: your-12-words
 title: 12 kelimeniz
 summary: 12 kelime hesabınızın anahtarıdır. Neden önemli oldukları, nerede bulunacakları, nasıl güvende tutulacakları ve ikinci bir kurtarma yolu olarak giriş hesabı ekleme.
 related: recovery, joining, communities, faq
-source-hash: 3128703acde3849f
+source-hash: ecc6f7737daaccbe
 ---
 
 ## Neden önemlidirler

@@ -3,7 +3,7 @@ slug: enterprises
 title: Έργα και εγχειρήματα
 summary: Κοινά εγχειρήματα με δικά τους φασόλια: βρείτε ένα, στηρίξτε το, ή ξεκινήστε ένα.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: ca043d6a7ffc5247
+source-hash: 85ae4dffe71f15d0
 ---
 
 ## Τι είναι

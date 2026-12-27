@@ -3,7 +3,7 @@ slug: keepers
 title: Verwalter
 summary: Die Personen, die einen Betrieb führen und dafür einstehen. Wie man beitritt, widerspricht und zurücktritt.
 related: enterprises, rules, credit-line, commons-fund
-source-hash: da08d42d0c24207b
+source-hash: 7413c0f4e6022597
 ---
 
 ## Was ein Verwalter tut

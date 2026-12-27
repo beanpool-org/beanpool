@@ -3,7 +3,7 @@ slug: beans-and-the-global-community
 title: پھلیاں اور عالمی کمیونٹی
 summary: عالمی کمیونٹی کس مقصد کے لیے ہے، کئی میں سے ایک کمیونٹی، اور آپ وہاں کیا دیکھتے ہیں: 🏘️ مقامی کمیونٹی کا نشان، مثالی کمیونٹی Example Valley، پھلیاں وہاں کیوں انتظار کرتی ہیں، اور مقامی کمیونٹی کیسے شروع یا تلاش کریں۔
 related: finding-a-community, how-it-works, joining, communities, your-balance, decisions
-source-hash: 55de617338c84bd8
+source-hash: 0d235f6fbf279f35
 ---
 
 ## عالمی کمیونٹی کس مقصد کے لیے ہے

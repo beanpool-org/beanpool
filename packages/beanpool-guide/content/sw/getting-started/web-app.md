@@ -3,7 +3,7 @@ slug: web-app
 title: Kutumia BeanPool kwenye kivinjari
 summary: Programu ya wavuti hufanya mengi sawa na ya simu. Kujiunga na jumuiya ya kimataifa kwenye kivinjari, kurejesha akaunti, kuiweka kwenye simu, na tofauti za majina ya vitufe.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: 10e5c4f48205f396
+source-hash: b0c46c2f602d69cb
 ---
 
 ## Akaunti ileile, skrini tofauti
@@ -45,7 +45,7 @@ Ikiwa mtu mwingine hapa tayari ana jina ulilochagua, unalipata likiwa na nambari
 
 Ukifunga ukurasa katikati, ufungue tena ndani ya dakika 10 na unaendelea na jina lilelile.
 
-**Akaunti moja kwa kila kivinjari.** Ukijiunga katika vichupo viwili kwa wakati mmoja, cha pili kinasema **Kivinjari hiki tayari kina akaunti** na kinatoa **Fungua** kikiwa na jina la akaunti hiyo. Hakuna kinachobadilishwa. Ikiwa kujiunga kwa kichupo cha pili kulikuwa kumepita pia, akaunti hiyo huwekwa kwenye kivinjari hiki pia, na **Onyesha** **maneno 12** ya (jina lake) huonyesha maneno yake: yaandike chini ikiwa unataka kuiweka. Ili kuitumia badala yake, ondoka katika Mipangilio (**Ondoa kwenye Kifaa Hiki Tu**), kisha uirejeshe kwa maneno hayo.
+**Akaunti moja kwa kila kivinjari.** Ukijiunga katika vichupo viwili kwa wakati mmoja, cha pili kinasema **Kivinjari hiki tayari kina akaunti** na kinatoa **Fungua** kikiwa na jina la akaunti hiyo. Hakuna kinachobadilishwa. Ikiwa kujiunga kwa kichupo cha pili kulikuwa kumepita pia, akaunti hiyo huwekwa kwenye kivinjari hiki pia, na **Onyesha** **maneno 12** ya (jina lake) huonyesha maneno yake: yaandike chini ikiwa unataka kuiweka. Ili kuitumia badala yake, ondoka katika Mipangilio (**Sign out of this browser**), kisha uirejeshe kwa maneno hayo.
 
 **Kujiunga kulikotoka huja kwanza.** Ikiwa kivinjari hiki kilituma ombi la kujiunga ambalo linaweza kuwa limepita, ukurasa huiuliza jumuiya kulihusu kabla ya kitu kingine chochote, hata mwaliko au kurejesha akaunti nyingine. Ukiwa ndani, unaendelea. Ikiwa bado linaweza kupita, ukurasa unakuomba usubiri dakika chache, kisha **Kagua tena**. Hili linabaki hata wakati jumuiya imeacha kupokea wanachama wapya.
 
@@ -96,13 +96,13 @@ Ikiwa maneno yako 12 ndiyo njia yako pekee ya kurudi (ulijiunga kwa maneno 12 pe
 ## Majina na maeneo tofauti
 
 - **Kujiunga kwa mwaliko:** ikiwa mtu fulani hapa tayari anatumia jina ulilochagua, unalipata likiwa na nambari iliyoongezwa, na **Picha Yako** inasema hivyo. **‹** kwenye **Picha Yako** huonyesha jina lako pekee, ikiwa na **Ifuatayo →**: libadilishe (hadi herufi 20) au libakize, kwenye akaunti ileile. Ikiwa mtu tayari anatumia jina jipya, ukurasa unasema hivyo na unapendekeza mengine.
-- **Vichupo:** programu ya wavuti ina **Nyumbani**, **Soko**, **Ramani**, **Mali za Pamoja**, **Gumzo**, **Watu** na **Leja**. Programu zote mbili huita kichupo hiki **Gumzo**, na kwenye wavuti **Watu** ina kichupo chake yenyewe.
-- **Mipangilio na wasifu wako:** vitufe vidogo vilivyo juu kulia: wasifu wako, **?**, kisha Mipangilio. Kwenye skrini pana viko chini ya menyu upande wa kushoto.
-- **Kuchapisha Ofa au Hitaji:** tumia **Chapisho Jipya** kwenye ukurasa wa **Ramani**.
+- **Vichupo:** vilevile sita kama kwenye simu, kwa mpangilio uleule: **Nyumbani**, **Soko**, **Ramani**, **Gumzo**, **Mali za Pamoja** na **Leja**. **Watu** iko ndani ya **Gumzo**. Kwenye skrini pana, menyu upande wa kushoto pia inaorodhesha **Watu** na **Mwenendo**.
+- **Mipangilio na wasifu wako:** vitufe vidogo vilivyo juu kulia: wasifu wako, **?**, mwaliko (mtu mwenye alama ya kujumlisha), kisha Mipangilio. Kwenye skrini pana viko chini ya menyu upande wa kushoto.
+- **Kuchapisha Ofa au Hitaji:** gusa **+ WEKA TANGAZO** kwenye **Nyumbani** au **Soko** (kwenye dirisha dogo ni **+** ya duara). Kwenye skrini pana, Nyumbani haina kitufe hiki. Kwenye **Ramani**, tumia **Chapisho Jipya**.
 - **Mwonekano:** chaguo linaitwa **Sawa na kifaa** badala ya "Sawa na simu".
 - **Kuzuia:** Mipangilio inasema **Dhibiti Wanachama Waliozuiwa**. Jumuiya yako huweka vizuizi vyako pamoja na akaunti yako, kwa hivyo vinarudi unapoingia kwenye kivinjari chochote, na kuondoka hakuachi chochote kuvihusu kwenye kompyuta. Watu wanaoendesha seva ya jumuiya yako wanaweza kuona uliowazuia. Kuzuia na kuondoa kizuizi kunahitaji muunganisho wa intaneti: bila huo, programu ya wavuti inasema hivyo na hakuna kinachobadilika. Vizuizi vilivyotengenezwa katika programu ya simu vinaonekana hapa pia, mara simu inapokuwa imeingia mtandaoni. Kizuizi kilichotengenezwa hapa hakionekani katika programu ya simu, lakini jumuiya yako inakiweka, kwa hivyo jumbe zao hazikufikii kwenye programu yoyote kati ya hizo mbili. Tazama "Kuzuia mtu".
 - **Mazungumzo:** gumzo la wavuti lina vitufe vya **Ripoti** na **Zuia** juu. Katika gumzo la kikundi, **Ripoti** chini ya ujumbe wa mtu huripoti ujumbe huo mmoja tu.
-- **Kuomba kujiunga, na kujibu:** kwenye jumuiya ya kimataifa, **Omba kujiunga** iko chini ya kila jumuiya kwenye kadi ya **Tafuta jumuiya yako** ya Nyumbani, na ukurasa wa jumuiya yenyewe unakupeleka huko ukiwa na jumuiya hiyo kwanza. Kwenye jumuiya yako, maombi ya kujiunga yako chini ya **Watu**, kisha **Mialiko**, **Wanataka kujiunga**. Tazama "Kupata jumuiya iliyo karibu nawe".
+- **Kuomba kujiunga, na kujibu:** kwenye jumuiya ya kimataifa, **Omba kujiunga** iko chini ya kila jumuiya kwenye kadi ya **Tafuta jumuiya yako** ya Nyumbani, na ukurasa wa jumuiya yenyewe unakupeleka huko ukiwa na jumuiya hiyo kwanza. Kwenye jumuiya yako, maombi ya kujiunga yako chini ya **Gumzo**, kisha **Watu**, **Mialiko**, **Wanataka kujiunga**. Tazama "Kupata jumuiya iliyo karibu nawe".
 - **Eneo lako:** kwenye jumuiya ya kimataifa Mipangilio ya programu ya wavuti ina **Eneo lako** pia, na Soko lake na Ramani huanzia hapo. Tazama "Eneo lako".
 - **Jumuiya ya kimataifa:** kwenye jumuiya ya eneo, Mipangilio ina safu ya **Jumuiya ya kimataifa** chini ya **BEANPOOL**, ikiwa na anwani yake na **Jumuiya ya kimataifa ni jumuiya moja kati ya nyingi. Jumuiya yako mwenyewe inaendeshwa kwenye seva yake yenyewe na haihitaji kamwe hiyo.** Inafungua jumuiya ya ulimwengu mzima ambayo seva ya jumuiya yako inaitaja, katika kichupo kipya. Akaunti yako haipo huko hadi utakapoileta: katika kichupo hicho, **Jiunge**, kisha **Ninayo maneno yangu 12**. Ikiwa jumuiya yako haitaji yoyote, hakuna safu hiyo.
 
@@ -155,4 +155,4 @@ Kwenye kompyuta, unaweza kusakinisha programu ya wavuti ili ifunguke katika diri
 
 Vivinjari wakati mwingine hufuta data iliyohifadhiwa, kwa mfano Safari baada ya wiki moja bila kutembelewa. Hadi utakapoyaangalia maneno yako 12, Mipangilio ya programu ya wavuti huonyesha onyo ikiwa na **Tazama na Uhifadhi Maneno ya Urejeshaji**. Fanya hivyo, na uyaandike chini.
 
-Kivinjari kilichopata akaunti yako tena kwa njia ya kuingia ambayo nakala yake haikuhifadhi maneno yako 12 hakina hayo, kwa hivyo hakionyeshi onyo kama hilo. Huko, **Tazama Maneno ya Urejeshaji** inasema **Haijahifadhiwa kwenye kivinjari hiki**, na inafungua ukurasa unaosema kile kinachorejesha akaunti yako badala yake: maneno yako 12, ikiwa unayo yakiwa yameandikwa chini, au njia ya kuingia ambayo Mipangilio inaonyesha kama imeunganishwa. Bila yote mawili, ni programu ya simu pekee inayoweza, ikiwa akaunti yako iko kwenye simu yako pia. **Ondoa kwenye Kifaa Hiki Tu** inasema vivyo hivyo kabla hujaondoka.
+Kivinjari kilichopata akaunti yako tena kwa njia ya kuingia ambayo nakala yake haikuhifadhi maneno yako 12 hakina hayo, kwa hivyo hakionyeshi onyo kama hilo. Huko, **Tazama Maneno ya Urejeshaji** inasema **Haijahifadhiwa kwenye kivinjari hiki**, na inafungua ukurasa unaosema kile kinachorejesha akaunti yako badala yake: maneno yako 12, ikiwa unayo yakiwa yameandikwa chini, au njia ya kuingia ambayo Mipangilio inaonyesha kama imeunganishwa. Bila yote mawili, ni programu ya simu pekee inayoweza, ikiwa akaunti yako iko kwenye simu yako pia. Kabla hujaondoka, **Sign out of this browser** hukagua hili kwa ajili yako, na kukuonya ikiwa hakuna njia ya kurudi iliyohifadhiwa.

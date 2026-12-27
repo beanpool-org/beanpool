@@ -3,7 +3,7 @@ slug: trading-partner-limit
 title: Kikomo cha 500 kwa mshirika
 summary: Kwa nini kufanya biashara na watu wengi hujenga uaminifu zaidi kuliko kufanya biashara nyingi na mtu mmoja.
 related: credit-line, trust-badges, decisions, how-it-works
-source-hash: 832590eb930c9b0a
+source-hash: b11e8bdc6a07da9f
 ---
 
 ## Kile inachowekea kikomo

@@ -3,7 +3,7 @@ slug: keepers
 title: مدیران
 summary: افرادی که یک طرح تجاری را اداره کرده و پشتیبان آن هستند. نحوه پیوستن، اعتراض و کناره‌گیری.
 related: enterprises, rules, credit-line, commons-fund
-source-hash: da08d42d0c24207b
+source-hash: 7413c0f4e6022597
 ---
 
 ## یک مدیر چه کاری انجام می‌دهد

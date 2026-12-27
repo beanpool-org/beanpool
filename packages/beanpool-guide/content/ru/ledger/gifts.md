@@ -3,7 +3,7 @@ slug: gifts
 title: Отправка подарка
 summary: Перевод бобов другому участнику без встречного обмена.
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: f68d4ba1248f428b
+source-hash: 6681292968dd3a14
 ---
 
 ## Что требуется для отправки

@@ -4,7 +4,7 @@ title: Mga Mensahe
 summary: Magsimula ng chat, magpadala ng larawan, sumagot, mag-react, mag-edit, magbura, mag-mute, at ano ang pribado.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Iyong mga chat. Naka-lock nang end-to-end ang chat sa isang tao. I-tap ang chat para buksan ito.
-source-hash: 09dfbf2ab7785329
+source-hash: 30521e9533523f53
 ---
 
 ## Iyong mga chat
@@ -23,7 +23,9 @@ Ang mga chat na kabilang sa isang grupo, negosyo, o kaganapan ay nasa ilalim ng 
 - Sa telepono, ang chat na may kasunduang nangangailangan sa iyo ay may parehong tag sa ilalim ng pangalan tulad ng sa web app (sa ibaba): **Kinakailangang Aksyon (2)**, o **I-release ang munggo (2)** kapag ang bawat isa sa mga ito ay Munggo mo na ikaw ang magre-release. Ang chat kung saan may natapos na kasunduan ka lang na ire-rate ay nagsasabing **Kailangan ang Review**.
 - Sa telepono, kung may mga hindi pa nababasang mensaheng naghihintay sa ibang komunidad na hawak mo, ipinapakita ang mga ito ng isang linya sa itaas ng **Usapan** (gaya ng "3 bagong mensahe sa Castlemaine · Lumipat"). I-tap ito upang lumipat sa **Usapan** ng komunidad na iyon. Ang mga mensahe ng chat ng isang kaganapan doon ay wala sa linyang iyon: nasa sariling hanay ng kaganapan ang mga ito, sa ilalim ng **Mga Grupo**. Lumalabas din ang bilang sa BeanPool sheet sa tabi ng komunidad na iyon.
 
-Sa web app ito ang tab na **Usapan**. Inililista nito ang lahat ng iyong mga chat, mga grupo at kaganapan din, na may **Lahat**, **Mga Transaksyon**, **Direkta** at **Mga Grupo** sa itaas, at wala itong paghahanap o filter. Ang chat na may kasunduang nangangailangan sa iyo ay may tag sa ilalim ng pangalan, **Kinakailangang Aksyon (2)**, o **I-release ang munggo (2)** kapag ang bawat isa sa mga ito ay Munggo mo na ikaw ang magre-release. Binibilang lamang nito ang mga kasunduan kung saan ikaw ang may susunod na hakbang: Munggo mo na hawak sa tiwala, o isang kahilingan sa iyong listing na naghihintay ng iyong sagot. Walang idinadagdag dito ang kasunduan kung saan ikaw ang binabayaran. Ang chat na may natapos na kasunduang hindi mo pa nire-rate ay nagsasabi rin ng **Kailangan ng Aksyon: I-review ang Partner**.
+Sa web app ito ang tab na **Usapan**, na may **Mga Mensahe** at **Mga Grupo** sa itaas, tulad ng sa telepono. May isang hanay ng mga gamit ang **Mga Mensahe**: **Maghanap**, ang button ng filter (parehong mga pagpipilian gaya ng sa telepono), **Mga contact** (o **Mag-import ng mga contact**) at **Bagong mensahe**.
+
+Ipinapakita ng bawat chat ang oras ng huling mensahe nito at kung ilan ang hindi mo pa nababasa. Sa ilalim ng pangalan, sinasabi nito kung ano ang huling mensahe, tulad ng **📷 Litrato**, **🎤 Mensaheng boses** o **Mensahe**; nasa chat ang mismong mga salita. Ang chat na may kasunduang nangangailangan sa iyo ay nagsasabi roon ng **Kinakailangang Aksyon (2)** sa halip, o **I-release ang munggo (2)** kapag ang bawat isa sa mga ito ay Munggo mo na ikaw ang magre-release. Binibilang lamang nito ang mga kasunduan kung saan ikaw ang may susunod na hakbang: Munggo mo na hawak sa tiwala, o isang kahilingan sa iyong listing na naghihintay ng iyong sagot. Walang idinadagdag dito ang kasunduan kung saan ikaw ang binabayaran. Kapag walang ganoong hakbang, ang chat na may natapos na kasunduang hindi mo pa nire-rate ay nagsasabi ng **Kailangan ng Aksyon: I-review ang Partner**.
 
 Sa itaas ng chat sa isang tao, ang pag-tap sa kanilang pangalan ay nagbubukas ng kanilang profile (ang pahina ng negosyo para sa isang negosyo), sa telepono at sa web.
 
@@ -38,7 +40,7 @@ Kapag may kasunduan kayo ng kabilang tao, naka-pin ito sa itaas ng mga mensahe, 
 
 Sa telepono, ang chat sa isang tao sa ibang komunidad na sinalihan mo rito ay nagpapakita rin ng mga kasunduan ninyo roon, kapag sumagot na ang komunidad na iyon tungkol sa mga ito. Ang **I-release**, **Kanselahin**, **⭐ Review** at ang **Ihinto** ng isang kasunduang regular ay nangyayari lahat sa komunidad na iyon: nananatili ang iyong telepono kung nasaan ito, at walang ipinapadala sa komunidad na kinaroroonan mo. Upang buksan ang listing, o upang sagutin ang isang taong humiling ng sa iyo, i-tap ang card, o ang **Buksan** na may pangalan ng komunidad na iyon: lilipat doon ang iyong telepono.
 
-Kapag isang kasunduan lamang ang binabayaran mo sa chat, nasa bar ito sa itaas ng mga mensahe sa halip na card: **⚠️ Kailangan ng aksyon: i-release ang munggo** na may **I-release** at **Kanselahin** sa telepono, **🔒 Trust Hold** na may **✅ I-release ang munggo** at **Kanselahin** sa web app. Kung marami ang binabayaran mo, nasa bar ang pinakabago at nasa mga card ang iba pa.
+Kapag isang kasunduan lamang ang binabayaran mo sa chat, nasa bar ito sa itaas ng mga mensahe sa halip na card: **⚠️ Kailangan ng aksyon: i-release ang munggo** na may **I-release** at **Kanselahin** sa telepono, isang linya tulad ng **🤝 45 munggo na hawak sa tiwala** na may **✅ I-release ang munggo** at **Kanselahin** sa web app. Kung marami ang binabayaran mo, nasa bar ang pinakabago at nasa mga card ang iba pa.
 
 ## Pagsisimula ng chat
 
@@ -47,7 +49,7 @@ Kapag isang kasunduan lamang ang binabayaran mo sa chat, nasa bar ito sa itaas n
 - Mula sa listahan ng mga miyembro: **Usapan**, pagkatapos ay **Mga Tao**, at i-tap ang 💬 sa tabi ng pangalan ng miyembro sa **Komunidad** o **Mga kaibigan**.
 - Mula sa isang post: i-tap ang **Mensahe** at ang pangalan ng tao.
 
-Sa web app, gamitin ang **Mensahe** sa kanilang profile, ang 💬 sa kanilang hanay sa ilalim ng **Mga Tao**, ang **✉️ Bagong DM**, o ang button na **💬 Mensahe** sa isang post.
+Sa web app, gamitin ang **Mensahe** sa kanilang profile, ang 💬 sa kanilang hanay sa ilalim ng **Usapan**, pagkatapos ay **Mga Tao**, ang button na **Bagong mensahe** sa **Usapan** (ang lapis), o ang button na **💬 Mensahe** sa isang post.
 
 ## Pagpapadala
 
@@ -66,14 +68,15 @@ Gamitin ang mga ito sa halip na i-type muli ang mensahe: kung nakarating ito sa 
 
 ## Tumugon, mag-react, mag-edit, magbura
 
-Sa telepono, i-tap ang isang mensahe. May lilitaw na maliliit na bilog na button sa tabi nito:
+Sa telepono, i-tap ang isang mensahe, o pindutin ito nang matagal. May bubukas na menu mula sa ibaba: ang linyang pinili mo, pitong emoji, pagkatapos ay ang mga ito, bawat isa kung saan lang naaangkop:
 
 - Ang **Sumagot** ay nagko-quote nito sa itaas ng susunod mong isusulat. I-tap ang quote sa isang naipadalang mensahe upang lumukso pabalik sa sinasagot nito.
-- Binubuksan ng **Mag-react** ang pitong emoji. I-tap ang isa upang idagdag ito, i-tap ito muli upang bawiin. Isang reaksyon para sa bawat isa; ang pag-tap sa iba ay nagpapalit nito. Ipinapakita ang mga reaksyon bilang isang maliit na badge sa ilalim ng mensahe.
+- **Ang mga emoji** ang nagre-react dito. I-tap ang isa upang idagdag ito, i-tap muli ang parehong isa upang bawiin. Isang reaksyon para sa bawat isa; ang pag-tap sa iba ay nagpapalit nito. Ipinapakita ang mga reaksyon bilang isang maliit na badge sa ilalim ng mensahe.
+- **Kopyahin**: inilalagay ang mga salita ng mensahe sa iyong clipboard.
 - **I-edit**, sa sarili mong mga mensahe, sa loob ng 15 minuto pagkatapos mong ipadala ito. Ipinapakita ng mensahe pagkatapos ang **na-edit**. Hindi maaaring i-edit ang mga larawan.
 - **Burahin**, sa sarili mong mga mensahe, anumang oras — walang limitasyon sa oras. Nagtatanong ito ng **Burahin para sa lahat?** nang isang beses. Ang mensahe ay mababasang **Binura ang mensaheng ito** para sa inyong dalawa, at walang sinuman ang makakapag-react dito o makakatugon dito.
 
-Ang parehong mga button ay nasa chat ng isang grupo. Tingnan ang "Mga Grupo".
+Ang parehong menu ay nasa chat ng isang grupo. Tingnan ang "Mga Grupo". I-tap sa labas nito, o gamitin ang **Bumalik** ng iyong telepono, upang isara ito.
 
 Parehong may **Sumagot**, **Mag-react**, **I-edit** at **Burahin** ang dalawang app (sa web app, maliliit na salita ang mga ito sa bawat mensahe).
 
@@ -109,7 +112,7 @@ I-tap ang **⋯** sa kanang itaas (**⋮** sa chat ng isang grupo), pagkatapos a
 
 ## Pag-block sa isang tao mula sa chat
 
-I-tap ang kanilang pangalan sa itaas ng chat upang buksan ang kanilang profile (ang pahina ng negosyo para sa isang negosyo), sa telepono at sa web. I-tap ang **I-block**, pagkatapos ay kumpirmahin: **I-block ang User** sa app sa telepono (**I-block** sa pahina ng negosyo), **OK** sa web app. Sa web app, maaari mo ring i-tap ang **I-block** sa itaas ng chat, pagkatapos ay **OK**. Tingnan ang "Pag-block sa isang tao".
+I-tap ang kanilang pangalan sa itaas ng chat upang buksan ang kanilang profile (ang pahina ng negosyo para sa isang negosyo), sa telepono at sa web. Sa profile ng isang tao, nasa ilalim ng **⋯** ang **I-block** (ang mas lumang app sa telepono ay nagpapakita ng **I-block** sa pahina). Pagkatapos ay kumpirmahin gamit ang **I-block**. Sa mas lumang app sa telepono, **I-block ang User** ang sinasabi. Sa web app, maaari mo ring i-tap ang **I-block** sa itaas ng chat. Tingnan ang "Pag-block sa isang tao".
 
 ## Mga kahilingan sa mensahe
 

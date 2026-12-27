@@ -1932,7 +1932,7 @@ function PostDetailModal() {
                                     <Text testID="taker-line" style={{ color: colors.brand.primary, fontSize: 13, fontWeight: '700', textAlign: 'center', marginBottom: 4 }}>
                                         {/* A per-item deal says how many it is for (§2.3): "✅ You took up 3 on 11 Nov · 900 Beans held in trust". */}
                                         {itemDealTakenLine(activeTx, formatDate(new Date(activeTx.created_at || activeTx.createdAt), 'day-month'))
-                                            ?? (held_c ? t('✅ You took this up on {date} · {n} Beans held in trust', {
+                                            ?? (held_c ? tn(held_c / 100, '✅ You took this up on {date} · {n} Bean held in trust', '✅ You took this up on {date} · {n} Beans held in trust', {
                                                 date: formatDate(new Date(activeTx.created_at || activeTx.createdAt), 'day-month'),
                                                 n: formatHundredths(held_c),
                                             }) : t('✅ You took this up on {date}', { date: formatDate(new Date(activeTx.created_at || activeTx.createdAt), 'day-month') }))}

@@ -3,42 +3,48 @@ slug: leaving-or-deleting
 title: Konto verlassen oder löschen
 summary: Auf diesem Handy abmelden oder dein Konto dauerhaft löschen, und was mit deinen Bohnen passiert.
 related: recovery, communities, holiday-mode, your-12-words
-source-hash: e973cebb2a5a92e7
+source-hash: 0b1f70ae4317fe59
 ---
 
 ## Zwei Möglichkeiten
 
-Öffne die **Einstellungen** und tippe ganz unten auf **Konto löschen & abmelden**. Du hast die Wahl:
+Öffne die **Einstellungen**. Ganz unten, unter **Leaving**, kannst du:
 
-- **Nur von diesem Gerät entfernen:** Dieses Smartphone abmelden. Dein Konto bleibt in deiner Community bestehen. Du kannst mit deinen 12 Wörtern oder einem verknüpften Anmeldekonto zurückkehren.
-- **Konto endgültig löschen:** Dein Konto in dieser Community dauerhaft löschen. Das Smartphone behält deinen Schlüssel für deine anderen Communitys.
+- **Sign out of this phone** (in der Web-App **Sign out of this browser**): Dein Konto wird von diesem Smartphone entfernt und bleibt in deiner Community. Du kannst mit deinen 12 Wörtern oder einem verknüpften Anmeldekonto zurückkehren.
+- **Delete my account:** Dein Konto in dieser Community dauerhaft löschen. Das Smartphone behält deinen Schlüssel für deine anderen Communitys.
 
 Bist du eine Weile weg? Dann ist der Urlaubsmodus vielleicht das Richtige für dich. Siehe „Verreisen“.
 
-## Von diesem Smartphone abmelden
+## Abmelden
 
-- Tippe auf **Abmelden (nur dieses Gerät)**.
-- Tippe **WIPE** ein und tippe auf **Abmeldung bestätigen**.
-- Bestätige die Sperrbildschirm-Prüfung deines Smartphones und tippe anschließend zur Bestätigung auf **Abmelden**.
+Tippe auf **Sign out of this phone**. Die App prüft zuerst, ob du einen Weg zurück in dein Konto hast: deine 12 Wörter aufbewahrt oder ein Anmeldekonto verknüpft. Sie hält dich nie vom Abmelden ab.
 
-In der Web-App tippe auf **Abmelden (nur dieses Gerät)** und dann auf **Abmeldung bestätigen**. Es muss kein **WIPE** eingegeben werden und es gibt keine Sperrbildschirm-Prüfung.
+- **Du hast einen Weg zurück.** Die App sagt, wie du zurückkommst. Tippe auf **Sign out**.
+- **Du hast nicht gesagt, dass du deine 12 Wörter aufbewahrt hast, und kein Anmeldekonto ist verknüpft.** Die App sagt **Keep your 12 words first**. Tippe auf **Meine 12 Wörter anzeigen** und schreibe sie auf, oder tippe auf **Ich habe meine 12 Wörter noch**, wenn du sie hast.
+- **Dieses Smartphone hat keine Kopie deiner 12 Wörter, und kein Anmeldekonto ist verknüpft.** Die App sagt **Keep a way back in first**. Tippe auf **Anmeldung verbinden**, wo deine Community eine annimmt, oder auf **Ich habe meine 12 Wörter noch**, wenn du sie auf Papier hast.
+- **Um ohne Weg zurück zu gehen,** tippe auf **Sign out without them** (oder **Trotzdem abmelden**), dann auf **Trotzdem abmelden**. Du kommst dann nicht selbst wieder hinein. Du müsstest die Admins deiner Community fragen, und sie können vielleicht nicht helfen.
 
-Dein Konto und jede Community, die du gespeichert hast, werden von diesem Smartphone entfernt. Ebenso die Verknüpfungen zu Instagram oder TikTok, die du für deine Kanäle eingerichtet hast, und was du unter **Für dich** mit einem Stern versehen hast. In der Smartphone-App behält deine Community deine Sterne bei deinem Konto, sodass sie wieder da sind, wenn du zurückkehrst. Deine Sperrliste verbleibt auf dem Smartphone, gespeichert für dein Konto: Kehrst du mit demselben Konto zurück, sind deine Blockierungen noch da. Ein anderes Konto auf diesem Smartphone übernimmt sie nicht. In der Web-App speichert deine Community deine Blockierungen mit deinem Konto: Melde dich in einem beliebigen Browser wieder an, und sie sind wieder da. Auf dem Computer bleibt nichts darüber gespeichert. **Ohne deine 12 Wörter kannst du nicht zurückkehren.** Prüfe zuerst, ob du sie griffbereit hast.
+Wenn die App deine Community nicht erreicht, kann sie nicht prüfen und sagt das. Dann bittet sie dich, zuerst einen Weg zurück aufzubewahren, auch wenn du einen hast.
 
-Ein Smartphone, das über ein Anmeldekonto wiederhergestellt wurde, hat möglicherweise keine 12 Wörter. Die Einstellungen weisen darauf hin. In diesem Fall gilt: **Ohne ein verknüpftes Anmeldekonto kannst du nicht zurückkehren.** Die App weist vor dem Abmelden darauf hin, und **Zuerst Kontoschutz prüfen** führt dich dorthin. Wenn du die Wörter aufgeschrieben hast, füge sie zuerst dem Smartphone hinzu (siehe „Deine 12 Wörter“).
+Das Smartphone verlangt vor dem Abmelden die Sperrbildschirm-Prüfung. Die Web-App hat keinen Sperrbildschirm zum Prüfen und meldet sofort ab.
+
+Dein Konto und jede Community, die du gespeichert hast, werden von diesem Smartphone entfernt. Ebenso die Verknüpfungen zu Instagram oder TikTok, die du für deine Kanäle eingerichtet hast, und was du unter **Für dich** mit einem Stern versehen hast. In der Smartphone-App behält deine Community deine Sterne bei deinem Konto, sodass sie wieder da sind, wenn du zurückkehrst. Deine Sperrliste verbleibt auf dem Smartphone, gespeichert für dein Konto: Kehrst du mit demselben Konto zurück, sind deine Blockierungen noch da. Ein anderes Konto auf diesem Smartphone übernimmt sie nicht. In der Web-App speichert deine Community deine Blockierungen mit deinem Konto: Melde dich in einem beliebigen Browser wieder an, und sie sind wieder da. Auf dem Computer bleibt nichts darüber gespeichert.
 
 ## Dein Konto löschen
 
-- Tippe auf **Konto endgültig löschen**.
-- Die App überprüft die anderen Communitys auf diesem Smartphone und teilt mit, was erhalten bleibt. Warte dies ab.
-- Tippe **DELETE** oder deinen Namen ein und tippe auf **Konto endgültig löschen**.
-- Bestätige die Sperrbildschirm-Prüfung deines Smartphones und tippe dann zur Bestätigung auf **Endgültig löschen**.
+- Tippe auf **Delete my account**. Ein Bildschirm sagt, was gelöscht wird und was auf diesem Smartphone bleibt.
+- Die App prüft zuerst die anderen Communitys auf diesem Smartphone. Warte dies ab.
+- Tippe deinen Namen ein, so wie der Bildschirm ihn zeigt, oder tippe **DELETE** ein.
+- Tippe auf **Delete my account** und bestätige dann die Sperrbildschirm-Prüfung deines Smartphones. Danach wird nichts mehr gefragt.
 
-In der Web-App tippe **DELETE** oder deinen Namen ein und tippe auf **Konto endgültig löschen**. Es gibt keine Sperrbildschirm-Prüfung.
+Die Web-App hat denselben Bildschirm. Sie hat keinen Sperrbildschirm zum Prüfen und löscht, sobald du auf **Delete my account** tippst.
+
+Der Bildschirm bietet auch zwei sanftere Auswege: **Sign out instead** und **Urlaubsmodus**.
 
 Dies kann nicht rückgängig gemacht werden, auch nicht mit deinen 12 Wörtern.
 
-- Du kannst dein Konto nicht löschen, solange ein Deal im Gange ist. Schließe ihn zuerst ab oder brich ihn ab.
+- Du kannst dein Konto nicht löschen, solange ein Deal im Gange ist oder eine Anfrage auf Antwort wartet. Schließe ihn zuerst ab oder brich ihn ab.
+- Du kannst dein Konto nicht löschen, solange eine Zahlung zwischen Communitys noch läuft. Versuche es erneut, wenn sie abgeschlossen ist.
 - Wenn du Bohnen besitzt, fließen sie an das Gemeingut.
 - Wenn du im Minus bist, deckt das Gemeingut die Schulden ab.
 - Wenn ein Admin dich bestätigt hatte und du Bohnen schuldest, vermerkt die Namensliste der Admins deine Schulden für 3 Jahre, und niemand kann für diesen Eintrag bestätigt werden, bis die Schulden beglichen sind. Siehe „Was die Admins sehen“.
@@ -77,8 +83,9 @@ Der Server deiner Community löscht all das oben Genannte sofort, außer einer N
 - **Wenn dies die letzte Community auf diesem Smartphone ist, in der du Mitglied bist,** werden dein Schlüssel und deine 12 Wörter ebenfalls vom Smartphone gelöscht, genau wie beim Abmelden. Schreibe deine 12 Wörter zuerst auf: Sie bringen dich in jede Community zurück, die dieses Smartphone nicht auflistet.
 - **Wenn der Schlüsseltresor von BeanPool eine Kopie deines Schlüssels aufbewahrt,** von einem verknüpften Anmeldekonto, entfernt die App diese zuerst, solange sich dein Schlüssel noch auf dem Smartphone befindet. Nur dein Schlüssel kann sie entfernen, danach könnte es also niemand mehr. Der Tresor löscht sie sofort und aus seinen Backups innerhalb von 30 Tagen.
 - Wenn der Tresor das Löschen nicht bestätigt, meldet die App dies, und dein Schlüssel bleibt vorerst auf dem Smartphone. Tippe auf **Erneut versuchen** oder auf **Trotzdem löschen**: Dein Schlüssel verlässt das Smartphone, und die Kopie im Tresor bleibt, verschlossen und an dein Anmeldekonto gebunden. Um sie später zu entfernen, brauchst du deinen Schlüssel zurück – mit deinen 12 Wörtern oder diesem Anmeldekonto – sowie eine Community, die dich als Mitglied führt: Öffne in **Kontoschutz** den Bereich **Wo dein Konto wiederhergestellt werden kann** und tippe daneben auf **Entfernen**.
-- Um BeanPool vollständig vom Smartphone zu entfernen, nutze **Abmelden (nur dieses Gerät)**.
+- Um BeanPool vollständig vom Smartphone zu entfernen, nutze **Sign out of this phone**.
 - Wenn die Community die Löschung ablehnt oder innerhalb von 20 Sekunden nicht antwortet, ändert sich auf dem Smartphone nichts. Die App meldet dies, und du kannst es erneut versuchen.
+- Kam keine klare Antwort, kann die App nicht wissen, ob dein Konto dort gelöscht wurde, und sagt **No clear answer**. Versuche es erneut: Wurde es gelöscht, schließt das den Vorgang auf dem Smartphone ab.
 
 Die Web-App speichert deinen Schlüssel im Browser für die jeweilige Webadresse jeder Community, und das Löschen entfernt ihn nur für diese Webadresse. Die Smartphone-App und die Webadressen anderer Communitys behalten ihre eigene Kopie. Wenn du die Web-App unter **Erweitert / Subsystem** auf eine andere Community ausgerichtet hast und die Community, deren Webadresse es ist, dich noch als Mitglied führt, bleibt der Schlüssel erhalten und die Web-App kehrt zu dieser Community zurück. Hat die Smartphone-App eine Kopie deines Schlüssels im Schlüsseltresor von BeanPool hinterlegt, wird diese durch das Löschen in der Web-App nicht entfernt: Entferne sie zuerst in der Smartphone-App: Öffne in **Kontoschutz** den Bereich **Wo dein Konto wiederhergestellt werden kann** und tippe daneben auf **Entfernen**.
 
@@ -89,7 +96,7 @@ Wenn die Community, auf die das Smartphone eingestellt ist, dich nicht als Mitgl
 - **Du bist hier noch kein Mitglied** in der globalen Community, der jeder beitreten kann. Dein Konto ist in Ordnung: Tippe auf **Mit diesem Konto beitreten**, um ihr mit dem Schlüssel und den 12 Wörtern beizutreten, die du bereits besitzt, oder wechsle zu einer deiner Communitys. Um eine andere Community auszuprobieren, tippe auf **Nicht diese Community? Andere Adresse eingeben**.
 - **Diese Community erkennt dich nicht** in einer Community, die Mitglieder per Einladung aufnimmt. Meistens ist die Adresse falsch oder du bist ihr noch nicht beigetreten. Wechsle zu einer deiner Communitys, gib eine andere Adresse ein und tippe auf **Erneut verbinden**, oder tippe auf **Einladung einfügen** und **Mit dieser Einladung beitreten**, falls du eine hast. Die globale Community wird ebenfalls angeboten, mit einem Hinweis, ob du ihr jetzt beitreten kannst.
 - In einer Community in einer privaten Vorschau ihr eigener Satz, **Diese Community ist in einer privaten Vorschau. Frag ihren Betreiber nach einer Einladung.**, mit einem Feld für eine Einladung von ihrem Eigentümer oder einem Admin.
-- **Dein Konto in** (Name der Community) **wurde geschlossen**, wenn du es dort gelöscht hast oder die Community dich ausgeschlossen hat. Deine anderen Communitys sind davon nicht betroffen: Wechsle zu einer von ihnen oder tritt, wo die App es anbietet, der globalen Community bei. Hat die Community dich ausgeschlossen, behält sie dein Profil weiterhin: Tippe auf **Mein Konto löschen bei** (Name der Community), um es zu löschen. Das öffnet die **Einstellungen** bei **Konto endgültig löschen**, die oben beschriebenen Schritte. Die Einstellungen sind der einzige Ort, den die App für diese Community noch öffnet; jeder andere Bildschirm führt dich auf diese Seite zurück.
+- **Dein Konto in** (Name der Community) **wurde geschlossen**, wenn du es dort gelöscht hast oder die Community dich ausgeschlossen hat. Deine anderen Communitys sind davon nicht betroffen: Wechsle zu einer von ihnen oder tritt, wo die App es anbietet, der globalen Community bei. Hat die Community dich ausgeschlossen, behält sie dein Profil weiterhin: Tippe auf **Mein Konto löschen bei** (Name der Community), um es zu löschen. Das öffnet die **Einstellungen** bei **Delete my account**, die oben beschriebenen Schritte. Die Einstellungen sind der einzige Ort, den die App für diese Community noch öffnet; jeder andere Bildschirm führt dich auf diese Seite zurück.
 
 **Erneut verbinden** und die Auswahl einer deiner Communitys fragen zuerst diese Community ab. Das Smartphone wechselt nur, wenn sie dich als Mitglied führt (oder du dich entscheidest, sie als Gast zu besuchen). Wenn nicht, ändert sich nichts: Das Smartphone bleibt bei der Community, bei der es war, deine Liste der Communitys bleibt unverändert, und die App zeigt die Seite dieser Community mit dem Hinweis, dass dein Smartphone noch dort ist, wo es war, und nichts geändert wurde.
 
@@ -97,7 +104,7 @@ Wenn eine andere Community auf diesem Smartphone dich noch führt oder nicht err
 
 ### Wenn deine Community dich ausgeschlossen hat
 
-Wenn eine Community ein Mitglied ausschließt, behält sie dessen Profil, damit eine Abstimmung es zurückholen kann. Du kannst dein Konto dennoch löschen. In der Smartphone-App enthält die Seite mit dem Hinweis, dass dein Konto dort geschlossen wurde, die Option **Mein Konto löschen bei** (Name der Community), was **Konto endgültig löschen** in den **Einstellungen** öffnet: die oben beschriebenen Schritte. Anschließend:
+Wenn eine Community ein Mitglied ausschließt, behält sie dessen Profil, damit eine Abstimmung es zurückholen kann. Du kannst dein Konto dennoch löschen. In der Smartphone-App enthält die Seite mit dem Hinweis, dass dein Konto dort geschlossen wurde, die Option **Mein Konto löschen bei** (Name der Community), was **Delete my account** in den **Einstellungen** öffnet: die oben beschriebenen Schritte. Anschließend:
 
 - Dein Name, Foto, Biografie, Kontaktdaten, Freunde und Anmelde-Wiederherstellungskopien werden gelöscht, ebenso die Texte, Fotos und Orte deiner Beiträge, mit Ausnahme deiner Umfragen.
 - Jede von dir geschriebene Nachricht zeigt **Diese Nachricht wurde gelöscht**, und die von dir gesendeten Fotos werden gelöscht.

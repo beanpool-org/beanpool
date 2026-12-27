@@ -20,7 +20,7 @@ function Harness() {
     const [ready, setReady] = useState(lang === 'en');
     useEffect(() => { if (lang !== 'en') void showLanguage(lang as UiLang).then(() => setReady(true)); }, []);
     if (!ready) return null;
-    return <div data-ready="1"><ChatTabPage identity={ME} /></div>;
+    return <div data-ready="1"><ChatTabPage identity={ME} {...(new URLSearchParams(window.location.search).has('people') ? { onPeople: () => {} } : {})} /></div>;
 }
 
 createRoot(document.getElementById('root')!).render(<Harness />);

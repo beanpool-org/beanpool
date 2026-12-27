@@ -3,7 +3,7 @@ slug: getting-help
 title: Hilfe erhalten
 summary: Wo du nachsehen kannst, wenn du nicht weiterkommst, und wen du fragen kannst.
 related: the-bean, reporting, faq, blocking, the-top-bar
-source-hash: 2a475cab42cf4dfd
+source-hash: 1697e0a9744f3f7c
 ---
 
 ## Nachschlagen
@@ -11,7 +11,7 @@ source-hash: 2a475cab42cf4dfd
 - **Das ? am oberen Rand:** Tippe auf jedem Tab auf **?** für einen kurzen Hinweis zu dem Bildschirm, auf dem du dich befindest. Von dort aus öffnet **Leitfadenseite lesen** die passende Seite, **Im Leitfaden suchen** öffnet die Suche dieses Leitfadens und **Tour erneut machen** führt dich noch einmal durch die Tabs.
 - **Dieser Leitfaden:** Durchsuche ihn nach einem Wort wie „Geschenk“ oder „Foto“.
 - **Die ⓘ-Schaltflächen:** Viele Bildschirme haben ein kleines ⓘ. Tippe darauf für eine kurze Erklärung dieses Bildschirms. Das Buch enthält mehrere davon.
-- **Der Preisleitfaden:** Auf dem Smartphone in den **Einstellungen** unter **Gemeinschafts-Preisleitfaden** tippe auf **500+ Objektschätzungen durchsuchen**, um zu sehen, was Dinge üblicherweise in Bohnen kosten. In der Web-App tippe auf **💡 Preisleitfaden** im Markt. Auf dem Smartphone ist er nur dort vorhanden, wo deine Community Bohnen nutzt; die Web-App blendet ihn in der globalen Community aus.
+- **Der Preisleitfaden:** Auf dem Smartphone in den **Einstellungen** unter **Gemeinschafts-Preisleitfaden** tippe auf **500+ Objektschätzungen durchsuchen**, um zu sehen, was Dinge üblicherweise in Bohnen kosten. In der Web-App tippe im Markt auf **Mehr** und dann auf **Preisleitfaden**. Auf dem Smartphone ist er nur dort vorhanden, wo deine Community Bohnen nutzt; die Web-App blendet ihn in der globalen Community aus.
 
 ## Eine Person fragen
 

@@ -3,7 +3,7 @@ slug: when-a-deal-goes-wrong
 title: Wenn ein Deal scheitert
 summary: Einen Deal abbrechen und was passiert, wenn ihr euch nicht einig werdet.
 related: a-deal-step-by-step, standing-deals, getting-help, reporting, rules
-source-hash: 61847c0e30c0aca7
+source-hash: cb682ba6f8ef21da
 ---
 
 ## Zuerst miteinander sprechen
@@ -13,10 +13,10 @@ Die meisten Probleme sind ein Missverständnis. Tippe beim Beitrag auf **Nachric
 ## Abbrechen
 
 - **Bevor Einigkeit besteht:** Die anfragende Person tippt auf **Anfrage zurückziehen**. Die Person, die ein Gesuch eingestellt hat, tippt auf **Ablehnen**, dann auf **Ablehnen** und kann eine kurze Nachricht hinzufügen. Eine Anfrage, die niemand beantwortet, endet nach 7 Tagen automatisch.
-- **Während die Bohnen verwahrt werden:** Jeder von euch beiden kann auf **Treuhand-Halten abbrechen** und dann auf **Ja, abbrechen** tippen. Alle verwahrten Bohnen gehen an die zahlende Person zurück und der Beitrag erscheint wieder im Markt. Die andere Person wird benachrichtigt.
+- **Während die Bohnen verwahrt werden:** Jeder von euch beiden kann auf **Deal abbrechen** tippen und dann bestätigen. Eine ältere Telefon-App sagt **Treuhand-Halten abbrechen** und dann **Ja, abbrechen**. Alle verwahrten Bohnen gehen an die zahlende Person zurück und der Beitrag erscheint wieder im Markt. Die andere Person wird benachrichtigt.
 - **Eine Dauervereinbarung:** Hier wird nichts verwahrt, also gibt es kein Treuhand-Halten, das abgebrochen werden könnte. Jeder von euch beiden kann jederzeit auf **Stopp…** und dann auf **Stoppen** tippen (**OK** in der Web-App). Die bereits bezahlte Woche oder der bereits bezahlte Monat bleibt bezahlt, und es wird nichts mehr abgebucht. Konnte die nächste Zahlung nicht geleistet werden, heißt die Schaltfläche **Stopp jetzt**, und die Vereinbarung endet sofort, ohne dass über die App etwas geschuldet wird. Siehe „Dauervereinbarungen“.
 
-In der Web-App heißt **Anfrage zurückziehen** **Angebot zurückziehen**, und **Ablehnen** lehnt sofort und ohne Nachricht ab. Um dort einen Deal mit verwahrten Bohnen abzusagen, tippe auf **Einbehalt aufheben** und dann auf **OK**.
+In der Web-App heißt **Anfrage zurückziehen** **Angebot zurückziehen**, und **Ablehnen** lehnt sofort und ohne Nachricht ab. Um dort einen Deal mit verwahrten Bohnen abzusagen, tippe auf **Deal abbrechen** und dann auf **OK**.
 
 Jede der beiden Personen kann vor der Freigabe der Bohnen jederzeit allein abbrechen. Das schließt auch die Zeit nach getaner Arbeit ein. Wenn dir das passiert, sprich mit der anderen Person und wende dich anschließend an die Admins deiner Community.
 

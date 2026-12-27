@@ -4,7 +4,7 @@ title: Messaggi
 summary: Avvia una chat, invia messaggi e foto, rispondi, invia reazioni, modifica, elimina, silenzia e gestisci la privacy.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Le tue chat. Le chat individuali sono protette da crittografia end-to-end. Tocca una chat per aprirla.
-source-hash: 09dfbf2ab7785329
+source-hash: 30521e9533523f53
 ---
 
 ## Le tue chat
@@ -23,7 +23,9 @@ Le chat che appartengono a un gruppo, a un'impresa o a un evento si trovano sott
 - Sul telefono, una chat con uno scambio che richiede il tuo intervento ha sotto il nome la stessa etichetta della web app (vedi sotto): **Azioni richieste (2)**, oppure **Sblocca fagioli (2)** quando ognuno di essi riguarda fagioli tuoi da sbloccare. Una chat in cui hai solo uno scambio concluso da valutare riporta **Recensione necessaria**.
 - Sul telefono, se ci sono messaggi non letti in attesa in un'altra comunità che hai sul telefono, una riga in cima a **Chat** li mostra (ad esempio "3 nuovi messaggi in Castlemaine · Passa"). Toccala per passare alla **Chat** di quella comunità. I messaggi della chat di un evento lì non sono in quella riga: si trovano nella riga dell'evento stesso, sotto **Gruppi**. Il conteggio compare anche nel pannello BeanPool, accanto a quella comunità.
 
-Nella web app questa è la scheda **Chat**. Elenca tutte le tue chat, comprese quelle dei gruppi e degli eventi, con **Tutti**, **Transazioni**, **Diretto** e **Gruppi** in alto, e non ha ricerca né filtri. Una chat con uno scambio che richiede il tuo intervento ha un'etichetta sotto il nome, **Azioni richieste (2)**, oppure **Sblocca fagioli (2)** quando ognuno di essi riguarda fagioli tuoi da sbloccare. Conta solo gli scambi in cui il prossimo passo spetta a te: fagioli tuoi custoditi al sicuro, o una richiesta sul tuo annuncio in attesa della tua risposta. Uno scambio in cui sei tu a ricevere il pagamento non aggiunge nulla al conteggio. Una chat con uno scambio concluso che non hai valutato riporta anche **Azione richiesta: valuta il partner**.
+Nella web app questa è la scheda **Chat**, con **Messaggi** e **Gruppi** in alto, come sul telefono. **Messaggi** ha una sola riga di strumenti: **Cerca**, il pulsante filtro (le stesse scelte del telefono), **Contatti** (o **Importa contatti**) e **Nuovo messaggio**.
+
+Ogni chat mostra l'ora dell'ultimo messaggio e quanti non ne hai letti. Sotto il nome dice com'era l'ultimo messaggio, come **📷 Foto**, **🎤 Messaggio vocale** o **Messaggio**; le parole stanno nella chat. Una chat con uno scambio che richiede il tuo intervento dice invece lì **Azioni richieste (2)**, oppure **Sblocca fagioli (2)** quando ognuno di essi riguarda fagioli tuoi da sbloccare. Conta solo gli scambi in cui il prossimo passo spetta a te: fagioli tuoi trattenuti in garanzia, o una richiesta sul tuo annuncio in attesa della tua risposta. Uno scambio in cui sei tu a ricevere il pagamento non aggiunge nulla al conteggio. Se non c'è un passo del genere, una chat con uno scambio concluso che non hai valutato dice **Azione richiesta: valuta il partner**.
 
 In cima a una chat con una persona, toccando il suo nome si apre il suo profilo (la pagina dell'impresa, per un'impresa), sul telefono e sul web.
 
@@ -38,7 +40,7 @@ Quando tu e l'altra persona avete uno scambio, questo è fissato sopra i messagg
 
 Sul telefono, una chat con qualcuno di un'altra comunità di cui fai parte sul telefono mostra anche gli scambi che hai lì, una volta che quella comunità ha risposto in merito. **Sblocca**, **Annulla**, **⭐ Recensisci** e **Ferma** di un accordo ricorrente avvengono tutti in quella comunità: il tuo telefono resta dov'è, e nulla viene inviato alla comunità in cui ti trovi. Per aprire l'annuncio, o per rispondere a qualcuno che ha chiesto il tuo, tocca la scheda, oppure **Apri** con il nome di quella comunità: il tuo telefono passa lì.
 
-Quando paghi un solo scambio nella chat, questo si trova nella barra sopra i messaggi invece che in una scheda: **⚠️ Serve un'azione: sblocca i fagioli** con **Sblocca** e **Annulla** sul telefono, **🔒 Vincolo fiduciario** con **✅ Sblocca fagioli** e **Annulla** nella web app. Se ne stai pagando diversi, la barra mostra il più recente e le schede mostrano gli altri.
+Quando paghi un solo scambio nella chat, questo si trova nella barra sopra i messaggi invece che in una scheda: **⚠️ Serve un'azione: sblocca i fagioli** con **Sblocca** e **Annulla** sul telefono, una riga come **🤝 45 fagioli in garanzia** con **✅ Sblocca fagioli** e **Annulla** nella web app. Se ne stai pagando diversi, la barra mostra il più recente e le schede mostrano gli altri.
 
 ## Avviare una chat
 
@@ -47,7 +49,7 @@ Quando paghi un solo scambio nella chat, questo si trova nella barra sopra i mes
 - Dall'elenco dei membri: **Chat**, poi **Persone**, e tocca 💬 accanto al nome di un membro in **Comunità** o **Amici**.
 - Da un annuncio: tocca **Messaggio** e il nome della persona.
 
-Nella web app, usa **Invia messaggio** sul suo profilo, 💬 sulla sua riga sotto **Persone**, **✉️ Nuovo messaggio diretto**, oppure il pulsante **💬 Messaggio** su un annuncio.
+Nella web app, usa **Invia messaggio** sul suo profilo, 💬 sulla sua riga sotto **Chat**, poi **Persone**, il pulsante **Nuovo messaggio** in **Chat** (la matita), oppure il pulsante **💬 Messaggio** su un annuncio.
 
 ## Inviare
 
@@ -66,14 +68,15 @@ Usa questi pulsanti invece di riscrivere il messaggio: se è davvero arrivato al
 
 ## Rispondi, reagisci, modifica, elimina
 
-Sul telefono, tocca un messaggio. Piccoli pulsanti rotondi compaiono accanto ad esso:
+Sul telefono, tocca un messaggio, o tienilo premuto. Dal basso si apre un menu: la riga che hai scelto, sette emoji, poi queste voci, ciascuna solo dove si applica:
 
 - **Rispondi** lo cita sopra ciò che scriverai successivamente. Tocca la citazione in un messaggio inviato per tornare a ciò a cui risponde.
-- **Reagisci** apre sette emoji. Toccane una per aggiungerla, toccala di nuovo per ritirarla. Una sola reazione a testa; toccarne una diversa la sostituisce. Le reazioni compaiono come un piccolo distintivo sotto il messaggio.
+- **Le emoji** reagiscono al messaggio. Toccane una per aggiungerla, tocca di nuovo la stessa per ritirarla. Una sola reazione a testa; toccarne una diversa la sostituisce. Le reazioni compaiono come un piccolo distintivo sotto il messaggio.
+- **Copia** mette le parole del messaggio negli appunti.
 - **Modifica**, sui tuoi messaggi, per 15 minuti dopo l'invio. Il messaggio mostra poi **modificato**. Le foto non possono essere modificate.
 - **Elimina**, sui tuoi messaggi, in qualsiasi momento: non c'è limite di tempo. Chiede **Eliminare per tutti?** una sola volta. Il messaggio riporta poi **Questo messaggio è stato eliminato** per entrambi, e nessuno può reagire o rispondere ad esso.
 
-Gli stessi pulsanti sono presenti nella chat di un gruppo. Vedi "Gruppi".
+Lo stesso menu è nella chat di un gruppo. Vedi "Gruppi". Tocca fuori, o usa il tasto **Indietro** del telefono, per chiuderlo.
 
 Entrambe le app hanno **Rispondi**, **Reagisci**, **Modifica** ed **Elimina** (nella web app sono piccole parole su ciascun messaggio).
 
@@ -109,7 +112,7 @@ Tocca **⋯** in alto a destra (**⋮** nella chat di un gruppo), poi **Silenzia
 
 ## Bloccare qualcuno da una chat
 
-Tocca il suo nome in cima alla chat per aprire il suo profilo (la pagina dell'impresa, per un'impresa), sul telefono e sul web. Tocca **Blocca**, poi conferma: **Blocca utente** nell'app per telefono (**Blocca** sulla pagina di un'impresa), **OK** nella web app. Nella web app puoi anche toccare **Blocca** in cima alla chat, poi **OK**. Vedi "Bloccare qualcuno".
+Tocca il suo nome in cima alla chat per aprire il suo profilo (la pagina dell'impresa, per un'impresa), sul telefono e sul web. Sul profilo di una persona, **Blocca** è sotto **⋯** (una versione più vecchia dell'app per telefono mostra **Blocca** sulla pagina). Poi conferma con **Blocca**. Una versione più vecchia dell'app per telefono dice **Blocca utente**. Nella web app puoi anche toccare **Blocca** in cima alla chat. Vedi "Bloccare qualcuno".
 
 ## Richieste di messaggio
 

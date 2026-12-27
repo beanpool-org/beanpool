@@ -3443,11 +3443,11 @@
     "other": "பருவத்திற்காக இடைநிறுத்தப்பட்டது. கடன் {n} பயறுகளாக நிறுத்தி வைக்கப்பட்டுள்ளது."
   },
   "Listings are paused and cannot be bought right now.": "பதிவுகள் இடைநிறுத்தப்பட்டுள்ளன, இப்போது வாங்க முடியாது.",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "முடித்துக்கொள்வது {amount} பயறுகளைப் பொதுவுக்குத் திருப்பி அளிக்கிறது, {n} பங்களிப்பாளரை விடுவிக்கிறது, {name}-ஐ நிரந்தரமாக மூடுகிறது. அடுத்த 7 நாட்களுக்கு எந்தவொரு பங்களிப்பாளரும் இதை நிறுத்தலாம்.",
     "other": "முடித்துக்கொள்வது {amount} பயறுகளைப் பொதுவுக்குத் திருப்பி அளிக்கிறது, {n} பங்களிப்பாளர்களை விடுவிக்கிறது, {name}-ஐ நிரந்தரமாக மூடுகிறது. அடுத்த 7 நாட்களுக்கு எந்தவொரு பங்களிப்பாளரும் இதை நிறுத்தலாம்."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "முடித்துக்கொள்வது {amount} பயறுகளைப் பொதுவுக்குத் திருப்பி அளிக்கிறது, {n} பொறுப்பாளரை விடுவிக்கிறது, {name}-ஐ நிரந்தரமாக மூடுகிறது. அடுத்த 7 நாட்களுக்கு எந்தவொரு பொறுப்பாளரும் இதை நிறுத்தலாம்.",
     "other": "முடித்துக்கொள்வது {amount} பயறுகளைப் பொதுவுக்குத் திருப்பி அளிக்கிறது, {n} பொறுப்பாளர்களை விடுவிக்கிறது, {name}-ஐ நிரந்தரமாக மூடுகிறது. அடுத்த 7 நாட்களுக்கு எந்தவொரு பொறுப்பாளரும் இதை நிறுத்தலாம்."
   },
@@ -3455,11 +3455,11 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "பற்றாக்குறையில் உள்ள ஒரு கூட்டு முயற்சியை ({amount} 🫘) முடித்துக்கொள்ள முடியாது. முதலில் கடன் தீர்க்கப்பட வேண்டும் அல்லது தள்ளுபடி செய்யப்பட வேண்டும்.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "முடித்துக்கொள்ளும் செயல்முறையை ரத்து செய்வது {name}-ஐ உடனடியாகச் செயலில் உள்ள நிலைக்கு மீட்டமைக்கிறது. பங்களிப்பாளர்கள் நியமிக்கப்பட்ட நிலையிலேயே தொடர்வார்கள் மற்றும் பதிவுகள் மீண்டும் தொடங்கலாம்.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "முடித்துக்கொள்ளும் செயல்முறையை ரத்து செய்வது {name}-ஐ உடனடியாகச் செயலில் உள்ள நிலைக்கு மீட்டமைக்கிறது. பொறுப்பாளர்கள் நியமிக்கப்பட்ட நிலையிலேயே தொடர்வார்கள் மற்றும் பதிவுகள் மீண்டும் தொடங்கலாம்.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "7 நாள் சலுகைக் காலம் முடிவடைந்துவிட்டது. இறுதி செய்வது {n} பயறைப் பொதுவுக்கு மாற்றுகிறது, அனைத்துப் பங்களிப்பாளர்களையும் விடுவிக்கிறது மற்றும் {name}-ஐ நிரந்தரமாக மூடுகிறது.",
     "other": "7 நாள் சலுகைக் காலம் முடிவடைந்துவிட்டது. இறுதி செய்வது {n} பயறுகளைப் பொதுவுக்கு மாற்றுகிறது, அனைத்துப் பங்களிப்பாளர்களையும் விடுவிக்கிறது மற்றும் {name}-ஐ நிரந்தரமாக மூடுகிறது."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "7 நாள் சலுகைக் காலம் முடிவடைந்துவிட்டது. இறுதி செய்வது {n} பயறைப் பொதுவுக்கு மாற்றுகிறது, அனைத்துப் பொறுப்பாளர்களையும் விடுவிக்கிறது மற்றும் {name}-ஐ நிரந்தரமாக மூடுகிறது.",
     "other": "7 நாள் சலுகைக் காலம் முடிவடைந்துவிட்டது. இறுதி செய்வது {n} பயறுகளைப் பொதுவுக்கு மாற்றுகிறது, அனைத்துப் பொறுப்பாளர்களையும் விடுவிக்கிறது மற்றும் {name}-ஐ நிரந்தரமாக மூடுகிறது."
   },
@@ -6110,7 +6110,10 @@
   "{zone} (chosen)": "{zone} (தேர்ந்தெடுக்கப்பட்டது)",
   "…more\u0004shows the rest of a long message": "…மேலும்",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ பயறுகள் அணைக்கப்பட்டுள்ளதால், இங்கே உங்களால் வர்த்தகத்தை முடிக்க முடியாது, எனவே முன்மொழிய முடியாது. முனை நிர்வாகிகளால் முடியும்.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ நீங்கள் இதை {date} அன்று எடுத்துக்கொண்டீர்கள் · {n} பயறுகள் நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளன",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ நீங்கள் இதை {date} அன்று எடுத்துக்கொண்டீர்கள் · {n} பயறு நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளது",
+    "other": "✅ நீங்கள் இதை {date} அன்று எடுத்துக்கொண்டீர்கள் · {n} பயறுகள் நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளன"
+  },
   "✅ You took this up on {date}": "✅ நீங்கள் இதை {date} அன்று எடுத்துக்கொண்டீர்கள்",
   "👥 Your community's admins": "👥 உங்கள் சமூகத்தின் நிர்வாகிகள்",
   "💻 Scan from a browser": "💻 உலாவியிலிருந்து ஸ்கேன் செய்யவும்",

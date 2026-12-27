@@ -776,11 +776,17 @@
   "Your first week": "உங்கள் முதல் வாரம்",
   "🤝 IN TRUST": "🤝 நம்பிக்கையில்",
   "✋ ASKED": "✋ கேட்கப்பட்டது",
-  "{name} · {n} Beans held · since {date}": "{name} · {n} பயறுகள் வைக்கப்பட்டுள்ளன · {date} முதல்",
+  "{name} · {n} Bean held · since {date}|{name} · {n} Beans held · since {date}": {
+    "one": "{name} · {n} பயறு வைக்கப்பட்டுள்ளது · {date} முதல்",
+    "other": "{name} · {n} பயறுகள் வைக்கப்பட்டுள்ளன · {date} முதல்"
+  },
   "{name} · no Beans held · since {date}": "{name} · பயறுகள் எதுவும் வைக்கப்படவில்லை · {date} முதல்",
   "Deals under way: {n}": "நடக்கும் பரிவர்த்தனைகள்: {n}",
   "You act for {name} here.": "இங்கே நீங்கள் {name} சார்பாக செயல்படுகிறீர்கள்.",
-  "You're helping with this · {n} Beans held for you": "நீங்கள் இதில் உதவுகிறீர்கள் · உங்களுக்காக {n} பயறுகள் வைக்கப்பட்டுள்ளன",
+  "You're helping with this · {n} Bean held for you|You're helping with this · {n} Beans held for you": {
+    "one": "நீங்கள் இதில் உதவுகிறீர்கள் · உங்களுக்காக {n} பயறு வைக்கப்பட்டுள்ளது",
+    "other": "நீங்கள் இதில் உதவுகிறீர்கள் · உங்களுக்காக {n} பயறுகள் வைக்கப்பட்டுள்ளன"
+  },
   "You're helping with this · no Beans held": "நீங்கள் இதில் உதவுகிறீர்கள் · பயறுகள் எதுவும் வைக்கப்படவில்லை",
   "You offered to help · waiting on {name}": "நீங்கள் உதவ முன்வந்தீர்கள் · {name}-க்காக காத்திருக்கிறது",
   "You asked to borrow it · nothing is held until {name} says yes": "நீங்கள் இதை இரவல் கேட்டீர்கள் · {name} ஒப்புக்கொள்ளும் வரை எதுவும் வைக்கப்படாது",
@@ -3252,7 +3258,10 @@
     "other": "கிலோ {price} பயறுகள் வீதம் {n} கிலோவுக்கு {total} பயறுகள் ஆகும்."
   },
   "Buy for {enterprise}": "{enterprise}-க்காக வாங்கு",
-  "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": "“{title}” {count} எண்ணிக்கைக்காக {stall}, {seller}-க்கு {n} பயறுகள் செலுத்துகிறது. {seller}-க்கு {net} பயறுகள் கிடைக்கும்; {fee} பயறுகள் பொது நிதிக்குச் செல்லும். BeanPool பயறுகளை மட்டுமே நகர்த்துகிறது. எந்தப் பணப் பரிமாற்றமும் உங்களுக்கும் வாங்குபவருக்கும் இடையிலானது.",
+  "{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Bean goes to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.|{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": {
+    "one": "“{title}” {count} எண்ணிக்கைக்காக {stall}, {seller}-க்கு {total} செலுத்துகிறது. {seller}-க்கு {net} கிடைக்கும்; {fee} பயறு பொது நிதிக்குச் செல்லும். BeanPool பயறுகளை மட்டுமே நகர்த்துகிறது. எந்தப் பணப் பரிமாற்றமும் உங்களுக்கும் வாங்குபவருக்கும் இடையிலானது.",
+    "other": "“{title}” {count} எண்ணிக்கைக்காக {stall}, {seller}-க்கு {total} செலுத்துகிறது. {seller}-க்கு {net} கிடைக்கும்; {fee} பயறுகள் பொது நிதிக்குச் செல்லும். BeanPool பயறுகளை மட்டுமே நகர்த்துகிறது. எந்தப் பணப் பரிமாற்றமும் உங்களுக்கும் வாங்குபவருக்கும் இடையிலானது."
+  },
   "An enterprise can take up only an Offer priced for each one.": "ஒரு கூட்டு முயற்சி ஒவ்வொன்றுக்கும் விலை நிர்ணயிக்கப்பட்ட சலுகையை மட்டுமே எடுத்துக்கொள்ள முடியும்.",
   "That sale was cancelled, so nothing more was paid.": "அந்த விற்பனை ரத்து செய்யப்பட்டது, எனவே கூடுதலாக எதுவும் செலுத்தப்படவில்லை.",
   "This Offer is no longer on the board, so nothing was paid.": "இந்தச் சலுகை இனி பலகையில் இல்லை, எனவே எதுவும் செலுத்தப்படவில்லை.",
@@ -3392,7 +3401,10 @@
   "Clear": "அழி",
   "Back": "பின்செல்",
   "Pay now": "இப்போதே செலுத்து",
-  "This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand.": "இது {seller}-க்கு உடனடியாகச் செலுத்துகிறது: அவர்களுக்கு {net} பயறுகள் கிடைக்கும், {fee} பயறுகள் பொது நிதிக்குச் செல்லும், எனவே பொருட்கள் கையில் இருக்கும்போது மட்டுமே இதைப் பயன்படுத்தவும்.",
+  "This pays {seller} straight away: they get {net} and {fee} Bean goes to the Commons, so use it only with the goods in hand.|This pays {seller} straight away: they get {net} and {fee} Beans go to the Commons, so use it only with the goods in hand.": {
+    "one": "இது {seller}-க்கு உடனடியாகச் செலுத்துகிறது: அவர்களுக்கு {net} கிடைக்கும், {fee} பயறு பொது நிதிக்குச் செல்லும், எனவே பொருட்கள் கையில் இருக்கும்போது மட்டுமே இதைப் பயன்படுத்தவும்.",
+    "other": "இது {seller}-க்கு உடனடியாகச் செலுத்துகிறது: அவர்களுக்கு {net} கிடைக்கும், {fee} பயறுகள் பொது நிதிக்குச் செல்லும், எனவே பொருட்கள் கையில் இருக்கும்போது மட்டுமே இதைப் பயன்படுத்தவும்."
+  },
   "Pay now is only for an Offer priced for each one. Take this one up and release it once you have what you paid for.": "இப்போதே செலுத்து என்பது ஒவ்வொன்றுக்கும் விலை நிர்ணயிக்கப்பட்ட சலுகைக்கு மட்டுமே. இதை எடுத்துக்கொண்டு, நீங்கள் செலுத்தியதற்கான பொருளைப் பெற்ற பிறகு விடுவிக்கவும்.",
   "You already have a deal under way on this Offer. Release it from Your deals once you have what you paid for.": "இந்தச் சலுகையில் உங்களுக்கு ஏற்கெனவே ஓர் ஒப்பந்தம் நடந்துகொண்டிருக்கிறது. நீங்கள் செலுத்தியதற்கான பொருளைப் பெற்ற பிறகு உங்கள் ஒப்பந்தங்களிலிருந்து அதை விடுவிக்கவும்.",
   "Pay now didn’t go through, so nothing was paid.": "இப்போதே செலுத்து வேலை செய்யவில்லை, எனவே எதுவும் செலுத்தப்படவில்லை.",

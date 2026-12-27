@@ -4,7 +4,7 @@ title: Im Markt stöbern
 summary: Angebote und Gesuche über Suche, Filter und Entfernung finden.
 related: home, posting, a-deal-step-by-step, near-you, trust-badges, beans-and-the-global-community
 help: Angebote und Gesuche aus deiner Nähe. Suchen, nach Kategorie oder Distanz filtern, oder mit + BEITRAG ERSTELLEN inserieren.
-source-hash: de9d50b34370980b
+source-hash: 63686394e17ff34a
 ---
 
 ## Der Tab „Markt“
@@ -18,7 +18,7 @@ Tippe in der Tab-Leiste auf **Markt**. Du siehst, was die Menschen in deiner Com
 - **Eine Zeile zeigt, wo du aufgehört hast.** **Neu seit deinem letzten Besuch** steht über dem ersten Beitrag, der schon gelistet war, als du den Markt zuletzt auf diesem Smartphone oder in diesem Browser verlassen hast; beim ersten Mal, wenn nichts Neueres da ist und während du suchst oder filterst, erscheint sie nicht, und das Raster auf dem Smartphone zeigt sie nicht.
 - **Ein Beitrag, den ein Eigentümer angepinnt hat,** steht ganz oben, unter **Angepinnt**, egal wie alt er ist.
 
-In der Listen- und Kompaktansicht siehst du die Tagesüberschriften. Das Raster zeigt dieselbe Reihenfolge ohne sie. Auf dem Smartphone öffnet sich der Markt als Liste, in der Web-App als Karten. **Für dich** behält seine eigene Reihenfolge bei. Unter **Veranstaltungen** steht die zeitnächste zuerst, mit **Heute**, **Dieses Wochenende** und **Nächste 7 Tage**. Eine Suche zeigt die Beiträge, die am besten zu deinen Wörtern passen. Ziehe die Liste auf dem Smartphone nach unten, um sie zu aktualisieren.
+In der Listen- und Kompaktansicht siehst du die Tagesüberschriften. Das Raster zeigt dieselbe Reihenfolge ohne sie. Der Markt öffnet sich auf dem Smartphone als Liste, in der Web-App in einem kleinen Fenster auch; in einem breiteren Fenster öffnet ihn die Web-App als Karten. Hast du eine andere Ansicht gewählt, bleibt sie. **Für dich** behält seine eigene Reihenfolge bei. Unter **Veranstaltungen** steht die zeitnächste zuerst, mit **Heute**, **Dieses Wochenende** und **Nächste 7 Tage**. Eine Suche zeigt die Beiträge, die am besten zu deinen Wörtern passen. Ziehe die Liste auf dem Smartphone nach unten, um sie zu aktualisieren.
 
 In der globalen Community zeigt der Markt die neuesten Beiträge im Umkreis von 250 km um deine Gegend (der ungefähre Ort, den du der Community beim Beitritt oder in den **Einstellungen** angibst), jeden Beitrag mit seiner Entfernung. Eine Zeile über der Liste sagt das: **Neueste im Umkreis von 250 km um deine Gegend.** Auf dem Smartphone und in der Web-App ist es gleich, und auf dem Smartphone musst du der App nicht erlauben, deinen Standort zu verwenden. Mit einer **Entfernung** zeigen beide Apps die neuesten darin. In der Web-App steht in der Zeile dann **Neueste im Umkreis von 5 km um den gewählten Ort.**, und jeder Beitrag zeigt seine Entfernung. In der Web-App hat die Zeile bei Anzeige nach Gegend **Überall anzeigen** für die neuesten von überall her. Bei gesetzter **Entfernung** öffne **Entfernung** und tippe auf **Zurücksetzen**, um zu deiner Gegend zurückzukehren, und tippe dann auf **Überall anzeigen**. Wenn weniger als 8 in deiner Nähe sind, kommen die neuesten von anderswo darunter, unter **Neuestes von anderswo**, auf dem Smartphone und in der Web-App. Das geschieht nicht, wenn du eine **Entfernung** gewählt oder eine Suche eingetippt hast oder **Veranstaltungen** ansiehst. Siehe „Dinge in der Nähe finden“.
 
@@ -44,16 +44,33 @@ Die Zeile der Schaltflächen unter der Suche bestimmt, was du siehst:
 
 Die zweite Zeile grenzt die Auswahl weiter ein. Auf dem Smartphone:
 
-- **Alle Kategorien:** Wähle eine einzelne Kategorie, wie Essen, Werkzeuge oder Garten.
+- **Kategorie:** Wähle eine einzelne Kategorie, wie Essen, Werkzeuge oder Garten.
 - **Entfernung:** Nur Beiträge im Umkreis eines bestimmten Punktes. Siehe „Dinge in der Nähe finden“.
-- **Vertrauen:** Nur Beiträge von Mitgliedern, die noch nicht gehandelt haben (**Gründer**), von neuen Mitgliedern (**Neulinge**) oder von Mitgliedern mit mindestens einem bestimmten Vertrauensabzeichen.
+- **Mehr:** die übrigen Filter.
+
+Solange einige der Filter unter **Mehr** aktiv sind, sagt die Schaltfläche, wie viele, zum Beispiel **Mehr · 2**. **Mehr** enthält:
+
 - **Nur Bohnen:** Blendet Beiträge aus, die zusätzlich etwas Bargeld verlangen.
+- **Neue Mitglieder:** nur Beiträge von Mitgliedern, die noch nicht gehandelt haben.
+- **Alle und meine Gruppen** oder eine deiner Gruppen, falls du welchen angehörst.
+- **Preisleitfaden:** was Dinge hier üblicherweise kosten.
 
-In der Web-App lauten die Schaltflächen **Kategorie**, **Entfernung**, **🌱 Neue Mitglieder** (Mitglieder, die noch nicht gehandelt haben) und **🫘 Nur Bohnen**. Einen Vertrauensfilter gibt es dort nicht.
+Unter **Umfragen** besteht die zweite Zeile aus **Entfernung** und **Mehr**. Unter **Veranstaltungen** sind es die Datumsschaltflächen und der Kalender, mit **Mehr**, wenn du einer Gruppe angehörst.
 
-Wenn du Gruppen angehörst, erscheint zudem eine Zeile mit Gruppenschaltflächen. **Alle Gruppen & Öffentlich** zeigt alles; die Schaltfläche einer Gruppe zeigt nur Beiträge für diese Gruppe. In der Web-App befinden sich die Gruppen in einem Dropdown-Menü anstelle einer Zeile.
+Die globale Community hat keine Bohnen, daher gibt es dort weder **Neue Mitglieder** noch **Nur Bohnen** oder **Preisleitfaden**, weder auf dem Smartphone noch in der Web-App. Auf dem Smartphone enthält **Mehr** dort nur deine Gruppen und ist nur da, wenn du einer angehörst.
 
-Wenn auf dem Smartphone nichts passt, tippe auf **Alle Filter zurücksetzen**. In der Web-App meldet eine leere Liste **Keine Einträge gefunden**, und eine solche Schaltfläche gibt es dort nicht.
+Das Smartphone merkt sich deine Entfernung, **Nur Bohnen** und das Aussehen der Liste. Solange ein Filter aktiv ist, stehen **Filter aktiv** und **Löschen** über dem ersten Beitrag.
+
+In der Web-App hat die zweite Zeile **Kategorie**, **Entfernung** und **Mehr**. **Kategorie** öffnet die Bilder unter der Zeile: Tippe auf eines oder auf **Alle** für alle Kategorien. **Mehr** enthält den Rest, und jede Wahl gilt sofort:
+
+- **Nur Bohnen:** Blendet Einträge aus, die auch Bargeld brauchen.
+- **Neue Mitglieder:** nur Beiträge von Personen, die noch auf ihren ersten Handel warten.
+- **Alle und meine Gruppen**, falls du einer Gruppe angehörst: Tippe darauf, um eine Gruppe zu wählen.
+- **Preisleitfaden:** was Dinge üblicherweise kosten.
+
+Einen Vertrauensfilter gibt es in der Web-App nicht. Ein **›** am Ende einer Zeile bedeutet, dass es mehr gibt: Schiebe die Zeile zur Seite.
+
+Wenn auf dem Smartphone nichts passt, tippe auf **Alle Filter zurücksetzen**. In der Web-App meldet eine leere Liste **Keine Einträge gefunden**, mit **Filter zurücksetzen** darunter. Solange eine Kategorie, eine Entfernung oder etwas unter **Mehr** aktiv ist und es Beiträge zu sehen gibt, sagt die Web-App über dem ersten **Filter aktiv**: Tippe daneben auf **Löschen**, um sie auszuschalten.
 
 Wenn du auf dem Smartphone nach unten gescrollt hast und eine Suche oder ein Filter aktiv ist, zeigt ein kleiner Chip oben an, worum es sich handelt. Tippe auf den Chip, um ihn zu ändern. Tippe auf das **✕** darauf, um die Suche und alle Filter zurückzusetzen.
 
@@ -77,11 +94,11 @@ Tippe auf einen Beitrag, um ihn zu öffnen. Es gibt keine eigene Schaltfläche A
 - **Nachricht** und der Name der Person: Stelle eine Frage, bevor du dich festlegst.
 - Tippe auf den Namen der Person, um ihr Profil, ihre Bewertungen und ihr Vertrauen zu sehen.
 - **Beitrag melden**, wenn es sich um Betrug, Beleidigung oder Täuschung handelt oder ein Kind gefährdet wird (**Kinderschutz**).
-- **Benutzer blockieren**, um die Beiträge und Chats dieser Person auf deinem Smartphone auszublenden. Dies benachrichtigt auch deine Admins. Siehe „Jemanden blockieren“.
+- **Blockieren** und den Namen der Person, um ihre Beiträge und Chats auszublenden. Es wird keine Meldung gesendet, wenn du nicht den Haken dafür setzt. Eine ältere Telefon-App sagt **Benutzer blockieren** und benachrichtigt auch deine Admins. Siehe „Jemanden blockieren“.
 - Dein Deal dazu, falls du einen hast: was verwahrt ist, wer am Zug ist und die Schaltflächen dafür, anstelle von **Angebot annehmen** oder **Das kann ich**. Bei deinem eigenen Beitrag jeder laufende Deal dazu. Siehe „Deal Schritt für Schritt“.
 - **Gerade von jemand anderem übernommen.**, wenn jemand anderes ihn übernommen hat und er nicht zu denen gehört, die offen bleiben.
 
-In der Web-App lauten die Schaltflächen auf einem Beitrag **💬 Nachricht** und **🚩 Melden**. Blockiere jemanden über das Profil der Person.
+In der Web-App lauten die Schaltflächen auf einem Beitrag **💬 Nachricht** und **🚩 Melden**, daneben **Blockieren** und den Namen der Person.
 
 In der globalen Community hat ein Beitrag keinen Preis in Bohnen: Dort steht, was die Person sich als Gegenleistung wünscht. Anstelle des Preises steht „🏘️ In einer lokalen Community ist dies ein Preis in Bohnen ›“. Anstelle der Anfrage zeigt der Beitrag **Anfrage · Bohnen sicher verwahrt 🏘️**: Tippe darauf, um zu sehen, wie ein Deal in einer lokalen Community funktioniert. Nachrichten an die Person funktionieren wie überall sonst. Siehe „Bohnen & globale Community“.
 

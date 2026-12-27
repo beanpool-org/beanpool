@@ -4,16 +4,16 @@ title: Memblokir seseorang
 summary: Sembunyikan kiriman dan pesan seseorang darimu, dan batalkan pemblokiran nanti jika diinginkan.
 related: reporting, messages, privacy, getting-help
 help: Orang yang telah kamu blokir. Kiriman dan pesan mereka disembunyikan; buka blokir di sini.
-source-hash: d1dac7cc33d37214
+source-hash: 4ba520b93dec17a1
 ---
 
 ## Memblokir
 
-- Di profil mereka: ketuk **Blokir**, atau **Blokir** dan nama mereka di bagian bawah.
-- Di salah satu postingan mereka (aplikasi ponsel): ketuk **Blokir Pengguna**. Postingan di aplikasi web tidak memiliki tombol blokir.
-- Dari obrolan: ketuk nama mereka di bagian atas untuk membuka profil mereka (halaman usaha untuk sebuah usaha), di ponsel maupun di web, lalu **Blokir**. Di aplikasi web, obrolan dengan satu orang juga memiliki **Blokir** di bagian atas.
+- Di profil mereka: ketuk **⋯** (**Opsi lainnya**), lalu **Blokir** dan nama mereka. Di aplikasi ponsel versi lama, ketuk **Blokir**, atau **Blokir** dan nama mereka di bagian bawah.
+- Di salah satu postingan atau acara mereka: ketuk **Blokir** dan nama mereka di bagian bawah. Aplikasi ponsel versi lama memiliki **Blokir Pengguna** pada postingan, dan tidak ada blokir pada acara.
+- Dari obrolan: ketuk nama mereka di bagian atas untuk membuka profil mereka (halaman usaha untuk sebuah usaha), di ponsel maupun di web, lalu blokir mereka di sana. Di aplikasi web, obrolan dengan satu orang juga memiliki **Blokir** di bagian atas.
 
-Di aplikasi ponsel, konfirmasikan dengan **Blokir Pengguna** (**Blokir** di halaman usaha). Di aplikasi web, browsermu meminta konfirmasi: ketuk **Oke**.
+Sebuah kotak memintamu mengonfirmasi: ketuk **Blokir**. Kotak itu punya centang, **Laporkan juga … ke moderator**, yang mati sampai kamu mengetuknya. Jika centang aktif, pilih alasan, dan tombolnya bertuliskan **Blokir dan laporkan**. Di aplikasi ponsel versi lama, konfirmasikan dengan **Blokir Pengguna** (**Blokir** di halaman usaha).
 
 ## Yang dilakukannya
 
@@ -22,7 +22,7 @@ Di aplikasi ponsel, konfirmasikan dengan **Blokir Pengguna** (**Blokir** di hala
 - Mereka menghilang dari obrolanmu dan dari daftar Orang, dan kamu tidak dapat saling berkirim pesan. Di aplikasi ponsel, seseorang yang telah kamu tambahkan masih muncul di tab **Teman** milikmu: lihat "Yang tidak dilakukannya" di bawah. Aplikasi web menyembunyikan mereka dari setiap daftar.
 - Postingan Kabar mereka tetap muncul. Di ponsel, pin mereka di Peta juga tetap muncul. Peta aplikasi web menyembunyikannya.
 - Di Buku kas milikmu, Kacang dari mereka menampilkan "Kacang dari anggota yang Anda blokir" alih-alih catatan apa pun yang mereka kirimkan.
-- Sebuah laporan dikirimkan ke moderator komunitasmu, yang dapat memeriksanya.
+- Memblokir tidak menuduh siapa pun: tidak ada laporan yang dikirim kecuali kamu memintanya. Aplikasi ponsel versi lama berbeda: memblokir di sana juga mengirim laporan ke moderator komunitasmu.
 
 ## Yang dilakukan komunitasmu terhadapnya
 
@@ -58,6 +58,7 @@ Jika server komunitasmu terlalu lama untuk dapat menyimpan pemblokiran, pembloki
 - Di aplikasi ponsel, jika kamu memasang ulang aplikasi atau memakai ponsel lain, komunitasmu tetap menyimpan pemblokiranmu, sehingga pesan mereka tetap tidak sampai kepadamu. Aplikasi ponsel tidak mendapatkan kembali daftarmu: blokir mereka lagi di sana untuk menyembunyikan postingan mereka.
 - Di aplikasi web, komunitasmu menyimpan pemblokiranmu bersama akunmu. Masuk di browser mana pun dan pemblokiran tersebut kembali. Keluar tidak meninggalkan apa pun tentang pemblokiran tersebut di komputer itu. Lihat "Menggunakan BeanPool di browser web".
 - Orang yang mengelola server komunitasmu dapat melihat siapa yang kamu blokir, di aplikasi mana pun, sebagaimana mereka dapat melihat laporan.
+- Moderator komunitasmu melihat berapa banyak anggota yang memblokir seseorang, bukan siapa. Jika beberapa anggota memblokir orang yang sama dalam sebulan, pemilik dan admin diberi tahu angka itu. Di komunitas kecil, sebuah angka bisa mudah ditebak asalnya.
 - Pemblokiran yang dilakukan di aplikasi ponsel juga muncul di aplikasi web. Pemblokiran yang dilakukan di aplikasi web tidak muncul di aplikasi ponsel, tetapi komunitasmu menyimpannya, sehingga pesan mereka tidak sampai kepadamu di aplikasi mana pun. Aplikasi ponsel juga membacanya: aplikasi tidak menampilkan permintaan pesan dari mereka, di komunitas mana pun di ponsel, dan tidak pernah menerimanya untukmu.
 - Pemblokiran yang dilakukan di aplikasi web hanya berlaku di komunitas itu. Untuk memblokir seseorang di semua komunitasmu, blokir mereka di aplikasi ponsel.
 - Jika kamu membuka blokir seseorang di aplikasi web yang kamu blokir di aplikasi ponsel, buka juga blokirnya di aplikasi ponsel. Ponsel menyimpan daftarnya sendiri, dan masih menyembunyikan mereka.

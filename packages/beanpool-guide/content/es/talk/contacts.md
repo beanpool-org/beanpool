@@ -4,7 +4,7 @@ title: Tus contactos privados
 summary: Una lista de contactos que solo tú puedes abrir, en cualquier teléfono o navegador y en todas las comunidades a las que perteneces. Cómo traer personas, invitarlas y qué puede ver y qué no el servidor de tu comunidad.
 related: messages, people, blocking, privacy, recovery, leaving-or-deleting
 help: Tus contactos privados. Solo tú puedes abrir la lista. Trae personas desde tu teléfono o desde un archivo de contactos, agrega a alguien a mano o invítalo.
-source-hash: 15d39b6f9561da20
+source-hash: 67becbdadf5f8512
 ---
 
 ## Qué es
@@ -18,7 +18,7 @@ No es lo mismo que Amigos. Una amistad pertenece a una sola comunidad, y esa per
 Toca **Chat**.
 
 - **En el teléfono:** toca el botón de personas junto al lápiz, en la fila con el cuadro de búsqueda. Mientras no lo uses ni lo cierres, una línea debajo de esa fila dice **Trae tus contactos contigo.**, con **Importar contactos** y ⓘ.
-- **En la aplicación web:** toca **👥 Importar contactos** junto a **✉️ Nuevo mensaje directo**. Dice **👥 Contactos** cuando ya tienes a alguien en tu lista. El ⓘ que está al lado explica cómo se guarda la lista.
+- **En la aplicación web:** toca el botón de personas junto al lápiz, en la fila con el cuadro de búsqueda. Es **Importar contactos** hasta que tengas a alguien en tu lista, y luego **Contactos**. El ⓘ de esa página explica cómo se guarda la lista.
 
 La primera fila de **Nuevo mensaje**, en ambas aplicaciones, también la abre.
 

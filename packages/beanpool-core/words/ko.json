@@ -739,11 +739,15 @@
   "Your first week": "첫 번째 주",
   "🤝 IN TRUST": "🤝 보관 중",
   "✋ ASKED": "✋ 요청함",
-  "{name} · {n} Beans held · since {date}": "{name} · 콩 {n}개 보관 중 · {date}부터",
+  "{name} · {n} Bean held · since {date}|{name} · {n} Beans held · since {date}": {
+    "other": "{name} · 콩 {n}개 보관 중 · {date}부터"
+  },
   "{name} · no Beans held · since {date}": "{name} · 보관 중인 콩 없음 · {date}부터",
   "Deals under way: {n}": "진행 중인 거래: {n}",
   "You act for {name} here.": "여기서는 {name}을(를) 대신해 처리해요.",
-  "You're helping with this · {n} Beans held for you": "이 일을 돕고 있어요 · 나를 위해 콩 {n}개 보관 중",
+  "You're helping with this · {n} Bean held for you|You're helping with this · {n} Beans held for you": {
+    "other": "이 일을 돕고 있어요 · 나를 위해 콩 {n}개 보관 중"
+  },
   "You're helping with this · no Beans held": "이 일을 돕고 있어요 · 보관 중인 콩 없음",
   "You offered to help · waiting on {name}": "도움을 제안했어요 · {name}의 답을 기다리는 중",
   "You asked to borrow it · nothing is held until {name} says yes": "빌리고 싶다고 요청했어요 · {name}이(가) 승낙할 때까지 아무것도 보관되지 않아요",
@@ -3099,7 +3103,9 @@
     "other": "kg당 {price} 콩으로 {n} kg이면 총 {total} 콩이에요."
   },
   "Buy for {enterprise}": "{enterprise}용으로 구매",
-  "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": "{stall}이(가) “{title}” {count}개에 대해 {seller} 님에게 {n} 콩을 지급해요. {seller} 님은 {net} 콩을 받고, {fee} 콩은 공유지로 가요. BeanPool은 콩만 이동시켜요. 현금 거래는 판매자와 구매자 간의 일이에요.",
+  "{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Bean goes to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.|{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": {
+    "other": "{stall}이(가) “{title}” {count}개에 대해 {seller} 님에게 {total}를 지급해요. {seller} 님은 {net}를 받고, {fee} 콩은 공유지로 가요. BeanPool은 콩만 이동시켜요. 현금 거래는 판매자와 구매자 간의 일이에요."
+  },
   "An enterprise can take up only an Offer priced for each one.": "기업은 개당 가격이 책정된 제공만 수락할 수 있어요.",
   "That sale was cancelled, so nothing more was paid.": "그 판매는 취소되어 추가로 지급된 것이 없어요.",
   "This Offer is no longer on the board, so nothing was paid.": "이 제공은 더 이상 게시판에 없어서 지급된 것이 없어요.",
@@ -3234,7 +3240,9 @@
   "Clear": "지우기",
   "Back": "뒤로",
   "Pay now": "지금 지급",
-  "This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand.": "이렇게 하면 {seller} 님에게 바로 지급돼요: {seller} 님이 {net} 콩을 받고 {fee} 콩은 공유지로 가므로, 물건을 직접 받았을 때만 사용하세요.",
+  "This pays {seller} straight away: they get {net} and {fee} Bean goes to the Commons, so use it only with the goods in hand.|This pays {seller} straight away: they get {net} and {fee} Beans go to the Commons, so use it only with the goods in hand.": {
+    "other": "이렇게 하면 {seller} 님에게 바로 지급돼요: {seller} 님이 {net}를 받고 {fee} 콩은 공유지로 가므로, 물건을 직접 받았을 때만 사용하세요."
+  },
   "Pay now is only for an Offer priced for each one. Take this one up and release it once you have what you paid for.": "지금 지급은 개당 가격이 책정된 제공에만 쓸 수 있어요. 이 거래를 수락한 뒤 물건을 받으면 지급을 확정하세요.",
   "You already have a deal under way on this Offer. Release it from Your deals once you have what you paid for.": "이 제공으로 이미 진행 중인 거래가 있어요. 물건을 받으면 내 거래에서 지급을 확정하세요.",
   "Pay now didn’t go through, so nothing was paid.": "지금 지급이 처리되지 않아 아무것도 지급되지 않았어요.",

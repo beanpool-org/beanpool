@@ -3,7 +3,7 @@ slug: beans-and-the-global-community
 title: Feijões e comunidade global
 summary: Para que serve a comunidade global, uma comunidade entre várias, e o que você vê lá: o marcador 🏘️ Comunidade local, a comunidade de exemplo Example Valley, a espera dos feijões e como criar ou achar uma comunidade local.
 related: finding-a-community, how-it-works, joining, communities, your-balance, decisions
-source-hash: 55de617338c84bd8
+source-hash: 0d235f6fbf279f35
 ---
 
 ## Para que serve a comunidade global
@@ -31,7 +31,7 @@ Uma comunidade local adiciona um registro de quem ajudou quem, em **Feijões**. 
 Algumas partes do BeanPool vivem em uma comunidade local:
 
 - Os Feijões e seu Registro;
-- acordos, onde os Feijões ficam retidos com segurança até que o trabalho termine;
+- acordos, onde os Feijões ficam retidos em custódia até que o trabalho termine;
 - empreendimentos e os Feijões compartilhados dos Bens comuns;
 - Decisões, as votações que têm peso na comunidade;
 - convites.
@@ -55,7 +55,7 @@ As telas com o marcador mostram **Vale do Exemplo**: uma comunidade fictícia, p
 
 - **Registro:** um membro de exemplo com 85 Feijões, limite para gastar até −200, um emblema de confiança e algumas trocas recentes, como pão, uma hora de jardinagem e algumas mudas.
 - **Bens comuns:** a Example Valley Bakery, um empreendimento sob a custódia de seus membros, e uma Decisão: uma composteira, paga com os Feijões compartilhados dos Bens comuns.
-- **Seus acordos,** no Mercado: três acordos de exemplo: um aguardando sua resposta, um com os Feijões retidos com segurança e um concluído.
+- **Seus acordos,** no Mercado: três acordos de exemplo: um aguardando sua resposta, um com os Feijões retidos em custódia e um concluído.
 
 Ninguém em Example Valley tem nome. Você vê "um vizinho", "os Bens comuns" ou "a Example Valley Bakery". Nada disso é real e nada disso é seu.
 

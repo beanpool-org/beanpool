@@ -3,7 +3,7 @@ slug: keepers
 title: Υπεύθυνοι
 summary: Τα άτομα που λειτουργούν ένα εγχείρημα και στέκονται πίσω του. Πώς να συμμετάσχετε, να φέρετε αντίρρηση και να παραιτηθείτε.
 related: enterprises, rules, credit-line, commons-fund
-source-hash: da08d42d0c24207b
+source-hash: 7413c0f4e6022597
 ---
 
 ## Τι κάνει ένας υπεύθυνος

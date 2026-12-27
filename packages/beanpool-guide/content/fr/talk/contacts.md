@@ -4,7 +4,7 @@ title: Vos contacts privés
 summary: Une liste de contacts que vous seul·e pouvez ouvrir, sur n'importe quel téléphone ou navigateur et dans toutes les communautés dont vous faites partie. Faire venir des personnes, les inviter, et ce que le serveur de votre communauté peut voir ou non.
 related: messages, people, blocking, privacy, recovery, leaving-or-deleting
 help: Vos contacts privés. Vous seul·e ouvrez la liste. Importez depuis votre téléphone ou un fichier de contacts, ajoutez quelqu'un à la main ou invitez-le.
-source-hash: 15d39b6f9561da20
+source-hash: 67becbdadf5f8512
 ---
 
 ## Ce que c'est
@@ -18,7 +18,7 @@ Ce n'est pas la même chose que les Amis. Une personne amie appartient à une se
 Touchez **Chat**.
 
 - **Sur le téléphone :** touchez le bouton des personnes à côté du crayon, dans la rangée de la zone de recherche. Tant que vous ne l'avez pas utilisé ni fermé, une ligne sous cette rangée indique **Emportez vos contacts avec vous.**, avec **Importer des contacts** et ⓘ.
-- **Dans l'application web :** touchez **👥 Importer des contacts** à côté de **✉️ Nouveau message direct**. Le bouton devient **👥 Contacts** dès que vous avez quelqu'un dans votre liste. Le ⓘ à côté explique comment la liste est conservée.
+- **Dans l'application web :** touchez le bouton des personnes à côté du crayon, dans la rangée avec la zone de recherche. C'est **Importer des contacts** tant que vous n'avez personne dans votre liste, puis **Contacts**. Le ⓘ de cette page explique comment la liste est conservée.
 
 La première ligne de **Nouveau message**, dans les deux applications, l'ouvre aussi.
 

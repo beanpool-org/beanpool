@@ -3,7 +3,7 @@ slug: enterprises
 title: 项目与企业
 summary: 拥有独立豆子账目的共同事业：寻找、支持或自己发起一个项目或企业。
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: ca043d6a7ffc5247
+source-hash: 85ae4dffe71f15d0
 ---
 
 ## 项目与企业是什么

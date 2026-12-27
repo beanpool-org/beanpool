@@ -3,7 +3,7 @@ slug: enterprises
 title: Miradi na biashara za pamoja
 summary: Miradi ya pamoja yenye maharagwe yake yenyewe: pata moja, liunge mkono, au anza lako.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: ca043d6a7ffc5247
+source-hash: 85ae4dffe71f15d0
 ---
 
 ## Ni nini

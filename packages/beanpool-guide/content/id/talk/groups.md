@@ -4,7 +4,7 @@ title: Grup
 summary: Grupmu dan obrolannya, berbicara di dalamnya, membuat grup, mengundang orang, bergabung dengan undangan, dan pemungutan suara internal grup.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Grup dan obrolanmu. Buat grup, undang orang, atau buka untuk berbincang dan memilih bersama.
-source-hash: 93d0257be9c09b36
+source-hash: 7ca23cbb2b8388ba
 ---
 
 ## Apa itu grup
@@ -73,14 +73,15 @@ Di aplikasi web obrolan grupmu berada di **Obrolan**, bertanda 👥. Kamu dapat 
 
 ## Berbicara dalam obrolan grup
 
-Obrolan grup bekerja persis seperti obrolan dengan satu orang. Ketuk pesan dan tombol bulat kecil akan muncul di sampingnya:
+Obrolan grup bekerja persis seperti obrolan dengan satu orang. Di ponsel, ketuk sebuah pesan, atau tekan dan tahan, dan sebuah menu terbuka dari bawah (di aplikasi web kata-katanya ada di bawah setiap pesan):
 
 - **Balas** mengutipnya di atas pesan yang kamu tulis berikutnya. Ketuk kutipan untuk melompat kembali ke pesan yang dijawabnya.
-- **Beri reaksi** membuka tujuh emoji. Satu untuk setiap orang; ketuk lagi untuk membatalkannya. Reaksi muncul sebagai lencana di bawah pesan.
+- **Beri reaksi**: di ponsel, tujuh emoji di bagian atas menu. Satu untuk setiap orang; ketuk lagi untuk membatalkannya. Reaksi muncul sebagai lencana di bawah pesan.
+- **Salin** menaruh kata-kata pesan itu di papan klipmu.
 - **Edit**, pada pesanmu sendiri, selama 15 menit. Pesan tersebut kemudian menampilkan **diedit**. Foto tidak dapat diedit.
 - **Hapus**, pada pesanmu sendiri, kapan saja. Aplikasi menanyakan **Hapus untuk semua orang?** sekali, dan pesan tersebut kemudian bertuliskan **Pesan ini telah dihapus** bagi semua orang di grup.
 - **Hapus**, untuk koordinator, pada pesan orang lain mana pun. Aplikasi menanyakannya sekali, dan pesan tersebut kemudian bertuliskan **Dihapus oleh pengelola**. Untuk pesanmu sendiri, tombolnya adalah **Hapus** (menghapus pesanmu sendiri), bukan **Hapus** (penghapusan oleh koordinator).
-- **Laporkan** (sebuah bendera), pada pesan orang lain. Pilih alasan, tambahkan beberapa kata jika mau, lalu ketuk **Kirim laporan**. Moderator komunitasmu menerima satu pesan itu saja, beserta fotonya jika ada, dan siapa pengirimnya, tanpa isi obrolan lainnya. Lihat "Melaporkan masalah".
+- **Laporkan**, pada pesan orang lain. Pilih alasan, tambahkan beberapa kata jika mau, lalu ketuk **Kirim laporan**. Moderator komunitasmu menerima satu pesan itu saja, beserta fotonya jika ada, dan siapa pengirimnya, tanpa isi obrolan lainnya. Lihat "Melaporkan masalah".
 
 Dua pesan atau lebih berturut-turut yang dihapus penulisnya ditampilkan sebagai satu baris, seperti **3 pesan telah dihapus**. Dua atau lebih yang dihapus koordinator ditampilkan sebagai **3 pesan dihapus oleh pengelola**.
 

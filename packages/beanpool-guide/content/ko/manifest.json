@@ -67,7 +67,7 @@
       },
       "summary": {
         "text": "의사결정과 투표, 공유 콩, 모임, 기업 및 운영자, 그리고 배움의 동네 이야기 안내예요. 설문과 행사도 장터에서 찾을 수 있어요.",
-        "sourceHash": "a3c8efef442da129"
+        "sourceHash": "4c18123741017999"
       }
     },
     "ledger": {
@@ -76,8 +76,8 @@
         "sourceHash": "ee69eb4afc76aae0"
       },
       "summary": {
-        "text": "잔액, 신용 한도, 다른 사람이 준 신용, 선물, 신뢰 배지, 파트너별 거래 한도 및 유통 수수료 안내예요.",
-        "sourceHash": "0679e50652aea260"
+        "text": "잔액, 신용 한도, 다른 사람이 준 신용, 선물, 신뢰 배지, 파트너별 거래 한도 및 월 수수료 안내예요.",
+        "sourceHash": "b9d005994c3e407c"
       }
     },
     "settings": {
@@ -519,7 +519,7 @@
       },
       "summary": {
         "text": "자체 콩을 보유한 공동 사업: 프로젝트나 기업을 찾고, 후원하거나, 직접 시작해 보세요.",
-        "sourceHash": "8302886bb796749e"
+        "sourceHash": "93f5b276d29a9a3d"
       }
     },
     "keepers": {
@@ -539,7 +539,7 @@
       },
       "summary": {
         "text": "커뮤니티의 공유 콩: 기금의 출처와 사용 방법 안내예요.",
-        "sourceHash": "aaf9158560e5d6aa"
+        "sourceHash": "7617235a393ec01d"
       }
     },
     "your-balance": {
@@ -549,7 +549,7 @@
       },
       "summary": {
         "text": "보유 콩 수량, 보류 중인 수량, 모든 거래와 선물 내역, 그리고 내 잔액을 볼 수 있는 사람이에요.",
-        "sourceHash": "f5611dc44bab8855"
+        "sourceHash": "a5d194bb67f8e628"
       },
       "help": {
         "text": "내 콩 현황이에요. 보유 수량, 거래 중 묶여 있는 수량, 모든 거래와 선물 내역이 표시돼요. 모두 0에서 시작해요.",
@@ -573,7 +573,7 @@
       },
       "summary": {
         "text": "거래 없이 다른 멤버에게 콩을 선물해 보세요.",
-        "sourceHash": "7eaddf0c6cd54a04"
+        "sourceHash": "3264f9ef49e9b4d9"
       }
     },
     "trust-badges": {
@@ -598,12 +598,12 @@
     },
     "circulation-fee": {
       "title": {
-        "text": "유통 수수료",
-        "sourceHash": "e237d280aa62b186"
+        "text": "월 수수료",
+        "sourceHash": "878fd5ac843eb105"
       },
       "summary": {
         "text": "콩의 활발한 유통을 위해 큰 잔액에 부과되는 소액의 월간 수수료예요. 처음 200콩까지는 무료예요.",
-        "sourceHash": "c9efbe6aa5cb9873"
+        "sourceHash": "edfe490a2e42a16a"
       }
     },
     "privacy": {
@@ -723,7 +723,7 @@
       },
       "summary": {
         "text": "이 휴대폰에서 로그아웃하거나 계정을 영구 삭제하는 방법과 보유 콩의 처리 안내예요.",
-        "sourceHash": "d28cb71428dd6615"
+        "sourceHash": "b012c3f160034f4b"
       }
     },
     "recovery": {

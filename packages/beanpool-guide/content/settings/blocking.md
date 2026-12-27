@@ -8,11 +8,11 @@ related: reporting, messages, privacy, getting-help
 
 ## Blocking
 
-- On their profile: tap **Block**, or **Block** and their name lower down.
-- On one of their posts (phone app): tap **Block User**. A post in the web app has no block button.
-- From a chat: tap their name at the top to open their profile (an enterprise's page for an enterprise), on the phone and the web, then **Block**. In the web app, a chat with one person also has **Block** at the top.
+- On their profile: tap **⋯** (**More options**), then **Block** and their name. In an older phone app, tap **Block**, or **Block** and their name lower down.
+- On one of their posts or events: tap **Block** and their name at the foot. An older phone app has **Block User** on a post, and no block on an event.
+- From a chat: tap their name at the top to open their profile (an enterprise's page for an enterprise), on the phone and the web, and block them there. In the web app, a chat with one person also has **Block** at the top.
 
-In the phone app, confirm with **Block User** (**Block** on an enterprise's page). In the web app, your browser asks you to confirm: tap **OK**.
+A box asks you to confirm: tap **Block**. It has a tick, **Also report** them **to the moderators**, which is off until you tap it. With the tick on, pick a reason, and the button reads **Block and report**. In an older phone app, confirm with **Block User** (**Block** on an enterprise's page).
 
 ## What it does
 
@@ -21,7 +21,7 @@ In the phone app, confirm with **Block User** (**Block** on an enterprise's page
 - They disappear from your chats and from the People list, and you cannot message each other. In the phone app, someone you had added still shows on your **Friends** tab: see "What it does not do" below. The web app hides them from every list.
 - Their Pulse posts still show. On the phone, their pins on the Map still show too. The web app's Map hides them.
 - On your Ledger, Beans from them show "Beans from a member you blocked" instead of any note they sent.
-- A report goes to your community's moderators, who can look into it.
+- Blocking accuses nobody: no report goes unless you ask for one. An older phone app is different: blocking there also sends a report to your community's moderators.
 
 ## What your community does about it
 

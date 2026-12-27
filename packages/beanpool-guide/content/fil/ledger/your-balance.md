@@ -4,7 +4,7 @@ title: Iyong balanse at kasaysayan
 summary: Ilang munggo ang mayroon ka, ano ang nakareserba, bawat kalakalan at regalo, at sino ang nakakakita ng balanse mo.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: Iyong Munggo: ano ang mayroon ka, ano ang nakareserba sa deal, at bawat kalakalan at regalo. Bawat isa ay nagsisimula sa zero.
-source-hash: 37384dacdaea39e0
+source-hash: 5d526b4d7dedf8d5
 ---
 
 ## Pagbubukas nito
@@ -20,7 +20,7 @@ Nagbubukas ang Talaan sa **Wallet**. Ang pangalawang tab nito ay **Mga Antas** (
 - **Ang Komun:** ang pinagsasaluhang imbakan ng iyong komunidad.
 - **Credit line:** kung gaano kababa sa zero ang maaari mong abutin, bilang isang numero: ang 500 ay nangangahulugang maaari kang bumaba hanggang −500. Sinasabi rin nito kung humigit-kumulang gaano kalaking tulong iyon, sa 40 munggo kada oras. Tingnan ang "Iyong credit line".
 - Gaano karami sa iyong mga munggo ang hawak sa mga deal na kasalukuyang isinasagawa, kapag mayroon man. I-tap ito upang buksan ang **Mga kasunduan mo** sa **Kasalukuyang Ginagawa**, kung nasaan ang mga deal na iyon. Sa web, ito ang kahong **Hawak sa tiwala**.
-- **Buwanang bayad:** lumalabas kapag may hawak kang munggo. Tingnan ang "Ang circulation fee".
+- **Buwanang bayad:** lumalabas kapag may hawak kang munggo. Tingnan ang "Ang buwanang bayad".
 - **Mga pledge sa proyekto:** mga munggo na ipinangako mo sa mga proyekto, kung mayroon man.
 - **Magpadala ng Munggo:** magpadala ng regalo. Tingnan ang "Magpadala ng regalo".
 
@@ -38,4 +38,4 @@ Wala pang paghahanap o mga filter ang listahan sa ngayon.
 
 ## Mga button na ⓘ
 
-Sa telepono, i-tap ang **ⓘ** sa tabi ng Iyong balanse para sa maikling paliwanag ng iyong balanse at ng iyong credit line. Ang card sa itaas ng Talaan ay nagpapaliwanag sa sarili nito: i-tap ito, sa telepono o sa web, para sa **Iyong munggo at iyong credit line**.
+Sa telepono, i-tap ang **ⓘ** sa tabi ng Iyong balanse para sa maikling paliwanag ng iyong balanse at ng iyong credit line. Ang card sa itaas ng Talaan ay nagpapaliwanag sa sarili nito: i-tap ito, sa telepono o sa web, para sa **Iyong munggo at iyong credit line**. Kung na-freeze ng isang admin ang iyong credit line, may card na nagsasabi nito sa halip na bar, at walang nangyayari kapag na-tap mo ito.

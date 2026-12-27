@@ -3,7 +3,7 @@ slug: faq
 title: Fragen
 summary: Kurze Antworten auf die häufigsten Fragen der Mitglieder.
 related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
-source-hash: 6a368d5a9317d6a0
+source-hash: 7b234582d6adc1f1
 ---
 
 ## Wer betreibt meine Community?
@@ -12,7 +12,7 @@ Deine Community verwaltet sich selbst. Ihr Server wird von Personen betreut, die
 
 ## Fallen auf Schulden Zinsen an?
 
-Nein. Unter null zu sein kostet nichts. Nur Bohnen, die du über 200 hältst, zahlen die kleine Umlaufgebühr.
+Nein. Unter null zu sein kostet nichts. Nur Bohnen, die du über 200 hältst, zahlen die kleine Monatsgebühr.
 
 ## Kann ich Bohnen für Geld kaufen oder verkaufen?
 
@@ -82,4 +82,4 @@ Du kannst dein Konto in den Einstellungen löschen. Schließe vorher offene Hand
 
 ## Etwas stimmt nicht oder könnte besser sein. Wem sage ich das?
 
-Bei Problemen mit einer Person oder einem Handel wende dich an die Admins deiner Community. Um einen Beitrag, eine Veranstaltung oder einen Pulse-Beitrag zu melden, tippe auf dessen Flagge **🚩 Melden** (auf dem Smartphone heißt die Schaltfläche eines Beitrags **Beitrag melden**). Tippe in einem Gruppenchat auf eine Nachricht und dann auf die Flagge, um sie zu melden (in der Web-App darunter auf **Melden**). In der Web-App hat ein Einzel-Chat ebenfalls eine Schaltfläche **Melden**. Die Admins deiner Community werden benachrichtigt. Wähle **Kinderschutz**, wenn ein Kind gefährdet sein könnte. Siehe „Ein Problem melden“. Für Ideen zur App selbst besuche beanpool.org.
+Bei Problemen mit einer Person oder einem Handel wende dich an die Admins deiner Community. Um einen Beitrag, eine Veranstaltung oder einen Pulse-Beitrag zu melden, tippe auf dessen Flagge **🚩 Melden** (auf dem Smartphone heißt die Schaltfläche eines Beitrags **Beitrag melden**). Tippe in einem Gruppenchat auf eine Nachricht und dann auf **Melden**, um sie zu melden (in der Web-App darunter auf **Melden**). In der Web-App hat ein Einzel-Chat ebenfalls eine Schaltfläche **Melden**. Die Admins deiner Community werden benachrichtigt. Wähle **Kinderschutz**, wenn ein Kind gefährdet sein könnte. Siehe „Ein Problem melden“. Für Ideen zur App selbst besuche beanpool.org.

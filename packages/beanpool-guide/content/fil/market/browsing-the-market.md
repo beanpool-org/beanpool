@@ -4,7 +4,7 @@ title: Pag-browse sa merkado
 summary: Maghanap ng Mga Alok at Mga Kahilingan gamit ang paghahanap, mga filter at distansya.
 related: home, posting, a-deal-step-by-step, near-you, trust-badges, beans-and-the-global-community
 help: Mga Alok at Kahilingan sa malapit. Maghanap, mag-filter ayon sa kategorya o distansya, o i-tap ang + MAGDAGDAG NG POST upang mag-post ng sarili.
-source-hash: de9d50b34370980b
+source-hash: 63686394e17ff34a
 ---
 
 ## Ang tab ng Merkado
@@ -18,7 +18,7 @@ I-tap ang **Merkado** sa hanay ng mga tab. Makikita mo kung ano ang iniaalok at 
 - **Isang linya ang nagpapakita kung saan ka huminto.** Ang **Bago mula noong huli kang tumingin** ay nasa ibabaw ng unang post na nakalista na noong huli kang umalis sa Merkado sa teleponong ito o sa browser na ito; wala ito sa unang beses, kapag walang mas bago, o habang naghahanap o nagfi-filter ka, at hindi ito iginuguhit ng grid ng telepono.
 - **Ang post na ipinin ng may-ari** ay nasa pinakaitaas, sa ilalim ng **Naka-pin**, gaano man ito katagal na.
 
-Sa listahan at mga compact view, makikita mo ang mga heading ng araw. Ipinapakita ng grid ang parehong pagkakasunod-sunod nang wala ang mga ito. Sa telepono, nagbubukas ang Merkado bilang listahan; sa web app, bilang mga card. Pinapanatili ng **Para sa Iyo** ang sarili nitong pagkakasunod-sunod. Sa ilalim ng **Mga Event**, nauuna ang pinakamaaga, kasama ang **Ngayong araw**, **Ngayong weekend** at **Susunod na 7 araw**. Ipinapakita ng paghahanap ang mga post na pinakaangkop sa iyong mga salita. Sa telepono, hilahin pababa ang listahan upang i-refresh ito.
+Sa listahan at mga compact view, makikita mo ang mga heading ng araw. Ipinapakita ng grid ang parehong pagkakasunod-sunod nang wala ang mga ito. Nagbubukas ang Merkado bilang listahan sa telepono, at sa web app kapag maliit ang window; sa mas malawak na window, bilang mga card ito binubuksan ng web app. Kapag pumili ka ng ibang itsura, mananatili iyon. Pinapanatili ng **Para sa Iyo** ang sarili nitong pagkakasunod-sunod. Sa ilalim ng **Mga Event**, nauuna ang pinakamaaga, kasama ang **Ngayong araw**, **Ngayong weekend** at **Susunod na 7 araw**. Ipinapakita ng paghahanap ang mga post na pinakaangkop sa iyong mga salita. Sa telepono, hilahin pababa ang listahan upang i-refresh ito.
 
 Sa pandaigdigang komunidad, ipinapakita ng Merkado ang pinakabago sa loob ng 250 km ng iyong lugar (ang tinatayang lugar na ibinigay mo sa komunidad noong sumali ka, o sa **Mga Setting**), bawat post ay may layo nito. Sinasabi ito ng isang linya sa itaas ng listahan: **Pinakabago sa loob ng 250 km mula sa iyong lugar.** Pareho ito sa telepono at sa web app, at sa telepono hindi nito kailangang payagan mo ang app na gamitin ang iyong lokasyon. Kapag may **Distansya**, ipinapakita ng dalawang app ang pinakabago sa loob nito. Sa web app, sinasabi na ng linya ang **Pinakabago sa loob ng 5 km mula sa lugar na pinili mo.**, at ipinapakita ng bawat post ang layo nito. Sa web app, malapit sa iyong lugar mayroon ang linya ng **Ipakita kahit saan** para sa pinakabago mula sa lahat ng dako. Kapag may **Distansya**, buksan ang **Distansya** at i-tap ang **I-reset** upang bumalik sa iyong lugar, pagkatapos ay i-tap ang **Ipakita kahit saan**. Kapag wala pang walo ang malapit sa iyo, ang pinakabago mula sa ibang lugar ay nasa ilalim nito, sa ilalim ng **Pinakabago mula sa ibang lugar**, sa telepono at sa web app. Wala ang mga ito kapag pumili ka ng **Distansya**, nag-type ng paghahanap, o tumitingin sa **Mga Event**. Tingnan ang "Paghahanap ng bagay sa malapit".
 
@@ -44,16 +44,33 @@ Pinipili ng hanay ng mga button sa ilalim ng paghahanap kung ano ang iyong makik
 
 Pinapakipot ito ng ikalawang hanay. Sa telepono:
 
-- **Lahat ng Kategorya:** pumili ng isang kategorya, tulad ng Pagkain, Mga Gamit o Hardin.
+- **Kategorya:** pumili ng isang kategorya, tulad ng Pagkain, Mga Gamit o Hardin.
 - **Distansya:** mga post lamang sa loob ng distansya mula sa isang punto. Tingnan ang "Paghahanap ng bagay sa malapit".
-- **Tiwala:** mga post lamang ng mga miyembrong hindi pa nakikipagkalakalan (**Tagapagtatag**), ng **Mga Baguhan**, o ng mga miyembrong mayroong kahit man lamang partikular na trust badge.
+- **Higit pa:** ang iba pang mga filter.
+
+Habang naka-on ang ilan sa mga filter sa ilalim ng **Higit pa**, sinasabi ng button kung ilan, tulad ng **Higit · 2**. Laman ng **Higit pa**:
+
 - **Munggo lang:** itinatago ang mga post na humihingi rin ng kaunting cash.
+- **Mga bagong miyembro:** mga post lamang ng mga miyembrong hindi pa nakikipagkalakalan.
+- **Lahat at aking mga grupo**, o isa sa iyong mga grupo, kung kabilang ka sa anuman.
+- **Gabay sa Presyo:** kung ano ang karaniwang halaga ng mga bagay rito.
 
-Sa web app ang mga button ay **Kategorya**, **Distansya**, **🌱 Mga bagong miyembro** (mga miyembrong hindi pa nakikipagkalakalan) at **🫘 Munggo lang**. Walang filter ng Tiwala.
+Sa ilalim ng **Mga Poll**, ang ikalawang hanay ay **Distansya** at **Higit pa**. Sa ilalim ng **Mga Event**, ang mga button ng petsa at ang kalendaryo, na may **Higit pa** kung kabilang ka sa isang grupo.
 
-Kung nabibilang ka sa mga grupo, lalabas din ang isang hanay ng mga button ng grupo. Ipinapakita ng **Lahat ng Grupo at Pampubliko** ang lahat; ang button ng isang grupo ay nagpapakita lamang ng mga post para sa grupong iyon. Sa web app ang mga grupo ay nasa dropdown sa halip na isang hanay.
+Walang Munggo ang pandaigdigang komunidad, kaya wala itong **Mga bagong miyembro**, **Munggo lang** o **Gabay sa Presyo**, sa telepono man o sa web app. Sa telepono, ang mga grupo mo lang ang laman ng **Higit pa** roon, at naroon lang ito kung kabilang ka sa isa.
 
-Sa telepono, kung walang tumugma, i-tap ang **I-clear ang Lahat ng Filter**. Sa web app ang walang lamang listahan ay nagsasabing **Walang nahanap na item**, at walang ganoong button.
+Naaalala ng telepono ang iyong distansya, **Munggo lang** at ang itsura ng listahan. Habang may naka-on na filter, lumalabas ang **May filter** at **Burahin** sa itaas ng unang post.
+
+Sa web app, ang ikalawang hanay ay may **Kategorya**, **Distansya** at **Higit pa**. Binubuksan ng **Kategorya** ang mga larawan sa ilalim ng hanay: i-tap ang isa, o **Lahat** para sa bawat kategorya. Laman ng **Higit pa** ang iba pa, at agad na umiiral ang bawat pinili:
+
+- **Munggo lang:** itinatago ang mga listing na nangangailangan din ng cash.
+- **Mga bagong miyembro:** mga post lamang ng mga taong naghihintay pa ng unang kalakalan.
+- **Lahat at aking mga grupo**, kung kabilang ka sa isang grupo: i-tap ito para pumili ng isang grupo.
+- **Gabay sa Presyo:** kung ano ang karaniwang halaga ng mga bagay.
+
+Walang filter ng Tiwala sa web app. Ang **›** sa dulo ng isang hanay ay nangangahulugang may kasunod pa: i-slide ang hanay patagilid.
+
+Sa telepono, kung walang tumugma, i-tap ang **I-clear ang Lahat ng Filter**. Sa web app ang walang lamang listahan ay nagsasabing **Walang nahanap na item**, na may **I-clear ang mga filter** sa ilalim nito. Habang may naka-on na kategorya, distansya o anuman sa **Higit pa** at may mga post na makikita, sinasabi ng web app ang **May filter** sa itaas ng una: i-tap ang **Burahin** sa tabi nito para patayin ang mga ito.
 
 Sa telepono, kapag nag-scroll ka pababa at may naka-on na paghahanap o filter, isang maliit na chip sa itaas ang nagpapakita kung ano ito. I-tap ang chip upang baguhin ito. I-tap ang **✕** dito upang i-clear ang paghahanap at bawat filter.
 
@@ -77,11 +94,11 @@ I-tap ang isang post upang buksan ito. Walang hiwalay na button na VIEW; binubuk
 - **Mensahe** at ang kanilang pangalan: magtanong bago ka mangako.
 - I-tap ang kanilang pangalan upang makita ang kanilang profile, mga review at tiwala.
 - **I-report ang Post** kung ito ay panloloko, nakakasakit, mapanlinlang, o naglalagay sa bata sa panganib (**Kaligtasan ng bata**).
-- **I-block ang User** upang itago ang kanilang mga post at chat sa iyong telepono. Sinasabi rin nito sa iyong mga admin. Tingnan ang "Pag-block sa isang tao".
+- **I-block** at ang kanilang pangalan, upang itago ang kanilang mga post at chat. Walang ipinapadalang ulat maliban kung lagyan mo ng tsek ang kahon para rito. Sa mas lumang app sa telepono, **I-block ang User** ang sinasabi, at sinasabihan din nito ang iyong mga admin. Tingnan ang "Pag-block sa isang tao".
 - Ang iyong deal dito, kung mayroon ka: kung ano ang hawak, kaninong hakbang na, at ang mga button para dito, sa halip na **Tanggapin ang Alok** o **Kaya kong gawin ito**. Sa sarili mong post, ang bawat deal na isinasagawa rito. Tingnan ang "Ang deal, hakbang-hakbang".
 - **May ibang kumuha nito sa ngayon.** kung may ibang kumuha na nito at hindi ito isang nananatiling bukas.
 
-Sa web app ang mga button sa isang post ay **💬 Mensahe** at **🚩 I-report**. Mag-block ng isang tao mula sa kanilang profile.
+Sa web app ang mga button sa isang post ay **💬 Mensahe** at **🚩 I-report**, kasama ang **I-block** at ang kanilang pangalan sa tabi ng mga ito.
 
 Sa pandaigdigang komunidad ang isang post ay walang presyo sa Munggo: sinasabi nito kung ano ang gustong matanggap ng tao bilang kapalit. Kung saan naroon sana ang presyo, sinasabi nito ang "🏘️ Sa lokal na komunidad ito ay presyo sa munggo ›". Sa halip na humiling para dito, ipinapakita ng post ang **Kahilingan · Ligtas na hawak ang mga munggo 🏘️**: i-tap ito upang makita kung paano gumagana ang deal sa isang lokal na komunidad. Ang pagpapadala ng mensahe sa tao ay gumagana tulad ng kahit saan. Tingnan ang "Munggo at pandaigdigang komunidad".
 

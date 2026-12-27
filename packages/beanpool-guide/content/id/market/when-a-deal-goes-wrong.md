@@ -3,7 +3,7 @@ slug: when-a-deal-goes-wrong
 title: Jika kesepakatan bermasalah
 summary: Membatalkan kesepakatan, dan apa yang terjadi jika tidak ada kata sepakat.
 related: a-deal-step-by-step, standing-deals, getting-help, reporting, rules
-source-hash: 61847c0e30c0aca7
+source-hash: cb682ba6f8ef21da
 ---
 
 ## Bicarakan terlebih dahulu
@@ -13,10 +13,10 @@ Sebagian besar masalah terjadi karena kesalahpahaman. Ketuk **Pesan** pada posti
 ## Membatalkan
 
 - **Sebelum disepakati:** orang yang meminta mengetuk **Tarik Permintaan**. Orang yang memposting Permintaan mengetuk **Tolak**, lalu **Tolak**, dan dapat menambahkan pesan singkat. Permintaan yang tidak dijawab siapa pun akan berakhir dengan sendirinya setelah 7 hari.
-- **Selama kacang ditahan:** salah satu dari kalian dapat mengetuk **Batalkan Penahanan Jaminan**, lalu **Ya, Batalkan**. Semua kacang yang ditahan dikembalikan kepada orang yang membayar, dan postingan kembali ke pasar. Pihak lainnya akan diberi tahu.
+- **Selama kacang ditahan:** salah satu dari kalian dapat mengetuk **Batalkan kesepakatan**, lalu konfirmasi. Aplikasi ponsel versi lama menyebutnya **Batalkan Penahanan Jaminan**, lalu **Ya, Batalkan**. Semua kacang yang ditahan dikembalikan kepada orang yang membayar, dan postingan kembali ke pasar. Pihak lainnya akan diberi tahu.
 - **Kesepakatan tetap:** tidak ada yang ditahan, jadi tidak ada penahanan yang perlu dibatalkan. Salah satu dari kalian dapat mengetuk **Hentikan…** kapan saja, lalu **Hentikan** (**Oke** di web app). Minggu atau bulan yang sudah dibayar tetap terbayar, dan tidak ada lagi yang diambil. Jika pembayaran berikutnya tidak dapat dibayar, tombolnya bertuliskan **Hentikan sekarang**, dan kesepakatan langsung berakhir tanpa ada yang terutang lewat aplikasi. Lihat "Kesepakatan tetap".
 
-Di web app, **Tarik Permintaan** adalah **Batalkan Penawaran**, dan **Tolak** langsung menolak seketika, tanpa pesan. Untuk membatalkan kesepakatan yang ditahan di sana, ketuk **Batalkan Hold**, lalu **Oke**.
+Di web app, **Tarik Permintaan** adalah **Batalkan Penawaran**, dan **Tolak** langsung menolak seketika, tanpa pesan. Untuk membatalkan kesepakatan yang ditahan di sana, ketuk **Batalkan kesepakatan**, lalu **Oke**.
 
 Masing-masing pihak dapat membatalkan secara sepihak, kapan saja sebelum kacang dilepaskan. Itu termasuk setelah pekerjaan selesai. Jika hal itu terjadi padamu, bicaralah dengan mereka, lalu hubungi admin komunitasmu.
 

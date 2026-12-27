@@ -3,7 +3,7 @@ slug: gifts
 title: பரிசு அனுப்புதல்
 summary: பரிமாற்றம் எதுவுமின்றி ஒருவருக்குப் பயறுகளை அனுப்புங்கள்.
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: f68d4ba1248f428b
+source-hash: 6681292968dd3a14
 ---
 
 ## நீங்கள் செய்வதற்கு முன்

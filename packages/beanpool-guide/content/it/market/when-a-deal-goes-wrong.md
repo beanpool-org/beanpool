@@ -3,7 +3,7 @@ slug: when-a-deal-goes-wrong
 title: Se un accordo va storto
 summary: Annullare un accordo e cosa succede quando non si riesce a trovare un'intesa.
 related: a-deal-step-by-step, standing-deals, getting-help, reporting, rules
-source-hash: 61847c0e30c0aca7
+source-hash: cb682ba6f8ef21da
 ---
 
 ## Parlane prima
@@ -13,10 +13,10 @@ La maggior parte dei problemi nasce da un malinteso. Tocca **Messaggio** sul pos
 ## Annullamento
 
 - **Prima che sia raggiunto l'accordo:** chi ha fatto richiesta tocca **Ritira richiesta**. Chi ha pubblicato una Richiesta tocca **Rifiuta**, poi **Rifiuta**, e può aggiungere un breve messaggio. Una richiesta a cui nessuno risponde scade automaticamente dopo 7 giorni.
-- **Mentre i fagioli sono vincolati:** ciascuno dei due può toccare **Annulla vincolo di garanzia**, poi **Sì, annulla**. Tutti i fagioli vincolati tornano a chi paga, e il post torna sul mercato. L'altra persona viene avvisata.
+- **Mentre i fagioli sono vincolati:** ciascuno dei due può toccare **Annulla accordo**, poi confermare. Una versione più vecchia dell'app per telefono dice **Annulla vincolo di garanzia**, poi **Sì, annulla**. Tutti i fagioli vincolati tornano a chi paga, e il post torna sul mercato. L'altra persona viene avvisata.
 - **Un accordo ricorrente:** non c'è nulla di vincolato, quindi non c'è alcun vincolo da annullare. Ciascuno dei due può toccare **Ferma…** in qualsiasi momento, poi **Fermalo** (**OK** nell'app web). La settimana o il mese già pagati restano pagati, e non viene prelevato altro. Se non è stato possibile pagare il periodo successivo, il pulsante dice **Ferma ora**, e l'accordo termina subito senza nulla di dovuto tramite l'app. Vedi "Accordi ricorrenti".
 
-Nell'app web, **Ritira richiesta** è **Annulla offerta**, e **Rifiuta** respinge subito la richiesta, senza alcun messaggio. Per revocare un accordo con fagioli vincolati lì, tocca **Annulla vincolo**, poi **OK**.
+Nell'app web, **Ritira richiesta** è **Annulla offerta**, e **Rifiuta** respinge subito la richiesta, senza alcun messaggio. Per revocare un accordo con fagioli vincolati lì, tocca **Annulla accordo**, poi **OK**.
 
 Ciascuna persona può annullare da sola, in qualsiasi momento prima che i fagioli vengano sbloccati. Ciò include anche il momento successivo al completamento del lavoro. Se ti succede, parla con l'altra persona e poi rivolgiti agli amministratori della tua comunità.
 

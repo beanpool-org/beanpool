@@ -3,7 +3,7 @@ slug: finding-a-community
 title: Trouver une communauté proche
 summary: Depuis la communauté globale, trouvez une communauté près de chez vous et demandez à la rejoindre, soyez prévenu quand une se crée ou lancez la vôtre.
 related: joining, home, communities, beans-and-the-global-community, near-you, recovery
-source-hash: 6078ea7696e69fac
+source-hash: 4e6fd6968c6d9a2d
 ---
 
 ## Pourquoi une communauté locale
@@ -129,7 +129,7 @@ Lorsqu'une communauté répertoriée se lance dans un rayon d'environ 25 km, tou
 
 Des personnes peuvent demander à rejoindre votre communauté depuis la communauté globale, ou depuis le premier écran de l'application mobile avec l'adresse de votre communauté. Lorsque quelqu'un fait une demande, les propriétaires et les administrateurs reçoivent une notification (**Quelqu'un a demandé à rejoindre votre communauté.**) et un compteur sur l'**Accueil** sous **Attend votre action** (**2 personnes ont demandé à rejoindre**). Dans une communauté où tout membre peut inviter, les membres qui ont activé **Demandes pour rejoindre** sous **Préférences de notification** sont aussi prévenus, et si personne ne répond sous 3 jours, le compteur est montré à chaque membre sur l'**Accueil** pour que quelqu'un puisse accueillir ces personnes.
 
-La notification ouvre l'application mobile. Toucher la ligne ouvre **Membres**, puis **Invitations**, dans l'application que vous utilisez. Pour y aller vous-même, touchez **Chat**, puis **Membres**, puis **Invitations** dans l'application mobile, ou ouvrez **Membres**, puis **Invitations** dans l'application web. Les demandes sont listées sous **Demandes à rejoindre**, avec le nom de la personne, ses mots et sa provenance, et les deux mêmes boutons dans les deux applications.
+La notification ouvre l'application mobile. Toucher la ligne ouvre **Membres**, puis **Invitations**, dans l'application que vous utilisez. Pour y aller vous-même, touchez **Chat**, puis **Membres**, puis **Invitations**, dans l’une ou l’autre application. Les demandes sont listées sous **Demandes à rejoindre**, avec le nom de la personne, ses mots et sa provenance, et les deux mêmes boutons dans les deux applications.
 
 - **Inviter :** crée une invitation que seul son compte peut utiliser. Son application la trouve d'elle-même, et la personne rejoint en un geste.
 - **Pas maintenant :** la personne n'en est pas informée. Elle continue de voir « pas encore de réponse », et ne peut pas refaire de demande avant 30 jours.

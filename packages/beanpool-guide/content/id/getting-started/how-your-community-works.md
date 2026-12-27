@@ -4,12 +4,12 @@ title: Cara kerja komunitas ini
 summary: Aturan dan pengaturan komunitasmu: siapa yang bisa bergabung, kacang, keputusan, permintaan pesan, dan keamanan.
 related: home, joining, rules, messages, what-the-admins-can-see, credit-risk
 help: Halaman ini menjelaskan pengaturan di kartu komunitasmu: cara bergabung, kacang, permintaan pesan, pemungutan suara, dan aturan keamanan.
-source-hash: 8b5467c14a87ad0d
+source-hash: cb066aff72b2c8d8
 ---
 
 ## Cara kerja komunitas ini
 
-Setiap komunitas BeanPool memilih aturan dan pengaturannya sendiri. Kamu bisa memeriksa aturan komunitasmu kapan saja di Beranda, pada kartu paling bawah di bawah angka-angka, dengan mengetuk **Cara kerja**, atau di **Pengaturan → Cara kerja komunitas ini**.
+Setiap komunitas BeanPool memilih aturan dan pengaturannya sendiri. Kamu bisa memeriksa aturan komunitasmu kapan saja di Beranda, pada kartu paling bawah di bawah angka-angka, dengan mengetuk **Cara kerja komunitas ini**, atau di **Pengaturan → Cara kerja komunitas ini**.
 
 Berikut arti setiap aturan.
 
@@ -29,9 +29,9 @@ Saat **Pratinjau pribadi** aktif, komunitas sedang bersiap. Hanya orang yang diu
 
 Di komunitas yang memakai Kacang, halaman ini bertuliskan: "Orang yang memberi kredit di sini (pemilik, admin, dan penjamin) bisa melihat saldo dan batas kreditmu, dan setiap kali mereka melihatnya, hal itu dicatat." Tidak ada yang perlu dicentang. Lihat "Yang bisa dilihat admin" untuk apa yang mereka lihat, dan "Risiko kredit: dasar penilaiannya".
 
-## Anggota terkonfirmasi dan batas dasar yang diketahui
+## Batas kredit anggota terkonfirmasi
 
-Di komunitas yang memakai Kacang dan konfirmasi anggota, **anggota terkonfirmasi** boleh berhutang hingga sejumlah Kacang yang disepakati (batas dasar yang diketahui) sambil tetap memasang penawaran. Ini memberi anggota keyakinan untuk mulai bertransaksi sejak hari pertama. Halaman itu lalu menyebutkan apa yang diawasi para admin: "Para admin juga menyimpan daftar anggota terkonfirmasi yang berhutang lebih dari separuh batas kreditnya, atau yang dalam keadaan debet dan belum melakukan penjualan selama 60 hari", dengan angka komunitasmu sendiri.
+Di komunitas yang memakai Kacang dan konfirmasi anggota, **anggota terkonfirmasi** mendapat batas kredit sejumlah Kacang yang disepakati, yang bisa dipakai setelah mereka membagikan satu Penawaran. Ini memberi anggota keyakinan untuk mulai bertransaksi sejak hari pertama. Halaman itu lalu menyebutkan apa yang diawasi para admin: "Para admin juga menyimpan daftar anggota terkonfirmasi yang berhutang lebih dari separuh batas kreditnya, atau yang dalam keadaan debet dan belum melakukan penjualan selama 60 hari", dengan angka komunitasmu sendiri.
 
 ## Pesan
 

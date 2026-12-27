@@ -4,7 +4,7 @@ title: Nhịp đập
 summary: Những gì hàng xóm chia sẻ ở nơi khác, tập hợp trong một bảng tin duy nhất.
 related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Liên kết hàng xóm tạo hoặc chia sẻ, trong một bảng tin. Nhấn vào một mục để mở.
-source-hash: cc47452d4994c32f
+source-hash: e1f03770457af4c5
 ---
 
 ## Nhịp đập là gì
@@ -43,6 +43,6 @@ Bạn không thể ẩn bài đăng của người khác chỉ cho riêng bạn.
 
 ## Thêm nội dung của riêng bạn
 
-Nhấn **Thêm vào Nhịp đập** ở góc dưới bên phải. Khi Nhịp đập còn trống, nút này nằm giữa trang. Để chia sẻ một bài đăng, trước hết hãy thêm kênh có bài đó: nhấn **Kênh của bạn** ở trên cùng. Xem "Chia sẻ các kênh của bạn".
+Nhấn **Thêm vào Nhịp đập** ở góc dưới bên phải. Trên điện thoại nhỏ, nút này là một nút **+** tròn. Khi Nhịp đập còn trống, nút này nằm giữa trang. Để chia sẻ một bài đăng, trước hết hãy thêm kênh có bài đó: nhấn **Kênh của bạn** ở trên cùng. Xem "Chia sẻ các kênh của bạn".
 
 Ở cộng đồng toàn cầu, Nhịp đập chưa đòi hỏi gì ở bạn: không có **Thêm vào Nhịp đập**, và ứng dụng web không gợi ý bài đăng để chia sẻ. Việc đó sẽ chờ đến khi việc thêm ở đó có quy tắc cho thành viên mới. **Kênh của bạn** ở đó hoạt động như ở mọi cộng đồng: thêm một kênh thì bài đăng của kênh vẫn được đưa về, và bạn có thể chia sẻ một bài đăng từ đó.

@@ -67,7 +67,7 @@
       },
       "summary": {
         "text": "Maamuzi na kupiga kura, maharagwe ya pamoja, vikundi, miradi na wasimamizi, na Maarifa ya eneo kwenye Jifunze. Kura za maoni na matukio pia yapo; unayapata katika Soko.",
-        "sourceHash": "a3c8efef442da129"
+        "sourceHash": "4c18123741017999"
       }
     },
     "ledger": {
@@ -76,8 +76,8 @@
         "sourceHash": "ee69eb4afc76aae0"
       },
       "summary": {
-        "text": "Salio lako, kikomo cha mkopo, mkopo uliopewa na mtu, zawadi, beji za uaminifu, kikomo kwa kila mshirika, na ada ya mzunguko.",
-        "sourceHash": "0679e50652aea260"
+        "text": "Salio lako, kikomo cha mkopo, mkopo uliopewa na mtu, zawadi, beji za uaminifu, kikomo kwa kila mshirika, na ada ya kila mwezi.",
+        "sourceHash": "b9d005994c3e407c"
       }
     },
     "settings": {
@@ -519,7 +519,7 @@
       },
       "summary": {
         "text": "Miradi ya pamoja yenye maharagwe yake yenyewe: pata moja, liunge mkono, au anza lako.",
-        "sourceHash": "8302886bb796749e"
+        "sourceHash": "93f5b276d29a9a3d"
       }
     },
     "keepers": {
@@ -539,7 +539,7 @@
       },
       "summary": {
         "text": "Maharagwe ya pamoja ya jumuiya yako: yanatoka wapi, na jinsi yanavyotumika.",
-        "sourceHash": "aaf9158560e5d6aa"
+        "sourceHash": "7617235a393ec01d"
       }
     },
     "your-balance": {
@@ -549,7 +549,7 @@
       },
       "summary": {
         "text": "Maharagwe mangapi unayo, yaliyozuiliwa, kila biashara na zawadi, na nani anaweza kuona salio lako.",
-        "sourceHash": "f5611dc44bab8855"
+        "sourceHash": "a5d194bb67f8e628"
       },
       "help": {
         "text": "Maharagwe yako: uliyo nayo, yaliyozuiliwa katika makubaliano, na kila biashara na zawadi. Kila mtu huanzia sifuri.",
@@ -573,7 +573,7 @@
       },
       "summary": {
         "text": "Tuma maharagwe kwa mtu, bila kufanya biashara.",
-        "sourceHash": "7eaddf0c6cd54a04"
+        "sourceHash": "3264f9ef49e9b4d9"
       }
     },
     "trust-badges": {
@@ -598,12 +598,12 @@
     },
     "circulation-fee": {
       "title": {
-        "text": "Ada ya mzunguko",
-        "sourceHash": "e237d280aa62b186"
+        "text": "Ada ya kila mwezi",
+        "sourceHash": "878fd5ac843eb105"
       },
       "summary": {
         "text": "Ada ndogo ya kila mwezi kwa salio kubwa, ili maharagwe yaendelee kuzunguka. 200 ya kwanza ni bure.",
-        "sourceHash": "c9efbe6aa5cb9873"
+        "sourceHash": "edfe490a2e42a16a"
       }
     },
     "privacy": {
@@ -723,7 +723,7 @@
       },
       "summary": {
         "text": "Ondoka kwenye simu hii, au ufute akaunti yako kabisa, na kitakachotokea kwa maharagwe yako.",
-        "sourceHash": "d28cb71428dd6615"
+        "sourceHash": "b012c3f160034f4b"
       }
     },
     "recovery": {

@@ -67,7 +67,7 @@
       },
       "summary": {
         "text": "Décisions et votes, les haricots partagés, vos groupes, entreprises et gestionnaires, et les Savoirs locaux dans Découvrir. Les sondages et événements sont ici aussi ; retrouvez-les sur le Marché.",
-        "sourceHash": "a3c8efef442da129"
+        "sourceHash": "4c18123741017999"
       }
     },
     "ledger": {
@@ -76,8 +76,8 @@
         "sourceHash": "ee69eb4afc76aae0"
       },
       "summary": {
-        "text": "Votre solde, votre ligne de crédit, le crédit qu’on vous a accordé, les dons, les badges de mérite, la limite par partenaire d’échange et les frais de circulation.",
-        "sourceHash": "0679e50652aea260"
+        "text": "Votre solde, votre ligne de crédit, le crédit qu’on vous a accordé, les dons, les badges de mérite, la limite par partenaire d’échange et les frais mensuels.",
+        "sourceHash": "b9d005994c3e407c"
       }
     },
     "settings": {
@@ -519,7 +519,7 @@
       },
       "summary": {
         "text": "Initiatives partagées avec leurs propres haricots : en trouver une, en soutenir une ou en lancer une.",
-        "sourceHash": "8302886bb796749e"
+        "sourceHash": "93f5b276d29a9a3d"
       }
     },
     "keepers": {
@@ -539,7 +539,7 @@
       },
       "summary": {
         "text": "Les haricots partagés de votre communauté : d'où ils viennent et comment ils sont utilisés.",
-        "sourceHash": "aaf9158560e5d6aa"
+        "sourceHash": "7617235a393ec01d"
       }
     },
     "your-balance": {
@@ -549,7 +549,7 @@
       },
       "summary": {
         "text": "Combien de haricots vous avez, ce qui est retenu, chaque échange et don, et qui peut voir votre solde.",
-        "sourceHash": "f5611dc44bab8855"
+        "sourceHash": "a5d194bb67f8e628"
       },
       "help": {
         "text": "Vos haricots : ce que vous possédez, ce qui est retenu lors d'un accord, et chaque échange ou don. Tout le monde commence à zéro.",
@@ -573,7 +573,7 @@
       },
       "summary": {
         "text": "Envoyer des haricots à quelqu'un, sans aucun échange en retour.",
-        "sourceHash": "7eaddf0c6cd54a04"
+        "sourceHash": "3264f9ef49e9b4d9"
       }
     },
     "trust-badges": {
@@ -598,12 +598,12 @@
     },
     "circulation-fee": {
       "title": {
-        "text": "Frais de circulation",
-        "sourceHash": "e237d280aa62b186"
+        "text": "Frais mensuels",
+        "sourceHash": "878fd5ac843eb105"
       },
       "summary": {
         "text": "Une petite contribution mensuelle sur les soldes élevés pour faire circuler les haricots. Les 200 premiers sont exemptés.",
-        "sourceHash": "c9efbe6aa5cb9873"
+        "sourceHash": "edfe490a2e42a16a"
       }
     },
     "privacy": {
@@ -723,7 +723,7 @@
       },
       "summary": {
         "text": "Déconnectez-vous de ce téléphone ou supprimez définitivement votre compte, et découvrez ce que deviennent vos haricots.",
-        "sourceHash": "d28cb71428dd6615"
+        "sourceHash": "b012c3f160034f4b"
       }
     },
     "recovery": {

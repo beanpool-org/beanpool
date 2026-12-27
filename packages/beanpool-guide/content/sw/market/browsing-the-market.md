@@ -4,7 +4,7 @@ title: Kuvinjari sokoni
 summary: Pata Ofa na Mahitaji kwa utafutaji, vichujio na umbali.
 related: home, posting, a-deal-step-by-step, near-you, trust-badges, beans-and-the-global-community
 help: Ofa na Mahitaji kutoka kwa watu walio karibu. Tafuta, chagua kategoria au umbali, au gusa WEKA TANGAZO kuweka lako.
-source-hash: de9d50b34370980b
+source-hash: 63686394e17ff34a
 ---
 
 ## Kichupo cha Soko
@@ -18,7 +18,7 @@ Gusa **Soko** katika safu mlalo ya vichupo. Unaona kile ambacho watu katika jumu
 - **Mstari unaonyesha ulipoachia.** **Mapya tangu ulipotazama mara ya mwisho** huwekwa juu ya chapisho la kwanza lililokuwa tayari kwenye orodha ulipotoka Sokoni mara ya mwisho kwenye simu hii au kivinjari hiki; haupo mara ya kwanza, wakati hakuna kipya zaidi, wala unapotafuta au kuchuja, na gridi ya simu haiuchori.
 - **Chapisho alilolibandika mmiliki** hukaa juu kabisa, chini ya **Imebandikwa**, bila kujali umri wake.
 
-Katika mionekano ya orodha na ya kubana unaona vichwa vya siku. Gridi huonyesha mpangilio uleule bila vichwa hivyo. Kwenye simu Soko hufunguka kama orodha; kwenye programu ya wavuti hufunguka kama kadi. **Kwako** huweka mpangilio wake yenyewe. Chini ya **Matukio** lile la karibu zaidi kwa wakati hutangulia, pamoja na **Leo**, **Wikendi hii** na **Siku 7 zijazo**. Utafutaji huonyesha machapisho yanayolingana vyema na maneno yako. Kwenye simu, vuta orodha chini ili kuiburudisha.
+Katika mionekano ya orodha na ya kubana unaona vichwa vya siku. Gridi huonyesha mpangilio uleule bila vichwa hivyo. Soko hufunguka kama orodha kwenye simu, na pia kwenye programu ya wavuti ikiwa dirisha ni dogo; kwenye dirisha pana zaidi programu ya wavuti hulifungua kama kadi. Ukishachagua mwonekano mwingine, unabaki. **Kwako** huweka mpangilio wake yenyewe. Chini ya **Matukio** lile la karibu zaidi kwa wakati hutangulia, pamoja na **Leo**, **Wikendi hii** na **Siku 7 zijazo**. Utafutaji huonyesha machapisho yanayolingana vyema na maneno yako. Kwenye simu, vuta orodha chini ili kuiburudisha.
 
 Kwenye jumuiya ya kimataifa, Soko huonyesha machapisho mapya zaidi ndani ya kilomita 250 kutoka eneo lako (eneo la makadirio unaloipa jumuiya unapojiunga, au katika **Mipangilio**), kila chapisho likiwa na umbali wake. Mstari ulio juu ya orodha husema hivyo: **Mpya zaidi ndani ya km 250 kutoka eneo lako.** Ni sawa kwenye simu na kwenye programu ya wavuti, na kwenye simu haihitaji uiruhusu programu kutumia eneo lako. Ukiwa na **Umbali**, programu zote mbili huonyesha mpya zaidi ndani yake. Kwenye programu ya wavuti mstari huo basi husema **Mpya zaidi ndani ya km 5 kutoka mahali ulipochagua.**, na kila chapisho huonyesha umbali wake. Kwenye programu ya wavuti, karibu na eneo lako mstari una **Onyesha kila mahali** kwa ajili ya mpya zaidi kutoka kila mahali. Ukiwa na **Umbali**, fungua **Umbali** na uguse **Weka upya** ili kurudi kwenye eneo lako, kisha uguse **Onyesha kila mahali**. Zinapokuwa chini ya nane karibu nawe, mpya zaidi kutoka mahali pengine huja chini yake, chini ya **Mpya zaidi kutoka mahali pengine**, kwenye simu na kwenye programu ya wavuti. Hazije ukiwa umechagua **Umbali**, umeandika utafutaji, au unatazama **Matukio**. Tazama "Kupata vitu vilivyo karibu".
 
@@ -44,16 +44,33 @@ Safu ya vitufe chini ya utafutaji huchagua kile unachokiona:
 
 Safu ya pili huipunguza zaidi. Kwenye simu:
 
-- **Kategoria Zote:** chagua kategoria moja, kama vile Chakula, Vifaa au Bustani.
+- **Kitengo:** chagua kategoria moja, kama vile Chakula, Vifaa au Bustani.
 - **Umbali:** machapisho yaliyo ndani ya umbali fulani kutoka sehemu fulani pekee. Tazama "Kupata vitu vilivyo karibu".
-- **Uaminifu:** machapisho ya wanachama ambao bado hawajafanya biashara pekee (**Waanzilishi**), ya **Wageni**, au ya wanachama wenye angalau beji fulani ya uaminifu.
+- **Zaidi:** vichujio vilivyobaki.
+
+Baadhi ya vichujio chini ya **Zaidi** vikiwa vimewashwa, kitufe husema ni vingapi, kama **Zaidi · 2**. **Zaidi** ina:
+
 - **Maharagwe pekee:** huficha machapisho ambayo pia yanaomba pesa taslimu kiasi.
+- **Wanachama wapya:** machapisho ya wanachama ambao bado hawajafanya biashara pekee.
+- **Kila mtu na vikundi vyangu**, au mojawapo ya vikundi vyako, ikiwa wewe ni mwanachama wa vyovyote.
+- **Mwongozo wa Bei:** vitu kwa kawaida hugharimu nini hapa.
 
-Kwenye programu ya wavuti vitufe ni **Kitengo**, **Umbali**, **🌱 Wanachama wapya** (wanachama ambao bado hawajafanya biashara) na **🫘 Maharagwe pekee**. Hakuna kichujio cha Uaminifu.
+Chini ya **Kura za maoni**, safu ya pili ni **Umbali** na **Zaidi**. Chini ya **Matukio** ni vitufe vya tarehe na kalenda, pamoja na **Zaidi** ikiwa wewe ni mwanachama wa kikundi.
 
-Ikiwa wewe ni mwanachama wa vikundi, safu ya vitufe vya vikundi hutokea pia. **Vikundi Vyote na Hadharani** huonyesha kila kitu; kitufe cha kikundi huonyesha machapisho ya kikundi hicho tu. Kwenye programu ya wavuti vikundi viko kwenye menyu kunjuzi badala ya safu mlalo.
+Jumuiya ya kimataifa haina Maharagwe, kwa hivyo haina **Wanachama wapya**, **Maharagwe pekee** wala **Mwongozo wa Bei**, kwenye simu au kwenye programu ya wavuti. Kwenye simu, **Zaidi** huko ina vikundi vyako tu, na ipo tu ikiwa wewe ni mwanachama wa kikundi.
 
-Kwenye simu, ikiwa hakuna kinacholingana, gusa **Futa Vichujio Vyote**. Kwenye programu ya wavuti orodha tupu husema **Hakuna vitu vilivyopatikana**, na hakuna kitufe kama hicho.
+Simu hukumbuka umbali wako, **Maharagwe pekee** na jinsi orodha inavyoonekana. Kichujio kikiwa kimewashwa, **Vichujio vimewashwa** na **Futa** huonekana juu ya chapisho la kwanza.
+
+Kwenye programu ya wavuti safu ya pili ina **Kitengo**, **Umbali** na **Zaidi**. **Kitengo** hufungua picha chini ya safu: gusa moja, au **Zote** kwa kategoria zote. **Zaidi** ina vilivyobaki, na kila chaguo huanza kufanya kazi mara moja:
+
+- **Maharagwe pekee:** huficha matangazo ambayo pia yanahitaji pesa taslimu.
+- **Wanachama wapya:** machapisho ya watu ambao bado wanasubiri biashara yao ya kwanza pekee.
+- **Kila mtu na vikundi vyangu**, ikiwa wewe ni mwanachama wa kikundi: igusa ili kuchagua kikundi kimoja.
+- **Mwongozo wa Bei:** vitu kwa kawaida hugharimu nini.
+
+Hakuna kichujio cha Uaminifu kwenye programu ya wavuti. **›** mwishoni mwa safu inamaanisha kuna zaidi: telezesha safu kuelekea pembeni.
+
+Kwenye simu, ikiwa hakuna kinacholingana, gusa **Futa Vichujio Vyote**. Kwenye programu ya wavuti orodha tupu husema **Hakuna vitu vilivyopatikana**, na **Futa vichujio** chini yake. Kategoria, umbali au chochote katika **Zaidi** kikiwa kimewashwa na kuna machapisho ya kuona, programu ya wavuti husema **Vichujio vimewashwa** juu ya lile la kwanza: gusa **Futa** kando yake ili kuvizima.
 
 Kwenye simu, unaposogeza chini na utafutaji au kichujio kikiwa kimewashwa, kibandiko kidogo juu huonyesha ni nini. Gusa kibandiko ili kukibadilisha. Gusa **✕** juu yake ili kufuta utafutaji na kila kichujio.
 
@@ -77,11 +94,11 @@ Gusa chapisho ili kulifungua. Hakuna kitufe tofauti cha KUTAZAMA; kugusa popote 
 - **Tuma ujumbe** na jina lake: uliza swali kabla ya kujitolea.
 - Gusa jina lake ili kuona wasifu wake, maoni na uaminifu.
 - **Ripoti Tangazo** ikiwa ni ulaghai, la kukera, linapotosha, au linaweka mtoto hatarini (**Usalama wa mtoto**).
-- **Mzuie Mtumiaji** ili kuficha machapisho na soga zake kwenye simu yako. Pia huwajulisha wasimamizi wako. Tazama "Kuzuia mtu".
+- **Zuia** na jina lake, ili kuficha machapisho na soga zake. Hakutumwi ripoti isipokuwa ukitia alama kwenye kisanduku chake. Programu ya simu ya zamani inasema **Mzuie Mtumiaji**, na pia huwajulisha wasimamizi wako. Tazama "Kuzuia mtu".
 - Makubaliano yako juu yake, ikiwa unayo: kilichoshikiliwa, ni hatua ya nani, na vitufe vyake, mahali pa **Kubali Ofa** au **Naweza kufanya hili**. Kwenye chapisho lako mwenyewe, kila makubaliano yanayoendelea juu yake. Tazama "Makubaliano hatua kwa hatua".
 - **Mtu mwingine amechukua kwa sasa.** ikiwa mtu mwingine amelichukua na si mojawapo ya yale yanayobaki wazi.
 
-Kwenye programu ya wavuti vitufe vilivyo kwenye chapisho ni **💬 Ujumbe** na **🚩 Ripoti**. Mzuie mtu kutoka kwenye wasifu wake.
+Kwenye programu ya wavuti vitufe vilivyo kwenye chapisho ni **💬 Ujumbe** na **🚩 Ripoti**, pamoja na **Zuia** na jina lake kando yake.
 
 Kwenye jumuiya ya kimataifa chapisho halina bei katika Maharagwe: husema kile ambacho mtu huyo angependa kupata badala yake. Pale ambapo bei ingekuwa, husema "🏘️ Katika jumuiya ya eneo hii ni bei kwa maharagwe ›". Badala ya kuliomba, chapisho huonyesha **Ombi · Maharagwe yameshikiliwa kwa usalama 🏘️**: kiguse ili kuona jinsi makubaliano yanavyofanya kazi katika jumuiya ya eneo. Kumtumia mtu ujumbe kunafanya kazi kama popote pengine. Tazama "Maharagwe na jumuiya ya kimataifa".
 

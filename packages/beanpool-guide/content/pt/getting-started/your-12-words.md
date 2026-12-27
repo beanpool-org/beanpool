@@ -3,7 +3,7 @@ slug: your-12-words
 title: Suas 12 palavras
 summary: As 12 palavras são a chave da sua conta. Por que importam, onde encontrá-las, como mantê-las seguras e como adicionar um login como alternativa.
 related: recovery, joining, communities, faq
-source-hash: 3128703acde3849f
+source-hash: ecc6f7737daaccbe
 ---
 
 ## Por que elas são importantes

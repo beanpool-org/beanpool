@@ -776,11 +776,17 @@
   "Your first week": "اولین هفته شما",
   "🤝 IN TRUST": "🤝 در امانت",
   "✋ ASKED": "✋ درخواست‌شده",
-  "{name} · {n} Beans held · since {date}": "{name} · {n} لوبیا نگه‌داشته شده · از {date}",
+  "{name} · {n} Bean held · since {date}|{name} · {n} Beans held · since {date}": {
+    "one": "{name} · {n} لوبیا نگه‌داشته شده · از {date}",
+    "other": "{name} · {n} لوبیا نگه‌داشته شده · از {date}"
+  },
   "{name} · no Beans held · since {date}": "{name} · هیچ لوبیایی نگه‌داشته نشده · از {date}",
   "Deals under way: {n}": "معامله‌های در جریان: {n}",
   "You act for {name} here.": "اینجا از طرف {name} اقدام می‌کنید.",
-  "You're helping with this · {n} Beans held for you": "دارید در این کمک می‌کنید · {n} لوبیا برای شما نگه‌داشته شده",
+  "You're helping with this · {n} Bean held for you|You're helping with this · {n} Beans held for you": {
+    "one": "دارید در این کمک می‌کنید · {n} لوبیا برای شما نگه‌داشته شده",
+    "other": "دارید در این کمک می‌کنید · {n} لوبیا برای شما نگه‌داشته شده"
+  },
   "You're helping with this · no Beans held": "دارید در این کمک می‌کنید · هیچ لوبیایی نگه‌داشته نشده",
   "You offered to help · waiting on {name}": "پیشنهاد کمک دادید · در انتظار {name}",
   "You asked to borrow it · nothing is held until {name} says yes": "درخواست کردید آن را قرض بگیرید · تا {name} موافقت نکند چیزی نگه‌داشته نمی‌شود",
@@ -3252,7 +3258,10 @@
     "other": "{n} کیلو به ازای هر کیلو {price} لوبیا برابر با {total} لوبیا می‌شود."
   },
   "Buy for {enterprise}": "خرید برای {enterprise}",
-  "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": "{stall} مبلغ {n} لوبیا به {seller} بابت {count} عدد از «{title}» پرداخت می‌کند. {seller} مبلغ {net} لوبیا دریافت می‌کند؛ {fee} لوبیا به مشاع می‌رود. BeanPool فقط لوبیاها را جابه‌جا می‌کند. هرگونه پول نقد میان شما و خریدار است.",
+  "{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Bean goes to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.|{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": {
+    "one": "{stall} مبلغ {total} به {seller} بابت {count} عدد از «{title}» پرداخت می‌کند. {seller} مبلغ {net} دریافت می‌کند؛ {fee} لوبیا به مشاع می‌رود. BeanPool فقط لوبیاها را جابه‌جا می‌کند. هرگونه پول نقد میان شما و خریدار است.",
+    "other": "{stall} مبلغ {total} به {seller} بابت {count} عدد از «{title}» پرداخت می‌کند. {seller} مبلغ {net} دریافت می‌کند؛ {fee} لوبیا به مشاع می‌رود. BeanPool فقط لوبیاها را جابه‌جا می‌کند. هرگونه پول نقد میان شما و خریدار است."
+  },
   "An enterprise can take up only an Offer priced for each one.": "یک طرح تجاری فقط می‌تواند پیشنهادی را بپذیرد که برای هر عدد قیمت‌گذاری شده باشد.",
   "That sale was cancelled, so nothing more was paid.": "آن فروش لغو شد، بنابراین مبلغ دیگری پرداخت نشد.",
   "This Offer is no longer on the board, so nothing was paid.": "این پیشنهاد دیگر در فهرست نیست، بنابراین چیزی پرداخت نشد.",
@@ -3392,7 +3401,10 @@
   "Clear": "پاک کردن",
   "Back": "بازگشت",
   "Pay now": "پرداخت فوری",
-  "This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand.": "این بلافاصله به {seller} پرداخت می‌کند: {net} لوبیا به او می‌رسد و {fee} لوبیا به مشاع می‌رود، پس فقط وقتی کالا را در دست دارید از آن استفاده کنید.",
+  "This pays {seller} straight away: they get {net} and {fee} Bean goes to the Commons, so use it only with the goods in hand.|This pays {seller} straight away: they get {net} and {fee} Beans go to the Commons, so use it only with the goods in hand.": {
+    "one": "این بلافاصله به {seller} پرداخت می‌کند: {net} به او می‌رسد و {fee} لوبیا به مشاع می‌رود، پس فقط وقتی کالا را در دست دارید از آن استفاده کنید.",
+    "other": "این بلافاصله به {seller} پرداخت می‌کند: {net} به او می‌رسد و {fee} لوبیا به مشاع می‌رود، پس فقط وقتی کالا را در دست دارید از آن استفاده کنید."
+  },
   "Pay now is only for an Offer priced for each one. Take this one up and release it once you have what you paid for.": "پرداخت فوری فقط برای پیشنهادی است که به ازای هر عدد قیمت‌گذاری شده باشد. این مورد را بپذیرید و پس از دریافت آنچه بابتش پرداخت کرده‌اید، آن را آزاد کنید.",
   "You already have a deal under way on this Offer. Release it from Your deals once you have what you paid for.": "از قبل روی این پیشنهاد معامله‌ای در حال انجام دارید. پس از دریافت آنچه بابتش پرداخت کرده‌اید، آن را از «معاملات شما» آزاد کنید.",
   "Pay now didn’t go through, so nothing was paid.": "پرداخت فوری انجام نشد، بنابراین مبلغی پرداخت نشد.",

@@ -3,7 +3,7 @@ slug: keepers
 title: സൂക്ഷിപ്പുകാർ
 summary: ഒരു സംരംഭം നടത്തുകയും അതിന് പിന്നിൽ നിൽക്കുകയും ചെയ്യുന്നവർ. എങ്ങനെ ചേരാം, എതിർക്കാം, ഒഴിയാം.
 related: enterprises, rules, credit-line, commons-fund
-source-hash: da08d42d0c24207b
+source-hash: 7413c0f4e6022597
 ---
 
 ## ഒരു സൂക്ഷിപ്പുകാരൻ എന്താണ് ചെയ്യുന്നത്

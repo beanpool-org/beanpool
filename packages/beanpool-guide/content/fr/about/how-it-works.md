@@ -3,7 +3,7 @@ slug: how-it-works
 title: Comment marche BeanPool
 summary: Haricots, échanges, offres et demandes, et crédit, en mots simples.
 related: posting, a-deal-step-by-step, credit-line, gifts, circulation-fee, trust-badges
-source-hash: 91bafbe76166fabc
+source-hash: 31cd238b2fd4f6bb
 ---
 
 ## Les haricots
@@ -27,7 +27,7 @@ Dans une communauté avec des haricots, les haricots que vous détenez sont à v
 ## Comment fonctionne un échange
 
 - Vous trouvez une Offre qui vous intéresse et vous la demandez, ou quelqu'un répond à votre Demande.
-- Quand l'échange est convenu, les haricots de la personne qui achète sont mis en sécurité. Personne ne peut les dépenser pendant que l'échange est en cours.
+- Quand l'échange est convenu, les haricots de la personne qui achète sont retenus en fiducie. Personne ne peut les dépenser pendant que l'échange est en cours.
 - Le travail est effectué.
 - La personne qui achète confirme que c'est fait. Les haricots vont alors à la personne qui vend.
 
@@ -55,7 +55,7 @@ Votre ligne de crédit grandit avec votre **confiance** :
 - Les évaluations avec étoiles comptent. Si des personnes vous évaluent, votre note moyenne module la confiance que rapportent vos échanges : 5 étoiles en conservent la totalité, 1 étoile en conserve 60 %.
 - Une ligne de crédit peut descendre au plus à 2 000 haricots sous zéro. Une communauté qui confirme ses membres peut accorder davantage (voir ci-dessous).
 
-## Vos Offres ouvrent votre crédit
+## Votre première Offre ouvre votre crédit
 
 La part de votre ligne de crédit que vous pouvez utiliser dépend de vos Offres.
 
@@ -81,8 +81,8 @@ Un badge est une reconnaissance, rien de plus. Il ne débloque rien. Tout le mon
 Votre communauté dispose d'un fonds partagé de haricots appelé les **Communs**. Les frais y sont versés. Les membres décident ensemble de son utilisation.
 
 - **Frais de marché :** 1,5 % de chaque paiement sur le marché va aux Communs. Ce montant est prélevé sur ce que reçoit la personne qui vend.
-- **Frais de circulation :** les haricots sont faits pour circuler, pas pour dormir. Les 200 premiers haricots que vous détenez sont toujours exempts de frais. Au-delà, de petits frais mensuels vont aux Communs : 1 % par mois sur les haricots entre 200 et 500, 1,5 % entre 500 et 1 000, 2 % entre 1 000 et 2 000, et 2,5 % au-dessus de 2 000.
-- Les soldes sous zéro ne paient jamais de frais de circulation. Les dons ne paient jamais de frais.
+- **Frais mensuels :** les haricots sont faits pour circuler, pas pour dormir. Les 200 premiers haricots que vous détenez sont toujours exempts de frais. Au-delà, de petits frais mensuels vont aux Communs : 1 % par mois sur les haricots entre 200 et 500, 1,5 % entre 500 et 1 000, 2 % entre 1 000 et 2 000, et 2,5 % au-dessus de 2 000.
+- Les soldes sous zéro ne paient jamais de frais mensuels. Les dons ne paient jamais de frais.
 
 ## Entreprises et groupes
 

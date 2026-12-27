@@ -4,7 +4,7 @@ title: Kontostand und Historie
 summary: Wie viele Bohnen du hast, was gebunden ist, jeder Handel und jedes Geschenk und wer deinen Kontostand sehen kann.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: Deine Bohnen: dein Guthaben, was in einem Deal gebunden ist, und jeder Handel sowie jedes Geschenk. Jeder startet bei null.
-source-hash: 37384dacdaea39e0
+source-hash: 5d526b4d7dedf8d5
 ---
 
 ## Wie du es öffnest
@@ -20,7 +20,7 @@ Das Buch öffnet sich auf **Wallet**. Der zweite Tab ist **Stufen** (dein Vertra
 - **Das Gemeingut:** der gemeinsame Pool deiner Community.
 - **Kreditrahmen:** wie weit du unter null gehen kannst, als Zahl: 500 heißt, du kannst bis −500 gehen. Dabei steht auch, wie viel Hilfe das ungefähr ist, bei 40 Bohnen pro Stunde. Siehe „Dein Kreditrahmen“.
 - Wie viele deiner Bohnen in laufenden Deals gebunden sind, sofern welche vorhanden sind. Tippe darauf, um **Deine Vereinbarungen** bei **In Bearbeitung** zu öffnen, wo diese Deals stehen. Im Web ist es das Feld **Treuhänderisch verwahrt**.
-- **Monatsgebühr:** wird angezeigt, wenn du Bohnen besitzt. Siehe „Die Umlaufgebühr“.
+- **Monatsgebühr:** wird angezeigt, wenn du Bohnen besitzt. Siehe „Die Monatsgebühr“.
 - **Projektbeiträge:** Bohnen, die du für Projekte zugesagt hast, falls vorhanden.
 - **Bohnen senden:** ein Geschenk senden. Siehe „Bohnen schenken“.
 
@@ -38,4 +38,4 @@ Die Liste bietet derzeit noch keine Such- oder Filterfunktionen.
 
 ## ⓘ-Schaltflächen
 
-Tippe auf dem Smartphone auf das **ⓘ** neben „Dein Guthaben“ für eine kurze Erklärung deines Guthabens und deines Kreditrahmens. Die Karte oben im Buch erklärt sich selbst: Tippe darauf, auf dem Smartphone oder im Web, für **Deine Bohnen und dein Kreditrahmen**.
+Tippe auf dem Smartphone auf das **ⓘ** neben „Dein Guthaben“ für eine kurze Erklärung deines Guthabens und deines Kreditrahmens. Die Karte oben im Buch erklärt sich selbst: Tippe darauf, auf dem Smartphone oder im Web, für **Deine Bohnen und dein Kreditrahmen**. Wenn ein Admin deinen Kreditrahmen eingefroren hat, sagt das eine Karte anstelle der Leiste, und darauf zu tippen bewirkt nichts.

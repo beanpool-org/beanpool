@@ -3,7 +3,7 @@ slug: beans-and-the-global-community
 title: Haricots et communauté globale
 summary: Le rôle de la communauté globale, une communauté parmi d'autres, et ce que vous y voyez : le repère 🏘️ Communauté locale, la communauté exemple Example Valley, l'attente des haricots et comment lancer ou trouver une communauté locale.
 related: finding-a-community, how-it-works, joining, communities, your-balance, decisions
-source-hash: 55de617338c84bd8
+source-hash: 0d235f6fbf279f35
 ---
 
 ## À quoi sert la communauté globale
@@ -31,7 +31,7 @@ Une communauté locale y ajoute un registre de qui a aidé qui, en **haricots**.
 Certaines parties de BeanPool vivent dans une communauté locale :
 
 - les haricots et votre Registre ;
-- les accords, où les haricots sont conservés en sécurité jusqu'à ce que la tâche soit accomplie ;
+- les accords, où les haricots sont retenus en fiducie jusqu'à ce que la tâche soit accomplie ;
 - les entreprises et les haricots partagés des Communs ;
 - les Décisions, les votes qui engagent une communauté ;
 - les invitations.
@@ -55,7 +55,7 @@ Les écrans comportant le repère affichent **Vallée d'Exemple** : une communau
 
 - **Registre :** un membre d'exemple avec 85 haricots, une marge de dépense jusqu'à −200, un badge de confiance, et quelques échanges récents, comme du pain, une heure de jardinage et quelques semis.
 - **Communs :** l'Example Valley Bakery, une entreprise dont les membres sont gestionnaires, et une Décision : un bac à compost, financé par les haricots partagés des Communs.
-- **Vos accords,** dans le Marché : trois exemples d'accords : un qui attend votre action, un avec les haricots retenus en sécurité, et un terminé.
+- **Vos accords,** dans le Marché : trois exemples d'accords : un qui attend votre action, un avec les haricots retenus en fiducie, et un terminé.
 
 Personne dans Example Valley n'a de nom. Vous voyez « un voisin », « les Communs » ou « l'Example Valley Bakery ». Rien de tout cela n'est réel, et rien n'est à vous.
 

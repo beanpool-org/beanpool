@@ -3,7 +3,7 @@ slug: posting
 title: Pubblicare un'offerta o richiesta
 summary: Pubblica qualcosa che darai o farai per gli altri, oppure qualcosa che stai cercando.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: aedd45896f8e91c0
+source-hash: 2297dad8baa5be49
 ---
 
 ## La tua prima Offerta
@@ -18,26 +18,27 @@ In una comunità con i fagioli hai bisogno di un nome e di una foto profilo. Dov
 
 ## Pubblicazione
 
-- Tocca **+ PUBBLICA** nella scheda Mercato o sulla Mappa.
-- Scegli **Offerta** (qualcosa che darai o farai per gli altri) o **Richiesta** (qualcosa che stai cercando). La riga sotto ogni scelta dice lo stesso. Il modulo si apre sulla Mappa.
+- Tocca **+ PUBBLICA** nella scheda Mercato o sulla Mappa. Su un telefono piccolo il pulsante del Mercato è un **+** rotondo.
+- Scegli **Offerta** (qualcosa che darai o farai per gli altri) o **Richiesta** (qualcosa che stai cercando). La riga sotto ogni scelta dice lo stesso. Sul telefono, il pulsante Indietro di Android ti riporta dal modulo a queste scelte.
 - **Titolo:** poche parole, fino a 50 caratteri sul telefono. "Pagnotta a lievitazione naturale", "Passaggio in città il venerdì".
-- **Categoria:** scegli quella più adatta.
+- **Categoria:** scegli quella più adatta. Sul telefono, le categorie sono riquadri.
 - **Descrizione:** cosa, quando, dove, tutto ciò che le persone dovrebbero sapere.
 - **Foto:** almeno una, fino a cinque. Tocca **Fotocamera**, **Galleria** (che si apre su **Album**), o **Sfoglia file** (per scegliere da qualsiasi cartella del dispositivo). Ogni Offerta e Richiesta ha bisogno di almeno una foto.
 - **Posizione:** tocca **La mia posizione**, o **Inserisci un segnaposto** e tocca la mappa, poi **Conferma segnaposto**. Ogni membro della tua comunità può vedere il pin, quindi posizionalo nelle tue vicinanze invece che sulla porta di casa se preferisci. Vedi "Dove va il tuo pin".
 - **Prezzo:** un numero di fagioli. Tocca il pulsante dell'unità per scegliere **Totale**, **/ Ora**, **/ Giorno**, **/ Settimana** o **/ Mese**. Tocca **GRATIS** per regalarlo. Un annuncio con prezzo 0 riporta **Gratuito** ovunque compaia il suo prezzo, senza il simbolo dei fagioli, e una Richiesta a 0 riporta **Cercasi aiuto gratuito** nella sua pagina. Un post con un prezzo sopra 0 **/ Settimana** o **/ Mese** crea un accordo ricorrente quando qualcuno lo accetta: ogni settimana o mese viene pagato quando inizia. Un post gratuito, o una cosa che presti con una tariffa settimanale, no. Vedi "Accordi ricorrenti". In un'Offerta di più esemplari della stessa cosa, scegli **Cadauno**: imposti un prezzo per uno, dici quanti ne hai, e puoi aggiungere un prezzo per tutti. Vedi "Vendere più di uno".
 - Tocca **Pubblica Offerta** o **Pubblica Richiesta**.
 
-Finché non è stato compilato tutto il necessario, il pulsante indica cosa manca, come **Aggiungi una foto** o **Imposta un prezzo**.
+Finché non è stato compilato tutto il necessario, il pulsante nomina la prima cosa che manca, dall'alto del modulo in giù: **Aggiungi un titolo**, **Seleziona una categoria**, **Aggiungi una descrizione**, **Aggiungi una foto**, **Imposta una posizione**, **Imposta un prezzo**. Toccandolo ti porta lì.
 
 Nell'app web i passaggi sono leggermente diversi:
 
-- Tocca il pulsante **+** sulla Mappa (chiamato **Nuovo post**), o **+ PUBBLICA** nel Mercato.
-- Per posizionare il pin, tocca **La mia posizione**, oppure tocca **Inserisci un segnaposto** e poi tocca la mappa. Non è presente **Conferma segnaposto**.
-- Il prezzo è una casella numerica con un elenco di unità (**Totale**, **/ Ora**, **/ Giorno**, **/ Settimana**, **/ Mese**). Non è presente il pulsante **GRATIS**: digita 0 per regalarlo.
+- Tocca il pulsante **+** sulla Mappa (chiamato **Nuovo post**), o **+ PUBBLICA** nel Mercato. In una finestra piccola quello del Mercato è un **+** rotondo, e anche la Home lo ha.
+- Scegli che cosa pubblicare: **Offerta**, **Richiesta**, **Sondaggio** o **Evento**. Il pulsante **‹** in alto torna a questa scelta.
+- Il modulo segue l'ordine del telefono: titolo, categoria, etichette, descrizione, foto, luogo, prezzo. In una finestra piccola riempie lo schermo.
+- Per posizionare il pin, tocca **La mia posizione**, oppure tocca **Metti un segnaposto**, tocca la mappa e poi **Conferma**.
+- Il prezzo è una casella numerica con un elenco di unità (**Totale**, **/ Ora**, **/ Giorno**, **/ Settimana**, **/ Mese**). Tocca **GRATIS** per regalarlo.
 - Il titolo non ha il limite di 50 caratteri.
-- Il pulsante riporta **Serve un luogo sulla mappa** o **Compila i campi obbligatori** finché manca qualcosa. Rimane inoltre grigio finché non hai aggiunto almeno una foto.
-- Il modulo non salva bozze.
+- Un'Offerta o una Richiesta non finita resta nel tuo browser, e ritorna la prossima volta che pubblichi.
 
 ## Sulla comunità globale
 
@@ -61,7 +62,7 @@ Togli la spunta e il tuo nome sparisce subito. Un messaggio già inviato resta t
 
 ## Non sai quanto chiedere?
 
-Sul telefono, tocca **Non sai quanto chiedere?** sotto il prezzo. Nell'app web il modulo non ha questa riga: apri invece **💡 Guida ai prezzi** nel Mercato. Una guida indicativa: 40 fagioli corrispondono a circa un'ora di tempo di una persona. La **Guida ai prezzi della comunità** riporta stime per molti beni e servizi di uso comune. Sul telefono, toccandone una si compila un'Offerta per te. Nell'app web, toccandone una si apre il modulo Nuovo post sulla Mappa senza compilare nulla.
+Sul telefono, tocca **Non sai quanto chiedere?** sotto il prezzo. Nell'app web il modulo non ha questa riga: nel Mercato, tocca invece **Altro**, poi **Guida ai prezzi**. Una guida indicativa: 40 fagioli corrispondono a circa un'ora di tempo di una persona. La **Guida ai prezzi della comunità** riporta stime per molti beni e servizi di uso comune. Sul telefono, toccandone una si compila un'Offerta per te. Nell'app web, toccandone una si apre il modulo Nuovo post sulla Mappa senza compilare nulla.
 
 Sotto il prezzo vedi quanto riceverai al netto della commissione di mercato dell'1,5%. I doni non hanno commissioni.
 

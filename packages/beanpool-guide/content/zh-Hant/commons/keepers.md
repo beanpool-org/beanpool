@@ -3,7 +3,7 @@ slug: keepers
 title: 管理人
 summary: 共同經營並擔當事業責任的人。如何加入、提出異議以及退出。
 related: enterprises, rules, credit-line, commons-fund
-source-hash: da08d42d0c24207b
+source-hash: 7413c0f4e6022597
 ---
 
 ## 管理人做什麼

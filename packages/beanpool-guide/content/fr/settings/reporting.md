@@ -3,16 +3,17 @@ slug: reporting
 title: Signaler un problème
 summary: Alerter les modérateurs de votre communauté à propos d'une annonce, d'un événement, d'une publication du Pouls, d'un projet, d'une entreprise, d'un message dans une discussion ou d'une publication du forum.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 77e1731812e4509a
+source-hash: 6a5efc2c890b213f
 ---
 
 ## Ce que vous pouvez signaler
 
+- **Une personne :** ouvrez son profil, touchez **⋯** (**Plus d'options**), puis **Signaler** et son nom. Cochez **Bloquer aussi …** si vous le voulez aussi. Une ancienne application mobile n'a pas ce signalement : y bloquer la personne en envoie un. Voir « Bloquer quelqu'un ».
 - **Une annonce sur le Marché :** ouvrez-la et touchez **Signaler l'annonce** (dans l'application web, **Signaler**).
 - **Un événement :** ouvrez-le et touchez **Signaler l'événement**.
 - **Une publication du Pouls :** touchez le petit drapeau dessus.
 - **Un projet ou une entreprise :** ouvrez-le et touchez **Signaler le projet** ou **Signaler l'entreprise** en bas.
-- **Un message dans une discussion :** dans la discussion d'un groupe ou une discussion avec une personne, sur le téléphone, touchez le message, puis le drapeau (**Signaler le message**). Dans l'application web, touchez **Signaler** en dessous. Vous pouvez signaler les messages de n'importe qui, sauf les vôtres.
+- **Un message dans une discussion :** dans la discussion d'un groupe ou une discussion avec une personne, sur le téléphone, touchez le message, puis **Signaler** dans le menu qui s'ouvre. Dans l'application web, touchez **Signaler** en dessous. Vous pouvez signaler les messages de n'importe qui, sauf les vôtres.
 - **Une publication du forum :** touchez **⋯** dessus, puis **Signaler**. Voir « Le forum ».
 - **Une demande de message :** touchez **Signaler** sur la demande. Cela bloque aussi la personne qui l'a envoyée. Si elle a supprimé le message, ou si votre communauté ne l'accepte pas, votre signalement la concernant part sans ses mots. Elle reste tout de même bloquée.
 
@@ -30,9 +31,7 @@ Une discussion avec une personne est elle aussi chiffrée de bout en bout, mais 
 
 Un message vocal se signale comme n'importe quel autre message. Les modérateurs de votre communauté ne peuvent pas encore écouter un message vocal signalé dans les Paramètres : ils voient qu'il a été signalé, qui l'a envoyé et votre motif. Voir « Messages vocaux ».
 
-Pour signaler une personne dans l'application mobile, plutôt qu'un message, bloquez-la : le blocage transmet également un signalement aux modérateurs de votre communauté. Voir « Bloquer quelqu'un ».
-
-Dans l'application web, une discussion avec une personne comporte un bouton de signalement en haut : un drapeau, accompagné du mot **Signaler** sur un écran large. Le profil d'un membre dans l'application web en possède un également : le drapeau en haut, ou **Signaler le membre** plus bas. Les deux utilisent les mêmes motifs.
+Dans l'application web, une discussion avec une personne comporte un bouton de signalement en haut : un drapeau, accompagné du mot **Signaler** sur un écran large. Le profil d'un membre propose **Signaler** sous **⋯**, comme sur le téléphone. Les deux utilisent les mêmes motifs.
 
 ## Que se passe-t-il ensuite
 

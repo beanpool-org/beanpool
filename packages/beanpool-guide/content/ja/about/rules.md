@@ -3,7 +3,7 @@ slug: rules
 title: ルールと決定の仕組み
 summary: 投票、投票率、秘密投票、投票できる人、停止処分、メンバーの除名、小さなコミュニティ、運営者、まとめ役および代表まとめ役について説明します。
 related: decisions, proposing-a-decision, polls, keepers, groups, people
-source-hash: bae1cf96508788d8
+source-hash: 15ab2ff449fcc8fe
 ---
 
 ## コミュニティに問いかける2つの方法

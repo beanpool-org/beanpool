@@ -3,7 +3,7 @@ slug: enterprises
 title: プロジェクトと事業体
 summary: 独自の豆を持つ共同の取り組みです。探す、支援する、または新しく立ち上げることができます。
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: ca043d6a7ffc5247
+source-hash: 85ae4dffe71f15d0
 ---
 
 ## プロジェクトと事業体とは

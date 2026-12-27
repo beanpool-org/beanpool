@@ -3,7 +3,7 @@ slug: selling-more-than-one
 title: Bán nhiều hơn một
 summary: Đặt giá cho mỗi món trong một Chia sẻ, cho biết bạn có bao nhiêu, và thêm giá cho tất cả. Người mua chọn số lượng thế nào, và số đếm thay đổi ra sao khi giao dịch bắt đầu, hoàn tất hoặc bị hủy.
 related: posting, a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, browsing-the-market
-source-hash: 4f612d292f73d833
+source-hash: c1b21439cee09436
 ---
 
 ## Khi nào nên dùng
@@ -32,7 +32,7 @@ Một dòng dưới ô cuối cùng cho bạn biết tình hình:
 - Một mức giá tốt, thấp hơn hoặc bằng giá bán từng cái: **Cả 20 với giá 5.500 đậu. Mua từng cái thì tổng là 6.000.**
 - Cao hơn giá mua từng cái: **Mua từng cái, 20 cái tổng cộng là 6.000 đậu. Giá cho tất cả không thể cao hơn mức đó.** Bài đăng sẽ bị từ chối cho đến khi bạn hạ giá xuống.
 
-Dưới giá, ứng dụng hiển thị số bạn nhận được sau khi trừ phí chợ 1,5%, cho một cái và cho tất cả: **1,5% dành cho cộng đồng. Bạn nhận 295,50 đậu cho mỗi cái, hoặc 5.417,50 đậu cho tất cả.** Một bài đăng miễn phí không có giá cho tất cả, và giá cho tất cả chỉ dành cho từ 2 món trở lên.
+Dưới giá, ứng dụng hiển thị số bạn nhận được sau khi trừ phí chợ 1,5%, cho một cái và cho tất cả: **Sau phí chợ 1,5% bạn nhận 295,50 đậu cho mỗi món, hoặc 5.417,50 đậu cho tất cả.** Ứng dụng điện thoại cũ hơn nói cùng ý đó bằng lời khác. Một bài đăng miễn phí không có giá cho tất cả, và giá cho tất cả chỉ dành cho từ 2 món trở lên.
 
 Nếu bạn đã nhập toàn bộ giá vào **Tổng cộng** rồi mới chọn **Mỗi cái**, con số đó sẽ chuyển sang ô giá cho tất cả, và ô giá cho một cái được để trống để bạn điền vào.
 
@@ -40,7 +40,7 @@ Phần còn lại của biểu mẫu giống như mọi Lời đề nghị: ít 
 
 ## Người mua thấy gì
 
-Trên thẻ, dòng giá ghi **300 đậu mỗi cái · còn 20 · hoặc tất cả với giá 5.500**. Trên thẻ nhỏ, giá nằm ở cuối hàng dưới dạng **300 🫘 mỗi cái**, với **còn 20 · hoặc tất cả với giá 5.500 🫘** dưới tiêu đề, và một ô hiển thị **CÒN 20**. Một bài miễn phí ghi **Miễn phí** với **còn 20** bên dưới. Trên chính bài đăng, ô giá hiển thị giá cho một cái, còn lại bao nhiêu cái, và **hoặc cả 20 với giá 5.500 đậu**.
+Trên thẻ, dòng giá ghi **300 đậu mỗi cái · còn 20 · hoặc tất cả với giá 5.500**. Trên thẻ nhỏ, giá nằm ở cuối hàng dưới dạng **300 đậu mỗi cái**, với **còn 20 · hoặc tất cả với giá 5.500 đậu** dưới tiêu đề (ứng dụng điện thoại cũ hơn vẽ hình hạt đậu thay cho chữ), và một ô hiển thị **CÒN 20**. Một bài miễn phí ghi **Miễn phí** với **còn 20** bên dưới. Trên chính bài đăng, ô giá hiển thị giá cho một cái, còn lại bao nhiêu cái, và **hoặc cả 20 với giá 5.500 đậu**.
 
 Giá cho tất cả chỉ dành cho đúng số lượng đó. Nó chỉ hiển thị khi mọi cái vẫn còn:
 
@@ -57,7 +57,7 @@ Mở Lời đề nghị và nhấn **🤝 Chấp nhận chia sẻ**. Một hộp
 - **Chọn số lượng:** dùng **−** và **+**, hoặc nhập số. Đó là một số nguyên từ 1 đến số còn lại, và hộp hiển thị giá cho một cái và số còn lại.
 - **Cả 20 với giá 5.500 đậu:** chỉ hiển thị khi giá cho tất cả đang được áp dụng, kèm theo mức rẻ hơn bao nhiêu so với mua từng cái (không ghi thêm gì khi giá bằng nhau). Tăng lên đủ 20 sẽ tự chọn lựa chọn này cho bạn, để không ai phải trả 6.000 khi đã có giá 5.500.
 
-Dưới các lựa chọn, hộp hiển thị số bạn sẽ trả và điều gì xảy ra với số đó: **3 × 300 = 900 đậu**, rồi **900 đậu được đưa vào ủy thác ngay bây giờ. Rob nhận 886,50 khi bạn giải phóng số đậu đó (1,5% dành cho cộng đồng).** Với tất cả: **Cả 20 với giá 5.500 đậu**, và **5.500 đậu được đưa vào ủy thác ngay bây giờ. Rob nhận 5.417,50 khi bạn giải phóng số đậu đó (1,5% dành cho cộng đồng).**
+Dưới các lựa chọn, hộp hiển thị số bạn sẽ trả và điều gì xảy ra với số đó: **3 × 300 = 900 đậu**, rồi **900 đậu hiện được giữ uỷ thác. Rob nhận 886,50 khi bạn giải phóng. Phí chợ 1,5% vào Commons.** Với tất cả: **Cả 20 với giá 5.500 đậu**, và **5.500 đậu hiện được giữ uỷ thác. Rob nhận 5.417,50 khi bạn giải phóng. Phí chợ 1,5% vào Commons.** Ứng dụng điện thoại cũ hơn nói cùng ý đó bằng lời khác.
 
 Nhấn **Xác nhận**. Đúng số Đậu đã hiển thị được giữ ủy thác, và trong cùng bước đó các món này được trừ khỏi số lượng, nên không ai khác có thể nhận chúng. Không phải chờ người bán đồng ý, và không có cách nào để hỏi trước rồi thỏa thuận sau. Như với mọi Lời đề nghị, bạn chỉ có thể có một giao dịch tại một thời điểm trên cùng một bài đăng.
 

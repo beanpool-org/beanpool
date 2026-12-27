@@ -3,7 +3,7 @@ slug: local-knowledge
 title: Savoirs locaux
 summary: Découvrir, l'étagère de votre communauté pour ce qui mérite d'être su : trouver une page, en suggérer une, la garder juste et comment un propriétaire ou un administrateur vérifie chacune.
 related: home, the-pulse, browsing-the-market, reporting, admins-ai-assistants, gifts
-source-hash: 2705787026927df5
+source-hash: b5e648807b8b0c63
 ---
 
 ## De quoi s'agit-il
@@ -52,7 +52,7 @@ Un membre qui a écrit 3 pages présentes dans Découvrir, chacune ayant aidé a
 
 ## Remercier l'auteur
 
-Sous une page écrite par quelqu'un d'autre, touchez le bouton à son nom, comme **🫘 Remercier Ada**. Il ouvre le formulaire habituel du Registre pour envoyer des haricots, avec l'auteur déjà choisi et une note comme **Merci pour « Bus pour la ville »** déjà remplie. Modifiez le montant ou la note, puis envoyez-le comme n'importe quel don de vos propres haricots. Personne d'autre ne paie quoi que ce soit. Le bouton n'apparaît que là où votre communauté utilise des haricots, et pas sur une page préparée avec un assistant IA. Voir « Envoyer un don ».
+Sous une page écrite par quelqu'un d'autre, touchez le bouton à son nom, comme **Remercier Ada**. Il ouvre le formulaire habituel du Registre pour envoyer des haricots, avec l'auteur déjà choisi et une note comme **Merci pour « Bus pour la ville »** déjà remplie. Modifiez le montant ou la note, puis envoyez-le comme n'importe quel don de vos propres haricots. Personne d'autre ne paie quoi que ce soit. Le bouton n'apparaît que là où votre communauté utilise des haricots, et pas sur une page préparée avec un assistant IA. Voir « Envoyer un don ».
 
 ## Suggérer une page
 

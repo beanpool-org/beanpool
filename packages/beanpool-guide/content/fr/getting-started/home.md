@@ -4,7 +4,7 @@ title: Accueil
 summary: Ce qu'est l'Accueil, les cartes sur téléphone et sur le web, comment les ajouter, déplacer ou retirer, choisir vos centres d'intérêt et confidentialité à la déconnexion.
 related: the-top-bar, browsing-the-market, your-profile, finding-a-community, beans-and-the-global-community
 help: Voici votre Accueil : quelques cartes sur ce qui vous attend et ce qui se passe près d’ici. Ajoutez une carte en bas, ou maintenez une carte pour les organiser.
-source-hash: d9a071406c49491b
+source-hash: 42e8c1653fefc5f6
 ---
 
 ## Ce qu'est l'Accueil
@@ -154,7 +154,7 @@ Sur le site web de la communauté globale, avant de rejoindre ou de vous connect
 
 ## Confidentialité et déconnexion
 
-- Lorsque vous vous déconnectez d'un appareil (dans l'application web, **Déconnexion (cet appareil uniquement)**, également intitulé **Retirer de cet appareil uniquement**), les copies de votre Accueil que cet appareil conservait en sont retirées : sa dernière réponse, votre disposition et vos étoiles. Dans l'application web, **Forcer l'effacement et la resynchronisation** et la suppression de votre compte effacent les mêmes copies.
+- Lorsque vous vous déconnectez d'un téléphone ou d'un navigateur (**Sign out of this phone** ou **Sign out of this browser**, dans les Paramètres), les copies de votre Accueil qu'il conservait en sont retirées : sa dernière réponse, votre disposition et vos étoiles. Dans l'application web, **Forcer l'effacement et la resynchronisation** et la suppression de votre compte effacent les mêmes copies.
 - Votre disposition et ce que vous avez étoilé sont également enregistrés sur votre compte auprès de votre communauté. Connectez-vous à nouveau, sur cet appareil ou sur un autre, et vous les récupérez. Un compte différent commence avec sa propre disposition et ses propres étoiles.
 - Dans l'application web, se déconnecter dans un autre onglet efface immédiatement l'Accueil du navigateur.
 - Si vous mettez **Un chat** sur l'Accueil, le serveur de votre communauté conserve les discussions que vous avez épinglées (trois au plus), jamais leur contenu. Il sait déjà dans quelles discussions vous êtes. Une discussion entre deux personnes, ou celle d'un groupe verrouillé, arrive toujours verrouillée, et seul votre téléphone ou votre navigateur l'ouvre. La discussion d'un événement ou d'une entreprise, ou celle d'un groupe sur un serveur qui ne sait pas encore verrouiller les discussions de groupe, est lisible par le serveur, comme dans **Chat**. La copie de l'Accueil conservée par un appareil garde verrouillées celles qui le sont, sans jamais les ouvrir.

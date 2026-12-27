@@ -1900,10 +1900,10 @@
     "other": "Itu {n} kata. Ketik seluruh 12 kata, secara berurutan."
   },
   "The 14 days ran out before a majority said yes.": "14 hari telah habis sebelum mayoritas mengatakan ya.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "other": "Masa tenggang 7 hari telah berakhir. Menyelesaikan akan menyapu {n} kacang ke sarana bersama, melepaskan semua kolaborator, dan menutup {name} untuk selamanya."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "other": "Masa tenggang 7 hari telah berakhir. Menyelesaikan akan menyapu {n} kacang ke sarana bersama, melepaskan semua pengurus, dan menutup {name} untuk selamanya."
   },
   "The 7-day grace period has elapsed. Ready to be finalised.": "Masa tenggang 7 hari telah berakhir. Siap untuk diselesaikan.",
@@ -2334,10 +2334,10 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "Penutupan selesai. Menyapu {amount} 🫘 ke sarana bersama dan melepaskan para pengurus.",
   "Wind-up initiated. 7-day grace period has begun.": "Penutupan dimulai. Masa tenggang 7 hari telah dimulai.",
   "Winding Up": "Sedang Ditutup",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "Penutupan mengembalikan {amount} kacang ke sarana bersama, melepaskan {n} kolaborator, dan menutup {name} untuk selamanya. Kolaborator mana pun dapat menghentikan ini selama 7 hari ke depan."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "other": "Penutupan mengembalikan {amount} kacang ke sarana bersama, melepaskan {n} pengurus, dan menutup {name} untuk selamanya. Pengurus mana pun dapat menghentikan ini selama 7 hari ke depan."
   },
   "Winding up — posting new listings is disabled.": "Sedang ditutup — pembuatan listing baru dinonaktifkan.",
@@ -3925,7 +3925,9 @@
   "⏸️ PAUSED": "⏸️ DIJEDA",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Pesan ini tidak dienkripsi, jadi BeanPool tidak dapat memastikan siapa penulisnya. Pesan ini tidak ditampilkan.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ Centang setidaknya satu komunitas, atau ia tetap di sini.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Kamu mengambil ini pada {date} · {n} Kacang disimpan dalam jaminan",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "other": "✅ Kamu mengambil ini pada {date} · {n} Kacang disimpan dalam jaminan"
+  },
   "✅ You took this up on {date}": "✅ Kamu mengambil ini pada {date}",
   "✏️ Add a title and start time": "✏️ Tambahkan judul dan waktu mulai",
   "⭐ Review": "⭐ Ulasan",

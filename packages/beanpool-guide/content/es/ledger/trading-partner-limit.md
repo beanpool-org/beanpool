@@ -3,7 +3,7 @@ slug: trading-partner-limit
 title: Límite de 500 frijoles por socio
 summary: Por qué intercambiar con muchas personas genera más confianza que comerciar mucho con una sola.
 related: credit-line, trust-badges, decisions, how-it-works
-source-hash: 832590eb930c9b0a
+source-hash: b11e8bdc6a07da9f
 ---
 
 ## Qué limita

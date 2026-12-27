@@ -3,16 +3,17 @@ slug: reporting
 title: Melaporkan masalah
 summary: Beri tahu moderator komunitasmu tentang kiriman, acara, kiriman Kabar, proyek, usaha, pesan di obrolan, atau kiriman di forum.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 77e1731812e4509a
+source-hash: 6a5efc2c890b213f
 ---
 
 ## Apa yang dapat kamu laporkan
 
+- **Seseorang:** buka profilnya, ketuk **⋯** (**Opsi lainnya**), lalu **Laporkan** dan namanya. Centang **Blokir juga …** jika kamu juga menginginkannya. Aplikasi ponsel versi lama tidak punya laporan seperti ini: memblokirnya di sana sudah mengirim laporan. Lihat "Memblokir seseorang".
 - **Postingan di Pasar:** buka postingan tersebut dan ketuk **Laporkan Postingan** (di aplikasi web, **Laporkan**).
 - **Acara:** buka acara tersebut dan ketuk **Laporkan acara**.
 - **Postingan Kabar:** ketuk bendera pada postingan tersebut.
 - **Proyek atau usaha:** buka dan ketuk **Laporkan Proyek** atau **Laporkan Usaha** di bagian bawah.
-- **Pesan di obrolan:** di obrolan grup atau obrolan dengan satu orang, di ponsel, ketuk pesan tersebut, lalu benderanya (**Laporkan pesan**). Di aplikasi web, ketuk **Laporkan** di bawahnya. Kamu dapat melaporkan pesan siapa pun kecuali pesanmu sendiri.
+- **Pesan di obrolan:** di obrolan grup atau obrolan dengan satu orang, di ponsel, ketuk pesan tersebut, lalu **Laporkan** di menu yang terbuka. Di aplikasi web, ketuk **Laporkan** di bawahnya. Kamu dapat melaporkan pesan siapa pun kecuali pesanmu sendiri.
 - **Postingan di forum:** ketuk **⋯** pada postingan tersebut, lalu **Laporkan**. Lihat "Forum".
 - **Permintaan pesan:** ketuk **Laporkan** pada permintaan tersebut. Ini juga memblokir orang yang mengirimnya. Jika mereka telah menghapus pesannya, atau komunitasmu tidak menerimanya, laporanmu tentang mereka dikirim tanpa isi pesannya. Mereka tetap terblokir.
 
@@ -30,9 +31,7 @@ Obrolan dengan satu orang juga dienkripsi end-to-end, tetapi tidak memiliki kunc
 
 Pesan suara dilaporkan seperti pesan lainnya. Moderator komunitasmu belum dapat memutar pesan suara yang dilaporkan di Pengaturan: mereka melihat bahwa pesan itu dilaporkan, siapa yang mengirimnya, dan alasanmu. Lihat "Pesan suara".
 
-Untuk melaporkan seseorang di aplikasi ponsel, bukan sebuah pesan, blokir orang tersebut: memblokir juga mengirimkan laporan ke moderator komunitasmu. Lihat "Memblokir seseorang".
-
-Di aplikasi web, obrolan dengan satu orang memiliki tombol laporkan di bagian atas: sebuah bendera, dengan tulisan **Laporkan** di layar yang lebar. Profil anggota di aplikasi web juga memilikinya: bendera di bagian atas, atau **Laporkan anggota** di bagian bawah. Keduanya menggunakan alasan yang sama.
+Di aplikasi web, obrolan dengan satu orang memiliki tombol laporkan di bagian atas: sebuah bendera, dengan tulisan **Laporkan** di layar yang lebar. Profil anggota punya **Laporkan** di bawah **⋯**, sama seperti di ponsel. Keduanya menggunakan alasan yang sama.
 
 ## Apa yang terjadi selanjutnya
 

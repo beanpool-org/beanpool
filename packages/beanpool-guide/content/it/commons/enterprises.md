@@ -3,7 +3,7 @@ slug: enterprises
 title: Progetti e imprese
 summary: Iniziative condivise con i propri fagioli: cercane una, sostienila o avviane una nuova.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: ca043d6a7ffc5247
+source-hash: 85ae4dffe71f15d0
 ---
 
 ## Cosa sono

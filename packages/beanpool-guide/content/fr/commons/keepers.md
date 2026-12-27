@@ -3,7 +3,7 @@ slug: keepers
 title: Gestionnaires
 summary: Les personnes qui font vivre une entreprise et s'engagent pour elle. Comment rejoindre, s'opposer et se retirer.
 related: enterprises, rules, credit-line, commons-fund
-source-hash: da08d42d0c24207b
+source-hash: 7413c0f4e6022597
 ---
 
 ## Ce que fait un gestionnaire

@@ -4,7 +4,7 @@ title: اعلان‌ها
 summary: انتخاب اینکه کدام هشدارها به تلفن یا مرورگر برسند و رویدادها چه زمانی یادآوری کنند.
 related: mute, messages, my-deals, events, holiday-mode, the-top-bar, communities
 help: انتخاب هشدارهایی که دریافت می‌کنید و زمان یادآوری رویدادها.
-source-hash: c6705c8c503941e0
+source-hash: 500da2fc28b078f5
 ---
 
 ## انتخاب هشدارهای شما

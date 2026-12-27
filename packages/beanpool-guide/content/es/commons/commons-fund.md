@@ -3,7 +3,7 @@ slug: commons-fund
 title: Bienes comunes
 summary: Los frijoles compartidos de tu comunidad: de dónde vienen y cómo se usan.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: 6d835ebf45fbbe0a
+source-hash: 4fb6c634052c1098
 ---
 
 ## Qué es
@@ -13,7 +13,7 @@ Los **Bienes comunes** son el fondo compartido de frijoles de tu comunidad. Pert
 Los frijoles llegan aquí desde:
 
 - la comisión de mercado del 1.5% en cada intercambio completado;
-- la comisión de circulación sobre saldos grandes. Consulta "La cuota de circulación".
+- la cuota mensual sobre saldos grandes. Consulta "La cuota mensual".
 - los miembros que pagan ellos mismos, con **Pagar a Bienes comunes** en la pestaña **Billetera** del **Registro**. Un miembro que reembolsa una deuda a los Bienes comunes introduce el código de reembolso que un administrador compartió, y el pago se descuenta de la deuda de inmediato.
 
 ## Cómo verlo

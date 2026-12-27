@@ -3,7 +3,7 @@ slug: credit-line
 title: Kikomo chako cha mkopo
 summary: Jinsi unavyoweza kwenda chini ya sifuri, na jinsi inavyoongezeka.
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: a5f90f2afc41fcef
+source-hash: 5220e31b412ada33
 ---
 
 ## Ni nini
@@ -17,11 +17,13 @@ Kwenye **Leja**, juu kabisa, kadi inaonyesha **Salio lako** kama upau wenye rang
 - nukta ni mahali salio lako lilipo sasa;
 - **0**, katikati, ni **usawa**: umetoa kadiri ulivyopokea;
 - upande wa kushoto kabisa ni **kikomo chako**: kiwango cha chini kabisa ambacho salio lako linaweza kufika;
-- **+200** ni mahali **ada inaanza**: ukishikilia zaidi ya maharagwe 200, ada ndogo ya kila mwezi huanza kwenye sehemu iliyo juu yake (tazama "Ada ya mzunguko");
+- **+200** ni mahali **ada inaanza**: ukishikilia zaidi ya maharagwe 200, ada ndogo ya kila mwezi huanza kwenye sehemu iliyo juu yake (tazama "Ada ya kila mwezi");
 - mstari mwembamba chini ya nusu ya kushoto unaonyesha kikomo chako cha mkopo kimeundwa na nini: kizuizi kilichojazwa ni mkopo uliojipatia kwa biashara, kizuizi chenye mstari wa nje ni mkopo ambao mtu anakudhamini kwa ajili yake;
 - sehemu yenye mistari imefungwa kwa sasa: Ofa zako zinazotumika huifungua.
 
 Kabla ya kuwa na kikomo cha mkopo, nusu ya kushoto ina mistari na inasema **bado hakuna mkopo**.
+
+Ikiwa msimamizi amegandisha kikomo chako cha mkopo, hakuna upau na hakuna cha kugusa hapa. Badala yake, kadi inasema **Mstari wako wa mkopo umesitishwa**.
 
 Kwenye **Mkoba**, chini ya vichupo, sentensi mbili zinatoa jumla, kwa mfano "Unadaiwa maharagwe 50" na "Unaweza kutumia 450 zaidi kati ya kikomo chako cha mkopo cha 500." Chini yake, na chini ya dokezo lolote, mstari mmoja unataja sehemu, na daima kikomo chote, kwa mfano "Kikomo cha mkopo 500: ■ Kilichopatikana kwa biashara hadi sasa 0 · □ @Jane alidhamini 500".
 

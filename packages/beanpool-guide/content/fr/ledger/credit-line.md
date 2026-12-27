@@ -3,7 +3,7 @@ slug: credit-line
 title: Votre ligne de crédit
 summary: Jusqu'où descendre sous zéro et comment elle augmente.
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: a5f90f2afc41fcef
+source-hash: 5220e31b412ada33
 ---
 
 ## Ce que c'est
@@ -17,11 +17,13 @@ Sur le **Registre**, en haut, une carte présente **Votre solde** sous la forme 
 - le point indique où se trouve votre solde en ce moment ;
 - **0**, au milieu, signifie **équilibré** : vous avez donné autant que vous avez reçu ;
 - l'extrémité gauche est **votre limite** : le plus bas que votre solde puisse descendre ;
-- **+200** marque le **début des frais** : détenez plus de 200 haricots et de petits frais mensuels s'appliquent à la part au-dessus (voir « Frais de circulation ») ;
+- **+200** marque le **début des frais** : détenez plus de 200 haricots et de petits frais mensuels s'appliquent à la part au-dessus (voir « Frais mensuels ») ;
 - la fine bande sous la moitié gauche montre de quoi est faite votre ligne de crédit : un bloc plein est du crédit gagné par vos échanges, un bloc en contour est du crédit dont quelqu'un se porte garant pour vous ;
 - une partie rayée est fermée pour l'instant : vos Offres actives l'ouvrent.
 
 Tant que vous n'avez pas de ligne de crédit, la moitié gauche est rayée et indique **pas de crédit**.
+
+Si un administrateur a suspendu votre ligne de crédit, il n'y a ni barre ni rien à toucher ici. Une carte indique à la place **Votre ligne de crédit est suspendue**.
 
 Dans **Portefeuille**, sous les onglets, deux phrases donnent les totaux, par exemple « Vous devez 50 haricots » et « Vous pouvez dépenser encore 450 sur votre ligne de crédit de 500. » En dessous, après l'éventuelle mention, une ligne nomme les parts, et toujours la ligne entière, par exemple « Ligne de crédit 500 : ■ Gagné par les échanges 0 jusqu'ici · □ @Jane a parrainé 500 ».
 

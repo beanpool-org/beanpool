@@ -3,7 +3,7 @@ slug: keepers
 title: 운영자
 summary: 기업을 함께 이끌고 책임을 맡는 운영자예요. 참여 신청, 이의 제기 및 사임 방법 안내예요.
 related: enterprises, rules, credit-line, commons-fund
-source-hash: da08d42d0c24207b
+source-hash: 7413c0f4e6022597
 ---
 
 ## 운영자가 하는 일

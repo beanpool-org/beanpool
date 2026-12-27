@@ -3,7 +3,7 @@ slug: whats-new
 title: نیا کیا ہے
 summary: ایپ میں کیا تبدیل ہوا، آسان الفاظ میں۔
 related: home, the-bean, how-it-works, rules, faq, communities
-source-hash: bfd19e808b52b169
+source-hash: 2ea738c8433a1855
 ---
 
 ## کسی کا دیا ہوا کریڈٹ

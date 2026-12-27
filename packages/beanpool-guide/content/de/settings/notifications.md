@@ -4,7 +4,7 @@ title: Benachrichtigungen
 summary: Wähle aus, welche Hinweise dein Handy oder deinen Browser erreichen und wann Events dich erinnern.
 related: mute, messages, my-deals, events, holiday-mode, the-top-bar, communities
 help: Wähle aus, welche Hinweise dich erreichen und wann Events dich erinnern.
-source-hash: c6705c8c503941e0
+source-hash: 500da2fc28b078f5
 ---
 
 ## Hinweise auswählen

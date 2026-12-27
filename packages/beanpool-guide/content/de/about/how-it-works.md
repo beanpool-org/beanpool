@@ -3,7 +3,7 @@ slug: how-it-works
 title: So funktioniert BeanPool
 summary: Bohnen, Handel, Angebote und Gesuche sowie Kredit, in einfachen Worten.
 related: posting, a-deal-step-by-step, credit-line, gifts, circulation-fee, trust-badges
-source-hash: 91bafbe76166fabc
+source-hash: 31cd238b2fd4f6bb
 ---
 
 ## Bohnen
@@ -27,7 +27,7 @@ In einer Community mit Bohnen kannst du die Bohnen, die du hältst, frei ausgebe
 ## Wie ein Handel funktioniert
 
 - Du findest ein Angebot, das du möchtest, und fragst danach, oder jemand nimmt dein Gesuch an.
-- Ist der Handel vereinbart, werden die Bohnen der kaufenden Person sicher verwahrt. Niemand kann sie ausgeben, solange der Handel läuft.
+- Ist der Handel vereinbart, werden die Bohnen der kaufenden Person treuhänderisch verwahrt. Niemand kann sie ausgeben, solange der Handel läuft.
 - Die Arbeit wird erledigt.
 - Die kaufende Person bestätigt, dass sie erledigt ist. Dann gehen die Bohnen an die verkaufende Person.
 
@@ -55,7 +55,7 @@ Dein Kreditrahmen wächst mit deinem **Vertrauen**:
 - Sternebewertungen zählen. Wenn Leute dich bewerten, skaliert deine durchschnittliche Bewertung das Vertrauen, das deine Handelsgeschäfte einbringen: 5 Sterne behalten alles, 1 Stern behält 60 %.
 - Kein Kreditrahmen kann tiefer gehen als 2.000 Bohnen unter null. Eine Community, die ihre Mitglieder bestätigt, kann mehr erlauben (siehe unten).
 
-## Deine Angebote öffnen deinen Kredit
+## Dein erstes Angebot öffnet deinen Kredit
 
 Wie viel von deinem Kreditrahmen du nutzen kannst, hängt von deinen Angeboten ab.
 
@@ -81,8 +81,8 @@ Ein Abzeichen ist eine Anerkennung, nichts weiter. Es schaltet nichts frei. Alle
 Deine Community hat einen gemeinsamen Topf von Bohnen namens **Gemeingut**. Gebühren fließen hinein. Die Mitglieder entscheiden gemeinsam, wie er ausgegeben wird.
 
 - **Marktgebühr:** 1,5 % jeder Marktzahlung gehen an das Gemeingut. Sie werden von dem abgezogen, was die verkaufende Person erhält.
-- **Umlaufgebühr:** Bohnen sind dazu gedacht, sich zu bewegen, nicht stillzustehen. Die ersten 200 Bohnen, die du hältst, sind immer gebührenfrei. Darüber geht eine kleine monatliche Gebühr an das Gemeingut: 1 % pro Monat auf Bohnen zwischen 200 und 500, 1,5 % zwischen 500 und 1.000, 2 % zwischen 1.000 und 2.000 und 2,5 % über 2.000.
-- Guthaben unter null zahlen niemals die Umlaufgebühr. Geschenke zahlen niemals eine Gebühr.
+- **Monatsgebühr:** Bohnen sind dazu gedacht, sich zu bewegen, nicht stillzustehen. Die ersten 200 Bohnen, die du hältst, sind immer gebührenfrei. Darüber geht eine kleine monatliche Gebühr an das Gemeingut: 1 % pro Monat auf Bohnen zwischen 200 und 500, 1,5 % zwischen 500 und 1.000, 2 % zwischen 1.000 und 2.000 und 2,5 % über 2.000.
+- Guthaben unter null zahlen niemals die Monatsgebühr. Geschenke zahlen niemals eine Gebühr.
 
 ## Betriebe und Gruppen
 

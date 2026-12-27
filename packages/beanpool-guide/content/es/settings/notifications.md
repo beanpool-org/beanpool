@@ -4,7 +4,7 @@ title: Notificaciones
 summary: Elige qué alertas llegan a tu teléfono o a tu navegador y cuándo te avisan los eventos.
 related: mute, messages, my-deals, events, holiday-mode, the-top-bar, communities
 help: Elige qué alertas te llegan y cuándo te recuerdan los eventos.
-source-hash: c6705c8c503941e0
+source-hash: 500da2fc28b078f5
 ---
 
 ## Elegir tus alertas

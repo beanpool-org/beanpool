@@ -776,11 +776,17 @@
   "Your first week": "Deine erste Woche",
   "🤝 IN TRUST": "🤝 TREUHAND",
   "✋ ASKED": "✋ ANGEFRAGT",
-  "{name} · {n} Beans held · since {date}": "{name} · {n} Bohnen verwahrt · seit {date}",
+  "{name} · {n} Bean held · since {date}|{name} · {n} Beans held · since {date}": {
+    "one": "{name} · {n} Bohne verwahrt · seit {date}",
+    "other": "{name} · {n} Bohnen verwahrt · seit {date}"
+  },
   "{name} · no Beans held · since {date}": "{name} · keine Bohnen verwahrt · seit {date}",
   "Deals under way: {n}": "Laufende Geschäfte: {n}",
   "You act for {name} here.": "Du handelst hier für {name}.",
-  "You're helping with this · {n} Beans held for you": "Du hilfst hier mit · {n} Bohnen für dich verwahrt",
+  "You're helping with this · {n} Bean held for you|You're helping with this · {n} Beans held for you": {
+    "one": "Du hilfst hier mit · {n} Bohne für dich verwahrt",
+    "other": "Du hilfst hier mit · {n} Bohnen für dich verwahrt"
+  },
   "You're helping with this · no Beans held": "Du hilfst hier mit · keine Bohnen verwahrt",
   "You offered to help · waiting on {name}": "Du hast Hilfe angeboten · wartet auf {name}",
   "You asked to borrow it · nothing is held until {name} says yes": "Du hast gefragt, es zu leihen · nichts wird verwahrt, bis {name} zusagt",
@@ -3555,7 +3561,10 @@
   "This month's {m} went to {name} on {paid} (by agreement, not {n}) · the next {n} go on {next}": "Die {m} dieses Monats gingen am {paid} an {name} (nach Absprache, nicht {n}) · die nächsten {n} gehen am {next}",
   "This month's {n} went to {name} on {paid} · next month is {due} Beans by agreement, on {next}": "Die {n} dieses Monats gingen am {paid} an {name} · nächster Monat ist {due} Bohnen nach Absprache, am {next}",
   "This month's {n} went to {name} on {paid} · the next {n} go on {next}": "Die {n} dieses Monats gingen am {paid} an {name} · die nächsten {n} gehen am {next}",
-  "This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand.": "Dies zahlt {seller} sofort: {net} Bohnen gehen an {seller} und {fee} Bohnen an das Gemeingut, nutze es also nur, wenn du die Ware schon in der Hand hast.",
+  "This pays {seller} straight away: they get {net} and {fee} Bean goes to the Commons, so use it only with the goods in hand.|This pays {seller} straight away: they get {net} and {fee} Beans go to the Commons, so use it only with the goods in hand.": {
+    "one": "Dies zahlt {seller} sofort: {seller} erhält {net}, und {fee} Bohne geht an das Gemeingut, nutze es also nur, wenn du die Ware schon in der Hand hast.",
+    "other": "Dies zahlt {seller} sofort: {seller} erhält {net}, und {fee} Bohnen gehen an das Gemeingut, nutze es also nur, wenn du die Ware schon in der Hand hast."
+  },
   "This period isn't paid yet": "Dieser Zeitraum ist noch nicht bezahlt",
   "This takes you to {below} Beans below zero. Your line goes to {line}.": "Damit kommst du auf {below} Bohnen unter null. Dein Kreditrahmen geht bis {line}.",
   "This week is 0 Beans by agreement · next week is {due} Beans by agreement, on {next}": "Diese Woche ist 0 Bohnen nach Absprache · nächste Woche ist {due} Bohnen nach Absprache, am {next}",
@@ -3823,7 +3832,10 @@
     "other": "{n} Tausche abgebrochen."
   },
   "{ruling} Their reason: {reason}\u0004a settled dispute's chat line, then the admin's own words": "{ruling} Begründung: {reason}",
-  "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": "{stall} zahlt {seller} {n} Bohnen für {count} von „{title}“. {seller} erhält {net} Bohnen; {fee} Bohnen gehen an das Gemeingut. BeanPool bewegt nur Bohnen. Bargeld bleibt zwischen dir und der kaufenden Person.",
+  "{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Bean goes to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.|{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": {
+    "one": "{stall} zahlt {seller} {total} für {count} von „{title}“. {seller} erhält {net}; {fee} Bohne geht an das Gemeingut. BeanPool bewegt nur Bohnen. Bargeld bleibt zwischen dir und der kaufenden Person.",
+    "other": "{stall} zahlt {seller} {total} für {count} von „{title}“. {seller} erhält {net}; {fee} Bohnen gehen an das Gemeingut. BeanPool bewegt nur Bohnen. Bargeld bleibt zwischen dir und der kaufenden Person."
+  },
   "{title} ended: this month's Beans couldn't be paid. Nothing is owed through the app for the days since {date}.": "{title} ist beendet: Die Bohnen dieses Monats konnten nicht gezahlt werden. Über die App wird für die Tage seit {date} nichts geschuldet.",
   "{title} ended: this month's Beans couldn't be paid. Nothing more will be taken. Talk to {name} about it.": "{title} ist beendet: Die Bohnen dieses Monats konnten nicht gezahlt werden. Es wird nichts mehr abgebucht. Sprich mit {name} darüber.",
   "{title} ended: this week's Beans couldn't be paid. Nothing is owed through the app for the days since {date}.": "{title} ist beendet: Die Bohnen dieser Woche konnten nicht gezahlt werden. Über die App wird für die Tage seit {date} nichts geschuldet.",

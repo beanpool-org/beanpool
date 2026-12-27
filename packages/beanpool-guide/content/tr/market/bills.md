@@ -3,7 +3,7 @@ slug: bills
 title: Ödeme isteği
 summary: Birinden size bir şey karşılığında fasulye ödemesini istemek. Ödeme isteği kendiliğinden ödenmez; ödeyip ödemeyeceğine karşı taraf karar verir. Şimdilik bir ödeme isteği bir davetle birlikte gidebilir.
 related: joining, standing-deals, credit-line, a-deal-step-by-step, blocking, reporting
-source-hash: 2ec43d1271fd4011
+source-hash: c76de56523d172b9
 ---
 
 ## Ödeme isteği nedir
@@ -22,7 +22,7 @@ BeanPool ve topluluğunuz asla ödeme isteği göndermez. Bir ödeme isteği her
 
 ## Davete ödeme isteği ekleme
 
-- **Davetler**'i açın: telefonda sağ üstteki artılı kişi simgesi; web uygulamasında **Kişiler**, sonra **Davetler**. "BeanPool'a katılma" bölümüne bakın.
+- **Davetler**'i açın: telefonda sağ üstteki artılı kişi simgesi; web uygulamasında aynı simge ya da **Sohbet**, sonra **Kişiler**, sonra **Davetler**. "BeanPool'a katılma" bölümüne bakın.
 - Notun altında (ve kefilseniz **Onlara kefil ol**'un altında) **Onlar için ödeme isteği ekle (isteğe bağlı)** düğmesine dokunun. İki kutu açılır: **Ne için?** ve **Kaç fasulye?**
 - Altında alacağınız tutar yazar, örneğin **60 fasulyenin 59,10'unu alırsınız: %1,5'i topluluğa gider.** ve **Katıldıktan sonra ödeyip ödemeyeceklerine kendileri karar verir. Hiçbir şey kendiliğinden çekilmez.**
 - **Bilet Oluştur**'a dokunun (web uygulamasında **Yeni Davetiye Oluştur**). Ödeme isteği davetle yalnızca bölüm açıkken gider: kapatırsanız davet ödeme isteği olmadan gider. Yazdıklarınız, yeniden açarsanız diye durur.
@@ -40,7 +40,7 @@ BeanPool ve topluluğunuz asla ödeme isteği göndermez. Bir ödeme isteği her
 Topluluğunuzun sunucusu her ödeme isteği için şu kuralları uygular.
 
 - Ödeme fasulyeleri hemen ve kalıcı olarak taşır. Geri alınamaz.
-- %1,5 topluluk ücreti, her takasta olduğu gibi göndericinin aldığından düşülür. 60 fasulyelik bir ödeme isteği göndericiye 59,10 verir, 0,90 topluluğunuzun Ortak Alanına gider.
+- %1,5 pazar ücreti, her takasta olduğu gibi göndericinin aldığından düşülür. 60 fasulyelik bir ödeme isteği göndericiye 59,10 verir, 0,90 topluluğunuzun Ortak Alanına gider.
 - **İlk ödeme isteği elinizdeki fasulyeyle ödenir.** Gönderenle bir ilan üzerinden bir takası bitirdiyseniz (ödemeyi hanginiz yaptıysa) ya da aranızda süren düzenli bir takas varsa, onun ödeme isteğini kredi limitinizden, limitiniz ne kadar açıksa o kadarıyla ödeyebilirsiniz ("Kredi limitiniz" bölümüne bakın). Aksi halde ondan gelen bir ödeme isteği yalnızca elinizdeki fasulyeyle ödenebilir: sizi asla sıfırın altına indiremez.
 - Hayır demek sessizdir. Gönderene söylenmez: ödeme isteği süresi dolana kadar "ödenmedi" görünür.
 - Ödeme isteği size ulaştığı günden itibaren 30 gün bekler, sonra sona erer. Ödenene kadar gönderen onu geri çekebilir.

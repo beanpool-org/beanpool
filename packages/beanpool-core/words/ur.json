@@ -776,11 +776,17 @@
   "Your first week": "آپ کا پہلا ہفتہ",
   "🤝 IN TRUST": "🤝 امانت میں",
   "✋ ASKED": "✋ مانگا گیا",
-  "{name} · {n} Beans held · since {date}": "{name} · {n} پھلیاں محفوظ · {date} سے",
+  "{name} · {n} Bean held · since {date}|{name} · {n} Beans held · since {date}": {
+    "one": "{name} · {n} پھلی محفوظ · {date} سے",
+    "other": "{name} · {n} پھلیاں محفوظ · {date} سے"
+  },
   "{name} · no Beans held · since {date}": "{name} · کوئی پھلیاں محفوظ نہیں · {date} سے",
   "Deals under way: {n}": "جاری سودے: {n}",
   "You act for {name} here.": "یہاں آپ {name} کی طرف سے کام کرتے ہیں۔",
-  "You're helping with this · {n} Beans held for you": "آپ اس میں مدد کر رہے ہیں · آپ کے لیے {n} پھلیاں محفوظ ہیں",
+  "You're helping with this · {n} Bean held for you|You're helping with this · {n} Beans held for you": {
+    "one": "آپ اس میں مدد کر رہے ہیں · آپ کے لیے {n} پھلی محفوظ ہے",
+    "other": "آپ اس میں مدد کر رہے ہیں · آپ کے لیے {n} پھلیاں محفوظ ہیں"
+  },
   "You're helping with this · no Beans held": "آپ اس میں مدد کر رہے ہیں · کوئی پھلیاں محفوظ نہیں",
   "You offered to help · waiting on {name}": "آپ نے مدد کی پیشکش کی · {name} کا انتظار",
   "You asked to borrow it · nothing is held until {name} says yes": "آپ نے اسے ادھار مانگا · جب تک {name} ہاں نہ کہیں کچھ بھی روکا نہیں جاتا",
@@ -3252,7 +3258,10 @@
     "other": "{price} پھلیاں فی کلو کے حساب سے {n} کلو کی قیمت {total} پھلیاں بنتی ہے۔"
   },
   "Buy for {enterprise}": "{enterprise} کے لیے خریدیں",
-  "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": "{stall} {seller} کو “{title}” کے {count} کے لیے {n} پھلیاں ادا کرتا ہے۔ {seller} کو {net} پھلیاں ملتی ہیں؛ {fee} پھلیاں کامنز کو جاتی ہیں۔ BeanPool صرف پھلیاں منتقل کرتا ہے۔ کوئی بھی نقد رقم آپ اور خریدار کے درمیان ہے۔",
+  "{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Bean goes to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.|{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": {
+    "one": "{stall} {seller} کو “{title}” کے {count} کے لیے {total} ادا کرتا ہے۔ {seller} کا حصہ: {net}؛ {fee} پھلی کامنز کو جاتی ہے۔ BeanPool صرف پھلیاں منتقل کرتا ہے۔ کوئی بھی نقد رقم آپ اور خریدار کے درمیان ہے۔",
+    "other": "{stall} {seller} کو “{title}” کے {count} کے لیے {total} ادا کرتا ہے۔ {seller} کا حصہ: {net}؛ {fee} پھلیاں کامنز کو جاتی ہیں۔ BeanPool صرف پھلیاں منتقل کرتا ہے۔ کوئی بھی نقد رقم آپ اور خریدار کے درمیان ہے۔"
+  },
   "An enterprise can take up only an Offer priced for each one.": "انٹرپرائز صرف وہی پیشکش لے سکتا ہے جس کی قیمت فی عدد طے ہو۔",
   "That sale was cancelled, so nothing more was paid.": "وہ فروخت منسوخ کر دی گئی، اس لیے مزید کچھ ادا نہیں کیا گیا۔",
   "This Offer is no longer on the board, so nothing was paid.": "یہ پیشکش اب بورڈ پر نہیں ہے، اس لیے کچھ ادا نہیں کیا گیا۔",
@@ -3392,7 +3401,10 @@
   "Clear": "صاف کریں",
   "Back": "واپس",
   "Pay now": "ابھی ادا کریں",
-  "This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand.": "یہ {seller} کو فوراً ادائیگی کرتا ہے: انہیں {net} پھلیاں ملتی ہیں اور {fee} پھلیاں کامنز کو جاتی ہیں، اس لیے اسے صرف تب استعمال کریں جب سامان آپ کے ہاتھ میں ہو۔",
+  "This pays {seller} straight away: they get {net} and {fee} Bean goes to the Commons, so use it only with the goods in hand.|This pays {seller} straight away: they get {net} and {fee} Beans go to the Commons, so use it only with the goods in hand.": {
+    "one": "یہ {seller} کو فوراً ادائیگی کرتا ہے: ان کا حصہ: {net} اور {fee} پھلی کامنز کو جاتی ہے، اس لیے اسے صرف تب استعمال کریں جب سامان آپ کے ہاتھ میں ہو۔",
+    "other": "یہ {seller} کو فوراً ادائیگی کرتا ہے: ان کا حصہ: {net} اور {fee} پھلیاں کامنز کو جاتی ہیں، اس لیے اسے صرف تب استعمال کریں جب سامان آپ کے ہاتھ میں ہو۔"
+  },
   "Pay now is only for an Offer priced for each one. Take this one up and release it once you have what you paid for.": "ابھی ادا کریں صرف اس پیشکش کے لیے ہے جس کی قیمت فی عدد طے ہو۔ اسے قبول کریں اور جب آپ کو وہ چیز مل جائے جس کی آپ نے ادائیگی کی ہے تو رقم جاری کر دیں۔",
   "You already have a deal under way on this Offer. Release it from Your deals once you have what you paid for.": "اس پیشکش پر آپ کا ایک معاہدہ پہلے سے جاری ہے۔ جب آپ کو وہ چیز مل جائے جس کی آپ نے ادائیگی کی ہے تو اسے آپ کے معاہدے سے جاری کریں۔",
   "Pay now didn’t go through, so nothing was paid.": "ابھی ادا کریں مکمل نہیں ہوا، اس لیے کچھ ادا نہیں کیا گیا۔",

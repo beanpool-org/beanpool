@@ -3,7 +3,7 @@ slug: trading-partner-limit
 title: Лимит на 500 бобов
 summary: Почему обмен со многими людьми укрепляет доверие лучше, чем крупные сделки с одним партнёром.
 related: credit-line, trust-badges, decisions, how-it-works
-source-hash: 832590eb930c9b0a
+source-hash: b11e8bdc6a07da9f
 ---
 
 ## Что ограничивает лимит

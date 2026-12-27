@@ -3,7 +3,7 @@ slug: your-12-words
 title: আপনার 12টি শব্দ
 summary: 12টি শব্দ আপনার অ্যাকাউন্টের চাবিকাঠি। কেন এগুলো গুরুত্বপূর্ণ, কোথায় পাবেন, কীভাবে নিরাপদ রাখবেন এবং ফিরে আসার দ্বিতীয় উপায় হিসেবে সাইন-ইন যোগ করবেন।
 related: recovery, joining, communities, faq
-source-hash: 3128703acde3849f
+source-hash: ecc6f7737daaccbe
 ---
 
 ## কেন এগুলো গুরুত্বপূর্ণ

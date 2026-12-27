@@ -3,7 +3,7 @@ slug: whats-new
 title: Τι νέο υπάρχει
 summary: Τι άλλαξε στην εφαρμογή, με απλά λόγια.
 related: home, the-bean, how-it-works, rules, faq, communities
-source-hash: bfd19e808b52b169
+source-hash: 2ea738c8433a1855
 ---
 
 ## Πίστωση που σας έδωσαν

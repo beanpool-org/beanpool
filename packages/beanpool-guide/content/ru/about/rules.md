@@ -3,7 +3,7 @@ slug: rules
 title: Правила и решения
 summary: Голосование, явка, тайное голосование, кто голосует, приостановка, исключение участника, небольшие сообщества, хранители, координаторы и старшие координаторы.
 related: decisions, proposing-a-decision, polls, keepers, groups, people
-source-hash: bae1cf96508788d8
+source-hash: 15ab2ff449fcc8fe
 ---
 
 ## Два способа узнать мнение сообщества

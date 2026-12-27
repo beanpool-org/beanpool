@@ -3,7 +3,7 @@ slug: getting-help
 title: Besoin d'aide
 summary: Où chercher en cas de doute et à qui vous adresser.
 related: the-bean, reporting, faq, blocking, the-top-bar
-source-hash: 2a475cab42cf4dfd
+source-hash: 1697e0a9744f3f7c
 ---
 
 ## Se renseigner
@@ -11,7 +11,7 @@ source-hash: 2a475cab42cf4dfd
 - **Le ? en haut :** sur chaque onglet, touchez **?** pour obtenir une courte explication sur l'écran où vous vous trouvez. De là, **Lire la page du guide** ouvre la page correspondante, **Rechercher dans le guide** ouvre la recherche de ce guide, et **Refaire la visite** vous refait faire le tour des onglets.
 - **Ce guide :** cherchez-y un mot, comme « don » ou « photo ».
 - **Les boutons ⓘ :** de nombreux écrans comportent un petit ⓘ. Touchez-le pour obtenir une courte explication de cet écran. Le Registre en comporte plusieurs.
-- **Le guide des prix :** sur le téléphone, dans les **Paramètres**, sous **Guide des prix de la communauté**, touchez **Parcourir plus de 500 estimations d'objets** pour voir ce que coûtent habituellement les choses en haricots. Dans l'application web, touchez **💡 Guide des prix** dans le Marché. Sur le téléphone, il n'apparaît que là où votre communauté utilise des haricots ; l'application web le masque sur la communauté globale.
+- **Le guide des prix :** sur le téléphone, dans les **Paramètres**, sous **Guide des prix de la communauté**, touchez **Parcourir plus de 500 estimations d'objets** pour voir ce que coûtent habituellement les choses en haricots. Dans l'application web, touchez **Plus** dans le Marché, puis **Guide des prix**. Sur le téléphone, il n'apparaît que là où votre communauté utilise des haricots ; l'application web le masque sur la communauté globale.
 
 ## Demander à une personne
 

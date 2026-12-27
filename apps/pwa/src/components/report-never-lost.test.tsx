@@ -252,11 +252,11 @@ describe('the table holds every place on the web that reports a person', () => {
 
     it('a listing\'s Report, the Market\'s own form: thanks only after the node took it, else why, with the reason kept', () => {
         const form = /await reportAbuse\(identity\.publicKey, selectedPost\.authorPublicKey, reportReason, selectedPost\.id\);\s*setReportNote\(\{ sent: true,[\s\S]*?\} catch \(e: any\) \{([\s\S]*?)\} finally/.exec(read('pages/MarketplacePage.tsx'));
-        expect(form?.[1]).toContain("setReportNote({ sent: false, text: e?.message || t('Failed to submit report. Please try again.') });");
+        expect(form?.[1]).toContain("setReportNote({ sent: false, text: reportFailureText(e, t('Failed to submit report. Please try again.')), urgent: reportUrgentLines(reportReason) });");
         expect(form?.[1]).not.toContain('setReportReason');
     });
 
     it('a message request: its page says what became of it, as the card above does', () => {
-        expect(read('pages/MessagesPage.tsx')).toMatch(/const outcome = await reportRequestAndBlock\(reportingRequest, identity, reason\);\s*requestReported\.current = reportingRequest;\s*if \(outcome !== 'reported'\) throw new Error\(requestReportNotSentWords\(outcome\)\);/);
+        expect(read('pages/MessagesPage.tsx')).toMatch(/const outcome = await reportRequestAndBlock\(reportingRequest, identity, reason\);\s*requestReported\.current = reportingRequest;\s*[\s\S]*?if \(outcome !== 'reported'\) return requestReportNotSentWords\(outcome\);/);
     });
 });

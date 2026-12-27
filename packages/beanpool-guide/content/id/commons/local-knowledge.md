@@ -3,7 +3,7 @@ slug: local-knowledge
 title: Pengetahuan lokal
 summary: Belajar, rak komunitasmu berisi hal-hal yang layak diketahui: menemukan halaman, mengusulkannya, menjaganya tetap benar, dan cara pemilik atau admin memeriksa tiap halaman.
 related: home, the-pulse, browsing-the-market, reporting, admins-ai-assistants, gifts
-source-hash: 2705787026927df5
+source-hash: b5e648807b8b0c63
 ---
 
 ## Apa itu
@@ -52,7 +52,7 @@ Anggota yang menulis 3 halaman yang kini ada di Belajar, masing-masing sudah mem
 
 ## Berterima kasih kepada penulis
 
-Di bawah halaman yang ditulis orang lain, ketuk tombol dengan namanya, seperti **🫘 Berterima kasih ke Ada**. Tombol itu membuka formulir biasa di Buku kas untuk mengirim Kacang, dengan penulis sudah dipilih dan catatan seperti **Terima kasih untuk “Bus ke kota”** sudah terisi. Ubah jumlah atau catatannya, lalu kirim seperti hadiah lain dari Kacangmu sendiri. Tidak ada orang lain yang membayar apa pun. Tombol ini hanya muncul jika komunitasmu menggunakan Kacang, dan tidak muncul di halaman yang disusun bersama asisten AI. Lihat "Mengirim hadiah".
+Di bawah halaman yang ditulis orang lain, ketuk tombol dengan namanya, seperti **Berterima kasih ke Ada**. Tombol itu membuka formulir biasa di Buku kas untuk mengirim Kacang, dengan penulis sudah dipilih dan catatan seperti **Terima kasih untuk “Bus ke kota”** sudah terisi. Ubah jumlah atau catatannya, lalu kirim seperti hadiah lain dari Kacangmu sendiri. Tidak ada orang lain yang membayar apa pun. Tombol ini hanya muncul jika komunitasmu menggunakan Kacang, dan tidak muncul di halaman yang disusun bersama asisten AI. Lihat "Mengirim hadiah".
 
 ## Mengusulkan halaman
 

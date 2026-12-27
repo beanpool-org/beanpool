@@ -776,11 +776,17 @@
   "Your first week": "আপনার প্রথম সপ্তাহ",
   "🤝 IN TRUST": "🤝 আস্থায়",
   "✋ ASKED": "✋ চাওয়া হয়েছে",
-  "{name} · {n} Beans held · since {date}": "{name} · {n} শিম রাখা আছে · {date} থেকে",
+  "{name} · {n} Bean held · since {date}|{name} · {n} Beans held · since {date}": {
+    "one": "{name} · {n} শিম রাখা আছে · {date} থেকে",
+    "other": "{name} · {n} শিম রাখা আছে · {date} থেকে"
+  },
   "{name} · no Beans held · since {date}": "{name} · কোনো শিম রাখা নেই · {date} থেকে",
   "Deals under way: {n}": "চলমান লেনদেন: {n}",
   "You act for {name} here.": "এখানে আপনি {name}-এর হয়ে কাজ করছেন।",
-  "You're helping with this · {n} Beans held for you": "আপনি এতে সাহায্য করছেন · আপনার জন্য {n} শিম রাখা আছে",
+  "You're helping with this · {n} Bean held for you|You're helping with this · {n} Beans held for you": {
+    "one": "আপনি এতে সাহায্য করছেন · আপনার জন্য {n} শিম রাখা আছে",
+    "other": "আপনি এতে সাহায্য করছেন · আপনার জন্য {n} শিম রাখা আছে"
+  },
   "You're helping with this · no Beans held": "আপনি এতে সাহায্য করছেন · কোনো শিম রাখা নেই",
   "You offered to help · waiting on {name}": "আপনি সাহায্যের প্রস্তাব দিয়েছেন · {name}-এর অপেক্ষায়",
   "You asked to borrow it · nothing is held until {name} says yes": "আপনি এটি ধার চেয়েছেন · {name} রাজি না হওয়া পর্যন্ত কিছুই রাখা হয় না",
@@ -3252,7 +3258,10 @@
     "other": "প্রতি কেজি {price} শিম দরে {n} কেজির দাম হয় {total} শিম।"
   },
   "Buy for {enterprise}": "{enterprise}-এর জন্য কিনুন",
-  "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": "{stall} “{title}”-এর {count}টির জন্য {seller}-কে {n} শিম পরিশোধ করে। {seller} পান {net} শিম; {fee} শিম যায় যৌথ তহবিলে। BeanPool কেবল শিম স্থানান্তর করে। কোনো নগদ লেনদেন আপনার ও ক্রেতার মধ্যে।",
+  "{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Bean goes to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.|{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": {
+    "one": "{stall} “{title}”-এর {count}টির জন্য {seller}-কে {total} পরিশোধ করে। {seller} পান {net}; {fee} শিম যায় যৌথ তহবিলে। BeanPool কেবল শিম স্থানান্তর করে। কোনো নগদ লেনদেন আপনার ও ক্রেতার মধ্যে।",
+    "other": "{stall} “{title}”-এর {count}টির জন্য {seller}-কে {total} পরিশোধ করে। {seller} পান {net}; {fee} শিম যায় যৌথ তহবিলে। BeanPool কেবল শিম স্থানান্তর করে। কোনো নগদ লেনদেন আপনার ও ক্রেতার মধ্যে।"
+  },
   "An enterprise can take up only an Offer priced for each one.": "একটি উদ্যোগ কেবল প্রতিটির দাম নির্ধারিত এমন প্রস্তাবই গ্রহণ করতে পারে।",
   "That sale was cancelled, so nothing more was paid.": "সেই বিক্রিটি বাতিল হয়েছে, তাই আর কিছু পরিশোধ করা হয়নি।",
   "This Offer is no longer on the board, so nothing was paid.": "এই প্রস্তাবটি আর বোর্ডে নেই, তাই কিছু পরিশোধ করা হয়নি।",
@@ -3392,7 +3401,10 @@
   "Clear": "মুছুন",
   "Back": "ফিরে যান",
   "Pay now": "এখনই পরিশোধ করুন",
-  "This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand.": "এতে সরাসরি {seller}-কে পরিশোধ হয়ে যায়: তিনি পান {net} শিম এবং {fee} শিম যায় যৌথ তহবিলে, তাই শুধু পণ্য হাতে পাওয়ার পরই এটি ব্যবহার করুন।",
+  "This pays {seller} straight away: they get {net} and {fee} Bean goes to the Commons, so use it only with the goods in hand.|This pays {seller} straight away: they get {net} and {fee} Beans go to the Commons, so use it only with the goods in hand.": {
+    "one": "এতে সরাসরি {seller}-কে পরিশোধ হয়ে যায়: তিনি পান {net} এবং {fee} শিম যায় যৌথ তহবিলে, তাই শুধু পণ্য হাতে পাওয়ার পরই এটি ব্যবহার করুন।",
+    "other": "এতে সরাসরি {seller}-কে পরিশোধ হয়ে যায়: তিনি পান {net} এবং {fee} শিম যায় যৌথ তহবিলে, তাই শুধু পণ্য হাতে পাওয়ার পরই এটি ব্যবহার করুন।"
+  },
   "Pay now is only for an Offer priced for each one. Take this one up and release it once you have what you paid for.": "এখনই পরিশোধ কেবল প্রতিটির দাম নির্ধারিত প্রস্তাবের জন্য। এটি গ্রহণ করুন এবং যা কিনেছেন তা পাওয়ার পর অর্থ ছেড়ে দিন।",
   "You already have a deal under way on this Offer. Release it from Your deals once you have what you paid for.": "এই প্রস্তাবে আপনার ইতিমধ্যেই একটি চুক্তি চলমান আছে। যা কিনেছেন তা পাওয়ার পর আপনার চুক্তিগুলো থেকে অর্থ ছেড়ে দিন।",
   "Pay now didn’t go through, so nothing was paid.": "এখনই পরিশোধ সম্পন্ন হয়নি, তাই কিছু পরিশোধ করা হয়নি।",

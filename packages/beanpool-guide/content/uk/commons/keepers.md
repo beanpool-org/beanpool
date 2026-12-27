@@ -3,7 +3,7 @@ slug: keepers
 title: Доглядачі
 summary: Люди, які керують підприємством і відповідають за нього. Як приєднатися, висловити заперечення та скласти повноваження.
 related: enterprises, rules, credit-line, commons-fund
-source-hash: da08d42d0c24207b
+source-hash: 7413c0f4e6022597
 ---
 
 ## Що робить доглядач

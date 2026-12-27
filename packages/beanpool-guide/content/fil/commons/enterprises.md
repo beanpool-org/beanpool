@@ -3,7 +3,7 @@ slug: enterprises
 title: Mga proyekto at negosyo
 summary: Pinagsasaluhang negosyo na may sariling munggo: maghanap ng isa, sumuporta sa isa, o magsimula ng isa.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: ca043d6a7ffc5247
+source-hash: 85ae4dffe71f15d0
 ---
 
 ## Kung ano ang mga ito

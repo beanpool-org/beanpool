@@ -1931,11 +1931,11 @@
     "other": "São {n} palavras. Digite todas as 12, em ordem."
   },
   "The 14 days ran out before a majority said yes.": "Os 14 dias terminaram antes que a maioria votasse sim.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "O período de carência de 7 dias expirou. A finalização transfere {n} feijão para os Bens comuns, libera todos os colaboradores e fecha {name} em definitivo.",
     "other": "O período de carência de 7 dias expirou. A finalização transfere {n} feijões para os Bens comuns, libera todos os colaboradores e fecha {name} em definitivo."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "O período de carência de 7 dias expirou. A finalização transfere {n} feijão para os Bens comuns, libera todos os custódios e fecha {name} em definitivo.",
     "other": "O período de carência de 7 dias expirou. A finalização transfere {n} feijões para os Bens comuns, libera todos os custódios e fecha {name} em definitivo."
   },
@@ -2376,11 +2376,11 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "Encerramento concluído. {amount} 🫘 transferidos para os Bens comuns e custódios liberados.",
   "Wind-up initiated. 7-day grace period has begun.": "Encerramento iniciado. O período de carência de 7 dias começou.",
   "Winding Up": "Em encerramento",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "O encerramento devolve {amount} feijões aos Bens comuns, libera {n} colaborador e fecha {name} permanentemente. Qualquer colaborador pode interromper isso nos próximos 7 dias.",
     "other": "O encerramento devolve {amount} feijões aos Bens comuns, libera {n} colaboradores e fecha {name} permanentemente. Qualquer colaborador pode interromper isso nos próximos 7 dias."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "O encerramento devolve {amount} feijões aos Bens comuns, libera {n} custódio e fecha {name} permanentemente. Qualquer custódio pode interromper isso nos próximos 7 dias.",
     "other": "O encerramento devolve {amount} feijões aos Bens comuns, libera {n} custódios e fecha {name} permanentemente. Qualquer custódio pode interromper isso nos próximos 7 dias."
   },
@@ -4073,7 +4073,10 @@
   "⏸️ PAUSED": "⏸️ PAUSADO",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Esta mensagem não estava criptografada, por isso o BeanPool não pode confirmar o autor. Ela não é exibida.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ Marque pelo menos uma comunidade, ou isto fica só aqui.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ Você aceitou isto em {date} · {n} feijões retidos em custódia",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ Você aceitou isto em {date} · {n} feijão retido em custódia",
+    "other": "✅ Você aceitou isto em {date} · {n} feijões retidos em custódia"
+  },
   "✅ You took this up on {date}": "✅ Você aceitou isto em {date}",
   "✏️ Add a title and start time": "✏️ Adicione um título e a hora de início",
   "⭐ Review": "⭐ Avaliação",

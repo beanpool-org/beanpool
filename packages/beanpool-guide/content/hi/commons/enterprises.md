@@ -3,7 +3,7 @@ slug: enterprises
 title: परियोजनाएं और उपक्रम
 summary: अपनी फलियों वाले साझा उपक्रम: कोई खोजें, समर्थन करें, या शुरू करें।
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: ca043d6a7ffc5247
+source-hash: 85ae4dffe71f15d0
 ---
 
 ## ये क्या हैं

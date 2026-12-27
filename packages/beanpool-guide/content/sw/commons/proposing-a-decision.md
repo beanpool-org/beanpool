@@ -3,13 +3,13 @@ slug: proposing-a-decision
 title: Kupendekeza Uamuzi
 summary: Iombe jumuiya kuamua jambo lenye masharti ya kisheria au wajibu.
 related: decisions, rules, polls, enterprises
-source-hash: 1415ed4b1b50784e
+source-hash: f9af97be590071b2
 ---
 
 ## Kabla hujaanza
 
 - Uamuzi ni kwa ajili ya kitu ambacho seva ya jumuiya yako inaweza kutekeleza: kumsimamisha mwanachama au kumrejesha, kugandisha au kuondoa mgando wa mkopo wa mtu, au kulipa maharagwe kutoka kwenye Mali za Pamoja. Kwa jambo lingine lolote, anzisha Kura ya maoni badala yake.
-- Hakuna anayependekeza kumwondoa mwanachama. Kura hiyo hufunguliwa tu msimamizi anapomsimamisha mtu, na jumuiya kisha inaamua. Ili kuiomba, mripoti mtu huyo (tazama "Kuripoti tatizo").
+- Hakuna anayependekeza kumwondoa mwanachama. Kura hiyo hufunguliwa tu msimamizi anapomsimamisha mtu, na jumuiya kisha inaamua. Ili kuiomba, mripoti mtu huyo kutoka kwenye wasifu wake (tazama "Kuripoti tatizo").
 - Uamuzi hauwezi kumwondoa au kumsimamisha mmiliki au msimamizi wa seva ya jumuiya yako. Tazama "Sheria na jinsi maamuzi hufanywa".
 - Unaweza kupendekeza mara tu unapokamilisha biashara. Wasimamizi wa jumuiya yako wanaweza kupendekeza kila wakati. Beji ya uaminifu haitoshi.
 - Katika jumuiya ambayo Maharagwe yamezimwa, hakuna anayeweza kukamilisha biashara mpya, kwa hivyo wasimamizi wake wanaweza kupendekeza, na vivyo hivyo wanachama waliokamilisha biashara kabla Maharagwe hayajazimwa.
@@ -35,7 +35,7 @@ Upigaji kura hufunguliwa mara moja na huendelea kwa siku 7.
 Ruzuku kwa biashara ya pamoja au ruzuku ya shida haiwezi kuwa kubwa kuliko kile ambacho Mali za Pamoja zinaweza kulipa. Kiasi cha juu zaidi unachoweza kuomba ni:
 
 - kile ambacho Mali za Pamoja zinashikilia sasa,
-- pamoja na kila haragwe lililoingia ndani yake katika siku 30 zilizopita: ada ya soko, ada ya mzunguko, na maharagwe mengine yoyote yaliyolipwa ndani yake.
+- pamoja na kila haragwe lililoingia ndani yake katika siku 30 zilizopita: ada ya soko, ada ya kila mwezi, na maharagwe mengine yoyote yaliyolipwa ndani yake.
 
 Maharagwe yaliyolipwa kutoka kwenye Mali za Pamoja katika siku hizo 30 hayatolewi. Ukiomba zaidi, programu inakataa kabla ya mtu yeyote kupiga kura, na inakuambia kiasi cha juu unachoweza kuomba sasa. Kiasi hicho hupanda kadiri maharagwe yanavyoingia kwenye Mali za Pamoja.
 
@@ -47,7 +47,7 @@ Hii hufanya foleni ibaki wazi. Ikiwa ruzuku itapitishwa wakati Mali za Pamoja zi
 - **Hakuna Biashara Hapa** (kwenye simu): jumuiya yako imezima Maharagwe, kwa hivyo huwezi kukamilisha biashara unayohitaji. Wasimamizi wake wanaweza kupendekeza.
 - **Kikomo Kimefikiwa** (kwenye simu): tayari una Uamuzi ulio wazi. Subiri ufungwe. Kwenye programu ya wavuti kitufe pia kimefifishwa hapa, kukiwa na mstari unaoeleza kwa nini.
 - **Kura ya jumuiya haiwezi kumwondoa au kumsimamisha mmiliki au msimamizi wa seva ya jumuiya hii:** mtu uliyemchagua huendesha seva. Mmiliki anaweza kuondoa wadhifa wao kwanza.
-- **Kura ya kumwondoa mwanachama hufunguliwa tu msimamizi anapomsitisha:** hakuna anayependekeza moja. Badala yake mripoti mwanachama huyo.
+- **Kura ya kumwondoa mwanachama hufunguliwa tu msimamizi anapomsitisha:** hakuna anayependekeza moja. Badala yake mripoti mwanachama huyo, kutoka kwenye wasifu wake. Katika programu ya simu ya zamani, kumzuia ndiko hutuma ripoti.
 - **Ruzuku hii ni kubwa kuliko kile ambacho Mali za Pamoja zinaweza kulipa:** usiombe zaidi ya kiasi kinachotajwa, au subiri maharagwe zaidi yaingie.
 - **Kiasi Batili** (kwenye programu ya wavuti, "Tafadhali weka kiasi halali cha ruzuku katika Maharagwe zaidi ya 0"): jaza maharagwe mangapi.
 - **Hitilafu:** kagua kama maelezo yako yana urefu wa angalau herufi 10.

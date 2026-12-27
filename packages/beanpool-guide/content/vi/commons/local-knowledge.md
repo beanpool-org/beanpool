@@ -3,7 +3,7 @@ slug: local-knowledge
 title: Tri thức địa phương
 summary: Tìm hiểu, kệ sách của cộng đồng bạn về những điều đáng biết: tìm một trang, đề xuất một trang, giữ cho trang luôn đúng, và cách chủ sở hữu hoặc quản trị viên kiểm tra từng trang.
 related: home, the-pulse, browsing-the-market, reporting, admins-ai-assistants, gifts
-source-hash: 2705787026927df5
+source-hash: b5e648807b8b0c63
 ---
 
 ## Đó là gì
@@ -52,7 +52,7 @@ Một thành viên đã viết 3 trang hiện có trong Tìm hiểu, mỗi trang
 
 ## Cảm ơn người viết
 
-Bên dưới một trang do người khác viết, nhấn nút có tên của họ, chẳng hạn **🫘 Cảm ơn Ada**. Nút này mở biểu mẫu gửi đậu thông thường của Sổ cái, với người viết đã được chọn và một ghi chú như **Cảm ơn vì “Xe buýt vào thị trấn”** đã được điền sẵn. Thay đổi số lượng hoặc ghi chú, rồi gửi như bất kỳ món quà nào bằng đậu của chính bạn. Không ai khác phải trả gì. Nút này chỉ hiện ở nơi cộng đồng của bạn dùng đậu, và không hiện trên trang soạn cùng trợ lý AI. Xem "Gửi quà tặng".
+Bên dưới một trang do người khác viết, nhấn nút có tên của họ, chẳng hạn **Cảm ơn Ada**. Nút này mở biểu mẫu gửi đậu thông thường của Sổ cái, với người viết đã được chọn và một ghi chú như **Cảm ơn vì “Xe buýt vào thị trấn”** đã được điền sẵn. Thay đổi số lượng hoặc ghi chú, rồi gửi như bất kỳ món quà nào bằng đậu của chính bạn. Không ai khác phải trả gì. Nút này chỉ hiện ở nơi cộng đồng của bạn dùng đậu, và không hiện trên trang soạn cùng trợ lý AI. Xem "Gửi quà tặng".
 
 ## Đề xuất một trang
 

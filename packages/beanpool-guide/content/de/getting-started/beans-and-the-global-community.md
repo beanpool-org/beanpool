@@ -3,7 +3,7 @@ slug: beans-and-the-global-community
 title: Bohnen & globale Community
 summary: Wozu die globale Community dient, eine unter vielen, und was du dort siehst: 🏘️ Lokale Community, Beispieltal, warum Bohnen warten, und wie du lokale Gruppen findest.
 related: finding-a-community, how-it-works, joining, communities, your-balance, decisions
-source-hash: 55de617338c84bd8
+source-hash: 0d235f6fbf279f35
 ---
 
 ## Wozu die globale Community da ist
@@ -31,7 +31,7 @@ Eine lokale Community fügt eine Aufzeichnung darüber hinzu, wer wem geholfen h
 Einige Teile von BeanPool leben in einer lokalen Community:
 
 - Bohnen und dein Buch;
-- Deals, bei denen die Bohnen sicher verwahrt werden, bis die Aufgabe erledigt ist;
+- Deals, bei denen die Bohnen treuhänderisch verwahrt werden, bis die Aufgabe erledigt ist;
 - Betriebe und die gemeinsamen Bohnen des Gemeinguts;
 - Entscheidungen, die Abstimmungen, die eine Community binden;
 - Einladungen.
@@ -55,7 +55,7 @@ Die Bildschirme mit der Markierung zeigen **Beispieltal**: Eine fiktive Communit
 
 - **Buch:** Ein Beispiel-Mitglied mit 85 Bohnen, einem Verfügungsrahmen bis zu −200, einem Vertrauensabzeichen und ein paar aktuellen Handelsgeschäften wie Brot, einer Stunde Gartenarbeit und einigen Setzlingen.
 - **Gemeingut:** Die Example Valley Bakery, ein Betrieb, den ihre Mitglieder verwalten, und eine Entscheidung: Ein Kompostplatz, bezahlt aus den gemeinsamen Bohnen des Gemeinguts.
-- **Deine Vereinbarungen**, im Markt: drei Beispiel-Deals: einer, der auf dich wartet, einer, bei dem die Bohnen sicher verwahrt werden, und einer, der abgeschlossen ist.
+- **Deine Vereinbarungen**, im Markt: drei Beispiel-Deals: einer, der auf dich wartet, einer, bei dem die Bohnen treuhänderisch verwahrt werden, und einer, der abgeschlossen ist.
 
 Niemand in Example Valley hat einen Namen. Du siehst „ein Nachbar“, „das Gemeingut“ oder „die Example Valley Bakery“. Nichts davon ist echt und nichts davon gehört dir.
 

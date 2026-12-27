@@ -3,7 +3,7 @@ slug: standing-deals
 title: Tratos periódicos
 summary: Pagar algo por semana o por mes. Cada semana o mes se paga cuando empieza, no se retiene nada y cualquiera de los dos puede detenerlo.
 related: a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, posting, credit-line, holiday-mode, notifications, bills
-source-hash: 25b552b9f17d782c
+source-hash: be27c7a5c40d2f97
 ---
 
 ## Qué es un trato periódico
@@ -18,7 +18,7 @@ En esta página se usan dos nombres. **Quien paga** es la persona que paga: quie
 
 Un trato único retiene en custodia los frijoles de quien paga hasta que el trabajo está hecho. Un trato periódico no retiene nada. Cada semana o mes se **paga cuando empieza**, como un alquiler pagado por adelantado, así que quien provee tiene los frijoles antes del trabajo.
 
-- En un trato periódico no hay **Liberar frijoles**, ni **Cancelar retención en custodia**, ni **Retener**. No hay nada retenido que liberar, así que nadie tiene que tocar nada cada mes.
+- En un trato periódico no hay **Liberar frijoles**, ni **Cancelar trato**, ni **Retener**. No hay nada retenido que liberar, así que nadie tiene que tocar nada cada mes.
 - La comisión de mercado de 1.5% se descuenta de lo que se le paga a quien provee, como en cualquier trato, y va a los Bienes comunes de tu comunidad.
 - Un pago es definitivo. Si pagas un mes y no recibes nada, lo máximo que pierdes es ese mes, porque puedes detener el resto con un toque. La app no puede devolver un mes pagado, y como no hay nada retenido, no hay nada que un administrador pueda resolver. Consulta "Si un trato sale mal".
 
@@ -38,7 +38,7 @@ Si no tienes margen para pagar el primer período, **Acordar** aparece en gris y
 ## Ayudar con una Necesidad
 
 - En una Necesidad con precio por semana o por mes, toca **Puedo hacerlo** como en cualquier Necesidad. No se te pregunta cuántas semanas o meses. Te ofreces a ayudar, y la persona que la publicó elige cuánto dura.
-- La persona que publicó la Necesidad ve tu solicitud y toca **Aprobar y comprometer** (en la app web, **Aprobar y retener en custodia**, aunque en un trato periódico no se retiene nada). La misma pantalla **¿Aceptar este trato?** se abre de su lado, y toca **Acordar y pagar**.
+- La persona que publicó la Necesidad ve tu solicitud y toca **Aprobar y retener en custodia** (una app de teléfono antigua dice **Aprobar y comprometer**; aunque en un trato periódico no se retiene nada). La misma pantalla **¿Aceptar este trato?** se abre de su lado, y toca **Acordar y pagar**.
 - La persona que publicó la Necesidad es quien paga. Te paga el primer período de inmediato, y cada uno de los siguientes cuando empieza.
 
 ## Lo que ve cada parte
@@ -169,7 +169,7 @@ Antes de publicar un precio semanal o mensual, calcula lo que quien paga realmen
 - **200 frijoles a la semana son unas 5 horas de trabajo** que quien paga tiene que vender a otros miembros, cada semana, mientras dure el trato: 10,400 frijoles al año. Para que le queden 200 después de la comisión de 1.5% sobre sus propias ventas, necesita vender unos 203.
 - **Una línea de crédito cubre unas pocas semanas, una sola vez.** No es un ingreso: los frijoles gastados de ella desaparecen hasta que se vuelven a ganar. Solo cuenta la parte abierta, y **Acordar** aparece en gris mientras no alcance para pagar la primera semana o el primer mes. El crédito que alguien le dio a quien paga se abre con su primera Oferta. El crédito que ganó se abre con sus Ofertas activas: una Oferta activa abre sus primeros 200, que es una semana a 200. El límite mínimo conocido de un miembro confirmado, 1,000 frijoles a menos que tu comunidad haya elegido otra cantidad, son cinco semanas. La línea más profunda, 2,000 frijoles a menos que tu comunidad haya elegido más, son diez semanas. Consulta "Tu línea de crédito".
 - **Pagarle a una sola persona genera poco crédito.** El intercambio con una misma persona cuenta para la confianza solo hasta 500 frijoles. Consulta "Límite de 500 frijoles por socio".
-- **Quien provee también tiene que gastarlos.** A 200 por semana, quien provee recibe 197 (3 van a los Bienes comunes), más de 10,000 frijoles al año para gastar en la comunidad. Los frijoles que se tienen por encima de 200 pagan la comisión de circulación mensual sobre la parte que excede. Consulta "La cuota de circulación".
+- **Quien provee también tiene que gastarlos.** A 200 por semana, quien provee recibe 197 (3 van a los Bienes comunes), más de 10,000 frijoles al año para gastar en la comunidad. Los frijoles que se tienen por encima de 200 pagan la cuota mensual sobre la parte que excede. Consulta "La cuota mensual".
 
 Así que pon en la publicación los frijoles que puedes gastar y que quien paga realmente puede ganar, digamos 50 o 100 por semana, y arreglen el resto entre ustedes fuera de BeanPool. Dilo en la descripción, con tus propias palabras. Reserva la rebaja de un período para alguna semana mala, no la uses todas las semanas: arregla una semana, y solo el precio de la publicación hace que el trato funcione semana tras semana.
 

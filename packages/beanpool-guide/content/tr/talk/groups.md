@@ -4,7 +4,7 @@ title: Gruplar
 summary: Gruplarınız ve sohbetleri, grup içinde konuşma, grup kurma, insanları davet etme, davetle katılma ve grubun kendi oylamaları.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Gruplarınız ve sohbetleri. Bir grup başlatın, insanları davet edin veya birlikte konuşup oylamak için açın.
-source-hash: 93d0257be9c09b36
+source-hash: 7ca23cbb2b8388ba
 ---
 
 ## Bir grubun ne olduğu
@@ -73,14 +73,15 @@ Web uygulamasında grup sohbetleriniz 👥 ile işaretlenmiş olarak **Sohbet** 
 
 ## Grup sohbetinde konuşma
 
-Grup sohbeti tam olarak bir kişiyle yapılan sohbet gibi çalışır. Bir mesaja dokunduğunuzda yanında küçük yuvarlak düğmeler belirir:
+Grup sohbeti tam olarak bir kişiyle yapılan sohbet gibi çalışır. Telefonda bir mesaja dokunun ya da basılı tutun; alttan bir menü açılır (web uygulamasında sözcükler her mesajın altındadır):
 
 - **Yanıtla**, bir sonraki yazacağınız şeyin üzerinde alıntılar. Neye yanıt verdiğine geri dönmek için alıntıya dokunun.
-- **Tepki Ver** yedi emoji açar. Her biri için bir tane; geri almak için tekrar dokunun. Tepkiler mesajın altında bir rozet olarak görünür.
+- **Tepki ver**: telefonda menünün üstündeki yedi emoji. Her biri için bir tane; geri almak için tekrar dokunun. Tepkiler mesajın altında bir rozet olarak görünür.
+- **Kopyala** mesajın sözlerini panoya kopyalar.
 - Kendi mesajlarınızda 15 dakika boyunca **Düzenle**. Mesaj daha sonra **düzenlendi** olarak gösterilir. Fotoğraflar düzenlenemez.
 - Kendi mesajlarınızda istediğiniz zaman **Sil**. Bir kez **Herkesten silinsin mi?** diye sorar ve mesaj daha sonra gruptaki herkes için **Bu mesaj silindi** olarak görünür.
 - Başkasının mesajında koordinatörler için **Kaldır**. Bir kez sorar ve mesaj daha sonra **Bir koordinatör tarafından kaldırıldı** olarak görünür. Kendi mesajınız **Kaldır** değil, **Sil** işlemidir.
-- Başka herhangi birinin mesajında **Bildir** (bir bayrak). Bir neden seçin, isterseniz birkaç sözcük ekleyin ve **Bildirimi gönder**'e dokunun. Topluluğunuzun moderatörleri yalnızca o mesajı (varsa fotoğrafıyla birlikte) ve onu kimin gönderdiğini alır; sohbetten başka hiçbir şey almaz. Bkz. "Sorun bildirme".
+- Başka herhangi birinin mesajında **Bildir**. Bir neden seçin, isterseniz birkaç sözcük ekleyin ve **Bildirimi gönder**'e dokunun. Topluluğunuzun moderatörleri yalnızca o mesajı (varsa fotoğrafıyla birlikte) ve onu kimin gönderdiğini alır; sohbetten başka hiçbir şey almaz. Bkz. "Sorun bildirme".
 
 Yazarlarının sildiği art arda iki veya daha fazla mesaj tek bir satır olarak gösterilir, örneğin **3 mesaj silindi**. Bir koordinatörün kaldırdığı iki veya daha fazlası **Bir koordinatör tarafından 3 mesaj kaldırıldı** olarak gösterilir.
 

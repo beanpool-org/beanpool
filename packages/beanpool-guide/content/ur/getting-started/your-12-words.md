@@ -3,7 +3,7 @@ slug: your-12-words
 title: آپ کے 12 الفاظ
 summary: 12 الفاظ آپ کے اکاؤنٹ کی کلید ہیں۔ ان کی اہمیت، وہ کہاں ملیں گے، انہیں کیسے محفوظ رکھا جائے، اور دوسرے راستے کے طور پر سائن ان کا اضافہ۔
 related: recovery, joining, communities, faq
-source-hash: 3128703acde3849f
+source-hash: ecc6f7737daaccbe
 ---
 
 ## ان کی اہمیت کیوں ہے

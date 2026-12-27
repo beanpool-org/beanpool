@@ -3,7 +3,7 @@ slug: posting
 title: Kuweka Ofa au Hitaji
 summary: Weka kitu utakachotoa au kufanya kwa wengine, au kitu unachotafuta.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: aedd45896f8e91c0
+source-hash: 2297dad8baa5be49
 ---
 
 ## Ofa yako ya kwanza
@@ -18,26 +18,27 @@ Katika jumuiya yenye Maharagwe unahitaji jina na picha ya wasifu. Mahali ambapo 
 
 ## Kuchapisha
 
-- Gusa **+ WEKA TANGAZO** kwenye kichupo cha Soko au kwenye Ramani.
-- Chagua **Ofa** (kitu utakachotoa au kufanya kwa ajili ya wengine) au **Hitaji** (kitu unachokitafuta). Mstari ulio chini ya kila chaguo unasema vivyo hivyo. Fomu inafungukia kwenye Ramani.
+- Gusa **+ WEKA TANGAZO** kwenye kichupo cha Soko au kwenye Ramani. Kwenye simu ndogo, kitufe cha Soko ni **+** ya duara.
+- Chagua **Ofa** (kitu utakachotoa au kufanya kwa ajili ya wengine) au **Hitaji** (kitu unachokitafuta). Mstari ulio chini ya kila chaguo unasema vivyo hivyo. Kwenye simu, kitufe cha Back cha Android kinakurudisha kutoka kwenye fomu hadi kwenye chaguo hizi.
 - **Kichwa:** maneno machache, hadi herufi 50 kwenye simu. "Mkate wa unga ulioumuka", "Usafiri wa kwenda mjini siku za Ijumaa".
-- **Kategoria:** chagua ile iliyo karibu zaidi.
+- **Kategoria:** chagua ile iliyo karibu zaidi. Kwenye simu, kategoria ni vigae.
 - **Maelezo:** nini, lini, wapi, chochote ambacho watu wanapaswa kujua.
 - **Picha:** angalau moja, hadi tano. Gusa **Kamera**, **Matunzio** (yanayofunguka kwenye **Albamu**), au **Vinjari faili** (ili kuchagua kutoka folda yoyote kwenye kifaa). Kila Ofa na kila Hitaji linahitaji angalau picha moja.
 - **Eneo:** gusa **Mahali nilipo**, au **Weka pini** na uguse ramani, kisha **Thibitisha Pini**. Kila mwanachama wa jumuiya yako anaweza kuona pini, kwa hivyo iweke karibu nawe badala ya mlango wako wa mbele ukipenda. Tazama "Pini yako inapokwenda".
 - **Bei:** idadi ya maharagwe. Gusa kitufe cha kipimo ili kuchagua **Jumla**, **/saa**, **/siku**, **/wiki** au **/mwezi**. Gusa **BURE** ili kuitoa bure. Tangazo lenye bei ya 0 husomeka **Bure** popote bei yake inapoonyeshwa, bila alama ya Maharagwe, na Hitaji la 0 husomeka **Msaada wa bure unahitajika** kwenye ukurasa wake. Chapisho lenye bei zaidi ya 0 **/wiki** au **/mwezi** hufanya makubaliano ya kudumu mtu anapolikubali: kila wiki au mwezi hulipwa unapoanza. Chapisho la bure, au kitu unachokiazimisha kwa ada ya kila wiki, halifanyi hivyo. Tazama "Mikataba ya kudumu". Kwenye Ofa ya vitu kadhaa vya aina moja, chagua **Kila kimoja**: unaweka bei ya kimoja, unasema una vingapi, na unaweza kuongeza bei ya vyote. Tazama "Kuuza zaidi ya kimoja".
 - Gusa **Weka Ofa** au **Weka Uhitaji**.
 
-Hadi kila kitu kinachohitajika kijazwe, kitufe kinakuambia kile kinachokosekana, kama vile **Ongeza picha** au **Weka bei**.
+Hadi kila kitu kinachohitajika kijazwe, kitufe kinataja kitu cha kwanza kinachokosekana bado, kutoka juu ya fomu hadi chini: **Ongeza kichwa**, **Chagua kategoria**, **Ongeza maelezo**, **Ongeza picha**, **Weka eneo**, **Weka bei**. Kukigusa kunakupeleka hapo.
 
 Kwenye programu ya wavuti hatua ni tofauti kidogo:
 
-- Gusa kitufe cha **+** kwenye Ramani (kinachoitwa **Chapisho Jipya**), au **+ WEKA TANGAZO** kwenye Soko.
-- Ili kuweka pini yako, gusa **Mahali nilipo**, au gusa **Weka pini** na kisha uguse ramani. Hakuna **Thibitisha Pini**.
-- Bei ni kisanduku cha nambari na orodha ya vipimo (**Jumla**, **/saa**, **/siku**, **/wiki**, **/mwezi**). Hakuna kitufe cha **BURE**: andika 0 ili kuitoa bure.
+- Gusa kitufe cha **+** kwenye Ramani (kinachoitwa **Chapisho Jipya**), au **+ WEKA TANGAZO** kwenye Soko. Kwenye dirisha dogo, kitufe cha Soko ni **+** ya duara, na Nyumbani inacho pia.
+- Chagua unachochapisha: **Ofa**, **Hitaji**, **Kura ya maoni** au **Tukio**. Kitufe cha **‹** kilicho juu kinakurudisha kwenye chaguo hilo.
+- Fomu inafuata mpangilio wa simu: kichwa, kategoria, lebo, maelezo, picha, mahali, bei. Kwenye dirisha dogo inajaza skrini.
+- Ili kuweka pini yako, gusa **Mahali nilipo**, au gusa **Weka pini**, uguse ramani, kisha **Thibitisha**.
+- Bei ni kisanduku cha nambari na orodha ya vipimo (**Jumla**, **/saa**, **/siku**, **/wiki**, **/mwezi**). Gusa **BURE** ili kuitoa bure.
 - Kichwa hakina kikomo cha herufi 50.
-- Kitufe husema **Eneo kwenye ramani linahitajika** au **Jaza sehemu zinazohitajika** wakati kitu kinapokosekana. Pia hubaki na rangi ya kijivu hadi utakapokuwa umeongeza angalau picha moja.
-- Fomu haiweki rasimu.
+- Ofa au Hitaji ambalo halijakamilika huhifadhiwa kwenye kivinjari chako, na hurudi unapochapisha tena.
 
 ## Kwenye jumuiya ya kimataifa
 
@@ -61,7 +62,7 @@ Ondoa alama na jina lako linaondoka mara moja. Ujumbe uliokwisha tumwa unabaki k
 
 ## Huna uhakika wa kiasi cha kutoza?
 
-Kwenye simu, gusa **Huna uhakika wa kiasi cha kutoza?** chini ya bei. Kwenye programu ya wavuti fomu haina mstari kama huo: fungua **💡 Mwongozo wa Bei** kwenye Soko badala yake. Mwongozo wa makadirio: maharagwe 40 ni takriban saa moja ya muda wa mtu. **Mwongozo wa Bei wa Jumuiya** una makadirio ya mambo mengi ya kila siku. Kwenye simu, kugusa moja kunakujazia Ofa. Kwenye programu ya wavuti, kugusa moja hufungua fomu ya Chapisho Jipya kwenye Ramani bila kujaza chochote.
+Kwenye simu, gusa **Huna uhakika wa kiasi cha kutoza?** chini ya bei. Kwenye programu ya wavuti fomu haina mstari kama huo: kwenye Soko, gusa **Zaidi**, kisha **Mwongozo wa Bei** badala yake. Mwongozo wa makadirio: maharagwe 40 ni takriban saa moja ya muda wa mtu. **Mwongozo wa Bei wa Jumuiya** una makadirio ya mambo mengi ya kila siku. Kwenye simu, kugusa moja kunakujazia Ofa. Kwenye programu ya wavuti, kugusa moja hufungua fomu ya Chapisho Jipya kwenye Ramani bila kujaza chochote.
 
 Chini ya bei unaona kile utakachopokea baada ya ada ya soko ya 1.5%. Zawadi hazina ada.
 

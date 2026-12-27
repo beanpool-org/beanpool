@@ -3,7 +3,7 @@ slug: credit-line
 title: Batas kreditmu
 summary: Seberapa jauh saldomu bisa di bawah nol, dan bagaimana batas ini bertambah.
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: a5f90f2afc41fcef
+source-hash: 5220e31b412ada33
 ---
 
 ## Apa itu batas kredit
@@ -17,11 +17,13 @@ Di **Buku kas**, di bagian atas, sebuah kartu menampilkan **Saldo Anda** sebagai
 - titiknya adalah posisi saldomu sekarang;
 - **0**, di tengah, berarti **seimbang**: kamu telah memberi sebanyak yang kamu terima;
 - ujung kiri adalah **batasmu**: posisi terendah yang bisa dicapai saldomu;
-- **+200** adalah tempat **biaya mulai**: jika kamu memegang lebih dari 200 Kacang, biaya bulanan kecil mulai berlaku pada bagian di atasnya (lihat "Biaya peredaran");
+- **+200** adalah tempat **biaya mulai**: jika kamu memegang lebih dari 200 Kacang, biaya bulanan kecil mulai berlaku pada bagian di atasnya (lihat "Biaya bulanan");
 - strip tipis di bawah separuh kiri adalah isi batas kreditmu: blok penuh adalah kredit yang kamu peroleh lewat transaksi, blok berbingkai adalah kredit yang dijamin orang lain untukmu;
 - bagian bergaris-garis tertutup untuk sekarang: Penawaran aktifmu yang membukanya.
 
 Sebelum kamu punya batas kredit, separuh kiri bergaris-garis dan bertuliskan **belum ada kredit**.
+
+Jika admin telah membekukan batas kreditmu, tidak ada bilah dan tidak ada yang bisa diketuk di sini. Sebagai gantinya, sebuah kartu menyatakan **Jalur kredit Anda dibekukan**.
 
 Di **Dompet**, di bawah tab, dua kalimat memberikan totalnya, misalnya "Kamu berutang 50 Kacang" dan "Kamu masih bisa membelanjakan 450 lagi dari batas kredit 500-mu." Di bawahnya, dan di bawah catatan bila ada, satu baris menyebutkan bagian-bagiannya, dan selalu seluruh batasnya, misalnya "Batas kredit 500: ■ Diperoleh dari transaksi 0 sejauh ini · □ @Jane menjamin 500".
 

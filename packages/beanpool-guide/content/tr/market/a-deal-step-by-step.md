@@ -3,12 +3,12 @@ slug: a-deal-step-by-step
 title: Adım adım bir takas
 summary: Teklif ve İhtiyaç için sormaktan ödeme almaya kadar tüm aşamalar ve değerlendirme bırakma.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 2a2ee310136167e2
+source-hash: e23597162b0325e0
 ---
 
 ## Fikir
 
-Bir takas başladığında, ödeme yapan kişinin fasulyeleri **emanette tutulur**. Tutulan fasulyeleri kimse harcayamaz. İş bittiğinde ödeme yapan kişi bunları serbest bırakır ve diğer kişiye ödeme yapılır. Ekranlar birkaç yerde fasulyelere "kredi" der; ikisi de aynı anlama gelir.
+Bir takas başladığında, ödeme yapan kişinin fasulyeleri **güvencede tutulur**: takas bitene kadar kimse bu fasulyeleri harcayamaz. İş bittiğinde ödeme yapan kişi bunları serbest bırakır ve diğer kişiye ödeme yapılır.
 
 Haftalık veya aylık fiyatlandırılan gönderilerin çoğu bunun yerine bir **düzenli takas** oluşturur. Düzenli takas hiçbir şeyi emanete almaz: her hafta veya ay, başladığında ödenir. Bu sayfa diğer takaslarla ilgilidir. Düzenli bir takas ve hangi gönderilerin onu oluşturduğu için "Düzenli takaslar" bölümüne bakın.
 
@@ -28,21 +28,21 @@ Bir Teklif paylaşmadan önce elinizdeki Fasulyelerle ödeme yapabilirsiniz. Öd
 ## Birinin İhtiyacına yardım etme
 
 - İhtiyacı açın ve **Bunu yapabilirim**'e dokunun. Altında uygulama tek bir cümleyle ne kadar ödeme alacağınızı ve sonra ne olacağını söyler, örneğin: **Bunu 40 fasulyeye yaparsın. Sam kabul eder, sen yaparsın, Sam onaylar ve fasulyeler senin olur.** Ödenecek bir şey olmayan bir İhtiyaçta bunun yerine **Bunu ücretsiz yaparsın** yazar. Saatlik veya günlük fiyatlandırılmışsa önce kaç saat ya da gün olduğunu söyleyin, tutar ardından gelir. Sonra **Onayla**'ya dokunun. Haftalık veya aylık fiyatlandırılan bir İhtiyaç başka bir şey sormaz: bu bir düzenli takastır ve ne kadar süreceğini onu paylaşan kişi seçer. "Düzenli takaslar" bölümüne bakın.
-- Talebiniz pazar ücretini gösterir: **20 kredi kazanmayı talep ettin (%1,5 işlem ücreti düşüldükten sonra net 19,70)**. Ücret topluluğunuzun Ortak Alanına gider ve size ödeme yapıldığında düşülür.
+- Talebiniz pazar ücretini ve ne alacağınızı gösterir, örneğin **20 Fasulye istediniz. %1,5 pazar ücretinden sonra 19,70 Fasulye alırsınız.** Eski bir telefon uygulaması aynı şeyi daha uzun sözlerle söyler. Ücret topluluğunuzun Ortak Alanına gider ve size ödeme yapıldığında düşülür.
 - İlanı paylaşan kişi karar verir. O zamana kadar **Talebi Geri Çek** seçeneğine dokunabilirsiniz. 7 gün içinde yanıt vermezlerse talep kendiliğinden sona erer ve ikinize de bildirilir.
-- Talebinizi **Karşılama Talepleri** altında görürler ve size **Mesaj** gönderebilir, talebi **Reddet** seçeneğiyle geri çevirebilir veya **Onayla ve Taahhüt Et** seçeneğini kullanabilirler.
+- Talebinizi **Karşılama Talepleri** altında görürler ve size **Mesaj** gönderebilir, talebi **Reddet** seçeneğiyle geri çevirebilir veya **Onayla ve güvencede tut** seçeneğini kullanabilirler (ödenecek bir şey yoksa **Onayla**; eski bir telefon uygulamasında **Onayla ve Taahhüt Et** yazar).
 - Onayladıklarında fasulyeleri emanete alınır. İlan Tekrarlanabilir olmadığı sürece teklifte bulunan diğer herkes taleplerinin reddedildiğini görür.
 
-Web uygulamasında **Talebi Geri Çek**, **Teklifi İptal Et** şeklindedir ve **Onayla ve Taahhüt Et**, **Onayla ve Güvencede Tut** şeklindedir. İhtiyacı paylaşan kişi orada yalnızca **Reddet** veya onaylama işlemlerini yapabilir: bir talebin **Mesaj** düğmesi yoktur.
+Web uygulamasında **Talebi Geri Çek**, **Teklifi İptal Et** şeklindedir. İhtiyacı paylaşan kişi orada yalnızca **Reddet** veya onaylama işlemlerini yapabilir: bir talebin **Mesaj** düğmesi yoktur.
 
 ## Fasulyeler emanette tutulurken
 
 Düzenli bir takas hiçbir şeyi emanete almaz, bu yüzden bunların hiçbiri onun için geçerli değildir: **Fasulyeleri serbest bırak** düğmesi ve emaneti iptal eden bir düğmesi yoktur. "Düzenli takaslar" bölümüne bakın.
 
-Her ikiniz de konuşmak için bir **Mesaj** düğmesi ve işlemi iptal etmek için **Emanet Tutmayı İptal Et** seçeneğini görürsünüz. Web uygulamasında iptal etme düğmesi **Emaneti İptal Et** şeklindedir.
+Her ikiniz de konuşmak için bir **Mesaj** düğmesi ve işlemi iptal etmek için **Takası iptal et** seçeneğini görürsünüz (eski bir telefon uygulamasında **Emanet Tutmayı İptal Et** yazar).
 
 - İşi yapın veya eşyayı teslim edin.
-- Ödeme yapan kişi **Fasulyeleri serbest bırak** seçeneğine, ardından onaylamak için tekrar **Fasulyeleri serbest bırak** seçeneğine dokunur. Saatlik çalışma için önce fiilen çalışılan saatleri girer. Daha az ise kalanı ödeyene geri döner. Daha fazla ise fazlası ödeyenden alınır. Her saat, takasın yapıldığı fiyattan ödenir. Onaylamadan önce uygulama kaç fasulyenin kime gideceğini söyler, örneğin **Kofi kullanıcısına 100 fasulye aktarılıyor**.
+- Ödeme yapan kişi **Fasulyeleri serbest bırak** seçeneğine, ardından onaylamak için tekrar **Fasulyeleri serbest bırak** seçeneğine dokunur. Saatlik çalışma için önce fiilen çalışılan saatleri girer. Daha az ise kalanı ödeyene geri döner. Daha fazla ise fazlası ödeyenden alınır. Her saat, takasın yapıldığı fiyattan ödenir. Onaylamadan önce uygulama kaç fasulyenin kime gideceğini söyler, örneğin **Kofi adlı kişiye 100 fasulye serbest bırakılıyor** (eski bir telefon uygulamasında **aktarılıyor** yazar).
 - Satıcıya, topluluğunuzun Ortak Alanına giden %1,5 pazar ücreti düşülerek hemen ödeme yapılır.
 
 Fasulyeleri yalnızca ödeme yapan kişi serbest bırakabilir. Zaman sınırı yoktur: fasulyeler serbest bırakılana veya takas iptal edilene kadar emanette kalır. Bir hafta sonra ve ondan sonraki her hafta ödeme yapan kişi bir hatırlatıcı alır.
@@ -54,9 +54,9 @@ Biri ilanı talep ederken veya fasulyeleri emanette tutulurken ilanın üzerinde
 Gönderinin kendisi takasınızı gösterir, böylece onu hiçbir zaman aramanız gerekmez. Telefon uygulamasında ve web uygulamasında aynı şeyi söyler.
 
 - **Birinin Teklifini üstlendiniz:** **Bunu 24 Eki tarihinde üstlendin · 45 Fasulye güvencede tutuluyor**, yanında **Fasulyeleri serbest bırak** ve iptal etme düğmesiyle.
-- **Birinin İhtiyacına yardım ediyorsunuz ve o kişi evet dedi:** **Buna yardım ediyorsunuz · sizin için 20 Fasulye tutuluyor** ya da ücretsiz bir İhtiyaçta **hiç Fasulye tutulmuyor**, ve o kişinin adıyla **… Tarafından Serbest Bırakılması Bekleniyor**. İşi yapın; fasulyeleri o kişi serbest bırakır.
+- **Birinin İhtiyacına yardım ediyorsunuz ve o kişi evet dedi:** **Buna yardım ediyorsunuz · sizin için 20 Fasulye tutuluyor** ve o kişinin adıyla **… Tarafından Serbest Bırakılması Bekleniyor** yazar. İşi yapın; fasulyeleri o kişi serbest bırakır. Ücretsiz bir İhtiyaçta **hiç Fasulye tutulmuyor** ve **… tamamlandı olarak işaretlemesini bekliyor** yazar; o kişi **Tamamlandı olarak işaretle**'ye dokunur.
 - **Yardım etmeyi önerdiniz ve o kişi yanıt vermedi:** **Yardım etmeyi önerdin · bekleniyor:** ve o kişinin adı, yanında da geri çekme düğmesi.
-- **Siz paylaştınız:** **Süren takaslar**, her takas için bir satır, örneğin **Ana · 45 Fasulye tutuluyor · 24 Eki'den beri** ya da karşılıksız bir takasta, örneğin ücretsiz ödünç verdiğiniz bir eşyada, **hiç Fasulye tutulmuyor**. Tekrarlanabilir bir gönderide birkaç tane olabilir. Ödeyen siz olduğunuzda (paylaştığınız bir İhtiyaç), her satırda **Fasulyeleri serbest bırak** ve iptal etme düğmesi bulunur; size ödeme yapıldığında satırda o kişinin adıyla **… Tarafından Serbest Bırakılması Bekleniyor** yazar. Her satırda o takastaki kişi için **Mesaj** bulunur ve altlarında **Tüm takasların** yer alır.
+- **Siz paylaştınız:** **Süren takaslar**, her takas için bir satır, örneğin **Ana · 45 Fasulye tutuluyor · 24 Eki'den beri** ya da karşılıksız bir takasta, örneğin ücretsiz ödünç verdiğiniz bir eşyada, **hiç Fasulye tutulmuyor**. Tekrarlanabilir bir gönderide birkaç tane olabilir. Ödeyen siz olduğunuzda (paylaştığınız bir İhtiyaç), her satırda **Fasulyeleri serbest bırak** ve iptal etme düğmesi bulunur; size ödeme yapıldığında satırda o kişinin adıyla **… Tarafından Serbest Bırakılması Bekleniyor** yazar. Her satırda o takastaki kişi için **Mesaj** bulunur ve altlarında **Tüm takasların** yer alır. Ücretsiz bir takasta **Fasulyeleri serbest bırak** yerine **Tamamlandı olarak işaretle**, **… Tarafından Serbest Bırakılması Bekleniyor** yerine **… tamamlandı olarak işaretlemesini bekliyor** görürsünüz (eski bir telefon uygulaması alışılmış sözleri gösterir).
 - **Üzerinde düzenli bir takas sürüyor:** **🔁 9 Kas'tan beri düzenli takas · ayda 50 Fasulye**, ardından bu ayın ne zaman ödendiği ve bir sonrakinin ne zaman gideceği, **Durdur…** ve **Mesaj** ile birlikte. Her ikiniz de görürsünüz ve hiçbirinizde **Fasulyeleri serbest bırak** yoktur. "Düzenli takaslar" bölümüne bakın.
 - **Başka biri üstlendi:** **Şu an başka biri aldı.** Onların takasından hiçbir şey görmezsiniz.
 - **Tekrarlanabilir bir Teklifte bir takası bitirdiniz:** **Bunu daha önce aldın · 20 Eki'de tamamlandı**, henüz değerlendirmediyseniz **Değerlendir** ile birlikte, ve onu yeniden üstlenebilirsiniz.

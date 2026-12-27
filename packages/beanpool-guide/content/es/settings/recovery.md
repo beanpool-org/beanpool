@@ -4,7 +4,7 @@ title: Recuperar tu cuenta
 summary: Restaura tu cuenta en un teléfono nuevo y protégela vinculando un inicio de sesión.
 related: your-12-words, leaving-or-deleting, communities, faq, key-changed
 help: Cómo recuperar tu cuenta en un teléfono nuevo: tus 12 palabras o una cuenta de acceso vinculada.
-source-hash: 3571caa8330e7a93
+source-hash: 85c7ba0f27adc9e2
 ---
 
 ## En un teléfono nuevo
@@ -221,7 +221,7 @@ Sin tus 12 palabras y sin una cuenta de inicio de sesión vinculada, un administ
 - El administrador genera un código de cambio de clave en su pantalla. Si tu teléfono anterior todavía tiene la app, recibe un aviso de que un administrador comenzó a transferir tu cuenta.
 - En tu teléfono nuevo, abre BeanPool, toca **Ya he usado BeanPool** y luego **Un administrador me dio un código de cambio de clave**. Escanea el código QR en la pantalla del administrador, o escribe el código (empieza con RK-) y el nombre de tu comunidad. En un navegador, el enlace del código QR abre la misma pantalla; o abre la app web de tu comunidad, toca **Ya he usado BeanPool** (o **¿Ya tienes BeanPool?**, donde la página lo muestra en su lugar), luego **Un administrador me dio un código de cambio de clave**, y escribe el código.
 - Tu teléfono muestra un número de dos dígitos y, debajo, la dirección de la comunidad a la que consultó. Muestra ambos al administrador: él escribe el número en su pantalla. El número asegura que sea tu teléfono el que vinculen y no alguien que vio el código. **Ahora no** deja el número: tu teléfono conserva su lugar y el mismo código vuelve a mostrar el mismo número.
-- Si el teléfono nuevo no tenía cuenta de BeanPool, entonces muestra las 12 palabras de tu **nueva** clave. Anótalas: tus palabras anteriores ya no funcionan y tu teléfono antiguo deja de funcionar definitivamente. Un teléfono que ya tenía una cuenta (para otra comunidad) conserva las 12 palabras de esa cuenta, y ahora recuperan esta cuenta también.
+- Si el teléfono nuevo no tenía cuenta de BeanPool, entonces muestra las 12 palabras de tu **nueva** clave. Anótalas y marca **Anoté mis 12 palabras**: tus palabras anteriores ya no funcionan y tu teléfono antiguo deja de funcionar definitivamente. Puedes seguir sin marcarlo. Entonces la app vuelve a preguntar: lo que dijiste sobre tus palabras anteriores no vale para las nuevas, así que **Tu forma de volver a entrar** puede volver a aparecer en **Inicio**, y al cerrar sesión se te recuerda que las guardes primero. Un teléfono que ya tenía una cuenta (para otra comunidad) conserva las 12 palabras de esa cuenta, y ahora recuperan esta cuenta también.
 - Si habías vinculado una cuenta de inicio de sesión, tu teléfono te pide que la vincules nuevamente en Protección de la cuenta: la que tenías protegía tu clave anterior, por lo que fue eliminada.
 - Tu lista privada de contactos estaba bloqueada con tu clave anterior, así que tu clave nueva no puede abrirla. Tu comunidad guarda esa lista bloqueada anterior durante un año: si encuentras tus 12 palabras anteriores, ábrela desde **Contactos** en el teléfono. Consulta «Tus contactos privados».
 - Las personas con las que chateas verán que tu clave cambió. Diles que fuiste tú y léeles tu **Mi código de clave**, en **Ajustes**, en **Protección de la cuenta** en el teléfono. Consulta «Si la clave de un contacto cambió».

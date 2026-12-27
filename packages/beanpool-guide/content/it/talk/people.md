@@ -4,12 +4,12 @@ title: Persone e amici
 summary: Trova membri della tua comunità, aggiungi amici e, se dai credito, vedi le linee di credito delle persone e fai da garante a qualcuno.
 related: messages, your-profile, joining, blocking, credit-line, credit-risk, what-the-admins-can-see
 help: I membri della tua comunità e i tuoi amici. Tocca una persona per vedere il suo profilo, oppure tocca 💬 accanto a un membro per scrivere un messaggio.
-source-hash: 900b58b2585806ae
+source-hash: 04ef15bab79d0f23
 ---
 
 ## Trovare persone
 
-Tocca **Chat**, poi **Persone**. Nella web app, tocca **Persone** nella riga delle schede. Ci sono tre pulsanti:
+Tocca **Chat**, poi **Persone**, sul telefono e nella web app. Su uno schermo ampio la web app ha **Persone** anche nel menu laterale. Ci sono tre pulsanti:
 
 - **Amici:** le persone che hai aggiunto.
 - **Comunità:** ogni membro. Cerca per nome. Sul telefono, ordina per **Più recenti**, **Nome**, **Amici**, **Affidabili** o **Attivi**. Sulla comunità globale mostra i membri più vicini alla tua zona: digita almeno 2 lettere di un nome per trovare chiunque altro.

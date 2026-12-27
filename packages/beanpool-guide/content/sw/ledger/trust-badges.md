@@ -3,7 +3,7 @@ slug: trust-badges
 title: Beji za uaminifu
 summary: Mgeni, Mkazi, Msimamizi na Mzee. Maana yake, na kwa nini hazifungui kitu chochote.
 related: credit-line, trading-partner-limit, your-profile, how-it-works
-source-hash: 02666fe9d2a39450
+source-hash: adb2e88c9f9a3f59
 ---
 
 ## Ni nini
@@ -31,7 +31,7 @@ Kile ambacho uaminifu wako hubadilisha ni jinsi kikomo chako cha mkopo kinavyowe
 - **Kinachojenga pointi zako za uaminifu:** kiasi ulichofanya biashara Sokoni, na watu wangapi, na maoni kukuhusu.
 - Kwenye machapisho na wasifu, kando ya jina la kila mwanachama.
 
-Kwenye simu, kichujio cha **Uaminifu** cha Soko kinaweza kuonyesha machapisho tu kutoka kwa wanachama wenye beji fulani au ya juu zaidi, **Wageni** pekee, au wanachama **Waanzilishi** pekee, ambao bado hawajafanya biashara. Kwenye programu ya wavuti, **🌱 Wanachama wapya** huonyesha machapisho kutoka kwa wanachama ambao bado hawajafanya biashara.
+Beji hazichuji Soko. Kwenye simu na kwenye programu ya wavuti, gusa **Zaidi** na uwashe **Wanachama wapya** ili kuona machapisho ya wanachama ambao bado hawajafanya biashara.
 
 ## Wasimamizi na beji
 

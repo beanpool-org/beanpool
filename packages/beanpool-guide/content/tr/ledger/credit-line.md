@@ -3,7 +3,7 @@ slug: credit-line
 title: Kredi limitiniz
 summary: Sıfırın ne kadar altına inebileceğiniz ve bu limitin nasıl büyüdüğü.
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: a5f90f2afc41fcef
+source-hash: 5220e31b412ada33
 ---
 
 ## Nedir
@@ -17,11 +17,13 @@ Kredi limitiniz, sahip olduğunuzdan daha fazla fasulye harcamanıza ve sıfır�
 - nokta, bakiyenizin şu an olduğu yerdir;
 - ortadaki **0**, **dengede** demektir: aldığınız kadar verdiniz;
 - sol uç **limitiniz**dir: bakiyenizin inebileceği en düşük nokta;
-- **+200**, **ücret başlar** noktasıdır: 200 Fasulyeden fazlasını tutarsanız üzerindeki kısma küçük bir aylık ücret başlar ("Dolaşım ücreti" bölümüne bakın);
+- **+200**, **ücret başlar** noktasıdır: 200 Fasulyeden fazlasını tutarsanız üzerindeki kısma küçük bir aylık ücret başlar ("Aylık ücret" bölümüne bakın);
 - sol yarının altındaki ince şerit kredi limitinizin neyden oluştuğunu gösterir: dolu blok takasla kazandığınız kredidir, çerçeveli blok birinin sizin için arkanızda durduğu kredidir;
 - çizgili bir kısım şimdilik kapalıdır: yayındaki Teklifleriniz onu açar.
 
 Kredi limitiniz olmadan önce sol yarı çizgilidir ve **henüz kredi yok** yazar.
+
+Bir yönetici kredi limitinizi dondurduysa burada çubuk da dokunulacak bir şey de yoktur. Bunun yerine bir kart **Kredi limitiniz donduruldu** der.
 
 **Cüzdan** sekmesinde, sekmelerin altında, iki cümle toplamları verir, örneğin "50 Fasulye borçlusunuz" ve "500 kredi limitinizden 450 daha harcayabilirsiniz." Bunların ve varsa notun altında, bir satır bölümleri ve her zaman limitin tamamını adlandırır, örneğin "Kredi limiti 500: ■ Takasla şimdiye kadar kazanılan 0 · □ @Jane 500 kefil oldu".
 

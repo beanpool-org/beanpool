@@ -4,7 +4,7 @@ title: Explorar el Mercado
 summary: Encuentra Ofertas y Necesidades con búsqueda, filtros y distancia.
 related: home, posting, a-deal-step-by-step, near-you, trust-badges, beans-and-the-global-community
 help: Ofertas y Necesidades de personas cerca de ti. Busca, filtra por categoría o distancia, o toca + PUBLICAR para crear la tuya.
-source-hash: de9d50b34370980b
+source-hash: 63686394e17ff34a
 ---
 
 ## La pestaña Mercado
@@ -18,7 +18,7 @@ Toca **Mercado** en la fila de pestañas. Ves lo que las personas de tu comunida
 - **Una línea muestra dónde lo dejaste.** **Novedades desde la última vez que miraste** va sobre la primera publicación que ya estaba en la lista la última vez que saliste del Mercado en este teléfono o en este navegador; no aparece la primera vez, ni cuando no hay nada más nuevo, ni mientras buscas o filtras, y la cuadrícula del teléfono no la muestra.
 - **Una publicación que un propietario fijó** queda arriba del todo, bajo **Fijado**, sin importar su antigüedad.
 
-En las vistas de lista y compacta ves los títulos de los días. La cuadrícula muestra el mismo orden sin ellos. En el teléfono el Mercado se abre como lista; en la app web, en forma de tarjetas. **Para ti** conserva su propio orden. Bajo **Eventos** va primero el más próximo en el tiempo, con **Hoy**, **Este fin de semana** y **Próximos 7 días**. Una búsqueda muestra las publicaciones que mejor coinciden con tus palabras. En el teléfono, desliza la lista hacia abajo para actualizarla.
+En las vistas de lista y compacta ves los títulos de los días. La cuadrícula muestra el mismo orden sin ellos. El Mercado se abre como lista en el teléfono, y en la app web en una ventana pequeña; en una ventana más ancha, la app web lo abre en forma de tarjetas. Cuando eliges otra vista, se queda así. **Para ti** conserva su propio orden. Bajo **Eventos** va primero el más próximo en el tiempo, con **Hoy**, **Este fin de semana** y **Próximos 7 días**. Una búsqueda muestra las publicaciones que mejor coinciden con tus palabras. En el teléfono, desliza la lista hacia abajo para actualizarla.
 
 En la comunidad global, el Mercado muestra lo más reciente dentro de 250 km de tu zona (el lugar aproximado que das a la comunidad cuando te unes, o en **Ajustes**), cada publicación con la distancia a la que está. Una línea arriba de la lista lo indica: **Lo más reciente a menos de 250 km de tu zona.** Es igual en el teléfono y en la app web, y en el teléfono no necesita que permitas que la app use tu ubicación. Con una **Distancia**, las dos apps muestran lo más reciente dentro de ella. En la app web, la línea dice entonces **Lo más reciente a menos de 5 km del lugar que elegiste.**, y cada publicación muestra la distancia a la que está. En la app web, cerca de tu zona la línea tiene **Mostrar de todas partes** para ver lo más reciente de todas partes. Con una **Distancia**, abre **Distancia** y toca **Restablecer** para regresar a tu zona, y luego toca **Mostrar de todas partes**. Cuando hay menos de 8 cerca de ti, debajo aparecen las más recientes de otros lugares, bajo **Lo más reciente de otros lugares**, en el teléfono y en la app web. No aparecen cuando elegiste una **Distancia**, escribiste una búsqueda o estás viendo **Eventos**. Consulta «Encontrar cosas cerca de ti».
 
@@ -44,16 +44,33 @@ La fila de botones debajo de la búsqueda elige lo que ves:
 
 La segunda fila afina la selección. En el teléfono:
 
-- **Todas las categorías:** elige una categoría, como Alimentos, Herramientas o Jardín.
+- **Categoría:** elige una categoría, como Alimentos, Herramientas o Jardín.
 - **Distancia:** solo publicaciones dentro de una distancia de un punto. Consulta «Encontrar cosas cerca de ti».
-- **Confianza:** solo publicaciones de miembros que aún no han intercambiado (**Fundadores**), de **Recién llegados**, o de miembros con al menos cierta insignia de confianza.
+- **Más:** el resto de los filtros.
+
+Mientras algunos filtros de **Más** están activos, el botón indica cuántos, como **Más · 2**. **Más** contiene:
+
 - **Solo frijoles:** oculta las publicaciones que también piden algo de efectivo.
+- **Nuevos miembros:** solo publicaciones de miembros que aún no han intercambiado.
+- **Todos y mis grupos**, o uno de tus grupos, si perteneces a alguno.
+- **Guía de precios:** cuánto suelen costar las cosas aquí.
 
-En la app web los botones son **Categoría**, **Distancia**, **🌱 Nuevos miembros** (miembros que aún no han intercambiado) y **🫘 Solo frijoles**. No hay filtro de Confianza.
+En **Encuestas** la segunda fila es **Distancia** y **Más**. En **Eventos** son los botones de fecha y el calendario, con **Más** si perteneces a un grupo.
 
-Si perteneces a grupos, también aparece una fila de botones de grupo. **Todos los grupos y público** muestra todo; el botón de un grupo muestra solo las publicaciones para ese grupo. En la app web los grupos están en un menú desplegable en lugar de una fila.
+La comunidad global no tiene frijoles, así que no tiene **Nuevos miembros**, **Solo frijoles** ni **Guía de precios**, ni en el teléfono ni en la app web. En el teléfono, allí **Más** solo contiene tus grupos, y solo aparece si perteneces a alguno.
 
-En el teléfono, si nada coincide, toca **Borrar todos los filtros**. En la app web una lista vacía dice **No se encontraron publicaciones**, y no hay tal botón.
+El teléfono recuerda tu distancia, **Solo frijoles** y cómo se ve la lista. Mientras un filtro está activo, **Filtros activos** y **Borrar** aparecen encima de la primera publicación.
+
+En la app web la segunda fila tiene **Categoría**, **Distancia** y **Más**. **Categoría** abre las imágenes debajo de la fila: toca una, o **Todo** para todas las categorías. **Más** contiene el resto, y cada elección se aplica al momento:
+
+- **Solo frijoles:** oculta las publicaciones que también necesitan efectivo.
+- **Nuevos miembros:** solo publicaciones de personas que todavía esperan su primer intercambio.
+- **Todos y mis grupos**, si perteneces a un grupo: tócalo para elegir un grupo.
+- **Guía de precios:** cuánto suelen costar las cosas.
+
+En la app web no hay filtro de Confianza. Una **›** al final de una fila indica que hay más: desliza la fila hacia un lado.
+
+En el teléfono, si nada coincide, toca **Borrar todos los filtros**. En la app web una lista vacía dice **No se encontraron publicaciones**, con **Borrar filtros** debajo. Mientras haya activa una categoría, una distancia o algo de **Más** y haya publicaciones para ver, la app web dice **Filtros activos** encima de la primera: toca **Borrar** al lado para desactivarlos.
 
 En el teléfono, cuando te has desplazado hacia abajo y hay una búsqueda o un filtro activo, una pequeña etiqueta en la parte superior muestra cuál es. Toca la etiqueta para cambiarlo. Toca **✕** en ella para borrar la búsqueda y todos los filtros.
 
@@ -77,11 +94,11 @@ Toca una publicación para abrirla. No hay un botón VER aparte; al tocar cualqu
 - **Mensaje** y su nombre: haz una pregunta antes de comprometerte.
 - Toca su nombre para ver su perfil, sus reseñas y su confianza.
 - **Reportar publicación** si es una estafa, ofensiva, engañosa o pone a un menor en riesgo (**Seguridad infantil**).
-- **Bloquear usuario** para ocultar sus publicaciones y chats en tu teléfono. También avisa a tus administradores. Consulta «Bloquear a alguien».
+- **Bloquear** y su nombre, para ocultar sus publicaciones y chats. No envía ningún reporte a menos que marques la casilla para ello. Una app de teléfono antigua dice **Bloquear usuario**, y además avisa a tus administradores. Consulta «Bloquear a alguien».
 - Tu trato sobre ella, si tienes uno: qué está retenido, a quién le toca el paso y sus botones, en lugar de **Aceptar Oferta** o **Puedo hacerlo**. En tu propia publicación, todos los tratos en curso sobre ella. Consulta «Un trato paso a paso».
 - **Otra persona lo ha tomado por ahora.** si otra persona la tomó y no es de las que siguen abiertas.
 
-En la app web los botones de una publicación son **💬 Mensaje** y **🚩 Reportar**. Bloquea a alguien desde su perfil.
+En la app web los botones de una publicación son **💬 Mensaje** y **🚩 Reportar**, con **Bloquear** y su nombre al lado.
 
 En la comunidad global una publicación no tiene precio en frijoles: dice lo que a la persona le gustaría a cambio. Donde estaría el precio, dice «🏘️ En una comunidad local esto es un precio en frijoles ›». En lugar de la opción para solicitarla, la publicación muestra **Solicitud · Frijoles retenidos de forma segura 🏘️**: tócalo para ver cómo funciona un trato en una comunidad local. Enviarle mensajes a la persona funciona como en cualquier lugar. Consulta «Frijoles y la comunidad global».
 

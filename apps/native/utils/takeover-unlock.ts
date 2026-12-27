@@ -177,8 +177,9 @@ export async function lookupUnlock(qr: OwnerUnlockQr, identity: Keys, pin: Commu
     try {
         res = await fetch(`${qr.serverUrl}/api/local/admin/unlock/${qr.sessionId}`, { headers: { Accept: 'application/json' } });
         body = await res.json().catch(() => ({}));
-    } catch (e: any) {
-        return { kind: 'error', message: e?.message || `Could not reach ${host}.` };
+    } catch {
+        // Only the fetch can throw here: no answer, said by the server's name, never "Network request failed".
+        return { kind: 'error', message: `Could not reach ${host}.` };
     }
     if (!res.ok) {
         const message = typeof body?.error === 'string' ? body.error : `${host} did not answer (${res.status}).`;
@@ -234,8 +235,9 @@ export async function approveUnlock(opts: { qr: OwnerUnlockQr; check: OwnerUnloc
         if (body.reason) return { kind: 'refused', message: unlockRefusalMessage(body.reason, host) };
         if (res.status === 429) return { kind: 'error', message: body.error || 'Too many attempts. Wait a minute and try again.' };
         return { kind: res.status >= 500 ? 'error' : 'refused', message: body.error || `${host} did not answer (${res.status}).` };
-    } catch (e: any) {
-        return { kind: 'error', message: e?.message || `Could not reach ${host}.` };
+    } catch {
+        // Only the fetch can throw here: no answer, said by the server's name, never "Network request failed".
+        return { kind: 'error', message: `Could not reach ${host}.` };
     }
 }
 

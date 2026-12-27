@@ -3,7 +3,7 @@ slug: beans-and-the-global-community
 title: Đậu và cộng đồng toàn cầu
 summary: Mục đích của cộng đồng toàn cầu, một trong nhiều cộng đồng, và những gì bạn thấy: dấu hiệu 🏘️ Cộng đồng địa phương, cộng đồng mẫu Example Valley, lý do Đậu chờ ở đó và cách bắt đầu hoặc tìm cộng đồng địa phương.
 related: finding-a-community, how-it-works, joining, communities, your-balance, decisions
-source-hash: 55de617338c84bd8
+source-hash: 0d235f6fbf279f35
 ---
 
 ## Mục đích của cộng đồng toàn cầu
@@ -31,7 +31,7 @@ Một cộng đồng địa phương sẽ bổ sung thêm bản ghi về việc 
 Một số phần của BeanPool chỉ có trong cộng đồng địa phương:
 
 - Đậu và Sổ cái của bạn;
-- các thỏa thuận, nơi Đậu được giữ an toàn cho đến khi công việc hoàn tất;
+- các thỏa thuận, nơi Đậu được giữ uỷ thác cho đến khi công việc hoàn tất;
 - các sáng kiến doanh nghiệp, và số Đậu chung của Commons;
 - các Quyết định, những cuộc bỏ phiếu có tính ràng buộc đối với một cộng đồng;
 - lời mời.
@@ -55,7 +55,7 @@ Các màn hình có dấu hiệu này sẽ hiển thị **Thung lũng Mẫu**: m
 
 - **Sổ cái:** một thành viên mẫu có 85 Đậu, hạn mức chi tiêu xuống đến −200, một huy hiệu tin cậy, và một vài giao dịch gần đây, chẳng hạn như bánh mì, một giờ làm vườn và một số cây giống.
 - **Chung:** tiệm bánh Example Valley Bakery, một doanh nghiệp do các thành viên cùng quản lý, và một Quyết định: khu ủ phân hữu cơ, được chi trả từ số Đậu chung của Commons.
-- **Giao dịch của bạn,** trong Chợ: ba thỏa thuận mẫu: một thỏa thuận đang chờ bạn xử lý, một thỏa thuận có Đậu được giữ an toàn, và một thỏa thuận đã hoàn tất.
+- **Giao dịch của bạn,** trong Chợ: ba thỏa thuận mẫu: một thỏa thuận đang chờ bạn xử lý, một thỏa thuận có Đậu được giữ uỷ thác, và một thỏa thuận đã hoàn tất.
 
 Không ai trong Example Valley có tên thật. Bạn sẽ thấy "một người hàng xóm", "Chung" hoặc "Tiệm bánh Thung lũng Mẫu". Không có gì trong số đó là thật, và không có gì là của bạn.
 

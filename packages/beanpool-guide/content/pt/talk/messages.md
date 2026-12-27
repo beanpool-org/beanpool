@@ -4,7 +4,7 @@ title: Mensagens
 summary: Iniciar uma conversa, enviar fotos, responder, reagir, editar, apagar, silenciar e o que é privado.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Suas conversas. Conversas individuais têm proteção de ponta a ponta. Toque para abrir ou inicie uma a partir de um anúncio ou amigos.
-source-hash: 09dfbf2ab7785329
+source-hash: 30521e9533523f53
 ---
 
 ## Suas conversas
@@ -23,7 +23,9 @@ Conversas que pertencem a um grupo, empreendimento ou evento ficam em **Grupos**
 - No celular, uma conversa com um acordo que precisa de você tem sob o nome a mesma etiqueta que no app web (abaixo): **Ações necessárias (2)**, ou **Liberar feijões (2)** quando, em todos eles, o que falta é você liberar seus feijões. Uma conversa em que você só tem um acordo concluído para avaliar diz **Avaliação pendente**.
 - No celular, se há mensagens não lidas esperando em outra comunidade que você mantém nele, uma linha no topo de **Bate-papo** as mostra (por exemplo "3 novas mensagens em Castlemaine · Mudar"). Toque nela para mudar para o **Bate-papo** dessa comunidade. As mensagens de uma conversa de evento de lá não entram nessa linha: elas ficam na linha do próprio evento, em **Grupos**. A contagem também aparece na aba do BeanPool, ao lado dessa comunidade.
 
-No app web, esta é a aba **Bate-papo**. Ela lista todas as suas conversas, incluindo as de grupos e eventos, com **Todos**, **Transações**, **Direto** e **Grupos** no topo, e não tem busca nem filtro. Uma conversa com um acordo que precisa de você tem uma etiqueta sob o nome, **Ações necessárias (2)**, ou **Liberar feijões (2)** quando, em todos eles, o que falta é você liberar seus feijões. Ela conta só os acordos em que o próximo passo é seu: feijões seus retidos em custódia, ou uma solicitação no seu anúncio esperando sua resposta. Um acordo em que é você quem recebe não soma nada. Uma conversa com um acordo concluído que você ainda não avaliou também diz **Ação necessária: avaliar parceiro**.
+No app web, esta é a aba **Bate-papo**, com **Mensagens** e **Grupos** no topo, como no celular. **Mensagens** tem uma linha de ferramentas: **Buscar**, o botão de filtro (as mesmas opções do celular), **Contatos** (ou **Importar contatos**) e **Nova mensagem**.
+
+Cada conversa mostra a hora da última mensagem e quantas você não leu. Abaixo do nome diz qual foi a última mensagem, como **📷 Foto**, **🎤 Mensagem de voz** ou **Mensagem**; as palavras em si estão na conversa. Uma conversa com um acordo que precisa de você diz ali, em vez disso, **Ações necessárias (2)**, ou **Liberar feijões (2)** quando, em todos eles, o que falta é você liberar seus feijões. Ela conta só os acordos em que o próximo passo é seu: feijões seus retidos em custódia, ou uma solicitação no seu anúncio esperando sua resposta. Um acordo em que é você quem recebe não soma nada. Sem um passo assim, uma conversa com um acordo concluído que você ainda não avaliou diz **Ação necessária: avaliar parceiro**.
 
 No topo de uma conversa com uma pessoa, tocar no nome dela abre o perfil (a página do empreendimento, no caso de um empreendimento), no celular e na web.
 
@@ -38,7 +40,7 @@ Quando você e a outra pessoa têm um acordo, ele fica fixado acima das mensagen
 
 No celular, uma conversa com alguém de outra comunidade em que você entrou nele mostra também os acordos que vocês têm lá, assim que essa comunidade responder sobre eles. **Liberar**, **Cancelar**, **⭐ Avaliação** e o **Parar** de um acordo permanente acontecem todos nessa comunidade: seu celular fica onde está, e nada é enviado à comunidade em que você está. Para abrir o anúncio, ou para responder a alguém que pediu o seu, toque no cartão, ou em **Abrir** com o nome dessa comunidade: seu celular muda para lá.
 
-Quando você está pagando um único acordo na conversa, ele aparece na barra acima das mensagens em vez de num cartão: **⚠️ Ação necessária: libere os feijões** com **Liberar** e **Cancelar** no celular, **🔒 Retenção em custódia** com **✅ Liberar feijões** e **Cancelar** no app web. Se você está pagando vários, a barra mostra o mais recente e os cartões mostram o resto.
+Quando você está pagando um único acordo na conversa, ele aparece na barra acima das mensagens em vez de num cartão: **⚠️ Ação necessária: libere os feijões** com **Liberar** e **Cancelar** no celular, uma linha como **🤝 45 feijões em custódia** com **✅ Liberar feijões** e **Cancelar** no app web. Se você está pagando vários, a barra mostra o mais recente e os cartões mostram o resto.
 
 ## Iniciando uma conversa
 
@@ -47,7 +49,7 @@ Quando você está pagando um único acordo na conversa, ele aparece na barra ac
 - A partir da lista de membros: **Bate-papo**, depois **Pessoas**, e toque em 💬 ao lado do nome de um membro em **Comunidade** ou **Amigos**.
 - A partir de uma publicação: toque em **Mensagem** e no nome da pessoa.
 
-No app web, use **Mensagem** no perfil da pessoa, 💬 na linha dela em **Pessoas**, **✉️ Nova mensagem direta** ou o botão **💬 Mensagem** em uma publicação.
+No app web, use **Mensagem** no perfil da pessoa, 💬 na linha dela em **Bate-papo**, depois **Pessoas**, o botão **Nova mensagem** em **Bate-papo** (o lápis), ou o botão **💬 Mensagem** em uma publicação.
 
 ## Enviando
 
@@ -66,14 +68,15 @@ Use essas opções em vez de digitar a mensagem de novo: se ela chegou ao servid
 
 ## Responder, reagir, editar, apagar
 
-No celular, toque em uma mensagem. Pequenos botões redondos aparecem ao lado dela:
+No celular, toque em uma mensagem, ou toque e segure. Um menu se abre por baixo: a linha que você escolheu, sete emojis e depois estas opções, cada uma só onde se aplica:
 
 - **Responder** inclui uma citação dela acima do que você escrever a seguir. Toque na citação em uma mensagem enviada para voltar até o que ela responde.
-- **Reagir** abre sete emojis. Toque em um para adicioná-lo, toque nele novamente para retirá-lo. Uma reação por pessoa; tocar em uma diferente substitui a anterior. As reações aparecem como um pequeno selo sob a mensagem.
+- **Os emojis** reagem à mensagem. Toque em um para adicioná-lo, toque no mesmo de novo para retirá-lo. Uma reação por pessoa; tocar em uma diferente substitui a anterior. As reações aparecem como um pequeno selo sob a mensagem.
+- **Copiar** coloca as palavras da mensagem na área de transferência.
 - **Editar**, nas suas próprias mensagens, por até 15 minutos após o envio. A mensagem passa a exibir **editado**. Fotos não podem ser editadas.
 - **Excluir**, nas suas próprias mensagens, a qualquer momento — não há limite de tempo. O app pergunta **Excluir para todos?** uma vez. A mensagem passa a exibir **Esta mensagem foi apagada** para ambos, e ninguém pode reagir ou responder a ela.
 
-Os mesmos botões estão presentes na conversa de um grupo. Veja "Grupos".
+O mesmo menu está na conversa de um grupo. Veja "Grupos". Toque fora dele, ou use o **Voltar** do seu celular, para fechá-lo.
 
 Os dois apps têm **Responder**, **Reagir**, **Editar** e **Excluir** (no app web, são pequenas palavras em cada mensagem).
 
@@ -109,7 +112,7 @@ Toque em **⋯** no canto superior direito (**⋮** na conversa de um grupo) e d
 
 ## Bloqueando alguém a partir de uma conversa
 
-Toque no nome da pessoa no topo da conversa para abrir o perfil dela (a página do empreendimento, no caso de um empreendimento), no celular e na web. Toque em **Bloquear** e confirme: **Bloquear usuário** no app de celular (**Bloquear** na página de um empreendimento), **OK** no app web. No app web, você também pode tocar em **Bloquear** no topo da conversa e depois em **OK**. Veja "Bloquear alguém".
+Toque no nome da pessoa no topo da conversa para abrir o perfil dela (a página do empreendimento, no caso de um empreendimento), no celular e na web. No perfil de uma pessoa, **Bloquear** fica em **⋯** (um aplicativo de celular antigo mostra **Bloquear** na página). Depois confirme com **Bloquear**. Um aplicativo de celular antigo diz **Bloquear usuário**. No app web, você também pode tocar em **Bloquear** no topo da conversa. Veja "Bloquear alguém".
 
 ## Pedidos de mensagem
 

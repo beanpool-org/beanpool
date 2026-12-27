@@ -3,7 +3,7 @@ slug: gifts
 title: उपहार भेजना
 summary: बिना किसी व्यापार के, किसी को फलियाँ भेजें।
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: f68d4ba1248f428b
+source-hash: 6681292968dd3a14
 ---
 
 ## भेज पाने से पहले

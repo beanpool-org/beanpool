@@ -3,7 +3,7 @@ slug: your-12-words
 title: Vos 12 mots
 summary: Les 12 mots sont la clé de votre compte. Leur importance, où les trouver, comment les garder en sûreté et associer un compte de connexion en secours.
 related: recovery, joining, communities, faq
-source-hash: 3128703acde3849f
+source-hash: ecc6f7737daaccbe
 ---
 
 ## Pourquoi ils sont importants

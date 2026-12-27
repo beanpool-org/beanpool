@@ -7,9 +7,9 @@ related: credit-line, trust-badges, decisions, how-it-works
 
 ## What it limits
 
-When your trust is worked out, trade with any one person counts **up to 500 beans**. Trade beyond that with the same person still happens and still pays. It just adds no more trust.
+When your trust is worked out, trade with any one person counts **up to 500 Beans**. Trade beyond that with the same person still happens and still pays. It just adds no more trust.
 
-The same limit applies to your voice credits for votes on the Commons' beans.
+The same limit applies to your voice credits for votes on the Commons' Beans.
 
 ## What it does not limit
 
@@ -17,7 +17,7 @@ It does not limit how much you can buy, sell, give or receive with anyone. You c
 
 ## Why
 
-Trust should show that many people found you good to deal with. Two friends swapping beans back and forth should not be able to build a deep credit line on their own. If two people trade a lot and the beans flow almost evenly both ways, their trades with each other count for nothing.
+Trust should show that many people found you good to deal with. Two friends swapping Beans back and forth should not be able to build a deep credit line on their own. If two people trade a lot and the Beans flow almost evenly both ways, their trades with each other count for nothing.
 
 ## What to do
 

@@ -4,12 +4,12 @@ title: Come funziona questa comunità
 summary: Le regole e le impostazioni della tua comunità: chi può entrare, fagioli, decisioni, richieste di messaggio e sicurezza.
 related: home, joining, rules, messages, what-the-admins-can-see, credit-risk
 help: Questa pagina spiega le impostazioni sulla scheda della tua comunità: come si entra, fagioli, richieste di messaggio, votazioni e regole di sicurezza.
-source-hash: 8b5467c14a87ad0d
+source-hash: cb066aff72b2c8d8
 ---
 
 ## Come funziona questa comunità
 
-Ogni comunità BeanPool sceglie le proprie regole e impostazioni. Puoi controllare le regole della tua comunità in qualsiasi momento nella Home, nella scheda in fondo sotto i numeri, toccando **Come funziona**, oppure in **Impostazioni → Come funziona questa comunità**.
+Ogni comunità BeanPool sceglie le proprie regole e impostazioni. Puoi controllare le regole della tua comunità in qualsiasi momento nella Home, nella scheda in fondo sotto i numeri, toccando **Come funziona questa comunità**, oppure in **Impostazioni → Come funziona questa comunità**.
 
 Ecco cosa significa ogni regola.
 
@@ -29,9 +29,9 @@ I **fagioli** sono la moneta di credito reciproco della comunità. Quando i fagi
 
 In una comunità con i fagioli questa pagina dice: "Chi dà credito qui (i proprietari, gli amministratori e i garanti) può vedere il tuo saldo e la tua linea di credito, e ogni consultazione viene registrata." Non c'è nulla da spuntare. Vedi "Cosa possono vedere gli admin" per sapere cosa vedono e "Rischio di credito: su cosa si basa".
 
-## Membri confermati e soglia nota
+## La linea di credito dei membri confermati
 
-Nelle comunità in cui sono attive i fagioli e la conferma dei membri, i **membri confermati** possono dovere fino a un importo concordato di fagioli (la soglia nota) mentre mantengono un'offerta pubblicata. Questo dà ai membri la fiducia per iniziare a scambiare fin dal primo giorno. La pagina dice poi cosa tengono d'occhio gli amministratori: "Gli amministratori tengono anche un elenco dei membri confermati che devono più della metà della loro linea di credito, o che sono in debito e non fanno una vendita da 60 giorni", con i numeri della tua comunità.
+Nelle comunità in cui sono attive i fagioli e la conferma dei membri, i **membri confermati** ricevono una linea di credito di un numero concordato di fagioli, che possono usare dopo aver condiviso un'Offerta. Questo dà ai membri la fiducia per iniziare a scambiare fin dal primo giorno. La pagina dice poi cosa tengono d'occhio gli amministratori: "Gli amministratori tengono anche un elenco dei membri confermati che devono più della metà della loro linea di credito, o che sono in debito e non fanno una vendita da 60 giorni", con i numeri della tua comunità.
 
 ## Messaggi
 

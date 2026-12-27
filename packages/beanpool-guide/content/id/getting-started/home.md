@@ -4,7 +4,7 @@ title: Beranda
 summary: Apa itu Beranda, kartu apa saja yang muncul di ponsel dan web app, cara menambah, memindah, atau menghapusnya, memilih minatmu, dan privasi saat keluar.
 related: the-top-bar, browsing-the-market, your-profile, finding-a-community, beans-and-the-global-community
 help: Ini Beranda: beberapa kartu tentang hal yang butuh kamu dan apa yang ada di dekatmu. Tambah kartu di bawah, atau tahan kartu untuk mengatur.
-source-hash: d9a071406c49491b
+source-hash: 42e8c1653fefc5f6
 ---
 
 ## Apa itu Beranda
@@ -154,7 +154,7 @@ Di situs web komunitas global, sebelum kamu bergabung atau masuk, pengunjung mel
 
 ## Privasi dan keluar akun
 
-- Saat kamu keluar dari suatu perangkat (di web app, **Keluar (Hanya Perangkat)**, juga berlabel **Hapus dari Perangkat Ini Saja**), salinan Beranda yang disimpan perangkat tersebut akan dihapus darinya: respons terakhirnya, tata letakmu, dan bintangmu. Di web app, **Force Clear & Re-Sync** dan menghapus akunmu akan membersihkan salinan yang sama.
+- Saat kamu keluar dari ponsel atau browser (**Sign out of this phone** atau **Sign out of this browser**, di Pengaturan), salinan Beranda yang disimpannya akan dihapus darinya: respons terakhirnya, tata letakmu, dan bintangmu. Di web app, **Force Clear & Re-Sync** dan menghapus akunmu akan membersihkan salinan yang sama.
 - Tata letakmu dan apa yang kamu beri bintang juga disimpan di akunmu di komunitasmu. Masuk lagi, di perangkat ini atau perangkat lain, dan kamu akan mendapatkannya kembali. Akun yang berbeda dimulai dengan tata letak dan bintangnya sendiri.
 - Di web app, keluar di tab lain akan langsung membersihkan Beranda dari browser.
 - Jika kamu memasang **Sebuah obrolan** di Beranda, server komunitasmu menyimpan obrolan mana yang kamu sematkan (paling banyak tiga), tidak pernah isinya. Server sudah tahu obrolan mana yang kamu ikuti. Obrolan antara dua orang, atau obrolan grup terkunci, datang dalam keadaan masih terkunci, dan hanya ponsel atau browsermu yang membukanya. Obrolan acara atau usaha, atau obrolan grup di server yang belum bisa mengunci obrolan grup, dapat dibaca oleh server, sama seperti di **Obrolan**. Salinan Beranda yang disimpan perangkat menyimpan obrolan yang terkunci tetap terkunci, tidak pernah dibuka.

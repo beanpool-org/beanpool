@@ -67,7 +67,7 @@
       },
       "summary": {
         "text": "Kararlar ve oylama, ortak fasulyeler, gruplarınız, girişimler ve sorumlular, ve Öğren'deki Yerel bilgi. Anketler ve etkinlikler de buradadır; onları Pazar'da bulabilirsiniz.",
-        "sourceHash": "a3c8efef442da129"
+        "sourceHash": "4c18123741017999"
       }
     },
     "ledger": {
@@ -76,8 +76,8 @@
         "sourceHash": "ee69eb4afc76aae0"
       },
       "summary": {
-        "text": "Bakiyeniz, kredi limitiniz, size verilen kredi, hediyeler, güven rozetleri, takas ortağı başına limit ve dolaşım ücreti.",
-        "sourceHash": "0679e50652aea260"
+        "text": "Bakiyeniz, kredi limitiniz, size verilen kredi, hediyeler, güven rozetleri, takas ortağı başına limit ve aylık ücret.",
+        "sourceHash": "b9d005994c3e407c"
       }
     },
     "settings": {
@@ -519,7 +519,7 @@
       },
       "summary": {
         "text": "Kendi fasulyeleri olan ortak girişimler: birini bulun, destekleyin veya kendiniz başlatın.",
-        "sourceHash": "8302886bb796749e"
+        "sourceHash": "93f5b276d29a9a3d"
       }
     },
     "keepers": {
@@ -539,7 +539,7 @@
       },
       "summary": {
         "text": "Topluluğunuzun ortak fasulyeleri: nereden gelirler ve nasıl harcanırlar.",
-        "sourceHash": "aaf9158560e5d6aa"
+        "sourceHash": "7617235a393ec01d"
       }
     },
     "your-balance": {
@@ -549,7 +549,7 @@
       },
       "summary": {
         "text": "Kaç fasulyeniz var, ne kadarı bekletiliyor, her takas ve hediye, ve bakiyenizi kimlerin görebileceği.",
-        "sourceHash": "f5611dc44bab8855"
+        "sourceHash": "a5d194bb67f8e628"
       },
       "help": {
         "text": "Fasulyeleriniz: Sahip olduklarınız, takasta tutulanlar, her takas ve hediye. Herkes sıfırdan başlar.",
@@ -573,7 +573,7 @@
       },
       "summary": {
         "text": "Karşılığında takas olmadan birine fasulye gönderin.",
-        "sourceHash": "7eaddf0c6cd54a04"
+        "sourceHash": "3264f9ef49e9b4d9"
       }
     },
     "trust-badges": {
@@ -598,12 +598,12 @@
     },
     "circulation-fee": {
       "title": {
-        "text": "Dolaşım ücreti",
-        "sourceHash": "e237d280aa62b186"
+        "text": "Aylık ücret",
+        "sourceHash": "878fd5ac843eb105"
       },
       "summary": {
         "text": "Fasulyelerin dolaşımda kalması için büyük bakiyelerden alınan küçük bir aylık ücret. İlk 200 ücretsizdir.",
-        "sourceHash": "c9efbe6aa5cb9873"
+        "sourceHash": "edfe490a2e42a16a"
       }
     },
     "privacy": {
@@ -723,7 +723,7 @@
       },
       "summary": {
         "text": "Bu telefondan çıkış yapın veya hesabınızı kalıcı olarak silin; fasulyelerinize ne olacağını öğrenin.",
-        "sourceHash": "d28cb71428dd6615"
+        "sourceHash": "b012c3f160034f4b"
       }
     },
     "recovery": {

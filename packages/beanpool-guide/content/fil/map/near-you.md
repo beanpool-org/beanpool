@@ -3,7 +3,7 @@ slug: near-you
 title: Paghahanap ng bagay sa malapit
 summary: Ipakita lamang ang mga post sa loob ng partikular na distansya mula sa iyo, o sa anumang lugar na piliin mo.
 related: browsing-the-market, map-pins, pin-locations, events, your-area
-source-hash: f519dd5b8dbe3492
+source-hash: 692ded6c8164867a
 ---
 
 ## Sa tab ng Merkado
@@ -12,7 +12,7 @@ source-hash: f519dd5b8dbe3492
 - Bubukas ang **Lokasyon at Saklaw** (**Itakda ang Lokasyon at Radius** sa web app). Upang gamitin kung nasaan ka, i-tap ang target button. O i-tap ang mapa, o hilahin ang pin, upang pumili ng ibang gitna.
 - Piliin kung gaano kalayo gamit ang **Saklaw ng paghahanap**: mula 100 metro hanggang 50 kilometro.
 - I-tap ang **Ilapat**. Ipinapakita pagkatapos ng button ang distansya, tulad ng **5km**.
-- Upang bumalik sa lahat, buksan itong muli at i-tap ang **I-reset**. Sa web app maaari mo ring i-tap ang **✕** sa **Distansya**.
+- Upang bumalik sa lahat, buksan itong muli at i-tap ang **I-reset**. Sa web app maaari mo ring i-tap ang **Burahin** sa tabi ng **May filter**, sa itaas ng unang post. Pinapatay din nito ang iba mo pang mga filter.
 
 Sa telepono, ang mga post na walang lokasyon ay palaging ipinapakita. Sa web app itinatago ang mga ito ng **Distansya**, maliban sa mga botohan. Sa pandaigdigang komunidad iniiwan din ng web app ang mga ito habang ang listahan ay malapit sa iyo (sa ibaba).
 

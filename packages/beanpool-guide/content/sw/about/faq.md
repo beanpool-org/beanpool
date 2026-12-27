@@ -3,7 +3,7 @@ slug: faq
 title: Maswali
 summary: Majibu mafupi kwa maswali ambayo wanachama huuliza mara nyingi.
 related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
-source-hash: 6a368d5a9317d6a0
+source-hash: 7b234582d6adc1f1
 ---
 
 ## Nani anayeendesha jumuiya yangu?
@@ -12,7 +12,7 @@ Jumuiya yako hujiendesha yenyewe. Seva yake hutunzwa na watu ambao jumuiya yako 
 
 ## Je, kuna riba kwenye deni?
 
-Hapana. Kuwa chini ya sifuri hakugharimu chochote. Ni maharagwe unayoshikilia zaidi ya 200 pekee ndiyo yanayolipa ada ndogo ya mzunguko.
+Hapana. Kuwa chini ya sifuri hakugharimu chochote. Ni maharagwe unayoshikilia zaidi ya 200 pekee ndiyo yanayolipa ada ndogo ya kila mwezi.
 
 ## Je, ninaweza kununua au kuuza maharagwe kwa pesa?
 
@@ -82,4 +82,4 @@ Unaweza kufuta akaunti yako katika Mipangilio. Kwanza maliza au ghairi biashara 
 
 ## Kitu hakiko sawa au kingeweza kuwa bora zaidi. Nimwambie nani?
 
-Kwa matatizo yanayohusu mtu au biashara, zungumza na wasimamizi wa jumuiya yako. Ili kuripoti tangazo, tukio au chapisho la Mwenendo, gusa bendera yake ya **🚩 Ripoti** (kwenye simu, kitufe cha tangazo kinasema **Ripoti Tangazo**). Katika gumzo la kikundi, gusa ujumbe kisha bendera ili kuuripoti (kwenye programu ya wavuti, **Ripoti** chini yake). Kwenye programu ya wavuti, gumzo na mtu mmoja lina kitufe cha **Ripoti** pia. Wasimamizi wa jumuiya yako huarifiwa. Chagua **Usalama wa mtoto** ikiwa mtoto anaweza kuwa hatarini. Tazama "Kuripoti tatizo". Kwa mawazo kuhusu programu yenyewe, tembelea beanpool.org.
+Kwa matatizo yanayohusu mtu au biashara, zungumza na wasimamizi wa jumuiya yako. Ili kuripoti tangazo, tukio au chapisho la Mwenendo, gusa bendera yake ya **🚩 Ripoti** (kwenye simu, kitufe cha tangazo kinasema **Ripoti Tangazo**). Katika gumzo la kikundi, gusa ujumbe kisha **Ripoti** ili kuuripoti (kwenye programu ya wavuti, **Ripoti** chini yake). Kwenye programu ya wavuti, gumzo na mtu mmoja lina kitufe cha **Ripoti** pia. Wasimamizi wa jumuiya yako huarifiwa. Chagua **Usalama wa mtoto** ikiwa mtoto anaweza kuwa hatarini. Tazama "Kuripoti tatizo". Kwa mawazo kuhusu programu yenyewe, tembelea beanpool.org.

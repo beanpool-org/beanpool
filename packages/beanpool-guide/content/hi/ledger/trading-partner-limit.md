@@ -3,7 +3,7 @@ slug: trading-partner-limit
 title: 500-फली साथी सीमा
 summary: एक व्यक्ति के साथ बहुत अधिक व्यापार करने की तुलना में कई लोगों के साथ व्यापार करने से अधिक विश्वास क्यों बनता है।
 related: credit-line, trust-badges, decisions, how-it-works
-source-hash: 832590eb930c9b0a
+source-hash: b11e8bdc6a07da9f
 ---
 
 ## What it limits

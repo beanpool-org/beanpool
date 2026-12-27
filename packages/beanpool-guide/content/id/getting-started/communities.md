@@ -3,7 +3,7 @@ slug: communities
 title: Lebih dari satu komunitas
 summary: Bergabung di beberapa komunitas dengan satu akun, berpindah antar komunitas, mengikuti komunitas saat pindah alamat, dan melihat apa yang ditampilkan komunitas global.
 related: joining, finding-a-community, your-area, leaving-or-deleting, your-12-words, faq, the-top-bar, notifications
-source-hash: bd64e66d11c821a8
+source-hash: 3f9d22bbaf26b5ac
 ---
 
 ## Satu akun, beberapa komunitas
@@ -103,7 +103,7 @@ Sebuah komunitas bisa menjawab di lebih dari satu alamat, dan pemiliknya memilih
 
 Keduanya tidak menghapus akunmu di sana, dan komunitasmu yang lain tidak terpengaruh.
 
-Untuk menghapus akunmu di salah satu komunitas, buka komunitas tersebut dan gunakan **Hapus Akun Secara Permanen** di Pengaturan. Ponsel tetap menyimpan kuncimu untuk komunitasmu yang lain. Lihat "Keluar atau menghapus akun".
+Untuk menghapus akunmu di salah satu komunitas, buka komunitas tersebut dan gunakan **Hapus akun saya** di Pengaturan. Ponsel tetap menyimpan kuncimu untuk komunitasmu yang lain. Lihat "Keluar atau menghapus akun".
 
 ## Berkunjung sebagai tamu
 

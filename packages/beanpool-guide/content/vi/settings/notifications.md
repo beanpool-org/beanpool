@@ -4,7 +4,7 @@ title: Thông báo
 summary: Chọn thông báo gửi đến điện thoại hoặc trình duyệt của bạn và thời điểm sự kiện nhắc nhở.
 related: mute, messages, my-deals, events, holiday-mode, the-top-bar, communities
 help: Chọn thông báo gửi đến bạn và thời điểm sự kiện nhắc nhở bạn.
-source-hash: c6705c8c503941e0
+source-hash: 500da2fc28b078f5
 ---
 
 ## Chọn các thông báo của bạn

@@ -3,7 +3,7 @@ slug: enterprises
 title: Projekte und Betriebe
 summary: Gemeinsame Unternehmungen mit eigenen Bohnen: finden, unterstützen oder selbst gründen.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: ca043d6a7ffc5247
+source-hash: 85ae4dffe71f15d0
 ---
 
 ## Was sie sind

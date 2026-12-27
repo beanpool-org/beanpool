@@ -3,7 +3,7 @@ slug: your-12-words
 title: 내 12개 단어
 summary: 12개 단어는 계정의 열쇠예요. 중요한 이유, 확인 위치, 안전하게 보관하는 법, 보조 복구 수단으로 간편 로그인을 추가하는 방법이에요.
 related: recovery, joining, communities, faq
-source-hash: 3128703acde3849f
+source-hash: ecc6f7737daaccbe
 ---
 
 ## 12개 단어가 중요한 이유

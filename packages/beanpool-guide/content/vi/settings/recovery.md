@@ -4,7 +4,7 @@ title: Khôi phục tài khoản của bạn
 summary: Khôi phục tài khoản trên điện thoại mới và bảo vệ tài khoản bằng liên kết đăng nhập.
 related: your-12-words, leaving-or-deleting, communities, faq, key-changed
 help: Cách lấy lại tài khoản trên điện thoại mới: 12 từ của bạn hoặc tài khoản đăng nhập đã liên kết.
-source-hash: 3571caa8330e7a93
+source-hash: 85c7ba0f27adc9e2
 ---
 
 ## Trên một điện thoại mới
@@ -221,7 +221,7 @@ Nếu không có 12 từ và không có tài khoản đăng nhập đã liên k�
 - Quản trị viên sẽ tạo một mã đổi khóa trên màn hình của họ. Nếu điện thoại cũ của bạn vẫn còn ứng dụng, nó sẽ nhận được thông báo rằng quản trị viên đã bắt đầu chuyển tài khoản của bạn.
 - Trên điện thoại mới của bạn, mở BeanPool, nhấn **Tôi đã từng dùng BeanPool**, sau đó chọn **Quản trị viên đã đưa tôi mã đổi khóa**. Quét mã QR trên màn hình của quản trị viên, hoặc nhập mã (bắt đầu bằng RK-) và tên cộng đồng của bạn. Trong trình duyệt, liên kết của mã QR sẽ mở cùng một màn hình; hoặc mở ứng dụng web của cộng đồng, nhấn **Tôi đã từng dùng BeanPool** (hoặc **Đã có tài khoản BeanPool?**, ở nơi trang hiển thị nút này thay thế), sau đó chọn **Quản trị viên đã đưa tôi mã đổi khóa**, và nhập mã.
 - Điện thoại của bạn hiển thị một số có hai chữ số, và bên dưới là địa chỉ của cộng đồng mà nó đã hỏi. Hãy cho quản trị viên xem cả hai: họ sẽ nhập số đó trên màn hình của họ. Con số này đảm bảo rằng chính chiếc điện thoại của bạn được liên kết, chứ không phải một người nào đó nhìn thấy mã. **Không phải bây giờ** sẽ giữ lại con số đó: điện thoại của bạn giữ nguyên vị trí, và cùng một mã đó sẽ hiển thị lại cùng một con số.
-- Nếu chiếc điện thoại mới chưa từng có tài khoản BeanPool nào, sau đó nó sẽ hiển thị 12 từ của khóa **mới** của bạn. Hãy chép chúng ra giấy: các từ cũ của bạn không còn tác dụng nữa, và điện thoại cũ của bạn sẽ ngừng hoạt động vĩnh viễn. Một chiếc điện thoại đã có sẵn một tài khoản (cho một cộng đồng khác) sẽ giữ lại 12 từ của tài khoản đó, và những từ đó giờ đây cũng sẽ khôi phục cả tài khoản này.
+- Nếu chiếc điện thoại mới chưa từng có tài khoản BeanPool nào, sau đó nó sẽ hiển thị 12 từ của khóa **mới** của bạn. Hãy chép chúng ra giấy và đánh dấu **I've written my 12 words down**: các từ cũ của bạn không còn tác dụng nữa, và điện thoại cũ của bạn sẽ ngừng hoạt động vĩnh viễn. Bạn có thể đi tiếp mà không đánh dấu. Khi đó ứng dụng sẽ hỏi lại: những gì bạn đã nói về các từ cũ không tính cho các từ mới, nên **Cách khôi phục tài khoản** có thể xuất hiện lại trên **Trang chủ**, và khi đăng xuất bạn sẽ được nhắc giữ chúng trước. Một chiếc điện thoại đã có sẵn một tài khoản (cho một cộng đồng khác) sẽ giữ lại 12 từ của tài khoản đó, và những từ đó giờ đây cũng sẽ khôi phục cả tài khoản này.
 - Nếu bạn đã từng liên kết một tài khoản đăng nhập, điện thoại sẽ yêu cầu bạn liên kết lại trong mục Bảo vệ tài khoản: tài khoản bạn từng có đã bảo vệ khóa cũ của bạn, vì vậy nó đã bị gỡ bỏ.
 - Danh bạ riêng của bạn được khóa bằng khóa cũ, nên khóa mới của bạn không thể mở nó. Cộng đồng của bạn giữ danh sách đã khóa cũ đó trong một năm: nếu bạn tìm lại được 12 từ cũ, hãy mở nó từ **Danh bạ** trên điện thoại. Xem "Danh bạ riêng của bạn".
 - Những người bạn trò chuyện cùng sẽ thấy khóa của bạn đã thay đổi. Hãy nói với họ rằng đó chính là bạn, và đọc cho họ nghe **Mã khóa của tôi** của bạn, trong **Cài đặt** dưới mục **Bảo vệ tài khoản** trên điện thoại. Xem "Khi đoạn chat báo khóa của người trò chuyện đã đổi".

@@ -3,7 +3,7 @@ slug: gifts
 title: സമ്മാനം അയയ്ക്കൽ
 summary: ഇടപാടുകളില്ലാതെ മറ്റൊരാൾക്ക് പയർ സമ്മാനമായി അയയ്ക്കുക.
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: f68d4ba1248f428b
+source-hash: 6681292968dd3a14
 ---
 
 ## നിങ്ങൾക്ക് അയയ്ക്കാൻ കഴിയുന്നതിന് മുമ്പ്

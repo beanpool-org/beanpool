@@ -3,7 +3,7 @@ slug: local-knowledge
 title: Conoscenze locali
 summary: Impara, lo scaffale della tua comunità con ciò che vale la pena sapere: trovare una pagina, suggerirne una, tenerla giusta e come un proprietario o un admin controlla ognuna.
 related: home, the-pulse, browsing-the-market, reporting, admins-ai-assistants, gifts
-source-hash: 2705787026927df5
+source-hash: b5e648807b8b0c63
 ---
 
 ## Che cos'è
@@ -52,7 +52,7 @@ Un membro che ha scritto 3 pagine che ora sono in Impara, ciascuna delle quali �
 
 ## Ringraziare chi l'ha scritta
 
-Sotto una pagina scritta da qualcun altro, tocca il pulsante con il suo nome, come **🫘 Ringrazia Ada**. Si apre il normale modulo del Mastro per inviare fagioli, con chi l'ha scritta già scelto e una nota come **Grazie per “Autobus per il paese”** già compilata. Cambia l'importo o la nota, poi invialo come qualsiasi dono dei tuoi fagioli. Nessun altro paga nulla. Il pulsante compare solo dove la tua comunità usa i fagioli, e non su una pagina preparata con un assistente IA. Vedi "Inviare un dono".
+Sotto una pagina scritta da qualcun altro, tocca il pulsante con il suo nome, come **Ringrazia Ada**. Si apre il normale modulo del Mastro per inviare fagioli, con chi l'ha scritta già scelto e una nota come **Grazie per “Autobus per il paese”** già compilata. Cambia l'importo o la nota, poi invialo come qualsiasi dono dei tuoi fagioli. Nessun altro paga nulla. Il pulsante compare solo dove la tua comunità usa i fagioli, e non su una pagina preparata con un assistente IA. Vedi "Inviare un dono".
 
 ## Suggerire una pagina
 

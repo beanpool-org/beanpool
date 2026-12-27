@@ -4,16 +4,16 @@ title: Birini engelleme
 summary: Birinin ilanlarını ve mesajlarını sizden gizleyin ve daha sonra bu işlemi geri alın.
 related: reporting, messages, privacy, getting-help
 help: Engellediğiniz kişiler. İlanları ve mesajları sizden gizlenir; engeli buradan kaldırabilirsiniz.
-source-hash: d1dac7cc33d37214
+source-hash: 4ba520b93dec17a1
 ---
 
 ## Engelleme
 
-- Profillerinde: **Engelle** seçeneğine veya daha altta **Engelle** ve adlarına dokunun.
-- Gönderilerinden birinde (telefon uygulaması): **Kullanıcıyı Engelle** seçeneğine dokunun. Web uygulamasındaki bir ilanın engelleme düğmesi yoktur.
-- Bir sohbetten: telefonda ve web'de profillerini (bir girişim için girişimin sayfasını) açmak için üstteki adlarına, ardından **Engelle**'ye dokunun. Web uygulamasında tek bir kişiyle yapılan sohbetin üst kısmında da **Engelle** bulunur.
+- Profillerinde: **⋯** (**Daha fazla seçenek**), ardından **Engelle** ve adlarına dokunun. Eski bir telefon uygulamasında **Engelle** seçeneğine ya da daha altta **Engelle** ve adlarına dokunun.
+- Gönderilerinden veya etkinliklerinden birinde: en alttaki **Engelle** ve adlarına dokunun. Eski bir telefon uygulamasında gönderide **Kullanıcıyı Engelle** vardır, etkinlikte ise engelleme yoktur.
+- Bir sohbetten: telefonda ve web'de profillerini (bir girişim için girişimin sayfasını) açmak için üstteki adlarına dokunun ve oradan engelleyin. Web uygulamasında tek bir kişiyle yapılan sohbetin üst kısmında da **Engelle** bulunur.
 
-Telefon uygulamasında **Kullanıcıyı Engelle** ile (bir girişimin sayfasında **Engelle** ile) onaylayın. Web uygulamasında tarayıcınız onaylamanızı ister: **Tamam**'a dokunun.
+Bir kutu onaylamanızı ister: **Engelle**'ye dokunun. Kutuda bir onay işareti vardır: **… kişisini moderatörlere de bildir**. Siz dokunana kadar kapalıdır. İşaret açıksa bir neden seçin; düğmede **Engelle ve bildir** yazar. Eski bir telefon uygulamasında **Kullanıcıyı Engelle** ile (bir girişimin sayfasında **Engelle** ile) onaylayın.
 
 ## Neler yapar
 
@@ -22,7 +22,7 @@ Telefon uygulamasında **Kullanıcıyı Engelle** ile (bir girişimin sayfasınd
 - Sohbetlerinizden ve Kişiler listesinden kaybolurlar ve birbirinize mesaj gönderemezsiniz. Telefon uygulamasında eklemiş olduğunuz biri yine de **Arkadaşlar** sekmenizde görünür: aşağıdaki "Neler yapmaz" bölümüne bakın. Web uygulaması onları her listeden gizler.
 - Nabız gönderileri görünmeye devam eder. Telefonda Harita üzerindeki iğneleri de görünmeye devam eder. Web uygulamasının Haritası onları gizler.
 - Defterinizde onlardan gelen Fasulyeler, gönderdikleri herhangi bir not yerine "Engellediğiniz bir üyeden gelen fasulyeler" olarak görünür.
-- Topluluğunuzun inceleyebileceği moderatörlerine bir bildirim gider.
+- Engellemek kimseyi suçlamaz: siz istemediğiniz sürece hiçbir bildirim gitmez. Eski bir telefon uygulaması farklıdır: orada engellemek topluluğunuzun moderatörlerine de bir bildirim gönderir.
 
 ## Topluluğunuz bu konuda ne yapar
 
@@ -58,6 +58,7 @@ Topluluğunuzun sunucusu engellemeleri tutamayacak kadar eskiyse, telefon uygula
 - Telefon uygulamasında uygulamayı yeniden yüklerseniz veya başka bir telefon kullanırsanız, topluluğunuz engellemelerinizi tutmaya devam eder, bu yüzden mesajları yine size ulaşmaz. Telefon uygulaması listenizi geri almaz: gönderilerini gizlemek için onları orada yeniden engelleyin.
 - Web uygulamasında topluluğunuz engellemelerinizi hesabınızla birlikte tutar. Herhangi bir tarayıcıda oturum açtığınızda geri gelirler. Çıkış yapmak o bilgisayarda bunlarla ilgili hiçbir şey bırakmaz. "Web tarayıcısında BeanPool kullanımı" bölümüne bakın.
 - Topluluğunuzun sunucusunu işletenler, bildirimleri görebildikleri gibi, hangi uygulamada olursa olsun kimi engellediğinizi görebilir.
+- Topluluğunuzun moderatörleri birini kaç üyenin engellediğini görür, kimlerin engellediğini görmez. Aynı ay içinde birkaç üye aynı kişiyi engellerse bu sayı sahiplere ve yöneticilere bildirilir. Küçük bir toplulukta bir sayıdan tahmin yürütmek kolay olabilir.
 - Telefon uygulamasında yapılan bir engelleme web uygulamasında da görünür. Web uygulamasında yapılan bir engelleme telefon uygulamasında görünmez, ancak topluluğunuz onu tutar, bu yüzden mesajları ikisinde de size ulaşmaz. Telefon uygulaması da onu okur: telefondaki hiçbir toplulukta onlardan gelen bir mesaj isteği göstermez ve onlardan gelen bir isteği asla sizin yerinize kabul etmez.
 - Web uygulamasında yapılan bir engelleme yalnızca o toplulukta geçerlidir. Birini tüm topluluklarınızda engellemek için onu telefon uygulamasında engelleyin.
 - Telefon uygulamasında engellediğiniz birinin engelini web uygulamasında kaldırırsanız, telefon uygulamasında da kaldırın. Telefon kendi listesini tutar ve onları gizlemeye devam eder.

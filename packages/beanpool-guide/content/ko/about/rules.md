@@ -3,7 +3,7 @@ slug: rules
 title: 규칙 및 의사결정 방식
 summary: 투표, 투표율, 비밀 투표, 투표 자격, 활동 정지, 멤버 제명, 작은 커뮤니티, 운영자, 주최자와 대표 주최자 안내예요.
 related: decisions, proposing-a-decision, polls, keepers, groups, people
-source-hash: bae1cf96508788d8
+source-hash: 15ab2ff449fcc8fe
 ---
 
 ## 커뮤니티에 의견을 묻는 2가지 방법

@@ -3,7 +3,7 @@ slug: standing-deals
 title: Kesepakatan tetap
 summary: Membayar sesuatu per minggu atau per bulan. Setiap minggu atau bulan dibayar saat dimulai, tidak ada yang ditahan, dan salah satu dari kalian bisa menghentikannya.
 related: a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, posting, credit-line, holiday-mode, notifications, bills
-source-hash: 25b552b9f17d782c
+source-hash: be27c7a5c40d2f97
 ---
 
 ## Apa itu kesepakatan tetap
@@ -18,7 +18,7 @@ Dua sebutan dipakai di halaman ini. **Pembayar** adalah orang yang membayar: sia
 
 Kesepakatan sekali bayar menahan Kacang pembayar dalam jaminan sampai pekerjaan selesai. Kesepakatan tetap tidak menahan apa pun. Setiap minggu atau bulan **dibayar saat dimulai**, seperti sewa yang dibayar di muka, jadi penyedia sudah memegang Kacang sebelum pekerjaannya dilakukan.
 
-- Tidak ada **Lepaskan kacang**, tidak ada **Batalkan Penahanan Jaminan**, dan tidak ada **Tahan sebagian** pada kesepakatan tetap. Tidak ada yang ditahan untuk dilepaskan, jadi tidak ada yang perlu mengetuk apa pun setiap bulan.
+- Tidak ada **Lepaskan kacang**, tidak ada **Batalkan kesepakatan**, dan tidak ada **Tahan sebagian** pada kesepakatan tetap. Tidak ada yang ditahan untuk dilepaskan, jadi tidak ada yang perlu mengetuk apa pun setiap bulan.
 - Biaya pasar 1,5% dipotong dari jumlah yang dibayarkan kepada penyedia, seperti pada kesepakatan apa pun, dan masuk ke Sarana Bersama komunitasmu.
 - Pembayaran bersifat final. Jika kamu membayar untuk satu bulan dan tidak mendapatkan apa-apa, paling banyak yang hilang darimu adalah bulan itu, karena kamu dapat menghentikan sisanya dengan satu ketukan. Aplikasi tidak dapat mengambil kembali bulan yang sudah dibayar, dan karena tidak ada yang ditahan, tidak ada yang bisa diselesaikan oleh admin. Lihat "Jika kesepakatan bermasalah".
 
@@ -38,7 +38,7 @@ Jika kamu tidak punya cukup ruang untuk membayar periode pertama, **Setuju** ber
 ## Membantu Permintaan
 
 - Pada Permintaan dengan harga per minggu atau per bulan, ketuk **Saya bisa melakukan ini** seperti pada Permintaan lainnya. Kamu tidak ditanya berapa minggu atau bulan. Kamu menawarkan bantuan, dan orang yang memasangnya memilih berapa lama kesepakatan berjalan.
-- Orang yang memasang Permintaan melihat permintaanmu dan mengetuk **Setujui & Komit** (di web app, **Setujui & Tahan di Trust**, meskipun tidak ada yang ditahan pada kesepakatan tetap). Layar **Ambil ini?** yang sama terbuka di sisi mereka, dan mereka mengetuk **Setuju dan bayar**.
+- Orang yang memasang Permintaan melihat permintaanmu dan mengetuk **Setujui dan tahan dalam jaminan** (aplikasi ponsel versi lama menyebutnya **Setujui & Komit**; meskipun tidak ada yang ditahan pada kesepakatan tetap). Layar **Ambil ini?** yang sama terbuka di sisi mereka, dan mereka mengetuk **Setuju dan bayar**.
 - Orang yang memasang Permintaan adalah pembayar. Mereka langsung membayarmu periode pertama, dan setiap periode berikutnya di awal periode itu.
 
 ## Apa yang dilihat masing-masing
@@ -169,7 +169,7 @@ Sebelum memasang harga mingguan atau bulanan, perkirakan berapa yang benar-benar
 - **200 Kacang seminggu kira-kira setara 5 jam kerja** yang harus dijual pembayar kepada anggota lain, setiap minggu, selama kesepakatan berjalan: 10.400 Kacang setahun. Agar tersisa 200 setelah biaya 1,5% atas penjualan mereka sendiri, mereka perlu menjual sekitar 203.
 - **Batas kredit menutupi beberapa minggu, sekali saja.** Batas kredit bukan penghasilan: Kacang yang dibelanjakan darinya hilang sampai diperoleh kembali. Hanya bagian yang terbuka yang dihitung, dan **Setuju** berwarna abu-abu selama bagian itu tidak bisa membayar minggu atau bulan pertama. Kredit yang diberikan seseorang kepada pembayar terbuka dengan Penawaran pertama mereka. Kredit yang mereka peroleh sendiri terbuka dengan Penawaran aktif mereka: satu Penawaran aktif membuka 200 pertamanya, yaitu satu minggu pada 200. Batas dasar yang diketahui untuk anggota terkonfirmasi, 1.000 Kacang kecuali komunitasmu memilih jumlah lain, setara lima minggu. Batas terdalam, 2.000 Kacang kecuali komunitasmu memilih lebih, setara sepuluh minggu. Lihat "Batas kreditmu".
 - **Membayar satu orang hanya membangun sedikit kredit.** Transaksi dengan satu orang mana pun dihitung untuk kepercayaan hanya sampai 500 Kacang. Lihat "Batas mitra 500 kacang".
-- **Penyedia juga harus membelanjakannya.** Pada 200 seminggu, penyedia menerima 197 (3 masuk ke Sarana Bersama), lebih dari 10.000 Kacang setahun untuk dibelanjakan di komunitas. Kacang yang dipegang di atas 200 dikenai biaya peredaran bulanan pada bagian di atasnya. Lihat "Biaya peredaran".
+- **Penyedia juga harus membelanjakannya.** Pada 200 seminggu, penyedia menerima 197 (3 masuk ke Sarana Bersama), lebih dari 10.000 Kacang setahun untuk dibelanjakan di komunitas. Kacang yang dipegang di atas 200 dikenai biaya bulanan pada bagian di atasnya. Lihat "Biaya bulanan".
 
 Jadi cantumkan di postingan jumlah Kacang yang dapat kamu belanjakan dan yang benar-benar dapat diperoleh pembayar, misalnya 50 atau 100 seminggu, dan selesaikan sisanya di antara kalian di luar BeanPool. Sebutkan itu di deskripsi, dengan kata-katamu sendiri. Gunakan penurunan periode untuk minggu buruk yang sesekali, bukan setiap minggu: penurunan memperbaiki satu minggu, dan hanya harga di postingan yang membuat kesepakatan berjalan minggu demi minggu.
 

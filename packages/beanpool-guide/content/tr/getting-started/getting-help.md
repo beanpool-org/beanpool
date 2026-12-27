@@ -3,7 +3,7 @@ slug: getting-help
 title: Yardım alma
 summary: Takıldığınızda nereye bakacağınız ve kime soracağınız.
 related: the-bean, reporting, faq, blocking, the-top-bar
-source-hash: 2a475cab42cf4dfd
+source-hash: 1697e0a9744f3f7c
 ---
 
 ## Rehbere ve bilgilere bakın
@@ -11,7 +11,7 @@ source-hash: 2a475cab42cf4dfd
 - **Üstteki ? işareti:** her sekmede, bulunduğunuz ekran hakkında kısa bir not için **?** işaretine dokunun. Buradan, **Rehber sayfasını oku** onunla ilgili sayfayı açar, **Rehberde ara** bu kılavuzun aramasını açar ve **Turu tekrar yap** sekmeleri size bir kez daha gezdirir.
 - **Bu kılavuz:** "hediye" veya "fotoğraf" gibi bir kelime için içinde arama yapın.
 - **ⓘ düğmeleri:** birçok ekranda küçük bir ⓘ bulunur. O ekranın kısa bir açıklaması için ona dokunun. Defter'de birkaç tane vardır.
-- **Fiyat rehberi:** telefonda **Ayarlar** içinde, **Topluluk Fiyat Rehberi** altında, eşyaların genellikle Fasulye cinsinden ne kadara mal olduğunu görmek için **500+ Ürün Tahminine Göz Atın** seçeneğine dokunun. Web uygulamasında Pazar'daki **💡 Fiyatlandırma Kılavuzu** seçeneğine dokunun. Telefonda yalnızca topluluğunuz Fasulye kullandığında yer alır; web uygulaması bunu küresel toplulukta gizler.
+- **Fiyat rehberi:** telefonda **Ayarlar** içinde, **Topluluk Fiyat Rehberi** altında, eşyaların genellikle Fasulye cinsinden ne kadara mal olduğunu görmek için **500+ Ürün Tahminine Göz Atın** seçeneğine dokunun. Web uygulamasında Pazar'da **Daha fazla**'ya, ardından **Fiyatlandırma Kılavuzu**'na dokunun. Telefonda yalnızca topluluğunuz Fasulye kullandığında yer alır; web uygulaması bunu küresel toplulukta gizler.
 
 ## Bir kişiye sorun
 

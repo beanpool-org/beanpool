@@ -3,7 +3,7 @@ slug: your-12-words
 title: आपके 12 शब्द
 summary: 12 शब्द आपके खाते की कुंजी हैं। वे क्यों महत्वपूर्ण हैं, उन्हें कहाँ खोजें, उन्हें सुरक्षित कैसे रखें, और वापसी के दूसरे रास्ते के रूप में साइन-इन जोड़ना।
 related: recovery, joining, communities, faq
-source-hash: 3128703acde3849f
+source-hash: ecc6f7737daaccbe
 ---
 
 ## ये क्यों मायने रखते हैं

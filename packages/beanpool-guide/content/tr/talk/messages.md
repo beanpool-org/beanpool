@@ -4,7 +4,7 @@ title: Mesajlar
 summary: Sohbet başlatma, fotoğraf gönderme, yanıtlama, tepki verme, düzenleme, silme, sessize alma ve gizlilik.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Sohbetleriniz. Bire bir sohbetler uçtan uca şifrelidir. Açmak için bir sohbete dokunun veya bir ilandan başlatın.
-source-hash: 09dfbf2ab7785329
+source-hash: 30521e9533523f53
 ---
 
 ## Sohbetleriniz
@@ -23,7 +23,9 @@ Bir gruba, girişime veya etkinliğe ait olan sohbetler burada değil, **Gruplar
 - Telefonda, size ihtiyacı olan bir anlaşmanın bulunduğu bir sohbetin adının altında web uygulamasındakiyle (aşağıda) aynı etiket bulunur: **Eylem Gerekli (2)** ya da hepsi sizin serbest bırakacağınız Fasulyeler olduğunda **Fasulyeleri serbest bırak (2)**. Yalnızca değerlendirmeniz gereken tamamlanmış bir anlaşmanın bulunduğu bir sohbette **Değerlendirme Gerekli** yazar.
 - Telefonda, tuttuğunuz başka bir toplulukta okunmamış mesajlar bekliyorsa, **Sohbet**'in en üstündeki bir satır bunları gösterir (örneğin "Castlemaine'de 3 yeni mesaj · Geç"). O topluluğun **Sohbet** ekranına geçmek için ona dokunun. Oradaki bir etkinlik sohbetinin mesajları o satırda yer almaz: **Gruplar** altında etkinliğin kendi satırındadırlar. Sayı, BeanPool sayfasında o topluluğun yanında da görünür.
 
-Web uygulamasında bu, **Sohbet** sekmesidir. Grupların ve etkinliklerinkiler de dahil tüm sohbetlerinizi listeler; üstte **Tümü**, **İşlemler**, **Doğrudan** ve **Gruplar** bulunur ve arama ya da filtre yoktur. Size ihtiyacı olan bir anlaşmanın bulunduğu bir sohbetin adının altında bir etiket bulunur: **Eylem Gerekli (2)** ya da hepsi sizin serbest bırakacağınız Fasulyeler olduğunda **Fasulyeleri serbest bırak (2)**. Etiket yalnızca sıradaki adımın sizde olduğu anlaşmaları sayar: emanette tutulan sizin Fasulyeleriniz ya da ilanınızda yanıtınızı bekleyen bir istek. Size ödeme yapılan bir anlaşma buna hiçbir şey eklemez. Değerlendirmediğiniz tamamlanmış bir anlaşmanın bulunduğu bir sohbette ayrıca **İşlem Gerekli: Ortağı Değerlendir** yazar.
+Web uygulamasında bu **Sohbet** sekmesidir; telefondaki gibi üstte **Mesajlar** ve **Gruplar** vardır. **Mesajlar**'da tek bir araç satırı bulunur: **Ara**, filtre düğmesi (telefondakiyle aynı seçenekler), **Kişiler** (ya da **Kişileri içe aktar**) ve **Yeni mesaj**.
+
+Her sohbet son mesajının saatini ve kaç tanesini okumadığınızı gösterir. Adın altında son mesajın ne olduğu yazar, örneğin **📷 Fotoğraf**, **🎤 Sesli mesaj** ya da **Mesaj**; sözlerin kendisi sohbettedir. Size ihtiyacı olan bir anlaşmanın bulunduğu bir sohbette bunun yerine **Eylem Gerekli (2)**, hepsi sizin serbest bırakacağınız Fasulyeler olduğunda ise **Fasulyeleri serbest bırak (2)** yazar. Yalnızca sıradaki adımın sizde olduğu anlaşmalar sayılır: güvencede tutulan sizin Fasulyeleriniz ya da ilanınızda yanıtınızı bekleyen bir istek. Size ödeme yapılan bir anlaşma buna hiçbir şey eklemez. Böyle bir adım yoksa, değerlendirmediğiniz tamamlanmış bir anlaşmanın bulunduğu sohbette **İşlem Gerekli: Ortağı Değerlendir** yazar.
 
 Tek bir kişiyle olan bir sohbetin üst kısmında, adına dokunmak profilini açar (bir girişim için girişimin sayfasını); telefonda ve web'de.
 
@@ -38,7 +40,7 @@ Siz ve diğer kişi arasında bir anlaşma olduğunda, telefonda ve web uygulama
 
 Telefonda, o telefonda katıldığınız başka bir topluluktaki biriyle olan bir sohbet, o topluluk onlar hakkında yanıt verdikten sonra orada sahip olduğunuz anlaşmaları da gösterir. **Serbest Bırak**, **İptal**, **Değerlendir** ve düzenli bir takasın **Durdur** düğmesi hep o toplulukta gerçekleşir: telefonunuz olduğu yerde kalır ve içinde bulunduğunuz topluluğa hiçbir şey gönderilmez. İlanı açmak veya sizinkini isteyen birine yanıt vermek için karta ya da üzerinde o topluluğun adı olan **Aç** düğmesine dokunun: telefonunuz oraya geçer.
 
-Sohbette yalnızca tek bir anlaşma için ödeme yapıyorsanız, bu anlaşma kart yerine mesajların üzerindeki çubuktadır: telefonda **Serbest Bırak** ve **İptal** ile birlikte **İşlem gerekli: fasulyeleri serbest bırakın**, web uygulamasında **Fasulyeleri serbest bırak** ve **İptal** ile birlikte **🔒 Emanet Tutma**. Birkaç anlaşma için ödeme yapıyorsanız, çubukta en yenisi, kartlarda geri kalanı bulunur.
+Sohbette yalnızca tek bir anlaşma için ödeme yapıyorsanız, bu anlaşma kart yerine mesajların üzerindeki çubuktadır: telefonda **Serbest Bırak** ve **İptal** ile birlikte **İşlem gerekli: fasulyeleri serbest bırakın**, web uygulamasında **Fasulyeleri serbest bırak** ve **İptal** ile birlikte **🤝 45 fasulye güvencede** gibi bir satır. Birkaç anlaşma için ödeme yapıyorsanız, çubukta en yenisi, kartlarda geri kalanı bulunur.
 
 ## Sohbet başlatma
 
@@ -47,7 +49,7 @@ Sohbette yalnızca tek bir anlaşma için ödeme yapıyorsanız, bu anlaşma kar
 - Üye listesinden: **Sohbet**, ardından **Kişiler**'e gidin ve **Topluluk** ya da **Arkadaşlar** içinde bir üyenin adının yanındaki 💬 simgesine dokunun.
 - Bir ilandan: **Mesaj** seçeneğine ve kişinin adına dokunun.
 
-Web uygulamasında profilindeki **Mesaj**'ı, **Kişiler** altındaki satırındaki 💬 simgesini, **✉️ Yeni Doğrudan Mesaj** seçeneğini veya bir ilandaki **💬 Mesaj** düğmesini kullanın.
+Web uygulamasında profilindeki **Mesaj**'ı, **Sohbet**, ardından **Kişiler** altındaki satırındaki 💬 simgesini, **Sohbet**'teki **Yeni mesaj** düğmesini (kalem) veya bir ilandaki **💬 Mesaj** düğmesini kullanın.
 
 ## Gönderme
 
@@ -66,14 +68,15 @@ Mesajı yeniden yazmak yerine bunları kullanın: mesaj topluluğunuzun sunucusu
 
 ## Yanıtlama, tepki verme, düzenleme, silme
 
-Telefonda bir mesaja dokunun. Yanında küçük yuvarlak düğmeler belirir:
+Telefonda bir mesaja dokunun ya da basılı tutun. Alttan bir menü açılır: seçtiğiniz satır, yedi emoji ve ardından her biri yalnızca geçerli olduğu yerde şunlar:
 
 - **Yanıtla**, bir sonraki yazacağınız şeyin üzerinde alıntılar. Neye yanıt verdiğine geri dönmek için gönderilen bir mesajdaki alıntıya dokunun.
-- **Tepki Ver** yedi emoji açar. Eklemek için birine dokunun, geri almak için tekrar dokunun. Her biri için bir tepki; farklı birine dokunmak onu değiştirir. Tepkiler mesajın altında küçük bir rozet olarak görünür.
+- **Emojiler** mesaja tepki verir. Eklemek için birine dokunun, geri almak için aynısına tekrar dokunun. Her biri için bir tepki; farklı birine dokunmak onu değiştirir. Tepkiler mesajın altında küçük bir rozet olarak görünür.
+- **Kopyala** mesajın sözlerini panoya kopyalar.
 - Kendi mesajlarınızda, gönderdikten sonra 15 dakika boyunca **Düzenle**. Mesaj daha sonra **düzenlendi** olarak gösterilir. Fotoğraflar düzenlenemez.
 - Kendi mesajlarınızda, istediğiniz zaman **Sil** — zaman sınırı yoktur. Bir kez **Herkesten silinsin mi?** diye sorar. Mesaj daha sonra ikiniz için de **Bu mesaj silindi** olarak görünür ve hiç kimse mesaja tepki veremez veya yanıtlayamaz.
 
-Aynı düğmeler bir grubun sohbetinde de vardır. Bkz. "Gruplar".
+Aynı menü bir grubun sohbetinde de vardır. Bkz. "Gruplar". Kapatmak için dışına dokunun ya da telefonunuzun **Geri** düğmesini kullanın.
 
 Her iki uygulamada da **Yanıtla**, **Tepki ver**, **Düzenle** ve **Sil** bulunur (web uygulamasında bunlar her mesajda küçük sözcüklerdir).
 
@@ -109,7 +112,7 @@ Sağ üstteki **⋯** simgesine (bir grup sohbetinde **⋮**), ardından **Bildi
 
 ## Birini sohbetten engelleme
 
-Profilini açmak için (bir girişim için girişimin sayfasını) sohbetin üst kısmındaki adına dokunun; telefonda ve web'de. **Engelle**'ye dokunun, ardından onaylayın: telefon uygulamasında **Kullanıcıyı Engelle** (bir girişimin sayfasında **Engelle**), web uygulamasında **Tamam**. Web uygulamasında sohbetin üst kısmındaki **Engelle**'ye, ardından **Tamam**'a da dokunabilirsiniz. Bkz. "Birini engelleme".
+Profilini açmak için (bir girişim için girişimin sayfasını) sohbetin üst kısmındaki adına dokunun; telefonda ve web'de. Bir kişinin profilinde **Engelle**, **⋯** altındadır (eski bir telefon uygulamasında **Engelle** sayfanın üzerindedir). Sonra **Engelle** ile onaylayın. Eski bir telefon uygulamasında **Kullanıcıyı Engelle** yazar. Web uygulamasında sohbetin üst kısmındaki **Engelle**'ye de dokunabilirsiniz. Bkz. "Birini engelleme".
 
 ## Mesaj istekleri
 

@@ -3,7 +3,7 @@ slug: whats-new
 title: Novedades
 summary: Los cambios en la aplicación, en palabras sencillas.
 related: home, the-bean, how-it-works, rules, faq, communities
-source-hash: bfd19e808b52b169
+source-hash: 2ea738c8433a1855
 ---
 
 ## Crédito que te dieron

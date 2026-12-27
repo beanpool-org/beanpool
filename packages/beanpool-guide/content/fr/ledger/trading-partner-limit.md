@@ -3,7 +3,7 @@ slug: trading-partner-limit
 title: Limite de 500 haricots
 summary: Pourquoi échanger avec de nombreuses personnes crée plus de confiance qu'échanger beaucoup avec une seule.
 related: credit-line, trust-badges, decisions, how-it-works
-source-hash: 832590eb930c9b0a
+source-hash: b11e8bdc6a07da9f
 ---
 
 ## Ce qu'elle limite

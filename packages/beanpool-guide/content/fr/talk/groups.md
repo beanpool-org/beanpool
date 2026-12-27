@@ -4,7 +4,7 @@ title: Groupes
 summary: Vos groupes et leurs discussions, y échanger, créer un groupe, inviter des personnes, rejoindre sur invitation et les votes internes au groupe.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Vos groupes et leurs échanges. Créez un groupe, invitez des personnes ou ouvrez-en un pour échanger et voter ensemble.
-source-hash: 93d0257be9c09b36
+source-hash: 7ca23cbb2b8388ba
 ---
 
 ## Ce qu'est un groupe
@@ -73,14 +73,15 @@ Dans l'application web, vos discussions de groupe se trouvent dans **Chat**, rep
 
 ## Échanger dans la discussion d'un groupe
 
-La discussion d'un groupe fonctionne exactement comme un échange individuel. Touchez un message pour faire apparaître de petits boutons ronds à côté :
+La discussion d'un groupe fonctionne exactement comme un échange individuel. Sur le téléphone, touchez un message, ou appuyez longuement dessus, et un menu s'ouvre depuis le bas (dans l'application web, les mots sont sous chaque message) :
 
 - **Répondre** cite le message au-dessus de votre saisie suivante. Touchez la citation pour remonter au message source.
-- **Réagir** ouvre sept émojis. Un par personne ; touchez-le à nouveau pour le retirer. Les réactions s'affichent sous forme de badge sous le message.
+- **Réagir** : sur le téléphone, les sept émojis en haut du menu. Un par personne ; touchez-le à nouveau pour le retirer. Les réactions s'affichent sous forme de badge sous le message.
+- **Copier** met les mots du message dans votre presse-papiers.
 - **Modifier**, sur vos propres messages, pendant 15 minutes. Le message affiche alors **modifié**. Les photos ne peuvent pas être modifiées.
 - **Supprimer**, sur vos propres messages, à tout moment. L'application demande une fois **Supprimer pour tout le monde ?**, puis le message indique **Ce message a été supprimé** aux yeux de tous les membres du groupe.
 - **Retirer**, pour les coordinateurs, sur le message de n'importe qui d'autre. L'application demande confirmation une fois, puis le message affiche **Supprimé par un coordinateur**. Votre propre message relève de **Supprimer**, et non de **Retirer**.
-- **Signaler** (un drapeau), sur le message de n'importe qui d'autre. Choisissez un motif, ajoutez quelques mots si vous le souhaitez, et touchez **Envoyer le signalement**. Les modérateurs de votre communauté reçoivent ce seul message, avec sa photo s'il en a une, et qui l'a envoyé, et rien d'autre de la discussion. Voir « Signaler un problème ».
+- **Signaler**, sur le message de n'importe qui d'autre. Choisissez un motif, ajoutez quelques mots si vous le souhaitez, et touchez **Envoyer le signalement**. Les modérateurs de votre communauté reçoivent ce seul message, avec sa photo s'il en a une, et qui l'a envoyé, et rien d'autre de la discussion. Voir « Signaler un problème ».
 
 Deux messages consécutifs ou plus supprimés par leurs auteurs apparaissent sur une seule ligne, comme **3 messages ont été supprimés**. Deux ou plusieurs retirés par un coordinateur apparaissent sous la forme **3 messages retirés par un modérateur**.
 

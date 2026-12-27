@@ -23,10 +23,10 @@ About a member:
 
 About the Commons:
 
-- Give beans from the Commons to a project or an enterprise.
+- Give Beans from the Commons to a project or an enterprise.
 - Give a hardship grant from the Commons to a member.
 - Pay off a project's or an enterprise's debt from the Commons.
-- Forgive a debt that a member who left owed to the Commons. No beans move. The record stays, marked forgiven. Where a community keeps a Names list, this is started from there.
+- Forgive a debt that a member who left owed to the Commons. No Beans move. The record stays, marked forgiven. Where a community keeps a Names list, this is started from there.
 
 A grant can be for no more than the Commons holds now plus what came into it in the last 30 days. A bigger one is refused when you start it.
 
@@ -43,8 +43,8 @@ Nobody votes on a Decision to remove them, and they are not counted in its turno
 ## How votes count
 
 - Decisions about a member: **one member, one vote**. Yes or No.
-- Decisions about Commons beans: votes are weighted by trading. You can cast more than one vote, but it gets expensive: 1 vote costs 1 voice credit, 2 votes cost 4, 3 votes cost 9. Your voice credits come from your completed trades, counted up to 500 beans per trading partner. You get your full voice credits again on every Decision. They are never used up.
-- If you have never completed a trade, you cannot vote on Commons beans yet.
+- Decisions about Commons Beans: votes are weighted by trading. You can cast more than one vote, but it gets expensive: 1 vote costs 1 voice credit, 2 votes cost 4, 3 votes cost 9. Your voice credits come from your completed trades, counted up to 500 Beans per trading partner. You get your full voice credits again on every Decision. They are never used up.
+- If you have never completed a trade, you cannot vote on Commons Beans yet.
 - You can change your vote at any time until the vote closes.
 
 ## Secret ballots
@@ -77,8 +77,8 @@ If too few people vote, nothing happens. The Decision closes as "unresolved".
 
 ## When a Decision passes
 
-- Your community's server checks that it still makes sense: the member still exists, the Commons has enough beans. Then it acts.
-- If the Commons is short of beans for a grant, the grant waits until there is enough. It gives up after 90 days.
+- Your community's server checks that it still makes sense: the member still exists, the Commons has enough Beans. Then it acts.
+- If the Commons is short of Beans for a grant, the grant waits until there is enough. It gives up after 90 days.
 - Only one grant can wait at a time. If a second grant passes while the Commons is still short, it does not wait: it closes for good, and the community must vote again.
 - If the person or enterprise is already gone, the Decision closes without doing anything.
 
@@ -88,7 +88,7 @@ If too few people vote, nothing happens. The Decision closes as "unresolved".
 - If a removal passes, the member is suspended and their credit frozen at once.
 - After 7 more days they are removed for good. In those 7 days, a Decision to reinstate them cancels the removal. A Decision to reinstate is an ordinary one, proposed by a member and decided by everyone who can vote, whoever decided the removal.
 - A member who deletes their own account cannot be reinstated, even after a removal. They can join again with a new invite.
-- When a member is removed, their posts are taken down. If they owed beans, the Commons pays the debt. If they had beans, those beans go to the Commons.
+- When a member is removed, their posts are taken down. If they owed Beans, the Commons pays the debt. If they had Beans, those Beans go to the Commons.
 - The community can vote to remove or suspend any member except an owner or admin of your community's server. They run the server itself, so a vote someone proposes cannot take that away; the app says so if you try. Nor does the vote that opens when one of them is suspended (see below). An owner can take an admin's role away first, and after that they are a member like any other.
 
 ## Emergency suspension
@@ -180,8 +180,8 @@ An enterprise is run by its keepers. One of them is the lead keeper.
 - **A quiet lead:** if the lead keeper has done nothing in the app for 30 days, the other keepers can choose a new lead from among themselves. The vote runs up to 14 days, with Yes and No. It passes when more than half of the other keepers say Yes. If the lead comes back and does anything in the app, the vote is cancelled. While the lead's account is suspended, nothing they do counts as coming back. Keeper votes cannot be changed.
 - **Votes among the keepers:** in an enterprise with two or more keepers, any keeper can propose paying Beans out of the enterprise's own account (never more than it holds, never to themselves, and to a keeper only out of what it has earned, with the 1.5% trade fee), removing a keeper, or, in an enterprise but not a project, making another keeper the lead. The keepers at the time it opens vote; more than half must vote; 60% Yes to pay out or remove, more than half to choose a lead. It runs 7 days or ends sooner once the answer can't change, and is carried out by itself. Only the keepers see it. While it is open it shows how many have voted; Yes and No show once it closes. Nobody sees who voted how, but in a very small group the result and who has voted can show it. These votes never touch the Commons or anyone's standing in the community: those are community Decisions. A vote can't remove the lead (vote for a new lead instead), the only keeper, or a keeper whose pledge covers a debt. A keeper can't propose their own removal; they step down instead.
 - **If the lead leaves or is removed,** the longest-serving keeper becomes lead at once, and the other keepers can replace them straight away. If no keeper is left, the enterprise is paused.
-- **Winding up:** the lead keeper, or the only keeper, can start closing an enterprise. So can a community admin. There is then a 7-day wait, and any keeper or a community admin can cancel it. An enterprise in debt cannot close until the debt is paid or the community writes it off. Nothing finishes a wind-up by itself: after the 7 days, the lead keeper, the only keeper or a community admin has to finish closing it, and it can't be finished while a trade is still open. When it closes, any beans left go to the Commons.
-- **Cancelling a project:** before a project reaches its goal, its leader or a community admin can cancel it, and every pledge goes back to the person who made it. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's beans did, and everyone else's still goes back to them. If it has no leader, its only collaborator can cancel it; with two or more and no leader, only a community admin can. Once you stop helping run a project, because you stepped down or were removed, you can't cancel it, even if you started it.
+- **Winding up:** the lead keeper, or the only keeper, can start closing an enterprise. So can a community admin. There is then a 7-day wait, and any keeper or a community admin can cancel it. An enterprise in debt cannot close until the debt is paid or the community writes it off. Nothing finishes a wind-up by itself: after the 7 days, the lead keeper, the only keeper or a community admin has to finish closing it, and it can't be finished while a trade is still open. When it closes, any Beans left go to the Commons.
+- **Cancelling a project:** before a project reaches its goal, its leader or a community admin can cancel it, and every pledge goes back to the person who made it. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's Beans did, and everyone else's still goes back to them. If it has no leader, its only collaborator can cancel it; with two or more and no leader, only a community admin can. Once you stop helping run a project, because you stepped down or were removed, you can't cancel it, even if you started it.
 
 ## Groups and convenors
 

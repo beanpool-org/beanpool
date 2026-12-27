@@ -3,7 +3,7 @@ slug: how-it-works
 title: Cara kerja BeanPool
 summary: Kacang, perdagangan, penawaran dan permintaan, serta kredit, secara sederhana.
 related: posting, a-deal-step-by-step, credit-line, gifts, circulation-fee, trust-badges
-source-hash: 91bafbe76166fabc
+source-hash: 31cd238b2fd4f6bb
 ---
 
 ## Kacang
@@ -27,7 +27,7 @@ Di komunitas dengan Kacang, Kacang yang kamu miliki bebas kamu belanjakan: kamu 
 ## Cara kerja transaksi
 
 - Kamu menemukan Penawaran yang kamu inginkan dan memintanya, atau seseorang menanggapi Permintaanmu.
-- Ketika transaksi disepakati, kacang milik pembeli disimpan dengan aman. Tidak ada yang bisa membelanjakannya selama transaksi berlangsung.
+- Ketika transaksi disepakati, kacang milik pembeli ditahan dalam jaminan. Tidak ada yang bisa membelanjakannya selama transaksi berlangsung.
 - Pekerjaan diselesaikan.
 - Pembeli mengonfirmasi bahwa pekerjaan telah selesai. Kemudian kacang diserahkan kepada penjual.
 
@@ -55,7 +55,7 @@ Batas kreditmu bertumbuh seiring **kepercayaanmu**:
 - Penilaian bintang berpengaruh. Jika orang menilaimu, rata-rata penilaianmu menskalakan kepercayaan yang diperoleh transaksimu: 5 bintang mempertahankan semuanya, 1 bintang mempertahankan 60%.
 - Batas terdalam yang dapat dicapai batas kredit mana pun adalah 2.000 kacang di bawah nol. Komunitas yang mengonfirmasi anggotanya dapat mengizinkan lebih (lihat di bawah).
 
-## Penawaranmu membuka kreditmu
+## Penawaran pertamamu membuka kreditmu
 
 Seberapa banyak batas kreditmu yang dapat kamu gunakan bergantung pada Penawaranmu.
 
@@ -81,8 +81,8 @@ Lencana adalah bentuk pengakuan, tidak lebih. Lencana tidak membuka apa pun. Set
 Komunitasmu memiliki kumpulan kacang bersama yang disebut **Sarana Bersama**. Biaya-biaya disalurkan ke dalamnya. Anggota memutuskan bersama bagaimana kacang itu dibelanjakan.
 
 - **Biaya pasar:** 1,5% dari setiap pembayaran pasar disalurkan ke Sarana Bersama. Biaya ini dipotong dari apa yang diterima penjual.
-- **Biaya peredaran:** kacang dimaksudkan untuk terus berputar, bukan diam mengendap. 200 kacang pertama yang kamu miliki selalu bebas biaya. Di atas jumlah itu, biaya bulanan kecil disalurkan ke Sarana Bersama: 1% per bulan untuk kacang antara 200 dan 500, 1,5% antara 500 dan 1.000, 2% antara 1.000 dan 2.000, dan 2,5% di atas 2.000.
-- Saldo di bawah nol tidak pernah membayar biaya peredaran. Hadiah tidak pernah dikenakan biaya.
+- **Biaya bulanan:** kacang dimaksudkan untuk terus berputar, bukan diam mengendap. 200 kacang pertama yang kamu miliki selalu bebas biaya. Di atas jumlah itu, biaya bulanan kecil disalurkan ke Sarana Bersama: 1% per bulan untuk kacang antara 200 dan 500, 1,5% antara 500 dan 1.000, 2% antara 1.000 dan 2.000, dan 2,5% di atas 2.000.
+- Saldo di bawah nol tidak pernah membayar biaya bulanan. Hadiah tidak pernah dikenakan biaya.
 
 ## Usaha dan grup
 

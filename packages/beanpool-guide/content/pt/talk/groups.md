@@ -4,7 +4,7 @@ title: Grupos
 summary: Seus grupos e chats, conversas, criar um grupo, convidar pessoas, entrar por convite e as votações internas do grupo.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Seus grupos e chats. Crie um grupo, convide pessoas ou abra um para conversar e votar juntos.
-source-hash: 93d0257be9c09b36
+source-hash: 7ca23cbb2b8388ba
 ---
 
 ## O que é um grupo
@@ -73,14 +73,15 @@ No app web, suas conversas de grupo ficam em **Bate-papo**, marcadas com 👥. V
 
 ## Falando na conversa de um grupo
 
-A conversa de um grupo funciona exatamente como a conversa com uma pessoa. Toque em uma mensagem e pequenos botões redondos aparecem ao lado dela:
+A conversa de um grupo funciona exatamente como a conversa com uma pessoa. No celular, toque em uma mensagem, ou toque e segure, e um menu se abre por baixo (no aplicativo web, as palavras ficam abaixo de cada mensagem):
 
 - **Responder** inclui uma citação dela acima do que você escrever a seguir. Toque na citação para voltar até a mensagem respondida.
-- **Reagir** abre sete emojis. Um por pessoa; toque nele novamente para retirá-lo. As reações aparecem como um selo sob a mensagem.
+- **Reagir**: no celular, os sete emojis no topo do menu. Um por pessoa; toque nele novamente para retirá-lo. As reações aparecem como um selo sob a mensagem.
+- **Copiar** coloca as palavras da mensagem na área de transferência.
 - **Editar**, nas suas próprias mensagens, por 15 minutos. A mensagem exibe então **editado**. Fotos não podem ser editadas.
 - **Excluir**, nas suas próprias mensagens, a qualquer momento. O app pergunta **Excluir para todos?** uma vez, e a mensagem passa a exibir **Esta mensagem foi apagada** para todos no grupo.
 - **Remover**, para coordenadores, na mensagem de qualquer outra pessoa. O app pergunta uma vez, e a mensagem passa a exibir **Removido por um coordenador**. Sua própria mensagem é uma ação de **Excluir**, não de **Remover**.
-- **Denunciar** (uma bandeira), na mensagem de qualquer outra pessoa. Escolha um motivo, acrescente algumas palavras se quiser e toque em **Enviar denúncia**. Os moderadores da sua comunidade recebem só essa mensagem, com a foto dela, se houver, e quem a enviou, e nada mais da conversa. Veja "Denunciar problema".
+- **Denunciar**, na mensagem de qualquer outra pessoa. Escolha um motivo, acrescente algumas palavras se quiser e toque em **Enviar denúncia**. Os moderadores da sua comunidade recebem só essa mensagem, com a foto dela, se houver, e quem a enviou, e nada mais da conversa. Veja "Denunciar problema".
 
 Duas ou mais mensagens seguidas que seus autores excluíram aparecem em uma única linha, como **3 mensagens foram apagadas**. Duas ou mais mensagens removidas por um coordenador aparecem como **3 mensagens removidas por um organizador**.
 

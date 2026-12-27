@@ -4,7 +4,7 @@ title: Bergabung ke BeanPool
 summary: Dua cara masuk: komunitas dengan undangan anggota, atau komunitas global saat terbuka dengan 12 kata rahasia atau satu akun masuk. Meminta bergabung ke komunitas, dan mengundang orang lain.
 related: home, finding-a-community, your-12-words, your-profile, communities, how-it-works, web-app, bills
 help: Gabung ke komunitas dengan undangan anggota, atau komunitas global dengan 12 kata rahasia atau akun masuk.
-source-hash: 41d024c04829895d
+source-hash: 1c74bd7fffec2f71
 ---
 
 ## Dua cara masuk
@@ -108,7 +108,7 @@ Setiap anggota dapat mengundang orang lain, kecuali jika komunitas telah menetap
 - Jika mau, tuliskan untuk siapa undangan tersebut, hanya untuk catatan pribadimu sendiri.
 - Ketuk **Buat Tiket**. Tanpa koneksi internet, tombol berbunyi **Buat Tiket Offline**, dan itu juga berfungsi.
 - Tunjukkan kode QR kepada mereka, atau ketuk **Bagikan Undangan** untuk mengirimkan tautan dan kodenya.
-- Di web app, buka **Orang**, lalu **Undangan**, dan ketuk **Buat Undangan Baru**. Lalu **Salin** atau **Bagikan**.
+- Di web app, buka **Obrolan**, lalu **Orang**, lalu **Undangan**, dan ketuk **Buat Undangan Baru**. Lalu **Salin** atau **Bagikan**.
 - Undangan yang belum digunakan siapa pun dicantumkan di bawah **Menunggu**, masing-masing dengan tombol **Bagikan** untuk mengirimkannya lagi.
 - Kamu dapat membuat 20 undangan per hari, dan memiliki 50 undangan yang belum digunakan siapa pun. Bagi pemilik atau admin, kedua angka tersebut digantikan oleh **Batas pemilik dan admin** yang ditetapkan para pemilik (100 kecuali seorang pemilik mengubahnya). Undangan yang tidak digunakan siapa pun akan dihapus setelah 30 hari, dan keluar dari **Menunggu**.
 

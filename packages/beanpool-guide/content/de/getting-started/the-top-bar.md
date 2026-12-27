@@ -3,7 +3,7 @@ slug: the-top-bar
 title: Die Leiste oben
 summary: Die Bohne, kleine Symbole bei Handlungsbedarf und die Schaltflächen oben rechts.
 related: home, the-bean, communities, my-deals, decisions, messages, notifications
-source-hash: 1ee73b439768b273
+source-hash: ac72478518cebac2
 ---
 
 ## Was darin enthalten ist
@@ -14,13 +14,13 @@ Auf dem Smartphone ist die Leiste am oberen Bildschirmrand auf jedem Tab gleich.
 - **Die „Braucht dich“-Symbole:** Nur solange etwas auf dich wartet.
 - **Das ?-Symbol, das Einladungssymbol, die Einstellungen und dein Foto.**
 
-In einem Webbrowser ist die obere Leiste einfacher gestaltet. Sie enthält links den Verbindungsstatus, den Namen der Seite sowie rechts dein Profil, das **?** und die Einstellungen. Sie hat kein Bohnen-Menüblatt und kein Einladungssymbol: **Einladungen** befindet sich unter **Personen**. Die Tabs befinden sich am unteren Rand oder auf einem breiten Bildschirm auf der linken Seite.
+In einem Webbrowser ist die obere Leiste einfacher gestaltet. Sie enthält links den Verbindungsstatus, den Namen der Seite sowie rechts dein Profil, das **?**, das Einladungssymbol und die Einstellungen. Sie hat kein Bohnen-Menüblatt. Die Tabs befinden sich am unteren Rand oder auf einem breiten Bildschirm auf der linken Seite.
 
 Auch die Web-App hat die „Braucht dich“-Symbole, wo Platz für sie ist:
 
 - **Auf einem Smartphone:** in der oberen Leiste, zwischen dem Namen der Seite und deinem Profil. Der Name der Seite kommt immer zuerst. Wo nicht genug Platz für jedes Symbol ist, werden die letzten in **•••** zusammengefasst. Wo weniger Platz als für ein Symbol ist, zeigt eine kleine Zahl, wie viele Dinge auf dich warten. Wo gar kein Platz ist, werden sie nicht angezeigt. Tippe auf **•••** oder auf die Zahl, um alle zu sehen.
 - **Im Tab Karte auf einem Smartphone:** Sie werden nicht angezeigt, damit sie **BeanPool** oben nie verdecken.
-- **Auf einem breiten Bildschirm:** unten in der Seitenleiste, über dem Verbindungsstatus, dem **?** und den Einstellungen.
+- **Auf einem breiten Bildschirm:** unten in der Seitenleiste, über dem Verbindungsstatus, das **?**, das Einladungssymbol und die Einstellungen.
 
 ## Die Bohne
 

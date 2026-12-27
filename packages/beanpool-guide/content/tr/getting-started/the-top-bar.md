@@ -3,7 +3,7 @@ slug: the-top-bar
 title: Üst çubuk
 summary: Fasulye simgesi, dikkatiniz gerektiğinde beliren küçük simgeler ve sağ üstteki düğmeler.
 related: home, the-bean, communities, my-deals, decisions, messages, notifications
-source-hash: 1ee73b439768b273
+source-hash: ac72478518cebac2
 ---
 
 ## İçinde neler var
@@ -14,13 +14,13 @@ Telefonda ekranın üst kısmındaki çubuk her sekmede aynıdır. Soldan sağa:
 - **"Sana ihtiyacı var" simgeleri:** yalnızca sizi bekleyen bir şey varken.
 - **? simgesi, davet simgesi, Ayarlar ve resminiz.**
 
-Bir web tarayıcısında üst çubuk daha sadedir. Solda bağlantı durumu, sayfanın adı; sağda ise profiliniz, **?** ve Ayarlar bulunur. Fasulye sayfası ve davet simgesi yoktur: **Davetler**, **Kişiler** altındadır. Sekmeler alt kısımda veya geniş bir ekranda sol tarafta yer alır.
+Bir web tarayıcısında üst çubuk daha sadedir. Solda bağlantı durumu, sayfanın adı; sağda ise profiliniz, **?**, davet simgesi ve Ayarlar bulunur. Fasulye sayfası yoktur. Sekmeler alt kısımda veya geniş bir ekranda sol tarafta yer alır.
 
 Web uygulamasında da, yer olduğu yerde "sana ihtiyacı var" simgeleri bulunur:
 
 - **Telefonda:** üst çubukta, sayfanın adı ile profiliniz arasında. Sayfanın adı her zaman önce gelir. Her simge için yer olmadığında son simgeler **•••** içine katlanır. Bir simgeden az yer olduğunda, küçük bir sayı size ihtiyaç duyan kaç şey olduğunu gösterir. Hiç yer olmadığında görünmezler. Hepsini görmek için **•••** işaretine veya sayıya dokunun.
 - **Telefonda Harita sekmesinde:** görünmezler; böylece üstteki **BeanPool** yazısını asla kapatmazlar.
-- **Geniş bir ekranda:** kenar çubuğunun altında, bağlantı durumu, **?** ve Ayarlar'ın üstünde.
+- **Geniş bir ekranda:** kenar çubuğunun altında, bağlantı durumu, **?**, davet simgesi ve Ayarlar.
 
 ## Fasulye
 

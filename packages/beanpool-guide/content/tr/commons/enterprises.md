@@ -3,7 +3,7 @@ slug: enterprises
 title: Projeler ve girişimler
 summary: Kendi fasulyeleri olan ortak girişimler: birini bulun, destekleyin veya kendiniz başlatın.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: ca043d6a7ffc5247
+source-hash: 85ae4dffe71f15d0
 ---
 
 ## Nedirler

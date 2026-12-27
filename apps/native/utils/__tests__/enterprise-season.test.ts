@@ -157,11 +157,11 @@ describe('keeper controls follow the server', () => {
 describe('plain words before the tap', () => {
     it('start wind-up says what it returns, who it releases and that it is for good', () => {
         expect(windUpConfirmText(enterprise(), 'Bread Co-op')).toBe(
-            'Winding up returns 120.50 beans to the Commons, releases 3 keepers, and closes Bread Co-op for good. Any keeper can stop this for the next 7 days.'
+            'Winding up returns 120.50 Beans to the Commons, releases 3 keepers, and closes Bread Co-op for good. Any keeper can stop this for the next 7 days.'
         );
         // Nothing to return reads "0", as every whole figure is written (formatHundredths: no decimals when whole).
         expect(windUpConfirmText(enterprise({ keepers: [LEAD], balance_c: 0 }), 'Bread Co-op')).toBe(
-            'Winding up returns 0 beans to the Commons, releases 1 keeper, and closes Bread Co-op for good. Any keeper can stop this for the next 7 days.'
+            'Winding up returns 0 Beans to the Commons, releases 1 keeper, and closes Bread Co-op for good. Any keeper can stop this for the next 7 days.'
         );
     });
 
@@ -170,7 +170,7 @@ describe('plain words before the tap', () => {
         // A figure below zero is written with the true minus (formatHundredths), never a hyphen.
         expect(windUpDeficitText(enterprise({ balance_c: -4000 }))).toBe('Cannot wind up an enterprise in deficit (−40 🫘). Debt must be resolved or written off first.');
         expect(windUpDeficitText(enterprise({ balance_c: -982 }))).toBe('Cannot wind up an enterprise in deficit (−9.82 🫘). Debt must be resolved or written off first.');
-        expect(windUpConfirmText(enterprise({ balance_c: -4000 }), 'X')).toContain('returns 0 beans');
+        expect(windUpConfirmText(enterprise({ balance_c: -4000 }), 'X')).toContain('returns 0 Beans');
     });
 
     it('pause names the floor it holds', () => {
@@ -181,7 +181,7 @@ describe('plain words before the tap', () => {
 
     it('cancel and finalise', () => {
         expect(cancelWindUpConfirmText('Bread Co-op')).toBe('Cancelling wind-up restores Bread Co-op to active status immediately. Keepers remain appointed and listings can resume.');
-        expect(finaliseWindUpConfirmText(enterprise(), 'Bread Co-op')).toBe('The 7-day grace period has elapsed. Finalising sweeps 120.50 beans to the Commons, releases all keepers, and closes Bread Co-op for good.');
+        expect(finaliseWindUpConfirmText(enterprise(), 'Bread Co-op')).toBe('The 7-day grace period has elapsed. Finalising sweeps 120.50 Beans to the Commons, releases all keepers, and closes Bread Co-op for good.');
     });
 
     it('posting is closed while paused, winding up or completed', () => {

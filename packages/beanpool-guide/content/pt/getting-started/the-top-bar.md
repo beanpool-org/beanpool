@@ -3,7 +3,7 @@ slug: the-top-bar
 title: Barra superior
 summary: O feijão, os pequenos ícones que avisam quando algo precisa de você e os botões no canto superior direito.
 related: home, the-bean, communities, my-deals, decisions, messages, notifications
-source-hash: 1ee73b439768b273
+source-hash: ac72478518cebac2
 ---
 
 ## O que há nela
@@ -14,13 +14,13 @@ No celular, a barra na parte superior da tela é a mesma em todas as abas. Da es
 - **Os ícones de "precisa de você":** aparecem apenas enquanto algo estiver esperando por você.
 - **O ícone ?, o ícone de convite, Configurações e sua foto.**
 
-Em um navegador web, a barra superior é mais simples. Ela tem o status da conexão à esquerda, o nome da página e seu perfil, o **?** e as Configurações à direita. Não há a aba do feijão nem ícone de convite: **Convites** fica em **Pessoas**. As abas ficam na parte inferior ou na lateral esquerda em uma tela ampla.
+Em um navegador web, a barra superior é mais simples. Ela tem o status da conexão à esquerda, o nome da página e seu perfil, o **?**, o ícone de convite e as Configurações à direita. Não há a aba do feijão. As abas ficam na parte inferior ou na lateral esquerda em uma tela ampla.
 
 O app web também tem os ícones de "precisa de você", onde houver espaço para eles:
 
 - **Em um celular:** na barra superior, entre o nome da página e seu perfil. O nome da página sempre vem primeiro. Onde não houver espaço para todos os ícones, os últimos se recolhem em **•••**. Onde houver espaço para menos de um ícone, um número pequeno mostra quantas coisas precisam de você. Onde não houver espaço nenhum, eles não aparecem. Toque em **•••** ou no número para ver todos.
 - **Na aba Mapa em um celular:** eles não aparecem, para nunca cobrirem o **BeanPool** no topo.
-- **Em uma tela ampla:** na parte de baixo da barra lateral, acima do status da conexão, do **?** e das Configurações.
+- **Em uma tela ampla:** na parte de baixo da barra lateral, acima do status da conexão, o **?**, o ícone de convite e as Configurações.
 
 ## O feijão
 

@@ -32,6 +32,7 @@ import { messageOnWeb, type ListedChats } from '../lib/message-anyone';
 import type { OutsideChat } from '../lib/outside-chat-store';
 import { ChatPhotoViewer } from '../components/ChatPhotoViewer';
 import { ChatImageBubble, ChatPhotoShown } from '../components/ChatImageBubble';
+import { useChatFollowsEnd } from '../lib/chat-follow-end';
 import { AboutCard, AboutChipBar } from '../components/ChatAbout';
 import { iRated, tradeOfReleaseLine, unratedTradeWith } from '../lib/trade-review';
 import {
@@ -538,6 +539,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         return () => { cancelled = true; };
     }, [showNewDm, membersOnDemand, identity.publicKey]);
     const messagesEndRef = useRef<HTMLDivElement>(null);
+    // A photo that loads after the thread was scrolled keeps it at its newest line (lib/chat-follow-end.ts).
+    const followsEnd = useChatFollowsEnd(activeConv?.id ?? null);
     const pollRef = useRef<number | null>(null);
     const [replyToMessage, setReplyToMessage] = useState<ApiMessage | null>(null);
     const replyToRef = useRef(replyToMessage);
@@ -982,6 +985,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     // that brings no new line leaves a member reading further up where they are.
     const failedHere = pendingHere.filter(l => l.state === 'failed').length;
     useEffect(() => {
+        followsEnd.follow();
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }, [messages.length, pendingHere.length, failedHere]);
 
@@ -1559,7 +1563,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                 onSubmitReason={async (reason) => {
                     const outcome = await reportRequestAndBlock(reportingRequest, identity, reason);
                     requestReported.current = reportingRequest;
-                    if (outcome !== 'reported') throw new Error(requestReportNotSentWords(outcome));
+                    // They are blocked and there is nothing to send again: the card says what became of the report.
+                    if (outcome !== 'reported') return requestReportNotSentWords(outcome);
                 }}
             />
         );
@@ -2997,7 +3002,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
 
                 {/* Messages. The pinned block above leaves it 120 px at the least, whatever the text size; in a room under 120 px
                     (a short window) the thread is the whole room, as it was before the pinned block. */}
-                <div data-testid="chat-thread" style={{
+                <div data-testid="chat-thread" onScroll={followsEnd.onScroll} onLoadCapture={followsEnd.onLoadCapture} style={{
                     flex: 1, minHeight: 'min(120px, 100%)', overflowY: 'auto', padding: '1rem',
                     display: 'flex', flexDirection: 'column', gap: '0.3rem',
                 }}>
@@ -4145,6 +4150,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                     groupId: groupIdKey(openGroup.id), messageId: reportingLine.id, view: openGroup.thread?.views.get(reportingLine.id), reason,
                                 });
                             } catch (e) {
+                                // A network error stays one, for the card's own sentence (lib/reportReasons.ts reportFailureText).
+                                if (e instanceof TypeError) throw e;
                                 // This browser's own sentence in the member's language; the node's words as it sent them.
                                 throw new Error(chatLineWords(e instanceof Error ? e.message : '') || t('Could not reach the node.'));
                             }

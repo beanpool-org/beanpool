@@ -3,7 +3,7 @@ slug: holiday-mode
 title: お休み
 summary: お休みモードは、不在中に提供を非表示にし、新しいリクエストを一時停止します。
 related: my-deals, notifications, credit-line, leaving-or-deleting
-source-hash: b0101b7a6dffbb40
+source-hash: 96038d93d1ff84a4
 ---
 
 ## オンにする
@@ -17,7 +17,7 @@ source-hash: b0101b7a6dffbb40
 - 誰もあなたに新しいリクエストを送信できなくなります。
 - あなた自身も投稿したり取引を開始したりできなくなります。
 - あなたの残高と信用枠はそのまま維持されます。
-- ギフトは引き続き機能し、大きな残高に対する流通手数料も引き続き適用されます。
+- ギフトは引き続き機能し、大きな残高に対する月額手数料も引き続き適用されます。
 
 ## 戻ってきたら
 

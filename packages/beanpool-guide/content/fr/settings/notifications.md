@@ -4,7 +4,7 @@ title: Notifications
 summary: Choisir les alertes reçues sur votre téléphone ou votre navigateur et le moment où les événements vous sont rappelés.
 related: mute, messages, my-deals, events, holiday-mode, the-top-bar, communities
 help: Choisissez les alertes que vous recevez et le moment où les événements vous sont rappelés.
-source-hash: c6705c8c503941e0
+source-hash: 500da2fc28b078f5
 ---
 
 ## Choisir vos alertes

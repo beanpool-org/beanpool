@@ -4,7 +4,7 @@ title: Messages
 summary: Lancer une discussion, envoyer des photos, répondre, réagir, modifier, supprimer, mettre en sourdine et ce qui reste privé.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Vos discussions. Un échange individuel est chiffré de bout en bout. Touchez un échange pour l'ouvrir ou démarrez-en un depuis une annonce ou vos amis.
-source-hash: 09dfbf2ab7785329
+source-hash: 30521e9533523f53
 ---
 
 ## Vos discussions
@@ -23,7 +23,9 @@ Les discussions associées à un groupe, une entreprise ou un événement se tro
 - Sur le téléphone, une discussion contenant un accord qui nécessite votre intervention porte sous le nom la même étiquette que dans l'application web (voir ci-dessous) : **Actions requises (2)**, ou **Débloquer les haricots (2)** lorsque chacun de ces accords concerne des haricots que vous devez débloquer. Une discussion où il ne vous reste qu'un accord terminé à évaluer indique **Avis requis**.
 - Sur le téléphone, si des messages non lus vous attendent dans une autre communauté dont vous êtes membre, une ligne en haut de **Chat** les signale (par exemple « 3 nouveaux messages dans Castlemaine · Changer »). Touchez-la pour basculer vers le **Chat** de cette communauté. Les messages d'une discussion d'événement de cette communauté ne figurent pas dans cette ligne : ils apparaissent sur la ligne propre à l'événement, sous **Groupes**. Le nombre s'affiche aussi sur le volet BeanPool à côté de cette communauté.
 
-Dans l'application web, il s'agit de l'onglet **Chat**. Il regroupe toutes vos discussions, y compris celles des groupes et des événements, avec **Tout**, **Transactions**, **Direct** et **Groupes** en haut, sans recherche ni filtre. Une discussion contenant un accord qui nécessite votre intervention porte une étiquette sous le nom, **Actions requises (2)**, ou **Débloquer les haricots (2)** lorsque chacun de ces accords concerne des haricots que vous devez débloquer. Elle ne compte que les accords dont la prochaine étape vous revient : vos haricots retenus en fiducie, ou une demande sur votre annonce qui attend votre réponse. Un accord pour lequel c'est vous qui recevez le paiement n'y ajoute rien. Une discussion avec un accord terminé que vous n'avez pas évalué indique aussi **Action requise : évaluer votre partenaire**.
+Dans l'application web, il s'agit de l'onglet **Chat**, avec **Messages** et **Groupes** en haut, comme sur le téléphone. **Messages** a une rangée d'outils : **Rechercher**, le bouton de filtre (les mêmes choix que sur le téléphone), **Contacts** (ou **Importer des contacts**) et **Nouveau message**.
+
+Chaque discussion montre l'heure de son dernier message et combien vous n'en avez pas lu. Sous le nom, elle dit quel était le dernier message, comme **📷 Photo**, **🎤 Message vocal** ou **Message** ; les mots eux-mêmes sont dans la discussion. Une discussion contenant un accord qui nécessite votre intervention indique à la place **Actions requises (2)**, ou **Débloquer les haricots (2)** lorsque chacun de ces accords concerne des haricots que vous devez débloquer. Elle ne compte que les accords dont la prochaine étape vous revient : vos haricots retenus en fiducie, ou une demande sur votre annonce qui attend votre réponse. Un accord pour lequel c'est vous qui recevez le paiement n'y ajoute rien. Sans une telle étape, une discussion avec un accord terminé que vous n'avez pas évalué indique **Action requise : évaluer votre partenaire**.
 
 En haut d'une discussion avec une personne, toucher son nom ouvre son profil (la page de l'entreprise s'il s'agit d'une entreprise), sur le téléphone comme sur le web.
 
@@ -38,7 +40,7 @@ Lorsque vous et l'autre personne avez un accord, il est épinglé au-dessus des 
 
 Sur le téléphone, une discussion avec une personne d'une autre communauté que vous avez rejointe sur ce téléphone affiche aussi les accords que vous y avez, dès que cette communauté a répondu à leur sujet. **Débloquer**, **Annuler**, **⭐ Évaluer** et **Arrêter** pour un accord récurrent se font tous dans cette communauté : votre téléphone reste là où il est, et rien n'est envoyé à la communauté où vous vous trouvez. Pour ouvrir l'annonce, ou pour répondre à quelqu'un qui a demandé la vôtre, touchez la carte, ou **Ouvrir** avec le nom de cette communauté : votre téléphone y bascule.
 
-Lorsque vous payez pour un seul accord dans la discussion, il apparaît dans la barre au-dessus des messages au lieu d'une carte : **⚠️ Action nécessaire : débloquez les haricots** avec **Débloquer** et **Annuler** sur le téléphone, **🔒 Dépôt en fiducie** avec **✅ Débloquer les haricots** et **Annuler** dans l'application web. Si vous payez pour plusieurs accords, la barre affiche le plus récent et les cartes affichent les autres.
+Lorsque vous payez pour un seul accord dans la discussion, il apparaît dans la barre au-dessus des messages au lieu d'une carte : **⚠️ Action nécessaire : débloquez les haricots** avec **Débloquer** et **Annuler** sur le téléphone, une ligne comme **🤝 45 haricots en fiducie** avec **✅ Débloquer les haricots** et **Annuler** dans l'application web. Si vous payez pour plusieurs accords, la barre affiche le plus récent et les cartes affichent les autres.
 
 ## Démarrer une discussion
 
@@ -47,7 +49,7 @@ Lorsque vous payez pour un seul accord dans la discussion, il apparaît dans la 
 - Depuis la liste des membres : ouvrez **Chat**, puis **Membres**, et touchez 💬 à côté du nom d'un membre dans **Communauté** ou **Amis**.
 - Depuis une annonce : touchez **Message** suivi du nom de la personne.
 
-Dans l'application web, utilisez **Message** sur son profil, 💬 sur sa ligne sous **Membres**, **✉️ Nouveau message direct**, ou le bouton **💬 Message** sur une publication.
+Dans l'application web, utilisez **Message** sur son profil, 💬 sur sa ligne sous **Chat**, puis **Membres**, le bouton **Nouveau message** dans **Chat** (le crayon), ou le bouton **💬 Message** sur une publication.
 
 ## Envoyer un message
 
@@ -66,14 +68,15 @@ Utilisez-les plutôt que de retaper le message : s'il a bien atteint le serveur 
 
 ## Répondre, réagir, modifier, supprimer
 
-Sur le téléphone, touchez un message. De petits boutons ronds apparaissent à côté :
+Sur le téléphone, touchez un message, ou appuyez longuement dessus. Un menu s'ouvre depuis le bas : la ligne que vous avez choisie, sept émojis, puis ces actions, chacune seulement là où elle s'applique :
 
 - **Répondre** cite le message au-dessus de votre saisie suivante. Touchez la citation dans un message envoyé pour revenir au message source.
-- **Réagir** ouvre sept émojis. Touchez-en un pour l'ajouter, touchez-le à nouveau pour le retirer. Une réaction par personne ; en toucher une autre remplace la précédente. Les réactions s'affichent sous forme de petit badge sous le message.
+- **Les émojis** servent à réagir. Touchez-en un pour l'ajouter, touchez le même à nouveau pour le retirer. Une réaction par personne ; en toucher une autre remplace la précédente. Les réactions s'affichent sous forme de petit badge sous le message.
+- **Copier** met les mots du message dans votre presse-papiers.
 - **Modifier**, sur vos propres messages, pendant 15 minutes après l'envoi. Le message affiche alors la mention **modifié**. Les photos ne peuvent pas être modifiées.
 - **Supprimer**, sur vos propres messages, à tout moment — sans limite de temps. L'application demande une confirmation avec **Supprimer pour tout le monde ?**. Le message affiche ensuite **Ce message a été supprimé** pour vous deux, et personne ne peut plus y réagir ni y répondre.
 
-Les mêmes boutons sont présents dans la discussion d'un groupe. Voir « Groupes ».
+Le même menu se trouve dans la discussion d'un groupe. Voir « Groupes ». Touchez en dehors, ou utilisez le **Retour** de votre téléphone, pour le fermer.
 
 Les deux applications proposent **Répondre**, **Réagir**, **Modifier** et **Supprimer** (dans l'application web, ce sont de petits libellés sur chaque message).
 
@@ -109,7 +112,7 @@ Touchez **⋯** en haut à droite (**⋮** dans la discussion d'un groupe), puis
 
 ## Bloquer quelqu'un depuis une discussion
 
-Touchez son nom en haut de la discussion pour ouvrir son profil (la page de l'entreprise s'il s'agit d'une entreprise), sur le téléphone comme sur le web. Touchez **Bloquer**, puis confirmez : **Bloquer l'utilisateur** dans l'application mobile (**Bloquer** sur la page d'une entreprise), **OK** dans l'application web. Dans l'application web, vous pouvez aussi toucher **Bloquer** en haut de la discussion, puis **OK**. Voir « Bloquer quelqu'un ».
+Touchez son nom en haut de la discussion pour ouvrir son profil (la page de l'entreprise s'il s'agit d'une entreprise), sur le téléphone comme sur le web. Sur le profil d'une personne, **Bloquer** est sous **⋯** (une ancienne application mobile affiche **Bloquer** sur la page). Confirmez ensuite avec **Bloquer**. Une ancienne application mobile dit **Bloquer l'utilisateur**. Dans l'application web, vous pouvez aussi toucher **Bloquer** en haut de la discussion. Voir « Bloquer quelqu'un ».
 
 ## Demandes de message
 

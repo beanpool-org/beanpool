@@ -3,7 +3,7 @@ slug: commons-fund
 title: Les Communs
 summary: Les haricots partagés de votre communauté : d'où ils viennent et comment ils sont utilisés.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: 6d835ebf45fbbe0a
+source-hash: 4fb6c634052c1098
 ---
 
 ## Ce que c'est
@@ -13,7 +13,7 @@ Les **Communs** sont la réserve partagée de haricots de votre communauté. Ils
 Les haricots y affluent depuis :
 
 - les frais de marché de 1,5 % sur chaque échange conclu ;
-- les frais de circulation sur les soldes importants. Voir « Frais de circulation ».
+- les frais mensuels sur les soldes importants. Voir « Frais mensuels ».
 - les membres qui effectuent eux-mêmes un versement, avec **Payer aux Communs** dans l'onglet **Portefeuille** du **Registre**. Un membre qui rembourse une dette envers les Communs saisit le code de remboursement partagé par un administrateur, et le paiement est immédiatement déduit de la dette.
 
 ## Les consulter

@@ -4,12 +4,12 @@ title: Bu topluluk nasıl işler
 summary: Topluluğunuzun kuralları ve ayarları: kimler katılabilir, fasulyeler, kararlar, mesaj istekleri ve güvenlik.
 related: home, joining, rules, messages, what-the-admins-can-see, credit-risk
 help: Bu sayfa topluluğunuzun kartındaki ayarları açıklar: insanlar nasıl katılır, fasulyeler, mesaj istekleri, oylar ve güvenlik kuralları.
-source-hash: 8b5467c14a87ad0d
+source-hash: cb066aff72b2c8d8
 ---
 
 ## Bu topluluk nasıl işler
 
-Her BeanPool topluluğu kendi kurallarını ve ayarlarını seçer. Topluluğunuzun kurallarını istediğiniz zaman Ana Sayfa'da, rakamların altındaki en alttaki kartta **Nasıl çalışır**'a dokunarak ya da **Ayarlar → Bu topluluk nasıl işler** bölümünde kontrol edebilirsiniz.
+Her BeanPool topluluğu kendi kurallarını ve ayarlarını seçer. Topluluğunuzun kurallarını istediğiniz zaman Ana Sayfa'da, rakamların altındaki en alttaki kartta **Bu topluluk nasıl işler** düğmesine dokunarak ya da **Ayarlar → Bu topluluk nasıl işler** bölümünde kontrol edebilirsiniz.
 
 Her kuralın ne anlama geldiği aşağıda.
 
@@ -29,9 +29,9 @@ Bir **Özel ön izleme** etkin olduğunda topluluk hazırlanıyordur. Yalnızca 
 
 Fasulyesi olan bir toplulukta bu sayfa şöyle der: "Burada kredi verenler (sahipler, yöneticiler ve kefiller) bakiyeni ve kredi limitini görebilir ve her bakış kaydedilir." İşaretlenecek bir şey yoktur. Ne gördükleri için "Yöneticilerin görebildikleri" bölümüne, ayrıca "Kredi riski: neye bakar" bölümüne bakın.
 
-## Teyit edilmiş üyeler ve bilinen taban
+## Teyit edilmiş üyelerin kredi limiti
 
-Fasulyenin ve üye teyidinin etkin olduğu topluluklarda **teyit edilmiş üyeler**, bir teklifi yayında tuttukları sürece, kararlaştırılmış bir miktara kadar Fasulye borçlanabilir: bilinen taban. Bu, üyelere ilk günden takasa başlama güveni verir. Sayfa ardından yöneticilerin neye göz kulak olduğunu, topluluğunuzun kendi rakamlarıyla söyler: "Yöneticiler ayrıca kredi limitinin yarısından fazla borçlu olan veya borçta olup 60 gün boyunca satış yapmamış onaylı üyelerin bir listesini de tutar".
+Fasulyenin ve üye teyidinin etkin olduğu topluluklarda **teyit edilmiş üyeler**, kararlaştırılmış sayıda Fasulyelik bir kredi limiti alır; bir Teklif paylaştıktan sonra onu kullanabilirler. Bu, üyelere ilk günden takasa başlama güveni verir. Sayfa ardından yöneticilerin neye göz kulak olduğunu, topluluğunuzun kendi rakamlarıyla söyler: "Yöneticiler ayrıca kredi limitinin yarısından fazla borçlu olan veya borçta olup 60 gün boyunca satış yapmamış onaylı üyelerin bir listesini de tutar".
 
 ## Mesajlar
 

@@ -1930,11 +1930,11 @@
     "other": "அது {n} சொற்கள். அனைத்து 12 சொற்களையும் வரிசைப்படி தட்டச்சு செய்யவும்."
   },
   "The 14 days ran out before a majority said yes.": "பெரும்பான்மையினர் 'ஆம்' என்று சொல்வதற்குள் 14 நாட்கள் முடிந்துவிட்டன.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "7 நாள் சலுகைக் காலம் முடிவடைந்துவிட்டது. இறுதி செய்வது {n} பயறைப் பொதுவுக்கு மாற்றுகிறது, அனைத்துப் பங்களிப்பாளர்களையும் விடுவிக்கிறது மற்றும் {name}-ஐ நிரந்தரமாக மூடுகிறது.",
     "other": "7 நாள் சலுகைக் காலம் முடிவடைந்துவிட்டது. இறுதி செய்வது {n} பயறுகளைப் பொதுவுக்கு மாற்றுகிறது, அனைத்துப் பங்களிப்பாளர்களையும் விடுவிக்கிறது மற்றும் {name}-ஐ நிரந்தரமாக மூடுகிறது."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "7 நாள் சலுகைக் காலம் முடிவடைந்துவிட்டது. இறுதி செய்வது {n} பயறைப் பொதுவுக்கு மாற்றுகிறது, அனைத்துப் பொறுப்பாளர்களையும் விடுவிக்கிறது மற்றும் {name}-ஐ நிரந்தரமாக மூடுகிறது.",
     "other": "7 நாள் சலுகைக் காலம் முடிவடைந்துவிட்டது. இறுதி செய்வது {n} பயறுகளைப் பொதுவுக்கு மாற்றுகிறது, அனைத்துப் பொறுப்பாளர்களையும் விடுவிக்கிறது மற்றும் {name}-ஐ நிரந்தரமாக மூடுகிறது."
   },
@@ -2375,11 +2375,11 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "முடித்துக்கொள்ளும் செயல்முறை நிறைவுற்றது. {amount} 🫘 பொதுவுக்கு மாற்றப்பட்டு, பொறுப்பாளர்கள் விடுவிக்கப்பட்டனர்.",
   "Wind-up initiated. 7-day grace period has begun.": "முடித்துக்கொள்ளும் செயல்முறை தொடங்கப்பட்டது. 7 நாள் சலுகைக் காலம் தொடங்கியுள்ளது.",
   "Winding Up": "முடித்துக்கொள்ளப்படுகிறது",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "முடித்துக்கொள்வது {amount} பயறுகளைப் பொதுவுக்குத் திருப்பி அளிக்கிறது, {n} பங்களிப்பாளரை விடுவிக்கிறது, {name}-ஐ நிரந்தரமாக மூடுகிறது. அடுத்த 7 நாட்களுக்கு எந்தவொரு பங்களிப்பாளரும் இதை நிறுத்தலாம்.",
     "other": "முடித்துக்கொள்வது {amount} பயறுகளைப் பொதுவுக்குத் திருப்பி அளிக்கிறது, {n} பங்களிப்பாளர்களை விடுவிக்கிறது, {name}-ஐ நிரந்தரமாக மூடுகிறது. அடுத்த 7 நாட்களுக்கு எந்தவொரு பங்களிப்பாளரும் இதை நிறுத்தலாம்."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "முடித்துக்கொள்வது {amount} பயறுகளைப் பொதுவுக்குத் திருப்பி அளிக்கிறது, {n} பொறுப்பாளரை விடுவிக்கிறது, {name}-ஐ நிரந்தரமாக மூடுகிறது. அடுத்த 7 நாட்களுக்கு எந்தவொரு பொறுப்பாளரும் இதை நிறுத்தலாம்.",
     "other": "முடித்துக்கொள்வது {amount} பயறுகளைப் பொதுவுக்குத் திருப்பி அளிக்கிறது, {n} பொறுப்பாளர்களை விடுவிக்கிறது, {name}-ஐ நிரந்தரமாக மூடுகிறது. அடுத்த 7 நாட்களுக்கு எந்தவொரு பொறுப்பாளரும் இதை நிறுத்தலாம்."
   },
@@ -4073,7 +4073,10 @@
   "⏸️ PAUSED": "⏸️ இடைநிறுத்தப்பட்டது",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ இந்தச் செய்தி குறியாக்கம் செய்யப்படவில்லை, எனவே இதை யார் எழுதினார் என்பதை BeanPool-ஆல் உறுதிசெய்ய முடியாது. இது காட்டப்படவில்லை.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ குறைந்தது ஒரு சமூகத்தையாவது டிக் செய்யவும், இல்லையெனில் இது இங்கேயே இருக்கும்.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ நீங்கள் இதை {date} அன்று ஏற்றுக்கொண்டீர்கள் · {n} பயறுகள் நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளன",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ நீங்கள் இதை {date} அன்று ஏற்றுக்கொண்டீர்கள் · {n} பயறு நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளது",
+    "other": "✅ நீங்கள் இதை {date} அன்று ஏற்றுக்கொண்டீர்கள் · {n} பயறுகள் நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளன"
+  },
   "✅ You took this up on {date}": "✅ நீங்கள் இதை {date} அன்று ஏற்றுக்கொண்டீர்கள்",
   "✏️ Add a title and start time": "✏️ தலைப்பையும் தொடக்க நேரத்தையும் சேர்க்கவும்",
   "⭐ Review": "⭐ மதிப்பாய்வு",

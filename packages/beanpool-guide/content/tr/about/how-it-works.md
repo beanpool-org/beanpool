@@ -3,7 +3,7 @@ slug: how-it-works
 title: BeanPool nasıl çalışır
 summary: Fasulye, takas, teklifler, ihtiyaçlar ve kredi hakkında sade açıklamalar.
 related: posting, a-deal-step-by-step, credit-line, gifts, circulation-fee, trust-badges
-source-hash: 91bafbe76166fabc
+source-hash: 31cd238b2fd4f6bb
 ---
 
 ## Fasulye
@@ -27,7 +27,7 @@ Fasulyeli bir toplulukta elinizdeki Fasulyeler harcamanız içindir: onlarla bir
 ## Bir takas nasıl işler
 
 - İstediğiniz bir Teklif bulup onu istersiniz ya da biri İhtiyacınızı üstlenir.
-- Takas üzerinde anlaşıldığında alıcının fasulyeleri güvenle tutulur. Takas devam ederken bunları kimse harcayamaz.
+- Takas üzerinde anlaşıldığında alıcının fasulyeleri güvencede tutulur. Takas devam ederken bunları kimse harcayamaz.
 - İş yapılır.
 - Alıcı işin yapıldığını onaylar. Ardından fasulyeler satıcıya geçer.
 
@@ -55,7 +55,7 @@ Kredi limitiniz **güveninizle** büyür:
 - Yıldız değerlendirmeleri önemlidir. İnsanlar sizi değerlendirirse, ortalama puanınız takaslarınızın kazandırdığı güveni ölçeklendirir: 5 yıldız tamamını korur, 1 yıldız %60'ını korur.
 - Herhangi bir kredi limitinin inebileceği en derin nokta sıfırın altında 2.000 fasulyedir. Üyelerini teyit eden bir topluluk daha fazlasına izin verebilir (aşağıya bakın).
 
-## Teklifleriniz kredinizi açar
+## İlk Teklifiniz kredinizi açar
 
 Kredi limitinizin ne kadarını kullanabileceğiniz Tekliflerinize bağlıdır.
 
@@ -81,8 +81,8 @@ Rozet bir takdirdir, daha fazlası değildir. Hiçbir şeyin kilidini açmaz. Ro
 Topluluğunuzun **Ortak** adı verilen ortak bir fasulye havuzu vardır. Ücretler buraya gider. Üyeler nasıl harcanacağına birlikte karar verir.
 
 - **Pazar ücreti:** her pazar ödemesinin %1,5'i Ortak'a gider. Satıcının aldığı miktardan kesilir.
-- **Dolaşım ücreti:** fasulyelerin hareketsiz durması değil, dolaşması amaçlanır. Elinizde tuttuğunuz ilk 200 fasulye her zaman ücretsizdir. Bunun üzerinde, aylık küçük bir ücret Ortak'a gider: 200 ile 500 arasındaki fasulyeler için ayda %1, 500 ile 1.000 arasında %1,5, 1.000 ile 2.000 arasında %2 ve 2.000'in üzerinde %2,5.
-- Sıfırın altındaki bakiyeler asla dolaşım ücreti ödemez. Hediyeler asla ücret ödemez.
+- **Aylık ücret:** fasulyelerin hareketsiz durması değil, dolaşması amaçlanır. Elinizde tuttuğunuz ilk 200 fasulye her zaman ücretsizdir. Bunun üzerinde, küçük bir aylık ücret Ortak'a gider: 200 ile 500 arasındaki fasulyeler için ayda %1, 500 ile 1.000 arasında %1,5, 1.000 ile 2.000 arasında %2 ve 2.000'in üzerinde %2,5.
+- Sıfırın altındaki bakiyeler asla aylık ücret ödemez. Hediyeler asla ücret ödemez.
 
 ## Girişimler ve gruplar
 

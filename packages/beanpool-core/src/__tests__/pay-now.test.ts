@@ -12,8 +12,9 @@ import { TAKE_UP_REFUSALS, TAKE_UP_WORDS, takeUpConfirm, takeUpRefusalText, take
 import { ITEM_BOX_START, itemTakeUpBox, type ItemBoxState } from '../per-item-deal';
 import { EACH, ITEM_TAKE_UP_REFUSALS, itemTakeUpRefusalText, sellerReceives } from '../per-item';
 import { feeOf, formatHundredths } from '../hundredths';
+import { beansAmount } from '../money-words';
 import { MONEY_RESEND_HOURS } from '../money-retry';
-import { t } from '../words';
+import { t, tn } from '../words';
 
 const c = (beans: number) => Math.round(beans * 100);
 const ON = { payNow: true };
@@ -82,7 +83,7 @@ describe('the sheet\'s one sentence: figures from the fee function, never re-der
         expect(total).toBe(c(price) * n);
         const fee = feeOf(total), net = sellerReceives(total);
         expect(net + fee).toBe(total);
-        expect(payNowSentence(box.send, 'Alice')).toBe(t(PAY_NOW_WORDS.sheet, { seller: 'Alice', net: formatHundredths(net), fee: formatHundredths(fee) }));
+        expect(payNowSentence(box.send, 'Alice')).toBe(tn(fee / 100, PAY_NOW_WORDS.sheet.one, PAY_NOW_WORDS.sheet.other, { seller: 'Alice', net: beansAmount(net), fee: formatHundredths(fee) }));
     });
 
     it('the price for all: the figures of the lot\'s own total', () => {
@@ -101,7 +102,7 @@ describe('the sheet\'s one sentence: figures from the fee function, never re-der
     it('Beans as a word, never a sign; no cash word in any line (§5.6)', () => {
         const lines = [
             payNowSentence({ hours: 2, itemOption: 'each', expect_c: c(40) }, 'Alice')!, payNowLostLine('Alice'), payNowAgedLine('Alice'),
-            ...Object.values(PAY_NOW_WORDS).map((w) => t(w)),
+            ...Object.values(PAY_NOW_WORDS).flatMap((w) => (typeof w === 'string' ? [t(w)] : [t(w.one), t(w.other)])),
         ];
         for (const line of lines) {
             expect(line).not.toMatch(/[$€£¥Ʀ]|\bcash\b|\bdollars?\b|\bmoney\b/i);

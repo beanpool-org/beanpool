@@ -3441,11 +3441,11 @@
     "other": "സീസണിലേക്ക് താൽക്കാലികമായി നിർത്തി. ക്രെഡിറ്റ് {n} പയറിൽ സൂക്ഷിച്ചിരിക്കുന്നു."
   },
   "Listings are paused and cannot be bought right now.": "ലിസ്റ്റിംഗുകൾ താൽക്കാലികമായി നിർത്തിയിരിക്കുന്നു, ഇപ്പോൾ വാങ്ങാൻ കഴിയില്ല.",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "നിർത്തലാക്കൽ {amount} പയർ കോമൺസിലേക്ക് തിരികെ നൽകുകയും, {n} സഹകാരിയെ സ്വതന്ത്രമാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു. അടുത്ത 7 ദിവസത്തേക്ക് ഏത് സഹകാരിക്കും ഇത് നിർത്താനാകും.",
     "other": "നിർത്തലാക്കൽ {amount} പയർ കോമൺസിലേക്ക് തിരികെ നൽകുകയും, {n} സഹകാരികളെ സ്വതന്ത്രമാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു. അടുത്ത 7 ദിവസത്തേക്ക് ഏത് സഹകാരിക്കും ഇത് നിർത്താനാകും."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "നിർത്തലാക്കൽ {amount} പയർ കോമൺസിലേക്ക് തിരികെ നൽകുകയും, {n} സൂക്ഷിപ്പുകാരനെ സ്വതന്ത്രമാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു. അടുത്ത 7 ദിവസത്തേക്ക് ഏത് സൂക്ഷിപ്പുകാരനും ഇത് നിർത്താനാകും.",
     "other": "നിർത്തലാക്കൽ {amount} പയർ കോമൺസിലേക്ക് തിരികെ നൽകുകയും, {n} സൂക്ഷിപ്പുകാരെ സ്വതന്ത്രമാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു. അടുത്ത 7 ദിവസത്തേക്ക് ഏത് സൂക്ഷിപ്പുകാരനും ഇത് നിർത്താനാകും."
   },
@@ -3453,11 +3453,11 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "കമ്മിയിലായ സംരംഭം ({amount} 🫘) നിർത്തലാക്കാൻ കഴിയില്ല. കടം ആദ്യം തീർപ്പാക്കുകയോ എഴുതിത്തള്ളുകയോ വേണം.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "നിർത്തലാക്കൽ റദ്ദാക്കുന്നത് {name}-നെ ഉടനടി സജീവ നിലയിലേക്ക് പുനഃസ്ഥാപിക്കുന്നു. സഹകാരികൾ സ്ഥാനത്ത് തുടരുകയും ലിസ്റ്റിംഗുകൾ പുനരാരംഭിക്കുകയും ചെയ്യാം.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "നിർത്തലാക്കൽ റദ്ദാക്കുന്നത് {name}-നെ ഉടനടി സജീവ നിലയിലേക്ക് പുനഃസ്ഥാപിക്കുന്നു. സൂക്ഷിപ്പുകാർ സ്ഥാനത്ത് തുടരുകയും ലിസ്റ്റിംഗുകൾ പുനരാരംഭിക്കുകയും ചെയ്യാം.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് കഴിഞ്ഞു. പൂർത്തിയാക്കുമ്പോൾ {n} പയർ കോമൺസിലേക്ക് മാറ്റുകയും, എല്ലാ സഹകാരികളെയും ഒഴിവാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു.",
     "other": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് കഴിഞ്ഞു. പൂർത്തിയാക്കുമ്പോൾ {n} പയർ കോമൺസിലേക്ക് മാറ്റുകയും, എല്ലാ സഹകാരികളെയും ഒഴിവാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് കഴിഞ്ഞു. പൂർത്തിയാക്കുമ്പോൾ {n} പയർ കോമൺസിലേക്ക് മാറ്റുകയും, എല്ലാ സൂക്ഷിപ്പുകാരെയും ഒഴിവാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു.",
     "other": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് കഴിഞ്ഞു. പൂർത്തിയാക്കുമ്പോൾ {n} പയർ കോമൺസിലേക്ക് മാറ്റുകയും, എല്ലാ സൂക്ഷിപ്പുകാരെയും ഒഴിവാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു."
   },
@@ -6110,7 +6110,10 @@
   "{zone} (chosen)": "{zone} (തിരഞ്ഞെടുത്തത്)",
   "…more\u0004shows the rest of a long message": "…കൂടുതൽ",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ പയർ ഓഫ് ചെയ്തിരിക്കുന്നതിനാൽ നിങ്ങൾക്ക് ഇവിടെ ഒരു വ്യാപാരം പൂർത്തിയാക്കാൻ കഴിയില്ല, അതിനാൽ നിർദ്ദേശിക്കാനും കഴിയില്ല. നോഡ് അഡ്മിൻമാർക്ക് കഴിയും.",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ നിങ്ങൾ ഇത് {date}ന് ഏറ്റെടുത്തു · {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "one": "✅ നിങ്ങൾ ഇത് {date}ന് ഏറ്റെടുത്തു · {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു",
+    "other": "✅ നിങ്ങൾ ഇത് {date}ന് ഏറ്റെടുത്തു · {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു"
+  },
   "✅ You took this up on {date}": "✅ നിങ്ങൾ ഇത് {date}ന് ഏറ്റെടുത്തു",
   "👥 Your community's admins": "👥 നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ അഡ്മിൻമാർ",
   "💻 Scan from a browser": "💻 ബ്രൗസറിൽ നിന്ന് സ്കാൻ ചെയ്യുക",

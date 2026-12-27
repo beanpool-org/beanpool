@@ -3312,20 +3312,20 @@
     "other": "已因應季節暫停。信用額度凍結在 {n} 顆豆子。"
   },
   "Listings are paused and cannot be bought right now.": "刊登項目已暫停，目前無法購買。",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "清算會將 {amount} 顆豆子歸還公共板塊，解除 {n} 位協作者的身分，並永久關閉 {name}。在接下來的 7 天內，任何協作者皆可終止此程序。"
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "other": "清算會將 {amount} 顆豆子歸還公共板塊，解除 {n} 位管理人的身分，並永久關閉 {name}。在接下來的 7 天內，任何管理人皆可終止此程序。"
   },
   "Cannot wind up a project in deficit ({amount} 🫘). Debt must be resolved or written off first.": "無法清算處於赤字的專案（{amount} 🫘）。必須先清償或打銷債務。",
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "無法清算處於赤字的事業（{amount} 🫘）。必須先清償或打銷債務。",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "取消清算會立即將 {name} 恢復為活躍狀態。協作者身分維持不變，刊登項目亦可恢復。",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "取消清算會立即將 {name} 恢復為活躍狀態。管理人身分維持不變，刊登項目亦可恢復。",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "other": "7 天寬限期已過。完成清算會將 {n} 顆豆子劃轉至公共板塊，解除所有協作者身分，並永久關閉 {name}。"
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "other": "7 天寬限期已過。完成清算會將 {n} 顆豆子劃轉至公共板塊，解除所有管理人身分，並永久關閉 {name}。"
   },
   "Project closed permanently.": "專案已永久關閉。",
@@ -5898,7 +5898,9 @@
   "{zone} (chosen)": "{zone}（已選擇）",
   "…more\u0004shows the rest of a long message": "…更多",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ 豆子關閉後，你在這裡無法完成交易，所以也無法提出提案。伺服器管理員可以。",
-  "✅ You took this up on {date} · {n} Beans held in trust": "✅ 你在 {date} 承接了這一筆 · {n} 顆豆子代管中",
+  "✅ You took this up on {date} · {n} Bean held in trust|✅ You took this up on {date} · {n} Beans held in trust": {
+    "other": "✅ 你在 {date} 承接了這一筆 · {n} 顆豆子代管中"
+  },
   "✅ You took this up on {date}": "✅ 你在 {date} 承接了這一筆",
   "👥 Your community's admins": "👥 你社群的管理員",
   "💻 Scan from a browser": "💻 從瀏覽器掃描",

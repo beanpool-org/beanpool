@@ -3,7 +3,7 @@ slug: communities
 title: Mais de uma comunidade
 summary: Participe de várias comunidades com uma só conta, alterne entre elas, acompanhe sua comunidade para um novo endereço e veja o que a comunidade global mostra.
 related: joining, finding-a-community, your-area, leaving-or-deleting, your-12-words, faq, the-top-bar, notifications
-source-hash: bd64e66d11c821a8
+source-hash: 3f9d22bbaf26b5ac
 ---
 
 ## Uma conta, várias comunidades
@@ -103,7 +103,7 @@ Uma comunidade pode responder em mais de um endereço, e os proprietários dela 
 
 Nenhuma das duas opções exclui sua conta lá, e suas outras comunidades não são afetadas.
 
-Para excluir sua conta em uma comunidade, abra-a e use **Excluir conta permanentemente** em Configurações. O celular mantém sua chave para as suas outras comunidades. Veja "Sair ou excluir sua conta".
+Para excluir sua conta em uma comunidade, abra-a e use **Excluir minha conta** em Configurações. O celular mantém sua chave para as suas outras comunidades. Veja "Sair ou excluir sua conta".
 
 ## Como visitante
 

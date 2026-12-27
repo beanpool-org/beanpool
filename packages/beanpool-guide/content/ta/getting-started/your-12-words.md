@@ -3,7 +3,7 @@ slug: your-12-words
 title: உங்கள் 12 சொற்கள்
 summary: 12 சொற்கள் உங்கள் கணக்கின் திறவுகோல். அவை ஏன் முக்கியம், எங்கு காண்பது, எவ்வாறு பாதுகாப்பது மற்றும் இரண்டாவது வழியாக உள்நுழைவைச் சேர்ப்பது.
 related: recovery, joining, communities, faq
-source-hash: 3128703acde3849f
+source-hash: ecc6f7737daaccbe
 ---
 
 ## அவை ஏன் முக்கியம்

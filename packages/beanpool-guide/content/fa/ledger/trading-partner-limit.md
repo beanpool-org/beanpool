@@ -3,7 +3,7 @@ slug: trading-partner-limit
 title: سقف ۵۰۰ لوبیا برای هر شریک
 summary: چرا معامله با افراد متعدد بیش از معامله زیاد با یک نفر اعتماد می‌سازد.
 related: credit-line, trust-badges, decisions, how-it-works
-source-hash: 832590eb930c9b0a
+source-hash: b11e8bdc6a07da9f
 ---
 
 ## چه چیزی را محدود می‌کند

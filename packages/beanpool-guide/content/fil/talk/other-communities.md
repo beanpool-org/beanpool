@@ -4,7 +4,7 @@ title: Mga tao mula sa ibang komunidad
 summary: Magmensahe sa isang taong kabilang sa ibang komunidad. Ang address card mo, ang mga switch na nagbibigay-daan sa mga tao na maabot ka, ang paghahanap sa isang tao sa eksaktong pangalan niya, at kung ano ang iniingatan ng bawat komunidad.
 related: messages, contacts, blocking, privacy, communities
 help: Ipakita ang address card mo, o hanapin ang tao sa eksaktong pangalan niya kung pumayag siya. Hiling ang una niyang mensahe: ikaw ang pipili kung tatanggapin.
-source-hash: 56dd1696cf5d1a1e
+source-hash: f694e2768b1b6114
 ---
 
 ## Ano ito
@@ -18,7 +18,7 @@ Gumagana lamang ito kung parehong tumatanggap ang dalawang komunidad ng mensahe 
 Ang address card mo ay isang QR code at isang link na may pangalan mo at komunidad mo. Sinumang pagpakitaan mo nito ay maaaring magpadala sa iyo ng isang hiling na magmensahe mula sa sarili niyang komunidad.
 
 - **Sa telepono:** buksan ang **Mga Setting**, pagkatapos ay **Ang address card ko**. I-tap ang **Ipakita ang card ko**, pagkatapos ay ipakita ang code, o i-tap ang **Ibahagi ang card ko** para ipadala ang link.
-- **Sa web app:** buksan ang **Usapan**, pagkatapos ay **✉️ Bagong DM**, pagkatapos ay **🌐 Isang tao sa ibang komunidad**. I-tap ang **Ipakita ang card ko**, pagkatapos ay **Kopyahin ang link** o **Ibahagi ang card ko**.
+- **Sa web app:** buksan ang **Usapan**, pagkatapos ay **Bagong mensahe** (ang lapis), pagkatapos ay **🌐 Isang tao sa ibang komunidad**. I-tap ang **Ipakita ang card ko**, pagkatapos ay **Kopyahin ang link** o **Ibahagi ang card ko**.
 
 Sa ilalim ng card ay may switch: **Maaari akong padalhan ng hiling na magmensahe sa teleponong ito ng mga tao mula sa ibang komunidad** (sa web app, **sa browser na ito**). May sariling switch ang bawat telepono o browser na ginagamit mo. Kapag naka-off ito, walang sinuman sa ibang komunidad ang makakaabot sa iyo roon.
 
@@ -32,7 +32,7 @@ Pagkatapos, ang taong nasa ibang komunidad na nagta-type ng eksaktong pangalan m
 
 Kung nasa iyong mga contact sila, hindi mo kailangan ng card: sa **Mga contact**, i-tap ang **Mensahe** sa tabi ng kanilang pangalan. Bubukas ang chat na mayroon ka sa kanila, o, kung wala kayong parehong komunidad, isang bagong chat sa pagitan ng mga komunidad. Sa ilalim ng iyong unang mensahe, sinasabi nito ang **Makikita nila ito kung tumatanggap sila ng mensahe mula sa ibang komunidad.**
 
-Kung hindi, sa **Usapan**, buksan ang **Bagong Mensahe** (ang button na lapis; sa web app, **✉️ Bagong DM**), pagkatapos ay **Isang tao sa ibang komunidad**.
+Kung hindi, sa **Usapan**, buksan ang **Bagong Mensahe** (ang button na lapis), pagkatapos ay **Isang tao sa ibang komunidad**.
 
 - **Ang card niya:** i-tap ang **I-scan ang card** at itutok ang camera sa QR code ng card niya, o i-paste ang link na ipinadala niya sa ilalim ng **I-paste ang link ng card**, pagkatapos ay i-tap ang **Basahin ang card**. Sa web app, lumalabas lamang ang **I-scan ang card** kung kaya ng browser na basahin ang QR code.
 - **Ang pangalan niya:** sa ilalim ng **Isang tao sa ibang komunidad**, i-type ang **Address ng komunidad nila**, pagkatapos ay **Eksaktong pangalan nila**, at i-tap ang **Hanapin**. Ang mga pumayag lamang ang mahahanap.

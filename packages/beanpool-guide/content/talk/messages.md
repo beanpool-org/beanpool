@@ -39,7 +39,7 @@ When you and the other person have a deal, it is pinned above the messages, on t
 
 On the phone, a chat with someone in another community you have joined on it shows the deals you have there too, once that community has answered about them. **Release**, **Cancel**, **⭐ Review** and a standing deal's **Stop** all happen in that community: your phone stays where it is, and nothing is sent to the community you are in. To open the listing, or to answer someone who has asked for yours, tap the card, or **Open** with that community's name on it: your phone switches there.
 
-When you are paying for just one deal in the chat, it is in the bar above the messages instead of a card: **⚠️ Action needed: release the Beans** with **Release** and **Cancel** on the phone, **🔒 Trust Hold** with **✅ Release Beans** and **Cancel** in the web app. If you are paying for several, the bar has the newest and the cards have the rest.
+When you are paying for just one deal in the chat, it is in the bar above the messages instead of a card: **⚠️ Action needed: release the Beans** with **Release** and **Cancel** on the phone, a line such as **🤝 45 Beans held in trust** with **✅ Release Beans** and **Cancel** in the web app. If you are paying for several, the bar has the newest and the cards have the rest.
 
 ## Starting a chat
 
@@ -48,7 +48,7 @@ When you are paying for just one deal in the chat, it is in the bar above the me
 - From the members list: **Chat**, then **People**, and tap 💬 next to a member's name in **Community** or **Friends**.
 - From a post: tap **Message** and the person's name.
 
-In the web app, use **Message** on their profile, 💬 on their row under **People**, the **New message** button in **Chat** (the pencil), or the **💬 Message** button on a post.
+In the web app, use **Message** on their profile, 💬 on their row under **Chat**, then **People**, the **New message** button in **Chat** (the pencil), or the **💬 Message** button on a post.
 
 ## Sending
 
@@ -111,7 +111,7 @@ Tap **⋯** at the top right (**⋮** in a group's chat), then **Mute notificati
 
 ## Blocking someone from a chat
 
-Tap their name at the top of the chat to open their profile (an enterprise's page for an enterprise), on the phone and the web. Tap **Block**, then confirm: **Block User** in the phone app (**Block** on an enterprise's page), **OK** in the web app. In the web app you can also tap **Block** at the top of the chat, then **OK**. See "Blocking someone".
+Tap their name at the top of the chat to open their profile (an enterprise's page for an enterprise), on the phone and the web. On a person's profile, **Block** is under **⋯** (an older phone app shows **Block** on the page). Then confirm with **Block**. An older phone app says **Block User**. In the web app you can also tap **Block** at the top of the chat. See "Blocking someone".
 
 ## Message requests
 

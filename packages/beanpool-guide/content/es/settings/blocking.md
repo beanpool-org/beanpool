@@ -4,16 +4,16 @@ title: Bloquear a alguien
 summary: Oculta las publicaciones y mensajes de alguien para no verlos, y reviértelo cuando quieras.
 related: reporting, messages, privacy, getting-help
 help: Personas que has bloqueado. Sus publicaciones y mensajes quedan ocultos; desbloquea a alguien aquí.
-source-hash: d1dac7cc33d37214
+source-hash: 4ba520b93dec17a1
 ---
 
 ## Cómo bloquear
 
-- En su perfil: toca **Bloquear**, o **Bloquear** y su nombre más abajo.
-- En una de sus publicaciones (app del teléfono): toca **Bloquear usuario**. Una publicación en la app web no tiene botón de bloqueo.
-- Desde un chat: toca su nombre en la parte superior para abrir su perfil (la página del emprendimiento, si es un emprendimiento), en el teléfono y en la web, luego **Bloquear**. En la app web, un chat con una persona también tiene **Bloquear** en la parte superior.
+- En su perfil: toca **⋯** (**Más opciones**), luego **Bloquear** y su nombre. En una app de teléfono antigua, toca **Bloquear**, o **Bloquear** y su nombre más abajo.
+- En una de sus publicaciones o eventos: toca **Bloquear** y su nombre al pie. Una app de teléfono antigua tiene **Bloquear usuario** en una publicación, y no tiene bloqueo en un evento.
+- Desde un chat: toca su nombre en la parte superior para abrir su perfil (la página del emprendimiento, si es un emprendimiento), en el teléfono y en la web, y bloquéale allí. En la app web, un chat con una persona también tiene **Bloquear** en la parte superior.
 
-En la app del teléfono, confirma con **Bloquear usuario** (**Bloquear** en la página de un emprendimiento). En la app web, tu navegador te pide confirmar: toca **Aceptar**.
+Un cuadro te pide confirmar: toca **Bloquear**. Tiene una casilla, **También denunciar a … ante los moderadores**, que está desmarcada hasta que la tocas. Con la casilla marcada, elige un motivo, y el botón dice **Bloquear y denunciar**. En una app de teléfono antigua, confirma con **Bloquear usuario** (**Bloquear** en la página de un emprendimiento).
 
 ## Qué hace
 
@@ -22,7 +22,7 @@ En la app del teléfono, confirma con **Bloquear usuario** (**Bloquear** en la p
 - Desaparece de tus chats y de la lista de Personas, y no pueden enviarse mensajes entre sí. En la app del teléfono, alguien que habías añadido sigue apareciendo en tu pestaña **Amigos**: consulta "Qué no hace" más abajo. La app web los oculta de todas las listas.
 - Sus publicaciones del Pulso siguen apareciendo. En el teléfono, sus pines en el Mapa también siguen mostrándose. El Mapa de la app web los oculta.
 - En tu Registro, los frijoles procedentes de esa persona muestran "Frijoles de un miembro que bloqueaste" en lugar de cualquier nota que haya enviado.
-- Se envía un reporte a los moderadores de tu comunidad, quienes pueden investigar el caso.
+- Bloquear no acusa a nadie: no se envía ningún reporte a menos que lo pidas. Una app de teléfono antigua es distinta: bloquear allí también envía un reporte a los moderadores de tu comunidad.
 
 ## Qué hace tu comunidad al respecto
 
@@ -58,6 +58,7 @@ Si el servidor de tu comunidad es demasiado antiguo para guardar bloqueos, un bl
 - En la app del teléfono, si reinstalas la app o usas otro teléfono, tu comunidad sigue guardando tus bloqueos, así que sus mensajes siguen sin llegarte. La app del teléfono no recupera tu lista: vuelve a bloquearlos allí para ocultar sus publicaciones.
 - En la app web, tu comunidad guarda tus bloqueos con tu cuenta. Inicia sesión en cualquier navegador y volverán a estar activos. Cerrar sesión no deja nada sobre ellos en esa computadora. Consulta "BeanPool en el navegador".
 - Las personas que gestionan el servidor de tu comunidad pueden ver a quién bloqueaste, en cualquiera de las dos apps, del mismo modo que pueden ver los reportes.
+- Los moderadores de tu comunidad ven cuántos miembros han bloqueado a alguien, no quiénes. Cuando varios miembros bloquean a la misma persona en un mes, a los propietarios y administradores se les dice ese número. En una comunidad pequeña, un número puede ser fácil de adivinar.
 - Un bloqueo hecho en la app del teléfono también se muestra en la app web. Un bloqueo hecho en la app web no se muestra en la app del teléfono, pero tu comunidad lo guarda, así que sus mensajes no te llegan en ninguna de las dos. La app del teléfono también lo lee: no muestra ninguna solicitud de mensaje de esa persona, en ninguna comunidad del teléfono, y nunca acepta una por ti.
 - Un bloqueo hecho en la app web solo vale en esa comunidad. Para bloquear a alguien en todas tus comunidades, bloquea a esa persona en la app del teléfono.
 - Si desbloqueas en la app web a alguien que bloqueaste en la app del teléfono, desbloquea a esa persona también en la app del teléfono. El teléfono guarda su propia lista y la sigue ocultando.

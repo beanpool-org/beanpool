@@ -3,7 +3,7 @@ slug: communities
 title: Plusieurs communautés
 summary: Appartenir à plusieurs communautés avec un seul compte, basculer entre elles, suivre votre communauté vers une nouvelle adresse et voir ce que montre la communauté globale.
 related: joining, finding-a-community, your-area, leaving-or-deleting, your-12-words, faq, the-top-bar, notifications
-source-hash: bd64e66d11c821a8
+source-hash: 3f9d22bbaf26b5ac
 ---
 
 ## Un compte, plusieurs communautés
@@ -103,7 +103,7 @@ Une communauté peut répondre à plus d'une adresse, et ses propriétaires choi
 
 Aucune de ces actions ne supprime votre compte là-bas, et vos autres communautés ne sont pas touchées.
 
-Pour supprimer votre compte dans une communauté donnée, ouvrez-la et utilisez **Supprimer définitivement le compte** dans les Paramètres. Le téléphone conserve votre clé pour vos autres communautés. Voir « Quitter ou supprimer le compte ».
+Pour supprimer votre compte dans une communauté donnée, ouvrez-la et utilisez **Supprimer mon compte** dans les Paramètres. Le téléphone conserve votre clé pour vos autres communautés. Voir « Quitter ou supprimer le compte ».
 
 ## Visiter en mode invité
 

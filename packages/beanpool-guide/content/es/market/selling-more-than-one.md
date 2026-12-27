@@ -3,7 +3,7 @@ slug: selling-more-than-one
 title: Vender más de uno
 summary: Pon a una Oferta un precio por unidad, di cuántos tienes y añade un precio por todos. Cómo elige una cantidad quien compra y cómo cambia la cuenta cuando los tratos empiezan, terminan o se cancelan.
 related: posting, a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, browsing-the-market
-source-hash: 4f612d292f73d833
+source-hash: c1b21439cee09436
 ---
 
 ## Cuándo usarlo
@@ -32,7 +32,7 @@ Una línea bajo el último cuadro te dice cómo vas:
 - Un buen precio, menor que de uno en uno o igual: **Los 20 por 5,500 frijoles. De uno en uno suman 6,000.**
 - Más que comprarlos de uno en uno: **De uno en uno, 20 suman 6,000 frijoles. Un precio por todos no puede ser mayor.** La publicación se rechaza hasta que lo bajes.
 
-Debajo del precio, la app muestra lo que recibes después de la comisión de mercado del 1.5%, por uno y por todos: **El 1.5% va a la comunidad. Recibes 295.50 frijoles por cada uno, o 5,417.50 frijoles por todos.** Una publicación gratuita no tiene precio por todos, y un precio por todos es para 2 o más artículos.
+Debajo del precio, la app muestra lo que recibes después de la comisión de mercado del 1.5%, por uno y por todos: **Tras la cuota de mercado del 1.5% recibes 295.50 frijoles por cada uno, o 5,417.50 frijoles por todos.** Una app de teléfono antigua dice lo mismo con otras palabras. Una publicación gratuita no tiene precio por todos, y un precio por todos es para 2 o más artículos.
 
 Si ya habías escrito el precio completo como **Total** y luego eliges **Unidad**, esa cifra pasa al cuadro de todos, y el cuadro de uno queda vacío para que lo completes.
 
@@ -40,7 +40,7 @@ El resto del formulario es como en cualquier Oferta: al menos una foto, etiqueta
 
 ## Lo que ven quienes compran
 
-En una tarjeta, la línea dice **300 frijoles c/u · quedan 20 · o todos por 5,500**. En una tarjeta pequeña, el precio aparece al final de la fila como **300 🫘 c/u**, con **Quedan 20 · o todos por 5,500 🫘** bajo el título, y un mosaico muestra **QUEDAN 20**. Uno gratuito dice **Gratis** con **Quedan 20** debajo. En la propia publicación, el cuadro de precio muestra el precio por uno, cuántos quedan y **o los 20 por 5,500 frijoles**.
+En una tarjeta, la línea dice **300 frijoles c/u · quedan 20 · o todos por 5,500**. En una tarjeta pequeña, el precio aparece al final de la fila como **300 frijoles cada uno**, con **Quedan 20 · o todos por 5,500 frijoles** bajo el título (una app de teléfono antigua dibuja un frijol en lugar de la palabra), y un mosaico muestra **QUEDAN 20**. Uno gratuito dice **Gratis** con **Quedan 20** debajo. En la propia publicación, el cuadro de precio muestra el precio por uno, cuántos quedan y **o los 20 por 5,500 frijoles**.
 
 El precio por todos es para exactamente esa cantidad. Solo se muestra mientras siguen todos disponibles:
 
@@ -57,7 +57,7 @@ Abre la Oferta y toca **🤝 Aceptar Oferta**. Un cuadro pregunta **¿Cuántos q
 - **Elige cuántos:** usa **−** y **+**, o escribe el número. Es un número entero de 1 hasta los que quedan, y el cuadro muestra el precio por uno y cuántos quedan.
 - **Los 20 por 5,500 frijoles:** se muestra solo mientras el precio por todos está disponible, con cuánto menos es que de uno en uno (nada más cuando es el mismo precio). Al subir hasta los 20 se elige esta opción por ti, así que nadie paga 6,000 cuando se ofrecen por 5,500.
 
-Bajo las opciones, el cuadro muestra lo que pagarás y qué pasa con eso: **3 × 300 = 900 frijoles**, luego **900 frijoles pasan a custodia ahora. Rob recibe 886.50 cuando los liberes (el 1.5% va a la comunidad).** Por todos: **Los 20 por 5,500 frijoles**, y **5,500 frijoles pasan a custodia ahora. Rob recibe 5,417.50 cuando los liberes (el 1.5% va a la comunidad).**
+Bajo las opciones, el cuadro muestra lo que pagarás y qué pasa con eso: **3 × 300 = 900 frijoles**, luego **900 frijoles quedan ahora en custodia. Rob recibe 886.50 cuando los liberes. La cuota de mercado del 1.5% va a los Bienes comunes.** Por todos: **Los 20 por 5,500 frijoles**, y **5,500 frijoles quedan ahora en custodia. Rob recibe 5,417.50 cuando los liberes. La cuota de mercado del 1.5% va a los Bienes comunes.** Una app de teléfono antigua dice lo mismo con otras palabras.
 
 Toca **Confirmar**. Se retienen en custodia exactamente los frijoles que se muestran y, en el mismo paso, esos artículos salen del recuento, para que nadie más pueda tomarlos. No hay que esperar a que quien vende diga que sí, ni forma de preguntar primero y acordar después. Como con cualquier Oferta, puedes tener un trato a la vez en la misma publicación.
 

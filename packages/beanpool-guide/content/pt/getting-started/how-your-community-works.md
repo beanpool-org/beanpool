@@ -4,12 +4,12 @@ title: Como esta comunidade funciona
 summary: As regras e configurações da sua comunidade: quem pode entrar, feijões, decisões, pedidos de mensagem e segurança.
 related: home, joining, rules, messages, what-the-admins-can-see, credit-risk
 help: Esta página explica as configurações no cartão da sua comunidade: como as pessoas entram, feijões, pedidos de mensagem, votações e regras de segurança.
-source-hash: 8b5467c14a87ad0d
+source-hash: cb066aff72b2c8d8
 ---
 
 ## Como esta comunidade funciona
 
-Cada comunidade do BeanPool escolhe as próprias regras e configurações. Você pode conferir as regras da sua comunidade a qualquer momento no Início, no cartão de baixo, sob os números, tocando em **Como funciona**, ou em **Configurações → Como esta comunidade funciona**.
+Cada comunidade do BeanPool escolhe as próprias regras e configurações. Você pode conferir as regras da sua comunidade a qualquer momento no Início, no cartão de baixo, sob os números, tocando em **Como esta comunidade funciona**, ou em **Configurações → Como esta comunidade funciona**.
 
 Veja o que cada regra significa.
 
@@ -29,9 +29,9 @@ Quando uma **Pré-visualização privada** está ativa, a comunidade está se pr
 
 Em uma comunidade com feijões, esta página diz: "Quem dá crédito aqui (os proprietários, administradores e quem dá aval) pode ver seu saldo e sua linha de crédito, e cada consulta fica registrada." Não há nada para marcar. Consulte "O que administradores veem" para saber o que eles veem, e "Risco de crédito: no que se baseia".
 
-## Membros confirmados e o piso conhecido
+## A linha de crédito dos membros confirmados
 
-Em comunidades onde os feijões e a confirmação de membros estão ativos, **membros confirmados** podem dever até um valor combinado de feijões, o piso conhecido, enquanto mantêm uma oferta anunciada. Isso dá aos membros confiança para começar a trocar desde o primeiro dia. A página então diz o que os administradores acompanham: "Os administradores também mantêm uma lista de membros confirmados que devem mais da metade da linha de crédito, ou que estão negativos e não fizeram nenhuma venda em 60 dias", com os números da sua própria comunidade.
+Em comunidades onde os feijões e a confirmação de membros estão ativos, **membros confirmados** recebem uma linha de crédito de um número combinado de feijões, que podem usar depois de terem compartilhado uma Oferta. Isso dá aos membros confiança para começar a trocar desde o primeiro dia. A página então diz o que os administradores acompanham: "Os administradores também mantêm uma lista de membros confirmados que devem mais da metade da linha de crédito, ou que estão negativos e não fizeram nenhuma venda em 60 dias", com os números da sua própria comunidade.
 
 ## Mensagens
 

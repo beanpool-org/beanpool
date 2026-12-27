@@ -4,7 +4,7 @@ title: Trang chủ
 summary: Trang chủ là gì, các thẻ hiển thị trên điện thoại và web, cách thêm, di chuyển hoặc xóa thẻ, chọn sở thích và quyền riêng tư khi đăng xuất.
 related: the-top-bar, browsing-the-market, your-profile, finding-a-community, beans-and-the-global-community
 help: Đây là Trang chủ: vài thẻ về việc cần bạn và những gì đang diễn ra gần đây. Thêm thẻ ở dưới cùng, hoặc giữ một thẻ để sắp xếp.
-source-hash: d9a071406c49491b
+source-hash: 42e8c1653fefc5f6
 ---
 
 ## Trang chủ là gì
@@ -154,7 +154,7 @@ Trên trang web của cộng đồng toàn cầu, trước khi bạn tham gia ho
 
 ## Quyền riêng tư và đăng xuất
 
-- Khi bạn đăng xuất khỏi một thiết bị (trong ứng dụng web là **Đăng xuất (chỉ thiết bị này)**, cũng có nhãn là **Chỉ xóa khỏi thiết bị này**), các bản sao của Trang chủ mà thiết bị đó đã lưu sẽ bị xóa khỏi thiết bị: phản hồi gần nhất của nó, bố cục của bạn và các dấu sao của bạn. Trong ứng dụng web, **Force Clear & Re-Sync** và việc xóa tài khoản của bạn cũng sẽ xóa các bản sao tương tự.
+- Khi bạn đăng xuất khỏi một điện thoại hoặc trình duyệt (**Sign out of this phone** hoặc **Sign out of this browser**, trong Cài đặt), các bản sao của Trang chủ mà nó đã lưu sẽ bị xóa khỏi nó: phản hồi gần nhất của nó, bố cục của bạn và các dấu sao của bạn. Trong ứng dụng web, **Force Clear & Re-Sync** và việc xóa tài khoản của bạn cũng sẽ xóa các bản sao tương tự.
 - Bố cục và những gì bạn gắn dấu sao cũng được lưu trên tài khoản của bạn tại cộng đồng của bạn. Khi đăng nhập lại, trên thiết bị này hoặc thiết bị khác, bạn sẽ nhận lại chúng. Một tài khoản khác sẽ bắt đầu với bố cục và các dấu sao riêng của tài khoản đó.
 - Trong ứng dụng web, việc đăng xuất ở một tab khác sẽ xóa Trang chủ ngay lập tức khỏi trình duyệt.
 - Nếu bạn đưa **Một cuộc chat** vào Trang chủ, máy chủ của cộng đồng bạn lưu những cuộc chat bạn đã ghim (tối đa ba), không bao giờ lưu nội dung của chúng. Máy chủ vốn đã biết bạn ở trong những cuộc chat nào. Cuộc chat giữa hai người, hoặc chat của một nhóm được khóa, đến trong trạng thái vẫn khóa, và chỉ điện thoại hoặc trình duyệt của bạn mở được. Chat của sự kiện hoặc doanh nghiệp, hoặc chat của nhóm trên một máy chủ chưa thể khóa chat nhóm, thì máy chủ đọc được, giống như trong **Chat**. Bản sao Trang chủ mà một thiết bị lưu giữ vẫn giữ các cuộc chat đã khóa ở trạng thái khóa, không bao giờ mở ra.

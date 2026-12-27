@@ -3,7 +3,7 @@ slug: holiday-mode
 title: Verreisen
 summary: Der Urlaubsmodus blendet deine Angebote aus und pausiert neue Anfragen, während du weg bist.
 related: my-deals, notifications, credit-line, leaving-or-deleting
-source-hash: b0101b7a6dffbb40
+source-hash: 96038d93d1ff84a4
 ---
 
 ## Einschalten
@@ -17,7 +17,7 @@ source-hash: b0101b7a6dffbb40
 - Niemand kann dir neue Anfragen senden.
 - Du kannst selbst weder Beiträge erstellen noch einen Deal starten.
 - Dein Kontostand und dein Kreditrahmen bleiben unverändert.
-- Geschenke funktionieren weiterhin, und die Umlaufgebühr auf hohe Guthaben fällt weiterhin an.
+- Geschenke funktionieren weiterhin, und die Monatsgebühr auf hohe Guthaben fällt weiterhin an.
 
 ## Zurückkehren
 

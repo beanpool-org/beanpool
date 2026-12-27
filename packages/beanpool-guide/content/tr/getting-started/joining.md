@@ -4,7 +4,7 @@ title: BeanPool'a katılma
 summary: Giriş için iki yol: bir üyenin davetiyle yerel topluluğa katılmak veya açık olduğunda 12 gizli kelime ya da tek bir girişle küresel topluluğa katılmak. Katılım isteme ve başkalarını davet etme.
 related: home, finding-a-community, your-12-words, your-profile, communities, how-it-works, web-app, bills
 help: Bir üyenin davetiyle bir topluluğa katılın veya 12 gizli kelime ya da tek girişle küresel topluluğa katılın.
-source-hash: 41d024c04829895d
+source-hash: 1c74bd7fffec2f71
 ---
 
 ## İki giriş yolu
@@ -108,7 +108,7 @@ Topluluk yalnızca yöneticilerinin bunu yapmasını seçmediği sürece herhang
 - İsterseniz yalnızca kendi kayıtlarınız için davetin kimin için olduğunu yazın.
 - **Bilet Oluştur**'a dokunun. Bağlantı olmadan düğmede **Çevrimdışı Bilet Oluştur** yazar ve bu da işe yarar.
 - Onlara QR kodunu gösterin veya bağlantıyı ve kodu göndermek için **Daveti Paylaş**'a dokunun.
-- Web uygulamasında **Kişiler**'i, ardından **Davetler**'i açın ve **Yeni Davetiye Oluştur**'a dokunun. Ardından **Kopyala** veya **Paylaş**'a dokunun.
+- Web uygulamasında **Sohbet**'i, ardından **Kişiler**'i, ardından **Davetler**'i açın ve **Yeni Davetiye Oluştur**'a dokunun. Ardından **Kopyala** veya **Paylaş**'a dokunun.
 - Henüz kimsenin kullanmadığı davetler **Beklemede** altında listelenir ve her birinde tekrar göndermek için **Paylaş** bulunur.
 - Günde 20 davet oluşturabilir ve henüz kimsenin kullanmadığı 50 davete sahip olabilirsiniz. Bir sahip veya yönetici için her iki sayı da bunun yerine sahiplerin belirlediği **Sahip ve yönetici sınırı** olur (bir sahip değiştirmedikçe 100). Kimsenin kullanmadığı bir davet 30 gününün ardından silinir ve **Beklemede** listesinden çıkar.
 

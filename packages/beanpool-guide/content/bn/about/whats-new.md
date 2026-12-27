@@ -3,7 +3,7 @@ slug: whats-new
 title: নতুন কী আছে
 summary: অ্যাপে কী পরিবর্তিত হয়েছে, সহজ কথায়।
 related: home, the-bean, how-it-works, rules, faq, communities
-source-hash: bfd19e808b52b169
+source-hash: 2ea738c8433a1855
 ---
 
 ## কারও দেওয়া ক্রেডিট

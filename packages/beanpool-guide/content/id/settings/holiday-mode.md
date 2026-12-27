@@ -3,7 +3,7 @@ slug: holiday-mode
 title: Bepergian
 summary: Mode Liburan menyembunyikan Penawaranmu dan menjeda permintaan baru saat kamu sedang bepergian.
 related: my-deals, notifications, credit-line, leaving-or-deleting
-source-hash: b0101b7a6dffbb40
+source-hash: 96038d93d1ff84a4
 ---
 
 ## Mengaktifkannya
@@ -17,7 +17,7 @@ source-hash: b0101b7a6dffbb40
 - Tidak ada yang dapat mengirimimu permintaan baru.
 - Kamu tidak dapat memasang postingan atau memulai kesepakatan sendiri.
 - Saldomu dan jalur kreditmu tetap seperti semula.
-- Hadiah tetap berfungsi, dan biaya peredaran untuk saldo besar tetap berlaku.
+- Hadiah tetap berfungsi, dan biaya bulanan untuk saldo besar tetap berlaku.
 
 ## Saat kembali
 

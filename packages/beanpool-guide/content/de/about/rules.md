@@ -3,7 +3,7 @@ slug: rules
 title: Regeln und Entscheidungen
 summary: Abstimmungen, Beteiligung, geheime Wahl, Stimmberechtigung, Suspendierung, Ausschluss, kleine Communitys, Verwalter sowie Koordinatoren und Hauptkoordinatoren.
 related: decisions, proposing-a-decision, polls, keepers, groups, people
-source-hash: bae1cf96508788d8
+source-hash: 15ab2ff449fcc8fe
 ---
 
 ## Zwei Wege, die Community zu befragen

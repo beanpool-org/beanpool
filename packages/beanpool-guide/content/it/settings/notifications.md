@@ -4,7 +4,7 @@ title: Notifiche
 summary: Scegli quali avvisi ricevere sul telefono o nel browser e quando ricevere promemoria per gli eventi.
 related: mute, messages, my-deals, events, holiday-mode, the-top-bar, communities
 help: Scegli quali avvisi ricevere e quando ricevere i promemoria per gli eventi.
-source-hash: c6705c8c503941e0
+source-hash: 500da2fc28b078f5
 ---
 
 ## Scegliere i tuoi avvisi

@@ -3,16 +3,17 @@ slug: reporting
 title: Denunciar problema
 summary: Avise os moderadores da sua comunidade sobre uma publicação, evento, post no Pulso, projeto, empreendimento, mensagem de uma conversa ou publicação do fórum.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 77e1731812e4509a
+source-hash: 6a5efc2c890b213f
 ---
 
 ## O que você pode denunciar
 
+- **Uma pessoa:** abra o perfil dela, toque em **⋯** (**Mais opções**), depois em **Denunciar** e o nome dela. Marque **Bloquear … também** se quiser isso também. Um aplicativo de celular antigo não tem essa denúncia: bloquear a pessoa ali envia uma. Veja "Bloquear alguém".
 - **Um anúncio no Mercado:** abra-o e toque em **Denunciar anúncio** (no app web, **Denunciar**).
 - **Um evento:** abra-o e toque em **Denunciar evento**.
 - **Uma publicação no Pulso:** toque na bandeira que aparece nela.
 - **Um projeto ou empreendimento:** abra-o e toque em **Denunciar projeto** ou **Denunciar empreendimento** na parte inferior.
-- **Uma mensagem em uma conversa:** no chat de um grupo ou em uma conversa com uma pessoa, no celular, toque na mensagem e depois na bandeira (**Denunciar mensagem**). No app web, toque em **Denunciar** abaixo dela. Você pode denunciar a mensagem de qualquer pessoa, menos as suas.
+- **Uma mensagem em uma conversa:** no chat de um grupo ou em uma conversa com uma pessoa, no celular, toque na mensagem e depois em **Denunciar** no menu que se abre. No app web, toque em **Denunciar** abaixo dela. Você pode denunciar a mensagem de qualquer pessoa, menos as suas.
 - **Uma publicação no fórum:** toque em **⋯** nela e depois em **Denunciar**. Veja "O fórum".
 - **Um pedido de mensagem:** toque em **Denunciar** no pedido. Isso também bloqueia a pessoa que o enviou. Se a pessoa tiver apagado a mensagem, ou se a sua comunidade não a aceitar, sua denúncia sobre essa pessoa vai sem as palavras. A pessoa continua bloqueada.
 
@@ -30,9 +31,7 @@ Uma conversa com uma pessoa também é criptografada de ponta a ponta, mas não 
 
 Uma mensagem de voz é denunciada como qualquer outra mensagem. Os moderadores da sua comunidade ainda não conseguem ouvir uma mensagem de voz denunciada em Configurações: eles veem que ela foi denunciada, quem a enviou e o seu motivo. Veja "Mensagens de voz".
 
-Para denunciar uma pessoa no app de celular, em vez de uma mensagem, bloqueie a pessoa: bloquear também envia uma denúncia aos moderadores da sua comunidade. Veja "Bloquear alguém".
-
-No app web, uma conversa com uma pessoa tem um botão de denúncia na parte superior: uma bandeira, acompanhada da palavra **Denunciar** em telas largas. O perfil de um membro no app web também possui um: a bandeira no topo ou **Denunciar membro** mais abaixo. Ambos usam os mesmos motivos.
+No app web, uma conversa com uma pessoa tem um botão de denúncia na parte superior: uma bandeira, acompanhada da palavra **Denunciar** em telas largas. O perfil de um membro tem **Denunciar** em **⋯**, igual ao celular. Ambos usam os mesmos motivos.
 
 ## O que acontece em seguida
 

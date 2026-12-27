@@ -3,16 +3,17 @@ slug: reporting
 title: Báo cáo vấn đề
 summary: Báo cho điều hành viên cộng đồng về một bài đăng, sự kiện, bài đăng Nhịp đập, dự án, doanh nghiệp, tin nhắn trong chat hoặc bài trong diễn đàn.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 77e1731812e4509a
+source-hash: 6a5efc2c890b213f
 ---
 
 ## Những gì bạn có thể báo cáo
 
+- **Một người:** mở hồ sơ của họ, nhấn **⋯** (**Tùy chọn khác**), rồi **Báo cáo** và tên của họ. Đánh dấu **Đồng thời chặn …** nếu bạn cũng muốn chặn. Ứng dụng điện thoại cũ hơn không có báo cáo này: chặn họ ở đó sẽ gửi một báo cáo. Xem "Chặn một người".
 - **Một bài đăng trên Chợ:** mở bài đăng và nhấn **Báo cáo bài đăng** (trong ứng dụng web là **Báo cáo**).
 - **Một sự kiện:** mở sự kiện và nhấn **Báo cáo sự kiện**.
 - **Một bài đăng Nhịp đập:** nhấn vào biểu tượng lá cờ trên bài đăng.
 - **Một dự án hoặc doanh nghiệp:** mở mục đó và nhấn **Báo cáo dự án** hoặc **Báo cáo doanh nghiệp** ở dưới cùng.
-- **Một tin nhắn trong cuộc trò chuyện:** trong cuộc trò chuyện của một nhóm hoặc cuộc trò chuyện với một người, trên điện thoại, nhấn vào tin nhắn, rồi nhấn biểu tượng lá cờ (**Báo cáo tin nhắn**). Trong ứng dụng web, nhấn **Báo cáo** bên dưới tin nhắn. Bạn có thể báo cáo tin nhắn của bất kỳ ai, trừ tin nhắn của chính bạn.
+- **Một tin nhắn trong cuộc trò chuyện:** trong cuộc trò chuyện của một nhóm hoặc cuộc trò chuyện với một người, trên điện thoại, nhấn vào tin nhắn, rồi nhấn **Báo cáo** trong menu mở ra. Trong ứng dụng web, nhấn **Báo cáo** bên dưới tin nhắn. Bạn có thể báo cáo tin nhắn của bất kỳ ai, trừ tin nhắn của chính bạn.
 - **Một bài đăng trong diễn đàn:** nhấn **⋯** trên bài đăng, rồi nhấn **Báo cáo**. Xem "Diễn đàn".
 - **Một yêu cầu nhắn tin:** nhấn **Báo cáo** trên yêu cầu. Việc này cũng chặn người đã gửi. Nếu họ đã xóa tin nhắn, hoặc cộng đồng của bạn không nhận nội dung đó, báo cáo của bạn về họ sẽ được gửi đi mà không kèm nội dung tin nhắn. Họ vẫn bị chặn.
 
@@ -30,9 +31,7 @@ Cuộc trò chuyện với một người cũng được mã hóa đầu cuối,
 
 Tin nhắn thoại được báo cáo giống như mọi tin nhắn khác. Các kiểm duyệt viên cộng đồng của bạn chưa thể phát tin nhắn thoại bị báo cáo trong Cài đặt: họ thấy rằng nó đã bị báo cáo, ai đã gửi và lý do của bạn. Xem "Tin nhắn thoại".
 
-Để báo cáo một người trong ứng dụng điện thoại, thay vì một tin nhắn, hãy chặn họ: việc chặn cũng gửi một báo cáo đến các kiểm duyệt viên cộng đồng của bạn. Xem "Chặn một người".
-
-Trong ứng dụng web, cuộc trò chuyện với một người có nút báo cáo ở trên cùng: biểu tượng lá cờ, kèm chữ **Báo cáo** trên màn hình rộng. Hồ sơ của một thành viên trong ứng dụng web cũng có nút này: biểu tượng lá cờ ở trên cùng, hoặc **Báo cáo thành viên** ở phía dưới. Cả hai đều sử dụng các lý do tương tự.
+Trong ứng dụng web, cuộc trò chuyện với một người có nút báo cáo ở trên cùng: biểu tượng lá cờ, kèm chữ **Báo cáo** trên màn hình rộng. Hồ sơ của một thành viên có **Báo cáo** dưới **⋯**, giống như trên điện thoại. Cả hai đều sử dụng các lý do tương tự.
 
 ## Điều gì xảy ra tiếp theo
 

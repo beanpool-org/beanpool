@@ -3,7 +3,7 @@ slug: trust-badges
 title: Huy hiệu tin cậy
 summary: Người mới, Cư dân, Quản lý và Trưởng bối. Ý nghĩa của chúng và lý do chúng không mở khóa quyền hạn nào.
 related: credit-line, trading-partner-limit, your-profile, how-it-works
-source-hash: 02666fe9d2a39450
+source-hash: adb2e88c9f9a3f59
 ---
 
 ## Huy hiệu tin cậy là gì
@@ -31,7 +31,7 @@ Những gì điểm tin cậy của bạn làm thay đổi chính là độ sâu
 - **Điều tạo nên điểm tin cậy của bạn:** bạn đã giao dịch bao nhiêu ở Chợ, với bao nhiêu người, và các đánh giá về bạn.
 - Trên các bài đăng và hồ sơ, bên cạnh tên của mỗi thành viên.
 
-Trên điện thoại, bộ lọc **Tin cậy** của Chợ có thể chỉ hiển thị các bài đăng từ những thành viên có huy hiệu nhất định trở lên, chỉ **Người mới**, hoặc chỉ các thành viên **Sáng lập**, những người chưa từng giao dịch. Trong ứng dụng web, **🌱 Thành viên mới** hiển thị các bài đăng từ các thành viên chưa từng giao dịch.
+Huy hiệu không lọc Chợ. Trên điện thoại và trong ứng dụng web, nhấn **Thêm** và bật **Thành viên mới** để xem bài đăng từ các thành viên chưa từng giao dịch.
 
 ## Quản trị viên và huy hiệu
 

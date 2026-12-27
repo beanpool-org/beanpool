@@ -20,7 +20,7 @@ On the global community, **Commons** shows an example Decision from a local comm
 Each Decision shows:
 
 - what it is about, and what will happen if it passes;
-- how the votes count: one member one vote, or voice credits for decisions about the Commons' beans;
+- how the votes count: one member one vote, or voice credits for decisions about the Commons' Beans;
 - how long is left. Voting runs for 7 days;
 - **Turnout:** how many votes it needs, and whether it has them yet;
 - **Tally:** the Yes and No so far, and how much Yes it needs.
@@ -46,7 +46,7 @@ In a large community a vote on removing a member is decided by a jury of members
 
 Every Decision is a **secret ballot**. Members see the totals, never who voted how. Your own vote is shown only to you. On a vote a jury decides, the totals show only once it has closed.
 
-## Decisions about the Commons' beans
+## Decisions about the Commons' Beans
 
 These use **voice credits**. You get voice credits from your completed trades, fresh for each Decision. Use **−** and **+** to choose how many votes to give. More votes cost more: 2 votes cost 4 credits, 3 votes cost 9.
 
@@ -58,4 +58,4 @@ Tap **Decisions History**. Choose **All**, **Executed**, **Failed** or **Void**.
 
 ## More
 
-On the phone, tap the **ⓘ** beside the Commons title for how the Commons' beans and voting work. In the web app, open the **Ledger**, tap **Wallet**, then **The Commons ⓘ**.
+On the phone, tap the **ⓘ** beside the Commons title for how the Commons' Beans and voting work. In the web app, open the **Ledger**, tap **Wallet**, then **The Commons ⓘ**.

@@ -776,11 +776,17 @@
   "Your first week": "La tua prima settimana",
   "🤝 IN TRUST": "🤝 IN GARANZIA",
   "✋ ASKED": "✋ RICHIESTO",
-  "{name} · {n} Beans held · since {date}": "{name} · {n} Fagioli vincolati · dal {date}",
+  "{name} · {n} Bean held · since {date}|{name} · {n} Beans held · since {date}": {
+    "one": "{name} · {n} Fagiolo vincolato · dal {date}",
+    "other": "{name} · {n} Fagioli vincolati · dal {date}"
+  },
   "{name} · no Beans held · since {date}": "{name} · nessun Fagiolo vincolato · dal {date}",
   "Deals under way: {n}": "Scambi in corso: {n}",
   "You act for {name} here.": "Qui agisci per {name}.",
-  "You're helping with this · {n} Beans held for you": "Stai aiutando con questo · {n} Fagioli vincolati per te",
+  "You're helping with this · {n} Bean held for you|You're helping with this · {n} Beans held for you": {
+    "one": "Stai aiutando con questo · {n} Fagiolo vincolato per te",
+    "other": "Stai aiutando con questo · {n} Fagioli vincolati per te"
+  },
   "You're helping with this · no Beans held": "Stai aiutando con questo · nessun Fagiolo vincolato",
   "You offered to help · waiting on {name}": "Hai offerto aiuto · in attesa di {name}",
   "You asked to borrow it · nothing is held until {name} says yes": "Hai chiesto di prenderlo in prestito · nulla è vincolato finché {name} non dice sì",
@@ -3248,7 +3254,10 @@
     "other": "{n} chili a {price} fagioli al chilo fanno {total} fagioli."
   },
   "Buy for {enterprise}": "Acquista per {enterprise}",
-  "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": "{stall} paga a {seller} {n} fagioli per {count} di “{title}”. {seller} riceve {net} fagioli; {fee} fagioli vanno ai Beni comuni. BeanPool sposta solo fagioli. Eventuale denaro contante è tra voi e chi acquista.",
+  "{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Bean goes to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.|{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": {
+    "one": "{stall} paga a {seller} {total} per {count} di “{title}”. {seller} riceve {net}; {fee} fagiolo va ai Beni comuni. BeanPool sposta solo fagioli. Eventuale denaro contante è tra voi e chi acquista.",
+    "other": "{stall} paga a {seller} {total} per {count} di “{title}”. {seller} riceve {net}; {fee} fagioli vanno ai Beni comuni. BeanPool sposta solo fagioli. Eventuale denaro contante è tra voi e chi acquista."
+  },
   "An enterprise can take up only an Offer priced for each one.": "Un'impresa può accettare solo un'Offerta prezzata al pezzo.",
   "That sale was cancelled, so nothing more was paid.": "Quella vendita è stata annullata, quindi non è stato pagato altro.",
   "This Offer is no longer on the board, so nothing was paid.": "Questa Offerta non è più disponibile, quindi non è stato pagato nulla.",
@@ -3392,7 +3401,10 @@
   "Clear": "Cancella",
   "Back": "Indietro",
   "Pay now": "Paga ora",
-  "This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand.": "Questo paga subito {seller}: riceve {net} fagioli e {fee} fagioli vanno ai Beni comuni, quindi usalo solo con i beni già in mano.",
+  "This pays {seller} straight away: they get {net} and {fee} Bean goes to the Commons, so use it only with the goods in hand.|This pays {seller} straight away: they get {net} and {fee} Beans go to the Commons, so use it only with the goods in hand.": {
+    "one": "Questo paga subito {seller}: riceve {net} e {fee} fagiolo va ai Beni comuni, quindi usalo solo con i beni già in mano.",
+    "other": "Questo paga subito {seller}: riceve {net} e {fee} fagioli vanno ai Beni comuni, quindi usalo solo con i beni già in mano."
+  },
   "Pay now is only for an Offer priced for each one. Take this one up and release it once you have what you paid for.": "Paga ora è solo per un'Offerta prezzata al pezzo. Accetta questa e sbloccala una volta ricevuto ciò che hai pagato.",
   "You already have a deal under way on this Offer. Release it from Your deals once you have what you paid for.": "Hai già un accordo in corso su questa Offerta. Sbloccalo da I tuoi accordi una volta ricevuto ciò che hai pagato.",
   "Pay now didn’t go through, so nothing was paid.": "Paga ora non è andato a buon fine, quindi non è stato pagato nulla.",

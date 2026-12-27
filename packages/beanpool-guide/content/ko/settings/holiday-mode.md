@@ -3,7 +3,7 @@ slug: holiday-mode
 title: 휴가 모드
 summary: 자리를 비울 때 휴가 모드를 켜면 제공 게시글이 숨겨지고 새 요청이 일시 중지돼요.
 related: my-deals, notifications, credit-line, leaving-or-deleting
-source-hash: b0101b7a6dffbb40
+source-hash: 96038d93d1ff84a4
 ---
 
 ## 켜는 방법
@@ -17,7 +17,7 @@ source-hash: b0101b7a6dffbb40
 - 아무도 나에게 새로운 요청을 보낼 수 없어요.
 - 직접 게시물을 올리거나 거래를 시작할 수 없어요.
 - 내 잔액과 신용 한도는 그대로 유지돼요.
-- 선물은 계속 보낼 수 있으며, 큰 잔액에 부과되는 유통 수수료도 그대로 적용돼요.
+- 선물은 계속 보낼 수 있으며, 큰 잔액에 부과되는 월 수수료도 그대로 적용돼요.
 
 ## 돌아왔을 때
 

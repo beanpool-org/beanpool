@@ -4,7 +4,7 @@ title: Home
 summary: Ano ang Home, aling card ang ipinapakita sa telepono at web app, paano magdagdag, maglipat o mag-alis ng mga ito, pagpili ng iyong hilig, at privacy kapag nag-sign out ka.
 related: the-top-bar, browsing-the-market, your-profile, finding-a-community, beans-and-the-global-community
 help: Ito ang iyong Home: ilang card tungkol sa kailangan sa iyo at ganap sa malapit. Magdagdag ng card sa ibaba, o pindutin nang matagal ang card para ayusin.
-source-hash: d9a071406c49491b
+source-hash: 42e8c1653fefc5f6
 ---
 
 ## Kung ano ang Home
@@ -154,7 +154,7 @@ Sa website ng pandaigdigang komunidad, bago ka sumali o mag-sign in, ang isang b
 
 ## Privacy at pag-sign out
 
-- Kapag nag-sign out ka sa isang device (sa web app, **Mag-sign Out (Device Lang)**, na may label ding **Alisin sa Device na Ito Lamang**), ang mga kopya ng iyong Home na itinabi ng device na iyon ay aalisin mula rito: ang huling sagot nito, ang iyong layout at ang iyong mga star. Sa web app, nililinis ng **Force Clear & Re-Sync** at pagbura sa iyong account ang parehong mga kopya.
+- Kapag nag-sign out ka sa isang telepono o browser (**Sign out of this phone** o **Sign out of this browser**, sa Mga Setting), aalisin mula rito ang mga kopya ng iyong Home na itinabi nito: ang huling sagot nito, ang iyong layout at ang iyong mga star. Sa web app, nililinis ng **Force Clear & Re-Sync** at pagbura sa iyong account ang parehong mga kopya.
 - Ang iyong layout at ang mga nilagyan mo ng star ay naka-save din sa iyong account sa iyong komunidad. Mag-sign in muli, sa device na ito o sa iba pa, at mababawi mo ang mga ito. Ang ibang account ay magsisimula sa sarili nitong layout at mga star.
 - Sa web app, ang pag-sign out sa isa pang tab ay agad na naglilinis ng Home mula sa browser.
 - Kung maglalagay ka ng **Isang usapan** sa Home, itinatabi ng server ng iyong komunidad kung aling mga chat ang ipinin mo (hindi hihigit sa tatlo), hindi kailanman ang sinasabi ng mga ito. Alam na nito kung aling mga chat ang kinabibilangan mo. Ang chat sa pagitan ng dalawang tao, o ang chat ng naka-lock na grupo, ay dumarating nang naka-lock pa rin, at ang iyong telepono o browser lamang ang nagbubukas nito. Ang chat ng isang event o negosyo, o ang chat ng grupo sa server na hindi pa nakakapag-lock ng mga group chat, ay nababasa ng server, gaya sa **Usapan**. Ang kopya ng Home na itinatabi ng isang device ay naglalaman ng mga naka-lock nang naka-lock pa rin, hindi kailanman binubuksan.

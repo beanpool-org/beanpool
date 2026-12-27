@@ -3,7 +3,7 @@ slug: trading-partner-limit
 title: 500 پھلی پارٹنر کی حد
 summary: کیوں بہت سے لوگوں کے ساتھ تجارت ایک کے ساتھ زیادہ تجارت کرنے سے زیادہ اعتماد پیدا کرتی ہے۔
 related: credit-line, trust-badges, decisions, how-it-works
-source-hash: 832590eb930c9b0a
+source-hash: b11e8bdc6a07da9f
 ---
 
 ## یہ کس چیز کو محدود کرتا ہے

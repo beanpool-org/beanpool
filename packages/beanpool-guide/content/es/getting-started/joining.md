@@ -4,7 +4,7 @@ title: Unirse a BeanPool
 summary: Dos vías: una comunidad con invitación de un miembro, o la comunidad global si está abierta, con 12 palabras secretas o un inicio de sesión. Pedir entrar e invitar a otros.
 related: home, finding-a-community, your-12-words, your-profile, communities, how-it-works, web-app, bills
 help: Únete a una comunidad con invitación de un miembro, o a la comunidad global con 12 palabras secretas o un inicio de sesión.
-source-hash: 41d024c04829895d
+source-hash: 1c74bd7fffec2f71
 ---
 
 ## Dos formas de entrar
@@ -108,7 +108,7 @@ Cualquier miembro puede invitar personas, a menos que la comunidad haya decidido
 - Si lo deseas, escribe para quién es la invitación, solo para tu propio registro.
 - Toca **Generar boleto**. Sin conexión, el botón dice **Generar boleto sin conexión**, y eso también funciona.
 - Muéstrales el código QR o toca **Compartir invitación** para enviar el enlace y el código.
-- En la app web, abre **Personas**, luego **Invitaciones**, y toca **Generar nueva invitación**. Luego **Copiar** o **Compartir**.
+- En la app web, abre **Chat**, luego **Personas**, luego **Invitaciones**, y toca **Generar nueva invitación**. Luego **Copiar** o **Compartir**.
 - Las invitaciones que nadie ha usado todavía se listan bajo **Pendiente**, cada una con **Compartir** para enviarla nuevamente.
 - Puedes crear 20 invitaciones al día y tener 50 que nadie haya usado todavía. Para un propietario o administrador, ambas cifras son, en cambio, el ajuste **Owner and admin limit** de los propietarios (100, a menos que un propietario lo cambie). Una invitación que nadie use se elimina después de sus 30 días y sale de **Pendiente**.
 

@@ -3,7 +3,7 @@ slug: bills
 title: Facturas
 summary: Pedirle a alguien que te pague frijoles por algo. Una factura nunca se paga sola: la otra persona decide si pagar. Por ahora, una factura puede ir con una invitación.
 related: joining, standing-deals, credit-line, a-deal-step-by-step, blocking, reporting
-source-hash: 2ec43d1271fd4011
+source-hash: c76de56523d172b9
 ---
 
 ## Qué es una factura
@@ -22,7 +22,7 @@ Por ahora, el único lugar para enviar una factura es una invitación: puedes a�
 
 ## Añadir una factura a una invitación
 
-- Abre **Invitaciones**: en el teléfono, la persona con un más arriba a la derecha; en la aplicación web, **Personas** y luego **Invitaciones**. Consulta «Unirse a BeanPool».
+- Abre **Invitaciones**: en el teléfono, la persona con un más arriba a la derecha; en la aplicación web, el mismo icono, o **Chat**, luego **Personas** y luego **Invitaciones**. Consulta «Unirse a BeanPool».
 - Bajo la nota (y bajo **Avalar**, si avalas a personas), toca **Añadir un cobro para esa persona (opcional)**. Se abren dos cuadros: **¿Para qué es?** y **¿Cuántos frijoles?**
 - Debajo dice lo que recibirías, por ejemplo **Recibes 59,10 de 60 frijoles: el 1,5% va a la comunidad.**, y **La persona decide si paga, cuando ya se haya unido. No se toma nada por sí solo.**
 - Toca **Generar boleto** (en la aplicación web, **Generar nueva invitación**). La factura va con la invitación solo mientras la sección desplegable está abierta: ciérrala y la invitación sale sin factura. Lo que escribiste se queda, por si la abres de nuevo.
@@ -40,7 +40,7 @@ Por ahora, el único lugar para enviar una factura es una invitación: puedes a�
 Estas son las reglas que el servidor de tu comunidad aplica a cada factura.
 
 - Pagar mueve los frijoles al instante y para siempre. No se puede deshacer.
-- La comisión comunitaria del 1,5% se descuenta de lo que recibe quien envía, como en cualquier trato. Una factura de 60 frijoles le da a quien envía 59,10, y 0,90 va a los Bienes comunes de tu comunidad.
+- La comisión de mercado del 1,5% se descuenta de lo que recibe quien envía, como en cualquier trato. Una factura de 60 frijoles le da a quien envía 59,10, y 0,90 va a los Bienes comunes de tu comunidad.
 - **Una primera factura usa frijoles que tienes.** Si quien envía y tú han terminado un trato en una publicación (pagando cualquiera de los dos), o tienen un trato periódico en marcha, puedes pagar su factura con tu línea de crédito, hasta donde esté abierta (ver «Tu línea de crédito»). Si no, una factura suya solo puede pagarse con frijoles que tienes: nunca puede dejarte por debajo de cero.
 - Decir que no es silencioso. A quien envía no se le avisa: su factura figura como «no pagada» hasta que vence.
 - Una factura espera 30 días desde que te llega, y luego vence. Mientras no se pague, quien envía puede retirarla.

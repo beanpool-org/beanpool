@@ -3,7 +3,7 @@ slug: whats-new
 title: Что нового
 summary: Что изменилось в приложении простыми словами.
 related: home, the-bean, how-it-works, rules, faq, communities
-source-hash: bfd19e808b52b169
+source-hash: 2ea738c8433a1855
 ---
 
 ## Кредит, выданный вам

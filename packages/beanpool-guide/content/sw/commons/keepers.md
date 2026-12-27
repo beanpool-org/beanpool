@@ -3,7 +3,7 @@ slug: keepers
 title: Wasimamizi
 summary: Watu wanaoendesha mradi na kuusimamia. Jinsi ya kujiunga, kupinga, na kujiuzulu.
 related: enterprises, rules, credit-line, commons-fund
-source-hash: da08d42d0c24207b
+source-hash: 7413c0f4e6022597
 ---
 
 ## Kile anachofanya msimamizi

@@ -4,16 +4,16 @@ title: Bloquer quelqu'un
 summary: Masquer les publications et messages d'une personne, et annuler ce blocage plus tard.
 related: reporting, messages, privacy, getting-help
 help: Personnes que vous avez bloquées. Leurs annonces et messages vous sont masqués ; débloquez une personne ici.
-source-hash: d1dac7cc33d37214
+source-hash: 4ba520b93dec17a1
 ---
 
 ## Bloquer
 
-- Sur son profil : touchez **Bloquer**, ou **Bloquer** suivi de son nom plus bas.
-- Sur l'une de ses annonces (application mobile) : touchez **Bloquer l'utilisateur**. Une annonce dans l'application web ne comporte pas de bouton de blocage.
-- Depuis une discussion : touchez son nom en haut pour ouvrir son profil (la page de l'entreprise s'il s'agit d'une entreprise), sur le téléphone comme sur le web, puis **Bloquer**. Dans l'application web, une discussion avec une personne comporte également le bouton **Bloquer** en haut.
+- Sur son profil : touchez **⋯** (**Plus d'options**), puis **Bloquer** et son nom. Dans une ancienne application mobile, touchez **Bloquer**, ou **Bloquer** suivi de son nom plus bas.
+- Sur l'une de ses annonces ou l'un de ses événements : touchez **Bloquer** et son nom tout en bas. Une ancienne application mobile a **Bloquer l'utilisateur** sur une annonce, et aucun blocage sur un événement.
+- Depuis une discussion : touchez son nom en haut pour ouvrir son profil (la page de l'entreprise s'il s'agit d'une entreprise), sur le téléphone comme sur le web, et bloquez la personne là. Dans l'application web, une discussion avec une personne comporte également le bouton **Bloquer** en haut.
 
-Dans l'application mobile, confirmez avec **Bloquer l'utilisateur** (**Bloquer** sur la page d'une entreprise). Dans l'application web, votre navigateur vous demande de confirmer : touchez **OK**.
+Une boîte vous demande de confirmer : touchez **Bloquer**. Elle contient une case, **Signaler aussi … aux modérateurs**, qui reste décochée tant que vous ne la touchez pas. Une fois la case cochée, choisissez un motif, et le bouton indique **Bloquer et signaler**. Dans une ancienne application mobile, confirmez avec **Bloquer l'utilisateur** (**Bloquer** sur la page d'une entreprise).
 
 ## Ce que cela fait
 
@@ -22,7 +22,7 @@ Dans l'application mobile, confirmez avec **Bloquer l'utilisateur** (**Bloquer**
 - Elle disparaît de vos discussions et de la liste des Membres, et vous ne pouvez plus vous envoyer de messages. Dans l'application mobile, une personne que vous aviez ajoutée apparaît toujours dans votre onglet **Amis** : voir « Ce que cela ne fait pas » ci-dessous. L'application web la masque de toutes les listes.
 - Ses publications sur le Pouls continuent de s'afficher. Sur le téléphone, ses repères sur la Carte continuent également d'apparaître. La Carte de l'application web les masque.
 - Sur votre Registre, les haricots provenant de cette personne indiquent « Haricots d'un membre que vous avez bloqué » au lieu de la note qu'elle avait saisie.
-- Un signalement est transmis aux modérateurs de votre communauté, qui peuvent l'examiner.
+- Bloquer n'accuse personne : aucun signalement n'est envoyé sauf si vous le demandez. Une ancienne application mobile fait autrement : y bloquer quelqu'un envoie aussi un signalement aux modérateurs de votre communauté.
 
 ## Ce que fait votre communauté
 
@@ -58,6 +58,7 @@ Si le serveur de votre communauté est trop ancien pour conserver les blocages, 
 - Dans l'application mobile, si vous réinstallez l'application ou changez de téléphone, votre communauté conserve toujours vos blocages, ses messages ne vous parviennent donc toujours pas. L'application mobile ne récupère pas votre liste : bloquez à nouveau la personne dans l'application pour masquer ses annonces.
 - Dans l'application web, votre communauté associe vos blocages à votre compte. Connectez-vous sur n'importe quel navigateur et ils reviennent. Vous déconnecter ne laisse aucune trace d'eux sur cet ordinateur. Voir « BeanPool sur le web ».
 - Les personnes qui gèrent le serveur de votre communauté peuvent voir qui vous avez bloqué, dans l'une ou l'autre application, tout comme elles ont accès aux signalements.
+- Les modérateurs de votre communauté voient combien de membres ont bloqué quelqu'un, pas lesquels. Quand plusieurs membres bloquent la même personne en un mois, les propriétaires et les administrateurs reçoivent ce nombre. Dans une petite communauté, un nombre peut être facile à deviner.
 - Un blocage effectué dans l'application mobile apparaît aussi dans l'application web. Un blocage effectué dans l'application web n'apparaît pas dans l'application mobile, mais votre communauté le conserve, ses messages ne vous parviennent donc sur aucune des deux. L'application mobile le lit aussi : elle n'affiche aucune demande de message de cette personne, dans aucune communauté du téléphone, et n'en accepte jamais une à votre place.
 - Un blocage effectué dans l'application web ne vaut que dans cette communauté. Pour bloquer quelqu'un dans toutes vos communautés, bloquez cette personne dans l'application mobile.
 - Si vous débloquez dans l'application web une personne que vous aviez bloquée dans l'application mobile, débloquez-la aussi dans l'application mobile. Le téléphone conserve sa propre liste, et continue de la masquer.

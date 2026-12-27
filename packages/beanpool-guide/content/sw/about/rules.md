@@ -3,7 +3,7 @@ slug: rules
 title: Sheria na jinsi maamuzi hufanywa
 summary: Kupiga kura, mahudhurio, kura ya siri, nani anaweza kupiga kura, kusimamishwa, kuondoa mwanachama, jumuiya ndogo, wasimamizi, na waratibu na waratibu wakuu.
 related: decisions, proposing-a-decision, polls, keepers, groups, people
-source-hash: bae1cf96508788d8
+source-hash: 15ab2ff449fcc8fe
 ---
 
 ## Njia mbili za kuuliza jumuiya

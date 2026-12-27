@@ -4,7 +4,7 @@ title: اطلاعات
 summary: منتخب کریں کہ کون سے الرٹس آپ کے فون یا براؤزر تک پہنچیں، اور تقریبات کب یاد دلائیں۔
 related: mute, messages, my-deals, events, holiday-mode, the-top-bar, communities
 help: منتخب کریں کہ کون سے الرٹس آپ تک پہنچیں، اور تقریبات کب یاد دلائیں۔
-source-hash: c6705c8c503941e0
+source-hash: 500da2fc28b078f5
 ---
 
 ## اپنے الرٹس کا انتخاب

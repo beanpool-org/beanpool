@@ -20,6 +20,7 @@ import { memberKeysBatches, membersByKeys } from '../lib/members-on-demand';
 import { useCoversScreen } from '../lib/screen-cover';
 import { useDialogFocus } from './dialog-focus';
 import { ReportReasons } from './ReportReasons';
+import { reportFailureText, reportUrgentLines } from '../lib/reportReasons';
 
 export type MemberSheetKind = 'report' | 'block' | 'unblock';
 
@@ -44,7 +45,8 @@ async function askSeesReports(pubkey: string): Promise<boolean | null> {
     return seesReports((await membersByKeys(batch)).find((c) => c.publicKey === pubkey));
 }
 
-const FOOT_BUTTON = 'flex-1 min-w-0 min-h-[44px] py-2.5 px-3 rounded-xl font-bold text-xs break-words border-none transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2';
+// A word is never split: a button is at least as wide as its longest one, and the row wraps where both can't sit side by side.
+const FOOT_BUTTON = 'grow basis-[min-content] max-w-full min-h-[44px] py-2.5 px-3 rounded-xl font-bold text-xs break-words break-keep border-none transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2';
 const QUIET = `${FOOT_BUTTON} bg-nature-100 dark:bg-nature-800 text-nature-700 dark:text-nature-300 hover:bg-nature-200 dark:hover:bg-nature-700 dark:hover:text-nature-200 cursor-pointer focus-visible:ring-nature-400`;
 
 export function MemberSheet({ kind, me, targetPubkey, name, onClose, onBlockChanged, focusBack }: MemberSheetProps): ReactNode {
@@ -62,6 +64,9 @@ export function MemberSheet({ kind, me, targetPubkey, name, onClose, onBlockChan
     // Everything asked for is done: the sentences that say so, in place of the form.
     const [done, setDone] = useState<string[] | null>(null);
     const changed = useRef<boolean | null>(null);
+    // Child safety that did not go: the emergency line, over what says so.
+    const [urgent, setUrgent] = useState<string[]>([]);
+    const outcome = useRef<HTMLDivElement>(null);
     // Already blocked: the Report sheet offers no second block.
     const [blockedAlready] = useState(() => kind === 'report' && isUserBlocked(targetPubkey));
     const who = cleanName(name);
@@ -86,6 +91,13 @@ export function MemberSheet({ kind, me, targetPubkey, name, onClose, onBlockChan
     const why = useRef<HTMLParagraphElement>(null);
     useEffect(() => { if (alsoReport) why.current?.scrollIntoView?.({ block: 'start' }); }, [alsoReport]);
 
+    // What did not go is brought into view and focused: on a small screen it is drawn below the fold.
+    useEffect(() => {
+        if (!error) return;
+        outcome.current?.scrollIntoView?.({ block: 'center' });
+        outcome.current?.focus({ preventScroll: true });
+    }, [error]);
+
     const block = blockSheet({ name, alsoReport, inQueue });
     const report = reportSheet({ name, inQueue });
     const reporting = kind === 'report' || (kind === 'block' && alsoReport);
@@ -98,7 +110,9 @@ export function MemberSheet({ kind, me, targetPubkey, name, onClose, onBlockChan
         if (sending || !ready) return;
         setSending(true);
         setError(null);
+        setUrgent([]);
         let failed = t('Failed to unblock. Please try again.');
+        let reportAsked: string | null = null;
         const said: string[] = [];
         try {
             if (kind === 'unblock') {
@@ -109,7 +123,9 @@ export function MemberSheet({ kind, me, targetPubkey, name, onClose, onBlockChan
             for (const send of kind === 'unblock' ? [] : plan.sends) {
                 if (send.kind === 'report') {
                     failed = t('Failed to submit report. Please try again.');
+                    reportAsked = send.reason;
                     if (reported !== send.reason) await reportAbuse(me, targetPubkey, send.reason);
+                    reportAsked = null;
                     setReported(send.reason);
                     said.push(report.done);
                 } else {
@@ -124,8 +140,8 @@ export function MemberSheet({ kind, me, targetPubkey, name, onClose, onBlockChan
             }
             setDone(said);
         } catch (e) {
-            const message = (e as { message?: unknown } | null)?.message;
-            setError(typeof message === 'string' && message ? message : failed);
+            if (reportAsked !== null) setUrgent(reportUrgentLines(reportAsked));
+            setError(reportFailureText(e, failed));
         } finally {
             setSending(false);
         }
@@ -186,8 +202,13 @@ export function MemberSheet({ kind, me, targetPubkey, name, onClose, onBlockChan
                         {kind === 'report' && !blockedAlready && tick(alsoBlock, setAlsoBlock, report.alsoBlock, 'also-block')}
                         {/* The report went and the block didn't: both are said, and the tap that follows sends only what is left. */}
                         {error && reported && <p role="status" className="m-0 text-sm font-semibold text-bp-ink-success break-words">{report.done}</p>}
-                        {error && <p role="alert" data-testid="member-sheet-error" className="m-0 text-sm font-semibold text-bp-ink-danger break-words">{error}</p>}
-                        <div data-testid="member-sheet-actions" className="sticky -bottom-5 sm:-bottom-6 -mx-5 sm:-mx-6 -mb-5 sm:-mb-6 px-5 sm:px-6 pb-5 sm:pb-6 pt-3 flex gap-2 bg-white dark:bg-nature-900 border-t border-nature-100 dark:border-nature-800 rounded-b-2xl">
+                        {error && (
+                            <div ref={outcome} tabIndex={-1} role="alert" data-testid="member-sheet-error" className="flex flex-col gap-2 text-sm font-semibold text-bp-ink-danger break-words outline-none">
+                                {urgent.map((line) => <p key={line} className="m-0">{line}</p>)}
+                                <p className="m-0">{error}</p>
+                            </div>
+                        )}
+                        <div data-testid="member-sheet-actions" className="sticky -bottom-5 sm:-bottom-6 -mx-5 sm:-mx-6 -mb-5 sm:-mb-6 px-5 sm:px-6 pb-5 sm:pb-6 pt-3 flex flex-wrap gap-2 bg-white dark:bg-nature-900 border-t border-nature-100 dark:border-nature-800 rounded-b-2xl">
                             <button type="button" onClick={close} disabled={sending} className={QUIET}>{t('Cancel')}</button>
                             <button
                                 type="button"

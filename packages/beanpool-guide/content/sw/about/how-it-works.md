@@ -3,7 +3,7 @@ slug: how-it-works
 title: Kazi ya BeanPool
 summary: Maharagwe, biashara, ofa na mahitaji, na mikopo, kwa maneno rahisi.
 related: posting, a-deal-step-by-step, credit-line, gifts, circulation-fee, trust-badges
-source-hash: 91bafbe76166fabc
+source-hash: 31cd238b2fd4f6bb
 ---
 
 ## Maharagwe
@@ -27,7 +27,7 @@ Katika jumuiya yenye Maharagwe, Maharagwe uliyo nayo ni yako kutumia: unaweza ku
 ## Jinsi biashara inavyofanya kazi
 
 - Unapata Ofa unayoitaka na kuiomba, au mtu anachukua Hitaji lako.
-- Biashara inapokubaliwa, maharagwe ya mnunuzi huwekwa salama. Hakuna mtu anayeweza kuyatumia wakati biashara ikiendelea.
+- Biashara inapokubaliwa, maharagwe ya mnunuzi hushikiliwa kwa amana. Hakuna mtu anayeweza kuyatumia wakati biashara ikiendelea.
 - Kazi inafanyika.
 - Mnunuzi anathibitisha kuwa imefanyika. Kisha maharagwe yanamwendea muuzaji.
 
@@ -55,7 +55,7 @@ Kikomo chako cha mkopo hukua kulingana na **uaminifu** wako:
 - Ukadiriaji wa nyota ni muhimu. Watu wakikukadiria, wastani wako wa ukadiriaji hupima uaminifu ambao biashara zako hupata: nyota 5 huweka yote, nyota 1 huweka 60%.
 - Kina cha juu zaidi ambacho kikomo chochote cha mkopo kinaweza kwenda ni maharagwe 2,000 chini ya sifuri. Jumuiya inayowathibitisha wanachama wake inaweza kuruhusu zaidi (tazama hapa chini).
 
-## Ofa zako hufungua mkopo wako
+## Ofa yako ya kwanza hufungua mkopo wako
 
 Kiasi cha kikomo chako cha mkopo unachoweza kutumia kinategemea Ofa zako.
 
@@ -81,8 +81,8 @@ Beji ni utambuzi, hakuna zaidi. Haifungui chochote. Kila mtu anaweza kufanya bia
 Jumuiya yako ina hazina ya pamoja ya maharagwe inayoitwa **Mali za Pamoja**. Ada huenda humo. Wanachama huamua pamoja jinsi inavyotumika.
 
 - **Ada ya soko:** 1.5% ya kila malipo ya soko huenda kwenye Mali za Pamoja. Inatoka kwenye kile ambacho muuzaji anapokea.
-- **Ada ya mzunguko:** maharagwe yamekusudiwa kusogea, si kukaa tu bila kufanya kazi. Maharagwe 200 ya kwanza unayoshikilia huwa bure kila wakati. Zaidi ya hayo, ada ndogo ya kila mwezi huenda kwenye Mali za Pamoja: 1% kwa mwezi kwa maharagwe kati ya 200 na 500, 1.5% kati ya 500 na 1,000, 2% kati ya 1,000 na 2,000, na 2.5% juu ya 2,000.
-- Masalio yaliyo chini ya sifuri hayalipi kamwe ada ya mzunguko. Zawadi hazilipi ada kamwe.
+- **Ada ya kila mwezi:** maharagwe yamekusudiwa kusogea, si kukaa tu bila kufanya kazi. Maharagwe 200 ya kwanza unayoshikilia huwa bure kila wakati. Zaidi ya hayo, ada ndogo ya kila mwezi huenda kwenye Mali za Pamoja: 1% kwa mwezi kwa maharagwe kati ya 200 na 500, 1.5% kati ya 500 na 1,000, 2% kati ya 1,000 na 2,000, na 2.5% juu ya 2,000.
+- Masalio yaliyo chini ya sifuri hayalipi kamwe ada ya kila mwezi. Zawadi hazilipi ada kamwe.
 
 ## Mashirika na vikundi
 

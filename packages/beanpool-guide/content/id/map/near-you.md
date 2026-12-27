@@ -3,7 +3,7 @@ slug: near-you
 title: Menemukan hal di dekatmu
 summary: Tampilkan hanya kiriman dalam jarak tertentu darimu, atau dari tempat mana pun yang kamu pilih.
 related: browsing-the-market, map-pins, pin-locations, events, your-area
-source-hash: f519dd5b8dbe3492
+source-hash: 692ded6c8164867a
 ---
 
 ## Pada tab Pasar
@@ -12,7 +12,7 @@ source-hash: f519dd5b8dbe3492
 - **Lokasi & Radius** akan terbuka (**Atur Lokasi & Radius** di web app). Untuk menggunakan posisimu saat ini, ketuk tombol target. Atau ketuk peta, atau geser pin, untuk memilih titik pusat lainnya.
 - Tentukan seberapa jauh dengan **Radius pencarian**: mulai dari 100 meter hingga 50 kilometer.
 - Ketuk **Terapkan**. Tombol kemudian menampilkan jaraknya, seperti **5km**.
-- Untuk kembali menampilkan semuanya, buka kembali dan ketuk **Atur ulang**. Di web app kamu juga dapat mengetuk tanda **✕** pada **Jarak**.
+- Untuk kembali menampilkan semuanya, buka kembali dan ketuk **Atur ulang**. Di web app kamu juga dapat mengetuk **Hapus** di samping **Filter aktif**, di atas postingan pertama. Itu juga mematikan filtermu yang lain.
 
 Di ponsel, postingan tanpa lokasi selalu ditampilkan. Di web app, filter **Jarak** menyembunyikannya, kecuali jajak pendapat. Di komunitas global, web app juga menyaringnya saat daftar berada di dekatmu (di bawah).
 

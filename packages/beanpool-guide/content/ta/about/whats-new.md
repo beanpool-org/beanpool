@@ -3,7 +3,7 @@ slug: whats-new
 title: புதியவை
 summary: செயலியில் என்ன மாறியுள்ளது என்பதை எளிய சொற்களில் விளக்குகிறது.
 related: home, the-bean, how-it-works, rules, faq, communities
-source-hash: bfd19e808b52b169
+source-hash: 2ea738c8433a1855
 ---
 
 ## ஒருவர் உங்களுக்குக் கொடுத்த கடன்

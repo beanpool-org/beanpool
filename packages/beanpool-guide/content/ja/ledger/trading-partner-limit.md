@@ -3,7 +3,7 @@ slug: trading-partner-limit
 title: 取引相手ごとの500豆制限
 summary: 特定の人と多額の取引をするより、多くの人と取引する方が信頼を築ける理由を説明します。
 related: credit-line, trust-badges, decisions, how-it-works
-source-hash: 832590eb930c9b0a
+source-hash: b11e8bdc6a07da9f
 ---
 
 ## 制限される内容

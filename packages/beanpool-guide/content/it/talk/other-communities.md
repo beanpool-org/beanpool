@@ -4,7 +4,7 @@ title: Persone di altre comunità
 summary: Scrivi a qualcuno che appartiene a un'altra comunità. La tua scheda indirizzo, gli interruttori che permettono di raggiungerti, trovare qualcuno con il suo nome esatto e cosa conserva ogni comunità.
 related: messages, contacts, blocking, privacy, communities
 help: Mostra la tua scheda indirizzo, oppure trova qualcuno con il suo nome esatto se ha detto sì. Il suo primo messaggio è una richiesta: scegli tu se accettarla.
-source-hash: 56dd1696cf5d1a1e
+source-hash: f694e2768b1b6114
 ---
 
 ## Che cos'è
@@ -18,7 +18,7 @@ Funziona solo dove entrambe le comunità ricevono messaggi da altre comunità. L
 La tua scheda indirizzo è un codice QR e un link con il tuo nome e la tua comunità. Chiunque a cui la mostri può inviarti una richiesta di messaggio dalla propria comunità.
 
 - **Sul telefono:** apri **Impostazioni**, poi **La mia scheda indirizzo**. Tocca **Mostra la mia scheda**, poi mostra il codice, oppure tocca **Condividi la mia scheda** per inviare il link.
-- **Nell'app web:** apri **Chat**, poi **✉️ Nuovo messaggio diretto**, poi **🌐 Qualcuno di un'altra comunità**. Tocca **Mostra la mia scheda**, poi **Copia il link** o **Condividi la mia scheda**.
+- **Nell'app web:** apri **Chat**, poi **Nuovo messaggio** (la matita), poi **🌐 Qualcuno di un'altra comunità**. Tocca **Mostra la mia scheda**, poi **Copia il link** o **Condividi la mia scheda**.
 
 Sotto la scheda c'è un interruttore: **Le persone di altre comunità possono inviarmi una richiesta di messaggio su questo telefono** (nell'app web, **in questo browser**). Ogni telefono o browser che usi ha il suo interruttore. Se è spento, nessuno di un'altra comunità può raggiungerti lì.
 
@@ -32,7 +32,7 @@ A quel punto, chi in un'altra comunità digita il tuo nome esatto, come lo usi q
 
 Se è tra i tuoi contatti, non ti serve nessuna scheda: in **Contatti**, tocca **Messaggio** accanto al suo nome. Si apre una chat che hai già con quella persona oppure, se non avete nessuna comunità in comune, una nuova chat tra comunità. Sotto il tuo primo messaggio compare **Lo vedranno se ricevono messaggi da altre comunità.**
 
-Altrimenti, in **Chat**, apri **Nuovo messaggio** (il pulsante con la matita; nell'app web ✉️ **Nuovo messaggio diretto**), poi **Qualcuno di un'altra comunità**.
+Altrimenti, in **Chat**, apri **Nuovo messaggio** (il pulsante con la matita), poi **Qualcuno di un'altra comunità**.
 
 - **La sua scheda:** tocca **Scansiona una scheda** e inquadra con la fotocamera il codice QR della sua scheda, oppure incolla il link che ti ha inviato sotto **Incolla il link di una scheda**, poi tocca **Leggi la scheda**. Nell'app web, **Scansiona una scheda** compare solo dove il browser sa leggere un codice QR.
 - **Il suo nome:** sotto **Qualcuno di un'altra comunità**, digita **Indirizzo della sua comunità**, poi **Il suo nome esatto**, e tocca **Cerca**. Si possono trovare solo le persone che hanno detto sì.

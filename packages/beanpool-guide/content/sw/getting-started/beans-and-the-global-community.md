@@ -3,7 +3,7 @@ slug: beans-and-the-global-community
 title: Maharagwe na jumuiya ya kimataifa
 summary: Lengo la jumuiya ya kimataifa, jumuiya moja kati ya nyingi, na unachokiona hapo: alama ya 🏘️ Jamii ya eneo, jumuiya ya mfano ya Example Valley, kwa nini Maharagwe husubiri hapo, na jinsi ya kuanza au kupata jumuiya ya ndani.
 related: finding-a-community, how-it-works, joining, communities, your-balance, decisions
-source-hash: 55de617338c84bd8
+source-hash: 0d235f6fbf279f35
 ---
 
 ## Kusudi la jumuiya ya kimataifa
@@ -31,7 +31,7 @@ Jumuiya ya eneo huongeza kumbukumbu ya nani aliyemsaidia nani, katika **Maharagw
 Baadhi ya sehemu za BeanPool huishi katika jumuiya ya eneo:
 
 - Maharagwe na Leja yako;
-- makubaliano, ambapo Maharagwe huhifadhiwa salama hadi kazi inapokamilika;
+- makubaliano, ambapo Maharagwe hushikiliwa kwa amana hadi kazi inapokamilika;
 - biashara, na Maharagwe ya pamoja ya Mali za Pamoja;
 - Maamuzi, kura zinazoifunga jumuiya;
 - mialiko.
@@ -55,7 +55,7 @@ Skrini zilizo na alama hiyo huonyesha **Bonde la Mfano**: jumuiya ya kubuni, ili
 
 - **Leja:** mfano wa mwanachama mwenye Maharagwe 85, nafasi ya kutumia hadi −200, beji ya uaminifu, na biashara chache za hivi karibuni, kama vile mkate, saa moja ya kutunza bustani na miche kadhaa.
 - **Mali za Pamoja:** Example Valley Bakery, biashara ambayo wanachama wake huisimamia, na Uamuzi mmoja: eneo la mboji, lililolipwa kutoka kwa Maharagwe ya pamoja ya Mali za Pamoja.
-- **Makubaliano yako,** katika Soko: mifano mitatu ya makubaliano: moja linalokungoja, moja lenye Maharagwe yaliyowekwa salama, na moja lililokamilika.
+- **Makubaliano yako,** katika Soko: mifano mitatu ya makubaliano: moja linalokungoja, moja lenye Maharagwe yaliyoshikiliwa kwa amana, na moja lililokamilika.
 
 Hakuna mtu katika Example Valley mwenye jina. Unaona "jirani", "Mali za Pamoja" au "Duka la Mikate la Bonde la Mfano". Hakuna kitu halisi, na hakuna chako.
 

@@ -4,12 +4,12 @@ title: Kişiler ve arkadaşlar
 summary: Topluluk üyelerini bulma, arkadaş ekleme ve kredi veriyorsanız insanların kredi limitlerini görme ve birine kefil olma.
 related: messages, your-profile, joining, blocking, credit-line, credit-risk, what-the-admins-can-see
 help: Topluluğunuzun üyeleri ve arkadaşlarınız. Profilini görmek için birine dokunun veya bir üyeye mesaj atmak için yanındaki 💬 simgesine dokunun.
-source-hash: 900b58b2585806ae
+source-hash: 04ef15bab79d0f23
 ---
 
 ## Kişileri bulma
 
-**Sohbet**'e, ardından **Kişiler**'e dokunun. Web uygulamasında sekmeler satırında **Kişiler** sekmesine dokunun. Üç düğme vardır:
+Telefonda ve web uygulamasında **Sohbet**'e, ardından **Kişiler**'e dokunun. Geniş bir ekranda web uygulamasının yan menüsünde de **Kişiler** bulunur. Üç düğme vardır:
 
 - **Arkadaşlar:** eklediğiniz kişiler.
 - **Topluluk:** her üye. Ada göre arayın. Telefonda **En yeni**, **Ad**, **Arkadaşlar**, **Güvenilenler** veya **Aktif** seçeneğine göre sıralayın. Küresel toplulukta bölgenize en yakın üyeleri gösterir: başka birini bulmak için bir adın en az 2 harfini yazın.

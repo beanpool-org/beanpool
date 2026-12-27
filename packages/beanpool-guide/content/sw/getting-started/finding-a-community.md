@@ -3,7 +3,7 @@ slug: finding-a-community
 title: Kupata jumuiya iliyo karibu nawe
 summary: Kutoka jumuiya ya kimataifa, pata jumuiya iliyo karibu nawe na uombe kujiunga, pata taarifa mpya inapoanza, au anza yako mwenyewe.
 related: joining, home, communities, beans-and-the-global-community, near-you, recovery
-source-hash: 6078ea7696e69fac
+source-hash: 4e6fd6968c6d9a2d
 ---
 
 ## Kwa nini jumuiya ya eneo
@@ -129,7 +129,7 @@ Jumuiya iliyoorodheshwa inapoanza ndani ya takriban km 25, kila mtu katika mduar
 
 Watu wanaweza kuomba kujiunga na jumuiya yako kutoka kwa jumuiya ya kimataifa, au kutoka kwenye skrini ya kwanza ya programu ya simu kwa anwani ya jumuiya yako. Mtu anapoomba, wamiliki na wasimamizi hupata arifa (**Mtu ameomba kujiunga na jumuiya yako.**) na idadi kwenye **Nyumbani** chini ya **Inakuhitaji** (**Watu 2 wameomba kujiunga**). Katika jumuiya ambayo mwanachama yeyote anaweza kualika, wanachama waliowasha **Maombi ya kujiunga** chini ya **Mapendeleo ya Arifa** huarifiwa pia, na ikiwa hakuna anayejibu ndani ya siku 3, idadi huonyeshwa kwa kila mwanachama kwenye **Nyumbani** ili mtu aweze kuwakaribisha.
 
-Arifa hufungua programu ya simu. Kugusa mstari huo hufungua **Watu**, kisha **Mialiko**, katika programu yoyote unayotumia. Kwenda huko mwenyewe, gusa **Gumzo**, kisha **Watu**, kisha **Mialiko** katika programu ya simu, au fungua **Watu**, kisha **Mialiko** katika programu ya wavuti. Maombi yameorodheshwa chini ya **Wanataka kujiunga**, yakiwa na jina lao, maneno yao na walikotoka, na vitufe viwili vilevile katika programu zote mbili.
+Arifa hufungua programu ya simu. Kugusa mstari huo hufungua **Watu**, kisha **Mialiko**, katika programu yoyote unayotumia. Kwenda huko mwenyewe, gusa **Gumzo**, kisha **Watu**, kisha **Mialiko**, katika programu yoyote. Maombi yameorodheshwa chini ya **Wanataka kujiunga**, yakiwa na jina lao, maneno yao na walikotoka, na vitufe viwili vilevile katika programu zote mbili.
 
 - **Alika:** hutengeneza mwaliko ambao akaunti yao pekee ndiyo inayoweza kuutumia. Programu yao huupata yenyewe, na wanajiunga kwa mguso mmoja.
 - **Si sasa:** hawataarifiwi. Wanaendelea kuona "bado hakuna jibu", na hawawezi kuomba tena kwa siku 30.

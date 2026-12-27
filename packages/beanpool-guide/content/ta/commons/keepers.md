@@ -3,7 +3,7 @@ slug: keepers
 title: பொறுப்பாளர்கள்
 summary: கூட்டு முயற்சியை நடத்தி அதன் பின்னால் நிற்கும் மக்கள். இணைவது, மறுப்பது மற்றும் விலகுவது எப்படி.
 related: enterprises, rules, credit-line, commons-fund
-source-hash: da08d42d0c24207b
+source-hash: 7413c0f4e6022597
 ---
 
 ## ஒரு பொறுப்பாளர் என்ன செய்கிறார்

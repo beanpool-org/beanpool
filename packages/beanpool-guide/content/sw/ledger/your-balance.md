@@ -4,7 +4,7 @@ title: Salio lako na historia
 summary: Maharagwe mangapi unayo, yaliyozuiliwa, kila biashara na zawadi, na nani anaweza kuona salio lako.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: Maharagwe yako: uliyo nayo, yaliyozuiliwa katika makubaliano, na kila biashara na zawadi. Kila mtu huanzia sifuri.
-source-hash: 37384dacdaea39e0
+source-hash: 5d526b4d7dedf8d5
 ---
 
 ## Kuifungua
@@ -20,7 +20,7 @@ Leja hufunguka kwenye **Mkoba**. Kichupo chake cha pili ni **Viwango** (uaminifu
 - **Mali za Pamoja:** hazina ya pamoja ya jumuiya yako.
 - **Kikomo cha mkopo:** jinsi unavyoweza kwenda chini ya sifuri, kama kiasi: 500 inamaanisha unaweza kushuka hadi −500. Pia inaeleza hiyo ni takriban msaada kiasi gani, kwa maharagwe 40 kwa saa. Tazama "Kikomo chako cha mkopo".
 - Maharagwe yako mangapi yanayoshikiliwa katika makubaliano yanayoendelea, yanapokuwepo. Gusa mstari huo ili kufungua **Makubaliano yako** kwenye **Inaendelea**, ambapo makubaliano hayo yalipo. Kwenye wavuti ni kisanduku cha **Imeshikiliwa kwa amana**.
-- **Ada ya kila mwezi:** huonyeshwa unaposhikilia maharagwe. Tazama "Ada ya mzunguko".
+- **Ada ya kila mwezi:** huonyeshwa unaposhikilia maharagwe. Tazama "Ada ya kila mwezi".
 - **Ahadi za miradi:** maharagwe uliyoahidi kwa miradi, ikiwa yapo.
 - **Tuma Maharagwe:** tuma zawadi. Tazama "Kutuma zawadi".
 
@@ -38,4 +38,4 @@ Orodha haina utafutaji au vichujio bado.
 
 ## Vitufe vya ⓘ
 
-Kwenye simu, gusa **ⓘ** kando ya Salio lako kwa maelezo mafupi ya salio lako na kikomo chako cha mkopo. Kadi iliyo juu ya Leja inajieleza yenyewe: iguse, kwenye simu au wavuti, kwa ajili ya **Maharagwe yako na kikomo chako cha mkopo**.
+Kwenye simu, gusa **ⓘ** kando ya Salio lako kwa maelezo mafupi ya salio lako na kikomo chako cha mkopo. Kadi iliyo juu ya Leja inajieleza yenyewe: iguse, kwenye simu au wavuti, kwa ajili ya **Maharagwe yako na kikomo chako cha mkopo**. Ikiwa msimamizi amegandisha kikomo chako cha mkopo, kadi inasema hivyo badala ya upau, na kuigusa hakufanyi chochote.

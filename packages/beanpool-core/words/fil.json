@@ -776,11 +776,17 @@
   "Your first week": "Iyong unang linggo",
   "🤝 IN TRUST": "🤝 NASA TIWALA",
   "✋ ASKED": "✋ HININGI",
-  "{name} · {n} Beans held · since {date}": "{name} · {n} Munggo na hawak · mula {date}",
+  "{name} · {n} Bean held · since {date}|{name} · {n} Beans held · since {date}": {
+    "one": "{name} · {n} Munggo na hawak · mula {date}",
+    "other": "{name} · {n} Munggo na hawak · mula {date}"
+  },
   "{name} · no Beans held · since {date}": "{name} · walang Munggo na hawak · mula {date}",
   "Deals under way: {n}": "Mga kasunduang nagaganap: {n}",
   "You act for {name} here.": "Kumikilos ka para sa {name} dito.",
-  "You're helping with this · {n} Beans held for you": "Tumutulong ka rito · {n} Munggo na hawak para sa iyo",
+  "You're helping with this · {n} Bean held for you|You're helping with this · {n} Beans held for you": {
+    "one": "Tumutulong ka rito · {n} Munggo na hawak para sa iyo",
+    "other": "Tumutulong ka rito · {n} Munggo na hawak para sa iyo"
+  },
   "You're helping with this · no Beans held": "Tumutulong ka rito · walang Munggo na hawak",
   "You offered to help · waiting on {name}": "Nag-alok kang tumulong · hinihintay si {name}",
   "You asked to borrow it · nothing is held until {name} says yes": "Humiling kang hiramin ito · walang hawak hangga't hindi pumapayag si {name}",
@@ -3252,7 +3258,10 @@
     "other": "Ang {n} kilo sa {price} munggo bawat kilo ay umaabot sa {total} munggo."
   },
   "Buy for {enterprise}": "Bilhin para sa {enterprise}",
-  "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": "Magbabayad ang {stall} kay {seller} ng {n} munggo para sa {count} na “{title}”. Makakatanggap si {seller} ng {net} munggo; {fee} munggo ang mapupunta sa Komun. Munggo lang ang inililipat ng BeanPool. Ang anumang cash ay sa pagitan ninyo ng bumili.",
+  "{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Bean goes to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.|{stall} pays {seller} {total} for {count} of “{title}”. {seller} gets {net}; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": {
+    "one": "Magbabayad ang {stall} kay {seller} ng {total} para sa {count} na “{title}”. Makakatanggap si {seller} ng {net}; {fee} munggo ang mapupunta sa Komun. Munggo lang ang inililipat ng BeanPool. Ang anumang cash ay sa pagitan ninyo ng bumili.",
+    "other": "Magbabayad ang {stall} kay {seller} ng {total} para sa {count} na “{title}”. Makakatanggap si {seller} ng {net}; {fee} munggo ang mapupunta sa Komun. Munggo lang ang inililipat ng BeanPool. Ang anumang cash ay sa pagitan ninyo ng bumili."
+  },
   "An enterprise can take up only an Offer priced for each one.": "Isang Alok lamang na may presyo bawat isa ang maaaring kunin ng isang negosyo.",
   "That sale was cancelled, so nothing more was paid.": "Nakansela ang bentang iyon, kaya wala nang ibinayad.",
   "This Offer is no longer on the board, so nothing was paid.": "Wala na sa board ang Alok na ito, kaya walang ibinayad.",
@@ -3392,7 +3401,10 @@
   "Clear": "Burahin",
   "Back": "Bumalik",
   "Pay now": "Magbayad ngayon",
-  "This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand.": "Agad nitong binabayaran si {seller}: makukuha niya ang {net} munggo at {fee} munggo ang mapupunta sa Komun, kaya gamitin lang ito kapag nasa kamay mo na ang produkto.",
+  "This pays {seller} straight away: they get {net} and {fee} Bean goes to the Commons, so use it only with the goods in hand.|This pays {seller} straight away: they get {net} and {fee} Beans go to the Commons, so use it only with the goods in hand.": {
+    "one": "Agad nitong binabayaran si {seller}: makukuha niya ang {net} at {fee} munggo ang mapupunta sa Komun, kaya gamitin lang ito kapag nasa kamay mo na ang produkto.",
+    "other": "Agad nitong binabayaran si {seller}: makukuha niya ang {net} at {fee} munggo ang mapupunta sa Komun, kaya gamitin lang ito kapag nasa kamay mo na ang produkto."
+  },
   "Pay now is only for an Offer priced for each one. Take this one up and release it once you have what you paid for.": "Ang Magbayad ngayon ay para lamang sa Alok na may presyo bawat isa. Kunin ito at pakawalan ang bayad kapag nasa iyo na ang binayaran mo.",
   "You already have a deal under way on this Offer. Release it from Your deals once you have what you paid for.": "May kasalukuyang kasunduan ka na sa Alok na ito. Pakawalan ito mula sa Mga kasunduan mo kapag nasa iyo na ang binayaran mo.",
   "Pay now didn’t go through, so nothing was paid.": "Hindi dumaan ang Magbayad ngayon, kaya walang ibinayad.",

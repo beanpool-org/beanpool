@@ -16,7 +16,7 @@ related: my-deals, notifications, credit-line, leaving-or-deleting
 - Nobody can send you new requests.
 - You cannot post or start a deal yourself.
 - Your balance and your credit line stay as they are.
-- Gifts still work, and the circulation fee on large balances still applies.
+- Gifts still work, and the monthly fee on large balances still applies.
 
 ## Coming back
 

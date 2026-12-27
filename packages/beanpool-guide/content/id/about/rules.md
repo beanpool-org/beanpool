@@ -3,7 +3,7 @@ slug: rules
 title: Aturan dan cara kerja keputusan
 summary: Pemungutan suara, partisipasi, suara rahasia, siapa yang berhak memilih, penangguhan, mengeluarkan anggota, komunitas kecil, pengurus, serta koordinator dan koordinator utama.
 related: decisions, proposing-a-decision, polls, keepers, groups, people
-source-hash: bae1cf96508788d8
+source-hash: 15ab2ff449fcc8fe
 ---
 
 ## Dua cara bertanya kepada komunitas

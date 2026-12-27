@@ -3,7 +3,7 @@ slug: credit-line
 title: Dein Kreditrahmen
 summary: Wie weit du ins Minus gehen kannst und wie dieser Rahmen wächst.
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: a5f90f2afc41fcef
+source-hash: 5220e31b412ada33
 ---
 
 ## Was es ist
@@ -17,11 +17,13 @@ Im **Buch** zeigt oben eine Karte **Dein Kontostand** als Leiste in Regenbogenfa
 - der Punkt zeigt, wo dein Kontostand jetzt steht;
 - **0**, in der Mitte, ist **ausgeglichen**: Du hast so viel gegeben, wie du erhalten hast;
 - das linke Ende ist **dein Limit**: das Tiefste, bis zu dem dein Kontostand gehen kann;
-- bei **+200** steht **Gebühr beginnt**: Hältst du mehr als 200 Bohnen, fällt auf den Teil darüber eine kleine Monatsgebühr an (siehe „Die Umlaufgebühr“);
+- bei **+200** steht **Gebühr beginnt**: Hältst du mehr als 200 Bohnen, fällt auf den Teil darüber eine kleine Monatsgebühr an (siehe „Die Monatsgebühr“);
 - der dünne Streifen unter der linken Hälfte zeigt, woraus dein Kreditrahmen besteht: Ein voller Block ist Kredit, den du durch Handeln erarbeitet hast, ein umrandeter Block ist Kredit, für den jemand für dich einsteht;
 - ein gestreifter Teil ist vorerst geschlossen: Deine aktiven Angebote öffnen ihn.
 
 Bevor du einen Kreditrahmen hast, ist die linke Hälfte gestreift und zeigt **noch kein Kredit**.
+
+Wenn ein Admin deinen Kreditrahmen eingefroren hat, gibt es hier keine Leiste und nichts zum Antippen. Stattdessen sagt eine Karte **Dein Kreditrahmen ist eingefroren**.
 
 Unter **Wallet**, unterhalb der Tabs, nennen zwei Sätze die Summen, zum Beispiel „Du schuldest 50 Bohnen“ und „Du kannst 450 mehr von deinem Kreditrahmen von 500 ausgeben.“ Darunter, und unter einem Hinweis, falls es einen gibt, nennt eine Zeile die Teile und immer den ganzen Rahmen, zum Beispiel „Kreditrahmen 500: ■ Durch Handeln bisher erarbeitet 0 · □ @Jane hat mit 500 gebürgt“.
 

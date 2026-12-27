@@ -4,7 +4,7 @@ title: Özel kişi listeniz
 summary: Yalnızca sizin açabildiğiniz bir kişi listesi; herhangi bir telefonda veya tarayıcıda ve üyesi olduğunuz her toplulukta. İnsanları listeye getirme, onları davet etme ve topluluğunuzun sunucusunun neleri görüp neleri göremediği.
 related: messages, people, blocking, privacy, recovery, leaving-or-deleting
 help: Özel kişi listeniz. Listeyi yalnızca siz açabilirsiniz. İnsanları telefonunuzdan veya bir kişi dosyasından getirin, birini elle ekleyin ya da davet edin.
-source-hash: 15d39b6f9561da20
+source-hash: 67becbdadf5f8512
 ---
 
 ## Nedir
@@ -18,7 +18,7 @@ Arkadaşlarla aynı şey değildir. Bir arkadaş tek bir topluluğa aittir ve on
 **Sohbet**'e dokunun.
 
 - **Telefonda:** arama kutusunun bulunduğu satırda, kalemin yanındaki kişiler düğmesine dokunun. Siz onu kullanana ya da kapatana kadar, o satırın altında **Kişilerini yanında getir.** yazan bir satır, yanında **Kişileri içe aktar** ve ⓘ ile görünür.
-- **Web uygulamasında:** **Yeni Doğrudan Mesaj** düğmesinin yanındaki **Kişileri içe aktar** düğmesine dokunun. Listenizde biri olduğunda düğmede **Kişiler** yazar. Yanındaki ⓘ listenin nasıl saklandığını anlatır.
+- **Web uygulamasında:** arama kutusunun satırında, kalemin yanındaki kişiler düğmesine dokunun. Listenizde biri olana kadar adı **Kişileri içe aktar**, sonra **Kişiler** olur. O sayfadaki ⓘ listenin nasıl saklandığını anlatır.
 
 Her iki uygulamada da **Yeni Mesaj** ekranının ilk satırı da onu açar.
 

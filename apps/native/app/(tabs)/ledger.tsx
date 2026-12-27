@@ -28,8 +28,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { hapticSuccess, hapticWarning } from '../../utils/haptics';
 import { CurrencyDisplay } from '../../components/CurrencyDisplay';
 import { MemberAvatar } from '../../components/MemberAvatar';
-import { BalanceInfoModal } from '../../components/info-content/BalanceInfoModal';
-import { CirculationInfoModal } from '../../components/info-content/CirculationInfoModal';
 import { CommonsInfoModal } from '../../components/CommonsInfoModal';
 import { CreditSheet } from '../../components/CreditSheet';
 import { HowBeansSheet } from '../../components/HowBeansSheet';
@@ -235,9 +233,7 @@ export default function LedgerScreen() {
     const [pledgeHistory, setPledgeHistory] = useState<any[]>([]);
     const [exporting, setExporting] = useState(false);
 
-    const [showBalanceInfo, setShowBalanceInfo] = useState(false);
     const [showCommonsInfo, setShowCommonsInfo] = useState(false);
-    const [showCirculationInfo, setShowCirculationInfo] = useState(false);
     // The sheet a tap on the credit card opens, "Your Beans and your credit line" (slice R2).
     const [showCreditSheet, setShowCreditSheet] = useState(false);
     const [myVouching, setMyVouching] = useState<MyVouching | null>(null);
@@ -929,6 +925,13 @@ export default function LedgerScreen() {
     };
 
     // ─── Wallet Tab ───────────────────────────────────────────────────────────
+    // The balance's ⓘ and the Monthly fee box open the one sheet, "Your Beans and your credit line" (money words §2.11). With
+    // no figures read the sheet would state a credit line it doesn't know ("You have no credit line yet"), so each opens its
+    // guide page instead, which the app carries: it opens with the community unreachable.
+    const openMoneyHelp = (slug: 'credit-line' | 'circulation-fee') => {
+        if (creditUnread) router.push({ pathname: '/guide/[slug]', params: { slug } });
+        else setShowCreditSheet(true);
+    };
     const renderActivityHeader = () => {
         // The ledger's own monthly demurrage: core's one copy of the brackets (circulation.ts), never a copy here.
         // Whole hundredths: the charge is truncated once (core circulationChargeOf), so it is 0 or at least one hundredth.
@@ -952,7 +955,7 @@ export default function LedgerScreen() {
                         accessibilityLabel={t('About your balance')}
                         hitSlop={8}
                         style={styles.heroInfo}
-                        onPress={() => setShowBalanceInfo(true)}
+                        onPress={() => openMoneyHelp('credit-line')}
                     >
                         <MaterialCommunityIcons name="information-outline" size={18} color={colors.text.muted} />
                     </Pressable>
@@ -1011,7 +1014,7 @@ export default function LedgerScreen() {
 
                 {/* ── Community Circulation ── */}
                 {balanceState.balance_c > 0 && (
-                    <Pressable style={[styles.circBox, amber && styles.circBoxAmber]} accessibilityRole="button" onPress={() => setShowCirculationInfo(true)}>
+                    <Pressable style={[styles.circBox, amber && styles.circBoxAmber]} accessibilityRole="button" onPress={() => openMoneyHelp('circulation-fee')}>
                         <View style={styles.circRow}>
                             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 }}>
                                 <MaterialCommunityIcons name="leaf" size={15} color={amber ? colors.feedback.warning.fg : colors.feedback.success.fg} />
@@ -1441,9 +1444,7 @@ export default function LedgerScreen() {
             />
 
             </View>
-            <BalanceInfoModal isOpen={showBalanceInfo} onClose={() => setShowBalanceInfo(false)} />
             <CommonsInfoModal isOpen={showCommonsInfo} onClose={() => setShowCommonsInfo(false)} commonsBalance={standingUnread ? undefined : balanceState.commons_c} />
-            <CirculationInfoModal isOpen={showCirculationInfo} onClose={() => setShowCirculationInfo(false)} />
             <CreditSheet
                 visible={showCreditSheet}
                 answer={balanceState}

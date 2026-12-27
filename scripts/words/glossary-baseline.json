@@ -4,7 +4,6 @@
     "apps/native/words/ar": {
       "numbers": [
         "0053ebf8b3",
-        "016fa4d0f9",
         "13a3641ce1",
         "1b6d135bfd",
         "1d57a5a866",
@@ -23,7 +22,6 @@
         "78299bc822",
         "7daff0e04d",
         "822dfc1581",
-        "85d15dbaf2",
         "862857e44e",
         "889f8d40c0",
         "8b1b37f12f",
@@ -45,7 +43,6 @@
     },
     "apps/native/words/bn": {
       "numbers": [
-        "85d15dbaf2",
         "d4fc8e7fad"
       ],
       "untranslatable": [
@@ -92,8 +89,6 @@
         "34c3cf64e6",
         "36650e6b8c",
         "38706af282",
-        "39bff46cef",
-        "46e875eb1f",
         "474c74d246",
         "475bbbc5ba",
         "49a295679c",
@@ -103,7 +98,6 @@
         "5ae5f00100",
         "5b450d6ea2",
         "5b45c0e808",
-        "5d288b0fbe",
         "61b313878d",
         "6593a66fe6",
         "67b82c993e",
@@ -129,7 +123,6 @@
         "b64fae00ce",
         "ba10a05b34",
         "bb5cfe4e60",
-        "c2620639a5",
         "c29f5e0b58",
         "c669898014",
         "c6d7ca6878",
@@ -138,7 +131,6 @@
         "cd609faa87",
         "cfd5650c8c",
         "d1b1642508",
-        "d5542cfc29",
         "d8ca368dba",
         "df354ec5b0",
         "e09d6a4c94",
@@ -157,9 +149,6 @@
       ]
     },
     "apps/native/words/fa": {
-      "numbers": [
-        "85d15dbaf2"
-      ],
       "untranslatable": [
         "0194f79852",
         "7cfe9ebd50",
@@ -181,22 +170,17 @@
         "17765c85d1",
         "177fc23447",
         "1cabb52f7d",
-        "1ce77f2b74",
         "1d2fc66734",
         "291451c13f",
         "2f58cfdb77",
         "31f31ed1c9",
         "34c3cf64e6",
         "36650e6b8c",
-        "39bff46cef",
-        "46e875eb1f",
         "474c74d246",
         "483ce80344",
         "4e87457da0",
         "5296511cbf",
         "5b450d6ea2",
-        "5d288b0fbe",
-        "5d40b2d247",
         "6828d862c6",
         "6d88723930",
         "72288bc58a",
@@ -213,13 +197,11 @@
         "a6a2b30b08",
         "a74771d0b8",
         "ab26dc9ad9",
-        "afa35b6593",
         "b4906b4cf1",
         "b5e5f4e1d7",
         "ba10a05b34",
         "bb5cfe4e60",
         "be1d15f8a3",
-        "c2620639a5",
         "c6d7ca6878",
         "c77f67de53",
         "caa3a14716",
@@ -237,20 +219,9 @@
         "e0c0052edf"
       ]
     },
-    "apps/native/words/hi": {
-      "numbers": [
-        "85d15dbaf2"
-      ]
-    },
-    "apps/native/words/ja": {
-      "numbers": [
-        "85d15dbaf2"
-      ]
-    },
     "apps/native/words/ko": {
       "numbers": [
         "3076877414",
-        "85d15dbaf2",
         "e1cb8576dc"
       ],
       "untranslatable": [
@@ -261,7 +232,6 @@
       "numbers": [
         "01bf6f3e20",
         "3453b1145e",
-        "85d15dbaf2",
         "8d666c915f",
         "b905142f89",
         "e392efcfb5"
@@ -297,9 +267,7 @@
         "33ea4ee82a",
         "34c3cf64e6",
         "36650e6b8c",
-        "39bff46cef",
         "3ef235c41c",
-        "42232bbe0c",
         "474c74d246",
         "483ce80344",
         "4e87457da0",
@@ -307,8 +275,6 @@
         "5669773486",
         "5b450d6ea2",
         "5b45c0e808",
-        "5d288b0fbe",
-        "5d40b2d247",
         "61b313878d",
         "6593a66fe6",
         "6828d862c6",
@@ -326,13 +292,11 @@
         "a1fec1188b",
         "a74771d0b8",
         "ab26dc9ad9",
-        "afa35b6593",
         "b4906b4cf1",
         "b5e5f4e1d7",
         "ba10a05b34",
         "bb5cfe4e60",
         "be1d15f8a3",
-        "c2620639a5",
         "c669898014",
         "c6d7ca6878",
         "c77f67de53",
@@ -367,7 +331,6 @@
         "166b33c0da",
         "16eba5e2fa",
         "18c3af32fa",
-        "1ce77f2b74",
         "1d092af50e",
         "21622e9219",
         "244c1d71c2",
@@ -382,8 +345,6 @@
         "321c8a8618",
         "33ea4ee82a",
         "36650e6b8c",
-        "39bff46cef",
-        "3d48e74cb8",
         "463490e972",
         "467c21cee7",
         "474c74d246",
@@ -395,7 +356,6 @@
         "5669773486",
         "581f7c050e",
         "5b45c0e808",
-        "5d288b0fbe",
         "5f5934ac5c",
         "61b313878d",
         "620655321f",
@@ -428,7 +388,6 @@
         "be1d15f8a3",
         "be693135f5",
         "c22738652a",
-        "c2620639a5",
         "c669898014",
         "ca9378d8e1",
         "cae7d624bd",
@@ -436,7 +395,6 @@
         "cdea2d45d1",
         "cfd5650c8c",
         "d4f125b15d",
-        "d5542cfc29",
         "d6a2cacf1e",
         "db434b4f74",
         "e160706072",
@@ -459,7 +417,6 @@
         "5b2d9da807",
         "68fc5d719c",
         "7a0d82f687",
-        "85d15dbaf2",
         "b905142f89",
         "d3a52ae719",
         "d51aa4c123",
@@ -499,23 +456,14 @@
     "apps/native/words/ur": {
       "numbers": [
         "01bf6f3e20",
-        "85d15dbaf2",
         "e392efcfb5"
-      ]
-    },
-    "apps/native/words/vi": {
-      "numbers": [
-        "85d15dbaf2"
       ]
     },
     "apps/native/words/zh-Hans": {
       "numbers": [
-        "016fa4d0f9",
         "01bf6f3e20",
         "32bb89b3af",
         "58e74afcd0",
-        "818e50c639",
-        "85d15dbaf2",
         "889f8d40c0",
         "8b1b37f12f",
         "9898e22b69",
@@ -527,11 +475,8 @@
     },
     "apps/native/words/zh-Hant": {
       "numbers": [
-        "016fa4d0f9",
         "01bf6f3e20",
         "32bb89b3af",
-        "818e50c639",
-        "85d15dbaf2",
         "889f8d40c0",
         "8b1b37f12f",
         "9898e22b69",

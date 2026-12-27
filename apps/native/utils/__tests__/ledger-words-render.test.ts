@@ -3,9 +3,9 @@
  * The Ledger tab and its info sheets in the member's language (words slice S3, sweep B8): app/(tabs)/ledger.tsx rendered
  * for real inside the real LanguageProvider, with what only the Ledger draws drawn for real too: the frozen card's and
  * the bar's lines (utils/credit-line-card.ts), the rows' holds and dates, Example Valley's rows in preview, and every
- * sheet it opens (Your Beans and your credit line, Available Balance, System Circulation) with their frame
- * (components/InfoModal.tsx). The sheets nothing on the Ledger opens (Trust & Reputation, Pricing & Fees, Your deals & Trust
- * Hold, Invites & Vouching) are rendered on their own. React Native's host components are plain tags carrying their accessibility props,
+ * sheet it opens (Your Beans and your credit line: from the credit card, the balance's ⓘ and the Monthly fee box). The
+ * sheets nothing on the Ledger opens (Pricing & Fees, Invites & Vouching) are rendered on their own, with their frame
+ * (components/InfoModal.tsx). React Native's host components are plain tags carrying their accessibility props,
  * placeholders and the layout props the 320 dp checks read; the node client answers a member's ledger.
  *
  * In the pseudo-locale (`xx`: every sentence accented, padded ~35 % and bracketed) any text, screen-reader label,
@@ -144,9 +144,7 @@ import { catalogsFor } from '../words-catalogs';
 import { DrawnInLanguage, LanguageProvider } from '../../components/LanguageProvider';
 import { LanguageRow } from '../../components/LanguagePicker';
 import { PricingInfoModal } from '../../components/info-content/PricingInfoModal';
-import { TrustInfoModal } from '../../components/info-content/TrustInfoModal';
 import { handOverSend } from '../send-handoff';
-import { DealsInfoModal } from '../../components/info-content/DealsInfoModal';
 import { InviteInfoModal } from '../../components/info-content/InviteInfoModal';
 import { KNOWN_FROZEN, frozenDebitLine } from '../credit-line-card';
 import LedgerScreen from '../../app/(tabs)/ledger';
@@ -359,26 +357,6 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
         expect(byTestId('credit-sheet')).toBeNull();
     });
 
-    it('Trust & Reputation: the trust formula and the tiers, every number in place', async () => {
-        await renderIn('xx', createElement(TrustInfoModal, { isOpen: true, onClose() {} }));
-        expect(text()).toContain(xx('Trust & Reputation'));
-        expect(text()).toContain(xx('2. REPUTATION MULTIPLIER'));
-        expect(text()).toContain(xx('**{n} stars** = **{share}%** of score').replace('{n}', '5.0').replace('{share}', '100').replace(/\*\*/g, ''));
-        expect(text()).toContain(xx('**{n} star** = **{share}%** of score').replace('{n}', '1.0').replace('{share}', '60').replace(/\*\*/g, ''));
-        expect(bypassing(), 'Trust Formula').toEqual([]);
-        await click(row('Tiers & Perks'), 'Tiers & Perks');
-        expect(text()).toContain(xx('OPEN TO EVERYONE — NO TIER REQUIRED'));
-        // The node's own table, never a copy: where Elder and Resident start, in trust. Never the credit floor: a confirmed
-        // member's floor holds the known floor too, which no tier counts (Marty, 21 Oct: "Badge counts what they did only").
-        // Trust is credit in whole hundredths (core's TIER_LEVELS), written as every figure is: Elder from 1400, and Resident
-        // up to one hundredth below Steward's 600 (599.99; "599" when trust was whole Beans).
-        expect(text()).toContain(xx('Reached at **{trust}** trust').replace('{trust}', formatHundredths(TIER_LEVELS[3].minCredit, 'xx')).replace(/\*\*/g, ''));
-        expect(text()).toContain(xx('Reached at **{trust}** trust (up to {upTo})')
-            .replace('{trust}', formatHundredths(TIER_LEVELS[1].minCredit, 'xx')).replace('{upTo}', formatHundredths(TIER_LEVELS[2].minCredit - 1, 'xx')).replace(/\*\*/g, ''));
-        expect(text()).toContain(xx('Reached at **{trust}** trust (up to {upTo})').replace('{trust}', '200').replace('{upTo}', '599.99').replace(/\*\*/g, ''));
-        expect(bypassing(), 'Tiers & Perks').toEqual([]);
-    });
-
     it('the Wallet: the balance and its metrics, Community Circulation, pledges, every kind of row, Export when it fails', async () => {
         await renderIn('xx');
         await click(byTestId('ledger-wallet-tab'), 'Wallet');
@@ -439,22 +417,40 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
         expect(bypassing(), 'sent').toEqual([]);
     });
 
-    it('Available Balance and System Circulation, each tab', async () => {
+    it('the balance\'s ⓘ and the Monthly fee box each open the one credit sheet, its two fees in it; no sheet of their own', async () => {
         await renderIn('xx');
-        await click(byTestId('ledger-wallet-tab'), 'Wallet');
+        for (const [door, what] of [[byTestId('bean-sheet-open'), 'About your balance'], [row('Monthly fee'), 'Monthly fee']] as const) {
+            await click(door, what);
+            expect(byTestId('credit-sheet'), what).not.toBeNull();
+            expect(CREDIT_SHEET_PARTS.map((id) => byTestId(`credit-sheet-part-${id}`) !== null), what).toEqual(CREDIT_SHEET_PARTS.map(() => true));
+            expect(host.querySelectorAll('[data-modal]'), what).toHaveLength(1);
+            expect(text(), what).not.toMatch(/Available Balance|System Circulation|Debt Recovery/);
+            expect(bypassing(), what).toEqual([]);
+            expect(pushes, what).toEqual([]);
+            await click(byLabel(xx('Close')), 'Close');
+            expect(byTestId('credit-sheet'), what).toBeNull();
+        }
+    });
+
+    it('a community that can\'t be reached and no line on this phone: each opens its guide page, never a sheet that claims a line', async () => {
+        // getBalance's answer from a phone that has a balance but never got the node's figures for the line (db.ts `lineKnown`).
+        ledger.balance = { ...RESIDENT, floor_c: 0, usableFloor_c: 0, lineKnown: false };
+        await renderIn('xx');
         await click(byTestId('bean-sheet-open'), 'About your balance');
-        expect(text()).toContain(xx('Available Balance'));
-        expect(bypassing(), 'Your Balance').toEqual([]);
-        await click(row('Credit line'), 'Credit line');
-        expect(text()).toContain(xx('WHY A CREDIT LINE?'));
-        expect(bypassing(), 'Credit line').toEqual([]);
-        await click(byLabel(xx('Close')), 'Close');
         await click(row('Monthly fee'), 'Monthly fee');
-        expect(text()).toContain(xx('System Circulation'));
-        expect(bypassing(), 'the circulation fee').toEqual([]);
-        await click(row('Debt Recovery'), 'Debt Recovery');
-        expect(text()).toContain(xx('CLEARING YOUR DEBT'));
-        expect(bypassing(), 'Debt Recovery').toEqual([]);
+        expect(byTestId('credit-sheet')).toBeNull();
+        expect(pushes).toEqual([
+            { pathname: '/guide/[slug]', params: { slug: 'credit-line' } },
+            { pathname: '/guide/[slug]', params: { slug: 'circulation-fee' } },
+        ]);
+    });
+
+    it('a balance read that fails with nothing on this phone: the ⓘ opens the credit line\'s guide page', async () => {
+        net.answer = (name) => (name === 'getBalance' ? Promise.reject(new Error('Network request failed')) : undefined);
+        await renderIn('xx');
+        await click(byTestId('bean-sheet-open'), 'About your balance');
+        expect(byTestId('credit-sheet')).toBeNull();
+        expect(pushes).toEqual([{ pathname: '/guide/[slug]', params: { slug: 'credit-line' } }]);
     });
 
     it('a member with no credit line and no trade yet: the starter card, a quiet Send with its reason, the same words when another page asks, no rows yet', async () => {
@@ -537,10 +533,9 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
         expect(bypassing([...sample, ...OTHERS])).toEqual([]);
     });
 
-    it('the sheets nothing on the Ledger opens: Pricing & Fees, Your deals & Trust Hold, Invites & Vouching', async () => {
+    it('the sheets nothing on the Ledger opens: Pricing & Fees, Invites & Vouching', async () => {
         const sheets: Array<[ReactElement, string[]]> = [
             [createElement(PricingInfoModal, { isOpen: true, onClose() {} }), ['🔒 Transaction Fee']],
-            [createElement(DealsInfoModal, { isOpen: true, onClose() {} }), ['⚖️ Disputes', '⭐ Reviews']],
             [createElement(InviteInfoModal, { isOpen: true, onClose() {} }), ['🤝 Vouching']],
         ];
         for (const [sheet, tabs] of sheets) {
@@ -631,9 +626,11 @@ describe('the Ledger at 320 dp with 1.3× text, in the pseudo-locale', () => {
         await click(Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').startsWith('Mia')), 'Mia');
         await type(byPlaceholder('Amount'), '5');
         expect(styleOf(spanSaying(xxf('{name} gets:', { name: 'Mia' }))).flexShrink).toBe(1);
-        // A sheet's title wraps beside its close button; its bracket rows wrap on their own side.
+        // A sheet's title wraps beside its close button: the credit sheet the ⓘ opens, and the other sheets' frame (InfoModal).
         await click(byTestId('bean-sheet-open'), 'About your balance');
-        const title = spanSaying(xx('Available Balance'))!;
+        expect(styleOf(spanSaying(xx('Your Beans and your credit line')))).toMatchObject({ flex: 1 });
+        await renderIn('xx', createElement(PricingInfoModal, { isOpen: true, onClose() {} }));
+        const title = spanSaying(xx('Pricing & Fees'))!;
         expect(styleOf(title).flexShrink).toBe(1);
         expect(styleOf(title.parentElement).flexShrink).toBe(1);
     });

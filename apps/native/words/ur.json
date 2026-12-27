@@ -649,27 +649,6 @@
   "Meet somewhere public the first time.": "پہلی بار کسی عوامی جگہ پر ملیں۔",
   "Don't share your home address until you've met.": "ملنے سے پہلے اپنے گھر کا پتہ کبھی شیئر نہ کریں۔",
   "Tell a friend where and when you're meeting.": "کسی دوست کو بتائیں کہ آپ کہاں اور کب مل رہے ہیں۔",
-  "{n} report to review|{n} reports to review": {
-    "one": "جائزے کے لیے {n} رپورٹ",
-    "other": "جائزے کے لیے {n} رپورٹس"
-  },
-  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
-    "one": "{n} رکا ہوا تبادلہ فیصلے کا منتظر ہے",
-    "other": "{n} رکے ہوئے تبادلے فیصلے کے منتظر ہیں"
-  },
-  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
-    "one": "{n} ہنگامی معطلی اپنے 7 دنوں میں",
-    "other": "{n} ہنگامی معطلیاں اپنے 7 دنوں میں"
-  },
-  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
-    "one": "{n} ہنگامی معطلی جس پر کمیونٹی ووٹ دے رہی ہے",
-    "other": "{n} ہنگامی معطلیاں جن پر کمیونٹی ووٹ دے رہی ہے"
-  },
-  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
-    "one": "{n} برطرفی اپنی 7 روزہ رعایتی مدت میں",
-    "other": "{n} برطرفیاں اپنی 7 روزہ رعایتی مدت میں"
-  },
-  "the node restarted after an unclean shutdown": "غیر متوقع بندش کے بعد نوڈ دوبارہ شروع ہوا",
   "{items} and {last}": "{items} اور {last}",
   "closes within the hour": "ایک گھنٹے کے اندر بند ہو جائے گا",
   "closes in {n} hour|closes in {n} hours": {
@@ -701,14 +680,6 @@
   "Unread messages from {n} person|Unread messages from {n} people": {
     "one": "{n} فرد کی طرف سے غیر پڑھے ہوئے پیغامات",
     "other": "{n} افراد کی طرف سے غیر پڑھے ہوئے پیغامات"
-  },
-  "{n} new line in {name}|{n} new lines in {name}": {
-    "one": "{name} میں {n} نئی سطر",
-    "other": "{name} میں {n} نئی سطریں"
-  },
-  "New lines in {n} of your groups|New lines in {n} of your groups": {
-    "one": "آپ کے {n} گروپ میں نئی سطریں",
-    "other": "آپ کے {n} گروپس میں نئی سطریں"
   },
   "{n} more thing needs you|{n} more things need you": {
     "one": "{n} مزید معاملے کو آپ کی توجہ درکار ہے",
@@ -3354,8 +3325,6 @@
   "Listings": "لسٹنگز",
   "No live listings yet.": "ابھی کوئی فعال لسٹنگ نہیں ہے۔",
   "Recent activity": "حالیہ سرگرمی",
-  "Received\u0004Beans came in": "موصول شدہ",
-  "Sent\u0004Beans went out": "ارسال شدہ",
   "Discussion": "بات چیت",
   "Public coordination for this project": "اس منصوبے کے لیے عوامی رابطہ",
   "Public coordination for this enterprise": "اس انٹرپرائز کے لیے عوامی رابطہ",
@@ -3617,7 +3586,6 @@
   "Last 90 days": "گزشتہ 90 دن",
   "1y": "1 سال",
   "Last year": "گزشتہ سال",
-  "Transfer": "منتقلی",
   "Came in is before fees: {amount} 🫘 in fees came off it.": "آمدنی فیس سے پہلے کی ہے: اس میں سے {amount} 🫘 فیس کٹوتی ہوئی۔",
   "Members": "ارکان",
   "Join the group to see who is here": "یہاں کون موجود ہے دیکھنے کے لیے گروپ میں شامل ہوں",
@@ -6253,10 +6221,6 @@
   "{n} of its live Offers isn't in its shop yet, so it can't be featured.|{n} of its live Offers aren't in its shop yet, so they can't be featured.": {
     "one": "اس کی {n} لائیو پیشکش ابھی اس کی دکان میں نہیں، اس لیے اسے نمایاں نہیں کیا جا سکتا۔",
     "other": "اس کی {n} لائیو پیشکشیں ابھی اس کی دکان میں نہیں، اس لیے انہیں نمایاں نہیں کیا جا سکتا۔"
-  },
-  "{n} person asked to join|{n} people asked to join": {
-    "one": "{n} شخص نے شامل ہونے کی درخواست کی",
-    "other": "{n} لوگوں نے شامل ہونے کی درخواست کی"
   },
   "{n} person wants to message you|{n} people want to message you": {
     "one": "{n} شخص آپ کو پیغام بھیجنا چاہتا ہے",

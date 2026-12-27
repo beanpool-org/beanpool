@@ -4031,8 +4031,44 @@
     "one": "Vous payez {n} haricot. Il est retenu en fiducie jusqu'à ce que vous disiez que le travail est fait. Ensuite, {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs.",
     "other": "Vous payez {n} haricots. Ils sont retenus en fiducie jusqu'à ce que vous disiez que le travail est fait. Ensuite, {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs."
   },
+  "{n} report to review|{n} reports to review": {
+    "one": "{n} signalement à examiner",
+    "other": "{n} signalements à examiner"
+  },
+  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
+    "one": "{n} échange bloqué en attente d'arbitrage",
+    "other": "{n} échanges bloqués en attente d'arbitrage"
+  },
+  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
+    "one": "{n} suspension d'urgence dans ses 7 jours",
+    "other": "{n} suspensions d'urgence dans leurs 7 jours"
+  },
+  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
+    "one": "{n} suspension d'urgence soumise au vote de la communauté",
+    "other": "{n} suspensions d'urgence soumises au vote de la communauté"
+  },
+  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
+    "one": "{n} exclusion dans sa période de grâce de 7 jours",
+    "other": "{n} exclusions dans leur période de grâce de 7 jours"
+  },
+  "your community's server restarted after an unclean shutdown": "le serveur de votre communauté a redémarré après une interruption inattendue",
+  "{n} person asked to join|{n} people asked to join": {
+    "one": "{n} personne a demandé à rejoindre",
+    "other": "{n} personnes ont demandé à rejoindre"
+  },
+  "{n} new line in {name}|{n} new lines in {name}": {
+    "one": "{n} nouveau message dans {name}",
+    "other": "{n} nouveaux messages dans {name}"
+  },
+  "New lines in {n} of your groups|New lines in {n} of your groups": {
+    "one": "Nouveaux messages dans {n} de vos groupes",
+    "other": "Nouveaux messages dans {n} de vos groupes"
+  },
   "Checking your other communities on this phone…": "Vérification de vos autres communautés sur ce téléphone…",
   "{items} and {last}": "{items} et {last}",
+  "your standby server needs attention": "votre serveur de secours demande votre attention",
+  "this server has alerts: {n}": "ce serveur a des alertes : {n}",
+  "suggestions from your AI assistant to approve: {n}": "suggestions de votre assistant IA à approuver : {n}",
   "Holiday Mode": "Mode vacances",
   "Not deleted": "Non supprimé",
   "or all for {n} Bean|or all for {n} Beans": {
@@ -4165,5 +4201,25 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "one": "En clôture (reste {n} jour)",
     "other": "En clôture (restent {n} jours)"
-  }
+  },
+  "{name} paid: {title}": "{name} a payé : {title}",
+  "The buyer paid: {title}": "La personne qui achète a payé : {title}",
+  "Sent back: {title}": "Retour : {title}",
+  "Surplus sent to the Commons": "Excédent envoyé aux Communs",
+  "What was left when it wound up": "Ce qui restait à la clôture",
+  "Grant: {title}": "Subvention : {title}",
+  "Debt written off: {title}": "Dette passée en perte : {title}",
+  "Pay that was waiting": "Paie qui était en attente",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name} a pris {count} de « {title} ». C’est gratuit : aucun haricot ne bouge.",
+  "Received from {name}": "Reçu de {name}",
+  "Sent to {name}": "Envoyé à {name}",
+  "Received\u0004Beans came in": "Reçus",
+  "Sent\u0004Beans went out": "Envoyés",
+  "Sale to another community": "Vente à une autre communauté",
+  "To pay for a purchase in another community": "Pour payer un achat dans une autre communauté",
+  "Sent back: the purchase could not be completed": "Retour : l’achat n’a pas pu aboutir",
+  "Sent back: the other community had reached its credit limit": "Retour : l’autre communauté avait atteint sa limite de crédit",
+  "Sent back: the other community did not complete the sale": "Retour : l’autre communauté n’a pas finalisé la vente",
+  "Sent back: the purchase could not be confirmed with the other community": "Retour : l’achat n’a pas pu être confirmé avec l’autre communauté",
+  "Fee sent back for a purchase in another community": "Frais rendus pour un achat dans une autre communauté"
 }

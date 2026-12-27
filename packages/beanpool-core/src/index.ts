@@ -220,6 +220,7 @@ export * from './standing-deal.js';
 export * from './enterprise-pledge.js';
 export * from './project-form.js';
 export * from './needs-you.js';
+export * from './needs-you-words.js';
 export * from './notice-bell.js';
 export * from './invited-by.js';
 export * from './market-fill.js';
@@ -250,6 +251,7 @@ export * from './credit-standing.js';
 export * from './credit-sheet.js';
 // The money words, once, for both apps: amounts, the How Beans work card, tips, levels, deals, Ledger rows, Home's month.
 export * from './money-words.js';
+export * from './enterprise-row.js';
 export * from './known-rule.js';
 // People → Community: the list's five sorts and their words, one set for the phone and the web app.
 export * from './member-sort.js';

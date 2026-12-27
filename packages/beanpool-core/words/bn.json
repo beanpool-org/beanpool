@@ -4032,8 +4032,44 @@
     "one": "আপনি {n}টি শিম দেন। এটি আমানতে রাখা হয় যতক্ষণ না আপনি বলেন কাজটি শেষ। তারপর {name} পান {net}। {rate} বাজার ফি কমনসে যায়।",
     "other": "আপনি {n}টি শিম দেন। এগুলো আমানতে রাখা হয় যতক্ষণ না আপনি বলেন কাজটি শেষ। তারপর {name} পান {net}। {rate} বাজার ফি কমনসে যায়।"
   },
+  "{n} report to review|{n} reports to review": {
+    "one": "পর্যালোচনার জন্য {n}টি রিপোর্ট",
+    "other": "পর্যালোচনার জন্য {n}টি রিপোর্ট"
+  },
+  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
+    "one": "{n}টি স্থবির বাণিজ্য নিষ্পত্তির অপেক্ষায়",
+    "other": "{n}টি স্থবির বাণিজ্য নিষ্পত্তির অপেক্ষায়"
+  },
+  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
+    "one": "{n}টি জরুরি স্থগিতাদেশ এর ৭ দিনের মধ্যে",
+    "other": "{n}টি জরুরি স্থগিতাদেশ তাদের ৭ দিনের মধ্যে"
+  },
+  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
+    "one": "{n}টি জরুরি স্থগিতাদেশ যাতে সম্প্রদায় ভোট দিচ্ছে",
+    "other": "{n}টি জরুরি স্থগিতাদেশ যাতে সম্প্রদায় ভোট দিচ্ছে"
+  },
+  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
+    "one": "{n}টি অপসারণ এর ৭ দিনের গ্রেস পিরিয়ডে",
+    "other": "{n}টি অপসারণ তাদের ৭ দিনের গ্রেস পিরিয়ডে"
+  },
+  "your community's server restarted after an unclean shutdown": "আপনার কমিউনিটির সার্ভার অস্বাভাবিক শাটডাউনের পরে পুনরায় চালু হয়েছে",
+  "{n} person asked to join|{n} people asked to join": {
+    "one": "{n} জন যোগ দেওয়ার অনুরোধ করেছেন",
+    "other": "{n} জন যোগ দেওয়ার অনুরোধ করেছেন"
+  },
+  "{n} new line in {name}|{n} new lines in {name}": {
+    "one": "{name}-এ {n}টি নতুন বার্তা",
+    "other": "{name}-এ {n}টি নতুন বার্তা"
+  },
+  "New lines in {n} of your groups|New lines in {n} of your groups": {
+    "one": "আপনার {n}টি দলে নতুন বার্তা",
+    "other": "আপনার {n}টি দলে নতুন বার্তা"
+  },
   "Checking your other communities on this phone…": "এই ফোনে আপনার অন্যান্য কমিউনিটিগুলি পরীক্ষা করা হচ্ছে…",
   "{items} and {last}": "{items} এবং {last}",
+  "your standby server needs attention": "আপনার স্ট্যান্ডবাই সার্ভারে মনোযোগ দরকার",
+  "this server has alerts: {n}": "এই সার্ভারে সতর্কতা আছে: {n}",
+  "suggestions from your AI assistant to approve: {n}": "আপনার AI অ্যাসিস্ট্যান্টের অনুমোদনের অপেক্ষায় থাকা পরামর্শ: {n}",
   "Holiday Mode": "ছুটির মোড",
   "Not deleted": "মুছে ফেলা হয়নি",
   "or all for {n} Bean|or all for {n} Beans": {
@@ -4166,5 +4202,25 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "one": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি)",
     "other": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি)"
-  }
+  },
+  "{name} paid: {title}": "{name} পরিশোধ করেছেন: {title}",
+  "The buyer paid: {title}": "ক্রেতা পরিশোধ করেছেন: {title}",
+  "Sent back: {title}": "ফেরত দেওয়া হয়েছে: {title}",
+  "Surplus sent to the Commons": "যৌথ তহবিলে পাঠানো উদ্বৃত্ত",
+  "What was left when it wound up": "গুটিয়ে নেওয়ার সময় যা বাকি ছিল",
+  "Grant: {title}": "অনুদান: {title}",
+  "Debt written off: {title}": "মওকুফ করা দেনা: {title}",
+  "Pay that was waiting": "অপেক্ষায় থাকা পারিশ্রমিক",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name} \"{title}\"-এর {count}টি নিয়েছেন। এটি বিনামূল্যে, তাই কোনো শিম সরবে না।",
+  "Received from {name}": "{name}-এর কাছ থেকে গ্রহণ করা হয়েছে",
+  "Sent to {name}": "{name}-কে পাঠানো হয়েছে",
+  "Received\u0004Beans came in": "প্রাপ্ত",
+  "Sent\u0004Beans went out": "প্রেরিত",
+  "Sale to another community": "অন্য কমিউনিটির কাছে বিক্রি",
+  "To pay for a purchase in another community": "অন্য কমিউনিটিতে কেনাকাটার দাম দিতে",
+  "Sent back: the purchase could not be completed": "ফেরত দেওয়া হয়েছে: কেনাকাটাটি সম্পূর্ণ করা যায়নি",
+  "Sent back: the other community had reached its credit limit": "ফেরত দেওয়া হয়েছে: অন্য কমিউনিটি তার ক্রেডিট সীমায় পৌঁছে গিয়েছিল",
+  "Sent back: the other community did not complete the sale": "ফেরত দেওয়া হয়েছে: অন্য কমিউনিটি বিক্রিটি সম্পূর্ণ করেনি",
+  "Sent back: the purchase could not be confirmed with the other community": "ফেরত দেওয়া হয়েছে: অন্য কমিউনিটির সঙ্গে কেনাকাটাটি নিশ্চিত করা যায়নি",
+  "Fee sent back for a purchase in another community": "অন্য কমিউনিটিতে কেনাকাটার ফি ফেরত দেওয়া হয়েছে"
 }

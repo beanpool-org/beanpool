@@ -3841,8 +3841,36 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "{n}豆を支払います。仕事が終わったと伝えるまで預かり中になります。その後、{name}が{net}を受け取ります。{rate}の市場手数料はコモンズに送られます。"
   },
+  "{n} report to review|{n} reports to review": {
+    "other": "確認が必要な通報{n}件"
+  },
+  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
+    "other": "裁定待ちの停滞取引{n}件"
+  },
+  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
+    "other": "7日間の緊急停止措置中{n}件"
+  },
+  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
+    "other": "コミュニティで投票中の緊急停止措置{n}件"
+  },
+  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
+    "other": "7日間の猶予期間中の追放{n}件"
+  },
+  "your community's server restarted after an unclean shutdown": "異常終了後にコミュニティのサーバーが再起動しました",
+  "{n} person asked to join|{n} people asked to join": {
+    "other": "{n}人が参加を申請しました"
+  },
+  "{n} new line in {name}|{n} new lines in {name}": {
+    "other": "{name}に{n}件の新着メッセージ"
+  },
+  "New lines in {n} of your groups|New lines in {n} of your groups": {
+    "other": "参加中グループのうち{n}件に新着メッセージ"
+  },
   "Checking your other communities on this phone…": "この端末の他のコミュニティを確認中…",
   "{items} and {last}": "{items}および{last}",
+  "your standby server needs attention": "スタンバイサーバーの対応が必要です",
+  "this server has alerts: {n}": "このサーバーのアラート: {n}",
+  "suggestions from your AI assistant to approve: {n}": "承認待ちのAIアシスタントからの提案: {n}",
   "Holiday Mode": "お休みモード",
   "Not deleted": "削除されませんでした",
   "or all for {n} Bean|or all for {n} Beans": {
@@ -3959,5 +3987,25 @@
   },
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "other": "解散手続き中（残り{n}日）"
-  }
+  },
+  "{name} paid: {title}": "{name}が支払いました: {title}",
+  "The buyer paid: {title}": "購入者が支払いました: {title}",
+  "Sent back: {title}": "戻りました: {title}",
+  "Surplus sent to the Commons": "コモンズに送った余剰分",
+  "What was left when it wound up": "解散時に残っていた分",
+  "Grant: {title}": "助成: {title}",
+  "Debt written off: {title}": "帳消しになった借り: {title}",
+  "Pay that was waiting": "保留されていた賃金",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name}さんが「{title}」を{count}つ引き受けました。無料なので豆は動きません。",
+  "Received from {name}": "{name}から受取",
+  "Sent to {name}": "{name}に送金",
+  "Received\u0004Beans came in": "受取",
+  "Sent\u0004Beans went out": "送金",
+  "Sale to another community": "別のコミュニティへの販売",
+  "To pay for a purchase in another community": "別のコミュニティでの購入の支払いのため",
+  "Sent back: the purchase could not be completed": "戻りました: 購入を完了できませんでした",
+  "Sent back: the other community had reached its credit limit": "戻りました: 相手のコミュニティが信用枠の上限に達していました",
+  "Sent back: the other community did not complete the sale": "戻りました: 相手のコミュニティが販売を完了しませんでした",
+  "Sent back: the purchase could not be confirmed with the other community": "戻りました: 相手のコミュニティと購入を確認できませんでした",
+  "Fee sent back for a purchase in another community": "別のコミュニティでの購入の手数料が戻りました"
 }

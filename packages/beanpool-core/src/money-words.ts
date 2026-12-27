@@ -573,6 +573,8 @@ export interface LedgerDealRow {
     title?: string | null;
     /** The other person's name. */
     name?: string | null;
+    /** The account is an enterprise's, read on its page by its keepers and by others: no sentence calls it "you". */
+    enterprise?: boolean;
 }
 
 export interface LedgerRowName {
@@ -595,10 +597,11 @@ export function ledgerDealRowName(row: LedgerDealRow): LedgerRowName {
     if (!known) return unknown();
     const what = title || t('Market deal');
     const who = name?.trim() || '';
-    if (flow === 'back-to-you') return { text: t('Sent back to you: {title}', { title: what }), quiet };
+    if (flow === 'back-to-you') return { text: row.enterprise ? t('Sent back: {title}', { title: what }) : t('Sent back to you: {title}', { title: what }), quiet };
     if (flow === 'paid-to-you') {
         // A cancelled deal pays no seller.
         if (status === 'cancelled') return unknown();
+        if (row.enterprise) return { text: who ? t('{name} paid: {title}', { name: who, title: what }) : t('The buyer paid: {title}', { title: what }), quiet };
         return { text: who ? t('{name} paid you: {title}', { name: who, title: what }) : t('The buyer paid you: {title}', { title: what }), quiet };
     }
     const to = nameOr(who, 'seller');

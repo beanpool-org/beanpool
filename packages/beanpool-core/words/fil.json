@@ -4032,8 +4032,44 @@
     "one": "Magbabayad ka ng {n} Munggo. Hawak ito sa tiwala hanggang sabihin mong tapos na ang trabaho. Pagkatapos, matatanggap ni {name} ang {net}. Ang {rate} na bayad sa merkado ay mapupunta sa Komun.",
     "other": "Magbabayad ka ng {n} Munggo. Hawak ang mga ito sa tiwala hanggang sabihin mong tapos na ang trabaho. Pagkatapos, matatanggap ni {name} ang {net}. Ang {rate} na bayad sa merkado ay mapupunta sa Komun."
   },
+  "{n} report to review|{n} reports to review": {
+    "one": "{n} ulat na susuriin",
+    "other": "{n} ulat na susuriin"
+  },
+  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
+    "one": "{n} naantalang palitan na naghihintay ng desisyon",
+    "other": "{n} naantalang palitan na naghihintay ng desisyon"
+  },
+  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
+    "one": "{n} emerhensiyang suspensyon sa loob ng 7 araw nito",
+    "other": "{n} emerhensiyang suspensyon sa loob ng 7 araw nito"
+  },
+  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
+    "one": "{n} emerhensiyang suspensyon na binobotohan ng komunidad",
+    "other": "{n} emerhensiyang suspensyon na binobotohan ng komunidad"
+  },
+  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
+    "one": "{n} pag-alis sa 7-araw na palugit nito",
+    "other": "{n} pag-alis sa 7-araw na palugit nito"
+  },
+  "your community's server restarted after an unclean shutdown": "nag-restart ang server ng komunidad mo pagkatapos ng hindi maayos na shutdown",
+  "{n} person asked to join|{n} people asked to join": {
+    "one": "{n} tao ang humiling na sumali",
+    "other": "{n} tao ang humiling na sumali"
+  },
+  "{n} new line in {name}|{n} new lines in {name}": {
+    "one": "{n} bagong mensahe sa {name}",
+    "other": "{n} bagong mensahe sa {name}"
+  },
+  "New lines in {n} of your groups|New lines in {n} of your groups": {
+    "one": "Mga bagong mensahe sa {n} sa iyong mga grupo",
+    "other": "Mga bagong mensahe sa {n} sa iyong mga grupo"
+  },
   "Checking your other communities on this phone…": "Sinisiyasat ang iyong iba pang mga komunidad sa teleponong ito…",
   "{items} and {last}": "{items} at {last}",
+  "your standby server needs attention": "kailangan ng pansin ang standby server mo",
+  "this server has alerts: {n}": "may mga alerto ang server na ito: {n}",
+  "suggestions from your AI assistant to approve: {n}": "mga mungkahi ng AI assistant mo na aaprubahan: {n}",
   "Holiday Mode": "Holiday Mode",
   "Not deleted": "Hindi binura",
   "or all for {n} Bean|or all for {n} Beans": {
@@ -4166,5 +4202,25 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "one": "Nagsasara ({n} araw ang natitira)",
     "other": "Nagsasara ({n} araw ang natitira)"
-  }
+  },
+  "{name} paid: {title}": "Nagbayad si {name}: {title}",
+  "The buyer paid: {title}": "Nagbayad ang bumili: {title}",
+  "Sent back: {title}": "Ibinalik: {title}",
+  "Surplus sent to the Commons": "Labis na ipinadala sa Komun",
+  "What was left when it wound up": "Ang natira nang isara ito",
+  "Grant: {title}": "Kaloob: {title}",
+  "Debt written off: {title}": "Utang na na-write off: {title}",
+  "Pay that was waiting": "Sahod na naghihintay",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "Tinanggap ni {name} ang {count} ng \"{title}\". Libre ito, kaya walang munggong lilipat.",
+  "Received from {name}": "Natanggap mula kay {name}",
+  "Sent to {name}": "Naipadala kay {name}",
+  "Received\u0004Beans came in": "Natanggap",
+  "Sent\u0004Beans went out": "Naipadala",
+  "Sale to another community": "Benta sa ibang komunidad",
+  "To pay for a purchase in another community": "Pambayad sa pagbili sa ibang komunidad",
+  "Sent back: the purchase could not be completed": "Ibinalik: hindi natapos ang pagbili",
+  "Sent back: the other community had reached its credit limit": "Ibinalik: naabot na ng kabilang komunidad ang limitasyon nito sa credit",
+  "Sent back: the other community did not complete the sale": "Ibinalik: hindi tinapos ng kabilang komunidad ang benta",
+  "Sent back: the purchase could not be confirmed with the other community": "Ibinalik: hindi nakumpirma ang pagbili sa kabilang komunidad",
+  "Fee sent back for a purchase in another community": "Ibinalik na bayad sa transaksyon para sa pagbili sa ibang komunidad"
 }

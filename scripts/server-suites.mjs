@@ -444,6 +444,7 @@ export const SUITES = [
     'test-push-tokens-at-rest',
     'test-push-repeat-folds',
     'test-deal-notice-words',
+    'test-enterprise-row-words',
     'test-settings',
     'test-srv20-ledger-reset',
     'test-harvester',

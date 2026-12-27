@@ -4039,8 +4039,44 @@
   "Your trust level": "உங்கள் நம்பிக்கை நிலை",
   "You are here": "நீங்கள் இங்கே",
   "{name} gets:": "{name} பெறுவது:",
+  "{n} report to review|{n} reports to review": {
+    "one": "மதிப்பாய்வு செய்ய {n} புகார்",
+    "other": "மதிப்பாய்வு செய்ய {n} புகார்கள்"
+  },
+  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
+    "one": "{n} முடங்கிய பரிமாற்றம் தீர்ப்புக்காகக் காத்திருக்கிறது",
+    "other": "{n} முடங்கிய பரிமாற்றங்கள் தீர்ப்புக்காகக் காத்திருக்கின்றன"
+  },
+  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
+    "one": "அதன் 7 நாட்களில் {n} அவசர இடைநீக்கம்",
+    "other": "அவற்றின் 7 நாட்களில் {n} அவசர இடைநீக்கங்கள்"
+  },
+  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
+    "one": "சமூகம் வாக்களிக்கும் {n} அவசர இடைநீக்கம்",
+    "other": "சமூகம் வாக்களிக்கும் {n} அவசர இடைநீக்கங்கள்"
+  },
+  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
+    "one": "அதன் 7 நாள் சலுகைக் காலத்தில் {n} நீக்கம்",
+    "other": "அவற்றின் 7 நாள் சலுகைக் காலத்தில் {n} நீக்கங்கள்"
+  },
+  "your community's server restarted after an unclean shutdown": "முறையற்ற பணிநிறுத்தத்திற்குப் பிறகு உங்கள் சமூகத்தின் சர்வர் மீண்டும் தொடங்கப்பட்டது",
+  "{n} person asked to join|{n} people asked to join": {
+    "one": "{n} நபர் சேரக் கேட்டுள்ளார்",
+    "other": "{n} பேர் சேரக் கேட்டுள்ளனர்"
+  },
+  "{n} new line in {name}|{n} new lines in {name}": {
+    "one": "{name} இல் {n} புதிய வரி",
+    "other": "{name} இல் {n} புதிய வரிகள்"
+  },
+  "New lines in {n} of your groups|New lines in {n} of your groups": {
+    "one": "உங்கள் {n} குழுவில் புதிய வரிகள்",
+    "other": "உங்கள் {n} குழுக்களில் புதிய வரிகள்"
+  },
   "Checking your other communities on this phone…": "இந்தத் தொலைபேசியில் உள்ள உங்கள் பிற சமூகங்களைச் சரிபார்க்கிறது…",
   "{items} and {last}": "{items} மற்றும் {last}",
+  "your standby server needs attention": "உங்கள் காத்திருப்பு சர்வருக்கு கவனம் தேவை",
+  "this server has alerts: {n}": "இந்த சர்வரில் எச்சரிக்கைகள் உள்ளன: {n}",
+  "suggestions from your AI assistant to approve: {n}": "ஒப்புதலுக்கான உங்கள் AI உதவியாளரின் பரிந்துரைகள்: {n}",
   "Holiday Mode": "விடுமுறை முறை",
   "Not deleted": "நீக்கப்படவில்லை",
   "or all for {n} Bean|or all for {n} Beans": {
@@ -4162,5 +4198,25 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "one": "முடித்துக்கொள்ளப்படுகிறது ({n} நாள் மீதமுள்ளது)",
     "other": "முடித்துக்கொள்ளப்படுகிறது ({n} நாட்கள் மீதமுள்ளன)"
-  }
+  },
+  "{name} paid: {title}": "{name} செலுத்தினார்: {title}",
+  "The buyer paid: {title}": "வாங்குபவர் செலுத்தினார்: {title}",
+  "Sent back: {title}": "திருப்பி அனுப்பப்பட்டது: {title}",
+  "Surplus sent to the Commons": "பொது நிதிக்கு அனுப்பிய உபரி",
+  "What was left when it wound up": "முடிக்கப்பட்டபோது மீதமிருந்தது",
+  "Grant: {title}": "மானியம்: {title}",
+  "Debt written off: {title}": "தள்ளுபடி செய்யப்பட்ட கடன்: {title}",
+  "Pay that was waiting": "காத்திருந்த ஊதியம்",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name} \"{title}\"-இல் {count}-ஐ எடுத்துக்கொண்டார். இது இலவசம், எனவே பயறுகள் எதுவும் நகராது.",
+  "Received from {name}": "பெறப்பட்டது: {name}",
+  "Sent to {name}": "அனுப்பப்பட்டது: {name}",
+  "Received\u0004Beans came in": "வரவு",
+  "Sent\u0004Beans went out": "செலவு",
+  "Sale to another community": "வேறொரு சமூகத்திற்கு விற்பனை",
+  "To pay for a purchase in another community": "வேறொரு சமூகத்தில் வாங்கியதற்குச் செலுத்த",
+  "Sent back: the purchase could not be completed": "திருப்பி அனுப்பப்பட்டது: வாங்குதலை முடிக்க முடியவில்லை",
+  "Sent back: the other community had reached its credit limit": "திருப்பி அனுப்பப்பட்டது: மற்ற சமூகம் அதன் கடன் வரம்பை எட்டியிருந்தது",
+  "Sent back: the other community did not complete the sale": "திருப்பி அனுப்பப்பட்டது: மற்ற சமூகம் விற்பனையை முடிக்கவில்லை",
+  "Sent back: the purchase could not be confirmed with the other community": "திருப்பி அனுப்பப்பட்டது: மற்ற சமூகத்துடன் வாங்குதலை உறுதிப்படுத்த முடியவில்லை",
+  "Fee sent back for a purchase in another community": "வேறொரு சமூகத்தில் வாங்கியதற்கான கட்டணம் திருப்பி அனுப்பப்பட்டது"
 }

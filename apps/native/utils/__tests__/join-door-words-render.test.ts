@@ -244,7 +244,7 @@ describe('the global community\'s door in the pseudo-locale: every word came thr
         await click(button(DOOR_CHOICE_TEXT.wordsExisting), 'the 12-words way');
         expect(host.textContent).toContain(pseudoLocalise('🔑 With your 12 words: the ones this phone already has. No sign-in needed.'));
         expect(host.textContent).toContain(pseudoLocalise('This is how people there see you. You can change it later.'));
-        expect(host.querySelector('input')?.getAttribute('placeholder')).toBe(pseudoLocalise('Your name or nickname'));
+        expect(host.querySelector('input')?.getAttribute('placeholder')).toBe(pseudoLocalise('Your name'));
         expect(host.textContent).toContain(pseudoLocalise('Join →'));
         expect(host.textContent).toContain(pseudoLocalise('Choose another way'));
         expect(bypassing(), 'name').toEqual([]);

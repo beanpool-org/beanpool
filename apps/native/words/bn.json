@@ -591,27 +591,6 @@
   "Meet somewhere public the first time.": "প্রথমবার কোনো জনসমক্ষে দেখা করুন।",
   "Don't share your home address until you've met.": "দেখা না হওয়া পর্যন্ত নিজের বাড়ির ঠিকানা শেয়ার করবেন না।",
   "Tell a friend where and when you're meeting.": "কোথায় ও কখন দেখা করছেন তা কোনো বন্ধুকে জানান।",
-  "{n} report to review|{n} reports to review": {
-    "one": "পর্যালোচনার জন্য {n}টি রিপোর্ট",
-    "other": "পর্যালোচনার জন্য {n}টি রিপোর্ট"
-  },
-  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
-    "one": "{n}টি স্থবির বাণিজ্য নিষ্পত্তির অপেক্ষায়",
-    "other": "{n}টি স্থবির বাণিজ্য নিষ্পত্তির অপেক্ষায়"
-  },
-  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
-    "one": "{n}টি জরুরি স্থগিতাদেশ এর ৭ দিনের মধ্যে",
-    "other": "{n}টি জরুরি স্থগিতাদেশ তাদের ৭ দিনের মধ্যে"
-  },
-  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
-    "one": "{n}টি জরুরি স্থগিতাদেশ যাতে সম্প্রদায় ভোট দিচ্ছে",
-    "other": "{n}টি জরুরি স্থগিতাদেশ যাতে সম্প্রদায় ভোট দিচ্ছে"
-  },
-  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
-    "one": "{n}টি অপসারণ এর ৭ দিনের গ্রেস পিরিয়ডে",
-    "other": "{n}টি অপসারণ তাদের ৭ দিনের গ্রেস পিরিয়ডে"
-  },
-  "the node restarted after an unclean shutdown": "নোডটি অস্বাভাবিক শাটডাউনের পরে পুনরায় চালু হয়েছে",
   "{items} and {last}": "{items} এবং {last}",
   "closes within the hour": "এক ঘণ্টার মধ্যে বন্ধ হবে",
   "closes in {n} hour|closes in {n} hours": {
@@ -643,14 +622,6 @@
   "Unread messages from {n} person|Unread messages from {n} people": {
     "one": "{n} জনের কাছ থেকে অপঠিত বার্তা",
     "other": "{n} জনের কাছ থেকে অপঠিত বার্তা"
-  },
-  "{n} new line in {name}|{n} new lines in {name}": {
-    "one": "{name}-এ {n}টি নতুন বার্তা",
-    "other": "{name}-এ {n}টি নতুন বার্তা"
-  },
-  "New lines in {n} of your groups|New lines in {n} of your groups": {
-    "one": "আপনার {n}টি দলে নতুন বার্তা",
-    "other": "আপনার {n}টি দলে নতুন বার্তা"
   },
   "{n} more thing needs you|{n} more things need you": {
     "one": "আরও {n}টি বিষয়ে আপনার দৃষ্টি প্রয়োজন",
@@ -3287,7 +3258,6 @@
   "Last 90 days": "গত ৯০ দিন",
   "1y": "১ বছর",
   "Last year": "গত বছর",
-  "Transfer": "স্থানান্তর",
   "Came in is before fees: {amount} 🫘 in fees came off it.": "প্রাপ্ত অর্থ ফির পূর্ববর্তী: এর থেকে {amount} 🫘 ফি বাবদ কাটা হয়েছে।",
   "ending now": "এখনই শেষ হচ্ছে",
   "{days} {hours} left": "{days} {hours} বাকি",
@@ -3718,8 +3688,6 @@
   "Listings": "তালিকাগুলি",
   "No live listings yet.": "এখনও কোনো সক্রিয় তালিকা নেই।",
   "Recent activity": "সাম্প্রতিক কার্যকলাপ",
-  "Received\u0004Beans came in": "প্রাপ্ত",
-  "Sent\u0004Beans went out": "প্রেরিত",
   "Discussion": "আলোচনা",
   "Public coordination for this project": "এই প্রকল্পের জন্য সর্বজনীন সমন্বয়",
   "Public coordination for this enterprise": "এই উদ্যোগের জন্য সর্বজনীন সমন্বয়",
@@ -6253,10 +6221,6 @@
   "{n} of its live Offers isn't in its shop yet, so it can't be featured.|{n} of its live Offers aren't in its shop yet, so they can't be featured.": {
     "one": "এর চালু প্রস্তাবসমূহের মধ্যে {n}টি এখনও এর দোকানে নেই, তাই সেটি ফিচার করা যায় না।",
     "other": "এর চালু প্রস্তাবসমূহের মধ্যে {n}টি এখনও এর দোকানে নেই, তাই সেগুলো ফিচার করা যায় না।"
-  },
-  "{n} person asked to join|{n} people asked to join": {
-    "one": "{n} জন যোগ দেওয়ার অনুরোধ করেছেন",
-    "other": "{n} জন যোগ দেওয়ার অনুরোধ করেছেন"
   },
   "{n} person wants to message you|{n} people want to message you": {
     "one": "{n}জন আপনাকে বার্তা পাঠাতে চান",

@@ -75,7 +75,7 @@ import {
     openDeals as coreOpenDeals, pinLive, PINS_MAX, type HomeCardInstance, type HomeChatCard, type HomeChatLine, type HomeLayoutV2, type HomeSearchSettings,
     type ShopCounts, type TourRecord, HUNDREDTHS_PER_BEAN, knowledgeToCheckLine, wordsFor, decidePollOrder, firstStepsOver, homeCardType, type HomeNodeFacts,
     type HomeLearnCard, clipName, servedName, WAY_BACK_ASKS, forgiveDebtFigures, type ForgiveDebtFigures, DEAL_LINE_FIELDS, DEAL_LINE_TYPES,
-    isEscrowAccount,
+    isEscrowAccount, type NodeNeedsLine,
 } from '@beanpool/core';
 import { photoFocusAt, type PhotoFocus } from '@beanpool/core';
 import { ENTERPRISE_ON_BOARD_SQL, ONE_PASS_MAX_MEASURED, livePinIds, ON_HOLIDAY_SQL, UNNAMED_COPY_SQL, guestPost, haversineKm, type MarketplacePost, type ShownFrom } from '@beanpool/engine';
@@ -239,8 +239,12 @@ export type NeedsTarget =
     | { to: 'bill'; id: string }
     /** Learn's To check, where owners and admins answer members' suggestions (engine/knowledge-drafts.ts): only to an app that opens it (lands=learn). */
     | { to: 'learn-check' };
-/** One line of "Needs you", the shape apps/native utils/needs-you.ts builds. `closesAt` on a vote, so an app words it in the member's own time. */
-export interface NeedsItem { kind: NeedsKind; count: number; accent: boolean; label: string; target: NeedsTarget; closesAt?: string }
+/**
+ * One line of "Needs you", the shape apps/native utils/needs-you.ts builds. `closesAt` on a vote, so an app words it in the
+ * member's own time; an admin line's `queue` and `decisions` and a group line's first `name` and `lines`, so an app words it in
+ * the member's own language (core needs-you-words.ts). `label` is the English for an app that doesn't.
+ */
+export interface NeedsItem extends Pick<NodeNeedsLine, 'queue' | 'decisions' | 'name' | 'lines'> { kind: NeedsKind; count: number; accent: boolean; label: string; target: NeedsTarget; closesAt?: string }
 
 export interface HomeLayoutV1 { v: 1; order: HomeCardId[]; hidden: HomeCardId[]; dismissed: { safety?: string }; updatedAt: string | null }
 /**
@@ -673,7 +677,7 @@ function adminItemInWords(i: Pick<AdminQueueItem, 'kind' | 'count' | 'label'>, d
             ? (n === 1 ? '1 emergency suspension in its 7 days' : `${n} emergency suspensions in their 7 days`)
             : `${plural(n, 'emergency suspension', 'emergency suspensions')} the community is voting on`;
         case 'removals': return n === 1 ? '1 removal in its 7-day grace period' : `${n} removals in their 7-day grace period`;
-        case 'unclean_shutdown': return 'the node restarted after an unclean shutdown';
+        case 'unclean_shutdown': return "your community's server restarted after an unclean shutdown";
         case 'agent_suggestions': return `${plural(n, 'suggestion', 'suggestions')} from your AI assistant to approve`;
         case 'knocks': return n === 1 ? '1 person asked to join' : `${n} people asked to join`;
         default: return `${i.label.charAt(0).toLowerCase()}${i.label.slice(1)}: ${n}`;
@@ -742,7 +746,10 @@ function needsCard(c: Ctx): HomeCards['needs'] | undefined {
         if (total > 0) {
             const parts = work.map(i => adminItemInWords(i, c.switches.decisions));
             const joined = parts.length <= 1 ? parts[0] : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`;
-            items.push({ kind: 'admin', count: total, accent: true, label: joined.charAt(0).toUpperCase() + joined.slice(1), target: { to: 'admin', section: work[0].section } });
+            items.push({
+                kind: 'admin', count: total, accent: true, label: joined.charAt(0).toUpperCase() + joined.slice(1), target: { to: 'admin', section: work[0].section },
+                queue: work.map(({ kind, count, label }) => ({ kind, count, label })), decisions: c.switches.decisions,
+            });
         }
     }
     if (active && knocksApart) {
@@ -883,6 +890,7 @@ function needsCard(c: Ctx): HomeCards['needs'] | undefined {
         items.push({
             kind: 'group', count: groups.length, accent: false,
             label: groups.length === 1 ? `${plural(g.unreadCount, 'new line', 'new lines')} in ${clip(g.name, NAME_CHARS)}` : `New lines in ${groups.length} of your groups`,
+            name: clip(g.name, NAME_CHARS), lines: g.unreadCount,
             target: groups.length === 1
                 ? (g.kind === 'event' ? { to: 'chat', conversationId: g.conversationId, event: true } : { to: 'chat', conversationId: g.conversationId, thread: g.kind as 'group' | 'enterprise' })
                 : { to: 'your-groups' },

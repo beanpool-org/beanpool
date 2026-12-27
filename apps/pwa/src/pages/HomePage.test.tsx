@@ -683,6 +683,27 @@ describe('the cards say real things, plainly (§3, §6.3)', () => {
         expect(nav).toHaveBeenCalledWith('messages');
     });
 
+    it('the admin line and a group\'s new lines are written in the member\'s language from the node\'s facts (walk of 1.4.11)', async () => {
+        vi.mocked(api.getHome).mockResolvedValue(fresh(answer({}, {
+            needs: { items: [
+                {
+                    kind: 'admin', count: 2, accent: true, label: '1 report to review and this server has alerts: 1', target: { to: 'admin', section: 'moderation' },
+                    decisions: true, queue: [{ kind: 'reports', count: 1, label: 'Reports to review' }, { kind: 'server_alert', count: 1, label: 'This server has alerts' }],
+                },
+                { kind: 'group', count: 1, accent: false, label: '4 new lines in Garden Group', name: 'Garden Group', lines: 4, target: { to: 'chat', conversationId: 'g1', thread: 'group' } },
+            ] },
+        })));
+        try {
+            await showIn('de');
+            render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+            const needs = await screen.findByTestId('home-card-needs');
+            expect(within(needs).getByTestId('home-needs-admin')).toHaveTextContent('1 Meldung zu prüfen und dieser Server hat Warnungen: 1');
+            expect(within(needs).getByTestId('home-needs-group')).toHaveTextContent('4 neue Zeilen in Garden Group');
+        } finally {
+            backToEnglish();
+        }
+    });
+
     it("a keepers' vote line lands on its enterprise (DESIGN-group-decisions S2), not Commons → Decide", async () => {
         vi.mocked(api.getHome).mockResolvedValue(fresh(answer({}, {
             needs: { items: [

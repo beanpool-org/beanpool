@@ -2883,7 +2883,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 data-testid="map-category-chip"
                 aria-expanded={categoryOpen}
                 onClick={() => setCategoryOpen(open => !open)}
-                className={`${narrow ? 'leading-[1.15] px-2' : 'whitespace-nowrap px-3.5'} min-h-[44px] rounded-full border text-sm font-bold shadow-md transition-colors cursor-pointer ${
+                // Below 360 px the calendar button shares this row: the panel tiles' size keeps one long word ("Самовдосконалення") off it.
+                className={`${narrow ? 'max-w-full px-2 text-[0.7rem] leading-[1.15] [overflow-wrap:anywhere]' : 'whitespace-nowrap px-3.5 text-sm'} min-h-[44px] rounded-full border font-bold shadow-md transition-colors cursor-pointer ${
                     mapCategory !== 'all'
                         ? `${categoryFill} border-transparent`
                         : 'bg-white/95 dark:bg-nature-900/95 border-nature-200 dark:border-nature-700 text-nature-800 dark:text-oat-50'

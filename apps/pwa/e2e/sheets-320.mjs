@@ -277,7 +277,7 @@ try {
         need(panel.bottom <= panel.bar && panel.height >= 150, `map ${look}`, `the category panel ends at ${panel.bottom}, the bar starts at ${panel.bar}`);
         await shoot(p.page, `map-category-${look}`);
         await p.context.close();
-        for (const lang of ['', 'de', 'ru']) await mapBar(dark, lang);
+        for (const lang of ['', 'de', 'ru', 'uk']) await mapBar(dark, lang);
         await shortPanel(dark);
         console.log(`  320 px, 1.3x, ${look}: channels, tiles, compact rows, distance pin, map rows`);
     }

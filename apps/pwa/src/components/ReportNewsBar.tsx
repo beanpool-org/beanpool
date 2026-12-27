@@ -11,8 +11,8 @@ import { REPORT_NEWS_EVENT, reportNews, reportNewsRead } from '../lib/blocklist'
 function waitingLine({ name }: ReportNotSent): string {
     const who = cleanName(name);
     return who
-        ? t('Your report about {name} has not gone yet. It is tried again while this page stays open. If you close the page first, report them again from their profile.', { name: who })
-        : t('Your report about a member has not gone yet. It is tried again while this page stays open. If you close the page first, report them again from their profile.');
+        ? t('Your report about {name} has not gone yet. Keep this page open and it is tried again. If you close it, report them again.', { name: who })
+        : t('Your report about a member has not gone yet. Keep this page open and it is tried again. If you close it, report them again.');
 }
 
 export function ReportNewsBar() {
@@ -23,10 +23,11 @@ export function ReportNewsBar() {
     }, []);
     const { waiting, notSent } = reportNews();
     if (waiting.length === 0 && notSent.length === 0) return null;
+    // The emergency line first: on a small screen the bar scrolls, and that line is never the one out of view.
     const lines = [...new Set([
+        ...childInDangerLines([...notSent, ...waiting]),
         ...(notSent.length > 0 ? reportsNotSentWords(notSent).lines : []),
         ...waiting.map(waitingLine),
-        ...childInDangerLines(waiting),
     ])];
     return (
         <div role="alert" data-testid="report-news" className="w-full max-h-[40vh] overflow-y-auto bg-bp-gold-fill text-bp-gold-on px-3 sm:px-4 py-2.5 flex items-start justify-between gap-2 text-sm font-medium shrink-0 z-[120]">
@@ -34,7 +35,7 @@ export function ReportNewsBar() {
                 {lines.map((line) => <p key={line} className="m-0 leading-snug break-words">{line}</p>)}
             </div>
             <button type="button" onClick={reportNewsRead} aria-label={t('Close')}
-                className="min-w-[48px] min-h-[48px] -my-2 -mr-2 flex items-center justify-center bg-transparent border-none cursor-pointer text-bp-gold-on text-lg shrink-0">✕</button>
+                className="sticky top-0 min-w-[48px] min-h-[48px] -my-2 -mr-2 flex items-center justify-center bg-transparent border-none cursor-pointer text-bp-gold-on text-lg shrink-0">✕</button>
         </div>
     );
 }

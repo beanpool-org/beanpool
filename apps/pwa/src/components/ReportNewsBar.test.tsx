@@ -9,7 +9,7 @@ vi.mock('../lib/api', () => ({ reportAbuse: vi.fn(), getBlockList: vi.fn(), addT
 
 const ME = 'a1'.repeat(32);
 const [SAM, KIT] = ['b2', 'c3'].map((p) => p.repeat(32));
-const WAITS = (who: string) => `Your report about ${who} has not gone yet. It is tried again while this page stays open. If you close the page first, report them again from their profile.`;
+const WAITS = (who: string) => `Your report about ${who} has not gone yet. Keep this page open and it is tried again. If you close it, report them again.`;
 const AGAIN = "To send a report again, open the member's profile, tap ⋯ (More options), then Report.";
 const DANGER = 'If a child is in danger right now, call your local emergency number first.';
 const lines = () => [...screen.getByTestId('report-news').querySelectorAll('p')].map((p) => p.textContent);
@@ -34,7 +34,7 @@ describe('a report that did not go is told on the web', () => {
         expect(screen.getByRole('alert')).toBe(screen.getByTestId('report-news'));
         expect(lines()).toEqual([WAITS('Sam')]);
         await act(async () => { await blockUser(KIT, ME, 'Child safety: a'); });
-        expect(lines()).toEqual([WAITS('Sam'), WAITS('a member'), DANGER]);
+        expect(lines()).toEqual([DANGER, WAITS('Sam'), WAITS('a member')]);
         fireEvent.click(screen.getByRole('button', { name: 'Close' }));
         await act(async () => { await retryPendingReports(); });
         expect(screen.queryByTestId('report-news')).toBeNull();
@@ -45,7 +45,7 @@ describe('a report that did not go is told on the web', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Close' }));
         vi.mocked(api.reportAbuse).mockRejectedValue(Object.assign(new Error('x'), { status: 403, code: 'not_a_member' }));
         await act(async () => { await retryPendingReports(); });
-        expect(lines()).toEqual(['Your report about Sam did not go.', AGAIN, DANGER]);
+        expect(lines()).toEqual([DANGER, 'Your report about Sam did not go.', AGAIN]);
         fireEvent.click(screen.getByRole('button', { name: 'Close' }));
         await act(async () => { await retryPendingReports(); });
         expect(screen.queryByTestId('report-news')).toBeNull();

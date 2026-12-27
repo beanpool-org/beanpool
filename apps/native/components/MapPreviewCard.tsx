@@ -66,7 +66,7 @@ function ListingPinCard({ post, copy, showsBeans, me, onOpen }: {
     const shell = useCardShell();
     // Its own first photo, else its enterprise's shop banner, else the CategoryTile (utils/market-card-picture.ts).
     const { cover, picture } = marketCardPicture(post);
-    const author = post.author_callsign || post.author_pubkey?.slice(0, 6) || t('Unknown');
+    const author = post.author_callsign || t('Unknown');
     // Elder is a tier, and a tier is Beans: no Elder look where the community shows none (as the Market's card).
     const elder = showsBeans && isElder(post.author_energy_cycled);
     const own = !!(me && post.author_pubkey === me);

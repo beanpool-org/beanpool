@@ -3539,15 +3539,6 @@
   "This project has completed its purpose and wound up permanently. Surplus was returned to the Commons, collaborators were released, and listings are closed.": "此專案已完成其使命並永久清算。盈餘已歸還至公共板塊，協作者已解除身分，刊登項目亦已關閉。",
   "This enterprise has completed its purpose and wound up permanently. Surplus was returned to the Commons, keepers were released, and listings are closed.": "此事業已完成其使命並永久清算。盈餘已歸還至公共板塊，管理人已解除身分，刊登項目亦已關閉。",
   "Winding Up": "清算中",
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "other": "清算中（剩餘 {n} 天 · 由 {name} 發起）"
-  },
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "other": "清算中（剩餘 {n} 天 · 由協作者發起）"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "other": "清算中（剩餘 {n} 天 · 由管理人發起）"
-  },
   "This project is winding down. Listings are inactive and cannot be bought. Any collaborator can stop this during the 7-day grace period.": "此專案正在清算結束。刊登項目已停用且無法購買。在 7 天寬限期內，任何協作者皆可終止清算。",
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "此事業正在清算結束。刊登項目已停用且無法購買。在 7 天寬限期內，任何管理人皆可終止清算。",
   "The 7-day grace period has elapsed. Ready to be finalised.": "7 天寬限期已過。已可完成清算。",

@@ -79,7 +79,7 @@ import { readsOwn } from '../../utils/reads-own';
 import { pollsInformal, showcaseMode } from '../../utils/node-profile';
 import { PollCard } from '../../components/PollCard';
 import { LocalCommunityMark } from '../../components/showcase/LocalCommunityMark';
-import { eventCopyOf, LOCAL_COMMUNITY_LINES, LOCAL_COMMUNITY_EMOJI, placeShownRoughly, PLACE_WORDS, formatDate, formatNumber, t, tn, parseAmount, amountRefusalWords, ANY_DECIMALS, dealQuantityUnit, listingDeals, listingDealLines, dealSideOf, dealMoves, releaseLine, type DealMoves, type DealRow, editedTagsOver, FREE_TAGS_MAX, listingFreeTags, postTagsOf, storedFreeTags, storedPostTags, MARKET_CARD_SHELL as SHELL, MARKET_CARD_TYPE, NEED_ANSWER_WORDS, needAnswerLine, freePriceWords, freePriceLabel, perItemCard, upperCase, standingFieldsFor, standingRoomOf, standingUnitForListing, aboutOfPost, chatAboutDrafts, memberMenu, formatHundredths, parseHundredths, weightTakeUpLine, DEAL_WORDS, askedToEarnLine, cancelDealQuestion, approveWords, heldFigure, heldForLine, helperGetsLine, helperWaitingLine, marketFeeLine, needStepNote, offerStepWords, payOnYesLine, takeUpFigure, youGetLine } from '@beanpool/core';
+import { eventCopyOf, LOCAL_COMMUNITY_LINES, LOCAL_COMMUNITY_EMOJI, placeShownRoughly, PLACE_WORDS, formatDate, formatNumber, t, tn, parseAmount, amountRefusalWords, ANY_DECIMALS, dealQuantityUnit, listingDeals, listingDealLines, ledgerPeerName, dealSideOf, dealMoves, releaseLine, type DealMoves, type DealRow, editedTagsOver, FREE_TAGS_MAX, listingFreeTags, postTagsOf, storedFreeTags, storedPostTags, MARKET_CARD_SHELL as SHELL, MARKET_CARD_TYPE, NEED_ANSWER_WORDS, needAnswerLine, freePriceWords, freePriceLabel, perItemCard, upperCase, standingFieldsFor, standingRoomOf, standingUnitForListing, aboutOfPost, chatAboutDrafts, memberMenu, formatHundredths, parseHundredths, weightTakeUpLine, DEAL_WORDS, askedToEarnLine, cancelDealQuestion, approveWords, heldFigure, heldForLine, helperGetsLine, helperWaitingLine, marketFeeLine, needStepNote, offerStepWords, payOnYesLine, takeUpFigure, youGetLine } from '@beanpool/core';
 import { dealAmountOrNull, priceAsTyped } from '../../utils/listing-money';
 import { confirmWorkedLabel, priceUnitWords, requestQuantityWords, trustCommitmentCopy } from '../../utils/price-unit-words';
 import { TagPicker } from '../../components/TagPicker';
@@ -1014,7 +1014,7 @@ function PostDetailModal() {
         : ((post.type === 'offer' && isOwnPost) || (post.type === 'need' && isAcceptedByMe));
     const targetPeerCallsign = activeTx 
         ? (isPayer ? activeTx.seller_callsign || t('Peer') : activeTx.buyer_callsign || t('Peer'))
-        : (isOwnPost ? (post.accepted_by_callsign || t('Peer')) : (post.author_callsign || post.author_pubkey?.slice(0, 6) || t('Unknown')));
+        : (isOwnPost ? (post.accepted_by_callsign || t('Peer')) : (post.author_callsign || t('Unknown')));
     const targetPeerPubkey = activeTx
         ? (isPayer ? activeTx.seller_pubkey : activeTx.buyer_pubkey)
         : (isOwnPost ? post.accepted_by : post.author_pubkey);
@@ -1026,7 +1026,7 @@ function PostDetailModal() {
     // A lendable Offer is asked for, never taken in one step: the lender says yes first (the node refuses a one-step accept).
     const isLoan = isOffer && Boolean(post.lendable);
     const emoji = categoryEmoji(post.category);
-    const cardAuthor = post.author_callsign || post.author_pubkey?.slice(0, 6) || t('Unknown');
+    const cardAuthor = post.author_callsign || t('Unknown');
     // A listing priced at 0 reads Free (core listing-price.ts, as on every card): a Need says "Free help wanted", and its label is
     // "Price", not "Willing to pay" over a figure that pays nothing. The words are the figure: no Beans icon, no unit.
     // `price_c`: whole hundredths of a Bean, or null when the phone holds no figure for it ("—", never Free).
@@ -2615,15 +2615,7 @@ function PostDetailModal() {
                         <Text style={styles.requestsTitle}>{t('✋ Fulfillment Requests ({n})', { n: toAnswer.length })}</Text>
                         {toAnswer.map(req => {
                             const reqPubkey = req.resolvedReqPubkey || ((post.type === 'need' && req.seller_pubkey) ? req.seller_pubkey : req.buyer_pubkey);
-                            // Fallback gracefully if pubkey is somehow still empty
-                            const safePubkeyStr = reqPubkey ? reqPubkey.slice(0, 8) : t('Unknown');
-                            
-                            let reqCallsign = safePubkeyStr;
-                            if (post.type === 'need' && req.seller_pubkey) {
-                                reqCallsign = req.seller_callsign || safePubkeyStr;
-                            } else {
-                                reqCallsign = req.buyer_callsign || safePubkeyStr;
-                            }
+                            const reqCallsign = ledgerPeerName({ name: post.type === 'need' && req.seller_pubkey ? req.seller_callsign : req.buyer_callsign });
                             
                             return (
                                 <View key={req.id} style={styles.requestCard}>

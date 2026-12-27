@@ -56,7 +56,7 @@ export function InvitePeopleSheet({ groupId, groupName, existing, invited, pendi
                 if (!alive) return;
                 setPeople((Array.isArray(rows) ? rows : [])
                     .filter((m: any) => m?.publicKey && m.status !== 'pruned')
-                    .map((m: any) => ({ publicKey: m.publicKey, callsign: m.callsign || m.publicKey.slice(0, 8), avatarUrl: m.avatarUrl ?? null })));
+                    .map((m: any) => ({ publicKey: m.publicKey, callsign: m.callsign || t('A member'), avatarUrl: m.avatarUrl ?? null })));
             })
             .catch((e) => {
                 // A 403 members_on_demand turns the switch on (getMembersWhole) and this runs again, searching.
@@ -96,7 +96,7 @@ export function InvitePeopleSheet({ groupId, groupName, existing, invited, pendi
         setSending(false);
         onInvited?.(sent.length);
         if (failed.length) {
-            const who = failed.map(pk => names.get(pk) || pk.slice(0, 8)).join(', ');
+            const who = failed.map(pk => names.get(pk) || t('A member')).join(', ');
             // A refusal is said in the node's words (it won't pass in a moment); anything else is worth another go.
             setFailedNote(refusal
                 ? t('{sent} sent. Not sent: {names}. {reason}', { sent: String(sent.length), names: who, reason: refusal })

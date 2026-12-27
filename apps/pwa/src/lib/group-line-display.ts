@@ -17,7 +17,7 @@
  * the opened keys and the opener.
  */
 import type { FormerKey, GroupLineBinding, GroupLinePart, GroupLinePayload, GroupLineVerifyMemo, OpenedGroupLine } from './group-chat-crypto';
-import { formatDate } from '@beanpool/core';
+import { formatDate, t } from '@beanpool/core';
 import { isGroupEncryptedNonce, walkKeySuccession } from './group-chat-crypto';
 
 /** Exact words (line-display design §6; core's own sentence for a line that doesn't verify). */
@@ -122,11 +122,11 @@ export function nameSigner(signer: string, line: Pick<ServedGroupLine, 'authorPu
     { name: string; nameHint: string | null; details: string | null } {
     // In today's roster first; a guest no longer in the chat only by the row this browser kept for them.
     const row = ctx.roster.find((r) => r.memberPubkey === signer && !r.gone) ?? ctx.roster.find((r) => r.memberPubkey === signer);
-    if (row) return { name: row.callsign || signer.slice(0, 8), nameHint: row.gone ? GROUP_LINE_NOT_IN_GROUP : null, details: null };
+    if (row) return { name: row.callsign || t('A member'), nameHint: row.gone ? GROUP_LINE_NOT_IN_GROUP : null, details: null };
     for (const r of ctx.roster) {
         const former = Array.isArray(r.formerKeys) ? r.formerKeys.find((f) => f?.pubkey === signer) : undefined;
         if (former && walked(r, signer, ctx)) {
-            const name = r.callsign || r.memberPubkey.slice(0, 8);
+            const name = r.callsign || t('A member');
             return { name, nameHint: null, details: earlierKeyDetails(name, former.at) };
         }
     }

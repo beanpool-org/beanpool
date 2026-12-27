@@ -67,9 +67,9 @@ describe('the group invitations list (apps/server engine/group-invitations.ts)',
         expect(moreInvitationsLine({ ...inv, pendingTotal: 1 })).toBe('');
     });
 
-    it('names a person by callsign, or the start of the key', () => {
+    it('names a person by callsign, or "A member", never a bit of the key', () => {
         expect(invitedName({ memberPubkey: 'abcdef0123456789', callsign: 'Mia' })).toBe('Mia');
-        expect(invitedName({ memberPubkey: 'abcdef0123456789' })).toBe('abcdef0123');
+        expect(invitedName({ memberPubkey: 'abcdef0123456789' })).toBe('A member');
         const w = withdrawWords({ memberPubkey: 'mia', callsign: 'Mia' });
         expect(w.label).toBe('Withdraw the invitation to Mia');
         expect(w.question).toBe('The invitation to Mia is taken back. You can invite them again.');

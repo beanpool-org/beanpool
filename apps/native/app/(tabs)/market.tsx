@@ -1626,7 +1626,7 @@ export default function MarketScreen() {
         // Its own first photo, else its enterprise's shop banner, else the CategoryTile (utils/market-card-picture.ts).
         const { cover: coverImage, picture } = marketCardPicture(item);
 
-        const cardAuthor = item.author_callsign || item.author_pubkey?.slice(0, 6) || t('Unknown');
+        const cardAuthor = item.author_callsign || t('Unknown');
         // Elder is a tier, and a tier is Beans: no Elder look where the community shows none (as the tier chip below).
         const elderCard = showsBeans && isElder(item.author_energy_cycled);
         const isOwn = !!(identity?.publicKey && item.author_pubkey === identity.publicKey);

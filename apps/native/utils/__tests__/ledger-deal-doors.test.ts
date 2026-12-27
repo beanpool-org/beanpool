@@ -273,6 +273,24 @@ describe('the Ledger opens the deals behind what is held in trust (deals S6)', (
     });
 });
 
+describe('a row between two accounts names the other one, never by its key', () => {
+    const KEY = '7d566ff8'.padEnd(64, 'a');
+    it.each([
+        ['a member', { peer: 'Mia', enterprise: false }, 'Mia'],
+        ['an active enterprise', { peer: 'Riverside Eggs', enterprise: true }, 'Riverside Eggs'],
+        ['a wound-up enterprise, whose name the node still gives', { peer: 'Old Mill', enterprise: true }, 'Old Mill'],
+        ['an enterprise with no name', { peer: null, enterprise: true }, 'An enterprise'],
+        ['a removed member', { peer: null, enterprise: false }, 'Someone'],
+        ['an account no node has spoken of', { peer: null, enterprise: null }, 'A member or an enterprise'],
+        ["a project's wallet", { peer: null, enterprise: null, projectWallet: true, peerPubkey: `project_${KEY}` }, 'Project Wallet'],
+    ])('%s', async (_who, row, want) => {
+        ledger.rows = [{ ...base, id: 'r1', type: 'debit', amount_c: 10, peerPubkey: KEY, memo: '', deal: null, ...row }];
+        await openWallet();
+        expect(Array.from(host.querySelectorAll('span')).filter((s) => s.textContent === want)).toHaveLength(1);
+        expect(host.textContent?.toLowerCase()).not.toContain('7d566ff8');
+    });
+});
+
 describe("each Ledger row says what happened, from the deal's state (design 2.8, sweep A7)", () => {
     const hold = (id: string, status: string, type: 'debit' | 'credit', buyer: boolean, memo: string) => ({
         ...base, id, type, amount_c: 3000, peer: '', peerPubkey: `escrow_${id}`, memo, deal: { dealId: id, postId: LISTING, status, title: 'Fix the gate', name: 'Mia', buyer },

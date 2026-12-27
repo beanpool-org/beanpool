@@ -93,6 +93,7 @@ import { moneyRequestOf, priorAnswer, recordAnswer } from './engine/money-reques
 import { dropNamesListHoldOf, mayReadNamesList } from './engine/names-list.js';
 import { dropContactCopyOf, contactCopySeqOf } from './engine/contact-copies.js';
 import { keepsContactCopies } from './config/contact-copies.js';
+import { enterpriseOnRow, ENTERPRISE_COLUMNS, ENTERPRISE_JOIN, type LedgerEnterprise } from './engine/ledger-enterprise.js';
 import { withholdsNote, keepWithheldNote, noteAsReadBy, dropWithheldNotesOf, WITHHELD_NOTE_COLUMN, WITHHELD_NOTE_JOIN } from './engine/withheld-notes.js';
 import { scrubPostsOf } from './engine/post-scrub.js';
 import { blankMessagesOf } from './engine/message-tombstone.js';
@@ -615,6 +616,8 @@ export interface Transaction {
     fee_c?: number;
     memo: string;
     timestamp: string;
+    /** On one account's history (getTransactions): the enterprise on the row's other side, null when it is not one. */
+    enterprise?: LedgerEnterprise | null;
     // SRV-20: cryptographic authorship, carried over sync so importing nodes can
     // re-verify who authored the transaction. Absent on legacy/unsigned rows.
     authSigner?: string | null;
@@ -3760,17 +3763,19 @@ export function payFromCommons(
 
 /**
  * An account's history, or every account's. Read as the account named: a note withheld from someone who blocked its
- * sender is its sender's to read, and its recipient reads BLOCKED_BEANS_NOTE (engine/withheld-notes.ts).
+ * sender is its sender's to read, and its recipient reads BLOCKED_BEANS_NOTE (engine/withheld-notes.ts). Each row of an
+ * account's history says which enterprise is on its other side (engine/ledger-enterprise.ts), named unless `nameEnterprises`
+ * is false: a reader who may not read an enterprise's page here.
  */
-export function getTransactions(publicKey?: string, limit = 50, offset = 0): Transaction[] {
+export function getTransactions(publicKey?: string, limit = 50, offset = 0, nameEnterprises = true): Transaction[] {
     let rows;
     if (publicKey) {
-        rows = db.prepare(`SELECT t.*, ${WITHHELD_NOTE_COLUMN} FROM transactions t ${WITHHELD_NOTE_JOIN}
-                           WHERE t.from_pubkey=? OR t.to_pubkey=? ORDER BY t.timestamp DESC LIMIT ? OFFSET ?`).all(publicKey, publicKey, limit, offset) as any[];
+        rows = db.prepare(`SELECT t.*, ${WITHHELD_NOTE_COLUMN}, ${ENTERPRISE_COLUMNS} FROM transactions t ${WITHHELD_NOTE_JOIN} ${ENTERPRISE_JOIN}
+                           WHERE t.from_pubkey=? OR t.to_pubkey=? ORDER BY t.timestamp DESC LIMIT ? OFFSET ?`).all(publicKey, publicKey, publicKey, limit, offset) as any[];
     } else {
         rows = db.prepare(`SELECT * FROM transactions ORDER BY timestamp DESC LIMIT ? OFFSET ?`).all(limit, offset) as any[];
     }
-    return rows.map(r => ({ id: r.id, from: r.from_pubkey, to: r.to_pubkey, amount_c: r.amount_c, fee_c: r.fee_c || 0, memo: publicKey ? noteAsReadBy(r, publicKey) : r.memo, timestamp: r.timestamp }));
+    return rows.map(r => ({ id: r.id, from: r.from_pubkey, to: r.to_pubkey, amount_c: r.amount_c, fee_c: r.fee_c || 0, memo: publicKey ? noteAsReadBy(r, publicKey) : r.memo, timestamp: r.timestamp, ...(publicKey ? { enterprise: enterpriseOnRow(r, nameEnterprises) } : {}) }));
 }
 // ===================== MARKETPLACE =====================
 

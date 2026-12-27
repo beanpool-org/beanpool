@@ -2467,18 +2467,6 @@
   "Wind-up initiated. 7-day grace period has begun.": "முடித்துக்கொள்ளும் செயல்முறை தொடங்கப்பட்டது. 7 நாள் சலுகைக் காலம் தொடங்கியுள்ளது.",
   "Winding Up": "முடித்துக்கொள்ளப்படுகிறது",
   "Winding up": "நிறைவடைகிறது",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "முடித்துக்கொள்ளப்படுகிறது ({n} நாள் மீதமுள்ளது · ஒரு பங்களிப்பாளரால் தொடங்கப்பட்டது)",
-    "other": "முடித்துக்கொள்ளப்படுகிறது ({n} நாட்கள் மீதமுள்ளன · ஒரு பங்களிப்பாளரால் தொடங்கப்பட்டது)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "முடித்துக்கொள்ளப்படுகிறது ({n} நாள் மீதமுள்ளது · ஒரு பொறுப்பாளரால் தொடங்கப்பட்டது)",
-    "other": "முடித்துக்கொள்ளப்படுகிறது ({n} நாட்கள் மீதமுள்ளன · ஒரு பொறுப்பாளரால் தொடங்கப்பட்டது)"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "முடித்துக்கொள்ளப்படுகிறது ({n} நாள் மீதமுள்ளது · தொடங்கியவர்: {name})",
-    "other": "முடித்துக்கொள்ளப்படுகிறது ({n} நாட்கள் மீதமுள்ளன · தொடங்கியவர்: {name})"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "முடித்துக்கொள்வது {amount} பயறுகளைப் பொதுவுக்குத் திருப்பி அளிக்கிறது, {n} பங்களிப்பாளரை விடுவிக்கிறது, {name}-ஐ நிரந்தரமாக மூடுகிறது. அடுத்த 7 நாட்களுக்கு எந்தவொரு பங்களிப்பாளரும் இதை நிறுத்தலாம்.",
     "other": "முடித்துக்கொள்வது {amount} பயறுகளைப் பொதுவுக்குத் திருப்பி அளிக்கிறது, {n} பங்களிப்பாளர்களை விடுவிக்கிறது, {name}-ஐ நிரந்தரமாக மூடுகிறது. அடுத்த 7 நாட்களுக்கு எந்தவொரு பங்களிப்பாளரும் இதை நிறுத்தலாம்."
@@ -5118,5 +5106,9 @@
   "Pricing Guide": "விலை வழிகாட்டி",
   "Polls": "வாக்கெடுப்புகள்",
   "Add a post": "பகிர்வைச் சேர்",
-  "Filters": "வடிகட்டிகள்"
+  "Filters": "வடிகட்டிகள்",
+  "↑ Sent to {name}": "↑ அனுப்பப்பட்டது: {name}",
+  "↓ Received from {name}": "↓ பெறப்பட்டது: {name}",
+  "an enterprise": "ஒரு கூட்டு முயற்சி",
+  "Unknown\u0004a host with no name": "தெரியாதவர்"
 }

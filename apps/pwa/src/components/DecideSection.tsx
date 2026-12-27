@@ -185,7 +185,7 @@ export function DecideSection({
         const takenDown = !!item.replyHiddenAt;
         const editing = mine && open && !takenDown && (!item.subjectReply || !!replyEditing[item.id]);
         const draft = replyDrafts[item.id] ?? '';
-        const name = item.subject?.slice(0, 8) || t('a member');
+        const name = t('a member');
         return (
             <>
                 {proposedBy && <p className="text-xs text-text-muted" data-testid="removal-proposed-by">{proposedBy}</p>}
@@ -429,7 +429,7 @@ export function DecideSection({
                                 );
 
                                 // §3.8 Removal ballot debt line
-                                const targetName = item.params?.memberName || item.subject?.slice(0, 8) || t('Member');
+                                const targetName = item.params?.memberName || t('Member');
                                 // The node sends the member's balance and debt only to those who can vote in it (and to the member):
                                 // balances are private (2026-09-28). Anyone else is told so, never shown a made-up 0.
                                 // The node's removal params are whole hundredths: debt_c, balance_c, commonsPool_c (decisions-engine.ts removalBalanceParams).
@@ -488,7 +488,7 @@ export function DecideSection({
                                         {item.effect === 'keep_suspension' && (
                                             <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 my-2 space-y-1" data-testid="keep-suspension-box">
                                                 <div className="text-sm font-bold text-bp-ink-warning dark:text-amber-200">
-                                                    {keepSuspensionHeadline(item.params, item.subject?.slice(0, 8) || t('a member'))}
+                                                    {keepSuspensionHeadline(item.params, t('a member'))}
                                                 </div>
                                                 <div className="text-xs text-text-secondary dark:text-nature-300">
                                                     {t("Vote Yes to keep it. If this vote doesn't pass, the suspension lifts by itself.")}
@@ -500,7 +500,7 @@ export function DecideSection({
                                         {isPauseVote(item) && (
                                             <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 my-2 space-y-1" data-testid="pause-vote-box">
                                                 <div className="text-sm font-bold text-bp-ink-warning dark:text-amber-200">
-                                                    {pauseVoteHeadline(item.params, item.subject?.slice(0, 8) || t('a member'), item.proposer)}
+                                                    {pauseVoteHeadline(item.params, t('a member'), item.proposer)}
                                                 </div>
                                                 {/* A second pause within 30 days of a vote that didn't remove them (removal by vote S4) */}
                                                 {secondPauseLine(item.params) && (
@@ -508,15 +508,15 @@ export function DecideSection({
                                                         {secondPauseLine(item.params)}
                                                     </div>
                                                 )}
-                                                {pauseVoteBody(item.params, item.subject?.slice(0, 8) || t('a member'), tally) && (
+                                                {pauseVoteBody(item.params, t('a member'), tally) && (
                                                     <div className="text-xs text-text-secondary dark:text-nature-300">
-                                                        {pauseVoteBody(item.params, item.subject?.slice(0, 8) || t('a member'), tally)}
+                                                        {pauseVoteBody(item.params, t('a member'), tally)}
                                                     </div>
                                                 )}
                                                 {/* Too few can vote: the owner decides when it closes (removal by vote S6) */}
-                                                {ownerDecisionLine(item, tally, item.subject?.slice(0, 8) || t('a member')) && (
+                                                {ownerDecisionLine(item, tally, t('a member')) && (
                                                     <div className="text-sm font-bold text-bp-ink-warning dark:text-amber-200 break-words" data-testid="owner-decision-line">
-                                                        {ownerDecisionLine(item, tally, item.subject?.slice(0, 8) || t('a member'))}
+                                                        {ownerDecisionLine(item, tally, t('a member'))}
                                                     </div>
                                                 )}
                                             </div>
@@ -785,7 +785,7 @@ export function DecideSection({
                                                 decision={item}
                                                 open={false}
                                                 me={identity?.publicKey}
-                                                name={item.params?.memberName || item.subject?.slice(0, 8) || t('Member')}
+                                                name={item.params?.memberName || t('Member')}
                                                 onRefresh={onRefresh}
                                             />
                                         )}
@@ -798,7 +798,7 @@ export function DecideSection({
                                             {/* Too few could vote, and an owner decided it (removal by vote S6): not the community's vote */}
                                             {item.ownerDecisionCarriedAt && (
                                                 <div className="text-bp-ink-warning dark:text-amber-300 font-semibold break-words" data-testid="owner-decision-line">
-                                                    {ownerDecisionLine(item, tally, item.subject?.slice(0, 8) || t('a member'))}
+                                                    {ownerDecisionLine(item, tally, t('a member'))}
                                                 </div>
                                             )}
                                             {item.status === 'executed' && (

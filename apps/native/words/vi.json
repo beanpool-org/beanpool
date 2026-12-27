@@ -3538,15 +3538,6 @@
   "This project has completed its purpose and wound up permanently. Surplus was returned to the Commons, collaborators were released, and listings are closed.": "Dự án này đã hoàn thành mục đích và giải thể vĩnh viễn. Thặng dư đã được trả về Commons, các cộng tác viên đã được giải phóng và các tin đăng đã đóng.",
   "This enterprise has completed its purpose and wound up permanently. Surplus was returned to the Commons, keepers were released, and listings are closed.": "Doanh nghiệp này đã hoàn thành mục đích và giải thể vĩnh viễn. Thặng dư đã được trả về Commons, các người quản lý đã được giải phóng và các tin đăng đã đóng.",
   "Winding Up": "Đang giải thể",
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "other": "Đang giải thể (còn {n} ngày · được bắt đầu bởi {name})"
-  },
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "other": "Đang giải thể (còn {n} ngày · được bắt đầu bởi một cộng tác viên)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "other": "Đang giải thể (còn {n} ngày · được bắt đầu bởi một người quản lý)"
-  },
   "This project is winding down. Listings are inactive and cannot be bought. Any collaborator can stop this during the 7-day grace period.": "Dự án này đang trong quá trình kết thúc hoạt động. Tin đăng không còn hoạt động và không thể mua. Bất kỳ cộng tác viên nào cũng có thể dừng việc này trong thời gian ân hạn 7 ngày.",
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Doanh nghiệp này đang trong quá trình kết thúc hoạt động. Tin đăng không còn hoạt động và không thể mua. Bất kỳ người quản lý nào cũng có thể dừng việc này trong thời gian ân hạn 7 ngày.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "Thời gian ân hạn 7 ngày đã trôi qua. Đã sẵn sàng để hoàn tất.",

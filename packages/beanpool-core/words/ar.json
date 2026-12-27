@@ -4809,6 +4809,9 @@
   "This month: {trades} · {in} in · {out} out": "هذا الشهر: {trades} · {in} وارد · {out} صادر",
   "This month so far: {trades} · {in} in · {out} out": "هذا الشهر (جزئي): {trades} · {in} وارد · {out} صادر",
   "This month: no trades yet.": "هذا الشهر: لا توجد مبادلات بعد.",
+  "An enterprise": "مؤسسة",
+  "Someone": "شخص ما",
+  "A member or an enterprise": "عضو أو مؤسسة",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "تُحجز الفاصوليا في الضمان عندما تؤكد.",
   "The Beans are held in trust when {name} says yes.": "تُحجز الفاصوليا في الضمان عندما يوافق {name}.",
@@ -4832,5 +4835,37 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "إلغاء هذه الصفقة؟ تعود الفاصوليا المحجوزة في الضمان إلى {name}.",
   "Deal cancelled. The Beans went back to you.": "أُلغيت الصفقة. عادت الفاصوليا إليك.",
   "Deal cancelled. The Beans went back to {name}.": "أُلغيت الصفقة. عادت الفاصوليا إلى {name}.",
-  "the buyer": "المشتري"
+  "the buyer": "المشتري",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "zero": "قيد التصفية (بقي {n} يوم · بدأها {name})",
+    "one": "قيد التصفية (بقي يوم واحد ({n}) · بدأها {name})",
+    "two": "قيد التصفية (بقي يومان ({n}) · بدأها {name})",
+    "few": "قيد التصفية (بقيت {n} أيام · بدأها {name})",
+    "many": "قيد التصفية (بقي {n} يومًا · بدأها {name})",
+    "other": "قيد التصفية (بقي {n} يوم · بدأها {name})"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "zero": "قيد التصفية (بقي {n} يوم · بدأها مسؤول)",
+    "one": "قيد التصفية (بقي يوم واحد ({n}) · بدأها مسؤول)",
+    "two": "قيد التصفية (بقي يومان ({n}) · بدأها مسؤول)",
+    "few": "قيد التصفية (بقيت {n} أيام · بدأها مسؤول)",
+    "many": "قيد التصفية (بقي {n} يومًا · بدأها مسؤول)",
+    "other": "قيد التصفية (بقي {n} يوم · بدأها مسؤول)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "zero": "قيد التصفية (بقي {n} يوم · بدأها مشارك)",
+    "one": "قيد التصفية (بقي يوم واحد ({n}) · بدأها مشارك)",
+    "two": "قيد التصفية (بقي يومان ({n}) · بدأها مشارك)",
+    "few": "قيد التصفية (بقيت {n} أيام · بدأها مشارك)",
+    "many": "قيد التصفية (بقي {n} يومًا · بدأها مشارك)",
+    "other": "قيد التصفية (بقي {n} يوم · بدأها مشارك)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "zero": "قيد التصفية (بقي {n} يوم)",
+    "one": "قيد التصفية (بقي يوم واحد ({n}))",
+    "two": "قيد التصفية (بقي يومان ({n}))",
+    "few": "قيد التصفية (بقيت {n} أيام)",
+    "many": "قيد التصفية (بقي {n} يومًا)",
+    "other": "قيد التصفية (بقي {n} يوم)"
+  }
 }

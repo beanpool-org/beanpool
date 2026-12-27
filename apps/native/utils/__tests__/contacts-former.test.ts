@@ -310,7 +310,7 @@ describe('"Add people I\'ve chatted with and my friends"', () => {
 
     it('adds each BeanPool person once, by callsign, linked by hand to the community in use', () => {
         const [sam, ana] = [k(), k()];
-        const out = withPeopleAdded(emptyContactsList(), [{ key: sam, callsign: 'sam_j' }, { key: ana, callsign: 'ana' }, { key: sam, callsign: 'sam_j' }], me, RIVERSIDE, new Date('2026-11-15T10:00:00.000Z'));
+        const out = withPeopleAdded(emptyContactsList(), [{ key: sam, callsign: 'sam_j' }, { key: ana, callsign: 'ana' }, { key: sam, callsign: 'sam_j' }], me, RIVERSIDE, 'A member', new Date('2026-11-15T10:00:00.000Z'));
         expect(out.contacts.map((c) => c.name).sort()).toEqual(['ana', 'sam_j']);
         const s = out.contacts.find((c) => c.name === 'sam_j')!;
         expect(s.links).toEqual([{ key: sam, community: RIVERSIDE, callsign: 'sam_j', how: 'hand', at: '2026-11-15T10:00:00.000Z' }]);
@@ -318,20 +318,26 @@ describe('"Add people I\'ve chatted with and my friends"', () => {
         // Mutation: drop the dedupe → sam_j twice.
     });
 
+    it("someone with no callsign held is called by the screen's words, never by a bit of their key, and the link says none", () => {
+        const sam = k();
+        const [added] = withPeopleAdded(emptyContactsList(), [{ key: sam, callsign: '' }], me, RIVERSIDE, 'A member').contacts;
+        expect([added?.name, added?.links[0]?.key, added?.links[0]?.callsign]).toEqual(['A member', sam, '']);
+    });
+
     it('never the member, nobody already linked (in any community), and a second run adds nobody', () => {
         const [sam, dee] = [k(), k()];
         const linked = putContact(emptyContactsList(), { ...contact('Dee Walker'), links: [{ key: dee, community: RIVERBEND, callsign: 'dee_w', how: 'invite', at: '2026-11-01T00:00:00.000Z' }] });
         const people = [{ key: me, callsign: 'me' }, { key: dee, callsign: 'dee_w' }, { key: sam, callsign: 'sam_j' }];
         expect(peopleToAdd(linked, people, me).map((p) => p.callsign)).toEqual(['sam_j']);
-        const once = withPeopleAdded(linked, people, me, RIVERSIDE);
+        const once = withPeopleAdded(linked, people, me, RIVERSIDE, 'A member');
         expect(once.contacts.map((c) => c.name).sort()).toEqual(['Dee Walker', 'sam_j']);
-        expect(withPeopleAdded(once, people, me, RIVERSIDE)).toBe(once);
+        expect(withPeopleAdded(once, people, me, RIVERSIDE, 'A member')).toBe(once);
         // Mutation: compare links by callsign instead of key → a renamed member added twice.
     });
 
     it('a callsign as long as a link holds, ending in an emoji, is kept whole (cut by characters, never by halves of one)', () => {
         const long = `${'a'.repeat(CONTACTS_LIMITS.callsignChars - 1)}😀`;
-        const out = withPeopleAdded(emptyContactsList(), [{ key: k(), callsign: long }], me, RIVERSIDE);
+        const out = withPeopleAdded(emptyContactsList(), [{ key: k(), callsign: long }], me, RIVERSIDE, 'A member');
         expect(out.contacts[0]?.links[0]?.callsign).toBe(long);
         expect(out.contacts[0]?.name).toBe(long);
         // Mutation: cut with String.slice(0, 64) → the emoji's second half is cut, core drops the first: one character short.

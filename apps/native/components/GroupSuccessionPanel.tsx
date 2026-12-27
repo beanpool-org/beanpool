@@ -151,7 +151,7 @@ export function GroupSuccessionPanel({ groupId, members, myPubkey, onLeadChanged
     const confirmPropose = (m: GroupMemberItem) => {
         const question = m.memberPubkey === myPubkey
             ? t("Propose yourself as the group's new lead convenor? Proposing counts as your yes, and votes can't be changed.")
-            : t("Propose {name} as the group's new lead convenor? Proposing counts as your yes, and votes can't be changed.", { name: m.callsign || m.memberPubkey.slice(0, 10) });
+            : t("Propose {name} as the group's new lead convenor? Proposing counts as your yes, and votes can't be changed.", { name: m.callsign || t('A member') });
         // Nothing here takes typing, but the screen around it might: never leave a keyboard up under an Alert.
         Keyboard.dismiss();
         Alert.alert(
@@ -208,7 +208,7 @@ export function GroupSuccessionPanel({ groupId, members, myPubkey, onLeadChanged
     }
 
     const open = view.openProposal;
-    const candidateName = open?.candidateCallsign || open?.candidatePubkey.slice(0, 10) || '';
+    const candidateName = open ? open.candidateCallsign || t('A member') : '';
 
     return (
         <View style={styles.card} accessibilityLabel={t('Choosing a new lead convenor')}>
@@ -272,14 +272,14 @@ export function GroupSuccessionPanel({ groupId, members, myPubkey, onLeadChanged
                         <View key={m.memberPubkey} style={styles.candidateRow}>
                             <Text style={styles.candidateName} numberOfLines={2}>
                                 {m.memberPubkey === myPubkey
-                                    ? t('{name} (yourself)', { name: m.callsign || m.memberPubkey.slice(0, 10) })
-                                    : (m.callsign || m.memberPubkey.slice(0, 10))}
+                                    ? t('{name} (yourself)', { name: m.callsign || t('A member') })
+                                    : (m.callsign || t('A member'))}
                             </Text>
                             <Pressable
                                 style={[styles.proposeBtn, busy && { opacity: 0.6 }]}
                                 disabled={busy}
                                 accessibilityRole="button"
-                                accessibilityLabel={t('Propose {name} as the lead convenor', { name: m.callsign || m.memberPubkey.slice(0, 10) })}
+                                accessibilityLabel={t('Propose {name} as the lead convenor', { name: m.callsign || t('A member') })}
                                 accessibilityState={{ disabled: busy }}
                                 onPress={() => confirmPropose(m)}
                             >

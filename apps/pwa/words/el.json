@@ -2467,18 +2467,6 @@
   "Wind-up initiated. 7-day grace period has begun.": "Η εκκαθάριση ξεκίνησε. Η 7ήμερη περίοδος χάριτος άρχισε.",
   "Winding Up": "Υπό εκκαθάριση",
   "Winding up": "Σε διαδικασία κλεισίματος",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "Υπό εκκαθάριση (απομένει {n} ημέρα · ξεκίνησε από έναν συνεργάτη)",
-    "other": "Υπό εκκαθάριση (απομένουν {n} ημέρες · ξεκίνησε από έναν συνεργάτη)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "Υπό εκκαθάριση (απομένει {n} ημέρα · ξεκίνησε από έναν υπεύθυνο)",
-    "other": "Υπό εκκαθάριση (απομένουν {n} ημέρες · ξεκίνησε από έναν υπεύθυνο)"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "Υπό εκκαθάριση (απομένει {n} ημέρα · ξεκίνησε από {name})",
-    "other": "Υπό εκκαθάριση (απομένουν {n} ημέρες · ξεκίνησε από {name})"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "Η εκκαθάριση επιστρέφει {amount} φασόλια στα Κοινά, αποδεσμεύει {n} συνεργάτη και κλείνει οριστικά το {name}. Οποιοσδήποτε συνεργάτης μπορεί να το σταματήσει για τις επόμενες 7 ημέρες.",
     "other": "Η εκκαθάριση επιστρέφει {amount} φασόλια στα Κοινά, αποδεσμεύει {n} συνεργάτες και κλείνει οριστικά το {name}. Οποιοσδήποτε συνεργάτης μπορεί να το σταματήσει για τις επόμενες 7 ημέρες."
@@ -5118,5 +5106,9 @@
   "Pricing Guide": "Οδηγός τιμολόγησης",
   "Polls": "Δημοσκοπήσεις",
   "Add a post": "Προσθήκη ανάρτησης",
-  "Filters": "Φίλτρα"
+  "Filters": "Φίλτρα",
+  "↑ Sent to {name}": "↑ Στάλθηκαν: {name}",
+  "↓ Received from {name}": "↓ Λήφθηκαν: {name}",
+  "an enterprise": "ένα εγχείρημα",
+  "Unknown\u0004a host with no name": "Άγνωστος"
 }

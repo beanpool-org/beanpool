@@ -3852,6 +3852,9 @@
   "This month: {trades} · {in} in · {out} out": "이번 달: {trades} · 들어온 것 {in} · 나간 것 {out}",
   "This month so far: {trades} · {in} in · {out} out": "이번 달(진행 중): {trades} · 들어온 것 {in} · 나간 것 {out}",
   "This month: no trades yet.": "이번 달: 아직 거래가 없어요.",
+  "An enterprise": "기업",
+  "Someone": "누군가",
+  "A member or an enterprise": "멤버 또는 기업",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "확인하면 콩이 신뢰 보관돼요.",
   "The Beans are held in trust when {name} says yes.": "{name}님이 수락하면 콩이 신뢰 보관돼요.",
@@ -3870,5 +3873,17 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "이 거래를 취소할까요? 신뢰 보관 중인 콩은 {name}님에게 돌아가요.",
   "Deal cancelled. The Beans went back to you.": "거래가 취소됐어요. 콩이 나에게 돌아왔어요.",
   "Deal cancelled. The Beans went back to {name}.": "거래가 취소됐어요. 콩이 {name}님에게 돌아갔어요.",
-  "the buyer": "구매자"
+  "the buyer": "구매자",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "other": "정리 진행 중 ({n}일 남음 · {name}님이 시작)"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "other": "정리 진행 중 ({n}일 남음 · 운영자가 시작)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "other": "정리 진행 중 ({n}일 남음 · 협력자가 시작)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "other": "정리 진행 중 ({n}일 남음)"
+  }
 }

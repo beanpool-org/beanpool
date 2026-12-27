@@ -34,7 +34,7 @@ import {
     deadlineDaysRemaining, formatDate, formatHundredths, formatNumber, groupKindLine, isSampleId, keeperWords, parseHundredths, t, tn, word, amountRefusalWords, ANY_DECIMALS,
     isAmbiguousAmount, parseAmount, type PriceUnit, type WordKey, BANNER_PICTURE, releaseAsksHours,
     carryTotalToEach, perItemCreateFields, perItemLines, priceUnitsOffered, upperCase, type PerItemField, enterpriseSendOffered,
-    HOLD_CLOCK_SLACK_MS, HOLD_WORDS, sweepInLedger, transferInRows,
+    HOLD_CLOCK_SLACK_MS, HOLD_WORDS, sweepInLedger, transferInRows, windingUpLine,
     canRemoveMessage,
 } from '@beanpool/core';
 import { usePictureCrop } from '../components/PictureCropDialog';
@@ -1212,14 +1212,6 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
         ? Math.max(0, Math.ceil((new Date(windUpGraceEndsAt).getTime() - Date.now()) / (24 * 60 * 60 * 1000)))
         : 0;
     const windUpGraceEnded = windUpGraceEndsAt ? Date.now() >= new Date(windUpGraceEndsAt).getTime() : false;
-    const initiatorKeeper = detail?.keepers?.find((k: any) => k.publicKey === detail?.windUpInitiatedBy);
-    const initiatorName: string | null = initiatorKeeper?.callsign || (detail?.windUpInitiatedBy ? `${detail.windUpInitiatedBy.slice(0, 8)}…` : null);
-    // Who started it, or the role in their place: each its own sentence (the phone's enterprise-season.ts).
-    const windingUpLine = initiatorName
-        ? tn(windUpDaysLeft, 'Winding up ({n} day left · started by {name})', 'Winding up ({n} days left · started by {name})', { name: initiatorName })
-        : project
-            ? tn(windUpDaysLeft, 'Winding up ({n} day left · started by a collaborator)', 'Winding up ({n} days left · started by a collaborator)')
-            : tn(windUpDaysLeft, 'Winding up ({n} day left · started by a keeper)', 'Winding up ({n} days left · started by a keeper)');
     const keeperCount = detail?.keepers?.length || 1;
 
     const availableToBack = detail?.availableToBack_c ?? 0; // whole hundredths
@@ -1412,7 +1404,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                         <span className="text-base" aria-hidden="true">👤</span>
                                                         <div>
                                                             <div className="text-xs font-bold text-nature-900 dark:text-white">
-                                                                {req.callsign || `${req.memberPubkey.slice(0, 8)}…`}
+                                                                {req.callsign || t('A member')}
                                                             </div>
                                                             <div className="text-[11px] text-nature-500 dark:text-nature-400">
                                                                 <Sentence text={t('Backing pledge: {amount}')} parts={{ amount: <span className="font-bold text-emerald-600 dark:text-emerald-400">{formatHundredths(req.pledgedBacking)} 🫘</span> }} />
@@ -1436,7 +1428,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                             type="button"
                                                             disabled={requestProcessingId === req.id}
                                                             onClick={() => handleApproveRequest(req.id)}
-                                                            aria-label={project ? t('Approve {name} as a collaborator', { name: req.callsign || `${req.memberPubkey.slice(0, 8)}…` }) : t('Approve {name} as a keeper', { name: req.callsign || `${req.memberPubkey.slice(0, 8)}…` })}
+                                                            aria-label={project ? t('Approve {name} as a collaborator', { name: req.callsign || t('A member') }) : t('Approve {name} as a keeper', { name: req.callsign || t('A member') })}
                                                             className="px-3 py-2 rounded-lg bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on text-xs font-bold shadow-xs transition-colors disabled:opacity-50 min-h-[36px]"
                                                         >
                                                             {requestProcessingId === req.id ? t('Approving…') : t('Approve')}
@@ -1445,7 +1437,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                             type="button"
                                                             disabled={requestProcessingId === req.id}
                                                             onClick={() => handleDeclineRequest(req.id)}
-                                                            aria-label={project ? t('Decline {name} as a collaborator', { name: req.callsign || `${req.memberPubkey.slice(0, 8)}…` }) : t('Decline {name} as a keeper', { name: req.callsign || `${req.memberPubkey.slice(0, 8)}…` })}
+                                                            aria-label={project ? t('Decline {name} as a collaborator', { name: req.callsign || t('A member') }) : t('Decline {name} as a keeper', { name: req.callsign || t('A member') })}
                                                             className="px-3 py-2 rounded-lg border border-nature-300 dark:border-nature-700 text-nature-700 dark:text-nature-300 text-xs font-semibold hover:bg-nature-100 dark:hover:bg-nature-800 transition-colors disabled:opacity-50 min-h-[36px]"
                                                         >
                                                             {t('Decline')}
@@ -2141,7 +2133,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                         {threadError && <p role="alert" className="m-0 text-sm font-medium text-bp-ink-danger">{threadError}</p>}
                                         <ul className="m-0 p-0 list-none divide-y divide-nature-100 dark:divide-nature-800">
                                             {removableMessages.map((m) => {
-                                                const authorName = m.authorCallsign || (m.authorPubkey ? m.authorPubkey.slice(0, 8) : t('Member'));
+                                                const authorName = m.authorCallsign || t('Member');
                                                 return (
                                                     <li key={m.id} className="py-2 flex items-start gap-3">
                                                         <div className="min-w-0 flex-1 text-sm">
@@ -2273,7 +2265,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                             </span>
                                         </div>
                                         <p className="text-sm sm:text-base font-bold text-rose-900 dark:text-rose-100 leading-snug">
-                                            {windingUpLine}
+                                            {windingUpLine(windUpDaysLeft, detail)}
                                         </p>
                                         <p className="text-xs text-rose-800 dark:text-rose-300 leading-relaxed font-medium">
                                             {project
@@ -2929,7 +2921,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                         <div className="divide-y divide-nature-100 dark:divide-nature-800">
                                             {threadMessages.map((m) => {
                                                 const isRemoved = m.type === 'removed';
-                                                const authorName = m.authorCallsign || (m.authorPubkey ? m.authorPubkey.slice(0, 8) : t('Member'));
+                                                const authorName = m.authorCallsign || t('Member');
                                                 const textContent = decodeThreadText(m.ciphertext, m.type, m.metadata, project);
                                                 return (
                                                     <div key={m.id} className="py-3 flex items-start gap-3 text-xs">

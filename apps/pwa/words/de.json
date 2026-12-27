@@ -2468,18 +2468,6 @@
   "Wind-up initiated. 7-day grace period has begun.": "Abwicklung eingeleitet. 7-tägige Nachfrist hat begonnen.",
   "Winding Up": "Wird abgewickelt",
   "Winding up": "In Auflösung",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "Wird abgewickelt (noch {n} Tag · gestartet von einem Mitwirkenden)",
-    "other": "Wird abgewickelt (noch {n} Tage · gestartet von einem Mitwirkenden)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "Wird abgewickelt (noch {n} Tag · gestartet von einem Verwalter)",
-    "other": "Wird abgewickelt (noch {n} Tage · gestartet von einem Verwalter)"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "Wird abgewickelt (noch {n} Tag · gestartet von {name})",
-    "other": "Wird abgewickelt (noch {n} Tage · gestartet von {name})"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "Die Abwicklung gibt {amount} Bohnen an das Gemeingut zurück, entlässt {n} Mitwirkenden und schließt {name} dauerhaft. Jeder Mitwirkende kann dies in den nächsten 7 Tagen stoppen.",
     "other": "Die Abwicklung gibt {amount} Bohnen an das Gemeingut zurück, entlässt {n} Mitwirkende und schließt {name} dauerhaft. Jeder Mitwirkende kann dies in den nächsten 7 Tagen stoppen."
@@ -5118,5 +5106,9 @@
   "Pricing Guide": "Preisleitfaden",
   "Polls": "Umfragen",
   "Add a post": "Beitrag hinzufügen",
-  "Filters": "Filter"
+  "Filters": "Filter",
+  "↑ Sent to {name}": "↑ Gesendet an: {name}",
+  "↓ Received from {name}": "↓ Erhalten von: {name}",
+  "an enterprise": "ein Betrieb",
+  "Unknown\u0004a host with no name": "Unbekannt"
 }

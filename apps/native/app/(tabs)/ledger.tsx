@@ -927,9 +927,10 @@ export default function LedgerScreen() {
     // ─── Wallet Tab ───────────────────────────────────────────────────────────
     // The balance's ⓘ and the Monthly fee box open the one sheet, "Your Beans and your credit line" (money words §2.11). With
     // no figures read the sheet would state a credit line it doesn't know ("You have no credit line yet"), so each opens its
-    // guide page instead, which the app carries: it opens with the community unreachable.
+    // guide page instead, which the app carries: it opens with the community unreachable. The same for a line the admins froze:
+    // the frozen card says what is so, and the sheet would speak of a line that opens with a first trade.
     const openMoneyHelp = (slug: 'credit-line' | 'circulation-fee') => {
-        if (creditUnread) router.push({ pathname: '/guide/[slug]', params: { slug } });
+        if (creditUnread || creditLineCard(balanceState) === 'frozen') router.push({ pathname: '/guide/[slug]', params: { slug } });
         else setShowCreditSheet(true);
     };
     const renderActivityHeader = () => {

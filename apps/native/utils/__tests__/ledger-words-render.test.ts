@@ -445,6 +445,23 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
         ]);
     });
 
+    // Review of #3540: under the frozen card the sheet said "You have no credit line yet", or that a side opens with the first trade.
+    it.each([
+        ['the known floor frozen, and no other credit', { activated: false, knownFrozen: true, creditFrozen: false }],
+        ['the whole line frozen', { activated: true, knownFrozen: false, creditFrozen: true }],
+    ])('a line the admins froze (%s): each opens its guide page, never a sheet that says something else', async (_what, state) => {
+        ledger.balance = { ...RESIDENT, frozen: false, ...state };
+        await renderIn('xx');
+        expect(byTestId('ledger-known-frozen')).not.toBeNull();
+        await click(byTestId('bean-sheet-open'), 'About your balance');
+        await click(row('Monthly fee'), 'Monthly fee');
+        expect(byTestId('credit-sheet')).toBeNull();
+        expect(pushes).toEqual([
+            { pathname: '/guide/[slug]', params: { slug: 'credit-line' } },
+            { pathname: '/guide/[slug]', params: { slug: 'circulation-fee' } },
+        ]);
+    });
+
     it('a balance read that fails with nothing on this phone: the ⓘ opens the credit line\'s guide page', async () => {
         net.answer = (name) => (name === 'getBalance' ? Promise.reject(new Error('Network request failed')) : undefined);
         await renderIn('xx');

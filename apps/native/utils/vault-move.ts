@@ -104,8 +104,10 @@ export interface CommunityCopyStatus {
 }
 
 /**
- * A community's 403 that says this key has no account there: deleted or removed, replaced by a new key, or only a visitor
- * (apps/server https-server.ts, the signature gate). It keeps no copy for the key: nothing there brings the account back.
+ * A community's 403 that says this key has no account there now: deleted or removed, replaced by a new key, or only a visitor
+ * (apps/server https-server.ts, the signature gate). No copy there brings the account back while it says so, a removed
+ * member's kept one included. The one exception: a re-key still waiting answers `key_invalidated` too, and its copies work
+ * again if it is called off; the phone can't tell the two apart, so it says "nothing" there meanwhile, the safe side.
  */
 const NO_ACCOUNT_THERE: ReadonlySet<string> = new Set(['account_closed', 'key_invalidated', 'not_a_member']);
 
@@ -113,7 +115,7 @@ const NO_ACCOUNT_THERE: ReadonlySet<string> = new Set(['account_closed', 'key_in
  * The community's own answer about this key's copies, or null when it gave none in time: no answer, a refusal (not a
  * member there, a server that can't open its copies), or one that isn't a status. Null is "couldn't ask", never "none".
  *
- * `noAccountIsNone`: a refusal that says the key has no account there ({@link NO_ACCOUNT_THERE}) is an answer, no copies,
+ * `noAccountIsNone`: a refusal that says the key has no account there ({@link NO_ACCOUNT_THERE}) is an answer, no copies of use,
  * for the one asking only whether something is kept (utils/way-back-answer.ts). Every other refusal stays null.
  */
 export async function communityCopyStatus(identity: BeanPoolIdentity, url: string, options: { noAccountIsNone?: boolean } = {}): Promise<CommunityCopyStatus | null> {

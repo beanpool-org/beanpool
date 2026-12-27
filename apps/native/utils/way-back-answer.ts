@@ -14,7 +14,7 @@
  * Each keeper is asked. A record marked `linked` never counts by itself (it is written for a sign-in with no copy too), nor
  * does a copy waiting to be removed. A keeper that gives no answer in {@link WAY_BACK_CHECK_MS} is "not known": nothing found
  * is then `unknown`, never `nothing`, so nobody warns, and nobody says it is kept. A community that says the key has no account
- * there (deleted, say) has answered: it keeps none.
+ * there (deleted, say) has answered: nothing there brings it back.
  *
  * How much is asked:
  * - `sign-out`: everyone, now. A miss there costs an account.

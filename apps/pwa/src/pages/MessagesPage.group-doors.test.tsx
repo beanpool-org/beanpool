@@ -696,6 +696,7 @@ describe('removed lines in a row are one line (Marty, 15 Oct: "Yes, one line")',
         tombstone('convenor');
         await openChat();
         await waitFor(() => expect(drawn()).toEqual(['2 messages removed by a convenor', 'Removed by a convenor']), { timeout: 3000 });
+        fireEvent.click(screen.getByTestId('group-chat-menu-toggle'));
         fireEvent.click(screen.getByTestId('group-chat-search-toggle'));
         fireEvent.change(screen.getByTestId('group-chat-search'), { target: { value: 'convenor' } });
         await waitFor(() => expect(drawn()).toEqual(['Removed by a convenor', 'Removed by a convenor', 'Removed by a convenor']));

@@ -20,16 +20,14 @@ interface Props {
     style?: CSSProperties;
 }
 
-const cut: CSSProperties = { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' };
-
 export function ChatHeader({ testId = 'chat-header', onBack, face, title, line, lineTestId, wholeLine, owner, menu, style }: Props): ReactNode {
     const named = (
         <>
             {face && <span style={{ flexShrink: 0, display: 'inline-flex' }}>{face}</span>}
             <span style={{ display: 'flex', flexDirection: 'column', minWidth: 0, textAlign: 'left' }}>
-                <span style={{ fontWeight: 600, fontSize: '1rem', ...cut }}>{title}</span>
+                <span className="truncate" style={{ fontWeight: 600, fontSize: '1rem' }}>{title}</span>
                 {line && (
-                    <span data-testid={lineTestId} style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', ...(wholeLine ? { overflowWrap: 'anywhere' } : cut) }}>{line}</span>
+                    <span data-testid={lineTestId} className={wholeLine ? undefined : 'truncate'} style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', ...(wholeLine ? { overflowWrap: 'anywhere' } : {}) }}>{line}</span>
                 )}
             </span>
         </>
@@ -38,17 +36,14 @@ export function ChatHeader({ testId = 'chat-header', onBack, face, title, line, 
     return (
         <div data-testid={testId} className="px-2 py-0.5 md:px-4 md:py-2" style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', flexShrink: 0, borderBottom: '1px solid var(--border-primary)', ...style }}>
             {onBack && (
-                // Its own 44 x 44 target: a press anywhere in the square goes back.
+                // Its own target, 44 px wide and 48 tall: a press anywhere in it goes back.
                 <button
                     type="button"
                     data-testid="chat-back"
                     onClick={onBack}
                     aria-label={t('Back to chats')}
-                    style={{
-                        background: 'none', border: 'none', color: 'var(--bp-accent-fill)', fontSize: '1rem', cursor: 'pointer', fontFamily: 'inherit',
-                        flexShrink: 0, width: '44px', height: '44px', minWidth: '44px', minHeight: '44px', padding: 0,
-                        display: 'inline-flex', alignItems: 'center', justifyContent: 'center', borderRadius: '8px',
-                    }}
+                    className="min-w-[44px] min-h-[48px] inline-flex items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                    style={{ background: 'none', border: 'none', color: 'var(--bp-accent-fill)', fontSize: '1rem', cursor: 'pointer', fontFamily: 'inherit', flexShrink: 0, minWidth: '44px', padding: 0 }}
                 >
                     <span aria-hidden="true">←</span>
                 </button>

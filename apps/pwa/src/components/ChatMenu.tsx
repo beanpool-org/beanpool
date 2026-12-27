@@ -70,8 +70,8 @@ export function ChatMenu({ testId, items }: { testId: string; items: MenuRows })
                 aria-label={t('Chat menu')}
                 aria-haspopup="dialog"
                 aria-expanded={shown}
-                className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
-                style={{ background: 'none', border: 'none', color: 'var(--text-primary)', cursor: 'pointer', fontSize: '1.25rem', minWidth: '44px', minHeight: '44px', padding: 0, flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+                className="min-w-[44px] min-h-[48px] inline-flex items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                style={{ background: 'none', border: 'none', color: 'var(--text-primary)', cursor: 'pointer', fontSize: '1.25rem', minWidth: '44px', padding: 0, flexShrink: 0 }}
             >
                 <span aria-hidden="true">⋮</span>
             </button>

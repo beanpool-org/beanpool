@@ -147,13 +147,14 @@ describe("a group chat's header opens the group", () => {
         expect(onNavigate).toHaveBeenCalledWith('group', G);
     });
 
-    it('the back button and the search toggle keep their size beside it', async () => {
+    it('the back button and the ⋮ keep their size beside it', async () => {
         await openChat();
         const back = screen.getByRole('button', { name: 'Back to chats' });
         expect(back.style.flexShrink).toBe('0');
         expect(back.style.minWidth).toBe('44px');
-        const search = screen.getByTestId('group-chat-search-toggle');
-        expect(search.style.flexShrink).toBe('0');
+        const menu = screen.getByTestId('group-chat-menu-toggle');
+        expect(menu.style.flexShrink).toBe('0');
+        expect(menu.style.minWidth).toBe('44px');
     });
 
     it('an enterprise thread opens its enterprise page: its id is the enterprise key (the phone\'s treasury-detail)', async () => {

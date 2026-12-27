@@ -1,7 +1,7 @@
 /* eslint-disable no-undef */
 // Money words MW1: node e2e/mw1-amounts-shots.mjs [--out <dir>] [--langs en,de,ta,ru] [--only list,grid,...]
 // Amounts on the web at 320 × 569 with 130% text, light and dark. Exits 1 when the page scrolls sideways, an amount is past the
-// screen's edge or cut by a box that hides what runs over, or a page throws. Nothing leaves the machine.
+// screen's edge or cut by a box that hides what runs over, a grid price covers the type chip, or a page throws. Nothing leaves the machine.
 import { createServer } from 'vite';
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
@@ -13,7 +13,7 @@ process.chdir(PWA_DIR);
 const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : fallback; };
 const OUT_DIR = path.resolve(arg('--out', path.resolve(PWA_DIR, '../..', 'scratch', 'screenshots', 'mw1')));
 fs.mkdirSync(OUT_DIR, { recursive: true });
-setTimeout(() => { console.error('Stopped after 420 s, not finished.'); process.exit(2); }, 420_000).unref();
+setTimeout(() => { console.error('Stopped after 540 s, not finished.'); process.exit(2); }, 540_000).unref();
 
 const AT = new Date().toISOString();
 const PHOTO = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="#9cb98a"/></svg>');
@@ -32,6 +32,7 @@ const VIEWS = [
     { id: 'grid', q: '', mode: 'grid', wait: '[data-testid="listing-grid-tile"]' },
     { id: 'compact', q: '', mode: 'compact', wait: '[data-testid="listing-compact-row"]' },
     { id: 'page', q: 'open=p-hour', wait: '[data-testid="listing-price"]' },
+    { id: 'page-each', q: 'open=p-each', wait: '[data-testid="listing-price"]' },
     { id: 'accept-empty', q: 'open=p-hour', wait: '[data-testid="listing-price"]', accept: '' },
     { id: 'deals', q: 'view=deals', wait: '[data-testid="deal-amount-a"]' },
     { id: 'wallet', q: 'view=ledger', wait: '[data-testid="ledger-level-line"]', wallet: true },
@@ -82,7 +83,7 @@ try {
             return json(route, {});
         });
         try {
-            await page.goto(`${base}?${v.q}&lang=${lang}${theme === 'dark' ? '&dark=1' : ''}`);
+            await page.goto(`${base}?${v.q}&lang=${lang}${theme === 'dark' ? '&dark=1' : ''}`, { timeout: 120000 }); // the first load compiles the app
             if (v.wallet) {
                 // The Wallet is the Ledger's second tab.
                 await page.waitForSelector('button:has-text("💸")', { timeout: 15000 });
@@ -100,7 +101,7 @@ try {
                 const bad = [];
                 const roots = new Set([
                     ...Array.from(document.querySelectorAll('[data-amount-word]')).map((e) => e.parentElement),
-                    ...document.querySelectorAll('[data-testid="listing-list-price"], [data-testid="grid-each-price"], [data-testid="compact-each-price"], [data-testid="listing-price"]'),
+                    ...document.querySelectorAll('[data-testid="listing-list-price"], [data-testid="grid-each-price"], [data-testid="compact-each-price"], [data-testid="listing-price"], [data-testid="listing-list-each-line"] span'),
                 ]);
                 for (const el of roots) {
                     const r = el.getBoundingClientRect();
@@ -113,6 +114,17 @@ try {
                         if (/hidden|clip/.test(s.overflowX) && (r.right > b.right + 0.5 || r.left < b.left - 0.5)) { bad.push(`"${words}" is cut at the side`); break; }
                         if (/hidden|clip/.test(s.overflowY) && (r.bottom > b.bottom + 1 || r.top < b.top - 1)) { bad.push(`"${words}" is cut top or bottom`); break; }
                         if (/auto|scroll/.test(s.overflowY)) break;
+                    }
+                }
+                // The grid tile: nothing in the photo's foot row (the price) may lie over the type chip at its top.
+                for (const tile of document.querySelectorAll('[data-testid="listing-grid-tile"]')) {
+                    const row = tile.querySelector('[data-testid="grid-badge-row"]');
+                    const chip = tile.firstElementChild.querySelector('.top-2.left-2 span, .self-start span');
+                    if (!row || !chip) continue;
+                    const c = chip.getBoundingClientRect();
+                    for (const piece of row.children) {
+                        const r = piece.getBoundingClientRect();
+                        if (r.top < c.bottom - 0.5 && r.bottom > c.top + 0.5 && r.left < c.right - 0.5 && r.right > c.left + 0.5) bad.push(`"${piece.textContent.trim().slice(0, 40)}" covers the type chip`);
                     }
                 }
                 return { bad, sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth, amounts: roots.size };

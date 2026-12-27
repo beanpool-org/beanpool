@@ -61,9 +61,12 @@ describe('the list card (and the map pop-up, which is this card)', () => {
         expect(text(screen.getByTestId('listing-list-price'))).toBe('300 Beans each');
         const line = screen.getByTestId('listing-list-each-line');
         expect(text(line)).toBe('20 left · or all for 5,500 Beans');
-        // Each phrase is its own no-wrap box, so a narrow screen breaks between them, never inside one.
-        const phrases = line.querySelectorAll('span.whitespace-nowrap');
+        // Each phrase is its own box, so a narrow screen breaks between them. The count never breaks; the price for all of
+        // them may break inside only when it is wider than the whole column ("oder alle für 5500 Bohnen" at 320 × 1.3 was cut).
+        const phrases = line.querySelectorAll('span.inline-block');
         expect(Array.from(phrases).map((p) => text(p as HTMLElement))).toEqual(['20 left', 'or all for 5,500 Beans']);
+        expect(phrases[0].className).toContain('whitespace-nowrap');
+        expect(phrases[1].className).not.toContain('whitespace-nowrap');
         expect(line.className).not.toMatch(/truncate|line-clamp/);
     });
     it('19 left: one phrase', () => {

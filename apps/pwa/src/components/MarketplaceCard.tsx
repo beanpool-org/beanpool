@@ -235,7 +235,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                 <div className={COMPACT_END}>
                     {/* Compact Price */}
                     {showPrice && (
-                        <span data-testid={each ? 'compact-each-price' : undefined} className={`font-black text-sm text-nature-950 dark:text-white flex ${each ? 'flex-col items-end' : 'items-center'}`}>
+                        <span data-testid={each ? 'compact-each-price' : undefined} className={`font-black text-sm leading-tight text-right text-nature-950 dark:text-white flex ${each ? 'flex-col items-end' : 'items-center'}`}>
                             {freePrice ?? (each ? (<>
                                 <BeansAmount amount_c={post.price_c} words={each.price!} />
                                 {each.allShort && (
@@ -325,7 +325,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                     {each && (
                         <p data-testid="listing-list-each-line" className={`m-0 ${LIST_TYPE.distance} ${CARD_INK.secondary}`}>
                             <span className="inline-block whitespace-nowrap">{each.stock}</span>
-                            {each.orAll && <> · <span className="inline-block whitespace-nowrap"><BeansText text={each.orAll} /></span></>}
+                            {each.orAll && <> · <span className="inline-block"><BeansText text={each.orAll} /></span></>}
                         </p>
                     )}
 
@@ -382,56 +382,64 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
     return (
         <div data-testid="listing-grid-tile" className={`${gridTile({ elder: elderCard })} cursor-pointer transition-shadow duration-300 hover:shadow-md`}>
             {/* 4:3 Media Box at Card Top (edge to edge, radius 14) */}
-            <div className={GRID_PHOTO}>
-                {displayImage ? (
-                    cardPicture(<CategoryTile category={post.category} kind={tileKind} size="grid" />, focusCrop ?? GRID_CROP)
-                ) : (
-                    <CategoryTile category={post.category} kind={tileKind} size="grid" />
-                )}
-
-                {/* Top-leading: the type chip */}
-                <div className="absolute top-2 left-2">
-                    <span className={chip(post.type === 'offer' ? 'offer' : 'need')}>
-                        {upperCase(typeWords(post.type))}
-                    </span>
+            {/* It grows past 4:3 only when a long price needs the height (a box that may overflow keeps its content's height): the
+                picture lies behind and clips itself, the type chip and the foot row are in the flow, so a three-line "each" price
+                (German, Tamil) never covers the chip and is never cut. */}
+            <div className={GRID_PHOTO} style={{ overflow: 'visible' }}>
+                <div className="absolute inset-0 overflow-hidden">
+                    {displayImage ? (
+                        cardPicture(<CategoryTile category={post.category} kind={tileKind} size="grid" />, focusCrop ?? GRID_CROP)
+                    ) : (
+                        <CategoryTile category={post.category} kind={tileKind} size="grid" />
+                    )}
                 </div>
 
-                {/* Top-trailing: Remote node badge if any */}
-                {nodeBadge && (
-                    <div className="absolute top-2 right-2 font-bold bg-indigo-500/90 text-white backdrop-blur-sm rounded-lg shadow-sm text-[0.6rem] px-1.5 py-0.5">
-                        🌐 {nodeBadge}
+                {/* In the flow, at least the photo's height: the box's height is this column's when the column is taller. */}
+                <div className="relative flex flex-col min-h-full">
+                    {/* Top-leading: the type chip */}
+                    <div className="relative self-start mt-2 ml-2">
+                        <span className={chip(post.type === 'offer' ? 'offer' : 'need')}>
+                            {upperCase(typeWords(post.type))}
+                        </span>
                     </div>
-                )}
 
-                {/* The foot row: the status chip and 📌 PINNED at the start, the price at the end; it wraps upward when a
-                    long language needs it. */}
-                <div data-testid="grid-badge-row" className="absolute left-2 right-2 bottom-2 flex flex-wrap items-end gap-1 pointer-events-none">
-                    {/* Status chip: at most ONE by precedence PENDING > YOU */}
-                    {statusChip && (
-                        <div className={`font-bold rounded-lg shadow-sm text-[0.6rem] px-2 py-1 pointer-events-auto ${statusChip.className}`}>
-                            {statusChip.text}
+                    {/* Top-trailing: Remote node badge if any */}
+                    {nodeBadge && (
+                        <div className="absolute top-2 right-2 font-bold bg-indigo-500/90 text-white backdrop-blur-sm rounded-lg shadow-sm text-[0.6rem] px-1.5 py-0.5">
+                            🌐 {nodeBadge}
                         </div>
                     )}
 
-                    {isPinned && (
-                        <span data-testid="card-pinned-chip" className={GRID_SCRIM_PILL}>{t('📌 PINNED')}</span>
-                    )}
+                    {/* The foot row: the status chip and 📌 PINNED at the start, the price at the end; it wraps upward when a
+                        long language needs it. */}
+                    <div data-testid="grid-badge-row" className="relative mt-auto mx-2 mb-2 pt-0.5 flex flex-wrap items-end gap-1 pointer-events-none">
+                        {/* Status chip: at most ONE by precedence PENDING > YOU */}
+                        {statusChip && (
+                            <div className={`font-bold rounded-lg shadow-sm text-[0.6rem] px-2 py-1 pointer-events-auto ${statusChip.className}`}>
+                                {statusChip.text}
+                            </div>
+                        )}
 
-                    {/* Price pill bottom-trailing */}
-                    {showPrice && (
-                        <div className={`ml-auto bg-nature-900/90 backdrop-blur-md text-white font-bold tracking-tight shadow-md bottom-2 ${each && !freePrice ? 'px-2' : 'px-2.5'} py-1 rounded-lg text-sm leading-tight pointer-events-auto`}>
-                            {each && !freePrice ? (
-                                <span data-testid="grid-each-price" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
-                                    <BeansAmount amount_c={post.price_c} words={each.price!} className="text-right" />
-                                    {each.allShort && <BeansAmount amount_c={post.lot?.price_c} words={each.allShort} className="text-[10px] font-normal opacity-80 text-right leading-tight" />}
+                        {isPinned && (
+                            <span data-testid="card-pinned-chip" className={GRID_SCRIM_PILL}>{t('📌 PINNED')}</span>
+                        )}
+
+                        {/* Price pill bottom-trailing */}
+                        {showPrice && (
+                            <div className={`ml-auto bg-nature-900/90 backdrop-blur-md text-white font-bold tracking-tight shadow-md ${each && !freePrice ? 'px-1.5 py-0.5 text-xs' : 'px-2.5 py-1 text-sm'} rounded-lg leading-tight pointer-events-auto`}>
+                                {each && !freePrice ? (
+                                    <span data-testid="grid-each-price" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
+                                        <BeansAmount amount_c={post.price_c} words={each.price!} className="text-right" />
+                                        {each.allShort && <BeansAmount amount_c={post.lot?.price_c} words={each.allShort} className="text-[10px] font-normal opacity-80 text-right leading-tight" />}
+                                    </span>
+                                ) : (
+                                <span style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', flexWrap: 'nowrap' }}>
+                                    {freePrice ? <span>{freePrice}</span> : <BeansAmount amount_c={post.price_c} per={post.priceType} unknown="?" />}
                                 </span>
-                            ) : (
-                            <span style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', flexWrap: 'nowrap' }}>
-                                {freePrice ? <span>{freePrice}</span> : <BeansAmount amount_c={post.price_c} per={post.priceType} unknown="?" />}
-                            </span>
-                            )}
-                        </div>
-                    )}
+                                )}
+                            </div>
+                        )}
+                    </div>
                 </div>
             </div>
 

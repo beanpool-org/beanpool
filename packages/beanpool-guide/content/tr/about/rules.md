@@ -3,7 +3,7 @@ slug: rules
 title: Kurallar ve karar alma süreci
 summary: Oylama, katılım, gizli oylama, kimlerin oy verebileceği, askıya alma, üye çıkarma, küçük topluluklar, sorumlular, koordinatörler ve baş koordinatörler.
 related: decisions, proposing-a-decision, polls, keepers, groups, people
-source-hash: bae1cf96508788d8
+source-hash: 15ab2ff449fcc8fe
 ---
 
 ## Topluluğa sormanın iki yolu

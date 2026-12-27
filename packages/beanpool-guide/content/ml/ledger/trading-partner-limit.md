@@ -3,7 +3,7 @@ slug: trading-partner-limit
 title: 500-പയർ പങ്കാളി പരിധി
 summary: ഒരാളുമായി മാത്രം കൂടുതൽ ഇടപാട് നടത്തുന്നതിനേക്കാൾ പലരുമായി ഇടപാട് നടത്തുന്നത് കൂടുതൽ വിശ്വാസ്യത നൽകുന്നത് എന്തുകൊണ്ട്.
 related: credit-line, trust-badges, decisions, how-it-works
-source-hash: 832590eb930c9b0a
+source-hash: b11e8bdc6a07da9f
 ---
 
 ## ഇത് എന്തിനാണ് പരിധി നിശ്ചയിക്കുന്നത്

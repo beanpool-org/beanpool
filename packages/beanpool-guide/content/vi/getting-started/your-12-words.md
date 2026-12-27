@@ -3,7 +3,7 @@ slug: your-12-words
 title: 12 từ của bạn
 summary: 12 từ là chìa khóa tài khoản của bạn. Tầm quan trọng của chúng, nơi tìm thấy, cách giữ an toàn và thêm phương thức đăng nhập phụ.
 related: recovery, joining, communities, faq
-source-hash: 3128703acde3849f
+source-hash: ecc6f7737daaccbe
 ---
 
 ## Tầm quan trọng của 12 từ

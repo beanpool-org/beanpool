@@ -3,7 +3,7 @@ slug: rules
 title: Quy tắc và cách quyết định vận hành
 summary: Bỏ phiếu, tỷ lệ tham gia, bỏ phiếu kín, ai có quyền bỏ phiếu, đình chỉ, xóa thành viên, cộng đồng nhỏ, người quản lý, điều hành viên và trưởng ban điều hành.
 related: decisions, proposing-a-decision, polls, keepers, groups, people
-source-hash: bae1cf96508788d8
+source-hash: 15ab2ff449fcc8fe
 ---
 
 ## Hai cách để tham khảo ý kiến cộng đồng

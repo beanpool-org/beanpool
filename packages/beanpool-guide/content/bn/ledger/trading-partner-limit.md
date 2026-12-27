@@ -3,7 +3,7 @@ slug: trading-partner-limit
 title: ৫০০-শিম পার্টনার সীমা
 summary: একজনের সাথে প্রচুর লেনদেন করার চেয়ে বহু মানুষের সাথে লেনদেন করা কেন বেশি আস্থা তৈরি করে।
 related: credit-line, trust-badges, decisions, how-it-works
-source-hash: 832590eb930c9b0a
+source-hash: b11e8bdc6a07da9f
 ---
 
 ## এটি যা সীমিত করে

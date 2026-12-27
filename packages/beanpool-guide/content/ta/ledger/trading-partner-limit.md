@@ -3,7 +3,7 @@ slug: trading-partner-limit
 title: 500-பயறு கூட்டாளர் வரம்பு
 summary: ஒருவருடன் அதிகமாகப் பரிமாற்றம் செய்வதை விடப் பலருடன் செய்வது அதிக நம்பிக்கையை உருவாக்குவது ஏன்.
 related: credit-line, trust-badges, decisions, how-it-works
-source-hash: 832590eb930c9b0a
+source-hash: b11e8bdc6a07da9f
 ---
 
 ## இது எதை மட்டுப்படுத்துகிறது

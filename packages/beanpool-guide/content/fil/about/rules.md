@@ -3,7 +3,7 @@ slug: rules
 title: Mga tuntunin at mga desisyon
 summary: Pagboto, turnout, lihim na balota, sino ang maaaring bumoto, suspensiyon, pag-alis ng miyembro, maliliit na komunidad, mga tagapangalaga, at mga tagapag-ugnay at punong tagapag-ugnay.
 related: decisions, proposing-a-decision, polls, keepers, groups, people
-source-hash: bae1cf96508788d8
+source-hash: 15ab2ff449fcc8fe
 ---
 
 ## Dalawang paraan upang magtanong sa komunidad

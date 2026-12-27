@@ -3,7 +3,7 @@ slug: your-12-words
 title: 12 katamu
 summary: 12 kata adalah kunci akunmu. Mengapa penting, di mana menemukannya, cara menyimpannya dengan aman, dan menambahkan akun masuk sebagai cadangan.
 related: recovery, joining, communities, faq
-source-hash: 3128703acde3849f
+source-hash: ecc6f7737daaccbe
 ---
 
 ## Mengapa 12 kata ini penting

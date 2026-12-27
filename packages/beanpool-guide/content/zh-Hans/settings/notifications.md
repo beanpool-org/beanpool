@@ -4,7 +4,7 @@ title: 通知设置
 summary: 选择哪些提醒会推送到你的手机或浏览器，以及活动何时向你发出提醒。
 related: mute, messages, my-deals, events, holiday-mode, the-top-bar, communities
 help: 选择哪些提醒会推送到你的设备，以及活动何时向你发出提醒。
-source-hash: c6705c8c503941e0
+source-hash: 500da2fc28b078f5
 ---
 
 ## 选择你的提醒

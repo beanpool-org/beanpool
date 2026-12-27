@@ -3,7 +3,7 @@ slug: your-12-words
 title: ۱۲ کلمه شما
 summary: ۱۲ کلمه کلید حساب شما هستند. چرا اهمیت دارند، کجا بیابیدشان، چگونه ایمن نگه دارید و افزودن ورود به عنوان راه دوم بازگشت.
 related: recovery, joining, communities, faq
-source-hash: 3128703acde3849f
+source-hash: ecc6f7737daaccbe
 ---
 
 ## چرا اهمیت دارند

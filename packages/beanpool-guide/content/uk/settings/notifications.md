@@ -4,7 +4,7 @@ title: Сповіщення
 summary: Виберіть, які сповіщення надходитимуть на ваш телефон або в браузер і коли події нагадуватимуть про себе.
 related: mute, messages, my-deals, events, holiday-mode, the-top-bar, communities
 help: Оберіть, які сповіщення отримувати і коли події мають нагадувати про себе.
-source-hash: c6705c8c503941e0
+source-hash: 500da2fc28b078f5
 ---
 
 ## Вибір сповіщень

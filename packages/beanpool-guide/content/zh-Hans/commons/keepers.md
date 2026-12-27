@@ -3,7 +3,7 @@ slug: keepers
 title: 管理者
 summary: 共同经营并担当企业责任的人。如何加入、提出异议以及退出。
 related: enterprises, rules, credit-line, commons-fund
-source-hash: da08d42d0c24207b
+source-hash: 7413c0f4e6022597
 ---
 
 ## 管理者的职责

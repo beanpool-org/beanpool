@@ -3,7 +3,7 @@ slug: keepers
 title: Custodi
 summary: Le persone che gestiscono un'impresa e ne rispondono. Come unirsi, opporsi e dimettersi.
 related: enterprises, rules, credit-line, commons-fund
-source-hash: da08d42d0c24207b
+source-hash: 7413c0f4e6022597
 ---
 
 ## Cosa fa un custode

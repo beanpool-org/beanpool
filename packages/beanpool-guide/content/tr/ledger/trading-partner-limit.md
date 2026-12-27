@@ -3,7 +3,7 @@ slug: trading-partner-limit
 title: 500 fasulye ortak limiti
 summary: Neden tek bir kişiyle çok takas yapmak yerine birçok kişiyle takas yapmanın daha fazla güven oluşturduğu.
 related: credit-line, trust-badges, decisions, how-it-works
-source-hash: 832590eb930c9b0a
+source-hash: b11e8bdc6a07da9f
 ---
 
 ## Neyi sınırlar

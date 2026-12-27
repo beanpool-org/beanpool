@@ -3,7 +3,7 @@ slug: whats-new
 title: Was neu ist
 summary: Was sich in der App geändert hat, in einfachen Worten.
 related: home, the-bean, how-it-works, rules, faq, communities
-source-hash: bfd19e808b52b169
+source-hash: 2ea738c8433a1855
 ---
 
 ## Kredit, den du bekommen hast

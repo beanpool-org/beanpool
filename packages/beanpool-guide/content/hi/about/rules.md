@@ -3,7 +3,7 @@ slug: rules
 title: नियम और निर्णय कैसे होते हैं
 summary: मतदान, उपस्थिति, गुप्त मतदान, कौन वोट कर सकता है, निलंबन, सदस्य को हटाना, छोटे समुदाय, व्यवस्थापक, और संयोजक व मुख्य संयोजक।
 related: decisions, proposing-a-decision, polls, keepers, groups, people
-source-hash: bae1cf96508788d8
+source-hash: 15ab2ff449fcc8fe
 ---
 
 ## समुदाय से पूछने के दो तरीके

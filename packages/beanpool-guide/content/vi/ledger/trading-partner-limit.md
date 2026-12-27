@@ -3,7 +3,7 @@ slug: trading-partner-limit
 title: Hạn mức 500 đậu cho đối tác
 summary: Lý do giao dịch với nhiều người giúp xây dựng lòng tin hơn là giao dịch nhiều với chỉ một người.
 related: credit-line, trust-badges, decisions, how-it-works
-source-hash: 832590eb930c9b0a
+source-hash: b11e8bdc6a07da9f
 ---
 
 ## Những gì bị giới hạn

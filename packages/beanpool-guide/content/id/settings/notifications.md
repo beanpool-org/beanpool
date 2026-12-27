@@ -4,7 +4,7 @@ title: Notifikasi
 summary: Pilih pemberitahuan apa saja yang masuk ke ponselmu atau browser-mu, dan kapan acara mengingatkanmu.
 related: mute, messages, my-deals, events, holiday-mode, the-top-bar, communities
 help: Pilih pemberitahuan yang kamu terima, dan kapan acara mengingatkanmu.
-source-hash: c6705c8c503941e0
+source-hash: 500da2fc28b078f5
 ---
 
 ## Memilih peringatanmu

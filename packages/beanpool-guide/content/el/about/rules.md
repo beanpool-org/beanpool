@@ -3,7 +3,7 @@ slug: rules
 title: Κανόνες και αποφάσεις
 summary: Ψηφοφορία, συμμετοχή, μυστικές ψηφοφορίες, ποιοι ψηφίζουν, αναστολή, αφαίρεση μέλους, μικρές κοινότητες, υπεύθυνοι, καθώς και συντονιστές και επικεφαλής συντονιστές.
 related: decisions, proposing-a-decision, polls, keepers, groups, people
-source-hash: bae1cf96508788d8
+source-hash: 15ab2ff449fcc8fe
 ---
 
 ## Δύο τρόποι να ρωτήσετε την κοινότητα

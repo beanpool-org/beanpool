@@ -3,7 +3,7 @@ slug: rules
 title: 规则与决策机制
 summary: 投票、投票率、无记名投票、投票资格、暂停资格、移除成员、小型社区、管理者以及召集人和首席召集人。
 related: decisions, proposing-a-decision, polls, keepers, groups, people
-source-hash: bae1cf96508788d8
+source-hash: 15ab2ff449fcc8fe
 ---
 
 ## 向社区征求意见的两种方式

@@ -3,7 +3,7 @@ slug: rules
 title: Reglas y cómo decidir
 summary: Votación, participación, votaciones secretas, quién vota, suspensión, expulsar a un miembro, comunidades pequeñas, custodios, coordinadores y coordinadores principales.
 related: decisions, proposing-a-decision, polls, keepers, groups, people
-source-hash: bae1cf96508788d8
+source-hash: 15ab2ff449fcc8fe
 ---
 
 ## Dos formas de consultar a la comunidad

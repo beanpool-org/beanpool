@@ -4,7 +4,7 @@ title: Mga Notipikasyon
 summary: Piliin kung aling mga alerto ang darating sa telepono o browser, at kailan magpapaalala ang mga event.
 related: mute, messages, my-deals, events, holiday-mode, the-top-bar, communities
 help: Piliin kung aling mga alerto ang darating sa iyo, at kailan magpapaalala ang mga event.
-source-hash: c6705c8c503941e0
+source-hash: 500da2fc28b078f5
 ---
 
 ## Pagpili ng iyong mga alerto

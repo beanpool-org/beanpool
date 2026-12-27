@@ -3,7 +3,7 @@ slug: whats-new
 title: 새로운 소식
 summary: 앱에 추가되거나 변경된 기능을 쉽게 설명해요.
 related: home, the-bean, how-it-works, rules, faq, communities
-source-hash: bfd19e808b52b169
+source-hash: 2ea738c8433a1855
 ---
 
 ## 다른 사람이 준 신용

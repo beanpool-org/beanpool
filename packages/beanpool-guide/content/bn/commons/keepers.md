@@ -3,7 +3,7 @@ slug: keepers
 title: রক্ষক
 summary: যে ব্যক্তিরা একটি উদ্যোগ পরিচালনা করেন এবং এর পেছনে থাকেন। কীভাবে যোগ দেবেন, আপত্তি জানাবেন এবং পদত্যাগ করবেন।
 related: enterprises, rules, credit-line, commons-fund
-source-hash: da08d42d0c24207b
+source-hash: 7413c0f4e6022597
 ---
 
 ## একজন কিপার যা করেন

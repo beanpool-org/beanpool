@@ -3,7 +3,7 @@ slug: rules
 title: قوانین و نحوه تصمیم‌گیری
 summary: رأی‌گیری، مشارکت، آرای مخفی، واجدین شرایط رأی، تعلیق، حذف عضو، جامعه‌های کوچک، مدیران و هماهنگ‌کنندگان و هماهنگ‌کنندگان ارشد.
 related: decisions, proposing-a-decision, polls, keepers, groups, people
-source-hash: bae1cf96508788d8
+source-hash: 15ab2ff449fcc8fe
 ---
 
 ## دو روش برای نظرخواهی از جامعه

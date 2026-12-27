@@ -4,7 +4,7 @@ title: Notificações
 summary: Escolha quais alertas chegam ao seu celular ou ao seu navegador e quando os eventos enviam lembretes.
 related: mute, messages, my-deals, events, holiday-mode, the-top-bar, communities
 help: Escolha quais alertas chegam até você e quando os eventos enviam lembretes.
-source-hash: c6705c8c503941e0
+source-hash: 500da2fc28b078f5
 ---
 
 ## Escolhendo seus alertas

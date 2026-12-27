@@ -356,14 +356,14 @@ describe('a step on a deal of a chat in place: asked as at home, then handed the
     it('Cancel on the bar, and Release and Cancel on a card: each the home question, then that community', async () => {
         await open([HELD, EGGS], all(HELD, EGGS));
         await press(barCancel(), 'the bar\'s Cancel');
-        expect([lastAlert().title, lastAlert().body]).toEqual(['Cancel Hold', 'Are you sure you want to cancel this hold? The Beans held in trust will be refunded.']);
-        await answerAlert('Cancel Hold');
+        expect([lastAlert().title, lastAlert().body]).toEqual(['Cancel deal', 'Cancel this deal? The Beans held in trust go back to you.']);
+        await answerAlert('Cancel deal');
         await press(labelled('Release Beans for Duck eggs'), 'the card\'s Release');
         expect(lastAlert().body).toBe('Release 3 Beans to the provider? This action is final.');
         await answerAlert('Release');
         await press(labelled('Cancel deal'), 'the card\'s Cancel');
-        expect([lastAlert().title, lastAlert().body]).toEqual(['Cancel Deal', 'Cancel this deal? The Beans held in trust will be refunded.']);
-        await answerAlert('Cancel Deal');
+        expect([lastAlert().title, lastAlert().body]).toEqual(['Cancel deal', 'Cancel this deal? The Beans held in trust go back to you.']);
+        await answerAlert('Cancel deal');
         expect(moneyCalls()).toEqual([
             ['cancelMarketplaceTransaction', ['tx-held', ME.publicKey, RIVER]],
             ['completeMarketplaceTransaction', ['tx-eggs', ME.publicKey, undefined, RIVER]],
@@ -583,7 +583,7 @@ describe('an ordinary chat is as it was', () => {
         expect(moneyCalls()).toEqual([['completeMarketplaceTransaction', ['tx-eggs', ME.publicKey, undefined, undefined]]]);
         expect(of('whileChatInPlace').map((a) => a[0])).toEqual([undefined]);
         await press(barCancel(), 'the bar\'s Cancel');
-        await answerAlert('Cancel Hold');
+        await answerAlert('Cancel deal');
         expect(moneyCalls()[1]).toEqual(['cancelMarketplaceTransaction', ['tx-held', ME.publicKey, undefined]]);
         await press(buttons().find((b) => b.textContent?.includes('Chainsaw'))!, 'the card');
         expect(nav.went).toContainEqual({ pathname: '/post/[id]', params: { id: 'p-saw', txId: 'tx-ask' } });

@@ -236,7 +236,7 @@ describe('preview mode asks the node for its info and nothing else, and writes n
         const shelves = screen.getByTestId('sample-deal-sample-deal-shelves');
         expect(within(shelves).getByText('Putting up two shelves')).toBeInTheDocument();
         expect(within(shelves).getByText('Action Required')).toBeInTheDocument();
-        expect(within(shelves).getByText('A neighbour offered to do this. Approve to hold the Beans safely.')).toBeInTheDocument();
+        expect(within(shelves).getByText('A neighbour offered to do this. Approve to hold the Beans in trust.')).toBeInTheDocument();
         const approveHold = within(shelves).getByRole('button', { name: /^Approve and hold in trust/ });
         expect(approveHold).toBeInTheDocument();
 

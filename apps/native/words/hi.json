@@ -843,7 +843,6 @@
   "Delete": "हटाएं",
   "Failed to delete post": "पोस्ट हटाने में विफल",
   "Approved": "स्वीकृत",
-  "Funds locked in trust successfully.": "राशि सफलतापूर्वक ट्रस्ट में सुरक्षित कर दी गई।",
   "The chat could not be opened.": "चैट नहीं खोली जा सकी।",
   "Offer declined": "प्रस्ताव अस्वीकार कर दिया गया",
   "Your message wasn't sent. It's in the chat, ready to send again.": "आपका संदेश नहीं भेजा गया। यह चैट में है, फिर से भेजने के लिए तैयार।",
@@ -877,25 +876,18 @@
   "CONFIRM ACTUAL UNITS WORKED": "काम की गई वास्तविक इकाइयों की पुष्टि करें",
   "Actual time worked": "काम का वास्तविक समय",
   "e.g. {amount}": "उदा. {amount}",
-  "Adjust the final time up or down if the scope changed. The final credits released will be calculated automatically.": "यदि कार्यक्षेत्र बदल गया है तो अंतिम समय को कम या ज़्यादा करें। जारी किए गए अंतिम क्रेडिट की गणना स्वचालित रूप से की जाएगी।",
   "Loading": "लोड हो रहा है",
   "Trust transaction details are still loading. Please wait a moment and try again.": "ट्रस्ट लेनदेन विवरण अभी भी लोड हो रहे हैं। कृपया कुछ क्षण प्रतीक्षा करें और पुनः प्रयास करें।",
   "Processing...": "प्रक्रिया जारी है...",
   "Release Beans": "फलियाँ जारी करें",
   "✅ Release Beans": "✅ फलियाँ जारी करें",
   "⏳ Pending Release by {name}": "⏳ {name} द्वारा जारी किया जाना लंबित",
-  "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "आप प्राप्तकर्ता हैं। सहमत शर्तों को पूरी तरह निभाएँ, फिर भुगतानकर्ता से अपने क्रेडिट जारी करने को कहें। आपको 1.5% लेनदेन शुल्क {owned} घटाकर शुद्ध राशि प्राप्त होगी (पूल के संतुलन के लिए रखी गई)।",
   "(100% community owned)": "(100% सामुदायिक स्वामित्व)",
-  "Note: If this post is still visible here, you have not yet received your credits.": "नोट: यदि यह पोस्ट अभी भी यहाँ दिख रही है, तो आपको अभी तक अपने क्रेडिट नहीं मिले हैं।",
   "💬 Message {name}": "💬 {name} को संदेश भेजें",
   "Cancels the transaction and returns the post to the market": "लेनदेन रद्द करता है और पोस्ट को बाज़ार में लौटाता है",
-  "Cancel Transaction": "लेनदेन रद्द करें",
-  "Return post to the market?": "पोस्ट को बाज़ार में लौटाएँ?",
   "No": "नहीं",
-  "Yes, Cancel": "हाँ, रद्द करें",
   "Already Updated": "पहले से अपडेट है",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "यह लेनदेन किसी अन्य डिवाइस पर पहले ही रद्द या पूरा हो चुका है। आपकी फ़ीड स्वचालित रूप से ताज़ा हो जाएगी।",
-  "❌ Cancel Trust Hold": "❌ ट्रस्ट होल्ड रद्द करें",
   "✅ Deal Completed": "✅ सौदा पूरा हुआ",
   "This deal has concluded successfully and credits have been processed on the Ledger.": "यह सौदा सफलतापूर्वक संपन्न हो गया है और बहीखाते में क्रेडिट संसाधित हो चुके हैं।",
   "✏️ Edit Post": "✏️ पोस्ट संपादित करें",
@@ -920,20 +912,12 @@
   "Activating…": "सक्रिय कर रहे हैं…",
   "▶️ Activate Offer": "▶️ प्रस्ताव सक्रिय करें",
   "Deal Established": "सौदा तय हुआ",
-  "You have committed {credits} credits ({hours} hours) to a Trust Wallet for this offer.": "आपने इस प्रस्ताव के लिए ट्रस्ट वॉलेट में {credits} क्रेडिट ({hours} घंटे) समर्पित किए हैं।",
-  "You have committed {credits} credits to a Trust Wallet for this offer.": "आपने इस प्रस्ताव के लिए ट्रस्ट वॉलेट में {credits} क्रेडिट समर्पित किए हैं।",
-  "You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "आपने इस ज़रूरत को पूरा करने के लिए {credits} क्रेडिट ({hours} घंटे) (1.5% लेनदेन शुल्क के बाद शुद्ध {net}) {owned} कमाने का अनुरोध किया है।",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "आपने इस ज़रूरत को पूरा करने के लिए {credits} क्रेडिट (1.5% लेनदेन शुल्क के बाद शुद्ध {net}) {owned} कमाने का अनुरोध किया है।",
   "Withdrawing...": "वापस ले रहे हैं...",
   "Withdraw Request": "अनुरोध वापस लें",
   "Accept this Offer?": "यह प्रस्ताव स्वीकार करें?",
-  "🔒 Trust Wallet Protocol": "🔒 ट्रस्ट वॉलेट प्रोटोकॉल",
-  "By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "आगे बढ़कर, आप एक अस्थायी ट्रस्ट वॉलेट में {credits} क्रेडिट समर्पित करते हैं। कार्य पूरा होने पर, प्रदाता को कॉमन्स पूल के लिए 1.5% लेनदेन शुल्क {owned} घटाकर शुद्ध क्रेडिट प्राप्त होंगे।",
-  "By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "आगे बढ़कर, आप अपने अधिकृत क्रेडिट एक अस्थायी ट्रस्ट वॉलेट में समर्पित करते हैं। कार्य पूरा होने पर, प्रदाता को कॉमन्स पूल के लिए 1.5% लेनदेन शुल्क {owned} घटाकर शुद्ध क्रेडिट प्राप्त होंगे।",
   "TRUST COMMITMENT (HOURS)": "ट्रस्ट प्रतिबद्धता (घंटे)",
   "Trust commitment in hours": "घंटों में ट्रस्ट प्रतिबद्धता",
   "Hours": "घंटे",
-  "Credits will be required upon approval.": "अनुमोदन पर क्रेडिट की आवश्यकता होगी।",
   "This post was already accepted or modified elsewhere. Refreshing your screen...": "यह पोस्ट पहले ही कहीं और स्वीकार या संशोधित की जा चुकी है। स्क्रीन ताज़ा हो रही है...",
   "Confirm": "पुष्टि करें",
   "Finish your profile first": "पहले अपनी प्रोफ़ाइल पूरी करें",
@@ -952,7 +936,6 @@
   "Offered to fulfill": "पूरा करने की पेशकश की",
   "💬 Message": "💬 संदेश",
   "Deny": "अस्वीकार करें",
-  "Approve & Commit": "स्वीकारें और प्रतिबद्ध करें",
   "★ Edit rating for {name}": "★ {name} की रेटिंग संपादित करें",
   "★ Rate {name}": "★ {name} को रेटिंग दें",
   "Rate {n} star|Rate {n} stars": {
@@ -1366,9 +1349,7 @@
     "one": "प्रदाता को {n} फली जारी करें? यह कार्रवाई अंतिम है।",
     "other": "प्रदाता को {n} फलियाँ जारी करें? यह कार्रवाई अंतिम है।"
   },
-  "Cancel Deal": "सौदा रद्द करें",
   "Could not cancel.": "रद्द नहीं किया जा सका।",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "पोस्ट देखें",
   "Notice\u0004alert title": "सूचना",
   "Transaction details not found locally. Please try viewing the post.": "लेनदेन का विवरण स्थानीय रूप से नहीं मिला। कृपया पोस्ट देखने का प्रयास करें।",
@@ -1598,7 +1579,6 @@
   "Beans held in trust.": "फलियाँ ट्रस्ट में रखी गईं।",
   "Payment of Beans released to you.": "आपको फलियों का भुगतान जारी किया गया।",
   "Payment of Beans released to the provider.": "प्रदाता को फलियों का भुगतान जारी किया गया।",
-  "Trust hold cancelled and funds refunded.": "ट्रस्ट होल्ड रद्द किया गया और राशि वापस की गई।",
   "🔒 This message couldn't be verified, so it isn't shown.": "🔒 इस संदेश की पुष्टि नहीं की जा सकी, इसलिए इसे नहीं दिखाया गया है।",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ यह संदेश एन्क्रिप्ट नहीं था, इसलिए BeanPool पुष्टि नहीं कर सकता कि इसे किसने लिखा है। इसे नहीं दिखाया गया है।",
   "Shown out of the order it was written in.": "जिस क्रम में लिखा गया था, उससे अलग क्रम में दिखाया गया है।",
@@ -1938,7 +1918,6 @@
   "Requests, approvals & rejections": "अनुरोध, स्वीकृतियां और अस्वीकृतियां",
   "Marketplace activity notifications": "मार्केटप्लेस गतिविधि सूचनाएं",
   "Held in Trust & System": "ट्रस्ट और सिस्टम में रखी गई",
-  "Credits held in trust, released, or disputed": "ट्रस्ट में रखे गए, जारी किए गए, या विवादित क्रेडिट",
   "Held in trust and system notifications": "ट्रस्ट और सिस्टम सूचनाएं",
   "Event reminders": "इवेंट अनुस्मारक",
   "Before an event you are going to, or interested in, starts": "आपके द्वारा भाग लिए जाने वाले या रुचि रखने वाले कार्यक्रम के शुरू होने से पहले",
@@ -4695,15 +4674,6 @@
   "Price": "कीमत",
   "FREE": "मुफ़्त",
   "Not sure what to charge? View the Community Pricing Guide": "तय नहीं कर पा रहे कि क्या शुल्क लें? सामुदायिक मूल्य निर्धारण गाइड देखें",
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "1.5% शुल्क: आपको {amount} फली प्राप्त होगी।",
-    "other": "1.5% शुल्क: आपको {amount} फलियाँ प्राप्त होंगी।"
-  },
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "1.5% शुल्क: पूरा करने वाले को {amount} फली प्राप्त होगी।",
-    "other": "1.5% शुल्क: पूरा करने वाले को {amount} फलियाँ प्राप्त होंगी।"
-  },
-  "1.5% transaction fee funds community projects & solvency.": "1.5% लेन-देन शुल्क सामुदायिक परियोजनाओं और शोधन क्षमता को वित्तपोषित करता है।",
   "Learn more ⓘ": "और जानें ⓘ",
   "🔁 Repeatable — keep listing active for ongoing bookings": "🔁 दोहराव योग्य — निरंतर बुकिंग के लिए लिस्टिंग सक्रिय रखें",
   "💸 Cash also needed — for fuel or materials": "💸 नकद भी आवश्यक — ईंधन या सामग्री के लिए",
@@ -5301,7 +5271,6 @@
   "Books: how it's going": "बहीखाता: काम कैसा चल रहा है",
   "Fee": "शुल्क",
   "Free": "मुफ़्त",
-  "Free to borrow. Nothing is held: the lender says yes first.": "उधार लेने के लिए मुफ़्त। कुछ भी रोका नहीं जाता: पहले उधार देने वाला हाँ कहता है।",
   "Go on": "आगे बढ़ें",
   "Go on to post": "पोस्ट करने के लिए आगे बढ़ें",
   "Go straight in and add what you keep.": "सीधे अंदर जाएं और जो आपके पास है उसे जोड़ें।",
@@ -5319,7 +5288,6 @@
   "No thanks": "जी नहीं, धन्यवाद",
   "No tools here yet. They come with updates of the app.": "यहाँ अभी कोई टूल नहीं हैं। वे ऐप के अपडेट के साथ आते हैं।",
   "Nothing is held until the lender says yes.": "जब तक उधार देने वाला हाँ नहीं कहता, तब तक कुछ भी रोका नहीं जाता।",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "जब तक उधार देने वाला हाँ नहीं कहता, तब तक कुछ भी रोका नहीं जाता। फिर शुल्क एक अस्थायी ट्रस्ट वॉलेट में जाता है, और वस्तु वापस आने पर उधार देने वाले को कॉमन्स पूल के लिए 1.5% लेनदेन शुल्क {owned} घटाकर शुद्ध राशि प्राप्त होती है।",
   "Notifications are off for BeanPool on this phone, so reminders can't show.": "इस फ़ोन पर BeanPool के लिए सूचनाएं बंद हैं, इसलिए रिमाइंडर नहीं दिखाए जा सकते।",
   "Open {tool}": "{tool} खोलें",
   "Options for {tool}": "{tool} के विकल्प",
@@ -5345,30 +5313,6 @@
   "Update": "अपडेट करें",
   "Update BeanPool to use it. Your version is shown at the foot of Settings.": "इसका उपयोग करने के लिए BeanPool को अपडेट करें। आपका संस्करण सेटिंग्स के निचले भाग में दिखाया गया है।",
   "You have an unfinished post on the map. Going on replaces it.": "नक्शे पर आपकी एक अधूरी पोस्ट है। आगे बढ़ने पर यह बदल जाएगी।",
-  "You have committed {credits} credits ({n} day) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} days) to a Trust Wallet for this offer.": {
-    "one": "आपने इस प्रस्ताव के लिए ट्रस्ट वॉलेट में {credits} क्रेडिट ({n} दिन) समर्पित किए हैं।",
-    "other": "आपने इस प्रस्ताव के लिए ट्रस्ट वॉलेट में {credits} क्रेडिट ({n} दिन) समर्पित किए हैं।"
-  },
-  "You have committed {credits} credits ({n} month) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} months) to a Trust Wallet for this offer.": {
-    "one": "आपने इस प्रस्ताव के लिए ट्रस्ट वॉलेट में {credits} क्रेडिट ({n} महीना) समर्पित किए हैं।",
-    "other": "आपने इस प्रस्ताव के लिए ट्रस्ट वॉलेट में {credits} क्रेडिट ({n} महीने) समर्पित किए हैं।"
-  },
-  "You have committed {credits} credits ({n} week) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} weeks) to a Trust Wallet for this offer.": {
-    "one": "आपने इस प्रस्ताव के लिए ट्रस्ट वॉलेट में {credits} क्रेडिट ({n} सप्ताह) समर्पित किए हैं।",
-    "other": "आपने इस प्रस्ताव के लिए ट्रस्ट वॉलेट में {credits} क्रेडिट ({n} सप्ताह) समर्पित किए हैं।"
-  },
-  "You have requested to earn {credits} credits ({n} day) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "आपने इस ज़रूरत को पूरा करने के लिए {credits} क्रेडिट ({n} दिन) (1.5% लेनदेन शुल्क के बाद शुद्ध {net}) {owned} कमाने का अनुरोध किया है।",
-    "other": "आपने इस ज़रूरत को पूरा करने के लिए {credits} क्रेडिट ({n} दिन) (1.5% लेनदेन शुल्क के बाद शुद्ध {net}) {owned} कमाने का अनुरोध किया है।"
-  },
-  "You have requested to earn {credits} credits ({n} month) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "आपने इस ज़रूरत को पूरा करने के लिए {credits} क्रेडिट ({n} महीना) (1.5% लेनदेन शुल्क के बाद शुद्ध {net}) {owned} कमाने का अनुरोध किया है।",
-    "other": "आपने इस ज़रूरत को पूरा करने के लिए {credits} क्रेडिट ({n} महीने) (1.5% लेनदेन शुल्क के बाद शुद्ध {net}) {owned} कमाने का अनुरोध किया है।"
-  },
-  "You have requested to earn {credits} credits ({n} week) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "आपने इस ज़रूरत को पूरा करने के लिए {credits} क्रेडिट ({n} सप्ताह) (1.5% लेनदेन शुल्क के बाद शुद्ध {net}) {owned} कमाने का अनुरोध किया है।",
-    "other": "आपने इस ज़रूरत को पूरा करने के लिए {credits} क्रेडिट ({n} सप्ताह) (1.5% लेनदेन शुल्क के बाद शुद्ध {net}) {owned} कमाने का अनुरोध किया है।"
-  },
   "Your community asks for a profile photo before you post.": "आपका समुदाय आपके पोस्ट करने से पहले एक प्रोफ़ाइल फ़ोटो मांगता है।",
   "Your community's server can't keep a copy yet, so for now it stays on this phone only.": "आपके समुदाय का सर्वर अभी प्रतिलिपि नहीं रख सकता है, इसलिए अभी के लिए यह केवल इसी फ़ोन पर रहता है।",
   "for {n} day|for {n} days": {
@@ -5581,11 +5525,6 @@
   "The purpose statement is what the community judges the project or enterprise against.": "उद्देश्य विवरण के आधार पर ही समुदाय परियोजना या उपक्रम का आकलन करता है।",
   "Newest from elsewhere": "दूसरी जगहों से सबसे नए",
   "{amount} · held in trust": "{amount} · एस्क्रो में",
-  "Cancel Hold": "एस्क्रो रद्द करें",
-  "Are you sure you want to cancel this hold? The Beans held in trust will be refunded.": "क्या आप वाकई इस एस्क्रो को रद्द करना चाहते हैं? क्रेडिट वापस कर दिए जाएँगे।",
-  "The hold has been cancelled and the Beans refunded.": "एस्क्रो रद्द कर दिया गया है और क्रेडिट वापस कर दिए गए हैं।",
-  "Could not cancel the hold.": "एस्क्रो रद्द नहीं किया जा सका।",
-  "Cancel this deal? The Beans held in trust will be refunded.": "यह सौदा रद्द करें? एस्क्रो वापस कर दिया जाएगा।",
   "Failed to purge account from node. Active deals holding Beans in trust may need to be completed or cancelled first.": "सर्वर से खाता मिटाने में विफल। सक्रिय एस्क्रो ट्रेडों को पहले पूरा या रद्द करने की आवश्यकता हो सकती है।",
   "When a trade cannot be agreed upon, community administrators provide transparent dispute arbitration for deals held in trust and stalled over 7 days.": "जब किसी व्यापार पर सहमति नहीं बन पाती है, तो सामुदायिक प्रशासक 7 दिनों से अधिक समय से रुके एस्क्रो के लिए पारदर्शी विवाद मध्यस्थता प्रदान करते हैं।",
   "**Release to Seller:** Disburses the Beans held in trust to the seller (with standard community fee).": "**विक्रेता को जारी करें:** एस्क्रो किए गए क्रेडिट विक्रेता को वितरित करता है (मानक सामुदायिक शुल्क के साथ)।",
@@ -5739,7 +5678,6 @@
   "Add {tool} to Your tools": "{tool} को आपके उपकरणों में जोड़ें",
   "After this, no copy this phone knows of can bring your account back. Only your 12 words can, so write them down first.": "इसके बाद, इस फ़ोन को जिन कॉपियों का पता है, उनमें से कोई भी आपका खाता वापस नहीं ला सकती। केवल आपके 12 शब्द ला सकते हैं, इसलिए पहले उन्हें लिख लें।",
   "After this, no copy this phone knows of can bring your account back. Unless you have your 12 words written down, losing this phone loses your account: an admin can only move your Beans and name to a new key.": "इसके बाद, इस फ़ोन को जिन कॉपियों का पता है, उनमें से कोई भी आपका खाता वापस नहीं ला सकती। जब तक आपने अपने 12 शब्द लिखकर नहीं रखे हैं, यह फ़ोन खोने पर आपका खाता खो जाता है: एडमिन केवल आपकी फलियाँ और नाम एक नई चाबी पर ले जा सकता है।",
-  "Alerts for trust events (credits locked, released, cancelled)": "ट्रस्ट घटनाओं के अलर्ट (क्रेडिट रोके गए, जारी किए गए, रद्द किए गए)",
   "All crops": "सभी फ़सलें",
   "All deals": "सभी सौदे",
   "All deals, in the Market": "सभी सौदे, बाज़ार में",
@@ -6419,6 +6357,7 @@
   "…more\u0004shows the rest of a long message": "…और",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ फलियाँ बंद होने पर आप यहाँ लेनदेन पूरा नहीं कर सकते, इसलिए प्रस्ताव नहीं रख सकते। नोड एडमिन रख सकते हैं।",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ आपने इसे {date} को लिया · {n} फलियाँ ट्रस्ट में रखी गईं",
+  "✅ You took this up on {date}": "✅ आपने इसे {date} को लिया",
   "👥 Your community's admins": "👥 आपके समुदाय के एडमिन",
   "💻 Scan from a browser": "💻 ब्राउज़र से स्कैन करें",
   "📋 Copy": "📋 कॉपी करें",
@@ -7096,10 +7035,6 @@
   "A code to sign a computer in": "कंप्यूटर को साइन इन करने का कोड",
   "That code signs a computer in to your community's Settings. For owners, admins and moderators: open Settings → Manage this community from a computer (Moderate, for a moderator) and scan it there.": "यह कोड कंप्यूटर को आपके समुदाय की सेटिंग्स में साइन इन करता है। मालिकों, एडमिन और मॉडरेटर के लिए: सेटिंग्स → कंप्यूटर से इस समुदाय का प्रबंधन करें (मॉडरेटर के लिए: मॉडरेट करें) खोलें और वहाँ इसे स्कैन करें।",
   "Open Manage from a computer": "कंप्यूटर से प्रबंधन खोलें",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "1.5% शुल्क: मदद करने वाले को {amount} फली मिलती है।",
-    "other": "1.5% शुल्क: मदद करने वाले को {amount} फलियाँ मिलती हैं।"
-  },
   "{n} partner|{n} partners": {
     "one": "{n} साझेदार",
     "other": "{n} साझेदार"
@@ -7361,22 +7296,6 @@
     "one": "{n} किलो",
     "other": "{n} किलो"
   },
-  "You have committed {credits} credits ({n} year) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} years) to a Trust Wallet for this offer.": {
-    "one": "आपने इस प्रस्ताव के लिए ट्रस्ट वॉलेट में {credits} क्रेडिट ({n} वर्ष) समर्पित किए हैं।",
-    "other": "आपने इस प्रस्ताव के लिए ट्रस्ट वॉलेट में {credits} क्रेडिट ({n} वर्ष) समर्पित किए हैं।"
-  },
-  "You have committed {credits} credits ({n} kilo) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} kilos) to a Trust Wallet for this offer.": {
-    "one": "आपने इस प्रस्ताव के लिए ट्रस्ट वॉलेट में {credits} क्रेडिट ({n} किलो) समर्पित किए हैं।",
-    "other": "आपने इस प्रस्ताव के लिए ट्रस्ट वॉलेट में {credits} क्रेडिट ({n} किलो) समर्पित किए हैं।"
-  },
-  "You have requested to earn {credits} credits ({n} year) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "आपने इस ज़रूरत को पूरा करने के लिए {credits} क्रेडिट ({n} वर्ष) (1.5% लेनदेन शुल्क के बाद शुद्ध {net}) {owned} कमाने का अनुरोध किया है।",
-    "other": "आपने इस ज़रूरत को पूरा करने के लिए {credits} क्रेडिट ({n} वर्ष) (1.5% लेनदेन शुल्क के बाद शुद्ध {net}) {owned} कमाने का अनुरोध किया है।"
-  },
-  "You have requested to earn {credits} credits ({n} kilo) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "आपने इस ज़रूरत को पूरा करने के लिए {credits} क्रेडिट ({n} किलो) (1.5% लेनदेन शुल्क के बाद शुद्ध {net}) {owned} कमाने का अनुरोध किया है।",
-    "other": "आपने इस ज़रूरत को पूरा करने के लिए {credits} क्रेडिट ({n} किलो) (1.5% लेनदेन शुल्क के बाद शुद्ध {net}) {owned} कमाने का अनुरोध किया है।"
-  },
   "CONFIRM ACTUAL YEARS WORKED": "काम किए गए वास्तविक वर्षों की पुष्टि करें",
   "CONFIRM ACTUAL WEIGHT (KILOS)": "वास्तविक वज़न (किलो) की पुष्टि करें",
   "TRUST COMMITMENT (UNITS)": "ट्रस्ट प्रतिबद्धता (इकाइयाँ)",
@@ -7436,6 +7355,7 @@
   "Couldn't load more posts.": "और पोस्ट लोड नहीं हो सकीं।",
   "Phone or email": "फ़ोन या ईमेल",
   "🔍 Search": "🔍 खोजें",
+  "Adjust the final time up or down if the scope changed. The Beans released are worked out from it.": "काम का दायरा बदला हो तो अंतिम समय बढ़ाएँ या घटाएँ। जारी होने वाली फलियाँ उसी से निकलती हैं।",
   "Update your name & photo": "अपना नाम और फ़ोटो बदलें",
   "To take BeanPool off this phone altogether, use {signOut}.": "BeanPool को इस फ़ोन से पूरी तरह हटाने के लिए, {signOut} का उपयोग करें।",
   "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "BeanPool को इस फ़ोन से पूरी तरह हटाने के लिए, स्विच करें, फिर सेटिंग्स → {signOut} का उपयोग करें।",

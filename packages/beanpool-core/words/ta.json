@@ -789,7 +789,6 @@
   "Taken up by someone else for now.": "இப்போது வேறொருவர் இதை எடுத்துள்ளார்.",
   "You've had this before · done {date}": "இதை முன்பே பெற்றுள்ளீர்கள் · {date} அன்று முடிந்தது",
   "⭐ Review": "⭐ மதிப்புரை",
-  "Transferring {amount} to {name}": "{name}-க்கு {amount} மாற்றப்படுகிறது",
   "That deal is done.": "அந்தப் பரிவர்த்தனை முடிந்தது.",
   "That request was declined.": "அந்தக் கோரிக்கை நிராகரிக்கப்பட்டது.",
   "That deal was cancelled.": "அந்தப் பரிவர்த்தனை ரத்துசெய்யப்பட்டது.",
@@ -2422,10 +2421,6 @@
     "one": "{count} × {price} = {n} பயறு",
     "other": "{count} × {price} = {n} பயறுகள்"
   },
-  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
-    "one": "{n} பயறு இப்போது நம்பிக்கைப் பொறுப்பில் வைக்கப்படும். நீங்கள் விடுவிக்கும்போது {name}-க்கு {net} கிடைக்கும் (1.5% சமூகத்துக்குச் செல்கிறது).",
-    "other": "{n} பயறுகள் இப்போது நம்பிக்கைப் பொறுப்பில் வைக்கப்படும். நீங்கள் விடுவிக்கும்போது {name}-க்கு {net} கிடைக்கும் (1.5% சமூகத்துக்குச் செல்கிறது)."
-  },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
     "one": "இப்போது {n} மட்டுமே மீதம். {n} அல்லது அதற்குக் குறைவாகத் தேர்ந்தெடுக்கவும்.",
     "other": "இப்போது {n} மட்டுமே மீதம். {n} அல்லது அதற்குக் குறைவாகத் தேர்ந்தெடுக்கவும்."
@@ -2487,14 +2482,6 @@
   "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "one": "ஒவ்வொன்றாக {count}-க்கு {n} பயறு ஆகும். எல்லாவற்றுக்குமான விலை இதைவிட அதிகமாக இருக்கக் கூடாது.",
     "other": "ஒவ்வொன்றாக {count}-க்கு {n} பயறுகள் ஆகும். எல்லாவற்றுக்குமான விலை இதைவிட அதிகமாக இருக்கக் கூடாது."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
-    "one": "1.5% சமூகத்துக்குச் செல்கிறது. ஒவ்வொன்றுக்கும் உங்களுக்கு {n} பயறு கிடைக்கும்.",
-    "other": "1.5% சமூகத்துக்குச் செல்கிறது. ஒவ்வொன்றுக்கும் உங்களுக்கு {n} பயறுகள் கிடைக்கும்."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
-    "one": "1.5% சமூகத்துக்குச் செல்கிறது. ஒவ்வொன்றுக்கும் உங்களுக்கு {n} பயறு, அல்லது எல்லாவற்றுக்கும் {all} பயறு கிடைக்கும்.",
-    "other": "1.5% சமூகத்துக்குச் செல்கிறது. ஒவ்வொன்றுக்கும் உங்களுக்கு {n} பயறுகள், அல்லது எல்லாவற்றுக்கும் {all} பயறுகள் கிடைக்கும்."
   },
   "Say how many you have: a whole number from 1 to {max}.": "எத்தனை உள்ளன என்று சொல்லுங்கள்: 1 முதல் {max} வரை ஒரு முழு எண்.",
   "A price for all of them needs 2 or more.": "எல்லாவற்றுக்குமான விலைக்கு 2 அல்லது அதற்கு மேல் வேண்டும்.",
@@ -3068,7 +3055,6 @@
   "Beans held in trust.": "பயறுகள் நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளன.",
   "Payment of Beans released to the provider.": "பயறுகள் கட்டணம் வழங்குநருக்கு விடுவிக்கப்பட்டது.",
   "Payment of Beans released to you.": "பயறுகள் கட்டணம் உங்களுக்கு விடுவிக்கப்பட்டது.",
-  "Trust hold cancelled and funds refunded.": "நம்பிக்கைப் பொறுப்பு ரத்து செய்யப்பட்டுத் தொகை திரும்ப வழங்கப்பட்டது.",
   "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} பயறு நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளது.",
     "other": "{n} பயறுகள் நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளன."
@@ -3928,6 +3914,7 @@
   "Block {name}": "{name}-ஐத் தடு",
   "Unblock {name}": "{name}-இன் தடையை நீக்கு",
   "Approve and hold in trust": "ஒப்புதல் அளித்து நம்பிக்கையுடன் வைக்கவும்",
+  "Approve": "அங்கீகரி",
   "Cancel deal": "ஒப்பந்தத்தை ரத்து செய்",
   "{n} week|{n} weeks": {
     "one": "{n} வாரம்",
@@ -3990,6 +3977,54 @@
   "Paid {name}: {title}": "{name} என்பவருக்குச் செலுத்தியது: {title}",
   "Held, then sent back: {title}": "வைக்கப்பட்டு, பின்னர் திருப்பி அனுப்பப்பட்டது: {title}",
   "the seller": "விற்பவர்",
+  "🤝 Held in trust": "🤝 பொறுப்பில் வைக்கப்பட்டுள்ளது",
+  "When Beans are held in trust, released or sent back": "பயறுகள் பொறுப்பில் வைக்கப்படும்போது, விடுவிக்கப்படும்போது அல்லது திருப்பி அனுப்பப்படும்போது",
+  "Beans held in trust, released or in dispute": "பொறுப்பில் உள்ள, விடுவிக்கப்பட்ட அல்லது தகராறிலுள்ள பயறுகள்",
+  "The {rate} market fee goes to the Commons.": "{rate} சந்தைக் கட்டணம் பொது நிதிக்குச் செல்கிறது.",
+  "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "{name} ஒப்புக்கொண்டதும், வேலை முடிந்தது என்று சொல்லும் வரை உங்கள் {n} பயறு பொறுப்பில் இருக்கும். பின்னர் {name} {net} பெறுகிறார். {rate} சந்தைக் கட்டணம் பொது நிதிக்குச் செல்கிறது.",
+    "other": "{name} ஒப்புக்கொண்டதும், வேலை முடிந்தது என்று சொல்லும் வரை உங்கள் {n} பயறுகள் பொறுப்பில் இருக்கும். பின்னர் {name} {net} பெறுகிறார். {rate} சந்தைக் கட்டணம் பொது நிதிக்குச் செல்கிறது."
+  },
+  "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
+    "one": "🤝 {n} பயறு பொறுப்பில்",
+    "other": "🤝 {n} பயறுகள் பொறுப்பில்"
+  },
+  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+    "one": "{units} என்பதற்கான விலையாக {n} பயறு பொறுப்பில் உள்ளது.",
+    "other": "{units} என்பதற்கான விலையாக {n} பயறுகள் பொறுப்பில் உள்ளன."
+  },
+  "{n} Bean is held in trust.|{n} Beans are held in trust.": {
+    "one": "{n} பயறு பொறுப்பில் உள்ளது.",
+    "other": "{n} பயறுகள் பொறுப்பில் உள்ளன."
+  },
+  "You asked for {n} Bean. After the {rate} market fee you get {net}.|You asked for {n} Beans. After the {rate} market fee you get {net}.": {
+    "one": "நீங்கள் {n} பயறு கேட்டீர்கள். {rate} சந்தைக் கட்டணத்திற்குப் பிறகு {net} பெறுவீர்கள்.",
+    "other": "நீங்கள் {n} பயறுகள் கேட்டீர்கள். {rate} சந்தைக் கட்டணத்திற்குப் பிறகு {net} பெறுவீர்கள்."
+  },
+  "Releasing {n} Bean to {name}|Releasing {n} Beans to {name}": {
+    "one": "{name} க்கு {n} பயறு விடுவிக்கப்படுகிறது",
+    "other": "{name} க்கு {n} பயறுகள் விடுவிக்கப்படுகின்றன"
+  },
+  "After the {rate} market fee you get {n} Bean.|After the {rate} market fee you get {n} Beans.": {
+    "one": "{rate} சந்தைக் கட்டணத்திற்குப் பிறகு நீங்கள் {n} பயறு பெறுவீர்கள்.",
+    "other": "{rate} சந்தைக் கட்டணத்திற்குப் பிறகு நீங்கள் {n} பயறுகள் பெறுவீர்கள்."
+  },
+  "After the {rate} market fee, the person who helps you gets {n} Bean.|After the {rate} market fee, the person who helps you gets {n} Beans.": {
+    "one": "{rate} சந்தைக் கட்டணத்திற்குப் பிறகு உங்களுக்கு உதவுபவர் {n} பயறு பெறுவார்.",
+    "other": "{rate} சந்தைக் கட்டணத்திற்குப் பிறகு உங்களுக்கு உதவுபவர் {n} பயறுகள் பெறுவார்."
+  },
+  "{n} Bean is held in trust now. {name} gets {net} when you release it. The {rate} market fee goes to the Commons.|{n} Beans are held in trust now. {name} gets {net} when you release them. The {rate} market fee goes to the Commons.": {
+    "one": "இப்போது {n} பயறு பொறுப்பில் வைக்கப்படுகிறது. நீங்கள் விடுவிக்கும்போது {name} {net} பெறுவார். {rate} சந்தைக் கட்டணம் பொது நிதிக்குச் செல்கிறது.",
+    "other": "இப்போது {n} பயறுகள் பொறுப்பில் வைக்கப்படுகின்றன. நீங்கள் விடுவிக்கும்போது {name} {net} பெறுவார். {rate} சந்தைக் கட்டணம் பொது நிதிக்குச் செல்கிறது."
+  },
+  "After the {rate} market fee you get {n} Bean for each one.|After the {rate} market fee you get {n} Beans for each one.": {
+    "one": "{rate} சந்தைக் கட்டணத்திற்குப் பிறகு ஒவ்வொன்றுக்கும் {n} பயறு பெறுவீர்கள்.",
+    "other": "{rate} சந்தைக் கட்டணத்திற்குப் பிறகு ஒவ்வொன்றுக்கும் {n} பயறுகள் பெறுவீர்கள்."
+  },
+  "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
+    "one": "{rate} சந்தைக் கட்டணத்திற்குப் பிறகு ஒவ்வொன்றுக்கும் {n} பயறு, அல்லது அனைத்திற்கும் {all} பயறுகள் பெறுவீர்கள்.",
+    "other": "{rate} சந்தைக் கட்டணத்திற்குப் பிறகு ஒவ்வொன்றுக்கும் {n} பயறுகள், அல்லது அனைத்திற்கும் {all} பயறுகள் பெறுவீர்கள்."
+  },
   "The Commons": "பொது",
   "Another community": "வேறொரு சமூகம்",
   "Purchase in another community": "வேறொரு சமூகத்தில் வாங்கியது",
@@ -4013,5 +4048,25 @@
   "None this month.": "இந்த மாதம் எதுவும் இல்லை.",
   "Your trust level": "உங்கள் நம்பிக்கை நிலை",
   "You are here": "நீங்கள் இங்கே",
-  "{name} gets:": "{name} பெறுவது:"
+  "{name} gets:": "{name} பெறுவது:",
+  "{rate}%": "{rate}%",
+  "The Beans are held in trust when you confirm.": "நீங்கள் உறுதிப்படுத்தும்போது பயறுகள் பொறுப்பில் வைக்கப்படும்.",
+  "The Beans are held in trust when {name} says yes.": "{name} ஒப்புக்கொள்ளும்போது பயறுகள் பொறுப்பில் வைக்கப்படும்.",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "{name} ஒப்புக்கொள்ளும் வரை எதுவும் நிறுத்தி வைக்கப்படாது. பின்னர், திரும்ப வந்த பிறகு நீங்கள் விடுவிக்கும் வரை கட்டணம் பொறுப்பில் இருக்கும். {rate} சந்தைக் கட்டணம் பொது நிதிக்குச் செல்கிறது.",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "{name} ஒப்புக்கொள்ளும் வரை எதுவும் நிறுத்தி வைக்கப்படாது. பின்னர் {n} பயறு பொறுப்பில் வைக்கப்படும். திரும்ப வந்ததும் நீங்கள் விடுவிக்கிறீர்கள், {name} {net} பெறுகிறார். {rate} சந்தைக் கட்டணம் பொது நிதிக்குச் செல்கிறது.",
+    "other": "{name} ஒப்புக்கொள்ளும் வரை எதுவும் நிறுத்தி வைக்கப்படாது. பின்னர் {n} பயறுகள் பொறுப்பில் வைக்கப்படும். திரும்ப வந்ததும் நீங்கள் விடுவிக்கிறீர்கள், {name} {net} பெறுகிறார். {rate} சந்தைக் கட்டணம் பொது நிதிக்குச் செல்கிறது."
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "ஒப்புக்கொண்டதைச் செய்து, பயறுகளை விடுவிக்க {name} இடம் கேளுங்கள். {rate} சந்தைக் கட்டணத்திற்குப் பிறகு நீங்கள் {net} பெறுவீர்கள்.",
+  "Do what you agreed, then ask {name} to release the Beans.": "ஒப்புக்கொண்டதைச் செய்து, பயறுகளை விடுவிக்க {name} இடம் கேளுங்கள்.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "இரவல் பெற இலவசம். எதுவும் நிறுத்தி வைக்கப்படாது: முதலில் இரவல் தருபவர் ஒப்புக்கொள்ள வேண்டும்.",
+  "If this post still shows here, you have not had your Beans yet.": "இந்தப் பதிவு இன்னும் இங்கே தெரிந்தால், உங்கள் பயறுகள் இன்னும் கிடைக்கவில்லை.",
+  "Cancel this deal? It is free, so no Beans move.": "இந்த ஒப்பந்தத்தை ரத்து செய்யவா? இது இலவசம், எனவே பயறுகள் எதுவும் நகராது.",
+  "Deal cancelled. It was free, so no Beans moved.": "ஒப்பந்தம் ரத்து செய்யப்பட்டது. அது இலவசம், எனவே பயறுகள் நகரவில்லை.",
+  "Cancel this deal? The Beans held in trust go back to you.": "இந்த ஒப்பந்தத்தை ரத்து செய்யவா? பொறுப்பில் உள்ள பயறுகள் உங்களிடம் திரும்பும்.",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "இந்த ஒப்பந்தத்தை ரத்து செய்யவா? பொறுப்பில் உள்ள பயறுகள் {name} இடம் திரும்பும்.",
+  "Deal cancelled. The Beans went back to you.": "ஒப்பந்தம் ரத்து செய்யப்பட்டது. பயறுகள் உங்களிடம் திரும்பின.",
+  "Deal cancelled. The Beans went back to {name}.": "ஒப்பந்தம் ரத்து செய்யப்பட்டது. பயறுகள் {name} இடம் திரும்பின.",
+  "the buyer": "வாங்குபவர்"
 }

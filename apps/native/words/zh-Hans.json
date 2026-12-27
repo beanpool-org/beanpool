@@ -792,7 +792,6 @@
   "Delete": "删除",
   "Failed to delete post": "删除帖子失败",
   "Approved": "已批准",
-  "Funds locked in trust successfully.": "资金已成功锁定在信任托管中。",
   "The chat could not be opened.": "无法打开聊天。",
   "Offer declined": "已谢绝提供",
   "Your message wasn't sent. It's in the chat, ready to send again.": "消息未发送。它已保存在聊天框中，随时可以重试。",
@@ -826,25 +825,18 @@
   "CONFIRM ACTUAL UNITS WORKED": "确认实际工作单位",
   "Actual time worked": "实际工作时间",
   "e.g. {amount}": "例如 {amount}",
-  "Adjust the final time up or down if the scope changed. The final credits released will be calculated automatically.": "如果工作范围有变动，请调整最终时间。最终发放的信用额度将自动计算。",
   "Loading": "正在加载",
   "Trust transaction details are still loading. Please wait a moment and try again.": "托管交易详情仍在加载中。请稍候再试。",
   "Processing...": "正在处理...",
   "Release Beans": "释放豆子",
   "✅ Release Beans": "✅ 释放豆子",
   "⏳ Pending Release by {name}": "⏳ 等待 {name} 释放",
-  "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "你是收款方。请完全按约定履行条款，然后请付款方发放你的信用额度。你将收到扣除 1.5% 交易费{owned}后的净额（留存用于平衡公共资金池）。",
   "(100% community owned)": "（100% 社区所有）",
-  "Note: If this post is still visible here, you have not yet received your credits.": "注意：如果此帖子仍在此处显示，说明你尚未收到信用额度。",
   "💬 Message {name}": "💬 发消息给 {name}",
   "Cancels the transaction and returns the post to the market": "取消交易并将帖子退回市集",
-  "Cancel Transaction": "取消交易",
-  "Return post to the market?": "将帖子退回市集？",
   "No": "否",
-  "Yes, Cancel": "是，取消",
   "Already Updated": "已更新",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "此交易已在其他设备上被取消或完成。你的动态将自动刷新。",
-  "❌ Cancel Trust Hold": "❌ 取消托管",
   "✅ Deal Completed": "✅ 交易已完成",
   "This deal has concluded successfully and credits have been processed on the Ledger.": "此交易已顺利结束，信用额度已在账本上处理完毕。",
   "✏️ Edit Post": "✏️ 编辑帖子",
@@ -869,20 +861,12 @@
   "Activating…": "正在激活…",
   "▶️ Activate Offer": "▶️ 激活提供",
   "Deal Established": "交易已建立",
-  "You have committed {credits} credits ({hours} hours) to a Trust Wallet for this offer.": "你已为此提供向信任钱包预存了 {credits} 信用额度（{hours} 小时）。",
-  "You have committed {credits} credits to a Trust Wallet for this offer.": "你已为此提供向信任钱包预存了 {credits} 信用额度。",
-  "You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "你已申请通过满足此需求来赚取 {credits} 信用额度（{hours} 小时）（扣除 1.5% 交易费后实收 {net}）{owned}。",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "你已申请通过满足此需求来赚取 {credits} 信用额度（扣除 1.5% 交易费后实收 {net}）{owned}。",
   "Withdrawing...": "正在撤回...",
   "Withdraw Request": "撤回申请",
   "Accept this Offer?": "接受此提供？",
-  "🔒 Trust Wallet Protocol": "🔒 信任钱包协议",
-  "By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "继续操作即表示你将 {credits} 信用额度预存至临时信任钱包中。完成后，提供方将收到扣除 1.5% 交易费{owned}后的信用额度，费用用于资助公共资金池。",
-  "By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "继续操作即表示你将授权的信用额度预存至临时信任钱包中。完成后，提供方将收到扣除 1.5% 交易费{owned}后的信用额度，费用用于资助公共资金池。",
   "TRUST COMMITMENT (HOURS)": "信任预存（小时）",
   "Trust commitment in hours": "以小时计的信任预存",
   "Hours": "小时",
-  "Credits will be required upon approval.": "批准时需要存入信用额度。",
   "This post was already accepted or modified elsewhere. Refreshing your screen...": "此帖子已在其他地方被接受或修改。正在刷新屏幕...",
   "Confirm": "确认",
   "Finish your profile first": "请先完善你的个人资料",
@@ -899,7 +883,6 @@
   "Offered to fulfill": "已申请满足",
   "💬 Message": "💬 发消息",
   "Deny": "拒绝",
-  "Approve & Commit": "批准并存入",
   "★ Edit rating for {name}": "★ 修改对 {name} 的评价",
   "★ Rate {name}": "★ 评价 {name}",
   "Rate {n} star|Rate {n} stars": {
@@ -1294,9 +1277,7 @@
   "Release {n} Bean to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
     "other": "向服务方释放 {n} 个豆子？此操作为最终决定。"
   },
-  "Cancel Deal": "取消交易",
   "Could not cancel.": "无法取消。",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "查看帖子",
   "Notice\u0004alert title": "提示",
   "Transaction details not found locally. Please try viewing the post.": "本地未找到交易详情。请尝试查看帖子。",
@@ -1513,7 +1494,6 @@
   "Beans held in trust.": "豆子已托管。",
   "Payment of Beans released to you.": "豆子款项已发放给你。",
   "Payment of Beans released to the provider.": "豆子款项已发放给提供方。",
-  "Trust hold cancelled and funds refunded.": "托管已取消，资金已退还。",
   "🔒 This message couldn't be verified, so it isn't shown.": "🔒 此消息无法验证，因此未予显示。",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ 此消息未加密，因此 BeanPool 无法确认发送者。未予显示。",
   "Shown out of the order it was written in.": "未按编写顺序显示。",
@@ -1847,7 +1827,6 @@
   "Requests, approvals & rejections": "请求、批准与拒绝",
   "Marketplace activity notifications": "集市动态通知",
   "Held in Trust & System": "托管与系统",
-  "Credits held in trust, released, or disputed": "信用额度已托管、释放或产生争议",
   "Held in trust and system notifications": "托管与系统通知",
   "Event reminders": "活动提醒",
   "Before an event you are going to, or interested in, starts": "在你计划参加或感兴趣的活动开始前",
@@ -4504,13 +4483,6 @@
   "Price": "价格",
   "FREE": "免费",
   "Not sure what to charge? View the Community Pricing Guide": "不确定该收多少？查看社区定价指南",
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "other": "1.5% 手续费：你将收到 {amount} 豆子。"
-  },
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "other": "1.5% 手续费：接单人将收到 {amount} 豆子。"
-  },
-  "1.5% transaction fee funds community projects & solvency.": "1.5% 交易手续费用于资助社区项目和维护偿付能力。",
   "Learn more ⓘ": "了解更多 ⓘ",
   "🔁 Repeatable — keep listing active for ongoing bookings": "🔁 可重复 — 保持信息有效以供持续预约",
   "💸 Cash also needed — for fuel or materials": "💸 亦需现金 — 用于燃油或材料",
@@ -5085,7 +5057,6 @@
   "Books: how it's going": "账目：经营情况",
   "Fee": "费用",
   "Free": "免费",
-  "Free to borrow. Nothing is held: the lender says yes first.": "免费借用。无需暂扣任何费用：出借方须先同意。",
   "Go on": "继续",
   "Go on to post": "继续发布",
   "Go straight in and add what you keep.": "直接进入并添加你保管的物品。",
@@ -5103,7 +5074,6 @@
   "No thanks": "不用了，谢谢",
   "No tools here yet. They come with updates of the app.": "这里暂无工具。它们将随应用更新一起提供。",
   "Nothing is held until the lender says yes.": "在出借方同意之前，不会暂扣任何费用。",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "在出借方同意之前，不会暂扣任何费用。同意后费用将存入临时信任钱包，归还物品后出借方将收到扣除 1.5% 交易费 {owned} 后的费用，用于资助公共资金池。",
   "Notifications are off for BeanPool on this phone, so reminders can't show.": "此手机上已关闭 BeanPool 的通知，因此无法显示提醒。",
   "Open {tool}": "打开 {tool}",
   "Options for {tool}": "{tool} 的选项",
@@ -5129,24 +5099,6 @@
   "Update": "更新",
   "Update BeanPool to use it. Your version is shown at the foot of Settings.": "更新 BeanPool 即可使用。你的版本显示在“设置”底部。",
   "You have an unfinished post on the map. Going on replaces it.": "你在地图上有一条未完成的发布。继续操作将会替换它。",
-  "You have committed {credits} credits ({n} day) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} days) to a Trust Wallet for this offer.": {
-    "other": "你已为此提供向信任钱包预存了 {credits} 信用额度（{n} 天）。"
-  },
-  "You have committed {credits} credits ({n} month) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} months) to a Trust Wallet for this offer.": {
-    "other": "你已为此提供向信任钱包预存了 {credits} 信用额度（{n} 个月）。"
-  },
-  "You have committed {credits} credits ({n} week) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} weeks) to a Trust Wallet for this offer.": {
-    "other": "你已为此提供向信任钱包预存了 {credits} 信用额度（{n} 周）。"
-  },
-  "You have requested to earn {credits} credits ({n} day) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "你已申请通过满足此需求来赚取 {credits} 信用额度（{n} 天）（扣除 1.5% 交易费后实收 {net}）{owned}。"
-  },
-  "You have requested to earn {credits} credits ({n} month) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "你已申请通过满足此需求来赚取 {credits} 信用额度（{n} 个月）（扣除 1.5% 交易费后实收 {net}）{owned}。"
-  },
-  "You have requested to earn {credits} credits ({n} week) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "你已申请通过满足此需求来赚取 {credits} 信用额度（{n} 周）（扣除 1.5% 交易费后实收 {net}）{owned}。"
-  },
   "Your community asks for a profile photo before you post.": "你的社区要求在发布前提供头像。",
   "Your community's server can't keep a copy yet, so for now it stays on this phone only.": "你所在社区的服务器暂时无法保存副本，因此目前仅保留在此手机上。",
   "for {n} day|for {n} days": {
@@ -5365,11 +5317,6 @@
   "The purpose statement is what the community judges the project or enterprise against.": "宗旨陈述是社区衡量该项目或企业的标准。",
   "Newest from elsewhere": "来自其他地方的最新内容",
   "{amount} · held in trust": "{amount} · 托管中",
-  "Cancel Hold": "取消托管",
-  "Are you sure you want to cancel this hold? The Beans held in trust will be refunded.": "确定要取消此托管吗？信用额度将被退还。",
-  "The hold has been cancelled and the Beans refunded.": "托管已取消，信用额度已退还。",
-  "Could not cancel the hold.": "无法取消托管。",
-  "Cancel this deal? The Beans held in trust will be refunded.": "取消此交易？托管的款项将被退还。",
   "Failed to purge account from node. Active deals holding Beans in trust may need to be completed or cancelled first.": "从节点清除账户失败。可能需要先完成或取消正在进行中的托管交易。",
   "When a trade cannot be agreed upon, community administrators provide transparent dispute arbitration for deals held in trust and stalled over 7 days.": "当交易无法达成一致时，社区管理员会对停滞超过 7 天的托管资金提供透明的争议仲裁。",
   "**Release to Seller:** Disburses the Beans held in trust to the seller (with standard community fee).": "**释放给卖家：**向卖家发放托管信用额度（扣除标准社区费用）。",
@@ -5517,7 +5464,6 @@
   "Add {tool} to Your tools": "将 {tool} 添加到“你的工具”",
   "After this, no copy this phone knows of can bring your account back. Only your 12 words can, so write them down first.": "完成后，这部手机所知道的任何副本都无法找回你的账户。只有你的 12 个助记词可以，所以请先把它们写下来。",
   "After this, no copy this phone knows of can bring your account back. Unless you have your 12 words written down, losing this phone loses your account: an admin can only move your Beans and name to a new key.": "完成后，这部手机所知道的任何副本都无法找回你的账户。除非你已写下 12 个助记词，否则丢失这部手机就会丢失你的账户：管理员只能把你的豆子和名字转移到一个新密钥上。",
-  "Alerts for trust events (credits locked, released, cancelled)": "托管事件提醒（信用额度已锁定、已释放、已取消）",
   "All crops": "所有作物",
   "All deals": "所有交易",
   "All deals, in the Market": "市集里的所有交易",
@@ -6186,6 +6132,7 @@
   "…more\u0004shows the rest of a long message": "…更多",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ 豆子关闭后，你在这里无法完成交易，所以也无法发起提议。节点管理员可以。",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ 你在 {date} 承接了这一笔 · {n} 颗豆子托管中",
+  "✅ You took this up on {date}": "✅ 你在 {date} 承接了这一笔",
   "👥 Your community's admins": "👥 你社区的管理员",
   "💻 Scan from a browser": "💻 从浏览器扫描",
   "📋 Copy": "📋 复制",
@@ -6836,9 +6783,6 @@
   "A code to sign a computer in": "用于登录电脑的二维码",
   "That code signs a computer in to your community's Settings. For owners, admins and moderators: open Settings → Manage this community from a computer (Moderate, for a moderator) and scan it there.": "该二维码用于在电脑上登录你社区的“设置”。适用于所有者、管理员和版主：打开“设置 → 在电脑上管理此社区”（版主为“审核”）并在那里扫描。",
   "Open Manage from a computer": "打开“在电脑上管理”",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "other": "1.5% 费用：协助方将收到 {amount} 豆子。"
-  },
   "{n} partner|{n} partners": {
     "other": "{n} 位交易伙伴"
   },
@@ -7083,18 +7027,6 @@
   "{n} kilo|{n} kilos": {
     "other": "{n} 公斤"
   },
-  "You have committed {credits} credits ({n} year) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} years) to a Trust Wallet for this offer.": {
-    "other": "你已为此提供向信任钱包预存了 {credits} 信用额度（{n} 年）。"
-  },
-  "You have committed {credits} credits ({n} kilo) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} kilos) to a Trust Wallet for this offer.": {
-    "other": "你已为此提供向信任钱包预存了 {credits} 信用额度（{n} 公斤）。"
-  },
-  "You have requested to earn {credits} credits ({n} year) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "你已申请通过满足此需求来赚取 {credits} 信用额度（{n} 年）（扣除 1.5% 交易费后实收 {net}）{owned}。"
-  },
-  "You have requested to earn {credits} credits ({n} kilo) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "你已申请通过满足此需求来赚取 {credits} 信用额度（{n} 公斤）（扣除 1.5% 交易费后实收 {net}）{owned}。"
-  },
   "CONFIRM ACTUAL YEARS WORKED": "确认实际工作年数",
   "CONFIRM ACTUAL WEIGHT (KILOS)": "确认实际重量（公斤）",
   "TRUST COMMITMENT (UNITS)": "信任预存（单位）",
@@ -7154,6 +7086,7 @@
   "Couldn't load more posts.": "无法加载更多帖子。",
   "Phone or email": "电话或电子邮件",
   "🔍 Search": "🔍 搜索",
+  "Adjust the final time up or down if the scope changed. The Beans released are worked out from it.": "如果范围有变化，请调高或调低最终时间。放款的豆子按它计算。",
   "Update your name & photo": "更新你的名字和照片",
   "To take BeanPool off this phone altogether, use {signOut}.": "如需从本机彻底移除 BeanPool，请使用“{signOut}”。",
   "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "若要从此手机上彻底移除 BeanPool，请先切换社区，然后前往“设置”→“{signOut}”。",

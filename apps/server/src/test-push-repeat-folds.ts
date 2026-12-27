@@ -276,10 +276,10 @@ async function main(): Promise<void> {
         const d1 = await call('POST', dan, '/api/marketplace/transactions/complete', { transactionId: a1.body?.transaction?.id, confirmerPublicKey: dan.pk });
         await flush();
         // Each push's words keep its figure in Beans, not hundredths (the deciding review of #3033, escrow.ts): the 1-Bean
-        // loaf is "1 Beans" held in trust, and its payment out, less the 1.5% fee truncated, "0.99 Beans" released.
+        // loaf is "1 Bean" held in trust, and its payment out, less the 1.5% fee truncated, "0.99 Beans" released.
         const noticeBody = (m: any, who: Id) => notices?.readPushNotice(m?.data?.i, who.pk)?.body ?? m?.body ?? '';
         const sidWords = pushesTo(sid).map(m => noticeBody(m, sid));
-        assert(sidWords.some(b => b.includes('. 1 Beans are held in trust.')) && sidWords.some(b => b.includes('Payment of 0.99 Beans was released')),
+        assert(sidWords.some(b => b.includes('. 1 Bean is held in trust.')) && sidWords.some(b => b.includes('Payment of 0.99 Beans was released')),
             `the accept and the release push Sid their figures in Beans (${JSON.stringify(sidWords)})`);
         sent.length = 0;
         const a2 = await call('POST', dan, '/api/marketplace/posts/accept', { postId: bread.id, buyerPublicKey: dan.pk });

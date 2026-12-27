@@ -8,7 +8,7 @@
  * - The browser's Back stays in this page while it is up: the ask puts one step of its own on the history for Back to take,
  *   and a Back puts it on again ({@link holdBack}).
  * - A page loaded again before the answer came (a refresh, a second Back) can't be told the answer: the ask is noted in this tab
- *   (sessionStorage) until it is, and {@link resumeDelete} says so: no answer, so we can't tell, try again.
+ *   (sessionStorage) until there is a clear one, and {@link resumeDelete} says so: no answer, so we can't tell, try again.
  */
 import { useSyncExternalStore } from 'react';
 import type { DeleteNotDone } from '@beanpool/core';
@@ -30,6 +30,9 @@ export interface DeleteRun {
     /** Null while it is out: asked, and not answered; or answered yes, and this browser not cleared yet. */
     outcome: DeleteOutcome | null;
 }
+
+/** We don't know whether it was deleted: asking again is what finds out. */
+export const cantTell = (outcome: DeleteOutcome | null) => outcome?.kind === 'not-done' && (outcome.why.kind === 'no-answer' || outcome.why.kind === 'unreadable');
 
 let current: DeleteRun | null = null;
 const listeners = new Set<() => void>();
@@ -69,7 +72,9 @@ async function send(identity: BeanPoolIdentity, plan: WebDeletePlan): Promise<vo
     holdBack();
     set({ identity, plan, outcome: null });
     const outcome = await outcomeOf(identity, plan);
-    noteAsk(null);
+    // One that can't tell keeps the note until it is put away: a page being loaded again cancels its own request, and hears that
+    // as no answer on its way out.
+    if (!cantTell(outcome)) noteAsk(null);
     set({ identity, plan, outcome });
     if (outcome.kind === 'deleted') setTimeout(() => window.location.reload(), 1500);
 }

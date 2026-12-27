@@ -9,7 +9,7 @@
 import { useEffect, useId, useRef } from 'react';
 import { DELETE_ACCOUNT_WORDS, deletedButWords, deletedWords, notDoneWords, t, type DeleteSaid } from '@beanpool/core';
 import { hostOf } from '../lib/delete-here';
-import { closeDeleteRun, holdBack, tryDeleteAgain, useDeleteRun, type DeleteRun } from '../lib/delete-run';
+import { cantTell, closeDeleteRun, holdBack, tryDeleteAgain, useDeleteRun, type DeleteRun } from '../lib/delete-run';
 import { useLanguage } from '../lib/useLanguage';
 import { SheetButton } from './SignOutSheet';
 
@@ -23,9 +23,6 @@ function saidOf({ plan, outcome }: DeleteRun): DeleteSaid {
         case 'not-done': return notDoneWords('browser', here, outcome.why);
     }
 }
-
-/** We don't know whether it was deleted: asking again is what finds out. */
-const cantTell = ({ outcome }: DeleteRun) => outcome?.kind === 'not-done' && (outcome.why.kind === 'no-answer' || outcome.why.kind === 'unreadable');
 
 export function DeleteRunDialog() {
     const run = useDeleteRun();
@@ -82,7 +79,7 @@ function Dialog({ run }: { run: DeleteRun }) {
                 </div>
                 {outcome && outcome.kind !== 'deleted' && (
                     <div className="space-y-2 pt-1">
-                        {cantTell(run) && <SheetButton look="danger" onClick={tryDeleteAgain}>{t('Try again')}</SheetButton>}
+                        {cantTell(outcome) && <SheetButton look="danger" onClick={tryDeleteAgain}>{t('Try again')}</SheetButton>}
                         <SheetButton look="plain" onClick={closeDeleteRun}>{t('Close')}</SheetButton>
                     </div>
                 )}

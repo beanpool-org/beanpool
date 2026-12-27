@@ -170,9 +170,9 @@ describe('a delete that is out: every way off the page, by every answer', () => 
             expect(within(box).getByRole('heading')).toHaveFocus();
             expect(identityLib.wipeIdentity).toHaveBeenCalledTimes(wiped);
             expect(localStorage.getItem('beanpool-theme-mode')).toBe(wiped && !wipeFails ? null : 'dark');
-            // Asked once, and heard: a page loaded again has nothing to say.
             expect(api.purgeAccountApi).toHaveBeenCalledTimes(1);
-            expect(sessionStorage.getItem('bp_delete_asked')).toBeNull();
+            // Heard: a page loaded again has nothing to say, but where it can't tell and it hasn't been put away.
+            expect(sessionStorage.getItem('bp_delete_asked') !== null).toBe(reads[0] === 'No clear answer');
         });
     }
 });
@@ -257,8 +257,13 @@ describe('the page is loaded again before the answer came', () => {
     /** The page goes, with whatever it held; the tab's own note stays. */
     const loadAgain = () => { cleanup(); resetDeleteRunForTest(); render(<App />); };
 
-    it("it says it can't tell, and Try again finds out", async () => {
+    it.each([
+        ['nothing heard', async () => {}],
+        // A browser does this (measured in Chromium): the page on its way out hears its own request cancelled.
+        ['its request cancelled as it went', () => answerWith(() => { throw new TypeError('Failed to fetch'); })],
+    ])("%s: it says it can't tell, and Try again finds out", async (_name, going) => {
         await askForDelete();
+        await going();
         loadAgain();
         const box = await dialog('No clear answer');
         expect(said(box)).toEqual(NO_ANSWER);

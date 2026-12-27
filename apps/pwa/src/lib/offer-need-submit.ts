@@ -24,7 +24,7 @@ export type OfferNeedForm = {
     posting: boolean;
 };
 
-export function offerNeedSubmit(f: OfferNeedForm): { disabled: boolean; label: string; missing: PostField | null } {
+export function offerNeedButton(f: OfferNeedForm): { disabled: boolean; label: string; missing: PostField | null } {
     return postButton({
         type: f.type,
         title: f.title,
@@ -35,4 +35,9 @@ export function offerNeedSubmit(f: OfferNeedForm): { disabled: boolean; label: s
         priceMissing: !f.priceMarked && f.credits === '',
         posting: f.posting,
     });
+}
+
+export function offerNeedSubmit(f: OfferNeedForm): { disabled: boolean; label: string } {
+    const { disabled, label } = offerNeedButton(f);
+    return { disabled, label };
 }

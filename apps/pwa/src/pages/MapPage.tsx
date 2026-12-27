@@ -9,7 +9,7 @@
  *  - User location marker (pulsing purple dot)
  */
 
-import { offerNeedSubmit } from '../lib/offer-need-submit';
+import { offerNeedButton } from '../lib/offer-need-submit';
 import { CategoryField, NewPostFrame, PinStepBar, PostFieldBox, goToPostField, useCategorySheet } from '../components/NewPostComposer';
 import { placelessListingNoteText, looksLikeStreetAddress, PLACE_WORDS, POLL_DAYS_DEFAULT, pollOtherLines, pollWeekGroupNote, pollWeekNotice, type PollDays } from '@beanpool/core';
 import { POST_TYPE_LINES, own, upperCase, parseHundredths, helperGetsLine, marketFeeLine, youGetLine } from '@beanpool/core';
@@ -2867,7 +2867,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     const eventPhotoMissing = eventEdit ? (eventEdit.before.photos && eventEdit.before.photos.length > 0 && newPostPhotos.length === 0) : newPostPhotos.length === 0;
     // An Offer's or a Need's button: core's words, and the first thing missing, where a press takes the member.
     const offerNeed = newPostType === 'offer' || newPostType === 'need'
-        ? offerNeedSubmit({ type: newPostType, category: newPostCategory, title: newPostTitle, description: newPostDescription, credits: newPostCredits, priceMarked, hasLocation: postLat != null, photoCount: newPostPhotos.length, photoRequired, posting })
+        ? offerNeedButton({ type: newPostType, category: newPostCategory, title: newPostTitle, description: newPostDescription, credits: newPostCredits, priceMarked, hasLocation: postLat != null, photoCount: newPostPhotos.length, photoRequired, posting })
         : null;
     const submitDisabled = newPostType === 'event'
         // An online event has no pin (DESIGN-event-times §9).
@@ -2901,7 +2901,11 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                         aria-describedby={`new-post-type-line-${tName}`}
                         onClick={() => pickKind(tName)}
                         aria-pressed={chooserFrom === tName}
-                        className="w-full py-3 rounded-xl border text-[15px] font-bold capitalize transition-all shadow-sm aria-pressed:ring-2 aria-pressed:ring-nature-500 bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-700 dark:text-nature-200 hover:bg-oat-50 dark:hover:bg-nature-700"
+                        className={`w-full py-3 rounded-xl border text-[15px] font-bold capitalize transition-all shadow-sm ${
+                            chooserFrom === tName
+                                ? (tName === 'offer' ? 'bg-bp-commit-fill border-bp-commit-fill text-bp-commit-on shadow-md scale-[1.02]' : tName === 'need' ? 'bg-bp-action-fill border-bp-action-fill text-bp-action-on shadow-md scale-[1.02]' : tName === 'event' ? 'bg-violet-700 border-violet-700 text-white shadow-md scale-[1.02]' : 'bg-bp-poll-fill border-bp-ink-poll text-bp-poll-on shadow-md scale-[1.02]')
+                                : 'bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-500 dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
+                        }`}
                     >
                         {tName === 'offer' ? t('🟢 Offer') : tName === 'need' ? t('🟠 Need') : tName === 'event' ? t('Event') : t('🗳️ Poll')}
                     </button>
@@ -3049,7 +3053,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             aria-disabled={submitDisabled}
             className={`w-full p-3 min-h-[48px] rounded-xl font-semibold transition-all ${
                 submitDisabled
-                    ? `bg-oat-200 text-oat-500 dark:bg-nature-800 dark:text-nature-400 ${offerNeed && !posting ? 'cursor-pointer' : 'cursor-not-allowed'}`
+                    ? `bg-oat-200 text-oat-500 dark:bg-nature-800 dark:text-nature-300 ${offerNeed && !posting ? 'cursor-pointer' : 'cursor-not-allowed'}`
                     : (newPostType === 'poll' ? 'bg-bp-poll-fill hover:bg-bp-poll-hover text-bp-poll-on shadow-md' : newPostType === 'event' ? 'bg-violet-700 hover:bg-violet-800 text-white shadow-md' : 'bg-nature-600 text-white hover:bg-nature-700 shadow-md')
             }`}
         >

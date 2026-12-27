@@ -104,7 +104,6 @@ vi.mock('../../components/KeyMovedCard', () => ({ KeyMovedCard: () => null }));
 vi.mock('../../components/OneWayBackCard', () => ({
     OneWayBackCard: (props: any) => { safety.props = props; useEffect(() => { props.onUp?.(false); }, []); return null; },
 }));
-vi.mock('../../components/NewPostTypeSheet', () => ({ NewPostTypeSheet: ({ visible }: { visible: boolean }) => (visible ? createElement('div', { 'data-testid': 'post-type-sheet' }) : null) }));
 vi.mock('../../components/NewPollModal', () => ({ NewPollModal: () => null }));
 vi.mock('../../components/NewEventModal', () => ({ NewEventModal: () => null }));
 // The header's own landing for a Needs you line runs as it is, through to the router, so every line on Home is pressed

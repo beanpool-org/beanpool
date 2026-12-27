@@ -793,7 +793,6 @@
   "Delete": "삭제",
   "Failed to delete post": "게시물을 삭제하지 못했어요",
   "Approved": "승인됨",
-  "Funds locked in trust successfully.": "신뢰 지갑에 안전하게 보관되었어요.",
   "The chat could not be opened.": "대화를 열 수 없어요.",
   "Offer declined": "제공이 거절되었어요",
   "Your message wasn't sent. It's in the chat, ready to send again.": "메시지가 전송되지 않았어요. 채팅창에 그대로 남아 있어 다시 보낼 수 있어요.",
@@ -827,25 +826,18 @@
   "CONFIRM ACTUAL UNITS WORKED": "실제 작업 단위 확인",
   "Actual time worked": "실제 작업 시간",
   "e.g. {amount}": "예: {amount}",
-  "Adjust the final time up or down if the scope changed. The final credits released will be calculated automatically.": "범위가 변경되었다면 최종 시간을 조정하세요. 지급될 최종 크레딧이 자동으로 계산돼요.",
   "Loading": "불러오는 중",
   "Trust transaction details are still loading. Please wait a moment and try again.": "거래 세부정보를 불러오는 중이에요. 잠시 후 다시 시도해 주세요.",
   "Processing...": "처리 중...",
   "Release Beans": "콩 지급",
   "✅ Release Beans": "✅ 콩 지급",
   "⏳ Pending Release by {name}": "⏳ {name}님의 지급 대기 중",
-  "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "수령자이신가요? 약속대로 이행한 후 지불자에게 크레딧 지급을 요청하세요. 거래 수수료 1.5%{owned}를 제외한 순 금액을 받게 돼요(풀의 균형을 맞추기 위해 적립됨).",
   "(100% community owned)": "(100% 커뮤니티 소유)",
-  "Note: If this post is still visible here, you have not yet received your credits.": "참고: 이 게시물이 여기에 계속 보인다면 아직 크레딧을 받지 못한 상태예요.",
   "💬 Message {name}": "💬 {name}님에게 메시지 보내기",
   "Cancels the transaction and returns the post to the market": "거래를 취소하고 게시물을 다시 장터로 돌려놓습니다",
-  "Cancel Transaction": "거래 취소",
-  "Return post to the market?": "게시물을 장터로 돌려놓을까요?",
   "No": "아니요",
-  "Yes, Cancel": "예, 취소합니다",
   "Already Updated": "이미 업데이트됨",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "이 거래는 다른 기기에서 이미 취소되거나 완료되었어요. 피드가 자동으로 새로고침돼요.",
-  "❌ Cancel Trust Hold": "❌ 신뢰 보관 취소",
   "✅ Deal Completed": "✅ 거래 완료됨",
   "This deal has concluded successfully and credits have been processed on the Ledger.": "거래가 성공적으로 마무리되었으며 장부에 크레딧이 처리되었어요.",
   "✏️ Edit Post": "✏️ 게시물 수정",
@@ -870,20 +862,12 @@
   "Activating…": "활성화 중…",
   "▶️ Activate Offer": "▶️ 제공 활성화",
   "Deal Established": "거래 성사됨",
-  "You have committed {credits} credits ({hours} hours) to a Trust Wallet for this offer.": "이 제공을 위해 신뢰 지갑에 {credits} 크레딧({hours}시간)을 예치했어요.",
-  "You have committed {credits} credits to a Trust Wallet for this offer.": "이 제공을 위해 신뢰 지갑에 {credits} 크레딧을 예치했어요.",
-  "You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "이 요청을 이행하고 {credits} 크레딧({hours}시간)을 받기로 요청했어요(거래 수수료 1.5% 차감 후 실지급 {net}){owned}.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "이 요청을 이행하고 {credits} 크레딧을 받기로 요청했어요(거래 수수료 1.5% 차감 후 실지급 {net}){owned}.",
   "Withdrawing...": "철회 중...",
   "Withdraw Request": "요청 철회",
   "Accept this Offer?": "이 제공을 수락할까요?",
-  "🔒 Trust Wallet Protocol": "🔒 신뢰 지갑 규약",
-  "By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "계속 진행하면 {credits} 크레딧이 임시 신뢰 지갑에 예치돼요. 완료되면 제공자는 커뮤니티 커먼즈 풀을 지원하기 위한 거래 수수료 1.5%{owned}를 제외한 크레딧을 받게 돼요.",
-  "By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "계속 진행하면 승인된 크레딧이 임시 신뢰 지갑에 예치돼요. 완료되면 제공자는 커뮤니티 커먼즈 풀을 지원하기 위한 거래 수수료 1.5%{owned}를 제외한 크레딧을 받게 돼요.",
   "TRUST COMMITMENT (HOURS)": "신뢰 예치 (시간)",
   "Trust commitment in hours": "시간 단위 신뢰 예치",
   "Hours": "시간",
-  "Credits will be required upon approval.": "승인 시 크레딧이 필요해요.",
   "This post was already accepted or modified elsewhere. Refreshing your screen...": "이 게시물은 다른 곳에서 이미 수락되었거나 변경되었어요. 화면을 새로고침합니다...",
   "Confirm": "확인",
   "Finish your profile first": "먼저 프로필을 완성해 주세요",
@@ -900,7 +884,6 @@
   "Offered to fulfill": "이행을 제안함",
   "💬 Message": "💬 메시지",
   "Deny": "거절",
-  "Approve & Commit": "승인 및 예치",
   "★ Edit rating for {name}": "★ {name}님 별점 수정",
   "★ Rate {name}": "★ {name}님 별점 주기",
   "Rate {n} star|Rate {n} stars": {
@@ -1295,9 +1278,7 @@
   "Release {n} Bean to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
     "other": "제공자에게 {n} 콩을 지급할까요? 완료 후에는 취소할 수 없어요."
   },
-  "Cancel Deal": "거래 취소",
   "Could not cancel.": "취소하지 못했어요.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "게시물 보기",
   "Notice\u0004alert title": "알림",
   "Transaction details not found locally. Please try viewing the post.": "기기에서 거래 내역을 찾을 수 없어요. 게시물을 확인해 보세요.",
@@ -1514,7 +1495,6 @@
   "Beans held in trust.": "콩이 안전하게 보관되었어요.",
   "Payment of Beans released to you.": "콩 대금이 나에게 지급되었어요.",
   "Payment of Beans released to the provider.": "제공자에게 콩 대금이 지급되었어요.",
-  "Trust hold cancelled and funds refunded.": "신뢰 보관이 취소되고 환불되었어요.",
   "🔒 This message couldn't be verified, so it isn't shown.": "🔒 이 메시지는 확인할 수 없어 표시되지 않아요.",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ 이 메시지는 암호화되지 않아 BeanPool에서 작성자를 확인할 수 없어요. 표시되지 않아요.",
   "Shown out of the order it was written in.": "작성된 순서와 다르게 표시되었어요.",
@@ -1833,7 +1813,6 @@
   "Requests, approvals & rejections": "요청, 승인 및 거절",
   "Marketplace activity notifications": "장터 활동 알림",
   "Held in Trust & System": "신탁 보관 및 시스템",
-  "Credits held in trust, released, or disputed": "신탁 보관된 크레딧, 지급 또는 분쟁",
   "Held in trust and system notifications": "신탁 보관 및 시스템 알림",
   "Event reminders": "이벤트 알림",
   "Before an event you are going to, or interested in, starts": "참여하거나 관심 있는 이벤트가 시작되기 전",
@@ -4520,13 +4499,6 @@
   "Price": "가격",
   "FREE": "무료",
   "Not sure what to charge? View the Community Pricing Guide": "가격을 어떻게 정해야 할지 모르겠다면? 커뮤니티 가격 가이드를 확인하세요",
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "other": "1.5% 수수료: {amount} 콩을 받게 돼요."
-  },
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "other": "1.5% 수수료: 수행자가 {amount} 콩을 받게 돼요."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "1.5% 거래 수수료는 커뮤니티 프로젝트와 재정 건전성을 위해 쓰여요.",
   "Learn more ⓘ": "자세히 알아보기 ⓘ",
   "🔁 Repeatable — keep listing active for ongoing bookings": "🔁 반복 가능 — 지속적인 예약을 위해 게시물을 활성 상태로 유지",
   "💸 Cash also needed — for fuel or materials": "💸 현금 실비 필요 — 연료나 자재비",
@@ -5101,7 +5073,6 @@
   "Books: how it's going": "장부: 진행 상황",
   "Fee": "이용료",
   "Free": "무료",
-  "Free to borrow. Nothing is held: the lender says yes first.": "무료 대여예요. 아무것도 예치되지 않으며, 빌려주는 사람이 먼저 수락해야 해요.",
   "Go on": "계속 진행",
   "Go on to post": "게시글 작성으로 이동",
   "Go straight in and add what you keep.": "바로 시작해서 관리하는 항목을 추가하세요.",
@@ -5119,7 +5090,6 @@
   "No thanks": "괜찮아요",
   "No tools here yet. They come with updates of the app.": "아직 여기에 도구가 없어요. 앱 업데이트와 함께 제공돼요.",
   "Nothing is held until the lender says yes.": "빌려주는 사람이 수락할 때까지는 아무것도 예치되지 않아요.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "빌려주는 사람이 수락할 때까지는 아무것도 예치되지 않아요. 수락하면 대여료가 임시 신뢰 지갑에 들어가며, 물건이 반납되면 빌려준 사람은 커먼즈 풀을 지원하기 위한 거래 수수료 1.5%{owned}를 제외한 금액을 받게 돼요.",
   "Notifications are off for BeanPool on this phone, so reminders can't show.": "이 휴대폰에서 BeanPool 알림이 꺼져 있어 알림을 표시할 수 없어요.",
   "Open {tool}": "{tool} 열기",
   "Options for {tool}": "{tool} 옵션",
@@ -5145,24 +5115,6 @@
   "Update": "업데이트",
   "Update BeanPool to use it. Your version is shown at the foot of Settings.": "이 도구를 사용하려면 BeanPool을 업데이트하세요. 현재 버전은 설정 하단에 표시돼요.",
   "You have an unfinished post on the map. Going on replaces it.": "지도에 작성 중인 게시글이 있어요. 계속 진행하면 기존 글이 바뀌어요.",
-  "You have committed {credits} credits ({n} day) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} days) to a Trust Wallet for this offer.": {
-    "other": "이 제공을 위해 신뢰 지갑에 {credits} 크레딧({n}일)을 예치했어요."
-  },
-  "You have committed {credits} credits ({n} month) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} months) to a Trust Wallet for this offer.": {
-    "other": "이 제공을 위해 신뢰 지갑에 {credits} 크레딧({n}개월)을 예치했어요."
-  },
-  "You have committed {credits} credits ({n} week) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} weeks) to a Trust Wallet for this offer.": {
-    "other": "이 제공을 위해 신뢰 지갑에 {credits} 크레딧({n}주)을 예치했어요."
-  },
-  "You have requested to earn {credits} credits ({n} day) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "이 요청을 이행하고 {credits} 크레딧({n}일)을 받기로 요청했어요(거래 수수료 1.5% 차감 후 실지급 {net}){owned}."
-  },
-  "You have requested to earn {credits} credits ({n} month) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "이 요청을 이행하고 {credits} 크레딧({n}개월)을 받기로 요청했어요(거래 수수료 1.5% 차감 후 실지급 {net}){owned}."
-  },
-  "You have requested to earn {credits} credits ({n} week) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "이 요청을 이행하고 {credits} 크레딧({n}주)을 받기로 요청했어요(거래 수수료 1.5% 차감 후 실지급 {net}){owned}."
-  },
   "Your community asks for a profile photo before you post.": "글을 올리기 전에 커뮤니티에서 프로필 사진을 요청해요.",
   "Your community's server can't keep a copy yet, so for now it stays on this phone only.": "내 커뮤니티 서버가 아직 사본을 보관할 수 없으므로, 현재는 이 휴대폰에만 저장돼요.",
   "for {n} day|for {n} days": {
@@ -5385,11 +5337,6 @@
   "The purpose statement is what the community judges the project or enterprise against.": "설립 목적은 커뮤니티가 이 프로젝트나 기업을 평가하는 기준이 돼요.",
   "Newest from elsewhere": "다른 곳의 최신 글",
   "{amount} · held in trust": "{amount} · 보관 중",
-  "Cancel Hold": "에스크로 취소",
-  "Are you sure you want to cancel this hold? The Beans held in trust will be refunded.": "이 에스크로를 취소할까요? 크레딧은 환불돼요.",
-  "The hold has been cancelled and the Beans refunded.": "에스크로가 취소되고 크레딧이 환불되었어요.",
-  "Could not cancel the hold.": "에스크로를 취소하지 못했어요.",
-  "Cancel this deal? The Beans held in trust will be refunded.": "이 거래를 취소할까요? 에스크로가 환불돼요.",
   "When a trade cannot be agreed upon, community administrators provide transparent dispute arbitration for deals held in trust and stalled over 7 days.": "거래 합의가 이루어지지 않을 경우, 커뮤니티 관리자가 7일 이상 지연된 에스크로에 대해 투명한 분쟁 중재를 제공합니다.",
   "**Release to Seller:** Disburses the Beans held in trust to the seller (with standard community fee).": "**판매자에게 지급:** 에스크로 크레딧을 판매자에게 지급합니다(기본 커뮤니티 수수료 차감).",
   "**Refund to Buyer:** Returns 100% of the Beans held in trust back to the buyer (fee-exempt).": "**구매자에게 환불:** 에스크로 크레딧의 100%를 구매자에게 반환합니다(수수료 면제).",
@@ -5536,7 +5483,6 @@
   "Add {tool} to Your tools": "{tool}을(를) “내 도구”에 추가",
   "After this, no copy this phone knows of can bring your account back. Only your 12 words can, so write them down first.": "이후에는 이 휴대폰이 아는 어떤 사본으로도 계정을 복구할 수 없어요. 복구할 수 있는 것은 내 12개 단어뿐이니, 먼저 적어 두세요.",
   "After this, no copy this phone knows of can bring your account back. Unless you have your 12 words written down, losing this phone loses your account: an admin can only move your Beans and name to a new key.": "이후에는 이 휴대폰이 아는 어떤 사본으로도 계정을 복구할 수 없어요. 12개 단어를 적어 두지 않았다면 이 휴대폰을 잃어버렸을 때 계정도 잃어요: 관리자는 내 콩과 이름을 새 키로 옮길 수만 있어요.",
-  "Alerts for trust events (credits locked, released, cancelled)": "신뢰 보관 알림(신용 잠김, 지급, 취소)",
   "All crops": "모든 작물",
   "All deals": "모든 거래",
   "All deals, in the Market": "장터의 모든 거래",
@@ -6204,6 +6150,7 @@
   "…more\u0004shows the rest of a long message": "…더 보기",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ 콩이 꺼져 있어서 여기서는 거래를 마칠 수 없으므로 제안할 수 없어요. 노드 관리자는 할 수 있어요.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ {date}에 맡았어요 · {n} 콩 신뢰 보관 중",
+  "✅ You took this up on {date}": "✅ {date}에 맡았어요",
   "👥 Your community's admins": "👥 내 커뮤니티의 관리자",
   "💻 Scan from a browser": "💻 브라우저에서 스캔",
   "📋 Copy": "📋 복사",
@@ -6866,9 +6813,6 @@
   "A code to sign a computer in": "컴퓨터에 로그인하는 코드",
   "That code signs a computer in to your community's Settings. For owners, admins and moderators: open Settings → Manage this community from a computer (Moderate, for a moderator) and scan it there.": "이 코드는 컴퓨터를 커뮤니티 설정에 로그인시켜요. 소유자, 관리자, 운영자의 경우 설정 → 컴퓨터에서 이 커뮤니티 관리(운영자는 운영 관리)를 열고 거기서 스캔하세요.",
   "Open Manage from a computer": "컴퓨터에서 관리 열기",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "other": "1.5% 수수료: 도움 준 분이 {amount} 콩을 받아요."
-  },
   "{n} partner|{n} partners": {
     "other": "거래 파트너 {n}명"
   },
@@ -7113,18 +7057,6 @@
   "{n} kilo|{n} kilos": {
     "other": "{n}kg"
   },
-  "You have committed {credits} credits ({n} year) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} years) to a Trust Wallet for this offer.": {
-    "other": "이 제공을 위해 신뢰 지갑에 {credits} 크레딧({n}년)을 예치했어요."
-  },
-  "You have committed {credits} credits ({n} kilo) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} kilos) to a Trust Wallet for this offer.": {
-    "other": "이 제공을 위해 신뢰 지갑에 {credits} 크레딧({n}kg)을 예치했어요."
-  },
-  "You have requested to earn {credits} credits ({n} year) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "이 요청을 이행하고 {credits} 크레딧({n}년)을 받기로 요청했어요(거래 수수료 1.5% 차감 후 실지급 {net}){owned}."
-  },
-  "You have requested to earn {credits} credits ({n} kilo) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "이 요청을 이행하고 {credits} 크레딧({n}kg)을 받기로 요청했어요(거래 수수료 1.5% 차감 후 실지급 {net}){owned}."
-  },
   "CONFIRM ACTUAL YEARS WORKED": "실제 작업 연수 확인",
   "CONFIRM ACTUAL WEIGHT (KILOS)": "실제 무게(kg) 확인",
   "TRUST COMMITMENT (UNITS)": "신뢰 예치 (단위)",
@@ -7184,6 +7116,7 @@
   "Couldn't load more posts.": "게시물을 더 불러오지 못했어요.",
   "Phone or email": "전화번호 또는 이메일",
   "🔍 Search": "🔍 검색",
+  "Adjust the final time up or down if the scope changed. The Beans released are worked out from it.": "범위가 달라졌다면 최종 시간을 늘리거나 줄이세요. 지급되는 콩은 그 시간으로 계산돼요.",
   "Update your name & photo": "이름과 사진 바꾸기",
   "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "이 휴대폰에서 BeanPool을 완전히 삭제하려면 커뮤니티를 전환한 후 설정 → {signOut}을 사용하세요.",
   "Manage Blocked Members": "차단한 멤버 관리",

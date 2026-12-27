@@ -55,15 +55,6 @@
   "1 member. You're first. Invite someone.": "1 അംഗം. നിങ്ങളാണ് ആദ്യത്തെ ആൾ. ആരെയെങ്കിലും ക്ഷണിക്കുക.",
   "1 of {waiting}": "{waiting}-ൽ 1",
   "1 week before": "1 ആഴ്ച മുമ്പ്",
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "1.5% ഫീസ്: നിറവേറ്റുന്നയാൾക്ക് {amount} പയർ ലഭിക്കും.",
-    "other": "1.5% ഫീസ്: നിറവേറ്റുന്നയാൾക്ക് {amount} പയർ ലഭിക്കും."
-  },
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "1.5% ഫീസ്: നിങ്ങൾക്ക് {amount} പയർ ലഭിക്കും.",
-    "other": "1.5% ഫീസ്: നിങ്ങൾക്ക് {amount} പയർ ലഭിക്കും."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "1.5% ഇടപാട് ഫീസ് കമ്മ്യൂണിറ്റി പദ്ധതികൾക്കും സാമ്പത്തിക സ്ഥിരതയ്ക്കും വിനിയോഗിക്കുന്നു.",
   "100% Community-Owned: All collected fees remain inside the pool for local grants and solvency—never taken for private profit.": "100% കമ്മ്യൂണിറ്റി ഉടമസ്ഥതയിലുള്ളത്: ശേഖരിക്കുന്ന എല്ലാ ഫീസുകളും പ്രാദേശിക ഗ്രാന്റുകൾക്കും സാമ്പത്തിക സുരക്ഷിതത്വത്തിനുമായി പൂളിൽ തന്നെ തുടരുന്നു—ഒരിക്കലും സ്വകാര്യ ലാഭത്തിനായി എടുക്കില്ല.",
   "12 words checked {date}": "12 വാക്കുകൾ പരിശോധിച്ചു: {date}",
   "1y": "1 വർഷം",
@@ -96,7 +87,6 @@
   "A leader, a goal, an end date": "ഒരു ലീഡർ, ഒരു ലക്ഷ്യം, അവസാന തീയതി",
   "A look around the app": "ആപ്പിലൂടെ ഒരു യാത്ര",
   "A member": "ഒരു അംഗം",
-  "A neighbour offered to do this. Approve to hold the Beans safely.": "ഒരു അയൽക്കാരൻ ഇത് ചെയ്യാൻ വാഗ്ദാനം ചെയ്തു. പയർ സുരക്ഷിതമായി സൂക്ഷിക്കാൻ അംഗീകരിക്കുക.",
   "A new post": "ഒരു പുതിയ പോസ്റ്റ്",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a collaborator.": "0 വാഗ്ദാനം സാധുവാണ്: സ്റ്റാൻഡിംഗ് വാഗ്ദാനം ചെയ്യാതെ സഹായിക്കുന്ന ഒരാൾക്കും സഹകാരിയാകാം.",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a keeper.": "0 വാഗ്ദാനം സാധുവാണ്: സ്റ്റാൻഡിംഗ് വാഗ്ദാനം ചെയ്യാതെ സഹായിക്കുന്ന ഒരാൾക്കും സൂക്ഷിപ്പുകാരനാകാം.",
@@ -231,7 +221,6 @@
   "Appearance": "ദൃശ്യരൂപം",
   "Apply — {distance} radius": "ബാധകമാക്കുക — {distance} പരിധി",
   "Approve": "അംഗീകരിക്കുക",
-  "Approve & Hold in Trust": "അംഗീകരിച്ച് ട്രസ്റ്റിൽ സൂക്ഷിക്കുക",
   "Approve Bid ({amount} 🫘)": "ബിഡ് അംഗീകരിക്കുക ({amount} 🫘)",
   "Approve and hold in trust": "അംഗീകരിച്ച് സുരക്ഷിതമായി സൂക്ഷിക്കുക",
   "Approve and release": "അംഗീകരിച്ച് പയർ നൽകുക",
@@ -360,8 +349,6 @@
   "Cancel this date": "ഈ തീയതി റദ്ദാക്കുക",
   "Cancel this date: {date}": "ഈ തീയതി റദ്ദാക്കുക: {date}",
   "Cancel this event? Everyone will see it as cancelled.": "ഈ ഇവന്റ് റദ്ദാക്കണോ? എല്ലാവർക്കും ഇത് റദ്ദാക്കിയതായി കാണിക്കും.",
-  "Cancel this hold and refund the credits?": "ഈ ഹോൾഡ് റദ്ദാക്കി ക്രെഡിറ്റുകൾ റീഫണ്ട് ചെയ്യണോ?",
-  "Cancel this transaction and return the post to the market?": "ഈ ഇടപാട് റദ്ദാക്കി പോസ്റ്റ് വിപണിയിലേക്ക് തിരികെ നൽകണോ?",
   "Cancel {date} and make a one-off on another date?": "{date} റദ്ദാക്കി മറ്റൊരു തീയതിയിൽ ഒറ്റത്തവണ ഇവന്റ് ആക്കണോ?",
   "Cancel {date}? Everyone going that day is told.": "{date} റദ്ദാക്കണോ? അന്ന് പങ്കെടുക്കുന്ന എല്ലാവരെയും അറിയിക്കും.",
   "Cancel, and keep near {town}": "റദ്ദാക്കുക, {town}-ന് സമീപം തന്നെ നിലനിർത്തുക",
@@ -584,7 +571,6 @@
   "Credit Line": "ക്രെഡിറ്റ് ലൈൻ",
   "Credits (🫘 Beans)": "ക്രെഡിറ്റുകൾ (🫘 പയർ)",
   "Credits transacted through community exchange": "കമ്മ്യൂണിറ്റി വിനിമയത്തിലൂടെ കൈമാറ്റം ചെയ്ത ക്രെഡിറ്റുകൾ",
-  "Credits will be reserved based on this estimate.": "ഈ എസ്റ്റിമേറ്റ് അടിസ്ഥാനമാക്കി ക്രെഡിറ്റുകൾ റിസർവ് ചെയ്യും.",
   "Crystal": "ക്രിസ്റ്റൽ",
   "Current Commons Balance": "നിലവിലെ കോമൺസ് ബാലൻസ്",
   "Customer: {name}": "ഉപഭോക്താവ്: {name}",
@@ -725,7 +711,6 @@
   "Failed to approve member": "അംഗത്തെ അംഗീകരിക്കുന്നതിൽ പരാജയപ്പെട്ടു",
   "Failed to approve offer. Check your balance.": "ഓഫർ അംഗീകരിക്കുന്നതിൽ പരാജയപ്പെട്ടു. നിങ്ങളുടെ ബാലൻസ് പരിശോധിക്കുക.",
   "Failed to block user. Please try again.": "ഉപയോക്താവിനെ ബ്ലോക്ക് ചെയ്യാനായില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.",
-  "Failed to cancel hold.": "ഹോൾഡ് റദ്ദാക്കുന്നതിൽ പരാജയപ്പെട്ടു.",
   "Failed to cancel request": "അഭ്യർത്ഥന റദ്ദാക്കുന്നതിൽ പരാജയപ്പെട്ടു",
   "Failed to cancel transaction": "ഇടപാട് റദ്ദാക്കുന്നതിൽ പരാജയപ്പെട്ടു",
   "Failed to cancel wind-up": "നിർത്തലാക്കൽ റദ്ദാക്കുന്നത് പരാജയപ്പെട്ടു",
@@ -823,7 +808,6 @@
   "Formula": "ഫോർമുല",
   "Found a link to your {platform} channel. Would you like to share it to The Pulse?": "നിങ്ങളുടെ {platform} ചാനലിലേക്കുള്ള ലിങ്ക് കണ്ടെത്തി. ദി പൾസിലേക്ക് ഇത് പങ്കിടാൻ താൽപ്പര്യമുണ്ടോ?",
   "Founding": "ഫൗണ്ടിംഗ്",
-  "Free to borrow. Nothing is held: the lender says yes first.": "സൗജന്യമായി കടം വാങ്ങാം. ഒന്നും തടഞ്ഞുവെക്കില്ല: നൽകുന്നയാൾ ആദ്യം സമ്മതിക്കണം.",
   "Free, a swap, or ask": "സൗജന്യം, കൈമാറ്റം, അല്ലെങ്കിൽ ചോദിക്കുക",
   "Freeze Credit": "ക്രെഡിറ്റ് മരവിപ്പിക്കുക",
   "Friends": "സുഹൃത്തുക്കൾ",
@@ -891,7 +875,6 @@
   "Hide this post from feed?": "ഈ പോസ്റ്റ് ഫീഡിൽ നിന്ന് മറയ്ക്കണോ?",
   "Hide {name}'s 12 words": "{name}-ന്റെ 12 വാക്കുകൾ മറയ്ക്കുക",
   "History": "ചരിത്രം",
-  "Hold cancelled and credits refunded.": "ഹോൾഡ് റദ്ദാക്കുകയും ക്രെഡിറ്റുകൾ റീഫണ്ട് ചെയ്യുകയും ചെയ്തു.",
   "Holiday Mode": "അവധി മോഡ്",
   "Home\u0004tab": "ഹോം",
   "Home is full: remove a card to add one.": "ഹോം നിറഞ്ഞു: പുതിയതൊന്ന് ചേർക്കാൻ ഒരു കാർഡ് നീക്കം ചെയ്യുക.",
@@ -1291,7 +1274,6 @@
   "Nothing has come from your phone yet. This code is from {host}. If your phone says it is from a server it doesn't use, open BeanPool at your own community's address, or join {host} on your phone first, then scan again. If your phone shows no digits, update the BeanPool app on it, then scan again.": "നിങ്ങളുടെ ഫോണിൽ നിന്ന് ഇതുവരെ ഒന്നും വന്നിട്ടില്ല. ഈ കോഡ് {host}ൽ നിന്നുള്ളതാണ്. ഫോൺ ഉപയോഗിക്കാത്ത സെർവറിൽ നിന്നുള്ളതാണെന്ന് ഫോൺ പറയുന്നുണ്ടെങ്കിൽ, നിങ്ങളുടെ സ്വന്തം കമ്മ്യൂണിറ്റിയുടെ വിലാസത്തിൽ BeanPool തുറക്കുക, അല്ലെങ്കിൽ ആദ്യം ഫോണിൽ {host}ൽ ചേരുക, തുടർന്ന് വീണ്ടും സ്കാൻ ചെയ്യുക. ഫോണിൽ അക്കങ്ങളൊന്നും കാണിക്കുന്നില്ലെങ്കിൽ, അതിലെ BeanPool ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക, തുടർന്ന് വീണ്ടും സ്കാൻ ചെയ്യുക.",
   "Nothing here yet. Be the first:": "ഇവിടെ ഇതുവരെ ഒന്നുമില്ല. ആദ്യത്തെയാളാകൂ:",
   "Nothing is held until the lender says yes.": "നൽകുന്നയാൾ സമ്മതിക്കുന്നത് വരെ ഒന്നും തടഞ്ഞുവെക്കില്ല.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "നൽകുന്നയാൾ സമ്മതിക്കുന്നത് വരെ ഒന്നും തടഞ്ഞുവെക്കില്ല. തുടർന്ന് ഫീസ് ഒരു താൽക്കാലിക ട്രസ്റ്റ് വാലറ്റിലേക്ക് പോകും, അത് തിരികെ ലഭിച്ചുകഴിഞ്ഞാൽ കോമൺസ് പൂളിനായി 1.5% ഇടപാട് ഫീസ് {owned} കുറച്ചുള്ള തുക നൽകുന്നയാൾക്ക് ലഭിക്കും.",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "ഇപ്പോൾ ഇരുവശത്തുനിന്നും ഒന്നും നൽകാനില്ല, അതിനാൽ ഇത് പയറിന്റെ ഒരു പുതിയ കടം തുറക്കും — ഈ ലിങ്കിനായി നിശ്ചയിച്ചിട്ടുള്ള പരിധിക്കുള്ളിൽ.",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "ഇപ്പോൾ ഇരുവശത്തുനിന്നും ഒന്നും നൽകാനില്ല, അതിനാൽ ഇത് {n} പയർ വരെയുള്ള ഒരു പുതിയ കടം തുറക്കും — ഈ ലിങ്കിനായി നിശ്ചയിച്ചിട്ടുള്ള പരിധിക്കുള്ളിൽ.",
@@ -2517,7 +2499,6 @@
   "You already have an open decision (limit 1 open decision per author).": "നിങ്ങൾക്ക് ഇതിനകം തുറന്ന ഒരു തീരുമാനമുണ്ട് (ഒരു വ്യക്തിക്ക് പരമാവധി 1 തുറന്ന തീരുമാനം).",
   "You already have an open decision (limit 1 open per author).": "നിങ്ങൾക്ക് ഇതിനകം തുറന്ന ഒരു തീരുമാനമുണ്ട് (ഒരാൾക്ക് പരമാവധി 1 എണ്ണം).",
   "You are already a member of this community.": "നിങ്ങൾ ഇതിനകം ഈ കമ്മ്യൂണിറ്റിയിലെ ഒരംഗമാണ്.",
-  "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).": "നിങ്ങളാണ് പണം സ്വീകരിക്കുന്നയാൾ. സമ്മതിച്ചതുപോലെ നിബന്ധനകൾ കൃത്യമായി പാലിക്കുക, പണം നൽകുന്നയാൾ നിങ്ങളുടെ ക്രെഡിറ്റുകൾ റിലീസ് ചെയ്യും (1.5% ഇടപാട് ഫീസ് {owned} കുറച്ചുള്ള തുക നിങ്ങൾക്ക് ലഭിക്കും).",
   "You are the lead convenor of {group}. Hand the lead to someone else first, then you can leave.": "നിങ്ങളാണ് {group}-ന്റെ ലീഡ് കൺവീനർ. ആദ്യം മറ്റൊരാൾക്ക് ലീഡ് സ്ഥാനം കൈമാറുക, അതിനുശേഷം നിങ്ങൾക്ക് പോകാം.",
   "You are the lead convenor of {group}. Make one of the observers a member first, then hand the lead to them.": "നിങ്ങൾ {group}-ന്റെ പ്രധാന കൺവീനറാണ്. ആദ്യം നിരീക്ഷകരിലൊരാളെ അംഗമാക്കുക, തുടർന്ന് അവർക്ക് നേതൃത്വം കൈമാറുക.",
   "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
@@ -2931,7 +2912,6 @@
     "one": "{n} ക്രെഡിറ്റ്",
     "other": "{n} ക്രെഡിറ്റുകൾ"
   },
-  "{n} d\u0004a number of days": "{n} ദി",
   "{n} day ago|{n} days ago": {
     "one": "{n} ദിവസം മുമ്പ്",
     "other": "{n} ദിവസം മുമ്പ്"
@@ -2960,7 +2940,6 @@
     "one": "{n} മണിക്കൂർ",
     "other": "{n} മണിക്കൂർ"
   },
-  "{n} hr\u0004a number of hours": "{n} മ",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "{n} ഇനവും സേവനവും മാനദണ്ഡമാക്കി",
     "other": "{n} ഇനങ്ങളും സേവനങ്ങളും മാനദണ്ഡമാക്കി"
@@ -2973,7 +2952,6 @@
     "one": "{n} സജീവ ഓഫർ",
     "other": "{n} സജീവ ഓഫറുകൾ"
   },
-  "{n} m\u0004a number of months": "{n} മാ",
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "one": "{n} അംഗത്തെ കണ്ടെത്തി (ആദ്യത്തെ {limit} എണ്ണം: പരിമിതപ്പെടുത്താൻ പേരിന്റെ കൂടുതൽ അക്ഷരങ്ങൾ ടൈപ്പ് ചെയ്യുക)",
     "other": "{n} അംഗങ്ങളെ കണ്ടെത്തി (ആദ്യത്തെ {limit} എണ്ണം: പരിമിതപ്പെടുത്താൻ പേരിന്റെ കൂടുതൽ അക്ഷരങ്ങൾ ടൈപ്പ് ചെയ്യുക)"
@@ -3040,7 +3018,6 @@
     "one": "{n} വോട്ട്",
     "other": "{n} വോട്ടുകൾ"
   },
-  "{n} w\u0004a number of weeks": "{n} ആ",
   "{n} waiting to be let in|{n} waiting to be let in": {
     "one": "{n} പേർ പ്രവേശനത്തിനായി കാത്തിരിക്കുന്നു",
     "other": "{n} പേർ പ്രവേശനത്തിനായി കാത്തിരിക്കുന്നു"
@@ -3185,7 +3162,6 @@
   "✨ Generate New Invite": "✨ പുതിയ ക്ഷണം സൃഷ്‌ടിക്കുക",
   "✨ Highest level reached": "✨ ഏറ്റവും ഉയർന്ന നിലവാരം കൈവരിച്ചു",
   "✨ Your Working Style": "✨ നിങ്ങളുടെ പ്രവർത്തന ശൈലി",
-  "❌ Cancel Hold": "❌ ഹോൾഡ് റദ്ദാക്കുക",
   "⬇️ Export mine": "⬇️ എന്റേത് എക്‌സ്‌പോർട്ട് ചെയ്യുക",
   "⭐ Edit rating for {name} (as {role})": "⭐ {name}-നുള്ള റേറ്റിംഗ് എഡിറ്റ് ചെയ്യുക ({role} ആയി)",
   "⭐ Rate {name} as {role}": "⭐ {name}-നെ {role} ആയി റേറ്റ് ചെയ്യുക",
@@ -3273,10 +3249,6 @@
   "🔒 Send Beans (needs 1 completed trade)": "🔒 പയർ അയക്കുക (1 പൂർത്തിയായ വ്യാപാരം ആവശ്യമാണ്)",
   "🔒 Send Beans (needs positive balance)": "🔒 പയർ അയക്കുക (പോസിറ്റീവ് ബാലൻസ് ആവശ്യമാണ്)",
   "🔒 This community's listings are for its members": "🔒 ഈ കമ്മ്യൂണിറ്റിയുടെ ലിസ്റ്റിംഗുകൾ അതിലെ അംഗങ്ങൾക്കുള്ളതാണ്",
-  "🔒 Trust Hold: {n} Bean|🔒 Trust Hold: {n} Beans": {
-    "one": "🔒 ട്രസ്റ്റ് ഹോൾഡ്: {n} പയർ",
-    "other": "🔒 ട്രസ്റ്റ് ഹോൾഡ്: {n} പയർ"
-  },
   "🔒 You can only send beans you currently hold — direct sends require a positive balance.": "🔒 നിങ്ങളുടെ കൈവശമുള്ള പയർ മാത്രമേ അയയ്ക്കാൻ കഴിയൂ — നേരിട്ടുള്ള അയയ്ക്കലുകൾക്ക് പോസിറ്റീവ് ബാലൻസ് ആവശ്യമാണ്.",
   "🔔 Notification Preferences": "🔔 അറിയിപ്പ് മുൻഗണനകൾ",
   "🖼️ Gallery": "🖼️ ഗാലറി",
@@ -4251,6 +4223,7 @@
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ ഈ സന്ദേശം എൻക്രിപ്റ്റ് ചെയ്തിട്ടില്ല, അതിനാൽ ആരാണ് എഴുതിയതെന്ന് BeanPool-ന് സ്ഥിരീകരിക്കാൻ കഴിയില്ല. ഇത് കാണിക്കുന്നില്ല.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ ഒരു കമ്മ്യൂണിറ്റിയെങ്കിലും ടിക്ക് ചെയ്യുക, അല്ലെങ്കിൽ ഇത് ഇവിടെ തന്നെ നിൽക്കും.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ നിങ്ങൾ ഇത് {date}ന് ഏറ്റെടുത്തു · {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു",
+  "✅ You took this up on {date}": "✅ നിങ്ങൾ ഇത് {date}ന് ഏറ്റെടുത്തു",
   "✏️ Add a title and start time": "✏️ തലക്കെട്ടും ആരംഭ സമയവും ചേർക്കുക",
   "✏️ Fill required fields": "✏️ ആവശ്യമായ ഫീൽഡുകൾ പൂരിപ്പിക്കുക",
   "⭐ Review": "⭐ അവലോകനം",
@@ -4319,7 +4292,6 @@
   "Find a chat": "ഒരു ചാറ്റ് കണ്ടെത്തുക",
   "No chats yet.": "ഇതുവരെ ചാറ്റുകളൊന്നുമില്ല.",
   "Couldn't load your chats. Try again.": "നിങ്ങളുടെ ചാറ്റുകൾ ലോഡ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "ഈ ആവശ്യം നിറവേറ്റുന്നതിന് {credits} ക്രെഡിറ്റുകൾ നേടാൻ നിങ്ങൾ അഭ്യർത്ഥിച്ചിട്ടുണ്ട് (1.5% ഇടപാട് ഫീസ് കഴിഞ്ഞ് {net} നെറ്റ്) {owned}.",
   "Copied": "പകർത്തി",
   "Copy\u0004button: copy a message": "പകർത്തുക",
   "Copy message": "സന്ദേശം പകർത്തുക",
@@ -4433,7 +4405,6 @@
   "Requests, approvals & rejections": "അഭ്യർത്ഥനകൾ, അംഗീകാരങ്ങൾ & നിരസിക്കലുകൾ",
   "Marketplace activity notifications": "മാർക്കറ്റ്‌പ്ലേസ് പ്രവർത്തന അറിയിപ്പുകൾ",
   "Held in Trust & System": "ട്രസ്റ്റിൽ സൂക്ഷിച്ചതും സിസ്റ്റവും",
-  "Credits held in trust, released, or disputed": "ട്രസ്റ്റിൽ സൂക്ഷിച്ചതോ വിട്ടയച്ചതോ തർക്കത്തിലുള്ളതോ ആയ ക്രെഡിറ്റുകൾ",
   "Held in trust and system notifications": "ട്രസ്റ്റിൽ സൂക്ഷിച്ചതും സിസ്റ്റം അറിയിപ്പുകളും",
   "When someone asks to join your community": "ആരെങ്കിലും നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയിൽ ചേരാൻ ആവശ്യപ്പെടുമ്പോൾ",
   "Control which push notifications wake up your device. Changes are saved automatically.": "ഏതൊക്കെ പുഷ് അറിയിപ്പുകൾ ലഭിക്കണമെന്ന് നിയന്ത്രിക്കുക. മാറ്റങ്ങൾ സ്വയമേവ സംരക്ഷിക്കും.",
@@ -4913,8 +4884,6 @@
   "ACTUAL WEIGHT (KILOS)": "യഥാർത്ഥ ഭാരം (കിലോ)",
   "ESTIMATED YEARS": "കണക്കാക്കിയ വർഷങ്ങൾ",
   "WEIGHT (KILOS)": "ഭാരം (കിലോ)",
-  "{n} yr\u0004a number of years": "{n} വ",
-  "{n} kg\u0004a weight in kilos": "{n} കി.ഗ്രാം",
   "{n} year|{n} years": {
     "one": "{n} വർഷം",
     "other": "{n} വർഷം"
@@ -5095,10 +5064,6 @@
   "/ kg\u0004price per kilo": "/കി.ഗ്രാം",
   "For {group} only. Who can see it stays as it is.": "{group}-ന് മാത്രം. ആർക്കൊക്കെ കാണാം എന്നത് മാറ്റമില്ലാതെ തുടരും.",
   "Price unit": "വില യൂണിറ്റ്",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "1.5% ഫീസ്: സഹായിക്കുന്നയാൾക്ക് {amount} പയർ ലഭിക്കും.",
-    "other": "1.5% ഫീസ്: സഹായിക്കുന്നയാൾക്ക് {amount} പയർ ലഭിക്കും."
-  },
   "👥 Your contacts": "👥 നിങ്ങളുടെ കോൺടാക്റ്റുകൾ",
   "👥 Import contacts": "👥 കോൺടാക്റ്റുകൾ ഇറക്കുമതി ചെയ്യുക",
   "👥 Contacts": "👥 കോൺടാക്റ്റുകൾ",
@@ -5118,15 +5083,13 @@
   "Yearly (/yr)": "വർഷംതോറും (/വർഷം)",
   "Per kilo (/kg)": "കിലോയ്ക്ക് (/കി.ഗ്രാം)",
   "Couldn't load more posts.": "കൂടുതൽ പോസ്റ്റുകൾ ലോഡ് ചെയ്യാനായില്ല.",
+  "A neighbour offered to do this. Approve to hold the Beans in trust.": "ഒരു അയൽക്കാരൻ ഇത് ചെയ്യാമെന്ന് പറഞ്ഞു. പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കാൻ അംഗീകരിക്കുക.",
+  "Could not cancel.": "റദ്ദാക്കാനായില്ല.",
   "Update your name & photo": "നിങ്ങളുടെ പേരും ഫോട്ടോയും പുതുക്കുക",
   "Beans only": "പയർ മാത്രം",
   "New members": "പുതിയ അംഗങ്ങൾ",
   "Pricing Guide": "വിലനിർണ്ണയ ഗൈഡ്",
   "Polls": "വോട്ടെടുപ്പുകൾ",
   "Add a post": "പോസ്റ്റ് ചേർക്കുക",
-  "Filters": "ഫിൽട്ടറുകൾ",
-  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "നൽകുന്നയാൾ സമ്മതിക്കുന്നത് വരെ ഒന്നും തടഞ്ഞുവെക്കില്ല. പിന്നെ {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കുന്നു; സാധനം തിരികെ ലഭിച്ചാൽ നൽകുന്നയാൾക്ക് {net} ലഭിക്കും. {rate} മാർക്കറ്റ് ഫീസ് കോമൺസിലേക്ക് പോകുന്നു.",
-    "other": "നൽകുന്നയാൾ സമ്മതിക്കുന്നത് വരെ ഒന്നും തടഞ്ഞുവെക്കില്ല. പിന്നെ {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കുന്നു; സാധനം തിരികെ ലഭിച്ചാൽ നൽകുന്നയാൾക്ക് {net} ലഭിക്കും. {rate} മാർക്കറ്റ് ഫീസ് കോമൺസിലേക്ക് പോകുന്നു."
-  }
+  "Filters": "ഫിൽട്ടറുകൾ"
 }

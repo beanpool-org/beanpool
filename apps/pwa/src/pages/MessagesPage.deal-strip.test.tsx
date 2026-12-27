@@ -101,7 +101,7 @@ describe('Chat deal strip: the seller (payee) sees the deal too', () => {
         expect(within(card).getByText('5 Beans · held in trust')).toBeInTheDocument();
         expect(within(card).queryByRole('button', { name: /Release/ })).toBeNull();
         expect(within(card).queryByRole('button', { name: /Cancel/ })).toBeNull();
-        expect(screen.queryByText('🔒 Trust Hold: 5 Beans')).toBeNull();
+        expect(screen.queryByText('🤝 5 Beans held in trust')).toBeNull();
     });
 
     it('a finished deal I have not rated: Review, and it asks for that deal\'s rating form', async () => {
@@ -144,7 +144,7 @@ describe('Chat deal strip: the payer', () => {
         await openChat();
         const card = within(await strip()).getByRole('group', { name: 'Bread tx-old' });
         fireEvent.click(within(card).getByRole('button', { name: 'Cancel deal' }));
-        expect(said[0]).toBe('Cancel this hold and refund the credits?');
+        expect(said[0]).toBe('Cancel this deal? The Beans held in trust go back to you.');
         await waitFor(() => expect(cancelMarketplaceTransaction).toHaveBeenCalledTimes(1));
         expect(cancelMarketplaceTransaction).toHaveBeenCalledWith('tx-old', 'my-pubkey');
         expect(completeMarketplaceTransaction).not.toHaveBeenCalled();
@@ -164,7 +164,7 @@ describe('Chat deal strip: the payer', () => {
     it('one held deal: the banner carries it (as the phone\'s action bar does) and the strip does not repeat it', async () => {
         mockTxs = [deal('tx-one')];
         await openChat();
-        await screen.findByText('🔒 Trust Hold: 5 Beans');
+        await screen.findByText('🤝 5 Beans held in trust');
         expect(screen.queryByTestId('chat-deal-strip')).toBeNull();
         expect(screen.getAllByRole('button', { name: /Release/ })).toHaveLength(1);
     });
@@ -194,7 +194,7 @@ describe('Chat deal strip: a request on my listing waits for my answer', () => {
         expect(within(card).getByText('Waiting on you: answer')).toBeInTheDocument();
         expect(within(card).queryByText(/escrow/)).toBeNull();
         expect(within(card).queryByText(/Awaiting release/)).toBeNull();
-        expect(screen.queryByText(/Trust Hold/)).toBeNull();
+        expect(screen.queryByText(/🤝 .*held in trust/)).toBeNull();
         // The card's one control is the door to the listing, where Approve and Deny are.
         expect(within(card).getAllByRole('button')).toHaveLength(1);
         fireEvent.click(within(card).getByRole('button', { name: /Bread tx-q/ }));
@@ -259,7 +259,7 @@ describe('Chat deal strip: the pinned block never takes the thread or the compos
             deal('tx-old', { status: 'completed', createdAt: '2026-10-16T00:00:00Z', completedAt: '2026-10-17T00:00:00Z' }),
         ];
         await openChat(onNavigate);
-        await screen.findByText('🔒 Trust Hold: 5 Beans');
+        await screen.findByText('🤝 5 Beans held in trust');
         const card = await screen.findByTestId('chat-deal-tx-old');
         await new Promise(r => setTimeout(r, 50));   // the pinned banner waits for the chat's lines
         expect(screen.queryByTestId('chat-rate-banner')).toBeNull();
@@ -276,7 +276,7 @@ describe('Chat deal strip: the pinned block never takes the thread or the compos
         await openChat();
         const pinned = await screen.findByTestId('chat-pinned');
         expect(within(pinned).getByTestId('chat-deal-strip')).toBeInTheDocument();
-        expect(within(pinned).getByText('🔒 Trust Hold: 5 Beans')).toBeInTheDocument();
+        expect(within(pinned).getByText('🤝 5 Beans held in trust')).toBeInTheDocument();
         // Content-sized when there is room, and the one thing that gives way when there is not.
         expect(pinned).toHaveStyle({ flexGrow: '0', flexShrink: '1', minHeight: '0px', overflowY: 'auto' });
         // The room between the chat's header and its composer: it can shrink to nothing, so whatever is in it can never make the

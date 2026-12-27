@@ -55,15 +55,6 @@
   "1 member. You're first. Invite someone.": "1 सदस्य। आप पहले हैं। किसी को आमंत्रित करें।",
   "1 of {waiting}": "{waiting} में से 1",
   "1 week before": "1 सप्ताह पहले",
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "1.5% शुल्क: पूरा करने वाले को {amount} फली मिलती है।",
-    "other": "1.5% शुल्क: पूरा करने वाले को {amount} फलियाँ मिलती हैं।"
-  },
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "1.5% शुल्क: आपको {amount} फली मिलेगी।",
-    "other": "1.5% शुल्क: आपको {amount} फलियाँ मिलेंगी।"
-  },
-  "1.5% transaction fee funds community projects & solvency.": "1.5% लेन-देन शुल्क सामुदायिक परियोजनाओं और शोधन क्षमता को वित्तपोषित करता है।",
   "100% Community-Owned: All collected fees remain inside the pool for local grants and solvency—never taken for private profit.": "100% समुदाय के स्वामित्व में: एकत्रित सभी शुल्क स्थानीय अनुदान और शोधन क्षमता के लिए पूल के भीतर रहते हैं — निजी लाभ के लिए कभी नहीं लिए जाते।",
   "12 words checked {date}": "12 शब्द {date} को जाँचे गए",
   "1y": "1व",
@@ -96,7 +87,6 @@
   "A leader, a goal, an end date": "एक प्रमुख, एक लक्ष्य, समाप्ति तिथि",
   "A look around the app": "ऐप पर एक नज़र",
   "A member": "एक सदस्य",
-  "A neighbour offered to do this. Approve to hold the Beans safely.": "एक पड़ोसी ने यह करने की पेशकश की। फलियों को सुरक्षित रखने के लिए स्वीकृत करें।",
   "A new post": "एक नई पोस्ट",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a collaborator.": "0 का संकल्प मान्य है: जो व्यक्ति बिना साख गिरवी रखे इसे चलाने में मदद करता है वह भी सहयोगी बन सकता है।",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a keeper.": "0 का संकल्प मान्य है: जो व्यक्ति बिना साख गिरवी रखे इसे चलाने में मदद करता है वह भी व्यवस्थापक बन सकता है।",
@@ -231,7 +221,6 @@
   "Appearance": "दिखावट",
   "Apply — {distance} radius": "लागू करें — {distance} दायरा",
   "Approve": "स्वीकृत करें",
-  "Approve & Hold in Trust": "स्वीकृत करें और ट्रस्ट में रखें",
   "Approve Bid ({amount} 🫘)": "बोली स्वीकृत करें ({amount} 🫘)",
   "Approve and hold in trust": "स्वीकृत करें और सुरक्षित रखें",
   "Approve and release": "स्वीकृत करें और जारी करें",
@@ -360,8 +349,6 @@
   "Cancel this date": "यह तारीख रद्द करें",
   "Cancel this date: {date}": "यह तारीख रद्द करें: {date}",
   "Cancel this event? Everyone will see it as cancelled.": "यह कार्यक्रम रद्द करें? सभी को यह रद्द दिखेगा।",
-  "Cancel this hold and refund the credits?": "इस होल्ड को रद्द करें और क्रेडिट वापस करें?",
-  "Cancel this transaction and return the post to the market?": "यह लेन-देन रद्द करें और पोस्ट को बाज़ार में वापस लाएं?",
   "Cancel {date} and make a one-off on another date?": "{date} को रद्द करें और किसी अन्य तारीख पर एक बार का कार्यक्रम बनाएँ?",
   "Cancel {date}? Everyone going that day is told.": "{date} रद्द करें? उस दिन जाने वाले सभी लोगों को सूचित किया जाएगा।",
   "Cancel, and keep near {town}": "रद्द करें, और {town} के पास ही रखें",
@@ -584,7 +571,6 @@
   "Credit Line": "क्रेडिट सीमा",
   "Credits (🫘 Beans)": "क्रेडिट (🫘 फलियाँ)",
   "Credits transacted through community exchange": "सामुदायिक विनिमय के माध्यम से लेन-देन किए गए क्रेडिट",
-  "Credits will be reserved based on this estimate.": "इस अनुमान के आधार पर क्रेडिट आरक्षित किए जाएंगे।",
   "Crystal": "क्रिस्टल",
   "Current Commons Balance": "साझा पूल का वर्तमान बैलेंस",
   "Customer: {name}": "ग्राहक: {name}",
@@ -725,7 +711,6 @@
   "Failed to approve member": "सदस्य को स्वीकृत करने में विफल",
   "Failed to approve offer. Check your balance.": "ऑफ़र स्वीकृत करने में विफल। अपना बैलेंस जांचें।",
   "Failed to block user. Please try again.": "उपयोगकर्ता को ब्लॉक करने में विफल। कृपया पुनः प्रयास करें।",
-  "Failed to cancel hold.": "होल्ड रद्द करने में विफल।",
   "Failed to cancel request": "अनुरोध रद्द करने में विफल",
   "Failed to cancel transaction": "लेन-देन रद्द करने में विफल",
   "Failed to cancel wind-up": "समापन रद्द करने में विफल",
@@ -823,7 +808,6 @@
   "Formula": "फॉर्मूला",
   "Found a link to your {platform} channel. Would you like to share it to The Pulse?": "आपके {platform} चैनल का एक लिंक मिला। क्या आप इसे द पल्स पर साझा करना चाहते हैं?",
   "Founding": "संस्थापक",
-  "Free to borrow. Nothing is held: the lender says yes first.": "उधार लेने के लिए मुफ़्त। कुछ भी रोका नहीं जाता: पहले उधार देने वाला हाँ कहता है।",
   "Free, a swap, or ask": "मुफ़्त, अदला-बदली, या पूछें",
   "Freeze Credit": "क्रेडिट फ़्रीज़ करें",
   "Friends": "मित्र",
@@ -891,7 +875,6 @@
   "Hide this post from feed?": "क्या इस पोस्ट को फ़ीड से छिपाएँ?",
   "Hide {name}'s 12 words": "{name} के 12 शब्द छिपाएँ",
   "History": "इतिहास",
-  "Hold cancelled and credits refunded.": "होल्ड रद्द कर दिया गया और क्रेडिट वापस कर दिया गया।",
   "Holiday Mode": "हॉलिडे मोड",
   "Home\u0004tab": "होम",
   "Home is full: remove a card to add one.": "होम भर गया है: नया जोड़ने के लिए एक कार्ड हटाएं।",
@@ -1291,7 +1274,6 @@
   "Nothing has come from your phone yet. This code is from {host}. If your phone says it is from a server it doesn't use, open BeanPool at your own community's address, or join {host} on your phone first, then scan again. If your phone shows no digits, update the BeanPool app on it, then scan again.": "आपके फ़ोन से अभी तक कुछ नहीं आया है। यह कोड {host} का है। अगर आपका फ़ोन कहता है कि यह ऐसे सर्वर का है जिसका वह उपयोग नहीं करता, तो अपने समुदाय के पते पर BeanPool खोलें, या पहले अपने फ़ोन पर {host} से जुड़ें, फिर दोबारा स्कैन करें। अगर आपका फ़ोन कोई अंक नहीं दिखाता, तो उस पर BeanPool ऐप अपडेट करें, फिर दोबारा स्कैन करें।",
   "Nothing here yet. Be the first:": "यहाँ अभी कुछ नहीं है। पहले बनें:",
   "Nothing is held until the lender says yes.": "जब तक उधार देने वाला हाँ नहीं कहता, तब तक कुछ भी रोका नहीं जाता।",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "जब तक उधार देने वाला हाँ नहीं कहता, तब तक कुछ भी रोका नहीं जाता। फिर शुल्क एक अस्थायी ट्रस्ट वॉलेट में जाता है, और वस्तु वापस आने पर उधार देने वाले को कॉमन्स पूल के लिए 1.5% लेनदेन शुल्क {owned} घटाकर शुद्ध राशि प्राप्त होती है।",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "अभी किसी का कोई बकाया नहीं है, इसलिए यह फलियों का एक नया हिसाब खोलेगा — इस लिंक के लिए निर्धारित सीमा के भीतर।",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "अभी किसी का कोई बकाया नहीं है, इसलिए यह {n} फली तक का नया हिसाब खोलेगा — इस लिंक के लिए निर्धारित सीमा के भीतर।",
@@ -2517,7 +2499,6 @@
   "You already have an open decision (limit 1 open decision per author).": "आपका एक निर्णय पहले से सक्रिय है (प्रति लेखक अधिकतम 1 सक्रिय निर्णय की सीमा)।",
   "You already have an open decision (limit 1 open per author).": "आपके पास पहले से ही एक खुला निर्णय है (प्रति लेखक अधिकतम 1 खुला)।",
   "You are already a member of this community.": "आप पहले से ही इस समुदाय के सदस्य हैं।",
-  "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).": "आप प्राप्तकर्ता हैं। सहमत शर्तों को पूरा करें, और भुगतानकर्ता आपके क्रेडिट जारी करेगा (आपको 1.5% लेन-देन शुल्क {owned} घटाकर शुद्ध राशि मिलेगी)।",
   "You are the lead convenor of {group}. Hand the lead to someone else first, then you can leave.": "आप {group} के मुख्य संयोजक हैं। पहले नेतृत्व किसी अन्य को सौंपें, फिर आप छोड़ सकते हैं।",
   "You are the lead convenor of {group}. Make one of the observers a member first, then hand the lead to them.": "आप {group} के मुख्य संयोजक हैं। पहले किसी एक पर्यवेक्षक को सदस्य बनाएं, फिर उन्हें नेतृत्व सौंपें।",
   "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
@@ -2931,7 +2912,6 @@
     "one": "{n} क्रेडिट",
     "other": "{n} क्रेडिट"
   },
-  "{n} d\u0004a number of days": "{n} दिन",
   "{n} day ago|{n} days ago": {
     "one": "{n} दिन पहले",
     "other": "{n} दिन पहले"
@@ -2960,7 +2940,6 @@
     "one": "{n} घंटा",
     "other": "{n} घंटे"
   },
-  "{n} hr\u0004a number of hours": "{n} घंटे",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "{n} वस्तु और सेवा मानकीकृत",
     "other": "{n} वस्तुएं और सेवाएं मानकीकृत"
@@ -2973,7 +2952,6 @@
     "one": "{n} सक्रिय प्रस्ताव",
     "other": "{n} सक्रिय प्रस्ताव"
   },
-  "{n} m\u0004a number of months": "{n} महीने",
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "one": "{n} सदस्य मिला (पहले {limit}: इसे सीमित करने के लिए नाम का अधिक हिस्सा टाइप करें)",
     "other": "{n} सदस्य मिले (पहले {limit}: इसे सीमित करने के लिए नाम का अधिक हिस्सा टाइप करें)"
@@ -3040,7 +3018,6 @@
     "one": "{n} वोट",
     "other": "{n} वोट"
   },
-  "{n} w\u0004a number of weeks": "{n} सप्ताह",
   "{n} waiting to be let in|{n} waiting to be let in": {
     "one": "{n} अंदर आने की प्रतीक्षा कर रहा है",
     "other": "{n} अंदर आने की प्रतीक्षा कर रहे हैं"
@@ -3185,7 +3162,6 @@
   "✨ Generate New Invite": "✨ नया आमंत्रण बनाएं",
   "✨ Highest level reached": "✨ उच्चतम स्तर प्राप्त किया",
   "✨ Your Working Style": "✨ आपकी कार्यशैली",
-  "❌ Cancel Hold": "❌ होल्ड रद्द करें",
   "⬇️ Export mine": "⬇️ मेरा निर्यात करें",
   "⭐ Edit rating for {name} (as {role})": "⭐ {name} के लिए रेटिंग संपादित करें ({role} के रूप में)",
   "⭐ Rate {name} as {role}": "⭐ {role} के रूप में {name} को रेटिंग दें",
@@ -3273,10 +3249,6 @@
   "🔒 Send Beans (needs 1 completed trade)": "🔒 फलियाँ भेजें (1 पूर्ण व्यापार आवश्यक)",
   "🔒 Send Beans (needs positive balance)": "🔒 फलियाँ भेजें (सकारात्मक बैलेंस आवश्यक)",
   "🔒 This community's listings are for its members": "🔒 इस समुदाय की लिस्टिंग इसके सदस्यों के लिए हैं",
-  "🔒 Trust Hold: {n} Bean|🔒 Trust Hold: {n} Beans": {
-    "one": "🔒 ट्रस्ट होल्ड: {n} फली",
-    "other": "🔒 ट्रस्ट होल्ड: {n} फलियाँ"
-  },
   "🔒 You can only send beans you currently hold — direct sends require a positive balance.": "🔒 आप केवल वे फलियाँ भेज सकते हैं जो वर्तमान में आपके पास हैं — सीधे भेजने के लिए सकारात्मक बैलेंस आवश्यक है।",
   "🔔 Notification Preferences": "🔔 अधिसूचना प्राथमिकताएं",
   "🖼️ Gallery": "🖼️ गैलरी",
@@ -4251,6 +4223,7 @@
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ यह संदेश एन्क्रिप्टेड नहीं था, इसलिए BeanPool पुष्टि नहीं कर सकता कि इसे किसने लिखा। इसे दिखाया नहीं गया है।",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ कम से कम एक समुदाय पर टिक करें, वरना यह यहीं रहेगा।",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ आपने इसे {date} को लिया · {n} फलियाँ ट्रस्ट में रखी गई हैं",
+  "✅ You took this up on {date}": "✅ आपने इसे {date} को लिया",
   "✏️ Add a title and start time": "✏️ शीर्षक और शुरू होने का समय जोड़ें",
   "✏️ Fill required fields": "✏️ ज़रूरी खाने भरें",
   "⭐ Review": "⭐ समीक्षा",
@@ -4327,7 +4300,6 @@
   "Find a chat": "चैट खोजें",
   "No chats yet.": "अभी कोई चैट नहीं है।",
   "Couldn't load your chats. Try again.": "आपकी चैट लोड नहीं हो सकीं। फिर से कोशिश करें।",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "आपने इस ज़रूरत को पूरा करने के लिए {credits} क्रेडिट (1.5% लेनदेन शुल्क के बाद शुद्ध {net}) {owned} कमाने का अनुरोध किया है।",
   "Copied": "कॉपी किया गया",
   "Copy\u0004button: copy a message": "कॉपी करें",
   "Copy message": "संदेश कॉपी करें",
@@ -4441,7 +4413,6 @@
   "Requests, approvals & rejections": "अनुरोध, स्वीकृतियां और अस्वीकृतियां",
   "Marketplace activity notifications": "मार्केटप्लेस गतिविधि सूचनाएं",
   "Held in Trust & System": "ट्रस्ट और सिस्टम में रखी गई",
-  "Credits held in trust, released, or disputed": "ट्रस्ट में रखे गए, जारी किए गए, या विवादित क्रेडिट",
   "Held in trust and system notifications": "ट्रस्ट और सिस्टम सूचनाएं",
   "When someone asks to join your community": "जब कोई आपके समुदाय से जुड़ने का अनुरोध करे",
   "Control which push notifications wake up your device. Changes are saved automatically.": "नियंत्रित करें कि कौन सी पुश सूचनाएं आपके डिवाइस को सक्रिय करें। परिवर्तन स्वचालित रूप से सहेजे जाते हैं।",
@@ -4921,8 +4892,6 @@
   "ACTUAL WEIGHT (KILOS)": "वास्तविक वज़न (किलो)",
   "ESTIMATED YEARS": "अनुमानित वर्ष",
   "WEIGHT (KILOS)": "वज़न (किलो)",
-  "{n} yr\u0004a number of years": "{n} वर्ष",
-  "{n} kg\u0004a weight in kilos": "{n} किलो",
   "{n} year|{n} years": {
     "one": "{n} वर्ष",
     "other": "{n} वर्ष"
@@ -5103,10 +5072,6 @@
   "/ kg\u0004price per kilo": "/ किलो",
   "For {group} only. Who can see it stays as it is.": "केवल {group} के लिए। इसे कौन देख सकता है, यह वैसा ही रहता है।",
   "Price unit": "कीमत की इकाई",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "1.5% शुल्क: मदद करने वाले को {amount} फली मिलती है।",
-    "other": "1.5% शुल्क: मदद करने वाले को {amount} फलियाँ मिलती हैं।"
-  },
   "👥 Your contacts": "👥 आपके संपर्क",
   "👥 Import contacts": "👥 संपर्क आयात करें",
   "👥 Contacts": "👥 संपर्क",
@@ -5126,15 +5091,13 @@
   "Yearly (/yr)": "प्रति वर्ष (/वर्ष)",
   "Per kilo (/kg)": "प्रति किलो (/किलो)",
   "Couldn't load more posts.": "और पोस्ट लोड नहीं हो सकीं।",
+  "A neighbour offered to do this. Approve to hold the Beans in trust.": "एक पड़ोसी ने यह करने की पेशकश की है। फलियाँ ट्रस्ट में रखने के लिए मंज़ूरी दें।",
+  "Could not cancel.": "रद्द नहीं किया जा सका।",
   "Update your name & photo": "अपना नाम और फ़ोटो बदलें",
   "Beans only": "केवल फलियाँ",
   "New members": "नए सदस्य",
   "Pricing Guide": "मूल्य निर्धारण मार्गदर्शिका",
   "Polls": "पोल",
   "Add a post": "पोस्ट जोड़ें",
-  "Filters": "फ़िल्टर",
-  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "जब तक उधार देने वाला हाँ नहीं कहता, तब तक कुछ भी रोका नहीं जाता। फिर {n} फली सुरक्षित रखी जाती है, और वस्तु वापस आने पर उधार देने वाले को {net} मिलते हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।",
-    "other": "जब तक उधार देने वाला हाँ नहीं कहता, तब तक कुछ भी रोका नहीं जाता। फिर {n} फलियाँ सुरक्षित रखी जाती हैं, और वस्तु वापस आने पर उधार देने वाले को {net} मिलते हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।"
-  }
+  "Filters": "फ़िल्टर"
 }

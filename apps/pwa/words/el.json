@@ -55,15 +55,6 @@
   "1 member. You're first. Invite someone.": "1 μέλος. Είστε το πρώτο. Προσκαλέστε κάποιον.",
   "1 of {waiting}": "1 από {waiting}",
   "1 week before": "1 εβδομάδα πριν",
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "Τέλος 1,5%: Ο ανάδοχος λαμβάνει {amount} φασόλι.",
-    "other": "Τέλος 1,5%: Ο ανάδοχος λαμβάνει {amount} φασόλια."
-  },
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "Τέλος 1,5%: Θα λάβεις {amount} φασόλι.",
-    "other": "Τέλος 1,5%: Θα λάβεις {amount} φασόλια."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "Το τέλος συναλλαγής 1,5% χρηματοδοτεί κοινοτικά έργα και φερεγγυότητα.",
   "100% Community-Owned: All collected fees remain inside the pool for local grants and solvency—never taken for private profit.": "100% Ιδιοκτησία της κοινότητας: Όλα τα τέλη παραμένουν στο κοινό ταμείο για τοπικές επιχορηγήσεις και φερεγγυότητα — δεν χρησιμοποιούνται ποτέ για ιδιωτικό κέρδος.",
   "12 words checked {date}": "Οι 12 λέξεις ελέγχθηκαν στις {date}",
   "1y": "1έτος",
@@ -96,7 +87,6 @@
   "A leader, a goal, an end date": "Ένας επικεφαλής, ένας στόχος, μια ημερομηνία λήξης",
   "A look around the app": "Μια ματιά στην εφαρμογή",
   "A member": "Ένα μέλος",
-  "A neighbour offered to do this. Approve to hold the Beans safely.": "Ένας γείτονας προσφέρθηκε να το κάνει. Εγκρίνετε για να κρατηθούν τα φασόλια με ασφάλεια.",
   "A new post": "Νέα ανάρτηση",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a collaborator.": "Μια δέσμευση 0 είναι έγκυρη: κάποιος που βοηθά στη λειτουργία χωρίς να δεσμεύει κύρος μπορεί παρόλα αυτά να είναι συνεργάτης.",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a keeper.": "Μια δέσμευση 0 είναι έγκυρη: κάποιος που βοηθά στη λειτουργία χωρίς να δεσμεύει κύρος μπορεί παρόλα αυτά να είναι υπεύθυνος.",
@@ -231,7 +221,6 @@
   "Appearance": "Εμφάνιση",
   "Apply — {distance} radius": "Εφαρμογή — ακτίνα {distance}",
   "Approve": "Έγκριση",
-  "Approve & Hold in Trust": "Έγκριση & κράτηση σε καταπίστευμα",
   "Approve Bid ({amount} 🫘)": "Έγκριση προσφοράς ({amount} 🫘)",
   "Approve and hold in trust": "Έγκριση και κράτηση σε καταπίστευμα",
   "Approve and release": "Έγκριση και αποδέσμευση",
@@ -360,8 +349,6 @@
   "Cancel this date": "Ακύρωση αυτής της ημερομηνίας",
   "Cancel this date: {date}": "Ακύρωση αυτής της ημερομηνίας: {date}",
   "Cancel this event? Everyone will see it as cancelled.": "Ακύρωση αυτής της εκδήλωσης; Όλοι θα τη βλέπουν ως ακυρωμένη.",
-  "Cancel this hold and refund the credits?": "Ακύρωση αυτής της κράτησης και επιστροφή των πιστώσεων;",
-  "Cancel this transaction and return the post to the market?": "Ακύρωση αυτής της συναλλαγής και επιστροφή της δημοσίευσης στην αγορά;",
   "Cancel {date} and make a one-off on another date?": "Ακύρωση για τις {date} και δημιουργία εφάπαξ εκδήλωσης σε άλλη ημερομηνία;",
   "Cancel {date}? Everyone going that day is told.": "Ακύρωση για τις {date}; Όσοι έχουν δηλώσει συμμετοχή θα ειδοποιηθούν.",
   "Cancel, and keep near {town}": "Ακύρωση και διατήρηση κοντά σε {town}",
@@ -583,7 +570,6 @@
   "Credit Line": "Πιστωτικό όριο",
   "Credits (🫘 Beans)": "Πιστώσεις (🫘 φασόλια)",
   "Credits transacted through community exchange": "Πιστώσεις που διακινούνται μέσω κοινοτικών συναλλαγών",
-  "Credits will be reserved based on this estimate.": "Οι πιστώσεις θα δεσμευτούν βάσει αυτής της εκτίμησης.",
   "Crystal": "Κρύσταλλο",
   "Current Commons Balance": "Τρέχον υπόλοιπο Κοινών",
   "Customer: {name}": "Πελάτης: {name}",
@@ -724,7 +710,6 @@
   "Failed to approve member": "Αποτυχία έγκρισης μέλους",
   "Failed to approve offer. Check your balance.": "Αποτυχία έγκρισης προσφοράς. Ελέγξτε το υπόλοιπό σας.",
   "Failed to block user. Please try again.": "Αποτυχία αποκλεισμού χρήστη. Δοκιμάστε ξανά.",
-  "Failed to cancel hold.": "Αποτυχία ακύρωσης κράτησης.",
   "Failed to cancel request": "Αποτυχία ακύρωσης αιτήματος",
   "Failed to cancel transaction": "Αποτυχία ακύρωσης συναλλαγής",
   "Failed to cancel wind-up": "Αποτυχία ακύρωσης εκκαθάρισης",
@@ -822,7 +807,6 @@
   "Formula": "Τύπος",
   "Found a link to your {platform} channel. Would you like to share it to The Pulse?": "Βρέθηκε ένας σύνδεσμος για το κανάλι σου στο {platform}. Θέλεις να τον κοινοποιήσεις στον Παλμό;",
   "Founding": "Ιδρυτικά μέλη",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Δωρεάν για δανεισμό. Δεν δεσμεύεται τίποτα: πρώτα συμφωνεί ο δανειστής.",
   "Free, a swap, or ask": "Δωρεάν, ανταλλαγή ή ρωτήστε",
   "Freeze Credit": "Πάγωμα πίστωσης",
   "Friends": "Φίλοι",
@@ -890,7 +874,6 @@
   "Hide this post from feed?": "Απόκρυψη αυτής της ανάρτησης από τη ροή;",
   "Hide {name}'s 12 words": "Απόκρυψη των 12 λέξεων του «{name}»",
   "History": "Ιστορικό",
-  "Hold cancelled and credits refunded.": "Η κράτηση ακυρώθηκε και οι πιστώσεις επιστράφηκαν.",
   "Holiday Mode": "Λειτουργία διακοπών",
   "Home\u0004tab": "Αρχική",
   "Home is full: remove a card to add one.": "Η Αρχική είναι γεμάτη: αφαιρέστε μια κάρτα για να προσθέσετε άλλη.",
@@ -1290,7 +1273,6 @@
   "Nothing has come from your phone yet. This code is from {host}. If your phone says it is from a server it doesn't use, open BeanPool at your own community's address, or join {host} on your phone first, then scan again. If your phone shows no digits, update the BeanPool app on it, then scan again.": "Δεν έχει έρθει τίποτα ακόμη από το τηλέφωνό σας. Αυτός ο κωδικός προέρχεται από τον {host}. Αν το τηλέφωνό σας λέει ότι είναι από διακομιστή που δεν χρησιμοποιεί, ανοίξτε το BeanPool στη διεύθυνση της δικής σας κοινότητας ή εγγραφείτε πρώτα στον {host} από το τηλέφωνό σας και μετά σαρώστε ξανά. Αν το τηλέφωνό σας δεν δείχνει ψηφία, ενημερώστε την εφαρμογή BeanPool σε αυτό και μετά σαρώστε ξανά.",
   "Nothing here yet. Be the first:": "Δεν υπάρχει τίποτα εδώ ακόμα. Γίνετε ο πρώτος:",
   "Nothing is held until the lender says yes.": "Δεν δεσμεύεται τίποτα μέχρι να πει το ναι ο δανειστής.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Δεν δεσμεύεται τίποτα μέχρι να πει το ναι ο δανειστής. Στη συνέχεια, η χρέωση μπαίνει σε ένα προσωρινό πορτοφόλι καταπιστεύματος και μόλις επιστραφεί, ο δανειστής τη λαμβάνει καθαρή μετά από τέλος συναλλαγής 1.5% {owned} για τη χρηματοδότηση του Κοινού Ταμείου.",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "Δεν υπάρχει καμία οφειλή αυτή τη στιγμή, οπότε αυτό θα ανοίξει έναν νέο λογαριασμό φασολιών — εντός του ορίου για αυτή τη σύνδεση.",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "Δεν υπάρχει καμία οφειλή αυτή τη στιγμή, οπότε αυτό θα ανοίξει έναν νέο λογαριασμό έως {n} φασόλι — εντός του ορίου που έχει οριστεί για αυτή τη σύνδεση.",
@@ -2516,7 +2498,6 @@
   "You already have an open decision (limit 1 open decision per author).": "Έχεις ήδη μια ανοιχτή απόφαση (όριο 1 ανοιχτή απόφαση ανά συντάκτη).",
   "You already have an open decision (limit 1 open per author).": "Έχεις ήδη μια ανοιχτή απόφαση (όριο 1 ανοιχτή ανά συντάκτη).",
   "You are already a member of this community.": "Είσαι ήδη μέλος αυτής της κοινότητας.",
-  "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).": "Είστε ο Δικαιούχος. Εκπληρώστε τους όρους ακριβώς όπως συμφωνήθηκε και ο Πληρωτής θα αποδεσμεύσει τις πιστώσεις σας (θα λάβετε το καθαρό ποσό μείον τέλος 1,5% {owned}).",
   "You are the lead convenor of {group}. Hand the lead to someone else first, then you can leave.": "Είσαι ο επικεφαλής συντονιστής της ομάδας {group}. Παράδωσε πρώτα την ηγεσία σε κάποιον άλλον και μετά μπορείς να αποχωρήσεις.",
   "You are the lead convenor of {group}. Make one of the observers a member first, then hand the lead to them.": "Είσαι ο επικεφαλής συντονιστής της ομάδας {group}. Κάνε πρώτα έναν από τους παρατηρητές μέλος και μετά ανάθεσέ του την ηγεσία.",
   "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
@@ -2930,7 +2911,6 @@
     "one": "{n} πίστωση",
     "other": "{n} πιστώσεις"
   },
-  "{n} d\u0004a number of days": "{n} ημ",
   "{n} day ago|{n} days ago": {
     "one": "πριν από {n} ημέρα",
     "other": "πριν από {n} ημέρες"
@@ -2959,7 +2939,6 @@
     "one": "{n} ώρα",
     "other": "{n} ώρες"
   },
-  "{n} hr\u0004a number of hours": "{n} ώρ",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "{n} είδος & υπηρεσία συγκρίθηκαν",
     "other": "{n} είδη & υπηρεσίες συγκρίθηκαν"
@@ -2972,7 +2951,6 @@
     "one": "{n} ενεργή προσφορά",
     "other": "{n} ενεργές προσφορές"
   },
-  "{n} m\u0004a number of months": "{n} μήν",
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "one": "Βρέθηκε {n} μέλος (τα πρώτα {limit}: πληκτρολόγησε περισσότερα γράμματα του ονόματος για περιορισμό)",
     "other": "Βρέθηκαν {n} μέλη (τα πρώτα {limit}: πληκτρολόγησε περισσότερα γράμματα του ονόματος για περιορισμό)"
@@ -3039,7 +3017,6 @@
     "one": "{n} ψήφος",
     "other": "{n} ψήφοι"
   },
-  "{n} w\u0004a number of weeks": "{n} εβδ",
   "{n} waiting to be let in|{n} waiting to be let in": {
     "one": "{n} άτομο περιμένει αποδοχή",
     "other": "{n} άτομα περιμένουν αποδοχή"
@@ -3184,7 +3161,6 @@
   "✨ Generate New Invite": "✨ Δημιουργία νέας πρόσκλησης",
   "✨ Highest level reached": "✨ Επιτεύχθηκε το υψηλότερο επίπεδο",
   "✨ Your Working Style": "✨ Το στυλ εργασίας σας",
-  "❌ Cancel Hold": "❌ Ακύρωση κράτησης",
   "⬇️ Export mine": "⬇️ Εξαγωγή των δικών μου",
   "⭐ Edit rating for {name} (as {role})": "⭐ Επεξεργασία αξιολόγησης για {name} (ως {role})",
   "⭐ Rate {name} as {role}": "⭐ Αξιολογήστε {name} ως {role}",
@@ -3272,10 +3248,6 @@
   "🔒 Send Beans (needs 1 completed trade)": "🔒 Αποστολή φασολιών (απαιτείται 1 ολοκληρωμένη συναλλαγή)",
   "🔒 Send Beans (needs positive balance)": "🔒 Αποστολή φασολιών (απαιτείται θετικό υπόλοιπο)",
   "🔒 This community's listings are for its members": "🔒 Οι καταχωρίσεις αυτής της κοινότητας είναι για τα μέλη της",
-  "🔒 Trust Hold: {n} Bean|🔒 Trust Hold: {n} Beans": {
-    "one": "🔒 Κράτηση καταπιστεύματος: {n} φασόλι",
-    "other": "🔒 Κράτηση καταπιστεύματος: {n} φασόλια"
-  },
   "🔒 You can only send beans you currently hold — direct sends require a positive balance.": "🔒 Μπορείς να στείλεις μόνο φασόλια που κατέχεις αυτή τη στιγμή — οι άμεσες αποστολές απαιτούν θετικό υπόλοιπο.",
   "🔔 Notification Preferences": "🔔 Προτιμήσεις ειδοποιήσεων",
   "🖼️ Gallery": "🖼️ Συλλογή",
@@ -4251,6 +4223,7 @@
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Αυτό το μήνυμα δεν ήταν κρυπτογραφημένο, οπότε το BeanPool δεν μπορεί να επιβεβαιώσει ποιος το έγραψε. Δεν εμφανίζεται.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ Επίλεξε τουλάχιστον μία κοινότητα, αλλιώς μένει εδώ.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ Το ανέλαβες στις {date} · {n} φασόλια σε καταπίστευμα",
+  "✅ You took this up on {date}": "✅ Το ανέλαβες στις {date}",
   "✏️ Add a title and start time": "✏️ Πρόσθεσε τίτλο και ώρα έναρξης",
   "✏️ Fill required fields": "✏️ Συμπλήρωσε τα απαιτούμενα πεδία",
   "⭐ Review": "⭐ Αξιολόγηση",
@@ -4319,7 +4292,6 @@
   "Find a chat": "Βρες μια συνομιλία",
   "No chats yet.": "Δεν υπάρχουν ακόμα συνομιλίες.",
   "Couldn't load your chats. Try again.": "Δεν ήταν δυνατή η φόρτωση των συνομιλιών σου. Δοκίμασε ξανά.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Ζητήσατε να λάβετε {credits} πιστώσεις (καθαρά {net} μετά από τέλος 1.5%) {owned} για την εκπλήρωση αυτής της ζήτησης.",
   "Copied": "Αντιγράφηκε",
   "Copy\u0004button: copy a message": "Αντιγραφή",
   "Copy message": "Αντιγραφή μηνύματος",
@@ -4433,7 +4405,6 @@
   "Requests, approvals & rejections": "Αιτήματα, εγκρίσεις & απορρίψεις",
   "Marketplace activity notifications": "Ειδοποιήσεις δραστηριότητας αγοράς",
   "Held in Trust & System": "Υπό μεσεγγύηση & Σύστημα",
-  "Credits held in trust, released, or disputed": "Πιστώσεις υπό μεσεγγύηση, αποδεσμευμένες ή υπό αμφισβήτηση",
   "Held in trust and system notifications": "Ειδοποιήσεις μεσεγγύησης και συστήματος",
   "When someone asks to join your community": "Όταν κάποιος ζητά να συμμετάσχει στην κοινότητά σου",
   "Control which push notifications wake up your device. Changes are saved automatically.": "Έλεγξε ποιες ειδοποιήσεις push ενεργοποιούν τη συσκευή σου. Οι αλλαγές αποθηκεύονται αυτόματα.",
@@ -4913,8 +4884,6 @@
   "ACTUAL WEIGHT (KILOS)": "ΠΡΑΓΜΑΤΙΚΟ ΒΑΡΟΣ (ΚΙΛΑ)",
   "ESTIMATED YEARS": "ΕΚΤΙΜΩΜΕΝΑ ΕΤΗ",
   "WEIGHT (KILOS)": "ΒΑΡΟΣ (ΚΙΛΑ)",
-  "{n} yr\u0004a number of years": "{n} έτ.",
-  "{n} kg\u0004a weight in kilos": "{n} kg",
   "{n} year|{n} years": {
     "one": "{n} έτος",
     "other": "{n} έτη"
@@ -5095,10 +5064,6 @@
   "/ kg\u0004price per kilo": "/ kg",
   "For {group} only. Who can see it stays as it is.": "Μόνο για {group}. Το ποιος μπορεί να τη δει μένει ως έχει.",
   "Price unit": "Μονάδα τιμής",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "Τέλος 1,5%: Ο βοηθός λαμβάνει {amount} φασόλι.",
-    "other": "Τέλος 1,5%: Ο βοηθός λαμβάνει {amount} φασόλια."
-  },
   "👥 Your contacts": "👥 Οι επαφές σου",
   "👥 Import contacts": "👥 Εισαγωγή επαφών",
   "👥 Contacts": "👥 Επαφές",
@@ -5118,15 +5083,13 @@
   "Yearly (/yr)": "Ετησίως (/έτος)",
   "Per kilo (/kg)": "Ανά κιλό (/kg)",
   "Couldn't load more posts.": "Δεν ήταν δυνατή η φόρτωση περισσότερων αναρτήσεων.",
+  "A neighbour offered to do this. Approve to hold the Beans in trust.": "Ένας γείτονας προσφέρθηκε να το κάνει. Εγκρίνετε για να μπουν τα φασόλια σε καταπίστευμα.",
+  "Could not cancel.": "Δεν ήταν δυνατή η ακύρωση.",
   "Update your name & photo": "Αλλάξτε όνομα και φωτογραφία",
   "Beans only": "Μόνο φασόλια",
   "New members": "Νέα μέλη",
   "Pricing Guide": "Οδηγός τιμολόγησης",
   "Polls": "Δημοσκοπήσεις",
   "Add a post": "Προσθήκη ανάρτησης",
-  "Filters": "Φίλτρα",
-  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "Δεν δεσμεύεται τίποτα μέχρι να πει το ναι ο δανειστής. Τότε {n} φασόλι μπαίνει σε καταπίστευμα και, μόλις επιστραφεί το αντικείμενο, ο δανειστής λαμβάνει {net}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά.",
-    "other": "Δεν δεσμεύεται τίποτα μέχρι να πει το ναι ο δανειστής. Τότε {n} φασόλια μπαίνουν σε καταπίστευμα και, μόλις επιστραφεί το αντικείμενο, ο δανειστής λαμβάνει {net}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά."
-  }
+  "Filters": "Φίλτρα"
 }

@@ -793,7 +793,6 @@
   "Delete": "Xóa",
   "Failed to delete post": "Không xóa được bài đăng",
   "Approved": "Đã chấp thuận",
-  "Funds locked in trust successfully.": "Điểm tín dụng đã được khóa an toàn trong ví uỷ thác.",
   "The chat could not be opened.": "Không thể mở đoạn chat.",
   "Offer declined": "Đã từ chối lời chia sẻ",
   "Your message wasn't sent. It's in the chat, ready to send again.": "Tin nhắn của bạn chưa được gửi. Nó vẫn còn trong khung chat, sẵn sàng để gửi lại.",
@@ -827,25 +826,18 @@
   "CONFIRM ACTUAL UNITS WORKED": "XÁC NHẬN SỐ ĐƠN VỊ LÀM THỰC TẾ",
   "Actual time worked": "Thời gian làm thực tế",
   "e.g. {amount}": "ví dụ: {amount}",
-  "Adjust the final time up or down if the scope changed. The final credits released will be calculated automatically.": "Điều chỉnh tăng hoặc giảm thời gian nếu khối lượng công việc thay đổi. Số tín dụng cuối cùng giải phóng sẽ được tính tự động.",
   "Loading": "Đang tải",
   "Trust transaction details are still loading. Please wait a moment and try again.": "Chi tiết giao dịch uỷ thác vẫn đang được tải. Vui lòng đợi một lát rồi thử lại.",
   "Processing...": "Đang xử lý...",
   "Release Beans": "Giải phóng đậu",
   "✅ Release Beans": "✅ Giải phóng đậu",
   "⏳ Pending Release by {name}": "⏳ Chờ {name} giải phóng tín dụng",
-  "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "Bạn là Bên nhận. Hãy hoàn thành đúng các điều khoản đã thỏa thuận, sau đó đề nghị Bên chi trả giải phóng tín dụng cho bạn. Bạn sẽ nhận số tiền thực sau khi trừ 1.5% phí giao dịch {owned} (giữ lại để cân đối quỹ chung).",
   "(100% community owned)": "(100% sở hữu bởi cộng đồng)",
-  "Note: If this post is still visible here, you have not yet received your credits.": "Lưu ý: Nếu bài đăng này vẫn còn hiển thị ở đây, nghĩa là bạn chưa nhận được tín dụng.",
   "💬 Message {name}": "💬 Nhắn tin cho {name}",
   "Cancels the transaction and returns the post to the market": "Hủy giao dịch và đưa bài đăng trở lại chợ",
-  "Cancel Transaction": "Hủy giao dịch",
-  "Return post to the market?": "Đưa bài đăng trở lại chợ?",
   "No": "Không",
-  "Yes, Cancel": "Có, Hủy",
   "Already Updated": "Đã được cập nhật",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "Giao dịch này đã được hủy hoặc hoàn tất trên một thiết bị khác. Bảng tin của bạn sẽ tự động làm mới.",
-  "❌ Cancel Trust Hold": "❌ Hủy giữ uỷ thác",
   "✅ Deal Completed": "✅ Giao dịch đã hoàn tất",
   "This deal has concluded successfully and credits have been processed on the Ledger.": "Giao dịch này đã kết thúc thành công và tín dụng đã được xử lý trên Sổ cái.",
   "✏️ Edit Post": "✏️ Chỉnh sửa bài đăng",
@@ -870,20 +862,12 @@
   "Activating…": "Đang kích hoạt…",
   "▶️ Activate Offer": "▶️ Kích hoạt lại bài chia sẻ",
   "Deal Established": "Giao dịch đã được thiết lập",
-  "You have committed {credits} credits ({hours} hours) to a Trust Wallet for this offer.": "Bạn đã gửi {credits} tín dụng ({hours} giờ) vào Ví uỷ thác cho bài chia sẻ này.",
-  "You have committed {credits} credits to a Trust Wallet for this offer.": "Bạn đã gửi {credits} tín dụng vào Ví uỷ thác cho bài chia sẻ này.",
-  "You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Bạn đã đề nghị nhận {credits} tín dụng ({hours} giờ) (thực nhận {net} sau 1.5% phí giao dịch) {owned} khi hoàn thành nhu cầu này.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Bạn đã đề nghị nhận {credits} tín dụng (thực nhận {net} sau 1.5% phí giao dịch) {owned} khi hoàn thành nhu cầu này.",
   "Withdrawing...": "Đang rút yêu cầu...",
   "Withdraw Request": "Rút lại đề nghị",
   "Accept this Offer?": "Chấp nhận Chia sẻ này?",
-  "🔒 Trust Wallet Protocol": "🔒 Giao thức Ví uỷ thác",
-  "By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Bằng cách tiếp tục, bạn gửi {credits} tín dụng vào Ví uỷ thác tạm thời. Khi hoàn tất, bên cung cấp sẽ nhận tín dụng sau khi trừ 1.5% phí giao dịch {owned} để đóng góp vào Quỹ chung.",
-  "By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Bằng cách tiếp tục, bạn gửi tín dụng đã được ủy quyền vào Ví uỷ thác tạm thời. Khi hoàn tất, bên cung cấp sẽ nhận tín dụng sau khi trừ 1.5% phí giao dịch {owned} để đóng góp vào Quỹ chung.",
   "TRUST COMMITMENT (HOURS)": "CAM KẾT UỶ THÁC (GIỜ)",
   "Trust commitment in hours": "Cam kết uỷ thác theo giờ",
   "Hours": "Giờ",
-  "Credits will be required upon approval.": "Cần có tín dụng khi được chấp thuận.",
   "This post was already accepted or modified elsewhere. Refreshing your screen...": "Bài đăng này đã được chấp nhận hoặc thay đổi ở nơi khác. Đang làm mới màn hình...",
   "Confirm": "Xác nhận",
   "Finish your profile first": "Hãy hoàn thiện hồ sơ của bạn trước",
@@ -900,7 +884,6 @@
   "Offered to fulfill": "Đã đề nghị giúp đỡ",
   "💬 Message": "💬 Nhắn tin",
   "Deny": "Từ chối",
-  "Approve & Commit": "Chấp thuận & Gửi uỷ thác",
   "★ Edit rating for {name}": "★ Sửa đánh giá cho {name}",
   "★ Rate {name}": "★ Đánh giá {name}",
   "Rate {n} star|Rate {n} stars": {
@@ -1295,9 +1278,7 @@
   "Release {n} Bean to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
     "other": "Giải phóng {n} đậu cho bên cung cấp? Thao tác này là quyết định cuối cùng."
   },
-  "Cancel Deal": "Hủy giao dịch",
   "Could not cancel.": "Không thể hủy.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "Xem bài đăng",
   "Notice\u0004alert title": "Thông báo",
   "Transaction details not found locally. Please try viewing the post.": "Không tìm thấy chi tiết giao dịch trên máy. Vui lòng thử xem bài đăng.",
@@ -1514,7 +1495,6 @@
   "Beans held in trust.": "Đậu được giữ uỷ thác.",
   "Payment of Beans released to you.": "Khoản thanh toán bằng đậu đã được giải phóng cho bạn.",
   "Payment of Beans released to the provider.": "Khoản thanh toán bằng đậu đã được giải phóng cho bên cung cấp.",
-  "Trust hold cancelled and funds refunded.": "Lệnh giữ uỷ thác đã bị hủy và tiền đã được hoàn lại.",
   "🔒 This message couldn't be verified, so it isn't shown.": "🔒 Tin nhắn này không thể xác minh, nên không được hiển thị.",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Tin nhắn này không được mã hóa, nên BeanPool không thể xác nhận người viết. Tin nhắn không được hiển thị.",
   "Shown out of the order it was written in.": "Hiển thị không theo thứ tự lúc viết.",
@@ -1833,7 +1813,6 @@
   "Requests, approvals & rejections": "Yêu cầu, phê duyệt & từ chối",
   "Marketplace activity notifications": "Thông báo hoạt động thị trường",
   "Held in Trust & System": "Ký quỹ & Hệ thống",
-  "Credits held in trust, released, or disputed": "Tín dụng ký quỹ, được giải phóng hoặc tranh chấp",
   "Held in trust and system notifications": "Thông báo ký quỹ và hệ thống",
   "Event reminders": "Nhắc nhở sự kiện",
   "Before an event you are going to, or interested in, starts": "Trước khi sự kiện bạn tham gia hoặc quan tâm bắt đầu",
@@ -4519,13 +4498,6 @@
   "Price": "Giá",
   "FREE": "MIỄN PHÍ",
   "Not sure what to charge? View the Community Pricing Guide": "Chưa chắc về giá? Xem Hướng dẫn định giá cộng đồng",
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "other": "Phí 1.5%: Bạn sẽ nhận được {amount} đậu."
-  },
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "other": "Phí 1.5%: Người thực hiện nhận được {amount} đậu."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "Phí giao dịch 1.5% gây quỹ cho dự án cộng đồng & quỹ bảo đảm.",
   "Learn more ⓘ": "Tìm hiểu thêm ⓘ",
   "🔁 Repeatable — keep listing active for ongoing bookings": "🔁 Lặp lại — giữ tin hoạt động cho các lượt đặt tiếp theo",
   "💸 Cash also needed — for fuel or materials": "💸 Cần thêm tiền mặt — cho nhiên liệu hoặc vật liệu",
@@ -5100,7 +5072,6 @@
   "Books: how it's going": "Sổ sách: tình hình diễn ra",
   "Fee": "Phí",
   "Free": "Miễn phí",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Mượn miễn phí. Không có khoản nào bị giữ: người cho mượn đồng ý trước.",
   "Go on": "Tiếp tục",
   "Go on to post": "Tiếp tục để đăng",
   "Go straight in and add what you keep.": "Vào thẳng và thêm những gì bạn lưu giữ.",
@@ -5118,7 +5089,6 @@
   "No thanks": "Không, cảm ơn",
   "No tools here yet. They come with updates of the app.": "Chưa có công cụ nào ở đây. Chúng sẽ đến cùng các bản cập nhật ứng dụng.",
   "Nothing is held until the lender says yes.": "Không có khoản nào bị giữ cho đến khi người cho mượn đồng ý.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Không có khoản nào bị giữ cho đến khi người cho mượn đồng ý. Sau đó khoản phí sẽ được chuyển vào Ví uỷ thác tạm thời, và khi món đồ được trả lại, người cho mượn sẽ nhận được số tiền sau khi trừ 1.5% phí giao dịch {owned} để đóng góp vào Quỹ chung.",
   "Notifications are off for BeanPool on this phone, so reminders can't show.": "Thông báo đang tắt cho BeanPool trên điện thoại này, nên lời nhắc không thể hiển thị.",
   "Open {tool}": "Mở {tool}",
   "Options for {tool}": "Tùy chọn cho {tool}",
@@ -5144,24 +5114,6 @@
   "Update": "Cập nhật",
   "Update BeanPool to use it. Your version is shown at the foot of Settings.": "Hãy cập nhật BeanPool để sử dụng. Phiên bản của bạn được hiển thị ở cuối phần Cài đặt.",
   "You have an unfinished post on the map. Going on replaces it.": "Bạn có một bài đăng chưa hoàn thành trên bản đồ. Tiếp tục sẽ thay thế bài đăng đó.",
-  "You have committed {credits} credits ({n} day) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} days) to a Trust Wallet for this offer.": {
-    "other": "Bạn đã gửi {credits} tín dụng ({n} ngày) vào Ví uỷ thác cho bài chia sẻ này."
-  },
-  "You have committed {credits} credits ({n} month) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} months) to a Trust Wallet for this offer.": {
-    "other": "Bạn đã gửi {credits} tín dụng ({n} tháng) vào Ví uỷ thác cho bài chia sẻ này."
-  },
-  "You have committed {credits} credits ({n} week) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} weeks) to a Trust Wallet for this offer.": {
-    "other": "Bạn đã gửi {credits} tín dụng ({n} tuần) vào Ví uỷ thác cho bài chia sẻ này."
-  },
-  "You have requested to earn {credits} credits ({n} day) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "Bạn đã đề nghị nhận {credits} tín dụng ({n} ngày) (thực nhận {net} sau 1.5% phí giao dịch) {owned} khi hoàn thành nhu cầu này."
-  },
-  "You have requested to earn {credits} credits ({n} month) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "Bạn đã đề nghị nhận {credits} tín dụng ({n} tháng) (thực nhận {net} sau 1.5% phí giao dịch) {owned} khi hoàn thành nhu cầu này."
-  },
-  "You have requested to earn {credits} credits ({n} week) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "Bạn đã đề nghị nhận {credits} tín dụng ({n} tuần) (thực nhận {net} sau 1.5% phí giao dịch) {owned} khi hoàn thành nhu cầu này."
-  },
   "Your community asks for a profile photo before you post.": "Cộng đồng của bạn yêu cầu ảnh hồ sơ trước khi bạn đăng bài.",
   "Your community's server can't keep a copy yet, so for now it stays on this phone only.": "Máy chủ của cộng đồng bạn chưa thể lưu bản sao, nên lúc này dữ liệu chỉ ở trên điện thoại này.",
   "for {n} day|for {n} days": {
@@ -5384,11 +5336,6 @@
   "The purpose statement is what the community judges the project or enterprise against.": "Tuyên bố mục đích là cơ sở để cộng đồng đánh giá dự án hoặc doanh nghiệp.",
   "Newest from elsewhere": "Mới nhất từ nơi khác",
   "{amount} · held in trust": "{amount} · đang ký quỹ",
-  "Cancel Hold": "Hủy ký quỹ",
-  "Are you sure you want to cancel this hold? The Beans held in trust will be refunded.": "Bạn có chắc chắn muốn hủy khoản ký quỹ này không? Tín dụng sẽ được hoàn lại.",
-  "The hold has been cancelled and the Beans refunded.": "Khoản ký quỹ đã bị hủy và tín dụng đã được hoàn lại.",
-  "Could not cancel the hold.": "Không thể hủy ký quỹ.",
-  "Cancel this deal? The Beans held in trust will be refunded.": "Hủy giao dịch này? Khoản ký quỹ sẽ được hoàn lại.",
   "When a trade cannot be agreed upon, community administrators provide transparent dispute arbitration for deals held in trust and stalled over 7 days.": "Khi giao dịch không đạt được đồng thuận, quản trị viên cộng đồng sẽ tiến hành phân xử minh bạch cho các khoản ký quỹ bị đình trệ quá 7 ngày.",
   "**Release to Seller:** Disburses the Beans held in trust to the seller (with standard community fee).": "**Giải phóng cho Người bán:** Chuyển tín dụng ký quỹ cho người bán (kèm phí cộng đồng tiêu chuẩn).",
   "**Refund to Buyer:** Returns 100% of the Beans held in trust back to the buyer (fee-exempt).": "**Hoàn tiền cho Người mua:** Hoàn lại 100% tín dụng ký quỹ cho người mua (miễn phí).",
@@ -5535,7 +5482,6 @@
   "Add {tool} to Your tools": "Thêm {tool} vào Công cụ của bạn",
   "After this, no copy this phone knows of can bring your account back. Only your 12 words can, so write them down first.": "Sau bước này, không bản sao nào mà điện thoại này biết có thể khôi phục tài khoản của bạn. Chỉ 12 từ của bạn mới làm được, nên hãy viết chúng ra trước.",
   "After this, no copy this phone knows of can bring your account back. Unless you have your 12 words written down, losing this phone loses your account: an admin can only move your Beans and name to a new key.": "Sau bước này, không bản sao nào mà điện thoại này biết có thể khôi phục tài khoản của bạn. Nếu bạn chưa viết 12 từ của mình ra, mất điện thoại này là mất tài khoản: quản trị viên chỉ có thể chuyển số Đậu và tên của bạn sang một khóa mới.",
-  "Alerts for trust events (credits locked, released, cancelled)": "Cảnh báo về các sự kiện ủy thác (tín dụng bị khóa, được giải phóng, bị hủy)",
   "All crops": "Tất cả cây trồng",
   "All deals": "Tất cả giao dịch",
   "All deals, in the Market": "Tất cả giao dịch, trong Chợ",
@@ -6204,6 +6150,7 @@
   "…more\u0004shows the rest of a long message": "…xem thêm",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Khi Đậu bị tắt, bạn không thể hoàn tất một giao dịch ở đây, nên bạn không thể đề xuất. Quản trị viên máy chủ thì có thể.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ Bạn đã nhận việc này vào {date} · {n} Đậu đang giữ ủy thác",
+  "✅ You took this up on {date}": "✅ Bạn đã nhận việc này vào {date}",
   "👥 Your community's admins": "👥 Các quản trị viên của cộng đồng bạn",
   "💻 Scan from a browser": "💻 Quét từ trình duyệt",
   "📋 Copy": "📋 Sao chép",
@@ -6866,9 +6813,6 @@
   "A code to sign a computer in": "Mã để đăng nhập trên máy tính",
   "That code signs a computer in to your community's Settings. For owners, admins and moderators: open Settings → Manage this community from a computer (Moderate, for a moderator) and scan it there.": "Mã này dùng để đăng nhập một máy tính vào Cài đặt của cộng đồng bạn. Dành cho chủ sở hữu, quản trị viên và người kiểm duyệt: hãy mở Cài đặt → Quản lý cộng đồng này từ máy tính (Kiểm duyệt, đối với người kiểm duyệt) và quét mã ở đó.",
   "Open Manage from a computer": "Mở Quản lý từ máy tính",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "other": "Phí 1.5%: người giúp đỡ nhận {amount} đậu."
-  },
   "{n} partner|{n} partners": {
     "other": "{n} đối tác"
   },
@@ -7113,18 +7057,6 @@
   "{n} kilo|{n} kilos": {
     "other": "{n} ký"
   },
-  "You have committed {credits} credits ({n} year) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} years) to a Trust Wallet for this offer.": {
-    "other": "Bạn đã gửi {credits} tín dụng ({n} năm) vào Ví uỷ thác cho bài chia sẻ này."
-  },
-  "You have committed {credits} credits ({n} kilo) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} kilos) to a Trust Wallet for this offer.": {
-    "other": "Bạn đã gửi {credits} tín dụng ({n} ký) vào Ví uỷ thác cho bài chia sẻ này."
-  },
-  "You have requested to earn {credits} credits ({n} year) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "Bạn đã đề nghị nhận {credits} tín dụng ({n} năm) (thực nhận {net} sau 1.5% phí giao dịch) {owned} khi hoàn thành nhu cầu này."
-  },
-  "You have requested to earn {credits} credits ({n} kilo) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "Bạn đã đề nghị nhận {credits} tín dụng ({n} ký) (thực nhận {net} sau 1.5% phí giao dịch) {owned} khi hoàn thành nhu cầu này."
-  },
   "CONFIRM ACTUAL YEARS WORKED": "XÁC NHẬN SỐ NĂM LÀM THỰC TẾ",
   "CONFIRM ACTUAL WEIGHT (KILOS)": "XÁC NHẬN KHỐI LƯỢNG THỰC TẾ (KG)",
   "TRUST COMMITMENT (UNITS)": "CAM KẾT UỶ THÁC (ĐƠN VỊ)",
@@ -7184,6 +7116,7 @@
   "Couldn't load more posts.": "Không thể tải thêm bài đăng.",
   "Phone or email": "Điện thoại hoặc email",
   "🔍 Search": "🔍 Tìm kiếm",
+  "Adjust the final time up or down if the scope changed. The Beans released are worked out from it.": "Tăng hoặc giảm thời gian cuối nếu phạm vi thay đổi. Số đậu được giải phóng tính theo đó.",
   "Update your name & photo": "Cập nhật tên và ảnh",
   "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "Để gỡ bỏ BeanPool hoàn toàn khỏi điện thoại này, hãy chuyển đổi, sau đó dùng Cài đặt → {signOut}.",
   "Manage Blocked Members": "Quản lý thành viên bị chặn",

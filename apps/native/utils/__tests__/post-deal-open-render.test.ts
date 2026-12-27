@@ -254,7 +254,7 @@ describe('a deal already under way on the listing (deal_open)', () => {
         // The payer's deal panel (S1's words, both apps): shown in place of Accept.
         expect(host.textContent).toContain("Release the Beans when it's done.");
         expect(host.textContent).toContain('✅ Release Beans');
-        expect(host.textContent).toContain('❌ Cancel Trust Hold');
+        expect(host.textContent).toContain('Cancel deal');
         expect(host.textContent).not.toContain('🤝 Accept Offer');
     });
 
@@ -271,7 +271,7 @@ describe('a deal already under way on the listing (deal_open)', () => {
 
         await syncLands(STALL_DEAL);
         expect(host.textContent).toContain('⏳ Pending Release by Kofi');
-        expect(host.textContent).toContain('❌ Cancel Trust Hold');
+        expect(host.textContent).toContain('Cancel deal');
         expect(host.textContent).not.toContain('✋ I can do this');
     });
 
@@ -301,12 +301,12 @@ describe('"I can do this" on a Need (cold start N4)', () => {
         });
     };
 
-    it('a priced Need: the heading, the amount, the name and the steps, and neither the fee nor the Trust Wallet box', async () => {
+    it('a priced Need: the heading, the amount, the name and the steps, and neither the fee nor the held-in-trust box', async () => {
         await open(STALL, untouched);
         await press('✋ I can do this');
         expect(host.textContent).toContain('I can do this');
         expect(sentence()).toBe("You'd do it for 20 Beans. Kofi agrees, you do it, Kofi confirms, and the Beans are yours.");
-        expect(host.textContent).not.toMatch(/Offer to Fulfill|1\.5%|Trust Wallet Protocol|Commons Pool/);
+        expect(host.textContent).not.toMatch(/Offer to Fulfill|1\.5%|Held in trust|the Commons/);
         expect(Array.from(host.querySelectorAll('button')).map((b) => b.textContent)).toEqual(expect.arrayContaining(['Cancel', 'Confirm']));
     });
 
@@ -347,11 +347,11 @@ describe('"I can do this" on a Need (cold start N4)', () => {
         expect(sentence()).toBe("You'd do it for 20 Beans. The person who asked agrees, you do it, they confirm, and the Beans are yours.");
     });
 
-    it('an Offer keeps its own confirmation, Trust Wallet box and all', async () => {
+    it('an Offer keeps its own confirmation, held-in-trust box and all', async () => {
         await open(COURSE, untouched);
         await press('🤝 Accept Offer');
         expect(host.textContent).toContain('Accept this Offer?');
-        expect(host.textContent).toContain('🔒 Trust Wallet Protocol');
+        expect(host.textContent).toContain('🤝 Held in trust');
         expect(sentence()).toBeNull();
         expect(host.textContent).not.toContain('I can do this');
     });

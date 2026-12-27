@@ -55,15 +55,6 @@
   "1 member. You're first. Invite someone.": "1 জন সদস্য। আপনি প্রথম। কাউকে আমন্ত্রণ জানান।",
   "1 of {waiting}": "{waiting}টির মধ্যে ১টি",
   "1 week before": "১ সপ্তাহ আগে",
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "১.৫% ফি: পূরণকারী {amount} শিম পাবেন।",
-    "other": "১.৫% ফি: পূরণকারী {amount} শিম পাবেন।"
-  },
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "১.৫% ফি: আপনি {amount} শিম পাবেন।",
-    "other": "১.৫% ফি: আপনি {amount} শিম পাবেন।"
-  },
-  "1.5% transaction fee funds community projects & solvency.": "১.৫% লেনদেন ফি কমিউনিটি প্রকল্প ও আর্থিক স্থিতিশীলতায় অর্থ দেয়।",
   "100% Community-Owned: All collected fees remain inside the pool for local grants and solvency—never taken for private profit.": "১০০% কমিউনিটির মালিকানাধীন: সংগৃহীত সমস্ত ফি স্থানীয় অনুদান এবং সলভেন্সির জন্য পুলের ভেতরেই থাকে—কখনোই ব্যক্তিগত লাভের জন্য নেওয়া হয় না।",
   "12 words checked {date}": "১২টি শব্দ {date} তারিখে পরীক্ষা করা হয়েছে",
   "1y": "১ বছর",
@@ -96,7 +87,6 @@
   "A leader, a goal, an end date": "একজন নেতা, একটি লক্ষ্য, একটি সমাপ্তির তারিখ",
   "A look around the app": "অ্যাপটির এক ঝলক",
   "A member": "একজন সদস্য",
-  "A neighbour offered to do this. Approve to hold the Beans safely.": "একজন প্রতিবেশী এটি করার প্রস্তাব দিয়েছেন। শিম নিরাপদে ধরে রাখতে অনুমোদন করুন।",
   "A new post": "একটি নতুন পোস্ট",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a collaborator.": "0 প্রতিশ্রুতি বৈধ: স্ট্যান্ডিং প্রতিশ্রুতি না দিয়েও এটি পরিচালনায় সাহায্যকারী কেউ সহযোগী হতে পারেন।",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a keeper.": "0 প্রতিশ্রুতি বৈধ: স্ট্যান্ডিং প্রতিশ্রুতি না দিয়েও এটি পরিচালনায় সাহায্যকারী কেউ কিপার হতে পারেন।",
@@ -231,7 +221,6 @@
   "Appearance": "চেহারা",
   "Apply — {distance} radius": "প্রয়োগ করুন — {distance} ব্যাসার্ধ",
   "Approve": "অনুমোদন করুন",
-  "Approve & Hold in Trust": "অনুমোদন করুন ও ট্রাস্টে রাখুন",
   "Approve Bid ({amount} 🫘)": "দরপ্রস্তাব অনুমোদন করুন ({amount} 🫘)",
   "Approve and hold in trust": "অনুমোদন করুন এবং আমানতে রাখুন",
   "Approve and release": "অনুমোদন করুন এবং ছেড়ে দিন",
@@ -360,8 +349,6 @@
   "Cancel this date": "এই তারিখটি বাতিল করুন",
   "Cancel this date: {date}": "এই তারিখটি বাতিল করুন: {date}",
   "Cancel this event? Everyone will see it as cancelled.": "এই ইভেন্টটি বাতিল করবেন? সবাই এটি বাতিল হিসেবে দেখবে।",
-  "Cancel this hold and refund the credits?": "এই হোল্ড বাতিল করে ক্রেডিট ফেরত দেবেন?",
-  "Cancel this transaction and return the post to the market?": "এই লেনদেনটি বাতিল করে পোস্টটি বাজারে ফেরত পাঠাবেন?",
   "Cancel {date} and make a one-off on another date?": "{date} বাতিল করে অন্য তারিখে এককালীন ইভেন্ট তৈরি করবেন?",
   "Cancel {date}? Everyone going that day is told.": "{date} কি বাতিল করবেন? যাঁরা সেদিন যাচ্ছেন তাঁদের সবাইকে জানানো হবে।",
   "Cancel, and keep near {town}": "বাতিল করুন, আর {town}-এর কাছেই রাখুন",
@@ -584,7 +571,6 @@
   "Credit Line": "ক্রেডিট লাইন",
   "Credits (🫘 Beans)": "ক্রেডিট (🫘 শিম)",
   "Credits transacted through community exchange": "কমিউনিটি বিনিময়ের মাধ্যমে লেনদেন করা ক্রেডিট",
-  "Credits will be reserved based on this estimate.": "এই অনুমানের ওপর ভিত্তি করে ক্রেডিট সংরক্ষিত থাকবে।",
   "Crystal": "স্ফটিক",
   "Current Commons Balance": "যৌথ তহবিলের বর্তমান ব্যালেন্স",
   "Customer: {name}": "গ্রাহক: {name}",
@@ -725,7 +711,6 @@
   "Failed to approve member": "সদস্য অনুমোদন করতে ব্যর্থ হয়েছে",
   "Failed to approve offer. Check your balance.": "প্রস্তাব অনুমোদন করা যায়নি। ব্যালেন্স পরীক্ষা করুন।",
   "Failed to block user. Please try again.": "ব্যবহারকারীকে ব্লক করতে ব্যর্থ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
-  "Failed to cancel hold.": "হোল্ড বাতিল করা যায়নি।",
   "Failed to cancel request": "অনুরোধ বাতিল করা যায়নি",
   "Failed to cancel transaction": "লেনদেন বাতিল করা যায়নি",
   "Failed to cancel wind-up": "গুটিয়ে নেওয়া বাতিল করতে ব্যর্থ হয়েছে",
@@ -823,7 +808,6 @@
   "Formula": "সূত্র",
   "Found a link to your {platform} channel. Would you like to share it to The Pulse?": "আপনার {platform} চ্যানেলের একটি লিংক পাওয়া গেছে। আপনি কি এটি দ্য পালসে শেয়ার করতে চান?",
   "Founding": "প্রতিষ্ঠাতা",
-  "Free to borrow. Nothing is held: the lender says yes first.": "ধার নেওয়া বিনামূল্যে। কিছুই আটকে রাখা হয় না: ধারদাতা প্রথমে সম্মতি দেন।",
   "Free, a swap, or ask": "বিনামূল্যে, অদলবদল, বা জিজ্ঞাসা করুন",
   "Freeze Credit": "ক্রেডিট ফ্রিজ করুন",
   "Friends": "বন্ধুরা",
@@ -891,7 +875,6 @@
   "Hide this post from feed?": "ফিড থেকে এই পোস্টটি লুকাবেন?",
   "Hide {name}'s 12 words": "{name}-এর 12 শব্দ লুকান",
   "History": "ইতিহাস",
-  "Hold cancelled and credits refunded.": "হোল্ড বাতিল হয়েছে এবং ক্রেডিট ফেরত দেওয়া হয়েছে।",
   "Holiday Mode": "ছুটির মোড",
   "Home\u0004tab": "হোম",
   "Home is full: remove a card to add one.": "হোম পূর্ণ: একটি যোগ করতে একটি কার্ড সরান।",
@@ -1291,7 +1274,6 @@
   "Nothing has come from your phone yet. This code is from {host}. If your phone says it is from a server it doesn't use, open BeanPool at your own community's address, or join {host} on your phone first, then scan again. If your phone shows no digits, update the BeanPool app on it, then scan again.": "আপনার ফোন থেকে এখনও কিছু আসেনি। এই কোডটি {host} থেকে। যদি আপনার ফোন বলে এটি এমন সার্ভারের যা সে ব্যবহার করে না, তাহলে আপনার নিজের কমিউনিটির ঠিকানায় BeanPool খুলুন, অথবা আগে আপনার ফোনে {host}-এ যোগ দিন, তারপর আবার স্ক্যান করুন। যদি আপনার ফোনে কোনো সংখ্যা না দেখায়, তাহলে ফোনের BeanPool অ্যাপটি আপডেট করুন, তারপর আবার স্ক্যান করুন।",
   "Nothing here yet. Be the first:": "এখানে এখনও কিছু নেই। প্রথম হন:",
   "Nothing is held until the lender says yes.": "ধারদাতা সম্মতি না দেওয়া পর্যন্ত কিছুই আটকে রাখা হয় না।",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "ধারদাতা সম্মতি না দেওয়া পর্যন্ত কিছুই আটকে রাখা হয় না। তারপর ফি একটি অস্থায়ী আস্থার ওয়ালেটে যায়, এবং এটি ফেরত আসার পর ধারদাতা যৌথ তহবিলের জন্য 1.5% লেনদেন ফি {owned} বাদ দিয়ে তা পাবেন।",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "বর্তমানে কারও কাছে কিছু পাওনা নেই, তাই এটি শিমের একটি নতুন হিসাব খুলবে — যা এই লিঙ্কের জন্য নির্ধারিত সীমার মধ্যে।",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "বর্তমানে কারও কাছে কিছু পাওনা নেই, তাই এটি সর্বোচ্চ {n}টি শিমের একটি নতুন হিসাব খুলবে — যা এই লিঙ্কের জন্য নির্ধারিত সীমার মধ্যে।",
@@ -2517,7 +2499,6 @@
   "You already have an open decision (limit 1 open decision per author).": "আপনার ইতোমধ্যে একটি সক্রিয় সিদ্ধান্ত রয়েছে (লেখক প্রতি সর্বোচ্চ ১টি উন্মুক্ত সিদ্ধান্ত)।",
   "You already have an open decision (limit 1 open per author).": "আপনার ইতিমধ্যে একটি উন্মুক্ত সিদ্ধান্ত রয়েছে (লেখক প্রতি ১টি উন্মুক্তের সীমা)।",
   "You are already a member of this community.": "আপনি ইতিমধ্যে এই কমিউনিটির সদস্য।",
-  "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).": "আপনি প্রাপক। সম্মত শর্তাবলী যথাযথভাবে পূরণ করুন এবং প্রদানকারী আপনার ক্রেডিট রিলিজ করবেন (আপনি ১.৫% লেনদেন ফি {owned} বাদ দিয়ে মোট পরিমাণ পাবেন)।",
   "You are the lead convenor of {group}. Hand the lead to someone else first, then you can leave.": "আপনি {group}-এর প্রধান সমন্বয়কারী। প্রথমে অন্য কাউকে নেতৃত্ব হস্তান্তর করুন, তারপর আপনি চলে যেতে পারেন।",
   "You are the lead convenor of {group}. Make one of the observers a member first, then hand the lead to them.": "আপনি {group}-এর প্রধান আহ্বায়ক। প্রথমে পর্যবেক্ষকদের একজনকে সদস্য করুন, তারপর তাঁর হাতে নেতৃত্ব তুলে দিন।",
   "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
@@ -2931,7 +2912,6 @@
     "one": "{n}টি ক্রেডিট",
     "other": "{n}টি ক্রেডিট"
   },
-  "{n} d\u0004a number of days": "{n} দিন",
   "{n} day ago|{n} days ago": {
     "one": "{n} দিন আগে",
     "other": "{n} দিন আগে"
@@ -2960,7 +2940,6 @@
     "one": "{n} ঘণ্টা",
     "other": "{n} ঘণ্টা"
   },
-  "{n} hr\u0004a number of hours": "{n} ঘণ্টা",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "{n}টি আইটেম ও সেবা মানদণ্ড করা হয়েছে",
     "other": "{n}টি আইটেম ও সেবা মানদণ্ড করা হয়েছে"
@@ -2973,7 +2952,6 @@
     "one": "{n}টি সক্রিয় প্রস্তাব",
     "other": "{n}টি সক্রিয় প্রস্তাব"
   },
-  "{n} m\u0004a number of months": "{n} মাস",
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "one": "{n} জন সদস্য পাওয়া গেছে (প্রথম {limit} জন: নির্দিষ্ট করতে নামের আরও অক্ষর লিখুন)",
     "other": "{n} জন সদস্য পাওয়া গেছে (প্রথম {limit} জন: নির্দিষ্ট করতে নামের আরও অক্ষর লিখুন)"
@@ -3040,7 +3018,6 @@
     "one": "{n}টি ভোট",
     "other": "{n}টি ভোট"
   },
-  "{n} w\u0004a number of weeks": "{n} সপ্তাহ",
   "{n} waiting to be let in|{n} waiting to be let in": {
     "one": "{n} জন প্রবেশের অপেক্ষায়",
     "other": "{n} জন প্রবেশের অপেক্ষায়"
@@ -3185,7 +3162,6 @@
   "✨ Generate New Invite": "✨ নতুন আমন্ত্রণ তৈরি করুন",
   "✨ Highest level reached": "✨ সর্বোচ্চ স্তরে পৌঁছেছেন",
   "✨ Your Working Style": "✨ আপনার কাজের ধরন",
-  "❌ Cancel Hold": "❌ হোল্ড বাতিল করুন",
   "⬇️ Export mine": "⬇️ আমারগুলো রপ্তানি করুন",
   "⭐ Edit rating for {name} (as {role})": "⭐ {name}-এর রেটিং সম্পাদনা করুন ({role} হিসেবে)",
   "⭐ Rate {name} as {role}": "⭐ {role} হিসেবে {name}-কে রেটিং দিন",
@@ -3273,10 +3249,6 @@
   "🔒 Send Beans (needs 1 completed trade)": "🔒 শিম পাঠান (১টি সম্পন্ন লেনদেন প্রয়োজন)",
   "🔒 Send Beans (needs positive balance)": "🔒 শিম পাঠান (ধনাত্মক ব্যালেন্স প্রয়োজন)",
   "🔒 This community's listings are for its members": "🔒 এই কমিউনিটির তালিকাগুলো এর সদস্যদের জন্য",
-  "🔒 Trust Hold: {n} Bean|🔒 Trust Hold: {n} Beans": {
-    "one": "🔒 ট্রাস্ট হোল্ড: {n}টি শিম",
-    "other": "🔒 ট্রাস্ট হোল্ড: {n}টি শিম"
-  },
   "🔒 You can only send beans you currently hold — direct sends require a positive balance.": "🔒 আপনি বর্তমানে যে শিমগুলো ধারণ করছেন কেবল সেগুলোই পাঠাতে পারেন — সরাসরি পাঠানোর জন্য ধনাত্মক ব্যালেন্স প্রয়োজন।",
   "🔔 Notification Preferences": "🔔 বিজ্ঞপ্তি পছন্দসমূহ",
   "🖼️ Gallery": "🖼️ গ্যালারি",
@@ -4251,6 +4223,7 @@
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ এই বার্তা এনক্রিপ্ট করা ছিল না, তাই কে লিখেছেন তা BeanPool নিশ্চিত করতে পারে না। এটি দেখানো হচ্ছে না।",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ কমপক্ষে একটি কমিউনিটিতে টিক দিন, নইলে এটি এখানেই থাকবে।",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ আপনি {date} তারিখে এটি নিয়েছেন · {n}টি শিম আস্থায় রাখা আছে",
+  "✅ You took this up on {date}": "✅ আপনি {date} তারিখে এটি নিয়েছেন",
   "✏️ Add a title and start time": "✏️ একটি শিরোনাম ও শুরুর সময় যোগ করুন",
   "✏️ Fill required fields": "✏️ প্রয়োজনীয় ঘরগুলো পূরণ করুন",
   "⭐ Review": "⭐ পর্যালোচনা",
@@ -4327,7 +4300,6 @@
   "Find a chat": "একটি আলাপ খুঁজুন",
   "No chats yet.": "এখনও কোনো আলাপ নেই।",
   "Couldn't load your chats. Try again.": "আপনার আলাপগুলো লোড করা যায়নি। আবার চেষ্টা করুন।",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "এই প্রয়োজন মেটানোর জন্য আপনি {credits} ক্রেডিট (১.৫% লেনদেন ফি বাদ দিয়ে নেট {net}) {owned} উপার্জনের অনুরোধ করেছেন।",
   "Copied": "কপি করা হয়েছে",
   "Copy\u0004button: copy a message": "কপি করুন",
   "Copy message": "বার্তা কপি করুন",
@@ -4441,7 +4413,6 @@
   "Requests, approvals & rejections": "অনুরোধ, অনুমোদন এবং প্রত্যাখ্যান",
   "Marketplace activity notifications": "মার্কেটপ্লেস কার্যকলাপের বিজ্ঞপ্তি",
   "Held in Trust & System": "আস্থায় সংরক্ষিত এবং সিস্টেম",
-  "Credits held in trust, released, or disputed": "আস্থায় সংরক্ষিত, অবমুক্ত করা, বা বিতর্কিত ক্রেডিট",
   "Held in trust and system notifications": "আস্থায় সংরক্ষিত এবং সিস্টেমের বিজ্ঞপ্তি",
   "When someone asks to join your community": "কেউ আপনার কমিউনিটিতে যোগ দিতে চাইলে",
   "Control which push notifications wake up your device. Changes are saved automatically.": "কোন পুশ বিজ্ঞপ্তিগুলি আপনার ডিভাইসকে সক্রিয় করবে তা নিয়ন্ত্রণ করুন। পরিবর্তনগুলি স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়।",
@@ -4921,8 +4892,6 @@
   "ACTUAL WEIGHT (KILOS)": "প্রকৃত ওজন (কেজি)",
   "ESTIMATED YEARS": "আনুমানিক বছর",
   "WEIGHT (KILOS)": "ওজন (কেজি)",
-  "{n} yr\u0004a number of years": "{n} বছর",
-  "{n} kg\u0004a weight in kilos": "{n} কেজি",
   "{n} year|{n} years": {
     "one": "{n} বছর",
     "other": "{n} বছর"
@@ -5103,10 +5072,6 @@
   "/ kg\u0004price per kilo": "/ কেজি",
   "For {group} only. Who can see it stays as it is.": "কেবল {group}-এর জন্য। কারা এটি দেখতে পাবেন তা আগের মতোই থাকে।",
   "Price unit": "দামের একক",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "1.5% ফি: সাহায্যকারী {amount} শিম পাবেন।",
-    "other": "1.5% ফি: সাহায্যকারী {amount} শিম পাবেন।"
-  },
   "👥 Your contacts": "👥 আপনার পরিচিতি",
   "👥 Import contacts": "👥 পরিচিতি আমদানি করুন",
   "👥 Contacts": "👥 পরিচিতি",
@@ -5126,15 +5091,13 @@
   "Yearly (/yr)": "বার্ষিক (/বছর)",
   "Per kilo (/kg)": "প্রতি কেজি (/কেজি)",
   "Couldn't load more posts.": "আরও পোস্ট লোড করা যায়নি।",
+  "A neighbour offered to do this. Approve to hold the Beans in trust.": "একজন প্রতিবেশী এটি করতে চেয়েছেন। শিম আস্থায় রাখতে অনুমোদন দিন।",
+  "Could not cancel.": "বাতিল করা যায়নি।",
   "Update your name & photo": "আপনার নাম ও ছবি আপডেট করুন",
   "Beans only": "শুধু শিম",
   "New members": "নতুন সদস্য",
   "Pricing Guide": "মূল্য নির্দেশিকা",
   "Polls": "ভোট",
   "Add a post": "পোস্ট যোগ করুন",
-  "Filters": "ফিল্টার",
-  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "ধারদাতা হ্যাঁ না বলা পর্যন্ত কিছুই আটকে রাখা হয় না। তারপর {n}টি শিম আমানতে রাখা হয়, আর জিনিস ফেরত এলে ধারদাতা পান {net}। {rate} বাজার ফি কমনসে যায়।",
-    "other": "ধারদাতা হ্যাঁ না বলা পর্যন্ত কিছুই আটকে রাখা হয় না। তারপর {n}টি শিম আমানতে রাখা হয়, আর জিনিস ফেরত এলে ধারদাতা পান {net}। {rate} বাজার ফি কমনসে যায়।"
-  }
+  "Filters": "ফিল্টার"
 }

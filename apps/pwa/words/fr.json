@@ -55,15 +55,6 @@
   "1 member. You're first. Invite someone.": "1 membre. Vous ouvrez la voie. Invitez quelqu'un.",
   "1 of {waiting}": "1 sur {waiting}",
   "1 week before": "1 semaine avant",
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "Frais de 1,5 % : la personne qui réalise reçoit {amount} haricot.",
-    "other": "Frais de 1,5 % : la personne qui réalise reçoit {amount} haricots."
-  },
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "Frais de 1,5 % : vous recevrez {amount} haricot.",
-    "other": "Frais de 1,5 % : vous recevrez {amount} haricots."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "Les frais de transaction de 1,5 % financent les projets de la communauté et sa solvabilité.",
   "100% Community-Owned: All collected fees remain inside the pool for local grants and solvency—never taken for private profit.": "100 % propriété de la communauté : tous les frais perçus restent dans le fonds pour les subventions locales et la solvabilité — jamais prélevés pour un profit privé.",
   "12 words checked {date}": "12 mots vérifiés le {date}",
   "1y": "1 an",
@@ -96,7 +87,6 @@
   "A leader, a goal, an end date": "Un responsable, un objectif, une date de fin",
   "A look around the app": "Un tour d'horizon de l'application",
   "A member": "Un membre",
-  "A neighbour offered to do this. Approve to hold the Beans safely.": "Un voisin a proposé de s'en charger. Approuvez pour retenir les haricots en toute sécurité.",
   "A new post": "Une nouvelle publication",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a collaborator.": "Une promesse de 0 est valide : quelqu'un qui aide sans engager de réputation peut tout de même être collaborateur.",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a keeper.": "Une promesse de 0 est valide : quelqu'un qui aide sans engager de réputation peut tout de même être gestionnaire.",
@@ -231,7 +221,6 @@
   "Appearance": "Apparence",
   "Apply — {distance} radius": "Appliquer — rayon de {distance}",
   "Approve": "Approuver",
-  "Approve & Hold in Trust": "Approuver et retenir en fiducie",
   "Approve Bid ({amount} 🫘)": "Valider l'offre ({amount} 🫘)",
   "Approve and hold in trust": "Approuver et retenir en fiducie",
   "Approve and release": "Approuver et débloquer",
@@ -360,8 +349,6 @@
   "Cancel this date": "Annuler cette date",
   "Cancel this date: {date}": "Annuler cette date : {date}",
   "Cancel this event? Everyone will see it as cancelled.": "Annuler cet événement ? Tout le monde le verra comme annulé.",
-  "Cancel this hold and refund the credits?": "Annuler cette retenue et rembourser les crédits ?",
-  "Cancel this transaction and return the post to the market?": "Annuler cette transaction et replacer l'annonce sur le marché ?",
   "Cancel {date} and make a one-off on another date?": "Annuler le {date} et créer une session ponctuelle à une autre date ?",
   "Cancel {date}? Everyone going that day is told.": "Annuler le {date} ? Tous les participants prévus ce jour-là seront informés.",
   "Cancel, and keep near {town}": "Annuler et rester près de {town}",
@@ -584,7 +571,6 @@
   "Credit Line": "Ligne de crédit",
   "Credits (🫘 Beans)": "Crédits (🫘 haricots)",
   "Credits transacted through community exchange": "Crédits échangés au sein de la communauté",
-  "Credits will be reserved based on this estimate.": "Les crédits seront réservés selon cette estimation.",
   "Crystal": "Cristal",
   "Current Commons Balance": "Solde actuel des Communs",
   "Customer: {name}": "Client : {name}",
@@ -725,7 +711,6 @@
   "Failed to approve member": "Impossible d'approuver le membre",
   "Failed to approve offer. Check your balance.": "Impossible d'approuver l'offre. Vérifiez votre solde.",
   "Failed to block user. Please try again.": "Impossible de bloquer l'utilisateur. Veuillez réessayer.",
-  "Failed to cancel hold.": "Impossible d'annuler la retenue.",
   "Failed to cancel request": "Impossible d'annuler la demande",
   "Failed to cancel transaction": "Impossible d'annuler la transaction",
   "Failed to cancel wind-up": "Échec de l'annulation de la clôture",
@@ -823,7 +808,6 @@
   "Formula": "Formule",
   "Found a link to your {platform} channel. Would you like to share it to The Pulse?": "Un lien vers votre canal {platform} a été trouvé. Souhaitez-vous le partager sur Le Pouls ?",
   "Founding": "Fondateurs",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Gratuit à l'emprunt. Rien n'est retenu : la personne qui prête doit d'abord accepter.",
   "Free, a swap, or ask": "Gratuit, échange ou à convenir",
   "Freeze Credit": "Geler le crédit",
   "Friends": "Amis",
@@ -891,7 +875,6 @@
   "Hide this post from feed?": "Masquer cette publication du fil ?",
   "Hide {name}'s 12 words": "Masquer les 12 mots de {name}",
   "History": "Historique",
-  "Hold cancelled and credits refunded.": "Retenue annulée et crédits remboursés.",
   "Holiday Mode": "Mode vacances",
   "Home\u0004tab": "Accueil",
   "Home is full: remove a card to add one.": "L'Accueil est plein : retirez une carte pour en ajouter une.",
@@ -1291,7 +1274,6 @@
   "Nothing has come from your phone yet. This code is from {host}. If your phone says it is from a server it doesn't use, open BeanPool at your own community's address, or join {host} on your phone first, then scan again. If your phone shows no digits, update the BeanPool app on it, then scan again.": "Rien n'est encore arrivé de votre téléphone. Ce code provient de {host}. Si votre téléphone indique qu'il provient d'un serveur qu'il n'utilise pas, ouvrez BeanPool à l'adresse de votre propre communauté, ou rejoignez d'abord {host} sur votre téléphone, puis scannez à nouveau. Si votre téléphone n'affiche aucun chiffre, mettez à jour l'appli BeanPool dessus, puis scannez à nouveau.",
   "Nothing here yet. Be the first:": "Rien ici pour le moment. Soyez le premier :",
   "Nothing is held until the lender says yes.": "Rien n'est retenu tant que la personne qui prête n'a pas accepté.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Rien n'est retenu tant que la personne qui prête n'a pas accepté. Les frais sont ensuite placés dans un Portefeuille de confiance temporaire, et une fois l'objet rendu, la personne qui prête les reçoit nets déduits des frais de transaction de 1,5 % {owned} pour financer le Fonds des Communs.",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "Rien n'est dû de part et d'autre pour l'instant, cela ouvrirait donc une nouvelle ardoise de haricots, dans la limite du plafond fixé pour ce lien.",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "Rien n'est dû de part et d'autre pour l'instant, cela ouvrirait donc une nouvelle ardoise allant jusqu'à {n} haricot, dans la limite du plafond fixé pour ce lien.",
@@ -2517,7 +2499,6 @@
   "You already have an open decision (limit 1 open decision per author).": "Vous avez déjà une décision en cours (limite de 1 décision en cours par auteur).",
   "You already have an open decision (limit 1 open per author).": "Vous avez déjà une décision en cours (limite de 1 décision ouverte par auteur).",
   "You are already a member of this community.": "Vous êtes déjà membre de cette communauté.",
-  "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).": "Vous êtes le prestataire. Remplissez les conditions convenues et le payeur libérera vos crédits (vous recevrez le montant net déduction faite des frais de 1,5 % {owned}).",
   "You are the lead convenor of {group}. Hand the lead to someone else first, then you can leave.": "Vous êtes le coordinateur principal de {group}. Transmettez d'abord la coordination principale à quelqu'un d'autre avant de pouvoir quitter le groupe.",
   "You are the lead convenor of {group}. Make one of the observers a member first, then hand the lead to them.": "Vous êtes le coordinateur principal de {group}. Faites d'abord d'un des observateurs un membre, puis confiez-lui la coordination.",
   "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
@@ -2931,7 +2912,6 @@
     "one": "{n} crédit",
     "other": "{n} crédits"
   },
-  "{n} d\u0004a number of days": "{n} j",
   "{n} day ago|{n} days ago": {
     "one": "il y a {n} jour",
     "other": "il y a {n} jours"
@@ -2960,7 +2940,6 @@
     "one": "{n} heure",
     "other": "{n} heures"
   },
-  "{n} hr\u0004a number of hours": "{n} h",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "{n} article et service de référence",
     "other": "{n} articles et services de référence"
@@ -2973,7 +2952,6 @@
     "one": "{n} offre active",
     "other": "{n} offres actives"
   },
-  "{n} m\u0004a number of months": "{n} m",
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "one": "{n} membre trouvé (les {limit} premiers : tapez plus de lettres du nom pour affiner)",
     "other": "{n} membres trouvés (les {limit} premiers : tapez plus de lettres du nom pour affiner)"
@@ -3040,7 +3018,6 @@
     "one": "{n} vote",
     "other": "{n} votes"
   },
-  "{n} w\u0004a number of weeks": "{n} sem",
   "{n} waiting to be let in|{n} waiting to be let in": {
     "one": "{n} personne en attente d'acceptation",
     "other": "{n} personnes en attente d'acceptation"
@@ -3185,7 +3162,6 @@
   "✨ Generate New Invite": "✨ Créer une nouvelle invitation",
   "✨ Highest level reached": "✨ Niveau le plus élevé atteint",
   "✨ Your Working Style": "✨ Votre style de travail",
-  "❌ Cancel Hold": "❌ Annuler la rétention",
   "⬇️ Export mine": "⬇️ Exporter les miennes",
   "⭐ Edit rating for {name} (as {role})": "⭐ Modifier l'évaluation de {name} (en tant que {role})",
   "⭐ Rate {name} as {role}": "⭐ Évaluer {name} en tant que {role}",
@@ -3273,10 +3249,6 @@
   "🔒 Send Beans (needs 1 completed trade)": "🔒 Envoyer des haricots (nécessite 1 échange réalisé)",
   "🔒 Send Beans (needs positive balance)": "🔒 Envoyer des haricots (nécessite un solde positif)",
   "🔒 This community's listings are for its members": "🔒 Les annonces de cette communauté sont réservées à ses membres",
-  "🔒 Trust Hold: {n} Bean|🔒 Trust Hold: {n} Beans": {
-    "one": "🔒 Dépôt en fiducie : {n} haricot",
-    "other": "🔒 Dépôt en fiducie : {n} haricots"
-  },
   "🔒 You can only send beans you currently hold — direct sends require a positive balance.": "🔒 Vous ne pouvez envoyer que les haricots que vous détenez — les envois directs nécessitent un solde positif.",
   "🔔 Notification Preferences": "🔔 Préférences de notification",
   "🖼️ Gallery": "🖼️ Galerie",
@@ -4251,6 +4223,7 @@
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Ce message n’était pas chiffré, donc BeanPool ne peut pas confirmer qui l’a écrit. Il n’est pas affiché.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ Cochez au moins une communauté, sinon cela reste ici.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ Vous avez accepté ceci le {date} · {n} haricots retenus en fiducie",
+  "✅ You took this up on {date}": "✅ Vous avez accepté ceci le {date}",
   "✏️ Add a title and start time": "✏️ Ajoutez un titre et une heure de début",
   "✏️ Fill required fields": "✏️ Remplissez les champs obligatoires",
   "⭐ Review": "⭐ Avis",
@@ -4319,7 +4292,6 @@
   "Find a chat": "Trouver un chat",
   "No chats yet.": "Aucun chat pour l'instant.",
   "Couldn't load your chats. Try again.": "Impossible de charger vos chats. Réessayez.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Vous avez demandé à gagner {credits} crédits ({net} nets après frais de transaction de 1,5 % {owned}) pour cette demande.",
   "Copied": "Copié",
   "Copy\u0004button: copy a message": "Copier",
   "Copy message": "Copier le message",
@@ -4433,7 +4405,6 @@
   "Requests, approvals & rejections": "Demandes, validations et refus",
   "Marketplace activity notifications": "Notifications d'activité du marché",
   "Held in Trust & System": "En fiducie et système",
-  "Credits held in trust, released, or disputed": "Crédits en fiducie, libérés ou contestés",
   "Held in trust and system notifications": "Notifications de fiducie et système",
   "When someone asks to join your community": "Quand quelqu'un demande à rejoindre votre communauté",
   "Control which push notifications wake up your device. Changes are saved automatically.": "Contrôlez quelles notifications push réveillent votre appareil. Les modifications sont enregistrées automatiquement.",
@@ -4951,10 +4922,6 @@
   "Tap a photo to choose what its card shows.": "Touchez une photo pour choisir ce que montre sa carte.",
   "/ Yr\u0004price per year": "/ an",
   "/ kg\u0004price per kilo": "/ kg",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "Frais de 1,5 % : la personne qui aide reçoit {amount} haricot.",
-    "other": "Frais de 1,5 % : la personne qui aide reçoit {amount} haricots."
-  },
   "👥 Your contacts": "👥 Vos contacts",
   "👥 Import contacts": "👥 Importer des contacts",
   "Your contacts are back: {n} person.|Your contacts are back: {n} people.": {
@@ -5036,8 +5003,6 @@
   "ACTUAL YEARS WORKED": "ANNÉES RÉELLES TRAVAILLÉES",
   "ACTUAL WEIGHT (KILOS)": "POIDS RÉEL (KILOS)",
   "ESTIMATED YEARS": "ANNÉES ESTIMÉES",
-  "{n} yr\u0004a number of years": "{n} an",
-  "{n} kg\u0004a weight in kilos": "{n} kg",
   "Enter units worked for \"{title}\":": "Saisissez les unités travaillées pour « {title} » :",
   "Enter units worked for \"deal\":": "Saisissez les unités travaillées pour l’accord :",
   "Enter days worked for \"{title}\":": "Saisissez les jours travaillés pour « {title} » :",
@@ -5120,15 +5085,13 @@
   "Yearly (/yr)": "Par an (/an)",
   "Per kilo (/kg)": "Au kilo (/kg)",
   "Couldn't load more posts.": "Impossible de charger plus de publications.",
+  "A neighbour offered to do this. Approve to hold the Beans in trust.": "Un voisin a proposé de le faire. Approuvez pour garder les haricots en fiducie.",
+  "Could not cancel.": "Impossible d'annuler.",
   "Update your name & photo": "Modifiez votre nom et votre photo",
   "Beans only": "Haricots uniquement",
   "New members": "Nouveaux membres",
   "Pricing Guide": "Guide des prix",
   "Polls": "Sondages",
   "Add a post": "Ajouter une annonce",
-  "Filters": "Filtres",
-  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "Rien n'est retenu tant que la personne qui prête n'a pas accepté. Ensuite, {n} haricot est retenu en fiducie et, une fois l'objet rendu, la personne qui prête reçoit {net}. Les frais de marché de {rate} vont aux Communs.",
-    "other": "Rien n'est retenu tant que la personne qui prête n'a pas accepté. Ensuite, {n} haricots sont retenus en fiducie et, une fois l'objet rendu, la personne qui prête reçoit {net}. Les frais de marché de {rate} vont aux Communs."
-  }
+  "Filters": "Filtres"
 }

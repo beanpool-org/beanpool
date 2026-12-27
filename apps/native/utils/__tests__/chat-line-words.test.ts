@@ -78,8 +78,9 @@ describe('every sentence the key and line code writes is in the table', () => {
         expect(db).toContain('`${beansStr} held in trust.`');
         expect(db).toContain('`Payment of ${beansStr} released to you.`');
         expect(db).toContain('`Payment of ${beansStr} released to the provider.`');
-        expect(db).toContain('`Trust hold cancelled and funds refunded.`');
-        for (const s of ['5 Beans held in trust.', 'Beans held in trust.', 'Payment of 12.5 Beans released to you.', 'Payment of Beans released to the provider.', 'Trust hold cancelled and funds refunded.']) {
+        // A cancelled deal's line is drawn from its data (core dealChatLine), already in the member's language: not matched back.
+        expect(db).toContain("return dealChatLine('ESCROW_CANCELLED', meta, myPubkey) as string;");
+        for (const s of ['5 Beans held in trust.', 'Beans held in trust.', 'Payment of 12.5 Beans released to you.', 'Payment of Beans released to the provider.']) {
             expect(known(s), s).toBe(true);
         }
         expect(db).toContain("`From your community's admins: ${lastView.text}`");

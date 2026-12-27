@@ -269,7 +269,7 @@ describe("a listing's page in the pseudo-locale: every word on it came through t
         expect(bracketed()).toBeGreaterThan(10);
         expect(bypassing(), 'the page').toEqual([]);
         await press('🤝 Accept Offer');
-        expect(host.textContent).toContain(pseudoLocalise('🔒 Trust Wallet Protocol'));
+        expect(host.textContent).toContain(pseudoLocalise('🤝 Held in trust'));
         expect(bypassing(), 'the confirmation').toEqual([]);
         await press('Report Post');
         expect(host.textContent).toContain(pseudoLocalise('SELECT REPORT REASON'));
@@ -318,7 +318,7 @@ describe("a listing's page in the pseudo-locale: every word on it came through t
         const line = host.querySelector('[data-testid="need-answer-line"]')?.textContent ?? '';
         expect(line).toBe(pseudoLocalise("You'd do it for {price}. {name} agrees, you do it, {name} confirms, and the Beans are yours.")
             .replace('{price}', pseudoLocalise('{n} Beans').replace('{n}', '20')).split('{name}').join(KOFI.callsign));
-        expect(host.textContent).not.toContain(pseudoLocalise('🔒 Trust Wallet Protocol'));
+        expect(host.textContent).not.toContain(pseudoLocalise('🤝 Held in trust'));
         expect(bypassing(), 'the confirmation').toEqual([]);
     });
 
@@ -339,7 +339,7 @@ describe("a listing's page in the pseudo-locale: every word on it came through t
         net.calls.length = 0;
         await open({ ...LENT, id: 'p-lent-fee', price_c: 800 });
         await press('📦 Ask to borrow');
-        expect(host.textContent).toContain(pseudoLocalise('Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.').split('{owned}')[0]);
+        expect(host.textContent).toContain(pseudoLocalise('Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.').split('{name}')[0]);
         expect(bypassing(), 'the priced ask').toEqual([]);
         await press('Confirm');
         expect(net.calls).toContain('db.requestMarketplacePost');
@@ -461,7 +461,7 @@ describe("a listing's page in the pseudo-locale: every word on it came through t
         root = createRoot(host);
         await open(OTHER_FIXED_NEED, 'en', { all: (sql) => (sql.includes("status='requested'") ? MY_FIXED_NEED_REQUEST : []) });
         expect(host.textContent).toContain('Deal Established');
-        expect(host.textContent).toContain('You have requested to earn 20 credits (19.70 net after 1.5% transaction fee)');
+        expect(host.textContent).toContain('You asked for 20 Beans. After the 1.5% market fee you get 19.70 Beans.');
         expect(host.textContent).not.toContain('hours');
     });
 
@@ -474,7 +474,7 @@ describe("a listing's page in the pseudo-locale: every word on it came through t
         await press('✅ Release Beans');
         expect(host.textContent).toContain(pseudoLocalise('CONFIRM ACTUAL HOURS WORKED'));
         expect(bypassing(), 'release').toEqual([]);
-        await press('❌ Cancel Trust Hold');
+        await press('Cancel deal');
         expect(bypassing(), 'the cancel question').toEqual([]);
     });
 
@@ -512,7 +512,7 @@ describe("a listing's page in the pseudo-locale: every word on it came through t
 
     it('a deal held in trust: the one paid', async () => {
         await open(MINE_HELD, 'xx', { first: (sql) => (sql.includes('marketplace_transactions') ? MINE_HELD_TX : null) }, 'tx-mine');
-        expect(host.textContent).toContain(pseudoLocalise('Note: If this post is still visible here, you have not yet received your credits.'));
+        expect(host.textContent).toContain(pseudoLocalise('If this post still shows here, you have not had your Beans yet.'));
         expect(bypassing()).toEqual([]);
     });
 
@@ -661,16 +661,20 @@ describe("the listing's chips in Greek: the type in the words' capitals, the cat
 });
 
 describe('the page at 320 dp with 1.3× text: the fixed-width words shrink to fit rather than being cut', () => {
-    it('Back grows to 120 dp and then shrinks; Deny and Approve & Commit stay one line, shrinking', async () => {
+    it('Back grows to 120 dp and then shrinks; Deny stays one line, shrinking; Approve and hold in trust wraps, never cut', async () => {
         await open(NEED, 'xx', { all: (sql) => (sql.includes("status='requested'") ? REQUESTS : []) });
         const back = Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.includes(pseudoLocalise('Back')))!;
         expect(back.getAttribute('data-max-width')).toBe('120');
-        for (const word of ['Back', 'Deny', 'Approve & Commit']) {
+        for (const word of ['Back', 'Deny']) {
             const label = Array.from(host.querySelectorAll('span[data-shrinks]')).find((s) => s.textContent === pseudoLocalise(word));
             expect(label, word).toBeTruthy();
             expect(label!.getAttribute('data-lines')).toBe('1');
             expect(Number(label!.getAttribute('data-min-scale'))).toBeLessThanOrEqual(0.7);
         }
+        // One line shrunk to 0.7 cut this label in most languages (deciding review of #3512, finding 4): it takes the lines it needs.
+        const approve = Array.from(host.querySelectorAll('span')).filter((s) => s.textContent === pseudoLocalise('Approve and hold in trust')).pop();
+        expect(approve).toBeTruthy();
+        for (const cuts of ['data-lines', 'data-shrinks', 'data-min-scale']) expect(approve!.hasAttribute(cuts), cuts).toBe(false);
     });
 });
 
@@ -813,9 +817,9 @@ describe('every price unit, taken up on the phone: the box, the total, and what 
         expect(confirmWorkedLabel('per_kg')).toBe('CONFIRM ACTUAL WEIGHT (KILOS)');
         const box = Array.from(host.querySelectorAll('input')).find((i) => i.value === '2.5') as HTMLInputElement;
         expect(box).toBeTruthy();
-        expect(host.textContent).toContain('Transferring 18.75 Beans to Kofi');
+        expect(host.textContent).toContain('Releasing 18.75 Beans to Kofi');
         await type(box, '3');
-        expect(host.textContent).toContain(`Transferring ${formatHundredths(releaseAmount({ amount_c: 1875, hours: 2.5 }, 3, { priceType: 'per_kg' }))} Beans to Kofi`);
+        expect(host.textContent).toContain(`Releasing ${formatHundredths(releaseAmount({ amount_c: 1875, hours: 2.5 }, 3, { priceType: 'per_kg' }))} Beans to Kofi`);
         const release = host.querySelector('[data-testid="release-confirm"]') as HTMLButtonElement;
         await act(async () => { release.click(); });
         await settle(4);

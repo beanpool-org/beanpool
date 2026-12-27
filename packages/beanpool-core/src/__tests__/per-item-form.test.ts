@@ -128,14 +128,14 @@ describe('the one live line under the price for all (§2.4)', () => {
 
 describe('the fee line (§2.4)', () => {
     it('says what the seller receives for one, and for all of them while that price is good', () => {
-        expect(perItemFeeLine(panels)).toBe('1.5% goes to the community. You receive 295.50 Beans for each one, or 5,417.50 Beans for all of them.');
+        expect(perItemFeeLine(panels)).toBe('After the 1.5% market fee you get 295.50 Beans for each one, or 5,417.50 Beans for all of them.');
     });
     it('names no price for all when there is none, or it is more than one by one (red if a bad lot is promised)', () => {
-        expect(perItemFeeLine(text('300', '20'))).toBe('1.5% goes to the community. You receive 295.50 Beans for each one.');
-        expect(perItemFeeLine(text('300', '20', '6000.01'))).toBe('1.5% goes to the community. You receive 295.50 Beans for each one.');
+        expect(perItemFeeLine(text('300', '20'))).toBe('After the 1.5% market fee you get 295.50 Beans for each one.');
+        expect(perItemFeeLine(text('300', '20', '6000.01'))).toBe('After the 1.5% market fee you get 295.50 Beans for each one.');
     });
     it('names the price for all when it is the same as one by one (Marty 16 Nov)', () => {
-        expect(perItemFeeLine(text('300', '20', '6000'))).toBe('1.5% goes to the community. You receive 295.50 Beans for each one, or 5,910 Beans for all of them.');
+        expect(perItemFeeLine(text('300', '20', '6000'))).toBe('After the 1.5% market fee you get 295.50 Beans for each one, or 5,910 Beans for all of them.');
     });
     it('is none for a Free or empty price', () => {
         expect(perItemFeeLine(text('0', '20'))).toBe(null);

@@ -58,8 +58,9 @@ const realLoad = (Module as any)._load;
 };
 afterAll(() => { (Module as any)._load = realLoad; });
 
-import { dealsNeedingMe } from '@beanpool/core';
-import { getActionableDeals, getDb, getDealsBetween } from '../db';
+import { chatListMatches, dealsNeedingMe } from '@beanpool/core';
+import { getActionableDeals, getConversations, getDb, getDealsBetween } from '../db';
+import { orderTalkRows } from '../talk-list-order';
 import { isChatStripDeal, localDealMoves, localDealRow } from '../deal-rows';
 
 const post = (id: string, type: 'offer' | 'need', author: string, lendable = 0) => sql
@@ -205,5 +206,60 @@ describe("a one-off deal held in trust: the chat's read offers its payer Release
         expect(isChatStripDeal(row, ANA)).toBe(true);
         // Talk counts it as the payer's step too.
         expect((await getActionableDeals(ME)).map(d => [d.txId, d.action])).toEqual([['held-eggs', 'release']]);
+    });
+});
+
+// "Beans: High / Low" and the search by listing title (review of #3508, F1): both read the deal through the chat's listing,
+// and the node lists every chat on none (post_id NULL, one DM per pair), so on a real phone neither did anything. Read from
+// the phone's real schema: what the pair holds in trust, all of it, by the other person.
+describe("Talk's Beans sort and title search read the deals with the person (the chat names no listing)", () => {
+    const CY = 'd'.repeat(64);
+    const CY_BEFORE = '1'.repeat(64);
+    const priced = (id: string, postId: string, buyer: string, seller: string, amount_c: number, status = 'pending', standing: string | null = null) => sql
+        .prepare('INSERT INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, amount_c, status, created_at, post_title, standing_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        .run(id, postId, buyer, seller, amount_c, status, '2026-11-10T09:00:00.000Z', `Title of ${postId}`, standing);
+
+    beforeEach(async () => {
+        store.clear();
+        store.set('beanpool_anchor_url', NODE);
+        globalThis.fetch = vi.fn(async () => new Response('no', { status: 500 })) as typeof fetch;
+        await getDb();
+        for (const t of ['marketplace_transactions', 'posts', 'conversation_participants', 'conversations', 'ratings']) sql.exec(`DELETE FROM ${t}`);
+        post('lemons', 'offer', ANA);
+        dm('c-ana', ANA);
+        dm('c-bob', BOB);
+        dm('c-cy', CY);
+        // Ana: 3.00 I pay and 2.50 she pays, 5.50 held. Bob: 5.00, on the same listing as Ana's first.
+        priced('ana-1', 'lemons', ME, ANA, 300);
+        priced('ana-2', 'bike', ANA, ME, 250);
+        priced('bob-1', 'lemons', ME, BOB, 500);
+        // Cy: nothing held: finished, only asked for, and a standing deal's period, paid at its start.
+        priced('cy-1', 'tent', ME, CY, 900, 'completed');
+        priced('cy-2', 'ladder', ME, CY, 900, 'requested');
+        priced('cy-3', 'storage', ME, CY, 900, 'pending', 'sd-1');
+    });
+    const rows = () => getConversations(ME);
+
+    it('each chat is on no listing, and holds what its two people hold together', async () => {
+        const list = await rows();
+        expect(list.map((r) => r.postId)).toEqual([null, null, null]);
+        expect(Object.fromEntries(list.map((r) => [r.id, r.pendingAmount_c]))).toEqual({ 'c-ana': 550, 'c-bob': 500, 'c-cy': null });
+    });
+
+    it.each([['credits_desc', ['c-ana', 'c-bob', 'c-cy']], ['credits_asc', ['c-cy', 'c-bob', 'c-ana']]] as const)('%s', async (sort, expected) => {
+        expect(orderTalkRows(await rows(), sort).map((r) => r.id)).toEqual(expected);
+    });
+
+    it('a listing title finds the chats whose deals are on it', async () => {
+        const found = async (typed: string) => (await rows()).filter((r) => chatListMatches(typed, r.dealTitles)).map((r) => r.id).sort();
+        expect(await found('LEMON')).toEqual(['c-ana', 'c-bob']);
+        expect(await found('bike')).toEqual(['c-ana']);
+        expect(await found('boat')).toEqual([]);
+    });
+
+    it('a person re-keyed: a deal still under the key before counts in their chat', async () => {
+        sql.prepare('INSERT INTO conversation_participants (conversation_id, public_key) VALUES (?, ?)').run('c-cy', CY_BEFORE);
+        priced('cy-4', 'boat', ME, CY_BEFORE, 700);
+        expect((await rows()).find((r) => r.id === 'c-cy')).toMatchObject({ pendingAmount_c: 700, dealTitles: ['Title of boat'] });
     });
 });

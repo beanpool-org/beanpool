@@ -10,9 +10,9 @@
  *
  * Pure, so it is unit tested.
  */
-import { chatMovedAt, newestChatsFirst } from '@beanpool/core';
+import { chatMovedAt, sortChatRows, type ChatListSort } from '@beanpool/core';
 
-export type TalkSort = 'recent' | 'unread' | 'credits_desc' | 'credits_asc';
+export type TalkSort = ChatListSort;
 
 /** What the order reads of a row of the list (utils/db.ts getConversations, or a chat with another community). */
 export interface TalkRowTimes {
@@ -21,7 +21,7 @@ export interface TalkRowTimes {
     /** When the chat was made. */
     createdAt?: string | null;
     unread?: number;
-    postPrice_c?: number | null;
+    /** What its two people hold in trust between them (utils/db.ts getConversations). */
     pendingAmount_c?: number | null;
 }
 
@@ -30,19 +30,10 @@ export function talkRowMovedAt(row: TalkRowTimes): number {
     return chatMovedAt(row.rawTimestamp, row.createdAt);
 }
 
-/** Whole hundredths of a Bean a row is about: its listing's price, else what its deal holds. */
-const beansOf = (row: TalkRowTimes) => row.postPrice_c || row.pendingAmount_c || 0;
+/** Whole hundredths of a Bean a row is about: what its deals hold. */
+const beansOf = (row: TalkRowTimes) => row.pendingAmount_c ?? 0;
 
-/** The rows in the order Talk → Messages draws them under `sortBy`. Never sorts `rows` itself. */
+/** The rows in the order Talk → Messages draws them under `sortBy` (core sortChatRows). Never sorts `rows` itself. */
 export function orderTalkRows<T extends TalkRowTimes>(rows: readonly T[], sortBy: TalkSort): T[] {
-    const newest = newestChatsFirst(rows, talkRowMovedAt);
-    if (sortBy === 'recent') return newest;
-    const first = (row: T): number => {
-        if (sortBy === 'unread') return (row.unread ?? 0) > 0 ? 0 : 1;
-        // Compared exactly, in hundredths: High is the most first, Low the least.
-        return sortBy === 'credits_desc' ? -beansOf(row) : beansOf(row);
-    };
-    return newest.map((row, place) => ({ row, place, key: first(row) }))
-        .sort((a, b) => (a.key - b.key) || (a.place - b.place))
-        .map((e) => e.row);
+    return sortChatRows(rows, sortBy, { movedAt: talkRowMovedAt, unread: (row) => row.unread ?? 0, beans: beansOf });
 }

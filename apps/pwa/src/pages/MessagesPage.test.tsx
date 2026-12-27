@@ -701,19 +701,19 @@ describe('MessagesPage Stage 5: Chat Over Push & Backstop Polling', () => {
     });
 });
 
-describe('MessagesPage conversation filters at 320px with 1.3x text', () => {
+describe('MessagesPage: the two panes at 320px with 1.3x text', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         mockConversations = [];
     });
 
-    it('wraps All / Transactions / Direct / Groups onto a second line instead of hiding any behind a scrollbar', async () => {
+    it('Messages and Groups share one bar, and the tools are one row that never wraps', async () => {
         render(<MessagesPage identity={mockIdentity} />);
 
-        const row = await screen.findByTestId('conversation-filter-chips');
-        expect(row).toHaveStyle({ flexWrap: 'wrap' });
-        expect(row).toHaveClass('scrollbar-none');
-        expect(Array.from(row.querySelectorAll('button')).map(b => b.textContent)).toEqual(['All', 'Transactions', 'Direct', 'Groups']);
+        const bar = await screen.findByTestId('conversation-filter-chips');
+        expect(Array.from(bar.querySelectorAll('button')).map(b => b.textContent)).toEqual(['Messages', 'Groups']);
+        expect(screen.getByTestId('chat-list-tools')).toHaveStyle({ flexWrap: 'nowrap' });
+        expect(screen.queryByRole('heading', { level: 2 })).toBeNull();
     });
 });
 
@@ -742,9 +742,9 @@ describe("MessagesPage: Groups, as the phone's Talk → Groups (Marty, 16 Oct: \
         ];
     });
 
-    it('Groups lists only the group, enterprise and event chats; Direct no longer lists them', async () => {
+    it('Groups lists only the group, enterprise and event chats; Messages lists only the chats between two people', async () => {
         render(<MessagesPage identity={mockIdentity} />);
-        await screen.findByText('Garden crew');
+        await screen.findByText('Bob');
 
         fireEvent.click(await chip('Groups'));
         expect(screen.getByText('Garden crew')).toBeInTheDocument();
@@ -753,18 +753,12 @@ describe("MessagesPage: Groups, as the phone's Talk → Groups (Marty, 16 Oct: \
         expect(screen.queryByText('Bob')).not.toBeInTheDocument();
         expect(screen.queryByText('Lemons')).not.toBeInTheDocument();
 
-        fireEvent.click(await chip('Direct'));
+        fireEvent.click(await chip('Messages'));
         expect(screen.getByText('Bob')).toBeInTheDocument();
-        expect(screen.queryByText('Garden crew')).not.toBeInTheDocument();
-        expect(screen.queryByText('Working bee')).not.toBeInTheDocument();
-
-        fireEvent.click(await chip('Transactions'));
         expect(screen.getByText('Lemons')).toBeInTheDocument();
         expect(screen.queryByText('Garden crew')).not.toBeInTheDocument();
-
-        fireEvent.click(await chip('All'));
-        expect(screen.getByText('Garden crew')).toBeInTheDocument();
-        expect(screen.getByText('Bob')).toBeInTheDocument();
+        expect(screen.queryByText('Street choir')).not.toBeInTheDocument();
+        expect(screen.queryByText('Working bee')).not.toBeInTheDocument();
     });
 
     it("a group chat is drawn with the group's own picture, in the list and its chat's header, never a member's face (Pictures S4)", async () => {
@@ -778,6 +772,7 @@ describe("MessagesPage: Groups, as the phone's Talk → Groups (Marty, 16 Oct: \
         mockMessagesByConv = { 'grp-1': [] };
         const srcs = (root: ParentNode) => Array.from(root.querySelectorAll('img')).map((i) => i.getAttribute('src'));
         const { container } = render(<MessagesPage identity={mockIdentity} onNavigate={vi.fn()} />);
+        fireEvent.click(await chip('Groups'));
         await screen.findByText('Garden crew');
         expect(srcs(container)).toEqual(expect.arrayContaining(['bundled://leaf', 'bundled://crystal']));
         expect(srcs(container)).not.toContain(face);
@@ -790,21 +785,21 @@ describe("MessagesPage: Groups, as the phone's Talk → Groups (Marty, 16 Oct: \
 
     it("the Groups chip carries the groups' unread total and says it to a screen reader", async () => {
         render(<MessagesPage identity={mockIdentity} />);
-        await screen.findByText('Garden crew');
+        await screen.findByText('Bob');
 
         expect(screen.getByTestId('conversation-filter-count-groups')).toHaveTextContent('5');
         expect(await chip('Groups')).toHaveAttribute('aria-label', 'Groups, 5 unread');
-        expect(screen.queryByTestId('conversation-filter-count-direct')).not.toBeInTheDocument();
+        expect(screen.queryByTestId('conversation-filter-count-messages')).not.toBeInTheDocument();
     });
 
-    it('with groups, the Groups view offers Find groups and New group in place of New DM', async () => {
+    it('with groups, the Groups view offers Find groups and New group in place of the tool row', async () => {
         render(<MessagesPage identity={mockIdentity} />);
-        await screen.findByText('Garden crew');
-        expect(screen.getByText('✉️ New DM')).toBeInTheDocument();
+        await screen.findByText('Bob');
+        expect(screen.getByRole('button', { name: 'New message' })).toBeInTheDocument();
         expect(screen.queryByText('New group')).not.toBeInTheDocument();
 
         fireEvent.click(await chip('Groups'));
-        expect(screen.queryByText('✉️ New DM')).not.toBeInTheDocument();
+        expect(screen.queryByTestId('chat-list-tools')).not.toBeInTheDocument();
         expect(screen.getByRole('button', { name: /Find groups/ })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: /New group/ })).toBeInTheDocument();
         expect(screen.queryByTestId('groups-empty')).not.toBeInTheDocument();
@@ -829,7 +824,7 @@ describe("MessagesPage: Groups, as the phone's Talk → Groups (Marty, 16 Oct: \
     it('Find groups and Find a group to join open Commons, which opens on its Groups', async () => {
         const onNavigate = vi.fn();
         render(<MessagesPage identity={mockIdentity} onNavigate={onNavigate} />);
-        await screen.findByText('Garden crew');
+        await screen.findByText('Bob');
         fireEvent.click(await chip('Groups'));
 
         fireEvent.click(screen.getByRole('button', { name: /Find groups/ }));
@@ -960,6 +955,7 @@ describe('MessagesPage: event chat (docs/events-on-the-map.md §2.2, §3)', () =
             createdBy: 'host-pk', unreadCount: 2, createdAt: '2026-09-14T00:00:00Z',
         }];
         render(<MessagesPage identity={mockIdentity} />);
+        fireEvent.click(await screen.findByRole('button', { name: /^Groups/ }));
         expect(await screen.findByText('Working bee')).toBeInTheDocument();
     });
 });
@@ -975,6 +971,10 @@ describe("MessagesPage: the list goes by each chat's newest line, the member's o
     };
     const bob = (extra: Partial<Conversation>): Conversation => ({
         id: 'conv-bob', type: 'dm', name: null, participants: ['my-pubkey', 'peer-pubkey'], createdBy: 'peer-pubkey', peerCallsign: 'Bob',
+        unreadCount: 0, createdAt: '2026-10-01T00:00:00Z', ...extra,
+    });
+    const crew = (extra: Partial<Conversation>): Conversation => ({
+        id: 'grp-crew', type: 'group_thread', name: 'Garden crew', participants: ['my-pubkey', 'peer-pubkey'], createdBy: 'my-pubkey',
         unreadCount: 0, createdAt: '2026-10-01T00:00:00Z', ...extra,
     });
     const workingBee = (extra: Partial<Conversation>): Conversation => ({
@@ -998,12 +998,15 @@ describe("MessagesPage: the list goes by each chat's newest line, the member's o
             workingBee({ lastMessageAt: '2026-11-15T12:00:00Z' }),
         ];
         render(<MessagesPage identity={mockIdentity} />);
+        fireEvent.click(await screen.findByRole('button', { name: /^Groups/ }));
         await screen.findByText('Garden crew');
-        expect(rowNames()).toEqual(['Garden crew', 'Working bee', 'Bob']);
+        expect(rowNames()).toEqual(['Garden crew', 'Working bee']);
+        fireEvent.click(screen.getByRole('button', { name: 'Messages' }));
+        expect(rowNames()).toEqual(['Bob']);
     });
 
     it("a line the member sends moves that chat to the top of their own list at once, before the community's list has it", async () => {
-        mockConversations = [bob({ lastMessageAt: '2026-11-16T09:59:00Z' }), workingBee({ lastMessageAt: '2026-11-15T12:00:00Z' })];
+        mockConversations = [crew({ lastMessageAt: '2026-11-16T09:59:00Z' }), workingBee({ lastMessageAt: '2026-11-15T12:00:00Z' })];
         vi.mocked(getEventChat).mockResolvedValue({
             conversation: { id: EVENT_ID, type: 'event_thread', name: 'Working bee', participants: [], createdBy: 'host-pk', createdAt: '' },
             messages: [], readOnly: false, readOnlyReason: null, canPost: true, isHost: false, title: 'Working bee', eventEndAt: null,
@@ -1011,8 +1014,9 @@ describe("MessagesPage: the list goes by each chat's newest line, the member's o
         } as any);
         vi.mocked(postEventChatMessage).mockResolvedValue({ success: true, message: {} } as any);
         render(<MessagesPage identity={mockIdentity} />);
+        fireEvent.click(await screen.findByRole('button', { name: /^Groups/ }));
         await screen.findByText('Working bee');
-        expect(rowNames()).toEqual(['Bob', 'Working bee']);
+        expect(rowNames()).toEqual(['Garden crew', 'Working bee']);
 
         fireEvent.click(screen.getByText('Working bee'));
         const box = await screen.findByPlaceholderText('Message everyone going…');
@@ -1022,17 +1026,18 @@ describe("MessagesPage: the list goes by each chat's newest line, the member's o
         fireEvent.click(screen.getByRole('button', { name: 'Back to chats' }));
         await screen.findByTestId('chat-list');
         // The community's list (this test's node) still knows no line of hers: the move is this tab's own, at once.
-        await waitFor(() => expect(rowNames()).toEqual(['Working bee', 'Bob']));
+        await waitFor(() => expect(rowNames()).toEqual(['Working bee', 'Garden crew']));
     });
 
     it('two list loads overlapping: the older answer landing last never replaces the newer list (#3225 review)', async () => {
         syncActivityListeners = [];
-        const older = [bob({ lastMessageAt: '2026-11-16T09:59:00Z' }), workingBee({ lastMessageAt: '2026-11-15T12:00:00Z' })];
-        const newer = [bob({ lastMessageAt: '2026-11-16T09:59:00Z' }), workingBee({ lastMessageAt: '2026-11-16T10:01:00Z' })];
+        const older = [crew({ lastMessageAt: '2026-11-16T09:59:00Z' }), workingBee({ lastMessageAt: '2026-11-15T12:00:00Z' })];
+        const newer = [crew({ lastMessageAt: '2026-11-16T09:59:00Z' }), workingBee({ lastMessageAt: '2026-11-16T10:01:00Z' })];
         mockConversations = older;
         render(<MessagesPage identity={mockIdentity} />);
+        fireEvent.click(await screen.findByRole('button', { name: /^Groups/ }));
         await screen.findByText('Working bee');
-        expect(rowNames()).toEqual(['Bob', 'Working bee']);
+        expect(rowNames()).toEqual(['Garden crew', 'Working bee']);
         // Two sync nudges: the first ask's answer is slow, the second's comes back first, with a new line in the event chat.
         let answerFirst!: (v: unknown) => void;
         vi.mocked(getConversations)
@@ -1041,10 +1046,10 @@ describe("MessagesPage: the list goes by each chat's newest line, the member's o
         const nudge = () => Promise.all(syncActivityListeners.map((l) => l()));
         let first!: Promise<unknown>;
         await act(async () => { first = nudge(); await nudge(); });
-        await waitFor(() => expect(rowNames()).toEqual(['Working bee', 'Bob']));
+        await waitFor(() => expect(rowNames()).toEqual(['Working bee', 'Garden crew']));
         // The first ask answers last, with the list from before that line.
         await act(async () => { answerFirst({ conversations: older, totalUnread: 0 }); await first; });
-        expect(rowNames()).toEqual(['Working bee', 'Bob']);
+        expect(rowNames()).toEqual(['Working bee', 'Garden crew']);
     });
 });
 
@@ -1473,7 +1478,7 @@ describe("MessagesPage: the node's refusal in the composer (G11-e, design G11 §
     it("opening a conversation with someone new from New DM: the node's refusal in place, not an alert", async () => {
         vi.mocked(createConversationApi).mockRejectedValue(refusal(429, 'probation_limit', NEW_PEOPLE));
         render(<MessagesPage identity={mockIdentity} />);
-        await act(async () => { fireEvent.click(await screen.findByRole('button', { name: /New DM/ })); });
+        await act(async () => { fireEvent.click(await screen.findByRole('button', { name: 'New message' })); });
         await act(async () => { fireEvent.click(await screen.findByText('Charlie')); });
         expect((await screen.findByTestId('chat-refusal')).querySelector('span')!.textContent).toBe(NEW_PEOPLE);
         expect(window.alert).not.toHaveBeenCalled();
@@ -1524,7 +1529,7 @@ describe("MessagesPage: the node's refusal in the composer (G11-e, design G11 §
     it("403 paused from New DM: the node's words in place, as a new account's limit is", async () => {
         vi.mocked(createConversationApi).mockRejectedValue(refusal(403, 'paused', PAUSED));
         render(<MessagesPage identity={mockIdentity} />);
-        await act(async () => { fireEvent.click(await screen.findByRole('button', { name: /New DM/ })); });
+        await act(async () => { fireEvent.click(await screen.findByRole('button', { name: 'New message' })); });
         await act(async () => { fireEvent.click(await screen.findByText('Charlie')); });
         expect((await screen.findByTestId('chat-refusal')).querySelector('span')!.textContent).toBe(PAUSED);
         expect(window.alert).not.toHaveBeenCalled();
@@ -2017,6 +2022,7 @@ describe('MessagesPage: a chat with no picture has one ready-made face, the same
 
     it("an enterprise's thread is the enterprise's face, from its key, in the list and in its header", async () => {
         const { container } = render(<MessagesPage identity={mockIdentity} onNavigate={vi.fn()} />);
+        fireEvent.click(await screen.findByRole('button', { name: /^Groups/ }));
         await screen.findByText('Bakery');
         expect(srcs(container)).toContain('/preset/ent-pubkey');
         expect(srcs(container)).not.toContain('/preset/Bakery');
@@ -2027,26 +2033,30 @@ describe('MessagesPage: a chat with no picture has one ready-made face, the same
 });
 
 describe('MessagesPage: private contacts in Chat (DESIGN-private-contacts-fable.md §3.1, slice C4)', () => {
-    it('Import contacts sits left of New DM with its hover line and an ⓘ, leads New Message, and goes on Groups as New DM does', async () => {
+    it('Import contacts sits left of New message with its hover line, leads New Message, and goes on Groups as New message does', async () => {
         render(<MessagesPage identity={mockIdentity} onNavigate={vi.fn()} />);
         const button = await screen.findByTestId('contacts-button');
         const hover = 'A private contacts list you take wherever you go. Only you can open it.';
-        expect(button).toHaveTextContent('👥 Import contacts');
+        expect(button).toHaveAccessibleName('Import contacts');
         expect(button).toHaveAttribute('title', hover);
         expect(button).toHaveAttribute('aria-description', hover);
-        const newDm = screen.getByText('✉️ New DM');
-        expect(button.compareDocumentPosition(newDm) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-
-        fireEvent.click(screen.getByTestId('contacts-info-button'));
-        expect(screen.getByTestId('contacts-info')).toHaveTextContent('Your private contacts');
-        fireEvent.click(screen.getByRole('button', { name: 'Got it' }));
-        expect(screen.queryByTestId('contacts-info')).toBeNull();
+        const newMessage = screen.getByRole('button', { name: 'New message' });
+        expect(button.compareDocumentPosition(newMessage) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
         fireEvent.click(screen.getByRole('button', { name: 'Groups' }));
         expect(screen.queryByTestId('contacts-button')).toBeNull();
-        fireEvent.click(screen.getByRole('button', { name: 'All' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Messages' }));
 
-        fireEvent.click(await screen.findByText('✉️ New DM'));
+        // The ⓘ is on the Contacts page's own header.
+        fireEvent.click(screen.getByTestId('contacts-button'));
+        fireEvent.click(await screen.findByRole('button', { name: 'About your private contacts' }));
+        expect(screen.getByTestId('contacts-info')).toHaveTextContent('Your private contacts');
+        fireEvent.click(screen.getByRole('button', { name: 'Got it' }));
+        expect(screen.queryByTestId('contacts-info')).toBeNull();
+        cleanup();
+
+        render(<MessagesPage identity={mockIdentity} onNavigate={vi.fn()} />);
+        fireEvent.click(await screen.findByRole('button', { name: 'New message' }));
         const row = await screen.findByTestId('new-message-contacts');
         expect(row).toHaveTextContent('👥 Import contacts');
         fireEvent.click(row);
@@ -2089,12 +2099,11 @@ describe('MessagesPage: the Chat tab\'s Chats · Forum switch (pages/ChatTabPage
         mockMessagesByConv = { 'conv-1': [] };
     });
 
-    it('draws the switch it is handed first in the list, above the heading and the chips', async () => {
+    it('draws the switch it is handed first in the list, above the panes', async () => {
         render(<MessagesPage identity={mockIdentity} frame={<div data-testid="the-frame" />} />);
         const chips = await screen.findByTestId('conversation-filter-chips');
         const frame = screen.getByTestId('the-frame');
         expect(frame.parentElement!.firstElementChild).toBe(frame);
-        expect(frame.compareDocumentPosition(screen.getByRole('heading', { level: 2 })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(frame.compareDocumentPosition(chips) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 
@@ -2109,6 +2118,6 @@ describe('MessagesPage: the Chat tab\'s Chats · Forum switch (pages/ChatTabPage
         render(<MessagesPage identity={mockIdentity} />);
         const chips = await screen.findByTestId('conversation-filter-chips');
         expect(chips.parentElement!.querySelector('[role="tablist"]')).toBeNull();
-        expect(screen.getByRole('heading', { level: 2 }).parentElement!.parentElement!.firstElementChild).toBe(screen.getByRole('heading', { level: 2 }).parentElement);
+        expect(chips.parentElement!.firstElementChild).toBe(chips);
     });
 });

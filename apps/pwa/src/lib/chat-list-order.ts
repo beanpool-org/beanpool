@@ -1,9 +1,8 @@
 /**
  * The Messages list's order on the web (core chat-list-order.ts, the phone's rule too; Marty, 16 Nov 2026): every chat by
  * its newest line, newest first, the member's own lines included; a chat with no line by when it was made. Unread is the
- * row's badge and bold, never the order. Group, event and direct chats and chats with other communities alike, in one
- * list; a muted chat moves too. Transactions keeps its own first rule (a listing still active or pending above the rest)
- * and within each part the same newest first.
+ * row's badge and bold, never the order. Group, event and direct chats and chats with other communities alike; a muted
+ * chat moves too. A "Filter and sort" choice reorders what this gives (core sortChatRows).
  *
  * A line sent from this tab moves its chat to the top at once (`noteLineSentHere`), before the community's list knows it,
  * and stays there until a list asked for after the send shows a newer line in that chat (`settleChatListSends`). Memory
@@ -100,12 +99,14 @@ export function settleChatListSends(convs: readonly Listed[], answerMark: number
     return true;
 }
 
-/** A Transactions row whose listing is still live: above the rest under that chip, as before. */
-const liveListing = (row: ChatListRow) => row.kind === 'chat' && ['active', 'pending'].includes(row.conv.postStatus || '');
+/** A row's time in this list: its newest line (a send from here not yet listed included), else when it was made. */
+export function chatListRowMovedAt(row: ChatListRow, sent: ReadonlyMap<string, ChatSentHere> = sends): number {
+    return row.kind === 'chat' ? movedAtWithSend(listedMovedAt(row.conv), sent.get(row.conv.id)) : outsideMovedAt(row.chat);
+}
 
 /**
- * The rows under a chip, in the order drawn. Chats with other communities sit under All and Direct (they are direct chats
- * and carry no listing), by their newest line among the rest.
+ * The rows under a pane, in the order drawn. Chats with other communities sit under Messages (they carry no listing and are
+ * drawn as the phone draws them, among the rest), by their newest line.
  */
 export function orderChatList(
     convs: readonly Conversation[],
@@ -114,12 +115,8 @@ export function orderChatList(
     sent: ReadonlyMap<string, ChatSentHere> = sends,
 ): ChatListRow[] {
     const rows: ChatListRow[] = convs.filter((c) => inConversationTab(c, tab)).map((conv) => ({ kind: 'chat', conv }));
-    if (tab === 'all' || tab === 'direct') for (const chat of outside) if (chat.state === 'open') rows.push({ kind: 'outside', chat });
-    const ordered = newestChatsFirst(rows, (row) => (row.kind === 'chat'
-        ? movedAtWithSend(listedMovedAt(row.conv), sent.get(row.conv.id))
-        : outsideMovedAt(row.chat)));
-    if (tab !== 'transactions') return ordered;
-    return [...ordered.filter(liveListing), ...ordered.filter((row) => !liveListing(row))];
+    if (tab === 'messages') for (const chat of outside) if (chat.state === 'open') rows.push({ kind: 'outside', chat });
+    return newestChatsFirst(rows, (row) => chatListRowMovedAt(row, sent));
 }
 
 /** For tests: a fresh tab. */

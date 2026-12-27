@@ -5,7 +5,7 @@
  *
  * One table over who is looking (the sender, the other member) x the kind of chat (direct, group, event, another
  * community's) x what happened (a line sent, a line received, that line read): the chat is first in that member's list,
- * under All and under its own chip.
+ * in its own pane (Messages or Groups).
  */
 import { describe, it, expect, beforeEach } from 'vitest';
 import type { Conversation } from './api';
@@ -43,7 +43,7 @@ function before() {
 }
 
 type Kind = 'dm' | 'group' | 'event' | 'outside';
-const ownChip: Record<Kind, ConversationTab> = { dm: 'direct', group: 'groups', event: 'groups', outside: 'direct' };
+const ownPane: Record<Kind, ConversationTab> = { dm: 'messages', group: 'groups', event: 'groups', outside: 'messages' };
 const ids = (convs: Conversation[], out: OutsideChat[], tab: ConversationTab) =>
     orderChatList(convs, out, tab, undefined).map((r) => (r.kind === 'chat' ? r.conv.id : r.chat.id));
 
@@ -71,7 +71,7 @@ describe('chat list order: newest line first, for everyone in the chat', () => {
         table.push({ who: 'other', kind, step: 'read' });
     }
 
-    it.each(table)('$who, $kind chat, after $step: that chat is first, under All and its own chip', ({ who, kind, step }) => {
+    it.each(table)('$who, $kind chat, after $step: that chat is first in its pane', ({ who, kind, step }) => {
         let list = before();
         if (who === 'sender') {
             // The sender's tab: the line leaves; the list as the community last gave it, which doesn't know the line yet.
@@ -80,44 +80,34 @@ describe('chat list order: newest line first, for everyone in the chat', () => {
             if (kind === 'outside') list = withLine(list, kind, who);
             // This browser's clock behind the community's by a minute: the send still goes to the top.
             else noteLineSentHere(kind, list.convs, list.outside, ms(4));
-            for (const tab of ['all', ownChip[kind]] as const) expect(ids(list.convs, list.outside, tab)[0]).toBe(kind);
+            expect(ids(list.convs, list.outside, ownPane[kind])[0]).toBe(kind);
             if (step === 'read') {
                 // The next list, asked after the send, has the line (the sender has nothing unread): still first.
                 const next = withLine(list, kind, who);
                 settleChatListSends(next.convs, chatListAskBegins());
-                for (const tab of ['all', ownChip[kind]] as const) expect(ids(next.convs, next.outside, tab)[0]).toBe(kind);
+                expect(ids(next.convs, next.outside, ownPane[kind])[0]).toBe(kind);
             }
             return;
         }
         // The other member: the line arrives, unread; then they read it, and it stays where the line put it.
         list = withLine(list, kind, who);
         if (step === 'read') list = { ...list, convs: list.convs.map((c) => (c.id === kind ? { ...c, unreadCount: 0 } : c)) };
-        for (const tab of ['all', ownChip[kind]] as const) expect(ids(list.convs, list.outside, tab)[0]).toBe(kind);
+        expect(ids(list.convs, list.outside, ownPane[kind])[0]).toBe(kind);
     });
 
     it('unread is never the order: a stale unread chat stays below a newer read one, at the bottom', () => {
         const { convs, outside: out } = before();
-        const order = ids(convs, out, 'all');
-        expect(order).toEqual(['fresh', 'outside', 'event', 'group', 'dm', 'stale']);
-        expect(ids(convs, out, 'direct')).toEqual(['fresh', 'outside', 'dm', 'stale']);
+        expect(ids(convs, out, 'messages')).toEqual(['fresh', 'outside', 'dm', 'stale']);
+        expect(ids(convs, out, 'groups')).toEqual(['event', 'group']);
     });
 
     it('a chat with no line yet sits by when it was made; a muted chat moves like any other', () => {
         const { convs, outside: out } = before();
         const made = conv('made', 'dm', null, { createdAt: iso(7) });
         const muted = conv('muted', 'group_thread', 8, { mute: { mutedUntil: null, always: true } });
-        expect(ids([...convs, made, muted], out, 'all').slice(0, 2)).toEqual(['muted', 'made']);
-        expect(ids([...convs, conv('old-empty', 'dm', null, { createdAt: iso(-90) })], out, 'all').at(-1)).toBe('old-empty');
-    });
-
-    it('Transactions keeps a live listing above the rest, and newest first within each part', () => {
-        const trades = [
-            conv('done-new', 'dm', 9, { postId: 'p1', postStatus: 'completed' }),
-            conv('live-old', 'dm', 1, { postId: 'p2', postStatus: 'active', unreadCount: 2 }),
-            conv('live-new', 'dm', 6, { postId: 'p3', postStatus: 'pending' }),
-            conv('done-old', 'dm', 2, { postId: 'p4', postStatus: 'cancelled', unreadCount: 5 }),
-        ];
-        expect(ids(trades, [outside('outside', 10)], 'transactions')).toEqual(['live-new', 'live-old', 'done-new', 'done-old']);
+        expect(ids([...convs, made, muted], out, 'messages')[0]).toBe('made');
+        expect(ids([...convs, made, muted], out, 'groups')[0]).toBe('muted');
+        expect(ids([...convs, conv('old-empty', 'dm', null, { createdAt: iso(-90) })], out, 'messages').at(-1)).toBe('old-empty');
     });
 });
 
@@ -128,17 +118,17 @@ describe('a line sent here: at once, and kept until the list knows it', () => {
         noteLineSentHere('group', convs, out, ms(6));
         // That answer lands after the send, without the line: the group stays first.
         settleChatListSends(convs, askedBefore);
-        expect(ids(convs, out, 'all')[0]).toBe('group');
+        expect(ids(convs, out, 'groups')[0]).toBe('group');
         // An answer asked after the send, before the line got there: still first.
         settleChatListSends(convs, chatListAskBegins());
-        expect(ids(convs, out, 'all')[0]).toBe('group');
+        expect(ids(convs, out, 'groups')[0]).toBe('group');
         // The one with the line settles it: from here the list's own time, which is the newest.
         const next = convs.map((c) => (c.id === 'group' ? { ...c, lastMessageAt: iso(6) } : c));
         settleChatListSends(next, chatListAskBegins());
-        expect(ids(next, out, 'all')[0]).toBe('group');
+        expect(ids(next, out, 'groups')[0]).toBe('group');
         // And a newer line elsewhere then goes above it, as it would for anyone.
-        const later = next.map((c) => (c.id === 'dm' ? { ...c, lastMessageAt: iso(7), unreadCount: 1 } : c));
-        expect(ids(later, out, 'all').slice(0, 2)).toEqual(['dm', 'group']);
+        const later = next.map((c) => (c.id === 'event' ? { ...c, lastMessageAt: iso(7), unreadCount: 1 } : c));
+        expect(ids(later, out, 'groups').slice(0, 2)).toEqual(['event', 'group']);
     });
 
     it("an older answer landing after a newer one is not shown: the reviewer's case, a send settled and the older list last (#3225)", () => {
@@ -149,7 +139,7 @@ describe('a line sent here: at once, and kept until the list knows it', () => {
         // B answers first, with the line: the send is settled, and the list is the list's own from here.
         const withIt = convs.map((c) => (c.id === 'group' ? { ...c, lastMessageAt: iso(6) } : c));
         expect(settleChatListSends(withIt, askB)).toBe(true);
-        expect(ids(withIt, out, 'all')[0]).toBe('group');
+        expect(ids(withIt, out, 'groups')[0]).toBe('group');
         // A answers last, from before the line: not to be shown (nothing is left to settle, so only this guard holds it).
         expect(settleChatListSends(convs, askA)).toBe(false);
         // The next ask is shown as ever.
@@ -158,9 +148,9 @@ describe('a line sent here: at once, and kept until the list knows it', () => {
 
     it('two sends: the later is first', () => {
         const { convs, outside: out } = before();
-        noteLineSentHere('dm', convs, out, ms(6));
+        noteLineSentHere('group', convs, out, ms(6));
         noteLineSentHere('event', convs, out, ms(6));
-        expect(ids(convs, out, 'all').slice(0, 2)).toEqual(['event', 'dm']);
+        expect(ids(convs, out, 'groups')).toEqual(['event', 'group']);
     });
 
     it('a send in a chat the list no longer has goes with the next answer asked after it', () => {
@@ -168,9 +158,9 @@ describe('a line sent here: at once, and kept until the list knows it', () => {
         const back = [...convs, conv('gone', 'dm', 0)];
         noteLineSentHere('gone', convs, out, ms(6));
         // While it is counted, the chat would be first wherever it shows.
-        expect(ids(back, out, 'all')[0]).toBe('gone');
+        expect(ids(back, out, 'messages')[0]).toBe('gone');
         settleChatListSends(convs, chatListAskBegins());
         // Gone from the next answer asked after it: when the chat is listed again it sits by its own line.
-        expect(ids(back, out, 'all')[0]).toBe('fresh');
+        expect(ids(back, out, 'messages')[0]).toBe('fresh');
     });
 });

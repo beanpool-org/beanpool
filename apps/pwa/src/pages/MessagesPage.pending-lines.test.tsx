@@ -566,6 +566,8 @@ describe('a line that couldn\'t go', () => {
         vi.mocked(getGroupChat).mockReturnValueOnce(new Promise((r) => { answer = r; }) as never);
         await typed(composer, 'Goes on without me');
         fireEvent.click(screen.getByRole('button', { name: 'Back to chats' }));
+        // Back from a group's chat lands on Groups; Ben's chat is under Messages.
+        fireEvent.click(await screen.findByRole('button', { name: 'Messages' }));
         fireEvent.click(await screen.findByText('Ben'));
         await composerOpen();
         await act(async () => {});

@@ -10,7 +10,7 @@
  * brings the phone's storage with it; core's words layer is pure); the test holds the two to the same answer.
  */
 
-import { parseHundredths, t } from '@beanpool/core';
+import { chatListSortAllowed, parseHundredths, t } from '@beanpool/core';
 import type { NodeFeatures } from './node-profile';
 import type { DecisionTouch, DecisionEffect } from './db';
 
@@ -50,7 +50,7 @@ export function groupPostMissingFields(features: NodeFeatures | null | undefined
 
 /** The sort Talk keeps. */
 export function talkSort<S extends string>(sortBy: S, features: NodeFeatures | null | undefined): S | 'recent' {
-    return !beansShown(features) && (sortBy === 'credits_desc' || sortBy === 'credits_asc') ? 'recent' : sortBy;
+    return chatListSortAllowed(sortBy, beansShown(features));
 }
 
 /*

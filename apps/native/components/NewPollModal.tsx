@@ -231,7 +231,7 @@ export function NewPollModal({ visible, onClose, onSuccess, onShow }: NewPollMod
                             accessibilityState={{ disabled: submitting, busy: submitting }}
                         >
                             {submitting ? (
-                                <ActivityIndicator size="small" color="#fff" />
+                                <ActivityIndicator size="small" color={colors.pollCard.on} />
                             ) : (
                                 <Text style={styles.postText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('Create')}</Text>
                             )}
@@ -456,7 +456,7 @@ const makeStyles = ({ colors }: ThemeContextType) =>
             color: colors.text.secondary,
         },
         postBtn: {
-            backgroundColor: '#7c3aed',
+            backgroundColor: colors.pollCard.fill,
             paddingHorizontal: 16,
             minHeight: 40,
             borderRadius: 20,
@@ -467,7 +467,7 @@ const makeStyles = ({ colors }: ThemeContextType) =>
         postText: {
             fontSize: 14,
             fontWeight: '800',
-            color: '#fff',
+            color: colors.pollCard.on,
         },
         // Where Create stood, while the form is a notice: Cancel and the title keep their places.
         postBtnGap: {
@@ -628,7 +628,7 @@ const makeStyles = ({ colors }: ThemeContextType) =>
             alignItems: 'center',
         },
         durationBtnActive: {
-            borderColor: '#7c3aed',
+            borderColor: colors.pollCard.ink,
             backgroundColor: colors.pollCard.tint,
         },
         durationBtnText: {
@@ -652,7 +652,7 @@ const makeStyles = ({ colors }: ThemeContextType) =>
             backgroundColor: colors.surface.card,
         },
         openVoteRowActive: {
-            borderColor: '#7c3aed',
+            borderColor: colors.pollCard.ink,
             backgroundColor: colors.pollCard.tint,
         },
         openVoteBox: {

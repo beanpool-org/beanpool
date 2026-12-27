@@ -210,7 +210,7 @@ export function GroupDetailModal({
     // Everyone in the group now, for the Decisions block's names and pickers (the lead as 'lead').
     const people: GroupPerson[] = members.filter(m => m.status === 'active').map(m => ({
         pubkey: m.memberPubkey,
-        name: m.callsign || m.memberPubkey.slice(0, 10),
+        name: m.callsign || t('A member'),
         role: m.memberPubkey === groupData.leadPubkey ? 'lead' : m.role,
     }));
 
@@ -533,14 +533,14 @@ export function GroupDetailModal({
                                                     <div className="flex items-center gap-2 min-w-0 flex-1 basis-[45%]">
                                                         <MemberAvatar avatarUrl={p.avatarUrl} pubkey={p.memberPubkey} callsign={p.callsign} size={24} alt="" />
                                                         <span className="text-xs font-bold text-nature-900 dark:text-white truncate">
-                                                            {p.callsign || p.memberPubkey.slice(0, 10)}
+                                                            {p.callsign || t('A member')}
                                                         </span>
                                                     </div>
                                                     <div className="flex items-center gap-1 ml-auto">
                                                         <button
                                                             onClick={() => handleApprove(p.memberPubkey)}
                                                             disabled={actionLoading}
-                                                            aria-label={t('Approve join request from {name}', { name: p.callsign || p.memberPubkey.slice(0, 10) })}
+                                                            aria-label={t('Approve join request from {name}', { name: p.callsign || t('A member') })}
                                                             className="px-2 py-1 rounded bg-bp-commit-fill hover:bg-bp-commit-hover disabled:opacity-50 disabled:cursor-not-allowed text-bp-commit-on text-[11px] font-bold transition-colors"
                                                         >
                                                             {t('Approve')}
@@ -548,7 +548,7 @@ export function GroupDetailModal({
                                                         <button
                                                             onClick={() => handleRemoveMember(p.memberPubkey, p.callsign)}
                                                             disabled={actionLoading}
-                                                            aria-label={t('Decline join request from {name}', { name: p.callsign || p.memberPubkey.slice(0, 10) })}
+                                                            aria-label={t('Decline join request from {name}', { name: p.callsign || t('A member') })}
                                                             className="px-2 py-1 rounded border border-red-300 dark:border-red-800 text-red-600 dark:text-red-300 text-[11px] font-bold hover:bg-red-50 dark:hover:bg-red-950/30 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                                                         >
                                                             {t('Decline')}
@@ -613,7 +613,7 @@ export function GroupDetailModal({
                                                 <MemberAvatar avatarUrl={m.avatarUrl} pubkey={m.memberPubkey} callsign={m.callsign} size={32} alt="" />
                                                 <div className="min-w-0">
                                                     <div className="text-sm font-bold text-nature-900 dark:text-white truncate">
-                                                        {m.callsign || m.memberPubkey.slice(0, 10)} {row.isYou && <span className="text-xs text-nature-400">{t('(You)', undefined, 'roster: the viewer')}</span>}
+                                                        {m.callsign || t('A member')} {row.isYou && <span className="text-xs text-nature-400">{t('(You)', undefined, 'roster: the viewer')}</span>}
                                                     </div>
                                                     <div className="text-[11px] text-nature-500 dark:text-nature-400">
                                                         {row.roleLabel}
@@ -640,7 +640,7 @@ export function GroupDetailModal({
                                                                 type="button"
                                                                 onClick={() => handleHandOverLead(m.memberPubkey, m.callsign)}
                                                                 disabled={actionLoading}
-                                                                aria-label={t('Make {name} the lead convenor', { name: m.callsign || m.memberPubkey.slice(0, 10) })}
+                                                                aria-label={t('Make {name} the lead convenor', { name: m.callsign || t('A member') })}
                                                                 title={t('Make lead convenor')}
                                                                 className="px-1.5 py-0.5 rounded border border-nature-300 dark:border-nature-700 text-[10px] font-bold text-nature-700 dark:text-nature-300 hover:bg-nature-100 dark:hover:bg-nature-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                                                             >
@@ -652,7 +652,7 @@ export function GroupDetailModal({
                                                                 value={m.role}
                                                                 onChange={(e) => handleChangeRole(m.memberPubkey, e.target.value as GroupRole)}
                                                                 disabled={actionLoading}
-                                                                aria-label={t('Role for {name}', { name: m.callsign || m.memberPubkey.slice(0, 10) })}
+                                                                aria-label={t('Role for {name}', { name: m.callsign || t('A member') })}
                                                                 className="px-1.5 py-0.5 bg-nature-100 dark:bg-nature-900 border border-nature-300 dark:border-nature-700 rounded text-[10px] font-bold text-nature-700 dark:text-nature-300"
                                                             >
                                                                 <option value="convenor">{t('Convenor', undefined, 'group role')}</option>
@@ -665,7 +665,7 @@ export function GroupDetailModal({
                                                                 type="button"
                                                                 onClick={() => handleRemoveMember(m.memberPubkey, m.callsign)}
                                                                 disabled={actionLoading}
-                                                                aria-label={t('Remove {name} from group', { name: m.callsign || m.memberPubkey.slice(0, 10) })}
+                                                                aria-label={t('Remove {name} from group', { name: m.callsign || t('A member') })}
                                                                 className="p-1 rounded text-red-500 dark:text-red-400 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/40 dark:hover:text-red-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                                                                 title={t('Remove member')}
                                                             >

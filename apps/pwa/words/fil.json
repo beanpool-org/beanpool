@@ -2468,18 +2468,6 @@
   "Wind-up initiated. 7-day grace period has begun.": "Sinimulan ang pagsasara. Nagsimula na ang 7-araw na palugit.",
   "Winding Up": "Nagsasara",
   "Winding up": "Isinasara",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "Nagsasara ({n} araw ang natitira · sinimulan ng isang katuwang)",
-    "other": "Nagsasara ({n} araw ang natitira · sinimulan ng isang katuwang)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "Nagsasara ({n} araw ang natitira · sinimulan ng isang tagapangalaga)",
-    "other": "Nagsasara ({n} araw ang natitira · sinimulan ng isang tagapangalaga)"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "Nagsasara ({n} araw ang natitira · sinimulan ni {name})",
-    "other": "Nagsasara ({n} araw ang natitira · sinimulan ni {name})"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "Ang pagsasara ay nagbabalik ng {amount} munggo sa Komun, nagpapalaya sa {n} katuwang, at nagsasara nang tuluyan sa {name}. Maaari itong pigilan ng sinumang katuwang sa susunod na 7 araw.",
     "other": "Ang pagsasara ay nagbabalik ng {amount} munggo sa Komun, nagpapalaya sa {n} katuwang, at nagsasara nang tuluyan sa {name}. Maaari itong pigilan ng sinumang katuwang sa susunod na 7 araw."
@@ -5124,5 +5112,9 @@
   "Pricing Guide": "Gabay sa Presyo",
   "Polls": "Mga Poll",
   "Add a post": "Magdagdag ng post",
-  "Filters": "Mga Filter"
+  "Filters": "Mga Filter",
+  "↑ Sent to {name}": "↑ Naipadala kay {name}",
+  "↓ Received from {name}": "↓ Natanggap mula kay {name}",
+  "an enterprise": "isang negosyo",
+  "Unknown\u0004a host with no name": "Hindi kilala"
 }

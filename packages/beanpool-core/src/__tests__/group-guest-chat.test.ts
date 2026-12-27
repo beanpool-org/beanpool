@@ -334,7 +334,7 @@ describe('IDENTITY: a line is named by the key that signed it (signed-by x autho
         ['photo, same: signed by Ana', 'shown', { signer: ana, author: ana.pk, sender: ana.pk, type: 'image' }, ana.pk],
         ['photo, different: signed by a stray key, author Ana', 'refused', { signer: stray, author: ana.pk, sender: stray.pk, type: 'image' }, null],
         ['voice, unknown: author and sender Ana, signed by a stray key', 'refused', { signer: stray, author: ana.pk, sender: ana.pk, type: 'voice' }, null],
-        ['a signer the roster does not name, named alike everywhere: shown under a short key, never a name', 'shown', { signer: stray, author: stray.pk, sender: stray.pk }, stray.pk],
+        ['a signer the roster does not name, named alike everywhere: shown as "Someone", never a name', 'shown', { signer: stray, author: stray.pk, sender: stray.pk }, stray.pk],
     ];
     it.each(rows)('%s -> %s', (_name, want, o, by) => {
         const id = freshId();
@@ -346,7 +346,7 @@ describe('IDENTITY: a line is named by the key that signed it (signed-by x autho
         expect(line!.author).toBe(by);
         expect(line!.text).toBe(o.type && o.type !== 'text' ? "A photo or voice message: it doesn't show here yet." : 'the words');
         const name = guestChatAuthorName(chats[ID], line!.author);
-        expect(name).toBe(by === ana.pk ? 'Ana' : by === gus.pk ? 'Gus · hillside.example · guest' : by!.slice(0, 8));
+        expect(name).toBe(by === ana.pk ? 'Ana' : by === gus.pk ? 'Gus · hillside.example · guest' : 'Someone');
     });
     it("a line held for its key is refused when the key comes, if it doesn't open as its sender's", () => {
         const e7 = epochNotice(7);
@@ -792,7 +792,7 @@ describe('NAMES (emulator walk 17 Nov, finding a): every author x how this devic
         ['a guest who came and went between my rounds, named only in former', 'Dee · eastside.example · guest', dee, 'left'],
         ['a member a roster named before, named no more', 'Eve', eve, 'out'],
         ['a guest a roster named before, named no more', 'Fay · eastside.example · guest', fay, 'out'],
-        ['a key no roster named (its former row has no name)', stray.pk.slice(0, 8), stray, null],
+        ['a key no roster named (its former row has no name)', 'Someone', stray, null],
     ];
     const PATHS: Path[] = ['a roster notice', "my server's link"];
     it.each(PATHS.flatMap((path) => ROWS.map((row) => [path, ...row] as const)))('%s, %s -> "%s"', (path, _what, name, who, state) => {
@@ -839,6 +839,6 @@ describe('NAMES (emulator walk 17 Nov, finding a): every author x how this devic
         // Ana, Gus, Cy and Fay were named first (the oldest rows) and are in the latest roster: kept.
         for (const p of [ana, gus, cy, fay]) expect(names[p.pk]?.state).toBe('in');
         expect(guestChatAuthorName(chats[ID], many[many.length - 1].pk)).toBe(many[many.length - 1].name);
-        expect(guestChatAuthorName(chats[ID], many[0].pk)).toBe(many[0].pk.slice(0, 8));
+        expect(guestChatAuthorName(chats[ID], many[0].pk)).toBe('Someone');
     });
 });

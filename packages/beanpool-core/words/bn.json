@@ -4046,6 +4046,9 @@
     "one": "আপনি {n}টি শিম দেন। এটি আমানতে রাখা হয় যতক্ষণ না আপনি বলেন কাজটি শেষ। তারপর {name} পান {net}। {rate} বাজার ফি কমনসে যায়।",
     "other": "আপনি {n}টি শিম দেন। এগুলো আমানতে রাখা হয় যতক্ষণ না আপনি বলেন কাজটি শেষ। তারপর {name} পান {net}। {rate} বাজার ফি কমনসে যায়।"
   },
+  "An enterprise": "একটি উদ্যোগ",
+  "Someone": "কেউ একজন",
+  "A member or an enterprise": "একজন সদস্য বা একটি উদ্যোগ",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "আপনি নিশ্চিত করলে শিম আস্থায় রাখা হবে।",
   "The Beans are held in trust when {name} says yes.": "{name} সম্মতি দিলে শিম আস্থায় রাখা হবে।",
@@ -4074,5 +4077,21 @@
   "Add a photo": "একটি ছবি যোগ করুন",
   "Posting...": "পোস্ট করা হচ্ছে...",
   "Post Offer": "প্রস্তাব পোস্ট করুন",
-  "Post Need": "প্রয়োজন পোস্ট করুন"
+  "Post Need": "প্রয়োজন পোস্ট করুন",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "one": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি · {name} শুরু করেছেন)",
+    "other": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি · {name} শুরু করেছেন)"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "one": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি · একজন কিপার শুরু করেছেন)",
+    "other": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি · একজন কিপার শুরু করেছেন)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "one": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি · একজন সহযোগী শুরু করেছেন)",
+    "other": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি · একজন সহযোগী শুরু করেছেন)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "one": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি)",
+    "other": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি)"
+  }
 }

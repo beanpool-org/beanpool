@@ -3852,6 +3852,9 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "Bạn trả {n} Đậu. Số này được giữ uỷ thác cho đến khi bạn nói công việc đã xong. Sau đó {name} nhận {net}. Phí chợ {rate} chuyển vào Commons."
   },
+  "An enterprise": "Một doanh nghiệp",
+  "Someone": "Ai đó",
+  "A member or an enterprise": "Một thành viên hoặc một doanh nghiệp",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "Đậu được giữ uỷ thác khi bạn xác nhận.",
   "The Beans are held in trust when {name} says yes.": "Đậu được giữ uỷ thác khi {name} đồng ý.",
@@ -3879,5 +3882,17 @@
   "Add a photo": "Thêm ảnh",
   "Posting...": "Đang đăng...",
   "Post Offer": "Đăng lời đề nghị",
-  "Post Need": "Đăng nhu cầu"
+  "Post Need": "Đăng nhu cầu",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "other": "Đang giải thể (còn {n} ngày · được bắt đầu bởi {name})"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "other": "Đang giải thể (còn {n} ngày · được bắt đầu bởi một người quản lý)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "other": "Đang giải thể (còn {n} ngày · được bắt đầu bởi một cộng tác viên)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "other": "Đang giải thể (còn {n} ngày)"
+  }
 }

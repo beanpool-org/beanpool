@@ -3677,18 +3677,6 @@
   "This project has completed its purpose and wound up permanently. Surplus was returned to the Commons, collaborators were released, and listings are closed.": "Este projeto cumpriu seu propósito e foi encerrado permanentemente. O excedente foi devolvido aos Bens comuns, os colaboradores foram liberados e os anúncios foram fechados.",
   "This enterprise has completed its purpose and wound up permanently. Surplus was returned to the Commons, keepers were released, and listings are closed.": "Este empreendimento cumpriu seu propósito e foi encerrado permanentemente. O excedente foi devolvido aos Bens comuns, os custódios foram liberados e os anúncios foram fechados.",
   "Winding Up": "Em encerramento",
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "Em encerramento (resta {n} dia · iniciado por {name})",
-    "other": "Em encerramento (restam {n} dias · iniciado por {name})"
-  },
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "Em encerramento (resta {n} dia · iniciado por um colaborador)",
-    "other": "Em encerramento (restam {n} dias · iniciado por um colaborador)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "Em encerramento (resta {n} dia · iniciado por um custódio)",
-    "other": "Em encerramento (restam {n} dias · iniciado por um custódio)"
-  },
   "This project is winding down. Listings are inactive and cannot be bought. Any collaborator can stop this during the 7-day grace period.": "Este projeto está em encerramento. Os anúncios estão inativos e não podem ser comprados. Qualquer colaborador pode interromper o processo durante o período de carência de 7 dias.",
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Este empreendimento está em encerramento. Os anúncios estão inativos e não podem ser comprados. Qualquer custódio pode interromper o processo durante o período de carência de 7 dias.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "O período de carência de 7 dias expirou. Pronto para ser finalizado.",

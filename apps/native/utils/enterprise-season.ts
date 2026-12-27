@@ -10,7 +10,7 @@
  * Pure: no React Native imports, so it runs under the node test runner.
  */
 
-import { formatDate, formatHundredths, isHundredths, keeperWords, t, tn, word, type WordKey } from '@beanpool/core';
+import { formatDate, formatHundredths, isHundredths, keeperWords, t, tn, windingUpLine, word, type WordKey } from '@beanpool/core';
 import { beansAfterFigure, beansMoving } from './beans-words';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -98,18 +98,10 @@ export function seasonBanner(detail: any, now: number = Date.now()): SeasonBanne
         // Math.ceil read "8 days left" beside "the 7-day grace period".
         const daysLeft = isNaN(endsMs) ? 0 : Math.min(GRACE_DAYS, Math.max(0, Math.ceil((endsMs - now) / DAY_MS)));
         const graceEnded = !isNaN(endsMs) && now >= endsMs;
-        const by = detail.windUpInitiatedBy as string | null | undefined;
-        const initiator = Array.isArray(detail.keepers) ? detail.keepers.find((k: any) => keeperKey(k) === by) : undefined;
-        // A member's name as they wrote it, or the start of their key (no words in it).
-        const initiatorName = initiator?.callsign || (by ? `${by.slice(0, 8)}…` : null);
         return {
             kind: 'winding_up',
             label: t('Winding Up'),
-            headline: initiatorName
-                ? tn(daysLeft, 'Winding up ({n} day left · started by {name})', 'Winding up ({n} days left · started by {name})', { name: initiatorName })
-                : project
-                    ? tn(daysLeft, 'Winding up ({n} day left · started by a collaborator)', 'Winding up ({n} days left · started by a collaborator)')
-                    : tn(daysLeft, 'Winding up ({n} day left · started by a keeper)', 'Winding up ({n} days left · started by a keeper)'),
+            headline: windingUpLine(daysLeft, { ...detail, keepers: Array.isArray(detail.keepers) ? detail.keepers : null }),
             body: project
                 ? t('This project is winding down. Listings are inactive and cannot be bought. Any collaborator can stop this during the 7-day grace period.')
                 : t('This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.'),

@@ -3852,6 +3852,9 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "Kamu membayar {n} Kacang. Kacang itu ditahan dalam jaminan sampai kamu menyatakan pekerjaannya selesai. Lalu {name} menerima {net}. Biaya pasar {rate} masuk ke sarana bersama."
   },
+  "An enterprise": "Sebuah usaha",
+  "Someone": "Seseorang",
+  "A member or an enterprise": "Seorang anggota atau sebuah usaha",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "Kacang disimpan dalam jaminan saat Anda mengonfirmasi.",
   "The Beans are held in trust when {name} says yes.": "Kacang disimpan dalam jaminan saat {name} setuju.",
@@ -3879,5 +3882,17 @@
   "Add a photo": "Tambah foto",
   "Posting...": "Memposting...",
   "Post Offer": "Pasang Penawaran",
-  "Post Need": "Pasang Permintaan"
+  "Post Need": "Pasang Permintaan",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "other": "Sedang ditutup (tersisa {n} hari · dimulai oleh {name})"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "other": "Sedang ditutup (tersisa {n} hari · dimulai oleh pengurus)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "other": "Sedang ditutup (tersisa {n} hari · dimulai oleh kolaborator)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "other": "Sedang ditutup (tersisa {n} hari)"
+  }
 }

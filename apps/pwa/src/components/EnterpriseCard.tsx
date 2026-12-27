@@ -71,7 +71,7 @@ export function EnterpriseCard({ treasury, onOpen, sample = false }: { treasury:
                     onOpen?.(treasury.publicKey);
                 }
             }}
-            className="bg-nature-900 border border-nature-800 hover:border-emerald-500/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-2xl p-5 transition-all cursor-pointer shadow-sm hover:shadow-md flex flex-col justify-between group"
+            className="bg-white dark:bg-nature-900 border border-border-primary hover:border-emerald-500/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-2xl p-5 transition-all cursor-pointer shadow-sm hover:shadow-md flex flex-col justify-between group"
         >
             <div className="space-y-3">
                 {/* Example Valley's: the pill on its own row, the card's full width (beside the name it ran past the card at 320 px). */}
@@ -94,79 +94,79 @@ export function EnterpriseCard({ treasury, onOpen, sample = false }: { treasury:
                         <div className="flex items-center gap-2 flex-wrap">
                             {/* The sample's whole name, wrapped: at 320 px with 1.3x text one line held "Example …". A local card keeps
                                 its one cut line, as before (review opus-2063-confirm1 NB1). */}
-                            <h3 className={`font-bold text-base text-white group-hover:text-emerald-400 transition-colors ${sample ? 'break-words min-w-0' : 'truncate'}`}>
+                            <h3 className={`font-bold text-base text-text-primary dark:text-white group-hover:text-bp-ink-success transition-colors ${sample ? 'break-words min-w-0' : 'truncate'}`}>
                                 {treasury.name}
                             </h3>
                             {treasury.paused && treasury.status !== 'winding_up' && treasury.status !== 'completed' && (
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-amber-500/20 text-amber-400 border-amber-500/40">
+                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-bp-chip-warn-tint text-bp-chip-warn-ink border-transparent dark:bg-amber-500/20 dark:text-amber-400 dark:border-amber-500/40">
                                     {t('⏸️ Paused')}
                                 </span>
                             )}
                             {treasury.status === 'winding_up' && (
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-rose-500/20 text-rose-400 border-rose-500/40">
+                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-bp-chip-danger-tint text-bp-chip-danger-ink border-transparent dark:bg-rose-500/20 dark:text-rose-300 dark:border-rose-500/40">
                                     {t('⏳ Winding up')}
                                 </span>
                             )}
                             {treasury.status === 'completed' && (
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-stone-700 text-stone-300 border-stone-600">
+                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-bp-chip-quiet-tint text-bp-chip-quiet-ink border-transparent dark:bg-stone-700 dark:text-stone-300 dark:border-stone-600">
                                     {t('Closed', undefined, 'an enterprise')}
                                 </span>
                             )}
                             {isFunded ? (
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-emerald-950/50 text-emerald-300 border-emerald-800/60">
+                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-bp-chip-ok-tint text-bp-chip-ok-ink border-transparent dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60">
                                     {t('🎉 Funded')}
                                 </span>
                             ) : hasGoal || treasury.lifecycle === 'bounded' ? (
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-amber-950/50 text-amber-300 border-amber-800/60">
+                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-bp-chip-warn-tint text-bp-chip-warn-ink border-transparent dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60">
                                     {t('🌱 Project')}
                                 </span>
                             ) : (
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-blue-950/50 text-blue-300 border-blue-800/60">
+                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-bp-chip-info-tint text-bp-chip-info-ink border-transparent dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-800/60">
                                     {t('🏛️ Enterprise')}
                                 </span>
                             )}
                         </div>
-                        <p className="text-xs text-nature-400 mt-0.5">
+                        <p className="text-xs text-text-muted mt-0.5">
                             {meta}
                         </p>
                     </div>
                 </div>
 
                 {/* Purpose statement (docs/the-commons.md §2.1): the keepers' own words, shown as written. */}
-                <p className="text-xs text-nature-300 line-clamp-2 leading-relaxed">
+                <p className="text-xs text-text-secondary dark:text-nature-300 line-clamp-2 leading-relaxed">
                     {treasury.purpose || treasury.description || t('Community enterprise')}
                 </p>
 
                 {/* Energy Balance sentence (docs/the-commons.md §2.2) */}
                 {treasury.balance_c != null && (
-                    <p className="text-[11px] text-nature-400 italic">
+                    <p className="text-[11px] text-text-muted italic">
                         {energySentence(treasury.balance_c)}
                     </p>
                 )}
 
                 {/* Financial Ceiling indicator if surplus exists */}
                 {treasury.earnedSurplus_c != null && treasury.earnedSurplus_c > 0 && (
-                    <div className="flex items-center gap-1 text-[11px] text-emerald-400">
+                    <div className="flex items-center gap-1 text-[11px] text-bp-ink-success">
                         <span aria-hidden="true">📈</span>
                         <span>{t('Earned Surplus: {amount} 🫘', { amount: formatHundredths(treasury.earnedSurplus_c) })}</span>
                     </div>
                 )}
             </div>
 
-            <div className="mt-4 pt-3 border-t border-nature-800 space-y-2">
+            <div className="mt-4 pt-3 border-t border-border-primary space-y-2">
                 {/* Balance Row */}
                 <div className="flex justify-between items-center text-xs">
                     <div>
-                        <div className="text-[10px] font-bold uppercase tracking-wider text-nature-400">
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-text-muted">
                             {t('Balance')}
                         </div>
                         {treasury.balance_c < 0 && (
-                            <div className="text-[11px] font-bold text-amber-400">
+                            <div className="text-[11px] font-bold text-bp-ink-warning">
                                 {t('in deficit (keepers eat last)')}
                             </div>
                         )}
                     </div>
-                    <div className={`font-black text-sm ${treasury.balance_c < 0 ? 'text-amber-400' : 'text-emerald-400'}`}>
+                    <div className={`font-black text-sm ${treasury.balance_c < 0 ? 'text-bp-ink-warning' : 'text-bp-ink-success'}`}>
                         {formatHundredths(treasury.balance_c)} 🫘
                     </div>
                 </div>
@@ -176,21 +176,21 @@ export function EnterpriseCard({ treasury, onOpen, sample = false }: { treasury:
                     <div className="space-y-1.5 pt-1">
                         <div className="flex justify-between items-end text-xs">
                             {/* One sentence for the translator: the amount raised is its bold part. */}
-                            <span className="font-normal text-nature-400">
+                            <span className="font-normal text-text-muted">
                                 <Sentence
                                     text={t('{amount} raised of {goal} 🫘', { goal: formatHundredths(treasury.goalAmount_c ?? 0) })}
-                                    parts={{ amount: <span className={`font-bold ${isFunded ? 'text-emerald-400' : 'text-white'}`}>{formatHundredths(currentRaised)} 🫘</span> }}
+                                    parts={{ amount: <span className={`font-bold ${isFunded ? 'text-bp-ink-success' : 'text-text-primary dark:text-white'}`}>{formatHundredths(currentRaised)} 🫘</span> }}
                                 />
                             </span>
                             {daysRemaining && (
-                                <span className={`text-[11px] font-bold ${daysRemaining.expired ? 'text-red-400' : 'text-nature-400'}`}>
+                                <span className={`text-[11px] font-bold ${daysRemaining.expired ? 'text-bp-ink-danger' : 'text-text-muted'}`}>
                                     <span aria-hidden="true">⏳ </span>{daysRemaining.text}
                                 </span>
                             )}
                         </div>
-                        <div className="w-full bg-nature-800 h-2 rounded-full overflow-hidden">
+                        <div className="w-full bg-nature-200 dark:bg-nature-800 h-2 rounded-full overflow-hidden">
                             <div
-                                className={`h-full rounded-full transition-all ${isFunded ? 'bg-emerald-500' : 'bg-emerald-600'}`}
+                                className={`h-full rounded-full transition-all ${isFunded ? 'bg-bp-commit-fill dark:bg-emerald-500' : 'bg-bp-commit-fill dark:bg-emerald-600'}`}
                                 style={{ width: `${progress}%` }}
                             />
                         </div>

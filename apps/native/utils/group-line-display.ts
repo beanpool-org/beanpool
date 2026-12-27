@@ -14,7 +14,7 @@
  * one whose epoch key isn't on this phone yet says so. Pure: the caller hands in the opened keys and the opener.
  */
 import type { FormerKey, GroupLineBinding, GroupLinePart, GroupLinePayload, GroupLineVerifyMemo, OpenedGroupLine } from './group-chat-crypto';
-import { formatDate } from '@beanpool/core';
+import { formatDate, t } from '@beanpool/core';
 import { isGroupEncryptedNonce, servedChain, walkKeySuccession } from './group-chat-crypto';
 
 /** Exact words (line-display design §6; core's own sentence for a line that doesn't verify). */
@@ -119,7 +119,7 @@ export function nameSigner(signer: string, line: Pick<ServedGroupLine, 'authorPu
     { name: string; nameHint: string | null; details: string | null } {
     // In today's roster first; a guest no longer in the chat only by the row this phone kept for them.
     const row = ctx.roster.find((r) => r.memberPubkey === signer && !r.gone) ?? ctx.roster.find((r) => r.memberPubkey === signer);
-    if (row) return { name: row.callsign || signer.slice(0, 8), nameHint: row.gone ? GROUP_LINE_NOT_IN_GROUP : null, details: null };
+    if (row) return { name: row.callsign || t('A member'), nameHint: row.gone ? GROUP_LINE_NOT_IN_GROUP : null, details: null };
     // A claim is only the claimant's word: when two rows' chains both reach the signer, neither is named, whatever order
     // the node lists them in (review of #1826, NB3; §6's words for a key this phone can't place).
     const claims = ctx.roster.flatMap((r) => {
@@ -129,7 +129,7 @@ export function nameSigner(signer: string, line: Pick<ServedGroupLine, 'authorPu
     if (claims.length > 1) return { name: GROUP_LINE_FORMER_MEMBER, nameHint: null, details: null };
     if (claims.length === 1) {
         const { r, former } = claims[0];
-        const name = r.callsign || r.memberPubkey.slice(0, 8);
+        const name = r.callsign || t('A member');
         return { name, nameHint: null, details: earlierKeyDetails(name, former.at) };
     }
     const nodeName = (line.authorPubkey === signer ? line.authorCallsign : null) || ctx.nodeNameOf?.(signer) || null;

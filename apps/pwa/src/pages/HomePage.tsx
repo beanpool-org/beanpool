@@ -52,7 +52,7 @@ import { groupKeyring } from '../lib/group-chat-keys';
 import { indexedDbGroupLockStore } from '../lib/group-chat-lock-store';
 import { groupIdKey, lockedGroupsOrNull } from '../lib/group-hold';
 import { isKnownDmConversation } from '../lib/dm-guard';
-import { readChatSettings, homeChatPicked, createHomeBellSettle, HOME_BELL_SETTLE_MS } from '@beanpool/core';
+import { ledgerPeerName, readChatSettings, homeChatPicked, createHomeBellSettle, HOME_BELL_SETTLE_MS } from '@beanpool/core';
 import { LEARN_HOME_WORDS, knowledgeToCheckLine, learnFigureCount, learnHomeLines, forumOn, forumPublicOn } from '@beanpool/core';
 import type { ChatPickRow } from '../components/AddCardDialog';
 import { useCommunityInfo } from '../lib/features';
@@ -999,7 +999,7 @@ async function loadChatRows(publicKey: string): Promise<ChatPickRow[]> {
         if (!dmIds.has(c.id) || seen.has(c.id)) continue;
         if (c.request && c.request.state !== 'accepted' && c.request.from !== publicKey) continue;
         seen.add(c.id);
-        chats.push({ conversationId: c.id, kind: 'dm', name: c.peerCallsign || t('Someone'), at: null });
+        chats.push({ conversationId: c.id, kind: 'dm', name: ledgerPeerName({ name: c.peerCallsign }), at: null });
     }
     return chats;
 }

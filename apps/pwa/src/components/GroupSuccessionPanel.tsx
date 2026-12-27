@@ -104,7 +104,7 @@ export function GroupSuccessionPanel({ groupId, members, myPubkey, onLeadChanged
     }
 
     const open = view.openProposal;
-    const candidateName = open?.candidateCallsign || open?.candidatePubkey.slice(0, 10) || '';
+    const candidateName = open ? open.candidateCallsign || t('A member') : '';
 
     return (
         <section
@@ -191,8 +191,8 @@ export function GroupSuccessionPanel({ groupId, members, myPubkey, onLeadChanged
                             {view.candidates.map((m) => (
                                 <option key={m.memberPubkey} value={m.memberPubkey}>
                                     {m.memberPubkey === myPubkey
-                                        ? t('{name} (yourself)', { name: m.callsign || m.memberPubkey.slice(0, 10) })
-                                        : (m.callsign || m.memberPubkey.slice(0, 10))}
+                                        ? t('{name} (yourself)', { name: m.callsign || t('A member') })
+                                        : (m.callsign || t('A member'))}
                                 </option>
                             ))}
                         </select>

@@ -3912,30 +3912,6 @@
   "This project has completed its purpose and wound up permanently. Surplus was returned to the Commons, collaborators were released, and listings are closed.": "أكمل هذا المشروع الغرض منه وتمت تصفيته نهائيًا. تم إرجاع الفائض إلى المشاع، وإعفاء المشاركين، وإغلاق العروض.",
   "This enterprise has completed its purpose and wound up permanently. Surplus was returned to the Commons, keepers were released, and listings are closed.": "أكملت هذه المؤسسة الغرض منها وتمت تصفيتها نهائيًا. تم إرجاع الفائض إلى المشاع، وإعفاء المسؤولين، وإغلاق العروض.",
   "Winding Up": "قيد التصفية",
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "zero": "قيد التصفية (بقي {n} يوم · بدأها {name})",
-    "one": "قيد التصفية (بقي يوم واحد ({n}) · بدأها {name})",
-    "two": "قيد التصفية (بقي يومان ({n}) · بدأها {name})",
-    "few": "قيد التصفية (بقيت {n} أيام · بدأها {name})",
-    "many": "قيد التصفية (بقي {n} يومًا · بدأها {name})",
-    "other": "قيد التصفية (بقي {n} يوم · بدأها {name})"
-  },
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "zero": "قيد التصفية (بقي {n} يوم · بدأها مشارك)",
-    "one": "قيد التصفية (بقي يوم واحد ({n}) · بدأها مشارك)",
-    "two": "قيد التصفية (بقي يومان ({n}) · بدأها مشارك)",
-    "few": "قيد التصفية (بقيت {n} أيام · بدأها مشارك)",
-    "many": "قيد التصفية (بقي {n} يومًا · بدأها مشارك)",
-    "other": "قيد التصفية (بقي {n} يوم · بدأها مشارك)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "zero": "قيد التصفية (بقي {n} يوم · بدأها مسؤول)",
-    "one": "قيد التصفية (بقي يوم واحد ({n}) · بدأها مسؤول)",
-    "two": "قيد التصفية (بقي يومان ({n}) · بدأها مسؤول)",
-    "few": "قيد التصفية (بقيت {n} أيام · بدأها مسؤول)",
-    "many": "قيد التصفية (بقي {n} يومًا · بدأها مسؤول)",
-    "other": "قيد التصفية (بقي {n} يوم · بدأها مسؤول)"
-  },
   "This project is winding down. Listings are inactive and cannot be bought. Any collaborator can stop this during the 7-day grace period.": "هذا المشروع قيد التصفية. العروض غير نشطة ولا يمكن شراؤها. يمكن لأي مشارك إيقاف هذا خلال فترة السماح البالغة 7 أيام.",
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "هذه المؤسسة قيد التصفية. العروض غير نشطة ولا يمكن شراؤها. يمكن لأي مسؤول إيقاف هذا خلال فترة السماح البالغة 7 أيام.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "انتهت فترة السماح البالغة 7 أيام. جاهزة للإنهاء.",

@@ -3852,6 +3852,9 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "你支付 {n} 颗豆子。这些豆子会暂管着，直到你说事情做完了。然后 {name} 收到 {net}。{rate} 的市场费归入公共资金池。"
   },
+  "An enterprise": "一家企业",
+  "Someone": "某人",
+  "A member or an enterprise": "一位成员或一家企业",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "你确认后，豆子将被托管。",
   "The Beans are held in trust when {name} says yes.": "{name} 同意后，豆子将被托管。",
@@ -3879,5 +3882,17 @@
   "Add a photo": "添加照片",
   "Posting...": "正在发布...",
   "Post Offer": "发布提供",
-  "Post Need": "发布需求"
+  "Post Need": "发布需求",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "other": "清算中（剩余 {n} 天 · 由 {name} 发起）"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "other": "清算中（剩余 {n} 天 · 由管理者发起）"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "other": "清算中（剩余 {n} 天 · 由协作者发起）"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "other": "清算中（剩余 {n} 天）"
+  }
 }

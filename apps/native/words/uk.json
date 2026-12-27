@@ -3956,24 +3956,6 @@
   "This project has completed its purpose and wound up permanently. Surplus was returned to the Commons, collaborators were released, and listings are closed.": "Цей проєкт досяг своєї мети й остаточно ліквідований. Надлишок повернуто до Спільного, співавторів звільнено, а оголошення закрито.",
   "This enterprise has completed its purpose and wound up permanently. Surplus was returned to the Commons, keepers were released, and listings are closed.": "Це підприємство досягло своєї мети й остаточно ліквідовано. Надлишок повернуто до Спільного, доглядачів звільнено, а оголошення закрито.",
   "Winding Up": "Ліквідація",
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "Ліквідація (залишився {n} день · розпочато {name})",
-    "few": "Ліквідація (залишилося {n} дні · розпочато {name})",
-    "many": "Ліквідація (залишилося {n} днів · розпочато {name})",
-    "other": "Ліквідація (залишилося {n} дня · розпочато {name})"
-  },
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "Ліквідація (залишився {n} день · розпочато співавтором)",
-    "few": "Ліквідація (залишилося {n} дні · розпочато співавтором)",
-    "many": "Ліквідація (залишилося {n} днів · розпочато співавтором)",
-    "other": "Ліквідація (залишилося {n} дня · розпочато співавтором)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "Ліквідація (залишився {n} день · розпочато доглядачем)",
-    "few": "Ліквідація (залишилося {n} дні · розпочато доглядачем)",
-    "many": "Ліквідація (залишилося {n} днів · розпочато доглядачем)",
-    "other": "Ліквідація (залишилося {n} дня · розпочато доглядачем)"
-  },
   "This project is winding down. Listings are inactive and cannot be bought. Any collaborator can stop this during the 7-day grace period.": "Цей проєкт згортає діяльність. Оголошення неактивні й недоступні для купівлі. Будь-який співавтор може зупинити це протягом 7-денного пільгового періоду.",
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Це підприємство згортає діяльність. Оголошення неактивні й недоступні для купівлі. Будь-який доглядач може зупинити це протягом 7-денного пільгового періоду.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "7-денний пільговий період минув. Готово до завершення.",

@@ -744,12 +744,12 @@ export function DecideSection({
                 {!!proposedBy && <Text style={styles.proposedByText} testID="removal-proposed-by">{proposedBy}</Text>}
                 {takenDown && (
                     <Text style={styles.caseHiddenText} testID="removal-reply-taken-down">
-                        {replyTakenDownLine(item.params, item.subject?.slice(0, 8) || t('a member'), mine, item.replyHiddenReason)}
+                        {replyTakenDownLine(item.params, t('a member'), mine, item.replyHiddenReason)}
                     </Text>
                 )}
                 {!!item.subjectReply && (
                     <View style={styles.replyBox} testID="removal-reply">
-                        <Text style={styles.replyHeading}>{replyHeading(item.params, item.subject?.slice(0, 8) || t('a member'), mine)}</Text>
+                        <Text style={styles.replyHeading}>{replyHeading(item.params, t('a member'), mine)}</Text>
                         <Text style={styles.replyText}>{item.subjectReply}</Text>
                     </View>
                 )}
@@ -954,7 +954,7 @@ export function DecideSection({
                             );
 
                             // §3.8 Removal ballot text
-                            const targetName = item.params?.memberName || item.subject?.slice(0, 8) || t('Member');
+                            const targetName = item.params?.memberName || t('Member');
                             // The node sends the member's balance and debt only to those who can vote in it (and to the member):
                             // balances are private (2026-09-28). Anyone else is told so, never shown a made-up 0.
                             // The node's removal params are whole hundredths: debt_c, balance_c, commonsPool_c (decisions-engine.ts
@@ -1006,7 +1006,7 @@ export function DecideSection({
                                     {item.effect === 'keep_suspension' && (
                                         <View style={styles.keepBox} testID="keep-suspension-box">
                                             <Text style={styles.keepHeadline}>
-                                                {keepSuspensionHeadline(item.params, item.subject?.slice(0, 8) || t('a member'))}
+                                                {keepSuspensionHeadline(item.params, t('a member'))}
                                             </Text>
                                             <Text style={styles.keepBody}>
                                                 {t("Vote Yes to keep it. If this vote doesn't pass, the suspension lifts by itself.")}
@@ -1018,21 +1018,21 @@ export function DecideSection({
                                     {isPauseVote(item) && (
                                         <View style={styles.keepBox} testID="pause-vote-box">
                                             <Text style={styles.keepHeadline}>
-                                                {pauseVoteHeadline(item.params, item.subject?.slice(0, 8) || t('a member'), item.proposer)}
+                                                {pauseVoteHeadline(item.params, t('a member'), item.proposer)}
                                             </Text>
                                             {/* A second pause within 30 days of a vote that didn't remove them (removal by vote S4) */}
                                             {secondPauseLine(item.params) && (
                                                 <Text style={styles.keepHeadline} testID="second-pause-line">{secondPauseLine(item.params)}</Text>
                                             )}
-                                            {pauseVoteBody(item.params, item.subject?.slice(0, 8) || t('a member'), tally) && (
+                                            {pauseVoteBody(item.params, t('a member'), tally) && (
                                                 <Text style={styles.keepBody}>
-                                                    {pauseVoteBody(item.params, item.subject?.slice(0, 8) || t('a member'), tally)}
+                                                    {pauseVoteBody(item.params, t('a member'), tally)}
                                                 </Text>
                                             )}
                                             {/* Too few can vote: the owner decides when it closes (removal by vote S6) */}
-                                            {ownerDecisionLine(item, tally, item.subject?.slice(0, 8) || t('a member')) && (
+                                            {ownerDecisionLine(item, tally, t('a member')) && (
                                                 <Text style={styles.keepHeadline} testID="owner-decision-line">
-                                                    {ownerDecisionLine(item, tally, item.subject?.slice(0, 8) || t('a member'))}
+                                                    {ownerDecisionLine(item, tally, t('a member'))}
                                                 </Text>
                                             )}
                                         </View>
@@ -1280,7 +1280,7 @@ export function DecideSection({
                                             decision={item}
                                             open={false}
                                             me={identity?.publicKey}
-                                            name={item.params?.memberName || item.subject?.slice(0, 8) || t('Member')}
+                                            name={item.params?.memberName || t('Member')}
                                             onRefresh={onRefresh}
                                         />
                                     )}
@@ -1291,7 +1291,7 @@ export function DecideSection({
                                         {/* Too few could vote, and an owner decided it (removal by vote S6): not the community's vote */}
                                         {item.ownerDecisionCarriedAt && (
                                             <Text style={styles.historyProvenanceText} testID="owner-decision-line">
-                                                {ownerDecisionLine(item, tally, item.subject?.slice(0, 8) || t('a member'))}
+                                                {ownerDecisionLine(item, tally, t('a member'))}
                                             </Text>
                                         )}
                                         {item.status === 'executed' && (

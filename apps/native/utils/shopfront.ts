@@ -14,7 +14,7 @@
  * No answer is null, never an empty shop: a page says it couldn't read rather than showing nothing for sale.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { SHOP_FEATURED_MAX, formatCount, formatDate, formatHundredths, freePriceWords, isHundredths, isPriceUnit, isShopCategory, t, tn, tierIndexForName, TIER_LEVELS, type ShopCategory, type TierName } from '@beanpool/core';
+import { SHOP_FEATURED_MAX, beansAmount, beansPriceWords, formatCount, formatDate, formatHundredths, freePriceWords, isHundredths, isPriceUnit, isShopCategory, t, tn, tierIndexForName, TIER_LEVELS, type ShopCategory, type TierName } from '@beanpool/core';
 import { signedGet } from './db';
 import { photoOnCommunity } from './photo-address';
 import { readShop, type MyShop } from './shop';
@@ -119,36 +119,15 @@ export function shopSectionsOf(listings: readonly ShopfrontListing[]): ShopSecti
         .map((id) => ({ id, title: sectionTitle(id, groups[id].length), listings: groups[id] }));
 }
 
-/** How many Beans a price in whole hundredths is, for the plural form its words take (1 Bean, 2.50 Beans); 0 for no figure. */
-function beansCount(price_c: unknown): number {
-    return typeof price_c === 'number' && Number.isFinite(price_c) ? price_c / 100 : 0;
-}
-
 /** Its price in words, or null where the community shows no Beans (the worldwide one). */
 export function listingPriceLine(l: ShopfrontListing, showsBeans: boolean): string | null {
     if (!showsBeans) return null;
-    // Priced at 0 it is Free whatever its unit (core listing-price.ts): "Free", never "0 🫘 an hour".
+    // Priced at 0 it is Free whatever its unit (core listing-price.ts): "Free", never "0 Beans an hour".
     const free = freePriceWords(l.price_c, l.type);
     if (free) return free;
-    // Whole hundredths in the member's numbers (formatHundredths: "12.50"); "—" for no figure, never a number made up.
-    const amount = formatHundredths(l.price_c);
-    if (!isPriceUnit(l.priceType)) return t('{amount} 🫘', { amount });
-    switch (l.priceType) {
-        case 'hourly': return t('{amount} 🫘 an hour', { amount });
-        case 'daily': return t('{amount} 🫘 a day', { amount });
-        case 'weekly': return t('{amount} 🫘 a week', { amount });
-        case 'monthly': return t('{amount} 🫘 a month', { amount });
-        // Beans as a word, counted (tn), so a language with more plural forms inflects it (core beansPriceWords' keys).
-        case 'yearly': return tn(beansCount(l.price_c), '{n} Bean a year', '{n} Beans a year', { n: amount });
-        case 'per_kg': return tn(beansCount(l.price_c), '{n} Bean a kilo', '{n} Beans a kilo', { n: amount });
-        case 'fixed':
-        case 'each':
-            return t('{amount} 🫘', { amount });
-        default: {
-            const _exhaustive: never = l.priceType;
-            return _exhaustive;
-        }
-    }
+    // The number and the word, with its unit ("Beans an hour"), in core's words (money words §2.2). No figure reads "— Beans".
+    if (!isHundredths(l.price_c)) return beansAmount(Number.NaN);
+    return beansPriceWords({ price_c: l.price_c, per: isPriceUnit(l.priceType) ? l.priceType : 'fixed' });
 }
 
 /** What one of its listings is doing now, when it is not simply on the board. */

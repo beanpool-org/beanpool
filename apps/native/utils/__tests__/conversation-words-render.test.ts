@@ -347,7 +347,7 @@ describe('a direct message in the pseudo-locale: every word came through t() (wo
 
     it('a held deal\'s card says "held in trust", never "in escrow" (held-in-trust words)', async () => {
         await renderIn('en');
-        expect(host.textContent).toMatch(/Duck eggs3\s*· held in trust/);
+        expect(host.textContent).toMatch(/Duck eggs3 Beans\s*· held in trust/);
         expect(host.textContent).toContain('· completed');
         expect(host.textContent).not.toMatch(/escrow/i);
     });

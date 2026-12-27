@@ -271,7 +271,7 @@ describe('preview mode asks the node for its info and nothing else, and writes n
         fireEvent.click(screen.getByRole('button', { name: /History/ }));
         const mending = screen.getByTestId('sample-deal-sample-deal-mending');
         expect(within(mending).getByText('Mending a jacket')).toBeInTheDocument();
-        expect(within(mending).getByText('+ 30')).toBeInTheDocument();
+        expect(mending).toHaveTextContent('+30 Beans');
         const leaveReview = within(mending).getByRole('button', { name: /^Leave Review/ });
         expect(leaveReview).toBeInTheDocument();
 

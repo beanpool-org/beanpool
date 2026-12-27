@@ -10,6 +10,8 @@ import { useTheme, useStyles } from '../app/ThemeContext';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { listSheetLayout } from '../utils/bottom-sheet-layout';
 import { billLines, dealsNeedingMe, openDeals, dealStep, dealStateWords, formatDate, formatHundredths, itemDealTitle, ledgerPeerName, notSeenOfDeal, notSeenWords, standingHistoryLine, standingLines, standingLoweredHistoryLine, standingPanel, t, word, type WordKey } from '@beanpool/core';
+import { CurrencyDisplay } from './CurrencyDisplay';
+import { ListingPrice } from './ListingPrice';
 import { Sentence } from './Sentence';
 import { LISTING_MOMENT, takeNotifyMoment, useNotifyLine } from './NotifyLine';
 import { ExampleHeader, LocalCommunityMark, LocalCommunitySheet } from './showcase/LocalCommunityMark';
@@ -238,7 +240,8 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
             overflow: 'hidden',
         },
         dealThumb: {
-            width: 96,
+            // 80, the Market list card's slot: a price in words needs the room beside it at 320 dp.
+            width: 80,
             height: '100%',
             backgroundColor: colors.border.default,
         },
@@ -303,7 +306,10 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
             borderColor: 'rgba(245, 158, 11, 0.2)',
         },
         dealCardPaused: { opacity: 0.6 },
+        postTop: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 6, rowGap: 2, marginBottom: 4 },
+        postPrice: { marginLeft: 'auto', flexShrink: 1, maxWidth: '100%' },
         pausedBadge: {
+            maxWidth: '100%',
             paddingHorizontal: 6,
             paddingVertical: 2,
             borderRadius: 8,
@@ -621,11 +627,8 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
                             {/* What the deal holds, whole hundredths, as formatHundredths writes it ("—" for no figure). A cancelled or
                                 turned-down deal moved nothing: no sign and no loss colour (W19). */}
                             {showsBeans && (
-                            <View testID={`deal-amount-${item.id}`} style={{ flexDirection: 'row', alignItems: 'center', marginLeft: 'auto', flexShrink: 0 }}>
-                                <Text style={[styles.creditAmount, { color: movedNothing(item.status) ? colors.text.muted : isBuyer ? colors.feedback.danger.fg : colors.brand.primary }]} numberOfLines={1}>
-                                    {movedNothing(item.status) ? '' : isBuyer ? '- ' : '+ '}{formatHundredths(item.amount_c)}
-                                </Text>
-                                <Image source={require('../assets/images/bean.png')} style={styles.beanIcon} />
+                            <View testID={`deal-amount-${item.id}`} style={{ flexDirection: 'row', alignItems: 'center', marginLeft: 'auto', flexShrink: 0, maxWidth: '100%' }}>
+                                <CurrencyDisplay amount={`${movedNothing(item.status) || !item.amount_c ? '' : isBuyer ? '−' : '+'}${formatHundredths(item.amount_c)}`} amount_c={item.amount_c} small style={[styles.creditAmount, { color: movedNothing(item.status) ? colors.text.muted : isBuyer ? colors.feedback.danger.fg : colors.brand.primary }]} />
                             </View>
                             )}
                         </View>
@@ -746,22 +749,19 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
                         )}
                     />
                     <View style={{ flex: 1, padding: 12, justifyContent: 'center', minHeight: 96 }}>
-                        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                                <View style={[styles.typeBadge, item.type === 'offer' ? styles.badgeOffer : styles.badgeNeed]}>
-                                    <Text style={styles.typeBadgeText}>{item.type === 'offer' ? t('OFFER') : item.type === 'need' ? t('NEED') : item.type?.toUpperCase()}</Text>
-                                </View>
-                                {item.status === 'paused' && (
-                                    <View style={styles.pausedBadge}><Text style={styles.pausedBadgeText}>{t('⏸ PAUSED')}</Text></View>
-                                )}
+                        {/* The type, ⏸ PAUSED and the price side by side, wrapping where they don't fit: a price with no room beside them
+                            takes its own line at the right edge, whole (money words §2.2). */}
+                        <View style={styles.postTop}>
+                            <View style={[styles.typeBadge, item.type === 'offer' ? styles.badgeOffer : styles.badgeNeed]}>
+                                <Text style={styles.typeBadgeText}>{item.type === 'offer' ? t('OFFER') : item.type === 'need' ? t('NEED') : item.type?.toUpperCase()}</Text>
                             </View>
-                            {/* The listing's price, whole hundredths: none sent reads "?", as it always did; one that isn't whole hundredths "—". */}
-                            {showsBeans && (
-                            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                <Text style={styles.creditAmount} numberOfLines={1}>
-                                    {item.price_c === undefined ? '?' : formatHundredths(item.price_c)}
-                                </Text>
-                                <Image source={require('../assets/images/bean.png')} style={styles.beanIcon} />
+                            {item.status === 'paused' && (
+                                <View style={styles.pausedBadge}><Text style={styles.pausedBadgeText}>{t('⏸ PAUSED')}</Text></View>
+                            )}
+                            {/* The listing's price as every card reads it (ListingPrice): Free at 0, "each" where it is priced for one, "?" for none sent. A poll has no price. */}
+                            {showsBeans && item.type !== 'poll' && (
+                            <View style={styles.postPrice}>
+                                <ListingPrice price_c={item.price_c} type={item.type} per={item.price_type} style={styles.creditAmount} listing={item} />
                             </View>
                             )}
                         </View>

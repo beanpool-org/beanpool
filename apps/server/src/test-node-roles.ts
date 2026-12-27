@@ -590,7 +590,7 @@ async function main() {
 
         // Sole owner cannot be pruned or self-purged
         throws(() => adminPruneUser('gen_alice', 'owner:password'), 'Cannot prune the sole node owner; appoint another owner first', 'Cannot prune the sole node owner');
-        throws(() => purgeMemberSelf('gen_alice'), 'Cannot purge the sole node owner; appoint another owner first', 'Cannot self-purge the sole node owner');
+        throws(() => purgeMemberSelf('gen_alice'), "You are this community's only owner. Make someone else an owner first.", 'Cannot self-purge the sole node owner');
 
     } finally {
         server.close();

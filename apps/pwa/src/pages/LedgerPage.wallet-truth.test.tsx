@@ -298,8 +298,8 @@ describe('a received row reads what arrived (owed web walk, 25 Dec 2026, Also se
         // The payout's row, by its name: a hold's row with no deal held reads "Market deal", with no line from the node's note.
         await screen.findByText('Market deal');
         // Each row's figure (a <p> beside its note); the big balance above is a <span>.
-        const rows = Array.from(document.querySelectorAll('p.text-lg.font-mono')).map(n => n.textContent?.replace(/\s+/g, ''));
-        expect(rows).toEqual(['−0.50', '+0.99']);
+        const rows = Array.from(document.querySelectorAll('p.text-lg.font-mono')).map(n => n.textContent?.replace(/\s+/g, ' ').trim());
+        expect(rows).toEqual(['−0.50 Beans', '+0.99 Beans']);
         expect(screen.getAllByTestId('ledger-row-fee').map(n => n.textContent)).toEqual(['0.01 fee to the Commons']);
         // The fee is a line of its own under the row, never in the figure's column, where its words took the note's width and
         // wrapped it to four short lines at 320 px (re-walk of 26 Dec 2026, Also seen 5).
@@ -329,9 +329,9 @@ describe('an unread standing is never 0 and never a level (re-walk of 26 Dec 202
             'What builds your trust pointsTraded in the Market—People you have traded with—Your reviews—', null],
     ];
     const TILES: Array<[string, string, string | null, string]> = [
-        ['the Credit line tile', 'ledger-tile-credit-line', '—', '3.83'],
+        ['the Credit line tile', 'ledger-tile-credit-line', '— Beans', '3.83 Beans'],
         ['its size in help', 'ledger-tile-hours', null, 'about 5 minutes of help'],
-        ['the Commons tile', 'ledger-tile-commons', '—', '0.16'],
+        ['the Commons tile', 'ledger-tile-commons', '— Beans', '0.16 Beans'],
     ];
     // The whole page, less the one place that lists every level by name as a catalogue (the four levels),
     // names no level while the standing is unread: a level claimed anywhere else (a header, a card, a line added later) fails

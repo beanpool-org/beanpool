@@ -2387,18 +2387,6 @@
   },
   "All taken for now": "Nakuha na lahat sa ngayon",
   "Sold out": "Ubos na",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "one": "{n} 🫘 / isa",
-    "other": "{n} 🫘 / isa"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "one": "o lahat sa {n} 🫘",
-    "other": "o lahat sa {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "one": "lahat sa {n} 🫘",
-    "other": "lahat sa {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "one": "{n} NA LANG",
     "other": "{n} NA LANG"
@@ -4044,6 +4032,21 @@
     "one": "Magbabayad ka ng {n} Munggo. Hawak ito sa tiwala hanggang sabihin mong tapos na ang trabaho. Pagkatapos, matatanggap ni {name} ang {net}. Ang {rate} na bayad sa merkado ay mapupunta sa Komun.",
     "other": "Magbabayad ka ng {n} Munggo. Hawak ang mga ito sa tiwala hanggang sabihin mong tapos na ang trabaho. Pagkatapos, matatanggap ni {name} ang {net}. Ang {rate} na bayad sa merkado ay mapupunta sa Komun."
   },
+  "Checking your other communities on this phone…": "Sinisiyasat ang iyong iba pang mga komunidad sa teleponong ito…",
+  "{items} and {last}": "{items} at {last}",
+  "Holiday Mode": "Holiday Mode",
+  "Not deleted": "Hindi binura",
+  "or all for {n} Bean|or all for {n} Beans": {
+    "one": "o lahat sa {n} Munggo",
+    "other": "o lahat sa {n} Munggo"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "one": "lahat sa {n} Munggo",
+    "other": "lahat sa {n} Munggo"
+  },
+  "This month: {trades} · {in} in · {out} out": "Ngayong buwan: {trades} · {in} pasok · {out} labas",
+  "This month so far: {trades} · {in} in · {out} out": "Ngayong buwan (bahagi lang): {trades} · {in} pasok · {out} labas",
+  "This month: no trades yet.": "Ngayong buwan: wala pang palitan.",
   "An enterprise": "Isang negosyo",
   "Someone": "May isa",
   "A member or an enterprise": "Isang miyembro o isang negosyo",

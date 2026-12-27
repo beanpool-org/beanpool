@@ -45,7 +45,7 @@ export const WALLET_TRUTH_WORDS = {
 export const WALLET_NO_FIGURE = '—';
 
 /**
- * The Wallet's big figure from the balance last read, in whole hundredths: "+9.85", "+0", "−1" (core's true minus); a dash
+ * The Wallet's big figure from the balance last read, in whole hundredths: "+9.85", "0", "−1" (core's true minus); a dash
  * ({@link WALLET_NO_FIGURE}) when none has been read, whether it is still being read or its read failed.
  */
 export function walletFigure(balance_c: Hundredths | null | undefined): string {

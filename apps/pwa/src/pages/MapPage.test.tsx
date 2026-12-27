@@ -511,11 +511,12 @@ describe('MapPage: guest balance and the pages that open over the map', () => {
 
         const previewWrapper = await view!.findByTestId('map-preview-card');
         expect(within(previewWrapper).getByTestId('listing-list-title')).toHaveTextContent(post.title);
-        // The price sits in the chip row (the card's first row), at its end, with the bean sign
+        // The price sits in the chip row (the card's first row), at its end, with the word Beans
         const head = within(previewWrapper).getByTestId('listing-list-head');
         // The figure as every figure is written (formatHundredths: 1200 hundredths read "12"), never the hundredths count.
         expect(within(head).getByTestId('listing-list-price')).toHaveTextContent(new RegExp(`^${formatHundredths(post.price_c)}(?!\\d)`));
-        expect(within(head).getByRole('img', { name: 'Beans' })).toBeInTheDocument();
+        expect(within(head).getByTestId('listing-list-price')).toHaveTextContent(/\bBeans\b/);
+        expect(within(head).queryByRole('img', { name: 'Beans' })).not.toBeInTheDocument();
         // That row stops short of the ✕ (the box's room, pe-8), and the ✕ is positioned separately, labelled, and outside the
         // card's tap target
         expect(head.className.split(/\s+/)).toContain('pe-8');
@@ -3152,6 +3153,8 @@ describe('Community Pricing Guide in the new-listing form', () => {
         expect(within(dialog).getByText('Community Pricing Guide')).toBeInTheDocument();
 
         // A choice from the guide: click Artisan Sourdough Loaf (8 Beans)
+        // The guide opens on the categories: the loaf is behind Food.
+        await act(async () => { fireEvent.click(dialog.querySelector('button[data-category="food"]')!); });
         const selectBtn = within(dialog).getByRole('button', { name: /Select Artisan Sourdough Loaf for offer at 8 Beans/i });
         await act(async () => { fireEvent.click(selectBtn); });
 

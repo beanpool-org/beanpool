@@ -281,7 +281,7 @@ export function CommonsInfoModal({ isOpen, onClose, commonsBalance, initialTab }
                     {commonsBalance !== undefined && (
                         <View style={styles.balanceContainer}>
                             <Text style={styles.balanceLabel}>{t('CURRENT COMMONS BALANCE')}</Text>
-                            <CurrencyDisplay amount={formatHundredths(commonsBalance)} style={styles.balanceAmount} />
+                            <CurrencyDisplay amount={formatHundredths(commonsBalance)} amount_c={commonsBalance} small style={styles.balanceAmount} />
                         </View>
                     )}
 

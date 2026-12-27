@@ -2387,18 +2387,6 @@
   },
   "All taken for now": "Tout est pris pour l'instant",
   "Sold out": "Épuisé",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "one": "{n} 🫘 l'unité",
-    "other": "{n} 🫘 l'unité"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "one": "ou le tout pour {n} 🫘",
-    "other": "ou le tout pour {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "one": "le tout {n} 🫘",
-    "other": "le tout {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "one": "{n} DISPO",
     "other": "{n} DISPO"
@@ -4043,6 +4031,21 @@
     "one": "Vous payez {n} haricot. Il est retenu en fiducie jusqu'à ce que vous disiez que le travail est fait. Ensuite, {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs.",
     "other": "Vous payez {n} haricots. Ils sont retenus en fiducie jusqu'à ce que vous disiez que le travail est fait. Ensuite, {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs."
   },
+  "Checking your other communities on this phone…": "Vérification de vos autres communautés sur ce téléphone…",
+  "{items} and {last}": "{items} et {last}",
+  "Holiday Mode": "Mode vacances",
+  "Not deleted": "Non supprimé",
+  "or all for {n} Bean|or all for {n} Beans": {
+    "one": "ou le tout pour {n} haricot",
+    "other": "ou le tout pour {n} haricots"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "one": "le tout {n} haricot",
+    "other": "le tout {n} haricots"
+  },
+  "This month: {trades} · {in} in · {out} out": "Ce mois-ci : {trades} · {in} entrées · {out} sorties",
+  "This month so far: {trades} · {in} in · {out} out": "Ce mois-ci (partiel) : {trades} · {in} entrées · {out} sorties",
+  "This month: no trades yet.": "Ce mois-ci : pas encore d’échanges.",
   "An enterprise": "Une entreprise",
   "Someone": "Quelqu'un",
   "A member or an enterprise": "Un membre ou une entreprise",

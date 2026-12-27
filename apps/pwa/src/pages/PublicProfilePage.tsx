@@ -6,6 +6,7 @@ import {
 } from '../lib/api';
 import * as api from '../lib/api';
 import { type BeanPoolIdentity } from '../lib/identity';
+import { BeansAmount } from '../components/BeansAmount';
 import { resolveAvatarUrl } from '../lib/avatar';
 import { MemberAvatar } from '../components/MemberAvatar';
 import { ChannelChips } from '../components/ChannelChips';
@@ -22,7 +23,7 @@ import { MemberSheet, type MemberSheetKind } from '../components/MemberSheet';
 import { ImageLightbox } from '../components/ImageLightbox';
 import { marked, readsOwn, useFeatureMode } from '../lib/features';
 import { LocalCommunityLine } from '../components/LocalCommunityMark';
-import { LOCAL_COMMUNITY_LINES, LOCAL_GUIDE_WORDS, freePriceWords, isLocalGuide } from '@beanpool/core';
+import { LOCAL_COMMUNITY_LINES, LOCAL_GUIDE_WORDS, freePriceWords, isLocalGuide, perItemCard } from '@beanpool/core';
 import { tierWords } from '../lib/trust-tier';
 import { Sentence } from '../components/Sentence';
 import { InvitedByCard } from '../components/InvitedByCard';
@@ -734,7 +735,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                         </div>
                         <div className="flex items-center gap-1.5">
                             <div className="text-right">
-                                <span className="font-black text-emerald-600 dark:text-emerald-400 text-[15px]">{balanceInfo.balance_c >= 0 ? '+' : ''}{formatHundredths(balanceInfo.balance_c)}</span>
+                                <span className="font-black text-emerald-600 dark:text-emerald-400 text-[15px]">{balanceInfo.balance_c > 0 ? '+' : ''}{formatHundredths(balanceInfo.balance_c)}</span>
                                 <p className="text-[10px] font-bold text-nature-400 uppercase tracking-wider">{t('Beans')}</p>
                             </div>
                             <svg className="w-5 h-5 text-nature-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -1004,7 +1005,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                                                 </div>
                                                             )}
                                                             <div className="flex-1 min-w-0 flex flex-col justify-center">
-                                                                <div className="flex justify-between items-start mb-1">
+                                                                <div className="flex flex-wrap justify-between items-start gap-x-2 gap-y-1 mb-1">
                                                                     <div className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
                                                                         p.type === 'offer' 
                                                                             ? 'bg-bp-chip-ok-tint text-bp-chip-ok-ink'
@@ -1013,12 +1014,11 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                                                         {p.type === 'offer' ? t('OFFER') : p.type === 'need' ? t('NEED') : p.type?.toUpperCase()}
                                                                     </div>
                                                                     {/* A price is Beans: none where Beans are marked (the line above says where they live). */}
-                                                                    {!beansMarked && (
-                                                                        <div className="flex items-center gap-1" data-testid="profile-listing-price">
+                                                                    {!beansMarked && p.type !== 'poll' && (
+                                                                        <div className="flex items-center gap-1 ms-auto text-right" data-testid="profile-listing-price">
                                                                             {/* Priced at 0 it reads Free, with no Beans mark: core listing-price.ts, as on every card. */}
                                                                             {freePriceWords(p.price_c, p.type) ? <span className="font-black text-sm text-indigo-600 dark:text-indigo-300">{freePriceWords(p.price_c, p.type)}</span> : <>
-                                                                            <span className="font-black text-sm text-indigo-600 dark:text-indigo-300">{typeof p.price_c === 'number' ? formatHundredths(p.price_c) : '?'}</span>
-                                                                            <span className="text-[10px]">🫘</span>
+                                                                            <BeansAmount amount_c={p.price_c} per={p.priceType} words={perItemCard(p)?.price ?? undefined} unknown="?" className="font-black text-sm text-indigo-600 dark:text-indigo-300" />
                                                                             </>}
                                                                         </div>
                                                                     )}

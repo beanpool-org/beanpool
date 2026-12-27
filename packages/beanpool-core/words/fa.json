@@ -2387,18 +2387,6 @@
   },
   "All taken for now": "فعلاً همه گرفته شده‌اند",
   "Sold out": "تمام شد",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "one": "هر کدام {n} 🫘",
-    "other": "هر کدام {n} 🫘"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "one": "یا همه به {n} 🫘",
-    "other": "یا همه به {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "one": "همه {n} 🫘",
-    "other": "همه {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "one": "{n} مانده",
     "other": "{n} مانده"
@@ -4044,6 +4032,21 @@
     "one": "{n} لوبیا می‌پردازید. در امانت نگه داشته می‌شود تا وقتی بگویید کار انجام شده است. سپس {name} {net} دریافت می‌کند. کارمزد بازار {rate} به مشاع می‌رود.",
     "other": "{n} لوبیا می‌پردازید. در امانت نگه داشته می‌شود تا وقتی بگویید کار انجام شده است. سپس {name} {net} دریافت می‌کند. کارمزد بازار {rate} به مشاع می‌رود."
   },
+  "Checking your other communities on this phone…": "در حال بررسی سایر جوامع شما در این تلفن…",
+  "{items} and {last}": "{items} و {last}",
+  "Holiday Mode": "حالت تعطیلات",
+  "Not deleted": "حذف نشد",
+  "or all for {n} Bean|or all for {n} Beans": {
+    "one": "یا همه به {n} لوبیا",
+    "other": "یا همه به {n} لوبیا"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "one": "همه {n} لوبیا",
+    "other": "همه {n} لوبیا"
+  },
+  "This month: {trades} · {in} in · {out} out": "این ماه: {trades} · {in} ورودی · {out} خروجی",
+  "This month so far: {trades} · {in} in · {out} out": "این ماه (ناقص): {trades} · {in} ورودی · {out} خروجی",
+  "This month: no trades yet.": "این ماه: هنوز داد و ستدی نیست.",
   "An enterprise": "یک طرح تجاری",
   "Someone": "یک نفر",
   "A member or an enterprise": "یک عضو یا یک طرح تجاری",

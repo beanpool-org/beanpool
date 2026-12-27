@@ -15,10 +15,7 @@ import { useNameAvailability } from '../../utils/use-name-availability';
 import { forgetCommunityPush, namesCopiesBeforeSignOut, signOutOfThisPhone } from '../../utils/account-leaves-phone';
 import { sameCommunity } from '../../utils/push-pins';
 import { namesSignOutWords } from '../../utils/names-list';
-import {
-    DELETE_CARD_LINE, DELETE_CHECKING_LINE, SIGN_OUT_INSTEAD_LINE, deleteAccountHere, finishLastDelete, planDelete,
-    type DeleteOutcome, type DeletePlan, type VaultCopyChoice,
-} from '../../utils/delete-here';
+import { deleteAccountHere, finishLastDelete, planDelete, type DeleteOutcome, type DeletePlan, type VaultCopyChoice } from '../../utils/delete-here';
 import { hapticTick } from '../../utils/haptics';
 import { buildSignedHeaders } from '../../utils/crypto';
 import { updateMemberProfile, getMemberProfile, fetchNodeCallsign, refreshOwnProfileFromNode, signedRequest, signedGet, signedRequestWithMethod, resetDmChatMemory } from '../../utils/db';
@@ -71,7 +68,7 @@ import { RecoveryKitButtons } from '../../components/RecoveryKitButtons';
 import { copyWordsForAMinute } from '../../utils/words-clipboard';
 import { ADD_WORDS_COPY, viewWordsOpens } from '../../utils/add-words';
 import {
-    NO_WORDS_CHECK_FIRST, NO_WORDS_CONNECT, NO_WORDS_MENU, NO_WORDS_VIEW_LINE, VIEW_WORDS_MENU,
+    NO_WORDS_CONNECT, NO_WORDS_MENU, NO_WORDS_VIEW_LINE, VIEW_WORDS_MENU,
 } from '../../utils/no-words-copy';
 import { RecoveryAlertBanner } from '../../components/RecoveryAlertBanner';
 import { SsoEnrolSheet } from '../../components/SsoEnrolSheet';
@@ -82,7 +79,7 @@ import { copiesRuleForScreen } from '../../utils/copies-rule';
 import { VaultMoveCard } from '../../components/VaultMoveCard';
 import { SSO_PROVIDER_NAMES, type SsoProvider } from '../../utils/sso-providers';
 import { signedPost, anchorUrl as getAnchorUrl } from '../../utils/node-post';
-import { DEAL_WORDS, ASKED_PUSH_WORDS, FEEDBACK_LIVE, FORUM_PUSH_WORDS, NEW_EVENT_PUSH_WORDS, askedPushOn, forumNoticesOn, forumPublicOn, newEventPushOn, beanPoolSettingsEntries, CONTACT_VALUE_LIMIT, knockSwitchShown, ledgerPeerName, MEMBER_NAME_MAX, memberNameLine, NAME_BOX_WORDS, notANameIn, PEEK_WORDS, signInsToRefresh, settingSaver, t, word, formatNumber, type QuizResult, type ReadState, showInviterSwitchWords, SIGN_OUT_WORDS, deleteRowLine } from '@beanpool/core';
+import { DEAL_WORDS, ASKED_PUSH_WORDS, FEEDBACK_LIVE, FORUM_PUSH_WORDS, NEW_EVENT_PUSH_WORDS, askedPushOn, forumNoticesOn, forumPublicOn, newEventPushOn, beanPoolSettingsEntries, CONTACT_VALUE_LIMIT, knockSwitchShown, ledgerPeerName, MEMBER_NAME_MAX, memberNameLine, NAME_BOX_WORDS, notANameIn, PEEK_WORDS, signInsToRefresh, settingSaver, t, word, formatNumber, type QuizResult, type ReadState, showInviterSwitchWords, SIGN_OUT_WORDS, deleteRowLine, deletedButWords, deletedWords, notDoneWords, typedToDelete, type DeleteAskNotDone, type DeleteSaid } from '@beanpool/core';
 import { openBeanPoolWebsite } from '../../utils/beanpool-links';
 import { PricingGuideModal } from '../../components/PricingGuideModal';
 import { useNodeProfile } from '../../utils/use-node-profile';
@@ -94,6 +91,7 @@ import { NodeAdminEntry } from '../../components/NodeAdminEntry';
 import { UseOnComputerRow } from '../../components/UseOnComputerRow';
 import { CommunityShapeSheet } from '../../components/CommunityShapeSheet';
 import { SignOutSheet, type NamesNote } from '../../components/settings/SignOutSheet';
+import { DeleteAccountPage } from '../../components/settings/DeleteAccountPage';
 import { howThisCommunityWorksLabelWords, howThisCommunityWorksSubtitleWords } from '../../components/settings/settings-lines';
 import { askNodeRole, canManageNode } from '../../utils/node-admin';
 import { MyKeyCodeCard } from '../../components/MyKeyCodeCard';
@@ -109,10 +107,7 @@ import { OwnerWordsCard } from '../../components/OwnerWordsCard';
 import { OneWayBackCard } from '../../components/OneWayBackCard';
 import { BlockedFriendRemove } from '../../components/BlockedFriendRemove';
 import { LanguageRow } from '../../components/LanguagePicker';
-import {
-    deleteFailedWords, deletePlanFailedWords, deletedButWords, keepsKeyWords, lastCommunityWords, listNameWords, reminderBeforeWords,
-    settingsLineWords, vaultCopyStaysWords,
-} from '../../components/settings/settings-lines';
+import { reminderBeforeWords, settingsLineWords, vaultCopyStaysWords } from '../../components/settings/settings-lines';
 import { failedTitle, signedRequestWords } from '../../components/signed-request-lines';
 import { welcomeLineWords } from '../../components/welcome/welcome-lines';
 import { ReadFailed } from '../../components/ReadFailed';
@@ -279,8 +274,6 @@ export default function SettingsScreen() {
         primaryBtnText: { color: colors.text.onBrand, fontSize: 16, fontWeight: 'bold' },
         backBtn: { marginTop: 16, alignItems: 'center', padding: 10 },
         backBtnText: { color: colors.text.secondary, fontSize: 14, fontWeight: '600' },
-        dangerBtn: { backgroundColor: colors.feedback.danger.bg, padding: 16, borderRadius: 12, alignItems: 'center', marginTop: 16, borderWidth: 1, borderColor: colors.feedback.danger.border },
-        dangerBtnText: { color: colors.feedback.danger.fg, fontSize: 14, fontWeight: 'bold' },
         infoText: { fontSize: 14, color: colors.text.secondary, marginBottom: 16, lineHeight: 20 },
         errorText: { color: colors.feedback.danger.fg, marginBottom: 16, textAlign: 'center' },
         
@@ -325,6 +318,8 @@ export default function SettingsScreen() {
     const [mode, setMode] = useState<SettingsMode>('menu');
     // A subpage opens at its top, and Back puts the list where the member left it (utils/subpage-at-top, sweep W31 = N13).
     const settingsScroll = useSubpageAtTop<KeyboardAwareScrollViewRef, SettingsMode>(mode, 'menu');
+    // Where the list draws Holiday Mode, for the delete page's link to it.
+    const holidayAt = React.useRef({ group: 0, row: 0 });
 
     // --- Protection state ---
     const [protectionResult, setProtectionResult] = useState<KeeperEnrolmentResult | null>(null);
@@ -1034,18 +1029,18 @@ export default function SettingsScreen() {
     // "Add a community by address" on a server with no owner yet: its card, instead of the server saved as a community.
     const [ownerless, setOwnerless] = useState<OwnerlessServer | null>(null);
     const [changeConfirm, setChangeConfirm] = useState('');
-    // The sign-out sheet (utils/in-screen-back.ts SignOutStep). It stays open under the 12 words or a sign-in opened from it.
+    // The sign-out sheet or the delete page (utils/in-screen-back.ts SignOutStep). It stays open under the 12 words or a sign-in opened from it.
     const [signOutStep, setSignOutStep] = useState<SignOutStep>('closed');
     // Android's Back on a page opened from the list goes where that page's own Back or Cancel button goes: the list, or the
-    // sign-out sheet it was opened from (utils/in-screen-back.ts). It used to leave the app (sweep 23 Dec, A2).
+    // sign-out sheet or the delete page it was opened from (utils/in-screen-back.ts). It used to leave the app (sweep 23 Dec, A2).
     const backStep = settingsBack({ mode, signOutStep });
     const signOutAskedRef = React.useRef(false);
     const signOutTurnRef = React.useRef(0);
     const goBack = () => { if (backStep) { setMode(backStep.mode); setSignOutStep(backStep.signOutStep); } };
     useInScreenBack(backStep ? goBack : null);
     const [purgeConfirm, setPurgeConfirm] = useState('');
-    // What Permanently Delete Account does on this phone (delete-here.ts): the other saved communities are asked as the
-    // member opens it, so the screen and its confirmation say whether the key stays. Null while they are asked.
+    // What Delete my account does on this phone (delete-here.ts): the other saved communities are asked as the member opens
+    // it, so the page says what stays before anything is typed. Null while they are asked.
     const [deletePlan, setDeletePlan] = useState<DeletePlan | null>(null);
     const [deletePlanError, setDeletePlanError] = useState<string | null>(null);
     const deletePlanTurnRef = React.useRef(0);
@@ -1060,9 +1055,11 @@ export default function SettingsScreen() {
                 if (turn === deletePlanTurnRef.current) setDeletePlanError(e instanceof Error ? e.message : String(e));
             });
     };
+    const openSignOut = () => { setSignOutStep('sheet'); setMode('signOut'); };
     const openDelete = () => {
         setPurgeConfirm('');
         setMode('delete');
+        setSignOutStep('delete');
         askDeletePlan();
     };
     const [seedConfirm, setSeedConfirm] = useState('');
@@ -1088,10 +1085,10 @@ export default function SettingsScreen() {
     useEffect(() => {
         if (mode !== 'protection') putProtectionWordsAway();
         if (mode !== 'seed') putSeedWordsAway();
-        // And the sign-out sheet closes on any page it doesn't open: the card's Edit, tapped while it shows.
+        // And the sign-out sheet or the delete page closes on any page it doesn't open: the card's Edit, tapped while it shows.
         setSignOutStep((step) => signOutStepOn(mode, step));
     }, [mode, putProtectionWordsAway, putSeedWordsAway]);
-    // A Sign out counts only on the step it was tapped on: Go back, Cancel, Back or another page takes it back.
+    // A Sign out, or a Delete my account, counts only on the step it was tapped on: Go back, Cancel, Back or another page takes it back.
     useEffect(() => { signOutTurnRef.current += 1; }, [mode, signOutStep]);
     useFocusEffect(
         React.useCallback(() => () => {
@@ -1862,113 +1859,81 @@ export default function SettingsScreen() {
         return null;
     }
 
-    async function handleNodePurge() {
+    /** A title and its lines, as the phone says them: over whatever page the member is on by the time the answer comes. */
+    const say = ({ title, lines }: DeleteSaid) => Alert.alert(title, lines.join('\n\n'));
+
+    function showDeleteOutcome(plan: DeletePlan, outcome: DeleteOutcome) {
+        // The phone's own reason comes in English from its utils (settings-lines.ts); a community's own words stay as given.
+        const inWords = (why: DeleteAskNotDone): DeleteAskNotDone => (why.kind === 'not-sent' ? { ...why, reason: settingsLineWords(why.reason) } : why);
+        switch (outcome.kind) {
+            case 'not-deleted':
+                say(notDoneWords('phone', plan.hereName, outcome.why.kind === 'still-unclear' ? { ...outcome.why, now: inWords(outcome.why.now) } : inWords(outcome.why)));
+                return;
+            case 'left-unfinished':
+                say(deletedButWords('phone', plan.hereName, outcome.reason, true));
+                return;
+            case 'left':
+                say(deletedWords(plan.hereName, plan.kind === 'this-one' ? plan.keeps.map((c) => c.name) : []));
+                // Through Welcome for the next community, as switching community does.
+                router.replace('/welcome');
+                return;
+            case 'vault-copy-stays':
+                // The account here is deleted and the key is still on the phone: the member chooses, and the
+                // phone is wiped only by their answer (utils/delete-here.ts finishLastDelete).
+                Alert.alert(
+                    t("Vault Copy Not Removed"),
+                    vaultCopyStaysWords(plan.hereName, outcome),
+                    [
+                        { text: t("Try Again"), onPress: () => { void finishDeleteAtLast(plan, 'try-again'); } },
+                        { text: t("Delete Anyway"), style: "destructive", onPress: () => { void finishDeleteAtLast(plan, 'delete-anyway'); } },
+                    ],
+                    { cancelable: false },
+                );
+                return;
+            case 'wipe-unfinished':
+                say(deletedButWords('phone', plan.hereName, outcome.reason, false));
+                return;
+            case 'wiped':
+                setIdentity(null);
+                say(deletedWords(plan.hereName));
+                return;
+        }
+    }
+
+    async function finishDeleteAtLast(plan: DeletePlan, choice: VaultCopyChoice) {
         if (!identity) return;
-        // Asked as the screen opened, and the button waits for it: the member confirms what the plan says, and exactly
-        // that happens.
+        setAdvancedLoading(true);
+        try {
+            showDeleteOutcome(plan, await finishLastDelete(identity, choice));
+        } finally {
+            setAdvancedLoading(false);
+        }
+    }
+
+    /**
+     * Delete my account (components/settings/DeleteAccountPage.tsx): the page has said what goes and what stays and the member
+     * typed their name, so the phone's lock is the last question. The community deletes the account; only its yes lets
+     * anything on the phone go, and then exactly what the page said (utils/delete-here.ts).
+     */
+    async function handleDeleteAccount() {
+        // Asked as the page opened, and the button waits for it: exactly what it said happens.
         const plan = deletePlan;
-        if (!plan) return;
-        // Accept either the node-held callsign (what the profile card shows) or the
-        // device-global one — they differ per node, and demanding the invisible one
-        // would leave the user typing the name in front of them and being rejected.
-        const purgeNames = [nodeCallsign, identity.callsign]
-            .filter((c): c is string => typeof c === 'string' && c.trim().length > 0)
-            .map(c => c.trim().toLowerCase());
-        if (purgeConfirm !== 'DELETE' && !purgeNames.includes(purgeConfirm.trim().toLowerCase())) {
-            Alert.alert(t("Warning"), t("You must type exactly '{word}' or '{name}' to permanently purge your account.", { word: 'DELETE', name: nodeCallsign || identity.callsign || 'CALLSIGN' }));
-            return;
-        }
-        const success = await authenticateUser(t('Confirm authentication to permanently purge your account from the node.'));
-        if (!success) return;
-
-        const words = hasMnemonic(identity);
-        const keptFor = plan.kind === 'this-one' ? listNameWords(plan.keeps.map((c) => c.name)) : '';
-
-        function showPurgeOutcome(outcome: DeleteOutcome) {
-            if (!identity || !plan) return;
-            switch (outcome.kind) {
-                case 'not-deleted':
-                    Alert.alert(t("Purge Failed"), deleteFailedWords(outcome.reason || t("Failed to purge account from node. Active deals holding Beans in trust may need to be completed or cancelled first."), words));
-                    return;
-                case 'left-unfinished':
-                    Alert.alert(t("Account Deleted Here"), deletedButWords(plan.hereName, outcome.reason, true, words));
-                    return;
-                case 'left':
-                    Alert.alert(
-                        t("Account Deleted Here"),
-                        words
-                            ? t('Your account at {here} has been permanently deleted. Your key and 12 words stay on this phone for {communities}.', { here: plan.hereName, communities: keptFor })
-                            : t('Your account at {here} has been permanently deleted. Your key stays on this phone for {communities}.', { here: plan.hereName, communities: keptFor }),
-                    );
-                    // Through Welcome for the next community, as switching community does.
-                    router.replace('/welcome');
-                    return;
-                case 'vault-copy-stays':
-                    // The account here is deleted and the key is still on the phone: the member chooses, and the
-                    // phone is wiped only by their answer (utils/delete-here.ts finishLastDelete).
-                    Alert.alert(
-                        t("Vault Copy Not Removed"),
-                        vaultCopyStaysWords(plan.hereName, outcome),
-                        [
-                            { text: t("Try Again"), onPress: () => { void finishPurgeAtLast('try-again'); } },
-                            { text: t("Delete Anyway"), style: "destructive", onPress: () => { void finishPurgeAtLast('delete-anyway'); } },
-                        ],
-                        { cancelable: false },
-                    );
-                    return;
-                case 'wipe-unfinished':
-                    Alert.alert(t("Account Purged"), deletedButWords(plan.hereName, outcome.reason, false, words));
-                    return;
-                case 'wiped':
-                    setIdentity(null);
-                    Alert.alert(t("Account Purged"), t("Your account and profile have been permanently purged from the community node."));
-                    return;
-            }
-        }
-
-        async function finishPurgeAtLast(choice: VaultCopyChoice) {
-            if (!identity) return;
+        // Either name counts: the one this community shows, and the phone's own. They differ per community.
+        if (!identity || !plan || !typedToDelete(purgeConfirm, [nodeCallsign, identity.callsign])) return;
+        // One at a time, and only on the page it was asked on, as a Sign out: a second tap, or a pass that lands after the
+        // member went back or left the tab, deletes nothing.
+        if (signOutAskedRef.current) return;
+        signOutAskedRef.current = true;
+        const turn = signOutTurnRef.current;
+        try {
+            const success = await authenticateUser(t("Confirm it's you to delete your account."));
+            if (!success || turn !== signOutTurnRef.current) return;
             setAdvancedLoading(true);
-            try {
-                const outcome = await finishLastDelete(identity, choice);
-                showPurgeOutcome(outcome);
-            } finally {
-                setAdvancedLoading(false);
-            }
+            showDeleteOutcome(plan, await deleteAccountHere(identity, plan));
+        } finally {
+            signOutAskedRef.current = false;
+            setAdvancedLoading(false);
         }
-
-        // Whole sentences per variant: where it deletes, and whether the 12 words could have undone it.
-        const purgeWhat = plan.kind === 'this-one'
-            ? (words
-                ? t('This will permanently delete your profile, listings, and data at {here}. Your Bean balance there will be settled with its Commons Pool. This CANNOT be undone, even with your 12-word phrase.', { here: plan.hereName })
-                : t('This will permanently delete your profile, listings, and data at {here}. Your Bean balance there will be settled with its Commons Pool. This CANNOT be undone.', { here: plan.hereName }))
-            : (words
-                ? t('This will permanently delete your profile, listings, and data from the community node and wipe this phone. Your Bean balance will be settled with the Commons Pool. This CANNOT be undone, even with your 12-word phrase.')
-                : t('This will permanently delete your profile, listings, and data from the community node and wipe this phone. Your Bean balance will be settled with the Commons Pool. This CANNOT be undone.'));
-        Alert.alert(
-            t("Permanent Node Purge"),
-            plan.kind === 'this-one'
-                ? `${purgeWhat}\n\n${keepsKeyWords(plan, words)}`
-                : `${purgeWhat}\n\n${lastCommunityWords(plan, words, hasVault())}`,
-            [
-                { text: t("Cancel"), style: "cancel" },
-                {
-                    text: t("Permanently Purge"),
-                    style: "destructive",
-                    onPress: async () => {
-                        setAdvancedLoading(true);
-                        try {
-                            // The node deletes the account here; only once it has, the phone leaves this community
-                            // (other communities keep the key) or is wiped as Sign Out wipes it (the last one).
-                            const outcome = await deleteAccountHere(identity, plan);
-                            showPurgeOutcome(outcome);
-                        } finally {
-                            setAdvancedLoading(false);
-                        }
-                    }
-                }
-            ]
-        );
     }
 
     // Account Protection's ways back (vault rethink VR0, design §4.5), in a build with BeanPool's key vault: the 12 words
@@ -2242,7 +2207,7 @@ export default function SettingsScreen() {
 
                 {/* ─── App Settings ─── */}
                 <Text style={styles.sectionHeader}>{t("APP SETTINGS")}</Text>
-                <View style={styles.menuGroup}>
+                <View style={styles.menuGroup} onLayout={(e) => { holidayAt.current.group = e.nativeEvent.layout.y; }}>
                     {/* Appearance: the look, one list of four (components/AppearanceChoice.tsx); per device, the same in every community */}
                     <View style={styles.appearanceBlock}>
                         <View style={styles.appearanceHeader}>
@@ -2337,7 +2302,7 @@ export default function SettingsScreen() {
                         </Pressable>
                     )}
                     {/* Holiday Mode — pause your presence; hides your offers, stops new requests */}
-                    <View style={[styles.menuBtn, styles.menuBtnLast]}>
+                    <View style={[styles.menuBtn, styles.menuBtnLast]} onLayout={(e) => { holidayAt.current.row = e.nativeEvent.layout.y; }}>
                         <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🌴</Text></View>
                         <View style={styles.menuTextBesideSwitch}>
                             <Text style={styles.menuText}>{t("Holiday Mode")}</Text>
@@ -2489,7 +2454,7 @@ export default function SettingsScreen() {
                 {/* ─── Leaving ─── */}
                 <Text style={styles.sectionHeader}>{t(SIGN_OUT_WORDS.leaving)}</Text>
                 <View style={styles.menuGroup}>
-                    <Pressable style={styles.menuBtn} onPress={() => { setSignOutStep('sheet'); setMode('signOut'); }} accessibilityRole="button">
+                    <Pressable style={styles.menuBtn} onPress={openSignOut} accessibilityRole="button">
                         <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🚪</Text></View>
                         <View style={{ flex: 1 }}>
                             <Text style={styles.menuText}>{t(SIGN_OUT_WORDS.row.phone)}</Text>
@@ -3434,125 +3399,26 @@ export default function SettingsScreen() {
 
             {mode === 'delete' && (
                 <View style={styles.card}>
-                    <Text style={{ fontSize: 18, fontWeight: 'bold', color: colors.feedback.danger.fg, marginBottom: 8 }}>
-                        {t(SIGN_OUT_WORDS.deleteRow)}
-                    </Text>
-
-                    {(() => {
-                        const purgeNames = [nodeCallsign, identity?.callsign]
-                            .filter((c): c is string => typeof c === 'string' && c.trim().length > 0)
-                            .map(c => c.trim().toLowerCase());
-                        const typedPurge = purgeConfirm.trim().toLowerCase();
-                        const isPurgeInputValid = purgeConfirm === 'DELETE' || purgeNames.includes(typedPurge);
-                        // The button waits for the other communities' answers: the confirmation says what stays.
-                        const purgeBlocked = advancedLoading || !isPurgeInputValid || !deletePlan;
-                        const words = hasMnemonic(identity);
-
-                        return (
-                            <View style={{ gap: 12, marginTop: 4 }}>
-                                <View style={{ backgroundColor: colors.feedback.danger.bg, borderWidth: 1, borderColor: colors.feedback.danger.border, borderRadius: 12, padding: 12 }}>
-                                    <Text style={{ color: colors.feedback.danger.fg, fontSize: 13, lineHeight: 18, fontWeight: 'bold' }}>
-                                        {t("⚠️ Warning: Irreversible Node Purge")}
-                                    </Text>
-                                    <Text style={{ color: colors.feedback.danger.fg, fontSize: 13, lineHeight: 18, marginTop: 4 }}>
-                                        {deletePlan
-                                            ? t('This will permanently delete your profile, listings, and messages at {here}.', { here: deletePlan.hereName })
-                                            : t('This will permanently delete your profile, listings, and messages at this community.')}
-                                    </Text>
-                                    <Text style={{ color: colors.feedback.danger.fg, fontSize: 13, lineHeight: 18, marginTop: 4 }}>
-                                        {settingsLineWords(DELETE_CARD_LINE)} <Text style={{ fontWeight: 'bold' }}>{words ? t('Cannot be undone, even with your 12-word phrase.') : t('Cannot be undone.')}</Text>
-                                    </Text>
-                                </View>
-
-                                {/* What stays on this phone: the key for the other communities, or nothing at the last one. */}
-                                {!deletePlan && !deletePlanError && (
-                                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }} accessibilityLiveRegion="polite">
-                                        <ActivityIndicator size="small" color={colors.text.secondary} />
-                                        <Text style={[styles.infoText, { flex: 1 }]}>{settingsLineWords(DELETE_CHECKING_LINE)}</Text>
-                                    </View>
-                                )}
-                                {deletePlanError && (
-                                    <View style={{ gap: 8 }}>
-                                        <Text style={{ color: colors.feedback.danger.fg, fontSize: 13, lineHeight: 18 }} accessibilityLiveRegion="polite">
-                                            {deletePlanFailedWords(deletePlanError)}
-                                        </Text>
-                                        <Pressable style={styles.backBtn} onPress={askDeletePlan} accessibilityRole="button" accessibilityLabel={t("Check your other communities again")}>
-                                            <Text style={styles.backBtnText}>{t("Try Again")}</Text>
-                                        </Pressable>
-                                    </View>
-                                )}
-                                {deletePlan?.kind === 'this-one' && (
-                                    <View style={{ backgroundColor: colors.feedback.info.bg, borderWidth: 1, borderColor: colors.feedback.info.border, borderRadius: 12, padding: 12, gap: 6 }}>
-                                        <Text style={{ color: colors.text.body, fontSize: 13, lineHeight: 18 }}>
-                                            🔑 {keepsKeyWords(deletePlan, words)}
-                                        </Text>
-                                        <Text style={{ color: colors.text.secondary, fontSize: 13, lineHeight: 18 }}>{settingsLineWords(SIGN_OUT_INSTEAD_LINE)}</Text>
-                                    </View>
-                                )}
-                                {deletePlan?.kind === 'last' && (words ? (
-                                    <View style={{ backgroundColor: colors.feedback.warning.bg, borderWidth: 1, borderColor: colors.feedback.warning.border, borderRadius: 12, padding: 12, gap: 8 }}>
-                                        <Text style={{ color: colors.feedback.warning.fg, fontSize: 13, lineHeight: 18 }}>
-                                            {lastCommunityWords(deletePlan, true, hasVault())}
-                                        </Text>
-                                        <Pressable
-                                            style={{ backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.feedback.warning.border, padding: 10, borderRadius: 8, alignItems: 'center', minHeight: 44, justifyContent: 'center' }}
-                                            onPress={() => { setSeedConfirm(''); setSeedVisible(false); setMode('seed'); }}
-                                            accessibilityRole="button"
-                                            accessibilityLabel={t("View Recovery Words First")}
-                                        >
-                                            <Text style={{ color: colors.feedback.warning.fg, fontSize: 13, fontWeight: '700' }}><Text>🔑</Text> {t("View Recovery Words First")}</Text>
-                                        </Pressable>
-                                    </View>
-                                ) : (
-                                    <View style={{ gap: 8 }}>
-                                        <Text style={styles.infoText}>{lastCommunityWords(deletePlan, false, hasVault())}</Text>
-                                        <NoWordsNotice
-                                            kind="before-wipe"
-                                            colors={colors}
-                                            action={{ label: settingsLineWords(NO_WORDS_CHECK_FIRST), onPress: () => setMode('protection') }}
-                                        />
-                                    </View>
-                                ))}
-
-                                <Text style={styles.label}>{t("TYPE '{word}' OR '{name}' TO CONFIRM", { word: 'DELETE', name: nodeCallsign || identity?.callsign || 'CALLSIGN' })}</Text>
-                                <TextInput
-                                    style={[styles.input, { textAlign: 'center', fontWeight: 'bold', color: colors.feedback.danger.fg, borderColor: colors.feedback.danger.border }]}
-                                    value={purgeConfirm}
-                                    onChangeText={setPurgeConfirm}
-                                    placeholder="DELETE"
-                                    placeholderTextColor={colors.text.secondary}
-                                    autoCapitalize="none"
-                                    autoCorrect={false}
-                                    accessibilityLabel={t('Type {word} or your callsign to confirm permanent node purge', { word: 'DELETE' })}
-                                />
-
-                                <Pressable 
-                                    style={[
-                                        styles.dangerBtn, 
-                                        { minHeight: 48, justifyContent: 'center' },
-                                        purgeBlocked && { opacity: 0.5 }
-                                    ]}
-                                    onPress={handleNodePurge}
-                                    disabled={purgeBlocked}
-                                    accessibilityRole="button"
-                                    // The visible words, one key for both, the emoji outside it (WCAG 2.5.3); "from node" is the hint's.
-                                    accessibilityLabel={advancedLoading ? t('Purging Account...') : t('Permanently Purge Account')}
-                                    accessibilityHint={deletePlan?.kind === 'this-one'
-                                        ? t('Irreversibly deletes account data at this community; this phone keeps your key for your other communities')
-                                        : t('Irreversibly deletes account data from the community node and wipes this phone')}
-                                    accessibilityState={{ disabled: purgeBlocked }}
-                                >
-                                    <Text style={styles.dangerBtnText}>
-                                        {advancedLoading ? t('Purging Account...') : <><Text>🔥</Text> {t('Permanently Purge Account')}</>}
-                                    </Text>
-                                </Pressable>
-
-                                <Pressable style={styles.backBtn} onPress={goBack} accessibilityRole="button" accessibilityLabel={t("Back to Settings")}>
-                                    <Text style={styles.backBtnText}><Text>←</Text> {t("Back to Settings")}</Text>
-                                </Pressable>
-                            </View>
-                        );
-                    })()}
+                    <DeleteAccountPage
+                        colors={colors}
+                        community={protectionNodeLabel}
+                        names={[nodeCallsign, identity?.callsign]}
+                        beans={showsBeans}
+                        wordsHere={hasMnemonic(identity)}
+                        withVault={hasVault()}
+                        plan={deletePlan}
+                        planError={deletePlanError}
+                        typed={purgeConfirm}
+                        busy={advancedLoading}
+                        onType={setPurgeConfirm}
+                        onAskAgain={askDeletePlan}
+                        onShowWords={() => void handleShowSeedWords()}
+                        onWaysBack={() => setMode('protection')}
+                        onSignOut={openSignOut}
+                        onHoliday={() => { settingsScroll.landHomeAt(holidayAt.current.group + holidayAt.current.row - 80); setMode('menu'); }}
+                        onDelete={() => void handleDeleteAccount()}
+                        onBack={goBack}
+                    />
                 </View>
             )}
 

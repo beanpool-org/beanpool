@@ -2855,8 +2855,8 @@
     "other": "{n} artículos y servicios de referencia"
   },
   "{n} keeper|{n} keepers": {
-    "one": "{n} encargado",
-    "other": "{n} encargados"
+    "one": "{n} custodio",
+    "other": "{n} custodios"
   },
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "one": "{n} miembro encontrado (los primeros {limit}: escribe más del nombre para filtrar)",

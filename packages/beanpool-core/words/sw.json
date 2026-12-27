@@ -3921,6 +3921,8 @@
     "one": "siku {n} imebaki",
     "other": "siku {n} zimebaki"
   },
+  "Block {name}": "Mzuie {name}",
+  "Unblock {name}": "Ondoa kizuizi kwa {name}",
   "Approve and hold in trust": "Idhinisha na ushikilie kwa amana",
   "Cancel deal": "Ghairi makubaliano",
   "{n} hour|{n} hours": {

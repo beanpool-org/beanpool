@@ -1184,7 +1184,7 @@ const HOLDS: Holds[] = [
     { name: 'blocked here, on this phone', blocked: true, before: async () => { await blockUser(them.publicKey); await blockSyncsEndedForTests(); } },
     {
         name: 'blocked on this phone from a card "In C", another held community', blocked: true,
-        before: async () => { await blockUser(them.publicKey, me.publicKey, 'User Blocked by Member', undefined, C); await blockSyncsEndedForTests(); },
+        before: async () => { await blockUser(them.publicKey, me.publicKey, 'Spam or scam', C); await blockSyncsEndedForTests(); },
     },
     { name: 'blocked in the web app at the community that judges', blocked: true, before: async (at) => { blockedInWebAppAt(at, them.publicKey); await roundReadsLists(); } },
     { name: 'blocked in the web app at another held community', blocked: true, before: async () => { blockedInWebAppAt(C, them.publicKey); await roundReadsLists(); } },

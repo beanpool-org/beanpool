@@ -96,7 +96,7 @@ async function contextFor(community?: string | null): Promise<{ ctx: OutsideMail
  */
 export async function blockFromAcross(community: string | null | undefined, key: string): Promise<void> {
     const found = await contextFor(community).catch(() => null);
-    await blockUser(key, undefined, undefined, undefined, found?.inPlace ?? undefined);
+    await blockUser(key, undefined, undefined, found?.inPlace ?? undefined);
     if (found) await setOutsideQuiet(found.ctx, key, true).catch(() => {});
 }
 

@@ -4273,6 +4273,8 @@
     "many": "осталось {n} дней",
     "other": "осталось {n} дня"
   },
+  "Block {name}": "Заблокировать {name}",
+  "Unblock {name}": "Разблокировать {name}",
   "Approve and hold in trust": "Подтвердить и удержать",
   "Cancel deal": "Отменить сделку",
   "{n} hour|{n} hours": {

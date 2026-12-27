@@ -125,7 +125,10 @@ vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => ({ identity: ME
 vi.mock('../../components/MemberAvatar', () => ({ MemberAvatar: () => createElement('span', { 'data-avatar': 'true' }) }));
 // An event's page is its own screen (components/EventDetail), for the events sweep.
 vi.mock('../../components/EventDetail', () => ({ EventDetail: () => null }));
-vi.mock('../blocklist', () => ({ blockUser: async () => {}, getBlockedUsers: async () => [], BLOCKLIST_UPDATED_EVENT: 'blocklist_updated' }));
+vi.mock('../../components/useModalKeyboardLift', () => ({ useModalKeyboardLift: () => ({ lift: 0, maxHeight: 500 }) }));
+const blocks = vi.hoisted(() => ({ calls: [] as unknown[][] }));
+vi.mock('../members-lookup', async (importOriginal) => ({ ...(await importOriginal<typeof import('../members-lookup')>()), memberSeesReports: async () => null }));
+vi.mock('../blocklist', () => ({ blockAndReport: async (...args: unknown[]) => { blocks.calls.push(args); return { made: true, report: args[1] ? 'sent' : 'none' }; }, isUserBlocked: async () => false, getBlockedUsers: async () => [], BLOCKLIST_UPDATED_EVENT: 'blocklist_updated' }));
 const profile = vi.hoisted(() => ({ status: { complete: true, missingName: false, missingAvatar: false } }));
 vi.mock('../profile-status', async (importOriginal) => ({ ...(await importOriginal<typeof import('../profile-status')>()), getProfileStatus: async () => profile.status }));
 const net = vi.hoisted(() => ({ calls: [] as string[], answer: null as null | ((name: string, args: unknown[]) => Promise<unknown> | undefined) }));
@@ -213,6 +216,12 @@ async function open(post: Record<string, unknown>, lang: UiLang = 'xx', db?: Par
     await act(async () => { root.render(createElement(LanguageProvider as any, { deviceTags: ['en-US'], initial: lang }, createElement(PostDetailScreen)) as any); });
     await settle();
 }
+const tapId = async (id: string) => {
+    const el = host.querySelector(`[data-testid="${id}"]`);
+    expect(el, id).toBeTruthy();
+    await act(async () => { (el as HTMLElement).click(); });
+    await settle(4);
+};
 /** A button by its words in the pseudo-locale; for a sentence with a {name} in it, by the words before the name. */
 const press = async (text: string) => {
     const want = pseudoLocalise(text).split('{')[0];
@@ -266,9 +275,24 @@ describe("a listing's page in the pseudo-locale: every word on it came through t
         expect(host.textContent).toContain(pseudoLocalise('SELECT REPORT REASON'));
         await press('Spam or scam');
         expect(bypassing(), 'the report form').toEqual([]);
-        await press('Block User');
-        expect(alerts.said.length).toBeGreaterThan(2);
-        expect(bypassing(), 'the block question').toEqual([]);
+        // Block, beside Report at the foot: the sheet (parity slice R1). The block alone reports nobody and names no post.
+        await press('Block {name}');
+        expect(host.querySelector('[data-testid="member-sheet-block"]')?.textContent).toContain(pseudoLocalise('Block {name}?').replace('{name}', String(OFFER.author_callsign)));
+        expect(bypassing(), 'the block sheet').toEqual([]);
+        blocks.calls.length = 0;
+        await tapId('member-sheet-submit');
+        expect(blocks.calls).toEqual([[OFFER.author_pubkey, null]]);
+        expect(alerts.said).toEqual([]);
+    });
+
+    it('Child safety picked on a listing\'s Block sheet goes with the block as picked, about the person: no post is named', async () => {
+        await open(OFFER, 'en');
+        blocks.calls.length = 0;
+        await tapId('post-block');
+        await tapId('member-sheet-also');
+        await act(async () => { Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Child safety')!.click(); });
+        await tapId('member-sheet-submit');
+        expect(blocks.calls).toEqual([[OFFER.author_pubkey, { reporterPubkey: ME.publicKey, reason: 'Child safety' }]]);
     });
 
     it('an Offer by the hour: the confirmation asks the hours; a profile with no photo is asked for one first', async () => {

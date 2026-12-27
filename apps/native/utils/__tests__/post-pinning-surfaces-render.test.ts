@@ -17,6 +17,8 @@ import { createRoot, type Root } from 'react-dom/client';
 
 const alerts = vi.hoisted(() => [] as Array<{ title: string; msg?: string; buttons?: Array<{ text: string; onPress?: () => void }> }>);
 const who = vi.hoisted(() => ({ role: null as null | string, pins: true, me: 'me'.repeat(32) }));
+// The Report and Block sheet is drawn in report-block-sheet-render.test.ts; here it only has to be a component.
+vi.mock('../../components/ReportBlockSheet', () => ({ ReportBlockSheet: () => null }));
 vi.mock('react-native', () => {
     const el = (tag: string) => (props: Record<string, any>) => {
         const { children, onPress, accessibilityLabel, accessibilityRole, disabled, value, onChangeText, testID } = props;

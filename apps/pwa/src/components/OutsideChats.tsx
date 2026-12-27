@@ -318,22 +318,25 @@ export function OutsideChatThread({ chatId, onBack, onAccepted }: { chatId: stri
 
     return (
         <div data-testid="outside-chat" className="p-4 max-w-3xl mx-auto w-full" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            {/* Stays at the top as the chat scrolls: below 768 px there is no tab bar to leave by (slice CH3). */}
-            <div data-testid="chat-top-row" style={{ ...chatTopRow, display: 'flex', alignItems: 'flex-start', gap: '0.5rem', flexWrap: 'wrap' }}>
+            {/* Back stays at the top as the chat scrolls: below 768 px there is no tab bar to leave by (slice CH3). Back alone:
+                Mute and Block wrap under it on a narrow screen, and pinned too they covered a third of the chat. */}
+            <div data-testid="chat-top-row" style={chatTopRow}>
                 <button type="button" data-testid="chat-back" onClick={onBack} style={{ ...button, flex: '0 0 auto', background: 'none', border: 'none', paddingLeft: 0, minHeight: '44px', minWidth: '44px' }}>
                     <span aria-hidden="true">‹ </span>{t('Back to chats')}
                 </button>
-                {chat && chat.state === 'open' && (
-                    <button type="button" data-testid="outside-chat-quiet" aria-pressed={quiet} onClick={() => void toggleQuiet()} style={{ ...button, flex: '0 0 auto', marginLeft: 'auto' }}>
-                        {quiet ? t('Unmute') : t('Mute notifications')}
-                    </button>
-                )}
-                {chat && chat.state !== 'request' && (
-                    <button type="button" data-testid="outside-chat-block" onClick={() => setBlocking(true)} style={{ ...danger, flex: '0 0 auto', marginLeft: chat.state === 'open' ? undefined : 'auto' }}>
+            </div>
+            {chat && chat.state !== 'request' && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: '0.5rem' }}>
+                    {chat.state === 'open' && (
+                        <button type="button" data-testid="outside-chat-quiet" aria-pressed={quiet} onClick={() => void toggleQuiet()} style={{ ...button, flex: '0 0 auto' }}>
+                            {quiet ? t('Unmute') : t('Mute notifications')}
+                        </button>
+                    )}
+                    <button type="button" data-testid="outside-chat-block" onClick={() => setBlocking(true)} style={{ ...danger, flex: '0 0 auto' }}>
                         {t('Block')}
                     </button>
-                )}
-            </div>
+                </div>
+            )}
             {!chat ? (
                 <p style={{ color: 'var(--text-secondary)' }}>{t('This chat is not in this browser.')}</p>
             ) : (

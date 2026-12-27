@@ -246,6 +246,16 @@ describe("Back closes a chat to the list, and the words typed wait in its box", 
         await onTheList('after the second Back');
     });
 
+    // Mute and Block wrap under Back on a narrow screen: pinned with it, they covered a third of a 320 × 569 chat.
+    it('the row that stays at the top of a chat with another community holds Back and nothing else', async () => {
+        await show();
+        await CHATS.find((c) => c.where === 'a chat with someone in another community')!.open();
+        const pinned = screen.getByTestId('chat-top-row');
+        expect(within(pinned).getAllByRole('button')).toEqual([screen.getByTestId('chat-back')]);
+        expect(screen.getByTestId('outside-chat-quiet')).toBeInTheDocument();
+        expect(screen.getByTestId('outside-chat-block')).toBeInTheDocument();
+    });
+
     it('while the Chat tab shows its Forum side, a chat left open under it is not on the screen', async () => {
         await show();
         await show({ open: 'dm-kofi' });

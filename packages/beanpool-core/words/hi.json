@@ -3907,6 +3907,8 @@
     "one": "{n} दिन शेष",
     "other": "{n} दिन शेष"
   },
+  "Messages\u0004talk pane": "संदेश",
+  "Groups\u0004talk pane": "समूह",
   "Show my 12 words": "मेरे 12 शब्द दिखाएं",
   "I still have my 12 words": "मेरे पास अभी भी मेरे 12 शब्द हैं",
   "Add a sign-in": "साइन-इन जोड़ें",
@@ -4048,6 +4050,9 @@
   "{items} and {last}": "{items} और {last}",
   "Holiday Mode": "हॉलिडे मोड",
   "Not deleted": "नहीं हटाया गया",
+  "An enterprise": "एक उद्यम",
+  "Someone": "कोई",
+  "A member or an enterprise": "एक सदस्य या एक उद्यम",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "आपके पुष्टि करने पर फलियाँ ट्रस्ट में रखी जाएँगी।",
   "The Beans are held in trust when {name} says yes.": "{name} के हाँ कहने पर फलियाँ ट्रस्ट में रखी जाएँगी।",
@@ -4067,5 +4072,21 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "यह सौदा रद्द करें? ट्रस्ट में रखी फलियाँ {name} को वापस जाएँगी।",
   "Deal cancelled. The Beans went back to you.": "सौदा रद्द हो गया। फलियाँ आपको वापस मिल गईं।",
   "Deal cancelled. The Beans went back to {name}.": "सौदा रद्द हो गया। फलियाँ {name} को वापस चली गईं।",
-  "the buyer": "खरीदार"
+  "the buyer": "खरीदार",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "one": "समापन जारी ({n} दिन शेष · {name} द्वारा शुरू किया गया)",
+    "other": "समापन जारी ({n} दिन शेष · {name} द्वारा शुरू किया गया)"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "one": "समापन जारी ({n} दिन शेष · एक व्यवस्थापक द्वारा शुरू किया गया)",
+    "other": "समापन जारी ({n} दिन शेष · एक व्यवस्थापक द्वारा शुरू किया गया)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "one": "समापन जारी ({n} दिन शेष · एक सहयोगी द्वारा शुरू किया गया)",
+    "other": "समापन जारी ({n} दिन शेष · एक सहयोगी द्वारा शुरू किया गया)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "one": "समापन जारी ({n} दिन शेष)",
+    "other": "समापन जारी ({n} दिन शेष)"
+  }
 }

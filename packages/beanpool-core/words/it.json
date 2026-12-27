@@ -3907,6 +3907,8 @@
     "one": "{n} giorno rimasto",
     "other": "{n} giorni rimasti"
   },
+  "Messages\u0004talk pane": "Messaggi",
+  "Groups\u0004talk pane": "Gruppi",
   "Show my 12 words": "Mostra le mie 12 parole",
   "I still have my 12 words": "Ho ancora le mie 12 parole",
   "Add a sign-in": "Aggiungi un accesso",
@@ -4048,6 +4050,9 @@
   "{items} and {last}": "{items} e {last}",
   "Holiday Mode": "Modalità vacanza",
   "Not deleted": "Non eliminato",
+  "An enterprise": "Un'impresa",
+  "Someone": "Qualcuno",
+  "A member or an enterprise": "Un membro o un'impresa",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "I fagioli restano in garanzia quando confermi.",
   "The Beans are held in trust when {name} says yes.": "I fagioli restano in garanzia quando {name} dice di sì.",
@@ -4067,5 +4072,21 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "Annullare questo accordo? I fagioli in garanzia tornano a {name}.",
   "Deal cancelled. The Beans went back to you.": "Accordo annullato. I fagioli sono tornati a te.",
   "Deal cancelled. The Beans went back to {name}.": "Accordo annullato. I fagioli sono tornati a {name}.",
-  "the buyer": "chi compra"
+  "the buyer": "chi compra",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "one": "In liquidazione ({n} giorno rimasto · avviata da {name})",
+    "other": "In liquidazione ({n} giorni rimasti · avviata da {name})"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "one": "In liquidazione ({n} giorno rimasto · avviata da un custode)",
+    "other": "In liquidazione ({n} giorni rimasti · avviata da un custode)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "one": "In liquidazione ({n} giorno rimasto · avviata da un collaboratore)",
+    "other": "In liquidazione ({n} giorni rimasti · avviata da un collaboratore)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "one": "In liquidazione ({n} giorno rimasto)",
+    "other": "In liquidazione ({n} giorni rimasti)"
+  }
 }

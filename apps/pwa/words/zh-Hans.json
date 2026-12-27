@@ -608,7 +608,6 @@
   "Description (optional)": "描述（可选）",
   "Detecting...": "正在检测...",
   "Device Linked Successfully!": "设备已成功关联！",
-  "Direct": "私信",
   "Direct emergency support grant from Commons pool to a member": "从公共资金池直接向成员提供紧急纾困资助",
   "Dismiss": "忽略",
   "Dismiss clipboard suggestion": "忽略剪贴板建议",
@@ -1827,7 +1826,6 @@
   "Start a community": "建立社区",
   "Start a working group, guild, or team to coordinate discussions.": "创建工作组、公会或团队以协调沟通与讨论。",
   "Start again": "重新开始",
-  "Start by sending a DM or creating a group.": "从发送私信或创建群组开始。",
   "Start one with +: a chat group, a project or an enterprise.": "点击 + 发起一个：聊天群组、项目或企业。",
   "Start wind-up": "开始清算结业",
   "Starting Wind-Up…": "正在启动清算…",
@@ -2215,7 +2213,6 @@
   "Touches: {what}": "涉及：{what}",
   "Trade Partners": "交易伙伴",
   "Transaction Fee": "交易费",
-  "Transactions": "交易明细",
   "Transfer": "转账",
   "Transfer failed": "转账失败",
   "Translated by machine: some words may be wrong.": "机器翻译:部分词语可能有误。",
@@ -2409,15 +2406,6 @@
   "Wind-up initiated. 7-day grace period has begun.": "已启动清算。7 天宽限期已开始。",
   "Winding Up": "清算中",
   "Winding up": "清算中",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "other": "清算中（剩余 {n} 天 · 由协作者发起）"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "other": "清算中（剩余 {n} 天 · 由管理者发起）"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "other": "清算中（剩余 {n} 天 · 由 {name} 发起）"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "清算将把 {amount} 豆子归还公共资金池，解除 {n} 位协作者的职务，并永久关闭 {name}。任何协作者均可在接下来的 7 天内终止此操作。"
   },
@@ -3032,7 +3020,6 @@
   "✅ Recovery Stopped: All active recovery sessions have been cancelled.": "✅ 恢复已停止：所有活动的恢复会话均已取消。",
   "✅ Redeemed ({count})": "✅ 已兑换 ({count})",
   "✅ Release Beans": "✅ 释放豆子",
-  "✉️ New DM": "✉️ 新私信",
   "✋ Fulfillment Requests ({n})": "✋ 申请帮助人数（{n}）",
   "✏️ Edit": "✏️ 编辑",
   "✏️ Edit Post": "✏️ 编辑帖子",
@@ -3095,7 +3082,6 @@
   "💡 Trust is a saturating curve over the real value you trade — diverse trades climb fastest, and it levels off near the top so no one runs away. Gifts don't build trust.": "💡 信任是基于你交易的真实价值的饱和曲线 — 多元化交易上升最快，且在顶部趋于平缓以防差距过大。赠礼不建立信任分。",
   "💬 Collaborate with {name}": "💬 与 {name} 协作",
   "💬 Message": "💬 发消息",
-  "💬 Messages": "💬 消息",
   "💬 Nudge {name} in Chat": "💬 在聊天中提醒 {name}",
   "💸 CASH TOO": "💸 亦收现金",
   "💸 Cash also needed — for fuel or materials": "💸 亦需现金 — 用于燃油或材料",
@@ -4884,7 +4870,6 @@
   "The enterprise": "该企业",
   "For {group} only. Who can see it stays as it is.": "仅限 {group}。可见范围保持不变。",
   "Price unit": "计价单位",
-  "👥 Contacts": "👥 联系人",
   "member": "成员",
   "This member": "这位成员",
   "Daily (/day)": "按天 (/天)",
@@ -4893,6 +4878,22 @@
   "Yearly (/yr)": "按年 (/年)",
   "Per kilo (/kg)": "按公斤 (/公斤)",
   "Couldn't load more posts.": "无法加载更多帖子。",
+  "New message": "新消息",
+  "Filter and sort": "筛选与排序",
+  "⇅ Recent": "⇅ 最近",
+  "✉ Unread": "✉ 未读",
+  "Beans: High": "豆子：从高到低",
+  "Beans: Low": "豆子：从低到高",
+  "👫 Friends Only": "👫 仅好友",
+  "✉ Unread Only": "✉ 仅未读",
+  "✓ All": "✓ 全部",
+  "Read Status": "已读状态",
+  "Reset Defaults": "恢复默认",
+  "✕ Close": "✕ 关闭",
+  "No messages yet": "暂无消息",
+  "Browse Market": "浏览市集",
+  "New\u0004conversation": "新",
+  "Search chats, posts, partners": "搜索聊天、帖子、伙伴",
   "A neighbour offered to do this. Approve to hold the Beans in trust.": "一位邻居愿意做这件事。批准后豆子将被托管。",
   "Could not cancel.": "无法取消。",
   "Update your name & photo": "更新你的名字和照片",
@@ -4901,5 +4902,9 @@
   "Pricing Guide": "定价指南",
   "Polls": "投票",
   "Add a post": "发布内容",
-  "Filters": "筛选"
+  "Filters": "筛选",
+  "↑ Sent to {name}": "↑ 已发给 {name}",
+  "↓ Received from {name}": "↓ 已收到 {name} 的付款",
+  "an enterprise": "一家企业",
+  "Unknown\u0004a host with no name": "未知"
 }

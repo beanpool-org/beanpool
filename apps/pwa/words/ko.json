@@ -608,7 +608,6 @@
   "Description (optional)": "설명 (선택 사항)",
   "Detecting...": "감지 중...",
   "Device Linked Successfully!": "기기를 연결했어요!",
-  "Direct": "1:1 대화",
   "Direct emergency support grant from Commons pool to a member": "공유 풀에서 멤버에게 직접 지급하는 긴급 구호 지원금",
   "Dismiss": "닫기",
   "Dismiss clipboard suggestion": "클립보드 추천 닫기",
@@ -1827,7 +1826,6 @@
   "Start a community": "커뮤니티 시작하기",
   "Start a working group, guild, or team to coordinate discussions.": "소통을 조율할 실무 그룹, 길드, 팀을 시작해 보세요.",
   "Start again": "다시 시작",
-  "Start by sending a DM or creating a group.": "1:1 메시지를 보내거나 그룹을 만들어 시작하세요.",
   "Start one with +: a chat group, a project or an enterprise.": "+ 버튼으로 대화 모임, 프로젝트 또는 기업을 시작해 보세요.",
   "Start wind-up": "정리 절차 시작",
   "Starting Wind-Up…": "정리를 시작하는 중…",
@@ -2215,7 +2213,6 @@
   "Touches: {what}": "대상: {what}",
   "Trade Partners": "거래 상대방",
   "Transaction Fee": "거래 수수료",
-  "Transactions": "거래 내역",
   "Transfer": "이체",
   "Transfer failed": "송금 실패",
   "Translated by machine: some words may be wrong.": "기계로 번역했어요. 틀린 단어가 있을 수 있어요.",
@@ -2409,15 +2406,6 @@
   "Wind-up initiated. 7-day grace period has begun.": "정리 절차가 시작되었어요. 7일간의 유예 기간이 적용돼요.",
   "Winding Up": "정리 진행 중",
   "Winding up": "정리 절차 진행 중",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "other": "정리 진행 중 ({n}일 남음 · 협력자가 시작)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "other": "정리 진행 중 ({n}일 남음 · 운영자가 시작)"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "other": "정리 진행 중 ({n}일 남음 · {name}님이 시작)"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "정리 시 {amount} 콩이 공유 공간으로 반환되고, 협력자 {n}명이 해제되며, {name}이(가) 완전히 종료돼요. 향후 7일 동안 협력자 누구나 이를 중단할 수 있어요."
   },
@@ -3032,7 +3020,6 @@
   "✅ Recovery Stopped: All active recovery sessions have been cancelled.": "✅ 복구 중단됨: 모든 활성 복구 세션이 취소되었습니다.",
   "✅ Redeemed ({count})": "✅ 사용됨 ({count})",
   "✅ Release Beans": "✅ 콩 지급",
-  "✉️ New DM": "✉️ 새 1:1 메시지",
   "✋ Fulfillment Requests ({n})": "✋ 이행 요청 ({n})",
   "✏️ Edit": "✏️ 수정",
   "✏️ Edit Post": "✏️ 게시물 수정",
@@ -3095,7 +3082,6 @@
   "💡 Trust is a saturating curve over the real value you trade — diverse trades climb fastest, and it levels off near the top so no one runs away. Gifts don't build trust.": "💡 신뢰는 실제 거래 가치에 따라 완만하게 상승하는 곡선을 따릅니다 — 다양한 거래가 가장 빠르게 오르며, 상위권에서는 완만해져 격차가 지나치게 벌어지지 않습니다. 단순 선물은 신뢰를 올리지 않습니다.",
   "💬 Collaborate with {name}": "💬 {name}님과 협업하기",
   "💬 Message": "💬 메시지",
-  "💬 Messages": "💬 메시지",
   "💬 Nudge {name} in Chat": "💬 대화에서 {name}님 쿡 찌르기",
   "💸 CASH TOO": "💸 현금 포함",
   "💸 Cash also needed — for fuel or materials": "💸 현금 실비 필요 — 연료나 자재비",
@@ -4884,7 +4870,6 @@
   "The enterprise": "이 기업",
   "For {group} only. Who can see it stays as it is.": "{group} 전용이에요. 공개 대상은 그대로 유지돼요.",
   "Price unit": "가격 단위",
-  "👥 Contacts": "👥 연락처",
   "member": "멤버",
   "This member": "이 멤버",
   "Daily (/day)": "매일 (/일)",
@@ -4893,6 +4878,22 @@
   "Yearly (/yr)": "매년 (/년)",
   "Per kilo (/kg)": "kg당 (/kg)",
   "Couldn't load more posts.": "게시물을 더 불러오지 못했어요.",
+  "New message": "새 메시지",
+  "Filter and sort": "필터 및 정렬",
+  "⇅ Recent": "⇅ 최근순",
+  "✉ Unread": "✉ 읽지 않음",
+  "Beans: High": "콩: 높은순",
+  "Beans: Low": "콩: 낮은순",
+  "👫 Friends Only": "👫 친구만",
+  "✉ Unread Only": "✉ 읽지 않음만",
+  "✓ All": "✓ 전체",
+  "Read Status": "읽음 상태",
+  "Reset Defaults": "기본값으로 초기화",
+  "✕ Close": "✕ 닫기",
+  "No messages yet": "아직 메시지가 없어요",
+  "Browse Market": "장터 둘러보기",
+  "New\u0004conversation": "새 대화",
+  "Search chats, posts, partners": "대화, 게시물, 파트너 검색",
   "A neighbour offered to do this. Approve to hold the Beans in trust.": "이웃이 이 일을 하겠다고 했어요. 승인하면 콩이 신뢰 보관돼요.",
   "Could not cancel.": "취소하지 못했어요.",
   "Update your name & photo": "이름과 사진 바꾸기",
@@ -4901,5 +4902,9 @@
   "Pricing Guide": "가격 가이드",
   "Polls": "투표",
   "Add a post": "게시물 추가",
-  "Filters": "필터"
+  "Filters": "필터",
+  "↑ Sent to {name}": "↑ {name}에게 보냄",
+  "↓ Received from {name}": "↓ {name}에게서 받음",
+  "an enterprise": "기업",
+  "Unknown\u0004a host with no name": "알 수 없음"
 }

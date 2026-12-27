@@ -618,7 +618,6 @@
   "Description (optional)": "Descrição (opcional)",
   "Detecting...": "Detectando...",
   "Device Linked Successfully!": "Dispositivo vinculado com sucesso!",
-  "Direct": "Direto",
   "Direct emergency support grant from Commons pool to a member": "Subsídio direto de apoio emergencial do fundo dos Bens comuns para um membro",
   "Dismiss": "Dispensar",
   "Dismiss clipboard suggestion": "Dispensar sugestão da área de transferência",
@@ -1857,7 +1856,6 @@
   "Start a community": "Começar uma comunidade",
   "Start a working group, guild, or team to coordinate discussions.": "Inicie um grupo de trabalho, guilda ou equipe para coordenar conversas.",
   "Start again": "Começar de novo",
-  "Start by sending a DM or creating a group.": "Comece enviando uma mensagem direta ou criando um grupo.",
   "Start one with +: a chat group, a project or an enterprise.": "Comece um com +: um grupo de conversa, um projeto ou um empreendimento.",
   "Start wind-up": "Iniciar encerramento",
   "Starting Wind-Up…": "Iniciando encerramento…",
@@ -2255,7 +2253,6 @@
   "Touches: {what}": "Envolve: {what}",
   "Trade Partners": "Parceiros de troca",
   "Transaction Fee": "Taxa de transação",
-  "Transactions": "Transações",
   "Transfer": "Transferência",
   "Transfer failed": "Falha na transferência",
   "Translated by machine: some words may be wrong.": "Traduzido por máquina: algumas palavras podem estar erradas.",
@@ -2455,18 +2452,6 @@
   "Wind-up initiated. 7-day grace period has begun.": "Encerramento iniciado. O período de carência de 7 dias começou.",
   "Winding Up": "Em encerramento",
   "Winding up": "Em liquidação",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "Em encerramento (resta {n} dia · iniciado por um colaborador)",
-    "other": "Em encerramento (restam {n} dias · iniciado por um colaborador)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "Em encerramento (resta {n} dia · iniciado por um custódio)",
-    "other": "Em encerramento (restam {n} dias · iniciado por um custódio)"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "Em encerramento (resta {n} dia · iniciado por {name})",
-    "other": "Em encerramento (restam {n} dias · iniciado por {name})"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "O encerramento devolve {amount} feijões aos Bens comuns, libera {n} colaborador e fecha {name} permanentemente. Qualquer colaborador pode interromper isso nos próximos 7 dias.",
     "other": "O encerramento devolve {amount} feijões aos Bens comuns, libera {n} colaboradores e fecha {name} permanentemente. Qualquer colaborador pode interromper isso nos próximos 7 dias."
@@ -3142,7 +3127,6 @@
   "✅ Recovery Stopped: All active recovery sessions have been cancelled.": "✅ Recuperação interrompida: Todas as sessões de recuperação ativas foram canceladas.",
   "✅ Redeemed ({count})": "✅ Resgatados ({count})",
   "✅ Release Beans": "✅ Liberar feijões",
-  "✉️ New DM": "✉️ Nova mensagem direta",
   "✋ Fulfillment Requests ({n})": "✋ Pedidos de atendimento ({n})",
   "✏️ Edit": "✏️ Editar",
   "✏️ Edit Post": "✏️ Editar anúncio",
@@ -3206,7 +3190,6 @@
   "💡 Trust is a saturating curve over the real value you trade — diverse trades climb fastest, and it levels off near the top so no one runs away. Gifts don't build trust.": "💡 A confiança é uma curva progressiva sobre o valor real das trocas: trocas variadas sobem mais rápido e se estabilizam no topo para que ninguém dispare na frente. Presentes não geram confiança.",
   "💬 Collaborate with {name}": "💬 Colaborar com {name}",
   "💬 Message": "💬 Mensagem",
-  "💬 Messages": "💬 Mensagens",
   "💬 Nudge {name} in Chat": "💬 Dar um toque em {name} na conversa",
   "💸 CASH TOO": "💸 DINHEIRO TAMBÉM",
   "💸 Cash also needed — for fuel or materials": "💸 Também é preciso dinheiro — para combustível ou materiais",
@@ -5068,7 +5051,6 @@
   "Price unit": "Unidade de preço",
   "👥 Your contacts": "👥 Seus contatos",
   "👥 Import contacts": "👥 Importar contatos",
-  "👥 Contacts": "👥 Contatos",
   "Your contacts are back: {n} person.|Your contacts are back: {n} people.": {
     "one": "Seus contatos voltaram: {n} pessoa.",
     "other": "Seus contatos voltaram: {n} pessoas."
@@ -5085,6 +5067,22 @@
   "Yearly (/yr)": "Anual (/ano)",
   "Per kilo (/kg)": "Por quilo (/kg)",
   "Couldn't load more posts.": "Não foi possível carregar mais publicações.",
+  "New message": "Nova mensagem",
+  "Filter and sort": "Filtrar e ordenar",
+  "⇅ Recent": "⇅ Recentes",
+  "✉ Unread": "✉ Não lidas",
+  "Beans: High": "Feijões: maior",
+  "Beans: Low": "Feijões: menor",
+  "👫 Friends Only": "👫 Apenas amigos",
+  "✉ Unread Only": "✉ Apenas não lidas",
+  "✓ All": "✓ Todos",
+  "Read Status": "Status de leitura",
+  "Reset Defaults": "Restaurar padrões",
+  "✕ Close": "✕ Fechar",
+  "No messages yet": "Nenhuma mensagem ainda",
+  "Browse Market": "Explorar o mercado",
+  "New\u0004conversation": "Nova",
+  "Search chats, posts, partners": "Buscar conversas, publicações, parceiros",
   "A neighbour offered to do this. Approve to hold the Beans in trust.": "Um vizinho se ofereceu para fazer. Aprove para deixar os feijões em custódia.",
   "Could not cancel.": "Não foi possível cancelar.",
   "Update your name & photo": "Atualize seu nome e sua foto",
@@ -5093,5 +5091,9 @@
   "Pricing Guide": "Guia de preços",
   "Polls": "Votações",
   "Add a post": "Adicionar publicação",
-  "Filters": "Filtros"
+  "Filters": "Filtros",
+  "↑ Sent to {name}": "↑ Enviado para {name}",
+  "↓ Received from {name}": "↓ Recebido de {name}",
+  "an enterprise": "um empreendimento",
+  "Unknown\u0004a host with no name": "Desconhecido"
 }

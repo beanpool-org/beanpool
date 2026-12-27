@@ -58,7 +58,7 @@ describe('Talk → Messages: newest line first, for everyone in the chat', () =>
     it('✉ Unread, when the member picks it, puts unread first, newest first within; Beans sorts keep newest first in a tie', () => {
         const rows = [...messagesBefore(), row('unread-new', 4, { unread: 1 })];
         expect(order(rows, 'unread')).toEqual(['unread-new', 'stale', 'fresh', 'outside', 'dm']);
-        const priced = [row('a', 1, { postPrice_c: 500 }), row('b', 2, { postPrice_c: 500 }), row('c', 3, { pendingAmount_c: 100 }), row('d', 4)];
+        const priced = [row('a', 1, { pendingAmount_c: 500 }), row('b', 2, { pendingAmount_c: 500 }), row('c', 3, { pendingAmount_c: 100 }), row('d', 4)];
         expect(order(priced as any, 'credits_desc')).toEqual(['b', 'a', 'c', 'd']);
         expect(order(priced as any, 'credits_asc')).toEqual(['d', 'c', 'b', 'a']);
     });

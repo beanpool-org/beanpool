@@ -1190,8 +1190,6 @@
   "Resident\u0004trust tier": "Sakin",
   "Steward\u0004trust tier": "Temsilci",
   "Elder\u0004trust tier": "Büyük",
-  "Messages\u0004talk pane": "Mesajlar",
-  "Groups\u0004talk pane": "Gruplar",
   "People\u0004talk pane": "Kişiler",
   "🔓 Release Beans": "🔓 Fasulyeleri serbest bırak",
   "⭐ Leave Review": "⭐ Değerlendirme Yap",
@@ -3640,18 +3638,6 @@
   "This project has completed its purpose and wound up permanently. Surplus was returned to the Commons, collaborators were released, and listings are closed.": "Bu proje amacını tamamladı ve kalıcı olarak tasfiye edildi. Fazlalık Ortak'a iade edildi, iş birlikçiler serbest bırakıldı ve ilanlar kapatıldı.",
   "This enterprise has completed its purpose and wound up permanently. Surplus was returned to the Commons, keepers were released, and listings are closed.": "Bu girişim amacını tamamladı ve kalıcı olarak tasfiye edildi. Fazlalık Ortak'a iade edildi, sorumlular serbest bırakıldı ve ilanlar kapatıldı.",
   "Winding Up": "Tasfiye Ediliyor",
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "Tasfiye ediliyor ({n} gün kaldı · {name} başlattı)",
-    "other": "Tasfiye ediliyor ({n} gün kaldı · {name} başlattı)"
-  },
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "Tasfiye ediliyor ({n} gün kaldı · bir iş birlikçi başlattı)",
-    "other": "Tasfiye ediliyor ({n} gün kaldı · bir iş birlikçi başlattı)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "Tasfiye ediliyor ({n} gün kaldı · bir sorumlu başlattı)",
-    "other": "Tasfiye ediliyor ({n} gün kaldı · bir sorumlu başlattı)"
-  },
   "This project is winding down. Listings are inactive and cannot be bought. Any collaborator can stop this during the 7-day grace period.": "Bu proje tasfiye ediliyor. İlanlar devre dışıdır ve satın alınamaz. Herhangi bir iş birlikçi 7 günlük ek süre içinde bunu durdurabilir.",
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Bu girişim tasfiye ediliyor. İlanlar devre dışıdır ve satın alınamaz. Herhangi bir sorumlu 7 günlük ek süre içinde bunu durdurabilir.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "7 günlük ek süre doldu. Tamamlanmaya hazır.",

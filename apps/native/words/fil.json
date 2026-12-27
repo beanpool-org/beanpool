@@ -1189,8 +1189,6 @@
   "Resident\u0004trust tier": "Residente",
   "Steward\u0004trust tier": "Pangasiwa",
   "Elder\u0004trust tier": "Pinuno",
-  "Messages\u0004talk pane": "Mga Mensahe",
-  "Groups\u0004talk pane": "Mga Grupo",
   "People\u0004talk pane": "Mga Tao",
   "🔓 Release Beans": "🔓 I-release ang munggo",
   "⭐ Leave Review": "⭐ Mag-iwan ng Review",
@@ -3639,18 +3637,6 @@
   "This project has completed its purpose and wound up permanently. Surplus was returned to the Commons, collaborators were released, and listings are closed.": "Natapos na ng proyektong ito ang layunin nito at tuluyan nang isinara. Naibalik ang labis sa Komun, pinalaya ang mga katuwang, at isinara ang mga listing.",
   "This enterprise has completed its purpose and wound up permanently. Surplus was returned to the Commons, keepers were released, and listings are closed.": "Natapos na ng negosyong ito ang layunin nito at tuluyan nang isinara. Naibalik ang labis sa Komun, pinalaya ang mga tagapangalaga, at isinara ang mga listing.",
   "Winding Up": "Nagsasara",
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "Nagsasara ({n} araw ang natitira · sinimulan ni {name})",
-    "other": "Nagsasara ({n} araw ang natitira · sinimulan ni {name})"
-  },
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "Nagsasara ({n} araw ang natitira · sinimulan ng isang katuwang)",
-    "other": "Nagsasara ({n} araw ang natitira · sinimulan ng isang katuwang)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "Nagsasara ({n} araw ang natitira · sinimulan ng isang tagapangalaga)",
-    "other": "Nagsasara ({n} araw ang natitira · sinimulan ng isang tagapangalaga)"
-  },
   "This project is winding down. Listings are inactive and cannot be bought. Any collaborator can stop this during the 7-day grace period.": "Nasa 7-araw na palugit ang proyektong ito bago ang permanenteng pagsasara. Maaaring kanselahin ng sinumang katuwang ang pagsasara anumang oras.",
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Nasa 7-araw na palugit ang negosyong ito bago ang permanenteng pagsasara. Maaaring kanselahin ng sinumang tagapangalaga ang pagsasara anumang oras.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "Lumipas na ang 7-araw na palugit. Handa nang tapusin.",

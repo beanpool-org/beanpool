@@ -1129,8 +1129,6 @@
   "Resident\u0004trust tier": "Warga",
   "Steward\u0004trust tier": "Pengelola",
   "Elder\u0004trust tier": "Tetua",
-  "Messages\u0004talk pane": "Pesan",
-  "Groups\u0004talk pane": "Grup",
   "People\u0004talk pane": "Orang",
   "🔓 Release Beans": "🔓 Lepaskan kacang",
   "⭐ Leave Review": "⭐ Beri Ulasan",
@@ -3500,15 +3498,6 @@
   "This project has completed its purpose and wound up permanently. Surplus was returned to the Commons, collaborators were released, and listings are closed.": "Proyek ini telah menyelesaikan tujuannya dan ditutup secara permanen. Surplus dikembalikan ke sarana bersama, kolaborator dilepaskan, dan listing ditutup.",
   "This enterprise has completed its purpose and wound up permanently. Surplus was returned to the Commons, keepers were released, and listings are closed.": "Usaha ini telah menyelesaikan tujuannya dan ditutup secara permanen. Surplus dikembalikan ke sarana bersama, pengurus dilepaskan, dan listing ditutup.",
   "Winding Up": "Sedang Ditutup",
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "other": "Sedang ditutup (tersisa {n} hari · dimulai oleh {name})"
-  },
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "other": "Sedang ditutup (tersisa {n} hari · dimulai oleh kolaborator)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "other": "Sedang ditutup (tersisa {n} hari · dimulai oleh pengurus)"
-  },
   "This project is winding down. Listings are inactive and cannot be bought. Any collaborator can stop this during the 7-day grace period.": "Proyek ini dalam masa tenggang 7 hari sebelum ditutup secara permanen. Kolaborator mana pun dapat membatalkannya kapan saja.",
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Usaha ini dalam masa tenggang 7 hari sebelum ditutup secara permanen. Pengurus mana pun dapat membatalkannya kapan saja.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "Masa tenggang 7 hari telah berakhir. Siap untuk diselesaikan.",

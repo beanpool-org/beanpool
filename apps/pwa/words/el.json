@@ -617,7 +617,6 @@
   "Description (optional)": "Περιγραφή (προαιρετικό)",
   "Detecting...": "Εντοπισμός...",
   "Device Linked Successfully!": "Η συσκευή συνδέθηκε με επιτυχία!",
-  "Direct": "Άμεση",
   "Direct emergency support grant from Commons pool to a member": "Άμεσο έκτακτο βοήθημα στήριξης από το κοινό ταμείο προς ένα μέλος",
   "Dismiss": "Παράβλεψη",
   "Dismiss clipboard suggestion": "Παράβλεψη πρότασης προχείρου",
@@ -1856,7 +1855,6 @@
   "Start a community": "Ξεκινήστε μια κοινότητα",
   "Start a working group, guild, or team to coordinate discussions.": "Ξεκίνα μια ομάδα εργασίας, συντεχνία ή ομάδα για τον συντονισμό συζητήσεων.",
   "Start again": "Έναρξη ξανά",
-  "Start by sending a DM or creating a group.": "Ξεκινήστε στέλνοντας προσωπικό μήνυμα ή δημιουργώντας ομάδα.",
   "Start one with +: a chat group, a project or an enterprise.": "Ξεκίνα μία με το +: μια ομάδα συνομιλίας, ένα έργο ή ένα εγχείρημα.",
   "Start wind-up": "Έναρξη εκκαθάρισης",
   "Starting Wind-Up…": "Έναρξη εκκαθάρισης…",
@@ -2254,7 +2252,6 @@
   "Touches: {what}": "Αφορά: {what}",
   "Trade Partners": "Συνεργάτες ανταλλαγής",
   "Transaction Fee": "Τέλος συναλλαγής",
-  "Transactions": "Συναλλαγές",
   "Transfer": "Μεταφορά",
   "Transfer failed": "Η μεταφορά απέτυχε",
   "Translated by machine: some words may be wrong.": "Μεταφράστηκε αυτόματα: κάποιες λέξεις μπορεί να είναι λάθος.",
@@ -2454,18 +2451,6 @@
   "Wind-up initiated. 7-day grace period has begun.": "Η εκκαθάριση ξεκίνησε. Η 7ήμερη περίοδος χάριτος άρχισε.",
   "Winding Up": "Υπό εκκαθάριση",
   "Winding up": "Σε διαδικασία κλεισίματος",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "Υπό εκκαθάριση (απομένει {n} ημέρα · ξεκίνησε από έναν συνεργάτη)",
-    "other": "Υπό εκκαθάριση (απομένουν {n} ημέρες · ξεκίνησε από έναν συνεργάτη)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "Υπό εκκαθάριση (απομένει {n} ημέρα · ξεκίνησε από έναν υπεύθυνο)",
-    "other": "Υπό εκκαθάριση (απομένουν {n} ημέρες · ξεκίνησε από έναν υπεύθυνο)"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "Υπό εκκαθάριση (απομένει {n} ημέρα · ξεκίνησε από {name})",
-    "other": "Υπό εκκαθάριση (απομένουν {n} ημέρες · ξεκίνησε από {name})"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "Η εκκαθάριση επιστρέφει {amount} φασόλια στα Κοινά, αποδεσμεύει {n} συνεργάτη και κλείνει οριστικά το {name}. Οποιοσδήποτε συνεργάτης μπορεί να το σταματήσει για τις επόμενες 7 ημέρες.",
     "other": "Η εκκαθάριση επιστρέφει {amount} φασόλια στα Κοινά, αποδεσμεύει {n} συνεργάτες και κλείνει οριστικά το {name}. Οποιοσδήποτε συνεργάτης μπορεί να το σταματήσει για τις επόμενες 7 ημέρες."
@@ -3141,7 +3126,6 @@
   "✅ Recovery Stopped: All active recovery sessions have been cancelled.": "✅ Η ανάκτηση διακόπηκε: Όλες οι ενεργές συνεδρίες ανάκτησης ακυρώθηκαν.",
   "✅ Redeemed ({count})": "✅ Εξαργυρώθηκαν ({count})",
   "✅ Release Beans": "✅ Αποδέσμευση φασολιών",
-  "✉️ New DM": "✉️ Νέο προσωπικό μήνυμα",
   "✋ Fulfillment Requests ({n})": "✋ Αιτήματα εκπλήρωσης ({n})",
   "✏️ Edit": "✏️ Επεξεργασία",
   "✏️ Edit Post": "✏️ Επεξεργασία ανάρτησης",
@@ -3205,7 +3189,6 @@
   "💡 Trust is a saturating curve over the real value you trade — diverse trades climb fastest, and it levels off near the top so no one runs away. Gifts don't build trust.": "💡 Η εμπιστοσύνη ακολουθεί μια ομαλή καμπύλη κορεσμού με βάση την πραγματική αξία των συναλλαγών σας — οι ποικίλες συναλλαγές ανεβαίνουν ταχύτερα και η καμπύλη εξομαλύνεται στην κορυφή. Τα δώρα δεν χτίζουν εμπιστοσύνη.",
   "💬 Collaborate with {name}": "💬 Συνεργασία με {name}",
   "💬 Message": "💬 Μήνυμα",
-  "💬 Messages": "💬 Μηνύματα",
   "💬 Nudge {name} in Chat": "💬 Υπενθύμιση στον χρήστη {name} στη συνομιλία",
   "💸 CASH TOO": "💸 ΚΑΙ ΜΕΤΡΗΤΑ",
   "💸 Cash also needed — for fuel or materials": "💸 Απαιτούνται και μετρητά — για καύσιμα ή υλικά",
@@ -5066,7 +5049,6 @@
   "Price unit": "Μονάδα τιμής",
   "👥 Your contacts": "👥 Οι επαφές σου",
   "👥 Import contacts": "👥 Εισαγωγή επαφών",
-  "👥 Contacts": "👥 Επαφές",
   "Your contacts are back: {n} person.|Your contacts are back: {n} people.": {
     "one": "Οι επαφές σου επέστρεψαν: {n} άτομο.",
     "other": "Οι επαφές σου επέστρεψαν: {n} άτομα."
@@ -5083,6 +5065,22 @@
   "Yearly (/yr)": "Ετησίως (/έτος)",
   "Per kilo (/kg)": "Ανά κιλό (/kg)",
   "Couldn't load more posts.": "Δεν ήταν δυνατή η φόρτωση περισσότερων αναρτήσεων.",
+  "New message": "Νέο μήνυμα",
+  "Filter and sort": "Φιλτράρισμα και ταξινόμηση",
+  "⇅ Recent": "⇅ Πρόσφατα",
+  "✉ Unread": "✉ Μη αναγνωσμένα",
+  "Beans: High": "Φασόλια: Υψηλές",
+  "Beans: Low": "Φασόλια: Χαμηλές",
+  "👫 Friends Only": "👫 Μόνο φίλοι",
+  "✉ Unread Only": "✉ Μόνο μη αναγνωσμένα",
+  "✓ All": "✓ Όλα",
+  "Read Status": "Κατάσταση ανάγνωσης",
+  "Reset Defaults": "Επαναφορά προεπιλογών",
+  "✕ Close": "✕ Κλείσιμο",
+  "No messages yet": "Δεν υπάρχουν μηνύματα ακόμα",
+  "Browse Market": "Περιήγηση στην Αγορά",
+  "New\u0004conversation": "Νέο",
+  "Search chats, posts, partners": "Αναζήτηση συνομιλιών, αναρτήσεων, συνεργατών",
   "A neighbour offered to do this. Approve to hold the Beans in trust.": "Ένας γείτονας προσφέρθηκε να το κάνει. Εγκρίνετε για να μπουν τα φασόλια σε καταπίστευμα.",
   "Could not cancel.": "Δεν ήταν δυνατή η ακύρωση.",
   "Update your name & photo": "Αλλάξτε όνομα και φωτογραφία",
@@ -5091,5 +5089,9 @@
   "Pricing Guide": "Οδηγός τιμολόγησης",
   "Polls": "Δημοσκοπήσεις",
   "Add a post": "Προσθήκη ανάρτησης",
-  "Filters": "Φίλτρα"
+  "Filters": "Φίλτρα",
+  "↑ Sent to {name}": "↑ Στάλθηκαν: {name}",
+  "↓ Received from {name}": "↓ Λήφθηκαν: {name}",
+  "an enterprise": "ένα εγχείρημα",
+  "Unknown\u0004a host with no name": "Άγνωστος"
 }

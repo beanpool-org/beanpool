@@ -52,7 +52,7 @@ import { groupKeyring } from '../lib/group-chat-keys';
 import { indexedDbGroupLockStore } from '../lib/group-chat-lock-store';
 import { groupIdKey, lockedGroupsOrNull } from '../lib/group-hold';
 import { isKnownDmConversation } from '../lib/dm-guard';
-import { readChatSettings, homeChatPicked, createHomeBellSettle, HOME_BELL_SETTLE_MS } from '@beanpool/core';
+import { ledgerPeerName, readChatSettings, homeChatPicked, createHomeBellSettle, HOME_BELL_SETTLE_MS } from '@beanpool/core';
 import { LEARN_HOME_WORDS, knowledgeToCheckLine, learnFigureCount, learnHomeLines, forumOn, forumPublicOn } from '@beanpool/core';
 import type { ChatPickRow } from '../components/AddCardDialog';
 import { useCommunityInfo } from '../lib/features';
@@ -999,7 +999,7 @@ async function loadChatRows(publicKey: string): Promise<ChatPickRow[]> {
         if (!dmIds.has(c.id) || seen.has(c.id)) continue;
         if (c.request && c.request.state !== 'accepted' && c.request.from !== publicKey) continue;
         seen.add(c.id);
-        chats.push({ conversationId: c.id, kind: 'dm', name: c.peerCallsign || t('Someone'), at: null });
+        chats.push({ conversationId: c.id, kind: 'dm', name: ledgerPeerName({ name: c.peerCallsign }), at: null });
     }
     return chats;
 }
@@ -2800,7 +2800,8 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                 case 'my-deals': return onNavigate('marketplace');
                 case 'decide': return onNavigate(...DECIDE_DOOR);
                 case 'chat': return onNavigate('messages', target.conversationId);
-                case 'unread-messages': case 'your-groups': return onNavigate('messages');
+                case 'unread-messages': return onNavigate('messages');
+                case 'your-groups': return onNavigate('messages-groups');
                 // A keepers' vote is never in Commons → Decide: it lands on the enterprise, whose Decisions block lists it.
                 case 'enterprise': return onNavigate('enterprise', target.id);
                 // A group's vote lands on the group: its info, where its Decisions block is; never the Messages list.

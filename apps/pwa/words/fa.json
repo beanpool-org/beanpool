@@ -618,7 +618,6 @@
   "Description (optional)": "توضیحات (اختیاری)",
   "Detecting...": "در حال تشخیص...",
   "Device Linked Successfully!": "دستگاه با موفقیت متصل شد!",
-  "Direct": "مستقیم",
   "Direct emergency support grant from Commons pool to a member": "کمک‌هزینه حمایتی اضطراری مستقیم از صندوق مشترک به یک عضو",
   "Dismiss": "بستن",
   "Dismiss clipboard suggestion": "رد کردن پیشنهاد کلیپ‌بورد",
@@ -1857,7 +1856,6 @@
   "Start a community": "راه‌اندازی جامعه",
   "Start a working group, guild, or team to coordinate discussions.": "برای هماهنگی گفتگوها، یک گروه کاری، صنف یا تیم تشکیل دهید.",
   "Start again": "شروع دوباره",
-  "Start by sending a DM or creating a group.": "با ارسال پیام مستقیم یا ایجاد گروه شروع کنید.",
   "Start one with +: a chat group, a project or an enterprise.": "با + یکی بسازید: یک گروه گفتگو، یک پروژه یا یک طرح تجاری.",
   "Start wind-up": "شروع مراحل تعطیلی",
   "Starting Wind-Up…": "در حال آغاز تصفیه…",
@@ -2255,7 +2253,6 @@
   "Touches: {what}": "مربوط به: {what}",
   "Trade Partners": "شرکای مبادله",
   "Transaction Fee": "کارمزد معامله",
-  "Transactions": "تراکنش‌ها",
   "Transfer": "انتقال",
   "Transfer failed": "انتقال ناموفق بود",
   "Translated by machine: some words may be wrong.": "ترجمه ماشینی است: ممکن است برخی کلمه‌ها غلط باشند.",
@@ -2455,18 +2452,6 @@
   "Wind-up initiated. 7-day grace period has begun.": "تصفیه آغاز شد. مهلت ۷ روزه شروع شده است.",
   "Winding Up": "در حال تصفیه",
   "Winding up": "در حال تعطیلی",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط یک همکار)",
-    "other": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط یک همکار)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط یک مدیر)",
-    "other": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط یک مدیر)"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط {name})",
-    "other": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط {name})"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "تصفیه {amount} لوبیا را به مشاع بازمی‌گرداند، {n} همکار را آزاد می‌کند، و {name} را برای همیشه می‌بندد. هر همکاری می‌تواند طی ۷ روز آینده آن را متوقف کند.",
     "other": "تصفیه {amount} لوبیا را به مشاع بازمی‌گرداند، {n} همکار را آزاد می‌کند، و {name} را برای همیشه می‌بندد. هر همکاری می‌تواند طی ۷ روز آینده آن را متوقف کند."
@@ -3142,7 +3127,6 @@
   "✅ Recovery Stopped: All active recovery sessions have been cancelled.": "✅ بازیابی متوقف شد: همه نشست‌های فعال بازیابی لغو شدند.",
   "✅ Redeemed ({count})": "✅ استفاده‌شده ({count})",
   "✅ Release Beans": "✅ آزادسازی لوبیا",
-  "✉️ New DM": "✉️ پیام مستقیم جدید",
   "✋ Fulfillment Requests ({n})": "✋ درخواست‌های انجام ({n})",
   "✏️ Edit": "✏️ ویرایش",
   "✏️ Edit Post": "✏️ ویرایش پست",
@@ -3206,7 +3190,6 @@
   "💡 Trust is a saturating curve over the real value you trade — diverse trades climb fastest, and it levels off near the top so no one runs away. Gifts don't build trust.": "💡 اعتماد یک منحنی اشباع‌شونده روی ارزش واقعی معاملات است — معاملات متنوع سریع‌تر بالا می‌روند و نزدیک به اوج هموار می‌شود تا تعادل حفظ شود. هدایا اعتماد نمی‌سازند.",
   "💬 Collaborate with {name}": "💬 همکاری با {name}",
   "💬 Message": "💬 پیام",
-  "💬 Messages": "💬 پیام‌ها",
   "💬 Nudge {name} in Chat": "💬 یادآوری به {name} در چت",
   "💸 CASH TOO": "💸 پول نقد هم",
   "💸 Cash also needed — for fuel or materials": "💸 پول نقد هم لازم است — برای سوخت یا مواد",
@@ -5074,7 +5057,6 @@
   "Price unit": "واحد قیمت",
   "👥 Your contacts": "👥 مخاطبین شما",
   "👥 Import contacts": "👥 وارد کردن مخاطبین",
-  "👥 Contacts": "👥 مخاطبین",
   "Your contacts are back: {n} person.|Your contacts are back: {n} people.": {
     "one": "مخاطبین شما برگشتند: {n} نفر.",
     "other": "مخاطبین شما برگشتند: {n} نفر."
@@ -5091,6 +5073,22 @@
   "Yearly (/yr)": "سالانه (/سال)",
   "Per kilo (/kg)": "به ازای هر کیلو (/کیلو)",
   "Couldn't load more posts.": "بارگیری پست‌های بیشتر ممکن نشد.",
+  "New message": "پیام جدید",
+  "Filter and sort": "فیلتر و مرتب‌سازی",
+  "⇅ Recent": "⇅ اخیر",
+  "✉ Unread": "✉ خوانده‌نشده",
+  "Beans: High": "لوبیا: زیاد",
+  "Beans: Low": "لوبیا: کم",
+  "👫 Friends Only": "👫 فقط دوستان",
+  "✉ Unread Only": "✉ فقط خوانده‌نشده",
+  "✓ All": "✓ همه",
+  "Read Status": "وضعیت خوانده‌شدن",
+  "Reset Defaults": "بازنشانی به پیش‌فرض",
+  "✕ Close": "✕ بستن",
+  "No messages yet": "هنوز پیامی نیست",
+  "Browse Market": "مشاهده بازار",
+  "New\u0004conversation": "جدید",
+  "Search chats, posts, partners": "جستجوی گفتگوها، پست‌ها و طرف‌های معامله",
   "A neighbour offered to do this. Approve to hold the Beans in trust.": "یکی از همسایه‌ها پیشنهاد داده این کار را انجام دهد. تأیید کنید تا لوبیا در امانت بماند.",
   "Could not cancel.": "امکان لغو وجود نداشت.",
   "Update your name & photo": "نام و عکس خود را به‌روز کنید",
@@ -5099,5 +5097,9 @@
   "Pricing Guide": "راهنمای قیمت‌گذاری",
   "Polls": "نظرسنجی‌ها",
   "Add a post": "افزودن پست",
-  "Filters": "فیلترها"
+  "Filters": "فیلترها",
+  "↑ Sent to {name}": "↑ ارسالی به {name}",
+  "↓ Received from {name}": "↓ دریافتی از {name}",
+  "an enterprise": "یک طرح تجاری",
+  "Unknown\u0004a host with no name": "ناشناس"
 }

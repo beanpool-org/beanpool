@@ -162,7 +162,7 @@ export function ListingReachField({
             </div>
             {reach === 'peers' && (
                 <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={t('Communities this listing is aimed at')}>
-                    {peerList.map(p => {
+                    {peerList.map((p, i) => {
                         const on = reachPeers.includes(p.peerId);
                         return (
                             <button
@@ -176,7 +176,8 @@ export function ListingReachField({
                                         : 'bg-white dark:bg-nature-800 text-nature-700 dark:text-nature-300 border-nature-300 dark:border-nature-700'
                                 }`}
                             >
-                                {on ? '✓ ' : ''}{p.callsign || t('Peer {id}', { id: p.peerId.slice(-8) })}
+                                {/* With no name: its place in the list, which tells two apart; never a bit of its key. */}
+                                {on ? '✓ ' : ''}{p.callsign || t('Peer {id}', { id: i + 1 })}
                             </button>
                         );
                     })}

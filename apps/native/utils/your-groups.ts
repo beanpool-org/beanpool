@@ -8,7 +8,7 @@
  * The helpers below are pure so the row wording and the one-header-for-every-chat label are unit tested.
  */
 
-import { bundledGroupEmblem, formatDate, groupNameShown, own, t, tn, word, type WordKey } from '@beanpool/core';
+import { bundledGroupEmblem, groupNameShown, own, t, tn, word, type WordKey } from '@beanpool/core';
 import type { GroupCategory, GroupItem } from './db';
 
 export type YourChatKind = 'group' | 'enterprise' | 'event';
@@ -157,17 +157,8 @@ export function previewLine(item: Pick<YourChat, 'lastMessage' | 'kind' | 'role'
     return m.authorCallsign ? t('{name}: {text}', { name: m.authorCallsign, text }) : t('Someone: {text}', { text });
 }
 
-/** "14:05" today, "Tue" this week, "12 Sep" before that. Empty for an unreadable timestamp. */
-export function rowTime(iso: string | null | undefined, now: Date = new Date()): string {
-    if (!iso) return '';
-    const t = new Date(iso);
-    if (isNaN(t.getTime())) return '';
-    const sameDay = t.toDateString() === now.toDateString();
-    if (sameDay) return `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`;
-    const ageDays = (now.getTime() - t.getTime()) / 86_400_000;
-    if (ageDays >= 0 && ageDays < 6) return formatDate(t, 'weekday');
-    return formatDate(t, 'day-month');
-}
+/** A row's time (core chat-list-view.ts, the web's too). */
+export { rowTime } from '@beanpool/core';
 
 /**
  * The words of one message in a node-readable chat. Spoken and removed messages arrive base64 (plaintext-v1);
@@ -404,7 +395,7 @@ export function inviteLandingConvenor(
     card: { convenorCallsign?: string | null } | null | undefined,
 ): string | null {
     const fromRoster = active.find(m => m.role === 'convenor');
-    if (fromRoster) return fromRoster.callsign || fromRoster.memberPubkey.slice(0, 6);
+    if (fromRoster) return fromRoster.callsign || t('A member');
     return card?.convenorCallsign || null;
 }
 

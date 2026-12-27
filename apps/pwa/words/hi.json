@@ -618,7 +618,6 @@
   "Description (optional)": "विवरण (वैकल्पिक)",
   "Detecting...": "पहचान की जा रही है...",
   "Device Linked Successfully!": "डिवाइस सफलतापूर्वक जुड़ गया!",
-  "Direct": "सीधा",
   "Direct emergency support grant from Commons pool to a member": "कॉमन्स पूल से किसी सदस्य को प्रत्यक्ष आपातकालीन सहायता अनुदान",
   "Dismiss": "खारिज करें",
   "Dismiss clipboard suggestion": "क्लिपबोर्ड सुझाव हटाएँ",
@@ -1857,7 +1856,6 @@
   "Start a community": "समुदाय शुरू करें",
   "Start a working group, guild, or team to coordinate discussions.": "चर्चाओं का समन्वय करने के लिए एक कार्य समूह, गिल्ड या टीम शुरू करें।",
   "Start again": "फिर से शुरू करें",
-  "Start by sending a DM or creating a group.": "कोई DM भेजकर या समूह बनाकर शुरुआत करें।",
   "Start one with +: a chat group, a project or an enterprise.": "+ से एक शुरू करें: एक चैट समूह, एक परियोजना या एक उपक्रम।",
   "Start wind-up": "समापन शुरू करें",
   "Starting Wind-Up…": "समापन शुरू हो रहा है…",
@@ -2255,7 +2253,6 @@
   "Touches: {what}": "संबंधित: {what}",
   "Trade Partners": "व्यापार भागीदार",
   "Transaction Fee": "लेनदेन शुल्क",
-  "Transactions": "लेन-देन",
   "Transfer": "स्थानांतरण",
   "Transfer failed": "स्थानांतरण विफल रहा",
   "Translated by machine: some words may be wrong.": "मशीन से अनुवादित: कुछ शब्द ग़लत हो सकते हैं।",
@@ -2455,18 +2452,6 @@
   "Wind-up initiated. 7-day grace period has begun.": "समापन शुरू किया गया। 7 दिनों की रियायती अवधि शुरू हो गई है।",
   "Winding Up": "समापन जारी",
   "Winding up": "समापन की ओर",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "समापन जारी ({n} दिन शेष · एक सहयोगी द्वारा शुरू किया गया)",
-    "other": "समापन जारी ({n} दिन शेष · एक सहयोगी द्वारा शुरू किया गया)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "समापन जारी ({n} दिन शेष · एक व्यवस्थापक द्वारा शुरू किया गया)",
-    "other": "समापन जारी ({n} दिन शेष · एक व्यवस्थापक द्वारा शुरू किया गया)"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "समापन जारी ({n} दिन शेष · {name} द्वारा शुरू किया गया)",
-    "other": "समापन जारी ({n} दिन शेष · {name} द्वारा शुरू किया गया)"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "समापन {amount} फलियाँ साझा संसाधन को लौटाता है, {n} सहयोगी को मुक्त करता है, और {name} को हमेशा के लिए बंद कर देता है। कोई भी सहयोगी अगले 7 दिनों तक इसे रोक सकता है।",
     "other": "समापन {amount} फलियाँ साझा संसाधन को लौटाता है, {n} सहयोगियों को मुक्त करता है, और {name} को हमेशा के लिए बंद कर देता है। कोई भी सहयोगी अगले 7 दिनों तक इसे रोक सकता है।"
@@ -3142,7 +3127,6 @@
   "✅ Recovery Stopped: All active recovery sessions have been cancelled.": "✅ रिकवरी रोक दी गई: सभी सक्रिय रिकवरी सत्र रद्द कर दिए गए हैं।",
   "✅ Redeemed ({count})": "✅ भुनाए गए ({count})",
   "✅ Release Beans": "✅ फलियाँ जारी करें",
-  "✉️ New DM": "✉️ नया DM",
   "✋ Fulfillment Requests ({n})": "✋ पूर्ति अनुरोध ({n})",
   "✏️ Edit": "✏️ संपादित करें",
   "✏️ Edit Post": "✏️ पोस्ट संपादित करें",
@@ -3206,7 +3190,6 @@
   "💡 Trust is a saturating curve over the real value you trade — diverse trades climb fastest, and it levels off near the top so no one runs away. Gifts don't build trust.": "💡 विश्वास व्यापार किए गए वास्तविक मूल्य पर एक संतुलित वक्र है — विविध व्यापार सबसे तेज़ी से बढ़ते हैं, और यह शीर्ष के करीब स्थिर हो जाता है ताकि कोई बहुत आगे न निकल जाए। उपहार विश्वास नहीं बनाते।",
   "💬 Collaborate with {name}": "💬 {name} के साथ सहयोग करें",
   "💬 Message": "💬 संदेश",
-  "💬 Messages": "💬 संदेश",
   "💬 Nudge {name} in Chat": "💬 चैट में {name} को याद दिलाएं",
   "💸 CASH TOO": "💸 नकद भी",
   "💸 Cash also needed — for fuel or materials": "💸 नकद भी चाहिए — ईंधन या सामग्री के लिए",
@@ -5074,7 +5057,6 @@
   "Price unit": "कीमत की इकाई",
   "👥 Your contacts": "👥 आपके संपर्क",
   "👥 Import contacts": "👥 संपर्क आयात करें",
-  "👥 Contacts": "👥 संपर्क",
   "Your contacts are back: {n} person.|Your contacts are back: {n} people.": {
     "one": "आपके संपर्क वापस आ गए हैं: {n} व्यक्ति।",
     "other": "आपके संपर्क वापस आ गए हैं: {n} लोग।"
@@ -5091,6 +5073,22 @@
   "Yearly (/yr)": "प्रति वर्ष (/वर्ष)",
   "Per kilo (/kg)": "प्रति किलो (/किलो)",
   "Couldn't load more posts.": "और पोस्ट लोड नहीं हो सकीं।",
+  "New message": "नया संदेश",
+  "Filter and sort": "फ़िल्टर और क्रम",
+  "⇅ Recent": "⇅ हाल के",
+  "✉ Unread": "✉ बिना पढ़े",
+  "Beans: High": "फलियाँ: अधिक",
+  "Beans: Low": "फलियाँ: कम",
+  "👫 Friends Only": "👫 केवल मित्र",
+  "✉ Unread Only": "✉ केवल बिना पढ़े",
+  "✓ All": "✓ सभी",
+  "Read Status": "पढ़ने की स्थिति",
+  "Reset Defaults": "डिफ़ॉल्ट रीसेट करें",
+  "✕ Close": "✕ बंद करें",
+  "No messages yet": "अभी कोई संदेश नहीं है",
+  "Browse Market": "बाज़ार देखें",
+  "New\u0004conversation": "नया",
+  "Search chats, posts, partners": "चैट, पोस्ट, साथी खोजें",
   "A neighbour offered to do this. Approve to hold the Beans in trust.": "एक पड़ोसी ने यह करने की पेशकश की है। फलियाँ ट्रस्ट में रखने के लिए मंज़ूरी दें।",
   "Could not cancel.": "रद्द नहीं किया जा सका।",
   "Update your name & photo": "अपना नाम और फ़ोटो बदलें",
@@ -5099,5 +5097,9 @@
   "Pricing Guide": "मूल्य निर्धारण मार्गदर्शिका",
   "Polls": "पोल",
   "Add a post": "पोस्ट जोड़ें",
-  "Filters": "फ़िल्टर"
+  "Filters": "फ़िल्टर",
+  "↑ Sent to {name}": "↑ {name} को भेजा गया",
+  "↓ Received from {name}": "↓ {name} से प्राप्त हुआ",
+  "an enterprise": "एक उद्यम",
+  "Unknown\u0004a host with no name": "अज्ञात आयोजक"
 }

@@ -618,7 +618,6 @@
   "Description (optional)": "Maelezo (si lazima)",
   "Detecting...": "Inagundua...",
   "Device Linked Successfully!": "Kifaa Kimeunganishwa Kikamilifu!",
-  "Direct": "Moja kwa moja",
   "Direct emergency support grant from Commons pool to a member": "Ruzuku ya moja kwa moja ya msaada wa dharura kutoka Hazina ya Pamoja kwa mwanachama",
   "Dismiss": "Puuza",
   "Dismiss clipboard suggestion": "Puuza pendekezo la ubao wa kunakili",
@@ -1857,7 +1856,6 @@
   "Start a community": "Anzisha jamii",
   "Start a working group, guild, or team to coordinate discussions.": "Anzisha kikundi cha kazi, muungano, au timu ili kuratibu mijadala.",
   "Start again": "Anza tena",
-  "Start by sending a DM or creating a group.": "Anza kwa kutuma ujumbe wa moja kwa moja au kuanzisha kikundi.",
   "Start one with +: a chat group, a project or an enterprise.": "Anzisha kimoja kwa +: kikundi cha gumzo, mradi au shirika.",
   "Start wind-up": "Anzisha ufungaji",
   "Starting Wind-Up…": "Inaanza Ufungaji…",
@@ -2255,7 +2253,6 @@
   "Touches: {what}": "Inagusa: {what}",
   "Trade Partners": "Washirika wa Biashara",
   "Transaction Fee": "Ada ya Muamala",
-  "Transactions": "Miamala",
   "Transfer": "Uhamisho",
   "Transfer failed": "Uhamisho umeshindwa",
   "Translated by machine: some words may be wrong.": "Imetafsiriwa na mashine: baadhi ya maneno yanaweza kuwa na makosa.",
@@ -2455,18 +2452,6 @@
   "Wind-up initiated. 7-day grace period has begun.": "Ufungaji umeanzishwa. Kipindi cha siku 7 cha kusubiri kimeanza.",
   "Winding Up": "Inafungwa",
   "Winding up": "Inahitimisha",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "Inafungwa (siku {n} imebaki · ilianzishwa na mshiriki)",
-    "other": "Inafungwa (siku {n} zimebaki · ilianzishwa na mshiriki)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "Inafungwa (siku {n} imebaki · ilianzishwa na msimamizi)",
-    "other": "Inafungwa (siku {n} zimebaki · ilianzishwa na msimamizi)"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "Inafungwa (siku {n} imebaki · ilianzishwa na {name})",
-    "other": "Inafungwa (siku {n} zimebaki · ilianzishwa na {name})"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "Ufungaji unarejesha maharagwe {amount} kwenye Mali za Pamoja, unamwachilia mshiriki {n}, na kufunga {name} kabisa. Mshiriki yeyote anaweza kusimamisha hili kwa siku 7 zijazo.",
     "other": "Ufungaji unarejesha maharagwe {amount} kwenye Mali za Pamoja, unawaachilia washiriki {n}, na kufunga {name} kabisa. Mshiriki yeyote anaweza kusimamisha hili kwa siku 7 zijazo."
@@ -3142,7 +3127,6 @@
   "✅ Recovery Stopped: All active recovery sessions have been cancelled.": "✅ Urejeshaji Umesimamishwa: Vipindi vyote vya urejeshaji vilivyokuwa amilifu vimeghairiwa.",
   "✅ Redeemed ({count})": "✅ Zilizotumiwa ({count})",
   "✅ Release Beans": "✅ Toa maharagwe",
-  "✉️ New DM": "✉️ Ujumbe Mpya wa Moja kwa Moja",
   "✋ Fulfillment Requests ({n})": "✋ Maombi ya Kutimiza ({n})",
   "✏️ Edit": "✏️ Hariri",
   "✏️ Edit Post": "✏️ Hariri Tangazo",
@@ -3206,7 +3190,6 @@
   "💡 Trust is a saturating curve over the real value you trade — diverse trades climb fastest, and it levels off near the top so no one runs away. Gifts don't build trust.": "💡 Uaminifu ni mteremko unaotulia juu ya thamani halisi unayofanyia biashara — biashara anuwai hupanda haraka zaidi, na hutulia karibu na kilele ili kusiwe na anayejitenga mbali. Zawadi hazijengi uaminifu.",
   "💬 Collaborate with {name}": "💬 Shirikiana na {name}",
   "💬 Message": "💬 Ujumbe",
-  "💬 Messages": "💬 Ujumbe",
   "💬 Nudge {name} in Chat": "💬 Mhimize {name} kwenye Gumzo",
   "💸 CASH TOO": "💸 PESA TASLIMU PIA",
   "💸 Cash also needed — for fuel or materials": "💸 Pesa taslimu pia inahitajika — kwa ajili ya mafuta au vifaa",
@@ -5074,7 +5057,6 @@
   "Price unit": "Kipimo cha bei",
   "👥 Your contacts": "👥 Anwani zako",
   "👥 Import contacts": "👥 Leta anwani",
-  "👥 Contacts": "👥 Anwani",
   "Your contacts are back: {n} person.|Your contacts are back: {n} people.": {
     "one": "Anwani zako zimerudi: mtu {n}.",
     "other": "Anwani zako zimerudi: watu {n}."
@@ -5091,6 +5073,22 @@
   "Yearly (/yr)": "Kwa Mwaka (/mwaka)",
   "Per kilo (/kg)": "Kwa Kilo (/kg)",
   "Couldn't load more posts.": "Haikuweza kupakia machapisho zaidi.",
+  "New message": "Ujumbe mpya",
+  "Filter and sort": "Chuja na upange",
+  "⇅ Recent": "⇅ Za hivi karibuni",
+  "✉ Unread": "✉ Ambazo hazijasomwa",
+  "Beans: High": "Maharagwe: Juu",
+  "Beans: Low": "Maharagwe: Chini",
+  "👫 Friends Only": "👫 Marafiki Tu",
+  "✉ Unread Only": "✉ Hazijasomwa Tu",
+  "✓ All": "✓ Zote",
+  "Read Status": "Hali ya Kusomwa",
+  "Reset Defaults": "Rejesha Chaguomsingi",
+  "✕ Close": "✕ Funga",
+  "No messages yet": "Bado hakuna jumbe",
+  "Browse Market": "Vinjari Soko",
+  "New\u0004conversation": "Mpya",
+  "Search chats, posts, partners": "Tafuta mazungumzo, machapisho, washirika",
   "A neighbour offered to do this. Approve to hold the Beans in trust.": "Jirani amejitolea kufanya hili. Idhinisha ili maharagwe yashikiliwe kwa amana.",
   "Could not cancel.": "Haikuweza kughairi.",
   "Update your name & photo": "Sasisha jina na picha yako",
@@ -5099,5 +5097,9 @@
   "Pricing Guide": "Mwongozo wa Bei",
   "Polls": "Kura za Maoni",
   "Add a post": "Weka tangazo",
-  "Filters": "Vichujio"
+  "Filters": "Vichujio",
+  "↑ Sent to {name}": "↑ Zilizotumwa kwa {name}",
+  "↓ Received from {name}": "↓ Zilizopokewa kutoka kwa {name}",
+  "an enterprise": "biashara",
+  "Unknown\u0004a host with no name": "Asiyejulikana"
 }

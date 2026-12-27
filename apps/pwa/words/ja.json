@@ -608,7 +608,6 @@
   "Description (optional)": "説明（任意）",
   "Detecting...": "検出中...",
   "Device Linked Successfully!": "端末をリンクしました！",
-  "Direct": "個別",
   "Direct emergency support grant from Commons pool to a member": "コモンズプールからメンバーへの直接緊急支援金",
   "Dismiss": "閉じる",
   "Dismiss clipboard suggestion": "クリップボードの提案を閉じる",
@@ -1827,7 +1826,6 @@
   "Start a community": "コミュニティを始める",
   "Start a working group, guild, or team to coordinate discussions.": "ディスカッションを調整するための作業部会、ギルド、チームを立ち上げましょう。",
   "Start again": "最初からやり直す",
-  "Start by sending a DM or creating a group.": "DMを送信するか、グループを作成して始めましょう。",
   "Start one with +: a chat group, a project or an enterprise.": "「+」でグループを立ち上げましょう：チャットグループ、プロジェクト、または事業体。",
   "Start wind-up": "解散手続きを開始",
   "Starting Wind-Up…": "解散を開始中…",
@@ -2215,7 +2213,6 @@
   "Touches: {what}": "対象：{what}",
   "Trade Partners": "取引相手",
   "Transaction Fee": "取引手数料",
-  "Transactions": "取引",
   "Transfer": "移転",
   "Transfer failed": "送金に失敗しました",
   "Translated by machine: some words may be wrong.": "機械翻訳です。間違っている言葉があるかもしれません。",
@@ -2409,15 +2406,6 @@
   "Wind-up initiated. 7-day grace period has begun.": "解散手続きを開始しました。7日間の猶予期間が始まりました。",
   "Winding Up": "解散手続き中",
   "Winding up": "清算中",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "other": "解散手続き中（残り{n}日 · 開始者：協力者）"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "other": "解散手続き中（残り{n}日 · 開始者：運営者）"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "other": "解散手続き中（残り{n}日 · 開始者：{name}）"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "解散すると{amount}豆がコモンズに返還され、{n}名の協力者が解放され、{name}は完全に終了します。協力者は今後7日間いつでもこれを停止できます。"
   },
@@ -3032,7 +3020,6 @@
   "✅ Recovery Stopped: All active recovery sessions have been cancelled.": "✅ 復元を停止しました：すべてのアクティブな復元セッションが取り消されました。",
   "✅ Redeemed ({count})": "✅ 引き換え済み（{count}）",
   "✅ Release Beans": "✅ 豆を支払う",
-  "✉️ New DM": "✉️ 新しいDM",
   "✋ Fulfillment Requests ({n})": "✋ 引き受け希望（{n}件）",
   "✏️ Edit": "✏️ 編集",
   "✏️ Edit Post": "✏️ 投稿を編集",
@@ -3095,7 +3082,6 @@
   "💡 Trust is a saturating curve over the real value you trade — diverse trades climb fastest, and it levels off near the top so no one runs away. Gifts don't build trust.": "💡 信用は取引した実際の価値に対して緩やかに頭打ちとなる曲線です。多様な取引が最も早く上昇し、独走を防ぐため上限近くで平坦になります。贈り物では信用は築かれません。",
   "💬 Collaborate with {name}": "💬 {name}と協力する",
   "💬 Message": "💬 メッセージ",
-  "💬 Messages": "💬 メッセージ",
   "💬 Nudge {name} in Chat": "💬 チャットで{name}さんに声をかける",
   "💸 CASH TOO": "💸 一部現金あり",
   "💸 Cash also needed — for fuel or materials": "💸 現金も必要 — 燃料や材料費として",
@@ -4877,7 +4863,6 @@
   "Price unit": "価格単位",
   "👥 Your contacts": "👥 あなたの連絡先",
   "👥 Import contacts": "👥 連絡先を取り込む",
-  "👥 Contacts": "👥 連絡先",
   "Your contacts are back: {n} person.|Your contacts are back: {n} people.": {
     "other": "連絡先が戻りました：{n}人。"
   },
@@ -4893,6 +4878,22 @@
   "Yearly (/yr)": "年額（/年）",
   "Per kilo (/kg)": "キロ単価（/kg）",
   "Couldn't load more posts.": "続きの投稿を読み込めませんでした。",
+  "New message": "新しいメッセージ",
+  "Filter and sort": "絞り込みと並び替え",
+  "⇅ Recent": "⇅ 新しい順",
+  "✉ Unread": "✉ 未読",
+  "Beans: High": "豆：高い順",
+  "Beans: Low": "豆：低い順",
+  "👫 Friends Only": "👫 友達のみ",
+  "✉ Unread Only": "✉ 未読のみ",
+  "✓ All": "✓ すべて",
+  "Read Status": "既読ステータス",
+  "Reset Defaults": "初期設定に戻す",
+  "✕ Close": "✕ 閉じる",
+  "No messages yet": "メッセージはまだありません",
+  "Browse Market": "マーケットを見る",
+  "New\u0004conversation": "新規",
+  "Search chats, posts, partners": "チャット、投稿、取引相手を検索",
   "A neighbour offered to do this. Approve to hold the Beans in trust.": "近所の人がこれをやると申し出ています。承認すると豆が預かりになります。",
   "Could not cancel.": "キャンセルできませんでした。",
   "Update your name & photo": "名前と写真を更新",
@@ -4901,5 +4902,9 @@
   "Pricing Guide": "価格の目安",
   "Polls": "投票",
   "Add a post": "投稿を追加",
-  "Filters": "フィルター"
+  "Filters": "フィルター",
+  "↑ Sent to {name}": "↑ {name}に送金",
+  "↓ Received from {name}": "↓ {name}から受取",
+  "an enterprise": "事業体",
+  "Unknown\u0004a host with no name": "名前未設定"
 }

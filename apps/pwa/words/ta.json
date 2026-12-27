@@ -617,7 +617,6 @@
   "Description (optional)": "விளக்கம் (விருப்பத்தேர்வு)",
   "Detecting...": "கண்டறிகிறது...",
   "Device Linked Successfully!": "சாதனம் வெற்றிகரமாக இணைக்கப்பட்டது!",
-  "Direct": "நேரடி",
   "Direct emergency support grant from Commons pool to a member": "பொதுத் தொகுப்பிலிருந்து ஓர் உறுப்பினருக்கு நேரடி அவசரகால உதவி மானியம்",
   "Dismiss": "நிராகரி",
   "Dismiss clipboard suggestion": "ஒட்டு பலகை பரிந்துரையை நிராகரி",
@@ -1856,7 +1855,6 @@
   "Start a community": "சமூகத்தைத் தொடங்கு",
   "Start a working group, guild, or team to coordinate discussions.": "விவாதங்களை ஒருங்கிணைக்க ஒரு பணிக்குழு, சங்கம் அல்லது குழுவைத் தொடங்குங்கள்.",
   "Start again": "மீண்டும் தொடங்கு",
-  "Start by sending a DM or creating a group.": "ஒரு நேரடிச் செய்தியை அனுப்புவதன் மூலமாகவோ அல்லது ஒரு குழுவை உருவாக்குவதன் மூலமாகவோ தொடங்கவும்.",
   "Start one with +: a chat group, a project or an enterprise.": "+ மூலம் ஒன்றைத் தொடங்குங்கள்: அரட்டைக் குழு, ஒரு திட்டம் அல்லது ஒரு கூட்டு முயற்சி.",
   "Start wind-up": "நிறைவு செய்யத் தொடங்குங்கள்",
   "Starting Wind-Up…": "முடித்துக்கொள்ளும் செயல்முறை தொடங்குகிறது…",
@@ -2254,7 +2252,6 @@
   "Touches: {what}": "தொடர்புடையது: {what}",
   "Trade Partners": "வர்த்தகக் கூட்டாளர்கள்",
   "Transaction Fee": "பரிவர்த்தனைக் கட்டணம்",
-  "Transactions": "பரிவர்த்தனைகள்",
   "Transfer": "பரிமாற்றம்",
   "Transfer failed": "பரிமாற்றம் தோல்வியடைந்தது",
   "Translated by machine: some words may be wrong.": "இயந்திர மொழிபெயர்ப்பு: சில சொற்கள் தவறாக இருக்கலாம்.",
@@ -2454,18 +2451,6 @@
   "Wind-up initiated. 7-day grace period has begun.": "முடித்துக்கொள்ளும் செயல்முறை தொடங்கப்பட்டது. 7 நாள் சலுகைக் காலம் தொடங்கியுள்ளது.",
   "Winding Up": "முடித்துக்கொள்ளப்படுகிறது",
   "Winding up": "நிறைவடைகிறது",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "முடித்துக்கொள்ளப்படுகிறது ({n} நாள் மீதமுள்ளது · ஒரு பங்களிப்பாளரால் தொடங்கப்பட்டது)",
-    "other": "முடித்துக்கொள்ளப்படுகிறது ({n} நாட்கள் மீதமுள்ளன · ஒரு பங்களிப்பாளரால் தொடங்கப்பட்டது)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "முடித்துக்கொள்ளப்படுகிறது ({n} நாள் மீதமுள்ளது · ஒரு பொறுப்பாளரால் தொடங்கப்பட்டது)",
-    "other": "முடித்துக்கொள்ளப்படுகிறது ({n} நாட்கள் மீதமுள்ளன · ஒரு பொறுப்பாளரால் தொடங்கப்பட்டது)"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "முடித்துக்கொள்ளப்படுகிறது ({n} நாள் மீதமுள்ளது · தொடங்கியவர்: {name})",
-    "other": "முடித்துக்கொள்ளப்படுகிறது ({n} நாட்கள் மீதமுள்ளன · தொடங்கியவர்: {name})"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "முடித்துக்கொள்வது {amount} பயறுகளைப் பொதுவுக்குத் திருப்பி அளிக்கிறது, {n} பங்களிப்பாளரை விடுவிக்கிறது, {name}-ஐ நிரந்தரமாக மூடுகிறது. அடுத்த 7 நாட்களுக்கு எந்தவொரு பங்களிப்பாளரும் இதை நிறுத்தலாம்.",
     "other": "முடித்துக்கொள்வது {amount} பயறுகளைப் பொதுவுக்குத் திருப்பி அளிக்கிறது, {n} பங்களிப்பாளர்களை விடுவிக்கிறது, {name}-ஐ நிரந்தரமாக மூடுகிறது. அடுத்த 7 நாட்களுக்கு எந்தவொரு பங்களிப்பாளரும் இதை நிறுத்தலாம்."
@@ -3141,7 +3126,6 @@
   "✅ Recovery Stopped: All active recovery sessions have been cancelled.": "✅ மீட்பு நிறுத்தப்பட்டது: செயலில் உள்ள அனைத்து மீட்பு அமர்வுகளும் ரத்து செய்யப்பட்டன.",
   "✅ Redeemed ({count})": "✅ பயன்படுத்தப்பட்டது ({count})",
   "✅ Release Beans": "✅ பயறுகளை விடுவிக்கவும்",
-  "✉️ New DM": "✉️ புதிய நேரடிச் செய்தி",
   "✋ Fulfillment Requests ({n})": "✋ நிறைவேற்றல் கோரிக்கைகள் ({n})",
   "✏️ Edit": "✏️ திருத்து",
   "✏️ Edit Post": "✏️ பதிவைத் திருத்து",
@@ -3205,7 +3189,6 @@
   "💡 Trust is a saturating curve over the real value you trade — diverse trades climb fastest, and it levels off near the top so no one runs away. Gifts don't build trust.": "💡 நீங்கள் வர்த்தகம் செய்யும் உண்மையான மதிப்பின் அடிப்படையில் நம்பிக்கை படிப்படியாக சமநிலையை அடைகிறது — மாறுபட்ட வர்த்தகங்கள் வேகமாக உயரும், மேலும் உச்சத்தை நெருங்கும்போது சீராகி பெரிய இடைவெளிகளைத் தவிர்க்கும். பரிசுகள் நம்பிக்கையை வளர்க்காது.",
   "💬 Collaborate with {name}": "💬 {name} உடன் இணைந்து பணியாற்று",
   "💬 Message": "💬 செய்தி",
-  "💬 Messages": "💬 செய்திகள்",
   "💬 Nudge {name} in Chat": "💬 அரட்டையில் {name}-ஐ நினைவூட்டு",
   "💸 CASH TOO": "💸 பணமும் உண்டு",
   "💸 Cash also needed — for fuel or materials": "💸 பணமும் தேவை — எரிபொருள் அல்லது பொருட்களுக்கு",
@@ -5066,7 +5049,6 @@
   "Price unit": "விலை அலகு",
   "👥 Your contacts": "👥 உங்கள் தொடர்புகள்",
   "👥 Import contacts": "👥 தொடர்புகளை இறக்குமதி செய்",
-  "👥 Contacts": "👥 தொடர்புகள்",
   "Your contacts are back: {n} person.|Your contacts are back: {n} people.": {
     "one": "உங்கள் தொடர்புகள் திரும்ப வந்துவிட்டன: {n} நபர்.",
     "other": "உங்கள் தொடர்புகள் திரும்ப வந்துவிட்டன: {n} நபர்கள்."
@@ -5083,6 +5065,22 @@
   "Yearly (/yr)": "வருடாந்திர (/ஆண்டு)",
   "Per kilo (/kg)": "கிலோவுக்கு (/கிலோ)",
   "Couldn't load more posts.": "மேலும் இடுகைகளை ஏற்ற முடியவில்லை.",
+  "New message": "புதிய செய்தி",
+  "Filter and sort": "வடிகட்டு மற்றும் வரிசைப்படுத்து",
+  "⇅ Recent": "⇅ சமீபத்தியவை",
+  "✉ Unread": "✉ படிக்காதவை",
+  "Beans: High": "பயறுகள்: அதிகம்",
+  "Beans: Low": "பயறுகள்: குறைவு",
+  "👫 Friends Only": "👫 நண்பர்கள் மட்டும்",
+  "✉ Unread Only": "✉ படிக்காதவை மட்டும்",
+  "✓ All": "✓ அனைத்தும்",
+  "Read Status": "படித்த நிலை",
+  "Reset Defaults": "இயல்புநிலைக்கு மீட்டமை",
+  "✕ Close": "✕ மூடு",
+  "No messages yet": "இன்னும் செய்திகள் இல்லை",
+  "Browse Market": "சந்தையைப் பார்",
+  "New\u0004conversation": "புதியது",
+  "Search chats, posts, partners": "அரட்டைகள், பதிவுகள், கூட்டாளர்களைத் தேடுங்கள்",
   "A neighbour offered to do this. Approve to hold the Beans in trust.": "அண்டை வீட்டார் ஒருவர் இதைச் செய்ய முன்வந்தார். பயறுகளைப் பொறுப்பில் வைக்க ஒப்புதல் அளிக்கவும்.",
   "Could not cancel.": "ரத்து செய்ய முடியவில்லை.",
   "Update your name & photo": "உங்கள் பெயரையும் படத்தையும் புதுப்பிக்கவும்",
@@ -5091,5 +5089,9 @@
   "Pricing Guide": "விலை வழிகாட்டி",
   "Polls": "வாக்கெடுப்புகள்",
   "Add a post": "பகிர்வைச் சேர்",
-  "Filters": "வடிகட்டிகள்"
+  "Filters": "வடிகட்டிகள்",
+  "↑ Sent to {name}": "↑ அனுப்பப்பட்டது: {name}",
+  "↓ Received from {name}": "↓ பெறப்பட்டது: {name}",
+  "an enterprise": "ஒரு கூட்டு முயற்சி",
+  "Unknown\u0004a host with no name": "தெரியாதவர்"
 }

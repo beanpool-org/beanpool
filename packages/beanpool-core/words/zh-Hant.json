@@ -3734,6 +3734,8 @@
   "{n} day left|{n} days left": {
     "other": "剩餘 {n} 天"
   },
+  "Messages\u0004talk pane": "訊息",
+  "Groups\u0004talk pane": "群組",
   "Show my 12 words": "顯示我的 12 個助記詞",
   "I still have my 12 words": "我仍保存著 12 個助記詞",
   "Add a sign-in": "新增登入方式",
@@ -3854,6 +3856,9 @@
   "{items} and {last}": "{items} 與 {last}",
   "Holiday Mode": "休假模式",
   "Not deleted": "未刪除",
+  "An enterprise": "一個在地事業",
+  "Someone": "某人",
+  "A member or an enterprise": "一位成員或一個在地事業",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "你確認後，豆子會代管。",
   "The Beans are held in trust when {name} says yes.": "{name} 同意後，豆子會代管。",
@@ -3872,5 +3877,17 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "要取消這筆交易嗎？代管中的豆子會退還給 {name}。",
   "Deal cancelled. The Beans went back to you.": "交易已取消。豆子已退還給你。",
   "Deal cancelled. The Beans went back to {name}.": "交易已取消。豆子已退還給 {name}。",
-  "the buyer": "買方"
+  "the buyer": "買方",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "other": "清算中（剩餘 {n} 天 · 由 {name} 發起）"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "other": "清算中（剩餘 {n} 天 · 由管理人發起）"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "other": "清算中（剩餘 {n} 天 · 由協作者發起）"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "other": "清算中（剩餘 {n} 天）"
+  }
 }

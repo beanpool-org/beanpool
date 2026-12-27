@@ -228,18 +228,23 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         }
     });
 
-    it('Account Deletion & Sign Out: the choices, the device sign-out and the purge, words only', async () => {
+    it('Leaving: the sign-out sheet, its question and the purge, words only', async () => {
         await showIn('xx');
         renderSettings();
-        await tap('Account Deletion & Sign Out');
-        expect(await screen.findByText(xx('Choose an Action'))).toBeInTheDocument();
+        expect(await screen.findByText(xx('Leaving'))).toBeInTheDocument();
+        await tap('Sign out of this browser');
+        expect(await screen.findByText(xx('Keep your 12 words first'))).toBeInTheDocument();
         expect(unwrapped()).toEqual([]);
-        await tap('Sign Out (Device Only)');
-        expect(await screen.findByText(xx('🚪 Confirm Device Sign Out'))).toBeInTheDocument();
+        await tap('Sign out without them');
+        expect(await screen.findByText(xx('Sign out with no way back?'))).toBeInTheDocument();
+        expect(unwrapped()).toEqual([]);
+        await tap('Go back');
+        await tap('I still have my 12 words');
+        expect(await screen.findByText(xx('To come back, you will need your 12 words.'))).toBeInTheDocument();
         expect(unwrapped()).toEqual([]);
         await tap('Cancel');
-        expect(screen.getByTestId('delete-card-line').textContent?.startsWith('[')).toBe(true);
-        await tap('Permanently Delete Account');
+        await tap('Delete my account');
+        expect((await screen.findByTestId('delete-card-line')).textContent?.startsWith('[')).toBe(true);
         const box = await screen.findByLabelText(xx('Type callsign {name} or {word} to confirm permanent deletion').replace('{name}', 'Kim').replace('{word}', 'DELETE'));
         expect(box).toHaveAttribute('placeholder', xx('Type "{name}" or "{word}"').replace('{name}', 'Kim').replace('{word}', 'DELETE'));
         expect(unwrapped()).toEqual([]);
@@ -253,8 +258,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         vi.stubGlobal('fetch', vi.fn(async (url: unknown) => new Response('{}', { status: String(url).includes('/api/member/purge') ? 200 : 404 })));
         await showIn('xx');
         renderSettings();
-        await tap('Account Deletion & Sign Out');
-        await tap('Permanently Delete Account');
+        await tap('Delete my account');
         const box = await screen.findByLabelText(xx('Type callsign {name} or {word} to confirm permanent deletion').replace('{name}', 'Kim').replace('{word}', 'DELETE'));
         fireEvent.change(box, { target: { value: 'DELETE' } });
         await screen.findByTestId('delete-vault-copy');
@@ -306,7 +310,7 @@ describe('Settings in English and on a language switch', () => {
         renderSettings();
         expect(await screen.findByText('ACCOUNT & IDENTITY')).toBeInTheDocument();
         expect(bracketed()).toBe(0);
-        expect(screen.getByText('⚠️ Account Deletion & Sign Out')).toBeInTheDocument();
+        expect(screen.getByText('Sign out of this browser')).toBeInTheDocument();
         expect(screen.getByText('🛡️ Privacy Policy')).toBeInTheDocument();
         expect(screen.getByRole('radio', { name: 'Same as device' })).toBeInTheDocument();
     });
@@ -321,7 +325,7 @@ describe('Settings in English and on a language switch', () => {
         expect(screen.getByText(t('ACCOUNT & IDENTITY'))).toBeInTheDocument();
         // The same page, redrawn in another language without a reload: every section heading follows.
         await showIn('xx');
-        for (const heading of ['ACCOUNT & IDENTITY', 'APP SETTINGS', 'LEGAL & PRIVACY', 'SYSTEM', 'DANGER ZONE', 'BEANPOOL']) {
+        for (const heading of ['ACCOUNT & IDENTITY', 'APP SETTINGS', 'LEGAL & PRIVACY', 'SYSTEM', 'Leaving', 'BEANPOOL']) {
             expect(screen.getByText(xx(heading))).toBeInTheDocument();
         }
         expect(screen.queryByText('ACCOUNT & IDENTITY')).toBeNull();

@@ -142,7 +142,7 @@ export interface LeaveDeps {
     /** delete-here.ts: this community off the push record, its copy and its list entries gone, the phone set to `next`. */
     leaveThisCommunity(here: string, next: string): Promise<void>;
     initDB(): Promise<void>;
-    /** account-leaves-phone.ts: Sign Out (Device Only). */
+    /** account-leaves-phone.ts: Sign out of this phone. */
     signOutOfThisPhone(account: LeavingAccount): Promise<void>;
     /** No account on the phone and no other community: this one off the phone, and the phone on none. */
     forgetCommunity(here: string): Promise<void>;
@@ -216,7 +216,7 @@ export type BlockLeave =
  *   `leaveThisCommunity`: off the push record, its cached copy gone, the phone set to `plan.next`, off the saved list
  *   and the guest markers), the next one's copy opens, and the update screen hears the switch. The account at the
  *   community left is not deleted there: the member can come back with an invite or their words.
- * - The last: account-leaves-phone.ts `signOutOfThisPhone`, as Settings' Sign Out (Device Only). With no account on
+ * - The last: account-leaves-phone.ts `signOutOfThisPhone`, as Settings' Sign out of this phone. With no account on
  *   the phone (a join never finished), the community only comes off the phone, which is then on none.
  *
  * The community left is told only in passing: its push alerts are asked to stop (stopPushAlertsAt), without waiting,

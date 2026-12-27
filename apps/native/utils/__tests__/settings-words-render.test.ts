@@ -10,7 +10,7 @@
  * In the pseudo-locale (`xx`: every sentence accented, padded ~35 % and bracketed) any text, screen-reader label, hint,
  * placeholder or alert with letters outside a bracket bypassed t(). What members, the community and the vault wrote is
  * shown as written: names, a bio, an address, a node's refusal, the 12 words. Also as written: the words a member types
- * to confirm (CONFIRM, WIPE, DELETE: the code compares them) and beanpool.org.
+ * to confirm (CONFIRM, DELETE: the code compares them) and beanpool.org.
  *
  * Components Settings shares with other screens are drawn as stand-ins here (their sweeps are the screens they share):
  * AvatarPickerSheet, KeeperProtectionPanel, AddWordsForm, RecoveryKitButtons, SsoEnrolSheet, PricingGuideModal,
@@ -84,7 +84,7 @@ vi.mock('react-native', () => {
         DeviceEventEmitter: { addListener: listener, emit() {} },
         AppState: { currentState: 'active', addEventListener: () => ({ remove() {} }) },
         // Android's Back: an open Settings or Chat page listens for it (utils/use-in-screen-back.ts).
-        BackHandler: { addEventListener: () => ({ remove() {} }) },
+        BackHandler: { addEventListener: (_: string, on: () => boolean) => { androidBack.asks.push(on); return { remove() { androidBack.asks = androidBack.asks.filter((a) => a !== on); } }; } },
         AccessibilityInfo: { announceForAccessibility: () => {}, isScreenReaderEnabled: async () => false, addEventListener: () => ({ remove() {} }) },
         Keyboard: { addListener: listener, dismiss() {} },
         I18nManager: { getConstants: () => ({ localeIdentifier: 'en_US' }), allowRTL: () => {}, forceRTL: () => {} },
@@ -92,6 +92,7 @@ vi.mock('react-native', () => {
         useWindowDimensions: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }),
     };
 });
+const androidBack = vi.hoisted(() => ({ asks: [] as Array<() => boolean> }));
 const params = vi.hoisted(() => ({ now: {} as Record<string, string> }));
 vi.mock('expo-router', async () => {
     const { useEffect: effect } = await import('react');
@@ -284,13 +285,20 @@ vi.mock('../owner-words', async (importOriginal) => ({
 vi.mock('../takeover-unlock', () => ({ readLockPin: async () => null, runLockOpenCheck: async () => {} }));
 vi.mock('../LocalAuth', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
-    authenticateUser: async () => true,
+    authenticateUser: async () => { leaving.asked += 1; return leaving.lock(); },
     getAppLockEnabled: async () => false,
     getScreenLock: async () => 'none',
     setAppLockEnabled: async () => {},
     turnAppLockOnForRole: async () => 'already-on',
 }));
-vi.mock('../words-behind-lock', () => ({ readWordsBehindLock: async () => WORDS.split(' ') }));
+vi.mock('../words-behind-lock', () => ({ readWordsBehindLock: async () => ((await leaving.lock()) ? WORDS.split(' ') : null) }));
+/** Signing out: the lock's answer, how often it was asked, the names list's copies the server didn't confirm, and what left the phone. */
+const leaving = vi.hoisted(() => ({ lock: async (): Promise<boolean> => true, asked: 0, unconfirmed: [] as unknown[], left: 0 }));
+vi.mock('../account-leaves-phone', async (importOriginal) => ({
+    ...(await importOriginal<Record<string, unknown>>()),
+    namesCopiesBeforeSignOut: async () => leaving.unconfirmed,
+    signOutOfThisPhone: async () => { leaving.left += 1; },
+}));
 vi.mock('../vault', async (importOriginal) => {
     const real = await importOriginal<Record<string, any>>();
     return {
@@ -357,7 +365,7 @@ const NODE = 'https://mullum.example';
 /** Everything members, the community and the vault wrote, and what is typed or named as it is: shown as written. */
 const OTHERS = [
     'Ana', 'Mia', 'Grows beans by the river', '0400 000 000', 'Mullum Commons', 'Castlemaine', 'Hills', NODE, 'https://castle.example',
-    'beanpool.org', 'CONFIRM', 'WIPE', 'DELETE', 'Google', 'mia-key', `${KEY.slice(0, 6)}...${KEY.slice(-6)}`, KEY.slice(0, 16),
+    'beanpool.org', 'CONFIRM', 'DELETE', 'Google', 'mia-key', `${KEY.slice(0, 6)}...${KEY.slice(-6)}`, KEY.slice(0, 16),
     // "Use BeanPool on a computer" draws the address a piece to each dotted part ("mullum." "example"), without its https://.
     'yourtown.beanpool.org', 'INV-', 'mullum.example', 'mullum.', 'example', ...WORDS.split(' '),
 ].sort((a, b) => b.length - a.length);
@@ -397,6 +405,7 @@ beforeEach(() => {
     node.prefsSaveFails = false;
     node.prefsSaveHeld = null;
     node.shareCounts = true;
+    Object.assign(leaving, { lock: async () => true, asked: 0, unconfirmed: [], left: 0 });
     look.theme = 'light';
     readerFeaturesHeld.clear();
     sheet.props = null;
@@ -424,6 +433,12 @@ const click = async (el: Element | null | undefined, what: string) => {
     await act(async () => { (el as HTMLElement).click(); });
     await settle(6);
 };
+/** The sign-out sheet once it has checked what is kept (utils/sign-out-facts.ts asks the community first). */
+const openSignOut = async () => {
+    await click(row('Sign out of this phone'), 'Sign out of this phone');
+    await checked();
+};
+const checked = async () => { await vi.waitFor(async () => { await settle(2); expect(host.querySelector('[data-spinner]')).toBeNull(); }, { timeout: 10_000 }); };
 const type = async (el: Element | null | undefined, text: string) => {
     expect(el).toBeTruthy();
     const input = el as HTMLInputElement;
@@ -650,27 +665,169 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         expect(bypassing(), 'diagnostics').toEqual([]);
     });
 
-    it('Account Deletion & Sign Out: the options, device sign-out, the permanent delete with what this phone keeps', async () => {
+    it('Sign out of this phone: the rows, each sheet and the question, with no word to type and no pop-up before the lock', async () => {
         await renderIn('xx');
-        await click(row('Account Deletion & Sign Out'), 'Account Deletion & Sign Out');
-        expect(host.textContent).toContain(pseudoLocalise('Remove from This Device Only'));
-        expect(bypassing(), 'options').toEqual([]);
-        // The final-confirmation buttons are named by their visible words; what else the name said is in the hint.
-        namedByItsWords('Sign Out (Device Only)', 'Permanently Delete Account', 'Back to Settings');
-        expect(row('Permanently Delete Account')?.getAttribute('data-hint')).toBe(pseudoLocalise('Opens the confirmation to delete your account and node data'));
-        await click(row('Sign Out (Device Only)'), 'Sign Out (Device Only)');
-        expect(host.textContent).toContain(pseudoLocalise("TYPE '{word}' TO CONFIRM DEVICE SIGN OUT").replace('{word}', 'WIPE'));
-        await type(host.querySelector('input'), 'WIPE');
-        namedByItsWords('View Recovery Words First', 'Confirm Sign Out', 'Choose Another Option');
-        expect(row('Confirm Sign Out')?.getAttribute('data-hint')).toBe(pseudoLocalise('Signs you out of this device'));
-        await click(row('Confirm Sign Out'), 'Confirm Sign Out');
-        expect(bypassing(), 'device sign-out').toEqual([]);
-        await click(row('Choose Another Option'), 'Choose Another Option');
-        await click(row('Permanently Delete Account'), 'Permanently Delete Account');
+        expect(host.textContent).toContain(pseudoLocalise('Leaving'));
+        expect(host.textContent).toContain(pseudoLocalise('In {community}, for good').replace('{community}', new URL(NODE).host));
+        await openSignOut();
+        expect(host.textContent).toContain(pseudoLocalise('Keep your 12 words first'));
+        namedByItsWords('Show my 12 words', 'I still have my 12 words', 'Sign out without them', 'Cancel');
+        expect(host.querySelector('input')).toBeNull();
+        expect(bypassing(), 'keep your 12 words first').toEqual([]);
+        await click(row('Sign out without them'), 'Sign out without them');
+        expect(host.textContent).toContain(pseudoLocalise('Sign out with no way back?'));
+        namedByItsWords('Go back', 'Sign out anyway');
+        expect(bypassing(), 'the question').toEqual([]);
+        await click(row('Go back'), 'Go back');
+        // Show my 12 words, then the page's own Back: the sheet again, read afresh.
+        await click(row('Show my 12 words'), 'Show my 12 words');
+        expect(host.textContent).toContain('apple');
+        await click(row('← Back'), 'Back');
+        await checked();
+        expect(host.textContent).toContain(pseudoLocalise('Keep your 12 words first'));
+        expect(host.textContent).not.toContain('apple');
+        await click(row('I still have my 12 words'), 'I still have my 12 words');
+        expect(host.textContent).toContain(pseudoLocalise('To come back, you will need your 12 words.'));
+        namedByItsWords('Sign out', 'Cancel');
+        expect(bypassing(), 'ready').toEqual([]);
+        expect(alerts.said).toEqual([]);
+    });
+
+    // The profile card is above every page: its Edit and its photo leave the sheet without its Cancel (deciding review of #3499).
+    it.each([
+        ['Edit', 'the sheet', 'Cancel'], ['Edit', 'the question', 'Cancel'], ['the photo', 'the sheet', 'Cancel'], ['Edit', 'the sheet', 'Save Profile'],
+    ])('%s tapped over %s, then %s: Back from the next page is the list, never the sheet', async (by, over, out) => {
+        // The community takes the profile, so Save goes back to the list.
+        const answered = globalThis.fetch;
+        globalThis.fetch = vi.fn(async (url: RequestInfo | URL, init?: RequestInit) => (String(url).includes('/api/profile/update')
+            ? new Response(JSON.stringify({ success: true, profile: {} }), { status: 200 }) : answered(url, init))) as typeof fetch;
+        await renderIn('en');
+        await click(row('Sign out of this phone', 'en'), 'Sign out of this phone');
+        await checked();
+        if (over === 'the question') await click(row('Sign out without them', 'en'), 'Sign out without them');
+        await click(by === 'Edit' ? row('✏️ Edit', 'en') : byLabel('Edit profile'), by);
+        expect(row('Save Profile', 'en')).toBeTruthy();
+        await click(row(out, 'en'), out);
+        const list = () => { expect(row('Sign out of this phone', 'en')).toBeTruthy(); expect(host.textContent).not.toContain('Keep your 12 words first'); };
+        list();
+        await click(row('Account Protection', 'en'), 'Account Protection');
+        await click(row('← Back', 'en'), 'Back');
+        list();
+    });
+
+    it('a phone without the 12 words: Keep a way back in first', async () => {
+        who.identity = { publicKey: KEY, privateKey: 'me-priv', callsign: 'Ana' };
+        await renderIn('xx');
+        await openSignOut();
+        expect(host.textContent).toContain(pseudoLocalise('Keep a way back in first'));
+        expect(host.textContent).not.toContain(pseudoLocalise('Show my 12 words'));
+        expect(bypassing()).toEqual([]);
+    });
+
+    describe('signing out asks the lock first, on every path', () => {
+        const ready = async () => { await renderIn('en'); await click(row('Sign out of this phone', 'en'), 'the row'); await checked(); await click(row('I still have my 12 words', 'en'), 'said kept'); };
+        /** The sheet's own Sign out: the row with these words is behind it. */
+        const signOut = () => Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Sign out');
+
+        it('a check that does not pass signs nobody out, and shows no words', async () => {
+            await ready();
+            leaving.lock = async () => false;
+            await click(signOut(), 'Sign out');
+            expect(leaving).toMatchObject({ asked: 1, left: 0 });
+            expect(host.textContent).toContain('Sign out of this phone?');
+            await click(row('Cancel', 'en'), 'Cancel');
+            who.identity = { ...who.identity };
+            store.map.clear();
+            store.map.set('beanpool_anchor_url', NODE);
+            await click(row('Sign out of this phone', 'en'), 'the row');
+            await checked();
+            await click(row('Show my 12 words', 'en'), 'Show my 12 words');
+            expect(host.textContent).toContain('Keep your 12 words first');
+            expect(host.textContent).not.toContain('apple');
+        });
+
+        it('a pass signs out once, however often it is tapped, and says so', async () => {
+            await ready();
+            let pass = (_: boolean) => {};
+            leaving.lock = () => new Promise((r) => { pass = r; });
+            await click(signOut(), 'Sign out');
+            await click(signOut(), 'Sign out again');
+            expect(leaving).toMatchObject({ asked: 1, left: 0 });
+            await act(async () => pass(true));
+            await settle();
+            expect(leaving.left).toBe(1);
+            expect(alerts.said).toEqual(['Signed out', 'Your account is still in your community.']);
+        });
+
+        it('a pass that lands after the member closed the sheet signs nobody out', async () => {
+            await ready();
+            let pass = (_: boolean) => {};
+            leaving.lock = () => new Promise((r) => { pass = r; });
+            await click(signOut(), 'Sign out');
+            await click(row('Cancel', 'en'), 'Cancel');
+            await act(async () => pass(true));
+            await settle();
+            expect(leaving.left).toBe(0);
+        });
+
+        it('a pass that lands after Go back signs nobody out: the member is on the sheet that warns', async () => {
+            await renderIn('en');
+            await click(row('Sign out of this phone', 'en'), 'the row');
+            await checked();
+            await click(row('Sign out without them', 'en'), 'Sign out without them');
+            let pass = (_: boolean) => {};
+            leaving.lock = () => new Promise((r) => { pass = r; });
+            await click(row('Sign out anyway', 'en'), 'Sign out anyway');
+            await click(row('Go back', 'en'), 'Go back');
+            await act(async () => pass(true));
+            await settle();
+            expect(leaving).toMatchObject({ asked: 1, left: 0 });
+            expect(host.textContent).toContain('Keep your 12 words first');
+            // And the way out still works: asked again, it signs out.
+            leaving.lock = async () => true;
+            await click(row('Sign out without them', 'en'), 'Sign out without them');
+            await click(row('Sign out anyway', 'en'), 'Sign out anyway');
+            expect(leaving).toMatchObject({ asked: 2, left: 1 });
+        });
+
+        it.each([['confirmed', []], ['not confirmed', [{ anchor: NODE, onlyKey: 2 }]]])("Android's Back while the names list's copies are saved (%s): nobody is signed out, and the sheet that warns gets no Sign out of its own", async (_, unconfirmed) => {
+            await renderIn('en');
+            await click(row('Sign out of this phone', 'en'), 'the row');
+            await checked();
+            await click(row('Sign out without them', 'en'), 'Sign out without them');
+            let saved = (_: unknown[]) => {};
+            leaving.unconfirmed = new Promise<unknown[]>((r) => { saved = r; }) as never;
+            await click(row('Sign out anyway', 'en'), 'Sign out anyway');
+            await act(async () => { androidBack.asks.at(-1)!(); });
+            await act(async () => saved(unconfirmed));
+            await settle();
+            expect(leaving).toMatchObject({ asked: 1, left: 0 });
+            expect(host.textContent).toContain('Keep your 12 words first');
+            expect(row('Sign out anyway', 'en')).toBeFalsy();
+        });
+
+        it("the names list's words stay in the sheet; Try again and Sign out anyway each ask the lock again", async () => {
+            await ready();
+            leaving.unconfirmed = [{ anchor: NODE, onlyKey: 2 }];
+            await click(signOut(), 'Sign out');
+            expect(host.textContent).toContain('This phone holds the only copy of the names list’s key 2');
+            expect(leaving).toMatchObject({ asked: 1, left: 0 });
+            await click(row('Save the names as a PDF', 'en'), 'the PDF');
+            expect(visits.pushed).toEqual(['/names-list']);
+            await click(row('Try again', 'en'), 'Try again');
+            expect(leaving).toMatchObject({ asked: 2, left: 0 });
+            await click(row('Sign out anyway', 'en'), 'Sign out anyway');
+            expect(leaving).toMatchObject({ asked: 3, left: 1 });
+        });
+    });
+
+    it('Delete my account: the permanent delete with what this phone keeps', async () => {
+        await renderIn('xx');
+        await click(row('Delete my account'), 'Delete my account');
         await settle();
         expect(host.textContent).toContain(pseudoLocalise("{here} goes from this phone's list, with its copy on this phone, and the app opens {next}.").replace('{here}', 'Mullum Commons').replace('{next}', 'Castlemaine'));
         await type(host.querySelector('input'), 'DELETE');
-        namedByItsWords('Permanently Purge Account', 'Choose Another Option');
+        namedByItsWords('Permanently Purge Account', 'Back to Settings');
         await click(row('Permanently Purge Account'), 'Permanently Purge Account');
         expect(alerts.said).toContain(pseudoLocalise('Permanent Node Purge'));
         expect(bypassing(), 'delete').toEqual([]);
@@ -689,11 +846,10 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
     it('the permanent delete at the last community on the phone: View Recovery Words First is named by its words', async () => {
         node.lastPlan = true;
         await renderIn('xx');
-        await click(row('Account Deletion & Sign Out'), 'Account Deletion & Sign Out');
-        await click(row('Permanently Delete Account'), 'Permanently Delete Account');
+        await click(row('Delete my account'), 'Delete my account');
         await settle();
         expect(host.textContent).toContain(pseudoLocalise("{here} is the last community on this phone where you are a member, so this phone's key and 12 words go too. Only go ahead if you have written your 12 words down: they are the way back into any other community you belong to.").replace('{here}', 'Mullum Commons'));
-        namedByItsWords('View Recovery Words First', 'Permanently Purge Account', 'Choose Another Option');
+        namedByItsWords('View Recovery Words First', 'Permanently Purge Account', 'Back to Settings');
         expect(bypassing()).toEqual([]);
     });
 
@@ -713,7 +869,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         await renderIn('en');
         expect(bracketed()).toBe(0);
         for (const english of ['ACCOUNT & IDENTITY', 'Re-run Setup', 'Account Protection', 'APP SETTINGS', 'Holiday Mode', 'Going away? Hide your offers and pause requests',
-            'LEGAL & PRIVACY', 'Account Deletion & Sign Out', 'COMMUNITY ADMIN', 'Manage Mullum Commons', "You're an owner · opens the node's settings, signed in as you",
+            'LEGAL & PRIVACY', 'Leaving', 'Sign out of this phone', 'Your account stays in your community', 'Delete my account', 'COMMUNITY ADMIN', 'Manage Mullum Commons', "You're an owner · opens the node's settings, signed in as you",
             'Sign out everywhere', 'Same as phone', 'View Recovery Phrase', 'View your 12-word backup seed']) {
             expect(host.textContent, english).toContain(english);
         }

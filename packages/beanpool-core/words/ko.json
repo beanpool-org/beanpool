@@ -3745,6 +3745,12 @@
   "{n} day left|{n} days left": {
     "other": "{n}일 남음"
   },
+  "Show my 12 words": "내 12개 단어 보기",
+  "I still have my 12 words": "12개 단어를 아직 가지고 있어요",
+  "Add a sign-in": "로그인 추가",
+  "Connect a sign-in": "로그인 연결",
+  "Sign out anyway": "그래도 로그아웃",
+  "Go back": "돌아가기",
   "Block {name}": "{name}님 차단",
   "Unblock {name}": "{name}님 차단 해제",
   "Approve and hold in trust": "승인하고 안전 보관하기",

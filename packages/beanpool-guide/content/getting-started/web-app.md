@@ -44,7 +44,7 @@ If someone else here already has the name you chose, you get it with a number ad
 
 If you close the page halfway, open it again within 10 minutes and it carries on with the same name.
 
-**One account per browser.** If you join in two tabs at once, the second one says **This browser already has an account** and offers **Open** with that account's name. Nothing replaces it. If the second tab's join had gone through too, that account is kept on this browser as well, and **Show** (its name) **12 words** shows its words: write them down if you want to keep it. To use it instead, sign out in Settings (**Remove from This Device Only**), then restore it with those words.
+**One account per browser.** If you join in two tabs at once, the second one says **This browser already has an account** and offers **Open** with that account's name. Nothing replaces it. If the second tab's join had gone through too, that account is kept on this browser as well, and **Show** (its name) **12 words** shows its words: write them down if you want to keep it. To use it instead, sign out in Settings (**Sign out of this browser**), then restore it with those words.
 
 **A join that went out comes first.** If this browser sent a join that may have gone through, the page asks the community about it before anything else, even an invite or restoring another account. If you are in, you carry on. If it may still go through, the page asks you to wait a few minutes, then **Check again**. This holds even when the community has stopped taking new members.
 
@@ -154,4 +154,4 @@ On a computer, you can install the web app so it opens in its own window, like a
 
 Browsers sometimes clear saved data, for example Safari after a week without a visit. Until you have looked at your 12 words, the web app's Settings shows a warning with **View & Save Recovery Phrase**. Do it, and write them down.
 
-A browser that got your account back with a sign-in whose copy didn't keep your 12 words doesn't have them, so it shows no such warning. There, **View Recovery Phrase** says **Not saved in this browser**, and opens a page that says what brings your account back instead: your 12 words, if you have them written down, or the sign-in Settings shows as connected. With neither, only the phone app can, if your account is on your phone too. **Remove from This Device Only** says the same before you sign out.
+A browser that got your account back with a sign-in whose copy didn't keep your 12 words doesn't have them, so it shows no such warning. There, **View Recovery Phrase** says **Not saved in this browser**, and opens a page that says what brings your account back instead: your 12 words, if you have them written down, or the sign-in Settings shows as connected. With neither, only the phone app can, if your account is on your phone too. Before you sign out, **Sign out of this browser** checks this for you, and warns you if no way back is kept.

@@ -84,19 +84,17 @@ const API = {
 const SCREENS = [
     { name: 'settings', ready: 'text=/ĀÇÇÖŪÑŢ/' },
     { name: 'settings-delete', screen: 'settings', ready: 'text=/ĀÇÇÖŪÑŢ/', act: async (page, lang) => {
-        await page.getByText(wordIn(lang, 'Account Deletion & Sign Out')).click();
-        await page.getByText(wordIn(lang, 'Choose an Action')).waitFor();
+        await page.getByText(wordIn(lang, 'Delete my account')).scrollIntoViewIfNeeded();
     } },
     { name: 'settings-purge', screen: 'settings', ready: 'text=/ĀÇÇÖŪÑŢ/', act: async (page, lang) => {
-        await page.getByText(wordIn(lang, 'Account Deletion & Sign Out')).click();
-        await page.getByRole('button', { name: wordIn(lang, 'Permanently Delete Account'), exact: true }).click();
+        await page.getByText(wordIn(lang, 'Delete my account')).click();
         await page.locator('#purge-callsign-input').waitFor();
         // What leaves this browser and the key vault's copy (W4: lib/delete-here's sentences, translated).
         await page.locator('[data-testid="delete-vault-copy"]').waitFor();
     } },
     { name: 'settings-signout', screen: 'settings', ready: 'text=/ĀÇÇÖŪÑŢ/', act: async (page, lang) => {
-        await page.getByText(wordIn(lang, 'Account Deletion & Sign Out')).click();
-        await page.getByRole('button', { name: wordIn(lang, 'Sign Out (Device Only)'), exact: true }).click();
+        await page.getByText(wordIn(lang, 'Sign out of this browser')).click();
+        await page.getByTestId('sign-out-cancel').waitFor();
     } },
     { name: 'settings-seed', ready: '[data-testid="seed-words"]' },
     { name: 'settings-diagnostics', ready: 'h3' },

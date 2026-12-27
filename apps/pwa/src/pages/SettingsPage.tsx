@@ -3,7 +3,7 @@
  * database diagnostics, notification preferences, and subsystem controls.
  */
 
-import { ASKED_PUSH_WORDS, AREA_STEP_WORDS, addressBreakPoints, addressToOpenOnAComputer, addressToShow, askedPushOn, COMMUNITY_SHAPE_CARD_WORDS, FORUM_PUSH_WORDS, forumNoticesOn, forumPublicOn, LANGS, describeArea, formatNumber, isLang, knockSwitchShown, NEW_EVENT_PUSH_WORDS, newEventPushOn, settingSaver, shapeFeaturesOf, showInviterSwitchWords, t, tn, USE_ON_COMPUTER_WORDS, type ReadState } from '@beanpool/core';
+import { ASKED_PUSH_WORDS, AREA_STEP_WORDS, addressBreakPoints, addressToOpenOnAComputer, addressToShow, askedPushOn, COMMUNITY_SHAPE_CARD_WORDS, FORUM_PUSH_WORDS, forumNoticesOn, forumPublicOn, LANGS, describeArea, formatNumber, isLang, knockSwitchShown, NEW_EVENT_PUSH_WORDS, newEventPushOn, settingSaver, shapeFeaturesOf, showInviterSwitchWords, SIGN_OUT_WORDS, deleteRowLine, t, tn, USE_ON_COMPUTER_WORDS, type ReadState } from '@beanpool/core';
 import { copyChatText } from '../lib/copy-chat-text';
 import { CommunityShapeModal } from '../components/CommunityShapeModal';
 import { AreaStep, areaFailureWords } from '../components/AreaStep';
@@ -37,7 +37,7 @@ import { SharedOutsideSection } from '../components/SharedOutsideSection';
 import { BeansSignButtons } from '../components/BeansSignButtons';
 import { webAppAddress, webAppHost } from '../lib/former-address';
 import { RecoveryKitButton } from '../components/RecoveryKitButton';
-import { noWordsHere, SignInRecoveryLine, waysBackWithoutWords } from '../components/SignInRecoveryLine';
+import { SignInRecoveryLine, waysBackWithoutWords } from '../components/SignInRecoveryLine';
 import { WaysBackSection } from '../components/WaysBackSection';
 import { CommunityAdminsSection } from '../components/CommunityAdminsSection';
 import { webCommunityCopyStatus, type WebCommunityCopyStatus } from '../lib/community-copy';
@@ -76,7 +76,8 @@ import { Sentence } from '../components/Sentence';
 import { loadBlocklist, unblockUser, clearBlocklist, onBlocklistUpdated } from '../lib/blocklist';
 import { clearSyncCursor } from '../lib/sync';
 import { WEB_COPY_CLEARS_LINE, anotherCopyMade, copyWordsForAMinute, leftTheWordsScreen } from '../lib/words-clipboard';
-import { ContactsSignOutNote } from '../components/ContactsSignOutNote';
+import { SignOutSheet } from '../components/SignOutSheet';
+import { contactsHost } from '../lib/contacts-store';
 import { useOpensAtTop } from '../lib/opens-at-top';
 import { friendNotRemovedWords } from '../lib/lost-answer';
 
@@ -742,7 +743,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
             throw e;
         }
     };
-    const [deletionMode, setDeletionMode] = useState<'none' | 'options' | 'confirm_local' | 'confirm_purge' | 'purged'>('none');
+    const [deletionMode, setDeletionMode] = useState<'none' | 'sign_out' | 'signed_out' | 'confirm_purge' | 'purged'>('none');
     // A lib/delete-here sentence as it came, or this screen's own (Said: held as a function, set with () => …).
     const [purgeError, setPurgeError] = useState<Said | null>(null);
     const [purgeCallsignInput, setPurgeCallsignInput] = useState('');
@@ -761,6 +762,20 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
         void planWebDelete(identity.publicKey).then((plan) => {
             if (turn === deletePlanTurn.current) setDeletePlan(plan);
         });
+    };
+
+    const signOutOfThisBrowser = async () => {
+        setIsPurging(true);
+        try {
+            // The community lets go of this browser first, signed while the key is here (web push W2).
+            await stopWebPushHere(true);
+            await wipeIdentity();
+            await clearAccountStorage();
+            setDeletionMode('signed_out');
+            setTimeout(() => window.location.reload(), 1500);
+        } finally {
+            setIsPurging(false);
+        }
     };
 
     // Members never pick the node address (Marty, card signin-two-names, 15 Oct: "Keep refusing, hide the setting"): the
@@ -1285,9 +1300,9 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                             phoneLater={phoneLater}
                             onOpenShape={() => setShapeModalOpen(true)}
                             onRemoveHere={() => {
-                                setDeletionMode('confirm_local');
+                                setDeletionMode('sign_out');
                                 setPurgeError(null);
-                                setTimeout(() => document.querySelector('[data-testid="sign-out-device-confirm"]')?.scrollIntoView({ block: 'center' }), 0);
+                                setTimeout(() => document.querySelector('[data-testid="sign-out-sheet"]')?.scrollIntoView?.({ block: 'center' }), 0);
                             }}
                         />
 
@@ -1386,116 +1401,55 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                             </div>
                         </div>
 
-                        {/* ─── DANGER ZONE: GRANULAR ACCOUNT DELETION (#99) ─── */}
+                        {/* ─── LEAVING: sign out of this browser, or delete the account here (#99) ─── */}
                         <div>
-                            <div className="text-xs font-bold uppercase tracking-wider text-red-500 dark:text-red-400 mb-2 px-1">
-                                {t('DANGER ZONE')}
+                            <div className="text-xs font-bold tracking-wider text-nature-400 dark:text-nature-400 mb-2 px-1">
+                                {t(SIGN_OUT_WORDS.leaving)}
                             </div>
 
                             {deletionMode === 'none' && (
-                                <button
-                                    onClick={() => {
-                                        setDeletionMode('options');
-                                        setPurgeError(null);
-                                        setPurgeCallsignInput('');
-                                    }}
-                                    className="w-full p-4 rounded-2xl bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 font-bold border border-red-200 dark:border-red-800 shadow-sm hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors text-left flex items-center justify-between cursor-pointer"
-                                >
-                                    <span className="flex items-center gap-3">⚠️ <>{t('Account Deletion & Sign Out')}</></span>
-                                    <span>→</span>
-                                </button>
-                            )}
-
-                            {deletionMode === 'options' && (
-                                <div className="bg-red-50/70 dark:bg-red-950/30 rounded-2xl p-5 border-2 border-red-200 dark:border-red-900 space-y-4">
-                                    <div className="flex items-center justify-between">
-                                        <h4 className="text-red-900 dark:text-red-300 font-bold text-sm m-0">
-                                            {t('Choose an Action')}
-                                        </h4>
-                                        <button
-                                            onClick={() => setDeletionMode('none')}
-                                            className="text-xs text-nature-500 dark:text-nature-400 hover:text-nature-900 dark:hover:text-white bg-transparent border-none cursor-pointer"
-                                        >
-                                            {t('✕ Cancel')}
-                                        </button>
-                                    </div>
-
-                                    {/* Option 1: Device Wipe Only */}
-                                    <div className="bg-white dark:bg-nature-900 p-4 rounded-xl border border-nature-200 dark:border-nature-800 space-y-2">
-                                        <div className="font-bold text-sm text-nature-900 dark:text-white flex items-center gap-2">
-                                            <span>🚪</span> {t('Remove from This Device Only')}
-                                        </div>
-                                        <p data-testid="sign-out-device-way-back" className="text-xs text-nature-600 dark:text-nature-400 leading-relaxed m-0">
-                                            {hasWords
-                                                ? t('Signs out and clears local browser storage. Your account and listings remain safely stored on the community node and can be restored anytime with your 12-word recovery phrase.')
-                                                : t('Signs out and clears local browser storage. Your account and listings remain safely stored on the community node. {noWords} {waysBack}', { noWords: noWordsHere(), waysBack: waysBackWithoutWords(signInRecovery) })}
-                                        </p>
-                                        <button
-                                            onClick={() => setDeletionMode('confirm_local')}
-                                            className="mt-2 w-full py-2.5 rounded-xl bg-nature-100 dark:bg-nature-800 text-nature-800 dark:text-nature-200 font-bold text-xs border-none cursor-pointer hover:bg-nature-200 dark:hover:bg-nature-700 transition-colors"
-                                        >
-                                            {t('Sign Out (Device Only)')}
-                                        </button>
-                                    </div>
-
-                                    {/* Option 2: Full Node Data Purge */}
-                                    <div className="bg-red-50 dark:bg-red-900/20 p-4 rounded-xl border border-red-300 dark:border-red-800 space-y-2">
-                                        <div className="font-bold text-sm text-red-900 dark:text-red-300 flex items-center gap-2">
-                                            <span>🗑️</span> {t('Permanently Delete Account & Node Data')}
-                                        </div>
-                                        <p data-testid="delete-card-line" className="text-xs text-red-800 dark:text-red-400 leading-relaxed m-0">
-                                            {keyLineWords(WEB_DELETE_CARD_LINE)} <strong>{t('Cannot be undone, even with your 12-word phrase.')}</strong>
-                                        </p>
-                                        <button
-                                            onClick={openPurge}
-                                            className="mt-2 w-full py-2.5 rounded-xl bg-bp-danger-fill hover:bg-bp-danger-hover text-bp-danger-on font-bold text-xs border-none cursor-pointer transition-colors shadow-sm"
-                                        >
-                                            {t('Permanently Delete Account')}
-                                        </button>
-                                    </div>
+                                <div className="space-y-2.5">
+                                    <button
+                                        onClick={() => setDeletionMode('sign_out')}
+                                        className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white font-bold border border-nature-200 dark:border-nature-800 shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-left flex items-center gap-3 cursor-pointer"
+                                    >
+                                        <span className="text-xl" aria-hidden="true">🚪</span>
+                                        <span className="flex-1 min-w-0">
+                                            <span className="block text-[15px] font-bold break-words">{t(SIGN_OUT_WORDS.row.browser)}</span>
+                                            <span className="block text-xs font-normal text-nature-600 dark:text-nature-300 break-words">{t(SIGN_OUT_WORDS.rowLine)}</span>
+                                        </span>
+                                        <span aria-hidden="true">→</span>
+                                    </button>
+                                    <button
+                                        onClick={openPurge}
+                                        className="w-full p-4 rounded-2xl bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 font-bold border border-red-200 dark:border-red-800 shadow-sm hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors text-left flex items-center gap-3 cursor-pointer"
+                                    >
+                                        <span className="text-xl" aria-hidden="true">🗑️</span>
+                                        <span className="flex-1 min-w-0">
+                                            <span className="block text-[15px] font-bold break-words">{t(SIGN_OUT_WORDS.deleteRow)}</span>
+                                            <span className="block text-xs font-normal break-words">{deleteRowLine(contactsHost())}</span>
+                                        </span>
+                                        <span aria-hidden="true">→</span>
+                                    </button>
                                 </div>
                             )}
 
-                            {deletionMode === 'confirm_local' && (
-                                <div className="bg-white dark:bg-nature-900 rounded-2xl p-5 border-2 border-nature-200 dark:border-nature-700 space-y-3">
-                                    <h4 className="text-nature-900 dark:text-white font-bold text-sm m-0">
-                                        {t('🚪 Confirm Device Sign Out')}
-                                    </h4>
-                                    <p data-testid="sign-out-device-confirm" className="text-xs text-nature-600 dark:text-nature-400 leading-relaxed m-0">
-                                        {hasWords
-                                            ? t('Are you sure you want to remove your account from this device? Ensure you have written down your 12-word recovery phrase if you plan to sign in again later.')
-                                            : t('Are you sure you want to remove your account from this device? {noWords} {waysBack}', { noWords: noWordsHere(), waysBack: waysBackWithoutWords(signInRecovery) })}
-                                    </p>
-                                    {/* Signing out takes this browser's contacts copy: said first when the community lacks the latest. */}
-                                    <ContactsSignOutNote identity={identity} />
-                                    <div className="flex gap-3 pt-2">
-                                        <button
-                                            onClick={() => setDeletionMode('options')}
-                                            disabled={isPurging}
-                                            className="flex-1 py-2.5 rounded-xl bg-nature-100 dark:bg-nature-800 text-nature-700 dark:text-nature-300 font-bold border-none cursor-pointer disabled:cursor-not-allowed text-xs"
-                                        >
-                                            {t('Cancel')}
-                                        </button>
-                                        <button
-                                            onClick={async () => {
-                                                setIsPurging(true);
-                                                try {
-                                                    // The community lets go of this browser first, signed while the key is here (web push W2).
-                                                    await stopWebPushHere(true);
-                                                    await wipeIdentity();
-                                                    await clearAccountStorage();
-                                                    setDeletionMode('purged');
-                                                    setTimeout(() => window.location.reload(), 1500);
-                                                } finally {
-                                                    setIsPurging(false);
-                                                }
-                                            }}
-                                            disabled={isPurging}
-                                            className="flex-1 py-2.5 rounded-xl bg-nature-900 dark:bg-white text-white dark:text-nature-900 font-bold border-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-xs"
-                                        >
-                                            {isPurging ? t('Signing Out...') : t('Confirm Sign Out')}
-                                        </button>
-                                    </div>
+                            {deletionMode === 'sign_out' && (
+                                <SignOutSheet
+                                    identity={identity}
+                                    busy={isPurging}
+                                    keepsNoCopies={communityInfo?.recoveryCopies === 'none'}
+                                    onShowWords={() => setMode('seed')}
+                                    onStillHave={() => keepWordsOnAccount(identity.publicKey, 'Settings')}
+                                    onSignOut={signOutOfThisBrowser}
+                                    onClose={() => setDeletionMode('none')}
+                                />
+                            )}
+
+                            {deletionMode === 'signed_out' && (
+                                <div role="status" className="rounded-2xl p-4 text-center text-sm bg-white dark:bg-nature-900 text-nature-900 dark:text-white border border-nature-200 dark:border-nature-800">
+                                    <p className="font-bold m-0">{t(SIGN_OUT_WORDS.doneTitle)}</p>
+                                    <p className="m-0 mt-1">{t(SIGN_OUT_WORDS.done)}</p>
                                 </div>
                             )}
 
@@ -1509,6 +1463,9 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                         <h4 className="text-red-900 dark:text-red-300 font-bold text-sm m-0">
                                             {t('⚠️ Irreversible Node Purge')}
                                         </h4>
+                                        <p data-testid="delete-card-line" className="text-xs text-red-800 dark:text-red-400 leading-relaxed m-0">
+                                            {keyLineWords(WEB_DELETE_CARD_LINE)} <strong>{t('Cannot be undone, even with your 12-word phrase.')}</strong>
+                                        </p>
                                         <p className="text-xs text-red-800 dark:text-red-400 leading-relaxed m-0">
                                             {/* DELETE is what the member types (the code compares it), so it is never translated. */}
                                             <Sentence
@@ -1549,7 +1506,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                         )}
                                         <div className="flex gap-3 pt-2">
                                             <button
-                                                onClick={() => setDeletionMode('options')}
+                                                onClick={() => setDeletionMode('none')}
                                                 disabled={isPurging}
                                                 className="flex-1 py-2.5 rounded-xl bg-white dark:bg-nature-900 text-nature-700 dark:text-nature-300 font-bold border border-nature-200 dark:border-nature-700 cursor-pointer disabled:cursor-not-allowed text-xs"
                                             >
@@ -2239,7 +2196,7 @@ export function BeanPoolSettingsGroup({ onHelp, onSuggest, feedbackLive = FEEDBA
     /** How to restore on phone (lib/global-entry.ts phoneLaterLines) */
     phoneLater?: string[] | null;
     onOpenShape?: () => void;
-    /** After Put your account on your phone: the Danger zone's own "remove from this device" confirm (front doors S9). */
+    /** After Put your account on your phone: the sign-out sheet, under Leaving (front doors S9). */
     onRemoveHere?: () => void;
 }) {
     const isPhone = usePhoneBrowser();

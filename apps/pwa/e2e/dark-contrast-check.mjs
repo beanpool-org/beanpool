@@ -440,7 +440,7 @@ const SCREENS = [
         await group.scrollIntoViewIfNeeded();
         await group.evaluate((el) => el.scrollIntoView({ block: 'center' }));
     }) },
-    { name: 'member-settings-account', profile: 'local', who: 'member', go: steps(clickRole('button', 'Settings'), clickText('⚠️ Account Deletion & Sign Out')) },
+    { name: 'member-settings-account', profile: 'local', who: 'member', go: steps(clickRole('button', 'Settings'), clickText('Sign out of this browser')) },
     { name: 'member-invite', profile: 'local', who: 'member', check: true, go: steps(tab('People'), clickRole('tab', /invites/i)) },
     { name: 'global-member-home', profile: 'global', who: 'member', check: true, ready: (p) => p.getByTestId('home-card-community').waitFor({ timeout: 30_000 }) },
     { name: 'global-member-market', profile: 'global', who: 'member', go: tab('Market') },

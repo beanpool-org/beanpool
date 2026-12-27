@@ -12,6 +12,9 @@
  * A .ts file holds the key for many good reasons, so there it refuses only handing it straight to something a person sees:
  * an alert, the share sheet, the clipboard, t(), the console.
  *
+ * A whole account handed to one of those, or turned into text, is refused too, however it is wrapped: `{ identity }`,
+ * `[identity]`, `{ me: { ...identity } }`, `identity[k]`.
+ *
  * What it cannot see: a .ts helper that gives the key back under another name, a whole account turned into text under a
  * name other than identity or account, and a listed function that starts returning the key. The lists are short so that
  * a review reads them.
@@ -52,6 +55,27 @@ function isRead(id: ts.Identifier): boolean {
     if (ts.isJsxAttribute(p) || ts.isTypeNode(p) || ts.isTypeElement(p) || ts.isQualifiedName(p) || ts.isImportSpecifier(p) || ts.isExportSpecifier(p)) return false;
     const named = p as ts.Node & { name?: ts.Node; propertyName?: ts.Node };
     return named.name !== id && named.propertyName !== id;
+}
+
+/** An account's own name: identity, account, props.identity, myAccount. */
+const ACCOUNT = /(?:identity|account)$/i;
+/**
+ * Whether this value is a whole account, or an object or array with one in it at any depth: identity, { identity }, [identity],
+ * { me: identity }, { ...identity }, a ? identity : null, identity[k] (any field of it, the key among them). One field read by
+ * its name (identity.publicKey) is not: a private key's own name is followed by itself.
+ */
+function holdsAccount(n: ts.Node): boolean {
+    if (isWrapper(n)) return holdsAccount((n as ts.ParenthesizedExpression).expression);
+    if (ts.isIdentifier(n) || ts.isPropertyAccessExpression(n)) return ACCOUNT.test(nameOf(n));
+    if (ts.isElementAccessExpression(n)) return ACCOUNT.test(nameOf(n.argumentExpression)) || (!ts.isStringLiteralLike(n.argumentExpression) && holdsAccount(n.expression));
+    if (ts.isConditionalExpression(n)) return holdsAccount(n.whenTrue) || holdsAccount(n.whenFalse);
+    if (ts.isBinaryExpression(n)) return !COMPARES.has(n.operatorToken.kind) && (holdsAccount(n.left) || holdsAccount(n.right));
+    if (ts.isArrayLiteralExpression(n)) return n.elements.some(holdsAccount);
+    if (ts.isObjectLiteralExpression(n)) {
+        return n.properties.some((p) => (ts.isShorthandPropertyAssignment(p) ? ACCOUNT.test(p.name.text)
+            : ts.isPropertyAssignment(p) ? holdsAccount(p.initializer) : ts.isSpreadAssignment(p) && holdsAccount(p.expression)));
+    }
+    return false;
 }
 
 type Refusal = { how: string; seen: boolean };
@@ -134,8 +158,7 @@ export function keyShownIn(file: string, source: string, takes: (callee: string)
         else if (ts.isCallExpression(n) && (SEEN.test(plain(n.expression)) || TO_TEXT.test(plain(n.expression)))) {
             // t()'s first argument is its sentence (t(WORDS.badAccount)).
             for (const arg of n.arguments.slice(/^tn?$/.test(plain(n.expression)) ? 1 : 0)) {
-                const whole = ts.isObjectLiteralExpression(arg) ? arg.properties.filter(ts.isSpreadAssignment).map((s) => s.expression) : [arg];
-                if (whole.some((w) => !ts.isStringLiteralLike(w) && /(?:identity|account)$/i.test(nameOf(w)))) say(arg, refuse(`handed to ${plain(n.expression)}() whole`, SEEN.test(plain(n.expression))));
+                if (holdsAccount(arg)) say(arg, refuse(`handed to ${plain(n.expression)}() whole`, SEEN.test(plain(n.expression))));
             }
         }
         ts.forEachChild(n, visit);

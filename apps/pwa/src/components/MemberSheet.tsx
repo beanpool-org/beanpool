@@ -45,7 +45,8 @@ async function askSeesReports(pubkey: string): Promise<boolean | null> {
     return seesReports((await membersByKeys(batch)).find((c) => c.publicKey === pubkey));
 }
 
-const FOOT_BUTTON = 'flex-1 min-w-0 min-h-[44px] py-2.5 px-3 rounded-xl font-bold text-xs break-words border-none transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2';
+// A word is never split: a button is at least as wide as its longest one, and the row wraps where both can't sit side by side.
+const FOOT_BUTTON = 'grow basis-[min-content] max-w-full min-h-[44px] py-2.5 px-3 rounded-xl font-bold text-xs break-words break-keep border-none transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2';
 const QUIET = `${FOOT_BUTTON} bg-nature-100 dark:bg-nature-800 text-nature-700 dark:text-nature-300 hover:bg-nature-200 dark:hover:bg-nature-700 dark:hover:text-nature-200 cursor-pointer focus-visible:ring-nature-400`;
 
 export function MemberSheet({ kind, me, targetPubkey, name, onClose, onBlockChanged, focusBack }: MemberSheetProps): ReactNode {
@@ -207,7 +208,7 @@ export function MemberSheet({ kind, me, targetPubkey, name, onClose, onBlockChan
                                 <p className="m-0">{error}</p>
                             </div>
                         )}
-                        <div data-testid="member-sheet-actions" className="sticky -bottom-5 sm:-bottom-6 -mx-5 sm:-mx-6 -mb-5 sm:-mb-6 px-5 sm:px-6 pb-5 sm:pb-6 pt-3 flex gap-2 bg-white dark:bg-nature-900 border-t border-nature-100 dark:border-nature-800 rounded-b-2xl">
+                        <div data-testid="member-sheet-actions" className="sticky -bottom-5 sm:-bottom-6 -mx-5 sm:-mx-6 -mb-5 sm:-mb-6 px-5 sm:px-6 pb-5 sm:pb-6 pt-3 flex flex-wrap gap-2 bg-white dark:bg-nature-900 border-t border-nature-100 dark:border-nature-800 rounded-b-2xl">
                             <button type="button" onClick={close} disabled={sending} className={QUIET}>{t('Cancel')}</button>
                             <button
                                 type="button"

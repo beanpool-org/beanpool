@@ -139,7 +139,7 @@ export function ReportModal({
                 className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl w-full max-w-md max-h-full overflow-y-auto scroll-pb-24 p-5 sm:p-6 shadow-xl flex flex-col gap-4 outline-none"
             >
                 <div className="flex items-center justify-between border-b border-nature-100 dark:border-nature-800 pb-3">
-                    <h3 id="report-modal-title" className="text-base font-bold text-nature-950 dark:text-white flex items-center gap-2">
+                    <h3 id="report-modal-title" className="min-w-0 break-words text-base font-bold text-nature-950 dark:text-white flex items-center gap-2">
                         <span aria-hidden="true">🚩</span> {title ?? t('Report {name}', { name: targetName })}
                     </h3>
                     <button
@@ -206,12 +206,12 @@ export function ReportModal({
                   * fade to their picked colours, at once where the member asks for less motion (walk 2, 15 Nov: caught
                   * mid-fade, a picked reason's Submit read as still off).
                   */}
-                <div data-testid="report-actions" className="sticky -bottom-5 sm:-bottom-6 -mx-5 sm:-mx-6 -mb-5 sm:-mb-6 px-5 sm:px-6 pb-5 sm:pb-6 pt-3 flex gap-2 bg-white dark:bg-nature-900 border-t border-nature-100 dark:border-nature-800 rounded-b-2xl">
+                <div data-testid="report-actions" className="sticky -bottom-5 sm:-bottom-6 -mx-5 sm:-mx-6 -mb-5 sm:-mb-6 px-5 sm:px-6 pb-5 sm:pb-6 pt-3 flex flex-wrap gap-2 bg-white dark:bg-nature-900 border-t border-nature-100 dark:border-nature-800 rounded-b-2xl">
                     <button
                         type="button"
                         onClick={onClose}
                         disabled={submitting}
-                        className="flex-1 min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-xs bg-nature-100 dark:bg-nature-800 text-nature-700 dark:text-nature-300 hover:bg-nature-200 dark:hover:bg-nature-700 dark:hover:text-nature-200 border-none cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nature-400"
+                        className="grow basis-[min-content] max-w-full break-words break-keep min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-xs bg-nature-100 dark:bg-nature-800 text-nature-700 dark:text-nature-300 hover:bg-nature-200 dark:hover:bg-nature-700 dark:hover:text-nature-200 border-none cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nature-400"
                     >
                         {t('Cancel')}
                     </button>
@@ -219,7 +219,7 @@ export function ReportModal({
                         type="button"
                         onClick={handleSubmit}
                         disabled={submitting || !selectedReason}
-                        className={`flex-1 min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-xs border-none transition-all motion-reduce:transition-none flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
+                        className={`grow basis-[min-content] max-w-full break-words break-keep min-h-[44px] py-2.5 px-4 rounded-xl font-bold text-xs border-none transition-all motion-reduce:transition-none flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${
                             selectedReason
                                 ? 'bg-bp-danger-fill hover:bg-bp-danger-hover text-bp-danger-on disabled:opacity-60 cursor-pointer shadow-sm'
                                 : 'bg-bg-hover text-text-muted cursor-not-allowed'

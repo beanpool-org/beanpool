@@ -857,25 +857,39 @@ export async function loadInviteSent(): Promise<InviteSent | null> {
 }
 
 /**
+ * The key an invite was about to go with is no longer this browser's: its request to join was forgotten in another tab, and
+ * its 12 words went with it. This page's copy never had them (withoutWords), so the account it joined would have none.
+ */
+export class WaitingKeyGoneError extends Error {
+    constructor() {
+        super('This request to join was forgotten in this browser, so its key is not used.');
+        this.name = 'WaitingKeyGoneError';
+    }
+}
+
+/**
  * Record `identity` as sent with the invite `inviteHash` names, at `at`, before its redeem goes. The same key sent again
  * keeps the send before it as `earlierSentAt`: that one isn't settled, or its record would be gone. Refused, with nothing
  * changed (InviteSentHeldError), when another key's record is stored, since that one may be a member's only copy; and
  * as `options` says (SentJoinWaitingError), decided on the pending join as stored, in this same transaction: a door
  * join that went out and waits to be settled is settled first, and never has an invite's key go out beside it
- * (4112075367; markPendingJoinSent's refuseWhileInviteKept is the other way round). Returns what was stored.
+ * (4112075367; markPendingJoinSent's refuseWhileInviteKept is the other way round). A key whose words were left in the
+ * store goes only while the store still has them (WaitingKeyGoneError). Returns what was stored.
  */
 export async function markInviteSent(
     identity: BeanPoolIdentity, inviteHash: string, at: number = Date.now(), options: SaveIdentityOptions = {},
 ): Promise<InviteSent> {
-    const out = await withStoredSlots<{ saved: InviteSent } | { held: InviteSent } | { sentJoin: PendingJoin }>(({ inviteSent, pending }) => {
+    const out = await withStoredSlots<{ saved: InviteSent } | { held: InviteSent } | { sentJoin: PendingJoin } | 'gone'>(({ identity: account, inviteSent, pending }) => {
         const sentJoin = sentJoinToWaitFor(pending, options);
         if (sentJoin) return { result: { sentJoin } };
         const stored = asInviteSent(inviteSent);
         if (stored && stored.identity.publicKey !== identity.publicKey) return { result: { held: stored } };
+        if (identity.hasWords && !identity.mnemonic?.length && account?.publicKey !== identity.publicKey) return { result: 'gone' };
         const next: InviteSent = { identity, inviteHash, sentAt: at };
         if (stored) next.earlierSentAt = lastInviteSentAt(stored);
         return { inviteSent: next, result: { saved: next } };
     });
+    if (out === 'gone') throw new WaitingKeyGoneError();
     if ('sentJoin' in out) throw new SentJoinWaitingError(out.sentJoin);
     if ('held' in out) throw new InviteSentHeldError(out.held);
     return out.saved;

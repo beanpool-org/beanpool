@@ -6,7 +6,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
     completeInviteSent, completePendingJoin, generateIdentity, getMnemonic, hasMnemonic, IdentityHeldError, IdentityStoreUnavailableError, importIdentity,
-    loadIdentity, loadIdentityStrict, markInviteSent, PENDING_JOIN_TTL_MS, savePendingJoin, updateCallsign, wipeIdentity, type BeanPoolIdentity,
+    loadIdentity, loadIdentityStrict, markInviteSent, PENDING_JOIN_TTL_MS, savePendingJoin, updateCallsign, WaitingKeyGoneError, wipeIdentity,
+    type BeanPoolIdentity,
 } from './identity';
 import { memoryIndexedDB, type MemoryIndexedDB } from './memory-indexeddb';
 import { withoutWords } from './without-words';
@@ -70,6 +71,21 @@ describe('writes made from what a reader handed out', () => {
         await markInviteSent(got, 'a-hash', now);
         expect(slot('invite-sent')!.identity!.mnemonic).toEqual(made.mnemonic);
         expect(flagStored()).toBe(false);
+    });
+});
+
+describe('an account read before another tab wiped it (Forget this request)', () => {
+    it('no invite goes out with it, since its words went too: refused, nothing kept', async () => {
+        const got = (await loadIdentity())!;
+        await wipeIdentity();
+        await expect(markInviteSent(got, 'a-hash', Date.now())).rejects.toBeInstanceOf(WaitingKeyGoneError);
+        expect(idb.dump('beanpool-identity', 'keys')).toEqual({});
+    });
+
+    it('a new key, which brings its words, goes as before', async () => {
+        await wipeIdentity();
+        await markInviteSent(made, 'a-hash', Date.now());
+        expect(slot('invite-sent')!.identity!.mnemonic).toEqual(made.mnemonic);
     });
 });
 

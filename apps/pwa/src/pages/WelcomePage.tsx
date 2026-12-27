@@ -21,7 +21,7 @@ import React, { useState, useRef, useEffect, useId, useMemo } from 'react';
 import {
     checkIdentitySave, clearUnsentPendingJoin, completeInviteSent, createIdentityFromMnemonic, generateIdentity, identityFromMnemonic,
     importIdentity, loadInviteSent, markInviteSent, releaseInviteSent, settleRefusedInviteSend, updateCallsign, getMnemonic, hasMnemonic,
-    loadPendingJoin, loadPendingRestore, pendingJoinSent, IdentityHeldError, InviteSentHeldError, SentJoinWaitingError,
+    loadPendingJoin, loadPendingRestore, pendingJoinSent, IdentityHeldError, InviteSentHeldError, SentJoinWaitingError, WaitingKeyGoneError,
     INVITE_SEND_CAN_LAND_MS, IdentityStoreUnavailableError, type BeanPoolIdentity, type JoinProvider, type SaveIdentityOptions,
 } from '../lib/identity';
 import { validateMnemonic } from '../lib/mnemonic';
@@ -1031,6 +1031,18 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo, onAsked, k
                 // A join that went out from this browser is asked about first. This page's key stays for the next try:
                 // in memory, and on disk if it was sent.
                 settleSentJoinFirst();
+                return;
+            }
+            if (err instanceof WaitingKeyGoneError) {
+                // The request this page joins for was forgotten in another tab. Nothing was sent: an invite goes on with a
+                // key of its own, and a yes, which is for the forgotten key alone, can't be used.
+                inviteKey.current = null;
+                if (knockInvite === undefined) {
+                    await handleCreate();
+                    return;
+                }
+                setKnockRefused(true);
+                setError(t("This yes from {name} couldn't be used. Go back to your request to see where it stands.", { name: knockYes?.name ?? '' }));
                 return;
             }
             if (err instanceof IdentityHeldError) {

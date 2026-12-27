@@ -48,6 +48,7 @@ const ALLOWED_REST_CONTRAST: Array<[string, string, string]> = [
     ['pages/LedgerPage.tsx', 'dark:bg-nature-800 text-nature-500 cursor-not-allowed', 'Send and Confirm while disabled'],
     ['components/ProfileSetup.tsx', 'dark:bg-nature-700 text-white/70 cursor-not-allowed', 'Continue while the name or photo is not ready (disabled)'],
     ['pages/MapPage.tsx', 'dark:bg-nature-800 dark:text-nature-400 cursor-not-allowed', 'Post while the form is incomplete (disabled)'],
+    ['components/DecideSection.tsx', 'dark:text-nature-500 cursor-not-allowed', '+ Propose Decision while the member cannot propose (disabled)'],
     ['*', 'text-white on dark:bg-terra-600', 'white on terra-600 is 4.42:1 in light too: the brand fill, not a dark fault'],
 ];
 

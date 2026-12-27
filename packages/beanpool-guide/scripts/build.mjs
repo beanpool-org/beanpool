@@ -341,8 +341,11 @@ function manualImages() {
     return fs.existsSync(OPERATORS_IMAGES_DIR) ? fs.readdirSync(OPERATORS_IMAGES_DIR).filter(img => !img.startsWith('.')) : [];
 }
 
-/** Problems with the committed files, as sentences; empty when everything is as it must be. */
-export function check({ base = findBase() } = {}) {
+/**
+ * Problems with the committed files, as sentences; empty when everything is as it must be. `websiteFiles` is every file in
+ * the website's guide folder: a test names a stray one here, because other packages' tests read that folder as it runs.
+ */
+export function check({ base = findBase(), websiteFiles = filesUnder(WEBSITE_DIR) } = {}) {
     const problems = [];
     let pages = null;
     try {
@@ -382,7 +385,7 @@ export function check({ base = findBase() } = {}) {
         if (onDisk === null) problems.push(`${rel(file)} is missing; run pnpm --filter @beanpool/guide generate`);
         else if (!onDisk.equals(Buffer.isBuffer(text) ? text : Buffer.from(text))) problems.push(`${rel(file)} does not match the published copy; run pnpm --filter @beanpool/guide generate`);
     }
-    for (const file of filesUnder(WEBSITE_DIR)) {
+    for (const file of websiteFiles) {
         if (!(file in out)) problems.push(`${rel(file)} is not generated from the published copy; remove it`);
     }
     for (const img of manualImages()) {

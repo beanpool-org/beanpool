@@ -33,7 +33,7 @@ describe("the guide's joining page: the phone's three steps", () => {
         // Round 2 of the review of #3330: a claim is never skipped; a sign-in's copy at the vault counts, an admins' copy never.
         // The vault is not live yet (28 Nov 2026, vault-words-honest): the page says a vault copy counts once it is.
         expect(joining).toContain("(a sign-in whose copy was kept as you joined, or your 12 words already noted as written down; once BeanPool's key vault is live, a sign-in's copy there too), an invite or the global community's join has no way-back step, and one dot fewer. A claim always shows it.");
-        expect(joining).toContain("**Your community's admins**, in **Account Protection**, doesn't count here either: the step and the card still show.");
+        expect(joining).toContain("**Your community's admins**, in **Your way back in**, doesn't count here either: the step and the card still show.");
         expect(joining).not.toContain('there is no way-back step, and two dots.');
         // ‹ keeps the account and its words (join-after-lost-answer.test.ts: the same key after Go Back), never a new account.
         expect(joining).toContain('after an invite it first asks **Have you saved your words?**, then goes back to your name. It is still the same account, with the same 12 words: tap **Join** and you carry on (with the account the phone already had, straight into the community).');

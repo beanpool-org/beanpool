@@ -1871,11 +1871,13 @@ function formatSystemMessage(
     const beansStr = amount ? `${amount} Beans` : 'Beans';
 
     if (systemType === 'ESCROW_FUNDED') {
-        // The node writes this line for a free deal too: nothing is held, in core's words (already the member's language).
-        if (meta?.amount_c === 0) return dealChatLine('ESCROW_FUNDED', meta, myPubkey) as string;
+        // The node writes this line for a free deal too: nothing is held. Core's sentence, put in the member's language by chat-line-words.ts.
+        if (meta?.amount_c === 0) return 'This one is free. No Beans move.';
         return `${beansStr} held in trust.`;
     }
     if (systemType === 'ESCROW_RELEASED') {
+        // A free deal's end, as its start above: nobody was paid.
+        if (meta?.amount_c === 0) return 'That deal is done.';
         const sellerPubkey = meta?.sellerPubkey || fallbackInfo.latestTxSeller || (fallbackInfo.postType === 'offer' ? fallbackInfo.postAuthor : null);
         const isSeller = myPubkey && sellerPubkey && myPubkey === sellerPubkey;
         if (isSeller) {

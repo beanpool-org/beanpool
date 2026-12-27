@@ -259,7 +259,6 @@ export default function ForceUpdateBlock() {
             const words = await readWordsBehindLock(identity, t(REASONS.words));
             if (!words || turn !== turnRef.current) return;
             setPage({ kind: 'words', words });
-            await AsyncStorage.setItem('beanpool_identity_backed_up', 'true').catch(() => {});
         } catch (e) {
             setPageError(t("Couldn't read your 12 words. {reason}", { reason: reasonOf(e) }));
         } finally {

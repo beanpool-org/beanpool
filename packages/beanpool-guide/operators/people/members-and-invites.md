@@ -121,7 +121,7 @@ When a member links Google, Apple or Facebook as a way back into their account, 
 
 What changing it does, and doesn't:
 
-- **Only new copies follow it.** A copy a member already has is theirs: one key is a member of many communities, and a copy made through another community also opens this one. Copies your server already keeps stay until each member removes theirs, under **Where your account can be brought back from** (Account Protection in the app, Settings in the web app). Their status, removal and the way back from them work under every choice.
+- **Only new copies follow it.** A copy a member already has is theirs: one key is a member of many communities, and a copy made through another community also opens this one. Copies your server already keeps stay until each member removes theirs, under **Where your account can be brought back from** (**Settings**, **Your way back in** in the app; **Settings** in the web app). Their status, removal and the way back from them work under every choice.
 - **Every member is told**, in a notice from the community. At its next open, the app shows a card saying what it means for them: under This server, once the key vault is live, it offers to move a copy from the vault to your server; under Nowhere it shows where their copies are.
 - Each change is logged with who made it, and the owners get an alert.
 - **A phone app from before this setting ignores it**: a build with the key vault still puts copies there, whatever the community. Your server can't stop that, because the phone talks to the vault directly. A phone on the current app follows the rule.
@@ -225,7 +225,7 @@ If they already moved to a new key, the window opens on **Already moved to** tha
 
 ## Bring back
 
-**Bring back**, beside **Re-Key** on a member's page, gives a member their **same key** on a new phone, from the copy they keep with this community. They turned it on themselves (**Your community's admins** in their Account Protection), which this server allows unless it is open to anyone or keeps no copies (**Nowhere**, under Where members' copies go). The member's page says **Can be brought back by this community: yes** or **no**.
+**Bring back**, beside **Re-Key** on a member's page, gives a member their **same key** on a new phone, from the copy they keep with this community. They turned it on themselves (**Your community's admins**, in **Settings**, **Your way back in**), which this server allows unless it is open to anyone or keeps no copies (**Nowhere**, under Where members' copies go). The member's page says **Can be brought back by this community: yes** or **no**.
 
 What this server keeps depends on Where members' copies go when they turned it on:
 

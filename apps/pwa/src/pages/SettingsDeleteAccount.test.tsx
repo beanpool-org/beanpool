@@ -107,7 +107,7 @@ describe('Settings: Delete my account', () => {
         await waitFor(() => expect(stays()).toHaveTextContent(LAST));
         // The web app never reaches the key vault: it says where a copy the phone app put there is removed.
         expect(screen.getByTestId('delete-vault-copy')).toHaveTextContent(
-            "If the phone app put a copy of your key in BeanPool's key vault, when you linked a sign-in there, deleting here doesn't remove it. Remove it in the phone app first: Settings → Account Protection → Where your account can be brought back from → Remove.");
+            "If the phone app put a copy of your key in BeanPool's key vault, when you linked a sign-in there, deleting here doesn't remove it. Remove it in the phone app first: Settings → Your way back in → Where your account can be brought back from → Remove.");
         await act(async () => { fireEvent.click(purgeButton()); });
 
         expect(api.purgeAccountApi).toHaveBeenCalledTimes(1);

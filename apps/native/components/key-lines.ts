@@ -54,13 +54,13 @@ const FIXED: Readonly<Record<string, WordKey>> = {
     'These are the right words. Your community can see you checked them today.': word('These are the right words. Your community can see you checked them today.'),
     "These are the right words. We couldn't tell your community's server just now; check again later to record it.": word("These are the right words. We couldn't tell your community's server just now; check again later to record it."),
     "These aren't the words for this account.": word("These aren't the words for this account."),
-    "Can't find them? If this phone still has them, Settings → View Recovery Phrase shows them.": word("Can't find them? If this phone still has them, Settings → View Recovery Phrase shows them."),
+    "Can't find them? If this phone still has them, Settings → Your way back in shows them.": word("Can't find them? If this phone still has them, Settings → Your way back in shows them."),
     "Can't find them? This phone has no copy of them to show you. When you find them, check them here, then save them on this phone.": word("Can't find them? This phone has no copy of them to show you. When you find them, check them here, then save them on this phone."),
-    'This phone has no copy of your 12 words. Save them here and Settings → View Recovery Phrase shows them.': word('This phone has no copy of your 12 words. Save them here and Settings → View Recovery Phrase shows them.'),
+    'This phone has no copy of your 12 words. Save them here and Settings → Your way back in shows them.': word('This phone has no copy of your 12 words. Save them here and Settings → Your way back in shows them.'),
     'Save them on this phone': word('Save them on this phone'),
     'Saving…': word('Saving…'),
-    'Saved. Settings → View Recovery Phrase shows your 12 words on this phone now.': word('Saved. Settings → View Recovery Phrase shows your 12 words on this phone now.'),
-    "They couldn't be saved on this phone. Nothing has changed. Settings → View Recovery Phrase lets you add them.": word("They couldn't be saved on this phone. Nothing has changed. Settings → View Recovery Phrase lets you add them."),
+    'Saved. Settings → Your way back in shows your 12 words on this phone now.': word('Saved. Settings → Your way back in shows your 12 words on this phone now.'),
+    "They couldn't be saved on this phone. Nothing has changed. Settings → Your way back in lets you add them.": word("They couldn't be saved on this phone. Nothing has changed. Settings → Your way back in lets you add them."),
     // utils/node-admin.ts NO_DEVICE_LOCK_MESSAGE: no screen lock, so no signed admin request.
     "Managing or moderating a community opens its settings signed in as you, so BeanPool asks for your phone's own unlock first — fingerprint, face or PIN. This phone has no screen lock set, so anyone holding it could do the same. Set a screen lock in your phone’s settings, then try again.": word("Managing or moderating a community opens its settings signed in as you, so BeanPool asks for your phone's own unlock first — fingerprint, face or PIN. This phone has no screen lock set, so anyone holding it could do the same. Set a screen lock in your phone’s settings, then try again."),
     // utils/takeover-unlock.ts: a code it can't read, and why the phone won't open the keys.

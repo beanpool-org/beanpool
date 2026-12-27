@@ -16,7 +16,7 @@
  * ## What happens at signup
  *
  * Nothing. At signup a member is sovereign: no copy anywhere, just the 12 words. A sign-in copy is added later, when
- * the member links Google, Apple or Facebook (Account Protection, or Safety Backup's Connect). {@link enrolKeepers}
+ * the member links Google, Apple or Facebook ("Your way back in", or Safety Backup's Connect). {@link enrolKeepers}
  * still runs at signup to keep the call site's contract, and returns nothing enrolled.
  *
  * The one exception is joining the global community (utils/global-join.ts): its door needs a sign-in anyway, so that
@@ -72,7 +72,7 @@ export interface KeeperEnrolmentResult {
     /**
      * Which of them the community's server finds the account from, with nothing typed (recovery S4): its `findableSso`,
      * on a status read and on a deposit's answer at the community. Absent from a server from before S4, and from the vault:
-     * then Account Protection offers no Refresh (@beanpool/core signInsToRefresh).
+     * then "Your way back in" offers no Refresh (@beanpool/core signInsToRefresh).
      */
     findableSso?: string[];
     /** Effective threshold required for recovery. */
@@ -406,7 +406,7 @@ export function enrolmentFromJoin(
 /**
  * Disconnect one sign-in. With a vault: the vault deletes its copy at once, and this resolves with the sign-ins still
  * linked, as the vault says after the delete. Without one: the signed DELETE at the community the phone is set to, as
- * before the vault. `at`: where the copies Account Protection listed are (vault rethink VR2: a community whose rule keeps
+ * before the vault. `at`: where the copies "Your way back in" listed are (vault rethink VR2: a community whose rule keeps
  * them itself lists its own, in any build); the build's place when not said.
  */
 export async function disconnectSsoKeeper(
@@ -415,7 +415,7 @@ export async function disconnectSsoKeeper(
     at?: 'vault' | 'community',
 ): Promise<{ success: boolean; error?: string; enrolledSso?: string[] }> {
     if (signInCopiesAt() === 'community') return disconnectAtCommunity(provider, identity);
-    // A build with a vault, where the community keeps copies itself (its rule): Account Protection listed the community's.
+    // A build with a vault, where the community keeps copies itself (its rule): "Your way back in" listed the community's.
     if (at === 'community') return disconnectAtCommunity(provider, identity);
     try {
         await disconnectFromVault(identity, provider as SsoProvider);

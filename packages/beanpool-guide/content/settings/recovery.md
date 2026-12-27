@@ -43,20 +43,20 @@ If the sign-in account was linked from a phone that had your 12 words, on an up-
 
 ## Protecting your account now
 
-**Account Protection** lists your ways back: **Your 12 words** first, then **A sign-in you link**, which says where its copy is kept before you link one. **Who can open it** under it says who can open that copy (see "Who can open the copy"). **Where your account can be brought back from**, under them, lists every copy and lets you remove them (see below).
+In **Settings**, **Your way back in** has your ways back on one screen: **Your 12 words** first, then **A sign-in you link**, which says where its copy is kept before you link one. **Who can open it** under it says who can open that copy (see "Who can open the copy"). **Where your account can be brought back from**, under them, lists every copy and lets you remove them (see below).
 
-- Open **Settings** and tap **Account Protection**.
+- Open **Settings** and tap **Your way back in**.
 - Under **A sign-in you link**, tap **Protect with** and choose an account.
 - Pass your phone's lock screen check. The linked account can bring your account back, so the app asks first.
 - With Google on an iPhone, a Google web page opens. Sign in there and choose your account, and you come back to BeanPool.
 
-**Keep a way back in**, when you join a community, says the same, under the same heading, once you tap **Link a sign-in**: where a sign-in you link there keeps its copy. A sign-in you joined with whose copy was kept skips that step; **Account Protection** shows it.
+**Keep a way back in**, when you join a community, says the same, under the same heading, once you tap **Link a sign-in**: where a sign-in you link there keeps its copy. A sign-in you joined with whose copy was kept skips that step; **Your way back in** shows it.
 
 Where the copy goes is your community's choice (see "Where your community keeps copies"). Today a sign-in you link keeps its copy on your community's own server, and the app says so under the sign-in buttons. BeanPool's key vault, a separate server outside any community, is being prepared to keep these copies instead: it is not running yet, and this page will say so when it is. A community that keeps none offers no sign-in to link: **Your 12 words are your way back here**.
 
 One linked sign-in account covers all your communities: you don't link it again in each one. This works on a phone with no 12 words too.
 
-If you joined the global community with 12 words, use **Add a sign-in**, near the top of **Account Protection**, instead. It is a way back too, and it also lifts the limits on a new 12-words account. See "Your 12 words".
+If you joined the global community with 12 words, use **Add a sign-in** in **Your way back in** instead. It is a way back too, and it also lifts the limits on a new 12-words account. See "Your 12 words".
 
 **Also keep my list of communities in the copy**, under the sign-in buttons, is ticked unless you untick it: a copy you make with **Protect with** or **Connect again** also lists your communities (their names and addresses, no more than 20), locked the same way, and a new phone restored with that sign-in offers them and keeps them.
 
@@ -92,7 +92,7 @@ In the app, a sign-in's copy goes only where the screen told you it would. If yo
 
 A copy you already have is yours, wherever you made it: one key is a member of all your communities, and a copy made through one community also brings you back into the others. No community can remove it; you can, in **Where your account can be brought back from**.
 
-When your community changes its choice, you're told in a notice from the community, and the next time you open the app a card on **Home** says what it means for you: **See where my copies are** opens **Where your account can be brought back from**, and where your community now keeps copies itself and the key vault has one of yours, **Move mine** opens **Account Protection**, where the move card above moves it. Nothing moves by itself.
+When your community changes its choice, you're told in a notice from the community, and the next time you open the app a card on **Home** says what it means for you: **See where my copies are** opens **Where your account can be brought back from**, and where your community now keeps copies itself and the key vault has one of yours, **Move mine** opens **Your way back in**, where the move card above moves it. Nothing moves by itself.
 
 An older version of the app doesn't know your community's choice: it keeps putting new copies where it always did. Update the app to follow it.
 
@@ -104,13 +104,13 @@ While your phone knows of no way back for your account, **Home** has a card, **Y
 - once 30 days after you joined;
 - after that, once every 90 days, but only while you have something to lose here: Beans (or Beans you owe), a listing that is up, an open deal, or a role in the community.
 
-While it is put away, the bell's list ends with **No way back in yet. Keep one ›**, which opens **Account Protection**. The card and the line stop once you keep a way back: you add a sign-in, you tap **I still have my 12 words**, or you tick **I have them written down** (below). Nothing is ever blocked while you have none.
+While it is put away, the bell's list ends with **No way back in yet. Keep one ›**, which opens **Your way back in**. The card and the line stop once you keep a way back: you add a sign-in, you tap **I still have my 12 words**, or you tick **I have them written down** (below). Nothing is ever blocked while you have none.
 
 The web app's card comes back on the same days, in a browser's words: **If this browser forgets your account, this is how you get back in.**, and at the first Beans **You have 40 Beans here now. Keep a way back in, so they don't go if this browser forgets your account.** For the 90 days only Beans (or Beans you owe) or an open deal count there, as the web app's **Home** doesn't know your listings or your role, and its bell has no such line yet. A **✕** in either app puts the card away in both. In the web app, ticking the box on **Safety Backup** as you join, or tapping **I still have my 12 words**, keeps a way back; looking at your 12 words doesn't (see "Your 12 words").
 
 ## Where your account can be brought back from
 
-In the phone app, open **Settings**, **Account Protection**, then **Where your account can be brought back from**. It lists every place a copy of your account is kept, as far as your phone can ask:
+In the phone app, open **Settings**, **Your way back in**, then **Where your account can be brought back from**. It lists every place a copy of your account is kept, as far as your phone can ask:
 
 - **Your 12 words**: whether this phone has them, and **I have them written down**, which you tick yourself. The app never checks it. Once it is ticked, **Your way back in** no longer comes back on **Home**.
 - **BeanPool's key vault**, once it is live: each sign-in account it keeps a copy for, and **Kept since**, the day that copy was made. Linking the same account again makes a new copy, with a new day. If you linked more than one account of the same sign-in (two Google accounts, say), each copy is listed under that sign-in, and its **Remove** takes them all: the key vault removes a sign-in's copies together. If the vault is paused or doesn't answer, the screen says so and lists nothing there.
@@ -128,7 +128,7 @@ Tap **Remove** next to a copy, or **Remove everything** under them all. A copy s
 
 Before you remove the last copy your phone knows of, the app asks **Show my 12 words first?**, unless you ticked **I have them written down**. On a phone with no 12 words, it says plainly what is left: if you lose the phone and have no 12 words written down, an admin can only move your Beans and your name to a new key (see "Lost your phone and your 12 words"). It never stops you.
 
-Nothing is lost by removing a copy: to have that way back again, link the sign-in account in **Account Protection** (see "Protecting your account now"). In a community that keeps no copies, the screen says so in place of **Link a sign-in**: any copy it lists was made before, there or in another community, and is yours until you remove it.
+Nothing is lost by removing a copy: to have that way back again, link the sign-in account in **Your way back in** (see "Protecting your account now"). In a community that keeps no copies, the screen says so in place of **Link a sign-in**: any copy it lists was made before, there or in another community, and is yours until you remove it.
 
 In the web app, **Settings** has **Where your account can be brought back from** too. It lists whether that browser has your 12 words and the copies that community's server keeps, the copy for its admins too, each with **Remove**. The web app can't reach the key vault, so it says **Copies in BeanPool's key vault are managed in the phone app**. For the same reason, half of a copy you made on your phone is listed there with no **Remove**.
 
@@ -158,7 +158,7 @@ It never keeps your name, email, phone number or address, your sign-in account's
 
 BeanPool no longer uses GitHub. A GitHub account's id is public, so a copy locked to it was not locked to anything only you have. When your community's server is updated, it deletes every copy linked to GitHub. Your account itself is not touched, and your 12 words still work.
 
-- If GitHub was the only account you linked and your 12 words are on this phone but not written down, write them down now (**Settings**, then **View Recovery Phrase**), or link Google, Facebook or (on an iPhone) Apple, as above. Until you do one of these, this phone is your only way into your account.
+- If GitHub was the only account you linked and your 12 words are on this phone but not written down, write them down now (**Settings**, then **Your way back in**), or link Google, Facebook or (on an iPhone) Apple, as above. Until you do one of these, this phone is your only way into your account.
 - If your 12 words are written down, you have nothing to do. To have a sign-in account as well, link Google, Facebook or (on an iPhone) Apple, as above.
 - If GitHub was the only account you linked, this phone has no 12 words and you have none written down, link Google, Facebook or (on an iPhone) Apple now. Until you do, this phone is your only way into your account.
 
@@ -204,7 +204,7 @@ Where your copy is kept depends on your community's choice (see "Where your comm
 
 Either way:
 
-- Turn it on in **Settings**, **Account Protection**, **Your community's admins**: tap **Turn on** and pass your phone's lock screen check. In the web app it is in **Settings**, under your ways back. The row then says **On** and since when. Where the key vault keeps half, it says **On** only once your community and the key vault both have their half. If only one does, it says **Not finished: tap to try again**.
+- Turn it on in **Settings**, **Your way back in**, **Your community's admins**: tap **Turn on** and pass your phone's lock screen check. In the web app it is in **Settings**, under your ways back. The row then says **On** and since when. Where the key vault keeps half, it says **On** only once your community and the key vault both have their half. If only one does, it says **Not finished: tap to try again**.
 - To get back in on a new phone, go and see an admin in person. They make a **bring-back code** (it starts BB-): tap **I've used BeanPool before**, then **My community can bring me back**, and scan or type it. Your phone shows two digits; the admin types them. **The same key** comes back, your Beans, your name, your chats and every community you are in, with your 12 words when the copy has them. Nothing is moved, and your other phones keep working. If the new phone already has another account, the app asks **Replace this phone's account?** first.
 - Where your community keeps the whole copy, your account comes back at once. Where the key vault keeps half, your new phone waits a day, or less if another phone of yours taps **Yes, it's me**. You can close the app while it waits. The admin's code ends after a day, but the wait goes on without it.
 - When an admin makes a code for you, your phones are told ("An admin is bringing your account back on a new phone…"), and again when it goes through. Where the key vault keeps half, it tells them, and they can stop it (see "If someone else tries"). If that wasn't you, tell an owner at once.
@@ -221,8 +221,8 @@ Without your 12 words and without a linked sign-in account, an admin of your com
 - On your new phone, open BeanPool, tap **I've used BeanPool before**, then **An admin gave me a re-key code**. Scan the QR on the admin's screen, or type the code (it starts RK-) and your community's name. In a browser, the QR's link opens the same screen; or open your community's web app, tap **I've used BeanPool before** (or **Already have BeanPool?**, where the page shows it instead), then **An admin gave me a re-key code**, and type the code.
 - Your phone shows a two-digit number, and under it the address of the community it asked. Show both to the admin: they type the number on their screen. The number makes sure it's your phone they bind, and not someone who saw the code. **Not now** leaves the number: your phone keeps its place, and the same code shows the same number again.
 - If the new phone had no BeanPool account, it then shows the 12 words of your **new** key. Write them down and tick **I've written my 12 words down**: your old words no longer work, and your old phone stops working for good. You can go on without the tick. Then the app asks again: what you said about your old words doesn't count for the new ones, so **Your way back in** can come back on **Home**, and signing out reminds you to keep them first. A phone that already had an account (for another community) keeps that account's 12 words, and they now bring this account back too.
-- If you had linked a sign-in account, your phone asks you to link it again in Account Protection: the one you had protected your old key, so it was removed.
+- If you had linked a sign-in account, your phone asks you to link it again in **Your way back in**: the one you had protected your old key, so it was removed.
 - Your private contacts list was locked with your old key, so your new key can't open it. Your community keeps that old locked list for a year: if you find your old 12 words, open it from **Contacts** on the phone. See "Your private contacts".
-- People you chat with will see that your key changed. Tell them it was you, and read them your **My key code**, in **Settings** under **Account Protection** on the phone. See "If a chat says the key behind a name changed".
+- People you chat with will see that your key changed. Tell them it was you, and read them your **My key code**, in **Settings**. See "If a chat says the key behind a name changed".
 
 The code lasts 24 hours. If your admin says your phone isn't the one they saw, or the code runs out, ask them for a new one.

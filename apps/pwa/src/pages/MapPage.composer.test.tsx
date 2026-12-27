@@ -1,0 +1,1036 @@
+/**
+ * The Map's New Post, as tables (review of #3536):
+ * - SENDS: a post that landed is never offered back, whichever way the member left, and the same words never go twice while
+ *   one is still out (lib/composer-sends.ts). Every kind x way of leaving x answer x words.
+ * - TOLD OR KEPT: a post, or an event's edit, that failed is told to the member or its words are kept, never neither. Every
+ *   kind, and an edit, x way of leaving x answer. What only the page's form holds is told at once, and never again after.
+ * - AUDIENCE: words written for a group never stand in a form set to Everyone unless the member set it so. Every kind x who it
+ *   was for x way of leaving x way back; every answer the groups' list can give; and every way the page empties the form.
+ * - PINS: one way into the pin step. Every way in x Cancel or Confirm x the pins there were before; and a late answer from My
+ *   location after each thing that can happen to the pin first.
+ * - PRESSES: a live button whose press is refused goes to the first field that is wrong.
+ * - QUESTIONS and SHEETS: a door's question answered on the chooser shows the form; a form emptied closes what was open over it.
+ */
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+import { MapPage } from './MapPage';
+import type { BeanPoolIdentity } from '../lib/identity';
+import * as api from '../lib/api';
+import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
+import { readComposerPost } from '../lib/composer-draft';
+import { linkForumThing } from '../lib/forum';
+import { LOST_ANSWER_WORDS } from '@beanpool/core';
+
+vi.mock('leaflet.markercluster', () => ({}));
+/** A map that keeps its listeners, so a tap and a location answer reach them as Leaflet's would. */
+const maps = vi.hoisted(() => [] as Array<{ fire: (name: string, e?: unknown) => void }>);
+vi.mock('leaflet', () => {
+    const group = () => ({ clearLayers: vi.fn(), addLayer: vi.fn(), addTo: vi.fn().mockReturnThis(), on: vi.fn(), getVisibleParent: vi.fn() });
+    const shape = () => ({ addTo: vi.fn().mockReturnThis(), setLatLng: vi.fn(), setRadius: vi.fn(), remove: vi.fn(), on: vi.fn(), getBounds: vi.fn() });
+    return {
+        default: {
+            map: vi.fn(() => {
+                const on = new Map<string, Set<(e: unknown) => void>>();
+                const map = {
+                    on: (name: string, fn: (e: unknown) => void) => { on.set(name, (on.get(name) ?? new Set()).add(fn)); },
+                    off: (name: string, fn: (e: unknown) => void) => { on.get(name)?.delete(fn); },
+                    fire: (name: string, e?: unknown) => [...(on.get(name) ?? [])].forEach(fn => fn(e)),
+                    locate: vi.fn(), setView: vi.fn(), panBy: vi.fn(), fitBounds: vi.fn(), remove: vi.fn(), removeLayer: vi.fn(),
+                    getBoundsZoom: () => 18, getZoom: () => 13, getCenter: () => ({ lat: 0, lng: 0 }), getSize: () => ({ x: 320, y: 640 }),
+                    getContainer: () => ({ getBoundingClientRect: () => ({ top: 0, bottom: 640, left: 0, right: 320 }), appendChild: () => {} }),
+                    latLngToContainerPoint: () => ({ x: 160, y: 300 }),
+                };
+                maps.push(map);
+                return map;
+            }),
+            tileLayer: () => ({ addTo: vi.fn() }),
+            control: { attribution: () => ({ addAttribution: vi.fn().mockReturnThis(), addTo: vi.fn() }) },
+            divIcon: (o: unknown) => o, point: (x: number, y: number) => ({ x, y }),
+            marker: shape, circle: shape, markerClusterGroup: group, layerGroup: group,
+        },
+    };
+});
+vi.mock('../lib/forum', async (orig) => ({ ...(await orig<Record<string, unknown>>()), linkForumThing: vi.fn(async () => ({})) }));
+vi.mock('../lib/geo', () => ({ haversineDistance: vi.fn(() => 0), loadRadiusSettings: vi.fn(() => null) }));
+vi.mock('../lib/profile-status', () => ({ getProfileStatus: vi.fn(async () => ({ complete: true })), describeMissing: vi.fn(() => '') }));
+// A photo, without the file and the canvas: they have their own tests.
+vi.mock('../components/PostPhotoPicker', async (orig) => ({ ...(await orig<Record<string, unknown>>()), pickedPostPhotos: vi.fn(async () => ({ photos: ['data:image/jpeg;base64,AAAA'], leftOut: 0 })) }));
+
+const ME: BeanPoolIdentity = { publicKey: 'a'.repeat(64), privateKey: 'k', callsign: 'Wren', createdAt: '2026-09-17T00:00:00.000Z' };
+type Kind = 'offer' | 'need' | 'poll' | 'event';
+/** What the app says of each that failed, to a member who has left its form; the node's reason goes under it. */
+const FAILED: Record<Kind, string> = { offer: 'Failed to create post. Are you offline?', need: 'Failed to create post. Are you offline?', poll: 'Failed to create poll.', event: 'Failed to create the event.' };
+const REASON = 'Muted until Friday';
+const KIND_BUTTON: Record<Kind, string> = { offer: '🟢 Offer', need: '🟠 Need', poll: '🗳️ Poll', event: 'Event' };
+const POST_BUTTON: Record<Kind, string> = { offer: 'Post Offer', need: 'Post Need', poll: '🗳️ Create Poll', event: 'Create Event' };
+const TITLE_BOX: Record<Kind, string> = { offer: 'What do you need/offer?', need: 'What do you need/offer?', poll: 'What should our community decide?', event: 'Working bee at the hall' };
+
+beforeEach(() => {
+    vi.restoreAllMocks();
+    localStorage.clear();
+    maps.length = 0;
+    resetCommunityInfoOnce();
+    vi.spyOn(api, 'getCommunityInfo').mockResolvedValue({ profile: 'local', features: { beans: true, onlineEvents: true, perItem: true } } as any);
+    vi.spyOn(api, 'getMarketplacePosts').mockResolvedValue([]);
+    vi.spyOn(api, 'getEnterpriseStatuses').mockResolvedValue({ enterprises: [] });
+    vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
+    vi.spyOn(api, 'getGroups').mockResolvedValue([]);
+    vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
+    vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+    vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
+    vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
+    vi.spyOn(api, 'getEventZone').mockResolvedValue(null as any);
+    window.alert = vi.fn();
+    Element.prototype.scrollIntoView = vi.fn();
+});
+/** Every send still out is answered as a test ends: what is on its way outlives the page (lib/composer-sends.ts). */
+const unanswered = new Set<(e: Error) => void>();
+afterEach(async () => {
+    cleanup();
+    unanswered.forEach(lose => lose(new TypeError('Failed to fetch')));
+    unanswered.clear();
+    await Promise.resolve();
+    delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView;
+});
+
+const press = async (el: HTMLElement) => { await act(async () => { fireEvent.click(el); }); };
+const form = () => screen.getByTestId('map-new-post-panel');
+/** A button by its name, without working out the role of everything on the page: these tables press thousands. */
+function btn(name: string | RegExp, inside: ParentNode = form()) {
+    const found = [...inside.querySelectorAll<HTMLButtonElement>('button')].filter(b => {
+        const own = b.getAttribute('aria-label') ?? b.textContent!.trim();
+        return typeof name === 'string' ? own === name : name.test(own);
+    });
+    expect(found, `one button: ${name}`).toHaveLength(1);
+    return found[0];
+}
+const box = (placeholder: string) => within(form()).queryByPlaceholderText(placeholder) as HTMLInputElement | null;
+/** Typed as a member can: a box inside `inert` takes nothing. */
+const type = (el: HTMLElement, value: string) => { if (!el.closest('[inert]')) fireEvent.change(el, { target: { value } }); };
+const submit = () => within(form()).queryByTestId('new-post-submit') as HTMLButtonElement | null;
+const tapMap = async (lat: number, lng: number) => { await act(async () => { maps.at(-1)!.fire('click', { latlng: { lat, lng } }); }); };
+const step = () => screen.queryByTestId('new-post-pin-step');
+const inStep = async (name: 'Cancel' | 'Confirm') => press(btn(name, step()!));
+async function dropPin(lat = -28.55, lng = 153.5) {
+    await press(btn(/Drop a pin/));
+    await tapMap(lat, lng);
+    await inStep('Confirm');
+}
+async function plus() { await press(btn('New Post', document)); await screen.findByTestId('map-new-post-panel'); }
+async function pick(kind: Kind) {
+    if (!submit()) await press(btn(KIND_BUTTON[kind]));
+}
+/** Everything a post of this kind needs that the form doesn't hold yet, under `title`. */
+async function fill(kind: Kind, title: string) {
+    await pick(kind);
+    if (box(TITLE_BOX[kind])!.value !== title) type(box(TITLE_BOX[kind])!, title);
+    if (kind === 'poll') {
+        const [a, b] = within(form()).getAllByPlaceholderText(/^Option/);
+        type(a, 'Saturday'); type(b, 'Sunday');
+        return;
+    }
+    if (kind === 'event') type(form().querySelector<HTMLElement>('#event-start')!, '2090-01-01T10:00');
+    else {
+        type(box('Describe what you need/offer...')!, 'From my tree');
+        type(box('Beans')!, '2');
+        if (within(form()).getByTestId('new-post-category').dataset.value === '') {
+            await press(within(form()).getByTestId('new-post-category'));
+            await press(screen.getByTestId('new-post-category-sheet').querySelector<HTMLElement>('[data-category="food"]')!);
+        }
+    }
+    if (!within(form()).queryByAltText('photo 1')) {
+        await act(async () => { fireEvent.change(form().querySelector('input[type="file"]')!, { target: { files: [new File(['x'], 'p.jpg', { type: 'image/jpeg' })] } }); });
+        await press(btn('Done', document));
+    }
+    if (!within(form()).queryByText('✓ Location set')) await dropPin();
+}
+
+/** Sends that answer when the test says: `sends[i].answer`, with the title each carried. */
+function heldSends() {
+    const sends: Array<{ title: string; answer: (how: Answer) => Promise<void> }> = [];
+    vi.spyOn(api, 'createMarketplacePost').mockImplementation((post) => new Promise((resolve, reject) => {
+        unanswered.add(reject);
+        sends.push({
+            title: post.title,
+            answer: async (how) => {
+                await act(async () => { answerWith(how, () => resolve({ success: true, post: { id: `p${sends.length}` } } as any), reject); });
+            },
+        });
+    }));
+    return sends;
+}
+type Answer = 'landed' | 'refused' | 'lost';
+const toldOf = (kind: Kind, answer: Answer) => (answer === 'refused' ? `${FAILED[kind]}\n\n${REASON}` : FAILED[kind]);
+const answerWith = (how: Answer, resolve: () => void, reject: (e: Error) => void) => {
+    if (how === 'landed') resolve();
+    else reject(how === 'refused' ? Object.assign(new Error(REASON), { status: 403, code: 'moderation_muted' }) : new TypeError('Failed to fetch'));
+};
+
+const KINDS: Kind[] = ['offer', 'need', 'poll', 'event'];
+const WAYS = ['stayed', '✕ and + again', "another tab's door"] as const;
+const ANSWERS: Answer[] = ['landed', 'refused', 'lost'];
+const WORDS = ['same', 'changed'] as const;
+const SENDS = KINDS.flatMap(kind => WAYS.flatMap(way => ANSWERS.flatMap(answer => WORDS.map(words => ({ kind, way, answer, words })))));
+
+describe('SENDS: what the form holds after a send, and what a second press sends', () => {
+    it.each(SENDS)('$kind, $way, $answer, $words words', async ({ kind, way, answer, words }) => {
+        const sends = heldSends();
+        const onNavigate = vi.fn();
+        const door = { identity: ME, onNavigate, openNewPost: true, initialPostType: kind };
+        let page!: ReturnType<typeof render>;
+        await act(async () => { page = render(way === "another tab's door" ? <MapPage {...door} /> : <MapPage identity={ME} onNavigate={onNavigate} />); });
+        if (way !== "another tab's door") await plus();
+        await fill(kind, 'Lemons');
+        await press(within(form()).getByRole('button', { name: POST_BUTTON[kind] }));
+        expect(sends.map(s => s.title)).toEqual(['Lemons']);
+
+        // Before the answer: left or not, and the words changed or not. Then a press.
+        if (way === 'stayed') {
+            if (words === 'changed') type(box(TITLE_BOX[kind])!, 'Limes');
+            expect(box(TITLE_BOX[kind])!.value, 'what is being sent holds still').toBe('Lemons');
+            expect(submit()).toBeDisabled();
+        } else {
+            await press(within(form()).getByRole('button', { name: 'Close new post' }));
+            if (way === '✕ and + again') await plus();
+            else {
+                page.unmount();
+                await act(async () => { page = render(<MapPage {...door} />); });
+            }
+            await pick(kind);
+            // A poll and an event are never kept past the page: there, the member writes the words again.
+            if (box(TITLE_BOX[kind])!.value === '') await fill(kind, 'Lemons');
+            expect(box(TITLE_BOX[kind])!.value).toBe('Lemons');
+            expect(submit(), 'the same words, still out').toHaveTextContent('Still sending…');
+            await press(submit()!);
+            expect(sends).toHaveLength(1);
+            if (words === 'changed') {
+                type(box(TITLE_BOX[kind])!, 'Limes');
+                expect(submit(), 'new words are not on their way').not.toHaveTextContent('Still sending…');
+            }
+        }
+
+        onNavigate.mockClear();
+        await sends[0].answer(answer);
+        if (way !== 'stayed') {
+            expect(onNavigate, 'left: nothing opens').not.toHaveBeenCalled();
+            // Silent only where the words sent are kept in this browser (an Offer, a Need): a reload empties the page's form.
+            const kept = words === 'same' && (kind === 'offer' || kind === 'need');
+            if (answer === 'landed' || kept) expect(window.alert, 'landed, or kept: nothing is said').not.toHaveBeenCalled();
+            else expect(vi.mocked(window.alert).mock.calls, 'kept nowhere: told, once').toEqual([[toldOf(kind, answer)]]);
+        }
+
+        // What the form holds now.
+        if (way === 'stayed' && answer === 'landed') {
+            expect(screen.queryByTestId('map-new-post-panel')).toBeNull();
+            await plus();
+        }
+        const holds = answer === 'landed' ? (way !== 'stayed' && words === 'changed' ? 'Limes' : '') : (way !== 'stayed' && words === 'changed' ? 'Limes' : 'Lemons');
+        await pick(kind);
+        expect(box(TITLE_BOX[kind])!.value).toBe(holds);
+        if (kind === 'offer' || kind === 'need') {
+            await act(async () => { window.dispatchEvent(new Event('pagehide')); });
+            expect(readComposerPost(ME.publicKey)?.title ?? '', 'and so does the kept post').toBe(holds);
+        }
+
+        // A second press: whatever the form holds goes once more, and an empty form sends nothing.
+        if (way === 'stayed' && answer !== 'landed' && words === 'changed') type(box(TITLE_BOX[kind])!, 'Limes');
+        const next = box(TITLE_BOX[kind])!.value;
+        if (next) await fill(kind, next);
+        await press(submit()!);
+        expect(sends.map(s => s.title)).toEqual(next ? ['Lemons', next] : ['Lemons']);
+        expect(sends).toHaveLength(holds ? 2 : 1);
+    });
+
+    it('left for another tab and answered there: nothing is kept for the next visit', async () => {
+        const sends = heldSends();
+        let page!: ReturnType<typeof render>;
+        await act(async () => { page = render(<MapPage identity={ME} openNewPost initialPostType="offer" />); });
+        await fill('offer', 'Lemons');
+        await press(submit()!);
+        page.unmount();
+        expect(readComposerPost(ME.publicKey)?.title).toBe('Lemons');
+        await sends[0].answer('landed');
+        expect(readComposerPost(ME.publicKey)).toBeNull();
+    });
+
+    it("words picked up under another kind go too: a poll's question left as an Offer's title", async () => {
+        const sends = heldSends();
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        await fill('poll', 'Which day?');
+        await press(submit()!);
+        await press(within(form()).getByRole('button', { name: 'Close new post' }));
+        await plus();
+        await pick('offer');
+        expect(box(TITLE_BOX.offer)!.value).toBe('Which day?');
+        await sends[0].answer('landed');
+        await pick('offer');
+        expect(box(TITLE_BOX.offer)!.value).toBe('');
+        expect(readComposerPost(ME.publicKey)).toBeNull();
+    });
+
+    it('an Offer that landed behind a poll written since: the poll stays, nothing is kept, and the next + asks what it is', async () => {
+        const sends = heldSends();
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        await fill('offer', 'Lemons');
+        await press(submit()!);
+        await press(within(form()).getByRole('button', { name: 'Close new post' }));
+        await plus();
+        await press(within(form()).getByRole('button', { name: 'Back' }));
+        await fill('poll', 'Lemons');
+        await sends[0].answer('landed');
+        expect(box(TITLE_BOX.poll)!.value).toBe('Lemons');
+        expect(readComposerPost(ME.publicKey)).toBeNull();
+        await press(within(form()).getByRole('button', { name: 'Close new post' }));
+        await plus();
+        expect(submit(), 'the chooser').toBeNull();
+    });
+
+    it('a kept Offer behind a poll that landed is still kept', async () => {
+        const sends = heldSends();
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        await fill('offer', 'Lemons');
+        await press(within(form()).getByRole('button', { name: 'Back' }));
+        await press(within(form()).getByRole('button', { name: KIND_BUTTON.poll }));
+        await fill('poll', 'Which day?');
+        await press(submit()!);
+        await press(within(form()).getByRole('button', { name: 'Close new post' }));
+        await sends[0].answer('landed');
+        await plus();
+        expect(box(TITLE_BOX.offer)!.value).toBe('Lemons');
+    });
+
+    // A door that found the kept post in the form asks before it takes its place. Once that post is up there is nothing to ask.
+    it.each([
+        ['the other kind', { openNewPost: true, initialPostType: 'need' as const }, 'composer-kind-ask', ''],
+        ["a tool's draft", { openDraft: { type: 'offer' as const, title: 'Seed swap', description: 'A box', category: 'food', credits: null, priceType: null, repeatable: false, cashAlsoNeeded: false } }, 'composer-replace-ask', 'Seed swap'],
+    ])('a door asking over the post still going (%s) has its way once it lands', async (_name, door, ask, title) => {
+        const sends = heldSends();
+        let page!: ReturnType<typeof render>;
+        await act(async () => { page = render(<MapPage identity={ME} openNewPost initialPostType="offer" />); });
+        await fill('offer', 'Lemons');
+        await press(submit()!);
+        page.unmount();
+        await act(async () => { render(<MapPage identity={ME} {...door} />); });
+        expect(await screen.findByTestId(ask)).toBeTruthy();
+        await sends[0].answer('landed');
+        expect(screen.queryByTestId(ask)).toBeNull();
+        expect(box(TITLE_BOX.offer)!.value).toBe(title);
+        expect(within(form()).getByRole('button', { name: title ? KIND_BUTTON.offer : KIND_BUTTON.need })).toHaveAttribute('aria-pressed', 'true');
+    });
+});
+
+/** An event ME hosts, as the node answers it to its host. */
+const HOSTED = {
+    id: 'ev-open', type: 'event', category: 'community', title: 'Working bee', description: 'Clearing the back garden', price_c: 0, priceType: 'fixed',
+    authorPublicKey: ME.publicKey, authorCallsign: 'Wren', createdAt: '2026-09-01T00:00:00.000Z', active: true, status: 'active', repeatable: false,
+    lat: -28.55, lng: 153.5, eventStartAt: '2090-01-01T00:00:00.000Z', eventEndAt: '2090-01-01T03:00:00.000Z', eventPlaceName: 'The hall', eventPrivateNote: '',
+    eventState: 'scheduled', audienceScope: 'public', photos: ['https://node.example/p/0'], eventRsvps: [],
+};
+const CLOSE = () => press(btn('Close new post'));
+const said = () => vi.mocked(window.alert).mock.calls.map(c => c[0]);
+
+describe('TOLD OR KEPT: a send that fails is said, or its words are still there; never neither', () => {
+    /** `Lemons` sent, or the hosted event's title changed to it and saved. Its answer, when the test says. */
+    async function sent(what: Kind | 'edit', fromDoor: boolean) {
+        vi.spyOn(api, 'getMarketplacePosts').mockImplementation(async (filter?: any) => (filter?.id === HOSTED.id ? [HOSTED] : []) as any);
+        const sends = heldSends();
+        let editAnswer!: (how: Answer) => Promise<void>;
+        vi.spyOn(api, 'updateMarketplacePost').mockImplementation(() => new Promise((resolve, reject) => {
+            unanswered.add(reject);
+            editAnswer = async how => { await act(async () => { answerWith(how, () => resolve({ success: true, post: HOSTED } as any), reject); }); };
+        }));
+        let page!: ReturnType<typeof render>;
+        const door = what === 'edit' ? { editEventPostId: HOSTED.id, onEditEventHandled: () => {} } : fromDoor ? { openNewPost: true, initialPostType: what } : {};
+        await act(async () => { page = render(<MapPage identity={ME} onNavigate={vi.fn()} {...door} />); });
+        if (what === 'edit') {
+            await screen.findByTestId('map-new-post-panel');
+            type(box(TITLE_BOX.event)!, 'Lemons');
+            await press(within(form()).getByRole('button', { name: 'Save changes' }));
+            expect(api.updateMarketplacePost).toHaveBeenCalledTimes(1);
+            return { page, answer: editAnswer };
+        }
+        if (!fromDoor) await plus();
+        await fill(what, 'Lemons');
+        await press(submit()!);
+        expect(sends).toHaveLength(1);
+        return { page, answer: sends[0].answer };
+    }
+    /** Whether the member finds the words sent: in the form that is open, in the one the next + opens, or kept in this browser. */
+    async function kept(what: Kind | 'edit') {
+        if (readComposerPost(ME.publicKey)?.title === 'Lemons') return true;
+        if (!screen.queryByRole('button', { name: 'New Post' }) && !screen.queryByTestId('map-new-post-panel')) return false;
+        if (!screen.queryByTestId('map-new-post-panel')) await plus();
+        const kind = what === 'edit' ? 'event' : what;
+        await pick(kind);
+        return box(TITLE_BOX[kind])!.value === 'Lemons';
+    }
+
+    const LEAVES = ['stayed', '✕', 'another tab'] as const;
+    const rows = ([...KINDS, 'edit'] as const).flatMap(what => LEAVES.flatMap(way => ANSWERS.map(answer => ({ what, way, answer }))));
+    it.each(rows)('$what, $way, $answer', async ({ what, way, answer }) => {
+        const { page, answer: answers } = await sent(what, way === 'another tab');
+        if (way === '✕') await CLOSE();
+        if (way === 'another tab') page.unmount();
+        await answers(answer);
+        const told = said();
+        const inForm = screen.queryByTestId('post-refusal')?.textContent === REASON;
+        if (answer === 'landed') { expect(told, 'landed: nothing to say').toEqual([]); return; }
+
+        // Which it is, row by row.
+        const lostEdit = what === 'edit' && answer === 'lost';
+        if (lostEdit) expect(told, 'saved or not: neither is claimed').toEqual([LOST_ANSWER_WORDS.eventEdit]);
+        else if (way === 'stayed') expect(inForm || told.length === 1, 'in the form').toBe(true);
+        else if (what === 'edit') expect(told).toEqual([answer === 'refused' ? `The event could not be saved.\n\n${REASON}` : 'The event could not be saved.']);
+        else if (what === 'poll' || what === 'event') expect(told, 'held by the page at most: told there and then').toEqual([toldOf(what, answer)]);
+        else expect(told, 'kept: silent').toEqual([]);
+        const isTold = inForm || told.length > 0;
+        const isKept = await kept(what);
+        expect(isTold || isKept, 'told, or kept').toBe(true);
+        if (way === 'stayed' || (way === '✕' && what !== 'edit')) expect(isKept, 'the form still has it').toBe(true);
+        page.unmount();
+        expect(said(), 'never told twice').toEqual(told);
+
+        // The browser's own words for a lost answer are never what a member who left is told.
+        if (way !== 'stayed') told.forEach(line => expect(line).not.toMatch(/fetch/i));
+    });
+
+    it('the sentence for an edit whose answer was lost claims neither', () => {
+        expect(LOST_ANSWER_WORDS.eventEdit).toMatch(/may or may not have been saved/);
+    });
+
+    // The page's form is all that holds it, and a reload empties that without a word (review of #3536, r5068076029).
+    it.each((['poll', 'event'] as const).flatMap(what => (['refused', 'lost'] as const).map(answer => ({ what, answer }))))('a $what $answer after ✕, the Map still open: told at once, its words still in the form, and never told again', async ({ what, answer }) => {
+        const { page, answer: answers } = await sent(what, false);
+        await CLOSE();
+        expect(said()).toEqual([]);
+        await answers(answer);
+        expect(said()).toEqual([toldOf(what, answer)]);
+        await plus();
+        await pick(what);
+        expect(box(TITLE_BOX[what])!.value).toBe('Lemons');
+        expect(submit()).not.toHaveTextContent('Still sending…');
+        await CLOSE();
+        page.unmount();
+        expect(said()).toEqual([toldOf(what, answer)]);
+    });
+
+    it.each(['poll', 'event'] as const)('a %s that fails with its words open in front of the member again: told, once', async (what) => {
+        const { page, answer } = await sent(what, false);
+        await CLOSE();
+        await plus();
+        await pick(what);
+        expect(submit()).toHaveTextContent('Still sending…');
+        await answer('lost');
+        expect(said()).toEqual([toldOf(what, 'lost')]);
+        expect(submit()).not.toHaveTextContent('Still sending…');
+        page.unmount();
+        expect(said()).toEqual([toldOf(what, 'lost')]);
+    });
+
+    it.each(['offer', 'need'] as const)('an %s that failed is kept past its page: not told as the member goes, and there on the next visit', async (what) => {
+        const { page, answer } = await sent(what, false);
+        await CLOSE();
+        await answer('refused');
+        page.unmount();
+        expect(said()).toEqual([]);
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        expect(box(TITLE_BOX[what])!.value).toBe('Lemons');
+    });
+
+    it("an Offer this browser couldn't keep is told once its page has gone", async () => {
+        vi.spyOn(localStorage, 'setItem').mockImplementation(() => { throw new DOMException('full', 'QuotaExceededError'); });
+        const { page, answer } = await sent('offer', false);
+        page.unmount();
+        await answer('lost');
+        expect(said()).toEqual([toldOf('offer', 'lost')]);
+    });
+
+    it("a copy of an event, which ✕ empties, is told while the page is still up", async () => {
+        vi.spyOn(api, 'getMarketplacePosts').mockImplementation(async (filter?: any) => (filter?.id === HOSTED.id ? [HOSTED] : []) as any);
+        const sends = heldSends();
+        await act(async () => { render(<MapPage identity={ME} copyEventPostId={HOSTED.id} onCopyEventHandled={() => {}} />); });
+        await screen.findByTestId('map-new-post-panel');
+        await fill('event', 'Lemons');
+        await press(submit()!);
+        await CLOSE();
+        await sends[0].answer('refused');
+        expect(said()).toEqual([toldOf('event', 'refused')]);
+    });
+
+    it('a poll that failed, its words then replaced by a door on the same page, was told at the failure and is not told again', async () => {
+        const { page, answer } = await sent('poll', false);
+        await CLOSE();
+        await answer('lost');
+        expect(said()).toEqual([toldOf('poll', 'lost')]);
+        await act(async () => { page.rerender(<MapPage identity={ME} onNavigate={vi.fn()} copyEventPostId={HOSTED.id} onCopyEventHandled={() => {}} />); });
+        await waitFor(() => expect(box(TITLE_BOX.event)!.value).toBe('Working bee'));
+        expect(said()).toEqual([toldOf('poll', 'lost')]);
+    });
+
+    it("a Need that landed after the member left, its topic's link refused: told, as nothing holds the link", async () => {
+        const sends = heldSends();
+        vi.mocked(linkForumThing).mockRejectedValueOnce(new Error('A topic can link at most 3 things.'));
+        let page!: ReturnType<typeof render>;
+        await act(async () => { page = render(<MapPage identity={ME} openDraft={{ type: 'need', title: 'Lemons', description: 'From a tree', category: 'food', credits: 2, priceType: 'fixed', repeatable: false, cashAlsoNeeded: false, forumTopicId: 'ft-7' }} />); });
+        await screen.findByTestId('map-new-post-panel');
+        await fill('need', 'Lemons');
+        await press(submit()!);
+        page.unmount();
+        await sends[0].answer('landed');
+        expect(said()).toEqual(['Your Need is posted, but it couldn’t be linked to the topic.']);
+    });
+});
+
+const B = [-28.51, 153.51], C = [-28.52, 153.52], D = [-28.53, 153.53];
+const LOCATE = async (how: 'found' | 'fails', [lat, lng] = D) => { await act(async () => { maps.at(-1)!.fire(how === 'found' ? 'locationfound' : 'locationerror', { latlng: { lat, lng } }); }); };
+const askLocation = () => press(within(form()).getByRole('button', { name: /My location/ }));
+/** The pin the post goes out with, or null when the form asks for one. */
+async function pinSent() {
+    const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'p1' } } as any);
+    if (!within(form()).queryByText('✓ Location set')) {
+        expect(submit()).toHaveTextContent('Say where');
+        return null;
+    }
+    await press(submit()!);
+    return [create.mock.calls[0][0].lat, create.mock.calls[0][0].lng];
+}
+async function anOffer() {
+    await act(async () => { render(<MapPage identity={ME} />); });
+    await plus();
+    await fill('offer', 'Lemons');
+}
+/** The form with the pins there were: none (a fresh form asks for one), or each of these in turn. */
+async function pinned(pins: number[][]) {
+    await act(async () => { render(<MapPage identity={ME} />); });
+    await plus();
+    await pick('offer');
+    for (const [lat, lng] of pins) await dropPin(lat, lng);
+}
+/** The rest of the Offer, its pin left as it is. */
+async function theRest() {
+    const had = !!within(form()).queryByText('✓ Location set');
+    type(box(TITLE_BOX.offer)!, 'Lemons');
+    type(box('Describe what you need/offer...')!, 'From my tree');
+    type(box('Beans')!, '2');
+    await press(within(form()).getByTestId('new-post-category'));
+    await press(screen.getByTestId('new-post-category-sheet').querySelector<HTMLElement>('[data-category="food"]')!);
+    await act(async () => { fireEvent.change(form().querySelector('input[type="file"]')!, { target: { files: [new File(['x'], 'p.jpg', { type: 'image/jpeg' })] } }); });
+    await press(screen.getByRole('button', { name: 'Done' }));
+    expect(!!within(form()).queryByText('✓ Location set')).toBe(had);
+}
+
+describe('PINS: one way into the pin step, and what each way out leaves', () => {
+    const rows = (['Drop a pin', 'My location failing'] as const).flatMap(door => (['Cancel', 'Confirm'] as const).flatMap(out =>
+        ([['no pin', []], ['one pin', [B]], ['two pins', [B, C]]] as const).map(([before, pins]) => ({ door, out, before, pins: pins as unknown as number[][] }))));
+    it.each(rows)('$door, $before before, $out', async ({ door, out, pins }) => {
+        await pinned(pins);
+        if (door === 'Drop a pin') await press(within(form()).getByRole('button', { name: /Drop a pin/ }));
+        else { await askLocation(); await LOCATE('fails'); }
+        expect(step(), 'the step opens').toBeTruthy();
+        // The same step whichever door: no pin until the member taps one.
+        expect(within(step()!).getByRole('button', { name: 'Confirm' })).toBeDisabled();
+        if (out === 'Confirm') await tapMap(D[0], D[1]);
+        await inStep(out);
+        expect(step()).toBeNull();
+        await theRest();
+        expect(await pinSent()).toEqual(out === 'Confirm' ? D : pins.at(-1) ?? null);
+    });
+
+    it('a pin tapped in the step and then cancelled is not the one that goes', async () => {
+        await pinned([B, C]);
+        await askLocation(); await LOCATE('fails');
+        await tapMap(D[0], D[1]);
+        await inStep('Cancel');
+        await theRest();
+        expect(await pinSent()).toEqual(C);
+    });
+
+    it('the step has one way in: only openPinStep turns it on', () => {
+        const source = fs.readFileSync(path.join(__dirname, 'MapPage.tsx'), 'utf8');
+        expect(source.match(/setPinDropMode\(true\)/g)).toHaveLength(1);
+        expect(source.slice(source.indexOf('function openPinStep()'), source.indexOf('function cancelPinStep()'))).toContain('setPinDropMode(true)');
+    });
+
+    it('My location in time: the pin is where the member is', async () => {
+        await pinned([B]);
+        await askLocation(); await LOCATE('found');
+        await theRest();
+        expect(await pinSent()).toEqual(D);
+    });
+
+    // What happened to the form after My location was asked, and the pin it then holds: the late answer changes none of it.
+    const late: Array<[string, () => Promise<void>, number[] | null]> = [
+        ['a pin dropped by hand', () => dropPin(C[0], C[1]), C],
+        ['the pin step opened, then cancelled', async () => { await press(within(form()).getByRole('button', { name: /Drop a pin/ })); await inStep('Cancel'); }, B],
+        ['the form closed and opened again', async () => { await press(within(form()).getByRole('button', { name: 'Close new post' })); await plus(); }, null],
+    ];
+    it.each(late.flatMap(([what, happens, pin]) => (['found', 'fails'] as const).map(how => ({ what, happens, pin, how }))))('a location that $how after $what does nothing', async ({ happens, pin, how }) => {
+        await anOffer();
+        await dropPin(B[0], B[1]);
+        await askLocation();
+        await happens();
+        await LOCATE(how);
+        expect(step()).toBeNull();
+        expect(await pinSent()).toEqual(pin);
+    });
+
+    // The form has moved on to something My location was not asked for. The late answer opens no pin step and places no pin.
+    const chooser = () => press(within(form()).getByRole('button', { name: 'Back' }));
+    const to = (kind: Kind) => press(within(form()).getByRole('button', { name: KIND_BUTTON[kind] }));
+    const on: Array<[string, Kind, () => Promise<void>, () => void]> = [
+        ['back on the chooser', 'offer', chooser, () => expect(submit(), 'the chooser').toBeNull()],
+        ['the chooser, and the same kind again', 'offer', async () => { await chooser(); await to('offer'); }, () => expect(box(TITLE_BOX.offer)).toBeVisible()],
+        ['an Offer turned into a poll', 'offer', async () => { await chooser(); await to('poll'); type(box(TITLE_BOX.poll)!, 'Which day?'); }, () => expect(box(TITLE_BOX.poll)!.value).toBe('Which day?')],
+        ['an Offer turned into an event', 'offer', async () => { await chooser(); await to('event'); }, () => expect(box(TITLE_BOX.event)).toBeVisible()],
+        ['an Offer turned into a Need', 'offer', () => to('need'), () => expect(within(form()).getByRole('button', { name: KIND_BUTTON.need })).toHaveAttribute('aria-pressed', 'true')],
+        ['an event gone online', 'event', async () => { await press(await within(form()).findByRole('radio', { name: /Online/ })); }, () => expect(within(form()).getByRole('radio', { name: /Online/ })).toBeChecked()],
+        ['an event gone online and back', 'event', async () => { const [here, online] = await within(form()).findAllByRole('radio'); await press(online); await press(here); }, () => expect(within(form()).getAllByRole('radio')[0]).toBeChecked()],
+    ];
+    it.each(on.flatMap(([what, kind, happens, there]) => (['found', 'fails'] as const).map(how => ({ what, kind, happens, there, how }))))('a location that $how after $what does nothing', async ({ kind, happens, there, how }) => {
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        await pick(kind);
+        await askLocation();
+        await happens();
+        await LOCATE(how);
+        expect(step(), 'no pin step').toBeNull();
+        expect(form(), 'the form stays in view').toBeVisible();
+        there();
+        // And no pin went in behind it.
+        if (submit()) await chooser();
+        await to('offer');
+        expect(within(form()).queryByText('✓ Location set')).toBeNull();
+    });
+
+    // The form emptied, or another's words put in it, with no pin there to take away: the answer was for the form as it was.
+    const draft = { type: 'offer' as const, title: 'Seed swap', description: 'A box', category: 'food', credits: null, priceType: null, repeatable: false, cashAlsoNeeded: false };
+    it.each((['found', 'fails'] as const).flatMap(how => (['Start fresh', "a tool's draft, Go on"] as const).map(what => ({ how, what }))))('a location that $how after $what does nothing', async ({ how, what }) => {
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        await pick('offer');
+        type(box(TITLE_BOX.offer)!, 'Lemons');
+        cleanup();
+        let page!: ReturnType<typeof render>;
+        await act(async () => { page = render(<MapPage identity={ME} />); });
+        await plus();
+        expect(box(TITLE_BOX.offer)!.value).toBe('Lemons');
+        await askLocation();
+        if (what === 'Start fresh') await press(within(form()).getByRole('button', { name: 'Start fresh' }));
+        else {
+            await act(async () => { page.rerender(<MapPage identity={ME} openDraft={draft} />); });
+            await press(within(form()).getByRole('button', { name: 'Go on' }));
+        }
+        await LOCATE(how);
+        expect(step()).toBeNull();
+        expect(box(TITLE_BOX.offer)!.value).toBe(what === 'Start fresh' ? '' : 'Seed swap');
+        expect(within(form()).queryByText('✓ Location set')).toBeNull();
+    });
+
+    it.each(['found', 'fails'] as const)('a location that %s after the form was closed: the next + is the form as it was left, not the pin step', async (how) => {
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        await pick('offer');
+        await askLocation();
+        await press(within(form()).getByRole('button', { name: 'Close new post' }));
+        await LOCATE(how);
+        await plus();
+        expect(step()).toBeNull();
+        expect(form()).toBeVisible();
+        await pick('offer');
+        expect(within(form()).queryByText('✓ Location set')).toBeNull();
+    });
+
+    it.each(['found', 'fails'] as const)('a location that %s in the middle of the pin step leaves the step to the member', async (how) => {
+        await pinned([]);
+        await askLocation();
+        await press(within(form()).getByRole('button', { name: /Drop a pin/ }));
+        await LOCATE(how);
+        expect(step()).toBeTruthy();
+        expect(within(step()!).getByRole('button', { name: 'Confirm' })).toBeDisabled();
+    });
+
+    it('My location tapped twice and failing once opens the step once, and Cancel still has the pin', async () => {
+        await pinned([B]);
+        await askLocation(); await askLocation();
+        await LOCATE('fails');
+        await inStep('Cancel');
+        await theRest();
+        expect(await pinSent()).toEqual(B);
+    });
+});
+
+describe("QUESTIONS: a door's question answered on the chooser shows the form", () => {
+    const draft = { type: 'offer' as const, title: 'Seed swap', description: 'A box', category: 'food', credits: null, priceType: null, repeatable: false, cashAlsoNeeded: false };
+    /** An unfinished Offer kept, then the door over it, its question showing; then ‹. */
+    async function onChooser(door: object, ask: string) {
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        await pick('offer');
+        type(box(TITLE_BOX.offer)!, 'Lemons');
+        cleanup();
+        await act(async () => { render(<MapPage identity={ME} {...door} />); });
+        expect(await screen.findByTestId(ask)).toBeTruthy();
+        await press(within(form()).getByRole('button', { name: 'Back' }));
+        expect(submit(), 'the chooser').toBeNull();
+        expect(screen.getByTestId(ask)).toBeTruthy();
+    }
+    it.each([
+        ["a tool's draft, Go on", { openDraft: draft }, 'composer-replace-ask', 'Go on', 'offer', 'Seed swap'],
+        ['a door for a Need, Start fresh', { openNewPost: true, initialPostType: 'need' }, 'composer-kind-ask', 'Start fresh', 'need', ''],
+        ['a door for a Need, Continue', { openNewPost: true, initialPostType: 'need' }, 'composer-kind-ask', 'Continue', 'offer', 'Lemons'],
+    ] as const)('%s', async (_what, door, ask, answer, kind, title) => {
+        await onChooser(door, ask);
+        await press(within(screen.getByTestId(ask)).getByRole('button', { name: answer }));
+        expect(screen.queryByTestId(ask)).toBeNull();
+        expect(submit(), 'the form').not.toBeNull();
+        expect(within(form()).getByRole('button', { name: KIND_BUTTON[kind] })).toHaveAttribute('aria-pressed', 'true');
+        expect(box(TITLE_BOX[kind])!.value).toBe(title);
+    });
+});
+
+describe('SHEETS: a form emptied closes what was open over it', () => {
+    it.each([
+        ['the category tiles', async () => press(within(form()).getByTestId('new-post-category')), () => screen.queryByTestId('new-post-category-sheet')],
+        ['the pricing guide', async () => press(within(form()).getByRole('button', { name: /pricing guide/i })), () => screen.queryByRole('dialog', { name: /pricing/i })],
+    ])('%s, open as the earlier send lands: closed, and not up over the next post', async (_what, open, sheet) => {
+        const sends = heldSends();
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        await fill('offer', 'Lemons');
+        await press(submit()!);
+        await CLOSE();
+        await plus();
+        await open();
+        expect(sheet()).not.toBeNull();
+        await sends[0].answer('landed');
+        expect(sheet()).toBeNull();
+        await pick('offer');
+        expect(sheet()).toBeNull();
+    });
+});
+
+describe('PRESSES: a live button that is refused goes to the first field that is wrong', () => {
+    const field = (name: string) => form().querySelector<HTMLElement>(`[data-field="${name}"]`)!;
+    const each = async (count: string, lot = '') => {
+        fireEvent.change(within(form()).getByDisplayValue('Total'), { target: { value: 'each' } });
+        type(box('Beans')!, '2');
+        type(within(form()).getByTestId('per-item-count'), count);
+        type(within(form()).getByTestId('per-item-lot'), lot);
+    };
+    const at = (id: string, value: string) => type(form().querySelector<HTMLElement>(`#${id}`)!, value);
+    const rows: Array<[string, Kind, () => Promise<void>, string]> = [
+        ['a price of 2.555', 'offer', async () => type(box('Beans')!, '2.555'), 'price'],
+        ['a price of 2.555', 'need', async () => type(box('Beans')!, '2.555'), 'price'],
+        ['Each, with no count', 'offer', () => each(''), 'itemCount'],
+        ['Each, one with a price for all', 'offer', () => each('1', '2'), 'itemLot'],
+        ['a start in the past', 'event', async () => at('event-start', '2020-01-01T10:00'), 'event_start'],
+        ['an end before its start', 'event', async () => at('event-end', '2089-01-01T10:00'), 'event_end'],
+        ['both: the start, which comes first', 'event', async () => { at('event-start', '2020-01-01T10:00'); at('event-end', '2019-01-01T10:00'); }, 'event_start'],
+        ['online, with a link that is none', 'event', async () => { await press(within(form()).getByRole('radio', { name: /Online/ })); at('event-link', 'nowhere'); }, 'event_link'],
+        ['repeating until before it starts', 'event', async () => { type(form().querySelector<HTMLElement>('#event-repeat')!, 'weekly'); at('event-repeat-until', '2089-01-01'); }, 'event_repeat'],
+        ['a third option left blank', 'poll', async () => { await press(within(form()).getByRole('button', { name: '+ Add option' })); }, 'option_2'],
+        ['two options the same', 'poll', async () => type(within(form()).getAllByPlaceholderText(/^Option/)[1], 'saturday'), 'option_1'],
+    ];
+    it.each(rows)('%s (%s)', async (_what, kind, wrong, where) => {
+        const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true } as any);
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        await fill(kind, 'Lemons');
+        await waitFor(() => expect(within(form()).queryByRole('radio', { name: /Online/ }) !== null).toBe(kind === 'event'));
+        await wrong();
+        const went = vi.fn();
+        Element.prototype.scrollIntoView = function (this: HTMLElement) { went(this.dataset.field); };
+        expect(submit()).toHaveTextContent(POST_BUTTON[kind]);
+        expect(submit()).toBeEnabled();
+        await press(submit()!);
+        expect(create).not.toHaveBeenCalled();
+        expect(went.mock.calls).toEqual([[where]]);
+        expect(field(where).contains(document.activeElement)).toBe(true);
+        expect(document.activeElement!.matches('input, select')).toBe(true);
+    });
+});
+
+/** Two groups; the words are written for the second, so a form that falls back to the first in the list is seen to. */
+const CREW = { id: 'g1', name: 'Garden Crew', viewerRole: 'member', viewerStatus: 'active' };
+const CHOIR = { id: 'g2', name: 'Choir', viewerRole: 'member', viewerStatus: 'active' };
+const HELD_WORDS = 'This may have been written for a group only. Pick who can see it before you post.';
+
+describe('AUDIENCE: words written for a group never stand in a form set to Everyone, unless the member set it so', () => {
+    const groups = (list: unknown[]) => vi.spyOn(api, 'getGroups').mockResolvedValue(list as any);
+    const everyone = () => btn('🌍 Everyone (Public)');
+    const group = () => [...form().querySelectorAll('button')].find(b => b.textContent!.startsWith('👥 Group')) ?? null;
+    const pressed = (el: HTMLElement | null) => el?.getAttribute('aria-pressed') === 'true';
+    const held = () => within(form()).queryByTestId('audience-held');
+    const chooser = async () => { if (submit()) await press(btn('Back')); };
+    const toKind = async (kind: Kind) => { await chooser(); await press(btn(KIND_BUTTON[kind])); };
+    async function forChoir() {
+        await waitFor(() => expect(group()).toBeTruthy());
+        await press(group()!);
+        await act(async () => { fireEvent.change(within(form()).getByDisplayValue('Garden Crew'), { target: { value: 'g2' } }); });
+        expect(within(form()).getByText('Only Choir can see this')).toBeTruthy();
+    }
+    /** Who the form says will see it: exactly one answer, or the question. */
+    function sees() {
+        if (held()) { expect(pressed(everyone()) || pressed(group())).toBe(false); return 'ask'; }
+        if (pressed(everyone())) { expect(pressed(group())).toBe(false); return 'Everyone'; }
+        return /Only (.+) can see this/.exec(form().textContent!)?.[1] ?? 'nobody said';
+    }
+    /** What a post went out for. */
+    const sentFor = (body: any) => (body.audienceScope === 'group' ? body.targetGroupId : body.audienceScope);
+    const written = (kind: Kind) => box(TITLE_BOX[kind])!.value;
+
+    const LEFT = ['✕', 'another tab', 'a reload', '✕ while sending, refused', '✕ while sending, lost', 'another tab while sending, lost'] as const;
+    const BACK = ['the +', 'a door for any kind', 'a door for its kind', "an event's Copy closed, then the +"] as const;
+    const FOR = ['Everyone', 'Choir'] as const;
+    const rows = KINDS.flatMap(kind => FOR.flatMap(who => LEFT.flatMap(left => BACK.map(back => ({ kind, who, left, back })))));
+    it.each(rows)('$kind for $who, left by $left, back by $back', async ({ kind, who, left, back }) => {
+        groups([CREW, CHOIR]);
+        vi.spyOn(api, 'getMarketplacePosts').mockImplementation(async (filter?: any) => (filter?.id === HOSTED.id ? [HOSTED] : []) as any);
+        const bodies: any[] = [];
+        const sends = heldSends();
+        const held1 = vi.mocked(api.createMarketplacePost).getMockImplementation()!;
+        vi.mocked(api.createMarketplacePost).mockImplementation((body, ...rest) => { bodies.push(body); return held1(body, ...rest); });
+        const props = { identity: ME, onNavigate: vi.fn() };
+        let page!: ReturnType<typeof render>;
+        await act(async () => { page = render(<MapPage {...props} />); });
+        await plus();
+        await fill(kind, 'Lemons');
+        if (who === 'Choir') await forChoir();
+        if (left.includes('sending')) {
+            await press(submit()!);
+            expect(bodies.map(sentFor)).toEqual([who === 'Choir' ? 'g2' : 'public']);
+        }
+        const samePage = left.startsWith('✕');
+        if (samePage) await CLOSE();
+        else if (left === 'a reload') {
+            await act(async () => { window.dispatchEvent(new Event('pagehide')); });
+            const stored = localStorage.getItem('beanpool_composer_draft');
+            page.unmount();
+            if (stored) localStorage.setItem('beanpool_composer_draft', stored);
+        } else page.unmount();
+        if (left.includes('sending')) await sends[0].answer(left.endsWith('refused') ? 'refused' : 'lost');
+
+        // Back, on the page still there or on a new one.
+        const show = async (door: object) => { await act(async () => { if (samePage) page.rerender(<MapPage {...props} {...door} />); else page = render(<MapPage {...props} {...door} />); }); };
+        if (back.includes('Copy')) {
+            await show({ copyEventPostId: HOSTED.id, onCopyEventHandled: () => {} });
+            await waitFor(() => expect(box(TITLE_BOX.event)?.value).toBe('Working bee'));
+            expect(sees(), "the Copy is its event's").toBe('Everyone');
+            await CLOSE();
+            await plus();
+        } else if (back === 'the +') {
+            if (!samePage) await show({});
+            await plus();
+        } else await show({ openNewPost: true, initialPostType: back === 'a door for its kind' ? kind : undefined });
+        await screen.findByTestId('map-new-post-panel');
+
+        // A poll and an event are held by their page alone, and a Copy takes the form; an Offer and a Need always come back.
+        const kept = kind === 'offer' || kind === 'need' || (samePage && !back.includes('Copy'));
+        await pick(kind);
+        expect(written(kind)).toBe(kept ? 'Lemons' : '');
+        expect(sees()).toBe(kept ? who : 'Everyone');
+
+        // Under every other kind the title is carried to, too.
+        for (const other of KINDS) {
+            await toKind(other);
+            if (written(other) === 'Lemons') expect(sees(), `under ${other}`).toBe(who);
+        }
+        if (!kept) return;
+        // And it goes out for whom it was written.
+        await toKind(kind);
+        await fill(kind, 'Lemons');
+        bodies.length = 0;
+        await press(submit()!);
+        expect(bodies.map(sentFor)).toEqual([who === 'Choir' ? 'g2' : 'public']);
+    });
+
+    // A group that can't be confirmed, and a post that doesn't say who it was for: the words, no answer, and nothing goes.
+    const ANSWERS_NOW: Array<[string, () => void]> = [
+        ['the member has left the group', () => { groups([CREW]); }],
+        ['the group is gone and they have no other', () => { groups([]); }],
+        ['they were taken out of it', () => { groups([CREW, { ...CHOIR, viewerStatus: 'removed' }]); }],
+        ['the group closed', () => { groups([CREW, { ...CHOIR, closedAt: '2026-12-01T00:00:00Z' }]); }],
+        ["the list hasn't answered", () => { vi.spyOn(api, 'getGroups').mockReturnValue(new Promise(() => {})); }],
+        ["the list couldn't be read", () => { vi.spyOn(console, 'error').mockImplementation(() => {}); vi.spyOn(api, 'getGroups').mockRejectedValue(new TypeError('Failed to fetch')); }],
+        ['it was kept with no word of who it was for', () => {
+            groups([CREW, CHOIR]);
+            const kept = JSON.parse(localStorage.getItem('beanpool_composer_draft')!);
+            delete kept.post.audience;
+            localStorage.setItem('beanpool_composer_draft', JSON.stringify(kept));
+        }],
+    ];
+    const heldRows = (['offer', 'need'] as const).flatMap(kind => ANSWERS_NOW.flatMap(([why, now]) => (['the +', 'a door for any kind', 'a door for its kind'] as const).map(back => ({ kind, why, now, back }))));
+    it.each(heldRows)('$kind, $why, back by $back: its words, and it can go under no kind until the member picks', async ({ kind, now, back }) => {
+        groups([CREW, CHOIR]);
+        const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'p1' } } as any);
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        await fill(kind, 'Lemons');
+        await forChoir();
+        cleanup();
+        now();
+        await act(async () => { render(<MapPage identity={ME} {...(back === 'the +' ? {} : { openNewPost: true, initialPostType: back === 'a door for its kind' ? kind : undefined })} />); });
+        if (back === 'the +') await plus();
+        await screen.findByTestId('map-new-post-panel');
+        expect(written(kind)).toBe('Lemons');
+        for (const under of [kind, ...KINDS.filter(k => k !== kind), kind]) {
+            await toKind(under);
+            await fill(under, 'Lemons');
+            expect(sees(), `under ${under}`).toBe('ask');
+            expect(held()).toHaveTextContent(HELD_WORDS);
+            expect(submit()).toHaveTextContent('Who can see this?');
+            await press(submit()!);
+            expect(create, `under ${under}: nothing goes`).not.toHaveBeenCalled();
+        }
+        // The press on an Offer or a Need goes to the question, and stands on no answer.
+        expect(document.activeElement).toBe(held());
+        // Kept again as it stands, it is still not Everyone's.
+        await act(async () => { window.dispatchEvent(new Event('pagehide')); });
+        expect(readComposerPost(ME.publicKey)?.audience?.scope).toBe('group');
+        await press(everyone());
+        expect(sees()).toBe('Everyone');
+        await press(submit()!);
+        expect(create.mock.calls.map(c => sentFor(c[0]))).toEqual(['public']);
+    });
+
+    it('asked, the member can pick another of their groups', async () => {
+        groups([CREW, CHOIR]);
+        const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'p1' } } as any);
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        await fill('offer', 'Lemons');
+        await forChoir();
+        cleanup();
+        groups([CREW]);
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        expect(sees()).toBe('ask');
+        await press(group()!);
+        expect(sees()).toBe('Garden Crew');
+        await fill('offer', 'Lemons');
+        await press(submit()!);
+        expect(create.mock.calls.map(c => sentFor(c[0]))).toEqual(['g1']);
+    });
+
+    it.each(['late', 'after Try again'] as const)("the list answers %s: the post is the group's again, with nothing to pick", async (how) => {
+        groups([CREW, CHOIR]);
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        await fill('offer', 'Lemons');
+        await forChoir();
+        cleanup();
+        vi.spyOn(console, 'error').mockImplementation(() => {});
+        let answer!: (list: unknown[]) => void;
+        if (how === 'late') vi.spyOn(api, 'getGroups').mockReturnValue(new Promise(resolve => { answer = resolve as any; }));
+        else vi.spyOn(api, 'getGroups').mockRejectedValue(new TypeError('Failed to fetch'));
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        expect(sees()).toBe('ask');
+        const again = () => within(form()).queryByRole('button', { name: 'Try again' });
+        if (how === 'late') { expect(again()).toBeNull(); await act(async () => { answer([CREW, CHOIR]); }); }
+        else { groups([CREW, CHOIR]); await press(again()!); }
+        expect(sees()).toBe('Choir');
+    });
+
+    it('its groups are asked for as the member’s own, not looked for in a page of everyone’s', async () => {
+        const asked = groups([CREW]);
+        await act(async () => { render(<MapPage identity={ME} />); });
+        expect(asked.mock.calls).toEqual([[{ member: ME.publicKey }]]);
+    });
+
+    it('how far a public post travels, chosen before the group, never goes with it: kept, back and sent, it is local', async () => {
+        groups([CREW, CHOIR]);
+        vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [{ publicKey: 'p'.repeat(64), name: 'Riverside', url: 'https://riverside.example' }] } as any);
+        const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'p1' } } as any);
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        await fill('offer', 'Lemons');
+        await press(within(form()).getByTestId('composer-reach-everywhere'));
+        await forChoir();
+        for (const leave of ['✕', 'another tab']) {
+            await CLOSE();
+            if (leave === 'another tab') { cleanup(); await act(async () => { render(<MapPage identity={ME} />); }); }
+            await plus();
+            expect(sees(), leave).toBe('Choir');
+        }
+        await fill('offer', 'Lemons');
+        await press(submit()!);
+        expect(create.mock.calls[0][0]).toMatchObject({ audienceScope: 'group', targetGroupId: 'g2', reach: 'local' });
+        expect(create.mock.calls[0][0]).not.toHaveProperty('reachPeers');
+    });
+
+    // Every way the page itself empties or refills the form, with words for the group under every kind at once.
+    const draft = { type: 'offer' as const, title: 'Seed swap', description: 'A box', category: 'food', credits: null, priceType: null, repeatable: false, cashAlsoNeeded: false };
+    type Page = ReturnType<typeof render>;
+    const again = async (page: Page, door: object) => { await act(async () => { page.rerender(<MapPage identity={ME} {...door} />); }); };
+    const REFILLS: Array<[string, (page: Page) => Promise<void>]> = [
+        ['Start fresh', async page => { await again(page, { openNewPost: true, initialPostType: 'need' }); await press(within(screen.getByTestId('composer-kind-ask')).getByRole('button', { name: 'Start fresh' })); }],
+        ["a tool's draft, Go on", async page => { await again(page, { openDraft: draft }); await press(within(form()).getByRole('button', { name: 'Go on' })); }],
+        ['a door for an event', async page => again(page, { openNewPost: true, initialPostType: 'event' })],
+        ['a door for a poll', async page => again(page, { openNewPost: true, initialPostType: 'poll' })],
+        ["an event's Copy", async page => { await again(page, { copyEventPostId: HOSTED.id, onCopyEventHandled: () => {} }); await waitFor(() => expect(box(TITLE_BOX.event)?.value).toBe('Working bee')); }],
+        ["an event's Copy, closed, then the +", async page => { await again(page, { copyEventPostId: HOSTED.id, onCopyEventHandled: () => {} }); await waitFor(() => expect(box(TITLE_BOX.event)?.value).toBe('Working bee')); await CLOSE(); await plus(); }],
+        ["an event's Edit, closed, then the +", async page => { await again(page, { editEventPostId: HOSTED.id, onEditEventHandled: () => {} }); await waitFor(() => expect(box(TITLE_BOX.event)?.value).toBe('Working bee')); await CLOSE(); await plus(); }],
+        ["another group's door", async page => again(page, { openNewPost: true, initialGroupId: 'g1' })],
+        ['✕ and the +', async () => { await CLOSE(); await plus(); }],
+    ];
+    it.each(REFILLS)('words for a group under an Offer, a poll and an event at once, then %s: none of them under Everyone, or another group', async (_what, refill) => {
+        groups([CREW, CHOIR]);
+        vi.spyOn(api, 'getMarketplacePosts').mockImplementation(async (filter?: any) => (filter?.id === HOSTED.id ? [HOSTED] : []) as any);
+        let page!: Page;
+        await act(async () => { page = render(<MapPage identity={ME} />); });
+        await plus();
+        await pick('event');
+        await forChoir();
+        type(form().querySelector<HTMLElement>('#event-place')!, 'Behind the hall');
+        await toKind('poll');
+        const [a, b] = within(form()).getAllByPlaceholderText(/^Option/);
+        type(a, 'Tell Ana'); type(b, 'Wait');
+        await toKind('offer');
+        type(box(TITLE_BOX.offer)!, 'Surprise for Ana');
+        await refill(page);
+        const ours = /Surprise for Ana|Behind the hall|Tell Ana/;
+        for (const kind of KINDS) {
+            await toKind(kind);
+            const words = [...form().querySelectorAll<HTMLInputElement>('input, textarea')].map(el => el.value).filter(w => ours.test(w));
+            if (words.length > 0) expect(sees(), `${words.join(', ')} under ${kind}`).toBe('Choir');
+        }
+    });
+
+    it('an event written for a group never goes out as one an enterprise hosts for everyone, whichever was picked first', async () => {
+        groups([CREW, CHOIR]);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false, keeperOf: ['ent-1'] } as any);
+        vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [{ publicKey: 'ent-1', name: 'The hall' }] } as any);
+        const hosted = vi.spyOn(api, 'treasuryPostEvent').mockResolvedValue({ success: true, post: { id: 'e1' } } as any);
+        const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'e1' } } as any);
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        await pick('event');
+        const host = await waitFor(() => within(form()).getByLabelText('Post as') as HTMLSelectElement);
+        await act(async () => { fireEvent.change(host, { target: { value: 'ent:ent-1' } }); });
+        expect(sees()).toBe('Everyone');
+        await toKind('offer');
+        await forChoir();
+        await toKind('event');
+        expect(sees()).toBe('Choir');
+        expect((within(form()).getByLabelText('Post as') as HTMLSelectElement).value).toBe('me');
+        await fill('event', 'Lemons');
+        await press(submit()!);
+        expect(hosted).not.toHaveBeenCalled();
+        expect(create.mock.calls.map(c => sentFor(c[0]))).toEqual(['g2']);
+    });
+
+    it('only the member turns a form from a group: the page goes through audienceBecomes', () => {
+        const source = fs.readFileSync(path.join(__dirname, 'MapPage.tsx'), 'utf8');
+        const sets = source.split('\n').filter(line => /\bsetAudience\(/.test(line)).map(line => line.trim());
+        // audienceBecomes itself; the ✕, which only marks it put away; Everyone, Group and which group; and an event's Post as.
+        expect(sets).toHaveLength(7);
+        expect(sets.filter(line => line.includes('EVERYONE')), "the Everyone button, and an enterprise's event").toHaveLength(2);
+    });
+});

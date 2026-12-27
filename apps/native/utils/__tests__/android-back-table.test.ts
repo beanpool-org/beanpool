@@ -156,7 +156,15 @@ const SETTINGS = read('app/(tabs)/settings.tsx');
 const CHATS = read('app/(tabs)/chats.tsx');
 /** Every page settings.tsx draws (`mode === '…'`), the list included. */
 const SETTINGS_MODES = [...new Set([...SETTINGS.matchAll(/\bmode === '([a-zA-Z]+)'/g)].map((m) => m[1]))].sort();
-const ALL_MODES: SettingsMode[] = ['menu', 'profile', 'seed', 'advanced', 'signOut', 'delete', 'notifications', 'diagnostics', 'protection', 'chatMemory', 'copyProfile'];
+const ALL_MODES: SettingsMode[] = ['menu', 'profile', 'advanced', 'signOut', 'delete', 'notifications', 'diagnostics', 'protection', 'addWords', 'keyCode', 'chatMemory', 'copyProfile'];
+/** Pages opened from the list itself, so Back is the list; the add-words form is opened from "Your way back in" ('protection'). */
+const FROM_THE_LIST = ALL_MODES.filter((m) => m !== 'menu' && m !== 'signOut' && m !== 'addWords');
+/** A page's own drawing in settings.tsx. */
+const pageOf = (mode: SettingsMode): string => {
+    const from = SETTINGS.indexOf(`{mode === '${mode}' && (`);
+    expect(from, mode).toBeGreaterThan(-1);
+    return SETTINGS.slice(from, SETTINGS.indexOf('\n            )}\n', from));
+};
 
 /** Back pressed until the page is the screen's first: each step's place, then 'navigator' (the tabs' Back takes over). */
 function settingsBacks(place: SettingsPlace): string[] {
@@ -177,8 +185,21 @@ describe("Android's Back on a page inside a screen (A2)", () => {
         expect(SETTINGS).toMatch(/useState<SignOutStep>\('closed'\)/);
     });
 
-    it.each(ALL_MODES.filter((m) => m !== 'menu' && m !== 'signOut'))('Settings → %s → Back is the list, then the tabs', (mode) => {
+    it.each(FROM_THE_LIST)('Settings → %s → Back is the list, then the tabs', (mode) => {
         expect(settingsBacks({ mode, signOutStep: 'closed' })).toEqual(['menu', 'navigator']);
+    });
+
+    // "Your way back in" and "My key code" (AS4): one page each, opened from their own row, back to Settings. The form for a phone
+    // with no copy of the words is one step further in, so Back from it is "Your way back in" first.
+    it('Settings → Your way back in → Add my 12 words → Back is Your way back in, then the list, then the tabs', () => {
+        expect(settingsBacks({ mode: 'addWords', signOutStep: 'closed' })).toEqual(['protection', 'menu', 'navigator']);
+        expect(SETTINGS).toContain("onAddWords={() => setMode('addWords')}");
+        for (const [mode, row] of [['protection', 'settings-way-back'], ['keyCode', 'settings-my-key-code']] as const) {
+            expect(SETTINGS).toMatch(new RegExp(`onPress=\\{\\(\\) => setMode\\('${mode}'\\)\\}[^>]{0,260}testID="${row}"`));
+        }
+        for (const mode of ['protection', 'addWords', 'keyCode'] as const) {
+            expect(pageOf(mode), `${mode}: its own Back button goes where Android's does`).toMatch(/onPress=\{goBack\}[\s\S]{0,160}← Back/);
+        }
     });
 
     // The sign-out sheet (AS2): Back closes the sheet, never the app; from the question behind its quiet link, the sheet first.
@@ -189,17 +210,20 @@ describe("Android's Back on a page inside a screen (A2)", () => {
         expect(settingsBacks({ mode: 'signOut', signOutStep })).toEqual(back);
     });
 
-    it.each(['seed', 'protection'] as const)('the sign-out sheet → %s → Back is the sheet again, then the list', (mode) => {
+    it('the sign-out sheet → Your way back in → Back is the sheet again, then the list', () => {
+        const mode = 'protection';
         expect(settingsBacks({ mode, signOutStep: 'sheet' })).toEqual(['signOut:sheet', 'menu', 'navigator']);
-        // Its own Back button, too: both pages' go where Android's does.
-        const from = SETTINGS.indexOf(`{mode === '${mode}' && (`);
-        const page = SETTINGS.slice(from, SETTINGS.indexOf('\n            )}\n', from));
+        expect(settingsBacks({ mode: 'addWords', signOutStep: 'sheet' })).toEqual(['protection', 'signOut:sheet', 'menu', 'navigator']);
+        // Its own Back button, too, goes where Android's does.
+        const page = pageOf(mode);
         expect(page).toMatch(/onPress=\{goBack\}[\s\S]{0,160}← Back/);
         expect(page).not.toMatch(/setMode\('menu'\)/);
     });
 
-    // The delete page (AS3) keeps itself open under the 12 words and Account Protection, as the sheet does.
-    it.each(['seed', 'protection'] as const)('the delete page → %s → Back is the delete page again, then the list', (mode) => {
+    // The delete page (AS3) keeps itself open under "Your way back in", as the sheet does.
+    it('the delete page → Your way back in → Back is the delete page again, then the list', () => {
+        const mode = 'protection';
+        expect(settingsBacks({ mode: 'addWords', signOutStep: 'delete' })).toEqual(['protection', 'delete', 'menu', 'navigator']);
         expect(settingsBacks({ mode, signOutStep: 'delete' })).toEqual(['delete', 'menu', 'navigator']);
         expect(settingsBack({ mode, signOutStep: 'delete' })).toEqual({ mode: 'delete', signOutStep: 'delete' });
         expect(settingsBacks({ mode: 'delete', signOutStep: 'delete' })).toEqual(['menu', 'navigator']);
@@ -214,13 +238,13 @@ describe("Android's Back on a page inside a screen (A2)", () => {
     });
 
     // The profile card is above every page, so any page can be reached with the sheet still up (deciding review of #3499): every
-    // page × every step. The sheet lasts only where it is drawn and on the two pages it opens; from any other, the list.
+    // page × every step. The sheet lasts only where it is drawn, on the page it opens and on that page's form; from any other, the list.
     it.each(ALL_MODES.flatMap((mode) => (['closed', 'sheet', 'question', 'delete'] as SignOutStep[]).map((step) => ({ mode, step }))))(
         'the way out at $step, then the page $mode: it is kept only where it leads',
         ({ mode, step }) => {
             const under = signOutStepOn(mode, step);
-            // The sheet has a page of its own (signOut), and so has the delete; the two pages they open are the same.
-            const leads = [step === 'delete' ? 'delete' : 'signOut', 'seed', 'protection'];
+            // The sheet has a page of its own (signOut), and so has the delete; the page they open is the same, and so is its form.
+            const leads = [step === 'delete' ? 'delete' : 'signOut', 'protection', 'addWords'];
             expect(under).toBe(leads.includes(mode) ? step : 'closed');
             if (!leads.includes(mode)) {
                 expect(settingsBacks({ mode, signOutStep: under })).toEqual(mode === 'menu' ? ['navigator'] : ['menu', 'navigator']);
@@ -231,7 +255,7 @@ describe("Android's Back on a page inside a screen (A2)", () => {
     );
 
     it('Settings runs that rule on every change of page', () => {
-        const from = SETTINGS.indexOf("if (mode !== 'protection') putProtectionWordsAway();");
+        const from = SETTINGS.indexOf("if (mode !== 'protection') { putWordsAway(); setWordsJustAdded(false); }");
         expect(SETTINGS.slice(from, SETTINGS.indexOf('}, [mode,', from))).toContain('setSignOutStep((step) => signOutStepOn(mode, step));');
     });
 

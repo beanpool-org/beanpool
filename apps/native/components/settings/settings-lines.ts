@@ -21,17 +21,13 @@ import type { CoreSettingsState } from '../../utils/node-admin';
 
 /** Whole sentences, by their English. */
 const FIXED: Readonly<Record<string, WordKey>> = {
-    // utils/no-words-copy.ts: the View Recovery Phrase row, the line above the add form, the buttons to Account Protection,
-    // the line before the account goes.
-    'View Recovery Phrase': word('View Recovery Phrase'),
-    'View your 12-word backup seed': word('View your 12-word backup seed'),
-    'No copy on this phone yet. Tap to add your 12 words.': word('No copy on this phone yet. Tap to add your 12 words.'),
+    // utils/no-words-copy.ts: the line above the add form, the buttons to "Your way back in", the line before the account goes.
     'This phone has no copy of your 12 words. Typing them in checks them against this account and saves them on this phone. They are not sent anywhere.': word('This phone has no copy of your 12 words. Typing them in checks them against this account and saves them on this phone. They are not sent anywhere.'),
     'Connect a sign-in': word('Connect a sign-in'),
-    'Check Account Protection first': word('Check Account Protection first'),
+    'Check your way back in first': word('Check your way back in first'),
     'This phone was restored with a sign-in, so it has no 12 words. Without a connected sign-in, you cannot get this account back.': word('This phone was restored with a sign-in, so it has no 12 words. Without a connected sign-in, you cannot get this account back.'),
     // utils/add-words.ts ADD_WORDS_COPY.done: the words were just saved.
-    'Your 12 words are on this phone again, and Show Recovery Phrase works. A sign-in you connected before still brings back your account without them. To include them, tap Connect again next to it under Account Protection.': word('Your 12 words are on this phone again, and Show Recovery Phrase works. A sign-in you connected before still brings back your account without them. To include them, tap Connect again next to it under Account Protection.'),
+    'Your 12 words are on this phone again. A sign-in you connected before still brings back your account without them. To include them, tap Connect again next to it below.': word('Your 12 words are on this phone again. A sign-in you connected before still brings back your account without them. To include them, tap Connect again next to it below.'),
     // utils/LocalAuth.ts APP_LOCK_NEEDS_SCREEN_LOCK.
     "App Lock asks for your phone's own screen lock (a PIN, pattern, password, fingerprint or face) when BeanPool opens. This phone has no screen lock set, so there is nothing for it to ask. Set one in your phone's settings, then turn App Lock on.": word("App Lock asks for your phone's own screen lock (a PIN, pattern, password, fingerprint or face) when BeanPool opens. This phone has no screen lock set, so there is nothing for it to ask. Set one in your phone's settings, then turn App Lock on."),
     // utils/node-url.ts UNSAFE_NODE_ADDRESS_MESSAGE.
@@ -62,7 +58,7 @@ const FIXED: Readonly<Record<string, WordKey>> = {
     'Synchronizing Active Posts & Projects...': word('Synchronizing Active Posts & Projects...'),
     'Synchronizing Transactions, Ratings & Reviews...': word('Synchronizing Transactions, Ratings & Reviews...'),
     'Finalizing Local SQLite Database Cache...': word('Finalizing Local SQLite Database Cache...'),
-    // utils/vault.ts VAULT_MESSAGES and its other fixed refusals: what the key vault couldn't say, under Account Protection.
+    // utils/vault.ts VAULT_MESSAGES and its other fixed refusals: what the key vault couldn't say, under "Your way back in".
     "Sign-in recovery isn't set up in this version of the app. Your 12 words work any time.": word("Sign-in recovery isn't set up in this version of the app. Your 12 words work any time."),
     'Getting back in with a sign-in is paused for a little while. Your 12 words work any time.': word('Getting back in with a sign-in is paused for a little while. Your 12 words work any time.'),
     "BeanPool's key vault is paused for a little while, so your sign-in wasn't linked. Settings offers to link it again once the vault is back. Your 12 words work any time.": word("BeanPool's key vault is paused for a little while, so your sign-in wasn't linked. Settings offers to link it again once the vault is back. Your 12 words work any time."),
@@ -174,11 +170,11 @@ export function vaultCopyGoesWords(signInCopyKnown: boolean): string {
 export function vaultCopyStaysWords(hereName: string, outcome: Extract<DeleteOutcome, { kind: 'vault-copy-stays' }>): string {
     const values = { here: hereName, reason: settingsLineWords(outcome.reason) };
     if (outcome.copyKnown && outcome.communityOnly) {
-        return t("Your account at {here} was deleted, but BeanPool's key vault still keeps half of a locked copy of your key, the half for your community's admins: it couldn't be removed ({reason}). Only your key can remove it, and your key is still on this phone, so you can try again.\n\nDelete Anyway takes your key off this phone and leaves that half at the vault. To remove it later, you would need your key back and a community that has you, to reach Settings → Account Protection → Where your account can be brought back from → Remove.", values);
+        return t("Your account at {here} was deleted, but BeanPool's key vault still keeps half of a locked copy of your key, the half for your community's admins: it couldn't be removed ({reason}). Only your key can remove it, and your key is still on this phone, so you can try again.\n\nDelete Anyway takes your key off this phone and leaves that half at the vault. To remove it later, you would need your key back and a community that has you, to reach Settings → Your way back in → Where your account can be brought back from → Remove.", values);
     }
     const signIn = outcome.copyKnown
-        ? t("Your account at {here} was deleted, but BeanPool's key vault still keeps a locked copy of your key, from a sign-in you linked: it couldn't be removed ({reason}). Only your key can remove it, and your key is still on this phone, so you can try again.\n\nDelete Anyway takes your key off this phone and leaves that copy at the vault, locked to your sign-in. To remove it later, you would need your key back (with your 12 words or that sign-in) and a community that has you, to reach Settings → Account Protection → Where your account can be brought back from → Remove.", values)
-        : t("Your account at {here} was deleted, but BeanPool's key vault may keep a locked copy of your key, if you linked Google, Apple or Facebook: it couldn't be removed ({reason}). Only your key can remove it, and your key is still on this phone, so you can try again.\n\nDelete Anyway takes your key off this phone and leaves that copy at the vault, locked to your sign-in. To remove it later, you would need your key back (with your 12 words or that sign-in) and a community that has you, to reach Settings → Account Protection → Where your account can be brought back from → Remove.", values);
+        ? t("Your account at {here} was deleted, but BeanPool's key vault still keeps a locked copy of your key, from a sign-in you linked: it couldn't be removed ({reason}). Only your key can remove it, and your key is still on this phone, so you can try again.\n\nDelete Anyway takes your key off this phone and leaves that copy at the vault, locked to your sign-in. To remove it later, you would need your key back (with your 12 words or that sign-in) and a community that has you, to reach Settings → Your way back in → Where your account can be brought back from → Remove.", values)
+        : t("Your account at {here} was deleted, but BeanPool's key vault may keep a locked copy of your key, if you linked Google, Apple or Facebook: it couldn't be removed ({reason}). Only your key can remove it, and your key is still on this phone, so you can try again.\n\nDelete Anyway takes your key off this phone and leaves that copy at the vault, locked to your sign-in. To remove it later, you would need your key back (with your 12 words or that sign-in) and a community that has you, to reach Settings → Your way back in → Where your account can be brought back from → Remove.", values);
     const half = t("If the vault also keeps half of a locked copy of your key for your community's admins, that half stays too. It is removed on the same screen.");
     return t('{sentence} {next}', { sentence: signIn, next: half });
 }

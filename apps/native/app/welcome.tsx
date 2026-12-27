@@ -52,7 +52,7 @@ import { LinkSignInSheet } from '../components/LinkSignInSheet';
 import { type LinkAnswer } from '../utils/join-link';
 import { startOneWayBack, startOneWayBackPutAway, startOneWayBackShown } from '../utils/one-way-back';
 import { wayBackKeptBefore } from '../utils/way-back-kept';
-import { keepWords } from '../utils/words-kept';
+import { sayWordsKept } from '../utils/words-kept';
 import { signInCopiesAt, type SignInCopies } from '../utils/vault-config';
 import { copiesRuleForScreen } from '../utils/copies-rule';
 import { doorKeeperWords, globalPlace } from '../utils/open-door-words';
@@ -371,6 +371,8 @@ export default function WelcomeScreen() {
      */
     const pendingWordsAreNew = !!pendingIdentity && pendingNewKey === pendingIdentity.publicKey;
     const [seedConfirmed, setSeedConfirmed] = useState(false);
+    /** The key whose 12 words the member said are kept before Next (a Yes after the recovery kit): the tick taken off takes it back. */
+    const saidKeptOf = useRef<string | null>(null);
     const [inviteCode, setInviteCode] = useState('');
     /** The join steps' footer's measured height (components/welcome/StepFooter.tsx): the invite step's fields stay clear of it. */
     const [stepFooterHeight, setStepFooterHeight] = useState(0);
@@ -1779,7 +1781,6 @@ export default function WelcomeScreen() {
             }
 
             await clearPendingOnboarding();
-            await AsyncStorage.setItem('beanpool_identity_backed_up', 'true');
             // The 12-words reminder (DESIGN-home-default-fable.md §2.5). "Later" on the way back is true to its word (onboarding
             // S4, design §3.1 E): Home's "Your way back in" card shows from the first landing, over a record marked done that the
             // phone does not count as a way back (a sign-in added with no copy). Only a way back kept (a sign-in's copy, the tick,
@@ -2245,7 +2246,7 @@ export default function WelcomeScreen() {
             const key = await joinKeyForThisPhone(globalKey);
             setGlobalKey(key);
             // The phone's own account (a key this door didn't make): the join carries its recovery copy sealed to this
-            // sign-in, so the phone's lock first, as Account Protection's connect asks it. A check that doesn't pass starts
+            // sign-in, so the phone's lock first, as "Your way back in"'s connect asks it. A check that doesn't pass starts
             // nothing (PR #1205 review 4112404429).
             if (!key.createdHere && !(await authenticateUser(t('Confirm authentication to link a sign-in to your account.')))) return;
             const result = await signInAtDoor(provider, GLOBAL_NODE_URL, key.identity);
@@ -2898,9 +2899,17 @@ export default function WelcomeScreen() {
         // The member's Yes after the kit (components/RecoveryKitButtons.tsx asks it; the kit alone never counts) is "I still
         // have my 12 words", kept on the account (DESIGN-home-default-fable.md §2.5). The tick says so too: the words are kept.
         const keptFromKit = () => {
-            const who = pendingIdentity;
             setSeedConfirmed(true);
-            void AsyncStorage.getItem('beanpool_anchor_url').catch(() => null).then(u => keepWords(u, who));
+            saidKeptOf.current = pendingIdentity.publicKey;
+            void sayWordsKept(pendingIdentity, true);
+        };
+        // The tick only ticks, and says nothing until Next; off again after that Yes, the Yes is taken back.
+        const onSavedTick = () => {
+            if (seedConfirmed && saidKeptOf.current === pendingIdentity.publicKey) {
+                saidKeptOf.current = null;
+                void sayWordsKept(pendingIdentity, false);
+            }
+            setSeedConfirmed(!seedConfirmed);
         };
         const hasWords = hasMnemonic(pendingIdentity);
         // In by 12 words, the sign-in is linked through the door's own sheet (utils/join-link.ts), or a claim's at its
@@ -3051,7 +3060,7 @@ export default function WelcomeScreen() {
                           are the ones with no pen to hand, not the ones who do not care.
                         */}
                         <Text style={{ color: colors.text.secondary, fontSize: 13, marginBottom: 16, lineHeight: 18 }}>
-                            {t('No pen handy? Carry on — you can come back to these any time under Settings → Recovery Phrase.')}
+                            {t('No pen handy? Carry on — you can come back to these any time under Settings → Your way back in.')}
                         </Text>
                         <View style={styles.seedGrid}>
                             {/*
@@ -3104,7 +3113,7 @@ export default function WelcomeScreen() {
                         */}
                         <Pressable
                             style={[styles.checkbox, seedConfirmed && styles.checkboxActive]}
-                            onPress={() => setSeedConfirmed(!seedConfirmed)}
+                            onPress={onSavedTick}
                             accessibilityRole="checkbox"
                             accessibilityState={{ checked: seedConfirmed }}
                             // Without this the announcement is "white large square, I've saved
@@ -3169,10 +3178,7 @@ export default function WelcomeScreen() {
                             // device. Not ticked and nothing kept: "Later", and Home's card shows from the first landing
                             // (handleConfirmSeed). Sent and not waited on: a node that can't hear it yet gets it at the next
                             // Home landing (utils/words-kept.ts).
-                            if (seedConfirmed) {
-                                const who = pendingIdentity;
-                                void AsyncStorage.getItem('beanpool_anchor_url').catch(() => null).then(u => keepWords(u, who));
-                            }
+                            if (seedConfirmed) void sayWordsKept(pendingIdentity, true);
                             // What follows the way back (utils/join-steps.ts afterWayBack): the notifications screen where this
                             // phone shows it (slice N1j), else a claim's owner's card, else Home.
                             void handOverFromWayBack();

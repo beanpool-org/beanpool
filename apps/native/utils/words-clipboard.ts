@@ -4,7 +4,7 @@ import { AppState, Platform } from 'react-native';
 /**
  * Copy for an account's 12 words: on the clipboard for a minute, then cleared, but only while it still holds exactly
  * those words. Something the member copied since is never touched. Every Copy of the words goes through here:
- * Safety Backup and "Replace this phone's account?" (welcome.tsx), and Account Protection and View Recovery Phrase
+ * Safety Backup and "Replace this phone's account?" (welcome.tsx), and Settings' "Your way back in"
  * (settings.tsx). __tests__/words-clipboard.test.ts lists them.
  *
  * The minute is kept here, not by the screen: leaving the screen (or the app) doesn't cancel it. A newer copy of words

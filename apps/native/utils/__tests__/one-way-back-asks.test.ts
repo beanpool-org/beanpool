@@ -52,7 +52,10 @@ vi.mock('expo-secure-store', () => ({
 const who = vi.hoisted(() => ({ identity: null as any }));
 vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => ({ identity: who.identity }) }));
 vi.mock('../db', () => ({ getMyPosts: vi.fn(async () => []) }));
-vi.mock('../vault', () => ({ vaultSignInCopyKnown: vi.fn(async () => false) }));
+vi.mock('../vault', () => ({
+    hasVault: () => false, vaultCopyKnowledge: vi.fn(async () => 'none'), vaultSignInCopyKnown: vi.fn(async () => false),
+    vaultStatus: vi.fn(async () => { throw new Error('a build without a key vault asks none'); }),
+}));
 vi.mock('../node-post', async (importOriginal) => ({
     ...(await importOriginal<typeof import('../node-post')>()),
     anchorUrl: vi.fn(async () => mem.anchor || null),
@@ -63,9 +66,11 @@ import { OneWayBackCard } from '../../components/OneWayBackCard';
 import { ONE_WAY_BACK_TEXT, startOneWayBack } from '../one-way-back';
 import * as oneWayBack from '../one-way-back';
 import { draftIdentity } from '../identity';
+import { resetWayBackAnswersForTests } from '../way-back-answer';
 
 const GLOBAL = 'https://global.beanpool.org';
-const node = { asks: 0, slow: null as null | Promise<void> };
+/** `copyAsks`: what the one answer asked (utils/way-back-answer.ts), the communities in order; none keeps a copy. */
+const node = { asks: 0, copyAsks: [] as string[], slow: null as null | Promise<void> };
 
 let root: Root | null = null;
 let host: HTMLElement | null = null;
@@ -75,11 +80,21 @@ beforeEach(async () => {
     mem.broken = false;
     mem.anchor = GLOBAL;
     node.asks = 0;
+    node.copyAsks = [];
     node.slow = null;
+    resetWayBackAnswersForTests();
     (oneWayBack as { resetOneWayBackAsksForTests?: () => void }).resetOneWayBackAsksForTests?.();
     who.identity = await draftIdentity();
     globalThis.fetch = vi.fn(async (url: any) => {
         const u = new URL(String(url));
+        if (u.pathname === '/api/recovery/shares/status') {
+            node.copyAsks.push(u.origin);
+            return new Response(JSON.stringify({ enrolledSso: [], generation: 1 }), { status: 200 });
+        }
+        if (u.pathname === '/api/home') {
+            const me = { standing: 'member', joinedAt: '2026-10-01T00:00:00Z', wayBack: 'words', wordsKept: false };
+            return new Response(JSON.stringify({ generatedAt: '', profile: 'local', features: {}, cards: {}, layout: null, me }), { status: 200 });
+        }
         if (u.pathname !== '/api/community/me') throw new TypeError(`unexpected ${u.href}`);
         node.asks++;
         if (node.slow) await node.slow;
@@ -97,8 +112,9 @@ afterEach(() => {
     vi.useRealTimers();
 });
 
+/** Long enough for the community's word, then the one answer's own asks after it. */
 async function settle() {
-    for (let i = 0; i < 8; i++) await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
+    for (let i = 0; i < 16; i++) await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
 }
 
 async function render(props: Record<string, unknown> = {}) {
@@ -159,7 +175,7 @@ describe('two refreshes that overlap share one ask', () => {
 describe('on Home: the community\'s word from Home\'s answer, and no ask of the card\'s own', () => {
     it('the answer says 12 words: the card is up, and the card asked nothing', async () => {
         const ups: boolean[] = [];
-        await render({ homeWord: { url: GLOBAL, standing: { words: true, joinedAt: Date.now() - 3600_000 } }, onUp: (up: boolean) => ups.push(up) });
+        await render({ homeWord: { url: GLOBAL, standing: { words: true, joinedAt: Date.now() - 3600_000, kept: false } }, onUp: (up: boolean) => ups.push(up) });
         expect(node.asks).toBe(0);
         expect(document.body.textContent).toContain(ONE_WAY_BACK_TEXT.body);
         expect(ups.at(-1)).toBe(true);
@@ -174,15 +190,27 @@ describe('on Home: the community\'s word from Home\'s answer, and no ask of the 
 
     it('a word about another community is not taken: the card asks the one it is about', async () => {
         await startOneWayBack(who.identity.publicKey, GLOBAL);
-        mem.anchor = 'https://mullum.beanpool.org';
-        await render({ homeWord: { url: 'https://mullum.beanpool.org', standing: { words: false, joinedAt: null } } });
+        mem.anchor = 'https://riverside.example';
+        const words = { url: 'https://riverside.example', standing: { words: true, joinedAt: null, kept: false } };
+        await render({ homeWord: words });
         expect(node.asks).toBe(1);
         expect(document.body.textContent).toContain(ONE_WAY_BACK_TEXT.body);
+        // Both communities were asked what they keep before it said nothing is: Home had already answered for the one in use.
+        expect(node.copyAsks).toEqual([GLOBAL]);
+    });
+
+    it('a sign-in kept at the community in use is a way back whichever community the reminder is about: no card (review 3 of #3537)', async () => {
+        await startOneWayBack(who.identity.publicKey, GLOBAL);
+        mem.anchor = 'https://riverside.example';
+        await render({ homeWord: { url: 'https://riverside.example', standing: { words: false, joinedAt: null } } });
+        // The reminder is still the one global moves, so global is still asked how this account stands there.
+        expect(node.asks).toBe(1);
+        expect(document.body.textContent).not.toContain(ONE_WAY_BACK_TEXT.body);
     });
 
     it('put away on Home: the phone\'s record and the account\'s get the same moment', async () => {
         const dismissed: number[] = [];
-        await render({ homeWord: { url: GLOBAL, standing: { words: true, joinedAt: Date.now() } }, onDismiss: (at: number) => dismissed.push(at) });
+        await render({ homeWord: { url: GLOBAL, standing: { words: true, joinedAt: Date.now(), kept: false } }, onDismiss: (at: number) => dismissed.push(at) });
         const close = Array.from(document.querySelectorAll('button')).find(b => b.textContent === '✕')!;
         await act(async () => { close.click(); });
         await settle();

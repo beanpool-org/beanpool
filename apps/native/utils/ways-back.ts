@@ -8,7 +8,8 @@
  * - **BeanPool's key vault**, in a build that has one: its signed status (utils/vault.ts `vaultStatus`), each sign-in's
  *   copy with `since`. Paused, or an answer the phone can't check: `unknown`, and nothing about its copies is shown as
  *   kept or as gone.
- * - **Every community saved on this phone** (utils/nodes.ts): `/api/recovery/shares/status`, signed by the key
+ * - **Every community saved on this phone** (utils/nodes.ts), and the one the "one way back" record is about where it isn't
+ *   saved, since a copy there counts (utils/way-back-answer.ts): `/api/recovery/shares/status`, signed by the key
  *   (utils/vault-move.ts `communityCopyStatus`). A community that gives no answer in time is `null`, never "none".
  *   A community's copy has no "since": its server rewrites every row of the member's copies whenever one is linked or
  *   removed there, so the only date it has is the last change, not the copy's. The same answer lists the copy its admins
@@ -46,6 +47,7 @@ import { disconnectCommunityCopy, disconnectFromVault, hasVault, vaultStatus, Va
 import { communityCopyStatus, deleteOrRemember, pendingCommunityRemovals, removeAdminsCopy, retryCommunityRemovals } from './vault-move';
 import { removeEverythingAsksVault, sameCommunity, type CommunityPart, type NotAnswered, type Removal, type VaultPart, type WaysBack } from './ways-back-state';
 
+export { wordsTakenBack } from './one-way-back';
 export {
     beforeRemoving, everyoneAnswered, isPending, knownCopies, otherHalfMissing, removeEverythingAsksVault, sameCommunity, strayVaultHalves, unopenableAdminsCopies, unplacedVaultHalves, vaultCopiesBySignIn, vaultHalfOf, vaultHalves, wordsOnly,
     type BeforeRemoving, type CommunityPart, type CopyAt, type NotAnswered, type Removal, type VaultPart, type WaysBack,
@@ -76,9 +78,9 @@ function nameOf(url: string, alias?: string): string {
  */
 export async function listWaysBack(identity: BeanPoolIdentity): Promise<WaysBack> {
     await retryCommunityRemovals(identity);
-    const saved = await getSavedNodes();
+    const [saved, record] = await Promise.all([getSavedNodes(), readOneWayBack(identity.publicKey)]);
     const places: { url: string; name: string }[] = [];
-    for (const n of saved) {
+    for (const n of [...saved, ...(record ? [{ url: record.url, alias: undefined }] : [])]) {
         if (!places.some(p => sameCommunity(p.url, n.url))) places.push({ url: n.url, name: nameOf(n.url, n.alias) });
     }
     const [vault, communities, pending] = await Promise.all([
@@ -210,7 +212,7 @@ export async function removeEverything(identity: BeanPoolIdentity, w: WaysBack):
 }
 
 /**
- * The member's say-so that their 12 words are written down, kept on the phone per account. Never asked: an account
+ * The member's say-so that their 12 words are written down, kept on the phone per account (utils/words-kept.ts writes it). Never asked: an account
  * whose "one way back" card heard "I still have my 12 words" counts as written down until the member says otherwise.
  */
 export async function wordsWrittenDown(publicKey: string): Promise<boolean> {
@@ -222,13 +224,4 @@ export async function wordsWrittenDown(publicKey: string): Promise<boolean> {
         // Nothing read: as nothing said.
     }
     return (await readOneWayBack(publicKey))?.done === 'checked';
-}
-
-/** Whether the member's last word on it here was that they are not written down (Ways back's tick taken off). */
-export async function wordsTakenBack(publicKey: string): Promise<boolean> {
-    return (await AsyncStorage.getItem(wordsWrittenDownStoreKey(publicKey)).catch(() => null)) === '0';
-}
-
-export async function noteWordsWrittenDown(publicKey: string, writtenDown: boolean): Promise<void> {
-    await AsyncStorage.setItem(wordsWrittenDownStoreKey(publicKey), writtenDown ? '1' : '0').catch(() => {});
 }

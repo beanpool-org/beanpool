@@ -10,7 +10,7 @@
  * (a payment with no id) never says "try again". lib/lost-answer.test.ts holds every web write that moves value or changes
  * who is in or connected to its words here.
  */
-import { isBusyError, LOST_ANSWER_WORDS, t, word } from '@beanpool/core';
+import { isBusyError, LOST_ANSWER_WORDS, repeatRefusalText, t, word } from '@beanpool/core';
 import { PAY_WORDS } from './debts';
 
 /** The error names a lost answer comes as: the fetch threw, a 2xx's body was not JSON, or the ask was stopped. */
@@ -71,4 +71,13 @@ export function friendNotRemovedWords(e: unknown): string {
 /** What an invite's redeem whose answer was lost says (WelcomePage): they may have joined, and Try again finds out. */
 export function joinLostWords(): string {
     return t(LOST_ANSWER_WORDS.join);
+}
+
+/**
+ * What a member who has left the form is told of a post or an event's edit that failed: `what` failed, in the sentence the
+ * form has for it, and under it the node's reason where it gave one. Never the browser's words, nor a proxy's.
+ */
+export function failedAwayWords(e: unknown, what: string): string {
+    const why = writeAnswerLost(e) ? null : refusalWords(e);
+    return why ? `${what}\n\n${repeatRefusalText(why)}` : what;
 }

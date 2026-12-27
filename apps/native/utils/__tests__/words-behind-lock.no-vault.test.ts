@@ -1,7 +1,7 @@
 /**
  * The phone's lock before an account's 12 words (utils/words-behind-lock.ts).
  *
- * Settings' View Recovery Phrase has always asked the phone's biometric or passcode check before it drew the words.
+ * Settings has always asked the phone's biometric or passcode check before it drew the words.
  * "Replace this phone's account?" (welcome.tsx) drew the OUTGOING account's words with no check at all, and had read
  * them the moment the screen opened; anyone holding an unlocked phone reaches that screen by starting a restore with
  * another account's words. Account Protection's "Show My 12 Recovery Words" and node-mismatch's "Delete this account
@@ -70,7 +70,7 @@ import { authenticateUser } from '../LocalAuth';
 const WORDS = 'legal winner thank year wave sausage worth useful legal winner thank yellow'.split(' ');
 const ACCOUNT: BeanPoolIdentity = { publicKey: 'ab'.repeat(32), privateKey: 'cd'.repeat(32), callsign: 'Kim', createdAt: '', mnemonic: WORDS };
 const NO_WORDS: BeanPoolIdentity = { ...ACCOUNT, mnemonic: undefined };
-const SETTINGS_REASON = 'Confirm your security to view your recovery phrase.';
+const SETTINGS_REASON = "Confirm it's you to show your 12 words.";
 
 /** Imported at the test, not the top: on a tree without it, only the tests that use it fail. */
 const gate = async () => (await import('../words-behind-lock')).readWordsBehindLock;
@@ -288,13 +288,20 @@ describe('"Replace this phone\'s account?" (welcome.tsx)', () => {
 });
 
 describe('every other screen that draws an account\'s words', () => {
-    it("Settings: View Recovery Phrase and Account Protection's Show ask the same check with the same words", () => {
+    it("Settings: \"Your way back in\" asks the check, once, for its own Show and for the sign-out sheet's and the delete page's", () => {
         const s = source('(tabs)/settings.tsx');
-        expect(count(s, `await readWordsBehindLock(identity, t('${SETTINGS_REASON}'))`)).toBe(2);
-        expect(slice(s, 'const handleRevealWords = async () => {', '\n    };\n')).toContain('await readWordsBehindLock(identity,');
-        // Copy Words copies what was shown, not a fresh read.
-        expect(slice(s, 'const handleCopySeed = async () => {', '\n    };\n')).toContain('const words = seedWords;');
+        expect(slice(s, 'const handleShowWords = async () => {', '\n    };\n')).toContain(`await readWordsBehindLock(identity, t("${SETTINGS_REASON}"))`);
+        expect(count(s, 'readWordsBehindLock(')).toBe(1);
+        // Copy copies what was shown, not a fresh read.
+        const copy = slice(s, 'const handleCopyWords = async () => {', '\n    };\n');
+        expect(copy).toContain('if (!shownWords) return;');
+        expect(copy).toContain('await copyWordsForAMinute(shownWords.join(');
         expect(s).not.toContain('getMnemonic(');
+    });
+
+    it('the screen that draws them reads nothing itself: the words come from Settings, after the check', () => {
+        const screen = code(fs.readFileSync(path.resolve(__dirname, '../../components/settings/WayBackScreen.tsx'), 'utf-8'));
+        expect(screen).not.toMatch(/readWordsBehindLock|getMnemonic|authenticateUser|\.mnemonic|AsyncStorage|SecureStore|Clipboard|console\.|fetch\(|signed(Post|Get|Request)/);
     });
 
     it("node-mismatch: the words drawn before its delete are behind the check, and a refused check opens nothing", () => {
@@ -338,7 +345,7 @@ describe('every other screen that draws an account\'s words', () => {
 });
 
 describe("every way the account leaves this phone, or comes off it, asks the phone's lock first", () => {
-    // The rule (2026-09-27, from Settings, where Sign Out and View Recovery Phrase already ask it): showing or copying the
+    // The rule (2026-09-27, from Settings, where signing out and showing the 12 words already ask it): showing or copying the
     // 12 words, sending the account to a computer, linking a sign-in that can restore it, deleting it from the phone and
     // replacing it all ask LocalAuth.authenticateUser first. A check that doesn't pass does nothing and reads nothing.
     const ROOT = path.resolve(__dirname, '../..');
@@ -360,8 +367,9 @@ describe("every way the account leaves this phone, or comes off it, asks the pho
     it('every door is one of these, and each is pinned to the check before it by the test named beside it', () => {
         const DOOR = /readWordsBehindLock\(|signOutOfThisPhone\(|deleteAccountHere\(|finishLastDelete\(|deleteAccountFromThisPhone\(|leaveFromUpdateBlock\(|answerReplace\(true\)|signInAtDoor\(|submitJoin\(|encryptPairingPayload\(|connectAndDeposit\(/g;
         const doors: Record<string, number> = {
-            // View Recovery Phrase and Account Protection's Show (above; settings-words-put-away.test.ts).
-            'app/(tabs)/settings.tsx:readWordsBehindLock(': 2,
+            // "Your way back in": its one Show, opened by the sign-out sheet and the delete page too (above;
+            // settings-words-put-away.test.ts). Two until AS4, when View Recovery Phrase and its typed CONFIRM went.
+            'app/(tabs)/settings.tsx:readWordsBehindLock(': 1,
             // Sign out of this phone (on every path and every try, one handler), and Delete my account (which wipes the phone at the member's last community,
             // utils/delete-here.ts): authenticateUser first, as they always have.
             'app/(tabs)/settings.tsx:signOutOfThisPhone(': 1,

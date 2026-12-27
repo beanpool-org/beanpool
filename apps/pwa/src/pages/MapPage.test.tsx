@@ -1,6 +1,7 @@
 import { render, screen, waitFor, act, fireEvent, within, cleanup } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import React from 'react';
+import { flushSync } from 'react-dom';
 import { MapPage, resetSavedMapView } from './MapPage';
 import type { BeanPoolIdentity } from '../lib/identity';
 import * as api from '../lib/api';
@@ -157,13 +158,35 @@ async function pickPhoto(panel: HTMLElement) {
     }
 }
 
-/** A category, picked as a member picks one: an Offer or a Need starts with none and can't be posted without (P6, 23 Dec). */
+/** A category, picked as a member picks one: the field, then its tile (an Offer or a Need starts with none, P6, 23 Dec). */
 function pickCategory(panel: HTMLElement, id = 'food') {
-    fireEvent.change(within(panel).getByTestId('new-post-category'), { target: { value: id } });
+    fireEvent.click(within(panel).getByTestId('new-post-category'));
+    fireEvent.click(screen.getByTestId('new-post-category-sheet').querySelector(`[data-category="${id}"]`)!);
 }
 /** Before Post: a category where the form holds none (a forum topic's draft or an idea names none), as the member would pick. */
 function pickCategoryIfNone(panel: HTMLElement) {
-    if ((within(panel).getByTestId('new-post-category') as HTMLSelectElement).value === '') pickCategory(panel);
+    if (within(panel).getByTestId('new-post-category').dataset.value === '') pickCategory(panel);
+}
+/** The chooser, where nothing named a kind: Need, the kind these tests write unless they say another. */
+async function needFromChooser(panel: HTMLElement) {
+    const line = within(panel).queryByTestId('new-post-type-line-need');
+    if (line) await act(async () => { fireEvent.click(line.previousElementSibling!); });
+}
+/** A kind, picked as a member picks one: on the Offer / Need switch, or back on the chooser. */
+function clickKind(panel: HTMLElement, name: string | RegExp) {
+    const here = within(panel).queryByRole('button', { name });
+    // The header's first button is Back where the form has a way back to the chooser. Drawn at once: callers are inside act.
+    if (!here) flushSync(() => { fireEvent.click(panel.querySelector('button')!); });
+    fireEvent.click(within(panel).getByRole('button', { name }));
+}
+/** Back to the chooser from a form, where each kind says what it is. */
+async function toChooser(panel: HTMLElement) {
+    await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Back' })); });
+}
+/** The pin step's Confirm, back to the form. */
+async function confirmPin() {
+    const step = screen.queryByTestId('new-post-pin-step');
+    if (step) await act(async () => { fireEvent.click(step.querySelectorAll('button')[1]); });
 }
 
 describe('MapPage Enterprise Location Pins (Slice 6, docs/the-commons.md §2.2)', () => {
@@ -416,6 +439,7 @@ describe('MapPage: guest balance and the pages that open over the map', () => {
 
         const preview = await view!.findByTestId('map-preview-card');
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         expect(preview).toBeVisible();
         expect(panel).toBeVisible();
 
@@ -456,23 +480,15 @@ describe('MapPage: guest balance and the pages that open over the map', () => {
     // The panel is fixed to the VIEWPORT, so left-3/right-3 on its own stretched it across a desktop
     // screen and over the w-64 sidebar. jsdom lays nothing out, so the breakpoint classes are the
     // assertion: the phone gutters stay, and md+ gets a left edge past the sidebar and a capped width.
-    it('caps the New Post panel to a card column past the sidebar on md+, and leaves the phone sheet full bleed', async () => {
+    it('fills the screen on a phone, and is a centred card column from md+ (design §5.1)', async () => {
         let view: ReturnType<typeof render> | undefined;
         await act(async () => {
             view = render(<MapPage identity={mockIdentity} openNewPost />);
         });
         const panel = await view!.findByTestId('map-new-post-panel');
         const classes = panel.className.split(/\s+/);
-
-        // Phone: unchanged, edge to edge inside a 0.75rem gutter.
-        expect(classes).toContain('left-3');
-        expect(classes).toContain('right-3');
-
-        // md+: starts at the 16rem sidebar plus the same gutter, and stops being a full-width bar.
-        expect(classes).toContain('md:left-[16.75rem]');
-        expect(classes).toContain('md:right-auto');
-        expect(classes).toContain('md:w-[30rem]');
-        expect(classes).toContain('md:max-w-[calc(100vw-17.5rem)]');
+        expect(classes).toEqual(expect.arrayContaining(['w-full', 'h-full', 'md:w-[30rem]', 'md:h-auto']));
+        expect(panel.parentElement!.className.split(/\s+/)).toEqual(expect.arrayContaining(['fixed', 'inset-0', 'justify-center', 'items-center']));
     });
 
     it('caps the map preview card to 28rem on wide screens and leaves phone full width less margins', async () => {
@@ -532,10 +548,11 @@ describe('MapPage: guest balance and the pages that open over the map', () => {
             let view: ReturnType<typeof render> | undefined;
             await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost />); });
             const panel = await view!.findByTestId('map-new-post-panel');
+            await needFromChooser(panel);
             expect(panel.textContent).toContain(pseudoLocalise('New Post'));
             expect(bypassing(panel)).toEqual([]);
             for (const type of ['Event', '🗳️ Poll']) {
-                await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: pseudoLocalise(type) })); });
+                await act(async () => { clickKind(panel, pseudoLocalise(type)); });
                 expect(bypassing(panel), type).toEqual([]);
             }
             expect(panel.textContent).toContain(pseudoLocalise('🗳️ Create Poll'));
@@ -550,6 +567,7 @@ describe('MapPage: guest balance and the pages that open over the map', () => {
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost initialPostType={kind} />); });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         await act(async () => { fireEvent.change(within(panel).getByPlaceholderText('Beans'), { target: { value: '1.01' } }); });
         expect(panel.textContent).toContain(line);
         expect(panel.textContent).not.toContain('1 Beans');
@@ -560,8 +578,9 @@ describe('MapPage: guest balance and the pages that open over the map', () => {
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost initialPostType={kind} />); });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         await waitFor(() => expect(within(panel).getByRole('button', { name: button })).toHaveAttribute('aria-pressed', 'true'));
-        expect(within(panel).getByRole('button', { name: '🟠 Need' })).toHaveAttribute('aria-pressed', 'false');
+        expect(within(panel).queryByRole('button', { name: '🟠 Need' }), 'a poll or an event has no Offer / Need switch').toBeNull();
         if (submit) expect(panel.textContent).toContain(submit);
     });
 });
@@ -593,6 +612,7 @@ describe('MapPage: closing New Post opened by a door goes back where the door wa
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} {...props} onNewPostClosedBack={back} />); });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         expect(back).not.toHaveBeenCalled();
         await close(panel);
         expect(view!.queryByTestId('map-new-post-panel')).toBeNull();
@@ -684,18 +704,19 @@ describe('MapPage: an Offer or a Need asks for its category, as on the phone (P6
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost />); });
         const panel = await view!.findByTestId('map-new-post-panel');
-        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟢 Offer' })); });
-        const select = within(panel).getByTestId('new-post-category') as HTMLSelectElement;
-        expect(select).toHaveValue('');
-        expect(within(panel).getByRole('option', { name: '📂 Select a category' })).toBeDisabled();
+        await needFromChooser(panel);
+        await act(async () => { clickKind(panel, '🟢 Offer'); });
+        const select = within(panel).getByTestId('new-post-category');
+        expect(select).toHaveAttribute('data-value', '');
+        expect(select).toHaveTextContent('📂 Select a category');
         const submit = within(panel).getByRole('button', { name: 'Add a title' });
-        expect(submit).toBeDisabled();
+        expect(submit).toHaveAttribute('aria-disabled', 'true');
         fireEvent.change(within(panel).getByPlaceholderText(/What do you/), { target: { value: 'A ladder' } });
-        expect(within(panel).getByRole('button', { name: 'Pick a category' })).toBeDisabled();
+        expect(within(panel).getByRole('button', { name: 'Pick a category' })).toHaveAttribute('aria-disabled', 'true');
         pickCategory(panel, 'tools');
-        expect(select).toHaveValue('tools');
+        expect(select).toHaveAttribute('data-value', 'tools');
         expect(within(panel).queryByRole('button', { name: 'Pick a category' })).toBeNull();
-        expect(within(panel).getByRole('button', { name: 'Add a description' })).toBeDisabled();
+        expect(within(panel).getByRole('button', { name: 'Add a description' })).toHaveAttribute('aria-disabled', 'true');
     });
 });
 
@@ -1236,7 +1257,8 @@ describe('MapPage: events (docs/events-on-the-map.md §3, slice 2)', () => {
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost onNavigate={onNavigate} />); });
         const panel = await view!.findByTestId('map-new-post-panel');
-        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Event' })); });
+        await needFromChooser(panel);
+        await act(async () => { clickKind(panel, 'Event'); });
 
         fireEvent.change(within(panel).getByLabelText("What's happening"), { target: { value: 'Working bee' } });
         fireEvent.change(within(panel).getByLabelText('Starts'), { target: { value: '2030-09-28T09:00' } });
@@ -1252,6 +1274,7 @@ describe('MapPage: events (docs/events-on-the-map.md §3, slice 2)', () => {
         const map = mapResults[mapResults.length - 1].value as any;
         const clickHandlers = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
         await act(async () => { clickHandlers.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+        await confirmPin();
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Approximate (~100m)' })); });
         await pickPhoto(panel);
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Create Event' })); });
@@ -1283,7 +1306,8 @@ describe('MapPage: events (docs/events-on-the-map.md §3, slice 2)', () => {
             let view: ReturnType<typeof render> | undefined;
             await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost />); });
             const panel = await view!.findByTestId('map-new-post-panel');
-            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Event' })); });
+            await needFromChooser(panel);
+            await act(async () => { clickKind(panel, 'Event'); });
             return panel;
         };
         const fillAndCreate = async (panel: HTMLElement) => {
@@ -1295,6 +1319,7 @@ describe('MapPage: events (docs/events-on-the-map.md §3, slice 2)', () => {
             const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
             const clickHandlers = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
             await act(async () => { clickHandlers.forEach((h: any) => h({ latlng: { lat: -28.55, lng: 153.5 } })); });
+            await confirmPin();
             await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Create Event' })); });
         };
 
@@ -1387,7 +1412,8 @@ describe('MapPage: events (docs/events-on-the-map.md §3, slice 2)', () => {
             let view: ReturnType<typeof render> | undefined;
             await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost />); });
             const panel = await view!.findByTestId('map-new-post-panel');
-            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Event' })); });
+            await needFromChooser(panel);
+            await act(async () => { clickKind(panel, 'Event'); });
             return panel;
         };
         const search = async (panel: HTMLElement, text: string) => {
@@ -1451,6 +1477,7 @@ describe('MapPage: events (docs/events-on-the-map.md §3, slice 2)', () => {
             const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
             const clickHandlers = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
             await act(async () => { clickHandlers.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+            await confirmPin();
             expect(within(panel).getByText(/Location set/)).toBeInTheDocument();
         });
     });
@@ -1713,6 +1740,7 @@ describe('Copy to a new date (docs/events-on-the-map.md §3, slice 5)', () => {
 
         await waitFor(() => expect(view!.getByTestId('map-new-post-panel')).toBeTruthy());
         const panel = view!.getByTestId('map-new-post-panel');
+        await needFromChooser(panel);
 
         expect((within(panel).getByLabelText(/What's happening/i) as HTMLInputElement).value).toBe('Working bee at the hall');
         expect((within(panel).getByLabelText(/^Description/i) as HTMLTextAreaElement).value).toBe('Clearing the back garden');
@@ -1736,6 +1764,7 @@ describe('Copy to a new date (docs/events-on-the-map.md §3, slice 5)', () => {
         });
         await waitFor(() => expect(view!.getByTestId('map-new-post-panel')).toBeTruthy());
         const panel = view!.getByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         // The pin and the title came across, so the button names the one thing still missing.
         const post = within(panel).getByRole('button', { name: /Add a title and start time/i }) as HTMLButtonElement;
         expect(post.disabled).toBe(true);
@@ -1790,6 +1819,7 @@ describe('Edit event (events round 2, A1–A3, decision 29)', () => {
         const view = await openEdit(hosted, onNavigate, onEventSaved);
         await waitFor(() => expect(view.getByTestId('map-new-post-panel')).toBeTruthy());
         const panel = view.getByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         if (change) fireEvent.change(within(panel).getByLabelText(/What's happening/i), { target: { value: 'Working bee and lunch' } });
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Save changes' })); });
         await waitFor(() => expect(onEventSaved).toHaveBeenCalledWith('ev-open'));
@@ -1802,6 +1832,7 @@ describe('Edit event (events round 2, A1–A3, decision 29)', () => {
         const view = await openEdit(hosted);
         await waitFor(() => expect(view.getByTestId('map-new-post-panel')).toBeTruthy());
         const panel = view.getByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         expect(within(panel).getByText('Edit Event')).toBeTruthy();
         expect((within(panel).getByLabelText(/What's happening/i) as HTMLInputElement).value).toBe('Working bee at the hall');
         expect((within(panel).getByLabelText(/^Starts/i) as HTMLInputElement).value).toBe('2030-09-28T09:00');
@@ -1818,26 +1849,28 @@ describe('Edit event (events round 2, A1–A3, decision 29)', () => {
 
     // Edit Event is the New Post panel under another title, so it must carry the same md+ width cap:
     // without it this form spanned a desktop screen and lay over the sidebar too.
-    it('is the same panel, so it keeps the md+ width cap past the sidebar', async () => {
+    it('is the same panel, so it keeps the md+ width cap', async () => {
         setup(hosted);
         const view = await openEdit(hosted);
         await waitFor(() => expect(view.getByTestId('map-new-post-panel')).toBeTruthy());
         const classes = view.getByTestId('map-new-post-panel').className.split(/\s+/);
-        expect(classes).toContain('md:left-[16.75rem]');
-        expect(classes).toContain('md:right-auto');
         expect(classes).toContain('md:w-[30rem]');
+        expect(classes).toContain('md:max-w-[calc(100vw-2rem)]');
     });
 
     // Review of #1857, NB2: the panel rides on the offset, which carries the tour bar's height, so a fixed 60vh
     // pushed its title and ✕ off the top at 320 / 130%. It is capped by the room above the offset, under the
     // header; 60vh stays as the cap where a browser has no dvh.
-    it('caps its height by the room left above the bottom bar and tour bar, so its title and ✕ stay on screen', async () => {
+    it('keeps its title and ✕ on screen: they stand above the part that scrolls', async () => {
         setup(hosted);
         const view = await openEdit(hosted);
         await waitFor(() => expect(view.getByTestId('map-new-post-panel')).toBeTruthy());
-        const classes = view.getByTestId('map-new-post-panel').className.split(/\s+/);
-        expect(classes).toContain('max-h-[60vh]');
-        expect(classes).toContain('supports-[height:100dvh]:max-h-[min(60vh,calc(100dvh_-_var(--bottom-nav-offset)_-_4.5rem))]');
+        const panel = view.getByTestId('map-new-post-panel');
+        expect(panel.className.split(/\s+/)).toContain('md:max-h-[90vh]');
+        const body = within(panel).getByTestId('new-post-body');
+        expect(body.className.split(/\s+/)).toEqual(expect.arrayContaining(['flex-1', 'min-h-0', 'overflow-y-auto']));
+        expect(body.contains(within(panel).getByText('Edit Event'))).toBe(false);
+        expect(body.contains(within(panel).getByRole('button', { name: 'Close new post' }))).toBe(false);
     });
 
     // The confirmation of #1993, NB1: a rule the form can't make (every 3 months) is named in a plain line and kept; a title
@@ -1851,6 +1884,7 @@ describe('Edit event (events round 2, A1–A3, decision 29)', () => {
         const view = await openEdit(quarterly);
         await waitFor(() => expect(view.getByTestId('map-new-post-panel')).toBeTruthy());
         const panel = view.getByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         expect(within(panel).getByTestId('event-repeat-kept')).toHaveTextContent('Every 3 months on the 28th — kept unless you choose another');
         expect(within(panel).queryByTestId('event-repeat-problem')).toBeNull();
         expect(within(panel).getByTestId('event-repeat-until')).toBeTruthy();
@@ -1868,6 +1902,7 @@ describe('Edit event (events round 2, A1–A3, decision 29)', () => {
         const view = await openEdit(quarterly);
         await waitFor(() => expect(view.getByTestId('map-new-post-panel')).toBeTruthy());
         const panel = view.getByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         fireEvent.change(within(panel).getByLabelText(/^Starts/i), { target: { value: '2030-10-05T09:00' } });
         expect(within(panel).queryByTestId('event-repeat-kept')).toBeNull();
         expect(within(panel).getByTestId('event-repeat-problem')).toHaveTextContent('Choose how the event repeats from the list');
@@ -1879,6 +1914,7 @@ describe('Edit event (events round 2, A1–A3, decision 29)', () => {
         const view = await openEdit(hosted, onNavigate);
         await waitFor(() => expect(view.getByTestId('map-new-post-panel')).toBeTruthy());
         const panel = view.getByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         fireEvent.change(within(panel).getByLabelText(/What's happening/i), { target: { value: 'Working bee and lunch' } });
         expect(within(panel).queryByTestId('event-edit-notifies')).toBeNull();
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Save changes' })); });
@@ -1891,6 +1927,7 @@ describe('Edit event (events round 2, A1–A3, decision 29)', () => {
         const view = await openEdit(hosted);
         await waitFor(() => expect(view.getByTestId('map-new-post-panel')).toBeTruthy());
         const panel = view.getByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         fireEvent.change(within(panel).getByLabelText(/^Starts/i), { target: { value: '2030-09-28T10:00' } });
         expect(within(panel).getByTestId('event-edit-notifies').textContent).toMatch(/UPDATED and everyone going will be told/);
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Save changes' })); });
@@ -1908,6 +1945,7 @@ describe('Edit event (events round 2, A1–A3, decision 29)', () => {
         const view = await openEdit(letsIn);
         await waitFor(() => expect(view.getByTestId('map-new-post-panel')).toBeTruthy());
         const panel = view.getByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         const box = within(panel).getByTestId('event-host-lets-in') as HTMLInputElement;
         await waitFor(() => expect(box).toBeChecked());
         expect(within(panel).queryByTestId('event-host-lets-in-off')).toBeNull();
@@ -2221,6 +2259,7 @@ describe('the global lobby on the map (G9b)', () => {
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost />); });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         expect(await within(panel).findByTestId('composer-visitor-note'))
             .toHaveTextContent("Visitors to the global community can see this listing's photos and its rough area before they join.");
         expect(info).toHaveBeenCalledTimes(1);
@@ -2231,6 +2270,7 @@ describe('the global lobby on the map (G9b)', () => {
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost />); });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         await act(async () => { await new Promise(r => setTimeout(r, 20)); });
         expect(within(panel).queryByTestId('composer-visitor-note')).toBeNull();
     });
@@ -2308,7 +2348,8 @@ describe("MapPage: the node's refusal in the post form (G11-e, design G11 §6)",
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost />); });
         const panel = await view!.findByTestId('map-new-post-panel');
-        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🗳️ Poll' })); });
+        await needFromChooser(panel);
+        await act(async () => { clickKind(panel, '🗳️ Poll'); });
         fireEvent.change(within(panel).getByPlaceholderText('What should our community decide?'), { target: { value: 'Bigger compost bays?' } });
         fireEvent.change(within(panel).getByPlaceholderText('Option 1'), { target: { value: 'Yes' } });
         fireEvent.change(within(panel).getByPlaceholderText('Option 2'), { target: { value: 'No' } });
@@ -2399,7 +2440,8 @@ describe("the poll form's note for a placeless listing (S4)", () => {
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost />); });
         const panel = await view!.findByTestId('map-new-post-panel');
-        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🗳️ Poll' })); });
+        await needFromChooser(panel);
+        await act(async () => { clickKind(panel, '🗳️ Poll'); });
         await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
         return { panel, me };
     }
@@ -2489,7 +2531,8 @@ describe("the poll form when the node says the next poll can't start yet", () =>
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost />); });
         const panel = await view!.findByTestId('map-new-post-panel');
-        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🗳️ Poll' })); });
+        await needFromChooser(panel);
+        await act(async () => { clickKind(panel, '🗳️ Poll'); });
         await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
         return { panel, asked };
     }
@@ -2524,12 +2567,12 @@ describe("the poll form when the node says the next poll can't start yet", () =>
     it('is asked each time the Poll choice opens, and not for an Offer', async () => {
         const { panel, asked } = await openPoll(Date.now() + DAY);
         expect(asked).toHaveBeenCalledTimes(1);
-        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Offer/ })); });
+        await act(async () => { clickKind(panel, /Offer/); });
         await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
         expect(within(panel).queryByTestId('poll-week-notice')).toBeNull();
         expect(asked).toHaveBeenCalledTimes(1);
         asked.mockResolvedValue(null);
-        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🗳️ Poll' })); });
+        await act(async () => { clickKind(panel, '🗳️ Poll'); });
         await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
         expect(asked).toHaveBeenCalledTimes(2);
         expect(within(panel).queryByTestId('poll-week-notice')).toBeNull();
@@ -2599,7 +2642,8 @@ describe("the poll form's lengths, by the signer's role", () => {
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost />); });
         const panel = await view!.findByTestId('map-new-post-panel');
-        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🗳️ Poll' })); });
+        await needFromChooser(panel);
+        await act(async () => { clickKind(panel, '🗳️ Poll'); });
         await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
         return { panel, asked };
     }
@@ -2661,7 +2705,7 @@ describe("the poll form's lengths, by the signer's role", () => {
     it('is asked when the Poll choice opens, and not for an Offer', async () => {
         const { panel, asked } = await openPoll('owner');
         expect(asked).toHaveBeenCalledTimes(1);
-        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Offer/ })); });
+        await act(async () => { clickKind(panel, /Offer/); });
         await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
         expect(within(panel).queryByRole('button', { name: '30 Days' })).toBeNull();
     });
@@ -3070,8 +3114,9 @@ describe('a Need where Beans are off (B4/M2)', () => {
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost />); });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         await act(async () => { await new Promise(r => setTimeout(r, 20)); });
-        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟠 Need' })); });
+        await act(async () => { clickKind(panel, '🟠 Need'); });
         return panel;
     }
 
@@ -3129,10 +3174,11 @@ describe('Community Pricing Guide in the new-listing form', () => {
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost />); });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         await act(async () => { await new Promise(r => setTimeout(r, 30)); });
 
         // Switch to Offer
-        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟢 Offer' })); });
+        await act(async () => { clickKind(panel, '🟢 Offer'); });
 
         // Member types a title first
         const titleInput = within(panel).getByPlaceholderText('What do you need/offer?');
@@ -3179,6 +3225,7 @@ describe('Community Pricing Guide in the new-listing form', () => {
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost />); });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         await act(async () => { await new Promise(r => setTimeout(r, 30)); });
 
         // The Pricing Guide banner is NOT rendered when Beans are off
@@ -3220,8 +3267,9 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost />); });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         await act(async () => { await new Promise(r => setTimeout(r, 30)); });
-        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟠 Need' })); });
+        await act(async () => { clickKind(panel, '🟠 Need'); });
         pickCategory(panel);
         fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Help moving a couch' } });
         fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'Saturday morning' } });
@@ -3230,6 +3278,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
         const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
         const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
         await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+        await confirmPin();
         const approx = within(panel).queryByRole('button', { name: 'Approximate (~100m)' });
         if (approx) await act(async () => { fireEvent.click(approx); });
         return { panel, create };
@@ -3239,7 +3288,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
         const { panel, create } = await fillNeed(false, true);
         expect(within(panel).queryByPlaceholderText('Beans')).toBeNull();
         const send = within(panel).getByRole('button', { name: 'Add a photo' });
-        expect(send).toBeDisabled();
+        expect(send).toHaveAttribute('aria-disabled', 'true');
         await act(async () => { fireEvent.click(send); });
         expect(create).not.toHaveBeenCalled();
 
@@ -3267,12 +3316,14 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onNavigate={navigate} />); });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         await act(async () => { await new Promise(r => setTimeout(r, 30)); });
         expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Seed swap ideas');
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Drop a pin/ })); });
         const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
         const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
         await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+        await confirmPin();
         const approx = within(panel).queryByRole('button', { name: 'Approximate (~100m)' });
         if (approx) await act(async () => { fireEvent.click(approx); });
         await pickPhoto(panel);
@@ -3298,11 +3349,13 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onNavigate={navigate} />); });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         await act(async () => { await new Promise(r => setTimeout(r, 30)); });
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Drop a pin/ })); });
         const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
         const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
         await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+        await confirmPin();
         const approx = within(panel).queryByRole('button', { name: 'Approximate (~100m)' });
         if (approx) await act(async () => { fireEvent.click(approx); });
         await pickPhoto(panel);
@@ -3326,18 +3379,21 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onNavigate={navigate} />); });
         let panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         // Closed without posting: the topic is let go of.
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
         await act(async () => { view!.rerender(<MapPage identity={mockIdentity} openNewPost onNavigate={navigate} />); });
         panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         await act(async () => { await new Promise(r => setTimeout(r, 30)); });
-        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟠 Need' })); });
+        await act(async () => { clickKind(panel, '🟠 Need'); });
         fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Help moving a couch' } });
         fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'Saturday morning' } });
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Drop a pin/ })); });
         const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
         const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
         await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+        await confirmPin();
         const approx = within(panel).queryByRole('button', { name: 'Approximate (~100m)' });
         if (approx) await act(async () => { fireEvent.click(approx); });
         await pickPhoto(panel);
@@ -3357,6 +3413,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
             const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
             await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+            await confirmPin();
             const approx = within(panel).queryByRole('button', { name: 'Approximate (~100m)' });
             if (approx) await act(async () => { fireEvent.click(approx); });
             await pickPhoto(panel);
@@ -3366,7 +3423,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             { name: 'closed with ✕ (cancelled)', linksDraft: false, out: async (panel) => { await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); }); } },
             {
                 name: 'posted as a Poll', linksDraft: false, out: async (panel) => {
-                    await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🗳️ Poll' })); });
+                    await act(async () => { clickKind(panel, '🗳️ Poll'); });
                     fireEvent.change(within(panel).getByPlaceholderText('What should our community decide?'), { target: { value: 'Bigger compost bays?' } });
                     fireEvent.change(within(panel).getByPlaceholderText('Option 1'), { target: { value: 'Yes' } });
                     fireEvent.change(within(panel).getByPlaceholderText('Option 2'), { target: { value: 'No' } });
@@ -3375,7 +3432,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             },
             {
                 name: 'posted as an Event', linksDraft: false, out: async (panel) => {
-                    await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Event' })); });
+                    await act(async () => { clickKind(panel, 'Event'); });
                     fireEvent.change(within(panel).getByLabelText("What's happening"), { target: { value: 'Working bee' } });
                     fireEvent.change(within(panel).getByLabelText('Starts'), { target: { value: '2030-09-28T09:00' } });
                     fireEvent.change(within(panel).getByLabelText('Place name'), { target: { value: 'The hall' } });
@@ -3386,8 +3443,8 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             {
                 // Back and forth inside the open composer: still the topic's draft, so its Need is linked; the next one is not.
                 name: 'switched to Poll and back, then posted as the Need', linksDraft: true, out: async (panel) => {
-                    await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🗳️ Poll' })); });
-                    await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟠 Need' })); });
+                    await act(async () => { clickKind(panel, '🗳️ Poll'); });
+                    await act(async () => { clickKind(panel, '🟠 Need'); });
                     await pinAndPhoto(panel);
                     pickCategoryIfNone(panel);
                     await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
@@ -3406,6 +3463,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             let view: ReturnType<typeof render> | undefined;
             await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onNavigate={navigate} />); });
             let panel = await view!.findByTestId('map-new-post-panel');
+            await needFromChooser(panel);
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
             await path.out(panel);
             await waitFor(() => expect(view!.queryByTestId('map-new-post-panel')).toBeNull());
@@ -3414,8 +3472,9 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             // Then the page's own + (tryOpenComposer; another tab's openNewPost lets go of the topic on its own): an Offer.
             await act(async () => { fireEvent.click(view!.getByRole('button', { name: 'New Post' })); });
             panel = await view!.findByTestId('map-new-post-panel');
+            await needFromChooser(panel);
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
-            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟢 Offer' })); });
+            await act(async () => { clickKind(panel, '🟢 Offer'); });
             pickCategory(panel);
             fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Spare jars' } });
             fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'A box of them' } });
@@ -3437,7 +3496,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
         showGiftMoment(null);
         const { panel, create } = await fillNeed(true, true);
         expect(within(panel).queryByText(/List an Offer first/)).toBeNull();
-        expect(within(panel).getByRole('button', { name: 'Add a photo' })).toBeDisabled();
+        expect(within(panel).getByRole('button', { name: 'Add a photo' })).toHaveAttribute('aria-disabled', 'true');
         create.mockRejectedValueOnce(Object.assign(new Error('Share one thing you could offer first. Then ask for anything.'), { code: 'OFFER_FIRST' }));
         window.alert = vi.fn();
         await pickPhoto(panel);
@@ -3484,8 +3543,9 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             await act(async () => { render(<AppLike />); });
             if (opts.byPlus) await act(async () => { fireEvent.click(await screen.findByRole('button', { name: 'New Post' })); });
             const panel = await screen.findByTestId('map-new-post-panel');
+            await needFromChooser(panel);
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
-            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟠 Need' })); });
+            await act(async () => { clickKind(panel, '🟠 Need'); });
             fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Help moving a couch' } });
             fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'Saturday morning' } });
             fireEvent.change(within(panel).getByPlaceholderText('Beans'), { target: { value: '5' } });
@@ -3493,6 +3553,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
             const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
             await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+            await confirmPin();
             const approx = within(panel).queryByRole('button', { name: 'Approximate (~100m)' });
             if (approx) await act(async () => { fireEvent.click(approx); });
             await pickPhoto(panel);
@@ -3588,11 +3649,13 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                 const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
                 const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
                 await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+                await confirmPin();
                 const approx = within(panel).queryByRole('button', { name: 'Approximate (~100m)' });
                 if (approx) await act(async () => { fireEvent.click(approx); });
             };
             await act(async () => { render(<AppWithTabs />); });
             const panel = await screen.findByTestId('map-new-post-panel');
+            await needFromChooser(panel);
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
             expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help moving a couch');
             fireEvent.change(within(panel).getByPlaceholderText('Beans'), { target: { value: '5' } });
@@ -3623,6 +3686,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
             if (!door) await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'New Post' })); });
             const again = await screen.findByTestId('map-new-post-panel');
+            await needFromChooser(again);
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
             expect(within(again).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
             expect(within(again).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help moving a couch');
@@ -3699,6 +3763,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             await act(async () => { showGiftMoment({ kind: 'ideas', gift: COMMUNITY_GIFT }); });
             await act(async () => { fireEvent.click(within(screen.getByRole('dialog', { name: 'What could you offer?' })).getByText('An hour in the garden')); });
             const again = await screen.findByTestId('map-new-post-panel');
+            await needFromChooser(again);
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
             // The Need typed and left is the member's unfinished post: the idea asks before it takes its place, as the phone's does.
             expect(within(again).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help moving a couch');
@@ -3708,6 +3773,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
             const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
             await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+            await confirmPin();
             await pickPhoto(again);
             create.mockResolvedValueOnce({ success: true, post: { id: 'o3' } } as any);
             pickCategoryIfNone(again);
@@ -3728,8 +3794,9 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'k1' } } as any);
             const view = render(<MapPage identity={mockIdentity} openNewPost onNavigate={vi.fn()} />);
             const panel = await view.findByTestId('map-new-post-panel');
+            await needFromChooser(panel);
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
-            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟢 Offer' })); });
+            await act(async () => { clickKind(panel, '🟢 Offer'); });
             pickCategory(panel);
             fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Spare jars' } });
             fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'A box of them' } });
@@ -3744,6 +3811,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
             await act(async () => { fireEvent.click(again.getByRole('button', { name: 'New Post' })); });
             const panel = await again.findByTestId('map-new-post-panel');
+            await needFromChooser(panel);
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
             return { again, panel };
         }
@@ -3790,6 +3858,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
             const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
             await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+            await confirmPin();
             await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /^Post Offer/ })); });
             await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
             expect(create.mock.calls[0][0]).toEqual(expect.objectContaining({ type: 'offer', title: 'Spare jars', description: 'A box of them', price_c: 300 }));
@@ -3814,6 +3883,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                 let view: ReturnType<typeof render> | undefined;
                 await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onNavigate={vi.fn()} />); });
                 const first = await view!.findByTestId('map-new-post-panel');
+                await needFromChooser(first);
                 await act(async () => { await new Promise(r => setTimeout(r, 30)); });
                 expect(within(first).getByPlaceholderText('What do you need/offer?'), way).toHaveValue('Seed swap ideas');
                 if (way === 'closed') await act(async () => { fireEvent.click(within(first).getByRole('button', { name: 'Close new post' })); });
@@ -3823,6 +3893,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                 await act(async () => { await new Promise(r => setTimeout(r, 30)); });
                 await act(async () => { fireEvent.click(again.getByRole('button', { name: 'New Post' })); });
                 const panel = await again.findByTestId('map-new-post-panel');
+                await needFromChooser(panel);
                 await act(async () => { await new Promise(r => setTimeout(r, 30)); });
                 expect(within(panel).getByTestId('composer-resumed'), way).toHaveTextContent('Unfinished post');
                 if (way === 'start fresh') {
@@ -3834,6 +3905,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                 const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
                 const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
                 await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+                await confirmPin();
                 const approx = within(panel).queryByRole('button', { name: 'Approximate (~100m)' });
                 if (approx) await act(async () => { fireEvent.click(approx); });
                 await pickPhoto(panel);
@@ -3855,6 +3927,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
         it('every word and photo taken out: nothing is kept, and nothing comes back', async () => {
             const { view } = await startAnOffer();
             const panel = view.getByTestId('map-new-post-panel');
+            await needFromChooser(panel);
             await act(async () => { await new Promise(r => setTimeout(r, 350)); });
             expect(localStorage.getItem('beanpool_composer_draft')).not.toBeNull();
             fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: '' } });
@@ -3877,6 +3950,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                 let v: ReturnType<typeof render> | undefined;
                 await act(async () => { v = render(<MapPage identity={mockIdentity} openDraft={idea(title)} onNavigate={vi.fn()} />); });
                 const panel = await v!.findByTestId('map-new-post-panel');
+                await needFromChooser(panel);
                 await act(async () => { await new Promise(r => setTimeout(r, 30)); });
                 return { v: v!, panel };
             };
@@ -3929,7 +4003,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
          */
         describe('the kept post x every door that opens the composer', () => {
             const KEY = 'beanpool_composer_draft';
-            const base = { category: 'general', tags: [] as string[], freeTags: [] as string[], priceType: 'fixed', repeatable: false, cashAlsoNeeded: false, photos: [] as string[], focus: null, door: false, pin: null };
+            const base = { category: 'general', tags: [] as string[], freeTags: [] as string[], priceType: 'fixed', repeatable: false, cashAlsoNeeded: false, photos: [] as string[], focus: null, door: false, pin: null, audience: { scope: 'public' as const, groupId: '' } };
             const KEPT: Record<string, KeptPost | null> = {
                 'an Offer': { ...base, type: 'offer', title: 'Spare jars', description: 'A box of them', credits: '3', topic: null },
                 'a Need': { ...base, type: 'need', title: 'Help moving a couch', description: 'Saturday morning', credits: '5', topic: null },
@@ -3983,6 +4057,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                     await act(async () => { fireEvent.click(view!.getByRole('button', { name: 'New Post' })); });
                 }
                 const panel = await view!.findByTestId('map-new-post-panel');
+                await needFromChooser(panel);
                 await act(async () => { await new Promise(r => setTimeout(r, 30)); });
                 if (door.copy || door.edit) expect(within(panel).getByLabelText(/What's happening/i), 'the event is in the form').toHaveValue(EVENT.title);
                 return { view: view!, panel };
@@ -4041,6 +4116,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                     expect(keptNow(), 'closed unused: unchanged').toEqual(before);
                     await act(async () => { fireEvent.click(view!.getByRole('button', { name: 'New Post' })); });
                     form = await view!.findByTestId('map-new-post-panel');
+                    await needFromChooser(form);
                     await act(async () => { await new Promise(r => setTimeout(r, 30)); });
                     expect(within(form).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
                     expect(within(form).getByRole('button', { name: TYPE_BUTTON[kept.type] })).toHaveAttribute('aria-pressed', 'true');
@@ -4056,6 +4132,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                     const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
                     const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
                     await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+                    await confirmPin();
                     const approx = within(form).queryByRole('button', { name: 'Approximate (~100m)' });
                     if (approx) await act(async () => { fireEvent.click(approx); });
                     await pickPhoto(form);
@@ -4103,6 +4180,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                 const through = async (kind: 'offer' | 'need' | null) => {
                     if (kind) await act(async () => { openDoor(kind); });
                     const panel = await view!.findByTestId('map-new-post-panel');
+                    await needFromChooser(panel);
                     await act(async () => { await new Promise(r => setTimeout(r, 30)); });
                     return panel;
                 };
@@ -4168,6 +4246,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                     expect(keptNow(), 'closed unanswered: as it was typed').toEqual(expect.objectContaining({ type: kept.type, title: kept.title, description: typed, topic: kept.topic }));
                     await act(async () => { fireEvent.click(view.getByRole('button', { name: 'New Post' })); });
                     const form = await view.findByTestId('map-new-post-panel');
+                    await needFromChooser(form);
                     await act(async () => { await new Promise(r => setTimeout(r, 30)); });
                     expect(within(form).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
                     expect(within(form).queryByTestId('composer-kind-ask')).toBeNull();
@@ -4233,6 +4312,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                     await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
                     await act(async () => { fireEvent.click(view.getByRole('button', { name: 'New Post' })); });
                     const form = await view.findByTestId('map-new-post-panel');
+                    await needFromChooser(form);
                     await act(async () => { await new Promise(r => setTimeout(r, 30)); });
                     expect(within(form).getByPlaceholderText('What do you need/offer?')).toHaveValue('Spare jars');
                     expect(within(form).getByText('✓ Location set'), 'back with its pin').toBeInTheDocument();
@@ -4273,7 +4353,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                 keepComposerPost(mockIdentity.publicKey, kept);
                 const { panel } = await throughDoor(door, vi.fn());
                 expect(within(panel).queryByDisplayValue(kept.title)).toBeNull();
-                await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: TYPE_BUTTON[pick] })); });
+                await act(async () => { clickKind(panel, TYPE_BUTTON[pick]); });
                 await act(async () => { await new Promise(r => setTimeout(r, 30)); });
                 expect(within(panel).getByRole('button', { name: TYPE_BUTTON[kept.type] })).toHaveAttribute('aria-pressed', 'true');
                 expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue(kept.title);
@@ -4295,7 +4375,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
         const { panel, create } = await fillNeed(true, false);
         expect(within(panel).getByText(/0\/5 photos/)).toHaveTextContent('(at least 1 required)');
         const send = within(panel).getByRole('button', { name: 'Add a photo' });
-        expect(send).toBeDisabled();
+        expect(send).toHaveAttribute('aria-disabled', 'true');
         await act(async () => { fireEvent.click(send); });
         expect(create).not.toHaveBeenCalled();
 
@@ -4386,6 +4466,7 @@ describe('MapPage: a new pin starts Approximate where anyone can join', () => {
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost onNavigate={vi.fn()} />); });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         await act(async () => { await new Promise(r => setTimeout(r, 20)); });
         return panel;
     };
@@ -4394,6 +4475,7 @@ describe('MapPage: a new pin starts Approximate where anyone can join', () => {
         const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
         const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
         await act(async () => { clicks.forEach((h: any) => h({ latlng: TAP })); });
+        await confirmPin();
     };
     const fillNeed = async (panel: HTMLElement) => {
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Need$/ })); });
@@ -4436,7 +4518,7 @@ describe('MapPage: a new pin starts Approximate where anyone can join', () => {
     it('an event: Approximate is on from the first tap, and Use the exact spot takes it back', async () => {
         const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'ev-new' } } as any);
         const panel = await open(OPEN_INFO);
-        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Event' })); });
+        await act(async () => { clickKind(panel, 'Event'); });
         fireEvent.change(within(panel).getByLabelText("What's happening"), { target: { value: 'Working bee' } });
         fireEvent.change(within(panel).getByLabelText('Starts'), { target: { value: '2030-09-28T09:00' } });
         fireEvent.change(within(panel).getByLabelText('Place name'), { target: { value: 'Bindarrabi Hall' } });
@@ -4479,7 +4561,7 @@ describe('MapPage: a new pin starts Approximate where anyone can join', () => {
         await tapPin(panel);
         expect(within(panel).queryByTestId('listing-pin-precision')).toBeNull();
         expect(within(panel).queryByRole('button', { name: 'Use the exact spot' })).toBeNull();
-        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Event' })); });
+        await act(async () => { clickKind(panel, 'Event'); });
         await tapPin(panel);
         expect(within(panel).getByRole('button', { name: 'Approximate (~100m)' })).toHaveAttribute('aria-pressed', 'false');
     });
@@ -4515,7 +4597,8 @@ describe('Event times in the form (DESIGN-event-times §3, slice 2)', () => {
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost onNavigate={vi.fn()} />); });
         const panel = await view!.findByTestId('map-new-post-panel');
-        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Event' })); });
+        await needFromChooser(panel);
+        await act(async () => { clickKind(panel, 'Event'); });
         fireEvent.change(within(panel).getByLabelText("What's happening"), { target: { value: 'Working bee' } });
         fireEvent.change(within(panel).getByLabelText('Starts'), { target: { value: '2030-10-19T20:50' } });
         await pickPhoto(panel);
@@ -4528,6 +4611,7 @@ describe('Event times in the form (DESIGN-event-times §3, slice 2)', () => {
         const map = mapResults[mapResults.length - 1].value as any;
         const clickHandlers = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
         await act(async () => { clickHandlers.forEach((h: any) => h({ latlng: { lat, lng } })); });
+        await confirmPin();
     }
 
     it('in person, a pin in another zone: the line names it, and the typed clock goes with that zone', async () => {
@@ -4658,6 +4742,7 @@ describe('Event times in the form (DESIGN-event-times §3, slice 2)', () => {
             view = render(<MapPage identity={mockIdentity} editEventPostId={hosted.id} onEditEventHandled={vi.fn()} onNavigate={vi.fn()} />);
         });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         expect(within(panel).getByRole('radio', { name: /Online/ }).getAttribute('aria-checked')).toBe('true');
         expect((within(panel).getByLabelText('Link to join') as HTMLInputElement).value).toBe('https://meet.example/a');
     });
@@ -4679,6 +4764,7 @@ describe('Event times in the form (DESIGN-event-times §3, slice 2)', () => {
             view = render(<MapPage identity={mockIdentity} editEventPostId={hosted.id} onEditEventHandled={vi.fn()} onNavigate={vi.fn()} />);
         });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         expect((within(panel).getByLabelText(/^Starts/i) as HTMLInputElement).value).toBe('2030-10-19T20:50');
         expect((within(panel).getByLabelText(/^Ends/i) as HTMLInputElement).value).toBe('2030-10-19T22:50');
         expect(within(panel).getByTestId('event-zone-line').textContent).toBe('Times are Lagos time · Change');
@@ -4708,6 +4794,7 @@ describe('Event times in the form (DESIGN-event-times §3, slice 2)', () => {
                 view = render(<MapPage identity={mockIdentity} editEventPostId={hosted.id} onEditEventHandled={vi.fn()} onNavigate={vi.fn()} />);
             });
             const panel = await view!.findByTestId('map-new-post-panel');
+            await needFromChooser(panel);
             expect(within(panel).getByTestId('event-zone-line').querySelector('strong')?.textContent).toBe(zoneLabelFor('Asia/Kolkata', 330));
             await act(async () => { fireEvent.click(within(panel).getByTestId('event-zone-change')); });
             const select = await within(panel).findByTestId('event-zone-select') as HTMLSelectElement;
@@ -4747,13 +4834,14 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onDraftOpened={taken} />); });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         expect(taken).toHaveBeenCalledTimes(1);
         expect(within(panel).getByRole('button', { name: '🟢 Offer' })).toHaveAttribute('aria-pressed', 'true');
         expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Ladder to lend');
         expect(within(panel).getByPlaceholderText('Describe what you need/offer...')).toHaveValue('Three metres, aluminium.');
         expect(within(panel).getByPlaceholderText('Beans')).toHaveValue('5');
         expect(within(panel).getByDisplayValue('/ Dy')).toBeInTheDocument();
-        expect((within(panel).getAllByRole('combobox')[0] as HTMLSelectElement).value).toBe('tools');
+        expect(within(panel).getByTestId('new-post-category')).toHaveAttribute('data-value', 'tools');
         await act(async () => { await new Promise(r => setTimeout(r, 30)); });
         expect(create).not.toHaveBeenCalled();
     });
@@ -4763,10 +4851,12 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={{ ...draft, photos: [photo] }} />); });
         let panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         expect(within(panel).getByAltText('photo 1')).toHaveAttribute('src', photo);
         view!.unmount();
         await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} />); });
         panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         expect(within(panel).queryByAltText('photo 1')).toBeNull();
     });
 
@@ -4777,6 +4867,7 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
             view = render(<MapPage identity={mockIdentity} openDraft={{ ...draft, type: 'need', title: 'Tomato seed', credits: null, priceType: null, repeatable: false }} />);
         });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         expect(within(panel).getByRole('button', { name: '🟠 Need' })).toHaveAttribute('aria-pressed', 'true');
         expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Tomato seed');
         expect(create).not.toHaveBeenCalled();
@@ -4792,8 +4883,9 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost />); });
         let panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         await waitFor(() => expect(within(panel).getByRole('button', { name: /Group \(/ })).toBeInTheDocument());
-        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟢 Offer' })); });
+        await act(async () => { clickKind(panel, '🟢 Offer'); });
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Group \(/ })); });
         expect(within(panel).getByRole('button', { name: /Group \(/ })).toHaveAttribute('aria-pressed', 'true');
         pickCategory(panel, 'housing');
@@ -4802,19 +4894,21 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
         const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
         const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
         await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+        await confirmPin();
         expect(within(panel).getByText('✓ Location set')).toBeInTheDocument();
 
         // The tool's door, while that composer is still open: a Need with no category and no price.
         const need = { ...draft, type: 'need' as const, title: 'Tomato seed', category: null, credits: null, priceType: null, repeatable: false };
         await act(async () => { view!.rerender(<MapPage identity={mockIdentity} openNewPost openDraft={need} />); });
         panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         expect(within(panel).getByRole('button', { name: '🟠 Need' })).toHaveAttribute('aria-pressed', 'true');
         expect(within(panel).getByRole('button', { name: /Everyone \(Public\)/ })).toHaveAttribute('aria-pressed', 'true');
         expect(within(panel).getByRole('button', { name: /Group \(/ })).toHaveAttribute('aria-pressed', 'false');
         expect(within(panel).queryByRole('option', { name: 'Garden Crew' })).toBeNull();
         // A draft that names no category starts with none, as the phone's does (draft.category ?? ''): it was General (P6).
-        expect(within(panel).getByTestId('new-post-category')).toHaveValue('');
-        expect(within(panel).getByDisplayValue('📂 Select a category')).toBeInTheDocument();
+        expect(within(panel).getByTestId('new-post-category')).toHaveAttribute('data-value', '');
+        expect(within(panel).getByTestId('new-post-category')).toHaveAttribute('data-value', '');
         expect(within(panel).queryByDisplayValue('🏠 Housing')).toBeNull();
         expect(within(panel).getByDisplayValue('Total')).toBeInTheDocument();
         expect(within(panel).queryByDisplayValue('/ Wk')).toBeNull();
@@ -4826,6 +4920,7 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost openDraft={draft} />); });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         fireEvent.click(within(panel).getByRole('button', { name: '+ Add tag' }));
         fireEvent.change(await view!.findByRole('textbox', { name: 'Search tags...' }), { target: { value: 'lemon' } });
         fireEvent.click(await view!.findByRole('button', { name: 'Lemon' }));
@@ -4834,6 +4929,7 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
 
         await act(async () => { view!.rerender(<MapPage identity={mockIdentity} openNewPost openDraft={{ ...draft, title: 'Tomato seed' }} />); });
         const next = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(next);
         // The tag made the first draft the member's own: the next door asks before it takes its place, as the phone's does.
         await act(async () => { fireEvent.click(within(next).getByRole('button', { name: 'Go on' })); });
         expect(within(next).getByPlaceholderText('What do you need/offer?')).toHaveValue('Tomato seed');
@@ -4869,6 +4965,7 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<AsApp />); });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         const shopToggle = await within(panel).findByTestId('composer-shop-toggle', {}, { timeout: 3000 });
         expect(shopToggle).toHaveAttribute('aria-checked', 'true');
     });
@@ -4889,12 +4986,14 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={{ ...draft, shop: true, photos: ['data:image/jpeg;base64,xyz'] }} />); });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         const toggle = await within(panel).findByTestId('composer-shop-toggle', {}, { timeout: 3000 });
         if (toggle.getAttribute('aria-checked') !== 'true') await act(async () => { fireEvent.click(toggle); });
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Drop a pin/ })); });
         const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
         const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
         await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+        await confirmPin();
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Offer' })); });
         await act(async () => { await new Promise(r => setTimeout(r, 30)); });
         expect(calls.some(c => c.startsWith('PUT /api/shops/mine'))).toBe(true);
@@ -4912,10 +5011,12 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={{ ...draft, shop: false }} />); });
         let panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         expect(await within(panel).findByTestId('composer-shop-toggle', {}, { timeout: 3000 })).toHaveAttribute('aria-checked', 'false');
         view!.unmount();
         await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} />); });
         panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         expect(await within(panel).findByTestId('composer-shop-toggle', {}, { timeout: 3000 })).toHaveAttribute('aria-checked', 'true');
     });
 
@@ -4950,6 +5051,7 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
             view = render(<MapPage identity={mockIdentity} openDraft={{ ...draft, shop: true, photos: ['data:image/jpeg;base64,xyz'] }} />);
         });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
 
         // Check for ShopToggle button
         const shopToggle = await within(panel).findByTestId('composer-shop-toggle');
@@ -4961,6 +5063,7 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
         const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
         const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
         await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+        await confirmPin();
 
         // Submit the post
         const submitBtn = within(panel).getByRole('button', { name: 'Post Offer' });
@@ -5007,6 +5110,7 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
             view = render(<MapPage identity={mockIdentity} openDraft={{ ...draft, shop: false, photos: ['data:image/jpeg;base64,xyz'] }} />);
         });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
 
         const shopToggle = await within(panel).findByTestId('composer-shop-toggle');
         expect(shopToggle).toBeInTheDocument();
@@ -5017,6 +5121,7 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
         const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
         const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
         await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+        await confirmPin();
 
         // Submit the post
         const submitBtn = within(panel).getByRole('button', { name: 'Post Offer' });
@@ -5068,6 +5173,7 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
             view = render(<MapPage identity={mockIdentity} openDraft={{ ...draft, shop: true, photos: ['data:image/jpeg;base64,xyz'] }} />);
         });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
 
         const shopToggle = await within(panel).findByTestId('composer-shop-toggle');
         expect(shopToggle).toBeInTheDocument();
@@ -5079,6 +5185,7 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
         const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
         const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
         await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+        await confirmPin();
 
         // Submit the post
         const submitBtn = within(panel).getByRole('button', { name: 'Post Offer' });
@@ -5130,6 +5237,7 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
         });
 
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         // While readMyShop is pending, shop toggle is not yet resolved
         expect(within(panel).queryByTestId('composer-shop-toggle')).toBeNull();
 
@@ -5153,6 +5261,7 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
         });
 
         const newPanel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(newPanel);
         // The manually opened composer must NOT have the shop toggle leaked into it
         expect(within(newPanel).queryByTestId('composer-shop-toggle')).toBeNull();
     });
@@ -5326,6 +5435,7 @@ describe("the New Post form's choices each say what they are (core post-type-lin
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onDraftOpened={() => {}} />); });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await toChooser(panel);
         const line = (kind: string) => within(panel).getByTestId(`new-post-type-line-${kind}`).textContent;
         expect(line('offer')).toBe("Something you'll give or do for others");
         expect(line('need')).toBe("Something you're looking for");
@@ -5340,6 +5450,7 @@ describe("the New Post form's choices each say what they are (core post-type-lin
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onDraftOpened={() => {}} onNavigate={onNavigate} />); });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await toChooser(panel);
         const button = await within(panel).findByRole('button', { name: '📖 Local knowledge' });
         expect(button).toHaveAccessibleDescription('Something worth knowing about this place');
         fireEvent.click(button);
@@ -5353,6 +5464,7 @@ describe("the New Post form's choices each say what they are (core post-type-lin
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onDraftOpened={() => {}} onNavigate={vi.fn()} />); });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await toChooser(panel);
         await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
         expect(within(panel).queryByTestId('new-post-type-knowledge')).toBeNull();
         resetCommunityInfoOnce();
@@ -5362,6 +5474,7 @@ describe("the New Post form's choices each say what they are (core post-type-lin
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onDraftOpened={() => {}} />); });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await toChooser(panel);
         for (const [name, kind] of [['🟢 Offer', 'offer'], ['🟠 Need', 'need'], ['🗳️ Poll', 'poll'], ['Event', 'event']] as const) {
             const button = within(panel).getByRole('button', { name });
             expect(button).toHaveAccessibleDescription(within(panel).getByTestId(`new-post-type-line-${kind}`).textContent!);
@@ -5373,6 +5486,7 @@ describe("the New Post form's choices each say what they are (core post-type-lin
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onDraftOpened={() => {}} />); });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await toChooser(panel);
         const hint = within(panel).getByTestId('new-post-type-line-offer');
         expect(hint.parentElement!.parentElement!.className).toContain('grid-cols-2');
         expect(hint.parentElement!.parentElement!.className).not.toContain('grid-cols-4');
@@ -5405,13 +5519,14 @@ describe("the New Post form's cash box reads the post's type (Marty, 14 Nov: on 
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onDraftOpened={() => {}} />); });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         const box = within(panel).getByRole('checkbox', { name: "💸 I'll pay cash too — for fuel or materials" });
         expect(box).toBeChecked();
         expect(panel.textContent).toContain('Cash covers fuel or materials the helper buys — at cost, not their time or tools.');
         expect(panel.textContent).not.toContain('Cash also needed');
         expect(panel.textContent).not.toContain('you paid for');
 
-        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟢 Offer' })); });
+        await act(async () => { clickKind(panel, '🟢 Offer'); });
         expect(within(panel).getByRole('checkbox', { name: '💸 Cash also needed — for fuel or materials' })).toBeChecked();
         expect(panel.textContent).toContain('Cash is for fuel and consumables you paid for — not your time, not your tools. At cost, no markup.');
         expect(panel.textContent).not.toContain("I'll pay cash too");
@@ -5448,6 +5563,7 @@ describe('MapPage: the seller\'s fields for a price for each one (P4)', () => {
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost onNavigate={vi.fn()} />); });
         const panel = await view!.findByTestId('map-new-post-panel');
+        await needFromChooser(panel);
         await act(async () => { await new Promise(r => setTimeout(r, 20)); });
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Offer$/ })); });
         return panel;
@@ -5457,6 +5573,7 @@ describe('MapPage: the seller\'s fields for a price for each one (P4)', () => {
         const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
         const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
         await act(async () => { clicks.forEach((h: any) => h({ latlng: TAP })); });
+        await confirmPin();
     };
     const unit = (panel: HTMLElement) => within(panel).getByDisplayValue('Total') as HTMLSelectElement;
     const typeInto = (el: HTMLElement, value: string) => fireEvent.change(el, { target: { value } });
@@ -5599,5 +5716,150 @@ describe('MapPage: the seller\'s fields for a price for each one (P4)', () => {
         expect(create.mock.calls[0][0]).toMatchObject({ priceType: 'fixed', price_c: 30000 });
         expect(create.mock.calls[0][0]).not.toHaveProperty('unitsLeft');
         expect(create.mock.calls[0][0]).not.toHaveProperty('lot');
+    });
+});
+
+// Web New Post at phone widths (DESIGN-market-small-screens-2612 §5, slice SM4).
+describe('MapPage: New Post is a chooser, then a full-screen form (SM4)', () => {
+    beforeEach(() => {
+        vi.restoreAllMocks();
+        localStorage.clear();
+        mockCreatedMarkers.length = 0;
+        vi.mocked(L.map).mockClear();
+        vi.spyOn(api, 'getMarketplacePosts').mockResolvedValue([]);
+        vi.spyOn(api, 'getEnterpriseStatuses').mockResolvedValue({ enterprises: [] });
+        vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
+        vi.spyOn(api, 'getGroups').mockResolvedValue([]);
+        vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
+        vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
+        window.alert = vi.fn();
+    });
+
+    async function byPlus(onNavigate = vi.fn()) {
+        let view: ReturnType<typeof render> | undefined;
+        await act(async () => { view = render(<MapPage identity={mockIdentity} onNavigate={onNavigate} />); });
+        await act(async () => { fireEvent.click(await view!.findByRole('button', { name: 'New Post' })); });
+        return { view: view!, panel: await view!.findByTestId('map-new-post-panel'), onNavigate };
+    }
+    const press = async (el: HTMLElement) => { await act(async () => { fireEvent.click(el); }); };
+    const type = (panel: HTMLElement, placeholder: string, value: string) =>
+        fireEvent.change(within(panel).getByPlaceholderText(placeholder), { target: { value } });
+    const tapMap = async () => {
+        const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
+        const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
+        await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+    };
+
+    it('preselects nothing: the chooser first, and Cancel puts it away', async () => {
+        const { view, panel } = await byPlus();
+        expect(within(panel).queryByPlaceholderText('What do you need/offer?')).toBeNull();
+        expect(panel.querySelector('[aria-pressed="true"]')).toBeNull();
+        expect(within(panel).queryByTestId('new-post-submit')).toBeNull();
+        await press(within(panel).getByRole('button', { name: 'Cancel' }));
+        expect(view.queryByTestId('map-new-post-panel')).toBeNull();
+    });
+
+    it("lays an Offer out in the phone's order, with Back to the chooser", async () => {
+        const { panel } = await byPlus();
+        await press(within(panel).getByRole('button', { name: '🟢 Offer' }));
+        expect([...panel.querySelectorAll('[data-field]')].map(el => el.getAttribute('data-field')))
+            .toEqual(['title', 'category', 'description', 'photos', 'location', 'price', 'audience']);
+        await press(within(panel).getByRole('button', { name: 'Back' }));
+        expect(within(panel).getByTestId('new-post-type-line-offer')).toBeTruthy();
+    });
+
+    it('the button takes the member to the first thing missing, and posts nothing', async () => {
+        const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true } as any);
+        const { panel } = await byPlus();
+        await press(within(panel).getByRole('button', { name: '🟠 Need' }));
+        await press(within(panel).getByRole('button', { name: 'Add a title' }));
+        expect(document.activeElement).toBe(within(panel).getByPlaceholderText('What do you need/offer?'));
+        type(panel, 'What do you need/offer?', 'A ladder');
+        expect(screen.queryByTestId('new-post-category-sheet')).toBeNull();
+        await press(within(panel).getByRole('button', { name: 'Pick a category' }));
+        const sheet = screen.getByTestId('new-post-category-sheet');
+        expect(sheet.querySelectorAll('[data-category]')).toHaveLength(17);
+        expect(sheet.querySelector('[data-category="all"]')).toBeNull();
+        expect(create).not.toHaveBeenCalled();
+    });
+
+    it('FREE is a price of 0, and a second tap empties the box', async () => {
+        const { panel } = await byPlus();
+        await press(within(panel).getByRole('button', { name: '🟢 Offer' }));
+        const box = within(panel).getByPlaceholderText('Beans') as HTMLInputElement;
+        await press(within(panel).getByRole('button', { name: 'FREE' }));
+        expect(box.value).toBe('0');
+        await press(within(panel).getByRole('button', { name: 'FREE' }));
+        expect(box.value).toBe('');
+    });
+
+    it('Drop a pin is its own step: the form away, Confirm brings it back, Cancel keeps the pin as it was', async () => {
+        const { panel } = await byPlus();
+        await press(within(panel).getByRole('button', { name: '🟢 Offer' }));
+        await press(within(panel).getByRole('button', { name: /Drop a pin/ }));
+        expect(panel).not.toBeVisible();
+        const step = screen.getByTestId('new-post-pin-step');
+        expect(within(step).getByRole('button', { name: 'Confirm' })).toBeDisabled();
+        await tapMap();
+        await press(within(step).getByRole('button', { name: 'Confirm' }));
+        expect(panel).toBeVisible();
+        expect(within(panel).getByText('✓ Location set')).toBeTruthy();
+        await press(within(panel).getByRole('button', { name: /Drop a pin/ }));
+        await press(within(screen.getByTestId('new-post-pin-step')).getByRole('button', { name: 'Cancel' }));
+        expect(within(panel).getByText('✓ Location set')).toBeTruthy();
+    });
+
+    it("brings the node's refusal into view: the button is held below the part that scrolls", async () => {
+        const seen = vi.fn();
+        Element.prototype.scrollIntoView = function (this: Element) { seen(this.getAttribute('data-testid')); };
+        vi.spyOn(api, 'createMarketplacePost').mockRejectedValue(Object.assign(new Error('Muted until Friday'), { status: 403, code: 'moderation_muted' }));
+        const { panel } = await byPlus();
+        await press(within(panel).getByRole('button', { name: '🗳️ Poll' }));
+        fireEvent.change(panel.querySelector('textarea, input:not([type="checkbox"])')!, { target: { value: 'Which day?' } });
+        const boxes = within(panel).getAllByPlaceholderText(/Option/);
+        fireEvent.change(boxes[0], { target: { value: 'Saturday' } });
+        fireEvent.change(boxes[1], { target: { value: 'Sunday' } });
+        await press(within(panel).getByRole('button', { name: '🗳️ Create Poll' }));
+        await waitFor(() => expect(within(panel).getByTestId('post-refusal')).toBeTruthy());
+        expect(seen).toHaveBeenCalledWith('post-refusal');
+        delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView;
+    });
+
+    it('a reload keeps the words typed a moment before it', async () => {
+        const { panel } = await byPlus();
+        await press(within(panel).getByRole('button', { name: '🟢 Offer' }));
+        type(panel, 'What do you need/offer?', 'Lemons');
+        act(() => { window.dispatchEvent(new Event('pagehide')); });
+        expect(localStorage.getItem('beanpool_composer_draft') ?? JSON.stringify(localStorage)).toContain('Lemons');
+    });
+
+    it.each([['lands', true, 'Close new post'], ['fails', false, 'Close new post'], ['lands', true, 'Back']] as const)('left while it is sending, a send that %s opens, asks and loses nothing (%#)', async (_name, lands, way) => {
+        let answer!: () => void;
+        vi.spyOn(api, 'createMarketplacePost').mockImplementation(() => new Promise((resolve, reject) => {
+            answer = () => (lands ? resolve({ success: true, post: { id: 'p1' } } as any) : reject(new Error('offline')));
+        }));
+        const { view, panel, onNavigate } = await byPlus();
+        await press(within(panel).getByRole('button', { name: '🟢 Offer' }));
+        type(panel, 'What do you need/offer?', 'Lemons');
+        pickCategory(panel);
+        type(panel, 'Describe what you need/offer...', 'From my tree');
+        await pickPhoto(panel);
+        await press(within(panel).getByRole('button', { name: /Drop a pin/ }));
+        await tapMap();
+        await confirmPin();
+        type(panel, 'Beans', '2');
+        await press(within(panel).getByRole('button', { name: 'Post Offer' }));
+        await press(within(panel).getByRole('button', { name: way }));
+        expect(view.queryByTestId('map-new-post-panel')).toBeNull();
+        await act(async () => { answer(); });
+        expect(onNavigate).not.toHaveBeenCalled();
+        expect(window.alert).not.toHaveBeenCalled();
+        expect(view.queryByTestId('map-new-post-panel')).toBeNull();
+        // Landed: the post is not offered back. Failed: it is, as it was.
+        await press(view.getByRole('button', { name: 'New Post' }));
+        const again = await view.findByTestId('map-new-post-panel');
+        expect(within(again).queryByDisplayValue('Lemons') === null).toBe(lands);
     });
 });

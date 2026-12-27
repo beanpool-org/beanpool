@@ -46,7 +46,7 @@ import {
     type PendingCommunityRestore,
 } from '../utils/community-recovery';
 import { attestJustCompletedRekey } from '../utils/key-succession';
-import { keepWords } from '../utils/words-kept';
+import { sayWordsKept } from '../utils/words-kept';
 import {
     abandonRekey, askRekey, beginRekey, cleanRekeyCode, endsRekey, finishRekey, isBringBackCode, openBringBack, parseRekeyLink, pollRekey,
     rekeyCommunityUrl, resumeRekey, REKEY_POLL_MS, REKEY_TEXT, RekeyHeldError, type RekeyAnswer, type RekeyDeps, type RekeySlot,
@@ -210,7 +210,7 @@ export default function RekeyCodeScreen() {
      * (engine/rekey-preferences.ts).
      */
     const onFromNewWords = () => {
-        if (wroteThemDown && newKey.current) void keepWords(newKey.current.community, newKey.current.identity);
+        if (wroteThemDown && newKey.current) void sayWordsKept(newKey.current.identity, true, newKey.current.community);
         setPhase('linkAgain');
     };
 

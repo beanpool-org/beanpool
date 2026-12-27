@@ -68,7 +68,8 @@ const textOf = (v: unknown): string | null => (typeof v === 'string' && v.trim()
 export function disputeRulingLine(metadata: unknown): string {
     const meta = metaOf(metadata);
     const name = textOf(meta.resolvedByName);
-    const ruling = own(RULED_BY_NAME, meta.resolution) ? meta.resolution as DisputeRuling : null;
+    // A free deal (amount_c 0) held nothing, so a ruling on it moved no Beans: only who settled it.
+    const ruling = meta.amount_c !== 0 && own(RULED_BY_NAME, meta.resolution) ? meta.resolution as DisputeRuling : null;
     const line = ruling
         ? (name ? t(RULED_BY_NAME[ruling], { name }) : t(RULED_BY_AN_ADMIN[ruling]))
         : (name ? t(RULING_WORDS.unknownByName, { name }) : t(RULING_WORDS.unknownByAnAdmin));
@@ -94,6 +95,8 @@ export function dealChatLine(systemType: string | null | undefined, metadata: un
             if (c === 0) return t(DEAL_WORDS.free);
             return sum ? tn(sum.n, '{n} Bean held in trust.', '{n} Beans held in trust.', sum.values) : t('Beans held in trust.');
         case 'ESCROW_RELEASED': {
+            // A free deal ends with the same line, amount_c 0: nobody was paid. A figure that isn't there is not free.
+            if (c === 0) return t('That deal is done.');
             const provider = textOf(meta.sellerPubkey) ?? textOf(seller);
             if (!!me && provider === me) {
                 return sum ? tn(sum.n, 'Payment of {n} Bean released to you.', 'Payment of {n} Beans released to you.', sum.values) : t('Payment of Beans released to you.');

@@ -976,15 +976,16 @@ describe('status, disconnect, push token, and the check at app open', () => {
         expect(signInReplacedNote('Google')).toBe('This Google account used to protect a different BeanPool account. It protects this one now, and that one has only its 12 words.');
     });
 
-    it('Account Protection\'s spinner waits only in front of the sign-in part: the 12 words never wait behind the vault', () => {
+    it('"Your way back in": the spinner waits only in front of the sign-in part; the 12 words never wait behind the vault', () => {
         const settings = fs.readFileSync(path.resolve(__dirname, '../../app/(tabs)/settings.tsx'), 'utf8');
-        // Was the panel itself inside the spinner's branch. VR0 (Account Protection's ways back) draws one panel in two
-        // places, by build: a build without a vault inside that branch, as before; a build with one after the 12 words,
-        // once the vault has answered. Either way the words come straight after the branch, never inside it.
-        expect(settings).toMatch(/\{protectionLoading \? \([\s\S]*?\{!waysBack && protectionPanel\}\s*<\/>\s*\)\}\s*<>\s*\{\/\* On every phone\./);
-        const words = settings.indexOf('{/* On every phone.');
-        expect(settings.indexOf('{waysBack && !protectionLoading && protectionPanel}')).toBeGreaterThan(words);
-        expect(settings).toMatch(/const waysBack = hasVault\(\);\s*const protectionPanel = \(\s*<KeeperProtectionPanel\s+colors=\{colors\}[\s\S]*?waysBack=\{waysBack\}[\s\S]*?\/>\s*\);/);
+        // One order in every build since AS4 (design §2.2): the 12 words, then the sign-in block, which alone waits.
+        expect(settings).toMatch(/signIn=\{protectionLoading \? \(\s*<ActivityIndicator [\s\S]*?\) : \(\s*<>[\s\S]*?\{protectionPanel\}[\s\S]*?<\/>\s*\)\}/);
+        expect(settings.match(/protectionLoading/g)).toHaveLength(2);
+        expect(settings).toMatch(/const waysBack = hasVault\(\);[\s\S]*?const protectionPanel = \(\s*<KeeperProtectionPanel\s+colors=\{colors\}[\s\S]*?waysBack=\{waysBack\}[\s\S]*?\/>\s*\);/);
+        const screen = fs.readFileSync(path.resolve(__dirname, '../../components/settings/WayBackScreen.tsx'), 'utf8');
+        expect(screen.indexOf('testID="way-back-words"')).toBeGreaterThan(-1);
+        expect(screen.indexOf('{signIn}')).toBeGreaterThan(screen.indexOf('testID="way-back-words"'));
+        expect(screen.slice(screen.indexOf('testID="way-back-words"'), screen.indexOf('testID="way-back-sign-in"'))).not.toMatch(/signIn\b|Loading/);
     });
 
     it('a Stop or "Yes, it\'s me" that came too late gets a final answer in the app\'s words, never "try again later"', async () => {

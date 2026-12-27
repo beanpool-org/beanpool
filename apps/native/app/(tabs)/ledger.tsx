@@ -40,7 +40,7 @@ import { useTheme, useStyles } from '../ThemeContext';
 import { palette, type AppColors } from '../../constants/colors';
 import {
     HOW_BEANS_WORDS, PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, memberLevel, monthlyCirculation, beans,
-    t, tn, word, formatDate, formatNumber, formatHundredths, parseHundredths, amountRefusalWords, isAmbiguousAmount, 
+    t, tn, formatDate, formatNumber, formatHundredths, parseHundredths, amountRefusalWords, isAmbiguousAmount, 
     ledgerBudget, formatHistoryLine, VOUCH_PRESET_WORDS, creditStandingCard, sentLine, walletListView, walletBalanceView, walletFigure, isHundredths, walletSendGate, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf, ledgerRowName, ledgerPeerName, ledgerNoteListing,
     beansAmount, LEVEL_WORDS, LEVEL_NAME_WORDS, levelPlaceLine, trustPointsLine, trustPointsToGoLine, levelAboutLine, toReachLine, trustGrowsLine, moreToTradeLine, badgeWasGiven,
     WALLET_WORDS, monthlyFeeLine, highBalanceLine, helpTimeWords, sendButtonWords, getsWords,

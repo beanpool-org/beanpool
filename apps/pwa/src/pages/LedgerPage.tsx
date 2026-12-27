@@ -41,7 +41,7 @@ import { creditLineCard, knownFrozenPartNote, frozenDebitLine, KNOWN_FROZEN } fr
 import { beansAmount, LEVEL_WORDS, LEVEL_NAME_WORDS, levelPlaceLine, trustPointsLine, trustPointsToGoLine, levelAboutLine, toReachLine, trustGrowsLine, moreToTradeLine, badgeWasGiven, WALLET_WORDS, monthlyFeeLine, highBalanceLine, helpTimeWords, sendButtonWords, getsWords } from '@beanpool/core';
 import { LocalCommunityAction, LocalCommunityStrip, type LocalCommunityWays } from '../components/LocalCommunityMark';
 import { SampleHeader, sampleLedger, type LedgerRowView } from '../components/ShowcasePreviews';
-import { t, tn, word, monthlyCirculation, formatDate, formatNumber, formatHundredths, HOW_BEANS_WORDS, amountRefusalWords, isAmbiguousAmount, parseHundredths, enterpriseSendRecipient, sentLine, walletListView, walletBalanceView, walletFigure, walletSendGate, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf, HOLD_WORDS, giftInOffer, offerAfterGift, transferInRows } from '@beanpool/core';
+import { t, tn, monthlyCirculation, formatDate, formatNumber, formatHundredths, HOW_BEANS_WORDS, amountRefusalWords, isAmbiguousAmount, parseHundredths, enterpriseSendRecipient, sentLine, walletListView, walletBalanceView, walletFigure, walletSendGate, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf, HOLD_WORDS, giftInOffer, offerAfterGift, transferInRows } from '@beanpool/core';
 import { useReadsOwn, useCommunityInfo, useReaderFeatures, resetReaderFeaturesOnce } from '../lib/features';
 import { getCreditGiftOffer, giveCreditLine, type CreditGiftOffer } from '../lib/credit-gift';
 import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
@@ -611,7 +611,6 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
 
     // Whole hundredths of a Bean, every one (the node's `*_c` fields); written through formatHundredths.
     const balance = balanceInfo?.balance_c ?? 0;
-    const floor = balanceInfo?.floor_c ?? 0;              // earned credit LIMIT (how deep you could go)
     const earned = balanceInfo?.earnedCredit_c ?? 0;     // from the saturating value curve
     // The level and the trust figure behind it, from one source (memberLevel, @beanpool/core): the node's tier name and
     // its tierCredit, the credit that tier is read from (what they did, never the known grant), so the badge above and the

@@ -18,7 +18,7 @@ export * from './recovery-split.js';
 export * from './two-layer-split.js';
 export * from './keeper-crypto.js';
 export * from './copy-communities.js';
-// Which sign-ins Account Protection offers to Refresh, so a restore finds the account from them (recovery S4), both apps.
+// Which sign-ins Your way back in offers to Refresh, so a restore finds the account from them (recovery S4), both apps.
 export * from './sign-in-refresh.js';
 export * from './names-list-crypto.js';
 export * from './names-list-trust.js';
@@ -315,3 +315,5 @@ export * from './photos-that-fit.js';
 export * from './sign-out-sheet.js';
 // Deleting your account: the one screen, its words, the typed check, and what the community's answer means, both apps (slice AS3).
 export * from './delete-account.js';
+// "Your way back in" in Settings: its row's state line and its screen's words, and the My key code row, both apps.
+export * from './way-back-screen.js';

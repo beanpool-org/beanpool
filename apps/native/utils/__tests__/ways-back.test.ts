@@ -47,10 +47,11 @@ import { vaultCopyKnowledge, vaultCopyKnown } from '../vault';
 import { retryCommunityRemovals, vaultMoveOffer } from '../vault-move';
 import { communityRefFor } from '../community-recovery';
 import {
-    beforeRemoving, everyoneAnswered, knownCopies, listWaysBack, noteWordsWrittenDown, otherHalfMissing, removeAdminsCopyFrom, removeCommunityCopyFrom,
+    beforeRemoving, everyoneAnswered, knownCopies, listWaysBack, otherHalfMissing, removeAdminsCopyFrom, removeCommunityCopyFrom,
     removeEverything, removeEverythingAsksVault, removeVaultCopy, strayVaultHalves, unopenableAdminsCopies, unplacedVaultHalves, vaultCopiesBySignIn, vaultHalfOf, wordsOnly, wordsWrittenDown,
     type CommunityPart, type WaysBack,
 } from '../ways-back';
+import { sayWordsKept } from '../words-kept';
 import { FakeVault, OTHER_KEY, VAULT, noVault, useVault, type SentRequest } from './fake-vault';
 import { boundSignatureValid } from './server-signature-check';
 
@@ -1164,9 +1165,9 @@ describe('the last way back: the 12 words are asked about first, and only then',
         await startOneWayBack(kim.publicKey, GLOBAL);
         await finishOneWayBack(kim.publicKey, 'checked');
         expect(await wordsWrittenDown(kim.publicKey)).toBe(true);
-        await noteWordsWrittenDown(kim.publicKey, false);
+        await sayWordsKept(kim, false);
         expect(await wordsWrittenDown(kim.publicKey)).toBe(false);
-        await noteWordsWrittenDown(kim.publicKey, true);
+        await sayWordsKept(kim, true);
         expect(await wordsWrittenDown(kim.publicKey)).toBe(true);
         expect(await wordsWrittenDown(OTHER_KEY)).toBe(false);
     });

@@ -63,7 +63,7 @@ const ADMINS_HALF_TOO =
  * The screen where every copy the vault keeps has its own Remove, from any community (review of #3369 at bde83114):
  * vault-copy-remove-paths.test.ts holds each step to the screen's own word.
  */
-const REMOVE_PATH = 'Settings → Account Protection → Where your account can be brought back from → Remove';
+const REMOVE_PATH = 'Settings → Your way back in → Where your account can be brought back from → Remove';
 
 interface Net {
     vault: FakeVault;

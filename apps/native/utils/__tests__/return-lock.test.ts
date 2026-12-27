@@ -6,7 +6,7 @@
  * open: Android 8-10's PIN screen backgrounds it, iOS's passcode prompt makes it inactive. The return lock read that as
  * the member leaving, so a prompt that took 15 seconds or more (five wrong PINs on Android bring a 30-second wait) was
  * followed, the moment it closed, by a second prompt. Any prompt did it: App Lock's own, the launch lock's, Unlock App's,
- * every "behind the phone lock" door (View Recovery Phrase, pairing a computer, linking a sign-in, taking the account
+ * every "behind the phone lock" door (Show my 12 words, pairing a computer, linking a sign-in, taking the account
  * off the phone), and the fail-closed gate in front of Manage community, sign in on a computer and take over with this
  * phone (requireDeviceUnlock).
  *
@@ -161,7 +161,7 @@ async function phoneWithAppLock(unlockReason?: () => string) {
             setLocked(true);
             void ReturnLock.unlockWithPhoneLock('Unlock BeanPool').then(ok => { if (ok) setLocked(false); });
         },
-        /** Settings' View Recovery Phrase. */
+        /** Settings' Show my 12 words. */
         viewRecoveryPhrase() {
             return readWordsBehindLock(ACCOUNT, VIEW_RECOVERY_PHRASE);
         },
@@ -210,7 +210,7 @@ const OPENERS = {
         phone.unlockApp();
         await flush();
     },
-    "Settings' View Recovery Phrase": async (phone: Phone) => {
+    "Settings' Show my 12 words": async (phone: Phone) => {
         void phone.viewRecoveryPhrase();
         await flush();
         expect(phone.reasons()).toEqual([VIEW_RECOVERY_PHRASE]);
@@ -225,7 +225,7 @@ const OPENERS = {
 const LOCKED_BY_OPENER: Record<keyof typeof OPENERS, boolean> = {
     "App Lock's own prompt, after a real leave of a minute": true,
     'the Unlock App button (and the launch lock, which asks the same way)': true,
-    "Settings' View Recovery Phrase": false,
+    "Settings' Show my 12 words": false,
     'Manage community, sign in on a computer or take over with this phone (requireDeviceUnlock)': false,
 };
 const SHAPES = [
@@ -355,21 +355,21 @@ describe('a short prompt that is cancelled changes nothing, as before', () => {
     describe.each(SHAPES)('%s', (_shape, leave) => {
         it.each(ORDERS)('when %s', async (_order, order) => {
             const phone = await phoneWithAppLock();
-            await OPENERS["Settings' View Recovery Phrase"](phone);
+            await OPENERS["Settings' Show my 12 words"](phone);
 
             const { lockedBeforeAnswer } = await slowPrompt(phone, leave, order, 5 * SEC, false);
 
             // Under 15 seconds: no lock screen while the answer is awaited either.
             if (order === 'active first') expect(lockedBeforeAnswer).toBe(false);
             expect(phone.prompts()).toBe(1);
-            expect(phone.locked()).toBe(LOCKED_BY_OPENER["Settings' View Recovery Phrase"]);
+            expect(phone.locked()).toBe(LOCKED_BY_OPENER["Settings' Show my 12 words"]);
         });
     });
 });
 
 describe('back after 20 seconds while the prompt is still open: the lock screen until the answer, never the app', () => {
     const UNLOCKED_OPENERS = [
-        "Settings' View Recovery Phrase",
+        "Settings' Show my 12 words",
         'Manage community, sign in on a computer or take over with this phone (requireDeviceUnlock)',
     ] as const;
     describe.each(UNLOCKED_OPENERS)('%s', (opener) => {
@@ -774,7 +774,7 @@ describe('a pass given before a long absence but delivered after it: one prompt 
     // the return lock's own takedown opened the app with the pass from over an hour ago.
     const HELD_OPENERS = {
         'the Unlock App button': (phone: Phone) => { phone.unlockApp(); },
-        "Settings' View Recovery Phrase": (phone: Phone) => { void phone.viewRecoveryPhrase(); },
+        "Settings' Show my 12 words": (phone: Phone) => { void phone.viewRecoveryPhrase(); },
     };
     describe.each(Object.keys(HELD_OPENERS) as Array<keyof typeof HELD_OPENERS>)('a pass held across a locked return, the prompt from %s', (opener) => {
         describe.each(SHAPES)('%s', (_shape, leave) => {
@@ -813,7 +813,7 @@ describe("an 'active' with no leave seen while a prompt is open: the lock screen
     it.each([
         [true, 'the app, with one prompt', false],
         [false, 'the lock screen stays, with one prompt', true],
-    ] as const)("View Recovery Phrase's prompt, answered (passed: %s): %s", async (passes, _outcome, lockedAfter) => {
+    ] as const)("Show my 12 words' prompt, answered (passed: %s): %s", async (passes, _outcome, lockedAfter) => {
         const phone = await phoneWithAppLock();
         void phone.viewRecoveryPhrase();
         await flush();

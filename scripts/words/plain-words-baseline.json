@@ -107,7 +107,6 @@
         "You need to connect to a BeanPool community before posting. Go to Settings → Advanced to add a node.",
         "You're an admin · opens the node's settings, signed in as you",
         "You're an owner · opens the node's settings, signed in as you",
-        "Your 12 words are your primary key to your account. Write them down safely. Without them or a connected sign-in provider, restoring your account requires operator-assisted re-enrolment by your node administrator.",
         "Your node did not send a sign-in nonce.",
         "Your node does not accept {provider} sign-in.",
         "Your node would not start a sign-in ({status}): {reason}",
@@ -273,9 +272,7 @@
     "seed": {
       "phone": [
         "Decrypted recovery seed has invalid length.",
-        "TYPE '{word}' TO VIEW SEED",
         "This invite code has already been redeemed. If you are setting up on a new device, would you like to recover your account using your seed phrase?",
-        "View your 12-word backup seed",
         "🔑 Recover an existing account with seed phrase →"
       ],
       "web": [
@@ -285,20 +282,9 @@
     "recovery phrase": {
       "phone": [
         "BeanPool asks for Face ID before sensitive steps, such as opening your community's admin settings or showing your recovery phrase.",
-        "Can't find them? If this phone still has them, Settings → View Recovery Phrase shows them.",
         "Confirm your security to view your recovery phrase.",
         "Confirm your security to view {name}'s recovery phrase.",
-        "No pen handy? Carry on — you can come back to these any time under Settings → Recovery Phrase.",
-        "Saved. Settings → View Recovery Phrase shows your 12 words on this phone now.",
-        "Show Recovery Phrase",
-        "They couldn't be saved on this phone. Nothing has changed. Settings → View Recovery Phrase lets you add them.",
-        "This phone has no copy of your 12 words. Save them here and Settings → View Recovery Phrase shows them.",
-        "Type your 12-word recovery phrase",
-        "Type {word} to view recovery phrase",
-        "View Recovery Phrase",
-        "Your 12 words are on this phone again, and Show Recovery Phrase works. A sign-in you connected before still brings back your account without them. To include them, tap Connect again next to it under Account Protection.",
-        "Your 12-word recovery phrase allows you to restore your identity on any device. Anyone with these words can control your account.",
-        "🔑 Recovery Phrase"
+        "Type your 12-word recovery phrase"
       ],
       "web": [
         "Can't find them? If this browser still has them, View Recovery Phrase (below) shows them.",
@@ -314,25 +300,17 @@
     },
     "recovery words": {
       "phone": [
-        "Copy 12 recovery words to clipboard",
         "Enter your 12 recovery words.",
-        "Error reading recovery words",
-        "Hide 12 recovery words",
-        "No recovery words found",
         "Not on the list of recovery words",
         "One or more of those words isn't a valid recovery word. Check your spelling — they're all lowercase, single words.",
         "Paste 12 recovery words",
         "Please enter all 12 recovery words.",
         "Recovery word {n}",
-        "Recovery words copied to clipboard",
         "Saves recovery words to this device",
-        "Show My 12 Recovery Words",
         "The only way to get {name} back afterwards is with its own 12 recovery words. Save them now, before you continue:",
         "Word {n} is not on the list of recovery words. Check the spelling.",
         "Words {numbers} are not on the list of recovery words. Check the spelling.",
-        "Your 12 recovery words can restore your account on any device. Keep them private and never share them with anyone.",
-        "Your account isn't lost — bring it to this device with your social sign-in or 12 recovery words.",
-        "🔑 12 Recovery Words"
+        "Your account isn't lost — bring it to this device with your social sign-in or 12 recovery words."
       ],
       "web": [
         "Enter your 12 recovery words.",
@@ -406,26 +384,9 @@
         "If your local profile data is mismatched or out of sync with the node's server (e.g. if the node was completely wiped or reinstalled), you can wipe this community's local database cache and start fresh. Your master key and other saved communities are safe."
       ]
     },
-    "primary key": {
-      "phone": [
-        "Your 12 words are your primary key to your account. Write them down safely. Without them or a connected sign-in provider, restoring your account requires operator-assisted re-enrolment by your node administrator."
-      ]
-    },
-    "recovery provider": {
-      "phone": [
-        "Sign-In Recovery Providers (1-of-N)",
-        "{provider} connected as a recovery provider"
-      ]
-    },
-    "sign-in provider": {
-      "phone": [
-        "Your 12 words are your primary key to your account. Write them down safely. Without them or a connected sign-in provider, restoring your account requires operator-assisted re-enrolment by your node administrator."
-      ]
-    },
     "re-enrolment": {
       "phone": [
-        "Submits code to community node to re-enroll this device",
-        "Your 12 words are your primary key to your account. Write them down safely. Without them or a connected sign-in provider, restoring your account requires operator-assisted re-enrolment by your node administrator."
+        "Submits code to community node to re-enroll this device"
       ]
     },
     "nonce": {

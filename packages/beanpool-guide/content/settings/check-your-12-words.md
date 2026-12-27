@@ -30,9 +30,9 @@ It shows a card at the top of the Market (in the web app, at the top of every sc
 
 If they are right, the app says **These are the right words**. If not: **These aren't the words for this account.** It doesn't say which word is wrong, so check the paper and type them all again.
 
-On a phone with no copy of your 12 words (one restored with a sign-in account), right words also bring **Save them on this phone**. Tap it and **View Recovery Phrase** shows them from then on. It is the same check and the same save as **Add your 12 words to this phone** (see "Your 12 words").
+On a phone with no copy of your 12 words (one restored with a sign-in account), right words also bring **Save them on this phone**. Tap it and **Your way back in** shows them from then on. It is the same check and the same save as **Add your 12 words to this phone** (see "Your 12 words").
 
-Can't find them? If this phone still has them, **Settings**, then **View Recovery Phrase**, shows them. Write them down again, then check. On a phone with no copy, the app says so: when you find them, check them here, then save them.
+Can't find them? If this phone still has them, **Settings**, then **Your way back in**, shows them. Write them down again, then check. On a phone with no copy, the app says so: when you find them, check them here, then save them.
 
 ## What is sent, and what is not
 

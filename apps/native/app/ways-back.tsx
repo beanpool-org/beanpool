@@ -1,5 +1,5 @@
 /**
- * Settings → Account Protection → "Where your account can be brought back from" (vault rethink VR1,
+ * Settings → "Your way back in" → "Where your account can be brought back from" (vault rethink VR1,
  * DESIGN-vault-rethink-fable.md §5.1). Lists every place a copy of this account's key is kept, as far as this phone can
  * ask (utils/ways-back.ts), with since when, Remove beside each copy and Remove everything under them; drawn by
  * components/WaysBackList.tsx.
@@ -32,9 +32,11 @@ import { SSO_PROVIDER_NAMES } from '../utils/sso-providers';
 import { anchorUrl } from '../utils/node-post';
 import { copiesAtFor } from '../utils/copies-rule';
 import {
-    beforeRemoving, listWaysBack, noteWordsWrittenDown, removeAdminsCopyFrom, removeCommunityCopyFrom, removeEverything, removeEverythingAsksVault, removeVaultCopy, removeVaultHalf,
-    sameCommunity, vaultHalfOf, wordsWrittenDown, type BeforeRemoving, type CopyAt, type EverythingRemoved, type Removal, type WaysBack,
+    beforeRemoving, listWaysBack, removeAdminsCopyFrom, removeCommunityCopyFrom, removeEverything, removeEverythingAsksVault, removeVaultCopy, removeVaultHalf,
+    sameCommunity, vaultHalfOf, type BeforeRemoving, type CopyAt, type EverythingRemoved, type Removal, type WaysBack,
 } from '../utils/ways-back';
+import { sayWordsKept } from '../utils/words-kept';
+import { accountSaidKept, readSaidKept } from '../utils/way-back-answer';
 
 export { ErrorBoundary };
 
@@ -104,12 +106,13 @@ export default function WaysBackScreen() {
     const load = useCallback(async () => {
         if (!identity?.privateKey) return;
         const mine = ++turn.current;
-        const [found, said, here] = await Promise.all([
-            listWaysBack(identity), wordsWrittenDown(identity.publicKey), anchorUrl().then(copiesAtFor).catch(() => null),
-        ]);
+        const [found, here, account] = await Promise.all([listWaysBack(identity), anchorUrl().then(copiesAtFor).catch(() => null), accountSaidKept(identity)]);
+        // Settings' own answer. The phone's part is read last: the tick can be tapped while the keepers are asked, and a word
+        // read before the tap would undo it.
+        const said = await readSaidKept(identity, account);
         if (mine !== turn.current) return;
         setWays(found);
-        setWrittenDown(said);
+        setWrittenDown(said === true);
         setNoCopiesHere(here === 'none');
     }, [identity]);
 
@@ -253,7 +256,7 @@ export default function WaysBackScreen() {
 
     const onWrittenDown = (yes: boolean) => {
         setWrittenDown(yes);
-        if (identity) void noteWordsWrittenDown(identity.publicKey, yes);
+        if (identity) void sayWordsKept(identity, yes);
     };
 
     return (

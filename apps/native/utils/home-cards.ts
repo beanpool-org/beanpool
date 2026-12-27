@@ -41,6 +41,7 @@ import { communityOrigin } from './community-origin';
 import { TIER_WORDS } from './trust-tier';
 import { toolHomeCardIds } from '../tools/index';
 import type { ShopHomeCard } from './shop';
+import type { HeardAtHome, WayBackAnswer } from './way-back-answer';
 import type { PhotoFocus } from '@beanpool/core';
 import { eventHomeWhen } from './events';
 import {
@@ -1023,6 +1024,8 @@ export interface HomeDrawContext {
      * steps drops its "Post your first Offer" line meanwhile, so Home asks once (DESIGN-credit-unlock-offer-fable.md §2.5).
      */
     giftUp?: boolean;
+    /** What the one answer says of the way back (utils/way-back-answer.ts), over this community's own word; absent: not read yet. */
+    wayBack?: Pick<WayBackAnswer, 'kind' | 'saidKept'> | null;
 }
 
 /** The starter set as a Home never saved (DESIGN-getting-started-fable.md §1). */
@@ -1194,13 +1197,15 @@ export function probationSentence(p: HomeProbation | null | undefined): string |
  * (`me.joinedAt`, as the 30-day pin reads it; the node fills it and `steps.joinedAt` from the same row).
  */
 export function firstSteps(
-    answer: HomeAnswer, ctx: Pick<HomeDrawContext, 'interests' | 'role' | 'knocked' | 'now' | 'notify' | 'giftUp'>,
+    answer: HomeAnswer, ctx: Pick<HomeDrawContext, 'interests' | 'role' | 'knocked' | 'now' | 'notify' | 'giftUp' | 'wayBack'>,
 ): { lines: StepLine[]; left: StepLine[]; count: string; note: string | null; show: boolean } {
     const sent = answer.cards.steps;
     if (!sent) return { lines: [], left: [], count: '', note: null, show: false };
-    // "Keep your 12 words safe" is ticked by the account's say-so as the card is ({@link wordsKeptOn}); a sign-in's copy
-    // linked here (`words` null) stays no line.
-    const s = sent.words === false && wordsKeptOn(answer) ? { ...sent, words: true } : sent;
+    // "Keep your 12 words safe" is ticked by the member's word as the card is: the newest on this phone, a tick taken back
+    // included, else the account's ({@link wordsKeptOn}). A sign-in's copy that brings the account back is no line, wherever
+    // it is kept, as the node itself says of one linked here (`words` null).
+    const said = ctx.wayBack?.saidKept ?? wordsKeptOn(answer);
+    const s = typeof sent.words === 'boolean' ? { ...sent, words: !said && ctx.wayBack?.kind === 'kept' ? null : said } : sent;
     const global = answer.profile === 'global';
     const all = global
         ? globalStepLines(s, answer.cards.find, !!ctx.knocked, ctx.notify)
@@ -1381,6 +1386,16 @@ export function safetyWord(answer: HomeAnswer, asked: readonly string[]): { word
  */
 export function wordsKeptOn(answer: Pick<HomeAnswer, 'me' | 'cards'>): boolean {
     return answer.me?.wordsKept === true || answer.cards.steps?.words === true;
+}
+
+/** What an answer of the member's own says of their way back at that community, for the one answer (utils/way-back-answer.ts): null where it doesn't say. */
+export function heardAtHome(url: string, answer: Pick<HomeAnswer, 'me' | 'cards'>): HeardAtHome {
+    const { wayBack, wordsKept } = answer.me ?? {};
+    return {
+        url,
+        saidKept: !answer.me ? null : wordsKeptOn(answer) ? true : wordsKept === false ? false : null,
+        signIn: wayBack === 'covered' ? true : wayBack === 'words' ? false : null,
+    };
 }
 
 // ── Needs you: the phone's own lines, and the node's ──────────────────────────────────────────────────────────────

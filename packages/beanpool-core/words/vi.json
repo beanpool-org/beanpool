@@ -4024,6 +4024,7 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "other": "Đang giải thể (còn {n} ngày)"
   },
+  "My key code": "Mã khóa của tôi",
   "✓ Sent {amount} to {name}": "✓ Đã gửi {amount} cho {name}",
   "✓ Sent {amount}": "✓ Đã gửi {amount}",
   "Mark as done": "Đánh dấu đã xong",

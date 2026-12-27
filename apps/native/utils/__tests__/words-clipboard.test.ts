@@ -189,9 +189,10 @@ describe('every Copy of the words', () => {
         expect(welcome.match(/copyWordsForAMinute\(/g)?.length).toBe(1);
         const join = welcome.slice(welcome.indexOf("if (mode === 'seedBackup' && pendingIdentity)"), welcome.indexOf("if (mode === 'ownerCard' && pendingIdentity)"));
         expect(join).not.toContain('copyWordsForAMinute');
-        expect(settings.match(/copyWordsForAMinute\(/g)?.length).toBe(2);
+        // One in Settings: "Your way back in"'s (two until AS4, when View Recovery Phrase went).
+        expect(settings.match(/copyWordsForAMinute\(/g)?.length).toBe(1);
         for (const src of [welcome, settings]) {
-            expect(src).not.toMatch(/Clipboard\.setStringAsync\((words|mnemonicWords|seedWords|pendingWords|outgoingWords)/);
+            expect(src).not.toMatch(/Clipboard\.setStringAsync\((words|shownWords|pendingWords|outgoingWords)/);
         }
     });
 
@@ -200,7 +201,7 @@ describe('every Copy of the words', () => {
         expect(COPY_CLEARS_LINE).toBe('The copy clears from your clipboard after a minute. If you leave BeanPool first, it clears when you come back.');
         // The replace screen's; the join's way back has no Copy, so no line about one (onboarding S4).
         expect(read('app/welcome.tsx').match(/<CopyClearsNote /g)?.length).toBe(1);
-        expect(read('app/(tabs)/settings.tsx').match(/<CopyClearsNote /g)?.length).toBe(2);
+        expect(read('components/settings/WayBackScreen.tsx').match(/<CopyClearsNote /g)?.length).toBe(1);
     });
 
     it('keeps no timer of its own on a screen that could cancel it', () => {

@@ -10,38 +10,43 @@
 import type { ChatSide } from '@beanpool/core';
 import type { TalkView } from './talk-views';
 
-/** Settings' pages (app/(tabs)/settings.tsx `mode`): 'menu' is the list, each other one a page opened from it. */
+/**
+ * Settings' pages (app/(tabs)/settings.tsx `mode`): 'menu' is the list, each other one a page opened from it. 'protection' is
+ * "Your way back in"; 'addWords', the form for a phone with no copy of the 12 words, is opened from there.
+ */
 export type SettingsMode =
-    | 'menu' | 'profile' | 'seed' | 'advanced' | 'signOut' | 'delete' | 'notifications' | 'diagnostics' | 'protection' | 'chatMemory' | 'copyProfile';
+    | 'menu' | 'profile' | 'advanced' | 'signOut' | 'delete' | 'notifications' | 'diagnostics' | 'protection' | 'addWords' | 'keyCode' | 'chatMemory' | 'copyProfile';
 
 /**
  * The way out that is open (settings.tsx `signOutStep`): none, the sign-out sheet, the question behind its quiet link, or
- * the delete page. It stays open under a page opened from it (the 12 words, a sign-in), so Back from there comes back to it.
+ * the delete page. It stays open under "Your way back in" opened from it (the 12 words, a sign-in), so Back from there comes back to it.
  */
 export type SignOutStep = 'closed' | 'sheet' | 'question' | 'delete';
 
 export type SettingsPlace = { mode: SettingsMode; signOutStep: SignOutStep };
 
 /**
- * One step back inside Settings, as its buttons go: the question to the sheet, the sheet and the delete page to the list, a
- * page opened from either to it, any other page ("← Back", "Cancel", "← Back to Settings") to the list. The list itself: null.
+ * One step back inside Settings, as its buttons go: the add-words form to "Your way back in", the question to the sheet, the
+ * sheet and the delete page to the list, a page opened from either to it, any other page ("← Back", "Cancel", "← Back to
+ * Settings") to the list. The list itself: null.
  */
 export function settingsBack({ mode, signOutStep }: SettingsPlace): SettingsPlace | null {
     if (mode === 'menu') return null;
+    if (mode === 'addWords') return { mode: 'protection', signOutStep };
     if (signOutStep === 'delete') {
-        return mode === 'seed' || mode === 'protection' ? { mode: 'delete', signOutStep: 'delete' } : { mode: 'menu', signOutStep: 'closed' };
+        return mode === 'protection' ? { mode: 'delete', signOutStep: 'delete' } : { mode: 'menu', signOutStep: 'closed' };
     }
     const toSheet = mode === 'signOut' ? signOutStep === 'question' : signOutStep !== 'closed';
     return toSheet ? { mode: 'signOut', signOutStep: 'sheet' } : { mode: 'menu', signOutStep: 'closed' };
 }
 
 /**
- * The step once `mode` shows: kept on the sheet's or the delete page's own page and on the two they open (the 12 words, a
- * sign-in), closed by any other. The profile card is drawn above every page, so its Edit or photo leaves the sheet without
+ * The step once `mode` shows: kept on the sheet's or the delete page's own page and on "Your way back in", which both open,
+ * with its add-words form; closed by any other. The profile card is drawn above every page, so its Edit or photo leaves the sheet without
  * its Cancel: left open, Back from the next page went to the sheet and not to the list (deciding review of #3499).
  */
 export function signOutStepOn(mode: SettingsMode, step: SignOutStep): SignOutStep {
-    if (mode === 'seed' || mode === 'protection') return step;
+    if (mode === 'protection' || mode === 'addWords') return step;
     if (mode === 'delete') return step === 'delete' ? step : 'closed';
     return mode === 'signOut' && step !== 'delete' ? step : 'closed';
 }

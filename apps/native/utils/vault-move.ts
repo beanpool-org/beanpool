@@ -104,16 +104,31 @@ export interface CommunityCopyStatus {
 }
 
 /**
+ * A community's 403 that says this key has no account there now: deleted or removed, replaced by a new key, or only a visitor
+ * (apps/server https-server.ts, the signature gate). No copy there brings the account back while it says so, a removed
+ * member's kept one included. The one exception: a re-key still waiting answers `key_invalidated` too, and its copies work
+ * again if it is called off; the phone can't tell the two apart, so it says "nothing" there meanwhile, the safe side.
+ */
+const NO_ACCOUNT_THERE: ReadonlySet<string> = new Set(['account_closed', 'key_invalidated', 'not_a_member']);
+
+/**
  * The community's own answer about this key's copies, or null when it gave none in time: no answer, a refusal (not a
  * member there, a server that can't open its copies), or one that isn't a status. Null is "couldn't ask", never "none".
+ *
+ * `noAccountIsNone`: a refusal that says the key has no account there ({@link NO_ACCOUNT_THERE}) is an answer, no copies of use,
+ * for the one asking only whether something is kept (utils/way-back-answer.ts). Every other refusal stays null.
  */
-export async function communityCopyStatus(identity: BeanPoolIdentity, url: string): Promise<CommunityCopyStatus | null> {
+export async function communityCopyStatus(identity: BeanPoolIdentity, url: string, options: { noAccountIsNone?: boolean } = {}): Promise<CommunityCopyStatus | null> {
     try {
         const controller = new AbortController();
         const res = await within(signedPost(url, '/api/recovery/shares/status', {}, identity, controller.signal), COMMUNITY_TIMEOUT_MS);
         if (!res) {
             controller.abort();
             return null;
+        }
+        if (options.noAccountIsNone && res.status === 403) {
+            const refusal = await within(res.json().catch(() => null), COMMUNITY_TIMEOUT_MS) as { code?: unknown } | null;
+            return typeof refusal?.code === 'string' && NO_ACCOUNT_THERE.has(refusal.code) ? { providers: [], generation: null } : null;
         }
         if (!res.ok) return null;
         const body = await within(res.json().catch(() => null), COMMUNITY_TIMEOUT_MS) as {
@@ -204,7 +219,7 @@ export async function removeAdminsCopy(identity: BeanPoolIdentity, url: string):
  * copies from BeanPool's key vault to itself, and this phone knows the vault keeps a sign-in's copy for the account, the
  * only kind the move card moves ({@link vaultMoveOffer} reads the sign-ins in `vaultStatus().providers`). The half the vault
  * keeps for a community's admins is no sign-in's copy (utils/vault.ts `vaultSignInCopyKnown`): offered Move mine for it,
- * the member found nothing to move in Account Protection (review of #3330, round 2).
+ * the member found nothing to move in "Your way back in" (review of #3330, round 2).
  */
 export async function moveMineOffered(publicKey: string, change: { from: string; to: string }): Promise<boolean> {
     return change.to === 'community' && change.from === 'vault' && await vaultSignInCopyKnown(publicKey);

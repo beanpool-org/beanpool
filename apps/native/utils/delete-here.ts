@@ -237,19 +237,19 @@ export function vaultCopyGoesLine(signInCopyKnown: boolean): string {
 
 /**
  * Where each copy BeanPool's key vault keeps of the key has its own Remove after Delete Anyway, from whichever community has
- * the member then (review of #3369 at bde83114): Account Protection's "Where your account can be brought back from"
+ * the member then (review of #3369 at bde83114): "Your way back in"'s "Where your account can be brought back from"
  * (app/ways-back.tsx). Its list asks the vault whatever that community's rule, and gives a sign-in's copy, a half for a
  * saved community's admins and a stray half each a Remove (components/WaysBackList.tsx, utils/ways-back-state.ts
  * `strayVaultHalves`). After Delete Anyway the community that held the other half has purged it, so the vault's half is
  * stray. Never:
- * - Account Protection's own Remove: CommunityAdminsRow's, for the copy of the community the phone is on now only.
- * - Account Protection's Disconnect: the vault's copies only where that community's rule is the vault's. One that keeps
+ * - "Your way back in"'s own Remove: CommunityAdminsRow's, for the copy of the community the phone is on now only.
+ * - "Your way back in"'s Disconnect: the vault's copies only where that community's rule is the vault's. One that keeps
  *   copies itself lists its own there, and one that keeps none offers none (app/(tabs)/settings.tsx fetchProtectionStatus).
- * Each step is the screen's own word: the header's Settings, Settings' Account Protection row, the row that opens the list
+ * Each step is the screen's own word: the header's Settings, Settings' "Your way back in" row, the row that opens the list
  * (WAYS_BACK_LINES.title) and the button on each copy (WAYS_BACK_LINES.remove). vault-copy-remove-paths.test.ts holds them
  * to it, in English and in every catalog.
  */
-export const VAULT_COPIES_REMOVE_PATH = 'Settings → Account Protection → Where your account can be brought back from → Remove';
+export const VAULT_COPIES_REMOVE_PATH = 'Settings → Your way back in → Where your account can be brought back from → Remove';
 
 /**
  * After {@link vaultCopyStaysLine}'s words for a sign-in's copy, or for a copy the phone doesn't know of: the vault removed

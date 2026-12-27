@@ -612,7 +612,7 @@ describe('the join wizard in the pseudo-locale: every sentence through t(), at 3
         check('A way back, two tiles');
 
         await press('Write down 12 words', 'xx');
-        expect(host!.textContent).toContain(pseudoLocalise('No pen handy? Carry on — you can come back to these any time under Settings → Recovery Phrase.'));
+        expect(host!.textContent).toContain(pseudoLocalise('No pen handy? Carry on — you can come back to these any time under Settings → Your way back in.'));
         // The 12 words as written: never looked up. Each cell's spoken name places the word in the sentence.
         for (const [i, w] of WORDS.entries()) expect(all('[aria-label]').map((e) => e.getAttribute('aria-label'))).toContain(pseudoLocalise('Word {n}: {word}').replace('{n}', String(i + 1)).replace('{word}', w));
         for (const w of WORDS) expect(host!.textContent).toContain(w);
@@ -1203,7 +1203,7 @@ describe('a language picked on an open step redraws it, live', () => {
         // A sentence of this sweep's the catalog doesn't have yet: its English, never a gap (the words open at their tile).
         await act(async () => { (page.querySelector('[data-testid="way-back-words"]') as HTMLElement).click(); });
         await settle();
-        const pen = 'No pen handy? Carry on — you can come back to these any time under Settings → Recovery Phrase.';
+        const pen = 'No pen handy? Carry on — you can come back to these any time under Settings → Your way back in.';
         expect(page.textContent).toContain(typeof fr[pen] === 'string' ? fr[pen] as string : pen);
     });
 });

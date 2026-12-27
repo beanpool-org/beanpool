@@ -1,5 +1,5 @@
 /**
- * "Add your 12 words to this phone": what View Recovery Phrase opens on a phone that has none.
+ * "Add your 12 words to this phone": what Settings' "Your way back in" opens on a phone that has none.
  *
  * A phone restored with a sign-in, from a copy made before copies carried the words, has the key but not the
  * words, and they can't be rebuilt from it. A member who has them written down types them here; the identity
@@ -11,16 +11,7 @@
  * Nothing here or in the save reaches a network.
  */
 import { BIP39_ENGLISH, lowercaseRecoveryWords, normaliseRecoveryWords } from '@beanpool/core';
-import { hasMnemonic, type BeanPoolIdentity } from './identity';
 import { NO_WORDS_VIEW_LINE } from './no-words-copy';
-
-/**
- * What View Recovery Phrase (Settings) and Show My 12 Recovery Words (Account Protection) open. Both are drawn on
- * every phone: with the words they show them, as they always have; without, they open the add form.
- */
-export function viewWordsOpens(identity: BeanPoolIdentity | null | undefined): 'show-words' | 'add-words' {
-    return hasMnemonic(identity) ? 'show-words' : 'add-words';
-}
 
 export const WORD_BOXES = 12;
 
@@ -113,5 +104,5 @@ export const ADD_WORDS_COPY = {
     malformed: 'Those are not 12 words from the list. Nothing on this phone has changed.',
     failed: 'The words could not be saved on this phone. Nothing has changed. Try again.',
     /** Shown once, after the words are saved. */
-    done: 'Your 12 words are on this phone again, and Show Recovery Phrase works. A sign-in you connected before still brings back your account without them. To include them, tap Connect again next to it under Account Protection.',
+    done: 'Your 12 words are on this phone again. A sign-in you connected before still brings back your account without them. To include them, tap Connect again next to it below.',
 } as const;

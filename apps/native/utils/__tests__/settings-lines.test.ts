@@ -38,7 +38,7 @@ import { APP_LOCK_NEEDS_SCREEN_LOCK } from '../LocalAuth';
 import { UNSAFE_NODE_ADDRESS_MESSAGE } from '../node-url';
 import { ADD_WORDS_COPY } from '../add-words';
 import {
-    NO_WORDS_CHECK_FIRST, NO_WORDS_CONNECT, NO_WORDS_MENU, NO_WORDS_VIEW_LINE, VIEW_WORDS_MENU, noWordsBeforeWipe,
+    NO_WORDS_CHECK_FIRST, NO_WORDS_CONNECT, NO_WORDS_VIEW_LINE, noWordsBeforeWipe,
 } from '../no-words-copy';
 import { REMINDER_OFFSETS, reminderOffsetLabel } from '../event-extras';
 import { APP_LOCK_ON_FOR_ROLE } from '../LocalAuth';
@@ -84,7 +84,7 @@ function deleteHereRefusals(): string[] {
 
 describe('the lower layers\' fixed sentences', () => {
     const SOURCES: Record<string, string[]> = {
-        'no-words-copy.ts': [VIEW_WORDS_MENU.title, VIEW_WORDS_MENU.sub, NO_WORDS_MENU.title, NO_WORDS_MENU.sub, NO_WORDS_VIEW_LINE,
+        'no-words-copy.ts': [NO_WORDS_VIEW_LINE,
             NO_WORDS_CONNECT, NO_WORDS_CHECK_FIRST, noWordsBeforeWipe()],
         'add-words.ts': [ADD_WORDS_COPY.done],
         'LocalAuth.ts': [APP_LOCK_NEEDS_SCREEN_LOCK],

@@ -22,7 +22,7 @@ interface FrameProps {
 }
 
 export function NewPostFrame({ title, hidden, onClose, onBack, footer, children }: FrameProps) {
-    const icon = 'bg-transparent border-none text-nature-500 dark:text-nature-300 hover:text-nature-700 dark:hover:text-nature-100 text-2xl leading-none cursor-pointer w-11 h-11 shrink-0 flex items-center justify-center rounded-full hover:bg-nature-50 dark:hover:bg-nature-800';
+    const icon = 'bg-transparent border-none text-nature-500 dark:text-nature-300 hover:text-nature-700 dark:hover:text-nature-100 text-2xl leading-none cursor-pointer w-[44px] h-[44px] shrink-0 flex items-center justify-center rounded-full hover:bg-nature-50 dark:hover:bg-nature-800';
     return (
         <div className="fixed inset-0 z-[1000] flex items-center justify-center md:bg-black/40" style={hidden ? { display: 'none' } : undefined}>
             <div
@@ -30,7 +30,7 @@ export function NewPostFrame({ title, hidden, onClose, onBack, footer, children 
                 className="flex flex-col w-full h-full min-w-0 md:w-[30rem] md:max-w-[calc(100vw-2rem)] md:h-auto md:max-h-[90vh] bg-white dark:bg-nature-900 md:rounded-3xl md:border md:border-nature-200 md:dark:border-nature-800 shadow-soft"
                 style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
             >
-                <div className="flex items-center gap-1 px-4 py-1 shrink-0">
+                <div className="flex items-center gap-1 px-4 py-[2px] shrink-0">
                     {onBack && <button type="button" onClick={onBack} aria-label={t('Back')} className={`${icon} -ml-2`}>‹</button>}
                     <span className="flex-1 min-w-0 truncate font-bold text-lg text-nature-950 dark:text-white tracking-tight">{title}</span>
                     <button type="button" onClick={onClose} aria-label={t('Close new post')} className={`${icon} -mr-2`}>✕</button>

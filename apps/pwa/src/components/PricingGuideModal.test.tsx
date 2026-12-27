@@ -85,6 +85,22 @@ describe('PricingGuideModal opens on the categories (design SM8)', () => {
         expect(rows().map((r) => r.dataset.testid)).toEqual(['pricing-row-odd']);
     });
 
+    it('clearing a search inside a category leaves the focus in the search box; Escape during a search clears it first', async () => {
+        const onClose = vi.fn();
+        render(<PricingGuideModal isOpen onClose={onClose} />);
+        await openCategory('food');
+        expect(screen.getByRole('button', { name: 'All Categories' })).toHaveFocus();
+        const search = screen.getByRole('textbox', { name: 'Search community price catalog' });
+        search.focus();
+        await userEvent.type(search, 'eg{Backspace}{Backspace}');
+        expect(search).toHaveFocus();
+        await userEvent.type(search, 'eggs');
+        await userEvent.keyboard('{Escape}');
+        expect(search).toHaveValue('');
+        expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Food & Produce');
+        expect(onClose).not.toHaveBeenCalled();
+    });
+
     it('a category with nothing in it says so', async () => {
         render(<PricingGuideModal isOpen onClose={() => {}} />);
         await openCategory('mindset');

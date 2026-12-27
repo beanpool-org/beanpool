@@ -570,8 +570,12 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
             visible={isOpen}
             animationType="slide"
             presentationStyle="pageSheet"
-            // Android's Back: from a category to the tiles, from the tiles out.
-            onRequestClose={() => (selectedCategory ? setSelectedCategory(null) : onClose())}
+            // Android's Back: a search first, then from a category to the tiles, from the tiles out.
+            onRequestClose={() => {
+                if (searchQuery) setSearchQuery('');
+                else if (selectedCategory) setSelectedCategory(null);
+                else onClose();
+            }}
         >
             <SafeAreaView style={styles.modalContainer} edges={['top', 'left', 'right', 'bottom']}>
                 {/* Header */}

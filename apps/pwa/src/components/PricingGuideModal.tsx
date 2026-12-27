@@ -71,6 +71,13 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem, reporter
     // that touches nothing (no state, no timer).
     const reportRunRef = useRef(0);
 
+    // A tile that was pressed is gone, so the focus goes to the way back. On the pick only: clearing a search inside a
+    // category draws that button again, and the focus stays in the search box.
+    const backRef = useRef<HTMLButtonElement>(null);
+    useEffect(() => {
+        if (selectedCategory) backRef.current?.focus();
+    }, [selectedCategory]);
+
     const handleCloseReport = () => {
         reportRunRef.current++;
         if (reportTimerRef.current) {
@@ -133,6 +140,11 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem, reporter
                 handleCloseReport();
                 return;
             }
+            // A search first, then the category's page, then the guide.
+            if (searchQuery) {
+                setSearchQuery('');
+                return;
+            }
             if (selectedCategory) {
                 setSelectedCategory(null);
                 return;
@@ -141,7 +153,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem, reporter
         }
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [isOpen, reportingItem, selectedCategory, onClose]);
+    }, [isOpen, reportingItem, searchQuery, selectedCategory, onClose]);
 
     useEffect(() => {
         if (!isOpen) return;
@@ -325,7 +337,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem, reporter
                         <div className="min-w-0 flex-1 flex items-center gap-[4px]">
                             <button
                                 type="button"
-                                autoFocus
+                                ref={backRef}
                                 onClick={() => setSelectedCategory(null)}
                                 aria-label={t('All Categories')}
                                 className="min-w-[36px] min-h-[44px] flex-shrink-0 flex items-center justify-center rounded-lg text-2xl font-bold text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"

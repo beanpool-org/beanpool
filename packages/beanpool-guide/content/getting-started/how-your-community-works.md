@@ -30,7 +30,7 @@ In a community with Beans this page says: "People who give credit here (the owne
 
 ## Confirmed members' credit line
 
-In communities where Beans and member confirmation are active, **confirmed members** get a credit line of an agreed number of Beans while keeping an offer listed. This gives members the confidence to start trading from day one. The page then says what the admins keep an eye on: "The admins also keep a list of confirmed members who owe more than half their credit line, or are in debit and haven't made a sale for 60 days", in your community's own numbers.
+In communities where Beans and member confirmation are active, **confirmed members** get a credit line of an agreed number of Beans, theirs to use once they have shared one Offer. This gives members the confidence to start trading from day one. The page then says what the admins keep an eye on: "The admins also keep a list of confirmed members who owe more than half their credit line, or are in debit and haven't made a sale for 60 days", in your community's own numbers.
 
 ## Messages
 

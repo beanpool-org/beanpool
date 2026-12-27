@@ -94,7 +94,7 @@ export function DeleteAccountPage({ colors, community, names, beans, wordsHere, 
 
             <View>
                 {[{ ...s.signOut, go: onSignOut }, { ...s.holiday, go: onHoliday }].map(({ line, link, go }) => (
-                    <Pressable key={link} style={styles.wayOut} onPress={go} disabled={busy} accessibilityRole="button" accessibilityLabel={`${line} ${link}`} accessibilityState={{ disabled: busy }}>
+                    <Pressable key={link} style={styles.wayOut} onPress={go} disabled={busy} accessibilityRole="button" accessibilityLabel={[line, link].join(' ')} accessibilityState={{ disabled: busy }}>
                         <Text style={[styles.line, { color: colors.text.body }]}>{line}</Text>
                         <Text style={[styles.line, styles.link, { color: colors.text.heading }]}>{link} <Text importantForAccessibility="no">›</Text></Text>
                     </Pressable>

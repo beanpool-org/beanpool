@@ -3977,5 +3977,9 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Você paga {n} feijão. Ele fica retido em custódia até você dizer que o trabalho foi feito. Depois {name} recebe {net}. A taxa de mercado de {rate} vai para os Bens comuns.",
     "other": "Você paga {n} feijões. Eles ficam retidos em custódia até você dizer que o trabalho foi feito. Depois {name} recebe {net}. A taxa de mercado de {rate} vai para os Bens comuns."
-  }
+  },
+  "Checking your other communities on this phone…": "Verificando suas outras comunidades neste celular…",
+  "{items} and {last}": "{items} e {last}",
+  "Holiday Mode": "Modo férias",
+  "Not deleted": "Não excluído"
 }

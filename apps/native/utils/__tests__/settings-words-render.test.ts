@@ -263,6 +263,8 @@ vi.mock('../node-post', async (importOriginal) => {
         PURGE_TIMEOUT_MS,
     };
 });
+/** The community the phone is on, by name. */
+const HERE_NAME = vi.hoisted(() => 'Mullum Commons');
 /** Deleting: what the community's answer means (utils/node-post.ts purgeAccountOnNode), and how often it was asked. */
 const deleting = vi.hoisted(() => ({ answer: { kind: 'no-answer' } as DeleteAnswer | DeleteNotDone, asked: 0 }));
 vi.mock('../membership-probe', () => ({ fetchMembership: async () => ({ ok: true, json: async () => ({ isMember: true }) }) }));
@@ -270,7 +272,7 @@ vi.mock('../node-admin', () => {
     // As the real pair: askNodeRole is null when the node gave no answer, and fetchMyNodeRole makes that "no role".
     const askNodeRole = async () => {
         if (node.hold) await node.hold;
-        return node.heard ? { role: node.role, communityName: 'Mullum Commons', ...(node.core ? { coreSettings: node.core } : {}) } : null;
+        return node.heard ? { role: node.role, communityName: HERE_NAME, ...(node.core ? { coreSettings: node.core } : {}) } : null;
     };
     return {
         askNodeRole,
@@ -325,8 +327,8 @@ vi.mock('../vault-move', () => ({ vaultMoveOffer: async () => vault.offer, finis
 vi.mock('../delete-here', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
     planDelete: async () => (node.lastPlan
-        ? { kind: 'last', here: NODE, hereName: 'Mullum Commons' }
-        : { kind: 'this-one', here: NODE, hereName: 'Mullum Commons', keeps: [{ url: 'https://castle.example', name: 'Castlemaine', membership: 'member' }, { url: 'https://hills.example', name: 'Hills', membership: 'unreachable' }], next: { url: 'https://castle.example', name: 'Castlemaine', membership: 'member' } }),
+        ? { kind: 'last', here: NODE, hereName: HERE_NAME }
+        : { kind: 'this-one', here: NODE, hereName: HERE_NAME, keeps: [{ url: 'https://castle.example', name: 'Castlemaine', membership: 'member' }, { url: 'https://hills.example', name: 'Hills', membership: 'unreachable' }], next: { url: 'https://castle.example', name: 'Castlemaine', membership: 'member' } }),
 }));
 vi.mock('../../services/pillar-sync', () => ({
     requestSync: async () => {}, isPillarSyncActive: () => false, syncLandedOnThisCopy: async () => false, PILLAR_SYNC_ENDED: 'pillar_sync_ended',
@@ -837,11 +839,11 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
     it('Delete my account: one screen, section 2.5, with what this phone keeps; every word through t()', async () => {
         await openDelete('xx');
         for (const [english, values] of [
-            ['Delete your account in {community}?', { community: 'Mullum Commons' }],
+            ['Delete your account in {community}?', { community: HERE_NAME }],
             ['Your name, photo, posts and messages there are deleted.', {}],
             ["Your Beans there go to the community's Commons.", {}],
             ["It can't be undone. Your 12 words won't bring it back.", {}],
-            ["You can't join {community} again with this account.", { community: 'Mullum Commons' }],
+            ["You can't join {community} again with this account.", { community: HERE_NAME }],
             ["{names} couldn't be reached, so it counts as one you are still in.", { names: 'Hills' }],
             ['Type your name, {name}, to delete your account', { name: 'Ana' }],
             ['Or type {word}.', { word: 'DELETE' }],
@@ -923,8 +925,8 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
             ['refused', { kind: 'refused', reason: DEAL }, 'Not deleted', `${DEAL}\n\n${NOTHING}`],
             ['nothing sent', { kind: 'not-sent', reason: TOO_OLD }, 'Not deleted', `${TOO_OLD}\n\n${NOTHING}`],
             ['the phone moved', { kind: 'moved' }, 'Not deleted', `This phone is on a different community now. Open Delete my account again.\n\n${NOTHING}`],
-            ['no answer', { kind: 'no-answer' }, 'No clear answer', `Mullum Commons didn't answer, so we can't tell whether your account there was deleted.\n\n${NOTHING}\n\n${AGAIN}`],
-            ['unreadable', { kind: 'unreadable' }, 'No clear answer', `We couldn't read the answer from Mullum Commons, so we can't tell whether your account there was deleted.\n\n${NOTHING}\n\n${AGAIN}`],
+            ['no answer', { kind: 'no-answer' }, 'No clear answer', `${HERE_NAME} didn't answer, so we can't tell whether your account there was deleted.\n\n${NOTHING}\n\n${AGAIN}`],
+            ['unreadable', { kind: 'unreadable' }, 'No clear answer', `We couldn't read the answer from ${HERE_NAME}, so we can't tell whether your account there was deleted.\n\n${NOTHING}\n\n${AGAIN}`],
         ];
         const run = async (answer: typeof deleting.answer, last: boolean) => {
             node.lastPlan = last;
@@ -950,7 +952,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
 
         it('yes, at the last community: the account comes off the phone, and it says so', async () => {
             await run({ kind: 'deleted' }, true);
-            expect(alerts.said).toEqual(['Account deleted', 'Your account in Mullum Commons is deleted.']);
+            expect(alerts.said).toEqual(['Account deleted', `Your account in ${HERE_NAME} is deleted.`]);
             expect(leaving.left).toBe(1);
             expect(who.set).toEqual([null]);
         });
@@ -958,7 +960,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         it('yes, at one of several: the phone goes to the next, still signed in, and it says which', async () => {
             await run({ kind: 'deleted' }, false);
             await vi.waitFor(() => expect(alerts.said).not.toEqual([]));
-            expect(alerts.said).toEqual(['Account deleted', 'Your account in Mullum Commons is deleted. You are still signed in for Castlemaine and Hills.']);
+            expect(alerts.said).toEqual(['Account deleted', `Your account in ${HERE_NAME} is deleted. You are still signed in for Castlemaine and Hills.`]);
             expect(leaving.left).toBe(0);
             expect(who.set).toEqual([]);
             expect(store.map.get('beanpool_anchor_url')).toBe('https://castle.example');

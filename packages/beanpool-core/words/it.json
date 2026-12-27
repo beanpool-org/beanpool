@@ -3977,5 +3977,9 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Paghi {n} fagiolo. Resta trattenuto in garanzia finché non dici che il lavoro è fatto. Poi {name} riceve {net}. La commissione di mercato del {rate} va ai Beni comuni.",
     "other": "Paghi {n} fagioli. Restano trattenuti in garanzia finché non dici che il lavoro è fatto. Poi {name} riceve {net}. La commissione di mercato del {rate} va ai Beni comuni."
-  }
+  },
+  "Checking your other communities on this phone…": "Controllo delle altre comunità su questo telefono in corso…",
+  "{items} and {last}": "{items} e {last}",
+  "Holiday Mode": "Modalità vacanza",
+  "Not deleted": "Non eliminato"
 }

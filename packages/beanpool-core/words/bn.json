@@ -3977,5 +3977,9 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "আপনি {n}টি শিম দেন। এটি আমানতে রাখা হয় যতক্ষণ না আপনি বলেন কাজটি শেষ। তারপর {name} পান {net}। {rate} বাজার ফি কমনসে যায়।",
     "other": "আপনি {n}টি শিম দেন। এগুলো আমানতে রাখা হয় যতক্ষণ না আপনি বলেন কাজটি শেষ। তারপর {name} পান {net}। {rate} বাজার ফি কমনসে যায়।"
-  }
+  },
+  "Checking your other communities on this phone…": "এই ফোনে আপনার অন্যান্য কমিউনিটিগুলি পরীক্ষা করা হচ্ছে…",
+  "{items} and {last}": "{items} এবং {last}",
+  "Holiday Mode": "ছুটির মোড",
+  "Not deleted": "মুছে ফেলা হয়নি"
 }

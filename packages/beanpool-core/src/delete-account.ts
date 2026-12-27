@@ -143,7 +143,7 @@ export function notDoneWords(on: WayBackOn, community: string, why: DeleteNotDon
         case 'unreadable':
             return {
                 title: t(W.cantTellTitle),
-                lines: [t(why.kind === 'no-answer' ? W.noAnswer : W.unreadable, { community }), nothing, t(W.tryAgain[on])],
+                lines: [why.kind === 'no-answer' ? t(W.noAnswer, { community }) : t(W.unreadable, { community }), nothing, t(W.tryAgain[on])],
             };
     }
 }

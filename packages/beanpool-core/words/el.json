@@ -3977,5 +3977,9 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Πληρώνετε {n} φασόλι. Μένει σε καταπίστευμα μέχρι να πείτε ότι η δουλειά έγινε. Τότε ο/η {name} λαμβάνει {net}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά.",
     "other": "Πληρώνετε {n} φασόλια. Μένουν σε καταπίστευμα μέχρι να πείτε ότι η δουλειά έγινε. Τότε ο/η {name} λαμβάνει {net}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά."
-  }
+  },
+  "Checking your other communities on this phone…": "Έλεγχος των άλλων κοινοτήτων σου σε αυτό το τηλέφωνο…",
+  "{items} and {last}": "{items} και {last}",
+  "Holiday Mode": "Λειτουργία διακοπών",
+  "Not deleted": "Δεν διαγράφηκε"
 }

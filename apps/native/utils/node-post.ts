@@ -11,8 +11,11 @@
  */
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { readDeleteAnswer, type DeleteAnswer, type DeleteNotDone } from '@beanpool/core';
 import { buildSignedHeaders } from './crypto';
 import type { BeanPoolIdentity } from './identity';
+import { isNodeTooOldError } from './node-version-gate';
+import { UnsafeNodeAddressError } from './node-url';
 import { withoutLanguage } from './request-language';
 
 /**
@@ -100,51 +103,32 @@ export async function signedDelete(
 /** How long the member's node has to answer Delete account before the phone stops waiting (PR #1303, 4128119830). */
 export const PURGE_TIMEOUT_MS = 20_000;
 
-/** What {@link purgeAccountOnNode} throws when the node doesn't answer in time: nothing on the phone changes. */
-export const PURGE_NO_ANSWER =
-    "The community didn't answer. You can try again: if it deleted your account meanwhile, trying again finishes " +
-    'the delete on this phone.';
-
-/** What it throws for a 2xx that isn't the purge route's `{ ok: true }` (a captive portal, a proxy's page). */
-export const PURGE_NOT_CONFIRMED =
-    "The community's answer didn't confirm the delete. Try again.";
-
 /**
- * Permanently purge the member's account and data from their community node (#99).
+ * Asks the member's community to delete their account (#99), and says what its answer means (core delete-account.ts
+ * `readDeleteAnswer`, the one rule both apps read it by). Only `deleted` lets the caller touch the phone's copy: the route
+ * (routes/community.ts, state-engine.ts `purgeMemberSelf`) answers `{ ok: true }` on a delete and on a retry of one, and a
+ * captive portal or a proxy answers 200 with its own page (#1303, 4128110186).
  *
- * Resolves only when the node answers `{ ok: true }`: the route (routes/community.ts, state-engine.ts
- * `purgeMemberSelf`) always answers that way on a delete, and on a retry ("Account is already pruned"). Any other
- * answer throws, a 2xx included: a captive portal or proxy on a plain `http://` address answers 200 with its own page,
- * and a caller that took that for a delete would wipe the key while the account is still on the node (#1303,
- * 4128110186). So does a node that hasn't answered within `timeoutMs` (4128119830): React Native's fetch never gives up
- * by itself, and the screen would wait forever.
+ * `no-answer`: the request failed on the way, or nothing came within `timeoutMs` (4128119830: React Native's fetch never
+ * gives up by itself). The community may have deleted the account all the same. `not-sent`: the phone itself wouldn't
+ * send it. Throws only before anything is sent.
  */
 export async function purgeAccountOnNode(
     identity: BeanPoolIdentity, timeoutMs: number = PURGE_TIMEOUT_MS,
-): Promise<{ ok: true; message: string }> {
+): Promise<DeleteAnswer | Extract<DeleteNotDone, { kind: 'not-sent' | 'moved' }>> {
     const nodeUrl = await anchorUrl();
-    if (!nodeUrl) {
-        throw new Error('No community node connection found.');
-    }
+    if (!nodeUrl) return { kind: 'moved' };
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
-        let res: Response;
-        let parsed: unknown;
-        try {
-            res = await signedPost(nodeUrl, '/api/member/purge', { action: 'purge_account' }, identity, controller.signal);
-            parsed = await res.json().catch(() => ({}));
-        } catch (e) {
-            if (controller.signal.aborted) throw new Error(PURGE_NO_ANSWER);
-            throw e;
-        }
-        const json = (parsed && typeof parsed === 'object' ? parsed : {}) as { ok?: unknown; error?: unknown; message?: unknown };
-        const text = (v: unknown) => (typeof v === 'string' && v ? v : undefined);
-        if (!res.ok) {
-            throw new Error(text(json.error) || text(json.message) || `Server returned ${res.status}`);
-        }
-        if (json.ok !== true) throw new Error(PURGE_NOT_CONFIRMED);
-        return { ok: true, message: text(json.message) ?? '' };
+        const res = await signedPost(nodeUrl, '/api/member/purge', { action: 'purge_account' }, identity, controller.signal);
+        const body: unknown = await res.json().catch(() => undefined);
+        const answer = readDeleteAnswer(res.status, body);
+        // A wait that ran out while the body was read is no answer.
+        return answer.kind === 'unreadable' && controller.signal.aborted ? { kind: 'no-answer' } : answer;
+    } catch (e) {
+        if (isNodeTooOldError(e) || e instanceof UnsafeNodeAddressError) return { kind: 'not-sent', reason: e.message };
+        return { kind: 'no-answer' };
     } finally {
         clearTimeout(timer);
     }

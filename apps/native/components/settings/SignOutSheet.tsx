@@ -99,8 +99,8 @@ export function SignOutSheet({ identity, colors, question, busy, onQuestion, onS
     );
 }
 
-/** Full width, 48 dp or more, its label free to take two lines (320 dp at 1.3x text). */
-function SheetButton({ button, colors, disabled = false, onPress }: { button: SignOutButton; colors: AppColors; disabled?: boolean; onPress: () => void }): React.JSX.Element {
+/** Full width, 48 dp or more, its label free to take two lines (320 dp at 1.3x text). The delete page's buttons too (DeleteAccountPage.tsx). */
+export function SheetButton({ button, colors, disabled = false, onPress }: { button: Pick<SignOutButton, 'label' | 'look'>; colors: AppColors; disabled?: boolean; onPress: () => void }): React.JSX.Element {
     const { look, label } = button;
     const fill = look === 'main' ? colors.brand.fill : look === 'danger' ? colors.feedback.danger.solid : look === 'plain' ? colors.surface.card : 'transparent';
     const ink = look === 'main' ? colors.text.onBrand : look === 'danger' ? colors.text.onDanger : look === 'plain' ? colors.text.heading : colors.text.secondary;

@@ -25,6 +25,7 @@
  * switches to one.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import type { DeleteNotDone } from '@beanpool/core';
 import { signOutOfThisPhone } from './account-leaves-phone';
 import { communityName } from './community-name';
 import { communitySwitched } from './community-switch';
@@ -182,18 +183,8 @@ export function listNames(names: readonly string[]): string {
 }
 
 // ── What the app says ───────────────────────────────────────────────────────────────────────────────────────────
-
-/** Settings' Delete my account, before the other communities are asked. */
-export const DELETE_CARD_LINE =
-    'Permanently deletes your account at this community. Cancels your posts there, clears its push alerts, and settles ' +
-    'your balance with its Commons Pool. If this phone has other communities you are a member of, it keeps your key ' +
-    'for them. At your last one, it clears this phone.';
-
-/** While the other communities are asked. */
-export const DELETE_CHECKING_LINE = 'Checking your other communities on this phone…';
-
-/** The way to take the key off the phone without deleting anything, which stays where it was. */
-export const SIGN_OUT_INSTEAD_LINE = 'To take BeanPool off this phone altogether, use Sign out of this phone.';
+// Settings' Delete my account says core delete-account.ts's words; here are only the key vault's lines beside them, and the
+// not-recognised screen's.
 
 /** The asking failed (Settings, and the not-recognised screen): nothing has been deleted. */
 export function deletePlanFailedLine(reason: string): string {
@@ -207,16 +198,6 @@ function unaskedLine(keeps: readonly KeptCommunity[]): string[] {
     return [unasked.length === 1
         ? `${unasked[0]} couldn't be reached, so it counts as a community you are still in.`
         : `${listNames(unasked)} couldn't be reached, so they count as communities you are still in.`];
-}
-
-/** What stays when other communities keep the key: under the purge warning, and in its confirmation. */
-export function keepsKeyLine(plan: Extract<DeletePlan, { kind: 'this-one' }>, hasWords: boolean): string {
-    const what = hasWords ? 'Your key and 12 words stay' : 'Your key stays';
-    return [
-        `${what} on this phone, for ${listNames(plan.keeps.map((c) => c.name))}.`,
-        `${plan.hereName} goes from this phone's list, with its copy on this phone, and the app opens ${plan.next.name}.`,
-        ...unaskedLine(plan.keeps),
-    ].join(' ');
 }
 
 /**
@@ -243,7 +224,7 @@ export const SIGN_OUT_FROM_SETTINGS_LINE =
     'To take BeanPool off this phone altogether, switch, then use Settings → Sign out of this phone.';
 
 /**
- * In a build with BeanPool's key vault, under {@link lastCommunityLine}: the key's copies there go first, every one of them
+ * In a build with BeanPool's key vault, on the delete page at the last community: the key's copies there go first, every one of them
  * ({@link removeVaultCopies}: `disconnectFromVault(.., 'all')`), the half kept for a community's admins too (review of
  * #3345). `signInCopyKnown` (the plan's `vaultSignIn`, utils/vault.ts `vaultSignInCopyKnown`) decides which copy is named
  * first: a sign-in's where the phone knows of one; otherwise the admins' half, which is all a phone may know of.
@@ -252,16 +233,6 @@ export function vaultCopyGoesLine(signInCopyKnown: boolean): string {
     return signInCopyKnown
         ? "If BeanPool's key vault keeps a locked copy of your key, from a sign-in you linked, it is removed first, and so is any half kept for your community's admins."
         : "If BeanPool's key vault keeps half of a locked copy of your key for your community's admins, or a copy from a sign-in you linked, it is removed first.";
-}
-
-/** The last community on the phone: the key goes too. */
-export function lastCommunityLine(plan: Extract<DeletePlan, { kind: 'last' }>, hasWords: boolean): string {
-    const line = hasWords
-        ? `${plan.hereName} is the last community on this phone where you are a member, so this phone's key and 12 ` +
-          'words go too. Only go ahead if you have written your 12 words down: they are the way back into any other ' +
-          'community you belong to.'
-        : `${plan.hereName} is the last community on this phone where you are a member, so this phone's key goes too.`;
-    return hasVault() ? `${line} ${vaultCopyGoesLine(!!plan.vaultSignIn)}` : line;
 }
 
 /**
@@ -314,22 +285,6 @@ export function vaultCopyStaysLine(hereName: string, outcome: Extract<DeleteOutc
         'Delete Anyway takes your key off this phone and leaves that copy at the vault, locked to your sign-in. To ' +
         'remove it later, you would need your key back (with your 12 words or that sign-in) and a community that has ' +
         `you, to reach ${VAULT_COPIES_REMOVE_PATH}. ${ADMINS_HALF_STAYS_TOO}`;
-}
-
-const keyAnd = (hasWords: boolean) => (hasWords ? "This phone's key and 12 words" : "This phone's key");
-
-/** The node deleted the account, but the phone could not finish (delete-here.ts, or the wipe at the last one). */
-export function deletedButLine(hereName: string, reason: string, keyStays: boolean, hasWords: boolean): string {
-    return keyStays
-        ? `Your account at ${hereName} was deleted, but this phone couldn't finish moving on (${reason}). ` +
-          `${keyAnd(hasWords)} ${hasWords ? 'are' : 'is'} still on it.`
-        : `Your account at ${hereName} was deleted, but this phone couldn't be cleared (${reason}). Use Sign ` +
-          'out of this phone to finish.';
-}
-
-/** The node did not delete the account: nothing on the phone changed. */
-export function deleteFailedLine(reason: string, hasWords: boolean): string {
-    return `${reason}\n\n${keyAnd(hasWords)} ${hasWords ? 'were' : 'was'} not touched.`;
 }
 
 /**
@@ -403,8 +358,8 @@ export async function leaveThisCommunity(here: string, next: string, storage: St
 
 /** What {@link deleteAccountHere} did. */
 export type DeleteOutcome =
-    /** The node did not delete the account (it refused, or never answered): nothing on the phone changed. */
-    | { kind: 'not-deleted'; reason: string }
+    /** The node refused, its answer was lost or couldn't be read, or nothing was sent: nothing on the phone changed. */
+    | { kind: 'not-deleted'; why: DeleteNotDone }
     /** Deleted here; this community left the phone and the phone is set to the plan's `next`. The key stays. */
     | { kind: 'left' }
     /** Deleted here, but the phone could not finish moving on. The key stays. */
@@ -488,10 +443,9 @@ export async function finishLastDelete(identity: BeanPoolIdentity, choice: Vault
 }
 
 /**
- * Settings' Permanently Delete Account, once the member confirmed `plan` ({@link planDelete}): the node deletes the
- * account here (node-post.ts `purgeAccountOnNode`), and only once it has answered `{ ok: true }` within
- * `purgeTimeoutMs`, the phone does what the
- * plan says. Other communities keep the key: {@link leaveThisCommunity}, then the next one's copy is opened. The last
+ * Settings' Delete my account, once the member confirmed `plan` ({@link planDelete}): the node deletes the account here
+ * (node-post.ts `purgeAccountOnNode`), and only once it has answered `{ ok: true }` within `purgeTimeoutMs`, the phone does
+ * what the plan says. Other communities keep the key: {@link leaveThisCommunity}, then the next one's copy is opened. The last
  * one: the vault's copies of the key go ({@link removeVaultCopies}), then account-leaves-phone.ts `signOutOfThisPhone`.
  * Never throws.
  *
@@ -502,13 +456,13 @@ export async function deleteAccountHere(
     identity: BeanPoolIdentity, plan: DeletePlan, purgeTimeoutMs: number = PURGE_TIMEOUT_MS,
 ): Promise<DeleteOutcome> {
     try {
-        if (communityAddress(await anchorUrl()) !== communityAddress(plan.here)) {
-            return { kind: 'not-deleted', reason: 'This phone changed community. Open Delete account again.' };
-        }
-        // Only the node's `{ ok: true }` counts, and a node that doesn't answer within the timeout is a not-deleted.
-        await purgeAccountOnNode(identity, purgeTimeoutMs);
+        if (communityAddress(await anchorUrl()) !== communityAddress(plan.here)) return { kind: 'not-deleted', why: { kind: 'moved' } };
+        // Only the node's `{ ok: true }` goes on from here: a no, a lost answer and an odd one each leave the phone as it was.
+        const answer = await purgeAccountOnNode(identity, purgeTimeoutMs);
+        if (answer.kind !== 'deleted') return { kind: 'not-deleted', why: answer };
     } catch (e) {
-        return { kind: 'not-deleted', reason: reasonOf(e) };
+        // The phone's own storage, before anything was sent.
+        return { kind: 'not-deleted', why: { kind: 'not-sent', reason: reasonOf(e) } };
     }
 
     if (plan.kind === 'this-one') {

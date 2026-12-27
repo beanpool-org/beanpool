@@ -2,7 +2,7 @@
  * The sentences Settings shows that its lower layers write in English, shown in the member's language.
  *
  * Code that handles keys, signatures, the 12 words or the key vault never reaches the words layer: utils/delete-here.ts
- * (signs the delete, removes the vault's copies), utils/node-post.ts (sends it signed), utils/names-list.ts (the names list's keys), utils/vault.ts and
+ * (signs the delete, removes the vault's copies), utils/names-list.ts (the names list's keys), utils/vault.ts and
  * utils/add-words.ts (on the 12 words' key path), utils/no-words-copy.ts (what is said about the 12 words),
  * utils/LocalAuth.ts (App Lock), utils/node-url.ts (which addresses the key signs for), utils/member-area.ts (signs the
  * area read), utils/break-glass.ts and utils/sign-out-everywhere.ts (signed admin requests), utils/node-role.ts (re-exported
@@ -15,7 +15,7 @@
  * A community's or the vault's own words (a refusal's reason, a node's message) are shown exactly as they came.
  */
 import { formatDate, SIGN_OUT_WORDS, t, tn, word, type WordKey } from '@beanpool/core';
-import type { DeleteOutcome, DeletePlan, KeptCommunity } from '../../utils/delete-here';
+import type { DeleteOutcome } from '../../utils/delete-here';
 import type { ManageRole } from '../../utils/node-role';
 import type { CoreSettingsState } from '../../utils/node-admin';
 
@@ -36,24 +36,14 @@ const FIXED: Readonly<Record<string, WordKey>> = {
     "App Lock asks for your phone's own screen lock (a PIN, pattern, password, fingerprint or face) when BeanPool opens. This phone has no screen lock set, so there is nothing for it to ask. Set one in your phone's settings, then turn App Lock on.": word("App Lock asks for your phone's own screen lock (a PIN, pattern, password, fingerprint or face) when BeanPool opens. This phone has no screen lock set, so there is nothing for it to ask. Set one in your phone's settings, then turn App Lock on."),
     // utils/node-url.ts UNSAFE_NODE_ADDRESS_MESSAGE.
     "That community address isn't a plain web address (it has something like @ or \\ in it), so BeanPool won't connect to it or sign anything for it. Check the address with whoever gave it to you.": word("That community address isn't a plain web address (it has something like @ or \\ in it), so BeanPool won't connect to it or sign anything for it. Check the address with whoever gave it to you."),
-    // utils/delete-here.ts: the Permanently Delete Account card, while the other communities are asked, and the way out.
-    'Permanently deletes your account at this community. Cancels your posts there, clears its push alerts, and settles your balance with its Commons Pool. If this phone has other communities you are a member of, it keeps your key for them. At your last one, it clears this phone.': word('Permanently deletes your account at this community. Cancels your posts there, clears its push alerts, and settles your balance with its Commons Pool. If this phone has other communities you are a member of, it keeps your key for them. At your last one, it clears this phone.'),
-    'Checking your other communities on this phone…': word('Checking your other communities on this phone…'),
     // utils/delete-here.ts vaultCopyFailure: why the vault kept its copy, said inside the brackets of vaultCopyStaysWords.
     'the vault is paused for a little while': word('the vault is paused for a little while', 'why the key vault kept its copy'),
     "its answer didn't check out: check that your phone's date and time are right": word("its answer didn't check out: check that your phone's date and time are right", 'why the key vault kept its copy'),
     "it didn't answer: check your connection": word("it didn't answer: check your connection", 'why the key vault kept its copy'),
     'too many tries just now': word('too many tries just now', 'why the key vault kept its copy'),
     "it didn't confirm the delete": word("it didn't confirm the delete", 'why the key vault kept its copy'),
-    // utils/node-post.ts PURGE_NO_ANSWER and PURGE_NOT_CONFIRMED, and delete-here.ts's own refusals (deleteAccountHere's
-    // community changed, planDelete's no community): why nothing was deleted, said by deleteFailedWords and
-    // deletePlanFailedWords.
-    "The community didn't answer. You can try again: if it deleted your account meanwhile, trying again finishes the delete on this phone.": word("The community didn't answer. You can try again: if it deleted your account meanwhile, trying again finishes the delete on this phone."),
-    "The community's answer didn't confirm the delete. Try again.": word("The community's answer didn't confirm the delete. Try again."),
-    'This phone changed community. Open Delete account again.': word('This phone changed community. Open Delete account again.'),
+    // utils/delete-here.ts planDelete's no community: why nothing was deleted, said by deletePlanFailedWords.
     'This phone is not set to a community.': word('This phone is not set to a community.'),
-    // utils/node-post.ts purgeAccountOnNode: no community to ask (its refusal with only a status is in FILLED).
-    'No community node connection found.': word('No community node connection found.'),
     // utils/names-list.ts NAMES_COPY: Sign Out with the names list's copy not confirmed.
     'Names list': word('Names list'),
     'Try again': word('Try again'),
@@ -106,12 +96,8 @@ const FIXED: Readonly<Record<string, WordKey>> = {
 
 /** Sentences with a number in them, by their English pattern. */
 const FILLED: ReadonlyArray<{ pattern: RegExp; words: (m: RegExpMatchArray) => string }> = [
-    // utils/delete-here.ts SIGN_OUT_INSTEAD_LINE and SIGN_OUT_FROM_SETTINGS_LINE: they name Settings' row by its own words, as
-    // that row is drawn in the member's language (core sign-out-sheet.ts).
-    {
-        pattern: /^To take BeanPool off this phone altogether, use Sign out of this phone\.$/,
-        words: () => t('To take BeanPool off this phone altogether, use {signOut}.', { signOut: t(SIGN_OUT_WORDS.row.phone) }),
-    },
+    // utils/delete-here.ts SIGN_OUT_FROM_SETTINGS_LINE: it names Settings' row by its own words, as that row is drawn in the
+    // member's language (core sign-out-sheet.ts).
     {
         pattern: /^To take BeanPool off this phone altogether, switch, then use Settings → Sign out of this phone\.$/,
         words: () => t('To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.', { signOut: t(SIGN_OUT_WORDS.row.phone) }),
@@ -145,11 +131,6 @@ const FILLED: ReadonlyArray<{ pattern: RegExp; words: (m: RegExpMatchArray) => s
         pattern: /^The community said no \((\d+)\)\.$/,
         words: (m) => t('The community said no ({status}).', { status: m[1] }),
     },
-    // utils/node-post.ts purgeAccountOnNode: the community refused the delete with no words of its own, by its status.
-    {
-        pattern: /^Server returned (\d+)$/,
-        words: (m) => t('Server returned {status}', { status: m[1] }),
-    },
     // utils/keeper-enrolment.ts disconnectAtCommunity: the community refused; what it answered stays as it came.
     {
         pattern: /^Could not disconnect ([^:]+): ([\s\S]*)$/,
@@ -170,7 +151,7 @@ export function settingsLineWords(english: string): string {
     return english;
 }
 
-// ── Account Deletion: utils/delete-here.ts's sentences, built again from the same plan ────────────────────────────
+// ── Delete my account: utils/delete-here.ts's sentences beside core delete-account.ts's ───────────────────────────
 
 /** delete-here.ts listNames: "A", "A and B", "A, B and C". */
 export function listNameWords(names: readonly string[]): string {
@@ -178,41 +159,11 @@ export function listNameWords(names: readonly string[]): string {
     return t('{items} and {last}', { items: names.slice(0, -1).join(', '), last: names[names.length - 1] });
 }
 
-/** delete-here.ts unaskedLine: the communities that couldn't be asked, said as kept; null when every one answered. */
-function unaskedWords(keeps: readonly KeptCommunity[]): string | null {
-    const unasked = keeps.filter((c) => c.membership === 'unreachable').map((c) => c.name);
-    if (unasked.length === 0) return null;
-    return tn(unasked.length,
-        "{names} couldn't be reached, so it counts as a community you are still in.",
-        "{names} couldn't be reached, so they count as communities you are still in.",
-        { names: listNameWords(unasked) });
-}
-
-/** delete-here.ts keepsKeyLine: what stays when other communities keep the key. Whole sentences, one after another. */
-export function keepsKeyWords(plan: Extract<DeletePlan, { kind: 'this-one' }>, hasWords: boolean): string {
-    const communities = listNameWords(plan.keeps.map((c) => c.name));
-    const kept = hasWords
-        ? t('Your key and 12 words stay on this phone, for {communities}.', { communities })
-        : t('Your key stays on this phone, for {communities}.', { communities });
-    const moves = t("{here} goes from this phone's list, with its copy on this phone, and the app opens {next}.", { here: plan.hereName, next: plan.next.name });
-    const both = t('{sentence} {next}', { sentence: kept, next: moves });
-    const unasked = unaskedWords(plan.keeps);
-    return unasked ? t('{sentence} {next}', { sentence: both, next: unasked }) : both;
-}
-
-/**
- * delete-here.ts lastCommunityLine: the last community on the phone; `withVault` is the build's hasVault(). The vault's line
- * is delete-here.ts vaultCopyGoesLine, by the plan's `vaultSignIn`: every copy goes, the admins' half too.
- */
-export function lastCommunityWords(plan: Extract<DeletePlan, { kind: 'last' }>, hasWords: boolean, withVault: boolean): string {
-    const line = hasWords
-        ? t("{here} is the last community on this phone where you are a member, so this phone's key and 12 words go too. Only go ahead if you have written your 12 words down: they are the way back into any other community you belong to.", { here: plan.hereName })
-        : t("{here} is the last community on this phone where you are a member, so this phone's key goes too.", { here: plan.hereName });
-    if (!withVault) return line;
-    const vault = plan.vaultSignIn
+/** delete-here.ts vaultCopyGoesLine: on the delete page at the last community, what BeanPool's key vault removes first. */
+export function vaultCopyGoesWords(signInCopyKnown: boolean): string {
+    return signInCopyKnown
         ? t("If BeanPool's key vault keeps a locked copy of your key, from a sign-in you linked, it is removed first, and so is any half kept for your community's admins.")
         : t("If BeanPool's key vault keeps half of a locked copy of your key for your community's admins, or a copy from a sign-in you linked, it is removed first.");
-    return t('{sentence} {next}', { sentence: line, next: vault });
 }
 
 /**
@@ -230,26 +181,6 @@ export function vaultCopyStaysWords(hereName: string, outcome: Extract<DeleteOut
         : t("Your account at {here} was deleted, but BeanPool's key vault may keep a locked copy of your key, if you linked Google, Apple or Facebook: it couldn't be removed ({reason}). Only your key can remove it, and your key is still on this phone, so you can try again.\n\nDelete Anyway takes your key off this phone and leaves that copy at the vault, locked to your sign-in. To remove it later, you would need your key back (with your 12 words or that sign-in) and a community that has you, to reach Settings → Account Protection → Where your account can be brought back from → Remove.", values);
     const half = t("If the vault also keeps half of a locked copy of your key for your community's admins, that half stays too. It is removed on the same screen.");
     return t('{sentence} {next}', { sentence: signIn, next: half });
-}
-
-/** delete-here.ts deletedButLine: the node deleted the account, the phone could not finish. */
-export function deletedButWords(hereName: string, reason: string, keyStays: boolean, hasWords: boolean): string {
-    const values = { here: hereName, reason: settingsLineWords(reason) };
-    if (!keyStays) return t("Your account at {here} was deleted, but this phone couldn't be cleared ({reason}). Use {signOut} to finish.", { ...values, signOut: t(SIGN_OUT_WORDS.row.phone) });
-    return hasWords
-        ? t("Your account at {here} was deleted, but this phone couldn't finish moving on ({reason}). This phone's key and 12 words are still on it.", values)
-        : t("Your account at {here} was deleted, but this phone couldn't finish moving on ({reason}). This phone's key is still on it.", values);
-}
-
-/**
- * delete-here.ts deleteFailedLine: the node did not delete the account; `reason` is its own words, the phone's (one of
- * the sentences above, translated), or Settings'.
- */
-export function deleteFailedWords(reason: string, hasWords: boolean): string {
-    const values = { reason: settingsLineWords(reason) };
-    return hasWords
-        ? t("{reason}\n\nThis phone's key and 12 words were not touched.", values)
-        : t("{reason}\n\nThis phone's key was not touched.", values);
 }
 
 /** delete-here.ts deletePlanFailedLine: the other communities couldn't be asked; nothing has been deleted. */

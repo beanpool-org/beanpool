@@ -174,7 +174,7 @@ describe('Talk on the web in the pseudo-locale', () => {
         await waitFor(() => expect(screen.getByTestId('dm-quote').textContent).toContain('Bob'));
         expect(document.body.textContent).toContain(xx('{n} Beans held in trust.').replace('{n}', '5'));
         expect(document.body.textContent).toContain(xx('Payment of {n} Beans released to the provider.').replace('{n}', '5'));
-        expect(document.body.textContent).toContain(xx('🔒 Trust Hold: {n} Beans').replace('{n}', '3'));
+        expect(document.body.textContent).toContain(xx('🤝 {n} Beans held in trust').replace('{n}', '3'));
         expect(screen.getByRole('button', { name: xx('Rate your partner') })).toBeInTheDocument();
         await screen.findByText(xx('🔒 Image unavailable'));
         expect(bracketed()).toBeGreaterThan(15);
@@ -186,7 +186,7 @@ describe('Talk on the web in the pseudo-locale', () => {
         fireEvent.click(screen.getByRole('button', { name: xx('Block user') }));
         expect(said).toEqual([
             xx('Release {n} Beans to the provider? This action is final.').replace('{n}', '3'),
-            xx('Cancel this hold and refund the credits?'),
+            xx('Cancel this deal? The Beans held in trust go back to you.'),
         ]);
         const sheet = screen.getByTestId('member-sheet-block');
         expect(sheet.textContent).toContain(xx('Block {name}?').replace('{name}', 'Bob'));
@@ -289,7 +289,7 @@ describe('Talk on the web in English', () => {
         await screen.findAllByText('Is the ladder still free?');
         expect(document.body.textContent).toContain('5 Beans held in trust.');
         expect(document.body.textContent).toContain('Payment of 5 Beans released to the provider.');
-        expect(screen.getByText('🔒 Trust Hold: 3 Beans')).toBeInTheDocument();
+        expect(screen.getByText('🤝 3 Beans held in trust')).toBeInTheDocument();
         // The time under a bubble: core's 24-hour time of day (was the browser's toLocaleTimeString).
         const d = new Date(NOW);
         expect(document.body.textContent).toContain(`edited · ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`);
@@ -328,5 +328,38 @@ describe('Talk follows a language switch live (Settings → Language, the first 
         expect(screen.getAllByText('3 members').length).toBeGreaterThan(0);
         expect(screen.getByText('14 Oct 2026')).toBeInTheDocument();
         expect(screen.queryByText(threeMembers)).toBeNull();
+    });
+});
+
+// The deciding review of #3512, finding 1, as on the phone: one chat carries every deal two people have, so each deal's line
+// says which listing it is about, where the chat holds its title.
+describe('a deal\'s line names its listing', () => {
+    it('held, released, cancelled (paid and free) and settled, over two deals; one whose listing the chat lacks stands alone', async () => {
+        const deal = (id: string, postTitle: string, amount_c: number) => ({ ...trade(id, 'cancelled', amount_c, true), postTitle, buyerPublicKey: 'peer-pubkey', buyerCallsign: 'Bob', sellerPublicKey: 'my-pubkey' });
+        state.txs = [deal('tx-a', 'Solar Panels', 90000), deal('tx-b', 'Lemons', 0)];
+        const system = (id: string, systemType: string, meta: Record<string, unknown>) =>
+            line(id, 'SYSTEM', '', { type: 'system', systemType: systemType as ApiMessage['systemType'], metadata: JSON.stringify(meta) });
+        state.messages = { ...state.messages, 'conv-1': [
+            system('a', 'ESCROW_CANCELLED', { transactionId: 'tx-a', postId: 'post-tx-a', amount_c: 90000, buyerPubkey: 'peer-pubkey' }),
+            system('b', 'ESCROW_CANCELLED', { transactionId: 'tx-b', postId: 'post-tx-b', amount_c: 0, buyerPubkey: 'peer-pubkey' }),
+            system('c', 'ESCROW_FUNDED', { transactionId: 'tx-a', postId: 'post-tx-a', amount_c: 90000 }),
+            system('d', 'ESCROW_FUNDED', { transactionId: 'tx-a', postId: 'post-tx-a', amount_c: 90000, itemOption: 'each', count: 3 }),
+            system('e', 'ESCROW_RELEASED', { postId: 'post-tx-a', amount_c: 90000 }),
+            system('f', 'ESCROW_DISPUTE_RESOLVED', { transactionId: 'tx-a', postId: 'post-tx-a' }),
+            system('g', 'ESCROW_CANCELLED', { transactionId: 'tx-gone', postId: 'post-gone', amount_c: 500, buyerPubkey: 'my-pubkey' }),
+            system('h', 'ESCROW_FUNDED', { transactionId: 'tx-b', postId: 'post-tx-b', amount_c: 0 }),
+        ] };
+        render(<MessagesPage identity={me} openConversationId="conv-1" />);
+        await screen.findByText(/Solar Panels: Deal cancelled\./);
+        for (const words of [
+            'Solar Panels: Deal cancelled. The Beans went back to Bob.',
+            'Lemons: Deal cancelled. It was free, so no Beans moved.',
+            'Solar Panels: 900 Beans held in trust.',
+            'Bob took 3 of "Solar Panels". 900 Beans are held in trust.',
+            'Solar Panels: Payment of 900 Beans released to you.',
+            'Solar Panels: An admin settled the dispute.',
+            'Deal cancelled. The Beans went back to you.',
+            'Lemons: This one is free. No Beans move.',
+        ]) expect(Array.from(document.querySelectorAll('div')).map((d) => d.textContent!.replace(/^[^A-Za-z]+/, '')), words).toContain(words);
     });
 });

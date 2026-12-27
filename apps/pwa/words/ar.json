@@ -63,23 +63,6 @@
   "1 member. You're first. Invite someone.": "عضو واحد. أنت الأول. ادعُ أحدًا.",
   "1 of {waiting}": "1 من {waiting}",
   "1 week before": "قبل أسبوع واحد",
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "zero": "رسوم 1.5%: يتلقى المنفِّذ {amount} فاصوليا.",
-    "one": "رسوم 1.5%: يتلقى المنفِّذ {amount} فاصوليا.",
-    "two": "رسوم 1.5%: يتلقى المنفِّذ {amount} فاصوليا.",
-    "few": "رسوم 1.5%: يتلقى المنفِّذ {amount} فاصوليا.",
-    "many": "رسوم 1.5%: يتلقى المنفِّذ {amount} فاصوليا.",
-    "other": "رسوم 1.5%: يتلقى المنفِّذ {amount} فاصوليا."
-  },
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "zero": "رسوم 1.5%: ستتلقى {amount} فاصوليا.",
-    "one": "رسوم 1.5%: ستتلقى {amount} فاصوليا.",
-    "two": "رسوم 1.5%: ستتلقى {amount} فاصوليا.",
-    "few": "رسوم 1.5%: ستتلقى {amount} فاصوليا.",
-    "many": "رسوم 1.5%: ستتلقى {amount} فاصوليا.",
-    "other": "رسوم 1.5%: ستتلقى {amount} فاصوليا."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "رسوم المعاملة البالغة 1.5% تموّل مشاريع المجتمع وملاءته المالية.",
   "100% Community-Owned: All collected fees remain inside the pool for local grants and solvency—never taken for private profit.": "مملوك للمجتمع بنسبة 100%: تبقى جميع الرسوم المحصلة داخل الصندوق للمنح المحلية والملاءة المالية — ولا تُؤخذ أبدًا لأرباح خاصة.",
   "12 words checked {date}": "تم التحقق من الـ 12 كلمة في {date}",
   "1y": "سنة واحدة",
@@ -112,7 +95,6 @@
   "A leader, a goal, an end date": "قائد، هدف، تاريخ انتهاء",
   "A look around the app": "جولة في التطبيق",
   "A member": "عضو",
-  "A neighbour offered to do this. Approve to hold the Beans safely.": "عرض أحد الجيران القيام بذلك. وافق لحفظ الفاصوليا بأمان.",
   "A new post": "منشور جديد",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a collaborator.": "التعهد بـ 0 صالح: يمكن لمن يساعد في إدارته دون التعهد بمكانة أن يظل مشاركًا.",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a keeper.": "التعهد بـ 0 صالح: يمكن لمن يساعد في إدارته دون التعهد بمكانة أن يظل مسؤولاً.",
@@ -266,7 +248,6 @@
   "Appearance": "المظهر",
   "Apply — {distance} radius": "تطبيق — نطاق {distance}",
   "Approve": "موافقة",
-  "Approve & Hold in Trust": "موافقة وحفظ في الضمان",
   "Approve Bid ({amount} 🫘)": "الموافقة على العرض ({amount} 🫘)",
   "Approve and hold in trust": "الموافقة والحفظ في الأمانة",
   "Approve and release": "الموافقة والتحرير",
@@ -403,8 +384,6 @@
   "Cancel this date": "إلغاء هذا الموعد",
   "Cancel this date: {date}": "إلغاء هذا الموعد: {date}",
   "Cancel this event? Everyone will see it as cancelled.": "هل تريد إلغاء هذه الفعالية؟ سيراها الجميع كملغاة.",
-  "Cancel this hold and refund the credits?": "هل تريد إلغاء هذا الحجز واسترداد الرصيد؟",
-  "Cancel this transaction and return the post to the market?": "هل تريد إلغاء هذه المعاملة وإعادة المنشور إلى السوق؟",
   "Cancel {date} and make a one-off on another date?": "هل تريد إلغاء موعد {date} وإنشاء موعد استثنائي في تاريخ آخر؟",
   "Cancel {date}? Everyone going that day is told.": "هل تريد إلغاء موعد {date}؟ سيتم إخطار كل من يخطط للحضور في ذلك اليوم.",
   "Cancel, and keep near {town}": "إلغاء، والبقاء قرب {town}",
@@ -637,7 +616,6 @@
   "Credit Line": "خط الائتمان",
   "Credits (🫘 Beans)": "الرصيد (🫘 فاصوليا)",
   "Credits transacted through community exchange": "أرصدة تم التعامل بها عبر التبادل المجتمعي",
-  "Credits will be reserved based on this estimate.": "سيتم حجز الرصيد بناءً على هذا التقدير.",
   "Crystal": "بلّورة",
   "Current Commons Balance": "رصيد المشاع الحالي",
   "Customer: {name}": "العميل: {name}",
@@ -778,7 +756,6 @@
   "Failed to approve member": "فشلت الموافقة على العضو",
   "Failed to approve offer. Check your balance.": "فشلت الموافقة على العرض. تحقق من رصيدك.",
   "Failed to block user. Please try again.": "تعذر حظر المستخدم. يرجى المحاولة ثانية.",
-  "Failed to cancel hold.": "فشل إلغاء الحجز.",
   "Failed to cancel request": "فشل إلغاء الطلب",
   "Failed to cancel transaction": "فشل إلغاء المعاملة",
   "Failed to cancel wind-up": "فشل إلغاء التصفية",
@@ -877,7 +854,6 @@
   "Formula": "المعادلة",
   "Found a link to your {platform} channel. Would you like to share it to The Pulse?": "تم العثور على رابط لقناتك على {platform}. هل ترغب في مشاركته في النبض؟",
   "Founding": "تأسيسي",
-  "Free to borrow. Nothing is held: the lender says yes first.": "استعارة مجانية. لا يُحجز أي شيء: يوافق المُقرض أولًا.",
   "Free, a swap, or ask": "مجانًا، أو مبادلة، أو اطلب",
   "Freeze Credit": "تجميد الائتمان",
   "Friends": "الأصدقاء",
@@ -945,7 +921,6 @@
   "Hide this post from feed?": "إخفاء هذا المنشور من الخلاصة؟",
   "Hide {name}'s 12 words": "إخفاء كلمات {name} الـ12",
   "History": "السجل",
-  "Hold cancelled and credits refunded.": "تم إلغاء الحجز واسترداد الرصيد.",
   "Holiday Mode": "وضع العطلة",
   "Home\u0004tab": "الرئيسية",
   "Home is full: remove a card to add one.": "الرئيسية ممتلئة: أزل بطاقة لإضافة غيرها.",
@@ -1377,7 +1352,6 @@
   "Nothing has come from your phone yet. This code is from {host}. If your phone says it is from a server it doesn't use, open BeanPool at your own community's address, or join {host} on your phone first, then scan again. If your phone shows no digits, update the BeanPool app on it, then scan again.": "لم يصل شيء من هاتفك بعد. هذا الرمز من {host}. إذا قال هاتفك إنه من خادم لا يستخدمه، فافتح BeanPool على عنوان مجتمعك، أو انضم إلى {host} على هاتفك أولاً، ثم امسح مرة أخرى. إذا لم يعرض هاتفك أي أرقام، فحدّث تطبيق BeanPool عليه، ثم امسح مرة أخرى.",
   "Nothing here yet. Be the first:": "لا يوجد شيء هنا بعد. كن أول من ينشر:",
   "Nothing is held until the lender says yes.": "لا يُحجز أي شيء حتى يوافق المُقرض.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "لا يُحجز أي شيء حتى يوافق المُقرض. بعد ذلك تذهب الرسوم إلى محفظة ضمان مؤقتة، وبمجرد إعادته يتلقاها المُقرض صافية بعد خصم رسوم معاملة 1.5% {owned} لتمويل الصندوق المشترك.",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "لا يوجد دين في أي اتجاه الآن، لذا سيفتح هذا حسابًا جديدًا من الفاصوليا — ضمن الحد الأقصى المحدد لهذا الرابط.",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "zero": "لا يوجد دين في أي اتجاه الآن، لذا سيفتح هذا حسابًا جديدًا بما يصل إلى {n} فاصوليا — ضمن الحد الأقصى المحدد لهذا الرابط.",
@@ -2745,7 +2719,6 @@
   "You already have an open decision (limit 1 open decision per author).": "لديك بالفعل قرار مفتوح (الحد الأقصى هو قرار مفتوح واحد لكل كاتب).",
   "You already have an open decision (limit 1 open per author).": "لديك بالفعل قرار مفتوح (الحد قرار مفتوح واحد لكل كاتب).",
   "You are already a member of this community.": "أنت عضو بالفعل في هذا المجتمع.",
-  "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).": "أنت مستلم المبلغ. نفّذ الشروط بدقة كما تم الاتفاق، وسيقوم الدافع بتحرير رصيدك (ستتلقى المبلغ الصافي بعد خصم رسوم معاملة 1.5% {owned}).",
   "You are the lead convenor of {group}. Hand the lead to someone else first, then you can leave.": "أنت المنسق الرئيسي لـ {group}. سلّم القيادة لشخص آخر أولًا، ثم يمكنك المغادرة.",
   "You are the lead convenor of {group}. Make one of the observers a member first, then hand the lead to them.": "أنت المنسق الرئيسي لـ {group}. اجعل أحد المراقبين عضوًا أولاً، ثم سلّم القيادة إليه.",
   "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
@@ -3260,7 +3233,6 @@
     "many": "{n} رصيدًا",
     "other": "{n} رصيد"
   },
-  "{n} d\u0004a number of days": "{n} ي",
   "{n} day ago|{n} days ago": {
     "zero": "منذ {n} يوم",
     "one": "منذ يوم",
@@ -3317,7 +3289,6 @@
     "many": "{n} ساعة",
     "other": "{n} ساعة"
   },
-  "{n} hr\u0004a number of hours": "{n} س",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
     "zero": "تمت مقارنة {n} من السلع والخدمات",
     "one": "تمت مقارنة سلعة أو خدمة واحدة",
@@ -3342,7 +3313,6 @@
     "many": "{n} عرضًا نشطًا",
     "other": "{n} عرض نشط"
   },
-  "{n} m\u0004a number of months": "{n} ش",
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "zero": "تم العثور على {n} عضو (أول {limit}: اكتب المزيد من الاسم لتضييق البحث)",
     "one": "تم العثور على عضو واحد ({n}) (أول {limit}: اكتب المزيد من الاسم لتضييق البحث)",
@@ -3473,7 +3443,6 @@
     "many": "{n} صوتًا",
     "other": "{n} صوت"
   },
-  "{n} w\u0004a number of weeks": "{n} أس",
   "{n} waiting to be let in|{n} waiting to be let in": {
     "zero": "{n} في انتظار السماح بالدخول",
     "one": "شخص واحد في انتظار السماح بالدخول",
@@ -3655,7 +3624,6 @@
   "✨ Generate New Invite": "✨ إنشاء دعوة جديدة",
   "✨ Highest level reached": "✨ تم الوصول إلى أعلى مستوى",
   "✨ Your Working Style": "✨ نمط عملك",
-  "❌ Cancel Hold": "❌ إلغاء الحجز",
   "⬇️ Export mine": "⬇️ تصدير معاملاتي",
   "⭐ Edit rating for {name} (as {role})": "⭐ تعديل التقييم لـ {name} (بصفته {role})",
   "⭐ Rate {name} as {role}": "⭐ تقييم {name} بصفته {role}",
@@ -3747,14 +3715,6 @@
   "🔒 Send Beans (needs 1 completed trade)": "🔒 إرسال فاصوليا (يتطلب صفقة مكتملة واحدة)",
   "🔒 Send Beans (needs positive balance)": "🔒 إرسال فاصوليا (يتطلب رصيدًا موجبًا)",
   "🔒 This community's listings are for its members": "🔒 قوائم هذا المجتمع لأعضائه",
-  "🔒 Trust Hold: {n} Bean|🔒 Trust Hold: {n} Beans": {
-    "zero": "🔒 حجز الضمان: {n} فاصوليا",
-    "one": "🔒 حجز الضمان: حبة فاصوليا واحدة",
-    "two": "🔒 حجز الضمان: حبتا فاصوليا",
-    "few": "🔒 حجز الضمان: {n} فاصوليا",
-    "many": "🔒 حجز الضمان: {n} فاصوليا",
-    "other": "🔒 حجز الضمان: {n} فاصوليا"
-  },
   "🔒 You can only send beans you currently hold — direct sends require a positive balance.": "🔒 يمكنك فقط إرسال الفاصوليا التي تمتلكها حاليًا — يتطلب الإرسال المباشر رصيدًا موجبًا.",
   "🔔 Notification Preferences": "🔔 تفضيلات الإشعارات",
   "🔥 Purge Account": "🔥 حذف الحساب نهائيًا",
@@ -4922,6 +4882,7 @@
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ لم تكن هذه الرسالة مشفرة، لذا لا يمكن لـ BeanPool تأكيد كاتبها. لم يتم عرضها.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ حدد مجتمعًا واحدًا على الأقل، وإلا يبقى هنا.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ قبلت هذا في {date} · {n} فاصوليا محفوظة بالأمانة",
+  "✅ You took this up on {date}": "✅ قبلت هذا في {date}",
   "✏️ Add a title and start time": "✏️ أضف عنوانًا ووقت بدء",
   "✏️ Fill required fields": "✏️ املأ الحقول المطلوبة",
   "⭐ Review": "⭐ تقييم",
@@ -4998,7 +4959,6 @@
   "Find a chat": "ابحث عن محادثة",
   "No chats yet.": "لا محادثات بعد.",
   "Couldn't load your chats. Try again.": "تعذّر تحميل محادثاتك. حاول مرة أخرى.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "طلبت كسب {credits} رصيدًا (الصافي {net} بعد خصم رسوم 1.5%) {owned} لتلبية هذا الطلب.",
   "Copied": "تم النسخ",
   "Copy\u0004button: copy a message": "نسخ",
   "Copy message": "نسخ الرسالة",
@@ -5132,7 +5092,6 @@
   "Requests, approvals & rejections": "الطلبات والموافقات والرفض",
   "Marketplace activity notifications": "إشعارات نشاط السوق",
   "Held in Trust & System": "الأمانة والنظام",
-  "Credits held in trust, released, or disputed": "الرصيد المحفوظ في الأمانة، أو المحرر، أو المتنازع عليه",
   "Held in trust and system notifications": "إشعارات الأمانة والنظام",
   "When someone asks to join your community": "عندما يطلب أحدهم الانضمام إلى مجتمعك",
   "Control which push notifications wake up your device. Changes are saved automatically.": "تحكّم في الإشعارات الفورية التي تنبه جهازك. يتم حفظ التغييرات تلقائيًا.",
@@ -5744,14 +5703,6 @@
   "Tap a photo to choose what its card shows.": "اضغط على صورة لاختيار ما تعرضه بطاقتها.",
   "/ Yr\u0004price per year": "/ سنة",
   "/ kg\u0004price per kilo": "/ كجم",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "zero": "رسوم 1.5%: يتلقى المساعد {amount} فاصوليا.",
-    "one": "رسوم 1.5%: يتلقى المساعد {amount} فاصوليا.",
-    "two": "رسوم 1.5%: يتلقى المساعد {amount} فاصوليا.",
-    "few": "رسوم 1.5%: يتلقى المساعد {amount} فاصوليا.",
-    "many": "رسوم 1.5%: يتلقى المساعد {amount} فاصوليا.",
-    "other": "رسوم 1.5%: يتلقى المساعد {amount} فاصوليا."
-  },
   "👥 Your contacts": "👥 جهات اتصالك",
   "👥 Import contacts": "👥 استيراد جهات الاتصال",
   "Your contacts are back: {n} person.|Your contacts are back: {n} people.": {
@@ -5837,8 +5788,6 @@
   "ACTUAL YEARS WORKED": "السنوات الفعلية المنجزة",
   "ACTUAL WEIGHT (KILOS)": "الوزن الفعلي (كيلو)",
   "ESTIMATED YEARS": "السنوات التقديرية",
-  "{n} yr\u0004a number of years": "{n} سنة",
-  "{n} kg\u0004a weight in kilos": "{n} كجم",
   "Enter units worked for \"{title}\":": "أدخل الوحدات المنجزة لـ \"{title}\":",
   "Enter units worked for \"deal\":": "أدخل الوحدات المنجزة لـ \"الصفقة\":",
   "Enter days worked for \"{title}\":": "أدخل أيام العمل لـ \"{title}\":",
@@ -5925,6 +5874,8 @@
   "Yearly (/yr)": "سنويًا (/سنة)",
   "Per kilo (/kg)": "بالكيلو (/كجم)",
   "Couldn't load more posts.": "تعذر تحميل المزيد من المنشورات.",
+  "A neighbour offered to do this. Approve to hold the Beans in trust.": "عرض أحد الجيران القيام بهذا. وافق لحجز الفاصوليا في الضمان.",
+  "Could not cancel.": "تعذر الإلغاء.",
   "Update your name & photo": "حدّث اسمك وصورتك",
   "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "تم حذف حسابك، ولكن تعذر مسح هذا المتصفح ({reason}). استخدم {signOut} للإنهاء.",
   "Beans only": "فاصوليا فقط",
@@ -5932,13 +5883,5 @@
   "Pricing Guide": "دليل التسعير",
   "Polls": "استطلاعات",
   "Add a post": "إضافة منشور",
-  "Filters": "عوامل التصفية",
-  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
-    "zero": "لا يُحجز أي شيء حتى يوافق المُقرض. بعدها تُحفظ {n} فاصوليا بالأمانة، وبعد إعادة الغرض يحصل المُقرض على {net}. تذهب رسوم السوق البالغة {rate} إلى المشاع.",
-    "one": "لا يُحجز أي شيء حتى يوافق المُقرض. بعدها تُحفظ فاصوليا واحدة ({n}) بالأمانة، وبعد إعادة الغرض يحصل المُقرض على {net}. تذهب رسوم السوق البالغة {rate} إلى المشاع.",
-    "two": "لا يُحجز أي شيء حتى يوافق المُقرض. بعدها تُحفظ {n} فاصوليتان بالأمانة، وبعد إعادة الغرض يحصل المُقرض على {net}. تذهب رسوم السوق البالغة {rate} إلى المشاع.",
-    "few": "لا يُحجز أي شيء حتى يوافق المُقرض. بعدها تُحفظ {n} فاصوليا بالأمانة، وبعد إعادة الغرض يحصل المُقرض على {net}. تذهب رسوم السوق البالغة {rate} إلى المشاع.",
-    "many": "لا يُحجز أي شيء حتى يوافق المُقرض. بعدها تُحفظ {n} فاصوليا بالأمانة، وبعد إعادة الغرض يحصل المُقرض على {net}. تذهب رسوم السوق البالغة {rate} إلى المشاع.",
-    "other": "لا يُحجز أي شيء حتى يوافق المُقرض. بعدها تُحفظ {n} فاصوليا بالأمانة، وبعد إعادة الغرض يحصل المُقرض على {net}. تذهب رسوم السوق البالغة {rate} إلى المشاع."
-  }
+  "Filters": "عوامل التصفية"
 }

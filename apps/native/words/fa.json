@@ -843,7 +843,6 @@
   "Delete": "حذف",
   "Failed to delete post": "حذف پست ناموفق بود",
   "Approved": "تأیید شد",
-  "Funds locked in trust successfully.": "موجودی با موفقیت در امانت قفل شد.",
   "The chat could not be opened.": "چت باز نشد.",
   "Offer declined": "پیشنهاد رد شد",
   "Your message wasn't sent. It's in the chat, ready to send again.": "پیام شما ارسال نشد. در چت آماده ارسال مجدد است.",
@@ -877,25 +876,18 @@
   "CONFIRM ACTUAL UNITS WORKED": "تأیید واحدهای واقعی کارکرد",
   "Actual time worked": "زمان واقعی کارکرد",
   "e.g. {amount}": "مثلاً {amount}",
-  "Adjust the final time up or down if the scope changed. The final credits released will be calculated automatically.": "در صورت تغییر حجم کار، زمان نهایی را تنظیم کنید. اعتبار نهایی آزادشده به طور خودکار محاسبه می‌شود.",
   "Loading": "در حال بارگذاری",
   "Trust transaction details are still loading. Please wait a moment and try again.": "جزئیات معامله امانت در حال بارگذاری است. لطفاً کمی صبر کرده و دوباره تلاش کنید.",
   "Processing...": "در حال پردازش...",
   "Release Beans": "آزادسازی لوبیا",
   "✅ Release Beans": "✅ آزادسازی لوبیا",
   "⏳ Pending Release by {name}": "⏳ در انتظار آزادسازی توسط {name}",
-  "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "شما دریافت‌کننده هستید. شرایط را دقیقاً طبق توافق انجام دهید، سپس از پرداخت‌کننده بخواهید اعتبار را آزاد کند. مبلغ خالص را منهای ۱.۵٪ کارمزد {owned} دریافت خواهید کرد (برای توازن صندوق مشترک کسر می‌شود).",
   "(100% community owned)": "(۱۰۰٪ متعلق به جامعه)",
-  "Note: If this post is still visible here, you have not yet received your credits.": "نکته: اگر این پست هنوز اینجا قابل مشاهده است، هنوز اعتبار خود را دریافت نکرده‌اید.",
   "💬 Message {name}": "💬 پیام به {name}",
   "Cancels the transaction and returns the post to the market": "معامله را لغو می‌کند و پست را به بازار برمی‌گرداند",
-  "Cancel Transaction": "لغو معامله",
-  "Return post to the market?": "پست به بازار بازگردانده شود؟",
   "No": "خیر",
-  "Yes, Cancel": "بله، لغو شود",
   "Already Updated": "قبلاً به‌روزرسانی شده",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "این معامله قبلاً در دستگاه دیگری لغو یا تکمیل شده است. فید شما به‌روزرسانی می‌شود.",
-  "❌ Cancel Trust Hold": "❌ لغو نگهداری در امانت",
   "✅ Deal Completed": "✅ معامله تکمیل شد",
   "This deal has concluded successfully and credits have been processed on the Ledger.": "این معامله با موفقیت به پایان رسید و اعتبار در دفتر کل ثبت شد.",
   "✏️ Edit Post": "✏️ ویرایش پست",
@@ -920,20 +912,12 @@
   "Activating…": "در حال فعال‌سازی…",
   "▶️ Activate Offer": "▶️ فعال‌سازی پیشنهاد",
   "Deal Established": "معامله برقرار شد",
-  "You have committed {credits} credits ({hours} hours) to a Trust Wallet for this offer.": "شما {credits} اعتبار ({hours} ساعت) را در کیف پول امانت برای این پیشنهاد متعهد شدید.",
-  "You have committed {credits} credits to a Trust Wallet for this offer.": "شما {credits} اعتبار را در کیف پول امانت برای این پیشنهاد متعهد شدید.",
-  "You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "شما درخواست کسب {credits} اعتبار ({hours} ساعت) (خالص {net} پس از ۱.۵٪ کارمزد) {owned} برای برآوردن این نیاز را داده‌اید.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "شما درخواست کسب {credits} اعتبار (خالص {net} پس از ۱.۵٪ کارمزد) {owned} برای برآوردن این نیاز را داده‌اید.",
   "Withdrawing...": "در حال پس گرفتن...",
   "Withdraw Request": "پس گرفتن درخواست",
   "Accept this Offer?": "این پیشنهاد پذیرفته شود؟",
-  "🔒 Trust Wallet Protocol": "🔒 پروتکل کیف پول امانت",
-  "By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "با ادامه دادن، {credits} اعتبار به کیف پول موقت امانت اختصاص می‌دهید. پس از تکمیل، ارائه‌دهنده اعتبار را خالص پس از ۱.۵٪ کارمزد {owned} برای صندوق مشترک دریافت می‌کند.",
-  "By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "با ادامه دادن، اعتبار مجاز خود را به کیف پول موقت امانت اختصاص می‌دهید. پس از تکمیل، ارائه‌دهنده اعتبار را خالص پس از ۱.۵٪ کارمزد {owned} برای صندوق مشترک دریافت می‌کند.",
   "TRUST COMMITMENT (HOURS)": "تعهد امانت (ساعت)",
   "Trust commitment in hours": "تعهد امانت به ساعت",
   "Hours": "ساعت",
-  "Credits will be required upon approval.": "اعتبار پس از تأیید مورد نیاز خواهد بود.",
   "This post was already accepted or modified elsewhere. Refreshing your screen...": "این پست قبلاً در جای دیگری پذیرفته یا ویرایش شده است. در حال بازخوانی صفحه...",
   "Confirm": "تأیید",
   "Finish your profile first": "ابتدا پروفایل خود را تکمیل کنید",
@@ -952,7 +936,6 @@
   "Offered to fulfill": "پیشنهاد انجام داده است",
   "💬 Message": "💬 پیام",
   "Deny": "رد کردن",
-  "Approve & Commit": "تأیید و تعهد",
   "★ Edit rating for {name}": "★ ویرایش امتیاز برای {name}",
   "★ Rate {name}": "★ امتیاز دادن به {name}",
   "Rate {n} star|Rate {n} stars": {
@@ -1366,9 +1349,7 @@
     "one": "{n} لوبیا به ارائه‌دهنده آزاد شود؟ این اقدام نهایی است.",
     "other": "{n} لوبیا به ارائه‌دهنده آزاد شود؟ این اقدام نهایی است."
   },
-  "Cancel Deal": "لغو معامله",
   "Could not cancel.": "امکان لغو وجود نداشت.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "مشاهده پست",
   "Notice\u0004alert title": "توجه",
   "Transaction details not found locally. Please try viewing the post.": "جزئیات معامله به صورت محلی یافت نشد. لطفاً پست را مشاهده کنید.",
@@ -1598,7 +1579,6 @@
   "Beans held in trust.": "لوبیاها در امانت نگهداری می‌شوند.",
   "Payment of Beans released to you.": "پرداخت لوبیا به شما آزاد شد.",
   "Payment of Beans released to the provider.": "پرداخت لوبیا به ارائه‌دهنده آزاد شد.",
-  "Trust hold cancelled and funds refunded.": "نگهداری در امانت لغو شد و موجودی بازگردانده شد.",
   "🔒 This message couldn't be verified, so it isn't shown.": "🔒 این پیام قابل تأیید نبود، بنابراین نمایش داده نمی‌شود.",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ این پیام رمزگذاری نشده بود، بنابراین BeanPool نمی‌تواند تأیید کند چه کسی آن را نوشته است. نمایش داده نمی‌شود.",
   "Shown out of the order it was written in.": "خارج از ترتیبی که نوشته شده بود نمایش داده می‌شود.",
@@ -1938,7 +1918,6 @@
   "Requests, approvals & rejections": "درخواست‌ها، تأییدها و ردها",
   "Marketplace activity notifications": "اعلان‌های فعالیت در بازارچه",
   "Held in Trust & System": "امانی و سیستم",
-  "Credits held in trust, released, or disputed": "اعتبارهای امانی، آزادشده یا مورد مناقشه",
   "Held in trust and system notifications": "اعلان‌های امانی و سیستم",
   "Event reminders": "یادآوری‌های رویداد",
   "Before an event you are going to, or interested in, starts": "قبل از شروع رویدادی که قصد شرکت در آن را دارید یا به آن علاقه‌مندید",
@@ -4757,15 +4736,6 @@
   "Price": "قیمت",
   "FREE": "رایگان",
   "Not sure what to charge? View the Community Pricing Guide": "مطمئن نیستید چه قیمتی تعیین کنید؟ راهنمای قیمت‌گذاری جامعه را ببینید",
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "۱.۵٪ کارمزد: {amount} لوبیا دریافت خواهید کرد.",
-    "other": "۱.۵٪ کارمزد: {amount} لوبیا دریافت خواهید کرد."
-  },
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "۱.۵٪ کارمزد: انجام‌دهنده {amount} لوبیا دریافت می‌کند.",
-    "other": "۱.۵٪ کارمزد: انجام‌دهنده {amount} لوبیا دریافت می‌کند."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "۱.۵٪ کارمزد تراکنش، سرمایه پروژه‌ها و توان پرداخت جامعه را تأمین می‌کند.",
   "Learn more ⓘ": "اطلاعات بیشتر ⓘ",
   "🔁 Repeatable — keep listing active for ongoing bookings": "🔁 تکرارپذیر — فعال نگه داشتن آگهی برای رزروهای مداوم",
   "💸 Cash also needed — for fuel or materials": "💸 وجه نقد هم نیاز است — برای سوخت یا مواد اولیه",
@@ -5363,7 +5333,6 @@
   "Books: how it's going": "دفتر حساب: اوضاع چطور پیش می‌رود",
   "Fee": "کارمزد",
   "Free": "رایگان",
-  "Free to borrow. Nothing is held: the lender says yes first.": "امانت گرفتن رایگان است. چیزی کسر نمی‌شود: ابتدا امانت‌دهنده موافقت می‌کند.",
   "Go on": "ادامه",
   "Go on to post": "ادامه برای ارسال",
   "Go straight in and add what you keep.": "مستقیماً وارد شوید و آنچه نگه می‌دارید را اضافه کنید.",
@@ -5381,7 +5350,6 @@
   "No thanks": "نه، ممنون",
   "No tools here yet. They come with updates of the app.": "هنوز ابزاری اینجا نیست. با به‌روزرسانی‌های برنامه اضافه می‌شوند.",
   "Nothing is held until the lender says yes.": "تا زمانی که امانت‌دهنده موافقت نکند، چیزی نگه داشته نمی‌شود.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "تا زمانی که امانت‌دهنده موافقت نکند، چیزی نگه داشته نمی‌شود. سپس کارمزد به یک کیف پول موقت امانت می‌رود، و پس از بازگرداندن، امانت‌دهنده آن را با کسر ۱.۵٪ کارمزد تراکنش {owned} برای تأمین صندوق مشترک دریافت می‌کند.",
   "Notifications are off for BeanPool on this phone, so reminders can't show.": "اعلان‌های BeanPool روی این تلفن خاموش است، بنابراین یادآوری‌ها نمایش داده نمی‌شوند.",
   "Open {tool}": "باز کردن {tool}",
   "Options for {tool}": "گزینه‌های {tool}",
@@ -5407,30 +5375,6 @@
   "Update": "به‌روزرسانی",
   "Update BeanPool to use it. Your version is shown at the foot of Settings.": "برای استفاده از آن، BeanPool را به‌روزرسانی کنید. نسخه شما در پایین تنظیمات نشان داده شده است.",
   "You have an unfinished post on the map. Going on replaces it.": "شما یک پست ناتمام روی نقشه دارید. ادامه دادن، آن را جایگزین می‌کند.",
-  "You have committed {credits} credits ({n} day) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} days) to a Trust Wallet for this offer.": {
-    "one": "شما {credits} اعتبار ({n} روز) را در کیف پول امانت برای این پیشنهاد متعهد شدید.",
-    "other": "شما {credits} اعتبار ({n} روز) را در کیف پول امانت برای این پیشنهاد متعهد شدید."
-  },
-  "You have committed {credits} credits ({n} month) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} months) to a Trust Wallet for this offer.": {
-    "one": "شما {credits} اعتبار ({n} ماه) را در کیف پول امانت برای این پیشنهاد متعهد شدید.",
-    "other": "شما {credits} اعتبار ({n} ماه) را در کیف پول امانت برای این پیشنهاد متعهد شدید."
-  },
-  "You have committed {credits} credits ({n} week) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} weeks) to a Trust Wallet for this offer.": {
-    "one": "شما {credits} اعتبار ({n} هفته) را در کیف پول امانت برای این پیشنهاد متعهد شدید.",
-    "other": "شما {credits} اعتبار ({n} هفته) را در کیف پول امانت برای این پیشنهاد متعهد شدید."
-  },
-  "You have requested to earn {credits} credits ({n} day) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "شما درخواست کسب {credits} اعتبار ({n} روز) (خالص {net} پس از ۱.۵٪ کارمزد) {owned} برای برآوردن این نیاز را داده‌اید.",
-    "other": "شما درخواست کسب {credits} اعتبار ({n} روز) (خالص {net} پس از ۱.۵٪ کارمزد) {owned} برای برآوردن این نیاز را داده‌اید."
-  },
-  "You have requested to earn {credits} credits ({n} month) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "شما درخواست کسب {credits} اعتبار ({n} ماه) (خالص {net} پس از ۱.۵٪ کارمزد) {owned} برای برآوردن این نیاز را داده‌اید.",
-    "other": "شما درخواست کسب {credits} اعتبار ({n} ماه) (خالص {net} پس از ۱.۵٪ کارمزد) {owned} برای برآوردن این نیاز را داده‌اید."
-  },
-  "You have requested to earn {credits} credits ({n} week) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "شما درخواست کسب {credits} اعتبار ({n} هفته) (خالص {net} پس از ۱.۵٪ کارمزد) {owned} برای برآوردن این نیاز را داده‌اید.",
-    "other": "شما درخواست کسب {credits} اعتبار ({n} هفته) (خالص {net} پس از ۱.۵٪ کارمزد) {owned} برای برآوردن این نیاز را داده‌اید."
-  },
   "Your community asks for a profile photo before you post.": "جامعه شما پیش از ارسال پست، عکس پروفایل می‌خواهد.",
   "Your community's server can't keep a copy yet, so for now it stays on this phone only.": "سرور جامعه‌تان هنوز نمی‌تواند نسخه‌ای نگه دارد، بنابراین فعلاً فقط روی این تلفن می‌ماند.",
   "for {n} day|for {n} days": {
@@ -5647,11 +5591,6 @@
   "The purpose statement is what the community judges the project or enterprise against.": "بیانیه هدف معیاری است که جامعه بر اساس آن پروژه یا طرح را می‌سنجد.",
   "Newest from elsewhere": "تازه‌ترین‌ها از جاهای دیگر",
   "{amount} · held in trust": "{amount} · در امانت",
-  "Cancel Hold": "لغو امانت",
-  "Are you sure you want to cancel this hold? The Beans held in trust will be refunded.": "آیا از لغو این امانت مطمئن هستید؟ اعتبار بازگردانده خواهد شد.",
-  "The hold has been cancelled and the Beans refunded.": "امانت لغو شد و اعتبار بازگردانده شد.",
-  "Could not cancel the hold.": "لغو امانت امکان‌پذیر نبود.",
-  "Cancel this deal? The Beans held in trust will be refunded.": "این معامله لغو شود؟ امانت بازگردانده خواهد شد.",
   "Failed to purge account from node. Active deals holding Beans in trust may need to be completed or cancelled first.": "پاک‌سازی حساب از سرور انجام نشد. ممکن است ابتدا لازم باشد مبادلات امانی فعال تکمیل یا لغو شوند.",
   "When a trade cannot be agreed upon, community administrators provide transparent dispute arbitration for deals held in trust and stalled over 7 days.": "هنگامی که توافق ممکن نباشد، مدیران جامعه داوری شفافی را برای امانت‌های بیش از ۷ روز معلق فراهم می‌سازند.",
   "**Release to Seller:** Disburses the Beans held in trust to the seller (with standard community fee).": "**آزادسازی برای فروشنده:** اعتبار در امانت را به فروشنده پرداخت می‌کند (با کسر کارمزد استاندارد جامعه).",
@@ -5805,7 +5744,6 @@
   "Add {tool} to Your tools": "افزودن {tool} به ابزارهای شما",
   "After this, no copy this phone knows of can bring your account back. Only your 12 words can, so write them down first.": "بعد از این، هیچ نسخه‌ای که این گوشی می‌شناسد نمی‌تواند حساب شما را برگرداند. فقط ۱۲ کلمهٔ شما می‌تواند، پس نخست آن‌ها را بنویسید.",
   "After this, no copy this phone knows of can bring your account back. Unless you have your 12 words written down, losing this phone loses your account: an admin can only move your Beans and name to a new key.": "بعد از این، هیچ نسخه‌ای که این گوشی می‌شناسد نمی‌تواند حساب شما را برگرداند. اگر ۱۲ کلمهٔ خود را ننوشته باشید، گم کردن این گوشی یعنی گم کردن حساب: مدیر فقط می‌تواند لوبیا و نام شما را به یک کلید تازه منتقل کند.",
-  "Alerts for trust events (credits locked, released, cancelled)": "هشدارهای رویدادهای اعتماد (اعتبار قفل‌شده، آزادشده، لغوشده)",
   "All crops": "همه محصولات",
   "All deals": "همه معاملات",
   "All deals, in the Market": "همه معاملات، در بازار",
@@ -6486,6 +6424,7 @@
   "…more\u0004shows the rest of a long message": "…بیشتر",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ با خاموش بودن لوبیا، نمی‌توانید اینجا معامله‌ای را کامل کنید، پس نمی‌توانید پیشنهاد دهید. مدیران سرور می‌توانند.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ شما این را در {date} پذیرفتید · {n} لوبیا در امانت نگه داشته شده",
+  "✅ You took this up on {date}": "✅ شما این را در {date} پذیرفتید",
   "👥 Your community's admins": "👥 مدیران جامعه شما",
   "💻 Scan from a browser": "💻 از یک مرورگر اسکن کنید",
   "📋 Copy": "📋 رونوشت",
@@ -7176,10 +7115,6 @@
   "A code to sign a computer in": "کدی برای ورود یک رایانه",
   "That code signs a computer in to your community's Settings. For owners, admins and moderators: open Settings → Manage this community from a computer (Moderate, for a moderator) and scan it there.": "این کد یک رایانه را به تنظیمات جامعهٔ شما وارد می‌کند. برای مالکان، مدیران و ناظران: تنظیمات ← مدیریت این جامعه از طریق رایانه (یا برای ناظران، «نظارت») را باز کرده و کد را آنجا اسکن کنید.",
   "Open Manage from a computer": "باز کردن مدیریت از رایانه",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "کارمزد ۱٫۵٪: کمک‌کننده {amount} لوبیا دریافت می‌کند.",
-    "other": "کارمزد ۱٫۵٪: کمک‌کننده {amount} لوبیا دریافت می‌کند."
-  },
   "{n} partner|{n} partners": {
     "one": "{n} همکار معامله",
     "other": "{n} همکار معامله"
@@ -7441,22 +7376,6 @@
     "one": "{n} کیلو",
     "other": "{n} کیلو"
   },
-  "You have committed {credits} credits ({n} year) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} years) to a Trust Wallet for this offer.": {
-    "one": "شما {credits} اعتبار ({n} سال) را در کیف پول امانت برای این پیشنهاد متعهد شدید.",
-    "other": "شما {credits} اعتبار ({n} سال) را در کیف پول امانت برای این پیشنهاد متعهد شدید."
-  },
-  "You have committed {credits} credits ({n} kilo) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} kilos) to a Trust Wallet for this offer.": {
-    "one": "شما {credits} اعتبار ({n} کیلو) را در کیف پول امانت برای این پیشنهاد متعهد شدید.",
-    "other": "شما {credits} اعتبار ({n} کیلو) را در کیف پول امانت برای این پیشنهاد متعهد شدید."
-  },
-  "You have requested to earn {credits} credits ({n} year) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "شما درخواست کسب {credits} اعتبار ({n} سال) (خالص {net} پس از ۱٫۵٪ کارمزد تراکنش) {owned} برای برآوردن این نیاز را داده‌اید.",
-    "other": "شما درخواست کسب {credits} اعتبار ({n} سال) (خالص {net} پس از ۱٫۵٪ کارمزد تراکنش) {owned} برای برآوردن این نیاز را داده‌اید."
-  },
-  "You have requested to earn {credits} credits ({n} kilo) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "شما درخواست کسب {credits} اعتبار ({n} کیلو) (خالص {net} پس از ۱٫۵٪ کارمزد تراکنش) {owned} برای برآوردن این نیاز را داده‌اید.",
-    "other": "شما درخواست کسب {credits} اعتبار ({n} کیلو) (خالص {net} پس از ۱٫۵٪ کارمزد تراکنش) {owned} برای برآوردن این نیاز را داده‌اید."
-  },
   "CONFIRM ACTUAL YEARS WORKED": "تأیید سال‌های واقعی کارکرد",
   "CONFIRM ACTUAL WEIGHT (KILOS)": "تأیید وزن واقعی (کیلو)",
   "TRUST COMMITMENT (UNITS)": "تعهد امانت (واحد)",
@@ -7516,6 +7435,7 @@
   "Couldn't load more posts.": "بارگیری پست‌های بیشتر ممکن نشد.",
   "Phone or email": "تلفن یا ایمیل",
   "🔍 Search": "🔍 جستجو",
+  "Adjust the final time up or down if the scope changed. The Beans released are worked out from it.": "اگر دامنه کار تغییر کرده، زمان نهایی را کم یا زیاد کنید. لوبیای آزادشده از آن حساب می‌شود.",
   "Update your name & photo": "نام و عکس خود را به‌روز کنید",
   "To take BeanPool off this phone altogether, use {signOut}.": "برای حذف کامل BeanPool از این تلفن، از {signOut} استفاده کنید.",
   "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "برای حذف کامل BeanPool از این تلفن، جابه‌جا شوید، سپس از تنظیمات ← {signOut} استفاده کنید.",

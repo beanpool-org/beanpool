@@ -55,15 +55,6 @@
   "1 member. You're first. Invite someone.": "1 உறுப்பினர். நீங்கள்தான் முதலாமவர். யாரையாவது அழையுங்கள்.",
   "1 of {waiting}": "{waiting}-இல் 1",
   "1 week before": "1 வாரத்திற்கு முன்",
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "1.5% கட்டணம்: நிறைவேற்றுபவர் {amount} பயறு பெறுவார்.",
-    "other": "1.5% கட்டணம்: நிறைவேற்றுபவர் {amount} பயறு பெறுவார்."
-  },
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "1.5% கட்டணம்: நீங்கள் {amount} பயறு பெறுவீர்கள்.",
-    "other": "1.5% கட்டணம்: நீங்கள் {amount} பயறு பெறுவீர்கள்."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "1.5% பரிவர்த்தனைக் கட்டணம் சமூகத் திட்டங்களுக்கும் நிதி நிலைத்தன்மைக்கும் உதவுகிறது.",
   "100% Community-Owned: All collected fees remain inside the pool for local grants and solvency—never taken for private profit.": "100% சமூகத்திற்குச் சொந்தமானது: வசூலிக்கப்படும் அனைத்துக் கட்டணங்களும் உள்ளூர் மானியங்கள் மற்றும் நிதி நிலைத்தன்மைக்காகக் குழுவிற்குள்ளேயே இருக்கும் — தனிநபர் லாபத்திற்காக ஒருபோதும் எடுக்கப்படாது.",
   "12 words checked {date}": "12 சொற்கள் சரிபார்க்கப்பட்டது {date}",
   "1y": "1 ஆண்",
@@ -96,7 +87,6 @@
   "A leader, a goal, an end date": "ஒரு தலைவர், ஓர் இலக்கு, ஒரு முடிவு தேதி",
   "A look around the app": "செயலியைப் பற்றிய ஒரு பார்வை",
   "A member": "ஓர் உறுப்பினர்",
-  "A neighbour offered to do this. Approve to hold the Beans safely.": "ஓர் அண்டை வீட்டார் இதைச் செய்ய முன்வந்துள்ளார். பயறுகளைப் பாதுகாப்பாக வைத்திருக்க ஒப்புதல் அளிக்கவும்.",
   "A new post": "ஒரு புதிய பதிவு",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a collaborator.": "0 உறுதிமொழியும் செல்லுபடியாகும்: தகுதியை உறுதியளிக்காமல் அதை இயக்க உதவும் ஒருவர் இன்னும் பங்களிப்பாளராக இருக்க முடியும்.",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a keeper.": "0 உறுதிமொழியும் செல்லுபடியாகும்: தகுதியை உறுதியளிக்காமல் அதை இயக்க உதவும் ஒருவர் இன்னும் பொறுப்பாளராக இருக்க முடியும்.",
@@ -234,7 +224,6 @@
   "Appearance": "தோற்றம்",
   "Apply — {distance} radius": "பயன்படுத்து — {distance} ஆரம்",
   "Approve": "அங்கீகரி",
-  "Approve & Hold in Trust": "அங்கீகரித்து நம்பக வைப்பில் வை",
   "Approve Bid ({amount} 🫘)": "விலைப்புள்ளியை அங்கீகரி ({amount} 🫘)",
   "Approve and hold in trust": "ஒப்புதல் அளித்து நம்பிக்கையுடன் வைக்கவும்",
   "Approve and release": "ஒப்புதல் அளித்து விடுவிக்கவும்",
@@ -363,8 +352,6 @@
   "Cancel this date": "இந்தத் தேதியை ரத்துசெய்",
   "Cancel this date: {date}": "இந்தத் தேதியை ரத்துசெய்: {date}",
   "Cancel this event? Everyone will see it as cancelled.": "இந்த நிகழ்வை ரத்துசெய்யவா? அனைவரும் இதை ரத்துசெய்யப்பட்டதாகப் பார்ப்பார்கள்.",
-  "Cancel this hold and refund the credits?": "இந்த வைப்பை ரத்துசெய்து கிரெடிட்டுகளைத் திரும்பப்பெறவா?",
-  "Cancel this transaction and return the post to the market?": "இந்தப் பரிவர்த்தனையை ரத்துசெய்து பதிவை மீண்டும் சந்தைக்குத் திருப்பவா?",
   "Cancel {date} and make a one-off on another date?": "{date}-ஐ ரத்துசெய்துவிட்டு வேறொரு தேதியில் ஒருமுறை நிகழ்வை உருவாக்கவா?",
   "Cancel {date}? Everyone going that day is told.": "{date}-ஐ ரத்துசெய்யவா? அன்று வருவதாகக் கூறிய அனைவருக்கும் தெரிவிக்கப்படும்.",
   "Cancel, and keep near {town}": "ரத்து செய்யவும், {town} அருகிலேயே வைக்கவும்",
@@ -588,7 +575,6 @@
   "Credit Line": "கடன் வரம்பு",
   "Credits (🫘 Beans)": "வரவுகள் (🫘 பயறுகள்)",
   "Credits transacted through community exchange": "சமூகப் பரிமாற்றம் மூலம் பரிவர்த்தனை செய்யப்பட்ட வரவுகள்",
-  "Credits will be reserved based on this estimate.": "இந்த மதிப்பீட்டின் அடிப்படையில் கிரெடிட்கள் ஒதுக்கப்படும்.",
   "Crystal": "படிகம்",
   "Current Commons Balance": "தற்போதைய பொது நிதி இருப்பு",
   "Customer: {name}": "வாடிக்கையாளர்: {name}",
@@ -729,7 +715,6 @@
   "Failed to approve member": "உறுப்பினருக்கு ஒப்புதல் அளிக்க முடியவில்லை",
   "Failed to approve offer. Check your balance.": "சலுகையை அங்கீகரிப்பதில் தோல்வி. உங்கள் இருப்பைச் சரிபார்க்கவும்.",
   "Failed to block user. Please try again.": "பயனரை முடக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
-  "Failed to cancel hold.": "வைப்பை ரத்துசெய்வதில் தோல்வி.",
   "Failed to cancel request": "கோரிக்கையை ரத்துசெய்வதில் தோல்வி",
   "Failed to cancel transaction": "பரிவர்த்தனையை ரத்துசெய்வதில் தோல்வி",
   "Failed to cancel wind-up": "முடித்துக்கொள்ளும் செயல்முறையை ரத்து செய்ய முடியவில்லை",
@@ -828,7 +813,6 @@
   "Formula": "சூத்திரம்",
   "Found a link to your {platform} channel. Would you like to share it to The Pulse?": "உங்கள் {platform} சேனலுக்கான இணைப்பு கிடைத்தது. அதை பல்ஸில் பகிர விரும்புகிறீர்களா?",
   "Founding": "நிறுவனர்கள்",
-  "Free to borrow. Nothing is held: the lender says yes first.": "இரவல் பெற இலவசம். எதுவும் நிறுத்தி வைக்கப்படாது: முதலில் இரவல் தருபவர் ஒப்புக்கொள்ள வேண்டும்.",
   "Free, a swap, or ask": "இலவசம், பண்டமாற்று அல்லது கேட்கவும்",
   "Freeze Credit": "கடனை முடக்கு",
   "Friends": "நண்பர்கள்",
@@ -896,7 +880,6 @@
   "Hide this post from feed?": "இந்தப் பதிவை ஊட்டத்திலிருந்து மறைக்கவா?",
   "Hide {name}'s 12 words": "{name}-இன் 12 சொற்களை மறைக்கவும்",
   "History": "வரலாறு",
-  "Hold cancelled and credits refunded.": "வைப்பு ரத்துசெய்யப்பட்டு கிரெடிட்கள் திரும்பப்பெறப்பட்டன.",
   "Holiday Mode": "விடுமுறை முறை",
   "Home\u0004tab": "முகப்பு",
   "Home is full: remove a card to add one.": "முகப்பு நிரம்பியுள்ளது: புதியதைச் சேர்க்க ஓர் அட்டையை அகற்றவும்.",
@@ -1296,7 +1279,6 @@
   "Nothing has come from your phone yet. This code is from {host}. If your phone says it is from a server it doesn't use, open BeanPool at your own community's address, or join {host} on your phone first, then scan again. If your phone shows no digits, update the BeanPool app on it, then scan again.": "உங்கள் தொலைபேசியிலிருந்து இன்னும் எதுவும் வரவில்லை. இந்தக் குறியீடு {host}-இலிருந்து வந்தது. உங்கள் தொலைபேசி இது தான் பயன்படுத்தாத சர்வரிலிருந்து வந்தது என்று சொன்னால், உங்கள் சொந்த சமூகத்தின் முகவரியில் BeanPool-ஐத் திறக்கவும், அல்லது முதலில் உங்கள் தொலைபேசியில் {host}-இல் சேர்ந்து, பிறகு மீண்டும் ஸ்கேன் செய்யவும். உங்கள் தொலைபேசி எண்களைக் காட்டவில்லை என்றால், அதில் உள்ள BeanPool செயலியைப் புதுப்பித்து, பிறகு மீண்டும் ஸ்கேன் செய்யவும்.",
   "Nothing here yet. Be the first:": "இங்கு இன்னும் எதுவும் இல்லை. முதலாவதாக இருங்கள்:",
   "Nothing is held until the lender says yes.": "இரவல் தருபவர் ஒப்புக்கொள்ளும் வரை எதுவும் நிறுத்தி வைக்கப்படாது.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "இரவல் தருபவர் ஒப்புக்கொள்ளும் வரை எதுவும் நிறுத்தி வைக்கப்படாது. பின்னர் கட்டணம் தற்காலிக பொறுப்புடைமைப் பணப்பைக்குச் செல்லும், அது திரும்பியதும் இரவல் தருபவர் பொதுத் தொகுப்புக்கு 1.5% பரிவர்த்தனை கட்டணம் {owned} போக அதைப் பெறுவார்.",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "தற்போது இரு வழிகளிலும் எதுவும் பாக்கி இல்லை, எனவே இது பயறுகளின் புதிய கணக்கைத் திறக்கும் — இந்த இணைப்பிற்கு அமைக்கப்பட்ட உச்சவரம்பிற்குள்.",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "தற்போது இரு வழிகளிலும் எதுவும் பாக்கி இல்லை, எனவே இது {n} பயறு வரையிலான புதிய கணக்கைத் திறக்கும் — இந்த இணைப்பிற்கு அமைக்கப்பட்ட உச்சவரம்பிற்குள்.",
@@ -2532,7 +2514,6 @@
   "You already have an open decision (limit 1 open decision per author).": "உங்களிடம் ஏற்கனவே ஒரு திறந்த முடிவு உள்ளது (ஒருவருக்கு 1 திறந்த முடிவு மட்டுமே).",
   "You already have an open decision (limit 1 open per author).": "உங்களிடம் ஏற்கனவே ஒரு திறந்த முடிவு உள்ளது (ஒருவருக்கு 1 மட்டுமே அனுமதி).",
   "You are already a member of this community.": "நீங்கள் ஏற்கனவே இந்தச் சமூகத்தில் உறுப்பினராக உள்ளீர்கள்.",
-  "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).": "நீங்கள் பெறுநர். ஒப்புக்கொண்டபடி விதிமுறைகளை நிறைவேற்றுங்கள், செலுத்துபவர் உங்கள் கிரெடிட்டுகளை விடுவிப்பார் (1.5% பரிவர்த்தனை கட்டணம் {owned} கழித்து நிகரத் தொகையைப் பெறுவீர்கள்).",
   "You are the lead convenor of {group}. Hand the lead to someone else first, then you can leave.": "நீங்கள் {group}-இன் முதன்மை ஒருங்கிணைப்பாளர். முதலில் பொறுப்பை வேறொருவருக்கு ஒப்படைக்கவும், அதன் பிறகு நீங்கள் வெளியேறலாம்.",
   "You are the lead convenor of {group}. Make one of the observers a member first, then hand the lead to them.": "நீங்கள் {group}-இன் முதன்மை ஒருங்கிணைப்பாளர். முதலில் பார்வையாளர்களில் ஒருவரை உறுப்பினராக்குங்கள், பின்னர் அவரிடம் முதன்மைப் பொறுப்பை ஒப்படையுங்கள்.",
   "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
@@ -2951,7 +2932,6 @@
     "one": "{n} வரவு",
     "other": "{n} வரவுகள்"
   },
-  "{n} d\u0004a number of days": "{n} நாள்",
   "{n} day ago|{n} days ago": {
     "one": "{n} நாளுக்கு முன்",
     "other": "{n} நாட்களுக்கு முன்"
@@ -2980,7 +2960,6 @@
     "one": "{n} மணிநேரம்",
     "other": "{n} மணிநேரங்கள்"
   },
-  "{n} hr\u0004a number of hours": "{n} மணி",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "{n} உருப்படி & சேவை அளவிடப்பட்டது",
     "other": "{n} உருப்படிகள் & சேவைகள் அளவிடப்பட்டன"
@@ -2993,7 +2972,6 @@
     "one": "{n} நேரலை சலுகை",
     "other": "{n} நேரலை சலுகைகள்"
   },
-  "{n} m\u0004a number of months": "{n} மாதம்",
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "one": "{n} உறுப்பினர் கண்டறியப்பட்டார் (முதல் {limit}: வரம்பைக் குறைக்க பெயரின் கூடுதல் எழுத்துக்களைத் தட்டச்சு செய்யவும்)",
     "other": "{n} உறுப்பினர்கள் கண்டறியப்பட்டனர் (முதல் {limit}: வரம்பைக் குறைக்க பெயரின் கூடுதல் எழுத்துக்களைத் தட்டச்சு செய்யவும்)"
@@ -3060,7 +3038,6 @@
     "one": "{n} வாக்கு",
     "other": "{n} வாக்குகள்"
   },
-  "{n} w\u0004a number of weeks": "{n} வாரம்",
   "{n} waiting to be let in|{n} waiting to be let in": {
     "one": "உள்ளே அனுமதிக்கப்பட {n} பேர் காத்திருக்கின்றனர்",
     "other": "உள்ளே அனுமதிக்கப்பட {n} பேர் காத்திருக்கின்றனர்"
@@ -3206,7 +3183,6 @@
   "✨ Generate New Invite": "✨ புதிய அழைப்பை உருவாக்குங்கள்",
   "✨ Highest level reached": "✨ மிக உயர்ந்த நிலையை எட்டியது",
   "✨ Your Working Style": "✨ உங்கள் பணி நடை",
-  "❌ Cancel Hold": "❌ வைப்பை ரத்துசெய்",
   "⬇️ Export mine": "⬇️ என்னுடையதை ஏற்றுமதி செய்",
   "⭐ Edit rating for {name} (as {role})": "⭐ {name}-க்கான மதிப்பீட்டைத் திருத்துக ({role} ஆக)",
   "⭐ Rate {name} as {role}": "⭐ {name}-ஐ {role} ஆக மதிப்பிடுங்கள்",
@@ -3294,10 +3270,6 @@
   "🔒 Send Beans (needs 1 completed trade)": "🔒 பயறுகளை அனுப்பு (1 முடிந்த வர்த்தகம் தேவை)",
   "🔒 Send Beans (needs positive balance)": "🔒 பயறுகளை அனுப்பு (நேர்மறை இருப்பு தேவை)",
   "🔒 This community's listings are for its members": "🔒 இந்தச் சமூகத்தின் பட்டியல்கள் அதன் உறுப்பினர்களுக்கானவை",
-  "🔒 Trust Hold: {n} Bean|🔒 Trust Hold: {n} Beans": {
-    "one": "🔒 நம்பக வைப்பு: {n} பயறு",
-    "other": "🔒 நம்பக வைப்பு: {n} பயறுகள்"
-  },
   "🔒 You can only send beans you currently hold — direct sends require a positive balance.": "🔒 நீங்கள் தற்போது வைத்திருக்கும் பயறுகளை மட்டுமே அனுப்ப முடியும் — நேரடி அனுப்புதலுக்கு நேர்மறை இருப்பு தேவை.",
   "🔔 Notification Preferences": "🔔 அறிவிப்பு விருப்பத்தேர்வுகள்",
   "🔥 Purge Account": "🔥 கணக்கை நிரந்தரமாக நீக்கு",
@@ -4274,6 +4246,7 @@
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ இந்தச் செய்தி குறியாக்கம் செய்யப்படவில்லை, எனவே இதை யார் எழுதினார் என்பதை BeanPool-ஆல் உறுதிசெய்ய முடியாது. இது காட்டப்படவில்லை.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ குறைந்தது ஒரு சமூகத்தையாவது டிக் செய்யவும், இல்லையெனில் இது இங்கேயே இருக்கும்.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ நீங்கள் இதை {date} அன்று ஏற்றுக்கொண்டீர்கள் · {n} பயறுகள் நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளன",
+  "✅ You took this up on {date}": "✅ நீங்கள் இதை {date} அன்று ஏற்றுக்கொண்டீர்கள்",
   "✏️ Add a title and start time": "✏️ தலைப்பையும் தொடக்க நேரத்தையும் சேர்க்கவும்",
   "✏️ Fill required fields": "✏️ தேவையான புலங்களை நிரப்பவும்",
   "⭐ Review": "⭐ மதிப்பாய்வு",
@@ -4342,7 +4315,6 @@
   "Find a chat": "ஒரு அரட்டையைக் கண்டறியுங்கள்",
   "No chats yet.": "இன்னும் அரட்டைகள் இல்லை.",
   "Couldn't load your chats. Try again.": "உங்கள் அரட்டைகளை ஏற்ற முடியவில்லை. மீண்டும் முயலுங்கள்.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "இந்தத் தேவையை நிறைவேற்றுவதற்காக {credits} வரவுகளை (1.5% கட்டணம் போக நிகரமாக {net}) {owned} ஈட்டக் கோரியுள்ளீர்கள்.",
   "Copied": "நகலெடுக்கப்பட்டது",
   "Copy\u0004button: copy a message": "நகலெடு",
   "Copy message": "செய்தியை நகலெடு",
@@ -4456,7 +4428,6 @@
   "Requests, approvals & rejections": "கோரிக்கைகள், ஒப்புதல்கள் & நிராகரிப்புகள்",
   "Marketplace activity notifications": "சந்தை செயல்பாட்டு அறிவிப்புகள்",
   "Held in Trust & System": "பொறுப்பில் வைக்கப்பட்டது & கணினி",
-  "Credits held in trust, released, or disputed": "பொறுப்பில் உள்ள, விடுவிக்கப்பட்ட அல்லது தகராறில் உள்ள வரவுகள்",
   "Held in trust and system notifications": "பொறுப்பு மற்றும் கணினி அறிவிப்புகள்",
   "When someone asks to join your community": "யாராவது உங்கள் சமூகத்தில் சேரக் கேட்கும்போது",
   "Control which push notifications wake up your device. Changes are saved automatically.": "எந்த அறிவிப்புகள் உங்கள் சாதனத்தை எழுப்ப வேண்டும் என்பதைக் கட்டுப்படுத்தவும். மாற்றங்கள் தானாகவே சேமிக்கப்படும்.",
@@ -4936,8 +4907,6 @@
   "ACTUAL WEIGHT (KILOS)": "உண்மையான எடை (கிலோ)",
   "ESTIMATED YEARS": "மதிப்பிடப்பட்ட ஆண்டுகள்",
   "WEIGHT (KILOS)": "எடை (கிலோ)",
-  "{n} yr\u0004a number of years": "{n} ஆண்டு",
-  "{n} kg\u0004a weight in kilos": "{n} கிலோ",
   "{n} year|{n} years": {
     "one": "{n} ஆண்டு",
     "other": "{n} ஆண்டுகள்"
@@ -5118,10 +5087,6 @@
   "/ kg\u0004price per kilo": "/ கிலோ",
   "For {group} only. Who can see it stays as it is.": "{group}-க்கு மட்டும். யார் பார்க்கலாம் என்பது அப்படியே இருக்கும்.",
   "Price unit": "விலை அலகு",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "1.5% கட்டணம்: உதவுபவர் {amount} பயறு பெறுவார்.",
-    "other": "1.5% கட்டணம்: உதவுபவர் {amount} பயறுகள் பெறுவார்."
-  },
   "👥 Your contacts": "👥 உங்கள் தொடர்புகள்",
   "👥 Import contacts": "👥 தொடர்புகளை இறக்குமதி செய்",
   "👥 Contacts": "👥 தொடர்புகள்",
@@ -5141,6 +5106,8 @@
   "Yearly (/yr)": "வருடாந்திர (/ஆண்டு)",
   "Per kilo (/kg)": "கிலோவுக்கு (/கிலோ)",
   "Couldn't load more posts.": "மேலும் இடுகைகளை ஏற்ற முடியவில்லை.",
+  "A neighbour offered to do this. Approve to hold the Beans in trust.": "அண்டை வீட்டார் ஒருவர் இதைச் செய்ய முன்வந்தார். பயறுகளைப் பொறுப்பில் வைக்க ஒப்புதல் அளிக்கவும்.",
+  "Could not cancel.": "ரத்து செய்ய முடியவில்லை.",
   "Update your name & photo": "உங்கள் பெயரையும் படத்தையும் புதுப்பிக்கவும்",
   "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "உங்கள் கணக்கு நீக்கப்பட்டது, ஆனால் இந்த உலாவியை அழிக்க முடியவில்லை ({reason}). முடிக்க {signOut} என்பதைப் பயன்படுத்தவும்.",
   "Beans only": "பயறு மட்டுமே",
@@ -5148,9 +5115,5 @@
   "Pricing Guide": "விலை வழிகாட்டி",
   "Polls": "வாக்கெடுப்புகள்",
   "Add a post": "பகிர்வைச் சேர்",
-  "Filters": "வடிகட்டிகள்",
-  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "இரவல் தருபவர் ஒப்புக்கொள்ளும் வரை எதுவும் நிறுத்தி வைக்கப்படாது. பின்னர் {n} பயறு நம்பிக்கைப் பொறுப்பில் வைக்கப்படும்; பொருள் திரும்பியதும் இரவல் தருபவர் {net} பெறுவார். {rate} சந்தைக் கட்டணம் பொதுவுக்குச் செல்லும்.",
-    "other": "இரவல் தருபவர் ஒப்புக்கொள்ளும் வரை எதுவும் நிறுத்தி வைக்கப்படாது. பின்னர் {n} பயறுகள் நம்பிக்கைப் பொறுப்பில் வைக்கப்படும்; பொருள் திரும்பியதும் இரவல் தருபவர் {net} பெறுவார். {rate} சந்தைக் கட்டணம் பொதுவுக்குச் செல்லும்."
-  }
+  "Filters": "வடிகட்டிகள்"
 }

@@ -11,7 +11,7 @@
 
 import { offerNeedSubmit } from '../lib/offer-need-submit';
 import { placelessListingNoteText, looksLikeStreetAddress, PLACE_WORDS, POLL_DAYS_DEFAULT, pollOtherLines, pollWeekGroupNote, pollWeekNotice, type PollDays } from '@beanpool/core';
-import { POST_TYPE_LINES, own, upperCase, feeOf, formatHundredths, parseHundredths } from '@beanpool/core';
+import { POST_TYPE_LINES, own, upperCase, parseHundredths, helperGetsLine, marketFeeLine, youGetLine } from '@beanpool/core';
 import { photoFocusByPhoto, photoFocusForPhotos, storedPhotoFocus, type PhotoFocus } from '@beanpool/core';
 import { PhotoFocusDialog } from '../components/PhotoFocusDialog';
 import { cardObjectPosition, usePhotoFocusByPhoto } from '../lib/photo-focus';
@@ -4069,14 +4069,9 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                 const read = parseHundredths(newPostCredits);
                                 if (!read.ok && isAmbiguousAmount(read.refusal)) return `${amountRefusalWords(read.refusal)} `;
                                 const parsed = read.ok ? read.value : NaN;
-                                if (!isNaN(parsed) && parsed > 0) {
-                                    // The fee as the node takes it: core feeOf, whole hundredths, truncated once.
-                                    const net = parsed - feeOf(parsed);
-                                    return newPostType === 'offer'
-                                        ? tn(net / 100, '1.5% fee: You will receive {amount} Bean.', '1.5% fee: You will receive {amount} Beans.', { amount: formatHundredths(net) })
-                                        : tn(net / 100, '1.5% fee: Fulfiller receives {amount} Bean.', '1.5% fee: Fulfiller receives {amount} Beans.', { amount: formatHundredths(net) });
-                                }
-                                return t('1.5% transaction fee funds community projects & solvency.');
+                                // The fee as the node takes it (core feeOf, whole hundredths, truncated once).
+                                if (!isNaN(parsed) && parsed > 0) return newPostType === 'offer' ? youGetLine(parsed) : helperGetsLine(parsed);
+                                return marketFeeLine();
                             })()}{' '}<span className="text-amber-600 dark:text-amber-500 font-bold underline decoration-dotted underline-offset-2 ml-1">{t('Learn more ⓘ')}</span>
                             <span className="text-emerald-600 dark:text-emerald-400 font-bold ml-1">{t('(100% community owned)')}</span>
                         </p>}

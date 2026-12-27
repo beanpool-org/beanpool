@@ -57,7 +57,7 @@ describe('the box (§2.2): the lines, the total and what Confirm sends', () => {
     it('3 of them: 3 × 300 = 900, and what Rob receives (red if the total or the fee is worked out apart from itemTotal)', () => {
         const b = box(panels(20), at('3'));
         expect(b.total).toBe('3 × 300 = 900 Beans');
-        expect(b.trust).toBe('900 Beans go into trust now. Rob receives 886.50 when you release them (1.5% goes to the community).');
+        expect(b.trust).toBe('900 Beans are held in trust now. Rob gets 886.50 when you release them. The 1.5% market fee goes to the Commons.');
         expect(b.send).toEqual({ hours: 3, itemOption: 'each', expect_c: c(900) });
         expect(b.refusal).toBeNull();
     });
@@ -68,7 +68,7 @@ describe('the box (§2.2): the lines, the total and what Confirm sends', () => {
         const b = box(panels(20), s);
         expect(b.option).toBe('lot');
         expect(b.total).toBe('All 20 for 5,500 Beans');
-        expect(b.trust).toBe('5,500 Beans go into trust now. Rob receives 5,417.50 when you release them (1.5% goes to the community).');
+        expect(b.trust).toBe('5,500 Beans are held in trust now. Rob gets 5,417.50 when you release them. The 1.5% market fee goes to the Commons.');
         expect(b.send).toEqual({ hours: 20, itemOption: 'lot', expect_c: c(5500) });
         expect(b.canMore).toBe(false);
         // Typed rather than stepped: the same.
@@ -221,7 +221,7 @@ describe('Release pays what a per-item deal holds (D5, F7)', () => {
         expect(releaseAmount({ amount_c: c(900), hours: 3, itemOption: 'each' }, 1, { priceType: 'each' })).toBe(c(900));
         expect(releaseAmount({ amount_c: c(900), hours: 3 }, 1, { priceType: 'each' })).toBe(c(900));
         expect(releaseAmount({ amount_c: c(5500), hours: 20, itemOption: 'lot' }, 5, { priceType: 'fixed' })).toBe(c(5500));
-        expect(releaseLine({ amount_c: c(900), hours: 3, itemOption: 'each' }, { priceType: 'each' }, null, 'Rob')).toBe('Transferring 900 Beans to Rob');
+        expect(releaseLine({ amount_c: c(900), hours: 3, itemOption: 'each' }, { priceType: 'each' }, null, 'Rob')).toBe('Releasing 900 Beans to Rob');
     });
     it('an hourly deal is still re-rated by the time confirmed (unchanged)', () => {
         expect(releaseAmount({ amount_c: c(30), hours: 3 }, 1, { priceType: 'hourly' })).toBe(c(10));

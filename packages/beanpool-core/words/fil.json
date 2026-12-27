@@ -789,7 +789,6 @@
   "Taken up by someone else for now.": "May ibang kumuha nito sa ngayon.",
   "You've had this before · done {date}": "Nakuha mo na ito dati · natapos noong {date}",
   "⭐ Review": "⭐ Review",
-  "Transferring {amount} to {name}": "Inililipat ang {amount} kay {name}",
   "That deal is done.": "Tapos na ang kasunduang iyon.",
   "That request was declined.": "Tinanggihan ang kahilingang iyon.",
   "That deal was cancelled.": "Kinansela ang kasunduang iyon.",
@@ -2422,10 +2421,6 @@
     "one": "{count} × {price} = {n} munggo",
     "other": "{count} × {price} = {n} munggo"
   },
-  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
-    "one": "Hahawakan na sa tiwala ang {n} munggo. Makakatanggap si {name} ng {net} kapag in-release mo ang mga ito (1.5% ay mapupunta sa komunidad).",
-    "other": "Hahawakan na sa tiwala ang {n} munggo. Makakatanggap si {name} ng {net} kapag in-release mo ang mga ito (1.5% ay mapupunta sa komunidad)."
-  },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
     "one": "{n} na lang ang natitira ngayon. Pumili ng {n} o mas kaunti.",
     "other": "{n} na lang ang natitira ngayon. Pumili ng {n} o mas kaunti."
@@ -2487,14 +2482,6 @@
   "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "one": "Kapag isa-isa, aabot sa {n} munggo ang {count}. Hindi puwedeng mas mataas dito ang presyo para sa lahat.",
     "other": "Kapag isa-isa, aabot sa {n} munggo ang {count}. Hindi puwedeng mas mataas dito ang presyo para sa lahat."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
-    "one": "1.5% ay mapupunta sa komunidad. Makakatanggap ka ng {n} munggo para sa bawat isa.",
-    "other": "1.5% ay mapupunta sa komunidad. Makakatanggap ka ng {n} munggo para sa bawat isa."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
-    "one": "1.5% ay mapupunta sa komunidad. Makakatanggap ka ng {n} munggo para sa bawat isa, o {all} munggo para sa lahat.",
-    "other": "1.5% ay mapupunta sa komunidad. Makakatanggap ka ng {n} munggo para sa bawat isa, o {all} munggo para sa lahat."
   },
   "Say how many you have: a whole number from 1 to {max}.": "Sabihin kung ilan ang mayroon ka: buong bilang mula 1 hanggang {max}.",
   "A price for all of them needs 2 or more.": "Kailangan ng 2 o higit pa para sa presyo ng lahat.",
@@ -3070,7 +3057,6 @@
   "Beans held in trust.": "Mga munggo na hawak sa tiwala.",
   "Payment of Beans released to the provider.": "Pagbabayad ng munggo na na-release sa nagbigay.",
   "Payment of Beans released to you.": "Pagbabayad ng munggo na na-release sa iyo.",
-  "Trust hold cancelled and funds refunded.": "Kinansela ang paghawak sa tiwala at naibalik ang pondo.",
   "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} munggo na hawak sa tiwala.",
     "other": "{n} munggo na hawak sa tiwala."
@@ -3930,6 +3916,7 @@
   "Block {name}": "I-block si {name}",
   "Unblock {name}": "I-unblock si {name}",
   "Approve and hold in trust": "Aprubahan at hawakan sa tiwala",
+  "Approve": "Aprubahan",
   "Cancel deal": "Kanselahin ang deal",
   "{n} hour|{n} hours": {
     "one": "{n} oras",
@@ -3996,6 +3983,54 @@
   "Paid {name}: {title}": "Binayaran si {name}: {title}",
   "Held, then sent back: {title}": "Hinawakan, saka ibinalik: {title}",
   "the seller": "ang nagbebenta",
+  "🤝 Held in trust": "🤝 Hawak sa tiwala",
+  "When Beans are held in trust, released or sent back": "Kapag ang munggo ay hinawakan sa tiwala, ni-release, o ibinalik",
+  "Beans held in trust, released or in dispute": "Munggong hawak sa tiwala, ni-release, o pinagtatalunan",
+  "The {rate} market fee goes to the Commons.": "Ang {rate} bayad sa pamilihan ay napupunta sa Komun.",
+  "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Kapag pumayag si {name}, {n} munggo mo ang hahawakan sa tiwala hanggang sabihin mong tapos na ang trabaho. Pagkatapos, makukuha ni {name} ang {net}. Ang {rate} bayad sa pamilihan ay napupunta sa Komun.",
+    "other": "Kapag pumayag si {name}, {n} munggo mo ang hahawakan sa tiwala hanggang sabihin mong tapos na ang trabaho. Pagkatapos, makukuha ni {name} ang {net}. Ang {rate} bayad sa pamilihan ay napupunta sa Komun."
+  },
+  "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
+    "one": "🤝 {n} munggo na hawak sa tiwala",
+    "other": "🤝 {n} munggo na hawak sa tiwala"
+  },
+  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+    "one": "{n} munggo ang hawak sa tiwala bilang bayad sa {units}.",
+    "other": "{n} munggo ang hawak sa tiwala bilang bayad sa {units}."
+  },
+  "{n} Bean is held in trust.|{n} Beans are held in trust.": {
+    "one": "{n} munggo ang hawak sa tiwala.",
+    "other": "{n} munggo ang hawak sa tiwala."
+  },
+  "You asked for {n} Bean. After the {rate} market fee you get {net}.|You asked for {n} Beans. After the {rate} market fee you get {net}.": {
+    "one": "Humiling ka ng {n} munggo. Pagkatapos ng {rate} bayad sa pamilihan, makukuha mo ang {net}.",
+    "other": "Humiling ka ng {n} munggo. Pagkatapos ng {rate} bayad sa pamilihan, makukuha mo ang {net}."
+  },
+  "Releasing {n} Bean to {name}|Releasing {n} Beans to {name}": {
+    "one": "Nire-release ang {n} munggo kay {name}",
+    "other": "Nire-release ang {n} munggo kay {name}"
+  },
+  "After the {rate} market fee you get {n} Bean.|After the {rate} market fee you get {n} Beans.": {
+    "one": "Pagkatapos ng {rate} bayad sa pamilihan, makukuha mo ang {n} munggo.",
+    "other": "Pagkatapos ng {rate} bayad sa pamilihan, makukuha mo ang {n} munggo."
+  },
+  "After the {rate} market fee, the person who helps you gets {n} Bean.|After the {rate} market fee, the person who helps you gets {n} Beans.": {
+    "one": "Pagkatapos ng {rate} bayad sa pamilihan, ang tutulong sa iyo ay makakakuha ng {n} munggo.",
+    "other": "Pagkatapos ng {rate} bayad sa pamilihan, ang tutulong sa iyo ay makakakuha ng {n} munggo."
+  },
+  "{n} Bean is held in trust now. {name} gets {net} when you release it. The {rate} market fee goes to the Commons.|{n} Beans are held in trust now. {name} gets {net} when you release them. The {rate} market fee goes to the Commons.": {
+    "one": "{n} munggo ang hawak sa tiwala ngayon. Makukuha ni {name} ang {net} kapag ni-release mo ito. Ang {rate} bayad sa pamilihan ay napupunta sa Komun.",
+    "other": "{n} munggo ang hawak sa tiwala ngayon. Makukuha ni {name} ang {net} kapag ni-release mo ang mga ito. Ang {rate} bayad sa pamilihan ay napupunta sa Komun."
+  },
+  "After the {rate} market fee you get {n} Bean for each one.|After the {rate} market fee you get {n} Beans for each one.": {
+    "one": "Pagkatapos ng {rate} bayad sa pamilihan, makukuha mo ang {n} munggo sa bawat isa.",
+    "other": "Pagkatapos ng {rate} bayad sa pamilihan, makukuha mo ang {n} munggo sa bawat isa."
+  },
+  "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
+    "one": "Pagkatapos ng {rate} bayad sa pamilihan, makukuha mo ang {n} munggo sa bawat isa, o {all} munggo para sa lahat.",
+    "other": "Pagkatapos ng {rate} bayad sa pamilihan, makukuha mo ang {n} munggo sa bawat isa, o {all} munggo para sa lahat."
+  },
   "The Commons": "Ang Komun",
   "Another community": "Ibang komunidad",
   "Purchase in another community": "Pagbili sa ibang komunidad",
@@ -4008,5 +4043,25 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Magbabayad ka ng {n} Munggo. Hawak ito sa tiwala hanggang sabihin mong tapos na ang trabaho. Pagkatapos, matatanggap ni {name} ang {net}. Ang {rate} na bayad sa merkado ay mapupunta sa Komun.",
     "other": "Magbabayad ka ng {n} Munggo. Hawak ang mga ito sa tiwala hanggang sabihin mong tapos na ang trabaho. Pagkatapos, matatanggap ni {name} ang {net}. Ang {rate} na bayad sa merkado ay mapupunta sa Komun."
-  }
+  },
+  "{rate}%": "{rate}%",
+  "The Beans are held in trust when you confirm.": "Hahawakan sa tiwala ang munggo kapag kinumpirma mo.",
+  "The Beans are held in trust when {name} says yes.": "Hahawakan sa tiwala ang munggo kapag pumayag si {name}.",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "Walang hinahawakan hangga’t hindi pumapayag si {name}. Pagkatapos, hawak sa tiwala ang bayad hanggang i-release mo ito, pagkabalik ng gamit. Ang {rate} bayad sa pamilihan ay napupunta sa Komun.",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Walang hinahawakan hangga’t hindi pumapayag si {name}. Pagkatapos, {n} munggo ang hahawakan sa tiwala. Pagkabalik ng gamit, ire-release mo ito at makukuha ni {name} ang {net}. Ang {rate} bayad sa pamilihan ay napupunta sa Komun.",
+    "other": "Walang hinahawakan hangga’t hindi pumapayag si {name}. Pagkatapos, {n} munggo ang hahawakan sa tiwala. Pagkabalik ng gamit, ire-release mo ang mga ito at makukuha ni {name} ang {net}. Ang {rate} bayad sa pamilihan ay napupunta sa Komun."
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Gawin ang napagkasunduan, pagkatapos ay hilingin kay {name} na i-release ang munggo. Pagkatapos ng {rate} bayad sa pamilihan, makukuha mo ang {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Gawin ang napagkasunduan, pagkatapos ay hilingin kay {name} na i-release ang munggo.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Libreng hiramin. Walang hinahawakan: kailangang pumayag muna ang nagpapahiram.",
+  "If this post still shows here, you have not had your Beans yet.": "Kung narito pa ang post na ito, hindi mo pa natatanggap ang iyong munggo.",
+  "Cancel this deal? It is free, so no Beans move.": "Kanselahin ang deal na ito? Libre ito, kaya walang munggong lilipat.",
+  "Deal cancelled. It was free, so no Beans moved.": "Nakansela ang deal. Libre ito, kaya walang munggong lumipat.",
+  "Cancel this deal? The Beans held in trust go back to you.": "Kanselahin ang deal na ito? Babalik sa iyo ang munggong hawak sa tiwala.",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "Kanselahin ang deal na ito? Babalik kay {name} ang munggong hawak sa tiwala.",
+  "Deal cancelled. The Beans went back to you.": "Nakansela ang deal. Bumalik sa iyo ang munggo.",
+  "Deal cancelled. The Beans went back to {name}.": "Nakansela ang deal. Bumalik kay {name} ang munggo.",
+  "the buyer": "ang bumibili"
 }

@@ -1240,16 +1240,8 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
 
                         return (
                             <div className={`rounded-2xl p-4 shadow-sm border border-nature-200 dark:border-nature-800 ${showAmber ? 'bg-bp-chip-warn-tint text-bp-chip-warn-ink' : 'bg-bp-chip-ok-tint text-bp-chip-ok-ink'}`} data-testid="ledger-circulation">
-                                <div className="flex justify-between items-center gap-2">
-                                    <span className="text-[13px] font-bold"><span aria-hidden="true">🌿 </span>{t(WALLET_WORDS.monthlyFee)}</span>
-                                    {monthly > 0 && (
-                                        <span className="text-[13px] font-bold font-mono flex items-center" data-testid="ledger-circulation-amount">
-                                            −{formatHundredths(monthly)}
-                                            <img src="/assets/bean.png" className="w-[14px] h-[14px] ml-0.5" alt={t('Beans')} />
-                                        </span>
-                                    )}
-                                </div>
-                                <p className="text-[11px] mt-2 font-medium">{monthlyFeeLine(balance)}</p>
+                                <span className="block text-[13px] font-bold"><span aria-hidden="true">🌿 </span>{t(WALLET_WORDS.monthlyFee)}</span>
+                                <p className="text-[11px] mt-2 font-medium" data-testid={monthly > 0 ? 'ledger-circulation-fee' : 'ledger-circulation-free'}>{monthlyFeeLine(balance)}</p>
                                 {highBalanceLine(balance) && <p className="text-[11px] mt-1 font-bold">{highBalanceLine(balance)}</p>}
                             </div>
                         );

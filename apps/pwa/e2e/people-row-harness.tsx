@@ -1,7 +1,7 @@
 /**
  * The real People page (pages/PeoplePage.tsx) and the real Your garden screen (tools/garden/screens.tsx, its `place` the web
  * app's own lookup), for e2e/people-row-shots.mjs. ?view=friends|community picks the People pane; ?view=garden the garden.
- * Nothing here talks to a node: the driver answers every /api call.
+ * ?lang=<code> shows that language before anything is drawn. Nothing here talks to a node: the driver answers every /api call.
  */
 import { createRoot } from 'react-dom/client';
 import { useState } from 'react';
@@ -10,6 +10,7 @@ import { PeoplePage } from '../src/pages/PeoplePage';
 import { Main as GardenMain } from '../src/tools/garden/screens';
 import { webPlace } from '../src/tools/builder';
 import { useTheme } from '../src/lib/useTheme';
+import { showLanguage } from '../src/lib/language';
 import '../src/index.css';
 
 const PUBLIC_KEY = 'a'.repeat(64);
@@ -33,4 +34,6 @@ function Harness() {
     return <PeoplePage identity={identity} initialView={view as 'friends' | 'community'} onNavigate={() => {}} onOpenProfile={() => {}} />;
 }
 
+const lang = new URLSearchParams(location.search).get('lang');
+if (lang && lang !== 'en') await showLanguage(lang as Parameters<typeof showLanguage>[0]);
 createRoot(document.getElementById('root')!).render(<Harness />);

@@ -6,11 +6,15 @@
 // 320 x 569 with text at 1.3x, light and dark. Every People row must be at most 64 px tall with its buttons beside the name,
 // each button at least 44 x 44, the name on one line, whole or cut with an ellipsis, and nothing running sideways. The garden
 // must open on the community's place: its zone, where it came from, and Change.
+// Then "{name} added you" in all 25 languages at 320 to 412 px, at 100% and 130% text: every word of the sentence shows, clear of
+// its button (in English alone it passed while German lost its verb).
 import { createServer } from 'vite';
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
+
+const LANGUAGES = ['en', 'ar', 'bn', 'de', 'el', 'es', 'fa', 'fil', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'ml', 'pt', 'ru', 'sw', 'ta', 'tr', 'uk', 'ur', 'vi', 'zh-Hans', 'zh-Hant'];
 
 const PWA_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(PWA_DIR);
@@ -44,7 +48,7 @@ await server.listen();
 const base = `http://localhost:${server.httpServer.address().port}/e2e/people-row-harness.html`;
 const browser = await chromium.launch();
 
-async function open(view, dark, ready) {
+async function open(view, dark, ready, language = 'en') {
     const context = await browser.newContext({ viewport: { width: 320, height: 569 }, colorScheme: dark ? 'dark' : 'light', reducedMotion: 'reduce' });
     await context.addInitScript(([mode]) => {
         try { localStorage.setItem('beanpool-theme-mode', mode); } catch { /* the default theme is still a theme */ }
@@ -57,7 +61,7 @@ async function open(view, dark, ready) {
     const page = await context.newPage();
     page.setDefaultTimeout(30_000);
     page.on('pageerror', (e) => failures.push(`page error: ${e}`));
-    await page.goto(`${base}?view=${view}`, { waitUntil: 'load', timeout: 120_000 });
+    await page.goto(`${base}?view=${view}&lang=${language}`, { waitUntil: 'load', timeout: 120_000 });
     await page.addStyleTag({ content: 'html { font-size: 130% !important; }' });
     await page.waitForSelector(ready, { timeout: 60_000 });
     await page.evaluate(() => new Promise((r) => setTimeout(r, 300)));
@@ -81,15 +85,25 @@ const measure = (page, testid) => page.evaluate((id) => {
             ellipsis: style.textOverflow === 'ellipsis',
             // An "added you" line's own words must still show under a long name: the box its sentence is cut to holds them.
             wordsShown: (() => {
-                const box = name.parentElement.closest('span.line-clamp-2');
-                if (!box) return true;
-                const range = document.createRange();
-                range.selectNodeContents(box);
-                return Array.from(range.getClientRects()).every((r) => r.bottom <= box.getBoundingClientRect().bottom + 1);
+                if (id !== 'added-you') return true;
+                const box = person.lastElementChild; // the sentence's own box
+                const clip = getComputedStyle(box);
+                if (clip.webkitLineClamp !== 'none' && box.scrollHeight > box.clientHeight + 1) return false;
+                // Every word but the name's own: the name is meant to end in an ellipsis, so its hidden tail doesn't count.
+                const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+                const rects = [];
+                for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+                    if (name.contains(node) || !node.textContent.trim()) continue;
+                    const range = document.createRange();
+                    range.selectNodeContents(node);
+                    rects.push(...range.getClientRects());
+                }
+                return rects.length > 0 && rects.every((r) => r.bottom <= p.bottom + 1 && r.left >= p.left - 1 && r.right <= p.right + 1);
             })(),
             actions: Array.from(row.querySelectorAll('button')).slice(1).map((b) => {
                 const r = b.getBoundingClientRect();
-                return { label: b.getAttribute('aria-label'), w: Math.round(r.width), h: Math.round(r.height), beside: r.top < p.bottom && r.left >= p.right - 1, inside: r.right <= window.innerWidth };
+                return { label: b.getAttribute('aria-label'), w: Math.round(r.width), h: Math.round(r.height), beside: r.top < p.bottom && (r.left >= p.right - 1 || r.right <= p.left + 1), // after it, on whichever side the language reads to
+                    inside: r.left >= 0 && r.right <= window.innerWidth };
             }),
         };
     });
@@ -121,10 +135,37 @@ try {
         await page.screenshot({ path: path.join(OUT_DIR, `garden-320-${theme}.png`) });
         await context.close();
     }
+    // The sentence beside "Add back", a short name and a long one, in every language.
+    ANSWERS['/api/friends/added-you'] = { addedYou: [members[3], members[1]].map((m) => ({ publicKey: m.publicKey, callsign: m.callsign, avatarUrl: null, addedAt: ago(1) })), more: 0 };
+    let read = 0, tallest = 0;
+    const sentences = new Set();
+    const inOneLanguage = async (language) => {
+        const { context, page } = await open('friends', false, '[data-testid="added-you"]', language);
+        sentences.add(await page.locator('[data-testid="added-you"] > li').first().locator('button').first().innerText());
+        for (const text of ['100%', '130%']) {
+            await page.addStyleTag({ content: `html { font-size: ${text} !important; }` });
+            for (const width of [320, 344, 360, 375, 390, 412]) {
+                await page.setViewportSize({ width, height: 700 });
+                for (const row of await measure(page, 'added-you')) {
+                    read += 1; tallest = Math.max(tallest, row.height);
+                    const at = `${language} ${width} px ${text} "${row.name}" (${row.height} px)`;
+                    if (!row.wordsShown) failures.push(`${at}: part of "added you" is cut off`);
+                    if (row.name === 'Marianne' && row.cut) failures.push(`${at}: a short name is cut`);
+                    if (!row.actions.every((a) => a.beside && a.inside && a.w >= 44 && a.h >= 44)) failures.push(`${at}: the button is not beside the sentence, or under 44 x 44`);
+                }
+            }
+        }
+        await context.close();
+    };
+    const waiting = [...LANGUAGES];
+    await Promise.all([1, 2, 3].map(async () => { while (waiting.length) await inOneLanguage(waiting.shift()); }));
+    check(sentences.size > 15, `added you: the languages really changed (${sentences.size} different sentences)`);
+    console.log(`  added you: ${read} rows read in ${LANGUAGES.length} languages, the tallest ${tallest} px`);
 } finally {
     await browser.close();
     await server.close();
 }
 
+if (failures.length) console.error(failures.slice(0, 40).join('\n'));
 console.log(failures.length ? `\n${failures.length} failed` : '\nAll checks passed');
 process.exit(failures.length ? 1 : 0);

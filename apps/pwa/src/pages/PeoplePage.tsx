@@ -99,6 +99,9 @@ const ROW = 'py-[8px] px-[10px] flex items-center gap-[8px] min-w-0';
 const ROW_HOVER = 'transition-colors hover:bg-oat-50/50 dark:hover:bg-nature-800/30';
 const NARROW_MARK = 'max-[359px]:w-[44px] max-[359px]:px-0 max-[359px]:text-[1.125rem]';
 const NARROW_WORDS = 'max-[359px]:sr-only';
+// "Add back" is long in many languages and sits beside a sentence, not a name, so it stays the "+" mark on every phone width.
+const ADD_BACK_MARK = "max-[429px]:w-[44px] max-[429px]:px-0 max-[429px]:text-[1.125rem] max-[429px]:before:content-['+']";
+const ADD_BACK_WORDS = 'max-[429px]:sr-only';
 const MESSAGE_BUTTON = 'min-h-[44px] min-w-[44px] max-[359px]:w-[44px] max-[359px]:px-0 flex items-center justify-center bg-bp-commit-fill hover:bg-bp-commit-hover border-none text-bp-commit-on rounded-lg px-2.5 py-1 text-xs font-bold cursor-pointer shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
 const ADD_BUTTON = `min-h-[44px] min-w-[44px] whitespace-nowrap bg-bp-commit-fill hover:bg-bp-commit-hover border-none text-bp-commit-on rounded-lg px-3 text-xs font-bold cursor-pointer shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${NARROW_MARK} max-[359px]:before:content-['+']`;
 
@@ -494,9 +497,9 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                                         className="grow flex items-center gap-[8px] min-w-0 min-h-[44px] bg-transparent border-none p-0 cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill rounded-lg"
                                     >
                                         <Avatar callsign={a.callsign} avatarUrl={a.avatarUrl} pubkey={a.publicKey} size={32} />
-                                        {/* A sentence, not a bare name: two short lines at most, which still fit the row. A long name is cut with an
-                                            ellipsis on a line of its own, so "added you" is still read. */}
-                                        <span title={t('{name} added you', { name: a.callsign })} className="min-w-0 text-[0.875rem] leading-tight text-text-primary break-words line-clamp-2">
+                                        {/* A sentence, not a bare name, so its words are never cut: a long name takes an ellipsis on a line of its own, and
+                                            a language with a longer "added you" may take a third line at large text. */}
+                                        <span title={t('{name} added you', { name: a.callsign })} className="min-w-0 text-[0.875rem] leading-tight text-text-primary break-words">
                                             <Sentence text={t('{name} added you')} parts={{ name: <strong data-testid="person-name" className="inline-block max-w-full truncate align-bottom font-bold">{a.callsign}</strong> }} />
                                         </span>
                                     </button>
@@ -504,9 +507,9 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                                         type="button"
                                         onClick={() => handleAddFriend(a.publicKey)}
                                         aria-label={t('Add {name} back', { name: a.callsign })}
-                                        className={`shrink-0 ml-auto min-h-[44px] min-w-[44px] whitespace-nowrap px-3 rounded-lg border border-bp-accent-fill bg-transparent text-text-primary text-xs font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill ${NARROW_MARK} max-[359px]:before:content-['+']`}
+                                        className={`shrink-0 ml-auto min-h-[44px] min-w-[44px] whitespace-nowrap px-3 rounded-lg border border-bp-accent-fill bg-transparent text-text-primary text-xs font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill ${ADD_BACK_MARK}`}
                                     >
-                                        <span className={NARROW_WORDS}>{t('Add back')}</span>
+                                        <span className={ADD_BACK_WORDS}>{t('Add back')}</span>
                                     </button>
                                 </li>
                             ))}

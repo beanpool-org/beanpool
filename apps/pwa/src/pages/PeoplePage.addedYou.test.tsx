@@ -34,16 +34,17 @@ describe('People → Friends: who added you', () => {
         expect(screen.getByRole('button', { name: 'Add Ana back' })).toBeInTheDocument();
     });
 
-    it('is one row (slice SM9): the sentence takes two lines at most, then an ellipsis, and Add back sits beside it', async () => {
+    it('is one row (slice SM9): the sentence is never cut, a long name is, and Add back sits beside it as a mark on a phone', async () => {
         vi.spyOn(api as any, 'getAddedYou').mockResolvedValue({ addedYou: [ana], more: 0 });
         render(<PeoplePage identity={identity} />);
         const row = (await screen.findByTestId('added-you')).querySelector('li')!;
         expect(row).toHaveClass('flex', 'items-center');
         expect(row).not.toHaveClass('flex-wrap');
         const sentence = screen.getByRole('button', { name: 'Ana added you. Open their profile' }).lastElementChild as HTMLElement;
-        expect(sentence).toHaveClass('line-clamp-2', 'min-w-0');
+        expect(sentence).toHaveClass('min-w-0', 'break-words');
+        expect(sentence.className).not.toMatch(/line-clamp|truncate|overflow-hidden/);
         expect(screen.getByTestId('person-name')).toHaveClass('truncate', 'max-w-full');
-        expect(screen.getByRole('button', { name: 'Add Ana back' })).toHaveClass('shrink-0', 'min-h-[44px]', 'min-w-[44px]');
+        expect(screen.getByRole('button', { name: 'Add Ana back' })).toHaveClass('shrink-0', 'min-h-[44px]', 'min-w-[44px]', 'max-[429px]:w-[44px]');
     });
 
     it('Add back adds them and the line goes', async () => {

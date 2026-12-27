@@ -32,6 +32,8 @@ export function useMessageMenu() {
         if (timer.current) clearTimeout(timer.current);
         if (!opening.current) keyboardWasUp.current = KeyboardController.isVisible();
         opening.current = true;
+        // Nothing asked before this menu is its own: a line removed under an open menu leaves that menu's state behind.
+        boxAfterSheet.current = null;
         keepPlaceRef.current = true;
         await Promise.race([KeyboardController.dismiss(), new Promise(r => setTimeout(r, KEYBOARD_GONE_MS))]);
         opening.current = false;

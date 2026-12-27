@@ -188,7 +188,7 @@ vi.mock('../identity', async (orig) => ({ ...(await orig<Record<string, unknown>
 import { LanguageProvider } from '../../components/LanguageProvider';
 import { GroupChatView } from '../../components/GroupChatView';
 import ChatRoute from '../../app/chat/[id]';
-import { SHEET_GONE_MS } from '../../components/chat/useMessageMenu';
+import { SHEET_GONE_MS, useMessageMenu } from '../../components/chat/useMessageMenu';
 
 const NODE = 'https://riverside.example';
 const iso = () => new Date(Date.now() - 60_000).toISOString();
@@ -308,5 +308,25 @@ describe.each([['a newer Android', false], ['Android 8', true]] as const)('%s', 
             await wait(SHEET_GONE_MS + 50);
             expect(keyboard.up, 'closed with neither: down').toBe(false);
         });
+    });
+});
+
+// A line removed under its open menu takes the sheet with it and leaves the menu's state behind. A row's own Reply (a screen
+// reader's action, no sheet) asked then must not be kept for a later menu that was opened with the keyboard down.
+describe('a Reply asked for with no sheet on the screen', () => {
+    it('does not raise the keyboard when a later menu closes', async () => {
+        let menu!: ReturnType<typeof useMessageMenu>;
+        const Holder = () => { menu = useMessageMenu(); return null; };
+        await act(async () => { root.render(createElement(Holder)); });
+        const focus = vi.fn();
+
+        keyboard.up = true;
+        await act(async () => { await menu.open('removed'); });
+        act(() => menu.backToBox(focus));
+        await act(async () => { await menu.open('next'); });
+        act(() => menu.close());
+        await wait(SHEET_GONE_MS + 50);
+
+        expect(focus).not.toHaveBeenCalled();
     });
 });

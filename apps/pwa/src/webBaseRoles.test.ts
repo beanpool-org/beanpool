@@ -136,6 +136,25 @@ describe('trust levels are one gold on the Ledger and beside a name', () => {
         expect(badge).toContain("color: 'text-bp-chip-quiet-ink'");
     });
 
+    it("on Newcomer's grey card the ring's track, the edges and the locked Send box still show, in every look", () => {
+        const ledger = read('pages/LedgerPage.tsx');
+        const edge = "'rgb(var(--bp-n-500) / 0.35)'";
+        expect(ledger).toContain(`bg: 'var(--bp-chip-quiet-tint)', border: ${edge}`);
+        expect(ledger).toContain(`style={{ stroke: ${edge} }}`);
+        expect(ledger).toContain('bg-nature-100 dark:bg-nature-900 border-nature-200 dark:border-nature-700 text-text-muted');
+        const over = (top: string, under: string, alpha: number) => '#' + [1, 3, 5]
+            .map((i) => Math.round(parseInt(top.slice(i, i + 2), 16) * alpha + parseInt(under.slice(i, i + 2), 16) * (1 - alpha)).toString(16).padStart(2, '0'))
+            .join('');
+        for (const set of BRAND_SETS) {
+            const tint = brandColours(set).chip.quiet.tint;
+            const ramp = brandGrounds(set).web.ramp;
+            expect(contrastRatio(over(ramp['500'], tint, 0.35), tint), `${set} track and edge`).toBeGreaterThan(1.2);
+            if (set !== 'light') expect(contrastRatio(ramp['900'], tint), `${set} locked Send box`).toBeGreaterThan(1.1);
+        }
+        // Can fail: --border-primary in Classic dark and Dark is ramp 800, the tint itself.
+        for (const set of ['dark', 'night'] as const) expect(brandGrounds(set).web.ramp['800']).toBe(brandColours(set).chip.quiet.tint);
+    });
+
     it("the quiet words on a level's tint read at 4.5:1 in every look (the chosen tile's line, the card's level line)", () => {
         const ledger = read('pages/LedgerPage.tsx');
         expect(ledger).toContain("isSel ? 'text-nature-700 dark:text-nature-200' : 'text-text-muted'");

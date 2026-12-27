@@ -99,7 +99,7 @@ const TIER_WORDS: Readonly<Record<TierName, WordKey>> = {
     Elder: word('Elder', 'trust tier'),
 };
 const TIER_LOOK: Record<TierName, { color: string; bg: string; border: string; blurb: WordKey; perks: { words: WordKey }[] }> = {
-    Newcomer: { color: 'var(--bp-chip-quiet-ink)', bg: 'var(--bp-chip-quiet-tint)', border: 'var(--border-primary)',
+    Newcomer: { color: 'var(--bp-chip-quiet-ink)', bg: 'var(--bp-chip-quiet-tint)', border: 'rgb(var(--bp-n-500) / 0.35)',
       blurb: word("Welcome. From day one you can browse, trade, receive credits and invite others — your first completed trade (or a community vouch) opens your credit line."),
       perks: [{ words: word('Browse & trade the marketplace') }, { words: word('Receive credits') }, { words: INVITE_PERK }, { words: word('Send credits after first trade (needs positive balance)') }] },
     Resident: { color: 'var(--bp-tier-resident-ink)', bg: 'var(--bp-tier-resident-tint)', border: 'var(--bp-tier-resident-border)',
@@ -924,7 +924,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                             {/* Circular progress ring around the emoji */}
                             <div className="shrink-0">
                                 <svg width="80" height="80" viewBox="0 0 100 100">
-                                    <circle cx="50" cy="50" r="42" fill="none" style={{ stroke: 'var(--border-primary)' }} strokeWidth="6" />
+                                    <circle cx="50" cy="50" r="42" fill="none" style={{ stroke: 'rgb(var(--bp-n-500) / 0.35)' }} strokeWidth="6" />
                                     {!standingUnread && <circle cx="50" cy="50" r="42" fill="none" style={{ stroke: tier.color }} strokeWidth="6"
                                         strokeLinecap="round"
                                         strokeDasharray={`${journeyPct * 263.9} 263.9`}
@@ -950,7 +950,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                             {/* In preview Send is the marker's action, as on the Wallet tab: never a lock. */}
                             {preview ? <LocalCommunityAction feature="beans" label={t('Send Beans')} className="text-xs" {...ways} /> : <button
                                 onClick={() => { if (canSend || giftOpen) openSend(); }}
-                                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-extrabold cursor-pointer transition-all ${canSend || giftOpen ? 'bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800 text-bp-ink-success hover:bg-emerald-100 dark:hover:bg-emerald-950/40' : 'bg-nature-100 dark:bg-nature-800 border-nature-200 dark:border-nature-800 text-text-muted dark:text-nature-300 cursor-default'}`}
+                                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-extrabold cursor-pointer transition-all ${canSend || giftOpen ? 'bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800 text-bp-ink-success hover:bg-emerald-100 dark:hover:bg-emerald-950/40' : 'bg-nature-100 dark:bg-nature-900 border-nature-200 dark:border-nature-700 text-text-muted dark:text-nature-300 cursor-default'}`}
                                 style={{ font: 'inherit' }}
                             >
                                 <span>{canSend || giftOpen || sendGate === 'unread' ? '💸' : '🔒'}</span>

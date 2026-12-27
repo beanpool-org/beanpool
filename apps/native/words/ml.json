@@ -647,27 +647,6 @@
   "Meet somewhere public the first time.": "ആദ്യമായി പൊതുസ്ഥലത്ത് വെച്ച് കാണുക.",
   "Don't share your home address until you've met.": "നേരിൽ കാണുന്നതുവരെ വീടിന്റെ വിലാസം പങ്കിടരുത്.",
   "Tell a friend where and when you're meeting.": "എവിടെ, എപ്പോൾ കാണുന്നുവെന്ന് ഒരു സുഹൃത്തിനോട് പറയുക.",
-  "{n} report to review|{n} reports to review": {
-    "one": "പരിശോധിക്കാൻ {n} റിപ്പോർട്ട്",
-    "other": "പരിശോധിക്കാൻ {n} റിപ്പോർട്ടുകൾ"
-  },
-  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
-    "one": "തടസ്സപ്പെട്ട {n} ഇടപാട് വിധിക്കായി കാത്തിരിക്കുന്നു",
-    "other": "തടസ്സപ്പെട്ട {n} ഇടപാടുകൾ വിധിക്കായി കാത്തിരിക്കുന്നു"
-  },
-  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
-    "one": "7 ദിവസത്തിനുള്ളിൽ {n} അടിയന്തര സസ്പെൻഷൻ",
-    "other": "7 ദിവസത്തിനുള്ളിൽ {n} അടിയന്തര സസ്പെൻഷനുകൾ"
-  },
-  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
-    "one": "കമ്മ്യൂണിറ്റി വോട്ട് ചെയ്യുന്ന {n} അടിയന്തര സസ്പെൻഷൻ",
-    "other": "കമ്മ്യൂണിറ്റി വോട്ട് ചെയ്യുന്ന {n} അടിയന്തര സസ്പെൻഷനുകൾ"
-  },
-  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
-    "one": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡിലുള്ള {n} നീക്കം ചെയ്യൽ",
-    "other": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡിലുള്ള {n} നീക്കം ചെയ്യലുകൾ"
-  },
-  "the node restarted after an unclean shutdown": "പ്രതീക്ഷിക്കാത്ത തകരാറിന് ശേഷം നോഡ് പുനരാരംഭിച്ചു",
   "{items} and {last}": "{items}, {last} എന്നിവ",
   "closes within the hour": "ഒരു മണിക്കൂറിനുള്ളിൽ അവസാനിക്കും",
   "closes in {n} hour|closes in {n} hours": {
@@ -699,14 +678,6 @@
   "Unread messages from {n} person|Unread messages from {n} people": {
     "one": "{n} വ്യക്തിയിൽ നിന്നുള്ള വായിക്കാത്ത സന്ദേശങ്ങൾ",
     "other": "{n} ആളുകളിൽ നിന്നുള്ള വായിക്കാത്ത സന്ദേശങ്ങൾ"
-  },
-  "{n} new line in {name}|{n} new lines in {name}": {
-    "one": "{name}-ൽ {n} പുതിയ വരി",
-    "other": "{name}-ൽ {n} പുതിയ വരികൾ"
-  },
-  "New lines in {n} of your groups|New lines in {n} of your groups": {
-    "one": "നിങ്ങളുടെ {n} ഗ്രൂപ്പിൽ പുതിയ വരികൾ",
-    "other": "നിങ്ങളുടെ {n} ഗ്രൂപ്പുകളിൽ പുതിയ വരികൾ"
   },
   "{n} more thing needs you|{n} more things need you": {
     "one": "{n} കാര്യം കൂടി നിങ്ങളുടെ ശ്രദ്ധ ആവശ്യപ്പെടുന്നു",
@@ -6299,10 +6270,6 @@
   "{n} of its live Offers isn't in its shop yet, so it can't be featured.|{n} of its live Offers aren't in its shop yet, so they can't be featured.": {
     "one": "ഇതിന്റെ സജീവ ഓഫറുകളിൽ {n} എണ്ണം ഇതുവരെ ഇതിന്റെ ഷോപ്പിൽ ഇല്ല, അതിനാൽ അത് ഫീച്ചർ ചെയ്യാൻ കഴിയില്ല.",
     "other": "ഇതിന്റെ സജീവ ഓഫറുകളിൽ {n} എണ്ണം ഇതുവരെ ഇതിന്റെ ഷോപ്പിൽ ഇല്ല, അതിനാൽ അവ ഫീച്ചർ ചെയ്യാൻ കഴിയില്ല."
-  },
-  "{n} person asked to join|{n} people asked to join": {
-    "one": "{n} വ്യക്തി ചേരാൻ അഭ്യർത്ഥിച്ചു",
-    "other": "{n} ആളുകൾ ചേരാൻ അഭ്യർത്ഥിച്ചു"
   },
   "{n} person wants to message you|{n} people want to message you": {
     "one": "{n} വ്യക്തി നിങ്ങൾക്ക് സന്ദേശം അയക്കാൻ ആഗ്രഹിക്കുന്നു",

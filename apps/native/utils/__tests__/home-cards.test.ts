@@ -23,13 +23,15 @@ import {
     homeCrowdFor, isHomeDoorbellFor,
     type HomeAnswer, type HomeCards, type HomeLayout,
 } from '../home-cards';
-import { crowdBellDelayMs } from '@beanpool/core';
+import { crowdBellDelayMs, setLanguage } from '@beanpool/core';
 import { arrangeCards, cardLine } from '../home-cards';
 import { dismissedOneWayBack, oneWayBackPlace, withAccountDismissal, type OneWayBack } from '../one-way-back';
 import { NEAR_COMMUNITY_KM, HOME_DEFAULT_LIST, HOME_STARTER_SET, TIPS_ALL_SEEN, HOME_V1_CARD_IDS, defaultCards, defaultHomeLayout, homeCardType, normalizeCategory, skyToday, starterCards, translateV1 } from '@beanpool/core';
 import { mayInviteHere } from '../invite-entries';
 import { marketFilterFromLink } from '../market-filters';
 import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { ed25519 } from '@noble/curves/ed25519.js';
 import { bytesToHex } from '@noble/hashes/utils.js';
 import { checkDmThread, sealDmLine, sealGroupLine, type HomeChatCard, type HomeChatLine, type HomeChatSettings } from '@beanpool/core';
@@ -2082,5 +2084,43 @@ describe('Welcome says where you are and who brought you, by core\'s one rule (D
         expect(welcomeFacts(alone({ invitedBy: null })).firstHere).toBe(true);
         expect(welcomeFacts({ ...alone({ invitedBy: null }), profile: 'global' }).firstHere).toBe(false);
         expect(welcomeFacts(answer({ me: { ...answer().me!, invitedBy: null } as HomeAnswer['me'] })).firstHere).toBe(false);
+    });
+});
+
+describe('Needs you: the lines the node writes are worded in the member\'s language from its facts (walk of 1.4.11)', () => {
+    const items = [
+        {
+            kind: 'admin' as const, count: 3, accent: true, label: '1 report to review, your community\'s server restarted after an unclean shutdown and this server has alerts: 1',
+            target: { to: 'admin' as const, section: 'moderation' as never }, decisions: true,
+            queue: [{ kind: 'reports', count: 1, label: 'Reports to review' }, { kind: 'unclean_shutdown', count: 1, label: 'x' }, { kind: 'server_alert', count: 1, label: 'This server has alerts' }],
+        },
+        { kind: 'group' as const, count: 1, accent: false, label: '1 new line in Working bee', name: 'Working bee', lines: 1, target: { to: 'chat' as const, conversationId: 'g1', thread: 'group' as const } },
+    ];
+    const catalog = (dir: string, lang: string) => JSON.parse(readFileSync(resolve(__dirname, dir, `${lang}.json`), 'utf8'));
+
+    const WORDED = {
+        de: ['1 Meldung zu prüfen, der Server deiner Community wurde nach einem unsauberen Herunterfahren neu gestartet und dieser Server hat Warnungen: 1', '1 neue Zeile in Working bee'],
+    } as const;
+    it.each(['de', 'hi'] as const)('%s: no English left', (lang) => {
+        setLanguage(lang, [catalog('../../words', lang), catalog('../../../../packages/beanpool-core/words', lang)]);
+        try {
+            const [admin, group] = mergeNeeds(items, localNeeds(ME, NOW, [], []), NOW);
+            for (const line of [admin.label, group.label]) {
+                expect(line.replace(/Working bee/g, '')).not.toMatch(/report|review|restarted|shutdown|alerts|new line/i);
+                // Hindi: its own script for every word but the group's own name.
+                if (lang === 'hi') expect(line.replace(/Working bee/g, '')).not.toMatch(/[A-Za-z]{3,}/);
+            }
+            expect(group.label).toContain('Working bee');
+            if (lang === 'de') expect([admin.label, group.label]).toEqual(WORDED.de);
+        } finally {
+            setLanguage('en');
+        }
+    });
+
+    it('English: the same sentences the node wrote; a node that sends no facts keeps its own', () => {
+        expect(mergeNeeds(items, localNeeds(ME, NOW, [], []), NOW).map(e => e.label))
+            .toEqual(['1 report to review, your community\'s server restarted after an unclean shutdown and this server has alerts: 1', '1 new line in Working bee']);
+        const bare = items.map(({ queue: _q, name: _n, lines: _l, ...rest }) => rest);
+        expect(mergeNeeds(bare, localNeeds(ME, NOW, [], []), NOW).map(e => e.label)).toEqual(items.map(i => i.label));
     });
 });

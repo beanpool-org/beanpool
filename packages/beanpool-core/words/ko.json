@@ -3843,8 +3843,36 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "콩 {n}개를 내요. 일이 끝났다고 말할 때까지 안전 보관돼요. 그다음 {name}님이 {net}를 받아요. {rate} 시장 수수료는 공유지로 가요."
   },
+  "{n} report to review|{n} reports to review": {
+    "other": "검토할 신고 {n}건"
+  },
+  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
+    "other": "판결 대기 중인 중단 거래 {n}건"
+  },
+  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
+    "other": "7일 유예 기간 중인 긴급 정지 {n}건"
+  },
+  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
+    "other": "커뮤니티 투표 중인 긴급 정지 {n}건"
+  },
+  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
+    "other": "7일 유예 기간 중인 제명 {n}건"
+  },
+  "your community's server restarted after an unclean shutdown": "비정상 종료 후 커뮤니티의 서버가 다시 시작되었습니다",
+  "{n} person asked to join|{n} people asked to join": {
+    "other": "{n}명이 가입을 신청했어요"
+  },
+  "{n} new line in {name}|{n} new lines in {name}": {
+    "other": "{name}의 새 메시지 {n}줄"
+  },
+  "New lines in {n} of your groups|New lines in {n} of your groups": {
+    "other": "내 모임 {n}곳의 새 메시지"
+  },
   "Checking your other communities on this phone…": "이 휴대폰의 다른 커뮤니티를 확인하는 중…",
   "{items} and {last}": "{items} 및 {last}",
+  "your standby server needs attention": "대기 서버를 확인해야 해요",
+  "this server has alerts: {n}": "이 서버의 경고: {n}",
+  "suggestions from your AI assistant to approve: {n}": "승인할 AI 어시스턴트의 제안: {n}",
   "Holiday Mode": "휴가 모드",
   "Not deleted": "삭제되지 않음",
   "or all for {n} Bean|or all for {n} Beans": {

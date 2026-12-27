@@ -4034,8 +4034,44 @@
     "one": "{n} fasulye ödersin. İş bitti diyene kadar güvencede tutulur. Sonra {name} {net} alır. {rate} pazar ücreti Ortak'a gider.",
     "other": "{n} fasulye ödersin. İş bitti diyene kadar güvencede tutulur. Sonra {name} {net} alır. {rate} pazar ücreti Ortak'a gider."
   },
+  "{n} report to review|{n} reports to review": {
+    "one": "incelenecek {n} şikayet",
+    "other": "incelenecek {n} şikayet"
+  },
+  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
+    "one": "karar bekleyen {n} durmuş takas",
+    "other": "karar bekleyen {n} durmuş takas"
+  },
+  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
+    "one": "7 günlük sürecindeki {n} acil askıya alma",
+    "other": "7 günlük süreçlerindeki {n} acil askıya alma"
+  },
+  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
+    "one": "topluluğun oyladığı {n} acil askıya alma",
+    "other": "topluluğun oyladığı {n} acil askıya alma"
+  },
+  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
+    "one": "7 günlük ek süresindeki {n} çıkarma",
+    "other": "7 günlük ek sürelerindeki {n} çıkarma"
+  },
+  "your community's server restarted after an unclean shutdown": "topluluğunun sunucusu düzensiz bir kapanmanın ardından yeniden başlatıldı",
+  "{n} person asked to join|{n} people asked to join": {
+    "one": "{n} kişi katılmak istedi",
+    "other": "{n} kişi katılmak istedi"
+  },
+  "{n} new line in {name}|{n} new lines in {name}": {
+    "one": "{name} içinde {n} yeni satır",
+    "other": "{name} içinde {n} yeni satır"
+  },
+  "New lines in {n} of your groups|New lines in {n} of your groups": {
+    "one": "{n} grubunda yeni satırlar",
+    "other": "{n} grubunda yeni satırlar"
+  },
   "Checking your other communities on this phone…": "Bu telefondaki diğer topluluklarınız kontrol ediliyor…",
   "{items} and {last}": "{items} ve {last}",
+  "your standby server needs attention": "yedek sunucunun ilgilenilmesi gerekiyor",
+  "this server has alerts: {n}": "bu sunucuda uyarılar var: {n}",
+  "suggestions from your AI assistant to approve: {n}": "yapay zekâ asistanının onay bekleyen önerileri: {n}",
   "Holiday Mode": "Tatil Modu",
   "Not deleted": "Silinmedi",
   "or all for {n} Bean|or all for {n} Beans": {

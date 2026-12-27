@@ -709,37 +709,6 @@
   "Meet somewhere public the first time.": "Першого разу зустрічайтеся в людному громадському місці.",
   "Don't share your home address until you've met.": "Не повідомляйте домашню адресу, доки не зустрінетеся особисто.",
   "Tell a friend where and when you're meeting.": "Попередьте друга про те, де і коли ви зустрічаєтеся.",
-  "{n} report to review|{n} reports to review": {
-    "one": "{n} скарга на розгляд",
-    "few": "{n} скарги на розгляд",
-    "many": "{n} скарг на розгляд",
-    "other": "{n} скарги на розгляд"
-  },
-  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
-    "one": "{n} заблокований обмін очікує на рішення",
-    "few": "{n} заблоковані обміни очікують на рішення",
-    "many": "{n} заблокованих обмінів очікують на рішення",
-    "other": "{n} заблокованого обміну очікує на рішення"
-  },
-  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
-    "one": "{n} екстрене призупинення впродовж 7 днів",
-    "few": "{n} екстрені призупинення впродовж 7 днів",
-    "many": "{n} екстрених призупинень впродовж 7 днів",
-    "other": "{n} екстреного призупинення впродовж 7 днів"
-  },
-  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
-    "one": "{n} екстрене призупинення, за яке голосує спільнота",
-    "few": "{n} екстрені призупинення, за які голосує спільнота",
-    "many": "{n} екстрених призупинень, за які голосує спільнота",
-    "other": "{n} екстреного призупинення, за яке голосує спільнота"
-  },
-  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
-    "one": "{n} вилучення протягом 7-денного пільгового періоду",
-    "few": "{n} вилучення протягом 7-денного пільгового періоду",
-    "many": "{n} вилучень протягом 7-денного пільгового періоду",
-    "other": "{n} вилучення протягом 7-денного пільгового періоду"
-  },
-  "the node restarted after an unclean shutdown": "вузол перезапустився після аварійного вимкнення",
   "{items} and {last}": "{items} і {last}",
   "closes within the hour": "закривається протягом години",
   "closes in {n} hour|closes in {n} hours": {
@@ -783,18 +752,6 @@
     "few": "Непрочитані повідомлення від {n} осіб",
     "many": "Непрочитані повідомлення від {n} осіб",
     "other": "Непрочитані повідомлення від {n} осіб"
-  },
-  "{n} new line in {name}|{n} new lines in {name}": {
-    "one": "{n} нова репліка в {name}",
-    "few": "{n} нові репліки в {name}",
-    "many": "{n} нових реплік в {name}",
-    "other": "{n} нової репліки в {name}"
-  },
-  "New lines in {n} of your groups|New lines in {n} of your groups": {
-    "one": "Нові репліки в {n} вашій групі",
-    "few": "Нові репліки в {n} ваших групах",
-    "many": "Нові репліки в {n} ваших групах",
-    "other": "Нові репліки в {n} ваших групах"
   },
   "{n} more thing needs you|{n} more things need you": {
     "one": "Ще {n} справа потребує вашої уваги",
@@ -6745,12 +6702,6 @@
     "few": "{n} з його активних Пропозицій ще не в його крамниці, тому їх не можна виділити.",
     "many": "{n} з його активних Пропозицій ще не в його крамниці, тому їх не можна виділити.",
     "other": "{n} з його активних Пропозицій ще не в його крамниці, тому їх не можна виділити."
-  },
-  "{n} person asked to join|{n} people asked to join": {
-    "one": "{n} людина запитала вступ",
-    "few": "{n} людини запитали вступ",
-    "many": "{n} людей запитали вступ",
-    "other": "{n} людини запитали вступ"
   },
   "{n} person wants to message you|{n} people want to message you": {
     "one": "{n} людина хоче вам написати",

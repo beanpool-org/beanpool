@@ -72,10 +72,12 @@ export function PayNow({ listing, postId, me, sellerName, disabled = false, befo
         refusal: { color: colors.feedback.danger.fg, fontSize: 13, lineHeight: 19, fontWeight: '600', marginBottom: 12 },
         // Money and caution are amber (feedback.warning): an answer that never came is not a refusal.
         lost: { color: colors.feedback.warning.fg, fontSize: 13, lineHeight: 19, fontWeight: '600', marginBottom: 12 },
-        row: { flexDirection: 'row', gap: 10 },
-        cancel: { flex: 1, minHeight: 48, borderRadius: 10, borderWidth: 1, borderColor: colors.border.default, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
+        row: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+        // Each takes what its words need and they share what is left; too long for one row, Confirm takes its own, so no word is
+        // broken ("Processing." / ".." at 320 dp × 1.3, walk of 1.4.11).
+        cancel: { flexGrow: 1, minHeight: 48, borderRadius: 10, borderWidth: 1, borderColor: colors.border.default, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
         cancelText: { color: colors.text.secondary, fontSize: 15, fontWeight: '700', textAlign: 'center' },
-        confirm: { flex: 1, minHeight: 48, borderRadius: 10, backgroundColor: colors.feedback.success.solid, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
+        confirm: { flexGrow: 1, minHeight: 48, borderRadius: 10, backgroundColor: colors.feedback.success.solid, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
         confirmText: { color: colors.text.inverse, fontSize: 15, fontWeight: '800', textAlign: 'center' },
     }), [colors]);
 

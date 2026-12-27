@@ -450,26 +450,6 @@
     "one": "{name} · {n} bago",
     "other": "{name} · {n} bago"
   },
-  "{n} report to review|{n} reports to review": {
-    "one": "{n} ulat na susuriin",
-    "other": "{n} ulat na susuriin"
-  },
-  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
-    "one": "{n} naantalang palitan na naghihintay ng desisyon",
-    "other": "{n} naantalang palitan na naghihintay ng desisyon"
-  },
-  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
-    "one": "{n} emerhensiyang suspensyon sa loob ng 7 araw nito",
-    "other": "{n} emerhensiyang suspensyon sa loob ng 7 araw nito"
-  },
-  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
-    "one": "{n} emerhensiyang suspensyon na binobotohan ng komunidad",
-    "other": "{n} emerhensiyang suspensyon na binobotohan ng komunidad"
-  },
-  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
-    "one": "{n} pag-alis sa 7-araw na palugit nito",
-    "other": "{n} pag-alis sa 7-araw na palugit nito"
-  },
   "closes in {n} hour|closes in {n} hours": {
     "one": "magsasara sa loob ng {n} oras",
     "other": "magsasara sa loob ng {n} oras"
@@ -493,14 +473,6 @@
   "Unread messages from {n} person|Unread messages from {n} people": {
     "one": "Mga hindi pa nababasang mensahe mula sa {n} tao",
     "other": "Mga hindi pa nababasang mensahe mula sa {n} tao"
-  },
-  "{n} new line in {name}|{n} new lines in {name}": {
-    "one": "{n} bagong mensahe sa {name}",
-    "other": "{n} bagong mensahe sa {name}"
-  },
-  "New lines in {n} of your groups|New lines in {n} of your groups": {
-    "one": "Mga bagong mensahe sa {n} sa iyong mga grupo",
-    "other": "Mga bagong mensahe sa {n} sa iyong mga grupo"
   },
   "{n} more thing needs you|{n} more things need you": {
     "one": "{n} pang bagay ang nangangailangan sa iyo",
@@ -593,7 +565,6 @@
   "Meet somewhere public the first time.": "Makipagtagpo sa pampublikong lugar sa unang pagkakataon.",
   "Don't share your home address until you've met.": "Huwag ibahagi ang iyong tirahan hangga't hindi pa kayo nagkikita.",
   "Tell a friend where and when you're meeting.": "Sabihin sa isang kaibigan kung saan at kailan kayo magkikita.",
-  "the node restarted after an unclean shutdown": "nag-restart ang node pagkatapos ng hindi maayos na shutdown",
   "{items} and {last}": "{items} at {last}",
   "closes within the hour": "magsasara sa loob ng isang oras",
   "closes tonight": "magsasara ngayong gabi",
@@ -6299,10 +6270,6 @@
   "{n} of its live Offers isn't in its shop yet, so it can't be featured.|{n} of its live Offers aren't in its shop yet, so they can't be featured.": {
     "one": "{n} sa mga live na Alok nito ay wala pa sa tindahan nito, kaya hindi ito mai-feature.",
     "other": "{n} sa mga live na Alok nito ay wala pa sa tindahan nito, kaya hindi mai-feature ang mga ito."
-  },
-  "{n} person asked to join|{n} people asked to join": {
-    "one": "{n} tao ang humiling na sumali",
-    "other": "{n} tao ang humiling na sumali"
   },
   "{n} person wants to message you|{n} people want to message you": {
     "one": "{n} tao ang gustong magpadala sa iyo ng mensahe",

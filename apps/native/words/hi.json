@@ -591,27 +591,6 @@
   "Meet somewhere public the first time.": "पहली बार किसी सार्वजनिक स्थान पर मिलें।",
   "Don't share your home address until you've met.": "मिलने से पहले अपने घर का पता साझा न करें।",
   "Tell a friend where and when you're meeting.": "किसी मित्र को बताएं कि आप कहाँ और कब मिल रहे हैं।",
-  "{n} report to review|{n} reports to review": {
-    "one": "समीक्षा के लिए {n} रिपोर्ट",
-    "other": "समीक्षा के लिए {n} रिपोर्टें"
-  },
-  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
-    "one": "{n} रुका हुआ व्यापार फैसले की प्रतीक्षा में",
-    "other": "{n} रुके हुए व्यापार फैसले की प्रतीक्षा में"
-  },
-  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
-    "one": "अपने 7 दिनों में {n} आपातकालीन निलंबन",
-    "other": "अपने 7 दिनों में {n} आपातकालीन निलंबन"
-  },
-  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
-    "one": "{n} आपातकालीन निलंबन जिस पर समुदाय मतदान कर रहा है",
-    "other": "{n} आपातकालीन निलंबन जिस पर समुदाय मतदान कर रहा है"
-  },
-  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
-    "one": "अपनी 7-दिवसीय छूट अवधि में {n} निष्कासन",
-    "other": "अपनी 7-दिवसीय छूट अवधि में {n} निष्कासन"
-  },
-  "the node restarted after an unclean shutdown": "असामान्य शटडाउन के बाद नोड पुनः आरंभ हुआ",
   "{items} and {last}": "{items} और {last}",
   "closes within the hour": "एक घंटे के भीतर समाप्त",
   "closes in {n} hour|closes in {n} hours": {
@@ -643,14 +622,6 @@
   "Unread messages from {n} person|Unread messages from {n} people": {
     "one": "{n} व्यक्ति से बिना पढ़े संदेश",
     "other": "{n} लोगों से बिना पढ़े संदेश"
-  },
-  "{n} new line in {name}|{n} new lines in {name}": {
-    "one": "{name} में {n} नया संदेश",
-    "other": "{name} में {n} नए संदेश"
-  },
-  "New lines in {n} of your groups|New lines in {n} of your groups": {
-    "one": "आपके {n} समूह में नए संदेश",
-    "other": "आपके {n} समूहों में नए संदेश"
   },
   "{n} more thing needs you|{n} more things need you": {
     "one": "{n} और चीज़ को आपकी आवश्यकता है",
@@ -6299,10 +6270,6 @@
   "{n} of its live Offers isn't in its shop yet, so it can't be featured.|{n} of its live Offers aren't in its shop yet, so they can't be featured.": {
     "one": "इसका {n} चालू ऑफ़र अभी इसकी दुकान में नहीं है, इसलिए उसे चुनिंदा नहीं बनाया जा सकता।",
     "other": "इसके {n} चालू ऑफ़र अभी इसकी दुकान में नहीं हैं, इसलिए उन्हें चुनिंदा नहीं बनाया जा सकता।"
-  },
-  "{n} person asked to join|{n} people asked to join": {
-    "one": "{n} व्यक्ति ने जुड़ने का अनुरोध किया",
-    "other": "{n} लोगों ने जुड़ने का अनुरोध किया"
   },
   "{n} person wants to message you|{n} people want to message you": {
     "one": "{n} व्यक्ति आपको संदेश भेजना चाहते हैं",

@@ -4034,8 +4034,44 @@
     "one": "আপনি {n}টি শিম দেন। এটি আমানতে রাখা হয় যতক্ষণ না আপনি বলেন কাজটি শেষ। তারপর {name} পান {net}। {rate} বাজার ফি কমনসে যায়।",
     "other": "আপনি {n}টি শিম দেন। এগুলো আমানতে রাখা হয় যতক্ষণ না আপনি বলেন কাজটি শেষ। তারপর {name} পান {net}। {rate} বাজার ফি কমনসে যায়।"
   },
+  "{n} report to review|{n} reports to review": {
+    "one": "পর্যালোচনার জন্য {n}টি রিপোর্ট",
+    "other": "পর্যালোচনার জন্য {n}টি রিপোর্ট"
+  },
+  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
+    "one": "{n}টি স্থবির বাণিজ্য নিষ্পত্তির অপেক্ষায়",
+    "other": "{n}টি স্থবির বাণিজ্য নিষ্পত্তির অপেক্ষায়"
+  },
+  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
+    "one": "{n}টি জরুরি স্থগিতাদেশ এর ৭ দিনের মধ্যে",
+    "other": "{n}টি জরুরি স্থগিতাদেশ তাদের ৭ দিনের মধ্যে"
+  },
+  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
+    "one": "{n}টি জরুরি স্থগিতাদেশ যাতে সম্প্রদায় ভোট দিচ্ছে",
+    "other": "{n}টি জরুরি স্থগিতাদেশ যাতে সম্প্রদায় ভোট দিচ্ছে"
+  },
+  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
+    "one": "{n}টি অপসারণ এর ৭ দিনের গ্রেস পিরিয়ডে",
+    "other": "{n}টি অপসারণ তাদের ৭ দিনের গ্রেস পিরিয়ডে"
+  },
+  "your community's server restarted after an unclean shutdown": "আপনার কমিউনিটির সার্ভার অস্বাভাবিক শাটডাউনের পরে পুনরায় চালু হয়েছে",
+  "{n} person asked to join|{n} people asked to join": {
+    "one": "{n} জন যোগ দেওয়ার অনুরোধ করেছেন",
+    "other": "{n} জন যোগ দেওয়ার অনুরোধ করেছেন"
+  },
+  "{n} new line in {name}|{n} new lines in {name}": {
+    "one": "{name}-এ {n}টি নতুন বার্তা",
+    "other": "{name}-এ {n}টি নতুন বার্তা"
+  },
+  "New lines in {n} of your groups|New lines in {n} of your groups": {
+    "one": "আপনার {n}টি দলে নতুন বার্তা",
+    "other": "আপনার {n}টি দলে নতুন বার্তা"
+  },
   "Checking your other communities on this phone…": "এই ফোনে আপনার অন্যান্য কমিউনিটিগুলি পরীক্ষা করা হচ্ছে…",
   "{items} and {last}": "{items} এবং {last}",
+  "your standby server needs attention": "আপনার স্ট্যান্ডবাই সার্ভারে মনোযোগ দরকার",
+  "this server has alerts: {n}": "এই সার্ভারে সতর্কতা আছে: {n}",
+  "suggestions from your AI assistant to approve: {n}": "আপনার AI অ্যাসিস্ট্যান্টের অনুমোদনের অপেক্ষায় থাকা পরামর্শ: {n}",
   "Holiday Mode": "ছুটির মোড",
   "Not deleted": "মুছে ফেলা হয়নি",
   "or all for {n} Bean|or all for {n} Beans": {

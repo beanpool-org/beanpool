@@ -2222,7 +2222,7 @@ async function main(): Promise<void> {
     // One rule for many lines grows with the lines (about 10 times); one request a line, each reading the queue, grows with
     // the lines times the queue (about 100 times: 22,182 ms on main against 127 ms here). Each size is deleted three times, by
     // turns, and its best time counts: one deletion of 40 ms beside one of a second measured the machine's worst moment, and
-    // passed 30 twice on a busy runner (33.5 on #3266's run, 33.6 on #3542's) with nothing wrong.
+    // passed 30 twice on a busy runner (33.5 on #3274's run, 33.6 on #3542's) with nothing wrong.
     const RATIO20 = 30;
     const purges20: Array<{ n: number; ms: number }> = [];
     for (const [turn, N, QUEUED] of [1, 2, 3].flatMap((turn) => [[turn, 500, 50], [turn, 5000, 500]] as const)) {

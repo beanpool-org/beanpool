@@ -60,26 +60,6 @@ export function MapPreviewCard({ post, copy, showsBeans, onOpen, onClose }: MapP
     );
 }
 
-/** The unit after a listing's price, as the Market's list card writes it (market.tsx `priceUnit`): per hour, day, week, month, year or kilo. */
-function priceUnit(priceType: string | null | undefined): string {
-    if (!isPriceUnit(priceType)) return '';
-    switch (priceType) {
-        case 'hourly': return t('/Hr', undefined, 'price per hour');
-        case 'daily': return t('/Dy', undefined, 'price per day');
-        case 'weekly': return t('/Wk', undefined, 'price per week');
-        case 'monthly': return t('/Mo', undefined, 'price per month');
-        case 'yearly': return t('/Yr', undefined, 'price per year');
-        case 'per_kg': return t('/kg', undefined, 'price per kilo');
-        case 'fixed':
-        case 'each':
-            return '';
-        default: {
-            const _exhaustive: never = priceType;
-            return _exhaustive;
-        }
-    }
-}
-
 function ListingPinCard({ post, copy, showsBeans, me, onOpen }: {
     post: any; copy: EventCopy | null; showsBeans: boolean; me: string | null; onOpen: () => void;
 }) {
@@ -113,18 +93,19 @@ function ListingPinCard({ post, copy, showsBeans, me, onOpen }: {
                 tileBox={shell.listPhotoBox}
             />
             <View style={shell.listText}>
-                <View style={[styles.head, shell.clearOfClose]}>
-                    <View style={[shell.chipRow, styles.chips]}>
-                        <CardChip shell={shell} role={post.type === 'offer' ? 'offer' : 'need'} label={post.type === 'offer' ? t('OFFER') : t('NEED')} testID="map-preview-type-chip" />
-                        {own && <CardChip shell={shell} role="info" label={t('👤 YOU')} />}
-                        {isPostPinned(post, Date.now()) && <CardChip shell={shell} role="pinned" label={t('📌 PINNED')} testID="pinned-chip" />}
-                        <CardChip shell={shell} role="quiet" label={categoryEmoji(post.category) + ' ' + categoryLabel(post.category)} testID="map-preview-category-chip" />
-                        {!!post.repeatable && <CardChip shell={shell} role="quiet" label={t('↻ RECURRING')} />}
-                        {post.cash_also_needed === 1 && <CardChip shell={shell} role="warn" label={t('💸 CASH TOO')} />}
-                        {groupOnly && <CardChip shell={shell} role="quiet" label={t('🔒 Only {group} can see this', { group: groupName })} wrap />}
-                    </View>
+                {/* The chips, then the price at the row's end, on a line of its own where they leave it no room (shell.priceEnd). */}
+                <View style={[shell.chipRow, styles.head, shell.clearOfClose]}>
+                    <CardChip shell={shell} role={post.type === 'offer' ? 'offer' : 'need'} label={post.type === 'offer' ? t('OFFER') : t('NEED')} testID="map-preview-type-chip" />
+                    {own && <CardChip shell={shell} role="info" label={t('👤 YOU')} />}
+                    {isPostPinned(post, Date.now()) && <CardChip shell={shell} role="pinned" label={t('📌 PINNED')} testID="pinned-chip" />}
+                    <CardChip shell={shell} role="quiet" label={categoryEmoji(post.category) + ' ' + categoryLabel(post.category)} testID="map-preview-category-chip" />
+                    {!!post.repeatable && <CardChip shell={shell} role="quiet" label={t('↻ RECURRING')} />}
+                    {post.cash_also_needed === 1 && <CardChip shell={shell} role="warn" label={t('💸 CASH TOO')} />}
+                    {groupOnly && <CardChip shell={shell} role="quiet" label={t('🔒 Only {group} can see this', { group: groupName })} wrap />}
                     {showsBeans && !copy && (
-                        <ListingPrice price_c={post.price_c} type={post.type} unit={priceUnit(post.price_type)} style={shell.price} listing={post} />
+                        <View style={shell.priceEnd}>
+                            <ListingPrice price_c={post.price_c} type={post.type} per={post.price_type} style={shell.price} listing={post} />
+                        </View>
                     )}
                 </View>
                 <Text style={[shell.loud, styles.title]} numberOfLines={1}>{post.title}</Text>
@@ -144,8 +125,7 @@ function ListingPinCard({ post, copy, showsBeans, me, onOpen }: {
 
 // Layout only: every size, colour and corner is the box's.
 const styles = StyleSheet.create({
-    head: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 },
-    chips: { flex: 1 },
+    head: { marginBottom: 4 },
     title: { marginBottom: 4 },
     eachLine: { marginBottom: 4 },
 });

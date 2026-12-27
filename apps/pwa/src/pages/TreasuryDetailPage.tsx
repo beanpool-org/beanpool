@@ -2745,7 +2745,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                         ? 'text-emerald-600 dark:text-emerald-400'
                                                         : 'text-amber-600 dark:text-amber-400'
                                                 }`}>
-                                                    {(ledgerData?.summary?.netChange ?? 0) >= 0 ? '+' : ''}
+                                                    {(ledgerData?.summary?.netChange ?? 0) > 0 ? '+' : ''}
                                                     {formatHundredths(ledgerData?.summary?.netChange ?? 0)} 🫘
                                                 </div>
                                             </div>

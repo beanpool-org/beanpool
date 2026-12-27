@@ -152,10 +152,8 @@ describe('nothing the phone draws is a picture Android 8 lacks', () => {
                     for (const form of [english, ...forms]) {
                         const drawn = sentenceThisPhoneDraws(form, english, word, OLD);
                         const boxed = newer(drawn);
-                        // The per-item card's short phrases keep the sign: BeansText draws the Beans picture there.
-                        const asPicture = Object.values(PER_ITEM_WORDS).some((w) => typeof w !== 'string' && w.one === english);
-                        if (boxed.some((p) => p !== BEANS_SIGN || !asPicture)) found.push(`${lang}: ${key} → ${drawn}`);
-                        else if (!asPicture && UNIT.test(form) && !drawn.includes(beans)) found.push(`${lang}: the unit is gone from ${key} → ${drawn}`);
+                        if (boxed.length) found.push(`${lang}: ${key} → ${drawn}`);
+                        else if (UNIT.test(form) && !drawn.includes(beans)) found.push(`${lang}: the unit is gone from ${key} → ${drawn}`);
                         // "Maharagwe {amount} Maharagwe": the translation named Beans itself and the sign was written out too.
                         const twice = new RegExp(`${beans}\\s*\\{\\w+\\}\\s*${beans}`, 'i');
                         if (twice.test(drawn)) found.push(`${lang}: the unit is said twice in ${key} → ${drawn}`);
@@ -248,8 +246,10 @@ describe('the Beans sign on a phone whose font lacks it', () => {
         expect(found).toEqual([]);
     });
 
-    it("stays in the per-item card's short phrases, where the card draws the Beans picture", () => {
-        expect(tn(300, PER_ITEM_WORDS.eachShort.one, PER_ITEM_WORDS.eachShort.other)).toBe(`300 ${BEANS_SIGN} each`);
+    it("is not in the per-item card's short phrases at all: they say Beans", () => {
+        expect(tn(300, PER_ITEM_WORDS.each.one, PER_ITEM_WORDS.each.other)).toBe('300 Beans each');
+        expect(tn(5500, PER_ITEM_WORDS.orAllForShort.one, PER_ITEM_WORDS.orAllForShort.other)).toBe('or all for 5500 Beans');
+        expect(tn(5500, PER_ITEM_WORDS.allShort.one, PER_ITEM_WORDS.allShort.other)).toBe('all 5500 Beans');
     });
 
     it('stays as it is from Android 13 and on an iPhone', () => {
@@ -342,7 +342,8 @@ describe('a line drawn with the bean picture is said in words', () => {
             };
             visit(sf);
         }
-        expect(drawn).toBeGreaterThan(3);
+        // Three left: a listing's own price (ListingPrice) says Beans in words and draws no picture now (#3519 r2).
+        expect(drawn).toBeGreaterThan(2);
         expect([...new Set(unlabelled)]).toEqual(Object.keys(SAID_ELSEWHERE));
     });
 });

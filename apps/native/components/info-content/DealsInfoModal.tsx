@@ -1,7 +1,6 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { Image, View, Text, StyleSheet } from 'react-native';
 import { InfoModal, InfoModalTab } from '../InfoModal';
-import { CurrencyDisplay } from '../CurrencyDisplay';
 import { useStyles } from '../../app/ThemeContext';
 import { t } from '@beanpool/core';
 import { richWords } from './rich-words';
@@ -149,7 +148,7 @@ export function DealsInfoModal({ isOpen, onClose }: Props) {
                         <View style={{ marginTop: 4 }}>
                             <ListItem prefix="1.">{t('Buyer accepts an offer or Seller accepts a need.')}</ListItem>
                             {/* {currency} is the community's currency mark, drawn where the sentence puts it. */}
-                            <ListItem prefix="2.">{richWords(t("The {currency} credits are **locked in a Trust Wallet** (they leave the buyer's account but aren't given to the seller yet)."), styles.boldWhiteText, { currency: <CurrencyDisplay hideAmount={true} /> })}</ListItem>
+                            <ListItem prefix="2.">{richWords(t("The {currency} credits are **locked in a Trust Wallet** (they leave the buyer's account but aren't given to the seller yet)."), styles.boldWhiteText, { currency: <Image source={require('../../assets/images/bean.png')} accessibilityElementsHidden={true} importantForAccessibility="no-hide-descendants" style={{ width: 16, height: 16, resizeMode: 'contain' }} /> })}</ListItem>
                             <ListItem prefix="3.">{t('Both parties meet to exchange the goods/services.')}</ListItem>
                             <ListItem prefix="4.">{richWords(t('The Buyer **releases the funds** held in trust to complete the deal.'), styles.boldWhiteText)}</ListItem>
                         </View>

@@ -556,10 +556,9 @@ describe('the Market in English', () => {
         expect(screen.getByTestId('listing-type-chip').textContent).toBe('OFFER');
         expect(screen.getByTestId('listing-category-chip').textContent).toBe('🤝 Services');
         expect(screen.getByText('Only Gardeners can see this')).toBeInTheDocument();
-        expect(screen.getByText('/Hr')).toBeInTheDocument();
+        expect(screen.getByTestId('listing-price').textContent).toContain('20 Beans an hour');
         expect(screen.getByText('≈ 0.5 hrs')).toBeInTheDocument();
         expect(screen.getByText('4.5 (2)')).toBeInTheDocument();
-        expect(screen.getByAltText('Beans')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'View enlarged photo 1 of 1: Bicycle Repair' })).toBeInTheDocument();
         fireEvent.click(screen.getByText('🤝 Accept Offer'));
         const commit = await screen.findByText(/^You pay/);

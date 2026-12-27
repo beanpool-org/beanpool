@@ -532,13 +532,13 @@ describe('the node\'s answer to "start a DM" never makes a held group a DM (conf
         expect(sendMessageApi).not.toHaveBeenCalled();
     });
 
-    it('C0b: the same through "✉️ New DM" → Eve: nothing opens, it says why, nothing is remembered', async () => {
+    it('C0b: the same through "New message" → Eve: nothing opens, it says why, nothing is remembered', async () => {
         await openChat();
         reload();
         listMode = 'omit';
         createAnswer = { conversation: { id: G, type: 'dm', name: null, participants: [ana.publicKey, mal.publicKey], createdBy: ana.publicKey, peerCallsign: 'Eve', createdAt: '2026-10-01T00:00:00Z' } };
         render(<MessagesPage identity={me} />);
-        fireEvent.click(await screen.findByText('✉️ New DM', {}, { timeout: 5000 }));
+        fireEvent.click(await screen.findByRole('button', { name: 'New message' }, { timeout: 5000 }));
         fireEvent.click(await screen.findByText('Eve', {}, { timeout: 5000 }));
         await waitFor(() => expect(createConversationApi).toHaveBeenCalled(), { timeout: 5000 });
         expect(await screen.findByText(GROUP_HOLD_STARTED_DM_TEXT)).toBeTruthy();
@@ -606,7 +606,7 @@ describe('the node\'s answer to "start a DM" never makes a held group a DM (conf
         createAnswer = { conversation: dmWithEve };
         startedIsListed = true;
         render(<MessagesPage identity={me} />);
-        fireEvent.click(await screen.findByText('✉️ New DM', {}, { timeout: 5000 }));
+        fireEvent.click(await screen.findByRole('button', { name: 'New message' }, { timeout: 5000 }));
         fireEvent.click(await screen.findByText('Eve', {}, { timeout: 5000 }));
         await waitFor(() => expect(createConversationApi).toHaveBeenCalled(), { timeout: 5000 });
         expect(extraConvs).toEqual([dmWithEve]);

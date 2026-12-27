@@ -115,7 +115,6 @@ const SCREENS = [
     { name: 'profile-self', ready: 'text=Bakes on Fridays' },
     { name: 'profile-edit', ready: '#profile-bio' },
     { name: 'profile-setup', ready: 'h2' },
-    { name: 'onboarding-guide', ready: 'h4' },
     { name: 'quiz', ready: '[role="dialog"]' },
     { name: 'quiz-question', screen: 'quiz', ready: '[role="dialog"]', act: async (page, lang) => {
         await page.getByRole('button', { name: wordIn(lang, 'Quick Spark: 9 questions, approx 1 minute. A 60-second snapshot of how you like to work.') }).click();

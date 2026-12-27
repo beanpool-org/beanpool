@@ -114,7 +114,6 @@ vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => ({ identity: me
 
 const { none } = vi.hoisted(() => ({ none: () => null }));
 vi.mock('../../components/RadiusPickerModal', () => ({ RadiusPickerModal: none }));
-vi.mock('../../components/TrustPickerSheet', () => ({ TrustPickerSheet: none, TRUST_FILTERS: [] }));
 vi.mock('../../components/ActivityWaterfall', () => ({ ActivityWaterfall: none }));
 vi.mock('../../components/PollCard', () => ({ PollCard: ({ post }: { post: { id: string; title: string } }) => createElement('div', { 'data-poll': post.id }, post.title) }));
 vi.mock('../../components/NewPollModal', () => ({ NewPollModal: none }));

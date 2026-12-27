@@ -31,13 +31,14 @@ import { CirculationInfoModal } from '../../components/info-content/CirculationI
 import { CommonsInfoModal } from '../../components/CommonsInfoModal';
 import { TrustInfoModal } from '../../components/info-content/TrustInfoModal';
 import { CreditSheet } from '../../components/CreditSheet';
+import { HowBeansSheet } from '../../components/HowBeansSheet';
 import { TrustBadge, TrustLevel } from '../../components/TrustBadge';
 import { CreditBar } from '../../components/CreditBar';
 import { CreditBarUnread } from '../../components/CreditBarUnread';
 import { useTheme, useStyles } from '../ThemeContext';
-import { palette } from '../../constants/colors';
+import { palette, type AppColors } from '../../constants/colors';
 import {
-    PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, memberLevel, monthlyCirculation, CIRCULATION_FREE_BEANS, beans,
+    HOW_BEANS_WORDS, PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, memberLevel, monthlyCirculation, CIRCULATION_FREE_BEANS, beans,
     t, tn, word, formatDate, formatNumber, formatHundredths, parseHundredths, amountRefusalWords, isAmbiguousAmount, type TierName, type WordKey,
     ledgerBudget, formatHistoryLine, VOUCH_PRESET_WORDS, creditStandingCard, sentLine, walletListView, walletBalanceView, walletFigure, isHundredths, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf, ledgerRowName, ledgerPeerName, ledgerNoteListing,
     beansAmount,
@@ -52,7 +53,7 @@ import { getBlockedUsers, BLOCKLIST_UPDATED_EVENT } from '../../utils/blocklist'
 import { ledgerItemNote } from '../../utils/ledger-note';
 import { RepaymentCard } from '../../components/RepaymentCard';
 import { PayCommonsRow } from '../../components/PayCommonsRow';
-import { useShowcaseModeOnceKnown } from '../../utils/use-reader-features';
+import { useReaderFeatures, useShowcaseModeOnceKnown } from '../../utils/use-reader-features';
 import { LocalCommunityMark, LocalCommunitySheet, ExampleHeader } from '../../components/showcase/LocalCommunityMark';
 import { sampleBalance, sampleEscrowTotal, sampleTransactions, SAMPLE_MEMBER } from '../../components/showcase/sample-screens';
 import { creditLineCard, knownFrozenPartNote, frozenDebitLine, KNOWN_FROZEN } from '../../utils/credit-line-card';
@@ -135,6 +136,12 @@ function rowWhen(item: { at?: string | number | null; timestamp?: string }): str
     return dayOf(item.at) ?? item.timestamp ?? '';
 }
 
+/** The card, opened from the Wallet. "Held in trust" is on it only where deals are on: read as it opens. */
+function LedgerHowBeans({ colors, onClose }: { colors: AppColors; onClose: () => void }) {
+    const deals = useReaderFeatures().effective?.escrow !== false;
+    return <HowBeansSheet visible deals={deals} colors={colors} onClose={onClose} />;
+}
+
 export default function LedgerScreen() {
     // Large "Ledger" title above the page's one list; folds away once the list scrolls. The
     // profile/balance bar, cards and Levels/Wallet switch are the top of that list (#1633).
@@ -149,6 +156,8 @@ export default function LedgerScreen() {
     // node's profile is read (a moment, no network) the mode is unknown and the screen asks the node nothing: a preview
     // never asks for the reader's own ledger first.
     const beansMode = useShowcaseModeOnceKnown('beans');
+    // How Beans work at the Wallet's foot (DESIGN-money-words §2.5): where Beans are live, so never in a preview.
+    const [showHowBeans, setShowHowBeans] = useState(false);
     const preview = beansMode === 'preview';
     // Each load's answers land only while it is the latest: one begun under another mode never draws over the sample.
     const loadGen = useRef(0);
@@ -322,6 +331,8 @@ export default function LedgerScreen() {
         balanceStale: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', columnGap: 12, paddingHorizontal: 16, paddingBottom: 4, backgroundColor: colors.surface.card, borderBottomWidth: 1, borderBottomColor: colors.border.default },
         balanceStaleText: { fontSize: 13, lineHeight: 18, color: colors.text.body, textAlign: 'right', flexShrink: 1 },
         balanceStaleRetry: { minHeight: 44, justifyContent: 'center' },
+        howBeansDoor: { minHeight: 48, alignSelf: 'center', justifyContent: 'center', paddingHorizontal: 12, marginTop: 8 },
+        howBeansDoorText: { fontSize: 14, fontWeight: '600', color: colors.text.secondary, textAlign: 'center' },
         balanceStaleRetryText: { fontSize: 13, fontWeight: '800', color: colors.feedback.info.fg, textDecorationLine: 'underline' },
         profileChunk: { flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1 },
         avatarRing: { width: 56, height: 56, borderRadius: 28, borderWidth: 2.5, borderColor: colors.brand.primary, overflow: 'hidden', shadowColor: colors.brand.primary, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.2, shadowRadius: 4, elevation: 3 },
@@ -1658,6 +1669,11 @@ export default function LedgerScreen() {
                 keyboardShouldPersistTaps="handled"
                 contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
                 showsVerticalScrollIndicator={false}
+                ListFooterComponent={activeTab === 'financials' && beansMode === 'live' ? (
+                    <Pressable testID="ledger-how-beans" onPress={() => setShowHowBeans(true)} accessibilityRole="button" style={styles.howBeansDoor}>
+                        <Text style={styles.howBeansDoorText}>{t(HOW_BEANS_WORDS.door)}</Text>
+                    </Pressable>
+                ) : null}
                 refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={colors.brand.primary} colors={[colors.brand.primary]} />}
                 // "No transactions yet." only from a read that answered with none (core walletListView, P33); before the first, a quiet wait.
                 ListEmptyComponent={activeTab !== 'financials' ? null
@@ -1681,6 +1697,7 @@ export default function LedgerScreen() {
                 onGivers={creditSeen && identity && vouchAnchor ? () => { setShowCreditSheet(false); setActiveTab('trust'); } : undefined}
                 onGuide={(slug) => { setShowCreditSheet(false); router.push({ pathname: '/guide/[slug]', params: { slug } }); }}
             />
+            {showHowBeans && <LedgerHowBeans colors={colors} onClose={() => setShowHowBeans(false)} />}
             {preview && <LocalCommunitySheet feature="beans" visible={sheetOpen} onClose={() => setSheetOpen(false)} />}
 
             {/* Voucher Budget Modal (V3) */}

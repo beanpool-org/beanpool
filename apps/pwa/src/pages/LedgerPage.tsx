@@ -29,6 +29,7 @@ import { MyBudgetModal } from '../components/MyBudgetModal';
 import { CreditBar } from '../components/CreditBar';
 import { CreditBarUnread } from '../components/CreditBarUnread';
 import { CreditSheet } from '../components/CreditSheet';
+import { HowBeansSheet } from '../components/HowBeansSheet';
 import { RepaymentCard, useMyRepayment } from '../components/RepaymentCard';
 import { CreditSeenByGivers } from '../components/CreditSeenByGivers';
 import { PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, memberLevel, BLOCKED_BEANS_NOTE, billLedgerNote, ledgerLineNote, ledgerNoteListing, ledgerRowName, ledgerBudget, VOUCH_PRESET_WORDS, type TierName } from '@beanpool/core';
@@ -40,8 +41,8 @@ import { creditLineCard, knownFrozenPartNote, frozenDebitLine, KNOWN_FROZEN } fr
 import { beansAmount } from '@beanpool/core';
 import { LocalCommunityAction, LocalCommunityStrip, type LocalCommunityWays } from '../components/LocalCommunityMark';
 import { SampleHeader, sampleLedger, type LedgerRowView } from '../components/ShowcasePreviews';
-import { t, tn, word, splitBold, monthlyCirculation, CIRCULATION_FREE_BEANS, formatDate, formatNumber, formatHundredths, amountRefusalWords, isAmbiguousAmount, parseHundredths, enterpriseSendRecipient, sentLine, walletListView, walletBalanceView, walletFigure, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf, HOLD_WORDS, giftInOffer, offerAfterGift, transferInRows, type WordKey } from '@beanpool/core';
-import { useReadsOwn, resetReaderFeaturesOnce } from '../lib/features';
+import { t, tn, word, splitBold, monthlyCirculation, CIRCULATION_FREE_BEANS, formatDate, formatNumber, formatHundredths, HOW_BEANS_WORDS, amountRefusalWords, isAmbiguousAmount, parseHundredths, enterpriseSendRecipient, sentLine, walletListView, walletBalanceView, walletFigure, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf, HOLD_WORDS, giftInOffer, offerAfterGift, transferInRows, type WordKey } from '@beanpool/core';
+import { useReadsOwn, useCommunityInfo, useReaderFeatures, resetReaderFeaturesOnce } from '../lib/features';
 import { getCreditGiftOffer, giveCreditLine, type CreditGiftOffer } from '../lib/credit-gift';
 import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
 
@@ -140,6 +141,13 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
     // (review of #2035, N2). A local community answers at once and reads as before.
     const readsBeans = useReadsOwn('beans', viewerIsMember && !preview, modeRetryCount);
     const waitingForMode = viewerIsMember && !preview && !readsBeans;
+    // How Beans work at the Wallet's foot (DESIGN-money-words §2.5): where the community has Beans, so never in a preview.
+    // "Held in trust" is on the card only where deals are on.
+    const communityInfo = useCommunityInfo(!preview);
+    const readerSet = useReaderFeatures(communityInfo, viewerIsMember && !preview);
+    const featureOn = (name: 'beans' | 'escrow') => (readerSet?.[name] ?? (communityInfo?.features as Record<string, unknown> | undefined)?.[name]) !== false;
+    const offersHowBeans = !preview && !!communityInfo && featureOn('beans');
+    const [showHowBeans, setShowHowBeans] = useState(false);
 
     const sawLedgerSent = useRef(false);
     useEffect(() => {
@@ -1554,6 +1562,13 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                             })}
                         </div>
                     )}
+
+                    {offersHowBeans && (
+                        <button type="button" onClick={() => setShowHowBeans(true)} data-testid="ledger-how-beans"
+                            className="self-center min-h-[44px] px-3 bg-transparent border-0 rounded-lg text-sm font-semibold text-nature-600 dark:text-nature-300 cursor-pointer break-words focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+                            {t(HOW_BEANS_WORDS.door)}
+                        </button>
+                    )}
                 </div>
             )}
 
@@ -1561,6 +1576,14 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                 <div className="animate-in fade-in bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900 rounded-xl p-3 mt-4 text-red-650 dark:text-red-400 text-sm text-center font-bold shadow-sm">
                     {error}
                 </div>
+            )}
+
+            {showHowBeans && (
+                <HowBeansSheet
+                    deals={featureOn('escrow')}
+                    onClose={() => setShowHowBeans(false)}
+                    onGuide={onNavigate ? (slug) => onNavigate('guide', slug) : undefined}
+                />
             )}
 
             <CommonsInfoModal 

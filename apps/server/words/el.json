@@ -882,9 +882,6 @@
   "Your community's owners changed how it works: any member can invite people again.": "Οι ιδιοκτήτες της κοινότητάς σας άλλαξαν τον τρόπο λειτουργίας της: κάθε μέλος μπορεί ξανά να προσκαλεί άτομα.",
   "Your community's owners changed how it works: community votes are off; the moderators look after things.": "Οι ιδιοκτήτες της κοινότητάς σας άλλαξαν τον τρόπο λειτουργίας της: οι ψηφοφορίες της κοινότητας είναι απενεργοποιημένες· τα πράγματα τα φροντίζουν οι συντονιστές.",
   "Your community's owners changed how it works: community votes are on.": "Οι ιδιοκτήτες της κοινότητάς σας άλλαξαν τον τρόπο λειτουργίας της: οι ψηφοφορίες της κοινότητας είναι ενεργές.",
-  "Your community's owners changed how it works: confirmed members can owe up to {floor} Beans now (the known floor).": "Οι ιδιοκτήτες της κοινότητάς σας άλλαξαν τον τρόπο λειτουργίας της: τα επιβεβαιωμένα μέλη μπορούν πλέον να χρωστούν έως {floor} φασόλια (το γνωστό κατώτατο όριο).",
-  "Your community's owners changed how it works: confirmed members no longer have a known floor, and go back to the credit they have earned.": "Οι ιδιοκτήτες της κοινότητάς σας άλλαξαν τον τρόπο λειτουργίας της: τα επιβεβαιωμένα μέλη δεν έχουν πλέον γνωστό κατώτατο όριο και επιστρέφουν στην πίστωση που έχουν κερδίσει.",
-  "Your community's owners changed how it works: confirmed members' known floor is now {floor} Beans.": "Οι ιδιοκτήτες της κοινότητάς σας άλλαξαν τον τρόπο λειτουργίας της: το γνωστό κατώτατο όριο των επιβεβαιωμένων μελών είναι πλέον {floor} φασόλια.",
   "Your community's owners changed how it works: every message now arrives straight away.": "Οι ιδιοκτήτες της κοινότητάς σας άλλαξαν τον τρόπο λειτουργίας της: κάθε μήνυμα φτάνει πλέον αμέσως.",
   "Your community's owners changed how it works: new accounts have limits for their first days.": "Οι ιδιοκτήτες της κοινότητάς σας άλλαξαν τον τρόπο λειτουργίας της: οι νέοι λογαριασμοί έχουν όρια για τις πρώτες ημέρες τους.",
   "Your community's owners changed how it works: new accounts no longer have limits for their first days.": "Οι ιδιοκτήτες της κοινότητάς σας άλλαξαν τον τρόπο λειτουργίας της: οι νέοι λογαριασμοί δεν έχουν πλέον όρια για τις πρώτες ημέρες τους.",
@@ -1583,5 +1580,14 @@
   "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
     "one": "Λάβατε {beans} φασόλια πίστωσης από {name} και {n} ακόμη άτομο",
     "other": "Λάβατε {beans} φασόλια πίστωσης από {name} και {n} ακόμη άτομα"
-  }
+  },
+  "Your community's owners changed how it works: confirmed members get a credit line of {floor} Bean now.|Your community's owners changed how it works: confirmed members get a credit line of {floor} Beans now.": {
+    "one": "Οι ιδιοκτήτες της κοινότητάς σας άλλαξαν τον τρόπο λειτουργίας της: τα επιβεβαιωμένα μέλη έχουν πλέον πιστωτικό όριο {floor} φασόλι.",
+    "other": "Οι ιδιοκτήτες της κοινότητάς σας άλλαξαν τον τρόπο λειτουργίας της: τα επιβεβαιωμένα μέλη έχουν πλέον πιστωτικό όριο {floor} φασόλια."
+  },
+  "Your community's owners changed how it works: confirmed members' credit line is now {floor} Bean.|Your community's owners changed how it works: confirmed members' credit line is now {floor} Beans.": {
+    "one": "Οι ιδιοκτήτες της κοινότητάς σας άλλαξαν τον τρόπο λειτουργίας της: το πιστωτικό όριο των επιβεβαιωμένων μελών είναι τώρα {floor} φασόλι.",
+    "other": "Οι ιδιοκτήτες της κοινότητάς σας άλλαξαν τον τρόπο λειτουργίας της: το πιστωτικό όριο των επιβεβαιωμένων μελών είναι τώρα {floor} φασόλια."
+  },
+  "Your community's owners changed how it works: confirmed members no longer get that credit line, and go back to the credit they have earned.": "Οι ιδιοκτήτες της κοινότητάς σας άλλαξαν τον τρόπο λειτουργίας της: τα επιβεβαιωμένα μέλη δεν έχουν πια αυτό το πιστωτικό όριο και επιστρέφουν στην πίστωση που έχουν κερδίσει."
 }

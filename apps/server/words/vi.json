@@ -876,9 +876,6 @@
   "Your community's owners changed how it works: any member can invite people again.": "Chủ sở hữu cộng đồng của bạn đã thay đổi cách cộng đồng hoạt động: mọi thành viên lại có thể mời người khác.",
   "Your community's owners changed how it works: community votes are off; the moderators look after things.": "Chủ sở hữu cộng đồng của bạn đã thay đổi cách cộng đồng hoạt động: biểu quyết của cộng đồng đã tắt; các kiểm duyệt viên lo việc đó.",
   "Your community's owners changed how it works: community votes are on.": "Chủ sở hữu cộng đồng của bạn đã thay đổi cách cộng đồng hoạt động: biểu quyết của cộng đồng đã bật.",
-  "Your community's owners changed how it works: confirmed members can owe up to {floor} Beans now (the known floor).": "Chủ sở hữu cộng đồng của bạn đã thay đổi cách cộng đồng hoạt động: các thành viên đã xác nhận giờ có thể nợ tối đa {floor} Đậu (mức sàn đã biết).",
-  "Your community's owners changed how it works: confirmed members no longer have a known floor, and go back to the credit they have earned.": "Chủ sở hữu cộng đồng của bạn đã thay đổi cách cộng đồng hoạt động: các thành viên đã xác nhận không còn mức sàn đã biết, và quay lại với mức tín dụng họ đã kiếm được.",
-  "Your community's owners changed how it works: confirmed members' known floor is now {floor} Beans.": "Chủ sở hữu cộng đồng của bạn đã thay đổi cách cộng đồng hoạt động: mức sàn đã biết của các thành viên đã xác nhận giờ là {floor} Đậu.",
   "Your community's owners changed how it works: every message now arrives straight away.": "Chủ sở hữu cộng đồng của bạn đã thay đổi cách cộng đồng hoạt động: mọi tin nhắn giờ đến ngay lập tức.",
   "Your community's owners changed how it works: new accounts have limits for their first days.": "Chủ sở hữu cộng đồng của bạn đã thay đổi cách cộng đồng hoạt động: các tài khoản mới có giới hạn trong những ngày đầu.",
   "Your community's owners changed how it works: new accounts no longer have limits for their first days.": "Chủ sở hữu cộng đồng của bạn đã thay đổi cách cộng đồng hoạt động: các tài khoản mới không còn giới hạn trong những ngày đầu.",
@@ -1559,5 +1556,12 @@
   "Invalid cryptographic signature structure": "Cấu trúc chữ ký mật mã không hợp lệ",
   "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
     "other": "{name} và {n} người khác đã cấp cho bạn {beans} đậu tín dụng"
-  }
+  },
+  "Your community's owners changed how it works: confirmed members get a credit line of {floor} Bean now.|Your community's owners changed how it works: confirmed members get a credit line of {floor} Beans now.": {
+    "other": "Chủ sở hữu cộng đồng của bạn đã thay đổi cách cộng đồng hoạt động: các thành viên đã xác nhận giờ được hạn mức tín dụng {floor} đậu."
+  },
+  "Your community's owners changed how it works: confirmed members' credit line is now {floor} Bean.|Your community's owners changed how it works: confirmed members' credit line is now {floor} Beans.": {
+    "other": "Chủ sở hữu cộng đồng của bạn đã thay đổi cách cộng đồng hoạt động: hạn mức tín dụng của thành viên đã xác nhận giờ là {floor} đậu."
+  },
+  "Your community's owners changed how it works: confirmed members no longer get that credit line, and go back to the credit they have earned.": "Chủ sở hữu cộng đồng của bạn đã thay đổi cách cộng đồng hoạt động: các thành viên đã xác nhận không còn được hạn mức đó, và quay lại với mức tín dụng họ đã kiếm được."
 }

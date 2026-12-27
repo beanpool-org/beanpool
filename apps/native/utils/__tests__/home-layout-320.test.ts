@@ -323,7 +323,7 @@ describe('Arrange at 320dp × 1.3 (DESIGN-home-layout-fable.md §3.2)', () => {
         expect(num(a.reset.minHeight)).toBeGreaterThanOrEqual(HOME_TARGET_DP);
         expect(textWidth('＋ Add a card', num(a.wordText.fontSize))).toBeLessThan(inner);
         expect(textWidth('Reset to defaults', num(a.resetText.fontSize))).toBeLessThan(inner);
-        expect(home).toMatch(/style=\{\[st\.fab, \{ backgroundColor: colors\.action\.fab \}\]\} onPress=\{endArrange\} testID="home-arrange-done"/);
+        expect(home).toMatch(/style=\{\[st\.fab, \{ backgroundColor: colors\.action\.fab, bottom: fabBottomDp\(insets\.bottom\) \}\]\} onPress=\{endArrange\} testID="home-arrange-done"/);
         expect(home).toMatch(/\{arrangeOn \? \(\s*\/\/ Done takes the floating button's place/);
         expect(parts).toMatch(/style=\{\(\{ pressed \}\) => \[s\.menuButton, dir === 'up' && s\.arrowFirst/);
     });

@@ -147,9 +147,7 @@
         "{raised} of {goal} 🫘 raised",
         "{raised} of {goal} 🫘 raised · {days}",
         "⚠️ OPERATOR EATS LAST: This enterprise is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.",
-        "⚠️ OPERATOR EATS LAST: This project is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.",
-        "🫘 Beans only",
-        "🫘 Beans only ✓"
+        "⚠️ OPERATOR EATS LAST: This project is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit."
       ],
       "web": [
         "Amount (🫘)",

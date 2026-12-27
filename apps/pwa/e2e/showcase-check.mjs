@@ -573,6 +573,8 @@ async function globalMember(browser, root, dark) {
         const tMap = Date.now();
         await tab(page, 'Map');
         await page.getByRole('button', { name: 'New Post' }).first().click();
+        // New Post asks what it is first; an Offer has the price's place.
+        await page.getByTestId('map-new-post-panel').getByRole('button', { name: '🟢 Offer' }).click();
         await page.getByTestId('composer-price-line').waitFor({ timeout: 10_000 }).catch(async (e) => {
             await shot(page, `composer-missing-${scheme}`);
             console.error(`    (the composer as drawn: ${(await page.locator('body').innerText()).replace(/\s+/g, ' ').slice(0, 600)})`);
@@ -592,7 +594,8 @@ async function globalMember(browser, root, dark) {
         check(startOpened, 'composer, the price line: Start a community opens Start');
         if (startOpened) {
             await coversScreen(page, 'composer: the Start a community screen, above the New Post panel', 'start-community-screen');
-            await page.getByRole('button', { name: 'Back' }).click();
+            // Its own Back: the New Post form under it has one too.
+            await page.getByTestId('start-community-screen').getByRole('button', { name: 'Back' }).click();
         }
         await closeSheet(page, 'composer, the price line');
         check(JSON.stringify(await draftTicks()) === JSON.stringify(ticksBefore), 'composer: pressing the sheet left the draft as it was');

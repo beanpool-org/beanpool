@@ -18,12 +18,14 @@ interface FrameProps {
     onBack?: () => void;
     /** The button, held at the bottom; left out where there is none. */
     footer?: ReactNode;
+    /** It is being sent: what the form shows is what goes, so its fields hold still (✕ and Back don't) until the answer. */
+    still?: boolean;
     /** The surface the form sits on. Written where the fields are, so dark-class-check measures them against it. */
     className: string;
     children: ReactNode;
 }
 
-export function NewPostFrame({ title, hidden, onClose, onBack, footer, className, children }: FrameProps) {
+export function NewPostFrame({ title, hidden, onClose, onBack, footer, still, className, children }: FrameProps) {
     const icon = 'bg-transparent border-none text-nature-600 dark:text-nature-300 hover:text-nature-800 dark:hover:text-nature-100 text-2xl leading-none cursor-pointer w-[44px] h-[44px] shrink-0 flex items-center justify-center rounded-full hover:bg-nature-50 dark:hover:bg-nature-800';
     return (
         <div className="fixed inset-0 z-[1000] flex items-center justify-center md:bg-black/40" style={hidden ? { display: 'none' } : undefined}>
@@ -37,7 +39,7 @@ export function NewPostFrame({ title, hidden, onClose, onBack, footer, className
                     <span className="flex-1 min-w-0 truncate font-bold text-lg text-nature-950 dark:text-white tracking-tight">{title}</span>
                     <button type="button" onClick={onClose} aria-label={t('Close new post')} className={`${icon} -mr-2`}>✕</button>
                 </div>
-                <div data-testid="new-post-body" className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 pb-3">{children}</div>
+                <div data-testid="new-post-body" className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 pb-3"><div inert={still}>{children}</div></div>
                 {footer && (
                     <div className="shrink-0 px-4 pt-2 pb-3 border-t border-nature-200 dark:border-nature-800" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 0.75rem)' }}>
                         {footer}
@@ -136,6 +138,14 @@ export function goToPostField(field: string) {
     if (!box) return;
     box.scrollIntoView?.({ block: 'start', behavior: 'smooth' });
     box.querySelector<HTMLElement>('input:not([type="file"]), textarea, button, select')?.focus({ preventScroll: true });
+}
+
+/** After a press that was refused: to the first field, as the form lays them out, that holds one of these errors. */
+export function goToFirstError(errors: ReadonlySet<string>) {
+    const first = [...document.querySelectorAll<HTMLElement>('[data-testid="map-new-post-panel"] [data-field]')]
+        .map(box => box.dataset.field!)
+        .find(field => errors.has(field === 'price' ? 'credits' : field));
+    if (first) goToPostField(first);
 }
 
 /** The category sheet's open state, held here so MapPage's composer only says when to open it. */

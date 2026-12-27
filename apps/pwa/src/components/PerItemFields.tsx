@@ -50,6 +50,7 @@ export function PerItemFields({ text, onCount, onLot, edit = false, refusal = nu
     const line = 'text-[13px] leading-snug text-nature-600 dark:text-nature-300 mt-1';
     return (
         <div className="mb-3" data-testid="per-item-fields">
+            <div data-field="itemCount">
             <label htmlFor={`${id}-count`} className={label}>
                 {upperCase(edit ? perItemLines.howManyLeft() : perItemLines.howManyHave())} <span className="text-bp-ink-danger">*</span>
             </label>
@@ -67,10 +68,11 @@ export function PerItemFields({ text, onCount, onLot, edit = false, refusal = nu
                 style={inputStyle}
             />
             {bad('count') ? <p role="alert" data-testid="per-item-refusal" className="text-[13px] leading-snug text-bp-ink-danger font-semibold mt-1">{refusal!.text}</p> : null}
+            </div>
             {heldNote ? <p data-testid="per-item-held" className={line}>{heldNote}</p> : null}
 
             {/* A Free listing has no price for all of them, so its box is not drawn. */}
-            {!free ? (<>
+            {!free ? (<div data-field="itemLot">
                 <label htmlFor={`${id}-lot`} className={label}>{upperCase(perItemLines.orAllOfThemFor())}</label>
                 <input
                     id={`${id}-lot`}
@@ -88,7 +90,7 @@ export function PerItemFields({ text, onCount, onLot, edit = false, refusal = nu
                 {bad('lot') ? <p role="alert" data-testid="per-item-refusal" className="text-[13px] leading-snug text-bp-ink-danger font-semibold mt-1">{refusal!.text}</p> : null}
                 {staleLine ? <p data-testid="per-item-lot-other" className={line}>{staleLine}</p> : null}
                 {hint ? <p data-testid="per-item-hint" className={line}>{hint.text}</p> : null}
-            </>) : null}
+            </div>) : null}
         </div>
     );
 }

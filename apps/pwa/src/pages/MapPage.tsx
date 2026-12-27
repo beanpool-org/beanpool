@@ -10,7 +10,8 @@
  */
 
 import { offerNeedButton } from '../lib/offer-need-submit';
-import { CategoryField, NewPostFrame, PinStepBar, PostFieldBox, goToPostField, useCategorySheet } from '../components/NewPostComposer';
+import { CategoryField, NewPostFrame, PinStepBar, PostFieldBox, goToFirstError, goToPostField, useCategorySheet } from '../components/NewPostComposer';
+import { postGoesOut, sameWords, stillSending, watchSends, type PostWords } from '../lib/composer-sends';
 import { placelessListingNoteText, looksLikeStreetAddress, PLACE_WORDS, POLL_DAYS_DEFAULT, pollOtherLines, pollWeekGroupNote, pollWeekNotice, type PollDays } from '@beanpool/core';
 import { POST_TYPE_LINES, own, upperCase, parseHundredths, helperGetsLine, marketFeeLine, youGetLine } from '@beanpool/core';
 import { photoFocusByPhoto, photoFocusForPhotos, storedPhotoFocus, type PhotoFocus } from '@beanpool/core';
@@ -328,7 +329,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     const categorySheet = useCategorySheet();
     // The kind of the form Back was pressed on: the chooser shows it pressed. None on a new opening.
     const [chooserFrom, setChooserFrom] = useState<'offer' | 'need' | 'poll' | 'event' | null>(null);
-    // The pin as it was when "Drop a pin" was tapped, for the pin step's Cancel.
+    // The pin as it was when the pin step opened, for its Cancel. Written by openPinStep only, the one way in.
     const pinBeforeRef = useRef<{ lat: number; lng: number; approximate: boolean; exact: { lat: number; lng: number } | null } | null>(null);
     // Which opening of the composer this is: a send that answers after the member left it asks and opens nothing.
     const composerSession = useRef(0);
@@ -355,6 +356,9 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     const [postApproximate, setPostApproximate] = useState(false);
     // The spot a new pin was placed at, kept while the pin shows Approximate, so the member can still choose it.
     const exactPinRef = useRef<{ lat: number; lng: number } | null>(null);
+    // Whose turn the pin is: My location answers late, and its answer counts only while nothing has happened to the pin since it
+    // was asked, by whichever way (another choice, the pin step, a door's own pin, the form closed or sent).
+    const pinTurn = useRef(0);
     // Where and when (DESIGN-event-times §3): at a place or online, the link to join, and the zone the typed times are in
     // with where it came from. The picker's list is the node's, read the first time Change is tapped.
     const [eventOnline, setEventOnline] = useState(false);
@@ -514,6 +518,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     useEffect(() => {
         if (showNewPost) { composerWasOpen.current = true; return; }
         composerSession.current += 1;
+        setPosting(false);
         categorySheet.hide();
         setChooserFrom(null);
         draftTopicRef.current = null;
@@ -793,10 +798,63 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         draftTopicRef.current = null;
         setResumed(false);
     }
+    // This opening's own send is out. One left behind is the words' (stillSending), not the next form's.
     const [posting, setPosting] = useState(false);
-    // The form's words as they stand, for a send that answers after the member left it.
-    const formNow = useRef({ title: '', description: '' });
-    formNow.current = { title: newPostTitle, description: newPostDescription };
+    useLayoutEffect(() => { pinTurn.current += 1; }, [showNewPost, posting, pinDropMode, postLat, postLng, postApproximate]);
+    /** The form's words as they stand, in the shape two posts are compared by (lib/composer-sends.ts). */
+    function formWords(): PostWords {
+        return {
+            kind: newPostType, title: newPostTitle, description: newPostDescription,
+            own: newPostType === 'poll' ? pollOptions
+                : newPostType === 'event' ? [eventStart, eventEnd, eventPlaceName, eventNote, eventJoinLink] : [],
+        };
+    }
+    // The form's words are on their way already, sent before the form was left, here or by the page before this one.
+    const waiting = !eventEdit && !!identity && stillSending(identity.publicKey, formWords());
+    // Every send that starts or ends, this page's or the one's before it: the button is drawn again, and a post that landed
+    // leaves the form if the form still holds its words. Words changed since are the member's, and stay.
+    const [, drawSends] = useState(0);
+    const onSend = useRef<(author: string, landed: PostWords | null) => void>(() => {});
+    onSend.current = (author, landed) => {
+        if (author !== identity?.publicKey) return;
+        const pending = keptPending.current?.post;
+        if (landed && pending && sameWords(landed, { kind: pending.type, title: pending.title, description: pending.description, own: [] })) keptPending.current = null;
+        if (landed && !eventEdit && sameWords(landed, formWords())) emptySentForm(author);
+        drawSends(n => n + 1);
+    };
+    useEffect(() => watchSends((author, landed) => onSend.current(author, landed)), []);
+    /**
+     * The form held the post that went up: empty, at the chooser. An Offer or a Need takes the kept post with it; a kept post
+     * behind a poll or an event wasn't the one sent, and waits outside the form (A). What a door was asking about is up, so
+     * the door has its way: its draft, or its kind.
+     */
+    function emptySentForm(author: string) {
+        if (newPostType === 'offer' || newPostType === 'need') { letKeptPostGo(); blankOverNeed(); takeKeptPinOff(); setNewPostPhotoHint(null); }
+        else {
+            const begunHere = !!formKept.current;
+            setKeptAside();
+            // Begun in this form and sent as a poll or an event: its topic and pin go with the form, as a close lets them go.
+            if (begunHere) keptPostClosed(author);
+            keptAside.current = !!readComposerPost(author);
+        }
+        const asked = kindAskRef.current;
+        setKindAsk(null);
+        resetEventForm();
+        setPollOptions(['', '']); setPollDurationDays(POLL_DAYS_DEFAULT); setPollOpenVote(false); setPollOther(false);
+        cancelDraftShopRef.current?.(); setComposerShop({ kind: 'hidden' }); setComposerInShop(false);
+        setAlsoOnGlobal(false);
+        setKindPicked(!!asked || !!replaceAsk);
+        if (asked) setNewPostType(asked);
+        if (replaceAsk) putDraftIn(replaceAsk);
+    }
+    /** A post goes out with the form's words. `left`: the member has closed this opening of the form, or the page has gone. */
+    function sendForm() {
+        setPosting(true);
+        const session = composerSession.current;
+        const left = () => session !== composerSession.current;
+        const send = postGoesOut(identity?.publicKey ?? '', formWords());
+        return { left, landed: send.landed, over: () => { send.over(); if (!left()) setPosting(false); } };
+    }
     // The node refused the post for a new account's limit or a moderation pause (G3): its own words, shown in the
     // form above the button, and the limits card for a limit. Cleared when the form closes.
     const [postRefusal, setPostRefusal] = useState<NodeRefusal | null>(null);
@@ -1576,6 +1634,13 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         setEventZonePicking(false);
     }
 
+    /** What a press found wrong: marked, and the member taken to the first of it in the form. False when there is nothing. */
+    function refused(errors: Set<string>, place?: string): boolean {
+        setValidationErrors(errors);
+        if (errors.size > 0) goToFirstError(place ? new Set([...errors, place]) : errors);
+        return errors.size > 0;
+    }
+
     // Create a new post from the map
     function resetEventForm() {
         setEventStart('');
@@ -1657,8 +1722,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         if (eventNote.trim().length > EVENT_PRIVATE_NOTE_MAX) errors.add('event_note');
         if (eventRepeatProblem(eventStart, eventRepeat, eventRepeatUntil, eventEnd, { repeat: eventEdit.before.repeat ?? 'never', firstDate: eventEdit.before.start.slice(0, 10) })) errors.add('event_repeat');
         if (eventEdit.before.photos && eventEdit.before.photos.length > 0 && newPostPhotos.length === 0) errors.add('photos');
-        setValidationErrors(errors);
-        if (errors.size > 0) return;
+        if (refused(errors)) return;
 
         const id = eventEdit.id;
         const payload: Parameters<typeof updateMarketplacePost>[2] = eventEditPayload(eventEdit.before, currentEventForm());
@@ -1685,7 +1749,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         } catch (e: any) {
             if (!left()) showPostError(e, t('The event could not be saved.'));
         }
-        setPosting(false);
+        if (!left()) setPosting(false);
     }
 
     /**
@@ -1714,13 +1778,10 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         if (eventNote.trim().length > EVENT_PRIVATE_NOTE_MAX) errors.add('event_note');
         if (eventRepeatProblem(eventStart, eventRepeat, eventRepeatUntil, eventEnd)) errors.add('event_repeat');
         if (newPostPhotos.length < 1) errors.add('photos');
-        setValidationErrors(errors);
-        if (errors.size > 0) return;
+        if (refused(errors)) return;
 
         const hostEnterprise = eventHost.startsWith('ent:') ? eventHost.slice(4) : null;
-        setPosting(true);
-        const session = composerSession.current;
-        const left = () => session !== composerSession.current;
+        const send = sendForm();
         try {
             // The event as the node takes it, minus who is hosting — the two routes below differ only in
             // where the host goes.
@@ -1764,36 +1825,19 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                     ...event,
                 });
             if (alsoOnGlobal && res?.post && identity) void showEventOnGlobal(res.post, identity).catch(() => {});
-            if (left()) {
-                // It went up after the member left the form: its words go, unless the form has been opened again since.
-                if (!showNewPostRef.current) { setNewPostTitle(''); setNewPostDescription(''); setNewPostPhotos([]); resetEventForm(); }
-                refreshPosts();
-                setPosting(false);
-                return;
-            }
-            setAlsoOnGlobal(false);
-            setNewPostTitle('');
-            setNewPostDescription('');
-            setNewPostPhotos([]);
-            resetEventForm();
-            setAudienceScope('public');
-            setTargetGroupId('');
-            setPostLat(null);
-            setPostLng(null);
-            setPinDropMode(false);
-            if (pinDropMarkerRef.current) {
-                pinDropMarkerRef.current.remove();
-                pinDropMarkerRef.current = null;
-            }
+            const left = send.left();
+            send.landed();
+            refreshPosts();
+            if (left) return;
             setShowNewPost(false);
             setShowPricingGuide(false);
             tellAdjusted(res?.eventTimeAdjusted, res?.post);
-            refreshPosts();
             if (onNavigate) onNavigate('marketplace', res?.post?.id);
         } catch (e: any) {
-            if (!left()) showPostError(e, t('Failed to create the event.'));
+            if (!send.left()) showPostError(e, t('Failed to create the event.'));
+        } finally {
+            send.over();
         }
-        setPosting(false);
     }
 
     async function handleCreatePost() {
@@ -1819,12 +1863,11 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 errors.add('options_duplicate');
             }
             if (validOptions.length < 2 || validOptions.length > 4) errors.add('options');
-            setValidationErrors(errors);
-            if (errors.size > 0) return;
+            // The option to mend, by its place: the first blank one, or the first that repeats one above it.
+            const at = cleanOptions.findIndex((o, i) => !o || cleanOptions.slice(0, i).some(p => p.toLowerCase() === o.toLowerCase()));
+            if (refused(errors, `option_${at}`)) return;
 
-            setPosting(true);
-            const session = composerSession.current;
-            const left = () => session !== composerSession.current;
+            const send = sendForm();
             try {
                 await createMarketplacePost({
                     type: 'poll',
@@ -1842,24 +1885,18 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                     audienceScope,
                     ...(audienceScope === 'group' && targetGroupId ? { targetGroupId } : {}),
                 });
-                // Left while it went up, and opened again since: what is in the form now is not touched.
-                if (left() && showNewPostRef.current) { refreshPosts(); setPosting(false); return; }
-                setNewPostTitle('');
-                setNewPostDescription('');
-                setPollOther(false);
-                setPollOptions(['', '']);
-                setPollDurationDays(POLL_DAYS_DEFAULT);
-                setPollOpenVote(false);
-                setAudienceScope('public');
-                setTargetGroupId('');
+                const left = send.left();
+                send.landed();
+                refreshPosts();
+                if (left) return;
                 setShowNewPost(false);
                 setShowPricingGuide(false);
-                refreshPosts();
-                if (!left() && onNavigate) onNavigate('marketplace');
+                if (onNavigate) onNavigate('marketplace');
             } catch (e: any) {
-                if (!left()) showPostError(e, t('Failed to create poll.'));
+                if (!send.left()) showPostError(e, t('Failed to create poll.'));
+            } finally {
+                send.over();
             }
-            setPosting(false);
             return;
         }
 
@@ -1879,8 +1916,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         if (!newPostCategory) errors.add('category');
         if (postLat == null || postLng == null) errors.add('location');
         if (photoRequired && newPostPhotos.length < 1) errors.add('photos');
-        setValidationErrors(errors);
-        if (errors.size > 0) return;
+        if (refused(errors)) return;
 
         if (nodeRadius && postLat != null && postLng != null) {
             const dist = haversineDistance(postLat, postLng, nodeRadius.lat, nodeRadius.lng);
@@ -1890,9 +1926,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             }
         }
 
-        setPosting(true);
-        const session = composerSession.current;
-        const left = () => session !== composerSession.current;
+        const send = sendForm();
+        const { left } = send;
         let shopId: string | undefined = undefined;
         if (newPostType === 'offer' && composerInShop && audienceScope === 'public') {
             if (composerShop.kind === 'open') {
@@ -1903,7 +1938,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                     shopId = opened.shop.id;
                 } catch (err: any) {
                     if (!left()) showPostError(err, t("Couldn't open your shop. Try again."));
-                    setPosting(false);
+                    send.over();
                     return;
                 }
             }
@@ -1937,62 +1972,23 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             // Made from a forum topic (Make this a Need): linked there, and the member is back on the topic, its chip showing.
             // The topic as the send began: a form closed since has let it go.
             const fromTopic = sentTopic;
-            draftTopicRef.current = null;
+            if (left()) send.landed();
+            else draftTopicRef.current = null;
             if (fromTopic && made?.post?.id) {
                 // Said aloud, not in the composer's refusal row: the composer closes below, and that row closes with it.
                 const linked = await linkForumThing(fromTopic, 'listing', made.post.id).then(() => true, () => { if (!left()) alert(t('Your Need is posted, but it couldn’t be linked to the topic.')); return false; });
                 if (linked) afterPost = () => onNavigate?.('forum-topic', fromTopic);
             }
-            if (left()) {
-                // It went up after the member left the form (§5: nothing is asked, opened or lost). The sent post is dropped, so
-                // it is never offered back and posted twice. Anything else written since, in the form or kept, stays.
-                const sent = { title: newPostTitle, description: newPostDescription };
-                const same = (p: { title: string; description: string }) => p.title === sent.title && p.description === sent.description;
-                if (identity?.publicKey) {
-                    const stored = readComposerPost(identity.publicKey);
-                    if (keptPending.current && same(keptPending.current.post)) keptPending.current = null;
-                    if (stored && same(stored)) dropComposerPost(identity.publicKey);
-                }
-                if (same(formNow.current)) { formKept.current = null; setResumed(false); blankOverNeed(); takeKeptPinOff(); setKindPicked(false); }
-                refreshPosts();
-                setPosting(false);
-                return;
-            }
-            setAlsoOnGlobal(false);
-            letKeptPostGo();
+            // §5: a send that answers after the member left the form asks, opens and loses nothing. The post that went up is let
+            // go of wherever it is still held, and is never offered back (lib/composer-sends.ts).
+            const gone = left();
+            send.landed();
+            refreshPosts();
+            if (gone) return;
             const aside = needAsideRef.current;
             needAsideRef.current = null;
             const needBack = aside?.offering && newPostType === 'offer' ? aside.need : null;
-            setNewPostTitle('');
-            setNewPostDescription('');
-            setNewPostCategory('');
-            setNewPostTags([]);
-            setNewPostFreeTags([]);
-            setNewPostCredits('');
-            setNewPostPriceType('fixed');
-            setNewPostItemCount('');
-            setNewPostItemLot('');
-            setItemRefusal(null);
-            setNewPostRepeatable(false);
-            setNewPostCashAlsoNeeded(false);
-            setNewPostReach('local');
-            setNewPostReachPeers([]);
-            setNewPostPhotos([]);
-            setNewPostPhotoHint(null);
-            setAudienceScope('public');
-            setTargetGroupId('');
-            setPostLat(null);
-            setPostLng(null);
-            setPinDropMode(false);
-            cancelDraftShopRef.current?.();
-            setComposerShop({ kind: 'hidden' });
-            setComposerInShop(false);
-            if (pinDropMarkerRef.current) {
-                pinDropMarkerRef.current.remove();
-                pinDropMarkerRef.current = null;
-            }
             setShowPricingGuide(false);
-            refreshPosts();
             if (needBack) {
                 // An Offer posted from the Need door's ideas (§2.7): back to the Need as it was typed, the composer still open.
                 // The thank-you names the Offer just made: "See my Offer" opens it, and the Need, kept as it is put back here
@@ -2009,8 +2005,9 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         } catch (e: any) {
             // No rollback, as on the phone: closing "the shop" here could delete one the member opened elsewhere meanwhile.
             if (!left()) showPostError(e, t('Failed to create post. Are you offline?'));
+        } finally {
+            send.over();
         }
-        setPosting(false);
     }
 
     /** The Need as it stands in the composer (the Need door, §2.7): what was typed, its photos with their focus, its pin. */
@@ -2051,21 +2048,22 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // Use current GPS location for the post
     function useMyLocation() {
         if (!mapRef.current) return;
+        const turn = ++pinTurn.current;
         locateOnce(
             mapRef.current,
             false,
             (latlng) => {
-                placeFreshPin(Math.round(latlng.lat * 10000) / 10000, Math.round(latlng.lng * 10000) / 10000);
-                setPinDropMode(false);
+                if (turn === pinTurn.current) placeFreshPin(Math.round(latlng.lat * 10000) / 10000, Math.round(latlng.lng * 10000) / 10000);
             },
             () => {
-                setPinDropMode(true);
+                if (turn === pinTurn.current) openPinStep();
             }
         );
     }
 
-    // Enter pin-drop mode — tap map to place location
-    function enterPinDrop() {
+    /** The one way into the pin step, whichever door: Drop a pin, or My location failing. The pin there now is what Cancel puts back. */
+    function openPinStep() {
+        pinTurn.current += 1;
         pinBeforeRef.current = postLat != null && postLng != null ? { lat: postLat, lng: postLng, approximate: postApproximate, exact: exactPinRef.current } : null;
         setPinDropMode(true);
         setPostLat(null);
@@ -2078,7 +2076,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         }
     }
 
-    /** The pin step's Cancel: the pin as it was before the step, or none. */
+    /** The pin step's Cancel: the pin as it was when the step opened, or none. */
     function cancelPinStep() {
         const before = pinBeforeRef.current;
         setPinDropMode(false);
@@ -2099,6 +2097,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
      * (DESIGN-global-member-privacy-fable.md, director amendment 1 item 3); elsewhere it is the spot, as always.
      */
     function placeFreshPin(lat: number, lng: number) {
+        pinTurn.current += 1;
         exactPinRef.current = { lat, lng };
         const at = openMembershipRef.current ? approximateLocation(lat, lng) : { lat, lng };
         setPostLat(at.lat);
@@ -2742,7 +2741,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 }`}>
                     <span className="text-xl leading-none">📍</span> {t('My location')}
                 </button>
-                <button onClick={() => { enterPinDrop(); setValidationErrors(prev => { const n = new Set(prev); n.delete('location'); return n; }); }} className={`flex-1 flex flex-col items-center justify-center gap-1 py-3 rounded-xl border transition-all text-sm font-bold shadow-sm ${
+                <button onClick={() => { openPinStep(); setValidationErrors(prev => { const n = new Set(prev); n.delete('location'); return n; }); }} className={`flex-1 flex flex-col items-center justify-center gap-1 py-3 rounded-xl border transition-all text-sm font-bold shadow-sm ${
                     validationErrors.has('location') ? 'border-red-400 bg-red-50 text-red-600 shadow-md ring-1 ring-red-400' 
                     : pinDropMode ? 'border-blue-500 bg-blue-50 text-blue-700 shadow-md ring-1 ring-blue-500' : 'border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-600 dark:text-nature-300 hover:bg-nature-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
                 }`}>
@@ -2793,7 +2792,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
 
     function renderPhotoPicker(required: boolean) {
         return (
-            <div className="mb-5">
+            // An Offer's or a Need's sits in its own PostFieldBox.
+            <div className="mb-5" data-field={newPostType === 'event' ? 'photos' : undefined}>
                 <div className="flex gap-2 flex-wrap items-center">
                     {newPostPhotos.map((photo, i) => (
                         <div key={i} className="relative">
@@ -2873,13 +2873,13 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     const eventPhotoMissing = eventEdit ? (eventEdit.before.photos && eventEdit.before.photos.length > 0 && newPostPhotos.length === 0) : newPostPhotos.length === 0;
     // An Offer's or a Need's button: core's words, and the first thing missing, where a press takes the member.
     const offerNeed = newPostType === 'offer' || newPostType === 'need'
-        ? offerNeedButton({ type: newPostType, category: newPostCategory, title: newPostTitle, description: newPostDescription, credits: newPostCredits, priceMarked, hasLocation: postLat != null, photoCount: newPostPhotos.length, photoRequired, posting })
+        ? offerNeedButton({ type: newPostType, category: newPostCategory, title: newPostTitle, description: newPostDescription, credits: newPostCredits, priceMarked, hasLocation: postLat != null, photoCount: newPostPhotos.length, photoRequired, posting: posting || waiting })
         : null;
     const submitDisabled = newPostType === 'event'
         // An online event has no pin (DESIGN-event-times §9).
-        ? (posting || !newPostTitle.trim() || !eventStart || (!eventOnline && postLat == null) || eventPhotoMissing)
+        ? (posting || waiting || !newPostTitle.trim() || !eventStart || (!eventOnline && postLat == null) || eventPhotoMissing)
         : newPostType === 'poll'
-            ? (posting || !newPostTitle.trim() || pollOptions.filter(o => o.trim()).length < 2)
+            ? (posting || waiting || !newPostTitle.trim() || pollOptions.filter(o => o.trim()).length < 2)
             : !!offerNeed?.disabled;
 
 
@@ -3049,22 +3049,24 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     }
 
     function renderSubmit() {
+        const busy = posting || waiting;
         return (
         <button
             type="button"
             data-testid="new-post-submit"
-            onClick={offerNeed?.missing && !posting ? () => goToMissing(offerNeed.missing!) : handleCreatePost}
+            onClick={offerNeed?.missing && !busy ? () => goToMissing(offerNeed.missing!) : handleCreatePost}
             // An Offer or a Need with something missing is greyed and still pressed: the press goes to it.
-            disabled={offerNeed ? posting : submitDisabled}
+            disabled={offerNeed ? busy : submitDisabled}
             aria-disabled={submitDisabled}
             className={`w-full p-3 min-h-[48px] rounded-xl font-semibold transition-all ${
                 submitDisabled
                     // A held Offer or Need can be pressed (it goes to what is missing), so its words are read as any button's.
-                    ? (offerNeed && !posting ? 'bg-oat-200 text-nature-700 dark:bg-nature-800 dark:text-nature-300 cursor-pointer' : 'bg-oat-200 text-oat-500 dark:bg-nature-800 dark:text-nature-300 cursor-not-allowed')
+                    ? (offerNeed && !busy ? 'bg-oat-200 text-nature-700 dark:bg-nature-800 dark:text-nature-300 cursor-pointer' : 'bg-oat-200 text-oat-500 dark:bg-nature-800 dark:text-nature-300 cursor-not-allowed')
                     : (newPostType === 'poll' ? 'bg-bp-poll-fill hover:bg-bp-poll-hover text-bp-poll-on shadow-md' : newPostType === 'event' ? 'bg-violet-700 hover:bg-violet-800 text-white shadow-md' : 'bg-nature-600 text-white hover:bg-nature-700 shadow-md')
             }`}
         >
             {posting ? t('Posting...') :
+             waiting ? t('Still sending…') :
              newPostType === 'event' ? (!eventOnline && postLat == null ? t('📍 Map location required') : !newPostTitle.trim() || !eventStart ? t('✏️ Add a title and start time') : eventPhotoMissing ? t('📷 Add a photo') : eventEdit ? t('Save changes') : t('Create Event')) :
              newPostType === 'poll' ? t('🗳️ Create Poll') :
              offerNeed?.label}
@@ -3527,6 +3529,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 // While it is sending, Back leaves the form: there is no kind to change any more.
                 onBack={kindPicked && !eventEdit ? (posting ? closeNewPost : backToChooser) : undefined}
                 footer={kindPicked && !pollWeekHolds ? renderSubmit() : undefined}
+                still={posting}
             >
                 {/* A post started earlier and kept in this browser (lib/composer-draft.ts), back in the form: the phone's
                     "Unfinished post" with its Start fresh, which empties the form and lets the kept post go. */}
@@ -3651,7 +3654,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             </div>
                         )}
 
-                        <div>
+                        <div data-field="title" className="scroll-mt-2">
                             <label htmlFor="event-title" className="block text-xs font-bold text-nature-600 dark:text-nature-300 uppercase tracking-wider mb-1">{t("What's happening")}</label>
                             <input
                                 id="event-title"
@@ -3662,7 +3665,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             />
                         </div>
 
-                        <div>
+                        <div data-field="event_start" className="scroll-mt-2">
                             <label htmlFor="event-start" className="block text-xs font-bold text-nature-600 dark:text-nature-300 uppercase tracking-wider mb-1">{t('Starts')}</label>
                             <input
                                 id="event-start"
@@ -3676,7 +3679,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             )}
                         </div>
 
-                        <div>
+                        <div data-field="event_end" className="scroll-mt-2">
                             <label htmlFor="event-end" className="block text-xs font-bold text-nature-600 dark:text-nature-300 uppercase tracking-wider mb-1">{t('Ends (optional, 2 hours after start if blank)')}</label>
                             <input
                                 id="event-end"
@@ -3783,7 +3786,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                         )}
 
                         {eventOnline && (
-                            <div>
+                            <div data-field="event_link" className="scroll-mt-2">
                                 <label htmlFor="event-link" className="block text-xs font-bold text-nature-600 dark:text-nature-300 uppercase tracking-wider mb-1">{t('Link to join')}</label>
                                 <input
                                     id="event-link"
@@ -3804,7 +3807,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                         )}
 
                         {!eventOnline && (<>
-                        <div>
+                        <div data-field="event_place" className="scroll-mt-2">
                             <label htmlFor="event-place" className="block text-xs font-bold text-nature-600 dark:text-nature-300 uppercase tracking-wider mb-1">{t('Place name')}</label>
                             <input
                                 id="event-place"
@@ -3823,7 +3826,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             )}
                         </div>
 
-                        <div>
+                        <div data-field="location" className="scroll-mt-2">
                             <AddressSearch onPick={pickAddress} />
                             {renderLocationPicker()}
                             {/* The pin is public like every post and enterprise pin; Approximate is one tap away with the
@@ -3899,7 +3902,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
 
                         {renderPhotoPicker(!eventEdit || Boolean(eventEdit.before.photos && eventEdit.before.photos.length > 0))}
 
-                        <div>
+                        <div data-field="event_note" className="scroll-mt-2">
                             <label htmlFor="event-note" className="block text-xs font-bold text-nature-600 dark:text-nature-300 uppercase tracking-wider mb-1">{t('Note for people who are going')}</label>
                             <textarea
                                 id="event-note"
@@ -3945,7 +3948,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                     </p>
                     ) : (
                     <div className="space-y-4 mb-4">
-                        <div>
+                        <div data-field="title" className="scroll-mt-2">
                             <label className="block text-xs font-bold text-nature-600 dark:text-nature-300 uppercase tracking-wider mb-1">
                                 {t('Question')}
                             </label>
@@ -3978,7 +3981,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             </label>
                             <div className="space-y-2">
                                 {pollOptions.map((opt, idx) => (
-                                    <div key={idx} className="flex gap-2 items-center">
+                                    <div key={idx} data-field={`option_${idx}`} className="flex gap-2 items-center scroll-mt-2">
                                         <span className="w-6 text-center text-sm font-bold text-nature-500 dark:text-nature-400">{idx + 1}.</span>
                                         <input
                                             placeholder={t('Option {n}', { n: idx + 1 })}

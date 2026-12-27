@@ -27,7 +27,7 @@ import {
     homeCardType, readHomeLayout as frameReadHomeLayout, readSearchSettings, readSkySettings, removeCard as frameRemoveCard, skyPlaceFor,
     skyToday, formatDate, type HomeAddRefusal, type HomeCardGroup, type HomeCardInstance, type HomeLayoutV2, type HomeSearchKind, type SkySettings,
     type SkyToday, featureModeFor, isNearKm, readTourRecord, resetHomeLayout, starterCards, t, tourEnded, type TourRecord, repeatCaption, type RepeatPattern,
-    currentLanguage, formatCount, formatHundredths, isHundredths, tn, word, type TierName, type WordKey,
+    beansAmount as coreBeansAmount, currentLanguage, formatCount, formatHundredths, isHundredths, tn, word, type TierName, type WordKey,
     knockStillAnswerable, capitalFirst, inviteAskNeedsLine, freePriceWords, FORUM_VISITOR_WORDS, forumPublicOn,
     copyFromLine, eventCopyOf, type ShownFromLine, reorderIds, newInstanceId, readChatSettings, homeChatPicked,
     HOME_BELL_SETTLE_MS, crowdBellDelayMs, createHomeBellSettle, isCrowdDoorbell, type HomeBellTimers,
@@ -1475,9 +1475,9 @@ export function formatBeans(c: number): string {
     return formatHundredths(c);
 }
 
-/** "12 Beans", "1 Bean", "−35 Beans" from whole hundredths (1200, 100, −3500): the word translated (design M2), its plural form read from the Beans. */
+/** "12 Beans", "1 Bean", "−35 Beans" from whole hundredths (1200, 100, −3500): the word translated (design M2), its plural form read from the Beans: core's words, sign and all. */
 export function beansAmount(c: number): string {
-    return tn(isHundredths(c) ? c / 100 : 0, '{n} Bean', '{n} Beans', { n: formatHundredths(c) });
+    return coreBeansAmount(c);
 }
 
 /** Your Beans (§3.1): own balance only. Tiers are merit badges: the word, nothing about what it opens. */

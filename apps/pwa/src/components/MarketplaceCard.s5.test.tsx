@@ -208,7 +208,7 @@ describe('MarketplaceCard grid tile on the lattice (G2)', () => {
         const chipEl = getByTestId('card-pinned-chip');
         expect(chipEl.parentElement).toBe(foot);
         expect(chipEl.className).toBe(GRID_SCRIM_PILL);
-        expect(Array.from(foot.children).map(c => c.textContent)).toEqual(['👤 YOU', '📌 PINNED', '10']);
+        expect(Array.from(foot.children).map(c => c.textContent)).toEqual(['👤 YOU', '📌 PINNED', '10 Beans']);
         expect(getByTestId('grid-text-block').textContent).not.toContain('PINNED');
     });
 

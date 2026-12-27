@@ -8,6 +8,10 @@
  * Both kinds of Android, as walked on an emulator. A newer one takes the cursor out of the box as the keyboard closes.
  * Android 8 leaves it there, and then two things differ: focus() on the box does nothing, and a ScrollView that does not say
  * keyboardShouldPersistTaps takes the first tap on anything inside it for itself (react-native ScrollView.js).
+ *
+ * The thread follows the keyboard down to the newest message (ChatMessageList). The stand-in keyboard here moves that handler
+ * and the stand-in list records where it is scrolled to: the closing and returning keyboard must not take the thread off
+ * the line being answered, while a tap on the box or a send still shows the newest line.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // The shipped pictures' requires (utils/bundled-avatars.ts, through MemberAvatar and the picture sheet) load as a number.
@@ -24,10 +28,37 @@ import { createRoot, type Root } from 'react-dom/client';
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 
 const alerts = vi.hoisted(() => ({ said: [] as string[], opened: [] as string[] }));
-/** The phone's keyboard: up or down. `keepsCursor` is Android 8, where closing it leaves the cursor in the box. */
-const keyboard = vi.hoisted(() => ({ up: false, keepsCursor: false }));
+/** The phone's keyboard: asked up or down. `keepsCursor` is Android 8, where closing it leaves the cursor in the box. */
+const keyboard = vi.hoisted(() => ({
+    up: false, keepsCursor: false,
+    /** What the library answers: it changes only as a slide ends. */
+    shown: false,
+    /** Who waits for its "did show" and "did hide". */
+    waiting: new Set<{ event: string; run(): void }>(),
+    listen(event: string, run: () => void) { const one = { event, run }; this.waiting.add(one); return { remove: () => { this.waiting.delete(one); } }; },
+    timers: [] as Array<ReturnType<typeof setTimeout>>,
+    still() { this.timers.forEach(clearTimeout); this.timers = []; },
+    /** What the thread's list asked to hear of the keyboard (useKeyboardHandler). */
+    heard: null as null | { onMove(): void; onEnd(): void },
+    /**
+     * The keyboard slides, at the slowest measured (an iPhone's, iOS 27 simulator): its last frame by 493 ms, its end by
+     * 794 ms, and "did show" or "did hide" right after the end. A new slide takes over from one still running.
+     */
+    slides() {
+        this.still();
+        const event = this.up ? 'keyboardDidShow' : 'keyboardDidHide';
+        this.heard?.onMove();
+        this.timers = [
+            setTimeout(() => this.heard?.onMove(), 490),
+            setTimeout(() => { this.heard?.onEnd(); this.shown = this.up; for (const one of [...this.waiting]) if (one.event === event) one.run(); }, 790),
+        ];
+    },
+}));
+/** Each time the thread's list was scrolled. */
+const scrolled = vi.hoisted(() => [] as number[]);
 
-vi.mock('react-native', () => {
+vi.mock('react-native', async () => {
+    const { useImperativeHandle } = await import('react');
     const roles: Record<string, string> = { header: 'heading', button: 'button', link: 'link', radio: 'radio', alert: 'alert', progressbar: 'progressbar' };
     const flat = (style: unknown): Record<string, any> => Object.assign({}, ...[style].flat(4).filter((x) => x && typeof x === 'object'));
     const el = (tag: string) => function Host(props: Record<string, any>) {
@@ -40,13 +71,13 @@ vi.mock('react-native', () => {
         if (placeholder) attrs.placeholder = placeholder;
         // The box is a real input, so the cursor is where the document says it is; React Native's two calls on it besides.
         if (onChangeText) {
-            attrs.onChange = () => {};
+            attrs.onChange = (e: { target: { value: string } }) => onChangeText(e.target.value);
             attrs.ref = (node: any) => {
                 if (node && !node.isFocused) {
                     Object.assign(node, { clear: () => { node.value = ''; }, setNativeProps: (p: { text: string }) => { node.value = p.text; }, isFocused: () => document.activeElement === node });
                     // As on the phone, the keyboard comes up as the box takes the cursor, and only then: focus() on a box
                     // that has it already is no event, here as in React Native.
-                    node.addEventListener('focus', () => { keyboard.up = true; });
+                    node.addEventListener('focus', () => { keyboard.up = true; keyboard.slides(); });
                 }
                 if (typeof ref === 'function') ref(node); else if (ref) ref.current = node;
             };
@@ -63,12 +94,15 @@ vi.mock('react-native', () => {
             held.blur();
         },
     }, children);
-    const FlatList = ({ data, renderItem, keyExtractor, ListHeaderComponent, ListFooterComponent, ListEmptyComponent }: Record<string, any>) => createElement('div', null,
-        ListHeaderComponent,
-        (data ?? []).length
-            ? data.map((item: any, index: number) => createElement(Fragment, { key: keyExtractor ? keyExtractor(item, index) : index }, renderItem({ item, index })))
-            : ListEmptyComponent,
-        ListFooterComponent);
+    const FlatList = ({ ref, data, renderItem, keyExtractor, ListHeaderComponent, ListFooterComponent, ListEmptyComponent }: Record<string, any>) => {
+        useImperativeHandle(ref, () => ({ scrollToOffset: ({ offset }: { offset: number }) => { scrolled.push(offset); }, scrollToIndex() {} }), []);
+        return createElement('div', null,
+            ListHeaderComponent,
+            (data ?? []).length
+                ? data.map((item: any, index: number) => createElement(Fragment, { key: keyExtractor ? keyExtractor(item, index) : index }, renderItem({ item, index })))
+                : ListEmptyComponent,
+            ListFooterComponent);
+    };
     return {
         Platform: { OS: 'android', select: (o: Record<string, unknown>) => o.android ?? o.default },
         Image: el('img'),
@@ -142,12 +176,21 @@ vi.mock('react-native-keyboard-controller', () => {
     const pass = ({ children }: { children?: unknown }) => createElement('div', null, children as any);
     return {
         KeyboardAvoidingView: pass, KeyboardAwareScrollView: pass, KeyboardController: {
-            isVisible: () => keyboard.up,
-            dismiss: async () => { keyboard.up = false; if (!keyboard.keepsCursor) (document.activeElement as HTMLElement | null)?.blur(); },
+            isVisible: () => keyboard.shown,
+            // As the library's: done once the keyboard has gone, at once if it was not there.
+            dismiss: () => new Promise<void>((done) => {
+                if (!keyboard.shown) return done();
+                const gone = keyboard.listen('keyboardDidHide', () => { gone.remove(); done(); });
+                const was = keyboard.up;
+                keyboard.up = false;
+                if (!keyboard.keepsCursor) (document.activeElement as HTMLElement | null)?.blur();
+                if (was) keyboard.slides();
+            }),
             setInputMode: () => {}, setDefaultMode: () => {},
         },
+        KeyboardEvents: { addListener: (event: string, run: () => void) => keyboard.listen(event, run) },
         AndroidSoftInputModes: {}, useKeyboardState: (pick?: (s: { isVisible: boolean; height: number }) => unknown) => (pick ? pick({ isVisible: false, height: 0 }) : { isVisible: false, height: 0 }),
-        useKeyboardHandler: () => {},
+        useKeyboardHandler: (handler: { onMove(): void; onEnd(): void }) => { keyboard.heard = handler; },
     };
 });
 vi.mock('../../services/pillar-sync', () => ({ requestSync: async () => {}, isPillarSyncActive: () => false, syncLandedOnThisCopy: async () => false, PILLAR_SYNC_ENDED: 'pillar_sync_ended' }));
@@ -188,7 +231,7 @@ vi.mock('../identity', async (orig) => ({ ...(await orig<Record<string, unknown>
 import { LanguageProvider } from '../../components/LanguageProvider';
 import { GroupChatView } from '../../components/GroupChatView';
 import ChatRoute from '../../app/chat/[id]';
-import { SHEET_GONE_MS, useMessageMenu } from '../../components/chat/useMessageMenu';
+import { HOLD_CAP_MS, SHEET_GONE_MS, useMessageMenu } from '../../components/chat/useMessageMenu';
 
 const NODE = 'https://riverside.example';
 const iso = () => new Date(Date.now() - 60_000).toISOString();
@@ -201,37 +244,55 @@ function standIn(over: Record<string, unknown>): void {
         heldChatIsDm: true, closeHeldCopies: undefined, syncSingleConversation: true,
         ...over,
     };
-    net.answer = (name) => (name in answers ? Promise.resolve(answers[name]) : undefined);
+    net.answer = (name, args) => {
+        if (!(name in answers)) return undefined;
+        const answer = answers[name];
+        return Promise.resolve(name === 'getMessages' || name === 'insertMessage' ? (typeof answer === 'function' ? answer(...args) : answer) : answer);
+    };
 }
 
 let host: HTMLDivElement;
 let root: Root;
 beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'performance'] });
     host = document.createElement('div');
     document.body.appendChild(host);
     root = createRoot(host);
-    keyboard.up = false;
+    keyboard.still();
+    keyboard.up = keyboard.shown = false;
+    keyboard.waiting.clear();
+    keyboard.heard = null;
+    scrolled.length = 0;
     store.map.clear();
     store.map.set('beanpool_anchor_url', NODE);
     route.now = { view: 'dm', screenId: 'dm1' };
     params.now = { id: 'dm1' };
     globalThis.fetch = vi.fn(async () => new Response('{}', { status: 404 })) as typeof fetch;
 });
-afterEach(() => { act(() => root.unmount()); host.remove(); });
+afterEach(() => { act(() => root.unmount()); host.remove(); vi.useRealTimers(); });
 
-const settle = async (n = 12) => { for (let i = 0; i < n; i++) await act(async () => { await new Promise((r) => setTimeout(r, 0)); }); };
-const wait = (ms: number) => act(async () => { await new Promise((r) => setTimeout(r, ms)); });
+/** Lets the machine's own work (reads, crypto) land; the clock the screens see does not move. */
+const turn = () => new Promise((r) => setImmediate(r));
+/** The clock is the test's own, so the waits are exact on a busy machine and cost no time. */
+const wait = (ms: number) => act(async () => { await turn(); await vi.advanceTimersByTimeAsync(ms); await turn(); });
+const settle = async (n = 12) => { for (let i = 0; i < n; i++) await wait(0); };
 async function draw(screen: ReturnType<typeof createElement>): Promise<void> {
     await act(async () => { root.render(createElement(LanguageProvider as any, { deviceTags: ['en-US'], initial: 'en' }, screen) as any); });
     await settle();
 }
 const openDm = () => {
+    // What the phone's own database holds: a line sent is read back with the others.
+    const held: Array<Record<string, unknown>> = [
+        { id: 'theirs', senderId: 'kofi-key', authorPubkey: 'kofi-key', type: 'text', text: 'Is the ladder free?', rawTimestamp: iso(), timestamp: '10:00' },
+        { id: 'mine', senderId: ME.publicKey, authorPubkey: ME.publicKey, type: 'text', text: 'Yes it is', rawTimestamp: iso(), timestamp: '10:01' },
+    ];
     standIn({
         getConversation: { name: 'Kofi', otherPubkey: 'kofi-key', type: 'dm' },
-        getMessages: [
-            { id: 'theirs', senderId: 'kofi-key', authorPubkey: 'kofi-key', type: 'text', text: 'Is the ladder free?', rawTimestamp: iso(), timestamp: '10:00' },
-            { id: 'mine', senderId: ME.publicKey, authorPubkey: ME.publicKey, type: 'text', text: 'Yes it is', rawTimestamp: iso(), timestamp: '10:01' },
-        ],
+        getMessages: () => [...held],
+        insertMessage: (_chat: string, author: string, text: string) => {
+            held.push({ id: 'sent-line', senderId: author, authorPubkey: author, type: 'text', text, rawTimestamp: new Date().toISOString(), timestamp: '10:02' });
+            return 'sent-line';
+        },
     });
     return draw(createElement(ChatRoute));
 };
@@ -250,7 +311,8 @@ const sheet = () => host.querySelector('[data-testid="message-menu"]');
 /** The member types (keyboard up, the cursor in the box), or has put the keyboard away. */
 function setKeyboard(up: boolean) {
     act(() => { box().blur(); if (up) box().focus(); });
-    keyboard.up = up;
+    if (!up) keyboard.still();
+    keyboard.up = keyboard.shown = up;
 }
 /** The line's bubble, once the screen has read and drawn it (a busy machine takes longer than a fixed number of turns). */
 async function bubbleOf(words: string): Promise<HTMLElement> {
@@ -266,6 +328,8 @@ let pressedAt = 0;
 async function pick(words: string, row: 'reply' | 'edit' | 'close'): Promise<void> {
     const bubble = await bubbleOf(words);
     await act(async () => { bubble.click(); bubble.click(); });
+    // The sheet waits for the keyboard to go, though not for all of an iPhone's slow end.
+    for (let i = 0; i < 100 && !sheet(); i++) await wait(20);
     await settle(2);
     expect(sheet(), 'the sheet').not.toBeNull();
     // The sheet is up and the keyboard has gone from under it.
@@ -307,9 +371,80 @@ describe.each([['a newer Android', false], ['Android 8', true]] as const)('%s', 
             await pick(words, 'close');
             await wait(SHEET_GONE_MS + 50);
             expect(keyboard.up, 'closed with neither: down').toBe(false);
-        });
+        }, 30_000);
     });
 });
+
+/** Longer than a slide of the keyboard, and than the hold on the thread's place after it. */
+const SETTLED_MS = 1100;
+/** Puts the keyboard away as a member does (the cursor goes with it on a newer Android), then lets the thread settle. */
+async function putAway() {
+    setKeyboard(false);
+    await wait(SETTLED_MS);
+}
+/** The member taps the box: it takes the cursor and the keyboard slides up. */
+async function tapBox() {
+    act(() => { box().blur(); box().focus(); });
+    await wait(SETTLED_MS);
+}
+/** Types a line and presses Send. */
+async function send(words: string) {
+    await act(async () => {
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(box(), words);
+        box().dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await act(async () => { host.querySelector<HTMLElement>('button[aria-label="Send message"]')!.click(); });
+    await wait(SETTLED_MS);
+}
+
+describe.each([['a newer Android', false], ['Android 8', true]] as const)('%s', (_phone, keepsCursor) => {
+    beforeEach(() => { keyboard.keepsCursor = keepsCursor; });
+
+    describe.each([['a one-to-one chat', openDm], ['a group chat', openGroup]] as const)('the thread\'s place after Reply and Edit in %s', (_name, openChat) => {
+        it.each([['reply', 'Is the ladder free?'], ['edit', 'Yes it is']] as const)('%s: the thread stays on the line, keyboard up before or down; a tap on the box still shows the newest line', async (row, words) => {
+            await openChat();
+
+            for (const up of [true, false]) {
+                const way = up ? 'keyboard up before' : 'keyboard down before';
+                if (up) { setKeyboard(true); await wait(SETTLED_MS); } else await putAway();
+                scrolled.length = 0;
+                await pick(words, row);
+                await wait(SHEET_GONE_MS + SETTLED_MS);
+                expect(keyboard.up, way).toBe(up);
+                expect(scrolled, `${way}: the thread stays on the line`).toEqual([]);
+
+                await putAway();
+                scrolled.length = 0;
+                await tapBox();
+                expect(scrolled, `${way}: a tap on the box shows the newest line`).toContain(0);
+            }
+
+            if (row !== 'reply') return;
+            // A different line each time: the line sent first may still be on the fresh screen, quoting the one it answered.
+            for (const [up, answered] of [[true, words], [false, 'Yes it is']] as const) {
+                // A fresh screen for each: a group's line stays "sending" against this stand-in network, and Send waits for it.
+                act(() => root.unmount());
+                root = createRoot(host);
+                await openChat();
+                if (up) { setKeyboard(true); await wait(SETTLED_MS); } else await putAway();
+                await pick(answered, row);
+                // Sent as soon as the keyboard could be back, inside the hold on the thread's place.
+                await wait(SHEET_GONE_MS + 20);
+                scrolled.length = 0;
+                await send('Yes, come by');
+                expect(scrolled, `sent, keyboard ${up ? 'up' : 'down'} before: the newest line`).toContain(0);
+            }
+        }, 30_000); // four or more menus, each with its real waits
+    });
+});
+
+/** Opens a menu on the hook alone: it opens once the keyboard has gone, or has had its time to. */
+async function openMenu(open: () => Promise<void>) {
+    let opened = false;
+    act(() => { void open().then(() => { opened = true; }); });
+    for (let i = 0; i < 100 && !opened; i++) await wait(20);
+    expect(opened).toBe(true);
+}
 
 // A line removed under its open menu takes the sheet with it and leaves the menu's state behind. A row's own Reply (a screen
 // reader's action, no sheet) asked then must not be kept for a later menu that was opened with the keyboard down.
@@ -320,13 +455,50 @@ describe('a Reply asked for with no sheet on the screen', () => {
         await act(async () => { root.render(createElement(Holder) as unknown as Parameters<Root['render']>[0]); });
         const focus = vi.fn();
 
-        keyboard.up = true;
-        await act(async () => { await menu.open('removed'); });
+        keyboard.up = keyboard.shown = true;
+        await openMenu(() => menu.open('removed'));
         act(() => menu.backToBox(focus));
-        await act(async () => { await menu.open('next'); });
+        await wait(SETTLED_MS);
+        expect(keyboard.shown, 'the keyboard has gone').toBe(false);
+        await openMenu(() => menu.open('next'));
         act(() => menu.close());
         await wait(SHEET_GONE_MS + 50);
 
         expect(focus).not.toHaveBeenCalled();
+    });
+});
+
+describe('the hold on the thread\'s place', () => {
+    const drawHook = async () => {
+        const held: { menu: ReturnType<typeof useMessageMenu> } = { menu: undefined as never };
+        const Holder = () => { held.menu = useMessageMenu(); return null; };
+        await act(async () => { root.render(createElement(Holder) as unknown as Parameters<Root['render']>[0]); });
+        return held;
+    };
+    /** Reply, from a menu opened with the keyboard up, up to the moment the box is asked to take the cursor. */
+    const reply = async (held: { menu: ReturnType<typeof useMessageMenu> }, focus: () => void) => {
+        keyboard.up = keyboard.shown = true;
+        await openMenu(() => held.menu.open('line'));
+        act(() => { held.menu.backToBox(focus); held.menu.close(); });
+        await wait(SHEET_GONE_MS + 20);
+    };
+
+    it('ends by itself when the keyboard never comes back', async () => {
+        const held = await drawHook();
+        const focus = vi.fn();
+        await reply(held, focus);
+        expect(focus).toHaveBeenCalledTimes(1);
+        expect(held.menu.keepPlaceRef.current).toBe(true);
+        await wait(HOLD_CAP_MS);
+        expect(held.menu.keepPlaceRef.current).toBe(false);
+        expect(keyboard.waiting.size, 'nothing left listening').toBe(0);
+    });
+
+    it('leaves nothing listening to the keyboard when the chat is left', async () => {
+        const held = await drawHook();
+        await reply(held, () => {});
+        expect([...keyboard.waiting].map((one) => one.event)).toContain('keyboardDidShow');
+        await act(async () => { root.render(null as unknown as Parameters<Root['render']>[0]); });
+        expect(keyboard.waiting.size).toBe(0);
     });
 });

@@ -239,7 +239,7 @@ describe("a listing priced at 0 reads Free on its page (phone; core listing-pric
         expect(host.textContent).not.toContain('WILLING TO PAY');
         // No Beans sign and no figure: the price box has no image and no "0", so a screen reader reads "Free help wanted".
         expect(priceBox()?.querySelector('img')).toBeNull();
-        expect(priceBox()?.textContent).not.toMatch(/0|\/ Hr|Beans/);
+        expect(priceBox()?.textContent).not.toMatch(/0|an hour|Beans/);
     });
 
     it('an Offer at 0 says Free, with the label it always had', async () => {
@@ -261,7 +261,7 @@ describe("a listing priced at 0 reads Free on its page (phone; core listing-pric
         await open({ ...OFFER, id: 'p-paid-need', type: 'need', price_c: 2000, price_type: 'hourly' }, 'en');
         expect(priceBox()?.textContent).toContain('WILLING TO PAY');
         expect(priceBox()?.textContent).toContain('20');
-        expect(priceBox()?.textContent).toContain('/ Hr');
+        expect(priceBox()?.textContent).toContain('Beans an hour');
         expect(freeLine()).toBeNull();
         expect(priceBox()?.textContent).not.toContain('Free');
     });
@@ -281,17 +281,17 @@ describe('an Offer priced for each one on its page (phone)', () => {
     const stock = () => host.querySelector('[data-testid="price-each-stock"]');
     const lot = () => host.querySelector('[data-testid="price-each-lot"]');
 
-    it('300 each, 20 left, or all 20 for 5,500 Beans, under ASKING PRICE, with the Beans picture and no hours or unit', async () => {
+    it('300 each, 20 left, or all 20 for 5,500 Beans, under ASKING PRICE, with the word Beans and no hours or unit', async () => {
         await open(PANELS, 'en');
-        expect(priceBox()?.textContent).toBe('ASKING PRICE300  each20 leftor all 20 for 5,500 Beans');
-        expect(host.querySelector('[data-testid="price-each"]')?.textContent).toBe('300  each');
+        expect(priceBox()?.textContent).toBe('ASKING PRICE300 Beans each20 leftor all 20 for 5,500 Beans');
+        expect(host.querySelector('[data-testid="price-each"]')?.textContent).toBe('300 Beans each');
         expect(stock()?.textContent).toBe('20 left');
         expect(lot()?.textContent).toBe('or all 20 for 5,500 Beans');
-        // The sign is the picture, never the emoji, and the screen reader hears the whole line in words.
+        // The unit is the word, never the emoji or a picture, and the screen reader hears the whole line in words.
         expect(priceBox()?.textContent).not.toContain('🫘');
-        expect(priceBox()?.querySelectorAll('img')).toHaveLength(1);
+        expect(priceBox()?.querySelectorAll('img')).toHaveLength(0);
         expect(host.querySelector('[data-testid="price-each"]')?.getAttribute('aria-label')).toBe('300 Beans each · 20 left · or all for 5,500');
-        expect(priceBox()?.textContent).not.toMatch(/\/ Hr|hrs/);
+        expect(priceBox()?.textContent).not.toMatch(/an hour|hrs/);
     });
 
     it('one taken singly: 19 left and no price for all; all held: words in place of the count', async () => {
@@ -314,7 +314,7 @@ describe('an Offer priced for each one on its page (phone)', () => {
 
     it('a plain fixed price and an hourly one keep their figure and unit, with no count lines', async () => {
         await open({ ...OFFER, id: 'p-fixed-offer', price_c: 2000, price_type: 'hourly' }, 'en');
-        expect(priceBox()?.textContent).toContain('/ Hr');
+        expect(priceBox()?.textContent).toContain('Beans an hour');
         expect(stock()).toBeNull();
         expect(lot()).toBeNull();
     });

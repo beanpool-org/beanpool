@@ -98,7 +98,8 @@ describe('the phone grid\'s poll row', () => {
         const ghost = q('poll-grid-ghost')!;
         // The tile's own box: the card's border round the 4:3 photo at the cell's width and the text block at this scale.
         expect(styleOf(ghost)).toMatchObject({ opacity: 0, borderWidth: MARKET_CARD_SHELL.borderWidth });
-        expect(styleOf(ghost.firstElementChild)).toMatchObject({ width: '100%', aspectRatio: 4 / 3 });
+        expect(styleOf(ghost.firstElementChild)).toMatchObject({ flexDirection: 'row', width: '100%' });
+        expect(styleOf(ghost.firstElementChild!.firstElementChild)).toEqual({ width: 0, paddingTop: '75%' });
         expect(styleOf(q('poll-grid-ghost-text'))).toEqual({ height: gridTextBlockHeight(fontScale) });
         // In a cell of the row (half its width, as each tile's), never read out or pressed.
         expect(styleOf(ghost.parentElement)).toMatchObject({ flex: 1, minWidth: 0 });

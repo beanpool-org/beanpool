@@ -76,11 +76,6 @@
         "You're already in! 🫘",
         "Your request to join as a collaborator with {amount} 🫘 backing has been submitted for review.",
         "Your request to join as a keeper with {amount} 🫘 backing has been submitted for review.",
-        "{amount} 🫘",
-        "{amount} 🫘 a day",
-        "{amount} 🫘 a month",
-        "{amount} 🫘 a week",
-        "{amount} 🫘 an hour",
         "{amount} 🫘 moved from {name} into the shared Commons pool.",
         "{amount} 🫘 {raised}",
         "{balance} 🫘 · credit line {credit} 🫘",
@@ -116,11 +111,6 @@
         "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.",
         "raised of {goal} 🫘 goal",
         "{actor} posted \"{title}\" for 🫘 {credits}",
-        "{amount} 🫘",
-        "{amount} 🫘 a day",
-        "{amount} 🫘 a month",
-        "{amount} 🫘 a week",
-        "{amount} 🫘 an hour",
         "{amount} 🫘 held in trust",
         "{amount} 🫘 {raised}",
         "{balance} 🫘 · credit line {credit} 🫘",
@@ -130,9 +120,6 @@
         "⚠️ In Deficit: This project is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit."
       ],
       "core": [
-        "all {n} 🫘",
-        "or all for {n} 🫘",
-        "{n} 🫘 each",
         "🫘 Thank {name}"
       ]
     },

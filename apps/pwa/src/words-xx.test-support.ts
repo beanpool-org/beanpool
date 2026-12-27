@@ -55,7 +55,9 @@ export function bypassing(root: ParentNode = document.body, { others = [], said 
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
         const parent = n.parentElement;
         if (parent && (parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE' || parent.tagName === 'TEXTAREA')) continue;
-        const whole = parent?.textContent ?? n.nodeValue;
+        // An amount's small word (BeansAmount) is one sentence with its figure, cut only to draw the word smaller: read them together.
+        const reader = parent?.hasAttribute('data-amount-word') ? parent.parentElement : parent;
+        const whole = reader?.textContent ?? n.nodeValue;
         if (outsideBrackets(whole, others)) out.add(`text: ${JSON.stringify(whole)}`);
     }
     const elements = root instanceof Element ? [root, ...Array.from(root.querySelectorAll('*'))] : Array.from(root.querySelectorAll('*'));

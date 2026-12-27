@@ -252,14 +252,14 @@ describe("the enterprise page is its shopfront (a member's read)", () => {
         const featured = await screen.findByTestId('shopfront-featured');
         expect(within(featured).getByRole('heading', { name: 'Featured' })).toBeInTheDocument();
         expect(byId('shopfront-featured-p1')?.textContent).toContain('Sourdough loaf');
-        expect(byId('shopfront-featured-p1')?.textContent).toContain('4 🫘');
+        expect(byId('shopfront-featured-p1')?.textContent).toContain('4 Beans');
         expect(byId('shopfront-featured-p1')?.querySelector('img')?.getAttribute('src')).toBe('/api/marketplace/posts/p1/photos/0?size=thumb2');
         expect(byId('shopfront-featured-p3')).toBeNull();
         expect(byId('shopfront-together')?.textContent).toContain('🛠️ Tools');
         expect(byId('shopfront-section-toBuy')?.textContent).toContain('To buy (3)');
         expect(byId('shopfront-section-byTime')?.textContent).toContain('Book a time (1)');
         expect(byId('shopfront-section-lookingFor')?.textContent).toContain('Looking for (1)');
-        expect(byId('shopfront-row-p4')?.textContent).toContain('6 🫘 an hour · In a deal');
+        expect(byId('shopfront-row-p4')?.textContent).toContain('6 Beans an hour · In a deal');
         fireEvent.click(byId('shopfront-featured-p1')!);
         expect(onNavigatePost).toHaveBeenCalledWith('p1');
         // Its listings with photos were asked once, with author=.

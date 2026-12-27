@@ -24,7 +24,7 @@ describe('MarketplaceCard: a listing at 0 reads Free', () => {
             it(`${type}, ${viewMode}: Free, no Beans sign, no figure`, () => {
                 const { container } = render(<MarketplaceCard post={post({ type })} viewMode={viewMode} />);
                 expect(screen.getByText('Free')).toBeInTheDocument();
-                expect(screen.queryByAltText('Beans')).toBeNull();
+                expect(screen.queryByText(/Beans?\b/)).toBeNull();
                 // The only text that is not the title, the chips or the author is the price: no "0" anywhere in it.
                 const priceNode = screen.getByText('Free');
                 expect(priceNode.textContent).toBe('Free');
@@ -50,17 +50,15 @@ describe('MarketplaceCard: a listing at 0 reads Free', () => {
 });
 
 describe('MarketplaceCard: a listing with a price, or with none sent, is unchanged', () => {
-    it.each(LAYOUTS)('%s: 12 with its Beans sign', (viewMode) => {
+    it.each(LAYOUTS)('%s: 12 with its word, Beans', (viewMode) => {
         render(<MarketplaceCard post={post({ price_c: 1200 })} viewMode={viewMode} />);
-        expect(screen.getByText('12')).toBeInTheDocument();
-        expect(screen.getByAltText('Beans')).toBeInTheDocument();
+        expect(screen.getByText('12').textContent).toBe('12 Beans');
         expect(screen.queryByText('Free')).toBeNull();
     });
 
     it('an hourly price keeps its unit', () => {
         render(<MarketplaceCard post={post({ price_c: 2000, priceType: 'hourly' })} viewMode="list" />);
-        expect(screen.getByTestId('listing-list-price')).toHaveTextContent('20');
-        expect(screen.getByTestId('listing-list-price')).toHaveTextContent('/hr');
+        expect(screen.getByTestId('listing-list-price').textContent).toBe('20 Beans an hour');
     });
 
     it('a price the node did not send keeps its "?" and is not Free', () => {
@@ -72,6 +70,6 @@ describe('MarketplaceCard: a listing with a price, or with none sent, is unchang
     it.each(LAYOUTS)('%s, Beans marked (the global node): no price at all, not even Free', (viewMode) => {
         render(<MarketplaceCard post={post()} viewMode={viewMode} beansMarked />);
         expect(screen.queryByText('Free')).toBeNull();
-        expect(screen.queryByAltText('Beans')).toBeNull();
+        expect(screen.queryByText(/Beans?\b/)).toBeNull();
     });
 });

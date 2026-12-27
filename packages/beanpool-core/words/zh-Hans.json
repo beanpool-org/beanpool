@@ -2306,15 +2306,6 @@
   },
   "All taken for now": "暂时都被接下了",
   "Sold out": "已售完",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "other": "每个 {n} 🫘"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "other": "或全部 {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "other": "全部 {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "other": "剩余 {n}"
   },
@@ -3852,6 +3843,15 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "你支付 {n} 颗豆子。这些豆子会暂管着，直到你说事情做完了。然后 {name} 收到 {net}。{rate} 的市场费归入公共资金池。"
   },
+  "or all for {n} Bean|or all for {n} Beans": {
+    "other": "或全部 {n} 颗豆子"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "other": "全部 {n} 颗豆子"
+  },
+  "This month: {trades} · {in} in · {out} out": "本月：{trades} · 收入 {in} · 支出 {out}",
+  "This month so far: {trades} · {in} in · {out} out": "本月（截至目前）：{trades} · 收入 {in} · 支出 {out}",
+  "This month: no trades yet.": "本月：还没有交易。",
   "An enterprise": "一家企业",
   "Someone": "某人",
   "A member or an enterprise": "一位成员或一家企业",

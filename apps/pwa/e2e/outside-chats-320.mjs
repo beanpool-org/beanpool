@@ -3,7 +3,7 @@
  * pages/MessagesPage.tsx) in headless Chromium at 320 px with 1.3x text, against a REAL node on this machine
  * (e2e/home-node-harness.ts on the global profile, where outsideMessages is on: the server's own mailbox, its device rows and
  * its signature middleware). The web app is built as it ships and served by that node. One member, Ben:
- *   Chat → ✉️ New DM → Someone in another community → Show my card: the QR code, the switch "… in this browser" and "Each
+ *   Chat → New message → Someone in another community → Show my card: the QR code, the switch "… in this browser" and "Each
  *     phone or browser you use has its own switch." (DECISION-outside-door.md, X2b).
  *   Sol, at another community (riverside.example), writes him a first line: sealed and signed here as Sol's phone would, put in
  *     the node's own relay_mail as its receive would. Ben's page runs its round: "Message requests ›", Sol's card behind it,
@@ -213,7 +213,7 @@ async function main() {
         const B = await openAs(browser, node.origin, ben);
         const page = B.page;
         await openChat(page, node, 'light');
-        await page.getByRole('button', { name: /New DM/ }).first().click({ timeout: 30_000 });
+        await page.getByRole('button', { name: 'New message' }).first().click({ timeout: 30_000 });
         await page.getByTestId('new-message-outside').first().click({ timeout: 30_000 });
         await page.getByTestId('address-card').waitFor({ timeout: 15_000 });
         check(await page.getByTestId('door-switch').count() === 0, 'no switch before the card is shown');
@@ -272,11 +272,11 @@ async function main() {
 
         console.log('Cy\'s card, pasted: one line as a request');
         const cyCard = await signAddressCard({ key: cy.key, home: 'hillside.example', name: 'Cy' }, signerOf(cy.seed));
-        // Accepted from the requests: Back lands on the chats (with New DM), not on the requests it came from.
+        // Accepted from the requests: Back lands on the chats (with New message), not on the requests it came from.
         await page.getByRole('button', { name: 'Back to chats' }).first().click();
         await page.getByTestId('conversation-filter-chips').waitFor({ timeout: 15_000 });
         check(await page.getByTestId('message-requests').count() === 0, 'after Accept, Back to chats lands on the chats, not the requests');
-        await page.getByRole('button', { name: /New DM/ }).first().click({ timeout: 30_000 });
+        await page.getByRole('button', { name: 'New message' }).first().click({ timeout: 30_000 });
         await page.getByTestId('new-message-outside').first().click({ timeout: 30_000 });
         await page.getByTestId('paste-card').fill(addressCardLink(cyCard));
         await page.getByTestId('read-card').click();
@@ -299,7 +299,7 @@ async function main() {
         await fits(page, 'the chat (dark)');
         await shot(page, '10-chat-dark');
         await page.getByRole('button', { name: 'Back to chats' }).first().click();
-        await page.getByRole('button', { name: /New DM/ }).first().click({ timeout: 30_000 });
+        await page.getByRole('button', { name: 'New message' }).first().click({ timeout: 30_000 });
         await page.getByTestId('new-message-outside').first().click({ timeout: 30_000 });
         await page.getByTestId('door-switch').waitFor({ timeout: 15_000 });
         check(await page.getByTestId('door-switch').isChecked(), 'the door stays open in this browser');

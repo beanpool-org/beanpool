@@ -90,11 +90,19 @@ describe("the web's base variables are the library's roles, in every look", () =
         expect(found).toEqual([]);
     });
 
-    it('a count badge is the danger fill under its own words; --danger is for words only', () => {
+    it('a count badge is a fill under its own words; --danger is for words only', async () => {
         for (const file of ['App.tsx', 'pages/MessagesPage.tsx']) {
-            const src = read(file);
-            expect(src, file).not.toMatch(/(?:background|boxShadow): '[^']*var\(--danger\)/);
-            expect(src, file).toContain("background: 'var(--bp-danger-fill)'");
+            expect(read(file), file).not.toMatch(/(?:background|boxShadow): '[^']*var\(--danger\)/);
+        }
+        expect(read('App.tsx'), 'App.tsx').toContain("background: 'var(--bp-danger-fill)'");
+        // A chat row's unread count is the accent, grey when the chat is muted: red stays for danger (chat-list design).
+        const badge = /data-testid="chat-row-unread" style=\{\{([\s\S]*?)\}\}/.exec(read('pages/MessagesPage.tsx'))?.[1] ?? '';
+        expect(badge).toContain("background: muted ? 'var(--bg-hover)' : 'var(--bp-accent-fill)', color: muted ? 'var(--text-secondary)' : 'var(--bp-accent-on)'");
+        for (const set of BRAND_SETS) {
+            const vars = await variables(set);
+            for (const [words, fill] of [['--bp-accent-on', '--bp-accent-fill'], ['--text-secondary', '--bg-hover']]) {
+                expect(contrastRatio(resolve(vars, words), resolve(vars, fill)), `${set}: ${words} on ${fill}`).toBeGreaterThanOrEqual(4.5);
+            }
         }
     });
 

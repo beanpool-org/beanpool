@@ -9,14 +9,13 @@ import { CommunityShapeModal } from '../components/CommunityShapeModal';
 import { AreaStep, areaFailureWords } from '../components/AreaStep';
 import { readMyArea, recallAreaPlace, rememberAreaPlace, senderForMe, useNearbyLimits, writeArea, type MemberArea } from '../lib/member-area';
 import { Fragment, useState, useEffect, useRef } from 'react';
-import { type BeanPoolIdentity, wipeIdentity, getMnemonic, hasMnemonic, seedViewedKey } from '../lib/identity';
-import { letGoOfWebPushAt, stopEveryTellMeAtHome, turnOffWebPush, webPushOrigin } from '../lib/web-push';
+import { type BeanPoolIdentity, getMnemonic, hasMnemonic, seedViewedKey } from '../lib/identity';
+import { letGoOfWebPushAt, webPushOrigin } from '../lib/web-push';
 import { WebPushRow } from '../components/WebPushRow';
 import { ForumLabelRow } from '../components/ForumLabelRow';
-import { clearAccountStorage } from '../lib/device-prefs';
-import { forgetThisBrowserAtSignOut } from '../lib/outside-mail';
 import { clearHomeCache } from '../lib/home-cache';
-import { leaveThisCommunity, type WebDeletePlan } from '../lib/delete-here';
+import { deleteIsUp } from '../lib/delete-run';
+import { signOutHere } from '../lib/leave-browser';
 import {
     getMemberProfile, redeemInvite, getMemberPreferences, setHolidayModeApi, getProfilePrivacy, setProfilePrivacy, type MemberProfile,
     getFriends, removeFriendApi,
@@ -382,22 +381,6 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
         }
     };
 
-    /**
-     * Sign-out and delete-everything: this community lets go of this browser while the key is still here (web push W2). Where
-     * the key leaves this browser (`keyGoes`), so does every community asked from Home and told to tell it (Tell me, global
-     * yes Y2), and their registrations end: nothing for the account that has gone can arrive here. With the key, this
-     * browser's mail from other communities goes too (X2b): its mail id is read before the store is cleared, and this
-     * community is asked to forget it, 4 s at most, alongside the rest (lib/outside-mail.ts forgetThisBrowserForMail).
-     */
-    const stopWebPushHere = async (keyGoes: boolean) => {
-        const origin = webPushOrigin(getNodeApiUrl());
-        await Promise.all([
-            origin ? turnOffWebPush(origin, identity).catch(() => {}) : undefined,
-            keyGoes ? stopEveryTellMeAtHome(identity, origin).catch(() => {}) : undefined,
-            keyGoes ? forgetThisBrowserAtSignOut(identity).then(({ done }) => done).catch(() => {}) : undefined,
-        ]);
-    };
-
     // Notification Preferences. Only a read the community answered is shown as switches: a read that failed says so with Try
     // again, never the defaults as if they were the member's (sweep B1, S2).
     const [notifRead, setNotifRead] = useState<ReadState>('loading');
@@ -744,30 +727,12 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
     const [isSigningOut, setIsSigningOut] = useState(false);
     const holidayRow = useRef<HTMLDivElement>(null);
 
-    /**
-     * After the community's yes, and only then (lib/delete-here.ts purgeHere): what the delete panel said leaves this browser.
-     * The page's own community keeps the key: back to it, key and settings kept, and Home's Tell me with them (the page's own
-     * Home lets those go). At the last community, all of it goes.
-     */
-    const leaveAfterDelete = async (plan: WebDeletePlan) => {
-        if (plan.kind === 'this-one') {
-            await stopWebPushHere(false);
-            await leaveThisCommunity();
-        } else {
-            await stopWebPushHere(true);
-            await wipeIdentity();
-            await clearAccountStorage();
-        }
-        setTimeout(() => window.location.reload(), 1500);
-    };
-
     const signOutOfThisBrowser = async () => {
+        // A delete that is out says what goes from here, and only on the community's yes (lib/delete-run.ts).
+        if (deleteIsUp()) return;
         setIsSigningOut(true);
         try {
-            // The community lets go of this browser first, signed while the key is here (web push W2).
-            await stopWebPushHere(true);
-            await wipeIdentity();
-            await clearAccountStorage();
+            await signOutHere(identity);
             setDeletionMode('signed_out');
             setTimeout(() => window.location.reload(), 1500);
         } finally {
@@ -1463,7 +1428,6 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                         holidayRow.current?.scrollIntoView?.({ block: 'center' });
                                         holidayRow.current?.querySelector('button')?.focus({ preventScroll: true });
                                     }}
-                                    onDeleted={leaveAfterDelete}
                                     onClose={() => setDeletionMode('none')}
                                 />
                             )}

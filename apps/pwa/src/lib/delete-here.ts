@@ -119,6 +119,12 @@ export async function planWebDelete(publicKey: string, timeoutMs: number = MEMBE
     return membership === 'stranger' ? { kind: 'last', here } : { kind: 'this-one', here, keeps: { url: other, membership } };
 }
 
+/** Whether the web app still talks to the community `plan` names. An address that isn't http(s) is compared as written. */
+export function stillAt(plan: WebDeletePlan): boolean {
+    const now = thisCommunity();
+    return (originOf(now) ?? now) === (originOf(plan.here) ?? plan.here);
+}
+
 /** How long the node has to answer Delete account before the web app stops waiting, as the phone (node-post.ts). */
 export const PURGE_TIMEOUT_MS = 20_000;
 
@@ -134,9 +140,7 @@ export const PURGE_TIMEOUT_MS = 20_000;
 export async function purgeHere(
     plan: WebDeletePlan, timeoutMs: number = PURGE_TIMEOUT_MS,
 ): Promise<{ kind: 'deleted' } | DeleteNotDone> {
-    // An address that isn't http(s) is compared as written.
-    const now = thisCommunity();
-    if ((originOf(now) ?? now) !== (originOf(plan.here) ?? plan.here)) return { kind: 'moved' };
+    if (!stillAt(plan)) return { kind: 'moved' };
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {

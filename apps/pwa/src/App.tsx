@@ -69,6 +69,8 @@ import { takeKeptLinkedTopic } from './lib/forum-public';
 import type { ForumDoor } from './pages/ForumPage';
 import { TourBar } from './components/TourBar';
 import { HelpDialog } from './components/HelpDialog';
+import { DeleteRunDialog } from './components/DeleteRunDialog';
+import { resumeDelete, useDeleteRun } from './lib/delete-run';
 import { OPEN_HELP_EVENT, askTourAgain, endTour, moveTour, useTour } from './lib/tour-store';
 import { getBundledGuide, loadBundledGuide, inShownLanguage } from './lib/guide';
 import { InstallPrompt } from './components/InstallPrompt';
@@ -219,9 +221,15 @@ interface NodeHealthState {
     activity?: { totalPosts?: number };
 }
 
+/** Every screen, and over whichever is up a delete that has been asked for: no page, tab, link or Back takes it away. */
 export function App() {
+    return <><AppScreens /><DeleteRunDialog /></>;
+}
+
+function AppScreens() {
     // Every screen reads the new words the moment the language changes (lib/language.ts): App re-renders, and so does all of it.
     const [lang] = useLanguage();
+    const deleteUp = !!useDeleteRun();
     const [identity, setIdentity] = useState<BeanPoolIdentity | null>(null);
     const [loading, setLoading] = useState(true);
     /*
@@ -1075,6 +1083,9 @@ export function App() {
         });
         return () => { cancelled = true; };
     }, [identity]);
+
+    // A delete asked for in this tab before the page was loaded again, whose answer it never heard (lib/delete-run.ts).
+    useEffect(() => { if (identity) resumeDelete(identity); }, [identity]);
 
     // The account's block list, which the community keeps for it (lib/blocklist): read from the node now, again when the
     // node rings, and never kept in this browser. A list an older build kept here moves up to this account, once.
@@ -2166,7 +2177,7 @@ export function App() {
             </div>
 
             {/* The node's alerts: live, and the moderation notices kept while the web app was closed. */}
-            <SystemAlerts memberPubkey={identity?.publicKey} isGuest={isGuest} onShown={onAlertShown} />
+            <SystemAlerts memberPubkey={identity?.publicKey} isGuest={isGuest} onShown={onAlertShown} held={deleteUp} />
 
             {/* The tour's bar over the real tabs, and the "?"'s dialog (DESIGN-getting-started-fable.md §2, §4). */}
             {tourRunning && (

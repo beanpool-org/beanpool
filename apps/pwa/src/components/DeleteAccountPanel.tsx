@@ -3,25 +3,20 @@
  * core (@beanpool/core delete-account.ts), the same as the phone's (apps/native/components/settings/DeleteAccountPage.tsx).
  * A browser has no lock to ask, so the typed name is the last question.
  *
- * The community deletes the account (lib/delete-here.ts purgeHere), and only its yes lets `onDeleted` take anything from this
- * browser: exactly what the panel said, since the button waits for that answer. Anything else is said here, in place, with
- * nothing in this browser changed. Beside core's words is the web's own one: where the phone app's key vault copy is removed.
+ * The panel asks, and no more: from the tap the delete is held above every page (lib/delete-run.ts) and drawn over the whole
+ * app until its answer is put away (DeleteRunDialog.tsx), so leaving this panel loses nothing. What goes from this browser on
+ * the community's yes is exactly what the panel said, since the button waits for the plan. Beside core's words is the web's own
+ * one: where the phone app's key vault copy is removed.
  */
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { deleteAccountScreen, deletedButWords, deletedWords, notDoneWords, SIGN_OUT_WORDS, t, typedToDelete, type DeleteNotDone, type DeleteSaid } from '@beanpool/core';
-import { hostOf, planWebDelete, purgeHere, WEB_VAULT_COPY_LINE, type WebDeletePlan } from '../lib/delete-here';
+import { useCallback, useEffect, useState } from 'react';
+import { deleteAccountScreen, SIGN_OUT_WORDS, t, typedToDelete } from '@beanpool/core';
+import { hostOf, planWebDelete, WEB_VAULT_COPY_LINE, type WebDeletePlan } from '../lib/delete-here';
+import { askToDelete, useDeleteRun } from '../lib/delete-run';
 import type { BeanPoolIdentity } from '../lib/identity';
 import { keyLineWords } from './key-lines';
 import { SheetButton } from './SignOutSheet';
 
-/** What came of it, kept as it is and worded as it is drawn, so a change of language redraws it. */
-type Outcome =
-    | { kind: 'deleted' }
-    | { kind: 'not-done'; why: DeleteNotDone }
-    /** The community deleted the account, and this browser couldn't finish. */
-    | { kind: 'deleted-but'; reason: string };
-
-export function DeleteAccountPanel({ identity, community, names, beans, wordsHere, onShowWords, onSignOut, onHoliday, onDeleted, onClose }: {
+export function DeleteAccountPanel({ identity, community, names, beans, wordsHere, onShowWords, onSignOut, onHoliday, onClose }: {
     identity: BeanPoolIdentity;
     /** The community's address, until the plan names it. */
     community: string | null;
@@ -32,15 +27,11 @@ export function DeleteAccountPanel({ identity, community, names, beans, wordsHer
     onShowWords: () => void;
     onSignOut: () => void;
     onHoliday: () => void;
-    /** The community said yes: take from this browser what the panel said goes. */
-    onDeleted: (plan: WebDeletePlan) => Promise<void>;
     onClose: () => void;
 }) {
     // What the delete does in this browser, asked as the panel opens. Null while the page's own community is asked.
     const [plan, setPlan] = useState<WebDeletePlan | null>(null);
     const [typed, setTyped] = useState('');
-    const [busy, setBusy] = useState(false);
-    const [outcome, setOutcome] = useState<Outcome | null>(null);
     useEffect(() => {
         let gone = false;
         setPlan(null);
@@ -54,53 +45,19 @@ export function DeleteAccountPanel({ identity, community, names, beans, wordsHer
         on: 'browser', community: here, name: names.find((name) => !!name?.trim()), beans, wordsHere, others: plan ? kept : null,
     });
 
-    // Read from its title: the button that opened it is gone. What came of a delete is read out where it is drawn.
+    // Read from its title: the button that opened it is gone.
     const title = useCallback((el: HTMLHeadingElement | null) => el?.focus(), []);
 
-    const asked = useRef(false);
-    const deleteIt = async () => {
-        if (asked.current || !plan || !typedToDelete(typed, names)) return;
-        asked.current = true;
-        setBusy(true);
-        setOutcome(null);
-        try {
-            const answer = await purgeHere(plan);
-            if (answer.kind !== 'deleted') { setOutcome({ kind: 'not-done', why: answer }); return; }
-            try {
-                await onDeleted(plan);
-                setOutcome({ kind: 'deleted' });
-            } catch (e) {
-                setOutcome({ kind: 'deleted-but', reason: e instanceof Error ? e.message : String(e) });
-            }
-        } finally {
-            asked.current = false;
-            setBusy(false);
-        }
-    };
+    // The dialog is over all of this while a delete is up; nothing here can be pressed behind it.
+    const run = useDeleteRun();
+    const busy = !!run;
+    // The account is gone: Settings' rows are what is left, with Sign out to finish where this browser couldn't be cleared.
+    const gone = run?.outcome?.kind === 'deleted' || run?.outcome?.kind === 'deleted-but';
+    useEffect(() => { if (gone) onClose(); }, [gone]);
 
     const line = 'text-sm leading-relaxed m-0 break-words';
-    const drawnSaid = (said: DeleteSaid) => (
-        <>
-            <p className="text-sm font-bold m-0 break-words">{said.title}</p>
-            {said.lines.map((l) => <p key={l} className={line}>{l}</p>)}
-        </>
-    );
-    const card = 'bg-white dark:bg-nature-900 text-nature-900 dark:text-white rounded-2xl p-5 border border-nature-200 dark:border-nature-700 shadow-sm space-y-3 min-w-0';
-    // Deleted: nothing here is left to press but the way on.
-    if (plan && here && (outcome?.kind === 'deleted' || outcome?.kind === 'deleted-but')) {
-        return (
-            <section data-testid="delete-account" className={card}>
-                <div role="status" data-testid="delete-done" className="space-y-1">
-                    {drawnSaid(outcome.kind === 'deleted'
-                        ? deletedWords(here, kept.map((c) => c.name))
-                        : deletedButWords('browser', here, outcome.reason, plan.kind === 'this-one'))}
-                </div>
-                {outcome.kind === 'deleted-but' && <SheetButton look="plain" onClick={onClose}>{t('Close')}</SheetButton>}
-            </section>
-        );
-    }
     return (
-        <section data-testid="delete-account" className={card}>
+        <section data-testid="delete-account" className="bg-white dark:bg-nature-900 text-nature-900 dark:text-white rounded-2xl p-5 border border-nature-200 dark:border-nature-700 shadow-sm space-y-3 min-w-0">
             <h3 ref={title} tabIndex={-1} className="font-bold text-base text-red-900 dark:text-red-300 m-0 break-words focus:outline-none">{s.title}</h3>
             <ul data-testid="delete-points" className="list-disc rounded-xl py-3 pr-3 pl-7 m-0 space-y-2 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-900 dark:text-red-300">
                 {s.points.map((point) => <li key={point} className="text-sm leading-relaxed break-words">{point}</li>)}
@@ -139,14 +96,9 @@ export function DeleteAccountPanel({ identity, community, names, beans, wordsHer
                 className="w-full min-h-[48px] py-2.5 px-3 rounded-xl border border-red-300 dark:border-red-800 bg-white dark:bg-nature-950 text-nature-900 dark:text-white text-base disabled:opacity-50"
             />
             {s.orWord && <p id="delete-or-word" className={`${line} text-nature-700 dark:text-nature-200`}>{s.orWord}</p>}
-            {outcome?.kind === 'not-done' && here && (
-                <div role="alert" data-testid="delete-not-done" className="p-3 rounded-xl space-y-1 bg-red-50 dark:bg-red-900/20 border border-red-300 dark:border-red-700 text-red-900 dark:text-red-300">
-                    {drawnSaid(notDoneWords('browser', here, outcome.why))}
-                </div>
-            )}
             <div className="space-y-2 pt-1">
-                <SheetButton look="danger" testid="delete-button" disabled={busy || !plan || !typedToDelete(typed, names)} onClick={deleteIt}>
-                    {busy ? s.working : s.button}
+                <SheetButton look="danger" testid="delete-button" disabled={busy || !plan || !typedToDelete(typed, names)} onClick={() => plan && askToDelete(identity, plan)}>
+                    {s.button}
                 </SheetButton>
                 <SheetButton look="quiet" disabled={busy} onClick={onClose}>{t('Cancel')}</SheetButton>
             </div>

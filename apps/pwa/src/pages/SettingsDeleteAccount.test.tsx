@@ -7,12 +7,17 @@
  *   wipes it, as before.
  * - Pointed at another node (Advanced → Sovereign Node Connection), and the page's own node keeps the key (a member
  *   there, or it can't be asked): the web app goes back to it, and the key stays.
- * - Anything but the node's yes: nothing in the browser changes, and the panel says what is known (the table below).
+ * - Anything but the node's yes: nothing in the browser changes, and the member is told what is known (the table below).
+ *
+ * What came of it is said over the whole app, as App draws it (components/DeleteRunDialog.tsx): App.deleteRun.test.tsx has
+ * every way out of this page while the delete is out.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SettingsPage } from './SettingsPage';
+import { DeleteRunDialog } from '../components/DeleteRunDialog';
 import * as api from '../lib/api';
+import { resetDeleteRunForTest } from '../lib/delete-run';
 import * as identityLib from '../lib/identity';
 
 vi.mock('../lib/api', async () => {
@@ -59,8 +64,19 @@ const type = (value: string) => fireEvent.change(typeBox(), { target: { value } 
 const stays = () => screen.getByTestId('delete-stays');
 const purgeButton = () => screen.getByTestId('delete-button');
 const LAST = 'This is your only community in this browser, so the app signs out too.';
+/** Settings, with the delete's dialog over it, as App draws the two. */
+const settings = (me: any) => (
+    <>
+        <SettingsPage identity={me} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />
+        <DeleteRunDialog />
+    </>
+);
+/** What came of it, once there is an answer: its title, then its lines. */
+const answer = (title: string) => screen.findByRole('dialog', { name: title });
+const said = (dialog: HTMLElement) => [...dialog.querySelectorAll('h2, p')].map((el) => el.textContent);
+const pressable = (dialog: HTMLElement) => within(dialog).queryAllByRole('button').map((b) => b.textContent);
 async function openDelete(me = identity) {
-    render(<SettingsPage identity={me} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+    render(settings(me));
     fireEvent.click(await screen.findByRole('button', { name: /Delete my account/ }));
     type('DELETE');
 }
@@ -70,7 +86,9 @@ beforeEach(() => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
 });
 afterEach(() => {
-    // The reload the page schedules after a delete never runs here.
+    // The reload the page schedules after a delete never runs here, so the page's end is said.
+    resetDeleteRunForTest();
+    sessionStorage.clear();
     vi.clearAllTimers();
     vi.useRealTimers();
     vi.unstubAllGlobals();
@@ -94,8 +112,10 @@ describe('Settings: Delete my account', () => {
         expect(api.purgeAccountApi).toHaveBeenCalledTimes(1);
         expect(identityLib.wipeIdentity).toHaveBeenCalledTimes(1);
         expect(localStorage.getItem('beanpool-theme-mode')).toBeNull();
-        expect(await screen.findByTestId('delete-done')).toHaveTextContent(`Account deletedYour account in ${window.location.host} is deleted.`);
+        const done = await answer('Account deleted');
+        expect(said(done)).toEqual(['Account deleted', `Your account in ${window.location.host} is deleted.`]);
         // Nothing left to press, and no other community to ask.
+        expect(pressable(done)).toEqual([]);
         expect(screen.queryByTestId('delete-button')).toBeNull();
         expect(asked).toEqual([]);
     });
@@ -169,37 +189,39 @@ const NOT_A_YES: [string, () => Promise<any>, string[]][] = [
         ['No clear answer', `${HERE} didn't answer, so we can't tell whether your account there was deleted.`, NOTHING, TRY_AGAIN]],
 ];
 
-describe("anything but the community's yes: the panel says what is known, and this browser keeps everything", () => {
+describe("anything but the community's yes: the member is told what is known, and this browser keeps everything", () => {
+    /** The answer is read and put away: nothing here changed. */
     function expectAllKept() {
+        expect(document.body.textContent).not.toMatch(/is deleted\./);
+        fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Close' }));
+        expect(screen.queryByRole('dialog')).toBeNull();
         expect(identityLib.wipeIdentity).not.toHaveBeenCalled();
         expect(localStorage.getItem('bp_node_url')).toBe(CASTLEMAINE);
         expect(localStorage.getItem('beanpool-theme-mode')).toBe('dark');
-        expect(screen.queryByTestId('delete-done')).toBeNull();
-        expect(document.body.textContent).not.toMatch(/is deleted\./);
         // Still there to try again, the name still typed.
         expect(typeBox()).toHaveValue('DELETE');
         expect(purgeButton()).toBeEnabled();
         expect(purgeButton()).toHaveTextContent('Delete my account');
     }
-    const said = () => [...screen.getByTestId('delete-not-done').querySelectorAll('p')].map((p) => p.textContent);
-
     // At the last community (the key would go) and with another (it would stay).
     for (const other of ['stranger', 'member'] as const) {
-        it.each(NOT_A_YES)(`%s (the page's own community: ${other})`, async (_name, answer, lines) => {
+        it.each(NOT_A_YES)(`%s (the page's own community: ${other})`, async (_name, communitySays, lines) => {
             localStorage.setItem('bp_node_url', CASTLEMAINE);
             localStorage.setItem('beanpool-theme-mode', 'dark');
             pageNode(other);
-            vi.mocked(api.purgeAccountApi).mockImplementation(answer);
+            vi.mocked(api.purgeAccountApi).mockImplementation(communitySays);
             await openDelete();
             await waitFor(() => expect(purgeButton()).toBeEnabled());
             await act(async () => { fireEvent.click(purgeButton()); });
-            expect(said()).toEqual(lines);
+            const told = await answer(lines[0]);
+            expect(said(told)).toEqual(lines);
+            // Only where it can't tell is there something to ask again.
+            expect(pressable(told)).toEqual(lines[0] === 'No clear answer' ? ['Try again', 'Close'] : ['Close']);
             expectAllKept();
             // A retry the community says yes to finishes it.
             vi.mocked(api.purgeAccountApi).mockImplementation(async () => ({ kind: 'deleted' }));
             await act(async () => { fireEvent.click(purgeButton()); });
-            expect(await screen.findByTestId('delete-done')).toHaveTextContent(`Your account in ${HERE} is deleted.`);
-            expect(screen.queryByTestId('delete-not-done')).toBeNull();
+            expect(said(await answer('Account deleted'))[1]).toContain(`Your account in ${HERE} is deleted.`);
         });
     }
 
@@ -215,11 +237,12 @@ describe("anything but the community's yes: the panel says what is known, and th
         await screen.findByText(LAST);
         await act(async () => { fireEvent.click(purgeButton()); });
         expect(purgeButton()).toBeDisabled();
-        expect(purgeButton()).toHaveTextContent('Deleting…');
+        const out = screen.getByRole('dialog', { name: 'Deleting…' });
+        expect(pressable(out)).toEqual([]);
         // Nothing else to press while it waits.
         for (const b of within(screen.getByTestId('delete-account')).getAllByRole('button')) expect(b).toBeDisabled();
         await act(async () => { await vi.advanceTimersByTimeAsync(20_000); });
-        expect(said()).toEqual(['No clear answer', `${HERE} didn't answer, so we can't tell whether your account there was deleted.`, NOTHING, TRY_AGAIN]);
+        expect(said(await answer('No clear answer'))).toEqual(['No clear answer', `${HERE} didn't answer, so we can't tell whether your account there was deleted.`, NOTHING, TRY_AGAIN]);
         expectAllKept();
     });
 
@@ -231,7 +254,7 @@ describe("anything but the community's yes: the panel says what is known, and th
         await screen.findByText(LAST);
         localStorage.setItem('bp_node_url', 'https://byron.beanpool.org');
         await act(async () => { fireEvent.click(purgeButton()); });
-        expect(said()).toEqual(['Not deleted', 'This web app is on a different community now. Open Delete my account again.', NOTHING]);
+        expect(said(await answer('Not deleted'))).toEqual(['Not deleted', 'This web app is on a different community now. Open Delete my account again.', NOTHING]);
         expect(api.purgeAccountApi).not.toHaveBeenCalled();
         expect(identityLib.wipeIdentity).not.toHaveBeenCalled();
     });
@@ -242,7 +265,7 @@ describe("anything but the community's yes: the panel says what is known, and th
         await openDelete();
         await screen.findByText(LAST);
         await act(async () => { fireEvent.click(purgeButton()); });
-        expect(screen.getByTestId('delete-done')).toHaveTextContent(
+        expect(said(await answer('Account deleted'))[1]).toBe(
             `Your account in ${window.location.host} is deleted, but this browser couldn't be cleared (The store is locked.). Use Sign out of this browser to finish.`);
         expect(screen.queryByTestId('delete-button')).toBeNull();
         fireEvent.click(screen.getByRole('button', { name: 'Close' }));
@@ -278,7 +301,7 @@ describe('the screen (§2.5)', () => {
 
     it('an account with no name: an empty box is not its name', async () => {
         pageNode('member');
-        render(<SettingsPage identity={{ ...identity, callsign: '' }} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+        render(settings({ ...identity, callsign: '' }));
         fireEvent.click(await screen.findByRole('button', { name: /Delete my account/ }));
         await screen.findByText(LAST);
         expect(purgeButton()).toBeDisabled();

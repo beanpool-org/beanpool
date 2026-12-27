@@ -12,6 +12,7 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SettingsPage } from './SettingsPage';
+import { resetDeleteRunForTest } from '../lib/delete-run';
 import * as api from '../lib/api';
 import { wipeIdentity, type BeanPoolIdentity } from '../lib/identity';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
@@ -115,7 +116,8 @@ beforeEach(() => {
     tellMeKept();
 });
 afterEach(() => {
-    // The reload the page schedules after a sign-out or a delete never runs here.
+    // The reload the page schedules after a sign-out or a delete never runs here, so the page's end is said.
+    resetDeleteRunForTest();
     vi.clearAllTimers();
     vi.useRealTimers();
     vi.unstubAllGlobals();

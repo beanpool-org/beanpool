@@ -11,6 +11,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SettingsPage } from './SettingsPage';
 import { HomePage } from './HomePage';
+import { resetDeleteRunForTest } from '../lib/delete-run';
 import * as api from '../lib/api';
 import { memoryIndexedDB, type MemoryIndexedDB } from '../lib/memory-indexeddb';
 import { clearHomeCache, homeCacheKey, readCachedHome, resetHomeCacheForTest, writeCachedHome } from '../lib/home-cache';
@@ -108,7 +109,8 @@ beforeEach(() => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
 });
 afterEach(() => {
-    // The reload the page schedules after a sign-out or a delete never runs here.
+    // The reload the page schedules after a sign-out or a delete never runs here, so the page's end is said.
+    resetDeleteRunForTest();
     vi.clearAllTimers();
     vi.useRealTimers();
     vi.unstubAllGlobals();

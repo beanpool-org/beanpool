@@ -263,14 +263,17 @@ const HIGH_BALANCE: Hundredths = CIRCULATION_BRACKETS[0]!.maxInBracket + CIRCULA
 export function monthlyFeeLine(balance_c: Hundredths): string {
     const fee = monthlyCirculation(balance_c);
     if (fee > 0) return tn(counted(fee), '{n} Bean a month, to the Commons', '{n} Beans a month, to the Commons', { n: formatHundredths(fee) });
-    if (balance_c <= CIRCULATION_FREE_BEANS) return t('None. You hold {free} Beans or less.', { free: formatHundredths(CIRCULATION_FREE_BEANS) });
+    if (balance_c <= CIRCULATION_FREE_BEANS) return tn(counted(CIRCULATION_FREE_BEANS), 'None. You hold {free} Bean or less.', 'None. You hold {free} Beans or less.', { free: formatHundredths(CIRCULATION_FREE_BEANS) });
     return t('None this month.');
 }
 
 /** The line for a large balance, or null. */
 export function highBalanceLine(balance_c: Hundredths): string | null {
     if (!isHundredths(balance_c) || balance_c <= HIGH_BALANCE) return null;
-    return t('You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.', { n: formatHundredths(HIGH_BALANCE) });
+    return tn(counted(HIGH_BALANCE),
+        'You hold more than {n} Bean. The monthly fee takes a bigger share here. Beans are for using.',
+        'You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.',
+        { n: formatHundredths(HIGH_BALANCE) });
 }
 
 // ── Deals (§2.3, §2.4) ───────────────────────────────────────────────────────────────────────────────────────────

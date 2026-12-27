@@ -3870,10 +3870,14 @@
   "About the Commons ›": "Giới thiệu về Commons ›",
   "Monthly fee": "Phí hằng tháng",
   "None this month.": "Tháng này không có.",
-  "None. You hold {free} Beans or less.": "Không có. Bạn đang giữ từ {free} đậu trở xuống.",
+  "None. You hold {free} Bean or less.|None. You hold {free} Beans or less.": {
+    "other": "Không có. Bạn đang giữ từ {free} đậu trở xuống."
+  },
   "You can only send Beans you hold. You hold none right now.": "Bạn chỉ có thể gửi số đậu bạn đang có. Hiện bạn không có đậu nào.",
   "You can send Beans after your first trade in the Market.": "Bạn có thể gửi đậu sau giao dịch đầu tiên ở Chợ.",
-  "You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": "Bạn đang giữ hơn {n} đậu. Ở mức này phí hằng tháng lấy phần lớn hơn. Đậu là để dùng.",
+  "You hold more than {n} Bean. The monthly fee takes a bigger share here. Beans are for using.|You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": {
+    "other": "Bạn đang giữ hơn {n} đậu. Ở mức này phí hằng tháng lấy phần lớn hơn. Đậu là để dùng."
+  },
   "Your balance": "Số dư của bạn",
   "fee starts": "bắt đầu tính phí",
   "no credit yet": "chưa có tín dụng",

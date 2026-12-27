@@ -3870,10 +3870,14 @@
   "About the Commons ›": "Tentang Sarana Bersama ›",
   "Monthly fee": "Biaya bulanan",
   "None this month.": "Tidak ada bulan ini.",
-  "None. You hold {free} Beans or less.": "Tidak ada. Anda memiliki {free} kacang atau kurang.",
+  "None. You hold {free} Bean or less.|None. You hold {free} Beans or less.": {
+    "other": "Tidak ada. Anda memiliki {free} kacang atau kurang."
+  },
   "You can only send Beans you hold. You hold none right now.": "Anda hanya dapat mengirim kacang yang Anda miliki. Saat ini Anda tidak punya.",
   "You can send Beans after your first trade in the Market.": "Anda dapat mengirim kacang setelah transaksi pertama Anda di Pasar.",
-  "You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": "Anda memiliki lebih dari {n} kacang. Di sini biaya bulanan mengambil bagian lebih besar. Kacang itu untuk dipakai.",
+  "You hold more than {n} Bean. The monthly fee takes a bigger share here. Beans are for using.|You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": {
+    "other": "Anda memiliki lebih dari {n} kacang. Di sini biaya bulanan mengambil bagian lebih besar. Kacang itu untuk dipakai."
+  },
   "Your balance": "Saldo Anda",
   "fee starts": "biaya mulai",
   "no credit yet": "belum ada kredit",

@@ -4073,8 +4073,14 @@
   "Deal cancelled. The Beans went back to you.": "Deal abgebrochen. Die Bohnen sind an dich zurückgegangen.",
   "Deal cancelled. The Beans went back to {name}.": "Deal abgebrochen. Die Bohnen sind an {name} zurückgegangen.",
   "the buyer": "die kaufende Person",
-  "None. You hold {free} Beans or less.": "Nichts. Du hast {free} Bohnen oder weniger.",
-  "You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": "Du hast mehr als {n} Bohnen. Hier nimmt die Monatsgebühr einen größeren Teil. Bohnen sind zum Nutzen da.",
+  "None. You hold {free} Bean or less.|None. You hold {free} Beans or less.": {
+    "one": "Nichts. Du hast {free} Bohnen oder weniger.",
+    "other": "Nichts. Du hast {free} Bohnen oder weniger."
+  },
+  "You hold more than {n} Bean. The monthly fee takes a bigger share here. Beans are for using.|You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": {
+    "one": "Du hast mehr als {n} Bohnen. Hier nimmt die Monatsgebühr einen größeren Teil. Bohnen sind zum Nutzen da.",
+    "other": "Du hast mehr als {n} Bohnen. Hier nimmt die Monatsgebühr einen größeren Teil. Bohnen sind zum Nutzen da."
+  },
   "{n} Bean a month, to the Commons|{n} Beans a month, to the Commons": {
     "one": "{n} Bohne im Monat an das Gemeingut",
     "other": "{n} Bohnen im Monat an das Gemeingut"

@@ -4455,10 +4455,20 @@
   "About the Commons ›": "Про Спільне ›",
   "Monthly fee": "Щомісячна комісія",
   "None this month.": "Цього місяця нічого.",
-  "None. You hold {free} Beans or less.": "Нічого. У вас {free} бобів або менше.",
+  "None. You hold {free} Bean or less.|None. You hold {free} Beans or less.": {
+    "one": "Нічого. У вас {free} бобів або менше.",
+    "few": "Нічого. У вас {free} бобів або менше.",
+    "many": "Нічого. У вас {free} бобів або менше.",
+    "other": "Нічого. У вас {free} бобів або менше."
+  },
   "You can only send Beans you hold. You hold none right now.": "Надіслати можна лише боби, які ви маєте. Зараз у вас їх немає.",
   "You can send Beans after your first trade in the Market.": "Надсилати боби можна після першої угоди на Ринку.",
-  "You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": "У вас понад {n} бобів. Тут щомісячна комісія забирає більшу частку. Боби для того, щоб ними користуватися.",
+  "You hold more than {n} Bean. The monthly fee takes a bigger share here. Beans are for using.|You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": {
+    "one": "У вас понад {n} бобів. Тут щомісячна комісія забирає більшу частку. Боби для того, щоб ними користуватися.",
+    "few": "У вас понад {n} бобів. Тут щомісячна комісія забирає більшу частку. Боби для того, щоб ними користуватися.",
+    "many": "У вас понад {n} бобів. Тут щомісячна комісія забирає більшу частку. Боби для того, щоб ними користуватися.",
+    "other": "У вас понад {n} бобів. Тут щомісячна комісія забирає більшу частку. Боби для того, щоб ними користуватися."
+  },
   "Your balance": "Ваш баланс",
   "fee starts": "початок комісії",
   "no credit yet": "кредиту немає",

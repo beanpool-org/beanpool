@@ -4065,10 +4065,16 @@
   "About the Commons ›": "যৌথ তহবিল সম্পর্কে ›",
   "Monthly fee": "মাসিক ফি",
   "None this month.": "এই মাসে কিছু না।",
-  "None. You hold {free} Beans or less.": "কিছু না। আপনার কাছে {free} বা তার কম শিম আছে।",
+  "None. You hold {free} Bean or less.|None. You hold {free} Beans or less.": {
+    "one": "কিছু না। আপনার কাছে {free} বা তার কম শিম আছে।",
+    "other": "কিছু না। আপনার কাছে {free} বা তার কম শিম আছে।"
+  },
   "You can only send Beans you hold. You hold none right now.": "আপনি কেবল আপনার থাকা শিম পাঠাতে পারেন। এখন আপনার কাছে কোনো শিম নেই।",
   "You can send Beans after your first trade in the Market.": "বাজারে প্রথম বাণিজ্যের পর আপনি শিম পাঠাতে পারবেন।",
-  "You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": "আপনার কাছে {n}-এর বেশি শিম আছে। এখানে মাসিক ফি বড় অংশ নেয়। শিম ব্যবহার করার জন্য।",
+  "You hold more than {n} Bean. The monthly fee takes a bigger share here. Beans are for using.|You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": {
+    "one": "আপনার কাছে {n}-এর বেশি শিম আছে। এখানে মাসিক ফি বড় অংশ নেয়। শিম ব্যবহার করার জন্য।",
+    "other": "আপনার কাছে {n}-এর বেশি শিম আছে। এখানে মাসিক ফি বড় অংশ নেয়। শিম ব্যবহার করার জন্য।"
+  },
   "Your balance": "আপনার ব্যালেন্স",
   "fee starts": "ফি শুরু",
   "no credit yet": "এখনও ক্রেডিট নেই",

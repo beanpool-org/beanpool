@@ -4455,10 +4455,20 @@
   "About the Commons ›": "Об Общих проектах ›",
   "Monthly fee": "Ежемесячная плата",
   "None this month.": "В этом месяце ничего.",
-  "None. You hold {free} Beans or less.": "Ничего. У вас {free} бобов или меньше.",
+  "None. You hold {free} Bean or less.|None. You hold {free} Beans or less.": {
+    "one": "Ничего. У вас {free} бобов или меньше.",
+    "few": "Ничего. У вас {free} бобов или меньше.",
+    "many": "Ничего. У вас {free} бобов или меньше.",
+    "other": "Ничего. У вас {free} бобов или меньше."
+  },
   "You can only send Beans you hold. You hold none right now.": "Отправить можно только бобы, которые у вас есть. Сейчас у вас их нет.",
   "You can send Beans after your first trade in the Market.": "Отправлять бобы можно после первой сделки на Рынке.",
-  "You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": "У вас больше {n} бобов. Здесь ежемесячная плата забирает большую долю. Бобы нужны, чтобы ими пользоваться.",
+  "You hold more than {n} Bean. The monthly fee takes a bigger share here. Beans are for using.|You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": {
+    "one": "У вас больше {n} бобов. Здесь ежемесячная плата забирает большую долю. Бобы нужны, чтобы ими пользоваться.",
+    "few": "У вас больше {n} бобов. Здесь ежемесячная плата забирает большую долю. Бобы нужны, чтобы ими пользоваться.",
+    "many": "У вас больше {n} бобов. Здесь ежемесячная плата забирает большую долю. Бобы нужны, чтобы ими пользоваться.",
+    "other": "У вас больше {n} бобов. Здесь ежемесячная плата забирает большую долю. Бобы нужны, чтобы ими пользоваться."
+  },
   "Your balance": "Ваш баланс",
   "fee starts": "начало платы",
   "no credit yet": "кредита нет",

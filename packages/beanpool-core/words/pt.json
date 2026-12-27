@@ -4065,10 +4065,16 @@
   "About the Commons ›": "Sobre os Bens comuns ›",
   "Monthly fee": "Taxa mensal",
   "None this month.": "Nada este mês.",
-  "None. You hold {free} Beans or less.": "Nada. Você tem {free} feijões ou menos.",
+  "None. You hold {free} Bean or less.|None. You hold {free} Beans or less.": {
+    "one": "Nada. Você tem {free} feijões ou menos.",
+    "other": "Nada. Você tem {free} feijões ou menos."
+  },
   "You can only send Beans you hold. You hold none right now.": "Você só pode enviar os feijões que tem. Agora não tem nenhum.",
   "You can send Beans after your first trade in the Market.": "Você pode enviar feijões depois da sua primeira troca no Mercado.",
-  "You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": "Você tem mais de {n} feijões. Aqui a taxa mensal leva uma parte maior. Feijões são para usar.",
+  "You hold more than {n} Bean. The monthly fee takes a bigger share here. Beans are for using.|You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": {
+    "one": "Você tem mais de {n} feijões. Aqui a taxa mensal leva uma parte maior. Feijões são para usar.",
+    "other": "Você tem mais de {n} feijões. Aqui a taxa mensal leva uma parte maior. Feijões são para usar."
+  },
   "Your balance": "Seu saldo",
   "fee starts": "começa a taxa",
   "no credit yet": "ainda sem crédito",

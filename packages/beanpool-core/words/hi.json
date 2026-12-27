@@ -4065,10 +4065,16 @@
   "About the Commons ›": "साझा कोष के बारे में ›",
   "Monthly fee": "मासिक शुल्क",
   "None this month.": "इस महीने कुछ नहीं।",
-  "None. You hold {free} Beans or less.": "कुछ नहीं। आपके पास {free} या कम फलियाँ हैं।",
+  "None. You hold {free} Bean or less.|None. You hold {free} Beans or less.": {
+    "one": "कुछ नहीं। आपके पास {free} या कम फलियाँ हैं।",
+    "other": "कुछ नहीं। आपके पास {free} या कम फलियाँ हैं।"
+  },
   "You can only send Beans you hold. You hold none right now.": "आप केवल वही फलियाँ भेज सकते हैं जो आपके पास हैं। अभी आपके पास कोई नहीं है।",
   "You can send Beans after your first trade in the Market.": "बाज़ार में पहले व्यापार के बाद आप फलियाँ भेज सकते हैं।",
-  "You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": "आपके पास {n} से अधिक फलियाँ हैं। यहाँ मासिक शुल्क बड़ा हिस्सा लेता है। फलियाँ इस्तेमाल के लिए हैं।",
+  "You hold more than {n} Bean. The monthly fee takes a bigger share here. Beans are for using.|You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": {
+    "one": "आपके पास {n} से अधिक फलियाँ हैं। यहाँ मासिक शुल्क बड़ा हिस्सा लेता है। फलियाँ इस्तेमाल के लिए हैं।",
+    "other": "आपके पास {n} से अधिक फलियाँ हैं। यहाँ मासिक शुल्क बड़ा हिस्सा लेता है। फलियाँ इस्तेमाल के लिए हैं।"
+  },
   "Your balance": "आपका शेष",
   "fee starts": "शुल्क शुरू",
   "no credit yet": "अभी क्रेडिट नहीं",

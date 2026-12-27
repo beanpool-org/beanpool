@@ -4065,10 +4065,16 @@
   "About the Commons ›": "Ortak Alan hakkında ›",
   "Monthly fee": "Aylık ücret",
   "None this month.": "Bu ay yok.",
-  "None. You hold {free} Beans or less.": "Yok. {free} veya daha az Fasulyeniz var.",
+  "None. You hold {free} Bean or less.|None. You hold {free} Beans or less.": {
+    "one": "Yok. {free} veya daha az Fasulyeniz var.",
+    "other": "Yok. {free} veya daha az Fasulyeniz var."
+  },
   "You can only send Beans you hold. You hold none right now.": "Yalnızca sahip olduğunuz fasulyeleri gönderebilirsiniz. Şu anda hiç yok.",
   "You can send Beans after your first trade in the Market.": "Pazar'daki ilk takasınızdan sonra fasulye gönderebilirsiniz.",
-  "You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": "{n} fasulyeden fazlasına sahipsiniz. Burada aylık ücret daha büyük bir pay alır. Fasulyeler kullanmak içindir.",
+  "You hold more than {n} Bean. The monthly fee takes a bigger share here. Beans are for using.|You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": {
+    "one": "{n} fasulyeden fazlasına sahipsiniz. Burada aylık ücret daha büyük bir pay alır. Fasulyeler kullanmak içindir.",
+    "other": "{n} fasulyeden fazlasına sahipsiniz. Burada aylık ücret daha büyük bir pay alır. Fasulyeler kullanmak içindir."
+  },
   "Your balance": "Bakiyeniz",
   "fee starts": "ücret başlar",
   "no credit yet": "henüz kredi yok",

@@ -627,7 +627,7 @@ const frShown = (key: string): string => {
 };
 
 describe('the Ledger follows a language picked in Settings', () => {
-    const fr = { 'Send Beans': frShown('Send Beans'), 'Resident\u0004trust tier': frShown('Resident\u0004trust tier'), 'None. You hold {free} Beans or less.': frShown('None. You hold {free} Beans or less.') };
+    const fr = { 'Send Beans': frShown('Send Beans'), 'Resident\u0004trust tier': frShown('Resident\u0004trust tier'), 'None. You hold {free} Beans or less.': wordsFor('fr', catalogsFor('fr')).tn(CIRCULATION_FREE_BEANS / 100, 'None. You hold {free} Bean or less.', 'None. You hold {free} Beans or less.', { free: formatHundredths(CIRCULATION_FREE_BEANS, 'fr') }) };
     const MENU = { menuBtn: {}, menuIconWrap: {}, menuIcon: {}, menuText: {}, menuSub: {}, menuChevron: {} };
 
     it('a pick redraws it in the new language: the tier, Send Beans, the Commons line, with nothing by hand', async () => {
@@ -645,12 +645,12 @@ describe('the Ledger follows a language picked in Settings', () => {
         // Both are translated (a French that fell back to the English would prove nothing here).
         expect(fr['Send Beans']).not.toBe('Send Beans');
         expect(fr['Resident\u0004trust tier']).not.toBe('Resident');
-        expect(fr['None. You hold {free} Beans or less.']).not.toBe('None. You hold {free} Beans or less.');
+        expect(fr['None. You hold {free} Beans or less.']).not.toContain('None.');
         expect(text()).toContain(fr['Send Beans']);
         expect(text()).toContain(fr['Resident\u0004trust tier']);
         expect(text()).not.toContain('Send Beans');
         await click(byTestId('ledger-wallet-tab'), 'Wallet');
-        expect(text()).toContain(fr['None. You hold {free} Beans or less.'].replace('{free}', formatHundredths(CIRCULATION_FREE_BEANS, 'fr')));
+        expect(text()).toContain(fr['None. You hold {free} Beans or less.']);
         expect(text()).toContain('Ana');
     });
 });

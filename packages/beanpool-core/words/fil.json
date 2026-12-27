@@ -4065,10 +4065,16 @@
   "About the Commons ›": "Tungkol sa Komun ›",
   "Monthly fee": "Buwanang bayad",
   "None this month.": "Wala ngayong buwan.",
-  "None. You hold {free} Beans or less.": "Wala. {free} munggo o mas mababa ang hawak mo.",
+  "None. You hold {free} Bean or less.|None. You hold {free} Beans or less.": {
+    "one": "Wala. {free} munggo o mas mababa ang hawak mo.",
+    "other": "Wala. {free} munggo o mas mababa ang hawak mo."
+  },
   "You can only send Beans you hold. You hold none right now.": "Munggo na hawak mo lang ang maipapadala mo. Wala kang hawak ngayon.",
   "You can send Beans after your first trade in the Market.": "Makapagpapadala ka ng munggo pagkatapos ng una mong kalakalan sa Merkado.",
-  "You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": "Higit sa {n} munggo ang hawak mo. Mas malaking bahagi ang kinukuha ng buwanang bayad dito. Para gamitin ang munggo.",
+  "You hold more than {n} Bean. The monthly fee takes a bigger share here. Beans are for using.|You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": {
+    "one": "Higit sa {n} munggo ang hawak mo. Mas malaking bahagi ang kinukuha ng buwanang bayad dito. Para gamitin ang munggo.",
+    "other": "Higit sa {n} munggo ang hawak mo. Mas malaking bahagi ang kinukuha ng buwanang bayad dito. Para gamitin ang munggo."
+  },
   "Your balance": "Balanse mo",
   "fee starts": "simula ng bayad",
   "no credit yet": "wala pang credit",

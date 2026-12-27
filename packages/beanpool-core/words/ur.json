@@ -4065,10 +4065,16 @@
   "About the Commons ›": "کامنز کے بارے میں ›",
   "Monthly fee": "ماہانہ فیس",
   "None this month.": "اس مہینے کچھ نہیں۔",
-  "None. You hold {free} Beans or less.": "کچھ نہیں۔ آپ کے پاس {free} یا اس سے کم پھلیاں ہیں۔",
+  "None. You hold {free} Bean or less.|None. You hold {free} Beans or less.": {
+    "one": "کچھ نہیں۔ آپ کے پاس {free} یا اس سے کم پھلیاں ہیں۔",
+    "other": "کچھ نہیں۔ آپ کے پاس {free} یا اس سے کم پھلیاں ہیں۔"
+  },
   "You can only send Beans you hold. You hold none right now.": "آپ صرف وہی پھلیاں بھیج سکتے ہیں جو آپ کے پاس ہیں۔ ابھی آپ کے پاس کوئی نہیں۔",
   "You can send Beans after your first trade in the Market.": "مارکیٹ میں پہلے لین دین کے بعد آپ پھلیاں بھیج سکتے ہیں۔",
-  "You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": "آپ کے پاس {n} سے زیادہ پھلیاں ہیں۔ یہاں ماہانہ فیس بڑا حصہ لیتی ہے۔ پھلیاں استعمال کے لیے ہیں۔",
+  "You hold more than {n} Bean. The monthly fee takes a bigger share here. Beans are for using.|You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": {
+    "one": "آپ کے پاس {n} سے زیادہ پھلیاں ہیں۔ یہاں ماہانہ فیس بڑا حصہ لیتی ہے۔ پھلیاں استعمال کے لیے ہیں۔",
+    "other": "آپ کے پاس {n} سے زیادہ پھلیاں ہیں۔ یہاں ماہانہ فیس بڑا حصہ لیتی ہے۔ پھلیاں استعمال کے لیے ہیں۔"
+  },
   "Your balance": "آپ کا بیلنس",
   "fee starts": "فیس شروع",
   "no credit yet": "ابھی کریڈٹ نہیں",

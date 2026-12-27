@@ -3870,10 +3870,14 @@
   "About the Commons ›": "공유지 안내 ›",
   "Monthly fee": "월 수수료",
   "None this month.": "이번 달은 없어요.",
-  "None. You hold {free} Beans or less.": "없어요. 가진 콩이 {free}개 이하예요.",
+  "None. You hold {free} Bean or less.|None. You hold {free} Beans or less.": {
+    "other": "없어요. 가진 콩이 {free}개 이하예요."
+  },
   "You can only send Beans you hold. You hold none right now.": "가지고 있는 콩만 보낼 수 있어요. 지금은 콩이 없어요.",
   "You can send Beans after your first trade in the Market.": "장터에서 첫 거래를 하면 콩을 보낼 수 있어요.",
-  "You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": "콩을 {n}개 넘게 가지고 있어요. 이 구간은 월 수수료 비율이 더 높아요. 콩은 쓰라고 있는 거예요.",
+  "You hold more than {n} Bean. The monthly fee takes a bigger share here. Beans are for using.|You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": {
+    "other": "콩을 {n}개 넘게 가지고 있어요. 이 구간은 월 수수료 비율이 더 높아요. 콩은 쓰라고 있는 거예요."
+  },
   "Your balance": "내 잔액",
   "fee starts": "수수료 시작",
   "no credit yet": "아직 신용 없음",

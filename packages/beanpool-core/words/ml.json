@@ -4061,10 +4061,16 @@
   "About the Commons ›": "കോമൺസിനെക്കുറിച്ച് ›",
   "Monthly fee": "പ്രതിമാസ ഫീസ്",
   "None this month.": "ഈ മാസം ഒന്നുമില്ല.",
-  "None. You hold {free} Beans or less.": "ഒന്നുമില്ല. നിങ്ങളുടെ പക്കൽ {free} പയറോ അതിൽ കുറവോ ആണ്.",
+  "None. You hold {free} Bean or less.|None. You hold {free} Beans or less.": {
+    "one": "ഒന്നുമില്ല. നിങ്ങളുടെ പക്കൽ {free} പയറോ അതിൽ കുറവോ ആണ്.",
+    "other": "ഒന്നുമില്ല. നിങ്ങളുടെ പക്കൽ {free} പയറോ അതിൽ കുറവോ ആണ്."
+  },
   "You can only send Beans you hold. You hold none right now.": "നിങ്ങളുടെ പക്കലുള്ള പയർ മാത്രമേ അയയ്ക്കാൻ കഴിയൂ. ഇപ്പോൾ ഒന്നുമില്ല.",
   "You can send Beans after your first trade in the Market.": "മാർക്കറ്റിലെ ആദ്യ വ്യാപാരത്തിനു ശേഷം പയർ അയയ്ക്കാം.",
-  "You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": "നിങ്ങളുടെ പക്കൽ {n}-ൽ കൂടുതൽ പയർ ഉണ്ട്. ഇവിടെ പ്രതിമാസ ഫീസ് വലിയ പങ്ക് എടുക്കുന്നു. പയർ ഉപയോഗിക്കാനുള്ളതാണ്.",
+  "You hold more than {n} Bean. The monthly fee takes a bigger share here. Beans are for using.|You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": {
+    "one": "നിങ്ങളുടെ പക്കൽ {n}-ൽ കൂടുതൽ പയർ ഉണ്ട്. ഇവിടെ പ്രതിമാസ ഫീസ് വലിയ പങ്ക് എടുക്കുന്നു. പയർ ഉപയോഗിക്കാനുള്ളതാണ്.",
+    "other": "നിങ്ങളുടെ പക്കൽ {n}-ൽ കൂടുതൽ പയർ ഉണ്ട്. ഇവിടെ പ്രതിമാസ ഫീസ് വലിയ പങ്ക് എടുക്കുന്നു. പയർ ഉപയോഗിക്കാനുള്ളതാണ്."
+  },
   "Your balance": "നിങ്ങളുടെ ബാലൻസ്",
   "fee starts": "ഫീസ് തുടങ്ങുന്നു",
   "no credit yet": "ക്രെഡിറ്റ് ഇല്ല",

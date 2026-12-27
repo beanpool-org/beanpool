@@ -4065,10 +4065,16 @@
   "About the Commons ›": "Kuhusu Mali za Pamoja ›",
   "Monthly fee": "Ada ya kila mwezi",
   "None this month.": "Hakuna mwezi huu.",
-  "None. You hold {free} Beans or less.": "Hakuna. Una Maharagwe {free} au machache zaidi.",
+  "None. You hold {free} Bean or less.|None. You hold {free} Beans or less.": {
+    "one": "Hakuna. Una Maharagwe {free} au machache zaidi.",
+    "other": "Hakuna. Una Maharagwe {free} au machache zaidi."
+  },
   "You can only send Beans you hold. You hold none right now.": "Unaweza tu kutuma maharagwe uliyonayo. Kwa sasa huna.",
   "You can send Beans after your first trade in the Market.": "Unaweza kutuma maharagwe baada ya biashara yako ya kwanza Sokoni.",
-  "You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": "Una zaidi ya maharagwe {n}. Hapa ada ya kila mwezi inachukua sehemu kubwa zaidi. Maharagwe ni ya kutumiwa.",
+  "You hold more than {n} Bean. The monthly fee takes a bigger share here. Beans are for using.|You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": {
+    "one": "Una zaidi ya maharagwe {n}. Hapa ada ya kila mwezi inachukua sehemu kubwa zaidi. Maharagwe ni ya kutumiwa.",
+    "other": "Una zaidi ya maharagwe {n}. Hapa ada ya kila mwezi inachukua sehemu kubwa zaidi. Maharagwe ni ya kutumiwa."
+  },
   "Your balance": "Salio lako",
   "fee starts": "ada inaanza",
   "no credit yet": "bado hakuna mkopo",

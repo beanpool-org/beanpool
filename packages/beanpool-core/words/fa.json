@@ -4065,10 +4065,16 @@
   "About the Commons ›": "دربارهٔ مشاع ›",
   "Monthly fee": "کارمزد ماهانه",
   "None this month.": "این ماه چیزی نیست.",
-  "None. You hold {free} Beans or less.": "هیچ. {free} لوبیا یا کمتر دارید.",
+  "None. You hold {free} Bean or less.|None. You hold {free} Beans or less.": {
+    "one": "هیچ. {free} لوبیا یا کمتر دارید.",
+    "other": "هیچ. {free} لوبیا یا کمتر دارید."
+  },
   "You can only send Beans you hold. You hold none right now.": "فقط می‌توانید لوبیایی را که دارید بفرستید. اکنون هیچ ندارید.",
   "You can send Beans after your first trade in the Market.": "پس از نخستین معاملهٔ خود در بازار می‌توانید لوبیا بفرستید.",
-  "You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": "بیش از {n} لوبیا دارید. اینجا کارمزد ماهانه سهم بزرگ‌تری می‌گیرد. لوبیا برای استفاده است.",
+  "You hold more than {n} Bean. The monthly fee takes a bigger share here. Beans are for using.|You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": {
+    "one": "بیش از {n} لوبیا دارید. اینجا کارمزد ماهانه سهم بزرگ‌تری می‌گیرد. لوبیا برای استفاده است.",
+    "other": "بیش از {n} لوبیا دارید. اینجا کارمزد ماهانه سهم بزرگ‌تری می‌گیرد. لوبیا برای استفاده است."
+  },
   "Your balance": "موجودی شما",
   "fee starts": "شروع کارمزد",
   "no credit yet": "هنوز اعتبار نیست",

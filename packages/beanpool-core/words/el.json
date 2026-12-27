@@ -4065,10 +4065,16 @@
   "About the Commons ›": "Σχετικά με τα Κοινά ›",
   "Monthly fee": "Μηνιαίο τέλος",
   "None this month.": "Τίποτα αυτόν τον μήνα.",
-  "None. You hold {free} Beans or less.": "Τίποτα. Έχετε {free} φασόλια ή λιγότερα.",
+  "None. You hold {free} Bean or less.|None. You hold {free} Beans or less.": {
+    "one": "Τίποτα. Έχετε {free} φασόλια ή λιγότερα.",
+    "other": "Τίποτα. Έχετε {free} φασόλια ή λιγότερα."
+  },
   "You can only send Beans you hold. You hold none right now.": "Μπορείτε να στείλετε μόνο φασόλια που έχετε. Αυτή τη στιγμή δεν έχετε κανένα.",
   "You can send Beans after your first trade in the Market.": "Μπορείτε να στείλετε φασόλια μετά την πρώτη σας συναλλαγή στην Αγορά.",
-  "You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": "Έχετε πάνω από {n} φασόλια. Εδώ το μηνιαίο τέλος παίρνει μεγαλύτερο μερίδιο. Τα φασόλια είναι για να χρησιμοποιούνται.",
+  "You hold more than {n} Bean. The monthly fee takes a bigger share here. Beans are for using.|You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": {
+    "one": "Έχετε πάνω από {n} φασόλια. Εδώ το μηνιαίο τέλος παίρνει μεγαλύτερο μερίδιο. Τα φασόλια είναι για να χρησιμοποιούνται.",
+    "other": "Έχετε πάνω από {n} φασόλια. Εδώ το μηνιαίο τέλος παίρνει μεγαλύτερο μερίδιο. Τα φασόλια είναι για να χρησιμοποιούνται."
+  },
   "Your balance": "Το υπόλοιπό σας",
   "fee starts": "αρχίζει το τέλος",
   "no credit yet": "ακόμα χωρίς πίστωση",

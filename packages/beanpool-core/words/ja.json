@@ -3870,10 +3870,14 @@
   "About the Commons ›": "コモンズについて ›",
   "Monthly fee": "月額手数料",
   "None this month.": "今月はありません。",
-  "None. You hold {free} Beans or less.": "ありません。保有している豆は{free}個以下です。",
+  "None. You hold {free} Bean or less.|None. You hold {free} Beans or less.": {
+    "other": "ありません。保有している豆は{free}個以下です。"
+  },
   "You can only send Beans you hold. You hold none right now.": "送れるのは持っている豆だけです。今は持っていません。",
   "You can send Beans after your first trade in the Market.": "マーケットで最初の取引をすると、豆を送れるようになります。",
-  "You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": "豆を{n}個より多く持っています。この範囲では月額手数料の割合が大きくなります。豆は使うためのものです。",
+  "You hold more than {n} Bean. The monthly fee takes a bigger share here. Beans are for using.|You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": {
+    "other": "豆を{n}個より多く持っています。この範囲では月額手数料の割合が大きくなります。豆は使うためのものです。"
+  },
   "Your balance": "現在の残高",
   "fee starts": "手数料開始",
   "no credit yet": "クレジットなし",

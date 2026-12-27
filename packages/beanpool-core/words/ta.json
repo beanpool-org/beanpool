@@ -4069,8 +4069,14 @@
   "Deal cancelled. The Beans went back to you.": "ஒப்பந்தம் ரத்து செய்யப்பட்டது. பயறுகள் உங்களிடம் திரும்பின.",
   "Deal cancelled. The Beans went back to {name}.": "ஒப்பந்தம் ரத்து செய்யப்பட்டது. பயறுகள் {name} இடம் திரும்பின.",
   "the buyer": "வாங்குபவர்",
-  "None. You hold {free} Beans or less.": "எதுவும் இல்லை. உங்களிடம் {free} அல்லது அதற்கும் குறைவான பயறுகள் உள்ளன.",
-  "You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": "உங்களிடம் {n}-க்கும் அதிகமான பயறுகள் உள்ளன. இங்கே மாதாந்திரக் கட்டணம் பெரிய பங்கை எடுக்கிறது. பயறுகள் பயன்படுத்தவே.",
+  "None. You hold {free} Bean or less.|None. You hold {free} Beans or less.": {
+    "one": "எதுவும் இல்லை. உங்களிடம் {free} அல்லது அதற்கும் குறைவான பயறுகள் உள்ளன.",
+    "other": "எதுவும் இல்லை. உங்களிடம் {free} அல்லது அதற்கும் குறைவான பயறுகள் உள்ளன."
+  },
+  "You hold more than {n} Bean. The monthly fee takes a bigger share here. Beans are for using.|You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": {
+    "one": "உங்களிடம் {n}-க்கும் அதிகமான பயறுகள் உள்ளன. இங்கே மாதாந்திரக் கட்டணம் பெரிய பங்கை எடுக்கிறது. பயறுகள் பயன்படுத்தவே.",
+    "other": "உங்களிடம் {n}-க்கும் அதிகமான பயறுகள் உள்ளன. இங்கே மாதாந்திரக் கட்டணம் பெரிய பங்கை எடுக்கிறது. பயறுகள் பயன்படுத்தவே."
+  },
   "{n} Bean a month, to the Commons|{n} Beans a month, to the Commons": {
     "one": "மாதம் {n} பயறு, பொது நிதிக்கு",
     "other": "மாதம் {n} பயறுகள், பொது நிதிக்கு"

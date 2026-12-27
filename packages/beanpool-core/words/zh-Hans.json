@@ -3870,10 +3870,14 @@
   "About the Commons ›": "关于公共资金池 ›",
   "Monthly fee": "月费",
   "None this month.": "本月没有。",
-  "None. You hold {free} Beans or less.": "没有。你持有的豆子不超过 {free} 颗。",
+  "None. You hold {free} Bean or less.|None. You hold {free} Beans or less.": {
+    "other": "没有。你持有的豆子不超过 {free} 颗。"
+  },
   "You can only send Beans you hold. You hold none right now.": "你只能发送自己持有的豆子。你现在一颗也没有。",
   "You can send Beans after your first trade in the Market.": "在市集完成第一笔交易后，就可以发送豆子。",
-  "You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": "你持有的豆子超过 {n} 颗。超出部分的月费比例更高。豆子是用来花的。",
+  "You hold more than {n} Bean. The monthly fee takes a bigger share here. Beans are for using.|You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": {
+    "other": "你持有的豆子超过 {n} 颗。超出部分的月费比例更高。豆子是用来花的。"
+  },
   "Your balance": "你的余额",
   "fee starts": "开始收费",
   "no credit yet": "暂无信用",

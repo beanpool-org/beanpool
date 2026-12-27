@@ -4064,10 +4064,16 @@
   "About the Commons ›": "À propos des Communs ›",
   "Monthly fee": "Frais mensuels",
   "None this month.": "Rien ce mois-ci.",
-  "None. You hold {free} Beans or less.": "Rien. Vous avez {free} haricots ou moins.",
+  "None. You hold {free} Bean or less.|None. You hold {free} Beans or less.": {
+    "one": "Rien. Vous avez {free} haricots ou moins.",
+    "other": "Rien. Vous avez {free} haricots ou moins."
+  },
   "You can only send Beans you hold. You hold none right now.": "Vous ne pouvez envoyer que les haricots que vous détenez. Vous n'en avez aucun pour l'instant.",
   "You can send Beans after your first trade in the Market.": "Vous pourrez envoyer des haricots après votre premier échange sur le Marché.",
-  "You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": "Vous détenez plus de {n} haricots. Ici, les frais mensuels prennent une plus grande part. Les haricots sont faits pour servir.",
+  "You hold more than {n} Bean. The monthly fee takes a bigger share here. Beans are for using.|You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": {
+    "one": "Vous détenez plus de {n} haricots. Ici, les frais mensuels prennent une plus grande part. Les haricots sont faits pour servir.",
+    "other": "Vous détenez plus de {n} haricots. Ici, les frais mensuels prennent une plus grande part. Les haricots sont faits pour servir."
+  },
   "Your balance": "Votre solde",
   "fee starts": "début des frais",
   "no credit yet": "pas de crédit",

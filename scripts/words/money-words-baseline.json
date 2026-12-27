@@ -11,26 +11,18 @@
         "Credits transacted through community exchange",
         "HOW CREDITS ARE EARNED",
         "Please provide a title, category, and price/credits.",
-        "Receive credits",
-        "Send credits after first trade (needs positive balance)",
         "The **1.5% fee** is only applied when credits are successfully released to the recipient. Trust wallet deposits and cancellations (refunds) are completely fee-exempt.",
         "The {currency} credits are **locked in a Trust Wallet** (they leave the buyer's account but aren't given to the seller yet).",
         "This deal has concluded successfully and credits have been processed on the Ledger.",
         "To return to a **positive balance**, you must offer goods or services to the community. When you earn credits, they will automatically pay down your **negative balance** until you reach **zero**.",
         "Unlike interest which rewards hoarding, circulation fees reward spending. It encourages you to spend your credits on community services!",
         "Votes: {count} (Cost: {n} credits)",
-        "Welcome. From day one you can browse, trade, receive credits and invite others — and your credit line is already open.",
-        "Welcome. From day one you can browse, trade, receive credits and invite others — your first completed trade (or a community vouch) opens your credit line.",
         "{n} credits"
       ],
       "web": [
         "Credits (🫘 Beans)",
         "Credits transacted through community exchange",
         "How Credits Are Earned",
-        "Receive credits",
-        "Send credits after first trade (needs positive balance)",
-        "Welcome. From day one you can browse, trade, receive credits and invite others — and your credit line is already open.",
-        "Welcome. From day one you can browse, trade, receive credits and invite others — your first completed trade (or a community vouch) opens your credit line.",
         "{n} credits"
       ]
     },
@@ -163,7 +155,6 @@
         "This will permanently delete your profile, listings, and data at {here}. Your Bean balance there will be settled with its Commons Pool. This CANNOT be undone.",
         "This will permanently delete your profile, listings, and data from the community node and wipe this phone. Your Bean balance will be settled with the Commons Pool. This CANNOT be undone, even with your 12-word phrase.",
         "This will permanently delete your profile, listings, and data from the community node and wipe this phone. Your Bean balance will be settled with the Commons Pool. This CANNOT be undone.",
-        "per month → commons pool",
         "{amount} 🫘 moved from {name} into the shared Commons pool.",
         "{label} If an inactive account is pruned with a negative balance, the Commons Pool pays off their outstanding debt to maintain zero-sum equilibrium.",
         "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons Pool to recycle the dormant value.",
@@ -211,7 +202,6 @@
         "🎉 This project reached its funding goal! Pledged funds are held securely in the project's account."
       ],
       "web": [
-        "Goes to the Commons each month: about {rate}% of your balance. It funds community projects.",
         "passed queued for funds",
         "🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account.",
         "🎉 This project reached its funding goal! Pledged funds are held securely in the project's account."
@@ -249,8 +239,6 @@
         "Warning: Operator eats last. This project is currently in deficit with {amount} beans. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.",
         "Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.",
         "Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.",
-        "You can only send beans you currently hold — direct sends require a positive balance.",
-        "beans of value to trade",
         "e.g. Grant 200 beans to the Tool Library",
         "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.",
         "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.",
@@ -281,11 +269,9 @@
         "We owe them {n} beans of work",
         "Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.",
         "Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.",
-        "beans of value to trade",
         "e.g. Grant 200 beans to the Tool Library",
         "{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.",
-        "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.",
-        "🔒 You can only send beans you currently hold — direct sends require a positive balance."
+        "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}."
       ],
       "core": [
         "Broad beans",
@@ -334,7 +320,6 @@
         "Adds the known floor: {amount} Beans",
         "Budget set to {level} Beans.",
         "Made @{callsign} a voucher with a budget of {amount} Beans.",
-        "Nothing goes to the Commons while you hold {free} Beans or less.",
         "Raised the known floor for @{name} to {amount} Beans.",
         "Raised vouch for @{name} to {total} Beans.",
         "They get a budget of {amount} Beans to vouch for the people they invite, up to 100 each, from the day they join.",
@@ -348,7 +333,6 @@
       ],
       "web": [
         "Adds the known floor: {floor} Beans ›",
-        "Nothing goes to the Commons while you hold {free} Beans or less.",
         "Raised the known floor for @{name} to {amount} Beans.",
         "Raised vouch for @{name} to {total} Beans.",
         "Vouched {amount} Beans for @{name}.",

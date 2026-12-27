@@ -4065,10 +4065,16 @@
   "About the Commons ›": "Sui Beni comuni ›",
   "Monthly fee": "Commissione mensile",
   "None this month.": "Niente questo mese.",
-  "None. You hold {free} Beans or less.": "Niente. Hai {free} fagioli o meno.",
+  "None. You hold {free} Bean or less.|None. You hold {free} Beans or less.": {
+    "one": "Niente. Hai {free} fagioli o meno.",
+    "other": "Niente. Hai {free} fagioli o meno."
+  },
   "You can only send Beans you hold. You hold none right now.": "Puoi inviare solo i fagioli che hai. Ora non ne hai.",
   "You can send Beans after your first trade in the Market.": "Potrai inviare fagioli dopo il tuo primo scambio nel Mercato.",
-  "You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": "Hai più di {n} fagioli. Qui la commissione mensile prende una quota maggiore. I fagioli sono fatti per essere usati.",
+  "You hold more than {n} Bean. The monthly fee takes a bigger share here. Beans are for using.|You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": {
+    "one": "Hai più di {n} fagioli. Qui la commissione mensile prende una quota maggiore. I fagioli sono fatti per essere usati.",
+    "other": "Hai più di {n} fagioli. Qui la commissione mensile prende una quota maggiore. I fagioli sono fatti per essere usati."
+  },
   "Your balance": "Il tuo saldo",
   "fee starts": "inizia la quota",
   "no credit yet": "ancora niente credito",

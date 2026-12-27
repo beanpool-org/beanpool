@@ -4837,10 +4837,24 @@
   "About the Commons ›": "عن المشاع ›",
   "Monthly fee": "الرسوم الشهرية",
   "None this month.": "لا شيء هذا الشهر.",
-  "None. You hold {free} Beans or less.": "لا شيء. لديك {free} فاصوليا أو أقل.",
+  "None. You hold {free} Bean or less.|None. You hold {free} Beans or less.": {
+    "zero": "لا شيء. لديك {free} فاصوليا أو أقل.",
+    "one": "لا شيء. لديك {free} فاصوليا أو أقل.",
+    "two": "لا شيء. لديك {free} فاصوليا أو أقل.",
+    "few": "لا شيء. لديك {free} فاصوليا أو أقل.",
+    "many": "لا شيء. لديك {free} فاصوليا أو أقل.",
+    "other": "لا شيء. لديك {free} فاصوليا أو أقل."
+  },
   "You can only send Beans you hold. You hold none right now.": "يمكنك فقط إرسال فاصوليا تملكها. ليس لديك أي منها الآن.",
   "You can send Beans after your first trade in the Market.": "يمكنك إرسال فاصوليا بعد صفقتك الأولى في السوق.",
-  "You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": "لديك أكثر من {n} فاصوليا. هنا تأخذ الرسوم الشهرية حصة أكبر. الفاصوليا للاستعمال.",
+  "You hold more than {n} Bean. The monthly fee takes a bigger share here. Beans are for using.|You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.": {
+    "zero": "لديك أكثر من {n} فاصوليا. هنا تأخذ الرسوم الشهرية حصة أكبر. الفاصوليا للاستعمال.",
+    "one": "لديك أكثر من {n} فاصوليا. هنا تأخذ الرسوم الشهرية حصة أكبر. الفاصوليا للاستعمال.",
+    "two": "لديك أكثر من {n} فاصوليا. هنا تأخذ الرسوم الشهرية حصة أكبر. الفاصوليا للاستعمال.",
+    "few": "لديك أكثر من {n} فاصوليا. هنا تأخذ الرسوم الشهرية حصة أكبر. الفاصوليا للاستعمال.",
+    "many": "لديك أكثر من {n} فاصوليا. هنا تأخذ الرسوم الشهرية حصة أكبر. الفاصوليا للاستعمال.",
+    "other": "لديك أكثر من {n} فاصوليا. هنا تأخذ الرسوم الشهرية حصة أكبر. الفاصوليا للاستعمال."
+  },
   "Your balance": "رصيدك",
   "fee starts": "تبدأ الرسوم",
   "no credit yet": "لا ائتمان بعد",

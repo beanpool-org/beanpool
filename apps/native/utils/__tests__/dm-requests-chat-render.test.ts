@@ -387,7 +387,7 @@ describe('a request waiting for this member, on the phone', () => {
         await tap('Submit report');
         expect(callsOf('reportDmLine')).toBe(0);
         expect(blocks.made).toEqual(['kofi-key']);
-        expect(blocks.reports).toEqual([[ME.publicKey, 'Spam or scam']]);
+        expect(blocks.reports).toEqual([[ME.publicKey, 'Spam or scam', undefined, 'Kofi']]);
         expect(alerts.said).toContain('That message was deleted, so your report of them goes without its words. They are blocked.');
     });
 
@@ -414,7 +414,7 @@ describe('a request waiting for this member, on the phone', () => {
             await reportWith([lapsed, { id: 'k1', senderId: 'kofi-key', authorPubkey: 'kofi-key', type: 'removed', text: 'This message was deleted', metadata: { removed: true }, rawTimestamp: iso(now - 60_000), timestamp: '' }]);
             expect(callsOf('reportDmLine')).toBe(0);
             expect(blocks.made).toEqual(['kofi-key']);
-            expect(blocks.reports).toEqual([[ME.publicKey, 'Spam or scam']]);
+            expect(blocks.reports).toEqual([[ME.publicKey, 'Spam or scam', undefined, 'Kofi']]);
             expect(alerts.said).toContain('That message was deleted, so your report of them goes without its words. They are blocked.');
         });
     });

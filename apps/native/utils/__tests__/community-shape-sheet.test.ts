@@ -157,7 +157,7 @@ describe('CommunityShapeSheet and Home summary (S5)', () => {
             theme.dark = dark;
             await render(createElement(CommunityShapeSheet, { features: FULL_FEATURES, visible: true, onClose: vi.fn(), forOwners: { core: { locked: true, at: '2026-11-03T10:00:00.000Z' } } }));
             // The sheet lists everyday settings too, so it is not itself called "Core settings"; only the lock line is, and it says what it covers.
-            expect(host.querySelector('[data-testid="community-shape-sheet"] [role="heading"]')?.textContent).toBe('🧭 How this community works');
+            expect(host.querySelector('[data-testid="community-shape-sheet"] [role="heading"]')?.textContent).toBe('📜 How this community works');
             expect(host.querySelector('[data-testid="community-shape-lock-line"]')?.textContent).toBe(`🔒 ${CORE} locked since 3 Nov. An owner unlocks one to change it, and every owner is told.`);
             expect(sheetText()).toContain('any member can invite someone');
             expect(sheetText()).toContain('Beans: on');
@@ -180,7 +180,7 @@ describe('CommunityShapeSheet and Home summary (S5)', () => {
         it('the node said nothing of the lock: no lock line, but still the footer', async () => {
             await render(createElement(CommunityShapeSheet, { features: FULL_FEATURES, visible: true, onClose: vi.fn(), forOwners: { core: null } }));
             expect(host.querySelector('[data-testid="community-shape-lock-line"]')).toBeNull();
-            expect(sheetText()).toContain('🧭 How this community works');
+            expect(sheetText()).toContain('📜 How this community works');
             expect(sheetText()).toContain(FOOTER);
         });
 

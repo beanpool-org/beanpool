@@ -51,7 +51,6 @@ import { OtherCommunityNotices } from '../../components/OtherCommunityNotices';
 import { CHAT_LIST_PANES, chatListFiltersOn, chatListKeeps, chatListMatches, chatSides, chatSideShown, formatHundredths, homeTail, requestsRowCount, t, tn, word, type ChatSide, type WordKey } from '@beanpool/core';
 import { ListPhoto } from '../../components/ListPhoto';
 import { ChatFrameSwitch } from '../../components/ChatFrameSwitch';
-import { unbreakable } from '../../utils/unbreakable';
 import { OUTSIDE_CHATS_UPDATED, outsideContext, syncHeldMailNow, syncOutsideMailNow } from '../../utils/outside-chat-live';
 import { chatsShown } from '../../utils/outside-mail';
 import type { OutsideChat } from '../../utils/outside-chat-store';
@@ -61,6 +60,7 @@ import { ForumPane } from '../../components/forum/ForumPane';
 import { ContactsInfoSheet } from '../../components/ContactsInfoSheet';
 import { useContactsRecord } from '../../utils/use-contacts';
 import { backLineSeen, contactsHintStoreKey } from '../../utils/contacts-store';
+import { SWITCH_LABEL_MIN_SCALE, switchLines } from '../../utils/switch-label';
 
 /** Talk's three panes: word() keys, shown through t() where the switch is drawn. */
 const TALK_PANES: ReadonlyArray<{ id: TalkView; label: WordKey }> = [
@@ -408,6 +408,7 @@ export default function ChatsScreen() {
         safeArea: { flex: 1, backgroundColor: colors.surface.page },
         talkBar: {
             flexDirection: 'row',
+            flexWrap: 'wrap',
             marginHorizontal: 16,
             // The gap above comes from PageTitle (or a spacer while it is folded away).
             backgroundColor: colors.surface.subtle,
@@ -415,8 +416,10 @@ export default function ChatsScreen() {
             padding: 3,
             gap: 3,
         },
+        // As wide as its name, sharing the spare room: a long one moves to a second line rather than being cut.
         talkTab: {
-            flex: 1,
+            flexGrow: 1,
+            flexShrink: 1,
             alignItems: 'center',
             justifyContent: 'center',
             minHeight: 44,
@@ -432,7 +435,7 @@ export default function ChatsScreen() {
             shadowOffset: { width: 0, height: 1 },
             elevation: 2,
         },
-        talkTabText: { fontSize: 13, fontWeight: '600', color: colors.text.secondary },
+        talkTabText: { textAlign: 'center', fontSize: 13, fontWeight: '600', color: colors.text.secondary },
         talkTabBadge: {
             position: 'absolute', top: -4, right: -2, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 5,
             backgroundColor: colors.accent.fill, alignItems: 'center', justifyContent: 'center',
@@ -980,11 +983,10 @@ export default function ChatsScreen() {
                         accessibilityState={{ selected: active }}
                         accessibilityLabel={count ? tn(count, '{label}, {n} unread', '{label}, {n} unread', { label }) : label}
                     >
-                        {/* A third of the bar each: a longer name in another language shrinks to fit rather than being cut. Drawn
-                            with no-break spaces (utils/unbreakable.ts): Filipino's "Mga Mensahe" or Vietnamese's "Tin nhắn" is never
-                            broken at its space, its first word alone on the line and the rest cut. */}
-                        <Text style={[styles.talkTabText, active && styles.talkTabTextActive]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
-                            {unbreakable(label)}
+                        {/* A name too long to sit beside the others takes a second line of the bar; only a name wider than the
+                            whole bar wraps itself or shrinks, 15 % at most (utils/switch-label.ts). */}
+                        <Text style={[styles.talkTabText, active && styles.talkTabTextActive]} numberOfLines={switchLines(label)} adjustsFontSizeToFit minimumFontScale={SWITCH_LABEL_MIN_SCALE}>
+                            {label}
                         </Text>
                         {/* On the tab's corner, not beside the label: at 320dp and 1.3x text a badge in the row
                             squeezed "Groups" to "Grou…". */}

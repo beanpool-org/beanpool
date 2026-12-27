@@ -10,6 +10,8 @@
  *      a direct line, each first for the sender and for the other member
  *   3. a line the node withholds from someone who blocked its sender (engine/withheld-lines.ts) counts in the sender's own
  *      list, as it does in the order the node gives them, and not in the blocker's
+ *   4. where the newest line is a deal's, the list carries its figure and the two sides (lastSysData), so a free deal's row
+ *      says no Beans moved; a chat whose newest line is no deal's carries none, a withheld line's included
  *
  * Run: ENABLE_PEER_CONNECTORS=true BEANPOOL_DATA_DIR=$(mktemp -d) pnpm exec tsx src/test-chat-list-time.ts
  */
@@ -18,7 +20,7 @@ delete process.env.CF_RECORD_NAME;
 
 import crypto from 'node:crypto';
 import { initTls } from './services/tls.js';
-import { initStateEngine, createGroup, joinGroup, createConversation } from './state-engine.js';
+import { initStateEngine, createGroup, joinGroup, createConversation, injectSystemMessage } from './state-engine.js';
 import { startHttpsServer } from './https-server.js';
 import { db } from './db/db.js';
 import { lockedDm } from './dm-test-payload.js';
@@ -165,6 +167,23 @@ async function main() {
         const benDm = benList.find((c) => c.id === dm.id);
         assert(!benDm || benDm.lastMessageAt === benBefore, `Ben's list shows nothing of it (${benDm?.lastMessageAt} vs ${benBefore})`);
         assert(drawn(benList)[0] === group.id, `Ben's first chat is the group, his own newest line (${drawn(benList).map((id) => id.slice(0, 8)).join(', ')})`);
+    }
+
+    // ── 4. a deal's newest line carries its figure ──
+    console.log('── 4. a deal line\'s figure ──');
+    {
+        assert((await listOf(ana)).every((c) => !('lastSysData' in c)), 'no chat whose newest line is no deal\'s carries lastSysData');
+        const dee = keypair();
+        seedMember(dee.pub, 'Dee');
+        const deal = createConversation('dm', [cy.pub, dee.pub], cy.pub)!;
+        for (const [type, amount_c] of [['ESCROW_FUNDED', 0], ['ESCROW_CANCELLED', 0], ['ESCROW_FUNDED', 250]] as const) {
+            await sleep(5);
+            injectSystemMessage('a-post', type, { amount_c, buyerPubkey: cy.pub, sellerPubkey: dee.pub, postId: 'a-post' }, cy.pub, dee.pub);
+            const row = (await listOf(dee)).find((c) => c.id === deal.id);
+            assert(row?.lastSysType === type && row?.lastSysData?.amount_c === amount_c && row?.lastSysData?.sellerPubkey === dee.pub && row?.lastSysData?.buyerPubkey === cy.pub,
+                `${type} of ${amount_c}: the list carries the figure and both sides (${JSON.stringify(row?.lastSysData)})`);
+            assert(!('postId' in (row?.lastSysData ?? {})), 'and nothing else of the line\'s data');
+        }
     }
 
     console.log(`\n${passed}/${run} tests passed.`);

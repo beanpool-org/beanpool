@@ -335,6 +335,7 @@ interface ListedConversation {
     lastMessageAt?: string | null;
     lastMsgType?: string | null;
     lastSysType?: string | null;
+    lastSysData?: Record<string, unknown>;
 }
 
 /**
@@ -373,7 +374,7 @@ export function listWithOwnWithheld<T extends ListedConversation>(viewer: string
         const real = realLastLines.get(c.id) ?? null;
         const own = lastOwn.get(c.id);
         // The time the apps order the list by (lastMessageAt) is the line this order counts: their own withheld one when newer.
-        if (own && (!real || own.at > real)) return { c: { ...c, lastMsgType: own.type, lastSysType: null, lastMessageAt: own.at } as T, at: own.at as string | null, place };
+        if (own && (!real || own.at > real)) return { c: { ...c, lastMsgType: own.type, lastSysType: null, lastSysData: undefined, lastMessageAt: own.at } as T, at: own.at as string | null, place };
         return { c, at: real, place };
     });
     // As the engine orders them: by the last line, newest first, then those with none, newest first; ties keep their place.

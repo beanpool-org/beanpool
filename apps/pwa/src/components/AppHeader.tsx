@@ -25,8 +25,10 @@ import { useWideScreen } from '../lib/useWideScreen';
  */
 export function MobileHeader({
     activeTab, showSettings, title, isGuest, identityPubkey, communityStatus, onTitleClick,
-    settingsSeen, setShowSettings, onOpenProfile, onNavigate,
+    settingsSeen, setShowSettings, onOpenProfile, onNavigate, hidden = false,
 }: {
+    /** A chat is the whole screen: the row is not drawn, and stays mounted so its bell and chip keep what they hold. */
+    hidden?: boolean;
     activeTab: string;
     /** Settings is drawn over the tab (the map's row is then an ordinary one, with Settings' tab's name). */
     showSettings: boolean;
@@ -51,7 +53,7 @@ export function MobileHeader({
     const overMap = activeTab === 'map' && !showSettings;
     return (
         <header ref={headerRef} className="relative shadow-md md:hidden" style={{
-            display: 'flex',
+            display: hidden ? 'none' : 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
             padding: '0.3rem 0.75rem',

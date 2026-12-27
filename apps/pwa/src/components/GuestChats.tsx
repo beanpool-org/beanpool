@@ -6,7 +6,7 @@
  * chat keeps what was here and says why, with no box to write in. Also the convenor's side: the group's guests and Add
  * someone from another community (GroupGuestsPanel).
  */
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import {
     GUEST_CHAT_WORDS, GUEST_LINE_TEXT_MAX, addressCardFromText, guestAccess, guestChatAuthorName, guestClosedWords, guestNameLine, guestViewerOf, rowTime, t,
     type GuestChat, type GuestLineState,
@@ -19,6 +19,11 @@ import {
     syncGuestMailNow, type GroupGuest,
 } from '../lib/guest-chat-live';
 import { ChatConfirmDialog } from './ChatConfirmDialog';
+import { draftKey, draftSent, useKeptDraft } from '../lib/chat-drafts';
+import { chatDayStarts } from '../lib/chat-days';
+import { useOverChat } from '../lib/chat-back';
+import { ChatDayPill } from './ChatLineTimes';
+import { chatTopRow } from './chat-top-row';
 
 const W = GUEST_CHAT_WORDS;
 const POLL_MS = 15_000;
@@ -118,6 +123,10 @@ export function GuestChatThread({ chatId, onBack }: { chatId: string; onBack: ()
     // The names in the chat show on one line until tapped, as on the phone (emulator walk 17 Nov: two guests' names wrapped
     // to five lines at 320 dp).
     const [namesOpen, setNamesOpen] = useState(false);
+    // Words left unsent wait in the box while the page is open, as in every other chat (lib/chat-drafts.ts): Back keeps them.
+    const boxKey = draftKey(me, 'guest', chatId);
+    useKeptDraft(boxKey, text, setText);
+    useOverChat(askLeave, () => setAskLeave(false));
     const alive = useRef(true);
     // The end of the page: the chat opens there, at its newest line with the box, or why it closed, under it (deciding review
     // of #3285: the page never scrolled, so in a long chat why it closed sat under every line, out of view). The phone's list
@@ -143,11 +152,13 @@ export function GuestChatThread({ chatId, onBack }: { chatId: string; onBack: ()
     const send = async () => {
         const words = text.trim();
         if (!words || busy || !chat) return;
+        // This chat's key, taken now: the member may have left it when the answer lands.
+        const sentFrom = boxKey;
         setBusy(true);
         setNote(null);
         try {
             const kept = await sendGuestLineNow(chat.id, words);
-            if (kept) setText((now) => (now.trim() === words ? '' : now));
+            if (kept) { draftSent(sentFrom, words); setText((now) => (now.trim() === words ? '' : now)); }
         } catch (e) {
             setNote(outsideErrorWords(e));
         } finally {
@@ -194,6 +205,8 @@ export function GuestChatThread({ chatId, onBack }: { chatId: string; onBack: ()
     const lineCount = chat?.lines.length ?? 0;
     useEffect(() => { endRef.current?.scrollIntoView?.({ block: 'end' }); }, [lineCount, closed]);
 
+    const dayStarts = chatDayStarts((chat?.lines ?? []).map((l) => ({ id: l.id, at: l.at })));
+
     if (chat === undefined) return <div data-testid="guest-chat" />;
     const viewer = chat ? guestViewerOf(chat) : null;
     const canWrite = !!chat && chat.state === 'in' && viewer !== null && guestAccess(viewer, 'chat') === 'shown';
@@ -205,8 +218,9 @@ export function GuestChatThread({ chatId, onBack }: { chatId: string; onBack: ()
 
     return (
         <div data-testid="guest-chat" className="p-4 max-w-3xl mx-auto w-full" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            <div>
-                <button type="button" onClick={onBack} style={{ ...button, flex: '0 0 auto', background: 'none', border: 'none', paddingLeft: 0 }}>
+            {/* Stays at the top as the chat scrolls: below 768 px there is no tab bar to leave by (slice CH3). */}
+            <div data-testid="chat-top-row" style={chatTopRow}>
+                <button type="button" data-testid="chat-back" onClick={onBack} style={{ ...button, flex: '0 0 auto', background: 'none', border: 'none', paddingLeft: 0, minHeight: '44px', minWidth: '44px' }}>
                     <span aria-hidden="true">‹ </span>{t('Back to chats')}
                 </button>
             </div>
@@ -260,7 +274,9 @@ export function GuestChatThread({ chatId, onBack }: { chatId: string; onBack: ()
                                     const who = mine ? null : guestChatAuthorName(chat, l.author);
                                     const showWho = !mine && chat.lines[i - 1]?.author !== l.author;
                                     return (
-                                        <div key={l.id} style={{ alignSelf: mine ? 'flex-end' : 'flex-start', maxWidth: '85%' }}>
+                                        <Fragment key={l.id}>
+                                        {dayStarts.has(l.id) && <ChatDayPill label={dayStarts.get(l.id)!} />}
+                                        <div style={{ alignSelf: mine ? 'flex-end' : 'flex-start', maxWidth: '85%' }}>
                                             {showWho && <span data-testid="guest-line-author" style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-secondary)', margin: '0.3rem 0 0.1rem', ...wrap }}>{who}</span>}
                                             <div data-testid={mine ? 'guest-line-mine' : 'guest-line-theirs'} style={{
                                                 padding: '0.5rem 0.75rem', borderRadius: '14px',
@@ -272,6 +288,7 @@ export function GuestChatThread({ chatId, onBack }: { chatId: string; onBack: ()
                                                 {mine && l.state === 'failed' && l.note && <span style={{ display: 'block', fontSize: '0.75rem', opacity: 0.9, ...wrap }}>{l.note}</span>}
                                             </div>
                                         </div>
+                                        </Fragment>
                                     );
                                 })}
                             </div>

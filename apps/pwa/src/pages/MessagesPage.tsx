@@ -2125,7 +2125,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         }
         return {
             author: membersByPublicKey.get(parent.authorPubkey)?.callsign
-                || (parent.authorPubkey === identity.publicKey ? t('You') : parent.authorPubkey.substring(0, 8)),
+                || (parent.authorPubkey === identity.publicKey ? t('You') : t('A member')),
             // A voice line's words are empty: it quotes as what it is (V4), as the phone's quote does.
             text: parent.type === 'image' ? t('🔒 Photo') : parent.type === 'voice' ? t(VOICE_WORDS.line) : decryptMessage(parent),
             note: chatLineWords(dmLineMarkText(view?.mark)) ?? null,
@@ -2187,7 +2187,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         if (conv.peerCallsign) return conv.peerCallsign;
         const otherPubkey = conv.participants.find(p => p !== identity.publicKey) || '';
         const member = membersByPublicKey.get(otherPubkey);
-        return member?.callsign || otherPubkey.substring(0, 12) + '…';
+        return member?.callsign || t('A member');
     }
 
     /** A group chat's face, as the phone's rows and header draw it: the group's picture, else its category's emblem. */
@@ -2325,12 +2325,12 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
             if (!peer || blocked.has(peer) || seen.has(peer)) return [];
             seen.add(peer);
             const held = membersByPublicKey.get(peer);
-            return [{ publicKey: peer, callsign: c.peerCallsign || held?.callsign || peer.slice(0, 8), avatarUrl: c.peerAvatar ?? held?.avatarUrl ?? null }];
+            return [{ publicKey: peer, callsign: c.peerCallsign || held?.callsign || t('A member'), avatarUrl: c.peerAvatar ?? held?.avatarUrl ?? null }];
         });
         // Friends not already offered above, so each person shows once.
         const friendsToPick = pickerFriends === null || pickerFriends === 'failed' ? []
             : pickerFriends.filter(f => f.publicKey && f.publicKey !== identity.publicKey && !blocked.has(f.publicKey) && !seen.has(f.publicKey))
-                .map(f => ({ publicKey: f.publicKey, callsign: f.callsign || f.publicKey.slice(0, 8), avatarUrl: f.avatarUrl ?? null }));
+                .map(f => ({ publicKey: f.publicKey, callsign: f.callsign || t('A member'), avatarUrl: f.avatarUrl ?? null }));
         const typed = pickerQuery.trim();
         const found = (pickerSearch.found || []).filter(m => m.publicKey !== identity.publicKey && !blocked.has(m.publicKey));
         const pick = (p: { publicKey: string; callsign: string; avatarUrl?: string | null }) => (
@@ -3103,7 +3103,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                     <div data-testid="group-line-author" style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginBottom: '0.15rem' }}>
                                         {groupLine
                                             ? <>{chatAuthorWords(groupLine.name)}{groupLine.nameHint && <span> · {chatLineWords(groupLine.nameHint)}</span>}</>
-                                            : (membersByPublicKey.get(msg.authorPubkey)?.callsign || msg.authorPubkey.substring(0, 8))}
+                                            : (membersByPublicKey.get(msg.authorPubkey)?.callsign || t('A member'))}
                                     </div>
                                 )}
                                 {showEmojiPicker && (
@@ -3561,7 +3561,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                             userSelect: 'none',
                                         }}
                                         aria-label={t('Reactions: {emojis}. Total: {total}', { emojis: uniqueEmojis.join(' '), total: totalReactionsCount })}
-                                        title={reactions.map((r: any) => t('{name}: {emoji}', { name: r.author === identity.publicKey ? t('You') : (membersByPublicKey.get(r.author)?.callsign || r.author.slice(0, 8)), emoji: r.emoji })).join('\n')}
+                                        title={reactions.map((r: any) => t('{name}: {emoji}', { name: r.author === identity.publicKey ? t('You') : (membersByPublicKey.get(r.author)?.callsign || t('A member')), emoji: r.emoji })).join('\n')}
                                     >
                                         <span>{uniqueEmojis.join(' ')}</span>
                                         {totalReactionsCount > 1 && (

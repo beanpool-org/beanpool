@@ -570,7 +570,7 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
             const partnerPubkey = isBuyer ? item.sellerPublicKey : item.buyerPublicKey;
             // No card held for the partner yet (a community that says `membersOnDemand`): the key's first 8 characters,
             // never a blank after "From " (DESIGN-global-members-by-area §2.4).
-            const partnerCallsign = (isBuyer ? item.sellerCallsign : item.buyerCallsign) || (partnerPubkey || '').slice(0, 8);
+            const partnerCallsign = (isBuyer ? item.sellerCallsign : item.buyerCallsign) || t('A member');
             const partnerAvatar = isBuyer ? item.sellerAvatar : item.buyerAvatar;
             const notSeenText = !preview && dealsTab === 'pending' && !standing ? notSeenWords(notSeenOfDeal({
                 asked: step.state === 'asked',

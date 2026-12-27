@@ -17,7 +17,7 @@
  * What is truly gone, said as it is: the links confirmed by hand and the notes, unless the old words turn up.
  */
 import {
-    CONTACTS_LIMITS, cleanContactName, mergeContactsLists, newContactId, openContactsCopy, readContactsCopy, readContactsList,
+    CONTACTS_LIMITS, cleanContactName, mergeContactsLists, newContactId, openContactsCopy, readContactsCopy, readContactsList, t,
     type ContactsCopyWire, type ContactsList, type FormerOutcome,
 } from '@beanpool/core';
 import { bytesToHex } from '@noble/hashes/utils.js';
@@ -227,7 +227,7 @@ export function withPeopleAdded(list: ContactsList, people: readonly BeanPoolPer
     const contacts = add.map((p) => {
         // Core cuts a link's callsign to its limit by characters (contacts-list.ts readLink), never by halves of one.
         const callsign = cleanContactName(p.callsign);
-        return { id: newId(), name: callsign || `@${p.key.slice(0, 8)}`, phones: [], emails: [], note: '', links: [{ key: p.key, community, callsign, how: 'hand' as const, at }], invite: null, clock: 0 };
+        return { id: newId(), name: callsign || t('A member'), phones: [], emails: [], note: '', links: [{ key: p.key, community, callsign, how: 'hand' as const, at }], invite: null, clock: 0 };
     });
     return mergeContactsLists(list, { v: list.v, contacts, removed: [] });
 }

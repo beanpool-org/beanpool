@@ -210,7 +210,8 @@ export function ListingReachField({
                 <View style={styles.peerRow}>
                     {peerList.map((p, index) => {
                         const on = reachPeers.includes(p.peerId);
-                        const peerLabel = p.callsign || (p.peerId ? t('Peer {id}', { id: p.peerId.slice(-8) }) : t('Peer'));
+                        // With no name: its place in the list, which tells two apart; never a bit of its key.
+                        const peerLabel = p.callsign || t('Peer {id}', { id: index + 1 });
                         return (
                             <Pressable
                                 key={p.peerId || index}

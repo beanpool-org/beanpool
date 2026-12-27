@@ -838,7 +838,7 @@ export function EventDetail({ post, identity, distanceKm, onShowOnMap, onOpenPro
     }, [offerFor, p.myRsvp, reminderChoice.known, hasLineWords, notify.offer]);
     const going = (p.eventRsvps ?? []).filter(r => r.status === 'going');
     const interested = (p.eventRsvps ?? []).filter(r => r.status === 'interested');
-    const hostName = p.authorCallsign || p.authorPublicKey.slice(0, 8);
+    const hostName = p.authorCallsign || t('A member');
     // The host's box (components/AuthorCard.tsx, the box a listing's "Posted by" is): their ratings. A member's copy has no host to show.
     const hostRatings = useMemberRatings(copy ? null : p.authorPublicKey);
     const openMembership = (useCommunityInfo()?.features as { openMembership?: boolean } | undefined)?.openMembership === true;
@@ -1147,7 +1147,7 @@ export function EventDetail({ post, identity, distanceKm, onShowOnMap, onOpenPro
                                 {[...going, ...interested].map(r => (
                                     <li key={r.memberPubkey} className="flex items-center justify-between gap-2 min-w-0 text-sm">
                                         <span className="flex-1 min-w-0 truncate font-semibold text-nature-900 dark:text-white">
-                                            {r.memberCallsign || r.memberPubkey.slice(0, 8)}
+                                            {r.memberCallsign || t('A member')}
                                         </span>
                                         {hostLetsIn && r.status === 'going' && open ? (
                                             <button

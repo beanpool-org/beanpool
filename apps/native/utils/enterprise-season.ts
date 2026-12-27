@@ -100,8 +100,8 @@ export function seasonBanner(detail: any, now: number = Date.now()): SeasonBanne
         const graceEnded = !isNaN(endsMs) && now >= endsMs;
         const by = detail.windUpInitiatedBy as string | null | undefined;
         const initiator = Array.isArray(detail.keepers) ? detail.keepers.find((k: any) => keeperKey(k) === by) : undefined;
-        // A member's name as they wrote it, or the start of their key (no words in it).
-        const initiatorName = initiator?.callsign || (by ? `${by.slice(0, 8)}…` : null);
+        // A member's name as they wrote it; with none known, the sentence says their role.
+        const initiatorName = initiator?.callsign || null;
         return {
             kind: 'winding_up',
             label: t('Winding Up'),

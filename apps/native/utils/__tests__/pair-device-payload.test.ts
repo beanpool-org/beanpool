@@ -73,8 +73,8 @@ describe("the sheet's Account row", () => {
         expect(pairingAccountLabel(account(''), 'Alice')).toBe('Alice');
     });
 
-    it('no name known: the key\'s short form, as the members list shows a member with no name; never blank', () => {
-        expect(pairingAccountLabel(account(''), null)).toBe(PUB.slice(0, 8));
+    it('no name known: "Unknown", over the row that shows the key; never blank, and never a bit of the key as the name', () => {
+        expect(pairingAccountLabel(account(''), null)).toBe('Unknown');
     });
 });
 

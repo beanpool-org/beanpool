@@ -528,7 +528,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
     const showBlockedList = async (pubkeys: string[]) => {
         const shown = ++blockedShown.current;
         const items = await Promise.all(pubkeys.map(async (pk) => {
-            let callsign = blockedNames.current.get(pk) ?? (pk.length > 16 ? `${pk.slice(0, 8)}...${pk.slice(-6)}` : pk);
+            let callsign = blockedNames.current.get(pk) ?? t('A member');
             if (!blockedNames.current.has(pk)) {
                 try {
                     const profile = await getMemberProfile(pk);
@@ -2015,7 +2015,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                                     <p className="text-xs text-nature-600 dark:text-nature-300 m-0">{t('Still your friend. They can notice a removal.')}</p>
                                                     <button
                                                         type="button"
-                                                        onClick={() => removeBlockedFriend(item.pubkey, item.callsign || item.pubkey.slice(0, 8))}
+                                                        onClick={() => removeBlockedFriend(item.pubkey, item.callsign || t('A member'))}
                                                         disabled={blockedBusy !== null}
                                                         className="bg-oat-100 dark:bg-nature-800 text-nature-800 dark:text-nature-100 border border-nature-300 dark:border-nature-600 rounded-lg px-3 py-1.5 text-xs font-bold hover:bg-oat-200 dark:hover:bg-nature-700 transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-default"
                                                     >

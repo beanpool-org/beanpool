@@ -13272,7 +13272,7 @@ export async function getInvitablePeople(options?: { membersOnDemand?: boolean }
             if (Array.isArray(rows)) {
                 return rows
                     .filter((m: any) => m?.publicKey && !notPeople(m.publicKey) && m.status !== 'pruned')
-                    .map((m: any) => ({ publicKey: m.publicKey, callsign: m.callsign || m.publicKey.slice(0, 8), avatarUrl: m.avatarUrl ?? null }))
+                    .map((m: any) => ({ publicKey: m.publicKey, callsign: m.callsign || t('A member'), avatarUrl: m.avatarUrl ?? null }))
                     .sort((a, b) => a.callsign.localeCompare(b.callsign, undefined, { sensitivity: 'base' }));
             }
         }

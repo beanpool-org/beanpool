@@ -599,14 +599,14 @@ export default function PublicProfileScreen() {
     const ownShown = isSelf && own.read;
     // On a community that says `membersOnDemand` this phone may hold no card for the member: it is fetched by key when
     // missing or a day old (utils/members-lookup.ts). Offline with none held, the profile says so, and the name is never
-    // a blank (DESIGN-global-members-by-area §2.4): the name the caller passed, the card's, or the key's first 8 characters.
-    // Your own, once the row is read: the row's name, or the card's, or the key's first 8 characters where this community
+    // a blank (DESIGN-global-members-by-area §2.4): the name the caller passed, the card's, or "A member".
+    // Your own, once the row is read: the row's name, or the card's, or "A member" where this community
     // holds no name for you yet (nothing is drawn for a moment before the row is read, rather than another community's).
     const membersOnDemand = membersByKey(nodeProfile?.features);
     const passedName = Array.isArray(callsign) ? callsign[0] : callsign;
     const callsignStr = isSelf
-        ? (ownShown ? own.callsign || profile?.callsign || pubKeyStr?.slice(0, 8) : undefined)
-        : passedName || (membersOnDemand ? profile?.callsign || pubKeyStr?.slice(0, 8) : undefined);
+        ? (ownShown ? own.callsign || profile?.callsign || t('A member') : undefined)
+        : passedName || (membersOnDemand ? profile?.callsign || t('A member') : undefined);
     const [cardUnreachable, setCardUnreachable] = useState(false);
 
     useEffect(() => {
@@ -1490,7 +1490,7 @@ export default function PublicProfileScreen() {
                                             onPress={() => router.push({ pathname: '/public-profile', params: { publicKey: m.publicKey, callsign: m.callsign || '' } })}
                                         >
                                             <MemberAvatar avatarUrl={m.avatarUrl} pubkey={m.publicKey} callsign={m.callsign || '?'} size={32} />
-                                            <Text style={styles.mutualName} numberOfLines={1}>{m.callsign || `${m.publicKey?.slice(0, 8)}…`}</Text>
+                                            <Text style={styles.mutualName} numberOfLines={1}>{m.callsign || t('A member')}</Text>
                                             <Text style={[styles.mutualAsk, { flexShrink: 1, maxWidth: '50%' }]} numberOfLines={2}>{t('Ask about them ›')}</Text>
                                         </Pressable>
                                     ))}
@@ -1956,7 +1956,7 @@ export default function PublicProfileScreen() {
                                             <View style={styles.reviewHeader}>
                                                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flex: 1 }}>
                                                     <MemberAvatar avatarUrl={r.target_avatar} pubkey={r.target_pubkey} callsign={r.target_callsign || '?'} size={28} />
-                                                    <Text style={styles.givenName} numberOfLines={1}>{r.target_callsign || `${r.target_pubkey?.slice(0, 8)}…`}</Text>
+                                                    <Text style={styles.givenName} numberOfLines={1}>{r.target_callsign || t('A member')}</Text>
                                                 </View>
                                                 <Text style={styles.dateText}>
                                                     {fmtDay(r.created_at || new Date().toISOString(), true)}

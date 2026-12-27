@@ -8,6 +8,8 @@
  * name: the key fields go exactly as stored, and the stored account is never written here.
  */
 
+import { t } from '@beanpool/core';
+
 /** What pairingPayload needs of the stored account (BeanPoolIdentity). */
 export interface PairingAccount {
     callsign: string;
@@ -37,7 +39,7 @@ export function pairingPayload(identity: PairingAccount, mnemonic: string[] | nu
     };
 }
 
-/** The sheet's Account row: the name that is sent, or with none the key's short form (as the members list shows one). */
+/** The sheet's Account row: the name that is sent, or with none "Unknown"; the row under it shows the key. */
 export function pairingAccountLabel(identity: Pick<PairingAccount, 'callsign' | 'publicKey'>, memberName: string | null | undefined): string {
-    return pairingName(identity.callsign, memberName) || identity.publicKey.slice(0, 8);
+    return pairingName(identity.callsign, memberName) || t('Unknown');
 }

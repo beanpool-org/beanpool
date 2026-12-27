@@ -110,7 +110,7 @@ export function pollStatusWords(post: any, isClosed: boolean, now = Date.now()):
 export function pollFacts(post: any, now = Date.now()) {
     const closesAt = post.pollClosesAt || post.poll_closes_at;
     const isClosed = post.status === 'completed' || (closesAt ? new Date(closesAt).getTime() <= now : false);
-    const authorName: string = post.author_callsign || post.authorCallsign || (post.author_pubkey ? post.author_pubkey.slice(0, 6) : t('Unknown'));
+    const authorName: string = post.author_callsign || post.authorCallsign || t('Unknown');
     const avatarUrl = post.author_avatar || post.authorAvatarUrl;
 
     const rawOptions = post.pollOptions || post.poll_options;
@@ -635,7 +635,7 @@ export function PollCard({ post, currentPubkey, onVoteSuccess, informal = false,
                     {votesList.map((v, i) => {
                         const matchedOpt = optionsById.get(v.optionId);
                         const optText = matchedOpt ? (matchedOpt.other ? pollOtherLines.other() : matchedOpt.text) : v.optionId;
-                        const voterName = v.voterCallsign || (v.voterPubkey ? v.voterPubkey.slice(0, 8) : t('Member'));
+                        const voterName = v.voterCallsign || t('Member');
 
                         return (
                             <View key={`${v.voterPubkey}_${i}`} style={styles.voterItem}>

@@ -122,7 +122,7 @@ export function PulseFeedCard({ item, currentPubkey, onMute, onDelete, onReport,
     const isVideo = media.kind === 'poster' && media.isVideo;
     const canPlayInApp = media.kind === 'poster' && media.canPlayInApp;
     const timeAgo = publishedWords(item.publishedAt);
-    const authorName = item.callsign?.trim() || (item.ownerPubkey ? `${item.ownerPubkey.slice(0, 8)}…` : t('Neighbour'));
+    const authorName = item.callsign?.trim() || t('Neighbour');
     const postTitle = item.title?.trim() || t('View post on {platform}', { platform: platName });
     const titleFirstLine =
         item.title?.split('\n').map((l) => l.trim()).find(Boolean) || postTitle;

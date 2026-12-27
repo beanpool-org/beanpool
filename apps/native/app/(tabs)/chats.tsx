@@ -777,7 +777,7 @@ export default function ChatsScreen() {
                 </View>
                 <View style={styles.actionCardInfo}>
                     <Text style={styles.actionCardTitle} numberOfLines={1}>{item.postTitle || t('Transaction')}</Text>
-                    <Text style={styles.actionCardPeer}>{item.peerCallsign || (item.peerPubkey || '').slice(0, 8)}</Text>
+                    <Text style={styles.actionCardPeer}>{item.peerCallsign || t('A member')}</Text>
                 </View>
                 {item.amount_c ? (
                     <View style={styles.actionAmountBadge}>

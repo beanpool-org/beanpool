@@ -242,7 +242,7 @@ export function EventDetail({ post, openMembership = false, onLocalCommunity = f
         { text: t('Not now'), style: 'cancel' },
         { text: t('Let them in'), onPress: () => { saveLetIn('everyone', { everyone: true }, true); } },
     ]);
-    const hostName = p.authorCallsign || p.author_callsign || (p.author_pubkey || p.authorPublicKey || '').slice(0, 6) || t('Unknown', undefined, 'a host with no name');
+    const hostName = p.authorCallsign || p.author_callsign || t('Unknown', undefined, 'a host with no name');
     // The host's box (components/AuthorCard.tsx, the box a listing's "POSTED BY" is): their key, face and ratings. A member's copy of an event has no
     // host to show, and a visitors' view that hides who posted gives a box that opens nothing.
     const hostKey: string | undefined = p.authorPublicKey ?? p.author_pubkey;
@@ -671,7 +671,7 @@ export function EventDetail({ post, openMembership = false, onLocalCommunity = f
                             ? <Text style={styles.rsvpEmpty}>{t('Nobody has replied yet.')}</Text>
                             : rsvps!.map((r: any) => (
                                 <View key={r.memberPubkey} style={styles.rsvpListRow}>
-                                    <Text style={styles.rsvpName} numberOfLines={1}>{r.memberCallsign || r.memberPubkey.slice(0, 8)}</Text>
+                                    <Text style={styles.rsvpName} numberOfLines={1}>{r.memberCallsign || t('A member')}</Text>
                                     {hostLetsIn && r.status === 'going' && !closed ? (
                                         <Pressable
                                             onPress={() => saveLetIn(r.memberPubkey, { memberPublicKey: r.memberPubkey }, !r.letInAt)}

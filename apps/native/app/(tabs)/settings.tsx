@@ -1187,7 +1187,7 @@ export default function SettingsScreen() {
             // Unblock lifts them all (utils/blocklist.ts).
             const pubkeys = await getBlockedPeople();
             const items = await Promise.all(pubkeys.map(async (pk) => {
-                let callsign = pk.length > 16 ? `${pk.slice(0, 8)}...${pk.slice(-6)}` : pk;
+                let callsign = t('A member');
                 try {
                     const profile = await getMemberProfile(pk);
                     if (profile?.callsign) callsign = profile.callsign;
@@ -3647,7 +3647,7 @@ export default function SettingsScreen() {
                                                 </Pressable>
                                             </View>
                                             {identity?.publicKey && (
-                                                <BlockedFriendRemove myKey={identity.publicKey} pubkey={item.pubkey} callsign={item.callsign || item.pubkey.slice(0, 8)} />
+                                                <BlockedFriendRemove myKey={identity.publicKey} pubkey={item.pubkey} callsign={item.callsign || t('A member')} />
                                             )}
                                         </View>
                                     ))}

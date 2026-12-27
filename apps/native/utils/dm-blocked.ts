@@ -62,13 +62,12 @@ export function talkShowsChat(c: TalkChat, blocked: readonly string[]): boolean 
 
 /**
  * The name a chat shows for its other person, in Talk's list, the thread's header and Needs you alike: the chat's own name,
- * the person's card, then the start of their key (no card held yet: a community that says `membersOnDemand`,
- * DESIGN-global-members-by-area §2.4), and "Member" when no other key is known. Never the conversation's id, which named a
- * re-keyed person's DM in the walk of #3263.
+ * the person's card, then "Member" (no card held yet: a community that says `membersOnDemand`,
+ * DESIGN-global-members-by-area §2.4). Never a bit of their key, or of the conversation's id, which named a re-keyed
+ * person's DM in the walk of #3263.
  */
 export function dmPeerName(row: { name?: string | null; otherCallsign?: string | null; otherPubkey?: string | null }): string {
     const named = row.name?.trim() || row.otherCallsign?.trim();
     if (named) return named;
-    const key = row.otherPubkey?.trim();
-    return key ? key.slice(0, 8) : t('Member');
+    return t('Member');
 }

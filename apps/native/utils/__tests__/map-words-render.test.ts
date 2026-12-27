@@ -397,7 +397,7 @@ describe('the Map in the pseudo-locale: every word on it came through t() (words
         expect(host.textContent).toContain(xx('Cash is for fuel and consumables you paid for — not your time, not your tools. At cost, no markup. Agree the details in chat; the app never handles the money.'));
         await click(byText(xx('🤝 Chosen')), 'Chosen');
         expect(byLabel(xx('Community {name}').replace('{name}', 'Byron Bay'))).not.toBeNull();
-        expect(byLabel(xx('Community {name}').replace('{name}', xx('Peer {id}').replace('{id}', '99999999')))).not.toBeNull();
+        expect(byLabel(xx('Community {name}').replace('{name}', xx('Peer {id}').replace('{id}', '2')))).not.toBeNull();
         expect(host.textContent).toContain(xx('Tap a community to include it'));
         // A Need from a member with no Offer yet: nothing on the form stops it (D1, Marty 5 Dec 2026). The node decides the Need,
         // and its refusal is the gift's sheet (slice FO3), so neither the old note nor the old button is drawn.
@@ -567,7 +567,7 @@ describe('the Map in English: the words are as they were', () => {
         expect(byText('FREE')).not.toBeNull();
         await click(byText('🤝 Chosen'), 'Chosen');
         expect(byLabel('Community Byron Bay')).not.toBeNull();
-        expect(byLabel('Community Peer 99999999')).not.toBeNull();
+        expect(byLabel('Community Peer 2')).not.toBeNull();
         await click(buttonHolding('Drop a pin'), 'Drop a pin');
         expect(byText('Confirm Pin')).not.toBeNull();
         await click(host.querySelector('[data-testid="map"]'), 'the map');

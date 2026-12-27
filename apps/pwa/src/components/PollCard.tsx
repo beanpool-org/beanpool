@@ -80,7 +80,7 @@ export function pollFacts(post: MarketplacePost, now = Date.now()) {
     // showed voters to members, so a list that comes with the poll is shown there as before.
     const openVote = post.pollOpenVote === true || (post.pollOpenVote === undefined && Array.isArray(post.pollVotes) && post.pollVotes.length > 0);
     const isClosed = post.status === 'completed' || (post.pollClosesAt ? new Date(post.pollClosesAt).getTime() <= now : false);
-    const authorName = post.authorCallsign || (post.authorPublicKey ? post.authorPublicKey.slice(0, 6) : t('Anonymous'));
+    const authorName = post.authorCallsign || t('A member');
     const avatarSrc = resolveAvatarUrl((post as any).authorAvatarUrl || (post as any).author_avatar);
 
     const rawOptions = post.pollOptions;
@@ -563,7 +563,7 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                     </p>
                     {votesList.map((vote, idx) => {
                         const opt = optionsById.get(vote.optionId);
-                        const voterName = vote.voterCallsign || vote.voterPubkey.slice(0, 8);
+                        const voterName = vote.voterCallsign || t('A member');
                         return (
                             <div
                                 key={idx}

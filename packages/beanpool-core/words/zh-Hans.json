@@ -3763,6 +3763,8 @@
   "{n} day left|{n} days left": {
     "other": "剩余 {n} 天"
   },
+  "Block {name}": "屏蔽 {name}",
+  "Unblock {name}": "取消屏蔽 {name}",
   "Approve and hold in trust": "批准并暂管",
   "Cancel deal": "取消交易",
   "{n} hour|{n} hours": {

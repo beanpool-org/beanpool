@@ -10,6 +10,9 @@ import * as api from '../lib/api';
 import { onSyncActivity } from '../lib/sync';
 import { loadRadiusSettings } from '../lib/geo';
 import { CLIENT_POST_TYPES } from '../lib/events';
+import { wideWindow } from '../wide-window.test-support';
+
+wideWindow();
 
 const info = vi.hoisted(() => ({ current: {} as Record<string, unknown> }));
 
@@ -161,7 +164,7 @@ describe('MarketplacePage: a short nearby list is filled with the newest from el
         expect(screen.queryByText('Away need')).toBeNull();
 
         fireEvent.click(screen.getByRole('button', { name: /Category/ }));
-        fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: /Services/ }));
+        fireEvent.click(within(screen.getByTestId('market-category-panel')).getByRole('button', { name: /Services/ }));
         await waitFor(() => expect(fillReads().at(-1)).toMatchObject({ type: 'offer', category: 'services' }));
         expect(nearReads().at(-1)).toMatchObject({ type: 'offer', category: 'services' });
     });

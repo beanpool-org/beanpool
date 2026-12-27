@@ -65,8 +65,8 @@ export async function reportRequestAndBlock(conversationId: string, line: { id: 
         }
     }
     const blocked = await (outcome === 'no_line' || outcome === 'refused'
-        ? (community ? blockUser(peer, myPubkey, reason, undefined, community) : blockUser(peer, myPubkey, reason))
-        : (community ? blockUser(peer, undefined, undefined, undefined, community) : blockUser(peer)));
+        ? (community ? blockUser(peer, myPubkey, reason, community) : blockUser(peer, myPubkey, reason))
+        : (community ? blockUser(peer, undefined, undefined, community) : blockUser(peer)));
     // blockUser says false rather than throwing (no account on the phone, the list not written, or blocked already).
     if (!blocked && !(await isUserBlocked(peer))) {
         throw outcome === 'reported' ? new ReportedNotBlockedError() : new Error(t('That did not go through. Please try again.'));

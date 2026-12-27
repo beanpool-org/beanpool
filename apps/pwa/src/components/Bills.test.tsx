@@ -229,7 +229,8 @@ describe('the sheet', () => {
         expect(screen.getByTestId('bill-refusal').textContent).toBe("Couldn't block them just now. Nothing changed. Try again.");
         api.getBills.mockResolvedValue({ toPay: [], sent: [] });
         await click(screen.getByTestId('bill-block'));
-        expect(blockUser).toHaveBeenLastCalledWith(ROB, KIM);
+        // No report goes with it: it sent one ('User Blocked by Member') the member never wrote.
+        expect(blockUser).toHaveBeenLastCalledWith(ROB);
         expect(screen.queryByTestId('bill-sheet-bill-0001')).toBeNull();
     });
 

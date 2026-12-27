@@ -599,6 +599,8 @@ export default function PeopleScreen() {
                 if (res.ok) {
                     const data = await res.json();
                     if (data && data.invites) {
+                        // Read again: an offline ticket made while the community answered is kept, never written over by the list from before.
+                        localInvites = JSON.parse((await AsyncStorage.getItem(`bp_offline_invites_${identity.publicKey}`)) ?? '[]');
                         const serverInvites = data.invites;
                         // ⚡ Bolt: Pre-compute server invites Map and updated codes Set for O(1) lookups
                         const serverInvitesMap = new Map<string, any>(

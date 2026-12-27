@@ -18,12 +18,18 @@ import { MembersOnlyListings, isMembersOnlyRefusal } from '../components/Members
 import { PollCard } from '../components/PollCard';
 import { PollGridTile } from '../components/PollGridTile';
 import { EventCard, EventDetail } from '../components/EventCard';
+import { BlockAuthorButton } from '../components/BlockAuthorButton';
 import { PostTagChips } from '../components/PostTagChips';
 import { SharePostButtons } from '../components/SharePost';
 import { ShowOnGlobalHostRow } from '../components/ShowOnGlobalRow';
 import { YourEvents } from '../components/YourEvents';
 import { CLIENT_POST_TYPES, EVENT_WINDOWS, eventsFeedFilter, formatDistance, hostLetsInDefault, isEventOpen, type EventWindow, movedCopyContext } from '../lib/events';
 import { CategoryPickerModal } from '../components/CategoryPickerModal';
+import { AddButton } from '../components/AddButton';
+import { BAR_CHIP, BAR_CHIP_OFF, BAR_CHIP_SET, BAR_CHIP_TALL, ChipBar } from '../components/ChipBar';
+import { MarketMoreSheet, hasMoreFilters, moreFiltersOn, type MarketMoreFilters } from '../components/MarketMoreSheet';
+import { MarketDealsPill, MarketSearchBox } from '../components/MarketSearchBox';
+import { useWideScreen } from '../lib/useWideScreen';
 import { MyDealsModal, type DealsTab } from '../components/MyDealsModal';
 import { BILL_DOOR } from '../lib/bill-door';
 import { actualWorkedLabel, estimatedLabel, priceUnitSuffix, requestQuantityWords } from '../lib/price-unit-words';
@@ -252,10 +258,15 @@ function profileGateSentence(status: ProfileStatus): string {
 const TYPE_PILL_WORDS: Record<PostType | 'all' | 'for-you', WordKey> = {
     all: word('All'),
     'for-you': word('★ For You'),
-    offer: word('🟢 Offers'),
-    need: word('🟠 Needs'),
+    offer: word('Offers'),
+    need: word('Needs'),
     event: word('Events'),
-    poll: word('🗳️ Polls'),
+    poll: word('Polls'),
+};
+/** The drawn dot beside Offers and Needs: the colours their cards' chips carry. */
+const TYPE_PILL_DOT: Partial<Record<PostType | 'all' | 'for-you', string>> = {
+    offer: 'bg-bp-chip-ok-ink',
+    need: 'bg-bp-chip-need-ink',
 };
 
 /**
@@ -287,7 +298,7 @@ function feedListFilter(typeFilter: PostType | 'all' | 'for-you', categoryFilter
     if (typeFilter !== 'all' && typeFilter !== 'for-you') filter.type = typeFilter;
     // Events are opt-in on the node (docs/events-on-the-map.md §2.6); this page renders them.
     else filter.types = CLIENT_POST_TYPES;
-    // Under Events only the date chips filter (#895): the category and beans-only chips are off screen.
+    // Under Events only the date chips filter (#895): Category and Beans only are off screen.
     if (categoryFilter !== 'all' && typeFilter !== 'poll' && typeFilter !== 'event') filter.category = categoryFilter;
     if (beansOnly && typeFilter !== 'event') filter.beansOnly = true;
     if (groupFilter !== 'all') filter.targetGroupId = groupFilter;
@@ -564,21 +575,24 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
     const fitsNear = useCallback((p: MarketplacePost): boolean => !near
         || (p.lat != null && p.lng != null && haversineDistance(near.circle.lat, near.circle.lng, p.lat, p.lng) <= near.circle.radiusKm), [near]);
 
-    // Layout configuration — default to 'grid' (Card View)
-    const [viewMode, setViewMode] = useState<'grid' | 'list' | 'compact'>(() => {
+    // The view the member chose, kept in this browser. Until one is chosen: the list on a phone's width, the grid from 768 px
+    // (Marty, 27 Dec 2026, DESIGN-market-small-screens-2612-fable.md question 1).
+    const [chosenView, setChosenView] = useState<'grid' | 'list' | 'compact' | null>(() => {
         try {
             const saved = localStorage.getItem('marketplace_view_mode');
             if (saved === 'grid' || saved === 'list' || saved === 'compact') return saved;
         } catch {}
-        return 'grid';
+        return null;
     });
+    const wideScreen = useWideScreen();
+    const viewMode = chosenView ?? (wideScreen ? 'grid' : 'list');
     // The view whose column the page draws in. A visitor's feed is always the grid (1, 2 or 3 columns), whatever view this browser
     // stored, so a stored `list` must not squeeze it into the phone-width column (review note on #2866). `narrowColumn`: the
     // column is 672 px at most, so what lays out by the WINDOW (the example cards' four columns) is told to follow the column.
     const columnMode: 'grid' | 'list' | 'compact' = isVisitor ? 'grid' : viewMode;
     const narrowColumn = columnMode !== 'grid';
-    const [showFilters, setShowFilters] = useState(false);
     const [showCategoryPicker, setShowCategoryPicker] = useState(false);
+    const [showMore, setShowMore] = useState(false);
     const [showPricingGuide, setShowPricingGuide] = useState(false);
     const [showDealsModal, setShowDealsModal] = useState(false);
     // Deals off here and the node shows previews: Your deals opens Example Valley's two deals (DESIGN-global-showcase-fable.md §1 row 5).
@@ -599,6 +613,21 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
     const marketFiltersOn = !!searchQuery.trim() || !!selectedTag || !!selectedFree || !!radiusSettings || categoryFilter !== 'all'
         || (typeFilter !== 'all' && typeFilter !== 'event' && typeFilter !== 'for-you') || beansOnly || foundingOnly || groupFilter !== 'all'
         || (typeFilter === 'event' && feedEventWindow !== 'all');
+    // What "Filters on · Clear" answers to: the filters that may be off the edge or inside More, each only where it narrows this
+    // kind (feedListFilter). Not the kind or the words typed: both are in plain sight, and Clear leaves them.
+    const hiddenFiltersOn = groupFilter !== 'all' || (typeFilter === 'event'
+        ? feedEventWindow !== 'all'
+        : (categoryFilter !== 'all' && typeFilter !== 'poll') || !!radiusSettings || beansOnly || foundingOnly);
+    const clearHiddenFilters = () => {
+        setCategoryFilter('all');
+        setGroupFilter('all');
+        setFeedEventWindow('all');
+        setBeansOnly(false);
+        localStorage.setItem('bp_beans_only', 'false');
+        setFoundingOnly(false);
+        setRadiusSettings(null);
+        clearRadiusSettings();
+    };
     const clearMarketFilters = () => {
         setSearchQuery('');
         setSelectedTag(null);
@@ -618,6 +647,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
         setIsCustomizerExpanded(true);
         requestAnimationFrame(() => document.querySelector('[data-testid="for-you-panel-heading"]')?.scrollIntoView?.({ block: 'center' }));
     };
+    const closeCategoryPicker = useCallback(() => setShowCategoryPicker(false), []);
     const dealMarked = marked(dealsMode);
     // Deals off here and not previewed (core's featureModeFor says `hidden`: an owner turned them off): an open listing
     // offers no take-up at all, as the phone's (post/[id].tsx escrowOn), so no Accept leads to a gate that waits for a photo
@@ -663,12 +693,16 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
         triggerElement?: HTMLElement | null;
     } | null>(null);
 
-    // Keyboard accessibility: Escape closes post detail view (defers to lightbox and child modals if open)
+    // Keyboard accessibility: Escape closes post detail view (defers to what can be open over it, which closes itself: the lightbox and
+    // Your deals). The category tiles, More and the Pricing Guide are drawn with the list only: left open there, they are not on screen
+    // here and would never answer the key.
     useEffect(() => {
         if (!selectedPost) return;
         const handleKeyDown = (e: globalThis.KeyboardEvent) => {
             if (e.key === 'Escape') {
-                if (lightboxState?.isOpen || showCategoryPicker || showPricingGuide || showDealsModal) return;
+                if (lightboxState?.isOpen || showDealsModal) return;
+                // A sheet over the listing or the event (Block, Report) has Escape first, and has closed by now if it was asked first.
+                if (e.defaultPrevented || document.querySelector('[aria-modal="true"]')) return;
                 e.preventDefault();
                 e.stopPropagation();
                 setSelectedPost(null);
@@ -678,7 +712,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
         };
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [selectedPost, lightboxState?.isOpen, showCategoryPicker, showPricingGuide, showDealsModal, backOut]);
+    }, [selectedPost, lightboxState?.isOpen, showDealsModal, backOut]);
 
     // Clear the last commission's message when a DIFFERENT listing is opened (review finding — a real bug).
     // `commissionResult` is page-level state, so commissioning listing A and then opening listing B showed A's
@@ -1750,6 +1784,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
         </>
     );
     if (selectedPost) {
+        // Block beside Report, on a listing and an event alike: for a member (the node names no author to anyone else), and never
+        // an enterprise they keep, as its own page and the phone have it.
+        const mayBlockAuthor = !!identity && !isVisitor && isMember !== false && isMember !== null && !keeperOf.includes(selectedPost.authorPublicKey);
         if (selectedPost.type === 'event') {
             return (
                 <div className="p-4 sm:p-6 w-full max-w-3xl mx-auto pb-24" style={{ paddingBottom: 'calc(var(--bottom-nav-offset) + 4rem)' }}>
@@ -1786,6 +1823,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                         onOpenFreeTag={openFree}
                         onChange={(p) => { setSelectedPost(p); setYourEventsKey(k => k + 1); refresh().catch(() => {}); }}
                         onCancelled={(p) => { if (p) setSelectedPost(p); setYourEventsKey(k => k + 1); refresh().catch(() => {}); }}
+                        onBlocked={mayBlockAuthor ? () => { setSelectedPost(null); setSelectedTxId(null); backOut?.onBack(); } : undefined}
                     />
                     {forumHere && <div className="mt-4"><ForumLinkedTopics kind="event" id={selectedPost.id} heading={t(LINK_WORDS.talkedAbout)} onOpenTopic={(id) => onNavigate?.('forum-topic', id)} /></div>}
                 </div>
@@ -4005,18 +4043,34 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             </div>
                         )}
 
-                        {/* 13. Report, last and small, as the event page has it: for anyone but its author. */}
+                        {/* 13. Report, and Block beside it for a member, last and small, as the event page has them: for anyone but its author. */}
                         {!isOwnPost && (
                             <div className="flex flex-col gap-2 min-w-0">
-                                <button
-                                    type="button"
-                                    data-testid="listing-report"
-                                    onClick={() => { setShowReportForm(!showReportForm); setReportNote(null); }}
-                                    aria-expanded={showReportForm}
-                                    className={`self-start inline-flex items-center min-h-[48px] px-0 bg-transparent border-0 cursor-pointer hover:underline ${PAGE_TYPE.report} ${PAGE_INK.danger} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded`}
-                                >
-                                    {t('🚩 Report')}
-                                </button>
+                                <div className="flex flex-wrap items-center gap-x-6 min-w-0">
+                                    <button
+                                        type="button"
+                                        data-testid="listing-report"
+                                        onClick={() => { setShowReportForm(!showReportForm); setReportNote(null); }}
+                                        aria-expanded={showReportForm}
+                                        className={`self-start inline-flex items-center min-h-[48px] px-0 bg-transparent border-0 cursor-pointer hover:underline ${PAGE_TYPE.report} ${PAGE_INK.danger} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded`}
+                                    >
+                                        {t('🚩 Report')}
+                                    </button>
+                                    {mayBlockAuthor && (
+                                        <BlockAuthorButton
+                                            me={identity!.publicKey}
+                                            authorPubkey={selectedPost.authorPublicKey}
+                                            name={selectedPost.authorCallsign}
+                                            onBlocked={() => {
+                                                setSelectedPost(null);
+                                                setSelectedTxId(null);
+                                                setEditMode(false);
+                                                setEditPhotos([]);
+                                                backOut?.onBack();
+                                            }}
+                                        />
+                                    )}
+                                </div>
 
                                 {showReportForm && (
                                     <div className="bg-red-50 dark:bg-red-950/40 border border-red-100 dark:border-red-900 rounded-xl p-4 shadow-inner">
@@ -4091,10 +4145,45 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
         ? marketSearchToSave({ type: typeFilter, category: categoryFilter, radiusKm: radiusSettings?.radiusKm }, searchQuery.trim() ? searchQuery : selectedFree ?? '', selectedTag || undefined) : null;
     // The category the Category chip names while one is picked.
     const filterCategory = MARKETPLACE_CATEGORIES_BY_ID.get(categoryFilter);
+    // The More sheet's rows. Beans only, New members and the Pricing Guide are about listings priced in Beans: not under Events,
+    // for a visitor, or where Beans live in another community.
+    const beansRows = typeFilter !== 'event' && !isVisitor && !priceMarked;
+    const moreFilters: MarketMoreFilters = {
+        ...(beansRows ? {
+            beansOnly: { on: beansOnly, onChange: (on) => { setBeansOnly(on); localStorage.setItem('bp_beans_only', String(on)); } },
+            newMembers: { on: foundingOnly, onChange: setFoundingOnly },
+            onPricingGuide: () => { setShowMore(false); setShowPricingGuide(true); },
+        } : {}),
+        ...(userGroups.length > 0 ? { groups: { chosen: groupFilter, list: userGroups, onChange: setGroupFilter } } : {}),
+    };
+    const moreOn = moreFiltersOn(moreFilters);
+    const moreChip = hasMoreFilters(moreFilters) ? (
+        <button
+            type="button"
+            data-testid="market-more-chip"
+            aria-haspopup="dialog"
+            onClick={() => { setShowCategoryPicker(false); setShowMore(true); }}
+            className={`${BAR_CHIP} ${moreOn > 0 ? BAR_CHIP_SET : BAR_CHIP_OFF}`}
+        >
+            {moreOn > 0 ? t('More · {n}', { n: moreOn }) : t('More')}
+            <span aria-hidden="true">▾</span>
+        </button>
+    ) : null;
+    // Above the first card, so a filter kept from last time never hides posts without a word. An empty list has its own Clear.
+    const filtersLine = hiddenFiltersOn ? (
+        <p data-testid="market-filters-on" className="m-0 mb-1 px-1 flex items-center gap-1 text-sm font-bold text-text-secondary">
+            <span className="min-w-0 break-words">{t('Filters on')}</span>
+            <span aria-hidden="true">·</span>
+            <button type="button" data-testid="market-filters-clear" onClick={clearHiddenFilters}
+                className="min-h-[44px] min-w-[44px] px-2 border-0 bg-transparent font-extrabold underline text-text-primary cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill rounded-lg">
+                {t('Clear')}
+            </button>
+        </p>
+    ) : null;
 
     // =================== LIST VIEW ===================
     return (
-        <div data-testid="market-view-column" className={`px-3 md:px-6 pt-4 pb-24 ${VIEW_COLUMN[columnMode]} mx-auto w-full`}>
+        <div data-testid="market-view-column" className={`px-[12px] md:px-6 pt-[8px] pb-24 ${VIEW_COLUMN[columnMode]} mx-auto w-full`}>
             {/* Radius Picker Full Screen */}
             {showRadiusPicker && (
                 <Suspense fallback={<div className="flex-1 flex items-center justify-center">{t('Loading Location Services...')}</div>}>
@@ -4121,43 +4210,22 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                 </Suspense>
             )}
             <div className="mb-0.5">
-                <div className="flex gap-2 items-center">
-                    {/* Search bar */}
-                    <div className="flex-1 relative">
-                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm opacity-40 pointer-events-none text-nature-500 dark:text-nature-400">🔍</span>
-                        <input
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            placeholder={t('Search marketplace...')}
-                            className="w-full py-2 pl-10 pr-4 rounded-full border border-nature-200 dark:border-nature-600 bg-white dark:bg-nature-900 text-nature-900 dark:text-white text-[14px] font-medium focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm transition-all hover:shadow-md"
-                        />
-                    </div>
+                <div className="flex gap-[8px] items-center">
+                    <MarketSearchBox value={searchQuery} onChange={setSearchQuery} />
 
-                    {/* Highly Important Your deals Button */}
                     {!isVisitor && (<>
-                    <button
-                        onClick={() => setShowDealsModal(true)}
-                        className="min-h-9 min-w-0 px-3 py-1 rounded-full border border-amber-300 dark:border-amber-700 bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-400 text-xs font-black leading-tight shadow-sm transition-all flex items-center gap-1.5 hover:bg-amber-200 dark:hover:bg-amber-900/60 hover:shadow-md cursor-pointer"
-                    >
-                        {/* A longer language wraps inside the pill rather than pushing the view toggle off a 320 px screen. */}
-                        <span className="min-w-0 break-words text-center">{t('🤝 Your deals')}</span>
-                        {pendingDealsCount > 0 && (
-                            <span className="bg-bp-danger-fill text-bp-danger-on text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-sm">
-                                {pendingDealsCount}
-                            </span>
-                        )}
-                    </button>
+                    <MarketDealsPill waiting={pendingDealsCount} onOpen={() => setShowDealsModal(true)} />
 
-                    {/* View Mode Toggle */}
+                    {/* The view: list, grid, compact, and round again; kept once the member has chosen. */}
                     <button
-                        onClick={() => setViewMode(v => {
-                            const next = v === 'grid' ? 'list' : (v === 'list' ? 'compact' : 'grid');
+                        onClick={() => {
+                            const next = viewMode === 'list' ? 'grid' : (viewMode === 'grid' ? 'compact' : 'list');
                             try { localStorage.setItem('marketplace_view_mode', next); } catch {}
-                            return next;
-                        })}
-                        className="w-9 h-9 rounded-full flex-shrink-0 border bg-white dark:bg-nature-900 border-nature-200 dark:border-nature-800 text-nature-600 dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-800 transition-colors shadow-sm flex items-center justify-center text-md hover:shadow-md cursor-pointer"
-                        title={viewMode === 'grid' ? t('Switch to List View') : (viewMode === 'list' ? t('Switch to Compact View') : t('Switch to Card View'))}
-                        aria-label={viewMode === 'grid' ? t('Switch to List View') : (viewMode === 'list' ? t('Switch to Compact View') : t('Switch to Card View'))}
+                            setChosenView(next);
+                        }}
+                        className="w-[44px] h-[44px] rounded-full flex-shrink-0 border bg-white dark:bg-nature-900 border-nature-200 dark:border-nature-800 text-nature-600 dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-800 transition-colors shadow-sm flex items-center justify-center text-md hover:shadow-md cursor-pointer"
+                        title={viewMode === 'list' ? t('Switch to Card View') : (viewMode === 'grid' ? t('Switch to Compact View') : t('Switch to List View'))}
+                        aria-label={viewMode === 'list' ? t('Switch to Card View') : (viewMode === 'grid' ? t('Switch to Compact View') : t('Switch to List View'))}
                     >
                         {viewMode === 'grid' ? '⊞' : (viewMode === 'list' ? '☰' : '▤')}
                     </button>
@@ -4195,231 +4263,117 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                     </button>
                 )}
 
-                {/* Row 2: Full-Width Type Segmented Control. Six types: two rows of three on a phone, so every type
-                    stays on screen at 320px with large text; one row from sm up. */}
-                <div data-testid="feed-type-filter" className="w-full bg-nature-100 dark:bg-nature-900/60 rounded-2xl p-0.5 grid grid-cols-3 sm:grid-cols-6 gap-0.5 mt-0.5 mb-1 shadow-inner border border-nature-200/50 dark:border-nature-800/40">
+                {/* Row B: the kinds on one line, in the phone's words. The lit one tapped again changes nothing: All is the way back. */}
+                <ChipBar testId="feed-type-filter" label={t('Show')} selected={typeFilter} className="mt-[6px]">
                     {(['all', 'for-you', 'offer', 'need', 'event', 'poll'] as const).map((kind) => {
                         const isSelected = typeFilter === kind;
-                        let activeStyles = 'bg-nature-800 dark:bg-white text-white dark:text-nature-900 border border-nature-900/10 shadow-sm scale-[1.01]';
-                        if (kind === 'offer') activeStyles = 'bg-bp-commit-fill text-bp-commit-on border border-emerald-700/25 shadow-sm scale-[1.01]';
-                        if (kind === 'need') activeStyles = 'bg-bp-cta-fill text-bp-cta-on border border-terra-700/25 shadow-sm scale-[1.01]';
-                        if (kind === 'poll') activeStyles = 'bg-purple-600 dark:bg-purple-600 text-white border border-purple-700/25 shadow-sm scale-[1.01]';
-                        if (kind === 'event') activeStyles = 'bg-violet-700 dark:bg-violet-600 text-white border border-violet-800/25 shadow-sm scale-[1.01]';
-                        if (kind === 'for-you') activeStyles = 'bg-violet-600 dark:bg-violet-600 text-white border border-violet-700/25 shadow-sm scale-[1.01]';
-
+                        let activeStyles = 'bg-nature-800 dark:bg-white text-white dark:text-nature-900';
+                        if (kind === 'offer') activeStyles = 'bg-bp-commit-fill text-bp-commit-on';
+                        if (kind === 'need') activeStyles = 'bg-bp-cta-fill text-bp-cta-on';
+                        if (kind === 'poll') activeStyles = 'bg-purple-600 text-white';
+                        if (kind === 'event') activeStyles = 'bg-violet-700 dark:bg-violet-600 text-white';
+                        if (kind === 'for-you') activeStyles = 'bg-violet-600 text-white';
                         return (
                             <button
                                 key={kind}
+                                type="button"
                                 aria-pressed={isSelected}
-                                onClick={() => setTypeFilter(typeFilter === kind ? 'all' : kind)}
-                                // A word longer than the English wraps inside its pill rather than running into the next
-                                // one (words S3); the English fits on one line as before.
-                                className={`min-w-0 min-h-[48px] px-1 py-1.5 text-center rounded-xl text-xs font-black break-words transition-all duration-305 flex items-center justify-center gap-1 border-0 cursor-pointer ${
-                                    isSelected 
-                                        ? activeStyles 
-                                        : 'bg-transparent text-nature-500 dark:text-nature-400 hover:text-nature-800 dark:hover:text-nature-200 hover:bg-white/40 dark:hover:bg-nature-800/30'
-                                }`}
+                                onClick={() => { setTypeFilter(kind); setShowCategoryPicker(false); }}
+                                className={`${BAR_CHIP} grow ${isSelected ? activeStyles : BAR_CHIP_OFF}`}
                             >
+                                {TYPE_PILL_DOT[kind] && <span aria-hidden="true" data-kind-dot className={`w-[9px] h-[9px] rounded-full ${isSelected ? 'bg-current' : TYPE_PILL_DOT[kind]}`} />}
                                 {t(TYPE_PILL_WORDS[kind])}
                             </button>
                         );
                     })}
-                </div>
+                </ChipBar>
 
-                {/* Row 2.5: Secondary Action & Filter Chips. Under Events only the group choice stays: beans only,
-                    new members and the pricing guide are about listings. */}
-                <div className="flex flex-wrap items-center gap-2 my-1.5">
-                    {/* The Pulse's door, first in this row under every pill (DESIGN-pulse-home-fable.md §3.1, P3; Marty's
-                        pick 1 of 14 Nov 2026): the phone's is in its title row, which the web's Market has none of. Blue,
-                        the Pulse card's band on Home; it asks the node for nothing until tapped. Members only, as reading is. */}
+                {/* Row C: the Pulse's door, then Category, Distance and More on one line; under Events the map's date chips and the
+                    calendar in their place (#895); under Polls no Category (the phone's rule). */}
+                <div data-testid="market-filter-row" className="flex items-center gap-[6px] mt-[6px] mb-[4px]">
+                    {/* The door stays first under every kind (DESIGN-pulse-home-fable.md §3.1, P3; Marty's pick 1 of 14 Nov 2026):
+                        the phone's is in its title row, which the web's Market has none of. Blue, the Pulse card's band on Home; it
+                        asks the node for nothing until tapped. Members only, as reading is. */}
                     {!isVisitor && (
                         <button
                             type="button"
                             data-testid="market-pulse-door"
                             aria-label={t('Open the Pulse')}
                             onClick={() => onNavigate?.('pulse')}
-                            className="min-h-[44px] px-3.5 rounded-full text-xs font-black cursor-pointer border-0 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill"
+                            className="shrink-0 min-h-[44px] px-3 rounded-full text-xs font-black whitespace-nowrap cursor-pointer border-0 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill"
                             style={{ backgroundColor: 'var(--bp-card-blue-tint)', color: 'var(--bp-card-blue-ink)' }}
                         >
                             {t('📡 Pulse ›')}
                         </button>
                     )}
-                    {typeFilter !== 'event' && !isVisitor && (<>
-                    {!priceMarked && (
-                    <button
-                        onClick={() => {
-                            const next = !beansOnly;
-                            setBeansOnly(next);
-                            localStorage.setItem('bp_beans_only', String(next));
-                        }}
-                        aria-pressed={beansOnly}
-                        className={`px-2.5 py-1 rounded-xl text-[11px] font-black transition-all cursor-pointer border ${
-                            beansOnly
-                                ? 'bg-bp-commit-fill text-bp-commit-on border-emerald-700/25 shadow-sm'
-                                : 'bg-transparent text-nature-500 dark:text-nature-400 border-nature-200 dark:border-nature-800 hover:text-nature-800 dark:hover:text-nature-200'
-                        }`}
-                        title={t('Hide listings that also need cash for fuel or materials')}
-                    >
-                        {beansOnly ? t('🫘 Beans only ✓') : t('🫘 Beans only')}
-                    </button>
-                    )}
-
-                    {!priceMarked && (
-                    <button
-                        onClick={() => setFoundingOnly(v => !v)}
-                        aria-pressed={foundingOnly}
-                        className={`px-3 py-1 rounded-full text-xs font-extrabold border transition-colors cursor-pointer ${
-                            foundingOnly
-                                ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 border-emerald-400'
-                                : 'bg-white dark:bg-nature-900 text-emerald-700 dark:text-emerald-400 border-emerald-300/50 hover:bg-emerald-50 dark:hover:bg-emerald-900/20'
-                        }`}
-                    >
-                        {foundingOnly ? t('🌱 New members ✓') : t('🌱 New members')}
-                    </button>
-                    )}
-
-                    {!priceMarked && (
-                    <button
-                        onClick={() => setShowPricingGuide(true)}
-                        className="px-3 py-1 rounded-full text-xs font-extrabold border transition-colors cursor-pointer bg-white dark:bg-nature-900 text-indigo-700 dark:text-indigo-300 border-indigo-300/50 hover:bg-indigo-50 dark:hover:bg-indigo-900/20"
-                        title={t('Browse benchmark community prices')}
-                    >
-                        {t('💡 Pricing Guide')}
-                    </button>
-                    )}
-                    </>)}
-
-                    {userGroups.length > 0 && (
-                        <div className="relative inline-block">
-                            <select
-                                value={groupFilter}
-                                onChange={(e) => setGroupFilter(e.target.value)}
-                                className={`px-2.5 py-1 rounded-xl text-[11px] font-black transition-all cursor-pointer border ${
-                                    groupFilter !== 'all'
-                                        ? 'bg-bp-commit-fill text-bp-commit-on border-emerald-700/25 shadow-sm'
-                                        : 'bg-white dark:bg-nature-900 text-nature-600 dark:text-nature-400 border-nature-200 dark:border-nature-600'
-                                }`}
-                                aria-label={t('Filter feed by group')}
-                            >
-                                <option value="all">{t('👥 All Groups & Public')}</option>
-                                {userGroups.map((g) => (
-                                    <option key={g.id} value={g.id}>
-                                        👥 {g.name}
-                                    </option>
-                                ))}
-                            </select>
-                        </div>
-                    )}
-                </div>
-
-                {/* Under Events: the map's date chips in place of Category and Distance (same as the phone, #895). */}
-                {typeFilter === 'event' && (
-                    <div
-                        role="group"
-                        aria-label={t('Filter events by date')}
-                        className="flex flex-nowrap items-center gap-2 overflow-x-auto overscroll-x-contain mt-0.5 mb-2.5 pb-0.5"
-                        style={{ scrollbarWidth: 'none' }}
-                    >
-                        <div
-                            data-testid="feed-event-window-chips"
-                            className="flex flex-nowrap items-center gap-2"
-                        >
+                    {typeFilter === 'event' ? (
+                        <ChipBar testId="market-event-row" label={t('Filter events by date')} selected={feedEventWindow} className="flex-1">
+                            <div data-testid="feed-event-window-chips" className="contents">
                             {EVENT_WINDOWS.map(w => (
                                 <button
                                     key={w.id}
                                     type="button"
                                     aria-pressed={feedEventWindow === w.id}
                                     onClick={() => setFeedEventWindow(w.id)}
-                                    className={`flex-shrink-0 whitespace-nowrap min-h-[48px] px-3.5 rounded-full border text-sm font-bold transition-colors cursor-pointer ${
-                                        feedEventWindow === w.id
-                                            ? 'bg-violet-700 border-violet-700 text-white'
-                                            : 'bg-white dark:bg-nature-900 border-nature-200 dark:border-nature-700 text-nature-800 dark:text-oat-50'
-                                    }`}
+                                    className={`${BAR_CHIP_TALL} ${feedEventWindow === w.id ? 'bg-violet-700 text-white' : BAR_CHIP_OFF}`}
                                 >
                                     {t(EVENT_WINDOW_WORDS[w.id])}
                                 </button>
                             ))}
-                        </div>
-                        <button
-                            type="button"
-                            data-testid="market-calendar-button"
-                            aria-label={t('Calendar')}
-                            onClick={() => onNavigate?.('map-calendar')}
-                            className="flex-shrink-0 min-h-[48px] min-w-[48px] px-3.5 rounded-full border text-sm font-bold shadow-sm transition-colors flex items-center justify-center cursor-pointer bg-white dark:bg-nature-900 border-nature-200 dark:border-nature-700 text-nature-800 dark:text-oat-50 hover:bg-oat-50 dark:hover:bg-nature-800"
-                        >
-                            <svg data-calendar-icon width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
-                                <path d="M3.5 10h17M8 3v4M16 3v4" />
-                                <circle cx="8.5" cy="14.5" r="0.6" fill="currentColor" />
-                                <circle cx="12" cy="14.5" r="0.6" fill="currentColor" />
-                                <circle cx="15.5" cy="14.5" r="0.6" fill="currentColor" />
-                            </svg>
-                        </button>
-                    </div>
-                )}
-
-                {/* Row 3: Symmetrical Filter Dropdowns (50% / 50% split) */}
-                {typeFilter !== 'event' && (
-                <div className="grid grid-cols-2 gap-2 mt-0.5 mb-2.5">
-                    {/* Category Dropdown Button */}
-                    <button
-                        onClick={() => setShowCategoryPicker(true)}
-                        className={`w-full py-2 rounded-2xl border text-xs font-black transition-all duration-300 flex items-center justify-center gap-1.5 cursor-pointer hover:shadow-sm ${
-                            categoryFilter !== 'all'
-                                ? 'bg-indigo-600 border-indigo-700 text-white shadow-soft dark:bg-indigo-600 dark:border-indigo-500'
-                                : 'bg-white dark:bg-nature-950 border-nature-200 dark:border-nature-700 text-nature-600 dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-900/60'
-                        }`}
-                    >
-                        {(MARKETPLACE_CATEGORIES_BY_ID.get(categoryFilter)?.emoji) || '🏷️'}
-                        <span className="min-w-0 break-words text-center leading-tight">
-                            {categoryFilter !== 'all' ? (filterCategory ? t(filterCategory.label) : undefined) : t('Category')}
-                        </span>
-                        {categoryFilter !== 'all' ? (
-                            <span
-                                role="button"
-                                tabIndex={0}
-                                aria-label={t('Clear category filter')}
-                                onClick={(e) => { e.stopPropagation(); setCategoryFilter('all'); }}
-                                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); setCategoryFilter('all'); } }}
-                                className="ml-1 bg-white/20 hover:bg-white/30 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full flex items-center justify-center cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                            </div>
+                            <button
+                                type="button"
+                                data-testid="market-calendar-button"
+                                aria-label={t('Calendar')}
+                                onClick={() => onNavigate?.('map-calendar')}
+                                className={`${BAR_CHIP_TALL} ${BAR_CHIP_OFF}`}
                             >
-                                ✕
-                            </span>
-                        ) : (
-                            <span className="text-[8px] text-nature-600 dark:text-nature-400 ml-0.5">▼</span>
-                        )}
-                    </button>
-
-                    {/* Distance Dropdown Button */}
-                    <button
-                        onClick={() => setShowRadiusPicker(true)}
-                        className={`w-full py-2 rounded-2xl border text-xs font-black transition-all duration-300 flex items-center justify-center gap-1.5 cursor-pointer hover:shadow-sm ${
-                            radiusSettings
-                                ? 'bg-bp-gold-fill border-bp-gold-fill text-bp-gold-on shadow-soft'
-                                : 'bg-white dark:bg-nature-950 border-nature-200 dark:border-nature-700 text-nature-600 dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-900/60'
-                        }`}
-                    >
-                        <span>📍</span>
-                        <span className="min-w-0 break-words text-center leading-tight">
-                            {radiusSettings ? (radiusSettings.radiusKm < 1 ? t('{n}m', { n: Math.round(radiusSettings.radiusKm * 1000) }) : t('{n}km', { n: radiusSettings.radiusKm })) : t('Distance')}
-                        </span>
-                        {radiusSettings ? (
-                            <span
-                                role="button"
-                                tabIndex={0}
-                                aria-label={t('Clear distance filter')}
-                                onClick={(e) => { e.stopPropagation(); setRadiusSettings(null); clearRadiusSettings(); }}
-                                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); setRadiusSettings(null); clearRadiusSettings(); } }}
-                                className="ml-1 bg-white/20 hover:bg-white/30 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full flex items-center justify-center cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                                <svg data-calendar-icon width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+                                    <path d="M3.5 10h17M8 3v4M16 3v4" />
+                                    <circle cx="8.5" cy="14.5" r="0.6" fill="currentColor" />
+                                    <circle cx="12" cy="14.5" r="0.6" fill="currentColor" />
+                                    <circle cx="15.5" cy="14.5" r="0.6" fill="currentColor" />
+                                </svg>
+                            </button>
+                            {moreChip}
+                        </ChipBar>
+                    ) : (
+                        <ChipBar testId="market-filter-chips" label={t('Filters')} className="flex-1">
+                            {typeFilter !== 'poll' && (
+                                <button
+                                    type="button"
+                                    data-testid="market-category-chip"
+                                    aria-expanded={showCategoryPicker}
+                                    aria-controls="market-category-panel"
+                                    onClick={() => setShowCategoryPicker(open => !open)}
+                                    className={`${BAR_CHIP} ${filterCategory ? BAR_CHIP_SET : BAR_CHIP_OFF}`}
+                                >
+                                    <span aria-hidden="true">{filterCategory?.emoji ?? '🏷️'}</span>
+                                    {filterCategory ? t(filterCategory.label) : t('Category')}
+                                    <span aria-hidden="true">{showCategoryPicker ? '▴' : '▾'}</span>
+                                </button>
+                            )}
+                            <button
+                                type="button"
+                                data-testid="market-distance-chip"
+                                onClick={() => setShowRadiusPicker(true)}
+                                className={`${BAR_CHIP} ${radiusSettings ? BAR_CHIP_SET : BAR_CHIP_OFF}`}
                             >
-                                ✕
-                            </span>
-                        ) : (
-                            <span className="text-[8px] text-nature-600 dark:text-nature-400 ml-0.5">▼</span>
-                        )}
-                    </button>
+                                <span aria-hidden="true">📍</span>
+                                {radiusSettings ? (radiusSettings.radiusKm < 1 ? t('{n}m', { n: Math.round(radiusSettings.radiusKm * 1000) }) : t('{n}km', { n: radiusSettings.radiusKm })) : t('Distance')}
+                                <span aria-hidden="true">▾</span>
+                            </button>
+                            {moreChip}
+                        </ChipBar>
+                    )}
                 </div>
-                )}
+                <CategoryPickerModal
+                    visible={showCategoryPicker && typeFilter !== 'event' && typeFilter !== 'poll'}
+                    selected={categoryFilter}
+                    onSelect={(catId) => setCategoryFilter(catId)}
+                    onClose={closeCategoryPicker}
+                />
             </div>
 
                 {/* Connected Communities — multi-toggle (only if peer nodes exist) */}
@@ -4434,7 +4388,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                 <button
                                     key={peer.publicUrl}
                                     onClick={() => { setEnabledPeers(togglePeer(enabledPeers, peer.publicUrl)); }}
-                                    className={`px-3 py-1.5 rounded-lg border-2 text-xs font-bold cursor-pointer whitespace-nowrap transition-all shadow-sm ${
+                                    className={`min-h-[44px] px-3 py-1.5 rounded-lg border-2 text-xs font-bold cursor-pointer whitespace-nowrap transition-all shadow-sm ${
                                         isOn ? 'border-indigo-400 dark:border-indigo-600 bg-indigo-100 dark:bg-indigo-900/40 text-indigo-800 dark:text-indigo-300' : 'border-nature-200 dark:border-nature-800 bg-white/50 dark:bg-nature-950/50 text-nature-500 dark:text-nature-400'
                                     }`}
                                 >
@@ -4575,6 +4529,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
 
                 const narrowed = !!searchQuery.trim() || !!selectedTag || !!selectedFree || !!radiusSettings || categoryFilter !== 'all' || typeFilter !== 'all'
                     || groupFilter !== 'all' || beansOnly || foundingOnly;
+                // "Nothing here yet" is only for a Market with nothing in it. The node narrows by group, category and kind, so an
+                // empty answer under any of them says nothing about the rest: that list is a filtered one, with its Clear.
+                const nothingPosted = !narrowed && posts.length === 0;
                 // The whole Market, under no search, filter or picked distance: where the stamp is taken and the line may show.
                 const seenEligible = !visitor && !narrowed && searchResults === null && near?.from !== 'setting';
                 if (seenEligible) newestOnScreen.current = newestListed(unpinnedFiltered, orderNow) ?? newestOnScreen.current;
@@ -4596,16 +4553,17 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                     return (
                         <div className="pb-32">
                             {visitor.joinCard}
+                            {filtered.length > 0 && filtersLine}
                             {filtered.length === 0 && examples}
                             {filtered.length === 0 ? (
                                 <div className="bg-white dark:bg-nature-950 border border-nature-200 dark:border-nature-800 rounded-3xl p-8 mt-2 text-center">
                                     <h4 className="font-bold text-lg text-nature-900 dark:text-white mb-2">
-                                        {posts.length > 0 || searchQuery.trim() ? t('No items found') : t('Nothing posted here yet')}
+                                        {nothingPosted ? t('Nothing posted here yet') : t('No items found')}
                                     </h4>
                                     <p className="text-nature-500 dark:text-nature-400 text-sm m-0">
                                         {searchQuery.trim()
                                             ? t('No matches for "{query}".', { query: searchQuery })
-                                            : posts.length > 0 ? t('Try adjusting your filters.') : t('Join to post the first offer.')}
+                                            : nothingPosted ? t('Join to post the first offer.') : t('Try adjusting your filters.')}
                                     </p>
                                     {marketFiltersOn && (
                                         <button type="button" data-testid="market-empty-clear-filters" onClick={clearMarketFilters}
@@ -4727,6 +4685,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         onClick={() => setSelectedPost(post)}
                                         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedPost(post); } }}
                                         role="button"
+                                        data-whole-card
                                         tabIndex={0}
                                         aria-label={openListingLabel(post)}
                                         // The cell IS the card (G2, DESIGN-market-grid-sizes-fable.md §0.3): the grid
@@ -4830,6 +4789,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                             onClick={() => setSelectedPost(post)}
                                             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedPost(post); } }}
                                             role="button"
+                                            data-whole-card
                                             tabIndex={0}
                                             aria-label={openListingLabel(post)}
                                             className="rounded-xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nature-500"
@@ -5007,16 +4967,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             />
                         )}
 
-                        {(filtered.length > 0 || fillRows.length > 0) && (
-                            <ActivityWaterfall
-                                isFullView={false}
-                                isMember={isMember}
-                                onOpenPost={openPostFromActivity}
-                                onOpenProfile={onOpenProfile}
-                                viewerPubkey={identity?.publicKey}
-                            />
-                        )}
-
+                        {(filtered.length > 0 || fillRows.length > 0) && filtersLine}
                         {nearLine}
                         {filtered.length === 0 && fillRows.length === 0 && examples}
                         {filtered.length === 0 && (fillRows.length > 0 || fillPending) ? (
@@ -5031,7 +4982,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                 {examples}
                             </div>
                         ) : filtered.length === 0 ? (
-                            (searchQuery.trim() || radiusSettings || categoryFilter !== 'all' || typeFilter !== 'all' || beansOnly || foundingOnly || posts.length > 0) ? (
+                            !nothingPosted ? (
                                 <div className="bg-white dark:bg-nature-950 border border-nature-200 dark:border-nature-800 rounded-3xl p-10 mt-2 text-center shadow-soft">
                                     <div className="text-5xl opacity-30 mb-4" aria-hidden="true">
                                         {searchQuery.trim() ? '🔍' : radiusSettings ? '📍' : '🛒'}
@@ -5205,24 +5156,12 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                 </div>
             )}
 
-            {/* Floating 'Add Offer/Need' Button */}
-            {!selectedPost && !isVisitor && (
-                <button
-                    onClick={() => onNavigate?.('map-post')}
-                    className="fixed bottom-[calc(var(--bottom-nav-offset)+1.25rem)] md:bottom-6 right-4 z-50 flex items-center justify-center gap-1.5 px-4 py-3 bg-gradient-to-r from-terra-500 to-terra-600 hover:from-terra-600 hover:to-terra-700 dark:from-terra-700 dark:to-terra-800 dark:hover:from-terra-800 dark:hover:to-terra-900 text-white font-bold rounded-full shadow-[0_6px_20px_rgb(203,83,38,0.35)] hover:shadow-[0_8px_25px_rgb(203,83,38,0.45)] transition-all hover:-translate-y-1 group text-sm"
-                    style={{ bottom: 'calc(var(--bottom-nav-offset) + 1.25rem)' }}
-                >
-                    <span className="text-lg leading-none block group-hover:rotate-90 transition-transform duration-300">+</span> {t('ADD POST')}
-                </button>
+            {/* The floating add button. Away while the category tiles are open: it would rest on them. */}
+            {!isVisitor && !showCategoryPicker && (
+                <AddButton testId="market-add-post" words={t('ADD POST')} name={t('Add a post')} onAdd={() => onNavigate?.('map-post')} />
             )}
             {/* Modals */}
-
-            <CategoryPickerModal
-                visible={showCategoryPicker}
-                selected={categoryFilter}
-                onSelect={(catId) => setCategoryFilter(catId)}
-                onClose={() => setShowCategoryPicker(false)}
-            />
+            {showMore && <MarketMoreSheet filters={moreFilters} onClose={() => setShowMore(false)} />}
 
             {dealsModal}
 

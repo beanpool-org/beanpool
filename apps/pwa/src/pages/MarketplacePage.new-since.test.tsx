@@ -208,7 +208,10 @@ describe('MarketplacePage: New since you last looked on the web', () => {
         // A filter: the Offers pill.
         await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Offers/ })); });
         expect(lines()).toHaveLength(0);
+        // All is the way back; the lit pill tapped again changes nothing (27 Dec 2026).
         await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Offers/ })); });
+        expect(lines()).toHaveLength(0);
+        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'All' })); });
         expect(lines()).toHaveLength(1);
 
         // A search.

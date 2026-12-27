@@ -16,6 +16,8 @@
  * event's library colours, nothing wider than the screen, and none of the old raw violets anywhere.
  */
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+// The Report and Block sheet is drawn in report-block-sheet-render.test.ts; here it only has to be a component.
+vi.mock('../../components/ReportBlockSheet', () => ({ ReportBlockSheet: () => null }));
 vi.mock('../../components/useKeepCaretVisible', () => ({ useKeepCaretVisible: () => ({ scrollRef: { current: null }, scrollProps: {} }) }));
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';

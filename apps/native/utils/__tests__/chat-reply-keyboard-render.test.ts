@@ -317,7 +317,7 @@ describe('a Reply asked for with no sheet on the screen', () => {
     it('does not raise the keyboard when a later menu closes', async () => {
         let menu!: ReturnType<typeof useMessageMenu>;
         const Holder = () => { menu = useMessageMenu(); return null; };
-        await act(async () => { root.render(createElement(Holder)); });
+        await act(async () => { root.render(createElement(Holder) as unknown as Parameters<Root['render']>[0]); });
         const focus = vi.fn();
 
         keyboard.up = true;

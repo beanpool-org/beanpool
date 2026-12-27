@@ -159,7 +159,7 @@ try {
     };
     const waiting = [...LANGUAGES];
     await Promise.all([1, 2, 3].map(async () => { while (waiting.length) await inOneLanguage(waiting.shift()); }));
-    check(sentences.size > 15, `added you: the languages really changed (${sentences.size} different sentences)`);
+    check(sentences.size === LANGUAGES.length, `added you: every language was shown (${sentences.size} different sentences of ${LANGUAGES.length})`);
     console.log(`  added you: ${read} rows read in ${LANGUAGES.length} languages, the tallest ${tallest} px`);
 } finally {
     await browser.close();

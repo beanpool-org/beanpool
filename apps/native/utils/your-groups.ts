@@ -395,7 +395,7 @@ export function inviteLandingConvenor(
     card: { convenorCallsign?: string | null } | null | undefined,
 ): string | null {
     const fromRoster = active.find(m => m.role === 'convenor');
-    if (fromRoster) return fromRoster.callsign || fromRoster.memberPubkey.slice(0, 6);
+    if (fromRoster) return fromRoster.callsign || t('A member');
     return card?.convenorCallsign || null;
 }
 

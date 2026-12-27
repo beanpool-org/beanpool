@@ -268,7 +268,7 @@ export default function ContactsScreen() {
         if (n === 0) { Alert.alert(t('Contacts'), addPeopleWords.none()); return; }
         Alert.alert(t('Contacts'), addPeopleWords.ask(n, communityLabel(view, anchor)), [
             { text: t('Cancel'), style: 'cancel' },
-            { text: addPeopleWords.yes(n), onPress: () => { void change((l) => withPeopleAdded(l, people, identity.publicKey, anchor)); } },
+            { text: addPeopleWords.yes(n), onPress: () => { void change((l) => withPeopleAdded(l, people, identity.publicKey, anchor, t('A member'))); } },
         ]);
     };
     // "Is this Dee?": Yes links the contact to who joined, No forgets the invite (and says so). Either way it isn't asked again.

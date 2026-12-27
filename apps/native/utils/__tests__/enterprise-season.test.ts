@@ -68,12 +68,25 @@ describe('state banners every member sees', () => {
         expect(b?.kind === 'winding_up' && b.graceEndedNote).toBeNull();
     });
 
-    it('winding up: one day left, a starter no longer in the keepers list, and the grace note once elapsed', () => {
+    it('winding up: one day left, a starter who is not in the keepers list, and the grace note once elapsed', () => {
         const one = seasonBanner(enterprise({ status: 'winding_up', windUpInitiatedBy: 'abcdef0123456789', windUpGraceEndsAt: new Date(NOW + 0.5 * DAY).toISOString() }), NOW);
-        expect(one?.headline).toBe('Winding up (1 day left · started by abcdef01…)');
+        expect(one?.headline).toBe('Winding up (1 day left)');
         const over = seasonBanner(enterprise({ status: 'winding_up', windUpInitiatedAt: new Date(NOW - 8 * DAY).toISOString(), windUpInitiatedBy: 'lead' }), NOW);
         expect(over?.headline).toBe('Winding up (0 days left · started by Rosa)');
         expect(over?.kind === 'winding_up' && over.graceEndedNote).toBe('The 7-day grace period has elapsed. Ready to be finalised.');
+    });
+
+    // Core's one rule, as the banner says it (its table: beanpool-core group-words.test.ts).
+    it.each([
+        ['a keeper on the list', { windUpInitiatedBy: 'kee' }, 'Winding up (5 days left · started by Tomas)'],
+        ['a keeper on the list with no name', { windUpInitiatedBy: 'kee', keepers: [LEAD, { ...KEEPER, callsign: null }] }, 'Winding up (5 days left · started by a keeper)'],
+        ['a collaborator on the list with no name', { windUpInitiatedBy: 'kee', lifecycle: 'bounded', keepers: [LEAD, { ...KEEPER, callsign: '' }] }, 'Winding up (5 days left · started by a collaborator)'],
+        ['an admin who keeps nothing here', { windUpInitiatedBy: 'admin-pub' }, 'Winding up (5 days left)'],
+        ['an admin who keeps nothing here, a project', { windUpInitiatedBy: 'admin-pub', lifecycle: 'bounded' }, 'Winding up (5 days left)'],
+        ['no starter sent', {}, 'Winding up (5 days left · started by a keeper)'],
+    ])('winding up, started by %s', (_who, over, want) => {
+        const b = seasonBanner(enterprise({ status: 'winding_up', windUpGraceEndsAt: new Date(NOW + 5 * DAY).toISOString(), ...over }), NOW);
+        expect(b?.headline).toBe(want);
     });
 
     it('winding up: never more days left than the 7-day grace period', () => {

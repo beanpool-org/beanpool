@@ -3320,18 +3320,6 @@
   "This project has completed its purpose and wound up permanently. Surplus was returned to the Commons, collaborators were released, and listings are closed.": "এই প্রকল্পটি তার উদ্দেশ্য সম্পন্ন করেছে এবং স্থায়ীভাবে গুটিয়ে নেওয়া হয়েছে। উদ্বৃত্ত কমনসে ফেরত দেওয়া হয়েছে, সহযোগীদের অব্যাহতি দেওয়া হয়েছে এবং তালিকাগুলি বন্ধ করা হয়েছে।",
   "This enterprise has completed its purpose and wound up permanently. Surplus was returned to the Commons, keepers were released, and listings are closed.": "এই উদ্যোগটি তার উদ্দেশ্য সম্পন্ন করেছে এবং স্থায়ীভাবে গুটিয়ে নেওয়া হয়েছে। উদ্বৃত্ত কমনসে ফেরত দেওয়া হয়েছে, কিপারদের অব্যাহতি দেওয়া হয়েছে এবং তালিকাগুলি বন্ধ করা হয়েছে।",
   "Winding Up": "গুটিয়ে নেওয়া হচ্ছে",
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি · {name} শুরু করেছেন)",
-    "other": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি · {name} শুরু করেছেন)"
-  },
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি · একজন সহযোগী শুরু করেছেন)",
-    "other": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি · একজন সহযোগী শুরু করেছেন)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি · একজন কিপার শুরু করেছেন)",
-    "other": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি · একজন কিপার শুরু করেছেন)"
-  },
   "This project is winding down. Listings are inactive and cannot be bought. Any collaborator can stop this during the 7-day grace period.": "এই প্রকল্পটি গুটিয়ে নেওয়া হচ্ছে। তালিকাগুলি নিষ্ক্রিয় এবং কেনা যাবে না। ৭ দিনের গ্রেস পিরিয়ডের মধ্যে যে কোনো সহযোগী এটি বন্ধ করতে পারেন।",
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "এই উদ্যোগটি গুটিয়ে নেওয়া হচ্ছে। তালিকাগুলি নিষ্ক্রিয় এবং কেনা যাবে না। ৭ দিনের গ্রেস পিরিয়ডের মধ্যে যে কোনো কিপার এটি বন্ধ করতে পারেন।",
   "The 7-day grace period has elapsed. Ready to be finalised.": "৭ দিনের গ্রেস পিরিয়ড শেষ হয়েছে। চূড়ান্ত করার জন্য প্রস্তুত।",

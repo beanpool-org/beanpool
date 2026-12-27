@@ -4083,6 +4083,9 @@
   "your standby server needs attention": "yedek sunucunun ilgilenilmesi gerekiyor",
   "this server has alerts: {n}": "bu sunucuda uyarılar var: {n}",
   "suggestions from your AI assistant to approve: {n}": "yapay zekâ asistanının onay bekleyen önerileri: {n}",
+  "An enterprise": "Bir girişim",
+  "Someone": "Biri",
+  "A member or an enterprise": "Bir üye veya bir girişim",
   "{rate}%": "%{rate}",
   "The Beans are held in trust when you confirm.": "Onayladığınızda fasulyeler güvencede tutulur.",
   "The Beans are held in trust when {name} says yes.": "{name} evet dediğinde fasulyeler güvencede tutulur.",
@@ -4102,5 +4105,21 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "Bu takas iptal edilsin mi? Güvencedeki fasulyeler {name} adlı kişiye geri döner.",
   "Deal cancelled. The Beans went back to you.": "Takas iptal edildi. Fasulyeler size geri döndü.",
   "Deal cancelled. The Beans went back to {name}.": "Takas iptal edildi. Fasulyeler {name} adlı kişiye geri döndü.",
-  "the buyer": "alıcı"
+  "the buyer": "alıcı",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "one": "Tasfiye ediliyor ({n} gün kaldı · {name} başlattı)",
+    "other": "Tasfiye ediliyor ({n} gün kaldı · {name} başlattı)"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "one": "Tasfiye ediliyor ({n} gün kaldı · bir sorumlu başlattı)",
+    "other": "Tasfiye ediliyor ({n} gün kaldı · bir sorumlu başlattı)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "one": "Tasfiye ediliyor ({n} gün kaldı · bir iş birlikçi başlattı)",
+    "other": "Tasfiye ediliyor ({n} gün kaldı · bir iş birlikçi başlattı)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "one": "Tasfiye ediliyor ({n} gün kaldı)",
+    "other": "Tasfiye ediliyor ({n} gün kaldı)"
+  }
 }

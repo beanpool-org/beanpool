@@ -36,7 +36,7 @@ function RequestCard({ entry, myPubkey, onOpen, onAccepted, onChanged, community
     const there = community ? [community] as const : [] as const;
     const { theme, colors } = useTheme();
     const peer = entry.participants?.find((p: string) => p !== myPubkey) || entry.request?.from || '';
-    const name = entry.peerCallsign || entry.name || peer.slice(0, 8);
+    const name = entry.peerCallsign || entry.name || t('A member');
     // In place, a photo's path is that community's: made whole there, never left for MemberAvatar to ask the community in
     // use, which would be handed the person's key and that community's face key (#3309 review F2; db.ts requestsInPlace
     // makes it whole first, and this holds for any other way a card in place is filled).

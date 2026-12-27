@@ -4083,6 +4083,9 @@
   "your standby server needs attention": "seva yako ya akiba inahitaji uangalizi",
   "this server has alerts: {n}": "seva hii ina arifa: {n}",
   "suggestions from your AI assistant to approve: {n}": "mapendekezo ya msaidizi wako wa AI ya kuidhinisha: {n}",
+  "An enterprise": "Biashara",
+  "Someone": "Mtu fulani",
+  "A member or an enterprise": "Mwanachama au biashara",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "Maharagwe yanashikiliwa kwa amana unapothibitisha.",
   "The Beans are held in trust when {name} says yes.": "Maharagwe yanashikiliwa kwa amana {name} anapokubali.",
@@ -4102,5 +4105,21 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "Ghairi makubaliano haya? Maharagwe yaliyoshikiliwa kwa amana yanarudi kwa {name}.",
   "Deal cancelled. The Beans went back to you.": "Makubaliano yameghairiwa. Maharagwe yamerudi kwako.",
   "Deal cancelled. The Beans went back to {name}.": "Makubaliano yameghairiwa. Maharagwe yamerudi kwa {name}.",
-  "the buyer": "mnunuzi"
+  "the buyer": "mnunuzi",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "one": "Inafungwa (siku {n} imebaki · ilianzishwa na {name})",
+    "other": "Inafungwa (siku {n} zimebaki · ilianzishwa na {name})"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "one": "Inafungwa (siku {n} imebaki · ilianzishwa na msimamizi)",
+    "other": "Inafungwa (siku {n} zimebaki · ilianzishwa na msimamizi)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "one": "Inafungwa (siku {n} imebaki · ilianzishwa na mshiriki)",
+    "other": "Inafungwa (siku {n} zimebaki · ilianzishwa na mshiriki)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "one": "Inafungwa (siku {n} imebaki)",
+    "other": "Inafungwa (siku {n} zimebaki)"
+  }
 }

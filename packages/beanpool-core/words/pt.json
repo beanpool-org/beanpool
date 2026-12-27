@@ -4083,6 +4083,9 @@
   "your standby server needs attention": "seu servidor reserva precisa de atenção",
   "this server has alerts: {n}": "este servidor tem alertas: {n}",
   "suggestions from your AI assistant to approve: {n}": "sugestões do seu assistente de IA para aprovar: {n}",
+  "An enterprise": "Um empreendimento",
+  "Someone": "Alguém",
+  "A member or an enterprise": "Um membro ou um empreendimento",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "Os feijões ficam em custódia quando você confirmar.",
   "The Beans are held in trust when {name} says yes.": "Os feijões ficam em custódia quando {name} disser que sim.",
@@ -4102,5 +4105,21 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "Cancelar este acordo? Os feijões em custódia voltam para {name}.",
   "Deal cancelled. The Beans went back to you.": "Acordo cancelado. Os feijões voltaram para você.",
   "Deal cancelled. The Beans went back to {name}.": "Acordo cancelado. Os feijões voltaram para {name}.",
-  "the buyer": "quem compra"
+  "the buyer": "quem compra",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "one": "Em encerramento (resta {n} dia · iniciado por {name})",
+    "other": "Em encerramento (restam {n} dias · iniciado por {name})"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "one": "Em encerramento (resta {n} dia · iniciado por um custódio)",
+    "other": "Em encerramento (restam {n} dias · iniciado por um custódio)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "one": "Em encerramento (resta {n} dia · iniciado por um colaborador)",
+    "other": "Em encerramento (restam {n} dias · iniciado por um colaborador)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "one": "Em encerramento (resta {n} dia)",
+    "other": "Em encerramento (restam {n} dias)"
+  }
 }

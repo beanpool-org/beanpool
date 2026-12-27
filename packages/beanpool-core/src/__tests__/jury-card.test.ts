@@ -178,7 +178,7 @@ describe('the jury card', () => {
         expect(lists.didNotServe).toMatch(/^Didn't serve: M\d+/);
         expect(juryClosedLists(served())).toBeNull();
         expect(juryClosedLists({ voted: [], didNotServe: [{ publicKey: key(3), callsign: null }] })).toEqual(expect.objectContaining({
-            voted: 'Voted: nobody', didNotServe: `Didn't serve: ${key(3).slice(0, 8)}`,
+            voted: 'Voted: nobody', didNotServe: "Didn't serve: A member",
         }));
     });
 });

@@ -24,6 +24,7 @@ import { randomBytes } from '@noble/hashes/utils.js';
 import { audienceOf, signedRequestBytes, toBase64, type Signer } from './request-signing.js';
 import { t, tn } from './words.js';
 import { formatHundredths, isHundredths, parseHundredths, type Hundredths } from './hundredths.js';
+import { ledgerPeerName } from './money-words.js';
 import { isPriceUnit } from './price-units.js';
 
 /** The two periods a standing deal runs by. */
@@ -895,8 +896,8 @@ export function standingSheet(tx: StandingDealRow, actingAs: string, kind: Stand
     if ((kind === 'ask' && !moves.askLower) || (kind === 'lower' && !moves.lower) || (kind === 'answer' && !moves.answerLower)) return null;
     const unit: StandingPeriodUnit = tx.standingUnit === 'month' ? 'month' : 'week';
     const title = tx.postTitle || t('A standing deal');
-    const payeeName = tx.sellerCallsign || t('A member');
-    const payerName = tx.buyerCallsign || t('A member');
+    const payeeName = ledgerPeerName({ name: tx.sellerCallsign });
+    const payerName = ledgerPeerName({ name: tx.buyerCallsign });
     const from = day(l.from);
     const base = { standingId: tx.standingId, unit, periodNo: l.n, amount_c: l.amount_c, cancel: t('Cancel') };
     if (kind === 'answer') {
@@ -1041,8 +1042,8 @@ export function standingPanel(tx: StandingDealRow, actingAs: string, day: (iso: 
     const payer = tx.buyerPublicKey === actingAs;
     if (!payer && tx.sellerPublicKey !== actingAs) return null;
     const beans = (isHundredths(tx.standingBeans_c) ? tx.standingBeans_c : 0);
-    const payeeName = tx.sellerCallsign || t('A member');
-    const payerName = tx.buyerCallsign || t('A member');
+    const payeeName = ledgerPeerName({ name: tx.sellerCallsign });
+    const payerName = ledgerPeerName({ name: tx.buyerCallsign });
     const next = tx.standingNextDueAt || new Date(now).toISOString();
     const paidOn = tx.completedAt || tx.createdAt || tx.standingStartsAt || next;
     const short = shortPeriodOf(tx);
@@ -1121,8 +1122,8 @@ export function standingStopConfirm(tx: StandingDealRow, actingAs: string, day: 
     return {
         title: short ? standingLines.stopNowConfirm() : standingLines.stopConfirm(unit),
         body: short
-            ? (payer ? standingLines.stopNowConfirmPayer(unit, beans, tx.sellerCallsign || t('A member'), day(short.dueAt)) : standingLines.stopNowConfirmPayee(unit, beans, day(short.dueAt)))
-            : (payer ? standingLines.stopConfirmPayer(unit, tx.sellerCallsign || t('A member')) : standingLines.stopConfirmPayee(day(next))),
+            ? (payer ? standingLines.stopNowConfirmPayer(unit, beans, ledgerPeerName({ name: tx.sellerCallsign }), day(short.dueAt)) : standingLines.stopNowConfirmPayee(unit, beans, day(short.dueAt)))
+            : (payer ? standingLines.stopConfirmPayer(unit, ledgerPeerName({ name: tx.sellerCallsign })) : standingLines.stopConfirmPayee(day(next))),
         yes: t('Stop it'),
         no: t('Keep it'),
     };
@@ -1139,8 +1140,8 @@ export function standingHistoryLine(tx: StandingDealRow, me: string, day: (iso: 
     if (!payer && tx.sellerPublicKey !== me) return null;
     const unit: StandingPeriodUnit = tx.standingUnit === 'week' ? 'week' : 'month';
     const valid = (iso: string | null | undefined): iso is string => !!iso && Number.isFinite(Date.parse(iso));
-    const payeeName = tx.sellerCallsign || t('A member');
-    const payerName = tx.buyerCallsign || t('A member');
+    const payeeName = ledgerPeerName({ name: tx.sellerCallsign });
+    const payerName = ledgerPeerName({ name: tx.buyerCallsign });
     if (tx.standingEndedReason === 'stopped' && valid(tx.standingShortSince) && valid(tx.standingEndedAt)) {
         if (tx.standingStoppedBy === me) return standingLines.historyStoppedByYou(unit, day(tx.standingEndedAt));
         const name = tx.standingStoppedBy === tx.buyerPublicKey ? payerName : tx.standingStoppedBy === tx.sellerPublicKey ? payeeName : t('A member');
@@ -1192,7 +1193,7 @@ export function standingNeedsLine(tx: StandingDealRow, me: string, now: number, 
             ? t('{title}: {beans} Beans due today · until {date}', { title, beans, date: until })
             : tn(days, '{title}: {beans} Beans {n} day overdue · until {date}', '{title}: {beans} Beans {n} days overdue · until {date}', { title, beans, date: until });
     } else {
-        const name = tx.buyerCallsign || t('A member');
+        const name = ledgerPeerName({ name: tx.buyerCallsign });
         label = days < 1
             ? t("{name}'s {beans} Beans for {title}: due today · we try until {date} · you can stop it now", { name, beans, title, date: until })
             : tn(days, "{name}'s {beans} Beans for {title}: {n} day overdue · we try until {date} · you can stop it now",
@@ -1211,7 +1212,7 @@ export function standingAskNeedsLine(tx: StandingDealRow, me: string, day: (iso:
     const l = standingLowerable(tx);
     if (!l || !l.ask || !me || tx.sellerPublicKey !== me) return null;
     const unit: StandingPeriodUnit = tx.standingUnit === 'week' ? 'week' : 'month';
-    const label = standingLines.askedNotice(unit, tx.buyerCallsign || t('A member'), l.ask.beans_c, l.amount_c, day(l.from), tx.postTitle || t('A standing deal'));
+    const label = standingLines.askedNotice(unit, ledgerPeerName({ name: tx.buyerCallsign }), l.ask.beans_c, l.amount_c, day(l.from), tx.postTitle || t('A standing deal'));
     return { kind: 'ask', role: 'payee', label, accent: true, standingId: tx.standingId!, txId: tx.id ?? null, postId: tx.postId ?? null };
 }
 

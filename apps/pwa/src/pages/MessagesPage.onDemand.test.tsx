@@ -178,7 +178,8 @@ describe('Messages with members on demand', () => {
         vi.mocked(getMemberCards).mockRejectedValueOnce(new TypeError('Failed to fetch'));
         render(<MessagesPage identity={identity} />);
         await waitFor(() => expect(keysAsked()).toEqual([DOV]));
-        const row = await screen.findByText(`${DOV.slice(0, 12)}…`);
+        const row = await screen.findByText('A member or an enterprise');
+        expect(document.body.textContent).not.toContain(DOV.slice(0, 8));
         expect(screen.queryByText('Dov')).toBeNull();
         // The next change: the member opens that chat.
         await act(async () => { fireEvent.click(row); });

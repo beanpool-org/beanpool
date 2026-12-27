@@ -4083,6 +4083,9 @@
   "your standby server needs attention": "آپ کے اسٹینڈ بائی سرور کو توجہ درکار ہے",
   "this server has alerts: {n}": "اس سرور پر الرٹس ہیں: {n}",
   "suggestions from your AI assistant to approve: {n}": "منظوری کے لیے آپ کے AI معاون کی تجاویز: {n}",
+  "An enterprise": "ایک انٹرپرائز",
+  "Someone": "کوئی",
+  "A member or an enterprise": "ایک رکن یا ایک انٹرپرائز",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "آپ کی تصدیق پر پھلیاں امانت میں رکھی جائیں گی۔",
   "The Beans are held in trust when {name} says yes.": "{name} کے ہاں کہنے پر پھلیاں امانت میں رکھی جائیں گی۔",
@@ -4102,5 +4105,21 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "یہ سودا منسوخ کریں؟ امانت میں رکھی پھلیاں {name} کو واپس جائیں گی۔",
   "Deal cancelled. The Beans went back to you.": "سودا منسوخ ہو گیا۔ پھلیاں آپ کو واپس مل گئیں۔",
   "Deal cancelled. The Beans went back to {name}.": "سودا منسوخ ہو گیا۔ پھلیاں {name} کو واپس چلی گئیں۔",
-  "the buyer": "خریدار"
+  "the buyer": "خریدار",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "one": "ختم کرنے کا عمل جاری ہے ({n} دن باقی · شروع کنندہ: {name})",
+    "other": "ختم کرنے کا عمل جاری ہے ({n} دن باقی · شروع کنندہ: {name})"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "one": "ختم کرنے کا عمل جاری ہے ({n} دن باقی · ایک نگران کی جانب سے شروع کردہ)",
+    "other": "ختم کرنے کا عمل جاری ہے ({n} دن باقی · ایک نگران کی جانب سے شروع کردہ)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "one": "ختم کرنے کا عمل جاری ہے ({n} دن باقی · ایک معاون کی جانب سے شروع کردہ)",
+    "other": "ختم کرنے کا عمل جاری ہے ({n} دن باقی · ایک معاون کی جانب سے شروع کردہ)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "one": "ختم کرنے کا عمل جاری ہے ({n} دن باقی)",
+    "other": "ختم کرنے کا عمل جاری ہے ({n} دن باقی)"
+  }
 }

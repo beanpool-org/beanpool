@@ -82,7 +82,7 @@ import { copiesRuleForScreen } from '../../utils/copies-rule';
 import { VaultMoveCard } from '../../components/VaultMoveCard';
 import { SSO_PROVIDER_NAMES, type SsoProvider } from '../../utils/sso-providers';
 import { signedPost, anchorUrl as getAnchorUrl } from '../../utils/node-post';
-import { DEAL_WORDS, ASKED_PUSH_WORDS, FEEDBACK_LIVE, FORUM_PUSH_WORDS, NEW_EVENT_PUSH_WORDS, askedPushOn, forumNoticesOn, forumPublicOn, newEventPushOn, beanPoolSettingsEntries, CONTACT_VALUE_LIMIT, knockSwitchShown, MEMBER_NAME_MAX, memberNameLine, NAME_BOX_WORDS, notANameIn, PEEK_WORDS, signInsToRefresh, settingSaver, t, word, formatNumber, type QuizResult, type ReadState, showInviterSwitchWords, SIGN_OUT_WORDS, deleteRowLine } from '@beanpool/core';
+import { DEAL_WORDS, ASKED_PUSH_WORDS, FEEDBACK_LIVE, FORUM_PUSH_WORDS, NEW_EVENT_PUSH_WORDS, askedPushOn, forumNoticesOn, forumPublicOn, newEventPushOn, beanPoolSettingsEntries, CONTACT_VALUE_LIMIT, knockSwitchShown, ledgerPeerName, MEMBER_NAME_MAX, memberNameLine, NAME_BOX_WORDS, notANameIn, PEEK_WORDS, signInsToRefresh, settingSaver, t, word, formatNumber, type QuizResult, type ReadState, showInviterSwitchWords, SIGN_OUT_WORDS, deleteRowLine } from '@beanpool/core';
 import { openBeanPoolWebsite } from '../../utils/beanpool-links';
 import { PricingGuideModal } from '../../components/PricingGuideModal';
 import { useNodeProfile } from '../../utils/use-node-profile';
@@ -1189,7 +1189,7 @@ export default function SettingsScreen() {
             // Unblock lifts them all (utils/blocklist.ts).
             const pubkeys = await getBlockedPeople();
             const items = await Promise.all(pubkeys.map(async (pk) => {
-                let callsign = pk.length > 16 ? `${pk.slice(0, 8)}...${pk.slice(-6)}` : pk;
+                let callsign = ledgerPeerName({}); // an enterprise can be blocked too, and this phone holds no card for one
                 try {
                     const profile = await getMemberProfile(pk);
                     if (profile?.callsign) callsign = profile.callsign;
@@ -3649,7 +3649,7 @@ export default function SettingsScreen() {
                                                 </Pressable>
                                             </View>
                                             {identity?.publicKey && (
-                                                <BlockedFriendRemove myKey={identity.publicKey} pubkey={item.pubkey} callsign={item.callsign || item.pubkey.slice(0, 8)} />
+                                                <BlockedFriendRemove myKey={identity.publicKey} pubkey={item.pubkey} callsign={item.callsign || t('A member')} />
                                             )}
                                         </View>
                                     ))}

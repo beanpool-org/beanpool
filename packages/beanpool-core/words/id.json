@@ -3881,6 +3881,9 @@
   "your standby server needs attention": "server siagamu perlu diperhatikan",
   "this server has alerts: {n}": "server ini punya peringatan: {n}",
   "suggestions from your AI assistant to approve: {n}": "saran dari asisten AI-mu untuk disetujui: {n}",
+  "An enterprise": "Sebuah usaha",
+  "Someone": "Seseorang",
+  "A member or an enterprise": "Seorang anggota atau sebuah usaha",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "Kacang disimpan dalam jaminan saat Anda mengonfirmasi.",
   "The Beans are held in trust when {name} says yes.": "Kacang disimpan dalam jaminan saat {name} setuju.",
@@ -3899,5 +3902,17 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "Batalkan kesepakatan ini? Kacang yang disimpan dalam jaminan kembali kepada {name}.",
   "Deal cancelled. The Beans went back to you.": "Kesepakatan dibatalkan. Kacang telah kembali kepada Anda.",
   "Deal cancelled. The Beans went back to {name}.": "Kesepakatan dibatalkan. Kacang telah kembali kepada {name}.",
-  "the buyer": "pembeli"
+  "the buyer": "pembeli",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "other": "Sedang ditutup (tersisa {n} hari · dimulai oleh {name})"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "other": "Sedang ditutup (tersisa {n} hari · dimulai oleh pengurus)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "other": "Sedang ditutup (tersisa {n} hari · dimulai oleh kolaborator)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "other": "Sedang ditutup (tersisa {n} hari)"
+  }
 }

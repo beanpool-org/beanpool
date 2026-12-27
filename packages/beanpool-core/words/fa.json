@@ -4083,6 +4083,9 @@
   "your standby server needs attention": "سرور پشتیبان شما به رسیدگی نیاز دارد",
   "this server has alerts: {n}": "هشدارهای این سرور: {n}",
   "suggestions from your AI assistant to approve: {n}": "پیشنهادهای دستیار هوش مصنوعی شما در انتظار تأیید: {n}",
+  "An enterprise": "یک طرح تجاری",
+  "Someone": "یک نفر",
+  "A member or an enterprise": "یک عضو یا یک طرح تجاری",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "وقتی تأیید کنید، لوبیا در امانت نگهداری می‌شود.",
   "The Beans are held in trust when {name} says yes.": "وقتی {name} موافقت کند، لوبیا در امانت نگهداری می‌شود.",
@@ -4102,5 +4105,21 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "این معامله لغو شود؟ لوبیای نگه‌داشته در امانت به {name} برمی‌گردد.",
   "Deal cancelled. The Beans went back to you.": "معامله لغو شد. لوبیا به شما برگشت.",
   "Deal cancelled. The Beans went back to {name}.": "معامله لغو شد. لوبیا به {name} برگشت.",
-  "the buyer": "خریدار"
+  "the buyer": "خریدار",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "one": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط {name})",
+    "other": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط {name})"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "one": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط یک مدیر)",
+    "other": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط یک مدیر)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "one": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط یک همکار)",
+    "other": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط یک همکار)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "one": "در حال تصفیه ({n} روز باقی‌مانده)",
+    "other": "در حال تصفیه ({n} روز باقی‌مانده)"
+  }
 }

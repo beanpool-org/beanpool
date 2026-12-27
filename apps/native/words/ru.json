@@ -3916,24 +3916,6 @@
   "This project has completed its purpose and wound up permanently. Surplus was returned to the Commons, collaborators were released, and listings are closed.": "Этот проект выполнил свои цели и окончательно закрыт. Излишек средств возвращён в Общие проекты, сотрудники освобождены от обязанностей, а объявления закрыты.",
   "This enterprise has completed its purpose and wound up permanently. Surplus was returned to the Commons, keepers were released, and listings are closed.": "Это предприятие выполнило свои цели и окончательно закрыто. Излишек средств возвращён в Общие проекты, хранители освобождены от обязанностей, а объявления закрыты.",
   "Winding Up": "Закрытие",
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "Закрытие (остался {n} день · запустил(а) {name})",
-    "few": "Закрытие (осталось {n} дня · запустил(а) {name})",
-    "many": "Закрытие (осталось {n} дней · запустил(а) {name})",
-    "other": "Закрытие (осталось {n} дня · запустил(а) {name})"
-  },
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "Закрытие (остался {n} день · запустил сотрудник)",
-    "few": "Закрытие (осталось {n} дня · запустил сотрудник)",
-    "many": "Закрытие (осталось {n} дней · запустил сотрудник)",
-    "other": "Закрытие (осталось {n} дня · запустил сотрудник)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "Закрытие (остался {n} день · запустил хранитель)",
-    "few": "Закрытие (осталось {n} дня · запустил хранитель)",
-    "many": "Закрытие (осталось {n} дней · запустил хранитель)",
-    "other": "Закрытие (осталось {n} дня · запустил хранитель)"
-  },
   "This project is winding down. Listings are inactive and cannot be bought. Any collaborator can stop this during the 7-day grace period.": "Этот проект сворачивает деятельность. Объявления неактивны. Любой сотрудник может остановить закрытие в течение 7-дневного льготного периода.",
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Это предприятие сворачивает деятельность. Объявления неактивны. Любой хранитель может остановить закрытие в течение 7-дневного льготного периода.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "7-дневный льготный период истёк. Готово к окончательному закрытию.",

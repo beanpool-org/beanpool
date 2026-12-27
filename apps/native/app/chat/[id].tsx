@@ -654,7 +654,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                 // read, refused the same way, shows the chat's not-available words (loadMessages).
                 if (!inViewRef.current) return;
                 console.warn('[Chat] Could not read this conversation:', e?.message || e);
-                setPeerName(String(id).slice(0, 8));
+                setPeerName(t('Chat'));
                 return;
             }
             if (res) {
@@ -717,11 +717,11 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                     setPromptReviewForTx({
                         txId: String(txIdParam),
                         targetPubkey: res.otherPubkey,
-                        targetCallsign: res.name || res.otherCallsign || String(id).slice(0, 8)
+                        targetCallsign: dmPeerName(res)
                     });
                 }
             } else {
-                setPeerName(String(id).slice(0, 8));
+                setPeerName(t('Chat'));
             }
         }
     }, [id, identity, triggerReview, at]);

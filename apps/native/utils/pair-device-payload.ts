@@ -37,7 +37,10 @@ export function pairingPayload(identity: PairingAccount, mnemonic: string[] | nu
     };
 }
 
-/** The sheet's Account row: the name that is sent, or with none the key's short form (as the members list shows one). */
-export function pairingAccountLabel(identity: Pick<PairingAccount, 'callsign' | 'publicKey'>, memberName: string | null | undefined): string {
-    return pairingName(identity.callsign, memberName) || identity.publicKey.slice(0, 8);
+/**
+ * The sheet's Account row: the name that is sent, or with none `nameless`, the screen's word (the row under it shows the key).
+ * This file is on the 12 words' key path and loads no words of its own (core recovery-path-files.test.ts).
+ */
+export function pairingAccountLabel(identity: Pick<PairingAccount, 'callsign'>, memberName: string | null | undefined, nameless: string): string {
+    return pairingName(identity.callsign, memberName) || nameless;
 }

@@ -3881,6 +3881,9 @@
   "your standby server needs attention": "你的备用服务器需要处理",
   "this server has alerts: {n}": "此服务器有警报：{n}",
   "suggestions from your AI assistant to approve: {n}": "等待批准的 AI 助手建议：{n}",
+  "An enterprise": "一家企业",
+  "Someone": "某人",
+  "A member or an enterprise": "一位成员或一家企业",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "你确认后，豆子将被托管。",
   "The Beans are held in trust when {name} says yes.": "{name} 同意后，豆子将被托管。",
@@ -3899,5 +3902,17 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "取消这笔交易吗？托管中的豆子会退还给 {name}。",
   "Deal cancelled. The Beans went back to you.": "交易已取消。豆子已退还给你。",
   "Deal cancelled. The Beans went back to {name}.": "交易已取消。豆子已退还给 {name}。",
-  "the buyer": "买方"
+  "the buyer": "买方",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "other": "清算中（剩余 {n} 天 · 由 {name} 发起）"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "other": "清算中（剩余 {n} 天 · 由管理者发起）"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "other": "清算中（剩余 {n} 天 · 由协作者发起）"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "other": "清算中（剩余 {n} 天）"
+  }
 }

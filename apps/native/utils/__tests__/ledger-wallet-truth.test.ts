@@ -367,8 +367,8 @@ describe('no balance read is never 0 Beans on the phone either (owed web walk, 2
             expect(text().includes('—'), 'a dash where the figure goes').toBe(c.dash);
             expect(text().includes('+120'), 'the figure read').toBe(!c.fails);
             if (c.fails) expect(text()).not.toMatch(/\+0(?!\.)/);
-            expect(text().includes('needs 1 completed trade'), '"needs 1 completed trade"').toBe(c.needsTrade);
-            expect(text().includes('Direct sends are unlocked'), 'the first-trade lock words').toBe(false);
+            expect(text().includes('after your first trade'), 'the first-trade words').toBe(c.needsTrade);
+            expect(text().includes('You hold none right now'), 'the none-held words').toBe(false);
         });
     }
 });
@@ -390,23 +390,23 @@ describe('an unread standing is never 0 and never a level on the phone either (r
     const LEVELS: Array<[string, () => string | null, string | null, string | null]> = [
         ["the page header's level chip", () => of('ledger-tier-chip'), null, '🌱Newcomer'],
         ["the trust card's level", () => of('ledger-level-name'), '—', 'Newcomer'],
-        ["the trust card's line", () => of('ledger-level-line'), 'Level — of 4 · credit line — Beans', 'Level 1 of 4 · credit line 150 Beans'],
-        ['"more trust to" the next level', () => (/more trust to/.test(text()) ? 'shown' : null), null, 'shown'],
-        ['"You\'re here"', () => (text().includes("You're here") ? 'shown' : null), null, 'shown'],
-        ['the next level card', () => (text().includes('🚀 Reach') ? 'shown' : null), null, 'shown'],
-        ['"Reach … (… to go)"', () => (/to go\) from the real value/.test(text()) ? 'shown' : null), null, null],
+        ["the trust card's line", () => of('ledger-level-line'), null, 'Level 1 of 4'],
+        ['the trust points', () => of('ledger-trust-points'), null, '3 trust points'],
+        ['the way to the next level', () => of('ledger-trust-to-go'), null, '197 more to 🏠 Resident'],
+        ['"You are here"', () => of('level-here'), null, 'You are here'],
+        ['the next level card', () => (text().includes('To reach') ? 'shown' : null), null, 'shown'],
     ];
     const TILES: Array<[string, () => string | null, string | null, string | null]> = [
         ['the Credit line on the Wallet strip', () => of('ledger-metric-credit-line'), '—', '150'],
+        ['its size in help', () => of('ledger-credit-size'), null, 'about 4 hours of help'],
         ['the Commons figure', () => (text().includes('12.50') ? 'shown' : null), null, 'shown'],
     ];
-    // The whole screen, less the two places that list every level by name as a catalogue (the shelf and the level it
-    // inspects), names no level while the standing is unread: a level claimed anywhere else (a header, a card, a line
+    // The whole screen, less the one place that lists every level by name as a catalogue (the four levels), names no level while the standing is unread: a level claimed anywhere else (a header, a card, a line
     // added later) fails here, not only the ones listed above.
     const LEVEL_NAME = /Newcomer|Resident|Steward|Elder/;
     const claims = () => {
         const copy = host.cloneNode(true) as HTMLElement;
-        for (const id of ['levels-shelf', 'level-detail']) copy.querySelector(`[data-testid="${id}"]`)?.remove();
+        for (const id of ['levels-list']) copy.querySelector(`[data-testid="${id}"]`)?.remove();
         return copy.textContent ?? '';
     };
     for (const standing of ['its read failed', 'first open, none of the node\'s figures here', 'read'] as Standing[]) {
@@ -418,7 +418,8 @@ describe('an unread standing is never 0 and never a level on the phone either (r
                 net.answer = (name, args) => (name === 'getBalance' ? Promise.resolve(FIRST_OPEN) : answer(name, args));
             }
             await render();
-            expect(byTestId('levels-shelf'), 'the shelf is drawn (so the whole-screen check is not vacuous)').toBeTruthy();
+            await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Levels')!, 'Levels');
+            expect(byTestId('levels-list'), 'the list is drawn (so the whole-screen check is not vacuous)').toBeTruthy();
             for (const [what, get, unreadReads, readReads] of LEVELS) expect(get(), what).toBe(unread ? unreadReads : readReads);
             if (unread) {
                 expect(claims(), 'the Levels tab, outside the list of levels').not.toMatch(LEVEL_NAME);

@@ -183,15 +183,15 @@ const heldRows = () => Array.from(host.querySelectorAll('[data-testid="ledger-he
 const styleOf = (el: Element | null | undefined) => JSON.parse(el?.getAttribute('data-style') || '{}');
 
 describe('the Ledger opens the deals behind what is held in trust (deals S6)', () => {
-    it('the HELD IN TRUST total is a button, at least 44 dp tall, that opens Your deals on In Progress', async () => {
+    it('the Held in trust total is a button, at least 44 dp tall, that opens Your deals on In Progress', async () => {
         await openWallet();
         const total = byTestId('ledger-in-escrow');
         expect(total?.tagName).toBe('BUTTON');
         expect(total?.getAttribute('role')).toBe('button');
         // Its name is what it shows, and the hint says where it goes.
         // 15 Beans held (1500 hundredths), written as every figure is ("15.0" before).
-        expect(total?.textContent).toBe('15HELD IN TRUST');
-        expect(total?.textContent).toContain('HELD IN TRUST');
+        expect(total?.textContent).toBe('15Held in trust');
+        expect(total?.textContent).toContain('Held in trust');
         expect(total?.getAttribute('data-hint')).toBe('Opens your deals in progress');
         expect(styleOf(total).minHeight).toBeGreaterThanOrEqual(44);
 
@@ -249,7 +249,8 @@ describe('the Ledger opens the deals behind what is held in trust (deals S6)', (
         expect(heldRows()).toHaveLength(1);
         expect(heldRows()[0].textContent).toContain('Market deal');
         for (const name of ['Purchase in another community', 'Sent back to you: Purchase in another community', 'Another community', 'The Commons', 'Pledge to a project']) {
-            const title = Array.from(host.querySelectorAll('span')).find((s) => s.textContent === name);
+            // The row's title, the last of its name: the Wallet's Commons tile above the list says "The Commons" too.
+            const title = Array.from(host.querySelectorAll('span')).filter((s) => s.textContent === name).at(-1);
             expect(title, name).toBeTruthy();
             expect(title?.closest('button'), name).toBeNull();
         }
@@ -291,7 +292,7 @@ describe("each Ledger row says what happened, from the deal's state (design 2.8,
         await openWallet();
         const spans = Array.from(host.querySelectorAll('span'));
         for (const [, name, quiet] of WANT) {
-            const title = spans.find((s) => s.textContent === name);
+            const title = spans.filter((s) => s.textContent === name).at(-1);
             expect(title, name).toBeTruthy();
             // A cancelled pair is drawn quiet: the title takes the muted colour the other rows' titles don't.
             expect(styleOf(title).color === styleOf(spans.find((s) => s.textContent === WANT[0][1])).color, `${name} quiet`).toBe(!quiet);

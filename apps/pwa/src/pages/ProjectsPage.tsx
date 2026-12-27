@@ -815,7 +815,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                                     )}
                                                 </div>
                                                 <div className="min-w-0 flex-1">
-                                                    <h4 className="font-extrabold text-base text-nature-950 dark:text-white truncate">{e.name}</h4>
+                                                    <h4 className="font-extrabold text-base text-nature-950 dark:text-white break-words line-clamp-2">{e.name}</h4>
                                                     <div className="flex items-center gap-1.5 flex-wrap mt-1">
                                                         {summary?.paused ? (
                                                             <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-bp-chip-warn-tint text-bp-chip-warn-ink border border-transparent">
@@ -925,7 +925,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                         <div>
                                             <div className="flex items-start justify-between gap-2">
                                                 <div className="min-w-0 flex-1">
-                                                    <h4 className="font-extrabold text-base text-nature-950 dark:text-white truncate">{groupNameShown({ name: g.name, kind: (g as { groupKind?: string; kind?: string }).groupKind ?? (g as { kind?: string }).kind })}</h4>
+                                                    <h4 className="font-extrabold text-base text-nature-950 dark:text-white break-words line-clamp-2">{groupNameShown({ name: g.name, kind: (g as { groupKind?: string; kind?: string }).groupKind ?? (g as { kind?: string }).kind })}</h4>
                                                     <div className="flex items-center gap-2 mt-1">
                                                         {category && (
                                                             <span className="text-[11px] font-bold text-text-muted capitalize">
@@ -1040,7 +1040,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                                 className="w-10 h-10 rounded-full object-cover shrink-0 border border-nature-200 dark:border-nature-800"
                                             />
                                             <div className="min-w-0 flex-1">
-                                                <h4 className="font-extrabold text-base text-nature-950 dark:text-white truncate">{groupNameShown({ name: g.name, kind: (g as { groupKind?: string; kind?: string }).groupKind ?? (g as { kind?: string }).kind })}</h4>
+                                                <h4 className="font-extrabold text-base text-nature-950 dark:text-white break-words line-clamp-2">{groupNameShown({ name: g.name, kind: (g as { groupKind?: string; kind?: string }).groupKind ?? (g as { kind?: string }).kind })}</h4>
                                                 <div className="flex items-center gap-2 mt-1">
                                                     <span className="text-[11px] font-bold text-text-muted capitalize">
                                                         🏷️ {named(CATEGORY_WORDS, g.category, g.category.replace(/_/g, ' '))}

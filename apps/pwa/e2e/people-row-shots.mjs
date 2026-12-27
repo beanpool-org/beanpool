@@ -21,7 +21,7 @@ process.chdir(PWA_DIR);
 const argAt = (flag) => { const i = process.argv.indexOf(flag); return i > 0 ? process.argv[i + 1] : null; };
 const OUT_DIR = path.resolve(argAt('--out') ?? path.join(PWA_DIR, 'e2e', 'screenshots', 'people-row'));
 fs.mkdirSync(OUT_DIR, { recursive: true });
-setTimeout(() => { console.error('\nStopped after 240 s, not finished.'); process.exit(2); }, 240_000).unref();
+setTimeout(() => { console.error('\nStopped after 420 s, not finished.'); process.exit(2); }, 420_000).unref();
 
 const failures = [];
 const check = (ok, what) => { if (ok) console.log(`  ok ${what}`); else { failures.push(what); console.error(`  x ${what}`); } };
@@ -43,9 +43,10 @@ const ANSWERS = {
     '/api/community/info': { memberCount: 5, profile: 'local', features: {} },
 };
 
-const server = await createServer({ configFile: path.join(PWA_DIR, 'vite.config.ts'), root: PWA_DIR, server: { port: 0 }, optimizeDeps: { entries: ['e2e/people-row-harness.html'] }, logLevel: 'error' });
+const server = await createServer({ configFile: path.join(PWA_DIR, 'vite.config.ts'), root: PWA_DIR, server: { host: '127.0.0.1', port: 0 }, optimizeDeps: { entries: ['e2e/people-row-harness.html'] }, logLevel: 'error' });
 await server.listen();
-const base = `http://localhost:${server.httpServer.address().port}/e2e/people-row-harness.html`;
+// 127.0.0.1 both ways: "localhost" can reach another worktree's dev server on the same port, and measure its code.
+const base = `http://127.0.0.1:${server.httpServer.address().port}/e2e/people-row-harness.html`;
 const browser = await chromium.launch();
 
 async function open(view, dark, ready, language = 'en') {
@@ -62,7 +63,8 @@ async function open(view, dark, ready, language = 'en') {
     page.setDefaultTimeout(30_000);
     page.on('pageerror', (e) => failures.push(`page error: ${e}`));
     await page.goto(`${base}?view=${view}&lang=${language}`, { waitUntil: 'load', timeout: 120_000 });
-    await page.addStyleTag({ content: 'html { font-size: 130% !important; }' });
+    // No transitions: after a resize, a button still on its way from its old width would be measured there.
+    await page.addStyleTag({ content: 'html { font-size: 130% !important; } *, *::before, *::after { transition: none !important; }' });
     await page.waitForSelector(ready, { timeout: 60_000 });
     await page.evaluate(() => new Promise((r) => setTimeout(r, 300)));
     return { context, page };
@@ -77,6 +79,7 @@ const measure = (page, testid) => page.evaluate((id) => {
         const style = getComputedStyle(name);
         const p = person.getBoundingClientRect();
         return {
+            marks: row.hasAttribute('data-marks'),
             height: Math.round(row.getBoundingClientRect().height * 10) / 10,
             name: name.textContent,
             nameWidth: Math.round(name.getBoundingClientRect().width),
@@ -135,6 +138,36 @@ try {
         await page.screenshot({ path: path.join(OUT_DIR, `garden-320-${theme}.png`) });
         await context.close();
     }
+    // Short names stay whole in the rows with their dates, at 320 to 412 px (owed web walk 27 Dec: German at 360 read
+    // "Wal…" and "Nov…" while 320 showed them whole, since the words came back by screen width).
+    const short = ['Walk1411', 'Nova P'].map((callsign, i) => ({ publicKey: key(String(6 + i)), callsign, joinedAt: ago(9 + i * 40), invitedBy: '', inviteCode: '' }));
+    ANSWERS['/api/community/members'] = short;
+    const asFriends = short.map((m) => ({ publicKey: m.publicKey, callsign: m.callsign, addedAt: ago(2), avatarUrl: null }));
+    ANSWERS['/api/friends/added-you'] = { addedYou: [], more: 0 };
+    for (const language of ['en', 'de', 'fil', 'ta']) {
+        for (const [view, id] of [['friends', 'friend-row'], ['community', 'community-row']]) {
+            // Friends' rows hold 💬 and Remove; in the Community they are strangers, whose button is "+ Add".
+            ANSWERS[`/api/friends/${key('a')}`] = view === 'friends' ? asFriends : [];
+            const { context, page } = await open(view, false, `[data-testid="${id}"]`, language);
+            for (const width of [320, 360, 390, 430, 600]) {
+                await page.setViewportSize({ width, height: 700 });
+                await page.evaluate(() => new Promise((r) => setTimeout(r, 200)));
+                for (const row of await measure(page, id)) {
+                    const lineCut = await page.evaluate(([testid, name]) => Array.from(document.querySelectorAll(`[data-testid="${testid}"]`))
+                        .filter((r) => r.querySelector('[data-testid="person-name"]').textContent === name)
+                        .some((r) => { const line = r.querySelector('[data-testid="person-name"]').nextElementSibling; return line.scrollWidth > line.clientWidth + 1; }), [id, row.name]);
+                    const at = `${language} ${width} px ${id} "${row.name}"`;
+                    check(!row.cut, `${at}: the name is whole`);
+                    check(!lineCut || row.marks, `${at}: its date line is whole, or the buttons are already marks`);
+                    check(row.actions.every((a) => a.beside && a.inside && a.w >= 44 && a.h >= 44), `${at}: every button beside the name, at least 44 x 44`);
+                }
+            }
+            await context.close();
+        }
+    }
+    ANSWERS['/api/community/members'] = members;
+    ANSWERS[`/api/friends/${key('a')}`] = friends;
+
     // The sentence beside "Add back", a short name and a long one, in every language.
     ANSWERS['/api/friends/added-you'] = { addedYou: [members[3], members[1]].map((m) => ({ publicKey: m.publicKey, callsign: m.callsign, avatarUrl: null, addedAt: ago(1) })), more: 0 };
     let read = 0, tallest = 0;

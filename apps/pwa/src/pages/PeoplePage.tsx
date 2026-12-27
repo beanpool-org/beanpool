@@ -4,7 +4,8 @@
  * Multi-view People tab with search, avatars, and relative dates.
  */
 
-import { useState, useEffect, useMemo, useRef, useCallback, type KeyboardEvent } from 'react';
+import { useState, useEffect, useMemo, useRef, useCallback, type KeyboardEvent, type ReactNode } from 'react';
+import { useMarksWhenCut } from '../lib/use-marks-when-cut';
 import {
     getFriends, addFriendApi, removeFriendApi, getAddedYou, getJoinRequests, request,
     type FriendEntry, type Member, type MemberCard, type AddedYou, type CommunityInfo,
@@ -92,18 +93,29 @@ function Avatar({ callsign, avatarUrl, pubkey, size = 40 }: { callsign: string; 
 
 /**
  * A person's row is one line, at most 64 px tall at 320 px with 1.3x text (slice SM9): the face, the name (whole, or ended
- * with an ellipsis), then its buttons beside it, each at least 44 px. Under 360 px the buttons show a mark in place of their
- * words, which stay the button's text for a screen reader.
+ * with an ellipsis), then its buttons beside it, each at least 44 px. Where the buttons' words would leave the name or the
+ * line under it cut (FitRow), they show a mark in place of the words, which stay the button's text for a screen reader.
  */
 const ROW = 'py-[8px] px-[10px] flex items-center gap-[8px] min-w-0';
 const ROW_HOVER = 'transition-colors hover:bg-oat-50/50 dark:hover:bg-nature-800/30';
-const NARROW_MARK = 'max-[359px]:w-[44px] max-[359px]:px-0 max-[359px]:text-[1.125rem]';
-const NARROW_WORDS = 'max-[359px]:sr-only';
+// "!": a button's own padding and text size would otherwise win, by the order Tailwind writes its classes.
+const MARK = '!w-[44px] !px-0 !text-[1.125rem]';
+const markClass = (marks: boolean, mark: string) => (marks ? `${MARK} ${mark}` : '');
 // "Add back" is long in many languages and sits beside a sentence, not a name, so it stays the "+" mark on every phone width.
 const ADD_BACK_MARK = "max-[429px]:w-[44px] max-[429px]:px-0 max-[429px]:text-[1.125rem] max-[429px]:before:content-['+']";
 const ADD_BACK_WORDS = 'max-[429px]:sr-only';
-const MESSAGE_BUTTON = 'min-h-[44px] min-w-[44px] max-[359px]:w-[44px] max-[359px]:px-0 flex items-center justify-center bg-bp-commit-fill hover:bg-bp-commit-hover border-none text-bp-commit-on rounded-lg px-2.5 py-1 text-xs font-bold cursor-pointer shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
-const ADD_BUTTON = `min-h-[44px] min-w-[44px] whitespace-nowrap bg-bp-commit-fill hover:bg-bp-commit-hover border-none text-bp-commit-on rounded-lg px-3 text-xs font-bold cursor-pointer shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${NARROW_MARK} max-[359px]:before:content-['+']`;
+const MESSAGE_BUTTON = 'min-h-[44px] min-w-[44px] flex items-center justify-center bg-bp-commit-fill hover:bg-bp-commit-hover border-none text-bp-commit-on rounded-lg px-2.5 py-1 text-xs font-bold cursor-pointer shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
+const ADD_BUTTON = 'min-h-[44px] min-w-[44px] whitespace-nowrap bg-bp-commit-fill hover:bg-bp-commit-hover border-none text-bp-commit-on rounded-lg px-3 text-xs font-bold cursor-pointer shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
+
+/** A friend's or a member's row: its buttons are marks where their words would cut the name or the line under it. */
+function FitRow({ content, className, testId, children }: { content: string; className: string; testId: string; children: (marks: boolean) => ReactNode }) {
+    const { ref, marks } = useMarksWhenCut(content);
+    return (
+        <div ref={ref} data-testid={testId} data-marks={marks || undefined} className={className}>
+            {children(marks)}
+        </div>
+    );
+}
 
 /** The row's face and name, which open the person. It grows into what the buttons leave, and its words are cut, never wrapped. */
 function PersonButton({ person, avatarUrl, size = 36, line, onOpen }: { person: { publicKey: string; callsign: string }; avatarUrl?: string | null; size?: number; line: string; onOpen: () => void }) {
@@ -116,8 +128,8 @@ function PersonButton({ person, avatarUrl, size = 36, line, onOpen }: { person: 
         >
             <Avatar callsign={person.callsign} avatarUrl={avatarUrl} pubkey={person.publicKey} size={size} />
             <span className="min-w-0">
-                <span data-testid="person-name" title={person.callsign} className="block truncate font-bold text-[0.875rem] leading-tight text-nature-900 dark:text-white group-hover:underline">{person.callsign}</span>
-                <span className="block truncate text-[0.6875rem] leading-tight font-medium mt-0.5 text-nature-500 dark:text-nature-400">{line}</span>
+                <span data-fits data-testid="person-name" title={person.callsign} className="block truncate font-bold text-[0.875rem] leading-tight text-nature-900 dark:text-white group-hover:underline">{person.callsign}</span>
+                <span data-fits className="block truncate text-[0.6875rem] leading-tight font-medium mt-0.5 text-nature-500 dark:text-nature-400">{line}</span>
             </span>
         </button>
     );
@@ -349,13 +361,13 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
     const visibleFound = useMemo(() => (found ? shown(found) : null), [found, identity.publicKey, blockedSet]);
 
     /** 💬, then "+ Add" or the "✓ Friend" they already are: the Community row's buttons, by area or whole list. */
-    const personActions = (m: { publicKey: string; callsign: string }) => (
+    const personActions = (m: { publicKey: string; callsign: string }, marks: boolean) => (
         <div className="shrink-0 ml-auto flex items-center gap-[6px]">
             {onNavigate && (
                 <button
                     type="button"
                     onClick={() => handleMessage(m.publicKey)}
-                    className={MESSAGE_BUTTON}
+                    className={`${MESSAGE_BUTTON} ${markClass(marks, '')}`}
                     title={t('Message {name}', { name: m.callsign })}
                     aria-label={t('Message {name}', { name: m.callsign })}
                 >
@@ -363,8 +375,8 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                 </button>
             )}
             {friendPubkeys.has(m.publicKey) ? (
-                <span title={t('✓ Friend')} className={`whitespace-nowrap text-center text-xs font-bold text-bp-chip-ok-ink bg-bp-chip-ok-tint px-2.5 py-1 rounded-lg border border-transparent shadow-sm ${NARROW_MARK} max-[359px]:before:content-['✓']`}>
-                    <span className={NARROW_WORDS}>{t('✓ Friend')}</span>
+                <span title={t('✓ Friend')} className={`whitespace-nowrap text-center text-xs font-bold text-bp-chip-ok-ink bg-bp-chip-ok-tint px-2.5 py-1 rounded-lg border border-transparent shadow-sm ${markClass(marks, "before:content-['✓']")}`}>
+                    <span className={marks ? 'sr-only' : ''}>{t('✓ Friend')}</span>
                 </span>
             ) : (
                 <button
@@ -372,28 +384,38 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                     onClick={() => handleAddFriend(m.publicKey)}
                     aria-label={t('Add {name} as friend', { name: m.callsign })}
                     title={t('Add {name} as friend', { name: m.callsign })}
-                    className={ADD_BUTTON}
+                    className={`${ADD_BUTTON} ${markClass(marks, "before:content-['+']")}`}
                 >
-                    <span className={NARROW_WORDS}>{t('+ Add')}</span>
+                    <span className={marks ? 'sr-only' : ''}>{t('+ Add')}</span>
                 </button>
             )}
         </div>
     );
 
+    /** Everything a row writes: a change to any of it measures the row again. */
+    const rowContent = (name: string, line: string, friend: boolean) => [name, line, friend, t('+ Add'), t('✓ Friend'), t('Remove')].join('\n');
+
     /** One person on the by-area view: face and name open the profile; every control at least 44 px. */
-    const personRow = (m: MemberCard, distance: boolean) => (
-        <div key={m.publicKey} data-testid="people-row" className={ROW}>
-            <PersonButton
-                person={m}
-                avatarUrl={m.avatarUrl}
-                line={distance && typeof m.distanceKm === 'number'
-                    ? (m.distanceKm < 1 ? t('Under 1 km away') : t('About {km} km away', { km: m.distanceKm }))
-                    : t('Joined {when}', { when: relativeDate(m.joinedAt) })}
-                onOpen={() => onOpenProfile && onOpenProfile(m.publicKey)}
-            />
-            {personActions(m)}
-        </div>
-    );
+    const personRow = (m: MemberCard, distance: boolean) => {
+        const line = distance && typeof m.distanceKm === 'number'
+            ? (m.distanceKm < 1 ? t('Under 1 km away') : t('About {km} km away', { km: m.distanceKm }))
+            : t('Joined {when}', { when: relativeDate(m.joinedAt) });
+        return (
+            <FitRow key={m.publicKey} testId="people-row" className={ROW} content={rowContent(m.callsign, line, friendPubkeys.has(m.publicKey))}>
+                {(marks) => (
+                    <>
+                        <PersonButton
+                            person={m}
+                            avatarUrl={m.avatarUrl}
+                            line={line}
+                            onOpen={() => onOpenProfile && onOpenProfile(m.publicKey)}
+                        />
+                        {personActions(m, marks)}
+                    </>
+                )}
+            </FitRow>
+        );
+    };
     const listBox = 'bg-white dark:bg-nature-900 rounded-2xl border border-nature-200 dark:border-nature-800 shadow-sm divide-y divide-nature-100 dark:divide-nature-800 overflow-hidden';
     const lineText = 'm-0 px-1 text-sm text-nature-600 dark:text-nature-300';
     const linkButton = 'min-h-[44px] px-2 font-bold underline text-nature-800 dark:text-nature-100 bg-transparent border-none cursor-pointer';
@@ -461,7 +483,7 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                         // (people.tsx): a name is never broken mid-word.
                         className={`grow basis-[min-content] max-w-full break-words break-keep leading-tight min-h-[48px] py-2 px-1 border-none rounded-lg text-xs font-bold cursor-pointer transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
                             view === v 
-                                ? 'bg-white dark:bg-nature-800 text-rainbow shadow-sm border border-nature-200/50 dark:border-nature-700/50 scale-95 drop-shadow-sm' 
+                                ? 'bg-bp-commit-fill text-bp-commit-on border border-transparent shadow-sm scale-95' 
                                 : 'bg-transparent text-nature-500 dark:text-nature-400 hover:text-nature-700 dark:hover:text-oat-50 hover:bg-oat-200 dark:hover:bg-nature-800'
                         }`}
                     >
@@ -536,13 +558,17 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                         </div>
                     ) : (
                         <div className="bg-white dark:bg-nature-900 rounded-2xl border border-nature-200 dark:border-nature-800 shadow-sm divide-y divide-nature-100 dark:divide-nature-800 overflow-hidden">
-                            {visibleFriends.map(f => (
-                                <div key={f.publicKey} data-testid="friend-row" className={`${ROW} ${ROW_HOVER}`}>
+                            {visibleFriends.map(f => {
+                                const line = t('Added {when}', { when: relativeDate(f.addedAt) });
+                                return (
+                                <FitRow key={f.publicKey} testId="friend-row" className={`${ROW} ${ROW_HOVER}`} content={rowContent(f.callsign, line, true)}>
+                                    {(marks) => (
+                                    <>
                                     {/* The whole row but its buttons opens the person, as on the phone. Laid out as the Community row. */}
                                     <PersonButton
                                         person={f}
                                         avatarUrl={f.avatarUrl || memberAvatarMap[f.publicKey]}
-                                        line={t('Added {when}', { when: relativeDate(f.addedAt) })}
+                                        line={line}
                                         onOpen={() => onOpenProfile && onOpenProfile(f.publicKey)}
                                     />
                                     <div className="shrink-0 ml-auto flex items-center gap-[6px]">
@@ -550,7 +576,7 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                                             <button
                                                 type="button"
                                                 onClick={() => handleMessage(f.publicKey)}
-                                                className={MESSAGE_BUTTON}
+                                                className={`${MESSAGE_BUTTON} ${markClass(marks, '')}`}
                                                 title={t('Message {name}', { name: f.callsign })}
                                                 aria-label={t('Message {name}', { name: f.callsign })}
                                             >
@@ -562,13 +588,16 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                                             onClick={() => handleRemoveFriend(f.publicKey, f.callsign)}
                                             aria-label={t('Remove {name} from friends', { name: f.callsign })}
                                             title={t('Remove {name} from friends', { name: f.callsign })}
-                                            className={`min-h-[44px] min-w-[44px] whitespace-nowrap bg-transparent border-none text-red-500 dark:text-red-300 text-xs font-semibold cursor-pointer px-2.5 py-1 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${NARROW_MARK} max-[359px]:before:content-['✕']`}
+                                            className={`min-h-[44px] min-w-[44px] whitespace-nowrap bg-transparent border-none text-red-500 dark:text-red-300 text-xs font-semibold cursor-pointer px-2.5 py-1 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${markClass(marks, "before:content-['✕']")}`}
                                         >
-                                            <span className={NARROW_WORDS}>{t('Remove')}</span>
+                                            <span className={marks ? 'sr-only' : ''}>{t('Remove')}</span>
                                         </button>
                                     </div>
-                                </div>
-                            ))}
+                                    </>
+                                    )}
+                                </FitRow>
+                                );
+                            })}
                         </div>
                     )}
                 </div>
@@ -708,18 +737,25 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                     ) : (
                         <>
                         <div className="bg-white dark:bg-nature-900 rounded-2xl border border-nature-200 dark:border-nature-800 shadow-sm divide-y divide-nature-100 dark:divide-nature-800 overflow-hidden">
-                            {sortedMembers.slice(0, drawnCount).map(m => (
-                                <div key={m.publicKey} data-testid="community-row" className={`${ROW} ${ROW_HOVER}`}>
+                            {sortedMembers.slice(0, drawnCount).map(m => {
+                                const line = t('Joined {when}', { when: relativeDate(m.joinedAt) });
+                                return (
+                                <FitRow key={m.publicKey} testId="community-row" className={`${ROW} ${ROW_HOVER}`} content={rowContent(m.callsign, line, friendPubkeys.has(m.publicKey))}>
+                                    {(marks) => (
+                                    <>
                                     {/* The whole row but its buttons opens the person, as on the phone. */}
                                     <PersonButton
                                         person={m}
                                         avatarUrl={m.avatarUrl}
-                                        line={t('Joined {when}', { when: relativeDate(m.joinedAt) })}
+                                        line={line}
                                         onOpen={() => onOpenProfile && onOpenProfile(m.publicKey)}
                                     />
-                                    {personActions(m)}
-                                </div>
-                            ))}
+                                    {personActions(m, marks)}
+                                    </>
+                                    )}
+                                </FitRow>
+                                );
+                            })}
                         </div>
                         {moreToDraw && (
                             <>

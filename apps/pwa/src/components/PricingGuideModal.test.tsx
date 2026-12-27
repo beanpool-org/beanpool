@@ -89,11 +89,11 @@ describe('PricingGuideModal opens on the categories (design SM8)', () => {
         const onClose = vi.fn();
         render(<PricingGuideModal isOpen onClose={onClose} />);
         await openCategory('food');
-        expect(screen.getByRole('button', { name: 'All Categories' })).toHaveFocus();
+        await waitFor(() => expect(screen.getByRole('button', { name: 'All Categories' })).toHaveFocus());
         const search = screen.getByRole('textbox', { name: 'Search community price catalog' });
         search.focus();
         await userEvent.type(search, 'eg{Backspace}{Backspace}');
-        expect(search).toHaveFocus();
+        await waitFor(() => expect(search).toHaveFocus());
         await userEvent.type(search, 'eggs');
         await userEvent.keyboard('{Escape}');
         expect(search).toHaveValue('');

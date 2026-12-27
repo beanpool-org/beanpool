@@ -341,10 +341,13 @@ export const COMPACT_PICTURE = 'relative w-8 h-8 rounded-lg overflow-hidden shri
 export const COMPACT_TEXT = 'flex-1 min-w-0';
 
 /** §1.3 The title: 14/800, one line. */
-export const COMPACT_TITLE = 'm-0 font-extrabold text-sm text-nature-950 dark:text-white truncate';
+export const COMPACT_TITLE = 'm-0 font-extrabold text-sm text-nature-950 dark:text-white truncate max-[359px]:whitespace-normal max-[359px]:break-words max-[359px]:line-clamp-2';
 
-/** A listing's compact title: two lines at most, as its list card's. One line left "Foldi…" at 320 px with 1.3x text. */
-export const COMPACT_LISTING_TITLE = 'm-0 font-extrabold text-sm text-nature-950 dark:text-white break-words line-clamp-2';
+/**
+ * A listing's compact row below 360 px: the price and the type chip (its last child) take a line of their own under the
+ * words, which have the row's whole width. Beside them a title had 66 px at 320 px with 1.3x text ("Chai…").
+ */
+export const COMPACT_ROW_STACKS = 'max-[359px]:flex-col max-[359px]:items-stretch max-[359px]:gap-1 max-[359px]:[&>*:last-child]:max-w-full max-[359px]:[&>*:last-child]:ml-0';
 
 /**
  * §1.3 A short line under the title (an event's when, its place; a poll's status, its answer): core's compact line, 11 px, one

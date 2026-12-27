@@ -119,7 +119,7 @@ try {
         const titles = await p.page.evaluate(() => [...document.querySelectorAll('[data-testid="listing-compact-title"]')].map((h) => {
             const range = document.createRange();
             range.selectNodeContents(h);
-            return { text: h.textContent, cut: h.scrollWidth > h.clientWidth + 1, room: Math.round(h.clientWidth), lines: Math.round(h.clientHeight / parseFloat(getComputedStyle(h).lineHeight)) };
+            return { text: h.textContent, cut: h.scrollWidth > h.clientWidth + 1 || h.scrollHeight > h.clientHeight + 1, room: Math.round(h.clientWidth), lines: Math.round(h.clientHeight / parseFloat(getComputedStyle(h).lineHeight)) };
         }));
         need(titles.length > 3, `compact ${look}`, `${titles.length} rows`);
         for (const t of titles) need(!t.cut && t.room >= 90, `compact ${look}`, `"${t.text}" has ${t.room} px${t.cut ? ' and runs past it' : ''}`);

@@ -19,7 +19,7 @@ import { BeansText } from './BeansText';
 import { CategoryTile } from './CategoryTile';
 import { styleUntilDrawn, useListPhotoSteps } from '../lib/use-list-photo-steps';
 import { cardObjectPosition } from '../lib/photo-focus';
-import { CARD_INK, COMPACT_END, COMPACT_LEAD, COMPACT_PICTURE, COMPACT_ROW, COMPACT_LISTING_TITLE, COMPACT_TEXT, GRID_PHOTO, GRID_ROW, GRID_SCRIM_PILL, GRID_TEXT, GRID_TITLE, LIST_PHOTO, LIST_PHOTO_FILL, LIST_TEXT, LIST_TYPE, POP_UP_CLOSE_ROOM, chip, gridChip, gridTile, listCard } from './market-card-shell';
+import { CARD_INK, COMPACT_END, COMPACT_LEAD, COMPACT_PICTURE, COMPACT_ROW, COMPACT_ROW_STACKS, COMPACT_TEXT, COMPACT_TITLE, GRID_PHOTO, GRID_ROW, GRID_SCRIM_PILL, GRID_TEXT, GRID_TITLE, LIST_PHOTO, LIST_PHOTO_FILL, LIST_TEXT, LIST_TYPE, POP_UP_CLOSE_ROOM, chip, gridChip, gridTile, listCard } from './market-card-shell';
 
 /** The grid's 4:3 frame anchors upright photos towards the top third (market-card-43). */
 const GRID_CROP: CSSProperties = { objectPosition: '50% 33%' };
@@ -183,7 +183,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
         return (
             <div
                 data-testid="listing-compact-row"
-                className={`${COMPACT_ROW} max-[359px]:flex-col max-[359px]:items-stretch max-[359px]:gap-1 ${elderStyleList}`}
+                className={`${COMPACT_ROW} ${COMPACT_ROW_STACKS} ${elderStyleList}`}
             >
                 <div className={COMPACT_LEAD}>
                     {/* Compact Category Picture / Tile */}
@@ -197,7 +197,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
 
                     {/* Title and Author */}
                     <div className={COMPACT_TEXT}>
-                        <h3 dir="auto" data-testid="listing-compact-title" className={COMPACT_LISTING_TITLE}>
+                        <h3 dir="auto" data-testid="listing-compact-title" className={COMPACT_TITLE}>
                             {post.title}
                         </h3>
                         <span className="text-[10px] text-nature-500 flex items-center gap-1 flex-wrap min-w-0 break-words">
@@ -230,10 +230,9 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                     </div>
                 </div>
 
-                {/* The price and the type pill: side by side while there is room, the pill under the price when not. Below 360 px
-                    both go on a line of their own under the words, which have the row's whole width: beside them a title
-                    had 84 px at 1.3x text. */}
-                <div className={`${COMPACT_END} max-[359px]:max-w-full max-[359px]:ml-0`}>
+                {/* The price and the type pill: side by side while there is room; in a longer language the pill drops under the
+                    price, so the title keeps its width. Below 360 px both go under the words (COMPACT_ROW_STACKS). */}
+                <div className={COMPACT_END}>
                     {/* Compact Price */}
                     {showPrice && (
                         <span data-testid={each ? 'compact-each-price' : undefined} className={`font-black text-sm leading-tight text-right text-nature-950 dark:text-white flex ${each ? 'flex-col items-end' : 'items-center'}`}>

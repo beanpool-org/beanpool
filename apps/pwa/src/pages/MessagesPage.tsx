@@ -2918,12 +2918,12 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                     display: 'flex', flexDirection: 'column', gap: '0.3rem',
                 }}>
                     {messages.length === 0 && pendingHere.length === 0 && (
-                        <p style={{ textAlign: 'center', color: 'var(--text-faint)', marginTop: '2rem' }}>
+                        <p style={{ textAlign: 'center', color: 'var(--text-muted)', marginTop: '2rem' }}>
                             {t('No messages yet. Say hello! 👋')}
                         </p>
                     )}
                     {chatSearch?.trim() && searchedMessages.length === 0 && (
-                        <p data-testid="group-chat-search-none" style={{ textAlign: 'center', color: 'var(--text-faint)', marginTop: '1rem' }}>
+                        <p data-testid="group-chat-search-none" style={{ textAlign: 'center', color: 'var(--text-muted)', marginTop: '1rem' }}>
                             {t('No messages in this chat match.')}
                         </p>
                     )}
@@ -4226,7 +4226,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                         ✉️
                         {requestsUnseenNow && <span data-testid="message-requests-dot" style={{
                             position: 'absolute', top: 0, right: 0, width: '10px', height: '10px', borderRadius: '5px',
-                            background: 'var(--danger)', border: '1.5px solid var(--bg-card)',
+                            background: 'var(--bp-ink-danger)', border: '1.5px solid var(--bg-card)',
                         }} />}
                     </span>
                     <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>{t('Message requests')}</span>

@@ -871,7 +871,7 @@ function NeedsSheet({
                                 data-url={y.url}
                                 className="flex-1 min-w-0 flex items-start gap-3 py-2.5 px-2 rounded-lg hover:bg-bg-hover text-left transition-colors cursor-pointer min-h-[48px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold-fill"
                             >
-                                <span className="mt-1.5 w-2 h-2 rounded-full shrink-0 bg-bp-danger-fill" aria-hidden="true" />
+                                <span className="mt-1.5 w-2 h-2 rounded-full shrink-0 bg-bp-ink-danger" aria-hidden="true" />
                                 <span className="flex-1 min-w-0">
                                     <span dir="auto" className="block text-sm font-bold text-text-primary line-clamp-2 break-words">{t('🎉 {name} said yes.', { name: y.name })}</span>
                                     <span className="block text-xs text-text-secondary">{timeAgo(Math.max(0, now - y.at))}</span>
@@ -903,7 +903,7 @@ function NeedsSheet({
                                 data-notice-id={n.id}
                                 className="flex-1 min-w-0 flex items-start gap-3 py-2.5 px-2 rounded-lg hover:bg-bg-hover text-left transition-colors cursor-pointer min-h-[48px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold-fill"
                             >
-                                <span className="mt-1.5 w-2 h-2 rounded-full shrink-0 bg-bp-danger-fill" aria-hidden="true" />
+                                <span className="mt-1.5 w-2 h-2 rounded-full shrink-0 bg-bp-ink-danger" aria-hidden="true" />
                                 <span className="flex-1 min-w-0">
                                     <span className="block text-sm font-bold text-text-primary line-clamp-2 break-words">{n.title || n.body}</span>
                                     {n.title && n.body && <span className="block text-sm text-text-primary line-clamp-3 break-words">{n.body}</span>}

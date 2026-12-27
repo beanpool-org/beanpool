@@ -183,7 +183,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
         return (
             <div
                 data-testid="listing-compact-row"
-                className={`${COMPACT_ROW} ${elderStyleList}`}
+                className={`${COMPACT_ROW} max-[359px]:flex-col max-[359px]:items-stretch max-[359px]:gap-1 ${elderStyleList}`}
             >
                 <div className={COMPACT_LEAD}>
                     {/* Compact Category Picture / Tile */}
@@ -230,9 +230,10 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                     </div>
                 </div>
 
-                {/* The price and the type pill: side by side while there is room; on a narrow screen (320 px, 1.3x text) or
-                    in a longer language the pill drops under the price, so the title keeps its width. */}
-                <div className={`${COMPACT_END} max-[359px]:max-w-[38%]`}>
+                {/* The price and the type pill: side by side while there is room, the pill under the price when not. Below 360 px
+                    both go on a line of their own under the words, which have the row's whole width: beside them a title
+                    had 84 px at 1.3x text. */}
+                <div className={`${COMPACT_END} max-[359px]:max-w-full max-[359px]:ml-0`}>
                     {/* Compact Price */}
                     {showPrice && (
                         <span data-testid={each ? 'compact-each-price' : undefined} className={`font-black text-sm leading-tight text-right text-nature-950 dark:text-white flex ${each ? 'flex-col items-end' : 'items-center'}`}>

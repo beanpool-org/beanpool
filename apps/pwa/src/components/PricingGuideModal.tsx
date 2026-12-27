@@ -198,7 +198,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem, reporter
 
     return (
         <div
-            className="fixed inset-0 z-[1100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto"
+            className="fixed inset-0 z-[1100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 max-[359px]:p-2 overflow-y-auto"
             role="dialog"
             aria-modal="true"
             aria-labelledby="pricing-guide-title"
@@ -287,7 +287,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem, reporter
                 </div>
 
                 {/* Items List */}
-                <div data-testid="pricing-items" className="flex-1 min-h-0 overflow-y-auto p-4 space-y-2.5">
+                <div data-testid="pricing-items" className="flex-1 min-h-0 overflow-y-auto p-4 max-[359px]:p-2 space-y-2.5">
                     {/* Instructions Tip Banner: it scrolls with the items, so on a short phone with large text it never takes their room. */}
                     <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 flex items-center gap-2.5 text-xs text-emerald-800 dark:text-emerald-300 font-medium">
                         <span className="text-sm" aria-hidden="true">💡</span>
@@ -319,7 +319,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem, reporter
                             return (
                                 <div
                                     key={item.id}
-                                    className={`relative isolate flex flex-wrap items-center gap-3 p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200/80 dark:border-zinc-800 transition-all ${
+                                    className={`relative isolate flex flex-wrap items-center gap-3 max-[359px]:gap-2 p-3 max-[359px]:p-2 rounded-xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200/80 dark:border-zinc-800 transition-all ${
                                         onSelectOfferItem
                                             ? 'cursor-pointer hover:border-emerald-500/50 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/80 active:scale-[0.99]'
                                             : ''
@@ -347,7 +347,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem, reporter
                                     )}
 
                                     {/* Thumbnail / Emoji */}
-                                    <div className="w-11 h-11 rounded-xl bg-zinc-200/60 dark:bg-zinc-800 flex items-center justify-center flex-shrink-0 text-2xl overflow-hidden">
+                                    <div className="w-11 h-11 max-[359px]:w-8 max-[359px]:h-8 rounded-xl bg-zinc-200/60 dark:bg-zinc-800 flex items-center justify-center flex-shrink-0 text-2xl max-[359px]:text-lg overflow-hidden">
                                         {item.thumbnailUrl ? (
                                             <img src={item.thumbnailUrl} alt={item.name} className="w-full h-full object-cover" />
                                         ) : (

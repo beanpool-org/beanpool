@@ -1072,8 +1072,7 @@ export default function NewListingScreen() {
                     style={[StyleSheet.absoluteFill, { zIndex: 500, justifyContent: 'flex-end', paddingTop: insets.top }]}
                     behavior="padding"
                     keyboardVerticalOffset={-insets.bottom}
-                    importantForAccessibility={showCategoryModal ? 'no-hide-descendants' : 'auto'}
-                    accessibilityElementsHidden={showCategoryModal}
+                    importantForAccessibility={showCategoryModal ? 'no-hide-descendants' : 'auto'} accessibilityElementsHidden={showCategoryModal}
                 >
                     <View style={[styles.sheet, styles.composerSheet, { paddingBottom: 16 + insets.bottom }]}>
                         <View style={styles.sheetHandle} />

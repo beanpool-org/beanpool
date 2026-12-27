@@ -23,7 +23,7 @@ export function LanguageSwitch({ className = '' }: { className?: string }) {
             >
                 <span aria-hidden="true">🌐</span>
                 <span lang={value} className="truncate">{LANGUAGE_NAMES[value]}</span>
-                <span aria-hidden="true" className="text-xs text-nature-500 dark:text-nature-300">▾</span>
+                <span aria-hidden="true" className="text-xs text-text-muted dark:text-nature-300">▾</span>
                 <select
                     aria-label={t('Language')}
                     value={value}

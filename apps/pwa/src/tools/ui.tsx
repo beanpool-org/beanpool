@@ -59,7 +59,7 @@ export function ToolRow({ icon, image, title, wrap, state, onClick, testId }: {
                 <span className={`block min-w-0 break-words ${wrap ? '' : 'line-clamp-2'} text-[0.95rem] font-semibold text-nature-900 dark:text-white`}>{title}</span>
                 {state && <span className="block min-w-0 truncate text-xs text-nature-600 dark:text-nature-300">{state}</span>}
             </span>
-            {onClick && <span aria-hidden="true" className="shrink-0 text-lg text-nature-500 dark:text-nature-400">›</span>}
+            {onClick && <span aria-hidden="true" className="shrink-0 text-lg text-text-muted">›</span>}
         </>
     );
     const cls = 'w-full min-h-[48px] flex items-center gap-3 px-3 py-2 text-left min-w-0';

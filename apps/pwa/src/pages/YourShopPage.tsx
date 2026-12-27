@@ -358,11 +358,11 @@ export function YourShopPage({
                                     )}
                                 </div>
                                 {!shop.photoUrl ? (
-                                    <p className="m-0 mb-3 text-xs text-nature-500 dark:text-nature-400">
+                                    <p className="m-0 mb-3 text-xs text-text-muted">
                                         {t('Your picture, until you choose a banner.')}
                                     </p>
                                 ) : (
-                                    <p className="m-0 mb-3 text-xs text-nature-500 dark:text-nature-400">
+                                    <p className="m-0 mb-3 text-xs text-text-muted">
                                         {t('Members see it across the top of your shop')}
                                     </p>
                                 )}

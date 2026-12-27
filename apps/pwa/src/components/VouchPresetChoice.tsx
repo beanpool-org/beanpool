@@ -65,7 +65,7 @@ export function VouchPresetChoice({ value, onChange, budgetLeft, budgetTotal, ra
             <legend className="p-0 mb-1 text-[14px] font-bold text-nature-950 dark:text-white">
                 {raising ? t(vouchPresets.raiseTo) : t(vouchPresets.label)}
             </legend>
-            <p className="m-0 mb-2 text-xs text-nature-500 dark:text-nature-400">
+            <p className="m-0 mb-2 text-xs text-text-muted">
                 {subtitle}
             </p>
             <div className="flex flex-wrap gap-2">

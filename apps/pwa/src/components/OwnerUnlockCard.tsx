@@ -141,7 +141,7 @@ export function OwnerUnlockCard({ identity, communityName }: {
                         <li>{t('Server: {host}', { host })}</li>
                         <li>{keysLocked ? t('Keys locked: {date}', { date: keysLocked }) : t('Keys locked: an unknown date')}</li>
                     </ul>
-                    <p className="text-xs leading-relaxed text-nature-500 dark:text-nature-400">
+                    <p className="text-xs leading-relaxed text-text-muted">
                         {t("This browser opens its own key to the locked keys and hands it to that server, locked so only that server can read it. It never sees what is inside. For a community key-holder, the phone app is safer: it asks for the phone's own unlock first.")}
                     </p>
                     {error && <p role="alert" className="text-sm text-red-700 dark:text-red-300 break-words">{keyLineWords(error)}</p>}
@@ -154,7 +154,7 @@ export function OwnerUnlockCard({ identity, communityName }: {
                 </div>
             ) : (
                 <div className="space-y-3">
-                    <label htmlFor="owner-unlock-code" className="block text-xs font-bold uppercase tracking-wider text-nature-500 dark:text-nature-400">
+                    <label htmlFor="owner-unlock-code" className="block text-xs font-bold uppercase tracking-wider text-text-muted">
                         {t("The code from the server's screen")}
                     </label>
                     <textarea

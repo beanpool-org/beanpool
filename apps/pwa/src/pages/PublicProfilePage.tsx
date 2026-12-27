@@ -309,14 +309,14 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
         return (
             <div className="page-overlay z-[110] overflow-y-auto" data-testid="page-overlay">
                 <div className="sticky top-0 bg-nature-100/90 dark:bg-black/90 backdrop-blur-md border-b border-nature-200 dark:border-nature-800 px-4 py-2 sm:p-4 flex items-center gap-2 z-10">
-                    <button onClick={onBack} className="shrink-0 min-h-[48px] text-nature-500 dark:text-nature-400 font-bold hover:text-nature-900 dark:hover:text-white transition-colors bg-transparent border-none cursor-pointer flex items-center gap-1">
+                    <button onClick={onBack} className="shrink-0 min-h-[48px] text-text-muted font-bold hover:text-nature-900 dark:hover:text-white transition-colors bg-transparent border-none cursor-pointer flex items-center gap-1">
                         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                         </svg>
                         {t('Back')}
                     </button>
                 </div>
-                <div className="py-20 text-center text-nature-500 dark:text-nature-400 font-medium" role="status">{t('Loading…')}</div>
+                <div className="py-20 text-center text-text-muted font-medium" role="status">{t('Loading…')}</div>
             </div>
         );
     }
@@ -332,7 +332,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
             {/* One row at 320px with 1.3x text: Back and the action buttons keep their size (48px targets), the
                 title takes what is left and truncates. Below sm the title is the short "Profile". */}
             <div className="sticky top-0 bg-nature-100/90 dark:bg-black/90 backdrop-blur-md border-b border-nature-200 dark:border-nature-800 px-4 py-2 sm:p-4 flex items-center justify-between gap-2 z-10">
-                <button onClick={onBack} className="shrink-0 min-h-[48px] text-nature-500 dark:text-nature-400 font-bold hover:text-nature-900 dark:hover:text-white transition-colors bg-transparent border-none cursor-pointer flex items-center gap-1">
+                <button onClick={onBack} className="shrink-0 min-h-[48px] text-text-muted font-bold hover:text-nature-900 dark:hover:text-white transition-colors bg-transparent border-none cursor-pointer flex items-center gap-1">
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                     </svg>
@@ -407,12 +407,12 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                         </div>
                     )}
                     
-                    <div className="text-xs text-nature-400 dark:text-nature-400 font-mono bg-nature-200/50 dark:bg-nature-900 px-2 py-1 rounded mt-1">
+                    <div className="text-xs text-text-muted font-mono bg-nature-200/50 dark:bg-nature-900 px-2 py-1 rounded mt-1">
                         {pubkey.slice(0, 16)}...
                     </div>
 
                     {profile?.joinedAt && (
-                        <div className="text-xs text-nature-500 dark:text-nature-400 font-semibold mt-2">
+                        <div className="text-xs text-text-muted font-semibold mt-2">
                             {t('📅 Joined {date}', { date: formatDate(new Date(profile.joinedAt), 'month-year', { width: 'long' }) })}
                         </div>
                     )}
@@ -736,9 +736,9 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                         <div className="flex items-center gap-1.5">
                             <div className="text-right">
                                 <span className="font-black text-emerald-600 dark:text-emerald-400 text-[15px]">{balanceInfo.balance_c > 0 ? '+' : ''}{formatHundredths(balanceInfo.balance_c)}</span>
-                                <p className="text-[10px] font-bold text-nature-400 uppercase tracking-wider">{t('Beans')}</p>
+                                <p className="text-[10px] font-bold text-text-muted uppercase tracking-wider">{t('Beans')}</p>
                             </div>
-                            <svg className="w-5 h-5 text-nature-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg className="w-5 h-5 text-text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                             </svg>
                         </div>
@@ -753,7 +753,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                             className="flex-1 flex flex-col items-center border-none bg-transparent cursor-pointer hover:opacity-85"
                         >
                             <span data-testid="profile-friends-count" className="text-xl font-black text-nature-950 dark:text-white">{failed.friends ? '—' : friendsCount}</span>
-                            <span className="text-[10px] font-bold text-nature-400 uppercase mt-0.5">{tn(friendsCount, 'Friend', 'Friends')}</span>
+                            <span className="text-[10px] font-bold text-text-muted uppercase mt-0.5">{tn(friendsCount, 'Friend', 'Friends')}</span>
                         </button>
                         <div className="w-[1px] h-8 bg-nature-200 dark:bg-nature-800" />
                         <div className="flex-1 flex flex-col items-center">
@@ -761,7 +761,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                 {/* Not known when the balance read did not answer: a dash, never 0 (#3452 review). */}
                                 {failed.balance ? '—' : (balanceInfo?.trustStats?.tradeCount ?? 0)}
                             </span>
-                            <span className="text-[10px] font-bold text-nature-400 uppercase mt-0.5">{tn(balanceInfo?.trustStats?.tradeCount ?? 0, 'Trade', 'Trades')}</span>
+                            <span className="text-[10px] font-bold text-text-muted uppercase mt-0.5">{tn(balanceInfo?.trustStats?.tradeCount ?? 0, 'Trade', 'Trades')}</span>
                         </div>
                     </div>
                 )}
@@ -888,7 +888,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                 <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-3 flex flex-col items-center justify-center shadow-sm">
                                     <div className="text-amber-500 text-sm mb-1">{renderStars(stats.average)}</div>
                                     <div className="text-xl font-black text-nature-900 dark:text-white">{formatNumber(stats.average, 1)}</div>
-                                    <div className="text-[10px] font-bold text-nature-400 dark:text-nature-400 uppercase mt-1">{t('Overall')}</div>
+                                    <div className="text-[10px] font-bold text-text-muted uppercase mt-1">{t('Overall')}</div>
                                 </div>
                                 <div className="bg-emerald-50 dark:bg-emerald-900/10 border border-emerald-100 dark:border-emerald-900/30 rounded-xl p-3 flex flex-col items-center justify-center shadow-sm">
                                     <div className="text-sm mb-1">📤</div>
@@ -909,7 +909,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                 className={`flex-1 py-3 text-center border-b-2 font-bold text-sm bg-transparent cursor-pointer transition-all ${
                                     activeTab === 'listings'
                                         ? 'border-emerald-500 text-emerald-600 dark:text-emerald-400 font-extrabold'
-                                        : 'border-transparent text-nature-400 dark:text-nature-400 hover:text-nature-600 dark:hover:text-nature-200'
+                                        : 'border-transparent text-text-muted hover:text-nature-900 dark:hover:text-nature-200'
                                 }`}
                                 onClick={() => setActiveTab('listings')}
                             >
@@ -919,7 +919,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                 className={`flex-1 py-3 text-center border-b-2 font-bold text-sm bg-transparent cursor-pointer transition-all ${
                                     activeTab === 'reviews'
                                         ? 'border-emerald-500 text-emerald-600 dark:text-emerald-400 font-extrabold'
-                                        : 'border-transparent text-nature-400 dark:text-nature-400 hover:text-nature-600 dark:hover:text-nature-200'
+                                        : 'border-transparent text-text-muted hover:text-nature-900 dark:hover:text-nature-200'
                                 }`}
                                 onClick={() => setActiveTab('reviews')}
                             >
@@ -932,7 +932,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                     className={`flex-1 py-3 text-center border-b-2 font-bold text-sm bg-transparent cursor-pointer transition-all ${
                                         activeTab === 'given'
                                             ? 'border-emerald-500 text-emerald-600 dark:text-emerald-400 font-extrabold'
-                                            : 'border-transparent text-nature-400 dark:text-nature-400 hover:text-nature-600 dark:hover:text-nature-200'
+                                            : 'border-transparent text-text-muted hover:text-nature-900 dark:hover:text-nature-200'
                                     }`}
                                     onClick={() => setActiveTab('given')}
                                 >
@@ -948,7 +948,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                     {activePosts.length === 0 ? (
                                         failed.posts ? null : <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-8 text-center shadow-sm">
                         <div className="text-4xl opacity-50 mb-2">🛒</div>
-                                            <div className="font-bold text-nature-500 dark:text-nature-400">{t('No active listings.')}</div>
+                                            <div className="font-bold text-text-muted">{t('No active listings.')}</div>
                                         </div>
                                     ) : (
                                         <div className="flex flex-col gap-3">
@@ -1024,7 +1024,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                                                     )}
                                                                 </div>
                                                                 <div className="font-bold text-nature-900 dark:text-white text-sm truncate">{p.title}</div>
-                                                                <div className="text-xs text-nature-400 font-medium mt-0.5">{t('Active')}</div>
+                                                                <div className="text-xs text-text-muted font-medium mt-0.5">{t('Active')}</div>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -1040,7 +1040,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                     {ratings.length === 0 ? (
                                         failed.ratings ? null : <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-8 text-center shadow-sm">
                                             <div className="text-4xl opacity-50 mb-2">🌱</div>
-                                            <div className="font-bold text-nature-500 dark:text-nature-400">{t('No reviews yet.')}</div>
+                                            <div className="font-bold text-text-muted">{t('No reviews yet.')}</div>
                                         </div>
                                     ) : (
                                         <div className="flex flex-col gap-3">
@@ -1057,7 +1057,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                                                 {r.role === 'provider' ? t('Provided Service') : t('Paid for Service')}
                                                             </div>
                                                         </div>
-                                                        <div className="text-[10px] font-bold text-nature-400 uppercase">
+                                                        <div className="text-[10px] font-bold text-text-muted uppercase">
                                                             {formatDate(new Date(r.createdAt || Date.now()), 'month-year')}
                                                         </div>
                                                     </div>
@@ -1066,7 +1066,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                                             "{r.comment}"
                                                         </div>
                                                     ) : (
-                                                        <div className="text-xs text-nature-400 italic">{t('No comment provided.')}</div>
+                                                        <div className="text-xs text-text-muted italic">{t('No comment provided.')}</div>
                                                     )}
                                                 </div>
                                             ))}
@@ -1080,7 +1080,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                     {given.length === 0 ? (
                                         failed.given ? null : <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-8 text-center shadow-sm">
                                             <div className="text-4xl opacity-50 mb-2">✍️</div>
-                                            <div className="font-bold text-nature-500 dark:text-nature-400">{t("You haven't reviewed anyone yet.")}</div>
+                                            <div className="font-bold text-text-muted">{t("You haven't reviewed anyone yet.")}</div>
                                         </div>
                                     ) : (
                                         <div className="flex flex-col gap-3">
@@ -1091,7 +1091,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                                             <MemberAvatar avatarUrl={r.target_avatar} pubkey={r.targetPubkey} callsign={r.target_callsign} size={28} alt={r.target_callsign || t('avatar')} className="border" />
                                                             <div className="font-bold text-[14px] text-nature-900 dark:text-white truncate">{r.target_callsign || t('Anonymous')}</div>
                                                         </div>
-                                                        <div className="text-[10px] font-bold text-nature-400 uppercase">
+                                                        <div className="text-[10px] font-bold text-text-muted uppercase">
                                                             {formatDate(new Date(r.createdAt || Date.now()), 'month-year')}
                                                         </div>
                                                     </div>
@@ -1101,7 +1101,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                                             "{r.comment}"
                                                         </div>
                                                     ) : (
-                                                        <div className="text-xs text-nature-400 italic">{t('No comment provided.')}</div>
+                                                        <div className="text-xs text-text-muted italic">{t('No comment provided.')}</div>
                                                     )}
 
                                                     {/* Edit review button */}

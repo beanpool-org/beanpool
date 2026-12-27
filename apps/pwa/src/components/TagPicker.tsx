@@ -297,7 +297,7 @@ export function TagPicker({
                         {/* Search input */}
                         <div className="my-3">
                             <div className="relative">
-                                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-nature-400">
+                                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-text-muted">
                                     🔍
                                 </span>
                                 <input
@@ -323,7 +323,7 @@ export function TagPicker({
                                     <button
                                         type="button"
                                         onClick={() => { setSearchQuery(''); setRefused(null); }}
-                                        className="absolute right-1 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] flex items-center justify-center text-nature-400 hover:text-nature-600 dark:hover:text-nature-200"
+                                        className="absolute right-1 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] flex items-center justify-center text-text-muted hover:text-nature-900 dark:hover:text-nature-200"
                                         aria-label={t('Clear search')}
                                     >
                                         ✕
@@ -349,7 +349,7 @@ export function TagPicker({
                                     )}
                                     {searchResults.length === 0 ? (
                                         !canType && (
-                                            <p className="text-sm text-nature-400 py-4 text-center">
+                                            <p className="text-sm text-text-muted py-4 text-center">
                                                 {t('No tags found')}
                                             </p>
                                         )
@@ -463,7 +463,7 @@ export function TagPicker({
                                                                 aria-expanded={isExpanded}
                                                             >
                                                                 <span>{groupLabel}</span>
-                                                                <span className="text-xs text-nature-400" aria-hidden="true">
+                                                                <span className="text-xs text-text-muted" aria-hidden="true">
                                                                     {isExpanded ? '▼' : '▶'}
                                                                 </span>
                                                             </button>

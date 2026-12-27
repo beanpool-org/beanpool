@@ -181,7 +181,6 @@ vi.mock('../../components/OneWayBackCard', () => ({
         return due ? createElement('div', { 'data-testid': 'one-way-back' }, props.band ?? null) : (props.band ?? null);
     },
 }));
-vi.mock('../../components/NewPostTypeSheet', () => ({ NewPostTypeSheet: ({ visible }: { visible: boolean }) => (visible ? createElement('div', { 'data-testid': 'post-type-sheet' }) : null) }));
 vi.mock('../../components/NewPollModal', () => ({ NewPollModal: () => null }));
 vi.mock('../../components/NewEventModal', () => ({ NewEventModal: () => null }));
 // The header's own landing for a Needs you line runs as it is, through to the router, so every line on Home is pressed
@@ -1554,10 +1553,10 @@ describe('links into Home, and the "one way back" card', () => {
         expect(cards()).toEqual(NEWCOMER_DRAWN);
     });
 
-    it('"+ ADD POST" opens the same chooser as the Market\'s', async () => {
+    it('"+ ADD POST" opens the one New Post screen on its chooser, as the Market\'s does', async () => {
         await render();
         await act(async () => { byLabel('Add a post')!.click(); });
-        expect(document.querySelector('[data-testid="post-type-sheet"]')).not.toBeNull();
+        expect(nav.router.push.mock.calls).toEqual([[{ pathname: '/new-listing', params: { newPost: 'true' } }]]);
     });
 });
 

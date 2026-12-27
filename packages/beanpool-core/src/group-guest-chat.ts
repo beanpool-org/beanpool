@@ -1040,7 +1040,7 @@ export function guestNameLine(name: string, home: string, max?: number): string 
 /**
  * The name a line's author goes by in a guest's chat (the file's header, "Names"): the newest row this device has for that
  * key, in any state. The latest roster first (a member by their name, a guest by the guest line, then someone it names as
- * no longer in the chat), then the name kept from an earlier roster; a key no roster ever named, a short key.
+ * no longer in the chat), then the name kept from an earlier roster; a key no roster ever named, "Someone".
  */
 export function guestChatAuthorName(chat: Pick<GuestChat, 'roster'> & Partial<Pick<GuestChat, 'names'>>, key: string): string {
     const r = chat.roster;
@@ -1054,5 +1054,5 @@ export function guestChatAuthorName(chat: Pick<GuestChat, 'roster'> & Partial<Pi
     if (fg) return guestNameLine(fg.name, fg.home);
     const kept = chat.names?.[key];
     if (isObject(kept) && typeof kept.name === 'string') return typeof kept.home === 'string' ? guestNameLine(kept.name, kept.home) : kept.name;
-    return key.slice(0, 8);
+    return t('Someone');
 }

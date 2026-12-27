@@ -106,7 +106,7 @@ interface CardProps {
 
 function RequestCard({ entry, identity, preview, avatar, joinedWords, onOpen, onOpenProfile, onAccepted, onGone, onReport }: CardProps) {
     const peer = entry.participants.find((p) => p !== identity.publicKey) || entry.request.from;
-    const name = entry.peerCallsign || peer.slice(0, 8);
+    const name = entry.peerCallsign || t('A member');
     const who = (
         <>
             {avatar(entry.peerAvatar, peer, 44)}

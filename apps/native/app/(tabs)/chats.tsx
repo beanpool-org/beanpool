@@ -48,7 +48,7 @@ import { switchCommunity, communitySwitchUnderWay } from '../../utils/use-commun
 import { getPendingOnboarding } from '../../utils/onboarding-state';
 import { useOtherCommunitiesNotices } from '../../utils/use-notice-counts';
 import { OtherCommunityNotices } from '../../components/OtherCommunityNotices';
-import { CHAT_LIST_PANES, chatListFiltersOn, chatListKeeps, chatListMatches, chatSides, chatSideShown, formatHundredths, homeTail, requestsRowCount, t, tn, word, type ChatSide, type WordKey } from '@beanpool/core';
+import { CHAT_LIST_PANES, chatListFiltersOn, chatListKeeps, chatListMatches, chatSides, chatSideShown, formatHundredths, homeTail, ledgerPeerName, requestsRowCount, t, tn, word, type ChatSide, type WordKey } from '@beanpool/core';
 import { ListPhoto } from '../../components/ListPhoto';
 import { ChatFrameSwitch } from '../../components/ChatFrameSwitch';
 import { OUTSIDE_CHATS_UPDATED, outsideContext, syncHeldMailNow, syncOutsideMailNow } from '../../utils/outside-chat-live';
@@ -760,7 +760,7 @@ export default function ChatsScreen() {
                 </View>
                 <View style={styles.actionCardInfo}>
                     <Text style={styles.actionCardTitle} numberOfLines={1}>{item.postTitle || t('Transaction')}</Text>
-                    <Text style={styles.actionCardPeer}>{item.peerCallsign || (item.peerPubkey || '').slice(0, 8)}</Text>
+                    <Text style={styles.actionCardPeer}>{ledgerPeerName({ name: item.peerCallsign })}</Text>
                 </View>
                 {item.amount_c ? (
                     <View style={styles.actionAmountBadge}>

@@ -883,7 +883,7 @@ const cardIn = (s: DatabaseSync, key: string, callsign: string) => s.prepare('IN
 /** The tap on Add, as contacts.tsx addPeople makes it: the people it counts, linked by hand to the community in use. */
 async function addPeopleIveChattedWith(): Promise<string[]> {
     const chats = await db.getChattedWithMembers(me.publicKey);
-    const list = withPeopleAdded(emptyContactsList(), chats.map((p) => ({ key: String(p.publicKey), callsign: String(p.callsign) })), me.publicKey, B);
+    const list = withPeopleAdded(emptyContactsList(), chats.map((p) => ({ key: String(p.publicKey), callsign: String(p.callsign) })), me.publicKey, B, 'A member');
     h.contacts = list.contacts as any;
     return list.contacts.flatMap((c) => c.links.map((l) => l.key));
 }
@@ -1509,7 +1509,7 @@ describe('block first, everywhere (slice S7b): Add takes the let-in\'s key (#331
         expect([await letInFor(me.publicKey, B)(fresh), await letInFor(me.publicKey, B)(stale)]).toEqual([false, false]);
         const offered = await offeredByAdd();
         expect(offered).toEqual([]);
-        h.contacts = withPeopleAdded(emptyContactsList(), offered.map((key) => ({ key, callsign: 'them' })), me.publicKey, B).contacts as any;
+        h.contacts = withPeopleAdded(emptyContactsList(), offered.map((key) => ({ key, callsign: 'them' })), me.publicKey, B, 'A member').contacts as any;
         _resetLetInForTests();
         expect([await letInFor(me.publicKey, B)(fresh), await letInFor(me.publicKey, B)(stale)]).toEqual([false, false]);
     });

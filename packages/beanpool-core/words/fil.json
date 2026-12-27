@@ -4046,6 +4046,9 @@
     "one": "Magbabayad ka ng {n} Munggo. Hawak ito sa tiwala hanggang sabihin mong tapos na ang trabaho. Pagkatapos, matatanggap ni {name} ang {net}. Ang {rate} na bayad sa merkado ay mapupunta sa Komun.",
     "other": "Magbabayad ka ng {n} Munggo. Hawak ang mga ito sa tiwala hanggang sabihin mong tapos na ang trabaho. Pagkatapos, matatanggap ni {name} ang {net}. Ang {rate} na bayad sa merkado ay mapupunta sa Komun."
   },
+  "An enterprise": "Isang negosyo",
+  "Someone": "May isa",
+  "A member or an enterprise": "Isang miyembro o isang negosyo",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "Hahawakan sa tiwala ang munggo kapag kinumpirma mo.",
   "The Beans are held in trust when {name} says yes.": "Hahawakan sa tiwala ang munggo kapag pumayag si {name}.",
@@ -4065,5 +4068,21 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "Kanselahin ang deal na ito? Babalik kay {name} ang munggong hawak sa tiwala.",
   "Deal cancelled. The Beans went back to you.": "Nakansela ang deal. Bumalik sa iyo ang munggo.",
   "Deal cancelled. The Beans went back to {name}.": "Nakansela ang deal. Bumalik kay {name} ang munggo.",
-  "the buyer": "ang bumibili"
+  "the buyer": "ang bumibili",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "one": "Nagsasara ({n} araw ang natitira · sinimulan ni {name})",
+    "other": "Nagsasara ({n} araw ang natitira · sinimulan ni {name})"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "one": "Nagsasara ({n} araw ang natitira · sinimulan ng isang tagapangalaga)",
+    "other": "Nagsasara ({n} araw ang natitira · sinimulan ng isang tagapangalaga)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "one": "Nagsasara ({n} araw ang natitira · sinimulan ng isang katuwang)",
+    "other": "Nagsasara ({n} araw ang natitira · sinimulan ng isang katuwang)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "one": "Nagsasara ({n} araw ang natitira)",
+    "other": "Nagsasara ({n} araw ang natitira)"
+  }
 }

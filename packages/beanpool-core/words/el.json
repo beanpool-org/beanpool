@@ -4046,6 +4046,9 @@
     "one": "Πληρώνετε {n} φασόλι. Μένει σε καταπίστευμα μέχρι να πείτε ότι η δουλειά έγινε. Τότε ο/η {name} λαμβάνει {net}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά.",
     "other": "Πληρώνετε {n} φασόλια. Μένουν σε καταπίστευμα μέχρι να πείτε ότι η δουλειά έγινε. Τότε ο/η {name} λαμβάνει {net}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά."
   },
+  "An enterprise": "Ένα εγχείρημα",
+  "Someone": "Κάποιος",
+  "A member or an enterprise": "Ένα μέλος ή ένα εγχείρημα",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "Τα φασόλια μπαίνουν σε καταπίστευμα όταν επιβεβαιώσετε.",
   "The Beans are held in trust when {name} says yes.": "Τα φασόλια μπαίνουν σε καταπίστευμα όταν πει ναι: {name}.",
@@ -4065,5 +4068,21 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "Ακύρωση αυτής της συμφωνίας; Τα φασόλια σε καταπίστευμα επιστρέφουν σε: {name}.",
   "Deal cancelled. The Beans went back to you.": "Η συμφωνία ακυρώθηκε. Τα φασόλια επέστρεψαν σε εσάς.",
   "Deal cancelled. The Beans went back to {name}.": "Η συμφωνία ακυρώθηκε. Τα φασόλια επέστρεψαν σε: {name}.",
-  "the buyer": "ο αγοραστής"
+  "the buyer": "ο αγοραστής",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "one": "Υπό εκκαθάριση (απομένει {n} ημέρα · ξεκίνησε από {name})",
+    "other": "Υπό εκκαθάριση (απομένουν {n} ημέρες · ξεκίνησε από {name})"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "one": "Υπό εκκαθάριση (απομένει {n} ημέρα · ξεκίνησε από έναν υπεύθυνο)",
+    "other": "Υπό εκκαθάριση (απομένουν {n} ημέρες · ξεκίνησε από έναν υπεύθυνο)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "one": "Υπό εκκαθάριση (απομένει {n} ημέρα · ξεκίνησε από έναν συνεργάτη)",
+    "other": "Υπό εκκαθάριση (απομένουν {n} ημέρες · ξεκίνησε από έναν συνεργάτη)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "one": "Υπό εκκαθάριση (απομένει {n} ημέρα)",
+    "other": "Υπό εκκαθάριση (απομένουν {n} ημέρες)"
+  }
 }

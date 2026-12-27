@@ -78,9 +78,9 @@ export function hasInvitationsToShow(inv: GroupInvitations | null): inv is Group
     return !!inv && (inv.pending.length > 0 || inv.declined.length > 0);
 }
 
-/** The name a row shows: the callsign, or the start of the key for someone with none. */
+/** The name a row shows: the callsign, or "A member" for someone with none. */
 export function invitedName(p: InvitedPerson): string {
-    return p.callsign || p.memberPubkey.slice(0, 10);
+    return p.callsign || t('A member');
 }
 
 /** "3 days ago", or null when the date is not one. */

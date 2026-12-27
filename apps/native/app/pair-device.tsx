@@ -639,7 +639,7 @@ export default function PairDeviceScreen() {
                             <View style={styles.infoBox}>
                                 <View style={styles.infoRow}>
                                     <Text style={styles.infoLabel}>{t('Account')}</Text>
-                                    <Text style={styles.infoValue}>{identity ? pairingAccountLabel(identity, scannedName) : ''}</Text>
+                                    <Text style={styles.infoValue}>{identity ? pairingAccountLabel(identity, scannedName, t('Unknown')) : ''}</Text>
                                 </View>
                                 <View style={styles.infoRow}>
                                     <Text style={styles.infoLabel}>{t('Target Host')}</Text>

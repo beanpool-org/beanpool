@@ -2560,24 +2560,6 @@
   "Wind-up initiated. 7-day grace period has begun.": "Розпочато ліквідацію. Почався 7-денний пільговий період.",
   "Winding Up": "Ліквідація",
   "Winding up": "Ліквідація",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "Ліквідація (залишився {n} день · розпочато співавтором)",
-    "few": "Ліквідація (залишилося {n} дні · розпочато співавтором)",
-    "many": "Ліквідація (залишилося {n} днів · розпочато співавтором)",
-    "other": "Ліквідація (залишилося {n} дня · розпочато співавтором)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "Ліквідація (залишився {n} день · розпочато доглядачем)",
-    "few": "Ліквідація (залишилося {n} дні · розпочато доглядачем)",
-    "many": "Ліквідація (залишилося {n} днів · розпочато доглядачем)",
-    "other": "Ліквідація (залишилося {n} дня · розпочато доглядачем)"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "Ліквідація (залишився {n} день · розпочато {name})",
-    "few": "Ліквідація (залишилося {n} дні · розпочато {name})",
-    "many": "Ліквідація (залишилося {n} днів · розпочато {name})",
-    "other": "Ліквідація (залишилося {n} дня · розпочато {name})"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "Ліквідація повертає {amount} бобів до Спільного, звільняє {n} співавтора та назавжди закриває {name}. Будь-який співавтор може зупинити це протягом наступних 7 днів.",
     "few": "Ліквідація повертає {amount} бобів до Спільного, звільняє {n} співавторів та назавжди закриває {name}. Будь-який співавтор може зупинити це протягом наступних 7 днів.",
@@ -5505,5 +5487,9 @@
   "Pricing Guide": "Довідник цін",
   "Polls": "Опитування",
   "Add a post": "Додати оголошення",
-  "Filters": "Фільтри"
+  "Filters": "Фільтри",
+  "↑ Sent to {name}": "↑ Надіслано: {name}",
+  "↓ Received from {name}": "↓ Отримано: {name}",
+  "an enterprise": "підприємство",
+  "Unknown\u0004a host with no name": "Невідомо"
 }

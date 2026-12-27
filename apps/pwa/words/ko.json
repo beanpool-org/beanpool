@@ -2422,15 +2422,6 @@
   "Wind-up initiated. 7-day grace period has begun.": "정리 절차가 시작되었어요. 7일간의 유예 기간이 적용돼요.",
   "Winding Up": "정리 진행 중",
   "Winding up": "정리 절차 진행 중",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "other": "정리 진행 중 ({n}일 남음 · 협력자가 시작)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "other": "정리 진행 중 ({n}일 남음 · 운영자가 시작)"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "other": "정리 진행 중 ({n}일 남음 · {name}님이 시작)"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "정리 시 {amount} 콩이 공유 공간으로 반환되고, 협력자 {n}명이 해제되며, {name}이(가) 완전히 종료돼요. 향후 7일 동안 협력자 누구나 이를 중단할 수 있어요."
   },
@@ -4935,5 +4926,9 @@
   "Pricing Guide": "가격 가이드",
   "Polls": "투표",
   "Add a post": "게시물 추가",
-  "Filters": "필터"
+  "Filters": "필터",
+  "↑ Sent to {name}": "↑ {name}에게 보냄",
+  "↓ Received from {name}": "↓ {name}에게서 받음",
+  "an enterprise": "기업",
+  "Unknown\u0004a host with no name": "알 수 없음"
 }

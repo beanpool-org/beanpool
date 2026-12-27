@@ -8,7 +8,8 @@
  * misses the next one too, so here the list is every module that imports or defines a word helper: a name exported
  * by core's word modules (the words, the key from them, the owners' check, the kit, the keepers' split), or one of the
  * apps' own (the derivation in native utils/crypto.ts and web lib/mnemonic.ts, and the identity modules' functions that
- * take, keep or read back an account's words).
+ * take, keep or read back an account's words). A module that is only handed the words imports no helper, so one that holds
+ * an account's `mnemonic` is on the list too (native pair-device-payload.ts, review of #3524).
  *
  * The scan covers the layers below the screens: core, native utils and web lib. Screens (native app/ and components/,
  * web pages/ and components/) take the words through these modules and have UI sentences of their own to translate.
@@ -69,9 +70,22 @@ export function wordHelperNames(): string[] {
     return [...new Set([...fromCore, ...APP_WORD_HELPERS])].sort();
 }
 
-/** Every non-test module in the scanned layers that imports or defines a word helper, repo-relative and sorted. */
+/** Words handed in: an argument, a field or a variable named `mnemonic`. Not a list written under that name (the guide's search terms). */
+const HANDED_WORDS = /\bmnemonic\b(?!\s*:\s*\[)/;
+
+/** Whether a file's code names a word helper, or holds words it was handed. */
+export function onKeyPath(src: string, helper = helperPattern()): boolean {
+    const s = code(src);
+    return helper.test(s) || HANDED_WORDS.test(s);
+}
+
+function helperPattern(): RegExp {
+    return new RegExp(String.raw`\b(?:${wordHelperNames().map((n) => n.replace(/\$/g, '\\$')).join('|')})\b`);
+}
+
+/** Every non-test module in the scanned layers that imports or defines a word helper or is handed the words, repo-relative and sorted. */
 export function recoveryPathFiles(): string[] {
-    const helper = new RegExp(String.raw`\b(?:${wordHelperNames().map((n) => n.replace(/\$/g, '\\$')).join('|')})\b`);
+    const helper = helperPattern();
     const found: string[] = [];
     const walk = (dir: string) => {
         for (const name of readdirSync(dir)) {
@@ -79,7 +93,7 @@ export function recoveryPathFiles(): string[] {
             if (name === 'node_modules' || name === '__tests__' || name === 'dist') continue;
             if (statSync(path).isDirectory()) walk(path);
             else if (/\.(ts|tsx|mts)$/.test(name) && !/\.(test|spec)\.(ts|tsx|mts)$/.test(name) && !/\.d\.ts$/.test(name)) {
-                if (helper.test(code(readFileSync(path, 'utf8')))) found.push(relative(ROOT, path));
+                if (onKeyPath(readFileSync(path, 'utf8'), helper)) found.push(relative(ROOT, path));
             }
         }
     };
@@ -146,6 +160,13 @@ describe('the 12 words\' key path, computed', () => {
             // A re-keyed member's old words (contacts C6): the old key from them, and the old contacts list they open.
             'apps/native/utils/old-key-from-words.ts',
             'apps/native/utils/contacts-former.ts',
+            // Handed the words as an argument or a field, with no helper imported: "Link a device" seals them, and the others pass them on.
+            'apps/native/utils/pair-device-payload.ts',
+            'apps/native/utils/pair-in.ts',
+            'apps/native/utils/community-recovery.ts',
+            'apps/native/utils/rekey-redeem.ts',
+            'apps/pwa/src/lib/handoff.ts',
+            'apps/pwa/src/lib/web-rekey.ts',
         ]));
     });
 
@@ -161,6 +182,17 @@ describe('the scan itself', () => {
         expect(names).toEqual(expect.arrayContaining(['BIP39_ENGLISH', 'normaliseRecoveryWords', 'lowercaseRecoveryWords', 'seedFromRecoveryWords',
             'recoveryWordsMatchPublicKey', 'recoveryWordsMatchSeed', 'checkOwnerWords', 'recoveryKitHtml', 'mnemonicToKeypair', 'WORDLIST']));
         expect(code('// see normaliseRecoveryWords\n/** recoveryKitHtml */\nconst url = "https://x.example/t(";')).not.toMatch(/normaliseRecoveryWords|recoveryKitHtml/);
+    });
+
+    it('finds words handed in as an argument or a field, and passes over a list written under that name', () => {
+        for (const src of [
+            'export function pairingPayload(identity: Account, mnemonic: string[] | null) { return seal(identity, mnemonic); }',
+            'const seal = ({ mnemonic }: Account) => mnemonic?.join(" ");',
+            'interface Account { mnemonic?: string[] }',
+            'return { ...account, ...(opened.words ? { mnemonic: opened.words } : {}) };',
+        ]) expect(onKeyPath(src), src).toBe(true);
+        expect(onKeyPath("const SEARCH = { phrase: ['words'], mnemonic: ['words'] };")).toBe(false);
+        expect(onKeyPath('// the mnemonic is sealed elsewhere\nconst name = callsign || nameless;')).toBe(false);
     });
 
     it('sees each way a file could reach the words layer, and lets a date through', () => {

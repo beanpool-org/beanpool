@@ -56,7 +56,7 @@ export function PulseFeedCard({ item, currentPubkey, onMute, onDelete, onOpenPro
     const catMeta = categoryMeta(item.category);
     const isVideo = VIDEO_PLATFORMS.includes(item.platform as any);
     const timeAgo = formatRelativeTime(item.publishedAt);
-    const authorName = item.callsign?.trim() || (item.ownerPubkey ? `${item.ownerPubkey.slice(0, 8)}…` : t('Neighbour'));
+    const authorName = item.callsign?.trim() || t('Neighbour');
     const postTitle = item.title?.trim() || t('View post on {platform}', { platform: platName });
     const titleFirstLine =
         item.title?.split('\n').map((l) => l.trim()).find(Boolean) || postTitle;

@@ -60,6 +60,29 @@ async function wallet(deals: MarketplaceTransaction[], onNavigate = vi.fn()) {
     return onNavigate;
 }
 
+describe('a row with an enterprise names it, never by its key', () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+        vi.mocked(getBalance).mockResolvedValue({ balance_c: 500, floor_c: 0, commonsBalance_c: 0, callsign: 'Visitor', tier: { name: 'Newcomer' } } as any);
+    });
+    const KEY = '7d566ff8'.padEnd(64, 'a');
+    it.each([
+        ['active', [ME, KEY], { name: 'Riverside Eggs' }, '↑ Sent to Riverside Eggs'],
+        ['paying the member', [KEY, ME], { name: 'Riverside Eggs' }, '↓ Received from Riverside Eggs'],
+        ['wound up, whose name the node still gives', [ME, KEY], { name: 'Old Mill' }, '↑ Sent to Old Mill'],
+        ['with no name', [ME, KEY], { name: null }, '↑ Sent to an enterprise'],
+        ['no enterprise: a member', [ME, MIA], null, '↑ Sent'],
+        ['no enterprise: a removed member', [KEY, ME], null, '↓ Received'],
+        ["no enterprise: a project's wallet", [ME, `project_${KEY}`], null, '↑ Sent'],
+        ['from a node that does not say', [ME, KEY], undefined, '↑ Sent'],
+    ] as Array<[string, [string, string], { name: string | null } | null | undefined, string]>)('%s', async (_who, [from, to], enterprise, want) => {
+        vi.mocked(getTransactions).mockResolvedValue([{ ...line('t1', from, to, 'For the eggs', 10), enterprise }] as any);
+        await wallet([]);
+        expect(await screen.findByText(want, { exact: true })).toBeInTheDocument();
+        expect(document.body.textContent).not.toContain('7d566ff8');
+    });
+});
+
 describe('the Ledger opens the deals behind what is held in trust (deals S6)', () => {
     beforeEach(() => {
         vi.clearAllMocks();

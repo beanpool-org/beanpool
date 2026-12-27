@@ -4042,6 +4042,9 @@
     "one": "നിങ്ങൾ {n} പയർ നൽകുന്നു. അത് ട്രസ്റ്റിൽ സൂക്ഷിക്കുന്നു, ജോലി തീർന്നെന്ന് നിങ്ങൾ പറയുന്നത് വരെ. പിന്നെ {name}-ന് {net} ലഭിക്കുന്നു. {rate} മാർക്കറ്റ് ഫീസ് കോമൺസിലേക്ക് പോകുന്നു.",
     "other": "നിങ്ങൾ {n} പയർ നൽകുന്നു. അവ ട്രസ്റ്റിൽ സൂക്ഷിക്കുന്നു, ജോലി തീർന്നെന്ന് നിങ്ങൾ പറയുന്നത് വരെ. പിന്നെ {name}-ന് {net} ലഭിക്കുന്നു. {rate} മാർക്കറ്റ് ഫീസ് കോമൺസിലേക്ക് പോകുന്നു."
   },
+  "An enterprise": "ഒരു സംരംഭം",
+  "Someone": "ആരോ",
+  "A member or an enterprise": "ഒരു അംഗം അല്ലെങ്കിൽ ഒരു സംരംഭം",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "നിങ്ങൾ സ്ഥിരീകരിക്കുമ്പോൾ പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കും.",
   "The Beans are held in trust when {name} says yes.": "{name} സമ്മതിക്കുമ്പോൾ പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കും.",
@@ -4061,5 +4064,21 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "ഈ ഇടപാട് റദ്ദാക്കണോ? ട്രസ്റ്റിലെ പയർ {name} ലേക്ക് തിരികെ പോകും.",
   "Deal cancelled. The Beans went back to you.": "ഇടപാട് റദ്ദാക്കി. പയർ നിങ്ങളിലേക്ക് തിരികെ വന്നു.",
   "Deal cancelled. The Beans went back to {name}.": "ഇടപാട് റദ്ദാക്കി. പയർ {name} ലേക്ക് തിരികെ പോയി.",
-  "the buyer": "വാങ്ങുന്നയാൾ"
+  "the buyer": "വാങ്ങുന്നയാൾ",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "one": "നിർത്തലാക്കുന്നു ({n} ദിവസം ബാക്കി · ആരംഭിച്ചത് {name})",
+    "other": "നിർത്തലാക്കുന്നു ({n} ദിവസങ്ങൾ ബാക്കി · ആരംഭിച്ചത് {name})"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "one": "നിർത്തലാക്കുന്നു ({n} ദിവസം ബാക്കി · ഒരു സൂക്ഷിപ്പുകാരൻ ആരംഭിച്ചത്)",
+    "other": "നിർത്തലാക്കുന്നു ({n} ദിവസങ്ങൾ ബാക്കി · ഒരു സൂക്ഷിപ്പുകാരൻ ആരംഭിച്ചത്)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "one": "നിർത്തലാക്കുന്നു ({n} ദിവസം ബാക്കി · ഒരു സഹകാരി ആരംഭിച്ചത്)",
+    "other": "നിർത്തലാക്കുന്നു ({n} ദിവസങ്ങൾ ബാക്കി · ഒരു സഹകാരി ആരംഭിച്ചത്)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "one": "നിർത്തലാക്കുന്നു ({n} ദിവസം ബാക്കി)",
+    "other": "നിർത്തലാക്കുന്നു ({n} ദിവസങ്ങൾ ബാക്കി)"
+  }
 }

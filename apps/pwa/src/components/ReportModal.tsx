@@ -54,6 +54,8 @@ export function ReportModal({
     // It is done: the card says so in place of the form, and Done closes (rehearsal 14 Oct N3, was an alert()). The sentence
     // is the sent one, or what onSubmitReason resolved with.
     const [sent, setSent] = useState<string | null>(null);
+    // That sentence says the report did not go as asked: never in the success green.
+    const [notAsAsked, setNotAsAsked] = useState(false);
     const modalCardRef = useRef<HTMLDivElement>(null);
     // What became of a send: brought into view and focused, so a small screen never keeps it above the fold.
     const outcomeRef = useRef<HTMLDivElement>(null);
@@ -72,6 +74,7 @@ export function ReportModal({
             setError(null);
             setUrgent([]);
             setSent(null);
+            setNotAsAsked(false);
             const timer = setTimeout(() => {
                 modalCardRef.current?.focus();
             }, 50);
@@ -114,6 +117,7 @@ export function ReportModal({
             else await reportAbuse(reporterPubkey, targetPubkey, finalReason, targetPostId, targetPulseItemId);
             // A sentence of its own says the report did not go as asked.
             if (said) setUrgent(reportUrgentLines(finalReason));
+            setNotAsAsked(!!said);
             setSent(said || t(REPORT_WORDS.sent));
         } catch (e) {
             // The choice and the words stay, so the member can send again without retyping.
@@ -158,7 +162,7 @@ export function ReportModal({
                 )}
                 {sent ? (
                     <>
-                        <div ref={outcomeRef} tabIndex={-1} role="status" data-testid="report-sent" className="flex flex-col gap-2 text-sm font-semibold text-bp-ink-success outline-none">
+                        <div ref={outcomeRef} tabIndex={-1} role="status" data-testid="report-sent" className={`flex flex-col gap-2 text-sm font-semibold outline-none ${notAsAsked ? 'text-bp-ink-warning' : 'text-bp-ink-success'}`}>
                             {urgent.map((line) => <p key={line} className="m-0 text-bp-ink-danger">{line}</p>)}
                             <p className="m-0">{sent}</p>
                         </div>

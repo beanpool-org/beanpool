@@ -7,6 +7,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ReportModal } from './ReportModal';
 import { MemberSheet } from './MemberSheet';
 import { reportAbuse } from '../lib/api';
+import { requestReportNotSentWords } from '../lib/dm-requests';
 
 vi.mock('../lib/api', async (actual) => ({
     ...(await actual<typeof import('../lib/api')>()),
@@ -66,6 +67,16 @@ describe('the report card', () => {
         await waitFor(() => expect(document.activeElement).toBe(said));
         expect(scrolled).toHaveBeenCalled();
         expect(screen.queryByRole('button', { name: 'Submit report' })).toBeNull();
+        expect(said.className).toContain('text-bp-ink-success');
+    });
+
+    it.each(['over_limit', 'no_line', 'refused'] as const)('a report that did not go as asked (%s) is never in the success green', async (outcome) => {
+        card({ onSubmitReason: async () => requestReportNotSentWords(outcome) });
+        send(/^Spam or scam$/);
+        const said = await screen.findByTestId('report-sent');
+        expect(said.textContent).toContain(requestReportNotSentWords(outcome));
+        expect(said.className).not.toContain('success');
+        expect(said.className).toContain('text-bp-ink-warning');
     });
 
     it('done but not as asked: that sentence in place of the form, with Done and no Submit', async () => {

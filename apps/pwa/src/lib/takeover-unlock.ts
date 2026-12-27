@@ -10,7 +10,6 @@
  * The standby is another server than this app's own, so its two calls are cross-origin; they carry no cookie and no
  * credential (the owner's signature is inside the body), and the server allows any origin for them.
  */
-import { writeSaid } from './no-answer';
 import {
     parseOwnerUnlockQr, checkUnlockHeader, approveOwnerUnlock, canOpenAsOwner, validateSealedHeader, verifySealedHeader,
     ed25519KeyOfPeerId, OwnerUnlockError, OWNER_LOCK_OPEN_CHECK_PATH, TAKEOVER_HEADER_PATH,
@@ -161,13 +160,15 @@ export async function approveUnlock(qr: OwnerUnlockQr, check: OwnerUnlockCheck, 
         return { kind: 'refused', message: reason === 'did-not-open' ? "This browser's key did not open its part of the lock. Try another owner, or the recovery code." : unlockRefusalMessage(reason, host) };
     }
     try {
-        const res = await writeSaid(fetch(req.url, req.init));
+        const res = await fetch(req.url, req.init);
         const body = await res.json().catch(() => ({})) as { success?: boolean; error?: string; reason?: OwnerUnlockRefusal };
         if (res.ok && body.success) return { kind: 'unlocked', purpose: qr.purpose };
         if (body.reason) return { kind: 'refused', message: unlockRefusalMessage(body.reason, host) };
         return { kind: res.status >= 500 || res.status === 429 ? 'error' : 'refused', message: body.error || `${host} did not answer (${res.status}).` };
-    } catch (e: any) {
-        return { kind: 'error', message: e?.message || `Could not reach ${host}.` };
+    } catch {
+        // No answer, named by the server it was sent to, as the lookup says it: this is the standby (or the server being
+        // restored), so the app's own "your community's server" line (lib/no-answer.ts) would blame the wrong one.
+        return { kind: 'error', message: `Could not reach ${host}.` };
     }
 }
 

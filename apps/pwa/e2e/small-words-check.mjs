@@ -1,7 +1,7 @@
 /**
  * Small words at 320 px with 1.3× text, in every one of the 25 languages: the Chat list's panes, the two report cards'
- * foot buttons, the top bar's title, the enterprise's sweep box (at 360 px), the People tabs' text shadow and Commons'
- * sticky row (the walk of 28 Dec).
+ * foot buttons, the top bar's title, the enterprise's sweep box (its words at 360 px, its width at 320), the People
+ * tabs' text shadow and Commons' sticky row (the walk of 28 Dec).
  *
  * It FAILS when a word of a pane or a button is split across two lines, a button is under 44 px, the page scrolls
  * sideways, or "Commons" / "Gemeingut" in the top bar is cut.
@@ -139,6 +139,18 @@ for (const lang of LANGUAGES) {
     if (sweep.cut > 0.5) failures.push(`${lang} enterprise: "${sweep.words}" is cut by ${sweep.cut.toFixed(0)} px`);
     await shot(ent.page, 'sweep', lang);
     await ent.context.close();
+
+    // The same box at 320 px with 1.3× text stays inside its form: a fixed least width ran it out to the card's border.
+    const small = await open(`words-w2-harness.html?screen=enterprise&lang=${lang}`, 320, '[role="tablist"] [role="tab"]');
+    await small.page.locator('[role="tablist"] [role="tab"]').nth(1).click();
+    await small.page.waitForSelector('[data-testid="sweep-confirm"]', { timeout: 20_000 });
+    const past = await small.page.evaluate(() => {
+        const form = document.querySelector('[data-testid="sweep-confirm"]').form;
+        return form.querySelector('input').getBoundingClientRect().right - form.getBoundingClientRect().right;
+    });
+    if (past > 0.5) failures.push(`${lang} enterprise at 320 px: the sweep box runs ${past.toFixed(1)} px past its form`);
+    await shot(small.page, 'sweep-320', lang);
+    await small.context.close();
 }
 
 // Commons' Decide / Groups row stays on top while the page scrolls, so it has a ground of its own in every look.

@@ -204,7 +204,7 @@ export const BRAND_COLOURS = {
     /**
      * A poll's button and chosen answer (DESIGN-looks-colour-roles §3.1, Marty 27 Dec 2026): one deep plum in every look under
      * white words, the hue of the POLL chip (`chip.poll`), so a poll and an event are two colours all through. `ink.poll` is
-     * the same plum as words. The poll cards still draw violet; they move to this role in slice S7.
+     * the same plum as words. Both apps' poll cards and forms draw these; POLL_CHOSEN_ALPHA is the bar of your answer.
      */
     poll: { fill: same(FUCHSIA_800), hover: same(FUCHSIA_900), on: same(WHITE) },
     /** The orange action: the phone's floating + button, the Need toggle. */
@@ -568,6 +568,12 @@ export const HOVER_ROW_INKS: readonly string[] = ['danger', 'warning', 'event', 
  * web draws it from the `--bp-deal-<name>-wash` variable brandCssVariableMap() writes.
  */
 export const DEAL_TINT_ALPHA = 0.4;
+
+/**
+ * How much of `poll.fill` both apps lay over a poll's answer row as the result bar of your own answer (every other answer's
+ * bar is `chip.poll.tint`). The row's words are judged on that composite, per look, in each app's poll colour test.
+ */
+export const POLL_CHOSEN_ALPHA: { readonly [T in BrandTheme]: number } = { light: 0.15, dark: 0.45 };
 
 /**
  * What a line on a map is drawn over. Light: Google's rural land, town, buildings and water, read off the emulator's map on

@@ -35,7 +35,7 @@
  *   gray     → text, surfaces, metadata      (the calm majority)
  */
 
-import { BRAND_SETS, brandColours, brandGreys, brandGrounds, brandScheme, rgbaOf, type BrandSet } from '@beanpool/core';
+import { BRAND_SETS, brandColours, brandGreys, brandGrounds, brandScheme, POLL_CHOSEN_ALPHA, rgbaOf, type BrandSet } from '@beanpool/core';
 
 // ── 1. Primitive palette ──────────────────────────────────────────
 export const palette = {
@@ -368,10 +368,13 @@ function lightTree(set: BrandSet) {
     // The outline of an event's violet note (`tile.event.tint` is its ground).
     eventNote: { border: rgbaOf(brandLight.event.fill, 0.2) },
 
-    // A poll's card and form, still the event violet (core `tile.event`, `ink.event`); the move to the poll plum (`ink.poll`,
-    // `poll`, `chip.poll`) is made here, once. `ink`: words; `tint`: a note's ground and a result bar; `chosenTint`: the
-    // bar of your own answer; `border`: a violet outline.
-    pollCard: { ink: brandLight.ink.event, tint: brandLight.tile.event.tint, chosenTint: rgbaOf(brandLight.event.fill, 0.15), border: brandLight.tile.event.tint },
+    // A poll's card and form, the poll plum (core `ink.poll`, `poll`, `chip.poll`), so a poll and an event are two colours.
+    // `ink`: words and outlines; `tint`: a note's ground and a result bar; `chosenTint`: the bar of your own answer;
+    // `border`: a note's outline; `fill` + `on`: Create, Send and the chosen answer's ✓.
+    pollCard: {
+        ink: brandLight.ink.poll, tint: brandLight.chip.poll.tint, chosenTint: rgbaOf(brandLight.poll.fill, POLL_CHOSEN_ALPHA.light),
+        border: brandLight.chip.poll.tint, fill: brandLight.poll.fill, on: brandLight.poll.on,
+    },
     } as const;
 }
 
@@ -536,7 +539,10 @@ function darkTree(set: BrandSet) {
 
     eventNote: { border: brandDark.event.fill },
 
-    pollCard: { ink: brandDark.ink.event, tint: brandDark.tile.event.tint, chosenTint: rgbaOf(brandDark.event.fill, 0.45), border: brandDark.event.fill },
+    pollCard: {
+        ink: brandDark.ink.poll, tint: brandDark.chip.poll.tint, chosenTint: rgbaOf(brandDark.poll.fill, POLL_CHOSEN_ALPHA.dark),
+        border: brandDark.poll.fill, fill: brandDark.poll.fill, on: brandDark.poll.on,
+    },
     } as const;
 }
 

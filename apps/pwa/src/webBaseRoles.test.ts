@@ -114,6 +114,19 @@ describe("the web's base variables are the library's roles, in every look", () =
         }
     });
 
+    it('no small dot without words is drawn in the danger fill, in any screen', () => {
+        const files = (dir: string): string[] => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+            const p = path.join(dir, e.name);
+            if (e.isDirectory()) return files(p);
+            return /\.tsx$/.test(e.name) && !/\.test\.tsx$/.test(e.name) ? [p] : [];
+        });
+        // An empty (self-closing) round span: a dot. A count badge has words inside, so it closes with </span>.
+        const dots = files(SRC).flatMap((file) => [...strip(fs.readFileSync(file, 'utf8')).matchAll(/<span\b[^<>]*\bw-[\d.]+ h-[\d.]+ rounded-full[^<>]*\/>/g)]
+            .map((m) => `${path.relative(SRC, file)}: ${m[0]}`));
+        expect(dots.filter((d) => d.includes('NeedsYouIcons')).length, 'the bell sheet has its two').toBeGreaterThanOrEqual(2);
+        expect(dots.filter((d) => d.includes('danger-fill'))).toEqual([]);
+    });
+
     it('the sync chip and its note take the state inks, with no hex of their own', () => {
         const chip = read('components/SyncChip.tsx');
         const config = chip.slice(chip.indexOf('const STATUS_CONFIG'), chip.indexOf('export function SyncChip'));

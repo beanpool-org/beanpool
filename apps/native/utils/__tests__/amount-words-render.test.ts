@@ -31,7 +31,7 @@ function draw(props: Record<string, unknown>): HTMLElement {
     host = document.createElement('div');
     document.body.appendChild(host);
     root = createRoot(host);
-    act(() => root!.render(createElement(CurrencyDisplay, props as any)));
+    act(() => root!.render(createElement(CurrencyDisplay, props as any) as any));
     expect(host.querySelector('img'), 'no picture stands for the unit').toBeNull();
     return host;
 }

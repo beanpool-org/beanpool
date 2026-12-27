@@ -126,8 +126,8 @@ export function listingPriceLine(l: ShopfrontListing, showsBeans: boolean): stri
     const free = freePriceWords(l.price_c, l.type);
     if (free) return free;
     // The number and the word, with its unit ("Beans an hour"), in core's words (money words §2.2). No figure reads "— Beans".
-    if (!isHundredths(l.price_c)) return beansAmount(l.price_c);
-    return beansPriceWords({ price_c: l.price_c, per: l.priceType });
+    if (!isHundredths(l.price_c)) return beansAmount(Number.NaN);
+    return beansPriceWords({ price_c: l.price_c, per: isPriceUnit(l.priceType) ? l.priceType : 'fixed' });
 }
 
 /** What one of its listings is doing now, when it is not simply on the board. */

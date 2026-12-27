@@ -974,7 +974,7 @@ describe('10  a round never acts for an account or a community it no longer belo
 
     /** What leaves where this page stands, each as the app does it. */
     const EVENTS: Record<string, () => Promise<void>> = {
-        // Settings' Sign Out (Device Only) and the delete at the last community: the routine both run.
+        // Settings' Sign out of this browser and the delete at the last community: the routine both run.
         'sign out': async () => { const { clearAccountStorage } = await import('./device-prefs'); await clearAccountStorage(); },
         // Settings' node address, set in another tab of this web address: this tab hears it as a storage change.
         'switch community': async () => {

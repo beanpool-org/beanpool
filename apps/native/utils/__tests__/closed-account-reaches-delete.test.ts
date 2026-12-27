@@ -2,7 +2,7 @@
  * A member whose account the community in use closed (403 `account_closed`: removed, or deleted by its owner) can still
  * reach Delete account (PR #2098's deciding review, BLOCKING 4302678596).
  *
- * Settings → Account Deletion & Sign Out → Permanently Delete Account is the phone's only way to send
+ * Settings → Delete my account is the phone's only way to send
  * `POST /api/member/purge`, the one request a community still takes from a closed key (server https-server.ts
  * `isOwnDeleteAccount`), and the only way left to erase the profile a removal keeps there (Marty's card
  * removed-member-delete, 2026-09-27). P1 diverted a closed account to the not-recognised screen's closed page from every
@@ -68,15 +68,11 @@ describe('Settings opens Delete account where the closed page sends it', () => {
         expect(CLOSED_ACCOUNT_DELETE).toEqual({ pathname: '/(tabs)/settings', params: { section: 'delete' } });
     });
 
-    it("section 'delete' opens Account Deletion & Sign Out at Permanently Delete Account, and asks the plan as its button does", () => {
+    it("section 'delete' opens Delete my account, as its row does: the panel waits for the plan, then deletes it", () => {
         const s = source('(tabs)/settings.tsx');
-        const branch = slice(s, "} else if (params.section === 'delete') {", '} else {');
-        expect(branch).toContain("setMode('wipe');");
-        expect(branch).toContain("setPurgeConfirm('');");
-        expect(branch).toContain("setWipeType('purge');");
-        expect(branch).toContain('askDeletePlan();');
-        // The same three steps as the Permanently Delete Account button: the panel waits for the plan, then deletes it.
-        const button = slice(s, "setPurgeConfirm('');\n                                        setWipeType('purge');", '}}');
-        expect(button).toContain('askDeletePlan();');
+        expect(slice(s, "} else if (params.section === 'delete') {", '} else {')).toContain('openDelete();');
+        expect(s).toMatch(/onPress=\{openDelete\}[\s\S]{0,600}SIGN_OUT_WORDS\.deleteRow\)/);
+        const open = slice(s, 'const openDelete = () => {', '};');
+        for (const step of ["setPurgeConfirm('');", "setMode('delete');", 'askDeletePlan();']) expect(open).toContain(step);
     });
 });

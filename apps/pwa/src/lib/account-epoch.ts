@@ -3,7 +3,7 @@
  * put the member's Home back on disk after Sign Out in another tab, from a Hide there, a read in flight, or its next read).
  *
  * Every routine that clears the account's storage ends the epoch first ({@link endAccountEpoch}):
- *   - 'signed-out': the account leaves this browser. Sign Out (Device Only) and the delete at the last community
+ *   - 'signed-out': the account leaves this browser. Sign out of this browser and the delete at the last community
  *     (lib/device-prefs.ts `clearAccountStorage`). A page that started before it writes nothing more for that account,
  *     ever: its pages drop what they hold and stop reading as it, until the page is loaded again, or an account is
  *     signed in in it ({@link beginAccountEpoch}: a page that held none when it heard the end, such as the welcome page).

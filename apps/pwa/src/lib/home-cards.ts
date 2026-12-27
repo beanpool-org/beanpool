@@ -24,7 +24,7 @@ import { readTourRecord, tourEnded } from '@beanpool/core';
 import { forumPublicOn } from '@beanpool/core';
 import { starredFirst as interestsStarredFirst } from '@beanpool/core';
 import { learnHomeLines, type HomeLearnCard } from '@beanpool/core';
-import { FIRST_STEPS_WORDS, firstStepsLeft, firstStepsOver, welcomeShape } from '@beanpool/core';
+import { FIRST_STEPS_WORDS, firstStepsLeft, firstStepsOver, wayBackKept, welcomeShape } from '@beanpool/core';
 import { FIND_COMMUNITY_WORDS, communitiesNear, communityPromiseLines, findCommunityState, isNearKm, knownCommunityCount, notAnsweringLately, t, type FindCommunityState } from '@beanpool/core';
 import { closingDaysAway, formatCount, formatDate, formatNumber, tn, word, type WordKey } from '@beanpool/core';
 import { deviceLocalClock, eventWhenParts, repeatCaption, type RepeatPattern } from '@beanpool/core';
@@ -618,6 +618,19 @@ export interface WayBackOnHome {
 }
 
 /**
+ * Whether the member said they still have their 12 words, by the account's own word in this answer: true on `me.wordsKept`,
+ * on First steps' `steps.words` (a node from before it), or for the 12-words door's own member with no `safety` body, which
+ * such a node left out because they said so (safetyCard). false only where the node says not; null when it says nothing.
+ */
+export function wordsSaidKept(answer: HomeAnswer): boolean | null {
+    const me = answer.me;
+    if (!me || answer.welcome || me.standing !== 'member') return null;
+    if (me.wordsKept === true || answer.cards.steps?.words === true) return true;
+    if (me.wordsKept === false || answer.cards.safety) return false;
+    return me.probation?.rules === 'words' ? true : null;
+}
+
+/**
  * Who "Your way back in" is for on Home, from the Home answer alone (DESIGN-home-default-fable.md §2.5, slice D3): every
  * member whose 12 words are the only way back (`me.wayBack` `words`), however they joined, until they say they still have
  * them (the account's `me.wordsKept`, First steps' `steps.words` true, or said in this browser). A 12-words joiner with no
@@ -632,12 +645,10 @@ export function wayBackOf(answer: HomeAnswer, wordsKeptHere = false): WayBackOnH
     const none: WayBackOnHome = { forThem: false, canAddSignIn: false, startsAway: false, joinedAt: null, balance_c: null, holds: false };
     if (!me || answer.welcome || me.standing !== 'member') return none;
     const door = !!answer.cards.safety;
-    const s = answer.cards.steps;
-    // The 12-words door's own member, on probation, with no `safety`: the node left it out because they said they still
-    // have their words (safetyCard), whatever `steps` says.
-    const keptByDoor = !door && me.probation?.rules === 'words';
-    const kept = wordsKeptHere || me.wordsKept === true || s?.words === true || keptByDoor;
-    const forThem = door || (me.wayBack === 'words' && !kept);
+    // Core's one rule for both this card and signing out (sign-out-sheet.ts wayBackKept). `words` is the node's word that no
+    // sign-in's copy is linked; `covered` ends the card for the 12-words door's own member too, as on the phone.
+    const kept = wayBackKept({ saidKept: wordsKeptHere || wordsSaidKept(answer), signIn: me.wayBack === 'covered' });
+    const forThem = !kept && (door || me.wayBack === 'words');
     const joined = Date.parse(me.joinedAt ?? '');
     const balance = answer.cards.beans?.balance_c;
     return {

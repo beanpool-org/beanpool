@@ -1,8 +1,8 @@
 /**
  * "I still have my 12 words", kept on the account (scratch/fable-design/DESIGN-home-default-fable.md §2.5; the node's
- * `words_kept` Home preference, engine/home-preferences.ts, one way: a false never clears it). Said by the 12-words card
- * (on Home or in Settings), by the tick at sign-up's backup step, and by "Yes, it's kept" after the recovery kit (sign-up
- * or Settings), so the phone and the web agree, and First steps' "Keep your 12 words safe" and Home's card end on every
+ * `words_kept` Home preference, engine/home-preferences.ts, one way: a false never clears it, and only a re-key, whose new
+ * key has new words, starts it again). Said by the 12-words card (on Home or in Settings), by the tick at sign-up's backup
+ * step or beside a re-key's new words, and by "Yes, it's kept" after the recovery kit (sign-up or Settings), so the phone and the web agree, and First steps' "Keep your 12 words safe" and Home's card end on every
  * device.
  *
  * Never in the way of the tap that said it. A write that doesn't land (offline, a node that is down or busy, or the

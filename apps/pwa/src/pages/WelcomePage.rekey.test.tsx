@@ -7,7 +7,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { WelcomePage } from './WelcomePage';
-import { generateIdentity, importIdentity, loadIdentity, loadPendingJoin, type BeanPoolIdentity, type PendingJoin } from '../lib/identity';
+import { generateIdentity, importIdentity, loadIdentity, loadPendingJoin, seedViewedKey, type BeanPoolIdentity, type PendingJoin } from '../lib/identity';
 import { resetCapturedAuthReturn } from '../lib/web-join';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { WEB_REKEY_POLL_MS } from '../lib/web-rekey';
@@ -87,6 +87,31 @@ describe('An admin gave me a re-key code', () => {
         expect(screen.queryByText(/so it was removed/)).toBeNull();
         fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
         await waitFor(() => expect(onComplete).toHaveBeenCalledTimes(1));
+    });
+
+    // Deciding review of #3499, finding 1: the new key has new words, so the tick beside them is the only word there is of them.
+    it.each([
+        ['ticked', 1, true], ['never ticked', 0, false], ['ticked and taken off again', 2, false],
+    ])('"I’ve written my 12 words down" %s, then Continue: kept on the account for the new key only when ticked', async (_, taps, kept) => {
+        localStorage.clear();
+        const calls = stubNode({
+            '/api/member/re-enroll': () => json(200, { state: 'bound', callsign: 'MiaMember', communityName: 'Riverside', linkSignInAgain: false }),
+        });
+        window.history.replaceState(null, '', `/app?rekey=${CODE}`);
+        render(<WelcomePage onComplete={vi.fn()} />);
+        fireEvent.click(await screen.findByRole('button', { name: 'Continue' }));
+        expect(await screen.findByTestId('web-rekey-words')).toBeTruthy();
+        const saved = (await loadIdentity())!;
+        const said = () => calls.filter((c) => c.path === '/api/members/preferences');
+        for (let i = 0; i < taps; i++) fireEvent.click(screen.getByRole('checkbox', { name: 'I’ve written my 12 words down' }));
+        // The tick only ticks: nothing is said until Continue.
+        expect(said()).toEqual([]);
+        fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+        expect(await screen.findByTestId('web-rekey-done')).toBeTruthy();
+        if (kept) await waitFor(() => expect(said()).toHaveLength(1));
+        else await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
+        expect(said().map((c) => [c.body, c.headers['X-Public-Key']])).toEqual(kept ? [[{ publicKey: saved.publicKey, preferences: { words_kept: true } }, saved.publicKey]] : []);
+        expect(localStorage.getItem(seedViewedKey(saved.publicKey))).toBe(kept ? 'true' : null);
     });
 
     it('a new key is in the pending-join slot, marked sent, before the ask goes; the number shows; bound saves it', async () => {

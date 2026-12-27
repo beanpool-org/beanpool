@@ -1,19 +1,21 @@
 /**
  * "I still have my 12 words", kept on the account (DESIGN-home-default-fable.md §2.5, the node's D1 `words_kept`): said on
- * the 12-words card, or by a Yes to "Did you keep it somewhere safe?" after the recovery kit (components/RecoveryKitButtons.tsx).
+ * the 12-words card, by a Yes to "Did you keep it somewhere safe?" after the recovery kit (components/RecoveryKitButtons.tsx),
+ * or by the tick beside a re-key's new words (app/rekey-code.tsx).
  * The kit alone never counts, since the phone cannot see a print or a save (the director's rule, review of #3113; the kit was
  * the director's addition to D1, Marty's report of 13 Nov 2026). It ends the Home card and ticks First steps' "Keep your 12
  * words safe" on every device, the web's too, where
  * the phone's own record (utils/one-way-back.ts) only ever spoke for this phone.
  *
- * One signed write, `POST /api/members/preferences` `{ words_kept: true }` (one way: the node never clears it). A write
+ * One signed write, `POST /api/members/preferences` `{ words_kept: true }` (one way: only a re-key, whose new key has
+ * new words, starts it again: apps/server engine/rekey-preferences.ts). A write
  * that doesn't land (offline, or the account not yet on the node mid-sign-up) is kept on the phone and sent again at the
  * next Home landing ({@link resendWordsKept}). The phone's record is marked done at once either way.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { signedPost } from './node-post';
 import { finishOneWayBack, putAwayRecord, readOneWayBack } from './one-way-back';
-import { oneWayBackStoreKey, wordsKeptOwedStoreKey } from './storage-keys';
+import { oneWayBackStoreKey, wordsKeptOwedStoreKey, wordsWrittenDownStoreKey } from './storage-keys';
 import { communityKeyOf } from './community-index';
 import { communityRecordsReady } from './community-record';
 import type { BeanPoolIdentity } from './identity';
@@ -43,6 +45,9 @@ export async function keepWords(url: string | null, identity: BeanPoolIdentity, 
     // Kept under the community's record (S4 may have followed it): the records load first.
     await communityRecordsReady();
     try {
+        // Taken back in Ways back before: the newer word stands (utils/ways-back.ts reads this one first).
+        const noted = wordsWrittenDownStoreKey(identity.publicKey);
+        if ((await AsyncStorage.getItem(noted)) === '0') await AsyncStorage.removeItem(noted);
         if (await readOneWayBack(identity.publicKey)) await finishOneWayBack(identity.publicKey, 'checked');
         else if (url) await AsyncStorage.setItem(oneWayBackStoreKey(identity.publicKey), JSON.stringify({ ...putAwayRecord(url, now), done: 'checked' }));
     } catch {

@@ -22,7 +22,7 @@
  *      the Tips card after First steps, from the worldwide community's own list;
  *   5. two tabs of one browser (PR #1479's second review): a card added in another browser is drawn at this one's next
  *      landing, and in a tab left open at its next read, with one more read at once. With her Home open in other tabs,
- *      Sign Out (Device Only), the delete at the last community and Force Clear & Re-Sync in one: a tab that hears it
+ *      Sign out of this browser, the delete at the last community and Force Clear & Re-Sync in one: a tab that hears it
  *      drops her Home at once (axe clean); one that hears nothing finds out at its first write. Nothing of hers is put
  *      back on disk by a Remove (1), a read in flight (2), or, on global, the next read, which would have gone out
  *      unsigned (3); after Force Clear a read from before it is never kept, and the other tab reads afresh with no tag.
@@ -301,14 +301,22 @@ const homeEntries = (page) => page.evaluate(async () => {
     });
 });
 
-/** Settings → Sign Out (Device Only) → Confirm, in `page`. Returns when it was confirmed, and the reload that follows. */
+/** Settings → Sign out of this browser, up to its last button: with no way back kept, past the question behind the quiet link. */
+async function openSignOut(page) {
+    await page.getByRole('button', { name: /Sign out of this browser/ }).click();
+    const last = page.getByTestId('sign-out-sign-out');
+    const anyway = page.getByTestId('sign-out-leave-anyway');
+    await last.or(anyway).first().waitFor({ timeout: 15_000 });
+    if (await anyway.isVisible()) await anyway.click();
+}
+
+/** Settings → Sign out of this browser → Sign out, in `page`. Returns when it was confirmed, and the reload that follows. */
 async function signOutIn(page) {
     await page.getByRole('button', { name: 'Settings' }).first().click();
-    await page.getByText('⚠️ Account Deletion & Sign Out').click();
-    await page.getByRole('button', { name: 'Sign Out (Device Only)' }).click();
+    await openSignOut(page);
     const reloaded = page.waitForEvent('load', { timeout: 15_000 });
     const at = Date.now();
-    await page.getByRole('button', { name: 'Confirm Sign Out' }).click();
+    await page.getByTestId('sign-out-sign-out').click();
     return { at, reloaded };
 }
 
@@ -801,7 +809,7 @@ async function localMember(browser, root) {
         await shot(page, '4-member-home-node-unreachable');
         await page.unroute('**/api/home*');
 
-        // Sign Out (Device Only): nothing of her Home is left in this browser (her Beans, who wrote to her, her groups).
+        // Sign out of this browser: nothing of her Home is left in this browser (her Beans, who wrote to her, her groups).
         const homeKept = () => page.evaluate(async () => {
             const names = (await indexedDB.databases()).map((d) => d.name);
             if (!names.includes('beanpool-home')) return 0;
@@ -819,15 +827,14 @@ async function localMember(browser, root) {
         });
         check((await homeKept()) > 0, 'before signing out, this browser keeps her Home (the copy drawn offline)');
         await page.getByRole('button', { name: 'Settings' }).first().click();
-        await page.getByText('⚠️ Account Deletion & Sign Out').click();
-        await page.getByRole('button', { name: 'Sign Out (Device Only)' }).click();
+        await openSignOut(page);
         const reloaded = page.waitForEvent('load', { timeout: 15_000 });
-        await page.getByRole('button', { name: 'Confirm Sign Out' }).click();
+        await page.getByTestId('sign-out-sign-out').click();
         await reloaded;
         await wait(1_000);
         const left = await homeKept();
         const keys = await page.evaluate(() => Object.keys(localStorage));
-        check(left === 0, `Sign Out (Device Only): no cached Home is left in the browser (${left} kept; localStorage: ${keys.join(', ') || 'empty'})`);
+        check(left === 0, `Sign out of this browser: no cached Home is left in the browser (${left} kept; localStorage: ${keys.join(', ') || 'empty'})`);
 
         check(seen.violations.length === 0, `no document-policy violations${seen.violations.length ? `: ${JSON.stringify(seen.violations)}` : ''}`);
         await context.close();
@@ -930,7 +937,7 @@ async function twoTabs(browser, root) {
             `and a tab left open draws it on its next read, not two reads later (${drawn2 === null ? 'not drawn' : `drawn ${(drawn2 / 1000).toFixed(1)} s in`}; ${says(reads2, rung)})`);
         await x.context.close();
 
-        // ── Sign Out (Device Only) in one tab, her Home open in four more ──
+        // ── Sign out of this browser in one tab, her Home open in four more ──
         console.log('  Ana signs out in one tab, her Home open in four more (one hears it, three hear nothing):');
         // Five tabs of one browser read from one address: the node's limiters start afresh for each part.
         await node.ask({ op: 'resetLimits' });
@@ -996,7 +1003,7 @@ async function twoTabs(browser, root) {
         const readsAfter = [hears, deafRemove, deafRead, deafChip].flatMap((t) => t.net.since(out.at).filter((r) => r.path === '/api/home'));
         check(readsAfter.length === 0, `no tab reads Home as her after the sign-out (${readsAfter.length} × GET /api/home${readsAfter.length ? `, ${readsAfter.map((r) => (r.signed ? 'signed' : 'unsigned')).join(',')}` : ''})`);
         const left = await leftOf(a.page, ana.publicKey);
-        check(left.length === 0, `Sign Out (Device Only) with her Home open in other tabs: nothing of hers is put back, ${((Date.now() - released) / 1000).toFixed(0)} s on (${left.join(', ') || 'nothing kept'})`);
+        check(left.length === 0, `Sign out of this browser with her Home open in other tabs: nothing of hers is put back, ${((Date.now() - released) / 1000).toFixed(0)} s on (${left.join(', ') || 'nothing kept'})`);
         check(a.seen.violations.length === 0, `no document-policy violations${a.seen.violations.length ? `: ${JSON.stringify(a.seen.violations)}` : ''}`);
         await a.context.close();
 
@@ -1087,8 +1094,7 @@ async function twoTabs(browser, root) {
         const dHeldStatus = await dHeld.fetched;
         check(dHeldStatus === 200, `a read held across the delete, her whole answer (${dHeldStatus})`);
         await d.page.getByRole('button', { name: 'Settings' }).first().click();
-        await d.page.getByText('⚠️ Account Deletion & Sign Out').click();
-        await d.page.getByRole('button', { name: 'Permanently Delete Account' }).click();
+        await d.page.getByRole('button', { name: /Delete my account/ }).click();
         await d.page.getByLabel(/Type callsign Bea or DELETE/).fill('DELETE');
         await d.page.getByTestId('delete-key-plan').getByText(/Your key (and 12 words )?leaves? this browser/).waitFor({ timeout: 15_000 });
         const dReloaded = d.page.waitForEvent('load', { timeout: 30_000 });
@@ -1190,10 +1196,9 @@ async function pointedAtAnother(browser, root) {
         check(xReads.length >= 3 && xReads.every((r) => r.signed), `her Home is read from X, signed, in each tab (${xReads.length} × GET /api/home at X)`);
         check((await homeEntries(ctx.page)).some((e) => e.key === keyAt(x)), 'before: this browser keeps her Home from X, under X');
 
-        // Settings → Permanently Delete Account, at X: the panel says the key stays, for P.
+        // Settings → Delete my account, at X: the panel says the key stays, for P.
         await ctx.page.getByRole('button', { name: 'Settings' }).first().click();
-        await ctx.page.getByText('⚠️ Account Deletion & Sign Out').click();
-        await ctx.page.getByRole('button', { name: 'Permanently Delete Account' }).click();
+        await ctx.page.getByRole('button', { name: /Delete my account/ }).click();
         await ctx.page.getByLabel(/Type callsign Ana or DELETE/).fill('DELETE');
         await ctx.page.getByTestId('delete-key-plan').getByText(/stays? in this browser/).waitFor({ timeout: 15_000 });
         const reloaded = ctx.page.waitForEvent('load', { timeout: 30_000 });

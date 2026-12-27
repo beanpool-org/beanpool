@@ -86,7 +86,7 @@ describe('a Held in Trust row on the Ledger carries the deal it belongs to', () 
         expect(await applyDelta({ marketplaceTransactions: [deal('deal-1', 'post-1')] })).toBe(true);
         ledgerRow('t1', ME, 'escrow_deal-1');
         const [row] = await getTransactions(ME);
-        expect(row.held).toMatchObject({ title: 'Title of deal-1', toCounterparty: true, dealId: 'deal-1', postId: 'post-1' });
+        expect(row.deal).toMatchObject({ title: 'Title of deal-1', status: 'pending', buyer: true, dealId: 'deal-1', postId: 'post-1' });
         expect(row.peerPubkey).toBe('escrow_deal-1');
     });
 
@@ -94,26 +94,34 @@ describe('a Held in Trust row on the Ledger carries the deal it belongs to', () 
         expect(await applyDelta({ marketplaceTransactions: [deal('deal-2', 'post-2', { buyer: ANA, seller: ME })] })).toBe(true);
         ledgerRow('t2', 'escrow_deal-2', ME);
         const [row] = await getTransactions(ME);
-        expect(row.held).toMatchObject({ toCounterparty: false, dealId: 'deal-2', postId: 'post-2' });
+        expect(row.deal).toMatchObject({ buyer: false, dealId: 'deal-2', postId: 'post-2' });
     });
 
     it('an older hold keyed by the listing id finds the deal on that listing', async () => {
         expect(await applyDelta({ marketplaceTransactions: [deal('deal-3', 'post-3')] })).toBe(true);
         ledgerRow('t3', ME, 'escrow_post-3');
         const [row] = await getTransactions(ME);
-        expect(row.held).toMatchObject({ dealId: 'deal-3', postId: 'post-3' });
+        expect(row.deal).toMatchObject({ dealId: 'deal-3', postId: 'post-3' });
     });
 
     it('a hold this phone has no deal for has no ids: the Ledger draws it as a plain row', async () => {
         ledgerRow('t4', ME, 'escrow_nobody');
         const [row] = await getTransactions(ME);
-        expect(row.held).toEqual({ title: null, counterparty: null, toCounterparty: false });
-        expect(row.peer).toBe('Held in Trust');
+        expect(row.deal).toBeNull();
+    });
+
+    it("a deal that has ended keeps its status, so the row stops saying held; and the node's note comes as it was written", async () => {
+        expect(await applyDelta({ marketplaceTransactions: [{ ...deal('deal-6', 'post-6'), status: 'completed' }] })).toBe(true);
+        ledgerRow('t6', ME, 'escrow_deal-6');
+        const [row] = await getTransactions(ME);
+        expect(row.deal).toMatchObject({ status: 'completed' });
+        // No word swapped into the note on the way out of the copy (it used to read "Held in trust").
+        expect(row.memo).toBe('Escrow hold');
     });
 
     it('Beans between members are no hold at all', async () => {
         ledgerRow('t5', ME, ANA);
         const [row] = await getTransactions(ME);
-        expect(row.held).toBeNull();
+        expect(row.deal).toBeNull();
     });
 });

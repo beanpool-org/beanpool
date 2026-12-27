@@ -90,6 +90,39 @@ function Avatar({ callsign, avatarUrl, pubkey, size = 40 }: { callsign: string; 
     );
 }
 
+/**
+ * A person's row is one line, at most 64 px tall at 320 px with 1.3x text (slice SM9): the face, the name (whole, or ended
+ * with an ellipsis), then its buttons beside it, each at least 44 px. Under 360 px the buttons show a mark in place of their
+ * words, which stay the button's text for a screen reader.
+ */
+const ROW = 'py-[8px] px-[10px] flex items-center gap-[8px] min-w-0';
+const ROW_HOVER = 'transition-colors hover:bg-oat-50/50 dark:hover:bg-nature-800/30';
+const NARROW_MARK = 'max-[359px]:w-[44px] max-[359px]:px-0 max-[359px]:text-[1.125rem]';
+const NARROW_WORDS = 'max-[359px]:sr-only';
+// "Add back" is long in many languages and sits beside a sentence, not a name, so it stays the "+" mark on every phone width.
+const ADD_BACK_MARK = "max-[429px]:w-[44px] max-[429px]:px-0 max-[429px]:text-[1.125rem] max-[429px]:before:content-['+']";
+const ADD_BACK_WORDS = 'max-[429px]:sr-only';
+const MESSAGE_BUTTON = 'min-h-[44px] min-w-[44px] max-[359px]:w-[44px] max-[359px]:px-0 flex items-center justify-center bg-bp-commit-fill hover:bg-bp-commit-hover border-none text-bp-commit-on rounded-lg px-2.5 py-1 text-xs font-bold cursor-pointer shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
+const ADD_BUTTON = `min-h-[44px] min-w-[44px] whitespace-nowrap bg-bp-commit-fill hover:bg-bp-commit-hover border-none text-bp-commit-on rounded-lg px-3 text-xs font-bold cursor-pointer shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${NARROW_MARK} max-[359px]:before:content-['+']`;
+
+/** The row's face and name, which open the person. It grows into what the buttons leave, and its words are cut, never wrapped. */
+function PersonButton({ person, avatarUrl, size = 36, line, onOpen }: { person: { publicKey: string; callsign: string }; avatarUrl?: string | null; size?: number; line: string; onOpen: () => void }) {
+    return (
+        <button
+            type="button"
+            aria-label={t("View {name}'s profile", { name: person.callsign })}
+            className="group grow flex items-center gap-[8px] min-w-0 min-h-[44px] bg-transparent border-none p-0 cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
+            onClick={onOpen}
+        >
+            <Avatar callsign={person.callsign} avatarUrl={avatarUrl} pubkey={person.publicKey} size={size} />
+            <span className="min-w-0">
+                <span data-testid="person-name" title={person.callsign} className="block truncate font-bold text-[0.875rem] leading-tight text-nature-900 dark:text-white group-hover:underline">{person.callsign}</span>
+                <span className="block truncate text-[0.6875rem] leading-tight font-medium mt-0.5 text-nature-500 dark:text-nature-400">{line}</span>
+            </span>
+        </button>
+    );
+}
+
 export function PeoplePage({ identity, initialView = 'friends', navNonce, onViewChange, fromNotice, onNavigate, onOpenProfile, preview, canSeeKnocks, creditStart, ...ways }: Props) {
     const [view, setView] = useState<SubView>(initialView);
     // Invites was opened from the line "N people asked to join" (App carries it across a remount; it ends here with the next
@@ -315,52 +348,50 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
     const visibleNear = useMemo(() => shown(near), [near, identity.publicKey, blockedSet]);
     const visibleFound = useMemo(() => (found ? shown(found) : null), [found, identity.publicKey, blockedSet]);
 
+    /** 💬, then "+ Add" or the "✓ Friend" they already are: the Community row's buttons, by area or whole list. */
+    const personActions = (m: { publicKey: string; callsign: string }) => (
+        <div className="shrink-0 ml-auto flex items-center gap-[6px]">
+            {onNavigate && (
+                <button
+                    type="button"
+                    onClick={() => handleMessage(m.publicKey)}
+                    className={MESSAGE_BUTTON}
+                    title={t('Message {name}', { name: m.callsign })}
+                    aria-label={t('Message {name}', { name: m.callsign })}
+                >
+                    💬
+                </button>
+            )}
+            {friendPubkeys.has(m.publicKey) ? (
+                <span title={t('✓ Friend')} className={`whitespace-nowrap text-center text-xs font-bold text-bp-chip-ok-ink bg-bp-chip-ok-tint px-2.5 py-1 rounded-lg border border-transparent shadow-sm ${NARROW_MARK} max-[359px]:before:content-['✓']`}>
+                    <span className={NARROW_WORDS}>{t('✓ Friend')}</span>
+                </span>
+            ) : (
+                <button
+                    type="button"
+                    onClick={() => handleAddFriend(m.publicKey)}
+                    aria-label={t('Add {name} as friend', { name: m.callsign })}
+                    title={t('Add {name} as friend', { name: m.callsign })}
+                    className={ADD_BUTTON}
+                >
+                    <span className={NARROW_WORDS}>{t('+ Add')}</span>
+                </button>
+            )}
+        </div>
+    );
+
     /** One person on the by-area view: face and name open the profile; every control at least 44 px. */
     const personRow = (m: MemberCard, distance: boolean) => (
-        <div key={m.publicKey} data-testid="people-row" className="p-2 px-3 flex items-center justify-between gap-2 min-w-0">
-            <button
-                type="button"
-                aria-label={t("View {name}'s profile", { name: m.callsign })}
-                className="flex-1 flex items-center gap-3 min-w-0 min-h-[44px] bg-transparent border-none p-0 cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
-                onClick={() => onOpenProfile && onOpenProfile(m.publicKey)}
-            >
-                <Avatar callsign={m.callsign} avatarUrl={m.avatarUrl} pubkey={m.publicKey} size={36} />
-                <span className="min-w-0">
-                    <span className="block font-bold text-[14px] text-nature-900 dark:text-white break-words">{m.callsign}</span>
-                    <span className="block text-[11px] text-nature-500 dark:text-nature-400 font-medium mt-0.5">
-                        {distance && typeof m.distanceKm === 'number'
-                            ? (m.distanceKm < 1 ? t('Under 1 km away') : t('About {km} km away', { km: m.distanceKm }))
-                            : t('Joined {when}', { when: relativeDate(m.joinedAt) })}
-                    </span>
-                </span>
-            </button>
-            <div className="shrink-0 flex items-center gap-2">
-                {onNavigate && (
-                    <button
-                        type="button"
-                        onClick={() => handleMessage(m.publicKey)}
-                        className="bg-bp-commit-fill hover:bg-bp-commit-hover border-none text-bp-commit-on rounded-lg px-2.5 py-1 text-xs font-bold cursor-pointer shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 min-h-[44px] min-w-[44px] flex items-center justify-center"
-                        title={t('Message {name}', { name: m.callsign })}
-                        aria-label={t('Message {name}', { name: m.callsign })}
-                    >
-                        💬
-                    </button>
-                )}
-                {friendPubkeys.has(m.publicKey) ? (
-                    <span className="shrink-0 text-xs font-bold text-bp-chip-ok-ink bg-bp-chip-ok-tint px-2.5 py-1 rounded-lg border border-transparent">
-                        {t('✓ Friend')}
-                    </span>
-                ) : (
-                    <button
-                        type="button"
-                        onClick={() => handleAddFriend(m.publicKey)}
-                        aria-label={t('Add {name} as friend', { name: m.callsign })}
-                        className="shrink-0 min-h-[44px] min-w-[44px] bg-bp-commit-fill hover:bg-bp-commit-hover border-none text-bp-commit-on rounded-lg px-3 text-xs font-bold cursor-pointer shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
-                    >
-                        {t('+ Add')}
-                    </button>
-                )}
-            </div>
+        <div key={m.publicKey} data-testid="people-row" className={ROW}>
+            <PersonButton
+                person={m}
+                avatarUrl={m.avatarUrl}
+                line={distance && typeof m.distanceKm === 'number'
+                    ? (m.distanceKm < 1 ? t('Under 1 km away') : t('About {km} km away', { km: m.distanceKm }))
+                    : t('Joined {when}', { when: relativeDate(m.joinedAt) })}
+                onOpen={() => onOpenProfile && onOpenProfile(m.publicKey)}
+            />
+            {personActions(m)}
         </div>
     );
     const listBox = 'bg-white dark:bg-nature-900 rounded-2xl border border-nature-200 dark:border-nature-800 shadow-sm divide-y divide-nature-100 dark:divide-nature-800 overflow-hidden';
@@ -458,25 +489,27 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                     {addedYou.filter(a => !blockedSet.has(a.publicKey)).length > 0 && (
                         <ul data-testid="added-you" aria-label={t('People who added you')} className="mb-4 list-none p-0 m-0 bg-bg-card rounded-2xl border border-border-primary shadow-sm divide-y divide-border-primary overflow-hidden">
                             {addedYou.filter(a => !blockedSet.has(a.publicKey)).map(a => (
-                                <li key={a.publicKey} className="p-2 px-3 flex items-center justify-between gap-2 min-w-0">
+                                <li key={a.publicKey} className={ROW}>
                                     <button
                                         type="button"
                                         onClick={() => onOpenProfile?.(a.publicKey)}
                                         aria-label={t('{name} added you. Open their profile', { name: a.callsign })}
-                                        className="flex items-center gap-3 min-w-0 min-h-[44px] bg-transparent border-none p-0 cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill rounded-lg"
+                                        className="grow flex items-center gap-[8px] min-w-0 min-h-[44px] bg-transparent border-none p-0 cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill rounded-lg"
                                     >
                                         <Avatar callsign={a.callsign} avatarUrl={a.avatarUrl} pubkey={a.publicKey} size={32} />
-                                        <span className="min-w-0 text-[14px] text-text-primary break-words">
-                                            <Sentence text={t('{name} added you')} parts={{ name: <strong className="font-bold">{a.callsign}</strong> }} />
+                                        {/* A sentence, not a bare name, so its words are never cut: a long name takes an ellipsis on a line of its own, and
+                                            a language with a longer "added you" may take a third line at large text. */}
+                                        <span title={t('{name} added you', { name: a.callsign })} className="min-w-0 text-[0.875rem] leading-tight text-text-primary break-words">
+                                            <Sentence text={t('{name} added you')} parts={{ name: <strong data-testid="person-name" className="inline-block max-w-full truncate align-bottom font-bold">{a.callsign}</strong> }} />
                                         </span>
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => handleAddFriend(a.publicKey)}
                                         aria-label={t('Add {name} back', { name: a.callsign })}
-                                        className="shrink-0 min-h-[44px] min-w-[44px] px-3 rounded-lg border border-bp-accent-fill bg-transparent text-text-primary text-xs font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill"
+                                        className={`shrink-0 ml-auto min-h-[44px] min-w-[44px] whitespace-nowrap px-3 rounded-lg border border-bp-accent-fill bg-transparent text-text-primary text-xs font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill ${ADD_BACK_MARK}`}
                                     >
-                                        {t('Add back')}
+                                        <span className={ADD_BACK_WORDS}>{t('Add back')}</span>
                                     </button>
                                 </li>
                             ))}
@@ -504,35 +537,20 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                     ) : (
                         <div className="bg-white dark:bg-nature-900 rounded-2xl border border-nature-200 dark:border-nature-800 shadow-sm divide-y divide-nature-100 dark:divide-nature-800 overflow-hidden">
                             {visibleFriends.map(f => (
-                                <div key={f.publicKey} data-testid="friend-row" className="p-3 px-4 flex flex-wrap items-center justify-between gap-2 transition-colors hover:bg-oat-50/50 dark:hover:bg-nature-800/30">
-                                    {/* The whole row but its buttons opens the person, as on the phone. Laid out as the Community row: the
-                                        name keeps its width and 💬 and Remove wrap under it when they leave it no room (320 px at 130%
-                                        text), never "Tes / s" (owed web walk, 25 Dec 2026). */}
-                                    <button
-                                        type="button"
-                                        aria-label={t("View {name}'s profile", { name: f.callsign })}
-                                        className="group grow flex items-center gap-3 min-w-0 min-h-[44px] bg-transparent border-none p-0 cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
-                                        onClick={() => onOpenProfile && onOpenProfile(f.publicKey)}
-                                    >
-                                        <Avatar
-                                            callsign={f.callsign}
-                                            avatarUrl={f.avatarUrl || memberAvatarMap[f.publicKey]}
-                                            pubkey={f.publicKey}
-                                            size={36}
-                                        />
-                                        <span className="min-w-0">
-                                            <span className="block font-bold text-[14px] text-nature-900 dark:text-white break-words group-hover:underline">{f.callsign}</span>
-                                            <span className="block text-[11px] text-nature-400 dark:text-nature-300 font-medium mt-0.5">
-                                                {t('Added {when}', { when: relativeDate(f.addedAt) })}
-                                            </span>
-                                        </span>
-                                    </button>
-                                    <div className="shrink-0 ml-auto flex items-center gap-2">
+                                <div key={f.publicKey} data-testid="friend-row" className={`${ROW} ${ROW_HOVER}`}>
+                                    {/* The whole row but its buttons opens the person, as on the phone. Laid out as the Community row. */}
+                                    <PersonButton
+                                        person={f}
+                                        avatarUrl={f.avatarUrl || memberAvatarMap[f.publicKey]}
+                                        line={t('Added {when}', { when: relativeDate(f.addedAt) })}
+                                        onOpen={() => onOpenProfile && onOpenProfile(f.publicKey)}
+                                    />
+                                    <div className="shrink-0 ml-auto flex items-center gap-[6px]">
                                         {onNavigate && (
                                             <button
                                                 type="button"
                                                 onClick={() => handleMessage(f.publicKey)}
-                                                className="bg-bp-commit-fill hover:bg-bp-commit-hover border-none text-bp-commit-on rounded-lg px-2.5 py-1 text-xs font-bold cursor-pointer shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                                                className={MESSAGE_BUTTON}
                                                 title={t('Message {name}', { name: f.callsign })}
                                                 aria-label={t('Message {name}', { name: f.callsign })}
                                             >
@@ -543,9 +561,10 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                                             type="button"
                                             onClick={() => handleRemoveFriend(f.publicKey, f.callsign)}
                                             aria-label={t('Remove {name} from friends', { name: f.callsign })}
-                                            className="bg-transparent border-none text-red-500 dark:text-red-300 text-xs font-semibold cursor-pointer px-2.5 py-1 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                                            title={t('Remove {name} from friends', { name: f.callsign })}
+                                            className={`min-h-[44px] min-w-[44px] whitespace-nowrap bg-transparent border-none text-red-500 dark:text-red-300 text-xs font-semibold cursor-pointer px-2.5 py-1 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${NARROW_MARK} max-[359px]:before:content-['✕']`}
                                         >
-                                            {t('Remove')}
+                                            <span className={NARROW_WORDS}>{t('Remove')}</span>
                                         </button>
                                     </div>
                                 </div>
@@ -690,52 +709,17 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                         <>
                         <div className="bg-white dark:bg-nature-900 rounded-2xl border border-nature-200 dark:border-nature-800 shadow-sm divide-y divide-nature-100 dark:divide-nature-800 overflow-hidden">
                             {sortedMembers.slice(0, drawnCount).map(m => (
-                                    <div key={m.publicKey} data-testid="community-row" className="p-3 px-4 flex flex-wrap items-center justify-between gap-2 transition-colors hover:bg-oat-50/50 dark:hover:bg-nature-800/30">
-                                        {/* The whole row but its buttons opens the person, as on the phone; it still lets them wrap under it. */}
-                                        <button
-                                            type="button"
-                                            aria-label={t("View {name}'s profile", { name: m.callsign })}
-                                            className="group grow flex items-center gap-3 min-w-0 min-h-[44px] bg-transparent border-none p-0 cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
-                                            onClick={() => onOpenProfile && onOpenProfile(m.publicKey)}
-                                        >
-                                            <Avatar callsign={m.callsign} avatarUrl={m.avatarUrl} pubkey={m.publicKey} size={36} />
-                                            <span className="min-w-0">
-                                                <span className="block font-bold text-[14px] text-nature-900 dark:text-white break-words group-hover:underline">{m.callsign}</span>
-                                                <span className="block text-[11px] text-nature-400 dark:text-nature-300 font-medium mt-0.5">
-                                                    {t('Joined {when}', { when: relativeDate(m.joinedAt) })}
-                                                </span>
-                                            </span>
-                                        </button>
-                                        {/* Wraps under the name when 💬 and + Add leave it no room (320 px at 130% text). */}
-                                        <div className="shrink-0 ml-auto flex items-center gap-2">
-                                            {onNavigate && (
-                                                <button
-                                                    type="button"
-                                                    onClick={() => handleMessage(m.publicKey)}
-                                                    className="bg-bp-commit-fill hover:bg-bp-commit-hover border-none text-bp-commit-on rounded-lg px-2.5 py-1 text-xs font-bold cursor-pointer shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 min-h-[44px] min-w-[44px] flex items-center justify-center"
-                                                    title={t('Message {name}', { name: m.callsign })}
-                                                    aria-label={t('Message {name}', { name: m.callsign })}
-                                                >
-                                                    💬
-                                                </button>
-                                            )}
-                                            {friendPubkeys.has(m.publicKey) ? (
-                                                <span className="text-xs font-bold text-bp-chip-ok-ink bg-bp-chip-ok-tint px-2.5 py-1 rounded-lg border border-transparent shadow-sm">
-                                                    {t('✓ Friend')}
-                                                </span>
-                                            ) : (
-                                                <button
-                                                    type="button"
-                                                    onClick={() => handleAddFriend(m.publicKey)}
-                                                    aria-label={t('Add {name} as friend', { name: m.callsign })}
-                                                    className="min-h-[44px] whitespace-nowrap bg-bp-commit-fill hover:bg-bp-commit-hover border-none text-bp-commit-on rounded-lg px-3.5 py-1.5 text-xs font-bold cursor-pointer shadow-sm transition-all hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
-                                                >
-                                                    {t('+ Add')}
-                                                </button>
-                                            )}
-                                        </div>
-                                    </div>
-                                ))}
+                                <div key={m.publicKey} data-testid="community-row" className={`${ROW} ${ROW_HOVER}`}>
+                                    {/* The whole row but its buttons opens the person, as on the phone. */}
+                                    <PersonButton
+                                        person={m}
+                                        avatarUrl={m.avatarUrl}
+                                        line={t('Joined {when}', { when: relativeDate(m.joinedAt) })}
+                                        onOpen={() => onOpenProfile && onOpenProfile(m.publicKey)}
+                                    />
+                                    {personActions(m)}
+                                </div>
+                            ))}
                         </div>
                         {moreToDraw && (
                             <>

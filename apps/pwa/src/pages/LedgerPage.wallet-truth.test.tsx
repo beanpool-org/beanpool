@@ -294,7 +294,8 @@ describe('a received row reads what arrived (owed web walk, 25 Dec 2026, Also se
         vi.mocked(getTransactions).mockResolvedValue([SENT, PAYOUT] as any);
         vi.mocked(getBalance).mockResolvedValue(balanceOf(49));
         await openWallet();
-        await screen.findByText('trust payout');
+        // The payout's row, by its name: a hold's row with no deal held reads "Market deal", with no line from the node's note.
+        await screen.findByText('Market deal');
         // Each row's figure (a <p> beside its note); the big balance above is a <span>.
         const rows = Array.from(document.querySelectorAll('p.text-lg.font-mono')).map(n => n.textContent?.replace(/\s+/g, ' ').trim());
         expect(rows).toEqual(['−0.50 Beans', '+0.99 Beans']);
@@ -304,7 +305,7 @@ describe('a received row reads what arrived (owed web walk, 25 Dec 2026, Also se
         const fee = screen.getByTestId('ledger-row-fee');
         expect(fee).toHaveClass('basis-full');
         expect(fee.parentElement).toHaveClass('flex-wrap');
-        expect(fee.parentElement?.contains(screen.getByText('trust payout'))).toBe(true);
+        expect(fee.parentElement?.contains(screen.getByText('Market deal'))).toBe(true);
     });
 });
 

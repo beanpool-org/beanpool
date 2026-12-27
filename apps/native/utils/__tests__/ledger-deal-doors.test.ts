@@ -131,13 +131,12 @@ const RESIDENT = {
 const base = { projectWallet: false, timestamp: '03/10/2026', at: DAY };
 const ROWS = [
     // A hold the phone has the deal for: opens it.
-    { ...base, id: 'h1', type: 'debit', amount_c: 3000, peer: 'Held in Trust: Fix the gate (to Mia)', peerPubkey: `escrow_${DEAL}`, memo: `Held in trust for offer ${LISTING}`,
-        held: { title: 'Fix the gate', counterparty: 'Mia', toCounterparty: true, dealId: DEAL, postId: LISTING } },
-    // A hold with no deal known here: a plain row.
-    { ...base, id: 'h2', type: 'debit', amount_c: 500, peer: 'Held in Trust', peerPubkey: 'escrow_unknown', memo: '',
-        held: { title: null, counterparty: null, toCounterparty: false } },
+    { ...base, id: 'h1', type: 'debit', amount_c: 3000, peer: '', peerPubkey: `escrow_${DEAL}`, memo: `Escrow hold for offer ${LISTING}`,
+        deal: { dealId: DEAL, postId: LISTING, status: 'pending', title: 'Fix the gate', name: 'Mia', buyer: true } },
+    // A hold with no deal known here and no listing in its note: a plain row.
+    { ...base, id: 'h2', type: 'debit', amount_c: 500, peer: '', peerPubkey: 'escrow_unknown', memo: 'Adjust escrow for 3 hours', deal: null },
     // Beans from a member that names a listing: the "View Offer" link, as before.
-    { ...base, id: 'p1', type: 'credit', amount_c: 4000, peer: 'Mia', peerPubkey: 'mia-key', memo: `Paid for ${LISTING} thanks`, held: null },
+    { ...base, id: 'p1', type: 'credit', amount_c: 4000, peer: 'Mia', peerPubkey: 'mia-key', memo: `Paid for ${LISTING} thanks`, deal: null },
 ];
 
 const ledger = vi.hoisted(() => ({ rows: [] as any[], escrow: 0 }));
@@ -207,7 +206,7 @@ describe('the Ledger opens the deals behind what is held in trust (deals S6)', (
         expect(byTestId('ledger-in-escrow')).toBeNull();
     });
 
-    it('a Held in Trust row whose deal the phone has is one button, at least 44 dp, that opens that deal by its ids', async () => {
+    it('a hold row whose deal the phone has is one button, at least 44 dp, that opens that deal by its ids', async () => {
         await openWallet();
         expect(heldRows()).toHaveLength(1);
         const held = heldRows()[0];
@@ -215,7 +214,7 @@ describe('the Ledger opens the deals behind what is held in trust (deals S6)', (
         expect(held.getAttribute('role')).toBe('button');
         expect(held.getAttribute('data-hint')).toBe('Opens the deal');
         // The name is the row's own words: who it was with, what it was for, the day, the Beans.
-        expect(held.textContent).toContain('Held in Trust: Fix the gate (to Mia)');
+        expect(held.textContent).toContain('Held in trust: Fix the gate (for Mia)');
         expect(held.textContent).toContain('3 Oct 2026');
         expect(held.textContent).toContain('−30 Beans');
         expect(styleOf(held).minHeight).toBeGreaterThanOrEqual(44);
@@ -224,19 +223,46 @@ describe('the Ledger opens the deals behind what is held in trust (deals S6)', (
         expect(pushed).toEqual([{ pathname: '/post/[id]', params: { id: LISTING, txId: DEAL } }]);
     });
 
-    it('that row is the one door: its note drops the listing id and the View Offer link inside the button', async () => {
+    it('that row is the one door: no line made from the node note, no listing id and no View Offer link inside the button', async () => {
         await openWallet();
         const held = heldRows()[0];
-        expect(held.textContent).toContain('Held in trust for offer');
+        expect(held.textContent).not.toMatch(/escrow|for offer/i);
         expect(held.textContent).not.toContain(LISTING);
         expect(held.textContent).not.toContain('View Offer');
         expect(held.querySelectorAll('button')).toHaveLength(0);
     });
 
+    it('a hold whose deal this phone lacks opens the listing its note names; an id that is not a listing\'s is never a door or a link', async () => {
+        const KEY = '33333333-3333-4333-8333-333333333333';
+        const row = (id: string, type: 'debit' | 'credit', peerPubkey: string, memo: string) => ({ ...base, id, type, amount_c: 3000, peer: '', peerPubkey, memo, deal: null });
+        ledger.rows = [
+            row('n1', 'debit', 'escrow_gone', `Escrow hold for offer ${LISTING}`),
+            // A purchase in another community, and its Beans back: the id is the settlement's key.
+            row('n2', 'debit', `escrow_xn-${KEY}`, `Cross-community purchase hold (xn-${KEY})`),
+            row('n3', 'credit', `escrow_xn-${KEY}`, `Released cross-community hold (xn-${KEY})`),
+            row('n4', 'credit', 'bridge_peer', `Cross-community sale (xn-${KEY})`),
+            row('n5', 'credit', 'COMMONS_POOL', `Refunded cross-community fee (xn-${KEY})`),
+            // A backer's own words about a listing: their note, and no door to it from a pledge.
+            row('n6', 'debit', 'escrow_a-project', `Like ${LISTING}`),
+        ];
+        await openWallet();
+        expect(heldRows()).toHaveLength(1);
+        expect(heldRows()[0].textContent).toContain('Market deal');
+        for (const name of ['Purchase in another community', 'Sent back to you: Purchase in another community', 'Another community', 'The Commons', 'Pledge to a project']) {
+            const title = Array.from(host.querySelectorAll('span')).find((s) => s.textContent === name);
+            expect(title, name).toBeTruthy();
+            expect(title?.closest('button'), name).toBeNull();
+        }
+        expect(host.textContent).not.toContain('View Offer');
+        expect(host.textContent).not.toContain(KEY);
+        await click(heldRows()[0]);
+        expect(pushed).toEqual([{ pathname: '/post/[id]', params: { id: LISTING } }]);
+    });
+
     it('a hold with no deal known here, and every other row, stay plain rows (the View Offer link still works)', async () => {
         await openWallet();
-        // The hold with no title and no deal (h2) reads "Held in Trust" and sits in no button.
-        const unknown = Array.from(host.querySelectorAll('span')).find((s) => s.textContent === 'Held in Trust');
+        // The hold with no deal (h2) reads "Market deal", never "Held in trust", and sits in no button.
+        const unknown = Array.from(host.querySelectorAll('span')).find((s) => s.textContent === 'Market deal');
         expect(unknown).toBeTruthy();
         expect(unknown?.closest('button')).toBeNull();
         // The member's own Beans for a listing keep the inline link, and are not a door.
@@ -244,5 +270,34 @@ describe('the Ledger opens the deals behind what is held in trust (deals S6)', (
         expect(link).toBeTruthy();
         await click(link);
         expect(pushed).toEqual([{ pathname: '/post/[id]', params: { id: LISTING } }]);
+    });
+});
+
+describe("each Ledger row says what happened, from the deal's state (design 2.8, sweep A7)", () => {
+    const hold = (id: string, status: string, type: 'debit' | 'credit', buyer: boolean, memo: string) => ({
+        ...base, id, type, amount_c: 3000, peer: '', peerPubkey: `escrow_${id}`, memo, deal: { dealId: id, postId: LISTING, status, title: 'Fix the gate', name: 'Mia', buyer },
+    });
+    const WANT: Array<[row: Record<string, unknown>, name: string, quiet: boolean]> = [
+        [hold('d1', 'completed', 'debit', true, `Escrow hold for offer ${LISTING}`), 'Paid Mia: Fix the gate', false],
+        [hold('d2', 'completed', 'credit', false, `Escrow payout for completed post ${LISTING}`), 'Mia paid you: Fix the gate', false],
+        [hold('d3', 'cancelled', 'debit', true, `Escrow hold for offer ${LISTING}`), 'Held, then sent back: Fix the gate', true],
+        [hold('d4', 'cancelled', 'credit', true, `Escrow refund for cancelled post ${LISTING}`), 'Sent back to you: Fix the gate', true],
+        [{ ...base, id: 'g1', type: 'debit', amount_c: 100, peer: 'PROJECT', peerPubkey: 'escrow_a-project', memo: 'Project Pledge', deal: null }, 'Pledge to a project', false],
+        [{ ...base, id: 'c1', type: 'debit', amount_c: 100, peer: 'COMMONS_', peerPubkey: 'COMMONS_POOL', memo: '', deal: null }, 'The Commons', false],
+    ];
+
+    it('the names, one row each, with no "Held in Trust" left on a finished deal and no node note under a deal row', async () => {
+        ledger.rows = WANT.map(([row]) => row);
+        await openWallet();
+        const spans = Array.from(host.querySelectorAll('span'));
+        for (const [, name, quiet] of WANT) {
+            const title = spans.find((s) => s.textContent === name);
+            expect(title, name).toBeTruthy();
+            // A cancelled pair is drawn quiet: the title takes the muted colour the other rows' titles don't.
+            expect(styleOf(title).color === styleOf(spans.find((s) => s.textContent === WANT[0][1])).color, `${name} quiet`).toBe(!quiet);
+        }
+        expect(host.textContent).not.toMatch(/Escrow|COMMONS_|PROJECT/);
+        expect(host.textContent).not.toContain('Held in trust: Fix');
+        expect(host.textContent).not.toContain('Project Pledge');
     });
 });

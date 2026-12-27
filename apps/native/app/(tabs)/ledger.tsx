@@ -39,7 +39,7 @@ import { palette } from '../../constants/colors';
 import {
     PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, memberLevel, monthlyCirculation, CIRCULATION_FREE_BEANS, beans,
     t, tn, word, formatDate, formatNumber, formatHundredths, parseHundredths, amountRefusalWords, isAmbiguousAmount, type TierName, type WordKey,
-    ledgerBudget, formatHistoryLine, VOUCH_PRESET_WORDS, creditStandingCard, sentLine, walletListView, walletBalanceView, walletFigure, isHundredths, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf,
+    ledgerBudget, formatHistoryLine, VOUCH_PRESET_WORDS, creditStandingCard, sentLine, walletListView, walletBalanceView, walletFigure, isHundredths, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf, ledgerRowName, ledgerNoteListing,
     beansAmount,
 } from '@beanpool/core';
 import { askMyVouching, type MyVouching } from '../../utils/vouchers';
@@ -96,27 +96,32 @@ function valueForEarned(target: number): number {
 // The invite perk: not shown in preview, where inviting is off (global) and its Invites screen says so.
 const INVITE_PERK = word('Invite others to join');
 
-/**
- * A Ledger row's other side in the member's language: a hold's name from its parts (utils/db.ts getTransactions writes
- * `peer` in English, with `held` and `projectWallet` beside it), else the member's name or key as it came.
- */
-function peerWords(item: { peer: string; held?: { title: string | null; counterparty: string | null; toCounterparty: boolean; dealId?: string | null; postId?: string | null } | null; projectWallet?: boolean }): string {
-    if (item.projectWallet) return t('Project Wallet');
-    const held = item.held;
-    if (!held) return item.peer;
-    if (!held.title) return t('Held in Trust');
-    if (!held.counterparty) return t('Held in Trust: {title}', { title: held.title });
-    return held.toCounterparty
-        ? t('Held in Trust: {title} (to {name})', { title: held.title, name: held.counterparty })
-        : t('Held in Trust: {title} (from {name})', { title: held.title, name: held.counterparty });
+/** A row of this phone's copy, as utils/db.ts getTransactions hands it back. */
+interface TxnDeal { dealId: string; postId: string; status: string | null; title: string | null; name: string | null; buyer: boolean }
+interface TxnRow {
+    type: string; peer: string; peerPubkey?: string | null; memo?: string | null; deal?: TxnDeal | null; projectWallet?: boolean;
 }
 
-const LISTING_ID = /\s*[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/;
+/** What core calls a row whose other side is a hold, the Commons or another community (null: between two people). */
+function rowTitle(item: TxnRow) {
+    return ledgerRowName({ incoming: item.type === 'credit', account: item.peerPubkey, memo: item.memo, deal: item.deal });
+}
 
-/** The deal a hold row opens, when this phone has it (utils/db.ts getTransactions: `held`); else null and the row is just a row. */
-function dealOf(item: { held?: { dealId?: string | null; postId?: string | null } | null }): { dealId: string; postId: string } | null {
-    const held = item.held;
-    return held?.dealId && held.postId ? { dealId: held.dealId, postId: held.postId } : null;
+/** A row's other side: core's name for it, else the member's name or key as it came. */
+function peerWords(item: TxnRow): string {
+    if (item.projectWallet) return t('Project Wallet');
+    return rowTitle(item)?.text ?? item.peer;
+}
+
+/**
+ * The deal a hold's row opens: the one this phone has (its listing, at that transaction), else the listing the node's note
+ * names (core ledgerNoteListing), else null and the row is just a row.
+ */
+function dealOf(item: TxnRow): { dealId: string | null; postId: string } | null {
+    if (item.deal?.postId) return { dealId: item.deal.dealId, postId: item.deal.postId };
+    if (!item.peerPubkey?.startsWith('escrow_')) return null;
+    const listed = ledgerNoteListing({ account: item.peerPubkey, memo: item.memo });
+    return listed ? { dealId: null, postId: listed.id } : null;
 }
 
 /** A day from the node's time ("3 Oct 2026"), in the member's language; null for a time that isn't one. */
@@ -499,6 +504,8 @@ export default function LedgerScreen() {
         txnIcon: { width: 38, height: 38, borderRadius: 19, justifyContent: 'center', alignItems: 'center', marginRight: 12 },
         txnIconCredit: { backgroundColor: colors.feedback.success.bg },
         txnIconDebit: { backgroundColor: colors.feedback.danger.bg },
+        txnIconQuiet: { backgroundColor: colors.surface.subtle },
+        quiet: { color: colors.text.muted },
         txnPeer: { fontSize: 14, fontWeight: '800', color: colors.text.heading, marginBottom: 2 },
         txnMemo: { fontSize: 12, color: colors.text.secondary, marginBottom: 2 },
         txnMemoBlocked: { fontSize: 12, color: colors.text.muted, fontStyle: 'italic', marginBottom: 2 },
@@ -1223,7 +1230,7 @@ export default function LedgerScreen() {
                                     }}
                                 >
                                     <MaterialCommunityIcons name="lock-clock" size={14} color={colors.feedback.warning.fg} />
-                                    <Text style={[styles.walletMetricVal, { color: colors.feedback.warning.fg }]}>{formatHundredths(escrowTotal)}</Text>
+                                    <CurrencyDisplay asView style={[styles.walletMetricVal, { color: colors.feedback.warning.fg }]} amount={formatHundredths(escrowTotal)} amount_c={escrowTotal} small />
                                     <Text style={styles.walletMetricLabel}>{t('HELD IN TRUST')}</Text>
                                 </Pressable>
                             </>
@@ -1426,24 +1433,21 @@ export default function LedgerScreen() {
         );
     };
 
-    // `link` false: the row is itself a button to the deal, and a link inside a button is two doors for one tap.
-    const renderMemoText = (memo: string, link = true) => {
+    // A note, with "View Offer" where it names a listing: core says whether it does, from the row's other account.
+    const renderMemoText = (memo: string, account?: string | null) => {
         if (!memo) return null;
-        const uuidRegex = /([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})/;
-        const match = link ? memo.match(uuidRegex) : null;
-        if (match) {
-            const offerId = match[1];
-            const parts = memo.split(offerId);
+        const listed = ledgerNoteListing({ account, memo });
+        if (listed) {
             return (
                 <Text style={styles.txnMemo}>
-                    {parts[0]}
+                    {listed.before}
                     <Text 
                         style={{ color: colors.accent.primary, fontWeight: '800', textDecorationLine: 'underline' }}
-                        onPress={() => router.push({ pathname: '/post/[id]', params: { id: offerId } })}
+                        onPress={() => router.push({ pathname: '/post/[id]', params: { id: listed.id } })}
                     >
                         {t('View Offer')}
                     </Text>
-                    {parts[1]}
+                    {listed.after}
                 </Text>
             );
         }
@@ -1456,24 +1460,29 @@ export default function LedgerScreen() {
         // a "+1 trust payout" that brought 0.99 reads +0.99, as the balance and Home's month line do; the fee in small words.
         const moved = walletRowAmount(isCredit, item.amount_c, item.fee_c);
         const feeLine = walletRowFeeLine(moved.fee_c);
-        const note = ledgerItemNote(item, blocked);
-        // A hold whose deal this phone has opens that deal (the listing at that transaction, as Your deals does). The row is then
-        // the one button, so the memo shows without its listing id and its own "View Offer" link: the deal opens the listing.
+        // Core names a hold's row (and the Commons') from the deal's state; its note is then the member's own words or none,
+        // never the node's English about it. A row between two people keeps its note (utils/ledger-note.ts).
+        const named = rowTitle(item);
+        const note = named ? { text: named.note, fromBlocked: false } : ledgerItemNote(item, blocked);
+        // A cancelled deal's pair is drawn quiet: nothing was lost or gained.
+        const quiet = named?.quiet === true;
+        // A hold whose deal is known opens that deal (the listing at that transaction, as Your deals does). The row is then
+        // the one button, with no "View Offer" link inside it: core gives a deal's row no note.
         const deal = dealOf(item);
         const body = (
             <>
-                <View style={[styles.txnIcon, isCredit ? styles.txnIconCredit : styles.txnIconDebit]}>
-                    <MaterialCommunityIcons name={isCredit ? 'arrow-bottom-left' : 'arrow-top-right'} size={18} color={isCredit ? colors.brand.primary : colors.feedback.danger.fg} />
+                <View style={[styles.txnIcon, quiet ? styles.txnIconQuiet : isCredit ? styles.txnIconCredit : styles.txnIconDebit]}>
+                    <MaterialCommunityIcons name={isCredit ? 'arrow-bottom-left' : 'arrow-top-right'} size={18} color={quiet ? colors.text.muted : isCredit ? colors.brand.primary : colors.feedback.danger.fg} />
                 </View>
                 <View style={{ flex: 1, marginRight: 8 }}>
-                    <Text style={styles.txnPeer}>{peerWords(item)}</Text>
+                    <Text style={[styles.txnPeer, quiet && styles.quiet]}>{peerWords(item)}</Text>
                     {/* The neutral line for Beans from someone blocked is core's BLOCKED_BEANS_NOTE, in the member's language. */}
-                    {note.fromBlocked ? <Text style={styles.txnMemoBlocked}>{t('Beans from a member you blocked')}</Text> : renderMemoText(deal ? note.text.replace(LISTING_ID, '') : note.text, !deal)}
+                    {note.fromBlocked ? <Text style={styles.txnMemoBlocked}>{t('Beans from a member you blocked')}</Text> : renderMemoText(note.text, item.peerPubkey)}
                     <Text style={styles.txnTime}>{rowWhen(item)}</Text>
                 </View>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                        <CurrencyDisplay amount={`${!moved.amount_c ? '' : isCredit ? '+' : '−'}${formatHundredths(moved.amount_c)}`} amount_c={moved.amount_c} small style={[styles.txnAmount, isCredit ? styles.pos : styles.neg]} />
+                        <CurrencyDisplay amount={`${!moved.amount_c ? '' : isCredit ? '+' : '−'}${formatHundredths(moved.amount_c)}`} amount_c={moved.amount_c} small style={[styles.txnAmount, quiet ? styles.quiet : isCredit ? styles.pos : styles.neg]} />
                     </View>
                     {deal && <MaterialCommunityIcons name="chevron-right" size={18} color={colors.text.muted} />}
                 </View>
@@ -1489,7 +1498,7 @@ export default function LedgerScreen() {
                 accessibilityRole="button"
                 accessibilityHint={t('Opens the deal')}
                 testID="ledger-held-row"
-                onPress={() => router.push({ pathname: '/post/[id]', params: { id: deal.postId, txId: deal.dealId } })}
+                onPress={() => router.push({ pathname: '/post/[id]', params: deal.dealId ? { id: deal.postId, txId: deal.dealId } : { id: deal.postId } })}
             >
                 {body}
             </Pressable>

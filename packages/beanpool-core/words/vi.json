@@ -3782,6 +3782,23 @@
   "{n} trade|{n} trades": {
     "other": "{n} giao dịch"
   },
+  "Market deal: {title}": "Giao dịch ở Chợ: {title}",
+  "Market deal": "Giao dịch ở Chợ",
+  "Sent back to you: {title}": "Đã trả lại cho bạn: {title}",
+  "{name} paid you: {title}": "{name} đã trả cho bạn: {title}",
+  "The buyer paid you: {title}": "Người mua đã trả cho bạn: {title}",
+  "Held in trust: {title} (for {name})": "Được giữ an toàn: {title} (cho {name})",
+  "Paid {name}: {title}": "Đã trả cho {name}: {title}",
+  "Held, then sent back: {title}": "Đã giữ, rồi trả lại: {title}",
+  "the seller": "người bán",
+  "The Commons": "Commons",
+  "Another community": "Một cộng đồng khác",
+  "Purchase in another community": "Mua hàng ở cộng đồng khác",
+  "Pledge returned: the project was cancelled": "Đã trả lại cam kết: dự án đã bị hủy",
+  "Pledges to the project": "Cam kết cho dự án",
+  "Pledge returned: {title} didn't reach its goal": "Đã trả lại cam kết: {title} không đạt mục tiêu",
+  "Pledge returned: {title} had already reached its goal": "Đã trả lại cam kết: {title} đã đạt mục tiêu từ trước",
+  "Pledge to a project": "Cam kết cho một dự án",
   "This one is free. No Beans move.": "Cái này miễn phí. Không có Đậu nào được chuyển.",
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "Bạn trả {n} Đậu. Số này được giữ uỷ thác cho đến khi bạn nói công việc đã xong. Sau đó {name} nhận {net}. Phí chợ {rate} chuyển vào Commons."

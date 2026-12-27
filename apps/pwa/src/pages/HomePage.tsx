@@ -35,7 +35,7 @@
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { focusObjectPosition } from '../lib/photo-focus';
-import { HOME_DECIDE_ROWS_MAX, TIPS_DONT_SHOW, TIPS_DONT_SHOW_LABEL, allTipsSeen, dismissTips, emptyTipsRecord, findGuidePage, localDay, nextTip, readTipsRecord, restartTips, tipNow, tipOnLanding, tipText, tipsCaption, tipsFor, tipsNextLabel, type TipsRecord, ARRANGE_WORDS, arrangeMovedLine, homeCardHue, homeCardType, readDecideSettings, readSearchSettings, readToolsSettings, type CardHue, SAVE_SEARCH_NOT_NOW, saveSearchLine, saveSearchState, type HomeSearchSettings, capitalFirst, communityAnswersLine, currentLanguage, FIND_COMMUNITY_WORDS, formatCount, formatDate, inviteAskNeedsLine, inviteAskNoticeHere, knockStillAnswerable, t, tn, word, communityShapeSummary, type CommunityShapeFeatures, starterSheet, type PricingGuideItem, type StarterRow, formatHundredths, decisionShownTitle } from '@beanpool/core';
+import { HOME_DECIDE_ROWS_MAX, TIPS_DONT_SHOW, TIPS_DONT_SHOW_LABEL, allTipsSeen, dismissTips, emptyTipsRecord, findGuidePage, localDay, nextTip, readTipsRecord, restartTips, tipNow, tipOnLanding, tipText, tipsCaption, tipsFor, tipsNextLabel, type TipsRecord, ARRANGE_WORDS, arrangeMovedLine, homeCardHue, homeCardType, readDecideSettings, readSearchSettings, readToolsSettings, type CardHue, SAVE_SEARCH_NOT_NOW, saveSearchLine, saveSearchState, type HomeSearchSettings, capitalFirst, communityAnswersLine, currentLanguage, FIND_COMMUNITY_WORDS, formatCount, formatDate, inviteAskNeedsLine, inviteAskNoticeHere, knockStillAnswerable, t, tn, word, communityShapeRow, type CommunityShapeFeatures, starterSheet, type PricingGuideItem, type StarterRow, formatHundredths, decisionShownTitle } from '@beanpool/core';
 import type { BeanPoolIdentity } from '../lib/identity';
 import { billDoor } from '../lib/bill-door';
 import { KNOCK_MESSAGES, cancelKnock, communityOrigin, forgetKnock, markYesSeen, readKnockStatus, rememberedKnocks, yesMark, yesSeenMarks, type KnockStatusResult, type RememberedKnock } from '../lib/knock';
@@ -131,6 +131,7 @@ import { StarterOffersDialog } from '../components/StarterOffersDialog';
 import { type ComposerDraft } from '../tools/builder';
 import { readPricingGuide } from '../lib/starter-offers';
 import { CommunityShapeModal } from '../components/CommunityShapeModal';
+import { HowBeansSheet } from '../components/HowBeansSheet';
 import { OneWayBackCard } from '../components/OneWayBack';
 import { keepWordsOnAccount, resendWordsKept } from '../lib/words-kept';
 import { UsePhoneAppCard, isUsePhoneAppDismissed } from '../components/UsePhoneAppCard';
@@ -1215,7 +1216,7 @@ function CommunityBody({
 }) {
     const { wide } = useCardContainer();
     // The members' card (design §4.1): a visitor, who reads the lobby's Home, is told none of it.
-    const shapeSummary = isVisitor ? null : communityShapeSummary(features);
+    const shapeRow = isVisitor ? null : communityShapeRow(features);
     const isGlobal = profile === 'global';
     const hasDetailedStats = !isGlobal
         ? (typeof cm.joined7d === 'number' || typeof cm.commonsPot_c === 'number' || typeof cm.listings === 'number' || typeof cm.eventsSoon === 'number')
@@ -1314,15 +1315,18 @@ function CommunityBody({
                     <span aria-hidden="true" className="text-text-muted text-base shrink-0 select-none">›</span>
                 </button>
             )}
-            {shapeSummary && (
+            {shapeRow && (
                 <button
                     type="button"
                     onClick={onOpenShape}
                     className="w-full min-h-[44px] text-left p-0 mb-3 bg-transparent border-none cursor-pointer flex items-center justify-between gap-2 text-sm text-text-secondary hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
                     data-testid="home-community-shape-summary"
                 >
-                    <span className="break-words">{shapeSummary}</span>
-                    <span className="text-text-muted text-base shrink-0 select-none">›</span>
+                    <span className="min-w-0 break-words">
+                        <span className="block font-bold text-text-primary">{shapeRow.title}</span>
+                        <span className="block">{shapeRow.sub}</span>
+                    </span>
+                    <span aria-hidden="true" className="text-text-muted text-base shrink-0 select-none">›</span>
                 </button>
             )}
             {!isVisitor && (
@@ -1398,6 +1402,8 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
         return () => { live = false; };
     }, [starterOpen]);
     const [shapeModalOpen, setShapeModalOpen] = useState(false);
+    // How Beans work (DESIGN-money-words §2.5): opened from the welcome tile's Beans line only.
+    const [howBeansOpen, setHowBeansOpen] = useState(false);
     // A card's Settings… (from its "…", or Arrange's word on a card with nothing to show).
     const [settingsFor, setSettingsFor] = useState<HomeCardInstance | null>(null);
     // A chat card picked again takes a new id in the same place (home-layout changeCardSettings): its settings' close finds it by that.
@@ -3234,6 +3240,7 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                     onTour: () => { if (publicKey) startTour(publicKey, tourNode, resumeStep(tourProgress, tourTotal)); },
                     // Got it (and the band's ×) ends the tour 'skipped': the record 1.4.7's Not now writes.
                     onGotIt: () => applyTourEnd('skipped'),
+                    onHowBeans: () => setHowBeansOpen(true),
                 } : null;
                 if (!tile && !communityWelcome) return null;
                 return (
@@ -3913,6 +3920,13 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                     features={shapeFeaturesOf(answer)}
                     onOpenGuide={() => onNavigate('guide', 'how-your-community-works')}
                 />
+                {howBeansOpen && (
+                    <HowBeansSheet
+                        deals={answer?.features.escrow !== false}
+                        onClose={() => setHowBeansOpen(false)}
+                        onGuide={(slug) => onNavigate('guide', slug)}
+                    />
+                )}
             </div>
         </div>
     );

@@ -12,7 +12,6 @@ import { ProfileSetup } from '../components/ProfileSetup';
 import * as api from '../lib/api';
 import * as webJoin from '../lib/web-join';
 
-vi.mock('../components/OnboardingGuide', () => ({ OnboardingGuide: () => null }));
 vi.mock('../components/ArchetypeQuizModal', () => ({ ArchetypeQuizModal: () => null }));
 vi.mock('../lib/visitor-lobby-gate', () => ({ communityInfoOnce: vi.fn(async () => ({ features: { beans: false } })) }));
 vi.mock('../lib/identity', async () => ({
@@ -79,7 +78,6 @@ const SCREENS: Screen[] = [
         go: () => screen.getByText('Next →').closest('button') as HTMLButtonElement,
         save: async () => {
             fireEvent.click(screen.getByText('Next →'));
-            fireEvent.click(await screen.findByText('Next →'));
             fireEvent.click(await screen.findByText('Done ✓'));
         },
     },

@@ -74,7 +74,7 @@
  * was set). The open door, the private preview, visitors
  * and connections are the server's: 400.
  */
-import { formatHundredths, isHundredths, word, wordsFor, isMemberGiftSetting, isBudgetLevel, type WordKey } from '@beanpool/core';
+import { formatHundredths, isHundredths, word, wordn, wordsFor, isMemberGiftSetting, isBudgetLevel, type PluralWord, type WordKey } from '@beanpool/core';
 import { db } from '../db/db.js';
 import { VOUCHER_WORDS, writeMemberGiftSetting, saveVoucherBudgetSetting } from '../engine/vouchers.js';
 import { getNodeConfig, updateNodeConfig, noticeToEveryMember, type NodeConfig } from '../state-engine.js';
@@ -94,7 +94,7 @@ import { closeCopyDoors } from '../engine/event-copy.js';
 import { stopAllPeekTickets } from '../engine/peek-tickets.js';
 import { CORE_SETTINGS_LOCK_KEY, coreLockRow, isCoreChange } from './core-settings.js';
 
-const { t: tr } = wordsFor('en');
+const { t: tr, tn: trn } = wordsFor('en');
 
 /** The longest note an owner may add to the members' notice, in characters (design §6.1). */
 export const SHAPE_NOTE_MAX = 200;
@@ -181,9 +181,7 @@ const NOTICE = {
     knocksOff: word("Your community's owners changed how it works: people can no longer ask to join."),
     beansOn: word("Your community's owners changed how it works: Beans are on."),
     beansOff: word("Your community's owners changed how it works: Beans are off, so there are no prices, sends or credit here."),
-    floorOn: word("Your community's owners changed how it works: confirmed members can owe up to {floor} Beans now (the known floor)."),
-    floorOff: word("Your community's owners changed how it works: confirmed members no longer have a known floor, and go back to the credit they have earned."),
-    floorNow: word("Your community's owners changed how it works: confirmed members' known floor is now {floor} Beans."),
+    floorOff: word("Your community's owners changed how it works: confirmed members no longer get that credit line, and go back to the credit they have earned."),
     voucherBudget: word("Your community's owners changed how it works: the budget for each voucher is now {budget} Beans."),
     giftOn: word("Your community's owners changed how it works: a member can give another up to {max} Beans of the credit line someone gave them, at once."),
     giftOff: word("Your community's owners changed how it works: members no longer give part of their credit line to each other."),
@@ -216,6 +214,17 @@ const NOTICE = {
     deciderJury: word("Your community's owners changed how it works: a jury of members drawn at random decides whether someone is removed."),
     note: word('From the owners: “{note}”'),
 } satisfies Record<string, WordKey>;
+
+/** The two notices with a figure of Beans in them: the confirmed members' credit line, turned on, or moved. */
+const FLOOR_ON = wordn(
+    "Your community's owners changed how it works: confirmed members get a credit line of {floor} Bean now.",
+    "Your community's owners changed how it works: confirmed members get a credit line of {floor} Beans now.",
+);
+const FLOOR_NOW = wordn(
+    "Your community's owners changed how it works: confirmed members' credit line is now {floor} Bean.",
+    "Your community's owners changed how it works: confirmed members' credit line is now {floor} Beans.",
+);
+const floorWords = (words: PluralWord, floor_c: number): string => trn(floor_c / 100, words.one, words.other, { floor: beansAmount(floor_c) });
 
 /** A money setting (whole hundredths) in the notice's English words. */
 const beansAmount = (c: number) => formatHundredths(c, 'en');
@@ -251,8 +260,8 @@ function memberSentence(change: PlannedChange): string | null {
  * off changes nobody's limit: neither tells them.
  */
 function floorSentence(plan: KnownFloorPlan, dialBefore: boolean, dialAfter: boolean): string | null {
-    if (dialAfter !== dialBefore) return dialAfter ? tr(NOTICE.floorOn, { floor: beansAmount(plan.floor) }) : tr(NOTICE.floorOff);
-    if (dialAfter && plan.floor !== plan.before.knownFloor_c) return tr(NOTICE.floorNow, { floor: beansAmount(plan.floor) });
+    if (dialAfter !== dialBefore) return dialAfter ? floorWords(FLOOR_ON, plan.floor) : tr(NOTICE.floorOff);
+    if (dialAfter && plan.floor !== plan.before.knownFloor_c) return floorWords(FLOOR_NOW, plan.floor);
     return null;
 }
 

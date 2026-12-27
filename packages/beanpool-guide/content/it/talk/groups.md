@@ -4,7 +4,7 @@ title: Gruppi
 summary: I tuoi gruppi e le loro chat, conversare, creare un gruppo, invitare persone, entrare su invito e le votazioni interne del gruppo.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: I tuoi gruppi e le chat. Crea un gruppo, invita persone o aprine uno per parlare e votare insieme.
-source-hash: 93d0257be9c09b36
+source-hash: 7ca23cbb2b8388ba
 ---
 
 ## Cos'è un gruppo
@@ -73,14 +73,15 @@ Nella web app le tue chat di gruppo si trovano in **Chat**, contrassegnate con �
 
 ## Conversare nella chat di un gruppo
 
-La chat di un gruppo funziona esattamente come una chat a due. Tocca un messaggio e compaiono piccoli pulsanti rotondi accanto ad esso:
+La chat di un gruppo funziona esattamente come una chat a due. Sul telefono, tocca un messaggio, o tienilo premuto, e dal basso si apre un menu (nell'app web le parole sono sotto ogni messaggio):
 
 - **Rispondi** lo cita sopra ciò che scriverai successivamente. Tocca la citazione per tornare al messaggio a cui risponde.
-- **Reagisci** apre sette emoji. Una a testa; toccala di nuovo per ritirarla. Le reazioni compaiono come distintivo sotto il messaggio.
+- **Reagisci**: sul telefono, le sette emoji in cima al menu. Una a testa; toccala di nuovo per ritirarla. Le reazioni compaiono come distintivo sotto il messaggio.
+- **Copia** mette le parole del messaggio negli appunti.
 - **Modifica**, sui tuoi messaggi, per 15 minuti. Il messaggio mostrerà poi **modificato**. Le foto non possono essere modificate.
 - **Elimina**, sui tuoi messaggi, in qualsiasi momento. Chiede conferma una volta con **Eliminare per tutti?**, e il messaggio mostrerà poi **Questo messaggio è stato eliminato** a tutti i membri del gruppo.
 - **Rimuovi**, per i coordinatori, sul messaggio di chiunque altro. Chiede conferma una volta, e il messaggio mostrerà poi **Rimosso da un coordinatore**. Il tuo stesso messaggio è un **Elimina**, non un **Rimuovi**.
-- **Segnala** (una bandierina), sul messaggio di chiunque altro. Scegli un motivo, aggiungi qualche parola se vuoi e tocca **Invia segnalazione**. I moderatori della tua comunità ricevono solo quel messaggio, con la sua foto se ne ha una, e chi l'ha inviato, e nient'altro della chat. Vedi "Segnalare un problema".
+- **Segnala**, sul messaggio di chiunque altro. Scegli un motivo, aggiungi qualche parola se vuoi e tocca **Invia segnalazione**. I moderatori della tua comunità ricevono solo quel messaggio, con la sua foto se ne ha una, e chi l'ha inviato, e nient'altro della chat. Vedi "Segnalare un problema".
 
 Due o più messaggi consecutivi eliminati dai rispettivi autori compaiono come un'unica riga, ad esempio **3 messaggi sono stati eliminati**. Due o più messaggi rimossi da un coordinatore compaiono come **3 messaggi rimossi da un coordinatore**.
 

@@ -3,7 +3,7 @@ slug: how-it-works
 title: Cómo funciona BeanPool
 summary: Frijoles, intercambios, ofertas y necesidades, y crédito, en palabras sencillas.
 related: posting, a-deal-step-by-step, credit-line, gifts, circulation-fee, trust-badges
-source-hash: 91bafbe76166fabc
+source-hash: 31cd238b2fd4f6bb
 ---
 
 ## Frijoles
@@ -27,7 +27,7 @@ En una comunidad con frijoles, los frijoles que tienes son tuyos para gastar: pu
 ## Cómo funciona un intercambio
 
 - Encuentras una Oferta que quieres y la pides, o alguien acepta tu Necesidad.
-- Cuando se acuerda el intercambio, los frijoles de quien compra se retienen de forma segura. Nadie puede gastarlos mientras el intercambio está en curso.
+- Cuando se acuerda el intercambio, los frijoles de quien compra quedan retenidos en custodia. Nadie puede gastarlos mientras el intercambio está en curso.
 - El trabajo se realiza.
 - Quien compra confirma que está terminado. Luego, los frijoles van a quien vende.
 
@@ -55,7 +55,7 @@ Tu línea de crédito crece con tu **confianza**:
 - Las valoraciones con estrellas importan. Si la gente te valora, tu valoración promedio ajusta la confianza que generan tus intercambios: 5 estrellas la conservan toda, 1 estrella conserva el 60%.
 - Ninguna línea de crédito puede llegar más allá de 2,000 frijoles por debajo de cero. Una comunidad que confirma a sus miembros puede permitir más (ver más abajo).
 
-## Tus Ofertas abren tu crédito
+## Tu primera Oferta abre tu crédito
 
 Cuánto de tu línea de crédito puedes usar depende de tus Ofertas.
 
@@ -81,8 +81,8 @@ Una insignia es un reconocimiento, nada más. No desbloquea nada. Todos pueden i
 Tu comunidad tiene un fondo compartido de frijoles llamado **Bienes comunes**. Las comisiones van a él. Los miembros deciden juntos cómo se gasta.
 
 - **Comisión de mercado:** el 1.5% de cada pago del mercado va a los Bienes comunes. Se descuenta de lo que recibe quien vende.
-- **Comisión de circulación:** los frijoles están hechos para moverse, no para quedarse quietos. Los primeros 200 frijoles que tienes siempre están libres de comisión. Por encima de eso, una pequeña comisión mensual va a los Bienes comunes: 1% al mes sobre los frijoles entre 200 y 500, 1.5% entre 500 y 1,000, 2% entre 1,000 y 2,000, y 2.5% por encima de 2,000.
-- Los saldos por debajo de cero nunca pagan la comisión de circulación. Los regalos nunca pagan comisión.
+- **Cuota mensual:** los frijoles están hechos para moverse, no para quedarse quietos. Los primeros 200 frijoles que tienes siempre están libres de cuota. Por encima de eso, una pequeña cuota mensual va a los Bienes comunes: 1% al mes sobre los frijoles entre 200 y 500, 1.5% entre 500 y 1,000, 2% entre 1,000 y 2,000, y 2.5% por encima de 2,000.
+- Los saldos por debajo de cero nunca pagan la cuota mensual. Los regalos nunca pagan comisión.
 
 ## Emprendimientos y grupos
 

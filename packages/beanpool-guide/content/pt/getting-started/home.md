@@ -4,7 +4,7 @@ title: Início
 summary: O que é o Início, quais cartões ele mostra no celular e na web, como adicionar, mover ou remover, escolher seus interesses e privacidade ao sair.
 related: the-top-bar, browsing-the-market, your-profile, finding-a-community, beans-and-the-global-community
 help: Este é o seu Início: alguns cartões sobre o que precisa de você e o que há por perto. Adicione um cartão abaixo ou segure um cartão para organizar.
-source-hash: d9a071406c49491b
+source-hash: 42e8c1653fefc5f6
 ---
 
 ## O que é o Início
@@ -154,7 +154,7 @@ No site da comunidade global, antes de você entrar ou fazer login, um visitante
 
 ## Privacidade e como sair
 
-- Quando você sai de um aparelho (no aplicativo web, **Sair (somente deste aparelho)**, também rotulado como **Remover apenas deste aparelho**), as cópias do seu Início que esse aparelho guardava são removidas dele: sua última resposta, seu layout e suas estrelas. No aplicativo web, **Force Clear & Re-Sync** e a exclusão da sua conta limpam as mesmas cópias.
+- Quando você sai de um celular ou de um navegador (**Sign out of this phone** ou **Sign out of this browser**, nas Configurações), as cópias do seu Início que ele guardava são removidas dele: sua última resposta, seu layout e suas estrelas. No aplicativo web, **Force Clear & Re-Sync** e a exclusão da sua conta limpam as mesmas cópias.
 - Seu layout e o que você marcou com estrela também são salvos na sua conta na sua comunidade. Faça login novamente, neste dispositivo ou em outro, e você os terá de volta. Uma conta diferente começa com seu próprio layout e suas próprias estrelas.
 - No aplicativo web, sair em outra aba limpa o Início imediatamente do navegador.
 - Se você colocar **Um bate-papo** no Início, o servidor da sua comunidade guarda quais conversas você fixou (no máximo três), nunca o que elas dizem. Ele já sabe em quais conversas você está. Uma conversa entre duas pessoas, ou a conversa de um grupo criptografado, chega ainda criptografada, e só o seu celular ou navegador a abre. A conversa de um evento ou de um empreendimento, ou a de um grupo em um servidor que ainda não consegue criptografar conversas de grupo, pode ser lida pelo servidor, como acontece no **Bate-papo**. A cópia do Início que um dispositivo guarda mantém as criptografadas ainda criptografadas, nunca abertas.

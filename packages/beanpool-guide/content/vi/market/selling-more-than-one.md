@@ -3,7 +3,7 @@ slug: selling-more-than-one
 title: Bán nhiều hơn một
 summary: Đặt giá cho mỗi món trong một Chia sẻ, cho biết bạn có bao nhiêu, và thêm giá cho tất cả. Người mua chọn số lượng thế nào, và số đếm thay đổi ra sao khi giao dịch bắt đầu, hoàn tất hoặc bị hủy.
 related: posting, a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, browsing-the-market
-source-hash: 4f612d292f73d833
+source-hash: 7ad57eae8ab458dd
 ---
 
 ## Khi nào nên dùng
@@ -40,7 +40,7 @@ Phần còn lại của biểu mẫu giống như mọi Lời đề nghị: ít 
 
 ## Người mua thấy gì
 
-Trên thẻ, dòng giá ghi **300 đậu mỗi cái · còn 20 · hoặc tất cả với giá 5.500**. Trên thẻ nhỏ, giá nằm ở cuối hàng dưới dạng **300 🫘 mỗi cái**, với **còn 20 · hoặc tất cả với giá 5.500 🫘** dưới tiêu đề, và một ô hiển thị **CÒN 20**. Một bài miễn phí ghi **Miễn phí** với **còn 20** bên dưới. Trên chính bài đăng, ô giá hiển thị giá cho một cái, còn lại bao nhiêu cái, và **hoặc cả 20 với giá 5.500 đậu**.
+Trên thẻ, dòng giá ghi **300 đậu mỗi cái · còn 20 · hoặc tất cả với giá 5.500**. Trên thẻ nhỏ, giá nằm ở cuối hàng dưới dạng **300 đậu mỗi cái**, với **còn 20 · hoặc tất cả với giá 5.500 đậu** dưới tiêu đề (ứng dụng điện thoại cũ hơn vẽ hình hạt đậu thay cho chữ), và một ô hiển thị **CÒN 20**. Một bài miễn phí ghi **Miễn phí** với **còn 20** bên dưới. Trên chính bài đăng, ô giá hiển thị giá cho một cái, còn lại bao nhiêu cái, và **hoặc cả 20 với giá 5.500 đậu**.
 
 Giá cho tất cả chỉ dành cho đúng số lượng đó. Nó chỉ hiển thị khi mọi cái vẫn còn:
 

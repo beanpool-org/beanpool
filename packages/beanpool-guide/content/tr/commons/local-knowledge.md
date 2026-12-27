@@ -3,7 +3,7 @@ slug: local-knowledge
 title: Yerel bilgi
 summary: Öğren, topluluğunuzun bilmeye değer şeyler rafı: bir sayfayı bulmak, bir sayfa önermek, doğru tutmak ve bir sahibin ya da yöneticinin her birini nasıl kontrol ettiği.
 related: home, the-pulse, browsing-the-market, reporting, admins-ai-assistants, gifts
-source-hash: 2705787026927df5
+source-hash: b5e648807b8b0c63
 ---
 
 ## Nedir
@@ -52,7 +52,7 @@ Bir sayfa işinize yaradıysa **👍 Bu işime yaradı**'ya dokunun. Geri almak 
 
 ## Yazara teşekkür etmek
 
-Başka birinin yazdığı bir sayfanın altında, onun adının geçtiği düğmeye dokunun, örneğin **🫘 Ada kişisine teşekkür et**. Bu, Defter'in Fasulye göndermek için kullanılan olağan formunu açar; yazar seçilmiş ve **“Kasabaya otobüs” için teşekkürler** gibi bir not doldurulmuş olarak. Miktarı ya da notu değiştirin, sonra kendi Fasulyenizden yaptığınız herhangi bir hediye gibi gönderin. Başka hiç kimse bir şey ödemez. Düğme yalnızca topluluğunuzun Fasulye kullandığı yerde görünür; yapay zekâ yardımcısıyla derlenen bir sayfada görünmez. "Hediye gönderme" bölümüne bakın.
+Başka birinin yazdığı bir sayfanın altında, onun adının geçtiği düğmeye dokunun, örneğin **Ada kişisine teşekkür et**. Bu, Defter'in Fasulye göndermek için kullanılan olağan formunu açar; yazar seçilmiş ve **“Kasabaya otobüs” için teşekkürler** gibi bir not doldurulmuş olarak. Miktarı ya da notu değiştirin, sonra kendi Fasulyenizden yaptığınız herhangi bir hediye gibi gönderin. Başka hiç kimse bir şey ödemez. Düğme yalnızca topluluğunuzun Fasulye kullandığı yerde görünür; yapay zekâ yardımcısıyla derlenen bir sayfada görünmez. "Hediye gönderme" bölümüne bakın.
 
 ## Bir sayfa önermek
 

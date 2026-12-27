@@ -3,7 +3,7 @@ slug: getting-help
 title: Chiedere aiuto
 summary: Dove guardare quando hai un dubbio e a chi rivolgerti.
 related: the-bean, reporting, faq, blocking, the-top-bar
-source-hash: 2a475cab42cf4dfd
+source-hash: 1697e0a9744f3f7c
 ---
 
 ## Consultare le informazioni
@@ -11,7 +11,7 @@ source-hash: 2a475cab42cf4dfd
 - **Il ? in alto:** su ogni scheda, tocca **?** per una breve nota sulla schermata in cui ti trovi. Da lì, **Leggi la pagina della guida** apre la pagina dedicata, **Cerca nella guida** apre la ricerca di questa guida e **Rifai il tour** ti mostra nuovamente le schede.
 - **Questa guida:** cercala per parola chiave, come "dono" o "foto".
 - **I pulsanti ⓘ:** molte schermate hanno una piccola ⓘ. Toccala per una breve spiegazione di quella schermata. Il Mastro ne ha diverse.
-- **La guida ai prezzi:** sul telefono, in **Impostazioni**, sotto **Guida ai prezzi della comunità**, tocca **Sfoglia oltre 500 stime di articoli** per vedere quanto costano abitualmente le cose in fagioli. Nell'app web, tocca **💡 Guida ai prezzi** nel Mercato. Sul telefono compare solo dove la tua comunità usa i fagioli; l'app web la nasconde sulla comunità globale.
+- **La guida ai prezzi:** sul telefono, in **Impostazioni**, sotto **Guida ai prezzi della comunità**, tocca **Sfoglia oltre 500 stime di articoli** per vedere quanto costano abitualmente le cose in fagioli. Nell'app web, tocca **Altro** nel Mercato, poi **Guida ai prezzi**. Sul telefono compare solo dove la tua comunità usa i fagioli; l'app web la nasconde sulla comunità globale.
 
 ## Chiedere a una persona
 

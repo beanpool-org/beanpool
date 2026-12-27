@@ -3,16 +3,17 @@ slug: reporting
 title: Pag-ulat ng problema
 summary: Sabihin sa mga moderator ng komunidad mo ang tungkol sa post, event, post sa Balita, proyekto, negosyo, mensahe sa chat o post sa forum.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 77e1731812e4509a
+source-hash: 6a5efc2c890b213f
 ---
 
 ## Kung ano ang maaari mong iulat
 
+- **Isang tao:** buksan ang kanilang profile, i-tap ang **⋯** (**Higit pang opsyon**), pagkatapos ay **Iulat** at ang kanilang pangalan. Lagyan ng tsek ang **Also block** kung gusto mo rin iyon. Walang ganoong ulat ang mas lumang app sa telepono: ang pag-block sa kanila roon ang nagpapadala ng ulat. Tingnan ang "Pag-block sa isang tao".
 - **Isang post sa Merkado:** buksan ito at i-tap ang **I-report ang Post** (sa web app, **Iulat**).
 - **Isang kaganapan:** buksan ito at i-tap ang **Iulat ang event**.
 - **Isang post sa Pulse:** i-tap ang watawat (flag) dito.
 - **Isang proyekto o isang negosyo:** buksan ito at i-tap ang **I-ulat ang Proyekto** o **I-ulat ang Negosyo** sa ibaba.
-- **Isang mensahe sa chat:** sa chat ng isang grupo o chat sa isang tao, sa telepono, i-tap ang mensahe, pagkatapos ang watawat (**I-report ang mensahe**). Sa web app, i-tap ang **Iulat** sa ilalim nito. Maaari mong iulat ang mensahe ng sinuman maliban sa iyong sarili.
+- **Isang mensahe sa chat:** sa chat ng isang grupo o chat sa isang tao, sa telepono, i-tap ang mensahe, pagkatapos ay **Iulat** sa menu na bubukas. Sa web app, i-tap ang **Iulat** sa ilalim nito. Maaari mong iulat ang mensahe ng sinuman maliban sa iyong sarili.
 - **Isang post sa forum:** i-tap ang **⋯** dito, pagkatapos ay **Iulat**. Tingnan ang "Ang forum".
 - **Isang kahilingan sa mensahe:** i-tap ang **Iulat** sa kahilingan. Bina-block din nito ang taong nagpadala nito. Kung binura nila ang mensahe, o hindi ito tinatanggap ng iyong komunidad, ipapadala ang iyong ulat tungkol sa kanila nang wala ang mga salita nito. Naka-block pa rin sila.
 
@@ -30,9 +31,7 @@ End-to-end encrypted din ang chat sa isang tao, pero wala itong susi para sa iis
 
 Iniuulat ang mensaheng boses tulad ng anumang ibang mensahe. Hindi pa mapapatugtog ng mga moderator ng iyong komunidad ang iniulat na mensaheng boses sa Mga Setting: nakikita nila na iniulat ito, kung sino ang nagpadala nito at ang iyong dahilan. Tingnan ang "Mensaheng boses".
 
-Upang mag-ulat ng isang tao sa app sa telepono, sa halip na isang mensahe, i-block sila: ang pag-block ay nagpapadala rin ng ulat sa mga moderator ng iyong komunidad. Tingnan ang "Pag-block sa isang tao".
-
-Sa web app, ang chat sa isang tao ay may button ng ulat sa itaas: isang watawat (flag), na may salitang **Iulat** sa malapad na screen. Ang profile ng isang miyembro sa web app ay mayroon din nito: ang watawat sa itaas, o **Iulat ang Miyembro** sa ibaba. Parehong gumagamit ang dalawa ng parehong mga dahilan.
+Sa web app, ang chat sa isang tao ay may button ng ulat sa itaas: isang watawat (flag), na may salitang **Iulat** sa malapad na screen. Ang profile ng isang miyembro ay may **Iulat** sa ilalim ng **⋯**, gaya ng sa telepono. Parehong gumagamit ang dalawa ng parehong mga dahilan.
 
 ## Ano ang susunod na mangyayari
 

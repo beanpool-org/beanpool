@@ -4,7 +4,7 @@ title: Kontak pribadimu
 summary: Daftar kontak yang hanya bisa kamu buka, di ponsel atau browser mana pun dan di setiap komunitas yang kamu ikuti. Cara memasukkan orang, mengundang mereka, dan apa yang bisa serta tidak bisa dilihat server komunitasmu.
 related: messages, people, blocking, privacy, recovery, leaving-or-deleting
 help: Kontak pribadimu. Hanya kamu yang bisa membuka daftarnya. Bawa orang dari ponsel atau file kontak, tambahkan seseorang secara manual, atau undang mereka.
-source-hash: 15d39b6f9561da20
+source-hash: 67becbdadf5f8512
 ---
 
 ## Apa itu
@@ -18,7 +18,7 @@ Ini tidak sama dengan Teman. Seorang teman milik satu komunitas, dan melihat bah
 Ketuk **Obrolan**.
 
 - **Di ponsel:** ketuk tombol orang di samping pensil, pada baris dengan kotak pencarian. Sampai kamu menggunakannya atau menutupnya, satu baris di bawah baris itu bertuliskan **Bawa kontakmu bersamamu.**, dengan **Impor kontak** dan ⓘ.
-- **Di aplikasi web:** ketuk **👥 Impor kontak** di samping **✉️ DM Baru**. Tombolnya bertuliskan **👥 Kontak** setelah ada seseorang di daftarmu. ⓘ di sampingnya menjelaskan bagaimana daftar itu disimpan.
+- **Di aplikasi web:** ketuk tombol orang di samping pensil, pada baris berisi kotak pencarian. Namanya **Impor kontak** sampai ada seseorang di daftarmu, lalu **Kontak**. ⓘ di halaman itu menjelaskan bagaimana daftar disimpan.
 
 Baris pertama di **Pesan Baru**, di kedua aplikasi, juga membukanya.
 

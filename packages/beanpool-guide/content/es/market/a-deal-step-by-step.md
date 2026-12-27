@@ -3,12 +3,12 @@ slug: a-deal-step-by-step
 title: Un trato paso a paso
 summary: Desde consultar hasta recibir el pago, para una Oferta y una Necesidad, y dejar una reseña.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 2a2ee310136167e2
+source-hash: 7d6e738b9935bcd6
 ---
 
 ## La idea
 
-Cuando comienza un trato, la persona que paga tiene sus frijoles **retenidos en custodia**. Nadie puede gastar frijoles retenidos. Cuando el trabajo está terminado, la persona que paga los libera y a la otra persona se le paga. Las pantallas llaman a los frijoles "créditos" en algunos lugares; significan lo mismo.
+Cuando comienza un trato, la persona que paga tiene sus frijoles **retenidos en custodia**: nadie puede gastar esos frijoles hasta que el trato termine. Cuando el trabajo está terminado, la persona que paga los libera y a la otra persona se le paga.
 
 La mayoría de las publicaciones con precio por semana o por mes crean un **trato periódico** en su lugar. No retiene nada: cada semana o mes se paga cuando empieza. Esta página trata de los demás tratos. Para un trato periódico, y qué publicaciones crean uno, consulta "Tratos periódicos".
 
@@ -28,21 +28,21 @@ Puedes pagar con los frijoles que tienes antes de haber compartido una Oferta. S
 ## Ayudar con la Necesidad de alguien
 
 - Abre la Necesidad y toca **Puedo hacerlo**. Debajo, la app dice en una frase lo que te pagarían y qué pasa después, por ejemplo: **Lo harías por 40 frijoles. Sam acepta, tú lo haces, Sam confirma y los frijoles son tuyos.** Una Necesidad sin nada que pagar dice **Lo harías gratis** en su lugar. Si tiene precio por hora o por día, indica primero cuántas, y el monto aparece después. Luego toca **Confirmar**. Una Necesidad con precio por semana o por mes no pide nada más: es un trato periódico, y la persona que la publicó elige cuánto dura. Consulta "Tratos periódicos".
-- Tu solicitud muestra la comisión de mercado: **Has solicitado ganar 20 créditos (19.70 netos tras la comisión del 1.5%)**. La comisión va a los Bienes comunes de tu comunidad y se descuenta cuando se te paga.
+- Tu solicitud muestra la comisión de mercado y lo que recibes, como **Pediste 20 frijoles. Tras la cuota de mercado del 1.5% recibes 19.70 frijoles.** Una app de teléfono antigua dice lo mismo con más palabras. La comisión va a los Bienes comunes de tu comunidad y se descuenta cuando se te paga.
 - La persona que la publicó decide. Hasta entonces puedes tocar **Retirar solicitud**. Si no responde en 7 días, la solicitud finaliza por sí sola y se les notifica a ambos.
-- Ellos ven tu solicitud bajo **Solicitudes de cumplimiento**, y pueden enviarte un **Mensaje**, **Rechazar** o **Aprobar y comprometer**.
+- Ellos ven tu solicitud bajo **Solicitudes de cumplimiento**, y pueden enviarte un **Mensaje**, **Rechazar** o **Aprobar y retener en custodia** (**Aprobar** cuando no hay nada que pagar; una app de teléfono antigua dice **Aprobar y comprometer**).
 - Cuando aprueban, sus frijoles quedan retenidos. A menos que la publicación sea Recurrente, cualquier otra persona que se haya ofrecido ve su solicitud marcada como rechazada.
 
-En la app web, **Retirar solicitud** es **Cancelar oferta** y **Aprobar y comprometer** es **Aprobar y retener en custodia**. La persona que publicó la Necesidad solo puede **Rechazar** o aprobar allí: una solicitud no tiene botón de **Mensaje**.
+En la app web, **Retirar solicitud** es **Cancelar oferta**. La persona que publicó la Necesidad solo puede **Rechazar** o aprobar allí: una solicitud no tiene botón de **Mensaje**.
 
 ## Mientras los frijoles están retenidos
 
 Un trato periódico no retiene nada, así que nada de esto se aplica a él: no tiene **Liberar frijoles** ni un botón para cancelar una retención. Consulta "Tratos periódicos".
 
-Ambos ven un botón de **Mensaje** para hablar, y **Cancelar retención en custodia** para cancelarlo. En la app web, el botón para cancelarlo es **Cancelar retención**.
+Ambos ven un botón de **Mensaje** para hablar, y **Cancelar trato** para cancelarlo (una app de teléfono antigua dice **Cancelar retención en custodia**).
 
 - Haz el trabajo o entrega el objeto.
-- La persona que paga toca **Liberar frijoles** y luego **Liberar frijoles** de nuevo para confirmar. Para trabajos por hora primero introduce las horas realmente trabajadas. Si fueron menos, el resto vuelve a ella. Si fueron más, el monto adicional se le descuenta. Cada hora se paga a la tarifa en que se cerró el trato. Antes de confirmar, la app dice cuántos frijoles se van a transferir y a quién, como **Transfiriendo 100 frijoles a Kofi**.
+- La persona que paga toca **Liberar frijoles** y luego **Liberar frijoles** de nuevo para confirmar. Para trabajos por hora primero introduce las horas realmente trabajadas. Si fueron menos, el resto vuelve a ella. Si fueron más, el monto adicional se le descuenta. Cada hora se paga a la tarifa en que se cerró el trato. Antes de confirmar, la app dice cuántos frijoles se van a enviar y a quién, como **Liberando 100 frijoles para Kofi** (una app de teléfono antigua dice **Transfiriendo**).
 - Al vendedor se le paga de inmediato, descontando la comisión de mercado del 1.5%, que va a los Bienes comunes de tu comunidad.
 
 Solo la persona que paga puede liberar los frijoles. No hay límite de tiempo: los frijoles permanecen retenidos hasta que se liberen o se cancele el trato. Después de una semana, y cada semana a partir de entonces, la persona que paga recibe un recordatorio.

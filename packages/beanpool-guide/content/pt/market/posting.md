@@ -3,7 +3,7 @@ slug: posting
 title: Publicar Oferta ou Pedido
 summary: Publique algo que você vai dar ou fazer pelos outros, ou algo que está procurando.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: aedd45896f8e91c0
+source-hash: b4d24ed47222396f
 ---
 
 ## Sua primeira Oferta
@@ -18,25 +18,26 @@ Em uma comunidade com feijões, você precisa de um nome e de uma foto de perfil
 
 ## Como publicar
 
-- Toque em **+ PUBLICAR** na aba Mercado ou no Mapa.
-- Escolha **Oferta** (algo que você vai dar ou fazer para outras pessoas) ou **Pedido** (algo que você está procurando). A linha abaixo de cada opção diz o mesmo. O formulário abre no Mapa.
+- Toque em **+ PUBLICAR** na aba Mercado ou no Mapa. Em um celular pequeno, o botão do Mercado é um **+** redondo.
+- Escolha **Oferta** (algo que você vai dar ou fazer para outras pessoas) ou **Pedido** (algo que você está procurando). A linha abaixo de cada opção diz o mesmo. No celular, o botão Voltar do Android leva você do formulário de volta a essas opções.
 - **Título:** poucas palavras, até 50 caracteres no celular. "Pão de fermentação natural", "Carona para a cidade às sextas".
-- **Categoria:** escolha a mais próxima.
+- **Categoria:** escolha a mais próxima. No celular, as categorias são blocos.
 - **Descrição:** o quê, quando, onde e qualquer informação útil.
 - **Fotos:** pelo menos uma, até cinco. Toque em **Câmera**, **Galeria** (que abre em **Álbuns**) ou **Procurar arquivos** (para escolher de qualquer pasta do aparelho). Toda Oferta e todo Pedido precisam de pelo menos uma foto.
 - **Localização:** toque em **Minha localização**, ou em **Fixar marcador** e toque no mapa, depois em **Confirmar marcador**. Todos os membros da sua comunidade podem ver o marcador, então posicione-o perto de você em vez de na porta da sua casa, se preferir. Consulte "Localização do marcador".
 - **Preço:** uma quantidade de feijões. Toque no botão de unidade para escolher **Total**, **/ h**, **/ dia**, **/ sem** ou **/ mês**. Toque em **GRÁTIS** para doar. Um anúncio com preço 0 aparece como **Grátis** onde quer que o preço seja mostrado, sem o sinal de feijões, e um Pedido com preço 0 aparece como **Procura-se ajuda gratuita** na própria página. Uma publicação com preço acima de 0 **/ sem** ou **/ mês** cria um acordo recorrente quando alguém a aceita: cada semana ou mês é pago quando começa. Uma publicação grátis, ou uma coisa que você empresta com uma taxa semanal, não cria. Consulte "Acordos recorrentes". Em uma Oferta de várias unidades da mesma coisa, escolha **Unidade**: você define o preço de uma, diz quantas tem e pode adicionar um preço por todas. Consulte "Vender mais de um".
 - Toque em **Publicar Oferta** ou **Publicar Pedido**.
 
-Até que tudo o que é necessário esteja preenchido, o botão diz o que está faltando, como **Adicionar uma foto** ou **Defina um preço**.
+Até que tudo o que é necessário esteja preenchido, o botão diz a primeira coisa que ainda falta, de cima para baixo no formulário: **Adicionar um título**, **Selecione uma categoria**, **Adicionar uma descrição**, **Adicionar uma foto**, **Defina uma localização**, **Defina um preço**. No celular, tocar nele leva você até lá.
 
 No aplicativo web, os passos são um pouco diferentes:
 
-- Toque no botão **+** no Mapa (chamado **Nova publicação**) ou em **+ PUBLICAR** no Mercado.
+- Toque no botão **+** no Mapa (chamado **Nova publicação**) ou em **+ PUBLICAR** no Mercado. Em uma janela pequena, o do Mercado é um **+** redondo, e o Início também tem.
+- O formulário abre no Mapa.
 - Para posicionar seu marcador, toque em **Minha localização**, ou em **Fixar marcador** e depois no mapa. Não há **Confirmar marcador**.
 - O preço é um campo numérico e uma lista de unidades (**Total**, **/ h**, **/ dia**, **/ sem**, **/ mês**). Não há botão **GRÁTIS**: digite 0 para doar.
 - O título não tem limite de 50 caracteres.
-- O botão diz **Localização no mapa obrigatória** ou **Preencha os campos obrigatórios** enquanto faltar algo. Ele também fica esmaecido até que você adicione pelo menos uma foto.
+- O botão diz o que está faltando com as mesmas palavras do celular. Ele fica esmaecido, e não faz nada ao ser tocado, até que tudo esteja preenchido.
 - O formulário não salva rascunho.
 
 ## Na comunidade global
@@ -61,7 +62,7 @@ Desmarque e o seu nome sai imediatamente. Uma mensagem já enviada continua send
 
 ## Em dúvida sobre quanto cobrar?
 
-No celular, toque em **Em dúvida sobre quanto cobrar?** abaixo do preço. No aplicativo web não há essa linha: abra **💡 Guia de preços** no Mercado. Uma referência básica: 40 feijões equivalem a cerca de uma hora do tempo de alguém. O **Guia de preços da comunidade** traz estimativas para diversas coisas do dia a dia. No celular, tocar em um item preenche uma Oferta para você. No aplicativo web, tocar em um item abre o formulário de Novo anúncio no Mapa sem nada preenchido.
+No celular, toque em **Em dúvida sobre quanto cobrar?** abaixo do preço. No aplicativo web não há essa linha: no Mercado, toque em **Mais** e depois em **Guia de preços**. Uma referência básica: 40 feijões equivalem a cerca de uma hora do tempo de alguém. O **Guia de preços da comunidade** traz estimativas para diversas coisas do dia a dia. No celular, tocar em um item preenche uma Oferta para você. No aplicativo web, tocar em um item abre o formulário de Novo anúncio no Mapa sem nada preenchido.
 
 Abaixo do preço, você vê o quanto receberá após o desconto da taxa de mercado de 1,5%. Presentes não têm taxa.
 

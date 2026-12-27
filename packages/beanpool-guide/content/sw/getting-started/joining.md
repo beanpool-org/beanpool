@@ -4,7 +4,7 @@ title: Kujiunga na BeanPool
 summary: Njia mbili za kuingia: jumuiya, kwa mwaliko wa mwanachama, au jumuiya ya kimataifa ikiwa wazi, kwa maneno 12 ya siri au kuingia mara moja. Kuomba kujiunga na kuwaalika wengine.
 related: home, finding-a-community, your-12-words, your-profile, communities, how-it-works, web-app, bills
 help: Jiunge na jumuiya kwa mwaliko wa mwanachama, au jumuiya ya kimataifa kwa maneno 12 ya siri au kuingia mara moja.
-source-hash: 41d024c04829895d
+source-hash: 1c74bd7fffec2f71
 ---
 
 ## Njia mbili za kuingia
@@ -108,7 +108,7 @@ Mwanachama yeyote anaweza kualika watu, isipokuwa kama jumuiya imechagua kuwa wa
 - Ukipenda, andika mwaliko huo ni wa nani, kwa ajili ya kumbukumbu zako mwenyewe tu.
 - Gusa **Tengeneza Tiketi**. Bila muunganisho, kitufe kinasema **Tengeneza Tiketi ya Nje ya Mtandao**, na hiyo inafanya kazi pia.
 - Waonyeshe msimbo wa QR, au uguse **Shiriki Mwaliko** ili kutuma kiungo na msimbo.
-- Kwenye programu ya wavuti, fungua **Watu**, kisha **Mialiko**, na uguse **Tengeneza Mwaliko Mpya**. Kisha **Nakili** au **Shiriki**.
+- Kwenye programu ya wavuti, fungua **Gumzo**, kisha **Watu**, kisha **Mialiko**, na uguse **Tengeneza Mwaliko Mpya**. Kisha **Nakili** au **Shiriki**.
 - Mialiko ambayo bado hakuna aliyeitumia imeorodheshwa chini ya **Inasubiri**, kila mmoja ukiwa na **Shiriki** ili kuutuma tena.
 - Unaweza kutengeneza mialiko 20 kwa siku, na kuwa na 50 ambayo hakuna mtu aliyeitumia bado. Kwa mmiliki au msimamizi, namba zote mbili ni **Owner and admin limit** ya wamiliki badala yake (100 isipokuwa mmiliki akiibadilisha). Mwaliko ambao hakuna mtu anayeutumia hufutwa baada ya siku zake 30, na huondoka kwenye **Inasubiri**.
 

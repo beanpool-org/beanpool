@@ -4,7 +4,7 @@ title: Seu saldo e histórico
 summary: Quantos feijões você tem, o que está retido, cada troca e presente, e quem pode ver seu saldo.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: Seus Feijões: o que você tem, o que está retido em acordos e cada troca ou presente. Todo mundo começa do zero.
-source-hash: 37384dacdaea39e0
+source-hash: 5d526b4d7dedf8d5
 ---
 
 ## Como abrir
@@ -20,7 +20,7 @@ O Registro abre em **Carteira**. A segunda aba é **Níveis** (sua confiança, v
 - **Os Bens comuns:** o fundo compartilhado da sua comunidade.
 - **Linha de crédito:** até quanto você pode ficar abaixo de zero, em número: 500 significa que você pode descer até −500. Também diz mais ou menos quanta ajuda isso é, a 40 feijões por hora. Consulte "Sua linha de crédito".
 - Quantos dos seus feijões estão retidos em acordos em andamento, quando houver algum. Toque nesse valor para abrir **Seus acordos** em **Em andamento**, onde esses acordos estão. Na web, é a caixa **Retido em custódia**.
-- **Taxa mensal:** aparece quando você tem feijões. Consulte "Taxa de circulação".
+- **Taxa mensal:** aparece quando você tem feijões. Consulte "A taxa mensal".
 - **Contribuições a projetos:** feijões que você comprometeu com projetos, se houver.
 - **Enviar feijões:** envie um presente. Consulte "Enviar um presente".
 

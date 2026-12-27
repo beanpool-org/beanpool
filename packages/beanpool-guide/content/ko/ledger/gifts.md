@@ -3,7 +3,7 @@ slug: gifts
 title: 선물 보내기
 summary: 거래 없이 다른 멤버에게 콩을 선물해 보세요.
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: f68d4ba1248f428b
+source-hash: 6681292968dd3a14
 ---
 
 ## 선물 보내기 전에 알아둘 점

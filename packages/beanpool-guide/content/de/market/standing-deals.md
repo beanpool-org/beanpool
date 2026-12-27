@@ -3,7 +3,7 @@ slug: standing-deals
 title: Dauervereinbarungen
 summary: Etwas pro Woche oder Monat bezahlen. Jede Woche oder jeder Monat wird bezahlt, wenn er beginnt, nichts wird zurückgehalten, und jede Seite kann es beenden.
 related: a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, posting, credit-line, holiday-mode, notifications, bills
-source-hash: 25b552b9f17d782c
+source-hash: b72075dd06b9e037
 ---
 
 ## Was eine Dauervereinbarung ist
@@ -18,7 +18,7 @@ Auf dieser Seite werden zwei Bezeichnungen verwendet. **Die zahlende Person** is
 
 Ein einmaliger Deal verwahrt die Bohnen der zahlenden Person treuhänderisch, bis die Arbeit erledigt ist. Eine Dauervereinbarung verwahrt nichts. Jede Woche und jeder Monat wird **bei Beginn bezahlt**, wie eine im Voraus gezahlte Miete, sodass die leistende Person die Bohnen vor der Arbeit hat.
 
-- Bei einer Dauervereinbarung gibt es kein **Bohnen freigeben**, kein **Treuhand-Halten abbrechen** und kein **Zurückhalten**. Es ist nichts verwahrt, das freigegeben werden müsste, also muss niemand jeden Monat etwas antippen.
+- Bei einer Dauervereinbarung gibt es kein **Bohnen freigeben**, kein **Deal abbrechen** und kein **Zurückhalten**. Es ist nichts verwahrt, das freigegeben werden müsste, also muss niemand jeden Monat etwas antippen.
 - Die Marktgebühr von 1,5 % wird, wie bei jedem Deal, von dem abgezogen, was die leistende Person erhält, und geht an das Gemeingut deiner Community.
 - Eine Zahlung ist endgültig. Wenn du für einen Monat zahlst und nichts bekommst, verlierst du höchstens diesen Monat, denn den Rest kannst du mit einem Tippen beenden. Die App kann einen bezahlten Monat nicht zurückholen, und da nichts verwahrt wird, gibt es für einen Admin nichts zu schlichten. Siehe „Wenn ein Deal scheitert“.
 
@@ -169,7 +169,7 @@ Bevor du einen Wochen- oder Monatspreis veröffentlichst, überlege, was die zah
 - **200 Bohnen pro Woche sind etwa 5 Stunden Arbeit**, die die zahlende Person an andere Mitglieder verkaufen muss, jede Woche, solange die Vereinbarung läuft: 10.400 Bohnen im Jahr. Damit nach der Gebühr von 1,5 % auf die eigenen Verkäufe 200 übrig bleiben, muss sie etwa 203 verkaufen.
 - **Ein Kreditrahmen deckt ein paar Wochen ab, einmal.** Er ist kein Einkommen: Davon ausgegebene Bohnen sind weg, bis sie wieder verdient sind. Nur der offene Teil zählt, und **Zustimmen** ist ausgegraut, solange er die erste Woche oder den ersten Monat nicht zahlen kann. Kredit, den jemand der zahlenden Person gegeben hat, öffnet sich mit ihrem ersten Angebot. Was sie erarbeitet hat, öffnet sich mit ihren aktiven Angeboten: Ein aktives Angebot öffnet die ersten 200 davon, also eine Woche bei 200. Der bekannte Kreditrahmen eines bestätigten Mitglieds, 1.000 Bohnen, sofern deine Community keinen anderen Betrag gewählt hat, reicht für 5 Wochen. Der tiefste Rahmen, 2.000 Bohnen, sofern deine Community nicht mehr gewählt hat, reicht für 10 Wochen. Siehe „Dein Kreditrahmen“.
 - **Eine einzige Person zu bezahlen baut wenig Kredit auf.** Handel mit einer einzelnen Person zählt nur bis 500 Bohnen für das Vertrauen. Siehe „Limit je Handelspartner“.
-- **Die leistende Person muss sie auch ausgeben.** Bei 200 pro Woche erhält die leistende Person 197 (3 gehen an das Gemeingut), über 10.000 Bohnen im Jahr, die in der Community ausgegeben werden wollen. Für gehaltene Bohnen über 200 fällt auf den Teil darüber die monatliche Umlaufgebühr an. Siehe „Die Umlaufgebühr“.
+- **Die leistende Person muss sie auch ausgeben.** Bei 200 pro Woche erhält die leistende Person 197 (3 gehen an das Gemeingut), über 10.000 Bohnen im Jahr, die in der Community ausgegeben werden wollen. Für gehaltene Bohnen über 200 fällt auf den Teil darüber die Monatsgebühr an. Siehe „Die Monatsgebühr“.
 
 Schreib also die Bohnen in den Beitrag, die du ausgeben kannst und die die zahlende Person wirklich verdienen kann, etwa 50 oder 100 pro Woche, und regelt den Rest unter euch außerhalb von BeanPool. Sag das in der Beschreibung, in deinen eigenen Worten. Heb dir das Senken eines Zeitraums für die eine oder andere schlechte Woche auf, nicht für jede Woche: Es rettet eine Woche, und nur der Preis im Beitrag lässt die Vereinbarung Woche für Woche funktionieren.
 

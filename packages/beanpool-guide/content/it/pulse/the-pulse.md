@@ -4,7 +4,7 @@ title: The Pulse
 summary: Cosa creano e condividono altrove i tuoi vicini, raccolto in un unico feed.
 related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Link condivisi o creati dai tuoi vicini altrove, in un solo feed. Tocca per aprirli.
-source-hash: cc47452d4994c32f
+source-hash: e1f03770457af4c5
 ---
 
 ## Che cos'è
@@ -43,6 +43,6 @@ Non puoi nascondere il post di qualcun altro solo per te stesso.
 
 ## Aggiungere i tuoi contenuti
 
-Tocca **Aggiungi a Pulse** in basso a destra. Quando il Polso è vuoto, il pulsante è invece al centro della pagina. Per condividere un post, aggiungi prima il canale su cui si trova: tocca **I tuoi canali** in alto. Vedi "Condividere i tuoi canali".
+Tocca **Aggiungi a Pulse** in basso a destra. Su un telefono piccolo il pulsante è un **+** rotondo. Quando il Polso è vuoto, il pulsante è invece al centro della pagina. Per condividere un post, aggiungi prima il canale su cui si trova: tocca **I tuoi canali** in alto. Vedi "Condividere i tuoi canali".
 
 Nella comunità globale il Polso non ti chiede ancora nulla: non c'è **Aggiungi a Pulse**, e l'app web non suggerisce post da condividere. Questo aspetta che l'aggiunta lì abbia regole per i nuovi membri. **I tuoi canali** funziona lì come in qualsiasi comunità: aggiungi un canale e i suoi post arrivano comunque, e puoi condividere un post da lì.

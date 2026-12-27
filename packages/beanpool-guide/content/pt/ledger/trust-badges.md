@@ -3,7 +3,7 @@ slug: trust-badges
 title: Emblemas
 summary: Recém-chegado, Morador, Guardião e Ancião. O que significam e por que não desbloqueiam nada.
 related: credit-line, trading-partner-limit, your-profile, how-it-works
-source-hash: 02666fe9d2a39450
+source-hash: adb2e88c9f9a3f59
 ---
 
 ## O que são
@@ -31,7 +31,7 @@ O que a sua confiança realmente altera é o quanto a sua linha de crédito pode
 - **O que forma seus pontos de confiança:** quanto você trocou no Mercado, com quantas pessoas, e as suas avaliações.
 - Em publicações e perfis, ao lado do nome de cada membro.
 
-No celular, o filtro **Confiança** do Mercado pode mostrar apenas publicações de membros com determinado emblema ou superior, apenas **Recém-chegados** ou apenas membros com **Fundadores**, que ainda não negociaram. No aplicativo web, **🌱 Novos membros** mostra publicações de membros que ainda não negociaram.
+Os emblemas não filtram o Mercado. No celular e no aplicativo web, toque em **Mais** e ative **Novos membros** para ver publicações de membros que ainda não negociaram.
 
 ## Administradores e emblemas
 

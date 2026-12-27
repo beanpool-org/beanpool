@@ -3,7 +3,7 @@ slug: posting
 title: Angebot oder Gesuch aufgeben
 summary: Stelle etwas ein, das du für andere gibst oder tust, oder etwas, das du suchst.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: aedd45896f8e91c0
+source-hash: b4d24ed47222396f
 ---
 
 ## Dein erstes Angebot
@@ -18,25 +18,26 @@ In einer Community mit Bohnen benötigst du einen Namen und ein Profilfoto. Wo e
 
 ## Veröffentlichen
 
-- Tippe auf dem Tab „Markt“ oder auf der Karte auf **+ BEITRAG ERSTELLEN**.
-- Wähle **Angebot** (etwas, das du für andere gibst oder tust) oder **Gesuch** (etwas, das du suchst). Die Zeile unter jeder Auswahl sagt dasselbe. Das Formular öffnet sich auf der Karte.
+- Tippe auf dem Tab „Markt“ oder auf der Karte auf **+ BEITRAG ERSTELLEN**. Auf einem kleinen Smartphone ist die Schaltfläche im Markt ein rundes **+**.
+- Wähle **Angebot** (etwas, das du für andere gibst oder tust) oder **Gesuch** (etwas, das du suchst). Die Zeile unter jeder Auswahl sagt dasselbe. Auf dem Smartphone bringt dich die Zurück-Taste von Android vom Formular zu dieser Auswahl zurück.
 - **Titel:** ein paar Worte, auf dem Smartphone bis zu 50 Zeichen. „Sauerteigbrot“, „Mitfahrgelegenheit in die Stadt am Freitag“.
-- **Kategorie:** wähle die am besten passende.
+- **Kategorie:** wähle die am besten passende. Auf dem Smartphone sind die Kategorien Kacheln.
 - **Beschreibung:** Was, Wann, Wo und alles, was die Leute wissen sollten.
 - **Fotos:** mindestens eines, bis zu fünf. Tippe auf **Kamera**, **Galerie** (öffnet sich bei **Alben**) oder **Dateien durchsuchen** (um aus einem beliebigen Ordner auf dem Gerät zu wählen). Jedes Angebot und jedes Gesuch braucht mindestens ein Foto.
 - **Standort:** tippe auf **Mein Standort** oder auf **Stecknadel setzen** und tippe auf die Karte, danach auf **Nadel bestätigen**. Jedes Mitglied deiner Community kann die Stecknadel sehen; platziere sie daher lieber in deiner Nähe als direkt an deiner Haustür, wenn dir das lieber ist. Siehe „Wo dein Pin steht“.
 - **Preis:** eine Anzahl Bohnen. Tippe auf die Einheitsschaltfläche, um **Gesamt**, **/ Std.**, **/ Tag**, **/ Woche** oder **/ Monat** zu wählen. Tippe auf **KOSTENLOS**, um es zu verschenken. Ein Eintrag mit dem Preis 0 zeigt überall, wo sein Preis steht, **Kostenlos**, ohne Bohnen-Zeichen, und ein Gesuch mit 0 zeigt auf seiner eigenen Seite **Kostenlose Hilfe gesucht**. Ein Beitrag mit einem Preis über 0 **/ Woche** oder **/ Monat** wird zu einer Dauervereinbarung, wenn jemand ihn annimmt: Jede Woche bzw. jeder Monat wird zu Beginn bezahlt. Ein kostenloser Beitrag oder etwas, das du gegen eine Wochengebühr verleihst, wird das nicht. Siehe „Dauervereinbarungen“. Wähle bei einem Angebot mit mehreren gleichen Dingen **Stück**: Du legst einen Preis für eines fest, sagst, wie viele du hast, und kannst einen Preis für alle zusammen hinzufügen. Siehe „Mehr als eins verkaufen“.
 - Tippe auf **Angebot veröffentlichen** oder **Gesuch veröffentlichen**.
 
-Bis alle erforderlichen Angaben ausgefüllt sind, zeigt die Schaltfläche an, was noch fehlt, wie etwa **Foto hinzufügen** oder **Preis festlegen**.
+Bis alle erforderlichen Angaben ausgefüllt sind, nennt die Schaltfläche das Erste, was noch fehlt, von oben im Formular nach unten: **Titel hinzufügen**, **Kategorie auswählen**, **Beschreibung hinzufügen**, **Foto hinzufügen**, **Standort festlegen**, **Preis festlegen**. Auf dem Smartphone bringt dich ein Tippen darauf dorthin.
 
 In der Web-App unterscheiden sich die Schritte ein wenig:
 
-- Tippe auf die **+**-Schaltfläche auf der Karte (beschriftet mit **Neuer Beitrag**) oder auf **+ BEITRAG ERSTELLEN** im Markt.
+- Tippe auf die **+**-Schaltfläche auf der Karte (beschriftet mit **Neuer Beitrag**) oder auf **+ BEITRAG ERSTELLEN** im Markt. In einem kleinen Fenster ist die im Markt ein rundes **+**, und die Startseite hat sie auch.
+- Das Formular öffnet sich auf der Karte.
 - Um deine Stecknadel zu setzen, tippe auf **Mein Standort** oder tippe auf **Stecknadel setzen** und dann auf die Karte. Es gibt kein **Nadel bestätigen**.
 - Der Preis ist ein Zahlenfeld mit einer Einheitenliste (**Gesamt**, **/ Std.**, **/ Tag**, **/ Woche**, **/ Monat**). Es gibt keine Schaltfläche **KOSTENLOS**: Gib 0 ein, um etwas zu verschenken.
 - Der Titel hat keine Begrenzung auf 50 Zeichen.
-- Die Schaltfläche zeigt **Kartenstandort erforderlich** oder **Pflichtfelder ausfüllen**, solange etwas fehlt. Sie bleibt außerdem grau, bis du mindestens ein Foto hinzugefügt hast.
+- Die Schaltfläche nennt das Fehlende mit denselben Worten wie auf dem Smartphone. Sie bleibt grau und tut beim Antippen nichts, bis alles ausgefüllt ist.
 - Das Formular speichert keinen Entwurf.
 
 ## In der globalen Community
@@ -61,7 +62,7 @@ Entfernst du das Häkchen, verschwindet dein Name sofort. Eine bereits gesendete
 
 ## Unsicher beim Preis?
 
-Tippe auf dem Smartphone unter dem Preis auf **Unsicher beim Preis?**. In der Web-App gibt es diese Zeile im Formular nicht: Öffne stattdessen **💡 Preisleitfaden** im Markt. Ein Richtwert: 40 Bohnen entsprechen etwa einer Stunde Zeit von jemandem. Der **Community-Preisleitfaden** enthält Schätzungen für viele alltägliche Dinge. Auf dem Smartphone füllt das Antippen eines Eintrags direkt ein Angebot für dich aus. In der Web-App öffnet das Antippen das Formular für einen neuen Beitrag auf der Karte, ohne etwas vorauszufüllen.
+Tippe auf dem Smartphone unter dem Preis auf **Unsicher beim Preis?**. In der Web-App gibt es diese Zeile im Formular nicht: Tippe stattdessen im Markt auf **Mehr** und dann auf **Preisleitfaden**. Ein Richtwert: 40 Bohnen entsprechen etwa einer Stunde Zeit von jemandem. Der **Community-Preisleitfaden** enthält Schätzungen für viele alltägliche Dinge. Auf dem Smartphone füllt das Antippen eines Eintrags direkt ein Angebot für dich aus. In der Web-App öffnet das Antippen das Formular für einen neuen Beitrag auf der Karte, ohne etwas vorauszufüllen.
 
 Unter dem Preis siehst du, was du nach Abzug der Marktgebühr von 1,5 % erhalten wirst. Geschenke sind gebührenfrei.
 

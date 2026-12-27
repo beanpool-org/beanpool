@@ -11,19 +11,19 @@ Your community runs itself. Its server is looked after by people your community 
 
 ## Is there interest on debt?
 
-No. Being below zero costs nothing. Only beans you hold above 200 pay the small monthly fee.
+No. Being below zero costs nothing. Only Beans you hold above 200 pay the small monthly fee.
 
-## Can I buy or sell beans for money?
+## Can I buy or sell Beans for money?
 
-The app has no way to buy or sell beans for money. Beans are earned by helping people.
+The app has no way to buy or sell Beans for money. Beans are earned by helping people.
 
 ## Why can't I send a gift?
 
-A gift needs two things. You must have completed a trade in the market, however small, and you can only give beans you have. A gift can never take you below zero.
+A gift needs two things. You must have completed a trade in the market, however small, and you can only give Beans you have. A gift can never take you below zero.
 
 ## Why can't I spend below zero?
 
-Two things set how far below zero you can go. Your credit line sets the most you could ever go: the trust you earned from trading, and any credit someone gave you. Your Offers set how much of that you may use right now: your first Offer opens credit someone gave you, for good, and your live Offers open what you earned. Until you share your first Offer, you cannot go below zero at all. Most people start by selling: post an Offer, and when someone takes it up, you earn beans and your first trust.
+Two things set how far below zero you can go. Your credit line sets the most you could ever go: the trust you earned from trading, and any credit someone gave you. Your Offers set how much of that you may use right now: your first Offer opens credit someone gave you, for good, and your live Offers open what you earned. Until you share your first Offer, you cannot go below zero at all. Most people start by selling: post an Offer, and when someone takes it up, you earn Beans and your first trust.
 
 ## My badge says Steward. Why can I spend so little?
 
@@ -61,7 +61,7 @@ Tap **Start a community** in the app. A community runs on its own small server: 
 
 ## Can I belong to more than one community?
 
-Yes. On the phone you can save several communities and switch between them, using the same identity in each. In the web app, each community opens at its own address. Each community has its own beans, rules and members.
+Yes. On the phone you can save several communities and switch between them, using the same identity in each. In the web app, each community opens at its own address. Each community has its own Beans, rules and members.
 
 ## Is there a desktop app? Can I use BeanPool on a computer?
 
@@ -77,7 +77,7 @@ Turn on Holiday Mode in Settings. Your Offers are hidden and nobody can send you
 
 ## How do I leave?
 
-You can delete your account in Settings. First finish or cancel any open trades. When you delete your account, any beans you hold go to your community's Commons, and if you are below zero, the Commons covers it. This cannot be undone, even with your 12 words. It deletes your account only in the community you are using. If another community on the phone still has you, the phone keeps your key for it; the key goes only when you delete at your last one.
+You can delete your account in Settings. First finish or cancel any open trades. When you delete your account, any Beans you hold go to your community's Commons, and if you are below zero, the Commons covers it. This cannot be undone, even with your 12 words. It deletes your account only in the community you are using. If another community on the phone still has you, the phone keeps your key for it; the key goes only when you delete at your last one.
 
 ## Something is wrong or could be better. Who do I tell?
 

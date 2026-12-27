@@ -4,7 +4,7 @@ title: Memulihkan akunmu
 summary: Pulihkan akunmu di ponsel baru, dan lindungi dengan akun masuk yang terhubung.
 related: your-12-words, leaving-or-deleting, communities, faq, key-changed
 help: Cara mengembalikan akunmu di ponsel baru: 12 katamu, atau akun masuk yang terhubung.
-source-hash: 3571caa8330e7a93
+source-hash: 85c7ba0f27adc9e2
 ---
 
 ## Di ponsel baru
@@ -221,7 +221,7 @@ Tanpa 12 katamu dan tanpa akun masuk yang terhubung, seorang admin komunitasmu d
 - Admin membuat kode ganti kunci di layar mereka. Jika ponsel lamamu masih memiliki aplikasinya, ponsel tersebut akan menerima pemberitahuan bahwa seorang admin telah mulai memindahkan akunmu.
 - Di ponsel barumu, buka BeanPool, ketuk **Saya pernah memakai BeanPool**, lalu **Admin memberiku kode ganti kunci**. Pindai QR di layar admin, atau ketik kodenya (dimulai dengan RK-) dan nama komunitasmu. Di browser, tautan QR membuka layar yang sama; atau buka aplikasi web komunitasmu, ketuk **Saya pernah memakai BeanPool** (atau **Sudah punya BeanPool?**, jika halaman menampilkan itu sebagai gantinya), lalu **Admin memberiku kode ganti kunci**, dan ketik kodenya.
 - Ponselmu menampilkan angka dua digit, dan di bawahnya alamat komunitas yang ditanyakan. Tunjukkan keduanya kepada admin: mereka mengetikkan nomor tersebut di layar mereka. Nomor tersebut memastikan ponselmulah yang mereka tautkan, dan bukan seseorang yang melihat kode itu. **Nanti saja** akan membiarkan nomor tersebut: ponselmu tetap berada di tempatnya, dan kode yang sama menampilkan nomor yang sama lagi.
-- Jika ponsel baru belum memiliki akun BeanPool, ponsel kemudian menampilkan 12 kata dari kunci **baru** milikmu. Catatlah: kata-kata lamamu tidak lagi berfungsi, dan ponsel lamamu berhenti berfungsi untuk selamanya. Ponsel yang sudah memiliki akun (untuk komunitas lain) tetap menyimpan 12 kata akun tersebut, dan kata-kata itu sekarang juga memulihkan akun ini.
+- Jika ponsel baru belum memiliki akun BeanPool, ponsel kemudian menampilkan 12 kata dari kunci **baru** milikmu. Catatlah dan centang **I've written my 12 words down**: kata-kata lamamu tidak lagi berfungsi, dan ponsel lamamu berhenti berfungsi untuk selamanya. Kamu bisa lanjut tanpa centang. Lalu aplikasi bertanya lagi: apa yang kamu katakan tentang kata-kata lamamu tidak berlaku untuk yang baru, jadi **Cara masuk kembali** bisa muncul lagi di **Beranda**, dan saat keluar kamu diingatkan untuk menyimpannya dulu. Ponsel yang sudah memiliki akun (untuk komunitas lain) tetap menyimpan 12 kata akun tersebut, dan kata-kata itu sekarang juga memulihkan akun ini.
 - Jika kamu sebelumnya telah menghubungkan akun masuk, ponselmu meminta kamu untuk menghubungkannya lagi di Perlindungan Akun: akun yang kamu miliki melindungi kunci lamamu, sehingga telah dihapus.
 - Daftar kontak pribadimu dikunci dengan kunci lamamu, jadi kunci barumu tidak dapat membukanya. Komunitasmu menyimpan daftar lama yang terkunci itu selama setahun: jika kamu menemukan 12 kata lamamu, buka daftar itu dari **Kontak** di ponsel. Lihat "Kontak pribadimu".
 - Orang yang mengobrol denganmu akan melihat bahwa kuncimu telah berubah. Beri tahu mereka bahwa itu kamu, dan bacakan **Kode kunci saya** milikmu, di **Pengaturan** di bawah **Perlindungan Akun** di ponsel. Lihat "Saat kunci atau nama berubah".

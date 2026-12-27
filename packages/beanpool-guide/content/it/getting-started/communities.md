@@ -3,7 +3,7 @@ slug: communities
 title: Più di una comunità
 summary: Fai parte di diverse comunità con un solo account, passa da una all'altra, segui la tua comunità a un nuovo indirizzo e scopri cosa mostra la comunità globale.
 related: joining, finding-a-community, your-area, leaving-or-deleting, your-12-words, faq, the-top-bar, notifications
-source-hash: bd64e66d11c821a8
+source-hash: 3f9d22bbaf26b5ac
 ---
 
 ## Un solo account, diverse comunità
@@ -103,7 +103,7 @@ Una comunità può rispondere a più di un indirizzo, e i suoi proprietari scelg
 
 Nessuna delle due cose elimina il tuo account lì, e le tue altre comunità non ne risentono.
 
-Per eliminare il tuo account in una comunità, aprila e usa **Elimina definitivamente l'account** in Impostazioni. Il telefono conserva la tua chiave per le altre tue comunità. Vedi "Lasciare o eliminare l'account".
+Per eliminare il tuo account in una comunità, aprila e usa **Delete my account** in Impostazioni. Il telefono conserva la tua chiave per le altre tue comunità. Vedi "Lasciare o eliminare l'account".
 
 ## Visitare come ospite
 

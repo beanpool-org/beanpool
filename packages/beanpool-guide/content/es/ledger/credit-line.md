@@ -3,7 +3,7 @@ slug: credit-line
 title: Tu línea de crédito
 summary: Hasta cuánto puedes tener saldo negativo y cómo se incrementa.
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: a5f90f2afc41fcef
+source-hash: 5220e31b412ada33
 ---
 
 ## Qué es
@@ -17,11 +17,13 @@ En el **Registro**, arriba, una tarjeta muestra **Tu saldo** como una barra de c
 - el punto es donde está tu saldo ahora;
 - el **0**, en el medio, es **equilibrado**: has dado tanto como has recibido;
 - el extremo izquierdo es **tu límite**: lo más bajo que puede llegar tu saldo;
-- **+200** es donde **empieza la cuota**: si tienes más de 200 frijoles, empieza una pequeña cuota mensual sobre la parte que queda por encima (consulta "La cuota de circulación");
+- **+200** es donde **empieza la cuota**: si tienes más de 200 frijoles, empieza una pequeña cuota mensual sobre la parte que queda por encima (consulta "La cuota mensual");
 - la franja delgada bajo la mitad izquierda muestra de qué se compone tu línea de crédito: un bloque sólido es crédito que ganaste intercambiando, un bloque con contorno es crédito que alguien respalda por ti;
 - una parte rayada está cerrada por ahora: tus Ofertas activas la abren.
 
 Antes de tener una línea de crédito, la mitad izquierda está rayada y dice **sin crédito aún**.
+
+Si un administrador ha congelado tu línea de crédito, aquí no hay barra ni nada que tocar. En su lugar, una tarjeta dice **Tu línea de crédito está congelada**.
 
 En **Billetera**, debajo de las pestañas, dos frases dan los totales, por ejemplo "Debes 50 frijoles" y "Puedes gastar 450 más de tu línea de crédito de 500." Debajo, y después de cualquier nota, una línea nombra las partes, y siempre la línea completa, por ejemplo "Línea de crédito 500: ■ Ganado intercambiando 0 hasta ahora · □ @Jane avaló 500".
 

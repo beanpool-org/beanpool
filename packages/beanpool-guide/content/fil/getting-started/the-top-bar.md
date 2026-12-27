@@ -3,7 +3,7 @@ slug: the-top-bar
 title: Bar sa itaas
 summary: Ang munggo, ang maliliit na icon na nagpapakita kapag may kailangan sa iyo, at ang mga button sa kanang itaas.
 related: home, the-bean, communities, my-deals, decisions, messages, notifications
-source-hash: 1ee73b439768b273
+source-hash: ac72478518cebac2
 ---
 
 ## Kung ano ang nasa loob nito
@@ -14,13 +14,13 @@ Sa telepono, ang bar sa itaas ng screen ay pareho sa bawat tab. Mula kaliwa paka
 - **Ang mga icon na "kailangan ka":** habang may naghihintay lamang sa iyo.
 - **Ang ? icon, ang icon ng imbitasyon, Mga Setting at ang iyong larawan.**
 
-Sa isang web browser, mas simple ang bar sa itaas. Mayroon itong katayuan ng koneksyon sa kaliwa, ang pangalan ng pahina, at ang iyong profile, ang **?** at Mga Setting sa kanan. Wala itong sheet ng bean at walang icon ng imbitasyon: ang **Mga Imbitasyon** ay nasa ilalim ng **Mga Tao**. Ang mga tab ay nasa ibaba, o pababa sa kaliwang bahagi sa isang malapad na screen.
+Sa isang web browser, mas simple ang bar sa itaas. Mayroon itong katayuan ng koneksyon sa kaliwa, ang pangalan ng pahina, at ang iyong profile, ang **?**, ang icon ng imbitasyon at Mga Setting sa kanan. Wala itong sheet ng bean. Ang mga tab ay nasa ibaba, o pababa sa kaliwang bahagi sa isang malapad na screen.
 
 Mayroon ding mga icon na "kailangan ka" ang web app, kung saan may lugar para sa mga ito:
 
 - **Sa telepono:** sa bar sa itaas, sa pagitan ng pangalan ng pahina at ng iyong profile. Laging nauuna ang pangalan ng pahina. Kung walang lugar para sa bawat icon, natitiklop ang mga huli sa **•••**. Kung kulang pa sa isang icon ang lugar, may maliit na numerong nagpapakita kung ilang bagay ang kailangan ka. Kung wala talagang lugar, hindi lumalabas ang mga ito. I-tap ang **•••** o ang numero para makita ang lahat.
 - **Sa tab ng Mapa sa telepono:** hindi lumalabas ang mga ito, kaya hindi nila kailanman natatakpan ang **BeanPool** sa itaas.
-- **Sa malapad na screen:** sa ibaba ng side bar, sa itaas ng katayuan ng koneksyon, ng **?** at ng Mga Setting.
+- **Sa malapad na screen:** sa ibaba ng side bar, sa itaas ng katayuan ng koneksyon, ng **?**, ng icon ng imbitasyon at ng Mga Setting.
 
 ## Ang bean
 

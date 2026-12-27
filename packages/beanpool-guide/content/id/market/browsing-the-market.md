@@ -4,7 +4,7 @@ title: Menjelajahi pasar
 summary: Cari Penawaran dan Permintaan dengan pencarian, filter, dan jarak.
 related: home, posting, a-deal-step-by-step, near-you, trust-badges, beans-and-the-global-community
 help: Penawaran dan Permintaan dari orang di dekatmu. Cari, filter menurut kategori atau jarak, atau ketuk + TAMBAH POSTINGAN untuk pasang sendiri.
-source-hash: de9d50b34370980b
+source-hash: 63686394e17ff34a
 ---
 
 ## Tab Pasar
@@ -18,7 +18,7 @@ Ketuk **Pasar** di baris tab. Kamu akan melihat apa yang ditawarkan dan dicari o
 - **Satu baris menunjukkan di mana kamu berhenti.** **Baru sejak terakhir kali Anda melihat** berada di atas postingan pertama yang sudah terdaftar saat kamu terakhir meninggalkan Pasar di ponsel atau browser ini; baris ini tidak muncul pada kunjungan pertama, saat tidak ada yang lebih baru, atau saat kamu mencari atau memfilter, dan kisi di ponsel tidak menampilkannya.
 - **Postingan yang disematkan pemilik** berada paling atas, di bawah **Disematkan**, berapa pun umurnya.
 
-Dalam tampilan daftar dan ringkas, kamu melihat judul hari. Tampilan kisi menunjukkan urutan yang sama tanpa judul itu. Di ponsel, Pasar terbuka sebagai daftar; di web app, sebagai kartu. **Untuk Anda** mempertahankan urutannya sendiri. Di bawah **Acara**, yang paling cepat dimulai muncul pertama, dengan **Hari ini**, **Akhir pekan ini**, dan **7 hari ke depan**. Pencarian menampilkan postingan yang paling cocok dengan kata-katamu. Di ponsel, tarik daftar ke bawah untuk menyegarkannya.
+Dalam tampilan daftar dan ringkas, kamu melihat judul hari. Tampilan kisi menunjukkan urutan yang sama tanpa judul itu. Pasar terbuka sebagai daftar di ponsel, dan di web app pada jendela kecil; pada jendela yang lebih lebar web app membukanya sebagai kartu. Setelah kamu memilih tampilan lain, pilihan itu tetap. **Untuk Anda** mempertahankan urutannya sendiri. Di bawah **Acara**, yang paling cepat dimulai muncul pertama, dengan **Hari ini**, **Akhir pekan ini**, dan **7 hari ke depan**. Pencarian menampilkan postingan yang paling cocok dengan kata-katamu. Di ponsel, tarik daftar ke bawah untuk menyegarkannya.
 
 Di komunitas global, Pasar menampilkan yang terbaru dalam jarak 250 km dari wilayahmu (perkiraan lokasi yang kamu berikan ke komunitas saat bergabung, atau di **Pengaturan**), setiap postingan dengan seberapa jauh jaraknya. Sebuah baris di atas daftar menyatakannya: **Terbaru dalam jarak 250 km dari wilayahmu.** Sama di ponsel dan di web app, dan di ponsel tidak perlu kamu mengizinkan aplikasi menggunakan lokasimu. Dengan **Jarak**, kedua aplikasi menampilkan yang terbaru di dalamnya. Di web app, barisnya lalu berbunyi **Terbaru dalam jarak 5 km dari tempat yang kamu pilih.**, dan setiap postingan menampilkan seberapa jauh jaraknya. Di web app, di dekat wilayahmu baris itu memiliki **Tampilkan di mana saja** untuk melihat yang terbaru dari mana saja. Dengan filter **Jarak**, buka **Jarak** dan ketuk **Atur ulang** untuk kembali ke wilayahmu, lalu ketuk **Tampilkan di mana saja**. Jika kurang dari delapan yang ada di dekatmu, yang terbaru dari tempat lain muncul di bawahnya, di bawah **Terbaru dari tempat lain**, di ponsel dan di web app. Ini tidak terjadi saat kamu memilih **Jarak**, mengetik pencarian, atau melihat **Acara**. Lihat "Menemukan hal di dekatmu".
 
@@ -44,16 +44,33 @@ Baris tombol di bawah pencarian menentukan apa yang kamu lihat:
 
 Baris kedua mempersempit hasilnya. Di ponsel:
 
-- **Semua Kategori:** pilih satu kategori, seperti Makanan, Perkakas, atau Kebun.
+- **Kategori:** pilih satu kategori, seperti Makanan, Perkakas, atau Kebun.
 - **Jarak:** hanya postingan dalam jarak tertentu dari suatu titik. Lihat "Menemukan hal di dekatmu".
-- **Kepercayaan:** hanya postingan oleh anggota yang belum pernah bertransaksi (**Pendiri**), oleh **Pendatang Baru**, atau oleh anggota dengan setidaknya lencana percaya tertentu.
+- **Lainnya:** filter selebihnya.
+
+Saat beberapa filter di bawah **Lainnya** aktif, tombolnya menyebutkan berapa banyak, seperti **Lainnya · 2**. **Lainnya** berisi:
+
 - **Hanya kacang:** menyembunyikan postingan yang juga meminta sejumlah uang tunai.
+- **Anggota baru:** hanya postingan oleh anggota yang belum pernah bertransaksi.
+- **Everyone and my groups**, atau salah satu grupmu, jika kamu tergabung dalam grup.
+- **Panduan Harga:** berapa harga barang biasanya di sini.
 
-Di web app tombol-tombolnya adalah **Kategori**, **Jarak**, **🌱 Anggota baru** (anggota yang belum pernah bertransaksi), dan **🫘 Hanya kacang**. Tidak ada filter Kepercayaan.
+Di bawah **Jajak Pendapat**, baris kedua berisi **Jarak** dan **Lainnya**. Di bawah **Acara**, isinya tombol tanggal dan kalender, dengan **Lainnya** jika kamu tergabung dalam grup.
 
-Jika kamu tergabung dalam grup, baris tombol grup juga akan muncul. **Semua Grup & Publik** menampilkan semuanya; tombol suatu grup hanya menampilkan postingan untuk grup tersebut. Di web app grup-grup tersebut berada dalam menu drop-down, bukan dalam baris.
+Komunitas global tidak punya Kacang, sehingga di sana tidak ada **Anggota baru**, **Hanya kacang**, atau **Panduan Harga**, di ponsel maupun di web app. Di ponsel, **Lainnya** di sana hanya berisi grupmu, dan hanya ada jika kamu tergabung dalam grup.
 
-Di ponsel, jika tidak ada yang cocok, ketuk **Hapus Semua Filter**. Di web app daftar yang kosong menyatakan **Tidak ada item ditemukan**, dan tidak ada tombol seperti itu.
+Ponsel mengingat jarakmu, **Hanya kacang**, dan tampilan daftarnya. Saat sebuah filter aktif, **Filters on** dan **Hapus** muncul di atas postingan pertama.
+
+Di web app baris kedua berisi **Kategori**, **Jarak**, dan **Lainnya**. **Kategori** membuka gambar-gambar di bawah baris: ketuk salah satu, atau **Semua** untuk setiap kategori. **Lainnya** berisi selebihnya, dan setiap pilihan langsung berlaku:
+
+- **Hanya kacang:** menyembunyikan listing yang juga memerlukan uang tunai.
+- **Anggota baru:** hanya postingan dari orang yang masih menunggu transaksi pertamanya.
+- **Everyone and my groups**, jika kamu tergabung dalam grup: ketuk untuk memilih satu grup.
+- **Panduan Harga:** berapa harga barang biasanya.
+
+Tidak ada filter Kepercayaan di web app. Tanda **›** di ujung baris berarti masih ada lagi: geser baris itu ke samping.
+
+Di ponsel, jika tidak ada yang cocok, ketuk **Hapus Semua Filter**. Di web app daftar yang kosong menyatakan **Tidak ada item ditemukan**, dengan **Hapus filter** di bawahnya. Saat sebuah kategori, jarak, atau apa pun di **Lainnya** aktif dan ada postingan untuk dilihat, web app menampilkan **Filters on** di atas postingan pertama: ketuk **Hapus** di sampingnya untuk mematikannya.
 
 Di ponsel, ketika kamu menggulir ke bawah dan pencarian atau filter sedang aktif, sebuah chip kecil di bagian atas menunjukkan filter apa itu. Ketuk chip tersebut untuk mengubahnya. Ketuk **✕** pada chip untuk menghapus pencarian dan semua filter.
 
@@ -77,11 +94,11 @@ Ketuk postingan untuk membukanya. Tidak ada tombol LIHAT terpisah; mengetuk di m
 - **Pesan** dan nama mereka: ajukan pertanyaan sebelum kamu berkomitmen.
 - Ketuk nama mereka untuk melihat profil, ulasan, dan kepercayaannya.
 - **Laporkan Postingan** jika merupakan penipuan, menyinggung, menyesatkan, atau membahayakan anak (**Keselamatan anak**).
-- **Blokir Pengguna** untuk menyembunyikan postingan dan obrolan mereka di ponselmu. Tindakan ini juga memberi tahu adminmu. Lihat "Memblokir seseorang".
+- **Blokir** dan nama mereka, untuk menyembunyikan postingan dan obrolan mereka. Tidak ada laporan yang dikirim kecuali kamu mencentang kotaknya. Aplikasi ponsel versi lama menyebutnya **Blokir Pengguna**, dan juga memberi tahu adminmu. Lihat "Memblokir seseorang".
 - Kesepakatanmu atas postingan itu, jika ada: apa yang ditahan, giliran langkah siapa, dan tombol-tombolnya, sebagai pengganti **Terima Penawaran** atau **Saya bisa melakukan ini**. Pada postinganmu sendiri, setiap kesepakatan yang sedang berjalan atasnya. Lihat "Tahapan kesepakatan".
 - **Sedang diambil orang lain.** jika orang lain telah mengambilnya dan postingan itu bukan jenis yang tetap terbuka.
 
-Di web app tombol pada sebuah postingan adalah **💬 Kirim Pesan** dan **🚩 Laporkan**. Blokir seseorang dari profil mereka.
+Di web app tombol pada sebuah postingan adalah **💬 Kirim Pesan** dan **🚩 Laporkan**, dengan **Blokir** dan nama mereka di sampingnya.
 
 Di komunitas global sebuah postingan tidak memiliki harga dalam Kacang: postingan menyebutkan apa yang diinginkan orang tersebut sebagai imbalan. Di tempat harga seharusnya berada, tertulis "🏘️ Di komunitas lokal ini adalah harga dalam Kacang ›". Sebagai pengganti memintanya, postingan menampilkan **Permintaan · Kacang tersimpan aman 🏘️**: ketuk untuk melihat bagaimana kesepakatan berlangsung di komunitas lokal. Mengirim pesan ke orang tersebut berfungsi seperti di mana saja. Lihat "Kacang dan komunitas global".
 

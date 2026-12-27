@@ -3,7 +3,7 @@ slug: the-top-bar
 title: Thanh trên cùng
 summary: Hạt đậu, các biểu tượng nhỏ hiện lên khi có việc cần bạn, và các nút ở góc trên bên phải.
 related: home, the-bean, communities, my-deals, decisions, messages, notifications
-source-hash: 1ee73b439768b273
+source-hash: ac72478518cebac2
 ---
 
 ## Những nội dung trên thanh trên cùng
@@ -14,13 +14,13 @@ Trên điện thoại, thanh ở trên cùng màn hình giống nhau trên mọi
 - **Các biểu tượng "cần bạn xử lý":** chỉ hiển thị khi có việc đang chờ bạn.
 - **Biểu tượng ?, biểu tượng lời mời, Cài đặt và ảnh đại diện của bạn.**
 
-Trong trình duyệt web, thanh trên cùng đơn giản hơn. Thanh có trạng thái kết nối ở bên trái, tên của trang, cùng hồ sơ của bạn, biểu tượng **?** và Cài đặt ở bên phải. Không có bảng hạt đậu và không có biểu tượng lời mời: mục **Lời mời** nằm dưới **Mọi người**. Các tab nằm dọc theo phía dưới cùng, hoặc ở cạnh bên trái trên màn hình rộng.
+Trong trình duyệt web, thanh trên cùng đơn giản hơn. Thanh có trạng thái kết nối ở bên trái, tên của trang, cùng hồ sơ của bạn, biểu tượng **?**, biểu tượng lời mời và Cài đặt ở bên phải. Không có bảng hạt đậu. Các tab nằm dọc theo phía dưới cùng, hoặc ở cạnh bên trái trên màn hình rộng.
 
 Ứng dụng web cũng có các biểu tượng "cần bạn xử lý", ở nơi đủ chỗ cho chúng:
 
 - **Trên điện thoại:** trên thanh trên cùng, giữa tên của trang và hồ sơ của bạn. Tên của trang luôn đứng trước. Nơi không đủ chỗ cho mọi biểu tượng, các biểu tượng cuối sẽ gộp vào **•••**. Nơi còn ít chỗ hơn một biểu tượng, một con số nhỏ cho biết có bao nhiêu việc cần bạn xử lý. Nơi hoàn toàn không còn chỗ, các biểu tượng sẽ không hiển thị. Nhấn **•••** hoặc con số để xem tất cả.
 - **Trên tab Bản đồ trên điện thoại:** các biểu tượng không hiển thị, để không bao giờ che chữ **BeanPool** ở trên cùng.
-- **Trên màn hình rộng:** ở cuối thanh bên, phía trên trạng thái kết nối, biểu tượng **?** và Cài đặt.
+- **Trên màn hình rộng:** ở cuối thanh bên, phía trên trạng thái kết nối, biểu tượng **?**, biểu tượng lời mời và Cài đặt.
 
 ## Hạt đậu
 

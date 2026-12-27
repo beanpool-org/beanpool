@@ -3,7 +3,7 @@ slug: web-app
 title: BeanPool en el navegador
 summary: La app web hace casi todo lo del teléfono. Unirte a la comunidad global en navegador, recuperar tu cuenta con tu inicio de sesión, tener la cuenta en tu teléfono y diferencias de nombres en botones.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: 10e5c4f48205f396
+source-hash: 25fe6311cf5a65fd
 ---
 
 ## La misma cuenta, otra pantalla
@@ -45,7 +45,7 @@ Si alguien más aquí ya tiene el nombre que elegiste, lo recibes con un número
 
 Si cierras la página a mitad de camino, ábrela de nuevo antes de 10 minutos y continuará con el mismo nombre.
 
-**Una cuenta por navegador.** Si te unes en dos pestañas a la vez, la segunda dice **Este navegador ya tiene una cuenta** y ofrece **Abrir** con el nombre de esa cuenta. Nada la reemplaza. Si la unión de la segunda pestaña también se completó, esa cuenta también se conserva en este navegador, y **Mostrar** **las 12 palabras de** (su nombre) muestra sus palabras: anótalas si quieres conservarla. Para usarla en su lugar, cierra sesión en Ajustes (**Eliminar solo de este dispositivo**) y luego restáurala con esas palabras.
+**Una cuenta por navegador.** Si te unes en dos pestañas a la vez, la segunda dice **Este navegador ya tiene una cuenta** y ofrece **Abrir** con el nombre de esa cuenta. Nada la reemplaza. Si la unión de la segunda pestaña también se completó, esa cuenta también se conserva en este navegador, y **Mostrar** **las 12 palabras de** (su nombre) muestra sus palabras: anótalas si quieres conservarla. Para usarla en su lugar, cierra sesión en Ajustes (**Sign out of this browser**) y luego restáurala con esas palabras.
 
 **Una unión enviada va primero.** Si este navegador envió una unión que pudo haberse completado, la página le pregunta por ella a la comunidad antes que nada, incluso antes de una invitación o de restaurar otra cuenta. Si ya estás dentro, continúas. Si aún podría completarse, la página te pide esperar unos minutos y luego **Comprobar de nuevo**. Esto se aplica incluso cuando la comunidad ha dejado de aceptar miembros nuevos.
 
@@ -96,13 +96,13 @@ Si tus 12 palabras son tu única forma de volver (te uniste solo con 12 palabras
 ## Nombres y ubicaciones diferentes
 
 - **Unirse con una invitación:** si alguien aquí ya tiene el nombre que elegiste, lo recibes con un número añadido, y **Tu foto** lo indica. **‹** en **Tu foto** muestra tu nombre solo, con **Siguiente →**: cámbialo (hasta 20 caracteres) o consérvalo, en la misma cuenta. Si alguien ya tiene el nuevo nombre, la página lo indica y sugiere otros.
-- **Pestañas:** la app web tiene **Inicio**, **Mercado**, **Mapa**, **Bienes comunes**, **Chat**, **Personas** y **Registro**. Las dos apps llaman a esta pestaña **Chat**, y en la web **Personas** tiene su propia pestaña.
-- **Ajustes y tu perfil:** los pequeños botones de la parte superior derecha: tu perfil, el **?**, luego Ajustes. En una pantalla ancha están al final del menú de la izquierda.
-- **Publicar una Oferta o una Necesidad:** usa **Nueva publicación** en la página del **Mapa**.
+- **Pestañas:** las mismas seis que en el teléfono, en el mismo orden: **Inicio**, **Mercado**, **Mapa**, **Chat**, **Bienes comunes** y **Registro**. **Personas** está dentro de **Chat**. En una pantalla ancha, el menú de la izquierda también muestra **Personas** y **Pulso**.
+- **Ajustes y tu perfil:** los pequeños botones de la parte superior derecha: tu perfil, el **?**, invitar (una persona con un más), luego Ajustes. En una pantalla ancha están al final del menú de la izquierda.
+- **Publicar una Oferta o una Necesidad:** en una pantalla estrecha, toca el **+** redondo en **Inicio**, el **Mercado** o el Pulso. En el **Mapa**, usa **Nueva publicación**.
 - **Apariencia:** la opción se llama **Igual que el dispositivo** en lugar de "Igual que el teléfono".
 - **Bloqueos:** Ajustes dice **Gestionar miembros bloqueados**. Tu comunidad guarda tus bloqueos con tu cuenta, así que vuelven cuando inicias sesión en cualquier navegador, y cerrar sesión no deja nada sobre ellos en la computadora. Las personas que administran el servidor de tu comunidad pueden ver a quién bloqueaste. Bloquear y desbloquear requieren conexión: sin ella, la app web lo indica y nada cambia. Los bloqueos hechos en la app del teléfono también aparecen aquí, una vez que el teléfono ha estado en línea. Un bloqueo hecho aquí no aparece en la app del teléfono, pero tu comunidad lo guarda, así que sus mensajes no te llegan en ninguna de las dos. Consulta "Bloquear a alguien".
 - **Chats:** el chat web tiene botones **Reportar** y **Bloquear** en la parte superior. En el chat de un grupo, **Reportar** debajo del mensaje de alguien reporta ese mensaje.
-- **Pedir unirte y responder:** en la comunidad global, **Pedir unirme** está debajo de cada comunidad en la tarjeta **Encuentra tu comunidad** de Inicio, y la página propia de una comunidad te lleva allí con esa comunidad primero. En tu comunidad, las solicitudes para unirse están en **Personas**, luego **Invitaciones**, **Quiere unirse**. Consulta "Buscar una comunidad cerca".
+- **Pedir unirte y responder:** en la comunidad global, **Pedir unirme** está debajo de cada comunidad en la tarjeta **Encuentra tu comunidad** de Inicio, y la página propia de una comunidad te lleva allí con esa comunidad primero. En tu comunidad, las solicitudes para unirse están en **Chat**, luego **Personas**, **Invitaciones**, **Quiere unirse**. Consulta "Buscar una comunidad cerca".
 - **Tu zona:** en la comunidad global, Ajustes de la app web también tiene **Tu zona**, y su Mercado y su Mapa parten de ella. Consulta "Tu zona".
 - **Comunidad global:** en una comunidad local, Ajustes tiene una fila **Comunidad global** bajo **BEANPOOL**, con su dirección y **La comunidad global es una comunidad entre muchas. Tu propia comunidad funciona en su propio servidor y nunca la necesita.** Abre la comunidad mundial que indica el servidor de tu comunidad, en una pestaña nueva. Tu cuenta no está allí hasta que la traigas: en esa pestaña, **Unirse**, luego **Tengo mis 12 palabras**. Si tu comunidad no indica ninguna, no hay fila.
 
@@ -155,4 +155,4 @@ En una computadora, puedes instalar la app web para que se abra en su propia ven
 
 Los navegadores a veces borran los datos guardados, por ejemplo, Safari después de una semana sin visitas. Hasta que hayas consultado tus 12 palabras, Ajustes de la app web muestra una advertencia con **Ver y guardar frase de recuperación**. Hazlo y anótalas.
 
-Un navegador que recuperó tu cuenta con un inicio de sesión cuya copia no conservó tus 12 palabras no las tiene, por lo que no muestra esa advertencia. Allí, **Ver frase de recuperación** dice **No guardada en este navegador**, y abre una página que indica qué recupera tu cuenta en su lugar: tus 12 palabras, si las tienes anotadas, o el inicio de sesión que Ajustes muestra como conectado. Sin ninguna de las dos cosas, solo la app del teléfono puede hacerlo, si tu cuenta también está en tu teléfono. **Eliminar solo de este dispositivo** dice lo mismo antes de que cierres sesión.
+Un navegador que recuperó tu cuenta con un inicio de sesión cuya copia no conservó tus 12 palabras no las tiene, por lo que no muestra esa advertencia. Allí, **Ver frase de recuperación** dice **No guardada en este navegador**, y abre una página que indica qué recupera tu cuenta en su lugar: tus 12 palabras, si las tienes anotadas, o el inicio de sesión que Ajustes muestra como conectado. Sin ninguna de las dos cosas, solo la app del teléfono puede hacerlo, si tu cuenta también está en tu teléfono. Antes de cerrar sesión, **Sign out of this browser** lo comprueba por ti y te avisa si no se conserva ninguna forma de volver.

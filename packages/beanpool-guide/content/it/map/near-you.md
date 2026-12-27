@@ -3,7 +3,7 @@ slug: near-you
 title: Trovare cose vicino a te
 summary: Mostra solo gli annunci entro una certa distanza da te o da qualsiasi punto tu scelga.
 related: browsing-the-market, map-pins, pin-locations, events, your-area
-source-hash: f519dd5b8dbe3492
+source-hash: 692ded6c8164867a
 ---
 
 ## Nella scheda Mercato
@@ -12,7 +12,7 @@ source-hash: f519dd5b8dbe3492
 - Si apre **Posizione e raggio** (**Imposta posizione e raggio** nell'app web). Per usare la tua posizione attuale, tocca il pulsante del mirino. Oppure tocca la mappa o trascina il pin per scegliere un altro punto centrale.
 - Scegli la distanza con **Raggio di ricerca**: da 100 metri a 50 chilometri.
 - Tocca **Applica**. Il pulsante mostra quindi la distanza, come **5km**.
-- Per tornare a visualizzare tutto, aprilo di nuovo e tocca **Reimposta**. Nell'app web puoi anche toccare la **✕** su **Distanza**.
+- Per tornare a visualizzare tutto, aprilo di nuovo e tocca **Reimposta**. Nell'app web puoi anche toccare **Cancella** accanto a **Filters on**, sopra il primo annuncio. Questo disattiva anche gli altri filtri.
 
 Sul telefono, i post privi di posizione vengono sempre mostrati. Nell'app web un filtro **Distanza** li nasconde, ad eccezione dei sondaggi. Sulla comunità globale l'app web li omette anche quando l'elenco è impostato vicino a te (sotto).
 
@@ -34,7 +34,7 @@ La comunità globale presenta annunci da ogni parte del mondo, quindi il **Merca
 - Ogni annuncio mostra a quale distanza si trova, come **📍 12 km**. I tuoi annunci personali sono sempre presenti sulla Mappa e nel Mercato vicino alla tua zona, ovunque si trovino. Con una **Distanza**, il Mercato mostra solo ciò che rientra in essa, compresi i tuoi.
 - Quando l'elenco è impostato vicino a te, i post privi di posizione vengono omessi. Un sondaggio pubblicato da chi non ha impostato la propria zona è uno di questi. Per vederli, reimposta la **Distanza** se ne avevi scelta una, poi tocca **Mostra ovunque**.
 - Sotto **Eventi** l'elenco non viene mai limitato dalla tua zona o dalla tua **Distanza**, come in precedenza.
-- Se nelle vicinanze non c'è nulla, la Mappa lo segnala con **Mostra ovunque**. Quindi **Vicino alla tua zona** (o **Vicino al luogo scelto**) riporta i più vicini.
+- Se nelle vicinanze non c'è nulla, la Mappa lo segnala con **Mostra ovunque**. Quindi **Vicino alla tua zona** (o **Vicino al luogo che hai scelto**) riporta i più vicini.
 
 La ricerca dell'app web cerca solo tra gli annunci visualizzati sullo schermo. **Mostra ovunque** mostra i post più recenti da ogni luogo, non tutti i post esistenti, quindi un annuncio distante e non recente non apparirà nella ricerca. In ogni altra comunità l'app web non limita il Mercato o la Mappa in base alla tua zona. Mostrano i 50 annunci modificati più di recente e i tuoi, e la ricerca cerca solo tra quelli.
 

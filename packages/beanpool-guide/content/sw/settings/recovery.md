@@ -4,7 +4,7 @@ title: Kurejesha akaunti yako
 summary: Rejesha akaunti yako kwenye simu mpya, na uilinde kwa akaunti ya kuingia.
 related: your-12-words, leaving-or-deleting, communities, faq, key-changed
 help: Jinsi ya kurejesha akaunti yako kwenye simu mpya: maneno yako 12, au akaunti uliyounganisha.
-source-hash: 3571caa8330e7a93
+source-hash: 85c7ba0f27adc9e2
 ---
 
 ## Kwenye simu mpya
@@ -221,7 +221,7 @@ Bila maneno yako 12 na bila akaunti ya kuingia iliyounganishwa, msimamizi wa jum
 - Msimamizi anatengeneza msimbo wa kubadilisha ufunguo kwenye skrini yake. Ikiwa simu yako ya zamani bado ina programu, inapata taarifa kwamba msimamizi alianza kuhamisha akaunti yako.
 - Kwenye simu yako mpya, fungua BeanPool, gusa **Nimewahi kutumia BeanPool**, kisha **Msimamizi alinipa msimbo wa kubadilisha ufunguo**. Changanua QR iliyo kwenye skrini ya msimamizi, au andika msimbo huo (huanza na RK-) na jina la jumuiya yako. Kwenye kivinjari, kiungo cha QR hufungua skrini hiyohiyo; au fungua programu ya wavuti ya jumuiya yako, gusa **Nimewahi kutumia BeanPool** (au **Tayari una BeanPool?**, pale ukurasa unapoonyesha hicho badala yake), kisha **Msimamizi alinipa msimbo wa kubadilisha ufunguo**, na uandike msimbo huo.
 - Simu yako huonyesha nambari yenye tarakimu mbili, na chini yake anwani ya jumuiya iliyoiomba. Mwonyeshe msimamizi zote mbili: anaandika nambari hiyo kwenye skrini yake. Nambari hiyo inahakikisha kuwa ni simu yako wanayoifunga, na si mtu aliyeona msimbo huo. **Si sasa** huacha nambari hiyo: simu yako huweka nafasi yake, na msimbo uleule unaonyesha nambari ileile tena.
-- Ikiwa simu mpya haikuwa na akaunti ya BeanPool, basi inaonyesha maneno 12 (maneno ya Kiingereza) ya ufunguo wako **mpya**. Yaandike chini: maneno yako ya zamani hayafanyi kazi tena, na simu yako ya zamani inaacha kufanya kazi moja kwa moja. Simu ambayo tayari ilikuwa na akaunti (kwa ajili ya jumuiya nyingine) huweka maneno 12 ya akaunti hiyo, na sasa yanaleta akaunti hii pia.
+- Ikiwa simu mpya haikuwa na akaunti ya BeanPool, basi inaonyesha maneno 12 (maneno ya Kiingereza) ya ufunguo wako **mpya**. Yaandike chini na utie tiki **Nimeandika maneno yangu 12 chini**: maneno yako ya zamani hayafanyi kazi tena, na simu yako ya zamani inaacha kufanya kazi moja kwa moja. Unaweza kuendelea bila tiki. Kisha programu inauliza tena: ulichosema kuhusu maneno yako ya zamani hakihesabiki kwa mapya, kwa hivyo **Njia yako ya kurudi** inaweza kurudi kwenye **Nyumbani**, na kuondoka kunakukumbusha kuyahifadhi kwanza. Simu ambayo tayari ilikuwa na akaunti (kwa ajili ya jumuiya nyingine) huweka maneno 12 ya akaunti hiyo, na sasa yanaleta akaunti hii pia.
 - Ikiwa ulikuwa umeunganisha akaunti ya kuingia, simu yako inakuomba uiunganishe tena katika Ulinzi wa Akaunti: ile uliyokuwa nayo ililinda ufunguo wako wa zamani, kwa hivyo iliondolewa.
 - Orodha yako ya anwani za faragha ilifungwa kwa ufunguo wako wa zamani, kwa hivyo ufunguo wako mpya hauwezi kuifungua. Jumuiya yako inaweka orodha hiyo ya zamani iliyofungwa kwa mwaka mmoja: ukipata maneno yako 12 ya zamani, ifungue kutoka **Anwani** kwenye simu. Tazama "Anwani zako za faragha".
 - Watu unaopiga nao gumzo wataona kwamba ufunguo wako umebadilika. Waambie kwamba ulikuwa ni wewe, na uwasomee **Msimbo wa ufunguo wangu**, katika **Mipangilio** chini ya **Ulinzi wa Akaunti** kwenye simu. Tazama "Soga ikisema ufunguo wa jina umebadilika".

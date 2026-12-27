@@ -4,12 +4,12 @@ title: So funktioniert diese Community
 summary: Die Regeln und Einstellungen deiner Community: wer beitreten kann, Bohnen, Beschlüsse, Nachrichtenanfragen und Sicherheit.
 related: home, joining, rules, messages, what-the-admins-can-see, credit-risk
 help: Diese Seite erklärt die Einstellungen auf der Karte deiner Community: wie man beitritt, Bohnen, Nachrichtenanfragen, Abstimmungen und Sicherheitsregeln.
-source-hash: 8b5467c14a87ad0d
+source-hash: cb066aff72b2c8d8
 ---
 
 ## So funktioniert diese Community
 
-Jede BeanPool-Community wählt ihre eigenen Regeln und Einstellungen. Du kannst die Regeln deiner Community jederzeit nachlesen: auf der Startseite, auf der untersten Karte unter den Zahlen, indem du auf **So funktioniert es** tippst, oder unter **Einstellungen → So funktioniert diese Community**.
+Jede BeanPool-Community wählt ihre eigenen Regeln und Einstellungen. Du kannst die Regeln deiner Community jederzeit nachlesen: auf der Startseite, auf der untersten Karte unter den Zahlen, indem du auf **So funktioniert diese Community** tippst, oder unter **Einstellungen → So funktioniert diese Community**.
 
 Hier erfährst du, was jede Regel bedeutet.
 
@@ -29,9 +29,9 @@ Wenn eine **private Vorschau** aktiv ist, bereitet sich die Community gerade vor
 
 In einer Community mit Bohnen steht auf dieser Seite: „Wer hier Kredit gibt (die Eigentümer, Admins und Bürgen), kann deinen Kontostand und deinen Kreditrahmen sehen, und jeder Einblick wird protokolliert.“ Du musst nichts ankreuzen. Was sie sehen, steht in „Was die Admins sehen“; siehe auch „Kreditrisiko: worauf es beruht“.
 
-## Bestätigte Mitglieder und die bekannte Untergrenze
+## Der Kreditrahmen bestätigter Mitglieder
 
-In Communitys, in denen Bohnen und die Bestätigung von Mitgliedern aktiv sind, können **bestätigte Mitglieder** bis zu einem vereinbarten Betrag an Bohnen schulden – die bekannte Untergrenze – und dabei ein Angebot eingestellt lassen. Das gibt Mitgliedern die Sicherheit, vom ersten Tag an zu handeln. Die Seite sagt dann, worauf die Admins achten: „Die Admins führen außerdem eine Liste bestätigter Mitglieder, die mehr als die Hälfte ihres Kreditrahmens schulden, oder die im Minus sind und 60 Tage lang nichts verkauft haben“, mit den eigenen Zahlen deiner Community.
+In Communitys, in denen Bohnen und die Bestätigung von Mitgliedern aktiv sind, bekommen **bestätigte Mitglieder** einen Kreditrahmen über eine vereinbarte Zahl von Bohnen, den sie nutzen können, sobald sie ein Angebot geteilt haben. Das gibt Mitgliedern die Sicherheit, vom ersten Tag an zu handeln. Die Seite sagt dann, worauf die Admins achten: „Die Admins führen außerdem eine Liste bestätigter Mitglieder, die mehr als die Hälfte ihres Kreditrahmens schulden, oder die im Minus sind und 60 Tage lang nichts verkauft haben“, mit den eigenen Zahlen deiner Community.
 
 ## Nachrichten
 

@@ -4,7 +4,7 @@ title: Nyumbani
 summary: Nyumbani ni nini, kadi inazoonyesha kwenye simu na wavuti, jinsi ya kuongeza, kuhamisha au kuziondoa, kuchagua unachopenda, na faragha unapotoka.
 related: the-top-bar, browsing-the-market, your-profile, finding-a-community, beans-and-the-global-community
 help: Hapa ni Nyumbani: kadi chache kuhusu yanayokuhitaji na yaliyo karibu. Ongeza kadi chini, au shikilia kadi ili kupanga.
-source-hash: d9a071406c49491b
+source-hash: 42e8c1653fefc5f6
 ---
 
 ## Nyumbani ni nini
@@ -154,7 +154,7 @@ Kwenye tovuti ya jumuiya ya kimataifa, kabla hujaungana au kuingia, mgeni huona 
 
 ## Faragha na kuondoka
 
-- Unapoondoka kwenye kifaa (kwenye programu ya wavuti, **Ondoka (Kifaa Hiki Tu)**, pia ikiwa na lebo ya **Ondoa kwenye Kifaa Hiki Tu**), nakala za Nyumbani yako ambazo kifaa hicho kilihifadhi huondolewa kutoka kwake: jibu lake la mwisho, mpangilio wako na nyota zako. Kwenye programu ya wavuti, **Force Clear & Re-Sync** na kufuta akaunti yako hufuta nakala hizohizo.
+- Unapoondoka kwenye simu au kivinjari (**Sign out of this phone** au **Sign out of this browser**, katika Mipangilio), nakala za Nyumbani yako ambazo zilihifadhiwa hapo huondolewa: jibu lake la mwisho, mpangilio wako na nyota zako. Kwenye programu ya wavuti, **Force Clear & Re-Sync** na kufuta akaunti yako hufuta nakala hizohizo.
 - Mpangilio wako na ulichowekea nyota pia huhifadhiwa kwenye akaunti yako kwenye jumuiya yako. Ingia tena, kwenye kifaa hiki au kingine, na unavipata tena. Akaunti tofauti huanza na mpangilio na nyota zake yenyewe.
 - Kwenye programu ya wavuti, kuondoka kwenye kichupo kingine hufuta Nyumbani mara moja kutoka kwenye kivinjari.
 - Ukiweka **Gumzo** kwenye Nyumbani, seva ya jumuiya yako huhifadhi ni magumzo yapi uliyobandika (yasiyozidi matatu), kamwe si yanachosema. Tayari inajua uko katika magumzo yapi. Gumzo kati ya watu wawili, au gumzo la kikundi kilichofungwa, huja likiwa bado limefungwa, na simu au kivinjari chako pekee ndicho hulifungua. Gumzo la tukio au la biashara, au gumzo la kikundi kwenye seva ambayo bado haiwezi kufunga magumzo ya vikundi, linasomeka na seva, kama ilivyo katika **Gumzo**. Nakala ya Nyumbani ambayo kifaa huhifadhi hushikilia yaliyofungwa yakiwa yamefungwa, kamwe hayafunguliwi.

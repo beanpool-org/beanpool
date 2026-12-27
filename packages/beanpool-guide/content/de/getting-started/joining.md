@@ -4,7 +4,7 @@ title: BeanPool beitreten
 summary: Zwei Wege: eine Community mit Einladung oder die globale Community mit 12 geheimen Wörtern oder einem Login. Beitritt anfragen und andere einladen.
 related: home, finding-a-community, your-12-words, your-profile, communities, how-it-works, web-app, bills
 help: Tritt einer Community per Einladung bei oder der globalen Community mit 12 geheimen Wörtern oder einem Login.
-source-hash: 41d024c04829895d
+source-hash: 1c74bd7fffec2f71
 ---
 
 ## Zwei Wege hinein
@@ -108,7 +108,7 @@ Jedes Mitglied kann Personen einladen, es sei denn, die Community hat festgelegt
 - Wenn du möchtest, schreibe auf, für wen die Einladung bestimmt ist, nur für deine eigenen Notizen.
 - Tippe auf **Ticket erstellen**. Ohne Verbindung lautet die Schaltfläche **Offline-Ticket erstellen**, und das funktioniert genauso.
 - Zeige den QR-Code vor oder tippe auf **Einladung teilen**, um den Link und den Code zu senden.
-- In der Web-App öffne **Personen**, dann **Einladungen**, und tippe auf **Neue Einladung erstellen**. Wähle dann **Kopieren** oder **Teilen**.
+- In der Web-App öffne **Chat**, dann **Personen**, dann **Einladungen**, und tippe auf **Neue Einladung erstellen**. Wähle dann **Kopieren** oder **Teilen**.
 - Einladungen, die noch niemand verwendet hat, sind unter **AUSSTEHEND** aufgeführt, jeweils mit **Teilen**, um sie erneut zu senden.
 - Du kannst 20 Einladungen pro Tag erstellen und 50 haben, die noch niemand verwendet hat. Für Eigentümer und Admins gilt für beide Zahlen stattdessen das **Owner and admin limit** der Eigentümer (100, sofern kein Eigentümer es ändert). Eine ungenutzte Einladung wird nach ihren 30 Tagen gelöscht und verschwindet aus **Ausstehend**.
 

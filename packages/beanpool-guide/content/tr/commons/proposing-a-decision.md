@@ -3,13 +3,13 @@ slug: proposing-a-decision
 title: Bir Karar önerme
 summary: Topluluktan bağlayıcı bir karar almasını isteyin.
 related: decisions, rules, polls, enterprises
-source-hash: 1415ed4b1b50784e
+source-hash: 1588570bbda816b3
 ---
 
 ## Başlamadan önce
 
 - Bir Karar, topluluğunuzun sunucusunun yürütebileceği bir şey içindir: bir üyeyi askıya alma veya geri kabul etme, birinin kredisini dondurma veya çözme ya da Ortak Alandan fasulye ödeme. Başka herhangi bir şey için bunun yerine bir Anket başlatın.
-- Bir üyeyi çıkarmayı kimse önermez. O oylama yalnızca bir yönetici birini askıya aldığında açılır ve ardından topluluk karar verir. Bunu istemek için o kişiyi bildirin ("Sorun bildirme" bölümüne bakın).
+- Bir üyeyi çıkarmayı kimse önermez. O oylama yalnızca bir yönetici birini askıya aldığında açılır ve ardından topluluk karar verir. Bunu istemek için o kişiyi profilinden bildirin ("Sorun bildirme" bölümüne bakın).
 - Bir Karar, topluluğunuzun sunucusunun bir sahibini veya yöneticisini çıkaramaz ya da askıya alamaz. "Kurallar ve karar alma süreci" bölümüne bakın.
 - Bir takası tamamladığınızda önerebilirsiniz. Topluluğunuzun yöneticileri her zaman önerebilir. Bir güven rozeti yeterli değildir.
 - Fasulyenin kapatıldığı bir toplulukta hiç kimse yeni bir takas tamamlayamaz; bu yüzden orada yöneticiler ve Fasulye kapatılmadan önce bir takas tamamlamış olan üyeler önerebilir.
@@ -35,7 +35,7 @@ Oylama hemen açılır ve 7 gün sürer.
 Bir girişime hibe veya bir zor durum hibesi, Ortak Alanın ödeyebileceğinden daha büyük olamaz. İsteyebileceğiniz en fazla miktar:
 
 - Ortak Alanın şu anda tuttuğu miktar,
-- artı son 30 gün içinde buraya gelen her bir fasulye: pazar ücreti, dolaşım ücreti ve ödenen diğer fasulyeler.
+- artı son 30 gün içinde buraya gelen her bir fasulye: pazar ücreti, aylık ücret ve ödenen diğer fasulyeler.
 
 Bu 30 gün içinde Ortak Alandan ödenen fasulyeler düşülmez. Daha fazlasını isterseniz uygulama kimse oy vermeden önce hayır der ve şu anda en fazla ne kadar isteyebileceğinizi söyler. Ortak Alana fasulye geldikçe bu miktar artar.
 
@@ -47,7 +47,7 @@ Bu, kuyruğun serbest kalmasını sağlar. Ortak Alanda eksik varken bir hibe ka
 - **Burada takas yok** (telefonda): topluluğunuzda Fasulye kapalıdır, bu yüzden gereken takası tamamlayamazsınız. Topluluğun yöneticileri önerebilir.
 - **Sınıra Ulaşıldı** (telefonda): zaten açık bir Kararınız var. Kapanmasını bekleyin. Web uygulamasında bu durumda da düğme soluktur ve nedenini belirten bir satır bulunur.
 - **A community vote can't remove or suspend an owner or admin of this community's server:** seçtiğiniz kişi sunucuyu yönetmektedir. Bir sahip önce onun rolünü geri alabilir.
-- **Bir üyeyi çıkarma oylaması yalnızca bir yönetici onu duraklattığında açılır:** hiç kimse böyle bir oylama önermez. Bunun yerine üyeyi bildirin.
+- **Bir üyeyi çıkarma oylaması yalnızca bir yönetici onu duraklattığında açılır:** hiç kimse böyle bir oylama önermez. Bunun yerine üyeyi profilinden bildirin. Eski bir telefon uygulamasında bildirimi engelleme gönderir.
 - **This grant is bigger than the Commons could pay:** belirttiği miktardan fazlasını istemeyin veya daha fazla fasulye gelmesini bekleyin.
 - **Geçersiz Tutar** (web uygulamasında "Lütfen Fasulye cinsinden geçerli ve pozitif bir hibe miktarı girin."): kaç fasulye olduğunu doldurun.
 - **Hata:** açıklamanızın en az 10 karakter uzunluğunda olduğunu kontrol edin.

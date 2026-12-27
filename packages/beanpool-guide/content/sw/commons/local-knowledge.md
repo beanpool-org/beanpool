@@ -3,7 +3,7 @@ slug: local-knowledge
 title: Maarifa ya eneo
 summary: Jifunze, rafu ya jumuiya yako ya mambo yanayostahili kujulikana: kupata ukurasa, kupendekeza mmoja, kuuweka sahihi, na jinsi mmiliki au msimamizi anavyokagua kila mmoja.
 related: home, the-pulse, browsing-the-market, reporting, admins-ai-assistants, gifts
-source-hash: 2705787026927df5
+source-hash: b5e648807b8b0c63
 ---
 
 ## Ni nini
@@ -52,7 +52,7 @@ Mwanachama aliyeandika kurasa 3 ambazo sasa ziko kwenye Jifunze, na kila mmoja u
 
 ## Kumshukuru mwandishi
 
-Chini ya ukurasa ulioandikwa na mtu mwingine, gusa kitufe chenye jina lake, kama vile **🫘 Mshukuru Ada**. Kinafungua fomu ya kawaida ya Leja ya kutuma Maharagwe, mwandishi akiwa amechaguliwa na maelezo kama **Asante kwa “Basi la kwenda mjini”** yakiwa yamejazwa. Badilisha kiasi au maelezo, kisha uitume kama zawadi yoyote ya Maharagwe yako mwenyewe. Hakuna mtu mwingine anayelipa chochote. Kitufe huonekana tu pale jumuiya yako inapotumia Maharagwe, na si kwenye ukurasa uliokusanywa na msaidizi wa AI. Tazama "Kutuma zawadi".
+Chini ya ukurasa ulioandikwa na mtu mwingine, gusa kitufe chenye jina lake, kama vile **Mshukuru Ada**. Kinafungua fomu ya kawaida ya Leja ya kutuma Maharagwe, mwandishi akiwa amechaguliwa na maelezo kama **Asante kwa “Basi la kwenda mjini”** yakiwa yamejazwa. Badilisha kiasi au maelezo, kisha uitume kama zawadi yoyote ya Maharagwe yako mwenyewe. Hakuna mtu mwingine anayelipa chochote. Kitufe huonekana tu pale jumuiya yako inapotumia Maharagwe, na si kwenye ukurasa uliokusanywa na msaidizi wa AI. Tazama "Kutuma zawadi".
 
 ## Kupendekeza ukurasa
 

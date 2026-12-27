@@ -4,7 +4,7 @@ title: Der Puls
 summary: Was Nachbarn anderswo erstellen und teilen, gesammelt in einem Feed.
 related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Beiträge, die Nachbarn erstellt oder geteilt haben, in einem Feed. Tippe darauf zum Öffnen.
-source-hash: cc47452d4994c32f
+source-hash: e1f03770457af4c5
 ---
 
 ## Was es ist
@@ -43,6 +43,6 @@ Du kannst den Beitrag einer anderen Person nicht nur für dich allein ausblenden
 
 ## Eigene Inhalte hinzufügen
 
-Tippe unten rechts auf **Zu Pulse hinzufügen**. Wenn der Puls leer ist, sitzt der Button stattdessen in der Mitte der Seite. Um einen Beitrag zu teilen, füge zuerst den Kanal hinzu, auf dem er liegt: Tippe oben auf **Deine Kanäle**. Siehe „Eigene Kanäle teilen“.
+Tippe unten rechts auf **Zu Pulse hinzufügen**. Auf einem kleinen Smartphone ist die Schaltfläche ein rundes **+**. Wenn der Puls leer ist, sitzt der Button stattdessen in der Mitte der Seite. Um einen Beitrag zu teilen, füge zuerst den Kanal hinzu, auf dem er liegt: Tippe oben auf **Deine Kanäle**. Siehe „Eigene Kanäle teilen“.
 
 Auf der globalen Community verlangt der Puls noch nichts von dir: Es gibt dort kein **Zu Pulse hinzufügen**, und die Web-App schlägt keine Beiträge zum Teilen vor. Das wartet, bis das Hinzufügen dort Regeln für neue Mitglieder hat. **Deine Kanäle** funktioniert dort wie in jeder Community: Füge einen Kanal hinzu, seine Beiträge kommen trotzdem an, und du kannst von dort einen Beitrag teilen.

@@ -3,7 +3,7 @@ slug: communities
 title: 加入多个社区
 summary: 用一个账户加入多个社区、在它们之间切换、跟随你的社区迁移到新地址，以及查看全球社区向你展示的内容。
 related: joining, finding-a-community, your-area, leaving-or-deleting, your-12-words, faq, the-top-bar, notifications
-source-hash: bd64e66d11c821a8
+source-hash: 3f9d22bbaf26b5ac
 ---
 
 ## 一个账户，多个社区
@@ -103,7 +103,7 @@ source-hash: bd64e66d11c821a8
 
 这两种操作都不会删除你在该社区中的账户，你的其他社区也不受影响。
 
-若要删除你在某个社区中的账户，请打开该社区并在“设置”中使用**永久删除账户**。手机会继续为你的其他社区保留密钥。参见“离开或注销账户”。
+若要删除你在某个社区中的账户，请打开该社区并在“设置”中使用**Delete my account**（删除我的账户）。手机会继续为你的其他社区保留密钥。参见“离开或注销账户”。
 
 ## 以访客身份浏览
 

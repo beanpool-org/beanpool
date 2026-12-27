@@ -4,7 +4,7 @@ title: Inicio
 summary: Qué es Inicio, qué tarjetas muestra en el teléfono y la app web, cómo agregarlas, moverlas o quitarlas, elegir tus intereses y la privacidad al cerrar sesión.
 related: the-top-bar, browsing-the-market, your-profile, finding-a-community, beans-and-the-global-community
 help: Este es tu Inicio: unas tarjetas con lo que te necesita y lo que hay cerca. Agrega una tarjeta al pie, o mantén pulsada una tarjeta para ordenarlas.
-source-hash: d9a071406c49491b
+source-hash: 42e8c1653fefc5f6
 ---
 
 ## Qué es Inicio
@@ -154,7 +154,7 @@ En el sitio web de la comunidad global, antes de unirte o iniciar sesión, un vi
 
 ## Privacidad y cerrar sesión
 
-- Cuando cierras sesión en un dispositivo (en la app web, **Cerrar sesión (solo en este dispositivo)**, también etiquetado como **Eliminar solo de este dispositivo**), las copias de tu Inicio que ese dispositivo conservaba se eliminan de él: su última respuesta, tu diseño y tus estrellas. En la app web, **Force Clear & Re-Sync** y eliminar tu cuenta borran las mismas copias.
+- Cuando cierras sesión en un teléfono o un navegador (**Sign out of this phone** o **Sign out of this browser**, en Ajustes), las copias de tu Inicio que conservaba se eliminan de él: su última respuesta, tu diseño y tus estrellas. En la app web, **Force Clear & Re-Sync** y eliminar tu cuenta borran las mismas copias.
 - Tu diseño y lo que marcaste con estrella también se guardan en tu cuenta en tu comunidad. Inicia sesión de nuevo, en este dispositivo o en otro, y los recuperas. Una cuenta diferente empieza con su propio diseño y sus propias estrellas.
 - En la app web, cerrar sesión en otra pestaña borra Inicio inmediatamente del navegador.
 - Si pones **Un chat** en Inicio, el servidor de tu comunidad guarda qué chats fijaste (tres como máximo), nunca lo que dicen. Ya sabe en qué chats estás. Un chat entre dos personas, o el chat de un grupo cifrado, llega todavía cifrado, y solo tu teléfono o navegador lo abre. El chat de un evento o de un emprendimiento, o el chat de un grupo en un servidor que todavía no puede cifrar chats de grupo, lo puede leer el servidor, como en **Chat**. La copia de Inicio que guarda un dispositivo conserva cifrados los que están cifrados, nunca abiertos.

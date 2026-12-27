@@ -4,7 +4,7 @@ title: Mwenendo
 summary: Kile ambacho majirani wako hutengeneza na kushiriki kwingine, katika mlisho mmoja.
 related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Viungo ambavyo majirani wametengeneza au kushiriki, katika mlisho mmoja. Gusa kimoja kufungua.
-source-hash: cc47452d4994c32f
+source-hash: e1f03770457af4c5
 ---
 
 ## Ni nini
@@ -43,6 +43,6 @@ Huwezi kuficha chapisho la mtu mwingine kwa ajili yako mwenyewe tu.
 
 ## Kuongeza yako mwenyewe
 
-Gusa **Ongeza kwenye Mwenendo** chini kulia. Mwenendo ukiwa tupu, kitufe kiko katikati ya ukurasa badala yake. Ili kushiriki chapisho, ongeza kwanza njia ambayo chapisho hilo liko: gusa **Njia zako** juu. Tazama "Kushiriki chaneli zako".
+Gusa **Ongeza kwenye Mwenendo** chini kulia. Kwenye simu ndogo kitufe ni **+** ya duara. Mwenendo ukiwa tupu, kitufe kiko katikati ya ukurasa badala yake. Ili kushiriki chapisho, ongeza kwanza njia ambayo chapisho hilo liko: gusa **Njia zako** juu. Tazama "Kushiriki chaneli zako".
 
 Kwenye jumuiya ya kimataifa, Mwenendo bado haukuombi chochote: hakuna **Ongeza kwenye Mwenendo**, na programu ya wavuti haipendekezi machapisho ya kushiriki. Hilo litasubiri hadi kuongeza huko kuwe na kanuni kwa wanachama wapya. **Njia zako** hufanya kazi huko kama kwenye jumuiya yoyote: ongeza njia na machapisho yake bado yanaingia, na unaweza kushiriki chapisho kutoka huko.

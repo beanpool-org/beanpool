@@ -3,7 +3,7 @@ slug: credit-line
 title: Hạn mức tín dụng
 summary: Mức âm tối đa bạn có thể chi tiêu và cách hạn mức này tăng lên.
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: a5f90f2afc41fcef
+source-hash: 5220e31b412ada33
 ---
 
 ## Hạn mức tín dụng là gì
@@ -17,11 +17,13 @@ Trên **Sổ cái**, ở đầu trang, một thẻ hiển thị **Số dư của
 - chấm là vị trí số dư của bạn hiện tại;
 - **0**, ở giữa, là **cân bằng**: bạn đã cho đi bằng số bạn đã nhận;
 - đầu bên trái là **hạn mức của bạn**: mức thấp nhất số dư của bạn có thể xuống;
-- **+200** là nơi **bắt đầu tính phí**: nếu bạn giữ hơn 200 Đậu, một khoản phí hằng tháng nhỏ sẽ bắt đầu tính trên phần vượt quá (xem "Phí lưu thông");
+- **+200** là nơi **bắt đầu tính phí**: nếu bạn giữ hơn 200 Đậu, một khoản phí hằng tháng nhỏ sẽ bắt đầu tính trên phần vượt quá (xem "Phí hằng tháng");
 - dải mỏng bên dưới nửa trái là thứ tạo nên hạn mức tín dụng của bạn: khối đặc là tín dụng bạn kiếm được qua giao dịch, khối viền là tín dụng có người đứng ra bảo lãnh cho bạn;
 - phần có sọc là phần tạm đóng: các Lời đề nghị đang đăng của bạn sẽ mở nó.
 
 Trước khi bạn có hạn mức tín dụng, nửa bên trái có sọc và ghi **chưa có tín dụng**.
+
+Nếu quản trị viên đã đóng băng hạn mức tín dụng của bạn, ở đây không có thanh và không có gì để nhấn. Thay vào đó, một thẻ ghi **Hạn mức tín dụng của bạn đã bị đóng băng**.
 
 Trong **Ví**, bên dưới các tab, hai câu cho biết tổng số, ví dụ "Bạn nợ 50 Đậu" và "Bạn có thể chi thêm 450 trong hạn mức tín dụng 500." Bên dưới đó, và dưới ghi chú nếu có, một dòng nêu tên các phần, và luôn là toàn bộ hạn mức, ví dụ "Hạn mức tín dụng 500: ■ Kiếm được qua giao dịch 0 cho đến nay · □ @Jane đã bảo lãnh 500".
 

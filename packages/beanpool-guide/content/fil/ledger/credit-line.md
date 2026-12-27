@@ -3,7 +3,7 @@ slug: credit-line
 title: Iyong credit line
 summary: Kung gaano kababa sa zero ang puwede mong abutin, at paano ito lumalago.
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: a5f90f2afc41fcef
+source-hash: 5220e31b412ada33
 ---
 
 ## Ano ito
@@ -17,11 +17,13 @@ Sa **Talaan**, sa itaas, may card na nagpapakita ng **Balanse mo** bilang bar na
 - ang tuldok ay kung nasaan ang iyong balanse ngayon;
 - ang **0**, sa gitna, ay **patas**: nagbigay ka ng kasing dami ng natanggap mo;
 - ang kaliwang dulo ay **iyong limitasyon**: ang pinakamababang maaabot ng balanse mo;
-- ang **+200** ay kung saan **simula ng bayad**: kapag humawak ka ng higit sa 200 munggo, may maliit na buwanang bayad na magsisimula sa bahaging lampas dito (tingnan ang "Ang circulation fee");
+- ang **+200** ay kung saan **simula ng bayad**: kapag humawak ka ng higit sa 200 munggo, may maliit na buwanang bayad na magsisimula sa bahaging lampas dito (tingnan ang "Ang buwanang bayad");
 - ang manipis na strip sa ilalim ng kaliwang kalahati ay kung ano ang bumubuo sa iyong credit line: ang solid na bloke ay credit na kinita mo sa pakikipagkalakalan, ang bloke na may balangkas lang ay credit na may sumasagot para sa iyo;
 - ang may guhit na bahagi ay sarado muna: binubuksan ito ng mga live mong Alok.
 
 Bago ka magkaroon ng credit line, may guhit ang kaliwang kalahati at sinasabi nitong **wala pang credit**.
+
+Kung na-freeze ng isang admin ang iyong credit line, walang bar at walang mata-tap dito. Sa halip, may card na nagsasabing **Naka-freeze ang iyong credit line**.
 
 Sa **Wallet**, sa ilalim ng mga tab, dalawang pangungusap ang nagbibigay ng mga kabuuan, halimbawa "May utang kang 50 munggo" at "Makakagastos ka pa ng 450 sa iyong 500 na credit line." Sa ilalim nito, at ng anumang tala, may isang linyang nagpapangalan sa mga bahagi, at palaging ang buong linya, halimbawa "Credit line 500: ■ Kinita sa kalakalan 0 sa ngayon · □ Nagpatunay si @Jane ng 500".
 

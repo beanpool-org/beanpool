@@ -3,16 +3,17 @@ slug: reporting
 title: Reportar un problema
 summary: Avisa a los moderadores de tu comunidad sobre una publicación, evento, publicación del Pulso, proyecto, emprendimiento, un mensaje de un chat o una publicación del foro.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 77e1731812e4509a
+source-hash: 6a5efc2c890b213f
 ---
 
 ## Qué puedes reportar
 
+- **Una persona:** abre su perfil, toca **⋯** (**Más opciones**) y luego **Reportar** y su nombre. Marca **Also block** si también quieres eso. Una app de teléfono antigua no tiene este reporte: bloquear a la persona allí envía uno. Consulta "Bloquear a alguien".
 - **Una publicación en el Mercado:** ábrela y toca **Reportar publicación** (en la aplicación web, **Reportar**).
 - **Un evento:** ábrelo y toca **Reportar evento**.
 - **Una publicación de Pulso:** toca la bandera en ella.
 - **Un proyecto o un emprendimiento:** ábrelo y toca **Reportar proyecto** o **Reportar emprendimiento** en la parte inferior.
-- **Un mensaje en un chat:** en el chat de un grupo o en un chat con una persona, en el teléfono, toca el mensaje y luego la bandera (**Denunciar mensaje**). En la aplicación web, toca **Reportar** debajo de él. Puedes reportar el mensaje de cualquier persona, menos los tuyos.
+- **Un mensaje en un chat:** en el chat de un grupo o en un chat con una persona, en el teléfono, toca el mensaje y luego **Reportar** en el menú que se abre. En la aplicación web, toca **Reportar** debajo de él. Puedes reportar el mensaje de cualquier persona, menos los tuyos.
 - **Una publicación en el foro:** toca **⋯** en ella y luego **Reportar**. Consulta "El foro".
 - **Una solicitud de mensaje:** toca **Reportar** en la solicitud. Esto también bloquea a la persona que la envió. Si esa persona eliminó el mensaje, o tu comunidad no lo acepta, tu reporte sobre ella se envía sin su texto. Igualmente queda bloqueada.
 
@@ -30,9 +31,7 @@ Un chat con una persona también está cifrado de extremo a extremo, pero no tie
 
 Un mensaje de voz se reporta como cualquier otro mensaje. Los moderadores de tu comunidad todavía no pueden reproducir en Ajustes un mensaje de voz reportado: ven que se reportó, quién lo envió y tu motivo. Consulta "Mensajes de voz".
 
-Para reportar a una persona en la app del teléfono, en lugar de un mensaje, bloquéala: bloquear también envía un reporte a los moderadores de tu comunidad. Consulta "Bloquear a alguien".
-
-En la aplicación web, un chat con una persona tiene un botón de reporte en la parte superior: una bandera, con la palabra **Reportar** en una pantalla ancha. El perfil de un miembro en la aplicación web también tiene uno: la bandera en la parte superior o **Reportar miembro** más abajo. Ambos utilizan los mismos motivos.
+En la aplicación web, un chat con una persona tiene un botón de reporte en la parte superior: una bandera, con la palabra **Reportar** en una pantalla ancha. El perfil de un miembro tiene **Reportar** bajo **⋯**, igual que en el teléfono. Ambos utilizan los mismos motivos.
 
 ## Qué ocurre después
 

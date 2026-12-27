@@ -4,16 +4,16 @@ title: Kuzuia mtu
 summary: Ficha matangazo na ujumbe wa mtu usikuonekanie, na ubadilishe baadaye.
 related: reporting, messages, privacy, getting-help
 help: Watu uliowazuia. Matangazo na ujumbe wao vimefichwa kwako; ondoa kizuizi cha mtu hapa.
-source-hash: d1dac7cc33d37214
+source-hash: 4ba520b93dec17a1
 ---
 
 ## Kuzuia
 
-- Kwenye wasifu wake: gusa **Zuia**, au **Zuia** na jina lake chini zaidi.
-- Kwenye mojawapo ya machapisho yake (programu ya simu): gusa **Mzuie Mtumiaji**. Chapisho kwenye programu ya wavuti halina kitufe cha kuzuia.
-- Kutoka kwenye gumzo: gusa jina lake juu ili kufungua wasifu wake (ukurasa wa shirika kwa shirika), kwenye simu na kwenye wavuti, kisha **Zuia**. Kwenye programu ya wavuti, gumzo na mtu mmoja pia lina **Zuia** juu kabisa.
+- Kwenye wasifu wake: gusa **⋯** (**Chaguo zaidi**), kisha **Zuia** na jina lake. Katika programu ya simu ya zamani, gusa **Zuia**, au **Zuia** na jina lake chini zaidi.
+- Kwenye mojawapo ya machapisho au matukio yake: gusa **Zuia** na jina lake chini kabisa. Programu ya simu ya zamani ina **Mzuie Mtumiaji** kwenye chapisho, na haina kuzuia kwenye tukio.
+- Kutoka kwenye gumzo: gusa jina lake juu ili kufungua wasifu wake (ukurasa wa shirika kwa shirika), kwenye simu na kwenye wavuti, na umzuie huko. Kwenye programu ya wavuti, gumzo na mtu mmoja pia lina **Zuia** juu kabisa.
 
-Kwenye programu ya simu, thibitisha kwa **Mzuie Mtumiaji** (**Zuia** kwenye ukurasa wa shirika). Kwenye programu ya wavuti, kivinjari chako kinakuomba uthibitishe: gusa **Sawa**.
+Kisanduku kinakuomba uthibitishe: gusa **Zuia**. Kina alama ya tiki, **Also report** (jina) **to the moderators**, ambayo imezimwa hadi uiguse. Alama ikiwa imewekwa, chagua sababu, na kitufe kinasoma **Block and report**. Katika programu ya simu ya zamani, thibitisha kwa **Mzuie Mtumiaji** (**Zuia** kwenye ukurasa wa shirika).
 
 ## Kile inachofanya
 
@@ -22,7 +22,7 @@ Kwenye programu ya simu, thibitisha kwa **Mzuie Mtumiaji** (**Zuia** kwenye ukur
 - Wanatoweka kutoka kwenye soga zako na kutoka kwenye orodha ya Watu, na hamwezi kutumiana ujumbe. Kwenye programu ya simu, mtu uliyekuwa umemwongeza bado anaonekana kwenye kichupo chako cha **Marafiki**: tazama "Kile ambacho haifanyi" hapa chini. Programu ya wavuti huwaficha kutoka kwenye kila orodha.
 - Machapisho yao ya Mwenendo bado yanaonyeshwa. Kwenye simu, pini zao kwenye Ramani bado zinaonyeshwa pia. Ramani ya programu ya wavuti huzificha.
 - Kwenye Leja yako, Maharagwe kutoka kwao huonyesha "Maharagwe kutoka kwa mwanachama uliyemzuia" badala ya dokezo lolote walilotuma.
-- Ripoti huenda kwa wasimamizi wa jumuiya yako, ambao wanaweza kulichunguza jambo hilo.
+- Kuzuia hakumshutumu mtu yeyote: hakuna ripoti inayotumwa isipokuwa ukiomba. Programu ya simu ya zamani ni tofauti: kuzuia huko pia hutuma ripoti kwa wasimamizi wa jumuiya yako.
 
 ## Kile ambacho jumuiya yako inafanya kulihusu
 
@@ -58,6 +58,7 @@ Ikiwa seva ya jumuiya yako ni ya zamani mno kuweza kuweka vizuizi, kizuizi kilic
 - Katika programu ya simu, ukisakinisha upya programu au ukitumia simu nyingine, jumuiya yako bado huweka vizuizi vyako, kwa hivyo jumbe zao bado hazikufikii. Programu ya simu hairudishi orodha yako: wazuie tena huko ili kuficha machapisho yao.
 - Kwenye programu ya wavuti, jumuiya yako huweka vizuizi vyako pamoja na akaunti yako. Ingia kwenye kivinjari chochote na vinarudi. Kuondoka hakuachi chochote kuwahusu kwenye kompyuta hiyo. Tazama "Kutumia BeanPool kwenye kivinjari".
 - Watu wanaoendesha seva ya jumuiya yako wanaweza kuona uliyemzuia, katika programu yoyote kati ya hizo mbili, kama wanavyoweza kuona ripoti.
+- Wasimamizi wa jumuiya yako wanaona ni wanachama wangapi wamemzuia mtu, si ni akina nani. Wanachama kadhaa wanapomzuia mtu mmoja ndani ya mwezi, wamiliki na wasimamizi huambiwa idadi hiyo. Katika jumuiya ndogo ni rahisi kubahatisha kutoka kwa idadi.
 - Kizuizi kilichofanywa katika programu ya simu kinaonekana kwenye programu ya wavuti pia. Kizuizi kilichofanywa katika programu ya wavuti hakionekani katika programu ya simu, lakini jumuiya yako inakiweka, kwa hivyo jumbe zao hazikufikii kwenye programu yoyote kati ya hizo. Programu ya simu inakisoma pia: haionyeshi ombi lolote la ujumbe kutoka kwao, katika jumuiya yoyote kwenye simu, na kamwe haikubali ombi kama hilo kwa niaba yako.
 - Kizuizi kilichofanywa katika programu ya wavuti kinatumika katika jumuiya hiyo pekee. Ili kumzuia mtu katika jumuiya zako zote, mzuie katika programu ya simu.
 - Ukimwondolea kizuizi katika programu ya wavuti mtu uliyemzuia katika programu ya simu, mwondolee kizuizi katika programu ya simu pia. Simu huweka orodha yake yenyewe, na bado inamficha.

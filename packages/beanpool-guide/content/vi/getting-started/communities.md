@@ -3,7 +3,7 @@ slug: communities
 title: Nhiều hơn một cộng đồng
 summary: Thuộc về nhiều cộng đồng với một tài khoản, chuyển đổi qua lại, theo dõi cộng đồng đến địa chỉ mới và xem những gì cộng đồng toàn cầu hiển thị.
 related: joining, finding-a-community, your-area, leaving-or-deleting, your-12-words, faq, the-top-bar, notifications
-source-hash: bd64e66d11c821a8
+source-hash: 3f9d22bbaf26b5ac
 ---
 
 ## Một tài khoản, nhiều cộng đồng
@@ -103,7 +103,7 @@ Một cộng đồng có thể trả lời ở nhiều hơn một địa chỉ, 
 
 Cả hai thao tác đều không xóa tài khoản của bạn ở đó, và các cộng đồng khác của bạn không bị ảnh hưởng.
 
-Để xóa tài khoản của bạn trong một cộng đồng, hãy mở cộng đồng đó và dùng **Xóa tài khoản vĩnh viễn** trong Cài đặt. Điện thoại vẫn giữ chiếc khóa của bạn cho các cộng đồng khác. Xem "Rời khỏi hoặc xóa tài khoản".
+Để xóa tài khoản của bạn trong một cộng đồng, hãy mở cộng đồng đó và dùng **Delete my account** trong Cài đặt. Điện thoại vẫn giữ chiếc khóa của bạn cho các cộng đồng khác. Xem "Rời khỏi hoặc xóa tài khoản".
 
 ## Ghé thăm với tư cách khách
 

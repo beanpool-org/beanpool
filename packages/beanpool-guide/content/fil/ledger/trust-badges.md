@@ -3,7 +3,7 @@ slug: trust-badges
 title: Mga trust badge
 summary: Baguhan, Residente, Pangasiwa at Pinuno. Ano ang kahulugan ng mga ito, at bakit wala itong ina-unlock.
 related: credit-line, trading-partner-limit, your-profile, how-it-works
-source-hash: 02666fe9d2a39450
+source-hash: adb2e88c9f9a3f59
 ---
 
 ## Kung ano ang mga ito
@@ -31,7 +31,7 @@ Ang binabago ng iyong tiwala ay kung gaano kalalim ang maaabot ng iyong credit l
 - **Ang bumubuo sa trust points mo:** gaano karami ang ipinagpalit mo sa Merkado, sa ilang tao, at ang mga review sa iyo.
 - Sa mga post at profile, sa tabi ng pangalan ng bawat miyembro.
 
-Sa telepono, maipapakita ng filter na **Tiwala** ng Merkado ang mga post lamang mula sa mga miyembrong may partikular na badge o mas mataas, **Mga Baguhan** lamang, o **Tagapagtatag** na mga miyembro lamang, na hindi pa nakikipagkalakalan. Sa web app, ipinapakita ng **🌱 Mga bagong miyembro** ang mga post mula sa mga miyembrong hindi pa nakikipagkalakalan.
+Hindi nasasala ng mga badge ang Merkado. Sa telepono at sa web app, i-tap ang **Higit pa** at i-on ang **Mga bagong miyembro** para sa mga post mula sa mga miyembrong hindi pa nakikipagkalakalan.
 
 ## Mga admin at mga badge
 

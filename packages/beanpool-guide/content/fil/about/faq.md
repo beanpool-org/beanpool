@@ -3,7 +3,7 @@ slug: faq
 title: Mga tanong
 summary: Maikling sagot sa mga tanong na pinakamadalas itanong ng mga miyembro.
 related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
-source-hash: 6a368d5a9317d6a0
+source-hash: 7b234582d6adc1f1
 ---
 
 ## Sino ang nagpapatakbo ng aking komunidad?
@@ -12,7 +12,7 @@ Ang iyong komunidad ang nagpapatakbo sa sarili nito. Ang server nito ay inaalaga
 
 ## Mayroon bang interes sa utang?
 
-Wala. Ang pagiging nasa ilalim ng zero ay walang bayad. Tanging ang mga munggo na hawak mo na lampas sa 200 ang nagbabayad ng maliit na circulation fee.
+Wala. Ang pagiging nasa ilalim ng zero ay walang bayad. Tanging ang mga munggo na hawak mo na lampas sa 200 ang nagbabayad ng maliit na buwanang bayad.
 
 ## Maaari ba akong bumili o magbenta ng munggo para sa pera?
 
@@ -82,4 +82,4 @@ Maaari mong burahin ang iyong account sa Mga Setting. Tapusin o kanselahin muna 
 
 ## May mali o maaaring gawing mas maayos. Kanino ko sasabihin?
 
-Para sa mga problema sa isang tao o isang kalakalan, makipag-usap sa mga admin ng iyong komunidad. Upang mag-ulat ng isang post, isang event o isang post sa Pulse, i-tap ang watawat nito na **🚩 I-report** (sa telepono, sinasabi ng button ng isang post ang **I-report ang Post**). Sa chat ng isang grupo, i-tap ang isang mensahe at pagkatapos ang watawat para i-report ito (sa web app, ang **Iulat** sa ilalim nito). Sa web app ang chat sa isang tao ay may button ding **Iulat**. Sinasabihan ang mga admin ng iyong komunidad. Piliin ang **Kaligtasan ng bata** kung maaaring nasa panganib ang isang bata. Tingnan ang "Pag-ulat ng problema". Para sa mga ideya tungkol sa app mismo, bisitahin ang beanpool.org.
+Para sa mga problema sa isang tao o isang kalakalan, makipag-usap sa mga admin ng iyong komunidad. Upang mag-ulat ng isang post, isang event o isang post sa Pulse, i-tap ang watawat nito na **🚩 I-report** (sa telepono, sinasabi ng button ng isang post ang **I-report ang Post**). Sa chat ng isang grupo, i-tap ang isang mensahe at pagkatapos ang **Iulat** para i-report ito (sa web app, ang **Iulat** sa ilalim nito). Sa web app ang chat sa isang tao ay may button ding **Iulat**. Sinasabihan ang mga admin ng iyong komunidad. Piliin ang **Kaligtasan ng bata** kung maaaring nasa panganib ang isang bata. Tingnan ang "Pag-ulat ng problema". Para sa mga ideya tungkol sa app mismo, bisitahin ang beanpool.org.

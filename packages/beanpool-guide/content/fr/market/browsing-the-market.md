@@ -4,7 +4,7 @@ title: Explorer le Marché
 summary: Trouver des Offres et Demandes grâce à la recherche, aux filtres et à la distance.
 related: home, posting, a-deal-step-by-step, near-you, trust-badges, beans-and-the-global-community
 help: Offres et Demandes des personnes près de chez vous. Cherchez, filtrez par catégorie ou distance, ou touchez + PUBLIER pour créer la vôtre.
-source-hash: de9d50b34370980b
+source-hash: 63686394e17ff34a
 ---
 
 ## L'onglet Marché
@@ -18,7 +18,7 @@ Touchez **Marché** dans la barre des onglets. Vous voyez ce que les membres de 
 - **Une ligne montre où vous en étiez.** **Nouveau depuis votre dernière visite** se place au-dessus de la première publication qui était déjà listée la dernière fois que vous avez quitté le Marché sur ce téléphone ou dans ce navigateur ; elle n'apparaît pas la première fois, quand rien n'est plus récent, ni pendant une recherche ou un filtre, et la grille du téléphone ne l'affiche pas.
 - **Une publication épinglée par un propriétaire** reste tout en haut, sous **Épinglé**, quel que soit son âge.
 
-Dans les vues en liste et compacte, vous voyez les titres des jours. La grille montre le même ordre sans eux. Sur le téléphone, le Marché s'ouvre en liste ; dans l'application web, sous forme de cartes. **Pour vous** conserve son propre ordre. Sous **Événements**, le plus proche dans le temps vient en premier, avec **Aujourd'hui**, **Ce week-end** et **7 prochains jours**. Une recherche montre les publications qui correspondent le mieux à vos mots. Sur le téléphone, tirez la liste vers le bas pour l'actualiser.
+Dans les vues en liste et compacte, vous voyez les titres des jours. La grille montre le même ordre sans eux. Le Marché s'ouvre en liste sur le téléphone, et dans l'application web sur une petite fenêtre ; sur une fenêtre plus large, l'application web l'ouvre sous forme de cartes. Une fois que vous choisissez un autre affichage, il reste. **Pour vous** conserve son propre ordre. Sous **Événements**, le plus proche dans le temps vient en premier, avec **Aujourd'hui**, **Ce week-end** et **7 prochains jours**. Une recherche montre les publications qui correspondent le mieux à vos mots. Sur le téléphone, tirez la liste vers le bas pour l'actualiser.
 
 Sur la communauté globale, le Marché montre les plus récentes à moins de 250 km de votre zone (le lieu approximatif que vous indiquez à la communauté en la rejoignant, ou dans les **Paramètres**), chaque publication indiquant à quelle distance elle se trouve. Une ligne au-dessus de la liste le précise : **Le plus récent dans un rayon de 250 km autour de votre zone.** C'est pareil sur le téléphone et dans l'application web, et sur le téléphone, il n'est pas nécessaire d'autoriser l'application à utiliser votre position. Avec une **Distance**, les deux applications montrent les plus récentes dans ce rayon. Dans l'application web, la ligne indique alors **Le plus récent dans un rayon de 5 km autour du lieu choisi.**, et chaque publication indique à quelle distance elle se trouve. Dans l'application web, près de votre zone, la ligne propose **Afficher partout** pour voir les plus récentes de partout. Avec une **Distance**, ouvrez **Distance** et touchez **Réinitialiser** pour revenir à votre zone, puis touchez **Afficher partout**. Quand moins de 8 publications sont près de vous, les plus récentes d'ailleurs apparaissent en dessous, sous **Les plus récents d'ailleurs**, sur le téléphone comme dans l'application web. Elles n'apparaissent pas quand vous avez choisi une **Distance**, saisi une recherche ou que vous consultez **Événements**. Voir « Trouver près de chez vous ».
 
@@ -44,16 +44,33 @@ La rangée de boutons sous la recherche permet de choisir ce que vous voyez :
 
 La deuxième rangée permet d'affiner. Sur le téléphone :
 
-- **Toutes les catégories :** choisissez une catégorie, comme Alimentation, Outils ou Jardin.
+- **Catégorie :** choisissez une catégorie, comme Alimentation, Outils ou Jardin.
 - **Distance :** uniquement les publications situées dans un certain rayon autour d'un point. Voir « Trouver près de chez vous ».
-- **Confiance :** uniquement les publications des membres qui n'ont pas encore échangé (**Fondateurs**), des **Arrivants**, ou des membres ayant au moins un certain badge de mérite.
+- **Plus :** le reste des filtres.
+
+Quand certains filtres sous **Plus** sont actifs, le bouton indique combien, comme **Plus · 2**. **Plus** contient :
+
 - **Haricots uniquement :** masque les publications qui demandent aussi un peu d'argent liquide.
+- **Nouveaux membres :** uniquement les publications des membres qui n'ont pas encore échangé.
+- **Everyone and my groups**, ou l’un de vos groupes, si vous en faites partie.
+- **Guide des prix :** ce que coûtent habituellement les choses ici.
 
-Dans l'application web, les boutons sont **Catégorie**, **Distance**, **🌱 Nouveaux membres** (membres qui n'ont pas encore échangé) et **🫘 Haricots uniquement**. Il n'y a pas de filtre Confiance.
+Sous **Sondages**, la deuxième rangée est **Distance** et **Plus**. Sous **Événements**, ce sont les boutons de date et le calendrier, avec **Plus** si vous appartenez à un groupe.
 
-Si vous appartenez à des groupes, une rangée de boutons de groupes apparaît également. **Tous les groupes et public** affiche tout ; le bouton d'un groupe n'affiche que les publications destinées à ce groupe. Dans l'application web, les groupes se trouvent dans un menu déroulant plutôt que dans une rangée.
+La communauté globale n'a pas de haricots, elle n'a donc ni **Nouveaux membres**, ni **Haricots uniquement**, ni **Guide des prix**, sur le téléphone comme dans l'application web. Sur le téléphone, **Plus** n'y contient que vos groupes, et n'apparaît que si vous en faites partie.
 
-Sur le téléphone, si rien ne correspond, touchez **Effacer tous les filtres**. Dans l'application web, une liste vide indique **Aucune annonce trouvée**, et il n'y a pas de bouton de ce type.
+Le téléphone se souvient de votre distance, de **Haricots uniquement** et de l’apparence de la liste. Quand un filtre est actif, **Filters on** et **Effacer** s’affichent au-dessus de la première publication.
+
+Dans l'application web, la deuxième rangée contient **Catégorie**, **Distance** et **Plus**. **Catégorie** ouvre les images sous la rangée : touchez-en une, ou **Tout** pour toutes les catégories. **Plus** contient le reste, et chaque choix s'applique aussitôt :
+
+- **Haricots uniquement :** masque les annonces qui demandent aussi de l'argent liquide.
+- **Nouveaux membres :** uniquement les publications des personnes qui attendent encore leur premier échange.
+- **Everyone and my groups**, si vous appartenez à un groupe : touchez-le pour choisir un groupe.
+- **Guide des prix :** ce que coûtent habituellement les choses.
+
+Il n'y a pas de filtre Confiance dans l'application web. Un **›** au bout d'une rangée signifie qu'il y a plus : faites glisser la rangée sur le côté.
+
+Sur le téléphone, si rien ne correspond, touchez **Effacer tous les filtres**. Dans l'application web, une liste vide indique **Aucune annonce trouvée**, avec **Effacer les filtres** en dessous. Quand une catégorie, une distance ou un élément de **Plus** est actif et qu'il y a des publications à voir, l'application web indique **Filters on** au-dessus de la première : touchez **Effacer** à côté pour les désactiver.
 
 Sur le téléphone, après avoir fait défiler la page alors qu'une recherche ou un filtre est actif, une petite pastille en haut rappelle de quoi il s'agit. Touchez la pastille pour le modifier. Touchez **✕** dessus pour effacer la recherche et tous les filtres.
 
@@ -77,11 +94,11 @@ Touchez une annonce pour l'ouvrir. Il n'y a pas de bouton VOIR séparé : touche
 - **Message** et son nom : posez une question avant de vous engager.
 - Touchez son nom pour consulter son profil, ses évaluations et sa confiance.
 - **Signaler l'annonce** s'il s'agit d'une escroquerie, d'un contenu injurieux, trompeur ou mettant un enfant en danger (**Protection de l'enfance**).
-- **Bloquer l'utilisateur** pour masquer ses publications et ses messages sur votre téléphone. Cela en informe également vos administrateurs. Voir « Bloquer quelqu'un ».
+- **Bloquer** suivi de son nom, pour masquer ses publications et ses messages. Cela n'envoie aucun signalement, sauf si vous cochez la case prévue. Une ancienne application mobile dit **Bloquer l'utilisateur**, et cela informe aussi vos administrateurs. Voir « Bloquer quelqu'un ».
 - Votre accord sur cette annonce, si vous en avez un : ce qui est retenu, à qui c'est le tour, et les boutons correspondants, à la place de **Accepter l'Offre** ou **Je peux m'en charger**. Sur votre propre annonce, chaque accord en cours sur celle-ci. Voir « Un accord pas à pas ».
 - **Pris par quelqu'un d'autre pour le moment.** si quelqu'un d'autre l'a acceptée et qu'elle ne fait pas partie de celles qui restent ouvertes.
 
-Dans l'application web, les boutons sur une annonce sont **💬 Message** et **🚩 Signaler**. Le blocage d'une personne se fait depuis son profil.
+Dans l'application web, les boutons sur une annonce sont **💬 Message** et **🚩 Signaler**, avec **Bloquer** et son nom à côté.
 
 Sur la communauté globale, une annonce ne comporte aucun prix en haricots : elle indique ce que la personne souhaiterait en échange. À la place du prix, il est écrit « 🏘️ Dans une communauté locale, c'est un prix en haricots › ». Au lieu du bouton pour la demander, l'annonce affiche **Demande · Haricots retenus en sécurité 🏘️** : touchez-le pour découvrir comment fonctionne un accord dans une communauté locale. Envoyer un message à la personne fonctionne comme partout ailleurs. Voir « Haricots et communauté globale ».
 

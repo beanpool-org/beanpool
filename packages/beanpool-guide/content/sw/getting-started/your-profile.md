@@ -3,7 +3,7 @@ slug: your-profile
 title: Wasifu wako
 summary: Jina lako, picha, maelezo machache kukuhusu, na nani anayeweza kuona mawasiliano yako.
 related: privacy, trust-badges, joining, people
-source-hash: 6b9c624f3bd6e64f
+source-hash: f5f3066a28166444
 ---
 
 ## Badilisha jina lako, picha au wasifu
@@ -20,7 +20,7 @@ Kwenye programu ya wavuti, gusa **Hariri Wasifu**, badilisha picha kwa **Kamera*
 
 Kwenye simu, kadi yako huonyesha jina lako katika jumuiya inayotumika, kama vile "Jina lako katika Sydney". Vuta chini ili kuonyesha upya wasifu wako kutoka kwa jumuiya ikiwa jina lako lilibadilishwa kwenye kifaa kingine.
 
-Unaweza pia kugusa **Tekeleza Upya Mipangilio** katika Mipangilio. Inakuongoza tena kupitia jina na picha yako, takriban mahali ulipo (kwenye jumuiya ya kimataifa, katika programu ya simu), na ziara fupi ya jinsi BeanPool inavyofanya kazi. Kwenye kivinjari cha wavuti, weka eneo lako katika **Mipangilio**, chini ya **Eneo lako**.
+Unaweza pia kugusa **Tekeleza Upya Mipangilio** katika Mipangilio. Inakuongoza tena kupitia jina na picha yako, na, kwenye jumuiya ya kimataifa katika programu ya simu, takriban mahali ulipo. Kwenye kivinjari cha wavuti, weka eneo lako katika **Mipangilio**, chini ya **Eneo lako**.
 
 ## Kabla hujachapisha
 

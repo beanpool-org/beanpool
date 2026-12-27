@@ -67,7 +67,7 @@
       },
       "summary": {
         "text": "Decisões e votação, os feijões compartilhados, seus grupos, empreendimentos e custódios, e o Conhecimento local em Aprender. As enquetes e eventos também ficam aqui; você os encontra no Mercado.",
-        "sourceHash": "a3c8efef442da129"
+        "sourceHash": "4c18123741017999"
       }
     },
     "ledger": {
@@ -76,8 +76,8 @@
         "sourceHash": "ee69eb4afc76aae0"
       },
       "summary": {
-        "text": "Seu saldo, linha de crédito, crédito que deram a você, presentes, emblemas de confiança, o limite por parceiro de trocas e a taxa de circulação.",
-        "sourceHash": "0679e50652aea260"
+        "text": "Seu saldo, linha de crédito, crédito que deram a você, presentes, emblemas de confiança, o limite por parceiro de trocas e a taxa mensal.",
+        "sourceHash": "b9d005994c3e407c"
       }
     },
     "settings": {
@@ -519,7 +519,7 @@
       },
       "summary": {
         "text": "Iniciativas conjuntas com feijões próprios: encontre uma, apoie ou crie a sua.",
-        "sourceHash": "8302886bb796749e"
+        "sourceHash": "93f5b276d29a9a3d"
       }
     },
     "keepers": {
@@ -539,7 +539,7 @@
       },
       "summary": {
         "text": "Os feijões compartilhados da sua comunidade: de onde vêm e como são usados.",
-        "sourceHash": "aaf9158560e5d6aa"
+        "sourceHash": "7617235a393ec01d"
       }
     },
     "your-balance": {
@@ -549,7 +549,7 @@
       },
       "summary": {
         "text": "Quantos feijões você tem, o que está retido, cada troca e presente, e quem pode ver seu saldo.",
-        "sourceHash": "f5611dc44bab8855"
+        "sourceHash": "a5d194bb67f8e628"
       },
       "help": {
         "text": "Seus Feijões: o que você tem, o que está retido em acordos e cada troca ou presente. Todo mundo começa do zero.",
@@ -573,7 +573,7 @@
       },
       "summary": {
         "text": "Envie feijões para alguém, sem nenhuma troca envolvida.",
-        "sourceHash": "7eaddf0c6cd54a04"
+        "sourceHash": "3264f9ef49e9b4d9"
       }
     },
     "trust-badges": {
@@ -598,12 +598,12 @@
     },
     "circulation-fee": {
       "title": {
-        "text": "Taxa de circulação",
-        "sourceHash": "e237d280aa62b186"
+        "text": "A taxa mensal",
+        "sourceHash": "878fd5ac843eb105"
       },
       "summary": {
         "text": "Pequena taxa mensal sobre saldos altos, para que os feijões continuem circulando. Os primeiros 200 são isentos.",
-        "sourceHash": "c9efbe6aa5cb9873"
+        "sourceHash": "edfe490a2e42a16a"
       }
     },
     "privacy": {
@@ -723,7 +723,7 @@
       },
       "summary": {
         "text": "Saia deste celular ou exclua sua conta em definitivo, e veja o que acontece com seus feijões.",
-        "sourceHash": "d28cb71428dd6615"
+        "sourceHash": "b012c3f160034f4b"
       }
     },
     "recovery": {

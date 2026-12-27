@@ -3,7 +3,7 @@ slug: getting-help
 title: Obtener ayuda
 summary: A dónde acudir si tienes dudas y a quién preguntar.
 related: the-bean, reporting, faq, blocking, the-top-bar
-source-hash: 2a475cab42cf4dfd
+source-hash: 1697e0a9744f3f7c
 ---
 
 ## Consultar en la app
@@ -11,7 +11,7 @@ source-hash: 2a475cab42cf4dfd
 - **El ? en la parte superior:** en cada pestaña, toca **?** para ver una breve nota sobre la pantalla en la que estás. Desde allí, **Leer la página de la guía** abre la página sobre ella, **Buscar en la guía** abre la búsqueda de esta guía y **Volver a hacer el recorrido** te muestra las pestañas una vez más.
 - **Esta guía:** busca en ella una palabra, como "regalo" o "foto".
 - **Los botones ⓘ:** muchas pantallas tienen un pequeño ⓘ. Tócalo para ver una breve explicación de esa pantalla. El Registro tiene varios.
-- **La guía de precios:** en el teléfono, en **Ajustes**, bajo **Guía de precios comunitarios**, toca **Explora estimaciones de más de 500 artículos** para ver cuánto suelen costar las cosas en frijoles. En la app web, toca **💡 Guía de precios** en el Mercado. En el teléfono solo está disponible donde tu comunidad usa frijoles; la app web la oculta en la comunidad global.
+- **La guía de precios:** en el teléfono, en **Ajustes**, bajo **Guía de precios comunitarios**, toca **Explora estimaciones de más de 500 artículos** para ver cuánto suelen costar las cosas en frijoles. En la app web, toca **Más** en el Mercado y luego **Guía de precios**. En el teléfono solo está disponible donde tu comunidad usa frijoles; la app web la oculta en la comunidad global.
 
 ## Preguntar a una persona
 

@@ -3,7 +3,7 @@ slug: holiday-mode
 title: Hali ya Likizo
 summary: Hali ya Likizo huficha Ofa zako na kusitisha maombi mapya ukiwa mbali.
 related: my-deals, notifications, credit-line, leaving-or-deleting
-source-hash: b0101b7a6dffbb40
+source-hash: 96038d93d1ff84a4
 ---
 
 ## Kuiwasha
@@ -17,7 +17,7 @@ source-hash: b0101b7a6dffbb40
 - Hakuna anayeweza kukutumia maombi mapya.
 - Huwezi kuchapisha au kuanzisha makubaliano wewe mwenyewe.
 - Salio lako na kikomo chako cha mkopo hubaki kama vilivyo.
-- Zawadi bado zinafanya kazi, na ada ya mzunguko kwenye salio kubwa bado inatumika.
+- Zawadi bado zinafanya kazi, na ada ya kila mwezi kwenye salio kubwa bado inatumika.
 
 ## Kurudi
 

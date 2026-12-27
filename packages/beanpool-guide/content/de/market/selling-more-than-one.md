@@ -3,7 +3,7 @@ slug: selling-more-than-one
 title: Mehr als eins verkaufen
 summary: Gib einem Angebot einen Preis pro Stück, sag, wie viele du hast, und füge einen Preis für alle hinzu. Wie Käufer eine Anzahl wählen und wie sich die Zahl ändert, wenn Vereinbarungen beginnen, enden oder abgebrochen werden.
 related: posting, a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, browsing-the-market
-source-hash: 4f612d292f73d833
+source-hash: 7ad57eae8ab458dd
 ---
 
 ## Wann du es nutzt
@@ -40,7 +40,7 @@ Der Rest des Formulars ist wie bei jedem Angebot: mindestens ein Foto, Stichwör
 
 ## Was Kaufende sehen
 
-Auf einer Karte lautet die Zeile **300 Bohnen je Stück · 20 übrig · oder alle für 5.500**. Auf einer kleinen Karte steht der Preis am Ende der Zeile als **300 🫘 je Stück**, mit **20 übrig · oder alle für 5.500 🫘** unter dem Titel, und eine Kachel zeigt **20 ÜBRIG**. Ein kostenloses Angebot zeigt **Kostenlos** mit **20 übrig** darunter. Im Beitrag selbst zeigt das Preisfeld den Preis pro Stück, wie viele noch übrig sind, und **oder alle 20 für 5.500 Bohnen**.
+Auf einer Karte lautet die Zeile **300 Bohnen je Stück · 20 übrig · oder alle für 5.500**. Auf einer kleinen Karte steht der Preis am Ende der Zeile als **300 Bohnen je Stück**, mit **20 übrig · oder alle für 5.500 Bohnen** unter dem Titel (eine ältere Telefon-App zeigt statt des Wortes ein Bohnenbild), und eine Kachel zeigt **20 ÜBRIG**. Ein kostenloses Angebot zeigt **Kostenlos** mit **20 übrig** darunter. Im Beitrag selbst zeigt das Preisfeld den Preis pro Stück, wie viele noch übrig sind, und **oder alle 20 für 5.500 Bohnen**.
 
 Der Preis für alle gilt für genau diese Anzahl. Er wird nur angezeigt, solange noch jedes Stück da ist:
 

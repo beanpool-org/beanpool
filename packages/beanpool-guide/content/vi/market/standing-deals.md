@@ -3,7 +3,7 @@ slug: standing-deals
 title: Giao dịch định kỳ
 summary: Trả cho một thứ theo tuần hoặc theo tháng. Mỗi tuần hoặc tháng được trả khi bắt đầu, không giữ lại gì, và một trong hai bên đều có thể dừng.
 related: a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, posting, credit-line, holiday-mode, notifications, bills
-source-hash: 25b552b9f17d782c
+source-hash: b72075dd06b9e037
 ---
 
 ## Giao dịch định kỳ là gì
@@ -18,7 +18,7 @@ Trang này dùng hai tên gọi. **Người thanh toán** là người trả đ�
 
 Giao dịch một lần giữ số đậu của người thanh toán trong uỷ thác cho đến khi công việc hoàn thành. Giao dịch định kỳ không giữ gì cả. Mỗi tuần hoặc mỗi tháng được **thanh toán khi bắt đầu**, giống như tiền thuê nhà trả trước, nên người cung cấp có đậu trước khi làm việc.
 
-- Giao dịch định kỳ không có **Giải phóng đậu**, không có **Hủy giữ uỷ thác** và không có **Tạm giữ lại**. Không có gì bị giữ để giải phóng, nên không ai phải nhấn nút mỗi tháng.
+- Giao dịch định kỳ không có **Giải phóng đậu**, không có **Hủy giao dịch** và không có **Tạm giữ lại**. Không có gì bị giữ để giải phóng, nên không ai phải nhấn nút mỗi tháng.
 - 1,5% phí chợ được trừ vào khoản người cung cấp được trả, như mọi giao dịch, và được chuyển vào quỹ Commons của cộng đồng bạn.
 - Một khoản thanh toán là không thể hoàn lại. Nếu bạn trả cho một tháng mà không nhận được gì, nhiều nhất bạn chỉ mất tháng đó, vì bạn có thể dừng phần còn lại chỉ với một lần nhấn. Ứng dụng không thể lấy lại một tháng đã trả, và vì không có gì bị giữ nên quản trị viên không có gì để phân xử. Xem "Khi giao dịch trục trặc".
 
@@ -169,7 +169,7 @@ Trước khi đăng giá theo tuần hoặc theo tháng, hãy tính xem người
 - **200 đậu mỗi tuần là khoảng 5 giờ làm việc** mà người thanh toán phải bán cho các thành viên khác, mỗi tuần, chừng nào giao dịch còn chạy: 10.400 đậu mỗi năm. Để còn lại 200 sau khi trừ 1,5% phí trên những gì chính họ bán, họ cần bán khoảng 203.
 - **Hạn mức tín dụng chỉ đủ cho vài tuần, một lần.** Đó không phải là thu nhập: đậu chi từ hạn mức sẽ mất cho đến khi được kiếm lại. Chỉ phần đã mở mới được tính, và **Đồng ý** bị mờ đi khi phần đó không đủ trả tuần hoặc tháng đầu tiên. Tín dụng người khác cấp cho người thanh toán sẽ mở khi họ đăng Lời đề nghị đầu tiên. Phần họ tự kiếm được sẽ mở theo các Lời đề nghị đang hoạt động của họ: một Lời đề nghị đang hoạt động mở 200 đầu tiên của phần đó, tức là một tuần ở mức 200. Mức sàn đã biết của một thành viên đã xác nhận, 1.000 đậu trừ khi cộng đồng của bạn chọn mức khác, là năm tuần. Hạn mức sâu nhất, 2.000 đậu trừ khi cộng đồng của bạn chọn mức cao hơn, là mười tuần. Xem "Hạn mức tín dụng".
 - **Trả cho một người chỉ tạo được ít tín dụng.** Giao dịch với bất kỳ một người nào chỉ được tính vào độ tin cậy tối đa 500 đậu. Xem "Hạn mức 500 đậu cho đối tác".
-- **Người cung cấp cũng phải chi tiêu số đậu đó.** Ở mức 200 mỗi tuần, người cung cấp nhận được 197 (3 đậu vào quỹ Commons), tức hơn 10.000 đậu mỗi năm để chi tiêu trong cộng đồng. Số đậu giữ trên 200 phải trả phí lưu thông hằng tháng cho phần vượt quá. Xem "Phí lưu thông".
+- **Người cung cấp cũng phải chi tiêu số đậu đó.** Ở mức 200 mỗi tuần, người cung cấp nhận được 197 (3 đậu vào quỹ Commons), tức hơn 10.000 đậu mỗi năm để chi tiêu trong cộng đồng. Số đậu giữ trên 200 phải trả phí hằng tháng cho phần vượt quá. Xem "Phí hằng tháng".
 
 Vì vậy hãy ghi trên bài đăng số đậu bạn có thể chi tiêu và người thanh toán thực sự có thể kiếm được, chẳng hạn 50 hoặc 100 mỗi tuần, và tự giải quyết phần còn lại với nhau bên ngoài BeanPool. Hãy nói rõ điều đó trong phần mô tả, bằng lời của bạn. Hãy dành việc giảm một kỳ cho những tuần khó khăn bất chợt, không phải mỗi tuần: nó chỉ gỡ rối cho một tuần, và chỉ giá trên bài đăng mới làm giao dịch vận hành được tuần này qua tuần khác.
 

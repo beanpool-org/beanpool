@@ -3,7 +3,7 @@ slug: getting-help
 title: Humingi ng tulong
 summary: Saan titingin kapag hindi alam ang gagawin, at sino ang tatanungin.
 related: the-bean, reporting, faq, blocking, the-top-bar
-source-hash: 2a475cab42cf4dfd
+source-hash: 1697e0a9744f3f7c
 ---
 
 ## Hanapin ito
@@ -11,7 +11,7 @@ source-hash: 2a475cab42cf4dfd
 - **Ang ? sa itaas:** sa bawat tab, i-tap ang **?** para sa isang maikling tala sa screen kung nasaan ka. Mula roon, binubuksan ng **Basahin ang pahina ng gabay** ang pahina tungkol dito, binubuksan ng **Maghanap sa gabay** ang paghahanap ng gabay na ito, at ipinapakita muli sa iyo ng **Ulitin ang tour** ang mga tab.
 - **Ang gabay na ito:** hanapin ito para sa isang salita, tulad ng "regalo" o "larawan".
 - **Ang mga ⓘ button:** maraming screen ang may maliit na ⓘ. I-tap ito para sa isang maikling paliwanag ng screen na iyon. Ang Talaan ay may ilan.
-- **Ang gabay sa presyo:** sa telepono, sa **Mga Setting**, sa ilalim ng **Gabay sa Presyo ng Komunidad**, i-tap ang **Mag-browse ng 500+ Pagtatantya ng Item** upang makita kung ano ang karaniwang halaga ng mga bagay sa Munggo. Sa web app, i-tap ang **💡 Gabay sa Presyo** sa Merkado. Sa telepono naroroon lamang ito kung saan gumagamit ng munggo ang iyong komunidad; itinatago ito ng web app sa pandaigdigang komunidad.
+- **Ang gabay sa presyo:** sa telepono, sa **Mga Setting**, sa ilalim ng **Gabay sa Presyo ng Komunidad**, i-tap ang **Mag-browse ng 500+ Pagtatantya ng Item** upang makita kung ano ang karaniwang halaga ng mga bagay sa Munggo. Sa web app, i-tap ang **Higit pa** sa Merkado, pagkatapos ay **Gabay sa Presyo**. Sa telepono naroroon lamang ito kung saan gumagamit ng munggo ang iyong komunidad; itinatago ito ng web app sa pandaigdigang komunidad.
 
 ## Magtanong sa isang tao
 

@@ -4,7 +4,7 @@ title: The Pulse
 summary: Apa yang dibuat dan dibagikan tetangga di platform lain, dalam satu umpan kabar.
 related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Tautan yang dibuat atau dibagikan tetangga di platform lain. Ketuk tautan untuk membukanya.
-source-hash: cc47452d4994c32f
+source-hash: e1f03770457af4c5
 ---
 
 ## Apa itu The Pulse
@@ -43,6 +43,6 @@ Kamu tidak dapat menyembunyikan postingan orang lain hanya untuk dirimu sendiri.
 
 ## Menambahkan postinganmu sendiri
 
-Ketuk **Tambahkan ke Pulse** di kanan bawah. Saat Kabar kosong, tombolnya ada di tengah halaman. Untuk membagikan postingan, tambahkan dulu kanal tempat postingan itu berada: ketuk **Kanalmu** di bagian atas. Lihat "Membagikan saluranmu".
+Ketuk **Tambahkan ke Pulse** di kanan bawah. Di ponsel kecil, tombolnya berupa **+** bulat. Saat Kabar kosong, tombolnya ada di tengah halaman. Untuk membagikan postingan, tambahkan dulu kanal tempat postingan itu berada: ketuk **Kanalmu** di bagian atas. Lihat "Membagikan saluranmu".
 
 Di komunitas global, Kabar belum meminta apa pun darimu: tidak ada **Tambahkan ke Pulse**, dan web app tidak menyarankan postingan untuk dibagikan. Itu menunggu sampai penambahan di sana punya aturan untuk anggota baru. **Kanalmu** bekerja di sana seperti di komunitas mana pun: tambahkan kanal dan postingannya tetap masuk, dan kamu dapat membagikan postingan dari sana.

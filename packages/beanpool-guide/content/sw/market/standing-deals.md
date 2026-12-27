@@ -3,7 +3,7 @@ slug: standing-deals
 title: Mikataba ya kudumu
 summary: Kulipia kitu kwa wiki au kwa mwezi. Kila wiki au mwezi hulipwa unapoanza, hakuna kinachozuiliwa, na yeyote kati yenu anaweza kuyasimamisha.
 related: a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, posting, credit-line, holiday-mode, notifications, bills
-source-hash: 25b552b9f17d782c
+source-hash: b72075dd06b9e037
 ---
 
 ## Makubaliano ya kudumu ni nini
@@ -18,7 +18,7 @@ Majina mawili yanatumika kwenye ukurasa huu. **Mlipaji** ni mtu anayelipa: yeyot
 
 Makubaliano ya mara moja huzuia maharagwe ya mlipaji kwa amana hadi kazi ikamilike. Makubaliano ya kudumu hayazuii chochote. Kila wiki au mwezi **hulipwa unapoanza**, kama kodi ya nyumba inayolipwa mapema, kwa hivyo mtoa huduma anakuwa na maharagwe kabla ya kazi.
 
-- Hakuna **Toa maharagwe**, hakuna **Ghairi Uzuiaji wa Amana** na hakuna **Zuia malipo** kwenye makubaliano ya kudumu. Hakuna kilichozuiliwa cha kutoa, kwa hivyo hakuna mtu anayelazimika kugusa kitufe kila mwezi.
+- Hakuna **Toa maharagwe**, hakuna **Ghairi makubaliano** na hakuna **Zuia malipo** kwenye makubaliano ya kudumu. Hakuna kilichozuiliwa cha kutoa, kwa hivyo hakuna mtu anayelazimika kugusa kitufe kila mwezi.
 - Ada ya soko ya 1.5% hukatwa kutoka kwa kile ambacho mtoa huduma analipwa, kama katika makubaliano yoyote, na huenda kwenye Mali za Pamoja za jumuiya yako.
 - Malipo ni ya mwisho. Ukilipia mwezi na usipate chochote, kiasi kikubwa zaidi unachoweza kupoteza ni mwezi huo, kwa sababu unaweza kusitisha iliyobaki kwa mguso mmoja. Programu haiwezi kurudisha mwezi uliolipwa, na kwa kuwa hakuna kilichozuiliwa hakuna chochote cha msimamizi kusuluhisha. Tazama "Makubaliano yakiharibika".
 
@@ -169,7 +169,7 @@ Kabla ya kuchapisha bei ya kila wiki au ya kila mwezi, kadiria kile ambacho mlip
 - **Maharagwe 200 kwa wiki ni takriban saa 5 za kazi** ambazo mlipaji lazima aziuze kwa wanachama wengine, kila wiki, kwa muda wote makubaliano yanapoendelea: maharagwe 10,400 kwa mwaka. Ili abaki na 200 baada ya ada ya 1.5% kwenye mauzo yake mwenyewe, anahitaji kuuza takriban 203.
 - **Kikomo cha mkopo hutosha wiki chache, mara moja.** Si mapato: maharagwe yaliyotumika kutoka humo yamekwisha hadi yachumwe tena. Ni sehemu iliyo wazi pekee inayohesabika, na **Kubali** ni cha kijivu wakati haiwezi kulipa wiki au mwezi wa kwanza. Mkopo ambao mtu alimpa mlipaji hufunguka kwa Ofa yake ya kwanza. Kile alichochuma hufunguka kwa Ofa zake zilizo hewani: Ofa moja iliyo hewani hufungua 200 zake za kwanza, ambazo ni wiki moja kwa 200. Kiwango cha chini kinachojulikana cha mwanachama aliyethibitishwa, maharagwe 1,000 isipokuwa jumuiya yako ilichagua kiasi kingine, ni wiki tano. Kikomo kirefu zaidi, maharagwe 2,000 isipokuwa jumuiya yako ilichagua zaidi, ni wiki kumi. Tazama "Kikomo chako cha mkopo".
 - **Kumlipa mtu mmoja hujenga mkopo kidogo.** Biashara na mtu mmoja yeyote huhesabika kwa uaminifu hadi maharagwe 500 tu. Tazama "Kikomo cha 500 kwa mshirika".
-- **Mtoa huduma lazima ayatumie pia.** Kwa 200 kwa wiki mtoa huduma anapokea 197 (3 huenda kwa Mali za Pamoja), zaidi ya maharagwe 10,000 kwa mwaka ya kutumia ndani ya jumuiya. Maharagwe yanayoshikiliwa juu ya 200 hulipa ada ya mzunguko ya kila mwezi kwa sehemu iliyo juu. Tazama "Ada ya mzunguko".
+- **Mtoa huduma lazima ayatumie pia.** Kwa 200 kwa wiki mtoa huduma anapokea 197 (3 huenda kwa Mali za Pamoja), zaidi ya maharagwe 10,000 kwa mwaka ya kutumia ndani ya jumuiya. Maharagwe yanayoshikiliwa juu ya 200 hulipa ada ya kila mwezi kwa sehemu iliyo juu. Tazama "Ada ya kila mwezi".
 
 Kwa hivyo weka kwenye chapisho maharagwe unayoweza kutumia na ambayo mlipaji anaweza kuchuma kwa kweli, tuseme 50 au 100 kwa wiki, na mmalize yaliyobaki kati yenu nje ya BeanPool. Sema hivyo katika maelezo, kwa maneno yako mwenyewe. Punguza kipindi kwa ajili ya wiki mbaya ya mara moja moja, si kila wiki: kunarekebisha wiki moja, na ni bei iliyo kwenye chapisho pekee inayofanya makubaliano yafanye kazi wiki baada ya wiki.
 

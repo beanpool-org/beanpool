@@ -7,7 +7,7 @@ related: joining, finding-a-community, your-area, leaving-or-deleting, your-12-w
 
 ## One account, several communities
 
-Your phone holds one account: one name, one key, one set of 12 words. You can use it to join more than one community. Each community keeps its own beans, trades and posts.
+Your phone holds one account: one name, one key, one set of 12 words. You can use it to join more than one community. Each community keeps its own Beans, trades and posts.
 
 ## Joining another community
 

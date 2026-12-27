@@ -3,7 +3,7 @@ slug: commons-fund
 title: I Beni comuni
 summary: I fagioli condivisi della tua comunità: da dove arrivano e come vengono spesi.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: 6d835ebf45fbbe0a
+source-hash: efcdc480eba14521
 ---
 
 ## Che cosa sono
@@ -13,7 +13,7 @@ I **Beni comuni** sono il fondo condiviso di fagioli della tua comunità. Appart
 I fagioli vi confluiscono da:
 
 - la commissione di mercato dell'1,5% su ogni scambio completato;
-- la tassa di circolazione sui saldi elevati. Vedi "Tassa di circolazione".
+- la commissione mensile sui saldi elevati. Vedi "Commissione mensile".
 - i membri che versano direttamente, con **Paga i Beni comuni** nella scheda **Portafoglio** del **Mastro**. Un membro che restituisce un debito verso i Beni comuni inserisce il codice di rimborso condiviso da un amministratore, e il versamento viene subito detratto dal debito.
 
 ## Come vederli

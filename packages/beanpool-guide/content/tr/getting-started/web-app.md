@@ -3,7 +3,7 @@ slug: web-app
 title: Web tarayıcısında BeanPool kullanımı
 summary: Web uygulaması mobil uygulamanın yaptıklarının çoğunu yapar. Tarayıcıda küresel topluluğa katılma, girişle hesabı kurtarma, aynı hesabı telefona bağlama ve farklı düğme adları.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: 10e5c4f48205f396
+source-hash: 25fe6311cf5a65fd
 ---
 
 ## Aynı hesap, farklı bir ekran
@@ -45,7 +45,7 @@ Buradaki başka biri seçtiğiniz ada zaten sahipse ad size sonuna bir sayı ekl
 
 Sayfayı yarıda kapatırsanız 10 dakika içinde yeniden açın; aynı adla devam eder.
 
-**Tarayıcı başına bir hesap.** Aynı anda iki sekmede katılırsanız ikincisi **Bu tarayıcıda zaten bir hesap var** der ve o hesabın adıyla **Aç** seçeneğini sunar. Hiçbir şey onun yerini almaz. İkinci sekmenin katılımı da gerçekleştiyse o hesap da bu tarayıcıda tutulur ve «(adı)» hesabının **12 kelimesini** **göster** düğmesi onun kelimelerini gösterir: o hesabı saklamak istiyorsanız kelimeleri bir yere yazın. Bunun yerine onu kullanmak için Ayarlar'dan çıkış yapın (**Yalnızca Bu Cihazdan Kaldır**), ardından o kelimelerle geri yükleyin.
+**Tarayıcı başına bir hesap.** Aynı anda iki sekmede katılırsanız ikincisi **Bu tarayıcıda zaten bir hesap var** der ve o hesabın adıyla **Aç** seçeneğini sunar. Hiçbir şey onun yerini almaz. İkinci sekmenin katılımı da gerçekleştiyse o hesap da bu tarayıcıda tutulur ve «(adı)» hesabının **12 kelimesini** **göster** düğmesi onun kelimelerini gösterir: o hesabı saklamak istiyorsanız kelimeleri bir yere yazın. Bunun yerine onu kullanmak için Ayarlar'dan çıkış yapın (**Bu tarayıcıdan çıkış yap**), ardından o kelimelerle geri yükleyin.
 
 **Gönderilmiş bir katılım önce gelir.** Bu tarayıcı gerçekleşmiş olabilecek bir katılım gönderdiyse sayfa her şeyden önce, bir davetten veya başka bir hesabı geri yüklemekten bile önce, bunu topluluğa sorar. İçerideyseniz devam edersiniz. Hâlâ gerçekleşebilecekse sayfa birkaç dakika beklemenizi, ardından **Tekrar kontrol et**'e dokunmanızı ister. Bu, topluluk yeni üye almayı durdurduğunda bile geçerlidir.
 
@@ -96,13 +96,13 @@ Katıldığınız hesap olmayan bir hesapla giriş yaparsanız sayfa orada hiçb
 ## Farklı adlar ve yerler
 
 - **Bir davetle katılma:** buradaki biri seçtiğiniz ada zaten sahipse ad size sonuna bir sayı eklenerek verilir ve **Fotoğrafınız** bunu söyler. **Fotoğrafınız** adımındaki **‹**, **İleri** ile birlikte yalnızca adınızı gösterir: aynı hesapta adı değiştirin (20 karaktere kadar) ya da koruyun. Yeni ada da başka biri sahipse sayfa bunu söyler ve başka adlar önerir.
-- **Sekmeler:** web uygulamasında **Ana Sayfa**, **Pazar**, **Harita**, **Ortak**, **Sohbet**, **Kişiler** ve **Defter** bulunur. İki uygulama da bu sekmeye **Sohbet** der ve web'de **Kişiler** kendi sekmesine sahiptir.
-- **Ayarlar ve profiliniz:** sağ üstteki küçük düğmeler: profiliniz, **?**, ardından Ayarlar. Geniş bir ekranda soldaki menünün altındadırlar.
-- **Bir Teklif veya İhtiyaç paylaşma:** **Harita** sayfasında **Yeni Gönderi**'yi kullanın.
+- **Sekmeler:** telefondakiyle aynı altı sekme, aynı sırayla: **Ana Sayfa**, **Pazar**, **Harita**, **Sohbet**, **Ortak** ve **Defter**. **Kişiler**, **Sohbet**'in içindedir. Geniş bir ekranda soldaki menüde **Kişiler** ve **Nabız** da listelenir.
+- **Ayarlar ve profiliniz:** sağ üstteki küçük düğmeler: profiliniz, **?**, davet (artı işaretli bir kişi), ardından Ayarlar. Geniş bir ekranda soldaki menünün altındadırlar.
+- **Bir Teklif veya İhtiyaç paylaşma:** dar bir ekranda **Ana Sayfa**, **Pazar** veya Nabız'daki yuvarlak **+** düğmesine dokunun. **Harita**'da **Yeni Gönderi**'yi kullanın.
 - **Görünüm:** seçeneğin adı "Telefonla aynı" yerine **Cihazla aynı**'dır.
 - **Engelleme:** Ayarlar'da **Engellenen Üyeleri Yönet** yazar. Topluluğunuz engellemelerinizi hesabınızla birlikte tutar; bu yüzden herhangi bir tarayıcıda giriş yaptığınızda geri gelirler ve çıkış yapmak bilgisayarda onlara dair hiçbir şey bırakmaz. Topluluğunuzun sunucusunu işleten kişiler kimi engellediğinizi görebilir. Engellemek ve engeli kaldırmak bağlantı gerektirir: bağlantı yoksa web uygulaması bunu söyler ve hiçbir şey değişmez. Telefon uygulamasında yapılan engellemeler, telefon çevrimiçi olduktan sonra burada da görünür. Burada yapılan bir engelleme telefon uygulamasında görünmez ama topluluğunuz onu tutar; bu yüzden o kişinin mesajları ikisinde de size ulaşmaz. "Birini engelleme" bölümüne bakın.
 - **Sohbetler:** web sohbetinin üstünde **Bildir** ve **Engelle** düğmeleri vardır. Bir grubun sohbetinde, birinin mesajının altındaki **Bildir** yalnızca o mesajı bildirir.
-- **Katılmak istemek ve yanıtlamak:** küresel toplulukta **Katılma isteği gönder**, Ana Sayfa'daki **Topluluğunu bul** kartında her topluluğun altındadır; bir topluluğun kendi sayfası da sizi o topluluk en üstte olacak şekilde oraya gönderir. Kendi topluluğunuzda katılma istekleri **Kişiler**, ardından **Davetler**, **Katılmak istiyor** altındadır. "Yakınınızda bir topluluk bulma" bölümüne bakın.
+- **Katılmak istemek ve yanıtlamak:** küresel toplulukta **Katılma isteği gönder**, Ana Sayfa'daki **Topluluğunu bul** kartında her topluluğun altındadır; bir topluluğun kendi sayfası da sizi o topluluk en üstte olacak şekilde oraya gönderir. Kendi topluluğunuzda katılma istekleri **Sohbet**, ardından **Kişiler**, **Davetler**, **Katılmak istiyor** altındadır. "Yakınınızda bir topluluk bulma" bölümüne bakın.
 - **Bölgeniz:** küresel toplulukta web uygulamasının Ayarlar'ında da **Bölgen** vardır ve Pazar ile Harita oradan başlar. "Bölgeniz" bölümüne bakın.
 - **Küresel topluluk:** yerel bir toplulukta Ayarlar'da **BEANPOOL** altında, adresiyle ve **Küresel topluluk birçok topluluktan biridir. Kendi topluluğun kendi sunucusunda çalışır ve buna asla ihtiyaç duymaz.** yazısıyla bir **Küresel topluluk** satırı vardır. Bu satır, topluluğunuzun sunucusunun belirttiği dünya çapındaki topluluğu yeni bir sekmede açar. Siz getirene kadar hesabınız orada değildir: o sekmede **Katıl**, ardından **12 kelimem var**. Topluluğunuz hiçbirini belirtmiyorsa satır yoktur.
 
@@ -155,4 +155,4 @@ Bilgisayarda web uygulamasını, Dock'unuzdan veya görev çubuğunuzdan bir uyg
 
 Tarayıcılar bazen kayıtlı verileri temizler; örneğin Safari, bir hafta ziyaret edilmezse. 12 kelimenize bakana kadar web uygulamasının Ayarlar'ı **Kurtarma İfadesini Görüntüle ve Kaydet** ile bir uyarı gösterir. Bunu yapın ve kelimeleri bir yere yazın.
 
-Hesabınızı, kopyası 12 kelimenizi tutmayan bir giriş yöntemiyle geri alan bir tarayıcıda bu kelimeler yoktur; bu yüzden böyle bir uyarı göstermez. Orada **Kurtarma İfadesini Görüntüle**, **Bu tarayıcıya kaydedilmedi** der ve bunun yerine hesabınızı neyin geri getirdiğini söyleyen bir sayfa açar: bir yere yazdıysanız 12 kelimeniz ya da Ayarlar'ın bağlı olarak gösterdiği giriş yöntemi. İkisi de yoksa, hesabınız telefonunuzda da varsa yalnızca telefon uygulaması geri getirebilir. **Yalnızca Bu Cihazdan Kaldır** çıkış yapmadan önce aynısını söyler.
+Hesabınızı, kopyası 12 kelimenizi tutmayan bir giriş yöntemiyle geri alan bir tarayıcıda bu kelimeler yoktur; bu yüzden böyle bir uyarı göstermez. Orada **Kurtarma İfadesini Görüntüle**, **Bu tarayıcıya kaydedilmedi** der ve bunun yerine hesabınızı neyin geri getirdiğini söyleyen bir sayfa açar: bir yere yazdıysanız 12 kelimeniz ya da Ayarlar'ın bağlı olarak gösterdiği giriş yöntemi. İkisi de yoksa, hesabınız telefonunuzda da varsa yalnızca telefon uygulaması geri getirebilir. Çıkış yapmadan önce **Bu tarayıcıdan çıkış yap** bunu sizin için kontrol eder ve hiçbir geri dönüş yolu saklanmamışsa sizi uyarır.

@@ -3,7 +3,7 @@ slug: beans-and-the-global-community
 title: Fasulye ve küresel topluluk
 summary: Küresel topluluğun amacı, birçok topluluktan biri olması, orada gördükleriniz: 🏘️ Yerel topluluk işareti, örnek topluluk Example Valley, Fasulyelerin neden beklediği ve yerel topluluk başlatma veya bulma.
 related: finding-a-community, how-it-works, joining, communities, your-balance, decisions
-source-hash: 55de617338c84bd8
+source-hash: 0d235f6fbf279f35
 ---
 
 ## Küresel topluluğun amacı
@@ -31,7 +31,7 @@ Yerel bir topluluk, kimin kime yardım ettiğinin kaydını **Fasulye** cinsinde
 BeanPool'un bazı bölümleri yerel bir toplulukta yaşar:
 
 - Fasulye ve Defteriniz;
-- iş tamamlanana kadar Fasulyelerin güvenle tutulduğu anlaşmalar;
+- iş tamamlanana kadar Fasulyelerin güvencede tutulduğu anlaşmalar;
 - girişimler ve Ortak Alanın paylaşılan Fasulyeleri;
 - Kararlar, bir topluluğu bağlayan oylamalar;
 - davetler.
@@ -55,7 +55,7 @@ Bununla birkaç şekilde karşılaşırsınız:
 
 - **Defter:** 85 Fasulyeye, −200'e kadar harcama alanına, bir güven rozetine ve ekmek, bir saatlik bahçe işi ve birkaç fide gibi yakın tarihli birkaç takasa sahip örnek bir üye.
 - **Ortak:** üyelerinin sorumlusu olduğu bir girişim olan Example Valley Bakery ve bir Karar: Ortak Alanın paylaşılan Fasulyelerinden ödenen bir kompost alanı.
-- **Anlaşmaların,** Pazar'da: üç örnek takas: biri sizi bekleyen, birinde Fasulyelerin güvenle tutulduğu ve biri tamamlanmış.
+- **Anlaşmaların,** Pazar'da: üç örnek takas: biri sizi bekleyen, birinde Fasulyelerin güvencede tutulduğu ve biri tamamlanmış.
 
 Example Valley'deki hiç kimsenin adı yoktur. "Bir komşu", "Ortak Alan" veya "Örnek Vadi Fırını" görürsünüz. Bunların hiçbiri gerçek değildir ve hiçbiri sizin değildir.
 

@@ -3,7 +3,7 @@ slug: how-it-works
 title: Cách BeanPool hoạt động
 summary: Đậu, giao dịch, lời đề nghị và nhu cầu, cùng tín dụng bằng lời giải thích đơn giản.
 related: posting, a-deal-step-by-step, credit-line, gifts, circulation-fee, trust-badges
-source-hash: 91bafbe76166fabc
+source-hash: 31cd238b2fd4f6bb
 ---
 
 ## Đậu
@@ -27,7 +27,7 @@ Trong một cộng đồng có Đậu, số Đậu bạn đang có là của b�
 ## Cách một giao dịch diễn ra
 
 - Bạn tìm thấy một Lời đề nghị bạn muốn và yêu cầu nó, hoặc ai đó nhận Nhu cầu của bạn.
-- Khi giao dịch được thỏa thuận, số Đậu của người mua được giữ an toàn. Không ai có thể chi số Đậu đó trong khi giao dịch đang diễn ra.
+- Khi giao dịch được thỏa thuận, số Đậu của người mua được giữ uỷ thác. Không ai có thể chi số Đậu đó trong khi giao dịch đang diễn ra.
 - Công việc được hoàn thành.
 - Người mua xác nhận công việc đã xong. Sau đó số Đậu chuyển đến người bán.
 
@@ -55,7 +55,7 @@ Hạn mức tín dụng của bạn tăng lên cùng với mức **uy tín** c�
 - Đánh giá bằng sao rất quan trọng. Nếu mọi người đánh giá bạn, điểm đánh giá trung bình của bạn sẽ điều chỉnh mức uy tín mà các giao dịch mang lại: 5 sao giữ trọn vẹn, 1 sao giữ lại 60%.
 - Mức sâu nhất mà bất kỳ hạn mức tín dụng nào có thể chạm tới là 2.000 Đậu dưới mức 0. Một cộng đồng có xác nhận thành viên có thể cho phép nhiều hơn (xem bên dưới).
 
-## Lời đề nghị của bạn mở ra tín dụng của bạn
+## Lời đề nghị đầu tiên của bạn mở ra tín dụng của bạn
 
 Bạn dùng được bao nhiêu trong hạn mức tín dụng của mình phụ thuộc vào các Lời đề nghị của bạn.
 
@@ -81,8 +81,8 @@ Huy hiệu chỉ là sự công nhận, không hơn. Huy hiệu không mở khó
 Cộng đồng của bạn có một quỹ Đậu chung gọi là **Commons**. Các khoản phí được chuyển vào quỹ này. Các thành viên cùng nhau quyết định cách chi tiêu quỹ.
 
 - **Phí chợ:** 1,5% của mỗi khoản thanh toán trên chợ được chuyển vào Commons. Khoản này được trừ từ số Đậu người bán nhận được.
-- **Phí lưu thông:** Đậu sinh ra là để luân chuyển, không phải để nằm yên. 200 Đậu đầu tiên bạn nắm giữ luôn miễn phí. Trên mức đó, một khoản phí nhỏ hàng tháng được chuyển vào Commons: 1% mỗi tháng cho số Đậu từ 200 đến 500, 1,5% từ 500 đến 1.000, 2% từ 1.000 đến 2.000, và 2,5% trên 2.000.
-- Số dư dưới mức 0 không bao giờ phải trả phí lưu thông. Quà tặng không bao giờ mất phí.
+- **Phí hằng tháng:** Đậu sinh ra là để luân chuyển, không phải để nằm yên. 200 Đậu đầu tiên bạn nắm giữ luôn miễn phí. Trên mức đó, một khoản phí nhỏ hàng tháng được chuyển vào Commons: 1% mỗi tháng cho số Đậu từ 200 đến 500, 1,5% từ 500 đến 1.000, 2% từ 1.000 đến 2.000, và 2,5% trên 2.000.
+- Số dư dưới mức 0 không bao giờ phải trả phí hằng tháng. Quà tặng không bao giờ mất phí.
 
 ## Doanh nghiệp và nhóm
 

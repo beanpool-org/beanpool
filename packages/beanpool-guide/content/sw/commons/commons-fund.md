@@ -3,7 +3,7 @@ slug: commons-fund
 title: Mali za Pamoja
 summary: Maharagwe ya pamoja ya jumuiya yako: yanatoka wapi, na jinsi yanavyotumika.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: 6d835ebf45fbbe0a
+source-hash: efcdc480eba14521
 ---
 
 ## Ni nini
@@ -13,7 +13,7 @@ source-hash: 6d835ebf45fbbe0a
 Maharagwe huingia ndani yake kutoka:
 
 - ada ya soko ya 1.5% kwa kila biashara iliyokamilika;
-- ada ya mzunguko kwenye salio kubwa. Tazama "Ada ya mzunguko".
+- ada ya kila mwezi kwenye salio kubwa. Tazama "Ada ya kila mwezi".
 - wanachama wanaolipa ndani yake wenyewe, kupitia **Lipa Hazina ya Pamoja** kwenye kichupo cha **Mkoba** cha **Leja**. Mwanachama anayelipa deni kwa Mali za Pamoja huweka msimbo wa kulipa deni ambao msimamizi alimpa, na malipo hayo huondolewa kwenye deni mara moja.
 
 ## Kuiona

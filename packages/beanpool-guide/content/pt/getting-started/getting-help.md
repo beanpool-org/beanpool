@@ -3,7 +3,7 @@ slug: getting-help
 title: Obter ajuda
 summary: Onde procurar quando tiver dúvidas e a quem perguntar.
 related: the-bean, reporting, faq, blocking, the-top-bar
-source-hash: 2a475cab42cf4dfd
+source-hash: 1697e0a9744f3f7c
 ---
 
 ## Consulte no aplicativo
@@ -11,7 +11,7 @@ source-hash: 2a475cab42cf4dfd
 - **O ? na parte superior:** em todas as abas, toque em **?** para ver uma breve explicação da tela em que você está. A partir daí, **Ler a página do guia** abre a página sobre o assunto, **Buscar no guia** abre a pesquisa deste guia e **Fazer o tour novamente** mostra as abas mais uma vez.
 - **Este guia:** busque por uma palavra, como "presente" ou "foto".
 - **Os botões ⓘ:** muitas telas têm um pequeno ⓘ. Toque nele para obter uma breve explicação daquela tela. O Registro possui vários deles.
-- **O guia de preços:** no celular, em **Configurações**, sob **Guia de preços da comunidade**, toque em **Explorar estimativas de mais de 500 itens** para ver quanto as coisas costumam custar em Feijões. No aplicativo web, toque em **💡 Guia de preços** no Mercado. No celular, essa opção só aparece onde sua comunidade usa Feijões; o aplicativo web a oculta na comunidade global.
+- **O guia de preços:** no celular, em **Configurações**, sob **Guia de preços da comunidade**, toque em **Explorar estimativas de mais de 500 itens** para ver quanto as coisas costumam custar em Feijões. No aplicativo web, toque em **Mais** no Mercado e depois em **Guia de preços**. No celular, essa opção só aparece onde sua comunidade usa Feijões; o aplicativo web a oculta na comunidade global.
 
 ## Pergunte a uma pessoa
 

@@ -3,7 +3,7 @@ slug: your-profile
 title: Tu perfil
 summary: Tu nombre, foto, unas palabras sobre ti y quién puede ver tus datos de contacto.
 related: privacy, trust-badges, joining, people
-source-hash: 6b9c624f3bd6e64f
+source-hash: f5f3066a28166444
 ---
 
 ## Cambiar tu nombre, foto o biografía
@@ -20,7 +20,7 @@ En la app web, toca **Editar perfil**, cambia la foto con **Cámara**, **Galerí
 
 En el teléfono, tu tarjeta muestra tu nombre en la comunidad activa, como "Tu nombre en Sydney". Desliza hacia abajo para actualizar tu perfil desde la comunidad si tu nombre se cambió en otro dispositivo.
 
-También puedes tocar **Repetir configuración** en Ajustes. Te guía a través de tu nombre y foto nuevamente, aproximadamente dónde estás (en la comunidad global, en la app para teléfono), y el breve recorrido sobre cómo funciona BeanPool. En un navegador web, configura tu zona en **Configuración**, bajo **Tu zona**.
+También puedes tocar **Repetir configuración** en Ajustes. Te guía de nuevo por tu nombre y tu foto y, en la comunidad global en la app del teléfono, por aproximadamente dónde estás. En un navegador web, configura tu zona en **Configuración**, bajo **Tu zona**.
 
 ## Antes de publicar
 

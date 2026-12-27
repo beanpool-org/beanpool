@@ -9,7 +9,7 @@ related: recovery, joining, communities, faq
 
 Your account is not a password kept by someone else. It is a key kept on your phone. Your **12 words** are that key, written as words.
 
-- With the 12 words, you can get your account back on a new phone: your name, your beans and your trust.
+- With the 12 words, you can get your account back on a new phone: your name, your Beans and your trust.
 - Without them, a lost or broken phone can mean a lost account.
 - The key stays on the phone that holds it. It is not copied into your phone's backups, so a new phone, even an iPhone restored from a backup of your old one, needs your 12 words or a linked sign-in account (see "Getting your account back").
 - Anyone who has your 12 words can use your account. Never share them, never type them anywhere except the BeanPool app or your own community's BeanPool web app, and never send them in a message. Nobody from BeanPool or your community will ever ask for them.

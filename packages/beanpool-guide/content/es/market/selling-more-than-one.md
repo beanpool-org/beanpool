@@ -3,7 +3,7 @@ slug: selling-more-than-one
 title: Vender más de uno
 summary: Pon a una Oferta un precio por unidad, di cuántos tienes y añade un precio por todos. Cómo elige una cantidad quien compra y cómo cambia la cuenta cuando los tratos empiezan, terminan o se cancelan.
 related: posting, a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, browsing-the-market
-source-hash: 4f612d292f73d833
+source-hash: 7ad57eae8ab458dd
 ---
 
 ## Cuándo usarlo
@@ -40,7 +40,7 @@ El resto del formulario es como en cualquier Oferta: al menos una foto, etiqueta
 
 ## Lo que ven quienes compran
 
-En una tarjeta, la línea dice **300 frijoles c/u · quedan 20 · o todos por 5,500**. En una tarjeta pequeña, el precio aparece al final de la fila como **300 🫘 c/u**, con **Quedan 20 · o todos por 5,500 🫘** bajo el título, y un mosaico muestra **QUEDAN 20**. Uno gratuito dice **Gratis** con **Quedan 20** debajo. En la propia publicación, el cuadro de precio muestra el precio por uno, cuántos quedan y **o los 20 por 5,500 frijoles**.
+En una tarjeta, la línea dice **300 frijoles c/u · quedan 20 · o todos por 5,500**. En una tarjeta pequeña, el precio aparece al final de la fila como **300 frijoles cada uno**, con **Quedan 20 · o todos por 5,500 frijoles** bajo el título (una app de teléfono antigua dibuja un frijol en lugar de la palabra), y un mosaico muestra **QUEDAN 20**. Uno gratuito dice **Gratis** con **Quedan 20** debajo. En la propia publicación, el cuadro de precio muestra el precio por uno, cuántos quedan y **o los 20 por 5,500 frijoles**.
 
 El precio por todos es para exactamente esa cantidad. Solo se muestra mientras siguen todos disponibles:
 

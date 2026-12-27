@@ -3,7 +3,7 @@ slug: finding-a-community
 title: Community in der Nähe finden
 summary: Aus der globalen Community lokale Gruppen finden und beitreten, informiert werden wenn eine startet, oder selbst eine gründen.
 related: joining, home, communities, beans-and-the-global-community, near-you, recovery
-source-hash: 6078ea7696e69fac
+source-hash: 4e6fd6968c6d9a2d
 ---
 
 ## Warum eine lokale Community
@@ -129,7 +129,7 @@ Wenn eine aufgeführte Community im Umkreis von etwa 25 km entsteht, erfahren es
 
 Menschen können aus der globalen Community heraus den Beitritt zu deiner Community anfragen, oder vom ersten Bildschirm der Telefon-App aus mit der Adresse deiner Community. Wenn jemand anfragt, bekommen Eigentümer und Admins eine Benachrichtigung (**Jemand hat darum gebeten, deiner Community beizutreten.**) und eine Zahl auf der **Startseite** unter **Braucht dich** (**2 Personen haben den Beitritt angefragt**). In einer Community, in der jedes Mitglied einladen kann, werden auch Mitglieder benachrichtigt, die unter **Benachrichtigungseinstellungen** die Option **Beitrittsanfragen** eingeschaltet haben, und wenn niemand innerhalb von 3 Tagen antwortet, wird die Zahl jedem Mitglied auf der **Startseite** gezeigt, damit jemand die Person willkommen heißen kann.
 
-Die Benachrichtigung öffnet die Telefon-App. Ein Tippen auf die Zeile öffnet **Personen**, dann **Einladungen**, in der App, die du gerade nutzt. Um selbst dorthin zu gehen, tippe in der Telefon-App auf **Chat**, dann **Personen**, dann **Einladungen**, oder öffne in der Web-App **Personen**, dann **Einladungen**. Anfragen stehen unter **Möchte beitreten**, mit Namen, Worten und Herkunft der Person, und mit denselben zwei Schaltflächen in beiden Apps.
+Die Benachrichtigung öffnet die Telefon-App. Ein Tippen auf die Zeile öffnet **Personen**, dann **Einladungen**, in der App, die du gerade nutzt. Um selbst dorthin zu gehen, tippe auf **Chat**, dann **Personen**, dann **Einladungen**, in beiden Apps. Anfragen stehen unter **Möchte beitreten**, mit Namen, Worten und Herkunft der Person, und mit denselben zwei Schaltflächen in beiden Apps.
 
 - **Einladen:** erstellt eine Einladung, die nur das Konto der Person verwenden kann. Ihre App findet sie von selbst, und sie tritt mit einem Tippen bei.
 - **Nicht jetzt:** Es wird der Person nicht mitgeteilt. Sie sieht weiterhin „noch keine Antwort“ und kann 30 Tage lang nicht erneut anfragen.

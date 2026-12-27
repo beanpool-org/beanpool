@@ -67,7 +67,7 @@
       },
       "summary": {
         "text": "Keputusan dan pemungutan suara, kacang bersama, grupmu, usaha dan pengurus, dan Pengetahuan lokal di Belajar. Jajak pendapat dan acara juga ada di sini; kamu menemukannya di Pasar.",
-        "sourceHash": "a3c8efef442da129"
+        "sourceHash": "4c18123741017999"
       }
     },
     "ledger": {
@@ -76,8 +76,8 @@
         "sourceHash": "ee69eb4afc76aae0"
       },
       "summary": {
-        "text": "Saldomu, batas kreditmu, kredit dari orang lain, hadiah, lencana percaya, batas per mitra dagang, dan biaya peredaran.",
-        "sourceHash": "0679e50652aea260"
+        "text": "Saldomu, batas kreditmu, kredit dari orang lain, hadiah, lencana percaya, batas per mitra dagang, dan biaya bulanan.",
+        "sourceHash": "b9d005994c3e407c"
       }
     },
     "settings": {
@@ -519,7 +519,7 @@
       },
       "summary": {
         "text": "Inisiatif bersama dengan kacang mandiri: cari, dukung, atau mulai sendiri.",
-        "sourceHash": "8302886bb796749e"
+        "sourceHash": "93f5b276d29a9a3d"
       }
     },
     "keepers": {
@@ -539,7 +539,7 @@
       },
       "summary": {
         "text": "Kacang bersama milik komunitasmu: dari mana asalnya, dan bagaimana penggunaannya.",
-        "sourceHash": "aaf9158560e5d6aa"
+        "sourceHash": "7617235a393ec01d"
       }
     },
     "your-balance": {
@@ -549,7 +549,7 @@
       },
       "summary": {
         "text": "Berapa banyak kacang milikmu, apa yang ditahan, setiap transaksi dan hadiah, dan siapa yang bisa melihat saldomu.",
-        "sourceHash": "f5611dc44bab8855"
+        "sourceHash": "a5d194bb67f8e628"
       },
       "help": {
         "text": "Kacangmu: saldo milikmu, yang ditahan dalam transaksi, serta setiap pertukaran dan hadiah. Semua mulai dari nol.",
@@ -573,7 +573,7 @@
       },
       "summary": {
         "text": "Kirim kacang ke seseorang tanpa pertukaran barang atau jasa.",
-        "sourceHash": "7eaddf0c6cd54a04"
+        "sourceHash": "3264f9ef49e9b4d9"
       }
     },
     "trust-badges": {
@@ -598,12 +598,12 @@
     },
     "circulation-fee": {
       "title": {
-        "text": "Biaya peredaran",
-        "sourceHash": "e237d280aa62b186"
+        "text": "Biaya bulanan",
+        "sourceHash": "878fd5ac843eb105"
       },
       "summary": {
         "text": "Biaya bulanan kecil untuk saldo besar agar kacang tetap berputar. 200 kacang pertama bebas biaya.",
-        "sourceHash": "c9efbe6aa5cb9873"
+        "sourceHash": "edfe490a2e42a16a"
       }
     },
     "privacy": {
@@ -723,7 +723,7 @@
       },
       "summary": {
         "text": "Keluar dari ponsel ini, atau hapus akunmu secara permanen, dan apa yang terjadi pada kacangmu.",
-        "sourceHash": "d28cb71428dd6615"
+        "sourceHash": "b012c3f160034f4b"
       }
     },
     "recovery": {

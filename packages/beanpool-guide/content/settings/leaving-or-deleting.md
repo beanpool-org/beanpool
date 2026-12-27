@@ -1,7 +1,7 @@
 ---
 slug: leaving-or-deleting
 title: Leaving or deleting your account
-summary: Sign out of this phone, or delete your account for good, and what happens to your beans.
+summary: Sign out of this phone, or delete your account for good, and what happens to your Beans.
 related: recovery, communities, holiday-mode, your-12-words
 ---
 
@@ -44,7 +44,7 @@ This cannot be undone, even with your 12 words.
 
 - You cannot delete while you have a deal under way, or a request waiting for an answer. Finish or cancel it first.
 - You cannot delete while a payment between communities is still going through. Try again when it has finished.
-- If you hold beans, they go to the Commons.
+- If you hold Beans, they go to the Commons.
 - If you are below zero, the Commons covers the debt.
 - If an admin had confirmed you and you owe Beans, the admins' names list keeps a note of what you owed for 3 years, and nobody can be confirmed against that entry until it is settled. See "What the admins can see".
 - Your profile becomes "Deleted Member".
@@ -55,7 +55,7 @@ This cannot be undone, even with your 12 words.
 - A poll you asked is closed. It keeps its question and its votes.
 - The block list your community kept for you goes too.
 - Your community's locked copy of your private contacts list is deleted, and so is an old one kept after a re-key. Your phone and your other communities keep theirs. See "Your private contacts".
-- If you help run a project or keep an enterprise, you stop being one of its collaborators or keepers. If you were a project's leader or an enterprise's lead keeper, the one who has been there longest takes over. If you were the only one, the project or enterprise pauses. Its beans stay with it.
+- If you help run a project or keep an enterprise, you stop being one of its collaborators or keepers. If you were a project's leader or an enterprise's lead keeper, the one who has been there longest takes over. If you were the only one, the project or enterprise pauses. Its Beans stay with it.
 - It deletes your account only in the community you are using. Your accounts in other communities stay.
 - Your community can never bring the account back. To come back, join again with a new invite. The global community takes no invites: to come back there, join again as a new account, with new 12 words or a sign-in, from a phone or browser that does not hold this account. The global community refuses the deleted account for good, and a phone that is still in another community keeps it. On such a phone the app says **This account's place in the global community was closed, so it can't join again.** and stops offering the door to that account. The same sentence comes for a member the community removed.
 
@@ -72,7 +72,7 @@ Your community's server deletes all of the above at once, apart from a message s
 - **Backups kept elsewhere.** If your community's server sends its backups to storage somewhere else, each one made before you deleted keeps your account as it was until the server deletes it there: after 30 days at most. These backups are locked: only the people your community trusts with its recovery code, and its owners, can open them.
 - **A note of the delete.** A short record of what was deleted, such as which two members were friends, stays for 30 days. The standby needs it to delete its copy.
 - **The server's console log.** It may show your name a while longer, until it fills up and is replaced. Nothing can change it.
-- **Your trades** stay in the ledger, under "Deleted Member", so everyone's beans still add up.
+- **Your trades** stay in the ledger, under "Deleted Member", so everyone's Beans still add up.
 - **Notices kept for other people.** For 7 days the server keeps the details of each notification it sent to the people you wrote to or dealt with, so their phone can show them (for example, that a message came in a chat). When you delete, your name and key are taken out of those notices, so one that said "Wren sent you a message" reads "A member sent you a message". The rest of a notice, such as which chat it was for, stays until its 7 days are up.
 
 ### What stays on this phone

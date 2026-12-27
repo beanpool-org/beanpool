@@ -3,7 +3,7 @@ slug: beans-and-the-global-community
 title: Fagioli e comunità globale
 summary: A cosa serve la comunità globale, una comunità tra tante, e cosa vi trovi: il contrassegno 🏘️ Comunità, la comunità d'esempio Example Valley, perché i fagioli attendono lì e come trovare o avviare una comunità locale.
 related: finding-a-community, how-it-works, joining, communities, your-balance, decisions
-source-hash: 55de617338c84bd8
+source-hash: 0d235f6fbf279f35
 ---
 
 ## A cosa serve la comunità globale
@@ -31,7 +31,7 @@ Una comunità locale aggiunge un registro di chi ha aiutato chi, in **fagioli**.
 Alcune parti di BeanPool risiedono in una comunità locale:
 
 - I fagioli e il tuo Mastro;
-- gli accordi, dove i fagioli sono custoditi al sicuro fino al completamento del lavoro;
+- gli accordi, dove i fagioli sono trattenuti in garanzia fino al completamento del lavoro;
 - le imprese e i fagioli condivisi dei Beni comuni;
 - le Decisioni, le votazioni che vincolano una comunità;
 - gli inviti.
@@ -55,7 +55,7 @@ Le schermate con il contrassegno mostrano **Valle di Esempio**: una comunità im
 
 - **Mastro:** un membro di esempio con 85 fagioli, margine di spesa fino a −200, un badge di fiducia e alcuni scambi recenti, come pane, un'ora di giardinaggio e alcune piantine.
 - **Beni comuni:** il Forno della Valle di Esempio, un'impresa gestita dai suoi membri, e una Decisione: un'area per il compostaggio, pagata con i fagioli condivisi dei Beni comuni.
-- **I tuoi accordi,** nel Mercato: tre accordi di esempio: uno in attesa di te, uno con i fagioli custoditi al sicuro e uno completato.
+- **I tuoi accordi,** nel Mercato: tre accordi di esempio: uno in attesa di te, uno con i fagioli trattenuti in garanzia e uno completato.
 
 Nessuno in Valle di Esempio ha un nome reale. Vedi "un vicino", "i Beni comuni" o "il Forno della Valle di Esempio". Nulla di tutto questo è reale e nulla ti appartiene.
 

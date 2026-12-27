@@ -4,7 +4,7 @@ title: Pesan
 summary: Mulai obrolan, kirim pesan dan foto, balas, beri reaksi, edit, hapus, bisukan, dan apa saja yang bersifat pribadi.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Obrolanmu. Obrolan pribadi terenkripsi penuh. Ketuk obrolan untuk membukanya.
-source-hash: 09dfbf2ab7785329
+source-hash: 30521e9533523f53
 ---
 
 ## Obrolan milikmu
@@ -23,7 +23,9 @@ Obrolan milik grup, usaha, atau acara berada di bawah **Grup**, bukan di sini. L
 - Di ponsel, obrolan dengan kesepakatan yang memerlukan tindakanmu memiliki tanda yang sama di bawah nama seperti di aplikasi web (lihat di bawah): **Tindakan Diperlukan (2)**, atau **Lepaskan kacang (2)** jika semuanya adalah Kacang milikmu yang perlu dilepaskan. Obrolan yang hanya memiliki kesepakatan selesai untuk dinilai bertuliskan **Perlu Ulasan**.
 - Di ponsel, jika pesan yang belum dibaca menunggu di komunitas lain yang kamu simpan, sebuah baris di bagian atas **Obrolan** menampilkannya (seperti "3 pesan baru di Castlemaine · Beralih"). Ketuk baris itu untuk beralih ke **Obrolan** komunitas tersebut. Pesan obrolan acara di sana tidak termasuk dalam baris itu: pesan-pesan itu ada di baris acara itu sendiri, di bawah **Grup**. Jumlahnya juga muncul di lembar BeanPool di samping komunitas tersebut.
 
-Di aplikasi web, ini adalah tab **Obrolan**. Tab ini mencantumkan semua obrolanmu, termasuk obrolan grup dan acara, dengan **Semua**, **Transaksi**, **Langsung**, dan **Grup** di bagian atas, dan tidak memiliki pencarian atau filter. Obrolan dengan kesepakatan yang memerlukan tindakanmu memiliki tanda di bawah nama, **Tindakan Diperlukan (2)**, atau **Lepaskan kacang (2)** jika semuanya adalah Kacang milikmu yang perlu dilepaskan. Tanda ini hanya menghitung kesepakatan yang langkah berikutnya ada padamu: Kacang milikmu yang disimpan dalam jaminan, atau permintaan pada listingmu yang menunggu jawabanmu. Kesepakatan tempat kamu yang dibayar tidak menambah apa pun padanya. Obrolan dengan kesepakatan selesai yang belum kamu nilai juga bertuliskan **Tindakan Diperlukan: Tinjau Mitra**.
+Di aplikasi web, ini adalah tab **Obrolan**, dengan **Pesan** dan **Grup** di bagian atas, seperti di ponsel. **Pesan** memiliki satu baris alat: **Cari**, tombol filter (pilihan yang sama seperti di ponsel), **Kontak** (atau **Impor kontak**), dan **Pesan baru**.
+
+Setiap obrolan menampilkan waktu pesan terakhirnya dan berapa yang belum kamu baca. Di bawah nama tertulis apa pesan terakhirnya, seperti **📷 Foto**, **🎤 Pesan suara**, atau **Pesan**; kata-katanya sendiri ada di dalam obrolan. Obrolan dengan kesepakatan yang memerlukan tindakanmu menyatakan **Tindakan Diperlukan (2)** di sana, atau **Lepaskan kacang (2)** jika semuanya adalah Kacang milikmu yang perlu dilepaskan. Tanda ini hanya menghitung kesepakatan yang langkah berikutnya ada padamu: Kacang milikmu yang ditahan dalam jaminan, atau permintaan pada listingmu yang menunggu jawabanmu. Kesepakatan tempat kamu yang dibayar tidak menambah apa pun padanya. Jika tidak ada langkah seperti itu, obrolan dengan kesepakatan selesai yang belum kamu nilai menyatakan **Tindakan Diperlukan: Tinjau Mitra**.
 
 Di bagian atas obrolan dengan satu orang, mengetuk namanya membuka profilnya (halaman usaha untuk sebuah usaha), di ponsel dan di web.
 
@@ -38,7 +40,7 @@ Saat kamu dan orang lain itu memiliki kesepakatan, kesepakatan itu disematkan di
 
 Di ponsel, obrolan dengan seseorang di komunitas lain yang kamu ikuti di ponsel itu juga menampilkan kesepakatan yang kamu miliki di sana, setelah komunitas itu menjawab tentangnya. **Lepaskan**, **Batal**, **⭐ Ulasan**, dan **Hentikan** pada kesepakatan tetap semuanya terjadi di komunitas itu: ponselmu tetap di tempatnya, dan tidak ada yang dikirim ke komunitas tempat kamu berada. Untuk membuka listing, atau untuk menjawab seseorang yang telah meminta listingmu, ketuk kartunya, atau **Buka** dengan nama komunitas itu di atasnya: ponselmu beralih ke sana.
 
-Jika kamu hanya membayar satu kesepakatan dalam obrolan, kesepakatan itu ada di bilah di atas pesan-pesan alih-alih di kartu: **⚠️ Perlu tindakan: lepaskan kacangnya** dengan **Lepaskan** dan **Batal** di ponsel, **🔒 Penahanan Jaminan** dengan **✅ Lepaskan kacang** dan **Batal** di aplikasi web. Jika kamu membayar beberapa kesepakatan, bilah itu menampilkan yang terbaru dan kartu-kartu menampilkan sisanya.
+Jika kamu hanya membayar satu kesepakatan dalam obrolan, kesepakatan itu ada di bilah di atas pesan-pesan alih-alih di kartu: **⚠️ Perlu tindakan: lepaskan kacangnya** dengan **Lepaskan** dan **Batal** di ponsel, sebuah baris seperti **🤝 45 kacang dalam jaminan** dengan **✅ Lepaskan kacang** dan **Batal** di aplikasi web. Jika kamu membayar beberapa kesepakatan, bilah itu menampilkan yang terbaru dan kartu-kartu menampilkan sisanya.
 
 ## Memulai obrolan
 
@@ -47,7 +49,7 @@ Jika kamu hanya membayar satu kesepakatan dalam obrolan, kesepakatan itu ada di 
 - Dari daftar anggota: **Obrolan**, lalu **Orang**, dan ketuk 💬 di samping nama anggota di **Komunitas** atau **Teman**.
 - Dari sebuah postingan: ketuk **Pesan** dan nama orang tersebut.
 
-Di aplikasi web, gunakan **Kirim Pesan** di profil mereka, 💬 di barisnya di bawah **Orang**, **✉️ DM Baru**, atau tombol **💬 Pesan** pada sebuah postingan.
+Di aplikasi web, gunakan **Kirim Pesan** di profil mereka, 💬 di barisnya di bawah **Obrolan**, lalu **Orang**, tombol **Pesan baru** di **Obrolan** (pensil), atau tombol **💬 Pesan** pada sebuah postingan.
 
 ## Mengirim pesan
 
@@ -66,14 +68,15 @@ Gunakan tombol-tombol ini alih-alih mengetik ulang pesan: jika pesan itu sudah s
 
 ## Balas, reaksi, edit, hapus
 
-Di ponsel, ketuk sebuah pesan. Tombol bulat kecil muncul di sampingnya:
+Di ponsel, ketuk sebuah pesan, atau tekan dan tahan. Sebuah menu terbuka dari bawah: baris yang kamu pilih, tujuh emoji, lalu ini, masing-masing hanya jika berlaku:
 
 - **Balas** mengutipnya di atas pesan yang kamu tulis berikutnya. Ketuk kutipan pada pesan terkirim untuk melompat kembali ke pesan yang dijawabnya.
-- **Beri reaksi** membuka tujuh emoji. Ketuk salah satu untuk menambahkannya, ketuk lagi untuk membatalkannya. Satu reaksi untuk setiap orang; mengetuk emoji lain akan menggantinya. Reaksi muncul sebagai lencana kecil di bawah pesan.
+- **Emoji** memberi reaksi pada pesan itu. Ketuk salah satu untuk menambahkannya, ketuk yang sama lagi untuk membatalkannya. Satu reaksi untuk setiap orang; mengetuk emoji lain akan menggantinya. Reaksi muncul sebagai lencana kecil di bawah pesan.
+- **Salin** menaruh kata-kata pesan itu di papan klipmu.
 - **Edit**, pada pesanmu sendiri, selama 15 menit setelah kamu mengirimnya. Pesan tersebut kemudian menampilkan **diedit**. Foto tidak dapat diedit.
 - **Hapus**, pada pesanmu sendiri, kapan saja — tidak ada batas waktu. Aplikasi menanyakan **Hapus untuk semua orang?** sekali. Pesan tersebut kemudian terbaca **Pesan ini telah dihapus** bagi kalian berdua, dan tidak ada yang dapat bereaksi atau membalasnya.
 
-Tombol yang sama ada di obrolan grup. Lihat "Grup".
+Menu yang sama ada di obrolan grup. Lihat "Grup". Ketuk di luarnya, atau gunakan **Kembali** di ponselmu, untuk menutupnya.
 
 Kedua aplikasi memiliki **Balas**, **Beri reaksi**, **Edit**, dan **Hapus** (di aplikasi web, semuanya berupa kata-kata kecil di setiap pesan).
 
@@ -109,7 +112,7 @@ Ketuk **⋯** di kanan atas (**⋮** di obrolan grup), lalu **Bisukan pemberitah
 
 ## Memblokir seseorang dari obrolan
 
-Ketuk nama mereka di bagian atas obrolan untuk membuka profil mereka (halaman usaha untuk sebuah usaha), di ponsel dan di web. Ketuk **Blokir**, lalu konfirmasi: **Blokir Pengguna** di aplikasi ponsel (**Blokir** di halaman usaha), **Oke** di aplikasi web. Di aplikasi web, kamu juga dapat mengetuk **Blokir** di bagian atas obrolan, lalu **Oke**. Lihat "Memblokir seseorang".
+Ketuk nama mereka di bagian atas obrolan untuk membuka profil mereka (halaman usaha untuk sebuah usaha), di ponsel dan di web. Di profil seseorang, **Blokir** ada di bawah **⋯** (aplikasi ponsel versi lama menampilkan **Blokir** di halaman). Lalu konfirmasikan dengan **Blokir**. Aplikasi ponsel versi lama menyebutnya **Blokir Pengguna**. Di aplikasi web kamu juga dapat mengetuk **Blokir** di bagian atas obrolan. Lihat "Memblokir seseorang".
 
 ## Permintaan pesan
 

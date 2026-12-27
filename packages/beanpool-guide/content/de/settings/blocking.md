@@ -4,16 +4,16 @@ title: Jemanden blockieren
 summary: Beiträge und Nachrichten einer Person ausblenden und dies später wieder aufheben.
 related: reporting, messages, privacy, getting-help
 help: Personen, die du blockiert hast. Deren Inhalte sind für dich unsichtbar; hier kannst du jemanden wieder freigeben.
-source-hash: d1dac7cc33d37214
+source-hash: 4ba520b93dec17a1
 ---
 
 ## Blockieren
 
-- Auf dem Profil der Person: Tippe auf **Blockieren** oder weiter unten auf **Blockieren** und ihren Namen.
-- Bei einem ihrer Beiträge (Smartphone-App): Tippe auf **Benutzer blockieren**. Ein Beitrag in der Web-App hat keine Blockieren-Schaltfläche.
-- Aus einem Chat: Tippe oben auf den Namen, um das Profil zu öffnen (bei einem Betrieb dessen Seite), auf dem Smartphone und im Web, und dann auf **Blockieren**. In der Web-App bietet ein Einzel-Chat oben ebenfalls **Blockieren**.
+- Auf dem Profil der Person: Tippe auf **⋯** (**Weitere Optionen**), dann auf **Blockieren** und ihren Namen. In einer älteren Telefon-App tippe auf **Blockieren** oder weiter unten auf **Blockieren** und ihren Namen.
+- Bei einem ihrer Beiträge oder Veranstaltungen: Tippe unten auf **Blockieren** und ihren Namen. Eine ältere Telefon-App hat bei einem Beitrag **Benutzer blockieren** und bei einer Veranstaltung keine Blockierung.
+- Aus einem Chat: Tippe oben auf den Namen, um das Profil zu öffnen (bei einem Betrieb dessen Seite), auf dem Smartphone und im Web, und blockiere sie dort. In der Web-App bietet ein Einzel-Chat oben ebenfalls **Blockieren**.
 
-Bestätige in der Smartphone-App mit **Benutzer blockieren** (auf der Seite eines Betriebs mit **Blockieren**). In der Web-App bittet dein Browser um Bestätigung: Tippe auf **OK**.
+Ein Fenster bittet dich um Bestätigung: Tippe auf **Blockieren**. Darin ist ein Haken, **Also report** (der Name) **to the moderators**, der aus ist, bis du ihn antippst. Mit Haken wählst du einen Grund, und die Schaltfläche heißt **Block and report**. In einer älteren Telefon-App bestätige mit **Benutzer blockieren** (auf der Seite eines Betriebs mit **Blockieren**).
 
 ## Was es bewirkt
 
@@ -22,7 +22,7 @@ Bestätige in der Smartphone-App mit **Benutzer blockieren** (auf der Seite eine
 - Sie verschwindet aus deinen Chats und aus der Mitgliederliste, und ihr könnt euch gegenseitig keine Nachrichten senden. In der Smartphone-App wird eine Person, die du hinzugefügt hattest, weiterhin auf deinem Tab **Freunde** angezeigt: Siehe unten „Was es nicht bewirkt“. Die Web-App blendet sie aus jeder Liste aus.
 - Ihre Pulse-Beiträge werden weiterhin angezeigt. Auf dem Smartphone werden auch ihre Stecknadeln auf der Karte weiterhin angezeigt. Die Karte der Web-App blendet sie aus.
 - In deinem Buch zeigen Bohnen von ihr „Bohnen von einem blockierten Mitglied“ anstelle einer von ihr gesendeten Notiz an.
-- Eine Meldung geht an die Moderatoren deiner Community, die den Fall prüfen können.
+- Blockieren beschuldigt niemanden: Es geht keine Meldung raus, wenn du nicht darum bittest. Eine ältere Telefon-App ist anders: Dort sendet das Blockieren auch eine Meldung an die Moderatoren deiner Community.
 
 ## Was deine Community dagegen unternimmt
 
@@ -58,6 +58,7 @@ Wenn der Server deiner Community zu alt ist, um Blockierungen zu speichern, verb
 - Wenn du die Smartphone-App neu installierst oder ein anderes Smartphone verwendest, speichert deine Community deine Blockierungen weiterhin, sodass dich die Nachrichten der Person auch dann nicht erreichen. Die Smartphone-App erhält deine Liste nicht zurück: Blockiere die Person dort erneut, um ihre Beiträge auszublenden.
 - In der Web-App speichert deine Community deine Blockierungen mit deinem Konto. Melde dich in einem beliebigen Browser an, und sie sind wieder da. Das Abmelden hinterlässt auf diesem Computer nichts darüber. Siehe „BeanPool im Webbrowser nutzen“.
 - Die Personen, die den Server deiner Community betreiben, können sehen, wen du blockiert hast, in beiden Apps, genau wie sie Meldungen einsehen können.
+- Die Moderatoren deiner Community sehen, wie viele Mitglieder jemanden blockiert haben, nicht wer. Wenn mehrere Mitglieder innerhalb eines Monats dieselbe Person blockieren, wird den Eigentümern und Admins diese Zahl mitgeteilt. In einer kleinen Community kann man bei einer Zahl leicht erraten, wer es war.
 - Eine in der Smartphone-App eingerichtete Blockierung wird auch in der Web-App angezeigt. Eine in der Web-App eingerichtete Blockierung wird in der Smartphone-App nicht angezeigt, aber deine Community speichert sie, sodass dich die Nachrichten der Person in keiner der beiden Apps erreichen. Die Smartphone-App liest sie ebenfalls: Sie zeigt keine Nachrichtenanfrage von dieser Person an, in keiner Community auf dem Smartphone, und nimmt nie eine für dich an.
 - Eine in der Web-App eingerichtete Blockierung gilt nur in dieser Community. Um jemanden in all deinen Communitys zu blockieren, blockiere die Person in der Smartphone-App.
 - Wenn du jemanden in der Web-App freigibst, den du in der Smartphone-App blockiert hast, gib die Person auch in der Smartphone-App frei. Das Smartphone führt seine eigene Liste und blendet die Person weiterhin aus.

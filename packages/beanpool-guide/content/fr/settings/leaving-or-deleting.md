@@ -3,42 +3,48 @@ slug: leaving-or-deleting
 title: Quitter ou supprimer le compte
 summary: Déconnectez-vous de ce téléphone ou supprimez définitivement votre compte, et découvrez ce que deviennent vos haricots.
 related: recovery, communities, holiday-mode, your-12-words
-source-hash: e973cebb2a5a92e7
+source-hash: 0b1f70ae4317fe59
 ---
 
 ## Deux choix
 
-Ouvrez les **Paramètres** et touchez **Suppression de compte et déconnexion**, tout en bas. Vous pouvez :
+Ouvrez les **Paramètres**. Tout en bas, sous **Leaving**, vous pouvez :
 
-- **Retirer de cet appareil uniquement :** déconnecter ce téléphone. Votre compte reste dans votre communauté. Vous pouvez revenir grâce à vos 12 mots, ou avec un compte de connexion associé.
-- **Supprimer définitivement le compte :** supprimer pour de bon votre compte dans cette communauté. Le téléphone conserve votre clé pour vos autres communautés.
+- **Sign out of this phone** (dans l'application web, **Sign out of this browser**) : votre compte quitte ce téléphone et reste dans votre communauté. Vous pouvez revenir grâce à vos 12 mots, ou avec un compte de connexion associé.
+- **Delete my account :** supprimer pour de bon votre compte dans cette communauté. Le téléphone conserve votre clé pour vos autres communautés.
 
 Vous vous absentez quelque temps ? Le Mode vacances est peut-être ce qu'il vous faut. Voir « En vacances ».
 
-## Se déconnecter de ce téléphone
+## Se déconnecter
 
-- Touchez **Déconnexion (cet appareil uniquement)**.
-- Tapez **WIPE** et touchez **Confirmer la déconnexion**.
-- Validez le contrôle de l'écran de verrouillage de votre téléphone, puis touchez **Se déconnecter** pour confirmer.
+Touchez **Sign out of this phone**. L'application vérifie d'abord que vous avez un moyen de revenir sur votre compte : vos 12 mots conservés, ou un compte de connexion associé. Elle ne vous empêche jamais de vous déconnecter.
 
-Dans l'application web, touchez **Déconnexion (cet appareil uniquement)**, puis **Confirmer la déconnexion**. Il n'y a pas de mot **WIPE** à taper ni d'étape d'écran de verrouillage.
+- **Vous avez un moyen de revenir.** L'application dit comment vous revenez. Touchez **Sign out**.
+- **Vous n'avez pas dit avoir conservé vos 12 mots, et aucun compte de connexion n'est associé.** L'application indique **Keep your 12 words first**. Touchez **Afficher mes 12 mots** et notez-les, ou touchez **J'ai toujours mes 12 mots** si vous les avez.
+- **Ce téléphone n'a pas de copie de vos 12 mots, et aucun compte de connexion n'est associé.** L'application indique **Keep a way back in first**. Touchez **Associer un compte de connexion**, là où votre communauté en accepte un, ou touchez **J'ai toujours mes 12 mots** si vous les avez sur papier.
+- **Pour partir sans moyen de revenir,** touchez **Sign out without them** (ou **Se déconnecter quand même**), puis **Se déconnecter quand même**. Vous ne pourrez pas revenir par vous-même. Il faudrait demander aux administrateurs de votre communauté, et ils ne pourront peut-être pas vous aider.
 
-Votre compte et chaque communauté enregistrée sont retirés de ce téléphone. Il en va de même pour les liens vers Instagram ou TikTok configurés pour vos canaux, ainsi que ce que vous avez marqué d'une étoile sous **Pour vous**. Dans l'application mobile, votre communauté conserve vos étoiles avec votre compte, elles reviennent donc en même temps que vous. Votre liste de blocage reste sur le téléphone, conservée pour votre compte : revenez avec le même compte et vos blocages sont toujours là. Un autre compte sur ce téléphone n'en hérite pas. Dans l'application web, votre communauté conserve vos blocages avec votre compte : reconnectez-vous, sur n'importe quel navigateur, et ils sont de retour. Rien ne reste à leur sujet sur l'ordinateur. **Sans vos 12 mots, vous ne pourrez pas revenir.** Vérifiez que vous les possédez avant de continuer.
+Si l'application n'arrive pas à joindre votre communauté, elle ne peut pas vérifier, et elle le dit. Elle vous demande alors de conserver d'abord un moyen de revenir, même si vous en avez un.
 
-Un téléphone restauré à l'aide d'un compte de connexion peut ne pas avoir de 12 mots. Les Paramètres l'indiquent. Dans ce cas, **sans compte de connexion associé, vous ne pourrez pas revenir.** L'application vous en avertit avant la déconnexion, et **Vérifier d'abord la Protection du compte** vous y conduit directement. Si vous avez noté vos mots sur papier, ajoutez-les d'abord au téléphone (voir « Vos 12 mots »).
+Le téléphone demande le contrôle de l'écran de verrouillage avant la déconnexion. L'application web n'a pas d'écran de verrouillage à demander, et déconnecte aussitôt.
+
+Votre compte et chaque communauté enregistrée sont retirés de ce téléphone. Il en va de même pour les liens vers Instagram ou TikTok configurés pour vos canaux, ainsi que ce que vous avez marqué d'une étoile sous **Pour vous**. Dans l'application mobile, votre communauté conserve vos étoiles avec votre compte, elles reviennent donc en même temps que vous. Votre liste de blocage reste sur le téléphone, conservée pour votre compte : revenez avec le même compte et vos blocages sont toujours là. Un autre compte sur ce téléphone n'en hérite pas. Dans l'application web, votre communauté conserve vos blocages avec votre compte : reconnectez-vous, sur n'importe quel navigateur, et ils sont de retour. Rien ne reste à leur sujet sur l'ordinateur.
 
 ## Supprimer votre compte
 
-- Touchez **Supprimer définitivement le compte**.
-- L'application vérifie les autres communautés sur ce téléphone et indique ce qui reste. Patientez un instant.
-- Tapez **DELETE** ou votre nom et touchez **Purger définitivement le compte**.
-- Validez le contrôle de l'écran de verrouillage de votre téléphone, puis touchez **Purger définitivement** pour confirmer.
+- Touchez **Delete my account**. Un seul écran dit ce qui disparaît et ce qui reste sur ce téléphone.
+- L'application vérifie d'abord les autres communautés sur ce téléphone. Patientez un instant.
+- Tapez votre nom, tel que l'écran l'affiche, ou tapez **DELETE**.
+- Touchez **Delete my account**, puis validez le contrôle de l'écran de verrouillage de votre téléphone. Rien d'autre n'est demandé après cela.
 
-Dans l'application web, tapez **DELETE** ou votre nom et touchez **Supprimer définitivement le compte**. Il n'y a pas d'étape d'écran de verrouillage.
+L'application web a le même écran. Elle n'a pas d'écran de verrouillage à demander, elle supprime donc quand vous touchez **Delete my account**.
+
+L'écran propose aussi deux sorties plus douces : **Sign out instead** et **Mode vacances**.
 
 Cette opération est irréversible, même avec vos 12 mots.
 
-- Vous ne pouvez pas supprimer votre compte tant qu'un accord est en cours. Terminez-le ou annulez-le d'abord.
+- Vous ne pouvez pas supprimer votre compte tant qu'un accord est en cours, ou qu'une demande attend une réponse. Terminez-le ou annulez-le d'abord.
+- Vous ne pouvez pas supprimer votre compte tant qu'un paiement entre communautés est en cours. Réessayez quand il est terminé.
 - Si vous détenez des haricots, ils vont aux Communs.
 - Si votre solde est négatif, les Communs couvrent la dette.
 - Si un administrateur vous avait confirmé et que vous devez des haricots, la liste des noms des administrateurs conserve une trace de ce que vous deviez pendant 3 ans, et personne ne peut être confirmé sur cette entrée tant que ce n'est pas réglé. Voir « Ce que voient les admins ».
@@ -77,8 +83,9 @@ Le serveur de votre communauté supprime immédiatement tout ce qui précède, �
 - **S'il s'agit de la dernière communauté sur ce téléphone dont vous êtes membre,** votre clé et vos 12 mots quittent également le téléphone, tout comme lors d'une déconnexion. Notez vos 12 mots au préalable : ils vous permettront de revenir dans toute communauté non répertoriée sur ce téléphone.
 - **Si le coffre-fort de clés de BeanPool conserve une copie de votre clé,** issue d'un compte de connexion associé, l'application la retire d'abord, tant que votre clé est encore présente sur le téléphone. Seule votre clé peut la retirer, après quoi personne ne le pourrait. Le coffre-fort la supprime immédiatement, et de ses sauvegardes sous 30 jours.
 - Si le coffre-fort ne confirme pas le retrait, l'application vous l'indique, et votre clé reste pour l'instant sur le téléphone. Touchez **Réessayer**, ou **Supprimer quand même** : votre clé quitte le téléphone et la copie du coffre-fort reste, verrouillée à votre compte de connexion. Pour la retirer plus tard, il vous faudra récupérer votre clé, avec vos 12 mots ou ce compte de connexion, ainsi qu'une communauté dont vous êtes membre : dans **Protection du compte**, ouvrez **D'où votre compte peut être récupéré** et touchez **Retirer** à côté de cette copie.
-- Pour retirer totalement BeanPool de ce téléphone, utilisez **Déconnexion (cet appareil uniquement)**.
+- Pour retirer totalement BeanPool de ce téléphone, utilisez **Sign out of this phone**.
 - Si la communauté refuse la suppression ou ne répond pas dans les 20 secondes, rien ne change sur le téléphone. L'application le signale, et vous pouvez réessayer.
+- Si aucune réponse claire n'est arrivée, l'application ne peut pas savoir si votre compte y a été supprimé, et indique **No clear answer**. Réessayez : s'il a été supprimé, cela termine l'opération sur le téléphone.
 
 L'application web conserve votre clé dans le navigateur pour l'adresse web de chaque communauté, et la suppression ne la retire que pour cette adresse. L'application mobile et les adresses web des autres communautés conservent leur propre copie. Si vous avez orienté l'application web vers une autre communauté sous **Avancé / Sous-système**, et que la communauté liée à cette adresse web vous compte toujours parmi ses membres, la clé reste et l'application web revient à cette communauté. Si l'application mobile a placé une copie de votre clé dans le coffre-fort de clés de BeanPool, la suppression dans l'application web ne la retire pas. Retirez-la d'abord dans l'application mobile : dans **Protection du compte**, ouvrez **D'où votre compte peut être récupéré** et touchez **Retirer** à côté de cette copie.
 
@@ -89,7 +96,7 @@ Quand la communauté sélectionnée sur le téléphone ne vous compte pas parmi 
 - **Vous n'êtes pas encore membre ici**, sur la communauté globale, que tout le monde peut rejoindre. Votre compte est intact : touchez **Rejoindre avec ce compte** pour la rejoindre avec la clé et les 12 mots que vous possédez déjà, ou basculez vers l'une de vos communautés. Pour essayer une autre communauté, touchez **Ce n'est pas cette communauté ? Saisissez une autre adresse**.
 - **Cette communauté ne vous reconnaît pas**, sur une communauté où l'on entre sur invitation. En général, l'adresse est erronée ou vous ne l'avez pas encore rejointe. Basculez vers l'une de vos communautés, saisissez une autre adresse et touchez **Se reconnecter**, ou touchez **Coller une invitation** et **Rejoindre avec cette invitation** si vous en avez une. La communauté globale est également proposée, avec une ligne indiquant si vous pouvez la rejoindre dès maintenant.
 - Sur une communauté en avant-première privée, sa propre phrase, **Cette communauté est en avant-première privée. Demandez une invitation à son propriétaire.**, avec un champ pour coller une invitation remise par son propriétaire ou un administrateur.
-- **Votre compte dans** (le nom de la communauté) **a été fermé**, si vous l'y avez supprimé ou si la communauté vous en a retiré. Vos autres communautés ne sont pas affectées : basculez vers l'une d'elles ou, si l'application le propose, rejoignez la communauté globale. Si la communauté vous a retiré, elle conserve toujours votre profil : touchez **Supprimer mon compte sur** (son nom) pour l'effacer. Cela ouvre les **Paramètres** sur **Supprimer définitivement le compte**, selon les étapes décrites plus haut. Les Paramètres sont le seul endroit que l'application ouvre encore pour cette communauté ; tout autre écran vous ramène à cette page.
+- **Votre compte dans** (le nom de la communauté) **a été fermé**, si vous l'y avez supprimé ou si la communauté vous en a retiré. Vos autres communautés ne sont pas affectées : basculez vers l'une d'elles ou, si l'application le propose, rejoignez la communauté globale. Si la communauté vous a retiré, elle conserve toujours votre profil : touchez **Supprimer mon compte sur** (son nom) pour l'effacer. Cela ouvre les **Paramètres** sur **Delete my account**, selon les étapes décrites plus haut. Les Paramètres sont le seul endroit que l'application ouvre encore pour cette communauté ; tout autre écran vous ramène à cette page.
 
 **Se reconnecter**, ainsi que le choix de l'une de vos communautés, interrogent d'abord cette communauté. Le téléphone ne bascule que si elle vous compte parmi ses membres (ou si vous avez choisi de la visiter en tant qu'invité). Si ce n'est pas le cas, rien ne change : le téléphone reste sur la communauté où il se trouvait, votre liste de communautés demeure inchangée, et l'application présente la page de cette communauté, précisant que votre téléphone se trouve toujours là où il était et que rien n'a été modifié.
 
@@ -97,7 +104,7 @@ Si une autre communauté sur ce téléphone vous compte toujours parmi ses membr
 
 ### Si votre communauté vous a retiré
 
-Lorsqu'une communauté retire un membre, elle conserve son profil, afin qu'un vote puisse le réintégrer. Vous pouvez néanmoins toujours supprimer votre compte. Dans l'application mobile, la page indiquant que votre compte y a été fermé comporte le bouton **Supprimer mon compte sur** (le nom de la communauté), qui ouvre **Supprimer définitivement le compte** dans les **Paramètres** : les étapes détaillées plus haut. Ensuite :
+Lorsqu'une communauté retire un membre, elle conserve son profil, afin qu'un vote puisse le réintégrer. Vous pouvez néanmoins toujours supprimer votre compte. Dans l'application mobile, la page indiquant que votre compte y a été fermé comporte le bouton **Supprimer mon compte sur** (le nom de la communauté), qui ouvre **Delete my account** dans les **Paramètres** : les étapes détaillées plus haut. Ensuite :
 
 - Vos nom, photo, présentation, coordonnées, amis et copies de récupération par compte de connexion sont effacés, tout comme les textes, photos et lieux de vos publications, à l'exception de vos sondages.
 - Chaque message rédigé par vous affiche désormais **Ce message a été supprimé**, et les photos que vous avez envoyées sont supprimées.

@@ -3,7 +3,7 @@ slug: trust-badges
 title: Güven rozetleri
 summary: Yeni Gelen, Sakin, Temsilci ve Büyük. Anlamları ve neden ayrıcalık kilidi açmadıkları.
 related: credit-line, trading-partner-limit, your-profile, how-it-works
-source-hash: 02666fe9d2a39450
+source-hash: adb2e88c9f9a3f59
 ---
 
 ## Nedirler
@@ -31,7 +31,7 @@ Güveninizin değiştirdiği şey, kredi limitinizin ne kadar derine inebileceğ
 - **Güven puanınızı oluşturanlar:** Pazar'da ne kadar takas yaptığınız, kaç kişiyle yaptığınız ve hakkınızdaki yorumlar.
 - Gönderilerde ve profillerde her üyenin adının yanında.
 
-Telefonda Pazar'ın **Güven** filtresi yalnızca belirli bir rozete veya daha yükseğine sahip üyelerin gönderilerini, yalnızca **Yeni Gelenler**'i veya henüz takas yapmamış **Kurucu** üyeleri gösterebilir. Web uygulamasında **🌱 Yeni üyeler**, henüz takas yapmamış üyelerin gönderilerini gösterir.
+Rozetler Pazar'ı filtrelemez. Telefonda ve web uygulamasında **Daha fazla**'ya dokunun ve henüz takas yapmamış üyelerin gönderilerini görmek için **Yeni üyeler** seçeneğini açın.
 
 ## Yöneticiler ve rozetler
 

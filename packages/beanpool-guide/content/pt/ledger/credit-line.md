@@ -3,7 +3,7 @@ slug: credit-line
 title: Sua linha de crédito
 summary: Até quanto você pode ficar abaixo de zero e como esse valor aumenta.
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: a5f90f2afc41fcef
+source-hash: 5220e31b412ada33
 ---
 
 ## O que é
@@ -17,11 +17,13 @@ No **Registro**, no topo, um cartão mostra **Seu saldo** como uma barra com as 
 - o ponto é onde seu saldo está agora;
 - o **0**, no meio, é **em equilíbrio**: você deu tanto quanto recebeu;
 - a extremidade esquerda é o **seu limite**: o valor mais baixo que seu saldo pode atingir;
-- **+200** é onde a **começa a taxa**: com mais de 200 feijões, uma pequena começa a taxa a valer sobre a parte acima disso (consulte "Taxa de circulação");
+- **+200** é onde **começa a taxa**: com mais de 200 feijões, uma pequena taxa mensal passa a valer sobre a parte acima disso (consulte "A taxa mensal");
 - a faixa fina sob a metade esquerda mostra de que é feita a sua linha de crédito: um bloco cheio é crédito que você conquistou negociando, um bloco só com contorno é crédito que alguém garante por você;
 - uma parte listrada está fechada por enquanto: suas Ofertas ativas a abrem.
 
 Antes de você ter uma linha de crédito, a metade esquerda fica listrada e diz **ainda sem crédito**.
+
+Se um administrador congelou sua linha de crédito, não há barra nem nada para tocar aqui. No lugar, um cartão diz **Sua linha de crédito está congelada**.
 
 Em **Carteira**, abaixo das abas, duas frases dão os totais, por exemplo "Você deve 50 feijões" e "Você ainda pode gastar 450 da sua linha de crédito de 500." Abaixo delas, e de qualquer nota, uma linha nomeia as partes, e sempre a linha inteira, por exemplo "Linha de crédito 500: ■ Conquistado negociando até agora 0 · □ @Jane recomendou 500".
 

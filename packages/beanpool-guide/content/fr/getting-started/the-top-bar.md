@@ -3,7 +3,7 @@ slug: the-top-bar
 title: Barre du haut
 summary: Le haricot, les petites icônes signalant ce qui vous attend et les boutons en haut à droite.
 related: home, the-bean, communities, my-deals, decisions, messages, notifications
-source-hash: 1ee73b439768b273
+source-hash: ac72478518cebac2
 ---
 
 ## Ce qu'elle contient
@@ -14,13 +14,13 @@ Sur le téléphone, la barre en haut de l'écran est identique sur chaque onglet
 - **Les icônes signalant ce qui vous attend :** uniquement tant que quelque chose attend votre action.
 - **L'icône ?, l'icône d'invitation, les Paramètres et votre photo.**
 
-Dans un navigateur web, la barre du haut est plus simple. Elle présente l'état de la connexion sur la gauche, le nom de la page, et votre profil, le **?** et les Paramètres sur la droite. Elle n'a ni volet haricot ni icône d'invitation : les **Invitations** se trouvent sous **Membres**. Les onglets se trouvent le long du bas, ou le long du côté gauche sur un écran large.
+Dans un navigateur web, la barre du haut est plus simple. Elle présente l'état de la connexion sur la gauche, le nom de la page, et votre profil, le **?**, l'icône d'invitation et les Paramètres sur la droite. Elle n'a pas de volet haricot. Les onglets se trouvent le long du bas, ou le long du côté gauche sur un écran large.
 
 L'application web a aussi les icônes de ce qui vous attend, là où elles ont la place :
 
 - **Sur un téléphone :** dans la barre du haut, entre le nom de la page et votre profil. Le nom de la page vient toujours en premier. S'il n'y a pas de place pour toutes les icônes, les dernières se replient dans **•••**. S'il y a de la place pour moins d'une icône, un petit nombre indique combien de choses vous attendent. S'il n'y a pas de place du tout, elles ne s'affichent pas. Touchez **•••** ou le nombre pour toutes les voir.
 - **Sur l'onglet Carte d'un téléphone :** elles ne s'affichent pas, afin de ne jamais couvrir **BeanPool** en haut.
-- **Sur un écran large :** en bas de la barre latérale, au-dessus de l'état de la connexion, du **?** et des Paramètres.
+- **Sur un écran large :** en bas de la barre latérale, au-dessus de l'état de la connexion, le **?**, l'icône d'invitation et les Paramètres.
 
 ## Le haricot
 

@@ -3,7 +3,7 @@ slug: when-a-deal-goes-wrong
 title: Makubaliano yakiharibika
 summary: Kughairi makubaliano, na kinachotokea msipoweza kukubaliana.
 related: a-deal-step-by-step, standing-deals, getting-help, reporting, rules
-source-hash: 61847c0e30c0aca7
+source-hash: cb682ba6f8ef21da
 ---
 
 ## Zungumzeni kwanza
@@ -13,10 +13,10 @@ Matatizo mengi hutokana na kutoelewana. Gusa **Ujumbe** kwenye chapisho na mzung
 ## Kughairi
 
 - **Kabla ya kukubaliana:** mtu aliyeomba anagusa **Ondoa Ombi**. Mtu aliyechapisha Hitaji anagusa **Kataa**, kisha **Kataa**, na anaweza kuongeza ujumbe mfupi. Ombi ambalo halijibiwi na mtu yeyote linamalizika lenyewe baada ya siku 7.
-- **Wakati maharagwe yanapozuiliwa:** yeyote kati yenu anaweza kugusa **Ghairi Uzuiaji wa Amana**, kisha **Ndiyo, Ghairi**. Maharagwe yote yaliyozuiliwa yanamrudia mtu anayelipa, na chapisho linarudi tena sokoni. Mtu huyo mwingine anaarifiwa.
+- **Wakati maharagwe yanapozuiliwa:** yeyote kati yenu anaweza kugusa **Ghairi makubaliano**, kisha kuthibitisha. Programu ya simu ya zamani inasema **Ghairi Uzuiaji wa Amana**, kisha **Ndiyo, Ghairi**. Maharagwe yote yaliyozuiliwa yanamrudia mtu anayelipa, na chapisho linarudi tena sokoni. Mtu huyo mwingine anaarifiwa.
 - **Mkataba wa kudumu:** hakuna kinachozuiliwa, kwa hivyo hakuna uzuiaji wa kughairi. Yeyote kati yenu anaweza kugusa **Sitisha…** wakati wowote, kisha **Isitishe** (**Sawa** kwenye programu ya wavuti). Wiki au mwezi ambao tayari umelipwa unabaki umelipwa, na hakuna kitu zaidi kinachochukuliwa. Ikiwa malipo yanayofuata hayakuweza kulipwa, kitufe kinasema **Sitisha sasa**, na mkataba unaisha mara moja bila deni lolote kupitia programu. Tazama "Mikataba ya kudumu".
 
-Kwenye programu ya wavuti, **Ondoa Ombi** ni **Ghairi Ofa**, na **Kataa** hukataa mara moja, bila ujumbe. Ili kufuta makubaliano yaliyozuiliwa huko, gusa **Ghairi Uzuiaji**, kisha **Sawa**.
+Kwenye programu ya wavuti, **Ondoa Ombi** ni **Ghairi Ofa**, na **Kataa** hukataa mara moja, bila ujumbe. Ili kufuta makubaliano yaliyozuiliwa huko, gusa **Ghairi makubaliano**, kisha **Sawa**.
 
 Mtu yeyote anaweza kughairi peke yake, wakati wowote kabla ya maharagwe kutolewa. Hiyo inajumuisha baada ya kazi kufanyika. Hilo likikupata, zungumza naye, na kisha na wasimamizi wa jumuiya yako.
 

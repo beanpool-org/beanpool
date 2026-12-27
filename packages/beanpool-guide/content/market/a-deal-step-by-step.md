@@ -7,11 +7,11 @@ related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals
 
 ## The idea
 
-When a deal starts, the person paying has their beans **held in trust**: nobody can spend these beans until the deal ends. When the job is done, the person paying releases them and the other person is paid.
+When a deal starts, the person paying has their Beans **held in trust**: nobody can spend these Beans until the deal ends. When the job is done, the person paying releases them and the other person is paid.
 
 Most posts priced by the week or the month make a **standing deal** instead. It holds nothing: each week or month is paid when it starts. This page is about the other deals. For a standing deal, and which posts make one, see "Standing deals".
 
-You can ask for, accept or approve up to 100 deals in any 24 hours. A deal you pay for counts as one of your 100 payments a day too (see "Sending a gift"). Releasing beans, cancelling and being paid are never limited.
+You can ask for, accept or approve up to 100 deals in any 24 hours. A deal you pay for counts as one of your 100 payments a day too (see "Sending a gift"). Releasing Beans, cancelling and being paid are never limited.
 
 ## Taking up someone's Offer
 
@@ -19,7 +19,7 @@ You can ask for, accept or approve up to 100 deals in any 24 hours. A deal you p
 - If it is priced by the hour, say how many hours.
 - If it is priced **Each**, a box asks **How many would you like?** Choose a number, or all of them. See "Selling more than one".
 - If it is priced by the week or the month, a **Take this up?** screen opens instead, and the first week or month is paid straight away. See "Standing deals".
-- Tap **Confirm**. Your beans are held straight away, and the seller is told. There is no waiting for the seller to say yes.
+- Tap **Confirm**. Your Beans are held straight away, and the seller is told. There is no waiting for the seller to say yes.
 - A chat with the seller opens. Agree when and where.
 
 You can pay with the Beans you hold before you have shared an Offer. If paying needs credit someone gave you and you haven't shared one yet, the app says so, with **Post my Offer**. See "Credit someone gave you".
@@ -30,30 +30,30 @@ You can pay with the Beans you hold before you have shared an Offer. If paying n
 - Your request shows the market fee and what you get, such as **You asked for 20 Beans. After the 1.5% market fee you get 19.70 Beans.** An older phone app says the same in longer words. The fee goes to your community's Commons, and comes off when you are paid.
 - The person who posted it decides. Until then you can tap **Withdraw Request**. If they do not answer in 7 days, the request ends by itself and you are both told.
 - They see your request under **Fulfillment Requests**, and can **Message** you, **Deny** it or **Approve and hold in trust** (**Approve** when nothing is to pay; an older phone app says **Approve & Commit**).
-- When they approve, their beans are held. Unless the post is Repeatable, anyone else who offered sees their request marked declined.
+- When they approve, their Beans are held. Unless the post is Repeatable, anyone else who offered sees their request marked declined.
 
 In the web app, **Withdraw Request** is **Cancel Offer**. The person who posted the Need can only **Deny** or approve there: a request has no **Message** button.
 
-## While the beans are held
+## While the Beans are held
 
 A standing deal holds nothing, so none of this applies to it: it has no **Release Beans** and no button to call a hold off. See "Standing deals".
 
 Both of you see a **Message** button to talk, and **Cancel deal** to call it off (an older phone app says **Cancel Trust Hold**).
 
 - Do the job, or hand over the thing.
-- The person paying taps **Release Beans**, then **Release Beans** again to confirm. For hourly work they first enter the hours actually worked. If it was less, the rest goes back to them. If it was more, the extra is taken from them. Every hour is paid at the rate the deal was made at. Before they confirm, the app says how many beans will go and to whom, such as **Releasing 100 Beans to Kofi** (an older phone app says **Transferring**).
+- The person paying taps **Release Beans**, then **Release Beans** again to confirm. For hourly work they first enter the hours actually worked. If it was less, the rest goes back to them. If it was more, the extra is taken from them. Every hour is paid at the rate the deal was made at. Before they confirm, the app says how many Beans will go and to whom, such as **Releasing 100 Beans to Kofi** (an older phone app says **Transferring**).
 - The seller is paid at once, less the 1.5% market fee, which goes to your community's Commons.
 
-Only the person paying can release the beans. There is no time limit: beans stay held until they are released or the deal is cancelled. After a week, and every week after that, the person paying gets a reminder.
+Only the person paying can release the Beans. There is no time limit: Beans stay held until they are released or the deal is cancelled. After a week, and every week after that, the person paying gets a reminder.
 
-The price on the post cannot change while someone is asking for it or their beans are held. The deal keeps the price it was made at. To change the price, the person who posted it declines or cancels the deal first.
+The price on the post cannot change while someone is asking for it or their Beans are held. The deal keeps the price it was made at. To change the price, the person who posted it declines or cancels the deal first.
 
 ## What the post says while it is under way
 
 The post itself shows your deal, so you never need to go looking for it. It says the same in the phone app and the web app.
 
 - **You took up someone's Offer:** **You took this up on 24 Oct · 45 Beans held in trust**, with **Release Beans** and the button to call it off.
-- **You are helping with someone's Need, and they said yes:** **You're helping with this · 20 Beans held for you**, or **no Beans held** on a free Need, and **Pending Release by** their name. Do the job; they release the beans.
+- **You are helping with someone's Need, and they said yes:** **You're helping with this · 20 Beans held for you**, or **no Beans held** on a free Need, and **Pending Release by** their name. Do the job; they release the Beans.
 - **You offered to help, and they have not answered:** **You offered to help · waiting on** their name, and the button to withdraw.
 - **You posted it:** **Deals under way**, one line for each deal, such as **Ana · 45 Beans held · since 24 Oct**, or **no Beans held** on a deal for nothing, such as a thing you lend for free. A Repeatable post can have several. Where you are paying (a Need you posted), each line has **Release Beans** and the button to call it off; where you are paid, it says **Pending Release by** their name. Each line has **Message** for the person in that deal, and **All your deals ›** sits under them.
 - **A standing deal is running on it:** **🔁 Standing deal since 9 Nov · 50 Beans a month**, then when this month was paid and when the next goes, with **Stop…** and **Message**. Both of you see it, and neither has a **Release Beans**. See "Standing deals".
@@ -75,7 +75,7 @@ If you are a keeper of an enterprise, its posts show its deals to you as if you 
 
 A Repeatable post goes back up after each deal, and several people can be in a deal on it at once. Any other post is marked finished.
 
-If you open a Repeatable Offer that you have already taken up, it shows your own deal instead of the Accept button: the date you took it up, the beans held in trust, and the button to release them once it is done. Everyone else's deals on it stay theirs: you see only your own.
+If you open a Repeatable Offer that you have already taken up, it shows your own deal instead of the Accept button: the date you took it up, the Beans held in trust, and the button to release them once it is done. Everyone else's deals on it stay theirs: you see only your own.
 
 Each person can be in one deal on a Repeatable post at a time. Taking it up again while yours is under way starts nothing new: the app says **You already have a deal under way on this. Finish or cancel it first.** Once yours is released, cancelled or declined, you can take it up again straight away.
 

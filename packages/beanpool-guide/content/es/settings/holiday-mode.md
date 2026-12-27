@@ -3,7 +3,7 @@ slug: holiday-mode
 title: Ausentarse
 summary: El Modo vacaciones oculta tus Ofertas y pausa nuevas solicitudes mientras no estás.
 related: my-deals, notifications, credit-line, leaving-or-deleting
-source-hash: b0101b7a6dffbb40
+source-hash: 96038d93d1ff84a4
 ---
 
 ## Cómo activarlo
@@ -17,7 +17,7 @@ source-hash: b0101b7a6dffbb40
 - Nadie puede enviarte nuevas solicitudes.
 - Tú mismo no puedes publicar ni iniciar un trato.
 - Tu saldo y tu línea de crédito se mantienen como están.
-- Los regalos siguen funcionando, y la comisión de circulación sobre saldos grandes sigue aplicándose.
+- Los regalos siguen funcionando, y la cuota mensual sobre saldos grandes sigue aplicándose.
 
 ## Al regresar
 

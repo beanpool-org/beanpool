@@ -3,7 +3,7 @@ slug: posting
 title: Publicar Oferta o Necesidad
 summary: Publica algo que darás o harás por otros, o algo que estás buscando.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: aedd45896f8e91c0
+source-hash: b4d24ed47222396f
 ---
 
 ## Tu primera Oferta
@@ -18,25 +18,26 @@ En una comunidad con frijoles necesitas un nombre y una foto de perfil. Donde no
 
 ## Publicar
 
-- Toca **PUBLICAR** en la pestaña Mercado o en el Mapa.
-- Elige **Oferta** (algo que darás o harás por otros) o **Necesidad** (algo que estás buscando). La línea bajo cada opción dice lo mismo. El formulario se abre en el Mapa.
+- Toca **PUBLICAR** en la pestaña Mercado o en el Mapa. En un teléfono pequeño el botón del Mercado es un **+** redondo.
+- Elige **Oferta** (algo que darás o harás por otros) o **Necesidad** (algo que estás buscando). La línea bajo cada opción dice lo mismo. En el teléfono, el botón Atrás de Android te lleva del formulario a estas opciones.
 - **Título:** unas pocas palabras, hasta 50 caracteres en el teléfono. "Pan de masa madre", "Viaje al pueblo los viernes".
-- **Categoría:** elige la más cercana.
+- **Categoría:** elige la más cercana. En el teléfono, las categorías son casillas.
 - **Descripción:** qué, cuándo, dónde y todo lo que la gente deba saber.
 - **Fotos:** al menos una, hasta cinco. Toca **Cámara**, **Galería** (que se abre en **Álbumes**) o **Explorar archivos** (para elegir desde cualquier carpeta del dispositivo). Toda Oferta y toda Necesidad necesitan al menos una foto.
 - **Ubicación:** toca **Mi ubicación**, o **Poner un pin** y toca el mapa, luego **Confirmar pin**. Todos los miembros de tu comunidad pueden ver el pin, así que, si lo prefieres, colócalo cerca de ti en lugar de en la puerta de tu casa. Consulta "Ubicación del marcador".
 - **Precio:** una cantidad de frijoles. Toca el botón de unidad para elegir **Total**, **/ h**, **/ día**, **/ sem** o **/ mes**. Toca **GRATIS** para regalarlo. Una publicación con precio 0 dice **Gratis** dondequiera que se muestre su precio, sin el signo de frijoles, y una Necesidad a 0 dice **Se busca ayuda gratuita** en su propia página. Una publicación con un precio mayor que 0 **/ sem** o **/ mes** crea un trato periódico cuando alguien la acepta: cada semana o mes se paga cuando empieza. Una publicación gratuita, o una cosa que prestas con una tarifa semanal, no lo crea. Consulta "Tratos periódicos". En una Oferta de varias unidades de lo mismo, elige **Unidad**: pones un precio por una, indicas cuántas tienes y puedes añadir un precio por todas. Consulta "Vender más de uno".
 - Toca **Publicar Oferta** o **Publicar Necesidad**.
 
-Hasta que todo lo necesario esté completo, el botón te dice qué falta, como **Añadir una foto** o **Establece un precio**.
+Hasta que todo lo necesario esté completo, el botón nombra lo primero que aún falta, de arriba abajo del formulario: **Añadir un título**, **Selecciona una categoría**, **Añadir una descripción**, **Añadir una foto**, **Establece una ubicación**, **Establece un precio**. En el teléfono, al tocarlo te lleva allí.
 
 En la app web los pasos son un poco diferentes:
 
-- Toca el botón **+** en el Mapa (llamado **Nueva publicación**), o **PUBLICAR** en el Mercado.
+- Toca el botón **+** en el Mapa (llamado **Nueva publicación**), o **PUBLICAR** en el Mercado. En una ventana pequeña el del Mercado es un **+** redondo, y en Inicio también está.
+- El formulario se abre en el Mapa.
 - Para colocar tu pin, toca **Mi ubicación**, o toca **Poner un pin** y luego toca el mapa. No hay **Confirmar pin**.
 - El precio es un cuadro numérico y una lista de unidades (**Total**, **/ h**, **/ día**, **/ sem**, **/ mes**). No hay botón **GRATIS**: escribe 0 para regalarlo.
 - El título no tiene un límite de 50 caracteres.
-- El botón dice **Se requiere ubicación en el mapa** o **Completa los campos obligatorios** mientras falte algo. También permanece gris hasta que hayas añadido al menos una foto.
+- El botón nombra lo que falta con las mismas palabras que en el teléfono. Permanece gris, y no hace nada al tocarlo, hasta que todo esté completo.
 - El formulario no guarda borradores.
 
 ## En la comunidad global
@@ -61,7 +62,7 @@ Desmárcalo y tu nombre se quita de inmediato. Un mensaje ya enviado sigue siend
 
 ## ¿No sabes cuánto cobrar?
 
-En el teléfono, toca **¿No sabes cuánto cobrar?** debajo del precio. En la app web el formulario no tiene esa línea: abre **💡 Guía de precios** en el Mercado en su lugar. Una guía aproximada: 40 frijoles equivalen aproximadamente a una hora del tiempo de alguien. La **Guía de precios comunitarios** tiene estimaciones para muchas cosas cotidianas. En el teléfono, tocar una completa una Oferta por ti. En la app web, tocar una abre el formulario de Nueva publicación en el Mapa sin rellenar nada.
+En el teléfono, toca **¿No sabes cuánto cobrar?** debajo del precio. En la app web el formulario no tiene esa línea: en su lugar, en el Mercado, toca **Más** y luego **Guía de precios**. Una guía aproximada: 40 frijoles equivalen aproximadamente a una hora del tiempo de alguien. La **Guía de precios comunitarios** tiene estimaciones para muchas cosas cotidianas. En el teléfono, tocar una completa una Oferta por ti. En la app web, tocar una abre el formulario de Nueva publicación en el Mapa sin rellenar nada.
 
 Debajo del precio ves lo que recibirás después de la comisión de mercado del 1.5%. Los regalos no tienen comisión.
 

@@ -3,7 +3,7 @@ slug: faq
 title: Pertanyaan
 summary: Jawaban singkat untuk pertanyaan yang paling sering diajukan anggota.
 related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
-source-hash: 6a368d5a9317d6a0
+source-hash: 7b234582d6adc1f1
 ---
 
 ## Siapa yang menjalankan komunitas saya?
@@ -12,7 +12,7 @@ Komunitasmu menjalankan dirinya sendiri. Servernya dirawat oleh orang-orang yang
 
 ## Apakah ada bunga atas utang?
 
-Tidak. Berada di saldo negatif tidak memerlukan biaya apa pun. Hanya kacang yang kamu simpan di atas 200 yang membayar biaya peredaran kecil.
+Tidak. Berada di saldo negatif tidak memerlukan biaya apa pun. Hanya kacang yang kamu simpan di atas 200 yang membayar biaya bulanan kecil.
 
 ## Bisakah saya membeli atau menjual kacang dengan uang?
 
@@ -82,4 +82,4 @@ Kamu dapat menghapus akunmu di Pengaturan. Selesaikan atau batalkan setiap trans
 
 ## Ada yang salah atau bisa diperbaiki. Kepada siapa saya harus memberi tahu?
 
-Untuk masalah dengan seseorang atau suatu transaksi, bicaralah dengan admin komunitasmu. Untuk melaporkan postingan, acara, atau kiriman Kabar, ketuk bendera **🚩 Laporkan** (di ponsel, tombol postingan bertuliskan **Laporkan Postingan**). Di obrolan grup, ketuk sebuah pesan lalu benderanya untuk melaporkannya (di web app, **Laporkan** di bawahnya). Di web app, obrolan antarpribadi juga memiliki tombol **Laporkan**. Admin komunitasmu akan diberi tahu. Pilih **Keselamatan anak** jika seorang anak mungkin berada dalam bahaya. Lihat "Melaporkan masalah". Untuk ide tentang aplikasi itu sendiri, kunjungi beanpool.org.
+Untuk masalah dengan seseorang atau suatu transaksi, bicaralah dengan admin komunitasmu. Untuk melaporkan postingan, acara, atau kiriman Kabar, ketuk bendera **🚩 Laporkan** (di ponsel, tombol postingan bertuliskan **Laporkan Postingan**). Di obrolan grup, ketuk sebuah pesan lalu **Laporkan** untuk melaporkannya (di web app, **Laporkan** di bawahnya). Di web app, obrolan antarpribadi juga memiliki tombol **Laporkan**. Admin komunitasmu akan diberi tahu. Pilih **Keselamatan anak** jika seorang anak mungkin berada dalam bahaya. Lihat "Melaporkan masalah". Untuk ide tentang aplikasi itu sendiri, kunjungi beanpool.org.

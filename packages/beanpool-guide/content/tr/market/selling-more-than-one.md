@@ -3,7 +3,7 @@ slug: selling-more-than-one
 title: Birden fazla satmak
 summary: Bir Teklif için tane başına fiyat verin, kaç tane olduğunu söyleyin ve hepsi için bir fiyat ekleyin. Alıcının nasıl adet seçtiği ve takaslar başlayıp biterken ya da iptal edilirken sayının nasıl değiştiği.
 related: posting, a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, browsing-the-market
-source-hash: 4f612d292f73d833
+source-hash: 7ad57eae8ab458dd
 ---
 
 ## Ne zaman kullanılır
@@ -40,7 +40,7 @@ Formun geri kalanı her Teklif için olduğu gibidir: en az bir fotoğraf, etike
 
 ## Alıcıların gördükleri
 
-Bir kartta satır **tanesi 300 fasulye · 20 kaldı · ya da hepsi 5.500** şeklinde okunur. Küçük bir kartta fiyat satırın sonunda **tanesi 300 🫘** olarak durur, başlığın altında **20 kaldı · ya da hepsi 5.500 🫘** yazar ve bir kutucukta **20 KALDI** görünür. Ücretsiz olan **Ücretsiz** yazar ve altında **20 kaldı** bulunur. Gönderinin kendisinde fiyat kutusu bir tanesinin fiyatını, kaç tane kaldığını ve **ya da 20 adedin tamamı 5.500 fasulye** bilgisini gösterir.
+Bir kartta satır **tanesi 300 fasulye · 20 kaldı · ya da hepsi 5.500** şeklinde okunur. Küçük bir kartta fiyat satırın sonunda **tanesi 300 fasulye** olarak durur, başlığın altında **20 kaldı · ya da hepsi 5.500 fasulye** yazar (eski bir telefon uygulaması sözcüğün yerine fasulye resmi çizer) ve bir kutucukta **20 KALDI** görünür. Ücretsiz olan **Ücretsiz** yazar ve altında **20 kaldı** bulunur. Gönderinin kendisinde fiyat kutusu bir tanesinin fiyatını, kaç tane kaldığını ve **ya da 20 adedin tamamı 5.500 fasulye** bilgisini gösterir.
 
 Hepsi için fiyat tam olarak o sayı içindir. Yalnızca her biri hâlâ oradayken görünür:
 

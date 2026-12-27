@@ -24,7 +24,7 @@ In a community with Beans you need a name and a profile photo. Where there are n
 - **Description:** what, when, where, anything people should know.
 - **Photos:** at least one, up to five. Tap **Camera**, **Gallery** (which opens on **Albums**), or **Browse files** (to choose from any folder on the device). Every Offer and Need needs at least one photo.
 - **Location:** tap **My location**, or **Drop a pin** and tap the map, then **Confirm Pin**. Every member of your community can see the pin, so drop it near you rather than on your front door if you prefer. See "Where your pin goes".
-- **Price:** a number of beans. Tap the unit button to choose **Total**, **/ Hr**, **/ Dy**, **/ Wk** or **/ Mo**. Tap **FREE** to give it away. A listing priced at 0 reads **Free** wherever its price is shown, with no Beans sign, and a Need at 0 reads **Free help wanted** on its own page. A post priced above 0 **/ Wk** or **/ Mo** makes a standing deal when someone takes it up: each week or month is paid when it starts. A free post, or a thing you lend with a weekly fee, does not. See "Standing deals". On an Offer of several of the same thing, choose **Each**: you set a price for one, say how many you have, and can add a price for all of them. See "Selling more than one".
+- **Price:** a number of Beans. Tap the unit button to choose **Total**, **/ Hr**, **/ Dy**, **/ Wk** or **/ Mo**. Tap **FREE** to give it away. A listing priced at 0 reads **Free** wherever its price is shown, with no Beans sign, and a Need at 0 reads **Free help wanted** on its own page. A post priced above 0 **/ Wk** or **/ Mo** makes a standing deal when someone takes it up: each week or month is paid when it starts. A free post, or a thing you lend with a weekly fee, does not. See "Standing deals". On an Offer of several of the same thing, choose **Each**: you set a price for one, say how many you have, and can add a price for all of them. See "Selling more than one".
 - Tap **Post Offer** or **Post Need**.
 
 Until everything needed is filled in, the button names the first thing still missing, from the top of the form down: **Add a title**, **Pick a category**, **Add a description**, **Add a photo**, **Say where**, **Set a price**. On the phone, tapping it takes you there.
@@ -61,7 +61,7 @@ Untick it and your name comes off at once. A message already sent stays yours to
 
 ## Not sure what to charge?
 
-On the phone, tap **Not sure what to charge?** under the price. In the web app the form has no such line: on the Market, tap **More**, then **Pricing Guide** instead. A rough guide: 40 beans is about an hour of someone's time. The **Community Pricing Guide** has estimates for many everyday things. On the phone, tapping one fills in an Offer for you. In the web app, tapping one opens the New Post form on the Map without filling anything in.
+On the phone, tap **Not sure what to charge?** under the price. In the web app the form has no such line: on the Market, tap **More**, then **Pricing Guide** instead. A rough guide: 40 Beans is about an hour of someone's time. The **Community Pricing Guide** has estimates for many everyday things. On the phone, tapping one fills in an Offer for you. In the web app, tapping one opens the New Post form on the Map without filling anything in.
 
 Below the price you see what you will receive after the 1.5% market fee. Gifts have no fee.
 
@@ -99,7 +99,7 @@ Open your post. If no deal is under way on it:
 
 If you keep an enterprise, you can change its Offers and Needs the same way, or pause and resume an Offer (**Edit Post**, **Pause Offer**, **Activate Offer**). It stays the enterprise's. See "Projects and enterprises".
 
-While someone is asking for your post, you can still change its words and photos, but not its price: the app says so. While beans are held on a post, you cannot edit it at all. The exception is a Repeatable post (it can have several deals at once): you can still change its words and photos, but not its price. To change the price, decline or cancel that deal first. An Offer priced **Each** is the same, and you can also change how many are left and its price for all of them. See "Selling more than one".
+While someone is asking for your post, you can still change its words and photos, but not its price: the app says so. While Beans are held on a post, you cannot edit it at all. The exception is a Repeatable post (it can have several deals at once): you can still change its words and photos, but not its price. To change the price, decline or cancel that deal first. An Offer priced **Each** is the same, and you can also change how many are left and its price for all of them. See "Selling more than one".
 
 In a local community, posts do not expire. Delete them when they are done.
 

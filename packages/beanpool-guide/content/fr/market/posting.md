@@ -3,7 +3,7 @@ slug: posting
 title: Publier Offre ou Demande
 summary: Publiez ce que vous donnerez ou ferez pour les autres, ou ce que vous cherchez.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: aedd45896f8e91c0
+source-hash: b4d24ed47222396f
 ---
 
 ## Votre première Offre
@@ -18,25 +18,26 @@ Dans une communauté avec des haricots, vous avez besoin d'un nom et d'une photo
 
 ## Publier
 
-- Touchez **+ PUBLIER** dans l'onglet Marché ou sur la Carte.
-- Choisissez **Offre** (quelque chose que vous donnerez ou ferez pour les autres) ou **Demande** (quelque chose que vous cherchez). La ligne sous chaque choix dit la même chose. Le formulaire s'ouvre sur la Carte.
+- Touchez **+ PUBLIER** dans l'onglet Marché ou sur la Carte. Sur un petit téléphone, le bouton du Marché est un **+** rond.
+- Choisissez **Offre** (quelque chose que vous donnerez ou ferez pour les autres) ou **Demande** (quelque chose que vous cherchez). La ligne sous chaque choix dit la même chose. Sur le téléphone, le bouton Retour d'Android vous ramène du formulaire à ces choix.
 - **Titre :** quelques mots, jusqu'à 50 caractères sur le téléphone. « Pain au levain », « Trajet vers la ville le vendredi ».
-- **Catégorie :** choisissez la plus proche.
+- **Catégorie :** choisissez la plus proche. Sur le téléphone, les catégories sont des tuiles.
 - **Description :** quoi, quand, où, tout ce que les membres doivent savoir.
 - **Photos :** au moins une, jusqu'à 5. Touchez **Appareil photo**, **Galerie** (qui s'ouvre sur **Albums**) ou **Parcourir les fichiers** (pour choisir dans n'importe quel dossier de l'appareil). Chaque Offre et chaque Demande nécessite au moins une photo.
 - **Localisation :** touchez **Ma position**, ou **Placer un repère** et touchez la carte, puis **Confirmer le repère**. Chaque membre de votre communauté peut voir le repère, placez-le donc près de chez vous plutôt que sur votre porte d'entrée si vous préférez. Voir « Emplacement du repère ».
 - **Prix :** un nombre de haricots. Touchez le bouton d'unité pour choisir **Total**, **/ h**, **/ j**, **/ sem** ou **/ mois**. Touchez **GRATUIT** pour en faire don. Une annonce à 0 affiche **Gratuit** partout où son prix apparaît, sans signe des haricots, et une Demande à 0 affiche **Aide gratuite recherchée** sur sa propre page. Une publication à plus de 0 **/ sem** ou **/ mois** crée un accord récurrent quand quelqu'un l'accepte : chaque semaine ou chaque mois est payé à son début. Une publication gratuite, ou un objet que vous prêtez contre des frais hebdomadaires, n'en crée pas. Voir « Accords récurrents ». Sur une Offre de plusieurs exemplaires d'une même chose, choisissez **Pièce** : vous fixez le prix d'un exemplaire, indiquez combien vous en avez, et pouvez ajouter un prix pour l'ensemble. Voir « Vendre plusieurs exemplaires ».
 - Touchez **Publier une Offre** ou **Publier une Demande**.
 
-Tant que tous les champs obligatoires ne sont pas remplis, le bouton vous indique ce qui manque, comme **Ajouter une photo** ou **Fixer un prix**.
+Tant que tous les champs obligatoires ne sont pas remplis, le bouton nomme la première chose qui manque encore, du haut du formulaire vers le bas : **Ajouter un titre**, **Sélectionner une catégorie**, **Ajouter une description**, **Ajouter une photo**, **Définir un lieu**, **Fixer un prix**. Sur le téléphone, le toucher vous y amène.
 
 Dans l'application web, les étapes diffèrent légèrement :
 
-- Touchez le bouton **+** sur la Carte (intitulé **Nouvelle publication**), ou **+ PUBLIER** sur le Marché.
+- Touchez le bouton **+** sur la Carte (intitulé **Nouvelle publication**), ou **+ PUBLIER** sur le Marché. Sur une petite fenêtre, celui du Marché est un **+** rond, et l'Accueil en a un aussi.
+- Le formulaire s'ouvre sur la Carte.
 - Pour placer votre repère, touchez **Ma position**, ou touchez **Placer un repère** puis touchez la carte. Il n'y a pas de bouton **Confirmer le repère**.
 - Le prix se compose d'un champ numérique et d'une liste d'unités (**Total**, **/ h**, **/ j**, **/ sem**, **/ mois**). Il n'y a pas de bouton **GRATUIT** : tapez 0 pour en faire don.
 - Le titre n'a pas de limite de 50 caractères.
-- Le bouton affiche **Position sur la carte requise** ou **Remplir les champs obligatoires** tant qu'il manque un élément. Il reste également grisé tant que vous n'avez pas ajouté au moins une photo.
+- Le bouton nomme ce qui manque avec les mêmes mots que sur le téléphone. Il reste grisé, et ne fait rien quand on le touche, tant que tout n'est pas rempli.
 - Le formulaire ne conserve pas de brouillon.
 
 ## Sur la communauté globale
@@ -61,7 +62,7 @@ Décochez-la et votre nom disparaît aussitôt. Un message déjà envoyé reste 
 
 ## Vous hésitez sur le prix ?
 
-Sur le téléphone, touchez **Vous hésitez sur le prix ?** sous le prix. Dans l'application web, le formulaire ne comporte pas cette ligne : ouvrez plutôt **💡 Guide des prix** sur le Marché. Un repère simple : 40 haricots correspondent à environ une heure de temps donnée par quelqu'un. Le **Guide des prix de la communauté** propose des estimations pour de nombreux services et objets courants. Sur le téléphone, en toucher une préremplit une Offre pour vous. Dans l'application web, en toucher une ouvre le formulaire Nouvelle publication sur la Carte sans rien préremplir.
+Sur le téléphone, touchez **Vous hésitez sur le prix ?** sous le prix. Dans l'application web, le formulaire ne comporte pas cette ligne : sur le Marché, touchez plutôt **Plus**, puis **Guide des prix**. Un repère simple : 40 haricots correspondent à environ une heure de temps donnée par quelqu'un. Le **Guide des prix de la communauté** propose des estimations pour de nombreux services et objets courants. Sur le téléphone, en toucher une préremplit une Offre pour vous. Dans l'application web, en toucher une ouvre le formulaire Nouvelle publication sur la Carte sans rien préremplir.
 
 Sous le prix, vous voyez ce que vous recevrez après déduction des frais de marché de 1,5 %. Les dons sont exempts de frais.
 

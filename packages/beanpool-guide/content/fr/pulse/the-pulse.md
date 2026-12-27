@@ -4,7 +4,7 @@ title: Le Pouls
 summary: Ce que vos voisins créent et partagent ailleurs, réuni dans un seul flux.
 related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Liens partagés ou créés par vos voisins sur le web, dans un seul flux. Touchez un lien pour l'ouvrir.
-source-hash: cc47452d4994c32f
+source-hash: e1f03770457af4c5
 ---
 
 ## Ce que c'est
@@ -43,6 +43,6 @@ Vous ne pouvez pas masquer la publication de quelqu'un d'autre uniquement pour v
 
 ## Ajouter la vôtre
 
-Touchez **Ajouter au Pouls** en bas à droite. Quand le Pouls est vide, le bouton se trouve plutôt au milieu de la page. Pour partager une publication, ajoutez d'abord le canal où elle se trouve : touchez **Vos canaux** en haut. Voir « Partager vos canaux ».
+Touchez **Ajouter au Pouls** en bas à droite. Sur un petit téléphone, le bouton est un **+** rond. Quand le Pouls est vide, le bouton se trouve plutôt au milieu de la page. Pour partager une publication, ajoutez d'abord le canal où elle se trouve : touchez **Vos canaux** en haut. Voir « Partager vos canaux ».
 
 Sur la communauté mondiale, le Pouls ne vous demande encore rien : il n'y a pas de **Ajouter au Pouls**, et l'application web ne suggère pas de publications à partager. Cela attend que l'ajout y ait des règles pour les nouveaux membres. **Vos canaux** y fonctionne comme sur n'importe quelle communauté : ajoutez un canal et ses publications arrivent toujours, et vous pouvez partager une publication depuis là.

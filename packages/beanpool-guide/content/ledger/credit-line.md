@@ -7,7 +7,7 @@ related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk
 
 ## What it is
 
-Your credit line lets you spend more beans than you have, and go below zero. It is a promise to help others later. Being below zero costs nothing: there is no interest.
+Your credit line lets you spend more Beans than you have, and go below zero. It is a promise to help others later. Being below zero costs nothing: there is no interest.
 
 ## Where to see it
 
@@ -30,7 +30,7 @@ Tap the card, on the phone or the web, for **Your Beans and your credit line**, 
 
 ## How it opens
 
-It starts at zero. It opens when you complete your first trade in the market, however small, or when a voucher vouches for you on the invite that brought you in or on your profile. Until then the card says **no credit yet**. You can still trade with beans you hold.
+It starts at zero. It opens when you complete your first trade in the market, however small, or when a voucher vouches for you on the invite that brought you in or on your profile. Until then the card says **no credit yet**. You can still trade with Beans you hold.
 
 ## Who can see it
 
@@ -40,7 +40,7 @@ The people who give credit here (the owners, admins and vouchers) can see your c
 
 - **Trust:** completed trades build trust, especially with many different people. See "The 500-bean partner limit".
 - **Ratings:** stars can only lower the trust you earn. An average of 5 stars keeps it all; a lower average takes some off.
-- The deepest any credit line goes is 2,000 beans. A community that confirms its members can set a higher cap, up to 5,000 (see below).
+- The deepest any credit line goes is 2,000 Beans. A community that confirms its members can set a higher cap, up to 5,000 (see below).
 
 ## Your Offers set how much you can use
 

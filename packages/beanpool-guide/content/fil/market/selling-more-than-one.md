@@ -3,7 +3,7 @@ slug: selling-more-than-one
 title: Pagbebenta ng higit sa isa
 summary: Presyuhan ang Alok bawat isa, sabihin kung ilan ang mayroon ka, at magdagdag ng presyo para sa lahat. Paano pumipili ng bilang ang mamimili, at paano gumagalaw ang bilang habang nagsisimula, natatapos at nakakansela ang mga kasunduan.
 related: posting, a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, browsing-the-market
-source-hash: 4f612d292f73d833
+source-hash: 7ad57eae8ab458dd
 ---
 
 ## Kailan ito gagamitin
@@ -40,7 +40,7 @@ Ang natitirang bahagi ng form ay gaya ng sa anumang Alok: kahit isang larawan, m
 
 ## Ang nakikita ng mga mamimili
 
-Sa isang card, ganito ang linya: **300 munggo bawat isa · 20 na lang · o lahat sa 5,500**. Sa isang maliit na card, nasa dulo ng hanay ang presyo bilang **300 🫘 / isa**, na may **20 na lang · o lahat sa 5,500 🫘** sa ilalim ng pamagat, at nagpapakita ang isang tile ng **20 NA LANG**. Ang libre ay nagsasabing **Libre** na may **20 na lang** sa ilalim nito. Sa mismong post, ipinapakita ng kahon ng presyo ang presyo para sa isa, kung ilan pa ang natitira, at **o lahat ng 20 sa halagang 5,500 munggo**.
+Sa isang card, ganito ang linya: **300 munggo bawat isa · 20 na lang · o lahat sa 5,500**. Sa isang maliit na card, nasa dulo ng hanay ang presyo bilang **300 munggo bawat isa**, na may **20 na lang · o lahat sa 5,500 munggo** sa ilalim ng pamagat (iginuguhit ng mas lumang app sa telepono ang larawan ng munggo kapalit ng salita), at nagpapakita ang isang tile ng **20 NA LANG**. Ang libre ay nagsasabing **Libre** na may **20 na lang** sa ilalim nito. Sa mismong post, ipinapakita ng kahon ng presyo ang presyo para sa isa, kung ilan pa ang natitira, at **o lahat ng 20 sa halagang 5,500 munggo**.
 
 Ang presyo para sa lahat ay para sa eksaktong ganoong dami. Lumalabas lamang ito habang naroon pa ang bawat isa:
 

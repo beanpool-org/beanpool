@@ -3,7 +3,7 @@ slug: trust-badges
 title: Badges de mérite
 summary: Arrivant, Résident, Pilier et Doyen. Leur signification et pourquoi ils ne débloquent rien.
 related: credit-line, trading-partner-limit, your-profile, how-it-works
-source-hash: 02666fe9d2a39450
+source-hash: adb2e88c9f9a3f59
 ---
 
 ## Ce que c'est
@@ -31,7 +31,7 @@ Ce que change votre confiance, c'est jusqu'où votre ligne de crédit peut desce
 - **Ce qui construit vos points de confiance :** ce que vous avez échangé sur le Marché, avec combien de personnes, et vos avis.
 - Sur les annonces et les profils, à côté du nom de chaque membre.
 
-Sur le téléphone, le filtre **Confiance** du Marché permet de n'afficher que les publications des membres ayant un badge donné ou supérieur, uniquement les **Arrivants**, ou uniquement les membres **Fondateurs**, qui n'ont pas encore conclu d'échange. Dans l'application web, **🌱 Nouveaux membres** affiche les publications des membres n'ayant pas encore échangé.
+Les badges ne filtrent pas le Marché. Sur le téléphone et dans l'application web, touchez **Plus** et activez **Nouveaux membres** pour voir les publications des membres qui n'ont pas encore échangé.
 
 ## Les administrateurs et les badges
 

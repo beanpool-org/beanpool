@@ -4,7 +4,7 @@ title: Pazarda gezinme
 summary: Arama, filtreler ve mesafe ile Teklifleri ve İhtiyaçları bulun.
 related: home, posting, a-deal-step-by-step, near-you, trust-badges, beans-and-the-global-community
 help: Yakınınızdaki kişilerden Teklifler ve İhtiyaçlar. Arayın, filtreleyin veya kendinizinkini eklemek için + İLAN EKLE'ye dokunun.
-source-hash: de9d50b34370980b
+source-hash: 63686394e17ff34a
 ---
 
 ## Pazar sekmesi
@@ -18,7 +18,7 @@ Sekme satırında **Pazar** seçeneğine dokunun. Topluluğunuzdaki insanların 
 - **Bir satır nerede kaldığınızı gösterir.** **Son baktığınızdan beri yeni**, bu telefonda ya da bu tarayıcıda Pazar'dan en son ayrıldığınızda zaten listelenmiş olan ilk gönderinin üstünde durur; ilk seferde, daha yeni bir şey olmadığında ya da arama veya filtre kullanırken görünmez, telefondaki ızgara da onu çizmez.
 - **Bir sahibin sabitlediği gönderi**, yaşı ne olursa olsun, **Sabitlendi** altında en üstte durur.
 
-Liste ve kompakt görünümlerde gün başlıklarını görürsünüz. Izgara aynı sırayı bunlar olmadan gösterir. Telefonda Pazar liste olarak açılır; web uygulamasında kartlar halinde açılır. **Sana Özel** kendi sırasını korur. **Etkinlikler** altında en yakın tarihli olan ilk sırada gelir; **Bugün**, **Bu hafta sonu** ve **Gelecek 7 gün** ile. Bir arama, sözcüklerinize en iyi uyan gönderileri gösterir. Telefonda listeyi yenilemek için aşağı çekin.
+Liste ve kompakt görünümlerde gün başlıklarını görürsünüz. Izgara aynı sırayı bunlar olmadan gösterir. Pazar telefonda ve web uygulamasının küçük penceresinde liste olarak açılır; daha geniş bir pencerede web uygulaması onu kartlar halinde açar. Başka bir görünüm seçtiğinizde öyle kalır. **Sana Özel** kendi sırasını korur. **Etkinlikler** altında en yakın tarihli olan ilk sırada gelir; **Bugün**, **Bu hafta sonu** ve **Gelecek 7 gün** ile. Bir arama, sözcüklerinize en iyi uyan gönderileri gösterir. Telefonda listeyi yenilemek için aşağı çekin.
 
 Küresel toplulukta Pazar, bölgenizin (katılırken topluluğa verdiğiniz yaklaşık konum veya **Ayarlar**'daki) 250 km yakınındaki en yenileri gösterir; her gönderi ne kadar uzakta olduğuyla birlikte gelir. Listenin üzerindeki bir satır bunu belirtir: **Bölgenin 250 km çevresindeki en yeniler.** Telefonda ve web uygulamasında aynıdır; telefonda uygulamanın konumunuzu kullanmasına izin vermeniz gerekmez. Bir **Mesafe** seçtiğinizde iki uygulama da onun içindeki en yenileri gösterir. Web uygulamasında satır o zaman **Seçtiğin yerin 5 km çevresindeki en yeniler.** der ve her gönderi ne kadar uzakta olduğunu gösterir. Web uygulamasında, bölgenizin yakınındayken satırda her yerden en yenileri görmek için **Her yeri göster** bulunur. Bir **Mesafe** seçiliyken bölgenize geri dönmek için **Mesafe**'yi açıp **Sıfırla**'ya dokunun, ardından **Her yeri göster** seçeneğine dokunun. Yakınınızda sekizden az olduğunda, başka yerlerden en yeniler **Başka yerlerden en yeniler** altında, telefonda ve web uygulamasında altta gelir. Bir **Mesafe** seçtiğinizde, bir arama yazdığınızda veya **Etkinlikler**'e baktığınızda gelmezler. "Yakınınızdakileri bulma" bölümüne bakın.
 
@@ -44,16 +44,33 @@ Aramanın altındaki düğme satırı ne göreceğinizi seçer:
 
 İkinci satır seçimi daraltır. Telefonda:
 
-- **Tüm Kategoriler:** Yiyecek, Aletler veya Bahçe gibi bir kategori seçin.
+- **Kategori:** Yiyecek, Aletler veya Bahçe gibi bir kategori seçin.
 - **Mesafe:** yalnızca bir noktaya belirli bir mesafedeki gönderiler. "Yakınınızdakileri bulma" bölümüne bakın.
-- **Güven:** yalnızca henüz takas yapmamış üyelerin (**Kurucu**), **Yeni Gelenler**'in veya en az belirli bir güven rozetine sahip üyelerin gönderileri.
+- **Daha fazla:** filtrelerin geri kalanı.
+
+**Daha fazla** altındaki bazı filtreler açıkken düğme kaç tane olduğunu söyler, örneğin **Daha fazla · 2**. **Daha fazla** şunları içerir:
+
 - **Yalnızca fasulye:** biraz nakit de isteyen gönderileri gizler.
+- **Yeni üyeler:** yalnızca henüz takas yapmamış üyelerin gönderileri.
+- **Herkes ve gruplarım** ya da varsa üyesi olduğunuz gruplardan biri.
+- **Fiyatlandırma Kılavuzu:** burada şeylerin genellikle ne kadar tuttuğu.
 
-Web uygulamasında düğmeler **Kategori**, **Mesafe**, **🌱 Yeni üyeler** (henüz takas yapmamış üyeler) ve **🫘 Yalnızca fasulye** şeklindedir. Güven filtresi yoktur.
+**Anketler** altında ikinci satır **Mesafe** ve **Daha fazla** şeklindedir. **Etkinlikler** altında tarih düğmeleri ve takvim vardır; bir gruba üyeyseniz **Daha fazla** da bulunur.
 
-Gruplara üyeyseniz bir grup düğmeleri satırı da görünür. **Tüm Gruplar ve Herkese Açık** her şeyi gösterir; bir grubun düğmesi yalnızca o grup için olan gönderileri gösterir. Web uygulamasında gruplar bir satır yerine bir açılır menüdedir.
+Küresel toplulukta Fasulye yoktur; bu yüzden ne telefonda ne web uygulamasında **Yeni üyeler**, **Yalnızca fasulye** veya **Fiyatlandırma Kılavuzu** vardır. Telefonda orada **Daha fazla** yalnızca gruplarınızı tutar ve ancak bir gruba üyeyseniz görünür.
 
-Telefonda hiçbir şey eşleşmezse **Tüm Filtreleri Temizle** seçeneğine dokunun. Web uygulamasında boş bir liste **Öğe bulunamadı** der ve böyle bir düğme yoktur.
+Telefon mesafenizi, **Yalnızca fasulye** seçimini ve listenin görünüşünü hatırlar. Bir filtre açıkken ilk gönderinin üzerinde **Filtreler açık** ve **Temizle** görünür.
+
+Web uygulamasında ikinci satırda **Kategori**, **Mesafe** ve **Daha fazla** vardır. **Kategori**, satırın altında resimleri açar: birine ya da her kategori için **Tümü**'ne dokunun. **Daha fazla** geri kalanını tutar ve her seçim hemen geçerli olur:
+
+- **Yalnızca fasulye:** nakit de isteyen ilanları gizler.
+- **Yeni üyeler:** yalnızca ilk takasını hâlâ bekleyen kişilerin gönderileri.
+- **Herkes ve gruplarım**, bir gruba üyeyseniz: bir grup seçmek için dokunun.
+- **Fiyatlandırma Kılavuzu:** şeylerin genellikle ne kadar tuttuğu.
+
+Web uygulamasında Güven filtresi yoktur. Bir satırın sonundaki **›** daha fazlası olduğu anlamına gelir: satırı yana kaydırın.
+
+Telefonda hiçbir şey eşleşmezse **Tüm Filtreleri Temizle** seçeneğine dokunun. Web uygulamasında boş bir liste **Öğe bulunamadı** der ve altında **Filtreleri temizle** bulunur. Bir kategori, bir mesafe ya da **Daha fazla** içinden bir şey açıkken görülecek gönderi varsa web uygulaması ilk gönderinin üzerinde **Filtreler açık** der: kapatmak için yanındaki **Temizle**'ye dokunun.
 
 Telefonda aşağı kaydırdığınızda ve bir arama veya filtre açık olduğunda, üstteki küçük bir etiket bunun ne olduğunu gösterir. Değiştirmek için etikete dokunun. Aramayı ve her filtreyi temizlemek için üzerindeki **✕** işaretine dokunun.
 
@@ -77,11 +94,11 @@ Açmak için bir gönderiye dokunun. Ayrı bir GÖRÜNTÜLE düğmesi yoktur; ka
 - **Mesaj** ve kişinin adı: söz vermeden önce bir soru sorun.
 - Profilini, değerlendirmelerini ve güvenini görmek için kişinin adına dokunun.
 - Dolandırıcılıksa, saldırganca, yanıltıcıysa veya bir çocuğu riske atıyorsa (**Çocuk güvenliği**) **İlanı Bildir**.
-- Kişinin gönderilerini ve sohbetlerini telefonunuzda gizlemek için **Kullanıcıyı Engelle**. Bu ayrıca yöneticilerinize de haber verir. "Birini engelleme" bölümüne bakın.
+- Kişinin gönderilerini ve sohbetlerini gizlemek için **Engelle** ve adı. Bunun için kutuyu işaretlemediğiniz sürece hiçbir bildirim gönderilmez. Eski bir telefon uygulamasında **Kullanıcıyı Engelle** yazar ve yöneticilerinize de haber verir. "Birini engelleme" bölümüne bakın.
 - Üzerinde bir anlaşmanız varsa, **Teklifi Kabul Et** veya **Bunu yapabilirim** yerine anlaşmanız: neyin güvencede tutulduğu, sıranın kimde olduğu ve onun düğmeleri. Kendi gönderinizde, üzerinde süren her anlaşma. "Adım adım bir takas" bölümüne bakın.
 - Başka biri onu üstlendiyse ve açık kalan türden değilse **Şu an başka biri aldı.**
 
-Web uygulamasında bir gönderideki düğmeler **Mesaj Gönder** ve **Bildir** şeklindedir. Birini profilinden engelleyin.
+Web uygulamasında bir gönderideki düğmeler **Mesaj Gönder** ve **Bildir** şeklindedir. Yanlarında **Engelle** ve kişinin adı da bulunur.
 
 Küresel toplulukta bir gönderinin Fasulye cinsinden fiyatı yoktur: kişinin karşılığında ne istediğini söyler. Fiyatın olacağı yerde "🏘️ Yerel bir toplulukta bu fasulye cinsinden bir fiyattır ›" yazar. Gönderiyi istemek yerine gönderi **Talep · Fasulyeler güvende tutulur 🏘️** seçeneğini gösterir: yerel bir toplulukta bir anlaşmanın nasıl işlediğini görmek için dokunun. Kişiye mesaj göndermek her yerdeki gibi çalışır. "Fasulye ve küresel topluluk" bölümüne bakın.
 

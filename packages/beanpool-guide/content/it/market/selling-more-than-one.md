@@ -3,7 +3,7 @@ slug: selling-more-than-one
 title: Vendere più di uno
 summary: Dai a un'Offerta un prezzo unitario, indica quanti ne hai e aggiungi un prezzo per tutti. Come chi compra sceglie una quantità e come cambia il conteggio quando gli accordi iniziano, finiscono o vengono annullati.
 related: posting, a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, browsing-the-market
-source-hash: 4f612d292f73d833
+source-hash: 7ad57eae8ab458dd
 ---
 
 ## Quando usarlo
@@ -40,7 +40,7 @@ Il resto del modulo è come per qualsiasi Offerta: almeno una foto, i tag, un lu
 
 ## Cosa vede chi compra
 
-Su una scheda, la riga dice **300 fagioli cadauno · restano 20 · o tutti per 5.500**. Su una scheda piccola, il prezzo sta alla fine della riga come **300 🫘 cadauno**, con **restano 20 · o tutti per 5.500 🫘** sotto il titolo, e un riquadro mostra **RESTANO 20**. Uno gratuito dice **Gratuito** con **restano 20** sotto. Nel post stesso, il riquadro del prezzo mostra il prezzo per uno, quanti ne restano e **o tutti i 20 per 5.500 fagioli**.
+Su una scheda, la riga dice **300 fagioli cadauno · restano 20 · o tutti per 5.500**. Su una scheda piccola, il prezzo sta alla fine della riga come **300 fagioli cadauno**, con **restano 20 · o tutti per 5.500 fagioli** sotto il titolo (una versione più vecchia dell'app per telefono disegna un fagiolo al posto della parola), e un riquadro mostra **RESTANO 20**. Uno gratuito dice **Gratuito** con **restano 20** sotto. Nel post stesso, il riquadro del prezzo mostra il prezzo per uno, quanti ne restano e **o tutti i 20 per 5.500 fagioli**.
 
 Il prezzo per tutti vale esattamente per quel numero. Si vede solo finché ci sono ancora tutti:
 

@@ -3,7 +3,7 @@ slug: standing-deals
 title: Düzenli takaslar
 summary: Bir şey için haftalık ya da aylık ödeme. Her hafta ya da ay başladığında ödenir, hiçbir şey bekletilmez ve ikinizden biri onu durdurabilir.
 related: a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, posting, credit-line, holiday-mode, notifications, bills
-source-hash: 25b552b9f17d782c
+source-hash: b72075dd06b9e037
 ---
 
 ## Düzenli takas nedir
@@ -18,7 +18,7 @@ Bu sayfada iki ad kullanılır. **Ödeyen**, ödeme yapan kişidir: bir Teklifi 
 
 Tek seferlik bir takas, iş bitene kadar ödeyenin fasulyelerini emanette tutar. Düzenli bir takas hiçbir şey tutmaz. Her hafta veya ay, peşin ödenen kira gibi **başladığında ödenir**; böylece sağlayıcı fasulyeleri işten önce almış olur.
 
-- Düzenli bir takasta **Fasulyeleri serbest bırak**, **Emanet Tutmayı İptal Et** ve **Geri tut** yoktur. Serbest bırakılacak tutulan bir şey olmadığından kimsenin her ay bir yere dokunması gerekmez.
+- Düzenli bir takasta **Fasulyeleri serbest bırak**, **Takası iptal et** ve **Geri tut** yoktur. Serbest bırakılacak tutulan bir şey olmadığından kimsenin her ay bir yere dokunması gerekmez.
 - %1,5 pazar ücreti, her takasta olduğu gibi sağlayıcıya ödenen tutardan düşülür ve topluluğunuzun Ortak Alanına gider.
 - Bir ödeme kesindir. Bir ay için ödeme yapıp hiçbir şey alamazsanız, kaybedebileceğiniz en fazla o aydır, çünkü kalanını tek dokunuşla durdurabilirsiniz. Uygulama ödenmiş bir ayı geri alamaz ve tutulan bir şey olmadığından bir yöneticinin çözüme bağlayacağı bir şey de yoktur. "Takasta sorun çıktığında" bölümüne bakın.
 
@@ -169,7 +169,7 @@ Haftalık veya aylık bir fiyat paylaşmadan önce ödeyenin gerçekte ne kadar 
 - **Haftada 200 fasulye, yaklaşık 5 saatlik çalışma demektir**; ödeyen bunu takas sürdüğü müddetçe her hafta diğer üyelere satmak zorundadır: yılda 10.400 fasulye. Kendi satışlarındaki %1,5 ücretten sonra elinde 200 kalması için yaklaşık 203 satması gerekir.
 - **Bir kredi limiti birkaç haftayı yalnızca bir kez karşılar.** Bir gelir değildir: ondan harcanan fasulyeler geri kazanılana kadar gitmiştir. Yalnızca açık kısım sayılır ve ilk haftayı veya ayı ödeyemediği sürece **Kabul et** soluk görünür. Birinin ödeyene verdiği kredi, ödeyenin ilk Teklifiyle açılır. Ödeyenin kazandığı kısım yayındaki Teklifleriyle açılır: yayındaki bir Teklif bunun ilk 200 kısmını açar, bu da haftada 200'den bir haftadır. Teyit edilmiş bir üyenin bilinen tabanı, topluluğunuz başka bir miktar seçmedikçe 1.000 fasulye, beş haftadır. En derin limit, topluluğunuz daha fazlasını seçmedikçe 2.000 fasulye, on haftadır. "Kredi limitiniz" bölümüne bakın.
 - **Tek bir kişiye ödeme yapmak az kredi oluşturur.** Herhangi bir kişiyle yapılan takas, güvene yalnızca 500 fasulyeye kadar sayılır. "500 fasulye ortak limiti" bölümüne bakın.
-- **Sağlayıcının da bunu harcaması gerekir.** Haftada 200'de sağlayıcı 197 alır (3'ü Ortak Alana gider); bu, toplulukta harcanacak yılda 10.000 fasulyeden fazlasıdır. 200'ün üzerinde tutulan fasulyeler, üzerindeki kısım için aylık dolaşım ücreti öder. "Dolaşım ücreti" bölümüne bakın.
+- **Sağlayıcının da bunu harcaması gerekir.** Haftada 200'de sağlayıcı 197 alır (3'ü Ortak Alana gider); bu, toplulukta harcanacak yılda 10.000 fasulyeden fazlasıdır. 200'ün üzerinde tutulan fasulyeler, üzerindeki kısım için aylık ücret öder. "Aylık ücret" bölümüne bakın.
 
 Bu yüzden ilana sizin harcayabileceğiniz ve ödeyenin gerçekten kazanabileceği fasulyeyi yazın, örneğin haftada 50 veya 100, ve gerisini BeanPool dışında aranızda halledin. Bunu açıklamada kendi sözlerinizle belirtin. Bir dönemi düşürmeyi her hafta için değil, ara sıra gelen kötü haftalar için saklayın: bu tek bir haftayı düzeltir; takası hafta hafta yürüten yalnızca ilandaki fiyattır.
 

@@ -4,7 +4,7 @@ title: Mensajes
 summary: Iniciar un chat, enviar mensajes y fotos, responder, reaccionar, editar, eliminar, silenciar y qué es privado.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Tus chats. Un chat individual tiene cifrado de extremo a extremo. Toca un chat para abrirlo, o inicia uno desde una publicación o tus amistades.
-source-hash: 09dfbf2ab7785329
+source-hash: 30521e9533523f53
 ---
 
 ## Tus chats
@@ -23,7 +23,9 @@ Los chats que pertenecen a un grupo, un emprendimiento o un evento están bajo *
 - En el teléfono, un chat con un trato que requiere tu atención tiene bajo el nombre la misma etiqueta que en la aplicación web (más abajo): **Acción requerida (2)**, o **Liberar frijoles (2)** cuando todos ellos son frijoles tuyos por liberar. Un chat en el que solo tienes un trato finalizado por calificar dice **Reseña requerida**.
 - En el teléfono, si hay mensajes sin leer esperando en otra comunidad que tienes, una línea en la parte superior de **Chat** los muestra (por ejemplo, «3 mensajes nuevos en Castlemaine · Cambiar»). Tócala para cambiar al **Chat** de esa comunidad. Los mensajes de un chat de evento de esa comunidad no están en esa línea: están en la fila del propio evento, en **Grupos**. El recuento también aparece en el panel de BeanPool, junto a esa comunidad.
 
-En la aplicación web, esta es la pestaña **Chat**. Enumera todos tus chats, incluidos los de grupos y eventos, con **Todo**, **Transacciones**, **Directo** y **Grupos** en la parte superior, y no tiene búsqueda ni filtro. Un chat con un trato que requiere tu atención tiene una etiqueta bajo el nombre, **Acción requerida (2)**, o **Liberar frijoles (2)** cuando todos ellos son frijoles tuyos por liberar. Solo cuenta los tratos en los que el siguiente paso es tuyo: frijoles tuyos retenidos en custodia, o una solicitud en tu publicación que espera tu respuesta. Un trato en el que eres quien recibe el pago no suma nada. Un chat con un trato finalizado que no has calificado también dice **Acción requerida: calificar a tu compañero**.
+En la aplicación web, esta es la pestaña **Chat**, con **Mensajes** y **Grupos** en la parte superior, como en el teléfono. **Mensajes** tiene una fila de herramientas: **Buscar**, el botón de filtro (las mismas opciones que en el teléfono), **Contactos** (o **Importar contactos**) y **Nuevo mensaje**.
+
+Cada chat muestra la hora de su último mensaje y cuántos no has leído. Debajo del nombre dice qué fue el último mensaje, como **📷 Foto**, **🎤 Mensaje de voz** o **Mensaje**; las palabras en sí están en el chat. Un chat con un trato que requiere tu atención dice allí en su lugar **Acción requerida (2)**, o **Liberar frijoles (2)** cuando todos ellos son frijoles tuyos por liberar. Solo cuenta los tratos en los que el siguiente paso es tuyo: frijoles tuyos retenidos en custodia, o una solicitud en tu publicación que espera tu respuesta. Un trato en el que eres quien recibe el pago no suma nada. Si no hay un paso así, un chat con un trato finalizado que no has calificado dice **Acción requerida: calificar a tu compañero**.
 
 En la parte superior de un chat con una persona, al tocar su nombre se abre su perfil (la página del emprendimiento, si es un emprendimiento), en el teléfono y en la web.
 
@@ -38,7 +40,7 @@ Cuando tú y la otra persona tienen un trato, aparece fijado encima de los mensa
 
 En el teléfono, un chat con alguien de otra comunidad a la que te uniste en él también muestra los tratos que tienes allí, una vez que esa comunidad ha respondido sobre ellos. **Liberar**, **Cancelar**, **⭐ Calificar** y el **Detener** de un trato permanente ocurren todos en esa comunidad: tu teléfono se queda donde está, y no se envía nada a la comunidad en la que estás. Para abrir la publicación, o para responder a alguien que pidió la tuya, toca la tarjeta, o **Abrir** con el nombre de esa comunidad: tu teléfono cambia a ella.
 
-Cuando pagas por un solo trato en el chat, aparece en la barra encima de los mensajes en lugar de una tarjeta: **⚠️ Acción necesaria: libera los frijoles** con **Liberar** y **Cancelar** en el teléfono, **🔒 Retención en custodia** con **✅ Liberar frijoles** y **Cancelar** en la aplicación web. Si pagas por varios, la barra tiene el más reciente y las tarjetas tienen el resto.
+Cuando pagas por un solo trato en el chat, aparece en la barra encima de los mensajes en lugar de una tarjeta: **⚠️ Acción necesaria: libera los frijoles** con **Liberar** y **Cancelar** en el teléfono, una línea como **🤝 45 frijoles en custodia** con **✅ Liberar frijoles** y **Cancelar** en la aplicación web. Si pagas por varios, la barra tiene el más reciente y las tarjetas tienen el resto.
 
 ## Iniciar un chat
 
@@ -47,7 +49,7 @@ Cuando pagas por un solo trato en el chat, aparece en la barra encima de los men
 - Desde la lista de miembros: **Chat**, luego **Personas**, y toca 💬 junto al nombre de un miembro en **Comunidad** o **Amigos**.
 - Desde una publicación: toca **Mensaje** y el nombre de la persona.
 
-En la aplicación web, usa **Mensaje** en su perfil, 💬 en su fila bajo **Personas**, **✉️ Nuevo mensaje directo**, o el botón **💬 Mensaje** en una publicación.
+En la aplicación web, usa **Mensaje** en su perfil, 💬 en su fila bajo **Chat**, luego **Personas**, el botón **Nuevo mensaje** en **Chat** (el lápiz), o el botón **💬 Mensaje** en una publicación.
 
 ## Enviar
 
@@ -66,14 +68,15 @@ Usa estas opciones en lugar de volver a escribir el mensaje: si llegó al servid
 
 ## Responder, reaccionar, editar, eliminar
 
-En el teléfono, toca un mensaje. Aparecen pequeños botones redondos junto a él:
+En el teléfono, toca un mensaje, o mantenlo pulsado. Se abre un menú desde abajo: la línea que elegiste, siete emojis y luego estas opciones, cada una solo donde corresponde:
 
 - **Responder** lo cita encima de lo que escribas a continuación. Toca la cita en un mensaje enviado para saltar a lo que responde.
-- **Reaccionar** abre siete emojis. Toca uno para añadirlo, tócalo de nuevo para quitarlo. Una reacción por persona; tocar una diferente la reemplaza. Las reacciones se muestran como una pequeña insignia debajo del mensaje.
+- **Los emojis** reaccionan al mensaje. Toca uno para añadirlo, toca el mismo de nuevo para quitarlo. Una reacción por persona; tocar una diferente la reemplaza. Las reacciones se muestran como una pequeña insignia debajo del mensaje.
+- **Copiar** copia las palabras del mensaje al portapapeles.
 - **Editar**, en tus propios mensajes, durante 15 minutos después de haberlo enviado. El mensaje muestra entonces **editado**. Las fotos no se pueden editar.
 - **Eliminar**, en tus propios mensajes, en cualquier momento —no hay límite de tiempo. Pregunta **¿Eliminar para todos?** una vez. El mensaje pasa a mostrar **Este mensaje fue eliminado** para ambos, y nadie puede reaccionar a él ni responderle.
 
-Los mismos botones están en el chat de un grupo. Consulta «Grupos».
+El mismo menú está en el chat de un grupo. Consulta «Grupos». Toca fuera de él, o usa **Atrás** en tu teléfono, para cerrarlo.
 
 Ambas apps tienen **Responder**, **Reaccionar**, **Editar** y **Eliminar** (en la aplicación web son pequeñas palabras en cada mensaje).
 
@@ -109,7 +112,7 @@ Toca **⋯** en la esquina superior derecha (**⋮** en el chat de un grupo), lu
 
 ## Bloquear a alguien desde un chat
 
-Toca su nombre en la parte superior del chat para abrir su perfil (la página del emprendimiento, si es un emprendimiento), en el teléfono y en la web. Toca **Bloquear** y luego confirma: **Bloquear usuario** en la app del teléfono (**Bloquear** en la página de un emprendimiento), **Aceptar** en la aplicación web. En la aplicación web también puedes tocar **Bloquear** en la parte superior del chat y luego **Aceptar**. Consulta «Bloquear a alguien».
+Toca su nombre en la parte superior del chat para abrir su perfil (la página del emprendimiento, si es un emprendimiento), en el teléfono y en la web. En el perfil de una persona, **Bloquear** está bajo **⋯** (una app de teléfono antigua muestra **Bloquear** en la página). Luego confirma con **Bloquear**. Una app de teléfono antigua dice **Bloquear usuario**. En la aplicación web también puedes tocar **Bloquear** en la parte superior del chat. Consulta «Bloquear a alguien».
 
 ## Solicitudes de mensaje
 

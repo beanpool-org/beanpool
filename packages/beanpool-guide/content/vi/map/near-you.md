@@ -3,7 +3,7 @@ slug: near-you
 title: Tìm kiếm thứ ở gần bạn
 summary: Chỉ hiển thị các bài đăng trong phạm vi khoảng cách từ bạn hoặc từ bất kỳ nơi nào bạn chọn.
 related: browsing-the-market, map-pins, pin-locations, events, your-area
-source-hash: f519dd5b8dbe3492
+source-hash: 692ded6c8164867a
 ---
 
 ## Trên tab Chợ
@@ -12,7 +12,7 @@ source-hash: f519dd5b8dbe3492
 - Hộp thoại **📍 Vị trí & Bán kính** sẽ mở ra (**📍 Đặt vị trí & Bán kính** trong ứng dụng web). Để dùng vị trí hiện tại của bạn, hãy nhấn vào nút hồng tâm. Hoặc nhấn vào bản đồ, hay kéo ghim để chọn một điểm trung tâm khác.
 - Chọn khoảng cách mong muốn với thanh **Bán kính tìm kiếm**: từ 100 mét đến 50 kilômét.
 - Nhấn **Áp dụng**. Sau đó, nút sẽ hiển thị khoảng cách đã chọn, chẳng hạn như **5km**.
-- Để quay lại xem tất cả, hãy mở lại và nhấn **Đặt lại**. Trong ứng dụng web, bạn cũng có thể nhấn vào biểu tượng **✕** trên nút **Khoảng cách**.
+- Để quay lại xem tất cả, hãy mở lại và nhấn **Đặt lại**. Trong ứng dụng web, bạn cũng có thể nhấn **Xóa** bên cạnh **Filters on**, phía trên bài đăng đầu tiên. Thao tác đó cũng tắt các bộ lọc khác của bạn.
 
 Trên điện thoại, các bài đăng không có vị trí luôn luôn được hiển thị. Trong ứng dụng web, việc chọn **Khoảng cách** sẽ ẩn các bài này đi, ngoại trừ các cuộc thăm dò ý kiến. Trên cộng đồng toàn cầu, ứng dụng web cũng ẩn chúng khi danh sách đang hiển thị các mục ở gần bạn (xem bên dưới).
 
@@ -29,7 +29,7 @@ Bản đồ không có bộ lọc khoảng cách riêng. Hãy nhấn vào nút h
 Cộng đồng toàn cầu có các tin đăng từ khắp mọi nơi, vì vậy các tab **Chợ** và **Bản đồ** của ứng dụng web sẽ bắt đầu bằng những bài đăng ở gần bạn:
 
 - Khi đã chọn một **Khoảng cách** trên Chợ, cả hai màn hình sẽ hiển thị các tin đăng trong phạm vi đó. Chợ liệt kê chúng mới nhất trước, mỗi tin kèm khoảng cách bao xa, dưới một dòng ghi **Mới nhất trong vòng 5 km quanh nơi bạn đã chọn.** (kèm khoảng cách của bạn). Bản đồ hiển thị những tin gần nhất, tối đa 200 ghim.
-- Khi không chọn khoảng cách, chúng sẽ hiển thị các tin đăng gần nhất trong phạm vi 250 km tính từ khu vực của bạn: vị trí gần đúng mà bạn cung cấp cho cộng đồng khi tham gia, hoặc thiết lập sau này trong **Cài đặt**, dưới mục **Khu vực bạn**. Chợ liệt kê chúng mới nhất trước, dưới một dòng ghi **Mới nhất trong vòng 250 km quanh khu vực của bạn.** Bản đồ hiển thị tin gần nhất trước. Nhấn **Hiện tất cả mọi nơi** để xem những tin mới nhất từ mọi nơi, và nhấn **Gần khu vực của bạn** để quay lại.
+- Khi không chọn khoảng cách, chúng sẽ hiển thị các tin đăng gần nhất trong phạm vi 250 km tính từ khu vực của bạn: vị trí gần đúng mà bạn cung cấp cho cộng đồng khi tham gia, hoặc thiết lập sau này trong **Cài đặt**, dưới mục **Khu vực của bạn**. Chợ liệt kê chúng mới nhất trước, dưới một dòng ghi **Mới nhất trong vòng 250 km quanh khu vực của bạn.** Bản đồ hiển thị tin gần nhất trước. Nhấn **Hiện tất cả mọi nơi** để xem những tin mới nhất từ mọi nơi, và nhấn **Gần khu vực của bạn** để quay lại.
 - Khi không có thiết lập nào ở trên, bạn sẽ thấy những bài đăng mới nhất từ mọi nơi, và mục **Xem những gì gần bạn** sẽ mở bộ chọn khoảng cách. Một dòng phía trên danh sách của Chợ cho biết bạn đang xem theo chế độ nào. Khi đã chọn **Khoảng cách**, dòng này không có nút: hãy mở **Khoảng cách** và nhấn **Đặt lại**. Khi đó bạn sẽ quay lại chế độ gần khu vực của bạn, hoặc nếu chưa thiết lập khu vực, bạn sẽ thấy bài đăng mới nhất từ mọi nơi.
 - Mỗi tin đăng hiển thị khoảng cách xa bao nhiêu, chẳng hạn như **📍 12 km**. Các tin đăng của chính bạn luôn luôn xuất hiện trên Bản đồ, và trên Chợ ở chế độ gần khu vực của bạn, dù chúng ở bất cứ đâu. Khi đã chọn **Khoảng cách**, Chợ chỉ hiển thị những tin nằm trong khoảng cách đó, bao gồm cả tin của bạn.
 - Trong khi danh sách đang hiển thị các mục ở gần bạn, các bài đăng không có vị trí sẽ bị bỏ qua. Một cuộc thăm dò từ người chưa thiết lập khu vực của họ là một trong số đó. Để xem chúng, hãy đặt lại **Khoảng cách** nếu bạn đã chọn, sau đó nhấn **Hiện tất cả mọi nơi**.

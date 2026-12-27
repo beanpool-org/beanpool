@@ -3,7 +3,7 @@ slug: decisions
 title: Kupiga kura ya Uamuzi
 summary: Pata Maamuzi yaliyo wazi, piga kura, badili kura yako, na uone matokeo.
 related: proposing-a-decision, rules, polls, commons-fund, the-top-bar, beans-and-the-global-community
-source-hash: 452e31ef4dab0c7b
+source-hash: ef17e7029ef2c6b4
 ---
 
 ## Wapi

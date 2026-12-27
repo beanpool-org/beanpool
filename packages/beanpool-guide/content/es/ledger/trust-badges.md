@@ -3,7 +3,7 @@ slug: trust-badges
 title: Insignias
 summary: Recién llegado, Residente, Cuidador y Anciano. Qué significan y por qué no desbloquean nada.
 related: credit-line, trading-partner-limit, your-profile, how-it-works
-source-hash: 02666fe9d2a39450
+source-hash: adb2e88c9f9a3f59
 ---
 
 ## Qué son
@@ -31,7 +31,7 @@ Lo que sí cambia con tu confianza es hasta dónde puede llegar tu línea de cr�
 - **Qué suma a tus puntos de confianza:** cuánto has intercambiado en el Mercado, con cuántas personas y tus reseñas.
 - En publicaciones y perfiles, junto al nombre de cada miembro.
 
-En el teléfono, el filtro **Confianza** del Mercado puede mostrar solo publicaciones de miembros con cierta insignia o superior, solo **Recién llegados**, o solo miembros **Fundadores**, que aún no han intercambiado. En la app web, **🌱 Nuevos miembros** muestra publicaciones de miembros que aún no han intercambiado.
+Las insignias no filtran el Mercado. En el teléfono y en la app web, toca **Más** y activa **Nuevos miembros** para ver publicaciones de miembros que aún no han intercambiado.
 
 ## Administradores e insignias
 

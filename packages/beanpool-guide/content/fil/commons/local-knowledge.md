@@ -3,7 +3,7 @@ slug: local-knowledge
 title: Lokal na kaalaman
 summary: Ang Alamin, ang istante ng komunidad mo ng mga bagay na mahalagang malaman: paghahanap ng pahina, pagmumungkahi, pagpapanatiling tama, at kung paano sinusuri ng may-ari o admin ang bawat isa.
 related: home, the-pulse, browsing-the-market, reporting, admins-ai-assistants, gifts
-source-hash: 2705787026927df5
+source-hash: b5e648807b8b0c63
 ---
 
 ## Ano ito
@@ -52,7 +52,7 @@ Ang miyembrong sumulat ng 3 pahinang nasa Alamin ngayon, na bawat isa ay nakatul
 
 ## Pagpapasalamat sa sumulat
 
-Sa ilalim ng pahinang isinulat ng iba, i-tap ang button na may pangalan niya, tulad ng **🫘 Pasalamatan si Ada**. Binubuksan nito ang karaniwang form ng Talaan para magpadala ng Munggo, na napili na ang sumulat at may nakasulat nang tala tulad ng **Salamat sa “Bus papuntang bayan”**. Baguhin ang halaga o ang tala, pagkatapos ay ipadala ito tulad ng anumang regalo mula sa sarili mong Munggo. Walang ibang nagbabayad ng kahit ano. Lumalabas lamang ang button kung saan gumagamit ng Munggo ang komunidad mo, at hindi sa pahinang binuo kasama ang AI assistant. Tingnan ang "Magpadala ng regalo".
+Sa ilalim ng pahinang isinulat ng iba, i-tap ang button na may pangalan niya, tulad ng **Pasalamatan si Ada**. Binubuksan nito ang karaniwang form ng Talaan para magpadala ng Munggo, na napili na ang sumulat at may nakasulat nang tala tulad ng **Salamat sa “Bus papuntang bayan”**. Baguhin ang halaga o ang tala, pagkatapos ay ipadala ito tulad ng anumang regalo mula sa sarili mong Munggo. Walang ibang nagbabayad ng kahit ano. Lumalabas lamang ang button kung saan gumagamit ng Munggo ang komunidad mo, at hindi sa pahinang binuo kasama ang AI assistant. Tingnan ang "Magpadala ng regalo".
 
 ## Pagmumungkahi ng pahina
 

@@ -4,7 +4,7 @@ title: Ana Sayfa
 summary: Ana Sayfa nedir, telefonda ve web uygulamasında hangi kartları gösterir, nasıl eklenir, taşınır veya kaldırılır, ilgi alanları seçimi ve çıkışta gizlilik.
 related: the-top-bar, browsing-the-market, your-profile, finding-a-community, beans-and-the-global-community
 help: Burası Ana Sayfanız: size ihtiyaç duyan ve yakında olan şeyler hakkında birkaç kart. Alta kart ekleyin veya düzenlemek için bir karta basılı tutun.
-source-hash: d9a071406c49491b
+source-hash: 42e8c1653fefc5f6
 ---
 
 ## Ana Sayfa nedir
@@ -154,7 +154,7 @@ Küresel topluluğun web sitesinde, katılmadan veya giriş yapmadan önce bir z
 
 ## Gizlilik ve çıkış yapma
 
-- Bir cihazdan çıkış yaptığınızda (web uygulamasında **Çıkış Yap (Yalnızca Bu Cihaz)**, ayrıca **Yalnızca Bu Cihazdan Kaldır** olarak etiketlenmiştir), o cihazın tuttuğu Ana Sayfanızın kopyaları cihazdan kaldırılır: son yanıtı, düzeniniz ve yıldızlarınız. Web uygulamasında **Veritabanını Zorla Temizle ve Yeniden Eşitle** ve hesabınızı silmek de aynı kopyaları temizler.
+- Bir telefondan veya tarayıcıdan çıkış yaptığınızda (Ayarlar'da **Bu telefondan çıkış yap** veya **Bu tarayıcıdan çıkış yap**), orada tutulan Ana Sayfanızın kopyaları kaldırılır: son yanıtı, düzeniniz ve yıldızlarınız. Web uygulamasında **Veritabanını Zorla Temizle ve Yeniden Eşitle** ve hesabınızı silmek de aynı kopyaları temizler.
 - Düzeniniz ve yıldızladıklarınız topluluğunuzdaki hesabınızda da kaydedilir. Bu cihazda veya başka bir cihazda yeniden giriş yaptığınızda onları geri alırsınız. Farklı bir hesap kendi düzeni ve yıldızlarıyla başlar.
 - Web uygulamasında, başka bir sekmede çıkış yapmak Ana Sayfa'yı tarayıcıdan hemen temizler.
 - Ana Sayfa'ya **Bir sohbet** koyarsanız, topluluğunuzun sunucusu hangi sohbetleri sabitlediğinizi (en fazla üç) tutar, asla ne söylediklerini değil. Hangi sohbetlerde olduğunuzu zaten bilir. İki kişi arasındaki bir sohbet veya kilitli bir grubun sohbeti hâlâ kilitli olarak gelir ve onu yalnızca telefonunuz veya tarayıcınız açar. Bir etkinliğin veya bir girişimin sohbeti ya da henüz grup sohbetlerini kilitleyemeyen bir sunucudaki bir grubun sohbeti, **Sohbet**'te olduğu gibi sunucu tarafından okunabilir. Bir cihazın tuttuğu Ana Sayfa kopyası kilitli olanları kilitli tutar, asla açmaz.

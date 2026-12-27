@@ -67,7 +67,7 @@
       },
       "summary": {
         "text": "决策与投票、共享豆子、群组、企业与管理者，以及“学习”里的本地知识。投票与活动也在其中；你也可以在市集中找到它们。",
-        "sourceHash": "a3c8efef442da129"
+        "sourceHash": "4c18123741017999"
       }
     },
     "ledger": {
@@ -76,8 +76,8 @@
         "sourceHash": "ee69eb4afc76aae0"
       },
       "summary": {
-        "text": "你的余额、信用额度、他人给你的信用、赠送、信任徽章、每位交易伙伴的限额以及流通费。",
-        "sourceHash": "0679e50652aea260"
+        "text": "你的余额、信用额度、他人给你的信用、赠送、信任徽章、每位交易伙伴的限额以及月费。",
+        "sourceHash": "b9d005994c3e407c"
       }
     },
     "settings": {
@@ -519,7 +519,7 @@
       },
       "summary": {
         "text": "拥有独立豆子账目的共同事业：寻找、支持或自己发起一个项目或企业。",
-        "sourceHash": "8302886bb796749e"
+        "sourceHash": "93f5b276d29a9a3d"
       }
     },
     "keepers": {
@@ -539,7 +539,7 @@
       },
       "summary": {
         "text": "你所在社区的共享豆子：它们从何而来，以及如何支出使用。",
-        "sourceHash": "aaf9158560e5d6aa"
+        "sourceHash": "7617235a393ec01d"
       }
     },
     "your-balance": {
@@ -549,7 +549,7 @@
       },
       "summary": {
         "text": "你有多少豆子、暂扣了多少、每一笔交易与赠送，以及谁能看到你的余额。",
-        "sourceHash": "f5611dc44bab8855"
+        "sourceHash": "a5d194bb67f8e628"
       },
       "help": {
         "text": "你的豆子：当前拥有的、交易暂扣的，以及所有交易和赠送记录。每个人都从零开始。",
@@ -573,7 +573,7 @@
       },
       "summary": {
         "text": "无需任何交易即可向他人赠送豆子。",
-        "sourceHash": "7eaddf0c6cd54a04"
+        "sourceHash": "3264f9ef49e9b4d9"
       }
     },
     "trust-badges": {
@@ -598,12 +598,12 @@
     },
     "circulation-fee": {
       "title": {
-        "text": "流通费",
-        "sourceHash": "e237d280aa62b186"
+        "text": "月费",
+        "sourceHash": "878fd5ac843eb105"
       },
       "summary": {
         "text": "对高额余额每月收取的小额费用，以促使豆子保持流通。前 200 豆免收费用。",
-        "sourceHash": "c9efbe6aa5cb9873"
+        "sourceHash": "edfe490a2e42a16a"
       }
     },
     "privacy": {
@@ -723,7 +723,7 @@
       },
       "summary": {
         "text": "从此手机退出登录，或永久注销账户，以及你的豆子将会如何处理。",
-        "sourceHash": "d28cb71428dd6615"
+        "sourceHash": "b012c3f160034f4b"
       }
     },
     "recovery": {

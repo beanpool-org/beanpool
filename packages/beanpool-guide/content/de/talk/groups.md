@@ -4,7 +4,7 @@ title: Gruppen
 summary: Einer Gruppe beitreten, eine gründen, Gruppenchats, offene und geschlossene Gruppen, Koordinatoren und neue Leitung wählen.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Deine Gruppen und Gruppen zum Beitreten. Tippe auf eine Gruppe zum Öffnen des Chats oder auf + zum Starten.
-source-hash: 93d0257be9c09b36
+source-hash: 7ca23cbb2b8388ba
 ---
 
 ## Was eine Gruppe ist
@@ -73,14 +73,15 @@ In der Web-App befinden sich deine Gruppenchats unter **Chat**, gekennzeichnet m
 
 ## Im Gruppenchat sprechen
 
-Der Chat einer Gruppe funktioniert genau wie ein Chat mit einer einzelnen Person. Tippe auf eine Nachricht, und daneben erscheinen kleine runde Schaltflächen:
+Der Chat einer Gruppe funktioniert genau wie ein Chat mit einer einzelnen Person. Tippe auf dem Smartphone auf eine Nachricht oder halte sie gedrückt, und von unten öffnet sich ein Menü (in der Web-App stehen die Wörter unter jeder Nachricht):
 
 - **Antworten** zitiert die Nachricht über deiner nächsten Eingabe. Tippe auf das Zitat, um zur beantworteten Nachricht zu springen.
-- **Reagieren** öffnet sieben Emojis. Eins pro Person; tippe erneut darauf, um es zurückzunehmen. Die Reaktionen erscheinen als kleines Abzeichen unter der Nachricht.
+- **Reagieren**: auf dem Smartphone die sieben Emojis oben im Menü. Eins pro Person; tippe erneut darauf, um es zurückzunehmen. Die Reaktionen erscheinen als kleines Abzeichen unter der Nachricht.
+- **Kopieren** legt den Text der Nachricht in die Zwischenablage.
 - **Bearbeiten**, bei eigenen Nachrichten, 15 Minuten lang. Die Nachricht zeigt danach **bearbeitet**. Fotos können nicht bearbeitet werden.
 - **Löschen**, bei eigenen Nachrichten, jederzeit. Es erfolgt eine einmalige Nachfrage: **Für alle löschen?**, und die Nachricht lautet danach für alle in der Gruppe: **Diese Nachricht wurde gelöscht**.
 - **Entfernen**, für Koordinatoren, bei jeder fremden Nachricht. Es erfolgt eine einmalige Nachfrage, und die Nachricht lautet danach: **Von einem Koordinator entfernt**. Eine eigene Nachricht wird über **Löschen** gelöscht, nicht über **Entfernen**.
-- **Melden** (eine Fahne), bei der Nachricht einer anderen Person. Wähle einen Grund, füge auf Wunsch ein paar Worte hinzu und tippe auf **Meldung absenden**. Die Moderatoren deiner Community erhalten nur diese eine Nachricht, mit ihrem Foto, falls sie eines hat, und wer sie gesendet hat, sonst nichts aus dem Chat. Siehe „Ein Problem melden“.
+- **Melden**, bei der Nachricht einer anderen Person. Wähle einen Grund, füge auf Wunsch ein paar Worte hinzu und tippe auf **Meldung absenden**. Die Moderatoren deiner Community erhalten nur diese eine Nachricht, mit ihrem Foto, falls sie eines hat, und wer sie gesendet hat, sonst nichts aus dem Chat. Siehe „Ein Problem melden“.
 
 Zwei oder mehr aufeinanderfolgende Nachrichten, die ihre Verfasser gelöscht haben, erscheinen als eine Zeile, wie etwa **3 Nachrichten wurden gelöscht**. Zwei oder mehr von einem Koordinator entfernte Nachrichten erscheinen als **3 Nachrichten von einem Moderator entfernt**.
 

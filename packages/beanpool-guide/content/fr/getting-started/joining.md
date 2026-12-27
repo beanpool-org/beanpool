@@ -4,7 +4,7 @@ title: Rejoindre BeanPool
 summary: Deux façons d'entrer : une communauté sur invitation d'un membre, ou la communauté globale si elle est ouverte, avec 12 mots secrets ou un compte. Demander l'accès et inviter d'autres personnes.
 related: home, finding-a-community, your-12-words, your-profile, communities, how-it-works, web-app, bills
 help: Rejoignez une communauté sur invitation d'un membre, ou la communauté globale avec 12 mots secrets ou un compte.
-source-hash: 41d024c04829895d
+source-hash: 1c74bd7fffec2f71
 ---
 
 ## Deux façons d'entrer
@@ -108,7 +108,7 @@ Tout membre peut inviter des personnes, sauf si la communauté a choisi que seul
 - Si vous le souhaitez, écrivez à qui est destinée l'invitation, simplement pour vos propres archives.
 - Touchez **Créer un ticket**. Sans connexion, le bouton indique **Créer un ticket hors ligne**, et cela fonctionne également.
 - Montrez-leur le QR code, ou touchez **Partager l'invitation** pour envoyer le lien et le code.
-- Dans l'application web, ouvrez **Membres**, puis **Invitations**, et touchez **Créer une nouvelle invitation**. Ensuite, choisissez **Copier** ou **Partager**.
+- Dans l'application web, ouvrez **Chat**, puis **Membres**, puis **Invitations**, et touchez **Créer une nouvelle invitation**. Ensuite, choisissez **Copier** ou **Partager**.
 - Les invitations que personne n'a encore utilisées sont listées sous **En attente**, chacune avec **Partager** pour la renvoyer.
 - Vous pouvez créer 20 invitations par jour, et en avoir 50 que personne n'a encore utilisées. Pour un propriétaire ou un administrateur, ces deux nombres correspondent plutôt au réglage **Owner and admin limit** des propriétaires (100, sauf si un propriétaire le modifie). Une invitation que personne n'utilise est supprimée après ses 30 jours, et quitte **En attente**.
 

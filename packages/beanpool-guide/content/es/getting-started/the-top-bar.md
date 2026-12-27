@@ -3,7 +3,7 @@ slug: the-top-bar
 title: Barra superior
 summary: El frijol, los pequeños íconos que avisan si algo te necesita y los botones arriba a la derecha.
 related: home, the-bean, communities, my-deals, decisions, messages, notifications
-source-hash: 1ee73b439768b273
+source-hash: ac72478518cebac2
 ---
 
 ## Qué contiene
@@ -14,13 +14,13 @@ En el teléfono, la barra en la parte superior de la pantalla es la misma en cad
 - **Los íconos de "te necesita":** solo mientras algo esté esperando por ti.
 - **El ícono ?, el ícono de invitación, Ajustes y tu foto.**
 
-En un navegador web, la barra superior es más simple. Tiene el estado de la conexión a la izquierda, el nombre de la página, y tu perfil, el **?** y Configuración a la derecha. No tiene panel del frijol ni ícono de invitación: **Invitaciones** está en **Personas**. Las pestañas están en la parte inferior, o en el lateral izquierdo en una pantalla ancha.
+En un navegador web, la barra superior es más simple. Tiene el estado de la conexión a la izquierda, el nombre de la página, y tu perfil, el **?**, el ícono de invitación y Configuración a la derecha. No tiene panel del frijol. Las pestañas están en la parte inferior, o en el lateral izquierdo en una pantalla ancha.
 
 La app web también tiene los íconos de "te necesita", donde hay espacio para ellos:
 
 - **En un teléfono:** en la barra superior, entre el nombre de la página y tu perfil. El nombre de la página siempre va primero. Donde no hay espacio para todos los íconos, los últimos se agrupan en **•••**. Donde hay espacio para menos de un ícono, un número pequeño muestra cuántas cosas te necesitan. Donde no hay nada de espacio, no se muestran. Toca **•••** o el número para verlos todos.
 - **En la pestaña Mapa en un teléfono:** no se muestran, para que nunca tapen **BeanPool** en la parte superior.
-- **En una pantalla ancha:** en la parte inferior de la barra lateral, encima del estado de la conexión, el **?** y Configuración.
+- **En una pantalla ancha:** en la parte inferior de la barra lateral, encima del estado de la conexión, el **?**, el ícono de invitación y Configuración.
 
 ## El frijol
 

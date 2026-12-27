@@ -3,7 +3,7 @@ slug: web-app
 title: BeanPool di browser web
 summary: Web app menyediakan sebagian besar fungsi aplikasi ponsel. Bergabung ke komunitas global di browser, memulihkan akun dengan akun masuk, membuka akun di ponsel, dan letak tombol yang berbeda nama.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: 10e5c4f48205f396
+source-hash: 25fe6311cf5a65fd
 ---
 
 ## Akun yang sama, layar yang berbeda
@@ -45,7 +45,7 @@ Jika orang lain di sini sudah memiliki nama yang kamu pilih, kamu mendapatkannya
 
 Jika kamu menutup halaman di tengah jalan, buka kembali dalam waktu 10 menit dan proses akan berlanjut dengan nama yang sama.
 
-**Satu akun per browser.** Jika kamu bergabung di dua tab sekaligus, tab kedua bertuliskan **Browser ini sudah punya akun** dan menawarkan **Buka** dengan nama akun tersebut. Tidak ada yang menggantikannya. Jika proses bergabung pada tab kedua juga sudah berhasil, akun tersebut juga disimpan di browser ini, dan **Tampilkan** (namanya) **12 kata** menampilkan kata-katanya: catat kata-kata tersebut jika kamu ingin menyimpannya. Untuk menggunakannya, keluar di Pengaturan (**Hapus dari Perangkat Ini Saja**), lalu pulihkan dengan kata-kata tersebut.
+**Satu akun per browser.** Jika kamu bergabung di dua tab sekaligus, tab kedua bertuliskan **Browser ini sudah punya akun** dan menawarkan **Buka** dengan nama akun tersebut. Tidak ada yang menggantikannya. Jika proses bergabung pada tab kedua juga sudah berhasil, akun tersebut juga disimpan di browser ini, dan **Tampilkan** (namanya) **12 kata** menampilkan kata-katanya: catat kata-kata tersebut jika kamu ingin menyimpannya. Untuk menggunakannya, keluar di Pengaturan (**Sign out of this browser**), lalu pulihkan dengan kata-kata tersebut.
 
 **Proses bergabung yang sudah terkirim didahulukan.** Jika browser ini mengirimkan permintaan bergabung yang mungkin sudah berhasil diproses, halaman akan menanyakannya ke komunitas sebelum hal lain, bahkan sebelum undangan atau pemulihan akun lain. Jika kamu sudah masuk, kamu bisa melanjutkan. Jika masih mungkin berhasil, halaman memintamu menunggu beberapa menit, lalu **Periksa lagi**. Aturan ini tetap berlaku bahkan saat komunitas telah berhenti menerima anggota baru.
 
@@ -96,13 +96,13 @@ Jika 12 katamu adalah satu-satunya caramu untuk kembali (kamu bergabung hanya de
 ## Nama dan letak yang berbeda
 
 - **Bergabung dengan undangan:** jika seseorang di sini sudah memiliki nama yang kamu pilih, kamu mendapatkannya dengan tambahan angka, dan **Fotomu** memberitahukannya. **‹** pada **Fotomu** menampilkan namamu saja, dengan **Lanjut →**: ubah (hingga 20 karakter) atau pertahankan, pada akun yang sama. Jika seseorang sudah memiliki nama baru tersebut, halaman memberi tahu demikian dan menyarankan nama lain.
-- **Tab-tab:** aplikasi web memiliki **Beranda**, **Pasar**, **Peta**, **Sarana Bersama**, **Obrolan**, **Orang**, dan **Buku kas**. Kedua aplikasi menyebut tab ini **Obrolan**, dan di web **Orang** memiliki tab tersendiri.
-- **Pengaturan dan profilmu:** tombol-tombol kecil di kanan atas: profilmu, tanda **?**, lalu Pengaturan. Pada layar lebar tombol-tombol ini berada di bagian bawah menu di sebelah kiri.
-- **Memposting Penawaran atau Permintaan:** gunakan **Postingan Baru** pada halaman **Peta**.
+- **Tab-tab:** enam yang sama seperti di ponsel, dengan urutan yang sama: **Beranda**, **Pasar**, **Peta**, **Obrolan**, **Sarana Bersama**, dan **Buku kas**. **Orang** ada di dalam **Obrolan**. Di layar lebar, menu di sebelah kiri juga mencantumkan **Orang** dan **Kabar**.
+- **Pengaturan dan profilmu:** tombol-tombol kecil di kanan atas: profilmu, tanda **?**, undang (orang dengan tanda plus), lalu Pengaturan. Pada layar lebar tombol-tombol ini berada di bagian bawah menu di sebelah kiri.
+- **Memposting Penawaran atau Permintaan:** di layar sempit, ketuk tombol bulat **+** di **Beranda**, **Pasar**, atau Kabar. Di **Peta**, gunakan **Postingan Baru**.
 - **Tampilan:** pilihannya bernama **Sama seperti perangkat**, bukan "Sama seperti ponsel".
 - **Memblokir:** Pengaturan bertuliskan **Kelola Anggota yang Diblokir**. Komunitasmu menyimpan daftar blokirmu bersama akunmu, sehingga daftar ini kembali saat kamu masuk di browser mana pun, dan keluar tidak meninggalkan apa pun tentangnya di komputer. Pengelola server komunitasmu dapat melihat siapa yang kamu blokir. Memblokir dan membuka blokir memerlukan koneksi internet: tanpanya, aplikasi web memberi tahu demikian dan tidak ada yang berubah. Pemblokiran yang dilakukan di aplikasi ponsel juga muncul di sini, setelah ponsel tersebut sempat online. Pemblokiran yang dilakukan di sini tidak muncul di aplikasi ponsel, tetapi komunitasmu menyimpannya, sehingga pesan mereka tidak sampai kepadamu di keduanya. Lihat "Memblokir seseorang".
 - **Obrolan:** obrolan web memiliki tombol **Laporkan** dan **Blokir** di bagian atas. Di obrolan grup, **Laporkan** di bawah pesan seseorang melaporkan satu pesan itu saja.
-- **Meminta bergabung, dan menjawabnya:** di komunitas global, **Minta bergabung** ada di bawah setiap komunitas pada kartu **Temukan komunitasmu** di Beranda, dan halaman komunitas itu sendiri mengarahkanmu ke sana dengan komunitas tersebut di urutan pertama. Di komunitasmu, permintaan bergabung ada di bawah **Orang**, lalu **Undangan**, **Ingin bergabung**. Lihat "Menemukan komunitas di dekatmu".
+- **Meminta bergabung, dan menjawabnya:** di komunitas global, **Minta bergabung** ada di bawah setiap komunitas pada kartu **Temukan komunitasmu** di Beranda, dan halaman komunitas itu sendiri mengarahkanmu ke sana dengan komunitas tersebut di urutan pertama. Di komunitasmu, permintaan bergabung ada di bawah **Obrolan**, lalu **Orang**, **Undangan**, **Ingin bergabung**. Lihat "Menemukan komunitas di dekatmu".
 - **Wilayahmu:** di komunitas global, Pengaturan aplikasi web juga memiliki **Wilayahmu**, dan Pasar serta Petanya dimulai dari situ. Lihat "Wilayahmu".
 - **Komunitas global:** di komunitas lokal, Pengaturan memiliki baris **Komunitas global** di bawah **BEANPOOL**, dengan alamatnya dan pesan **Komunitas global adalah salah satu komunitas dari banyak komunitas. Komunitas Anda berjalan di server sendiri dan tidak bergantung padanya.** Baris ini membuka komunitas dunia yang dicantumkan server komunitasmu, di tab baru. Akunmu belum ada di sana sampai kamu membawanya: di tab tersebut, pilih **Gabung**, lalu **Saya memiliki 12 kata saya**. Jika komunitasmu tidak mencantumkan apa pun, baris ini tidak ada.
 
@@ -155,4 +155,4 @@ Di komputer, kamu bisa memasang aplikasi web agar terbuka di jendelanya sendiri,
 
 Browser terkadang membersihkan data yang tersimpan, misalnya Safari setelah seminggu tanpa kunjungan. Sampai kamu melihat 12 katamu, Pengaturan aplikasi web menampilkan peringatan dengan **Lihat & Simpan Frasa Pemulihan**. Lakukanlah, dan catat kata-kata tersebut.
 
-Browser yang memulihkan akunmu dengan akun masuk yang salinannya tidak menyimpan 12 katamu tidak memiliki kata-kata tersebut, sehingga tidak menampilkan peringatan seperti itu. Di sana, **Lihat Frasa Pemulihan** bertuliskan **Tidak disimpan di browser ini**, dan membuka halaman yang menjelaskan apa yang dapat memulihkan akunmu sebagai gantinya: 12 katamu, jika kamu sudah mencatatnya, atau akun masuk yang ditampilkan Pengaturan sebagai terhubung. Jika tidak memiliki keduanya, hanya aplikasi ponsel yang dapat melakukannya, jika akunmu juga ada di ponselmu. **Hapus dari Perangkat Ini Saja** mengatakan hal yang sama sebelum kamu keluar.
+Browser yang memulihkan akunmu dengan akun masuk yang salinannya tidak menyimpan 12 katamu tidak memiliki kata-kata tersebut, sehingga tidak menampilkan peringatan seperti itu. Di sana, **Lihat Frasa Pemulihan** bertuliskan **Tidak disimpan di browser ini**, dan membuka halaman yang menjelaskan apa yang dapat memulihkan akunmu sebagai gantinya: 12 katamu, jika kamu sudah mencatatnya, atau akun masuk yang ditampilkan Pengaturan sebagai terhubung. Jika tidak memiliki keduanya, hanya aplikasi ponsel yang dapat melakukannya, jika akunmu juga ada di ponselmu. Sebelum kamu keluar, **Sign out of this browser** memeriksa hal ini untukmu, dan memperingatkanmu jika tidak ada cara masuk kembali yang disimpan.

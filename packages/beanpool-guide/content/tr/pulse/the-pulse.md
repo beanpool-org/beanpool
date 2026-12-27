@@ -4,7 +4,7 @@ title: Nabız Akışı
 summary: Komşularınızın başka yerlerde ürettikleri ve paylaştıkları tek bir akışta.
 related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Komşularınızın paylaştığı bağlantılar tek bir akışta. Açmak için birine dokunun.
-source-hash: cc47452d4994c32f
+source-hash: e1f03770457af4c5
 ---
 
 ## Nedir
@@ -43,6 +43,6 @@ Başkasının gönderisini yalnızca kendiniz için gizleyemezsiniz.
 
 ## Kendinizinkini ekleme
 
-Sağ alttaki **Nabız'a Ekle** düğmesine dokunun. Nabız boşken düğme bunun yerine sayfanın ortasında durur. Bir gönderi paylaşmak için önce gönderinin bulunduğu kanalı ekleyin: üstteki **Kanallarınız** seçeneğine dokunun. "Kanallarınızı paylaşma" bölümüne bakın.
+Sağ alttaki **Nabız'a Ekle** düğmesine dokunun. Küçük bir telefonda bu düğme yuvarlak bir **+** olur. Nabız boşken düğme bunun yerine sayfanın ortasında durur. Bir gönderi paylaşmak için önce gönderinin bulunduğu kanalı ekleyin: üstteki **Kanallarınız** seçeneğine dokunun. "Kanallarınızı paylaşma" bölümüne bakın.
 
 Global toplulukta Nabız henüz sizden bir şey beklemez: **Nabız'a Ekle** yoktur ve web uygulaması paylaşmanız için gönderi önermez. Orada ekleme yapmanın yeni üyeler için kuralları belirlenene kadar bu bekleyecek. **Kanallarınız** orada da her topluluktaki gibi çalışır: bir kanal ekleyin, gönderileri yine gelir ve oradan bir gönderi paylaşabilirsiniz.

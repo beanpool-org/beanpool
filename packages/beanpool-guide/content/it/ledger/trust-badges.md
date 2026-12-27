@@ -3,7 +3,7 @@ slug: trust-badges
 title: Badge di fiducia
 summary: Nuovo arrivato, Residente, Custode e Saggio. Cosa significano e perché non sbloccano privilegi.
 related: credit-line, trading-partner-limit, your-profile, how-it-works
-source-hash: 02666fe9d2a39450
+source-hash: adb2e88c9f9a3f59
 ---
 
 ## Cosa sono
@@ -31,7 +31,7 @@ Ciò che la tua fiducia modifica è fino a quanto in profondità può scendere l
 - **Cosa forma i tuoi punti fiducia:** quanto hai scambiato nel Mercato, con quante persone, e le tue recensioni.
 - Sui post e sui profili, accanto al nome di ciascun membro.
 
-Sul telefono, il filtro **Fiducia** del Mercato può mostrare solo i post di membri con un determinato badge o superiore, solo **Nuovi arrivati**, o solo membri **Fondatori**, che non hanno ancora scambiato. Nell'app web, **🌱 Nuovi membri** mostra i post dei membri che non hanno ancora scambiato.
+I badge non filtrano il Mercato. Sul telefono e nell'app web, tocca **Altro** e attiva **Nuovi membri** per vedere gli annunci dei membri che non hanno ancora scambiato.
 
 ## Amministratori e badge
 

@@ -3,7 +3,7 @@ slug: standing-deals
 title: Acordos recorrentes
 summary: Pagar por algo por semana ou por mês. Cada semana ou mês é pago quando começa, nada fica retido e qualquer um de vocês pode parar.
 related: a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, posting, credit-line, holiday-mode, notifications, bills
-source-hash: 25b552b9f17d782c
+source-hash: b72075dd06b9e037
 ---
 
 ## O que é um acordo recorrente
@@ -18,7 +18,7 @@ Esta página usa dois nomes. **Quem paga** é a pessoa que paga: quem aceita uma
 
 Um acordo único retém em custódia os feijões de quem paga até o trabalho estar feito. Um acordo recorrente não retém nada. Cada semana ou mês é **pago quando começa**, como um aluguel pago adiantado, então quem fornece tem os feijões antes do trabalho.
 
-- Não há **Liberar feijões**, nem **Cancelar retenção em custódia**, nem **Segurar** em um acordo recorrente. Não há nada retido para liberar, então ninguém precisa tocar em nada a cada mês.
+- Não há **Liberar feijões**, nem **Cancelar acordo**, nem **Segurar** em um acordo recorrente. Não há nada retido para liberar, então ninguém precisa tocar em nada a cada mês.
 - A taxa de mercado de 1,5% sai do que quem fornece recebe, como em qualquer acordo, e vai para os Bens comuns da sua comunidade.
 - Um pagamento é definitivo. Se você pagar por um mês e não receber nada, o máximo que você perde é esse mês, porque pode encerrar o resto com um toque. O app não pode desfazer um mês pago e, sem nada retido, não há nada para um administrador resolver. Veja "Se um acordo der errado".
 
@@ -169,7 +169,7 @@ Antes de publicar um preço semanal ou mensal, calcule o que quem paga consegue 
 - **200 feijões por semana são cerca de 5 horas de trabalho** que quem paga precisa vender a outros membros, toda semana, enquanto o acordo durar: 10.400 feijões por ano. Para ficar com 200 depois da taxa de 1,5% sobre as próprias vendas, é preciso vender cerca de 203.
 - **Uma linha de crédito cobre algumas semanas, uma vez.** Ela não é uma renda: feijões gastos dela se vão até serem ganhos de volta. Só a parte aberta conta, e **Concordar** fica esmaecido enquanto ela não puder pagar a primeira semana ou o primeiro mês. O crédito que alguém deu a quem paga se abre com a primeira Oferta dessa pessoa. O que a pessoa ganhou se abre com as Ofertas ativas dela: uma Oferta ativa abre os primeiros 200, o que dá uma semana a 200. O piso conhecido de um membro confirmado, 1.000 feijões a menos que sua comunidade tenha escolhido outro valor, equivale a cinco semanas. A linha mais funda, 2.000 feijões a menos que sua comunidade tenha escolhido mais, equivale a dez semanas. Veja "Sua linha de crédito".
 - **Pagar uma só pessoa gera pouco crédito.** As trocas com cada pessoa contam para a confiança só até 500 feijões. Veja "Limite de 500 feijões".
-- **Quem fornece também precisa gastar.** A 200 por semana, quem fornece recebe 197 (3 vão para os Bens comuns), mais de 10.000 feijões por ano para gastar na comunidade. Feijões guardados acima de 200 pagam a taxa de circulação mensal sobre a parte acima. Veja "Taxa de circulação".
+- **Quem fornece também precisa gastar.** A 200 por semana, quem fornece recebe 197 (3 vão para os Bens comuns), mais de 10.000 feijões por ano para gastar na comunidade. Feijões guardados acima de 200 pagam a taxa mensal sobre a parte acima. Veja "A taxa mensal".
 
 Então coloque na publicação os feijões que você pode gastar e que quem paga consegue de fato ganhar, digamos 50 ou 100 por semana, e resolva o resto entre vocês fora do BeanPool. Diga isso na descrição, com suas próprias palavras. Reduza um período só para uma semana ruim de vez em quando, não toda semana: isso conserta uma semana, e só o preço na publicação faz o acordo funcionar semana após semana.
 

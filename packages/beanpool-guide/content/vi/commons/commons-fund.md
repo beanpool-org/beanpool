@@ -3,7 +3,7 @@ slug: commons-fund
 title: Quỹ Commons
 summary: Số đậu chung của cộng đồng: nguồn gốc từ đâu và được chi tiêu như thế nào.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: 6d835ebf45fbbe0a
+source-hash: efcdc480eba14521
 ---
 
 ## Quỹ Commons là gì
@@ -13,7 +13,7 @@ source-hash: 6d835ebf45fbbe0a
 Đậu được chuyển vào quỹ từ:
 
 - khoản phí chợ 1,5% trên mỗi giao dịch hoàn tất;
-- phí lưu thông đối với các số dư lớn. Xem "Phí lưu thông".
+- phí hằng tháng đối với các số dư lớn. Xem "Phí hằng tháng".
 - các thành viên tự nộp vào, bằng nút **Trả cho Commons** trong tab **Ví** của **Sổ cái**. Thành viên hoàn trả nợ cho Commons nhập mã hoàn trả do quản trị viên chia sẻ, và khoản thanh toán sẽ trừ ngay vào khoản nợ.
 
 ## Xem quỹ Commons

@@ -3,7 +3,7 @@ slug: near-you
 title: Kupata vitu vilivyo karibu
 summary: Onyesha tu matangazo yaliyo ndani ya umbali kutoka kwako, au kutoka mahali popote unapochagua.
 related: browsing-the-market, map-pins, pin-locations, events, your-area
-source-hash: f519dd5b8dbe3492
+source-hash: 692ded6c8164867a
 ---
 
 ## Kwenye kichupo cha Soko
@@ -12,7 +12,7 @@ source-hash: f519dd5b8dbe3492
 - **Eneo na Masafa** hufunguka (**Weka Eneo na Kipenyo** kwenye programu ya wavuti). Ili kutumia mahali ulipo, gusa kitufe cha shabaha. Au gusa ramani, au buruta pini, ili kuchagua kitovu kingine.
 - Chagua umbali gani kwa **Masafa ya utafutaji**: kuanzia mita 100 hadi kilomita 50.
 - Gusa **Tumia**. Kitufe kisha huonyesha umbali, kama vile **5km**.
-- Ili kurudi kwenye kila kitu, ifungue tena na uguse **Weka upya**. Kwenye programu ya wavuti unaweza pia kugusa **✕** kwenye **Umbali**.
+- Ili kurudi kwenye kila kitu, ifungue tena na uguse **Weka upya**. Kwenye programu ya wavuti unaweza pia kugusa **Futa** kando ya **Filters on**, juu ya chapisho la kwanza. Hiyo huzima vichujio vyako vingine pia.
 
 Kwenye simu, machapisho yasiyo na eneo huonyeshwa kila wakati. Kwenye programu ya wavuti **Umbali** huyaficha, isipokuwa kura za maoni. Kwenye jumuiya ya kimataifa programu ya wavuti pia huyaacha wakati orodha inapokuwa karibu nawe (hapa chini).
 
@@ -34,7 +34,7 @@ Jumuiya ya kimataifa ina orodha kutoka kila mahali, kwa hivyo **Soko** na **Rama
 - Kila orodha huonyesha iko umbali gani, kama vile **📍 12 km**. Orodha zako mwenyewe zipo kwenye Ramani kila wakati, na kwenye Soko karibu na eneo lako, popote zilipo. Ukiwa na **Umbali**, Soko huonyesha tu kile kilicho ndani yake, zako zikiwemo.
 - Wakati orodha inapokuwa karibu nawe, machapisho yasiyo na eneo huachwa nje. Kura ya maoni kutoka kwa mtu ambaye hajaweka eneo lake ni mojawapo. Ili kuyaona, weka upya **Umbali** ikiwa ulichagua moja, kisha uguse **Onyesha kila mahali**.
 - Chini ya **Matukio** orodha haikatwi kamwe na eneo lako au **Umbali** wako, kama ilivyokuwa hapo awali.
-- Ikiwa hakuna kilicho karibu, Ramani inasema hivyo, ikiwa na **Onyesha kila mahali**. Kisha **Karibu na eneo lako** (au **Karibu na eneo ulilochagua**) hurudisha zilizo karibu.
+- Ikiwa hakuna kilicho karibu, Ramani inasema hivyo, ikiwa na **Onyesha kila mahali**. Kisha **Karibu na eneo lako** (au **Karibu na mahali ulipochagua**) hurudisha zilizo karibu.
 
 Utafutaji wa programu ya wavuti huangalia tu kupitia orodha zilizo kwenye skrini. **Onyesha kila mahali** huonyesha orodha mpya zaidi kutoka kila mahali, si kila moja, kwa hivyo orodha iliyo mbali na ambayo si mpya haitaonekana katika utafutaji. Katika kila jumuiya nyingine programu ya wavuti haikati Soko au Ramani kwa eneo lako. Huonyesha orodha 50 zilizobadilishwa hivi majuzi zaidi na zako mwenyewe, na utafutaji huangalia kupitia hizo tu.
 

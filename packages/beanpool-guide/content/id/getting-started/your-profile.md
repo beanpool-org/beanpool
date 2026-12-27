@@ -3,7 +3,7 @@ slug: your-profile
 title: Profilmu
 summary: Nama, foto, beberapa patah kata tentangmu, dan siapa yang bisa melihat rincian kontakmu.
 related: privacy, trust-badges, joining, people
-source-hash: 6b9c624f3bd6e64f
+source-hash: f5f3066a28166444
 ---
 
 ## Mengubah nama, foto, atau bio
@@ -20,7 +20,7 @@ Di web app, ketuk **Edit Profil**, ubah foto dengan **Kamera**, **Galeri**, atau
 
 Di ponsel, kartumu menampilkan namamu di komunitas yang aktif, seperti "Nama Anda di Sydney". Tarik ke bawah untuk memperbarui profilmu dari komunitas jika namamu diubah di perangkat lain.
 
-Kamu juga dapat mengetuk **Jalankan Ulang Pengaturan** di Pengaturan. Ini akan memandu ulang pengisian nama dan fotomu, perkiraan lokasimu (di komunitas global, pada aplikasi ponsel), dan tur singkat tentang cara kerja BeanPool. Di browser web, atur wilayahmu di **Pengaturan**, di bawah **Wilayahmu**.
+Kamu juga dapat mengetuk **Jalankan Ulang Pengaturan** di Pengaturan. Ini akan memandu ulang pengisian nama dan fotomu, dan, di komunitas global pada aplikasi ponsel, perkiraan lokasimu. Di browser web, atur wilayahmu di **Pengaturan**, di bawah **Wilayahmu**.
 
 ## Sebelum kamu memposting
 

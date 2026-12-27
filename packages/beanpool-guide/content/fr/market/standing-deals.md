@@ -3,7 +3,7 @@ slug: standing-deals
 title: Accords récurrents
 summary: Payer quelque chose à la semaine ou au mois. Chaque semaine ou mois est payé quand il commence, rien n’est retenu et chacun de vous peut l’arrêter.
 related: a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, posting, credit-line, holiday-mode, notifications, bills
-source-hash: 25b552b9f17d782c
+source-hash: b72075dd06b9e037
 ---
 
 ## Ce qu'est un accord récurrent
@@ -18,7 +18,7 @@ Cette page utilise deux noms. **La personne qui paie** est celle qui verse les h
 
 Un accord ponctuel retient en fiducie les haricots de la personne qui paie jusqu'à ce que le travail soit fait. Un accord récurrent ne retient rien. Chaque semaine ou mois est **payé au moment où il commence**, comme un loyer payé d'avance : la personne payée a donc les haricots avant le travail.
 
-- Un accord récurrent n'a ni **Débloquer les haricots**, ni **Annuler la retenue en fiducie**, ni **Retenir**. Il n'y a rien de retenu à débloquer, donc personne n'a de geste à faire chaque mois.
+- Un accord récurrent n'a ni **Débloquer les haricots**, ni **Annuler l’accord**, ni **Retenir**. Il n'y a rien de retenu à débloquer, donc personne n'a de geste à faire chaque mois.
 - Les frais de marché de 1,5 % sont prélevés sur ce que reçoit la personne payée, comme pour tout accord, et vont aux Communs de votre communauté.
 - Un paiement est définitif. Si vous payez un mois et ne recevez rien, vous perdez au plus ce mois-là, car vous pouvez arrêter la suite d'un seul geste. L'application ne peut pas reprendre un mois payé, et comme rien n'est retenu, un administrateur n'a rien à régler. Voir « Si un accord tourne mal ».
 
@@ -169,7 +169,7 @@ Avant de publier un prix hebdomadaire ou mensuel, évaluez ce que la personne qu
 - **200 haricots par semaine représentent environ 5 heures de travail** que la personne qui paie doit vendre à d'autres membres, chaque semaine, aussi longtemps que dure l'accord : 10 400 haricots par an. Pour qu'il lui reste 200 après les frais de 1,5 % sur ses propres ventes, elle doit vendre pour environ 203.
 - **Une ligne de crédit couvre quelques semaines, une seule fois.** Ce n'est pas un revenu : les haricots qui y sont dépensés sont partis jusqu'à ce qu'ils soient regagnés. Seule la partie ouverte compte, et **Accepter** est grisé tant qu'elle ne peut pas payer la première semaine ou le premier mois. Le crédit que quelqu'un a accordé à la personne qui paie s'ouvre avec sa première Offre. Ce qu'elle a gagné s'ouvre avec ses Offres actives : une Offre active en ouvre les 200 premiers, soit une semaine à 200. Le plancher connu d'un membre confirmé, 1 000 haricots sauf si votre communauté a choisi un autre montant, représente cinq semaines. La ligne la plus profonde, 2 000 haricots sauf si votre communauté a choisi davantage, représente dix semaines. Voir « Votre ligne de crédit ».
 - **Payer une seule personne construit peu de crédit.** Les échanges avec une même personne ne comptent pour la confiance que jusqu'à 500 haricots. Voir « Limite de 500 haricots ».
-- **La personne payée doit aussi les dépenser.** À 200 par semaine, la personne payée reçoit 197 (3 vont aux Communs), soit plus de 10 000 haricots par an à dépenser dans la communauté. Les haricots détenus au-delà de 200 paient les frais de circulation mensuels sur la part au-delà. Voir « Frais de circulation ».
+- **La personne payée doit aussi les dépenser.** À 200 par semaine, la personne payée reçoit 197 (3 vont aux Communs), soit plus de 10 000 haricots par an à dépenser dans la communauté. Les haricots détenus au-delà de 200 paient les frais mensuels sur la part au-delà. Voir « Frais mensuels ».
 
 Indiquez donc sur la publication les haricots que vous pouvez dépenser et que la personne qui paie peut réellement gagner, disons 50 ou 100 par semaine, et réglez le reste entre vous en dehors de BeanPool. Dites-le dans la description, avec vos propres mots. Réservez la réduction d'une période aux mauvaises semaines occasionnelles, pas à chaque semaine : elle répare une semaine, et seul le prix de la publication fait fonctionner l'accord semaine après semaine.
 

@@ -4,7 +4,7 @@ title: The Pulse
 summary: Kung ano ang ginagawa at ibinabahagi ng mga kapitbahay sa ibang lugar, sa iisang feed.
 related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Mga link na ginawa o ibinahagi ng mga kapitbahay sa ibang lugar, sa iisang feed. I-tap ang isa para buksan ito.
-source-hash: cc47452d4994c32f
+source-hash: e1f03770457af4c5
 ---
 
 ## Ano ito
@@ -43,6 +43,6 @@ Hindi mo maaaring itago ang post ng ibang tao para lamang sa iyong sarili.
 
 ## Pagdaragdag ng sarili mo
 
-I-tap ang **Idagdag sa Pulse** sa kanang ibaba. Kapag walang laman ang Pulse, nasa gitna ng pahina ang button. Para magbahagi ng post, idagdag muna ang channel na kinaroroonan nito: i-tap ang **Mga channel mo** sa itaas. Tingnan ang "Pagbahagi ng mga channel".
+I-tap ang **Idagdag sa Pulse** sa kanang ibaba. Sa maliit na telepono, bilog na **+** ang button. Kapag walang laman ang Pulse, nasa gitna ng pahina ang button. Para magbahagi ng post, idagdag muna ang channel na kinaroroonan nito: i-tap ang **Mga channel mo** sa itaas. Tingnan ang "Pagbahagi ng mga channel".
 
 Sa pandaigdigang komunidad, wala pang hinihingi sa iyo ang Pulse: walang **Idagdag sa Pulse**, at hindi nagmumungkahi ng mga post na ibabahagi ang web app. Hihintayin muna na magkaroon ng mga patakaran ang pagdaragdag doon para sa mga bagong miyembro. Gumagana roon ang **Mga channel mo** tulad sa anumang komunidad: magdagdag ng channel at papasok pa rin ang mga post nito, at makakapagbahagi ka ng post mula roon.

@@ -3,7 +3,7 @@ slug: selling-more-than-one
 title: Kuuza zaidi ya kimoja
 summary: Weka bei ya Ofa kwa kila kimoja, sema una vingapi, na ongeza bei ya vyote. Jinsi mnunuzi anavyochagua idadi, na jinsi hesabu inavyobadilika makubaliano yanapoanza, kuisha na kughairiwa.
 related: posting, a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, browsing-the-market
-source-hash: 4f612d292f73d833
+source-hash: 7ad57eae8ab458dd
 ---
 
 ## Wakati wa kuitumia
@@ -40,7 +40,7 @@ Sehemu iliyobaki ya fomu ni kama ya Ofa yoyote: angalau picha moja, lebo, mahali
 
 ## Wanunuzi wanachoona
 
-Kwenye kadi, mstari unasomeka **Maharagwe 300/kimoja · Baki 20 · au zote kwa 5,500**. Kwenye kadi ndogo, bei hukaa mwishoni mwa safu kama **300 🫘/kimoja**, ikiwa na **Baki 20 · au zote kwa 5,500 🫘** chini ya kichwa, na kigae huonyesha **BAKI 20**. Cha bure kinasomeka **Bure** ikiwa na **Baki 20** chini yake. Kwenye chapisho lenyewe, kisanduku cha bei huonyesha bei ya kimoja, ngapi zimebaki, na **au zote 20 kwa maharagwe 5,500**.
+Kwenye kadi, mstari unasomeka **Maharagwe 300/kimoja · Baki 20 · au zote kwa 5,500**. Kwenye kadi ndogo, bei hukaa mwishoni mwa safu kama **Maharagwe 300/kimoja**, ikiwa na **Baki 20 · au zote kwa maharagwe 5,500** chini ya kichwa (programu ya simu ya zamani huchora picha ya haragwe badala ya neno), na kigae huonyesha **BAKI 20**. Cha bure kinasomeka **Bure** ikiwa na **Baki 20** chini yake. Kwenye chapisho lenyewe, kisanduku cha bei huonyesha bei ya kimoja, ngapi zimebaki, na **au zote 20 kwa maharagwe 5,500**.
 
 Bei ya zote ni kwa idadi hiyo kamili. Huonekana tu wakati kila kimoja bado kipo:
 

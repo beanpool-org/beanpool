@@ -3,7 +3,7 @@ slug: communities
 title: Mahigit sa isang komunidad
 summary: Maging kabilang sa ilang komunidad gamit ang iisang account, lumipat sa pagitan nila, sundan ang iyong komunidad sa bagong address, at tingnan ang ipinapakita ng pandaigdigang komunidad.
 related: joining, finding-a-community, your-area, leaving-or-deleting, your-12-words, faq, the-top-bar, notifications
-source-hash: bd64e66d11c821a8
+source-hash: 3f9d22bbaf26b5ac
 ---
 
 ## Isang account, ilang komunidad
@@ -103,7 +103,7 @@ Maaaring sumagot ang isang komunidad sa higit sa isang address, at pinipili ng m
 
 Wala sa dalawa ang nagbubura ng iyong account doon, at hindi apektado ang iba mo pang mga komunidad.
 
-Upang burahin ang iyong account sa isang komunidad, buksan ito at gamitin ang **Permanenteng Tanggalin ang Account** sa Mga Setting. Pinapanatili ng telepono ang iyong susi para sa iba mo pang mga komunidad. Tingnan ang "Pag-alis o pagbura ng account".
+Upang burahin ang iyong account sa isang komunidad, buksan ito at gamitin ang **Delete my account** sa Mga Setting. Pinapanatili ng telepono ang iyong susi para sa iba mo pang mga komunidad. Tingnan ang "Pag-alis o pagbura ng account".
 
 ## Pagbisita bilang bisita
 

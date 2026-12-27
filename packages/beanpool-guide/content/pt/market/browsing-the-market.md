@@ -4,7 +4,7 @@ title: Explorar o Mercado
 summary: Encontre Ofertas e Pedidos com busca, filtros e distância.
 related: home, posting, a-deal-step-by-step, near-you, trust-badges, beans-and-the-global-community
 help: Ofertas e Pedidos de pessoas perto de você. Busque, filtre por categoria ou distância, ou toque em + PUBLICAR para criar o seu.
-source-hash: de9d50b34370980b
+source-hash: 63686394e17ff34a
 ---
 
 ## A aba Mercado
@@ -18,7 +18,7 @@ Toque em **Mercado** na barra de abas. Você vê o que as pessoas da sua comunid
 - **Uma linha mostra onde você parou.** **Novidades desde a última vez que você olhou** fica acima da primeira publicação que já estava listada quando você saiu do Mercado pela última vez neste celular ou neste navegador; ela não aparece na primeira vez, quando não há nada mais novo, nem enquanto você busca ou filtra, e a grade do celular não a mostra.
 - **Uma publicação que um proprietário fixou** fica bem no topo, em **Fixado**, seja qual for a idade dela.
 
-Nas visualizações em lista e compacta, você vê os títulos dos dias. A grade mostra a mesma ordem, sem eles. No celular, o Mercado abre como lista; no aplicativo web, como cartões. **Para Você** tem sua própria ordem. Em **Eventos**, o mais próximo vem primeiro, com **Hoje**, **Este fim de semana** e **Próximos 7 dias**. Uma busca mostra as publicações que melhor correspondem às suas palavras. No celular, puxe a lista para baixo para atualizá-la.
+Nas visualizações em lista e compacta, você vê os títulos dos dias. A grade mostra a mesma ordem, sem eles. O Mercado abre como lista no celular, e no aplicativo web em uma janela pequena; em uma janela mais larga, o aplicativo web o abre como cartões. Depois que você escolhe outra forma de ver, ela fica. **Para Você** tem sua própria ordem. Em **Eventos**, o mais próximo vem primeiro, com **Hoje**, **Este fim de semana** e **Próximos 7 dias**. Uma busca mostra as publicações que melhor correspondem às suas palavras. No celular, puxe a lista para baixo para atualizá-la.
 
 Na comunidade global, o Mercado mostra os mais recentes em até 250 km da sua região (o local aproximado que você informa à comunidade ao entrar, ou em **Configurações**), cada publicação com a distância até ela. Uma linha acima da lista informa isso: **Mais recentes em até 250 km da sua área.** É igual no celular e no aplicativo web, e no celular não é preciso permitir que o aplicativo use sua localização. Com uma **Distância**, os dois aplicativos mostram os mais recentes dentro dela. No aplicativo web, a linha passa a dizer **Mais recentes em até 5 km do lugar que você escolheu.**, e cada publicação mostra a que distância está. No aplicativo web, perto da sua região, a linha tem **Mostrar de qualquer lugar** para ver os mais recentes de todos os lugares. Com uma **Distância**, abra **Distância** e toque em **Redefinir** para voltar à sua região, depois toque em **Mostrar de qualquer lugar**. Quando há menos de oito perto de você, os mais recentes de outros lugares aparecem embaixo, em **Os mais recentes de outros lugares**, no celular e no aplicativo web. Isso não acontece quando você escolheu uma **Distância**, digitou uma busca ou está vendo **Eventos**. Veja "Encontrar coisas por perto".
 
@@ -44,16 +44,33 @@ A linha de botões abaixo da busca escolhe o que você vê:
 
 A segunda linha refina a lista. No celular:
 
-- **Todas as categorias:** escolha uma categoria, como Comida, Ferramentas ou Jardim.
+- **Categoria:** escolha uma categoria, como Comida, Ferramentas ou Jardim.
 - **Distância:** só publicações dentro de uma distância de um ponto. Veja "Encontrar coisas por perto".
-- **Confiança:** só publicações de membros que ainda não fizeram trocas (**Fundadores**), de **Recém-chegados** ou de membros com pelo menos um certo emblema de confiança.
+- **Mais:** o restante dos filtros.
+
+Enquanto alguns filtros em **Mais** estão ligados, o botão diz quantos, como **Mais · 2**. **Mais** contém:
+
 - **Apenas feijões:** esconde publicações que também pedem algum dinheiro.
+- **Novos membros:** só publicações de membros que ainda não fizeram trocas.
+- **Everyone and my groups**, ou um dos seus grupos, se você participa de algum.
+- **Guia de preços:** quanto as coisas costumam custar aqui.
 
-No aplicativo web, os botões são **Categoria**, **Distância**, **🌱 Novos membros** (membros que ainda não fizeram trocas) e **🫘 Apenas feijões**. Não há filtro de Confiança.
+Em **Enquetes**, a segunda linha é **Distância** e **Mais**. Em **Eventos** são os botões de data e o calendário, com **Mais** se você participa de um grupo.
 
-Se você participa de grupos, aparece também uma linha de botões de grupos. **Todos os grupos e público** mostra tudo; o botão de um grupo mostra só as publicações para aquele grupo. No aplicativo web, os grupos ficam em um menu suspenso em vez de uma linha.
+A comunidade global não tem feijões, então não tem **Novos membros**, **Apenas feijões** nem **Guia de preços**, no celular ou no aplicativo web. No celular, **Mais** ali contém só os seus grupos, e só aparece se você participa de algum.
 
-No celular, se nada corresponder, toque em **Limpar todos os filtros**. No aplicativo web, uma lista vazia diz **Nenhum anúncio encontrado**, e não há esse botão.
+O celular lembra a sua distância, **Apenas feijões** e a aparência da lista. Enquanto um filtro está ligado, **Filters on** e **Limpar** aparecem acima da primeira publicação.
+
+No aplicativo web, a segunda linha tem **Categoria**, **Distância** e **Mais**. **Categoria** abre as imagens abaixo da linha: toque em uma, ou em **Tudo** para todas as categorias. **Mais** contém o resto, e cada escolha vale na hora:
+
+- **Apenas feijões:** esconde anúncios que também precisam de dinheiro.
+- **Novos membros:** só publicações de pessoas que ainda esperam a primeira troca.
+- **Everyone and my groups**, se você participa de um grupo: toque para escolher um grupo.
+- **Guia de preços:** quanto as coisas costumam custar.
+
+Não há filtro de Confiança no aplicativo web. Um **›** no fim de uma linha significa que há mais: deslize a linha para o lado.
+
+No celular, se nada corresponder, toque em **Limpar todos os filtros**. No aplicativo web, uma lista vazia diz **Nenhum anúncio encontrado**, com **Limpar filtros** abaixo. Enquanto uma categoria, uma distância ou algo em **Mais** está ligado e há publicações para ver, o aplicativo web diz **Filters on** acima da primeira: toque em **Limpar** ao lado para desligá-los.
 
 No celular, quando você rolou para baixo e há uma busca ou um filtro ativo, um pequeno botão no topo mostra qual é. Toque nele para mudar. Toque no **✕** nele para limpar a busca e todos os filtros.
 
@@ -77,11 +94,11 @@ Toque em uma publicação para abri-la. Não há um botão VER separado; tocar e
 - **Mensagem** e o nome da pessoa: faça uma pergunta antes de se comprometer.
 - Toque no nome da pessoa para ver o perfil, as avaliações e a confiança dela.
 - **Denunciar anúncio** se for golpe, ofensivo, enganoso ou colocar uma criança em risco (**Segurança infantil**).
-- **Bloquear usuário** para esconder as publicações e conversas da pessoa no seu celular. Isso também avisa seus administradores. Veja "Bloquear alguém".
+- **Bloquear** e o nome da pessoa, para esconder as publicações e conversas dela. Não envia nenhuma denúncia, a menos que você marque a caixa para isso. Um aplicativo de celular antigo diz **Bloquear usuário**, e também avisa seus administradores. Veja "Bloquear alguém".
 - Seu acordo nela, se você tiver um: o que está retido, de quem é a vez e os botões do acordo, no lugar de **Aceitar Oferta** ou **Eu posso fazer isso**. Na sua própria publicação, todos os acordos em andamento nela. Veja "Um acordo passo a passo".
 - **Outra pessoa pegou por enquanto.** se outra pessoa aceitou e não é uma publicação que continua aberta.
 
-No aplicativo web, os botões em uma publicação são **💬 Mensagem** e **🚩 Denunciar**. Bloqueie alguém pelo perfil da pessoa.
+No aplicativo web, os botões em uma publicação são **💬 Mensagem** e **🚩 Denunciar**, com **Bloquear** e o nome da pessoa ao lado.
 
 Na comunidade global, uma publicação não tem preço em feijões: ela diz o que a pessoa gostaria em troca. Onde ficaria o preço, aparece "🏘️ Em uma comunidade local este é um preço em feijões ›". No lugar do botão para pedir, a publicação mostra **Pedido · Feijões retidos em segurança 🏘️**: toque nele para ver como um acordo funciona em uma comunidade local. Mandar mensagem para a pessoa funciona como em qualquer lugar. Veja "Feijões e comunidade global".
 

@@ -4,7 +4,7 @@ title: Personnes d'autres communautés
 summary: Écrire à quelqu'un qui appartient à une autre communauté. Votre carte d'adresse, les interrupteurs qui permettent de vous joindre, trouver quelqu'un par son nom exact, et ce que garde chaque communauté.
 related: messages, contacts, blocking, privacy, communities
 help: Montrez votre carte d'adresse, ou trouvez quelqu'un par son nom exact s'il a dit oui. Son premier message est une demande : à vous de l'accepter ou non.
-source-hash: 56dd1696cf5d1a1e
+source-hash: f694e2768b1b6114
 ---
 
 ## Ce que c'est
@@ -18,7 +18,7 @@ Cela ne fonctionne que là où les deux communautés reçoivent des messages d'a
 Votre carte d'adresse est un code QR et un lien avec votre nom et votre communauté. Toute personne à qui vous la montrez peut vous envoyer une demande de message depuis sa propre communauté.
 
 - **Sur le téléphone :** ouvrez **Paramètres**, puis **Ma carte d'adresse**. Touchez **Afficher ma carte**, puis montrez le code, ou touchez **Partager ma carte** pour envoyer le lien.
-- **Dans l'application web :** ouvrez **Chat**, puis **✉️ Nouveau message direct**, puis **🌐 Quelqu’un d’une autre communauté**. Touchez **Afficher ma carte**, puis **Copier le lien** ou **Partager ma carte**.
+- **Dans l'application web :** ouvrez **Chat**, puis **Nouveau message** (le crayon), puis **🌐 Quelqu’un d’une autre communauté**. Touchez **Afficher ma carte**, puis **Copier le lien** ou **Partager ma carte**.
 
 Sous la carte se trouve un interrupteur : **Les personnes d'autres communautés peuvent m'envoyer une demande de message sur ce téléphone** (dans l'application web, **dans ce navigateur**). Chaque téléphone ou navigateur que vous utilisez a son propre interrupteur. S'il est désactivé, personne d'une autre communauté ne peut vous y joindre.
 
@@ -32,7 +32,7 @@ Ensuite, quelqu'un d'une autre communauté qui tape votre nom exact, tel que vou
 
 Si la personne figure dans vos contacts, vous n'avez pas besoin de carte : dans **Contacts**, touchez **Message** à côté de son nom. Une discussion que vous avez avec elle s'ouvre, ou, si vous ne partagez aucune communauté, une nouvelle discussion entre communautés. Sous votre premier message, il est écrit **Ils le verront s’ils reçoivent des messages d’autres communautés.**
 
-Sinon, dans **Chat**, ouvrez **Nouveau message** (le bouton du crayon ; dans l'application web, **✉️ Nouveau message direct**), puis **Quelqu’un d’une autre communauté**.
+Sinon, dans **Chat**, ouvrez **Nouveau message** (le bouton du crayon), puis **Quelqu’un d’une autre communauté**.
 
 - **Sa carte :** touchez **Scanner une carte** et pointez l'appareil photo vers le code QR de sa carte, ou collez le lien que la personne vous a envoyé sous **Coller le lien d'une carte**, puis touchez **Lire la carte**. Dans l'application web, **Scanner une carte** n'apparaît que si le navigateur sait lire un code QR.
 - **Son nom :** sous **Quelqu’un d’une autre communauté**, tapez **Adresse de sa communauté**, puis **Son nom exact**, et touchez **Rechercher**. Seules les personnes qui ont dit oui peuvent être trouvées.

@@ -3,7 +3,7 @@ slug: selling-more-than-one
 title: Menjual lebih dari satu
 summary: Beri harga per buah pada Penawaran, sebutkan berapa yang kamu punya, dan tambahkan harga untuk semuanya. Cara pembeli memilih jumlah, dan bagaimana hitungannya berubah saat kesepakatan dimulai, selesai, dan dibatalkan.
 related: posting, a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, browsing-the-market
-source-hash: 4f612d292f73d833
+source-hash: 7ad57eae8ab458dd
 ---
 
 ## Kapan menggunakannya
@@ -40,7 +40,7 @@ Sisa formulir sama seperti Penawaran lainnya: setidaknya satu foto, tag, tempat,
 
 ## Yang dilihat pembeli
 
-Pada kartu, barisnya berbunyi **300 kacang per buah · tersisa 20 · atau semua: 5.500**. Pada kartu kecil, harga berada di ujung baris sebagai **300 🫘 per buah**, dengan **tersisa 20 · atau semua: 5.500 🫘** di bawah judul, dan petak menampilkan **SISA 20**. Yang gratis bertuliskan **Gratis** dengan **tersisa 20** di bawahnya. Pada postingan itu sendiri, kotak harga menampilkan harga satu buah, berapa yang tersisa, dan **atau semua 20 seharga 5.500 kacang**.
+Pada kartu, barisnya berbunyi **300 kacang per buah · tersisa 20 · atau semua: 5.500**. Pada kartu kecil, harga berada di ujung baris sebagai **300 kacang per buah**, dengan **tersisa 20 · atau semua: 5.500 kacang** di bawah judul (aplikasi ponsel versi lama menggambar gambar kacang sebagai ganti katanya), dan petak menampilkan **SISA 20**. Yang gratis bertuliskan **Gratis** dengan **tersisa 20** di bawahnya. Pada postingan itu sendiri, kotak harga menampilkan harga satu buah, berapa yang tersisa, dan **atau semua 20 seharga 5.500 kacang**.
 
 Harga untuk semuanya berlaku untuk tepat sejumlah itu. Harga ini hanya tampil selama setiap barang masih ada:
 

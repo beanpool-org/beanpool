@@ -4,7 +4,7 @@ title: Esplorare il mercato
 summary: Trova Offerte e Richieste tramite ricerca, filtri e distanza.
 related: home, posting, a-deal-step-by-step, near-you, trust-badges, beans-and-the-global-community
 help: Offerte e Richieste dalle persone vicine. Cerca, filtra per categoria o distanza, oppure tocca + PUBBLICA per inserire il tuo annuncio.
-source-hash: de9d50b34370980b
+source-hash: 63686394e17ff34a
 ---
 
 ## La scheda Mercato
@@ -18,7 +18,7 @@ Tocca **Mercato** nella riga delle schede. Vedi cosa offrono e cercano le person
 - **Una riga segna il punto in cui avevi lasciato.** **Novità dall'ultima volta che hai guardato** sta sopra il primo annuncio che era già elencato l'ultima volta che hai lasciato il Mercato su questo telefono o in questo browser; non c'è la prima volta, quando non c'è nulla di più recente, né mentre cerchi o filtri, e la griglia del telefono non la mostra.
 - **Un annuncio fissato da un proprietario** sta in cima, sotto **Fissato**, qualunque sia la sua età.
 
-Nelle visualizzazioni a elenco e compatta vedi i titoli dei giorni. La griglia mostra lo stesso ordine senza titoli. Sul telefono il Mercato si apre come elenco; nell'app web si apre a schede. **Per Te** ha un ordine tutto suo. Sotto **Eventi** viene prima il più vicino nel tempo, con **Oggi**, **Questo fine settimana** e **Prossimi 7 giorni**. Una ricerca mostra gli annunci che corrispondono meglio alle tue parole. Sul telefono, trascina l'elenco verso il basso per aggiornarlo.
+Nelle visualizzazioni a elenco e compatta vedi i titoli dei giorni. La griglia mostra lo stesso ordine senza titoli. Il Mercato si apre come elenco sul telefono, e nell'app web in una finestra piccola; in una finestra più larga l'app web lo apre a schede. Dopo che hai scelto un altro aspetto, rimane. **Per Te** ha un ordine tutto suo. Sotto **Eventi** viene prima il più vicino nel tempo, con **Oggi**, **Questo fine settimana** e **Prossimi 7 giorni**. Una ricerca mostra gli annunci che corrispondono meglio alle tue parole. Sul telefono, trascina l'elenco verso il basso per aggiornarlo.
 
 Sulla comunità globale, il Mercato mostra i più recenti entro 250 km dalla tua zona (il luogo approssimativo che indichi alla comunità quando entri, o in **Impostazioni**), ciascun annuncio con la sua distanza. Una riga sopra l'elenco lo dice: **Il più recente entro 250 km dalla tua zona.** È uguale sul telefono e nell'app web, e sul telefono non serve che tu permetta all'app di usare la tua posizione. Con una **Distanza**, entrambe le app mostrano i più recenti entro quella distanza. Nell'app web la riga dice allora **Il più recente entro 5 km dal luogo che hai scelto.**, e ogni annuncio mostra a che distanza si trova. Nell'app web, vicino alla tua zona la riga ha **Mostra ovunque** per i più recenti da ogni luogo. Con una **Distanza**, apri **Distanza** e tocca **Reimposta** per tornare alla tua zona, poi tocca **Mostra ovunque**. Quando vicino a te ce ne sono meno di 8, sotto compaiono i più recenti da altri luoghi, con il titolo **Le più recenti da altrove**, sul telefono e nell'app web. Non compaiono quando hai scelto una **Distanza**, hai digitato una ricerca o stai guardando **Eventi**. Vedi "Trovare cose vicino a te".
 
@@ -44,16 +44,33 @@ La riga di pulsanti sotto la ricerca sceglie cosa vedi:
 
 La seconda riga restringe la scelta. Sul telefono:
 
-- **Tutte le categorie:** scegli una categoria, come Cibo, Attrezzi o Giardino.
+- **Categoria:** scegli una categoria, come Cibo, Attrezzi o Giardino.
 - **Distanza:** solo annunci entro una certa distanza da un punto. Vedi "Trovare cose vicino a te".
-- **Fiducia:** solo annunci di membri che non hanno ancora scambiato (**Fondatori**), dei **Nuovi arrivati**, o di membri con almeno un certo badge di fiducia.
+- **Altro:** il resto dei filtri.
+
+Quando alcuni filtri sotto **Altro** sono attivi, il pulsante dice quanti, per esempio **Altro · 2**. **Altro** contiene:
+
 - **Solo fagioli:** nasconde gli annunci che chiedono anche un po' di contanti.
+- **Nuovi membri:** solo annunci di membri che non hanno ancora scambiato.
+- **Everyone and my groups**, oppure uno dei tuoi gruppi, se ne fai parte.
+- **Guida ai prezzi:** quanto costano di solito le cose qui.
 
-Nell'app web i pulsanti sono **Categoria**, **Distanza**, **🌱 Nuovi membri** (membri che non hanno ancora scambiato) e **🫘 Solo fagioli**. Non c'è un filtro Fiducia.
+Sotto **Sondaggi** la seconda riga è **Distanza** e **Altro**. Sotto **Eventi** ci sono i pulsanti delle date e il calendario, con **Altro** se fai parte di un gruppo.
 
-Se fai parte di gruppi, compare anche una riga di pulsanti dei gruppi. **Tutti i gruppi e pubblico** mostra tutto; il pulsante di un gruppo mostra solo gli annunci per quel gruppo. Nell'app web i gruppi sono in un menu a tendina invece che in una riga.
+La comunità globale non ha fagioli, quindi non ha **Nuovi membri**, **Solo fagioli** né **Guida ai prezzi**, sul telefono o nell'app web. Sul telefono lì **Altro** contiene solo i tuoi gruppi, e c'è solo se fai parte di un gruppo.
 
-Sul telefono, se non corrisponde nulla, tocca **Cancella tutti i filtri**. Nell'app web un elenco vuoto dice **Nessun elemento trovato**, e quel pulsante non c'è.
+Il telefono ricorda la tua distanza, **Solo fagioli** e l'aspetto dell'elenco. Quando un filtro è attivo, **Filters on** e **Cancella** compaiono sopra il primo annuncio.
+
+Nell'app web la seconda riga ha **Categoria**, **Distanza** e **Altro**. **Categoria** apre le immagini sotto la riga: toccane una, o **Tutti** per ogni categoria. **Altro** contiene il resto, e ogni scelta vale subito:
+
+- **Solo fagioli:** nasconde gli annunci che richiedono anche contanti.
+- **Nuovi membri:** solo annunci di persone ancora in attesa del primo scambio.
+- **Everyone and my groups**, se fai parte di un gruppo: toccalo per scegliere un gruppo.
+- **Guida ai prezzi:** quanto costano di solito le cose.
+
+Nell'app web non c'è un filtro Fiducia. Una **›** in fondo a una riga significa che c'è altro: fai scorrere la riga di lato.
+
+Sul telefono, se non corrisponde nulla, tocca **Cancella tutti i filtri**. Nell'app web un elenco vuoto dice **Nessun elemento trovato**, con **Cancella filtri** sotto. Quando è attiva una categoria, una distanza o qualcosa in **Altro** e ci sono annunci da vedere, l'app web dice **Filters on** sopra il primo: tocca **Cancella** accanto per disattivarli.
 
 Sul telefono, quando hai fatto scorrere verso il basso con una ricerca o un filtro attivo, un piccolo indicatore in alto mostra qual è. Tocca l'indicatore per cambiarlo. Tocca **✕** su di esso per cancellare la ricerca e tutti i filtri.
 
@@ -77,11 +94,11 @@ Tocca un annuncio per aprirlo. Non c'è un pulsante VEDI separato: toccando un p
 - **Messaggio** e il suo nome: fai una domanda prima di impegnarti.
 - Tocca il suo nome per vedere il profilo, le recensioni e la fiducia.
 - **Segnala annuncio** se è una truffa, è offensivo, ingannevole o mette a rischio un minore (**Sicurezza dei minori**).
-- **Blocca utente** per nascondere i suoi annunci e le sue chat sul tuo telefono. Lo comunica anche agli amministratori. Vedi "Bloccare qualcuno".
+- **Blocca** e il suo nome, per nascondere i suoi annunci e le sue chat. Non invia alcuna segnalazione a meno che tu non spunti la casella. Una versione più vecchia dell'app per telefono dice **Blocca utente**, e lo comunica anche agli amministratori. Vedi "Bloccare qualcuno".
 - Il tuo accordo su di esso, se ne hai uno: cosa è trattenuto, a chi tocca il prossimo passo e i relativi pulsanti, al posto di **Accetta Offerta** o **Posso farlo io**. Sul tuo annuncio, ogni accordo in corso su di esso. Vedi "Accordo passo dopo passo".
 - **Preso da qualcun altro per ora.** se qualcun altro lo ha preso e non è uno di quelli che restano aperti.
 
-Nell'app web i pulsanti su un annuncio sono **💬 Messaggio** e **🚩 Segnala**. Blocca una persona dal suo profilo.
+Nell'app web i pulsanti su un annuncio sono **💬 Messaggio** e **🚩 Segnala**, con **Blocca** e il suo nome accanto.
 
 Sulla comunità globale un annuncio non ha un prezzo in fagioli: dice cosa la persona vorrebbe in cambio. Dove ci sarebbe il prezzo, dice "🏘️ In una comunità locale questo è un prezzo in fagioli ›". Al posto della richiesta, l'annuncio mostra **Richiesta · Fagioli custoditi al sicuro 🏘️**: toccalo per vedere come funziona un accordo in una comunità locale. Scrivere alla persona funziona come ovunque. Vedi "Fagioli e comunità globale".
 

@@ -4,7 +4,7 @@ title: Nhóm
 summary: Các nhóm và đoạn chat nhóm, trò chuyện, tạo nhóm, mời người khác, tham gia qua lời mời và các cuộc bỏ phiếu riêng của nhóm.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Các nhóm và đoạn chat của bạn. Tạo nhóm, mời người khác, hoặc mở nhóm để trò chuyện và bỏ phiếu cùng nhau.
-source-hash: 93d0257be9c09b36
+source-hash: 7ca23cbb2b8388ba
 ---
 
 ## Nhóm là gì
@@ -73,14 +73,15 @@ Trong ứng dụng web, các cuộc trò chuyện nhóm của bạn nằm trong 
 
 ## Nói chuyện trong đoạn chat của nhóm
 
-Cuộc trò chuyện của nhóm hoạt động giống hệt như cuộc trò chuyện với một người. Nhấn vào một tin nhắn và các nút tròn nhỏ sẽ xuất hiện bên cạnh tin nhắn đó:
+Cuộc trò chuyện của nhóm hoạt động giống hệt như cuộc trò chuyện với một người. Trên điện thoại, nhấn vào một tin nhắn, hoặc nhấn giữ, và một menu mở ra từ phía dưới (trong ứng dụng web, các từ nằm dưới mỗi tin nhắn):
 
 - **Trả lời** trích dẫn tin nhắn đó phía trên nội dung bạn viết tiếp theo. Nhấn vào phần trích dẫn để nhảy về nội dung được trả lời.
-- **Bày tỏ cảm xúc** mở bảy biểu tượng cảm xúc. Mỗi người một biểu cảm; nhấn lại vào biểu cảm để rút lại. Các phản hồi hiển thị dưới dạng huy hiệu bên dưới tin nhắn.
+- **Bày tỏ cảm xúc**: trên điện thoại, là bảy biểu tượng cảm xúc ở đầu menu. Mỗi người một biểu cảm; nhấn lại vào biểu cảm để rút lại. Các phản hồi hiển thị dưới dạng huy hiệu bên dưới tin nhắn.
+- **Sao chép** đưa chữ của tin nhắn vào bảng nhớ tạm.
 - **Chỉnh sửa**, trên các tin nhắn của chính bạn, trong vòng 15 phút. Tin nhắn sau đó sẽ hiển thị **đã sửa**. Không thể chỉnh sửa ảnh.
 - **Xóa**, trên các tin nhắn của chính bạn, bất cứ lúc nào. Ứng dụng sẽ hỏi **Xóa cho mọi người?** một lần, và tin nhắn sau đó sẽ hiển thị **Tin nhắn này đã bị xóa** đối với mọi người trong nhóm.
 - **Xóa** (dành cho điều hành viên), trên tin nhắn của bất kỳ ai khác. Ứng dụng sẽ hỏi một lần, và tin nhắn sau đó sẽ hiển thị **Đã bị người điều hành gỡ**. Với tin nhắn của chính bạn, nút là **Xóa** (xóa tin của bạn), không phải **Xóa** (gỡ tin, dành cho điều hành viên).
-- **Báo cáo** (một lá cờ), trên tin nhắn của bất kỳ ai khác. Chọn một lý do, thêm vài lời nếu muốn, rồi nhấn **Gửi báo cáo**. Người kiểm duyệt của cộng đồng bạn chỉ nhận được đúng tin nhắn đó, kèm ảnh nếu có, và người đã gửi nó, ngoài ra không có gì khác trong cuộc trò chuyện. Xem "Báo cáo vấn đề".
+- **Báo cáo**, trên tin nhắn của bất kỳ ai khác. Chọn một lý do, thêm vài lời nếu muốn, rồi nhấn **Gửi báo cáo**. Người kiểm duyệt của cộng đồng bạn chỉ nhận được đúng tin nhắn đó, kèm ảnh nếu có, và người đã gửi nó, ngoài ra không có gì khác trong cuộc trò chuyện. Xem "Báo cáo vấn đề".
 
 Hai hoặc nhiều tin nhắn liên tiếp bị tác giả xóa sẽ hiển thị thành một dòng, chẳng hạn như **3 tin nhắn đã bị xóa**. Hai hoặc nhiều tin nhắn bị điều hành viên gỡ sẽ hiển thị thành **3 tin nhắn đã bị điều hành viên xóa**.
 

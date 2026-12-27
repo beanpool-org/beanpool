@@ -4,7 +4,7 @@ title: Startseite
 summary: Was die Startseite ist, welche Karten sie auf dem Smartphone und im Web zeigt, wie man sie anordnet oder entfernt, Interessen wählen und Datenschutz beim Abmelden.
 related: the-top-bar, browsing-the-market, your-profile, finding-a-community, beans-and-the-global-community
 help: Deine Startseite: ein paar Karten dazu, was auf dich wartet und was in der Nähe los ist. Unten eine Karte hinzufügen oder eine Karte halten, um sie anzuordnen.
-source-hash: d9a071406c49491b
+source-hash: 42e8c1653fefc5f6
 ---
 
 ## Was die Startseite ist
@@ -154,7 +154,7 @@ Auf der Website der globalen Community sieht ein Besucher, bevor er beitritt ode
 
 ## Datenschutz und Abmelden
 
-- Wenn du dich von einem Gerät abmeldest (in der Web-App **Abmelden (nur dieses Gerät)**, auch bezeichnet als **Nur von diesem Gerät entfernen**), werden die Kopien deiner Startseite, die dieses Gerät aufbewahrt hat, davon entfernt: die letzte Antwort, dein Layout und deine Sterne. In der Web-App löschen **Force Clear & Re-Sync** und das Löschen deines Kontos dieselben Kopien.
+- Wenn du dich von einem Smartphone oder Browser abmeldest (**Sign out of this phone** oder **Sign out of this browser**, in den Einstellungen), werden die Kopien deiner Startseite, die dort aufbewahrt wurden, davon entfernt: die letzte Antwort, dein Layout und deine Sterne. In der Web-App löschen **Force Clear & Re-Sync** und das Löschen deines Kontos dieselben Kopien.
 - Dein Layout und das, was du mit Stern markiert hast, werden auch in deinem Konto bei deiner Community gespeichert. Melde dich auf diesem oder einem anderen Gerät erneut an, und du bekommst sie zurück. Ein anderes Konto beginnt mit seinem eigenen Layout und seinen eigenen Sternen.
 - In der Web-App löscht das Abmelden in einem anderen Tab die Startseite sofort aus dem Browser.
 - Wenn du **Ein Chat** auf die Startseite setzt, speichert der Server deiner Community, welche Chats du angeheftet hast (höchstens drei), niemals, was darin steht. Er weiß ohnehin schon, in welchen Chats du bist. Ein Chat zwischen zwei Personen oder der Chat einer verschlüsselten Gruppe kommt noch verschlüsselt an, und nur dein Smartphone oder Browser entschlüsselt ihn. Der Chat einer Veranstaltung oder eines Betriebs oder der Chat einer Gruppe auf einem Server, der Gruppenchats noch nicht verschlüsseln kann, ist für den Server lesbar, so wie im **Chat**. Die Kopie der Startseite, die ein Gerät aufbewahrt, hält die verschlüsselten verschlüsselt, niemals entschlüsselt.

@@ -3,7 +3,7 @@ slug: standing-deals
 title: Kasunduang regular
 summary: Pagbabayad para sa isang bagay kada linggo o kada buwan. Binabayaran ang bawat linggo o buwan pagsisimula nito, walang inirereserba, at puwedeng ihinto ito ng sinuman sa inyo.
 related: a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, posting, credit-line, holiday-mode, notifications, bills
-source-hash: 25b552b9f17d782c
+source-hash: b72075dd06b9e037
 ---
 
 ## Ano ang tuloy-tuloy na kasunduan
@@ -18,7 +18,7 @@ Dalawang pangalan ang ginagamit sa pahinang ito. **Ang nagbabayad** ay ang taong
 
 Ang isahang deal ay humahawak sa mga munggo ng nagbabayad sa tiwala hanggang matapos ang gawain. Ang tuloy-tuloy na kasunduan ay walang hinahawakan. Ang bawat linggo o buwan ay **binabayaran pagsisimula nito**, gaya ng paunang bayad sa upa, kaya nasa nagbibigay na ang mga munggo bago ang trabaho.
 
-- Walang **I-release ang munggo**, walang **Kanselahin ang Trust Hold** at walang **Pigilan ang bayad** sa tuloy-tuloy na kasunduan. Walang hinahawakang ire-release, kaya walang sinumang kailangang mag-tap bawat buwan.
+- Walang **I-release ang munggo**, walang **Kanselahin ang deal** at walang **Pigilan ang bayad** sa tuloy-tuloy na kasunduan. Walang hinahawakang ire-release, kaya walang sinumang kailangang mag-tap bawat buwan.
 - Ang 1.5% bayad sa merkado ay ibinabawas sa ibinabayad sa nagbibigay, gaya ng sa anumang deal, at napupunta sa Komun ng iyong komunidad.
 - Pinal ang isang bayad. Kung nagbayad ka para sa isang buwan at wala kang natanggap, ang pinakamalaking mawawala sa iyo ay ang buwang iyon, dahil maihihinto mo ang natitira sa isang tap. Hindi mababawi ng app ang isang buwang nabayaran na, at dahil walang hinahawakan, walang anumang maaayos ng admin. Tingnan ang "Kapag nagkaproblema sa deal".
 
@@ -169,7 +169,7 @@ Bago ka mag-post ng lingguhan o buwanang presyo, alamin kung magkano talaga ang 
 - **Ang 200 munggo bawat linggo ay mga 5 oras ng trabaho** na kailangang ibenta ng nagbabayad sa ibang miyembro, bawat linggo, hangga't tumatakbo ang kasunduan: 10,400 munggo sa isang taon. Para may matira silang 200 pagkatapos ng 1.5% bayad sa sarili nilang benta, kailangan nilang magbenta ng mga 203.
 - **Ang credit line ay sumasaklaw sa ilang linggo, isang beses lang.** Hindi ito kita: ang mga munggong ginastos mula rito ay wala na hanggang sa kitain muli. Ang bukas na bahagi lang ang binibilang, at naka-grey ang **Sumang-ayon** habang hindi nito kayang bayaran ang unang linggo o buwan. Ang credit na ibinigay ng ibang tao sa nagbabayad ay nabubuksan sa unang Alok ng nagbabayad. Ang kinita nila ay nabubuksan sa kanilang mga live na Alok: ang isang live na Alok ay nagbubukas ng unang 200 nito, na isang linggo sa 200. Ang kilalang floor ng isang kumpirmadong miyembro, 1,000 munggo maliban kung ibang halaga ang pinili ng iyong komunidad, ay limang linggo. Ang pinakamalalim na credit line, 2,000 munggo maliban kung mas marami ang pinili ng iyong komunidad, ay sampung linggo. Tingnan ang "Iyong credit line".
 - **Kaunti lang ang tiwalang nabubuo sa pagbabayad sa iisang tao.** Ang kalakalan sa sinumang iisang tao ay binibilang sa tiwala hanggang 500 munggo lamang. Tingnan ang "Limitasyon sa kalakalan na 500".
-- **Kailangan din itong gastusin ng nagbibigay.** Sa 200 bawat linggo, tumatanggap ang nagbibigay ng 197 (3 ang napupunta sa Komun), mahigit 10,000 munggo sa isang taon na gagastusin sa komunidad. Ang mga munggong hawak nang higit sa 200 ay nagbabayad ng buwanang circulation fee sa bahaging lampas. Tingnan ang "Ang circulation fee".
+- **Kailangan din itong gastusin ng nagbibigay.** Sa 200 bawat linggo, tumatanggap ang nagbibigay ng 197 (3 ang napupunta sa Komun), mahigit 10,000 munggo sa isang taon na gagastusin sa komunidad. Ang mga munggong hawak nang higit sa 200 ay nagbabayad ng buwanang bayad sa bahaging lampas. Tingnan ang "Ang buwanang bayad".
 
 Kaya ilagay sa post ang munggong kaya mong gastusin at talagang kayang kitain ng nagbabayad, sabihin nating 50 o 100 bawat linggo, at ayusin ang iba sa pagitan ninyo sa labas ng BeanPool. Sabihin ito sa paglalarawan, sa sarili mong mga salita. Gamitin ang pagbaba ng isang yugto para sa paminsan-minsang masamang linggo, hindi bawat linggo: inaayos nito ang isang linggo, at ang presyo lang sa post ang nagpapagana sa kasunduan linggo-linggo.
 

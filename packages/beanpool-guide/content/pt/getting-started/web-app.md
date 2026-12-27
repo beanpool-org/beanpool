@@ -3,7 +3,7 @@ slug: web-app
 title: BeanPool no navegador
 summary: O app web faz quase tudo o que o celular faz. Entrar na comunidade global pelo navegador, recuperar sua conta com seu login, usar a conta no celular e botões com nomes diferentes.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: 10e5c4f48205f396
+source-hash: 25fe6311cf5a65fd
 ---
 
 ## A mesma conta, uma tela diferente
@@ -45,7 +45,7 @@ Se outra pessoa aqui já tiver o nome que você escolheu, você o recebe com um 
 
 Se você fechar a página no meio do caminho, abra-a de novo em até 10 minutos e ela continua com o mesmo nome.
 
-**Uma conta por navegador.** Se você entrar em duas abas ao mesmo tempo, a segunda diz **Este navegador já tem uma conta** e oferece **Abrir** com o nome dessa conta. Nada a substitui. Se a entrada da segunda aba também tiver sido concluída, essa conta também fica guardada neste navegador, e **Mostrar** as **12 palavras** de (o nome dela) mostra as palavras dela: anote-as se quiser mantê-la. Para usá-la no lugar da outra, saia nas Configurações (**Remover apenas deste aparelho**) e depois restaure-a com essas palavras.
+**Uma conta por navegador.** Se você entrar em duas abas ao mesmo tempo, a segunda diz **Este navegador já tem uma conta** e oferece **Abrir** com o nome dessa conta. Nada a substitui. Se a entrada da segunda aba também tiver sido concluída, essa conta também fica guardada neste navegador, e **Mostrar** as **12 palavras** de (o nome dela) mostra as palavras dela: anote-as se quiser mantê-la. Para usá-la no lugar da outra, saia nas Configurações (**Sign out of this browser**) e depois restaure-a com essas palavras.
 
 **Uma entrada já enviada vem primeiro.** Se este navegador enviou uma entrada que pode ter sido concluída, a página pergunta à comunidade sobre ela antes de qualquer outra coisa, mesmo antes de um convite ou da restauração de outra conta. Se você já estiver dentro, você segue em frente. Se ela ainda puder ser concluída, a página pede que você espere alguns minutos e depois toque em **Verificar novamente**. Isso vale mesmo quando a comunidade parou de aceitar novos membros.
 
@@ -96,13 +96,13 @@ Se suas 12 palavras forem sua única forma de voltar (você entrou só com 12 pa
 ## Nomes e lugares diferentes
 
 - **Entrar com um convite:** se alguém aqui já tiver o nome que você escolheu, você o recebe com um número acrescentado, e **Sua foto** avisa. **‹** em **Sua foto** mostra só o seu nome, com **Avançar →**: altere-o (até 20 caracteres) ou mantenha-o, na mesma conta. Se alguém já tiver o novo nome, a página avisa e sugere outros.
-- **Abas:** o aplicativo web tem **Início**, **Mercado**, **Mapa**, **Bens comuns**, **Bate-papo**, **Pessoas** e **Registro**. Os dois aplicativos chamam esta aba de **Bate-papo**, e na web **Pessoas** tem sua própria aba.
-- **Configurações e seu perfil:** os pequenos botões no canto superior direito: seu perfil, o **?** e depois as Configurações. Em uma tela larga, eles ficam na parte de baixo do menu à esquerda.
-- **Publicar uma Oferta ou um Pedido:** use **Nova publicação** na página do **Mapa**.
+- **Abas:** as mesmas seis do celular, na mesma ordem: **Início**, **Mercado**, **Mapa**, **Bate-papo**, **Bens comuns** e **Registro**. **Pessoas** fica dentro de **Bate-papo**. Em uma tela larga, o menu à esquerda também lista **Pessoas** e **Pulso**.
+- **Configurações e seu perfil:** os pequenos botões no canto superior direito: seu perfil, o **?**, convidar (uma pessoa com um sinal de mais) e depois as Configurações. Em uma tela larga, eles ficam na parte de baixo do menu à esquerda.
+- **Publicar uma Oferta ou um Pedido:** em uma tela estreita, toque no **+** redondo no **Início**, no **Mercado** ou no Pulso. No **Mapa**, use **Nova publicação**.
 - **Aparência:** a opção se chama **Igual ao dispositivo** em vez de "Igual ao celular".
 - **Bloqueio:** as Configurações dizem **Gerenciar membros bloqueados**. Sua comunidade guarda seus bloqueios com a sua conta, para que eles voltem quando você fizer login em qualquer navegador, e sair não deixa nada sobre eles no computador. As pessoas que gerenciam o servidor da sua comunidade podem ver quem você bloqueou. Bloquear e desbloquear exige conexão: sem ela, o aplicativo web avisa e nada muda. Bloqueios feitos no aplicativo de celular também aparecem aqui, assim que o celular tiver ficado on-line. Um bloqueio feito aqui não aparece no aplicativo de celular, mas sua comunidade o guarda, então as mensagens dessa pessoa não chegam a você em nenhum dos dois. Veja "Bloquear alguém".
 - **Conversas:** a conversa na web tem os botões **Denunciar** e **Bloquear** no topo. Na conversa de um grupo, **Denunciar** abaixo da mensagem de alguém denuncia só essa mensagem.
-- **Pedir para entrar, e responder:** na comunidade global, **Pedir para entrar** fica abaixo de cada comunidade no cartão **Encontre sua comunidade** do Início, e a própria página de uma comunidade leva você até lá, com essa comunidade primeiro. Na sua comunidade, as solicitações de entrada ficam em **Pessoas**, depois **Convites**, **Quer entrar**. Veja "Achar uma comunidade próxima".
+- **Pedir para entrar, e responder:** na comunidade global, **Pedir para entrar** fica abaixo de cada comunidade no cartão **Encontre sua comunidade** do Início, e a própria página de uma comunidade leva você até lá, com essa comunidade primeiro. Na sua comunidade, as solicitações de entrada ficam em **Bate-papo**, depois **Pessoas**, **Convites**, **Quer entrar**. Veja "Achar uma comunidade próxima".
 - **Sua área:** na comunidade global, as Configurações do aplicativo web também têm **Sua área**, e o Mercado e o Mapa dele partem dela. Veja "Sua região".
 - **Comunidade global:** em uma comunidade local, as Configurações têm uma linha **Comunidade global** sob **BEANPOOL**, com o endereço dela e **A comunidade global é uma comunidade entre várias. Sua própria comunidade roda em servidor próprio e nunca precisa dela.** Ela abre a comunidade mundial que o servidor da sua comunidade indica, em uma nova aba. Sua conta não está lá até você levá-la: nessa aba, **Entrar**, depois **Tenho minhas 12 palavras**. Se sua comunidade não indicar nenhuma, não há linha.
 
@@ -155,4 +155,4 @@ No computador, você pode instalar o aplicativo web para que ele abra na própri
 
 Os navegadores às vezes apagam dados salvos, por exemplo o Safari depois de uma semana sem visitas. Até você ter olhado suas 12 palavras, as Configurações do aplicativo web mostram um aviso com **Ver e salvar frase de recuperação**. Faça isso e anote-as.
 
-Um navegador que recuperou sua conta com um login cuja cópia não guardou suas 12 palavras não as tem, então não mostra esse aviso. Ali, **Ver frase de recuperação** diz **Não salvo neste navegador** e abre uma página que diz o que traz sua conta de volta no lugar delas: suas 12 palavras, se você as tiver anotado, ou o login que as Configurações mostram como conectado. Sem nenhum dos dois, só o aplicativo de celular consegue, se sua conta também estiver no seu celular. **Remover apenas deste aparelho** diz o mesmo antes de você sair.
+Um navegador que recuperou sua conta com um login cuja cópia não guardou suas 12 palavras não as tem, então não mostra esse aviso. Ali, **Ver frase de recuperação** diz **Não salvo neste navegador** e abre uma página que diz o que traz sua conta de volta no lugar delas: suas 12 palavras, se você as tiver anotado, ou o login que as Configurações mostram como conectado. Sem nenhum dos dois, só o aplicativo de celular consegue, se sua conta também estiver no seu celular. Antes de você sair, **Sign out of this browser** verifica isso para você e avisa se nenhuma forma de voltar estiver guardada.

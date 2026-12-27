@@ -3,7 +3,7 @@ slug: faq
 title: Preguntas
 summary: Respuestas breves a las preguntas más frecuentes de los miembros.
 related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
-source-hash: 6a368d5a9317d6a0
+source-hash: 7b234582d6adc1f1
 ---
 
 ## ¿Quién administra mi comunidad?
@@ -12,7 +12,7 @@ Tu comunidad se administra a sí misma. Su servidor está a cargo de personas qu
 
 ## ¿Hay intereses sobre la deuda?
 
-No. Tener un saldo negativo no cuesta nada. Solo los frijoles que tienes por encima de 200 pagan la pequeña comisión de circulación.
+No. Tener un saldo negativo no cuesta nada. Solo los frijoles que tienes por encima de 200 pagan la pequeña cuota mensual.
 
 ## ¿Puedo comprar o vender frijoles por dinero?
 
@@ -82,4 +82,4 @@ Puedes eliminar tu cuenta en Ajustes. Primero completa o cancela cualquier trato
 
 ## Algo anda mal o podría ser mejor. ¿A quién le aviso?
 
-Para problemas con una persona o un trato, habla con los administradores de tu comunidad. Para reportar una publicación, un evento o una publicación del Pulso, toca su bandera **🚩 Reportar** (en el teléfono, el botón de una publicación dice **Reportar publicación**). En el chat de un grupo, toca un mensaje y luego la bandera para reportarlo (en la app web, **Reportar** debajo de él). En la app web, un chat individual también tiene un botón **Reportar**. Se avisa a los administradores de tu comunidad. Elige **Seguridad infantil** si un menor pudiera estar en riesgo. Consulta "Reportar un problema". Para sugerencias sobre la app en sí, visita beanpool.org.
+Para problemas con una persona o un trato, habla con los administradores de tu comunidad. Para reportar una publicación, un evento o una publicación del Pulso, toca su bandera **🚩 Reportar** (en el teléfono, el botón de una publicación dice **Reportar publicación**). En el chat de un grupo, toca un mensaje y luego **Reportar** para reportarlo (en la app web, **Reportar** debajo de él). En la app web, un chat individual también tiene un botón **Reportar**. Se avisa a los administradores de tu comunidad. Elige **Seguridad infantil** si un menor pudiera estar en riesgo. Consulta "Reportar un problema". Para sugerencias sobre la app en sí, visita beanpool.org.

@@ -3,7 +3,7 @@ slug: gifts
 title: Bohnen schenken
 summary: Jemandem Bohnen ohne Gegenleistung senden.
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: f68d4ba1248f428b
+source-hash: 6681292968dd3a14
 ---
 
 ## Bevor du schenken kannst

@@ -4,12 +4,12 @@ title: Leute und Freunde
 summary: Mitglieder deiner Community finden, Freunde hinzufügen und, wenn du Kredit gibst, die Kreditrahmen anderer sehen und für jemanden bürgen.
 related: messages, your-profile, joining, blocking, credit-line, credit-risk, what-the-admins-can-see
 help: Die Mitglieder deiner Community und deine Freunde. Tippe auf eine Person für das Profil oder auf 💬, um ihr zu schreiben.
-source-hash: 900b58b2585806ae
+source-hash: 04ef15bab79d0f23
 ---
 
 ## Personen finden
 
-Tippe auf **Chat**, dann auf **Leute**. Tippe in der Web-App in der Leiste der Reiter auf **Leute**. Dort gibt es drei Schaltflächen:
+Tippe auf **Chat**, dann auf **Leute**, auf dem Smartphone und in der Web-App. Auf einem breiten Bildschirm hat die Web-App **Leute** auch im Seitenmenü. Dort gibt es drei Schaltflächen:
 
 - **Freunde:** Personen, die du hinzugefügt hast.
 - **Community:** jedes Mitglied. Suche nach Namen. Sortiere auf dem Telefon nach **Neueste**, **Name**, **Freunde**, **Vertraut** oder **Aktiv**. In der globalen Gemeinschaft werden die Mitglieder angezeigt, die deiner Gegend am nächsten sind: Gib mindestens 2 Buchstaben eines Namens ein, um andere zu finden.

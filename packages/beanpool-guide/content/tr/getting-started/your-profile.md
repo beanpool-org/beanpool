@@ -3,7 +3,7 @@ slug: your-profile
 title: Profiliniz
 summary: Adınız, fotoğrafınız, hakkınızda birkaç kelime ve iletişim bilgilerinizi kimlerin görebileceği.
 related: privacy, trust-badges, joining, people
-source-hash: 6b9c624f3bd6e64f
+source-hash: f5f3066a28166444
 ---
 
 ## Adınızı, fotoğrafınızı veya biyografinizi değiştirme
@@ -20,7 +20,7 @@ Web uygulamasında **Profili Düzenle**'ye dokunun, fotoğrafı **Kamera**, **Ga
 
 Telefonda kartınız, etkin topluluktaki adınızı "Sydney içindeki adın" gibi gösterir. Adınız başka bir cihazda değiştirildiyse profilinizi topluluktan yenilemek için ekranı aşağı çekin.
 
-Ayrıca Ayarlar'da **Kurulumu Yeniden Çalıştır** seçeneğine de dokunabilirsiniz. Sizi adınız ve fotoğrafınız, kabaca nerede olduğunuz (küresel toplulukta, telefon uygulamasında) ve BeanPool'un nasıl çalıştığına dair kısa tur boyunca tekrar yönlendirir. Bir web tarayıcısında bölgenizi **Ayarlar**'da **Bölgen** altında ayarlayın.
+Ayrıca Ayarlar'da **Kurulumu Yeniden Çalıştır** seçeneğine de dokunabilirsiniz. Sizi adınız ve fotoğrafınız ve küresel toplulukta telefon uygulamasında ayrıca kabaca nerede olduğunuz boyunca tekrar yönlendirir. Bir web tarayıcısında bölgenizi **Ayarlar**'da **Bölgen** altında ayarlayın.
 
 ## Gönderi paylaşmadan önce
 

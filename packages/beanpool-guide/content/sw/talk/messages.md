@@ -4,7 +4,7 @@ title: Ujumbe
 summary: Anzisha soga, tuma picha, jibu, toa hisia, hariri, futa, nyamazisha, na mambo ya faragha.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Soga zako. Mazungumzo ya mtu mmoja yamelindwa mwanzo hadi mwisho. Gusa soga kuifungua, au anza kutoka tangazo au marafiki.
-source-hash: 09dfbf2ab7785329
+source-hash: 30521e9533523f53
 ---
 
 ## Mazungumzo yako
@@ -23,7 +23,9 @@ Mazungumzo ya kikundi, biashara ya kijamii au tukio yako chini ya **Vikundi**, s
 - Kwenye simu, gumzo lenye makubaliano yanayokuhitaji lina lebo ileile chini ya jina kama kwenye programu ya wavuti (hapa chini): **Hatua Zinahitajika (2)**, au **Toa maharagwe (2)** wakati kila moja yao ni Maharagwe yako ya kutoa. Gumzo ambalo una makubaliano yaliyokamilika tu ya kutathmini linasema **Maoni Yanahitajika**.
 - Kwenye simu, ikiwa jumbe ambazo hazijasomwa zinasubiri katika jumuiya nyingine unayoiweka, mstari ulio juu ya **Gumzo** unazionyesha (kama vile "Jumbe 3 mpya katika Castlemaine · Badili"). Uguse ili kubadili hadi **Gumzo** ya jumuiya hiyo. Jumbe za gumzo la tukio huko haziko katika mstari huo: ziko kwenye safu ya tukio lenyewe, chini ya **Vikundi**. Hesabu pia huonekana kwenye kidirisha cha BeanPool kando ya jumuiya hiyo.
 
-Kwenye programu ya wavuti hili ni kichupo cha **Gumzo**. Huorodhesha mazungumzo yako yote, ya vikundi na matukio pia, kukiwa na **Yote**, **Miamala**, **Moja kwa moja** na **Vikundi** juu, na halina utafutaji au kichujio. Gumzo lenye makubaliano yanayokuhitaji lina lebo chini ya jina, **Hatua Zinahitajika (2)**, au **Toa maharagwe (2)** wakati kila moja yao ni Maharagwe yako ya kutoa. Huhesabu tu makubaliano ambayo hatua inayofuata ni yako: Maharagwe yako yaliyoshikiliwa kwa amana, au ombi kwenye tangazo lako linalosubiri jibu lako. Makubaliano ambayo wewe ndiye unayelipwa hayaongezi chochote. Gumzo lenye makubaliano yaliyokamilika ambayo hujayatathmini pia linasema **Hatua Inahitajika: Tathmini Mshirika**.
+Kwenye programu ya wavuti hili ni kichupo cha **Gumzo**, chenye **Ujumbe** na **Vikundi** juu, kama kwenye simu. **Ujumbe** ina safu moja ya zana: **Tafuta**, kitufe cha kichujio (chaguo zilezile kama kwenye simu), **Anwani** (au **Leta anwani**) na **Ujumbe mpya**.
+
+Kila gumzo huonyesha wakati wa ujumbe wake wa mwisho na ni mangapi hujasoma. Chini ya jina husema ujumbe wa mwisho ulikuwa nini, kama vile **📷 Picha**, **🎤 Ujumbe wa sauti** au **Ujumbe**; maneno yenyewe yako kwenye gumzo. Gumzo lenye makubaliano yanayokuhitaji linasema **Hatua Zinahitajika (2)** hapo badala yake, au **Toa maharagwe (2)** wakati kila moja yao ni Maharagwe yako ya kutoa. Huhesabu tu makubaliano ambayo hatua inayofuata ni yako: Maharagwe yako yaliyoshikiliwa kwa amana, au ombi kwenye tangazo lako linalosubiri jibu lako. Makubaliano ambayo wewe ndiye unayelipwa hayaongezi chochote. Ikiwa hakuna hatua kama hiyo, gumzo lenye makubaliano yaliyokamilika ambayo hujayatathmini linasema **Hatua Inahitajika: Tathmini Mshirika**.
 
 Juu ya gumzo na mtu mmoja, kugusa jina lake hufungua wasifu wake (ukurasa wa biashara ya kijamii kwa biashara ya kijamii), kwenye simu na kwenye wavuti.
 
@@ -38,7 +40,7 @@ Wewe na mtu mwingine mnapokuwa na makubaliano, yanabandikwa juu ya jumbe, kwenye
 
 Kwenye simu, gumzo na mtu wa jumuiya nyingine uliyojiunga nayo kwenye simu hiyo huonyesha makubaliano uliyo nayo huko pia, mara jumuiya hiyo inapokuwa imejibu kuyahusu. **Toa**, **Ghairi**, **⭐ Maoni** na **Sitisha** ya mkataba wa kudumu yote hufanyika katika jumuiya hiyo: simu yako inabaki ilipo, na hakuna kinachotumwa kwa jumuiya uliyomo. Ili kufungua tangazo, au kumjibu mtu aliyeomba lako, gusa kadi, au **Fungua** yenye jina la jumuiya hiyo: simu yako inabadili hadi huko.
 
-Unapolipia makubaliano moja tu katika gumzo, yako kwenye upau ulio juu ya jumbe badala ya kadi: **⚠️ Hatua inahitajika: toa maharagwe** ikiwa na **Toa** na **Ghairi** kwenye simu, **🔒 Uzuiaji wa Amana** ikiwa na **✅ Toa maharagwe** na **Ghairi** kwenye programu ya wavuti. Ukilipia kadhaa, upau una ya hivi karibuni zaidi na kadi zina mengine.
+Unapolipia makubaliano moja tu katika gumzo, yako kwenye upau ulio juu ya jumbe badala ya kadi: **⚠️ Hatua inahitajika: toa maharagwe** ikiwa na **Toa** na **Ghairi** kwenye simu, mstari kama **🤝 Maharagwe 45 yameshikiliwa kwa amana** ikiwa na **✅ Toa maharagwe** na **Ghairi** kwenye programu ya wavuti. Ukilipia kadhaa, upau una ya hivi karibuni zaidi na kadi zina mengine.
 
 ## Kuanzisha gumzo
 
@@ -47,7 +49,7 @@ Unapolipia makubaliano moja tu katika gumzo, yako kwenye upau ulio juu ya jumbe 
 - Kutoka kwenye orodha ya wanachama: **Gumzo**, kisha **Watu**, na uguse 💬 kando ya jina la mwanachama katika **Jumuiya** au **Marafiki**.
 - Kutoka kwenye chapisho: gusa **Ujumbe** na jina la mtu.
 
-Kwenye programu ya wavuti, tumia **Tuma ujumbe** kwenye wasifu wake, 💬 kwenye safu yake chini ya **Watu**, **✉️ Ujumbe Mpya wa Moja kwa Moja**, au kitufe cha **💬 Ujumbe** kwenye chapisho.
+Kwenye programu ya wavuti, tumia **Tuma ujumbe** kwenye wasifu wake, 💬 kwenye safu yake chini ya **Gumzo**, kisha **Watu**, kitufe cha **Ujumbe mpya** kwenye **Gumzo** (penseli), au kitufe cha **💬 Ujumbe** kwenye chapisho.
 
 ## Kutuma
 
@@ -66,14 +68,15 @@ Tumia hizi badala ya kuandika ujumbe tena: ikiwa ulifika kwenye seva ya jumuiya 
 
 ## Kujibu, kutoa hisia, kuhariri, kufuta
 
-Kwenye simu, gusa ujumbe. Vitufe vidogo vya duara vitaonekana kando yake:
+Kwenye simu, gusa ujumbe, au ubonyeze na ushikilie. Menyu inafunguka kutoka chini: mstari uliouchagua, emoji saba, kisha hivi, kila kimoja pale tu kinapofaa:
 
 - **Jibu** hulinukuu juu ya kile utakachoandika baadaye. Gusa nukuu katika ujumbe uliotumwa ili kuruka kwenye kile inachojibu.
-- **Itikia** hufungua emoji saba. Gusa moja ili kuiongeza, iguse tena ili kuiondoa. Hisia moja kwa kila mtu; kugusa tofauti huibadilisha. Hisia huonekana kama beji ndogo chini ya ujumbe.
+- **Emoji** huitikia ujumbe. Gusa moja ili kuiongeza, gusa ileile tena ili kuiondoa. Hisia moja kwa kila mtu; kugusa tofauti huibadilisha. Hisia huonekana kama beji ndogo chini ya ujumbe.
+- **Nakili**: huweka maneno ya ujumbe kwenye ubao wako wa kunakili.
 - **Hariri**, kwenye jumbe zako mwenyewe, kwa dakika 15 baada ya kuituma. Ujumbe basi huonyesha **imehaririwa**. Picha haziwezi kuhaririwa.
 - **Futa**, kwenye jumbe zako mwenyewe, wakati wowote — hakuna kikomo cha muda. Huuliza **Futa kwa kila mtu?** mara moja. Ujumbe basi unasomeka **Ujumbe huu ulifutwa** kwa nyote wawili, na hakuna anayeweza kutoa hisia kwake au kuujibu.
 
-Vitufe hivyohivyo vimo katika gumzo la kikundi. Tazama "Vikundi".
+Menyu hiyohiyo imo katika gumzo la kikundi. Tazama "Vikundi". Gusa nje yake, au tumia **Rudi** ya simu yako, ili kuifunga.
 
 Programu zote mbili zina **Jibu**, **Itikia**, **Hariri** na **Futa** (kwenye programu ya wavuti ni maneno madogo kwenye kila ujumbe).
 
@@ -109,7 +112,7 @@ Gusa **⋯** juu kulia (**⋮** katika gumzo la kikundi), kisha **Nyamazisha ari
 
 ## Kumzuia mtu kutoka kwenye gumzo
 
-Gusa jina lake juu ya gumzo ili kufungua wasifu wake (ukurasa wa biashara ya kijamii kwa biashara ya kijamii), kwenye simu na kwenye wavuti. Gusa **Zuia**, kisha thibitisha: **Mzuie Mtumiaji** katika programu ya simu (**Zuia** kwenye ukurasa wa biashara ya kijamii), **Sawa** kwenye programu ya wavuti. Kwenye programu ya wavuti unaweza pia kugusa **Zuia** juu ya gumzo, kisha **Sawa**. Tazama "Kuzuia mtu".
+Gusa jina lake juu ya gumzo ili kufungua wasifu wake (ukurasa wa biashara ya kijamii kwa biashara ya kijamii), kwenye simu na kwenye wavuti. Kwenye wasifu wa mtu, **Zuia** iko chini ya **⋯** (programu ya simu ya zamani inaonyesha **Zuia** kwenye ukurasa). Kisha thibitisha kwa **Zuia**. Programu ya simu ya zamani inasema **Mzuie Mtumiaji**. Kwenye programu ya wavuti unaweza pia kugusa **Zuia** juu ya gumzo. Tazama "Kuzuia mtu".
 
 ## Maombi ya ujumbe
 

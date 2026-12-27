@@ -4,7 +4,7 @@ title: Số dư và lịch sử giao dịch
 summary: Bạn có bao nhiêu đậu, số đang bị giữ, mọi giao dịch và quà tặng, và ai có thể thấy số dư của bạn.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: Đậu của bạn: số hiện có, số đang giữ trong giao dịch, mọi trao đổi và quà tặng. Ai cũng bắt đầu từ số 0.
-source-hash: 37384dacdaea39e0
+source-hash: 5d526b4d7dedf8d5
 ---
 
 ## Cách mở
@@ -20,7 +20,7 @@ Sổ cái mở ở tab **Ví**. Tab thứ hai là **Cấp bậc** (độ tin c�
 - **Commons:** quỹ chung của cộng đồng bạn.
 - **Hạn mức tín dụng:** bạn có thể xuống dưới mức 0 bao xa, dưới dạng một con số: 500 nghĩa là bạn có thể xuống tới −500. Ở đó cũng cho biết con số ấy tương đương khoảng bao nhiêu công giúp đỡ, tính 40 đậu một giờ. Xem "Hạn mức tín dụng".
 - Số đậu của bạn đang bị giữ trong các giao dịch đang diễn ra, nếu có. Nhấn vào đó để mở **Giao dịch của bạn** tại **Đang diễn ra**, nơi có các giao dịch đó. Trên web, đó là ô **Được giữ an toàn**.
-- **Phí hằng tháng:** hiển thị khi bạn đang nắm giữ đậu. Xem "Phí lưu thông".
+- **Phí hằng tháng:** hiển thị khi bạn đang nắm giữ đậu. Xem "Phí hằng tháng".
 - **CAM KẾT DỰ ÁN:** số đậu bạn đã cam kết cho các dự án, nếu có.
 - **Gửi đậu:** gửi một món quà tặng. Xem "Gửi quà tặng".
 

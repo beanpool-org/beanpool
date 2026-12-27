@@ -3,7 +3,7 @@ slug: near-you
 title: Dinge in der Nähe finden
 summary: Nur Beiträge in einem bestimmten Umkreis um dich oder einen gewählten Ort anzeigen.
 related: browsing-the-market, map-pins, pin-locations, events, your-area
-source-hash: f519dd5b8dbe3492
+source-hash: 692ded6c8164867a
 ---
 
 ## Auf dem Tab „Markt“
@@ -12,7 +12,7 @@ source-hash: f519dd5b8dbe3492
 - **Ort & Umkreis** öffnet sich (**Standort & Umkreis festlegen** in der Web-App). Um deinen aktuellen Standort zu verwenden, tippe auf das Fadenkreuz-Symbol. Oder tippe auf die Karte bzw. ziehe die Stecknadel, um einen anderen Mittelpunkt zu wählen.
 - Wähle die Reichweite mit **Suchumkreis**: von 100 Metern bis zu 50 Kilometern.
 - Tippe auf **Anwenden**. Die Schaltfläche zeigt anschließend die Distanz an, wie etwa **5km**.
-- Um wieder alles zu sehen, öffne den Filter erneut und tippe auf **Zurücksetzen**. In der Web-App kannst du auch auf das **✕** bei **Entfernung** tippen.
+- Um wieder alles zu sehen, öffne den Filter erneut und tippe auf **Zurücksetzen**. In der Web-App kannst du auch neben **Filters on**, über dem ersten Beitrag, auf **Löschen** tippen. Das schaltet auch deine anderen Filter aus.
 
 Auf dem Smartphone werden Beiträge ohne Ortsangabe immer angezeigt. In der Web-App blendet eine gewählte **Entfernung** diese aus, mit Ausnahme von Umfragen. In der globalen Community lässt die Web-App sie auch weg, solange die Liste auf deine Nähe eingestellt ist (siehe unten).
 

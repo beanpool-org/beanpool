@@ -3,12 +3,12 @@ slug: a-deal-step-by-step
 title: Tahapan kesepakatan
 summary: Dari permintaan hingga pembayaran, untuk Penawaran maupun Permintaan, serta memberikan ulasan.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 2a2ee310136167e2
+source-hash: 7d6e738b9935bcd6
 ---
 
 ## Konsep dasarnya
 
-Saat kesepakatan dimulai, orang yang membayar memiliki kacang yang **disimpan dalam jaminan aman**. Tidak ada yang dapat membelanjakan kacang yang sedang ditahan. Ketika pekerjaan selesai, orang yang membayar melepaskannya dan pihak lain menerima pembayaran. Layar menyebut kacang sebagai "kredit" di beberapa bagian; keduanya memiliki arti yang sama.
+Saat kesepakatan dimulai, orang yang membayar memiliki kacang yang **ditahan dalam jaminan**: tidak ada yang bisa membelanjakan kacang ini sampai kesepakatan berakhir. Ketika pekerjaan selesai, orang yang membayar melepaskannya dan pihak lain menerima pembayaran.
 
 Sebagian besar postingan yang diberi harga per minggu atau per bulan membuat **kesepakatan tetap** sebagai gantinya. Kesepakatan ini tidak menahan apa pun: setiap minggu atau bulan dibayar saat dimulai. Halaman ini membahas kesepakatan lainnya. Untuk kesepakatan tetap, dan postingan mana yang membuatnya, lihat "Kesepakatan tetap".
 
@@ -28,21 +28,21 @@ Kamu dapat membayar dengan Kacang yang kamu miliki sebelum kamu membagikan Penaw
 ## Membantu Permintaan seseorang
 
 - Buka Permintaan dan ketuk **Saya bisa melakukan ini**. Di bawahnya, aplikasi menjelaskan dalam satu kalimat berapa yang akan kamu terima dan apa yang terjadi selanjutnya, misalnya: **Anda akan melakukannya seharga 40 Kacang. Sam setuju, Anda mengerjakannya, Sam mengonfirmasi, dan kacang-kacang itu menjadi milik Anda.** Permintaan tanpa bayaran bertuliskan **Anda akan melakukannya gratis** sebagai gantinya. Jika diberi harga per jam atau per hari, sebutkan dulu berapa banyak, lalu jumlahnya menyusul. Lalu ketuk **Konfirmasi**. Permintaan yang diberi harga per minggu atau per bulan tidak menanyakan apa pun lagi: itu adalah kesepakatan tetap, dan orang yang memostingnya memilih berapa lama kesepakatan itu berjalan. Lihat "Kesepakatan tetap".
-- Permintaanmu menampilkan biaya pasar: **Anda telah mengajukan untuk mendapatkan 20 kredit (bersih 19,70 setelah biaya transaksi 1,5%)**. Biaya tersebut disalurkan ke Sarana Bersama komunitasmu, dan dipotong saat kamu dibayar.
+- Permintaanmu menampilkan biaya pasar dan apa yang kamu terima, misalnya **Anda meminta 20 kacang. Setelah biaya pasar 1,5% Anda menerima 19,70.** Aplikasi ponsel versi lama mengatakan hal yang sama dengan kata-kata yang lebih panjang. Biaya tersebut disalurkan ke Sarana Bersama komunitasmu, dan dipotong saat kamu dibayar.
 - Orang yang mempostingnya akan memutuskan. Sampai saat itu kamu dapat mengetuk **Tarik Permintaan**. Jika mereka tidak menjawab dalam 7 hari, permintaan akan berakhir dengan sendirinya dan kalian berdua diberi tahu.
-- Mereka melihat permintaanmu di bawah **Permintaan Pemenuhan**, dan dapat mengirim **Pesan** kepadamu, memilih **Tolak**, atau **Setujui & Komit**.
+- Mereka melihat permintaanmu di bawah **Permintaan Pemenuhan**, dan dapat mengirim **Pesan** kepadamu, memilih **Tolak**, atau **Setujui dan tahan dalam jaminan** (**Setujui** jika tidak ada yang perlu dibayar; aplikasi ponsel versi lama menyebutnya **Setujui & Komit**).
 - Ketika mereka menyetujuinya, kacang mereka akan ditahan. Kecuali jika postingan Dapat diulang, orang lain yang mengajukan tawaran akan melihat permintaan mereka ditandai ditolak.
 
-Di web app, **Tarik Permintaan** adalah **Batalkan Penawaran** dan **Setujui & Komit** adalah **Setujui & Tahan di Trust**. Orang yang memposting Permintaan hanya dapat **Tolak** atau menyetujui di sana: permintaan tidak memiliki tombol **Pesan**.
+Di web app, **Tarik Permintaan** adalah **Batalkan Penawaran**. Orang yang memposting Permintaan hanya dapat **Tolak** atau menyetujui di sana: permintaan tidak memiliki tombol **Pesan**.
 
 ## Selama kacang ditahan
 
 Kesepakatan tetap tidak menahan apa pun, jadi semua ini tidak berlaku untuknya: kesepakatan itu tidak memiliki **Lepaskan kacang** dan tidak memiliki tombol untuk membatalkan penahanan. Lihat "Kesepakatan tetap".
 
-Kalian berdua melihat tombol **Pesan** untuk berbicara, dan **Batalkan Penahanan Jaminan** untuk membatalkannya. Di web app, tombol untuk membatalkannya adalah **Batalkan Hold**.
+Kalian berdua melihat tombol **Pesan** untuk berbicara, dan **Batalkan kesepakatan** untuk membatalkannya (aplikasi ponsel versi lama menyebutnya **Batalkan Penahanan Jaminan**).
 
 - Lakukan pekerjaan, atau serahkan barangnya.
-- Orang yang membayar mengetuk **Lepaskan kacang**, lalu **Lepaskan kacang** lagi untuk mengonfirmasi. Untuk pekerjaan per jam, mereka terlebih dahulu memasukkan jam kerja aktual. Jika jam kerjanya lebih sedikit, sisanya dikembalikan kepada mereka. Jika lebih banyak, tambahannya diambil dari mereka. Setiap jam dibayar sesuai tarif saat kesepakatan dibuat. Sebelum mereka mengonfirmasi, aplikasi menyebutkan berapa kacang yang akan dikirim dan kepada siapa, misalnya **Mentransfer 100 Kacang ke Kofi**.
+- Orang yang membayar mengetuk **Lepaskan kacang**, lalu **Lepaskan kacang** lagi untuk mengonfirmasi. Untuk pekerjaan per jam, mereka terlebih dahulu memasukkan jam kerja aktual. Jika jam kerjanya lebih sedikit, sisanya dikembalikan kepada mereka. Jika lebih banyak, tambahannya diambil dari mereka. Setiap jam dibayar sesuai tarif saat kesepakatan dibuat. Sebelum mereka mengonfirmasi, aplikasi menyebutkan berapa kacang yang akan dikirim dan kepada siapa, misalnya **Melepaskan 100 kacang untuk Kofi** (aplikasi ponsel versi lama menyebutnya **Mentransfer**).
 - Penjual langsung dibayar seketika, dipotong biaya pasar 1,5%, yang disalurkan ke Sarana Bersama komunitasmu.
 
 Hanya orang yang membayar yang dapat melepaskan kacang. Tidak ada batas waktu: kacang tetap ditahan sampai dilepaskan atau kesepakatan dibatalkan. Setelah satu minggu, dan setiap minggu setelahnya, orang yang membayar akan mendapatkan pengingat.

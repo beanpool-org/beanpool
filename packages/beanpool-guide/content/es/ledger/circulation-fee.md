@@ -1,9 +1,9 @@
 ---
 slug: circulation-fee
-title: La cuota de circulación
+title: La cuota mensual
 summary: Una pequeña cuota mensual sobre saldos altos para que los frijoles circulen. Los primeros 200 están exentos.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: d9172352db88cb24
+source-hash: c0eaa0469df116ef
 ---
 
 ## Por qué
@@ -32,6 +32,8 @@ La cuota se acumula día a día y se cobra poco a poco, cada vez que vuelve a us
 
 En el **Registro**, la tarjeta de la parte superior marca **+200** en su barra: **empieza la cuota**. Cuando tienes más de 200, **Billetera** lo dice debajo de las pestañas, por ejemplo "400 de tus frijoles están por encima de 200. Una pequeña cuota mensual sobre ellos va a los Bienes comunes: unos 4.50 este mes." Toca la tarjeta para ver **Tus frijoles y tu línea de crédito**: su parte **Las dos cuotas** da cada tasa.
 
-En **Billetera**, el recuadro **Cuota mensual** muestra aproximadamente cuánto pagarás este mes. Solo se muestra cuando tienes frijoles. Por encima de 1,000 frijoles se vuelve ámbar y sugiere gastar parte de ellos. En el teléfono puedes tocarlo para ver **Circulación del sistema**, que explica la cuota.
+En **Billetera**, el recuadro **Cuota mensual** muestra aproximadamente cuánto pagarás este mes. Solo se muestra cuando tienes frijoles. Por encima de 1,000 frijoles se vuelve ámbar y sugiere gastar parte de ellos. En el teléfono puedes tocarlo para leer más sobre la cuota.
+
+Si un administrador ha congelado tu línea de crédito, no hay barra ni tarjeta que tocar, y **Billetera** no muestra esas frases debajo de las pestañas. El recuadro **Cuota mensual** sigue mostrando aproximadamente cuánto pagarás.
 
 El Modo vacaciones no pausa la cuota.

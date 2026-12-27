@@ -4,16 +4,16 @@ title: Chặn một người
 summary: Ẩn bài đăng và tin nhắn của ai đó khỏi bạn và bỏ chặn bất cứ lúc nào.
 related: reporting, messages, privacy, getting-help
 help: Những người bạn đã chặn. Bài đăng và tin nhắn của họ bị ẩn; bỏ chặn tại đây.
-source-hash: d1dac7cc33d37214
+source-hash: 4ba520b93dec17a1
 ---
 
 ## Chặn
 
-- Trên hồ sơ của họ: nhấn **Chặn**, hoặc **Chặn** và tên của họ ở phía dưới.
-- Trên một bài đăng của họ (ứng dụng điện thoại): nhấn **Chặn người dùng**. Bài đăng trong ứng dụng web không có nút chặn.
-- Từ một cuộc trò chuyện: nhấn vào tên của họ ở trên cùng để mở hồ sơ của họ (với một doanh nghiệp thì là trang của doanh nghiệp đó), trên điện thoại và trên web, sau đó nhấn **Chặn**. Trong ứng dụng web, cuộc trò chuyện với một người cũng có nút **Chặn** ở trên cùng.
+- Trên hồ sơ của họ: nhấn **⋯** (**Tùy chọn khác**), rồi **Chặn** và tên của họ. Trong ứng dụng điện thoại cũ hơn, nhấn **Chặn**, hoặc **Chặn** và tên của họ ở phía dưới.
+- Trên một bài đăng hoặc sự kiện của họ: nhấn **Chặn** và tên của họ ở cuối trang. Ứng dụng điện thoại cũ hơn có **Chặn người dùng** trên bài đăng, và không có chặn trên sự kiện.
+- Từ một cuộc trò chuyện: nhấn vào tên của họ ở trên cùng để mở hồ sơ của họ (với một doanh nghiệp thì là trang của doanh nghiệp đó), trên điện thoại và trên web, và chặn họ ở đó. Trong ứng dụng web, cuộc trò chuyện với một người cũng có nút **Chặn** ở trên cùng.
 
-Trong ứng dụng điện thoại, hãy xác nhận bằng **Chặn người dùng** (**Chặn** trên trang của một doanh nghiệp). Trong ứng dụng web, trình duyệt của bạn sẽ yêu cầu bạn xác nhận: nhấn **OK**.
+Một hộp yêu cầu bạn xác nhận: nhấn **Chặn**. Hộp có một ô đánh dấu, **Also report** (tên họ) **to the moderators**, ô này tắt cho đến khi bạn nhấn vào. Khi ô được bật, hãy chọn một lý do, và nút ghi **Block and report**. Trong ứng dụng điện thoại cũ hơn, hãy xác nhận bằng **Chặn người dùng** (**Chặn** trên trang của một doanh nghiệp).
 
 ## Những tác vụ được thực hiện
 
@@ -22,7 +22,7 @@ Trong ứng dụng điện thoại, hãy xác nhận bằng **Chặn người d�
 - Họ biến mất khỏi các cuộc trò chuyện của bạn và khỏi danh sách Mọi người, và hai bên không thể nhắn tin cho nhau. Trong ứng dụng điện thoại, người mà bạn đã thêm vẫn hiển thị trên tab **Bạn bè** của bạn: xem "Những gì tính năng này không thực hiện" bên dưới. Ứng dụng web ẩn họ khỏi mọi danh sách.
 - Các bài đăng trên Nhịp đập của họ vẫn hiển thị. Trên điện thoại, các ghim của họ trên Bản đồ cũng vẫn hiển thị. Bản đồ của ứng dụng web ẩn chúng.
 - Trên Sổ cái của bạn, Đậu nhận từ họ hiển thị dòng chữ "Đậu từ một thành viên bạn đã chặn" thay vì bất kỳ ghi chú nào họ gửi kèm.
-- Một báo cáo sẽ được gửi tới những người điều hành cộng đồng của bạn để họ có thể xem xét.
+- Việc chặn không buộc tội ai: không có báo cáo nào được gửi trừ khi bạn yêu cầu. Ứng dụng điện thoại cũ hơn thì khác: chặn ở đó cũng gửi báo cáo đến những người kiểm duyệt của cộng đồng bạn.
 
 ## Những gì cộng đồng của bạn xử lý đối với việc chặn
 
@@ -58,6 +58,7 @@ Nếu máy chủ của cộng đồng bạn quá cũ để lưu giữ lệnh ch�
 - Trong ứng dụng điện thoại, nếu bạn cài lại ứng dụng hoặc dùng một điện thoại khác, cộng đồng của bạn vẫn lưu giữ các lệnh chặn của bạn, nên tin nhắn của họ vẫn không đến được bạn. Ứng dụng điện thoại không lấy lại danh sách của bạn: hãy chặn họ lại ở đó để ẩn các bài đăng của họ.
 - Trong ứng dụng web, cộng đồng của bạn lưu giữ các lệnh chặn cùng với tài khoản của bạn. Đăng nhập trên bất kỳ trình duyệt nào và các lệnh chặn sẽ quay trở lại. Đăng xuất sẽ không để lại bất cứ thông tin nào về các lệnh chặn trên máy tính đó. Xem "Dùng BeanPool trên trình duyệt web".
 - Những người vận hành máy chủ cộng đồng của bạn có thể nhìn thấy người bạn đã chặn, trong cả hai ứng dụng, tương tự như việc họ có thể nhìn thấy các báo cáo.
+- Người kiểm duyệt của cộng đồng bạn thấy có bao nhiêu thành viên đã chặn một người, chứ không thấy là ai. Khi nhiều thành viên chặn cùng một người trong vòng một tháng, chủ sở hữu và quản trị viên được cho biết con số đó. Trong một cộng đồng nhỏ, một con số có thể dễ đoán ra người.
 - Lệnh chặn được thực hiện trong ứng dụng điện thoại cũng hiển thị trong ứng dụng web. Lệnh chặn được thực hiện trong ứng dụng web không hiển thị trong ứng dụng điện thoại, nhưng cộng đồng của bạn lưu giữ nó, nên tin nhắn của họ không đến được bạn trên cả hai ứng dụng. Ứng dụng điện thoại cũng đọc lệnh chặn đó: nó không hiển thị yêu cầu nhắn tin nào từ họ, trong bất kỳ cộng đồng nào trên điện thoại, và không bao giờ chấp nhận yêu cầu nào như vậy thay cho bạn.
 - Lệnh chặn được thực hiện trong ứng dụng web chỉ có hiệu lực trong cộng đồng đó. Để chặn ai đó trong mọi cộng đồng của bạn, hãy chặn họ trong ứng dụng điện thoại.
 - Nếu bạn bỏ chặn trong ứng dụng web một người mà bạn đã chặn trong ứng dụng điện thoại, hãy bỏ chặn họ trong ứng dụng điện thoại nữa. Điện thoại giữ danh sách riêng của nó, và vẫn ẩn họ.

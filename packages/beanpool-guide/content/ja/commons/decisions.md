@@ -3,7 +3,7 @@ slug: decisions
 title: 決定への投票
 summary: 進行中の決定事項を確認し、投票や投票内容の変更を行い、結果を確認できます。
 related: proposing-a-decision, rules, polls, commons-fund, the-top-bar, beans-and-the-global-community
-source-hash: 452e31ef4dab0c7b
+source-hash: ef17e7029ef2c6b4
 ---
 
 ## 場所

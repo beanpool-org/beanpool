@@ -3,12 +3,12 @@ slug: a-deal-step-by-step
 title: Accordo passo dopo passo
 summary: Dalla richiesta al pagamento, sia per un'Offerta che per una Richiesta, fino alla recensione.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 2a2ee310136167e2
+source-hash: 7d6e738b9935bcd6
 ---
 
 ## Il principio di base
 
-Quando un accordo inizia, i fagioli di chi paga vengono **custoditi al sicuro**. Nessuno può spendere i fagioli vincolati. Quando il lavoro è concluso, chi paga li sblocca e l'altra persona viene pagata. In alcuni punti le schermate chiamano i fagioli "crediti": hanno lo stesso significato.
+Quando un accordo inizia, i fagioli di chi paga vengono **trattenuti in garanzia**: nessuno può spendere questi fagioli finché l'accordo non finisce. Quando il lavoro è concluso, chi paga li sblocca e l'altra persona viene pagata.
 
 La maggior parte dei post con prezzo a settimana o al mese crea invece un **accordo ricorrente**. Non vincola nulla: ogni settimana o mese viene pagato quando inizia. Questa pagina riguarda gli altri accordi. Per un accordo ricorrente, e per sapere quali post ne creano uno, vedi "Accordi ricorrenti".
 
@@ -28,21 +28,21 @@ Puoi pagare con i fagioli che hai anche prima di aver condiviso un'Offerta. Se p
 ## Aiutare con la Richiesta di qualcuno
 
 - Apri la Richiesta e tocca **Posso farlo io**. Sotto, l'app dice in una frase quanto riceveresti e cosa succede dopo, per esempio: **Lo faresti per 40 fagioli. Sam accetta, tu lo fai, Sam conferma e i fagioli sono tuoi.** Una Richiesta senza nulla da pagare dice invece **Lo faresti gratis**. Se il prezzo è a ore o a giorni, indica prima quanti, e l'importo segue. Poi tocca **Conferma**. Una Richiesta con prezzo a settimana o al mese non chiede altro: è un accordo ricorrente, e chi l'ha pubblicata sceglie quanto dura. Vedi "Accordi ricorrenti".
-- La tua richiesta mostra la commissione di mercato: **Hai richiesto di guadagnare 20 crediti (19,70 netti dopo la commissione dell'1,5%)**. La commissione va ai Beni comuni della tua comunità, e viene detratta quando ricevi il pagamento.
+- La tua richiesta mostra la commissione di mercato e quanto ricevi, ad esempio **Hai chiesto 20 fagioli. Dopo la tariffa di mercato del 1,5% ricevi 19,70 fagioli.** Una versione più vecchia dell'app per telefono dice la stessa cosa con parole più lunghe. La commissione va ai Beni comuni della tua comunità, e viene detratta quando ricevi il pagamento.
 - La persona che l'ha pubblicata decide. Fino ad allora puoi toccare **Ritira richiesta**. Se non risponde entro 7 giorni, la richiesta scade automaticamente ed entrambi venite avvisati.
-- Vedrà la tua richiesta sotto **Richieste di adempimento**, e potrà inviarti un **Messaggio**, fare clic su **Rifiuta** o su **Approva e impegna**.
+- Vedrà la tua richiesta sotto **Richieste di adempimento**, e potrà inviarti un **Messaggio**, fare clic su **Rifiuta** o su **Approva e trattiene in garanzia** (**Approva** quando non c'è nulla da pagare; una versione più vecchia dell'app per telefono dice **Approva e impegna**).
 - Quando approva, i suoi fagioli vengono vincolati. A meno che il post non sia Ripetibile, chiunque altro si sia offerto vedrà la propria richiesta contrassegnata come rifiutata.
 
-Nell'app web, **Ritira richiesta** è **Annulla offerta** e **Approva e impegna** è **Approva e vincola**. Chi ha pubblicato la Richiesta può solo selezionare **Rifiuta** o approvare: lì una richiesta non ha il pulsante **Messaggio**.
+Nell'app web, **Ritira richiesta** è **Annulla offerta**. Chi ha pubblicato la Richiesta può solo selezionare **Rifiuta** o approvare: lì una richiesta non ha il pulsante **Messaggio**.
 
 ## Mentre i fagioli sono vincolati
 
 Un accordo ricorrente non vincola nulla, quindi niente di tutto questo vale per esso: non ha **Sblocca fagioli** né un pulsante per annullare un vincolo. Vedi "Accordi ricorrenti".
 
-Entrambi vedete un pulsante **Messaggio** per parlare, e **Annulla vincolo di garanzia** per annullare l'accordo. Nell'app web, il pulsante per annullare è **Annulla vincolo**.
+Entrambi vedete un pulsante **Messaggio** per parlare, e **Annulla accordo** per annullarlo (una versione più vecchia dell'app per telefono dice **Annulla vincolo di garanzia**).
 
 - Esegui il lavoro o consegna l'oggetto.
-- Chi paga tocca **Sblocca fagioli**, poi di nuovo **Sblocca fagioli** per confermare. Per il lavoro a tariffa oraria inserisce prima le ore effettivamente lavorate. Se sono state di meno, il resto torna a chi paga. Se sono state di più, la differenza viene prelevata dal suo conto. Ogni ora viene pagata alla tariffa concordata per l'accordo. Prima della conferma, l'app dice quanti fagioli verranno trasferiti e a chi, per esempio **Trasferimento di 100 fagioli a Kofi**.
+- Chi paga tocca **Sblocca fagioli**, poi di nuovo **Sblocca fagioli** per confermare. Per il lavoro a tariffa oraria inserisce prima le ore effettivamente lavorate. Se sono state di meno, il resto torna a chi paga. Se sono state di più, la differenza viene prelevata dal suo conto. Ogni ora viene pagata alla tariffa concordata per l'accordo. Prima della conferma, l'app dice quanti fagioli andranno e a chi, per esempio **Sblocco di 100 fagioli per Kofi** (una versione più vecchia dell'app per telefono dice **Trasferimento**).
 - Il venditore viene pagato immediatamente, meno la commissione di mercato dell'1,5%, che va ai Beni comuni della tua comunità.
 
 Solo la persona che paga può sbloccare i fagioli. Non ci sono limiti di tempo: i fagioli rimangono vincolati finché non vengono sbloccati o l'accordo non viene annullato. Dopo una settimana, e ogni settimana successiva, chi paga riceve un promemoria.

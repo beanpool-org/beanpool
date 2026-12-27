@@ -3,12 +3,12 @@ slug: a-deal-step-by-step
 title: Deal Schritt für Schritt
 summary: Von der Anfrage bis zur Zahlung, für Angebote und Gesuche, und wie man eine Bewertung abgibt.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 2a2ee310136167e2
+source-hash: 7d6e738b9935bcd6
 ---
 
 ## Das Prinzip
 
-Wenn ein Deal beginnt, werden die Bohnen der zahlenden Person **treuhänderisch verwahrt**. Niemand kann verwahrte Bohnen ausgeben. Sobald die Aufgabe erledigt ist, gibt die zahlende Person sie frei und die andere Person wird bezahlt. Die Bildschirme nennen die Bohnen an einigen Stellen „Credits“; sie bedeuten dasselbe.
+Wenn ein Deal beginnt, werden die Bohnen der zahlenden Person **treuhänderisch verwahrt**: Niemand kann diese Bohnen ausgeben, bis der Deal endet. Sobald die Aufgabe erledigt ist, gibt die zahlende Person sie frei und die andere Person wird bezahlt.
 
 Die meisten Beiträge mit einem Preis pro Woche oder pro Monat werden stattdessen zu einer **Dauervereinbarung**. Sie verwahrt nichts: Jede Woche bzw. jeder Monat wird zu Beginn bezahlt. Diese Seite handelt von den anderen Deals. Zu Dauervereinbarungen und welche Beiträge eine ergeben, siehe „Dauervereinbarungen“.
 
@@ -28,21 +28,21 @@ Mit den Bohnen, die du hältst, kannst du zahlen, bevor du ein Angebot geteilt h
 ## Bei einem Gesuch helfen
 
 - Öffne das Gesuch und tippe auf **Das kann ich**. Darunter sagt die App in einem Satz, was du bekommen würdest und was als Nächstes passiert, etwa: **Du würdest es für 40 Bohnen machen. Sam stimmt zu, du machst es, Sam bestätigt, und die Bohnen gehören dir.** Bei einem Gesuch ohne Bezahlung steht stattdessen **Du würdest es kostenlos machen**. Hat es einen Preis pro Stunde oder Tag, gib zuerst an, wie viele, und der Betrag folgt. Tippe dann auf **Bestätigen**. Ein Gesuch mit einem Preis pro Woche oder Monat fragt nichts weiter: Es ist eine Dauervereinbarung, und die Person, die es eingestellt hat, wählt, wie lange sie läuft. Siehe „Dauervereinbarungen“.
-- Deine Anfrage zeigt die Marktgebühr: **Du hast angefragt, 20 Guthaben (19,70 netto nach 1,5 % Transaktionsgebühr) für die Erfüllung dieses Gesuchs zu erhalten.** Die Gebühr geht an das Gemeingut deiner Community und wird abgezogen, wenn du bezahlt wirst.
+- Deine Anfrage zeigt die Marktgebühr und was du bekommst, zum Beispiel **Du hast um 20 Bohnen gebeten. Nach der Marktgebühr von 1,5 % erhältst du 19,70 Bohnen.** Eine ältere Telefon-App sagt dasselbe mit mehr Worten. Die Gebühr geht an das Gemeingut deiner Community und wird abgezogen, wenn du bezahlt wirst.
 - Die Person, die das Gesuch eingestellt hat, entscheidet. Bis dahin kannst du auf **Anfrage zurückziehen** tippen. Wenn sie innerhalb von 7 Tagen nicht antwortet, endet die Anfrage automatisch und ihr werdet beide benachrichtigt.
-- Sie sieht deine Anfrage unter **Erfüllungsanfragen** und kann dir eine **Nachricht** schreiben, die Anfrage **Ablehnen** oder **Genehmigen & Festlegen** wählen.
+- Sie sieht deine Anfrage unter **Erfüllungsanfragen** und kann dir eine **Nachricht** schreiben, die Anfrage **Ablehnen** oder **Bestätigen und treuhänderisch verwahren** wählen (**Genehmigen**, wenn nichts zu zahlen ist; eine ältere Telefon-App sagt **Genehmigen & Festlegen**).
 - Bei der Annahme werden ihre Bohnen verwahrt. Sofern der Beitrag nicht als „Wiederholbar“ markiert ist, wird die Anfrage aller anderen, die Hilfe angeboten haben, als abgelehnt markiert.
 
-In der Web-App heißt **Anfrage zurückziehen** **Angebot zurückziehen** und **Genehmigen & Festlegen** heißt **Annehmen & treuhänderisch verwahren**. Die Person, die das Gesuch eingestellt hat, kann dort nur **Ablehnen** oder annehmen: Eine Anfrage hat dort keine **Nachricht**-Schaltfläche.
+In der Web-App heißt **Anfrage zurückziehen** **Angebot zurückziehen**. Die Person, die das Gesuch eingestellt hat, kann dort nur **Ablehnen** oder annehmen: Eine Anfrage hat dort keine **Nachricht**-Schaltfläche.
 
 ## Während die Bohnen verwahrt werden
 
 Eine Dauervereinbarung verwahrt nichts, daher gilt nichts davon für sie: Sie hat kein **Bohnen freigeben** und keine Schaltfläche, um eine Verwahrung abzusagen. Siehe „Dauervereinbarungen“.
 
-Ihr beide seht eine Schaltfläche **Nachricht** zum Reden sowie **Treuhand-Halten abbrechen**, um den Deal abzusagen. In der Web-App heißt die Schaltfläche zum Absagen **Einbehalt aufheben**.
+Ihr beide seht eine Schaltfläche **Nachricht** zum Reden sowie **Deal abbrechen**, um den Deal abzusagen (eine ältere Telefon-App sagt **Treuhand-Halten abbrechen**).
 
 - Erledigt die Arbeit oder übergebt den Gegenstand.
-- Die zahlende Person tippt auf **Bohnen freigeben** und zur Bestätigung erneut auf **Bohnen freigeben**. Bei stundenbasierter Arbeit trägt sie zuerst die tatsächlich geleisteten Stunden ein. Waren es weniger, geht der Rest an sie zurück. Waren es mehr, wird der Mehrbetrag von ihr eingezogen. Jede Stunde wird zu dem Satz bezahlt, zu dem der Deal vereinbart wurde. Vor der Bestätigung sagt die App, wie viele Bohnen an wen gehen, etwa **Übertrage 100 Bohnen an Kofi**.
+- Die zahlende Person tippt auf **Bohnen freigeben** und zur Bestätigung erneut auf **Bohnen freigeben**. Bei stundenbasierter Arbeit trägt sie zuerst die tatsächlich geleisteten Stunden ein. Waren es weniger, geht der Rest an sie zurück. Waren es mehr, wird der Mehrbetrag von ihr eingezogen. Jede Stunde wird zu dem Satz bezahlt, zu dem der Deal vereinbart wurde. Vor der Bestätigung sagt die App, wie viele Bohnen an wen gehen, etwa **100 Bohnen werden an Kofi freigegeben** (eine ältere Telefon-App sagt **Übertrage**).
 - Der Verkäufer wird sofort bezahlt, abzüglich der Marktgebühr von 1,5 %, die an das Gemeingut deiner Community geht.
 
 Nur die zahlende Person kann die Bohnen freigeben. Es gibt keine zeitliche Begrenzung: Bohnen bleiben verwahrt, bis sie freigegeben werden oder der Deal abgebrochen wird. Nach einer Woche und danach jede weitere Woche erhält die zahlende Person eine Erinnerung.

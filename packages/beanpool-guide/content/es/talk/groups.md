@@ -4,7 +4,7 @@ title: Grupos
 summary: Tus grupos y sus chats, conversar en ellos, crear un grupo, invitar personas, unirse con invitación y las votaciones propias del grupo.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Tus grupos y sus chats. Crea un grupo, invita a personas o abre uno para conversar y votar juntos.
-source-hash: 93d0257be9c09b36
+source-hash: 7ca23cbb2b8388ba
 ---
 
 ## Qué es un grupo
@@ -73,14 +73,15 @@ En la aplicación web tus chats de grupo están en **Chat**, marcados con 👥. 
 
 ## Hablar en el chat de un grupo
 
-El chat de un grupo funciona exactamente como un chat con una persona. Toca un mensaje y aparecerán pequeños botones redondos junto a él:
+El chat de un grupo funciona exactamente como un chat con una persona. En el teléfono, toca un mensaje, o mantenlo pulsado, y se abre un menú desde abajo (en la app web las palabras están debajo de cada mensaje):
 
 - **Responder** lo cita encima de lo que escribas a continuación. Toca la cita para saltar a lo que responde.
-- **Reaccionar** abre siete emojis. Uno para cada quien; tócalo de nuevo para quitarlo. Las reacciones se muestran como una insignia debajo del mensaje.
+- **Reaccionar**: en el teléfono, los siete emojis de la parte superior del menú. Uno para cada quien; tócalo de nuevo para quitarlo. Las reacciones se muestran como una insignia debajo del mensaje.
+- **Copiar** copia las palabras del mensaje al portapapeles.
 - **Editar**, en tus propios mensajes, durante 15 minutos. El mensaje muestra entonces **editado**. Las fotos no se pueden editar.
 - **Eliminar**, en tus propios mensajes, en cualquier momento. Pregunta **¿Eliminar para todos?** una vez, y el mensaje pasa a decir **Este mensaje fue eliminado** para todos en el grupo.
 - **Quitar**, para los coordinadores, en el mensaje de cualquier otra persona. Pregunta una vez, y el mensaje pasa a decir **Eliminado por un coordinador**. Tu propio mensaje es un **Eliminar**, no un **Quitar**.
-- **Denunciar** (una bandera), en el mensaje de cualquier otra persona. Elige un motivo, agrega unas palabras si quieres y toca **Enviar reporte**. Los moderadores de tu comunidad reciben ese único mensaje, con su foto si la tiene, y quién lo envió, y nada más del chat. Consulta «Reportar un problema».
+- **Reportar**, en el mensaje de cualquier otra persona. Elige un motivo, agrega unas palabras si quieres y toca **Enviar reporte**. Los moderadores de tu comunidad reciben ese único mensaje, con su foto si la tiene, y quién lo envió, y nada más del chat. Consulta «Reportar un problema».
 
 Dos o más mensajes seguidos que sus autores eliminaron se muestran como una sola línea, como **Se eliminaron 3 mensajes**. Dos o más que un coordinador quitó se muestran como **3 mensajes eliminados por un coordinador**.
 

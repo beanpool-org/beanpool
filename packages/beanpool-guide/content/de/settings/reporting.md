@@ -3,16 +3,17 @@ slug: reporting
 title: Ein Problem melden
 summary: Den Moderatoren deiner Community einen Beitrag, ein Event, einen Puls-Beitrag, ein Projekt, einen Betrieb, eine Nachricht in einem Chat oder einen Beitrag im Forum melden.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 77e1731812e4509a
+source-hash: 6a5efc2c890b213f
 ---
 
 ## Was du melden kannst
 
+- **Eine Person:** Öffne ihr Profil, tippe auf **⋯** (**Weitere Optionen**), dann auf **Melden** und ihren Namen. Hake **Also block** an, wenn du das auch willst. Eine ältere Telefon-App hat keine solche Meldung: Dort sendet das Blockieren eine. Siehe „Jemanden blockieren“.
 - **Ein Beitrag im Markt:** Öffne ihn und tippe auf **Beitrag melden** (in der Web-App **Melden**).
 - **Eine Veranstaltung:** Öffne sie und tippe auf **Veranstaltung melden**.
 - **Ein Puls-Beitrag:** Tippe auf die Flagge darauf.
 - **Ein Projekt oder ein Betrieb:** Öffne das Element und tippe ganz unten auf **Projekt melden** oder **Betrieb melden**.
-- **Eine Nachricht in einem Chat:** Tippe auf dem Smartphone in einem Gruppenchat oder einem Chat mit einer Person auf die Nachricht und dann auf die Flagge (**Nachricht melden**). In der Web-App tippe darunter auf **Melden**. Du kannst die Nachricht jeder Person melden, nur nicht deine eigene.
+- **Eine Nachricht in einem Chat:** Tippe auf dem Smartphone in einem Gruppenchat oder einem Chat mit einer Person auf die Nachricht und dann im Menü, das sich öffnet, auf **Melden**. In der Web-App tippe darunter auf **Melden**. Du kannst die Nachricht jeder Person melden, nur nicht deine eigene.
 - **Ein Beitrag im Forum:** Tippe darauf auf **⋯** und dann auf **Melden**. Siehe „Das Forum“.
 - **Eine Nachrichtenanfrage:** Tippe bei der Anfrage auf **Melden**. Damit blockierst du auch die Person, die sie gesendet hat. Hat die Person die Nachricht gelöscht oder nimmt deine Community die Nachricht nicht an, geht deine Meldung über die Person ohne den Wortlaut der Nachricht ein. Die Person bleibt trotzdem blockiert.
 
@@ -30,9 +31,7 @@ Ein Chat mit einer Person ist ebenfalls Ende-zu-Ende-verschlüsselt, hat aber ke
 
 Eine Sprachnachricht wird wie jede andere Nachricht gemeldet. Die Moderatoren deiner Community können eine gemeldete Sprachnachricht in den Einstellungen noch nicht abspielen: Sie sehen, dass sie gemeldet wurde, wer sie gesendet hat und deinen Grund. Siehe „Sprachnachrichten“.
 
-Um in der Telefon-App eine Person statt einer Nachricht zu melden, blockiere sie: Das Blockieren sendet ebenfalls eine Meldung an die Moderatoren deiner Community. Siehe „Jemanden blockieren“.
-
-In der Web-App hat ein Chat mit einer Person oben einen Melde-Button: eine Flagge mit dem Wort **Melden** auf einem breiten Bildschirm. Das Profil eines Mitglieds in der Web-App hat ebenfalls einen: die Flagge oben oder **Mitglied melden** weiter unten. Beide verwenden dieselben Gründe.
+In der Web-App hat ein Chat mit einer Person oben einen Melde-Button: eine Flagge mit dem Wort **Melden** auf einem breiten Bildschirm. Das Profil eines Mitglieds hat **Melden** unter **⋯**, genau wie auf dem Smartphone. Beide verwenden dieselben Gründe.
 
 ## Was als Nächstes passiert
 

@@ -3,7 +3,7 @@ slug: faq
 title: Câu hỏi
 summary: Câu trả lời ngắn gọn cho những câu hỏi thành viên thường thắc mắc nhất.
 related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
-source-hash: 6a368d5a9317d6a0
+source-hash: 7b234582d6adc1f1
 ---
 
 ## Ai vận hành cộng đồng của tôi?
@@ -12,7 +12,7 @@ Cộng đồng của bạn tự vận hành chính nó. Máy chủ của cộng 
 
 ## Nợ có bị tính lãi suất không?
 
-Không. Số dư dưới mức 0 không tốn bất kỳ chi phí nào. Chỉ số Đậu bạn nắm giữ trên mức 200 mới phải trả một khoản phí lưu thông nhỏ.
+Không. Số dư dưới mức 0 không tốn bất kỳ chi phí nào. Chỉ số Đậu bạn nắm giữ trên mức 200 mới phải trả một khoản phí hằng tháng nhỏ.
 
 ## Tôi có thể mua hoặc bán Đậu bằng tiền không?
 
@@ -82,4 +82,4 @@ Bạn có thể xóa tài khoản của mình trong Cài đặt. Trước tiên 
 
 ## Có điều gì đó không đúng hoặc có thể làm tốt hơn. Tôi nên phản ánh với ai?
 
-Đối với các vấn đề với một người hoặc một giao dịch, hãy trao đổi với các quản trị viên của cộng đồng bạn. Để báo cáo một bài đăng, một sự kiện hoặc một bài viết trên Nhịp đập, hãy nhấn vào biểu tượng lá cờ **🚩 Báo cáo** của nó (trên điện thoại, nút của bài đăng ghi **Báo cáo bài đăng**). Trong đoạn chat của một nhóm, nhấn vào một tin nhắn rồi nhấn lá cờ để báo cáo tin nhắn đó (trong ứng dụng web, là nút **Báo cáo** bên dưới tin nhắn). Trong ứng dụng web, đoạn chat riêng với một người cũng có nút **Báo cáo**. Các quản trị viên của cộng đồng bạn sẽ được thông báo. Hãy chọn **An toàn cho trẻ em** nếu một đứa trẻ có thể gặp nguy hiểm. Xem "Báo cáo vấn đề". Đối với các ý tưởng đóng góp về chính ứng dụng, hãy truy cập beanpool.org.
+Đối với các vấn đề với một người hoặc một giao dịch, hãy trao đổi với các quản trị viên của cộng đồng bạn. Để báo cáo một bài đăng, một sự kiện hoặc một bài viết trên Nhịp đập, hãy nhấn vào biểu tượng lá cờ **🚩 Báo cáo** của nó (trên điện thoại, nút của bài đăng ghi **Báo cáo bài đăng**). Trong đoạn chat của một nhóm, nhấn vào một tin nhắn rồi nhấn **Báo cáo** để báo cáo tin nhắn đó (trong ứng dụng web, là nút **Báo cáo** bên dưới tin nhắn). Trong ứng dụng web, đoạn chat riêng với một người cũng có nút **Báo cáo**. Các quản trị viên của cộng đồng bạn sẽ được thông báo. Hãy chọn **An toàn cho trẻ em** nếu một đứa trẻ có thể gặp nguy hiểm. Xem "Báo cáo vấn đề". Đối với các ý tưởng đóng góp về chính ứng dụng, hãy truy cập beanpool.org.

@@ -1,9 +1,9 @@
 ---
 slug: circulation-fee
-title: Ada ya mzunguko
+title: Ada ya kila mwezi
 summary: Ada ndogo ya kila mwezi kwa salio kubwa, ili maharagwe yaendelee kuzunguka. 200 ya kwanza ni bure.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: d9172352db88cb24
+source-hash: c0eaa0469df116ef
 ---
 
 ## Kwa nini
@@ -32,6 +32,8 @@ Ada hiyo hujikusanya siku baada ya siku na hukatwa kidogo kidogo kwa wakati, wak
 
 Kwenye **Leja**, kadi iliyo juu inaweka alama ya **+200** kwenye upau wake: **ada inaanza**. Ukishikilia zaidi ya 200, **Mkoba** inasema hivyo chini ya vichupo, kwa mfano "Maharagwe 400 yako yako juu ya 200. Ada ndogo ya kila mwezi kwayo huenda kwa Mali za Pamoja: takriban 4.50 mwezi huu." Gusa kadi kwa ajili ya **Maharagwe yako na kikomo chako cha mkopo**: sehemu yake **Ada mbili** inatoa kila kiwango.
 
-Kwenye **Mkoba**, kisanduku cha **Ada ya kila mwezi** kinaonyesha takriban utakacholipa mwezi huu. Huonekana tu unaposhikilia maharagwe. Zaidi ya maharagwe 1,000 hugeuka kaharabu na kupendekeza utumie baadhi. Kwenye simu unaweza kukigusa ili kufungua **Mzunguko wa Mfumo**, inayoeleza ada.
+Kwenye **Mkoba**, kisanduku cha **Ada ya kila mwezi** kinaonyesha takriban utakacholipa mwezi huu. Huonekana tu unaposhikilia maharagwe. Zaidi ya maharagwe 1,000 hugeuka kaharabu na kupendekeza utumie baadhi. Kwenye simu unaweza kukigusa ili kusoma zaidi kuhusu ada.
+
+Ikiwa msimamizi amegandisha kikomo chako cha mkopo, hakuna upau wala kadi ya kugusa, na **Mkoba** hauonyeshi sentensi hizo chini ya vichupo. Kisanduku cha **Ada ya kila mwezi** bado kinaonyesha takriban utakacholipa.
 
 Hali ya Likizo haisimamishi ada hiyo.

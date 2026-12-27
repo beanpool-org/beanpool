@@ -4,7 +4,7 @@ title: Tham gia BeanPool
 summary: Hai cách tham gia: cộng đồng qua lời mời từ thành viên, hoặc cộng đồng toàn cầu khi mở, bằng 12 từ bí mật hoặc đăng nhập. Xin gia nhập và mời người khác.
 related: home, finding-a-community, your-12-words, your-profile, communities, how-it-works, web-app, bills
 help: Tham gia cộng đồng qua lời mời từ thành viên, hoặc cộng đồng toàn cầu với 12 từ bí mật hay một lần đăng nhập.
-source-hash: 41d024c04829895d
+source-hash: 1c74bd7fffec2f71
 ---
 
 ## Hai cách tham gia
@@ -108,7 +108,7 @@ Bất kỳ thành viên nào cũng có thể mời mọi người, trừ khi c�
 - Nếu muốn, bạn có thể ghi lời mời này dành cho ai, chỉ để tiện theo dõi cho riêng bạn.
 - Nhấn **✨ Tạo vé**. Khi không có kết nối mạng, nút này sẽ ghi **✨ Tạo vé ngoại tuyến**, và cách đó cũng hoạt động.
 - Cho họ xem mã QR, hoặc nhấn **Chia sẻ lời mời** để gửi liên kết và mã.
-- Trong ứng dụng web, mở **Mọi người**, sau đó mở **Lời mời**, và nhấn **Tạo lời mời mới**. Sau đó chọn **Sao chép** hoặc **Chia sẻ**.
+- Trong ứng dụng web, mở **Chat**, rồi **Mọi người**, rồi **Lời mời**, và nhấn **Tạo lời mời mới**. Sau đó chọn **Sao chép** hoặc **Chia sẻ**.
 - Những lời mời chưa có ai sử dụng được liệt kê dưới mục **Đang chờ**, mỗi lời mời đều có nút **Chia sẻ** để gửi lại.
 - Bạn có thể tạo 20 lời mời mỗi ngày, và giữ 50 lời mời chưa có ai sử dụng. Đối với chủ sở hữu hoặc quản trị viên, cả hai con số này được thay bằng **Owner and admin limit** của các chủ sở hữu (100 trừ khi chủ sở hữu thay đổi). Lời mời không ai sử dụng sẽ bị xóa sau 30 ngày, và rời khỏi mục **Đang chờ**.
 

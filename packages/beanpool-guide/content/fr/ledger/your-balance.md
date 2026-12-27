@@ -4,7 +4,7 @@ title: Votre solde et historique
 summary: Combien de haricots vous avez, ce qui est retenu, chaque échange et don, et qui peut voir votre solde.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: Vos haricots : ce que vous possédez, ce qui est retenu lors d'un accord, et chaque échange ou don. Tout le monde commence à zéro.
-source-hash: 37384dacdaea39e0
+source-hash: 5d526b4d7dedf8d5
 ---
 
 ## L'ouvrir
@@ -20,7 +20,7 @@ Le Registre s'ouvre sur **Portefeuille**. Son second onglet est **Niveaux** (vot
 - **Les Communs :** la réserve partagée de votre communauté.
 - **Ligne de crédit :** jusqu'où vous pouvez descendre sous zéro, sous forme de chiffre : 500 signifie que vous pouvez descendre jusqu'à −500. Il est aussi indiqué à peu près combien d'aide cela représente, à 40 haricots de l'heure. Voir « Votre ligne de crédit ».
 - La part de vos haricots retenue dans des accords en cours, lorsqu'il y en a. Touchez-la pour ouvrir **Vos accords** sur **En cours**, où se trouvent ces accords. Sur le web, il s'agit de l'encadré **Retenu en fiducie**.
-- **Frais mensuels :** apparaît dès que vous détenez des haricots. Voir « Frais de circulation ».
+- **Frais mensuels :** apparaît dès que vous détenez des haricots. Voir « Frais mensuels ».
 - **Engagements de projets :** les haricots engagés sur des projets, le cas échéant.
 - **Envoyer des haricots :** envoyer un don. Voir « Envoyer un don ».
 

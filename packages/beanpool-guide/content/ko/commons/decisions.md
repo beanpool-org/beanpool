@@ -3,7 +3,7 @@ slug: decisions
 title: 의사결정 투표
 summary: 진행 중인 의사결정을 찾고, 투표하고, 투표를 변경하고, 결과를 확인하세요.
 related: proposing-a-decision, rules, polls, commons-fund, the-top-bar, beans-and-the-global-community
-source-hash: 452e31ef4dab0c7b
+source-hash: ef17e7029ef2c6b4
 ---
 
 ## 위치

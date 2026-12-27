@@ -4,12 +4,12 @@ title: Watu na marafiki
 summary: Tafuta wanachama wa jumuiya yako, ongeza marafiki, na, ukitoa mkopo, ona vikomo vya mkopo vya watu na umdhamini mtu.
 related: messages, your-profile, joining, blocking, credit-line, credit-risk, what-the-admins-can-see
 help: Wanachama wa jumuiya yako na marafiki zako. Gusa mtu kuona wasifu wake, au gusa 💬 karibu na mwanachama kumtumia ujumbe.
-source-hash: 900b58b2585806ae
+source-hash: 04ef15bab79d0f23
 ---
 
 ## Kutafuta watu
 
-Gusa **Gumzo**, kisha **Watu**. Kwenye programu ya wavuti, gusa **Watu** katika safu mlalo ya vichupo. Kuna vitufe vitatu:
+Gusa **Gumzo**, kisha **Watu**. Vivyo hivyo kwenye simu na kwenye programu ya wavuti. Kwenye skrini pana programu ya wavuti pia ina **Watu** kwenye menyu ya pembeni. Kuna vitufe vitatu:
 
 - **Marafiki:** watu uliowaongeza.
 - **Jumuiya:** kila mwanachama. Tafuta kwa jina. Kwenye simu, panga kwa **Wapya zaidi**, **Jina**, **Marafiki**, **Wanaoaminika** au **Wanaoshiriki**. Kwenye jumuiya ya kimataifa huonyesha wanachama walio karibu zaidi na eneo lako: andika angalau herufi 2 za jina ili kumpata mtu mwingine yeyote.

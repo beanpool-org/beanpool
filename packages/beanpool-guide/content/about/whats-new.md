@@ -135,7 +135,7 @@ Some of these changes live on your community's server. You get them when your co
 - **Who may vote.** Only members who joined before a Decision opened can vote on it.
 - **Turnout.** Turnout now counts members who did something in the app in the last 30 days.
 - **Emergency suspension.** When an admin suspends someone, a 7-day vote opens at once: "Keep this suspension?". If it does not pass, the suspension lifts by itself. On the global community there is no vote: the suspension lasts 7 days and then lifts by itself, or sooner if an admin lifts it.
-- **Voice credits.** The voice credits shown for votes on Commons beans are the ones that count. You get them in full on every such vote.
+- **Voice credits.** The voice credits shown for votes on Commons Beans are the ones that count. You get them in full on every such vote.
 - **Fewer kinds of Decision.** Decisions can no longer change trust badges. The old "voting rounds" are gone.
 
 ### Enterprises

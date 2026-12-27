@@ -1,9 +1,9 @@
 ---
 slug: circulation-fee
-title: Phí lưu thông
+title: Phí hằng tháng
 summary: Khoản phí nhỏ hàng tháng cho số dư lớn để đậu luôn được luân chuyển. 200 đậu đầu tiên miễn phí.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: d9172352db88cb24
+source-hash: c0eaa0469df116ef
 ---
 
 ## Lý do
@@ -32,6 +32,8 @@ Phí được tích lũy theo từng ngày và được trừ dần từng chút
 
 Trên **Sổ cái**, thẻ ở đầu trang đánh dấu **+200** trên thanh của nó: **bắt đầu tính phí**. Khi bạn giữ hơn 200, **Ví** sẽ cho bạn biết bên dưới các tab, ví dụ "400 đậu của bạn vượt quá 200. Một khoản phí hằng tháng nhỏ trên số đó chuyển vào Quỹ Commons: khoảng 4,50 trong tháng này." Nhấn vào thẻ để xem **Đậu và hạn mức tín dụng của bạn**: phần **Hai loại phí** nêu mọi mức phí.
 
-Trong **Ví**, ô **Phí hằng tháng** cho biết tháng này bạn sẽ trả khoảng bao nhiêu. Ô chỉ hiện khi bạn đang giữ đậu. Trên 1.000 đậu, ô chuyển màu hổ phách và gợi ý bạn chi bớt. Trên điện thoại, bạn có thể chạm vào đó để mở **Lưu thông hệ thống**, phần giải thích khoản phí.
+Trong **Ví**, ô **Phí hằng tháng** cho biết tháng này bạn sẽ trả khoảng bao nhiêu. Ô chỉ hiện khi bạn đang giữ đậu. Trên 1.000 đậu, ô chuyển màu hổ phách và gợi ý bạn chi bớt. Trên điện thoại, bạn có thể chạm vào đó để đọc thêm về khoản phí.
+
+Nếu quản trị viên đã đóng băng hạn mức tín dụng của bạn, sẽ không có thanh và không có thẻ để nhấn, và **Ví** không hiển thị các câu đó bên dưới các tab. Ô **Phí hằng tháng** vẫn cho biết bạn sẽ trả khoảng bao nhiêu.
 
 Chế độ nghỉ lễ không tạm dừng khoản phí này.

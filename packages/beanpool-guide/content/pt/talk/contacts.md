@@ -4,7 +4,7 @@ title: Seus contatos privados
 summary: Uma lista de contatos que só você pode abrir, em qualquer celular ou navegador e em todas as comunidades de que você faz parte. Como trazer pessoas, convidá-las e o que o servidor da sua comunidade pode e não pode ver.
 related: messages, people, blocking, privacy, recovery, leaving-or-deleting
 help: Seus contatos privados. Só você pode abrir a lista. Traga pessoas do seu celular ou de um arquivo de contatos, adicione alguém à mão ou convide.
-source-hash: 15d39b6f9561da20
+source-hash: 67becbdadf5f8512
 ---
 
 ## O que é
@@ -18,7 +18,7 @@ Não é o mesmo que Amigos. Uma pessoa amiga pertence a uma comunidade e vê que
 Toque em **Bate-papo**.
 
 - **No celular:** toque no botão de pessoas ao lado do lápis, na linha com a caixa de busca. Até você usá-lo ou fechá-lo, uma linha abaixo dessa linha diz **Traga seus contatos com você.**, com **Importar contatos** e ⓘ.
-- **No app web:** toque em **👥 Importar contatos** ao lado de **✉️ Nova mensagem direta**. Ele passa a dizer **👥 Contatos** quando você já tem alguém na sua lista. O ⓘ ao lado dele explica como a lista é guardada.
+- **No app web:** toque no botão de pessoas ao lado do lápis, na linha com a caixa de busca. Ele é **Importar contatos** até você ter alguém na sua lista, e depois **Contatos**. O ⓘ nessa página explica como a lista é guardada.
 
 A primeira linha de **Nova mensagem**, nos dois apps, também a abre.
 

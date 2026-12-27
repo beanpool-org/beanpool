@@ -3,7 +3,7 @@ slug: selling-more-than-one
 title: Vendre plusieurs exemplaires
 summary: Fixez le prix d’une Offre à l’unité, dites combien vous en avez et ajoutez un prix pour le tout. Comment un acheteur choisit une quantité, et comment le compte évolue quand des accords commencent, se terminent ou sont annulés.
 related: posting, a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, browsing-the-market
-source-hash: 4f612d292f73d833
+source-hash: 7ad57eae8ab458dd
 ---
 
 ## Quand l'utiliser
@@ -40,7 +40,7 @@ Le reste du formulaire est comme pour toute Offre : au moins une photo, des éti
 
 ## Ce que voient les acheteurs
 
-Sur une carte, la ligne indique **300 haricots l'unité · 20 dispo · ou le tout pour 5 500**. Sur une petite carte, le prix se place en bout de ligne sous la forme **300 🫘 l'unité**, avec **20 dispo · ou le tout pour 5 500 🫘** sous le titre, et une vignette affiche **20 DISPO**. Une Offre gratuite affiche **Gratuit** avec **20 dispo** en dessous. Sur la publication elle-même, l'encadré du prix montre le prix pour un, combien il en reste, et **ou les 20 pour 5 500 haricots**.
+Sur une carte, la ligne indique **300 haricots l'unité · 20 dispo · ou le tout pour 5 500**. Sur une petite carte, le prix se place en bout de ligne sous la forme **300 haricots l'unité**, avec **20 dispo · ou le tout pour 5 500 haricots** sous le titre (une ancienne application mobile dessine un haricot à la place du mot), et une vignette affiche **20 DISPO**. Une Offre gratuite affiche **Gratuit** avec **20 dispo** en dessous. Sur la publication elle-même, l'encadré du prix montre le prix pour un, combien il en reste, et **ou les 20 pour 5 500 haricots**.
 
 Le prix pour le tout vaut pour exactement ce nombre. Il ne s'affiche que tant que tous les exemplaires sont encore là :
 

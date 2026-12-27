@@ -3,7 +3,7 @@ slug: finding-a-community
 title: Trovare una comunità vicina
 summary: Dalla comunità globale, trova una comunità vicina e chiedi di entrare, ricevi una notifica quando ne apre una, oppure creane una tu.
 related: joining, home, communities, beans-and-the-global-community, near-you, recovery
-source-hash: 6078ea7696e69fac
+source-hash: 4e6fd6968c6d9a2d
 ---
 
 ## Perché una comunità locale
@@ -129,7 +129,7 @@ Quando una comunità presente nell'elenco nasce entro circa 25 km, chiunque sia 
 
 Le persone possono chiedere di entrare nella tua comunità dalla comunità globale, o dalla prima schermata dell'app per telefono con l'indirizzo della tua comunità. Quando qualcuno chiede, proprietari e amministratori ricevono una notifica (**Qualcuno ha chiesto di unirsi alla tua comunità.**) e un conteggio nella **Home** sotto **Richiede il tuo intervento** (**2 persone hanno chiesto di unirsi**). In una comunità in cui qualsiasi membro può invitare, ricevono la notifica anche i membri che hanno attivato **Richieste di adesione** in **Preferenze di notifica**, e se nessuno risponde entro 3 giorni, il conteggio viene mostrato a ogni membro nella **Home**, così qualcuno può dare il benvenuto.
 
-La notifica apre l'app per telefono. Toccando la riga si apre **Persone**, poi **Inviti**, in qualunque app tu stia usando. Per andarci da te, tocca **Chat**, poi **Persone**, poi **Inviti** nell'app per telefono, oppure apri **Persone**, poi **Inviti** nell'app web. Le richieste sono elencate sotto **Vogliono entrare**, con il nome della persona, le sue parole e da dove arriva, e gli stessi due pulsanti in entrambe le app.
+La notifica apre l'app per telefono. Toccando la riga si apre **Persone**, poi **Inviti**, in qualunque app tu stia usando. Per andarci da te, tocca **Chat**, poi **Persone**, poi **Inviti**, in entrambe le app. Le richieste sono elencate sotto **Vogliono entrare**, con il nome della persona, le sue parole e da dove arriva, e gli stessi due pulsanti in entrambe le app.
 
 - **Invita:** crea un invito che solo il suo account può usare. La sua app lo trova da sola, e la persona entra con un tocco.
 - **Non ora:** la persona non viene informata. Continua a vedere "nessuna risposta per ora", e non può chiedere di nuovo per 30 giorni.

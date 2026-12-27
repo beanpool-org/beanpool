@@ -3,7 +3,7 @@ slug: web-app
 title: BeanPool im Webbrowser nutzen
 summary: Die Web-App bietet fast alles wie die Smartphone-App. Beitritt im Browser, Wiederherstellung per Login, Nutzung auf dem Handy und abweichende Tastenbezeichnungen.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: 10e5c4f48205f396
+source-hash: 25fe6311cf5a65fd
 ---
 
 ## Dasselbe Konto, ein anderer Bildschirm
@@ -45,7 +45,7 @@ Wenn jemand anderes hier schon den Namen hat, den du gewählt hast, bekommst du 
 
 Wenn du die Seite mittendrin schließt, öffne sie innerhalb von 10 Minuten erneut, und sie macht mit demselben Namen weiter.
 
-**Ein Konto pro Browser.** Wenn du in zwei Tabs gleichzeitig beitrittst, zeigt der zweite **Dieser Browser hat bereits ein Konto** und bietet **Öffnen** mit dem Namen dieses Kontos an. Nichts ersetzt es. Wenn der Beitritt im zweiten Tab ebenfalls durchgegangen ist, wird auch dieses Konto in diesem Browser behalten, und **12 Wörter von** (sein Name) **anzeigen** zeigt seine Wörter: Schreib sie auf, wenn du es behalten möchtest. Um es stattdessen zu nutzen, melde dich in den Einstellungen ab (**Nur von diesem Gerät entfernen**) und stelle es dann mit diesen Wörtern wieder her.
+**Ein Konto pro Browser.** Wenn du in zwei Tabs gleichzeitig beitrittst, zeigt der zweite **Dieser Browser hat bereits ein Konto** und bietet **Öffnen** mit dem Namen dieses Kontos an. Nichts ersetzt es. Wenn der Beitritt im zweiten Tab ebenfalls durchgegangen ist, wird auch dieses Konto in diesem Browser behalten, und **12 Wörter von** (sein Name) **anzeigen** zeigt seine Wörter: Schreib sie auf, wenn du es behalten möchtest. Um es stattdessen zu nutzen, melde dich in den Einstellungen ab (**Sign out of this browser**) und stelle es dann mit diesen Wörtern wieder her.
 
 **Ein gesendeter Beitritt hat Vorrang.** Wenn dieser Browser einen Beitritt gesendet hat, der vielleicht durchgegangen ist, fragt die Seite vor allem anderen bei der Community danach, selbst vor einer Einladung oder der Wiederherstellung eines anderen Kontos. Wenn du drin bist, machst du weiter. Wenn er noch durchgehen könnte, bittet dich die Seite, ein paar Minuten zu warten, und dann auf **Erneut prüfen** zu tippen. Das gilt auch, wenn die Community keine neuen Mitglieder mehr aufnimmt.
 
@@ -96,13 +96,13 @@ Wenn deine 12 Wörter dein einziger Weg zurück sind (du bist nur mit 12 Wörter
 ## Unterschiedliche Bezeichnungen und Positionen
 
 - **Mit einer Einladung beitreten:** Wenn jemand hier schon den Namen hat, den du gewählt hast, bekommst du ihn mit einer angehängten Zahl, und **Dein Foto** sagt das. **‹** auf **Dein Foto** zeigt nur deinen Namen, mit **Weiter →**: Ändere ihn (bis zu 20 Zeichen) oder behalte ihn, auf demselben Konto. Wenn jemand den neuen Namen schon hat, sagt die Seite das und schlägt andere vor.
-- **Tabs:** Die Web-App hat **Startseite**, **Markt**, **Karte**, **Gemeingut**, **Chat**, **Personen** und **Buch**. Beide Apps nennen diesen Tab **Chat**, und im Web hat **Personen** einen eigenen Tab.
-- **Einstellungen und dein Profil:** die kleinen Schaltflächen oben rechts: dein Profil, das **?**, dann die Einstellungen. Auf einem breiten Bildschirm stehen sie ganz unten im Menü auf der linken Seite.
-- **Ein Angebot oder Gesuch aufgeben:** Verwende **Neuer Beitrag** auf der Seite **Karte**.
+- **Tabs:** dieselben sechs wie auf dem Smartphone, in derselben Reihenfolge: **Startseite**, **Markt**, **Karte**, **Chat**, **Gemeingut** und **Buch**. **Personen** steckt im **Chat**. Auf einem breiten Bildschirm führt das Menü links auch **Personen** und **Puls** auf.
+- **Einstellungen und dein Profil:** die kleinen Schaltflächen oben rechts: dein Profil, das **?**, die Einladung (eine Person mit einem Plus), dann die Einstellungen. Auf einem breiten Bildschirm stehen sie ganz unten im Menü auf der linken Seite.
+- **Ein Angebot oder Gesuch aufgeben:** Tippe auf einem schmalen Bildschirm auf das runde **+** auf der **Startseite**, im **Markt** oder im Puls. Auf der **Karte** verwende **Neuer Beitrag**.
 - **Erscheinungsbild:** Die Option heißt **Wie Gerät** statt „Wie Telefon“.
 - **Blockieren:** Die Einstellungen sagen **Blockierte Mitglieder verwalten**. Deine Community speichert deine Blockierungen mit deinem Konto, sodass sie wieder da sind, wenn du dich in einem beliebigen Browser anmeldest, und das Abmelden hinterlässt nichts davon auf dem Computer. Die Personen, die den Server deiner Community betreiben, können sehen, wen du blockiert hast. Blockieren und Entsperren brauchen eine Verbindung: Ohne Verbindung sagt die Web-App das, und nichts ändert sich. In der Smartphone-App vorgenommene Blockierungen erscheinen auch hier, sobald das Smartphone online war. Eine hier vorgenommene Blockierung erscheint nicht in der Smartphone-App, aber deine Community speichert sie, sodass dich die Nachrichten der blockierten Person in keiner der beiden Apps erreichen. Siehe „Jemanden blockieren“.
 - **Chats:** Der Web-Chat hat oben die Schaltflächen **Melden** und **Blockieren**. Im Chat einer Gruppe meldet **Melden** unter der Nachricht einer Person genau diese eine Nachricht.
-- **Beitritt anfragen und antworten:** In der globalen Community steht **Beitritt anfragen** unter jeder Community auf der Karte **Finde deine Community** der Startseite, und die eigene Seite einer Community schickt dich dorthin, mit dieser Community zuerst. In deiner Community stehen Beitrittsanfragen unter **Personen**, dann **Einladungen**, **Möchten beitreten**. Siehe „Community in der Nähe finden“.
+- **Beitritt anfragen und antworten:** In der globalen Community steht **Beitritt anfragen** unter jeder Community auf der Karte **Finde deine Community** der Startseite, und die eigene Seite einer Community schickt dich dorthin, mit dieser Community zuerst. In deiner Community stehen Beitrittsanfragen unter **Chat**, dann **Personen**, **Einladungen**, **Möchten beitreten**. Siehe „Community in der Nähe finden“.
 - **Deine Gegend:** In der globalen Community haben die Einstellungen der Web-App ebenfalls **Deine Gegend**, und ihr Markt und ihre Karte gehen davon aus. Siehe „Deine Gegend“.
 - **Globale Community:** In einer lokalen Community haben die Einstellungen unter **BEANPOOL** eine Zeile **Globale Community**, mit ihrer Adresse und **Die globale Community ist eine Community unter vielen. Deine eigene Community läuft auf ihrem eigenen Server und braucht sie nie.** Sie öffnet die weltweite Community, die der Server deiner Community nennt, in einem neuen Tab. Dein Konto ist dort erst, wenn du es mitbringst: In diesem Tab **Teilnehmen**, dann **Ich habe meine 12 Wörter**. Wenn deine Community keine nennt, gibt es keine solche Zeile.
 
@@ -155,4 +155,4 @@ Auf einem Computer kannst du die Web-App installieren, sodass sie sich wie eine 
 
 Browser löschen manchmal gespeicherte Daten, zum Beispiel Safari nach einer Woche ohne Besuch. Bis du dir deine 12 Wörter angesehen hast, zeigen die Einstellungen der Web-App eine Warnung mit **12 Wörter anzeigen & sichern**. Tu das und schreib sie auf (es sind englische Wörter).
 
-Ein Browser, der dein Konto mit einer Anmeldung zurückbekommen hat, deren Kopie deine 12 Wörter nicht behalten hat, hat sie nicht und zeigt daher keine solche Warnung. Dort zeigt **12 Wörter anzeigen** **In diesem Browser nicht gespeichert** und öffnet eine Seite, die sagt, was dein Konto stattdessen zurückbringt: deine 12 Wörter, wenn du sie aufgeschrieben hast, oder die Anmeldung, die die Einstellungen als verbunden zeigen. Ohne beides kann das nur die Smartphone-App, wenn dein Konto auch auf deinem Smartphone ist. **Nur von diesem Gerät entfernen** sagt dasselbe, bevor du dich abmeldest.
+Ein Browser, der dein Konto mit einer Anmeldung zurückbekommen hat, deren Kopie deine 12 Wörter nicht behalten hat, hat sie nicht und zeigt daher keine solche Warnung. Dort zeigt **12 Wörter anzeigen** **In diesem Browser nicht gespeichert** und öffnet eine Seite, die sagt, was dein Konto stattdessen zurückbringt: deine 12 Wörter, wenn du sie aufgeschrieben hast, oder die Anmeldung, die die Einstellungen als verbunden zeigen. Ohne beides kann das nur die Smartphone-App, wenn dein Konto auch auf deinem Smartphone ist. Bevor du dich abmeldest, prüft **Sign out of this browser** das für dich und warnt dich, wenn kein Weg zurück aufbewahrt ist.

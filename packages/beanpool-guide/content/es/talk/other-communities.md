@@ -4,7 +4,7 @@ title: Personas de otras comunidades
 summary: Escribe a alguien que pertenece a otra comunidad. Tu tarjeta de dirección, los interruptores que permiten que te escriban, encontrar a alguien por su nombre exacto y lo que guarda cada comunidad.
 related: messages, contacts, blocking, privacy, communities
 help: Muestra tu tarjeta de dirección, o encuentra a alguien por su nombre exacto si dijo que sí. Su primer mensaje es una solicitud: tú eliges si aceptarla.
-source-hash: 56dd1696cf5d1a1e
+source-hash: f694e2768b1b6114
 ---
 
 ## Qué es
@@ -18,7 +18,7 @@ Solo funciona donde las dos comunidades reciben mensajes de otras comunidades. L
 Tu tarjeta de dirección es un código QR y un enlace con tu nombre y tu comunidad. Cualquier persona a quien se la muestres puede enviarte una solicitud de mensaje desde su propia comunidad.
 
 - **En el teléfono:** abre **Ajustes**, luego **Mi tarjeta de dirección**. Toca **Mostrar mi tarjeta** y luego muestra el código, o toca **Compartir mi tarjeta** para enviar el enlace.
-- **En la aplicación web:** abre **Chat**, luego **✉️ Nuevo mensaje directo**, luego **🌐 Alguien de otra comunidad**. Toca **Mostrar mi tarjeta** y luego **Copiar el enlace** o **Compartir mi tarjeta**.
+- **En la aplicación web:** abre **Chat**, luego **Nuevo mensaje** (el lápiz), luego **🌐 Alguien de otra comunidad**. Toca **Mostrar mi tarjeta** y luego **Copiar el enlace** o **Compartir mi tarjeta**.
 
 Debajo de la tarjeta hay un interruptor: **Las personas de otras comunidades pueden enviarme una solicitud de mensaje en este teléfono** (en la aplicación web, **en este navegador**). Cada teléfono o navegador que uses tiene su propio interruptor. Si está apagado, nadie de otra comunidad puede contactarte allí.
 
@@ -32,7 +32,7 @@ Entonces, alguien de otra comunidad que escriba tu nombre exacto, tal como lo us
 
 Si esa persona está en tus contactos, no necesitas ninguna tarjeta: en **Contactos**, toca **Mensaje** junto a su nombre. Se abre el chat que tienes con ella o, si no comparten ninguna comunidad, un chat nuevo entre comunidades. Debajo de tu primer mensaje dice **Lo verán si reciben mensajes de otras comunidades.**
 
-Si no, en **Chat**, abre **Nuevo mensaje** (el botón del lápiz; en la aplicación web, **✉️ Nuevo mensaje directo**), luego **Alguien de otra comunidad**.
+Si no, en **Chat**, abre **Nuevo mensaje** (el botón del lápiz), luego **Alguien de otra comunidad**.
 
 - **Su tarjeta:** toca **Escanear una tarjeta** y apunta la cámara al código QR de su tarjeta, o pega el enlace que te envió en **Pegar el enlace de una tarjeta**, y luego toca **Leer la tarjeta**. En la aplicación web, **Escanear una tarjeta** solo aparece donde el navegador puede leer un código QR.
 - **Su nombre:** en **Alguien de otra comunidad**, escribe **Dirección de su comunidad**, luego **Su nombre exacto**, y toca **Buscar**. Solo se puede encontrar a quienes dijeron que sí.

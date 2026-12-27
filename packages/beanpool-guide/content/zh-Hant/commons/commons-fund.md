@@ -3,7 +3,7 @@ slug: commons-fund
 title: 公共資金
 summary: 你所在社群的共享豆子：它們從何而來，以及如何支出運用。
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: 6d835ebf45fbbe0a
+source-hash: efcdc480eba14521
 ---
 
 ## 這是什麼
@@ -13,7 +13,7 @@ source-hash: 6d835ebf45fbbe0a
 豆子透過以下途徑流入：
 
 - 每筆已完成交易收取的 1.5% 市集手續費；
-- 大額餘額的流通費。參見「流通費」。
+- 大額餘額的月費。參見「月費」。
 - 成員自行存入，使用**帳本**中**錢包**分頁的**向公共資金池付款**。向公共板塊償還債務的成員輸入管理員分享的還款代碼，款項便會立即自債務中扣除。
 
 ## 查看公共資金

@@ -3,7 +3,7 @@ slug: getting-help
 title: Mendapat bantuan
 summary: Ke mana mencari petunjuk saat bingung, dan siapa yang harus ditanya.
 related: the-bean, reporting, faq, blocking, the-top-bar
-source-hash: 2a475cab42cf4dfd
+source-hash: 1697e0a9744f3f7c
 ---
 
 ## Mencari petunjuk
@@ -11,7 +11,7 @@ source-hash: 2a475cab42cf4dfd
 - **Tanda ? di bagian atas:** di setiap tab, ketuk **?** untuk catatan singkat tentang layar yang sedang kamu buka. Dari sana, **Baca halaman panduan** membuka halaman tentang layar tersebut, **Cari di panduan** membuka pencarian panduan ini, dan **Ikuti tur lagi** menunjukkan tab-tab aplikasi sekali lagi.
 - **Panduan ini:** cari kata tertentu di dalamnya, seperti "gift" atau "photo".
 - **Tombol ⓘ:** banyak layar memiliki ikon ⓘ kecil. Ketuk untuk penjelasan singkat mengenai layar tersebut. Buku kas memiliki beberapa tombol ini.
-- **Panduan harga:** di ponsel, pada **Pengaturan**, di bawah **Panduan Harga Komunitas**, ketuk **Jelajahi 500+ Estimasi Barang** untuk melihat estimasi harga barang biasanya dalam Kacang. Di web app, ketuk **💡 Panduan Harga** di Pasar. Di ponsel menu ini hanya ada jika komunitasmu menggunakan Kacang; web app menyembunyikannya di komunitas global.
+- **Panduan harga:** di ponsel, pada **Pengaturan**, di bawah **Panduan Harga Komunitas**, ketuk **Jelajahi 500+ Estimasi Barang** untuk melihat estimasi harga barang biasanya dalam Kacang. Di web app, ketuk **Lainnya** di Pasar, lalu **Panduan Harga**. Di ponsel menu ini hanya ada jika komunitasmu menggunakan Kacang; web app menyembunyikannya di komunitas global.
 
 ## Bertanya kepada seseorang
 

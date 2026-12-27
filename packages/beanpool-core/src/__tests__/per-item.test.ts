@@ -127,11 +127,11 @@ describe('the words, in English', () => {
     });
     it("the buyer's box and the seller's lines say the design's figures (§2.2-§2.4)", () => {
         expect(perItemLines.timesEquals(3, c(300))).toBe('3 × 300 = 900 Beans');
-        expect(perItemLines.intoTrust(c(900), 'Rob')).toBe('900 Beans go into trust now. Rob receives 886.50 when you release them (1.5% goes to the community).');
-        expect(perItemLines.intoTrust(c(5500), 'Rob')).toBe('5,500 Beans go into trust now. Rob receives 5,417.50 when you release them (1.5% goes to the community).');
+        expect(perItemLines.intoTrust(c(900), 'Rob')).toBe('900 Beans are held in trust now. Rob gets 886.50 when you release them. The 1.5% market fee goes to the Commons.');
+        expect(perItemLines.intoTrust(c(5500), 'Rob')).toBe('5,500 Beans are held in trust now. Rob gets 5,417.50 when you release them. The 1.5% market fee goes to the Commons.');
         expect(perItemLines.allCountFor(20, c(5500))).toBe('All 20 for 5,500 Beans');
         expect(perItemLines.lessOneByOne(c(500))).toBe('500 less than one by one');
-        expect(perItemLines.feeLine(c(300), c(5500))).toBe('1.5% goes to the community. You receive 295.50 Beans for each one, or 5,417.50 Beans for all of them.');
+        expect(perItemLines.feeLine(c(300), c(5500))).toBe('After the 1.5% market fee you get 295.50 Beans for each one, or 5,417.50 Beans for all of them.');
         expect(perItemLines.lotGood(20, c(5500), c(300))).toBe('All 20 for 5,500 Beans. One by one they come to 6,000.');
         expect(perItemLines.lotMore(20, c(300))).toBe("One by one, 20 come to 6,000 Beans. A price for all of them can't be more than that.");
         expect(perItemLines.dealTitle('each', 3, 'Solar Panels')).toBe('3 × Solar Panels');

@@ -1,8 +1,8 @@
 /**
  * The words the phone's deal screens write for a listing's price unit (`price_type`): the unit after a price, the label over
- * the quantity a member commits when taking a listing up and the one a payer confirms at Release, the commitment and
- * request sentences in the price's own unit, and a keeper's Release prompt on an enterprise's deal. One switch per
- * sentence, exhaustive over core's PRICE_UNITS, so a new unit is a compile error here until it has its own words.
+ * the quantity a member commits when taking a listing up and the one a payer confirms at Release, and a keeper's Release
+ * prompt on an enterprise's deal. One switch per sentence, exhaustive over core's PRICE_UNITS, so a new unit is a compile
+ * error here until it has its own words. What a deal holds and earns is core's money-words.ts.
  *
  * A listing priced per kilo (`per_kg`) asks for the weight in kilos, as an hourly one asks for hours (Marty, 25 Nov 2026:
  * "yes ask for the weight like hours"); its words say kilos where a time unit's say hours, days or years.
@@ -10,7 +10,7 @@
  * Used by app/post/[id].tsx and app/treasury-manage.tsx; the web has the same words in apps/pwa/src/lib/price-unit-words.ts.
  * Plain functions only (no React Native import), so a plain vitest reads them (utils/__tests__/price-unit-words.test.ts).
  */
-import { feeOf, formatHundredths, isHundredths, isPriceUnit, t, tn, type DealQuantityUnit } from '@beanpool/core';
+import { isPriceUnit, t, tn, type DealQuantityUnit } from '@beanpool/core';
 
 /** A request's quantity, in the listing price's own unit ("2 days", "2.5 kilos", or "for {n} days" for a loan). */
 export function requestQuantityWords(unit: DealQuantityUnit | null, isLoan: boolean, n: number): string {
@@ -25,116 +25,6 @@ export function requestQuantityWords(unit: DealQuantityUnit | null, isLoan: bool
     if (unit === 'kilo') return tn(n, '{n} kilo', '{n} kilos');
     if (unit === 'hour') return tn(n, '{n} hour estimated', '{n} hours estimated');
     return '';
-}
-
-/**
- * The commitment sentence for an Offer, in the price's own unit. Never a loan's: nothing is held while a loan is asked for.
- * `amount_c`: what the deal holds, whole hundredths of a Bean, written by formatHundredths.
- */
-export function committedOfferWords(unit: DealQuantityUnit | null, hours: number, amount_c: number): string {
-    const credits = formatHundredths(amount_c);
-    if (unit === 'day') {
-        return tn(
-            hours,
-            'You have committed {credits} credits ({n} day) to a Trust Wallet for this offer.',
-            'You have committed {credits} credits ({n} days) to a Trust Wallet for this offer.',
-            { credits }
-        );
-    }
-    if (unit === 'week') {
-        return tn(
-            hours,
-            'You have committed {credits} credits ({n} week) to a Trust Wallet for this offer.',
-            'You have committed {credits} credits ({n} weeks) to a Trust Wallet for this offer.',
-            { credits }
-        );
-    }
-    if (unit === 'month') {
-        return tn(
-            hours,
-            'You have committed {credits} credits ({n} month) to a Trust Wallet for this offer.',
-            'You have committed {credits} credits ({n} months) to a Trust Wallet for this offer.',
-            { credits }
-        );
-    }
-    if (unit === 'year') {
-        return tn(
-            hours,
-            'You have committed {credits} credits ({n} year) to a Trust Wallet for this offer.',
-            'You have committed {credits} credits ({n} years) to a Trust Wallet for this offer.',
-            { credits }
-        );
-    }
-    if (unit === 'kilo') {
-        return tn(
-            hours,
-            'You have committed {credits} credits ({n} kilo) to a Trust Wallet for this offer.',
-            'You have committed {credits} credits ({n} kilos) to a Trust Wallet for this offer.',
-            { credits }
-        );
-    }
-    if (unit === 'hour') {
-        return t('You have committed {credits} credits ({hours} hours) to a Trust Wallet for this offer.', { credits, hours });
-    }
-    return t('You have committed {credits} credits to a Trust Wallet for this offer.', { credits });
-}
-
-/** What reaches the payee of a deal holding `amount_c`: the amount less the Commons fee, truncated once (core feeOf). */
-export function netWords(amount_c: unknown): string {
-    return isHundredths(amount_c) && amount_c >= 0 ? formatHundredths(amount_c - feeOf(amount_c)) : formatHundredths(null);
-}
-
-/**
- * The commitment sentence for a Need: in the price's own unit (a Need is never a loan). `amount_c`: what the deal holds,
- * whole hundredths; the net is what reaches the helper, the amount less the Commons fee as the node takes it (core feeOf).
- */
-export function requestedNeedWords(unit: DealQuantityUnit | null, hours: number, amount_c: number): string {
-    const credits = formatHundredths(amount_c);
-    const net = netWords(amount_c);
-    if (unit === 'day') {
-        return tn(
-            hours,
-            'You have requested to earn {credits} credits ({n} day) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.',
-            'You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.',
-            { credits, net }
-        );
-    }
-    if (unit === 'week') {
-        return tn(
-            hours,
-            'You have requested to earn {credits} credits ({n} week) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.',
-            'You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.',
-            { credits, net }
-        );
-    }
-    if (unit === 'month') {
-        return tn(
-            hours,
-            'You have requested to earn {credits} credits ({n} month) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.',
-            'You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.',
-            { credits, net }
-        );
-    }
-    if (unit === 'year') {
-        return tn(
-            hours,
-            'You have requested to earn {credits} credits ({n} year) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.',
-            'You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.',
-            { credits, net }
-        );
-    }
-    if (unit === 'kilo') {
-        return tn(
-            hours,
-            'You have requested to earn {credits} credits ({n} kilo) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.',
-            'You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.',
-            { credits, net }
-        );
-    }
-    if (unit === 'hour') {
-        return t('You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.', { credits, hours, net });
-    }
-    return t('You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.', { credits, net });
 }
 
 /** The unit after a price: per hour, day, week, month, year or kilo, or none for a total. */

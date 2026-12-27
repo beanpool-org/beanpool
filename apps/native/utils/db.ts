@@ -46,7 +46,7 @@ import { readGroupInvitations, type BillView, type GroupInvitations } from '@bea
 import { isOwnEmptyRequest } from '@beanpool/core';
 import { archetypeIsAfter, archetypeIsNewer, eventCopyColumn, mayChooseLongPolls, POLL_BALLOT_SEALED, POLL_NEXT_START_PATH, pollNextStartMs, reportKind, t, requestAfterOwnLine, requestAfterRead, freeTagsOf, listingFreeTags, postTagsOf, storedFreeTags, COUNTS_AS_UNREAD_SQL, countsAsUnreadSql, NOTIFY_WAITING_DAYS, type PinDays } from '@beanpool/core';
 import { dealAction } from './deal-rows';
-import { busyError, disputeRulingLine, isPersonAccount, personAccountSql, isBusyAnswer, isBusyStatus, refusalTextOf, retryAfterMs, waitBeforeRetry } from '@beanpool/core';
+import { busyError, dealChatLine, disputeRulingLine, isPersonAccount, personAccountSql, isBusyAnswer, isBusyStatus, refusalTextOf, retryAfterMs, waitBeforeRetry } from '@beanpool/core';
 import { hundredthsAsDecimalText, isHundredths, perItemOf, type TakeUpBody, type TakeUpEnterprise } from '@beanpool/core';
 import { photoFocusList, storedPhotoFocus } from '@beanpool/core';
 import { friendRemovalNoneThere, LOST_ANSWER_WORDS } from '@beanpool/core';
@@ -1857,6 +1857,8 @@ function formatSystemMessage(
     const beansStr = amount ? `${amount} Beans` : 'Beans';
 
     if (systemType === 'ESCROW_FUNDED') {
+        // The node writes this line for a free deal too: nothing is held, in core's words (already the member's language).
+        if (meta?.amount_c === 0) return dealChatLine('ESCROW_FUNDED', meta, myPubkey) as string;
         return `${beansStr} held in trust.`;
     }
     if (systemType === 'ESCROW_RELEASED') {
@@ -1869,7 +1871,9 @@ function formatSystemMessage(
         }
     }
     if (systemType === 'ESCROW_CANCELLED') {
-        return `Trust hold cancelled and funds refunded.`;
+        // Drawn from its data in the member's language (core deal-chat-lines.ts), as a ruling below: who the Beans went back
+        // to, and nothing for a free deal.
+        return dealChatLine('ESCROW_CANCELLED', meta, myPubkey) as string;
     }
     if (systemType === 'ESCROW_DISPUTE_RESOLVED') {
         // A settled dispute, from its data in the member's language (core deal-chat-lines.ts), never the node's English copy.

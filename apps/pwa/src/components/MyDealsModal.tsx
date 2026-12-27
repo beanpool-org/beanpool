@@ -659,7 +659,7 @@ export function MyDealsModal({
                                             {/* Per-state detail and action in preview */}
                                             {isRequested && (
                                                 <div className="mt-3" data-testid="sample-deal-line">
-                                                    <p className="mb-2 text-sm text-nature-600 dark:text-nature-300">{t('A neighbour offered to do this. Approve to hold the Beans safely.')}</p>
+                                                    <p className="mb-2 text-sm text-nature-600 dark:text-nature-300">{t('A neighbour offered to do this. Approve to hold the Beans in trust.')}</p>
                                                     <LocalCommunityAction
                                                         feature="escrow"
                                                         label={t('Approve and hold in trust')}

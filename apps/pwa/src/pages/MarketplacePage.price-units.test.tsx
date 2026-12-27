@@ -12,7 +12,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { PRICE_UNITS, dealAmountFor, feeOf, formatHundredths, needAnswerLine, releaseAmount, type PriceUnit } from '@beanpool/core';
+import { PRICE_UNITS, dealAmountFor, formatHundredths, needAnswerLine, releaseAmount, type PriceUnit, feeOf } from '@beanpool/core';
 import { MarketplacePage } from './MarketplacePage';
 import type { BeanPoolIdentity } from '../lib/identity';
 import * as api from '../lib/api';
@@ -193,7 +193,7 @@ describe('an Offer is called free only when its price is 0, never because no qua
     const FREE = /This one is free/;
 
     for (const unit of boxUnits) {
-        it(`priced ${unit}: an empty box, 0 or a negative says nothing at all, and a quantity brings the price back`, async () => {
+        it(`priced ${unit}: an empty box, 0 or a negative names no figure and never says free, and a quantity brings the price back`, async () => {
             await openListing(listingOf('offer', unit));
             fireEvent.click(takeUpButton('offer'));
             await settle();
@@ -201,12 +201,11 @@ describe('an Offer is called free only when its price is 0, never because no qua
             for (const typed of ['', '0', '-1', '0.00']) {
                 fireEvent.change(box, { target: { value: typed } });
                 expect(screen.queryByText(FREE), `"${typed}"`).toBeNull();
-                expect(screen.queryByText(/^You pay/), `"${typed}"`).toBeNull();
-                expect(screen.queryByTestId('take-up-line'), `"${typed}": no empty box either`).toBeNull();
+                expect(screen.getByTestId('accept-hold-line').textContent, `"${typed}"`).toBe('The Beans are held in trust when you confirm.');
                 expect(confirmButton().disabled, `"${typed}"`).toBe(true);
             }
             fireEvent.change(box, { target: { value: '2' } });
-            expect(screen.getByTestId('take-up-line').textContent).toMatch(/^You pay 15 Beans\./);
+            expect(screen.getByTestId('accept-hold-line').textContent).toMatch(/^You pay 15 Beans\./);
         });
 
         it(`priced ${unit} at 0: it is free, quantity typed or not`, async () => {
@@ -220,14 +219,17 @@ describe('an Offer is called free only when its price is 0, never because no qua
         });
     }
 
-    it('a price and a quantity that come to under 0.01 Beans is not called free', async () => {
-        await openListing(listingOf('offer', 'hourly', { price_c: 1 }));
-        fireEvent.click(takeUpButton('offer'));
-        await settle();
-        fireEvent.change(quantityBox('hourly'), { target: { value: '0.5' } });
-        expect(screen.queryByText(FREE)).toBeNull();
-        expect(screen.queryByTestId('take-up-line')).toBeNull();
-    });
+    for (const kind of ['offer', 'need'] as const) {
+        it(`${kind}: a price and a quantity that come to under 0.01 Beans is not called free, and says nothing`, async () => {
+            await openListing(listingOf(kind, 'hourly', { price_c: 1 }));
+            fireEvent.click(takeUpButton(kind));
+            await settle();
+            fireEvent.change(quantityBox('hourly'), { target: { value: '0.5' } });
+            expect(screen.queryByText(FREE)).toBeNull();
+            expect(screen.queryByText(/for free/)).toBeNull();
+            expect(screen.queryByTestId('accept-hold-line')).toBeNull();
+        });
+    }
 });
 
 describe('a per-kilo take-up refuses what the hours box refuses, on both sides', () => {
@@ -279,15 +281,82 @@ describe('a per-kilo deal released on the web: the weight confirmed, the figure 
         expect(actualWorkedLabel('per_kg')).toBe('ACTUAL WEIGHT (KILOS)');
         const box = screen.getByText('ACTUAL WEIGHT (KILOS)').parentElement!.querySelector('input') as HTMLInputElement;
         expect(box.value).toBe('2.5');
-        expect(screen.getByText(`Transferring ${formatHundredths(held)} Beans to David`)).toBeInTheDocument();
+        expect(screen.getByText(`Releasing ${formatHundredths(held)} Beans to David`)).toBeInTheDocument();
         fireEvent.change(box, { target: { value: '3' } });
         const paid = releaseAmount({ amount_c: held, hours: 2.5 }, 3, { priceType: 'per_kg' });
         expect(paid).toBe(2250);
-        expect(screen.getByText(`Transferring ${formatHundredths(paid)} Beans to David`)).toBeInTheDocument();
+        expect(screen.getByText(`Releasing ${formatHundredths(paid)} Beans to David`)).toBeInTheDocument();
         fireEvent.change(box, { target: { value: '0' } });
         expect((screen.getByRole('button', { name: 'Release Beans' }) as HTMLButtonElement).disabled).toBe(true);
         fireEvent.change(box, { target: { value: '3' } });
         await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Release Beans' })); });
         await waitFor(() => expect(complete).toHaveBeenCalledWith('tx-1', ME, 3));
+    });
+});
+
+// The deciding review of #3512, findings 2 and 3, as on the phone (its twin is the same table in
+// apps/native/utils/__tests__/post-listing-states-render.test.ts): one rule for what is held, over the price, the quantity box
+// and the read of the deal (core heldFigure, takeUpFigure, offerStepWords).
+describe('what is held, and how much: never said where nothing is, never a figure the deal does not hold', () => {
+    const FREE = 'This one is free. No Beans move.';
+    const PRICES = [
+        { how: 'free, by the hour', price_c: 0, unit: 'hourly', deal_c: 0, whole: true },
+        { how: 'a fixed price', price_c: 4000, unit: 'fixed', deal_c: 4000, whole: true },
+        { how: 'by the hour', price_c: 4000, unit: 'hourly', deal_c: 12000, whole: false },
+        { how: 'by the kilo', price_c: 4000, unit: 'per_kg', deal_c: 12000, whole: false },
+    ] as const;
+    const paid = (n: string, net: string) => `You pay ${n} Beans. They are held in trust until you say the job is done. Then David gets ${net} Beans. The 1.5% market fee goes to the Commons.`;
+    /** The deal as the app holds it, or no row at all: still loading, or its read failed (App passes what it has). */
+    const dealOn = (postId: string, over: Record<string, unknown>) => ({
+        id: 'tx-1', postId, postTitle: 'Thing', buyerPublicKey: 'david-pk', buyerCallsign: 'David', sellerPublicKey: ME, sellerCallsign: 'Mia',
+        amount_c: 12000, hours: 3, status: 'pending', createdAt: '2026-10-24T10:00:00.000Z', ...over,
+    }) as unknown as api.MarketplaceTransaction;
+
+    for (const { how, price_c, unit, deal_c, whole } of PRICES) {
+        it(`taking an Offer up, ${how}: the quantity unread, emptied and typed`, async () => {
+            await openListing(listingOf('offer', unit, { price_c }));
+            fireEvent.click(takeUpButton('offer'));
+            await settle();
+            for (const typed of unit === 'fixed' ? [null] : ['abc', '', '0', '3']) {
+                if (typed !== null) fireEvent.change(quantityBox(unit), { target: { value: typed } });
+                const line = !price_c ? FREE : whole ? paid('40', '39.40') : typed === '3' ? paid('120', '118.20') : 'The Beans are held in trust when you confirm.';
+                expect(screen.getByTestId('accept-hold-line').textContent, `"${typed}"`).toBe(line);
+                if (!price_c) expect(document.body.textContent, `"${typed}"`).not.toMatch(/held in trust/i);
+            }
+        });
+
+        for (const read of ['loaded', 'loading', 'failed'] as const) {
+            it(`a helper waiting for a Need's author to release, ${how}, the deal ${read}`, async () => {
+                const asked = vi.spyOn(window, 'confirm').mockReturnValue(false);
+                const post = listingOf('need', unit, { price_c, status: 'pending', acceptedBy: ME, pendingTransactionId: 'tx-1' });
+                await openListing(post, read === 'loaded' ? [dealOn(post.id, { amount_c: deal_c })] : read === 'failed' ? [] : undefined);
+                expect(screen.getByText('⏳ Pending Release by David')).toBeInTheDocument();
+                const ask = 'Do what you agreed, then ask David to release the Beans.';
+                expect(screen.getByText(!price_c ? FREE
+                    : read === 'loaded' && !whole ? `${ask} After the 1.5% market fee you get 118.20 Beans.`
+                        : whole ? `${ask} After the 1.5% market fee you get 39.40 Beans.` : ask)).toBeInTheDocument();
+                // The price of one unit is never what a deal for three of them pays.
+                if (!whole) expect(document.body.textContent).not.toContain('39.40');
+                fireEvent.click(screen.getByRole('button', { name: 'Cancel deal' }));
+                expect(asked).toHaveBeenCalledWith(price_c ? `Cancel this deal? The Beans held in trust go back to ${read === 'loaded' ? 'David' : 'the buyer'}.` : 'Cancel this deal? It is free, so no Beans move.');
+                if (!price_c) expect(document.body.textContent).not.toMatch(/held in trust/i);
+            });
+        }
+    }
+
+    it('one who took a free Offer up is told when, never "0 Beans held in trust"', async () => {
+        const post = listingOf('offer', 'fixed', { price_c: 0, status: 'pending' });
+        await openListing(post, [dealOn(post.id, { amount_c: 0, buyerPublicKey: ME, sellerPublicKey: 'david-pk' })]);
+        expect(screen.getByTestId('taker-line').textContent).toBe('✅ You took this up on 24 Oct');
+        expect(document.body.textContent).not.toMatch(/held in trust/i);
+    });
+
+    it("the yes to a free request is \"Approve\", to a paid one \"Approve and hold in trust\"", async () => {
+        for (const amount_c of [0, 4000]) {
+            const post = listingOf('need', 'fixed', { price_c: amount_c, authorPublicKey: ME, authorCallsign: 'Mia' });
+            const view = await openListing(post, [dealOn(post.id, { amount_c, status: 'requested', buyerPublicKey: ME, buyerCallsign: 'Mia', sellerPublicKey: 'kofi-pk', sellerCallsign: 'Kofi' })]);
+            expect(screen.getByRole('button', { name: amount_c ? 'Approve and hold in trust' : 'Approve' })).toBeInTheDocument();
+            view.unmount();
+        }
     });
 });

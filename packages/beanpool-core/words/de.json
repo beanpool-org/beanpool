@@ -789,7 +789,6 @@
   "Taken up by someone else for now.": "Gerade von jemand anderem übernommen.",
   "You've had this before · done {date}": "Das hattest du schon einmal · abgeschlossen am {date}",
   "⭐ Review": "⭐ Bewerten",
-  "Transferring {amount} to {name}": "Übertrage {amount} an {name}",
   "That deal is done.": "Dieses Geschäft ist abgeschlossen.",
   "That request was declined.": "Diese Anfrage wurde abgelehnt.",
   "That deal was cancelled.": "Dieses Geschäft wurde abgesagt.",
@@ -2410,10 +2409,6 @@
     "one": "{count} × {price} = {n} Bohne",
     "other": "{count} × {price} = {n} Bohnen"
   },
-  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
-    "one": "{n} Bohne wird jetzt treuhänderisch verwahrt. {name} erhält {net}, wenn du sie freigibst (1.5% gehen an die Community).",
-    "other": "{n} Bohnen werden jetzt treuhänderisch verwahrt. {name} erhält {net}, wenn du sie freigibst (1.5% gehen an die Community)."
-  },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
     "one": "Nur noch {n} übrig. Wähle {n} oder weniger.",
     "other": "Nur noch {n} übrig. Wähle {n} oder weniger."
@@ -2475,14 +2470,6 @@
   "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "one": "Einzeln kosten {count} zusammen {n} Bohne. Der Preis für alle darf nicht höher sein.",
     "other": "Einzeln kosten {count} zusammen {n} Bohnen. Der Preis für alle darf nicht höher sein."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
-    "one": "1.5% gehen an die Community. Du erhältst {n} Bohne pro Stück.",
-    "other": "1.5% gehen an die Community. Du erhältst {n} Bohnen pro Stück."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
-    "one": "1.5% gehen an die Community. Du erhältst {n} Bohne pro Stück oder {all} Bohnen für alle zusammen.",
-    "other": "1.5% gehen an die Community. Du erhältst {n} Bohnen pro Stück oder {all} Bohnen für alle zusammen."
   },
   "Say how many you have: a whole number from 1 to {max}.": "Gib an, wie viele du hast: eine ganze Zahl von 1 bis {max}.",
   "A price for all of them needs 2 or more.": "Ein Preis für alle setzt 2 oder mehr voraus.",
@@ -3058,7 +3045,6 @@
   "Beans held in trust.": "Bohnen treuhänderisch verwahrt.",
   "Payment of Beans released to the provider.": "Zahlung von Bohnen an den Anbieter freigegeben.",
   "Payment of Beans released to you.": "Zahlung von Bohnen an dich freigegeben.",
-  "Trust hold cancelled and funds refunded.": "Treuhandzahlung storniert und Guthaben erstattet.",
   "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} Bohne im Treuhandkonto gesichert.",
     "other": "{n} Bohnen im Treuhandkonto gesichert."
@@ -3918,6 +3904,7 @@
   "Block {name}": "{name} blockieren",
   "Unblock {name}": "{name} freigeben",
   "Approve and hold in trust": "Bestätigen und treuhänderisch verwahren",
+  "Approve": "Genehmigen",
   "Cancel deal": "Deal abbrechen",
   "{n} hour|{n} hours": {
     "one": "{n} Stunde",
@@ -3983,7 +3970,7 @@
   "Held in trust: {title} (for {name})": "Treuhänderisch verwahrt: {title} (für {name})",
   "Paid {name}: {title}": "{name} bezahlt: {title}",
   "Held, then sent back: {title}": "Verwahrt, dann zurückgegangen: {title}",
-  "the seller": "die Verkäuferin oder der Verkäufer",
+  "the seller": "die verkaufende Person",
   "The Commons": "Das Gemeingut",
   "Another community": "Eine andere Community",
   "Purchase in another community": "Kauf in einer anderen Community",
@@ -3992,6 +3979,54 @@
   "Pledge returned: {title} didn't reach its goal": "Zusage zurück: {title} hat sein Ziel nicht erreicht",
   "Pledge returned: {title} had already reached its goal": "Zusage zurück: {title} hatte sein Ziel schon erreicht",
   "Pledge to a project": "Zusage für ein Projekt",
+  "🤝 Held in trust": "🤝 Treuhänderisch verwahrt",
+  "When Beans are held in trust, released or sent back": "Wenn Bohnen verwahrt, freigegeben oder zurückgegeben werden",
+  "Beans held in trust, released or in dispute": "Verwahrte Bohnen, freigegeben oder strittig",
+  "The {rate} market fee goes to the Commons.": "Die Marktgebühr von {rate} geht an das Gemeingut.",
+  "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Wenn {name} Ja sagt, wird {n} Bohne von dir verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut.",
+    "other": "Wenn {name} Ja sagt, werden {n} Bohnen von dir verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut."
+  },
+  "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
+    "one": "🤝 {n} Bohne verwahrt",
+    "other": "🤝 {n} Bohnen verwahrt"
+  },
+  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+    "one": "{n} Bohne wird als Bezahlung für {units} verwahrt.",
+    "other": "{n} Bohnen werden als Bezahlung für {units} verwahrt."
+  },
+  "{n} Bean is held in trust.|{n} Beans are held in trust.": {
+    "one": "{n} Bohne wird treuhänderisch verwahrt.",
+    "other": "{n} Bohnen werden treuhänderisch verwahrt."
+  },
+  "You asked for {n} Bean. After the {rate} market fee you get {net}.|You asked for {n} Beans. After the {rate} market fee you get {net}.": {
+    "one": "Du hast um {n} Bohne gebeten. Nach der Marktgebühr von {rate} erhältst du {net}.",
+    "other": "Du hast um {n} Bohnen gebeten. Nach der Marktgebühr von {rate} erhältst du {net}."
+  },
+  "Releasing {n} Bean to {name}|Releasing {n} Beans to {name}": {
+    "one": "{n} Bohne wird an {name} freigegeben",
+    "other": "{n} Bohnen werden an {name} freigegeben"
+  },
+  "After the {rate} market fee you get {n} Bean.|After the {rate} market fee you get {n} Beans.": {
+    "one": "Nach der Marktgebühr von {rate} erhältst du {n} Bohne.",
+    "other": "Nach der Marktgebühr von {rate} erhältst du {n} Bohnen."
+  },
+  "After the {rate} market fee, the person who helps you gets {n} Bean.|After the {rate} market fee, the person who helps you gets {n} Beans.": {
+    "one": "Nach der Marktgebühr von {rate} erhält die Person, die dir hilft, {n} Bohne.",
+    "other": "Nach der Marktgebühr von {rate} erhält die Person, die dir hilft, {n} Bohnen."
+  },
+  "{n} Bean is held in trust now. {name} gets {net} when you release it. The {rate} market fee goes to the Commons.|{n} Beans are held in trust now. {name} gets {net} when you release them. The {rate} market fee goes to the Commons.": {
+    "one": "{n} Bohne wird jetzt verwahrt. {name} erhält {net}, wenn du sie freigibst. Die Marktgebühr von {rate} geht an das Gemeingut.",
+    "other": "{n} Bohnen werden jetzt verwahrt. {name} erhält {net}, wenn du sie freigibst. Die Marktgebühr von {rate} geht an das Gemeingut."
+  },
+  "After the {rate} market fee you get {n} Bean for each one.|After the {rate} market fee you get {n} Beans for each one.": {
+    "one": "Nach der Marktgebühr von {rate} erhältst du {n} Bohne je Stück.",
+    "other": "Nach der Marktgebühr von {rate} erhältst du {n} Bohnen je Stück."
+  },
+  "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
+    "one": "Nach der Marktgebühr von {rate} erhältst du {n} Bohne je Stück oder {all} Bohnen für alle.",
+    "other": "Nach der Marktgebühr von {rate} erhältst du {n} Bohnen je Stück oder {all} Bohnen für alle."
+  },
   "This one is free. No Beans move.": "Das ist kostenlos. Es werden keine Bohnen übertragen.",
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Du zahlst {n} Bohne. Sie wird treuhänderisch verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut.",
@@ -4007,5 +4042,25 @@
   },
   "This month: {trades} · {in} in · {out} out": "Dieser Monat: {trades} · {in} ein · {out} aus",
   "This month so far: {trades} · {in} in · {out} out": "Dieser Monat (teilweise): {trades} · {in} ein · {out} aus",
-  "This month: no trades yet.": "Dieser Monat: noch keine Tausche."
+  "This month: no trades yet.": "Dieser Monat: noch keine Tausche.",
+  "{rate}%": "{rate} %",
+  "The Beans are held in trust when you confirm.": "Die Bohnen werden treuhänderisch verwahrt, wenn du bestätigst.",
+  "The Beans are held in trust when {name} says yes.": "Die Bohnen werden treuhänderisch verwahrt, wenn {name} Ja sagt.",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "Nichts wird einbehalten, bis {name} Ja sagt. Dann wird die Gebühr treuhänderisch verwahrt, bis du sie nach der Rückgabe freigibst. Die Marktgebühr von {rate} geht an das Gemeingut.",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Nichts wird einbehalten, bis {name} Ja sagt. Dann wird {n} Bohne treuhänderisch verwahrt. Nach der Rückgabe gibst du sie frei und {name} erhält {net}. Die Marktgebühr von {rate} geht an das Gemeingut.",
+    "other": "Nichts wird einbehalten, bis {name} Ja sagt. Dann werden {n} Bohnen treuhänderisch verwahrt. Nach der Rückgabe gibst du sie frei und {name} erhält {net}. Die Marktgebühr von {rate} geht an das Gemeingut."
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Tu, was vereinbart ist, und bitte dann {name}, die Bohnen freizugeben. Nach der Marktgebühr von {rate} erhältst du {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Tu, was vereinbart ist, und bitte dann {name}, die Bohnen freizugeben.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Kostenlos auszuleihen. Nichts wird einbehalten: Wer verleiht, stimmt zuerst zu.",
+  "If this post still shows here, you have not had your Beans yet.": "Wenn dieser Beitrag noch hier steht, hast du deine Bohnen noch nicht erhalten.",
+  "Cancel this deal? It is free, so no Beans move.": "Diesen Deal abbrechen? Er ist kostenlos, es bewegen sich keine Bohnen.",
+  "Deal cancelled. It was free, so no Beans moved.": "Deal abgebrochen. Er war kostenlos, es haben sich keine Bohnen bewegt.",
+  "Cancel this deal? The Beans held in trust go back to you.": "Diesen Deal abbrechen? Die verwahrten Bohnen gehen an dich zurück.",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "Diesen Deal abbrechen? Die verwahrten Bohnen gehen an {name} zurück.",
+  "Deal cancelled. The Beans went back to you.": "Deal abgebrochen. Die Bohnen sind an dich zurückgegangen.",
+  "Deal cancelled. The Beans went back to {name}.": "Deal abgebrochen. Die Bohnen sind an {name} zurückgegangen.",
+  "the buyer": "die kaufende Person"
 }

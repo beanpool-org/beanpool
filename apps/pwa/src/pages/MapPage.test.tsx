@@ -546,7 +546,7 @@ describe('MapPage: guest balance and the pages that open over the map', () => {
 
 
     // 1.01 less the node's 1.5% is exactly one Bean: the one price the fee line can write "1 Beans" at.
-    it.each([['offer', '1.5% fee: You will receive 1 Bean.'], ['need', '1.5% fee: Fulfiller receives 1 Bean.']] as const)('the New Post %s form priced 1.01 says one Bean on its fee line', async (kind, line) => {
+    it.each([['offer', 'After the 1.5% market fee you get 1 Bean.'], ['need', 'After the 1.5% market fee, the person who helps you gets 1 Bean.']] as const)('the New Post %s form priced 1.01 says one Bean on its fee line', async (kind, line) => {
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost initialPostType={kind} />); });
         const panel = await view!.findByTestId('map-new-post-panel');
@@ -5507,11 +5507,11 @@ describe('MapPage: the seller\'s fields for a price for each one (P4)', () => {
         typeInto(within(panel).getByTestId('per-item-count'), '20');
         typeInto(within(panel).getByTestId('per-item-lot'), '5500');
         expect(within(panel).getByTestId('per-item-hint')).toHaveTextContent('All 20 for 5,500 Beans. One by one they come to 6,000.');
-        expect(within(panel).getByText(/You receive 295\.50 Beans for each one, or 5,417\.50 Beans for all of them\./)).toBeInTheDocument();
+        expect(within(panel).getByText(/you get 295\.50 Beans for each one, or 5,417\.50 Beans for all of them\./)).toBeInTheDocument();
         // The same as one by one is allowed (Marty 16 Nov: "10 each or 10 for 100 should be okay").
         typeInto(within(panel).getByTestId('per-item-lot'), '6000');
         expect(within(panel).getByTestId('per-item-hint')).toHaveTextContent('All 20 for 6,000 Beans. One by one they come to 6,000.');
-        expect(within(panel).getByText(/You receive 295\.50 Beans for each one, or 5,910 Beans for all of them\./)).toBeInTheDocument();
+        expect(within(panel).getByText(/you get 295\.50 Beans for each one, or 5,910 Beans for all of them\./)).toBeInTheDocument();
         typeInto(within(panel).getByTestId('per-item-lot'), '6001');
         expect(within(panel).getByTestId('per-item-hint')).toHaveTextContent("One by one, 20 come to 6,000 Beans. A price for all of them can't be more than that.");
     });

@@ -55,15 +55,6 @@
   "1 member. You're first. Invite someone.": "Mwanachama 1. Wewe ni wa kwanza. Mwalike mtu.",
   "1 of {waiting}": "1 kati ya {waiting}",
   "1 week before": "Wiki 1 kabla",
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "Ada ya 1.5%: Mtimizaji anapokea maharagwe {amount}.",
-    "other": "Ada ya 1.5%: Mtimizaji anapokea maharagwe {amount}."
-  },
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "Ada ya 1.5%: Utapokea maharagwe {amount}.",
-    "other": "Ada ya 1.5%: Utapokea maharagwe {amount}."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "Ada ya muamala ya 1.5% inafadhili miradi ya jumuiya na uthabiti wake.",
   "100% Community-Owned: All collected fees remain inside the pool for local grants and solvency—never taken for private profit.": "Inamilikiwa na Jumuiya kwa 100%: Ada zote zinazokusanywa zinabaki ndani ya hazina kwa ajili ya ruzuku za maeneo na ukwasi — hazichukuliwi kamwe kwa faida ya kibinafsi.",
   "12 words checked {date}": "Maneno 12 yamekaguliwa {date}",
   "1y": "mwaka 1",
@@ -96,7 +87,6 @@
   "A leader, a goal, an end date": "Kiongozi, lengo, tarehe ya mwisho",
   "A look around the app": "Muhtasari wa programu",
   "A member": "Mwanachama",
-  "A neighbour offered to do this. Approve to hold the Beans safely.": "Jirani amejitolea kufanya hili. Idhinisha ili kushikilia maharagwe kwa usalama.",
   "A new post": "Chapisho jipya",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a collaborator.": "Ahadi ya 0 ni halali: mtu anayesaidia kuiendesha bila kuahidi sifa bado anaweza kuwa mshiriki.",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a keeper.": "Ahadi ya 0 ni halali: mtu anayesaidia kuiendesha bila kuahidi sifa bado anaweza kuwa msimamizi.",
@@ -234,7 +224,6 @@
   "Appearance": "Muonekano",
   "Apply — {distance} radius": "Tumia — masafa ya {distance}",
   "Approve": "Idhinisha",
-  "Approve & Hold in Trust": "Idhinisha na Ushikilie kwa Amana",
   "Approve Bid ({amount} 🫘)": "Idhinisha Zabuni ({amount} 🫘)",
   "Approve and hold in trust": "Idhinisha na ushikilie kwa amana",
   "Approve and release": "Idhinisha na utoe maharagwe",
@@ -363,8 +352,6 @@
   "Cancel this date": "Ghairi tarehe hii",
   "Cancel this date: {date}": "Ghairi tarehe hii: {date}",
   "Cancel this event? Everyone will see it as cancelled.": "Ghairi tukio hili? Kila mtu ataliona kama limeghairiwa.",
-  "Cancel this hold and refund the credits?": "Ghairi uzuiaji huu na urudishe mikopo?",
-  "Cancel this transaction and return the post to the market?": "Ghairi muamala huu na urudishe chapisho sokoni?",
   "Cancel {date} and make a one-off on another date?": "Ungependa kughairi {date} na kufanya tukio la mara moja kwa tarehe nyingine?",
   "Cancel {date}? Everyone going that day is told.": "Ungependa kughairi {date}? Kila mtu anayehudhuria siku hiyo ataarifiwa.",
   "Cancel, and keep near {town}": "Ghairi, na ubaki karibu na {town}",
@@ -589,7 +576,6 @@
   "Credit Line": "Kiwango cha Mkopo",
   "Credits (🫘 Beans)": "Salio (🫘 Maharagwe)",
   "Credits transacted through community exchange": "Mikopo iliyofanyiwa muamala kupitia ubadilishanaji wa jumuiya",
-  "Credits will be reserved based on this estimate.": "Mikopo itatengwa kulingana na makadirio haya.",
   "Crystal": "Fuwele",
   "Current Commons Balance": "Salio la Sasa la Mali za Pamoja",
   "Customer: {name}": "Mteja: {name}",
@@ -730,7 +716,6 @@
   "Failed to approve member": "Imeshindwa kuidhinisha mwanachama",
   "Failed to approve offer. Check your balance.": "Imeshindwa kuidhinisha ofa. Angalia salio lako.",
   "Failed to block user. Please try again.": "Imeshindwa kumzuia mtumiaji. Tafadhali jaribu tena.",
-  "Failed to cancel hold.": "Imeshindwa kughairi uzuiaji.",
   "Failed to cancel request": "Imeshindwa kughairi ombi",
   "Failed to cancel transaction": "Imeshindwa kughairi muamala",
   "Failed to cancel wind-up": "Imeshindwa kughairi ufungaji",
@@ -829,7 +814,6 @@
   "Formula": "Fomula",
   "Found a link to your {platform} channel. Would you like to share it to The Pulse?": "Imepata kiungo cha njia yako ya {platform}. Je, ungependa kukishiriki kwenye Mwenendo?",
   "Founding": "Waanzilishi",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Bure kuazima. Hakuna kinachozuiliwa: mkopeshaji anakubali kwanza.",
   "Free, a swap, or ask": "Bure, kubadilishana, au omba",
   "Freeze Credit": "Gandisha Mkopo",
   "Friends": "Marafiki",
@@ -897,7 +881,6 @@
   "Hide this post from feed?": "Ficha chapisho hili kwenye mlisho?",
   "Hide {name}'s 12 words": "Ficha maneno 12 ya {name}",
   "History": "Historia",
-  "Hold cancelled and credits refunded.": "Uzuiaji umeghairiwa na mikopo imerejeshwa.",
   "Holiday Mode": "Hali ya Likizo",
   "Home\u0004tab": "Nyumbani",
   "Home is full: remove a card to add one.": "Nyumbani imejaa: ondoa kadi moja ili kuongeza nyingine.",
@@ -1297,7 +1280,6 @@
   "Nothing has come from your phone yet. This code is from {host}. If your phone says it is from a server it doesn't use, open BeanPool at your own community's address, or join {host} on your phone first, then scan again. If your phone shows no digits, update the BeanPool app on it, then scan again.": "Bado hakuna kilichofika kutoka kwenye simu yako. Msimbo huu unatoka {host}. Simu yako ikisema unatoka kwenye seva ambayo haitumii, fungua BeanPool kwenye anwani ya jumuiya yako mwenyewe, au kwanza jiunge na {host} kwenye simu yako, kisha uchanganue tena. Simu yako isipoonyesha tarakimu, sasisha programu ya BeanPool iliyo ndani yake, kisha uchanganue tena.",
   "Nothing here yet. Be the first:": "Hakuna kitu hapa bado. Kuwa wa kwanza:",
   "Nothing is held until the lender says yes.": "Hakuna kinachozuiliwa hadi mkopeshaji akubali.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Hakuna kinachozuiliwa hadi mkopeshaji akubali. Kisha ada huenda kwenye Mkoba wa Amana wa muda, na ikirudishwa mkopeshaji huipokea ukiondoa ada ya muamala ya 1.5% {owned} ili kufadhili Hazina ya Pamoja.",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "Hakuna anayedaiwa sasa hivi, kwa hivyo hii ingefungua deni jipya la maharagwe — ndani ya kiwango cha juu kilichowekwa kwa kiungo hiki.",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "Hakuna anayedaiwa sasa hivi, kwa hivyo hii ingefungua deni jipya la hadi maharagwe {n} — ndani ya kiwango cha juu kilichowekwa kwa kiungo hiki.",
@@ -2533,7 +2515,6 @@
   "You already have an open decision (limit 1 open decision per author).": "Tayari una uamuzi ulio wazi (kikomo cha uamuzi 1 ulio wazi kwa kila mtunzi).",
   "You already have an open decision (limit 1 open per author).": "Tayari una uamuzi ulio wazi (kikomo ni uamuzi 1 wazi kwa kila mwandishi).",
   "You are already a member of this community.": "Tayari wewe ni mwanachama wa jumuiya hii.",
-  "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).": "Wewe ndiye Mpokeaji. Timiza masharti kama ilivyokubaliwa, na Mlipaji atatoa mikopo yako (utapokea kiasi kamili ukiondoa ada ya muamala ya 1.5% {owned}).",
   "You are the lead convenor of {group}. Hand the lead to someone else first, then you can leave.": "Wewe ni mratibu mkuu wa {group}. Mkabidhi mtu mwingine uongozi kwanza, kisha unaweza kuondoka.",
   "You are the lead convenor of {group}. Make one of the observers a member first, then hand the lead to them.": "Wewe ni mratibu mkuu wa {group}. Mfanye mmoja wa watazamaji kuwa mwanachama kwanza, kisha umkabidhi uongozi.",
   "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
@@ -2952,7 +2933,6 @@
     "one": "mkopo {n}",
     "other": "mikopo {n}"
   },
-  "{n} d\u0004a number of days": "siku {n}",
   "{n} day ago|{n} days ago": {
     "one": "siku {n} iliyopita",
     "other": "siku {n} zilizopita"
@@ -2981,7 +2961,6 @@
     "one": "saa {n}",
     "other": "saa {n}"
   },
-  "{n} hr\u0004a number of hours": "saa {n}",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "Bidhaa na huduma {n} imewekewa kipimo",
     "other": "Bidhaa na huduma {n} zimewekewa vipimo"
@@ -2994,7 +2973,6 @@
     "one": "ofa {n} inayoendelea",
     "other": "ofa {n} zinazoendelea"
   },
-  "{n} m\u0004a number of months": "mwezi {n}",
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "one": "mwanachama {n} amepatikana (wa kwanza {limit}: andika zaidi ya jina ili kupunguza matokeo)",
     "other": "wanachama {n} wamepatikana (wa kwanza {limit}: andika zaidi ya jina ili kupunguza matokeo)"
@@ -3061,7 +3039,6 @@
     "one": "kura {n}",
     "other": "kura {n}"
   },
-  "{n} w\u0004a number of weeks": "wiki {n}",
   "{n} waiting to be let in|{n} waiting to be let in": {
     "one": "{n} anasubiri kuruhusiwa kuingia",
     "other": "{n} wanasubiri kuruhusiwa kuingia"
@@ -3207,7 +3184,6 @@
   "✨ Generate New Invite": "✨ Tengeneza Mwaliko Mpya",
   "✨ Highest level reached": "✨ Kiwango cha juu zaidi kimefikiwa",
   "✨ Your Working Style": "✨ Mtindo Wako wa Kazi",
-  "❌ Cancel Hold": "❌ Ghairi Uzuiaji",
   "⬇️ Export mine": "⬇️ Hamisha yangu",
   "⭐ Edit rating for {name} (as {role})": "⭐ Hariri tathmini ya {name} (kama {role})",
   "⭐ Rate {name} as {role}": "⭐ Tathmini {name} kama {role}",
@@ -3295,10 +3271,6 @@
   "🔒 Send Beans (needs 1 completed trade)": "🔒 Tuma Maharagwe (inahitaji biashara 1 iliyokamilika)",
   "🔒 Send Beans (needs positive balance)": "🔒 Tuma Maharagwe (inahitaji salio chanya)",
   "🔒 This community's listings are for its members": "🔒 Matangazo ya jumuiya hii ni ya wanachama wake",
-  "🔒 Trust Hold: {n} Bean|🔒 Trust Hold: {n} Beans": {
-    "one": "🔒 Uzuiaji wa Amana: Maharagwe {n}",
-    "other": "🔒 Uzuiaji wa Amana: Maharagwe {n}"
-  },
   "🔒 You can only send beans you currently hold — direct sends require a positive balance.": "🔒 Unaweza tu kutuma maharagwe unayoshikilia kwa sasa — utumaji wa moja kwa moja unahitaji salio chanya.",
   "🔔 Notification Preferences": "🔔 Mapendeleo ya Arifa",
   "🔥 Purge Account": "🔥 Futa Akaunti Kabisa",
@@ -4267,6 +4239,7 @@
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Ujumbe huu haukusimbwa, kwa hivyo BeanPool haiwezi kuthibitisha nani aliuandika. Haujaonyeshwa.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ Weka alama kwenye angalau jumuiya moja, la sivyo inabaki hapa.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ Ulilichukua hili tarehe {date} · Maharagwe {n} yaliyoshikiliwa kwa amana",
+  "✅ You took this up on {date}": "✅ Ulilichukua hili tarehe {date}",
   "✏️ Add a title and start time": "✏️ Ongeza kichwa na wakati wa kuanza",
   "✏️ Fill required fields": "✏️ Jaza sehemu zinazohitajika",
   "⭐ Review": "⭐ Maoni",
@@ -4343,7 +4316,6 @@
   "Find a chat": "Tafuta gumzo",
   "No chats yet.": "Hakuna magumzo bado.",
   "Couldn't load your chats. Try again.": "Haikuwezekana kupakia magumzo yako. Jaribu tena.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Umeomba kupata {credits} mikopo ({net} halisi baada ya ada ya muamala ya 1.5%) {owned} kwa kutimiza hitaji hili.",
   "Copied": "Imenakiliwa",
   "Copy\u0004button: copy a message": "Nakili",
   "Copy message": "Nakili ujumbe",
@@ -4457,7 +4429,6 @@
   "Requests, approvals & rejections": "Maombi, idhini & kukataliwa",
   "Marketplace activity notifications": "Arifa za shughuli za soko",
   "Held in Trust & System": "Zilizowekwa kwa Amana & Mfumo",
-  "Credits held in trust, released, or disputed": "Mikopo iliyowekwa kwa amana, iliyotolewa, au inayobishaniwa",
   "Held in trust and system notifications": "Arifa za amana na mfumo",
   "When someone asks to join your community": "Mtu anapoomba kujiunga na jumuiya yako",
   "Control which push notifications wake up your device. Changes are saved automatically.": "Dhibiti arifa zipi zinazoamsha kifaa chako. Mabadiliko yanahifadhiwa kiotomatiki.",
@@ -4937,8 +4908,6 @@
   "ACTUAL WEIGHT (KILOS)": "UZITO HALISI (KILO)",
   "ESTIMATED YEARS": "KADIRI YA MIAKA",
   "WEIGHT (KILOS)": "UZITO (KILO)",
-  "{n} yr\u0004a number of years": "miaka {n}",
-  "{n} kg\u0004a weight in kilos": "kilo {n}",
   "{n} year|{n} years": {
     "one": "mwaka {n}",
     "other": "miaka {n}"
@@ -5119,10 +5088,6 @@
   "/ kg\u0004price per kilo": "/kg",
   "For {group} only. Who can see it stays as it is.": "Kwa {group} pekee. Nani anaweza kuliona hubaki kama lilivyo.",
   "Price unit": "Kipimo cha bei",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "Ada ya 1.5%: Msaidizi anapokea maharagwe {amount}.",
-    "other": "Ada ya 1.5%: Msaidizi anapokea maharagwe {amount}."
-  },
   "👥 Your contacts": "👥 Anwani zako",
   "👥 Import contacts": "👥 Leta anwani",
   "👥 Contacts": "👥 Anwani",
@@ -5142,6 +5107,8 @@
   "Yearly (/yr)": "Kwa Mwaka (/mwaka)",
   "Per kilo (/kg)": "Kwa Kilo (/kg)",
   "Couldn't load more posts.": "Haikuweza kupakia machapisho zaidi.",
+  "A neighbour offered to do this. Approve to hold the Beans in trust.": "Jirani amejitolea kufanya hili. Idhinisha ili maharagwe yashikiliwe kwa amana.",
+  "Could not cancel.": "Haikuweza kughairi.",
   "Update your name & photo": "Sasisha jina na picha yako",
   "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "Akaunti yako ilifutwa, lakini kivinjari hiki hakikuweza kusafishwa ({reason}). Tumia {signOut} ili kumalizia.",
   "Beans only": "Maharagwe pekee",
@@ -5149,9 +5116,5 @@
   "Pricing Guide": "Mwongozo wa Bei",
   "Polls": "Kura za Maoni",
   "Add a post": "Weka tangazo",
-  "Filters": "Vichujio",
-  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "Hakuna kinachozuiliwa hadi mkopeshaji akubali. Kisha maharagwe {n} yanashikiliwa kwa amana, na kitu kikirudishwa mkopeshaji anapokea {net}. Ada ya soko ya {rate} huenda kwenye Mali za Pamoja.",
-    "other": "Hakuna kinachozuiliwa hadi mkopeshaji akubali. Kisha maharagwe {n} yanashikiliwa kwa amana, na kitu kikirudishwa mkopeshaji anapokea {net}. Ada ya soko ya {rate} huenda kwenye Mali za Pamoja."
-  }
+  "Filters": "Vichujio"
 }

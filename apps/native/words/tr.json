@@ -843,7 +843,6 @@
   "Delete": "Sil",
   "Failed to delete post": "İlan silinemedi",
   "Approved": "Onaylandı",
-  "Funds locked in trust successfully.": "Krediler güvenle emanete alındı.",
   "The chat could not be opened.": "Sohbet açılamadı.",
   "Offer declined": "Teklif reddedildi",
   "Your message wasn't sent. It's in the chat, ready to send again.": "Mesajın gönderilemedi. Tekrar gönderebilmen için sohbette hazır bekliyor.",
@@ -877,25 +876,18 @@
   "CONFIRM ACTUAL UNITS WORKED": "ÇALIŞILAN GERÇEK BİRİMİ ONAYLA",
   "Actual time worked": "Gerçek çalışılan süre",
   "e.g. {amount}": "örn. {amount}",
-  "Adjust the final time up or down if the scope changed. The final credits released will be calculated automatically.": "Kapsam değiştiyse nihai süreyi artır veya azalt. Serbest bırakılacak son kredi otomatik olarak hesaplanacaktır.",
   "Loading": "Yükleniyor",
   "Trust transaction details are still loading. Please wait a moment and try again.": "Emanet işlem detayları hala yükleniyor. Lütfen biraz bekle ve tekrar dene.",
   "Processing...": "İşleniyor...",
   "Release Beans": "Fasulyeleri serbest bırak",
   "✅ Release Beans": "✅ Fasulyeleri serbest bırak",
   "⏳ Pending Release by {name}": "⏳ {name} Tarafından Serbest Bırakılması Bekleniyor",
-  "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "Alıcı sensin. Şartları tam olarak anlaşıldığı gibi yerine getir, ardından Ödeyen kişiden kredilerini serbest bırakmasını iste. Havuzu dengelemek için %1.5 işlem ücreti {owned} düşüldükten sonraki net tutarı alacaksın.",
   "(100% community owned)": "(%100 topluluğa ait)",
-  "Note: If this post is still visible here, you have not yet received your credits.": "Not: Bu ilan hala burada görünüyorsa kredilerini henüz almadın demektir.",
   "💬 Message {name}": "💬 {name} kişisine mesaj gönder",
   "Cancels the transaction and returns the post to the market": "İşlemi iptal eder ve ilanı pazara geri döndürür",
-  "Cancel Transaction": "İşlemi İptal Et",
-  "Return post to the market?": "İlan pazara geri döndürülsün mü?",
   "No": "Hayır",
-  "Yes, Cancel": "Evet, İptal Et",
   "Already Updated": "Zaten Güncellendi",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "Bu işlem başka bir cihazda zaten iptal edildi veya tamamlandı. Akışın otomatik olarak yenilenecektir.",
-  "❌ Cancel Trust Hold": "❌ Emanet Tutmayı İptal Et",
   "✅ Deal Completed": "✅ Takas Tamamlandı",
   "This deal has concluded successfully and credits have been processed on the Ledger.": "Bu takas başarıyla sonuçlandı ve krediler Deftere işlendi.",
   "✏️ Edit Post": "✏️ İlanı Düzenle",
@@ -920,20 +912,12 @@
   "Activating…": "Etkinleştiriliyor…",
   "▶️ Activate Offer": "▶️ Teklifi Etkinleştir",
   "Deal Established": "Takas Kuruldu",
-  "You have committed {credits} credits ({hours} hours) to a Trust Wallet for this offer.": "Bu teklif için bir Emanet Cüzdanına {credits} kredi ({hours} saat) taahhüt ettin.",
-  "You have committed {credits} credits to a Trust Wallet for this offer.": "Bu teklif için bir Emanet Cüzdanına {credits} kredi taahhüt ettin.",
-  "You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Bu ihtiyacı karşılamak için {credits} kredi ({hours} saat) kazanmayı talep ettin (%1.5 işlem ücreti düşüldükten sonra net {net}) {owned}.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Bu ihtiyacı karşılamak için {credits} kredi kazanmayı talep ettin (%1.5 işlem ücreti düşüldükten sonra net {net}) {owned}.",
   "Withdrawing...": "Geri çekiliyor...",
   "Withdraw Request": "Talebi Geri Çek",
   "Accept this Offer?": "Bu Teklif kabul edilsin mi?",
-  "🔒 Trust Wallet Protocol": "🔒 Emanet Cüzdanı Protokolü",
-  "By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Devam ederek, geçici bir Emanet Cüzdanına {credits} kredi taahhüt edersin. Tamamlandığında, sağlayıcı Ortak Alan Havuzunu finanse etmek için %1.5 işlem ücreti {owned} düşülmüş olarak kredileri alır.",
-  "By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Devam ederek, yetkilendirdiğin kredileri geçici bir Emanet Cüzdanına taahhüt edersin. Tamamlandığında, sağlayıcı Ortak Alan Havuzunu finanse etmek için %1.5 işlem ücreti {owned} düşülmüş olarak kredileri alır.",
   "TRUST COMMITMENT (HOURS)": "EMANET TAAHHÜDÜ (SAAT)",
   "Trust commitment in hours": "Saat cinsinden emanet taahhüdü",
   "Hours": "Saat",
-  "Credits will be required upon approval.": "Onay üzerine krediler gerekecektir.",
   "This post was already accepted or modified elsewhere. Refreshing your screen...": "Bu ilan başka bir yerde zaten kabul edildi veya değiştirildi. Ekranın yenileniyor...",
   "Confirm": "Onayla",
   "Finish your profile first": "Önce profilini tamamla",
@@ -952,7 +936,6 @@
   "Offered to fulfill": "Karşılamayı teklif etti",
   "💬 Message": "💬 Mesaj Gönder",
   "Deny": "Reddet",
-  "Approve & Commit": "Onayla ve Taahhüt Et",
   "★ Edit rating for {name}": "★ {name} için puanı düzenle",
   "★ Rate {name}": "★ {name} kişisini puanla",
   "Rate {n} star|Rate {n} stars": {
@@ -1366,9 +1349,7 @@
     "one": "Sağlayıcıya {n} fasulye aktarılsın mı? Bu işlem kesindir.",
     "other": "Sağlayıcıya {n} fasulye aktarılsın mı? Bu işlem kesindir."
   },
-  "Cancel Deal": "Takası İptal Et",
   "Could not cancel.": "İptal edilemedi.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "İlanı Görüntüle",
   "Notice\u0004alert title": "Bildirim",
   "Transaction details not found locally. Please try viewing the post.": "İşlem ayrıntıları yerel olarak bulunamadı. Lütfen ilanı görüntülemeyi dene.",
@@ -1598,7 +1579,6 @@
   "Beans held in trust.": "Fasulyeler güvencede tutuluyor.",
   "Payment of Beans released to you.": "Fasulye ödemesi size aktarıldı.",
   "Payment of Beans released to the provider.": "Fasulye ödemesi sağlayıcıya aktarıldı.",
-  "Trust hold cancelled and funds refunded.": "Güvence iptal edildi ve bakiye iade edildi.",
   "🔒 This message couldn't be verified, so it isn't shown.": "🔒 Bu mesaj doğrulanamadı, bu nedenle gösterilmiyor.",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Bu mesaj şifrelenmemişti, bu nedenle BeanPool kimin yazdığını doğrulayamaz. Gösterilmiyor.",
   "Shown out of the order it was written in.": "Yazıldığı sıra dışında gösteriliyor.",
@@ -1938,7 +1918,6 @@
   "Requests, approvals & rejections": "İstekler, onaylar ve retler",
   "Marketplace activity notifications": "Pazaryeri etkinliği bildirimleri",
   "Held in Trust & System": "Emanette Tutulanlar ve Sistem",
-  "Credits held in trust, released, or disputed": "Emanette tutulan, serbest bırakılan veya itiraz edilen krediler",
   "Held in trust and system notifications": "Emanet ve sistem bildirimleri",
   "Event reminders": "Etkinlik hatırlatıcıları",
   "Before an event you are going to, or interested in, starts": "Gideceğiniz veya ilgilendiğiniz bir etkinlik başlamadan önce",
@@ -4756,15 +4735,6 @@
   "Price": "Fiyat",
   "FREE": "ÜCRETSİZ",
   "Not sure what to charge? View the Community Pricing Guide": "Ne kadar isteyeceğinizden emin değil misiniz? Topluluk Fiyatlandırma Rehberini Görüntüleyin",
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "%1,5 kesinti: {amount} fasulye alacaksınız.",
-    "other": "%1,5 kesinti: {amount} fasulye alacaksınız."
-  },
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "%1,5 kesinti: Karşılayan {amount} fasulye alır.",
-    "other": "%1,5 kesinti: Karşılayan {amount} fasulye alır."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "%1,5 işlem ücreti topluluk projelerini ve ödeme gücünü finanse eder.",
   "Learn more ⓘ": "Daha fazla bilgi ⓘ",
   "🔁 Repeatable — keep listing active for ongoing bookings": "🔁 Tekrarlanabilir — devam eden rezervasyonlar için ilanı aktif tutun",
   "💸 Cash also needed — for fuel or materials": "💸 Nakit de gerekiyor — yakıt veya malzeme için",
@@ -5362,7 +5332,6 @@
   "Books: how it's going": "Defter: gidişat",
   "Fee": "Ücret",
   "Free": "Ücretsiz",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Ödünç alması ücretsizdir. Hiçbir şey tutulmaz: önce ödünç veren evet der.",
   "Go on": "Devam et",
   "Go on to post": "Paylaşmaya devam et",
   "Go straight in and add what you keep.": "Doğrudan gir ve tuttuklarını ekle.",
@@ -5380,7 +5349,6 @@
   "No thanks": "Hayır, teşekkürler",
   "No tools here yet. They come with updates of the app.": "Burada henüz araç yok. Uygulama güncellemeleriyle birlikte gelir.",
   "Nothing is held until the lender says yes.": "Ödünç veren evet diyene kadar hiçbir şey tutulmaz.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Ödünç veren evet diyene kadar hiçbir şey tutulmaz. Ardından ücret geçici bir Emanet Cüzdanına aktarılır ve geri verildiğinde ödünç veren kişi, Ortak Alan Havuzunu finanse etmek için %1.5 işlem ücreti {owned} düşülmüş olarak bunu alır.",
   "Notifications are off for BeanPool on this phone, so reminders can't show.": "Bu telefonda BeanPool için bildirimler kapalı olduğundan hatırlatıcılar gösterilemez.",
   "Open {tool}": "{tool} aç",
   "Options for {tool}": "{tool} seçenekleri",
@@ -5406,30 +5374,6 @@
   "Update": "Güncelle",
   "Update BeanPool to use it. Your version is shown at the foot of Settings.": "Kullanmak için BeanPool'u güncelle. Sürümün Ayarlar'ın en altında gösterilir.",
   "You have an unfinished post on the map. Going on replaces it.": "Haritada yarım kalmış bir ilanın var. Devam etmek bunun yerine geçer.",
-  "You have committed {credits} credits ({n} day) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} days) to a Trust Wallet for this offer.": {
-    "one": "Bu teklif için bir Emanet Cüzdanına {credits} kredi ({n} gün) taahhüt ettin.",
-    "other": "Bu teklif için bir Emanet Cüzdanına {credits} kredi ({n} gün) taahhüt ettin."
-  },
-  "You have committed {credits} credits ({n} month) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} months) to a Trust Wallet for this offer.": {
-    "one": "Bu teklif için bir Emanet Cüzdanına {credits} kredi ({n} ay) taahhüt ettin.",
-    "other": "Bu teklif için bir Emanet Cüzdanına {credits} kredi ({n} ay) taahhüt ettin."
-  },
-  "You have committed {credits} credits ({n} week) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} weeks) to a Trust Wallet for this offer.": {
-    "one": "Bu teklif için bir Emanet Cüzdanına {credits} kredi ({n} hafta) taahhüt ettin.",
-    "other": "Bu teklif için bir Emanet Cüzdanına {credits} kredi ({n} hafta) taahhüt ettin."
-  },
-  "You have requested to earn {credits} credits ({n} day) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Bu ihtiyacı karşılamak için {credits} kredi ({n} gün) kazanmayı talep ettin (%1.5 işlem ücreti düşüldükten sonra net {net}) {owned}.",
-    "other": "Bu ihtiyacı karşılamak için {credits} kredi ({n} gün) kazanmayı talep ettin (%1.5 işlem ücreti düşüldükten sonra net {net}) {owned}."
-  },
-  "You have requested to earn {credits} credits ({n} month) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Bu ihtiyacı karşılamak için {credits} kredi ({n} ay) kazanmayı talep ettin (%1.5 işlem ücreti düşüldükten sonra net {net}) {owned}.",
-    "other": "Bu ihtiyacı karşılamak için {credits} kredi ({n} ay) kazanmayı talep ettin (%1.5 işlem ücreti düşüldükten sonra net {net}) {owned}."
-  },
-  "You have requested to earn {credits} credits ({n} week) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Bu ihtiyacı karşılamak için {credits} kredi ({n} hafta) kazanmayı talep ettin (%1.5 işlem ücreti düşüldükten sonra net {net}) {owned}.",
-    "other": "Bu ihtiyacı karşılamak için {credits} kredi ({n} hafta) kazanmayı talep ettin (%1.5 işlem ücreti düşüldükten sonra net {net}) {owned}."
-  },
   "Your community asks for a profile photo before you post.": "Topluluğun paylaşım yapmadan önce bir profil fotoğrafı ister.",
   "Your community's server can't keep a copy yet, so for now it stays on this phone only.": "Topluluğunun sunucusu henüz bir kopya tutamıyor, bu yüzden şimdilik yalnızca bu telefonda kalır.",
   "for {n} day|for {n} days": {
@@ -5647,11 +5591,6 @@
   "The purpose statement is what the community judges the project or enterprise against.": "Topluluk, projeyi veya girişimi amaç metnine göre değerlendirir.",
   "Newest from elsewhere": "Başka yerlerden en yeniler",
   "{amount} · held in trust": "{amount} · emanette",
-  "Cancel Hold": "Emaneti İptal Et",
-  "Are you sure you want to cancel this hold? The Beans held in trust will be refunded.": "Bu emaneti iptal etmek istediğinden emin misin? Krediler iade edilecektir.",
-  "The hold has been cancelled and the Beans refunded.": "Emanet iptal edildi ve krediler iade edildi.",
-  "Could not cancel the hold.": "Emanet iptal edilemedi.",
-  "Cancel this deal? The Beans held in trust will be refunded.": "Bu takas iptal edilsin mi? Emanet iade edilecektir.",
   "Failed to purge account from node. Active deals holding Beans in trust may need to be completed or cancelled first.": "Hesap düğümden silinemedi. Aktif emanet işlemlerinin önce tamamlanması veya iptal edilmesi gerekebilir.",
   "When a trade cannot be agreed upon, community administrators provide transparent dispute arbitration for deals held in trust and stalled over 7 days.": "Bir takas üzerinde anlaşılamadığında, topluluk yöneticileri 7 günden uzun süre bekleyen emanetler için şeffaf anlaşmazlık hakemliği sağlar.",
   "**Release to Seller:** Disburses the Beans held in trust to the seller (with standard community fee).": "**Satıcıya Aktarma:** Emanetteki kredileri satıcıya dağıtır (standart topluluk ücretiyle).",
@@ -5805,7 +5744,6 @@
   "Add {tool} to Your tools": "{tool} aracını Araçların'a ekle",
   "After this, no copy this phone knows of can bring your account back. Only your 12 words can, so write them down first.": "Bundan sonra bu telefonun bildiği hiçbir kopya hesabını geri getiremez. Yalnızca 12 kelimen getirebilir, bu yüzden önce onları yaz.",
   "After this, no copy this phone knows of can bring your account back. Unless you have your 12 words written down, losing this phone loses your account: an admin can only move your Beans and name to a new key.": "Bundan sonra bu telefonun bildiği hiçbir kopya hesabını geri getiremez. 12 kelimeni yazmadıysan bu telefonu kaybetmek hesabını kaybetmektir: bir yönetici yalnızca Fasulyeni ve adını yeni bir anahtara taşıyabilir.",
-  "Alerts for trust events (credits locked, released, cancelled)": "Güven olayları için uyarılar (kredi kilitlendi, serbest bırakıldı, iptal edildi)",
   "All crops": "Tüm ürünler",
   "All deals": "Tüm takaslar",
   "All deals, in the Market": "Tüm takaslar, Pazar'da",
@@ -6479,6 +6417,7 @@
   "…more\u0004shows the rest of a long message": "…daha fazla",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Fasulye kapalıyken burada bir takas tamamlayamazsın, bu yüzden öneri sunamazsın. Sunucu yöneticileri sunabilir.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ Bunu {date} tarihinde üstlendin · {n} Fasulye güvencede tutuluyor",
+  "✅ You took this up on {date}": "✅ Bunu {date} tarihinde üstlendin",
   "👥 Your community's admins": "👥 Topluluğunun yöneticileri",
   "💻 Scan from a browser": "💻 Tarayıcıdan tara",
   "📋 Copy": "📋 Kopyala",
@@ -7165,10 +7104,6 @@
   "A code to sign a computer in": "Bir bilgisayarda oturum açma kodu",
   "That code signs a computer in to your community's Settings. For owners, admins and moderators: open Settings → Manage this community from a computer (Moderate, for a moderator) and scan it there.": "Bu kod bir bilgisayarı topluluğunun Ayarlar bölümüne bağlar. Sahipler, yöneticiler ve moderatörler için: Ayarlar → Bu topluluğu bir bilgisayardan yönetin (moderatör için Yönet) bölümünü açıp kodu orada tara.",
   "Open Manage from a computer": "Bilgisayardan Yönet'i aç",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "%1,5 ücret: Yardım eden {amount} fasulye alır.",
-    "other": "%1,5 ücret: Yardım eden {amount} fasulye alır."
-  },
   "{n} partner|{n} partners": {
     "one": "{n} takas ortağı",
     "other": "{n} takas ortağı"
@@ -7430,22 +7365,6 @@
     "one": "{n} kilo",
     "other": "{n} kilo"
   },
-  "You have committed {credits} credits ({n} year) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} years) to a Trust Wallet for this offer.": {
-    "one": "Bu teklif için bir Emanet Cüzdanına {credits} kredi ({n} yıl) taahhüt ettin.",
-    "other": "Bu teklif için bir Emanet Cüzdanına {credits} kredi ({n} yıl) taahhüt ettin."
-  },
-  "You have committed {credits} credits ({n} kilo) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} kilos) to a Trust Wallet for this offer.": {
-    "one": "Bu teklif için bir Emanet Cüzdanına {credits} kredi ({n} kilo) taahhüt ettin.",
-    "other": "Bu teklif için bir Emanet Cüzdanına {credits} kredi ({n} kilo) taahhüt ettin."
-  },
-  "You have requested to earn {credits} credits ({n} year) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Bu ihtiyacı karşılamak için {credits} kredi ({n} yıl) kazanmayı talep ettin (%1,5 işlem ücreti düşüldükten sonra net {net}) {owned}.",
-    "other": "Bu ihtiyacı karşılamak için {credits} kredi ({n} yıl) kazanmayı talep ettin (%1,5 işlem ücreti düşüldükten sonra net {net}) {owned}."
-  },
-  "You have requested to earn {credits} credits ({n} kilo) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Bu ihtiyacı karşılamak için {credits} kredi ({n} kilo) kazanmayı talep ettin (%1,5 işlem ücreti düşüldükten sonra net {net}) {owned}.",
-    "other": "Bu ihtiyacı karşılamak için {credits} kredi ({n} kilo) kazanmayı talep ettin (%1,5 işlem ücreti düşüldükten sonra net {net}) {owned}."
-  },
   "CONFIRM ACTUAL YEARS WORKED": "ÇALIŞILAN GERÇEK YILI ONAYLA",
   "CONFIRM ACTUAL WEIGHT (KILOS)": "GERÇEK AĞIRLIĞI ONAYLA (KİLO)",
   "TRUST COMMITMENT (UNITS)": "EMANET TAAHHÜDÜ (BİRİM)",
@@ -7505,6 +7424,7 @@
   "Couldn't load more posts.": "Daha fazla gönderi yüklenemedi.",
   "Phone or email": "Telefon veya e-posta",
   "🔍 Search": "🔍 Ara",
+  "Adjust the final time up or down if the scope changed. The Beans released are worked out from it.": "Kapsam değiştiyse son süreyi artırın veya azaltın. Serbest bırakılan fasulyeler buna göre hesaplanır.",
   "Update your name & photo": "Adını ve fotoğrafını güncelle",
   "To take BeanPool off this phone altogether, use {signOut}.": "BeanPool'u bu telefondan tamamen kaldırmak için {signOut} seçeneğini kullanın.",
   "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "BeanPool'u bu telefondan tamamen kaldırmak için geçiş yapın, ardından Ayarlar → {signOut} adımlarını izleyin.",

@@ -37,15 +37,10 @@ const MOVED = [
     // drafted in all 24 phone catalogs (components/repayment-lines.ts writes it).
     ['apps/native/app/names-list.tsx', '{amount} Bean', '{amount} Beans'],
     ['apps/native/components/InviteNamesBoxes.tsx', '{amount} Bean', '{amount} Beans'],
-    // The 1.5% fee line: a price of 1.01 leaves exactly one Bean (New Post and Edit Post, both apps).
-    ['apps/native/app/new-listing.tsx', '1.5% fee: You will receive {amount} Bean.', '1.5% fee: You will receive {amount} Beans.'],
-    ['apps/native/app/new-listing.tsx', '1.5% fee: Fulfiller receives {amount} Bean.', '1.5% fee: Fulfiller receives {amount} Beans.'],
-    ['apps/native/app/post/[id].tsx', '1.5% fee: You will receive {amount} Bean.', '1.5% fee: You will receive {amount} Beans.'],
-    ['apps/native/app/post/[id].tsx', '1.5% fee: Helper receives {amount} Bean.', '1.5% fee: Helper receives {amount} Beans.'],
-    ['apps/pwa/src/pages/MapPage.tsx', '1.5% fee: You will receive {amount} Bean.', '1.5% fee: You will receive {amount} Beans.'],
-    ['apps/pwa/src/pages/MapPage.tsx', '1.5% fee: Fulfiller receives {amount} Bean.', '1.5% fee: Fulfiller receives {amount} Beans.'],
-    ['apps/pwa/src/pages/MarketplacePage.tsx', '1.5% fee: You will receive {amount} Bean.', '1.5% fee: You will receive {amount} Beans.'],
-    ['apps/pwa/src/pages/MarketplacePage.tsx', '1.5% fee: Helper receives {amount} Bean.', '1.5% fee: Helper receives {amount} Beans.'],
+    // The market fee line under a price: a price of 1.01 leaves exactly one Bean (New Post and Edit Post, both apps), written
+    // once in core since the deal words (slice MW2).
+    ['packages/beanpool-core/src/money-words.ts', 'After the {rate} market fee you get {n} Bean.', 'After the {rate} market fee you get {n} Beans.'],
+    ['packages/beanpool-core/src/money-words.ts', 'After the {rate} market fee, the person who helps you gets {n} Bean.', 'After the {rate} market fee, the person who helps you gets {n} Beans.'],
 ];
 
 /** [file, key]: one-form counted Beans on main before this slice, for the next words slice. Only shrinks. */

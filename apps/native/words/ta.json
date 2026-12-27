@@ -844,7 +844,6 @@
   "Delete": "நீக்கு",
   "Failed to delete post": "பதிவை நீக்க முடியவில்லை",
   "Approved": "ஒப்புதல் அளிக்கப்பட்டது",
-  "Funds locked in trust successfully.": "தொகை நம்பிக்கைப் பொறுப்பில் வெற்றிகரமாகப் பூட்டப்பட்டது.",
   "The chat could not be opened.": "அரட்டையைத் திறக்க முடியவில்லை.",
   "Offer declined": "சலுகை நிராகரிக்கப்பட்டது",
   "Your message wasn't sent. It's in the chat, ready to send again.": "உங்கள் செய்தி அனுப்பப்படவில்லை. மீண்டும் அனுப்பத் தயாராக அரட்டையில் உள்ளது.",
@@ -878,25 +877,18 @@
   "CONFIRM ACTUAL UNITS WORKED": "உண்மையில் செய்த அலகுகளை உறுதிப்படுத்துக",
   "Actual time worked": "உண்மையில் வேலை செய்த நேரம்",
   "e.g. {amount}": "எ.கா. {amount}",
-  "Adjust the final time up or down if the scope changed. The final credits released will be calculated automatically.": "அளவு மாறியிருந்தால் இறுதி நேரத்தை மாற்றவும். விடுவிக்கப்படும் இறுதி வரவு தானாகக் கணக்கிடப்படும்.",
   "Loading": "ஏற்றுகிறது",
   "Trust transaction details are still loading. Please wait a moment and try again.": "பொறுப்புடைமை விவரங்கள் இன்னும் ஏற்றப்படுகின்றன. சிறிது நேரம் காத்திருந்து மீண்டும் முயற்சிக்கவும்.",
   "Processing...": "செயலாக்குகிறது...",
   "Release Beans": "பயறுகளை விடுவிக்கவும்",
   "✅ Release Beans": "✅ பயறுகளை விடுவிக்கவும்",
   "⏳ Pending Release by {name}": "⏳ {name} விடுவிப்பதற்காகக் காத்திருக்கிறது",
-  "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "நீங்கள் பெறுநர். ஒப்புக்கொண்டபடி நிபந்தனைகளை நிறைவேற்றி, பின்னர் வரவுகளை விடுவிக்குமாறு செலுத்துபவரிடம் கேளுங்கள். 1.5% பரிவர்த்தனைக் கட்டணம் {owned} போக மீதமுள்ள நிகரத் தொகையைப் பெறுவீர்கள்.",
   "(100% community owned)": "(100% சமூகம் சார்ந்தது)",
-  "Note: If this post is still visible here, you have not yet received your credits.": "குறிப்பு: இந்தப் பதிவு இன்னும் இங்கே தெரிந்தால், உங்கள் வரவுகளை நீங்கள் இன்னும் பெறவில்லை.",
   "💬 Message {name}": "💬 {name}-க்கு செய்தி அனுப்பு",
   "Cancels the transaction and returns the post to the market": "பரிவர்த்தனையை ரத்து செய்து பதிவை மீண்டும் சந்தைக்குத் திருப்பும்",
-  "Cancel Transaction": "பரிவர்த்தனையை ரத்து செய்",
-  "Return post to the market?": "பதிவை மீண்டும் சந்தைக்குத் திருப்பவா?",
   "No": "இல்லை",
-  "Yes, Cancel": "ஆம், ரத்து செய்",
   "Already Updated": "ஏற்கனவே புதுப்பிக்கப்பட்டது",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "இந்த பரிவர்த்தனை ஏற்கனவே மற்றொரு சாதனத்தில் ரத்து செய்யப்பட்டது அல்லது முடிக்கப்பட்டது. உங்கள் ஊட்டம் தானாகவே புதுப்பிக்கப்படும்.",
-  "❌ Cancel Trust Hold": "❌ பொறுப்புடைமைப் பிடிப்பை ரத்து செய்",
   "✅ Deal Completed": "✅ பரிமாற்றம் முடிந்தது",
   "This deal has concluded successfully and credits have been processed on the Ledger.": "இந்த பரிமாற்றம் வெற்றிகரமாக முடிவடைந்து பேரேட்டில் வரவுகள் பதிவு செய்யப்பட்டன.",
   "✏️ Edit Post": "✏️ பதிவைத் திருத்து",
@@ -921,20 +913,12 @@
   "Activating…": "செயல்படுத்துகிறது…",
   "▶️ Activate Offer": "▶️ சலுகையை செயல்படுத்து",
   "Deal Established": "பரிமாற்றம் உறுதியானது",
-  "You have committed {credits} credits ({hours} hours) to a Trust Wallet for this offer.": "இந்த சலுகைக்காக பொறுப்புடைமைப் பணப்பையில் {credits} வரவுகளை ({hours} மணிநேரம்) ஒதுக்கியுள்ளீர்கள்.",
-  "You have committed {credits} credits to a Trust Wallet for this offer.": "இந்த சலுகைக்காக பொறுப்புடைமைப் பணப்பையில் {credits} வரவுகளை ஒதுக்கியுள்ளீர்கள்.",
-  "You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "இந்தத் தேவையை நிறைவேற்றுவதற்காக {credits} வரவுகளை ({hours} மணிநேரம்) (1.5% கட்டணம் போக நிகரமாக {net}) {owned} ஈட்டக் கோரியுள்ளீர்கள்.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "இந்தத் தேவையை நிறைவேற்றுவதற்காக {credits} வரவுகளை (1.5% கட்டணம் போக நிகரமாக {net}) {owned} ஈட்டக் கோரியுள்ளீர்கள்.",
   "Withdrawing...": "திரும்பப் பெறுகிறது...",
   "Withdraw Request": "கோரிக்கையைத் திரும்பப் பெறு",
   "Accept this Offer?": "இந்த சலுகையை ஏற்கவா?",
-  "🔒 Trust Wallet Protocol": "🔒 பொறுப்புடைமைப் பணப்பை நெறிமுறை",
-  "By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "தொடர்வதன் மூலம், தற்காலிக பொறுப்புடைமைப் பணப்பைக்கு {credits} வரவுகளை ஒதுக்குகிறீர்கள். முடிந்ததும், வழங்குநர் பொதுத் தொகுப்புக்கு 1.5% கட்டணம் {owned} போக வரவுகளைப் பெறுவார்.",
-  "By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "தொடர்வதன் மூலம், உங்கள் அங்கீகரிக்கப்பட்ட வரவுகளை தற்காலிக பொறுப்புடைமைப் பணப்பைக்கு ஒதுக்குகிறீர்கள். முடிந்ததும், வழங்குநர் பொதுத் தொகுப்புக்கு 1.5% கட்டணம் {owned} போக வரவுகளைப் பெறுவார்.",
   "TRUST COMMITMENT (HOURS)": "பொறுப்புடைமை ஒதுக்கீடு (மணிநேரம்)",
   "Trust commitment in hours": "மணிநேரத்தில் பொறுப்புடைமை ஒதுக்கீடு",
   "Hours": "மணிநேரம்",
-  "Credits will be required upon approval.": "ஒப்புதலின் போது வரவுகள் தேவைப்படும்.",
   "This post was already accepted or modified elsewhere. Refreshing your screen...": "இந்தப் பதிவு ஏற்கனவே வேறு இடத்தில் ஏற்கப்பட்டது அல்லது மாற்றப்பட்டது. திரை புதுப்பிக்கப்படுகிறது...",
   "Confirm": "உறுதிப்படுத்து",
   "Finish your profile first": "முதலில் உங்கள் சுயவிவரத்தை முடிக்கவும்",
@@ -953,7 +937,6 @@
   "Offered to fulfill": "நிறைவேற்ற முன்வந்தது",
   "💬 Message": "💬 செய்தி",
   "Deny": "மறு",
-  "Approve & Commit": "ஒப்புதல் அளித்து ஒதுக்கு",
   "★ Edit rating for {name}": "★ {name}-க்கான மதிப்பீட்டைத் திருத்து",
   "★ Rate {name}": "★ {name}-ஐ மதிப்பிடு",
   "Rate {n} star|Rate {n} stars": {
@@ -1367,9 +1350,7 @@
     "one": "வழங்குபவருக்கு {n} பயறு விடுவிக்கவா? இந்த முடிவு இறுதியானது.",
     "other": "வழங்குபவருக்கு {n} பயறு விடுவிக்கவா? இந்த முடிவு இறுதியானது."
   },
-  "Cancel Deal": "ஒப்பந்தத்தை ரத்து செய்",
   "Could not cancel.": "ரத்து செய்ய முடியவில்லை.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "பதிவைக் காண்க",
   "Notice\u0004alert title": "அறிவிப்பு",
   "Transaction details not found locally. Please try viewing the post.": "பரிவர்த்தனை விவரங்கள் உள்ளூரில் கிடைக்கவில்லை. பதிவைப் பார்க்க முயற்சிக்கவும்.",
@@ -1599,7 +1580,6 @@
   "Beans held in trust.": "பயறுகள் நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளன.",
   "Payment of Beans released to you.": "பயறுகள் கட்டணம் உங்களுக்கு விடுவிக்கப்பட்டது.",
   "Payment of Beans released to the provider.": "பயறுகள் கட்டணம் வழங்குநருக்கு விடுவிக்கப்பட்டது.",
-  "Trust hold cancelled and funds refunded.": "நம்பிக்கைப் பொறுப்பு ரத்து செய்யப்பட்டுத் தொகை திரும்ப வழங்கப்பட்டது.",
   "🔒 This message couldn't be verified, so it isn't shown.": "🔒 இந்தச் செய்தியைச் சரிபார்க்க முடியவில்லை, எனவே இது காட்டப்படவில்லை.",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ இந்தச் செய்தி குறியாக்கப்படவில்லை, எனவே இதை யார் எழுதினார்கள் என்பதை BeanPool உறுதிப்படுத்த முடியாது. இது காட்டப்படவில்லை.",
   "Shown out of the order it was written in.": "எழுதப்பட்ட வரிசைக்கு மாறாகக் காட்டப்படுகிறது.",
@@ -1939,7 +1919,6 @@
   "Requests, approvals & rejections": "கோரிக்கைகள், ஒப்புதல்கள் & நிராகரிப்புகள்",
   "Marketplace activity notifications": "சந்தை செயல்பாட்டு அறிவிப்புகள்",
   "Held in Trust & System": "பொறுப்பில் வைக்கப்பட்டது & கணினி",
-  "Credits held in trust, released, or disputed": "பொறுப்பில் உள்ள, விடுவிக்கப்பட்ட அல்லது தகராறில் உள்ள வரவுகள்",
   "Held in trust and system notifications": "பொறுப்பு மற்றும் கணினி அறிவிப்புகள்",
   "Event reminders": "நிகழ்வு நினைவூட்டல்கள்",
   "Before an event you are going to, or interested in, starts": "நீங்கள் செல்லும் அல்லது ஆர்வமுள்ள நிகழ்வு தொடங்குவதற்கு முன்",
@@ -4756,15 +4735,6 @@
   "Price": "விலை",
   "FREE": "இலவசம்",
   "Not sure what to charge? View the Community Pricing Guide": "எவ்வளவு கேட்பது என்று தெரியவில்லையா? சமூக விலைக் கையேட்டைக் காண்க",
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "1.5% கட்டணம்: நீங்கள் {amount} பயறு பெறுவீர்கள்.",
-    "other": "1.5% கட்டணம்: நீங்கள் {amount} பயறு பெறுவீர்கள்."
-  },
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "1.5% கட்டணம்: நிறைவேற்றுபவர் {amount} பயறு பெறுவார்.",
-    "other": "1.5% கட்டணம்: நிறைவேற்றுபவர் {amount} பயறு பெறுவார்."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "1.5% பரிவர்த்தனைக் கட்டணம் சமூகத் திட்டங்களுக்கும் நிதி நிலைத்தன்மைக்கும் உதவுகிறது.",
   "Learn more ⓘ": "மேலும் அறிக ⓘ",
   "🔁 Repeatable — keep listing active for ongoing bookings": "🔁 தொடரக்கூடியது — முன்பதிவுகளுக்குப் பட்டியலைச் செயலில் வைக்கவும்",
   "💸 Cash also needed — for fuel or materials": "💸 பணமும் தேவை — எரிபொருள் அல்லது பொருட்களுக்கு",
@@ -5362,7 +5332,6 @@
   "Books: how it's going": "கணக்குகள்: எவ்வாறு போகிறது",
   "Fee": "கட்டணம்",
   "Free": "இலவசம்",
-  "Free to borrow. Nothing is held: the lender says yes first.": "இரவல் பெற இலவசம். எதுவும் நிறுத்தி வைக்கப்படாது: முதலில் இரவல் தருபவர் ஒப்புக்கொள்ள வேண்டும்.",
   "Go on": "தொடரவும்",
   "Go on to post": "பதிவிடத் தொடரவும்",
   "Go straight in and add what you keep.": "நேரடியாகச் சென்று நீங்கள் வைத்திருப்பவற்றைச் சேர்க்கவும்.",
@@ -5380,7 +5349,6 @@
   "No thanks": "வேண்டாம், நன்றி",
   "No tools here yet. They come with updates of the app.": "இங்கே இன்னும் கருவிகள் இல்லை. அவை பயன்பாட்டின் புதுப்பிப்புகளுடன் வரும்.",
   "Nothing is held until the lender says yes.": "இரவல் தருபவர் ஒப்புக்கொள்ளும் வரை எதுவும் நிறுத்தி வைக்கப்படாது.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "இரவல் தருபவர் ஒப்புக்கொள்ளும் வரை எதுவும் நிறுத்தி வைக்கப்படாது. பின்னர் கட்டணம் தற்காலிக பொறுப்புடைமைப் பணப்பைக்குச் செல்லும், அது திரும்பியதும் இரவல் தருபவர் பொதுத் தொகுப்புக்கு 1.5% பரிவர்த்தனை கட்டணம் {owned} போக அதைப் பெறுவார்.",
   "Notifications are off for BeanPool on this phone, so reminders can't show.": "இந்தத் தொலைபேசியில் BeanPool-க்கான அறிவிப்புகள் முடக்கப்பட்டுள்ளன, எனவே நினைவூட்டல்களைக் காட்ட முடியாது.",
   "Open {tool}": "{tool}-ஐத் திறக்கவும்",
   "Options for {tool}": "{tool}-க்கான விருப்பங்கள்",
@@ -5406,30 +5374,6 @@
   "Update": "புதுப்பிக்கவும்",
   "Update BeanPool to use it. Your version is shown at the foot of Settings.": "இதைப் பயன்படுத்த BeanPool-ஐப் புதுப்பிக்கவும். உங்கள் பதிப்பு அமைப்புகளின் கீழே காட்டப்பட்டுள்ளது.",
   "You have an unfinished post on the map. Going on replaces it.": "வரைபடத்தில் உங்களிடம் முடிக்கப்படாத ஒரு பதிவு உள்ளது. தொடர்ந்தால் அது மாற்றப்படும்.",
-  "You have committed {credits} credits ({n} day) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} days) to a Trust Wallet for this offer.": {
-    "one": "இந்த சலுகைக்காக பொறுப்புடைமைப் பணப்பையில் {credits} வரவுகளை ({n} நாள்) ஒதுக்கியுள்ளீர்கள்.",
-    "other": "இந்த சலுகைக்காக பொறுப்புடைமைப் பணப்பையில் {credits} வரவுகளை ({n} நாட்கள்) ஒதுக்கியுள்ளீர்கள்."
-  },
-  "You have committed {credits} credits ({n} month) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} months) to a Trust Wallet for this offer.": {
-    "one": "இந்த சலுகைக்காக பொறுப்புடைமைப் பணப்பையில் {credits} வரவுகளை ({n} மாதம்) ஒதுக்கியுள்ளீர்கள்.",
-    "other": "இந்த சலுகைக்காக பொறுப்புடைமைப் பணப்பையில் {credits} வரவுகளை ({n} மாதங்கள்) ஒதுக்கியுள்ளீர்கள்."
-  },
-  "You have committed {credits} credits ({n} week) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} weeks) to a Trust Wallet for this offer.": {
-    "one": "இந்த சலுகைக்காக பொறுப்புடைமைப் பணப்பையில் {credits} வரவுகளை ({n} வாரம்) ஒதுக்கியுள்ளீர்கள்.",
-    "other": "இந்த சலுகைக்காக பொறுப்புடைமைப் பணப்பையில் {credits} வரவுகளை ({n} வாரங்கள்) ஒதுக்கியுள்ளீர்கள்."
-  },
-  "You have requested to earn {credits} credits ({n} day) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "இந்தத் தேவையை நிறைவேற்றுவதற்காக {credits} வரவுகளை ({n} நாள்) (1.5% கட்டணம் போக நிகரமாக {net}) {owned} ஈட்டக் கோரியுள்ளீர்கள்.",
-    "other": "இந்தத் தேவையை நிறைவேற்றுவதற்காக {credits} வரவுகளை ({n} நாட்கள்) (1.5% கட்டணம் போக நிகரமாக {net}) {owned} ஈட்டக் கோரியுள்ளீர்கள்."
-  },
-  "You have requested to earn {credits} credits ({n} month) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "இந்தத் தேவையை நிறைவேற்றுவதற்காக {credits} வரவுகளை ({n} மாதம்) (1.5% கட்டணம் போக நிகரமாக {net}) {owned} ஈட்டக் கோரியுள்ளீர்கள்.",
-    "other": "இந்தத் தேவையை நிறைவேற்றுவதற்காக {credits} வரவுகளை ({n} மாதங்கள்) (1.5% கட்டணம் போக நிகரமாக {net}) {owned} ஈட்டக் கோரியுள்ளீர்கள்."
-  },
-  "You have requested to earn {credits} credits ({n} week) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "இந்தத் தேவையை நிறைவேற்றுவதற்காக {credits} வரவுகளை ({n} வாரம்) (1.5% கட்டணம் போக நிகரமாக {net}) {owned} ஈட்டக் கோரியுள்ளீர்கள்.",
-    "other": "இந்தத் தேவையை நிறைவேற்றுவதற்காக {credits} வரவுகளை ({n} வாரங்கள்) (1.5% கட்டணம் போக நிகரமாக {net}) {owned} ஈட்டக் கோரியுள்ளீர்கள்."
-  },
   "Your community asks for a profile photo before you post.": "நீங்கள் இடுகையிடும் முன் உங்கள் சமூகம் ஒரு சுயவிவரப் புகைப்படத்தைக் கேட்கிறது.",
   "Your community's server can't keep a copy yet, so for now it stays on this phone only.": "உங்கள் சமூகத்தின் சர்வரால் இன்னும் நகலை வைத்திருக்க முடியவில்லை, எனவே இப்போதைக்கு இது இந்தத் தொலைபேசியில் மட்டுமே இருக்கும்.",
   "for {n} day|for {n} days": {
@@ -5646,11 +5590,6 @@
   "The purpose statement is what the community judges the project or enterprise against.": "நோக்க அறிக்கையைக் கொண்டே சமூகம் திட்டம் அல்லது கூட்டு முயற்சியை மதிப்பிடுகிறது.",
   "Newest from elsewhere": "மற்ற இடங்களிலிருந்து புதியவை",
   "{amount} · held in trust": "{amount} · எஸ்க்ரோவில் உள்ளது",
-  "Cancel Hold": "எஸ்க்ரோவை ரத்து செய்",
-  "Are you sure you want to cancel this hold? The Beans held in trust will be refunded.": "இந்த எஸ்க்ரோவை நிச்சயமாக ரத்து செய்ய விரும்புகிறீர்களா? கிரெடிட்கள் திரும்ப அளிக்கப்படும்.",
-  "The hold has been cancelled and the Beans refunded.": "எஸ்க்ரோ ரத்து செய்யப்பட்டு கிரெடிட்கள் திரும்ப அளிக்கப்பட்டன.",
-  "Could not cancel the hold.": "எஸ்க்ரோவை ரத்து செய்ய முடியவில்லை.",
-  "Cancel this deal? The Beans held in trust will be refunded.": "இந்த ஒப்பந்தத்தை ரத்து செய்யவா? எஸ்க்ரோ திரும்ப அளிக்கப்படும்.",
   "Failed to purge account from node. Active deals holding Beans in trust may need to be completed or cancelled first.": "முனையிலிருந்து கணக்கை அழிக்க முடியவில்லை. செயலில் உள்ள எஸ்க்ரோ வர்த்தகங்களை முதலில் முடிக்க வேண்டும் அல்லது ரத்து செய்ய வேண்டும்.",
   "When a trade cannot be agreed upon, community administrators provide transparent dispute arbitration for deals held in trust and stalled over 7 days.": "ஒரு வர்த்தகத்தில் உடன்பாடு ஏற்படாதபோது, 7 நாட்களுக்கு மேல் முடங்கிய நம்பக வைப்புகளுக்கு சமூக நிர்வாகிகள் வெளிப்படையான சர்ச்சைத் தீர்ப்பை வழங்குகிறார்கள்.",
   "**Release to Seller:** Disburses the Beans held in trust to the seller (with standard community fee).": "**விற்பவருக்கு விடுவிக்கவும்:** வைக்கப்பட்ட வரவுகளை விற்பவருக்கு வழங்குகிறது (நிலையான சமூகக் கட்டணத்துடன்).",
@@ -5804,7 +5743,6 @@
   "Add {tool} to Your tools": "{tool}-ஐ உங்கள் கருவிகளில் சேர்",
   "After this, no copy this phone knows of can bring your account back. Only your 12 words can, so write them down first.": "இதற்குப் பிறகு, இந்தத் தொலைபேசிக்குத் தெரிந்த எந்த நகலாலும் உங்கள் கணக்கை மீட்டெடுக்க முடியாது. உங்கள் 12 சொற்களால் மட்டுமே முடியும், எனவே முதலில் அவற்றை எழுதி வைத்துக்கொள்ளவும்.",
   "After this, no copy this phone knows of can bring your account back. Unless you have your 12 words written down, losing this phone loses your account: an admin can only move your Beans and name to a new key.": "இதற்குப் பிறகு, இந்தத் தொலைபேசிக்குத் தெரிந்த எந்த நகலாலும் உங்கள் கணக்கை மீட்டெடுக்க முடியாது. உங்கள் 12 சொற்களை எழுதி வைத்திருந்தால் தவிர, இந்தத் தொலைபேசியை இழந்தால் உங்கள் கணக்கையும் இழப்பீர்கள்: நிர்வாகியால் உங்கள் பயறுகளையும் பெயரையும் ஒரு புதிய சாவிக்கு மட்டுமே மாற்ற முடியும்.",
-  "Alerts for trust events (credits locked, released, cancelled)": "நம்பிக்கைப் பொறுப்பு நிகழ்வுகளுக்கான எச்சரிக்கைகள் (பயறுகள் பூட்டப்பட்டன, விடுவிக்கப்பட்டன, ரத்து செய்யப்பட்டன)",
   "All crops": "எல்லாப் பயிர்களும்",
   "All deals": "அனைத்து ஒப்பந்தங்கள்",
   "All deals, in the Market": "அனைத்து ஒப்பந்தங்கள், சந்தையில்",
@@ -6479,6 +6417,7 @@
   "…more\u0004shows the rest of a long message": "…மேலும்",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ பயறுகள் அணைக்கப்பட்டுள்ளதால், இங்கே உங்களால் வர்த்தகத்தை முடிக்க முடியாது, எனவே முன்மொழிய முடியாது. முனை நிர்வாகிகளால் முடியும்.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ நீங்கள் இதை {date} அன்று எடுத்துக்கொண்டீர்கள் · {n} பயறுகள் நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளன",
+  "✅ You took this up on {date}": "✅ நீங்கள் இதை {date} அன்று எடுத்துக்கொண்டீர்கள்",
   "👥 Your community's admins": "👥 உங்கள் சமூகத்தின் நிர்வாகிகள்",
   "💻 Scan from a browser": "💻 உலாவியிலிருந்து ஸ்கேன் செய்யவும்",
   "📋 Copy": "📋 நகலெடு",
@@ -7165,10 +7104,6 @@
   "A code to sign a computer in": "கணினியை உள்நுழைய வைக்கும் குறியீடு",
   "That code signs a computer in to your community's Settings. For owners, admins and moderators: open Settings → Manage this community from a computer (Moderate, for a moderator) and scan it there.": "அந்தக் குறியீடு உங்கள் சமூகத்தின் அமைப்புகளில் கணினியை உள்நுழைய வைக்கும். உரிமையாளர்கள், நிர்வாகிகள் மற்றும் நெறியாளர்களுக்கு: அமைப்புகள் → கணினியிலிருந்து இந்தச் சமூகத்தை நிர்வகிக்கவும் (நெறியாளருக்கு மேலாண்மை செய்) என்பதைத் திறந்து அங்கே ஸ்கேன் செய்யவும்.",
   "Open Manage from a computer": "கணினியிலிருந்து நிர்வகிக்கவும் திற",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "1.5% கட்டணம்: உதவுபவர் {amount} பயறு பெறுவார்.",
-    "other": "1.5% கட்டணம்: உதவுபவர் {amount} பயறுகள் பெறுவார்."
-  },
   "{n} partner|{n} partners": {
     "one": "{n} கூட்டாளி",
     "other": "{n} கூட்டாளிகள்"
@@ -7430,22 +7365,6 @@
     "one": "{n} கிலோ",
     "other": "{n} கிலோ"
   },
-  "You have committed {credits} credits ({n} year) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} years) to a Trust Wallet for this offer.": {
-    "one": "இந்த சலுகைக்காக பொறுப்புடைமைப் பணப்பையில் {credits} வரவுகளை ({n} ஆண்டு) ஒதுக்கியுள்ளீர்கள்.",
-    "other": "இந்த சலுகைக்காக பொறுப்புடைமைப் பணப்பையில் {credits} வரவுகளை ({n} ஆண்டுகள்) ஒதுக்கியுள்ளீர்கள்."
-  },
-  "You have committed {credits} credits ({n} kilo) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} kilos) to a Trust Wallet for this offer.": {
-    "one": "இந்த சலுகைக்காக பொறுப்புடைமைப் பணப்பையில் {credits} வரவுகளை ({n} கிலோ) ஒதுக்கியுள்ளீர்கள்.",
-    "other": "இந்த சலுகைக்காக பொறுப்புடைமைப் பணப்பையில் {credits} வரவுகளை ({n} கிலோ) ஒதுக்கியுள்ளீர்கள்."
-  },
-  "You have requested to earn {credits} credits ({n} year) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "இந்தத் தேவையை நிறைவேற்றுவதற்காக {credits} வரவுகளை ({n} ஆண்டு) (1.5% கட்டணம் போக நிகரமாக {net}) {owned} ஈட்டக் கோரியுள்ளீர்கள்.",
-    "other": "இந்தத் தேவையை நிறைவேற்றுவதற்காக {credits} வரவுகளை ({n} ஆண்டுகள்) (1.5% கட்டணம் போக நிகரமாக {net}) {owned} ஈட்டக் கோரியுள்ளீர்கள்."
-  },
-  "You have requested to earn {credits} credits ({n} kilo) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "இந்தத் தேவையை நிறைவேற்றுவதற்காக {credits} வரவுகளை ({n} கிலோ) (1.5% கட்டணம் போக நிகரமாக {net}) {owned} ஈட்டக் கோரியுள்ளீர்கள்.",
-    "other": "இந்தத் தேவையை நிறைவேற்றுவதற்காக {credits} வரவுகளை ({n} கிலோ) (1.5% கட்டணம் போக நிகரமாக {net}) {owned} ஈட்டக் கோரியுள்ளீர்கள்."
-  },
   "CONFIRM ACTUAL YEARS WORKED": "உண்மையில் வேலை செய்த ஆண்டுகளை உறுதிப்படுத்துக",
   "CONFIRM ACTUAL WEIGHT (KILOS)": "உண்மையான எடையை (கிலோ) உறுதிப்படுத்துக",
   "TRUST COMMITMENT (UNITS)": "பொறுப்புடைமை ஒதுக்கீடு (அலகுகள்)",
@@ -7505,6 +7424,7 @@
   "Couldn't load more posts.": "மேலும் இடுகைகளை ஏற்ற முடியவில்லை.",
   "Phone or email": "தொலைபேசி அல்லது மின்னஞ்சல்",
   "🔍 Search": "🔍 தேடுக",
+  "Adjust the final time up or down if the scope changed. The Beans released are worked out from it.": "வேலையின் அளவு மாறினால் இறுதி நேரத்தைக் கூட்டவும் அல்லது குறைக்கவும். விடுவிக்கப்படும் பயறுகள் அதிலிருந்து கணக்கிடப்படும்.",
   "Update your name & photo": "உங்கள் பெயரையும் படத்தையும் புதுப்பிக்கவும்",
   "To take BeanPool off this phone altogether, use {signOut}.": "BeanPool-ஐ முழுமையாக அகற்ற, {signOut} என்பதைப் பயன்படுத்தவும்.",
   "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "இந்தத் தொலைபேசியிலிருந்து BeanPool-ஐ முழுமையாக அகற்ற, சமூகத்தை மாற்றி, பின்னர் அமைப்புகள் → {signOut} என்பதைப் பயன்படுத்தவும்.",

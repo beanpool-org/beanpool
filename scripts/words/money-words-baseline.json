@@ -5,18 +5,11 @@
       "phone": [
         "**Sending credits** unlocks the moment you complete that first trade",
         "**🌱 100% Community-Owned:** This fee is never taken for private profit. All collected credits remain fully inside the Commons Pool to support local project grants and guarantee system solvency.",
-        "Adjust the final time up or down if the scope changed. The final credits released will be calculated automatically.",
-        "Alerts for trust events (credits locked, released, cancelled)",
         "BeanPool uses a mutual credit system. Since credits represent real value and time, we recommend following this general pricing guide for your offers and needs.",
         "Browse & trade the marketplace, receive credits",
-        "By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.",
-        "By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.",
-        "Credits held in trust, released, or disputed",
         "Credits in BeanPool are backed by real community trust and exchange, not fiat currency.",
         "Credits transacted through community exchange",
-        "Credits will be required upon approval.",
         "HOW CREDITS ARE EARNED",
-        "Note: If this post is still visible here, you have not yet received your credits.",
         "Please provide a title, category, and price/credits.",
         "Receive credits",
         "Send credits after first trade (needs positive balance)",
@@ -28,72 +21,29 @@
         "Votes: {count} (Cost: {n} credits)",
         "Welcome. From day one you can browse, trade, receive credits and invite others — and your credit line is already open.",
         "Welcome. From day one you can browse, trade, receive credits and invite others — your first completed trade (or a community vouch) opens your credit line.",
-        "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).",
-        "You have committed {credits} credits ({hours} hours) to a Trust Wallet for this offer.",
-        "You have committed {credits} credits ({n} days) to a Trust Wallet for this offer.",
-        "You have committed {credits} credits ({n} kilos) to a Trust Wallet for this offer.",
-        "You have committed {credits} credits ({n} months) to a Trust Wallet for this offer.",
-        "You have committed {credits} credits ({n} weeks) to a Trust Wallet for this offer.",
-        "You have committed {credits} credits ({n} years) to a Trust Wallet for this offer.",
-        "You have committed {credits} credits to a Trust Wallet for this offer.",
-        "You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
         "{n} credits"
       ],
       "web": [
-        "Cancel this hold and refund the credits?",
         "Credits (🫘 Beans)",
-        "Credits held in trust, released, or disputed",
         "Credits transacted through community exchange",
-        "Credits will be reserved based on this estimate.",
-        "Hold cancelled and credits refunded.",
         "How Credits Are Earned",
         "Receive credits",
         "Send credits after first trade (needs positive balance)",
         "Welcome. From day one you can browse, trade, receive credits and invite others — and your credit line is already open.",
         "Welcome. From day one you can browse, trade, receive credits and invite others — your first completed trade (or a community vouch) opens your credit line.",
-        "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).",
-        "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
         "{n} credits"
       ]
     },
     "trust wallet": {
       "phone": [
         "BeanPool uses a **Trust Wallet** system to protect both buyers and sellers during a transaction.",
-        "By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.",
-        "By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.",
-        "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.",
         "The **1.5% fee** is only applied when credits are successfully released to the recipient. Trust wallet deposits and cancellations (refunds) are completely fee-exempt.",
-        "The {currency} credits are **locked in a Trust Wallet** (they leave the buyer's account but aren't given to the seller yet).",
-        "You have committed {credits} credits ({hours} hours) to a Trust Wallet for this offer.",
-        "You have committed {credits} credits ({n} days) to a Trust Wallet for this offer.",
-        "You have committed {credits} credits ({n} kilos) to a Trust Wallet for this offer.",
-        "You have committed {credits} credits ({n} months) to a Trust Wallet for this offer.",
-        "You have committed {credits} credits ({n} weeks) to a Trust Wallet for this offer.",
-        "You have committed {credits} credits ({n} years) to a Trust Wallet for this offer.",
-        "You have committed {credits} credits to a Trust Wallet for this offer.",
-        "🔒 Trust Wallet Protocol"
-      ],
-      "web": [
-        "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool."
+        "The {currency} credits are **locked in a Trust Wallet** (they leave the buyer's account but aren't given to the seller yet)."
       ]
     },
     "trust hold": {
       "phone": [
-        "Trust hold cancelled and funds refunded.",
-        "Your deals & Trust Hold",
-        "❌ Cancel Trust Hold"
-      ],
-      "web": [
-        "🔒 Trust Hold: {n} Beans"
-      ],
-      "core": [
-        "Trust hold cancelled and funds refunded."
+        "Your deals & Trust Hold"
       ]
     },
     "bean emoji": {
@@ -187,12 +137,9 @@
         "Any surplus in the Commons Pool beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.",
         "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons Pool to cover write-offs of unpaid debts.",
         "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.",
-        "By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.",
-        "By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.",
         "Commons Pool",
         "Commons pool",
         "Direct emergency support grant from Commons pool to a member",
-        "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.",
         "Passed initiatives funded automatically from the Commons Pool",
         "Pay Beans from the Commons pool straight into a project's or enterprise's account",
         "Permanently deletes your account at this community. Cancels your posts there, clears its push alerts, and settles your balance with its Commons Pool. If this phone has other communities you are a member of, it keeps your key for them. At your last one, it clears this phone.",
@@ -215,7 +162,6 @@
         "Commons Pool",
         "Commons pool",
         "Direct emergency support grant from Commons pool to a member",
-        "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.",
         "Passed initiatives funded automatically from the Commons Pool",
         "Pay Beans from the Commons pool straight into a project's or enterprise's account",
         "Permanently purges your account from this community node. Cancels active posts, clears push tokens, and settles your balance with the Commons Pool. Your key leaves this browser unless another community this web app opens still has you. The phone app, and other communities' web addresses, keep their own copy.",
@@ -229,28 +175,12 @@
     },
     "transaction fee": {
       "phone": [
-        "1.5% transaction fee funds community projects & solvency.",
-        "By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.",
-        "By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.",
-        "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.",
         "To protect the integrity of the community ledger, BeanPool applies a flat **1.5% Transaction Fee** on completed marketplace trades. Direct member-to-member transfers are free.",
         "Transaction Fee",
-        "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).",
-        "You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
         "🔒 Transaction Fee"
       ],
       "web": [
-        "1.5% transaction fee funds community projects & solvency.",
-        "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.",
-        "Transaction Fee",
-        "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).",
-        "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need."
+        "Transaction Fee"
       ]
     },
     "community fee": {
@@ -260,26 +190,21 @@
     },
     "funds": {
       "phone": [
-        "1.5% transaction fee funds community projects & solvency.",
         "100% of collected fees go directly into the **Community Commons**. These funds are then distributed to community-approved enterprises and projects through community Decisions.",
         "5. At close, passed Decisions execute automatically — the node transfers approved funds to the enterprise account.",
-        "Funds locked in trust successfully.",
         "PASSED QUEUED FOR FUNDS",
         "The Buyer **releases the funds** held in trust to complete the deal.",
-        "Trust hold cancelled and funds refunded.",
         "🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account.",
         "🎉 This project reached its funding goal! Pledged funds are held securely in the project's account."
       ],
       "web": [
-        "1.5% transaction fee funds community projects & solvency.",
         "Goes to the Commons each month: about {rate}% of your balance. It funds community projects.",
         "passed queued for funds",
         "🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account.",
         "🎉 This project reached its funding goal! Pledged funds are held securely in the project's account."
       ],
       "core": [
-        "Neighbours pool Beans for shared enterprises, and vote on what the pool funds.",
-        "Trust hold cancelled and funds refunded."
+        "Neighbours pool Beans for shared enterprises, and vote on what the pool funds."
       ],
       "node": [
         "Cannot delete enterprise account with non-zero balance ({balance} Beans). Sweep or refund funds first."
@@ -378,42 +303,17 @@
     },
     "1.5% typed in": {
       "phone": [
-        "1.5% fee: Fulfiller receives {amount} Beans.",
-        "1.5% fee: Helper receives {amount} Beans.",
-        "1.5% fee: You will receive {amount} Beans.",
-        "1.5% transaction fee funds community projects & solvency.",
-        "By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.",
-        "By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.",
         "Flat 1.5% fee on completed marketplace trades (direct member transfers are free)",
-        "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.",
         "The **1.5% fee** is only applied when credits are successfully released to the recipient. Trust wallet deposits and cancellations (refunds) are completely fee-exempt.",
-        "To protect the integrity of the community ledger, BeanPool applies a flat **1.5% Transaction Fee** on completed marketplace trades. Direct member-to-member transfers are free.",
-        "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).",
-        "You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need."
+        "To protect the integrity of the community ledger, BeanPool applies a flat **1.5% Transaction Fee** on completed marketplace trades. Direct member-to-member transfers are free."
       ],
       "web": [
-        "1.5% fee: Fulfiller receives {amount} Beans.",
-        "1.5% fee: Helper receives {amount} Beans.",
-        "1.5% fee: You will receive {amount} Beans.",
-        "1.5% transaction fee funds community projects & solvency.",
-        "Flat 1.5% fee on completed marketplace trades (direct member transfers are free)",
-        "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.",
-        "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).",
-        "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need."
+        "Flat 1.5% fee on completed marketplace trades (direct member transfers are free)"
       ],
       "core": [
-        "1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.",
-        "1.5% goes to the community. You receive {n} Beans for each one.",
         "You receive {net} of {n} Beans: 1.5% goes to the community.",
         "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).",
-        "{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.",
-        "{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community)."
+        "{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons."
       ]
     },
     "no form for one Bean": {

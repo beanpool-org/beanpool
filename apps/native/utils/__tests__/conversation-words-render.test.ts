@@ -664,3 +664,47 @@ describe('"Not seen yet" under my newest line the other person has not seen (sli
         expect(bypassing()).toEqual([]);
     });
 });
+
+// The deciding review of #3512, finding 1: a cancelled deal's line lost its listing's title, so with two deals in one chat a
+// member couldn't tell which was cancelled. Every deal line the chat holds a title for says it, once.
+describe('a deal\'s line names its listing, in a chat that carries every deal two people have', () => {
+    const line = (id: string, systemType: string, text: string, metadata: Record<string, unknown>) =>
+        ({ id, senderId: 'SYSTEM', text, type: 'system', systemType, metadata, rawTimestamp: iso(now - 60_000), timestamp: '' });
+    const said = () => Array.from(host.querySelectorAll('span')).map((s) => s.textContent);
+
+    it('held, released, cancelled (paid and free) and settled, over two deals; one whose listing the chat lacks stands alone', async () => {
+        net.answer = node({
+            getDealsBetween: [
+                { ...DM_DEALS[0], txId: 'tx-a', postId: 'p-panels', postTitle: 'Solar Panels', status: 'cancelled', buyerPubkey: 'kofi-key', sellerPubkey: ME.publicKey, iAmBuyer: false },
+                { ...DM_DEALS[0], txId: 'tx-b', postId: 'p-free', postTitle: 'Lemons', status: 'cancelled', amount_c: 0 },
+                DM_DEALS[1],
+            ],
+            getMessages: [
+                line('a', 'ESCROW_CANCELLED', 'as stored', { postId: 'p-panels', amount_c: 90000, buyerPubkey: 'kofi-key' }),
+                line('b', 'ESCROW_CANCELLED', 'as stored', { postId: 'p-free', amount_c: 0, buyerPubkey: ME.publicKey }),
+                line('c', 'ESCROW_FUNDED', '3 Beans held in trust.', { postId: 'p-eggs', amount_c: 300 }),
+                line('d', 'ESCROW_FUNDED', '9 Beans held in trust.', { postId: 'p-eggs', amount_c: 900, itemOption: 'each', count: 3, buyerPubkey: 'kofi-key' }),
+                line('e', 'ESCROW_RELEASED', 'Payment of 3 Beans released to you.', { postId: 'p-eggs', amount_c: 300 }),
+                line('f', 'ESCROW_DISPUTE_RESOLVED', 'An admin settled the dispute.', { postId: 'p-panels' }),
+                line('g', 'ESCROW_CANCELLED', 'as stored', { postId: 'p-gone', amount_c: 500, buyerPubkey: ME.publicKey }),
+            ],
+        });
+        await renderIn('en');
+        for (const words of [
+            'Solar Panels: Deal cancelled. The Beans went back to Kofi.',
+            'Lemons: Deal cancelled. It was free, so no Beans moved.',
+            'Duck eggs: 3 Beans held in trust.',
+            'Kofi took 3 of "Duck eggs". 9 Beans are held in trust.',
+            'Duck eggs: Payment of 3 Beans released to you.',
+            'Solar Panels: An admin settled the dispute.',
+            'Deal cancelled. The Beans went back to you.',
+        ]) expect(said(), words).toContain(words);
+    });
+
+    it('a free deal under way is never "held in trust" on its card', async () => {
+        net.answer = node({ getDealsBetween: [{ ...DM_DEALS[1], amount_c: 0 }, DM_DEALS[0]], getMessages: [] });
+        await renderIn('en');
+        expect(host.textContent).toContain('Duck eggs');
+        expect(host.textContent).not.toMatch(/(^|\D)0 · held in trust/);
+    });
+});

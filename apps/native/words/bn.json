@@ -842,7 +842,6 @@
   "Delete": "মুছুন",
   "Failed to delete post": "পোস্ট মুছতে ব্যর্থ হয়েছে",
   "Approved": "অনুমোদিত",
-  "Funds locked in trust successfully.": "আস্থায় অর্থ সফলভাবে লক করা হয়েছে।",
   "The chat could not be opened.": "চ্যাট খোলা যায়নি।",
   "Offer declined": "প্রস্তাব প্রত্যাখ্যান করা হয়েছে",
   "Your message wasn't sent. It's in the chat, ready to send again.": "আপনার বার্তা পাঠানো যায়নি। এটি চ্যাটে রয়েছে, পুনরায় পাঠানোর জন্য প্রস্তুত।",
@@ -876,25 +875,18 @@
   "CONFIRM ACTUAL UNITS WORKED": "কাজের প্রকৃত ইউনিট নিশ্চিত করুন",
   "Actual time worked": "কাজের প্রকৃত সময়",
   "e.g. {amount}": "যেমন {amount}",
-  "Adjust the final time up or down if the scope changed. The final credits released will be calculated automatically.": "কাজের পরিধি পরিবর্তিত হলে চূড়ান্ত সময় কম বা বেশি করুন। রিলিজ করা ক্রেডিট স্বয়ংক্রিয়ভাবে হিসাব করা হবে।",
   "Loading": "লোড হচ্ছে",
   "Trust transaction details are still loading. Please wait a moment and try again.": "আস্থার লেনদেনের বিবরণ এখনও লোড হচ্ছে। অনুগ্রহ করে একটু অপেক্ষা করে আবার চেষ্টা করুন।",
   "Processing...": "প্রক্রিয়াকরণ হচ্ছে...",
   "Release Beans": "শিম রিলিজ করুন",
   "✅ Release Beans": "✅ শিম রিলিজ করুন",
   "⏳ Pending Release by {name}": "⏳ {name} কর্তৃক রিলিজ মুলতুবি রয়েছে",
-  "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "আপনি প্রাপক। চুক্তি অনুযায়ী শর্ত পূরণ করুন, তারপর প্রদানকারীকে ক্রেডিট রিলিজ করতে বলুন। আপনি ১.৫% লেনদেন ফি {owned} বাদ দিয়ে নেট পরিমাণ পাবেন (যা তহবিলের ভারসাম্য রক্ষায় রাখা হয়)।",
   "(100% community owned)": "(১০০% সম্প্রদায়ের মালিকানাধীন)",
-  "Note: If this post is still visible here, you have not yet received your credits.": "নোট: এই পোস্টটি এখনও এখানে দৃশ্যমান থাকলে আপনি এখনও ক্রেডিট পাননি।",
   "💬 Message {name}": "💬 {name}-কে বার্তা পাঠান",
   "Cancels the transaction and returns the post to the market": "লেনদেন বাতিল করে এবং পোস্টটি বাজারে ফিরিয়ে দেয়",
-  "Cancel Transaction": "লেনদেন বাতিল করুন",
-  "Return post to the market?": "পোস্টটি বাজারে ফিরিয়ে দেবেন?",
   "No": "না",
-  "Yes, Cancel": "হ্যাঁ, বাতিল করুন",
   "Already Updated": "ইতোমধ্যে আপডেট হয়েছে",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "এই লেনদেনটি অন্য একটি ডিভাইসে ইতোমধ্যে বাতিল বা সম্পন্ন হয়েছে। আপনার ফিড স্বয়ংক্রিয়ভাবে রিফ্রেশ হবে।",
-  "❌ Cancel Trust Hold": "❌ আস্থার হোল্ড বাতিল করুন",
   "✅ Deal Completed": "✅ চুক্তি সম্পন্ন হয়েছে",
   "This deal has concluded successfully and credits have been processed on the Ledger.": "এই চুক্তিটি সফলভাবে সম্পন্ন হয়েছে এবং লেজারে ক্রেডিট প্রক্রিয়া করা হয়েছে।",
   "✏️ Edit Post": "✏️ পোস্ট সম্পাদনা করুন",
@@ -919,20 +911,12 @@
   "Activating…": "সক্রিয় করা হচ্ছে…",
   "▶️ Activate Offer": "▶️ প্রস্তাব সক্রিয় করুন",
   "Deal Established": "চুক্তি প্রতিষ্ঠিত হয়েছে",
-  "You have committed {credits} credits ({hours} hours) to a Trust Wallet for this offer.": "আপনি এই প্রস্তাবের জন্য আস্থার ওয়ালেটে {credits} ক্রেডিট ({hours} ঘণ্টা) বরাদ্দ করেছেন।",
-  "You have committed {credits} credits to a Trust Wallet for this offer.": "আপনি এই প্রস্তাবের জন্য আস্থার ওয়ালেটে {credits} ক্রেডিট বরাদ্দ করেছেন।",
-  "You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "এই প্রয়োজন মেটানোর জন্য আপনি {credits} ক্রেডিট ({hours} ঘণ্টা) (১.৫% লেনদেন ফি বাদ দিয়ে নেট {net}) {owned} উপার্জনের অনুরোধ করেছেন।",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "এই প্রয়োজন মেটানোর জন্য আপনি {credits} ক্রেডিট (১.৫% লেনদেন ফি বাদ দিয়ে নেট {net}) {owned} উপার্জনের অনুরোধ করেছেন।",
   "Withdrawing...": "প্রত্যাহার করা হচ্ছে...",
   "Withdraw Request": "অনুরোধ প্রত্যাহার করুন",
   "Accept this Offer?": "এই প্রস্তাবটি গ্রহণ করবেন?",
-  "🔒 Trust Wallet Protocol": "🔒 ট্রাস্ট ওয়ালেট প্রোটোকল",
-  "By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "এগিয়ে যাওয়ার মাধ্যমে, আপনি একটি অস্থায়ী আস্থার ওয়ালেটে {credits} ক্রেডিট বরাদ্দ করছেন। কাজ শেষ হলে, সেবাদাতা যৌথ তহবিলের ১.৫% ফি {owned} বাদ দিয়ে নেট ক্রেডিট পাবেন।",
-  "By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "এগিয়ে যাওয়ার মাধ্যমে, আপনি আপনার অনুমোদিত ক্রেডিট একটি অস্থায়ী আস্থার ওয়ালেটে বরাদ্দ করছেন। কাজ শেষ হলে, সেবাদাতা ১.৫% ফি {owned} বাদ দিয়ে নেট ক্রেডিট পাবেন।",
   "TRUST COMMITMENT (HOURS)": "আস্থার অঙ্গীকার (ঘণ্টা)",
   "Trust commitment in hours": "ঘণ্টায় আস্থার অঙ্গীকার",
   "Hours": "ঘণ্টা",
-  "Credits will be required upon approval.": "অনুমোদনের পর ক্রেডিটের প্রয়োজন হবে।",
   "This post was already accepted or modified elsewhere. Refreshing your screen...": "এই পোস্টটি ইতোমধ্যে অন্য কোথাও গৃহীত বা পরিবর্তিত হয়েছে। স্ক্রিন রিফ্রেশ হচ্ছে...",
   "Confirm": "নিশ্চিত করুন",
   "Finish your profile first": "প্রথমে আপনার প্রোফাইল সম্পূর্ণ করুন",
@@ -951,7 +935,6 @@
   "Offered to fulfill": "পূরণ করার প্রস্তাব দিয়েছেন",
   "💬 Message": "💬 বার্তা",
   "Deny": "প্রত্যাখ্যান করুন",
-  "Approve & Commit": "অনুমোদন ও অঙ্গীকার করুন",
   "★ Edit rating for {name}": "★ {name}-এর রেটিং সম্পাদনা করুন",
   "★ Rate {name}": "★ {name}-কে রেট দিন",
   "Rate {n} star|Rate {n} stars": {
@@ -1365,9 +1348,7 @@
     "one": "সেবাদাতাকে {n}টি শিম রিলিজ করবেন? এই সিদ্ধান্তটি চূড়ান্ত।",
     "other": "সেবাদাতাকে {n}টি শিম রিলিজ করবেন? এই সিদ্ধান্তটি চূড়ান্ত।"
   },
-  "Cancel Deal": "চুক্তি বাতিল করুন",
   "Could not cancel.": "বাতিল করা যায়নি।",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "পোস্ট দেখুন",
   "Notice\u0004alert title": "বিজ্ঞপ্তি",
   "Transaction details not found locally. Please try viewing the post.": "লেনদেনের বিবরণ স্থানীয়ভাবে পাওয়া যায়নি। অনুগ্রহ করে পোস্টটি দেখার চেষ্টা করুন।",
@@ -1597,7 +1578,6 @@
   "Beans held in trust.": "শিম আস্থায় রাখা হয়েছে।",
   "Payment of Beans released to you.": "শিমের পেমেন্ট আপনাকে রিলিজ করা হয়েছে।",
   "Payment of Beans released to the provider.": "শিমের পেমেন্ট সেবাদাতাকে রিলিজ করা হয়েছে।",
-  "Trust hold cancelled and funds refunded.": "আস্থার হেফাজত বাতিল করা হয়েছে এবং অর্থ ফেরত দেওয়া হয়েছে।",
   "🔒 This message couldn't be verified, so it isn't shown.": "🔒 এই বার্তাটি যাচাই করা যায়নি, তাই এটি দেখানো হচ্ছে না।",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ এই বার্তাটি এনক্রিপ্ট করা ছিল না, তাই কে লিখেছেন তা BeanPool নিশ্চিত করতে পারছে না। এটি দেখানো হচ্ছে না।",
   "Shown out of the order it was written in.": "যে ক্রমে লেখা হয়েছিল সে ক্রমে দেখানো হচ্ছে না।",
@@ -1937,7 +1917,6 @@
   "Requests, approvals & rejections": "অনুরোধ, অনুমোদন এবং প্রত্যাখ্যান",
   "Marketplace activity notifications": "মার্কেটপ্লেস কার্যকলাপের বিজ্ঞপ্তি",
   "Held in Trust & System": "আস্থায় সংরক্ষিত এবং সিস্টেম",
-  "Credits held in trust, released, or disputed": "আস্থায় সংরক্ষিত, অবমুক্ত করা, বা বিতর্কিত ক্রেডিট",
   "Held in trust and system notifications": "আস্থায় সংরক্ষিত এবং সিস্টেমের বিজ্ঞপ্তি",
   "Event reminders": "ইভেন্ট অনুস্মারক",
   "Before an event you are going to, or interested in, starts": "আপনি যাচ্ছেন বা আগ্রহী এমন কোনো ইভেন্ট শুরু হওয়ার আগে",
@@ -4742,15 +4721,6 @@
   "Price": "মূল্য",
   "FREE": "বিনামূল্যে",
   "Not sure what to charge? View the Community Pricing Guide": "কী মূল্য চাইবেন নিশ্চিত নন? কমিউনিটি প্রাইসিং গাইড দেখুন",
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "১.৫% ফি: আপনি {amount} শিম পাবেন।",
-    "other": "১.৫% ফি: আপনি {amount} শিম পাবেন।"
-  },
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "১.৫% ফি: পূরণকারী {amount} শিম পাবেন।",
-    "other": "১.৫% ফি: পূরণকারী {amount} শিম পাবেন।"
-  },
-  "1.5% transaction fee funds community projects & solvency.": "১.৫% লেনদেন ফি কমিউনিটি প্রকল্প ও আর্থিক স্থিতিশীলতায় অর্থ দেয়।",
   "Learn more ⓘ": "আরও জানুন ⓘ",
   "🔁 Repeatable — keep listing active for ongoing bookings": "🔁 পুনরাবৃত্তিযোগ্য — চলমান বুকিংয়ের জন্য তালিকা সক্রিয় রাখুন",
   "💸 Cash also needed — for fuel or materials": "💸 নগদ অর্থও প্রয়োজন — জ্বালানি বা উপকরণের জন্য",
@@ -5348,7 +5318,6 @@
   "Books: how it's going": "হিসাব-নিকাশ: কেমন চলছে",
   "Fee": "ফি",
   "Free": "বিনামূল্যে",
-  "Free to borrow. Nothing is held: the lender says yes first.": "ধার নেওয়া বিনামূল্যে। কিছুই আটকে রাখা হয় না: ধারদাতা প্রথমে সম্মতি দেন।",
   "Go on": "এগিয়ে যান",
   "Go on to post": "পোস্ট করতে এগিয়ে যান",
   "Go straight in and add what you keep.": "সরাসরি ভেতরে যান এবং আপনার সংরক্ষিত বিষয়গুলো যোগ করুন।",
@@ -5366,7 +5335,6 @@
   "No thanks": "না, ধন্যবাদ",
   "No tools here yet. They come with updates of the app.": "এখানে এখনও কোনো সরঞ্জাম নেই। অ্যাপের আপডেটের সাথে সেগুলো আসবে।",
   "Nothing is held until the lender says yes.": "ধারদাতা সম্মতি না দেওয়া পর্যন্ত কিছুই আটকে রাখা হয় না।",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "ধারদাতা সম্মতি না দেওয়া পর্যন্ত কিছুই আটকে রাখা হয় না। তারপর ফি একটি অস্থায়ী আস্থার ওয়ালেটে যায়, এবং এটি ফেরত আসার পর ধারদাতা যৌথ তহবিলের জন্য 1.5% লেনদেন ফি {owned} বাদ দিয়ে তা পাবেন।",
   "Notifications are off for BeanPool on this phone, so reminders can't show.": "এই ফোনে BeanPool-এর বিজ্ঞপ্তি বন্ধ রয়েছে, তাই অনুস্মারকগুলো দেখানো যাচ্ছে না।",
   "Open {tool}": "{tool} খুলুন",
   "Options for {tool}": "{tool}-এর বিকল্পসমূহ",
@@ -5392,30 +5360,6 @@
   "Update": "আপডেট করুন",
   "Update BeanPool to use it. Your version is shown at the foot of Settings.": "এটি ব্যবহার করতে BeanPool আপডেট করুন। আপনার সংস্করণটি সেটিংসের নিচে দেখানো হয়েছে।",
   "You have an unfinished post on the map. Going on replaces it.": "মানচিত্রে আপনার একটি অসমাপ্ত পোস্ট রয়েছে। এগিয়ে গেলে সেটি প্রতিস্থাপিত হবে।",
-  "You have committed {credits} credits ({n} day) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} days) to a Trust Wallet for this offer.": {
-    "one": "আপনি এই প্রস্তাবের জন্য আস্থার ওয়ালেটে {credits} ক্রেডিট ({n} দিন) বরাদ্দ করেছেন।",
-    "other": "আপনি এই প্রস্তাবের জন্য আস্থার ওয়ালেটে {credits} ক্রেডিট ({n} দিন) বরাদ্দ করেছেন।"
-  },
-  "You have committed {credits} credits ({n} month) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} months) to a Trust Wallet for this offer.": {
-    "one": "আপনি এই প্রস্তাবের জন্য আস্থার ওয়ালেটে {credits} ক্রেডিট ({n} মাস) বরাদ্দ করেছেন।",
-    "other": "আপনি এই প্রস্তাবের জন্য আস্থার ওয়ালেটে {credits} ক্রেডিট ({n} মাস) বরাদ্দ করেছেন।"
-  },
-  "You have committed {credits} credits ({n} week) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} weeks) to a Trust Wallet for this offer.": {
-    "one": "আপনি এই প্রস্তাবের জন্য আস্থার ওয়ালেটে {credits} ক্রেডিট ({n} সপ্তাহ) বরাদ্দ করেছেন।",
-    "other": "আপনি এই প্রস্তাবের জন্য আস্থার ওয়ালেটে {credits} ক্রেডিট ({n} সপ্তাহ) বরাদ্দ করেছেন।"
-  },
-  "You have requested to earn {credits} credits ({n} day) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "এই প্রয়োজন মেটানোর জন্য আপনি {credits} ক্রেডিট ({n} দিন) (1.5% লেনদেন ফি বাদ দিয়ে নেট {net}) {owned} উপার্জনের অনুরোধ করেছেন।",
-    "other": "এই প্রয়োজন মেটানোর জন্য আপনি {credits} ক্রেডিট ({n} দিন) (1.5% লেনদেন ফি বাদ দিয়ে নেট {net}) {owned} উপার্জনের অনুরোধ করেছেন।"
-  },
-  "You have requested to earn {credits} credits ({n} month) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "এই প্রয়োজন মেটানোর জন্য আপনি {credits} ক্রেডিট ({n} মাস) (1.5% লেনদেন ফি বাদ দিয়ে নেট {net}) {owned} উপার্জনের অনুরোধ করেছেন।",
-    "other": "এই প্রয়োজন মেটানোর জন্য আপনি {credits} ক্রেডিট ({n} মাস) (1.5% লেনদেন ফি বাদ দিয়ে নেট {net}) {owned} উপার্জনের অনুরোধ করেছেন।"
-  },
-  "You have requested to earn {credits} credits ({n} week) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "এই প্রয়োজন মেটানোর জন্য আপনি {credits} ক্রেডিট ({n} সপ্তাহ) (1.5% লেনদেন ফি বাদ দিয়ে নেট {net}) {owned} উপার্জনের অনুরোধ করেছেন।",
-    "other": "এই প্রয়োজন মেটানোর জন্য আপনি {credits} ক্রেডিট ({n} সপ্তাহ) (1.5% লেনদেন ফি বাদ দিয়ে নেট {net}) {owned} উপার্জনের অনুরোধ করেছেন।"
-  },
   "Your community asks for a profile photo before you post.": "পোস্ট করার আগে আপনার কমিউনিটি একটি প্রোফাইল ছবি দেওয়ার অনুরোধ করছে।",
   "Your community's server can't keep a copy yet, so for now it stays on this phone only.": "আপনার কমিউনিটির সার্ভার এখনও অনুলিপি রাখতে পারছে না, তাই আপাতত এটি শুধুমাত্র এই ফোনেই থাকবে।",
   "for {n} day|for {n} days": {
@@ -5647,11 +5591,6 @@
   "The purpose statement is what the community judges the project or enterprise against.": "উদ্দেশ্য বিবরণের ভিত্তিতেই কমিউনিটি প্রকল্পটি বা উদ্যোগটি মূল্যায়ন করে।",
   "Newest from elsewhere": "অন্য জায়গা থেকে নতুনগুলো",
   "{amount} · held in trust": "{amount} · এসক্রোতে রয়েছে",
-  "Cancel Hold": "এসক্রো বাতিল করুন",
-  "Are you sure you want to cancel this hold? The Beans held in trust will be refunded.": "আপনি কি নিশ্চিত যে এই এসক্রো বাতিল করতে চান? ক্রেডিট ফেরত দেওয়া হবে।",
-  "The hold has been cancelled and the Beans refunded.": "এসক্রো বাতিল করা হয়েছে এবং ক্রেডিট ফেরত দেওয়া হয়েছে।",
-  "Could not cancel the hold.": "এসক্রো বাতিল করা যায়নি।",
-  "Cancel this deal? The Beans held in trust will be refunded.": "এই চুক্তিটি বাতিল করবেন? এসক্রো ফেরত দেওয়া হবে।",
   "Failed to purge account from node. Active deals holding Beans in trust may need to be completed or cancelled first.": "সার্ভার থেকে অ্যাকাউন্ট নিশ্চিহ্ন করতে ব্যর্থ হয়েছে। সক্রিয় এসক্রো লেনদেনগুলি প্রথমে সম্পন্ন বা বাতিল করতে হতে পারে।",
   "When a trade cannot be agreed upon, community administrators provide transparent dispute arbitration for deals held in trust and stalled over 7 days.": "যখন কোনো বাণিজ্যে সমঝোতা সম্ভব হয় না, তখন সম্প্রদায় অ্যাডমিনিস্ট্রেটররা ৭ দিনের বেশি স্থবির থাকা এসক্রোর জন্য স্বচ্ছ বিরোধ সালিশ প্রদান করেন।",
   "**Release to Seller:** Disburses the Beans held in trust to the seller (with standard community fee).": "**বিক্রেতাকে ছাড়:** এসক্রো করা ক্রেডিট বিক্রেতাকে বিতরণ করে (সাধারণ সম্প্রদায় ফি সহ)।",
@@ -5805,7 +5744,6 @@
   "Add {tool} to Your tools": "{tool} আপনার সরঞ্জামে যোগ করুন",
   "After this, no copy this phone knows of can bring your account back. Only your 12 words can, so write them down first.": "এরপর এই ফোনের জানা কোনো কপি আপনার অ্যাকাউন্ট ফিরিয়ে আনতে পারবে না। শুধু আপনার 12টি শব্দ পারবে, তাই আগে সেগুলো লিখে রাখুন।",
   "After this, no copy this phone knows of can bring your account back. Unless you have your 12 words written down, losing this phone loses your account: an admin can only move your Beans and name to a new key.": "এরপর এই ফোনের জানা কোনো কপি আপনার অ্যাকাউন্ট ফিরিয়ে আনতে পারবে না। আপনার 12টি শব্দ লিখে না রাখলে এই ফোন হারালে আপনার অ্যাকাউন্টও হারিয়ে যাবে: একজন অ্যাডমিন শুধু আপনার শিম ও নাম একটি নতুন চাবিতে সরিয়ে দিতে পারেন।",
-  "Alerts for trust events (credits locked, released, cancelled)": "আস্থা সংক্রান্ত ঘটনার সতর্কবার্তা (ক্রেডিট আটকানো, ছাড়া বা বাতিল হলে)",
   "All crops": "সব ফসল",
   "All deals": "সব চুক্তি",
   "All deals, in the Market": "বাজারে সব চুক্তি",
@@ -6479,6 +6417,7 @@
   "…more\u0004shows the rest of a long message": "…আরও",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ শিম বন্ধ থাকায় আপনি এখানে লেনদেন সম্পন্ন করতে পারবেন না, তাই আপনি উত্থাপন করতে পারবেন না। নোড অ্যাডমিনরা পারেন।",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ আপনি {date} তারিখে এটি নিয়েছেন · {n}টি শিম আস্থায় রাখা আছে",
+  "✅ You took this up on {date}": "✅ আপনি {date} তারিখে এটি নিয়েছেন",
   "👥 Your community's admins": "👥 আপনার কমিউনিটির অ্যাডমিনরা",
   "💻 Scan from a browser": "💻 ব্রাউজার থেকে স্ক্যান করুন",
   "📋 Copy": "📋 কপি করুন",
@@ -7169,10 +7108,6 @@
   "A code to sign a computer in": "কম্পিউটার সাইন-ইন করার কোড",
   "That code signs a computer in to your community's Settings. For owners, admins and moderators: open Settings → Manage this community from a computer (Moderate, for a moderator) and scan it there.": "এই কোডটি একটি কম্পিউটারকে আপনার কমিউনিটির সেটিংসে সাইন-ইন করায়। মালিক, অ্যাডমিন এবং মডারেটরদের জন্য: সেটিংস → একটি কম্পিউটার থেকে এই কমিউনিটি পরিচালনা করুন (মডারেটরের জন্য মডারেট) খুলুন এবং সেখানে এটি স্ক্যান করুন।",
   "Open Manage from a computer": "কম্পিউটার থেকে পরিচালনা খুলুন",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "1.5% ফি: সাহায্যকারী {amount} শিম পাবেন।",
-    "other": "1.5% ফি: সাহায্যকারী {amount} শিম পাবেন।"
-  },
   "{n} partner|{n} partners": {
     "one": "{n}জন অংশীদার",
     "other": "{n}জন অংশীদার"
@@ -7434,22 +7369,6 @@
     "one": "{n} কেজি",
     "other": "{n} কেজি"
   },
-  "You have committed {credits} credits ({n} year) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} years) to a Trust Wallet for this offer.": {
-    "one": "আপনি এই প্রস্তাবের জন্য আস্থার ওয়ালেটে {credits} ক্রেডিট ({n} বছর) বরাদ্দ করেছেন।",
-    "other": "আপনি এই প্রস্তাবের জন্য আস্থার ওয়ালেটে {credits} ক্রেডিট ({n} বছর) বরাদ্দ করেছেন।"
-  },
-  "You have committed {credits} credits ({n} kilo) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} kilos) to a Trust Wallet for this offer.": {
-    "one": "আপনি এই প্রস্তাবের জন্য আস্থার ওয়ালেটে {credits} ক্রেডিট ({n} কেজি) বরাদ্দ করেছেন।",
-    "other": "আপনি এই প্রস্তাবের জন্য আস্থার ওয়ালেটে {credits} ক্রেডিট ({n} কেজি) বরাদ্দ করেছেন।"
-  },
-  "You have requested to earn {credits} credits ({n} year) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "এই প্রয়োজন মেটানোর জন্য আপনি {credits} ক্রেডিট ({n} বছর) (1.5% লেনদেন ফি বাদ দিয়ে নেট {net}) {owned} উপার্জনের অনুরোধ করেছেন।",
-    "other": "এই প্রয়োজন মেটানোর জন্য আপনি {credits} ক্রেডিট ({n} বছর) (1.5% লেনদেন ফি বাদ দিয়ে নেট {net}) {owned} উপার্জনের অনুরোধ করেছেন।"
-  },
-  "You have requested to earn {credits} credits ({n} kilo) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "এই প্রয়োজন মেটানোর জন্য আপনি {credits} ক্রেডিট ({n} কেজি) (1.5% লেনদেন ফি বাদ দিয়ে নেট {net}) {owned} উপার্জনের অনুরোধ করেছেন।",
-    "other": "এই প্রয়োজন মেটানোর জন্য আপনি {credits} ক্রেডিট ({n} কেজি) (1.5% লেনদেন ফি বাদ দিয়ে নেট {net}) {owned} উপার্জনের অনুরোধ করেছেন।"
-  },
   "CONFIRM ACTUAL YEARS WORKED": "কাজের প্রকৃত বছর নিশ্চিত করুন",
   "CONFIRM ACTUAL WEIGHT (KILOS)": "প্রকৃত ওজন (কেজি) নিশ্চিত করুন",
   "TRUST COMMITMENT (UNITS)": "আস্থার অঙ্গীকার (ইউনিট)",
@@ -7509,6 +7428,7 @@
   "Couldn't load more posts.": "আরও পোস্ট লোড করা যায়নি।",
   "Phone or email": "ফোন বা ইমেইল",
   "🔍 Search": "🔍 অনুসন্ধান",
+  "Adjust the final time up or down if the scope changed. The Beans released are worked out from it.": "কাজের পরিধি বদলালে চূড়ান্ত সময় বাড়ান বা কমান। ছাড়া শিম তা থেকেই হিসাব হয়।",
   "Update your name & photo": "আপনার নাম ও ছবি আপডেট করুন",
   "To take BeanPool off this phone altogether, use {signOut}.": "এই ফোন থেকে BeanPool সম্পূর্ণরূপে সরাতে, {signOut} ব্যবহার করুন।",
   "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "এই ফোন থেকে BeanPool সম্পূর্ণরূপে সরাতে, কমিউনিটি পরিবর্তন করুন, তারপর সেটিংস → {signOut} ব্যবহার করুন।",

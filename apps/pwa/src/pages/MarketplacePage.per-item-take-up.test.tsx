@@ -123,7 +123,7 @@ describe("the buyer's box (§2.2): how many, or all of them", () => {
         expect(screen.getByTestId('each-all')).toHaveTextContent('All 20 for 5,500 Beans500 less than one by one');
         expect(screen.getByTestId('each-total')).toHaveTextContent('1 × 300 = 300 Beans');
         expect(radioIn('each-choose').checked).toBe(true);
-        expect(screen.queryByText(/Credits will be reserved based on this estimate/)).toBeNull();
+        expect(screen.queryByText(/held in trust when/)).toBeNull();
     });
 
     // (price for all against 20 × 300 = 6,000 one by one) -> the saving line under "All 20 for …". The same price as one by one
@@ -163,7 +163,7 @@ describe("the buyer's box (§2.2): how many, or all of them", () => {
         await click(screen.getByTestId('each-more'));
         expect((screen.getByTestId('each-count') as HTMLInputElement).value).toBe('3');
         expect(screen.getByTestId('each-total')).toHaveTextContent('3 × 300 = 900 Beans');
-        expect(screen.getByTestId('each-trust')).toHaveTextContent('900 Beans go into trust now. Rob receives 886.50 when you release them (1.5% goes to the community).');
+        expect(screen.getByTestId('each-trust')).toHaveTextContent('900 Beans are held in trust now. Rob gets 886.50 when you release them. The 1.5% market fee goes to the Commons.');
         await click(screen.getByTestId('each-confirm-btn'));
         await waitFor(() => expect(accept).toHaveBeenCalledTimes(1));
         expect(accept).toHaveBeenCalledWith('offer-panels', ME, 3, undefined, { itemOption: 'each', expect_c: 90000 });
@@ -176,7 +176,7 @@ describe("the buyer's box (§2.2): how many, or all of them", () => {
         await click(radioIn('each-all'));
         expect(radioIn('each-all').checked).toBe(true);
         expect(screen.getByTestId('each-total')).toHaveTextContent('All 20 for 5,500 Beans');
-        expect(screen.getByTestId('each-trust')).toHaveTextContent('5,500 Beans go into trust now. Rob receives 5,417.50 when you release them (1.5% goes to the community).');
+        expect(screen.getByTestId('each-trust')).toHaveTextContent('5,500 Beans are held in trust now. Rob gets 5,417.50 when you release them. The 1.5% market fee goes to the Commons.');
         await click(radioIn('each-choose'));
         expect(screen.getByTestId('each-total')).toHaveTextContent('19 × 300 = 5,700 Beans');
         await act(async () => { fireEvent.change(screen.getByTestId('each-count'), { target: { value: '20' } }); });
@@ -261,7 +261,7 @@ describe('both sides of the deal (§2.3)', () => {
         expect(screen.getByTestId('taker-line')).toHaveTextContent('✅ You took up 3 on 11 Nov · 900 Beans held in trust');
         await click(screen.getByRole('button', { name: '✅ Release Beans' }));
         expect(screen.queryByText(/ACTUAL|Actual time/i)).toBeNull();
-        expect(screen.getByText('Transferring 900 Beans to Rob')).toBeInTheDocument();
+        expect(screen.getByText('Releasing 900 Beans to Rob')).toBeInTheDocument();
         await click(screen.getByRole('button', { name: 'Release Beans' }));
         await waitFor(() => expect(complete).toHaveBeenCalledWith('tx-3', ME, undefined));
     });

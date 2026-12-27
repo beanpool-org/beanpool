@@ -59,19 +59,6 @@
   "1 member. You're first. Invite someone.": "1 учасник. Ви перші. Запросіть когось.",
   "1 of {waiting}": "1 із {waiting}",
   "1 week before": "за 1 тиждень",
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "Комісія 1,5%: виконавець отримує {amount} біб.",
-    "few": "Комісія 1,5%: виконавець отримує {amount} боби.",
-    "many": "Комісія 1,5%: виконавець отримує {amount} бобів.",
-    "other": "Комісія 1,5%: виконавець отримує {amount} боба."
-  },
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "Комісія 1,5%: ви отримаєте {amount} біб.",
-    "few": "Комісія 1,5%: ви отримаєте {amount} боби.",
-    "many": "Комісія 1,5%: ви отримаєте {amount} бобів.",
-    "other": "Комісія 1,5%: ви отримаєте {amount} боба."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "Комісія 1,5% за обмін іде на проєкти спільноти та її платоспроможність.",
   "100% Community-Owned: All collected fees remain inside the pool for local grants and solvency—never taken for private profit.": "100% власність громади: усі зібрані комісії залишаються у фонді для місцевих грантів і платоспроможності — вони ніколи не використовуються для приватного прибутку.",
   "12 words checked {date}": "12 слів перевірено {date}",
   "1y": "1 р",
@@ -104,7 +91,6 @@
   "A leader, a goal, an end date": "Керівник, мета, кінцева дата",
   "A look around the app": "Огляд додатку",
   "A member": "Учасник",
-  "A neighbour offered to do this. Approve to hold the Beans safely.": "Сусід запропонував це зробити. Схваліть, щоб надійно зарезервувати боби.",
   "A new post": "Нова публікація",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a collaborator.": "Внесок 0 є дійсним: той, хто допомагає керувати без застави рейтингу, все одно може бути співавтором.",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a keeper.": "Внесок 0 є дійсним: той, хто допомагає керувати без застави рейтингу, все одно може бути доглядачем.",
@@ -250,7 +236,6 @@
   "Appearance": "Зовнішній вигляд",
   "Apply — {distance} radius": "Застосувати — радіус {distance}",
   "Approve": "Схвалити",
-  "Approve & Hold in Trust": "Схвалити та передати в траст",
   "Approve Bid ({amount} 🫘)": "Схвалити пропозицію ({amount} 🫘)",
   "Approve and hold in trust": "Схвалити та передати на довірче утримання",
   "Approve and release": "Схвалити та переказати боби",
@@ -383,8 +368,6 @@
   "Cancel this date": "Скасувати цю дату",
   "Cancel this date: {date}": "Скасувати цю дату: {date}",
   "Cancel this event? Everyone will see it as cancelled.": "Скасувати цю подію? Усі бачитимуть її як скасовану.",
-  "Cancel this hold and refund the credits?": "Скасувати це утримання та повернути кредити?",
-  "Cancel this transaction and return the post to the market?": "Скасувати цю угоду та повернути допис на ринок?",
   "Cancel {date} and make a one-off on another date?": "Скасувати {date} і створити разову подію на іншу дату?",
   "Cancel {date}? Everyone going that day is told.": "Скасувати {date}? Усіх учасників цього дня буде сповіщено.",
   "Cancel, and keep near {town}": "Скасувати й залишити «Поблизу: {town}»",
@@ -613,7 +596,6 @@
   "Credit Line": "Кредитна лінія",
   "Credits (🫘 Beans)": "Кредити (🫘 боби)",
   "Credits transacted through community exchange": "Бали, проведені через обміни у спільноті",
-  "Credits will be reserved based on this estimate.": "Кредити буде зарезервовано на основі цієї оцінки.",
   "Crystal": "Кристал",
   "Current Commons Balance": "Поточний баланс Спільного фонду",
   "Customer: {name}": "Замовник: {name}",
@@ -754,7 +736,6 @@
   "Failed to approve member": "Не вдалося схвалити учасника",
   "Failed to approve offer. Check your balance.": "Не вдалося схвалити пропозицію. Перевірте баланс.",
   "Failed to block user. Please try again.": "Не вдалося заблокувати користувача. Спробуйте ще раз.",
-  "Failed to cancel hold.": "Не вдалося скасувати утримання.",
   "Failed to cancel request": "Не вдалося скасувати запит",
   "Failed to cancel transaction": "Не вдалося скасувати угоду",
   "Failed to cancel wind-up": "Не вдалося скасувати ліквідацію",
@@ -853,7 +834,6 @@
   "Formula": "Формула",
   "Found a link to your {platform} channel. Would you like to share it to The Pulse?": "Знайдено посилання на ваш канал {platform}. Хочете поділитися ним у Пульсі?",
   "Founding": "Засновники",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Позичання безкоштовне. Нічого не утримується: позикодавець спершу має погодитися.",
   "Free, a swap, or ask": "Безкоштовно, обмін або за домовленістю",
   "Freeze Credit": "Заморозити кредит",
   "Friends": "Друзі",
@@ -921,7 +901,6 @@
   "Hide this post from feed?": "Приховати цей допис зі стрічки?",
   "Hide {name}'s 12 words": "Сховати 12 слів «{name}»",
   "History": "Історія",
-  "Hold cancelled and credits refunded.": "Утримання скасовано, кредити повернено.",
   "Holiday Mode": "Режим відпустки",
   "Home\u0004tab": "Головна",
   "Home is full: remove a card to add one.": "Головна заповнена: приберіть одну картку, щоб додати нову.",
@@ -1337,7 +1316,6 @@
   "Nothing has come from your phone yet. This code is from {host}. If your phone says it is from a server it doesn't use, open BeanPool at your own community's address, or join {host} on your phone first, then scan again. If your phone shows no digits, update the BeanPool app on it, then scan again.": "З вашого телефона поки нічого не надійшло. Цей код із {host}. Якщо телефон каже, що код із сервера, який він не використовує, відкрийте BeanPool за адресою вашої власної спільноти або спершу приєднайтеся до {host} на телефоні, а тоді відскануйте знову. Якщо телефон не показує цифр, оновіть на ньому застосунок BeanPool, а тоді відскануйте знову.",
   "Nothing here yet. Be the first:": "Тут поки нічого немає. Будьте першими:",
   "Nothing is held until the lender says yes.": "Нічого не утримується, доки позикодавець не погодиться.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Нічого не утримується, доки позикодавець не погодиться. Потім плата надходить у тимчасовий Довірчий гаманець, а після повернення позикодавець отримує її за вирахуванням 1.5% комісії {owned} до Спільного фонду.",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "Зараз ніхто нікому не винен, тому це відкриє новий борг у бобах — у межах встановленої для цього зв'язку стелі.",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "Зараз ніхто нікому не винен, тому це відкриє новий борг до {n} боба — у межах встановленої для цього зв'язку стелі.",
@@ -2639,7 +2617,6 @@
   "You already have an open decision (limit 1 open decision per author).": "У вас уже є відкрите рішення (обмеження: 1 відкрите рішення на автора).",
   "You already have an open decision (limit 1 open per author).": "У вас уже є відкрите рішення (ліміт: 1 відкрите на автора).",
   "You are already a member of this community.": "Ви вже є учасником цієї спільноти.",
-  "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).": "Ви — отримувач. Виконайте умови точно за домовленістю, і платник розблокує ваші кредити (ви отримаєте чисту суму за вирахуванням 1.5% комісії за транзакцію {owned}).",
   "You are the lead convenor of {group}. Hand the lead to someone else first, then you can leave.": "Ви є старшим координатором групи {group}. Спочатку передайте керівництво комусь іншому, після чого зможете вийти.",
   "You are the lead convenor of {group}. Make one of the observers a member first, then hand the lead to them.": "Ви є головним координатором {group}. Спершу зробіть одного зі спостерігачів учасником, а потім передайте йому керівництво.",
   "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
@@ -3106,7 +3083,6 @@
     "many": "{n} балів",
     "other": "{n} балів"
   },
-  "{n} d\u0004a number of days": "{n} д",
   "{n} day ago|{n} days ago": {
     "one": "{n} день тому",
     "few": "{n} дні тому",
@@ -3149,7 +3125,6 @@
     "many": "{n} годин",
     "other": "{n} години"
   },
-  "{n} hr\u0004a number of hours": "{n} год",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "Оцінено {n} товар і послугу",
     "few": "Оцінено {n} товари та послуги",
@@ -3168,7 +3143,6 @@
     "many": "{n} активних пропозицій",
     "other": "{n} активних пропозицій"
   },
-  "{n} m\u0004a number of months": "{n} міс",
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "one": "Знайдено {n} учасника (показано перші {limit}: введіть більше літер імені, щоб звузити пошук)",
     "few": "Знайдено {n} учасники (показано перші {limit}: введіть більше літер імені, щоб звузити пошук)",
@@ -3267,7 +3241,6 @@
     "many": "{n} голосів",
     "other": "{n} голосів"
   },
-  "{n} w\u0004a number of weeks": "{n} тиж",
   "{n} waiting to be let in|{n} waiting to be let in": {
     "one": "{n} очікує на допуск",
     "few": "{n} очікують на допуск",
@@ -3431,7 +3404,6 @@
   "✨ Generate New Invite": "✨ Створити нове запрошення",
   "✨ Highest level reached": "✨ Досягнуто найвищого рівня",
   "✨ Your Working Style": "✨ Ваш стиль співпраці",
-  "❌ Cancel Hold": "❌ Скасувати утримання",
   "⬇️ Export mine": "⬇️ Експортувати мої",
   "⭐ Edit rating for {name} (as {role})": "⭐ Змінити оцінку для {name} (як {role})",
   "⭐ Rate {name} as {role}": "⭐ Оцінити {name} як {role}",
@@ -3521,12 +3493,6 @@
   "🔒 Send Beans (needs 1 completed trade)": "🔒 Надіслати боби (потрібен 1 завершений обмін)",
   "🔒 Send Beans (needs positive balance)": "🔒 Надіслати боби (потрібен додатний баланс)",
   "🔒 This community's listings are for its members": "🔒 Оголошення цієї спільноти — для її учасників",
-  "🔒 Trust Hold: {n} Bean|🔒 Trust Hold: {n} Beans": {
-    "one": "🔒 Довірче утримання: {n} боб",
-    "few": "🔒 Довірче утримання: {n} боби",
-    "many": "🔒 Довірче утримання: {n} бобів",
-    "other": "🔒 Довірче утримання: {n} боба"
-  },
   "🔒 You can only send beans you currently hold — direct sends require a positive balance.": "🔒 Ви можете надсилати лише наявні боби — прямі перекази вимагають додатного балансу.",
   "🔔 Notification Preferences": "🔔 Налаштування сповіщень",
   "🔥 Purge Account": "🔥 Остаточно видалити акаунт",
@@ -4591,6 +4557,7 @@
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Це повідомлення не було зашифроване, тому BeanPool не може підтвердити автора. Воно не відображається.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ Позначте принаймні одну спільноту, інакше це залишиться тут.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ Ви взялися за це {date} · {n} бобів на довірчому утриманні",
+  "✅ You took this up on {date}": "✅ Ви взялися за це {date}",
   "✏️ Add a title and start time": "✏️ Додайте назву й час початку",
   "✏️ Fill required fields": "✏️ Заповніть обов’язкові поля",
   "⭐ Review": "⭐ Відгук",
@@ -4659,7 +4626,6 @@
   "Find a chat": "Знайти чат",
   "No chats yet.": "Чатів ще немає.",
   "Couldn't load your chats. Try again.": "Не вдалося завантажити ваші чати. Спробуйте ще раз.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Ви запросили заробити {credits} балів (чистими {net} після 1.5% комісії) {owned} за виконання цієї потреби.",
   "Copied": "Скопійовано",
   "Copy\u0004button: copy a message": "Копіювати",
   "Copy message": "Копіювати повідомлення",
@@ -4783,7 +4749,6 @@
   "Requests, approvals & rejections": "Запити, схвалення та відхилення",
   "Marketplace activity notifications": "Сповіщення про активність на ринку",
   "Held in Trust & System": "Утримання в трасті та система",
-  "Credits held in trust, released, or disputed": "Бали, утримані в трасті, виплачені або оскаржені",
   "Held in trust and system notifications": "Сповіщення про траст та системні події",
   "When someone asks to join your community": "Коли хтось запитує вступ до вашої спільноти",
   "Control which push notifications wake up your device. Changes are saved automatically.": "Виберіть, які push-сповіщення ви хочете отримувати. Зміни зберігаються автоматично.",
@@ -5291,8 +5256,6 @@
   "ACTUAL WEIGHT (KILOS)": "ФАКТИЧНА ВАГА (КГ)",
   "ESTIMATED YEARS": "ОРІЄНТОВНО РОКІВ",
   "WEIGHT (KILOS)": "ВАГА (КГ)",
-  "{n} yr\u0004a number of years": "{n} р.",
-  "{n} kg\u0004a weight in kilos": "{n} кг",
   "{n} year|{n} years": {
     "one": "{n} рік",
     "few": "{n} роки",
@@ -5495,12 +5458,6 @@
   "/ kg\u0004price per kilo": "/кг",
   "For {group} only. Who can see it stays as it is.": "Лише для {group}. Налаштування видимості залишається без змін.",
   "Price unit": "Одиниця ціни",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "Комісія 1,5%: помічник отримує {amount} біб.",
-    "few": "Комісія 1,5%: помічник отримує {amount} боби.",
-    "many": "Комісія 1,5%: помічник отримує {amount} бобів.",
-    "other": "Комісія 1,5%: помічник отримує {amount} боба."
-  },
   "👥 Your contacts": "👥 Ваші контакти",
   "👥 Import contacts": "👥 Імпортувати контакти",
   "👥 Contacts": "👥 Контакти",
@@ -5522,6 +5479,8 @@
   "Yearly (/yr)": "Щороку (/рік)",
   "Per kilo (/kg)": "За кілограм (/кг)",
   "Couldn't load more posts.": "Не вдалося завантажити більше публікацій.",
+  "A neighbour offered to do this. Approve to hold the Beans in trust.": "Сусід запропонував це зробити. Схваліть, щоб утримати боби.",
+  "Could not cancel.": "Не вдалося скасувати.",
   "Update your name & photo": "Оновити ім’я та фото",
   "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "Ваш акаунт видалено, але цей браузер не вдалося очистити ({reason}). Скористайтеся пунктом «{signOut}» для завершення.",
   "Beans only": "Лише боби",
@@ -5529,11 +5488,5 @@
   "Pricing Guide": "Довідник цін",
   "Polls": "Опитування",
   "Add a post": "Додати оголошення",
-  "Filters": "Фільтри",
-  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "Нічого не утримується, доки позикодавець не погодиться. Потім {n} біб переходить під захист, а після повернення речі позикодавець отримує {net}. Ринкова комісія {rate} іде до Спільного.",
-    "few": "Нічого не утримується, доки позикодавець не погодиться. Потім {n} боби переходять під захист, а після повернення речі позикодавець отримує {net}. Ринкова комісія {rate} іде до Спільного.",
-    "many": "Нічого не утримується, доки позикодавець не погодиться. Потім {n} бобів переходять під захист, а після повернення речі позикодавець отримує {net}. Ринкова комісія {rate} іде до Спільного.",
-    "other": "Нічого не утримується, доки позикодавець не погодиться. Потім {n} боба переходять під захист, а після повернення речі позикодавець отримує {net}. Ринкова комісія {rate} іде до Спільного."
-  }
+  "Filters": "Фільтри"
 }

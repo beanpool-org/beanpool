@@ -789,7 +789,6 @@
   "Taken up by someone else for now.": "فعلاً شخص دیگری آن را گرفته است.",
   "You've had this before · done {date}": "قبلاً این را داشته‌اید · انجام‌شده در {date}",
   "⭐ Review": "⭐ نظر",
-  "Transferring {amount} to {name}": "در حال انتقال {amount} به {name}",
   "That deal is done.": "آن معامله انجام شد.",
   "That request was declined.": "آن درخواست رد شد.",
   "That deal was cancelled.": "آن معامله لغو شد.",
@@ -2410,10 +2409,6 @@
     "one": "{count} × {price} = {n} لوبیا",
     "other": "{count} × {price} = {n} لوبیا"
   },
-  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
-    "one": "{n} لوبیا همین حالا در امانت نگه‌داشته می‌شود. وقتی آن را آزاد کنید، {net} به {name} می‌رسد (1.5% به جامعه می‌رسد).",
-    "other": "{n} لوبیا همین حالا در امانت نگه‌داشته می‌شود. وقتی آن را آزاد کنید، {net} به {name} می‌رسد (1.5% به جامعه می‌رسد)."
-  },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
     "one": "اکنون فقط {n} مانده است. {n} یا کمتر انتخاب کنید.",
     "other": "اکنون فقط {n} مانده است. {n} یا کمتر انتخاب کنید."
@@ -2475,14 +2470,6 @@
   "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "one": "تکی، {count} تا می‌شود {n} لوبیا. قیمت همه نمی‌تواند بیشتر از این باشد.",
     "other": "تکی، {count} تا می‌شود {n} لوبیا. قیمت همه نمی‌تواند بیشتر از این باشد."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
-    "one": "1.5% به جامعه می‌رسد. شما برای هر کدام {n} لوبیا دریافت می‌کنید.",
-    "other": "1.5% به جامعه می‌رسد. شما برای هر کدام {n} لوبیا دریافت می‌کنید."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
-    "one": "1.5% به جامعه می‌رسد. شما برای هر کدام {n} لوبیا یا برای همه {all} لوبیا دریافت می‌کنید.",
-    "other": "1.5% به جامعه می‌رسد. شما برای هر کدام {n} لوبیا یا برای همه {all} لوبیا دریافت می‌کنید."
   },
   "Say how many you have: a whole number from 1 to {max}.": "بگویید چند تا دارید: یک عدد صحیح از 1 تا {max}.",
   "A price for all of them needs 2 or more.": "قیمت همه، 2 تا یا بیشتر لازم دارد.",
@@ -3058,7 +3045,6 @@
   "Beans held in trust.": "لوبیاها در امانت نگهداری می‌شوند.",
   "Payment of Beans released to the provider.": "پرداخت لوبیا به ارائه‌دهنده آزاد شد.",
   "Payment of Beans released to you.": "پرداخت لوبیا به شما آزاد شد.",
-  "Trust hold cancelled and funds refunded.": "نگهداری در امانت لغو شد و موجودی بازگردانده شد.",
   "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} لوبیا در امانت نگهداری می‌شود.",
     "other": "{n} لوبیا در امانت نگهداری می‌شود."
@@ -3918,6 +3904,7 @@
   "Block {name}": "مسدود کردن {name}",
   "Unblock {name}": "رفع مسدودیت {name}",
   "Approve and hold in trust": "تأیید و نگهداری در امانت",
+  "Approve": "تأیید",
   "Cancel deal": "لغو معامله",
   "{n} hour|{n} hours": {
     "one": "{n} ساعت",
@@ -3984,6 +3971,54 @@
   "Paid {name}: {title}": "پرداخت به {name}: {title}",
   "Held, then sent back: {title}": "در امانت نگه داشته شد و سپس برگشت: {title}",
   "the seller": "فروشنده",
+  "🤝 Held in trust": "🤝 نگهداری در امانت",
+  "When Beans are held in trust, released or sent back": "وقتی لوبیا در امانت گذاشته، آزاد یا برگردانده می‌شود",
+  "Beans held in trust, released or in dispute": "لوبیای در امانت، آزادشده یا مورد اختلاف",
+  "The {rate} market fee goes to the Commons.": "کارمزد بازار {rate} به مشاع می‌رود.",
+  "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "وقتی {name} موافقت کند، {n} لوبیای شما تا وقتی بگویید کار انجام شده در امانت می‌ماند. سپس {name} {net} دریافت می‌کند. کارمزد بازار {rate} به مشاع می‌رود.",
+    "other": "وقتی {name} موافقت کند، {n} لوبیای شما تا وقتی بگویید کار انجام شده در امانت می‌ماند. سپس {name} {net} دریافت می‌کند. کارمزد بازار {rate} به مشاع می‌رود."
+  },
+  "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
+    "one": "🤝 {n} لوبیا در امانت",
+    "other": "🤝 {n} لوبیا در امانت"
+  },
+  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+    "one": "{n} لوبیا بابت {units} در امانت است.",
+    "other": "{n} لوبیا بابت {units} در امانت است."
+  },
+  "{n} Bean is held in trust.|{n} Beans are held in trust.": {
+    "one": "{n} لوبیا در امانت است.",
+    "other": "{n} لوبیا در امانت است."
+  },
+  "You asked for {n} Bean. After the {rate} market fee you get {net}.|You asked for {n} Beans. After the {rate} market fee you get {net}.": {
+    "one": "شما {n} لوبیا درخواست کردید. پس از کارمزد بازار {rate}، {net} دریافت می‌کنید.",
+    "other": "شما {n} لوبیا درخواست کردید. پس از کارمزد بازار {rate}، {net} دریافت می‌کنید."
+  },
+  "Releasing {n} Bean to {name}|Releasing {n} Beans to {name}": {
+    "one": "آزادسازی {n} لوبیا برای {name}",
+    "other": "آزادسازی {n} لوبیا برای {name}"
+  },
+  "After the {rate} market fee you get {n} Bean.|After the {rate} market fee you get {n} Beans.": {
+    "one": "پس از کارمزد بازار {rate}، {n} لوبیا دریافت می‌کنید.",
+    "other": "پس از کارمزد بازار {rate}، {n} لوبیا دریافت می‌کنید."
+  },
+  "After the {rate} market fee, the person who helps you gets {n} Bean.|After the {rate} market fee, the person who helps you gets {n} Beans.": {
+    "one": "پس از کارمزد بازار {rate}، کسی که به شما کمک می‌کند {n} لوبیا دریافت می‌کند.",
+    "other": "پس از کارمزد بازار {rate}، کسی که به شما کمک می‌کند {n} لوبیا دریافت می‌کند."
+  },
+  "{n} Bean is held in trust now. {name} gets {net} when you release it. The {rate} market fee goes to the Commons.|{n} Beans are held in trust now. {name} gets {net} when you release them. The {rate} market fee goes to the Commons.": {
+    "one": "اکنون {n} لوبیا در امانت گذاشته می‌شود. وقتی آزاد کنید {name} {net} دریافت می‌کند. کارمزد بازار {rate} به مشاع می‌رود.",
+    "other": "اکنون {n} لوبیا در امانت گذاشته می‌شود. وقتی آزاد کنید {name} {net} دریافت می‌کند. کارمزد بازار {rate} به مشاع می‌رود."
+  },
+  "After the {rate} market fee you get {n} Bean for each one.|After the {rate} market fee you get {n} Beans for each one.": {
+    "one": "پس از کارمزد بازار {rate}، برای هر عدد {n} لوبیا دریافت می‌کنید.",
+    "other": "پس از کارمزد بازار {rate}، برای هر عدد {n} لوبیا دریافت می‌کنید."
+  },
+  "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
+    "one": "پس از کارمزد بازار {rate}، برای هر عدد {n} لوبیا یا برای همه {all} لوبیا دریافت می‌کنید.",
+    "other": "پس از کارمزد بازار {rate}، برای هر عدد {n} لوبیا یا برای همه {all} لوبیا دریافت می‌کنید."
+  },
   "The Commons": "مشاع",
   "Another community": "جامعه‌ای دیگر",
   "Purchase in another community": "خرید در جامعه‌ای دیگر",
@@ -4007,5 +4042,25 @@
   },
   "This month: {trades} · {in} in · {out} out": "این ماه: {trades} · {in} ورودی · {out} خروجی",
   "This month so far: {trades} · {in} in · {out} out": "این ماه (ناقص): {trades} · {in} ورودی · {out} خروجی",
-  "This month: no trades yet.": "این ماه: هنوز داد و ستدی نیست."
+  "This month: no trades yet.": "این ماه: هنوز داد و ستدی نیست.",
+  "{rate}%": "{rate}%",
+  "The Beans are held in trust when you confirm.": "وقتی تأیید کنید، لوبیا در امانت نگهداری می‌شود.",
+  "The Beans are held in trust when {name} says yes.": "وقتی {name} موافقت کند، لوبیا در امانت نگهداری می‌شود.",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "تا زمانی که {name} موافقت نکند، چیزی نگه داشته نمی‌شود. سپس هزینه در امانت می‌ماند تا پس از بازگشت آن را آزاد کنید. کارمزد بازار {rate} به مشاع می‌رود.",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "تا زمانی که {name} موافقت نکند، چیزی نگه داشته نمی‌شود. سپس {n} لوبیا در امانت می‌ماند. پس از بازگشت آن را آزاد می‌کنید و {name} {net} دریافت می‌کند. کارمزد بازار {rate} به مشاع می‌رود.",
+    "other": "تا زمانی که {name} موافقت نکند، چیزی نگه داشته نمی‌شود. سپس {n} لوبیا در امانت می‌ماند. پس از بازگشت آن‌ها را آزاد می‌کنید و {name} {net} دریافت می‌کند. کارمزد بازار {rate} به مشاع می‌رود."
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "کار توافق‌شده را انجام دهید و سپس از {name} بخواهید لوبیا را آزاد کند. پس از کارمزد بازار {rate}، {net} دریافت می‌کنید.",
+  "Do what you agreed, then ask {name} to release the Beans.": "کار توافق‌شده را انجام دهید و سپس از {name} بخواهید لوبیا را آزاد کند.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "امانت گرفتن رایگان است. چیزی کسر نمی‌شود: ابتدا امانت‌دهنده موافقت می‌کند.",
+  "If this post still shows here, you have not had your Beans yet.": "اگر این آگهی هنوز اینجا دیده می‌شود، هنوز لوبیای خود را دریافت نکرده‌اید.",
+  "Cancel this deal? It is free, so no Beans move.": "این معامله لغو شود؟ رایگان است، پس هیچ لوبیایی جابه‌جا نمی‌شود.",
+  "Deal cancelled. It was free, so no Beans moved.": "معامله لغو شد. رایگان بود، پس هیچ لوبیایی جابه‌جا نشد.",
+  "Cancel this deal? The Beans held in trust go back to you.": "این معامله لغو شود؟ لوبیای نگه‌داشته در امانت به شما برمی‌گردد.",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "این معامله لغو شود؟ لوبیای نگه‌داشته در امانت به {name} برمی‌گردد.",
+  "Deal cancelled. The Beans went back to you.": "معامله لغو شد. لوبیا به شما برگشت.",
+  "Deal cancelled. The Beans went back to {name}.": "معامله لغو شد. لوبیا به {name} برگشت.",
+  "the buyer": "خریدار"
 }

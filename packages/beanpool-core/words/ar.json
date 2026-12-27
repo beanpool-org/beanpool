@@ -937,7 +937,6 @@
   "Taken up by someone else for now.": "أخذه شخص آخر حاليًا.",
   "You've had this before · done {date}": "سبق أن حصلت على هذا · اكتمل في {date}",
   "⭐ Review": "⭐ تقييم",
-  "Transferring {amount} to {name}": "جارٍ تحويل {amount} إلى {name}",
   "That deal is done.": "اكتملت تلك الصفقة.",
   "That request was declined.": "تم رفض ذلك الطلب.",
   "That deal was cancelled.": "أُلغيت تلك الصفقة.",
@@ -2754,14 +2753,6 @@
     "many": "{count} × {price} = {n} فاصوليا",
     "other": "{count} × {price} = {n} فاصوليا"
   },
-  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
-    "zero": "تُحفظ {n} فاصوليا بالأمانة الآن. يصل {net} إلى {name} عندما تُفرج عنها (1.5% يذهب إلى المجتمع).",
-    "one": "تُحفظ {n} فاصوليا بالأمانة الآن. يصل {net} إلى {name} عندما تُفرج عنها (1.5% يذهب إلى المجتمع).",
-    "two": "تُحفظ {n} فاصوليا بالأمانة الآن. يصل {net} إلى {name} عندما تُفرج عنها (1.5% يذهب إلى المجتمع).",
-    "few": "تُحفظ {n} فاصوليا بالأمانة الآن. يصل {net} إلى {name} عندما تُفرج عنها (1.5% يذهب إلى المجتمع).",
-    "many": "تُحفظ {n} فاصوليا بالأمانة الآن. يصل {net} إلى {name} عندما تُفرج عنها (1.5% يذهب إلى المجتمع).",
-    "other": "تُحفظ {n} فاصوليا بالأمانة الآن. يصل {net} إلى {name} عندما تُفرج عنها (1.5% يذهب إلى المجتمع)."
-  },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
     "zero": "لم يتبقَّ شيء الآن.",
     "one": "بقيت واحدة فقط الآن. اختر واحدة.",
@@ -2875,22 +2866,6 @@
     "few": "بالواحدة، {count} تبلغ {n} فاصوليا. لا يمكن أن يكون سعر الكل أكثر من ذلك.",
     "many": "بالواحدة، {count} تبلغ {n} فاصوليا. لا يمكن أن يكون سعر الكل أكثر من ذلك.",
     "other": "بالواحدة، {count} تبلغ {n} فاصوليا. لا يمكن أن يكون سعر الكل أكثر من ذلك."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
-    "zero": "1.5% يذهب إلى المجتمع. تستلم {n} فاصوليا عن كل قطعة.",
-    "one": "1.5% يذهب إلى المجتمع. تستلم {n} فاصوليا عن كل قطعة.",
-    "two": "1.5% يذهب إلى المجتمع. تستلم {n} فاصوليا عن كل قطعة.",
-    "few": "1.5% يذهب إلى المجتمع. تستلم {n} فاصوليا عن كل قطعة.",
-    "many": "1.5% يذهب إلى المجتمع. تستلم {n} فاصوليا عن كل قطعة.",
-    "other": "1.5% يذهب إلى المجتمع. تستلم {n} فاصوليا عن كل قطعة."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
-    "zero": "1.5% يذهب إلى المجتمع. تستلم {n} فاصوليا عن كل قطعة، أو {all} فاصوليا عن الكل.",
-    "one": "1.5% يذهب إلى المجتمع. تستلم {n} فاصوليا عن كل قطعة، أو {all} فاصوليا عن الكل.",
-    "two": "1.5% يذهب إلى المجتمع. تستلم {n} فاصوليا عن كل قطعة، أو {all} فاصوليا عن الكل.",
-    "few": "1.5% يذهب إلى المجتمع. تستلم {n} فاصوليا عن كل قطعة، أو {all} فاصوليا عن الكل.",
-    "many": "1.5% يذهب إلى المجتمع. تستلم {n} فاصوليا عن كل قطعة، أو {all} فاصوليا عن الكل.",
-    "other": "1.5% يذهب إلى المجتمع. تستلم {n} فاصوليا عن كل قطعة، أو {all} فاصوليا عن الكل."
   },
   "Say how many you have: a whole number from 1 to {max}.": "اذكر كم لديك: عدد صحيح من 1 إلى {max}.",
   "A price for all of them needs 2 or more.": "سعر الكل يتطلب 2 أو أكثر.",
@@ -3618,7 +3593,6 @@
   "Beans held in trust.": "فاصوليا محفوظة في الضمان.",
   "Payment of Beans released to the provider.": "تم تحرير دفعة فاصوليا لمقدّم الخدمة.",
   "Payment of Beans released to you.": "تم تحرير دفعة فاصوليا إليك.",
-  "Trust hold cancelled and funds refunded.": "تم إلغاء الضمان واسترداد الرصيد.",
   "{n} Bean held in trust.|{n} Beans held in trust.": {
     "zero": "{n} فاصوليا محفوظة في الضمان.",
     "one": "حبة فاصوليا واحدة محفوظة في الضمان.",
@@ -4610,6 +4584,7 @@
   "Block {name}": "حظر {name}",
   "Unblock {name}": "إلغاء حظر {name}",
   "Approve and hold in trust": "الموافقة والحفظ في الأمانة",
+  "Approve": "موافقة",
   "Cancel deal": "إلغاء الصفقة",
   "{n} week|{n} weeks": {
     "zero": "{n} أسبوع",
@@ -4704,6 +4679,98 @@
   "Paid {name}: {title}": "دفعت إلى {name}: {title}",
   "Held, then sent back: {title}": "حُفظت بالأمانة ثم أُعيدت: {title}",
   "the seller": "البائع",
+  "🤝 Held in trust": "🤝 محجوز في الضمان",
+  "When Beans are held in trust, released or sent back": "عند حجز الفاصوليا في الضمان أو تحريرها أو إرجاعها",
+  "Beans held in trust, released or in dispute": "فاصوليا في الضمان أو محررة أو محل نزاع",
+  "The {rate} market fee goes to the Commons.": "رسوم السوق {rate} تذهب إلى المشاع.",
+  "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "zero": "عندما يوافق {name} تُحجز {n} من فاصولياك في الضمان حتى تقول إن العمل تم. ثم يحصل {name} على {net}. رسوم السوق {rate} تذهب إلى المشاع.",
+    "one": "عندما يوافق {name} تُحجز {n} من فاصولياك في الضمان حتى تقول إن العمل تم. ثم يحصل {name} على {net}. رسوم السوق {rate} تذهب إلى المشاع.",
+    "two": "عندما يوافق {name} تُحجز {n} من فاصولياك في الضمان حتى تقول إن العمل تم. ثم يحصل {name} على {net}. رسوم السوق {rate} تذهب إلى المشاع.",
+    "few": "عندما يوافق {name} تُحجز {n} من فاصولياك في الضمان حتى تقول إن العمل تم. ثم يحصل {name} على {net}. رسوم السوق {rate} تذهب إلى المشاع.",
+    "many": "عندما يوافق {name} تُحجز {n} من فاصولياك في الضمان حتى تقول إن العمل تم. ثم يحصل {name} على {net}. رسوم السوق {rate} تذهب إلى المشاع.",
+    "other": "عندما يوافق {name} تُحجز {n} من فاصولياك في الضمان حتى تقول إن العمل تم. ثم يحصل {name} على {net}. رسوم السوق {rate} تذهب إلى المشاع."
+  },
+  "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
+    "zero": "🤝 {n} فاصوليا محجوزة في الضمان",
+    "one": "🤝 {n} فاصوليا محجوزة في الضمان",
+    "two": "🤝 {n} فاصوليا محجوزة في الضمان",
+    "few": "🤝 {n} فاصوليا محجوزة في الضمان",
+    "many": "🤝 {n} فاصوليا محجوزة في الضمان",
+    "other": "🤝 {n} فاصوليا محجوزة في الضمان"
+  },
+  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+    "zero": "{n} فاصوليا محجوزة في الضمان مقابل {units}.",
+    "one": "{n} فاصوليا محجوزة في الضمان مقابل {units}.",
+    "two": "{n} فاصوليا محجوزة في الضمان مقابل {units}.",
+    "few": "{n} فاصوليا محجوزة في الضمان مقابل {units}.",
+    "many": "{n} فاصوليا محجوزة في الضمان مقابل {units}.",
+    "other": "{n} فاصوليا محجوزة في الضمان مقابل {units}."
+  },
+  "{n} Bean is held in trust.|{n} Beans are held in trust.": {
+    "zero": "{n} فاصوليا محجوزة في الضمان.",
+    "one": "{n} فاصوليا محجوزة في الضمان.",
+    "two": "{n} فاصوليا محجوزة في الضمان.",
+    "few": "{n} فاصوليا محجوزة في الضمان.",
+    "many": "{n} فاصوليا محجوزة في الضمان.",
+    "other": "{n} فاصوليا محجوزة في الضمان."
+  },
+  "You asked for {n} Bean. After the {rate} market fee you get {net}.|You asked for {n} Beans. After the {rate} market fee you get {net}.": {
+    "zero": "طلبت {n} فاصوليا. بعد رسوم السوق {rate} تحصل على {net}.",
+    "one": "طلبت {n} فاصوليا. بعد رسوم السوق {rate} تحصل على {net}.",
+    "two": "طلبت {n} فاصوليا. بعد رسوم السوق {rate} تحصل على {net}.",
+    "few": "طلبت {n} فاصوليا. بعد رسوم السوق {rate} تحصل على {net}.",
+    "many": "طلبت {n} فاصوليا. بعد رسوم السوق {rate} تحصل على {net}.",
+    "other": "طلبت {n} فاصوليا. بعد رسوم السوق {rate} تحصل على {net}."
+  },
+  "Releasing {n} Bean to {name}|Releasing {n} Beans to {name}": {
+    "zero": "يجري تحرير {n} فاصوليا إلى {name}",
+    "one": "يجري تحرير {n} فاصوليا إلى {name}",
+    "two": "يجري تحرير {n} فاصوليا إلى {name}",
+    "few": "يجري تحرير {n} فاصوليا إلى {name}",
+    "many": "يجري تحرير {n} فاصوليا إلى {name}",
+    "other": "يجري تحرير {n} فاصوليا إلى {name}"
+  },
+  "After the {rate} market fee you get {n} Bean.|After the {rate} market fee you get {n} Beans.": {
+    "zero": "بعد رسوم السوق {rate} تحصل على {n} فاصوليا.",
+    "one": "بعد رسوم السوق {rate} تحصل على {n} فاصوليا.",
+    "two": "بعد رسوم السوق {rate} تحصل على {n} فاصوليا.",
+    "few": "بعد رسوم السوق {rate} تحصل على {n} فاصوليا.",
+    "many": "بعد رسوم السوق {rate} تحصل على {n} فاصوليا.",
+    "other": "بعد رسوم السوق {rate} تحصل على {n} فاصوليا."
+  },
+  "After the {rate} market fee, the person who helps you gets {n} Bean.|After the {rate} market fee, the person who helps you gets {n} Beans.": {
+    "zero": "بعد رسوم السوق {rate} يحصل من يساعدك على {n} فاصوليا.",
+    "one": "بعد رسوم السوق {rate} يحصل من يساعدك على {n} فاصوليا.",
+    "two": "بعد رسوم السوق {rate} يحصل من يساعدك على {n} فاصوليا.",
+    "few": "بعد رسوم السوق {rate} يحصل من يساعدك على {n} فاصوليا.",
+    "many": "بعد رسوم السوق {rate} يحصل من يساعدك على {n} فاصوليا.",
+    "other": "بعد رسوم السوق {rate} يحصل من يساعدك على {n} فاصوليا."
+  },
+  "{n} Bean is held in trust now. {name} gets {net} when you release it. The {rate} market fee goes to the Commons.|{n} Beans are held in trust now. {name} gets {net} when you release them. The {rate} market fee goes to the Commons.": {
+    "zero": "{n} فاصوليا تُحجز الآن في الضمان. يحصل {name} على {net} عندما تحررها. رسوم السوق {rate} تذهب إلى المشاع.",
+    "one": "{n} فاصوليا تُحجز الآن في الضمان. يحصل {name} على {net} عندما تحررها. رسوم السوق {rate} تذهب إلى المشاع.",
+    "two": "{n} فاصوليا تُحجز الآن في الضمان. يحصل {name} على {net} عندما تحررها. رسوم السوق {rate} تذهب إلى المشاع.",
+    "few": "{n} فاصوليا تُحجز الآن في الضمان. يحصل {name} على {net} عندما تحررها. رسوم السوق {rate} تذهب إلى المشاع.",
+    "many": "{n} فاصوليا تُحجز الآن في الضمان. يحصل {name} على {net} عندما تحررها. رسوم السوق {rate} تذهب إلى المشاع.",
+    "other": "{n} فاصوليا تُحجز الآن في الضمان. يحصل {name} على {net} عندما تحررها. رسوم السوق {rate} تذهب إلى المشاع."
+  },
+  "After the {rate} market fee you get {n} Bean for each one.|After the {rate} market fee you get {n} Beans for each one.": {
+    "zero": "بعد رسوم السوق {rate} تحصل على {n} فاصوليا لكل واحدة.",
+    "one": "بعد رسوم السوق {rate} تحصل على {n} فاصوليا لكل واحدة.",
+    "two": "بعد رسوم السوق {rate} تحصل على {n} فاصوليا لكل واحدة.",
+    "few": "بعد رسوم السوق {rate} تحصل على {n} فاصوليا لكل واحدة.",
+    "many": "بعد رسوم السوق {rate} تحصل على {n} فاصوليا لكل واحدة.",
+    "other": "بعد رسوم السوق {rate} تحصل على {n} فاصوليا لكل واحدة."
+  },
+  "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
+    "zero": "بعد رسوم السوق {rate} تحصل على {n} فاصوليا لكل واحدة، أو {all} فاصوليا للجميع.",
+    "one": "بعد رسوم السوق {rate} تحصل على {n} فاصوليا لكل واحدة، أو {all} فاصوليا للجميع.",
+    "two": "بعد رسوم السوق {rate} تحصل على {n} فاصوليا لكل واحدة، أو {all} فاصوليا للجميع.",
+    "few": "بعد رسوم السوق {rate} تحصل على {n} فاصوليا لكل واحدة، أو {all} فاصوليا للجميع.",
+    "many": "بعد رسوم السوق {rate} تحصل على {n} فاصوليا لكل واحدة، أو {all} فاصوليا للجميع.",
+    "other": "بعد رسوم السوق {rate} تحصل على {n} فاصوليا لكل واحدة، أو {all} فاصوليا للجميع."
+  },
   "The Commons": "المشاع",
   "Another community": "مجتمع آخر",
   "Purchase in another community": "شراء في مجتمع آخر",
@@ -4739,5 +4806,29 @@
   },
   "This month: {trades} · {in} in · {out} out": "هذا الشهر: {trades} · {in} وارد · {out} صادر",
   "This month so far: {trades} · {in} in · {out} out": "هذا الشهر (جزئي): {trades} · {in} وارد · {out} صادر",
-  "This month: no trades yet.": "هذا الشهر: لا توجد مبادلات بعد."
+  "This month: no trades yet.": "هذا الشهر: لا توجد مبادلات بعد.",
+  "{rate}%": "{rate}%",
+  "The Beans are held in trust when you confirm.": "تُحجز الفاصوليا في الضمان عندما تؤكد.",
+  "The Beans are held in trust when {name} says yes.": "تُحجز الفاصوليا في الضمان عندما يوافق {name}.",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "لا يُحجز أي شيء حتى يوافق {name}. ثم تبقى الأجرة محجوزة في الضمان حتى تحررها بعد الإرجاع. رسوم السوق {rate} تذهب إلى المشاع.",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "zero": "لا يُحجز أي شيء حتى يوافق {name}. ثم تُحجز {n} فاصوليا في الضمان. وبعد الإرجاع تحررها فيحصل {name} على {net}. رسوم السوق {rate} تذهب إلى المشاع.",
+    "one": "لا يُحجز أي شيء حتى يوافق {name}. ثم تُحجز {n} فاصوليا في الضمان. وبعد الإرجاع تحررها فيحصل {name} على {net}. رسوم السوق {rate} تذهب إلى المشاع.",
+    "two": "لا يُحجز أي شيء حتى يوافق {name}. ثم تُحجز {n} فاصوليا في الضمان. وبعد الإرجاع تحررها فيحصل {name} على {net}. رسوم السوق {rate} تذهب إلى المشاع.",
+    "few": "لا يُحجز أي شيء حتى يوافق {name}. ثم تُحجز {n} فاصوليا في الضمان. وبعد الإرجاع تحررها فيحصل {name} على {net}. رسوم السوق {rate} تذهب إلى المشاع.",
+    "many": "لا يُحجز أي شيء حتى يوافق {name}. ثم تُحجز {n} فاصوليا في الضمان. وبعد الإرجاع تحررها فيحصل {name} على {net}. رسوم السوق {rate} تذهب إلى المشاع.",
+    "other": "لا يُحجز أي شيء حتى يوافق {name}. ثم تُحجز {n} فاصوليا في الضمان. وبعد الإرجاع تحررها فيحصل {name} على {net}. رسوم السوق {rate} تذهب إلى المشاع."
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "نفّذ ما اتفقتما عليه ثم اطلب من {name} تحرير الفاصوليا. بعد رسوم السوق {rate} تحصل على {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "نفّذ ما اتفقتما عليه ثم اطلب من {name} تحرير الفاصوليا.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "استعارة مجانية. لا يُحجز أي شيء: يوافق المُقرض أولًا.",
+  "If this post still shows here, you have not had your Beans yet.": "إذا كان هذا المنشور لا يزال ظاهرًا هنا، فأنت لم تحصل على الفاصوليا بعد.",
+  "Cancel this deal? It is free, so no Beans move.": "إلغاء هذه الصفقة؟ إنها مجانية، فلا تنتقل أي فاصوليا.",
+  "Deal cancelled. It was free, so no Beans moved.": "أُلغيت الصفقة. كانت مجانية، فلم تنتقل أي فاصوليا.",
+  "Cancel this deal? The Beans held in trust go back to you.": "إلغاء هذه الصفقة؟ تعود الفاصوليا المحجوزة في الضمان إليك.",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "إلغاء هذه الصفقة؟ تعود الفاصوليا المحجوزة في الضمان إلى {name}.",
+  "Deal cancelled. The Beans went back to you.": "أُلغيت الصفقة. عادت الفاصوليا إليك.",
+  "Deal cancelled. The Beans went back to {name}.": "أُلغيت الصفقة. عادت الفاصوليا إلى {name}.",
+  "the buyer": "المشتري"
 }

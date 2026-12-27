@@ -2471,18 +2471,6 @@
   "Wind-up initiated. 7-day grace period has begun.": "Clôture lancée. Le délai de grâce de 7 jours a débuté.",
   "Winding Up": "En clôture",
   "Winding up": "En liquidation",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "En clôture (reste {n} jour · initiée par un collaborateur)",
-    "other": "En clôture (restent {n} jours · initiée par un collaborateur)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "En clôture (reste {n} jour · initiée par un gestionnaire)",
-    "other": "En clôture (restent {n} jours · initiée par un gestionnaire)"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "En clôture (reste {n} jour · initiée par {name})",
-    "other": "En clôture (restent {n} jours · initiée par {name})"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "La clôture reverse {amount} haricots aux Communs, libère {n} collaborateur et ferme définitivement {name}. Tout collaborateur peut arrêter ce processus durant les 7 prochains jours.",
     "other": "La clôture reverse {amount} haricots aux Communs, libère {n} collaborateurs et ferme définitivement {name}. Tout collaborateur peut arrêter ce processus durant les 7 prochains jours."
@@ -5120,5 +5108,6 @@
   "Filters": "Filtres",
   "↑ Sent to {name}": "↑ Envoyé à {name}",
   "↓ Received from {name}": "↓ Reçu de {name}",
-  "an enterprise": "une entreprise"
+  "an enterprise": "une entreprise",
+  "Unknown\u0004a host with no name": "Inconnu"
 }

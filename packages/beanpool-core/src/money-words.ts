@@ -619,7 +619,8 @@ export interface LedgerPeer {
 
 /**
  * What a Ledger row calls the other account: its name, else plain words for what is known of it, never a piece of its key.
- * A person with no name here is no longer on the member list (they left, or never joined).
+ * A person with no name here is no longer on the member list (they left, or never joined). Also the name of whoever is on
+ * the other side of a deal, a deal's chat, a review or a block, which can each be an enterprise: never "A member" there.
  */
 export function ledgerPeerName(peer: LedgerPeer): string {
     const name = peer.name?.trim();

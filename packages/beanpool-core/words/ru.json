@@ -4456,5 +4456,29 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "Отменить эту сделку? Удержанные бобы вернутся: {name}.",
   "Deal cancelled. The Beans went back to you.": "Сделка отменена. Бобы вернулись вам.",
   "Deal cancelled. The Beans went back to {name}.": "Сделка отменена. Бобы вернулись: {name}.",
-  "the buyer": "покупатель"
+  "the buyer": "покупатель",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "one": "Закрытие (остался {n} день · запустил(а) {name})",
+    "few": "Закрытие (осталось {n} дня · запустил(а) {name})",
+    "many": "Закрытие (осталось {n} дней · запустил(а) {name})",
+    "other": "Закрытие (осталось {n} дня · запустил(а) {name})"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "one": "Закрытие (остался {n} день · запустил хранитель)",
+    "few": "Закрытие (осталось {n} дня · запустил хранитель)",
+    "many": "Закрытие (осталось {n} дней · запустил хранитель)",
+    "other": "Закрытие (осталось {n} дня · запустил хранитель)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "one": "Закрытие (остался {n} день · запустил сотрудник)",
+    "few": "Закрытие (осталось {n} дня · запустил сотрудник)",
+    "many": "Закрытие (осталось {n} дней · запустил сотрудник)",
+    "other": "Закрытие (осталось {n} дня · запустил сотрудник)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "one": "Закрытие (остался {n} день)",
+    "few": "Закрытие (осталось {n} дня)",
+    "many": "Закрытие (осталось {n} дней)",
+    "other": "Закрытие (осталось {n} дня)"
+  }
 }

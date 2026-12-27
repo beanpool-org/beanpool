@@ -832,19 +832,19 @@ for (const scheme of ['light', 'dark'] as const) {
         });
 
         describe('Chats', () => {
-            it('(a) a card held: the name; (c) none held: "Member", never a bit of the key or the conversation id', async () => {
+            it('(a) a card held: the name; (c) none held: plain words, never a bit of the key or the conversation id', async () => {
                 await holdCard(KOFI, 'Kofi');
                 await holdConversationWith(KOFI, 'conv-kofi');
                 await holdConversationWith(ROSA, 'conv-rosa');
                 node.online = false;
                 await render(createElement(ChatsScreen));
                 expect(text()).toContain('Kofi');
-                expect(text()).toContain('Member');
+                expect(text()).toContain('A member or an enterprise');
                 expect(text()).not.toContain(ROSA.slice(0, 8));
                 expect(text()).not.toContain('conv-ros');
                 await fits([OWN, KOFI]);
                 // The tap opens the conversation, whose header opens the profile by key (below).
-                await press(Array.from(host.querySelectorAll('button')).find(b => b.textContent?.includes('Member'))!);
+                await press(Array.from(host.querySelectorAll('button')).find(b => b.textContent?.includes('A member or an enterprise'))!);
                 expect(nav.pushed).toContainEqual('/chat/conv-rosa');
             });
 
@@ -866,12 +866,12 @@ for (const scheme of ['light', 'dark'] as const) {
                     [OWN, partner, '2026-10-01T00:00:00.000Z', '2026-10-01T00:00:00.000Z']);
             }
 
-            it("(c) none held and offline: \"From A member\", never a blank or a bit of the key", async () => {
+            it("(c) none held and offline: the seller can be an enterprise too, never a blank or a bit of the key", async () => {
                 await holdDeal(ROSA);
                 node.online = false;
                 await render(createElement(MyDealsSheet, { visible: true, identity: { publicKey: OWN }, onClose: () => {}, initialTab: 'history' }));
                 expect(text()).toContain('Sourdough loaf');
-                expect(text()).toContain('From A member');
+                expect(text()).toContain('From A member or an enterprise');
                 await fits([OWN]);
             });
 
@@ -1149,12 +1149,12 @@ describe('My Profile shows the community\'s own name, never the phone-wide one',
         expect(text()).not.toContain(PHONE_WIDE);
     });
 
-    it('a community that holds no row for you yet: "A member", never the phone-wide name or the door\'s', async () => {
+    it('a community that holds no row for you yet: "You", never the phone-wide name or the door\'s', async () => {
         await ownRow(null)();
         nav.params = { publicKey: OWN, callsign: PHONE_WIDE };
         await render(createElement(PublicProfileScreen));
-        expect(shownName()).toBe('A member');
-        expect(text()).toContain('A member');
+        expect(shownName()).toBe('You');
+        expect(text()).not.toContain('A member');
         expect(text()).not.toContain(PHONE_WIDE);
     });
 

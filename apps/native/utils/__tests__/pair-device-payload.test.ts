@@ -5,7 +5,7 @@
  * Some joins and restores save the account with no name (draftIdentity(''), a restore whose community named nobody),
  * while the app shows the name from the community's member record, so nothing looks wrong until the link. The phone now
  * sends that member record's name in place of the empty one, and the sheet's Account row shows it; with none known it
- * sends the name empty (the browser then asks its community) and the row shows the key's short form. Only the name: the
+ * sends the name empty (the browser then asks its community) and the row says "Unknown". Only the name: the
  * key fields go as stored, and the phone's stored account is not written (a separate decision).
  *
  * The screen cannot be rendered here (see vitest.config.ts): its wiring is read from its source, as in
@@ -69,12 +69,12 @@ describe('the payload', () => {
 
 describe("the sheet's Account row", () => {
     it('the name that is sent', () => {
-        expect(pairingAccountLabel(account('Sam'), null)).toBe('Sam');
-        expect(pairingAccountLabel(account(''), 'Alice')).toBe('Alice');
+        expect(pairingAccountLabel(account('Sam'), null, 'Unknown')).toBe('Sam');
+        expect(pairingAccountLabel(account(''), 'Alice', 'Unknown')).toBe('Alice');
     });
 
-    it('no name known: "Unknown", over the row that shows the key; never blank, and never a bit of the key as the name', () => {
-        expect(pairingAccountLabel(account(''), null)).toBe('Unknown');
+    it('no name known: the word the screen passes, over the row that shows the key; never blank, and never a bit of the key as the name', () => {
+        expect(pairingAccountLabel(account(''), null, 'Unknown')).toBe('Unknown');
     });
 });
 
@@ -120,6 +120,7 @@ describe('pair-device.tsx wiring', () => {
 
     it("the Account row shows pairingAccountLabel, not the stored name, which can be blank", () => {
         expect(pair()).toMatch(/<Text style=\{styles\.infoValue\}>\{identity \? pairingAccountLabel\(identity, /);
+        expect(pair()).toContain("pairingAccountLabel(identity, scannedName, t('Unknown'))");
         expect(pair()).not.toContain('{identity?.callsign}');
     });
 

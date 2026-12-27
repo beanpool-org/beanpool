@@ -716,7 +716,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                     setPromptReviewForTx({
                         txId: String(txIdParam),
                         targetPubkey: res.otherPubkey,
-                        targetCallsign: res.name || res.otherCallsign || t('A member')
+                        targetCallsign: dmPeerName(res)
                     });
                 }
             } else {

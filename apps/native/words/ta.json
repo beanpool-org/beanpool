@@ -3682,18 +3682,6 @@
   "This project has completed its purpose and wound up permanently. Surplus was returned to the Commons, collaborators were released, and listings are closed.": "இந்தத் திட்டம் அதன் நோக்கத்தை நிறைவு செய்து நிரந்தரமாக முடித்துக்கொள்ளப்பட்டது. உபரி பொதுவுக்குத் திருப்பி அனுப்பப்பட்டது, பங்களிப்பாளர்கள் விடுவிக்கப்பட்டனர், பதிவுகள் மூடப்பட்டன.",
   "This enterprise has completed its purpose and wound up permanently. Surplus was returned to the Commons, keepers were released, and listings are closed.": "இந்தக் கூட்டு முயற்சி அதன் நோக்கத்தை நிறைவு செய்து நிரந்தரமாக முடித்துக்கொள்ளப்பட்டது. உபரி பொதுவுக்குத் திருப்பி அனுப்பப்பட்டது, பொறுப்பாளர்கள் விடுவிக்கப்பட்டனர், பதிவுகள் மூடப்பட்டன.",
   "Winding Up": "முடித்துக்கொள்ளப்படுகிறது",
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "முடித்துக்கொள்ளப்படுகிறது ({n} நாள் மீதமுள்ளது · தொடங்கியவர்: {name})",
-    "other": "முடித்துக்கொள்ளப்படுகிறது ({n} நாட்கள் மீதமுள்ளன · தொடங்கியவர்: {name})"
-  },
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "முடித்துக்கொள்ளப்படுகிறது ({n} நாள் மீதமுள்ளது · ஒரு பங்களிப்பாளரால் தொடங்கப்பட்டது)",
-    "other": "முடித்துக்கொள்ளப்படுகிறது ({n} நாட்கள் மீதமுள்ளன · ஒரு பங்களிப்பாளரால் தொடங்கப்பட்டது)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "முடித்துக்கொள்ளப்படுகிறது ({n} நாள் மீதமுள்ளது · ஒரு பொறுப்பாளரால் தொடங்கப்பட்டது)",
-    "other": "முடித்துக்கொள்ளப்படுகிறது ({n} நாட்கள் மீதமுள்ளன · ஒரு பொறுப்பாளரால் தொடங்கப்பட்டது)"
-  },
   "This project is winding down. Listings are inactive and cannot be bought. Any collaborator can stop this during the 7-day grace period.": "இந்தத் திட்டம் முடித்துக்கொள்ளப்படுகிறது. பதிவுகள் செயலற்றவை மற்றும் அவற்றை வாங்க முடியாது. 7 நாள் சலுகைக் காலத்தில் எந்தவொரு பங்களிப்பாளரும் இதை நிறுத்தலாம்.",
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "இந்தக் கூட்டு முயற்சி முடித்துக்கொள்ளப்படுகிறது. பதிவுகள் செயலற்றவை மற்றும் அவற்றை வாங்க முடியாது. 7 நாள் சலுகைக் காலத்தில் எந்தவொரு பொறுப்பாளரும் இதை நிறுத்தலாம்.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "7 நாள் சலுகைக் காலம் முடிவடைந்துவிட்டது. இறுதி செய்யத் தயாராக உள்ளது.",

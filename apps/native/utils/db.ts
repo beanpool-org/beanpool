@@ -524,8 +524,10 @@ const NEARBY_TAG_FORGOTTEN_ON_POSTS_WRITE = `
  * the forum's front, lists and topics as the node answered them. A copy at 7 is cleared and read again with it, as the rule says.
  * 9 (photo focus points, Marty 26 Nov 2026): `posts.photo_focus`, each photo's focus as the node holds it (@beanpool/core
  * photo-focus.ts), NULL on every listing with none. A copy at 8 has no such column: it is cleared and read again with it.
+ * 10 (the Ledger names an enterprise): a new cache table, `ledger_accounts`, what the node says of the other account on each
+ * Ledger row. A copy at 9 is cleared and read again with it, as the rule says.
  */
-export const COPY_SCHEMA = 9;
+export const COPY_SCHEMA = 10;
 
 /** The tables that are a copy of the node's: clearDB drops them, and so does an open of a copy below COPY_SCHEMA. */
 const CACHE_TABLES = [
@@ -2112,8 +2114,8 @@ export async function getConversations(myPubkey: string) {
             postPhoto,
             type: row.convType || 'dm',
             // No card held for the other member (a community that says `membersOnDemand`, before the cycle that fetches
-            // it by key): the key's first 8 characters, never the conversation's (DESIGN-global-members-by-area §2.4), by the
-            // one rule the thread's header and Needs you name it by (dm-blocked.ts dmPeerName).
+            // it by key): plain words, never a bit of a key or of the conversation's id (DESIGN-global-members-by-area §2.4), by
+            // the one rule the thread's header and Needs you name it by (dm-blocked.ts dmPeerName).
             peer: dmPeerName(row),
             peerAvatar: row.otherAvatar || null,
             peerUpdatedAt: row.otherProfileUpdatedAt || null,

@@ -2471,18 +2471,6 @@
   "Wind-up initiated. 7-day grace period has begun.": "समापन शुरू किया गया। 7 दिनों की रियायती अवधि शुरू हो गई है।",
   "Winding Up": "समापन जारी",
   "Winding up": "समापन की ओर",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "समापन जारी ({n} दिन शेष · एक सहयोगी द्वारा शुरू किया गया)",
-    "other": "समापन जारी ({n} दिन शेष · एक सहयोगी द्वारा शुरू किया गया)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "समापन जारी ({n} दिन शेष · एक व्यवस्थापक द्वारा शुरू किया गया)",
-    "other": "समापन जारी ({n} दिन शेष · एक व्यवस्थापक द्वारा शुरू किया गया)"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "समापन जारी ({n} दिन शेष · {name} द्वारा शुरू किया गया)",
-    "other": "समापन जारी ({n} दिन शेष · {name} द्वारा शुरू किया गया)"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "समापन {amount} फलियाँ साझा संसाधन को लौटाता है, {n} सहयोगी को मुक्त करता है, और {name} को हमेशा के लिए बंद कर देता है। कोई भी सहयोगी अगले 7 दिनों तक इसे रोक सकता है।",
     "other": "समापन {amount} फलियाँ साझा संसाधन को लौटाता है, {n} सहयोगियों को मुक्त करता है, और {name} को हमेशा के लिए बंद कर देता है। कोई भी सहयोगी अगले 7 दिनों तक इसे रोक सकता है।"
@@ -5126,5 +5114,6 @@
   "Filters": "फ़िल्टर",
   "↑ Sent to {name}": "↑ {name} को भेजा गया",
   "↓ Received from {name}": "↓ {name} से प्राप्त हुआ",
-  "an enterprise": "एक उद्यम"
+  "an enterprise": "एक उद्यम",
+  "Unknown\u0004a host with no name": "अज्ञात आयोजक"
 }

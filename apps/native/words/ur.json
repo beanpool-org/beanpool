@@ -3681,18 +3681,6 @@
   "This project has completed its purpose and wound up permanently. Surplus was returned to the Commons, collaborators were released, and listings are closed.": "اس منصوبے نے اپنا مقصد پورا کر لیا ہے اور مستقل طور پر ختم ہو گیا ہے۔ اضافی رقم کامنز کو واپس کر دی گئی، معاونین کو فارغ کر دیا گیا، اور لسٹنگز بند کر دی گئی ہیں۔",
   "This enterprise has completed its purpose and wound up permanently. Surplus was returned to the Commons, keepers were released, and listings are closed.": "اس انٹرپرائز نے اپنا مقصد پورا کر لیا ہے اور مستقل طور پر ختم ہو گیا ہے۔ اضافی رقم کامنز کو واپس کر دی گئی، نگرانوں کو فارغ کر دیا گیا، اور لسٹنگز بند کر دی گئی ہیں۔",
   "Winding Up": "ختم کرنے کا عمل جاری ہے",
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "ختم کرنے کا عمل جاری ہے ({n} دن باقی · شروع کنندہ: {name})",
-    "other": "ختم کرنے کا عمل جاری ہے ({n} دن باقی · شروع کنندہ: {name})"
-  },
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "ختم کرنے کا عمل جاری ہے ({n} دن باقی · ایک معاون کی جانب سے شروع کردہ)",
-    "other": "ختم کرنے کا عمل جاری ہے ({n} دن باقی · ایک معاون کی جانب سے شروع کردہ)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "ختم کرنے کا عمل جاری ہے ({n} دن باقی · ایک نگران کی جانب سے شروع کردہ)",
-    "other": "ختم کرنے کا عمل جاری ہے ({n} دن باقی · ایک نگران کی جانب سے شروع کردہ)"
-  },
   "This project is winding down. Listings are inactive and cannot be bought. Any collaborator can stop this during the 7-day grace period.": "یہ منصوبہ ختم ہو رہا ہے۔ لسٹنگز غیر فعال ہیں اور خریدی نہیں جا سکتیں۔ 7 دن کی رعایتی مدت کے دوران کوئی بھی معاون اسے روک سکتا ہے۔",
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "یہ انٹرپرائز ختم ہو رہا ہے۔ لسٹنگز غیر فعال ہیں اور خریدی نہیں جا سکتیں۔ 7 دن کی رعایتی مدت کے دوران کوئی بھی نگران اسے روک سکتا ہے۔",
   "The 7-day grace period has elapsed. Ready to be finalised.": "7 دن کی رعایتی مدت ختم ہو چکی ہے۔ حتمی شکل دینے کے لیے تیار ہے۔",

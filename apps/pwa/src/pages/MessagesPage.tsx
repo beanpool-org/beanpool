@@ -92,7 +92,7 @@ import { CreateGroupModal } from '../components/CreateGroupModal';
 import { groupsUnreadCount, isGroupLikeChat, type ConversationTab } from '../lib/conversation-tabs';
 import { chatListAskBegins, noteLineSentHere, orderChatList, settleChatListSends, useChatListSends } from '../lib/chat-list-order';
 import { ListPhoto } from '../components/ListPhoto';
-import { bundledGroupEmblem, dealMoves, dealStep, dealsNeedingMe, formatDate, itemTrustLine, groupClosedShown, groupNameShown, messageBackstopDue, MESSAGE_BACKSTOP_TICK_MS, removedRunText, t, tn, word, type WordKey } from '@beanpool/core';
+import { bundledGroupEmblem, dealMoves, dealStep, dealsNeedingMe, formatDate, itemTrustLine, groupClosedShown, groupNameShown, ledgerPeerName, messageBackstopDue, MESSAGE_BACKSTOP_TICK_MS, removedRunText, t, tn, word, type WordKey } from '@beanpool/core';
 import { systemLineColours } from '../lib/systemLineColours';
 import { readsOwn, useCommunityInfo } from '../lib/features';
 import { useGrowingComposer } from '../lib/use-growing-composer';
@@ -2188,7 +2188,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         if (conv.peerCallsign) return conv.peerCallsign;
         const otherPubkey = conv.participants.find(p => p !== identity.publicKey) || '';
         const member = membersByPublicKey.get(otherPubkey);
-        return member?.callsign || t('A member');
+        // A deal's chat can be with an enterprise.
+        return ledgerPeerName({ name: member?.callsign });
     }
 
     /** A group chat's face, as the phone's rows and header draw it: the group's picture, else its category's emblem. */
@@ -2326,7 +2327,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
             if (!peer || blocked.has(peer) || seen.has(peer)) return [];
             seen.add(peer);
             const held = membersByPublicKey.get(peer);
-            return [{ publicKey: peer, callsign: c.peerCallsign || held?.callsign || t('A member'), avatarUrl: c.peerAvatar ?? held?.avatarUrl ?? null }];
+            return [{ publicKey: peer, callsign: ledgerPeerName({ name: c.peerCallsign || held?.callsign }), avatarUrl: c.peerAvatar ?? held?.avatarUrl ?? null }];
         });
         // Friends not already offered above, so each person shows once.
         const friendsToPick = pickerFriends === null || pickerFriends === 'failed' ? []

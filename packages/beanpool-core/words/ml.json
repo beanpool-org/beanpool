@@ -4062,5 +4062,21 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "ഈ ഇടപാട് റദ്ദാക്കണോ? ട്രസ്റ്റിലെ പയർ {name} ലേക്ക് തിരികെ പോകും.",
   "Deal cancelled. The Beans went back to you.": "ഇടപാട് റദ്ദാക്കി. പയർ നിങ്ങളിലേക്ക് തിരികെ വന്നു.",
   "Deal cancelled. The Beans went back to {name}.": "ഇടപാട് റദ്ദാക്കി. പയർ {name} ലേക്ക് തിരികെ പോയി.",
-  "the buyer": "വാങ്ങുന്നയാൾ"
+  "the buyer": "വാങ്ങുന്നയാൾ",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "one": "നിർത്തലാക്കുന്നു ({n} ദിവസം ബാക്കി · ആരംഭിച്ചത് {name})",
+    "other": "നിർത്തലാക്കുന്നു ({n} ദിവസങ്ങൾ ബാക്കി · ആരംഭിച്ചത് {name})"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "one": "നിർത്തലാക്കുന്നു ({n} ദിവസം ബാക്കി · ഒരു സൂക്ഷിപ്പുകാരൻ ആരംഭിച്ചത്)",
+    "other": "നിർത്തലാക്കുന്നു ({n} ദിവസങ്ങൾ ബാക്കി · ഒരു സൂക്ഷിപ്പുകാരൻ ആരംഭിച്ചത്)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "one": "നിർത്തലാക്കുന്നു ({n} ദിവസം ബാക്കി · ഒരു സഹകാരി ആരംഭിച്ചത്)",
+    "other": "നിർത്തലാക്കുന്നു ({n} ദിവസങ്ങൾ ബാക്കി · ഒരു സഹകാരി ആരംഭിച്ചത്)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "one": "നിർത്തലാക്കുന്നു ({n} ദിവസം ബാക്കി)",
+    "other": "നിർത്തലാക്കുന്നു ({n} ദിവസങ്ങൾ ബാക്കി)"
+  }
 }

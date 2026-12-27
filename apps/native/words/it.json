@@ -3681,18 +3681,6 @@
   "This project has completed its purpose and wound up permanently. Surplus was returned to the Commons, collaborators were released, and listings are closed.": "Questo progetto ha completato il suo scopo ed è stato liquidato definitivamente. Il surplus è stato restituito ai Beni comuni, i collaboratori sono stati liberati e gli annunci sono stati chiusi.",
   "This enterprise has completed its purpose and wound up permanently. Surplus was returned to the Commons, keepers were released, and listings are closed.": "Questa impresa ha completato il suo scopo ed è stata liquidata definitivamente. Il surplus è stato restituito ai Beni comuni, i custodi sono stati liberati e gli annunci sono stati chiusi.",
   "Winding Up": "In liquidazione",
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "In liquidazione ({n} giorno rimasto · avviata da {name})",
-    "other": "In liquidazione ({n} giorni rimasti · avviata da {name})"
-  },
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "In liquidazione ({n} giorno rimasto · avviata da un collaboratore)",
-    "other": "In liquidazione ({n} giorni rimasti · avviata da un collaboratore)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "In liquidazione ({n} giorno rimasto · avviata da un custode)",
-    "other": "In liquidazione ({n} giorni rimasti · avviata da un custode)"
-  },
   "This project is winding down. Listings are inactive and cannot be bought. Any collaborator can stop this during the 7-day grace period.": "Questo progetto è nel periodo di grazia di 7 giorni prima della liquidazione definitiva. Qualsiasi collaboratore può annullarla in qualunque momento.",
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Questa impresa è nel periodo di grazia di 7 giorni prima della liquidazione definitiva. Qualsiasi custode può annullarla in qualunque momento.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "Il periodo di grazia di 7 giorni è trascorso. Pronto per essere finalizzato.",

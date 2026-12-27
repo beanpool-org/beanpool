@@ -3871,5 +3871,17 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "Hủy giao dịch này? Đậu đang giữ uỷ thác sẽ trả lại cho {name}.",
   "Deal cancelled. The Beans went back to you.": "Đã hủy giao dịch. Đậu đã trả lại cho bạn.",
   "Deal cancelled. The Beans went back to {name}.": "Đã hủy giao dịch. Đậu đã trả lại cho {name}.",
-  "the buyer": "người mua"
+  "the buyer": "người mua",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "other": "Đang giải thể (còn {n} ngày · được bắt đầu bởi {name})"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "other": "Đang giải thể (còn {n} ngày · được bắt đầu bởi một người quản lý)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "other": "Đang giải thể (còn {n} ngày · được bắt đầu bởi một cộng tác viên)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "other": "Đang giải thể (còn {n} ngày)"
+  }
 }

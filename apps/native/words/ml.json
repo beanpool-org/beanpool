@@ -3680,18 +3680,6 @@
   "This project has completed its purpose and wound up permanently. Surplus was returned to the Commons, collaborators were released, and listings are closed.": "ഈ പ്രോജക്റ്റ് അതിന്റെ ലക്ഷ്യം പൂർത്തിയാക്കി ശാശ്വതമായി നിർത്തലാക്കി. മിച്ച തുക കോമൺസിലേക്ക് തിരികെ നൽകി, സഹകാരികളെ സ്വതന്ത്രരാക്കി, ലിസ്റ്റിംഗുകൾ അവസാനിപ്പിച്ചു.",
   "This enterprise has completed its purpose and wound up permanently. Surplus was returned to the Commons, keepers were released, and listings are closed.": "ഈ സംരംഭം അതിന്റെ ലക്ഷ്യം പൂർത്തിയാക്കി ശാശ്വതമായി നിർത്തലാക്കി. മിച്ച തുക കോമൺസിലേക്ക് തിരികെ നൽകി, സൂക്ഷിപ്പുകാരെ സ്വതന്ത്രരാക്കി, ലിസ്റ്റിംഗുകൾ അവസാനിപ്പിച്ചു.",
   "Winding Up": "നിർത്തലാക്കുന്നു",
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "നിർത്തലാക്കുന്നു ({n} ദിവസം ബാക്കി · ആരംഭിച്ചത് {name})",
-    "other": "നിർത്തലാക്കുന്നു ({n} ദിവസങ്ങൾ ബാക്കി · ആരംഭിച്ചത് {name})"
-  },
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "നിർത്തലാക്കുന്നു ({n} ദിവസം ബാക്കി · ഒരു സഹകാരി ആരംഭിച്ചത്)",
-    "other": "നിർത്തലാക്കുന്നു ({n} ദിവസങ്ങൾ ബാക്കി · ഒരു സഹകാരി ആരംഭിച്ചത്)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "നിർത്തലാക്കുന്നു ({n} ദിവസം ബാക്കി · ഒരു സൂക്ഷിപ്പുകാരൻ ആരംഭിച്ചത്)",
-    "other": "നിർത്തലാക്കുന്നു ({n} ദിവസങ്ങൾ ബാക്കി · ഒരു സൂക്ഷിപ്പുകാരൻ ആരംഭിച്ചത്)"
-  },
   "This project is winding down. Listings are inactive and cannot be bought. Any collaborator can stop this during the 7-day grace period.": "ഈ പ്രോജക്റ്റ് നിർത്തലാക്കുകയാണ്. ലിസ്റ്റിംഗുകൾ നിഷ്ക്രിയമാണ്, വാങ്ങാൻ കഴിയില്ല. 7 ദിവസത്തെ ഗ്രേസ് പിരീഡിൽ ഏതൊരു സഹകാരിക്കും ഇത് നിർത്താനാകും.",
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "ഈ സംരംഭം നിർത്തലാക്കുകയാണ്. ലിസ്റ്റിംഗുകൾ നിഷ്ക്രിയമാണ്, വാങ്ങാൻ കഴിയില്ല. 7 ദിവസത്തെ ഗ്രേസ് പിരീഡിൽ ഏതൊരു സൂക്ഷിപ്പുകാരനും ഇത് നിർത്താനാകും.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് കഴിഞ്ഞു. പൂർത്തിയാക്കാൻ തയ്യാറാണ്.",

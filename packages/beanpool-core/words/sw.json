@@ -4066,5 +4066,21 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "Ghairi makubaliano haya? Maharagwe yaliyoshikiliwa kwa amana yanarudi kwa {name}.",
   "Deal cancelled. The Beans went back to you.": "Makubaliano yameghairiwa. Maharagwe yamerudi kwako.",
   "Deal cancelled. The Beans went back to {name}.": "Makubaliano yameghairiwa. Maharagwe yamerudi kwa {name}.",
-  "the buyer": "mnunuzi"
+  "the buyer": "mnunuzi",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "one": "Inafungwa (siku {n} imebaki · ilianzishwa na {name})",
+    "other": "Inafungwa (siku {n} zimebaki · ilianzishwa na {name})"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "one": "Inafungwa (siku {n} imebaki · ilianzishwa na msimamizi)",
+    "other": "Inafungwa (siku {n} zimebaki · ilianzishwa na msimamizi)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "one": "Inafungwa (siku {n} imebaki · ilianzishwa na mshiriki)",
+    "other": "Inafungwa (siku {n} zimebaki · ilianzishwa na mshiriki)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "one": "Inafungwa (siku {n} imebaki)",
+    "other": "Inafungwa (siku {n} zimebaki)"
+  }
 }

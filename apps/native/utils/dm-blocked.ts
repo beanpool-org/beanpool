@@ -13,7 +13,7 @@
  * Pure functions: db.ts, the Talk list (app/(tabs)/chats.tsx) and the thread (app/chat/[id].tsx) share them, and
  * utils/__tests__/dm-blocked-after-rekey.test.ts holds them to the table.
  */
-import { t } from '@beanpool/core';
+import { ledgerPeerName } from '@beanpool/core';
 
 /** What a DM's pin says about its other person (dm-peer-pins.ts DmPeerPin), as far as blocks go. */
 export interface DmPinKeys {
@@ -62,12 +62,10 @@ export function talkShowsChat(c: TalkChat, blocked: readonly string[]): boolean 
 
 /**
  * The name a chat shows for its other person, in Talk's list, the thread's header and Needs you alike: the chat's own name,
- * the person's card, then "Member" (no card held yet: a community that says `membersOnDemand`,
- * DESIGN-global-members-by-area §2.4). Never a bit of their key, or of the conversation's id, which named a re-keyed
- * person's DM in the walk of #3263.
+ * the person's card, then core's plain words: no card is held for an enterprise a deal's chat is with, nor yet for a member
+ * where the community says `membersOnDemand` (DESIGN-global-members-by-area §2.4). Never a bit of their key, or of the
+ * conversation's id, which named a re-keyed person's DM in the walk of #3263.
  */
 export function dmPeerName(row: { name?: string | null; otherCallsign?: string | null; otherPubkey?: string | null }): string {
-    const named = row.name?.trim() || row.otherCallsign?.trim();
-    if (named) return named;
-    return t('Member');
+    return ledgerPeerName({ name: row.name?.trim() || row.otherCallsign });
 }

@@ -79,7 +79,7 @@ import { readsOwn } from '../../utils/reads-own';
 import { pollsInformal, showcaseMode } from '../../utils/node-profile';
 import { PollCard } from '../../components/PollCard';
 import { LocalCommunityMark } from '../../components/showcase/LocalCommunityMark';
-import { eventCopyOf, LOCAL_COMMUNITY_LINES, LOCAL_COMMUNITY_EMOJI, placeShownRoughly, PLACE_WORDS, formatDate, formatNumber, t, tn, parseAmount, amountRefusalWords, ANY_DECIMALS, dealQuantityUnit, listingDeals, listingDealLines, dealSideOf, dealMoves, releaseLine, type DealMoves, type DealRow, editedTagsOver, FREE_TAGS_MAX, listingFreeTags, postTagsOf, storedFreeTags, storedPostTags, MARKET_CARD_SHELL as SHELL, MARKET_CARD_TYPE, NEED_ANSWER_WORDS, needAnswerLine, freePriceWords, freePriceLabel, perItemCard, upperCase, standingFieldsFor, standingRoomOf, standingUnitForListing, aboutOfPost, chatAboutDrafts, memberMenu, formatHundredths, parseHundredths, weightTakeUpLine, DEAL_WORDS, askedToEarnLine, cancelDealQuestion, approveWords, heldFigure, heldForLine, helperGetsLine, helperWaitingLine, marketFeeLine, needStepNote, offerStepWords, payOnYesLine, takeUpFigure, youGetLine } from '@beanpool/core';
+import { eventCopyOf, LOCAL_COMMUNITY_LINES, LOCAL_COMMUNITY_EMOJI, placeShownRoughly, PLACE_WORDS, formatDate, formatNumber, t, tn, parseAmount, amountRefusalWords, ANY_DECIMALS, dealQuantityUnit, listingDeals, listingDealLines, ledgerPeerName, dealSideOf, dealMoves, releaseLine, type DealMoves, type DealRow, editedTagsOver, FREE_TAGS_MAX, listingFreeTags, postTagsOf, storedFreeTags, storedPostTags, MARKET_CARD_SHELL as SHELL, MARKET_CARD_TYPE, NEED_ANSWER_WORDS, needAnswerLine, freePriceWords, freePriceLabel, perItemCard, upperCase, standingFieldsFor, standingRoomOf, standingUnitForListing, aboutOfPost, chatAboutDrafts, memberMenu, formatHundredths, parseHundredths, weightTakeUpLine, DEAL_WORDS, askedToEarnLine, cancelDealQuestion, approveWords, heldFigure, heldForLine, helperGetsLine, helperWaitingLine, marketFeeLine, needStepNote, offerStepWords, payOnYesLine, takeUpFigure, youGetLine } from '@beanpool/core';
 import { dealAmountOrNull, priceAsTyped } from '../../utils/listing-money';
 import { confirmWorkedLabel, priceUnitWords, requestQuantityWords, trustCommitmentCopy } from '../../utils/price-unit-words';
 import { TagPicker } from '../../components/TagPicker';
@@ -2617,7 +2617,7 @@ function PostDetailModal() {
                         <Text style={styles.requestsTitle}>{t('✋ Fulfillment Requests ({n})', { n: toAnswer.length })}</Text>
                         {toAnswer.map(req => {
                             const reqPubkey = req.resolvedReqPubkey || ((post.type === 'need' && req.seller_pubkey) ? req.seller_pubkey : req.buyer_pubkey);
-                            const reqCallsign = (post.type === 'need' && req.seller_pubkey ? req.seller_callsign : req.buyer_callsign) || t('A member');
+                            const reqCallsign = ledgerPeerName({ name: post.type === 'need' && req.seller_pubkey ? req.seller_callsign : req.buyer_callsign });
                             
                             return (
                                 <View key={req.id} style={styles.requestCard}>

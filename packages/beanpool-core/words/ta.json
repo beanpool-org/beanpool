@@ -4062,5 +4062,21 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "இந்த ஒப்பந்தத்தை ரத்து செய்யவா? பொறுப்பில் உள்ள பயறுகள் {name} இடம் திரும்பும்.",
   "Deal cancelled. The Beans went back to you.": "ஒப்பந்தம் ரத்து செய்யப்பட்டது. பயறுகள் உங்களிடம் திரும்பின.",
   "Deal cancelled. The Beans went back to {name}.": "ஒப்பந்தம் ரத்து செய்யப்பட்டது. பயறுகள் {name} இடம் திரும்பின.",
-  "the buyer": "வாங்குபவர்"
+  "the buyer": "வாங்குபவர்",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "one": "முடித்துக்கொள்ளப்படுகிறது ({n} நாள் மீதமுள்ளது · தொடங்கியவர்: {name})",
+    "other": "முடித்துக்கொள்ளப்படுகிறது ({n} நாட்கள் மீதமுள்ளன · தொடங்கியவர்: {name})"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "one": "முடித்துக்கொள்ளப்படுகிறது ({n} நாள் மீதமுள்ளது · ஒரு பொறுப்பாளரால் தொடங்கப்பட்டது)",
+    "other": "முடித்துக்கொள்ளப்படுகிறது ({n} நாட்கள் மீதமுள்ளன · ஒரு பொறுப்பாளரால் தொடங்கப்பட்டது)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "one": "முடித்துக்கொள்ளப்படுகிறது ({n} நாள் மீதமுள்ளது · ஒரு பங்களிப்பாளரால் தொடங்கப்பட்டது)",
+    "other": "முடித்துக்கொள்ளப்படுகிறது ({n} நாட்கள் மீதமுள்ளன · ஒரு பங்களிப்பாளரால் தொடங்கப்பட்டது)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "one": "முடித்துக்கொள்ளப்படுகிறது ({n} நாள் மீதமுள்ளது)",
+    "other": "முடித்துக்கொள்ளப்படுகிறது ({n} நாட்கள் மீதமுள்ளன)"
+  }
 }

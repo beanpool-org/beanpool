@@ -4456,5 +4456,29 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "Скасувати цей обмін? Утримані боби повернуться: {name}.",
   "Deal cancelled. The Beans went back to you.": "Обмін скасовано. Боби повернулися вам.",
   "Deal cancelled. The Beans went back to {name}.": "Обмін скасовано. Боби повернулися: {name}.",
-  "the buyer": "покупець"
+  "the buyer": "покупець",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "one": "Ліквідація (залишився {n} день · розпочато {name})",
+    "few": "Ліквідація (залишилося {n} дні · розпочато {name})",
+    "many": "Ліквідація (залишилося {n} днів · розпочато {name})",
+    "other": "Ліквідація (залишилося {n} дня · розпочато {name})"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "one": "Ліквідація (залишився {n} день · розпочато доглядачем)",
+    "few": "Ліквідація (залишилося {n} дні · розпочато доглядачем)",
+    "many": "Ліквідація (залишилося {n} днів · розпочато доглядачем)",
+    "other": "Ліквідація (залишилося {n} дня · розпочато доглядачем)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "one": "Ліквідація (залишився {n} день · розпочато співавтором)",
+    "few": "Ліквідація (залишилося {n} дні · розпочато співавтором)",
+    "many": "Ліквідація (залишилося {n} днів · розпочато співавтором)",
+    "other": "Ліквідація (залишилося {n} дня · розпочато співавтором)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "one": "Ліквідація (залишився {n} день)",
+    "few": "Ліквідація (залишилося {n} дні)",
+    "many": "Ліквідація (залишилося {n} днів)",
+    "other": "Ліквідація (залишилося {n} дня)"
+  }
 }

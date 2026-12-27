@@ -8,8 +8,6 @@
  * name: the key fields go exactly as stored, and the stored account is never written here.
  */
 
-import { t } from '@beanpool/core';
-
 /** What pairingPayload needs of the stored account (BeanPoolIdentity). */
 export interface PairingAccount {
     callsign: string;
@@ -39,7 +37,10 @@ export function pairingPayload(identity: PairingAccount, mnemonic: string[] | nu
     };
 }
 
-/** The sheet's Account row: the name that is sent, or with none "Unknown"; the row under it shows the key. */
-export function pairingAccountLabel(identity: Pick<PairingAccount, 'callsign' | 'publicKey'>, memberName: string | null | undefined): string {
-    return pairingName(identity.callsign, memberName) || t('Unknown');
+/**
+ * The sheet's Account row: the name that is sent, or with none `nameless`, the screen's word (the row under it shows the key).
+ * This file is on the 12 words' key path and loads no words of its own (core recovery-path-files.test.ts).
+ */
+export function pairingAccountLabel(identity: Pick<PairingAccount, 'callsign'>, memberName: string | null | undefined, nameless: string): string {
+    return pairingName(identity.callsign, memberName) || nameless;
 }

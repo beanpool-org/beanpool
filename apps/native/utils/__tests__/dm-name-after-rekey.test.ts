@@ -127,16 +127,16 @@ describe("a DM after the other person's re-key: every reader names it by the sam
 
                 const listed = (await withScreens(() => getConversations(ME))).find((c: any) => c.id === CONV);
                 expect({ peer: listed?.peer, peerPubkey: listed?.peerPubkey, peerAvatar: listed?.peerAvatar })
-                    .toEqual({ peer: fallback ?? 'Member', peerPubkey: key, peerAvatar: state.face });
+                    .toEqual({ peer: fallback ?? 'A member or an enterprise', peerPubkey: key, peerAvatar: state.face });
 
                 const header = await getConversation(CONV, ME);
                 expect({ otherCallsign: header?.otherCallsign ?? null, otherPubkey: header?.otherPubkey, otherAvatar: header?.otherAvatar ?? null })
                     .toEqual({ otherCallsign: fallback, otherPubkey: key, otherAvatar: state.face });
 
-                // Needs you names it by the same rule as the list (dm-blocked.ts dmPeerName): with no card, "Member",
+                // Needs you names it by the same rule as the list (dm-blocked.ts dmPeerName): with no card, plain words,
                 // never a bit of the key or the conversation's id (review of #3268; this row pinned the id before).
                 const needsYou = (await getUnreadByConversation(ME)).find(r => r.id === CONV);
-                expect(needsYou?.peer).toBe(fallback ?? 'Member');
+                expect(needsYou?.peer).toBe(fallback ?? 'A member or an enterprise');
             });
         }
     }

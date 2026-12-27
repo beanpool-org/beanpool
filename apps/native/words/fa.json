@@ -3354,18 +3354,6 @@
   "This project has completed its purpose and wound up permanently. Surplus was returned to the Commons, collaborators were released, and listings are closed.": "این پروژه به هدف خود دست یافته و برای همیشه تصفیه شده است. مازاد به مشاع بازگردانده شد، همکاران آزاد شدند و آگهی‌ها بسته شدند.",
   "This enterprise has completed its purpose and wound up permanently. Surplus was returned to the Commons, keepers were released, and listings are closed.": "این طرح تجاری به هدف خود دست یافته و برای همیشه تصفیه شده است. مازاد به مشاع بازگردانده شد، مدیران آزاد شدند و آگهی‌ها بسته شدند.",
   "Winding Up": "در حال تصفیه",
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط {name})",
-    "other": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط {name})"
-  },
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط یک همکار)",
-    "other": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط یک همکار)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط یک مدیر)",
-    "other": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط یک مدیر)"
-  },
   "This project is winding down. Listings are inactive and cannot be bought. Any collaborator can stop this during the 7-day grace period.": "این پروژه در حال جمع‌آوری است. آگهی‌ها غیرفعال هستند و قابل خرید نیستند. هر همکاری می‌تواند طی مهلت ۷ روزه مانع از آن شود.",
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "این طرح تجاری در حال جمع‌آوری است. آگهی‌ها غیرفعال هستند و قابل خرید نیستند. هر مدیری می‌تواند طی مهلت ۷ روزه مانع از آن شود.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "مهلت ۷ روزه به پایان رسیده است. آماده نهایی‌سازی.",

@@ -3353,18 +3353,6 @@
   "This project has completed its purpose and wound up permanently. Surplus was returned to the Commons, collaborators were released, and listings are closed.": "Dieses Projekt hat seinen Zweck erfüllt und wurde dauerhaft abgewickelt. Der Überschuss wurde an das Gemeingut zurückgegeben, die Mitwirkenden wurden entlastet und die Angebote geschlossen.",
   "This enterprise has completed its purpose and wound up permanently. Surplus was returned to the Commons, keepers were released, and listings are closed.": "Dieser Betrieb hat seinen Zweck erfüllt und wurde dauerhaft abgewickelt. Der Überschuss wurde an das Gemeingut zurückgegeben, die Verwalter wurden entlastet und die Angebote geschlossen.",
   "Winding Up": "Wird abgewickelt",
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "Wird abgewickelt (noch {n} Tag · gestartet von {name})",
-    "other": "Wird abgewickelt (noch {n} Tage · gestartet von {name})"
-  },
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "Wird abgewickelt (noch {n} Tag · gestartet von einem Mitwirkenden)",
-    "other": "Wird abgewickelt (noch {n} Tage · gestartet von einem Mitwirkenden)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "Wird abgewickelt (noch {n} Tag · gestartet von einem Verwalter)",
-    "other": "Wird abgewickelt (noch {n} Tage · gestartet von einem Verwalter)"
-  },
   "This project is winding down. Listings are inactive and cannot be bought. Any collaborator can stop this during the 7-day grace period.": "Dieses Projekt wird abgewickelt. Angebote sind inaktiv und können nicht gekauft werden. Jeder Mitwirkende kann dies während der 7-tägigen Nachfrist stoppen.",
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Dieser Betrieb wird abgewickelt. Angebote sind inaktiv und können nicht gekauft werden. Jeder Verwalter kann dies während der 7-tägigen Nachfrist stoppen.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "Die 7-tägige Nachfrist ist abgelaufen. Bereit zum Abschluss.",

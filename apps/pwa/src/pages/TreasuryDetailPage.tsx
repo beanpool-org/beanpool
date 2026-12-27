@@ -34,7 +34,7 @@ import {
     deadlineDaysRemaining, formatDate, formatHundredths, formatNumber, groupKindLine, isSampleId, keeperWords, parseHundredths, t, tn, word, amountRefusalWords, ANY_DECIMALS,
     isAmbiguousAmount, parseAmount, type PriceUnit, type WordKey, BANNER_PICTURE, releaseAsksHours,
     carryTotalToEach, perItemCreateFields, perItemLines, priceUnitsOffered, upperCase, type PerItemField, enterpriseSendOffered,
-    HOLD_CLOCK_SLACK_MS, HOLD_WORDS, sweepInLedger, transferInRows,
+    HOLD_CLOCK_SLACK_MS, HOLD_WORDS, sweepInLedger, transferInRows, windingUpLine,
     canRemoveMessage,
 } from '@beanpool/core';
 import { usePictureCrop } from '../components/PictureCropDialog';
@@ -1212,14 +1212,6 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
         ? Math.max(0, Math.ceil((new Date(windUpGraceEndsAt).getTime() - Date.now()) / (24 * 60 * 60 * 1000)))
         : 0;
     const windUpGraceEnded = windUpGraceEndsAt ? Date.now() >= new Date(windUpGraceEndsAt).getTime() : false;
-    const initiatorKeeper = detail?.keepers?.find((k: any) => k.publicKey === detail?.windUpInitiatedBy);
-    const initiatorName: string | null = initiatorKeeper?.callsign || null;
-    // Who started it, or the role in their place: each its own sentence (the phone's enterprise-season.ts).
-    const windingUpLine = initiatorName
-        ? tn(windUpDaysLeft, 'Winding up ({n} day left · started by {name})', 'Winding up ({n} days left · started by {name})', { name: initiatorName })
-        : project
-            ? tn(windUpDaysLeft, 'Winding up ({n} day left · started by a collaborator)', 'Winding up ({n} days left · started by a collaborator)')
-            : tn(windUpDaysLeft, 'Winding up ({n} day left · started by a keeper)', 'Winding up ({n} days left · started by a keeper)');
     const keeperCount = detail?.keepers?.length || 1;
 
     const availableToBack = detail?.availableToBack_c ?? 0; // whole hundredths
@@ -2273,7 +2265,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                             </span>
                                         </div>
                                         <p className="text-sm sm:text-base font-bold text-rose-900 dark:text-rose-100 leading-snug">
-                                            {windingUpLine}
+                                            {windingUpLine(windUpDaysLeft, detail)}
                                         </p>
                                         <p className="text-xs text-rose-800 dark:text-rose-300 leading-relaxed font-medium">
                                             {project

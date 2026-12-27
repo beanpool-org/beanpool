@@ -2471,18 +2471,6 @@
   "Wind-up initiated. 7-day grace period has begun.": "ختم کرنے کا عمل شروع ہو گیا۔ 7 دن کی رعایتی مدت شروع ہو چکی ہے۔",
   "Winding Up": "ختم کرنے کا عمل جاری ہے",
   "Winding up": "اختتام پذیر",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "ختم کرنے کا عمل جاری ہے ({n} دن باقی · ایک معاون کی جانب سے شروع کردہ)",
-    "other": "ختم کرنے کا عمل جاری ہے ({n} دن باقی · ایک معاون کی جانب سے شروع کردہ)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "ختم کرنے کا عمل جاری ہے ({n} دن باقی · ایک نگران کی جانب سے شروع کردہ)",
-    "other": "ختم کرنے کا عمل جاری ہے ({n} دن باقی · ایک نگران کی جانب سے شروع کردہ)"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "ختم کرنے کا عمل جاری ہے ({n} دن باقی · شروع کنندہ: {name})",
-    "other": "ختم کرنے کا عمل جاری ہے ({n} دن باقی · شروع کنندہ: {name})"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "ختم کرنے سے کامنز کو {amount} پھلیاں واپس مل جاتی ہیں، {n} معاون کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی معاون اسے روک سکتا ہے۔",
     "other": "ختم کرنے سے کامنز کو {amount} پھلیاں واپس مل جاتی ہیں، {n} معاونین کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی معاون اسے روک سکتا ہے۔"
@@ -5126,5 +5114,6 @@
   "Filters": "فلٹرز",
   "↑ Sent to {name}": "↑ {name} کو بھیجی گئی",
   "↓ Received from {name}": "↓ {name} سے موصول ہوئی",
-  "an enterprise": "ایک انٹرپرائز"
+  "an enterprise": "ایک انٹرپرائز",
+  "Unknown\u0004a host with no name": "نامعلوم"
 }

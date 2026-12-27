@@ -2471,18 +2471,6 @@
   "Wind-up initiated. 7-day grace period has begun.": "Liquidación iniciada. Ha comenzado el período de gracia de 7 días.",
   "Winding Up": "En liquidación",
   "Winding up": "En liquidación",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "En liquidación (queda {n} día · iniciado por un colaborador)",
-    "other": "En liquidación (quedan {n} días · iniciado por un colaborador)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "En liquidación (queda {n} día · iniciado por un custodio)",
-    "other": "En liquidación (quedan {n} días · iniciado por un custodio)"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "En liquidación (queda {n} día · iniciado por {name})",
-    "other": "En liquidación (quedan {n} días · iniciado por {name})"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "La liquidación devuelve {amount} frijoles a Bienes comunes, libera a {n} colaborador y cierra {name} definitivamente. Cualquier colaborador puede detener esto durante los próximos 7 días.",
     "other": "La liquidación devuelve {amount} frijoles a Bienes comunes, libera a {n} colaboradores y cierra {name} definitivamente. Cualquier colaborador puede detener esto durante los próximos 7 días."
@@ -5120,5 +5108,6 @@
   "Filters": "Filtros",
   "↑ Sent to {name}": "↑ Enviados a {name}",
   "↓ Received from {name}": "↓ Recibidos de {name}",
-  "an enterprise": "un emprendimiento"
+  "an enterprise": "un emprendimiento",
+  "Unknown\u0004a host with no name": "Desconocido"
 }

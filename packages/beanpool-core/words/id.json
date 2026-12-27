@@ -3871,5 +3871,17 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "Batalkan kesepakatan ini? Kacang yang disimpan dalam jaminan kembali kepada {name}.",
   "Deal cancelled. The Beans went back to you.": "Kesepakatan dibatalkan. Kacang telah kembali kepada Anda.",
   "Deal cancelled. The Beans went back to {name}.": "Kesepakatan dibatalkan. Kacang telah kembali kepada {name}.",
-  "the buyer": "pembeli"
+  "the buyer": "pembeli",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "other": "Sedang ditutup (tersisa {n} hari · dimulai oleh {name})"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "other": "Sedang ditutup (tersisa {n} hari · dimulai oleh pengurus)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "other": "Sedang ditutup (tersisa {n} hari · dimulai oleh kolaborator)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "other": "Sedang ditutup (tersisa {n} hari)"
+  }
 }

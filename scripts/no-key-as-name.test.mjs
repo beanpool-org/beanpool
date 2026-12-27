@@ -3,6 +3,8 @@
 // t() at each screen). This test reads both apps and core and fails on any cut-off key (`.slice(0, 8)`, `.substring(0, 12)`,
 // `.slice(-6)`) that is not listed below, where the key itself is what is shown (a key line, a fingerprint) or nobody sees it.
 // A new one: give the person or the enterprise its plain words. Only a key shown as a key belongs in SHOWN_AS_A_KEY.
+// The plain words are true too (review of #3524): whoever is on the other side of a deal, its chat or a review can be an
+// enterprise, so with no name they are core's ledgerPeerName, never "A member". The last tests hold that.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -95,4 +97,32 @@ test('the scan sees each way a key was cut into a name', () => {
         "console.warn(`no such ${pubkey.slice(0, 8)}`);", "const first = members.slice(0, 3);",
         "vaultB64(sha256(depositPublicKey).slice(0, 8))", "`&cdata=${publicKey.slice(0, 32)}`",
     ]) assert.equal(keyCuts(code).length, 0, code);
+});
+
+/** The name of someone on the other side of a deal, a deal's chat or a review, and a word for a person in its place. */
+const OTHER_SIDE_A_PERSON = /\b(?:(?:peer|seller|buyer|partner|other)_?|target_)callsign\b[^;\n]{0,60}?(?:\|\||\?\?)\s*t\(\s*['"](?:a member|member|someone)['"]/gi;
+const STILL_A_PERSON = {
+    // For certain: a message request is a member's own line, and an enterprise writes none.
+    'apps/native/components/MessageRequestsPane.tsx': 1, 'apps/pwa/src/components/MessageRequests.tsx': 1,
+    // Older than #3524, and "Worker: Member" is held by two tests: an enterprise's own bids and deals. Fixed there, they leave this list.
+    'apps/native/app/treasury-manage.tsx': 2, 'apps/pwa/src/pages/TreasuryDetailPage.tsx': 2,
+};
+
+test('the other side of a deal is never called a member when it may be an enterprise', () => {
+    const found = {};
+    for (const file of DIRS.flatMap(files)) {
+        const n = [...fs.readFileSync(path.join(ROOT, file), 'utf8').matchAll(OTHER_SIDE_A_PERSON)].length;
+        if (n) found[file] = n;
+    }
+    assert.deepEqual(found, STILL_A_PERSON, 'With no name for the other side of a deal, say ledgerPeerName({ name }): it can be an enterprise');
+});
+
+test('that scan sees each way it was written', () => {
+    for (const code of [
+        "{item.peerCallsign || t('A member')}", "const name = tx.sellerCallsign || t('A member');", "{b.peer_callsign || t('Member')}",
+        "(isBuyer ? item.sellerCallsign : item.buyerCallsign) || t('A member')", "name: c.peerCallsign || t('Someone')", "res.otherCallsign ?? t('a member')",
+    ]) assert.equal([...code.matchAll(OTHER_SIDE_A_PERSON)].length, 1, code);
+    for (const code of ["m.callsign || t('A member')", "ledgerPeerName({ name: item.peerCallsign })", "tx.sellerCallsign || t('Peer')", "r.memberCallsign || t('A member')"]) {
+        assert.equal([...code.matchAll(OTHER_SIDE_A_PERSON)].length, 0, code);
+    }
 });

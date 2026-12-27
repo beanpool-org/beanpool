@@ -838,7 +838,7 @@ export function EventDetail({ post, identity, distanceKm, onShowOnMap, onOpenPro
     }, [offerFor, p.myRsvp, reminderChoice.known, hasLineWords, notify.offer]);
     const going = (p.eventRsvps ?? []).filter(r => r.status === 'going');
     const interested = (p.eventRsvps ?? []).filter(r => r.status === 'interested');
-    const hostName = p.authorCallsign || t('A member');
+    const hostName = p.authorCallsign || t('Unknown', undefined, 'a host with no name');
     // The host's box (components/AuthorCard.tsx, the box a listing's "Posted by" is): their ratings. A member's copy has no host to show.
     const hostRatings = useMemberRatings(copy ? null : p.authorPublicKey);
     const openMembership = (useCommunityInfo()?.features as { openMembership?: boolean } | undefined)?.openMembership === true;

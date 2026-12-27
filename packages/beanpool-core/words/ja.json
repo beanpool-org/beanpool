@@ -3871,5 +3871,17 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "この取引をキャンセルしますか？預かり中の豆は{name}さんに戻ります。",
   "Deal cancelled. The Beans went back to you.": "取引はキャンセルされました。豆はあなたに戻りました。",
   "Deal cancelled. The Beans went back to {name}.": "取引はキャンセルされました。豆は{name}さんに戻りました。",
-  "the buyer": "買い手"
+  "the buyer": "買い手",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "other": "解散手続き中（残り{n}日 · 開始者：{name}）"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "other": "解散手続き中（残り{n}日 · 開始者：運営者）"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "other": "解散手続き中（残り{n}日 · 開始者：協力者）"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "other": "解散手続き中（残り{n}日）"
+  }
 }

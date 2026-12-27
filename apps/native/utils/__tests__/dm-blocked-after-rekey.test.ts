@@ -158,7 +158,7 @@ describe("a DM after the blocked person's re-key: blocked in the thread, hidden 
                         expect(directChatsHere(listed, [key], 'https://riverside.example', (c) => talkShowsChat(c, block.list)).map((c) => c.id)).toEqual(block.blocked ? [] : [CONV]);
                     }
 
-                    // The name, the same in all three: his card's, else "Member" (no card for the key each
+                    // The name, the same in all three: his card's, else plain words (no card for the key each
                     // names him by yet), never a bit of that key or of the conversation's id. With both keys still participants, a card for either names him.
                     const named = String(thread?.otherPubkey);
                     const carded = (named === OLD && cards.old) || (named === NEW && cards.new);
@@ -166,7 +166,7 @@ describe("a DM after the blocked person's re-key: blocked in the thread, hidden 
                     const threadName = dmPeerName(thread ?? {});
                     for (const shown of [threadName, row?.peer, bell?.peer]) {
                         expect(shown).not.toBe(CONV.slice(0, 8));
-                        expect(shown).toBe(carded ? 'Ben' : 'Member');
+                        expect(shown).toBe(carded ? 'Ben' : 'A member or an enterprise');
                     }
                 });
             }
@@ -174,12 +174,12 @@ describe("a DM after the blocked person's re-key: blocked in the thread, hidden 
     }
 });
 
-describe('the one name rule (dmPeerName): the chat, the card, then "Member", never the start of the key', () => {
+describe('the one name rule (dmPeerName): the chat, the card, then words true of an enterprise too, never the start of the key', () => {
     it.each([
         [{ name: 'Market chat', otherCallsign: 'Ben', otherPubkey: NEW }, 'Market chat'],
         [{ name: null, otherCallsign: 'Ben', otherPubkey: NEW }, 'Ben'],
-        [{ name: null, otherCallsign: null, otherPubkey: NEW }, 'Member'],
-        [{ name: null, otherCallsign: '  ', otherPubkey: null }, 'Member'],
+        [{ name: null, otherCallsign: null, otherPubkey: NEW }, 'A member or an enterprise'],
+        [{ name: null, otherCallsign: '  ', otherPubkey: null }, 'A member or an enterprise'],
     ])('%j → %s', (row, want) => {
         expect(dmPeerName(row)).toBe(want);
     });

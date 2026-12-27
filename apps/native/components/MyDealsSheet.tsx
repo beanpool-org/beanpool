@@ -9,7 +9,7 @@ import { palette } from '../constants/colors';
 import { useTheme, useStyles } from '../app/ThemeContext';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { listSheetLayout } from '../utils/bottom-sheet-layout';
-import { billLines, dealsNeedingMe, openDeals, dealStep, dealStateWords, formatDate, formatHundredths, itemDealTitle, notSeenOfDeal, notSeenWords, standingHistoryLine, standingLines, standingLoweredHistoryLine, standingPanel, t, word, type WordKey } from '@beanpool/core';
+import { billLines, dealsNeedingMe, openDeals, dealStep, dealStateWords, formatDate, formatHundredths, itemDealTitle, ledgerPeerName, notSeenOfDeal, notSeenWords, standingHistoryLine, standingLines, standingLoweredHistoryLine, standingPanel, t, word, type WordKey } from '@beanpool/core';
 import { Sentence } from './Sentence';
 import { LISTING_MOMENT, takeNotifyMoment, useNotifyLine } from './NotifyLine';
 import { ExampleHeader, LocalCommunityMark, LocalCommunitySheet } from './showcase/LocalCommunityMark';
@@ -568,9 +568,9 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
                     ?? standingLoweredHistoryLine(item, transactions, identity?.publicKey || ''))
                 : null;
             const partnerPubkey = isBuyer ? item.sellerPublicKey : item.buyerPublicKey;
-            // No card held for the partner yet (a community that says `membersOnDemand`): the key's first 8 characters,
-            // never a blank after "From " (DESIGN-global-members-by-area §2.4).
-            const partnerCallsign = (isBuyer ? item.sellerCallsign : item.buyerCallsign) || t('A member');
+            // No card held for the partner (an enterprise, or a community that says `membersOnDemand`): plain words, never a
+            // blank after "From " or a bit of their key (DESIGN-global-members-by-area §2.4).
+            const partnerCallsign = ledgerPeerName({ name: isBuyer ? item.sellerCallsign : item.buyerCallsign });
             const partnerAvatar = isBuyer ? item.sellerAvatar : item.buyerAvatar;
             const notSeenText = !preview && dealsTab === 'pending' && !standing ? notSeenWords(notSeenOfDeal({
                 asked: step.state === 'asked',

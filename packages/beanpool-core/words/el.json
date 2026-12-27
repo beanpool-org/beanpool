@@ -4065,5 +4065,48 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "Ακύρωση αυτής της συμφωνίας; Τα φασόλια σε καταπίστευμα επιστρέφουν σε: {name}.",
   "Deal cancelled. The Beans went back to you.": "Η συμφωνία ακυρώθηκε. Τα φασόλια επέστρεψαν σε εσάς.",
   "Deal cancelled. The Beans went back to {name}.": "Η συμφωνία ακυρώθηκε. Τα φασόλια επέστρεψαν σε: {name}.",
-  "the buyer": "ο αγοραστής"
+  "the buyer": "ο αγοραστής",
+  "CLOSED": "ΕΚΛΕΙΣΕ",
+  "⏳ WINDING UP": "⏳ ΣΕ ΕΚΚΑΘΑΡΙΣΗ",
+  "⏸️ PAUSED": "⏸️ ΣΕ ΠΑΥΣΗ",
+  "🎉 FUNDED": "🎉 ΧΡΗΜΑΤΟΔΟΤΗΘΗΚΕ",
+  "🌱 PROJECT": "🌱 ΕΡΓΟ",
+  "🏛️ ENTERPRISE": "🏛️ ΕΓΧΕΙΡΗΜΑ",
+  "Completed · Closed": "Ολοκληρώθηκε · Έκλεισε",
+  "Winding up": "Σε διαδικασία κλεισίματος",
+  "Paused for season": "Σε παύση για τη σεζόν",
+  "{n} live offer|{n} live offers": {
+    "one": "{n} ενεργή προσφορά",
+    "other": "{n} ενεργές προσφορές"
+  },
+  "{n} keeper|{n} keepers": {
+    "one": "{n} υπεύθυνος",
+    "other": "{n} υπεύθυνοι"
+  },
+  "No stated purpose yet.": "Δεν έχει οριστεί σκοπός ακόμα.",
+  "Balance": "Υπόλοιπο",
+  "in deficit (keepers eat last)": "σε έλλειμμα (οι υπεύθυνοι πληρώνονται τελευταίοι)",
+  "Expired": "Έληξε",
+  "Ends today": "Λήγει σήμερα",
+  "Pledge Beans": "Δέσμευση φασολιών",
+  "No other groups to join": "Δεν υπάρχουν άλλες ομάδες για να συμμετέχεις",
+  "Start one: a social circle, a working group, a guild.": "Ξεκίνα μία: μια παρέα, μια ομάδα εργασίας, μια συντεχνία.",
+  "No projects to back yet": "Δεν υπάρχουν έργα προς υποστήριξη ακόμα",
+  "Got an idea that needs Beans? Start a project.": "Έχεις μια ιδέα που χρειάζεται φασόλια; Ξεκίνα ένα έργο.",
+  "No enterprises yet": "Δεν υπάρχουν εγχειρήματα ακόμη",
+  "Something that keeps going and trades? Start an enterprise.": "Κάτι που διαρκεί και κάνει συναλλαγές; Ξεκίνα ένα εγχείρημα.",
+  "No others yet": "Δεν υπάρχουν άλλα ακόμη",
+  "Start one with +: a chat group, a project or an enterprise.": "Ξεκίνα μία με το +: μια ομάδα συνομιλίας, ένα έργο ή ένα εγχείρημα.",
+  "We owe them {n} Bean of work|We owe them {n} Beans of work": {
+    "one": "Τους οφείλουμε {n} φασόλι εργασίας",
+    "other": "Τους οφείλουμε {n} φασόλια εργασίας"
+  },
+  "They owe us {n} Bean of work|They owe us {n} Beans of work": {
+    "one": "Μας οφείλουν {n} φασόλι εργασίας",
+    "other": "Μας οφείλουν {n} φασόλια εργασίας"
+  },
+  "Earned Surplus: {amount}": "Δεδουλευμένο πλεόνασμα: {amount}",
+  "{amount} raised of {goal}": "Συγκεντρώθηκαν {amount} από {goal}",
+  "Balance {amount}": "Υπόλοιπο {amount}",
+  "Polls open: {n}": "Ανοιχτές δημοσκοπήσεις: {n}"
 }

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { decisionShownWords, decisionTimeLeft, formatDate, isJuryVote, juryTurnoutLine, juryTurnoutOf, t, tn, upperCase, word, type WordKey, formatHundredths } from '@beanpool/core';
+import { decisionShownWords, decisionTimeLeft, formatDate, isJuryVote, juryTurnoutLine, juryTurnoutOf, t, tn, upperCase, word, type WordKey, formatHundredths, pollsOpenLine } from '@beanpool/core';
 import {
     castDecisionVote,
     replyToRemovalCase,
@@ -59,6 +59,9 @@ interface Props extends LocalCommunityWays {
     hasOpenDecision: boolean;
     activeView: 'open' | 'history';
     onChangeView: (view: 'open' | 'history') => void;
+    /** How many polls are open, and the way to them: they live in the Market, so Decide points and lists none. */
+    polls?: { count: number; more: boolean } | null;
+    onOpenPolls?: () => void;
     /** In preview mode (the global node): actions open the sheet, sample data is shown. */
     preview?: boolean;
     /** The list's read failed: it says so with Try again (onRefresh), and no "No open decisions" card stands in for it. */
@@ -76,6 +79,8 @@ export function DecideSection({
     hasOpenDecision,
     activeView,
     onChangeView,
+    polls,
+    onOpenPolls,
     preview = false,
     readFailed = false,
     onNearYou,
@@ -376,6 +381,18 @@ export function DecideSection({
                             </button>
                         )}
                     </div>
+
+                    {polls && polls.count > 0 && (
+                        <button
+                            type="button"
+                            onClick={onOpenPolls}
+                            data-testid="decide-polls"
+                            className="w-full min-h-[44px] flex items-center justify-between gap-2 px-4 py-3 rounded-2xl bg-white dark:bg-nature-900 border border-border-primary text-left text-sm font-bold text-text-primary dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        >
+                            <span className="min-w-0 break-words">{pollsOpenLine(polls.count, polls.more)}</span>
+                            <span aria-hidden="true">›</span>
+                        </button>
+                    )}
 
                     {/* Decisions List */}
                     {openDecisions.length === 0 ? (

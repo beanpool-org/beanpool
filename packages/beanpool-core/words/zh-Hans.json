@@ -3870,5 +3870,44 @@
   "Cancel this deal? The Beans held in trust go back to {name}.": "取消这笔交易吗？托管中的豆子会退还给 {name}。",
   "Deal cancelled. The Beans went back to you.": "交易已取消。豆子已退还给你。",
   "Deal cancelled. The Beans went back to {name}.": "交易已取消。豆子已退还给 {name}。",
-  "the buyer": "买方"
+  "the buyer": "买方",
+  "CLOSED": "已关闭",
+  "⏳ WINDING UP": "⏳ 正在清算",
+  "⏸️ PAUSED": "⏸️ 已暂停",
+  "🎉 FUNDED": "🎉 募资成功",
+  "🌱 PROJECT": "🌱 项目",
+  "🏛️ ENTERPRISE": "🏛️ 企业",
+  "Completed · Closed": "已完成 · 已截止",
+  "Winding up": "清算中",
+  "Paused for season": "休市修整",
+  "{n} live offer|{n} live offers": {
+    "other": "{n} 个进行中的提供"
+  },
+  "{n} keeper|{n} keepers": {
+    "other": "{n} 位管理者"
+  },
+  "No stated purpose yet.": "暂无明确宗旨。",
+  "Balance": "余额",
+  "in deficit (keepers eat last)": "赤字状态（管理者最后受偿）",
+  "Expired": "已过期",
+  "Ends today": "今天截止",
+  "Pledge Beans": "认捐豆子",
+  "No other groups to join": "暂无其他可加入的群组",
+  "Start one: a social circle, a working group, a guild.": "发起一个：社交圈、工作组或公会。",
+  "No projects to back yet": "暂无支持的项目",
+  "Got an idea that needs Beans? Start a project.": "有了需要豆子的想法？发起一个项目吧。",
+  "No enterprises yet": "还没有企业",
+  "Something that keeps going and trades? Start an enterprise.": "想要持续运营并开展交易？发起一家企业吧。",
+  "No others yet": "还没有其他人",
+  "Start one with +: a chat group, a project or an enterprise.": "点击 + 发起一个：聊天群组、项目或企业。",
+  "We owe them {n} Bean of work|We owe them {n} Beans of work": {
+    "other": "我们欠他们 {n} 颗豆子的工作量"
+  },
+  "They owe us {n} Bean of work|They owe us {n} Beans of work": {
+    "other": "他们欠我们 {n} 颗豆子的工作量"
+  },
+  "Earned Surplus: {amount}": "已获盈余：{amount}",
+  "{amount} raised of {goal}": "已筹集 {amount}（目标 {goal}）",
+  "Balance {amount}": "余额 {amount}",
+  "Polls open: {n}": "进行中的投票：{n}"
 }

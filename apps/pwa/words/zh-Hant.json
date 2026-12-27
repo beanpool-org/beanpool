@@ -275,7 +275,6 @@
   "Background pattern": "背景圖樣",
   "Backing pledge: {amount}": "擔保承諾：{amount}",
   "Bad Debt Payouts:": "呆帳打銷支出：",
-  "Balance": "餘額",
   "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
     "other": "餘額是隱密的：只有在此表決中有投票權的成員能看到 {name} 的餘額及債務。公共資金池目前持有 {n} 顆豆子。"
   },
@@ -434,7 +433,6 @@
   "Close this tip": "關閉這則提示",
   "Closed\u0004a group": "已關閉",
   "Closed\u0004a listing": "已結束",
-  "Closed\u0004an enterprise": "已關閉",
   "Closes {date} — {time}.": "截止時間：{date} — {time}。",
   "Closing poll...": "正在結束投票...",
   "Closing...": "正在關閉…",
@@ -464,7 +462,6 @@
   "Community activity is for members": "社群動態僅供成員查看",
   "Community address": "社區位址",
   "Community address change alert": "社群位址變更提醒",
-  "Community enterprise": "在地社群事業",
   "Community estimates based on local marketplace trades and seasonal averages.": "社群估價基於在地市集交易與季節平均價格。",
   "Community fund growing from all community and circulation fee contributions": "由所有社群交易費與流通費提撥匯集而成的社群基金",
   "Community name": "社群名稱",
@@ -474,7 +471,6 @@
   "Completed": "已完成",
   "Completed\u0004enterprise state": "已完成",
   "Completed or cancelled deals will show up here.": "已完成或已取消的交易會顯示在此處。",
-  "Completed · Closed": "已完成 · 已截止",
   "Completed · Wound up": "已完成 · 已清算",
   "Confidence: {n} listing|Confidence: {n} listings": {
     "other": "信賴度：{n} 則刊登"
@@ -639,7 +635,6 @@
   "ESTIMATED UNITS": "預估單位數",
   "ESTIMATED WEEKS": "預估週數",
   "Earned Surplus": "已賺取盈餘",
-  "Earned Surplus: {amount} 🫘": "已賺取盈餘：{amount} 🫘",
   "Edit": "編輯",
   "Edit\u0004button: edit a message": "編輯",
   "Edit Your Review": "編輯你的評價",
@@ -832,7 +827,6 @@
   "Goal Amount (🫘 Beans)": "目標金額 (🫘 豆子)",
   "Goes to the Commons each month: about {rate}% of your balance. It funds community projects.": "每月撥入公共資金池：約佔你餘額的 {rate}%。用於資助在地社群專案。",
   "Going": "會參加",
-  "Got an idea that needs Beans? Start a project.": "有了需要豆子的想法？發起一個專案吧。",
   "Grant Amount (Beans)": "補助金額（豆子）",
   "Grant Enterprise": "撥款給事業",
   "Grant Hardship": "急難救助補助",
@@ -1198,7 +1192,6 @@
   "No conversations yet.": "尚無任何對話。",
   "No deals in progress": "尚無進行中的交易",
   "No friends yet": "尚無好友",
-  "No groups found": "找不到群組",
   "No groups yet": "尚無群組",
   "No history records found": "找不到歷史記錄",
   "No history yet": "尚無歷史紀錄",
@@ -1220,7 +1213,6 @@
   "No page has all of those words. Try one word, like \"gift\" or \"vote\".": "沒有任何頁面包含所有這些關鍵字。試試單一詞彙，例如「禮物」或「投票」。",
   "No pen handy? Carry on — you can come back to these any time under Settings → Recovery Phrase.": "手邊沒有筆？沒關係，繼續吧——你隨時可以在「設定 → 復原詞組」中回來查看。",
   "No posts in this category yet": "此分類下尚無內容",
-  "No projects to back yet": "尚無可支持的專案",
   "No ratings yet": "暫無評分",
   "No recent activity.": "近期無活動。",
   "No reviews yet.": "尚無評價。",
@@ -1371,7 +1363,6 @@
   "Pause": "暫停",
   "Pause for Season": "因應季節暫停",
   "Pause for season": "因季節暫停",
-  "Paused for season": "換季休市中",
   "Paused for the season": "因應季節暫停",
   "Paused for the season — posting new listings is disabled.": "因應季節暫停 — 已停用發布新刊登功能。",
   "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
@@ -1454,7 +1445,6 @@
   "Please select which of your channels this post belongs to.": "請選擇此貼文屬於你的哪一個頻道。",
   "Please type \"{name}\" or \"{word}\" exactly to confirm.": "請準確輸入「{name}」或「{word}」以確認。",
   "Pledge": "認捐",
-  "Pledge Beans": "認捐豆子",
   "Pledge Beans 🌱": "認捐豆子 🌱",
   "Pledging…": "正在認捐…",
   "Point camera at this screen": "將相機對準這個畫面",
@@ -1818,7 +1808,6 @@
   "Someone": "某人",
   "Someone here is already called {name}. You can keep it (we'll add a number) or choose another.": "這裡已有人名為 {name}。你可以保留它（我們會加上數字編號）或選擇其他名稱。",
   "Someone is recovering your account": "有人正在復原你的帳號",
-  "Something that keeps going and trades? Start an enterprise.": "想要持續運營並開展交易？建立一家在地事業吧。",
   "Something went wrong on this page before we could finish. Your join is kept on this device: reload the page and it will check whether you're in.": "在完成加入之前此頁面發生錯誤。你的加入資訊已保存在此裝置上：重新整理頁面，系統將檢查你是否已成功加入。",
   "Something went wrong on this page, so the sign-in didn't start. Try again.": "此頁面發生錯誤，因此未能啟動登入。請重試。",
   "Something went wrong on this page. Reload it to try again.": "此頁面發生錯誤。請重新載入後重試。",
@@ -1828,15 +1817,12 @@
   "Specific Action / Effect": "具體行動／成效",
   "Specific Action or Effect": "具體行動或成效",
   "Sprout": "嫩芽",
-  "Square — nothing owed either way": "結清 — 雙方互不相欠",
   "Start": "開始",
   "Start Enterprise Wind-Up": "開始事業清算",
   "Start Project Wind-Up": "開始專案清算",
   "Start Wind-Up": "開始清算",
   "Start a community": "成立社區",
-  "Start a working group, guild, or team to coordinate discussions.": "發起工作小組、公會或團隊以協調討論。",
   "Start again": "重新開始",
-  "Start one with +: a chat group, a project or an enterprise.": "點擊 + 建立一個：聊天群組、專案或事業。",
   "Start wind-up": "開始清算結業",
   "Starting Wind-Up…": "正在開始清算…",
   "Starting balance: {amount}": "期初餘額：{amount}",
@@ -2086,9 +2072,6 @@
   "These take-over keys were not locked by your community's server, so this browser will not open them for {host}.": "這些接管金鑰並非由你社群的伺服器鎖定，因此此瀏覽器不會為 {host} 開啟它們。",
   "These translations are new.": "這些翻譯是新的。",
   "They bring your identity back if you lose this device.": "如果你弄丟了這台裝置，它們能把你的身分找回來。",
-  "They owe us {n} bean of work|They owe us {n} beans of work": {
-    "other": "對方欠我們 {n} 顆豆子的勞務"
-  },
   "They type it on their screen. Check the address above is your community's. Your old phone stops working for good.": "對方會在螢幕上輸入此號碼。請確認上方顯示的位址屬於你的社群。你的舊手機將永久停用。",
   "Things you can do on your own, that make your community stronger.": "你可以獨自完成的事，並能讓你的社群更加壯大。",
   "Things you like": "你喜歡的內容",
@@ -2368,9 +2351,6 @@
   "We can't tell yet whether you joined as {name}. Your account is kept on this device. Check your connection, then try again.": "我們尚無法確定你是否已以 {name} 身分加入。你的帳號已保存在此裝置上。請檢查網路連線後重試。",
   "We can't tell yet whether you joined. Your account is kept on this device. Check your connection, then try again.": "我們尚無法確定你是否已加入。你的帳號已保存在此裝置上。請檢查網路連線後重試。",
   "We keep only a scrambled reference to your sign-in, never your email or name from there. It also locks a copy of your account, so the sign-in can bring it back. The people who run this community's server can open that copy.": "我們僅保留雜湊後的登入參照代碼，絕不記錄你的電子郵件或姓名。這也會鎖定一份你的帳號副本，以便登入方式能夠將其找回。營運此社群伺服器的人可以協助開啟該副本。",
-  "We owe them {n} bean of work|We owe them {n} beans of work": {
-    "other": "我們欠對方 {n} 顆豆子的勞務"
-  },
   "Welcome to BeanPool": "歡迎來到 BeanPool",
   "Welcome to the Community": "歡迎來到社群",
   "Welcome. From day one you can browse, trade, receive credits and invite others — and your credit line is already open.": "歡迎。從第一天起，你就可以瀏覽、交易、接收信用額度並邀請他人 — 而且你的信用額度已經開啟。",
@@ -2421,7 +2401,6 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "清算完成。已將 {amount} 🫘 劃轉至公共板塊，並解除管理人身分。",
   "Wind-up initiated. 7-day grace period has begun.": "清算程序已啟動。7 天寬限期已開始。",
   "Winding Up": "清算中",
-  "Winding up": "清算結業中",
   "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
     "other": "清算中（剩餘 {n} 天 · 由協作者發起）"
   },
@@ -2681,7 +2660,6 @@
   "in about {n} day|in about {n} days": {
     "other": "約 {n} 天後"
   },
-  "in deficit (keepers eat last)": "虧損狀態（管理者最後結算）",
   "install icon": "安裝圖示",
   "invite only\u0004join policy": "僅限邀請",
   "just now": "剛剛",
@@ -2745,7 +2723,6 @@
   "{actor} traded with {target}": "{actor} 與 {target} 進行了交易",
   "{actor} traded with {target}: {title}": "{actor} 與 {target} 進行了交易：{title}",
   "{amount} Beans from the pool: {what}.": "從公共資金池支出的 {amount} 顆豆子：{what}。",
-  "{amount} raised of {goal} 🫘": "已籌集 {amount} 🫘（目標：{goal} 🫘）",
   "{amount} · held in trust": "{amount} · 託管中",
   "{amount} 🫘 held in trust": "{amount} 🫘 處於託管中",
   "{amount} 🫘 {raised}": "{amount} 🫘 {raised}",
@@ -2881,9 +2858,6 @@
   },
   "{n} keeper|{n} keepers": {
     "other": "{n} 位經營者"
-  },
-  "{n} live offer|{n} live offers": {
-    "other": "{n} 則有效提供"
   },
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "other": "找到 {n} 位成員（顯示前 {limit} 位：請輸入更詳細的姓名以縮小範圍）"
@@ -3083,7 +3057,6 @@
   "🌳 Community Tree": "🌳 社群樹狀圖",
   "🌳 Tree": "🌳 邀請樹",
   "🌴 Holiday mode is on — turn it off in Settings before trading.": "🌴 休假模式已開啟 — 交易前請在「設定」中將其關閉。",
-  "🎉 Funded": "🎉 已募資成功",
   "🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account.": "🎉 此事業已達成募資目標！認捐資金安全託管於事業帳號中。",
   "🎉 This project reached its funding goal! Pledged funds are held securely in the project's account.": "🎉 此專案已達成募資目標！認捐資金安全託管於專案帳號中。",
   "🎟️ Invite Someone": "🎟️ 邀請他人",
@@ -3284,7 +3257,6 @@
   "Backed by its collaborators": "由協作者支持",
   "Backed by its keepers": "由管理人支持",
   "Badges show what each person has done here. They gate nothing.": "徽章展示每個人在這裡做過的事。它們不限制任何功能。",
-  "Balance {amount} 🫘 · {offers}": "餘額 {amount} 🫘 · {offers}",
   "Balance {balance}": "餘額 {balance}",
   "Balance {balance} · {keepers}": "餘額 {balance} · {keepers}",
   "Banner photo": "橫幅照片",
@@ -3537,14 +3509,11 @@
   "No Google Play? Download the app": "沒有 Google Play？下載應用程式",
   "No category chosen yet": "尚未選擇分類",
   "No date": "沒有日期",
-  "No enterprises yet": "還沒有在地事業",
   "No groups of yours yet. Start one with +, or join one below.": "你還沒有群組。點 + 發起一個，或加入下面的一個。",
   "No listings right now": "目前尚無刊登",
   "No listings within {km} km right now": "目前 {km} 公里內尚無刊登",
   "No live listings yet.": "尚無進行中的刊登項目。",
   "No matches. Try a street and town, or drop a pin.": "沒有符合的項目。請試試輸入街道和城鎮，或在地圖上放置一個定位點。",
-  "No other groups to join": "尚無其他可加入的群組",
-  "No others yet": "還沒有其他人",
   "No requests. A first message from someone you haven't added or talked to arrives here.": "沒有請求。你沒有新增過或交談過的人傳來的第一則訊息會出現在這裡。",
   "No tags found": "沒有找到標籤",
   "No {words} right now": "目前尚無「{words}」",
@@ -4061,7 +4030,6 @@
   "{n}+ polls open": "{n}+ 項民意調查進行中",
   "{open} · waiting on you: {title}": "{open} · 等待你處理：{title}",
   "{provider} is added, and your new-account limits are now the usual ones. This community keeps no copies of members' accounts, so your 12 words are still your way back.": "已新增 {provider}，你的新帳號限制現在是一般限制。本社群不保存成員帳號的副本，所以你的 12 個助記詞仍然是你的找回之路。",
-  "{raised} of {goal} 🫘 raised": "已籌集 {raised} / {goal} 🫘",
   "{shop}: {state}. Opens your shop.": "{shop}：{state}。開啟你的小店。",
   "{title} · with {name}": "{title} · 與 {name}",
   "{title} · {status}. Opens Commons.": "{title} · {status}。開啟公共。",

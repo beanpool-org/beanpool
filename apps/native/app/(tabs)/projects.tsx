@@ -2,13 +2,15 @@ import React, { useState, useCallback, useMemo, useEffect, useRef } from 'react'
 import { View, Text, StyleSheet, FlatList, Pressable, Alert, DeviceEventEmitter, RefreshControl, ScrollView, Platform, useWindowDimensions } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { getBalance, getTreasuries, getDecisions, getAllCommunityMembers, fetchGroups, type DecisionWithTally, type MyPoolVoting, type TreasurySummary, type GroupItem } from '../../utils/db';
+import { getBalance, getTreasuries, getDecisions, getAllCommunityMembers, fetchGroups, getPosts, type DecisionWithTally, type MyPoolVoting, type TreasurySummary, type GroupItem } from '../../utils/db';
 import { loadIdentity } from '../../utils/identity';
+import { marketFeedQuery } from '../../utils/market-filters';
+import { POLLS_HREF } from '../../utils/home-cards';
 import { CurrencyDisplay } from '../../components/CurrencyDisplay';
 import { useReaderFeatures } from '../../utils/use-reader-features';
 import { beansOn, showcaseMode } from '../../utils/node-profile';
 import { CommonsPreview } from '../../components/showcase/Previews';
-import { commonsSections, commonsSectionFor, commonsHeading, groupKindChips, commonsGroupRows, commonsGroupsEmpty, commonsFindFailed, isProject, enterprisesOn, yoursRows, findHeading, yoursEmpty, type CommonsSection, type CommonsGroupRow, type GroupKind } from '../../utils/commons-sections';
+import { commonsSections, commonsSectionFor, commonsHeading, groupKindChips, commonsGroupRows, commonsGroupsEmpty, commonsFindFailed, enterprisesOn, yoursRows, findHeading, yoursEmpty, type CommonsSection, type CommonsGroupRow, type GroupKind } from '../../utils/commons-sections';
 import { CommonsInfoModal } from '../../components/CommonsInfoModal';
 import { DecideSection, proposeRefusal } from '../../components/DecideSection';
 import { ProposeDecisionModal } from '../../components/ProposeDecisionModal';
@@ -32,7 +34,7 @@ import { sampleDecisions, samplePoolVoting } from '../../components/showcase/sam
 import { LocalCommunitySheet } from '../../components/showcase/LocalCommunityMark';
 import { StartSomethingSheet } from '../../components/StartSomethingSheet';
 import { startRows, startTarget, type StartRowKey } from '../../utils/start-something';
-import { formatHundredths, formatNumber, groupNameShown, inCapitalsOf, isHundredths, t, tn, word, type WordKey } from '@beanpool/core';
+import { formatHundredths, formatNumber, groupNameShown, inCapitalsOf, isHundredths, openPollCount, sortCommonsEnterprises, t, tn, word, type WordKey } from '@beanpool/core';
 import { memberShelves, phoneTools } from '../../tools/index';
 import { ToolRow } from '../../tools/ui';
 import { SWITCH_LABEL_MIN_SCALE, switchLines } from '../../utils/switch-label';
@@ -54,6 +56,20 @@ const named = (table: Readonly<Record<string, WordKey>>, name: string, asWritten
 
 /** A sheet opened as another closes: iOS can't present one modal while the last is still going (Android can). */
 const afterModal = (fn: () => void) => (Platform.OS === 'ios' ? void setTimeout(fn, 350) : fn());
+
+/** The open polls this phone holds, without blocked members' (as the Market's Polls); null when the copy can't be read. */
+async function readOpenPolls(): Promise<{ count: number; more: boolean } | null> {
+    try {
+        const id = await loadIdentity();
+        // Read in when first needed, as this screen reads pillar-sync: the block list brings the phone's secure store with it.
+        const { getBlockedUsers } = await import('../../utils/blocklist');
+        const [posts, blocked] = await Promise.all([getPosts(marketFeedQuery('polls', 'all', id?.publicKey)), getBlockedUsers()]);
+        return { count: openPollCount(posts.filter(p => !blocked.includes(p.author_pubkey))), more: false };
+    } catch (e) {
+        console.warn('[Commons] Failed to count the open polls:', e);
+        return null;
+    }
+}
 
 export default function ProjectsScreen() {
     const { theme, colors } = useTheme();
@@ -161,6 +177,10 @@ export default function ProjectsScreen() {
     const [decisions, setDecisions] = useState<DecisionWithTally[]>([]);
     // The signer's voice credits for votes on community money — the number the node checks (answer H).
     const [myPoolVoting, setMyPoolVoting] = useState<MyPoolVoting | null>(null);
+    // Decide's one row to the polls, which live in the Market: how many are open. Null while not known.
+    const [polls, setPolls] = useState<{ count: number; more: boolean } | null>(null);
+    // Until the Decisions read has answered, the Voice credits card draws a grey bar, never a first guess.
+    const [decisionsRead, setDecisionsRead] = useState(false);
     const [nodeSaysCanPropose, setNodeSaysCanPropose] = useState<boolean | null>(null);
     const [showProposeDecision, setShowProposeDecision] = useState<boolean>(false);
     const [activeDecideView, setActiveDecideView] = useState<'open' | 'history'>('open');
@@ -263,7 +283,11 @@ export default function ProjectsScreen() {
             setNodeSaysCanPropose(null);
             setMembersList([]);
             setDecisionsFailed(false);
+            setDecisionsRead(true);
+            setPolls(null);
         } else {
+            // The phone's own copy of the polls, as the Market's Polls reads it; not waited for.
+            void readOpenPolls().then(n => { if (latest()) setPolls(n); });
             try {
                 const decData = await getDecisions();
                 if (!latest()) return;
@@ -271,9 +295,13 @@ export default function ProjectsScreen() {
                 setMyPoolVoting(decData.myPoolVoting ?? null);
                 setNodeSaysCanPropose(decData.canPropose);
                 setDecisionsFailed(false);
+                setDecisionsRead(true);
             } catch (err) {
                 console.warn('[Projects] Failed loading decisions:', err);
-                if (latest()) setDecisionsFailed(true);
+                if (latest()) {
+                    setDecisionsFailed(true);
+                    setDecisionsRead(true);
+                }
             }
 
             try {
@@ -342,11 +370,7 @@ export default function ProjectsScreen() {
 
     // Projects first (a goal to reach), then by live offers; then the one list for the chip (commonsGroupRows).
     const groupRows = useMemo(() => {
-        const sorted = [...enterprises].sort((a, b) => {
-            if (isProject(a) && !isProject(b)) return -1;
-            if (!isProject(a) && isProject(b)) return 1;
-            return (b.liveOffers || 0) - (a.liveOffers || 0);
-        });
+        const sorted = sortCommonsEnterprises(enterprises);
         return commonsGroupRows(groupKind, groups, sorted, yourGroups, reader.effective);
     }, [groups, enterprises, yourGroups, groupKind, reader.effective]);
     const groupsEmpty = commonsGroupsEmpty(groupKind, reader.effective);
@@ -551,12 +575,21 @@ export default function ProjectsScreen() {
                                     What the credits are for goes in the hint, which wraps freely. */}
                                 <Text style={styles.statCardLabel} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>{inCapitalsOf(t('Voice credits'))}</Text>
                                 {/* Not known when the Decisions read failed: a dash, never 0 (B4). */}
-                                <Text style={styles.statCardAmount} numberOfLines={1}>{decisionsFailed && !myPoolVoting ? '—' : formatNumber(Math.floor(myPoolVoting?.voiceCredits ?? 0))}</Text>
-                                <Text style={styles.statCardHint}>
-                                    {myPoolVoting && !myPoolVoting.hasCompletedTrade
-                                        ? t('For money votes · opens after your first completed trade')
-                                        : t('For money votes · from completed trades · N votes cost N×N')}
-                                </Text>
+                                {!decisionsRead && !myPoolVoting ? (
+                                    <View testID="voice-credits-loading" aria-hidden={true} style={{ gap: 6 }}>
+                                        <View style={styles.skeletonLineTitle} />
+                                        <View style={styles.skeletonLineDesc} />
+                                    </View>
+                                ) : (
+                                    <>
+                                        <Text style={styles.statCardAmount} numberOfLines={1}>{decisionsFailed && !myPoolVoting ? '—' : formatNumber(Math.floor(myPoolVoting?.voiceCredits ?? 0))}</Text>
+                                        <Text style={styles.statCardHint}>
+                                            {myPoolVoting && !myPoolVoting.hasCompletedTrade
+                                                ? t('For money votes · opens after your first completed trade')
+                                                : t('For money votes · from completed trades · N votes cost N×N')}
+                                        </Text>
+                                    </>
+                                )}
                             </View>
                             )}
                         </View>
@@ -641,6 +674,8 @@ export default function ProjectsScreen() {
                                 preview={decisionsPreview}
                                 features={reader.effective}
                                 readFailed={!decisionsPreview && decisionsFailed}
+                                polls={decisionsPreview ? null : polls}
+                                onOpenPolls={() => router.push(POLLS_HREF as any)}
                             />
                         ) : (
                             <View style={{ gap: 12 }}>

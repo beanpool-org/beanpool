@@ -163,8 +163,8 @@ describe('preview mode asks the node for its info and nothing else, and writes n
         expect(container.textContent?.split(p.title).length).toBe(2);
         // The numbers are the sample's, as the real card draws them.
         expect(cards[0]).toHaveTextContent(`${e.liveOffers} live offer`);
-        expect(cards[0]).toHaveTextContent(`${e.balance} 🫘`);
-        expect(cards[1]).toHaveTextContent(`${p.pledged} 🫘 raised of ${p.goal} 🫘`);
+        expect(cards[0]).toHaveTextContent(`Balance+${e.balance} Beans`);
+        expect(cards[1]).toHaveTextContent(`${p.pledged} raised of ${p.goal} Beans`);
         // Each opens the real page in preview, by mouse and by keyboard.
         fireEvent.click(cards[0]);
         expect(onOpenEnterprise).toHaveBeenLastCalledWith(e.id);
@@ -352,7 +352,7 @@ describe('the marker never looks locked', () => {
             fireEvent.click(screen.getByRole('button', { name: tab }));
             const shown = container.cloneNode(true) as HTMLElement;
             const chips = Array.from(shown.querySelectorAll('[data-testid="sample-enterprise-card"] [class*="amber-"]'));
-            expect(chips.map(c => c.textContent), String(tab)).toEqual(['🌱 Project']);
+            expect(chips.map(c => c.textContent), String(tab)).toEqual(['🌱 PROJECT']);
             chips.forEach(c => c.remove());
             const html = shown.innerHTML;
             expect(html, String(tab)).not.toMatch(/🔒|Locked|locked|Ʀ/);

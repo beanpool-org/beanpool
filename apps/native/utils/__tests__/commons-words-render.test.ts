@@ -406,6 +406,8 @@ const byPlaceholder = (english: string) => host.querySelector(`input[placeholder
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** A sentence drawn now with some number for {n} (a count that moves with the clock). */
 const withSomeCount = (english: string) => new RegExp(pseudoLocalise(english).split('{n}').map(escape).join('\\d+'));
+/** The one raised line of the project's card (core's enterprise-card), in the pseudo-language: 40 of 300 Beans. */
+const raisedInPseudo = () => pseudoLocalise('{amount} raised of {goal}').replace('{amount}', '40').replace('{goal}', pseudoLocalise('{n} Beans').replace('{n}', '300'));
 /** Commons opens on Decide (its first section): Groups is a tap away. */
 const toGroups = (lang: UiLang = 'xx') => click(byLabel(shown('Groups Section', lang)), 'Groups');
 
@@ -458,7 +460,7 @@ describe('the Commons in the pseudo-locale: every word on it came through t() (w
         expect(host.textContent).toContain(pseudoLocalise('Paused for season'));
         expect(host.textContent).toContain(pseudoLocalise('{n} days left').replace('{n}', '10'));
         expect(host.textContent).toContain(pseudoLocalise('Expired'));
-        expect(host.textContent).toContain(pseudoLocalise('Goal: {amount} 🫘').replace('{amount}', '300'));
+        expect(host.textContent).toContain(raisedInPseudo());
         expect(bracketed()).toBeGreaterThan(30);
         expect(bypassing()).toEqual([]);
         await click(button('🌱 Projects'), 'Projects chip');
@@ -722,7 +724,7 @@ describe('the Commons in the pseudo-locale: every word on it came through t() (w
         for (const english of ['Commons', 'What this community runs together: its pool, decisions, enterprises and groups.',
             'COMMONS POOL', 'VOICE CREDITS', 'For money votes · from completed trades · N votes cost N×N', 'Decide', 'Groups', 'YOURS', 'GROUPS, PROJECTS AND ENTERPRISES HERE',
             '🏷️ working group · 4 members · request to join', 'Join policy: request to join', 'View Details →', 'INVITED', 'OBSERVER', '1 keeper',
-            'Paused for season · 2 keepers', '10 days left', 'Expired', 'Goal: 300 🫘', 'No description provided.']) {
+            'Paused for season · 2 keepers', '10 days left', 'Expired', '40 raised of 300 Beans', 'No description provided.']) {
             expect(host.textContent, english).toContain(english);
         }
         await click(byLabel('Decide Section'), 'Decide');
@@ -908,7 +910,7 @@ describe('the Commons at 320 dp with 1.3× text, in the pseudo-locale', () => {
         }
     });
 
-    it('a group card\'s join policy and View Details wrap; a project\'s "raised" and "Goal" wrap', async () => {
+    it('a group card\'s join policy and View Details wrap; a project\'s raised line wraps', async () => {
         await renderIn('xx');
         await toGroups();
         const details = Array.from(host.querySelectorAll('span')).find((s) => s.textContent === pseudoLocalise('View Details →'))!;
@@ -916,8 +918,10 @@ describe('the Commons at 320 dp with 1.3× text, in the pseudo-locale', () => {
         const policy = details.parentElement!.firstElementChild!;
         expect(policy.getAttribute('data-shrink')).toBe('1');
         expect(policy.getAttribute('data-lines')).toBe('2');
-        const goal = Array.from(host.querySelectorAll('span')).find((s) => s.textContent === pseudoLocalise('Goal: {amount} 🫘').replace('{amount}', '300'))!;
-        expect(goal.parentElement!.getAttribute('data-wrap')).toBe('wrap');
+        // One sentence now, not a "raised" and a "Goal" side by side: it wraps as text, so nothing may hold it to one line.
+        const raised = Array.from(host.querySelectorAll('span')).find((s) => s.textContent === raisedInPseudo())!;
+        expect(raised.getAttribute('data-testid')).toBe('enterprise-line-raised');
+        expect(raised.getAttribute('data-lines')).toBeNull();
     });
 
     it('Decide: Open Decisions / History shrink onto two lines in their half; History\'s filters wrap; the stepper\'s words give way', async () => {

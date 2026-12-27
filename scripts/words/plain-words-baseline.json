@@ -15,7 +15,6 @@
         "Binding decisions execute automatically upon passing (§3.7). Open to node admins, and to members who completed a trade before Beans were switched off.",
         "Community Node URL (Optional)",
         "Community name or node address",
-        "Confirm authentication to permanently purge your account from the node.",
         "Copied. Paste them into your node's settings app.",
         "Could not reach the node.",
         "Could not reach the node. Try again when you have signal.",
@@ -29,7 +28,6 @@
         "Enter your community node address — you need it to reconnect to your community.",
         "Enter your community node address.",
         "Every community runs on its own node: a small server that holds that community's members, posts and trades. Someone local runs it. If your town or valley doesn't have one yet, it could be you.",
-        "Failed to purge account from node. Active deals holding Beans in trust may need to be completed or cancelled first.",
         "Failed to remove post on Node",
         "Forget Active Node",
         "How to run a node",
@@ -39,7 +37,6 @@
         "If your local profile data is mismatched or out of sync with the node's server (e.g. if the node was completely wiped or reinstalled), you can wipe this community's local database cache and start fresh. Your master key and other saved communities are safe.",
         "Instagram Creator connection is pending Meta app review on this node.",
         "Invite redeemed successfully on current node! Syncing data...",
-        "Irreversibly deletes account data from the community node and wipes this phone",
         "Join Node",
         "Local database rebuilt, ratings restored, and re-synced from the node.",
         "Network request failed. You must be connected to a node to cancel initiatives.",
@@ -47,7 +44,6 @@
         "Network request failed. You must be connected to a node.",
         "No community node available.",
         "No community node configured.",
-        "No community node connection found.",
         "No community node yet.",
         "No node configured yet.",
         "No node configured.",
@@ -58,7 +54,6 @@
         "Not connected to a node.",
         "Offline or anchor node unreachable: {reason}",
         "Once your node is running, claim it with the BeanPool app on your phone: claiming is done from the phone app only. Then, in its settings app, confirm your Core settings, make a recovery code, add a second owner and invite your first members, and they invite the rest. Turn on \"publish location\" there, and people near you who asked to be told will hear about it.",
-        "Permanent Node Purge",
         "Please enter your community node address.",
         "Relay Node Offline: The selected community node is currently unreachable.",
         "Required — the community node that holds your account. Your name and picture come back automatically once you're in. Ask whoever invited you if you're unsure.",
@@ -93,10 +88,7 @@
         "This node is serving an older key than one this app already holds.",
         "This node now says this chat isn't locked. This phone has seen it locked, so it still locks every message, and sends nothing it can't lock.",
         "This node says someone holds this chat's key who isn't in its members list. Nothing was sent.",
-        "This will permanently delete your profile, listings, and data from the community node and wipe this phone. Your Bean balance will be settled with the Commons Pool. This CANNOT be undone, even with your 12-word phrase.",
-        "This will permanently delete your profile, listings, and data from the community node and wipe this phone. Your Bean balance will be settled with the Commons Pool. This CANNOT be undone.",
         "TikTok connection is not configured on this community node.",
-        "Type {word} or your callsign to confirm permanent node purge",
         "Wipe Local Node Data & Start Fresh",
         "With Beans switched off, nobody can complete a trade here, so you can't propose a Decision. Node admins can.",
         "You are already a member of this community node.",
@@ -116,7 +108,6 @@
         "You're an admin · opens the node's settings, signed in as you",
         "You're an owner · opens the node's settings, signed in as you",
         "Your 12 words are your primary key to your account. Write them down safely. Without them or a connected sign-in provider, restoring your account requires operator-assisted re-enrolment by your node administrator.",
-        "Your account and profile have been permanently purged from the community node.",
         "Your node did not send a sign-in nonce.",
         "Your node does not accept {provider} sign-in.",
         "Your node would not start a sign-in ({status}): {reason}",
@@ -126,7 +117,6 @@
         "{name} has recorded no node activity for 30+ days. More than half of the other keepers saying yes moves the lead role. Each proposal is open for 14 days. If the lead returns first, the proposal closes.",
         "{n} members on this node. Tap {add} to follow as a friend.",
         "⚠️ Node has {n}",
-        "⚠️ Warning: Irreversible Node Purge",
         "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.",
         "✅ Node History ({n})",
         "✅ Node In Sync"
@@ -148,7 +138,6 @@
         "End-to-end encrypted: only this group's members can read it. The node sees who wrote, when, and who was mentioned.",
         "Every community runs on its own node: a small server that holds that community's members, posts and trades. Someone local runs it. If your town or valley doesn't have one yet, it could be you.",
         "Failed to initialize device pairing on node relay",
-        "Failed to purge account from node. Active deals holding Beans in trust may need to be resolved first.",
         "Fund release is self-executing by the node when quorum and majority are met.",
         "How to run a node, on beanpool.org",
         "Invite redeemed successfully on current node!",
@@ -158,7 +147,6 @@
         "Node:",
         "Node: {address}",
         "Once your node is running, claim it with the BeanPool app on your phone: claiming is done from the phone app only. Then, in its settings app, confirm your Core settings, make a recovery code, add a second owner and invite your first members, and they invite the rest. Turn on \"publish location\" there, and people near you who asked to be told will hear about it.",
-        "Permanently purges your account from this community node. Cancels active posts, clears push tokens, and settles your balance with the Commons Pool. Your key leaves this browser unless another community this web app opens still has you. The phone app, and other communities' web addresses, keep their own copy.",
         "The lead keeper has recorded no node activity for 30+ days. More than half of the other keepers saying yes moves the lead role. Each proposal is open for 14 days. If the lead returns first, the proposal closes.",
         "The leader has recorded no node activity for 30+ days. More than half of the other collaborators saying yes moves the leader role. Each proposal is open for 14 days. If the leader returns first, the proposal closes.",
         "The node answered {status}.",
@@ -168,11 +156,9 @@
         "This node is serving an older key than one this app already holds.",
         "This node now says this chat isn't locked. This browser has seen it locked, so it still locks every message, and sends nothing it can't lock.",
         "This node says someone holds this chat's key who isn't in its members list. Nothing was sent.",
-        "Type your callsign {name} or {word} to confirm permanent deletion of your account from this community node:",
         "{bond} Open to members who have completed a trade, and to node admins. Open for 7 days, executing automatically on pass.",
         "{name} has recorded no node activity for 30+ days. More than half of the other collaborators saying yes moves the leader role. Each proposal is open for 14 days. If the leader returns first, the proposal closes.",
         "{name} has recorded no node activity for 30+ days. More than half of the other keepers saying yes moves the lead role. Each proposal is open for 14 days. If the lead returns first, the proposal closes.",
-        "⚠️ Irreversible Node Purge",
         "🌐 Sovereign Node Connection"
       ],
       "core": [
@@ -203,7 +189,6 @@
         "The lead keeper to remove: callsign or public key",
         "The leader to remove: callsign or public key",
         "Try a different callsign or public key.",
-        "Type {word} or your callsign to confirm permanent node purge",
         "Your callsign",
         "🔍 Search callsign or public key..."
       ],
@@ -223,9 +208,7 @@
         "Target Member Callsign or Public Key",
         "The lead keeper or leader to remove: callsign or public key",
         "The lead keeper to remove: callsign or public key",
-        "The leader to remove: callsign or public key",
-        "Type callsign {name} or {word} to confirm permanent deletion",
-        "Type your callsign {name} or {word} to confirm permanent deletion of your account from this community node:"
+        "The leader to remove: callsign or public key"
       ]
     },
     "pubkey": {
@@ -288,30 +271,6 @@
         "The leader to remove: callsign or public key"
       ]
     },
-    "purge": {
-      "phone": [
-        "Account Purged",
-        "Confirm authentication to permanently purge your account from the node.",
-        "Failed to purge account from node. Active deals holding Beans in trust may need to be completed or cancelled first.",
-        "Permanent Node Purge",
-        "Permanently Purge",
-        "Permanently Purge Account",
-        "Purge Failed",
-        "Purging Account...",
-        "Type {word} or your callsign to confirm permanent node purge",
-        "You must type exactly '{word}' or '{name}' to permanently purge your account.",
-        "Your account and profile have been permanently purged from the community node.",
-        "⚠️ Warning: Irreversible Node Purge"
-      ],
-      "web": [
-        "Account data purged. Reloading app...",
-        "Failed to purge account from node. Active deals holding Beans in trust may need to be resolved first.",
-        "Permanently purges your account from this community node. Cancels active posts, clears push tokens, and settles your balance with the Commons Pool. Your key leaves this browser unless another community this web app opens still has you. The phone app, and other communities' web addresses, keep their own copy.",
-        "Purging...",
-        "⚠️ Irreversible Node Purge",
-        "🔥 Purge Account"
-      ]
-    },
     "seed": {
       "phone": [
         "Decrypted recovery seed has invalid length.",
@@ -370,7 +329,6 @@
         "Saves recovery words to this device",
         "Show My 12 Recovery Words",
         "The only way to get {name} back afterwards is with its own 12 recovery words. Save them now, before you continue:",
-        "View Recovery Words First",
         "Word {n} is not on the list of recovery words. Check the spelling.",
         "Words {numbers} are not on the list of recovery words. Check the spelling.",
         "Your 12 recovery words can restore your account on any device. Keep them private and never share them with anyone.",

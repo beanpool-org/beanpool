@@ -3843,6 +3843,10 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "你支付 {n} 顆豆子。這些豆子會先託管著，直到你說事情做完了。然後 {name} 收到 {net}。{rate} 的市場費歸入公共板塊。"
   },
+  "Checking your other communities on this phone…": "正在檢查此手機上的其他社群…",
+  "{items} and {last}": "{items} 與 {last}",
+  "Holiday Mode": "休假模式",
+  "Not deleted": "未刪除",
   "or all for {n} Bean|or all for {n} Beans": {
     "other": "或全部 {n} 顆豆子"
   },

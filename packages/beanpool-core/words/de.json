@@ -4034,6 +4034,10 @@
     "one": "Du zahlst {n} Bohne. Sie wird treuhänderisch verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut.",
     "other": "Du zahlst {n} Bohnen. Sie werden treuhänderisch verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut."
   },
+  "Checking your other communities on this phone…": "Andere Communities auf diesem Telefon werden überprüft…",
+  "{items} and {last}": "{items} und {last}",
+  "Holiday Mode": "Urlaubsmodus",
+  "Not deleted": "Nicht gelöscht",
   "or all for {n} Bean|or all for {n} Beans": {
     "one": "oder alle für {n} Bohne",
     "other": "oder alle für {n} Bohnen"

@@ -304,3 +304,5 @@ export * from './pulse-knowledge-card.js';
 export * from './photos-that-fit.js';
 // Signing out: one question (is a way back kept?), the three sheets and their words, both apps (account safety slice AS2).
 export * from './sign-out-sheet.js';
+// Deleting your account: the one screen, its words, the typed check, and what the community's answer means, both apps (slice AS3).
+export * from './delete-account.js';

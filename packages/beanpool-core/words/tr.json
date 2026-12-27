@@ -4034,6 +4034,10 @@
     "one": "{n} fasulye ödersin. İş bitti diyene kadar güvencede tutulur. Sonra {name} {net} alır. {rate} pazar ücreti Ortak'a gider.",
     "other": "{n} fasulye ödersin. İş bitti diyene kadar güvencede tutulur. Sonra {name} {net} alır. {rate} pazar ücreti Ortak'a gider."
   },
+  "Checking your other communities on this phone…": "Bu telefondaki diğer topluluklarınız kontrol ediliyor…",
+  "{items} and {last}": "{items} ve {last}",
+  "Holiday Mode": "Tatil Modu",
+  "Not deleted": "Silinmedi",
   "or all for {n} Bean|or all for {n} Beans": {
     "one": "ya da hepsi {n} fasulye",
     "other": "ya da hepsi {n} fasulye"

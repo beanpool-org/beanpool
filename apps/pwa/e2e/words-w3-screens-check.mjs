@@ -88,7 +88,7 @@ const SCREENS = [
     } },
     { name: 'settings-purge', screen: 'settings', ready: 'text=/ĀÇÇÖŪÑŢ/', act: async (page, lang) => {
         await page.getByText(wordIn(lang, 'Delete my account')).click();
-        await page.locator('#purge-callsign-input').waitFor();
+        await page.locator('#delete-type-name').waitFor();
         // What leaves this browser and the key vault's copy (W4: lib/delete-here's sentences, translated).
         await page.locator('[data-testid="delete-vault-copy"]').waitFor();
     } },

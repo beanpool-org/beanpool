@@ -764,13 +764,13 @@ async function main() {
             `the Commons pot and the community's counts stay public, naming nobody (${pot.status}, ${info.status})`);
 
         // F2: the recovery lookup by name is gone (S3): a restore finds its account from a verified sign-in. Asked by a prefix
-        // or by the whole name, for a member with a sign-in copy, it answers 404 and names nobody.
+        // or by the whole name, for a member with a sign-in copy, it is refused and names nobody.
         db.prepare(`INSERT INTO recovery_shares (owner_pubkey, holder_type, holder_ref, share_index, encrypted_share, share_iv, share_tag)
                     VALUES (?, 'sso', 'google', 1, 'c2hhcmU=', 'aXY=', 'dGFn')`).run(alice.pk);
         for (const typed of ['priv', 'privalice', 'PrivAlice']) {
             const r = await get(`/api/recovery/lookup/${typed}`);
-            assert(r.status === 404 && r.body?.code === 'no_restore_by_name' && !r.text.includes(alice.pk) && !r.text.includes('PrivAlice') && !r.text.includes('data:image'),
-                `the lookup by name for "${typed}" answers 404, naming nobody (got ${r.status} ${r.text.slice(0, 90)})`);
+            assert((r.status === 401 || r.status === 404) && !r.text.includes(alice.pk) && !r.text.includes('PrivAlice') && !r.text.includes('data:image'),
+                `the lookup by name for "${typed}" is refused, naming nobody (got ${r.status} ${r.text.slice(0, 90)})`);
         }
 
         // F3: the membership probe answers only the key it asks about (multi-community review F3, 2026-10-01): to anyone

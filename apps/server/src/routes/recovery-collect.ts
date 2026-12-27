@@ -47,13 +47,11 @@
  * releaseSsoFragmentForIdentity): the find's index is never the proof.
  *
  * No account is found by a typed name (S3, in the same release as the S2 phone: Marty, 9 Nov). The name routes are
- * deleted: the public lookup by name, a collect by name, `/collect/sso-nonce` and `/collect/sso`. An app from before S2
- * that still asks one of those addresses is told so in words (nameRoutesGone, below).
+ * deleted: the public lookup by name, a collect by name, `/collect/sso-nonce` and `/collect/sso`.
  */
 
 import Router from '@koa/router';
 
-import type { Context, Next } from 'koa';
 import { isSingleBlobSso, KEEPER_ALG_RELEASE, sealReleaseToDevice, word, wordsFor } from '@beanpool/core';
 import { getActingMember, dispatchPushNotification } from '../state-engine.js';
 import {
@@ -91,40 +89,6 @@ import type { RouteDeps } from './types.js';
 
 /** English's own t(): a refusal with values, found again by its catalog sentence on the way out (member-words.ts). */
 const { t: tr } = wordsFor('en');
-
-/**
- * What an app from before S2 hears at the address of a name route S3 deleted (design DESIGN-recovery-no-callsign-fable.md
- * §3, §4): 404 and this sentence, code `no_restore_by_name`. A phone from 1.3.4 asks the lookup first and reads any answer
- * but a list as "Can't reach the community right now", which nothing can change in it (design §4: S3 reaches nodes only
- * with the S2 phone's release); the sentence is for whoever reads the answer itself, and for an older phone already past
- * the lookup when its community updated, which shows a refusal's words.
- */
-export const NO_RESTORE_BY_NAME = word('This community no longer finds an account by its name. Update the app to restore with your sign-in, or use your 12 words.');
-export const NO_RESTORE_BY_NAME_CODE = 'no_restore_by_name';
-
-/**
- * The deleted name routes' addresses, as their apps asked them: the lookup by a typed name (unsigned GET, and the HEAD the
- * router answered with it), and a session's sign-in nonce and release (signed POSTs).
- */
-const NAME_ROUTES_GONE: readonly { methods: readonly string[]; path: RegExp }[] = [
-    { methods: ['GET', 'HEAD'], path: /^\/api\/recovery\/lookup\/[^/]+\/?$/ },
-    { methods: ['POST'], path: /^\/api\/recovery\/collect\/(sso-nonce|sso)\/?$/ },
-];
-
-/**
- * Koa middleware, mounted before the private preview's gate and the signature middleware (https-server.ts): each address
- * in NAME_ROUTES_GONE answers 404 with NO_RESTORE_BY_NAME in JSON, never a 401 for a signature its app never sent (the
- * lookup was public), the preview's sentence, or an empty "Not Found". Nothing is read or written. Conversion code (no
- * conversion code without saying so, Marty 10 Nov): it goes once no phone the communities let in is older than the S2
- * build.
- */
-export function nameRoutesGone() {
-    return async function nameRoutesGoneMiddleware(ctx: Context, next: Next): Promise<void> {
-        if (!NAME_ROUTES_GONE.some((r) => r.methods.includes(ctx.method) && r.path.test(ctx.path))) return next();
-        ctx.status = 404;
-        ctx.body = { error: NO_RESTORE_BY_NAME, code: NO_RESTORE_BY_NAME_CODE };
-    };
-}
 
 /**
  * The one alert: a sign-in has just RELEASED this member's sign-in fragment. For a single-blob keeper

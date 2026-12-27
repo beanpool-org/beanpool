@@ -1002,11 +1002,11 @@ async function main(): Promise<void> {
         assert((guestPosts.body as any[]).every(p => p.authorAvatarUrl === null) && !guestPosts.text.includes('k='),
             "a guest's carry no face at all");
         // The recovery lookup by name is gone (S3: a restore finds its account from a verified sign-in): a stranger typing a
-        // letter, a prefix or the whole name there gets 404 and its sentence, and no name, key or face.
+        // letter, a prefix or the whole name there is refused like any address nobody serves, and gets no name, key or face.
         for (const q of ['sentinel', 'S', 'SentinelAl', 'SentinelAlice', 'sentinelalice', ' SENTINELALICE ']) {
             const r = await call('GET', null, `/api/recovery/lookup/${encodeURIComponent(q)}`);
-            assert(r.status === 404 && r.body?.code === 'no_restore_by_name' && leaks(r.text).length === 0 && !r.text.includes('/api/avatar/'),
-                `the deleted recovery lookup for "${q}" answers 404 and names nobody (got ${r.status} ${r.text.slice(0, 90)})`);
+            assert((r.status === 401 || r.status === 404) && leaks(r.text).length === 0 && !r.text.includes('/api/avatar/'),
+                `the deleted recovery lookup for "${q}" is refused and names nobody (got ${r.status} ${r.text.slice(0, 90)})`);
         }
     }
 
@@ -1978,8 +1978,8 @@ async function main(): Promise<void> {
             assert(face.status === 404 && face.headers.get('content-type') !== 'image/png', `${who}: a face asked by a member's key alone is refused, 404 (${face.status})`);
             for (const typed of ['sentinel', 'sentinelalice']) {
                 const lookup = await call('GET', id, `/api/recovery/lookup/${typed}`);
-                assert(lookup.status === 404 && lookup.body?.code === 'no_restore_by_name' && leaks(lookup.text).length === 0,
-                    `${who}: the deleted recovery lookup for "${typed}" answers 404 and names nobody (${lookup.status} ${lookup.text.slice(0, 80)})`);
+                assert(lookup.status >= 400 && lookup.status < 500 && leaks(lookup.text).length === 0,
+                    `${who}: the deleted recovery lookup for "${typed}" is refused and names nobody (${lookup.status} ${lookup.text.slice(0, 80)})`);
             }
         }
         for (const p of ['/api/commons/decisions', '/api/pulse/feed', `/api/enterprise/${enterprise}`]) {

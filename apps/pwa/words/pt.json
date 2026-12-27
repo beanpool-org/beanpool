@@ -2854,8 +2854,8 @@
     "other": "{n} itens e serviços de referência"
   },
   "{n} keeper|{n} keepers": {
-    "one": "{n} mantenedor",
-    "other": "{n} mantenedores"
+    "one": "{n} custódio",
+    "other": "{n} custódios"
   },
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "one": "{n} membro encontrado (os primeiros {limit}: digite mais do nome para refinar)",

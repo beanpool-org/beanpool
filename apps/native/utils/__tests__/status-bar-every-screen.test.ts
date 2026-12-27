@@ -468,7 +468,7 @@ describe('a chat drawn over a sheet shows light icons; full screen it follows th
             host = document.createElement('div');
             document.body.appendChild(host);
             root = createRoot(host);
-            act(() => root!.render(h(DrawnAsSheetContext.Provider, { value: sheet }, h(ChatStatusBar, { dark: theme === 'dark' }))));
+            act(() => root!.render(h(DrawnAsSheetContext.Provider, { value: sheet }, h(ChatStatusBar, { dark: theme === 'dark' })) as any));
             expect(top()).toBe(want);
         });
 

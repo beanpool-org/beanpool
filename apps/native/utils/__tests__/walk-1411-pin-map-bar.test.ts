@@ -31,7 +31,7 @@ describe('the icons over the pin map follow the map', () => {
     it.each([[false, 'dark-content'], [true, 'light-content']] as const)('dark map %s: %s while it shows, the tabs\' own after', (dark, want) => {
         const host = document.createElement('div');
         root = createRoot(host);
-        const draw = (showing: boolean) => act(() => root!.render(createElement(Probe, { showing, dark })));
+        const draw = (showing: boolean) => act(() => root!.render(createElement(Probe, { showing, dark }) as any));
         draw(false);
         expect(top()).toBe('light-content');
         draw(true);

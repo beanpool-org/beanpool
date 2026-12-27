@@ -431,9 +431,9 @@ describe('Enterprise Season & Lifecycle (PWA)', () => {
                 expect(screen.getByText('Community Farm')).toBeInTheDocument();
             });
 
-            expect(screen.getAllByText('⏸️ Paused').length).toBe(1);
-            expect(screen.getByText('⏳ Winding up')).toBeInTheDocument();
-            expect(screen.getByText('Closed')).toBeInTheDocument();
+            expect(screen.getAllByText('⏸️ PAUSED').length).toBe(1);
+            expect(screen.getByText('⏳ WINDING UP')).toBeInTheDocument();
+            expect(screen.getByText('CLOSED')).toBeInTheDocument();
             expect(screen.getByText(/Completed · Closed/i)).toBeInTheDocument();
         });
     });

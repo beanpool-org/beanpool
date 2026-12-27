@@ -54,7 +54,7 @@ import { friendRemovalNoneThere, LOST_ANSWER_WORDS } from '@beanpool/core';
 import { writeAnswerLost } from '../components/signed-request-lines';
 import { DM_FROM_ADMINS_KEY, DM_NONCE_PREFIX } from '@beanpool/core';
 import { chatLetsInKey, letInByFacts, memberTookPart, type LetInChat, type LetInDeal, type LetInFacts } from '@beanpool/core';
-import type { StandingAsk, StandingAuthorisationFields, StandingPeriodUnit, StandingPhase, StandingStartBody } from '@beanpool/core';
+import type { EnterpriseRowFacts, StandingAsk, StandingAuthorisationFields, StandingPeriodUnit, StandingPhase, StandingStartBody } from '@beanpool/core';
 import { chatAboutOfLine, metadataWithAbout, sealChatAbout, type AboutPostLike, type ChatAboutChip } from '@beanpool/core';
 import { standingJsonOf, standingOfRow } from './standing-row';
 import { TIER_LEVELS, isServableAvatarValue, onboardingEventKey, oncePerPersonVariant, pushedPostIsStale, verifyKeySuccession, type FormerKey, type LivePostChange, type ScopedDecisionList, type ScopedEffect, type GroupEffect, type JuryTurnout, type ServedJury } from '@beanpool/core';
@@ -5262,6 +5262,8 @@ export interface EnterpriseLedgerEntry {
     counterparty: string;
     counterpartyName: string;
     memo: string;
+    /** What the page says of the line (core enterpriseRowName), as this reader may know it. */
+    row?: EnterpriseRowFacts;
     runningBalance: number;
     authSigner: string | null;
 }

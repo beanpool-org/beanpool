@@ -35,7 +35,7 @@ import {
     isAmbiguousAmount, parseAmount, type PriceUnit, type WordKey, BANNER_PICTURE, releaseAsksHours,
     carryTotalToEach, perItemCreateFields, perItemLines, priceUnitsOffered, upperCase, type PerItemField, enterpriseSendOffered,
     HOLD_CLOCK_SLACK_MS, HOLD_WORDS, sweepInLedger, transferInRows, windingUpLine,
-    canRemoveMessage,
+    canRemoveMessage, enterpriseLineFacts, enterpriseRowName,
 } from '@beanpool/core';
 import { usePictureCrop } from '../components/PictureCropDialog';
 import { ReportModal } from '../components/ReportModal';
@@ -2799,16 +2799,19 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                             </tr>
                                                         </thead>
                                                         <tbody className="block sm:table-row-group divide-y divide-nature-100 dark:divide-nature-800">
-                                                            {ledgerData.entries.map((entry) => (
+                                                            {ledgerData.entries.map((entry) => {
+                                                                const said = enterpriseRowName(enterpriseLineFacts(entry));
+                                                                const what = said.note || said.text;
+                                                                return (
                                                                 <tr key={entry.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5 py-2.5 sm:py-0 sm:table-row hover:bg-nature-50/50 dark:hover:bg-nature-800/30 transition-colors" data-testid="ledger-entry">
                                                                     <td className="order-5 text-[11px] sm:text-xs sm:order-none sm:py-2.5 sm:pr-3 text-nature-500 dark:text-nature-300 whitespace-nowrap">
                                                                         {formatTimestamp(entry.timestamp)}
                                                                     </td>
-                                                                    <td className="order-1 sm:order-none sm:py-2.5 sm:px-3 font-semibold text-nature-800 dark:text-nature-200 [overflow-wrap:anywhere] sm:max-w-[140px] sm:truncate" title={entry.memo}>
-                                                                        {entry.memo || t('Transfer')}
+                                                                    <td className="order-1 sm:order-none sm:py-2.5 sm:px-3 font-semibold text-nature-800 dark:text-nature-200 [overflow-wrap:anywhere] sm:max-w-[140px] sm:truncate" title={what}>
+                                                                        {what}
                                                                     </td>
-                                                                    <td className="order-3 text-[11px] sm:text-xs sm:order-none sm:py-2.5 sm:px-3 text-nature-600 dark:text-nature-300 [overflow-wrap:anywhere] sm:max-w-[110px] sm:truncate" title={entry.counterpartyName}>
-                                                                        {entry.counterpartyName || t('Member')}
+                                                                    <td className="order-3 text-[11px] sm:text-xs sm:order-none sm:py-2.5 sm:px-3 text-nature-600 dark:text-nature-300 [overflow-wrap:anywhere] sm:max-w-[110px] sm:truncate" title={said.who}>
+                                                                        {said.who}
                                                                     </td>
                                                                     <td className={`${entry.direction === 'income' ? 'order-2' : 'hidden'} sm:order-none sm:table-cell sm:py-2.5 sm:px-3 text-right font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap`}>
                                                                         {entry.direction === 'income' ? `+${formatHundredths(entry.amount_c)} 🫘` : <span className="text-nature-300 dark:text-nature-300 font-normal">—</span>}
@@ -2820,7 +2823,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                         <span className="sm:hidden font-semibold text-nature-500 dark:text-nature-300">{t('bal', undefined, 'running balance, short')} </span>{formatHundredths(entry.runningBalance)} 🫘
                                                                     </td>
                                                                 </tr>
-                                                            ))}
+                                                                );
+                                                            })}
                                                         </tbody>
                                                     </table>
                                                 </div>
@@ -2851,17 +2855,19 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                         <div className="divide-y divide-nature-100 dark:divide-nature-800">
                                             {flow.map((tx: any, idx: number) => {
                                                 const isOut = !tx.incoming;
+                                                const { text, note, quiet } = enterpriseRowName(tx);
                                                 return (
                                                     <div key={tx.id || `${tx.timestamp}-${idx}`} className="py-2.5 flex items-center justify-between gap-3 text-xs">
                                                         <div className="min-w-0 flex-1">
-                                                            <div className="font-semibold text-nature-800 dark:text-nature-200 truncate">
-                                                                {tx.memo || t('Transfer')}
+                                                            <div className={`font-semibold [overflow-wrap:anywhere] ${quiet ? 'text-nature-600 dark:text-nature-300' : 'text-nature-800 dark:text-nature-200'}`}>
+                                                                {text}
                                                             </div>
+                                                            {note && <div className="text-nature-600 dark:text-nature-300 [overflow-wrap:anywhere]">{note}</div>}
                                                             <div className="text-[11px] text-nature-400 mt-0.5">
                                                                 {formatTimestamp(tx.timestamp)}
                                                             </div>
                                                         </div>
-                                                        <div className={`font-black text-sm shrink-0 ${isOut ? 'text-amber-500' : 'text-emerald-500 dark:text-emerald-400'}`}>
+                                                        <div className={`font-black text-sm shrink-0 ${quiet ? 'text-nature-600 dark:text-nature-300' : isOut ? 'text-amber-500' : 'text-emerald-500 dark:text-emerald-400'}`}>
                                                             {isOut ? '−' : '+'}{formatHundredths(tx.amount_c)} 🫘
                                                         </div>
                                                     </div>

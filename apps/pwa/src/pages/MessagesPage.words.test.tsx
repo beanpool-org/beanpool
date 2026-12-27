@@ -330,3 +330,36 @@ describe('Talk follows a language switch live (Settings → Language, the first 
         expect(screen.queryByText(threeMembers)).toBeNull();
     });
 });
+
+// The deciding review of #3512, finding 1, as on the phone: one chat carries every deal two people have, so each deal's line
+// says which listing it is about, where the chat holds its title.
+describe('a deal\'s line names its listing', () => {
+    it('held, released, cancelled (paid and free) and settled, over two deals; one whose listing the chat lacks stands alone', async () => {
+        const deal = (id: string, postTitle: string, amount_c: number) => ({ ...trade(id, 'cancelled', amount_c, true), postTitle, buyerPublicKey: 'peer-pubkey', buyerCallsign: 'Bob', sellerPublicKey: 'my-pubkey' });
+        state.txs = [deal('tx-a', 'Solar Panels', 90000), deal('tx-b', 'Lemons', 0)];
+        const system = (id: string, systemType: string, meta: Record<string, unknown>) =>
+            line(id, 'SYSTEM', '', { type: 'system', systemType: systemType as ApiMessage['systemType'], metadata: JSON.stringify(meta) });
+        state.messages = { ...state.messages, 'conv-1': [
+            system('a', 'ESCROW_CANCELLED', { transactionId: 'tx-a', postId: 'post-tx-a', amount_c: 90000, buyerPubkey: 'peer-pubkey' }),
+            system('b', 'ESCROW_CANCELLED', { transactionId: 'tx-b', postId: 'post-tx-b', amount_c: 0, buyerPubkey: 'peer-pubkey' }),
+            system('c', 'ESCROW_FUNDED', { transactionId: 'tx-a', postId: 'post-tx-a', amount_c: 90000 }),
+            system('d', 'ESCROW_FUNDED', { transactionId: 'tx-a', postId: 'post-tx-a', amount_c: 90000, itemOption: 'each', count: 3 }),
+            system('e', 'ESCROW_RELEASED', { postId: 'post-tx-a', amount_c: 90000 }),
+            system('f', 'ESCROW_DISPUTE_RESOLVED', { transactionId: 'tx-a', postId: 'post-tx-a' }),
+            system('g', 'ESCROW_CANCELLED', { transactionId: 'tx-gone', postId: 'post-gone', amount_c: 500, buyerPubkey: 'my-pubkey' }),
+            system('h', 'ESCROW_FUNDED', { transactionId: 'tx-b', postId: 'post-tx-b', amount_c: 0 }),
+        ] };
+        render(<MessagesPage identity={me} openConversationId="conv-1" />);
+        await screen.findByText(/Solar Panels: Deal cancelled\./);
+        for (const words of [
+            'Solar Panels: Deal cancelled. The Beans went back to Bob.',
+            'Lemons: Deal cancelled. It was free, so no Beans moved.',
+            'Solar Panels: 900 Beans held in trust.',
+            'Bob took 3 of "Solar Panels". 900 Beans are held in trust.',
+            'Solar Panels: Payment of 900 Beans released to you.',
+            'Solar Panels: An admin settled the dispute.',
+            'Deal cancelled. The Beans went back to you.',
+            'Lemons: This one is free. No Beans move.',
+        ]) expect(Array.from(document.querySelectorAll('div')).map((d) => d.textContent!.replace(/^[^A-Za-z]+/, '')), words).toContain(words);
+    });
+});

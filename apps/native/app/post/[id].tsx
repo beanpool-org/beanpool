@@ -2662,14 +2662,15 @@ function PostDetailModal() {
                                             )}
                                         </Pressable>
                                     </View>
-                                    <View style={{flexDirection: 'row', gap: 8}}>
-                                        <Pressable accessibilityRole="button" style={[styles.rejectBtn, accepting && {opacity: 0.5}, { flex: 1, alignItems: 'center' }]} disabled={accepting} onPress={() => handleReject(req.id)}>
+                                    {/* Side by side where both labels fit on one line; otherwise each has the whole width (small phone, large text). */}
+                                    <View testID="request-answers" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                                        <Pressable accessibilityRole="button" style={[styles.rejectBtn, accepting && {opacity: 0.5}, { flexGrow: 1, alignItems: 'center' }]} disabled={accepting} onPress={() => handleReject(req.id)}>
                                             <Text style={styles.rejectBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('Deny')}</Text>
                                         </Pressable>
-                                        <Pressable accessibilityRole="button" style={[styles.approveBtn, accepting && {opacity: 0.5}, { flex: 2, alignItems: 'center' }]} disabled={accepting}
+                                        <Pressable accessibilityRole="button" style={[styles.approveBtn, accepting && {opacity: 0.5}, { flexGrow: 2, maxWidth: '100%', alignItems: 'center' }]} disabled={accepting}
                                             onPress={() => (standingNeed && !isOperatorOfAuthor ? setApprovingStanding(req.id) : handleApprove(req.id))}>
                                             {/* Wraps, never shrunk or cut: "Approve and hold in trust" is long in most languages. */}
-                                            <Text style={styles.approveBtnText}>{approveWords(req.amount_c)}</Text>
+                                            <Text style={[styles.approveBtnText, { textAlign: 'center' }]}>{approveWords(req.amount_c)}</Text>
                                         </Pressable>
                                     </View>
                                     {/* A standing Need: its author pays, and agrees to the run on the payer's screen first (§4). */}

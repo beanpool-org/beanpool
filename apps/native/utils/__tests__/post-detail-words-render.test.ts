@@ -661,16 +661,20 @@ describe("the listing's chips in Greek: the type in the words' capitals, the cat
 });
 
 describe('the page at 320 dp with 1.3× text: the fixed-width words shrink to fit rather than being cut', () => {
-    it('Back grows to 120 dp and then shrinks; Deny and Approve & Commit stay one line, shrinking', async () => {
+    it('Back grows to 120 dp and then shrinks; Deny stays one line, shrinking; Approve and hold in trust wraps, never cut', async () => {
         await open(NEED, 'xx', { all: (sql) => (sql.includes("status='requested'") ? REQUESTS : []) });
         const back = Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.includes(pseudoLocalise('Back')))!;
         expect(back.getAttribute('data-max-width')).toBe('120');
-        for (const word of ['Back', 'Deny', 'Approve and hold in trust']) {
+        for (const word of ['Back', 'Deny']) {
             const label = Array.from(host.querySelectorAll('span[data-shrinks]')).find((s) => s.textContent === pseudoLocalise(word));
             expect(label, word).toBeTruthy();
             expect(label!.getAttribute('data-lines')).toBe('1');
             expect(Number(label!.getAttribute('data-min-scale'))).toBeLessThanOrEqual(0.7);
         }
+        // One line shrunk to 0.7 cut this label in most languages (deciding review of #3512, finding 4): it takes the lines it needs.
+        const approve = Array.from(host.querySelectorAll('span')).filter((s) => s.textContent === pseudoLocalise('Approve and hold in trust')).pop();
+        expect(approve).toBeTruthy();
+        for (const cuts of ['data-lines', 'data-shrinks', 'data-min-scale']) expect(approve!.hasAttribute(cuts), cuts).toBe(false);
     });
 });
 

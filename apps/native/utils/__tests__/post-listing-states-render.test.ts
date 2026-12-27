@@ -12,6 +12,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('../../components/useKeepCaretVisible', () => ({ useKeepCaretVisible: () => ({ scrollRef: { current: null }, scrollProps: {} }) })); // the real one needs the keyboard library's native side
 import Module from 'node:module';
+import fs from 'node:fs';
+import path from 'node:path';
 import { act, createElement, useEffect } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 
@@ -245,10 +247,10 @@ beforeEach(() => {
 afterEach(() => { act(() => root.unmount()); host.remove(); });
 
 const settle = async (n = 12) => { for (let i = 0; i < n; i++) await act(async () => { await new Promise((r) => setTimeout(r, 0)); }); };
-async function open(post: Record<string, unknown>, extra: Record<string, string> = {}) {
+async function open(post: Record<string, unknown>, extra: Record<string, string> = {}, lang = 'en') {
     net.answer = answers(post);
     params.now = { id: String(post.id), ...extra };
-    await act(async () => { root.render(createElement(LanguageProvider as any, { deviceTags: ['en-US'], initial: 'en' }, createElement(PostDetailScreen)) as any); });
+    await act(async () => { root.render(createElement(LanguageProvider as any, { deviceTags: ['en-US'], initial: lang }, createElement(PostDetailScreen)) as any); });
     await settle();
 }
 const row = (id: string) => host.querySelector(`[data-testid="deal-row-${id}"]`) as HTMLElement | null;
@@ -515,7 +517,10 @@ for (const theme of ['light', 'dark'] as const) {
             await open(listing({ type: 'need', title: 'Dog minding', price_type: 'weekly', price_c: 0, author_pubkey: ME.publicKey, author_callsign: ME.callsign }));
             const base = net.answer!;
             net.answer = (name, args) => (name === 'approveMarketplaceRequest' ? Promise.resolve({ success: true }) : base(name, args));
-            await press(host, 'Approve and hold in trust');
+            // Nothing is held on a free request, so its button doesn't say so.
+            expect(buttons()).not.toContain('Approve and hold in trust');
+            await press(host, 'Approve');
+            expect(alerts.said).toContain('This one is free. No Beans move.');
             expect(host.querySelector('[data-testid="standing-take-up"]')).toBeNull();
             expect(net.calls).toContain('db.approveMarketplaceRequest');
         });
@@ -1088,5 +1093,106 @@ describe('a page of Local knowledge open on the post route leaves when the copy 
         expect(host.textContent).toContain('Where the tip is');
         expect(missing()).toBeNull();
         expect(page.asked).toEqual([]);
+    });
+});
+
+// The deciding review of #3512, findings 2 and 3: a free Offer said its Beans were held once the hours box was emptied, and a
+// helper was told the price of one hour as what they'd get while the deal was loading. One table over the price, the quantity
+// box and the read of the deal (core heldFigure, takeUpFigure, offerStepWords); the web's twin is MarketplacePage.price-units.test.tsx.
+describe('what is held, and how much: never said where nothing is, never a figure the deal does not hold', () => {
+    const FREE = 'This one is free. No Beans move.';
+    const PRICES = [
+        { how: 'free, by the hour', price_c: 0, price_type: 'hourly', deal_c: 0, whole: true },
+        { how: 'a fixed price', price_c: 4000, price_type: 'fixed', deal_c: 4000, whole: true },
+        { how: 'by the hour', price_c: 4000, price_type: 'hourly', deal_c: 12000, whole: false },
+        { how: 'by the kilo', price_c: 4000, price_type: 'per_kg', deal_c: 12000, whole: false },
+    ];
+    const text = (id: string) => host.querySelector(`[data-testid="${id}"]`)?.textContent ?? null;
+    const paid = (n: string, net: string) => `You pay ${n} Beans. They are held in trust until you say the job is done. Then Damo gets ${net} Beans. The 1.5% market fee goes to the Commons.`;
+
+    for (const { how, price_c, price_type, whole } of PRICES) {
+        it(`taking an Offer up, ${how}: the quantity unread, emptied and typed`, async () => {
+            await open(listing({ price_c, price_type }));
+            await press(host, '🤝 Accept Offer');
+            const box = host.querySelector('input') as HTMLInputElement | null;
+            expect(!!box).toBe(price_type !== 'fixed');
+            for (const typed of box ? ['abc', '', '0', '3'] : [null]) {
+                if (box && typed !== null) await typeInto(box, typed);
+                const line = !price_c ? FREE : whole ? paid('40', '39.40') : typed === '3' ? paid('120', '118.20') : 'The Beans are held in trust when you confirm.';
+                expect(text('accept-hold-line'), `"${typed}"`).toBe(line);
+                expect(text('accept-hold-title'), `"${typed}"`).toBe(price_c ? '🤝 Held in trust' : null);
+                if (!price_c) expect(host.textContent, `"${typed}"`).not.toMatch(/held in trust/i);
+            }
+        });
+
+        for (const read of ['loaded', 'loading', 'failed'] as const) {
+            it(`a helper waiting for a Need's author to release, ${how}, the deal ${read}`, async () => {
+                const { deal_c } = PRICES.find((p) => p.how === how)!;
+                const post = listing({ type: 'need', title: 'Stall help', status: 'pending', author_pubkey: 'kofi-key', author_callsign: 'Kofi', price_c, price_type, repeatable: 0, accepted_by: ME.publicKey, pending_transaction_id: 'tx-1' });
+                if (read === 'loaded') node.mine = [deal({ buyerPublicKey: 'kofi-key', buyerCallsign: 'Kofi', sellerPublicKey: ME.publicKey, sellerCallsign: ME.callsign, amount_c: deal_c, hours: 3 })];
+                const base = answers(post);
+                // Loading: the phone's own copy hasn't answered yet. Failed: the node's read is refused, and the copy holds no such deal.
+                const never = new Promise<never>(() => {});
+                net.answer = (name, args) => {
+                    if (read === 'loaded') return base(name, args);
+                    if (name === 'getMarketplaceTransactions') return read === 'loading' ? never : Promise.reject(new Error('no answer'));
+                    if (name === 'getDb') return Promise.resolve({ getFirstAsync: () => (read === 'loading' ? never : Promise.resolve(null)), getAllAsync: async () => [] });
+                    return base(name, args);
+                };
+                params.now = { id: 'p-1' };
+                await act(async () => { root.render(createElement(LanguageProvider as any, { deviceTags: ['en-US'], initial: 'en' }, createElement(PostDetailScreen)) as any); });
+                await settle();
+                expect(host.textContent).toContain('⏳ Pending Release by Kofi');
+                const ask = 'Do what you agreed, then ask Kofi to release the Beans.';
+                const says = !price_c ? FREE
+                    : read === 'loaded' && !whole ? `${ask} After the 1.5% market fee you get 118.20 Beans.`
+                        : whole ? `${ask} After the 1.5% market fee you get 39.40 Beans.` : ask;
+                expect(Array.from(host.querySelectorAll('span')).map((s) => s.textContent)).toContain(says);
+                // The price of one unit is never what a deal for three of them pays.
+                if (!whole) expect(host.textContent).not.toContain('39.40');
+                await press(host, 'Cancel deal');
+                expect(alerts.said).toContain(price_c ? `Cancel this deal? The Beans held in trust go back to ${read === 'loaded' ? 'Kofi' : 'the buyer'}.` : 'Cancel this deal? It is free, so no Beans move.');
+                if (!price_c) expect(`${host.textContent} ${alerts.said.join(' ')}`).not.toMatch(/held in trust|not had your Beans/i);
+            });
+        }
+    }
+
+    it('one who took a free Offer up is told when, never "0 Beans held in trust"', async () => {
+        node.mine = [deal({ amount_c: 0 })];
+        await open(listing({ price_c: 0, status: 'pending' }));
+        expect(text('taker-line')).toBe('✅ You took this up on 24 Oct');
+        expect(host.textContent).not.toMatch(/held in trust/i);
+    });
+});
+
+// The deciding review of #3512, finding 4: beside Deny the label had 120 dp on one line shrunk to 0.7, so most languages lost its
+// end. Measured with HarfBuzz in Roboto Bold and Noto Sans Bold at 13 × 1.3 (27 Dec): the longest single word of the label in any
+// language is 156 dp (Tamil), so a label with less than that would break inside a word.
+describe('Approve and hold in trust on a small phone (320 dp × 1.3), laid out by Yoga', () => {
+    const LONGEST_WORD = 156;
+    for (const lang of ['en', 'de', 'uk', 'el', 'ta']) {
+        it(`${lang}: under Deny, with the width of the card, in as many lines as it needs`, async () => {
+            node.mine = [deal({ id: 'tx-req', status: 'requested', buyerPublicKey: ME.publicKey, buyerCallsign: ME.callsign, sellerPublicKey: 'kofi-key', sellerCallsign: 'Kofi' })];
+            await open(listing({ type: 'need', author_pubkey: ME.publicKey, author_callsign: ME.callsign }), {}, lang);
+            const [deny, approve] = Array.from(host.querySelectorAll('[data-testid="request-answers"] > button'));
+            const label = approve.querySelector('span')!;
+            const words = lang === 'en' ? 'Approve and hold in trust'
+                : JSON.parse(fs.readFileSync(path.resolve(__dirname, `../../../../packages/beanpool-core/words/${lang}.json`), 'utf8'))['Approve and hold in trust'];
+            expect(label.textContent).toBe(words);
+            const layout = layOut(host.firstElementChild!, { width: 320, height: 569 }, { fontScale: 1.3 });
+            expect(layout.box(approve).top).toBeGreaterThanOrEqual(layout.box(deny).top + layout.height(deny));
+            expect(layout.width(approve)).toBeCloseTo(layout.width(deny), 0);
+            expect(layout.width(label)).toBeGreaterThan(LONGEST_WORD);
+            expect(label.hasAttribute('data-lines')).toBe(false);
+        });
+    }
+
+    it('a phone with room keeps the two side by side', async () => {
+        node.mine = [deal({ id: 'tx-req', status: 'requested', buyerPublicKey: ME.publicKey, buyerCallsign: ME.callsign, sellerPublicKey: 'kofi-key', sellerCallsign: 'Kofi' })];
+        await open(listing({ type: 'need', author_pubkey: ME.publicKey, author_callsign: ME.callsign }));
+        const [deny, approve] = Array.from(host.querySelectorAll('[data-testid="request-answers"] > button'));
+        const layout = layOut(host.firstElementChild!, { width: 411, height: 800 });
+        expect(layout.box(approve).top).toBe(layout.box(deny).top);
+        expect(layout.width(approve)).toBeGreaterThan(layout.width(deny));
     });
 });

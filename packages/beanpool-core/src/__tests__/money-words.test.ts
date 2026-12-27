@@ -5,6 +5,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import {
+    approveWords,
     askedToEarnLine,
     beansAmount,
     cancelDealQuestion,
@@ -12,6 +13,7 @@ import {
     DEAL_WORDS,
     getsWords,
     heldChipLine,
+    heldFigure,
     heldForLine,
     heldWhenYesLine,
     heldWhenConfirmLine,
@@ -32,12 +34,15 @@ import {
     MONEY_TIP_WORDS,
     monthLine,
     moreToTradeLine,
+    needStepNote,
+    offerStepWords,
     payNowLine,
     payOnYesLine,
     priceTip,
     releasingLine,
     sendButtonWords,
     signedBeans,
+    titledDealLine,
     toReachLine,
     trustGrowsLine,
     trustPointsLine,
@@ -45,6 +50,8 @@ import {
     youGetLine,
 } from '../money-words.js';
 import { CREDIT_SIGHT_WORDS } from '../credit-sight.js';
+import { parseAmount } from '../amount-input.js';
+import { dealChatLine } from '../deal-chat-lines.js';
 import { beans } from '../hundredths.js';
 import { TIER_LEVELS } from '../protocol.js';
 import { setLanguage, type Catalog } from '../words.js';
@@ -219,6 +226,8 @@ describe('deals (§2.4)', () => {
         expect(marketFeeRate()).toBe('%1,5');
         setLanguage('fr', [catalog('fr')]);
         expect(marketFeeRate()).toBe('1,5 %');
+        setLanguage('de', [catalog('de')]);
+        expect(marketFeeRate()).toBe('1,5 %');
         setLanguage('en');
         expect(marketFeeRate()).toBe('1.5%');
     });
@@ -241,12 +250,80 @@ describe('deals (§2.4)', () => {
         expect(sendButtonWords(Number.NaN)).toBe('Send Beans');
     });
 
+    // The class behind the deciding review's findings 2 and 3 (#3512): a sentence said Beans were held where none were, or named
+    // the price of one unit as what a deal holds. Every price × quantity box × what the app has read of the deal.
+    describe('one rule for what is held: never held where nothing is, never a figure the deal does not hold', () => {
+        const FREE = 'This one is free. No Beans move.';
+        const DIGITS = /\d+(\.\d+)? Beans?/;
+        const price = { free: 0, paid: 4000, unread: null } as const;
+        const quantity = { none: null, emptied: parseAmount(''), unreadable: parseAmount('abc'), zero: parseAmount('0'), three: parseAmount('3') };
+        const units = ['fixed', 'hourly', 'daily', 'weekly', 'monthly', 'yearly', 'per_kg'] as const;
+
+        it('taking an Offer up, or asking to borrow it', () => {
+            for (const lendable of [false, true]) for (const priceType of units) for (const [q, read] of Object.entries(quantity)) {
+                const at = `${lendable ? 'loan' : 'offer'} ${priceType} ${q}`;
+                const words = (price_c: unknown) => offerStepWords({ price_c, priceType, lendable }, read, 'Ollie');
+                expect(words(price.free), `${at} free`).toEqual({ heading: null, line: lendable ? 'Free to borrow. Nothing is held: the lender says yes first.' : FREE });
+                expect(words(price.unread), `${at} no price`).toEqual({ heading: null, line: null });
+                const { heading, line } = words(price.paid);
+                expect(heading, at).toBe('🤝 Held in trust');
+                const held = priceType === 'fixed' ? 4000 : q === 'three' ? 12000 : null;
+                expect(line, at).toBe(lendable ? loanAskLine(held, 'Ollie') : held === null ? 'The Beans are held in trust when you confirm.' : payNowLine(held, 'Ollie'));
+                if (held === null) expect(line, at).not.toMatch(DIGITS);
+            }
+            // Past what a deal can hold: no sentence, and never a throw mid-render.
+            expect(offerStepWords({ price_c: Number.MAX_SAFE_INTEGER, priceType: 'hourly' }, parseAmount('1000'), 'Ollie')).toEqual({ heading: null, line: null });
+        });
+
+        it("a deal under way: its own amount; until it is read, only a price that is the whole deal", () => {
+            for (const priceType of [...units, 'each', undefined]) for (const unread of [undefined, null, Number.NaN]) {
+                const whole = (priceType ?? 'fixed') === 'fixed';
+                expect(heldFigure(12000, { price_c: 4000, priceType })).toBe(12000);
+                expect(heldFigure(0, { price_c: 4000, priceType })).toBe(0);
+                expect(heldFigure(unread, { price_c: 0, priceType })).toBe(0);
+                expect(heldFigure(unread, { price_c: 4000, priceType }), String(priceType)).toBe(whole ? 4000 : null);
+                expect(heldFigure(unread, { price_c: null, priceType })).toBeNull();
+            }
+            expect(helperWaitingLine(null, 'Wren')).toBe('Do what you agreed, then ask Wren to release the Beans.');
+            expect(helperWaitingLine(12000, 'Wren')).toContain('you get 118.20 Beans.');
+            expect(heldForLine(null, 'hour', 3)).toBe('Beans held in trust.');
+        });
+
+        it("a Need's note, the yes to a request, and the chat's held line", () => {
+            expect(needStepNote({ price_c: 4000, priceType: 'hourly' }, 'Ollie')).toBe('The Beans are held in trust when Ollie says yes.');
+            for (const price_c of [0, null, undefined]) expect(needStepNote({ price_c, priceType: 'hourly' }, 'Ollie')).toBeNull();
+            expect([approveWords(0), approveWords(4000), approveWords(undefined)]).toEqual(['Approve', 'Approve and hold in trust', 'Approve and hold in trust']);
+            expect(dealChatLine('ESCROW_FUNDED', { amount_c: 0 })).toBe(FREE);
+        });
+    });
+
+    it("puts the listing's title in front of a deal's line, where the chat holds one", () => {
+        expect(titledDealLine(dealCancelledLine(1500, { name: 'Dana' }), 'Solar Panels')).toBe('Solar Panels: Deal cancelled. The Beans went back to Dana.');
+        for (const none of [null, undefined, '', '  ']) expect(titledDealLine('Deal cancelled.', none)).toBe('Deal cancelled.');
+    });
+
+    it('says what the Beans are held for, never for how long, in the languages where "for 2 days" is a length of time', () => {
+        // Each of these said "for a period of {units}" in its first draft.
+        const DURATION: Record<string, RegExp> = {
+            ar: /لمدة/, bn: /জন্য/, de: /verwahrt für|wird für|werden für/, el: /καταπίστευμα για/, es: /custodia por/, fa: /برای/, fil: /para sa/, fr: /fiducie pour/, hi: /के लिए/,
+            id: /jaminan untuk/, it: /garanzia per/, ko: /동안/, ml: /ന് /, pt: /custódia por/, ru: / на \{units\}/, sw: /amana kwa \{units\}/, ta: /க்கு/, tr: /için/, uk: /ться за/, ur: /کے لیے/, vi: /thác cho/,
+        };
+        const key = '{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.';
+        for (const [lang, duration] of Object.entries(DURATION)) {
+            for (const form of Object.values(catalog(lang)[key] as Record<string, string>)) {
+                expect(form, lang).not.toMatch(duration);
+                expect(form, lang).toContain('{units}');
+            }
+        }
+    });
+
     it('has one name for each button and notice', () => {
         expect(DEAL_WORDS).toEqual({
             heldTitle: '🤝 Held in trust',
             heldMeans: 'Held in trust: nobody can spend these Beans until the deal ends.',
             free: 'This one is free. No Beans move.',
             approve: 'Approve and hold in trust',
+            approveFree: 'Approve',
             cancel: 'Cancel deal',
             notPaidYet: 'If this post still shows here, you have not had your Beans yet.',
             channelAlerts: 'When Beans are held in trust, released or sent back',

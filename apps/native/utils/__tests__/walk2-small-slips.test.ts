@@ -103,8 +103,8 @@ describe("12: a cancelled request of the member's own is no row", () => {
     });
     it("the web's chat list leaves it out too", () => {
         const web = fs.readFileSync(path.join(native, '..', 'pwa', 'src', 'pages', 'MessagesPage.tsx'), 'utf8');
-        // One function (listedChats) makes the list, and the page draws only from it.
+        // One function (listedChats) makes the list on the screen.
         expect(web).toMatch(/!isOwnEmptyRequest\(c\.request, me,/);
-        expect(web).toMatch(/listedChats\([^;]*identity\.publicKey\)/);
+        expect(web).toContain('const listedConversations = listedChats(conversations, identity.publicKey);');
     });
 });

@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { MARKET_CATEGORIES, t, word } from '@beanpool/core';
 import { fitWords, useFit } from '../lib/fit-words';
+import { PANEL_MIN_PX } from '../lib/category-panel';
 
 /**
  * The Market's category panel: "All" and core's 17, in place under the filter row, as the phone's (#895). No sheet over the page:
@@ -40,7 +41,7 @@ export function CategoryTiles({ selected, onSelect, all = true }: { selected: st
                                 : 'bg-nature-50 dark:bg-nature-900 border-nature-200 dark:border-nature-800 hover:bg-nature-100 dark:hover:bg-nature-800'
                         }`}
                     >
-                        <span className="text-2xl mb-1" aria-hidden="true">{cat.emoji}</span>
+                        <span className="emoji-disc text-2xl mb-1" aria-hidden="true">{cat.emoji}</span>
                         <span data-tile-label style={{ fontSize: 'calc(0.6875rem * var(--fit-scale, 1))' }} className={`w-full text-center font-bold ${
                             isActive
                                 ? 'text-indigo-700 dark:text-indigo-300'
@@ -61,9 +62,6 @@ interface CategoryPickerModalProps {
     onSelect: (categoryId: string) => void;
     onClose: () => void;
 }
-
-/** The least the panel keeps when the window is very short (a phone on its side): the page scrolls there. */
-const PANEL_MIN_PX = 168;
 
 export function CategoryPickerModal({ visible, selected, onSelect, onClose }: CategoryPickerModalProps) {
     useEffect(() => {

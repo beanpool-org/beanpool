@@ -5328,5 +5328,15 @@
   "↑ Sent to {name}": "↑ Надіслано: {name}",
   "↓ Received from {name}": "↓ Отримано: {name}",
   "an enterprise": "підприємство",
-  "Unknown\u0004a host with no name": "Невідомо"
+  "Unknown\u0004a host with no name": "Невідомо",
+  "Online\u0004sync": "Онлайн",
+  "Offline\u0004sync": "Офлайн",
+  "Guest": "Гість",
+  "{n}s ago|{n}s ago": {
+    "one": "{n} с тому",
+    "few": "{n} с тому",
+    "many": "{n} с тому",
+    "other": "{n} с тому"
+  },
+  "{state}, last synced {ago}": "{state}, синхронізовано {ago}"
 }

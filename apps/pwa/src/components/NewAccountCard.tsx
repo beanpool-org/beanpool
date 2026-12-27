@@ -111,7 +111,7 @@ export function NewAccountCard({ refreshKey, onClose }: NewAccountCardProps) {
                         type="button"
                         onClick={onClose}
                         aria-label={t('Hide this for now')}
-                        className="shrink-0 min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center rounded-full bg-transparent border-none text-nature-400 hover:text-nature-600 dark:hover:text-nature-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        className="shrink-0 min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center rounded-full bg-transparent border-none text-text-muted hover:text-nature-900 dark:hover:text-nature-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                     >
                         ✕
                     </button>
@@ -134,12 +134,12 @@ export function NewAccountCard({ refreshKey, onClose }: NewAccountCardProps) {
                                     {t('{left} of {limit} left', { left, limit: l.limit })}
                                 </span>
                             </div>
-                            {back && <div className="text-xs text-nature-500 dark:text-nature-400 break-words">{back}</div>}
+                            {back && <div className="text-xs text-text-muted break-words">{back}</div>}
                         </li>
                     );
                 })}
             </ul>
-            <p className="text-xs text-nature-500 dark:text-nature-400 mt-3 mb-0 leading-relaxed break-words">
+            <p className="text-xs text-text-muted mt-3 mb-0 leading-relaxed break-words">
                 {t('Replying to someone who wrote to you first is never limited.')}
             </p>
             <p data-testid="new-account-rule" className="text-sm text-nature-700 dark:text-nature-200 mt-2 mb-0 leading-relaxed break-words">

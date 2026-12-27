@@ -334,7 +334,7 @@ export function PulseIntakePage({
                 )}
 
                 {resolving && (
-                    <div className="flex items-center gap-2 text-xs text-nature-500 dark:text-nature-400 mt-2.5">
+                    <div className="flex items-center gap-2 text-xs text-text-muted mt-2.5">
                         <div className="w-3.5 h-3.5 rounded-full border-2 border-nature-300 dark:border-nature-600 border-t-terra-500 animate-spin"></div>
                         <span>{t('Resolving post preview...')}</span>
                     </div>

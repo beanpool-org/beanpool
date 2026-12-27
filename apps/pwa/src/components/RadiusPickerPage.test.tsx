@@ -28,6 +28,7 @@ vi.mock('leaflet', () => {
             marker: vi.fn(layer),
             circle: vi.fn(layer),
             divIcon: vi.fn((o) => o),
+            icon: vi.fn((o) => o),
         },
     };
 });
@@ -63,6 +64,13 @@ describe('RadiusPickerPage', () => {
         );
         const mapCall = vi.mocked(L.map).mock.calls[0];
         expect(mapCall?.[1]?.center).toEqual([-37.8136, 144.9631]);
+    });
+
+    it('gives the pin its own bundled pictures, at Leaflet\'s size and anchor', () => {
+        render(<RadiusPickerPage nodeCenter={{ lat: -37.8136, lng: 144.9631 }} onApply={noop} onCancel={noop} onReset={noop} />);
+        const icon = vi.mocked(L.marker).mock.calls[0]?.[1]?.icon as unknown as Record<string, unknown>;
+        expect(icon).toMatchObject({ iconSize: [25, 41], iconAnchor: [12, 41], shadowSize: [41, 41] });
+        for (const key of ['iconUrl', 'iconRetinaUrl', 'shadowUrl']) expect(icon[key], key).toEqual(expect.stringMatching(/marker|^data:image/));
     });
 
     it('never uses the old Mullumbimby point with no place', () => {

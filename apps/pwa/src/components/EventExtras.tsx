@@ -361,7 +361,7 @@ export function EventReminder({ post, identity, myRsvp, choice: given }: Reminde
             {open && (
                 <div className="flex flex-col gap-2">
                     <fieldset className="m-0 p-0 border-0 flex flex-col gap-1">
-                        <legend className="text-xs font-black uppercase tracking-wide text-nature-500 dark:text-nature-400 mb-1">
+                        <legend className="text-xs font-black uppercase tracking-wide text-text-muted mb-1">
                             {t('Tell me before it starts')}
                         </legend>
                         {REMINDER_OFFSETS.map(minutes => (
@@ -376,7 +376,7 @@ export function EventReminder({ post, identity, myRsvp, choice: given }: Reminde
                             </label>
                         ))}
                     </fieldset>
-                    <p className="m-0 text-xs text-nature-500 dark:text-nature-400">
+                    <p className="m-0 text-xs text-text-muted">
                         {t('With none ticked you get no reminder for this event.')}
                     </p>
                     <div className="flex flex-wrap gap-2">

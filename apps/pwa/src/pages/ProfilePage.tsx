@@ -182,7 +182,7 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
 
     if (readState === 'loading') {
         return (
-            <div className="p-8 text-center text-nature-500 font-medium animate-pulse">
+            <div className="p-8 text-center text-text-muted font-medium animate-pulse">
                 {t('Loading profile...')}
             </div>
         );
@@ -299,7 +299,7 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
                     className="w-full py-3 px-4 rounded-xl border border-terra-400 dark:border-terra-600 bg-terra-50/40 dark:bg-terra-950/30 text-nature-900 dark:text-white text-base focus:outline-none focus:ring-2 focus:ring-terra-300 font-semibold transition-all"
                 />
                 <NameLine id="profile-callsign-line" line={nameLine} />
-                <p className="text-nature-500 dark:text-nature-400 text-xs mt-2 font-medium">
+                <p className="text-text-muted text-xs mt-2 font-medium">
                     {t('Changing your callsign updates your display name everywhere')}
                 </p>
             </div>
@@ -313,9 +313,9 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
                     onChange={(e) => setBio(e.target.value)}
                     placeholder={t('A short bio about yourself...')}
                     maxLength={200}
-                    className="w-full py-3 px-4 rounded-xl border border-nature-200 dark:border-nature-800 bg-oat-50/50 dark:bg-nature-950/50 text-nature-900 dark:text-white text-base focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm min-h-[90px] resize-none transition-all placeholder:text-nature-400"
+                    className="w-full py-3 px-4 rounded-xl border border-nature-200 dark:border-nature-800 bg-oat-50/50 dark:bg-nature-950/50 text-nature-900 dark:text-white text-base focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm min-h-[90px] resize-none transition-all placeholder:text-text-muted"
                 />
-                <p className="text-nature-400 dark:text-nature-400 text-xs text-right mt-1 font-medium">
+                <p className="text-text-muted text-xs text-right mt-1 font-medium">
                     {bio.length}/200
                 </p>
             </div>
@@ -330,7 +330,7 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
                     onChange={(e) => setContactValue(e.target.value)}
                     maxLength={CONTACT_VALUE_LIMIT.chars}
                     placeholder={t('Phone, email, or WhatsApp')}
-                    className="w-full py-3 px-4 mb-4 rounded-xl border border-nature-200 dark:border-nature-800 bg-white dark:bg-nature-900 text-nature-900 dark:text-white text-base focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm transition-all placeholder:text-nature-400"
+                    className="w-full py-3 px-4 mb-4 rounded-xl border border-nature-200 dark:border-nature-800 bg-white dark:bg-nature-900 text-nature-900 dark:text-white text-base focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm transition-all placeholder:text-text-muted"
                 />
 
                 {contactValue.trim() && (
@@ -352,7 +352,7 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
                                         <div className={`text-[14px] font-bold ${contactVisibility === opt.value ? 'text-terra-900 dark:text-terra-300' : 'text-nature-900 dark:text-white'}`}>
                                             {t(opt.label)}
                                         </div>
-                                        <div className={`text-xs mt-0.5 ${contactVisibility === opt.value ? 'text-terra-700 dark:text-terra-400' : 'text-nature-500 dark:text-nature-400'}`}>
+                                        <div className={`text-xs mt-0.5 ${contactVisibility === opt.value ? 'text-terra-700 dark:text-terra-400' : 'text-text-muted'}`}>
                                             {t(opt.desc)}
                                         </div>
                                     </div>

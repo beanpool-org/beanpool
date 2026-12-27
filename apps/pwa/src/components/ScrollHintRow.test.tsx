@@ -56,4 +56,14 @@ describe('ScrollHintRow brings a newly chosen chip fully into view, clear of the
         act(() => { view.getByText('chip 1').click(); });
         expect(row.scrollLeft).toBe(100);
     });
+
+    it('a chip wider than the room beside the › keeps its start in the row (the map\'s "All events" below 360 px)', () => {
+        const view = render(<Row />);
+        const row = view.getByTestId('row');
+        fakeLayout(row);
+        // A 180 px chip from 0: 16 px of it lie under the › (164..200), and there is nowhere to the left to take them.
+        view.getByText('chip 1').getBoundingClientRect = () => ({ left: 0 - row.scrollLeft, right: 180 - row.scrollLeft, width: 180, top: 0, bottom: 40, height: 40, x: -row.scrollLeft, y: 0, toJSON() {} }) as DOMRect;
+        act(() => { view.getByText('chip 1').click(); });
+        expect(row.scrollLeft).toBe(0);
+    });
 });

@@ -568,7 +568,7 @@ export function InvitePage({ identity, onNavigate, preview: propPreview, ...ways
                 <h2 className="text-xl font-bold mb-2 text-nature-950 dark:text-white flex items-center gap-2">
                     {t('📤 Bring someone here')}
                 </h2>
-                <p className="text-nature-500 dark:text-nature-400 text-[14px] mb-5 leading-relaxed">
+                <p className="text-text-muted text-[14px] mb-5 leading-relaxed">
                     {desc}
                 </p>
                 {linkActions()}
@@ -632,7 +632,7 @@ export function InvitePage({ identity, onNavigate, preview: propPreview, ...ways
                             <h2 className="text-xl font-bold mb-2 text-nature-950 dark:text-white flex items-center gap-2">
                                 {t('📤 Bring someone here')}
                             </h2>
-                            <p className="text-nature-500 dark:text-nature-400 text-[14px] mb-5 leading-relaxed">
+                            <p className="text-text-muted text-[14px] mb-5 leading-relaxed">
                                 {adminsRefused !== null ? refusalWords(adminsRefused) : adminsOnlyText(takesKnocks(nodeInfo))}
                             </p>
                             {takesKnocks(nodeInfo) && linkActions()}
@@ -701,7 +701,7 @@ export function InvitePage({ identity, onNavigate, preview: propPreview, ...ways
                     <h2 className="text-xl font-bold mb-2 text-nature-950 dark:text-white flex items-center gap-2">
                         {t('🎟️ Invite Someone')}
                     </h2>
-                    <p className="text-nature-500 dark:text-nature-400 text-[14px] mb-6 leading-relaxed">
+                    <p className="text-text-muted text-[14px] mb-6 leading-relaxed">
                         {t('Each invite code is single-use and valid for 30 days. Generate a new code for each person you invite.')}
                     </p>
 
@@ -830,7 +830,7 @@ export function InvitePage({ identity, onNavigate, preview: propPreview, ...ways
                         <>
                             {unusedInvites.length > 0 && (
                                 <div className="mb-6">
-                                    <h3 className="text-[13px] font-bold text-nature-500 dark:text-nature-400 mb-3 uppercase tracking-wider">{t('⏳ Pending ({count})', { count: unusedInvites.length })}</h3>
+                                    <h3 className="text-[13px] font-bold text-text-muted mb-3 uppercase tracking-wider">{t('⏳ Pending ({count})', { count: unusedInvites.length })}</h3>
                                     {unusedInvites.map(inv => (
                                         <div key={inv.code} className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-4 mb-3 shadow-sm transition-transform hover:-translate-y-0.5">
                                             <div className="flex justify-between items-center">
@@ -859,7 +859,7 @@ export function InvitePage({ identity, onNavigate, preview: propPreview, ...ways
                                                 <LocalCommunityAction feature="invites" label={t('📋 Copy')} aria-label={t('Copy invite link')} className="w-full py-2 px-3 text-[12px] justify-center" {...waysForward} />
                                                 <LocalCommunityAction feature="invites" label={t('Share')} className="w-full py-2 px-3 text-[12px] justify-center" {...waysForward} />
                                             </div>
-                                            <p className="text-nature-400 dark:text-nature-400 text-[11px] font-semibold mt-2 uppercase tracking-wide">
+                                            <p className="text-text-muted text-[11px] font-semibold mt-2 uppercase tracking-wide">
                                                 {t('Created {date}', { date: dayWords(inv.createdAt) })}
                                             </p>
                                         </div>
@@ -868,20 +868,20 @@ export function InvitePage({ identity, onNavigate, preview: propPreview, ...ways
                             )}
                             {usedInvites.length > 0 && (
                                 <div>
-                                    <h3 className="text-[13px] font-bold text-nature-500 dark:text-nature-400 mb-3 uppercase tracking-wider mt-6">{t('✅ Redeemed ({count})', { count: usedInvites.length })}</h3>
+                                    <h3 className="text-[13px] font-bold text-text-muted mb-3 uppercase tracking-wider mt-6">{t('✅ Redeemed ({count})', { count: usedInvites.length })}</h3>
                                     {usedInvites.map(inv => (
                                         <div key={inv.code} className="bg-oat-50 dark:bg-nature-950 border border-nature-200 dark:border-nature-800 rounded-xl p-4 mb-3 opacity-70">
                                             <div className="flex flex-col gap-1">
                                                 {inv.intendedFor && (
-                                                    <span className="text-[13px] text-nature-500 dark:text-nature-300 font-medium">
+                                                    <span className="text-[13px] text-text-muted dark:text-nature-300 font-medium">
                                                         {t('For: {name}', { name: inv.intendedFor })}
                                                     </span>
                                                 )}
-                                                <span className="font-mono text-[13px] text-nature-500 dark:text-nature-300 line-through break-all" title={inv.code}>
+                                                <span className="font-mono text-[13px] text-text-muted dark:text-nature-300 line-through break-all" title={inv.code}>
                                                     {inv.code.length > 20 ? `${inv.code.substring(0, 16)}...` : inv.code.toUpperCase()}
                                                 </span>
                                             </div>
-                                            <p className="text-nature-400 dark:text-nature-300 text-[11px] font-semibold mt-2 uppercase tracking-wide">
+                                            <p className="text-text-muted dark:text-nature-300 text-[11px] font-semibold mt-2 uppercase tracking-wide">
                                                 {inv.usedAt ? t('Used {date}', { date: dayWords(inv.usedAt) }) : t('Used')}
                                             </p>
                                         </div>
@@ -892,7 +892,7 @@ export function InvitePage({ identity, onNavigate, preview: propPreview, ...ways
                     ) : (
                         <>
                             {adminsOnly && unusedInvites.length > 0 && (
-                                <p className="text-nature-500 dark:text-nature-400 text-[13px] mb-3 leading-relaxed">
+                                <p className="text-text-muted text-[13px] mb-3 leading-relaxed">
                                     {t('Codes you made earlier still work until they lapse, 30 days after they were made.')}
                                 </p>
                             )}
@@ -939,12 +939,12 @@ export function InvitePage({ identity, onNavigate, preview: propPreview, ...ways
                     <h2 className="text-xl font-bold mb-2 text-nature-950 dark:text-white flex items-center gap-2">
                         {t('🌳 Community Tree')}
                     </h2>
-                    <p className="text-nature-500 dark:text-nature-400 text-[14px] mb-6 leading-relaxed">
+                    <p className="text-text-muted text-[14px] mb-6 leading-relaxed">
                         {t('Who invited whom. The tree shows how your community grows.')}
                     </p>
 
                     {tree.length === 0 ? (
-                        <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-8 text-center text-nature-500 dark:text-nature-400 shadow-sm">
+                        <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-8 text-center text-text-muted shadow-sm">
                             <p className="text-4xl mb-3">🌱</p>
                             <p className="font-medium">{t('No members yet. Generate an invite to start growing!')}</p>
                         </div>
@@ -1005,7 +1005,7 @@ function TreeNodeView({ node, depth, identity }: { node: TreeNode; depth: number
                 } ${depth > 0 ? 'border-l-2 border-nature-200 dark:border-nature-700 pl-4' : ''}`}
             >
                 {/* Expand/collapse */}
-                <span className="text-[12px] text-nature-400 dark:text-nature-400 w-4 text-center">
+                <span className="text-[12px] text-text-muted w-4 text-center">
                     {hasChildren ? (expanded ? '▼' : '▶') : '·'}
                 </span>
 
@@ -1032,7 +1032,7 @@ function TreeNodeView({ node, depth, identity }: { node: TreeNode; depth: number
                             </span>
                         )}
                     </div>
-                    <span className="text-[11px] font-medium text-nature-500 dark:text-nature-400 block mt-0.5">
+                    <span className="text-[11px] font-medium text-text-muted block mt-0.5">
                         {hasChildren
                             ? tn(node.children.length, 'Joined {date} · {n} invite', 'Joined {date} · {n} invites', { date: joinDate })
                             : t('Joined {date}', { date: joinDate })}

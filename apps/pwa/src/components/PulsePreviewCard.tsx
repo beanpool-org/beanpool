@@ -91,7 +91,7 @@ export function PulsePreviewCard({
                     )}
                 </div>
 
-                <div className="inline-flex items-center gap-1 text-xs font-medium text-nature-500 dark:text-nature-300 px-2 py-0.5 rounded-md bg-nature-50 dark:bg-nature-800/50">
+                <div className="inline-flex items-center gap-1 text-xs font-medium text-text-muted dark:text-nature-300 px-2 py-0.5 rounded-md bg-nature-50 dark:bg-nature-800/50">
                     <span aria-hidden="true">{category.icon}</span>
                     <span>{t(category.label)}</span>
                 </div>
@@ -116,12 +116,12 @@ export function PulsePreviewCard({
                     <h4
                         dir="auto"
                         className={`font-semibold text-sm sm:text-base text-nature-950 dark:text-white line-clamp-3 leading-snug mb-1.5 ${
-                            !isOptedIn ? 'line-through text-nature-400 dark:text-nature-400' : ''
+                            !isOptedIn ? 'line-through' : ''
                         }`}
                     >
                         {preview.title || t('Untitled Post')}
                     </h4>
-                    <p className="text-xs text-nature-500 dark:text-nature-400 truncate font-mono">
+                    <p className="text-xs text-text-muted truncate font-mono">
                         {preview.url}
                     </p>
                 </div>
@@ -148,7 +148,7 @@ export function PulsePreviewCard({
                             {t('Publish to Pulse')}
                         </div>
                         {/* Wraps rather than cut: at 320 px with 1.3x text even the English ran past its column. */}
-                        <div className="text-[11px] sm:text-xs text-nature-500 dark:text-nature-400 break-words">
+                        <div className="text-[11px] sm:text-xs text-text-muted break-words">
                             {isOptedIn ? t('Will be shared with your local community') : t('Excluded from this publish')}
                         </div>
                     </div>

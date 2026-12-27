@@ -61,7 +61,7 @@ function DmChatMenuContent({ peerName, peerKey, onClose }: Omit<Props, 'isOpen'>
                         type="button"
                         onClick={onClose}
                         aria-label={t('Close menu')}
-                        className="shrink-0 min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center p-1 rounded-xl text-nature-400 hover:text-nature-700 dark:hover:text-white border-none bg-transparent cursor-pointer text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        className="shrink-0 min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center p-1 rounded-xl text-text-muted hover:text-nature-700 dark:hover:text-white border-none bg-transparent cursor-pointer text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                     >
                         ✕
                     </button>

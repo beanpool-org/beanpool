@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
+    pricingItemWords,
     filterPriceOutliers,
     aggregateObservedPrice,
     DEFAULT_PRICING_CATALOG,
@@ -52,6 +53,14 @@ describe('Pricing Catalog & Utilities (#206)', () => {
             expect(item.emoji.length).toBeGreaterThan(0);
             expect(item.priceBeans).toBeGreaterThan(0);
         }
+    });
+
+    it('a picture is shown as sent; for a phone with an older font, an item under the catalog\'s name takes the catalog\'s', () => {
+        const salad = DEFAULT_PRICING_CATALOG.find((i) => i.id === 'fp-007')!;
+        expect(pricingItemWords({ ...salad, emoji: '🥬' }).emoji).toBe('🥬');
+        expect(pricingItemWords({ ...salad, emoji: '🥬' }, { catalogPicture: true }).emoji).toBe(salad.emoji);
+        expect(pricingItemWords({ ...salad, name: 'Salad from the school garden', emoji: '🥒' }, { catalogPicture: true }).emoji).toBe('🥒');
+        expect(pricingItemWords({ ...salad, id: 'constructor', emoji: '🥒' }, { catalogPicture: true }).emoji).toBe('🥒');
     });
 
     it('filters out joke prices and unrealistic outliers (>5x baseline)', () => {

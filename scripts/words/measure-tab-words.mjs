@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // measure-tab-words.mjs — writes apps/native/utils/__tests__/tab-word-widths.json: the width of every tab-strip word in
-// hi, bn, ta and ml as Android draws it, which tab-bar-words-render.test.ts holds to 0.8 of the label at 320 dp.
+// hi, bn, ta and ml as Android draws it, which tab-bar-words-render.test.ts holds to 0.85 of the label at 320 dp.
 //
 //   node scripts/words/measure-tab-words.mjs                  fetch the fonts, measure, write (run it by hand; committed)
 //   node scripts/words/measure-tab-words.mjs --fonts <dir>    use fonts already in <dir> (the file names below)
@@ -13,7 +13,7 @@
 // A tab word changed in one of these catalogs has no width until this is run again, and the test says so.
 //
 // Fonts at pinned commits: Noto Sans <script> from notofonts.github.io, the UI variants from the noto-fonts archive.
-// PROBES are words the test uses to show the model let through what the font draws below 0.8 (the review's examples).
+// PROBES are words the test uses to show the model let through what the font draws below the floor (the review's examples).
 
 /* global process, fetch, Buffer, console */
 import fs from 'node:fs';

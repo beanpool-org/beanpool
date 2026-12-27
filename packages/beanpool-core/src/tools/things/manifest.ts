@@ -134,7 +134,7 @@ export const THINGS: ToolManifest<ThingsDoc> = {
     id: 'things',
     name: word('Tool shed'),
     line: word('Things you own and might lend, and who has them.'),
-    icon: '🧰',
+    icon: '🛠️',
     shelf: 'stock',
     // The kinds it was for (tools, seeds, rooms) became Tools, Garden and Housing; General's nearest kind is tools.
     categories: ['tools', 'garden', 'housing', 'general'],

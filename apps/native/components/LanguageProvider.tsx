@@ -30,8 +30,13 @@ import { I18nManager, NativeModules, Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { setLanguage, wordsFor, type Lang, type UiLang, type Words } from '@beanpool/core';
 import { catalogsFor } from '../utils/words-catalogs';
+import { drawWordsThisPhoneCan, sentenceThisPhoneDraws } from '../utils/beans-words';
+import { thisPhone } from '../utils/glyphs-here';
 import { LANGUAGE_PREFERENCE_KEY, chooseLanguage, defaultLanguage, storedChoice } from '../utils/language-choice';
 import { getCachedNodeProfile } from '../utils/node-profile';
+
+// Before any screen draws, so an old phone's words are right from the first one.
+drawWordsThisPhoneCan(thisPhone());
 
 export interface LanguageContextType extends Words {
     /** What the member chose on this phone, or null: follow the phone. `xx` only in a development build (the pseudo-locale). */
@@ -80,7 +85,7 @@ function wordsIn(lang: UiLang): Words {
     let catalogs: ReturnType<typeof catalogsFor> = [];
     try { catalogs = catalogsFor(lang); } catch { lang = 'en'; }
     setLanguage(lang, catalogs);
-    return wordsFor(lang, catalogs);
+    return wordsFor(lang, catalogs, sentenceThisPhoneDraws);
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -176,4 +181,4 @@ export function useWords(): LanguageContextType {
     return useContext(LanguageContext) ?? ENGLISH;
 }
 
-const ENGLISH: LanguageContextType = { ...wordsFor('en'), choice: null, phoneLanguage: 'en', chooseLanguage: () => {}, settled: true };
+const ENGLISH: LanguageContextType = { ...wordsFor('en', [], sentenceThisPhoneDraws), choice: null, phoneLanguage: 'en', chooseLanguage: () => {}, settled: true };

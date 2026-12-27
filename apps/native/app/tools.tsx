@@ -82,7 +82,7 @@ export default function ToolsScreen() {
                     </View>
                 ) : null}
                 {shelves.length === 0 && more.length === 0 ? (
-                    <ToolEmpty icon="🧰" text={t('No tools here yet. They come with updates of the app.')} testID="tools-empty" />
+                    <ToolEmpty icon="🛠️" text={t('No tools here yet. They come with updates of the app.')} testID="tools-empty" />
                 ) : null}
             </ScrollView>
         </View>

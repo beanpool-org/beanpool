@@ -63,7 +63,7 @@ function seen(b: BillView, me: string, listed: readonly BillView[]): Seen {
 }
 
 const PAYER_SHEET = {
-    lines: ['🧾 Bill from Rob', 'Power, October', '60 Beans', 'Sent 2026-11-12 · waits until 2026-12-12', 'You have 85 Beans. After this: 25.'],
+    lines: ['📃 Bill from Rob', 'Power, October', '60 Beans', 'Sent 2026-11-12 · waits until 2026-12-12', 'You have 85 Beans. After this: 25.'],
     actions: ['pay', 'decline', 'message'],
 };
 const NOT_PAID = { lines: ['Kim · Power, October · 60 Beans · sent 2026-11-12 · not paid'], actions: ['withdraw'] };
@@ -100,7 +100,7 @@ describe('bill states x readers: the lines and buttons each one gets (both apps 
     it("a bill from someone the payer hasn't dealt with: the warning, with Block and Report beside Decline", () => {
         const b = bill('to-pay', { known: false, billerName: 'Zed' });
         expect(seen(b, KIM, [b])).toEqual({
-            lines: ['🧾 Bill from Zed', 'Power, October', '60 Beans', 'Sent 2026-11-12 · waits until 2026-12-12',
+            lines: ['📃 Bill from Zed', 'Power, October', '60 Beans', 'Sent 2026-11-12 · waits until 2026-12-12',
                 "⚠️ You haven't dealt with Zed before. Only pay for something you agreed to. BeanPool and this community never send bills.",
                 'You have 85 Beans. After this: 25.'],
             actions: ['pay', 'decline', 'message', 'block', 'report'],

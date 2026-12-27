@@ -13,6 +13,10 @@
  *    quarter, both times the font scale), wrapped to the width Yoga offers and cut at `data-lines` (numberOfLines). An
  *    <img> is a picture with no size of its own (expo-image has none), and an <i> an icon. This is not Android's text:
  *    fonts differ, so a text-heavy height is an estimate. Use it for what a style does to a box, not for pixels of words.
+ *  - `words: true` measures a Text as its runs instead: each nested <span> at its own font size, each letter by its script's
+ *    width ({@link GLYPHS}), broken between words as a phone breaks a line. Use it where the question is whether words fit
+ *    (price-room-render.test.ts): `cut` says when a Text loses a line or breaks inside a word. Still an estimate, on the
+ *    wide side.
  *  - Yoga is given what React Native gives it: no web defaults and every erratum on (Fabric's YGErrataAll).
  */
 import Yoga, { type Node } from 'yoga-layout';
@@ -26,6 +30,8 @@ export interface Layout {
     box(el: Element): Box;
     height(el: Element): number;
     width(el: Element): number;
+    /** With `words`: true where the Text drops a line at its `numberOfLines`, or a word is wider than its box. */
+    cut(el: Element): boolean;
 }
 
 const FLEX_DIRECTION: Record<string, number> = {
@@ -131,10 +137,82 @@ function textMeasure(el: Element, fontScale: number) {
 }
 
 /**
+ * How wide a letter is, in em: Arial Bold's own averages over this app's words (macOS text metrics, Dec 2026), rounded up, as
+ * the prices and the chips are drawn in a phone's bold to black weights.
+ */
+const GLYPHS: ReadonlyArray<[RegExp, number]> = [
+    [/[\u200B-\u200F]|\uFE0F/u, 0],
+    [/[ \u00A0\u202F]/u, 0.28],
+    [/\p{Extended_Pictographic}/u, 1.25],
+    [/[.,:;·'’!|/()]/u, 0.31],
+    // A Malayalam vowel sign or virama sits on its letter or joins two: the letters carry the width.
+    [/(?=\p{Script=Malayalam})\p{M}/u, 0.05],
+    [/\p{Script=Malayalam}/u, 0.95],
+    [/\p{Script=Arabic}/u, 0.5],
+    [/[iljtfrI]/u, 0.37],
+    [/\p{Lu}/u, 0.74],
+];
+const glyph = (ch: string): number => GLYPHS.find(([is]) => is.test(ch))?.[1] ?? 0.58;
+
+/** A Text's lines at a width: greedy, between words, each run at its own size. */
+function linesOf(el: Element, phoneScale: number, room: number): { widths: number[]; heights: number[]; broken: boolean } {
+    const outer = styleOf(el);
+    // A Text's own maxFontSizeMultiplier, where the stand-in wrote it down.
+    const fontScale = Math.min(phoneScale, Number(el.getAttribute('data-max-scale')) || Infinity);
+    const widths = [0];
+    const heights: number[] = [];
+    let broken = false, space = 0, word = 0, tall = 0;
+    const put = () => {
+        if (word > 0) {
+            const last = widths.length - 1;
+            if (widths[last] > 0 && widths[last] + space + word > room + 0.01) { widths.push(word); } else widths[last] += (widths[last] > 0 ? space : 0) + word;
+            if (word > room + 0.01) broken = true;
+            const line = widths.length - 1;
+            heights[line] = Math.max(heights[line] ?? 0, tall);
+            space = 0;
+        }
+        word = 0; tall = 0;
+    };
+    const walk = (node: ChildNode, size: number, height: number | null, spacing: number) => {
+        if (node.nodeType === 3) {
+            for (const ch of node.textContent ?? '') {
+                if (ch === '\n') { put(); heights[widths.length - 1] ??= size * 1.25; widths.push(0); space = 0; continue; }
+                if (ch === ' ') { put(); space += glyph(ch) * size + spacing; continue; }
+                word += glyph(ch) * size + spacing;
+                tall = Math.max(tall, height ?? size * 1.25);
+            }
+            return;
+        }
+        const s = styleOf(node as unknown as Element);
+        const own = typeof s.fontSize === 'number' ? s.fontSize * fontScale : size;
+        const line = typeof s.lineHeight === 'number' ? s.lineHeight * fontScale : height;
+        const gap = typeof s.letterSpacing === 'number' ? s.letterSpacing * fontScale : spacing;
+        (node as unknown as Element).childNodes.forEach((child) => walk(child, own, line, gap));
+    };
+    walk(el as unknown as ChildNode, (typeof outer.fontSize === 'number' ? outer.fontSize : 14) * fontScale, null, 0);
+    put();
+    for (let i = 0; i < widths.length; i++) heights[i] ??= 0;
+    return { widths, heights, broken };
+}
+
+/** The inside of a Text's box: Yoga takes its padding off before it asks for the measure. */
+function wordsMeasure(el: Element, fontScale: number) {
+    const maxLines = Number(el.getAttribute('data-lines')) || Infinity;
+    return (width: number, widthMode: number) => {
+        if (!(el.textContent ?? '')) return { width: 0, height: 0 };
+        const room = widthMode === Yoga.MEASURE_MODE_UNDEFINED ? Infinity : width;
+        const { widths, heights } = linesOf(el, fontScale, room);
+        const w = Math.max(...widths);
+        // Rounded up a hair, so a Text laid out at exactly its own width does not wrap on a rounding error.
+        return { width: widthMode === Yoga.MEASURE_MODE_EXACTLY ? width : Math.min(room, w + 0.02), height: heights.slice(0, maxLines).reduce((a, b) => a + b, 0) };
+    };
+}
+
+/**
  * Lays `root` out in a viewport of the given size, as the only child of a column that size (the screen around a list).
  * `fontScale` multiplies every font size and line height, as a phone's font setting does.
  */
-export function layOut(root: Element, viewport: { width: number; height: number }, options: { fontScale?: number } = {}): Layout {
+export function layOut(root: Element, viewport: { width: number; height: number }, options: { fontScale?: number; words?: boolean } = {}): Layout {
     const fontScale = options.fontScale ?? 1;
     const config = Yoga.Config.create();
     config.setErrata(Yoga.ERRATA_ALL);
@@ -146,7 +224,7 @@ export function layOut(root: Element, viewport: { width: number; height: number 
         nodes.set(el, node);
         applyStyle(node, styleOf(el));
         if (isText(el)) {
-            node.setMeasureFunc(textMeasure(el, fontScale));
+            node.setMeasureFunc(options.words ? wordsMeasure(el, fontScale) : textMeasure(el, fontScale));
         } else if (el.tagName === 'I' && styleOf(el).width === undefined) {
             node.setWidth(20);
             node.setHeight(20);
@@ -174,5 +252,9 @@ export function layOut(root: Element, viewport: { width: number; height: number 
         if (!b) throw new Error('that element is not in the laid-out tree');
         return b;
     };
-    return { box, height: (el) => box(el).height, width: (el) => box(el).width };
+    const cut = (el: Element): boolean => {
+        const { broken, widths } = linesOf(el, fontScale, box(el).width);
+        return broken || widths.length > (Number(el.getAttribute('data-lines')) || Infinity);
+    };
+    return { box, height: (el) => box(el).height, width: (el) => box(el).width, cut };
 }

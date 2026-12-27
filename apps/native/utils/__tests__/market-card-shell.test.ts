@@ -92,10 +92,15 @@ describe('the box is core\'s numbers', () => {
 
     it('the grid tile\'s photo (P3\'): the 4:3 frame, the photo laid over it edge to edge, the type chip\'s corner, the scrim pills: core\'s numbers', () => {
         const PILL = MARKET_SCRIM_PILL;
-        expect(shell.gridImageWrapper).toEqual({ position: 'relative', width: '100%', aspectRatio: MARKET_CARD_SHELL.photo.grid.aspectWidth / MARKET_CARD_SHELL.photo.grid.aspectHeight });
+        // 4:3 at the least (a percentage padding is of the width), and taller where the words on it need it (#3519 r2): both are
+        // measured in market-card-height-layout.test.ts.
+        expect(shell.gridPhoto).toEqual({ flexDirection: 'row', width: '100%', flexGrow: 1 });
+        expect(shell.gridPhotoHeight).toEqual({ width: 0, paddingTop: `${(100 * MARKET_CARD_SHELL.photo.grid.aspectHeight) / MARKET_CARD_SHELL.photo.grid.aspectWidth}%` });
+        expect(shell.gridPhotoHeight.paddingTop).toBe('75%');
         expect(shell.gridImage).toEqual({ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 });
-        expect(shell.gridTypeSlot).toEqual({ position: 'absolute', top: PILL.inset, left: PILL.inset });
-        expect(shell.gridBadgeRow).toEqual({ position: 'absolute', left: PILL.inset, right: PILL.inset, bottom: PILL.inset, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', gap: PILL.gap });
+        // The type chip at the top, the pills at the foot, in one column: never one over the other.
+        expect(shell.gridFace).toEqual({ flex: 1, minWidth: 0, padding: PILL.inset, justifyContent: 'space-between', alignItems: 'flex-start', rowGap: PILL.gap / 2 });
+        expect(shell.gridBadgeRow).toEqual({ alignSelf: 'stretch', flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', gap: PILL.gap });
         expect(shell.gridBadge).toEqual({
             backgroundColor: lightColors.overlay.scrim, borderColor: lightColors.overlay.scrimEdge, maxWidth: '100%',
             paddingHorizontal: PILL.paddingHorizontal, paddingVertical: PILL.paddingVertical, borderRadius: PILL.radius, borderWidth: PILL.borderWidth,

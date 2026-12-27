@@ -455,6 +455,7 @@ function MarketRow({ p, nodeUrl, showsBeans, colors, testID }: { p: HomeMarketIt
             colors={colors}
             text={withPin(p.title, p)}
             sub={facts || category}
+            subWhole
             a11y={a11y}
             onPress={() => router.push({ pathname: '/post/[id]', params: { id: p.id } })}
             left={<Thumb uri={onNode(nodeUrl, p.photoUrl || p.bannerUrl)} category={p.category} kind="listing" colors={colors} />}
@@ -496,6 +497,7 @@ function AskedRow({ p, nodeUrl, showsBeans, colors, now }: { p: HomeNeedItem; no
             colors={colors}
             text={p.title}
             sub={facts || category}
+            subWhole
             a11y={a11y}
             onPress={() => router.push({ pathname: '/post/[id]', params: { id: p.id } })}
             left={<Thumb uri={onNode(nodeUrl, p.photoUrl)} category={p.category} kind="listing" colors={colors} />}

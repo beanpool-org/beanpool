@@ -26,15 +26,27 @@ import type { DealQuantityUnit } from './lending.js';
 /** The plural form is read from the Beans; a figure that is none keeps the plural and shows "—". */
 const counted = (c: Hundredths): number => (isHundredths(c) ? c / 100 : 0);
 
+/**
+ * Words with the sign of the figure they were filled with. Arabic writes one Bean and two Beans without a digit, so a sign that
+ * went in with the figure is gone with it: it is then written in front, "−" before "one Bean". Words that hold the figure hold
+ * its sign, and come back as they are.
+ */
+export function keepSign(figure: string, words: string): string {
+    const sign = figure.charAt(0);
+    return (sign === '+' || sign === '−' || sign === '-') && !words.includes(figure) ? `${sign}${words}` : words;
+}
+
 /** "15 Beans", "1 Bean", "14.78 Beans", "1,500 Beans", "−50 Beans" (a true minus), "0 Beans". */
 export function beansAmount(c: Hundredths): string {
-    return tn(counted(c), '{n} Bean', '{n} Beans', { n: formatHundredths(c) });
+    const figure = formatHundredths(c);
+    return keepSign(figure, tn(counted(c), '{n} Bean', '{n} Beans', { n: figure }));
 }
 
 /** A balance or a row of Beans moving, with its sign: "+120 Beans", "−50 Beans", "0 Beans". */
 export function signedBeans(c: Hundredths): string {
     if (!isHundredths(c) || c <= 0) return beansAmount(c);
-    return tn(counted(c), '{n} Bean', '{n} Beans', { n: `+${formatHundredths(c)}` });
+    const figure = `+${formatHundredths(c)}`;
+    return keepSign(figure, tn(counted(c), '{n} Bean', '{n} Beans', { n: figure }));
 }
 
 /** A written amount cut at its figure, so a card can draw the word small beside a large number (§2.2, rule 5). */

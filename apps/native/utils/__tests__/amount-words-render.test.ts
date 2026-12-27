@@ -7,31 +7,35 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 
 (globalThis as any).__DEV__ = false;
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 
 vi.mock('react-native', () => {
-    const el = (tag: string) => ({ children, testID }: { children?: unknown; testID?: string }) => createElement(tag, testID ? { 'data-testid': testID } : null, children as any);
     const flatten = (s: unknown) => Object.assign({}, ...[s].flat(4).filter((x) => x && typeof x === 'object'));
+    const el = (tag: string) => ({ children, testID, style }: { children?: unknown; testID?: string; style?: unknown }) =>
+        createElement(tag, { 'data-testid': testID, 'data-font': flatten(style).fontSize }, children as any);
     return { Platform: { OS: 'android' }, StyleSheet: { create: <T,>(s: T) => s, flatten }, View: el('div'), Text: el('span'), Image: el('img') };
 });
 vi.mock('@react-native-async-storage/async-storage', () => ({ default: { getItem: vi.fn(async () => null), setItem: vi.fn(async () => {}) } }));
 vi.mock('../nodes', () => ({ getSavedNodes: async () => [] }));
 
-import { formatHundredths, setLanguage } from '@beanpool/core';
+import { beansAmount, formatHundredths, setLanguage, type UiLang } from '@beanpool/core';
 import { CurrencyDisplay } from '../../components/CurrencyDisplay';
+import { ListingPrice } from '../../components/ListingPrice';
 
 let root: Root | null = null;
 let host: HTMLElement | null = null;
 afterEach(() => { act(() => root?.unmount()); host?.remove(); root = null; host = null; setLanguage('en'); });
 
-function draw(props: Record<string, unknown>): HTMLElement {
+function draw(props: Record<string, unknown>, component: unknown = CurrencyDisplay): HTMLElement {
+    act(() => root?.unmount());
+    host?.remove();
     host = document.createElement('div');
     document.body.appendChild(host);
     root = createRoot(host);
-    act(() => root!.render(createElement(CurrencyDisplay, props as any) as any));
+    act(() => root!.render(createElement(component as any, props as any) as any));
     expect(host.querySelector('img'), 'no picture stands for the unit').toBeNull();
     return host;
 }
@@ -68,7 +72,51 @@ describe('an amount on the phone is a number and the word', () => {
         expect(draw(amount(amount_c)).textContent).toBe(`${formatHundredths(amount_c)} ${word}`);
     });
 
+    // Arabic writes one and two Beans without a digit: the sign, handed over with the digit, was lost with it (#3519 r2).
+    const WORDS = `${__dirname}/../../../../packages/beanpool-core/words`;
+    const EVERY = ['en', ...readdirSync(WORDS).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -'.json'.length))] as UiLang[];
+    it.each(EVERY)('one and two Beans keep their sign in every language: %s', (lang) => {
+        setLanguage(lang, lang === 'en' ? [] : [JSON.parse(readFileSync(`${WORDS}/${lang}.json`, 'utf8'))]);
+        for (const c of [100, 200]) for (const sign of ['+', '−']) for (const small of [true, false]) {
+            const says = draw({ amount: `${sign}${formatHundredths(c)}`, amount_c: sign === '−' ? -c : c, small }).textContent!;
+            const plain = beansAmount(c);
+            const figure = formatHundredths(c);
+            expect(says, `${sign}${c}`).toBe(plain.includes(figure) ? plain.replace(figure, `${sign}${figure}`) : `${sign}${plain}`);
+        }
+    });
+
     it('nothing read is a dash and the word, never 0', () => {
         expect(draw({ amount: '—' }).textContent).toBe('— Beans');
+    });
+});
+
+describe("a listing's price on a card: the word is small beside the figure, for each one too (rule 5)", () => {
+    const PANELS = { type: 'offer', price_c: 30000, price_type: 'each', units_left: 20, lot_units: 20, lot_price_c: 550000 };
+    const price = (over: Record<string, unknown> = {}, extra: Record<string, unknown> = {}) => {
+        const p: Record<string, any> = { ...PANELS, ...over };
+        return draw({ price_c: p.price_c, type: p.type, per: p.price_type, style: { fontSize: 16 }, listing: p, ...extra }, ListingPrice);
+    };
+    const small = (el: HTMLElement) => Array.from(el.querySelectorAll('[data-testid="amount-word"]')).map((e) => [e.textContent, Number(e.getAttribute('data-font'))]);
+
+    it.each([
+        ['a price', { price_type: 'fixed' }, '300 Beans', ' Beans'],
+        ['an hour', { price_type: 'hourly' }, '300 Beans an hour', ' Beans an hour'],
+        ['each', {}, '300 Beans each', ' Beans each'],
+    ])('%s: the figure at the card\'s size, the words at 11', (_kind, over, says, word) => {
+        const el = price(over);
+        expect(el.textContent).toBe(says);
+        expect(small(el)).toEqual([[word, 11]]);
+    });
+
+    it('the price for all, on its line: its own figure, its words no larger than it', () => {
+        const el = price({}, { showAll: true });
+        const all = el.querySelector('[data-testid="listing-price-all"]')!;
+        expect(all.textContent!.trim()).toBe('all 5,500 Beans');
+        expect(small(all as HTMLElement).map(([w]) => w)).toEqual(['all ', ' Beans']);
+        for (const [, size] of small(el)) expect(size as number).toBeLessThanOrEqual(13);
+    });
+
+    it('Free is words and no figure', () => {
+        expect(price({ price_c: 0, price_type: 'fixed' }).textContent).toBe('Free');
     });
 });

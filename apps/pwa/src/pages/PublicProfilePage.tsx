@@ -23,7 +23,7 @@ import { MemberSheet, type MemberSheetKind } from '../components/MemberSheet';
 import { ImageLightbox } from '../components/ImageLightbox';
 import { marked, readsOwn, useFeatureMode } from '../lib/features';
 import { LocalCommunityLine } from '../components/LocalCommunityMark';
-import { LOCAL_COMMUNITY_LINES, LOCAL_GUIDE_WORDS, freePriceWords, isLocalGuide } from '@beanpool/core';
+import { LOCAL_COMMUNITY_LINES, LOCAL_GUIDE_WORDS, freePriceWords, isLocalGuide, perItemCard } from '@beanpool/core';
 import { tierWords } from '../lib/trust-tier';
 import { Sentence } from '../components/Sentence';
 import { InvitedByCard } from '../components/InvitedByCard';
@@ -1018,7 +1018,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                                                         <div className="flex items-center gap-1" data-testid="profile-listing-price">
                                                                             {/* Priced at 0 it reads Free, with no Beans mark: core listing-price.ts, as on every card. */}
                                                                             {freePriceWords(p.price_c, p.type) ? <span className="font-black text-sm text-indigo-600 dark:text-indigo-300">{freePriceWords(p.price_c, p.type)}</span> : <>
-                                                                            <BeansAmount amount_c={p.price_c} per={p.priceType} unknown="?" className="font-black text-sm text-indigo-600 dark:text-indigo-300" />
+                                                                            <BeansAmount amount_c={p.price_c} per={p.priceType} words={perItemCard(p)?.price ?? undefined} unknown="?" className="font-black text-sm text-indigo-600 dark:text-indigo-300" />
                                                                             </>}
                                                                         </div>
                                                                     )}

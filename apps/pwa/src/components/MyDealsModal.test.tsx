@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen, fireEvent, createEvent, within } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { MyDealsModal } from './MyDealsModal';
-import type { MarketplaceTransaction } from '../lib/api';
+import type { MarketplacePost, MarketplaceTransaction } from '../lib/api';
 
 describe('MyDealsModal Component & Keyboard Accessibility', () => {
     const mockIdentity = { publicKey: 'user-pubkey-123' };
@@ -566,4 +566,18 @@ describe('History: only a finished deal wears a sign and a colour (sweep W19, 23
             else expect(amount.className).not.toMatch(/text-(red|emerald)/);
         });
     }
+});
+
+describe("My Posts says a listing's price as its card does (#3519 r2)", () => {
+    const ME = 'pubkey-me';
+    it.each([
+        ['a price', { price_c: 1500, priceType: 'fixed' }, '15 Beans'],
+        ['each', { price_c: 30000, priceType: 'each', unitsLeft: 20 }, '300 Beans each'],
+        ['an hour', { price_c: 2000, priceType: 'hourly' }, '20 Beans an hour'],
+        ['free', { price_c: 0, priceType: 'fixed' }, 'Free'],
+    ])('%s: "%s"', (_kind, priced, says) => {
+        const mine = { id: 'p-mine', type: 'offer', title: 'Solar panels', authorPublicKey: ME, authorCallsign: 'Bea', status: 'active', photos: [], createdAt: '2026-10-10T00:00:00Z', category: 'services', description: '', active: true, repeatable: false, ...priced } as unknown as MarketplacePost;
+        render(<MyDealsModal visible identity={{ publicKey: ME }} onClose={vi.fn()} initialTab="active" posts={[mine]} transactions={[]} />);
+        expect(screen.getByTestId('deal-card-p-mine').textContent).toContain(`offer${says}`);
+    });
 });

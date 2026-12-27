@@ -77,8 +77,11 @@ export interface Said { said: string[]; buttons: Array<{ text?: string; onPress?
 const roles: Record<string, string> = { header: 'heading', button: 'button', link: 'link', checkbox: 'checkbox', alert: 'alert', switch: 'switch', radio: 'radio', imagebutton: 'button', list: 'list' };
 const flat = (style: unknown): Record<string, any> => Object.assign({}, ...[style].flat(8).filter((x) => x && typeof x === 'object'));
 
-/** react-native, as plain tags. `said` collects every Alert's words. */
-export function nativeMock(said: Said) {
+/**
+ * react-native, as plain tags. `said` collects every Alert's words. `styles` also writes each host's style on it as `data-style`,
+ * which yoga-dom-layout.ts lays out.
+ */
+export function nativeMock(said: Said, { styles = false }: { styles?: boolean } = {}) {
     const el = (tag: string) => function Host(props: Record<string, any>) {
         const { children, onPress, onValueChange, accessibilityLabel, accessibilityHint, accessibilityRole, testID, placeholder, numberOfLines, adjustsFontSizeToFit, minimumFontScale, onLayout, value, onChangeText, disabled } = props;
         useEffect(() => { onLayout?.({ nativeEvent: { layout: { x: 0, y: 0, width: 280, height: 40 } } }); }, []);
@@ -96,6 +99,8 @@ export function nativeMock(said: Said) {
         if (minimumFontScale !== undefined) attrs['data-min-scale'] = String(minimumFontScale);
         if (props.allowFontScaling === false) attrs['data-noscale'] = 'true';
         const s = flat(typeof props.style === 'function' ? props.style({ pressed: false }) : props.style);
+        if (styles) attrs['data-style'] = JSON.stringify(s);
+        if (styles && props.maxFontSizeMultiplier) attrs['data-max-scale'] = String(props.maxFontSizeMultiplier);
         if (s.flexDirection === 'row') attrs['data-row'] = 'true';
         if (s.flexWrap === 'wrap') attrs['data-wrap'] = 'true';
         if (s.flex !== undefined) attrs['data-flex'] = String(s.flex);

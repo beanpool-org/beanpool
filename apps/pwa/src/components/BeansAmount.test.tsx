@@ -52,6 +52,16 @@ describe('an amount on the web is a number and the word', () => {
         expect(draw({ amount_c }).textContent).toBe(`${formatHundredths(amount_c)} ${word}`);
     });
 
+    it.each([[-100, '−'], [-200, '−'], [100, ''], [200, '']])('Arabic writes one and two Beans without a digit, and the sign stays in front: %i hundredths', (amount_c, sign) => {
+        setLanguage('ar', [JSON.parse(readFileSync(path.resolve(__dirname, '../../../../packages/beanpool-core/words/ar.json'), 'utf8'))]);
+        const plain = draw({ amount_c: Math.abs(amount_c) }).textContent;
+        expect(plain).not.toMatch(/[\d+−]/);
+        cleanup();
+        expect(draw({ amount_c }).textContent).toBe(`${sign}${plain}`);
+        cleanup();
+        expect(draw({ amount_c: Math.abs(amount_c), sign: '+' }).textContent).toBe(`+${plain}`);
+    });
+
     it('where there is no figure: what was handed over, or a dash, and the word', () => {
         expect(draw({ amount_c: undefined, unknown: '?' }).textContent).toBe('? Beans');
         cleanup();

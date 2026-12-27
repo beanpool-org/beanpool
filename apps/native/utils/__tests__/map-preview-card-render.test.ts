@@ -313,7 +313,8 @@ describe.each([['light', false], ['dark', true]] as const)("the map's pin card a
     it('an Offer priced for each one: "300 each" at the first row\'s end, "20 left · or all for 5,500" under the title, nothing past the card or over the ✕', async () => {
         await show(PANELS);
         const card = q('map-preview-open');
-        expect(flatWords(q('listing-price-each'))).toBe('300 Beans each');
+        // One Text, the figure its own and the word a small run inside it, so the words are read whole.
+        expect((q('listing-price-each').textContent ?? '').replace(/\s+/g, ' ')).toBe('300 Beans each');
         expect(flatWords(q('listing-each-line'))).toBe('20 left · or all for 5,500 Beans');
         expect(card.textContent).not.toContain('🫘');
         expect(q('listing-price-each').querySelectorAll('img'), 'the word, no picture and no emoji').toHaveLength(0);

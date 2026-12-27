@@ -29,7 +29,7 @@ vi.mock('../lib/blocklist', () => ({
     onBlocklistUpdated: vi.fn(() => () => {}),
 }));
 
-const listing = {
+const listing: Record<string, unknown> = {
     id: 'p1', type: 'offer', category: 'food', title: 'Pottery lessons on Sundays', description: '', price_c: 2000,
     priceType: 'fixed', authorPublicKey: 'kofi-pubkey', authorCallsign: 'Kofi', active: true, status: 'active',
     createdAt: '2026-10-01T00:00:00.000Z',
@@ -83,6 +83,21 @@ describe('another member\'s listings on their profile', () => {
         expect(await screen.findByText('Pottery lessons on Sundays')).toBeInTheDocument();
         expect(screen.getByTestId('profile-listing-price')).toHaveTextContent('20 Beans');
         expect(screen.queryByTestId('profile-local-line')).toBeNull();
+    });
+});
+
+describe('a listing\'s price on a profile says how it is priced, as its card does (#3519 r2)', () => {
+    const was = { ...listing };
+    beforeEach(() => { beansMode = 'live'; for (const k of Object.keys(listing)) delete listing[k]; Object.assign(listing, was); });
+    it.each([
+        ['each', { price_c: 30000, priceType: 'each', unitsLeft: 20 }, '300 Beans each'],
+        ['an hour', { priceType: 'hourly' }, '20 Beans an hour'],
+        ['free', { price_c: 0 }, 'Free'],
+    ])('%s', async (_kind, over, says) => {
+        Object.assign(listing, over);
+        renderKofi();
+        expect(await screen.findByText('Pottery lessons on Sundays')).toBeInTheDocument();
+        expect(screen.getByTestId('profile-listing-price').textContent).toBe(says);
     });
 });
 

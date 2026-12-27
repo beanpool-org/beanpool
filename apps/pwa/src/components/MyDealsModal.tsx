@@ -14,7 +14,7 @@
 
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { getConversations, type Conversation, type MarketplacePost, type MarketplaceTransaction } from '../lib/api';
-import { billLines, dealsNeedingMe, openDeals, dealStep, dealStateWords, formatDate, formatNumber, itemDealTitle, notSeenOfDeal, notSeenWords, standingHistoryLine, standingLines, standingLoweredHistoryLine, standingPanel, t, word, type WordKey, formatHundredths } from '@beanpool/core';
+import { billLines, dealsNeedingMe, openDeals, dealStep, dealStateWords, formatDate, formatNumber, freePriceWords, itemDealTitle, notSeenOfDeal, notSeenWords, standingHistoryLine, standingLines, standingLoweredHistoryLine, standingPanel, perItemCard, t, word, type WordKey, formatHundredths } from '@beanpool/core';
 import { ListPhoto } from './ListPhoto';
 import { LocalCommunityAction, LocalCommunityStrip, LocalCommunitySheet, type LocalCommunityWays } from './LocalCommunityMark';
 import { StartCommunityScreen } from './StartCommunityScreen';
@@ -59,6 +59,13 @@ const movedNothing = (status: string) => status === 'cancelled' || status === 'r
 /** A deal's amount (whole hundredths) as every figure is written; anything else as it came. */
 function beans(n: unknown): string {
     return typeof n === 'number' ? formatHundredths(n) : n === null || n === undefined ? '' : String(n);
+}
+
+/** A listing's price on My posts, as every card says it: Free at 0, "each" where it is priced for one (the phone's ListingPrice). */
+function PostPrice({ item }: { item: MarketplacePost }) {
+    const free = freePriceWords(item.price_c, item.type);
+    if (free) return <>{free}</>;
+    return <BeansAmount amount_c={item.price_c} per={item.priceType} words={perItemCard(item)?.price ?? undefined} unknown={beans(item.price_c ?? '?')} />;
 }
 
 interface Props extends LocalCommunityWays {
@@ -770,7 +777,7 @@ export function MyDealsModal({
                                                         </div>
                                                         <div className="flex items-center">
                                                             <span className="font-black text-sm text-indigo-500 dark:text-indigo-300">
-                                                                <BeansAmount amount_c={item.price_c} per={item.priceType} unknown={beans(item.price_c ?? '?')} />
+                                                                <PostPrice item={item} />
                                                             </span>
                                                         </div>
                                                     </div>
@@ -829,16 +836,16 @@ export function MyDealsModal({
                                                 </div>
                                             )}
                                             <div className="flex-1 min-w-0 flex flex-col justify-center">
-                                                <div className="flex justify-between items-start gap-2 mb-1">
+                                                <div className="flex flex-wrap justify-between items-start gap-x-2 gap-y-1 mb-1">
                                                     <span className={`text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md shrink-0 whitespace-nowrap ${
                                                         item.type === 'offer' ? 'bg-bp-chip-ok-tint text-bp-chip-ok-ink'
                                                         : 'bg-bp-chip-need-tint text-bp-chip-need-ink'
                                                     }`}>
                                                         {postTypeWords(item.type)}
                                                     </span>
-                                                    <div className="flex items-center shrink-0 whitespace-nowrap ml-auto">
-                                                        <span className="font-black text-sm text-indigo-500 dark:text-indigo-300 whitespace-nowrap shrink-0">
-                                                            <BeansAmount amount_c={item.price_c} per={item.priceType} unknown={beans(item.price_c ?? '?')} />
+                                                    <div className="flex items-center ml-auto">
+                                                        <span className="font-black text-sm text-indigo-500 dark:text-indigo-300">
+                                                            <PostPrice item={item} />
                                                         </span>
                                                     </div>
                                                 </div>

@@ -7,12 +7,14 @@
  *
  * Reply and Edit give the keyboard back (`backToBox`), only if it was up as the menu opened: the box takes the cursor again
  * once the sheet's window has gone, since a box in the main window cannot raise a keyboard while the sheet is over it.
+ * `keepPlaceRef` is up again while that keyboard rises, so the thread stays on the line being answered; it is down once
+ * the keyboard is back, so a later tap on the box shows the newest line, and a send never asks it.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { KeyboardController } from 'react-native-keyboard-controller';
 
-/** Longer than the keyboard takes to go. */
-const KEYBOARD_GONE_MS = 400;
+/** Longer than the keyboard takes to go, or to come back. */
+const KEYBOARD_MOVE_MS = 400;
 /** Longer than the sheet's window takes to go once it is off the screen's tree (its fade is about 300 ms). */
 export const SHEET_GONE_MS = 400;
 
@@ -35,10 +37,10 @@ export function useMessageMenu() {
         // Nothing asked before this menu is its own: a line removed under an open menu leaves that menu's state behind.
         boxAfterSheet.current = null;
         keepPlaceRef.current = true;
-        await Promise.race([KeyboardController.dismiss(), new Promise(r => setTimeout(r, KEYBOARD_GONE_MS))]);
+        await Promise.race([KeyboardController.dismiss(), new Promise(r => setTimeout(r, KEYBOARD_MOVE_MS))]);
         opening.current = false;
         setOpenId(id);
-        timer.current = setTimeout(() => { keepPlaceRef.current = false; }, KEYBOARD_GONE_MS);
+        timer.current = setTimeout(() => { keepPlaceRef.current = false; }, KEYBOARD_MOVE_MS);
     }, []);
     const close = useCallback(() => setOpenId(null), []);
     /** Reply or Edit: `focus` runs after the sheet has gone, if the keyboard was up as its menu opened. */
@@ -51,7 +53,13 @@ export function useMessageMenu() {
         boxAfterSheet.current = null;
         keyboardWasUp.current = false;
         if (!focus) return;
-        const wait = setTimeout(focus, SHEET_GONE_MS);
+        const wait = setTimeout(() => {
+            // The keyboard is about to rise: the thread holds its place through that too.
+            keepPlaceRef.current = true;
+            if (timer.current) clearTimeout(timer.current);
+            timer.current = setTimeout(() => { keepPlaceRef.current = false; }, KEYBOARD_MOVE_MS);
+            focus();
+        }, SHEET_GONE_MS);
         return () => clearTimeout(wait);
     }, [openId]);
 

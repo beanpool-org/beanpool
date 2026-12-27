@@ -490,7 +490,8 @@ export function App() {
     }, []);
     // A member's profile, an enterprise's page, their shop or a tool: each drawn over the tabs, and over Settings (z-[110] to its 100).
     // On md+ the sidebar stays beside it, so its tabs and its cog can be tapped with one open.
-    const pageOver = !!openProfilePubkey || !!openTreasuryPubkey || !!openTool || (openYourShop && !!identity) || !!openShopId;
+    const otherPageOver = !!openTreasuryPubkey || !!openTool || (openYourShop && !!identity) || !!openShopId;
+    const pageOver = !!openProfilePubkey || otherPageOver;
     // Below 768 px an open chat is the whole screen (slice CH3, the phone's own page): no app header, no bottom nav. From
     // 768 px the side bar stays beside it, as beside every page.
     const wideScreen = useWideScreen();
@@ -507,7 +508,9 @@ export function App() {
         setShopFromYourShop(false);
     };
     // Opened from a chat's header and drawn over it: Back closes it first, and the chat is under it (lib/chat-back.ts).
-    useOverChat(pageOver, () => (openProfilePubkey ? setOpenProfilePubkey(null) : closePagesOver()));
+    // A profile is on top of any other page, so the first Back is the profile's, whichever opened last.
+    useOverChat(otherPageOver, () => (openProfilePubkey ? setOpenProfilePubkey(null) : closePagesOver()));
+    useOverChat(!!openProfilePubkey, () => setOpenProfilePubkey(null));
     useOverChat(!!openGroup, () => setOpenGroup(null));
     useOverChat(!!openGroupVotes, () => setOpenGroupVotes(null));
     // The cog's, the sidebar's and the pill's: Settings as the member sees it. Opened, it closes a page over the tabs as a

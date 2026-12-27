@@ -238,12 +238,48 @@ describe("Back closes a chat to the list, and the words typed wait in its box", 
         await show();
         fireEvent.click(screen.getByTestId('group-chat-menu-toggle'));
         expect(screen.getByRole('dialog')).toBeInTheDocument();
+        await settled();
         await back();
         expect(screen.queryByRole('dialog')).toBeNull();
         expect(screen.getByTestId('chat-back')).toBeInTheDocument();
         expect(marked()).toBe(true);
         await back();
         await onTheList('after the second Back');
+    });
+
+    // Chrome's own Back skips an entry whose page put another on with no tap since, so a push from a Back loses the list.
+    it('a Back never puts an entry on, so the next one goes to the list and not out of the app', async () => {
+        await show();
+        await show({ open: GROUP_ID });
+        await show();
+        const start = window.history.length;
+        for (let round = 0; round < 2; round += 1) {
+            fireEvent.click(screen.getByTestId('group-chat-menu-toggle'));
+            await settled();
+            expect(window.history.length, 'the menu is an entry of its own').toBe(start + 1);
+            const push = vi.spyOn(window.history, 'pushState');
+            await back();
+            expect(screen.queryByRole('dialog')).toBeNull();
+            expect(push, 'pushed from the Back').not.toHaveBeenCalled();
+            push.mockRestore();
+            expect(marked(), 'on the chat\'s own entry').toBe(true);
+        }
+        await back();
+        await onTheList('the Back after');
+        expect(marked()).toBe(false);
+    });
+
+    it('a menu closed by its own button takes its entry out: one Back goes to the list', async () => {
+        await show();
+        await show({ open: GROUP_ID });
+        await show();
+        fireEvent.click(screen.getByTestId('group-chat-menu-toggle'));
+        await settled();
+        fireEvent.click(screen.getByLabelText('Close menu'));
+        await settled();
+        expect(screen.queryByRole('dialog')).toBeNull();
+        await back();
+        await onTheList('one Back');
     });
 
     // Mute and Block wrap under Back on a narrow screen: pinned with it, they covered a third of a 320 × 569 chat.

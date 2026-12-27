@@ -127,6 +127,7 @@ vi.mock('../vault', () => ({ vaultSignInCopyKnown: vi.fn(async () => oneWay.vaul
 vi.mock('../../components/LinkSignInSheet', () => ({ LinkSignInSheet: () => null }));
 vi.mock('../../services/pillar-sync', () => ({ getLastSyncTime: async () => Date.now() - 90_000 }));
 
+import { Platform } from 'react-native';
 import { DEFAULT_PRICING_CATALOG, PRICING_CATEGORIES, WAY_BACK_WORDS, pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
 import { LanguageProvider, DrawnInLanguage } from '../../components/LanguageProvider';
 import { LanguagePickerSheet } from '../../components/LanguagePicker';
@@ -241,13 +242,20 @@ describe('the Community Pricing Guide in the pseudo-locale', () => {
         expect(bypassing(host, CATALOG, alerts.said)).toEqual([]);
     });
 
-    it('a row the community seeded before is drawn with the picture the catalog has now (Android 8 boxes the old one)', async () => {
+    it('a picture newer than Android 8: that phone draws the catalog\'s own, a newer phone the one the community sent', async () => {
         const salad = DEFAULT_PRICING_CATALOG.find((i) => i.id === 'fp-007')!;
         globalThis.fetch = vi.fn(async () => ({ ok: true, json: async () => ({ items: [{ ...salad, emoji: '🥬' }] }) })) as unknown as typeof fetch;
-        await renderIn('en', createElement(PricingGuideModal, { isOpen: true, onClose() {} }));
-        expect(host.textContent).toContain(salad.name);
-        expect(host.textContent).toContain(salad.emoji);
-        expect(host.textContent).not.toContain('🥬');
+        const phone = Platform as unknown as { OS: string; Version: unknown };
+        const was = { OS: phone.OS, Version: phone.Version };
+        try {
+            for (const [api, drawn, not] of [[26, salad.emoji, '🥬'], [34, '🥬', salad.emoji]] as const) {
+                Object.assign(phone, { OS: 'android', Version: api });
+                await renderIn('en', createElement(PricingGuideModal, { isOpen: true, onClose() {}, key: api }));
+                expect(host.textContent, `Android API ${api}`).toContain(salad.name);
+                expect(host.textContent, `Android API ${api}`).toContain(drawn);
+                expect(host.textContent, `Android API ${api}`).not.toContain(not);
+            }
+        } finally { Object.assign(phone, was); }
     });
 
     it('the price is said in Beans: the bean is a picture a screen reader skips, and the row has no label of its own here', async () => {

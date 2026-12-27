@@ -40,6 +40,8 @@ import {
 } from '@beanpool/core';
 import { BEANS_SIGN } from '@beanpool/core';
 import { BeansText } from './BeansText';
+import { lacksBeans } from '../utils/beans-words';
+import { thisPhone } from '../utils/glyphs-here';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
 
@@ -113,12 +115,14 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
         return () => { isMounted = false; };
     }, [isOpen]);
 
+    // An older Android's font may lack the picture a community's row carries: it draws the catalog's own instead of a box.
+    const catalogPicture = lacksBeans(thisPhone());
     // The node's items in the member's language (core pricingItemWords: a field sent as core's catalog wrote it, through
     // t(); a community's own words as written): drawn, searched and picked for an Offer in those words. Kept between draws
     // for an older phone's sake; a change of language draws every screen again from scratch (DrawnInLanguage).
     const filteredItems = useMemo(() => {
         const query = searchQuery.trim().toLowerCase();
-        return items.map((item) => ({ ...item, ...pricingItemWords(item) })).filter((item) => {
+        return items.map((item) => ({ ...item, ...pricingItemWords(item, { catalogPicture }) })).filter((item) => {
             const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
             if (!matchesCategory) return false;
 
@@ -129,7 +133,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
                 item.category.toLowerCase().includes(query)
             );
         });
-    }, [items, selectedCategory, searchQuery]);
+    }, [items, selectedCategory, searchQuery, catalogPicture]);
 
     async function handleSubmitReport() {
         if (!reportingItem) return;

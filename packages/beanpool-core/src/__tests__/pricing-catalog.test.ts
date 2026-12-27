@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
+    pricingItemWords,
     filterPriceOutliers,
     aggregateObservedPrice,
     DEFAULT_PRICING_CATALOG,
@@ -54,23 +55,12 @@ describe('Pricing Catalog & Utilities (#206)', () => {
         }
     });
 
-    // A running node keeps the picture it was seeded with, and pricingItemWords only knows one has been replaced if the
-    // catalog says so. Changing a picture: add the old one to RETIRED_PRICING_PICTURES (pricing-catalog.ts), then here.
-    it('keeps the picture each item shipped with, unless the old one is listed as retired', () => {
-        const pinned = [
-            'fp-001=🥚 fp-002=🍞 fp-003=🍯 fp-004=🥕 fp-005=🥑 fp-006=🍓 fp-007=🥗 fp-008=🌿 fp-009=🍄 fp-010=🍅',
-            'fp-011=🌿 fp-012=🍊 fp-013=🍶 fp-014=🌶️ fp-015=🥔 fp-016=🌰 fp-017=🎃 fp-018=🍎 fp-019=🍇 fp-020=🥒',
-            'pm-001=🍲 pm-002=🍕 pm-003=🥧 pm-004=🍰 pm-005=🎂 pm-006=🍱 pm-007=🥘 pm-008=🥟 pm-009=🍞 pm-010=🍪',
-            'pm-011=🥘 pm-012=🍵 th-001=⚙️ th-002=🏠 th-003=🚜 th-004=🚿 th-005=🌲 th-006=🌾 th-007=🏗️ th-008=🛒',
-            'th-009=🔧 th-010=💦 ls-001=👶 ls-002=🌿 ls-003=✨ ls-004=🔥 ls-005=🏡 ls-006=🌱 ls-007=💧 ls-008=📦',
-            'ls-009=🍂 st-001=🚰 st-002=⚡ st-003=🔨 st-004=🚲 st-005=🔪 st-006=👨‍🏭 st-007=⛓️ st-008=🎨 td-001=📱',
-            'td-002=💻 td-003=📡 td-004=🖨️ td-005=🌐 td-006=📻 tv-001=🚙 tv-002=🚚 tv-003=🚚 tv-004=🚲 tv-005=🐴',
-            'hs-001=🛏️ hs-002=🏕️ hs-003=🏚️ hs-004=🔨 hs-005=🐎 ea-001=🎸 ea-002=🎹 ea-003=📐 ea-004=🌱 ea-005=✂️',
-            'ea-006=🎨 hg-001=🍳 hg-002=☕ hg-003=🍯 hg-004=💺 hg-005=👕 rm-002=🌳 kb-001=🚼 kb-002=👕 kb-003=🚂',
-            'kb-004=🚲 ap-001=🐔 ap-002=🌾 ap-003=🐕 ap-004=🐝 pg-001=🌱 pg-002=🌳 pg-003=🐛 pg-004=💧 rm-004=🍄',
-            'rm-001=🔥 rm-003=🔥 ec-001=🎪 ec-002=🍽️ ec-003=📽️',
-        ].join(' ');
-        expect(DEFAULT_PRICING_CATALOG.map((i) => `${i.id}=${i.emoji}`).join(' ')).toBe(pinned);
+    it('a picture is shown as sent; for a phone with an older font, an item under the catalog\'s name takes the catalog\'s', () => {
+        const salad = DEFAULT_PRICING_CATALOG.find((i) => i.id === 'fp-007')!;
+        expect(pricingItemWords({ ...salad, emoji: '🥬' }).emoji).toBe('🥬');
+        expect(pricingItemWords({ ...salad, emoji: '🥬' }, { catalogPicture: true }).emoji).toBe(salad.emoji);
+        expect(pricingItemWords({ ...salad, name: 'Salad from the school garden', emoji: '🥒' }, { catalogPicture: true }).emoji).toBe('🥒');
+        expect(pricingItemWords({ ...salad, id: 'constructor', emoji: '🥒' }, { catalogPicture: true }).emoji).toBe('🥒');
     });
 
     it('filters out joke prices and unrealistic outliers (>5x baseline)', () => {

@@ -76,18 +76,6 @@ describe('the pricing guide in the pseudo-locale', () => {
         expect(picked).toHaveBeenCalledWith(expect.objectContaining({ id: 'ea-005', name: xx(sewing.name), description: xx(sewing.description) }), sewing.priceBeans);
     });
 
-    // A node seeds its guide once: one already running still sends the picture the catalog had before (the phone's Android 8
-    // boxes it), and both apps draw today's through core pricingItemWords.
-    it('a row the community seeded before is drawn with the picture the catalog has now', async () => {
-        const sewing = DEFAULT_PRICING_CATALOG.find(i => i.id === 'ea-005')!;
-        vi.mocked(getPricingGuideApi).mockResolvedValue({ items: [{ ...sewing, emoji: '🧵' }], config: { showSeasonality: true } } as unknown as Awaited<ReturnType<typeof getPricingGuideApi>>);
-        await showIn('en');
-        await draw(<PricingGuideModal isOpen onClose={() => {}} />);
-        expect(await screen.findByText(sewing.name)).toBeInTheDocument();
-        expect(screen.getByText(sewing.emoji)).toBeInTheDocument();
-        expect(screen.queryByText('🧵')).toBeNull();
-    });
-
     it('read-only rows, no match, and loading', async () => {
         await showIn('xx');
         await draw(<PricingGuideModal isOpen onClose={() => {}} />);

@@ -117,7 +117,7 @@ const WAYS_OUT: [string, () => Promise<void>][] = [
         await tap(screen.getByText('Advanced / Subsystem'));
         expect(screen.queryByTestId('delete-account')).toBeNull();
         expect(screen.getByRole('dialog')).toHaveTextContent('Deleting…');
-        await tap(screen.getAllByRole('button', { name: /Back/ })[0]);
+        await tap(screen.getByRole('button', { name: '← Back to Settings' }));
         expect(screen.getByTestId('delete-account')).toBeInTheDocument();
     }],
     ['another tab', async () => {

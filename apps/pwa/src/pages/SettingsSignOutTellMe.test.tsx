@@ -12,6 +12,7 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SettingsPage } from './SettingsPage';
+import { resetDeleteRunForTest } from '../lib/delete-run';
 import * as api from '../lib/api';
 import { wipeIdentity, type BeanPoolIdentity } from '../lib/identity';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
@@ -29,7 +30,7 @@ vi.mock('../lib/api', async () => {
         getNodeStats: vi.fn(async () => null),
         getCommunityHealth: vi.fn(async () => ({})),
         getSignInRecovery: vi.fn(async () => null),
-        purgeAccountApi: vi.fn(async () => ({ ok: true, message: 'Account purged' })),
+        purgeAccountApi: vi.fn(async () => ({ kind: 'deleted' })),
         getHome: vi.fn(),
         sendSignedAt: vi.fn(async () => {}),
         signedFetchAt: vi.fn(async () => new Response('{}', { status: 200 })),
@@ -38,7 +39,8 @@ vi.mock('../lib/api', async () => {
 });
 vi.mock('../lib/identity', async () => {
     const actual = await vi.importActual('../lib/identity');
-    return { ...actual, wipeIdentity: vi.fn(async () => {}), loadIdentity: vi.fn(async () => null) };
+    // The delete asks whose account the store holds before it goes (lib/delete-here.ts accountHere): Kim's.
+    return { ...actual, wipeIdentity: vi.fn(async () => 'same'), loadIdentity: vi.fn(async () => null), loadIdentityStrict: vi.fn(async () => ({ publicKey: 'me-pk' })) };
 });
 
 const WORDS = ['abandon', 'ability', 'able', 'about', 'above', 'absent', 'absorb', 'abstract', 'absurd', 'abuse', 'access', 'accident'];
@@ -84,7 +86,7 @@ function openSettings() {
 async function openDelete() {
     openSettings();
     fireEvent.click(await screen.findByRole('button', { name: /Delete my account/ }));
-    fireEvent.change(screen.getByLabelText(/Type callsign Kim or DELETE/), { target: { value: 'DELETE' } });
+    fireEvent.change(screen.getByLabelText('Type your name, Kim, to delete your account'), { target: { value: 'DELETE' } });
 }
 
 const deletesTo = (origin: string) => vi.mocked(api.sendSignedAt).mock.calls.filter(c => c[0] === 'DELETE' && c[1] === origin);
@@ -111,11 +113,12 @@ beforeEach(() => {
     vi.mocked(api.sendSignedAt).mockReset();
     vi.mocked(api.sendSignedAt).mockImplementation(async (method, origin) => { order.push(`${method} ${new URL(origin).hostname.split('.')[0]}`); });
     vi.mocked(wipeIdentity).mockReset();
-    vi.mocked(wipeIdentity).mockImplementation(async () => { order.push('wipe key'); });
+    vi.mocked(wipeIdentity).mockImplementation(async () => { order.push('wipe key'); return 'same'; });
     tellMeKept();
 });
 afterEach(() => {
-    // The reload the page schedules after a sign-out or a delete never runs here.
+    // The reload the page schedules after a sign-out or a delete never runs here, so the page's end is said.
+    resetDeleteRunForTest();
     vi.clearAllTimers();
     vi.useRealTimers();
     vi.unstubAllGlobals();
@@ -137,8 +140,8 @@ describe("every path that takes the key from this browser lets go of Home's Tell
     it('Permanently Delete Account at the last community this browser serves', async () => {
         pageNode();
         await openDelete();
-        await waitFor(() => expect(screen.getByTestId('delete-key-plan')).toHaveTextContent('Your key and 12 words leave this browser'));
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Purge Account/ })); });
+        await waitFor(() => expect(screen.getByTestId('delete-stays')).toHaveTextContent('This is your only community in this browser, so the app signs out too.'));
+        await act(async () => { fireEvent.click(screen.getByTestId('delete-button')); });
         await waitFor(() => expect(wipeIdentity).toHaveBeenCalledTimes(1));
         expect(api.purgeAccountApi).toHaveBeenCalledTimes(1);
         expectRiversideLetGo();
@@ -148,8 +151,8 @@ describe("every path that takes the key from this browser lets go of Home's Tell
         localStorage.setItem('bp_node_url', POINTED);
         pageNode();
         await openDelete();
-        await screen.findByText(/Your key and 12 words stay in this browser/);
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Purge Account/ })); });
+        await screen.findByText(/^You stay signed in on this browser for /);
+        await act(async () => { fireEvent.click(screen.getByTestId('delete-button')); });
         await waitFor(() => expect(localStorage.getItem('bp_node_url')).toBeNull());
         expect(wipeIdentity).not.toHaveBeenCalled();
         expect(deletesTo(RIVERSIDE)).toEqual([]);

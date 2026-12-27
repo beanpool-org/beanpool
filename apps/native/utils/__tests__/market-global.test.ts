@@ -19,7 +19,7 @@ import {
     marketShowsBeans, marketSearchDistanceParams, nearestFirst, marketFeedSections, sortsByDistance,
     nearbyCircle, newestWithinLine, distancesFrom, marketStream,
     NO_BEANS_TERMS, NO_BEANS_EDIT_NOTE,
-    postFormPrice_c, postFormPriceType, postFormPriceMissing, postFormPriceInvalid, postFormSubmitLabel, type PostFormState,
+    postFormPrice_c, postFormPriceType, postFormPriceMissing, postFormPriceInvalid, postFormButton, type PostFormState,
 } from '../market-global';
 import { readNodeProfile, nodeProfileIsFresh, NODE_PROFILE_FRESH_MS, type NodeProfile } from '../node-profile';
 import { START_COMMUNITY_COPY, RUN_A_NODE_URL, communityDetailsText, canCopyDetails, runANodeUrl, runANodeLabel } from '../start-community';
@@ -28,6 +28,8 @@ import { WANTS_TO_JOIN_HELP } from '../knock-inbox';
 
 const GLOBAL = readNodeProfile({ profile: 'global', features: { beans: false, escrow: false, distanceSearch: true } })!;
 import { marketMoreRows } from '../market-filters';
+
+const postFormSubmitLabel = (s: PostFormState, features: Parameters<typeof postFormButton>[1]) => postFormButton(s, features).label;
 
 const LOCAL = readNodeProfile({ profile: 'local', features: { beans: true, escrow: true, distanceSearch: false } })!;
 const OLD = readNodeProfile({})!;
@@ -76,11 +78,12 @@ describe('the map’s Offer/Need form where there are no Beans (map.tsx)', () =>
         invalid: (f: string) => !(f in AMOUNTS),
         // No "List an Offer first to post Needs" (D1, 5 Dec 2026): the node decides a Need, and its refusal is the gift's sheet.
         label: (s: PostFormState) => s.posting ? 'Posting...'
-            : (!s.category) ? '📂 Select a category'
-            : (!s.hasLocation) ? '📍 Set a location'
-            : (s.photoCount < 1) ? '📷 Add a photo'
-            : (s.priceText === '') ? '💰 Set a price'
-            : (!s.title.trim() || !s.description.trim()) ? '✏️ Fill required fields'
+            : (!s.title.trim()) ? 'Add a title'
+            : (!s.category) ? 'Pick a category'
+            : (!s.description.trim()) ? 'Add a description'
+            : (s.photoCount < 1) ? 'Add a photo'
+            : (!s.hasLocation) ? 'Say where'
+            : (s.priceText === '') ? 'Set a price'
             : `Post ${s.postType === 'offer' ? 'Offer' : 'Need'}`,
     };
     const fields = ['', '0', '12', '12.5', ' 7 ', ' ', 'abc', '-3', '1e3'];
@@ -129,7 +132,7 @@ describe('the map’s Offer/Need form where there are no Beans (map.tsx)', () =>
             expect(postFormPrice_c('0.01', features)).toBe(1);
             expect(postFormPrice_c('12.345', features)).toBe(0);
             expect(postFormPriceInvalid('12.345', features)).toBe(true);
-            expect(postFormSubmitLabel(ready, features)).toBe('💰 Set a price');
+            expect(postFormSubmitLabel(ready, features)).toBe('Set a price');
             for (const f of fields) {
                 expect(postFormPrice_c(f, features)).toBe(today.price_c(f));
                 expect(postFormPriceMissing(f, features)).toBe(today.missing(f));
@@ -391,8 +394,8 @@ describe('the screens draw Beans only behind that rule (source check)', () => {
         expect(src).toContain("if (postFormPriceInvalid(postCredits, nodeFeatures)) errors.add('credits');");
         expect(src).toContain('price_c: postFormPrice_c(postCredits, nodeFeatures),');
         expect(src).toContain('price_type: postFormPriceType(postPriceType, nodeFeatures),');
-        expect(src).toContain('const submitLabel = postFormSubmitLabel(');
-        expect(src).toContain('postFormPriceMissing(postCredits, nodeFeatures)');
+        expect(src).toContain('const button = postFormButton({');
+        expect(src).toContain('priceText: postCredits,');
         expect(src).not.toContain("postCredits === ''");
         expect(src).not.toContain('Set a price');
         expect(src).not.toContain('Number(postCredits)');

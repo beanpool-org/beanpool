@@ -32,8 +32,8 @@ export function MarketMoreSheet(props: MarketMoreSheetProps) {
     const styles = useStyles(makeStyles);
     const { colors } = useTheme();
     const insets = useSafeAreaInsets();
-    // The guide is a window too. iOS refuses one asked for while this one is still closing, and never asks again (as the
-    // post chooser's Poll and Event, components/NewPostTypeSheet.tsx), so there it waits for this sheet's `onDismiss`.
+    // The guide is a window too. iOS refuses one asked for while this one is still closing, and never asks again
+    // (utils/screen-presented.ts), so there it waits for this sheet's `onDismiss`.
     const guide = useAfterDismiss<null>(() => props.onPricingGuide());
     const openGuide = () => {
         if (Platform.OS === 'ios') guide.hold(null);

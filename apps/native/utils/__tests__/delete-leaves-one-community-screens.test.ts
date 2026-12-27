@@ -1,5 +1,5 @@
 /**
- * Settings' Permanently Delete Account and the not-recognised screen's delete follow utils/delete-here.ts: the node
+ * Settings' Delete my account and the not-recognised screen's delete follow utils/delete-here.ts: the node
  * deletes the account at this community, and the key leaves the phone only at the member's last community (Marty,
  * 2026-09-29). The behaviour itself is in delete-leaves-one-community.test.ts.
  *
@@ -21,55 +21,56 @@ function slice(s: string, start: string, end: string): string {
     return s.slice(from, to);
 }
 
-describe('Settings: Permanently Delete Account follows the plan', () => {
+describe('Settings: Delete my account follows the plan', () => {
     const settings = () => source('(tabs)/settings.tsx');
-    const purge = () => slice(settings(), 'async function handleNodePurge() {', '\n    }\n');
+    const asks = () => slice(settings(), 'async function handleDeleteAccount() {', '\n    }\n');
+    const shows = () => slice(settings(), 'function showDeleteOutcome(plan: DeletePlan, outcome: DeleteOutcome) {', '\n    }\n');
+    const finishes = () => slice(settings(), 'async function finishDeleteAtLast(plan: DeletePlan, choice: VaultCopyChoice) {', '\n    }\n');
 
-    it('deletes through deleteAccountHere with the plan the member confirmed, and wipes nothing itself', () => {
-        const body = purge();
+    it('deletes through deleteAccountHere with the plan the page showed, after the lock, and wipes nothing itself', () => {
+        const body = asks();
         expect(body).toContain('const plan = deletePlan;');
-        expect(body).toContain('if (!plan) return;');
-        expect(body).toContain('await deleteAccountHere(identity, plan);');
-        expect(body).not.toContain('signOutOfThisPhone(');
-        expect(body).not.toContain('purgeAccountOnNode(');
-        // The phone's lock before the confirmation, as before.
-        expect(body.indexOf("await authenticateUser(t('Confirm authentication to permanently purge your account from the node.'))"))
-            .toBeLessThan(body.indexOf('Alert.alert(\n            t("Permanent Node Purge")'));
+        expect(body).toContain('if (!identity || !plan || !typedToDelete(purgeConfirm, [nodeCallsign, identity.callsign])) return;');
+        for (const whole of [body, shows(), finishes()]) {
+            expect(whole).not.toContain('signOutOfThisPhone(');
+            expect(whole).not.toContain('purgeAccountOnNode(');
+        }
+        // The lock is the last question: straight to the delete, with no pop-up between.
+        const lock = body.indexOf('await authenticateUser(');
+        const deletes = body.indexOf('showDeleteOutcome(plan, await deleteAccountHere(identity, plan));');
+        expect(lock).toBeGreaterThan(-1);
+        expect(deletes).toBeGreaterThan(lock);
+        expect(body).not.toContain('Alert.alert(');
     });
 
     it('the key goes from the screen only when the phone was wiped; leaving one community keeps it', () => {
-        const body = purge();
+        const body = shows();
         const wiped = slice(body, "case 'wiped':", 'return;');
         expect(wiped).toContain('setIdentity(null);');
-        expect(body.split('setIdentity(null)').length - 1).toBe(1);
+        for (const whole of [body, asks(), finishes()]) expect(whole.split('setIdentity(null)').length - 1).toBe(whole === body ? 1 : 0);
         const left = slice(body, "case 'left':", 'return;');
         expect(left).toContain("router.replace('/welcome');");
         const failed = slice(body, "case 'not-deleted':", 'return;');
-        expect(failed).toContain('deleteFailedWords(');
+        expect(failed).toContain("notDoneWords('phone', plan.hereName,");
     });
 
     it('a vault copy not removed: the member is told and chooses, and only their answer wipes the phone', () => {
-        const body = purge();
-        const stays = slice(body, "case 'vault-copy-stays':", 'return;');
+        const stays = slice(shows(), "case 'vault-copy-stays':", 'return;');
         expect(stays).toContain('vaultCopyStaysWords(plan.hereName, outcome)');
-        expect(stays).toContain(`{ text: t("Try Again"), onPress: () => { void finishPurgeAtLast('try-again'); } }`);
-        expect(stays).toContain(`{ text: t("Delete Anyway"), style: "destructive", onPress: () => { void finishPurgeAtLast('delete-anyway'); } }`);
+        expect(stays).toContain(`{ text: t("Try Again"), onPress: () => { void finishDeleteAtLast(plan, 'try-again'); } }`);
+        expect(stays).toContain(`{ text: t("Delete Anyway"), style: "destructive", onPress: () => { void finishDeleteAtLast(plan, 'delete-anyway'); } }`);
         // No third way out: closing it without an answer would leave a deleted account's key on the phone unexplained.
         expect(stays).toContain('{ cancelable: false }');
         expect(stays).not.toContain('setIdentity(null)');
-        // The answer goes through delete-here.ts, and its outcome is shown as the purge's is (a second failure asks again).
-        const finish = slice(body, 'async function finishPurgeAtLast(choice: VaultCopyChoice) {', '\n        }\n');
-        expect(finish).toContain('const outcome = await finishLastDelete(identity, choice);\n                showPurgeOutcome(outcome);');
-        expect(body).toContain('const outcome = await deleteAccountHere(identity, plan);\n                            showPurgeOutcome(outcome);');
+        // The answer goes through delete-here.ts, and its outcome is shown as the delete's is (a second failure asks again).
+        expect(finishes()).toContain('showDeleteOutcome(plan, await finishLastDelete(identity, choice));');
     });
 
-    it('the confirmation says what stays, and the button waits for the other communities\' answers', () => {
+    it("the page says what stays, and the button waits for the other communities' answers", () => {
         const s = settings();
-        // Its sentences are delete-here.ts's, built again in the member's language (settings-lines.test.ts holds the English).
-        expect(purge()).toContain('keepsKeyWords(plan, words)');
-        expect(purge()).toContain('lastCommunityWords(plan, words, hasVault())');
-        expect(s).toContain('const purgeBlocked = advancedLoading || !isPurgeInputValid || !deletePlan;');
-        expect(s).toContain('disabled={purgeBlocked}');
+        // The page itself, drawn over every plan: settings-words-render.test.ts.
+        const page = code(fs.readFileSync(path.resolve(__dirname, '../../components/settings/DeleteAccountPage.tsx'), 'utf-8'));
+        expect(page).toContain('disabled={busy || !plan || !typedToDelete(typed, names)}');
         // The plan is asked as the member opens the delete (the Delete my account row; the closed page's way in opens it the
         // same way, closed-account-reaches-delete.test.ts). Nothing else opens the page.
         const open = slice(s, 'const openDelete = () => {', '\n    };');

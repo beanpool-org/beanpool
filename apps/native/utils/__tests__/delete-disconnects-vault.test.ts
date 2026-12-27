@@ -42,10 +42,11 @@ vi.mock('../../services/pillar-sync', () => ({ resetSyncFingerprints: vi.fn() })
 import { VAULT_COMMUNITY_PROVIDER, type SealedShare } from '@beanpool/core';
 import { clearDB } from '../db';
 import {
-    deleteAccountHere, finishLastDelete, lastCommunityLine, planDelete, vaultCopyStaysLine, type DeleteOutcome,
+    deleteAccountHere, finishLastDelete, planDelete, vaultCopyGoesLine, vaultCopyStaysLine, type DeleteOutcome,
 } from '../delete-here';
 import { draftIdentity, importIdentity, loadIdentity, type BeanPoolIdentity } from '../identity';
 import { SAVED_NODES_STORE_KEY, vaultCopyKnownStoreKey } from '../storage-keys';
+import { hasVault } from '../vault';
 import { FakeVault, OTHER_KEY, VAULT, noVault, useVault, type SentRequest } from './fake-vault';
 import { boundSignatureValid } from './server-signature-check';
 
@@ -327,19 +328,20 @@ describe("Delete account at Kim's last community, in a build with BeanPool's key
     // confirmation said only "from a sign-in you linked". What the phone knows (vault.ts noteVaultCopy: '1' a sign-in's copy,
     // 'c' the admins' half only, nothing stored) decides which copy it names first; each says the admins' half goes.
     for (const [knows, stored, ending] of [
-        ["a sign-in's copy", '1', " If BeanPool's key vault keeps a locked copy of your key, from a sign-in you linked, it is removed first, and so is any half kept for your community's admins."],
-        ["only the admins' half", 'c', " If BeanPool's key vault keeps half of a locked copy of your key for your community's admins, or a copy from a sign-in you linked, it is removed first."],
-        ['nothing yet', null, " If BeanPool's key vault keeps half of a locked copy of your key for your community's admins, or a copy from a sign-in you linked, it is removed first."],
+        ["a sign-in's copy", '1', "If BeanPool's key vault keeps a locked copy of your key, from a sign-in you linked, it is removed first, and so is any half kept for your community's admins."],
+        ["only the admins' half", 'c', "If BeanPool's key vault keeps half of a locked copy of your key for your community's admins, or a copy from a sign-in you linked, it is removed first."],
+        ['nothing yet', null, "If BeanPool's key vault keeps half of a locked copy of your key for your community's admins, or a copy from a sign-in you linked, it is removed first."],
     ] as const) {
-        it(`the confirmation says every vault copy goes first, the admins' half too (the phone knows ${knows})`, async () => {
+        it(`the page says every vault copy goes first, the admins' half too (the phone knows ${knows})`, async () => {
             const net = network('stranger');
             await kimsPhone(net);
             if (stored) mem.async.set(vaultCopyKnownStoreKey(kim.publicKey), stored);
             else mem.async.delete(vaultCopyKnownStoreKey(kim.publicKey));
             const plan = await planDelete(kim.publicKey);
             expect(plan.kind).toBe('last');
-            const line = lastCommunityLine(plan as Extract<typeof plan, { kind: 'last' }>, true);
-            expect(line.endsWith(ending)).toBe(true);
+            // What the delete page draws at the last community in a build with the vault (components/settings/DeleteAccountPage.tsx).
+            const line = vaultCopyGoesLine(!!(plan as Extract<typeof plan, { kind: 'last' }>).vaultSignIn);
+            expect(line).toBe(ending);
             expect(line).toMatch(/half kept for your community's admins|half of a locked copy of your key for your community's admins/);
         });
     }
@@ -367,7 +369,8 @@ describe('a delete that leaves the key on the phone, or a build without a vault,
         expect(await deleteAccountHere(kim, await planDelete(kim.publicKey))).toEqual({ kind: 'wiped' });
 
         expect(net.sent.filter((s) => s.origin === VAULT)).toEqual([]);
-        expect(lastCommunityLine({ kind: 'last', here: MULLUM, hereName: 'Mullum' }, true)).not.toContain('key vault');
+        // And the page has no line about it: it draws one only where hasVault() (settings-words-render.test.ts).
+        expect(hasVault()).toBe(false);
     });
 });
 

@@ -159,12 +159,12 @@ vi.mock('../db', () => ({
 vi.mock('../blocklist', () => ({ getBlockedUsers: async () => [], getBlockedPeople: async () => [], unblockUser: async () => {}, clearBlocklist: async () => {}, BLOCKLIST_UPDATED_EVENT: 'blocklist_updated' }));
 vi.mock('../crypto', () => ({ buildSignedHeaders: async () => ({}) }));
 vi.mock('../node-post', async (importOriginal) => {
-    const { PURGE_NO_ANSWER, PURGE_TIMEOUT_MS } = await importOriginal<typeof import('../node-post')>();
+    const { PURGE_TIMEOUT_MS } = await importOriginal<typeof import('../node-post')>();
     return {
         signedPost: async () => new Response(JSON.stringify({ keepers: [], enrolledSso: [], threshold: 1, recoverable: false, total: 0 }), { status: 200 }),
         anchorUrl: async () => store.map.get('beanpool_anchor_url') ?? null,
-        purgeAccountOnNode: async () => { throw new Error(PURGE_NO_ANSWER); },
-        PURGE_NO_ANSWER, PURGE_TIMEOUT_MS,
+        purgeAccountOnNode: async () => ({ kind: 'no-answer' }),
+        PURGE_TIMEOUT_MS,
     };
 });
 vi.mock('../membership-probe', () => ({ fetchMembership: async () => ({ ok: true, json: async () => ({ isMember: true }) }) }));

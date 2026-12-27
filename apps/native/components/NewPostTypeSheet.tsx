@@ -1,109 +1,87 @@
 /**
- * The chooser behind every + in the app: Offer / Need / Community Poll / Event, and 📖 Local knowledge where Learn is live
+ * Step one of New Post (app/new-listing.tsx): Offer / Need / Community Poll / Event, and 📖 Local knowledge where Learn is live
  * (slice K4: its choice opens Learn's form, a screen of its own, app/learn/new.tsx).
  *
- * Extracted from the Market tab, where it was inline — which is how the map's + came to open an
- * Offer/Need-only sheet while the Market tab offered four types. One component, one list
- * (`NEW_POST_TYPES`), so the two entry points cannot drift apart again.
+ * Every + in the app opens that one screen, which draws this as its own content (components/ScreenSheet.tsx), not as a second
+ * window: there is no hand-over from a window to a screen to go wrong on a slow phone (A29 of the 23 Dec sweep).
+ *
+ * All the choices and Cancel show at once, also at 320 dp with 1.3x text (A12). Where they would not, the lines under the names
+ * give way, a step at a time: first Poll, Event and Local knowledge's, then Offer's and Need's. A line is shown whole or not at
+ * all, and a screen reader hears it either way.
  *
  * A phone with no account, looking around (slice S12, utils/look-around.ts), has nothing to post with: the sheet says so
  * and offers **Join to post**, the door, where the key is made.
  */
 
-import React from 'react';
-import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import React, { useEffect, useRef, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { t } from '@beanpool/core';
 import { useStyles, type ThemeContextType } from '../app/ThemeContext';
-import { composeOptionA11yLabel, composeOptions, composeTargetFor, type ComposePostType } from '../utils/compose-options';
-import { useAfterDismiss } from '../utils/screen-presented';
+import { composeOptionA11yLabel, composeOptions, type ComposePostType } from '../utils/compose-options';
 import { useIdentity } from '../app/IdentityContext';
 import { openLookDoor } from '../utils/look-door';
 import { useLearnMode } from '../utils/use-learn-mode';
-import { SHEET_FOOTER_GAP, SHEET_TOP_GAP } from '../utils/bottom-sheet-layout';
+import { ScreenSheet } from './ScreenSheet';
 
-interface NewPostTypeSheetProps {
-    visible: boolean;
-    /** The chooser is closing. `choosing` is true when a choice is behind the close (onSelect follows), so a screen that leaves when its chooser is cancelled can tell the two apart. */
-    onClose: (choosing?: boolean) => void;
-    /**
-     * A choice. The chooser has been asked to close first. A Poll or Event is a Modal of its own, and on iOS a Modal cannot
-     * open while another is still closing (UIKit drops it; React Native never retries): so there that choice arrives once the
-     * chooser has gone (its `onDismiss`, or after AFTER_DISMISS_FALLBACK_MS if that never comes). Everywhere else, and for an
-     * Offer or a Need (a view in the screen, whose alerts open in a window of their own), it arrives at once.
-     */
-    onSelect: (type: ComposePostType) => void;
-    /** The Modal has actually been shown. On iOS a Modal asked for mid-presentation is refused and this never fires (utils/screen-presented.ts). */
-    onShow?: () => void;
-}
-
-export function NewPostTypeSheet({ visible, onClose, onSelect, onShow }: NewPostTypeSheetProps) {
+export function NewPostChooser({ onPick, onClose }: {
+    onPick: (type: ComposePostType) => void;
+    /** Cancel, a tap outside, Back, or Join to post: nothing was chosen. */
+    onClose: () => void;
+}) {
     const styles = useStyles(makeStyles);
     const { identity } = useIdentity();
-    const afterClose = useAfterDismiss<ComposePostType>((type) => onSelect(type));
-    const pick = (type: ComposePostType) => {
-        onClose(true);
-        if (Platform.OS === 'ios' && composeTargetFor(type) !== 'offer-need-form') afterClose.hold(type);
-        else onSelect(type);
+    /** How many steps of lines have given way: 0 none, 1 those of the other kinds, 2 Offer's and Need's too. */
+    const [trim, setTrim] = useState(0);
+    const room = useRef(0);
+    const needs = useRef(0);
+    const frame = useRef<number | null>(null);
+    const stop = () => { if (frame.current !== null) cancelAnimationFrame(frame.current); };
+    // The room and what it must hold are told by separate events, in either order, and the room shrinks with the list: they
+    // are compared a frame on, when both are of the same drawing, so a line never gives way that didn't have to.
+    const fit = () => {
+        stop();
+        frame.current = requestAnimationFrame(() => {
+            if (room.current > 0 && needs.current > room.current + 1) setTrim((n) => Math.min(2, n + 1));
+        });
     };
+    useEffect(() => stop, []);
 
     return (
-        <Modal
-            visible={visible}
-            transparent
-            animationType="fade"
-            onRequestClose={() => onClose()}
-            onShow={onShow}
-            onDismiss={afterClose.release}
-        >
-            <ChooserFrame onClose={() => onClose()}>
-                <Text style={styles.actionSheetTitle}>{t('Create New Post')}</Text>
-                <Text style={styles.actionSheetSubtitle}>{identity ? t('What would you like to share with the village?') : t("You're looking around as a visitor. Nothing is saved until you join.")}</Text>
-                <ScrollView style={styles.actionSheetChoices} bounces={false} testID="new-post-type-choices">
-                    {!identity && (
-                        <Pressable
-                            style={styles.joinToPost}
-                            accessibilityRole="button"
-                            onPress={() => {
-                                onClose();
-                                openLookDoor();
-                            }}
-                            testID="new-post-join"
-                        >
-                            <Text style={styles.joinToPostText}>{t('Join to post')}</Text>
-                        </Pressable>
-                    )}
-                    {identity && <ChoiceRows pick={pick} />}
-                </ScrollView>
+        <ScreenSheet onClose={onClose} closeLabel={t('Close create post sheet')} testID="new-post-type-sheet">
+            <Text style={styles.actionSheetTitle} accessibilityRole="header">{t('New Post')}</Text>
+            {!identity && <Text style={styles.actionSheetSubtitle}>{t("You're looking around as a visitor. Nothing is saved until you join.")}</Text>}
+            <ScrollView
+                style={styles.actionSheetChoices}
+                bounces={false}
+                testID="new-post-type-choices"
+                onLayout={(e) => { room.current = e.nativeEvent.layout.height; fit(); }}
+                onContentSizeChange={(_w, h) => { needs.current = h; fit(); }}
+            >
+                {!identity && (
+                    <Pressable
+                        style={styles.joinToPost}
+                        accessibilityRole="button"
+                        onPress={() => {
+                            onClose();
+                            openLookDoor();
+                        }}
+                        testID="new-post-join"
+                    >
+                        <Text style={styles.joinToPostText}>{t('Join to post')}</Text>
+                    </Pressable>
+                )}
+                {identity && <ChoiceRows pick={onPick} trim={trim} />}
+            </ScrollView>
 
-                <Pressable
-                    style={styles.actionSheetCancel}
-                    accessibilityRole="button"
-                    accessibilityLabel={t('Cancel')}
-                    onPress={() => onClose()}
-                >
-                    <Text style={styles.actionSheetCancelText}>{t('Cancel')}</Text>
-                </Pressable>
-            </ChooserFrame>
-        </Modal>
-    );
-}
-
-/**
- * The backdrop and the sheet on it. The Modal is drawn edge to edge, so the sheet keeps below the status bar and Cancel above
- * the navigation bar (or the home indicator), and the choices between them scroll (actionSheetChoices). At 320 dp and 130%
- * text the five choices made the sheet taller than the screen, and its title and question went up under the status bar
- * (phone walk, 6 Dec 2026, Android 8). Drawn only while the chooser is up, so a screen that merely holds it reads no insets.
- */
-function ChooserFrame({ onClose, children }: { onClose: () => void; children: React.ReactNode }) {
-    const styles = useStyles(makeStyles);
-    const insets = useSafeAreaInsets();
-    return (
-        <Pressable style={[styles.actionSheetBackdrop, { paddingTop: insets.top + SHEET_TOP_GAP }]} accessibilityRole="button" accessibilityLabel={t('Close create post sheet')} onPress={onClose}>
-            <Pressable style={[styles.actionSheetContainer, { paddingBottom: Math.max(36, insets.bottom + SHEET_FOOTER_GAP) }]} onPress={(e) => e.stopPropagation()} testID="new-post-type-sheet">
-                {children}
+            <Pressable
+                style={styles.actionSheetCancel}
+                accessibilityRole="button"
+                accessibilityLabel={t('Cancel')}
+                onPress={onClose}
+            >
+                <Text style={styles.actionSheetCancelText}>{t('Cancel')}</Text>
             </Pressable>
-        </Pressable>
+        </ScreenSheet>
     );
 }
 
@@ -111,10 +89,11 @@ function ChooserFrame({ onClose, children }: { onClose: () => void; children: Re
  * The choices, in their order: the four kinds, and 📖 Local knowledge after them where Learn is live here (slice K4). Drawn
  * inside the sheet, so the community's switches are read only while it is open, never by a screen that merely holds it.
  */
-function ChoiceRows({ pick }: { pick: (type: ComposePostType) => void }) {
+function ChoiceRows({ pick, trim }: { pick: (type: ComposePostType) => void; trim: number }) {
     // Its own read of the style table (not one handed down), so the contrast check can follow every colour here.
     const styles = useStyles(makeStyles);
     const options = composeOptions({ learn: useLearnMode() === 'live' });
+    const lineShown = (id: ComposePostType) => trim === 0 || (trim === 1 && (id === 'offer' || id === 'need'));
     return (
         <>
             {options.map((option, i) => (
@@ -128,7 +107,7 @@ function ChoiceRows({ pick }: { pick: (type: ComposePostType) => void }) {
                     <Text style={styles.actionSheetEmoji}>{option.emoji}</Text>
                     <View style={{ flex: 1 }}>
                         <Text style={styles.actionSheetOptionTitle}>{t(option.title)}</Text>
-                        <Text style={styles.actionSheetOptionDesc}>{t(option.description)}</Text>
+                        {lineShown(option.id) && <Text style={styles.actionSheetOptionDesc}>{t(option.description)}</Text>}
                     </View>
                 </Pressable>
             ))}
@@ -137,20 +116,7 @@ function ChoiceRows({ pick }: { pick: (type: ComposePostType) => void }) {
 }
 
 const makeStyles = ({ colors }: ThemeContextType) => StyleSheet.create({
-    actionSheetBackdrop: {
-        flex: 1,
-        backgroundColor: 'rgba(0, 0, 0, 0.5)',
-        justifyContent: 'flex-end',
-    },
-    actionSheetContainer: {
-        backgroundColor: colors.surface.card,
-        borderTopLeftRadius: 20,
-        borderTopRightRadius: 20,
-        padding: 20,
-        // Never taller than the backdrop leaves it: the choices give way and scroll.
-        flexShrink: 1,
-    },
-    /** The choices take what is left between the question and Cancel, and scroll when the text is large. */
+    /** The choices take what is left between the heading and Cancel; they scroll only when even the names don't fit. */
     actionSheetChoices: {
         flexGrow: 0,
         flexShrink: 1,
@@ -164,18 +130,19 @@ const makeStyles = ({ colors }: ThemeContextType) => StyleSheet.create({
     actionSheetSubtitle: {
         fontSize: 13,
         color: colors.text.secondary,
-        marginBottom: 16,
+        marginBottom: 8,
     },
     actionSheetOption: {
         flexDirection: 'row',
         alignItems: 'center',
-        paddingVertical: 14,
+        minHeight: 48,
+        paddingVertical: 8,
         borderBottomWidth: 1,
         borderBottomColor: colors.border.default,
         gap: 14,
     },
     actionSheetEmoji: {
-        fontSize: 26,
+        fontSize: 24,
     },
     actionSheetOptionTitle: {
         fontSize: 16,
@@ -203,7 +170,7 @@ const makeStyles = ({ colors }: ThemeContextType) => StyleSheet.create({
         textAlign: 'center',
     },
     actionSheetCancel: {
-        marginTop: 16,
+        marginTop: 12,
         minHeight: 48,
         backgroundColor: colors.surface.subtle,
         borderRadius: 12,

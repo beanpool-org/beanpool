@@ -12,29 +12,35 @@ describe('posting an Offer or Need from the map', () => {
     });
 
     it('in a local community (Beans on) the price is still required', () => {
-        expect(offerNeedSubmit({ ...filled, priceMarked: false })).toEqual({ disabled: true, label: '✏️ Fill required fields' });
+        expect(offerNeedSubmit({ ...filled, priceMarked: false })).toEqual({ disabled: true, label: 'Set a price' });
         expect(offerNeedSubmit({ ...filled, priceMarked: false, credits: '0' })).toEqual({ disabled: false, label: 'Post Offer' });
     });
 
     // P6 (23 Dec sweep): the web form started on General and never asked; the phone starts with none and asks first.
-    it('a category is picked first, as on the phone: none picked keeps Post shut and says so before anything else', () => {
-        expect(offerNeedSubmit({ ...filled, category: '' })).toEqual({ disabled: true, label: '📂 Select a category' });
-        expect(offerNeedSubmit({ ...filled, category: '', hasLocation: false, photoCount: 0, title: '' }).label).toBe('📂 Select a category');
-        expect(offerNeedSubmit({ ...filled, type: 'need', category: '' })).toEqual({ disabled: true, label: '📂 Select a category' });
-        expect(offerNeedSubmit({ ...filled, category: '', posting: true }).label).toBe('Posting...');
+    it('the button names the first thing still missing, from the top of the form down (core postButton, the phone\'s too)', () => {
+        const none = { ...filled, title: ' ', category: '', description: '', photoCount: 0, hasLocation: false, priceMarked: false };
+        expect(offerNeedSubmit(none)).toEqual({ disabled: true, label: 'Add a title' });
+        expect(offerNeedSubmit({ ...none, title: 'Bread' }).label).toBe('Pick a category');
+        expect(offerNeedSubmit({ ...none, title: 'Bread', posting: true }).label).toBe('Posting...');
+    });
+
+    // P6 (23 Dec sweep): the web form started on General and never asked; the phone starts with none and asks.
+    it('none picked keeps Post shut', () => {
+        expect(offerNeedSubmit({ ...filled, category: '' })).toEqual({ disabled: true, label: 'Pick a category' });
+        expect(offerNeedSubmit({ ...filled, type: 'need', category: '' })).toEqual({ disabled: true, label: 'Pick a category' });
     });
 
     it('title, description, location and a photo are still required everywhere', () => {
         expect(offerNeedSubmit({ ...filled, title: ' ' }).disabled).toBe(true);
-        expect(offerNeedSubmit({ ...filled, description: '' }).label).toBe('✏️ Fill required fields');
-        expect(offerNeedSubmit({ ...filled, hasLocation: false }).label).toBe('📍 Map location required');
-        expect(offerNeedSubmit({ ...filled, photoCount: 0 })).toEqual({ disabled: true, label: '📷 Add a photo' });
+        expect(offerNeedSubmit({ ...filled, description: '' }).label).toBe('Add a description');
+        expect(offerNeedSubmit({ ...filled, hasLocation: false }).label).toBe('Say where');
+        expect(offerNeedSubmit({ ...filled, photoCount: 0 })).toEqual({ disabled: true, label: 'Add a photo' });
     });
 
-    it('every Need carries at least one photo; Submit stays disabled with "📷 Add a photo" until one is picked', () => {
+    it('every Need carries at least one photo; Submit stays disabled with "Add a photo" until one is picked', () => {
         const need: OfferNeedForm = { ...filled, type: 'need', photoCount: 0 };
-        expect(offerNeedSubmit(need)).toEqual({ disabled: true, label: '📷 Add a photo' });
-        expect(offerNeedSubmit({ ...need, photoRequired: true })).toEqual({ disabled: true, label: '📷 Add a photo' });
+        expect(offerNeedSubmit(need)).toEqual({ disabled: true, label: 'Add a photo' });
+        expect(offerNeedSubmit({ ...need, photoRequired: true })).toEqual({ disabled: true, label: 'Add a photo' });
         expect(offerNeedSubmit({ ...need, photoCount: 1 })).toEqual({ disabled: false, label: 'Post Need' });
     });
 
@@ -49,9 +55,9 @@ describe('the button in the member\'s language', () => {
     it('in Portuguese where the catalog has the label, in the pseudo-locale bracketed, in English as before', async () => {
         const { setLanguage } = await import('@beanpool/core');
         try {
-            setLanguage('pt', [{ 'Post Offer': 'Publicar Oferta', '📍 Map location required': '📍 Falta a localização no mapa' }]);
+            setLanguage('pt', [{ 'Post Offer': 'Publicar Oferta', 'Say where': 'Diz onde' }]);
             expect(offerNeedSubmit(filled).label).toBe('Publicar Oferta');
-            expect(offerNeedSubmit({ ...filled, hasLocation: false }).label).toBe('📍 Falta a localização no mapa');
+            expect(offerNeedSubmit({ ...filled, hasLocation: false }).label).toBe('Diz onde');
             setLanguage('xx');
             for (const f of [filled, { ...filled, type: 'need' as const }, { ...filled, posting: true }, { ...filled, photoCount: 0 }, { ...filled, title: '' }]) {
                 expect(offerNeedSubmit(f).label).toMatch(/^\[.*\]$/);

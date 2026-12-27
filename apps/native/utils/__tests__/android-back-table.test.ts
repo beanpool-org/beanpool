@@ -198,6 +198,15 @@ describe("Android's Back on a page inside a screen (A2)", () => {
         expect(page).not.toMatch(/setMode\('menu'\)/);
     });
 
+    // The delete page (AS3) keeps itself open under the 12 words and Account Protection, as the sheet does.
+    it.each(['seed', 'protection'] as const)('the delete page → %s → Back is the delete page again, then the list', (mode) => {
+        expect(settingsBacks({ mode, signOutStep: 'delete' })).toEqual(['delete', 'menu', 'navigator']);
+        expect(settingsBack({ mode, signOutStep: 'delete' })).toEqual({ mode: 'delete', signOutStep: 'delete' });
+        expect(settingsBacks({ mode: 'delete', signOutStep: 'delete' })).toEqual(['menu', 'navigator']);
+        const from = SETTINGS.indexOf('const openDelete = () => {');
+        expect(SETTINGS.slice(from, SETTINGS.indexOf('\n    };', from))).toContain("setSignOutStep('delete');");
+    });
+
     it('the list closes the sheet: the next page opened from it goes back to the list', () => {
         expect(settingsBack({ mode: 'signOut', signOutStep: 'sheet' })).toEqual({ mode: 'menu', signOutStep: 'closed' });
         expect(SETTINGS).toMatch(/onClose=\{\(\) => \{ setMode\('menu'\); setSignOutStep\('closed'\); \}\}/);
@@ -206,12 +215,14 @@ describe("Android's Back on a page inside a screen (A2)", () => {
 
     // The profile card is above every page, so any page can be reached with the sheet still up (deciding review of #3499): every
     // page × every step. The sheet lasts only where it is drawn and on the two pages it opens; from any other, the list.
-    it.each(ALL_MODES.flatMap((mode) => (['closed', 'sheet', 'question'] as SignOutStep[]).map((step) => ({ mode, step }))))(
-        'the sheet at $step, then the page $mode: it is kept only where the sheet leads',
+    it.each(ALL_MODES.flatMap((mode) => (['closed', 'sheet', 'question', 'delete'] as SignOutStep[]).map((step) => ({ mode, step }))))(
+        'the way out at $step, then the page $mode: it is kept only where it leads',
         ({ mode, step }) => {
             const under = signOutStepOn(mode, step);
-            expect(under).toBe(['signOut', 'seed', 'protection'].includes(mode) ? step : 'closed');
-            if (!['signOut', 'seed', 'protection'].includes(mode)) {
+            // The sheet has a page of its own (signOut), and so has the delete; the two pages they open are the same.
+            const leads = [step === 'delete' ? 'delete' : 'signOut', 'seed', 'protection'];
+            expect(under).toBe(leads.includes(mode) ? step : 'closed');
+            if (!leads.includes(mode)) {
                 expect(settingsBacks({ mode, signOutStep: under })).toEqual(mode === 'menu' ? ['navigator'] : ['menu', 'navigator']);
             }
             // The list always ends it: no page opened from the list goes back to a sheet.
@@ -409,13 +420,19 @@ describe("Android's Back on a sheet (A3): every phone <Modal> has onRequestClose
         'components/MyDealsSheet.tsx',
         'components/CategoryPickerSheet.tsx',
         'components/ReviewModal.tsx',
-        'app/new-listing.tsx',
         'app/(tabs)/settings.tsx',
         'components/CreateGroupModal.tsx',
     ])('%s: each of its Modals answers Back', (rel) => {
         const here = ALL_MODALS.filter((m) => m.where.startsWith(`${rel}:`));
         expect(here.length).toBeGreaterThan(0);
         expect(here.filter((m) => m.problem)).toEqual([]);
+    });
+
+    // New Post's chooser and category tiles are sheets drawn in the screen, not Modals (components/ScreenSheet.tsx): Back
+    // reaches them through the screen's own listener. map-words-render.test.ts presses it ("New Post: one screen, two steps").
+    it('New Post\'s own sheets answer Back through useInScreenBack', () => {
+        expect(read('components/ScreenSheet.tsx')).toContain('useInScreenBack(onClose);');
+        expect(ALL_MODALS.filter((m) => m.where.startsWith('app/new-listing.tsx:'))).toEqual([]);
     });
 
     it('none anywhere in the phone app ignores Back', () => {

@@ -31,16 +31,19 @@ Your account and every community you saved are removed from this phone. So are t
 
 ## Deleting your account
 
-- Tap **Delete my account**.
-- The app checks the other communities on this phone and says what stays. Wait for it.
-- Type **DELETE** or your name and tap **Permanently Purge Account**.
-- Pass your phone's lock screen check, then tap **Permanently Purge** to confirm.
+- Tap **Delete my account**. One screen says what goes, and what stays on this phone.
+- The app checks the other communities on this phone first. Wait for it.
+- Type your name, as the screen shows it, or type **DELETE**.
+- Tap **Delete my account**, then pass your phone's lock screen check. Nothing else is asked after that.
 
-In the web app, type **DELETE** or your name and tap **Purge Account**. There is no lock screen step.
+The web app has the same screen. It has no lock screen to ask, so it deletes when you tap **Delete my account**.
+
+The screen also has two gentler ways out: **Sign out instead**, and **Holiday Mode**.
 
 This cannot be undone, even with your 12 words.
 
-- You cannot delete while you have a deal under way. Finish or cancel it first.
+- You cannot delete while you have a deal under way, or a request waiting for an answer. Finish or cancel it first.
+- You cannot delete while a payment between communities is still going through. Try again when it has finished.
 - If you hold beans, they go to the Commons.
 - If you are below zero, the Commons covers the debt.
 - If an admin had confirmed you and you owe Beans, the admins' names list keeps a note of what you owed for 3 years, and nobody can be confirmed against that entry until it is settled. See "What the admins can see".
@@ -81,6 +84,7 @@ Your community's server deletes all of the above at once, apart from a message s
 - If the vault does not confirm it, the app says so, and your key stays on the phone for now. Tap **Try Again**, or **Delete Anyway**: your key leaves the phone and the vault copy stays, locked to your sign-in account. To remove it later, you need your key back, with your 12 words or that sign-in account, and a community that has you: in **Account Protection**, open **Where your account can be brought back from** and tap **Remove** next to it.
 - To take BeanPool off the phone altogether, use **Sign out of this phone**.
 - If the community refuses the delete, or does not answer within 20 seconds, nothing on the phone changes. The app says so, and you can try again.
+- If no clear answer came, the app can't tell whether your account there was deleted, and says **No clear answer**. Try again: if it was deleted, that finishes it on the phone.
 
 The web app keeps your key in the browser for each community's web address, and deleting removes it for that address only. The phone app and other communities' web addresses keep their own copy. If you pointed the web app at another community under **Advanced / Subsystem**, and the community whose web address it is still has you, the key stays and the web app goes back to that community. If the phone app put a copy of your key in BeanPool's key vault, deleting in the web app does not remove it: remove it in the phone app first: in **Account Protection**, open **Where your account can be brought back from** and tap **Remove** next to it.
 

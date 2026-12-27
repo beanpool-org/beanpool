@@ -18,24 +18,25 @@ In a community with Beans you need a name and a profile photo. Where there are n
 ## Posting
 
 - Tap **+ ADD POST** on the Market tab or the Map. On a small phone the Market's button is a round **+**.
-- Choose **Offer** (something you'll give or do for others) or **Need** (something you're looking for). The line under each choice says the same. The form opens on the Map.
+- Choose **Offer** (something you'll give or do for others) or **Need** (something you're looking for). The line under each choice says the same. On the phone, Android's Back button takes you from the form back to these choices.
 - **Title:** a few words, up to 50 characters on the phone. "Sourdough loaf", "Lift to town on Fridays".
-- **Category:** pick the closest one.
+- **Category:** pick the closest one. On the phone, the categories are tiles.
 - **Description:** what, when, where, anything people should know.
 - **Photos:** at least one, up to five. Tap **Camera**, **Gallery** (which opens on **Albums**), or **Browse files** (to choose from any folder on the device). Every Offer and Need needs at least one photo.
 - **Location:** tap **My location**, or **Drop a pin** and tap the map, then **Confirm Pin**. Every member of your community can see the pin, so drop it near you rather than on your front door if you prefer. See "Where your pin goes".
 - **Price:** a number of beans. Tap the unit button to choose **Total**, **/ Hr**, **/ Dy**, **/ Wk** or **/ Mo**. Tap **FREE** to give it away. A listing priced at 0 reads **Free** wherever its price is shown, with no Beans sign, and a Need at 0 reads **Free help wanted** on its own page. A post priced above 0 **/ Wk** or **/ Mo** makes a standing deal when someone takes it up: each week or month is paid when it starts. A free post, or a thing you lend with a weekly fee, does not. See "Standing deals". On an Offer of several of the same thing, choose **Each**: you set a price for one, say how many you have, and can add a price for all of them. See "Selling more than one".
 - Tap **Post Offer** or **Post Need**.
 
-Until everything needed is filled in, the button tells you what is missing, like **Add a photo** or **Set a price**.
+Until everything needed is filled in, the button names the first thing still missing, from the top of the form down: **Add a title**, **Pick a category**, **Add a description**, **Add a photo**, **Say where**, **Set a price**. On the phone, tapping it takes you there.
 
 In the web app the steps are a little different:
 
 - Tap the **+** button on the Map (named **New Post**), or **+ ADD POST** on the Market. On a small window the Market's is a round **+**, and Home has it too.
+- The form opens on the Map.
 - To place your pin, tap **My location**, or tap **Drop a pin** and then tap the map. There is no **Confirm Pin**.
 - The price is a number box and a unit list (**Total**, **/ Hr**, **/ Dy**, **/ Wk**, **/ Mo**). There is no **FREE** button: type 0 to give it away.
 - The title has no 50-character limit.
-- The button says **Map location required** or **Fill required fields** while something is missing. It also stays grey until you have added at least one photo.
+- The button names what is missing in the same words as on the phone. It stays grey, and does nothing when tapped, until everything is filled in.
 - The form keeps no draft.
 
 ## On the global community

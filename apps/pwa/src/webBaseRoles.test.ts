@@ -98,6 +98,22 @@ describe("the web's base variables are the library's roles, in every look", () =
         }
     });
 
+    it('the Message requests dot has no words, so it takes the danger ink: 3:1 on its circle and its ring in every look', async () => {
+        const dot = /data-testid="message-requests-dot" style=\{\{([\s\S]*?)\}\}/.exec(read('pages/MessagesPage.tsx'))?.[1] ?? '';
+        expect(dot).toContain("background: 'var(--bp-ink-danger)', border: '1.5px solid var(--bg-card)'");
+        for (const set of BRAND_SETS) {
+            const vars = await variables(set);
+            for (const ground of ['--bg-hover', '--bg-card']) {
+                expect(contrastRatio(resolve(vars, '--bp-ink-danger'), resolve(vars, ground)), `${set} on ${ground}`).toBeGreaterThanOrEqual(3);
+            }
+        }
+        // Can fail: the fill made for white words nearly disappears on the circle in Classic and Dark.
+        for (const set of ['dark', 'night'] as const) {
+            const vars = await variables(set);
+            expect(contrastRatio(resolve(vars, '--bp-danger-fill'), resolve(vars, '--bg-hover')), set).toBeLessThan(3);
+        }
+    });
+
     it('the sync chip and its note take the state inks, with no hex of their own', () => {
         const chip = read('components/SyncChip.tsx');
         const config = chip.slice(chip.indexOf('const STATUS_CONFIG'), chip.indexOf('export function SyncChip'));
@@ -120,6 +136,7 @@ describe("the web's base variables are the library's roles, in every look", () =
 
     it("the side menu's title takes the page's ink in Light", () => {
         expect(read('App.tsx')).toMatch(/text-rainbow brand-on-page">\{t\('BeanPool'\)\}/);
+        expect(read('pages/GuestLobby.tsx')).toMatch(/text-rainbow brand-on-page">\{t\('BeanPool'\)\}/);
         expect(CSS).toMatch(/:root:not\(\.dark-theme\) \.brand-on-page \{\s*color: var\(--text-primary\);/);
     });
 });

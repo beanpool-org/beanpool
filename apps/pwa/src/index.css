@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+/* A textarea is a scroll box, so as an item of a flex column it may be squeezed below its rows: in a sheet with a height
+ * cap the note box lost its height on a phone and the typed words were cut (walk of 27 Dec, row I). It keeps its rows and
+ * the sheet scrolls instead. A textarea that shares a row says so (flex-1), and that wins over this. */
+textarea {
+    flex-shrink: 0;
+}
+
 /*
  * Inter, served by the node itself from public/fonts (the SIL Open Font License is public/fonts/OFL.txt). The same
  * files and character ranges Google Fonts served, so text looks as it did, but no visitor's address goes to Google, the

@@ -3,7 +3,7 @@ slug: gifts
 title: Inviare un dono
 summary: Invia fagioli a qualcuno, senza alcuno scambio.
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: 9927e17d9a57c539
+source-hash: f68d4ba1248f428b
 ---
 
 ## Prima di poterlo fare
@@ -11,7 +11,7 @@ source-hash: 9927e17d9a57c539
 - Devi aver completato uno scambio nel mercato, per quanto piccolo.
 - Puoi donare solo fagioli in tuo possesso. Un dono non può mai portarti sotto lo zero.
 
-Fino ad allora il pulsante indica cosa manca, come **richiede 1 scambio completato** o **richiede saldo positivo**.
+Fino ad allora **Invia fagioli** resta spento, e una riga sotto dice perché: **Potrai inviare fagioli dopo il tuo primo scambio nel Mercato.** o **Puoi inviare solo i fagioli che hai. Ora non ne hai.**
 
 Il tuo badge di fiducia non ha importanza.
 
@@ -20,8 +20,8 @@ Il tuo badge di fiducia non ha importanza.
 - Tocca **Mastro**, poi **Portafoglio**, quindi **Invia fagioli**.
 - Tocca **Seleziona destinatario...**, cerca il suo nome e toccalo.
 - Digita l'**Importo**. Aggiungi una **Nota** se lo desideri, come "Grazie per i pomodori".
-- Controlla **Il destinatario riceve**. I doni non hanno commissioni, quindi riceverà l'intero importo.
-- Tocca **Conferma trasferimento**. Sul telefono vedrai **Inviato!**; nell'app web il modulo si chiude e il dono compare nelle tue transazioni.
+- Controlla quanto riceve, indicato sotto la nota. I doni non hanno commissioni, quindi riceverà l'intero importo.
+- Tocca **Invia** (il pulsante dice quanti fagioli). Sul telefono vedrai **Inviato!**; nell'app web il modulo si chiude e il dono compare nelle tue transazioni.
 
 Un dono non può essere revocato. Controlla il nome prima di inviare.
 

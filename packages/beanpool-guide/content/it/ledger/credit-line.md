@@ -3,7 +3,7 @@ slug: credit-line
 title: Linea di credito
 summary: Quanto puoi andare sotto zero e come aumenta questa disponibilità.
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: aff4b0e294266e83
+source-hash: a5f90f2afc41fcef
 ---
 
 ## Che cos'è
@@ -12,24 +12,24 @@ La tua linea di credito ti consente di spendere più fagioli di quanti ne hai e 
 
 ## Dove vederla
 
-Nel **Mastro**, in alto, una scheda mostra a che punto sei. Due frasi danno i totali, ad esempio "Devi 50 fagioli" e "Puoi spendere ancora 450 della tua linea di credito da 500."
-
-Sotto c'è una barra, colorata come un arcobaleno:
+Nel **Mastro**, in alto, una scheda mostra **Il tuo saldo** come una barra dai colori dell'arcobaleno. Sta sopra entrambe le schede:
 
 - il punto è dove si trova ora il tuo saldo;
 - **0**, al centro, è **in pari**: hai dato tanto quanto hai ricevuto;
 - l'estremità sinistra è **il tuo limite**: il punto più basso che il tuo saldo può toccare;
-- **+200** è dove **inizia la commissione mensile**: se hai più di 200 fagioli, sulla parte oltre inizia una piccola commissione mensile (vedi "Tassa di circolazione");
+- **+200** è dove **inizia la quota**: se hai più di 200 fagioli, sulla parte oltre inizia una piccola commissione mensile (vedi "Tassa di circolazione");
 - la sottile striscia sotto la metà sinistra mostra di cosa è fatta la tua linea di credito: un blocco pieno è credito che hai guadagnato scambiando, un blocco con il solo contorno è credito per cui qualcuno garantisce per te;
 - una parte a strisce è chiusa per ora: la aprono le tue Offerte attive.
 
-Una riga sotto la barra elenca le parti, e sempre l'intera linea, ad esempio "Linea di credito 500: ■ Guadagnati scambiando finora 0 · □ @Jane ha garantito 500". Prima di avere una linea di credito, la metà sinistra è a strisce e riporta **ancora nessuna linea di credito**.
+Prima di avere una linea di credito, la metà sinistra è a strisce e riporta **ancora niente credito**.
+
+In **Portafoglio**, sotto le schede, due frasi danno i totali, ad esempio "Devi 50 fagioli" e "Puoi spendere ancora 450 della tua linea di credito da 500." Sotto, e dopo l'eventuale nota, una riga nomina le parti, e sempre l'intera linea, ad esempio "Linea di credito 500: ■ Guadagnati scambiando finora 0 · □ @Jane ha garantito 500".
 
 Tocca la scheda, sul telefono o sul web, per aprire **I tuoi fagioli e la tua linea di credito**, che spiega ogni parte.
 
 ## Come si apre
 
-Parte da zero. Si apre quando completi il tuo primo scambio nel mercato, per quanto piccolo, o quando un garante garantisce per te sull'invito che ti ha portato qui o sul tuo profilo. Fino ad allora la scheda riporta **ancora nessuna linea di credito**. Puoi comunque scambiare con i fagioli che hai.
+Parte da zero. Si apre quando completi il tuo primo scambio nel mercato, per quanto piccolo, o quando un garante garantisce per te sull'invito che ti ha portato qui o sul tuo profilo. Fino ad allora la scheda riporta **ancora niente credito**. Puoi comunque scambiare con i fagioli che hai.
 
 ## Chi può vederla
 
@@ -48,7 +48,7 @@ Quanto della tua linea di credito puoi usare dipende dalle tue Offerte.
 - La tua prima Offerta apre tutto ciò per cui gli altri garantiscono per te (una garanzia, un dono di linea di credito, la soglia nota), e resta aperto: rimuovere quell'Offerta in seguito non lo chiude. Vedi "Credito che ti hanno dato".
 - Ciò che hai guadagnato scambiando si apre con le tue Offerte attive, a gradini: 1 Offerta attiva ne apre i primi 200, 2 ne aprono 500, 3 ne aprono 1.000, 4 ne aprono 1.500 e 5 ne aprono 2.000. Senza Offerte attive, non se ne apre nulla.
 
-La scheda dice cosa è aperto. Ad esempio: "Puoi spendere ancora 380: con 1 Offerta attiva si aprono 500 della tua linea di credito da 900.", e sotto "400 sono chiusi per ora. Un'altra Offerta attiva apre 800 della tua linea da 900, e 3 Offerte attive aprono tutto." Prima della tua prima Offerta dice, ad esempio, "I tuoi 100 fagioli da Marty ti aspettano. Condividi una cosa che potresti offrire, e potrai usarli." oppure "La tua linea di credito da 500 è inattiva. Pubblica un'Offerta e si apre tutta."
+**Portafoglio** dice cosa è aperto. Ad esempio: "Puoi spendere ancora 380: con 1 Offerta attiva si aprono 500 della tua linea di credito da 900.", e sotto "400 sono chiusi per ora. Un'altra Offerta attiva apre 800 della tua linea da 900, e 3 Offerte attive aprono tutto." Prima della tua prima Offerta dice, ad esempio, "I tuoi 100 fagioli da Marty ti aspettano. Condividi una cosa che potresti offrire, e potrai usarli." oppure "La tua linea di credito da 500 è inattiva. Pubblica un'Offerta e si apre tutta."
 
 ## In una comunità con identità note
 
@@ -68,7 +68,7 @@ In alcune comunità qualsiasi membro può invitare persone, quindi gli amministr
 Gli amministratori della tua comunità possono congelare la linea di credito di un membro: per intero o, in una comunità con identità note, la parte che deriva dall'essere un membro confermato.
 
 - Se la congelano per intero, o se la parte confermata è tutta la linea che hai, il Mastro riporta **La tua linea di credito è congelata**: finché dura non puoi spendere a debito, ma puoi comunque vendere e ricevere fagioli, e spendere ciò che hai sopra lo zero. Se eri a debito quando l'hanno congelata, il Mastro indica anche di quanti fagioli sei a debito: vendere o ricevere fagioli ti fa risalire, e una volta sopra lo zero puoi spendere ciò che hai.
-- Se congelano la parte confermata e hai anche credito da una garanzia, da un dono di linea di credito, dagli scambi o da un contributo, la barra resta, con una nota sotto che dice che la parte confermata è congelata e il resto funziona come prima. Se sei sotto ciò che resta, il Mastro riporta anche **Spesa in pausa** (sotto).
+- Se congelano la parte confermata e hai anche credito da una garanzia, da un dono di linea di credito, dagli scambi o da un contributo, la barra resta, con una nota in **Portafoglio** che dice che la parte confermata è congelata e il resto funziona come prima. Se sei sotto ciò che resta, il Mastro riporta anche **Spesa in pausa** (sotto).
 
 Finché la tua linea di credito è congelata, un garante non può garantire per te, e l'app glielo dice.
 

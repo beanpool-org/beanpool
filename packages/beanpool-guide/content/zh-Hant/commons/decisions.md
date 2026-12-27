@@ -3,7 +3,7 @@ slug: decisions
 title: 參與決策投票
 summary: 尋找進行中的決策、投票、更改你的投票並查看投票結果。
 related: proposing-a-decision, rules, polls, commons-fund, the-top-bar, beans-and-the-global-community
-source-hash: 14515121c418382d
+source-hash: 452e31ef4dab0c7b
 ---
 
 ## 哪裡查看
@@ -59,4 +59,4 @@ source-hash: 14515121c418382d
 
 ## 更多資訊
 
-在手機上，點擊公共板塊標題旁邊的 **ⓘ**，即可了解公共板塊的豆子與投票機制。在網頁版應用程式中，開啟**帳本**，點擊**錢包**，然後點擊**公共資金池 ⓘ**。
+在手機上，點擊公共板塊標題旁邊的 **ⓘ**，即可了解公共板塊的豆子與投票機制。在網頁版應用程式中，開啟**帳本**，點擊**錢包**，然後點擊**公共板塊 ⓘ**。

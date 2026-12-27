@@ -3,7 +3,7 @@ slug: credit-line
 title: Iyong credit line
 summary: Kung gaano kababa sa zero ang puwede mong abutin, at paano ito lumalago.
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: aff4b0e294266e83
+source-hash: a5f90f2afc41fcef
 ---
 
 ## Ano ito
@@ -12,24 +12,24 @@ Hinahayaan ka ng iyong credit line na gumastos ng higit pang munggo kaysa sa may
 
 ## Saan ito makikita
 
-Sa **Talaan**, sa itaas, may card na nagpapakita kung nasaan ka. Dalawang pangungusap ang nagbibigay ng kabuuan, halimbawa "May utang kang 50 munggo" at "Makakagastos ka pa ng 450 sa iyong 500 na credit line."
-
-Sa ilalim ng mga ito ay may bar na may kulay ng bahaghari:
+Sa **Talaan**, sa itaas, may card na nagpapakita ng **Balanse mo** bilang bar na may kulay ng bahaghari. Nasa itaas ito ng dalawang tab:
 
 - ang tuldok ay kung nasaan ang iyong balanse ngayon;
 - ang **0**, sa gitna, ay **patas**: nagbigay ka ng kasing dami ng natanggap mo;
 - ang kaliwang dulo ay **iyong limitasyon**: ang pinakamababang maaabot ng balanse mo;
-- ang **+200** ay kung saan **simula ng buwanang bayad**: kapag humawak ka ng higit sa 200 munggo, may maliit na buwanang bayad na magsisimula sa bahaging lampas dito (tingnan ang "Ang circulation fee");
+- ang **+200** ay kung saan **simula ng bayad**: kapag humawak ka ng higit sa 200 munggo, may maliit na buwanang bayad na magsisimula sa bahaging lampas dito (tingnan ang "Ang circulation fee");
 - ang manipis na strip sa ilalim ng kaliwang kalahati ay kung ano ang bumubuo sa iyong credit line: ang solid na bloke ay credit na kinita mo sa pakikipagkalakalan, ang bloke na may balangkas lang ay credit na may sumasagot para sa iyo;
 - ang may guhit na bahagi ay sarado muna: binubuksan ito ng mga live mong Alok.
 
-Isang linya sa ilalim ng bar ang nagpapangalan ng mga bahagi, at laging ang buong line, halimbawa "Credit line 500: ■ Kinita sa kalakalan 0 sa ngayon · □ Nagpatunay si @Jane ng 500". Bago ka magkaroon ng credit line, may guhit ang kaliwang kalahati at sinasabi nitong **wala pang credit line**.
+Bago ka magkaroon ng credit line, may guhit ang kaliwang kalahati at sinasabi nitong **wala pang credit**.
+
+Sa **Wallet**, sa ilalim ng mga tab, dalawang pangungusap ang nagbibigay ng mga kabuuan, halimbawa "May utang kang 50 munggo" at "Makakagastos ka pa ng 450 sa iyong 500 na credit line." Sa ilalim nito, at ng anumang tala, may isang linyang nagpapangalan sa mga bahagi, at palaging ang buong linya, halimbawa "Credit line 500: ■ Kinita sa kalakalan 0 sa ngayon · □ Nagpatunay si @Jane ng 500".
 
 I-tap ang card, sa telepono o sa web, para sa **Iyong munggo at iyong credit line**, na nagpapaliwanag sa bawat bahagi.
 
 ## Paano ito nagbubukas
 
-Nagsisimula ito sa zero. Nagbubukas ito kapag nakumpleto mo ang iyong unang kalakalan sa merkado, gaano man ito kaliit, o kapag nagpatunay para sa iyo ang isang tagapagpatunay sa imbitasyong nagdala sa iyo o sa iyong profile. Hanggang sa panahong iyon sinasabi ng card na **wala pang credit line**. Maaari ka pa ring makipagkalakalan gamit ang mga munggo na hawak mo.
+Nagsisimula ito sa zero. Nagbubukas ito kapag nakumpleto mo ang iyong unang kalakalan sa merkado, gaano man ito kaliit, o kapag nagpatunay para sa iyo ang isang tagapagpatunay sa imbitasyong nagdala sa iyo o sa iyong profile. Hanggang sa panahong iyon sinasabi ng card na **wala pang credit**. Maaari ka pa ring makipagkalakalan gamit ang mga munggo na hawak mo.
 
 ## Sino ang makakakita nito
 
@@ -48,7 +48,7 @@ Nakadepende sa iyong Mga Alok kung gaano karami sa iyong credit line ang magagam
 - Binubuksan ng iyong unang Alok ang lahat ng sinasagot ng mga tao para sa iyo (isang patunay, regalong credit line, ang kilalang floor), at nananatili itong bukas: hindi ito naisasara ng pag-alis sa Alok na iyon sa ibang pagkakataon. Tingnan ang "Credit na ibinigay sa iyo".
 - Ang kinita mo sa pakikipagkalakalan ay nagbubukas kasabay ng iyong mga live na Alok, nang paunti-unti: binubuksan ng 1 live na Alok ang unang 200 nito, ng 2 ang 500, ng 3 ang 1,000, ng 4 ang 1,500 at ng 5 ang 2,000. Kapag walang live na Alok, walang bukas dito.
 
-Sinasabi ng card kung ano ang bukas. Halimbawa: "Makakagastos ka pa ng 380: ang live mong Alok ay nagbubukas ng 500 ng iyong 900 na credit line.", at sa ilalim nito "Sarado muna ang 400. Ang isa pang live na Alok ay nagbubukas ng 800 ng iyong 900, at ang 3 live na Alok ay nagbubukas nito nang buo." Bago ang iyong unang Alok, sinasabi nito, halimbawa, "Naghihintay ang iyong 100 munggo mula kay Marty. Magbahagi ng isang bagay na maaari mong ialok, at magagamit mo na ang mga ito." o "Tulog ang iyong 500 na credit line. Mag-post ng isang Alok at magbubukas ito nang buo."
+Sinasabi ng **Wallet** kung ano ang bukas. Halimbawa: "Makakagastos ka pa ng 380: ang live mong Alok ay nagbubukas ng 500 ng iyong 900 na credit line.", at sa ilalim nito "Sarado muna ang 400. Ang isa pang live na Alok ay nagbubukas ng 800 ng iyong 900, at ang 3 live na Alok ay nagbubukas nito nang buo." Bago ang iyong unang Alok, sinasabi nito, halimbawa, "Naghihintay ang iyong 100 munggo mula kay Marty. Magbahagi ng isang bagay na maaari mong ialok, at magagamit mo na ang mga ito." o "Tulog ang iyong 500 na credit line. Mag-post ng isang Alok at magbubukas ito nang buo."
 
 ## Sa isang kilalang komunidad
 
@@ -68,7 +68,7 @@ Sa ilang komunidad kahit sinong miyembro ay maaaring mag-imbita ng mga tao, kaya
 Maaaring i-freeze ng mga admin ng iyong komunidad ang credit line ng isang miyembro: ang lahat nito, o, sa isang kilalang komunidad, ang bahaging nagmumula sa pagiging kumpirmadong miyembro.
 
 - Kung i-freeze nila ang lahat nito, o ang kumpirmadong bahagi lamang ang buong linyang mayroon ka, sinasabi ng Talaan na **Naka-freeze ang iyong credit line**: hindi ka maaaring gumastos sa debit habang umiiral ito, ngunit maaari ka pa ring magbenta at tumanggap ng Munggo, at gastusin ang hawak mo sa itaas ng zero. Kung ikaw ay nasa debit noong ini-freeze nila ito, sinasabi rin ng Talaan kung gaano karaming Munggo ang iyong debit: ang pagbebenta o pagtanggap ng Munggo ay magbabalik sa iyo paitaas, at kapag ikaw ay nasa itaas na ng zero ay maaari mong gastusin ang iyong hawak.
-- Kung i-freeze nila ang kumpirmadong bahagi at mayroon ka ring credit mula sa isang patunay, isang regalong credit line, pakikipagkalakalan o isang grant, mananatili ang bar, na may tala sa ilalim nito na ang kumpirmadong bahagi ay naka-freeze at ang iba pa ay gumagana tulad ng dati. Kung ikaw ay nasa ilalim ng natitira, sinasabi rin ng Talaan na **Naka-pause ang paggastos** (sa ibaba).
+- Kung i-freeze nila ang kumpirmadong bahagi at mayroon ka ring credit mula sa isang patunay, isang regalong credit line, pakikipagkalakalan o isang grant, mananatili ang bar, na may tala sa **Wallet** na ang kumpirmadong bahagi ay naka-freeze at ang iba pa ay gumagana tulad ng dati. Kung ikaw ay nasa ilalim ng natitira, sinasabi rin ng Talaan na **Naka-pause ang paggastos** (sa ibaba).
 
 Habang naka-freeze ang iyong credit line, hindi makakapagpatunay para sa iyo ang isang tagapagpatunay, at sinasabi ito sa kanila ng app.
 

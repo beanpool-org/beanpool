@@ -3,7 +3,7 @@ slug: credit-line
 title: Batas kreditmu
 summary: Seberapa jauh saldomu bisa di bawah nol, dan bagaimana batas ini bertambah.
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: aff4b0e294266e83
+source-hash: a5f90f2afc41fcef
 ---
 
 ## Apa itu batas kredit
@@ -12,24 +12,24 @@ Batas kreditmu memungkinkanmu membelanjakan lebih banyak kacang daripada yang ka
 
 ## Di mana melihatnya
 
-Di **Buku kas**, di bagian atas, sebuah kartu menunjukkan posisimu. Dua kalimat memberikan totalnya, misalnya "Kamu berutang 50 Kacang" dan "Kamu masih bisa membelanjakan 450 lagi dari batas kredit 500-mu."
-
-Di bawahnya ada bilah berwarna seperti pelangi:
+Di **Buku kas**, di bagian atas, sebuah kartu menampilkan **Saldo Anda** sebagai bilah berwarna pelangi. Letaknya di atas kedua tab:
 
 - titiknya adalah posisi saldomu sekarang;
 - **0**, di tengah, berarti **seimbang**: kamu telah memberi sebanyak yang kamu terima;
 - ujung kiri adalah **batasmu**: posisi terendah yang bisa dicapai saldomu;
-- **+200** adalah tempat **biaya bulanan dimulai**: jika kamu memegang lebih dari 200 Kacang, biaya bulanan kecil mulai berlaku pada bagian di atasnya (lihat "Biaya peredaran");
+- **+200** adalah tempat **biaya mulai**: jika kamu memegang lebih dari 200 Kacang, biaya bulanan kecil mulai berlaku pada bagian di atasnya (lihat "Biaya peredaran");
 - strip tipis di bawah separuh kiri adalah isi batas kreditmu: blok penuh adalah kredit yang kamu peroleh lewat transaksi, blok berbingkai adalah kredit yang dijamin orang lain untukmu;
 - bagian bergaris-garis tertutup untuk sekarang: Penawaran aktifmu yang membukanya.
 
-Satu baris di bawah bilah menyebutkan bagian-bagiannya, dan selalu seluruh batasnya, misalnya "Batas kredit 500: ■ Diperoleh dari transaksi 0 sejauh ini · □ @Jane menjamin 500". Sebelum kamu punya batas kredit, separuh kiri bergaris-garis dan bertuliskan **belum ada batas kredit**.
+Sebelum kamu punya batas kredit, separuh kiri bergaris-garis dan bertuliskan **belum ada kredit**.
+
+Di **Dompet**, di bawah tab, dua kalimat memberikan totalnya, misalnya "Kamu berutang 50 Kacang" dan "Kamu masih bisa membelanjakan 450 lagi dari batas kredit 500-mu." Di bawahnya, dan di bawah catatan bila ada, satu baris menyebutkan bagian-bagiannya, dan selalu seluruh batasnya, misalnya "Batas kredit 500: ■ Diperoleh dari transaksi 0 sejauh ini · □ @Jane menjamin 500".
 
 Ketuk kartu itu, di ponsel maupun di web, untuk membuka **Kacang dan batas kredit Anda**, yang menjelaskan setiap bagiannya.
 
 ## Cara membukanya
 
-Batas kredit dimulai dari nol. Batas ini terbuka ketika kamu menyelesaikan transaksi pertamamu di pasar, sekecil apa pun, atau ketika seorang penjamin memberikan jaminan untukmu pada undangan yang membawamu masuk atau di profilmu. Sampai saat itu kartu menyatakan **belum ada batas kredit**. Kamu tetap dapat bertransaksi dengan kacang yang kamu miliki.
+Batas kredit dimulai dari nol. Batas ini terbuka ketika kamu menyelesaikan transaksi pertamamu di pasar, sekecil apa pun, atau ketika seorang penjamin memberikan jaminan untukmu pada undangan yang membawamu masuk atau di profilmu. Sampai saat itu kartu menyatakan **belum ada kredit**. Kamu tetap dapat bertransaksi dengan kacang yang kamu miliki.
 
 ## Siapa yang bisa melihatnya
 
@@ -48,7 +48,7 @@ Seberapa banyak batas kredit yang bisa kamu gunakan bergantung pada Penawaranmu.
 - Penawaran pertamamu membuka semua yang dijaminkan orang lain untukmu (jaminan, hadiah batas kredit, batas dasar yang diketahui), dan semua itu tetap terbuka: menurunkan Penawaran itu nanti tidak menutupnya. Lihat "Kredit dari orang lain".
 - Apa yang kamu peroleh dari bertransaksi terbuka bersama Penawaran aktifmu, secara bertahap: 1 Penawaran aktif membuka 200 pertama, 2 membuka 500, 3 membuka 1.000, 4 membuka 1.500, dan 5 membuka 2.000. Tanpa Penawaran aktif, tidak ada bagian yang terbuka.
 
-Kartu menyebutkan apa yang terbuka. Misalnya: "Kamu masih bisa membelanjakan 380 lagi: Penawaran aktifmu membuka 500 dari batas kredit 900-mu.", dan di bawahnya "400 tertutup untuk sekarang. Satu Penawaran aktif lagi membuka 800 dari 900-mu, dan 3 Penawaran aktif membuka semuanya." Sebelum Penawaran pertamamu, kartu menyatakan, misalnya, "100 Kacang dari Marty untukmu sedang menunggu. Bagikan satu hal yang bisa kamu tawarkan, dan Kacang itu bisa kamu gunakan." atau "Batas kredit 500-mu sedang tidur. Pasang satu Penawaran dan semuanya terbuka."
+**Dompet** menyebutkan apa yang terbuka. Misalnya: "Kamu masih bisa membelanjakan 380 lagi: Penawaran aktifmu membuka 500 dari batas kredit 900-mu.", dan di bawahnya "400 tertutup untuk sekarang. Satu Penawaran aktif lagi membuka 800 dari 900-mu, dan 3 Penawaran aktif membuka semuanya." Sebelum Penawaran pertamamu, kartu menyatakan, misalnya, "100 Kacang dari Marty untukmu sedang menunggu. Bagikan satu hal yang bisa kamu tawarkan, dan Kacang itu bisa kamu gunakan." atau "Batas kredit 500-mu sedang tidur. Pasang satu Penawaran dan semuanya terbuka."
 
 ## Di komunitas yang saling mengenal
 
@@ -68,7 +68,7 @@ Di beberapa komunitas, setiap anggota dapat mengundang orang lain, sehingga admi
 Admin komunitasmu dapat membekukan batas kredit anggota: seluruhnya, atau, di komunitas yang saling mengenal, bagian yang berasal dari status anggota terkonfirmasi.
 
 - Jika mereka membekukan seluruhnya, atau bagian terkonfirmasi adalah satu-satunya jalur kredit yang kamu miliki, Buku kas menyatakan **Jalur kredit Anda dibekukan**: kamu tidak dapat berbelanja hingga defisit selama pembekuan berlangsung, tetapi kamu masih dapat menjual dan menerima Kacang, serta membelanjakan apa yang kamu miliki di atas nol. Jika kamu berada dalam defisit saat mereka membekukannya, Buku kas juga menyebutkan berapa Kacang defisitmu: menjual atau menerima Kacang akan menaikkan kembali saldomu, dan setelah berada di atas nol kamu dapat membelanjakan apa yang kamu miliki.
-- Jika mereka membekukan bagian terkonfirmasi dan kamu juga memiliki kredit dari jaminan, hadiah batas kredit, transaksi, atau hibah, bilah tetap ada, dengan catatan di bawahnya bahwa bagian terkonfirmasi dibekukan dan sisanya berfungsi seperti sebelumnya. Jika kamu berada di bawah apa yang tersisa, Buku kas juga menyatakan **Pengeluaran dijeda** (di bawah).
+- Jika mereka membekukan bagian terkonfirmasi dan kamu juga memiliki kredit dari jaminan, hadiah batas kredit, transaksi, atau hibah, bilah tetap ada, dengan catatan di **Dompet** bahwa bagian terkonfirmasi dibekukan dan sisanya berfungsi seperti sebelumnya. Jika kamu berada di bawah apa yang tersisa, Buku kas juga menyatakan **Pengeluaran dijeda** (di bawah).
 
 Selama batas kreditmu dibekukan, penjamin tidak dapat memberikan jaminan untukmu, dan aplikasi memberi tahu mereka hal itu.
 

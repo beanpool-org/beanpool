@@ -109,7 +109,7 @@ describe('Send opened by an enterprise\'s page (stall slice 3)', () => {
         balance('can send');
         await open();
         fireEvent.change(amount()!, { target: { value: '8' } });
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Confirm Transfer' })); });
+        await act(async () => { fireEvent.click(screen.getByTestId('send-confirm')); });
         // Red if the send to an enterprise goes anywhere but the member's own send (POST /api/ledger/transfer), or changes the figure.
         expect(sendTransfer).toHaveBeenCalledWith('viewer-pubkey', STALL, 800, '');
         await settle();
@@ -121,7 +121,7 @@ describe('Send opened by an enterprise\'s page (stall slice 3)', () => {
         vi.mocked(sendTransfer).mockRejectedValueOnce(new Error('Enterprise has wound up — account closed'));
         await open();
         fireEvent.change(amount()!, { target: { value: '3' } });
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Confirm Transfer' })); });
+        await act(async () => { fireEvent.click(screen.getByTestId('send-confirm')); });
         await settle();
         // Red if a refused send reads as sent: the node's sentence shows, the form and its recipient stay.
         expect(await screen.findByText('Enterprise has wound up — account closed')).toBeInTheDocument();
@@ -135,8 +135,8 @@ describe('Send opened by an enterprise\'s page (stall slice 3)', () => {
         // Red if the enterprise send skips the locks every send has, or words them anew.
         expect(formOpen()).toBe(true);
         expect(screen.getByTestId('send-beans-locked')).toHaveTextContent(reader === 'first trade required'
-            ? '🔒 Direct sends unlock after your first completed trade on the Marketplace, and require a positive balance.'
-            : '🔒 You can only send beans you currently hold — direct sends require a positive balance.');
+            ? 'You can send Beans after your first trade in the Market.'
+            : 'You can only send Beans you hold. You hold none right now.');
         expect(amount()).toBeNull();
     });
 
@@ -146,10 +146,10 @@ describe('Send opened by an enterprise\'s page (stall slice 3)', () => {
         expect(formOpen()).toBe(true);
         fireEvent.click(screen.getByRole('button', { name: '✕ Cancel' }));
         await settle();
-        // Red if the enterprise stays the recipient once the form is gone (review of #3419): it keeps the Credit line away, so the
-        // Wallet's Send reads "🔒 Send Beans (needs positive balance)", disabled, until the member leaves the tab.
+        // Red if the enterprise stays the recipient once the form is gone (review of #3419): it keeps the Credit line away, so
+        // there is no way to give part of the line until the member leaves the tab. Beans still can't go: Send Beans waits.
         expect(formOpen()).toBe(false);
-        expect(screen.queryByText('🔒 Send Beans (needs positive balance)')).toBeNull();
+        expect(screen.getByTestId('ledger-send')).toBeDisabled();
         const give = screen.getByRole('button', { name: 'Give part of your credit line' });
         expect(give).toBeEnabled();
         fireEvent.click(give);
@@ -164,7 +164,7 @@ describe('Send opened by an enterprise\'s page (stall slice 3)', () => {
         balance('can send');
         await open();
         fireEvent.change(amount()!, { target: { value: '121' } });
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Confirm Transfer' })); });
+        await act(async () => { fireEvent.click(screen.getByTestId('send-confirm')); });
         // Red if a send to an enterprise may reach into the credit line (floor −200 here): only the 120 held may go.
         expect(sendTransfer).not.toHaveBeenCalled();
         expect(screen.getByText('You can only send Beans you hold — your balance is 120 Beans.')).toBeInTheDocument();

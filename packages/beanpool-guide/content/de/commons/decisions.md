@@ -3,7 +3,7 @@ slug: decisions
 title: Über Beschlüsse abstimmen
 summary: Offene Entscheidungen finden, abstimmen, Stimme ändern und Ergebnisse einsehen.
 related: proposing-a-decision, rules, polls, commons-fund, the-top-bar, beans-and-the-global-community
-source-hash: 14515121c418382d
+source-hash: 452e31ef4dab0c7b
 ---
 
 ## Wo
@@ -59,4 +59,4 @@ Tippe auf **Beschlussverlauf**. Wähle **Alle**, **Ausgeführt**, **Abgelehnt** 
 
 ## Mehr erfahren
 
-Tippe auf dem Smartphone auf das **ⓘ** neben dem Titel „Gemeingut“, um zu erfahren, wie die Bohnen des Gemeinguts und die Abstimmungen funktionieren. Öffne in der Web-App das **Buch**, tippe auf **Wallet** und dann auf **Gemeinschaftspool ⓘ**.
+Tippe auf dem Smartphone auf das **ⓘ** neben dem Titel „Gemeingut“, um zu erfahren, wie die Bohnen des Gemeinguts und die Abstimmungen funktionieren. Öffne in der Web-App das **Buch**, tippe auf **Wallet** und dann auf **Das Gemeingut ⓘ**.

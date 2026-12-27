@@ -107,36 +107,39 @@ describe('LedgerPage at 320px with 1.3x text', () => {
         vi.mocked(getBalance).mockResolvedValue({ balance_c: 0, floor_c: 0, commonsBalance_c: 0, callsign: 'Visitor', tier: { name: 'Newcomer' } } as any);
     });
 
-    it('lets the level heading wrap so its "You\'re here" badge stays inside the card', async () => {
-        render(<LedgerPage identity={identity} isMember={true} />);
+    const openLevels = async () => fireEvent.click(await screen.findByRole('button', { name: /Levels/ }));
 
-        // Once the standing is read: before it, no level is claimed, so there is no "You're here" (re-walk of 26 Dec 2026).
+    it('lets a long level name wrap inside its card and its row, with "You are here" on its own line', async () => {
+        render(<LedgerPage identity={identity} isMember={true} />);
+        await openLevels();
+
+        // Once the standing is read: before it, no level is claimed (re-walk of 26 Dec 2026).
         await screen.findByTestId('ledger-level-badge');
-        const heading = screen.getByTestId('level-detail-heading');
-        expect(heading).toHaveClass('flex-wrap');
-        // The name keeps at least 11.5rem, so the badge moves to its own line instead of squeezing it: 7rem let the widest level
-        // name (Greek "Νεοεισερχόμενος", 229 px at 1.3x text) run past the card at 320 px (re-walk of 26 Dec 2026).
-        expect(heading.children[1]).toHaveClass('flex-1', 'min-w-[11.5rem]');
-        expect(heading.children[2]).toHaveTextContent("You're here");
-        expect(heading.children[2]).toHaveClass('whitespace-nowrap');
+        // The widest level name (Greek "Νεοεισερχόμενος") at 320 px with 1.3x text wraps, never running past the card.
+        expect(screen.getByTestId('ledger-level-name')).toHaveClass('[overflow-wrap:anywhere]');
+        // It is the card's own child, with the card's width to itself: no longer a column beside the badge (MW5).
+        expect(screen.getByTestId('ledger-level-name').parentElement).toBe(screen.getByTestId('ledger-trust-card'));
+        const here = screen.getByTestId('level-here');
+        expect(here).toHaveTextContent('You are here');
+        expect(here).toHaveClass('block');
+        expect(here.parentElement).toHaveClass('min-w-0', '[overflow-wrap:anywhere]');
     });
 
-    it('keeps the trust tiles narrow enough for their labels on a small phone', async () => {
+    it('lets each "what builds your trust points" row wrap on a small phone', async () => {
         render(<LedgerPage identity={identity} isMember={true} />);
+        await openLevels();
 
-        const grid = await screen.findByTestId('trust-builders');
-        expect(grid).toHaveClass('grid-cols-3', 'gap-1.5', 'sm:gap-3');
-        for (const tile of Array.from(grid.children)) {
-            expect(tile).toHaveClass('min-w-0', 'px-1.5', 'sm:p-3');
-        }
-        expect(screen.getByText('PARTNERS')).not.toHaveClass('tracking-wider');
+        const box = await screen.findByTestId('ledger-trust-builders');
+        const rows = Array.from(box.children).filter(el => el.tagName === 'DIV');
+        expect(rows).toHaveLength(3);
+        for (const row of rows) expect(row).toHaveClass('flex', 'flex-wrap');
     });
 
     // PR #2020 fix round 2: side by side, the Wallet's Credit line and Commons Pool pushed Commons Pool past the right
     // edge (343 px in a 320 px window). Each tile now asks 9rem, so the pair stacks on a small phone with large text, and
     // can shrink below its words' width; a long number wraps rather than spilling out. Same tiles in preview.
     for (const preview of [false, true]) {
-        it(`lets the Wallet's Credit line and Commons Pool tiles stack rather than run off the edge${preview ? ' (preview)' : ''}`, async () => {
+        it(`lets the Wallet's Credit line and Commons tiles stack rather than run off the edge${preview ? ' (preview)' : ''}`, async () => {
             render(<LedgerPage identity={identity} isMember={true} preview={preview} />);
             fireEvent.click(await screen.findByRole('button', { name: /Wallet/ }));
 
@@ -144,7 +147,7 @@ describe('LedgerPage at 320px with 1.3x text', () => {
             expect(row).toHaveClass('flex', 'flex-wrap');
             expect(row.children).toHaveLength(2);
             expect(row.children[0]).toHaveTextContent('Credit line');
-            expect(row.children[1]).toHaveTextContent('Commons Pool');
+            expect(row.children[1]).toHaveTextContent('The Commons');
             for (const tile of Array.from(row.children)) {
                 expect(tile).toHaveClass('flex-1', 'basis-[9rem]', 'min-w-0', 'p-4', 'sm:p-5');
                 expect(tile).not.toHaveClass('p-5');
@@ -174,30 +177,33 @@ describe('levels a member has not reached yet', () => {
         vi.mocked(getBalance).mockResolvedValue({ balance_c: 0, floor_c: 0, commonsBalance_c: 0, callsign: 'Visitor', tier: { name: 'Newcomer' } } as any);
     });
 
-    it('shows every level on the shelf without a lock, faded or grey', async () => {
+    async function levels() {
         render(<LedgerPage identity={identity} isMember={true} />);
+        fireEvent.click(await screen.findByRole('button', { name: /Levels/ }));
+        await screen.findByTestId('level-here');
+        return screen.getByTestId('levels-list');
+    }
 
-        const shelf = await screen.findByTestId('levels-shelf');
-        expect(within(shelf).getAllByRole('button')).toHaveLength(4);
-        expect(shelf.textContent).not.toMatch(LOCK);
-        expect(greyed(shelf)).toEqual([]);
+    it('shows all four levels without a lock, faded or grey', async () => {
+        const list = await levels();
+        expect(within(list).getAllByRole('listitem')).toHaveLength(4);
+        expect(list.textContent).not.toMatch(LOCK);
+        expect(greyed(list)).toEqual([]);
+        expect(screen.getByTestId('ledger-trust-card').textContent).not.toMatch(LOCK);
+        expect(greyed(screen.getByTestId('ledger-trust-card'))).toEqual([]);
     });
 
-    it('names each one as the next level or one up ahead, with what it takes', async () => {
-        render(<LedgerPage identity={identity} isMember={true} />);
-        const shelf = await screen.findByTestId('levels-shelf');
-        // The badges wait for the balance to be read: until then no level is said to be the member's own.
-        await within(shelf).findByText("You're here");
-
-        for (const [name, badge] of [['Newcomer', "You're here"], ['Resident', 'Next level'], ['Steward', 'Up ahead'], ['Elder', 'Up ahead']]) {
-            fireEvent.click(within(shelf).getByRole('button', { name: `View ${name} level details` }));
-            const detail = screen.getByTestId('level-detail');
-            expect(screen.getByTestId('level-detail-heading').children[2], name).toHaveTextContent(badge);
-            expect(detail.textContent, name).not.toMatch(LOCK);
-            expect(greyed(detail), name).toEqual([]);
-            // Figures as formatHundredths writes them: thousands grouped, never a count of hundredths ("100000").
-            if (name !== 'Newcomer') expect(detail.textContent, name).toMatch(/Reach \d{1,3}(,\d{3})* trust \(\d{1,3}(,\d{3})* to go\)/);
-        }
+    it('says where each one starts, marks only the member\'s own, and says what it takes to reach the next', async () => {
+        const list = await levels();
+        const rows = within(list).getAllByRole('listitem');
+        const want = ['Where everyone starts.', 'From 200 trust points.', 'From 600.', 'From 1,400.'];
+        rows.forEach((row, i) => {
+            expect(row).toHaveTextContent(want[i]);
+            expect(within(row).queryByTestId('level-here') !== null).toBe(i === 0);
+        });
+        expect(screen.getByTestId('ledger-level-line')).toHaveTextContent('Level 1 of 4');
+        expect(screen.getByTestId('ledger-trust-to-go')).toHaveTextContent('200 more to 🏠 Resident');
+        expect(screen.getByTestId('ledger-to-reach')).toHaveTextContent('counts up to 500 Beans.');
     });
 });
 
@@ -472,18 +478,17 @@ describe('the Wallet\'s Community Circulation box', () => {
     for (const balance_c of [8500, 20000]) {
         it(`at ${balance_c / 100} Beans says in words that nothing goes to the Commons, with no amount or rate`, async () => {
             const box = await walletWith(balance_c);
-            expect(box).toHaveTextContent('Nothing goes to the Commons while you hold 200 Beans or less.');
-            expect(within(box).queryByTestId('ledger-circulation-amount')).toBeNull();
+            expect(box).toHaveTextContent('None. You hold 200 Beans or less.');
+            expect(within(box).queryByTestId('ledger-circulation-fee')).toBeNull();
             expect(box.textContent).not.toMatch(/0\.00|%/);
         });
     }
 
-    it('over 200 Beans shows the month\'s amount to 2 decimals and the share of the balance', async () => {
-        // 750: 300 at 1 % + 250 at 1.5 % = 6.75 a month, 0.90 % of the balance.
+    it('over 200 Beans shows the month\'s amount to 2 decimals', async () => {
+        // 750: 300 at 1 % + 250 at 1.5 % = 6.75 a month.
         const box = await walletWith(75000);
-        expect(within(box).getByTestId('ledger-circulation-amount')).toHaveTextContent('−6.75');
-        expect(box).toHaveTextContent('about 0.90% of your balance');
-        expect(box.textContent).not.toMatch(/Nothing goes/);
+        expect(within(box).getByTestId('ledger-circulation-fee')).toHaveTextContent('6.75 Beans a month, to the Commons');
+        expect(box.textContent).not.toMatch(/None\.|bigger share/);
     });
 
     it('is drawn from the colour library: ok chip roles, warn above 1000, no inline colour', async () => {
@@ -495,7 +500,8 @@ describe('the Wallet\'s Community Circulation box', () => {
     it('turns to the warn roles above 1000 Beans', async () => {
         const box = await walletWith(150000);
         expect(box).toHaveClass('bg-bp-chip-warn-tint', 'text-bp-chip-warn-ink');
-        expect(within(box).getByTestId('ledger-circulation-amount')).toHaveTextContent('−20.50');
+        expect(within(box).getByTestId('ledger-circulation-fee')).toHaveTextContent('20.50 Beans a month, to the Commons');
+        expect(box).toHaveTextContent('You hold more than 1,000 Beans. The monthly fee takes a bigger share here.');
     });
 });
 
@@ -508,40 +514,45 @@ describe('the Levels words: true on global, and Send Beans on both', () => {
     });
     afterEach(() => { info.value = { profile: 'local', features: {} }; });
 
-    it('in preview: no "Invite Members" perk and no "Anyone can invite"; the rest of the note stays', async () => {
-        info.value = { profile: 'global', features: { beans: false, showcase: true } };
-        render(<LedgerPage identity={identity} isMember={true} preview />);
-        await screen.findByTestId('levels-shelf');
-        expect(screen.queryByText('Invite Members')).toBeNull();
-        expect(document.body.textContent).not.toMatch(/Anyone can invite/);
-        expect(document.body.textContent).not.toMatch(/Invite others to join/);
-        expect(document.body.textContent).toMatch(/Levels are merit badges — they don't gate any action and give no credit\. Direct sends require/);
-    });
+    const openLevels = async () => {
+        fireEvent.click(await screen.findByRole('button', { name: /Levels/ }));
+        await screen.findByTestId('levels-list');
+    };
+    // A level and nothing else (design §2.7): no perk, no invite, no credit line, no Send, on any node.
+    const NOT_ON_LEVELS = /Invite|credit line|Send|perk|Credits/i;
 
-    it('local: the perk and the note keep inviting, and the send says Beans, not Credits', async () => {
+    for (const preview of [true, false]) {
+        it(`${preview ? 'in preview' : 'local'}: Levels shows a level and nothing else, and says it gives no credit`, async () => {
+            if (preview) info.value = { profile: 'global', features: { beans: false, showcase: true } };
+            render(<LedgerPage identity={identity} isMember={true} preview={preview} />);
+            await openLevels();
+            const words = [screen.getByTestId('ledger-trust-card'), screen.getByTestId('levels-list'), screen.getByTestId('ledger-trust-builders')]
+                .map(el => el.textContent).join(' ');
+            expect(words).not.toMatch(NOT_ON_LEVELS);
+            expect(screen.queryByTestId('ledger-invite-members')).toBeNull();
+            expect(screen.queryByTestId('ledger-send')).toBeNull();
+            expect(screen.getByTestId('ledger-trust-card')).toHaveTextContent('A level is recognition, not permission. It gives no credit.');
+        });
+    }
+
+    it('local: the Wallet\'s send says Beans, not Credits', async () => {
         render(<LedgerPage identity={identity} isMember={true} />);
-        await screen.findByTestId('levels-shelf');
-        expect(screen.getByText('Invite Members')).toBeInTheDocument();
-        expect(document.body.textContent).toMatch(/Anyone can invite\./);
-        expect(document.body.textContent).toContain('Invite others to join');
-        await waitFor(() => expect(screen.getAllByText('Send Beans').length).toBeGreaterThan(0));
-        fireEvent.click(screen.getByRole('button', { name: /Wallet/ }));
-        expect(await screen.findByRole('button', { name: /💸 Send Beans/ })).toBeInTheDocument();
+        await waitFor(() => expect(screen.getByTestId('ledger-send')).toHaveTextContent('Send Beans'));
         expect(document.body.textContent).not.toMatch(/Send Credits/);
     });
 
-    it('local: "Invite Members" is a button that opens People at Invites (sweep A10: it looked tappable and did nothing)', async () => {
+    it('the ⓘ on the level card opens the guide\'s page on levels', async () => {
         const onNavigate = vi.fn();
         render(<LedgerPage identity={identity} isMember={true} onNavigate={onNavigate} />);
-        await screen.findByTestId('levels-shelf');
-        fireEvent.click(screen.getByRole('button', { name: /Invite Members/ }));
-        expect(onNavigate).toHaveBeenCalledWith('people-invites');
+        await openLevels();
+        fireEvent.click(screen.getByRole('button', { name: 'How trust works' }));
+        expect(onNavigate).toHaveBeenCalledWith('guide', 'trust-badges');
     });
 
     it("the example member's avatar keeps its width beside a long, wrapping name (no oval at 320)", async () => {
         render(<LedgerPage identity={identity} isMember={true} preview />);
         const avatar = screen.getByAltText('Identity').parentElement!;
-        expect(avatar).toHaveClass('w-14', 'h-14', 'shrink-0', 'rounded-full');
+        expect(avatar).toHaveClass('w-10', 'h-10', 'md:w-14', 'md:h-14', 'shrink-0', 'rounded-full');
         expect(avatar.nextElementSibling).toHaveClass('min-w-0');
     });
 });
@@ -650,7 +661,7 @@ describe('Send Beans reads the amount in the member\'s language (#2202)', () => 
     });
     afterEach(() => setLanguage('en'));
 
-    /** Opens Send Beans in `lang`, picks Dana and types `amount`; returns the "Recipient receives" line, or null. */
+    /** Opens Send Beans in `lang`, picks Dana and types `amount`; returns the "Dana gets" line, or null. */
     async function typeIn(lang: 'en' | 'fr', amount: string) {
         // The web app loads a language's number words with its catalogs (lib/language.ts); here, French's directly.
         if (lang === 'fr') addDateWords('fr', frDates);
@@ -662,9 +673,10 @@ describe('Send Beans reads the amount in the member\'s language (#2202)', () => 
         fireEvent.click(screen.getByRole('button', { name: /Select recipient/ }));
         fireEvent.click(await screen.findByText('Dana'));
         fireEvent.change(screen.getByPlaceholderText('Amount in Beans'), { target: { value: amount } });
-        return screen.queryByText('Recipient receives:')?.parentElement?.textContent ?? null;
+        return screen.queryByText('Dana gets:')?.parentElement?.textContent ?? null;
     }
-    const confirm = async () => { await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Confirm Transfer' })); }); };
+    // "Send {n} Beans" once an amount reads, "Send Beans" (beside the form's own open button) while none does.
+    const confirm = async () => { await act(async () => { fireEvent.click(screen.getAllByRole('button', { name: /^Send ([\d.,]+ )?Beans?$/ }).at(-1)!); }); };
 
     it('the amount box keeps what was typed: text with a decimal pad, not a number box that empties "12,5"', async () => {
         await typeIn('fr', '12,5');
@@ -674,14 +686,14 @@ describe('Send Beans reads the amount in the member\'s language (#2202)', () => 
         expect(box.value).toBe('12,5');
     });
 
-    it('fr "12,5": the confirmation reads 12,50 B and 12.5 Beans are sent, as whole hundredths (1250)', async () => {
-        expect(await typeIn('fr', '12,5')).toContain('12,50 B');
+    it('fr "12,5": the confirmation reads 12,50 Beans and 12.5 Beans are sent, as whole hundredths (1250)', async () => {
+        expect(await typeIn('fr', '12,5')).toContain('12,50 Beans');
         await confirm();
         expect(sendTransfer).toHaveBeenCalledWith('viewer-pubkey', DANA, 1250, '');
     });
 
-    it('en "12.5" exactly as before: 12.50 B shown, 12.5 Beans sent as 1250 hundredths', async () => {
-        expect(await typeIn('en', '12.5')).toContain('12.50 B');
+    it('en "12.5" exactly as before: 12.50 Beans shown, 12.5 Beans sent as 1250 hundredths', async () => {
+        expect(await typeIn('en', '12.5')).toContain('12.50 Beans');
         await confirm();
         expect(sendTransfer).toHaveBeenCalledWith('viewer-pubkey', DANA, 1250, '');
     });

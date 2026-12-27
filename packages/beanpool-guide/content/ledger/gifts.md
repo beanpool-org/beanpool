@@ -10,7 +10,7 @@ related: your-balance, credit-line, how-it-works, a-deal-step-by-step
 - You need to have completed a trade in the market, however small.
 - You can only give beans you hold. A gift can never take you below zero.
 
-Until then the button says what is missing, like **needs 1 completed trade** or **needs positive balance**.
+Until then **Send Beans** is quiet, and a line under it says why: **You can send Beans after your first trade in the Market.** or **You can only send Beans you hold. You hold none right now.**
 
 Your trust badge does not matter.
 
@@ -19,8 +19,8 @@ Your trust badge does not matter.
 - Tap **Ledger**, then **Wallet**, then **Send Beans**.
 - Tap **Select recipient...**, search for their name and tap it.
 - Type the **Amount**. Add a **Memo** if you like, such as "Thanks for the tomatoes".
-- Check **Recipient receives**. Gifts have no fee, so they get it all.
-- Tap **Confirm Transfer**. On the phone you see **Sent!**; in the web app the form closes and the gift shows in your transactions.
+- Check what they get, shown under the memo. Gifts have no fee, so they get it all.
+- Tap **Send** (the button says how many Beans). On the phone you see **Sent!**; in the web app the form closes and the gift shows in your transactions.
 
 A gift cannot be taken back. Check the name before you send.
 

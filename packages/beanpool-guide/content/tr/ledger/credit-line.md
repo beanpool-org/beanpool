@@ -3,7 +3,7 @@ slug: credit-line
 title: Kredi limitiniz
 summary: Sıfırın ne kadar altına inebileceğiniz ve bu limitin nasıl büyüdüğü.
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: aff4b0e294266e83
+source-hash: a5f90f2afc41fcef
 ---
 
 ## Nedir
@@ -12,24 +12,24 @@ Kredi limitiniz, sahip olduğunuzdan daha fazla fasulye harcamanıza ve sıfır�
 
 ## Nerede görünür
 
-**Defter**'de en üstte bir kart nerede olduğunuzu gösterir. İki cümle toplamları verir, örneğin "50 Fasulye borçlusunuz" ve "500 kredi limitinizden 450 daha harcayabilirsiniz."
-
-Altlarında gökkuşağı gibi renklendirilmiş bir çubuk vardır:
+**Defter**'de en üstte bir kart **Bakiyeniz** bilgisini gökkuşağı renklerinde bir çubuk olarak gösterir. Her iki sekmenin de üstündedir:
 
 - nokta, bakiyenizin şu an olduğu yerdir;
 - ortadaki **0**, **dengede** demektir: aldığınız kadar verdiniz;
 - sol uç **limitiniz**dir: bakiyenizin inebileceği en düşük nokta;
-- **+200**, **aylık ücret başlıyor** noktasıdır: 200 Fasulyeden fazlasını tutarsanız üzerindeki kısma küçük bir aylık ücret başlar ("Dolaşım ücreti" bölümüne bakın);
+- **+200**, **ücret başlar** noktasıdır: 200 Fasulyeden fazlasını tutarsanız üzerindeki kısma küçük bir aylık ücret başlar ("Dolaşım ücreti" bölümüne bakın);
 - sol yarının altındaki ince şerit kredi limitinizin neyden oluştuğunu gösterir: dolu blok takasla kazandığınız kredidir, çerçeveli blok birinin sizin için arkanızda durduğu kredidir;
 - çizgili bir kısım şimdilik kapalıdır: yayındaki Teklifleriniz onu açar.
 
-Çubuğun altındaki bir satır parçaları adlandırır ve her zaman limitin tamamını verir, örneğin "Kredi limiti 500: ■ Takasla şimdiye kadar kazanılan 0 · □ @Jane 500 kefil oldu". Kredi limitiniz olmadan önce sol yarı çizgilidir ve **henüz kredi limiti yok** yazar.
+Kredi limitiniz olmadan önce sol yarı çizgilidir ve **henüz kredi yok** yazar.
+
+**Cüzdan** sekmesinde, sekmelerin altında, iki cümle toplamları verir, örneğin "50 Fasulye borçlusunuz" ve "500 kredi limitinizden 450 daha harcayabilirsiniz." Bunların ve varsa notun altında, bir satır bölümleri ve her zaman limitin tamamını adlandırır, örneğin "Kredi limiti 500: ■ Takasla şimdiye kadar kazanılan 0 · □ @Jane 500 kefil oldu".
 
 Her bölümü açıklayan **Fasulyeleriniz ve kredi limitiniz** için telefonda ya da webde karta dokunun.
 
 ## Nasıl açılır
 
-Sıfırdan başlar. Pazarda ilk takasınızı tamamladığınızda, ne kadar küçük olursa olsun, ya da sizi içeri alan davette veya profilinizde bir kefil size kefil olduğunda açılır. O zamana kadar kart **henüz kredi limiti yok** der. Elinizde tuttuğunuz Fasulyelerle yine de takas yapabilirsiniz.
+Sıfırdan başlar. Pazarda ilk takasınızı tamamladığınızda, ne kadar küçük olursa olsun, ya da sizi içeri alan davette veya profilinizde bir kefil size kefil olduğunda açılır. O zamana kadar kart **henüz kredi yok** der. Elinizde tuttuğunuz Fasulyelerle yine de takas yapabilirsiniz.
 
 ## Kimler görebilir
 
@@ -48,7 +48,7 @@ Kredi limitinizin ne kadarını kullanabileceğiniz Tekliflerinize bağlıdır.
 - İlk Teklifiniz, insanların sizin için arkanızda durduğu her şeyi (bir kefalet, bir kredi limiti hediyesi, bilinen taban) açar ve bu kısım açık kalır: o Teklifi daha sonra kaldırmak onu kapatmaz. "Size verilen kredi" bölümüne bakın.
 - Takasla kazandığınız kısım, yayındaki Tekliflerinizle adım adım açılır: yayındaki 1 Teklif bunun ilk 200 kısmını açar, 2 Teklif 500, 3 Teklif 1.000, 4 Teklif 1.500 ve 5 Teklif 2.000 kısmını açar. Yayında Teklifiniz yoksa bu kısmın hiçbiri açık değildir.
 
-Kart neyin açık olduğunu söyler. Örneğin: "380 daha harcayabilirsiniz: yayındaki Teklifiniz 900 kredi limitinizin 500 kısmını açıyor." ve altında "400 şimdilik kapalı. Yayında bir Teklif daha eklerseniz 900 tutarının 800 kısmı açılır, yayındaki 3 Teklif tamamını açar." İlk Teklifinizden önce örneğin şöyle der: "Marty tarafından verilen 100 Fasulyeniz sizi bekliyor. Sunabileceğiniz tek bir şey paylaşın, onları kullanabilirsiniz." ya da "500 kredi limitiniz uykuda. Bir Teklif paylaşın, tamamı açılır."
+Neyin açık olduğunu **Cüzdan** sekmesi söyler. Örneğin: "380 daha harcayabilirsiniz: yayındaki Teklifiniz 900 kredi limitinizin 500 kısmını açıyor." ve altında "400 şimdilik kapalı. Yayında bir Teklif daha eklerseniz 900 tutarının 800 kısmı açılır, yayındaki 3 Teklif tamamını açar." İlk Teklifinizden önce örneğin şöyle der: "Marty tarafından verilen 100 Fasulyeniz sizi bekliyor. Sunabileceğiniz tek bir şey paylaşın, onları kullanabilirsiniz." ya da "500 kredi limitiniz uykuda. Bir Teklif paylaşın, tamamı açılır."
 
 ## Bilinen bir toplulukta
 
@@ -68,7 +68,7 @@ Bazı topluluklarda herhangi bir üye insanları davet edebilir, bu nedenle yön
 Topluluğunuzun yöneticileri bir üyenin kredi limitini dondurabilir: tamamını veya bilinen bir toplulukta teyit edilmiş bir üye olmaktan gelen kısmını.
 
 - Tamamını dondururlarsa veya teyit edilen kısım sahip olduğunuz limitin tamamıysa, Defter **Kredi limitiniz donduruldu** der: sürdüğü müddetçe eksiye harcama yapamazsınız ancak Fasulye satmaya ve almaya, sıfırın üzerinde sahip olduğunuzu harcamaya devam edebilirsiniz. Dondurduklarında ekside idiyseniz Defter kaç Fasulye ekside olduğunuzu da belirtir: Fasulye satmak veya almak sizi tekrar yukarı taşır ve sıfırın üzerine çıktığınızda sahip olduğunuzu harcayabilirsiniz.
-- Teyit edilen kısmı dondururlarsa ve ayrıca bir kefaletten, bir kredi limiti hediyesinden, takastan veya bir hibeden krediniz varsa, çubuk kalır ve altında teyit edilen kısmın dondurulduğunu ve geri kalanının eskisi gibi çalıştığını söyleyen bir not yer alır. Kalanın altındaysanız Defter **Harcama duraklatıldı** da der (aşağıda).
+- Teyit edilen kısmı dondururlarsa ve ayrıca bir kefaletten, bir kredi limiti hediyesinden, takastan veya bir hibeden krediniz varsa, çubuk kalır ve **Cüzdan** sekmesinde teyit edilen kısmın dondurulduğunu ve geri kalanının eskisi gibi çalıştığını söyleyen bir not yer alır. Kalanın altındaysanız Defter **Harcama duraklatıldı** da der (aşağıda).
 
 Kredi limitiniz donduruluyken bir kefil size kefil olamaz ve uygulama kefile bunu söyler.
 

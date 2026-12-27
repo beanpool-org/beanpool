@@ -38,7 +38,7 @@ interface Props {
 
 const card = 'bg-white dark:bg-nature-900 rounded-2xl border border-nature-200 dark:border-nature-800 shadow-sm overflow-hidden divide-y divide-nature-100 dark:divide-nature-800';
 const rowBtn = 'w-full min-h-[56px] px-4 py-3 flex items-center gap-3 text-left bg-transparent border-none cursor-pointer hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-nature-900 dark:text-white no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-inset';
-const label = 'text-xs font-bold uppercase tracking-wider text-nature-500 dark:text-nature-400 mb-2 mt-6 px-1';
+const label = 'text-xs font-bold uppercase tracking-wider text-text-muted mb-2 mt-6 px-1';
 
 function Rich({ text }: { text: string }) {
     return <>{splitBold(text).map((s, i) => (s.bold ? <strong key={i} className="font-bold text-nature-950 dark:text-white">{s.text}</strong> : <span key={i}>{s.text}</span>))}</>;
@@ -50,9 +50,9 @@ function Row({ title, sub, onClick, icon }: { title: string; sub?: string; onCli
             {icon && <span className="text-xl shrink-0" aria-hidden="true">{icon}</span>}
             <span className="flex-1 min-w-0">
                 <span className="block text-[15px] font-bold break-words">{title}</span>
-                {sub && <span className="block text-xs font-normal text-nature-500 dark:text-nature-300 mt-0.5 break-words">{sub}</span>}
+                {sub && <span className="block text-xs font-normal text-text-muted dark:text-nature-300 mt-0.5 break-words">{sub}</span>}
             </span>
-            <span className="text-nature-400 dark:text-nature-300 shrink-0" aria-hidden="true">›</span>
+            <span className="text-text-muted dark:text-nature-300 shrink-0" aria-hidden="true">›</span>
         </button>
     );
 }
@@ -131,7 +131,7 @@ export function MemberGuide({ onBack, onSuggest, feedbackLive = FEEDBACK_LIVE, i
                         onChange={e => setQuery(e.target.value)}
                         placeholder={t('Search the guide')}
                         aria-label={t('Search the guide')}
-                        className="flex-1 min-w-0 min-h-[46px] bg-transparent border-none outline-none text-base text-nature-900 dark:text-white placeholder:text-nature-400"
+                        className="flex-1 min-w-0 min-h-[46px] bg-transparent border-none outline-none text-base text-nature-900 dark:text-white placeholder:text-text-muted"
                     />
                 </label>
 
@@ -154,7 +154,7 @@ export function MemberGuide({ onBack, onSuggest, feedbackLive = FEEDBACK_LIVE, i
                                 <span className="text-xl shrink-0" aria-hidden="true">🏡</span>
                                 <span className="flex-1 min-w-0">
                                     <span className="block text-[15px] font-bold text-nature-900 dark:text-white break-all">{globalThis.location?.host || t('This community')}</span>
-                                    <span className="flex items-center gap-1.5 text-xs text-nature-500 dark:text-nature-400 mt-0.5">
+                                    <span className="flex items-center gap-1.5 text-xs text-text-muted mt-0.5">
                                         <span aria-hidden="true" className={`inline-block w-2.5 h-2.5 rounded-full ${status === 'online' ? 'bg-emerald-500' : status === 'offline' ? 'bg-red-500' : 'bg-nature-400'}`} />
                                         {status === 'online' ? t('Connected') : status === 'offline' ? t("Can't reach it right now") : t('Checking the connection…')}
                                     </span>
@@ -188,15 +188,15 @@ export function MemberGuide({ onBack, onSuggest, feedbackLive = FEEDBACK_LIVE, i
                                         <span className="text-xl shrink-0" aria-hidden="true">🌐</span>
                                         <span className="flex-1 min-w-0">
                                             <span className="block text-[15px] font-bold">{BEANPOOL_DOMAIN}</span>
-                                            <span className="block text-xs font-normal text-nature-500 dark:text-nature-300 mt-0.5">{t('The public website, to share with friends')}</span>
+                                            <span className="block text-xs font-normal text-text-muted dark:text-nature-300 mt-0.5">{t('The public website, to share with friends')}</span>
                                         </span>
-                                        <span className="text-nature-400 dark:text-nature-300 shrink-0" aria-hidden="true">↗</span>
+                                        <span className="text-text-muted dark:text-nature-300 shrink-0" aria-hidden="true">↗</span>
                                     </a>
                                 );
                             })}
                         </div>
 
-                        <p className="text-center text-xs text-nature-400 dark:text-nature-400 mt-6">
+                        <p className="text-center text-xs text-text-muted mt-6">
                             {source === 'bundled'
                                 ? t('Guide version {version} · built into the app', { version: guide.version })
                                 : t('Guide version {version} · updated from beanpool.org', { version: guide.version })}

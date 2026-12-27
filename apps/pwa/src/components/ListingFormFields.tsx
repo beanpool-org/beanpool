@@ -186,7 +186,7 @@ export function ListingReachField({
             <p className={`text-[13px] leading-snug mt-1.5 break-words ${
                 reach === 'peers' && reachPeers.length === 0
                     ? 'text-amber-600 dark:text-amber-400 font-medium'
-                    : 'text-nature-500 dark:text-nature-400'
+                    : 'text-text-muted'
             }`}>
                 {reach === 'local'
                     ? t("Stays on this community's board.")

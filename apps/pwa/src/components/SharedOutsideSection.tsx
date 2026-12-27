@@ -45,7 +45,7 @@ export function SharedOutsideSection() {
                 <button type="button" onClick={() => setOpen(o => !o)} className={rowClass} aria-expanded={open} data-testid="settings-shared-outside-row">
                     <span className="text-xl" aria-hidden="true">🔗</span>
                     <span className="flex-1 min-w-0 break-words">{t(W.sharedOutside)}</span>
-                    <span className="text-nature-400 dark:text-nature-300" aria-hidden="true">{open ? '▾' : '›'}</span>
+                    <span className="text-text-muted dark:text-nature-300" aria-hidden="true">{open ? '▾' : '›'}</span>
                 </button>
                 {open && (
                     <div className="px-4 pb-4 flex flex-col gap-3" data-testid="settings-shared-outside-list">

@@ -1710,7 +1710,7 @@ export function WebJoin({
                     </p>
                     <NoticeLine notice={notice} />
                     <button type="button" data-testid="join-abandon-confirm" disabled={busy} onClick={() => void abandonHeld()}
-                        style={{ ...primaryButton, background: '#b91c1c' }}>
+                        style={{ ...primaryButton, background: 'var(--bp-danger-fill)', color: 'var(--bp-danger-on)' }}>
                         {t('Let go of {name}', { name: callsign })}
                     </button>
                     <button type="button" style={quietButton} disabled={busy}

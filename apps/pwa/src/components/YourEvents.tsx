@@ -79,7 +79,7 @@ export function YourEvents({ identity, onOpen, refreshKey = 0 }: YourEventsProps
 
     return (
         <div data-testid="your-events" className="mb-6">
-            <h3 className="m-0 mb-2 text-xs font-black uppercase tracking-wider text-nature-500 dark:text-nature-400">
+            <h3 className="m-0 mb-2 text-xs font-black uppercase tracking-wider text-text-muted">
                 {t('Your events')}
             </h3>
             <div className="flex flex-col gap-3">

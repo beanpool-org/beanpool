@@ -190,7 +190,7 @@ export const EnterpriseLocationPicker: React.FC<EnterpriseLocationPickerProps> =
                 <button
                     type="button"
                     onClick={onClose}
-                    className="min-h-[44px] min-w-[44px] text-xs text-nature-500 dark:text-nature-400 hover:text-nature-900 dark:hover:text-white transition-colors"
+                    className="min-h-[44px] min-w-[44px] text-xs text-text-muted hover:text-nature-900 dark:hover:text-white transition-colors"
                     aria-label={t('Close location picker')}
                 >
                     ✕
@@ -245,7 +245,7 @@ export const EnterpriseLocationPicker: React.FC<EnterpriseLocationPickerProps> =
                 {/* Direct coordinate inputs for accessibility / testing */}
                 <div className="grid grid-cols-2 gap-2 text-xs">
                     <div className="min-w-0">
-                        <label className="block text-[10px] uppercase font-bold text-nature-500 dark:text-nature-400 mb-0.5" htmlFor={`lat-input-${treasury.publicKey}`}>
+                        <label className="block text-[10px] uppercase font-bold text-text-muted mb-0.5" htmlFor={`lat-input-${treasury.publicKey}`}>
                             {t('Latitude')}
                         </label>
                         <input
@@ -269,7 +269,7 @@ export const EnterpriseLocationPicker: React.FC<EnterpriseLocationPickerProps> =
                         />
                     </div>
                     <div className="min-w-0">
-                        <label className="block text-[10px] uppercase font-bold text-nature-500 dark:text-nature-400 mb-0.5" htmlFor={`lng-input-${treasury.publicKey}`}>
+                        <label className="block text-[10px] uppercase font-bold text-text-muted mb-0.5" htmlFor={`lng-input-${treasury.publicKey}`}>
                             {t('Longitude')}
                         </label>
                         <input

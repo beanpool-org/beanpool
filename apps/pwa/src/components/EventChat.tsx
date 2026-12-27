@@ -214,7 +214,7 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, onSent, refre
         return (
             <div data-testid="event-chat" className="h-full w-full flex flex-col">
                 <ChatHeader title={t('Event chat')} onBack={onBack} onOpenEvent={onOpenEvent} />
-                <p className="m-4 text-sm text-nature-500 dark:text-nature-400">{t('Opening the chat…')}</p>
+                <p className="m-4 text-sm text-text-muted">{t('Opening the chat…')}</p>
             </div>
         );
     }
@@ -260,7 +260,7 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, onSent, refre
 
             <div className="flex-1 min-h-0 overflow-y-auto px-3 py-2">
                 {view.messages.length === 0 ? (
-                    <p className="m-0 py-4 text-sm italic text-nature-500 dark:text-nature-400">
+                    <p className="m-0 py-4 text-sm italic text-text-muted">
                         {view.readOnly ? t('Nothing was said here.') : t('No messages yet. Say hello.')}
                     </p>
                 ) : (
@@ -272,7 +272,7 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, onSent, refre
                             // the phone draws it, with no author and nothing to remove.
                             if (m.type === 'system' || m.authorPubkey === 'SYSTEM') {
                                 return (
-                                    <li key={m.id} data-testid="event-chat-system-line" className="py-2 text-center text-xs text-nature-500 dark:text-nature-400 break-words">
+                                    <li key={m.id} data-testid="event-chat-system-line" className="py-2 text-center text-xs text-text-muted break-words">
                                         {eventChatSystemText(m.systemType, m.ciphertext)}
                                         <ChatLineTime at={m.timestamp} inside />
                                     </li>
@@ -293,7 +293,7 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, onSent, refre
                                             <span className="flex-1 min-w-[5rem] truncate text-sm font-bold text-nature-900 dark:text-white">{author}</span>
                                             <span data-testid="event-chat-time" className="flex-shrink-0 text-[11px] text-nature-700 dark:text-nature-400">{formatTime(m.timestamp)}</span>
                                         </div>
-                                        <p dir="auto" className={`m-0 mt-1 text-sm leading-relaxed whitespace-pre-wrap break-words select-text ${isRemoved ? 'italic text-nature-400 dark:text-nature-400' : 'text-nature-800 dark:text-nature-200'}`}>
+                                        <p dir="auto" className={`m-0 mt-1 text-sm leading-relaxed whitespace-pre-wrap break-words select-text ${isRemoved ? 'italic text-text-muted' : 'text-nature-800 dark:text-nature-200'}`}>
                                             <FoldedChatText text={decodeEventChatText(m.ciphertext, m.type, m.metadata)} enabled={!isRemoved} display="block" links={copyWords !== null} />
                                         </p>
                                         {(actions.copy || actions.remove) && (
@@ -344,7 +344,7 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, onSent, refre
                         type="button"
                         onClick={() => setImageNotice(null)}
                         aria-label={t('Dismiss')}
-                        className="flex-shrink-0 min-h-[48px] px-3 -mr-1 bg-transparent border-0 text-sm text-nature-500 dark:text-nature-400 cursor-pointer"
+                        className="flex-shrink-0 min-h-[48px] px-3 -mr-1 bg-transparent border-0 text-sm text-text-muted cursor-pointer"
                     >
                         ✕
                     </button>
@@ -405,7 +405,7 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, onSent, refre
                 </form>
             )}
 
-            <p data-testid="event-chat-notice" className="flex-shrink-0 m-0 px-3 py-1 md:pt-2 md:pb-3 text-[11px] text-nature-500 dark:text-nature-400 break-words">
+            <p data-testid="event-chat-notice" className="flex-shrink-0 m-0 px-3 py-1 md:pt-2 md:pb-3 text-[11px] text-text-muted break-words">
                 {view.notice}
             </p>
         </div>

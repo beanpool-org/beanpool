@@ -130,7 +130,7 @@ export function ReportModal({
                         onClick={close}
                         disabled={submitting}
                         aria-label={t('Close report dialog')}
-                        className="min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center text-nature-400 hover:text-nature-700 dark:hover:text-white bg-transparent border-none text-lg cursor-pointer p-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                        className="min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center text-text-muted hover:text-nature-700 dark:hover:text-white bg-transparent border-none text-lg cursor-pointer p-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
                     >
                         ✕
                     </button>
@@ -160,14 +160,14 @@ export function ReportModal({
                 )}
 
                 <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-nature-500 dark:text-nature-400 mb-2">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-text-muted mb-2">
                         {t('Select reason')}
                     </label>
                     <ReportReasons picked={selectedReason} onPick={setSelectedReason} />
                 </div>
 
                 <div>
-                    <label htmlFor="report-details" className="block text-xs font-bold uppercase tracking-wider text-nature-500 dark:text-nature-400 mb-2">
+                    <label htmlFor="report-details" className="block text-xs font-bold uppercase tracking-wider text-text-muted mb-2">
                         {t('Additional details (optional)')}
                     </label>
                     <textarea

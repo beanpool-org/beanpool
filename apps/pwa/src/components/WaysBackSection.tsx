@@ -144,7 +144,7 @@ export function WaysBackSection({ enrolled, adminsCopy = null, adminsCopyUnopena
             >
                 <span className="text-xl" aria-hidden="true">🗂️</span>
                 <span className="flex-1 min-w-0 break-words text-[15px] font-bold">{t(WAYS_BACK_WEB.title)}</span>
-                <span className="text-nature-500 dark:text-nature-300" aria-hidden="true">{open ? '˅' : '→'}</span>
+                <span className="text-text-muted dark:text-nature-300" aria-hidden="true">{open ? '˅' : '→'}</span>
             </button>
             {open && (
                 <div data-testid="ways-back" className={`${CARD} space-y-3 break-words`}>

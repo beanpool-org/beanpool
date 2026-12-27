@@ -74,7 +74,7 @@ export function SuggestChangeForm({ appVersion, onDone, submit = submitFeedback 
                 {t(FEEDBACK_LINES.notice)}
             </p>
 
-            <div className="text-xs font-bold uppercase tracking-wider text-nature-500 dark:text-nature-400 mb-2" id="suggest-kind-label">{t('What kind?')}</div>
+            <div className="text-xs font-bold uppercase tracking-wider text-text-muted mb-2" id="suggest-kind-label">{t('What kind?')}</div>
             <div className="flex flex-wrap gap-2 mb-5" role="radiogroup" aria-labelledby="suggest-kind-label">
                 {FEEDBACK_KINDS.map((k) => {
                     const on = kind === k.id;
@@ -95,7 +95,7 @@ export function SuggestChangeForm({ appVersion, onDone, submit = submitFeedback 
                 })}
             </div>
 
-            <label htmlFor="suggest-text" className="block text-xs font-bold uppercase tracking-wider text-nature-500 dark:text-nature-400 mb-2">{t('Your suggestion')}</label>
+            <label htmlFor="suggest-text" className="block text-xs font-bold uppercase tracking-wider text-text-muted mb-2">{t('Your suggestion')}</label>
             <textarea
                 id="suggest-text"
                 value={text}
@@ -104,11 +104,11 @@ export function SuggestChangeForm({ appVersion, onDone, submit = submitFeedback 
                 placeholder={t('What would make BeanPool better for your community? Any language is fine.')}
                 className="w-full p-3 rounded-xl border border-nature-300 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-base resize-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
             />
-            <div className={`text-xs text-right mt-1 mb-5 ${over ? 'text-red-600 dark:text-red-300 font-bold' : 'text-nature-500 dark:text-nature-400'}`}>
+            <div className={`text-xs text-right mt-1 mb-5 ${over ? 'text-red-600 dark:text-red-300 font-bold' : 'text-text-muted'}`}>
                 {count} / {FEEDBACK_TEXT_MAX}
             </div>
 
-            <label htmlFor="suggest-community" className="block text-xs font-bold uppercase tracking-wider text-nature-500 dark:text-nature-400 mb-2">{t('Your community (optional)')}</label>
+            <label htmlFor="suggest-community" className="block text-xs font-bold uppercase tracking-wider text-text-muted mb-2">{t('Your community (optional)')}</label>
             <input
                 id="suggest-community"
                 type="text"
@@ -119,7 +119,7 @@ export function SuggestChangeForm({ appVersion, onDone, submit = submitFeedback 
                 placeholder={t("Leave blank if you'd rather not say")}
                 className="w-full min-h-[48px] p-3 rounded-xl border border-nature-300 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
             />
-            <p className="text-xs text-nature-500 dark:text-nature-400 mt-1 mb-5">{t('Helps us see how many places ask for the same thing.')}</p>
+            <p className="text-xs text-text-muted mt-1 mb-5">{t('Helps us see how many places ask for the same thing.')}</p>
 
             {error && (
                 <div role="alert" className="mb-4 p-3 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 text-sm font-semibold text-red-700 dark:text-red-300">

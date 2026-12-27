@@ -8,6 +8,9 @@
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import markerIconUrl from 'leaflet/dist/images/marker-icon.png';
+import markerIcon2xUrl from 'leaflet/dist/images/marker-icon-2x.png';
+import markerShadowUrl from 'leaflet/dist/images/marker-shadow.png';
 import { t } from '@beanpool/core';
 import { type RadiusSettings } from '../lib/geo';
 
@@ -24,6 +27,20 @@ const RADIUS_STEPS = [0.1, 0.2, 0.5, 1, 2, 5, 10, 15, 25, 50];
 const NEUTRAL_CENTER: [number, number] = [20, 0];
 const NEUTRAL_ZOOM = 2;
 const DEFAULT_ZOOM = 11;
+
+/**
+ * Leaflet's own pin, with its three pictures bundled. Left to find them itself it reads the folder out of the stylesheet, which
+ * in a built app has renamed them, and asks for /marker-icon-2x.png and /marker-shadow.png: 404, and the pin a member drags is
+ * a broken picture. The sizes and anchors are Leaflet's defaults, so it looks and drags as it did.
+ */
+const centrePin = () => L.icon({
+    iconUrl: markerIconUrl,
+    iconRetinaUrl: markerIcon2xUrl,
+    shadowUrl: markerShadowUrl,
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+    shadowSize: [41, 41],
+});
 
 function resolveCenter(
     initial?: RadiusSettings | null,
@@ -93,6 +110,7 @@ export function RadiusPickerPage({ initial, defaultRadius = 20, nodeCenter, onAp
 
         // Center marker
         const marker = L.marker(center, {
+            icon: centrePin(),
             draggable: true
         }).addTo(map);
 
@@ -197,7 +215,7 @@ export function RadiusPickerPage({ initial, defaultRadius = 20, nodeCenter, onAp
         >
             {/* Header */}
             <div style={{
-                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem',
                 padding: '0.75rem 1rem',
                 background: 'var(--bg-secondary)',
                 borderBottom: '1px solid var(--border-secondary)',

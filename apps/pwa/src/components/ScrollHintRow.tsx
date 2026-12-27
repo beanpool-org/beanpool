@@ -54,7 +54,8 @@ export function ScrollHintRow({ children, testId, className = '', role, 'aria-la
         const clearPx = HINT_CLEAR_REM * rootPx;
         if (box.left < row.left) el.scrollLeft -= row.left - box.left;
         else if (box.right > row.right - clearPx && el.scrollWidth - el.clientWidth - el.scrollLeft > SLACK_PX) {
-            el.scrollLeft += box.right - (row.right - clearPx);
+            // Never so far that its start leaves the row: a chip wider than the room beside the › keeps its first words.
+            el.scrollLeft += Math.min(box.right - (row.right - clearPx), box.left - row.left);
         }
     });
     useLayoutEffect(() => {

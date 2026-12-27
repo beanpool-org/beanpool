@@ -221,18 +221,18 @@ export function ProposeDecisionModal({
             aria-labelledby="propose-modal-title"
         >
             <div
-                className="relative bg-nature-900 border border-nature-800 rounded-t-2xl sm:rounded-2xl w-full sm:max-w-xl max-h-[90vh] overflow-y-auto shadow-2xl p-6 flex flex-col gap-4 text-white"
+                className="relative bg-white dark:bg-nature-900 border border-border-primary rounded-t-2xl sm:rounded-2xl w-full sm:max-w-xl max-h-[90vh] overflow-y-auto shadow-2xl p-6 flex flex-col gap-4 text-text-primary dark:text-white"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Header */}
-                <div className="flex items-center justify-between border-b border-nature-800 pb-3">
+                <div className="flex items-center justify-between border-b border-border-primary pb-3">
                     <h2 id="propose-modal-title" className="text-lg font-bold flex items-center gap-2">
                         <span aria-hidden="true">🌱</span> {t('Propose a Community Decision')}
                     </h2>
                     <button
                         type="button"
                         onClick={onClose}
-                        className="text-nature-400 hover:text-white p-1 text-lg rounded-lg transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        className="text-text-muted hover:text-text-primary dark:hover:text-white p-1 text-lg rounded-lg transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                         aria-label={t('Close modal')}
                     >
                         ✕
@@ -240,7 +240,7 @@ export function ProposeDecisionModal({
                 </div>
 
                 {error && (
-                    <div className="bg-red-500/10 border border-red-500/30 text-red-300 text-sm p-3 rounded-xl">
+                    <div className="bg-red-500/10 border border-red-500/30 text-bp-ink-danger text-sm p-3 rounded-xl">
                         {error}
                     </div>
                 )}
@@ -248,7 +248,7 @@ export function ProposeDecisionModal({
                 <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                     {/* What it touches */}
                     <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-nature-400 mb-2">
+                        <label className="block text-xs font-bold uppercase tracking-wider text-text-muted mb-2">
                             {t('What does this decision touch? (§3.6)')}
                         </label>
                         <div className="grid grid-cols-2 gap-2">
@@ -260,8 +260,8 @@ export function ProposeDecisionModal({
                                     onClick={() => setTouches(opt.id)}
                                     className={`py-2 px-3 min-h-[44px] rounded-xl border text-sm font-semibold flex items-center justify-center gap-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
                                         touches === opt.id
-                                            ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300'
-                                            : 'bg-nature-800/60 border-nature-700 text-nature-400 hover:border-nature-600'
+                                            ? 'bg-bp-chip-ok-tint border-bp-commit-fill text-bp-chip-ok-ink dark:bg-emerald-500/20 dark:border-emerald-500 dark:text-emerald-300'
+                                            : 'bg-bg-card border-border-input text-text-muted dark:text-nature-300 hover:border-nature-600 dark:bg-nature-800/60 dark:border-nature-700 dark:hover:border-nature-600'
                                     }`}
                                 >
                                     <span aria-hidden="true">{opt.icon}</span>
@@ -273,7 +273,7 @@ export function ProposeDecisionModal({
 
                     {/* Title */}
                     <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-nature-400 mb-1">
+                        <label className="block text-xs font-bold uppercase tracking-wider text-text-muted mb-1">
                             {t('Title')}
                         </label>
                         <input
@@ -281,14 +281,14 @@ export function ProposeDecisionModal({
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
                             placeholder={t('e.g. Grant 200 beans to the Tool Library')}
-                            className="w-full bg-nature-800/80 border border-nature-700 rounded-xl px-3 py-2 text-sm text-white placeholder-nature-500 focus:outline-none focus:border-emerald-500"
+                            className="w-full bg-white dark:bg-nature-800/80 border border-border-input dark:border-nature-700 rounded-xl px-3 py-2 text-sm text-text-primary dark:text-white placeholder-text-muted dark:placeholder-nature-500 focus:outline-none focus:border-emerald-500"
                             required
                         />
                     </div>
 
                     {/* Description */}
                     <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-nature-400 mb-1">
+                        <label className="block text-xs font-bold uppercase tracking-wider text-text-muted mb-1">
                             {t('Description & Rationale')}
                         </label>
                         <textarea
@@ -296,14 +296,14 @@ export function ProposeDecisionModal({
                             onChange={(e) => setDescription(e.target.value)}
                             placeholder={t('Explain why this decision is needed, the plan, and who will oversee it.')}
                             rows={3}
-                            className="w-full bg-nature-800/80 border border-nature-700 rounded-xl px-3 py-2 text-sm text-white placeholder-nature-500 focus:outline-none focus:border-emerald-500"
+                            className="w-full bg-white dark:bg-nature-800/80 border border-border-input dark:border-nature-700 rounded-xl px-3 py-2 text-sm text-text-primary dark:text-white placeholder-text-muted dark:placeholder-nature-500 focus:outline-none focus:border-emerald-500"
                             required
                         />
                     </div>
 
                     {/* Effect Selection */}
                     <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-nature-400 mb-2">
+                        <label className="block text-xs font-bold uppercase tracking-wider text-text-muted mb-2">
                             {t('Specific Action / Effect')}
                         </label>
                         <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1" role="radiogroup" aria-label={t('Specific Action or Effect')}>
@@ -318,13 +318,13 @@ export function ProposeDecisionModal({
                                     className={`w-full text-left p-2.5 rounded-xl border transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
                                         effect === eff.id
                                             ? 'bg-emerald-500/15 border-emerald-500'
-                                            : 'bg-nature-800/40 border-nature-700 hover:border-nature-600'
+                                            : 'bg-bg-card border-border-input hover:border-nature-600 dark:bg-nature-800/40 dark:border-nature-700'
                                     } ${submitting ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
                                 >
-                                    <div className={`text-sm font-semibold ${effect === eff.id ? 'text-emerald-300' : 'text-white'}`}>
+                                    <div className={`text-sm font-semibold ${effect === eff.id ? 'text-bp-ink-success dark:text-emerald-300' : 'text-text-primary dark:text-white'}`}>
                                         {t(eff.label)}
                                     </div>
-                                    <div className="text-xs text-nature-400 leading-tight mt-0.5">
+                                    <div className="text-xs text-text-muted leading-tight mt-0.5">
                                         {t(eff.desc)}
                                     </div>
                                 </button>
@@ -332,7 +332,7 @@ export function ProposeDecisionModal({
                         </div>
                         {/* Removal by vote S3: in place of proposing a removal, the way a member asks for one */}
                         {touches === 'member' && (
-                            <p className="text-xs text-nature-300 leading-snug mt-2" data-testid="removal-follows-a-pause">
+                            <p className="text-xs text-text-secondary dark:text-nature-300 leading-snug mt-2" data-testid="removal-follows-a-pause">
                                 {removalVoteNote()}
                             </p>
                         )}
@@ -341,7 +341,7 @@ export function ProposeDecisionModal({
                     {/* Enterprise Input for remove_lead_keeper and write_off_deficit */}
                     {(effect === 'remove_lead_keeper' || effect === 'write_off_deficit') && (
                         <div>
-                            <label className="block text-xs font-bold uppercase tracking-wider text-nature-400 mb-1">
+                            <label className="block text-xs font-bold uppercase tracking-wider text-text-muted mb-1">
                                 {t('Project or enterprise')}
                             </label>
                             {treasuries.length > 0 && (
@@ -353,8 +353,8 @@ export function ProposeDecisionModal({
                                             onClick={() => setEnterprisePubkey(tr.publicKey)}
                                             className={`px-2.5 py-1 rounded-lg border text-xs font-semibold transition-all ${
                                                 enterprisePubkey === tr.publicKey
-                                                    ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300'
-                                                    : 'bg-nature-800/60 border-nature-700 text-nature-300 hover:border-nature-600'
+                                                    ? 'bg-bp-chip-ok-tint border-bp-commit-fill text-bp-chip-ok-ink dark:bg-emerald-500/20 dark:border-emerald-500 dark:text-emerald-300'
+                                                    : 'bg-bg-card border-border-input text-text-secondary hover:border-nature-600 dark:bg-nature-800/60 dark:border-nature-700 dark:text-nature-300 dark:hover:border-nature-600'
                                             }`}
                                         >
                                             {tr.name}
@@ -367,7 +367,7 @@ export function ProposeDecisionModal({
                                 value={enterprisePubkey}
                                 onChange={(e) => setEnterprisePubkey(e.target.value)}
                                 placeholder={t('Or enter its public key...')}
-                                className="w-full bg-nature-800/80 border border-nature-700 rounded-xl px-3 py-2 text-sm text-white placeholder-nature-500 focus:outline-none focus:border-emerald-500"
+                                className="w-full bg-white dark:bg-nature-800/80 border border-border-input dark:border-nature-700 rounded-xl px-3 py-2 text-sm text-text-primary dark:text-white placeholder-text-muted dark:placeholder-nature-500 focus:outline-none focus:border-emerald-500"
                                 required
                             />
                         </div>
@@ -376,7 +376,7 @@ export function ProposeDecisionModal({
                     {/* Subject Input */}
                     {touches === 'member' && (
                         <div>
-                            <label className="block text-xs font-bold uppercase tracking-wider text-nature-400 mb-1">
+                            <label className="block text-xs font-bold uppercase tracking-wider text-text-muted mb-1">
                                 {effect === 'remove_lead_keeper' ? lead.label : t('Target Member Callsign or Public Key')}
                             </label>
                             <input
@@ -384,14 +384,14 @@ export function ProposeDecisionModal({
                                 value={subject}
                                 onChange={(e) => setSubject(e.target.value)}
                                 placeholder={effect === 'remove_lead_keeper' ? lead.placeholder : t('Enter member callsign or pubkey...')}
-                                className="w-full bg-nature-800/80 border border-nature-700 rounded-xl px-3 py-2 text-sm text-white placeholder-nature-500 focus:outline-none focus:border-emerald-500"
+                                className="w-full bg-white dark:bg-nature-800/80 border border-border-input dark:border-nature-700 rounded-xl px-3 py-2 text-sm text-text-primary dark:text-white placeholder-text-muted dark:placeholder-nature-500 focus:outline-none focus:border-emerald-500"
                             />
                         </div>
                     )}
 
                     {effect === 'grant_enterprise' && (
                         <div>
-                            <label className="block text-xs font-bold uppercase tracking-wider text-nature-400 mb-1">
+                            <label className="block text-xs font-bold uppercase tracking-wider text-text-muted mb-1">
                                 {t('Project or enterprise public key')}
                             </label>
                             <input
@@ -399,9 +399,9 @@ export function ProposeDecisionModal({
                                 value={subject}
                                 onChange={(e) => setSubject(e.target.value)}
                                 placeholder={t('Enter its public key...')}
-                                className="w-full bg-nature-800/80 border border-nature-700 rounded-xl px-3 py-2 text-sm text-white placeholder-nature-500 focus:outline-none focus:border-emerald-500"
+                                className="w-full bg-white dark:bg-nature-800/80 border border-border-input dark:border-nature-700 rounded-xl px-3 py-2 text-sm text-text-primary dark:text-white placeholder-text-muted dark:placeholder-nature-500 focus:outline-none focus:border-emerald-500"
                             />
-                            <label className="block text-xs font-bold uppercase tracking-wider text-nature-400 mt-2 mb-1">
+                            <label className="block text-xs font-bold uppercase tracking-wider text-text-muted mt-2 mb-1">
                                 {t('Grant Amount (Beans)')}
                             </label>
                             <input
@@ -410,14 +410,14 @@ export function ProposeDecisionModal({
                                 value={grantAmount}
                                 onChange={(e) => setGrantAmount(e.target.value)}
                                 placeholder={t('e.g. {amount}', { amount: 250 })}
-                                className="w-full bg-nature-800/80 border border-nature-700 rounded-xl px-3 py-2 text-sm text-white placeholder-nature-500 focus:outline-none focus:border-emerald-500"
+                                className="w-full bg-white dark:bg-nature-800/80 border border-border-input dark:border-nature-700 rounded-xl px-3 py-2 text-sm text-text-primary dark:text-white placeholder-text-muted dark:placeholder-nature-500 focus:outline-none focus:border-emerald-500"
                             />
                         </div>
                     )}
 
                     {effect === 'grant_hardship' && (
                         <div>
-                            <label className="block text-xs font-bold uppercase tracking-wider text-nature-400 mb-1">
+                            <label className="block text-xs font-bold uppercase tracking-wider text-text-muted mb-1">
                                 {t('Recipient Member Public Key')}
                             </label>
                             <input
@@ -425,9 +425,9 @@ export function ProposeDecisionModal({
                                 value={subject}
                                 onChange={(e) => setSubject(e.target.value)}
                                 placeholder={t('Enter recipient pubkey...')}
-                                className="w-full bg-nature-800/80 border border-nature-700 rounded-xl px-3 py-2 text-sm text-white placeholder-nature-500 focus:outline-none focus:border-emerald-500"
+                                className="w-full bg-white dark:bg-nature-800/80 border border-border-input dark:border-nature-700 rounded-xl px-3 py-2 text-sm text-text-primary dark:text-white placeholder-text-muted dark:placeholder-nature-500 focus:outline-none focus:border-emerald-500"
                             />
-                            <label className="block text-xs font-bold uppercase tracking-wider text-nature-400 mt-2 mb-1">
+                            <label className="block text-xs font-bold uppercase tracking-wider text-text-muted mt-2 mb-1">
                                 {t('Hardship Amount (Beans)')}
                             </label>
                             <input
@@ -436,18 +436,18 @@ export function ProposeDecisionModal({
                                 value={grantAmount}
                                 onChange={(e) => setGrantAmount(e.target.value)}
                                 placeholder={t('e.g. {amount}', { amount: 100 })}
-                                className="w-full bg-nature-800/80 border border-nature-700 rounded-xl px-3 py-2 text-sm text-white placeholder-nature-500 focus:outline-none focus:border-emerald-500"
+                                className="w-full bg-white dark:bg-nature-800/80 border border-border-input dark:border-nature-700 rounded-xl px-3 py-2 text-sm text-text-primary dark:text-white placeholder-text-muted dark:placeholder-nature-500 focus:outline-none focus:border-emerald-500"
                             />
                         </div>
                     )}
 
                     {/* No Bond Info Banner */}
-                    <div className="bg-nature-800/40 border border-nature-700/60 rounded-xl p-3 flex items-start gap-2 text-xs text-nature-300">
-                        <span className="text-emerald-400 text-sm" aria-hidden="true">🛡️</span>
+                    <div className="bg-nature-100 dark:bg-nature-800/40 border border-border-primary dark:border-nature-700/60 rounded-xl p-3 flex items-start gap-2 text-xs text-text-secondary dark:text-nature-300">
+                        <span className="text-bp-ink-success text-sm" aria-hidden="true">🛡️</span>
                         <div>
                             <Sentence
                                 text={t('{bond} Open to members who have completed a trade, and to node admins. Open for 7 days, executing automatically on pass.')}
-                                parts={{ bond: <span className="font-bold text-white">{t('No bond required.')}</span> }}
+                                parts={{ bond: <span className="font-bold text-text-primary dark:text-white">{t('No bond required.')}</span> }}
                             />
                         </div>
                     </div>
@@ -457,7 +457,7 @@ export function ProposeDecisionModal({
                         <button
                             type="button"
                             onClick={onClose}
-                            className="flex-1 min-h-[44px] py-2.5 px-4 rounded-xl border border-nature-700 text-nature-300 hover:bg-nature-800 font-semibold text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                            className="flex-1 min-h-[44px] py-2.5 px-4 rounded-xl border border-border-input dark:border-nature-700 text-text-secondary dark:text-nature-300 hover:bg-nature-100 dark:hover:bg-nature-800 font-semibold text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                         >
                             {t('Cancel')}
                         </button>

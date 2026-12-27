@@ -57,7 +57,8 @@ export function goToWebNeedsTarget(target: NeedsTarget, onNavigate?: (tab: strin
         case 'my-deals': return onNavigate('marketplace');
         case 'decide': return onNavigate(...DECIDE_DOOR);
         case 'chat': return onNavigate('messages', target.conversationId);
-        case 'unread-messages': case 'your-groups': return onNavigate('messages');
+        case 'unread-messages': return onNavigate('messages');
+        case 'your-groups': return onNavigate('messages-groups');
         case 'enterprise': return onNavigate('enterprise', target.id);
         case 'group': return onNavigate('group', target.id);
         case 'invite': return onNavigate('group', target.id);
@@ -92,7 +93,7 @@ export function goToNoticeTarget(kind: string, data: Record<string, unknown>, on
     if (!onNavigate) return;
     const id = (v: unknown) => (typeof v === 'string' && v.length > 0 && v.length <= 200 ? v : undefined);
     switch (data.screen) {
-        case 'requests': return onNavigate('messages');
+        case 'requests': return onNavigate('messages-requests');
         case 'post': if (id(data.postId)) return onNavigate('marketplace', id(data.postId), id(data.txId)); break;
         case 'chat': if (id(data.conversationId)) return onNavigate('messages', id(data.conversationId)); break;
         case 'enterprise': if (id(data.publicKey)) return onNavigate('enterprise', id(data.publicKey)); break;

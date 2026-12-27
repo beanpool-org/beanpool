@@ -6,9 +6,9 @@
  * chat keeps what was here and says why, with no box to write in. Also the convenor's side: the group's guests and Add
  * someone from another community (GroupGuestsPanel).
  */
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import {
-    GUEST_CHAT_WORDS, GUEST_LINE_TEXT_MAX, addressCardFromText, guestAccess, guestChatAuthorName, guestClosedWords, guestNameLine, guestViewerOf, t,
+    GUEST_CHAT_WORDS, GUEST_LINE_TEXT_MAX, addressCardFromText, guestAccess, guestChatAuthorName, guestClosedWords, guestNameLine, guestViewerOf, rowTime, t,
     type GuestChat, type GuestLineState,
 } from '@beanpool/core';
 import { outsideErrorWords } from '../lib/outside-mail';
@@ -68,18 +68,24 @@ export function guestChatAsListed(c: GuestChat): OutsideChat {
 }
 
 /** A group chat elsewhere, in the chat list: the group's name, its community under it. */
-export function GuestChatRow({ chat, onOpen }: { chat: GuestChat; onOpen: () => void }) {
+export function GuestChatRow({ chat, face, onOpen }: { chat: GuestChat; face?: ReactNode; onOpen: () => void }) {
     const last = chat.lines[chat.lines.length - 1];
     return (
         <button type="button" data-testid="guest-chat-row" onClick={onOpen} style={{
-            display: 'block', width: '100%', textAlign: 'left', padding: '0.75rem 1rem', minHeight: '44px', background: 'none', border: 'none',
-            color: 'var(--text-primary)', font: 'inherit', cursor: 'pointer',
+            display: 'flex', alignItems: 'center', gap: '0.75rem', width: '100%', textAlign: 'left', padding: '0.5rem 1rem', minHeight: '44px',
+            background: 'none', border: 'none', color: 'var(--text-primary)', font: 'inherit', cursor: 'pointer',
         }}>
-            <span style={{ display: 'block', fontWeight: 600, fontSize: '0.95rem', ...wrap }}>{chat.name || t('Group chat')}</span>
-            <span data-testid="guest-chat-row-home" style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-secondary)', ...wrap }}>
-                <span aria-hidden="true">👥 </span>{chat.host}
+            {face}
+            <span style={{ flex: 1, minWidth: 0 }}>
+                <span style={{ display: 'flex', alignItems: 'baseline', gap: '0.4rem' }}>
+                    <span style={{ minWidth: 0, fontWeight: 600, fontSize: '0.95rem', ...wrap }}>{chat.name || t('Group chat')}</span>
+                    <span data-testid="chat-row-time" style={{ marginLeft: 'auto', flexShrink: 0, fontSize: '0.75rem', color: 'var(--text-muted)' }}>{rowTime(new Date(last?.at ?? chat.updatedAt).toISOString())}</span>
+                </span>
+                <span data-testid="guest-chat-row-home" style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-secondary)', ...wrap }}>
+                    <span aria-hidden="true">👥 </span>{chat.host}
+                </span>
+                {last && <span style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{last.text}</span>}
             </span>
-            {last && <span style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{last.text}</span>}
         </button>
     );
 }

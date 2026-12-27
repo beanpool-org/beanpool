@@ -1444,6 +1444,28 @@ async function main(): Promise<void> {
         assert(a.body?.me?.firstOffer === true, `E: with no card asked for at all, Alice's me.firstOffer is there (${a.body?.me?.firstOffer})`);
     }
 
+    {
+        // The lines an app words in the member's own language carry their facts beside the English (walk of 1.4.11: the
+        // admin line and a group's new lines stayed English on a German phone).
+        const { grantNodeRole } = await import('./engine/node-roles.js');
+        const marshal = member('HomeMarshal');
+        grantNodeRole(marshal.pk, 'moderator', 'owner:password');
+        assert(!!se.submitReport(alice.pk, bob.pk, 'HomeSentinel a report to word'), 'setup: a report to review');
+        const hall = se.createGroup({ name: 'HomeSentinel working bee', createdBy: marshal.pk });
+        // A line in the same millisecond as her joining would not count as new to her.
+        await new Promise(r => setTimeout(r, 10));
+        chatLine(hall.id, bob, 'HomeSentinel see you at the hall');
+        const items: any[] = (await get('/api/home?cards=needs', marshal)).body?.cards?.needs?.items ?? [];
+        const adminLine = items.find(i => i.kind === 'admin');
+        assert(adminLine?.label === '1 report to review'
+            && JSON.stringify(adminLine?.queue) === JSON.stringify([{ kind: 'reports', count: 1, label: 'Reports to review' }])
+            && typeof adminLine?.decisions === 'boolean',
+            `the admin line carries its queue and the Decisions switch beside the English (${JSON.stringify(adminLine)})`);
+        const groupLine = items.find(i => i.kind === 'group');
+        assert(groupLine?.label === '1 new line in HomeSentinel working bee' && groupLine?.name === 'HomeSentinel working bee' && groupLine?.lines === 1,
+            `a group's line carries its name and new lines beside the English (${JSON.stringify(groupLine)})`);
+    }
+
     // ── 8. the other runs ───────────────────────────────────────────────────────────────────────────────────────
     for (const [kind, what] of [
         ['global', 'the global profile'], ['open-reads', 'a local node with ENFORCE_READ_AUTH=false'], ['fresh-ledger', 'a local node whose ledger never moved'],

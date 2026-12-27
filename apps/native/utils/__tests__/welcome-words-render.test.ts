@@ -562,7 +562,7 @@ describe('the join wizard in the pseudo-locale: every sentence through t(), at 3
         await press('Next →', 'xx');
         check('Your name, no answer from the check yet');
         await type('Community name or address (e.g. riverside)', 'mullum', 'xx');
-        await type('Your name or nickname', 'Sally', 'xx');
+        await type('Your name', 'Sally', 'xx');
         phone.invite = { valid: false, reason: 'used' };
         await press('Join', 'xx');
         expect(host!.textContent).toContain(pseudoLocalise('This invite has already been used — each one works exactly once. Ask whoever invited you to send a fresh one (it only takes them a minute).'));
@@ -578,7 +578,7 @@ describe('the join wizard in the pseudo-locale: every sentence through t(), at 3
         await mount('xx');
         await enterInvite('BP-ABCD-1234', 'xx');
         await type('Community name or address (e.g. riverside)', 'mullum', 'xx');
-        await type('Your name or nickname', 'Sally', 'xx');
+        await type('Your name', 'Sally', 'xx');
         await press('Join', 'xx');
         expect(host!.textContent).toContain(pseudoLocalise(noAnswer));
         expect(host!.textContent).not.toContain(pseudoLocalise('Failed to register identity: {reason}').replace('{reason}', ''));
@@ -592,7 +592,7 @@ describe('the join wizard in the pseudo-locale: every sentence through t(), at 3
         await mount('xx');
         await enterInvite('BP-ABCD-1234', 'xx');
         await type('Community name or address (e.g. riverside)', 'mullum', 'xx');
-        await type('Your name or nickname', 'Sally', 'xx');
+        await type('Your name', 'Sally', 'xx');
         await press('Join', 'xx');
         // Your photo (slice S3): its title, the step bar's second dot, and no second greeting (the name screen's band said it).
         expect(host!.textContent).toContain(pseudoLocalise('Choose your look'));
@@ -640,7 +640,7 @@ describe('the join wizard in the pseudo-locale: every sentence through t(), at 3
         await mount('en');
         await enterInvite('BP-ABCD-1234', 'en');
         await type('Community name or address (e.g. riverside)', 'riverside', 'en');
-        await type('Your name or nickname', 'Sally', 'en');
+        await type('Your name', 'Sally', 'en');
         await press('Join', 'en');
         await press('Skip for now', 'en');
         // Everything opened: the sign-in tile's panel, the words, and the tick.
@@ -1032,7 +1032,7 @@ describe("the global community's door in the pseudo-locale", () => {
         await press('Continue with Google', 'xx');
         expect(host!.textContent).toContain(pseudoLocalise('✅ Signed in with {provider}').replace('{provider}', 'Google'));
         check('the door, the name step');
-        await type('Your name or nickname', 'Sally', 'xx');
+        await type('Your name', 'Sally', 'xx');
         door.answer = { kind: 'already_joined', message: DOOR_MESSAGES.alreadyJoined };
         await press('Join →', 'xx');
         expect(host!.textContent).toContain(pseudoLocalise(DOOR_MESSAGES.alreadyJoined));
@@ -1353,7 +1353,7 @@ describe('which community the join screens name (N1): the greeting', () => {
     const fill = async (lang: UiLang, address = 'mullum') => {
         await enterInvite('BP-ABCD-1234', lang);
         await type('Community name or address (e.g. riverside)', address, lang);
-        await type('Your name or nickname', 'Sally', lang);
+        await type('Your name', 'Sally', lang);
     };
 
     it('the name screen: "You\'re invited" before the check answers, never "Join BeanPool"', async () => {

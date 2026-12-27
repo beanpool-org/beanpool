@@ -351,7 +351,7 @@ describe('What needs you: 🛡️ admin work (owners and admins only)', () => {
         expect(label(item('suspensions', 1, 'decisions'))).toBe('1 emergency suspension the community is voting on');
         expect(label(item('removals', 1, 'decisions'))).toBe('1 removal in its 7-day grace period');
         expect(label(item('removals', 2, 'decisions'))).toBe('2 removals in their 7-day grace period');
-        expect(label(item('unclean_shutdown', 1, 'home'))).toBe('The node restarted after an unclean shutdown');
+        expect(label(item('unclean_shutdown', 1, 'home'))).toBe("Your community's server restarted after an unclean shutdown");
         expect(label(item('reports', 2, 'moderation'), item('disputes', 1, 'disputes')))
             .toBe('2 reports to review and 1 stalled trade awaiting a ruling');
         expect(label(item('reports', 1, 'moderation'), item('disputes', 1, 'disputes'), item('suspensions', 2, 'decisions')))
@@ -379,12 +379,12 @@ describe('What needs you: 🛡️ admin work (owners and admins only)', () => {
         const el = phoneCatalog('el');
         const restarted = 'έγινε επανεκκίνηση του κόμβου μετά από μη ομαλό τερματισμό';
         try {
-            setLanguage('el', [{ ...el, 'the node restarted after an unclean shutdown': restarted }]);
+            setLanguage('el', [{ ...el, "your community's server restarted after an unclean shutdown": restarted }]);
             const shown = admin('owner', queue(item('unclean_shutdown', 1, 'home')))[0].label;
             expect(shown).toBe(`Έ${restarted.slice(1)}`);
             // The shipped line, which starts with "ο", reads as before.
             setLanguage('el', [el]);
-            expect(admin('owner', queue(item('unclean_shutdown', 1, 'home')))[0].label).toBe(`Ο${(el['the node restarted after an unclean shutdown'] as string).slice(1)}`);
+            expect(admin('owner', queue(item('unclean_shutdown', 1, 'home')))[0].label).toBe(`Ο${(el["your community's server restarted after an unclean shutdown"] as string).slice(1)}`);
         } finally {
             setLanguage('en');
         }

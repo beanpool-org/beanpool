@@ -25,8 +25,8 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import {
-    BELL_EVENTS, BELL_PAGE_EVENT, bellBadge, bellClearWords, bellLabel, bellReadWords, capitalFirst, createRefreshGate, inviteAskNeedsLine, isOwnInviteChange,
-    isPushNoticeKind, knowledgeToCheckLine, NEEDS_YOU_PRIORITY, needsYouCounts, PUSH_NOTICE_KINDS, timeAgo, withoutBellNotices, type BellNotice, type NeedsYouKind,
+    BELL_EVENTS, BELL_PAGE_EVENT, bellBadge, bellClearWords, bellLabel, bellReadWords, createRefreshGate, isOwnInviteChange,
+    isPushNoticeKind, nodeNeedsWords, NEEDS_YOU_PRIORITY, needsYouCounts, PUSH_NOTICE_KINDS, timeAgo, withoutBellNotices, type BellNotice, type NeedsYouKind,
 } from '@beanpool/core';
 import { t } from '@beanpool/core';
 import { DECIDE_DOOR, type NeedsItem, type NeedsTarget } from '../lib/home-cards';
@@ -273,10 +273,9 @@ export function NeedsYouIcons({
 
     // Filter out 'admin' (which requires phone unlock and has no web equivalent)
     const filterAndSort = useCallback((items: NeedsItem[]) => {
-        // The node writes a line in English; the two this app can say itself are said in the member's language.
         const supported = items.filter(i => (i.kind as string) !== 'admin')
-            .map(i => (i.kind === 'ask' ? { ...i, label: capitalFirst(inviteAskNeedsLine(i.count)) }
-                : i.kind === 'learn' ? { ...i, label: knowledgeToCheckLine(i.count) } : i));
+            // Worded here from the facts the node sends, in the member's language (core needs-you-words.ts).
+            .map(i => ({ ...i, label: nodeNeedsWords(i) ?? i.label }));
         const rank = (k: WebNeedsKind) => WEB_NEEDS_PRIORITY.indexOf(k);
         return [...supported].sort((a, b) => rank(a.kind) - rank(b.kind));
     }, []);

@@ -4,7 +4,7 @@
  * (utils/__tests__/needs-you.test.ts); the component only loads the data and draws the result.
  */
 
-import { capitalFirst, closingDaysAway, dealsNeedingMe, fitNeedsYou, formatDate, standingNeedsLines, type StandingAsk, type StandingPeriodUnit, type StandingPhase, inviteAskNeedsLine, isOwnInviteChange, knowledgeToCheckLine, NEEDS_YOU_PRIORITY, NEEDS_YOU_SLOT, needsYouRowOrder, t, tn, type NeedsYouKind } from '@beanpool/core';
+import { adminQueueItemWords, adminQueueWords, capitalFirst, closingDaysAway, dealsNeedingMe, fitNeedsYou, formatDate, standingNeedsLines, type StandingAsk, type StandingPeriodUnit, type StandingPhase, isOwnInviteChange, knowledgeToCheckLine, newGroupLinesWords, NEEDS_YOU_PRIORITY, NEEDS_YOU_SLOT, needsYouRowOrder, t, tn, type NeedsYouKind } from '@beanpool/core';
 import type { DecisionWithTally, MyPoolVoting } from './db';
 import { isMuted, type YourChatMute } from './your-groups';
 import { isOwnRemoval, poolVoteBlocker } from './decision-card';
@@ -212,32 +212,12 @@ export interface AdminWordsNode {
     decisions?: boolean;
 }
 
-/** One admin-queue item in words: "2 reports to review". Kinds from apps/server/src/engine/admin-queue.ts. */
-export function adminItemInWords(i: Pick<AdminQueueItem, 'kind' | 'count' | 'label'>, node: AdminWordsNode = {}): string {
-    const n = i.count;
-    switch (i.kind) {
-        case 'reports': return tn(n, '{n} report to review', '{n} reports to review');
-        case 'disputes': return tn(n, '{n} stalled trade awaiting a ruling', '{n} stalled trades awaiting a ruling');
-        // The phone's own words rather than the node's label, so a node whose label still speaks of a vote is not believed.
-        case 'suspensions': return node.decisions === false
-            ? tn(n, '{n} emergency suspension in its 7 days', '{n} emergency suspensions in their 7 days')
-            : tn(n, '{n} emergency suspension the community is voting on', '{n} emergency suspensions the community is voting on');
-        case 'removals': return tn(n, '{n} removal in its 7-day grace period', '{n} removals in their 7-day grace period');
-        case 'unclean_shutdown': return t('the node restarted after an unclean shutdown');
-        case 'knocks': return tn(n, '{n} person asked to join', '{n} people asked to join');
-        case 'invite_asks': return inviteAskNeedsLine(n);
-        case 'knowledge_drafts': return knowledgeToCheckLine(n);
-        // A kind a newer node added: its own label, with the count.
-        default: return `${i.label.charAt(0).toLowerCase()}${i.label.slice(1)}: ${n}`;
-    }
-}
-
-/** "2 reports to review", "2 reports to review and 1 stalled trade awaiting a ruling", "A, B and C". */
-export function adminLabel(items: Pick<AdminQueueItem, 'kind' | 'count' | 'label'>[], node: AdminWordsNode = {}): string {
-    const parts = items.map(i => adminItemInWords(i, node));
-    const joined = parts.length <= 1 ? (parts[0] ?? '') : t('{items} and {last}', { items: parts.slice(0, -1).join(', '), last: parts[parts.length - 1] });
-    return capitalFirst(joined);
-}
+/**
+ * The admin queue's words, core's one set (needs-you-words.ts): the header's icons and Home's lines say a kind the same way.
+ * Kinds from apps/server/src/engine/admin-queue.ts.
+ */
+export const adminItemInWords: (i: Pick<AdminQueueItem, 'kind' | 'count' | 'label'>, node?: AdminWordsNode) => string = adminQueueItemWords;
+export const adminLabel: (items: Pick<AdminQueueItem, 'kind' | 'count' | 'label'>[], node?: AdminWordsNode) => string = adminQueueWords;
 
 /** "closes within the hour", "closes in 3 hours", "closes tonight", "closes tomorrow", "closes in 4 days". */
 export function closesInWords(closesAt: string, now: number): string {
@@ -376,9 +356,7 @@ export function buildNeedsYou(i: NeedsYouInputs): NeedsYouEntry[] {
         const [g] = groups;
         out.push({
             kind: 'group', count: groups.length, accent: false,
-            label: groups.length === 1
-                ? tn(g.unreadCount, '{n} new line in {name}', '{n} new lines in {name}', { name: g.name })
-                : tn(groups.length, 'New lines in {n} of your groups', 'New lines in {n} of your groups'),
+            label: newGroupLinesWords(groups.length, { name: g.name, lines: g.unreadCount }),
             target: groups.length === 1
                 ? (g.kind === 'event'
                     ? { to: 'chat', conversationId: g.conversationId, event: true }

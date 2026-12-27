@@ -2306,15 +2306,6 @@
   },
   "All taken for now": "지금은 전부 다른 사람이 맡았어요",
   "Sold out": "품절",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "other": "개당 {n} 🫘"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "other": "또는 전부 {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "other": "전부 {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "other": "{n}개 남음"
   },
@@ -3884,6 +3875,15 @@
   "suggestions from your AI assistant to approve: {n}": "승인할 AI 어시스턴트의 제안: {n}",
   "Holiday Mode": "휴가 모드",
   "Not deleted": "삭제되지 않음",
+  "or all for {n} Bean|or all for {n} Beans": {
+    "other": "또는 전부 콩 {n}개"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "other": "전부 콩 {n}개"
+  },
+  "This month: {trades} · {in} in · {out} out": "이번 달: {trades} · 들어온 것 {in} · 나간 것 {out}",
+  "This month so far: {trades} · {in} in · {out} out": "이번 달(진행 중): {trades} · 들어온 것 {in} · 나간 것 {out}",
+  "This month: no trades yet.": "이번 달: 아직 거래가 없어요.",
   "An enterprise": "기업",
   "Someone": "누군가",
   "A member or an enterprise": "멤버 또는 기업",

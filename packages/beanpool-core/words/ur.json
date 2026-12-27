@@ -2387,18 +2387,6 @@
   },
   "All taken for now": "فی الحال سب لے لیے گئے",
   "Sold out": "ختم ہو گیا",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "one": "ہر ایک {n} 🫘",
-    "other": "ہر ایک {n} 🫘"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "one": "یا سب کے {n} 🫘",
-    "other": "یا سب کے {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "one": "سب {n} 🫘",
-    "other": "سب {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "one": "{n} باقی",
     "other": "{n} باقی"
@@ -4086,6 +4074,17 @@
   "suggestions from your AI assistant to approve: {n}": "منظوری کے لیے آپ کے AI معاون کی تجاویز: {n}",
   "Holiday Mode": "تعطیلاتی موڈ",
   "Not deleted": "حذف نہیں کیا گیا",
+  "or all for {n} Bean|or all for {n} Beans": {
+    "one": "یا سب کے {n} پھلی",
+    "other": "یا سب کے {n} پھلیاں"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "one": "سب {n} پھلی",
+    "other": "سب {n} پھلیاں"
+  },
+  "This month: {trades} · {in} in · {out} out": "اس مہینے: {trades} · {in} آئے · {out} گئے",
+  "This month so far: {trades} · {in} in · {out} out": "اس مہینے (جزوی): {trades} · {in} آئے · {out} گئے",
+  "This month: no trades yet.": "اس مہینے: ابھی کوئی لین دین نہیں۔",
   "An enterprise": "ایک انٹرپرائز",
   "Someone": "کوئی",
   "A member or an enterprise": "ایک رکن یا ایک انٹرپرائز",

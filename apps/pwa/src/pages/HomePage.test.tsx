@@ -5288,12 +5288,12 @@ describe('the web app draws the cards real content (DESIGN-home-wide-and-content
         const ent = screen.getByTestId('home-card-enterprise');
         expect(ent).toHaveTextContent('Riverside Ceramics · enterprise');
         expect(ent).toHaveTextContent('Balance 340 Beans · 3 keepers');
-        expect(ent).toHaveTextContent('This month: 5 trades · +120 in · −60 out');
+        expect(ent).toHaveTextContent('This month: 5 trades · 120 in · 60 out');
         expect(ent).toHaveTextContent('Latest: +12 Beans from Ana · 2h ago');
         expect(ent).toHaveTextContent('3 requests to approve');
         expect(ent).toHaveTextContent('and 1 more you keep');
         expect(within(ent).getByRole('button', {
-            name: 'Riverside Ceramics · enterprise. Balance 340 Beans · 3 keepers. This month: 5 trades · +120 in · −60 out. Latest: +12 Beans from Ana · 2h ago. 3 requests to approve. Opens the enterprise.',
+            name: 'Riverside Ceramics · enterprise. Balance 340 Beans · 3 keepers. This month: 5 trades · 120 in · 60 out. Latest: +12 Beans from Ana · 2h ago. 3 requests to approve. Opens the enterprise.',
         })).toBeInTheDocument();
 
         // Decide
@@ -5323,10 +5323,10 @@ describe('the web app draws the cards real content (DESIGN-home-wide-and-content
         // Beans
         const beans = screen.getByTestId('home-card-beans');
         expect(beans).toHaveTextContent('−35 Beans · room to spend 165');
-        expect(beans).toHaveTextContent('This month: 3 trades · +40 in · −25 out');
+        expect(beans).toHaveTextContent('This month: 3 trades · 40 in · 25 out');
         expect(beans).toHaveTextContent('Resident');
         expect(within(beans).getByRole('button', {
-            name: '−35 Beans · room to spend 165. This month: 3 trades · +40 in · −25 out. Resident. Opens the Ledger.',
+            name: '−35 Beans · room to spend 165. This month: 3 trades · 40 in · 25 out. Resident. Opens the Ledger.',
         })).toBeInTheDocument();
 
         // Community
@@ -5403,7 +5403,7 @@ describe('the web app draws the cards real content (DESIGN-home-wide-and-content
         const ent = screen.getByTestId('home-card-enterprise');
         expect(ent).toHaveTextContent('Riverside Ceramics · enterprise');
         expect(ent).toHaveTextContent('Balance 340 Beans · 3 keepers');
-        expect(ent).toHaveTextContent('This month: 5 trades · +120 in · −60 out');
+        expect(ent).toHaveTextContent('This month: 5 trades · 120 in · 60 out');
         expect(ent).toHaveTextContent('Latest: +12 Beans from Ana · 2h ago');
         expect(ent).toHaveTextContent('3 requests to approve');
 
@@ -5430,7 +5430,7 @@ describe('the web app draws the cards real content (DESIGN-home-wide-and-content
         // Beans card contains balance, room to spend, month and tier badge
         const beans = screen.getByTestId('home-card-beans');
         expect(beans).toHaveTextContent('−35 Beans · room to spend 165');
-        expect(beans).toHaveTextContent('This month: 3 trades · +40 in · −25 out');
+        expect(beans).toHaveTextContent('This month: 3 trades · 40 in · 25 out');
         expect(beans).toHaveTextContent('Resident');
 
         // Community card contains members, joined this week, trades this month, Commons pot, listings, events coming up

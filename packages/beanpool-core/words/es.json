@@ -2387,18 +2387,6 @@
   },
   "All taken for now": "Todos reservados por ahora",
   "Sold out": "Agotado",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "one": "{n} 🫘 c/u",
-    "other": "{n} 🫘 c/u"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "one": "o todos por {n} 🫘",
-    "other": "o todos por {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "one": "todos {n} 🫘",
-    "other": "todos {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "one": "QUEDA {n}",
     "other": "QUEDAN {n}"
@@ -4086,6 +4074,17 @@
   "suggestions from your AI assistant to approve: {n}": "sugerencias de tu asistente de IA por aprobar: {n}",
   "Holiday Mode": "Modo vacaciones",
   "Not deleted": "No se eliminó",
+  "or all for {n} Bean|or all for {n} Beans": {
+    "one": "o todos por {n} frijol",
+    "other": "o todos por {n} frijoles"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "one": "todos {n} frijol",
+    "other": "todos {n} frijoles"
+  },
+  "This month: {trades} · {in} in · {out} out": "Este mes: {trades} · {in} entran · {out} salen",
+  "This month so far: {trades} · {in} in · {out} out": "Este mes (parcial): {trades} · {in} entran · {out} salen",
+  "This month: no trades yet.": "Este mes: todavía no hay intercambios.",
   "An enterprise": "Un emprendimiento",
   "Someone": "Alguien",
   "A member or an enterprise": "Un miembro o un emprendimiento",

@@ -2306,15 +2306,6 @@
   },
   "All taken for now": "暫時都被接下了",
   "Sold out": "已售完",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "other": "每個 {n} 🫘"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "other": "或全部 {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "other": "全部 {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "other": "剩餘 {n}"
   },
@@ -3884,6 +3875,15 @@
   "suggestions from your AI assistant to approve: {n}": "等待核准的 AI 助理建議：{n}",
   "Holiday Mode": "休假模式",
   "Not deleted": "未刪除",
+  "or all for {n} Bean|or all for {n} Beans": {
+    "other": "或全部 {n} 顆豆子"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "other": "全部 {n} 顆豆子"
+  },
+  "This month: {trades} · {in} in · {out} out": "本月：{trades} · 收入 {in} · 支出 {out}",
+  "This month so far: {trades} · {in} in · {out} out": "本月（截至目前）：{trades} · 收入 {in} · 支出 {out}",
+  "This month: no trades yet.": "本月：還沒有交易。",
   "An enterprise": "一個在地事業",
   "Someone": "某人",
   "A member or an enterprise": "一位成員或一個在地事業",

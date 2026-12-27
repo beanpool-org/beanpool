@@ -2387,18 +2387,6 @@
   },
   "All taken for now": "এখনকার মতো সব নেওয়া হয়ে গেছে",
   "Sold out": "বিক্রি শেষ",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "one": "প্রতিটি {n} 🫘",
-    "other": "প্রতিটি {n} 🫘"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "one": "বা সব মিলিয়ে {n} 🫘",
-    "other": "বা সব মিলিয়ে {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "one": "সব {n} 🫘",
-    "other": "সব {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "one": "{n} বাকি",
     "other": "{n} বাকি"
@@ -4086,6 +4074,17 @@
   "suggestions from your AI assistant to approve: {n}": "আপনার AI অ্যাসিস্ট্যান্টের অনুমোদনের অপেক্ষায় থাকা পরামর্শ: {n}",
   "Holiday Mode": "ছুটির মোড",
   "Not deleted": "মুছে ফেলা হয়নি",
+  "or all for {n} Bean|or all for {n} Beans": {
+    "one": "বা সব মিলিয়ে {n}টি শিম",
+    "other": "বা সব মিলিয়ে {n}টি শিম"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "one": "সব {n}টি শিম",
+    "other": "সব {n}টি শিম"
+  },
+  "This month: {trades} · {in} in · {out} out": "এই মাস: {trades} · {in} আসা · {out} যাওয়া",
+  "This month so far: {trades} · {in} in · {out} out": "এই মাস (আংশিক): {trades} · {in} আসা · {out} যাওয়া",
+  "This month: no trades yet.": "এই মাসে: এখনও কোনো লেনদেন নেই।",
   "An enterprise": "একটি উদ্যোগ",
   "Someone": "কেউ একজন",
   "A member or an enterprise": "একজন সদস্য বা একটি উদ্যোগ",

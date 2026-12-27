@@ -95,9 +95,9 @@ function MarketTile({ p, nodeUrl, showsBeans, colors, testID }: { p: HomeMarketI
                 </View>
             </View>
             <Text style={[tiles.title, { color: colors.text.heading }]} numberOfLines={2}>{withPin(p.title, p)}</Text>
-            {/* A per-item price runs to three lines at 320dp and 1.3x ("300 Beans each · 20 left · or all for 5,500"); the
-                screen reader hears it whole either way. */}
-            {!!facts && <Text style={[tiles.facts, { color: colors.brand.primary }]} numberOfLines={3}>{facts}</Text>}
+            {/* The price is never cut, however long its language says it ("300 Beans each · 20 left · or all for 5,500" is four
+                lines in German at 320dp and 1.3x): the row's other tile stretches beside it. */}
+            {!!facts && <Text style={[tiles.facts, { color: colors.brand.primary }]}>{facts}</Text>}
         </Pressable>
     );
 }

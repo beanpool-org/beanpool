@@ -240,7 +240,7 @@ for (const dark of [false, true]) {
             expect(byId('shopfront-about')?.textContent).toContain(BLURB);
             expect(Array.from(byId('shopfront-featured')!.querySelectorAll('[data-testid^="shopfront-featured-"]')).map((e) => e.getAttribute('data-testid'))).toEqual(['shopfront-featured-l1']);
             expect(byId('shopfront-section-toBorrow')?.textContent).toContain('To borrow (2)');
-            expect(byId('shopfront-row-l2')?.textContent).toContain('1 🫘 a day · Out on loan');
+            expect(byId('shopfront-row-l2')?.textContent).toContain('1 Bean a day · Out on loan');
             expect(byId('shopfront-section-toBuy')?.textContent).toContain('Box of screws');
             expect(byId('shopfront-how')?.textContent).toContain(HOW);
             expect(byId('shopfront-message')?.textContent).toBe('Message Dave');

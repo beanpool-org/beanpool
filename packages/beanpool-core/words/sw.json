@@ -2387,18 +2387,6 @@
   },
   "All taken for now": "Zote zimechukuliwa sasa",
   "Sold out": "Zimeuzwa zote",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "one": "{n} 🫘/kimoja",
-    "other": "{n} 🫘/kimoja"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "one": "au zote kwa {n} 🫘",
-    "other": "au zote kwa {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "one": "zote {n} 🫘",
-    "other": "zote {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "one": "BAKI {n}",
     "other": "BAKI {n}"
@@ -4086,6 +4074,17 @@
   "suggestions from your AI assistant to approve: {n}": "mapendekezo ya msaidizi wako wa AI ya kuidhinisha: {n}",
   "Holiday Mode": "Hali ya Likizo",
   "Not deleted": "Haijafutwa",
+  "or all for {n} Bean|or all for {n} Beans": {
+    "one": "au zote kwa Maharagwe {n}",
+    "other": "au zote kwa Maharagwe {n}"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "one": "zote Maharagwe {n}",
+    "other": "zote Maharagwe {n}"
+  },
+  "This month: {trades} · {in} in · {out} out": "Mwezi huu: {trades} · {in} ndani · {out} nje",
+  "This month so far: {trades} · {in} in · {out} out": "Mwezi huu (sehemu): {trades} · {in} ndani · {out} nje",
+  "This month: no trades yet.": "Mwezi huu: bado hakuna biashara.",
   "An enterprise": "Biashara",
   "Someone": "Mtu fulani",
   "A member or an enterprise": "Mwanachama au biashara",

@@ -2387,18 +2387,6 @@
   },
   "All taken for now": "இப்போதைக்கு எல்லாம் எடுக்கப்பட்டுவிட்டன",
   "Sold out": "விற்றுத் தீர்ந்தது",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "one": "ஒன்றுக்கு {n} 🫘",
-    "other": "ஒன்றுக்கு {n} 🫘"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "one": "அல்லது எல்லாம் {n} 🫘",
-    "other": "அல்லது எல்லாம் {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "one": "எல்லாம் {n} 🫘",
-    "other": "எல்லாம் {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "one": "{n} மீதம்",
     "other": "{n} மீதம்"
@@ -4082,6 +4070,17 @@
   "suggestions from your AI assistant to approve: {n}": "ஒப்புதலுக்கான உங்கள் AI உதவியாளரின் பரிந்துரைகள்: {n}",
   "Holiday Mode": "விடுமுறை முறை",
   "Not deleted": "நீக்கப்படவில்லை",
+  "or all for {n} Bean|or all for {n} Beans": {
+    "one": "அல்லது எல்லாம் {n} பயறு",
+    "other": "அல்லது எல்லாம் {n} பயறுகள்"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "one": "எல்லாம் {n} பயறு",
+    "other": "எல்லாம் {n} பயறுகள்"
+  },
+  "This month: {trades} · {in} in · {out} out": "இந்த மாதம்: {trades} · {in} உள்ளே · {out} வெளியே",
+  "This month so far: {trades} · {in} in · {out} out": "இந்த மாதம் (பகுதி): {trades} · {in} உள்ளே · {out} வெளியே",
+  "This month: no trades yet.": "இந்த மாதம்: இன்னும் பரிமாற்றங்கள் இல்லை.",
   "An enterprise": "ஒரு கூட்டு முயற்சி",
   "Someone": "யாரோ ஒருவர்",
   "A member or an enterprise": "ஓர் உறுப்பினர் அல்லது ஒரு கூட்டு முயற்சி",

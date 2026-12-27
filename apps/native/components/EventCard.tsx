@@ -170,7 +170,7 @@ export function EventCard({ post, currentPubkey, myLocation, viewMode, fontScale
                 accessibilityLabel={[tileLabel, lock, tileMark].filter(Boolean).join(', ')}
                 testID={`event-card-${post.id}`}
             >
-                <View style={shell.gridImageWrapper}>
+                <View style={shell.gridPhoto} testID="grid-photo">
                     <MarketCardPicture
                         postId={post.id}
                         cover={photo}
@@ -180,21 +180,23 @@ export function EventCard({ post, currentPubkey, myLocation, viewMode, fontScale
                         contentPosition={cardContentPosition(post, photo, photo, MARKET_GRID_CROP)}
                         accessibilityLabel={post.title}
                         imageStyle={shell.gridImage}
+                        tileStyle={shell.gridImage}
                     />
-                    <View style={shell.gridBadgeRow} testID="grid-badge-row">
-                        {pinned && <View style={shell.gridBadge} testID="pinned-chip"><Text style={shell.gridPinText}>{t('📌 PINNED')}</Text></View>}
-                        {badge === 'CANCELLED' && <View style={shell.gridBadge} testID="event-state-chip"><Text style={shell.gridPinText}>{t('CANCELLED', undefined, 'event')}</Text></View>}
-                        {badge === 'ENDED' && <View style={shell.gridBadge} testID="event-state-chip"><Text style={shell.gridPinText}>{t('ENDED', undefined, 'event')}</Text></View>}
-                        {badge === 'UPDATED' && <View style={shell.gridBadge} testID="event-state-chip"><Text style={shell.gridPinText}>{t('UPDATED', undefined, 'event')}</Text></View>}
-                        {!!lock && <View style={shell.gridBadge} testID="event-group-chip" accessibilityLabel={lock}><Text style={shell.gridPinText}>🔒</Text></View>}
-                        {!!tileMark && (
-                            <View style={[shell.gridBadge, shell.gridPriceEnd]} testID="event-mark">
-                                <Text style={shell.gridPriceText} numberOfLines={1}>{tileMark}</Text>
-                            </View>
-                        )}
-                    </View>
-                    <View style={shell.gridTypeSlot}>
+                    <View style={shell.gridPhotoHeight} />
+                    <View style={shell.gridFace}>
                         <CardChip shell={shell} role="event" label={upperCase(t('EVENT', undefined, 'event category tile label'))} testID="event-type-chip" />
+                        <View style={shell.gridBadgeRow} testID="grid-badge-row">
+                            {pinned && <View style={shell.gridBadge} testID="pinned-chip"><Text style={shell.gridPinText}>{t('📌 PINNED')}</Text></View>}
+                            {badge === 'CANCELLED' && <View style={shell.gridBadge} testID="event-state-chip"><Text style={shell.gridPinText}>{t('CANCELLED', undefined, 'event')}</Text></View>}
+                            {badge === 'ENDED' && <View style={shell.gridBadge} testID="event-state-chip"><Text style={shell.gridPinText}>{t('ENDED', undefined, 'event')}</Text></View>}
+                            {badge === 'UPDATED' && <View style={shell.gridBadge} testID="event-state-chip"><Text style={shell.gridPinText}>{t('UPDATED', undefined, 'event')}</Text></View>}
+                            {!!lock && <View style={shell.gridBadge} testID="event-group-chip" accessibilityLabel={lock}><Text style={shell.gridPinText}>🔒</Text></View>}
+                            {!!tileMark && (
+                                <View style={[shell.gridBadge, shell.gridPriceEnd]} testID="event-mark">
+                                    <Text style={shell.gridPriceText} numberOfLines={1}>{tileMark}</Text>
+                                </View>
+                            )}
+                        </View>
                     </View>
                 </View>
                 <View style={gridBlock.block} testID="grid-text-block">

@@ -90,9 +90,9 @@ describe('the sections', () => {
         expect(shopSectionsOf([])).toEqual([]);
     });
     it('a price in words: a total, by the time, or none where the community shows no Beans; what a listing is doing now', () => {
-        expect(listingPriceLine(listing({ price_c: 500 }), true)).toBe('5 🫘');
-        expect(listingPriceLine(listing({ price_c: 300, priceType: 'hourly' }), true)).toBe('3 🫘 an hour');
-        expect(listingPriceLine(listing({ price_c: 2000, priceType: 'daily' }), true)).toBe('20 🫘 a day');
+        expect(listingPriceLine(listing({ price_c: 500 }), true)).toBe('5 Beans');
+        expect(listingPriceLine(listing({ price_c: 300, priceType: 'hourly' }), true)).toBe('3 Beans an hour');
+        expect(listingPriceLine(listing({ price_c: 2000, priceType: 'daily' }), true)).toBe('20 Beans a day');
         expect(listingPriceLine(listing({ price_c: 0 }), true)).toBe('Free');
         expect(listingPriceLine(listing({ price_c: 500 }), false)).toBeNull();
         expect(listingStateLine(listing({ status: 'pending' }))).toBe('In a deal');

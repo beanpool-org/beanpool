@@ -2387,18 +2387,6 @@
   },
   "All taken for now": "अभी सब ले लिए गए",
   "Sold out": "बिक गया",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "one": "हर एक {n} 🫘",
-    "other": "हर एक {n} 🫘"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "one": "या सभी {n} 🫘 में",
-    "other": "या सभी {n} 🫘 में"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "one": "सभी {n} 🫘",
-    "other": "सभी {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "one": "{n} बचा",
     "other": "{n} बचे"
@@ -4086,6 +4074,17 @@
   "suggestions from your AI assistant to approve: {n}": "आपके AI सहायक के सुझाव, मंज़ूरी के लिए: {n}",
   "Holiday Mode": "हॉलिडे मोड",
   "Not deleted": "नहीं हटाया गया",
+  "or all for {n} Bean|or all for {n} Beans": {
+    "one": "या सभी {n} फली में",
+    "other": "या सभी {n} फलियाँ में"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "one": "सभी {n} फली",
+    "other": "सभी {n} फलियाँ"
+  },
+  "This month: {trades} · {in} in · {out} out": "इस महीने: {trades} · {in} आए · {out} गए",
+  "This month so far: {trades} · {in} in · {out} out": "इस महीने (आंशिक): {trades} · {in} आए · {out} गए",
+  "This month: no trades yet.": "इस महीने: अभी कोई लेन-देन नहीं।",
   "An enterprise": "एक उद्यम",
   "Someone": "कोई",
   "A member or an enterprise": "एक सदस्य या एक उद्यम",

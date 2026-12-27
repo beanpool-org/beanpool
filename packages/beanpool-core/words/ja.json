@@ -2306,15 +2306,6 @@
   },
   "All taken for now": "今はすべて引き受けられています",
   "Sold out": "売り切れ",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "other": "1つ {n} 🫘"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "other": "または全部で {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "other": "全部 {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "other": "残り{n}"
   },
@@ -3884,6 +3875,15 @@
   "suggestions from your AI assistant to approve: {n}": "承認待ちのAIアシスタントからの提案: {n}",
   "Holiday Mode": "お休みモード",
   "Not deleted": "削除されませんでした",
+  "or all for {n} Bean|or all for {n} Beans": {
+    "other": "または全部で {n}豆"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "other": "全部 {n}豆"
+  },
+  "This month: {trades} · {in} in · {out} out": "今月：{trades} · 入 {in} · 出 {out}",
+  "This month so far: {trades} · {in} in · {out} out": "今月（途中）：{trades} · 入 {in} · 出 {out}",
+  "This month: no trades yet.": "今月: 取引はまだありません。",
   "An enterprise": "事業体",
   "Someone": "誰か",
   "A member or an enterprise": "メンバーまたは事業体",

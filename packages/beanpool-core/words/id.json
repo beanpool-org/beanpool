@@ -2306,15 +2306,6 @@
   },
   "All taken for now": "Semua sedang diambil",
   "Sold out": "Habis terjual",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "other": "{n} 🫘 per buah"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "other": "atau semua: {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "other": "semua {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "other": "SISA {n}"
   },
@@ -3884,6 +3875,15 @@
   "suggestions from your AI assistant to approve: {n}": "saran dari asisten AI-mu untuk disetujui: {n}",
   "Holiday Mode": "Mode Liburan",
   "Not deleted": "Tidak dihapus",
+  "or all for {n} Bean|or all for {n} Beans": {
+    "other": "atau semua: {n} Kacang"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "other": "semua {n} Kacang"
+  },
+  "This month: {trades} · {in} in · {out} out": "Bulan ini: {trades} · {in} masuk · {out} keluar",
+  "This month so far: {trades} · {in} in · {out} out": "Bulan ini (sebagian): {trades} · {in} masuk · {out} keluar",
+  "This month: no trades yet.": "Bulan ini: belum ada transaksi.",
   "An enterprise": "Sebuah usaha",
   "Someone": "Seseorang",
   "A member or an enterprise": "Seorang anggota atau sebuah usaha",

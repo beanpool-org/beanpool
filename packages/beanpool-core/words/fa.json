@@ -2387,18 +2387,6 @@
   },
   "All taken for now": "فعلاً همه گرفته شده‌اند",
   "Sold out": "تمام شد",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "one": "هر کدام {n} 🫘",
-    "other": "هر کدام {n} 🫘"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "one": "یا همه به {n} 🫘",
-    "other": "یا همه به {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "one": "همه {n} 🫘",
-    "other": "همه {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "one": "{n} مانده",
     "other": "{n} مانده"
@@ -4086,6 +4074,17 @@
   "suggestions from your AI assistant to approve: {n}": "پیشنهادهای دستیار هوش مصنوعی شما در انتظار تأیید: {n}",
   "Holiday Mode": "حالت تعطیلات",
   "Not deleted": "حذف نشد",
+  "or all for {n} Bean|or all for {n} Beans": {
+    "one": "یا همه به {n} لوبیا",
+    "other": "یا همه به {n} لوبیا"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "one": "همه {n} لوبیا",
+    "other": "همه {n} لوبیا"
+  },
+  "This month: {trades} · {in} in · {out} out": "این ماه: {trades} · {in} ورودی · {out} خروجی",
+  "This month so far: {trades} · {in} in · {out} out": "این ماه (ناقص): {trades} · {in} ورودی · {out} خروجی",
+  "This month: no trades yet.": "این ماه: هنوز داد و ستدی نیست.",
   "An enterprise": "یک طرح تجاری",
   "Someone": "یک نفر",
   "A member or an enterprise": "یک عضو یا یک طرح تجاری",

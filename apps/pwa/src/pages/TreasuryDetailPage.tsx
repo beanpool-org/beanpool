@@ -1561,7 +1561,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                     placeholder={t('Sweep surplus…')}
                                                     value={sweepAmount}
                                                     onChange={(e) => setSweepAmount(e.target.value)}
-                                                    className="flex-1 min-w-[8rem] bg-white dark:bg-nature-900 border border-nature-300 dark:border-nature-700 rounded-xl px-4 py-2.5 text-sm font-bold text-nature-900 dark:text-white placeholder-nature-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                                                    className="flex-1 min-w-[12rem] bg-white dark:bg-nature-900 border border-nature-300 dark:border-nature-700 rounded-xl px-4 py-2.5 text-sm font-bold text-nature-900 dark:text-white placeholder-nature-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                                                 />
                                                 <button
                                                     type="submit"

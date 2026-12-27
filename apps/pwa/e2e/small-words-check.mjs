@@ -12,7 +12,7 @@
  * Run: node e2e/small-words-check.mjs [shots-dir]   (in apps/pwa; @beanpool/core, engine and signin built)
  *   SMALL_LANGS=en,de   these languages (default: all)        SMALL_SHOTS=en,de   write pictures for these
  */
-/* global URL, console, process, document, window, getComputedStyle, NodeFilter -- Node, and the page's side of evaluate() */
+/* global URL, console, process, document, window, localStorage, getComputedStyle, NodeFilter -- Node, and the page's side of evaluate() */
 import { build, preview } from 'vite';
 import react from '@vitejs/plugin-react';
 import { chromium } from 'playwright';
@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { mockResponse } from './fixtures.mjs';
+import { IDENTITY, mockResponse } from './fixtures.mjs';
 
 const PWA_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(PWA_DIR);
@@ -66,18 +66,27 @@ const origin = server.resolvedUrls.local[0].replace(/\/$/, '');
 const browser = await chromium.launch();
 const failures = [];
 
-async function open(url, width, ready) {
+/** An enterprise the harness's member keeps, holding 0.84 Beans (the walk's own): its Manage side has the sweep box. */
+const KEPT = {
+    publicKey: 'ent-busy', name: 'Community Eggs', purpose: 'Eggs for the street.', status: 'active', paused: false, lifecycle: 'ongoing',
+    balance_c: 84, creditLine_c: 0, liveOffers: 0, earnedSurplus_c: 84, deferredClaims: [], pendingBids: [], activeDeals: [],
+    keepers: [{ publicKey: IDENTITY.publicKey, callsign: IDENTITY.callsign, role: 'lead' }], isLeadOrSoleKeeperOrAdmin: true,
+    keeperRequests: [], keeperChanges: [],
+};
+
+async function open(url, width, ready, text = TEXT, look = null) {
     const context = await browser.newContext({ viewport: { width, height: 640 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
+    if (look) await context.addInitScript((mode) => localStorage.setItem('beanpool-theme-mode', mode), look);
     await context.route((u) => u.origin !== origin, (route) => route.abort());
     await context.route(`${origin}/api/**`, (route) => {
         const u = new URL(route.request().url());
-        const body = u.pathname.startsWith('/api/friends/') ? [] : mockResponse(u.pathname, u.search);
+        const body = u.pathname.startsWith('/api/friends/') ? [] : u.pathname === '/api/treasury/ent-busy' ? KEPT : mockResponse(u.pathname, u.search);
         return route.fulfill({ status: body === undefined ? 404 : 200, contentType: 'application/json', body: JSON.stringify(body ?? { error: 'Not Found' }) });
     });
     await context.route(`${origin}/ws**`, (route) => route.abort());
     const page = await context.newPage();
     await page.goto(`${origin}/e2e/${url}`, { waitUntil: 'load' });
-    await page.addStyleTag({ content: TEXT });
+    if (text) await page.addStyleTag({ content: text });
     await page.waitForSelector(ready, { timeout: 20_000 });
     await page.waitForTimeout(400);
     return { context, page };
@@ -115,6 +124,29 @@ for (const lang of LANGUAGES) {
     if ((lang === 'en' || lang === 'de') && title.cut > 0) failures.push(`${lang} header: "${title.text}" is cut by ${title.cut} px`);
     await shot(page, 'header', lang);
     await context.close();
+
+    // The enterprise's Manage side at 360 px: the sweep box shows its own words whole.
+    const ent = await open(`words-w2-harness.html?screen=enterprise&lang=${lang}`, 360, '[role="tablist"] [role="tab"]', '');
+    await ent.page.locator('[role="tablist"] [role="tab"]').nth(1).click();
+    await ent.page.waitForSelector('[data-testid="sweep-confirm"]', { timeout: 20_000 });
+    const sweep = await ent.page.evaluate(() => {
+        const input = document.querySelector('[data-testid="sweep-confirm"]').form.querySelector('input');
+        const s = getComputedStyle(input);
+        const pen = document.createElement('canvas').getContext('2d');
+        pen.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+        return { words: input.placeholder, cut: pen.measureText(input.placeholder).width - (input.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight)) };
+    });
+    if (sweep.cut > 0.5) failures.push(`${lang} enterprise: "${sweep.words}" is cut by ${sweep.cut.toFixed(0)} px`);
+    await shot(ent.page, 'sweep', lang);
+    await ent.context.close();
+}
+
+// Commons' Decide / Groups row stays on top while the page scrolls, so it has a ground of its own in every look.
+for (const look of ['light', 'dark', 'night']) {
+    const c = await open('words-w2-harness.html?screen=commons-decide&lang=en', 360, '[data-testid="commons-section-tabs"]', TEXT, look);
+    const ground = await c.page.evaluate(() => getComputedStyle(document.querySelector('[data-testid="commons-section-tabs"]')).backgroundColor);
+    if (ground === 'rgba(0, 0, 0, 0)') failures.push(`${look} commons: the row that stays on top has no ground`);
+    await c.context.close();
 }
 
 await browser.close();

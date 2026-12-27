@@ -33,3 +33,20 @@ export function screenShowing(state: StackStateLike | undefined | null, key: str
     if (state.type !== 'stack' || at > state.index) return false;
     return state.routes.slice(at + 1, state.index + 1).every((r) => SEE_THROUGH_SCREENS.includes(r.name));
 }
+
+/**
+ * The root stack's screens presented as iPhone sheets (presentation 'modal' or 'transparentModal' in app/_layout.tsx). A
+ * plain screen pushed over one of them is drawn as a sheet too (@react-navigation/native-stack getModalRouteKeys).
+ * status-bar-every-screen.test.ts holds this list to app/_layout.tsx.
+ */
+export const SHEET_SCREENS: readonly string[] = [
+    'post/[id]', 'propose-project', 'treasury-post', 'suggest-change', 'public-profile', 'new-listing', 'pulse-intake',
+];
+
+/** True where the route with `key` has a sheet below it in the stack, so an iPhone draws it as a sheet as well. */
+export function drawnAsSheet(state: StackStateLike | undefined | null, key: string | undefined): boolean {
+    if (!state || !key) return false;
+    const at = state.routes.findIndex((r) => r.key === key);
+    // The stack's first screen is always drawn full (native-stack treats index 0 as a card).
+    return at > 1 && state.routes.slice(1, at).some((r) => SHEET_SCREENS.includes(r.name));
+}

@@ -186,6 +186,8 @@ describe('levels a member has not reached yet', () => {
     it('names each one as the next level or one up ahead, with what it takes', async () => {
         render(<LedgerPage identity={identity} isMember={true} />);
         const shelf = await screen.findByTestId('levels-shelf');
+        // The badges wait for the balance to be read: until then no level is said to be the member's own.
+        await within(shelf).findByText("You're here");
 
         for (const [name, badge] of [['Newcomer', "You're here"], ['Resident', 'Next level'], ['Steward', 'Up ahead'], ['Elder', 'Up ahead']]) {
             fireEvent.click(within(shelf).getByRole('button', { name: `View ${name} level details` }));

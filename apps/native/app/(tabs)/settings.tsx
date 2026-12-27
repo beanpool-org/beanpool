@@ -137,10 +137,12 @@ export default function SettingsScreen() {
             borderWidth: 1, borderColor: palette.emerald800,
         },
         identityInner: {
-            alignItems: 'center', paddingVertical: 28, paddingHorizontal: 20,
+            alignItems: 'center', paddingTop: 16, paddingBottom: 28, paddingHorizontal: 20,
         },
+        // In the card's own flow, on its own row above the picture: a long word ("Bearbeiten") floating in the corner
+        // covered the avatar at 320 dp × 1.3 (walk of 1.4.11).
         editBadge: {
-            position: 'absolute', top: 16, right: 16,
+            alignSelf: 'flex-end', marginBottom: 8,
             backgroundColor: palette.emerald800, paddingHorizontal: 12, paddingVertical: 6,
             borderRadius: 20, borderWidth: 1, borderColor: colors.brand.primary,
         },
@@ -1988,7 +1990,7 @@ export default function SettingsScreen() {
             {/* ─── Identity Dashboard Card ─── */}
             <View style={styles.identityCard}>
                 <View style={styles.identityInner}>
-                    {/* Edit button — top-right corner */}
+                    {/* Edit button — on its own row at the top right */}
                     <Pressable style={styles.editBadge} onPress={() => setMode('profile')} accessibilityRole="button">
                         <Text style={styles.editBadgeText}>{t('✏️ Edit')}</Text>
                     </Pressable>

@@ -3,7 +3,7 @@ slug: web-app
 title: Web tarayıcısında BeanPool kullanımı
 summary: Web uygulaması mobil uygulamanın yaptıklarının çoğunu yapar. Tarayıcıda küresel topluluğa katılma, girişle hesabı kurtarma, aynı hesabı telefona bağlama ve farklı düğme adları.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: 25fe6311cf5a65fd
+source-hash: b0c46c2f602d69cb
 ---
 
 ## Aynı hesap, farklı bir ekran
@@ -98,7 +98,7 @@ Katıldığınız hesap olmayan bir hesapla giriş yaparsanız sayfa orada hiçb
 - **Bir davetle katılma:** buradaki biri seçtiğiniz ada zaten sahipse ad size sonuna bir sayı eklenerek verilir ve **Fotoğrafınız** bunu söyler. **Fotoğrafınız** adımındaki **‹**, **İleri** ile birlikte yalnızca adınızı gösterir: aynı hesapta adı değiştirin (20 karaktere kadar) ya da koruyun. Yeni ada da başka biri sahipse sayfa bunu söyler ve başka adlar önerir.
 - **Sekmeler:** telefondakiyle aynı altı sekme, aynı sırayla: **Ana Sayfa**, **Pazar**, **Harita**, **Sohbet**, **Ortak** ve **Defter**. **Kişiler**, **Sohbet**'in içindedir. Geniş bir ekranda soldaki menüde **Kişiler** ve **Nabız** da listelenir.
 - **Ayarlar ve profiliniz:** sağ üstteki küçük düğmeler: profiliniz, **?**, davet (artı işaretli bir kişi), ardından Ayarlar. Geniş bir ekranda soldaki menünün altındadırlar.
-- **Bir Teklif veya İhtiyaç paylaşma:** dar bir ekranda **Ana Sayfa**, **Pazar** veya Nabız'daki yuvarlak **+** düğmesine dokunun. **Harita**'da **Yeni Gönderi**'yi kullanın.
+- **Bir Teklif veya İhtiyaç paylaşma:** **Ana Sayfa** veya **Pazar**'da **+ İLAN EKLE**'ye dokunun (küçük bir pencerede yuvarlak bir **+** olur). Geniş ekranda Ana Sayfa'da bu düğme yoktur. **Harita**'da **Yeni Gönderi**'yi kullanın.
 - **Görünüm:** seçeneğin adı "Telefonla aynı" yerine **Cihazla aynı**'dır.
 - **Engelleme:** Ayarlar'da **Engellenen Üyeleri Yönet** yazar. Topluluğunuz engellemelerinizi hesabınızla birlikte tutar; bu yüzden herhangi bir tarayıcıda giriş yaptığınızda geri gelirler ve çıkış yapmak bilgisayarda onlara dair hiçbir şey bırakmaz. Topluluğunuzun sunucusunu işleten kişiler kimi engellediğinizi görebilir. Engellemek ve engeli kaldırmak bağlantı gerektirir: bağlantı yoksa web uygulaması bunu söyler ve hiçbir şey değişmez. Telefon uygulamasında yapılan engellemeler, telefon çevrimiçi olduktan sonra burada da görünür. Burada yapılan bir engelleme telefon uygulamasında görünmez ama topluluğunuz onu tutar; bu yüzden o kişinin mesajları ikisinde de size ulaşmaz. "Birini engelleme" bölümüne bakın.
 - **Sohbetler:** web sohbetinin üstünde **Bildir** ve **Engelle** düğmeleri vardır. Bir grubun sohbetinde, birinin mesajının altındaki **Bildir** yalnızca o mesajı bildirir.

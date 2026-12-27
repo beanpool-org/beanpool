@@ -37,7 +37,7 @@ If you do not have the room to pay the first period, **Agree** is greyed out and
 ## Helping with a Need
 
 - On a Need priced per week or per month, tap **I can do this** as for any Need. You are not asked how many weeks or months. You offer to help, and the person who posted it chooses how long it runs.
-- The person who posted the Need sees your request and taps **Approve & Commit** (in the web app, **Approve & Hold in Trust**, though nothing is held on a standing deal). The same **Take this up?** screen opens on their side, and they tap **Agree and pay**.
+- The person who posted the Need sees your request and taps **Approve and hold in trust** (an older phone app says **Approve & Commit**), though nothing is held on a standing deal. The same **Take this up?** screen opens on their side, and they tap **Agree and pay**.
 - The person who posted the Need is the payer. They pay you the first period at once, and each one after at its start.
 
 ## What each of you sees

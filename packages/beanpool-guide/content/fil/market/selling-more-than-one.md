@@ -3,7 +3,7 @@ slug: selling-more-than-one
 title: Pagbebenta ng higit sa isa
 summary: Presyuhan ang Alok bawat isa, sabihin kung ilan ang mayroon ka, at magdagdag ng presyo para sa lahat. Paano pumipili ng bilang ang mamimili, at paano gumagalaw ang bilang habang nagsisimula, natatapos at nakakansela ang mga kasunduan.
 related: posting, a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, browsing-the-market
-source-hash: 7ad57eae8ab458dd
+source-hash: c1b21439cee09436
 ---
 
 ## Kailan ito gagamitin
@@ -32,7 +32,7 @@ Sinasabi sa iyo ng isang linya sa ilalim ng huling kahon kung nasaan ka:
 - Isang magandang presyo, mas mababa kaysa isa-isa o pareho: **Lahat ng 20 sa halagang 5,500 munggo. Kapag isa-isa, aabot ito sa 6,000.**
 - Mas mataas kaysa sa pagbili nang isa-isa: **Kapag isa-isa, aabot sa 6,000 munggo ang 20. Hindi puwedeng mas mataas dito ang presyo para sa lahat.** Tinatanggihan ang post hanggang ibaba mo ito.
 
-Sa ilalim ng presyo, ipinapakita ng app kung ano ang matatanggap mo pagkatapos ng 1.5% na bayad sa merkado, para sa isa at para sa lahat: **1.5% ay mapupunta sa komunidad. Makakatanggap ka ng 295.50 munggo para sa bawat isa, o 5,417.50 munggo para sa lahat.** Walang presyo para sa lahat ang libreng post, at ang presyo para sa lahat ay para sa 2 o higit pang item.
+Sa ilalim ng presyo, ipinapakita ng app kung ano ang matatanggap mo pagkatapos ng 1.5% na bayad sa merkado, para sa isa at para sa lahat: **Pagkatapos ng 1.5% bayad sa pamilihan, makukuha mo ang 295.50 munggo sa bawat isa, o 5,417.50 munggo para sa lahat.** Sa mas lumang app sa telepono, iba ang pagkakasabi pero pareho ang ibig sabihin. Walang presyo para sa lahat ang libreng post, at ang presyo para sa lahat ay para sa 2 o higit pang item.
 
 Kung naitipa mo na ang buong presyo bilang **Kabuuan** at saka mo pinili ang **Bawat isa**, lilipat ang halagang iyon sa kahon para sa lahat, at iiwanang walang laman ang kahon para sa isa para punan mo.
 
@@ -57,7 +57,7 @@ Buksan ang Alok at i-tap ang **🤝 Tanggapin ang Alok**. Itatanong ng isang kah
 - **Piliin kung ilan:** gamitin ang **−** at **+**, o i-type ang bilang. Isa itong buong bilang mula 1 hanggang sa natitira, at ipinapakita ng kahon ang presyo para sa isa at kung ilan pa ang natitira.
 - **Lahat ng 20 sa halagang 5,500 munggo:** lumalabas lamang habang iniaalok ang presyo para sa lahat, kasama kung gaano ito kababa kaysa isa-isa (wala nang iba kapag pareho ang presyo). Ang pag-akyat hanggang sa lahat ng 20 ay kusang pumipili nito para sa iyo, kaya walang magbabayad ng 6,000 kung saan 5,500 ang iniaalok.
 
-Sa ilalim ng mga pagpipilian, ipinapakita ng kahon kung magkano ang babayaran mo at kung ano ang mangyayari dito: **3 × 300 = 900 munggo**, pagkatapos ay **Hahawakan na sa tiwala ang 900 munggo. Makakatanggap si Rob ng 886.50 kapag in-release mo ang mga ito (1.5% ay mapupunta sa komunidad).** Para sa lahat: **Lahat ng 20 sa halagang 5,500 munggo**, at **Hahawakan na sa tiwala ang 5,500 munggo. Makakatanggap si Rob ng 5,417.50 kapag in-release mo ang mga ito (1.5% ay mapupunta sa komunidad).**
+Sa ilalim ng mga pagpipilian, ipinapakita ng kahon kung magkano ang babayaran mo at kung ano ang mangyayari dito: **3 × 300 = 900 munggo**, pagkatapos ay **900 munggo ang hawak sa tiwala ngayon. Makukuha ni Rob ang 886.50 kapag ni-release mo ang mga ito. Ang 1.5% bayad sa pamilihan ay napupunta sa Komun.** Para sa lahat: **Lahat ng 20 sa halagang 5,500 munggo**, at **5,500 munggo ang hawak sa tiwala ngayon. Makukuha ni Rob ang 5,417.50 kapag ni-release mo ang mga ito. Ang 1.5% bayad sa pamilihan ay napupunta sa Komun.** Sa mas lumang app sa telepono, iba ang pagkakasabi pero pareho ang ibig sabihin.
 
 I-tap ang **Kumpirmahin**. Ang eksaktong Munggo na ipinakita ang hahawakan sa tiwala, at sa parehong hakbang ay aalis ang mga item na iyon sa bilang, kaya walang ibang makakakuha sa mga ito. Walang paghihintay na pumayag ang nagbebenta, at walang paraan para magtanong muna at magkasundo mamaya. Gaya ng sa anumang Alok, maaari kang magkaroon ng isang kasunduan lamang sa bawat pagkakataon sa iisang post.
 

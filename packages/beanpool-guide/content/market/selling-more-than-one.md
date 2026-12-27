@@ -31,7 +31,7 @@ A line under the last box tells you where you stand:
 - A good price, less than one by one or the same: **All 20 for 5,500 Beans. One by one they come to 6,000.**
 - More than buying them one by one: **One by one, 20 come to 6,000 Beans. A price for all of them can't be more than that.** The post is refused until you lower it.
 
-Under the price, the app shows what you receive after the 1.5% market fee, for one and for all: **1.5% goes to the community. You receive 295.50 Beans for each one, or 5,417.50 Beans for all of them.** A free post has no price for all of them, and a price for all of them is for 2 or more items.
+Under the price, the app shows what you receive after the 1.5% market fee, for one and for all: **After the 1.5% market fee you get 295.50 Beans for each one, or 5,417.50 Beans for all of them.** An older phone app says the same in other words. A free post has no price for all of them, and a price for all of them is for 2 or more items.
 
 If you had already typed the whole price as the **Total** and then choose **Each**, that figure moves to the box for all of them, and the box for one is left empty for you to fill in.
 
@@ -56,7 +56,7 @@ Open the Offer and tap **🤝 Accept Offer**. A box asks **How many would you li
 - **Choose how many:** use **−** and **+**, or type the number. It is a whole number from 1 to what is left, and the box shows the price for one and how many are left.
 - **All 20 for 5,500 Beans:** shown only while the price for all of them is on offer, with how much less it is than one by one (nothing more when it is the same price). Stepping up to all 20 picks this choice for you, so nobody pays 6,000 where 5,500 is offered.
 
-Under the choices, the box shows what you will pay and what happens to it: **3 × 300 = 900 Beans**, then **900 Beans go into trust now. Rob receives 886.50 when you release them (1.5% goes to the community).** For all of them: **All 20 for 5,500 Beans**, and **5,500 Beans go into trust now. Rob receives 5,417.50 when you release them (1.5% goes to the community).**
+Under the choices, the box shows what you will pay and what happens to it: **3 × 300 = 900 Beans**, then **900 Beans are held in trust now. Rob gets 886.50 when you release them. The 1.5% market fee goes to the Commons.** For all of them: **All 20 for 5,500 Beans**, and **5,500 Beans are held in trust now. Rob gets 5,417.50 when you release them. The 1.5% market fee goes to the Commons.** An older phone app says the same in other words.
 
 Tap **Confirm**. Exactly the Beans shown are held in trust, and in the same step those items leave the count, so nobody else can take them. There is no waiting for the seller to say yes, and no way to ask first and agree later. As with any Offer, you can have one deal at a time on the same post.
 

@@ -3,7 +3,7 @@ slug: web-app
 title: BeanPool no navegador
 summary: O app web faz quase tudo o que o celular faz. Entrar na comunidade global pelo navegador, recuperar sua conta com seu login, usar a conta no celular e botões com nomes diferentes.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: 25fe6311cf5a65fd
+source-hash: b0c46c2f602d69cb
 ---
 
 ## A mesma conta, uma tela diferente
@@ -98,7 +98,7 @@ Se suas 12 palavras forem sua única forma de voltar (você entrou só com 12 pa
 - **Entrar com um convite:** se alguém aqui já tiver o nome que você escolheu, você o recebe com um número acrescentado, e **Sua foto** avisa. **‹** em **Sua foto** mostra só o seu nome, com **Avançar →**: altere-o (até 20 caracteres) ou mantenha-o, na mesma conta. Se alguém já tiver o novo nome, a página avisa e sugere outros.
 - **Abas:** as mesmas seis do celular, na mesma ordem: **Início**, **Mercado**, **Mapa**, **Bate-papo**, **Bens comuns** e **Registro**. **Pessoas** fica dentro de **Bate-papo**. Em uma tela larga, o menu à esquerda também lista **Pessoas** e **Pulso**.
 - **Configurações e seu perfil:** os pequenos botões no canto superior direito: seu perfil, o **?**, convidar (uma pessoa com um sinal de mais) e depois as Configurações. Em uma tela larga, eles ficam na parte de baixo do menu à esquerda.
-- **Publicar uma Oferta ou um Pedido:** em uma tela estreita, toque no **+** redondo no **Início**, no **Mercado** ou no Pulso. No **Mapa**, use **Nova publicação**.
+- **Publicar uma Oferta ou um Pedido:** toque em **+ PUBLICAR** no **Início** ou no **Mercado** (em uma janela pequena, é um **+** redondo). Em uma tela larga, o Início não tem esse botão. No **Mapa**, use **Nova publicação**.
 - **Aparência:** a opção se chama **Igual ao dispositivo** em vez de "Igual ao celular".
 - **Bloqueio:** as Configurações dizem **Gerenciar membros bloqueados**. Sua comunidade guarda seus bloqueios com a sua conta, para que eles voltem quando você fizer login em qualquer navegador, e sair não deixa nada sobre eles no computador. As pessoas que gerenciam o servidor da sua comunidade podem ver quem você bloqueou. Bloquear e desbloquear exige conexão: sem ela, o aplicativo web avisa e nada muda. Bloqueios feitos no aplicativo de celular também aparecem aqui, assim que o celular tiver ficado on-line. Um bloqueio feito aqui não aparece no aplicativo de celular, mas sua comunidade o guarda, então as mensagens dessa pessoa não chegam a você em nenhum dos dois. Veja "Bloquear alguém".
 - **Conversas:** a conversa na web tem os botões **Denunciar** e **Bloquear** no topo. Na conversa de um grupo, **Denunciar** abaixo da mensagem de alguém denuncia só essa mensagem.

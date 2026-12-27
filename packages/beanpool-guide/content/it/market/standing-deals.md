@@ -3,7 +3,7 @@ slug: standing-deals
 title: Accordi ricorrenti
 summary: Pagare qualcosa a settimana o a mese. Ogni settimana o mese si paga quando inizia, nulla viene bloccato e ognuno di voi può interromperlo.
 related: a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, posting, credit-line, holiday-mode, notifications, bills
-source-hash: b72075dd06b9e037
+source-hash: be27c7a5c40d2f97
 ---
 
 ## Cos'è un accordo ricorrente
@@ -38,7 +38,7 @@ Se non hai il margine per pagare il primo periodo, il pulsante **Accetta** è in
 ## Aiutare con una Richiesta
 
 - Su una Richiesta con prezzo a settimana o al mese, tocca **Posso farlo io** come per qualsiasi Richiesta. Non ti viene chiesto per quante settimane o mesi. Ti offri di aiutare, e chi ha pubblicato la Richiesta sceglie quanto dura.
-- Chi ha pubblicato la Richiesta vede la tua richiesta e tocca **Approva e impegna** (nell'app web, **Approva e vincola**, anche se in un accordo ricorrente nulla viene vincolato). Dalla sua parte si apre la stessa schermata **Accettare questo accordo?**, e lì tocca **Accetta e paga**.
+- Chi ha pubblicato la Richiesta vede la tua richiesta e tocca **Approva e trattiene in garanzia** (una versione più vecchia dell'app per telefono dice **Approva e impegna**; anche se in un accordo ricorrente nulla viene vincolato). Dalla sua parte si apre la stessa schermata **Accettare questo accordo?**, e lì tocca **Accetta e paga**.
 - Chi ha pubblicato la Richiesta è chi paga. Ti paga subito il primo periodo, e ciascuno dei successivi al suo inizio.
 
 ## Cosa vede ciascuno di voi

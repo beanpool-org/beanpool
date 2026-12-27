@@ -3,7 +3,7 @@ slug: web-app
 title: BeanPool im Webbrowser nutzen
 summary: Die Web-App bietet fast alles wie die Smartphone-App. Beitritt im Browser, Wiederherstellung per Login, Nutzung auf dem Handy und abweichende Tastenbezeichnungen.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: 25fe6311cf5a65fd
+source-hash: b0c46c2f602d69cb
 ---
 
 ## Dasselbe Konto, ein anderer Bildschirm
@@ -98,7 +98,7 @@ Wenn deine 12 Wörter dein einziger Weg zurück sind (du bist nur mit 12 Wörter
 - **Mit einer Einladung beitreten:** Wenn jemand hier schon den Namen hat, den du gewählt hast, bekommst du ihn mit einer angehängten Zahl, und **Dein Foto** sagt das. **‹** auf **Dein Foto** zeigt nur deinen Namen, mit **Weiter →**: Ändere ihn (bis zu 20 Zeichen) oder behalte ihn, auf demselben Konto. Wenn jemand den neuen Namen schon hat, sagt die Seite das und schlägt andere vor.
 - **Tabs:** dieselben sechs wie auf dem Smartphone, in derselben Reihenfolge: **Startseite**, **Markt**, **Karte**, **Chat**, **Gemeingut** und **Buch**. **Personen** steckt im **Chat**. Auf einem breiten Bildschirm führt das Menü links auch **Personen** und **Puls** auf.
 - **Einstellungen und dein Profil:** die kleinen Schaltflächen oben rechts: dein Profil, das **?**, die Einladung (eine Person mit einem Plus), dann die Einstellungen. Auf einem breiten Bildschirm stehen sie ganz unten im Menü auf der linken Seite.
-- **Ein Angebot oder Gesuch aufgeben:** Tippe auf einem schmalen Bildschirm auf das runde **+** auf der **Startseite**, im **Markt** oder im Puls. Auf der **Karte** verwende **Neuer Beitrag**.
+- **Ein Angebot oder Gesuch aufgeben:** Tippe auf der **Startseite** oder im **Markt** auf **+ BEITRAG ERSTELLEN** (in einem kleinen Fenster ein rundes **+**). Auf einem breiten Bildschirm hat die Startseite diese Schaltfläche nicht. Auf der **Karte** verwende **Neuer Beitrag**.
 - **Erscheinungsbild:** Die Option heißt **Wie Gerät** statt „Wie Telefon“.
 - **Blockieren:** Die Einstellungen sagen **Blockierte Mitglieder verwalten**. Deine Community speichert deine Blockierungen mit deinem Konto, sodass sie wieder da sind, wenn du dich in einem beliebigen Browser anmeldest, und das Abmelden hinterlässt nichts davon auf dem Computer. Die Personen, die den Server deiner Community betreiben, können sehen, wen du blockiert hast. Blockieren und Entsperren brauchen eine Verbindung: Ohne Verbindung sagt die Web-App das, und nichts ändert sich. In der Smartphone-App vorgenommene Blockierungen erscheinen auch hier, sobald das Smartphone online war. Eine hier vorgenommene Blockierung erscheint nicht in der Smartphone-App, aber deine Community speichert sie, sodass dich die Nachrichten der blockierten Person in keiner der beiden Apps erreichen. Siehe „Jemanden blockieren“.
 - **Chats:** Der Web-Chat hat oben die Schaltflächen **Melden** und **Blockieren**. Im Chat einer Gruppe meldet **Melden** unter der Nachricht einer Person genau diese eine Nachricht.

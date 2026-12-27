@@ -38,4 +38,4 @@ A lista ainda não tem pesquisa nem filtros.
 
 ## Botões ⓘ
 
-No celular, toque no **ⓘ** ao lado de Seu saldo para uma breve explicação sobre o seu saldo e a sua linha de crédito. O cartão no topo do Registro se explica sozinho: toque nele, no celular ou na web, para abrir **Seus feijões e sua linha de crédito**.
+No celular, toque no **ⓘ** ao lado de Seu saldo para uma breve explicação sobre o seu saldo e a sua linha de crédito. O cartão no topo do Registro se explica sozinho: toque nele, no celular ou na web, para abrir **Seus feijões e sua linha de crédito**. Se um administrador congelou sua linha de crédito, um cartão avisa isso no lugar da barra, e tocar nele não faz nada.

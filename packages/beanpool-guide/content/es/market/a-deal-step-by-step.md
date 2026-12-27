@@ -3,7 +3,7 @@ slug: a-deal-step-by-step
 title: Un trato paso a paso
 summary: Desde consultar hasta recibir el pago, para una Oferta y una Necesidad, y dejar una reseña.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 7d6e738b9935bcd6
+source-hash: e23597162b0325e0
 ---
 
 ## La idea
@@ -54,9 +54,9 @@ El precio de la publicación no puede cambiar mientras alguien la esté solicita
 La propia publicación muestra tu trato, así que nunca tienes que ir a buscarlo. Dice lo mismo en la app del teléfono y en la app web.
 
 - **Aceptaste la Oferta de alguien:** **Tomaste esto el 24 oct · 45 frijoles retenidos en custodia**, con **Liberar frijoles** y el botón para cancelarlo.
-- **Estás ayudando con la Necesidad de alguien y te dijo que sí:** **Estás ayudando con esto · 20 Frijoles retenidos para ti**, o **sin Frijoles retenidos** en una Necesidad gratuita, y **Pendiente de liberación por** su nombre. Haz el trabajo; esa persona libera los frijoles.
+- **Estás ayudando con la Necesidad de alguien y te dijo que sí:** **Estás ayudando con esto · 20 Frijoles retenidos para ti**, y **Pendiente de liberación por** su nombre. Haz el trabajo; esa persona libera los frijoles. En una Necesidad gratuita dice **sin Frijoles retenidos** y **Esperando a que … lo marque como hecho**, y esa persona toca **Marcar como hecho**.
 - **Ofreciste ayudar y aún no te han respondido:** **Ofreciste ayudar · esperando a** su nombre, y el botón para retirar tu solicitud.
-- **La publicaste tú:** **Tratos en curso**, una línea por cada trato, como **Ana · 45 Frijoles retenidos · desde el 24 oct**, o **sin Frijoles retenidos** en un trato sin pago, como una cosa que prestas gratis. Una publicación Repetible puede tener varios. Donde pagas tú (una Necesidad que publicaste), cada línea tiene **Liberar frijoles** y el botón para cancelarlo; donde te pagan, dice **Pendiente de liberación por** su nombre. Cada línea tiene **Mensaje** para la persona de ese trato, y **Todos tus tratos ›** está debajo de ellas.
+- **La publicaste tú:** **Tratos en curso**, una línea por cada trato, como **Ana · 45 Frijoles retenidos · desde el 24 oct**, o **sin Frijoles retenidos** en un trato sin pago, como una cosa que prestas gratis. Una publicación Repetible puede tener varios. Donde pagas tú (una Necesidad que publicaste), cada línea tiene **Liberar frijoles** y el botón para cancelarlo; donde te pagan, dice **Pendiente de liberación por** su nombre. Cada línea tiene **Mensaje** para la persona de ese trato, y **Todos tus tratos ›** está debajo de ellas. En un trato gratuito ves **Marcar como hecho** en lugar de **Liberar frijoles**, y **Esperando a que … lo marque como hecho** en lugar de **Pendiente de liberación por** (una app de teléfono antigua muestra las palabras de siempre).
 - **Hay un trato periódico en marcha sobre ella:** **🔁 Trato periódico desde el 9 nov · 50 frijoles al mes**, luego cuándo se pagó este mes y cuándo se paga el siguiente, con **Detener…** y **Mensaje**. Ambos lo ven, y ninguno tiene **Liberar frijoles**. Consulta "Tratos periódicos".
 - **Otra persona la tomó:** **Otra persona lo ha tomado por ahora.** No ves nada de su trato.
 - **Terminaste un trato en una Oferta Repetible:** **Ya lo tuviste antes · terminado el 20 oct**, con **⭐ Calificar** si aún no lo has calificado, y puedes volver a tomarla.

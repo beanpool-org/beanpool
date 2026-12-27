@@ -3,7 +3,7 @@ slug: selling-more-than-one
 title: Mehr als eins verkaufen
 summary: Gib einem Angebot einen Preis pro Stück, sag, wie viele du hast, und füge einen Preis für alle hinzu. Wie Käufer eine Anzahl wählen und wie sich die Zahl ändert, wenn Vereinbarungen beginnen, enden oder abgebrochen werden.
 related: posting, a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, browsing-the-market
-source-hash: 7ad57eae8ab458dd
+source-hash: c1b21439cee09436
 ---
 
 ## Wann du es nutzt
@@ -32,7 +32,7 @@ Eine Zeile unter dem letzten Feld sagt dir, wo du stehst:
 - Ein guter Preis, niedriger als einzeln oder gleich: **Alle 20 für 5.500 Bohnen. Einzeln ergibt das 6.000.**
 - Mehr als beim Einzelkauf: **Einzeln kosten 20 zusammen 6.000 Bohnen. Der Preis für alle darf nicht höher sein.** Der Beitrag wird abgelehnt, bis du ihn senkst.
 
-Unter dem Preis zeigt die App, was du nach der Marktgebühr von 1,5 % erhältst, für eines und für alle: **1,5 % gehen an die Community. Du erhältst 295,50 Bohnen pro Stück oder 5.417,50 Bohnen für alle zusammen.** Ein kostenloser Beitrag hat keinen Preis für alle, und ein Preis für alle gilt für 2 oder mehr Stücke.
+Unter dem Preis zeigt die App, was du nach der Marktgebühr von 1,5 % erhältst, für eines und für alle: **Nach der Marktgebühr von 1,5 % erhältst du 295,50 Bohnen je Stück oder 5.417,50 Bohnen für alle.** Eine ältere Telefon-App sagt dasselbe mit anderen Worten. Ein kostenloser Beitrag hat keinen Preis für alle, und ein Preis für alle gilt für 2 oder mehr Stücke.
 
 Hattest du den ganzen Preis schon als **Gesamt** eingegeben und wählst dann **Stück**, wandert diese Zahl in das Feld für alle zusammen, und das Feld für eines bleibt leer, damit du es ausfüllst.
 
@@ -57,7 +57,7 @@ Ist nichts mehr übrig, aber ein Deal noch im Gange, zeigt der Beitrag **Vorerst
 - **Anzahl wählen:** Nutze **−** und **+** oder gib die Zahl ein. Es ist eine ganze Zahl von 1 bis zu dem, was übrig ist, und das Fenster zeigt den Preis pro Stück und wie viele noch übrig sind.
 - **Alle 20 für 5.500 Bohnen:** wird nur angezeigt, solange der Preis für alle angeboten wird, mit der Ersparnis gegenüber dem Einzelkauf (nichts weiter, wenn der Preis gleich ist). Gehst du schrittweise bis auf alle 20 hoch, wird diese Wahl für dich getroffen, sodass niemand 6.000 zahlt, wo 5.500 angeboten werden.
 
-Unter den Optionen zeigt das Fenster, was du zahlst und was damit passiert: **3 × 300 = 900 Bohnen**, dann **900 Bohnen werden jetzt treuhänderisch verwahrt. Rob erhält 886,50, wenn du sie freigibst (1,5 % gehen an die Community).** Für alle zusammen: **Alle 20 für 5.500 Bohnen** und **5.500 Bohnen werden jetzt treuhänderisch verwahrt. Rob erhält 5.417,50, wenn du sie freigibst (1,5 % gehen an die Community).**
+Unter den Optionen zeigt das Fenster, was du zahlst und was damit passiert: **3 × 300 = 900 Bohnen**, dann **900 Bohnen werden jetzt verwahrt. Rob erhält 886,50, wenn du sie freigibst. Die Marktgebühr von 1,5 % geht an das Gemeingut.** Für alle zusammen: **Alle 20 für 5.500 Bohnen** und **5.500 Bohnen werden jetzt verwahrt. Rob erhält 5.417,50, wenn du sie freigibst. Die Marktgebühr von 1,5 % geht an das Gemeingut.** Eine ältere Telefon-App sagt dasselbe mit anderen Worten.
 
 Tippe auf **Bestätigen**. Genau die angezeigten Bohnen werden treuhänderisch verwahrt, und im selben Schritt verlassen diese Stücke die Anzahl, sodass niemand anderes sie nehmen kann. Es gibt kein Warten auf ein Ja der verkaufenden Person und keine Möglichkeit, erst zu fragen und später zuzustimmen. Wie bei jedem Angebot kannst du auf demselben Beitrag jeweils einen Deal haben.
 

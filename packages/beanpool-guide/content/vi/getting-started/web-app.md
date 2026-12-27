@@ -3,7 +3,7 @@ slug: web-app
 title: Dùng BeanPool trên trình duyệt web
 summary: Ứng dụng web làm được hầu hết những gì ứng dụng điện thoại làm. Tham gia cộng đồng toàn cầu trên trình duyệt, khôi phục tài khoản, đồng bộ sang điện thoại và các tên nút khác biệt.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: 25fe6311cf5a65fd
+source-hash: b0c46c2f602d69cb
 ---
 
 ## Cùng một tài khoản, một màn hình khác
@@ -98,7 +98,7 @@ Nếu 12 từ là cách duy nhất để bạn vào lại (bạn tham gia chỉ 
 - **Tham gia bằng lời mời:** nếu ai đó ở đây đã có tên bạn chọn, bạn sẽ nhận được tên đó kèm theo một con số, và bước **Ảnh của bạn** sẽ cho biết điều đó. **‹** trên bước **Ảnh của bạn** hiển thị riêng tên của bạn, cùng nút **Tiếp →**: hãy đổi tên (tối đa 20 ký tự) hoặc giữ nguyên, trên cùng một tài khoản. Nếu ai đó đã có tên mới, trang sẽ thông báo và gợi ý những tên khác.
 - **Các tab:** sáu tab giống như trên điện thoại, theo cùng thứ tự: **Trang chủ**, **Chợ**, **Bản đồ**, **Chat**, **Chung** và **Sổ cái**. **Mọi người** nằm trong **Chat**. Trên màn hình rộng, menu bên trái cũng liệt kê **Mọi người** và **Nhịp đập**.
 - **Cài đặt và hồ sơ của bạn:** các nút nhỏ ở trên cùng bên phải: hồ sơ của bạn, dấu **?**, mời (một người có dấu cộng), sau đó là Cài đặt. Trên màn hình rộng, chúng nằm ở cuối menu bên trái.
-- **Đăng Lời đề nghị hoặc Nhu cầu:** trên màn hình hẹp, nhấn nút **+** tròn trên **Trang chủ**, **Chợ** hoặc Nhịp đập. Trên **Bản đồ**, sử dụng **Bài đăng mới**.
+- **Đăng Lời đề nghị hoặc Nhu cầu:** nhấn **+ ĐĂNG TIN** trên **Trang chủ** hoặc **Chợ** (trên cửa sổ nhỏ là nút **+** tròn). Trên màn hình rộng, Trang chủ không có nút này. Trên **Bản đồ**, sử dụng **Bài đăng mới**.
 - **Giao diện:** tùy chọn được gọi là **Giống như thiết bị** thay vì "Giống như điện thoại".
 - **Chặn:** Cài đặt ghi **Quản lý thành viên bị chặn**. Cộng đồng của bạn lưu giữ danh sách chặn cùng tài khoản của bạn, vì vậy chúng sẽ quay lại khi bạn đăng nhập trên bất kỳ trình duyệt nào, và việc đăng xuất sẽ không để lại thông tin gì về chúng trên máy tính. Những người vận hành máy chủ cộng đồng của bạn có thể thấy bạn đã chặn ai. Việc chặn và bỏ chặn cần có kết nối mạng: khi không có kết nối, ứng dụng web sẽ thông báo và không có gì thay đổi. Các lượt chặn thực hiện trong ứng dụng điện thoại cũng hiển thị ở đây, khi điện thoại đã trực tuyến. Một lượt chặn thực hiện ở đây không hiển thị trong ứng dụng điện thoại, nhưng cộng đồng của bạn vẫn lưu giữ nó, nên tin nhắn của họ không đến được với bạn trên cả hai. Xem "Chặn một người".
 - **Các cuộc trò chuyện:** phần chat trên web có các nút **Báo cáo** và **Chặn** ở trên cùng. Trong cuộc trò chuyện của một nhóm, **Báo cáo** dưới tin nhắn của ai đó sẽ báo cáo riêng tin nhắn đó.

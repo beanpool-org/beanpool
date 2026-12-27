@@ -3,7 +3,7 @@ slug: standing-deals
 title: Kasunduang regular
 summary: Pagbabayad para sa isang bagay kada linggo o kada buwan. Binabayaran ang bawat linggo o buwan pagsisimula nito, walang inirereserba, at puwedeng ihinto ito ng sinuman sa inyo.
 related: a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, posting, credit-line, holiday-mode, notifications, bills
-source-hash: b72075dd06b9e037
+source-hash: be27c7a5c40d2f97
 ---
 
 ## Ano ang tuloy-tuloy na kasunduan
@@ -38,7 +38,7 @@ Kung wala kang sapat na espasyo para bayaran ang unang yugto, naka-grey ang **Su
 ## Pagtulong sa isang Kahilingan
 
 - Sa isang Kahilingan na may presyong bawat linggo o bawat buwan, i-tap ang **Kaya kong gawin ito** gaya ng sa anumang Kahilingan. Hindi ka tatanungin kung ilang linggo o buwan. Nag-aalok kang tumulong, at ang taong nag-post nito ang pipili kung gaano ito katagal tatakbo.
-- Makikita ng taong nag-post ng Kahilingan ang iyong kahilingan at ita-tap ang **Aprubahan at Mag-commit** (sa web app, **Aprubahan at I-hold sa Trust**, kahit walang hinahawakan sa tuloy-tuloy na kasunduan). Bubukas ang parehong screen na **Tanggapin ito?** sa kanilang panig, at ita-tap nila ang **Sumang-ayon at magbayad**.
+- Makikita ng taong nag-post ng Kahilingan ang iyong kahilingan at ita-tap ang **Aprubahan at hawakan sa tiwala** (sa mas lumang app sa telepono, **Aprubahan at Mag-commit**; kahit walang hinahawakan sa tuloy-tuloy na kasunduan). Bubukas ang parehong screen na **Tanggapin ito?** sa kanilang panig, at ita-tap nila ang **Sumang-ayon at magbayad**.
 - Ang taong nag-post ng Kahilingan ang nagbabayad. Babayaran ka nila agad ng unang yugto, at ang bawat kasunod sa simula nito.
 
 ## Ang nakikita ng bawat isa sa inyo

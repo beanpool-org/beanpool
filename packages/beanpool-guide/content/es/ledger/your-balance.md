@@ -38,4 +38,4 @@ La lista aún no cuenta con búsqueda ni filtros.
 
 ## Botones ⓘ
 
-En el teléfono, toca el **ⓘ** junto a Tu saldo para ver una breve explicación de tu saldo y tu línea de crédito. La tarjeta de la parte superior del Registro se explica sola: tócala, en el teléfono o en la web, para ver **Tus frijoles y tu línea de crédito**.
+En el teléfono, toca el **ⓘ** junto a Tu saldo para ver una breve explicación de tu saldo y tu línea de crédito. La tarjeta de la parte superior del Registro se explica sola: tócala, en el teléfono o en la web, para ver **Tus frijoles y tu línea de crédito**. Si un administrador ha congelado tu línea de crédito, una tarjeta lo dice en lugar de la barra, y tocarla no hace nada.

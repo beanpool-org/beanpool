@@ -3,7 +3,7 @@ slug: a-deal-step-by-step
 title: Adım adım bir takas
 summary: Teklif ve İhtiyaç için sormaktan ödeme almaya kadar tüm aşamalar ve değerlendirme bırakma.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 7d6e738b9935bcd6
+source-hash: e23597162b0325e0
 ---
 
 ## Fikir
@@ -54,9 +54,9 @@ Biri ilanı talep ederken veya fasulyeleri emanette tutulurken ilanın üzerinde
 Gönderinin kendisi takasınızı gösterir, böylece onu hiçbir zaman aramanız gerekmez. Telefon uygulamasında ve web uygulamasında aynı şeyi söyler.
 
 - **Birinin Teklifini üstlendiniz:** **Bunu 24 Eki tarihinde üstlendin · 45 Fasulye güvencede tutuluyor**, yanında **Fasulyeleri serbest bırak** ve iptal etme düğmesiyle.
-- **Birinin İhtiyacına yardım ediyorsunuz ve o kişi evet dedi:** **Buna yardım ediyorsunuz · sizin için 20 Fasulye tutuluyor** ya da ücretsiz bir İhtiyaçta **hiç Fasulye tutulmuyor**, ve o kişinin adıyla **… Tarafından Serbest Bırakılması Bekleniyor**. İşi yapın; fasulyeleri o kişi serbest bırakır.
+- **Birinin İhtiyacına yardım ediyorsunuz ve o kişi evet dedi:** **Buna yardım ediyorsunuz · sizin için 20 Fasulye tutuluyor** ve o kişinin adıyla **… Tarafından Serbest Bırakılması Bekleniyor** yazar. İşi yapın; fasulyeleri o kişi serbest bırakır. Ücretsiz bir İhtiyaçta **hiç Fasulye tutulmuyor** ve **… tamamlandı olarak işaretlemesini bekliyor** yazar; o kişi **Tamamlandı olarak işaretle**'ye dokunur.
 - **Yardım etmeyi önerdiniz ve o kişi yanıt vermedi:** **Yardım etmeyi önerdin · bekleniyor:** ve o kişinin adı, yanında da geri çekme düğmesi.
-- **Siz paylaştınız:** **Süren takaslar**, her takas için bir satır, örneğin **Ana · 45 Fasulye tutuluyor · 24 Eki'den beri** ya da karşılıksız bir takasta, örneğin ücretsiz ödünç verdiğiniz bir eşyada, **hiç Fasulye tutulmuyor**. Tekrarlanabilir bir gönderide birkaç tane olabilir. Ödeyen siz olduğunuzda (paylaştığınız bir İhtiyaç), her satırda **Fasulyeleri serbest bırak** ve iptal etme düğmesi bulunur; size ödeme yapıldığında satırda o kişinin adıyla **… Tarafından Serbest Bırakılması Bekleniyor** yazar. Her satırda o takastaki kişi için **Mesaj** bulunur ve altlarında **Tüm takasların** yer alır.
+- **Siz paylaştınız:** **Süren takaslar**, her takas için bir satır, örneğin **Ana · 45 Fasulye tutuluyor · 24 Eki'den beri** ya da karşılıksız bir takasta, örneğin ücretsiz ödünç verdiğiniz bir eşyada, **hiç Fasulye tutulmuyor**. Tekrarlanabilir bir gönderide birkaç tane olabilir. Ödeyen siz olduğunuzda (paylaştığınız bir İhtiyaç), her satırda **Fasulyeleri serbest bırak** ve iptal etme düğmesi bulunur; size ödeme yapıldığında satırda o kişinin adıyla **… Tarafından Serbest Bırakılması Bekleniyor** yazar. Her satırda o takastaki kişi için **Mesaj** bulunur ve altlarında **Tüm takasların** yer alır. Ücretsiz bir takasta **Fasulyeleri serbest bırak** yerine **Tamamlandı olarak işaretle**, **… Tarafından Serbest Bırakılması Bekleniyor** yerine **… tamamlandı olarak işaretlemesini bekliyor** görürsünüz (eski bir telefon uygulaması alışılmış sözleri gösterir).
 - **Üzerinde düzenli bir takas sürüyor:** **🔁 9 Kas'tan beri düzenli takas · ayda 50 Fasulye**, ardından bu ayın ne zaman ödendiği ve bir sonrakinin ne zaman gideceği, **Durdur…** ve **Mesaj** ile birlikte. Her ikiniz de görürsünüz ve hiçbirinizde **Fasulyeleri serbest bırak** yoktur. "Düzenli takaslar" bölümüne bakın.
 - **Başka biri üstlendi:** **Şu an başka biri aldı.** Onların takasından hiçbir şey görmezsiniz.
 - **Tekrarlanabilir bir Teklifte bir takası bitirdiniz:** **Bunu daha önce aldın · 20 Eki'de tamamlandı**, henüz değerlendirmediyseniz **Değerlendir** ile birlikte, ve onu yeniden üstlenebilirsiniz.

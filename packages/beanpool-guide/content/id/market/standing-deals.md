@@ -3,7 +3,7 @@ slug: standing-deals
 title: Kesepakatan tetap
 summary: Membayar sesuatu per minggu atau per bulan. Setiap minggu atau bulan dibayar saat dimulai, tidak ada yang ditahan, dan salah satu dari kalian bisa menghentikannya.
 related: a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, posting, credit-line, holiday-mode, notifications, bills
-source-hash: b72075dd06b9e037
+source-hash: be27c7a5c40d2f97
 ---
 
 ## Apa itu kesepakatan tetap
@@ -38,7 +38,7 @@ Jika kamu tidak punya cukup ruang untuk membayar periode pertama, **Setuju** ber
 ## Membantu Permintaan
 
 - Pada Permintaan dengan harga per minggu atau per bulan, ketuk **Saya bisa melakukan ini** seperti pada Permintaan lainnya. Kamu tidak ditanya berapa minggu atau bulan. Kamu menawarkan bantuan, dan orang yang memasangnya memilih berapa lama kesepakatan berjalan.
-- Orang yang memasang Permintaan melihat permintaanmu dan mengetuk **Setujui & Komit** (di web app, **Setujui & Tahan di Trust**, meskipun tidak ada yang ditahan pada kesepakatan tetap). Layar **Ambil ini?** yang sama terbuka di sisi mereka, dan mereka mengetuk **Setuju dan bayar**.
+- Orang yang memasang Permintaan melihat permintaanmu dan mengetuk **Setujui dan tahan dalam jaminan** (aplikasi ponsel versi lama menyebutnya **Setujui & Komit**; meskipun tidak ada yang ditahan pada kesepakatan tetap). Layar **Ambil ini?** yang sama terbuka di sisi mereka, dan mereka mengetuk **Setuju dan bayar**.
 - Orang yang memasang Permintaan adalah pembayar. Mereka langsung membayarmu periode pertama, dan setiap periode berikutnya di awal periode itu.
 
 ## Apa yang dilihat masing-masing

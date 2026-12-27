@@ -3,7 +3,7 @@ slug: web-app
 title: Paggamit ng BeanPool sa web browser
 summary: Karamihan sa kaya ng phone app ay kaya rin ng web app. Pagsali sa pandaigdigang komunidad sa browser, pagbawi sa account doon gamit ang sign-in, paglalagay ng account sa telepono, at saan iba ang pangalan ng mga button sa web.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: 25fe6311cf5a65fd
+source-hash: b0c46c2f602d69cb
 ---
 
 ## Ang parehong account, ibang screen
@@ -98,7 +98,7 @@ Kung ang iyong 12 salita ang tanging paraan mo pabalik (sumali ka gamit ang 12 s
 - **Pagsali gamit ang imbitasyon:** kung may ibang may hawak na ng pangalang pinili mo rito, makukuha mo ito na may idinagdag na numero, at sinasabi ito ng **Ang Larawan Mo**. Ipinapakita ng **‹** sa **Ang Larawan Mo** ang iyong pangalan lamang, na may **Susunod →**: palitan ito (hanggang 20 character) o panatilihin ito, sa parehong account. Kung mayroon nang ganoong bagong pangalan ang iba, sinasabi ito ng pahina at nagmumungkahi ng iba.
 - **Mga Tab:** ang parehong anim gaya ng sa telepono, sa parehong pagkakasunod-sunod: **Home**, **Merkado**, **Mapa**, **Usapan**, **Komun** at **Talaan**. Nasa loob ng **Usapan** ang **Mga Tao**. Sa malapad na screen, nakalista rin sa menu sa kaliwa ang **Mga Tao** at **Pulse**.
 - **Mga Setting at ang iyong profile:** ang maliliit na button sa kanang itaas: ang iyong profile, ang **?**, imbitasyon (isang tao na may plus), pagkatapos ay Mga Setting. Sa isang malapad na screen ang mga ito ay nasa ibaba ng menu sa kaliwa.
-- **Pag-post ng Alok o Kahilingan:** sa makitid na screen, i-tap ang bilog na **+** sa **Home**, sa **Merkado** o sa Pulse. Sa **Mapa**, gamitin ang **Bagong Post**.
+- **Pag-post ng Alok o Kahilingan:** i-tap ang **+ MAGDAGDAG NG POST** sa **Home** o sa **Merkado** (sa maliit na window, bilog na **+**). Sa malapad na screen, wala ang button na ito sa Home. Sa **Mapa**, gamitin ang **Bagong Post**.
 - **Hitsura:** tinatawag ang pagpipilian na **Katulad ng device** sa halip na "Katulad ng telepono".
 - **Pag-block:** sinasabi ng Mga Setting ang **Pamahalaan ang mga Naka-block na Miyembro**. Itinatabi ng iyong komunidad ang iyong mga block kasama ang iyong account, kaya bumabalik ang mga ito kapag nag-sign in ka sa anumang browser, at ang pag-sign out ay walang iniiwan tungkol sa mga ito sa computer. Makikita ng mga taong nagpapatakbo ng server ng iyong komunidad kung sino ang iyong na-block. Ang pag-block at pag-unblock ay nangangailangan ng koneksyon: kung wala nito, sinasabi ito ng web app at walang magbabago. Lumalabas din dito ang mga block na ginawa sa app sa telepono, kapag naging online na ang telepono. Hindi lumalabas sa app sa telepono ang block na ginawa rito, ngunit itinatabi ito ng iyong komunidad, kaya hindi umaabot sa iyo ang kanilang mga mensahe sa alinman sa dalawa. Tingnan ang "Pag-block sa isang tao".
 - **Mga Chat:** ang chat sa web ay may mga button na **Iulat** at **I-block** sa itaas. Sa chat ng isang grupo, ang **Iulat** sa ilalim ng mensahe ng isang tao ay nag-uulat ng iisang mensaheng iyon.

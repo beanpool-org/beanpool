@@ -38,4 +38,4 @@ Daftar ini belum memiliki fitur pencarian atau filter.
 
 ## Tombol ⓘ
 
-Di ponsel, ketuk **ⓘ** di samping Saldo Anda untuk penjelasan singkat tentang saldomu dan batas kreditmu. Kartu di bagian atas Buku kas menjelaskan dirinya sendiri: ketuk kartu itu, di ponsel maupun di web, untuk membuka **Kacang dan batas kredit Anda**.
+Di ponsel, ketuk **ⓘ** di samping Saldo Anda untuk penjelasan singkat tentang saldomu dan batas kreditmu. Kartu di bagian atas Buku kas menjelaskan dirinya sendiri: ketuk kartu itu, di ponsel maupun di web, untuk membuka **Kacang dan batas kredit Anda**. Jika admin telah membekukan batas kreditmu, sebuah kartu menyatakannya sebagai ganti bilah, dan mengetuknya tidak melakukan apa-apa.

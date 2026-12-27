@@ -38,4 +38,4 @@ La liste ne dispose pas encore de recherche ni de filtres.
 
 ## Boutons ⓘ
 
-Sur le téléphone, touchez le **ⓘ** à côté de Votre solde pour obtenir une brève explication sur votre solde et votre ligne de crédit. La carte en haut du Registre s'explique d'elle-même : touchez-la, sur le téléphone ou sur le web, pour **Vos haricots et votre ligne de crédit**.
+Sur le téléphone, touchez le **ⓘ** à côté de Votre solde pour obtenir une brève explication sur votre solde et votre ligne de crédit. La carte en haut du Registre s'explique d'elle-même : touchez-la, sur le téléphone ou sur le web, pour **Vos haricots et votre ligne de crédit**. Si un administrateur a suspendu votre ligne de crédit, une carte l'indique à la place de la barre, et la toucher ne fait rien.

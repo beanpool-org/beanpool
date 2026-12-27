@@ -3,7 +3,7 @@ slug: standing-deals
 title: Acordos recorrentes
 summary: Pagar por algo por semana ou por mês. Cada semana ou mês é pago quando começa, nada fica retido e qualquer um de vocês pode parar.
 related: a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, posting, credit-line, holiday-mode, notifications, bills
-source-hash: b72075dd06b9e037
+source-hash: be27c7a5c40d2f97
 ---
 
 ## O que é um acordo recorrente
@@ -38,7 +38,7 @@ Se você não tiver margem para pagar o primeiro período, **Concordar** fica es
 ## Ajudar com um Pedido
 
 - Em um Pedido com preço por semana ou por mês, toque em **Eu posso fazer isso**, como em qualquer Pedido. Ninguém pergunta quantas semanas ou meses. Você se oferece para ajudar, e a pessoa que publicou o Pedido escolhe por quanto tempo ele dura.
-- A pessoa que publicou o Pedido vê sua solicitação e toca em **Aprovar e comprometer** (no aplicativo web, **Aprovar e reter em custódia**, embora nada fique retido em um acordo recorrente). A mesma tela **Aceitar este acordo?** abre do lado dela, e ela toca em **Concordar e pagar**.
+- A pessoa que publicou o Pedido vê sua solicitação e toca em **Aprovar e reter em custódia** (um aplicativo de celular antigo diz **Aprovar e comprometer**; embora nada fique retido em um acordo recorrente). A mesma tela **Aceitar este acordo?** abre do lado dela, e ela toca em **Concordar e pagar**.
 - A pessoa que publicou o Pedido é quem paga. Ela paga a você o primeiro período na hora, e cada um dos seguintes no início dele.
 
 ## O que cada um de vocês vê

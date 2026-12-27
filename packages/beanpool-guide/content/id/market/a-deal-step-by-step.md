@@ -3,7 +3,7 @@ slug: a-deal-step-by-step
 title: Tahapan kesepakatan
 summary: Dari permintaan hingga pembayaran, untuk Penawaran maupun Permintaan, serta memberikan ulasan.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 7d6e738b9935bcd6
+source-hash: e23597162b0325e0
 ---
 
 ## Konsep dasarnya
@@ -54,9 +54,9 @@ Harga pada postingan tidak dapat diubah selama seseorang memintanya atau kacangn
 Postingan itu sendiri menampilkan kesepakatanmu, jadi kamu tidak perlu mencarinya. Tampilannya sama di aplikasi ponsel dan di web app.
 
 - **Kamu mengambil Penawaran seseorang:** **Kamu mengambil ini pada 24 Okt · 45 Kacang disimpan dalam jaminan**, dengan **Lepaskan kacang** dan tombol untuk membatalkannya.
-- **Kamu membantu Permintaan seseorang, dan mereka setuju:** **Anda membantu ini · 20 Kacang ditahan untuk Anda**, atau **tidak ada Kacang ditahan** pada Permintaan gratis, dan **Menunggu Pelepasan oleh** nama mereka. Kerjakan tugasnya; mereka yang melepaskan kacangnya.
+- **Kamu membantu Permintaan seseorang, dan mereka setuju:** **Anda membantu ini · 20 Kacang ditahan untuk Anda**, dan **Menunggu Pelepasan oleh** nama mereka. Kerjakan tugasnya; mereka yang melepaskan kacangnya. Pada Permintaan gratis tertulis **tidak ada Kacang ditahan** dan **Menunggu … menandainya selesai**, dan mereka mengetuk **Tandai selesai**.
 - **Kamu menawarkan bantuan, dan mereka belum menjawab:** **Anda menawarkan bantuan · menunggu** nama mereka, dan tombol untuk menariknya.
-- **Kamu yang memostingnya:** **Kesepakatan berjalan**, satu baris untuk setiap kesepakatan, seperti **Ana · 45 Kacang ditahan · sejak 24 Okt**, atau **tidak ada Kacang ditahan** pada kesepakatan tanpa bayaran, seperti barang yang kamu pinjamkan secara gratis. Postingan Dapat diulang bisa memiliki beberapa. Jika kamu yang membayar (Permintaan yang kamu posting), setiap baris memiliki **Lepaskan kacang** dan tombol untuk membatalkannya; jika kamu yang dibayar, baris itu bertuliskan **Menunggu Pelepasan oleh** nama mereka. Setiap baris memiliki **Pesan** untuk orang dalam kesepakatan itu, dan **Semua kesepakatanmu ›** ada di bawahnya.
+- **Kamu yang memostingnya:** **Kesepakatan berjalan**, satu baris untuk setiap kesepakatan, seperti **Ana · 45 Kacang ditahan · sejak 24 Okt**, atau **tidak ada Kacang ditahan** pada kesepakatan tanpa bayaran, seperti barang yang kamu pinjamkan secara gratis. Postingan Dapat diulang bisa memiliki beberapa. Jika kamu yang membayar (Permintaan yang kamu posting), setiap baris memiliki **Lepaskan kacang** dan tombol untuk membatalkannya; jika kamu yang dibayar, baris itu bertuliskan **Menunggu Pelepasan oleh** nama mereka. Setiap baris memiliki **Pesan** untuk orang dalam kesepakatan itu, dan **Semua kesepakatanmu ›** ada di bawahnya. Pada kesepakatan gratis kamu melihat **Tandai selesai** sebagai ganti **Lepaskan kacang**, dan **Menunggu … menandainya selesai** sebagai ganti **Menunggu Pelepasan oleh** (aplikasi ponsel versi lama menampilkan kata-kata yang biasa).
 - **Kesepakatan tetap sedang berjalan padanya:** **🔁 Kesepakatan tetap sejak 9 Nov · 50 Kacang per bulan**, lalu kapan bulan ini dibayar dan kapan pembayaran berikutnya dikirim, dengan **Hentikan…** dan **Pesan**. Kalian berdua melihatnya, dan tidak ada yang memiliki **Lepaskan kacang**. Lihat "Kesepakatan tetap".
 - **Orang lain mengambilnya:** **Sedang diambil orang lain.** Kamu tidak melihat apa pun dari kesepakatan mereka.
 - **Kamu menyelesaikan kesepakatan pada Penawaran Dapat diulang:** **Anda pernah mendapatkannya · selesai 20 Okt**, dengan **⭐ Ulasan** jika kamu belum mengulasnya, dan kamu bisa mengambilnya lagi.

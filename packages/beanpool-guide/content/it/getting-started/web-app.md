@@ -3,7 +3,7 @@ slug: web-app
 title: Usare BeanPool nel browser web
 summary: L'app web fa quasi tutto ciò che fa l'app per telefono. Accedere alla comunità globale da browser, recuperare l'account con il login, sincronizzarlo sul telefono e dove i pulsanti hanno nomi diversi.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: 25fe6311cf5a65fd
+source-hash: b0c46c2f602d69cb
 ---
 
 ## Lo stesso account, uno schermo diverso
@@ -98,7 +98,7 @@ Se le tue 12 parole sono la tua unica via di ritorno (hai scelto solo le 12 paro
 - **Iscriversi con un invito:** se qualcuno qui ha già il nome che hai scelto, lo ricevi con un numero aggiunto, e **La tua foto** lo indica. **‹** su **La tua foto** mostra solo il tuo nome, con **Avanti →**: modificalo (fino a 20 caratteri) o tienilo, sullo stesso account. Se qualcuno ha già il nuovo nome, la pagina lo dice e ne suggerisce altri.
 - **Schede:** le stesse sei del telefono, nello stesso ordine: **Home**, **Mercato**, **Mappa**, **Chat**, **Beni comuni** e **Mastro**. **Persone** sta dentro **Chat**. Su uno schermo ampio il menu a sinistra elenca anche **Persone** e **Polso**.
 - **Impostazioni e il tuo profilo:** i piccoli pulsanti in alto a destra: il tuo profilo, il **?**, l'invito (una persona con un più), poi Impostazioni. Su uno schermo ampio si trovano in fondo al menu sulla sinistra.
-- **Pubblicare un'Offerta o una Richiesta:** su uno schermo stretto, tocca il **+** rotondo in **Home**, nel **Mercato** o nel Polso. Sulla **Mappa**, usa **Nuovo annuncio**.
+- **Pubblicare un'Offerta o una Richiesta:** tocca **+ PUBBLICA** in **Home** o nel **Mercato** (in una finestra piccola è un **+** rotondo). Su uno schermo largo, la Home non ha questo pulsante. Sulla **Mappa**, usa **Nuovo annuncio**.
 - **Aspetto:** l'opzione si chiama **Come il dispositivo** anziché "Come il telefono".
 - **Bloccare:** le Impostazioni indicano **Gestisci membri bloccati**. La tua comunità conserva i tuoi blocchi con il tuo account, così tornano quando accedi da qualsiasi browser, e uscire non lascia nulla su di essi nel computer. Le persone che gestiscono il server della tua comunità possono vedere chi hai bloccato. Bloccare e sbloccare richiedono una connessione: senza, l'app web lo dice e non cambia nulla. I blocchi fatti nell'app per telefono compaiono anche qui, una volta che il telefono è stato online. Un blocco fatto qui non compare nell'app per telefono, ma la tua comunità lo conserva, quindi i messaggi della persona bloccata non ti raggiungono in nessuna delle due. Vedi "Bloccare qualcuno".
 - **Chat:** la chat web ha i pulsanti **Segnala** e **Blocca** in alto. Nella chat di un gruppo, **Segnala** sotto il messaggio di qualcuno segnala solo quel messaggio.

@@ -3,7 +3,7 @@ slug: standing-deals
 title: Giao dịch định kỳ
 summary: Trả cho một thứ theo tuần hoặc theo tháng. Mỗi tuần hoặc tháng được trả khi bắt đầu, không giữ lại gì, và một trong hai bên đều có thể dừng.
 related: a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, posting, credit-line, holiday-mode, notifications, bills
-source-hash: b72075dd06b9e037
+source-hash: be27c7a5c40d2f97
 ---
 
 ## Giao dịch định kỳ là gì
@@ -38,7 +38,7 @@ Nếu bạn không đủ hạn mức trống để trả kỳ đầu tiên, nút
 ## Giúp đỡ một Nhu cầu
 
 - Với một Nhu cầu có giá theo tuần hoặc theo tháng, nhấn **Tôi làm được việc này** như với mọi Nhu cầu. Bạn không được hỏi bao nhiêu tuần hay bao nhiêu tháng. Bạn đề nghị giúp, và người đã đăng Nhu cầu sẽ chọn thời gian giao dịch kéo dài.
-- Người đã đăng Nhu cầu thấy yêu cầu của bạn và nhấn **Chấp thuận & Gửi uỷ thác** (trong ứng dụng web là **Duyệt & Giữ ký quỹ**, dù giao dịch định kỳ không giữ gì cả). Cùng màn hình **Nhận việc này?** mở ra ở phía họ, và họ nhấn **Đồng ý và trả**.
+- Người đã đăng Nhu cầu thấy yêu cầu của bạn và nhấn **Duyệt và giữ an toàn** (ứng dụng điện thoại cũ hơn ghi **Chấp thuận & Gửi uỷ thác**; dù giao dịch định kỳ không giữ gì cả). Cùng màn hình **Nhận việc này?** mở ra ở phía họ, và họ nhấn **Đồng ý và trả**.
 - Người đã đăng Nhu cầu là người thanh toán. Họ trả cho bạn kỳ đầu tiên ngay lập tức, và mỗi kỳ sau đó vào lúc kỳ đó bắt đầu.
 
 ## Mỗi người thấy gì

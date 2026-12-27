@@ -3,7 +3,7 @@ slug: standing-deals
 title: Accords récurrents
 summary: Payer quelque chose à la semaine ou au mois. Chaque semaine ou mois est payé quand il commence, rien n’est retenu et chacun de vous peut l’arrêter.
 related: a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, posting, credit-line, holiday-mode, notifications, bills
-source-hash: b72075dd06b9e037
+source-hash: be27c7a5c40d2f97
 ---
 
 ## Ce qu'est un accord récurrent
@@ -38,7 +38,7 @@ Si vous n'avez pas la marge pour payer la première période, **Accepter** est g
 ## Aider pour une Demande
 
 - Sur une Demande dont le prix est fixé à la semaine ou au mois, touchez **Je peux m'en charger** comme pour toute Demande. On ne vous demande pas combien de semaines ou de mois. Vous proposez votre aide, et la personne qui a publié la Demande choisit sa durée.
-- La personne qui a publié la Demande voit votre proposition et touche **Approuver et engager** (dans l'application web, **Approuver et retenir en fiducie**, bien que rien ne soit retenu sur un accord récurrent). Le même écran **Accepter cet accord ?** s'ouvre de son côté, et elle touche **Accepter et payer**.
+- La personne qui a publié la Demande voit votre proposition et touche **Approuver et retenir en fiducie** (une ancienne application mobile dit **Approuver et engager** ; rien n'est pourtant retenu sur un accord récurrent). Le même écran **Accepter cet accord ?** s'ouvre de son côté, et elle touche **Accepter et payer**.
 - La personne qui a publié la Demande est la personne qui paie. Elle vous paie la première période immédiatement, puis chaque période suivante à son début.
 
 ## Ce que chacun de vous voit

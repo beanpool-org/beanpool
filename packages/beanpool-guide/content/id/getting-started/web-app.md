@@ -3,7 +3,7 @@ slug: web-app
 title: BeanPool di browser web
 summary: Web app menyediakan sebagian besar fungsi aplikasi ponsel. Bergabung ke komunitas global di browser, memulihkan akun dengan akun masuk, membuka akun di ponsel, dan letak tombol yang berbeda nama.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: 25fe6311cf5a65fd
+source-hash: b0c46c2f602d69cb
 ---
 
 ## Akun yang sama, layar yang berbeda
@@ -98,7 +98,7 @@ Jika 12 katamu adalah satu-satunya caramu untuk kembali (kamu bergabung hanya de
 - **Bergabung dengan undangan:** jika seseorang di sini sudah memiliki nama yang kamu pilih, kamu mendapatkannya dengan tambahan angka, dan **Fotomu** memberitahukannya. **‹** pada **Fotomu** menampilkan namamu saja, dengan **Lanjut →**: ubah (hingga 20 karakter) atau pertahankan, pada akun yang sama. Jika seseorang sudah memiliki nama baru tersebut, halaman memberi tahu demikian dan menyarankan nama lain.
 - **Tab-tab:** enam yang sama seperti di ponsel, dengan urutan yang sama: **Beranda**, **Pasar**, **Peta**, **Obrolan**, **Sarana Bersama**, dan **Buku kas**. **Orang** ada di dalam **Obrolan**. Di layar lebar, menu di sebelah kiri juga mencantumkan **Orang** dan **Kabar**.
 - **Pengaturan dan profilmu:** tombol-tombol kecil di kanan atas: profilmu, tanda **?**, undang (orang dengan tanda plus), lalu Pengaturan. Pada layar lebar tombol-tombol ini berada di bagian bawah menu di sebelah kiri.
-- **Memposting Penawaran atau Permintaan:** di layar sempit, ketuk tombol bulat **+** di **Beranda**, **Pasar**, atau Kabar. Di **Peta**, gunakan **Postingan Baru**.
+- **Memposting Penawaran atau Permintaan:** ketuk **+ TAMBAH POSTINGAN** di **Beranda** atau **Pasar** (pada jendela kecil berupa **+** bulat). Pada layar lebar, Beranda tidak punya tombol ini. Di **Peta**, gunakan **Postingan Baru**.
 - **Tampilan:** pilihannya bernama **Sama seperti perangkat**, bukan "Sama seperti ponsel".
 - **Memblokir:** Pengaturan bertuliskan **Kelola Anggota yang Diblokir**. Komunitasmu menyimpan daftar blokirmu bersama akunmu, sehingga daftar ini kembali saat kamu masuk di browser mana pun, dan keluar tidak meninggalkan apa pun tentangnya di komputer. Pengelola server komunitasmu dapat melihat siapa yang kamu blokir. Memblokir dan membuka blokir memerlukan koneksi internet: tanpanya, aplikasi web memberi tahu demikian dan tidak ada yang berubah. Pemblokiran yang dilakukan di aplikasi ponsel juga muncul di sini, setelah ponsel tersebut sempat online. Pemblokiran yang dilakukan di sini tidak muncul di aplikasi ponsel, tetapi komunitasmu menyimpannya, sehingga pesan mereka tidak sampai kepadamu di keduanya. Lihat "Memblokir seseorang".
 - **Obrolan:** obrolan web memiliki tombol **Laporkan** dan **Blokir** di bagian atas. Di obrolan grup, **Laporkan** di bawah pesan seseorang melaporkan satu pesan itu saja.

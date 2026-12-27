@@ -3,7 +3,7 @@ slug: a-deal-step-by-step
 title: Deal Schritt für Schritt
 summary: Von der Anfrage bis zur Zahlung, für Angebote und Gesuche, und wie man eine Bewertung abgibt.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 7d6e738b9935bcd6
+source-hash: e23597162b0325e0
 ---
 
 ## Das Prinzip
@@ -54,9 +54,9 @@ Der Preis des Eintrags kann sich nicht ändern, solange jemand danach fragt oder
 Der Beitrag selbst zeigt deinen Deal, sodass du nie danach suchen musst. Er sagt dasselbe in der Smartphone-App und in der Web-App.
 
 - **Du hast das Angebot von jemandem angenommen:** **✅ Du hast das am 24. Okt. übernommen · 45 Bohnen treuhänderisch verwahrt**, mit **Bohnen freigeben** und der Schaltfläche zum Absagen.
-- **Du hilfst bei einem Gesuch, und die Person hat Ja gesagt:** **Du hilfst hier mit · 20 Bohnen für dich verwahrt** oder bei einem kostenlosen Gesuch **Du hilfst hier mit · keine Bohnen verwahrt**, und **⏳ Ausstehende Freigabe durch** mit ihrem Namen. Erledige die Arbeit; sie gibt die Bohnen frei.
+- **Du hilfst bei einem Gesuch, und die Person hat Ja gesagt:** **Du hilfst hier mit · 20 Bohnen für dich verwahrt** und **⏳ Ausstehende Freigabe durch** mit ihrem Namen. Erledige die Arbeit; sie gibt die Bohnen frei. Bei einem kostenlosen Gesuch steht dort **Du hilfst hier mit · keine Bohnen verwahrt** und **Wartet darauf, dass … es als erledigt markiert**, und sie tippt auf **Als erledigt markieren**.
 - **Du hast Hilfe angeboten, und die Person hat nicht geantwortet:** **Du hast Hilfe angeboten · wartet auf** mit ihrem Namen, und die Schaltfläche zum Zurückziehen.
-- **Du hast den Beitrag eingestellt:** **Laufende Geschäfte**, eine Zeile pro Deal, etwa **Ana · 45 Bohnen verwahrt · seit 24. Okt.** oder **Ana · keine Bohnen verwahrt · seit 24. Okt.** bei einem Deal ohne Bezahlung, etwa etwas, das du kostenlos verleihst. Ein wiederholbarer Beitrag kann mehrere haben. Wo du zahlst (ein Gesuch, das du eingestellt hast), hat jede Zeile **Bohnen freigeben** und die Schaltfläche zum Absagen; wo du bezahlt wirst, steht dort **⏳ Ausstehende Freigabe durch** mit dem Namen der Person. Jede Zeile hat **Nachricht** für die Person in diesem Deal, und darunter steht **Alle deine Vereinbarungen ›**.
+- **Du hast den Beitrag eingestellt:** **Laufende Geschäfte**, eine Zeile pro Deal, etwa **Ana · 45 Bohnen verwahrt · seit 24. Okt.** oder **Ana · keine Bohnen verwahrt · seit 24. Okt.** bei einem Deal ohne Bezahlung, etwa etwas, das du kostenlos verleihst. Ein wiederholbarer Beitrag kann mehrere haben. Wo du zahlst (ein Gesuch, das du eingestellt hast), hat jede Zeile **Bohnen freigeben** und die Schaltfläche zum Absagen; wo du bezahlt wirst, steht dort **⏳ Ausstehende Freigabe durch** mit dem Namen der Person. Jede Zeile hat **Nachricht** für die Person in diesem Deal, und darunter steht **Alle deine Vereinbarungen ›**. Bei einem kostenlosen Deal steht **Als erledigt markieren** anstelle von **Bohnen freigeben** und **Wartet darauf, dass … es als erledigt markiert** anstelle von **⏳ Ausstehende Freigabe durch** (eine ältere Telefon-App zeigt die üblichen Wörter).
 - **Eine Dauervereinbarung läuft darauf:** **🔁 Dauervereinbarung seit 9. Nov. · 50 Bohnen im Monat**, dann, wann dieser Monat bezahlt wurde und wann der nächste fällig ist, mit **Stopp…** und **Nachricht**. Ihr beide seht das, und keiner von euch hat ein **Bohnen freigeben**. Siehe „Dauervereinbarungen“.
 - **Jemand anderes hat ihn übernommen:** **Gerade von jemand anderem übernommen.** Vom Deal dieser Person siehst du nichts.
 - **Du hast einen Deal zu einem wiederholbaren Angebot abgeschlossen:** **Das hattest du schon einmal · abgeschlossen am 20. Okt.**, mit **⭐ Bewerten**, wenn du noch nicht bewertet hast, und du kannst es erneut annehmen.

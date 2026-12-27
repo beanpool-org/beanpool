@@ -3,7 +3,7 @@ slug: standing-deals
 title: Düzenli takaslar
 summary: Bir şey için haftalık ya da aylık ödeme. Her hafta ya da ay başladığında ödenir, hiçbir şey bekletilmez ve ikinizden biri onu durdurabilir.
 related: a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, posting, credit-line, holiday-mode, notifications, bills
-source-hash: b72075dd06b9e037
+source-hash: be27c7a5c40d2f97
 ---
 
 ## Düzenli takas nedir
@@ -38,7 +38,7 @@ Kabul et'e dokunduğunuzda telefonunuz (veya tarayıcınız) anahtarınızla tek
 ## Bir İhtiyaca yardım etme
 
 - Haftalık veya aylık fiyatlandırılmış bir İhtiyaçta, her İhtiyaçta olduğu gibi **Bunu yapabilirim** seçeneğine dokunun. Size kaç hafta veya ay olduğu sorulmaz. Siz yardım etmeyi teklif edersiniz; ne kadar süreceğini İhtiyacı paylaşan kişi seçer.
-- İhtiyacı paylaşan kişi talebinizi görür ve **Onayla ve Taahhüt Et** seçeneğine dokunur (web uygulamasında **Onayla ve Güvencede Tut**, ancak düzenli bir takasta hiçbir şey tutulmaz). Aynı **Üstlenilsin mi?** ekranı onların tarafında açılır ve **Kabul et ve öde** seçeneğine dokunurlar.
+- İhtiyacı paylaşan kişi talebinizi görür ve **Onayla ve güvencede tut** seçeneğine dokunur (eski bir telefon uygulamasında **Onayla ve Taahhüt Et** yazar; ancak düzenli bir takasta hiçbir şey tutulmaz). Aynı **Üstlenilsin mi?** ekranı onların tarafında açılır ve **Kabul et ve öde** seçeneğine dokunurlar.
 - İhtiyacı paylaşan kişi ödeyendir. İlk dönemi size hemen öder, sonraki her dönemi de başladığında öder.
 
 ## Her birinizin gördükleri

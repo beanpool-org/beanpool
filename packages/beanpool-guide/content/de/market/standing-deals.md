@@ -3,7 +3,7 @@ slug: standing-deals
 title: Dauervereinbarungen
 summary: Etwas pro Woche oder Monat bezahlen. Jede Woche oder jeder Monat wird bezahlt, wenn er beginnt, nichts wird zurückgehalten, und jede Seite kann es beenden.
 related: a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, posting, credit-line, holiday-mode, notifications, bills
-source-hash: b72075dd06b9e037
+source-hash: be27c7a5c40d2f97
 ---
 
 ## Was eine Dauervereinbarung ist
@@ -38,7 +38,7 @@ Wenn du nicht genug Spielraum hast, um den ersten Zeitraum zu zahlen, ist **Zust
 ## Bei einem Gesuch helfen
 
 - Tippe bei einem Gesuch mit einem Preis pro Woche oder pro Monat wie bei jedem Gesuch auf **Das kann ich**. Du wirst nicht gefragt, wie viele Wochen oder Monate. Du bietest deine Hilfe an, und die Person, die das Gesuch veröffentlicht hat, wählt, wie lange es läuft.
-- Die Person, die das Gesuch veröffentlicht hat, sieht deine Anfrage und tippt auf **Genehmigen & Festlegen** (in der Web-App **Annehmen & treuhänderisch verwahren**, obwohl bei einer Dauervereinbarung nichts verwahrt wird). Auf ihrer Seite öffnet sich derselbe Bildschirm **Das annehmen?**, und sie tippt auf **Zustimmen und zahlen**.
+- Die Person, die das Gesuch veröffentlicht hat, sieht deine Anfrage und tippt auf **Bestätigen und treuhänderisch verwahren** (eine ältere Telefon-App sagt **Genehmigen & Festlegen**; bei einer Dauervereinbarung wird allerdings nichts verwahrt). Auf ihrer Seite öffnet sich derselbe Bildschirm **Das annehmen?**, und sie tippt auf **Zustimmen und zahlen**.
 - Die Person, die das Gesuch veröffentlicht hat, ist die zahlende Person. Sie zahlt dir den ersten Zeitraum sofort und jeden weiteren zu seinem Beginn.
 
 ## Was ihr beide seht

@@ -38,4 +38,4 @@ Danh sách này hiện chưa có chức năng tìm kiếm hoặc bộ lọc.
 
 ## Các nút ⓘ
 
-Trên điện thoại, nhấn vào biểu tượng **ⓘ** bên cạnh Số dư của bạn để xem giải thích ngắn gọn về số dư và hạn mức tín dụng của bạn. Thẻ ở đầu Sổ cái tự giải thích: nhấn vào nó, trên điện thoại hoặc trên web, để xem **Đậu và hạn mức tín dụng của bạn**.
+Trên điện thoại, nhấn vào biểu tượng **ⓘ** bên cạnh Số dư của bạn để xem giải thích ngắn gọn về số dư và hạn mức tín dụng của bạn. Thẻ ở đầu Sổ cái tự giải thích: nhấn vào nó, trên điện thoại hoặc trên web, để xem **Đậu và hạn mức tín dụng của bạn**. Nếu quản trị viên đã đóng băng hạn mức tín dụng của bạn, một thẻ sẽ thông báo điều đó thay cho thanh, và nhấn vào thẻ không có tác dụng gì.

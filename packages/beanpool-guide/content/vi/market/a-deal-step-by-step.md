@@ -3,7 +3,7 @@ slug: a-deal-step-by-step
 title: Giao dịch từng bước một
 summary: Từ yêu cầu đến khi nhận thanh toán, cho Lời đề nghị và Nhu cầu, cùng việc để lại đánh giá.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 7d6e738b9935bcd6
+source-hash: e23597162b0325e0
 ---
 
 ## Khái niệm
@@ -54,9 +54,9 @@ Giá trên bài đăng không thể thay đổi trong khi có người đang yê
 Chính bài đăng hiển thị giao dịch của bạn, vì vậy bạn không bao giờ cần phải đi tìm nó. Nội dung hiển thị giống nhau trong ứng dụng điện thoại và ứng dụng web.
 
 - **Bạn đã nhận Lời đề nghị của ai đó:** **Bạn đã nhận việc này vào 24 thg 10 · 45 Đậu đang giữ ủy thác**, cùng **Giải phóng đậu** và nút để hủy bỏ giao dịch.
-- **Bạn đang giúp Nhu cầu của ai đó, và họ đã đồng ý:** **Bạn đang giúp việc này · 20 Đậu đang giữ cho bạn**, hoặc **không giữ Đậu nào** với một Nhu cầu miễn phí, và **Chờ (tên họ) giải phóng tín dụng**. Hãy làm công việc; họ sẽ giải phóng đậu.
+- **Bạn đang giúp Nhu cầu của ai đó, và họ đã đồng ý:** **Bạn đang giúp việc này · 20 Đậu đang giữ cho bạn**, và **Chờ (tên họ) giải phóng tín dụng**. Hãy làm công việc; họ sẽ giải phóng đậu. Với một Nhu cầu miễn phí, dòng này ghi **không giữ Đậu nào** và **Đang chờ … đánh dấu đã xong**, rồi họ nhấn **Đánh dấu đã xong**.
 - **Bạn đã đề nghị giúp, và họ chưa trả lời:** **Bạn đã đề nghị giúp · đang chờ** tên của họ, cùng nút để rút lại.
-- **Bạn đã đăng bài:** **Giao dịch đang diễn ra**, mỗi giao dịch một dòng, chẳng hạn như **Ana · 45 Đậu đang giữ · từ 24 thg 10**, hoặc **không giữ Đậu nào** với một giao dịch không tính phí, chẳng hạn như một món đồ bạn cho mượn miễn phí. Một bài đăng Lặp lại có thể có nhiều giao dịch. Ở nơi bạn là người thanh toán (một Nhu cầu bạn đã đăng), mỗi dòng có **Giải phóng đậu** và nút để hủy bỏ giao dịch; ở nơi bạn được thanh toán, dòng đó ghi **Chờ (tên họ) giải phóng tín dụng**. Mỗi dòng có **Nhắn tin** cho người trong giao dịch đó, và **Tất cả giao dịch của bạn ›** nằm bên dưới.
+- **Bạn đã đăng bài:** **Giao dịch đang diễn ra**, mỗi giao dịch một dòng, chẳng hạn như **Ana · 45 Đậu đang giữ · từ 24 thg 10**, hoặc **không giữ Đậu nào** với một giao dịch không tính phí, chẳng hạn như một món đồ bạn cho mượn miễn phí. Một bài đăng Lặp lại có thể có nhiều giao dịch. Ở nơi bạn là người thanh toán (một Nhu cầu bạn đã đăng), mỗi dòng có **Giải phóng đậu** và nút để hủy bỏ giao dịch; ở nơi bạn được thanh toán, dòng đó ghi **Chờ (tên họ) giải phóng tín dụng**. Mỗi dòng có **Nhắn tin** cho người trong giao dịch đó, và **Tất cả giao dịch của bạn ›** nằm bên dưới. Với giao dịch miễn phí, bạn thấy **Đánh dấu đã xong** thay cho **Giải phóng đậu**, và **Đang chờ … đánh dấu đã xong** thay cho **Chờ (tên họ) giải phóng tín dụng** (ứng dụng điện thoại cũ hơn hiển thị các chữ như thường lệ).
 - **Một giao dịch định kỳ đang chạy trên bài đăng:** **🔁 Giao dịch định kỳ từ 9 thg 11 · 50 đậu mỗi tháng**, sau đó là thời điểm tháng này đã được thanh toán và khi nào khoản tiếp theo được chuyển, cùng **Dừng…** và **Nhắn tin**. Cả hai bạn đều thấy dòng này, và không ai có nút **Giải phóng đậu**. Xem "Giao dịch định kỳ".
 - **Người khác đã nhận:** **Hiện người khác đã nhận.** Bạn không thấy gì về giao dịch của họ.
 - **Bạn đã hoàn tất một giao dịch trên một Lời đề nghị Lặp lại:** **Bạn từng dùng cái này · xong ngày 20 thg 10**, cùng **⭐ Đánh giá** nếu bạn chưa đánh giá, và bạn có thể nhận lại.

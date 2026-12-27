@@ -3,7 +3,7 @@ slug: web-app
 title: BeanPool sur le web
 summary: L'application web propose l'essentiel de l'application mobile. Rejoindre la communauté globale sur navigateur, y récupérer votre compte avec votre connexion, utiliser le compte sur téléphone et différences de noms des boutons.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: 25fe6311cf5a65fd
+source-hash: b0c46c2f602d69cb
 ---
 
 ## Le même compte, un écran différent
@@ -98,7 +98,7 @@ Si vos 12 mots sont votre unique moyen de retour (vous avez rejoint avec 12 mots
 - **Rejoindre avec une invitation :** si quelqu'un ici porte déjà le nom choisi, vous l'obtenez avec un chiffre ajouté, et **Votre photo** le signale. **‹** sur **Votre photo** affiche votre nom seul, avec **Suivant →** : modifiez-le (jusqu'à 20 caractères) ou conservez-le, sur le même compte. Si quelqu'un porte déjà le nouveau nom, la page le signale et en propose d'autres.
 - **Onglets :** les six mêmes que sur le téléphone, dans le même ordre : **Accueil**, **Marché**, **Carte**, **Chat**, **Communs** et **Registre**. **Membres** est à l'intérieur de **Chat**. Sur grand écran, le menu de gauche liste aussi **Membres** et **Pouls**.
 - **Paramètres et votre profil :** les petits boutons en haut à droite : votre profil, le **?**, inviter (une personne avec un plus), puis les Paramètres. Sur grand écran, ils se trouvent en bas du menu de gauche.
-- **Publier une Offre ou une Demande :** sur un écran étroit, touchez le **+** rond sur l'**Accueil**, le **Marché** ou le Pouls. Sur la **Carte**, utilisez **Nouvelle publication**.
+- **Publier une Offre ou une Demande :** touchez **+ PUBLIER** sur l'**Accueil** ou le **Marché** (sur une petite fenêtre, c'est un **+** rond). Sur un écran large, l'Accueil n'a pas ce bouton. Sur la **Carte**, utilisez **Nouvelle publication**.
 - **Apparence :** l'option s'appelle **Identique à l'appareil** au lieu de « Comme le téléphone ».
 - **Blocage :** les Paramètres indiquent **Gérer les membres bloqués**. Votre communauté conserve vos blocages avec votre compte, ils reviennent donc lorsque vous vous connectez sur n'importe quel navigateur, et vous déconnecter ne laisse rien à leur sujet sur l'ordinateur. Les personnes qui gèrent le serveur de votre communauté peuvent voir qui vous avez bloqué. Bloquer et débloquer nécessitent une connexion : sans connexion, l'application web le signale et rien ne change. Les blocages faits dans l'application mobile s'affichent aussi ici, une fois que le téléphone a été en ligne. Un blocage fait ici ne s'affiche pas dans l'application mobile, mais votre communauté le conserve, donc les messages de cette personne ne vous parviennent sur aucune des deux. Voir « Bloquer quelqu'un ».
 - **Discussions :** la discussion web a des boutons **Signaler** et **Bloquer** en haut. Dans la discussion d'un groupe, **Signaler** sous le message de quelqu'un signale ce seul message.

@@ -3,7 +3,7 @@ slug: a-deal-step-by-step
 title: Un accord pas à pas
 summary: De la demande au règlement, pour une Offre et une Demande, et laisser une évaluation.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 7d6e738b9935bcd6
+source-hash: e23597162b0325e0
 ---
 
 ## Le principe
@@ -54,9 +54,9 @@ Le prix figurant sur l'annonce ne peut pas être modifié pendant que quelqu'un 
 La publication elle-même montre votre accord, vous n'avez donc jamais besoin de le chercher. Elle dit la même chose dans l'application mobile et dans l'application web.
 
 - **Vous avez accepté l'Offre de quelqu'un :** **Vous avez accepté ceci le 24 oct. · 45 haricots retenus en fiducie**, avec **Débloquer les haricots** et le bouton pour y mettre fin.
-- **Vous aidez pour la Demande de quelqu'un, et cette personne a dit oui :** **Vous aidez pour ceci · 20 Haricots retenus pour vous**, ou **aucun Haricot retenu** sur une Demande gratuite, et **En attente de déblocage par** suivi de son nom. Faites le travail ; elle débloque les haricots.
+- **Vous aidez pour la Demande de quelqu'un, et cette personne a dit oui :** **Vous aidez pour ceci · 20 Haricots retenus pour vous**, et **En attente de déblocage par** suivi de son nom. Faites le travail ; elle débloque les haricots. Sur une Demande gratuite, il est écrit **aucun Haricot retenu** et **En attente que … le marque comme terminé**, et elle touche **Marquer comme terminé**.
 - **Vous avez proposé votre aide, sans réponse pour l'instant :** **Vous avez proposé votre aide · en attente de** suivi de son nom, et le bouton pour retirer votre proposition.
-- **Vous l'avez publiée :** **Échanges en cours**, une ligne par accord, par exemple **Ana · 45 Haricots retenus · depuis le 24 oct.**, ou **aucun Haricot retenu** sur un accord sans paiement, comme un objet que vous prêtez gratuitement. Une publication Répétable peut en avoir plusieurs. Là où vous payez (une Demande que vous avez publiée), chaque ligne a **Débloquer les haricots** et le bouton pour y mettre fin ; là où l'on vous paie, elle indique **En attente de déblocage par** suivi du nom de la personne. Chaque ligne a **Message** pour la personne de cet accord, et **Tous vos accords ›** se trouve en dessous.
+- **Vous l'avez publiée :** **Échanges en cours**, une ligne par accord, par exemple **Ana · 45 Haricots retenus · depuis le 24 oct.**, ou **aucun Haricot retenu** sur un accord sans paiement, comme un objet que vous prêtez gratuitement. Une publication Répétable peut en avoir plusieurs. Là où vous payez (une Demande que vous avez publiée), chaque ligne a **Débloquer les haricots** et le bouton pour y mettre fin ; là où l'on vous paie, elle indique **En attente de déblocage par** suivi du nom de la personne. Chaque ligne a **Message** pour la personne de cet accord, et **Tous vos accords ›** se trouve en dessous. Sur un accord gratuit, vous voyez **Marquer comme terminé** à la place de **Débloquer les haricots**, et **En attente que … le marque comme terminé** à la place de **En attente de déblocage par** (une ancienne application mobile affiche les mots habituels).
 - **Un accord récurrent est en cours dessus :** **🔁 Accord récurrent depuis le 9 nov. · 50 haricots par mois**, puis quand ce mois a été payé et quand le suivant part, avec **Arrêter…** et **Message**. Vous le voyez tous les deux, et aucun de vous n'a **Débloquer les haricots**. Voir « Accords récurrents ».
 - **Quelqu'un d'autre l'a acceptée :** **Pris par quelqu'un d'autre pour le moment.** Vous ne voyez rien de son accord.
 - **Vous avez terminé un accord sur une Offre Répétable :** **Vous l'avez déjà eu · terminé le 20 oct.**, avec **⭐ Évaluer** si vous ne l'avez pas encore évalué, et vous pouvez l'accepter à nouveau.

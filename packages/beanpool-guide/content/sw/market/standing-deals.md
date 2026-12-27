@@ -3,7 +3,7 @@ slug: standing-deals
 title: Mikataba ya kudumu
 summary: Kulipia kitu kwa wiki au kwa mwezi. Kila wiki au mwezi hulipwa unapoanza, hakuna kinachozuiliwa, na yeyote kati yenu anaweza kuyasimamisha.
 related: a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, posting, credit-line, holiday-mode, notifications, bills
-source-hash: b72075dd06b9e037
+source-hash: be27c7a5c40d2f97
 ---
 
 ## Makubaliano ya kudumu ni nini
@@ -38,7 +38,7 @@ Ikiwa huna nafasi ya kulipa kipindi cha kwanza, **Kubali** ni cha kijivu na skri
 ## Kusaidia kwenye Hitaji
 
 - Kwenye Hitaji lenye bei kwa wiki au kwa mwezi, gusa **Naweza kufanya hili** kama kwa Hitaji lolote. Huulizwi wiki au miezi mingapi. Unajitolea kusaidia, na mtu aliyelichapisha ndiye anayechagua yataendelea kwa muda gani.
-- Mtu aliyechapisha Hitaji anaona ombi lako na kugusa **Idhinisha na Weka Amana** (kwenye programu ya wavuti, **Idhinisha na Ushikilie kwa Amana**, ingawa hakuna kinachozuiliwa kwenye makubaliano ya kudumu). Skrini ileile ya **Kubali hili?** inafunguka upande wake, naye anagusa **Kubali na ulipe**.
+- Mtu aliyechapisha Hitaji anaona ombi lako na kugusa **Idhinisha na ushikilie kwa amana** (programu ya simu ya zamani inasema **Idhinisha na Weka Amana**; ingawa hakuna kinachozuiliwa kwenye makubaliano ya kudumu). Skrini ileile ya **Kubali hili?** inafunguka upande wake, naye anagusa **Kubali na ulipe**.
 - Mtu aliyechapisha Hitaji ndiye mlipaji. Anakulipa kipindi cha kwanza mara moja, na kila kinachofuata mwanzoni mwake.
 
 ## Kile kila mmoja wenu anaona

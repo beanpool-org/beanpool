@@ -3,7 +3,7 @@ slug: selling-more-than-one
 title: Menjual lebih dari satu
 summary: Beri harga per buah pada Penawaran, sebutkan berapa yang kamu punya, dan tambahkan harga untuk semuanya. Cara pembeli memilih jumlah, dan bagaimana hitungannya berubah saat kesepakatan dimulai, selesai, dan dibatalkan.
 related: posting, a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, browsing-the-market
-source-hash: 7ad57eae8ab458dd
+source-hash: c1b21439cee09436
 ---
 
 ## Kapan menggunakannya
@@ -32,7 +32,7 @@ Sebuah baris di bawah kotak terakhir memberi tahu posisimu:
 - Harga yang baik, lebih murah daripada satu per satu atau sama: **Semua 20 seharga 5.500 kacang. Satu per satu jadinya 6.000.**
 - Lebih mahal daripada membeli satu per satu: **Satu per satu, 20 jadi 6.000 kacang. Harga untuk semuanya tidak boleh lebih tinggi.** Postingan ditolak sampai kamu menurunkannya.
 
-Di bawah harga, aplikasi menampilkan apa yang kamu terima setelah biaya pasar 1,5%, untuk satu buah dan untuk semuanya: **1,5% untuk komunitas. Kamu menerima 295,50 kacang untuk tiap buah, atau 5.417,50 kacang untuk semuanya.** Postingan gratis tidak memiliki harga untuk semuanya, dan harga untuk semuanya hanya berlaku untuk 2 barang atau lebih.
+Di bawah harga, aplikasi menampilkan apa yang kamu terima setelah biaya pasar 1,5%, untuk satu buah dan untuk semuanya: **Setelah biaya pasar 1,5% Anda menerima 295,50 kacang untuk tiap satu, atau 5.417,50 kacang untuk semuanya.** Aplikasi ponsel versi lama mengatakan hal yang sama dengan kata lain. Postingan gratis tidak memiliki harga untuk semuanya, dan harga untuk semuanya hanya berlaku untuk 2 barang atau lebih.
 
 Jika kamu sudah mengetik seluruh harga sebagai **Total** lalu memilih **Satuan**, angka itu pindah ke kotak untuk semuanya, dan kotak untuk satu buah dibiarkan kosong untuk kamu isi.
 
@@ -57,7 +57,7 @@ Buka Penawaran itu dan ketuk **🤝 Terima Penawaran**. Sebuah kotak bertanya **
 - **Pilih jumlah:** gunakan **−** dan **+**, atau ketik angkanya. Ini adalah bilangan bulat dari 1 sampai jumlah yang tersisa, dan kotak itu menampilkan harga satu buah dan berapa yang tersisa.
 - **Semua 20 seharga 5.500 kacang:** hanya ditampilkan selama harga untuk semuanya ditawarkan, beserta berapa lebih hemat dibandingkan satu per satu (tanpa keterangan tambahan jika harganya sama). Menaikkan jumlah sampai semua 20 otomatis memilih pilihan ini untukmu, sehingga tidak ada yang membayar 6.000 saat 5.500 ditawarkan.
 
-Di bawah pilihan-pilihan itu, kotak menampilkan apa yang akan kamu bayar dan apa yang terjadi padanya: **3 × 300 = 900 kacang**, lalu **900 kacang kini ditahan dalam jaminan. Rob menerima 886,50 saat kamu melepaskannya (1,5% untuk komunitas).** Untuk semuanya: **Semua 20 seharga 5.500 kacang**, dan **5.500 kacang kini ditahan dalam jaminan. Rob menerima 5.417,50 saat kamu melepaskannya (1,5% untuk komunitas).**
+Di bawah pilihan-pilihan itu, kotak menampilkan apa yang akan kamu bayar dan apa yang terjadi padanya: **3 × 300 = 900 kacang**, lalu **900 kacang sekarang disimpan dalam jaminan. Rob menerima 886,50 saat Anda melepaskannya. Biaya pasar 1,5% masuk ke Sarana Bersama.** Untuk semuanya: **Semua 20 seharga 5.500 kacang**, dan **5.500 kacang sekarang disimpan dalam jaminan. Rob menerima 5.417,50 saat Anda melepaskannya. Biaya pasar 1,5% masuk ke Sarana Bersama.** Aplikasi ponsel versi lama mengatakan hal yang sama dengan kata lain.
 
 Ketuk **Konfirmasi**. Tepat sejumlah Kacang yang ditampilkan ditahan dalam jaminan, dan pada langkah yang sama barang-barang itu keluar dari hitungan, sehingga tidak ada orang lain yang dapat mengambilnya. Tidak perlu menunggu penjual menyetujui, dan tidak ada cara untuk bertanya dulu lalu menyetujui kemudian. Seperti Penawaran mana pun, kamu hanya dapat memiliki satu kesepakatan pada satu waktu untuk postingan yang sama.
 

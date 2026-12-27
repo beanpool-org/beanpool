@@ -3,7 +3,7 @@ slug: web-app
 title: Kutumia BeanPool kwenye kivinjari
 summary: Programu ya wavuti hufanya mengi sawa na ya simu. Kujiunga na jumuiya ya kimataifa kwenye kivinjari, kurejesha akaunti, kuiweka kwenye simu, na tofauti za majina ya vitufe.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: 25fe6311cf5a65fd
+source-hash: b0c46c2f602d69cb
 ---
 
 ## Akaunti ileile, skrini tofauti
@@ -98,7 +98,7 @@ Ikiwa maneno yako 12 ndiyo njia yako pekee ya kurudi (ulijiunga kwa maneno 12 pe
 - **Kujiunga kwa mwaliko:** ikiwa mtu fulani hapa tayari anatumia jina ulilochagua, unalipata likiwa na nambari iliyoongezwa, na **Picha Yako** inasema hivyo. **‹** kwenye **Picha Yako** huonyesha jina lako pekee, ikiwa na **Ifuatayo →**: libadilishe (hadi herufi 20) au libakize, kwenye akaunti ileile. Ikiwa mtu tayari anatumia jina jipya, ukurasa unasema hivyo na unapendekeza mengine.
 - **Vichupo:** vilevile sita kama kwenye simu, kwa mpangilio uleule: **Nyumbani**, **Soko**, **Ramani**, **Gumzo**, **Mali za Pamoja** na **Leja**. **Watu** iko ndani ya **Gumzo**. Kwenye skrini pana, menyu upande wa kushoto pia inaorodhesha **Watu** na **Mwenendo**.
 - **Mipangilio na wasifu wako:** vitufe vidogo vilivyo juu kulia: wasifu wako, **?**, mwaliko (mtu mwenye alama ya kujumlisha), kisha Mipangilio. Kwenye skrini pana viko chini ya menyu upande wa kushoto.
-- **Kuchapisha Ofa au Hitaji:** kwenye skrini nyembamba, gusa **+** ya duara kwenye **Nyumbani**, **Soko** au kwenye Mwenendo. Kwenye **Ramani**, tumia **Chapisho Jipya**.
+- **Kuchapisha Ofa au Hitaji:** gusa **+ WEKA TANGAZO** kwenye **Nyumbani** au **Soko** (kwenye dirisha dogo ni **+** ya duara). Kwenye skrini pana, Nyumbani haina kitufe hiki. Kwenye **Ramani**, tumia **Chapisho Jipya**.
 - **Mwonekano:** chaguo linaitwa **Sawa na kifaa** badala ya "Sawa na simu".
 - **Kuzuia:** Mipangilio inasema **Dhibiti Wanachama Waliozuiwa**. Jumuiya yako huweka vizuizi vyako pamoja na akaunti yako, kwa hivyo vinarudi unapoingia kwenye kivinjari chochote, na kuondoka hakuachi chochote kuvihusu kwenye kompyuta. Watu wanaoendesha seva ya jumuiya yako wanaweza kuona uliowazuia. Kuzuia na kuondoa kizuizi kunahitaji muunganisho wa intaneti: bila huo, programu ya wavuti inasema hivyo na hakuna kinachobadilika. Vizuizi vilivyotengenezwa katika programu ya simu vinaonekana hapa pia, mara simu inapokuwa imeingia mtandaoni. Kizuizi kilichotengenezwa hapa hakionekani katika programu ya simu, lakini jumuiya yako inakiweka, kwa hivyo jumbe zao hazikufikii kwenye programu yoyote kati ya hizo mbili. Tazama "Kuzuia mtu".
 - **Mazungumzo:** gumzo la wavuti lina vitufe vya **Ripoti** na **Zuia** juu. Katika gumzo la kikundi, **Ripoti** chini ya ujumbe wa mtu huripoti ujumbe huo mmoja tu.

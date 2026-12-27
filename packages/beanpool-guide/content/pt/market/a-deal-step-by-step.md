@@ -3,7 +3,7 @@ slug: a-deal-step-by-step
 title: Um acordo passo a passo
 summary: Do contato inicial ao pagamento, para uma Oferta e um Pedido, e avaliação.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 7d6e738b9935bcd6
+source-hash: e23597162b0325e0
 ---
 
 ## A ideia
@@ -54,9 +54,9 @@ O preço na publicação não pode ser alterado enquanto alguém estiver solicit
 A própria publicação mostra o seu acordo, então você nunca precisa procurá-lo. Ela diz o mesmo no aplicativo do celular e no aplicativo web.
 
 - **Você aceitou a Oferta de alguém:** **Você aceitou isto em 24 out · 45 feijões retidos em custódia**, com **Liberar feijões** e o botão para desfazer o acordo.
-- **Você está ajudando com o Pedido de alguém, e a pessoa aceitou:** **Você está ajudando com isto · 20 Feijões retidos para você**, ou **nenhum Feijão retido** em um Pedido grátis, e **Aguardando liberação por** com o nome da pessoa. Faça o trabalho; ela libera os feijões.
+- **Você está ajudando com o Pedido de alguém, e a pessoa aceitou:** **Você está ajudando com isto · 20 Feijões retidos para você**, e **Aguardando liberação por** com o nome da pessoa. Faça o trabalho; ela libera os feijões. Em um Pedido grátis aparece **nenhum Feijão retido** e **Aguardando … marcar como concluído**, e ela toca em **Marcar como concluído**.
 - **Você ofereceu ajuda e a pessoa não respondeu:** **Você ofereceu ajuda · aguardando** com o nome da pessoa, e o botão para retirar a oferta.
-- **Você publicou:** **Negócios em andamento**, uma linha para cada acordo, como **Ana · 45 Feijões retidos · desde 24 out**, ou **nenhum Feijão retido** em um acordo sem pagamento, como uma coisa que você empresta de graça. Uma publicação Recorrente pode ter vários. Onde você paga (um Pedido que você publicou), cada linha tem **Liberar feijões** e o botão para desfazer o acordo; onde você recebe, ela diz **Aguardando liberação por** com o nome da pessoa. Cada linha tem **Mensagem** para a pessoa daquele acordo, e **Todos os seus acordos ›** fica abaixo delas.
+- **Você publicou:** **Negócios em andamento**, uma linha para cada acordo, como **Ana · 45 Feijões retidos · desde 24 out**, ou **nenhum Feijão retido** em um acordo sem pagamento, como uma coisa que você empresta de graça. Uma publicação Recorrente pode ter vários. Onde você paga (um Pedido que você publicou), cada linha tem **Liberar feijões** e o botão para desfazer o acordo; onde você recebe, ela diz **Aguardando liberação por** com o nome da pessoa. Cada linha tem **Mensagem** para a pessoa daquele acordo, e **Todos os seus acordos ›** fica abaixo delas. Em um acordo grátis você vê **Marcar como concluído** no lugar de **Liberar feijões**, e **Aguardando … marcar como concluído** no lugar de **Aguardando liberação por** (um aplicativo de celular antigo mostra as palavras de sempre).
 - **Há um acordo recorrente nela:** **🔁 Acordo recorrente desde 9 nov · 50 feijões por mês**, depois quando este mês foi pago e quando o próximo vai, com **Parar…** e **Mensagem**. Vocês dois veem isso, e nenhum dos dois tem **Liberar feijões**. Consulte "Acordos recorrentes".
 - **Outra pessoa aceitou:** **Outra pessoa pegou por enquanto.** Você não vê nada do acordo dessa pessoa.
 - **Você concluiu um acordo em uma Oferta Recorrente:** **Você já teve isto antes · concluído em 20 out**, com **⭐ Avaliação** se você ainda não avaliou, e você pode aceitá-la de novo.

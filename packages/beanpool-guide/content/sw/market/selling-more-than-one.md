@@ -3,7 +3,7 @@ slug: selling-more-than-one
 title: Kuuza zaidi ya kimoja
 summary: Weka bei ya Ofa kwa kila kimoja, sema una vingapi, na ongeza bei ya vyote. Jinsi mnunuzi anavyochagua idadi, na jinsi hesabu inavyobadilika makubaliano yanapoanza, kuisha na kughairiwa.
 related: posting, a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, browsing-the-market
-source-hash: 7ad57eae8ab458dd
+source-hash: c1b21439cee09436
 ---
 
 ## Wakati wa kuitumia
@@ -32,7 +32,7 @@ Mstari ulio chini ya kisanduku cha mwisho unakuambia hali yako:
 - Bei nzuri, chini ya moja moja au sawa nayo: **Zote 20 kwa maharagwe 5,500. Moja moja zinakuwa 6,000.**
 - Zaidi ya kuvinunua kimoja kimoja: **Moja moja, 20 ni maharagwe 6,000. Bei ya zote haiwezi kuwa juu zaidi ya hiyo.** Chapisho linakataliwa hadi utakapoishusha.
 
-Chini ya bei, programu huonyesha unachopokea baada ya ada ya soko ya 1.5%, kwa kimoja na kwa zote: **1.5% huenda kwa jumuiya. Unapokea maharagwe 295.50 kwa kila kimoja, au maharagwe 5,417.50 kwa zote.** Chapisho la bure halina bei ya zote, na bei ya zote ni kwa vitu 2 au zaidi.
+Chini ya bei, programu huonyesha unachopokea baada ya ada ya soko ya 1.5%, kwa kimoja na kwa zote: **Baada ya ada ya soko ya 1.5% unapata Maharagwe 295.50 kwa kila moja, au Maharagwe 5,417.50 kwa zote.** Programu ya simu ya zamani inasema hayohayo kwa maneno mengine. Chapisho la bure halina bei ya zote, na bei ya zote ni kwa vitu 2 au zaidi.
 
 Ikiwa tayari ulikuwa umeandika bei nzima kama **Jumla** kisha ukachagua **Kila kimoja**, kiasi hicho huhamia kwenye kisanduku cha zote, na kisanduku cha kimoja huachwa tupu ili ukijaze.
 
@@ -57,7 +57,7 @@ Fungua Ofa na uguse **🤝 Kubali Ofa**. Kisanduku kinauliza **Unataka ngapi?**
 - **Chagua idadi:** tumia **−** na **+**, au andika namba. Ni namba kamili kuanzia 1 hadi kilichobaki, na kisanduku huonyesha bei ya kimoja na ngapi zimebaki.
 - **Zote 20 kwa maharagwe 5,500:** huonyeshwa tu wakati bei ya zote inatolewa, pamoja na ni kiasi gani chini kuliko moja moja (hakuna zaidi bei ikiwa ni ileile). Kupanda hadi zote 20 hukuchagulia chaguo hili, ili hakuna anayelipa 6,000 pale ambapo 5,500 inatolewa.
 
-Chini ya chaguo, kisanduku huonyesha utakacholipa na kinachotokea kwake: **3 × 300 = maharagwe 900**, kisha **Maharagwe 900 yanawekwa kwa amana sasa. Rob atapokea 886.50 utakapoyatoa (1.5% huenda kwa jumuiya).** Kwa zote: **Zote 20 kwa maharagwe 5,500**, na **Maharagwe 5,500 yanawekwa kwa amana sasa. Rob atapokea 5,417.50 utakapoyatoa (1.5% huenda kwa jumuiya).**
+Chini ya chaguo, kisanduku huonyesha utakacholipa na kinachotokea kwake: **3 × 300 = maharagwe 900**, kisha **Maharagwe 900 yanashikiliwa kwa amana sasa. Rob anapata 886.50 unapoyaachilia. Ada ya soko ya 1.5% inaenda kwenye Mali za Pamoja.** Kwa zote: **Zote 20 kwa maharagwe 5,500**, na **Maharagwe 5,500 yanashikiliwa kwa amana sasa. Rob anapata 5,417.50 unapoyaachilia. Ada ya soko ya 1.5% inaenda kwenye Mali za Pamoja.** Programu ya simu ya zamani inasema hayohayo kwa maneno mengine.
 
 Gusa **Thibitisha**. Maharagwe yaliyoonyeshwa hasa ndiyo yanayoshikiliwa kwa amana, na katika hatua hiyohiyo vitu hivyo huondoka kwenye idadi, ili hakuna mwingine anayeweza kuvichukua. Hakuna kusubiri muuzaji akubali, na hakuna njia ya kuomba kwanza na kukubaliana baadaye. Kama ilivyo kwa Ofa yoyote, unaweza kuwa na makubaliano moja kwa wakati mmoja kwenye chapisho hilohilo.
 

@@ -3,7 +3,7 @@ slug: a-deal-step-by-step
 title: Ang deal, hakbang-hakbang
 summary: Mula paghingi hanggang sa mabayaran, para sa Alok at para sa Kahilingan, at pag-iwan ng review.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 7d6e738b9935bcd6
+source-hash: e23597162b0325e0
 ---
 
 ## Ang ideya
@@ -54,9 +54,9 @@ Ang presyo sa post ay hindi maaaring magbago habang may humihiling nito o habang
 Ipinapakita mismo ng post ang iyong deal, kaya hindi mo na ito kailangang hanapin. Pareho ang sinasabi nito sa app sa telepono at sa web app.
 
 - **Kinuha mo ang Alok ng isang tao:** **Kinuha mo ito noong 24 Okt · 45 Munggo na hawak sa tiwala**, kasama ang **I-release ang munggo** at ang button para kanselahin ito.
-- **Tumutulong ka sa Kahilingan ng isang tao, at pumayag sila:** **Tumutulong ka rito · 20 Munggo na hawak para sa iyo**, o **walang Munggo na hawak** sa isang libreng Kahilingan, at **Nakabinbing Pag-release ni** at ang pangalan nila. Gawin ang trabaho; sila ang magre-release ng mga munggo.
+- **Tumutulong ka sa Kahilingan ng isang tao, at pumayag sila:** **Tumutulong ka rito · 20 Munggo na hawak para sa iyo**, at **Nakabinbing Pag-release ni** at ang pangalan nila. Gawin ang trabaho; sila ang magre-release ng mga munggo. Sa libreng Kahilingan, sinasabi nito ang **walang Munggo na hawak** at **Hinihintay si … na markahan ito bilang tapos**, at sila ang magta-tap ng **Markahan bilang tapos**.
 - **Nag-alok kang tumulong, at hindi pa sila sumasagot:** **Nag-alok kang tumulong · hinihintay si** at ang pangalan nila, at ang button para bawiin ito.
-- **Ikaw ang nag-post nito:** **Mga kasunduang nagaganap**, isang linya para sa bawat deal, tulad ng **Ana · 45 Munggo na hawak · mula 24 Okt**, o **walang Munggo na hawak** sa isang deal na walang bayad, tulad ng bagay na libre mong ipinahiram. Maaaring magkaroon ng ilan ang isang Nauulit na post. Kung saan ikaw ang nagbabayad (isang Kahilingang ipinost mo), may **I-release ang munggo** ang bawat linya at ang button para kanselahin ito; kung saan ikaw ang binabayaran, sinasabi nito ang **Nakabinbing Pag-release ni** at ang pangalan nila. May **Mensahe** ang bawat linya para sa tao sa deal na iyon, at nasa ilalim nila ang **Lahat ng deal mo ›**.
+- **Ikaw ang nag-post nito:** **Mga kasunduang nagaganap**, isang linya para sa bawat deal, tulad ng **Ana · 45 Munggo na hawak · mula 24 Okt**, o **walang Munggo na hawak** sa isang deal na walang bayad, tulad ng bagay na libre mong ipinahiram. Maaaring magkaroon ng ilan ang isang Nauulit na post. Kung saan ikaw ang nagbabayad (isang Kahilingang ipinost mo), may **I-release ang munggo** ang bawat linya at ang button para kanselahin ito; kung saan ikaw ang binabayaran, sinasabi nito ang **Nakabinbing Pag-release ni** at ang pangalan nila. May **Mensahe** ang bawat linya para sa tao sa deal na iyon, at nasa ilalim nila ang **Lahat ng deal mo ›**. Sa libreng deal, **Markahan bilang tapos** ang makikita mo sa halip na **I-release ang munggo**, at **Hinihintay si … na markahan ito bilang tapos** sa halip na **Nakabinbing Pag-release ni** (ipinapakita ng mas lumang app sa telepono ang karaniwang mga salita).
 - **May kasunduang regular na tumatakbo rito:** **🔁 Tuloy-tuloy na kasunduan mula 9 Nob · 50 Munggo bawat buwan**, pagkatapos ay kung kailan binayaran ang buwang ito at kung kailan mapupunta ang susunod, kasama ang **Ihinto…** at **Mensahe**. Pareho ninyo itong nakikita, at wala sa inyo ang may **I-release ang munggo**. Tingnan ang "Kasunduang regular".
 - **May ibang kumuha nito:** **May ibang kumuha nito sa ngayon.** Wala kang nakikita sa kanilang deal.
 - **Natapos mo ang isang deal sa isang Nauulit na Alok:** **Nakuha mo na ito dati · natapos noong 20 Okt**, kasama ang **⭐ Review** kung hindi mo pa ito nire-review, at maaari mo itong kunin muli.

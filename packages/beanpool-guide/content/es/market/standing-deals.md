@@ -3,7 +3,7 @@ slug: standing-deals
 title: Tratos periódicos
 summary: Pagar algo por semana o por mes. Cada semana o mes se paga cuando empieza, no se retiene nada y cualquiera de los dos puede detenerlo.
 related: a-deal-step-by-step, my-deals, when-a-deal-goes-wrong, posting, credit-line, holiday-mode, notifications, bills
-source-hash: b72075dd06b9e037
+source-hash: be27c7a5c40d2f97
 ---
 
 ## Qué es un trato periódico
@@ -38,7 +38,7 @@ Si no tienes margen para pagar el primer período, **Acordar** aparece en gris y
 ## Ayudar con una Necesidad
 
 - En una Necesidad con precio por semana o por mes, toca **Puedo hacerlo** como en cualquier Necesidad. No se te pregunta cuántas semanas o meses. Te ofreces a ayudar, y la persona que la publicó elige cuánto dura.
-- La persona que publicó la Necesidad ve tu solicitud y toca **Aprobar y comprometer** (en la app web, **Aprobar y retener en custodia**, aunque en un trato periódico no se retiene nada). La misma pantalla **¿Aceptar este trato?** se abre de su lado, y toca **Acordar y pagar**.
+- La persona que publicó la Necesidad ve tu solicitud y toca **Aprobar y retener en custodia** (una app de teléfono antigua dice **Aprobar y comprometer**; aunque en un trato periódico no se retiene nada). La misma pantalla **¿Aceptar este trato?** se abre de su lado, y toca **Acordar y pagar**.
 - La persona que publicó la Necesidad es quien paga. Te paga el primer período de inmediato, y cada uno de los siguientes cuando empieza.
 
 ## Lo que ve cada parte

@@ -3906,6 +3906,45 @@
   "Deal cancelled. The Beans went back to you.": "取引はキャンセルされました。豆はあなたに戻りました。",
   "Deal cancelled. The Beans went back to {name}.": "取引はキャンセルされました。豆は{name}さんに戻りました。",
   "the buyer": "買い手",
+  "CLOSED": "閉鎖",
+  "⏳ WINDING UP": "⏳ 解散手続き中",
+  "⏸️ PAUSED": "⏸️ 休止中",
+  "🎉 FUNDED": "🎉 資金調達完了",
+  "🌱 PROJECT": "🌱 プロジェクト",
+  "🏛️ ENTERPRISE": "🏛️ 事業体",
+  "Completed · Closed": "完了 · 終了",
+  "Winding up": "清算中",
+  "Paused for season": "季節休止中",
+  "{n} live offer|{n} live offers": {
+    "other": "公開中の出品{n}件"
+  },
+  "{n} keeper|{n} keepers": {
+    "other": "{n}人の運営者"
+  },
+  "No stated purpose yet.": "目的はまだ記載されていません。",
+  "Balance": "残高",
+  "in deficit (keepers eat last)": "赤字（管理者の取り分は最後）",
+  "Expired": "期限切れ",
+  "Ends today": "本日終了",
+  "Pledge Beans": "豆をプレッジする",
+  "No other groups to join": "他に参加できるグループがまだありません",
+  "Start one: a social circle, a working group, a guild.": "新しく立ち上げましょう：交流サークル、作業グループ、ギルドなど。",
+  "No projects to back yet": "応援できるプロジェクトはまだありません",
+  "Got an idea that needs Beans? Start a project.": "豆が必要なアイデアがありますか？プロジェクトを立ち上げましょう。",
+  "No enterprises yet": "まだ事業体がありません",
+  "Something that keeps going and trades? Start an enterprise.": "継続して取引を行う活動ですか？事業体を立ち上げましょう。",
+  "No others yet": "まだほかにいません",
+  "Start one with +: a chat group, a project or an enterprise.": "「+」でグループを立ち上げましょう：チャットグループ、プロジェクト、または事業体。",
+  "We owe them {n} Bean of work|We owe them {n} Beans of work": {
+    "other": "こちらが相手に{n}豆相当の作業を負っています"
+  },
+  "They owe us {n} Bean of work|They owe us {n} Beans of work": {
+    "other": "相手がこちらに{n}豆相当の作業を負っています"
+  },
+  "Earned Surplus: {amount}": "獲得余剰金：{amount}",
+  "{amount} raised of {goal}": "目標 {goal}中、{amount}を調達",
+  "Balance {amount}": "残高 {amount}",
+  "Polls open: {n}": "受付中の投票: {n}",
   "Add a title": "タイトルを追加",
   "Add a description": "説明を追加",
   "Pick a category": "カテゴリを選択",
@@ -3927,5 +3966,25 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "other": "解散手続き中（残り{n}日）"
   },
-  "My key code": "マイキーコード"
+  "My key code": "マイキーコード",
+  "{name} paid: {title}": "{name}が支払いました: {title}",
+  "The buyer paid: {title}": "購入者が支払いました: {title}",
+  "Sent back: {title}": "戻りました: {title}",
+  "Surplus sent to the Commons": "コモンズに送った余剰分",
+  "What was left when it wound up": "解散時に残っていた分",
+  "Grant: {title}": "助成: {title}",
+  "Debt written off: {title}": "帳消しになった借り: {title}",
+  "Pay that was waiting": "保留されていた賃金",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name}さんが「{title}」を{count}つ引き受けました。無料なので豆は動きません。",
+  "Received from {name}": "{name}から受取",
+  "Sent to {name}": "{name}に送金",
+  "Received\u0004Beans came in": "受取",
+  "Sent\u0004Beans went out": "送金",
+  "Sale to another community": "別のコミュニティへの販売",
+  "To pay for a purchase in another community": "別のコミュニティでの購入の支払いのため",
+  "Sent back: the purchase could not be completed": "戻りました: 購入を完了できませんでした",
+  "Sent back: the other community had reached its credit limit": "戻りました: 相手のコミュニティが信用枠の上限に達していました",
+  "Sent back: the other community did not complete the sale": "戻りました: 相手のコミュニティが販売を完了しませんでした",
+  "Sent back: the purchase could not be confirmed with the other community": "戻りました: 相手のコミュニティと購入を確認できませんでした",
+  "Fee sent back for a purchase in another community": "別のコミュニティでの購入の手数料が戻りました"
 }

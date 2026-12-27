@@ -310,7 +310,7 @@ describe('ProjectsPage regression: Project Detail scroll container & pledge form
         });
 
         // Project badge
-        expect(screen.getAllByText('🌱 Project').length).toBeGreaterThan(0);
+        expect(screen.getAllByText('🌱 PROJECT').length).toBeGreaterThan(0);
 
         // Live offers count
         expect(screen.getByText(/1 live offer/i)).toBeInTheDocument();

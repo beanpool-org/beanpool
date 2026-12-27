@@ -9,7 +9,7 @@ import { crossOriginLanguageHeaders, languageHeaders } from './language';
 import type { RepeatPattern, ScopedDecisionList, ScopedEffect, GroupEffect, TourRecord, CommunityCard, UnreadAnswer, JuryTurnout, ServedJury, WaitingVoucherRow } from '@beanpool/core';
 import { POLL_NEXT_START_PATH, isPersonAccount, pollNextStartMs, readCommunityCard, readKnockForum, readKnockVia, signInsToRefresh, t, type DmLineDisclosure, type KnockForum, type KnockVia } from '@beanpool/core';
 import { readGroupInvitations, type GroupInvitations } from '@beanpool/core';
-import { PULSE_KNOWLEDGE_WITH, type PulseKnowledgeCard } from '@beanpool/core';
+import { PULSE_KNOWLEDGE_WITH, type EnterpriseRowFacts, type PulseKnowledgeCard } from '@beanpool/core';
 import { readDeleteAnswer, type DeleteAnswer } from '@beanpool/core';
 import { busyError, isBusyAnswer, isBusyError, waitBeforeRetry, unseenBellNotices, type BellNotice } from '@beanpool/core';
 import { communityTagsOf, libraryTagOf, type CommunityTag, type LibraryLabel } from '@beanpool/core';
@@ -3362,6 +3362,8 @@ export interface EnterpriseLedgerEntry {
     counterparty: string;
     counterpartyName: string;
     memo: string;
+    /** What the page says of the line (core enterpriseRowName), as this reader may know it. */
+    row?: EnterpriseRowFacts;
     runningBalance: number;
     authSigner: string | null;
 }

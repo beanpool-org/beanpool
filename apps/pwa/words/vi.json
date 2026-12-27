@@ -271,7 +271,6 @@
   "Background pattern": "Mẫu hình nền",
   "Backing pledge: {amount}": "Cam kết bảo chứng: {amount}",
   "Bad Debt Payouts:": "Chi trả nợ khó đòi:",
-  "Balance": "Số dư",
   "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
     "other": "Số dư được bảo mật: chỉ những thành viên có thể bỏ phiếu trong cuộc này mới thấy số dư và khoản nợ của {name}. Quỹ Commons hiện có {n} đậu."
   },
@@ -428,7 +427,6 @@
   "Close this tip": "Đóng mẹo này",
   "Closed\u0004a group": "Đã đóng",
   "Closed\u0004a listing": "Đã đóng",
-  "Closed\u0004an enterprise": "Đã đóng",
   "Closes {date} — {time}.": "Đóng vào {date} — {time}.",
   "Closing poll...": "Đang đóng cuộc thăm dò...",
   "Closing...": "Đang đóng...",
@@ -458,7 +456,6 @@
   "Community activity is for members": "Hoạt động cộng đồng chỉ dành cho thành viên",
   "Community address": "Địa chỉ cộng đồng",
   "Community address change alert": "Cảnh báo đổi địa chỉ cộng đồng",
-  "Community enterprise": "Doanh nghiệp cộng đồng",
   "Community estimates based on local marketplace trades and seasonal averages.": "Ước tính cộng đồng dựa trên các giao dịch tại chợ địa phương và mức trung bình theo mùa.",
   "Community fund growing from all community and circulation fee contributions": "Quỹ cộng đồng phát triển từ tất cả các khoản đóng góp phí cộng đồng và phí lưu thông",
   "Community name": "Tên cộng đồng",
@@ -468,7 +465,6 @@
   "Completed": "Đã hoàn thành",
   "Completed\u0004enterprise state": "Đã hoàn thành",
   "Completed or cancelled deals will show up here.": "Các giao dịch đã hoàn tất hoặc bị hủy sẽ xuất hiện tại đây.",
-  "Completed · Closed": "Đã hoàn thành · Đã đóng",
   "Completed · Wound up": "Đã hoàn thành · Đã giải thể",
   "Confidence: {n} listing|Confidence: {n} listings": {
     "other": "Độ tin cậy: {n} bài đăng"
@@ -633,7 +629,6 @@
   "ESTIMATED UNITS": "SỐ ĐƠN VỊ ƯỚC TÍNH",
   "ESTIMATED WEEKS": "SỐ TUẦN ƯỚC TÍNH",
   "Earned Surplus": "Thặng dư kiếm được",
-  "Earned Surplus: {amount} 🫘": "Thặng dư kiếm được: {amount} 🫘",
   "Edit": "Chỉnh sửa",
   "Edit\u0004button: edit a message": "Chỉnh sửa",
   "Edit Your Review": "Chỉnh sửa đánh giá của bạn",
@@ -825,7 +820,6 @@
   "Goal Amount (🫘 Beans)": "Mục tiêu số lượng (🫘 Đậu)",
   "Goes to the Commons each month: about {rate}% of your balance. It funds community projects.": "Được chuyển vào Quỹ chung mỗi tháng: khoảng {rate}% số dư của bạn. Dùng để tài trợ các dự án cộng đồng.",
   "Going": "Sẽ đến",
-  "Got an idea that needs Beans? Start a project.": "Có ý tưởng cần Đậu? Hãy bắt đầu một dự án.",
   "Grant Amount (Beans)": "Số tiền tài trợ (Đậu)",
   "Grant Enterprise": "Cấp quyền doanh nghiệp",
   "Grant Hardship": "Cấp trợ cấp khó khăn",
@@ -1191,7 +1185,6 @@
   "No conversations yet.": "Chưa có cuộc trò chuyện nào.",
   "No deals in progress": "Không có giao dịch đang tiến hành",
   "No friends yet": "Chưa có bạn bè",
-  "No groups found": "Không tìm thấy nhóm",
   "No groups yet": "Chưa có nhóm nào",
   "No history records found": "Không tìm thấy lịch sử",
   "No history yet": "Chưa có lịch sử",
@@ -1213,7 +1206,6 @@
   "No page has all of those words. Try one word, like \"gift\" or \"vote\".": "Không có trang nào chứa tất cả các từ đó. Hãy thử một từ, như \"quà tặng\" hoặc \"bỏ phiếu\".",
   "No pen handy? Carry on — you can come back to these any time under Settings → Recovery Phrase.": "Chưa có bút? Cứ tiếp tục — bạn có thể quay lại các từ này bất cứ lúc nào tại Cài đặt → Cụm từ khôi phục.",
   "No posts in this category yet": "Chưa có bài đăng nào trong danh mục này",
-  "No projects to back yet": "Chưa có dự án nào để ủng hộ",
   "No ratings yet": "Chưa có đánh giá",
   "No recent activity.": "Không có hoạt động gần đây.",
   "No reviews yet.": "Chưa có đánh giá nào.",
@@ -1362,7 +1354,6 @@
   "Pause": "Tạm dừng",
   "Pause for Season": "Tạm dừng theo mùa",
   "Pause for season": "Tạm dừng theo mùa",
-  "Paused for season": "Tạm dừng theo mùa",
   "Paused for the season": "Tạm dừng theo mùa",
   "Paused for the season — posting new listings is disabled.": "Tạm dừng theo mùa — tính năng đăng tin mới đã bị tắt.",
   "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
@@ -1443,7 +1434,6 @@
   "Please say a few words about yourself.": "Vui lòng chia sẻ đôi lời về bản thân.",
   "Please select which of your channels this post belongs to.": "Vui lòng chọn kênh mà bài đăng này thuộc về.",
   "Pledge": "Cam kết đóng góp",
-  "Pledge Beans": "Cam kết góp đậu",
   "Pledge Beans 🌱": "Cam kết góp đậu 🌱",
   "Pledging…": "Đang cam kết góp…",
   "Point camera at this screen": "Hướng camera vào màn hình này",
@@ -1806,7 +1796,6 @@
   "Someone": "Ai đó",
   "Someone here is already called {name}. You can keep it (we'll add a number) or choose another.": "Ai đó ở đây đã dùng tên {name}. Bạn có thể giữ tên này (chúng tôi sẽ thêm số) hoặc chọn tên khác.",
   "Someone is recovering your account": "Ai đó đang khôi phục tài khoản của bạn",
-  "Something that keeps going and trades? Start an enterprise.": "Dự định duy trì lâu dài và trao đổi? Hãy bắt đầu một doanh nghiệp.",
   "Something went wrong on this page before we could finish. Your join is kept on this device: reload the page and it will check whether you're in.": "Đã xảy ra sự cố trên trang này trước khi hoàn tất. Yêu cầu tham gia của bạn vẫn được lưu trên thiết bị: tải lại trang và hệ thống sẽ kiểm tra xem bạn đã vào chưa.",
   "Something went wrong on this page, so the sign-in didn't start. Try again.": "Đã xảy ra lỗi trên trang này nên việc đăng nhập không bắt đầu được. Hãy thử lại.",
   "Something went wrong on this page. Reload it to try again.": "Đã xảy ra lỗi trên trang này. Tải lại trang để thử lại.",
@@ -1816,15 +1805,12 @@
   "Specific Action / Effect": "Hành động / Tác động cụ thể",
   "Specific Action or Effect": "Hành động hoặc Tác động cụ thể",
   "Sprout": "Mầm cây",
-  "Square — nothing owed either way": "Cân bằng — hai bên không nợ nhau",
   "Start": "Bắt đầu",
   "Start Enterprise Wind-Up": "Bắt đầu giải thể doanh nghiệp",
   "Start Project Wind-Up": "Bắt đầu giải thể dự án",
   "Start Wind-Up": "Bắt đầu giải thể",
   "Start a community": "Lập một cộng đồng",
-  "Start a working group, guild, or team to coordinate discussions.": "Bắt đầu một nhóm làm việc, hội quán hoặc đội nhóm để điều phối thảo luận.",
   "Start again": "Bắt đầu lại",
-  "Start one with +: a chat group, a project or an enterprise.": "Bắt đầu với dấu +: một nhóm chat, một dự án hoặc một doanh nghiệp.",
   "Start wind-up": "Bắt đầu thanh lý",
   "Starting Wind-Up…": "Đang bắt đầu giải thể…",
   "Starting balance: {amount}": "Số dư đầu kỳ: {amount}",
@@ -2072,9 +2058,6 @@
   "These take-over keys were not locked by your community's server, so this browser will not open them for {host}.": "Các khóa tiếp quản này không được máy chủ cộng đồng khóa, nên trình duyệt này sẽ không mở chúng cho {host}.",
   "These translations are new.": "Các bản dịch này còn mới.",
   "They bring your identity back if you lose this device.": "Chúng đưa danh tính của bạn trở lại nếu bạn mất thiết bị này.",
-  "They owe us {n} bean of work|They owe us {n} beans of work": {
-    "other": "Họ nợ chúng ta {n} đậu ngày công"
-  },
   "They type it on their screen. Check the address above is your community's. Your old phone stops working for good.": "Họ sẽ nhập số đó trên màn hình của họ. Hãy kiểm tra địa chỉ ở trên đúng là của cộng đồng bạn. Điện thoại cũ của bạn sẽ ngừng hoạt động vĩnh viễn.",
   "Things you can do on your own, that make your community stronger.": "Những việc bạn có thể tự làm, giúp cộng đồng của bạn vững mạnh hơn.",
   "Things you like": "Những điều bạn thích",
@@ -2211,7 +2194,6 @@
   "Touches: {what}": "Ảnh hưởng: {what}",
   "Trade Partners": "Đối tác trao đổi",
   "Transaction Fee": "Phí giao dịch",
-  "Transfer": "Chuyển khoản",
   "Transfer failed": "Chuyển thất bại",
   "Translated by machine: some words may be wrong.": "Dịch bằng máy: một số từ có thể sai.",
   "Transparency metrics for your local off-grid database cache. Structural check verifies zero data corruption.": "Các chỉ số minh bạch cho bộ nhớ đệm cơ sở dữ liệu ngoại tuyến cục bộ của bạn. Kiểm tra cấu trúc xác minh không có lỗi hỏng dữ liệu.",
@@ -2350,9 +2332,6 @@
   "We can't tell yet whether you joined as {name}. Your account is kept on this device. Check your connection, then try again.": "Chưa thể biết bạn đã tham gia dưới tên {name} chưa. Tài khoản của bạn được giữ trên thiết bị này. Kiểm tra kết nối rồi thử lại.",
   "We can't tell yet whether you joined. Your account is kept on this device. Check your connection, then try again.": "Chưa thể biết bạn đã tham gia chưa. Tài khoản của bạn được giữ trên thiết bị này. Kiểm tra kết nối rồi thử lại.",
   "We keep only a scrambled reference to your sign-in, never your email or name from there. It also locks a copy of your account, so the sign-in can bring it back. The people who run this community's server can open that copy.": "Chúng tôi chỉ lưu mã tham chiếu đã xáo trộn, không bao giờ lưu email hay tên từ đó. Phương thức này cũng khóa một bản sao tài khoản để có thể lấy lại. Người vận hành máy chủ cộng đồng có thể mở bản sao đó.",
-  "We owe them {n} bean of work|We owe them {n} beans of work": {
-    "other": "Chúng ta nợ họ {n} đậu ngày công"
-  },
   "Welcome to BeanPool": "Chào mừng đến với BeanPool",
   "Welcome to the Community": "Chào mừng đến với Cộng đồng",
   "Welcome. From day one you can browse, trade, receive credits and invite others — and your credit line is already open.": "Chào mừng bạn. Ngay từ ngày đầu tiên, bạn có thể khám phá, giao dịch, nhận tín dụng và mời người khác — và hạn mức tín dụng của bạn đã được mở.",
@@ -2403,7 +2382,6 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "Đã hoàn tất giải thể. Đã chuyển {amount} 🫘 vào Commons và giải phóng các người quản lý.",
   "Wind-up initiated. 7-day grace period has begun.": "Đã khởi tạo giải thể. Thời gian ân hạn 7 ngày đã bắt đầu.",
   "Winding Up": "Đang giải thể",
-  "Winding up": "Đang giải thể",
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "Giải thể sẽ hoàn trả {amount} đậu về Commons, giải phóng {n} cộng tác viên, và đóng {name} vĩnh viễn. Bất kỳ cộng tác viên nào cũng có thể dừng việc này trong vòng 7 ngày tới."
   },
@@ -2650,7 +2628,6 @@
   "in about {n} day|in about {n} days": {
     "other": "trong khoảng {n} ngày"
   },
-  "in deficit (keepers eat last)": "thâm hụt (người quản lý nhận sau cùng)",
   "install icon": "biểu tượng cài đặt",
   "invite only\u0004join policy": "chỉ qua lời mời",
   "just now": "vừa xong",
@@ -2714,7 +2691,6 @@
   "{actor} traded with {target}": "{actor} đã giao dịch với {target}",
   "{actor} traded with {target}: {title}": "{actor} đã giao dịch với {target}: {title}",
   "{amount} Beans from the pool: {what}.": "{amount} đậu từ quỹ chung: {what}.",
-  "{amount} raised of {goal} 🫘": "Đã gây quỹ {amount} trên {goal} 🫘",
   "{amount} · held in trust": "{amount} · đang ký quỹ",
   "{amount} 🫘 held in trust": "{amount} 🫘 đang ký quỹ",
   "{amount} 🫘 {raised}": "{amount} 🫘 {raised}",
@@ -2849,9 +2825,6 @@
   },
   "{n} keeper|{n} keepers": {
     "other": "{n} người quản lý"
-  },
-  "{n} live offer|{n} live offers": {
-    "other": "{n} bài chia sẻ đang mở"
   },
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "other": "Tìm thấy {n} thành viên ({limit} người đầu tiên: nhập thêm tên để thu hẹp tìm kiếm)"
@@ -3050,7 +3023,6 @@
   "🌳 Community Tree": "🌳 Cây cộng đồng",
   "🌳 Tree": "🌳 Cây phả hệ",
   "🌴 Holiday mode is on — turn it off in Settings before trading.": "🌴 Chế độ nghỉ lễ đang bật — hãy tắt trong Cài đặt trước khi giao dịch.",
-  "🎉 Funded": "🎉 Đã được cấp vốn",
   "🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account.": "🎉 Doanh nghiệp này đã đạt mục tiêu gây quỹ! Tiền cam kết được giữ an toàn trong tài khoản của doanh nghiệp.",
   "🎉 This project reached its funding goal! Pledged funds are held securely in the project's account.": "🎉 Dự án này đã đạt mục tiêu gây quỹ! Tiền cam kết được giữ an toàn trong tài khoản của dự án.",
   "🎟️ Invite Someone": "🎟️ Mời ai đó",
@@ -3250,7 +3222,6 @@
   "Backed by its collaborators": "Được các cộng tác viên hậu thuẫn",
   "Backed by its keepers": "Được các người quản lý hậu thuẫn",
   "Badges show what each person has done here. They gate nothing.": "Huy hiệu cho thấy mỗi người đã làm được gì ở đây. Chúng không giới hạn hay mở khóa điều gì.",
-  "Balance {amount} 🫘 · {offers}": "Số dư {amount} 🫘 · {offers}",
   "Balance {balance}": "Số dư {balance}",
   "Balance {balance} · {keepers}": "Số dư {balance} · {keepers}",
   "Banner photo": "Ảnh bìa",
@@ -3503,14 +3474,11 @@
   "No Google Play? Download the app": "Không có Google Play? Tải ứng dụng",
   "No category chosen yet": "Chưa chọn danh mục",
   "No date": "Không có ngày",
-  "No enterprises yet": "Chưa có doanh nghiệp nào",
   "No groups of yours yet. Start one with +, or join one below.": "Bạn chưa có nhóm nào. Hãy lập một nhóm bằng +, hoặc tham gia một nhóm bên dưới.",
   "No listings right now": "Hiện chưa có bài đăng nào",
   "No listings within {km} km right now": "Hiện không có bài đăng nào trong phạm vi {km} km",
   "No live listings yet.": "Chưa có bài đăng nào đang hoạt động.",
   "No matches. Try a street and town, or drop a pin.": "Không có kết quả khớp. Hãy thử tên đường và thị trấn, hoặc ghim một vị trí.",
-  "No other groups to join": "Không có nhóm nào khác để tham gia",
-  "No others yet": "Chưa có ai khác",
   "No requests. A first message from someone you haven't added or talked to arrives here.": "Không có yêu cầu nào. Tin nhắn đầu tiên từ người mà bạn chưa thêm hoặc chưa từng nói chuyện sẽ đến đây.",
   "No tags found": "Không tìm thấy thẻ nào",
   "No {words} right now": "Hiện không có {words}",
@@ -4020,7 +3988,6 @@
   "{n}+ polls open": "{n}+ cuộc thăm dò đang mở",
   "{open} · waiting on you: {title}": "{open} · đang đợi bạn: {title}",
   "{provider} is added, and your new-account limits are now the usual ones. This community keeps no copies of members' accounts, so your 12 words are still your way back.": "Đã thêm {provider}, và các giới hạn tài khoản mới của bạn giờ là mức thông thường. Cộng đồng này không giữ bản sao nào của tài khoản thành viên, nên 12 từ của bạn vẫn là cách để quay lại.",
-  "{raised} of {goal} 🫘 raised": "Đã gây quỹ {raised} trên {goal} 🫘",
   "{shop}: {state}. Opens your shop.": "{shop}: {state}. Mở cửa hàng của bạn.",
   "{title} · with {name}": "{title} · với {name}",
   "{title} · {status}. Opens Commons.": "{title} · {status}. Mở Commons.",

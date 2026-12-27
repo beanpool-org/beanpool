@@ -18,7 +18,7 @@ import {
 } from '../utils/db';
 import { beansOn, type NodeFeatures } from '../utils/node-profile';
 import { ownVoteSummary, startingVoteCount, voteButtonStates } from '../utils/decision-own-vote';
-import { LOCAL_COMMUNITY_STRIP, decisionShownWords, decisionTimeLeft, formatDate, formatHundredths, formatNumber, inCapitalsOf, isHundredths, isJuryVote, juryTurnoutLine, juryTurnoutOf, t, tn, word, type WordKey } from '@beanpool/core';
+import { LOCAL_COMMUNITY_STRIP, decisionShownWords, decisionTimeLeft, formatDate, formatHundredths, formatNumber, inCapitalsOf, isHundredths, isJuryVote, juryTurnoutLine, juryTurnoutOf, t, tn, word, type WordKey, pollsOpenLine } from '@beanpool/core';
 import {
     DECISION_CARD_WORDS, NO_TRADE_POOL_VOTE_MESSAGE, caseHiddenLine, electorateLine, isOwnRemoval, isPauseVote, keepSuspensionHeadline, minYesLine,
     notExecutedLine, ownerDecisionLine, pauseVoteBody, pauseVoteHeadline, poolVoteBlocker, proposedByLine, replyHeading, replyTakenDownLine, secondPauseLine, turnoutLine,
@@ -88,6 +88,9 @@ interface Props {
     onChangeView: (view: 'open' | 'history') => void;
     preview?: boolean;
     features?: NodeFeatures | null;
+    /** How many polls are open, and the way to them: they live in the Market, so Decide points and lists none. */
+    polls?: { count: number; more: boolean } | null;
+    onOpenPolls?: () => void;
     /** The list's read failed: it says so with Try again (onRefresh), and no "No open decisions" card stands in for it. */
     readFailed?: boolean;
 }
@@ -106,6 +109,8 @@ export function DecideSection({
     preview = false,
     features,
     readFailed = false,
+    polls,
+    onOpenPolls,
 }: Props) {
     const { theme, colors } = useTheme();
     const showsBeans = beansOn(features);
@@ -258,6 +263,12 @@ export function DecideSection({
             lineHeight: 18,
             marginBottom: 12,
         },
+        pollsRow: {
+            flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, minHeight: 48,
+            paddingHorizontal: 14, paddingVertical: 10, marginBottom: 12, borderRadius: 14, borderWidth: 1,
+            borderColor: colors.border.default, backgroundColor: colors.surface.card,
+        },
+        pollsRowText: { flexShrink: 1, fontSize: 14, fontWeight: '700', color: colors.text.heading },
         proposeBtn: {
             backgroundColor: colors.brand.fill,
             borderRadius: 12,
@@ -886,6 +897,13 @@ export function DecideSection({
                             </Text>
                         )}
                     </View>
+
+                    {!!polls && polls.count > 0 && (
+                        <Pressable accessibilityRole="button" style={styles.pollsRow} onPress={onOpenPolls} testID="decide-polls">
+                            <Text style={styles.pollsRowText}>{pollsOpenLine(polls.count, polls.more)}</Text>
+                            <MaterialCommunityIcons name="chevron-right" size={20} color={colors.text.secondary} />
+                        </Pressable>
+                    )}
 
                     {/* Open Decisions List */}
                     {openDecisions.length === 0 ? (

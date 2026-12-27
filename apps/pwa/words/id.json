@@ -271,7 +271,6 @@
   "Background pattern": "Pola latar belakang",
   "Backing pledge: {amount}": "Komitmen dukungan: {amount}",
   "Bad Debt Payouts:": "Pelunasan Utang Macet:",
-  "Balance": "Saldo",
   "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
     "other": "Saldo bersifat pribadi: hanya anggota yang dapat memilih di sini yang melihat saldo {name} dan utang apa pun. Pool Bersama menyimpan {n} kacang."
   },
@@ -428,7 +427,6 @@
   "Close this tip": "Tutup tips ini",
   "Closed\u0004a group": "Ditutup",
   "Closed\u0004a listing": "Ditutup",
-  "Closed\u0004an enterprise": "Ditutup",
   "Closes {date} — {time}.": "Ditutup {date} — {time}.",
   "Closing poll...": "Menutup jajak pendapat...",
   "Closing...": "Menutup...",
@@ -458,7 +456,6 @@
   "Community activity is for members": "Aktivitas komunitas khusus untuk anggota",
   "Community address": "Alamat komunitas",
   "Community address change alert": "Peringatan perubahan alamat komunitas",
-  "Community enterprise": "Usaha komunitas",
   "Community estimates based on local marketplace trades and seasonal averages.": "Estimasi komunitas berdasarkan transaksi pasar lokal dan rata-rata musiman.",
   "Community fund growing from all community and circulation fee contributions": "Dana komunitas yang berkembang dari semua kontribusi komunitas dan biaya sirkulasi",
   "Community name": "Nama komunitas",
@@ -468,7 +465,6 @@
   "Completed": "Selesai",
   "Completed\u0004enterprise state": "Selesai",
   "Completed or cancelled deals will show up here.": "Kesepakatan yang selesai atau dibatalkan akan muncul di sini.",
-  "Completed · Closed": "Selesai · Ditutup",
   "Completed · Wound up": "Selesai · Ditutup",
   "Confidence: {n} listing|Confidence: {n} listings": {
     "other": "Tingkat keyakinan: {n} listing"
@@ -633,7 +629,6 @@
   "ESTIMATED UNITS": "ESTIMASI UNIT",
   "ESTIMATED WEEKS": "ESTIMASI MINGGU",
   "Earned Surplus": "Surplus yang Diperoleh",
-  "Earned Surplus: {amount} 🫘": "Surplus yang Diperoleh: {amount} 🫘",
   "Edit": "Edit",
   "Edit\u0004button: edit a message": "Edit",
   "Edit Your Review": "Edit Ulasan Anda",
@@ -825,7 +820,6 @@
   "Goal Amount (🫘 Beans)": "Jumlah Target (🫘 Kacang)",
   "Goes to the Commons each month: about {rate}% of your balance. It funds community projects.": "Disalurkan ke Sarana Bersama setiap bulan: sekitar {rate}% dari saldo Anda. Ini mendanai proyek komunitas.",
   "Going": "Ikut",
-  "Got an idea that needs Beans? Start a project.": "Punya ide yang butuh kacang? Mulai proyek.",
   "Grant Amount (Beans)": "Jumlah Bantuan (kacang)",
   "Grant Enterprise": "Beri Hibah Usaha",
   "Grant Hardship": "Beri Bantuan Kesulitan",
@@ -1191,7 +1185,6 @@
   "No conversations yet.": "Belum ada obrolan.",
   "No deals in progress": "Tidak ada kesepakatan yang sedang berjalan",
   "No friends yet": "Belum ada teman",
-  "No groups found": "Grup tidak ditemukan",
   "No groups yet": "Belum ada grup",
   "No history records found": "Tidak ada catatan riwayat yang ditemukan",
   "No history yet": "Belum ada riwayat",
@@ -1213,7 +1206,6 @@
   "No page has all of those words. Try one word, like \"gift\" or \"vote\".": "Tidak ada halaman yang memuat semua kata tersebut. Coba satu kata, seperti \"hadiah\" atau \"suara\".",
   "No pen handy? Carry on — you can come back to these any time under Settings → Recovery Phrase.": "Tidak ada pena? Lanjutkan saja — kamu bisa kembali ke kata-kata ini kapan saja di Pengaturan → Frasa Pemulihan.",
   "No posts in this category yet": "Belum ada postingan di kategori ini",
-  "No projects to back yet": "Belum ada proyek untuk didukung",
   "No ratings yet": "Belum ada rating",
   "No recent activity.": "Tidak ada aktivitas terbaru.",
   "No reviews yet.": "Belum ada ulasan.",
@@ -1362,7 +1354,6 @@
   "Pause": "Jeda",
   "Pause for Season": "Jeda untuk Musim",
   "Pause for season": "Jeda musim",
-  "Paused for season": "Dijeda untuk musim",
   "Paused for the season": "Dijeda untuk musim",
   "Paused for the season — posting new listings is disabled.": "Dijeda untuk musim — pembuatan listing baru dinonaktifkan.",
   "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
@@ -1443,7 +1434,6 @@
   "Please say a few words about yourself.": "Katakan beberapa patah kata tentang dirimu.",
   "Please select which of your channels this post belongs to.": "Harap pilih kanalmu untuk postingan ini.",
   "Pledge": "Komitmen",
-  "Pledge Beans": "Komitmenkan Kacang",
   "Pledge Beans 🌱": "Komitmenkan Kacang 🌱",
   "Pledging…": "Mengomitmenkan…",
   "Point camera at this screen": "Arahkan kamera ke layar ini",
@@ -1806,7 +1796,6 @@
   "Someone": "Seseorang",
   "Someone here is already called {name}. You can keep it (we'll add a number) or choose another.": "Seseorang di sini sudah bernama {name}. Kamu bisa mempertahankannya (kami akan menambahkan angka) atau memilih nama lain.",
   "Someone is recovering your account": "Seseorang sedang memulihkan akunmu",
-  "Something that keeps going and trades? Start an enterprise.": "Sesuatu yang terus berjalan dan bertransaksi? Mulai sebuah usaha.",
   "Something went wrong on this page before we could finish. Your join is kept on this device: reload the page and it will check whether you're in.": "Terjadi kesalahan pada halaman ini sebelum kami selesai. Pendaftaranmu disimpan di perangkat ini: muat ulang halaman dan aplikasi akan memeriksa apakah kamu sudah bergabung.",
   "Something went wrong on this page, so the sign-in didn't start. Try again.": "Terjadi kesalahan pada halaman ini, sehingga login tidak dimulai. Coba lagi.",
   "Something went wrong on this page. Reload it to try again.": "Terjadi kesalahan pada halaman ini. Muat ulang untuk mencoba lagi.",
@@ -1816,15 +1805,12 @@
   "Specific Action / Effect": "Tindakan / Dampak Khusus",
   "Specific Action or Effect": "Tindakan atau Dampak Khusus",
   "Sprout": "Tunas",
-  "Square — nothing owed either way": "Lunas — tidak ada yang berhutang di kedua pihak",
   "Start": "Mulai",
   "Start Enterprise Wind-Up": "Mulai Penutupan Usaha",
   "Start Project Wind-Up": "Mulai Penutupan Proyek",
   "Start Wind-Up": "Mulai Penutupan",
   "Start a community": "Mulai komunitas",
-  "Start a working group, guild, or team to coordinate discussions.": "Mulai kelompok kerja, serikat, atau tim untuk mengoordinasikan diskusi.",
   "Start again": "Mulai lagi",
-  "Start one with +: a chat group, a project or an enterprise.": "Mulai satu dengan +: grup obrolan, proyek, atau usaha.",
   "Start wind-up": "Mulai penutupan",
   "Starting Wind-Up…": "Memulai Penutupan…",
   "Starting balance: {amount}": "Saldo awal: {amount}",
@@ -2072,9 +2058,6 @@
   "These take-over keys were not locked by your community's server, so this browser will not open them for {host}.": "Kunci pengambilalihan ini tidak dikunci oleh server komunitasmu, sehingga browser ini tidak akan membukanya untuk {host}.",
   "These translations are new.": "Terjemahan ini baru.",
   "They bring your identity back if you lose this device.": "Kata-kata itu mengembalikan identitasmu jika kamu kehilangan perangkat ini.",
-  "They owe us {n} bean of work|They owe us {n} beans of work": {
-    "other": "Mereka berhutang {n} kacang pekerjaan kepada kita"
-  },
   "They type it on their screen. Check the address above is your community's. Your old phone stops working for good.": "Mereka akan mengetiknya di layar mereka. Periksa bahwa alamat di atas adalah milik komunitasmu. Ponsel lamamu akan berhenti berfungsi selamanya.",
   "Things you can do on your own, that make your community stronger.": "Hal yang dapat kamu lakukan sendiri, yang membuat komunitasmu lebih kuat.",
   "Things you like": "Hal yang kamu suka",
@@ -2211,7 +2194,6 @@
   "Touches: {what}": "Terkait: {what}",
   "Trade Partners": "Mitra Pertukaran",
   "Transaction Fee": "Biaya Transaksi",
-  "Transfer": "Transfer",
   "Transfer failed": "Transfer gagal",
   "Translated by machine: some words may be wrong.": "Terjemahan mesin: beberapa kata mungkin salah.",
   "Transparency metrics for your local off-grid database cache. Structural check verifies zero data corruption.": "Metrik transparansi untuk cache database lokalmu saat offline. Pemeriksaan struktural memverifikasi tidak adanya kerusakan data.",
@@ -2350,9 +2332,6 @@
   "We can't tell yet whether you joined as {name}. Your account is kept on this device. Check your connection, then try again.": "Kami belum dapat memastikan apakah kamu bergabung sebagai {name}. Akunmu disimpan di perangkat ini. Periksa koneksimu, lalu coba lagi.",
   "We can't tell yet whether you joined. Your account is kept on this device. Check your connection, then try again.": "Kami belum dapat memastikan apakah kamu sudah bergabung. Akunmu disimpan di perangkat ini. Periksa koneksimu, lalu coba lagi.",
   "We keep only a scrambled reference to your sign-in, never your email or name from there. It also locks a copy of your account, so the sign-in can bring it back. The people who run this community's server can open that copy.": "Kami hanya menyimpan referensi yang diacak untuk akun masukmu, bukan email atau namamu dari sana. Ini juga mengunci salinan akunmu, sehingga akun masuk tersebut dapat memulihkannya. Pengelola server komunitas ini dapat membuka salinan tersebut.",
-  "We owe them {n} bean of work|We owe them {n} beans of work": {
-    "other": "Kita berhutang {n} kacang pekerjaan kepada mereka"
-  },
   "Welcome to BeanPool": "Selamat Datang di BeanPool",
   "Welcome to the Community": "Selamat Datang di Komunitas",
   "Welcome. From day one you can browse, trade, receive credits and invite others — and your credit line is already open.": "Selamat datang. Sejak hari pertama Anda dapat menelusuri, bertransaksi, menerima kredit, dan mengundang orang lain — dan jalur kredit Anda sudah terbuka.",
@@ -2403,7 +2382,6 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "Penutupan selesai. Menyapu {amount} 🫘 ke sarana bersama dan melepaskan para pengurus.",
   "Wind-up initiated. 7-day grace period has begun.": "Penutupan dimulai. Masa tenggang 7 hari telah dimulai.",
   "Winding Up": "Sedang Ditutup",
-  "Winding up": "Tahap penutupan",
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "Penutupan mengembalikan {amount} kacang ke sarana bersama, melepaskan {n} kolaborator, dan menutup {name} untuk selamanya. Kolaborator mana pun dapat menghentikan ini selama 7 hari ke depan."
   },
@@ -2650,7 +2628,6 @@
   "in about {n} day|in about {n} days": {
     "other": "dalam sekitar {n} hari"
   },
-  "in deficit (keepers eat last)": "defisit (pengelola makan paling akhir)",
   "install icon": "ikon instal",
   "invite only\u0004join policy": "Khusus undangan",
   "just now": "baru saja",
@@ -2714,7 +2691,6 @@
   "{actor} traded with {target}": "{actor} bertransaksi dengan {target}",
   "{actor} traded with {target}: {title}": "{actor} bertransaksi dengan {target}: {title}",
   "{amount} Beans from the pool: {what}.": "{amount} kacang dari dana bersama: {what}.",
-  "{amount} raised of {goal} 🫘": "{amount} terkumpul dari {goal} 🫘",
   "{amount} · held in trust": "{amount} · dalam jaminan",
   "{amount} 🫘 held in trust": "{amount} 🫘 di penampungan",
   "{amount} 🫘 {raised}": "{amount} 🫘 {raised}",
@@ -2849,9 +2825,6 @@
   },
   "{n} keeper|{n} keepers": {
     "other": "{n} pengurus"
-  },
-  "{n} live offer|{n} live offers": {
-    "other": "{n} penawaran aktif"
   },
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "other": "{n} anggota ditemukan (pertama {limit}: ketik lebih banyak nama untuk mempersempitnya)"
@@ -3050,7 +3023,6 @@
   "🌳 Community Tree": "🌳 Pohon Komunitas",
   "🌳 Tree": "🌳 Pohon",
   "🌴 Holiday mode is on — turn it off in Settings before trading.": "🌴 Mode liburan aktif — nonaktifkan di Pengaturan sebelum bertransaksi.",
-  "🎉 Funded": "🎉 Terdanai",
   "🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account.": "🎉 Usaha ini telah mencapai target pendanaannya! Dana komitmen disimpan dengan aman di rekening usaha.",
   "🎉 This project reached its funding goal! Pledged funds are held securely in the project's account.": "🎉 Proyek ini telah mencapai target pendanaannya! Dana komitmen disimpan dengan aman di rekening proyek.",
   "🎟️ Invite Someone": "🎟️ Undang Seseorang",
@@ -3250,7 +3222,6 @@
   "Backed by its collaborators": "Didukung oleh kolaboratornya",
   "Backed by its keepers": "Didukung oleh pengurusnya",
   "Badges show what each person has done here. They gate nothing.": "Lencana menunjukkan apa yang sudah dilakukan setiap orang di sini. Lencana tidak mengunci apa pun.",
-  "Balance {amount} 🫘 · {offers}": "Saldo {amount} 🫘 · {offers}",
   "Balance {balance}": "Saldo {balance}",
   "Balance {balance} · {keepers}": "Saldo {balance} · {keepers}",
   "Banner photo": "Foto banner",
@@ -3503,14 +3474,11 @@
   "No Google Play? Download the app": "Tidak ada Google Play? Unduh aplikasinya",
   "No category chosen yet": "Belum ada kategori yang dipilih",
   "No date": "Tanpa tanggal",
-  "No enterprises yet": "Belum ada usaha",
   "No groups of yours yet. Start one with +, or join one below.": "Belum ada grup milikmu. Mulai satu dengan +, atau ikuti salah satu di bawah.",
   "No listings right now": "Tidak ada listing saat ini",
   "No listings within {km} km right now": "Tidak ada listing dalam {km} km saat ini",
   "No live listings yet.": "Belum ada listing aktif.",
   "No matches. Try a street and town, or drop a pin.": "Tidak ada yang cocok. Coba jalan dan kota, atau jatuhkan pin.",
-  "No other groups to join": "Tidak ada grup lain untuk diikuti",
-  "No others yet": "Belum ada yang lain",
   "No requests. A first message from someone you haven't added or talked to arrives here.": "Tidak ada permintaan. Pesan pertama dari seseorang yang belum kamu tambahkan atau ajak bicara masuk ke sini.",
   "No tags found": "Tag tidak ditemukan",
   "No {words} right now": "Tidak ada {words} saat ini",
@@ -4020,7 +3988,6 @@
   "{n}+ polls open": "{n}+ jajak pendapat terbuka",
   "{open} · waiting on you: {title}": "{open} · menunggumu: {title}",
   "{provider} is added, and your new-account limits are now the usual ones. This community keeps no copies of members' accounts, so your 12 words are still your way back.": "{provider} sudah ditambahkan, dan batasan akun barumu kini batasan biasa. Komunitas ini tidak menyimpan salinan akun anggota, jadi 12 katamu tetap menjadi cara kembalimu.",
-  "{raised} of {goal} 🫘 raised": "{raised} dari {goal} 🫘 terkumpul",
   "{shop}: {state}. Opens your shop.": "{shop}: {state}. Membuka tokomu.",
   "{title} · with {name}": "{title} · bersama {name}",
   "{title} · {status}. Opens Commons.": "{title} · {status}. Membuka Sarana Bersama.",

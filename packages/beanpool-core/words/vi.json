@@ -3906,6 +3906,45 @@
   "Deal cancelled. The Beans went back to you.": "Đã hủy giao dịch. Đậu đã trả lại cho bạn.",
   "Deal cancelled. The Beans went back to {name}.": "Đã hủy giao dịch. Đậu đã trả lại cho {name}.",
   "the buyer": "người mua",
+  "CLOSED": "ĐÃ ĐÓNG",
+  "⏳ WINDING UP": "⏳ ĐANG THANH LÝ",
+  "⏸️ PAUSED": "⏸️ TẠM DỪNG",
+  "🎉 FUNDED": "🎉 ĐÃ GÂY QUỸ ĐỦ",
+  "🌱 PROJECT": "🌱 DỰ ÁN",
+  "🏛️ ENTERPRISE": "🏛️ DỰ ÁN CỘNG ĐỒNG",
+  "Completed · Closed": "Đã hoàn thành · Đã đóng",
+  "Winding up": "Đang giải thể",
+  "Paused for season": "Tạm dừng theo mùa",
+  "{n} live offer|{n} live offers": {
+    "other": "{n} bài chia sẻ đang mở"
+  },
+  "{n} keeper|{n} keepers": {
+    "other": "{n} người quản lý"
+  },
+  "No stated purpose yet.": "Chưa có mục đích nêu rõ.",
+  "Balance": "Số dư",
+  "in deficit (keepers eat last)": "thâm hụt (người quản lý nhận sau cùng)",
+  "Expired": "Đã hết hạn",
+  "Ends today": "Kết thúc hôm nay",
+  "Pledge Beans": "Cam kết góp đậu",
+  "No other groups to join": "Không có nhóm nào khác để tham gia",
+  "Start one: a social circle, a working group, a guild.": "Bắt đầu một nhóm: nhóm giao lưu, nhóm làm việc, hội nghề.",
+  "No projects to back yet": "Chưa có dự án nào để ủng hộ",
+  "Got an idea that needs Beans? Start a project.": "Có ý tưởng cần Đậu? Hãy bắt đầu một dự án.",
+  "No enterprises yet": "Chưa có doanh nghiệp",
+  "Something that keeps going and trades? Start an enterprise.": "Dự định duy trì lâu dài và trao đổi? Hãy bắt đầu một doanh nghiệp.",
+  "No others yet": "Chưa có người nào khác",
+  "Start one with +: a chat group, a project or an enterprise.": "Bắt đầu với dấu +: một nhóm chat, một dự án hoặc một doanh nghiệp.",
+  "We owe them {n} Bean of work|We owe them {n} Beans of work": {
+    "other": "Chúng ta nợ họ {n} đậu ngày công"
+  },
+  "They owe us {n} Bean of work|They owe us {n} Beans of work": {
+    "other": "Họ nợ chúng ta {n} đậu ngày công"
+  },
+  "Earned Surplus: {amount}": "Thặng dư kiếm được: {amount}",
+  "{amount} raised of {goal}": "Đã gây quỹ {amount} trên {goal}",
+  "Balance {amount}": "Số dư {amount}",
+  "Polls open: {n}": "Bình chọn đang mở: {n}",
   "Add a title": "Thêm tiêu đề",
   "Add a description": "Thêm mô tả",
   "Pick a category": "Chọn một danh mục",
@@ -3927,5 +3966,25 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "other": "Đang giải thể (còn {n} ngày)"
   },
-  "My key code": "Mã khóa của tôi"
+  "My key code": "Mã khóa của tôi",
+  "{name} paid: {title}": "{name} đã trả: {title}",
+  "The buyer paid: {title}": "Người mua đã trả: {title}",
+  "Sent back: {title}": "Đã trả lại: {title}",
+  "Surplus sent to the Commons": "Thặng dư đã gửi vào Commons",
+  "What was left when it wound up": "Phần còn lại khi giải thể",
+  "Grant: {title}": "Tài trợ: {title}",
+  "Debt written off: {title}": "Nợ đã xóa: {title}",
+  "Pay that was waiting": "Tiền công đang chờ trả",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name} đã nhận {count} trong \"{title}\". Miễn phí nên không có đậu nào được chuyển.",
+  "Received from {name}": "Đã nhận từ {name}",
+  "Sent to {name}": "Đã gửi đến {name}",
+  "Received\u0004Beans came in": "Đã nhận",
+  "Sent\u0004Beans went out": "Đã gửi",
+  "Sale to another community": "Bán cho cộng đồng khác",
+  "To pay for a purchase in another community": "Để trả cho việc mua hàng ở cộng đồng khác",
+  "Sent back: the purchase could not be completed": "Đã trả lại: không thể hoàn tất việc mua hàng",
+  "Sent back: the other community had reached its credit limit": "Đã trả lại: cộng đồng kia đã đạt hạn mức tín dụng",
+  "Sent back: the other community did not complete the sale": "Đã trả lại: cộng đồng kia không hoàn tất việc bán",
+  "Sent back: the purchase could not be confirmed with the other community": "Đã trả lại: không thể xác nhận việc mua hàng với cộng đồng kia",
+  "Fee sent back for a purchase in another community": "Phí được trả lại cho việc mua hàng ở cộng đồng khác"
 }

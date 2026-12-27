@@ -6,11 +6,14 @@ import {
     getCommonsBalance,
     getAllMembers, type MemberSummary,
     getGroups, type Group,
+    getMarketplacePosts,
     getYourGroups, type YourChat,
 } from '../lib/api';
 import { yoursRows } from '../lib/yours-rows';
 import { type BeanPoolIdentity } from '../lib/identity';
+import { POLLS_DOOR } from '../lib/home-cards';
 import { resolveAvatarUrl } from '../lib/avatar';
+import { getBlockedUsers } from '../lib/blocklist';
 import { AvatarPresetPicker } from '../components/AvatarPresetPicker';
 import { usePictureCrop } from '../components/PictureCropDialog';
 import { DecideSection } from '../components/DecideSection';
@@ -24,14 +27,14 @@ import { decisionsOn } from '../lib/node-decisions';
 import { useMembersOnDemand } from '../lib/members-on-demand';
 import { modeFor, readerFeaturesOnce, readsOwn, useReadsOwn } from '../lib/features';
 import { type CommunityInfo } from '../lib/api';
-import { AVATAR_PICTURE, DEFAULT_PROJECT_EXPIRY_DAYS, PROJECT_GOAL_MAX_CHARS, TOOLS, TOOL_SHELVES, formatHundredths, formatNumber, groupNameShown, projectDeadlineAt, projectDeadlineDays, projectDeadlineRefusal, readProjectGoal, t, tn, toolsOnShelf, word, bundledGroupEmblem, type FeatureMode, type WordKey, type StartRowKey } from '@beanpool/core';
+import { AVATAR_PICTURE, DEFAULT_PROJECT_EXPIRY_DAYS, commonsFindEmpty, enterpriseRowLine, openPollCount, sortCommonsEnterprises, PROJECT_GOAL_MAX_CHARS, TOOLS, TOOL_SHELVES, formatHundredths, formatNumber, groupNameShown, projectDeadlineAt, projectDeadlineDays, projectDeadlineRefusal, readProjectGoal, t, tn, toolsOnShelf, word, bundledGroupEmblem, type FeatureMode, type WordKey, type StartRowKey } from '@beanpool/core';
 import { TOOL_APPS } from '../tools';
 import { ToolRow } from '../tools/ui';
 import { CommonsPreview, sampleCommonsBalance, sampleDecisions, samplePoolVoting } from '../components/ShowcasePreviews';
 import { EnterpriseCard } from '../components/EnterpriseCard';
 import { LocalCommunitySheet } from '../components/LocalCommunityMark';
 import { StartCommunityScreen } from '../components/StartCommunityScreen';
-import { commonsHeading, findEmptyTitle, findHeading, yoursEmpty, enterprisesOn, type GroupKind } from '../lib/commons-sections';
+import { commonsHeading, findHeading, yoursEmpty, enterprisesOn, type GroupKind } from '../lib/commons-sections';
 
 interface Props {
     identity: BeanPoolIdentity | null;
@@ -75,6 +78,9 @@ const ROLE_WORDS: Readonly<Record<string, WordKey>> = {
 };
 const own = (table: object, name: string) => Object.prototype.hasOwnProperty.call(table, name);
 const named = (table: Readonly<Record<string, WordKey>>, name: string, asWritten: string) => (own(table, name) ? t(table[name]) : asWritten);
+
+/** The most polls one read asks for, to count the open ones; at the cap the row says "100+". */
+const POLL_COUNT_CAP = 100;
 
 /** The section tabs and the Groups list's chips: word() keys, shown through t(). */
 const SECTION_TABS = [
@@ -162,6 +168,8 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
     // The signer's voice credits for votes on community money — the number the node checks (answer H).
     const [myPoolVoting, setMyPoolVoting] = useState<MyPoolVoting | null>(null);
     const [nodeSaysCanPropose, setNodeSaysCanPropose] = useState<boolean | null>(null);
+    // Decide's one row to the polls, which live in the Market: how many are open. Null while not known.
+    const [polls, setPolls] = useState<{ count: number; more: boolean } | null>(null);
     // The pool as the node said it; null while not known, which is never drawn as 0.
     const [commonsBalance, setCommonsBalance] = useState<number | null>(null);
     const effectiveDecisions = decisionsMode === 'preview' ? sampleDecisions() : decisions;
@@ -258,6 +266,19 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, [showNewModal]);
 
+    const readOpenPolls = async () => {
+        try {
+            const posts = await getMarketplacePosts({ type: 'poll', limit: POLL_COUNT_CAP });
+            const blocked = new Set(getBlockedUsers());
+            setPolls({
+                count: openPollCount(posts.filter(p => !blocked.has(p.authorPublicKey))),
+                more: posts.length >= POLL_COUNT_CAP,
+            });
+        } catch (e) {
+            console.warn('[ProjectsPage] Failed to count the open polls:', e);
+        }
+    };
+
     const fetchEnterprises = async () => {
         // A read that fails answers null: the page keeps what it had and says so, never an empty list or a pool of 0.
         const missed = (what: string) => (e: unknown) => {
@@ -279,6 +300,8 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                 membersOnDemandRef.current !== false ? null : getAllMembers ? getAllMembers().catch(() => null) : null,
             ]);
             setTreasuriesFailed(!tresData);
+            // Not waited for, and never a failure of the page: without it Decide just has no row to the polls.
+            if (readsDecisions) void readOpenPolls();
             if (tresData) setTreasuries(tresData.treasuries || []);
             setDecisionsFailed(!decData);
             if (decData) {
@@ -544,7 +567,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
         } else if (filter === 'bounded') {
             list = list.filter(t => t.lifecycle === 'bounded' || (t.goalAmount_c != null && t.goalAmount_c > 0));
         }
-        return list;
+        return sortCommonsEnterprises(list);
     }, [treasuries, filter, yourKeptPubkeys]);
 
     // In preview the two tabs hold very different lengths (the sample's cards on Groups only): a switch starts the new tab
@@ -560,15 +583,15 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
 
     const headingInfo = commonsHeading(communityInfo?.features);
     const findHeadingLine = { text: findHeading(groupCategoryFilter, communityInfo?.features) };
-    const emptyFindLine = { text: findEmptyTitle(groupCategoryFilter, communityInfo?.features) };
     const emptyYoursLine = { text: yoursEmpty(communityInfo?.features) };
     // The pool card: the reader's balance read says it, else the pool read, else the node's own info; a dash while none has.
     const poolShown = balanceInfo?.commonsBalance_c ?? commonsBalance ?? communityInfo?.commonsBalance_c ?? null;
-    // The Find list (P42): one empty card for it, as the phone's commonsGroupsEmpty. Under All, the enterprises' card
-    // speaks for both lists, and only when both are read and empty; none where a read failed (ReadFailed says so).
+    // The Find list (P42): one empty card for the chip picked, core's, as on the phone. Only once both lists it draws
+    // are read and empty; none where a read failed (ReadFailed says so).
     const findFailed = (showChatGroups && groupsFailed) || (showEnterprises && treasuriesFailed);
-    const chatEmptyCard = !groupsFailed && !showEnterprises;
-    const enterprisesEmptyCard = beansOn && !treasuriesFailed && (!showChatGroups || (!groupsFailed && !loadingGroups && filteredGroups.length === 0));
+    const findLoading = (showChatGroups && loadingGroups) || (showEnterprises && loading);
+    const findRows = (showChatGroups ? filteredGroups.length : 0) + (showEnterprises ? filteredEnterprises.length : 0);
+    const findEmpty = !findFailed && !findLoading && findRows === 0 ? commonsFindEmpty(groupCategoryFilter, showEnterpriseChips) : null;
 
     return (
         <div ref={scrollContainerRef} className="flex flex-col h-full relative" style={{ overflowY: 'auto', overflowX: 'hidden', paddingBottom: 'var(--bottom-nav-offset)' }}>
@@ -577,10 +600,9 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                 No ground of its own, nor the two rows under it: the screen sits on the doodle wallpaper
                 like Home and the Market (index.css "Doodle wallpaper"); the cards keep their fills. */}
             <header className="px-4 pt-4 pb-3 flex flex-col gap-3">
-                {/* min-w-0 and break-words: a longer language's title and button wrap where they are, never off a 320 px screen.
-                    The button is not min-w-0 (max 50 %, so a longer language's word still breaks), and the row has no gap
-                    beside it, as before: English's "Commons" and "Propose" both stay whole at 320 px with 1.3x text. */}
-                <div className="max-w-lg sm:max-w-2xl lg:max-w-4xl xl:max-w-7xl mx-auto w-full flex justify-between items-center">
+                {/* Narrow: the title and intro first, the button under them at full width (design §4.3; beside it, at 320 px with
+                    1.3x text, the intro was squeezed into a column six lines deep). Side by side from `sm`. */}
+                <div className="max-w-lg sm:max-w-2xl lg:max-w-4xl xl:max-w-7xl mx-auto w-full flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3" data-testid="commons-header">
                     <div className="min-w-0">
                         <h1 className="text-xl font-bold text-nature-950 dark:text-white tracking-tight flex items-center gap-2">
                             <span className="min-w-0 break-words">{t(headingInfo.title)}</span>
@@ -591,7 +613,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                         <button
                             ref={startButtonRef}
                             onClick={() => setShowStartSomething(true)}
-                            className="max-w-[50%] break-words leading-tight bg-bp-cta-fill hover:bg-bp-cta-hover text-bp-cta-on px-4 py-2 rounded-xl font-bold text-sm shadow-md transition-all active:scale-95"
+                            className="w-full sm:w-auto sm:max-w-[50%] shrink-0 break-words leading-tight bg-bp-cta-fill hover:bg-bp-cta-hover text-bp-cta-on px-4 py-2 rounded-xl font-bold text-sm shadow-md transition-all active:scale-95"
                         >
                             <span aria-hidden="true">＋ </span>{t('Start something')}
                         </button>
@@ -629,6 +651,14 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                             <div className="text-[10px] font-bold uppercase tracking-wider text-nature-600 dark:text-nature-300">
                                 {t('Voice credits')}
                             </div>
+                            {/* While the line loads, a grey bar: never a first guess at the figure or the words. */}
+                            {loading && !myPoolVoting ? (
+                                <div data-testid="voice-credits-loading" aria-hidden="true" className="mt-1.5 space-y-1.5 animate-pulse">
+                                    <div className="h-4 w-12 rounded bg-nature-200 dark:bg-nature-800" />
+                                    <div className="h-3 w-full rounded bg-nature-200 dark:bg-nature-800" />
+                                </div>
+                            ) : (
+                            <>
                             <div className="text-base sm:text-lg font-black text-nature-950 dark:text-white mt-1 truncate">
                                 {/* Not known when the Decisions read failed: a dash, never 0 (B4). */}
                                 {decisionsFailed && !myPoolVoting ? '—' : Math.floor(myPoolVoting?.voiceCredits ?? 0)}
@@ -638,6 +668,8 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                     ? t('For money votes · opens after your first completed trade')
                                     : t('For money votes · from completed trades · N votes cost N×N')}
                             </div>
+                            </>
+                            )}
                         </div>
                     )}
                 </div>
@@ -704,6 +736,8 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                         activeView={activeDecideView}
                         onChangeView={setActiveDecideView}
                         preview={decisionsMode === 'preview'}
+                        polls={decisionsMode === 'preview' || !onNavigate ? null : polls}
+                        onOpenPolls={() => onNavigate?.(...POLLS_DOOR)}
                         onNearYou={onNavigate ? () => onNavigate('home') : undefined}
                         onGuide={onNavigate ? (slug) => onNavigate('guide', slug) : undefined}
                     />
@@ -743,18 +777,8 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                 const kindWord = isProject ? t('Project') : t('Enterprise');
                                 const resolvedAvatar = resolveAvatarUrl(e.avatarUrl || summary?.avatar || summary?.avatarUrl);
                                 const isFunded = isProject && summary?.goalAmount_c != null && summary.goalAmount_c > 0 && (summary.currentAmount_c ?? summary.balance_c ?? 0) >= summary.goalAmount_c;
-                                const offersText = summary ? tn(summary.liveOffers || 0, '{n} live offer', '{n} live offers') : '';
-                                const line2 = summary
-                                    ? (isProject
-                                        ? t('{raised} of {goal} 🫘 raised', {
-                                            raised: formatHundredths(summary.currentAmount_c ?? summary.balance_c ?? 0),
-                                            goal: formatHundredths(summary.goalAmount_c ?? 0),
-                                        })
-                                        : t('Balance {amount} 🫘 · {offers}', {
-                                            amount: formatHundredths(summary.balance_c || 0),
-                                            offers: offersText,
-                                        }))
-                                    : null;
+                                // Core's line (enterpriseRowLine), the same as the phone's: a zero balance is not written on it.
+                                const line2 = summary ? enterpriseRowLine(summary) : null;
 
                                 const cardBadges: string[] = [];
                                 if (summary?.paused) cardBadges.push(t('PAUSED'));
@@ -791,7 +815,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                                     )}
                                                 </div>
                                                 <div className="min-w-0 flex-1">
-                                                    <h4 className="font-extrabold text-base text-nature-950 dark:text-white truncate">{e.name}</h4>
+                                                    <h4 className="font-extrabold text-base text-nature-950 dark:text-white break-words line-clamp-2">{e.name}</h4>
                                                     <div className="flex items-center gap-1.5 flex-wrap mt-1">
                                                         {summary?.paused ? (
                                                             <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-bp-chip-warn-tint text-bp-chip-warn-ink border border-transparent">
@@ -901,7 +925,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                         <div>
                                             <div className="flex items-start justify-between gap-2">
                                                 <div className="min-w-0 flex-1">
-                                                    <h4 className="font-extrabold text-base text-nature-950 dark:text-white truncate">{groupNameShown({ name: g.name, kind: (g as { groupKind?: string; kind?: string }).groupKind ?? (g as { kind?: string }).kind })}</h4>
+                                                    <h4 className="font-extrabold text-base text-nature-950 dark:text-white break-words line-clamp-2">{groupNameShown({ name: g.name, kind: (g as { groupKind?: string; kind?: string }).groupKind ?? (g as { kind?: string }).kind })}</h4>
                                                     <div className="flex items-center gap-2 mt-1">
                                                         {category && (
                                                             <span className="text-[11px] font-bold text-text-muted capitalize">
@@ -990,21 +1014,8 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
 
                     {loadingGroups ? (
                         <div className="py-12 text-center text-sm text-text-muted">{t('Loading groups...')}</div>
-                    ) : filteredGroups.length === 0 ? (
-                        !chatEmptyCard ? null : <div className="text-center py-16 px-4 bg-white dark:bg-nature-950/40 rounded-2xl border border-nature-200 dark:border-nature-800/80">
-                            <div className="text-4xl mb-3">👥</div>
-                            <h3 className="text-base font-bold text-nature-950 dark:text-white mb-1">{t('No groups found')}</h3>
-                            <p className="text-xs text-text-muted max-w-xs mx-auto mb-4">
-                                {t('Start a working group, guild, or team to coordinate discussions.')}
-                            </p>
-                            <button
-                                onClick={() => setShowCreateGroupModal(true)}
-                                className="px-4 py-2 rounded-xl bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on text-xs font-bold transition-colors"
-                            >
-                                {t('Start a group')}
-                            </button>
-                        </div>
-                    ) : (
+                    ) : filteredGroups.length === 0 ? null
+                    : (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             {filteredGroups.map(g => (
                                 <div
@@ -1029,7 +1040,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                                 className="w-10 h-10 rounded-full object-cover shrink-0 border border-nature-200 dark:border-nature-800"
                                             />
                                             <div className="min-w-0 flex-1">
-                                                <h4 className="font-extrabold text-base text-nature-950 dark:text-white truncate">{groupNameShown({ name: g.name, kind: (g as { groupKind?: string; kind?: string }).groupKind ?? (g as { kind?: string }).kind })}</h4>
+                                                <h4 className="font-extrabold text-base text-nature-950 dark:text-white break-words line-clamp-2">{groupNameShown({ name: g.name, kind: (g as { groupKind?: string; kind?: string }).groupKind ?? (g as { kind?: string }).kind })}</h4>
                                                 <div className="flex items-center gap-2 mt-1">
                                                     <span className="text-[11px] font-bold text-text-muted capitalize">
                                                         🏷️ {named(CATEGORY_WORDS, g.category, g.category.replace(/_/g, ' '))}
@@ -1078,39 +1089,42 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                 )}
                 {!showEnterprises ? null : loading ? (
                 <div className="p-8 text-center text-text-muted dark:text-nature-500">{t('Loading enterprises…')}</div>
-                ) : filteredEnterprises.length === 0 ? (
-                    // Beans off (the global node): no enterprise can be proposed here, and the preview above already says
-                    // what a local community's Commons holds, so no empty state offering one. Nor where a read failed, nor
-                    // under All while the groups above are listed (enterprisesEmptyCard).
-                    !enterprisesEmptyCard ? null : (
-                    <div className="p-8 text-center text-text-muted dark:text-nature-500 max-w-md mx-auto my-12">
-                        <p className="text-4xl opacity-50 mb-3">🌱</p>
-                        <p className="text-base font-bold text-nature-950 dark:text-white mb-1">{t(emptyFindLine.text)}</p>
-                        <p className="text-sm text-text-muted mb-6">
-                            {groupCategoryFilter === 'projects'
-                                ? t('Got an idea that needs Beans? Start a project.')
-                                : groupCategoryFilter === 'enterprises'
-                                ? t('Something that keeps going and trades? Start an enterprise.')
-                                : t('Start one with +: a chat group, a project or an enterprise.')}
-                        </p>
-                        {identity && groupCategoryFilter !== 'all' && (
-                            <button
-                                onClick={() => {
-                                    setNewLifecycle(groupCategoryFilter === 'enterprises' ? 'ongoing' : 'bounded');
-                                    setShowNewModal(true);
-                                    setCreateError(null);
-                                }}
-                                className="bg-bp-sage-fill hover:bg-bp-sage-hover text-bp-sage-on px-5 py-2.5 rounded-xl font-bold text-sm shadow-md"
-                            >
-                                {groupCategoryFilter === 'enterprises' ? t('Start an enterprise') : t('Start a project')}
-                            </button>
-                        )}
-                    </div>
-                    )
-                ) : (
+                ) : filteredEnterprises.length === 0 ? null
+                : (
                     <div className="p-4 max-w-lg sm:max-w-2xl lg:max-w-4xl xl:max-w-7xl mx-auto w-full grid grid-cols-[repeat(auto-fill,minmax(min(100%,20rem),1fr))] gap-4">
                         {filteredEnterprises.map(t => <EnterpriseCard key={t.publicKey} treasury={t} onOpen={onOpenTreasury} />)}
                 </div>
+                )}
+                {findEmpty && (
+                    <div className="p-4 max-w-md mx-auto w-full" data-testid="commons-find-empty">
+                        <div className="text-center py-10 px-4 bg-white dark:bg-nature-950/40 rounded-2xl border border-nature-200 dark:border-nature-800/80">
+                            <p className="text-4xl mb-3" aria-hidden="true">{findEmpty.action === 'enterprise' ? '🏛️' : findEmpty.action === 'project' ? '🌱' : '👥'}</p>
+                            <h3 className="text-base font-bold text-nature-950 dark:text-white mb-1">{t(findEmpty.title)}</h3>
+                            <p className="text-sm text-text-muted mb-4">{t(findEmpty.desc)}</p>
+                            {findEmpty.action === 'group' && (
+                                <button
+                                    type="button"
+                                    onClick={() => setShowCreateGroupModal(true)}
+                                    className="px-4 py-2 rounded-xl bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on text-xs font-bold transition-colors"
+                                >
+                                    {t('Start a group')}
+                                </button>
+                            )}
+                            {identity && (findEmpty.action === 'project' || findEmpty.action === 'enterprise') && (
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setNewLifecycle(findEmpty.action === 'enterprise' ? 'ongoing' : 'bounded');
+                                        setShowNewModal(true);
+                                        setCreateError(null);
+                                    }}
+                                    className="bg-bp-sage-fill hover:bg-bp-sage-hover text-bp-sage-on px-5 py-2.5 rounded-xl font-bold text-sm shadow-md"
+                                >
+                                    {findEmpty.action === 'enterprise' ? t('Start an enterprise') : t('Start a project')}
+                                </button>
+                            )}
+                        </div>
+                    </div>
                 )}
                 </>
             )}

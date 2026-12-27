@@ -218,6 +218,9 @@ export * from './deal-step.js';
 export * from './not-seen.js';
 export * from './standing-deal.js';
 export * from './enterprise-pledge.js';
+
+// What an enterprise's card on the Commons says, its list's order and its empty card, for both apps.
+export * from './enterprise-card.js';
 export * from './project-form.js';
 export * from './needs-you.js';
 export * from './needs-you-words.js';
@@ -251,6 +254,7 @@ export * from './credit-standing.js';
 export * from './credit-sheet.js';
 // The money words, once, for both apps: amounts, the How Beans work card, tips, levels, deals, Ledger rows, Home's month.
 export * from './money-words.js';
+export * from './enterprise-row.js';
 export * from './known-rule.js';
 // People → Community: the list's five sorts and their words, one set for the phone and the web app.
 export * from './member-sort.js';

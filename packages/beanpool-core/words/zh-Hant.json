@@ -3906,6 +3906,45 @@
   "Deal cancelled. The Beans went back to you.": "交易已取消。豆子已退還給你。",
   "Deal cancelled. The Beans went back to {name}.": "交易已取消。豆子已退還給 {name}。",
   "the buyer": "買方",
+  "CLOSED": "已關閉",
+  "⏳ WINDING UP": "⏳ 正在清算",
+  "⏸️ PAUSED": "⏸️ 已暫停",
+  "🎉 FUNDED": "🎉 募資成功",
+  "🌱 PROJECT": "🌱 專案",
+  "🏛️ ENTERPRISE": "🏛️ 在地事業",
+  "Completed · Closed": "已完成 · 已截止",
+  "Winding up": "清算結業中",
+  "Paused for season": "換季休市中",
+  "{n} live offer|{n} live offers": {
+    "other": "{n} 則有效提供"
+  },
+  "{n} keeper|{n} keepers": {
+    "other": "{n} 位經營者"
+  },
+  "No stated purpose yet.": "尚無明確宗旨。",
+  "Balance": "餘額",
+  "in deficit (keepers eat last)": "虧損狀態（管理者最後結算）",
+  "Expired": "已過期",
+  "Ends today": "今天截止",
+  "Pledge Beans": "認捐豆子",
+  "No other groups to join": "尚無其他可加入的群組",
+  "Start one: a social circle, a working group, a guild.": "建立一個：社交圈、工作小組或公會。",
+  "No projects to back yet": "尚無可支持的專案",
+  "Got an idea that needs Beans? Start a project.": "有了需要豆子的想法？發起一個專案吧。",
+  "No enterprises yet": "還沒有在地事業",
+  "Something that keeps going and trades? Start an enterprise.": "想要持續運營並開展交易？建立一家在地事業吧。",
+  "No others yet": "還沒有其他人",
+  "Start one with +: a chat group, a project or an enterprise.": "點擊 + 建立一個：聊天群組、專案或事業。",
+  "We owe them {n} Bean of work|We owe them {n} Beans of work": {
+    "other": "我們欠對方 {n} 顆豆子的勞務"
+  },
+  "They owe us {n} Bean of work|They owe us {n} Beans of work": {
+    "other": "對方欠我們 {n} 顆豆子的勞務"
+  },
+  "Earned Surplus: {amount}": "已賺取盈餘：{amount}",
+  "{amount} raised of {goal}": "已籌集 {amount}（目標：{goal}）",
+  "Balance {amount}": "餘額 {amount}",
+  "Polls open: {n}": "進行中的投票：{n}",
   "Add a title": "新增標題",
   "Add a description": "新增描述",
   "Pick a category": "選擇分類",
@@ -3927,5 +3966,25 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "other": "清算中（剩餘 {n} 天）"
   },
-  "My key code": "我的金鑰代碼"
+  "My key code": "我的金鑰代碼",
+  "{name} paid: {title}": "{name} 已付：{title}",
+  "The buyer paid: {title}": "買家已付：{title}",
+  "Sent back: {title}": "已退回：{title}",
+  "Surplus sent to the Commons": "轉入公共板塊的盈餘",
+  "What was left when it wound up": "清算時剩餘的豆子",
+  "Grant: {title}": "撥款：{title}",
+  "Debt written off: {title}": "已沖銷的欠款：{title}",
+  "Pay that was waiting": "先前待付的工資",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name} 承接了「{title}」的 {count} 個。它是免費的，不會移轉任何豆子。",
+  "Received from {name}": "已收到 {name} 的付款",
+  "Sent to {name}": "已傳送給 {name}",
+  "Received\u0004Beans came in": "已收到",
+  "Sent\u0004Beans went out": "已支付",
+  "Sale to another community": "向另一個社群的銷售",
+  "To pay for a purchase in another community": "用於支付在另一個社群的購買",
+  "Sent back: the purchase could not be completed": "已退回：購買未能完成",
+  "Sent back: the other community had reached its credit limit": "已退回：對方社群已達到其信用額度上限",
+  "Sent back: the other community did not complete the sale": "已退回：對方社群未完成這筆銷售",
+  "Sent back: the purchase could not be confirmed with the other community": "已退回：未能與對方社群確認這筆購買",
+  "Fee sent back for a purchase in another community": "在另一個社群購買的手續費已退回"
 }

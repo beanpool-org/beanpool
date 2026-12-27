@@ -110,7 +110,7 @@ describe('A project in Yours: its line says what the badge always said', () => {
     it.each(ROWS)('%s', (_when, before, badge) => {
         const summary = project(before);
         draw(createElement(YoursEnterpriseRow, { item: { chat: CHAT, summary } } as any));
-        expect(host.textContent).toContain(`5 of 20 🫘 raised · ${badge}`);
+        expect(host.textContent).toContain(`5 raised of 20 Beans · ${badge}`);
         expect(isPastDeadline(summary.deadlineAt)).toBe(badge === 'Expired');
     });
 });

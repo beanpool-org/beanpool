@@ -10,7 +10,7 @@
  * Pure: no React Native imports, so it runs under the node test runner.
  */
 
-import { formatDate, formatHundredths, isHundredths, keeperWords, t, tn, windingUpLine, word, type WordKey } from '@beanpool/core';
+import { enterpriseLineFacts, enterpriseRowName, formatDate, formatHundredths, isHundredths, keeperWords, t, tn, windingUpLine, word, type EnterpriseLedgerLine, type WordKey } from '@beanpool/core';
 import { beansAfterFigure, beansMoving } from './beans-words';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -260,13 +260,14 @@ export function ledgerSince(period: LedgerPeriod, now: number = Date.now()): str
     return days ? new Date(now - days * DAY_MS).toISOString() : undefined;
 }
 
-/** "Came in" / "Went out" and who the other side was, for one ledger line. The name and the memo are as written. */
-export function ledgerLineLabels(entry: { direction: 'income' | 'spend'; counterpartyName?: string; memo?: string }): { flow: string; with: string; what: string } {
-    return {
-        flow: entry.direction === 'income' ? t('Came in') : t('Went out'),
-        with: entry.counterpartyName || t('Member'),
-        what: entry.memo || t('Transfer'),
-    };
+/**
+ * "Came in" / "Went out", who the other side was and what for, for one ledger line (core enterpriseRowName, the web's words):
+ * what a person wrote on it, else what happened. The name and what they wrote are as written.
+ */
+export function ledgerLineLabels(entry: EnterpriseLedgerLine): { flow: string; with: string; what: string } {
+    const income = entry.direction === 'income';
+    const said = enterpriseRowName(enterpriseLineFacts(entry));
+    return { flow: income ? t('Came in') : t('Went out'), with: said.who, what: said.note || said.text };
 }
 
 /**

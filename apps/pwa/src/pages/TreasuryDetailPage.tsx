@@ -2208,7 +2208,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                             type="button"
                                             onClick={() => bannerFileInputRef.current?.click()}
                                             disabled={savingBanner}
-                                            className={`min-h-[44px] px-4 py-2 rounded-xl bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on text-sm font-bold shadow-sm transition-colors cursor-pointer ${savingBanner ? 'opacity-60 cursor-not-allowed' : ''}`}
+                                            className={`min-h-[44px] px-4 py-2 rounded-xl bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on text-sm font-bold shadow-sm transition-colors ${savingBanner ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'}`}
                                         >
                                             {t('Choose a banner photo, or keep this one')}
                                         </button>
@@ -2216,7 +2216,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                             type="button"
                                             onClick={handleDismissBanner}
                                             disabled={savingBanner}
-                                            className={`min-h-[44px] px-4 py-2 rounded-xl border border-nature-300 dark:border-nature-700 hover:bg-nature-50 dark:hover:bg-nature-800 text-nature-700 dark:text-nature-200 text-sm font-semibold transition-colors cursor-pointer ${savingBanner ? 'opacity-50 cursor-not-allowed' : ''}`}
+                                            className={`min-h-[44px] px-4 py-2 rounded-xl border border-nature-300 dark:border-nature-700 hover:bg-nature-50 dark:hover:bg-nature-800 text-nature-700 dark:text-nature-200 text-sm font-semibold transition-colors ${savingBanner ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
                                         >
                                             {t('Not now')}
                                         </button>

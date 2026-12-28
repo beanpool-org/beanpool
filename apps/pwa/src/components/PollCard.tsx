@@ -493,11 +493,11 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                             aria-pressed={isVoted}
                             disabled={isClosed || Boolean(votingOptionId) || answered}
                             onClick={() => (opt.other ? setTypingOther(v => !v) : handleVote(opt.id))}
-                            className={`w-full relative overflow-hidden rounded-xl border text-left transition-all p-3 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-ink-poll focus-visible:ring-offset-1 ${
+                            className={`w-full relative overflow-hidden rounded-xl border text-left transition-all p-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-ink-poll focus-visible:ring-offset-1 ${
                                 isVoted
                                     ? 'border-bp-ink-poll ring-1 ring-bp-ink-poll bg-white dark:bg-nature-900'
                                     : 'border-nature-200 dark:border-nature-800 bg-white dark:bg-nature-900 hover:border-bp-ink-poll'
-                            } ${isClosed ? 'cursor-default' : ''}`}
+                            } ${isClosed ? 'cursor-default' : 'cursor-pointer'}`}
                         >
                             {row}
                         </button>

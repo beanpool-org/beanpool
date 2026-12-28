@@ -748,10 +748,10 @@ export function InvitePage({ identity, onNavigate, preview: propPreview, ...ways
                             <button
                                 onClick={handleGenerate}
                                 disabled={generating}
-                                className={`w-full p-4 rounded-xl text-[15px] font-bold border-none cursor-pointer mb-6 transition-all shadow-md ${
+                                className={`w-full p-4 rounded-xl text-[15px] font-bold border-none mb-6 transition-all shadow-md ${
                                     generating 
                                         ? 'bg-nature-400 text-white cursor-not-allowed' 
-                                        : 'bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on hover:shadow-lg'
+                                        : 'bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on hover:shadow-lg cursor-pointer'
                                 }`}
                             >
                                 {generating ? t('Generating...') : t('✨ Generate New Invite')}

@@ -1065,9 +1065,9 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                             data-testid="ledger-send"
                             onClick={() => { if (showSend) closeSend(); else openSend('beans'); }}
                             disabled={sendLocked}
-                            className={`w-full p-4 rounded-xl text-sm sm:text-[15px] break-words font-bold border-none cursor-pointer transition-all shadow-md ${
+                            className={`w-full p-4 rounded-xl text-sm sm:text-[15px] break-words font-bold border-none transition-all shadow-md ${
                                 sendLocked ? 'bg-nature-100 dark:bg-nature-800 text-text-muted dark:text-nature-300 cursor-not-allowed opacity-60' :
-                                showSend ? 'bg-nature-800 text-white hover:bg-nature-900' : 'bg-bp-commit-fill text-bp-commit-on hover:bg-bp-commit-hover'
+                                showSend ? 'bg-nature-800 text-white hover:bg-nature-900 cursor-pointer' : 'bg-bp-commit-fill text-bp-commit-on hover:bg-bp-commit-hover cursor-pointer'
                             }`}
                         >
                             {showSend ? t('✕ Cancel') : t('Send Beans')}

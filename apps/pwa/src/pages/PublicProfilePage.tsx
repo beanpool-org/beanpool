@@ -1156,7 +1156,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                         aria-label={tn(star, 'Rate {n} star', 'Rate {n} stars')}
                                         className="text-4xl hover:scale-110 transition-transform bg-transparent border-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-lg"
                                     >
-                                        <span className={star <= reviewStars ? "text-bp-ink-warning" : "text-text-muted dark:text-nature-500"}>★</span>
+                                        <span className={star <= reviewStars ? "text-bp-ink-warning" : "text-text-muted dark:text-nature-500"}>{star <= reviewStars ? '★' : '☆'}</span>
                                     </button>
                                 ))}
                             </div>
@@ -1205,8 +1205,8 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                             setSubmittingReview(false);
                                         }
                                     }}
-                                    className={`flex-[1.5] py-3 text-bp-gold-on text-sm font-bold rounded-xl shadow-[0_4px_15px_rgb(203,83,38,0.4)] border-none cursor-pointer transition-all ${
-                                        submittingReview ? 'bg-bp-gold-fill opacity-75 cursor-not-allowed' : 'bg-bp-gold-fill hover:bg-bp-gold-hover hover:-translate-y-0.5'
+                                    className={`flex-[1.5] py-3 text-bp-gold-on text-sm font-bold rounded-xl shadow-[0_4px_15px_rgb(203,83,38,0.4)] border-none transition-all ${
+                                        submittingReview ? 'bg-bp-gold-fill opacity-75 cursor-not-allowed' : 'bg-bp-gold-fill hover:bg-bp-gold-hover hover:-translate-y-0.5 cursor-pointer'
                                     }`}
                                 >
                                     {submittingReview ? t('Updating...') : t('Update Rating')}

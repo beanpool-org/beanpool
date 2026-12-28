@@ -2155,7 +2155,8 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
         // The node answered a take-up for an enterprise: paid, or held with where to find it (the enterprise's page, its deals).
         const afterTakeUp = (b: TakeUpButton, answer: TakeUpAnswer) => {
             readListingAgain();
-            if (answer.released) { alert(t('Payment released successfully!')); return; }
+            // A free Offer paid nobody, so it says that it was free (as the phone and the enterprise's page do).
+            if (answer.released) { alert(selectedPost.price_c === 0 ? t(DEAL_WORDS.free) : t('Payment released successfully!')); return; }
             alert(answer.held ?? '');
             onNavigate?.('enterprise', b.enterprise);
         };
@@ -5066,7 +5067,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         aria-label={tn(star, 'Rate {n} star', 'Rate {n} stars')}
                                         className="text-4xl hover:scale-110 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-lg"
                                     >
-                                        <span className={star <= reviewStars ? "text-bp-ink-warning" : "text-text-muted dark:text-nature-500"}>★</span>
+                                        <span className={star <= reviewStars ? "text-bp-ink-warning" : "text-text-muted dark:text-nature-500"}>{star <= reviewStars ? '★' : '☆'}</span>
                                     </button>
                                 ))}
                             </div>

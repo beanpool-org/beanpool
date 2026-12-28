@@ -92,11 +92,11 @@ const ALLOWED = [
  * pass. A new entry needs such a ground, not only a failing pair; one that matches no place any more fails the check.
  */
 const FIXED_GROUNDS = [
-    ['App.tsx', 'text-rainbow', "the tab you are on: white on the bottom bar's chip over the banner picture"],
+    ['App.tsx', 'text-rainbow text-dark-aura', "the tab you are on: white on the bottom bar's chip over the banner picture"],
     ['components/AppHeader.tsx', 'text-rainbow', 'the logo word on the banner picture'],
     ['components/HeaderControls.tsx', 'text-rainbow', "the header's title on the banner picture"],
     ['components/LobbyHeader.tsx', 'text-rainbow', "the lobby's title on the banner picture"],
-    ['pages/GuestLobby.tsx', 'text-rainbow', "the lobby bar's tab, on the banner picture"],
+    ['pages/GuestLobby.tsx', 'text-rainbow text-dark-aura', "the lobby bar's tab, on the banner picture"],
     ['components/NeedsYouIcons.tsx', 'text-white hover:bg-white/15', "the header's bell: white on the banner picture"],
     ['components/HeaderControls.tsx', 'group text-bp-gold-on', 'settings open: the charcoal icon is on the gold disc the button holds'],
     ['components/ChatPhotoViewer.tsx', 'focus-visible:ring-white', "the photo viewer's close button, on its own dark disc"],

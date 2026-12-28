@@ -80,13 +80,13 @@ export function installPlace(env: InstallEnv): InstallPlace {
 
 // Each vendor's own steps: Safari support.apple.com/en-us/104996; Firefox support.mozilla.org/en-US/kb/web-apps-firefox-windows
 // (Windows only); iPad support.apple.com/guide/ipad/open-as-web-app-ipad8f1f7a29/ipados.
-const STEPS: Record<Exclude<InstallPlace, 'prompt-or-menu'>, string> = {
+const STEPS = {
     'safari-mac': word("In Safari's menu bar, choose File → Add to Dock. This needs macOS Sonoma 14 or later."),
     'firefox-windows': word('In Firefox 143 or newer, click the button in the address bar that adds this site to your taskbar.'),
     'firefox-mac': word("Firefox can't install it on a Mac. BeanPool works the same in a tab. To install it, use Chrome, Edge or Safari."),
     'firefox-linux': word("Firefox can't install it on Linux. BeanPool works the same in a tab. To install it, use Chrome or Edge."),
     tablet: word("Open your browser's menu, or the Share button on an iPad, and choose Add to Home Screen."),
-};
+} as const satisfies Record<Exclude<InstallPlace, 'prompt-or-menu'>, string>;
 
 /**
  * Desktop installation instructions shown when browser has no beforeinstallprompt.

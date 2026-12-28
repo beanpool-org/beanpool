@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "version": 162,
-  "hash": "5b2817da37ebe7bd3654c82c2cee94c5e817bee45b3a491d98e27f48ae47f6f8",
+  "version": 163,
+  "hash": "1e98c70251a97c4715aaa54df47c81d2d492d2111036c7d6de4f716b7ba8d912",
   "sections": [
     {
       "id": "setup",
@@ -1649,7 +1649,7 @@
         {
           "type": "ul",
           "items": [
-            "**Only new copies follow it.** A copy a member already has is theirs: one key is a member of many communities, and a copy made through another community also opens this one. Copies your server already keeps stay until each member removes theirs, under **Where your account can be brought back from** (Account Protection in the app, Settings in the web app). Their status, removal and the way back from them work under every choice.",
+            "**Only new copies follow it.** A copy a member already has is theirs: one key is a member of many communities, and a copy made through another community also opens this one. Copies your server already keeps stay until each member removes theirs, under **Where your account can be brought back from** (**Settings**, **Your way back in** in the app; **Settings** in the web app). Their status, removal and the way back from them work under every choice.",
             "**Every member is told**, in a notice from the community. At its next open, the app shows a card saying what it means for them: under This server, once the key vault is live, it offers to move a copy from the vault to your server; under Nowhere it shows where their copies are.",
             "Each change is logged with who made it, and the owners get an alert.",
             "**A phone app from before this setting ignores it**: a build with the key vault still puts copies there, whatever the community. Your server can't stop that, because the phone talks to the vault directly. A phone on the current app follows the rule.",
@@ -1852,7 +1852,7 @@
         },
         {
           "type": "p",
-          "text": "**Bring back**, beside **Re-Key** on a member's page, gives a member their **same key** on a new phone, from the copy they keep with this community. They turned it on themselves (**Your community's admins** in their Account Protection), which this server allows unless it is open to anyone or keeps no copies (**Nowhere**, under Where members' copies go). The member's page says **Can be brought back by this community: yes** or **no**."
+          "text": "**Bring back**, beside **Re-Key** on a member's page, gives a member their **same key** on a new phone, from the copy they keep with this community. They turned it on themselves (**Your community's admins**, in **Settings**, **Your way back in**), which this server allows unless it is open to anyone or keeps no copies (**Nowhere**, under Where members' copies go). The member's page says **Can be brought back by this community: yes** or **no**."
         },
         {
           "type": "p",
@@ -2369,6 +2369,18 @@
           "type": "img",
           "src": "images/people-moderation.webp",
           "alt": "The Triage and Moderation screen in Settings"
+        },
+        {
+          "type": "h2",
+          "text": "How many members have blocked someone"
+        },
+        {
+          "type": "p",
+          "text": "**Blocked by 3 members**, on a report about a person and beside their name in the member list, is how many members have blocked them. No screen says who: a block is private, and members are told that you see the number and not the names. It counts active members only, there is no line when nobody has blocked them, and you never see one about yourself. In a small community even \"Blocked by 1 member\" can point at somebody, so keep the number to yourself."
+        },
+        {
+          "type": "p",
+          "text": "When 3 members have blocked the same person within 30 days, the owners and admins get one notice in the app, **Blocked by several members**, with who and how many. It opens that person's profile. It is not a report, nothing happens to the person, and they are not told. You get at most one about the same person in 30 days."
         },
         {
           "type": "h2",
@@ -3731,7 +3743,7 @@
         },
         {
           "type": "p",
-          "text": "Because an owner's key opens the backups and the take-over keys, an owner who keeps their 12 words, and a community with a second owner, can always open them. **Who can unlock this community** says so, and points each owner to their ways back in the app (**Settings**, **Account Protection**, **Where your account can be brought back from**). With one owner, **Owners & admins** shows **Add a second owner** to that owner (an admin, who can't add an owner, doesn't see it): only an owner can bring an owner back. Nothing of your server, your recovery code or your keys is kept in BeanPool's key vault."
+          "text": "Because an owner's key opens the backups and the take-over keys, an owner who keeps their 12 words, and a community with a second owner, can always open them. **Who can unlock this community** says so, and points each owner to their ways back in the app (**Settings**, **Your way back in**, **Where your account can be brought back from**). With one owner, **Owners & admins** shows **Add a second owner** to that owner (an admin, who can't add an owner, doesn't see it): only an owner can bring an owner back. Nothing of your server, your recovery code or your keys is kept in BeanPool's key vault."
         },
         {
           "type": "h2",

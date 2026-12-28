@@ -275,7 +275,7 @@ async function main() {
         setEnterpriseBalance(ent, -30);
         assert(getBalance(ent).balance_c === hc(-30), `M: fixture — the enterprise is 30 beans in debt (${getBalance(ent).balance_c} hundredths)`);
         expectThrow(() => stepDownAsKeeper(ent, k2.pubKeyHex), '30 Beans in debt', 'M: a keeper whose pledge covers the debt cannot step down yet');
-        expectThrow(() => stepDownAsKeeper(ent, k2.pubKeyHex), 'other keepers pledge 20 beans more', 'M: the refusal says what must happen first');
+        expectThrow(() => stepDownAsKeeper(ent, k2.pubKeyHex), 'other keepers pledge 20 Beans more', 'M: the refusal says what must happen first');
         assert(role(ent, k2.pubKeyHex) === 'keeper' && activePledge(ent, k2.pubKeyHex) === hc(40), 'M: refused step-down changes nothing');
 
         // k3's pledge is not needed (k2's 40 covers 30): k3 may go, and their pledge is released.

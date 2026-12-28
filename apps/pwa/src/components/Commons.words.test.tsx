@@ -41,7 +41,7 @@ describe('the Commons information modal in the pseudo-locale', () => {
         expect(screen.getByRole('heading', { name: xx('Community Commons') })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: xx('Close information modal') })).toBeInTheDocument();
         expect(screen.getByRole('tablist', { name: xx('Commons information tabs') })).toBeInTheDocument();
-        expect(screen.getByText('123.45 Beans')).toBeInTheDocument();
+        expect(screen.getByText('123.45 🫘')).toBeInTheDocument();
         expect(bracketed()).toBeGreaterThan(15);
         expect(bypassing()).toEqual([]);
 
@@ -68,7 +68,7 @@ describe('the Commons information modal in English', () => {
         fireEvent.click(screen.getByRole('tab', { name: '🗳️ Voting' }));
         expect(screen.getByText('1 vote')).toBeInTheDocument();
         // The singular (sweep A9): this line pinned "1 credits".
-        expect(screen.getByText('1 credit')).toBeInTheDocument();
+        expect(screen.getByText('1 voice credit')).toBeInTheDocument();
         expect(screen.getByText('100 voice credits')).toBeInTheDocument();
         expect(screen.getByText(/Voice credits come from your/).textContent).toBe('Voice credits come from your completed trades — the Beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade. The more you trade and contribute, the more voice you earn in shaping community projects.');
     });

@@ -531,7 +531,7 @@ describe('the Commons in the pseudo-locale: every word on it came through t() (w
         expect(host.textContent).toContain(pseudoLocalise('progressive monthly contribution'));
         expect(host.textContent).toContain(pseudoLocalise('{n} voice credits').replace('{n}', '25'));
         expect(host.textContent).toContain('200 × 0% = 0.0 + 300 × 1.0% = 3.0 + 100 × 1.5% = 1.5');
-        expect(host.textContent).toContain(pseudoLocalise('5. At close, passed Decisions execute automatically — the node transfers the approved Beans to the enterprise account.'));
+        expect(host.textContent).toContain(pseudoLocalise('5. At close, passed Decisions execute automatically — your community\'s server transfers the approved Beans to the enterprise account.'));
         expect(bypassing()).toEqual([]);
     });
 

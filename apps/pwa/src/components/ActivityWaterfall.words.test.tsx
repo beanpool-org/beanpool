@@ -41,7 +41,7 @@ describe('community activity in the pseudo-locale', () => {
         await draw(<ActivityWaterfall isFullView isMember />);
         expect(await screen.findByText(xx('Recent Community Life'))).toBeInTheDocument();
         expect(screen.getByText('Bob').closest('p')!.textContent).toBe(xx('{actor} joined the community').replace('{actor}', 'Bob'));
-        expect(screen.getByText('Sam').closest('p')!.textContent).toBe(`${xx('{actor} completed a trade with {target}').replace('{actor}', 'Sam').replace('{target}', 'Bea')}(${beansAmount(12)})`);
+        expect(screen.getByText('Sam').closest('p')!.textContent).toBe(`${xx('{actor} completed a trade with {target}').replace('{actor}', 'Sam').replace('{target}', 'Bea')}(${beansAmount(1200)})`);
         expect(screen.getByRole('img').getAttribute('aria-label')).toBe(xx('{n} out of 5 stars').replace('{n}', '3'));
         expect(bracketed()).toBeGreaterThan(6);
         expect(bypassing(document.body, { others })).toEqual([]);

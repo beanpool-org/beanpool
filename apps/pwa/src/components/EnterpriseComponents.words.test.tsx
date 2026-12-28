@@ -298,7 +298,7 @@ describe('the same components in English', () => {
         expect(screen.getByText('1 live offer · 2 keepers')).toBeInTheDocument();
         expect(screen.getByText('We owe them 2.50 Beans of work')).toBeInTheDocument();
         expect(screen.getByText('2 days left', { exact: false }).textContent).toBe('⏳ 2 days left');
-        expect(screen.getByText('raised of 500 Beans', { exact: false }).textContent).toBe('120 Beans raised of 500 Beans');
+        expect(screen.getByText('raised of 500 Beans', { exact: false }).textContent).toBe('120 raised of 500 Beans');
         expect(screen.getByText('🌱 PROJECT')).toBeInTheDocument();
         expect(screen.getByText('Lat: -28.54900')).toBeInTheDocument();
         expect(screen.getByTestId('enterprise-location-visibility').textContent).toContain('The flock, shed, or garden is often at someone’s house. Use Approximate to round the location to roughly 100 m.');

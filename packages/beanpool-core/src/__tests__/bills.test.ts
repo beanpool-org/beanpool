@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-    BILL_RULES, billLines, billMoneyLine, billNeedsLine, billNetOf, billSentLine, billWhatForOf, isBillAmount, type BillBalanceRead,
+    BILL_RULES, billLines, billMoneyLine, billNeedsLine, billNetOf, billPaySheet, billSentLine, billWhatForOf, isBillAmount, type BillBalanceRead,
 } from '../bills';
 import { needsYouCounts } from '../needs-you';
 import { feeOf } from '../hundredths';
@@ -98,6 +98,18 @@ describe('the bell: a stranger\'s bill is listed and not counted', () => {
     it('no line for the sender, or for a bill no longer waiting', () => {
         expect(billNeedsLine({ ...bill, role: 'sent', known: true })).toBeNull();
         for (const state of ['paid', 'declined', 'withdrawn', 'expired'] as const) expect(billNeedsLine({ ...bill, state, known: true })).toBeNull();
+    });
+});
+
+describe("Block on a stranger's bill says what the moderators see of it", () => {
+    const view = {
+        id: 'b1', role: 'to-pay' as const, state: 'sent' as const, billerPublicKey: 'rob', billerName: 'Zed', payerPublicKey: 'me', payerName: 'Me',
+        whatFor: 'Bike repair', amount_c: c(300), sentAt: '2026-12-01T00:00:00.000Z', expiresAt: '2026-12-31T00:00:00.000Z',
+    };
+    const sheet = (known: boolean) => billPaySheet({ ...view, known } as never, 'me', null, Date.parse('2026-12-02T00:00:00.000Z'), () => '31 Dec')!;
+    it('beside Block, and nowhere Block is not offered', () => {
+        expect(sheet(false).blockNote).toBe('Your moderators see how many members have blocked Zed, not who.');
+        expect([sheet(true).block, sheet(true).blockNote]).toEqual([null, null]);
     });
 });
 

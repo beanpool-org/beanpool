@@ -2098,7 +2098,10 @@ export async function getConversations(myPubkey: string) {
                 defaultText: row.lastMessage
             });
         }
-        if (lastIsDmNotice) displayMsg = `${dmQuoteLabel('notice')}: ${displayMsg}`;
+        // A cancelled deal's line and a ruling were drawn above from their data, already in the member's language, so
+        // chat-line-words.ts cannot know them by their English: their label is put in that language here.
+        const drawnInLanguage = row.lastNonce === '00000' && (row.lastSysType === 'ESCROW_CANCELLED' || row.lastSysType === 'ESCROW_DISPUTE_RESOLVED');
+        if (lastIsDmNotice) displayMsg = drawnInLanguage ? t('Notice: {text}', { text: displayMsg }) : `${dmQuoteLabel('notice')}: ${displayMsg}`;
 
         const isPayer = row.txBuyerPubkey === myPubkey;
         const isPayee = row.txSellerPubkey === myPubkey;

@@ -382,6 +382,8 @@ describe('a request waiting for this member, on the phone', () => {
         });
         await open();
         await tap('Report');
+        // It blocks them too, so it says what the moderators see of a block.
+        expect(host.querySelector('[data-modal]')!.textContent).toContain('Your moderators see how many members have blocked Kofi, not who.');
         const reasonChip = Array.from(host.querySelectorAll<HTMLElement>('[data-modal] button')).find((b) => b.textContent === 'Spam or scam');
         await act(async () => { reasonChip!.click(); });
         await tap('Submit report');
@@ -969,6 +971,18 @@ describe('a chat in place opens nothing of the community in use: no listing, pro
             inPlace: 'named', inPlaceGoes: ['push', { pathname: '/chat/key-code', params: { id: 'dm1', community: RIVER } }],
         },
     ];
+
+    it.each([['the name at the top', false], ['View profile in the menu', true]] as const)('%s, of a person this phone holds no name for: their profile is given no name, never the words the header shows', async (_door, menu) => {
+        params.now = { id: 'dm1' };
+        standIn({ getConversation: { ...KOFI_THERE, name: '' }, getMessages: [], markConversationRead: true, syncSingleConversation: true, getDealsBetween: [] });
+        await open();
+        expect(host.textContent).toContain('A member or an enterprise');
+        if (menu) await openMenu();
+        const target = menu ? buttonReading('View profile')() : buttonHolding('End-to-end encrypted')();
+        await act(async () => { target!.click(); });
+        await settle();
+        expect(went).toEqual([['push', { pathname: '/public-profile', params: { publicKey: 'kofi-key', callsign: '' } }]]);
+    });
 
     for (const row of ROWS) it(`${row.name}: in an ordinary chat it is offered, and leads to the community in use`, async () => {
         await openChat(false, row.over);

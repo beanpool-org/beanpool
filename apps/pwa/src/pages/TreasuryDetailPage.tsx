@@ -36,7 +36,7 @@ import {
     isAmbiguousAmount, parseAmount, type PriceUnit, type WordKey, BANNER_PICTURE, releaseAsksHours,
     carryTotalToEach, perItemCreateFields, perItemLines, priceUnitsOffered, upperCase, type PerItemField, enterpriseSendOffered,
     HOLD_CLOCK_SLACK_MS, HOLD_WORDS, sweepInLedger, transferInRows, windingUpLine,
-    canRemoveMessage, enterpriseLineFacts, enterpriseRowName,
+    canRemoveMessage, enterpriseLineFacts, enterpriseRowName, DEAL_WORDS,
 } from '@beanpool/core';
 import { usePictureCrop } from '../components/PictureCropDialog';
 import { ReportModal } from '../components/ReportModal';
@@ -1052,7 +1052,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
             finalHours = parsed;
         } else {
             const amount = credits != null ? formatHundredths(credits) : '';
-            const confirmed = window.confirm(postTitle
+            // A free deal holds nothing: it is marked done, in core's words for one.
+            const confirmed = window.confirm(credits === 0 ? t(DEAL_WORDS.markDoneAsk) : postTitle
                 ? t('Release payment of {amount} 🫘 for "{title}"? This action cannot be reversed.', { amount, title: postTitle })
                 : t('Release payment of {amount} 🫘 for "deal"? This action cannot be reversed.', { amount }));
             if (!confirmed) return;
@@ -1061,7 +1062,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
             setActionState({ id: txId, type: 'complete' });
             setActionFeedback(null);
             await treasuryComplete(pubkey, txId, finalHours);
-            setActionFeedback({ type: 'success', message: t('Payment released! Worker has been paid.') });
+            // A free deal paid nobody.
+            setActionFeedback({ type: 'success', message: credits === 0 ? t(DEAL_WORDS.free) : t('Payment released! Worker has been paid.') });
             await load(true);
         } catch (e: any) {
             setActionFeedback({ type: 'error', message: e.message || t('Failed to release payment.') });
@@ -1715,7 +1717,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                         onClick={() => handleCompleteDeal(d.id, d.post_title, d.amount_c, d.price_type, d.hours)}
                                                                         className="w-full min-h-[44px] py-2.5 px-4 rounded-lg bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on font-extrabold text-xs shadow-sm transition-all disabled:opacity-50 flex items-center justify-center"
                                                                     >
-                                                                        {actionState?.id === d.id && actionState?.type === 'complete' ? t('Releasing…') : t('Release Payment ({amount} 🫘)', { amount: formatHundredths(d.amount_c) })}
+                                                                        {actionState?.id === d.id && actionState?.type === 'complete' ? t('Releasing…') : d.amount_c === 0 ? t(DEAL_WORDS.markDone) : t('Release Payment ({amount} 🫘)', { amount: formatHundredths(d.amount_c) })}
                                                                     </button>
                                                                 )}
                                                             </div>

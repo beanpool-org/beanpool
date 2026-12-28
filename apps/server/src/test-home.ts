@@ -480,6 +480,8 @@ async function main(): Promise<void> {
             `the vote line says when, in hours, and carries closesAt for the app to word (${voteLine?.label})`);
         const msgLine = c.needs?.items?.find((i: any) => i.kind === 'message');
         assert(msgLine?.label === 'Unread message from HomeBob' && msgLine?.target?.conversationId === dm?.id, `unread from Bob (${msgLine?.label})`);
+        assert(msgLine?.name === 'HomeBob' && msgLine?.lines === 1 && msgLine?.count === 1,
+            `with the facts an app words it from in the member's language (${JSON.stringify(msgLine)})`);
         assert(c.deals?.open === 1 && c.deals?.waitingOnMe?.txId === 'tx-home-alice', `deals: one open, waiting on her (${JSON.stringify(c.deals)})`);
         const titles = (c.market?.items ?? []).map((i: any) => i.title);
         assert(titles.length === 4 && titles[0] === 'HomeSentinel seedlings' && c.market.items.every((i: any) => Number.isSafeInteger(i.price_c) && typeof i.photoUrl === 'string'),

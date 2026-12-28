@@ -515,6 +515,7 @@ describe('dates and numbers from tables', () => {
                     expect([...at, formatDate(d, 'day-month', opts)], RECHECK).toEqual([...at, intl({ day: 'numeric', month: width })]);
                     expect([...at, formatDate(d, 'day-month-year', opts)], RECHECK).toEqual([...at, intl({ day: 'numeric', month: width, year: 'numeric' })]);
                     expect([...at, formatDate(d, 'weekday-day-month', opts)], RECHECK).toEqual([...at, intl({ weekday: width, day: 'numeric', month: width })]);
+                    expect([...at, formatDate(d, 'weekday-day-month-year', opts)], RECHECK).toEqual([...at, intl({ weekday: width, day: 'numeric', month: width, year: 'numeric' })]);
                     expect([...at, formatDate(d, 'month-year', opts)], RECHECK).toEqual([...at, intl({ month: width, year: 'numeric' })]);
                     expect([...at, formatDate(d, 'weekday', opts)], RECHECK).toEqual([...at, intl({ weekday: width })]);
                 }

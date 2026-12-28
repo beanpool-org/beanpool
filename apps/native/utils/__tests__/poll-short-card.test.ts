@@ -96,3 +96,12 @@ describe('the informal poll\'s 🏘️ line is never inside another button', () 
         }
     });
 });
+
+describe("the author's name their profile is opened with", () => {
+    it.each([['a name', { author_callsign: 'Ann' }, 'Ann'], ['none held', { author_callsign: null }, '']])('%s', async (_name, extra, passed) => {
+        const onOpenProfile = vi.fn();
+        await act(async () => { root.render(createElement(PollCard, { post: poll(extra), currentPubkey: ME, onOpenProfile }) as any); });
+        await act(async () => { (container.querySelector('[data-testid="poll-author"]') as HTMLElement).click(); });
+        expect(onOpenProfile).toHaveBeenCalledWith({ publicKey: 'a'.repeat(64), callsign: passed });
+    });
+});

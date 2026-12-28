@@ -248,7 +248,7 @@ export function wordn<A extends string, B extends string>(one: A & Sentence<A>, 
 
 // ── Dates and numbers ──────────────────────────────────────────────────────────────────────────────────────────
 
-export type DatePattern = 'day-month' | 'day-month-year' | 'weekday-day-month' | 'month-year' | 'weekday' | 'time';
+export type DatePattern = 'day-month' | 'day-month-year' | 'weekday-day-month' | 'weekday-day-month-year' | 'month-year' | 'weekday' | 'time';
 /** The patterns a language writes in its own word order. */
 export type WrittenDatePattern = Exclude<DatePattern, 'weekday' | 'time'>;
 
@@ -291,7 +291,7 @@ export interface DateWords {
 }
 
 const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const EN_DATE_PATTERNS = { 'day-month': '{d} {M}', 'day-month-year': '{d} {M} {y}', 'weekday-day-month': '{W} {d} {M}', 'month-year': '{M} {y}' } as const;
+const EN_DATE_PATTERNS = { 'day-month': '{d} {M}', 'day-month-year': '{d} {M} {y}', 'weekday-day-month': '{W} {d} {M}', 'weekday-day-month-year': '{W} {d} {M} {y}', 'month-year': '{M} {y}' } as const;
 
 /** English as the apps have always printed it ("3 Oct", "Sat 3 Oct", "9:05"); every other language from CLDR. */
 const EN_DATE_WORDS: DateWords = Object.freeze({
@@ -389,7 +389,7 @@ function dateIn(lang: UiLang, d: Date, pattern: DatePattern, opts: DateOptions):
     const days = pattern === 'weekday'
         ? (width === 'long' ? w.daysLongStandalone ?? w.daysLong : w.daysShortStandalone ?? w.daysShort)
         : (width === 'long' ? w.daysLong : w.daysShort);
-    const months = (pattern === 'day-month-year' ? w.monthsWithYear?.[width] : pattern === 'month-year' ? w.monthsInMonthYear?.[width] : undefined)
+    const months = (pattern === 'day-month-year' || pattern === 'weekday-day-month-year' ? w.monthsWithYear?.[width] : pattern === 'month-year' ? w.monthsInMonthYear?.[width] : undefined)
         ?? (width === 'long' ? w.monthsLong : w.monthsShort);
     const tokens: Record<string, string> = {
         d: String(utc ? d.getUTCDate() : d.getDate()),

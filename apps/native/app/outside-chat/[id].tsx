@@ -21,6 +21,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import {
+    blockCountLine,
     ACROSS_FIRST_LINE_NOTE, OUTSIDE_LINE_TEXT_MAX, OUTSIDE_REACTIONS, OUTSIDE_WRITES_STAY_THERE, acrossFirstLineNoteUnder, outsideLineActions, outsideLineShown, outsideLineWords, t,
     type OutsideChange, type OutsideChangeKind,
 } from '@beanpool/core';
@@ -190,7 +191,10 @@ export default function OutsideChatScreen() {
     const block = () => {
         if (!chat) return;
         // The name in the message: a card's name or a community's address can be longer than a title's two lines.
-        Alert.alert(t('Block this user?'), twoParagraphs(chat.peerName ?? chat.peerHome, t("They won't be told. Nothing more from them will reach you.")), [
+        const what = twoParagraphs(chat.peerName ?? chat.peerHome, t("They won't be told. Nothing more from them will reach you."));
+        // Then what my moderators see of a block, the Block sheet's line (core member-report.ts).
+        const counted = blockCountLine(chat.peerName);
+        Alert.alert(t('Block this user?'), counted ? twoParagraphs(what, counted) : what, [
             { text: t('Cancel'), style: 'cancel' },
             {
                 text: t('Block'), style: 'destructive', onPress: async () => {
@@ -459,7 +463,7 @@ export default function OutsideChatScreen() {
                     </View>
                 ) : null}
             </KeyboardAvoidingView>
-            <ReportMessageSheet isOpen={!!reporting} photo={false} blocks onSubmit={submitReport} onClose={() => setReporting(null)} />
+            <ReportMessageSheet isOpen={!!reporting} photo={false} blocks blocksName={chat?.peerName} onSubmit={submitReport} onClose={() => setReporting(null)} />
         </SafeAreaView>
     );
 }

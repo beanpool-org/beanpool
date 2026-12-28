@@ -294,6 +294,7 @@ export function BillSheet({ bill, me, onDone, onRefused, onClose, onMessage, onO
                 {s.report && <button type="button" data-testid="bill-report" className={QUIET} disabled={busy} onClick={() => setReporting(true)}>{s.report}</button>}
                 <button type="button" data-testid="bill-close" className={QUIET} disabled={busy} onClick={onClose}>{billLines.close()}</button>
             </div>
+            {s.blockNote && <p data-testid="bill-block-note" className="text-xs text-nature-600 dark:text-nature-300 break-words">{s.blockNote}</p>}
             {s.report && (
                 <ReportModal isOpen={reporting} onClose={() => setReporting(false)} reporterPubkey={me} targetPubkey={bill.billerPublicKey}
                     targetName={bill.billerName} onReported={() => onDone('')}

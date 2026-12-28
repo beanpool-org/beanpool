@@ -11,6 +11,7 @@
  */
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import {
+    blockCountLine,
     ACROSS_FIRST_LINE_NOTE, OUTSIDE_LINE_TEXT_MAX, OUTSIDE_WRITES_STAY_THERE, acrossFirstLineNoteUnder, outsideLineActions, outsideLineShown, rowTime, t,
     type MessageActions, type OutsideChange, type OutsideChangeKind,
 } from '@beanpool/core';
@@ -411,7 +412,7 @@ export function OutsideChatThread({ chatId, onBack, onAccepted }: { chatId: stri
                     <ChatConfirmDialog
                         isOpen={blocking}
                         title={blockAsk[0]}
-                        message={blockAsk.slice(1).join('\n\n')}
+                        message={[...blockAsk.slice(1), blockCountLine(chat.peerName)].filter(Boolean).join('\n\n')}
                         cancelLabel={t('Cancel')}
                         confirmLabel={t('Block')}
                         destructive
@@ -437,7 +438,7 @@ export function OutsideChatThread({ chatId, onBack, onAccepted }: { chatId: stri
                             targetPubkey={chat.peerKey}
                             targetName=""
                             title={t('Report this message')}
-                            note={t("This community's moderators will see this one message and who sent it. Nothing else in this chat is shared with them. Reporting a request blocks its sender too.")}
+                            note={[t("This community's moderators will see this one message and who sent it. Nothing else in this chat is shared with them. Reporting a request blocks its sender too."), blockCountLine(chat.peerName)].filter(Boolean).join(' ')}
                             onSubmitReason={(reason) => submitReport(reporting, reason)}
                         />
                     )}

@@ -1037,6 +1037,9 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
     const inFront = useScreenShowing();
     const notify = useNotifyLine(identity?.publicKey, inFront);
     const namedFor = convRow && peerPubkey ? peerName : null;
+    // The name their profile is opened with: one this phone holds, or none. Never the header's words for none, which the
+    // profile would keep as their name.
+    const peerKnownName: string = convRow?.name?.trim() || convRow?.otherCallsign?.trim() || '';
     const momentRef = useRef<NotifyLineOffer | null>(null);
     /** Whole days the oldest unread line waited when this screen first read the thread (core notifyWaitedDays); undefined: not read yet. */
     const waitedRef = useRef<number | null | undefined>(undefined);
@@ -1947,7 +1950,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
             hidden: !peerPubkey || !!at,
             onPress: () => {
                 setMenuOpen(false);
-                if (peerPubkey) router.push({ pathname: '/public-profile', params: { publicKey: peerPubkey, callsign: peerName } });
+                if (peerPubkey) router.push({ pathname: '/public-profile', params: { publicKey: peerPubkey, callsign: peerKnownName } });
             },
         },
         {
@@ -1975,7 +1978,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                         if (peerPubkey && !at) {
                             router.push({
                                 pathname: '/public-profile',
-                                params: { publicKey: peerPubkey, callsign: peerName }
+                                params: { publicKey: peerPubkey, callsign: peerKnownName }
                             });
                         }
                     }}
@@ -2440,6 +2443,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                 isOpen={!!reportingLine}
                 photo={false}
                 blocks={!!reportingLine?.blocks}
+                blocksName={peerKnownName}
                 onSubmit={submitLineReport}
                 onClose={() => setReportingLine(null)}
             />

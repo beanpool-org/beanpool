@@ -27,7 +27,7 @@ import {
     stepDownConfirmText, removeKeeperConfirmText, applicantBackingText, successionTallyText,
     successionDeadlineText, myChoice, successionHeading, successionExplainer, type KeeperChangeLite,
 } from '../utils/keeper-governance';
-import { canRemoveMessage, formatDate, formatHundredths, formatNumber, inCapitalsOf, isHundredths, keeperWords, t, tn, isSampleId, parseAmount, parseHundredths, amountRefusalWords, isAmbiguousAmount, ANY_DECIMALS, releaseAsksHours, heldForLine } from '@beanpool/core';
+import { canRemoveMessage, formatDate, formatHundredths, formatNumber, inCapitalsOf, isHundredths, keeperWords, t, tn, isSampleId, parseAmount, parseHundredths, amountRefusalWords, isAmbiguousAmount, ANY_DECIMALS, releaseAsksHours, heldForLine, DEAL_WORDS } from '@beanpool/core';
 import { loadIdentity } from '../utils/identity';
 import { MemberAvatar } from '../components/MemberAvatar';
 import { EnterpriseDecisions } from '../components/EnterpriseDecisions';
@@ -655,6 +655,12 @@ export default function TreasuryManageScreen() {
         );
     };
 
+    /** What a release that went through says: a free deal paid nobody, so it says that it was free. */
+    const sayReleased = (d: { amount_c?: number }) => {
+        if (d.amount_c === 0) Alert.alert(t('Done'), t(DEAL_WORDS.free));
+        else Alert.alert(t('Payment Released ✅'), t('The beans have been paid to the member.'));
+    };
+
     const handleCompleteDeal = (d: any) => {
         if (!treasuryKey) return;
         // Quantity prompt only for a deal whose unit takes a quantity (core releaseAsksHours -> priceUnitTakesQuantity): a deal on an Offer priced for
@@ -665,21 +671,23 @@ export default function TreasuryManageScreen() {
             setHourlyDealPrompt(d);
             return;
         }
+        // A free deal holds nothing: it is marked done, in core's words for one.
+        const free = d.amount_c === 0;
         Alert.alert(
-            t('Release Payment?'),
-            d.peer_callsign
+            free ? t(DEAL_WORDS.markDone) : t('Release Payment?'),
+            free ? t(DEAL_WORDS.markDoneAsk) : d.peer_callsign
                 // The deal's amount_c, whole hundredths (routes/treasury.ts activeDeals).
                 ? t('Are you sure you want to release {amount} 🫘 to {name}? This cannot be undone.', { amount: formatHundredths(d.amount_c), name: d.peer_callsign })
                 : t('Are you sure you want to release {amount} 🫘 to the member? This cannot be undone.', { amount: formatHundredths(d.amount_c) }),
             [
                 { text: t('Cancel'), style: 'cancel' },
                 {
-                    text: t('Release Payment'),
+                    text: free ? t(DEAL_WORDS.markDone) : t('Release Payment'),
                     onPress: async () => {
                         setActionState({ id: d.id, type: 'complete' });
                         try {
                             await treasuryComplete(treasuryKey, d.id);
-                            Alert.alert(t('Payment Released ✅'), t('The beans have been paid to the member.'));
+                            sayReleased(d);
                             load();
                         } catch (e: any) {
                             Alert.alert(t('Release Failed'), e.message ? signedRequestWords(e.message) : t('Could not release payment.'));
@@ -1094,7 +1102,7 @@ export default function TreasuryManageScreen() {
                                                         {actionState?.id === d.id && actionState?.type === 'complete' ? (
                                                             <ActivityIndicator size="small" color={colors.text.inverse} />
                                                         ) : (
-                                                            <Text style={[styles.opBtnText, { flexShrink: 1, textAlign: 'center' }]}>{t('Release Payment ({amount} 🫘)', { amount: formatHundredths(d.amount_c) })}</Text>
+                                                            <Text style={[styles.opBtnText, { flexShrink: 1, textAlign: 'center' }]}>{d.amount_c === 0 ? t(DEAL_WORDS.markDone) : t('Release Payment ({amount} 🫘)', { amount: formatHundredths(d.amount_c) })}</Text>
                                                         )}
                                                     </Pressable>
                                                 )}
@@ -1371,7 +1379,7 @@ export default function TreasuryManageScreen() {
                                         setActionState({ id: deal.id, type: 'complete' });
                                         try {
                                             await treasuryComplete(treasuryKey, deal.id, parsed);
-                                            Alert.alert(t('Payment Released ✅'), t('The beans have been paid to the member.'));
+                                            sayReleased(deal);
                                             load();
                                         } catch (e: any) {
                                             Alert.alert(t('Release Failed'), e.message ? signedRequestWords(e.message) : t('Could not release payment.'));
@@ -1380,7 +1388,7 @@ export default function TreasuryManageScreen() {
                                         }
                                     }}
                                 >
-                                    <Text style={{ color: colors.text.inverse, fontWeight: '800', textAlign: 'center' }}>{t('Release Payment')}</Text>
+                                    <Text style={{ color: colors.text.inverse, fontWeight: '800', textAlign: 'center' }}>{hourlyDealPrompt.amount_c === 0 ? t(DEAL_WORDS.markDone) : t('Release Payment')}</Text>
                                 </Pressable>
                             </View>
                         </View>

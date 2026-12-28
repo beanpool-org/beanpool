@@ -82,6 +82,8 @@ vi.mock('react-native-safe-area-context', () => ({
 vi.mock('@expo/vector-icons', () => ({ MaterialCommunityIcons: ({ name }: { name: string }) => createElement('i', { 'data-icon': name }) }));
 
 const communityRow = vi.hoisted(() => ({ value: null as null | Record<string, unknown> }));
+/** What the node's trust answer says about who the key is, and what the community says it does. */
+const answer = vi.hoisted(() => ({ trust: {} as Record<string, unknown>, features: { beans: true } as Record<string, boolean> }));
 vi.mock('../db', () => ({
     getMemberProfile: vi.fn(async () => (communityRow.value ? { ...communityRow.value } : null)),
     getMemberRatings: vi.fn(async () => ({ average: 5, count: 1, asProvider: { average: 5 }, asReceiver: { average: 5 }, ratings: [] })),
@@ -101,6 +103,7 @@ vi.mock('../db', () => ({
         mutualCount: 0,
         mutualConnections: [],
         vouchedInBy: null,
+        ...answer.trust,
     })),
     updateMemberProfile: vi.fn(async () => {}),
     pushWaitingArchetype: vi.fn(async () => true),
@@ -111,7 +114,7 @@ vi.mock('../blocklist', () => ({
 }));
 vi.mock('../channels', () => ({ fetchPublicChannels: vi.fn(async () => []) }));
 vi.mock('../crypto', () => ({ buildSignedHeaders: vi.fn(async () => ({})) }));
-vi.mock('../use-node-profile', () => ({ useNodeProfile: () => ({ profile: 'local', checkedAt: new Date().toISOString(), features: { beans: true } }) }));
+vi.mock('../use-node-profile', () => ({ useNodeProfile: () => ({ profile: 'local', checkedAt: new Date().toISOString(), features: answer.features }) }));
 vi.mock('../use-reader-features', () => ({ useShowcaseMode: () => 'off' }));
 vi.mock('../reads-own', () => ({ readsOwn: vi.fn(async () => true) }));
 vi.mock('../members-lookup', () => ({ cardNeedsFetch: () => false, fetchCardByKey: vi.fn(async () => null) }));
@@ -194,6 +197,9 @@ beforeEach(() => {
     node.history = [];
     node.posts = [];
     node.postResult = null;
+    answer.trust = {};
+    answer.features = { beans: true };
+    nav.router.push.mockClear();
     alerts.alert.mockClear();
 });
 
@@ -367,5 +373,77 @@ describe('Native Public Profile Vouch (§9)', () => {
         expect(card?.textContent).toContain('Raise to');
         expect(chipIds()).toEqual(['100']);
         expect(host?.querySelector('[data-testid="profile-vouch-refusal"]')?.textContent).toContain('You’ve already vouched for @sam.');
+    });
+});
+
+/**
+ * Opened through a door with no name to pass, on a phone holding no card for the member. The vouch words are a credit
+ * action: they name the person where anything does, and have a form without a name where nothing does.
+ */
+describe('Native Public Profile Vouch: who it names when the phone holds no card', () => {
+    const CASES = [
+        { title: "the node's trust answer names them", trustName: 'sam', onDemand: false, named: 'sam' },
+        { title: "the node's trust answer names them, where members are read by key", trustName: 'sam', onDemand: true, named: 'sam' },
+        { title: 'nothing names them', trustName: undefined, onDemand: false, named: null },
+        { title: 'nothing names them, where members are read by key', trustName: undefined, onDemand: true, named: null },
+    ];
+    const openNameless = (trustName: string | undefined, onDemand: boolean) => {
+        nav.params = { publicKey: TARGET_KEY, callsign: '' };
+        communityRow.value = null;
+        answer.trust = { publicKey: TARGET_KEY, voucherButton: { state: 'add' }, ...(trustName ? { callsign: trustName } : {}) };
+        answer.features = { beans: true, membersOnDemand: onDemand };
+    };
+    const card = () => host?.querySelector('[data-testid="profile-vouch"]');
+    const submit = () => host?.querySelector('[data-testid="profile-vouch-submit"]') as HTMLButtonElement;
+    const press = async (testid: string) => {
+        await act(async () => { (host?.querySelector(`[data-testid="${testid}"]`) as HTMLButtonElement).click(); });
+        await settle();
+    };
+    /** An "@" with no name after it, or with the words for no name. */
+    const BLANK_NAME = /@(?![A-Za-z])|@A member/;
+
+    for (const c of CASES) {
+        it(`${c.title}: the button, the success line and the names-list button`, async () => {
+            openNameless(c.trustName, c.onDemand);
+            await render();
+            expect(submit().textContent).toBe(c.named ? `Vouch for @${c.named}` : 'Vouch for them');
+            expect(card()?.textContent).not.toMatch(BLANK_NAME);
+            // Said once: with no name there is no heading above the choices' own "Vouch for them".
+            if (!c.named) expect(card()!.textContent!.split('Vouch for them')).toHaveLength(3);
+
+            await press('invite-vouch-25');
+            await press('profile-vouch-submit');
+            expect(host?.querySelector('[data-testid="profile-vouch-success"]')?.textContent)
+                .toBe(c.named ? `Vouched 25 Beans for @${c.named}.` : 'You vouched 25');
+            expect(host?.textContent).not.toMatch(BLANK_NAME);
+
+            await press('profile-voucher-button');
+            expect(nav.router.push).toHaveBeenLastCalledWith({ pathname: '/names-list', params: { act: 'add', forMember: TARGET_KEY, forCallsign: c.named ?? '' } });
+        });
+
+        it(`${c.title}: a raise`, async () => {
+            openNameless(c.trustName, c.onDemand);
+            node.history = [{
+                kind: 'hold', amount_c: -2500, actor: VIEWER_KEY, actorCallsign: 'Viewer', at: '2026-11-01T00:00:00.000Z', for: 'profile',
+                person: { memberPubkey: TARGET_KEY },
+            }];
+            await render();
+            expect(submit().textContent).toBe(c.named ? `Raise vouch for @${c.named}` : 'Vouch for them');
+            expect(card()?.textContent).toContain(c.named ? `You already vouched 25 Beans for @${c.named}.` : 'You vouched 25');
+            expect(card()?.textContent).not.toMatch(BLANK_NAME);
+
+            await press('invite-vouch-75');
+            await press('profile-vouch-submit');
+            expect(host?.querySelector('[data-testid="profile-vouch-success"]')?.textContent)
+                .toBe(c.named ? `Raised vouch for @${c.named} to 75 Beans.` : 'You vouched 75');
+            expect(host?.textContent).not.toMatch(BLANK_NAME);
+        });
+    }
+
+    it('an answer held for another key names nobody here', async () => {
+        openNameless('sam', false);
+        answer.trust = { ...answer.trust, publicKey: 'd'.repeat(64) };
+        await render();
+        expect(submit().textContent).toBe('Vouch for them');
     });
 });

@@ -256,6 +256,11 @@ import { KEYBOARD_DISMISS_TIMEOUT_MS } from '../keyboard-dismiss';
 const NODE = 'https://mullum.example';
 const DAY = 24 * 3600_000;
 const iso = (ms: number) => new Date(ms).toISOString();
+/**
+ * The clock every test here runs at: noon today. "3 days left" counts calendar days from now, so fixtures made just
+ * before midnight and drawn just after it were a day short.
+ */
+const NOW = new Date().setHours(12, 0, 0, 0);
 
 const GROUPS = [
     { id: 'g1', name: 'Garden Crew', description: 'We grow food on the corner lot', category: 'working_group', joinPolicy: 'request_to_join', memberCount: 4 },
@@ -265,9 +270,9 @@ const GROUPS = [
 ];
 const TREASURIES = [
     // Every figure whole hundredths of a Bean, as the node's /api/treasuries rows send them (`*_c`).
-    { publicKey: 'p'.repeat(64), name: 'New hall roof', purpose: 'A dry roof for the hall', balance_c: 4000, liveOffers: 0, goalAmount_c: 30000, currentAmount_c: 4000, lifecycle: 'bounded', status: 'active', paused: false, keepers: [{ memberPubkey: 'x' }], deadlineAt: iso(Date.now() + 10 * DAY) },
+    { publicKey: 'p'.repeat(64), name: 'New hall roof', purpose: 'A dry roof for the hall', balance_c: 4000, liveOffers: 0, goalAmount_c: 30000, currentAmount_c: 4000, lifecycle: 'bounded', status: 'active', paused: false, keepers: [{ memberPubkey: 'x' }], deadlineAt: iso(NOW + 10 * DAY) },
     { publicKey: 'e'.repeat(64), name: 'Egg flock', purpose: '', balance_c: -1250, liveOffers: 3, goalAmount_c: null, currentAmount_c: null, lifecycle: 'ongoing', status: 'active', paused: true, keepers: [{ memberPubkey: 'x' }, { memberPubkey: 'y' }], deadlineAt: null },
-    { publicKey: 'w'.repeat(64), name: 'Old mill', purpose: 'Flour', balance_c: 0, liveOffers: 1, goalAmount_c: 5000, currentAmount_c: 1000, lifecycle: 'bounded', status: 'active', paused: false, keepers: [], deadlineAt: iso(Date.now() - 2 * DAY) },
+    { publicKey: 'w'.repeat(64), name: 'Old mill', purpose: 'Flour', balance_c: 0, liveOffers: 1, goalAmount_c: 5000, currentAmount_c: 1000, lifecycle: 'bounded', status: 'active', paused: false, keepers: [], deadlineAt: iso(NOW - 2 * DAY) },
 ];
 const tally = (over: Record<string, unknown> = {}) => ({
     totalVoters: 4, quorumRequired: 6, quorumMet: false, supportRatio: 0.75, thresholdRequired: 0.5, yesWeight: 3, noWeight: 1, passed: false,
@@ -275,18 +280,18 @@ const tally = (over: Record<string, unknown> = {}) => ({
 });
 const decision = (id: string, over: Record<string, unknown>) => ({
     id, authorPubkey: 'o'.repeat(64), title: `Title ${id}`, description: `Why ${id}`, touches: 'member', effect: 'suspend_member', subject: 'd'.repeat(64),
-    params: {}, status: 'open', franchise: '1m1v', opensAt: iso(Date.now() - DAY), closesAt: iso(Date.now() + 3 * DAY), tally: tally(), myVote: null, ...over,
+    params: {}, status: 'open', franchise: '1m1v', opensAt: iso(NOW - DAY), closesAt: iso(NOW + 3 * DAY), tally: tally(), myVote: null, ...over,
 });
 const OPEN = [
     // The member's own: one open Decision each, so a second is refused.
     // A removal's figures are whole hundredths, as the node writes them (decisions-engine.ts removalBalanceParams).
     decision('11111111', { authorPubkey: KEY, effect: 'remove_member', params: { memberName: 'Dave', debt_c: -2000, commonsPool_c: 50000 } }),
     // A member's proposal carrying a pause vote's mark is no pause's vote (removal by vote S2): it gets no pause box.
-    decision('22222222', { effect: 'remove_member', params: { memberName: 'Mia', rule: 2 }, closesAt: iso(Date.now() + 30 * 60_000) }),
-    decision('33333333', { effect: 'remove_member', params: { memberName: 'Kofi', balance_c: 1500 }, closesAt: iso(Date.now() + 5 * 3600_000) }),
-    decision('44444444', { touches: 'pool', effect: 'grant_enterprise', franchise: 'quadratic_trade', myVote: { support: false, voteCount: 3, creditsUsed: 9, updatedAt: iso(Date.now()) }, tally: tally({ quorumMet: true, quorumRequired: 3, electorate: 2 }) }),
-    decision('55555555', { effect: 'keep_suspension', params: { memberName: 'Ana', suspendedAt: iso(new Date(2026, 9, 3, 12).getTime()) }, myVote: { support: true, voteCount: 1, creditsUsed: 1, updatedAt: iso(Date.now()) } }),
-    decision('66666666', { effect: 'reach_the_moon', touches: 'sky', closesAt: iso(Date.now() - 1000) }),
+    decision('22222222', { effect: 'remove_member', params: { memberName: 'Mia', rule: 2 }, closesAt: iso(NOW + 30 * 60_000) }),
+    decision('33333333', { effect: 'remove_member', params: { memberName: 'Kofi', balance_c: 1500 }, closesAt: iso(NOW + 5 * 3600_000) }),
+    decision('44444444', { touches: 'pool', effect: 'grant_enterprise', franchise: 'quadratic_trade', myVote: { support: false, voteCount: 3, creditsUsed: 9, updatedAt: iso(NOW) }, tally: tally({ quorumMet: true, quorumRequired: 3, electorate: 2 }) }),
+    decision('55555555', { effect: 'keep_suspension', params: { memberName: 'Ana', suspendedAt: iso(new Date(2026, 9, 3, 12).getTime()) }, myVote: { support: true, voteCount: 1, creditsUsed: 1, updatedAt: iso(NOW) } }),
+    decision('66666666', { effect: 'reach_the_moon', touches: 'sky', closesAt: iso(NOW - 1000) }),
     // A pause's own vote (removal by vote S2), and one on an admin, whom no vote removes.
     decision('18181818', { authorPubkey: 'SYSTEM', effect: 'remove_member', params: { memberName: 'Ola', rule: 2, pausedAt: iso(new Date(2026, 9, 22, 12).getTime()), reason: 'Threats at the market' } }),
     decision('19191919', { authorPubkey: 'SYSTEM', effect: 'remove_member', params: { memberName: 'Abe', rule: 2, serverRole: 'admin', pausedAt: iso(new Date(2026, 9, 22, 12).getTime()) } }),
@@ -297,12 +302,12 @@ const OPEN = [
     decision('21212121', { authorPubkey: 'SYSTEM', effect: 'remove_member', params: { memberName: 'Uma', rule: 2, pausedAt: iso(new Date(2026, 9, 22, 12).getTime()) },
         proposer: { kind: 'admin', name: 'Ada' }, subjectReply: 'I refunded the deposit the same day.' }),
     decision('23232323', { authorPubkey: 'SYSTEM', effect: 'remove_member', params: { memberName: 'Ivy', rule: 2, pausedAt: iso(new Date(2026, 9, 22, 12).getTime()) },
-        proposer: { kind: 'password', name: null }, caseHiddenAt: iso(Date.now() - DAY), caseHiddenReason: 'Two witnesses showed it false',
+        proposer: { kind: 'password', name: null }, caseHiddenAt: iso(NOW - DAY), caseHiddenReason: 'Two witnesses showed it false',
         description: 'An admin hid the case for this vote, as one shown to be false. Their reason: Two witnesses showed it false' }),
     decision('24242424', { effect: 'remove_member', params: { memberName: 'Lou' }, proposer: { kind: 'member', name: 'Tia' } }),
     // A reply an admin took down (the deciding review of #2585): their reason in its place.
     decision('25252525', { authorPubkey: 'SYSTEM', effect: 'remove_member', params: { memberName: 'Rex', rule: 2, pausedAt: iso(new Date(2026, 9, 22, 12).getTime()) },
-        proposer: { kind: 'admin', name: 'Ada' }, subjectReply: null, replyHiddenAt: iso(Date.now() - DAY), replyHiddenReason: "It gave a neighbour's address" }),
+        proposer: { kind: 'admin', name: 'Ada' }, subjectReply: null, replyHiddenAt: iso(NOW - DAY), replyHiddenReason: "It gave a neighbour's address" }),
     // An owner's second pause within 30 days of a vote that said No (removal by vote S4): the card says so.
     decision('26262626', { authorPubkey: 'SYSTEM', effect: 'remove_member', params: { memberName: 'Pia', rule: 2, pausedAt: iso(new Date(2026, 9, 22, 12).getTime()),
         secondPause: { after: 'no', endedAt: iso(new Date(2026, 9, 15, 12).getTime()) } } }),
@@ -311,9 +316,9 @@ const OPEN = [
         secondPause: { after: 'too_few_yes', endedAt: iso(new Date(2026, 9, 15, 12).getTime()) } } }),
     // Removal by vote S6, the deciding review of #2668: an owner decided and enough can vote now; too few, with its case hidden.
     decision('27272727', { authorPubkey: 'SYSTEM', effect: 'remove_member', params: { memberName: 'Xia', rule: 2, pausedAt: iso(new Date(2026, 9, 22, 12).getTime()) },
-        tally: tally({ minYes: 3, tooFewToVote: false }), ownerDecidedAt: iso(Date.now() - DAY), ownerDecidedReason: 'Xia threatened one of them' }),
+        tally: tally({ minYes: 3, tooFewToVote: false }), ownerDecidedAt: iso(NOW - DAY), ownerDecidedReason: 'Xia threatened one of them' }),
     decision('28282828', { authorPubkey: 'SYSTEM', effect: 'remove_member', params: { memberName: 'Joy', rule: 2, pausedAt: iso(new Date(2026, 9, 22, 12).getTime()) },
-        tally: tally({ minYes: 3, tooFewToVote: true }), caseHiddenAt: iso(Date.now() - DAY), caseHiddenReason: 'Two witnesses showed it false',
+        tally: tally({ minYes: 3, tooFewToVote: true }), caseHiddenAt: iso(NOW - DAY), caseHiddenReason: 'Two witnesses showed it false',
         description: 'An admin hid the case for this vote, as one shown to be false. Their reason: Two witnesses showed it false' }),
 ];
 const PAST = [
@@ -325,8 +330,8 @@ const PAST = [
     decision('29292929', { status: 'failed', effect: 'remove_member', executionReason: 'Cancelled by member reinstatement decision',
         tally: tally({ quorumMet: true, passed: true, minYes: 3, yesWeight: 3, noWeight: 0, totalWeight: 3, supportRatio: 1 }) }),
     // One an owner decided, carried out, then cancelled the same way: never the quorum it could not meet.
-    decision('30303030', { status: 'failed', effect: 'remove_member', executionReason: 'Cancelled by member reinstatement decision', ownerDecidedAt: iso(Date.now() - 9 * DAY),
-        ownerDecisionCarriedAt: iso(Date.now() - 2 * DAY), ownerDecidedReason: 'Both who could vote saw it', tally: tally({ minYes: 3, tooFewToVote: true }) }),
+    decision('30303030', { status: 'failed', effect: 'remove_member', executionReason: 'Cancelled by member reinstatement decision', ownerDecidedAt: iso(NOW - 9 * DAY),
+        ownerDecisionCarriedAt: iso(NOW - 2 * DAY), ownerDecidedReason: 'Both who could vote saw it', tally: tally({ minYes: 3, tooFewToVote: true }) }),
     decision('12121212', { status: 'admin_halted', effect: 'grant_hardship', adminHaltReason: 'Duplicate of last week' }),
     decision('13131313', { status: 'execution_pending_grace', effect: 'remove_member', gracePeriodEndsAt: iso(new Date(2026, 9, 25, 12).getTime()) }),
     decision('14141414', { status: 'execution_void', effect: 'write_off_deficit' }),
@@ -350,6 +355,7 @@ const OTHERS = [
 let host: HTMLDivElement;
 let root: Root;
 beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'], now: NOW });
     host = document.createElement('div');
     document.body.appendChild(host);
     root = createRoot(host);
@@ -600,7 +606,7 @@ describe('the Commons in the pseudo-locale: every word on it came through t() (w
     it("Decide: the member's own reply taken down: the admin's reason in its place, and no way to write another", async () => {
         node.decisions = [decision('20202020', {
             authorPubkey: 'SYSTEM', effect: 'remove_member', subject: KEY, params: { memberName: 'Zed', rule: 2, pausedAt: iso(new Date(2026, 9, 22, 12).getTime()) },
-            proposer: { kind: 'admin', name: 'Ada' }, subjectReply: null, replyHiddenAt: iso(Date.now() - DAY), replyHiddenReason: "It gave a neighbour's address",
+            proposer: { kind: 'admin', name: 'Ada' }, subjectReply: null, replyHiddenAt: iso(NOW - DAY), replyHiddenReason: "It gave a neighbour's address",
         })];
         await renderIn('xx');
         await click(byLabel(pseudoLocalise('Decide Section')), 'Decide');
@@ -823,6 +829,8 @@ describe('the start form by kind and the new-poll form in the pseudo-locale (Fab
         // The innermost: the sheet's backdrop is a Close button holding the whole sheet, its words too.
         await click(Array.from(host.querySelectorAll('button')).filter((b) => (b.textContent ?? '').includes(pseudoLocalise('Use Selected Avatar'))).pop(), 'Use Selected Avatar');
         expect(bypassing(), 'the picture sheet').toEqual([]);
+        // Off the pinned clock first: a second useFakeTimers over it changes nothing, so the timers would stay real.
+        vi.useRealTimers();
         vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
         const start = byLabel(pseudoLocalise('Start the project 🌱'));
         expect(start, 'Start').toBeTruthy();

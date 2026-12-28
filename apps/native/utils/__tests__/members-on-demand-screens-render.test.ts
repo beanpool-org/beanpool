@@ -901,6 +901,24 @@ for (const scheme of ['light', 'dark'] as const) {
                 await fits([OWN]);
             });
 
+            // A door passes a name it holds, or none: the card's name is the title once it is read, on any community.
+            it('a card held and no name passed, where the phone holds the whole member list: the card\'s name', async () => {
+                community.membersOnDemand = false;
+                await holdCard(ROSA, 'Rosa');
+                nav.params = { publicKey: ROSA, callsign: '' };
+                await render(createElement(PublicProfileScreen));
+                expect(text()).toContain('Rosa');
+                expect(text()).not.toContain('A member or an enterprise');
+            });
+
+            it('no card and no name passed, where the phone holds the whole member list and the community answers: plain words, never a blank title', async () => {
+                community.membersOnDemand = false;
+                node.trust = NEWCOMER_TRUST;
+                nav.params = { publicKey: ROSA, callsign: '' };
+                await render(createElement(PublicProfileScreen));
+                expect(host.querySelector('[data-avatar]')?.getAttribute('data-avatar')).toMatch(/^A member/);
+            });
+
             it('(c) none held, offline, and no name passed: "A member"', async () => {
                 node.online = false;
                 nav.params = { publicKey: ROSA };

@@ -54,6 +54,7 @@ delete process.env.NODE_PROFILE;
 delete process.env.ENFORCE_WS_AUTH;
 delete process.env.ENFORCE_READ_AUTH;
 
+import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -841,19 +842,16 @@ async function main(): Promise<void> {
     const here = path.dirname(fileURLToPath(import.meta.url));
     const root = path.resolve(here, '../../..');
     const named: string[] = [];
-    const walk = (dir: string) => {
-        for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-            const file = path.join(dir, e.name);
-            if (e.isDirectory()) {
-                // beanpool-core has no database (it runs on the phone and the web too): its tools types only name the table in comments.
-                if (!['node_modules', 'dist', '__tests__', '__fixtures__', 'generated', 'build', '.expo'].includes(e.name) && path.relative(root, file) !== path.join('packages', 'beanpool-core')) walk(file);
-                continue;
-            }
-            if (!/\.(ts|tsx|mts|js|mjs|sql)$/.test(e.name) || /^(test-|bench-)|-test-harness\.ts$|\.test\.tsx?$/.test(e.name)) continue;
-            if (fs.readFileSync(file, 'utf-8').includes('member_tool_state')) named.push(path.relative(root, file));
-        }
-    };
-    for (const dir of ['apps/server/src', 'packages']) walk(path.join(root, dir));
+    // The files git tracks, never the disk: other suites make and remove files under packages/ while this one runs.
+    const tracked = execFileSync('git', ['ls-files', '-z', '--', 'apps/server/src', 'packages'], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).split('\0');
+    for (const rel of tracked) {
+        // beanpool-core has no database (it runs on the phone and the web too): its tools types only name the table in comments.
+        if (rel.startsWith('packages/beanpool-core/') || rel.split('/').slice(1, -1).some((dir) => ['node_modules', 'dist', '__tests__', '__fixtures__', 'generated', 'build', '.expo'].includes(dir))) continue;
+        const name = path.basename(rel);
+        const file = path.join(root, rel);
+        if (!/\.(ts|tsx|mts|js|mjs|sql)$/.test(name) || /^(test-|bench-)|-test-harness\.ts$|\.test\.tsx?$/.test(name) || !fs.existsSync(file)) continue;
+        if (fs.readFileSync(file, 'utf-8').includes('member_tool_state')) named.push(rel);
+    }
     // db.ts named it for its one rebuild (a CHECK raised to 128 KB, rows copied across unread) until the 1.4.0 cutover: 1.2.36
     // has the table in that shape, and the gate opens nothing older (db/schema-gate.ts).
     const EXPECTED = ['apps/server/src/db/schema.sql', 'apps/server/src/engine/key-move.ts', 'apps/server/src/engine/replication-manifest.ts',

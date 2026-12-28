@@ -60,7 +60,7 @@ export function AddedYouLines({ myKey, onAddedBack }: { myKey: string; onAddedBa
                         accessibilityRole="button"
                         accessibilityLabel={t('{name} added you. Open their profile', { name: l.callsign })}
                         style={styles.who}
-                        onPress={() => router.push({ pathname: '/public-profile', params: { publicKey: l.publicKey, callsign: l.callsign || t('Unknown') } })}
+                        onPress={() => router.push({ pathname: '/public-profile', params: { publicKey: l.publicKey, callsign: l.callsign || '' } })}
                     >
                         <MemberAvatar avatarUrl={l.avatarUrl} pubkey={l.publicKey} callsign={l.callsign || '?'} size={32} />
                         <Text style={styles.line}><Sentence text={t('{name} added you')} parts={{ name: <Text style={styles.name}>{l.callsign}</Text> }} /></Text>

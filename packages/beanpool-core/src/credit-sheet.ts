@@ -102,24 +102,33 @@ function partLine(kind: CreditPartKind, callsign: string | null): string {
     }
 }
 
+/**
+ * Frozen with no line left to draw: the whole line, or the confirmed part where it was all there was. The sheet may be open
+ * as the freeze arrives, so it says so itself, and nothing about a line opening with a first trade.
+ */
+const lineFrozen = (a: CreditStandingAnswer): boolean => a.creditFrozen === true || (a.knownFrozen === true && creditStanding(a).line_c === 0);
+/** The marks of a line, which a frozen one has none of. */
+const LINE_MARKS: readonly CreditSheetMark[] = ['limit', 'strip', 'stripes'];
+
 /** Part 1: each mark drawn small beside its line, then the two sides of 0. */
 function readingPart(a: CreditStandingAnswer): CreditSheetPart {
     const pic = creditBarPicture(a);
     const { limit, zero, fee } = pic.marks;
+    const rows: CreditSheetRow[] = [
+        { mark: 'dot', text: t('Where your balance is now.') },
+        { mark: 'zero', figure: zero.figure, text: zero.line },
+        { mark: 'limit', figure: limit.figure, text: limit.line },
+        { mark: 'fee', figure: fee.figure, text: fee.line },
+        { mark: 'strip', text: t('What your credit line is made of. A solid block is credit you earned by trading. An outlined block is credit someone stands behind for you.') },
+        { mark: 'stripes', text: t('Closed for now. Your live Offers open it.') },
+        { mark: 'colours', text: t('Green: near zero. Orange, then red, on the left: closer to your limit. Orange on the right: Beans above {free}.', { free: B(CIRCULATION_FREE_BEANS) }) },
+        { mark: 'left', text: t('Left of 0: you owe Beans. Owing costs nothing: there is no interest. It is a promise to help others later.') },
+        { mark: 'right', text: t('Right of 0: Beans you hold.') },
+    ];
     return {
         id: 'reading',
         title: t(CREDIT_SHEET_WORDS.reading),
-        rows: [
-            { mark: 'dot', text: t('Where your balance is now.') },
-            { mark: 'zero', figure: zero.figure, text: zero.line },
-            { mark: 'limit', figure: limit.figure, text: limit.line },
-            { mark: 'fee', figure: fee.figure, text: fee.line },
-            { mark: 'strip', text: t('What your credit line is made of. A solid block is credit you earned by trading. An outlined block is credit someone stands behind for you.') },
-            { mark: 'stripes', text: t('Closed for now. Your live Offers open it.') },
-            { mark: 'colours', text: t('Green: near zero. Orange, then red, on the left: closer to your limit. Orange on the right: Beans above {free}.', { free: B(CIRCULATION_FREE_BEANS) }) },
-            { mark: 'left', text: t('Left of 0: you owe Beans. Owing costs nothing: there is no interest. It is a promise to help others later.') },
-            { mark: 'right', text: t('Right of 0: Beans you hold.') },
-        ],
+        rows: lineFrozen(a) ? rows.filter((r) => !LINE_MARKS.includes(r.mark!)) : rows,
     };
 }
 
@@ -134,8 +143,8 @@ function offersRule(): string {
 function linePart(a: CreditStandingAnswer): CreditSheetPart {
     const s = creditStanding(a);
     const parts = creditLineParts(a);
-    if (s.state === 'frozen') {
-        return { id: 'line', title: t(CREDIT_SHEET_WORDS.lineNone), rows: [{ text: creditStandingCard(a).sentence }] };
+    if (lineFrozen(a)) {
+        return { id: 'line', title: t(CREDIT_SHEET_WORDS.lineNone), rows: [{ text: creditStandingCard({ ...a, creditFrozen: true }).sentence }] };
     }
     if (s.line_c === 0) {
         return {
@@ -222,10 +231,11 @@ function changePart(a: CreditStandingAnswer): CreditSheetPart {
         rows: [
             { text: t('A vouch is yours for good. It stays if the person who vouched for you stops vouching or leaves. They can’t take it back.') },
             { text: t('Your community’s admins can freeze a credit line. If your line becomes smaller than what you owe, spending pauses until you sell or receive Beans. Nothing is taken from you.') },
-            {
+            // Not while a freeze is on, on either part: the node refuses a vouch for that member (engine/vouchers.ts isFrozen).
+            ...(a.creditFrozen || a.knownFrozen ? [] : [{
                 text: t('More people can vouch for you: up to {count}, {all} Beans in all ({owner} when an owner is one of them). They can only vouch while you are at zero or above.',
                     { count: formatCount(VOUCHES_PER_PERSON), all: B(PERSON_VOUCH_MAX), owner: B(PERSON_VOUCH_MAX_WITH_OWNER) }),
-            },
+            }]),
             { text: t('If you ever left owing Beans, it would count against the people who vouched for you.') },
             {
                 text: parts.capped

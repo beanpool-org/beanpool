@@ -39,6 +39,7 @@ vi.mock('react-native', () => {
         if (accessibilityLabel) attrs['aria-label'] = accessibilityLabel;
         if (accessibilityHint) attrs['data-hint'] = accessibilityHint;
         if (accessibilityRole && roles[accessibilityRole]) attrs.role = roles[accessibilityRole];
+        if (props.accessibilityState?.expanded !== undefined) attrs['aria-expanded'] = String(props.accessibilityState.expanded);
         if (placeholder) attrs.placeholder = placeholder;
         if (numberOfLines) attrs['data-lines'] = String(numberOfLines);
         if (adjustsFontSizeToFit) attrs['data-shrinks'] = 'true';
@@ -1005,5 +1006,84 @@ describe('the Pulse follows a language picked in Settings', () => {
         expect(byLabel(fr['Community'])).not.toBeNull();
         expect(byLabel('Go back')).toBeNull();
         expect(host.textContent).toContain('Planting garlic by the moon');
+    });
+});
+
+describe('the Pulse: three in a row from one person, then folded (core pulse-fold.ts)', () => {
+    const post = (who: string, n: number) => ({ id: `${who}${n}`, ownerPubkey: `${who}-key`, callsign: who === 'd' ? 'Damo' : 'Ana', avatarUrl: null, platform: 'website', category: 'food', url: `https://example.org/${who}/${n}`, title: `${who} post ${n}.`, thumbnailUrl: null, publishedAt: iso(now - n * 60_000), source: 'member', isVerified: false });
+    const damo = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => post('d', from + i));
+    /** Which of Damo's posts are drawn, by number. */
+    const damoDrawn = () => Array.from((host.textContent ?? '').matchAll(/d post (\d+)\./g), (m) => Number(m[1])).filter((n, i, all) => all.indexOf(n) === i);
+    const foldRow = () => host.querySelector<HTMLElement>('[data-testid^="pulse-fold-"]');
+    const answer = async (n: number, items: unknown[], nextCursor: string | null) => {
+        await act(async () => { feed.held[n].answer({ items, nextCursor }); });
+        await settle(4);
+    };
+
+    it('three posts, then one row that opens the rest in place and closes them again; it says open or closed', async () => {
+        feed.items = [...damo(1, 15), post('a', 1)];
+        await renderIn('en', createElement(PulseScreen));
+        expect(damoDrawn()).toEqual([1, 2, 3]);
+        expect(host.textContent).toContain('a post 1.');
+        expect(foldRow()?.getAttribute('aria-label')).toBe('12 more from Damo');
+        expect(foldRow()?.getAttribute('aria-expanded')).toBe('false');
+        await click(foldRow(), 'the fold row');
+        expect(damoDrawn()).toEqual(Array.from({ length: 15 }, (_, i) => i + 1));
+        expect(foldRow()?.getAttribute('aria-expanded')).toBe('true');
+        await click(foldRow(), 'the fold row again');
+        expect(damoDrawn()).toEqual([1, 2, 3]);
+    });
+
+    it('a run over three pages: each page the list cannot show is followed by the next with no scroll; the number only once it is true; open stays open', async () => {
+        feed.holding = true;
+        await renderIn('en', createElement(PulseScreen));
+        await answer(0, damo(1, 5), 'c1');
+        expect(foldRow()?.getAttribute('aria-label')).toBe('More from Damo');
+        // Page two is asked for although nothing scrolled: the list's end is the fold.
+        expect(feed.reads).toEqual(['', 'c1']);
+        await click(foldRow(), 'the fold row');
+        await click(foldRow(), 'the fold row again');
+        await answer(1, damo(6, 10), 'c2');
+        expect(foldRow()?.getAttribute('aria-label')).toBe('More from Damo');
+        expect(feed.reads).toEqual(['', 'c1', 'c2']);
+        await answer(2, [...damo(11, 12), post('a', 1)], null);
+        expect(foldRow()?.getAttribute('aria-label')).toBe('9 more from Damo');
+        expect(damoDrawn()).toEqual([1, 2, 3]);
+        expect(host.textContent).toContain('a post 1.');
+        expect(feed.reads).toEqual(['', 'c1', 'c2']);
+
+        // Open, then pulled to refresh with a newer post on top of the run: still open.
+        await click(foldRow(), 'the fold row');
+        await act(async () => { void list.onRefresh!(); });
+        await answer(3, [post('d', 99), ...damo(1, 12), post('a', 1)], null);
+        expect(foldRow()?.getAttribute('aria-expanded')).toBe('true');
+        expect(damoDrawn()).toContain(12);
+    });
+
+    it('a page that did not come is not asked for again by itself', async () => {
+        feed.holding = true;
+        await renderIn('en', createElement(PulseScreen));
+        feed.holding = false;
+        feed.fail = 'Feed request failed';
+        await answer(0, damo(1, 5), 'c1');
+        await settle();
+        expect(feed.reads).toEqual(['', 'c1']);
+        expect(host.querySelector('[data-testid="pulse-more-failed"]')).not.toBeNull();
+    });
+
+    it('a post Home sent the member for opens the row it is folded in', async () => {
+        feed.items = [...damo(1, 8), post('a', 1)];
+        params.now = { open: 'd6' };
+        await renderIn('en', createElement(PulseScreen));
+        expect(foldRow()?.getAttribute('aria-expanded')).toBe('true');
+        expect(damoDrawn()).toContain(6);
+    });
+
+    it('at 320 dp with 1.3x text the row is one line: the name gives way, the number does not', async () => {
+        feed.items = damo(1, 9).map((p) => ({ ...p, callsign: 'Damo of the very long valley name' }));
+        await renderIn('en', createElement(PulseScreen));
+        const pieces = Array.from(foldRow()!.querySelectorAll('span[data-lines="1"]')).map((e) => [e.textContent, e.getAttribute('data-flex-shrink')]);
+        // The host records only a shrink that isn't nought: the number's piece has none.
+        expect(pieces).toEqual([['6 more from\u00a0', null], ['Damo of the very long valley name', '1']]);
     });
 });

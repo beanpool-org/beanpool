@@ -721,7 +721,7 @@ function PulseBody({
     nextImageLoading,
 }: {
     items: NonNullable<HomeCards['pulse']>['items'];
-    onNavigate: (page: string) => void;
+    onNavigate: (page: string, id?: string) => void;
     nextImageLoading: () => 'eager' | 'lazy';
 }) {
     const { wide } = useCardContainer();
@@ -743,7 +743,8 @@ function PulseBody({
                             <button
                                 key={p.id}
                                 type="button"
-                                onClick={() => onNavigate('pulse')}
+                                // The post's id goes with the tap: the Pulse opens the row it is folded in, when it is.
+                                onClick={() => onNavigate('pulse', p.id)}
                                 aria-label={label}
                                 data-testid="home-pulse-tile"
                                 className="w-full min-h-[44px] p-2 text-left bg-transparent border border-border-primary hover:bg-bg-hover rounded-xl cursor-pointer flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill"
@@ -774,7 +775,7 @@ function PulseBody({
                     return (
                         <HomeLine
                             key={p.id}
-                            onClick={() => onNavigate('pulse')}
+                            onClick={() => onNavigate('pulse', p.id)}
                             label={label}
                             testId="home-pulse-item"
                         >

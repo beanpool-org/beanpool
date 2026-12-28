@@ -17,6 +17,8 @@ The Pulse gathers what members of your community post on other sites: videos, mu
 - **Neighbours:** posts from members' channels. The buttons along the top pick a subject, like Food & growing or Repair & reuse. **All** shows everything.
 - **How it works:** videos about how BeanPool works. See "How it works videos". On the phone they have their own lane; in the web app they are in the feed too, and **How it works** along the top shows only them.
 
+One person shows at most three posts in a row, and the rest of that run fold into one row, such as **12 more from Ana**, which opens them when you tap it and closes them when you tap it again.
+
 Pull down to refresh. In the web app, tap 🔄 at the top instead.
 
 On the phone, the buttons along the top slide away as you scroll down. Scroll up a little and they come back.

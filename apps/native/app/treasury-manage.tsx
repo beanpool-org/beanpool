@@ -10,7 +10,7 @@ import { stepsPastGoneEnterprise, type StackScreen } from '../utils/leave-screen
 
 export { ErrorBoundary };
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { StatusBar } from 'expo-status-bar';
+import { ChatStatusBar } from '../components/ChatStatusBar';
 import {
     getTreasuryDetail, getBalance, treasurySweep, treasuryApprove, treasuryComplete, treasuryReject,
     deleteCrowdfundProjectApi, approveKeeperRequest, declineKeeperRequest, proposeEnterpriseSuccession,
@@ -1315,7 +1315,7 @@ export default function TreasuryManageScreen() {
     return (
         <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
             <View style={styles.fill} testID="manage-screen">
-            <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
+            <ChatStatusBar dark={theme === 'dark'} />
             <View style={styles.header}>
                 <Pressable onPress={() => leaveScreen(router, 'treasury-manage')} style={styles.backButton} accessibilityRole="button" accessibilityLabel={t('Go back')}>
                     <MaterialCommunityIcons name="chevron-left" size={30} color={colors.text.heading} />

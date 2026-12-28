@@ -48,8 +48,9 @@ const FIGURES = {
     'positive-balance': { balance_c: 0, earnedCredit_c: 300 },
 };
 const LOCKED = {
-    'first-trade': '🔒 Direct sends unlock after your first completed trade on the Marketplace, and require a positive balance.',
-    'positive-balance': '🔒 You can only send beans you currently hold — direct sends require a positive balance.',
+    // core WALLET_WORDS: sendAfterTrade and sendNoneHeld.
+    'first-trade': 'You can send Beans after your first trade in the Market.',
+    'positive-balance': 'You can only send Beans you hold. You hold none right now.',
 };
 const LIVE = { memberCount: 40, postCount: 4, transactionCount: 9, commonsBalance_c: 0, profile: 'local',
     features: { beans: true, escrow: true, enterprises: true, invites: true, decisions: true, knowledge: true } };

@@ -23,7 +23,7 @@
 import React from 'react';
 import { ActivityIndicator, Platform, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { StatusBar } from 'expo-status-bar';
+import { ChatStatusBar } from '../ChatStatusBar';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import type { NotifyJoinWords } from '@beanpool/core';
 import { useOnboardingColors } from '../../app/ThemeContext';
@@ -63,7 +63,7 @@ export function NotifyStep({ words, flow, wayBack, busy, onBack, onTurnOn, onLat
     const insets = useSafeAreaInsets();
     return (
         <SafeAreaView style={[styles.container, { backgroundColor: colors.surface.page, paddingTop: Platform.OS === 'android' ? insets.top : 0 }]}>
-            <StatusBar style={dark ? 'light' : 'dark'} />
+            <ChatStatusBar dark={dark} />
             <ScrollView contentContainerStyle={styles.scroll}>
                 <StepBar step="notify" flow={flow} wayBack={wayBack} notify busy={busy} onBack={onBack} />
                 <View style={[styles.card, { backgroundColor: colors.surface.card, borderColor: colors.border.default }]}>

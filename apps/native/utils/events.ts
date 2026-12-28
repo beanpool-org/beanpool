@@ -122,6 +122,16 @@ export interface EventPostDraft {
     targetGroupId?: string;
 }
 
+/** The New Event form's fields that can be found wanting, in the order the form draws them (Repeats is checked last). */
+export type EventField = 'title' | 'start' | 'end' | 'repeat' | 'link' | 'placeName' | 'pin' | 'description' | 'photo' | 'note';
+const FIELD_OF = new WeakMap<object, EventField>();
+/** A refusal, with the field it is about kept beside it (read by eventErrorField), so the button can take the member there. */
+function wanting<T extends { ok: false; error: string }>(field: EventField, refusal: T): T {
+    FIELD_OF.set(refusal, field);
+    return refusal;
+}
+export const eventErrorField = (result: object): EventField | null => FIELD_OF.get(result) ?? null;
+
 /**
  * Check the form the way the server will (posts.ts event branch) and build the create payload, so a member
  * hears about a past start or a missing pin before a round trip on a poor network. `end` blank → start + 2 h.
@@ -130,34 +140,34 @@ export interface EventPostDraft {
 export function buildEventDraft(input: EventFormInput, now: Date = new Date()):
     { ok: true; draft: EventPostDraft } | { ok: false; error: string } {
     const title = input.title.trim();
-    if (!title) return { ok: false, error: t('Give the event a title.') };
-    if (title.length > EVENT_TITLE_MAX) return { ok: false, error: tn(EVENT_TITLE_MAX, 'Keep the title under {n} character.', 'Keep the title under {n} characters.') };
-    if (!input.start) return { ok: false, error: t('Pick when the event starts.') };
+    if (!title) return wanting('title', { ok: false, error: t('Give the event a title.') });
+    if (title.length > EVENT_TITLE_MAX) return wanting('title', { ok: false, error: tn(EVENT_TITLE_MAX, 'Keep the title under {n} character.', 'Keep the title under {n} characters.') });
+    if (!input.start) return wanting('start', { ok: false, error: t('Pick when the event starts.') });
     const startLocal = deviceLocalClock(input.start);
-    if (clockInstantMs(startLocal, input.tzOffsetMinutes, input.start) <= now.getTime()) return { ok: false, error: t('The start time has already passed. Pick a time in the future.') };
+    if (clockInstantMs(startLocal, input.tzOffsetMinutes, input.start) <= now.getTime()) return wanting('start', { ok: false, error: t('The start time has already passed. Pick a time in the future.') });
     const end = input.end ?? defaultEventEnd(input.start);
-    if (end.getTime() <= input.start.getTime()) return { ok: false, error: t('The end time must be after the start.') };
+    if (end.getTime() <= input.start.getTime()) return wanting('end', { ok: false, error: t('The end time must be after the start.') });
     const online = input.online === true;
     let link: string | null = null;
     let placeName = '';
     if (online) {
         const checked = checkEventLink(input.link ?? '');
-        if (!checked.ok) return checked;
+        if (!checked.ok) return wanting('link', checked);
         link = checked.link;
     } else {
-        if (input.lat == null || input.lng == null || !Number.isFinite(input.lat) || !Number.isFinite(input.lng)) {
-            return { ok: false, error: t('Put a pin on the map so people can find it.') };
-        }
         placeName = input.placeName.trim();
-        if (!placeName) return { ok: false, error: t('Name the place, e.g. "The old bowls club".') };
-        if (placeName.length > EVENT_PLACE_NAME_MAX) return { ok: false, error: tn(EVENT_PLACE_NAME_MAX, 'Keep the place name under {n} character.', 'Keep the place name under {n} characters.') };
+        if (!placeName) return wanting('placeName', { ok: false, error: t('Name the place, e.g. "The old bowls club".') });
+        if (input.lat == null || input.lng == null || !Number.isFinite(input.lat) || !Number.isFinite(input.lng)) {
+            return wanting('pin', { ok: false, error: t('Put a pin on the map so people can find it.') });
+        }
+        if (placeName.length > EVENT_PLACE_NAME_MAX) return wanting('placeName', { ok: false, error: tn(EVENT_PLACE_NAME_MAX, 'Keep the place name under {n} character.', 'Keep the place name under {n} characters.') });
     }
-    const note = input.privateNote.trim();
-    if (note.length > EVENT_PRIVATE_NOTE_MAX) return { ok: false, error: tn(EVENT_PRIVATE_NOTE_MAX, 'Keep the note under {n} character.', 'Keep the note under {n} characters.') };
     const description = input.description.trim();
-    if (description.length > EVENT_DESCRIPTION_MAX) return { ok: false, error: tn(EVENT_DESCRIPTION_MAX, 'Keep the description under {n} character.', 'Keep the description under {n} characters.') };
+    if (description.length > EVENT_DESCRIPTION_MAX) return wanting('description', { ok: false, error: tn(EVENT_DESCRIPTION_MAX, 'Keep the description under {n} character.', 'Keep the description under {n} characters.') });
+    const note = input.privateNote.trim();
+    if (note.length > EVENT_PRIVATE_NOTE_MAX) return wanting('note', { ok: false, error: tn(EVENT_PRIVATE_NOTE_MAX, 'Keep the note under {n} character.', 'Keep the note under {n} characters.') });
     const series = eventRepeatFields(input.repeat ?? 'never', input.repeatUntil ?? '', startLocal.slice(0, 10), eventFormMinutes(input.start, input.end));
-    if (!series.ok) return series;
+    if (!series.ok) return wanting('repeat', series);
 
     const draft: EventPostDraft = {
         type: 'event',
@@ -868,30 +878,31 @@ export interface EventEditPatch {
 export function buildEventEditPatch(before: EventEditValues, after: EventEditValues, now: Date = new Date()):
     { ok: true; patch: EventEditPatch; notifies: boolean } | { ok: false; error: string } {
     const title = after.title.trim();
-    if (!title) return { ok: false, error: t('Give the event a title.') };
-    if (title.length > EVENT_TITLE_MAX) return { ok: false, error: tn(EVENT_TITLE_MAX, 'Keep the title under {n} character.', 'Keep the title under {n} characters.') };
-    if (!after.start) return { ok: false, error: t('Pick when the event starts.') };
+    if (!title) return wanting('title', { ok: false, error: t('Give the event a title.') });
+    if (title.length > EVENT_TITLE_MAX) return wanting('title', { ok: false, error: tn(EVENT_TITLE_MAX, 'Keep the title under {n} character.', 'Keep the title under {n} characters.') });
+    if (!after.start) return wanting('start', { ok: false, error: t('Pick when the event starts.') });
     const startMoved = !before.start || after.start.getTime() !== before.start.getTime();
     const startLocal = deviceLocalClock(after.start);
-    if (startMoved && clockInstantMs(startLocal, after.tzOffsetMinutes, after.start) <= now.getTime()) return { ok: false, error: t('The start time has already passed. Pick a time in the future.') };
+    if (startMoved && clockInstantMs(startLocal, after.tzOffsetMinutes, after.start) <= now.getTime()) return wanting('start', { ok: false, error: t('The start time has already passed. Pick a time in the future.') });
     const end = after.end ?? defaultEventEnd(after.start);
-    if (end.getTime() <= after.start.getTime()) return { ok: false, error: t('The end time must be after the start.') };
+    if (end.getTime() <= after.start.getTime()) return wanting('end', { ok: false, error: t('The end time must be after the start.') });
     const online = after.online === true;
     let link = '';
     if (online) {
         const checked = checkEventLink(after.link ?? '');
-        if (!checked.ok) return checked;
+        if (!checked.ok) return wanting('link', checked);
         link = checked.link ?? '';
-    } else if (after.lat == null || after.lng == null || !Number.isFinite(after.lat) || !Number.isFinite(after.lng)) {
-        return { ok: false, error: t('Put a pin on the map so people can find it.') };
     }
     const placeName = online ? '' : after.placeName.trim();
-    if (!online && !placeName) return { ok: false, error: t('Name the place, e.g. "The old bowls club".') };
-    if (placeName.length > EVENT_PLACE_NAME_MAX) return { ok: false, error: tn(EVENT_PLACE_NAME_MAX, 'Keep the place name under {n} character.', 'Keep the place name under {n} characters.') };
-    const note = after.privateNote.trim();
-    if (note.length > EVENT_PRIVATE_NOTE_MAX) return { ok: false, error: tn(EVENT_PRIVATE_NOTE_MAX, 'Keep the note under {n} character.', 'Keep the note under {n} characters.') };
+    if (!online && !placeName) return wanting('placeName', { ok: false, error: t('Name the place, e.g. "The old bowls club".') });
+    if (!online && (after.lat == null || after.lng == null || !Number.isFinite(after.lat) || !Number.isFinite(after.lng))) {
+        return wanting('pin', { ok: false, error: t('Put a pin on the map so people can find it.') });
+    }
+    if (placeName.length > EVENT_PLACE_NAME_MAX) return wanting('placeName', { ok: false, error: tn(EVENT_PLACE_NAME_MAX, 'Keep the place name under {n} character.', 'Keep the place name under {n} characters.') });
     const description = after.description.trim();
-    if (description.length > EVENT_DESCRIPTION_MAX) return { ok: false, error: tn(EVENT_DESCRIPTION_MAX, 'Keep the description under {n} character.', 'Keep the description under {n} characters.') };
+    if (description.length > EVENT_DESCRIPTION_MAX) return wanting('description', { ok: false, error: tn(EVENT_DESCRIPTION_MAX, 'Keep the description under {n} character.', 'Keep the description under {n} characters.') });
+    const note = after.privateNote.trim();
+    if (note.length > EVENT_PRIVATE_NOTE_MAX) return wanting('note', { ok: false, error: tn(EVENT_PRIVATE_NOTE_MAX, 'Keep the note under {n} character.', 'Keep the note under {n} characters.') });
 
     const patch: EventEditPatch = {};
     if (title !== before.title.trim()) patch.title = title;
@@ -938,11 +949,11 @@ export function buildEventEditPatch(before: EventEditValues, after: EventEditVal
     const minutes = eventFormMinutes(after.start, after.end);
     if (now2 !== was || (now2 !== 'never' && dateMoved)) {
         const series = eventRepeatFields(now2, after.repeatUntil ?? '', firstDate, minutes);
-        if (!series.ok) return series;
+        if (!series.ok) return wanting('repeat', series);
         patch.eventRepeat = series.pattern;
     } else if (now2 !== 'never') {
         const problem = repeatLengthProblem(now2, firstDate, minutes) ?? repeatUntilProblem(after.repeatUntil ?? '', firstDate);
-        if (problem) return { ok: false, error: problem };
+        if (problem) return wanting('repeat', { ok: false, error: problem });
     }
     if (now2 !== 'never' && (after.repeatUntil ?? '') !== (before.repeatUntil ?? '')) patch.eventRepeatUntil = after.repeatUntil || null;
     const notifies = patch.eventStartAt !== undefined || patch.eventEndAt !== undefined || patch.eventPlaceName !== undefined

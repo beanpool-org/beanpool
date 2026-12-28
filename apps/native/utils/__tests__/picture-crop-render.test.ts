@@ -44,6 +44,8 @@ vi.mock('expo-crypto', () => ({ randomUUID: () => 'uuid', getRandomBytes: (n: nu
 vi.mock('expo-constants', () => ({ default: { expoConfig: { version: '1.0.0' } } }));
 
 const alerts = vi.hoisted(() => ({ said: [] as string[] }));
+/** The phone, the look drawn, and React Native's status bar stack: the newest entry is what the phone shows. */
+const phone = vi.hoisted(() => ({ Platform: { OS: 'android', select: (o: Record<string, unknown>) => o.android ?? o.default }, theme: 'light', bars: [] as Array<{ barStyle: string }> }));
 vi.mock('react-native', () => {
     const roles: Record<string, string> = { header: 'heading', button: 'button', adjustable: 'slider', image: 'img' };
     const flat = (style: unknown): Record<string, any> => Object.assign({}, ...[style].flat(4).filter((x) => x && typeof x === 'object'));
@@ -65,7 +67,11 @@ vi.mock('react-native', () => {
         return createElement(tag, attrs, typeof children === 'function' ? children({ pressed: false }) : children);
     };
     return {
-        Platform: { OS: 'android', select: (o: Record<string, unknown>) => o.android ?? o.default },
+        Platform: phone.Platform,
+        StatusBar: {
+            pushStackEntry: (entry: { barStyle: string }) => { phone.bars.push(entry); return entry; },
+            popStackEntry: (entry: { barStyle: string }) => { phone.bars.splice(phone.bars.indexOf(entry), 1); },
+        },
         Image: el('img'),
         Dimensions: { get: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }) },
         View: el('div'), Text: el('span'), Pressable: el('div'), ScrollView: el('div'), TextInput: el('input'),
@@ -125,7 +131,7 @@ vi.mock('expo-image-manipulator', () => ({
 }));
 vi.mock('../../app/ThemeContext', async () => {
     const { lightColors } = await import('../../constants/colors');
-    const ctx = { colors: lightColors, theme: 'light' };
+    const ctx = { colors: lightColors, get theme() { return phone.theme; } };
     return { useTheme: () => ctx, useStyles: (make: (t: unknown) => unknown) => make(ctx) };
 });
 vi.mock('../../utils/db', () => ({ createEnterpriseApi: vi.fn(async () => ({ success: true })) }));
@@ -299,6 +305,26 @@ describe('an avatar or a logo from a photo: a square, shown in a circle', () => 
         expect(r.closed).not.toHaveBeenCalled();
         expect(byLabel('Choose photo from gallery')).not.toBeNull();
     });
+
+    // The review of #3573: opened from the New project sheet, the crop page fills the iPhone's screen from inside a see-through
+    // pop-up, and the clock kept the sheet's light icons on its pale page.
+    it.each([['ios', 'light', ['dark-content']], ['ios', 'dark', ['light-content']], ['android', 'light', []]] as const)(
+        'on %s in %s, the clock over the crop page is %j, and the sheet\'s own again after Cancel', async (os, theme, want) => {
+            phone.Platform.OS = os;
+            phone.theme = theme;
+            try {
+                await act(async () => { renderSheet(); });
+                expect(phone.bars).toEqual([]);
+                await tap(byLabel('Choose photo from gallery'), 'Gallery');
+                expect(byId('picture-crop')).not.toBeNull();
+                expect(phone.bars.map((b) => b.barStyle)).toEqual(want);
+                await tap(byId('picture-crop-cancel'), 'Cancel');
+                expect(phone.bars).toEqual([]);
+            } finally {
+                phone.Platform.OS = 'android';
+                phone.theme = 'light';
+            }
+        });
 
     it('a ready-made picture skips the crop step', async () => {
         const r = await (async () => { let x!: ReturnType<typeof renderSheet>; await act(async () => { x = renderSheet(); }); return x; })();

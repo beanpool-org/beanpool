@@ -643,7 +643,6 @@ router.get('/api/version', (ctx) => {
     ctx.body = {
         version: getVersion(),
         ...(ownerOrAdmin ? { commit: getCommit() } : {}),
-        buildTime: new Date().toISOString(),
         node: process.env.CF_RECORD_NAME || 'local',
         // Include cached update info if available
         ...(cachedUpdateInfo ? {

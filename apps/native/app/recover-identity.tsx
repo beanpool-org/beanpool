@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { View, Text, StyleSheet, Pressable, SafeAreaView, ScrollView } from 'react-native';
 import { router, ErrorBoundary } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
+import { ChatStatusBar } from '../components/ChatStatusBar';
 import { t } from '@beanpool/core';
 
 export { ErrorBoundary };
@@ -14,7 +14,7 @@ export default function RecoverIdentityScreen() {
     const styles = useMemo(() => makeStyles(colors, dark), [colors, dark]);
     return (
         <SafeAreaView style={styles.container}>
-            <StatusBar style={dark ? 'light' : 'dark'} />
+            <ChatStatusBar dark={dark} />
             <ScrollView contentContainerStyle={styles.scroll}>
                 <View style={styles.card}>
                     <Text style={styles.title} accessibilityRole="header">{t('Restore Account')}</Text>

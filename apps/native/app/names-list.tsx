@@ -28,7 +28,7 @@ import { router, useFocusEffect, useLocalSearchParams, ErrorBoundary } from 'exp
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'expo-camera';
 import QRCode from 'react-native-qrcode-svg';
-import { StatusBar } from 'expo-status-bar';
+import { ChatStatusBar } from '../components/ChatStatusBar';
 import { useIdentity } from './IdentityContext';
 import { useTheme, useStyles } from './ThemeContext';
 import { anchorUrl as getAnchorUrl } from '../utils/node-post';
@@ -1305,7 +1305,7 @@ export default function NamesListScreen() {
 
     return (
         <SafeAreaView style={styles.screen} edges={['top', 'left', 'right', 'bottom']}>
-            <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
+            <ChatStatusBar dark={theme === 'dark'} />
             {header}
             <KeyboardAwareScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" bottomOffset={24}>
                 {mode.kind === 'list' ? (

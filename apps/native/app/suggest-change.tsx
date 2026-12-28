@@ -4,7 +4,7 @@ import { KeyboardAwareScrollView, KeyboardStickyView } from 'react-native-keyboa
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router, ErrorBoundary } from 'expo-router';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { StatusBar } from 'expo-status-bar';
+import { ChatStatusBar } from '../components/ChatStatusBar';
 import {
     FEEDBACK_KINDS, FEEDBACK_LINES, FEEDBACK_TEXT_MAX, FEEDBACK_COMMUNITY_MAX,
     feedbackCharCount, feedbackTextProblem, submitFeedback, formatNumber, t, type FeedbackKind,
@@ -94,7 +94,7 @@ export default function SuggestChangeScreen() {
 
     return (
         <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
-            <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
+            <ChatStatusBar dark={theme === 'dark'} />
             <View style={styles.header}>
                 <Pressable onPress={() => router.back()} style={styles.backButton} accessibilityRole="button" accessibilityLabel={t('Close')}>
                     <MaterialCommunityIcons name="close" size={26} color={colors.text.inverse} />

@@ -20,7 +20,7 @@ import { StyleSheet, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, ErrorBoundary, useLocalSearchParams } from 'expo-router';
 import { leaveScreen } from '../utils/leave-screen';
-import { StatusBar } from 'expo-status-bar';
+import { ChatStatusBar } from '../components/ChatStatusBar';
 import { createPairInKey, openPairingPayloadOnPhone, t } from '@beanpool/core';
 import { useStyles, useTheme } from './ThemeContext';
 import { useIdentity } from './IdentityContext';
@@ -223,7 +223,7 @@ export default function PairInScreen() {
 
     return (
         <SafeAreaView style={styles.container}>
-            <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
+            <ChatStatusBar dark={theme === 'dark'} />
             <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
                 <PairInView
                     step={step}

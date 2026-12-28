@@ -279,7 +279,8 @@ describe('app/_layout.tsx', () => {
     it('every screen, sheets included, draws the lock screen inside itself, and the navigator has it over it', () => {
         const s = layout();
         const screenLayout = s.slice(s.indexOf('function patternScreenLayout('), s.indexOf('function RootLayoutNav('));
-        expect(screenLayout).toContain("if (options.presentation && options.presentation !== 'card') return <AppLockSurface>{children}</AppLockSurface>;");
+        // A sheet's arm: the lock's surface around the screen (and the light bar an iPhone sheet adds).
+        expect(screenLayout).toMatch(/if \(options\.presentation && options\.presentation !== 'card'\) \{[^}]*?return \(\s*<AppLockSurface>\s*<DrawnAsSheetContext\.Provider value=\{ownSheet\}>\s*\{children\}\s*\{ownSheet && <SheetBar \/>\}\s*<\/DrawnAsSheetContext\.Provider>\s*<\/AppLockSurface>/);
         expect(screenLayout.match(/<AppLockSurface>/g)).toHaveLength(2);
         expect(s).toMatch(/<AppLockSurface>\s*<NavThemeProvider value=\{navTheme\}>/);
         // The forged-notice line (components/PushNoticeWarning.tsx) sits inside the same surface, so the lock covers it too.

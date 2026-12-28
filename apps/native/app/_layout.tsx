@@ -38,8 +38,8 @@ import { lookingAroundHere } from '../utils/look-around';
 import { DEFAULT_MEMBER_LANDING, guestRedirect, memberRedirect, takeOpenAfterLanding } from '../utils/member-landing';
 import { notRecognisedStays } from '../utils/mismatch-plan';
 import { ThemeProvider, useTheme } from './ThemeContext';
-import { DrawnAsSheetContext } from '../components/ChatStatusBar';
-import { drawnAsSheet, type StackStateLike } from '../utils/screen-showing';
+import { DrawnAsSheetContext, SheetBar } from '../components/ChatStatusBar';
+import { drawnAsSheet, sheetItself, type StackStateLike } from '../utils/screen-showing';
 import { DrawnInLanguage, LanguageProvider, useWords, whenLanguagePicked } from '../components/LanguageProvider';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Device from 'expo-device';
@@ -53,6 +53,7 @@ import { appLockLocks } from '../utils/LocalAuth';
 import { createReturnLock, unlockWithPhoneLock } from '../utils/return-lock';
 import { setAppCovered, setAppLocked, setAppLockLaunchDecided, setAppUnlockAction, useAppLockScreen, whenAppShows } from '../utils/app-lock-screen';
 import { AppLockSurface, installLockCovers } from '../components/AppLock';
+import { installPopUpBars } from '../components/PopUpBar';
 import { closeInAppBrowserForLock } from '../utils/app-lock-browser';
 import { installNodeRequestSigning } from '../utils/node-request-signing';
 import { sweepPrintedPdfs } from '../utils/recovery-kit';
@@ -156,6 +157,8 @@ Object.defineProperty(RN, 'TextInput', {
 // App Lock's lock screen inside every pop-up (Modal), each of which is its own window above this layout, and every
 // Alert's buttons waiting for the unlock: components/AppLock.tsx. Same mechanism as Text above.
 installLockCovers(RN);
+// An iPhone's clock over a full-screen pop-up follows the drawn theme: components/PopUpBar.tsx. The same way.
+installPopUpBars(RN);
 
 // The wallpaper is drawn INSIDE every pushed screen, not only behind the navigator.
 //
@@ -183,9 +186,21 @@ function patternScreenLayout({ options, children, route, navigation }: {
     route: { key: string };
     navigation: { getState: () => StackStateLike | undefined };
 }): ReactElement {
-    if (options.presentation && options.presentation !== 'card') return <AppLockSurface>{children}</AppLockSurface>;
-    // A plain screen pushed over a sheet is a sheet too on an iPhone, and its status bar sits over the header behind
-    // (components/ChatStatusBar.tsx reads this). Android has no sheets.
+    if (options.presentation && options.presentation !== 'card') {
+        // A sheet itself: on an iPhone its bar is over the dimmed screen behind, so light in every theme. The bar comes after
+        // the screen, so it is over one the screen sets as it mounts.
+        const ownSheet = Platform.OS === 'ios' && sheetItself(navigation.getState(), route.key);
+        return (
+            <AppLockSurface>
+                <DrawnAsSheetContext.Provider value={ownSheet}>
+                    {children}
+                    {ownSheet && <SheetBar />}
+                </DrawnAsSheetContext.Provider>
+            </AppLockSurface>
+        );
+    }
+    // A plain screen pushed over a sheet is a sheet too on an iPhone, and its status bar sits over the header behind: light
+    // here, whether the screen sets a bar (components/ChatStatusBar.tsx reads this) or none. Android has no sheets.
     const asSheet = Platform.OS === 'ios' && drawnAsSheet(navigation.getState(), route.key);
     return (
         <AppLockSurface>
@@ -194,6 +209,7 @@ function patternScreenLayout({ options, children, route, navigation }: {
                     <PatternBackground />
                     {children}
                 </View>
+                {asSheet && <SheetBar />}
             </DrawnAsSheetContext.Provider>
         </AppLockSurface>
     );

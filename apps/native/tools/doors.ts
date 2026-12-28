@@ -73,6 +73,8 @@ export function composerDraft(
         postPhotos: photos.slice(0, DRAFT_PHOTOS),
         postLat: null,
         postLng: null,
+        // No pin yet, so neither of the form's two location buttons set one.
+        postPinSource: null,
         postReach: 'local',
         postReachPeers: [],
         // For everyone, said: a draft that doesn't say who it is for is never read as Everyone's (core keptAudience).

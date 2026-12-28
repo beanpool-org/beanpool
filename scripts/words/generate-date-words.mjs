@@ -50,7 +50,9 @@ function pattern(lang, opts) {
         if (p.type === 'weekday') return '{W}';
         if (p.type === 'hour') return '{H}';
         if (p.type === 'minute') return '{mm}';
-        if (p.type === 'literal') return p.value.replace(/[{}]/g, '');
+        // Some Node builds keep the narrow no-break space (U+202F, ru's before "г.") in formatToParts and write a plain
+        // space in format(): the table holds what format() writes, which the words tests compare it with.
+        if (p.type === 'literal') return p.value.replace(/[{}]/g, '').replace(/\u202f/g, ' ');
         throw new Error(`${lang}: unexpected part ${p.type}`);
     }).join('');
 }
@@ -59,6 +61,7 @@ const OPTS = {
     'day-month': (w) => ({ day: 'numeric', month: w }),
     'day-month-year': (w) => ({ day: 'numeric', month: w, year: 'numeric' }),
     'weekday-day-month': (w) => ({ weekday: w, day: 'numeric', month: w }),
+    'weekday-day-month-year': (w) => ({ weekday: w, day: 'numeric', month: w, year: 'numeric' }),
     'month-year': (w) => ({ month: w, year: 'numeric' }),
 };
 
@@ -112,7 +115,7 @@ export function generate(lang) {
 function render(w, d, name, width) {
     const fill = (tpl) => tpl
         .replace('{d}', String(d.getUTCDate())).replace('{m}', String(d.getUTCMonth() + 1)).replace('{y}', String(d.getUTCFullYear()))
-        .replace('{M}', ((name === 'day-month-year' && w.monthsWithYear?.[width]) || (name === 'month-year' && w.monthsInMonthYear?.[width])
+        .replace('{M}', (((name === 'day-month-year' || name === 'weekday-day-month-year') && w.monthsWithYear?.[width]) || (name === 'month-year' && w.monthsInMonthYear?.[width])
             || (width === 'long' ? w.monthsLong : w.monthsShort))[d.getUTCMonth()])
         .replace('{W}', (width === 'long' ? w.daysLong : w.daysShort)[d.getUTCDay()])
         .replace('{H}', String(d.getUTCHours()).padStart(2, '0')).replace('{mm}', String(d.getUTCMinutes()).padStart(2, '0'));

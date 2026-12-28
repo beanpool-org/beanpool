@@ -475,11 +475,11 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
                 disabled={saving || !!nameLine?.blocksSave}
                 className={`w-full py-4 rounded-xl font-bold transition-all shadow-md text-[15px] ${
                     saved 
-                        ? 'bg-bp-commit-fill text-bp-commit-on border-bp-commit-fill cursor-pointer' 
+                        ? 'bg-bp-commit-fill text-bp-commit-on border-bp-commit-fill' 
                         : saving || nameLine?.blocksSave
                             ? 'bg-nature-300 text-white cursor-not-allowed' 
-                            : 'bg-bp-commit-fill text-bp-commit-on hover:bg-bp-commit-hover cursor-pointer'
-                }`}
+                            : 'bg-bp-commit-fill text-bp-commit-on hover:bg-bp-commit-hover'
+                } ${!saved && (saving || nameLine?.blocksSave) ? '' : 'cursor-pointer'}`}
             >
                 {saved ? t('✓ Profile Saved Successfully!') : saving ? t('Saving...') : t('Save Profile Changes')}
             </button>

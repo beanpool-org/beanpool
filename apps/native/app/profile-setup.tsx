@@ -24,6 +24,8 @@ import { AreaPicker } from '../components/AreaPicker';
 import { profileSteps, rememberAreaPlace, type ProfileStep } from '../utils/member-area';
 import { composerNeedsProfilePhoto } from '../utils/market-global';
 import { getCachedNodeProfile } from '../utils/node-profile';
+import { startTabs } from '../utils/open-tab';
+import { isMainTab } from '../utils/root-stack';
 import { MEMBER_NAME_MAX, NAME_BOX_WORDS, notANameIn, t } from '@beanpool/core';
 
 type Step = ProfileStep;
@@ -49,7 +51,9 @@ export default function ProfileSetupScreen() {
     const params = useLocalSearchParams<{ redirect?: string; name?: string }>();
     const joinedAs = typeof params.name === 'string' && params.name.trim().length >= 2 ? params.name.trim() : null;
     const leaveWizard = () => {
-        if (params.redirect) router.replace(params.redirect as any);
+        // Joined to another community: its tabs, new. Else the pairing screen the join began from.
+        if (params.redirect && isMainTab(params.redirect)) startTabs(params.redirect as any);
+        else if (params.redirect) router.replace(params.redirect as any);
         else router.back();
     };
 

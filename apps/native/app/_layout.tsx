@@ -1,7 +1,7 @@
 import 'fast-text-encoding';
 import { useEffect, useState, useRef, type ReactElement, type ReactNode } from 'react';
 import { twoParagraphs } from '../utils/alert-words';
-import { Stack, useRouter, useSegments, useGlobalSearchParams, ErrorBoundary } from 'expo-router';
+import { Stack, useNavigationContainerRef, useRouter, useSegments, useGlobalSearchParams, ErrorBoundary } from 'expo-router';
 
 export { ErrorBoundary };
 import * as Linking from 'expo-linking';
@@ -77,6 +77,8 @@ import { isGlobalLink } from '../utils/global-link';
 import { doorLinkFromSystemPath } from '../utils/open-door';
 import { isCommunityCardPath } from '../utils/community-card-link';
 import { isPeekPath } from '../utils/peek-link';
+import { openPlace, openTab, startTabs } from '../utils/open-tab';
+import { readRootStackFrom } from '../utils/root-stack';
 import * as WebBrowser from 'expo-web-browser';
 import { postIdFromInviteLink, requestsClearedNotice, t } from '@beanpool/core';
 import { settingsLineWords } from '../components/settings/settings-lines';
@@ -584,7 +586,7 @@ function RootLayoutNav() {
                                             // Refresh membership for the new node before routing, so a stale
                                             // 'stranger' verdict can't bounce us to the wrong-node screen.
                                             await recheck();
-                                            router.replace('/(tabs)');
+                                            startTabs('/(tabs)');
                                             openLinkedPost();
                                         })
                                         .catch(err => {
@@ -676,7 +678,7 @@ function RootLayoutNav() {
                                                 pushProfileToServer().catch(() => {});
                                                 requestSync().catch(console.error);
                                                 await recheck();
-                                                router.replace('/(tabs)');
+                                                startTabs('/(tabs)');
                                                 openLinkedPost();
                                             })
                                             .catch(err => {
@@ -829,7 +831,7 @@ function RootLayoutNav() {
                         t('The node you are connected to reports a recovery in progress for your account. Open Settings to review your account protection?'),
                         [
                             { text: t('Not now'), style: 'cancel' },
-                            { text: t('Review'), onPress: () => { if (isComponentMounted.current) router.replace({ pathname: '/(tabs)/settings', params: { section: 'protection' } }); } },
+                            { text: t('Review'), onPress: () => { if (isComponentMounted.current) openTab({ pathname: '/(tabs)/settings', params: { section: 'protection' } }); } },
                         ],
                     );
                 });
@@ -895,7 +897,7 @@ function RootLayoutNav() {
                         return;
                     }
                     const landing = guestRedirect(segments as string[], publicKey);
-                    if (landing && isComponentMounted.current) router.replace(landing);
+                    if (landing && isComponentMounted.current) startTabs(landing);
                 })();
             }
             return;
@@ -903,7 +905,7 @@ function RootLayoutNav() {
 
         // Recognised again while sitting on the recovery screen → back into the app.
         if (recognition === 'member' && (root === 'node-mismatch' || root === 'recover-identity')) {
-            router.replace('/(tabs)');
+            startTabs('/(tabs)');
             return;
         }
 
@@ -911,9 +913,9 @@ function RootLayoutNav() {
         // landing a screen asked for before it set the identity (utils/member-landing.ts). Then, over the tabs' index only,
         // the screen of a notice tapped from the community the phone has just moved to for it (utils/push-notice-switch.ts).
         const landing = memberRedirect(segments as string[], identity.publicKey);
-        if (landing) router.replace(landing);
+        if (landing) startTabs(landing);
         const notice = landing === DEFAULT_MEMBER_LANDING ? takeOpenAfterLanding(identity.publicKey, nodeUrl) : null;
-        if (notice) router.push(notice);
+        if (notice) openPlace(notice);
         // Or the listing an invite-and-share link was sent from, held since the join (utils/post-after-join.ts), once.
         else if (landing === DEFAULT_MEMBER_LANDING) {
             // The community in use: the node status's, else the phone's own record of it (the status may not have answered yet, and
@@ -981,7 +983,7 @@ function RootLayoutNav() {
                             : t('Someone used a linked sign-in to get back into your BeanPool account on another device. If it was you, you can let it through now. If not, stop it.'),
                         [
                             { text: t('Not now'), style: 'cancel' },
-                            { text: t('Review'), onPress: () => router.push('/(tabs)/settings') },
+                            { text: t('Review'), onPress: () => openTab('/(tabs)/settings') },
                         ],
                     );
                 }));
@@ -1036,6 +1038,10 @@ function RootLayoutNav() {
         })().catch(() => {});
         return () => { current = false; cancel?.(); };
     }, [identity?.publicKey]);
+
+    // What is open, for a press or a tapped notice that goes to a main tab (utils/open-tab.ts).
+    const navigationRef = useNavigationContainerRef();
+    useEffect(() => readRootStackFrom(navigationRef), [navigationRef]);
 
     // Set up notification deep-link handler
     useEffect(() => {

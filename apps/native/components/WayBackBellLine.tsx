@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
-import { router } from 'expo-router';
 import { t, WAY_BACK_WORDS } from '@beanpool/core';
 import { type AppColors } from '../constants/colors';
 import type { BeanPoolIdentity } from '../utils/identity';
+import { openTab } from '../utils/open-tab';
 
 /**
  * The bell sheet's quiet last line about the way back (DESIGN-notify-and-backup-asks-fable.md §5.2 "After ×", amend2 slice
@@ -42,7 +42,7 @@ export function WayBackBellLine({ identity, colors, onOpen }: { identity: BeanPo
             <Pressable
                 onPress={() => {
                     onOpen?.();
-                    router.push({ pathname: '/(tabs)/settings', params: { section: 'protection' } });
+                    openTab({ pathname: '/(tabs)/settings', params: { section: 'protection' } });
                 }}
                 style={({ pressed }) => [s.link, pressed && { backgroundColor: colors.surface.subtle }]}
                 accessibilityRole="button"

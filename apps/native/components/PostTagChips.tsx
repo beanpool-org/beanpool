@@ -7,7 +7,7 @@
 
 import React from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
-import { router } from 'expo-router';
+import { openTab } from '../utils/open-tab';
 import { freeTagsOf, postTagsOf, t, tagIndex } from '@beanpool/core';
 import { useTheme } from '../app/ThemeContext';
 
@@ -32,8 +32,7 @@ export function PostTagChips({ tags, freeTags, inset = 0, onFreeTag, freeTagLabe
                 <Pressable
                     key={id}
                     style={[styles.chip, { backgroundColor: colors.surface.app, borderColor: colors.border.default }]}
-                    // dismissTo, never push: this row sits in a modal over the tabs, and a push puts a second, inescapable tab navigator on top.
-                    onPress={() => router.dismissTo({ pathname: '/(tabs)/market', params: { tag: id } })}
+                    onPress={() => openTab({ pathname: '/(tabs)/market', params: { tag: id } })}
                     accessibilityRole="button"
                     accessibilityLabel={t('Filter marketplace by tag {tag}', { tag: label })}
                 >
@@ -44,9 +43,9 @@ export function PostTagChips({ tags, freeTags, inset = 0, onFreeTag, freeTagLabe
                 <Pressable
                     key={`#${tag}`}
                     style={[styles.chip, { backgroundColor: colors.surface.app, borderColor: colors.border.default }]}
-                    // dismissTo for the same reason as above. Encoded once more than the router does: useLocalSearchParams
-                    // decodes what the router already has, and a tag can spell an escape ("a%20b" would arrive as "a b").
-                    onPress={() => (onFreeTag ? onFreeTag(tag) : router.dismissTo({ pathname: '/(tabs)/market', params: { free: encodeURIComponent(tag) } }))}
+                    // Encoded once more than the router does: useLocalSearchParams decodes what the router already has, and a tag
+                    // can spell an escape ("a%20b" would arrive as "a b").
+                    onPress={() => (onFreeTag ? onFreeTag(tag) : openTab({ pathname: '/(tabs)/market', params: { free: encodeURIComponent(tag) } }))}
                     accessibilityRole="button"
                     accessibilityLabel={freeTagLabel ? freeTagLabel(`#${tag}`) : t('Filter marketplace by tag {tag}', { tag: `#${tag}` })}
                 >

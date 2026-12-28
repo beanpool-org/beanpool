@@ -66,8 +66,9 @@ import { useMembersOnDemand } from '../lib/members-on-demand';
 import { nearRead, nearParams, listingDistanceKm, readNearestInCircle, NODE_PAGE_DEFAULT } from '../lib/listings-near';
 import { ImageLightbox } from '../components/ImageLightbox';
 import { PostPinDetail } from '../components/PostPinDetail';
-import { lazy, Suspense } from 'react';
-const RadiusPickerPage = lazy(() => import('../components/RadiusPickerPage').then(m => ({ default: m.RadiusPickerPage })));
+import { Suspense } from 'react';
+import { lazyPage } from '../lib/lazy-page';
+const RadiusPickerPage = lazyPage(() => import('../components/RadiusPickerPage').then(m => ({ default: m.RadiusPickerPage })), 'onCancel');
 import { haversineDistance, loadRadiusSettings, saveRadiusSettings, clearRadiusSettings, type RadiusSettings } from '../lib/geo';
 import { loadEnabledPeers, togglePeer } from '../lib/peer-prefs';
 import { withJitter } from '../lib/jitter';
@@ -128,6 +129,7 @@ import { standingFromRefusal } from '../lib/standing-refusal';
 import { marketSearchFromLink, marketSearchQuery, marketSearchToSave, matchesExpandedSearch, searchRows } from '../lib/search';
 import { SAVE_SEARCH_BUTTON, saveSearchLabel, type HomeSearchSettings } from '@beanpool/core';
 import { getProfileStatus, type ProfileStatus } from '../lib/profile-status';
+import { NO_ANSWER_WORDS } from '../lib/no-answer';
 import { getBlockedUsers, onBlocklistUpdated } from '../lib/blocklist';
 import { VisitorCard, VisitorPostDetail } from '../components/VisitorListing';
 import { ListingCopyFooter } from '../components/ListingCopyFooter';
@@ -245,6 +247,7 @@ const PHOTO_BUTTON = 'overflow-hidden border-0 p-0 bg-nature-100 dark:bg-nature-
 
 /** Why the profile gate stops an accept: the whole sentence for what is missing (lib/profile-status describeMissing). */
 function profileGateSentence(status: ProfileStatus): string {
+    if (status.notRead) return t(NO_ANSWER_WORDS.line);
     if (status.missingName && status.missingAvatar) return t("Your community likes to know who they're dealing with, so you need a name and a photo before you can accept. It only takes a moment.");
     if (status.missingName) return t("Your community likes to know who they're dealing with, so you need a name before you can accept. It only takes a moment.");
     return t("Your community likes to know who they're dealing with, so you need a photo before you can accept. It only takes a moment.");
@@ -1011,7 +1014,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
     // The request on a standing Need whose author is agreeing to pay for it (DESIGN-standing-deals-fable §4): its payer screen shows.
     const [approvingStanding, setApprovingStanding] = useState<string | null>(null);
     const [keeperOf, setKeeperOf] = useState<string[]>([]);
-    const [profileGateMsg, setProfileGateMsg] = useState<string | null>(null);
+    const [profileGate, setProfileGate] = useState<ProfileStatus | null>(null);
     const [acceptHours, setAcceptHours] = useState('1');
     const [showCompleteConfirm, setShowCompleteConfirm] = useState(false);
     // The row whose Release is being confirmed, on a listing with several deals under way (its own people's rows, S4).
@@ -1769,11 +1772,11 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
     // listing page, as the deals sheet is: Accept is tapped on an open listing, and a gate drawn only by the list said nothing there.
     const acceptGates = (
         <>
-            {profileGateMsg && (
+            {profileGate && (
                 <ProfileGateModal
-                    message={profileGateMsg}
-                    onSetup={() => { setProfileGateMsg(null); onNavigate?.('profile-setup'); }}
-                    onClose={() => setProfileGateMsg(null)}
+                    message={profileGateSentence(profileGate)}
+                    onSetup={profileGate.notRead ? undefined : () => { setProfileGate(null); onNavigate?.('profile-setup'); }}
+                    onClose={() => setProfileGate(null)}
                 />
             )}
 
@@ -2140,7 +2143,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
         // Pay now asks what the member's own take-up asks before its box opens: a name and a photo.
         const payNowGate = async () => {
             const status = await getProfileStatus(identity);
-            if (!status.complete) { setProfileGateMsg(profileGateSentence(status)); return false; }
+            if (!status.complete) { setProfileGate(status); return false; }
             return true;
         };
         // The node answered a Pay now: paid, or held with the node's words saying where (Your deals; the listing shows it too).
@@ -3144,7 +3147,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     // A name AND a photo are required before you can accept or fulfil.
                                     const status = await getProfileStatus(identity);
                                     if (!status.complete) {
-                                        setProfileGateMsg(profileGateSentence(status));
+                                        setProfileGate(status);
                                         return;
                                     }
                                     // A gift waiting for a first Offer is the node's to say, at the take-up (the spending sheet).

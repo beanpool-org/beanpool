@@ -22,6 +22,7 @@ import { OneWayBackCard } from './OneWayBack';
 import { lockPinKey, resetLockOpenCheckForTests } from '../lib/takeover-unlock';
 import { forgetOwnerWordsStatus } from '../lib/owner-words';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
+import { wayBackOf, type HomeAnswer } from '../lib/home-cards';
 import { generateIdentity } from '../lib/identity';
 import { backToEnglish, bracketed, bypassing, showIn, xx } from '../words-xx.test-support';
 
@@ -147,9 +148,8 @@ describe('sign-in recovery (SignInRecoveryLine)', () => {
         }
     });
 
-    it('in English, as it was: "Sign-in recovery: connected (Google and Apple)"', () => {
+    it('in English: what the sign-ins do, by name; connected or not is the block\'s own heading (WayBackScreen)', () => {
         render(<SignInRecoveryLine enrolled={['google', 'apple']} hasWords={false} />);
-        expect(screen.getByText('Sign-in recovery: connected (Google and Apple)')).toBeInTheDocument();
         expect(screen.getByTestId('signin-recovery-way-back').textContent).toBe("Signing in with Google and Apple brings this account back. Your 12 words aren't saved in this browser. If you have them written down, they do too.");
         expect(bracketed()).toBe(0);
     });
@@ -212,19 +212,16 @@ describe('the recovery kit (RecoveryKitButton) and "one way back" (OneWayBackCar
     it('the card on the landing screen, with a sign-in that came back added', async () => {
         await showIn('xx');
         const identity = await generateIdentity('Bea');
-        // The node's Home answer (the card reads it where Home doesn't hand it in): the global community's 12-words door, no sign-in yet.
-        vi.mocked(api.getHome).mockResolvedValue({
-            notModified: false, etag: null,
-            answer: {
-                generatedAt: new Date().toISOString(), profile: 'global', features: {}, layout: null,
-                me: {
-                    joinedAt: new Date().toISOString(), isKeeper: false, interests: [], area: null, firstOffer: false, standing: 'member', wayBack: 'words', wordsKept: false,
-                    probation: { onProbation: true, keptPosts: 0, keptPostsNeeded: 3, ageEndsAt: new Date(Date.now() + 86_400_000).toISOString(), rules: 'words' },
-                },
-                cards: { safety: { words: true, signInLinked: false } },
+        // The node's Home answer: the global community's 12-words door, no sign-in yet.
+        const home = wayBackOf({
+            generatedAt: new Date().toISOString(), profile: 'global', features: {}, layout: null,
+            me: {
+                joinedAt: new Date().toISOString(), isKeeper: false, interests: [], area: null, firstOffer: false, standing: 'member', wayBack: 'words', wordsKept: false,
+                probation: { onProbation: true, keptPosts: 0, keptPostsNeeded: 3, ageEndsAt: new Date(Date.now() + 86_400_000).toISOString(), rules: 'words' },
             },
-        } as unknown as api.HomeRead);
-        render(<OneWayBackCard identity={identity} placement="landing" onSeeWords={() => {}} result={{ kind: 'linked', provider: 'google', recoveryStored: true }} />);
+            cards: { safety: { words: true, signInLinked: false } },
+        } as unknown as HomeAnswer);
+        render(<OneWayBackCard identity={identity} placement="landing" onSeeWords={() => {}} home={home} result={{ kind: 'linked', provider: 'google', recoveryStored: true }} />);
         // Core's one sentence in a browser's words (way-back-schedule.ts WAY_BACK_WORDS.lineBrowser, slice B2).
         expect(await screen.findByTestId('one-way-back-text')).toHaveTextContent(xx('If this browser forgets your account, this is how you get back in.'));
         expect(screen.getByTestId('link-result').textContent).toBe(xx('{provider} is added. Signing in with it also brings this account back, and your new-account limits are now the usual ones.').replace('{provider}', 'Google'));

@@ -1,5 +1,5 @@
 /**
- * The web app's Copy of the 12 words (Settings → View Recovery Phrase): the words go on the clipboard, and a minute later
+ * The web app's Copy of the 12 words (Settings → Your way back in): the words go on the clipboard, and a minute later
  * the app clears them, but only when nothing else can have been copied since. It never reads the clipboard (Chrome would
  * ask the member for permission, and the answer isn't needed). Best effort, and silent: nothing here throws or shows an
  * error.

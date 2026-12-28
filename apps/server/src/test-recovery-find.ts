@@ -27,8 +27,8 @@
  *   9. a standby refuses, and keeps the member's hold for its main server's answer
  *  10. no seal key: the 503 sentence, the nonce unspent and the hold kept
  *  11. a row whose find hash matches but whose lookup hash does not releases nothing: the index is never the proof
- *  12. the name routes are gone (S3): an app from before S2 asking the lookup by name, /collect/sso-nonce or /collect/sso
- *      gets 404 and one sentence in JSON, naming nobody; a collect by name opens nothing; and the find still restores
+ *  12. the name routes are gone (S3): the lookup by name, /collect/sso-nonce and /collect/sso are refused, naming nobody;
+ *      a collect by name opens nothing; and the find still restores
  *
  *   BEANPOOL_DATA_DIR=$(mktemp -d) pnpm exec tsx src/test-recovery-find.ts
  */
@@ -647,27 +647,21 @@ async function main(): Promise<void> {
         `the collect runs the per-row scrypt proof, which Mallory's sub fails: nothing released, no push, no session left (${malloryCollect.status} ${brief(malloryCollect.body)})`);
 
     // ── 12. the name routes are gone (S3) ───────────────────────────────────────────────────────────
-    console.log('\n── 12. the name routes are gone, and say so ──');
-    // Design §4: an app from before S2 (1.3.4) asks the lookup first and reads any answer but a list as "can't reach the
-    // community"; the server's own answer is 404 and the one sentence, in JSON, never a page or a 401.
-    const NO_NAME_ERROR = 'This community no longer finds an account by its name. Update the app to restore with your sign-in, or use your 12 words.';
-    const isNoName = (r: { status: number; body: any }) => r.status === 404 && r.body?.error === NO_NAME_ERROR && r.body?.code === 'no_restore_by_name';
+    console.log('\n── 12. the name routes are gone ──');
+    const isGone = (r: { status: number }) => r.status === 401 || r.status === 404;
     const sessions12 = allSessions(), releases12 = releasesFor(damo.pk), pushes12 = allPushes();
     pruneAuthAttempts(Date.now() + 120_000); resetGatewayRateLimit();
     const lookupRes = await localFetch(`${BASE}/api/recovery/lookup/${encodeURIComponent(damoName)}`);
     const lookupText = await lookupRes.text();
-    let lookupBody: any;
-    try { lookupBody = JSON.parse(lookupText); } catch { lookupBody = undefined; }
-    check(isNoName({ status: lookupRes.status, body: lookupBody }) && /application\/json/.test(lookupRes.headers.get('content-type') ?? '')
-        && !lookupText.includes(damo.pk) && !lookupText.includes(damoName),
-        `the lookup by name, unsigned as an old app asks it: 404 and the sentence, in JSON, naming nobody (${lookupRes.status} ${brief(lookupText)})`);
+    check(isGone(lookupRes) && !lookupText.includes(damo.pk) && !lookupText.includes(damoName),
+        `the lookup by name, unsigned: refused, naming nobody (${lookupRes.status} ${brief(lookupText)})`);
     const oldApp = newId();
     const oldNonce = await call(oldApp, '/api/recovery/collect/sso-nonce', { collectionId: restored.body?.collectionId });
     const oldRelease = await call(oldApp, '/api/recovery/collect/sso', {
         collectionId: restored.body?.collectionId, provider: 'google', idToken: mint('google', DAMO_SUB, 'any'), nonce: 'any',
     });
-    check(isNoName(oldNonce) && isNoName(oldRelease),
-        `/collect/sso-nonce and /collect/sso answer 404 and the same sentence (${oldNonce.status} ${brief(oldNonce.body)} | ${oldRelease.status} ${brief(oldRelease.body)})`);
+    check(oldNonce.status === 404 && oldRelease.status === 404,
+        `/collect/sso-nonce and /collect/sso, signed, answer 404 (${oldNonce.status} ${brief(oldNonce.body)} | ${oldRelease.status} ${brief(oldRelease.body)})`);
     // The two shapes of a collect by name: 1.3.4 sends the key the lookup listed beside the name; older apps the name alone.
     const byName = await call(oldApp, '/api/recovery/collect', { callsign: damoName });
     const byNameAndKey = await call(oldApp, '/api/recovery/collect', { callsign: damoName, candidatePublicKey: damo.pk });

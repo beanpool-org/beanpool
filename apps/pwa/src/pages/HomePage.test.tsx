@@ -62,6 +62,7 @@ import { backToEnglish, bracketed, bypassing, showIn, xx } from '../words-xx.tes
 import * as tourStore from '../lib/tour-store';
 import { HOLD_MS } from '../components/HomeCard';
 import { startWayBackShown } from '../components/OneWayBack';
+import { forgetWordsSaidForTests } from '../lib/words-kept';
 import { removedLine } from '../lib/home-layout';
 import { NOTICES_SEEN_EVENT, SKY_NO_PLACE_LINE } from '../lib/home-cards';
 import { homeCacheKey, readCachedHome, resetHomeCacheForTest, writeCachedHome } from '../lib/home-cache';
@@ -130,6 +131,7 @@ beforeEach(() => {
     vi.stubGlobal('indexedDB', memoryIndexedDB());
     resetHomeCacheForTest();
     localStorage.clear();
+    forgetWordsSaidForTests();
     resetAccountEpochForTest();
     hooks.sync = [];
     hooks.open = [];
@@ -4082,7 +4084,7 @@ describe('on a wide screen the cards stand in two or three columns, in the saved
     // card offers only what works: no sign-in, and not "one way back" (an admin here can set them up again). `/me` is never
     // asked on Home, so the first paint is what it settles on: a MutationObserver from before the first paint sees the card
     // added once and never pulled (the jump PR #2411 fixed).
-    const invited = (me: Partial<NonNullable<HomeAnswer['me']>>) => answer({ me: { ...answer().me!, wayBack: 'words', invitedBy: null, ...me } as never }, { needs: NEEDS });
+    const invited = (me: Partial<NonNullable<HomeAnswer['me']>>) => answer({ me: { ...answer().me!, wayBack: 'words', wordsKept: false, invitedBy: null, ...me } as never }, { needs: NEEDS });
     const watchSafety = () => {
         const events: string[] = [];
         const sel = '[data-testid="one-way-back-landing"], [data-testid="home-card-safety"]';

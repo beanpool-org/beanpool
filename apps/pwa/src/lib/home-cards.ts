@@ -25,7 +25,7 @@ import { readTourRecord, tourEnded } from '@beanpool/core';
 import { forumPublicOn } from '@beanpool/core';
 import { askedStillShown, starredFirst as interestsStarredFirst } from '@beanpool/core';
 import { learnHomeLines, type HomeLearnCard } from '@beanpool/core';
-import { FIRST_STEPS_WORDS, firstStepsLeft, firstStepsOver, wayBackKept, welcomeShape } from '@beanpool/core';
+import { FIRST_STEPS_WORDS, firstStepsLeft, firstStepsOver, wayBackKept, wayBackKind, welcomeShape, type WayBackState } from '@beanpool/core';
 import { FIND_COMMUNITY_WORDS, communitiesNear, communityPromiseLines, findCommunityState, isNearKm, knownCommunityCount, notAnsweringLately, t, type FindCommunityState } from '@beanpool/core';
 import { beansAmount, monthLine } from '@beanpool/core';
 import { closingDaysAway, formatCount, formatDate, formatNumber, tn, word, type WordKey } from '@beanpool/core';
@@ -371,7 +371,7 @@ export interface ShownOptions {
     hasOpenKnock?: boolean;
     hasOpenWatch?: boolean;
     knocks?: readonly { sentAt?: unknown; cancelledAt?: string }[];
-    /** The member said here that they still have their 12 words, before the node's answer says so (wayBackOf). */
+    /** The member said in this browser that they still have their 12 words (lib/words-kept.ts wordsSaidHere). */
     wordsKeptHere?: boolean;
     /**
      * The community's welcome is up and has something to say (core communityWelcomeCard, the phone's rule; slice W2):
@@ -528,8 +528,10 @@ export interface StepLine {
 export function stepLines(answer: HomeAnswer, interests: readonly string[], wordsKeptHere = false, giftAsks = false): StepLine[] {
     const s = answer.cards.steps;
     if (!s) return [];
-    const words: StepLine[] = typeof s.words === 'boolean'
-        ? [{ key: 'words', done: s.words || wordsKeptHere, text: t(FIRST_STEPS_WORDS.words) }] : [];
+    // Ticked by the one answer; no line where a sign-in is what brings the account back.
+    const { saidKept, kind } = wayBackAtHome(answer, wordsKeptHere);
+    const words: StepLine[] = typeof s.words === 'boolean' && (saidKept || kind !== 'kept')
+        ? [{ key: 'words', done: saidKept === true, text: t(FIRST_STEPS_WORDS.words) }] : [];
     if (answer.profile === 'global') {
         return [
             { key: 'name', done: true, text: t('Choose a name') },
@@ -596,9 +598,9 @@ export interface WayBackOnHome {
     /** The card is for this member at all (its schedule then decides whether it is up now). */
     forThem: boolean;
     /**
-     * "Add a sign-in" works for them: the node builds `cards.safety` only for a member who came in by the 12-words door and
-     * has no sign-in (routes/home-answer.ts safetyCard), the one member its link route takes (routes/open-join.ts
-     * linkState). Anyone else is refused (404 invite_only, 409 not_words_member), so is never offered it.
+     * "Add a sign-in" works for them: the member who came in by the 12-words door and has no sign-in linked, the one member the
+     * node's link route takes (routes/open-join.ts linkState). Anyone else is refused (404 invite_only, 409
+     * not_words_member), so is never offered it.
      */
     canAddSignIn: boolean;
     /**
@@ -621,44 +623,58 @@ export interface WayBackOnHome {
     holds: boolean;
 }
 
+/** What Home's own answer says of the member's way back here: Home's form of the one answer (lib/way-back-answer.ts). */
+export interface WayBackAtHome {
+    /** The member said they still have their 12 words: here, or by the account's word. null: the answer doesn't say. */
+    saidKept: boolean | null;
+    /** A sign-in's copy is linked here, whichever it is. null: the answer doesn't say. */
+    signIn: boolean | null;
+    kind: WayBackState['kind'];
+    /** As {@link WayBackOnHome.canAddSignIn}. */
+    canAddSignIn: boolean;
+}
+
 /**
- * Whether the member said they still have their 12 words, by the account's own word in this answer: true on `me.wordsKept`,
- * on First steps' `steps.words` (a node from before it), or for the 12-words door's own member with no `safety` body, which
- * such a node left out because they said so (safetyCard). false only where the node says not; null when it says nothing.
+ * Home's answer, read for the member's way back. The account's say-so: true on `me.wordsKept`, on First steps' `steps.words`,
+ * or for the 12-words door's own member with no `safety` body, which the node leaves out once they said so; false only where
+ * the node says not. A sign-in: `me.wayBack` `covered` is a copy linked here, `words` is none. What it doesn't say is
+ * `unknown`, never `nothing`. `saidHere`: said in this browser (lib/words-kept.ts wordsSaidHere), over what the answer says.
  */
-export function wordsSaidKept(answer: HomeAnswer): boolean | null {
-    const me = answer.me;
-    if (!me || answer.welcome || me.standing !== 'member') return null;
-    if (me.wordsKept === true || answer.cards.steps?.words === true) return true;
-    if (me.wordsKept === false || answer.cards.safety) return false;
-    return me.probation?.rules === 'words' ? true : null;
+export function wayBackAtHome(answer: HomeAnswer, saidHere = false): WayBackAtHome {
+    const me = answer.me && !answer.welcome && answer.me.standing === 'member' ? answer.me : null;
+    const door = !!me && !!answer.cards.safety;
+    const doorsOwn = door || me?.probation?.rules === 'words';
+    const account = !me ? null
+        : me.wordsKept === true || answer.cards.steps?.words === true ? true
+            : me.wordsKept === false || door ? false : doorsOwn ? true : null;
+    const saidKept = saidHere || account;
+    const signIn = me?.wayBack === 'covered' ? true : door || me?.wayBack === 'words' ? false : null;
+    return {
+        saidKept, signIn,
+        kind: wayBackKept({ saidKept, signIn: signIn === true }) ? 'kept' : wayBackKind({ saidKept, signIns: signIn === false ? [] : null }),
+        canAddSignIn: doorsOwn && signIn !== true,
+    };
 }
 
 /**
  * Who "Your way back in" is for on Home, from the Home answer alone (DESIGN-home-default-fable.md §2.5, slice D3): every
- * member whose 12 words are the only way back (`me.wayBack` `words`), however they joined, until they say they still have
- * them (the account's `me.wordsKept`, First steps' `steps.words` true, or said in this browser). A 12-words joiner with no
- * sign-in (`cards.safety`) also has it on a node from before `wayBack`. Nobody else: a sign-in's copy linked here ends it.
+ * member whose account is known to have no way back kept ({@link wayBackAtHome}), however they joined, until they say they
+ * still have their 12 words or a sign-in's copy is linked here. Nobody else: an answer that doesn't say warns nobody.
  *
- * The say-so is the account's, read from `me.wordsKept` on every answer, so it holds once First steps has gone (its days
- * up, or its last line done, which can be day one): said at sign-up, in Settings or on the phone, the card never comes
- * back (review of #3114, finding 2). A node from before that field says it through First steps' line alone.
+ * The say-so is the account's, read on every answer, so it holds once First steps has gone (its days up, or its last line
+ * done, which can be day one): said at sign-up, in Settings or on the phone, the card never comes back (review of #3114).
  */
 export function wayBackOf(answer: HomeAnswer, wordsKeptHere = false): WayBackOnHome {
     const me = answer.me;
     const none: WayBackOnHome = { forThem: false, canAddSignIn: false, startsAway: false, joinedAt: null, balance_c: null, holds: false };
     if (!me || answer.welcome || me.standing !== 'member') return none;
-    const door = !!answer.cards.safety;
-    // Core's one rule for both this card and signing out (sign-out-sheet.ts wayBackKept). `words` is the node's word that no
-    // sign-in's copy is linked; `covered` ends the card for the 12-words door's own member too, as on the phone.
-    const kept = wayBackKept({ saidKept: wordsKeptHere || wordsSaidKept(answer), signIn: me.wayBack === 'covered' });
-    const forThem = !kept && (door || me.wayBack === 'words');
+    const { kind, canAddSignIn } = wayBackAtHome(answer, wordsKeptHere);
     const joined = Date.parse(me.joinedAt ?? '');
     const balance = answer.cards.beans?.balance_c;
     return {
-        forThem,
-        canAddSignIn: door,
-        startsAway: !door,
+        forThem: kind === 'nothing',
+        canAddSignIn,
+        startsAway: !answer.cards.safety,
         joinedAt: Number.isFinite(joined) ? joined : null,
         balance_c: typeof balance === 'number' && Number.isFinite(balance) ? balance : null,
         holds: (answer.cards.deals?.open ?? 0) > 0,

@@ -46,7 +46,7 @@ function Quiz() {
 
 const SCREENS: Record<string, () => ReactNode> = {
     'settings': () => <SettingsPage identity={ME} onIdentityUpdated={noop} onBack={noop} themePreference="light" onThemePreferenceChange={noop} onReRunSetup={noop} nodeVersion="1.2.29" />,
-    'settings-seed': () => <SettingsPage identity={ME} onIdentityUpdated={noop} onBack={noop} themePreference="light" onThemePreferenceChange={noop} initialMode="seed" />,
+    'settings-seed': () => <SettingsPage identity={ME} onIdentityUpdated={noop} onBack={noop} themePreference="light" onThemePreferenceChange={noop} initialMode="way-back" />,
     'settings-diagnostics': () => <SettingsPage identity={ME} onIdentityUpdated={noop} onBack={noop} themePreference="light" onThemePreferenceChange={noop} initialMode="diagnostics" />,
     'settings-notifications': () => <SettingsPage identity={ME} onIdentityUpdated={noop} onBack={noop} themePreference="light" onThemePreferenceChange={noop} initialMode="notifications" />,
     'settings-blocked': () => <SettingsPage identity={ME} onIdentityUpdated={noop} onBack={noop} themePreference="light" onThemePreferenceChange={noop} initialMode="blocked-users" />,

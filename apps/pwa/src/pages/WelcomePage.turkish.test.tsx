@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { WelcomePage } from './WelcomePage';
 import { loadIdentity } from '../lib/identity';
+import { storedAccount } from '../lib/stored-account.test-support';
 import { resetCapturedAuthReturn } from '../lib/web-join';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
 
@@ -64,7 +65,7 @@ describe('the 12 words typed on a Turkish keyboard', () => {
         expect(boxValues()).toEqual(PLAIN);
         fireEvent.click(screen.getByRole('button', { name: 'Recover Identity' }));
         await waitFor(() => expect(onComplete).toHaveBeenCalledTimes(1));
-        expect(await loadIdentity()).toMatchObject({ publicKey: PINNED_PUBLIC_KEY, mnemonic: PLAIN });
+        expect(await storedAccount()).toMatchObject({ publicKey: PINNED_PUBLIC_KEY, mnemonic: PLAIN });
     });
 
     it('a phrase lowercased the Turkish way (\u0131) pasted into the first box: the same account', async () => {
@@ -78,6 +79,6 @@ describe('the 12 words typed on a Turkish keyboard', () => {
         expect(boxValues()).toEqual(PLAIN);
         fireEvent.click(screen.getByRole('button', { name: 'Recover Identity' }));
         await waitFor(() => expect(onComplete).toHaveBeenCalledTimes(1));
-        expect(await loadIdentity()).toMatchObject({ publicKey: PINNED_PUBLIC_KEY, mnemonic: PLAIN });
+        expect(await storedAccount()).toMatchObject({ publicKey: PINNED_PUBLIC_KEY, mnemonic: PLAIN });
     });
 });

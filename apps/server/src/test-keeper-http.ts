@@ -107,16 +107,12 @@ async function main(): Promise<void> {
     // ── 3. the deleted lookup by name, as an app from before asks it: unsigned ─────────────────
     const publicRes = await fetch(`${BASE}/api/recovery/lookup/${CALLSIGN}`);
     const publicText = await publicRes.text();
-    let publicBody: any;
-    try { publicBody = JSON.parse(publicText); } catch { publicBody = undefined; }
-    assert(publicRes.status === 404 && publicBody?.code === 'no_restore_by_name' && typeof publicBody?.error === 'string',
-        `GET /api/recovery/lookup/:callsign answers NO credentials with 404 and the sentence, in JSON (got ${publicRes.status} ${publicText.slice(0, 120)})`);
+    assert(publicRes.status === (ENFORCED ? 401 : 404),
+        `GET /api/recovery/lookup/:callsign is an address nobody serves: ${ENFORCED ? 'refused unsigned' : 'not found'} (got ${publicRes.status} ${publicText.slice(0, 120)})`);
     assert(!publicText.includes(CALLSIGN) && !publicText.includes(pubKeyHex),
         '...naming nobody: not the member who has a sign-in copy here');
 
     if (ENFORCED) {
-        assert(publicRes.status === 404,
-            'ENFORCED: the deleted lookup answers before the read gate, never 401 for a signature');
         const gated = await fetch(`${BASE}/api/members`);
         assert(gated.status === 401 || gated.status === 403,
             `...and enforcement really is on — a gated read is refused unauthenticated (got ${gated.status})`);

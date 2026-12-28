@@ -92,7 +92,7 @@ export function BringToPhone({ isPhone = false, onRemoveHere }: { isPhone?: bool
         setNote(null);
         setDigits('');
         const identity = await loadIdentity().catch(() => null);
-        const words = await getMnemonic(identity);
+        const words = await getMnemonic(identity).catch(() => null);
         if (!identity || !words || words.length !== 12) {
             setPhase('noWords');
             return;
@@ -153,7 +153,7 @@ export function BringToPhone({ isPhone = false, onRemoveHere }: { isPhone?: bool
     /** Sealed to the phone's key with this session's key, then sent once. The words come from the store again here. */
     async function seal(s: { sessionId: string; privateKeyHex: string }, phonePubHex: string): Promise<boolean> {
         const identity = await loadIdentity().catch(() => null);
-        const words = await getMnemonic(identity);
+        const words = await getMnemonic(identity).catch(() => null);
         if (!identity || !words) return false;
         const sealed = sealPairingPayloadToPhone(
             { version: 1, publicKey: identity.publicKey, mnemonic: words, callsign: identity.callsign || '' },

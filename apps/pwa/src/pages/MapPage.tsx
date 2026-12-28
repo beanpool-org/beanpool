@@ -57,6 +57,7 @@ import { CommonsInfoModal } from '../components/CommonsInfoModal';
 import { ProfileGateModal } from '../components/ProfileGateModal';
 import { TagPicker } from '../components/TagPicker';
 import { getProfileStatus, type ProfileStatus } from '../lib/profile-status';
+import { NO_ANSWER_WORDS } from '../lib/no-answer';
 import { getBlockedUsers, onBlocklistUpdated } from '../lib/blocklist';
 import { withJitter } from '../lib/jitter';
 import { onSyncActivity } from '../lib/sync';
@@ -112,6 +113,7 @@ const NEAR_WAIT_MS = 1500;
 // Simple deterministic hash for consistent pin placement
 /** Why the profile gate stops a new post: the whole sentence for what is missing (the phone's, and MarketplacePage's for an accept). */
 function postGateSentence(status: ProfileStatus): string {
+    if (status.notRead) return t(NO_ANSWER_WORDS.line);
     if (status.missingName && status.missingAvatar) return t("Your community likes to know who they're dealing with, so you need a name and a photo before you can post. It only takes a moment.");
     if (status.missingName) return t("Your community likes to know who they're dealing with, so you need a name before you can post. It only takes a moment.");
     return t("Your community likes to know who they're dealing with, so you need a photo before you can post. It only takes a moment.");
@@ -335,7 +337,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     const { scope: audienceScope, groupId: targetGroupId } = audience;
     const audienceNow = useRef(audience);
     audienceNow.current = audience;
-    const [profileGateMsg, setProfileGateMsg] = useState<string | null>(null);
+    const [profileGate, setProfileGate] = useState<ProfileStatus | null>(null);
     const [showCommonsInfo, setShowCommonsInfo] = useState(false);
     const [showPricingGuide, setShowPricingGuide] = useState(false);
     const [newPostType, setNewPostType] = useState<'offer' | 'need' | 'poll' | 'event'>('need');
@@ -746,7 +748,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         newPostFromCalendar.current = false;
         setCalendarOpen(true);
     }
-    useEffect(() => { if (!showNewPost && !profileGateMsg) newPostFromCalendar.current = false; }, [showNewPost, profileGateMsg]);
+    useEffect(() => { if (!showNewPost && !profileGate) newPostFromCalendar.current = false; }, [showNewPost, profileGate]);
     // An event's Edit saved: back on that event, the composer's way back used up (App openSavedEvent).
     function showSavedEvent(id: string) {
         if (onEventSaved) onEventSaved(id);
@@ -1091,10 +1093,10 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             getProfileStatus(identity),
             Promise.resolve().then(() => communityInfoOnce()).catch(() => null),
         ]);
-        if (!postRulesFor((info?.features as { beans?: unknown } | undefined)?.beans !== false).profilePhoto) status.missingAvatar = false;
-        if (status.missingName || status.missingAvatar) {
+        if (!postRulesFor((info?.features as { beans?: unknown } | undefined)?.beans !== false).profilePhoto) { status.missingAvatar = false; status.notRead = false; }
+        if (status.missingName || status.missingAvatar || status.notRead) {
             draftTopicRef.current = null;
-            setProfileGateMsg(postGateSentence(status));
+            setProfileGate(status);
             return;
         }
         setShowNewPost(true);
@@ -3494,11 +3496,11 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 </button>
             )}
 
-            {profileGateMsg && (
+            {profileGate && (
                 <ProfileGateModal
-                    message={profileGateMsg}
-                    onSetup={() => { setProfileGateMsg(null); onNavigate?.('profile-setup'); }}
-                    onClose={() => { setProfileGateMsg(null); closedBackIfDoor(); backToCalendarIfFromIt(); }}
+                    message={postGateSentence(profileGate)}
+                    onSetup={profileGate.notRead ? undefined : () => { setProfileGate(null); onNavigate?.('profile-setup'); }}
+                    onClose={() => { setProfileGate(null); closedBackIfDoor(); backToCalendarIfFromIt(); }}
                 />
             )}
         </div>

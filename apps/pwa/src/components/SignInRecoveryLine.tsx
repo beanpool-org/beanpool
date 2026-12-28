@@ -1,5 +1,6 @@
 /**
- * Settings: whether a sign-in also brings this account back (G11-c). A browser member of the global community has the
+ * "A sign-in" on Settings' Your way back in (components/WayBackScreen.tsx, whose heading says connected or not): whether a
+ * sign-in also brings this account back (G11-c). A browser member of the global community has the
  * sign-in they joined with; a phone may have connected others. Read from the node (`enrolledSso`), never assumed.
  * Nothing is drawn while the node has not answered, or when it could not be asked: a line that guessed would either
  * frighten a member who is covered or reassure one who is not.
@@ -46,7 +47,7 @@ export const SIGN_IN_COPY_WORDS_ONLY = LINE_WORDS.wordsOnly;
  * A browser that holds no 12 words (web-restore.ts openRestoredAccount kept the key alone: the copy carried none, or
  * they did not re-derive the key) is never told they are here, or that they are its way back. What is true instead:
  * written down, they still bring the account back; without them, the ways back are the ones the node lists. Settings
- * says it wherever the words were promised (this line, View Recovery Phrase, signing out).
+ * says it wherever the words were promised (this line, the 12 words on the same screen, signing out).
  */
 export const NO_WORDS_HERE = LINE_WORDS.noWords;
 
@@ -98,46 +99,38 @@ export function SignInRecoveryLine({ enrolled, hasWords, phoneLater = [], keepsN
     const english = signInNames(enrolled);
     const names = english ? signInNamesWords(english) : null;
     return (
-        <div data-testid="signin-recovery" role="status"
-            className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white border border-nature-200 dark:border-nature-800 shadow-sm flex items-start gap-3">
-            <span className="text-xl" aria-hidden="true">{names ? '✅' : '🔑'}</span>
-            <div className="flex-1 min-w-0 break-words">
-                <div className="text-[15px] font-bold">
-                    {names ? t('Sign-in recovery: connected ({names})', { names }) : t('Sign-in recovery: not connected')}
-                </div>
-                {/* nature-600: 500 on white is 3.3:1 (measured by e2e/signin-recovery-check.mjs, as the line below). */}
-                <div data-testid="signin-recovery-way-back" className="text-xs font-normal text-nature-600 dark:text-nature-400">
-                    {names
-                        ? hasWords
-                            ? t('Signing in with {names} also brings this account back, as your 12 words do.', { names })
-                            : t("Signing in with {names} brings this account back. Your 12 words aren't saved in this browser. If you have them written down, they do too.", { names })
-                        : hasWords
-                            ? t('Your 12 words are the way back to this account. Keep them safe.')
-                            : twoSentences(noWordsHere(), waysBackWithoutWords(enrolled))}
-                </div>
-                {/* Where the copy is, connected or not (VR0): said by the server's own list, so never a guess. "None" only
-                    for an empty list: one naming only a sign-in this app no longer offers (GitHub) still has a copy. */}
-                {(names || enrolled.length === 0) && (
-                    <div data-testid="signin-recovery-where" className="mt-1.5 text-xs font-normal text-nature-600 dark:text-nature-400">
-                        {names
-                            ? (keepsNoCopies ? twoSentences(t(LINE_WORDS.keptHere), t(LINE_WORDS.keptFromBefore)) : t(LINE_WORDS.keptHere))
-                            : keepsNoCopies ? t(LINE_WORDS.keepsNoCopies) : t(LINE_WORDS.noneHere)}
-                    </div>
-                )}
-                {names && (
-                    // nature-600: 500 on white is 3.3:1, too faint for a sentence this long (measured by
-                    // e2e/signin-recovery-check.mjs; 600 is 4.9:1, and dark's 400 on nature-900 is 4.6:1).
-                    <div data-testid="signin-recovery-openers" className="mt-1.5 text-xs font-normal text-nature-600 dark:text-nature-400">
-                        {hasWords ? twoSentences(t(LINE_WORDS.openers), t(LINE_WORDS.wordsOnly)) : t(LINE_WORDS.openers)}
-                    </div>
-                )}
-                {identity && toRefresh.map((p) => <RefreshSignIn key={p} identity={identity} provider={p} navigate={navigate} origin={origin} />)}
-                {phoneLater.length > 0 && (
-                    <div data-testid="signin-recovery-phone-later" className="mt-1.5 text-xs font-normal text-nature-600 dark:text-nature-400">
-                        {phoneLater.map((line) => <p key={line} className="m-0 mt-1 first:mt-0"><BoldWords text={line} /></p>)}
-                    </div>
-                )}
+        <div data-testid="signin-recovery" role="status" className="min-w-0 break-words text-nature-900 dark:text-white">
+            <div data-testid="signin-recovery-way-back" className="text-sm leading-relaxed text-nature-800 dark:text-nature-100">
+                {names
+                    ? hasWords
+                        ? t('Signing in with {names} also brings this account back, as your 12 words do.', { names })
+                        : t("Signing in with {names} brings this account back. Your 12 words aren't saved in this browser. If you have them written down, they do too.", { names })
+                    : hasWords
+                        ? t('Your 12 words are the way back to this account. Keep them safe.')
+                        : twoSentences(noWordsHere(), waysBackWithoutWords(enrolled))}
             </div>
+            {/* Where the copy is, connected or not (VR0): said by the server's own list, so never a guess. "None" only
+                for an empty list: one naming only a sign-in this app no longer offers (GitHub) still has a copy. */}
+            {(names || enrolled.length === 0) && (
+                <div data-testid="signin-recovery-where" className="mt-1.5 text-xs font-normal text-nature-700 dark:text-nature-400">
+                    {names
+                        ? (keepsNoCopies ? twoSentences(t(LINE_WORDS.keptHere), t(LINE_WORDS.keptFromBefore)) : t(LINE_WORDS.keptHere))
+                        : keepsNoCopies ? t(LINE_WORDS.keepsNoCopies) : t(LINE_WORDS.noneHere)}
+                </div>
+            )}
+            {names && (
+                // nature-700, as the small lines beside it: 4.5:1 or more on the page's own colour too, where 600 is 4.27:1
+                // (e2e/dark-class-check.mjs measures it there; Settings draws a white sheet behind it).
+                <div data-testid="signin-recovery-openers" className="mt-1.5 text-xs font-normal text-nature-700 dark:text-nature-400">
+                    {hasWords ? twoSentences(t(LINE_WORDS.openers), t(LINE_WORDS.wordsOnly)) : t(LINE_WORDS.openers)}
+                </div>
+            )}
+            {identity && toRefresh.map((p) => <RefreshSignIn key={p} identity={identity} provider={p} navigate={navigate} origin={origin} />)}
+            {phoneLater.length > 0 && (
+                <div data-testid="signin-recovery-phone-later" className="mt-1.5 text-xs font-normal text-nature-700 dark:text-nature-400">
+                    {phoneLater.map((line) => <p key={line} className="m-0 mt-1 first:mt-0"><BoldWords text={line} /></p>)}
+                </div>
+            )}
         </div>
     );
 }

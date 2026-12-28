@@ -9,7 +9,7 @@ import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import fs from 'node:fs';
 import path from 'node:path';
-import { useSubpageAtTop } from '../subpage-at-top';
+import { useStepAtTop, useSubpageAtTop } from '../subpage-at-top';
 
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -78,5 +78,48 @@ describe('phone Settings: a subpage opens at its top; Back puts the list back (W
         expect(src).toContain("useSubpageAtTop<KeyboardAwareScrollViewRef, SettingsMode>(mode, 'menu')");
         expect(src).toContain('ref={settingsScroll.ref}');
         expect(src).toContain('onScroll={settingsScroll.onScroll}');
+    });
+});
+
+/** Settings' card holds the sign-out sheet, then its question in the same place, under the identity card (walk of 1.4.12, A8). */
+describe('phone Settings: the sign-out question opens with its title in sight', () => {
+    type Step = 'closed' | 'sheet' | 'question' | 'delete';
+    const card = { y: 0 };
+    const seen = { current: view };
+    function Steps({ step }: { step: Step }) {
+        useStepAtTop(seen, step, (s) => (s === 'question' ? card.y - 16 : null));
+        return null;
+    }
+    const at = async (step: Step) => { await act(async () => { root.render(createElement(Steps, { step }) as any); }); };
+
+    it('the question scrolls to its card, not to the identity card above it; the sheet, Go back and Cancel scroll nothing', async () => {
+        await at('closed');
+        await at('sheet');
+        card.y = 520;
+        expect(scrolls).toEqual([]);
+        await at('question');
+        expect(scrolls).toEqual([504]);
+        // Drawn again on the same step (the phone's lock comes up, the facts are read): it stays where the member has it.
+        await at('question');
+        await at('sheet');
+        await at('closed');
+        expect(scrolls).toEqual([504]);
+        card.y = 640;
+        await at('question');
+        expect(scrolls, 'the card where it is now').toEqual([504, 624]);
+    });
+
+    it('never above the top', async () => {
+        card.y = 4;
+        await at('sheet');
+        await at('question');
+        expect(scrolls).toEqual([0]);
+    });
+
+    it('the Settings screen measures the card and wires the question to it', () => {
+        const src = fs.readFileSync(path.resolve(__dirname, '../../app/(tabs)/settings.tsx'), 'utf-8');
+        expect(src).toContain("useStepAtTop(settingsScroll.ref, signOutStep, (step) => (step === 'question' ? signOutCardY.current - 16 : null));");
+        const sheet = src.slice(src.indexOf("{mode === 'signOut' && identity && ("), src.indexOf('<SignOutSheet'));
+        expect(sheet).toContain('onLayout={(e) => { signOutCardY.current = e.nativeEvent.layout.y; }}');
     });
 });

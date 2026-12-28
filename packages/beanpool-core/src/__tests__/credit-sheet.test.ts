@@ -181,3 +181,33 @@ describe('the old modal\'s words are gone from the sheet', () => {
         }
     });
 });
+
+// The node refuses a vouch for a member whose line, or whose confirmed part of it, an admin froze (engine/vouchers.ts), and
+// the sheet may be open as the freeze arrives: it is read again from the new answer.
+describe('a freeze, on either part', () => {
+    const PART_FROZEN: CreditStandingAnswer = { ...THREE_SOURCES, knownFrozen: true, knownGrant_c: 0, floor_c: -b(500), usableFloor_c: -b(500) };
+    const CONFIRMED_ONLY_FROZEN: CreditStandingAnswer = { ...NO_LINE, knownFrozen: true };
+    const WHOLE_FROZEN: CreditStandingAnswer = { ...THREE_SOURCES, creditFrozen: true };
+
+    it('never says more people can vouch', () => {
+        for (const a of [PART_FROZEN, CONFIRMED_ONLY_FROZEN, WHOLE_FROZEN]) {
+            expect(texts(creditSheet(a), 'change').join(' ')).not.toMatch(/More people can vouch/);
+            expect(texts(creditSheet(a), 'change').length).toBeGreaterThan(0);
+        }
+    });
+
+    it('with no line left, says it is frozen, and nothing about a line that opens with a first trade', () => {
+        for (const a of [CONFIRMED_ONLY_FROZEN, WHOLE_FROZEN]) {
+            const s = creditSheet(a);
+            expect(texts(s, 'line')).toEqual(['Your credit line is frozen by an admin. You can still sell and receive Beans.']);
+            expect(part(s, 'reading').rows.map((r) => r.mark)).toEqual(['dot', 'zero', 'fee', 'colours', 'left', 'right']);
+            expect(allWords(s).join(' ')).not.toMatch(/no credit line yet|first completed trade/);
+        }
+    });
+
+    it('with another part still working, the line and its marks read as before', () => {
+        const s = creditSheet(PART_FROZEN);
+        expect(texts(s, 'line')[0]).toBe('Your balance can go down to −500. It is made of:');
+        expect(part(s, 'reading').rows.map((r) => r.mark)).toContain('limit');
+    });
+});

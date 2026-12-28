@@ -95,8 +95,9 @@ const channel = (over: Partial<api.MemberCreatorChannel>): api.MemberCreatorChan
     id: 'c1', platform: 'youtube', url: 'https://youtube.com/@riverside', handle: '@riverside', category: 'food',
     isPrimaryVideo: true, supportsAutolist: true, oauthVerifiedAt: null, syndicateToNode: true, ...over,
 });
+// Each post from its own member: these tests are about pages kept, not about one person's run folding (PulsePage.fold.test.tsx).
 const feedItem = (id: string, title: string): api.PulseFeedItem => ({
-    id, ownerPubkey: 'owner-1', url: `https://youtube.com/watch?v=${id}`, platform: 'youtube', category: 'food', title,
+    id, ownerPubkey: `owner-${id}`, url: `https://youtube.com/watch?v=${id}`, platform: 'youtube', category: 'food', title,
     thumbnailUrl: null, callsign: 'GreenThumb', avatarUrl: null, source: 'user', isVerified: false, publishedAt: null,
 } as api.PulseFeedItem);
 

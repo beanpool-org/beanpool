@@ -11,7 +11,7 @@ import 'leaflet/dist/leaflet.css';
 import markerIconUrl from 'leaflet/dist/images/marker-icon.png';
 import markerIcon2xUrl from 'leaflet/dist/images/marker-icon-2x.png';
 import markerShadowUrl from 'leaflet/dist/images/marker-shadow.png';
-import { t } from '@beanpool/core';
+import { areaRingColour, t } from '@beanpool/core';
 import { type RadiusSettings } from '../lib/geo';
 
 interface Props {
@@ -101,8 +101,9 @@ export function RadiusPickerPage({ initial, defaultRadius = 20, nodeCenter, onAp
         // Circle overlay
         const circle = L.circle(center, {
             radius: radiusKm * 1000,
-            color: '#f59e0b',
-            fillColor: '#f59e0b',
+            // The library's ring for an area on a map: these tiles are light in every look.
+            color: areaRingColour(false),
+            fillColor: areaRingColour(false),
             fillOpacity: 0.12,
             weight: 2,
             dashArray: '6, 6',
@@ -242,7 +243,7 @@ export function RadiusPickerPage({ initial, defaultRadius = 20, nodeCenter, onAp
                     aria-label={t('Reset location settings')}
                     className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-md"
                     style={{
-                        background: 'none', border: 'none', color: '#ef4444',
+                        background: 'none', border: 'none', color: 'var(--bp-ink-danger)',
                         fontSize: '0.85rem', cursor: 'pointer', fontFamily: 'inherit',
                     }}
                 >
@@ -341,7 +342,7 @@ export function RadiusPickerPage({ initial, defaultRadius = 20, nodeCenter, onAp
                     marginBottom: '0.5rem',
                 }}>
                     <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>{t('Search radius')}</span>
-                    <span style={{ fontSize: '1.1rem', fontWeight: 700, color: '#f59e0b' }}>
+                    <span style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--bp-ink-warning)' }}>
                         {radiusKm < 1 ? t('{n}m', { n: Math.round(radiusKm * 1000) }) : t('{distance} km', { distance: radiusKm })}
                     </span>
                 </div>
@@ -357,7 +358,7 @@ export function RadiusPickerPage({ initial, defaultRadius = 20, nodeCenter, onAp
                     className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-sm"
                     style={{
                         width: '100%',
-                        accentColor: '#f59e0b',
+                        accentColor: 'var(--bp-ink-warning)',
                         marginBottom: '0.75rem',
                     }}
                 />
@@ -401,8 +402,8 @@ export function RadiusPickerPage({ initial, defaultRadius = 20, nodeCenter, onAp
                     className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
                     style={{
                         width: '100%', padding: '0.85rem', borderRadius: '12px',
-                        background: picked ? 'linear-gradient(135deg, #f59e0b, #d97706)' : 'var(--border-secondary)',
-                        border: 'none', color: picked ? '#fff' : 'var(--text-muted)', fontSize: '1rem',
+                        background: picked ? 'var(--bp-gold-fill)' : 'var(--border-secondary)',
+                        border: 'none', color: picked ? 'var(--bp-gold-on)' : 'var(--text-muted)', fontSize: '1rem',
                         fontWeight: 700, cursor: picked ? 'pointer' : 'not-allowed', fontFamily: 'inherit',
                         boxShadow: picked ? '0 4px 16px rgba(245, 158, 11, 0.3)' : 'none',
                         opacity: picked ? 1 : 0.6,
@@ -418,7 +419,7 @@ export function RadiusPickerPage({ initial, defaultRadius = 20, nodeCenter, onAp
                         style={{
                             width: '100%', padding: '0.85rem', borderRadius: '12px',
                             background: 'transparent',
-                            border: '1px solid #ef4444', color: '#ef4444', fontSize: '1rem',
+                            border: '1px solid var(--bp-ink-danger)', color: 'var(--bp-ink-danger)', fontSize: '1rem',
                             fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
                             marginTop: '0.75rem',
                         }}

@@ -345,7 +345,7 @@ export function MyDealsModal({
                     <div className="flex justify-between items-center px-6 py-4 border-b border-nature-100 dark:border-nature-800 shrink-0">
                         <div>
                             <h3 id="my-deals-title" className="text-xl font-black text-nature-900 dark:text-white">{t('Your deals')}</h3>
-                            <p className="text-xs text-nature-500 dark:text-nature-400 font-medium">
+                            <p className="text-xs text-text-muted font-medium">
                                 {titleRowText}
                             </p>
                         </div>
@@ -353,7 +353,7 @@ export function MyDealsModal({
                             ref={closeBtnRef}
                             onClick={onClose}
                             aria-label={t('Close Your deals')}
-                            className={`${preview ? 'min-h-[44px] min-w-[44px]' : 'w-8 h-8'} rounded-full bg-nature-100 dark:bg-nature-800 flex items-center justify-center text-nature-500 dark:text-nature-200 hover:bg-nature-200 dark:hover:bg-nature-700 transition-colors font-bold focus-visible:ring-2 focus-visible:ring-nature-500`}
+                            className={`${preview ? 'min-h-[44px] min-w-[44px]' : 'w-8 h-8'} rounded-full bg-nature-100 dark:bg-nature-800 flex items-center justify-center text-text-muted dark:text-nature-200 hover:bg-nature-200 dark:hover:bg-nature-700 transition-colors font-bold focus-visible:ring-2 focus-visible:ring-nature-500`}
                         >
                             ✕
                         </button>
@@ -377,7 +377,7 @@ export function MyDealsModal({
                                 className={`flex-1 flex gap-2 justify-center items-center px-1 py-2 text-sm font-bold leading-tight rounded-lg transition-all ${preview ? 'min-h-[44px] ' : ''}${
                                     dealsTab === tab.id
                                         ? 'bg-white dark:bg-nature-900 text-nature-900 dark:text-white shadow-sm'
-                                        : 'text-nature-500 hover:text-nature-700 dark:text-nature-300 dark:hover:text-nature-300'
+                                        : 'text-text-muted hover:text-nature-700 dark:text-nature-300 dark:hover:text-nature-300'
                                 }`}
                             >
                                 <span className="text-center">{tab.label}</span>
@@ -433,7 +433,7 @@ export function MyDealsModal({
                             <h4 className="font-bold text-lg text-nature-900 dark:text-white mb-2">
                                 {dealsTab === 'history' ? t('No history yet') : dealsTab === 'pending' ? t('No deals in progress') : t('No active posts')}
                             </h4>
-                            <p className="text-nature-500 dark:text-nature-400 text-sm mb-6 max-w-xs">
+                            <p className="text-text-muted text-sm mb-6 max-w-xs">
                                 {dealsTab === 'active'
                                     ? t('Post an offer or need to get started on the marketplace!')
                                     : dealsTab === 'pending'
@@ -540,13 +540,13 @@ export function MyDealsModal({
                                                                         {standingLines.chip()}
                                                                     </span>
                                                                 )}
-                                                                <span className="text-[10px] text-nature-400 font-bold">
+                                                                <span className="text-[10px] text-text-muted font-bold">
                                                                     {dealDate(item.createdAt)}
                                                                 </span>
                                                             </div>
                                                             <div className="flex items-center shrink-0 whitespace-nowrap ml-auto">
                                                                 {/* A cancelled or turned-down deal moved nothing: its figure has no sign and no loss colour (W19). */}
-                                                                <span data-testid={`deal-amount-${item.id}`} className={`font-black text-sm ${movesNoBeans(item) ? 'text-nature-500 dark:text-nature-400' : isBuyer ? 'text-red-500 dark:text-red-300' : 'text-emerald-500 dark:text-emerald-400'}`}>
+                                                                <span data-testid={`deal-amount-${item.id}`} className={`font-black text-sm ${movesNoBeans(item) ? 'text-text-muted' : isBuyer ? 'text-red-500 dark:text-red-300' : 'text-emerald-500 dark:text-emerald-400'}`}>
                                                                     <BeansAmount amount_c={item.amount_c} sign={movesNoBeans(item) ? '' : isBuyer ? '−' : '+'} unknown={beans(item.amount_c)} />
                                                                 </span>
                                                             </div>
@@ -576,7 +576,7 @@ export function MyDealsModal({
                                                     </div>
                                                 </div>
                                                 <div className="flex justify-between items-end">
-                                                    <p className="text-[11px] text-nature-500 dark:text-nature-400 font-medium">
+                                                    <p className="text-[11px] text-text-muted font-medium">
                                                         <Sentence
                                                             text={isBuyer ? t('Bought from {who}') : t('Sold to {who}')}
                                                             parts={{ who: <span className="text-nature-800 dark:text-nature-300 font-bold">{partnerCallsign}</span> }}
@@ -650,12 +650,12 @@ export function MyDealsModal({
                                                                     {chip.label}
                                                                 </span>
                                                             )}
-                                                            <span className="text-[10px] text-nature-400 font-bold shrink-0 whitespace-nowrap">
+                                                            <span className="text-[10px] text-text-muted font-bold shrink-0 whitespace-nowrap">
                                                                 {dealDate(item.createdAt)}
                                                             </span>
                                                         </div>
                                                         <div className="flex items-center shrink-0 whitespace-nowrap ml-auto">
-                                                            <span className={`font-black text-sm whitespace-nowrap shrink-0 ${movesNoBeans(item) ? 'text-nature-500 dark:text-nature-400' : isBuyer ? 'text-bp-ink-danger' : 'text-emerald-500 dark:text-emerald-400'}`}>
+                                                            <span className={`font-black text-sm whitespace-nowrap shrink-0 ${movesNoBeans(item) ? 'text-text-muted' : isBuyer ? 'text-bp-ink-danger' : 'text-emerald-500 dark:text-emerald-400'}`}>
                                                                 <BeansAmount amount_c={item.amount_c} sign={movesNoBeans(item) ? '' : isBuyer ? '−' : '+'} unknown={beans(item.amount_c)} />
                                                             </span>
                                                         </div>
@@ -695,7 +695,7 @@ export function MyDealsModal({
 
                                             {dealsTab === 'history' && (
                                                 <div className="flex flex-wrap justify-between items-end gap-2 mt-2">
-                                                    <p className="text-[11px] text-nature-500 dark:text-nature-400 font-medium">
+                                                    <p className="text-[11px] text-text-muted font-medium">
                                                         {isBuyer ? t('Bought from {who}', { who: partnerCallsign }) : t('Sold to {who}', { who: partnerCallsign })}
                                                     </p>
                                                     {isCompleted && (
@@ -788,7 +788,7 @@ export function MyDealsModal({
                                                         {item.title}
                                                     </h4>
                                                     <p className={`text-[11px] font-bold uppercase tracking-wide ${
-                                                        isActionRequired ? 'text-amber-800 dark:text-amber-400' : 'text-nature-500 dark:text-nature-400'
+                                                        isActionRequired ? 'text-amber-800 dark:text-amber-400' : 'text-text-muted'
                                                     }`}>
                                                         {(() => {
                                                             if (standingTaken) {

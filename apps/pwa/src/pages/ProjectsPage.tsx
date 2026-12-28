@@ -1088,7 +1088,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                 </div>
                 )}
                 {!showEnterprises ? null : loading ? (
-                <div className="p-8 text-center text-text-muted dark:text-nature-500">{t('Loading enterprises…')}</div>
+                <div className="p-8 text-center text-text-muted">{t('Loading enterprises…')}</div>
                 ) : filteredEnterprises.length === 0 ? null
                 : (
                     <div className="p-4 max-w-lg sm:max-w-2xl lg:max-w-4xl xl:max-w-7xl mx-auto w-full grid grid-cols-[repeat(auto-fill,minmax(min(100%,20rem),1fr))] gap-4">

@@ -47,8 +47,7 @@ describe('the Commons screens name no dark-only colour', () => {
     });
 
     it("the info sheet types no word colour of its own: every one is a class that follows the look", () => {
-        // The tier table's own `color` is the dark looks' bright one, read only through `dark:` (--rate).
-        const drawn = read('components/CommonsInfoModal.tsx').replace(/const BRACKETS = \[[\s\S]*?\n\];/, '');
+        const drawn = read('components/CommonsInfoModal.tsx');
         expect(drawn).not.toMatch(/\bcolor: (?:'#|b\.color|activeTab)/);
     });
 

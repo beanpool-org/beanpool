@@ -295,7 +295,7 @@ export function ChannelsPage({ identity, onBack, onViewFeed, onSharePost }: Prop
                                         <h3 className="font-bold text-base text-nature-950 dark:text-white m-0 truncate">
                                             <span className="mr-1.5">{platformMeta(channel.platform).icon}</span>
                                             <span>{name}</span>
-                                            {channel.handle && <span className="font-normal text-nature-500 dark:text-nature-400"> · {channel.handle}</span>}
+                                            {channel.handle && <span className="font-normal text-text-muted"> · {channel.handle}</span>}
                                         </h3>
                                         {channel.oauthVerifiedAt && (
                                             <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-bp-chip-ok-tint text-bp-chip-ok-ink border border-transparent shrink-0">
@@ -304,7 +304,7 @@ export function ChannelsPage({ identity, onBack, onViewFeed, onSharePost }: Prop
                                         )}
                                     </div>
 
-                                    <p className="text-xs text-nature-500 dark:text-nature-400 mb-4">
+                                    <p className="text-xs text-text-muted mb-4">
                                         {channel.isPrimaryVideo ? t('{listing} · main video channel', { listing: listingWords(channel) }) : listingWords(channel)}
                                     </p>
 
@@ -371,7 +371,7 @@ export function ChannelsPage({ identity, onBack, onViewFeed, onSharePost }: Prop
 
                                     {/* OAuth informational notice (Task 2 parity guardrail) */}
                                     {isOauthPlatform && !channel.oauthVerifiedAt && (
-                                        <div className="text-[11px] text-nature-500 dark:text-nature-400 bg-nature-50 dark:bg-nature-950/60 p-2.5 rounded-xl border border-nature-100 dark:border-nature-800 my-2 leading-relaxed">
+                                        <div className="text-[11px] text-text-muted bg-nature-50 dark:bg-nature-950/60 p-2.5 rounded-xl border border-nature-100 dark:border-nature-800 my-2 leading-relaxed">
                                             <span aria-hidden="true">📱</span> <strong>{t('Creator account linking:')}</strong> <span>{t('Automatic feed sync via OAuth is configured on the phone app. On the web client, you can share individual posts directly with "{button}" below.', { button: t('+ Share post') })}</span>
                                         </div>
                                     )}
@@ -445,7 +445,7 @@ export function ChannelsPage({ identity, onBack, onViewFeed, onSharePost }: Prop
                                             <span className={`text-xs font-bold ${active ? 'text-terra-900 dark:text-terra-300' : 'text-nature-900 dark:text-white'}`}>
                                                 {platformName(p.id)}
                                             </span>
-                                            <span className="text-[10px] text-nature-500 dark:text-nature-400 mt-0.5">
+                                            <span className="text-[10px] text-text-muted mt-0.5">
                                                 {t(LISTING_LABEL[p.listing])}
                                             </span>
                                         </button>
@@ -590,7 +590,7 @@ export function ChannelsPage({ identity, onBack, onViewFeed, onSharePost }: Prop
                             <button
                                 type="button"
                                 onClick={() => setCrossPostPrompt(null)}
-                                className="w-full py-2 text-xs text-nature-500 dark:text-nature-400 hover:text-nature-800 dark:hover:text-white bg-transparent border-none cursor-pointer"
+                                className="w-full py-2 text-xs text-text-muted hover:text-nature-800 dark:hover:text-white bg-transparent border-none cursor-pointer"
                             >
                                 {crossPostPrompt.several ? t('Keep all — I post different things') : t('Both — I post different things')}
                             </button>

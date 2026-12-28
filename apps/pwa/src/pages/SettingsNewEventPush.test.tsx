@@ -125,7 +125,7 @@ describe('Settings → Notifications → When someone posts a new event (notific
                 // Light and dark: a dark colour beside every light one, the palette the rows around it use.
                 expect(row!.className.split(/\s+/)).toEqual(expect.arrayContaining(['border-nature-200', 'dark:border-nature-800']));
                 expect(screen.getByText(SWITCH).className.split(/\s+/)).toEqual(expect.arrayContaining(['text-nature-900', 'dark:text-white']));
-                expect(screen.getByText(LINE).className.split(/\s+/)).toEqual(expect.arrayContaining(['text-nature-500', 'dark:text-nature-400']));
+                expect(screen.getByText(LINE).className.split(/\s+/)).toContain('text-text-muted');
             });
         }
     }

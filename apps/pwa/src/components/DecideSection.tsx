@@ -374,7 +374,7 @@ export function DecideSection({
                                 className={`w-full sm:w-auto py-2.5 px-5 rounded-xl font-bold text-sm shadow-md transition-all active:scale-95 break-words sm:whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
                                     canPropose && !hasOpenDecision
                                         ? 'bg-bp-sage-fill hover:bg-bp-sage-hover text-bp-sage-on'
-                                        : 'bg-nature-100 dark:bg-nature-800 text-text-muted dark:text-nature-500 cursor-not-allowed border border-border-primary dark:border-nature-700/50'
+                                        : 'bg-nature-100 dark:bg-nature-800 text-text-muted cursor-not-allowed border border-border-primary dark:border-nature-700/50'
                                 }`}
                             >
                                 {t('+ Propose Decision')}

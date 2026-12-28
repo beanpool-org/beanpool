@@ -20,7 +20,8 @@
  */
 
 import { LanguageSwitch } from '../components/LanguageSwitch';
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
+import { lazyPage } from '../lib/lazy-page';
 import type { BeanPoolIdentity } from '../lib/identity';
 import type { AppStoreVersions, CommunityInfo } from '../lib/api';
 import { connectToAnchor, reconnectToAnchor } from '../lib/sync';
@@ -38,7 +39,7 @@ import { webAppHost } from '../lib/former-address';
 import { getNodeApiUrl } from '../lib/api';
 import { askedElsewhereLine, joinHeading, useAskedCommunityName, useOwnCommunityName } from '../lib/join-names';
 
-const MapPage = lazy(() => import('./MapPage').then(m => ({ default: m.MapPage })));
+const MapPage = lazyPage(() => import('./MapPage').then(m => ({ default: m.MapPage })));
 
 import { FORUM_HOME_WORDS, forumPublicOn, helpSheetFor, t, webHelpKey, word, type WordKey } from '@beanpool/core';
 import { ForumVisitorPage } from './ForumVisitorPage';

@@ -7,6 +7,7 @@
  */
 
 import { generateMnemonic, mnemonicToKeypair } from './mnemonic';
+import { withoutWords } from './without-words';
 
 const DB_NAME = 'beanpool-identity';
 const STORE_NAME = 'keys';
@@ -23,7 +24,8 @@ export interface BeanPoolIdentity {
     privateKey: string;   // Hex-encoded Ed25519 private key (never leaves device)
     callsign: string;     // Human-readable name
     createdAt: string;
-    mnemonic?: string[];  // 12-word recovery phrase (optional for legacy identities)
+    mnemonic?: string[];  // 12-word recovery phrase: only on an account just made or brought back, never on one read from the store
+    hasWords?: true;      // the store holds this account's 12 words, left there (lib/without-words.ts); never stored
 }
 
 /*
@@ -137,6 +139,13 @@ function storedPendingJoin(value: unknown): PendingJoin | undefined {
     return { ...p, provider: null };
 }
 
+/** An account as a slot keeps it: with the 12 words the store has for its key when it brings none, and never the readers' flag. */
+function asKept(stored: BeanPoolIdentity | undefined, account: BeanPoolIdentity): BeanPoolIdentity {
+    const { hasWords: _readersOwn, ...own } = account;
+    if (own.mnemonic?.length || !stored?.mnemonic?.length || stored.publicKey !== own.publicKey) return own;
+    return { ...own, mnemonic: stored.mnemonic };
+}
+
 /**
  * Read the slots and decide what to write, in one readwrite transaction: `decide` sees what is stored at that moment,
  * never a tab's copy, and nothing else can write between its reading and its writing. Every write to any slot but
@@ -161,13 +170,15 @@ async function withStoredSlots<T>(decide: (stored: StoredSlots) => SlotWrites<T>
                     restore: restoreReq.result ?? undefined,
                     inviteSent: inviteSentReq.result ?? undefined,
                 });
-                if (decision.identity) store.put(decision.identity, KEY_ID);
+                const stored = identityReq.result as BeanPoolIdentity | undefined;
+                const kept = <R extends { identity: BeanPoolIdentity }>(record: R): R => ({ ...record, identity: asKept(stored, record.identity) });
+                if (decision.identity) store.put(asKept(stored, decision.identity), KEY_ID);
                 if (decision.pending === 'delete') store.delete(PENDING_JOIN_ID);
-                else if (decision.pending) store.put(decision.pending, PENDING_JOIN_ID);
+                else if (decision.pending) store.put(kept(decision.pending), PENDING_JOIN_ID);
                 if (decision.restore === 'delete') store.delete(PENDING_RESTORE_ID);
                 else if (decision.restore) store.put(decision.restore, PENDING_RESTORE_ID);
                 if (decision.inviteSent === 'delete') store.delete(INVITE_SENT_ID);
-                else if (decision.inviteSent) store.put(decision.inviteSent, INVITE_SENT_ID);
+                else if (decision.inviteSent) store.put(kept(decision.inviteSent), INVITE_SENT_ID);
                 result = decision.result;
             } catch (err) {
                 // A `decide` that throws, or a value the store can't take (put's DataCloneError): the caller hears that
@@ -196,7 +207,7 @@ async function withStoredSlots<T>(decide: (stored: StoredSlots) => SlotWrites<T>
  * refused (IdentityHeldError) with nothing changed, and the page that tried says so, with the account already here to
  * open. A key a join sent that way stays in the pending slot, marked sent (completePendingJoin), so it is never lost
  * without the member being told. The same key may be written again (a name change, a join finishing twice), and keeps
- * the 12 words stored with it when the new copy brings none. The one way to put another account here is the member's
+ * the 12 words stored with it when the new copy brings none (asKept). The one way to put another account here is the member's
  * own: sign out (wipeIdentity), then restore it.
  *
  * A save can also be told to wait for a join that went out from this browser (SaveIdentityOptions): then it is refused
@@ -206,25 +217,23 @@ async function withStoredSlots<T>(decide: (stored: StoredSlots) => SlotWrites<T>
 
 /** This browser holds another account, and a write that would have replaced it was refused. Nothing changed. */
 export class IdentityHeldError extends Error {
-    /** The identity this browser holds, as stored. */
+    /** The identity this browser holds, without its 12 words. */
     readonly held: BeanPoolIdentity;
     constructor(held: BeanPoolIdentity) {
         super('This browser holds a different BeanPool account, so it was not replaced.');
         this.name = 'IdentityHeldError';
-        this.held = held;
+        this.held = withoutWords(held);
     }
 }
 
 /** What may go in the identity slot in place of `stored`: `incoming`, unless `stored` is another key's. */
 function identityToWrite(stored: BeanPoolIdentity | undefined, incoming: BeanPoolIdentity): { write: BeanPoolIdentity } | { held: BeanPoolIdentity } {
-    if (!stored?.publicKey) return { write: incoming };
-    if (stored.publicKey !== incoming.publicKey) return { held: stored };
-    const keepWords = !incoming.mnemonic?.length && !!stored.mnemonic?.length;
-    return { write: keepWords ? { ...incoming, mnemonic: stored.mnemonic } : incoming };
+    return stored?.publicKey && stored.publicKey !== incoming.publicKey ? { held: stored } : { write: incoming };
 }
 
 /**
- * Load the existing identity from IndexedDB, or return null.
+ * Load the existing identity from IndexedDB, or return null. Without its 12 words (withoutWords), as every reader here:
+ * this runs as the app opens and before every signed request.
  */
 export async function loadIdentity(): Promise<BeanPoolIdentity | null> {
     return noneIfStoreUnavailable(loadIdentityStrict);
@@ -237,18 +246,21 @@ export async function loadIdentity(): Promise<BeanPoolIdentity | null> {
  */
 export async function loadIdentityStrict(): Promise<BeanPoolIdentity | null> {
     try {
-        const db = await openDb();
-        return await new Promise<BeanPoolIdentity | null>((resolve, reject) => {
-            const tx = db.transaction(STORE_NAME, 'readonly');
-            const store = tx.objectStore(STORE_NAME);
-            const req = store.get(KEY_ID);
-            req.onsuccess = () => resolve(req.result ?? null);
-            req.onerror = () => reject(req.error);
-        });
+        return await readAccount(withoutWords);
     } catch (e) {
         if (e instanceof IdentityStoreUnavailableError && e.reason === 'absent') return null;
         throw e;
     }
+}
+
+/** The stored account, through `part`, inside the read: what `part` leaves out never gets further than here. */
+async function readAccount<T>(part: (stored: BeanPoolIdentity) => T): Promise<T | null> {
+    const db = await openDb();
+    return new Promise<T | null>((resolve, reject) => {
+        const req = db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME).get(KEY_ID);
+        req.onsuccess = () => resolve(req.result ? part(req.result as BeanPoolIdentity) : null);
+        req.onerror = () => reject(req.error);
+    });
 }
 
 /** Whose account this browser holds, for a page that is about one: that one, another (another tab signed it in), or none. */
@@ -259,46 +271,25 @@ export function heldAs(stored: BeanPoolIdentity | null | undefined, publicKey: s
 }
 
 /**
- * The one way to read a user's recovery words. Mirrors `getMnemonic` in the native app
- * deliberately — the two clients show the same words in the same places, and a seam that
- * exists on only one of them is a seam that gets forgotten on the other.
- *
- * Today it returns `identity.mnemonic` and nothing else, which is the point: every screen
- * that shows the words goes through one function BEFORE that function has anything
- * interesting to do. The PWA's vault (Phase C) is also the fix for these words sitting in
- * plaintext IndexedDB, and it lands here without touching a single caller.
- *
- * Async now, though it need not be, so callers are already awaiting by the time it is.
+ * The one way to read a user's recovery words, called at the tap that asks for them and never before: every screen that
+ * shows, copies or seals them goes through it, as on the phone (utils/identity.ts getMnemonic). An account just made or
+ * brought back still has them in hand; any other's come from the store now, for that account alone (null when the store
+ * holds another by then, or no words). Throws when the store won't open (IdentityStoreUnavailableError).
  */
 export async function getMnemonic(identity: BeanPoolIdentity | null | undefined): Promise<string[] | null> {
     if (!identity) return null;
-    const words = identity.mnemonic;
-    return words && words.length > 0 ? words : null;
+    if (identity.mnemonic?.length) return identity.mnemonic;
+    if (!identity.hasWords) return null;
+    const words = await readAccount((stored) => (stored.publicKey === identity.publicKey ? stored.mnemonic : null));
+    return words?.length ? words : null;
 }
 
 /**
- * Does this identity have recovery words at all — without reading them. Stays synchronous
- * because whether words exist is not itself a secret, and because the callers are render
- * guards: making them await would hand each one a null first frame, which in the
- * onboarding flow is enough to show the wrong step for a tick.
+ * Whether this browser has this account's recovery words at all, without reading them. Synchronous, because whether words
+ * exist is not itself a secret and the callers are render guards: awaiting would hand each one a null first frame.
  */
 export function hasMnemonic(identity: BeanPoolIdentity | null | undefined): identity is BeanPoolIdentity {
-    return !!identity?.mnemonic && identity.mnemonic.length > 0;
-}
-
-/**
- * Where we record that this member has actually seen their 12 words.
- *
- * Scoped to the public key, not global: wiping and creating a new identity in the same
- * browser must show the warning again, and a global key would silently mark the new
- * account as backed up because the old one was. Client-side only — the server cannot
- * read a PWA member's phrase and has no business knowing whether they saved it.
- *
- * Shared here rather than inlined so WelcomePage (which sets it at onboarding) and
- * SettingsPage (which reads it) cannot drift onto different keys.
- */
-export function seedViewedKey(publicKey: string): string {
-    return `bp_seed_viewed_${publicKey}`;
+    return !!identity && (!!identity.mnemonic?.length || identity.hasWords === true);
 }
 
 /**
@@ -866,25 +857,39 @@ export async function loadInviteSent(): Promise<InviteSent | null> {
 }
 
 /**
+ * The key an invite was about to go with is no longer this browser's: its request to join was forgotten in another tab, and
+ * its 12 words went with it. This page's copy never had them (withoutWords), so the account it joined would have none.
+ */
+export class WaitingKeyGoneError extends Error {
+    constructor() {
+        super('This request to join was forgotten in this browser, so its key is not used.');
+        this.name = 'WaitingKeyGoneError';
+    }
+}
+
+/**
  * Record `identity` as sent with the invite `inviteHash` names, at `at`, before its redeem goes. The same key sent again
  * keeps the send before it as `earlierSentAt`: that one isn't settled, or its record would be gone. Refused, with nothing
  * changed (InviteSentHeldError), when another key's record is stored, since that one may be a member's only copy; and
  * as `options` says (SentJoinWaitingError), decided on the pending join as stored, in this same transaction: a door
  * join that went out and waits to be settled is settled first, and never has an invite's key go out beside it
- * (4112075367; markPendingJoinSent's refuseWhileInviteKept is the other way round). Returns what was stored.
+ * (4112075367; markPendingJoinSent's refuseWhileInviteKept is the other way round). A key whose words were left in the
+ * store goes only while the store still has them (WaitingKeyGoneError). Returns what was stored.
  */
 export async function markInviteSent(
     identity: BeanPoolIdentity, inviteHash: string, at: number = Date.now(), options: SaveIdentityOptions = {},
 ): Promise<InviteSent> {
-    const out = await withStoredSlots<{ saved: InviteSent } | { held: InviteSent } | { sentJoin: PendingJoin }>(({ inviteSent, pending }) => {
+    const out = await withStoredSlots<{ saved: InviteSent } | { held: InviteSent } | { sentJoin: PendingJoin } | 'gone'>(({ identity: account, inviteSent, pending }) => {
         const sentJoin = sentJoinToWaitFor(pending, options);
         if (sentJoin) return { result: { sentJoin } };
         const stored = asInviteSent(inviteSent);
         if (stored && stored.identity.publicKey !== identity.publicKey) return { result: { held: stored } };
+        if (identity.hasWords && !identity.mnemonic?.length && account?.publicKey !== identity.publicKey) return { result: 'gone' };
         const next: InviteSent = { identity, inviteHash, sentAt: at };
         if (stored) next.earlierSentAt = lastInviteSentAt(stored);
         return { inviteSent: next, result: { saved: next } };
     });
+    if (out === 'gone') throw new WaitingKeyGoneError();
     if ('sentJoin' in out) throw new SentJoinWaitingError(out.sentJoin);
     if ('held' in out) throw new InviteSentHeldError(out.held);
     return out.saved;
@@ -1005,7 +1010,7 @@ export async function updateCallsign(newCallsign: string, publicKey?: string): P
     return withStoredSlots<BeanPoolIdentity | null>(({ identity }) => {
         if (!identity || (publicKey !== undefined && identity.publicKey !== publicKey)) return { result: null };
         const next = { ...identity, callsign: newCallsign };
-        return { identity: next, result: next };
+        return { identity: next, result: withoutWords(next) };
     });
 }
 

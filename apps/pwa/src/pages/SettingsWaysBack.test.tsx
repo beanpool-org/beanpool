@@ -1,5 +1,5 @@
 /**
- * Settings → "Where your account can be brought back from", the web app's rows (vault rethink VR1, design §5.1;
+ * Settings → Your way back in → "Where your account can be brought back from", the web app's rows (vault rethink VR1, design §5.1;
  * components/WaysBackSection.tsx): the 12 words in this browser, this community's server's copies from its own list with
  * Remove (the signed delete the phone sends), and the honest line that BeanPool's key vault is managed in the phone app.
  * Removing the server's last copy asks about the 12 words first; "removed" is said only on the server's own answer.
@@ -32,6 +32,7 @@ const noWordsIdentity: any = { publicKey: 'me-pk', privateKey: 'priv', callsign:
 
 function renderSettings(who: any = identity) {
     render(<SettingsPage identity={who} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+    fireEvent.click(screen.getByTestId('settings-way-back'));
 }
 
 async function openSection() {
@@ -97,7 +98,7 @@ describe("Settings: where your account can be brought back from (the web app's r
             .toBe('After this, nothing this browser can see brings your account back but your 12 words. Show them first, and write them down.');
         expect(within(box).getByRole('button', { name: 'Remove anyway' })).toBeInTheDocument();
         fireEvent.click(within(box).getByRole('button', { name: 'Show my 12 words' }));
-        expect(await screen.findByText('🔑 Recovery Phrase')).toBeInTheDocument();
+        expect(await within(screen.getByTestId('way-back-words')).findByText('abandon')).toBeInTheDocument();
         expect(api.removeSignInCopy).not.toHaveBeenCalled();
     });
 

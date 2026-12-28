@@ -155,18 +155,18 @@ describe('OwnerWordsCheck (Settings)', () => {
         expect((screen.getByLabelText(/Your 12 words, in order/i) as HTMLTextAreaElement).value).toBe('');
     });
 
-    it('"Can\'t find them?" sends an owner to View Recovery Phrase only when this browser has the words', async () => {
+    it('"Can\'t find them?" sends an owner to Your way back in only when this browser has the words', async () => {
         nodeSays({ owner: true, wordsCheckedAt: null });
         const { unmount } = renderAt320(<OwnerWordsCheck identity={PWA_ID} />);
         fireEvent.click(await screen.findByRole('button', { name: 'Check now' }));
-        expect(screen.getByText("Can't find them? If this browser still has them, View Recovery Phrase (below) shows them.")).toBeInTheDocument();
+        expect(screen.getByText("Can't find them? If this browser still has them, Your way back in (below) shows them.")).toBeInTheDocument();
         unmount();
 
-        // Restored from a sign-in copy without them (web-restore.ts): View Recovery Phrase has nothing to show.
+        // Restored from a sign-in copy without them (web-restore.ts): Your way back in has nothing to show.
         renderAt320(<OwnerWordsCheck identity={PWA_ID} hasWords={false} />);
         fireEvent.click(await screen.findByRole('button', { name: 'Check now' }));
-        expect(screen.getByText("Can't find them? They aren't saved in this browser, so View Recovery Phrase can't show them.")).toBeInTheDocument();
-        expect(screen.queryByText(/View Recovery Phrase \(below\) shows them/)).toBeNull();
+        expect(screen.getByText("Can't find them? They aren't saved in this browser, so Your way back in can't show them.")).toBeInTheDocument();
+        expect(screen.queryByText(/Your way back in \(below\) shows them/)).toBeNull();
         // The check itself is the same: typed from paper, it still works.
         expect(screen.getByLabelText(/Your 12 words, in order/i)).toBeInTheDocument();
     });

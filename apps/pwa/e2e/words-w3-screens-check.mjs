@@ -96,7 +96,10 @@ const SCREENS = [
         await page.getByText(wordIn(lang, 'Sign out of this browser')).click();
         await page.getByTestId('sign-out-cancel').waitFor();
     } },
-    { name: 'settings-seed', ready: '[data-testid="seed-words"]' },
+    { name: 'settings-seed', ready: '[data-testid="way-back-show"]', act: async (page) => {
+        await page.getByTestId('way-back-show').click();
+        await page.getByTestId('seed-words').waitFor();
+    } },
     { name: 'settings-diagnostics', ready: 'h3' },
     { name: 'settings-notifications', ready: 'legend' },
     { name: 'settings-blocked', ready: 'text=Bob' },

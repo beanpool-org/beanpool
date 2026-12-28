@@ -7,10 +7,11 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { signOutSheet } from '@beanpool/core';
 import * as api from '../lib/api';
-import { wayBackOf, type HomeAnswer } from '../lib/home-cards';
+import { wayBackAtHome, wayBackOf, type HomeAnswer } from '../lib/home-cards';
 import type { BeanPoolIdentity } from '../lib/identity';
-import { readSignOutFacts, SIGN_OUT_CHECK_MS } from '../lib/sign-out-facts';
-import { keepWordsOnAccount } from '../lib/words-kept';
+import { readSignOutFacts } from '../lib/sign-out-facts';
+import { WAY_BACK_CHECK_MS } from '../lib/way-back-answer';
+import { forgetWordsSaidForTests, keepWordsOnAccount } from '../lib/words-kept';
 import { SettingsPage } from '../pages/SettingsPage';
 import { SignOutSheet } from './SignOutSheet';
 
@@ -37,7 +38,7 @@ function answers(home: Says | null, signIns: string[] | null) {
     vi.mocked(api.getSignInRecovery).mockResolvedValue(signIns);
 }
 
-beforeEach(() => localStorage.clear());
+beforeEach(() => { localStorage.clear(); forgetWordsSaidForTests(); });
 afterEach(() => { cleanup(); vi.useRealTimers(); });
 
 describe("sign-out and the card, by one answer", () => {
@@ -49,7 +50,10 @@ describe("sign-out and the card, by one answer", () => {
         answers(says, says.wayBack === 'covered' ? ['google'] : []);
         const facts = await readSignOutFacts(ME);
         const ready = signOutSheet(facts).kind === 'ready';
-        expect(ready).toBe(!wayBackOf(homeOf(says)).forThem);
+        // Home's card reads the same: kept lets go quietly, known to be nothing brings the card, not known does neither.
+        const { kind } = wayBackAtHome(homeOf(says));
+        expect(ready).toBe(kind === 'kept');
+        expect(wayBackOf(homeOf(says)).forThem).toBe(kind === 'nothing');
         // Ready only on something said: a sign-in listed, or the words kept by the node's word.
         const olderDoor = says.wordsKept === undefined && !says.safety && says.rules === 'words';
         expect(ready).toBe(says.wayBack === 'covered' || says.wordsKept === true || says.steps === true || olderDoor);
@@ -58,7 +62,8 @@ describe("sign-out and the card, by one answer", () => {
     it.each(ROWS)('no list of sign-ins: ready only where the words are said kept, %o', async (says) => {
         answers(says, null);
         const facts = await readSignOutFacts(ME);
-        expect(facts.signIns).toBeNull();
+        // Home's own answer says it where there is none; which sign-in a linked one is, only the list says.
+        expect(facts.signIns).toEqual(says.wayBack === 'words' ? [] : null);
         expect(signOutSheet(facts).kind === 'ready').toBe(facts.saidKept === true);
     });
 
@@ -95,7 +100,7 @@ describe("sign-out and the card, by one answer", () => {
         vi.mocked(api.getHome).mockReturnValue(new Promise(() => {}));
         vi.mocked(api.getSignInRecovery).mockReturnValue(new Promise(() => {}));
         const asked = readSignOutFacts(ME);
-        await vi.advanceTimersByTimeAsync(SIGN_OUT_CHECK_MS);
+        await vi.advanceTimersByTimeAsync(WAY_BACK_CHECK_MS);
         expect(await asked).toMatchObject({ saidKept: null, signIns: null });
     });
 });

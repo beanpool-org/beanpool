@@ -43,7 +43,8 @@ export function RecoveryKitButton({ words, print, onKept }: { words: readonly st
     const kitButton = useRef<HTMLButtonElement | null>(null);
     const [answered, setAnswered] = useState(false);
     useEffect(() => { if (answered && !askKept) { kitButton.current?.focus(); setAnswered(false); } }, [answered, askKept]);
-    if (!words || words.length !== 12) return null;
+    // Once printed, the question is asked even where the print dialog put the page, and so the words, away.
+    if (!askKept && (!words || words.length !== 12)) return null;
 
     async function onContinue() {
         setAsking(false);

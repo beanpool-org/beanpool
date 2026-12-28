@@ -26,6 +26,17 @@ function markOwed(publicKey: string, owed: boolean): void {
     } catch { /* a private window: said again the next time the member says it */ }
 }
 
+/** Said since this page was opened, by account and community: it stands over an answer that was asked for before it. */
+const saidNow = new Set<string>();
+const saidKey = (publicKey: string) => `${publicKey.toLowerCase()}|${community()}`;
+/** For the tests: a page just opened. */
+export const forgetWordsSaidForTests = (): void => saidNow.clear();
+
+/** Whether the member said it in this browser: since this page was opened, or before and not yet heard by this community. */
+export function wordsSaidHere(publicKey: string): boolean {
+    return saidNow.has(saidKey(publicKey)) || wordsKeptOwed(publicKey);
+}
+
 /** Whether a say-so for this account is waiting to reach this community. */
 export function wordsKeptOwed(publicKey: string): boolean {
     try {
@@ -51,6 +62,7 @@ async function send(publicKey: string, where: string): Promise<boolean> {
 
 /** The member said they still have their 12 words: told to the account now, or at the next Home landing. Never throws. */
 export function keepWordsOnAccount(publicKey: string, where: string): void {
+    saidNow.add(saidKey(publicKey));
     // Owed from the moment it is said: a page closed before the answer comes still sends it at the next landing.
     markOwed(publicKey, true);
     void send(publicKey, where);

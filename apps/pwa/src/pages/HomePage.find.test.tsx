@@ -871,7 +871,7 @@ describe('the web waiting card tells the truth about what the community now answ
         const fallback = await within(card).findByTestId(`home-find-invited-fallback-${BYRON.url}`);
         expect(fallback).toHaveTextContent("Couldn't open Byron Shire BeanPool's page here. Allow pop-ups for this site and try again.");
         expect(fallback).toHaveTextContent('To join, open its page in this browser, tap Already a member and restore with your 12 words, then Join.');
-        expect(fallback).toHaveTextContent('Settings → Show my 12 words');
+        expect(fallback).toHaveTextContent('Settings → Your way back in');
         expect(fallback).toHaveTextContent('Or on your phone: open the BeanPool app, restore your account, then Find a community → Byron Shire BeanPool → Join.');
         expect(card.textContent).not.toContain('Join now');
         // The community's own page, at its ways back; a new tab, with nothing of this page sent.

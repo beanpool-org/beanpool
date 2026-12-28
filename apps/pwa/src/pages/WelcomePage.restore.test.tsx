@@ -10,9 +10,10 @@ import { hexToBytes } from '@noble/hashes/utils.js';
 import { sealSeedToSso, toEd25519Seed } from '@beanpool/core';
 import { WelcomePage } from './WelcomePage';
 import {
-    generateIdentity, importIdentity, loadIdentity, loadPendingJoin, loadPendingRestore, markPendingJoinSent, savePendingJoin,
+    generateIdentity, importIdentity, loadPendingJoin, loadPendingRestore, markPendingJoinSent, savePendingJoin,
     savePendingRestore, PENDING_JOIN_TTL_MS, PENDING_RESTORE_TTL_MS, type BeanPoolIdentity,
 } from '../lib/identity';
+import { storedAccount } from '../lib/stored-account.test-support';
 import { resetCapturedAuthReturn } from '../lib/web-join';
 import { makeEphemeralKey, type EphemeralKey } from '../lib/web-restore';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
@@ -103,7 +104,7 @@ describe('a sign-in coming back for a restore', () => {
 
         await waitFor(() => expect(onComplete).toHaveBeenCalledTimes(1));
         expect(onComplete.mock.calls[0][0]).toMatchObject({ publicKey: account.publicKey, callsign: 'Alice' });
-        const saved = (await loadIdentity())!;
+        const saved = (await storedAccount())!;
         expect(saved.publicKey).toBe(account.publicKey);
         expect(saved.privateKey).toBe(account.privateKey);
         expect(saved.mnemonic).toEqual(account.mnemonic);
@@ -126,7 +127,7 @@ describe('a sign-in coming back for a restore', () => {
         const onComplete = vi.fn();
         render(<WelcomePage onComplete={onComplete} />);
         expect(await screen.findByTestId('welcome-held')).toHaveTextContent('Mallory was saved in this browser');
-        expect((await loadIdentity())?.publicKey).toBe(other.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(other.publicKey);
         expect(onComplete).not.toHaveBeenCalled();
         fireEvent.click(screen.getByRole('button', { name: 'Open Mallory' }));
         expect(onComplete.mock.calls[0][0].publicKey).toBe(other.publicKey);
@@ -144,7 +145,7 @@ describe('a sign-in coming back for a restore', () => {
         const onComplete = vi.fn();
         render(<WelcomePage onComplete={onComplete} />);
         expect(await screen.findByTestId('welcome-held')).toHaveTextContent('Mallory');
-        expect((await loadIdentity())?.publicKey).toBe(other.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(other.publicKey);
         expect(onComplete).not.toHaveBeenCalled();
     });
 
@@ -156,7 +157,7 @@ describe('a sign-in coming back for a restore', () => {
         const onComplete = vi.fn();
         render(<WelcomePage onComplete={onComplete} />);
         expect(await screen.findByTestId('join-held')).toHaveTextContent('may still go through');
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect((await loadPendingJoin())?.identity.publicKey).toBe(joiner.publicKey);
         expect(onComplete).not.toHaveBeenCalled();
     });

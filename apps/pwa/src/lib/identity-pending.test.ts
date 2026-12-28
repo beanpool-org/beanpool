@@ -30,6 +30,7 @@ import {
     type NodeRefusedJoin,
     type PendingJoin,
 } from './identity';
+import { storedAccount } from './stored-account.test-support';
 import { generateMnemonic } from './mnemonic';
 import { memoryIndexedDB, type MemoryIndexedDB } from './memory-indexeddb';
 
@@ -85,7 +86,7 @@ describe('the pending join slot', () => {
         await importIdentity(IDENTITY);
         await savePendingJoin(pending());
         await wipeIdentity();
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(await loadPendingJoin()).toBeNull();
         expect(idb.peek('beanpool-identity', 'keys', 'pending-join')).toBeUndefined();
     });
@@ -93,7 +94,7 @@ describe('the pending join slot', () => {
     it('completing moves the identity across and removes the pending join in one go', async () => {
         await savePendingJoin(pending());
         await completePendingJoin({ ...IDENTITY, callsign: 'Alice2' });
-        expect(await loadIdentity()).toMatchObject({ publicKey: IDENTITY.publicKey, callsign: 'Alice2', mnemonic: IDENTITY.mnemonic });
+        expect(await storedAccount()).toMatchObject({ publicKey: IDENTITY.publicKey, callsign: 'Alice2', mnemonic: IDENTITY.mnemonic });
         expect(await loadPendingJoin()).toBeNull();
     });
 
@@ -102,7 +103,7 @@ describe('the pending join slot', () => {
         await savePendingJoin(pending());
         await clearUnsentPendingJoin();
         expect(await loadPendingJoin()).toBeNull();
-        expect((await loadIdentity())?.publicKey).toBe(IDENTITY.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(IDENTITY.publicKey);
     });
 });
 
@@ -172,7 +173,7 @@ describe('a write the browser could not commit (a full disk aborts the transacti
         await savePendingJoin(pending());
         idb.failNextCommit();
         await expect(completePendingJoin({ ...IDENTITY, callsign: 'Alice2' })).rejects.toMatchObject({ name: 'QuotaExceededError' });
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect((await loadPendingJoin())?.identity.publicKey).toBe(IDENTITY.publicKey);
     }, 2000);
 
@@ -189,11 +190,11 @@ describe('a write the browser could not commit (a full disk aborts the transacti
         await importIdentity(IDENTITY);
         idb.failNextCommit();
         await expect(wipeIdentity()).rejects.toMatchObject({ name: 'QuotaExceededError' });
-        expect((await loadIdentity())?.publicKey).toBe(IDENTITY.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(IDENTITY.publicKey);
 
         idb.failNextCommit();
         await expect(importIdentity({ ...IDENTITY, callsign: 'Bob' })).rejects.toMatchObject({ name: 'QuotaExceededError' });
-        expect((await loadIdentity())?.callsign).toBe('Alice');
+        expect((await storedAccount())?.callsign).toBe('Alice');
     }, 2000);
 
     it('an abort that names no error still rejects', async () => {
@@ -319,7 +320,7 @@ describe("a sent key's fate is decided in one place, on the stored record (PR #1
     it("completing a join removes only the pending join holding that key", async () => {
         await markPendingJoinSent(pending({ identity: OTHER }), T);
         await completePendingJoin(IDENTITY);
-        expect((await loadIdentity())?.publicKey).toBe(IDENTITY.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(IDENTITY.publicKey);
         expect(peek()).toMatchObject({ identity: { publicKey: OTHER.publicKey }, sentAt: T });
     });
 });
@@ -336,7 +337,7 @@ describe('one browser, one identity: nothing writes a different key over the one
         const refused = await completePendingJoin(OTHER).then(() => null, (e: unknown) => e);
         expect(refused).toBeInstanceOf(IdentityHeldError);
         expect((refused as IdentityHeldError).held).toMatchObject({ publicKey: IDENTITY.publicKey, callsign: 'Alice' });
-        expect(await loadIdentity()).toEqual(IDENTITY);
+        expect(await storedAccount()).toEqual(IDENTITY);
         expect(peek()).toMatchObject({ identity: { publicKey: OTHER.publicKey, mnemonic: OTHER.mnemonic }, sentAt: T });
     });
 
@@ -345,25 +346,29 @@ describe('one browser, one identity: nothing writes a different key over the one
         await expect(createIdentity('Rowan')).rejects.toBeInstanceOf(IdentityHeldError);
         await expect(createIdentityFromMnemonic(generateMnemonic(), '')).rejects.toBeInstanceOf(IdentityHeldError);
         await expect(importIdentity(OTHER)).rejects.toBeInstanceOf(IdentityHeldError);
-        expect(await loadIdentity()).toEqual(IDENTITY);
+        expect(await storedAccount()).toEqual(IDENTITY);
     });
 
     it('the same key may be written again (a new name), and keeps the words stored with it when the new copy has none', async () => {
         await importIdentity(IDENTITY);
         await importIdentity({ ...IDENTITY, callsign: 'Alice2', mnemonic: undefined });
-        expect(await loadIdentity()).toMatchObject({ publicKey: IDENTITY.publicKey, callsign: 'Alice2', mnemonic: IDENTITY.mnemonic });
+        expect(await storedAccount()).toMatchObject({ publicKey: IDENTITY.publicKey, callsign: 'Alice2', mnemonic: IDENTITY.mnemonic });
         await savePendingJoin(pending());
         await completePendingJoin({ ...IDENTITY, callsign: 'Alice3' });
-        expect(await loadIdentity()).toMatchObject({ publicKey: IDENTITY.publicKey, callsign: 'Alice3', mnemonic: IDENTITY.mnemonic });
+        expect(await storedAccount()).toMatchObject({ publicKey: IDENTITY.publicKey, callsign: 'Alice3', mnemonic: IDENTITY.mnemonic });
         expect(peek()).toBeUndefined();
     });
 
     it('a name change renames the stored identity, and makes none where there is none', async () => {
         expect(await updateCallsign('Nobody')).toBeNull();
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         await importIdentity(IDENTITY);
-        expect(await updateCallsign('Alicia')).toMatchObject({ publicKey: IDENTITY.publicKey, callsign: 'Alicia', mnemonic: IDENTITY.mnemonic });
-        expect(await loadIdentity()).toMatchObject({ callsign: 'Alicia' });
+        const renamed = await updateCallsign('Alicia');
+        // Handed back without the 12 words, which stay stored (slice AS5).
+        expect(renamed).toMatchObject({ publicKey: IDENTITY.publicKey, callsign: 'Alicia', hasWords: true });
+        expect(renamed).not.toHaveProperty('mnemonic');
+        expect(await storedAccount()).toMatchObject({ callsign: 'Alicia', mnemonic: IDENTITY.mnemonic });
+        expect(await storedAccount()).toMatchObject({ callsign: 'Alicia' });
     });
 
     it('a refused write still answers when the disk is full, and a full disk still rejects', async () => {
@@ -372,7 +377,7 @@ describe('one browser, one identity: nothing writes a different key over the one
         await expect(completePendingJoin(OTHER)).rejects.toMatchObject({ name: 'QuotaExceededError' });
         idb.failNextCommit();
         await expect(updateCallsign('Alicia')).rejects.toMatchObject({ name: 'QuotaExceededError' });
-        expect(await loadIdentity()).toEqual(IDENTITY);
+        expect(await storedAccount()).toEqual(IDENTITY);
     }, 2000);
 });
 
@@ -393,23 +398,23 @@ describe('a save told to wait for a sent join decides it in the transaction that
             expect(refused).toBeInstanceOf(SentJoinWaitingError);
             expect((refused as SentJoinWaitingError).pending).toMatchObject({ identity: { publicKey: OTHER.publicKey }, sentAt: T });
         }
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(peek()).toMatchObject({ identity: { publicKey: OTHER.publicKey, mnemonic: OTHER.mnemonic }, sentAt: T });
     });
 
     it('goes ahead past a pending join never sent, and past the sent one the node settled; not once it is sent again', async () => {
         await savePendingJoin(pending({ identity: OTHER }));
         await importIdentity(IDENTITY, WAIT);
-        expect((await loadIdentity())?.publicKey).toBe(IDENTITY.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(IDENTITY.publicKey);
 
         await wipeIdentity();
         await markPendingJoinSent(pending({ identity: OTHER }), T);
         const settled = { refuseWhileSentJoinWaits: { except: { publicKey: OTHER.publicKey, sentAt: T } } };
         await markPendingJoinSent(pending({ identity: OTHER }), T + 1000); // another tab sends it again
         await expect(importIdentity(IDENTITY, settled)).rejects.toBeInstanceOf(SentJoinWaitingError);
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         await importIdentity(IDENTITY, { refuseWhileSentJoinWaits: { except: { publicKey: OTHER.publicKey, sentAt: T + 1000 } } });
-        expect((await loadIdentity())?.publicKey).toBe(IDENTITY.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(IDENTITY.publicKey);
         expect(peek()).toMatchObject({ identity: { publicKey: OTHER.publicKey }, sentAt: T + 1000 });
     });
 
@@ -420,7 +425,7 @@ describe('a save told to wait for a sent join decides it in the transaction that
         await markPendingJoinSent(pending({ identity: OTHER }), T);
         // ...and the save, deciding again on what is stored as it writes, is refused.
         await expect(importIdentity(IDENTITY, WAIT)).rejects.toBeInstanceOf(SentJoinWaitingError);
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(peek()).toMatchObject({ identity: { publicKey: OTHER.publicKey }, sentAt: T });
     });
 
@@ -448,7 +453,7 @@ describe('a write that throws before it commits (review 4108355843)', () => {
             // No identity to compare with: the decision itself throws.
             const refused = await importIdentity(null as unknown as BeanPoolIdentity).then(() => null, (e: unknown) => e);
             expect(refused).toBeInstanceOf(TypeError);
-            expect(await loadIdentity()).toEqual(IDENTITY);
+            expect(await storedAccount()).toEqual(IDENTITY);
             expect(watch.escaped).toEqual([]);
         } finally {
             watch.stop();
@@ -460,7 +465,7 @@ describe('a write that throws before it commits (review 4108355843)', () => {
         try {
             const unsaveable = { ...IDENTITY, sign: () => 'not cloneable' } as unknown as BeanPoolIdentity;
             await expect(importIdentity(unsaveable)).rejects.toMatchObject({ name: 'DataCloneError' });
-            expect(await loadIdentity()).toBeNull();
+            expect(await storedAccount()).toBeNull();
             expect(watch.escaped).toEqual([]);
         } finally {
             watch.stop();
@@ -537,21 +542,21 @@ describe('a key an invite was sent with: its own slot, kept until the node has s
     it('completing saves the key as the identity and takes its record in one transaction; refused, nothing changes and the record stays', async () => {
         await markInviteSent(IDENTITY, 'hash-1', t0);
         await completeInviteSent(IDENTITY);
-        expect(await loadIdentity()).toEqual(IDENTITY);
+        expect(await storedAccount()).toEqual(IDENTITY);
         expect(peekSent()).toBeUndefined();
 
         await wipeIdentity();
         await importIdentity(OTHER);
         await markInviteSent(IDENTITY, 'hash-1', t0);
         await expect(completeInviteSent(IDENTITY)).rejects.toBeInstanceOf(IdentityHeldError);
-        expect(await loadIdentity()).toEqual(OTHER);
+        expect(await storedAccount()).toEqual(OTHER);
         expect(peekSent()).toMatchObject({ identity: { publicKey: IDENTITY.publicKey } });
 
         await wipeIdentity();
         await savePendingJoin(pending({ identity: OTHER, sentAt: t0 }));
         await markInviteSent(IDENTITY, 'hash-1', t0);
         await expect(completeInviteSent(IDENTITY, { refuseWhileSentJoinWaits: { except: null } })).rejects.toBeInstanceOf(SentJoinWaitingError);
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(peekSent()).toMatchObject({ identity: { publicKey: IDENTITY.publicKey } });
     });
 
@@ -559,7 +564,7 @@ describe('a key an invite was sent with: its own slot, kept until the node has s
         await markInviteSent(IDENTITY, 'hash-1', t0);
         idb.failNextCommit();
         await expect(completeInviteSent(IDENTITY)).rejects.toBeTruthy();
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(peekSent()).toMatchObject({ identity: { publicKey: IDENTITY.publicKey } });
     });
 

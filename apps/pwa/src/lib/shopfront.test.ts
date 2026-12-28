@@ -4,7 +4,7 @@
  * words, the phone's words (apps/native/utils/shopfront.ts), so the two apps say the same thing the same way.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SHOP_FEATURED_MAX, pseudoLocalise, setLanguage } from '@beanpool/core';
+import { SHOP_FEATURED_MAX, beansAmount, pseudoLocalise, setLanguage } from '@beanpool/core';
 import * as api from './api';
 import {
     categoryEmoji, categoryLabel, categorySinceLine, faceChanges, featuredOf, keeperBadgeLine, keeperRoleWord, leadKeeperOf, listingPriceLine,
@@ -153,11 +153,11 @@ describe('the lines', () => {
         expect(sinceLine('not a date')).toBeNull();
         expect(categorySinceLine('tech', 'since Sep 2026')).toBe('💻 Tech · since Sep 2026');
         expect(categorySinceLine(null, null)).toBeNull();
-        expect(moneyLine(1200, 5000)).toBe('12 🫘 · credit line 50 🫘');
+        expect(moneyLine(1200, 5000)).toBe('12 Beans · credit line 50 Beans');
     });
     it('every word through t(): the pseudo-locale', () => {
         setLanguage('xx' as never);
-        expect(moneyLine(1200, 5000)).toBe(pseudoLocalise('{balance} 🫘 · credit line {credit} 🫘').replace('{balance}', '12').replace('{credit}', '50'));
+        expect(moneyLine(1200, 5000)).toBe(pseudoLocalise('{balance} · credit line {credit}').replace('{balance}', beansAmount(1200)).replace('{credit}', beansAmount(5000)));
         expect(messageLabel('Damo', 'enterprise')).toBe(pseudoLocalise('Message {name} (lead keeper)').replace('{name}', 'Damo'));
         expect(shopSectionsOf([listing()])[0].title).toBe(pseudoLocalise('To buy ({n})').replace('{n}', '1'));
         expect(shelfLine(2)).toBe(pseudoLocalise('{n} of {max} on the shelf').replace('{n}', '2').replace('{max}', '6'));

@@ -189,7 +189,8 @@ describe('the Beans sign on a phone whose font lacks it', () => {
     });
 
     it("is written in the reader's language, and a member's own text is never touched", () => {
-        setLanguage('de', catalogsFor('de'));
+        // No catalog holds a sentence with the sign any more (the money words say Beans): two of a test's own stand in.
+        setLanguage('de', [{ 'Balance {amount} 🫘': 'Saldo {amount} 🫘', "{name} · {amount} 🫘\u0004a keeper's backing": '{name} · {amount} 🫘' }, ...catalogsFor('de')]);
         expect(t('Balance {amount} 🫘', { amount: 40 })).toBe('Saldo 40 Bohnen');
         expect(t('{name} · {amount} 🫘', { name: 'Ada 🫘', amount: 3 }, "a keeper's backing")).toBe('Ada 🫘 · 3 Bohnen');
         expect(beansAfterFigure(300)).toBe('3 Bohnen');

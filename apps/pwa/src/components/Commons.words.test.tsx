@@ -69,7 +69,7 @@ describe('the Commons information modal in English', () => {
         expect(screen.getByText('1 vote')).toBeInTheDocument();
         // The singular (sweep A9): this line pinned "1 credits".
         expect(screen.getByText('1 credit')).toBeInTheDocument();
-        expect(screen.getByText('100 credits')).toBeInTheDocument();
+        expect(screen.getByText('100 voice credits')).toBeInTheDocument();
         expect(screen.getByText(/Voice credits come from your/).textContent).toBe('Voice credits come from your completed trades — the Beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade. The more you trade and contribute, the more voice you earn in shaping community projects.');
     });
 });
@@ -356,7 +356,7 @@ describe('the Decide section in English', () => {
         expect(screen.getByText('Quorum Met ✅')).toBeInTheDocument();
         expect(screen.getAllByText('Pending Quorum').length).toBe(5);
         expect(screen.getByText('30% of 4 members active in the last 30 days (at least 3)')).toBeInTheDocument();
-        expect(screen.getByText(/Vote Count:/).textContent).toBe('Vote Count: 3 (Cost: 9 credits)');
+        expect(screen.getByText(/Vote Count:/).textContent).toBe('Vote Count: 3 (Cost: 9 voice credits)');
         expect(screen.getByText('You have 16 voice credits: up to 4 votes on this Decision.')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: /Change to Yes/ })).toBeInTheDocument();
         expect(screen.getAllByRole('button', { name: /Voted No/ })[0]).toBeDisabled();

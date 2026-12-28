@@ -168,8 +168,8 @@ describe('plain words before the tap', () => {
     it('a deficit is named, since the server refuses it', () => {
         expect(windUpDeficitText(enterprise())).toBeNull();
         // A figure below zero is written with the true minus (formatHundredths), never a hyphen.
-        expect(windUpDeficitText(enterprise({ balance_c: -4000 }))).toBe('Cannot wind up an enterprise in deficit (−40 🫘). Debt must be resolved or written off first.');
-        expect(windUpDeficitText(enterprise({ balance_c: -982 }))).toBe('Cannot wind up an enterprise in deficit (−9.82 🫘). Debt must be resolved or written off first.');
+        expect(windUpDeficitText(enterprise({ balance_c: -4000 }))).toBe('Cannot wind up an enterprise in deficit (−40 Beans). Debt must be resolved or written off first.');
+        expect(windUpDeficitText(enterprise({ balance_c: -982 }))).toBe('Cannot wind up an enterprise in deficit (−9.82 Beans). Debt must be resolved or written off first.');
         expect(windUpConfirmText(enterprise({ balance_c: -4000 }), 'X')).toContain('returns 0 Beans');
     });
 
@@ -244,13 +244,13 @@ describe('P&L helpers', () => {
         expect(eggs.cameIn).toBe('+36 🫘');
         expect(eggs.wentOut).toBe('0 🫘');
         expect(eggs.net).toBe('+35.82 🫘');
-        expect(eggs.feeNote).toBe('Came in is before fees: 0.18 🫘 in fees came off it.');
+        expect(eggs.feeNote).toBe('Came in is before fees: 0.18 Beans in fees came off it.');
         expect(plSummaryText({ totalIncome: 3600, totalSpend: 1000, netChange: 2600 }).feeNote).toBeNull();
         expect(plSummaryText({ totalIncome: 3600, totalSpend: 1000, netChange: 2650 }).feeNote).toBeNull();
         // In whole hundredths the sum is exact: 0.30 in, 0.10 out, 0.20 moved is no fee, and no "0 in fees" note.
         expect(plSummaryText({ totalIncome: 30, totalSpend: 10, netChange: 20 }).feeNote).toBeNull();
         // One hundredth of fees is a note.
-        expect(plSummaryText({ totalIncome: 100, totalSpend: 0, netChange: 99 }).feeNote).toBe('Came in is before fees: 0.01 🫘 in fees came off it.');
+        expect(plSummaryText({ totalIncome: 100, totalSpend: 0, netChange: 99 }).feeNote).toBe('Came in is before fees: 0.01 Beans in fees came off it.');
     });
 
     it('formatting edge cases', () => {

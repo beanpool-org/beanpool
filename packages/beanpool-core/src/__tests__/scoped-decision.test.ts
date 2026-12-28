@@ -27,7 +27,7 @@ describe("an enterprise's keepers' vote, as the apps show it", () => {
     it('the pay-out carries the 1.5% fee, out of the amount, in whole hundredths (truncated: the recipient keeps the rest)', () => {
         expect(payOutSplit(4000)).toEqual({ receives: 3940, fee: 60 });
         expect(payOutSplit(100)).toEqual({ receives: 99, fee: 1 });
-        expect(payOutFeeWords(4000, 'Ali')).toBe('Ali receives 39.40 Beans. The 1.5% trade fee (0.60 Beans) goes to the Commons.');
+        expect(payOutFeeWords(4000, 'Ali')).toBe('Ali receives 39.40 Beans. The 1.5% market fee (0.60 Beans) goes to the Commons.');
         expect(payOutFeeWords(4000, 'Ali')).not.toMatch(/Ʀ/);
         expect(beansFigure(1250)).toBe('12.50');
         expect(beansFigure(300)).toBe('3');

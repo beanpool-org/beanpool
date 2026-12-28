@@ -13,7 +13,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { formatDate } from '@beanpool/core';
+import { beansAmount, formatDate } from '@beanpool/core';
 import { TreasuryDetailPage } from './TreasuryDetailPage';
 import * as api from '../lib/api';
 import { backToEnglish, bracketed, bypassing, showIn, xx } from '../words-w2.test-support';
@@ -195,11 +195,11 @@ describe('the enterprise page in the pseudo-locale', () => {
         fireEvent.click(screen.getByRole('button', { name: xx('Step down as a keeper') }));
         // The bid's Decline, named for its bid (a request to join has its own Decline, named for its member).
         fireEvent.click(screen.getByRole('button', { name: xx('Decline the bid on {title}').replace('{title}', 'Clean the coop') }));
-        fireEvent.click(screen.getByRole('button', { name: xx('Release Payment ({amount} 🫘)').replace('{amount}', '15') }));
+        fireEvent.click(screen.getByRole('button', { name: xx('Release Payment ({amount})').replace('{amount}', beansAmount(1500)) }));
         fireEvent.click(screen.getAllByRole('button', { name: xx('Remove message from {name}').replace('{name}', 'Dan') })[0]);
         expect(said).toHaveLength(4);
         vi.spyOn(api, 'treasuryApprove').mockRejectedValue(new Error(''));
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: xx('Approve Bid ({amount} 🫘)').replace('{amount}', '10') })); });
+        await act(async () => { fireEvent.click(screen.getByRole('button', { name: xx('Approve Bid ({amount})').replace('{amount}', beansAmount(1000)) })); });
         expect(await screen.findByText(xx('Failed to approve bid.'))).toBeInTheDocument();
         expect(screen.getByRole('button', { name: xx('Dismiss') })).toBeInTheDocument();
         expect(clean(INITIALS)).toEqual([]);
@@ -255,15 +255,15 @@ describe('the enterprise page in the pseudo-locale', () => {
         }));
         await showIn('xx');
         await draw(DAN_ID);
-        expect(await screen.findByText(xx('raised of {goal} 🫘 goal').replace('{goal}', '500'))).toBeInTheDocument();
+        expect(await screen.findByText(xx('raised of {goal} goal').replace('{goal}', beansAmount(50000)))).toBeInTheDocument();
         expect(screen.getByText(xx('Ask to join as a collaborator'))).toBeInTheDocument();
         // Its people, on the shopfront: "Run by", each with their part.
         expect(screen.getByRole('heading', { name: xx('Run by') })).toBeInTheDocument();
         expect(keeperRow('Bob')).toHaveTextContent(xx('{name} · {role}').replace('{role}', xx('Collaborator')).replace('{name}', 'Bob'));
         expect(screen.getByRole('slider', { name: xx('Back this project with your standing: 0 to {n}').replace('{n}', '30') })).toBeInTheDocument();
         expect(clean(INITIALS)).toEqual([]);
-        fireEvent.change(screen.getByPlaceholderText(xx('Amount (🫘)')), { target: { value: '0' } });
-        await act(async () => { fireEvent.submit(screen.getByPlaceholderText(xx('Amount (🫘)')).closest('form')!); });
+        fireEvent.change(screen.getByPlaceholderText(xx('Amount (Beans)')), { target: { value: '0' } });
+        await act(async () => { fireEvent.submit(screen.getByPlaceholderText(xx('Amount (Beans)')).closest('form')!); });
         expect(screen.getByText(xx('Please enter a positive amount of Beans to pledge.'))).toBeInTheDocument();
         expect(clean([...INITIALS, '0'])).toEqual([]);
     });
@@ -334,15 +334,15 @@ describe('the enterprise page in English', () => {
         expect(bracketed()).toBe(0);
         expect(screen.getByText('Enterprise Balance')).toBeInTheDocument();
         // Every figure as formatHundredths writes it: a true minus, two decimals whenever there are cents.
-        expect(screen.getByRole('alert').textContent).toBe('⚠️ In Deficit: This enterprise is currently in deficit (−12.50 🫘). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.');
+        expect(screen.getByRole('alert').textContent).toBe('⚠️ In Deficit: This enterprise is currently in deficit (−12.50 Beans). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.');
         expect(screen.getByText('Uncapped')).toBeInTheDocument();
         expect(screen.getByText('Pending Wage Claims (1)')).toBeInTheDocument();
-        expect(screen.getByTestId('enterprise-backing').textContent).toContain('Bob · 20 🫘');
-        expect(screen.getByTestId('ledger-fee-note').textContent).toBe('Came in is before fees: 2 🫘 in fees came off it.');
+        expect(screen.getByTestId('enterprise-backing').textContent).toContain('Bob · 20 Beans');
+        expect(screen.getByTestId('ledger-fee-note').textContent).toBe('Came in is before fees: 2 Beans in fees came off it.');
         // Came in and went out, and the rows they came in and went out on.
-        expect(screen.getAllByText('+120 🫘')).toHaveLength(2);
-        expect(screen.getAllByText('−40 🫘')).toHaveLength(2);
-        expect(screen.getAllByText('Starting balance:', { exact: false })[0].textContent).toBe('Starting balance: −90.50 🫘');
+        expect(screen.getAllByText('+120 Beans')).toHaveLength(2);
+        expect(screen.getAllByText('−40 Beans')).toHaveLength(2);
+        expect(screen.getAllByText('Starting balance:', { exact: false })[0].textContent).toBe('Starting balance: −90.50 Beans');
         // What each row was, in the Ledger's words (core enterpriseRowName): once in Income & Spend, once in Recent Activity.
         expect(screen.getAllByText('Paid the seller: Market deal')).toHaveLength(2);
         expect(screen.getByText('Received from Dan')).toBeInTheDocument();
@@ -356,13 +356,13 @@ describe('the enterprise page in English', () => {
         await openManage();
         expect(bracketed()).toBe(0);
         expect(screen.getByText('Clean the coop').parentElement!.nextElementSibling!.textContent).toBe('Bidder: Dan');
-        expect(screen.getByRole('button', { name: 'Approve Bid (10 🫘)' })).toBeInTheDocument();
-        expect(screen.getByText('6 🫘 held in trust')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Approve Bid (10 Beans)' })).toBeInTheDocument();
+        expect(screen.getByText('6 Beans held in trust')).toBeInTheDocument();
         expect(screen.getByText('Egg delivery').parentElement!.nextElementSibling!.textContent).toBe('Customer: Eve');
         expect(screen.getByText('Fix the fence').parentElement!.nextElementSibling!.textContent).toBe('Worker: Member');
         expect(screen.getByText('On the map at -28.550, 153.500')).toBeInTheDocument();
         expect(screen.getByText('Asking to join as keepers (2)')).toBeInTheDocument();
-        expect(screen.getAllByText(/^Backing pledge:/).map((e) => e.textContent)).toEqual(['Backing pledge: 5 🫘', 'Backing pledge: 0 🫘']);
+        expect(screen.getAllByText(/^Backing pledge:/).map((e) => e.textContent)).toEqual(['Backing pledge: 5 Beans', 'Backing pledge: 0 Beans']);
         expect(screen.getByText(/^Approved\. Joins when the objection window ends \(2 days/)).toBeInTheDocument();
         expect(screen.getByText('Keeper changes waiting (1)')).toBeInTheDocument();
         expect(screen.getByText('Adding Gus as a keeper, backing 4 Beans')).toBeInTheDocument();
@@ -372,14 +372,14 @@ describe('the enterprise page in English', () => {
         expect(screen.getByRole('button', { name: 'Step down as a keeper' })).toBeInTheDocument();
 
         fireEvent.click(screen.getByRole('button', { name: 'Step down as a keeper' }));
-        fireEvent.click(screen.getByRole('button', { name: 'Release Payment (15 🫘)' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Release Payment (15 Beans)' }));
         fireEvent.click(screen.getAllByRole('button', { name: 'Remove message from Dan' })[0]);
         expect(said[0]).toMatch(/^Step down as a keeper\? /);
-        expect(said[1]).toBe('Release payment of 15 🫘 for "Fix the fence"? This action cannot be reversed.');
+        expect(said[1]).toBe('Release payment of 15 Beans for "Fix the fence"? This action cannot be reversed.');
         expect(said[2]).toBe('Are you sure you want to remove this message? It will show as "removed by a keeper".');
 
         fireEvent.click(screen.getByRole('button', { name: /Start Wind-Up/ }));
-        expect(screen.getByText('Cannot wind up an enterprise in deficit (−12.50 🫘). Debt must be resolved or written off first.')).toBeInTheDocument();
+        expect(screen.getByText('Cannot wind up an enterprise in deficit (−12.50 Beans). Debt must be resolved or written off first.')).toBeInTheDocument();
         expect(screen.getByText(/^Winding up returns/).textContent).toBe('Winding up returns 0 Beans to the Commons, releases 3 keepers, and closes Community Eggs for good. Any keeper can stop this for the next 7 days.');
     });
 
@@ -392,7 +392,7 @@ describe('the enterprise page in English', () => {
         await draw(DAN_ID);
         await screen.findByText('Funding Progress');
         expect(bracketed()).toBe(0);
-        expect(screen.getByText('raised of 500 🫘 goal').parentElement!.textContent).toBe('120 🫘 raised of 500 🫘 goal');
+        expect(screen.getByText('raised of 500 Beans goal').parentElement!.textContent).toBe('120 Beans raised of 500 Beans goal');
         expect(screen.getByText(/days left$/).textContent).toBe('⏳ 5 days left');
         expect(screen.getByText("🔒 Pledges are held securely in the project's account, spendable only on transparent offers and needs that the whole community can see.")).toBeInTheDocument();
         expect(screen.getByText('Ask to join as a collaborator')).toBeInTheDocument();

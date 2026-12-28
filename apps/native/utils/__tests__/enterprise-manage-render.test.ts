@@ -329,10 +329,10 @@ const ACTIONS: Array<{ what: string; view: View; label?: string; button?: string
     { what: 'post its Need', view: 'lead', button: 'Post Need' },
     { what: 'sweep its surplus to the Commons', view: 'lead', label: 'Sweep to the Commons' },
     { what: 'say how much to sweep', view: 'lead', label: 'Amount to sweep to the Commons' },
-    { what: 'approve a bid on its Need', view: 'lead', button: 'Approve Bid (30 🫘)' },
+    { what: 'approve a bid on its Need', view: 'lead', button: 'Approve Bid (30 Beans)' },
     { what: 'decline a bid on its Need', view: 'lead', button: 'Decline' },
     { what: 'open a deal it is fulfilling', view: 'lead', button: 'Fulfill Deal · Awaiting Customer Release' },
-    { what: 'release the payment of a deal', view: 'lead', button: 'Release Payment (30 🫘)' },
+    { what: 'release the payment of a deal', view: 'lead', button: 'Release Payment (30 Beans)' },
     { what: 'propose a vote among the keepers', view: 'lead', button: 'Propose a vote' },
     { what: 'remove a message from its discussion', view: 'lead', label: 'Remove message from Kofi' },
     { what: 'pause for the season', view: 'lead', label: 'Pause for Season' },
@@ -454,7 +454,7 @@ for (const dark of [false, true]) {
         it('a release by the hour asks the hours; a candidate is picked from the keepers', async () => {
             net.answer = community({ getTreasuryDetail: leadsView({ activeDeals: [{ id: 'x2', post_id: 'p2', post_title: 'Oven repair', peer_callsign: 'Mia', amount_c: 3000, action_required: 'pay', price_type: 'hourly', hours: 2 }] }) });
             await render('console');
-            await click(buttonWith('Release Payment (30 🫘)'), 'Release Payment');
+            await click(buttonWith('Release Payment (30 Beans)'), 'Release Payment');
             expect(host.textContent).toContain('Confirm Hours Worked');
 
             net.answer = community({ getTreasuryDetail: quietProject() });
@@ -505,7 +505,7 @@ for (const dark of [false, true]) {
                     return node(name, args);
                 };
                 await render('console');
-                await click(buttonWith('Release Payment (18.75 🫘)'), 'Release Payment');
+                await click(buttonWith('Release Payment (18.75 Beans)'), 'Release Payment');
                 expect(host.textContent).toContain(heading);
                 const box = byLabel(heading) as HTMLInputElement;
                 expect(box?.value).toBe('2.5');

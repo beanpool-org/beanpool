@@ -77,8 +77,8 @@ describe('the sender never reads the payer\'s balance, or why a bill is not paid
         expect(billSentLine({ ...base, state: 'declined' }, day)).toBe(billSentLine({ ...base, state: 'sent' }, day));
         expect(billSentLine({ ...base, state: 'paid', paidAt: '2026-11-14T00:00:00Z' }, day)).toBe('Kim · Power, October · 60 Beans · paid 14 Nov · 59.10 Beans received');
         expect(billSentLine({ ...base, state: 'expired' }, day)).toBe('Kim · Power, October · 60 Beans · expired, not paid');
-        expect(billLines.paidToSender('Kim', 'Power, October', c(60))).toBe("Kim paid your bill: Power, October · 60 Beans (59.10 after the community's 1.5%).");
-        expect(billLines.youReceive(c(60))).toBe('You receive 59.10 of 60 Beans: 1.5% goes to the community.');
+        expect(billLines.paidToSender('Kim', 'Power, October', c(60))).toBe("Kim paid your bill: Power, October · 60 Beans (59.10 after the 1.5% market fee).");
+        expect(billLines.youReceive(c(60))).toBe('You receive 59.10 of 60 Beans: 1.5% goes to the Commons.');
     });
 });
 

@@ -73,7 +73,7 @@ The entry carries the name, the time, the place and the link back to the event. 
 - Put the pin on the map: tap the map, search **Find an address**, or tap **Use my location**. Tap **Approximate (~100 m)** if you do not want the exact spot shown. See "Where your pin goes".
 - A **Description**, and at least one **Photo** (every new event needs a photo).
 - **Note for people who are going:** everyone who taps Going sees it, unless you tick **Only people I let in see the note and chat** (ticked to start with on the global community, where anyone can join in a minute): then only the people you let in see it, and the event chat. A good place for the exact address or a gate code; the place name is for everyone.
-- **Who can see it:** your whole community, or one group.
+- **Who sees it:** **Everyone**, or one of your groups. The line shows only if you are in a group.
 - If you keep a project or enterprise or are a convenor of a group, **Post as** lets you post the event in its name. A group hosts for its own members only; an enterprise hosts for the whole community, so an enterprise event is never group-only.
 - Tap **Create**. Your event is in the Market and on the Map.
 

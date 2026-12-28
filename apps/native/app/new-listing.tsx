@@ -47,6 +47,8 @@ import {
     isPriceUnit, priceUnitsOffered, t, tn, upperCase, type PerItemField, type PostField, type PriceUnit,
     giftCard, giftSpendSheet, type GiftCardThanks, type GiftSpendSheet, type StarterRow,
 } from '@beanpool/core';
+import { AUDIENCE_WORDS, audienceSent, EVERYONE, keptAudience } from '@beanpool/core';
+import { useWhoSeesIt, WhoSeesItRow } from '../components/WhoSeesIt';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { createPost, getReachablePeers } from '../utils/db';
 import { GIFT_THANKED_EVENT, GiftSpendSheetView, GiftThanksSheetView, useCommunityHere, useGiftIdeas } from '../components/GiftSheets';
@@ -270,7 +272,9 @@ export default function NewListingScreen() {
 
     const { identity } = useIdentity();
     const insets = useSafeAreaInsets();
-    const params = useLocalSearchParams<{ newPost?: string; fromTopic?: string; after?: string }>();
+    const params = useLocalSearchParams<{ newPost?: string; fromTopic?: string; after?: string; groupId?: string; groupName?: string }>();
+    // Opened from a group's own page (utils/compose-options.ts groupPostDoor): every form starts for that group.
+    const [groupDoor] = useState(() => (params.groupId ? { id: params.groupId, name: params.groupName ?? '' } : null));
     // Make this a Need: the topic's title and words, taken once (utils/forum-need.ts); null once an unfinished post is continued.
     const needSeed = useRef<NeedSeed | null | undefined>(undefined);
     if (needSeed.current === undefined) needSeed.current = takeNeedSeed(params.fromTopic);
@@ -322,8 +326,8 @@ export default function NewListingScreen() {
     const titleInputRef = useRef<TextInput>(null);
     const descriptionInputRef = useRef<TextInput>(null);
     /** Where each field starts in the form's scroll, for the button to take the member to the first one missing. */
-    const fieldTop = useRef<Partial<Record<PostField, number>>>({});
-    const placed = (field: PostField) => (e: { nativeEvent: { layout: { y: number } } }) => { fieldTop.current[field] = e.nativeEvent.layout.y; };
+    const fieldTop = useRef<Partial<Record<PostField | 'audience', number>>>({});
+    const placed = (field: PostField | 'audience') => (e: { nativeEvent: { layout: { y: number } } }) => { fieldTop.current[field] = e.nativeEvent.layout.y; };
     // Where the community has Beans off (the global one), the form has no price and the preview no amount.
     const nodeProfile = useNodeProfile();
     const nodeFeatures = nodeProfile?.features;
@@ -342,6 +346,9 @@ export default function NewListingScreen() {
     const [postReach, setPostReach] = useState<'local' | 'peers' | 'everywhere'>('local');
     const [postReachPeers, setPostReachPeers] = useState<string[]>([]);
     const [reachablePeerList, setReachablePeerList] = useState<{ peerId: string; callsign: string | null }[]>([]);
+    // Who sees it: the post goes to exactly who the row shows (components/WhoSeesIt.tsx).
+    const who = useWhoSeesIt(showNewPost, identity?.publicKey, groupDoor);
+    const forEveryone = who.audience.scope === 'public';
     const [postPhotos, setPostPhotos] = useState<string[]>([]);
     // Each photo's focus, the part its card keeps (core photo-focus.ts): held by the photo itself, so it goes wherever that
     // photo goes in postPhotos (taken off, several picked at once, or the list put in whole by a saved draft).
@@ -438,7 +445,12 @@ export default function NewListingScreen() {
     }, []);
 
     // --- New Post Functions ---
+    /** The form emptied or refilled, counted: a photo picked before it, still being prepared, was for the post it held then. */
+    const photosTurn = useRef(0);
+    /** The form refilled: its new words come with their own audience. One that doesn't say is never read as Everyone's: the row asks. */
+    const setPostAudience = (kept: unknown) => { photosTurn.current += 1; who.put(keptAudience(kept)); };
     const resetNewPost = () => {
+        photosTurn.current += 1; who.fresh();
         setAlsoOnGlobal(false);
         setPostType('offer'); setPostCategory(''); setPostTags([]); setPostFreeTags([]); setPostTitle(''); setPostDescription('');
         setPostCredits(''); setPickedPriceType('fixed'); setPostItemCount(''); setPostItemLot(''); setItemRefusal(null); setPostRepeatable(false); setPostPhotos([]); photoFocus.resetFrom([]);
@@ -460,7 +472,7 @@ export default function NewListingScreen() {
     const formNow = () => ({
         postType, postCategory, postTags, postFreeTags, postTitle, postDescription, postCredits,
         postPriceType: pickedPriceType, postItemCount, postItemLot, postRepeatable, postCashAlsoNeeded, postPhotos, postLat, postLng,
-        postReach, postReachPeers, ...(photoHint ? { postPhotoHint: photoHint } : {}),
+        postReach, postReachPeers, postAudience: who.audience, ...(photoHint ? { postPhotoHint: photoHint } : {}),
     });
 
     const persistDraft = useCallback(async () => {
@@ -469,11 +481,12 @@ export default function NewListingScreen() {
             const draft = { anchorUrl, ...formNow(), savedAt: Date.now() };
             await AsyncStorage.setItem(OFFER_DRAFT_KEY, JSON.stringify(draft));
         } catch { /* draft is best-effort */ }
-    }, [postType, postCategory, postTags, postFreeTags, postTitle, postDescription, postCredits, pickedPriceType, postItemCount, postItemLot, postRepeatable, postCashAlsoNeeded, postPhotos, postLat, postLng, postReach, postReachPeers, photoHint]);
+    }, [postType, postCategory, postTags, postFreeTags, postTitle, postDescription, postCredits, pickedPriceType, postItemCount, postItemLot, postRepeatable, postCashAlsoNeeded, postPhotos, postLat, postLng, postReach, postReachPeers, who.audience, photoHint]);
 
     const clearDraft = async () => { try { await AsyncStorage.removeItem(OFFER_DRAFT_KEY); } catch {} };
 
     const restoreDraft = (d: any) => {
+        setPostAudience(d.postAudience);
         setPostType(d.postType === 'need' ? 'need' : 'offer');
         setPostCategory(d.postCategory || '');
         setPostTags(Array.isArray(d.postTags) ? d.postTags : []);
@@ -737,7 +750,11 @@ export default function NewListingScreen() {
         // The shared sheet: Camera, Gallery, and Browse files on Android, closed by Back (utils/post-photo). Gallery and Browse
         // files pick up to the room left in one go, each photo handed over in the order picked.
         // The photos this pick added open Adjust by themselves, one after another (Marty, 28 Nov 2026).
-        askForPostPhotos(5 - postPhotos.length, (photo) => { setPostPhotos(prev => (prev.length < 5 ? [...prev, photo] : prev)); filled('photos'); }, undefined, photoFocus.added);
+        const turn = photosTurn.current;
+        askForPostPhotos(5 - postPhotos.length, (photo) => {
+            if (turn !== photosTurn.current) return false;
+            setPostPhotos(prev => (prev.length < 5 ? [...prev, photo] : prev)); filled('photos');
+        }, undefined, photoFocus.added);
     };
 
     const showPricingGuide = () => {
@@ -794,6 +811,14 @@ export default function NewListingScreen() {
             return;
         }
 
+        // Who sees it is the form's last question: nothing goes until it has an answer.
+        if (who.held) {
+            goToField('audience');
+            setValidationToast(t(AUDIENCE_WORDS.held));
+            setTimeout(() => setValidationToast(''), 3000);
+            return;
+        }
+
         if (!identity) { Alert.alert(t("Auth"), t("You must be authenticated.")); return; }
 
         setPosting(true);
@@ -817,12 +842,14 @@ export default function NewListingScreen() {
                 photoFocus: photoFocus.forPhotos(postPhotos),
                 created_at: new Date().toISOString(),
                 // #143 step 4 — per-listing reach (fallback to 'local' if 'peers' selected without chosen targets)
-                reach: (postReach === 'peers' && postReachPeers.length === 0) ? 'local' : postReach,
-                ...(postReach === 'peers' && postReachPeers.length > 0 ? { reachPeers: postReachPeers } : {}),
+                // A group's post never leaves the community.
+                reach: !forEveryone || (postReach === 'peers' && postReachPeers.length === 0) ? 'local' : postReach,
+                ...(forEveryone && postReach === 'peers' && postReachPeers.length > 0 ? { reachPeers: postReachPeers } : {}),
+                ...audienceSent(who.audience),
                 ...(postTags.length > 0 ? { tags: postTags } : {}),
                 ...(postFreeTags.length > 0 ? { freeTags: postFreeTags } : {}),
             });
-            if (alsoOnGlobal && made?.post) void showEventOnGlobal(made.post, identity, takesQuestions).catch(() => {});
+            if (alsoOnGlobal && forEveryone && made?.post) void showEventOnGlobal(made.post, identity, takesQuestions).catch(() => {});
             clearDraft();
             // The Post that opened credit someone gave them (DESIGN-credit-unlock-offer-fable.md §2.8): the thank-you first,
             // then on as the form goes. Words only, no payout.
@@ -881,6 +908,8 @@ export default function NewListingScreen() {
         } catch (e: any) {
             console.error(e);
             setPosting(false);
+            // Refused for a group they are no longer in, or one that closed: the list says so, and the row asks.
+            if (!forEveryone) who.reload();
             // The Need door (§2.7): the node's refusal draws the gift's sheet (GIFT_WAITING, OFFER_FIRST), never "Error";
             // what was typed stays in the form. A member who closed the form meanwhile is only told why it did not post.
             const sheet = hasLeft() ? null : giftSpendSheet(e, community);
@@ -927,7 +956,7 @@ export default function NewListingScreen() {
         }
         // The idea's draft as its own door writes it (tools/doors.ts starterOfferDraft, loaded when asked, as Home loads it),
         // or a blank Offer for Something else.
-        const draft = row ? (await import('../tools/doors')).starterOfferDraft(row.opening, null, Date.now()) : { postType: 'offer' };
+        const draft = row ? (await import('../tools/doors')).starterOfferDraft(row.opening, null, Date.now()) : { postType: 'offer', postAudience: EVERYONE };
         restoreDraft({ ...draft, postLat, postLng, postReach, postReachPeers });
         setItemRefusal(null); photoFocus.resetFrom([]); setValidationErrors(new Set());
         // The same form, now another post: from its top, never where the Need was left (its Post button, at the bottom),
@@ -950,15 +979,16 @@ export default function NewListingScreen() {
 
     const { photoRequired } = postFormRules(nodeFeatures, postType);
 
-    // The button names the first thing still missing, in the form's order (core postButton, the web's too).
+    // The button names the first thing still missing, in the form's order (core postButton, the web's too); who sees it last.
     const button = postFormButton({
         posting, postType, category: postCategory, hasLocation: postLat != null, photoCount: postPhotos.length, photoRequired,
-        priceText: postCredits, title: postTitle, description: postDescription,
+        priceText: postCredits, title: postTitle, description: postDescription, groupName: who.groupName,
     }, nodeFeatures);
+    const shownButton = who.held && !button.disabled ? { ...button, label: t('Who can see this?'), disabled: true } : button;
 
     const openCategories = () => { Keyboard.dismiss(); setShowCategoryModal(true); };
     /** A tap on the button with something missing: there, and opened. The place has two buttons of its own, so only there. */
-    const goToField = (field: PostField) => {
+    const goToField = (field: PostField | 'audience') => {
         scrollViewRef.current?.scrollTo({ y: Math.max(0, (fieldTop.current[field] ?? 0) - 8), animated: true });
         if (field === 'title') titleInputRef.current?.focus();
         else if (field === 'category') openCategories();
@@ -1290,10 +1320,13 @@ export default function NewListingScreen() {
                                 type={postType}
                             />
 
-                            <ShowOnGlobalTick enabled={nodeProfile?.profile === 'local' && postLat !== null && postLng !== null} checked={alsoOnGlobal} onChange={setAlsoOnGlobal} listing need={postType === 'need'} />
+                            <View onLayout={placed('audience')}><WhoSeesItRow who={who} /></View>
+
+                            <ShowOnGlobalTick enabled={forEveryone && nodeProfile?.profile === 'local' && postLat !== null && postLng !== null} checked={alsoOnGlobal} onChange={setAlsoOnGlobal} listing need={postType === 'need'} />
                             {alsoOnGlobal && <TakeQuestionsTick checked={takesQuestions} onChange={setTakesQuestions} />}
 
-                            {/* #143 step 4 — how far this listing travels (shared with edit form). */}
+                            {/* #143 step 4 — how far this listing travels (shared with edit form); a group's stays here. */}
+                            {forEveryone && (
                             <ListingReachField
                                 reach={postReach}
                                 onReachChange={setPostReach}
@@ -1301,16 +1334,17 @@ export default function NewListingScreen() {
                                 onReachPeersChange={setPostReachPeers}
                                 peerList={reachablePeerList}
                             />
+                            )}
                         </ScrollView>
 
                         {/* Sticky Submit */}
                         <Pressable
                             accessibilityRole="button"
-                            style={[styles.submitBtn, button.disabled ? styles.submitBtnDisabled : (postType === 'offer' ? styles.submitBtnOffer : styles.submitBtnNeed)]}
+                            style={[styles.submitBtn, shownButton.disabled ? styles.submitBtnDisabled : (postType === 'offer' ? styles.submitBtnOffer : styles.submitBtnNeed)]}
                             onPress={handleSubmit}
                             disabled={posting}
                         >
-                            <Text style={[styles.submitBtnText, button.disabled && styles.submitBtnTextDisabled]} testID="post-submit-words">{button.label}</Text>
+                            <Text style={[styles.submitBtnText, shownButton.disabled && styles.submitBtnTextDisabled]} testID="post-submit-words">{shownButton.label}</Text>
                         </Pressable>
                     </View>
                 </KeyboardAvoidingView>
@@ -1354,12 +1388,14 @@ export default function NewListingScreen() {
 
             <NewPollModal
                 visible={showNewPollModal}
+                group={groupDoor}
                 onShow={pollShown}
                 onClose={() => { setShowNewPollModal(false); leave(); }}
             />
 
             <NewEventModal
                 visible={showNewEventModal}
+                group={groupDoor}
                 onShow={eventShown}
                 initialPin={eventInitialPin}
                 onClose={() => { setShowNewEventModal(false); setEventInitialPin(null); leave(); }}

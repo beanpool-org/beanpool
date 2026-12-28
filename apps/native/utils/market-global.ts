@@ -106,6 +106,8 @@ export interface PostFormState {
     priceText: string;
     title: string;
     description: string;
+    /** The group it is for, as the form shows its name; none for Everyone. */
+    groupName?: string | null;
 }
 
 /**
@@ -149,6 +151,7 @@ export function postFormButton(s: PostFormState, features: NodeFeatures | null |
         hasLocation: s.hasLocation,
         priceMissing: postFormPriceMissing(s.priceText, features),
         posting: s.posting,
+        groupName: s.groupName,
     });
 }
 

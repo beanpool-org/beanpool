@@ -143,7 +143,7 @@ In the web app, tap the line in **Needs you** on Home, or the group marked **INV
 
 ## Posting to a group
 
-On the web, open the group in **Commons**, under **Groups**, and tap **Post to** and its name. The phone app cannot yet post to a group you are already in. Only the group's members see the post. It shows in the Market with a lock and the group's name.
+Open the group in **Commons**, under **Groups**, and tap **Post to** and its name. Or start any post and pick the group under **Who sees it**. Only the group's members see the post. It shows in the Market with a lock and the group's name.
 
 ## Convenors and the lead convenor
 

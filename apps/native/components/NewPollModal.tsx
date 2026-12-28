@@ -9,8 +9,8 @@
  *   what. Fixed once someone has voted (Marty, 2026-09-28).
  * - Rate limit awareness: 1 open poll per member, 5 per node, and one community poll started a week per member. A member who
  *   cannot start one yet is told the day when the form opens, in place of its fields (the node's answer, @beanpool/core
- *   poll-week). This form is always for the whole community, which is what the week counts; a poll for a group is not held to
- *   it, and the phone has no group poll (the web composer does, and says so).
+ *   poll-week). The week counts polls for the whole community; one for a group is not held to it, so picking the group in Who
+ *   sees it (above the notice) gives the form back.
  * - Franchise: active members only, credit_frozen = 0.
  */
 
@@ -34,7 +34,8 @@ import { useTheme, useStyles, type ThemeContextType } from '../app/ThemeContext'
 import { useIdentity } from '../app/IdentityContext';
 import { createPost, getPollNextStart, isOwnerOrAdminHere } from '../utils/db';
 import { pageSheetTopInset } from '../utils/modal-safe-area';
-import { placelessListingNoteText, POLL_DAYS_DEFAULT, pollDayChoices, pollOtherLines, pollWeekNotice, t, tn, type PollDays } from '@beanpool/core';
+import { AUDIENCE_WORDS, audienceSent, placelessListingNoteText, POLL_DAYS_DEFAULT, pollDayChoices, pollOtherLines, pollWeekGroupNote, pollWeekNotice, t, tn, type PollDays } from '@beanpool/core';
+import { useWhoSeesIt, WhoSeesItRow, type GroupDoor } from './WhoSeesIt';
 import { useNodeProfile } from '../utils/use-node-profile';
 import { nearbyListingsOn, useMyArea } from '../utils/member-area';
 import { signedRequestWords } from './signed-request-lines';
@@ -47,11 +48,13 @@ interface NewPollModalProps {
     visible: boolean;
     onClose: () => void;
     onSuccess?: () => void;
+    /** The group whose own page opened it: the poll starts for that group. */
+    group?: GroupDoor | null;
     /** The Modal has actually been shown (utils/screen-presented.ts: a refused one never fires it). */
     onShow?: () => void;
 }
 
-export function NewPollModal({ visible, onClose, onSuccess, onShow }: NewPollModalProps) {
+export function NewPollModal({ visible, onClose, onSuccess, group = null, onShow }: NewPollModalProps) {
     const { colors } = useTheme();
     const styles = useStyles(makeStyles);
     const { identity } = useIdentity();
@@ -76,6 +79,8 @@ export function NewPollModal({ visible, onClose, onSuccess, onShow }: NewPollMod
     // A typed Other, off unless the maker asks, and offered only where the node says it can (@beanpool/core poll-other).
     const [offerOther, setOfferOther] = useState(false);
     const [submitting, setSubmitting] = useState(false);
+    // The poll goes to exactly who the row shows (components/WhoSeesIt.tsx).
+    const who = useWhoSeesIt(visible, identity?.publicKey, group);
     // A poll has no place. On a community that syncs by area it takes its author's area (design §3.4): the form says the
     // poll is shown there, or, to an author with none, that members nearby won't see it in their list.
     const nodeProfile = useNodeProfile();
@@ -84,7 +89,8 @@ export function NewPollModal({ visible, onClose, onSuccess, onShow }: NewPollMod
     const placelessNote = placelessListingNoteText(byArea, useMyArea(visible && byArea, identity));
     // A member starts one community poll a week: asked each time the form opens, so a member who can't yet reads the day before typing a
     // word. Nothing is held back while it is asked, or when the node can't say (an older node, offline): the node checks at Create.
-    const [waitUntil, setWaitUntil] = useState<number | null>(null);
+    const [nextStart, setWaitUntil] = useState<number | null>(null);
+    const waitUntil = who.audience.scope === 'public' ? nextStart : null;
     useEffect(() => {
         if (!visible || !identity?.publicKey) { setWaitUntil(null); return; }
         let cancelled = false;
@@ -141,6 +147,11 @@ export function NewPollModal({ visible, onClose, onSuccess, onShow }: NewPollMod
             return;
         }
 
+        if (who.held) {
+            Alert.alert(t('Who can see this?'), t(AUDIENCE_WORDS.held));
+            return;
+        }
+
         if (!identity?.publicKey) {
             Alert.alert(t('Error'), t('No member identity found. Please set up your profile.'));
             return;
@@ -169,6 +180,7 @@ export function NewPollModal({ visible, onClose, onSuccess, onShow }: NewPollMod
                 durationDays: days,
                 pollOpenVote: openVote,
                 ...(offerOther && nodeHasOther ? { pollOther: true } : {}),
+                ...audienceSent(who.audience),
             });
 
             // Reset form
@@ -178,11 +190,14 @@ export function NewPollModal({ visible, onClose, onSuccess, onShow }: NewPollMod
             setDurationDays(POLL_DAYS_DEFAULT);
             setOpenVote(false);
             setOfferOther(false);
+            who.fresh();
 
-            Alert.alert(t('Poll Created'), t('Your poll has been published to the community feed!'));
+            Alert.alert(t('Poll Created'), who.groupName ? t('Your post has been shared with {name}.', { name: who.groupName }) : t('Your poll has been published to the community feed!'));
             onSuccess?.();
             onClose();
         } catch (err: any) {
+            // Refused for a group they are no longer in, or one that closed: the list says so, and the row asks.
+            if (who.audience.scope === 'group') who.reload();
             // The node's own words as it sent them (slice S4).
             Alert.alert(t('Failed to Create Poll'), err.message ? signedRequestWords(err.message) : t('Server rejected the poll.'));
         } finally {
@@ -241,10 +256,12 @@ export function NewPollModal({ visible, onClose, onSuccess, onShow }: NewPollMod
 
                     {waitUntil !== null ? (
                     <ScrollView style={styles.body} contentContainerStyle={{ paddingBottom: 40 }} testID="poll-week-notice">
+                        <WhoSeesItRow who={who} />
                         <View style={styles.waitBanner}>
                             <Text style={styles.noticeIcon}>🗳️</Text>
                             <View style={{ flex: 1, marginLeft: 10 }}>
                                 <Text style={styles.waitText} accessibilityLiveRegion="polite">{pollWeekNotice(waitUntil)}</Text>
+                                {who.groups.length > 0 && <Text style={[styles.waitText, { marginTop: 8, fontWeight: '500' }]} testID="poll-week-group-note">{pollWeekGroupNote()}</Text>}
                             </View>
                         </View>
                         <Pressable
@@ -265,6 +282,8 @@ export function NewPollModal({ visible, onClose, onSuccess, onShow }: NewPollMod
                         contentContainerStyle={{ paddingBottom: 40 }}
                         keyboardShouldPersistTaps="handled"
                     >
+                        <WhoSeesItRow who={who} />
+
                         {/* Notice Banner */}
                         <View style={styles.noticeBanner}>
                             <Text style={styles.noticeIcon}>🗳️</Text>

@@ -93,6 +93,7 @@ import {
 import { chatAuthorWords, chatLineWords } from '../utils/chat-line-words';
 import { signedRequestWords } from './signed-request-lines';
 import { ChatMark, type ChatMarkState } from './chat/ChatTick';
+import { groupPostDoor } from '../utils/compose-options';
 import { groupNameShown, normaliseTappedUrl, t, tn, type GuestNameRows } from '@beanpool/core';
 import { makeChatStyles } from './chat/styles';
 import { ChatMessageList, scrollChatToBottom } from './chat/ChatMessageList';
@@ -1269,6 +1270,7 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
                     onClose={() => setInfoOpen(false)}
                     myPubkey={me}
                     onMembershipChanged={() => { loadDetails().catch(() => { }); load(); }}
+                    onPostToGroup={(g) => router.push(groupPostDoor(g))}
                 />
             )}
         </KeyboardAvoidingView>

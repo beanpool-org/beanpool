@@ -4176,6 +4176,10 @@
   "Sign out without them": "단어 없이 로그아웃",
   "Signed out": "로그아웃됨",
   "Your account is still in your community.": "계정은 여전히 커뮤니티에 남아 있어요.",
+  "More from {name}": "{name}님 게시물 더",
+  "{n} more from {name}|{n} more from {name}": {
+    "other": "{name}님 {n}개 더"
+  },
   "Who sees it": "볼 수 있는 사람",
   "Everyone": "모든 사람",
   "Pick one": "하나를 고르세요",

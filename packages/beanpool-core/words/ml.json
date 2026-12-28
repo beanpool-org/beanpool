@@ -4401,6 +4401,11 @@
   "Sign out without them": "അവയില്ലാതെ സൈൻ ഔട്ട് ചെയ്യുക",
   "Signed out": "സൈൻ ഔട്ട് ചെയ്തു",
   "Your account is still in your community.": "നിങ്ങളുടെ അക്കൗണ്ട് ഇപ്പോഴും കമ്മ്യൂണിറ്റിയിൽ ഉണ്ട്.",
+  "More from {name}": "{name}: കൂടുതൽ",
+  "{n} more from {name}|{n} more from {name}": {
+    "one": "{name}: {n} കൂടി",
+    "other": "{name}: {n} കൂടി"
+  },
   "Who sees it": "ഇത് ആരൊക്കെ കാണും",
   "Everyone": "എല്ലാവരും",
   "Pick one": "ഒന്ന് തിരഞ്ഞെടുക്കുക",

@@ -473,6 +473,7 @@ function AppScreens() {
     }, [learnReturnTab]);
     // Doors to the Market's filter (e.g. Home's "All events ›" opens the Events pill).
     const [openMarketFilter, setOpenMarketFilter] = useState<PostType | 'all' | 'for-you' | null>(null);
+    const [pulseOpenItem, setPulseOpenItem] = useState<string | null>(null);
     const clearOpenMarketFilter = useCallback(() => setOpenMarketFilter(null), []);
     // Doors to Commons → Decide (lib/home-cards.ts DECIDE_DOOR: Home's Decide card, a vote in Needs you, the bell), taken once.
     const [openCommonsSection, setOpenCommonsSection] = useState<'decide' | null>(null);
@@ -664,6 +665,8 @@ function AppScreens() {
     const webPush = useWebPushMember(identity, isGuest === false, lang, (kind, data) => goToNoticeTarget(kind, data, navigateToTab));
 
     function navigateToTab(tab: string, contextId?: string, txId?: string) {
+        // Home's Pulse card names the post tapped; the Pulse opens the row it is folded in (PulsePage openItemId).
+        if (tab === 'pulse') setPulseOpenItem(contextId ?? null);
         if (tab === 'profile-setup') {
             setShowProfileSetup(true);
             return;
@@ -1881,6 +1884,8 @@ function AppScreens() {
                                     onOpenProfile={(pubkey) => setOpenProfilePubkey(pubkey)}
                                     profile={nodeInfo?.profile}
                                     onNavigate={(tab, ctxId) => navigateToTab(tab, ctxId)}
+                                    openItemId={pulseOpenItem}
+                                    onOpenItemTaken={() => setPulseOpenItem(null)}
                                 />
                             )}
                             {activeTab === 'learn' && (

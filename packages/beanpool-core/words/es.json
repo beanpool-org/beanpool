@@ -4401,6 +4401,11 @@
   "Sign out without them": "Cerrar sesión sin ellas",
   "Signed out": "Sesión cerrada",
   "Your account is still in your community.": "Tu cuenta sigue en tu comunidad.",
+  "More from {name}": "Más de {name}",
+  "{n} more from {name}|{n} more from {name}": {
+    "one": "{n} más de {name}",
+    "other": "{n} más de {name}"
+  },
   "Who sees it": "Quién lo ve",
   "Everyone": "Todos",
   "Pick one": "Elige una opción",

@@ -4,7 +4,8 @@
  * PricingGuideModal; design SM8, DESIGN-market-small-screens-2612-fable.md §6 and §8).
  *
  * Fails (exit 1) when: it does not open on 17 category tiles; a tile's name reaches past its tile; an item's name, unit or
- * price is cut or reaches past its row; a category's page is four screens or more; or the pages together do not show every
+ * price is cut or reaches past its row; a press on an item's picture is its report flag's, or the flag's own area is under
+ * 24 px high; a category's page is four screens or more; or the pages together do not show every
  * item of core's catalog exactly once.
  *
  * Run from the repo root: node apps/pwa/e2e/pricing-guide-320.mjs [--shots <dir>] Run by the pwa_wide_pages check
@@ -45,7 +46,17 @@ const measureRows = () => [...document.querySelectorAll('[data-testid^="pricing-
         const clipped = hides || style.textOverflow === 'ellipsis' || Number(style.webkitLineClamp) > 0;
         if (past || clipped) cut.push(what);
     }
-    return { id: row.getAttribute('data-testid').slice('pricing-row-'.length), height: frame.height, cut };
+    // What a finger meets, each px down the middle of the picture and of the flag's area: brought to the middle of the list first.
+    // Rows start part-way through a px, and the browser gives the px an edge falls in to the box below: 1 is that edge, not cover.
+    row.scrollIntoView({ block: 'center' });
+    const flag = row.querySelector('button[title]');
+    const picture = flag.previousElementSibling.getBoundingClientRect();
+    const x = picture.left + picture.width / 2;
+    let onPicture = 0;
+    for (let y = picture.top + 0.5; y < picture.bottom; y++) if (document.elementFromPoint(x, y) === flag) onPicture++;
+    let target = 0;
+    for (let y = picture.top - 20.5; y < picture.bottom + 60; y++) if (document.elementFromPoint(x, y) === flag) target++;
+    return { id: row.getAttribute('data-testid').slice('pricing-row-'.length), height: frame.height, cut, onPicture, target };
 });
 
 const server = await createServer({ configFile: false, root: PWA_DIR, logLevel: 'error', esbuild: { jsx: 'automatic' }, define: { __APP_VERSION__: JSON.stringify('harness') }, server: { port: 0, open: false } });
@@ -74,6 +85,7 @@ try {
             const seen = [];
             let tallest = { pages: 0, id: '' };
             let rowsTall = 0;
+            const flags = [];
             for (const category of ids) {
                 await page.click(`button[data-category="${category}"]`);
                 await page.waitForSelector('button[data-category]', { state: 'detached' });
@@ -81,7 +93,10 @@ try {
                 for (const row of rows) {
                     seen.push(row.id);
                     if (row.cut.length) fail(`${where}: ${row.id} ${row.cut.join(' and ')} cut`);
+                    if (row.onPicture > 1) fail(`${where}: ${row.id}: ${row.onPicture} px of its picture are the report flag's`);
+                    if (row.target < 24) fail(`${where}: ${row.id}: its report flag is ${row.target} px high to a finger`);
                     rowsTall = Math.max(rowsTall, row.height);
+                    flags.push(row.target);
                 }
                 // The whole page: what stays put above the list, and all the list holds.
                 const tall = await page.evaluate(() => {
@@ -100,7 +115,7 @@ try {
             }
             const all = [...seen].sort();
             if (JSON.stringify(all) !== JSON.stringify(IDS)) fail(`${where}: the pages show ${all.length} items (${new Set(all).size} different), the catalog holds ${IDS.length}`);
-            console.log(`  ${WIDTH} × ${HEIGHT}, 1.3x, ${where}: ${ids.length} tiles, ${seen.length} items, longest page ${tallest.id} ${tallest.pages.toFixed(2)} screens, tallest row ${Math.round(rowsTall)} px`);
+            console.log(`  ${WIDTH} × ${HEIGHT}, 1.3x, ${where}: ${ids.length} tiles, ${seen.length} items, longest page ${tallest.id} ${tallest.pages.toFixed(2)} screens, tallest row ${Math.round(rowsTall)} px, a flag's area ${Math.min(...flags)} to ${Math.max(...flags)} px high`);
         }
         await page.context().close();
     }

@@ -10,6 +10,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
@@ -43,10 +44,26 @@ function walk(dir, out = []) {
     return out;
 }
 
+/**
+ * The files to read under `tops`: the ones git tracks, never the disk, where other tests make and remove files while this
+ * one runs. A tree NO_GOOGLE_FONTS_ROOT names is an archive, not a checkout, and is walked.
+ */
+function filesIn(tops) {
+    if (process.env.NO_GOOGLE_FONTS_ROOT) return tops.flatMap((top) => walk(path.join(ROOT, top)));
+    return execFileSync('git', ['ls-files', '-z', '--', ...tops], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+        .split('\0')
+        .filter((rel) => {
+            const parts = rel.split('/');
+            const dirs = parts.slice(1, -1);
+            return TEXT.test(parts.at(-1)) && !dirs.some((dir, i) => SKIP_DIRS.has(dir) || SKIP_PATHS.has(parts.slice(0, i + 2).join('/')))
+                && fs.existsSync(path.join(ROOT, rel));
+        });
+}
+
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 test('no Google Fonts address anywhere in apps/ or packages/', () => {
-    const files = [...walk(path.join(ROOT, 'apps')), ...walk(path.join(ROOT, 'packages'))];
+    const files = filesIn(['apps', 'packages']);
     assert.ok(files.length > 500, `walked only ${files.length} files: is NO_GOOGLE_FONTS_ROOT right?`);
     const found = [];
     for (const rel of files) {

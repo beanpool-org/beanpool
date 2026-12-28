@@ -17,6 +17,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
@@ -118,11 +119,17 @@ test('style.css writes no colour outside the two sets', () => {
 });
 
 test('no page and no script of the site names a colour of its own', () => {
+    // The site's own pages at its top and everything under guide/: the files git tracks, never the disk, where
+    // website-lang.test.mjs writes a page while it runs. A site WEBSITE_ROOT names is no checkout, and is walked.
     const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
         const abs = path.join(dir, e.name);
-        return e.isDirectory() ? walk(abs) : /\.(html|js)$/.test(e.name) ? [abs] : [];
+        return e.isDirectory() ? walk(abs) : [abs];
     });
-    const files = [...fs.readdirSync(SITE).filter((f) => /\.(html|js)$/.test(f)).map((f) => path.join(SITE, f)), ...walk(path.join(SITE, 'guide'))];
+    const all = process.env.WEBSITE_ROOT ? walk(SITE).map((f) => path.relative(SITE, f))
+        : execFileSync('git', ['ls-files', '-z', '--', '.'], { cwd: SITE, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).split('\0');
+    const files = all.filter((f) => /\.(html|js)$/.test(f) && (!f.includes('/') || f.startsWith('guide/')))
+        .map((f) => path.join(SITE, f))
+        .filter((f) => fs.existsSync(f));
     assert.ok(files.length > 50, `${files.length} files`);
     const found = [];
     for (const file of files) {

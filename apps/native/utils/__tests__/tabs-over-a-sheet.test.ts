@@ -82,7 +82,8 @@ for (const part of ['ReportBlockSheet', 'MemberAvatar', 'ReviewModal', 'ChannelC
 vi.mock('../../components/showcase/LocalCommunityMark', () => ({ LocalCommunityMark: () => null }));
 
 import { createRealNavigator } from './real-navigator';
-import { openPlace, openTab, SHEET_SCREENS, startTabs } from '../open-tab';
+import { openPage, openPlace, openTab, startTabs } from '../open-tab';
+import { SHEET_SCREENS } from '../screen-showing';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { readRootStackFrom, TAB_PATHS } from '../root-stack';
@@ -323,5 +324,53 @@ describe("Message on someone's profile: the chat is a page, never inside the pop
         await run(() => (message as HTMLElement).click());
         expect(nav.real.names()).toEqual(left);
         expect(nav.real.inASheet()).toEqual([]);
+    });
+});
+
+/**
+ * Every other chat opened from a sheet goes the same way (openPage): a listing's deal rows and its accept, approve and decline,
+ * an event's chat, a request held for review, a gift's giver, a bill's sender in Your deals, an enterprise's lead and a shop.
+ */
+describe('the other chat doors on a sheet', () => {
+    // What those doors pass: a path, the event's chat, and the decline's chat with its words still in the box.
+    const HREFS: Array<[string, unknown]> = [
+        ['a chat', '/chat/g2'],
+        ['an event\'s chat', { pathname: '/chat/g2', params: { event: '1' } }],
+        ['a chat with words ready', { pathname: '/chat/[id]', params: { id: 'g2', prefill: 'Sorry, not this week' } }],
+    ];
+    const FROM: Array<[string, string[], string[]]> = [
+        ['a listing over the tabs', ['/(tabs)/market', '/post/p1'], ['(tabs)', 'chat/[id]']],
+        ['a listing over a profile', ['/(tabs)/people', '/public-profile', '/post/p1'], ['(tabs)', 'chat/[id]']],
+        ['a listing over a chat', ['/(tabs)/chats', '/chat/g1', '/post/p1'], ['(tabs)', 'chat/[id]', 'chat/[id]']],
+        ['a link opened the app on a listing', ['/post/p1'], ['(tabs)', 'chat/[id]']],
+        ['no sheet open', ['/(tabs)/market'], ['(tabs)', 'chat/[id]']],
+    ];
+    it.each(FROM.flatMap(([from, start, left]) => HREFS.map(([what, href]) => [what, from, href, start, left] as const)))(
+        '%s, from %s: a page, never inside the pop-up', async (_what, _from, href, start, left) => {
+            await open(...start);
+            await run(() => openPage(href as any));
+            expect(nav.real.names()).toEqual(left);
+            expect(nav.real.inASheet()).toEqual([]);
+        });
+
+    // Read from the source: a chat pushed or replaced to by name, with no openPage, is in one of these files, none of them
+    // drawn over a sheet. (New Post's own "Ask {name}" keeps the form under the chat: it hands chatWithGiver a plain push.)
+    const NEVER_OVER_A_SHEET = [
+        // On the tabs, or drawn on one.
+        'app/(tabs)/chats.tsx', 'app/(tabs)/index.tsx', 'app/(tabs)/people.tsx', 'components/YourGroupsPane.tsx',
+        // On a chat already.
+        'app/chat/[id].tsx', 'app/chat/key-code.tsx',
+        // Opened from Chats.
+        'app/address-card.tsx', 'app/contacts.tsx', 'app/new-message.tsx',
+    ];
+    const DIRECT = /router\.(?:push|replace|navigate)\(\s*(?:\{\s*pathname:\s*)?[`'"]\/(?:chat|outside-chat|guest-chat)\//;
+    it('no other file opens a chat without openPage', () => {
+        const root = path.resolve(__dirname, '../..');
+        const walk = (dir: string): string[] => fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((e) => {
+            const at = `${dir}/${e.name}`;
+            return e.isDirectory() ? walk(at) : /\.tsx?$/.test(e.name) ? [at] : [];
+        });
+        const direct = [...walk('app'), ...walk('components')].filter((f) => DIRECT.test(fs.readFileSync(path.join(root, f), 'utf8')));
+        expect(direct.filter((f) => !NEVER_OVER_A_SHEET.includes(f))).toEqual([]);
     });
 });

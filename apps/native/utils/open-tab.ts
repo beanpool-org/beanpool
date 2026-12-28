@@ -13,6 +13,7 @@
  */
 import { router, type Href } from 'expo-router';
 import { isMainTab, openScreens, TABS } from './root-stack';
+import { SHEET_SCREENS } from './screen-showing';
 
 /** Opens a main tab: back to the tabs already there, whatever is open over them, with the tab's own params. */
 export function openTab(href: Href): void {
@@ -46,9 +47,6 @@ export function startTabs(href: Href): void {
     if (open && (open.length > 1 || open[0] === TABS)) router.replace('/welcome');
     router.replace(href);
 }
-
-/** The root Stack's sheets (app/_layout.tsx's presentations): on an iPhone what is pushed over one is drawn inside it. Pinned by tabs-over-a-sheet.test.ts. */
-export const SHEET_SCREENS: readonly string[] = ['post/[id]', 'propose-project', 'treasury-post', 'suggest-change', 'public-profile', 'new-listing', 'pulse-intake'];
 
 /** Opens a full page (a chat) from a sheet: the sheets close first, so the page is a page, never inside the pop-up. */
 export function openPage(href: Href): void {

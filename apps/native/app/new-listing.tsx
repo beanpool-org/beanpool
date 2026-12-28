@@ -51,7 +51,7 @@ import { AUDIENCE_WORDS, audienceSent, EVERYONE, keptAudience } from '@beanpool/
 import { useWhoSeesIt, WhoSeesItRow } from '../components/WhoSeesIt';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { createPost, getReachablePeers } from '../utils/db';
-import { GIFT_THANKED_EVENT, GiftSpendSheetView, GiftThanksSheetView, useCommunityHere, useGiftIdeas } from '../components/GiftSheets';
+import { chatWithGiver, GIFT_THANKED_EVENT, GiftSpendSheetView, GiftThanksSheetView, useCommunityHere, useGiftIdeas } from '../components/GiftSheets';
 import { DotMark } from '../components/DotMark';
 import { noteNotifyMoment, LISTING_MOMENT } from '../components/NotifyLine';
 import { hasUsableAvatar as sharedHasUsableAvatar } from '../utils/profile-status';
@@ -976,7 +976,9 @@ export default function NewListingScreen() {
         setItemRefusal(null); setValidationErrors(new Set());
         scrollViewRef.current?.scrollTo({ y: 0, animated: false });
     };
-    const ideas = useGiftIdeas({ gift: doorGift, beans: showsBeans, colors, me: identity?.publicKey, pick: (row) => { void offerHere(row); }, other: () => { void offerHere(null); } });
+    const ideas = useGiftIdeas({ gift: doorGift, beans: showsBeans, colors, me: identity?.publicKey, pick: (row) => { void offerHere(row); }, other: () => { void offerHere(null); },
+        // Asked from the middle of writing a post: the chat opens over the form, which is kept for Back. Every other chat door on a sheet closes it (openPage).
+        ask: (key) => { void chatWithGiver(identity?.publicKey, key, undefined, (href) => router.push(href)).catch(() => undefined); } });
 
     const fieldBorder = (field: string) => validationErrors.has(field) ? { borderColor: colors.feedback.danger.fg, borderWidth: 2, shadowColor: colors.feedback.danger.fg, shadowOpacity: 0.3, shadowRadius: 6 } : {};
 

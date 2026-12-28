@@ -100,7 +100,7 @@ import { writeAnswerLost, signedRequestWords } from '../../components/signed-req
 import { useOpenDm } from '../../utils/open-dm';
 import { eventLineWords } from '../../components/event-lines';
 import { openLookDoor } from '../../utils/look-door';
-import { openTab } from '../../utils/open-tab';
+import { openPage, openTab } from '../../utils/open-tab';
 import { KnowledgeDetail, KnowledgeMissing } from '../../components/learn/KnowledgeDetail';
 import { useKnowledgePage } from '../../components/learn/useKnowledgePage';
 
@@ -1157,7 +1157,7 @@ function PostDetailModal() {
             // Then the chat with the one paid, as the phone's accept and approval of a one-off deal open it.
             try {
                 const conv = await createConversationApi('dm', [payee, identity.publicKey], identity.publicKey, undefined, post.id);
-                if (conv) router.replace(`/chat/${conv.id}`);
+                if (conv) openPage(`/chat/${conv.id}`);
             } catch (chatError) {
                 console.error('Failed to start chat after a standing deal began', chatError);
             }
@@ -1190,7 +1190,7 @@ function PostDetailModal() {
             // Then the chat with the seller, as every one-step accept opens it.
             try {
                 const conv = await createConversationApi('dm', [post.author_pubkey, identity.publicKey], identity.publicKey, undefined, post.id);
-                if (conv) { router.replace(`/chat/${conv.id}`); return; }
+                if (conv) { openPage(`/chat/${conv.id}`); return; }
             } catch (chatError) {
                 console.error('Failed to start chat after a per-item take-up', chatError);
             }
@@ -1316,7 +1316,7 @@ function PostDetailModal() {
     const messageRow = (peer: string, key = `row:${peer}`) => {
         if (!identity) return;
         void openDm(key, () => createConversationApi('dm', [peer, identity.publicKey], identity.publicKey, undefined, post.id),
-            (id) => { chatAboutDrafts.set(id, aboutOfPost(post)); router.push(`/chat/${id}`); });
+            (id) => { chatAboutDrafts.set(id, aboutOfPost(post)); openPage(`/chat/${id}`); });
     };
     // The time a payer confirms at Release, in the listing's unit and with what changing it does: the panel's and each
     // row's, one field (a bare number left a daily rate's payer guessing whether "8" was hours or days).
@@ -1641,7 +1641,7 @@ function PostDetailModal() {
             if (peerPubkey) {
                 try {
                     const conv = await createConversationApi('dm', [peerPubkey, identity.publicKey], identity.publicKey, undefined, post.id);
-                    if (conv) router.replace(`/chat/${conv.id}`);
+                    if (conv) openPage(`/chat/${conv.id}`);
                 } catch (e) {
                     // Chat failed, fallback is normal UI refresh
                     console.error('Failed to create chat on approve', e);
@@ -1686,7 +1686,7 @@ function PostDetailModal() {
                         Alert.alert(t('Offer declined'), isDmNotLocked(e)
                             ? dmNotLockedLine(null)
                             : t("Your message wasn't sent. It's in the chat, ready to send again."));
-                        router.push({ pathname: '/chat/[id]', params: { id: convId, prefill: words } });
+                        openPage({ pathname: '/chat/[id]', params: { id: convId, prefill: words } });
                     } else {
                         Alert.alert(t('Offer declined'), e?.message
                             ? t("Your message wasn't sent: {reason}", { reason: signedRequestWords(e.message) })
@@ -2550,7 +2550,7 @@ function PostDetailModal() {
                                                 if (conv) {
                                                     // The named line "Hear when Asha says yes." (slice N2a) in the chat it opens.
                                                     if (waitsForYes) noteNotifyMoment(chatMoment(String(conv.id)), { kind: 'offer', name: post.author_callsign || null });
-                                                    router.replace(`/chat/${conv.id}`);
+                                                    openPage(`/chat/${conv.id}`);
                                                     return;
                                                 }
                                             } catch (chatError) {

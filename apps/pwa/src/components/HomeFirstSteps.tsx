@@ -22,8 +22,8 @@ const ROUND = 2 * Math.PI * RADIUS;
 function Ring({ done, of }: { done: number; of: number }) {
     return (
         <svg aria-hidden="true" viewBox="0 0 36 36" className="shrink-0 w-9 h-9 -rotate-90" fill="none" strokeWidth="6">
-            <circle cx="18" cy="18" r={RADIUS} stroke="currentColor" className="text-nature-200 dark:text-nature-700" />
-            <circle cx="18" cy="18" r={RADIUS} stroke="currentColor" className="text-bp-commit-fill" strokeDasharray={`${of ? (done / of) * ROUND : 0} ${ROUND}`} />
+            <circle cx="18" cy="18" r={RADIUS} className="stroke-nature-200 dark:stroke-nature-700" />
+            <circle cx="18" cy="18" r={RADIUS} className="stroke-bp-commit-fill" strokeDasharray={`${of ? (done / of) * ROUND : 0} ${ROUND}`} />
         </svg>
     );
 }

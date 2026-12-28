@@ -89,7 +89,7 @@ function PhoneAppWords({ phoneLater }: { phoneLater?: string[] }) {
     const isPhone = isPhoneBrowser();
     return (
         <>
-            <p className="text-sm text-nature-600 dark:text-nature-300 m-0 mb-2 leading-relaxed">
+            <p className="text-sm text-nature-700 dark:text-nature-300 m-0 mb-2 leading-relaxed">
                 {t('Your account comes with you.')}
             </p>
             <p className="text-xs text-text-muted m-0 mb-3 leading-relaxed">
@@ -102,7 +102,7 @@ function PhoneAppWords({ phoneLater }: { phoneLater?: string[] }) {
             <ApkDownloadLink />
 
             {phoneLater && phoneLater.length > 0 && (
-                <div className="mt-3 space-y-1 text-xs text-nature-600 dark:text-nature-300">
+                <div className="mt-3 space-y-1 text-xs text-nature-700 dark:text-nature-300">
                     {phoneLater.map((line, i) => (
                         <p key={i} className="m-0 leading-relaxed">
                             <BoldWords text={line} />

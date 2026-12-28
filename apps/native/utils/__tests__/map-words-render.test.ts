@@ -440,8 +440,7 @@ describe('the Map in the pseudo-locale: every word on it came through t() (words
         expect(host.textContent).toContain(xx('No price here: say in the description what you would like in return, or that it is free.'));
         expect(byLabel(xx('Price'))).toBeNull();
         expect(bypassing(), 'the form without Beans').toEqual([]);
-        // Sent with nothing filled in. The line hides itself 3 s later on a bare timer in the form, run here on a fake clock so it
-        // never outlives the test: left running, it fired after the file's jsdom was gone ("window is not defined", CI 23 Oct).
+        // Sent with nothing filled in. The line hides itself 3 s later (utils/use-passing-message.ts), run here on a fake clock.
         vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
         const submit = byText(xx('Add a title'));
         expect(submit, 'submit').toBeTruthy();

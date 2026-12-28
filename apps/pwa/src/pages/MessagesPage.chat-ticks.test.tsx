@@ -6,7 +6,7 @@
  * writes per look; core's brand-colours test measures each pair at 4.5:1 in Light, Classic and Dark, and chatColours.test.ts
  * holds the chat files to no colour of their own.
  */
-import { render, screen, act, cleanup, within, fireEvent } from '@testing-library/react';
+import { render, screen, act, cleanup, within } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { ed25519 } from '@noble/curves/ed25519.js';
 import { bytesToHex } from '@noble/hashes/utils.js';

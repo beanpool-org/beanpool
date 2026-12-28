@@ -4,8 +4,7 @@ import React from 'react';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { setLanguage } from '@beanpool/core';
-import { BRAND_SETS, contrastRatio } from '@beanpool/core/brand-colours';
-import { webBaseVariableMap } from '../../tailwind.config.js';
+import { BRAND_SETS, brandGreys, brandGrounds, contrastRatio } from '@beanpool/core/brand-colours';
 import { messageArrow, messageOffers, openMessageMenu, pressInMessageMenu } from '../message-menu.test-support';
 import { MessagesPage } from './MessagesPage';
 import type { BeanPoolIdentity } from '../lib/identity';
@@ -1785,17 +1784,15 @@ describe('MessagesPage: a DM that cannot be locked is not sent (PR #1283 review)
             await screen.findByText('contrast test text');
 
             const menu = openMessageMenu(screen.getByText('contrast test text'));
-            // The ink and the ground are read off what is drawn, never a copied hex: the row's own colour (tailwind.config.js
-            // text-muted is --text-muted, which index.css makes --bp-text-muted), on the menu's white, or in the dark sets nature-900.
+            // The ink and the ground are read off what is drawn, never a copied hex: the row's own colour (tailwind.config.js gives
+            // text-text-muted and nature-900 the library's, per set), on the menu's white, or in the dark sets on nature-900.
             const row = screen.getByText('You can edit a message for 15 minutes after sending it.').closest('button')!;
             expect(row.className).toContain('text-text-muted');
             expect(row.className).not.toMatch(/(^| )(dark:)?(text-bp-ink-danger|opacity-)/);
             expect(menu.className).toMatch(/(^| )bg-white dark:bg-nature-900( |$)/);
             for (const set of BRAND_SETS) {
-                const vars = webBaseVariableMap(set);
-                const ink = vars['--bp-text-muted'];
-                const ramp = vars['--bp-n-900'].split(' ').map((n) => Number(n).toString(16).padStart(2, '0')).join('');
-                expect(contrastRatio(ink, set === 'light' ? '#ffffff' : `#${ramp}`), `the reason in ${set}`).toBeGreaterThanOrEqual(4.5);
+                const ground = set === 'light' ? '#ffffff' : brandGrounds(set).web.ramp['900'];
+                expect(contrastRatio(brandGreys(set).text.web.muted, ground), `the reason in ${set}`).toBeGreaterThanOrEqual(4.5);
             }
         });
 

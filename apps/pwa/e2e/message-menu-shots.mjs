@@ -16,7 +16,7 @@
  *
  * Run from apps/pwa: Tailwind reads its config from the working directory. Needs @beanpool/core built.
  */
-/* global process, console, document, localStorage, URL, Buffer, innerWidth, innerHeight, matchMedia, getSelection */
+/* global process, console, document, localStorage, URL, Buffer, innerWidth, innerHeight, matchMedia, getSelection, getComputedStyle */
 import { createServer } from 'vite';
 import { chromium } from 'playwright';
 import { sealDmLine } from '@beanpool/core';

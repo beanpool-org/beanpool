@@ -2,7 +2,7 @@
  * An event chat: a link in a line is a link, for everyone going (Marty, 9 Nov: on the phone a URL in a message opens; on the
  * web it was plain words). A removed line has none. The rule is core's chat-links.ts, the same as the phone's.
  */
-import { render, screen, fireEvent, act, within } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { EventChat } from './EventChat';
 import * as api from '../lib/api';

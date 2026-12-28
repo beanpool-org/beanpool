@@ -464,6 +464,28 @@ for (const dark of [false, true]) {
             expect(byLabel('Propose Zoe as leader')).not.toBeNull();
         });
 
+        // A Need priced at 0 pays nobody: no pop-up says Beans were paid (core DEAL_WORDS).
+        it.each([['fixed', null], ['hourly', 2]] as const)('a free deal (%s) is marked done, and every pop-up says it is free', async (unit, hours) => {
+            const completed: unknown[][] = [];
+            const node = community({ getTreasuryDetail: leadsView({ activeDeals: [{ id: 'x0', post_id: 'p0', post_title: 'Move a table', peer_callsign: 'Mia', amount_c: 0, action_required: 'pay', price_type: unit, hours }] }) });
+            net.answer = (name, args) => {
+                if (name === 'treasuryComplete') { completed.push(args); return Promise.resolve({ success: true }); }
+                return node(name, args);
+            };
+            await render('console');
+            await click(buttonWith('Mark as done'), 'Mark as done');
+            if (unit === 'fixed') {
+                expect(alerts.said.slice(-2)).toEqual(['Mark as done', 'Mark this deal as done? It is free, so no Beans move.']);
+                await act(async () => { alerts.last.find((b) => b.text === 'Mark as done')!.onPress!(); });
+            } else {
+                await click(Array.from(host.querySelectorAll('button')).filter((b) => b.textContent === 'Mark as done').pop(), 'Mark as done in the prompt');
+            }
+            await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
+            expect(completed.map((a) => a[1])).toEqual(['x0']);
+            expect(alerts.said.slice(-2)).toEqual(['Done', 'This one is free. No Beans move.']);
+            expect(alerts.said.join(' ')).not.toMatch(/paid|Released/);
+        });
+
         // Every unit priced by quantity asks in its own unit (utils/price-unit-words.ts enterpriseWorkedCopy), per kilo the
         // weight (Marty, 25 Nov 2026: "yes ask for the weight like hours"); 0 is refused in the unit's words, nothing sent;
         // what is typed, any decimals, is the deal's final quantity (#3378).

@@ -51,6 +51,7 @@ import type { JoinKey } from '../utils/door-key';
 import type { BeanPoolIdentity } from '../utils/identity';
 import { numberNudge, numberOnlyAddress, registrarNameOf } from '../utils/address-follow';
 import { twoParagraphs } from '../utils/alert-words';
+import { openTab } from '../utils/open-tab';
 
 export { ErrorBoundary };
 
@@ -531,7 +532,7 @@ export default function ClaimCommunityScreen() {
                             <Text style={styles.primaryText}>{switching ? t('Switching…') : named ? t('Make {name} my community', { name: named }) : t('Make this community my community')}</Text>
                         </Pressable>
                         <View style={styles.actions}>
-                            <Pressable style={styles.secondary} onPress={() => router.replace('/(tabs)')} accessibilityRole="button">
+                            <Pressable style={styles.secondary} onPress={() => openTab('/(tabs)')} accessibilityRole="button">
                                 <Text style={styles.secondaryText}>{t('Not now')}</Text>
                             </Pressable>
                         </View>

@@ -14,6 +14,7 @@ import { doorLinkFromSystemPath, doorLinkRoute, type DoorLink } from '../utils/o
 import { cardRouteFromSystemPath, isCommunityCardPath } from '../utils/community-card-link';
 import { isPeekPath, peekRouteFromSystemPath } from '../utils/peek-link';
 import { forumLinkFromSystemPath, forumLinkRoute, isForumPath, type ForumPhone } from '../utils/forum-link';
+import { isMainTab, openScreens, TABS } from '../utils/root-stack';
 
 /**
  * What the global community's link needs to know about the phone: whether it keeps a key, whether a join wizard was left
@@ -114,11 +115,25 @@ export async function routeForumLink(
 }
 
 /**
- * Intercept incoming native deep links before Expo Router matches routes.
- * Hands OAuth callbacks (e.g. Google, Facebook) to the waiting sign-in without navigating,
- * and prevents unmatched route errors.
+ * Intercept incoming native deep links before Expo Router matches routes: where each goes is {@link routeSystemPath}'s.
+ *
+ * The router opens a main tab's link on the tabs already there, whatever is over them. With no tabs open at all (a link or a
+ * notice opened the app on its own screen, and nothing has left it yet) it would put them over that screen, on iOS inside its
+ * sheet, so that one is opened here (utils/open-tab.ts) and the router told there is nothing new.
  */
-export function redirectSystemPath({ path, initial }: { path: string; initial: boolean }): string | null | Promise<string | null> {
+export function redirectSystemPath(link: { path: string; initial: boolean }): string | null | Promise<string | null> {
+    const overNoTabs = (route: string | null) => {
+        if (link.initial || !route || !isMainTab(route) || openScreens()?.includes(TABS) !== false) return route;
+        return import('../utils/open-tab').then(({ openTab }) => { openTab(route); return null; });
+    };
+    const route = routeSystemPath(link);
+    return route instanceof Promise ? route.then(overNoTabs) : overNoTabs(route);
+}
+
+/**
+ * Hands OAuth callbacks (e.g. Google, Facebook) to the waiting sign-in without navigating, and prevents unmatched route errors.
+ */
+function routeSystemPath({ path, initial }: { path: string; initial: boolean }): string | null | Promise<string | null> {
     // A no-op link whose only job is to bring the app to the front, backgrounding an Android
     // Custom Tab that nothing else can close (`WebBrowser.dismissBrowser` is iOS-only).
     //

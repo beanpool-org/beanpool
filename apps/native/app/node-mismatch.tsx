@@ -44,6 +44,7 @@ import { noWordsBeforeWipe } from '../utils/no-words-copy';
 import { palette, type AppColors } from '../constants/colors';
 import { useOnboardingColors } from './ThemeContext';
 import { twoParagraphs } from '../utils/alert-words';
+import { openTab, startTabs } from '../utils/open-tab';
 
 /**
  * Shown when the active community is reachable but definitively does NOT recognise this identity as a member, or has
@@ -184,7 +185,7 @@ export default function NodeMismatchScreen() {
             if (answer.kind === 'member' || answer.kind === 'guest') {
                 await recheck();
                 requestSync().catch(() => {});
-                router.replace('/(tabs)');
+                startTabs('/(tabs)');
             } else if (answer.kind === 'unreachable') {
                 setError(t("Couldn't reach that community. Check the address and your connection, then try again."));
             } else if (url === nodeUrl) {
@@ -489,7 +490,7 @@ export default function NodeMismatchScreen() {
                                 )}
                                 <Pressable
                                     style={styles.outlineBtn}
-                                    onPress={() => router.push(CLOSED_ACCOUNT_DELETE)}
+                                    onPress={() => openTab(CLOSED_ACCOUNT_DELETE)}
                                     disabled={busy}
                                     accessibilityRole="button"
                                 >

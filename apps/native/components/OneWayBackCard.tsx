@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
-import { router, useFocusEffect } from 'expo-router';
+import { useFocusEffect } from 'expo-router';
 // Static colours: only the default of the `colors` prop. Every caller passes its screen's set (measured 12 Nov 2026, colour themes T2), so a colour set reaches it through the prop.
 import { colors as lightColors, type AppColors } from '../constants/colors';
 import { useIdentity } from '../app/IdentityContext';
@@ -31,6 +31,7 @@ import { getSavedNodes } from '../utils/nodes';
 import { communityName } from '../utils/community-name';
 import { sayWordsKept } from '../utils/words-kept';
 import { readWayBack } from '../utils/way-back-answer';
+import { openTab } from '../utils/open-tab';
 import { formatHundredths, t, tn, word, wayBackLine, WAY_BACK_WORDS } from '@beanpool/core';
 
 /** "40 Beans", "1 Bean" from whole hundredths, as utils/home-cards.ts `beansAmount` writes them (that file is Home's, and heavy to load here). */
@@ -361,7 +362,7 @@ export function OneWayBackCard({ place, colors = lightColors, onActionsAt, homeW
             </Pressable>
             <Pressable
                 style={s.secondary}
-                onPress={onShowWords ?? (() => router.push({ pathname: '/(tabs)/settings', params: { section: 'protection' } }))}
+                onPress={onShowWords ?? (() => openTab({ pathname: '/(tabs)/settings', params: { section: 'protection' } }))}
                 accessibilityRole="button"
             >
                 <Text style={s.secondaryText}>{t(ONE_WAY_BACK_LINES.checkWords)}</Text>

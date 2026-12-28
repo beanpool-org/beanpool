@@ -28,6 +28,7 @@ import { useForumStyles } from './forum-style';
 import { FORUM_WORDS, LINK_WORDS, TOPIC_WORDS } from './forum-words';
 import type { ForumLinkedTopic } from '../../utils/forum';
 import { openForumAt } from '../../utils/forum-open';
+import { openTab } from '../../utils/open-tab';
 
 type Shown = Extract<ForumLink, { shown: true }>;
 /** What the picker offers: the design's three (§10.4). A Learn page is linked by "Turn into a Learn page" (§10.3), later. */
@@ -182,7 +183,7 @@ export function ForumLinkedTopics({ kind, id, onLeave }: { kind: 'listing' | 'gr
         <View style={{ marginTop: 12 }} testID={`forum-linked-${kind}`}>
             {section && (
                 <Pressable accessibilityRole="button" testID="forum-group-section" style={[styles.row, { alignItems: 'center' }]}
-                    onPress={() => { onLeave?.(); openForumAt(section); router.push({ pathname: '/(tabs)/chats', params: { view: 'forum' } } as never); }}>
+                    onPress={() => { onLeave?.(); openForumAt(section); openTab({ pathname: '/(tabs)/chats', params: { view: 'forum' } }); }}>
                     <Text style={[styles.rowTitle, { flex: 1 }]}>{t(LINK_WORDS.groupTopics)}</Text>
                 </Pressable>
             )}

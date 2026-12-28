@@ -18,6 +18,7 @@ import { copiesRuleChange, copiesRuleSeen, type CopiesRuleChange } from '../util
 import { moveMineOffered } from '../utils/vault-move';
 import { onCommunitySwitched } from '../utils/community-switch';
 import { onNodeProfileStored } from '../utils/node-profile';
+import { openTab } from '../utils/open-tab';
 import { CopiesRuleCardView } from './CopiesRuleCardView';
 
 export { copiesRuleCardWords } from './CopiesRuleCardView';
@@ -72,7 +73,7 @@ export function CopiesRuleCard({ colors }: { colors: AppColors }) {
             community={change.name}
             canMove={change.canMove}
             colors={colors}
-            onMove={() => { putAway(); router.push({ pathname: '/(tabs)/settings', params: { section: 'protection' } }); }}
+            onMove={() => { putAway(); openTab({ pathname: '/(tabs)/settings', params: { section: 'protection' } }); }}
             onSee={() => { putAway(); router.push('/ways-back'); }}
             onOk={putAway}
         />

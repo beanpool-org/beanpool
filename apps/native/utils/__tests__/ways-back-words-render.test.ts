@@ -12,6 +12,7 @@
  * answered. Then 320 dp at 1.3×: no word of a button is wider than the line it has.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { openInTheRootStack } from './root-stack-stand-in';
 import { phoneCatalog } from './phone-catalog';
 import { act, createElement } from 'react';
 import * as ReactAll from 'react';
@@ -52,11 +53,11 @@ vi.mock('react-native', () => {
         useWindowDimensions: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }),
     };
 });
-const nav = vi.hoisted(() => ({ pushed: [] as unknown[] }));
+const nav = vi.hoisted(() => ({ pushed: [] as unknown[], backTo: [] as unknown[] }));
 vi.mock('expo-router', async () => {
     const React = await import('react');
     return {
-        router: { push: (to: unknown) => { nav.pushed.push(to); }, back() {} },
+        router: { push: (to: unknown) => { nav.pushed.push(to); }, dismissTo: (to: unknown) => { nav.backTo.push(to); }, back() {} },
         useFocusEffect: (cb: () => void | (() => void)) => { React.useEffect(cb, [cb]); },
         ErrorBoundary: () => null,
     };
@@ -194,10 +195,11 @@ const halfAtMullum = (keeps: object): WaysBack => ({
 let root: Root | null = null;
 let host: HTMLElement | null = null;
 beforeEach(() => {
-    alerts.shown.length = 0; nav.pushed.length = 0; fx.removed.length = 0; fx.vaultToo.length = 0;
+    alerts.shown.length = 0; nav.pushed.length = 0; nav.backTo.length = 0; fx.removed.length = 0; fx.vaultToo.length = 0;
     fx.ways = FULL; fx.writtenDown = false; fx.everything = null; fx.adminsRemoval = { removed: true };
     me.identity.mnemonic = WORDS;
     setLanguage('en');
+    openInTheRootStack('(tabs)', 'ways-back');
 });
 afterEach(() => { act(() => root?.unmount()); host?.remove(); root = null; host = null; setLanguage('en'); setTestCatalogsFor(null); });
 
@@ -399,7 +401,8 @@ describe('what each confirm offers, and what a result says (English)', () => {
         expect(a.body).toMatch(/^After this, no copy this phone knows of can bring your account back\. Only your 12 words can, so write them down first\. BeanPool's key vault deletes it at once/);
         expect(a.buttons.map(b => b.text)).toEqual(['Cancel', 'Show my 12 words', 'Remove anyway']);
         await press('Show my 12 words');
-        expect(nav.pushed).toEqual([{ pathname: '/(tabs)/settings', params: { section: 'protection' } }]);
+        expect(nav.backTo).toEqual([{ pathname: '/(tabs)/settings', params: { section: 'protection' } }]);
+        expect(nav.pushed).toEqual([]);
         expect(fx.removed).toEqual([]);
     });
 

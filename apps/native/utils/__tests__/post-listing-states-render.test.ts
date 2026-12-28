@@ -820,6 +820,14 @@ describe("a member's copy on the global community, on the listing's page (slice 
 describe("the listing's own page: the person on it opens their profile", () => {
     beforeEach(() => { look.theme = 'light'; });
 
+    // A request opened before the person's card arrives: the row says plain words, and their profile is given no name.
+    it('a request from someone this phone holds no name for: the row says plain words, and the profile is given none of them', async () => {
+        node.mine = [deal({ status: 'requested', buyerPublicKey: 'kofi-key', buyerCallsign: null, sellerPublicKey: ME.publicKey, sellerCallsign: ME.callsign })];
+        await open(listing({ author_pubkey: ME.publicKey, author_callsign: ME.callsign, repeatable: 0 }));
+        await press(host, '🤝 A member or an enterprise');
+        expect(nav.to).toContainEqual({ pathname: '/public-profile', params: { publicKey: 'kofi-key', callsign: '' } });
+    });
+
     it('"Posted by" is a button, and a tap on it opens the poster\'s profile', async () => {
         await open(listing({ repeatable: 0 }));
         await press(host, 'POSTED BY');

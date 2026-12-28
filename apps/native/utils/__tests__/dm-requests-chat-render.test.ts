@@ -970,6 +970,18 @@ describe('a chat in place opens nothing of the community in use: no listing, pro
         },
     ];
 
+    it.each([['the name at the top', false], ['View profile in the menu', true]] as const)('%s, of a person this phone holds no name for: their profile is given no name, never the words the header shows', async (_door, menu) => {
+        params.now = { id: 'dm1' };
+        standIn({ getConversation: { ...KOFI_THERE, name: '' }, getMessages: [], markConversationRead: true, syncSingleConversation: true, getDealsBetween: [] });
+        await open();
+        expect(host.textContent).toContain('A member or an enterprise');
+        if (menu) await openMenu();
+        const target = menu ? buttonReading('View profile')() : buttonHolding('End-to-end encrypted')();
+        await act(async () => { target!.click(); });
+        await settle();
+        expect(went).toEqual([['push', { pathname: '/public-profile', params: { publicKey: 'kofi-key', callsign: '' } }]]);
+    });
+
     for (const row of ROWS) it(`${row.name}: in an ordinary chat it is offered, and leads to the community in use`, async () => {
         await openChat(false, row.over);
         await row.open?.();

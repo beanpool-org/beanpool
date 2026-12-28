@@ -1036,6 +1036,10 @@ function PostDetailModal() {
     const isPayee = activeTx
         ? (activeTx.seller_pubkey === identity?.publicKey || (isOperatorOfAuthor && activeTx.seller_pubkey === post.author_pubkey))
         : ((post.type === 'offer' && isOwnPost) || (post.type === 'need' && isAcceptedByMe));
+    // The other side's name, or '' when this phone holds none: what their profile is opened with.
+    const targetPeerName: string = (activeTx
+        ? (isPayer ? activeTx.seller_callsign : activeTx.buyer_callsign)
+        : (isOwnPost ? post.accepted_by_callsign : post.author_callsign)) || '';
     const targetPeerCallsign = activeTx 
         ? (isPayer ? activeTx.seller_callsign || t('Peer') : activeTx.buyer_callsign || t('Peer'))
         : (isOwnPost ? (post.accepted_by_callsign || t('Peer')) : (post.author_callsign || t('Unknown')));
@@ -2647,14 +2651,16 @@ function PostDetailModal() {
                         <Text style={styles.requestsTitle}>{t('✋ Fulfillment Requests ({n})', { n: toAnswer.length })}</Text>
                         {toAnswer.map(req => {
                             const reqPubkey = req.resolvedReqPubkey || ((post.type === 'need' && req.seller_pubkey) ? req.seller_pubkey : req.buyer_pubkey);
-                            const reqCallsign = ledgerPeerName({ name: post.type === 'need' && req.seller_pubkey ? req.seller_callsign : req.buyer_callsign });
+                            // Their name, or '' when this phone holds none: what their profile is opened with. The row says plain words.
+                            const reqName: string = (post.type === 'need' && req.seller_pubkey ? req.seller_callsign : req.buyer_callsign)?.trim() || '';
+                            const reqCallsign = ledgerPeerName({ name: reqName });
                             
                             return (
                                 <View key={req.id} style={styles.requestCard}>
                                     <View style={{ flex: 1, marginBottom: 8, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                                         <View style={{ flex: 1, paddingRight: 8 }}>
                                             <Pressable accessibilityRole="button" onPress={() => {
-                                                if (reqPubkey) router.push({ pathname: '/public-profile', params: { publicKey: reqPubkey, callsign: reqCallsign } });
+                                                if (reqPubkey) router.push({ pathname: '/public-profile', params: { publicKey: reqPubkey, callsign: reqName } });
                                             }}>
                                                 <Text style={[styles.requestName, { textDecorationLine: 'underline', color: colors.feedback.warning.fg }]} numberOfLines={1}>
                                                     🤝 {reqCallsign}
@@ -2813,7 +2819,7 @@ function PostDetailModal() {
                         callsign={targetPeerCallsign}
                         avatarUrl={targetPeerAvatar}
                         rating={{ average: targetPeerAvgRating, count: targetPeerRatingCount }}
-                        onPress={() => router.push({ pathname: '/public-profile', params: { publicKey: targetPeerPubkey, callsign: targetPeerCallsign } })}
+                        onPress={() => router.push({ pathname: '/public-profile', params: { publicKey: targetPeerPubkey, callsign: targetPeerName } })}
                     />
                 ) : (
                     <AuthorCard
@@ -2824,7 +2830,7 @@ function PostDetailModal() {
                         rating={{ average: authorAvgRating, count: authorRatingCount }}
                         // A visitors' view hides who posted (utils/posts-view.ts): there is no profile to open.
                         disabled={isHiddenAuthor(post.author_pubkey)}
-                        onPress={() => router.push({ pathname: '/public-profile', params: { publicKey: post.author_pubkey, callsign: cardAuthor } })}
+                        onPress={() => router.push({ pathname: '/public-profile', params: { publicKey: post.author_pubkey, callsign: post.author_callsign || '' } })}
                     />
                 )}
                 {/* Where anyone can join, another member reads this place to about 1 km (DESIGN-global-member-privacy-fable.md §4):

@@ -605,18 +605,20 @@ export default function PublicProfileScreen() {
     // On a community that says `membersOnDemand` this phone may hold no card for the member: it is fetched by key when
     // missing or a day old (utils/members-lookup.ts). Offline with none held, the profile says so, and the name is never
     // a blank (DESIGN-global-members-by-area §2.4): the name the caller passed, the card's, or plain words: "A member" once a
-    // card or the node's answer says it is one, and until then a key can be an enterprise's too.
+    // card or the node's answer says it is one, and until then a key can be an enterprise's too. A door passes a name it
+    // holds or none, never the words it shows for none ("A member or an enterprise"): those would be the title after the card
+    // arrived, and the nudge would greet them by those words.
     // Your own, once the row is read: the row's name, or the card's, or "You" where this community
     // holds no name for you yet (nothing is drawn for a moment before the row is read, rather than another community's).
     const membersOnDemand = membersByKey(nodeProfile?.features);
     const passedName = Array.isArray(callsign) ? callsign[0] : callsign;
     const knownName: string | undefined = (isSelf
         ? (ownShown ? own.callsign || profile?.callsign : undefined)
-        : passedName || (membersOnDemand ? profile?.callsign : undefined)) || undefined;
+        : passedName || (membersOnDemand || profile?.public_key === pubKeyStr ? profile?.callsign : undefined)) || undefined;
     const isPerson = profile?.public_key === pubKeyStr || trust?.publicKey === pubKeyStr || !enterprisesOn(nodeProfile?.features);
     // What the title says; a sentence with words of its own for no name ("Hey there!") asks `knownName`.
     const callsignStr = knownName
-        ?? (isSelf ? (ownShown ? t('You') : undefined) : membersOnDemand ? (isPerson ? t('A member') : ledgerPeerName({})) : undefined);
+        ?? (isSelf ? (ownShown ? t('You') : undefined) : isPerson ? t('A member') : ledgerPeerName({}));
     const [cardUnreachable, setCardUnreachable] = useState(false);
 
     useEffect(() => {

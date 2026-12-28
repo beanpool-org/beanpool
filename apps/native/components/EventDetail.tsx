@@ -635,7 +635,7 @@ export function EventDetail({ post, openMembership = false, onLocalCommunity = f
                         disabled={!canOpenHost}
                         testID={canOpenHost ? 'event-host-open' : 'event-host-card'}
                         style={styles.hostCard}
-                        onPress={() => router.push({ pathname: '/public-profile', params: { publicKey: hostKey, callsign: hostName } })}
+                        onPress={() => router.push({ pathname: '/public-profile', params: { publicKey: hostKey, callsign: p.authorCallsign || p.author_callsign || '' } })}
                     />
                 )}
                 {!copy && isGroupOnly && !!groupName && (

@@ -11,9 +11,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import { usePathname } from 'expo-router';
+import { TAB_PATHS } from './root-stack';
 
-/** The paths of the tabs, as `usePathname()` gives them (`index` is `/`). Pinned to app/(tabs) by people-visit.test.ts. */
-export const TAB_PATHS: readonly string[] = ['/', '/market', '/map', '/chats', '/visitor-forum', '/people', '/pulse', '/projects', '/ledger', '/settings'];
+export { TAB_PATHS };
 
 /** The tab a path is, or null for anything pushed on top of one (a profile, the names list, a chat). */
 export function tabOf(pathname: string): string | null {

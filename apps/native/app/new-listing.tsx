@@ -85,6 +85,7 @@ import {
 import { twoParagraphs } from '../utils/alert-words';
 
 import { readDevicePosition } from '../utils/device-position';
+import { openTab } from '../utils/open-tab';
 /** A line kept as word() in utils/market-global.ts, shown here in the member's language. */
 const LINES = { noBeansEditNote: NO_BEANS_EDIT_NOTE };
 
@@ -875,8 +876,7 @@ export default function NewListingScreen() {
                     // Market: map.tsx could not name the Market itself). This screen goes first, so Back from there is not
                     // the form again; the map reads its pins afresh when it shows (its useFocusEffect).
                     left.current = true;
-                    if (router.canDismiss()) router.dismissAll();
-                    router.push({ pathname: '/(tabs)/market', params: { tab: 'deals', dealsTab: 'active' } });
+                    openTab({ pathname: '/(tabs)/market', params: { tab: 'deals', dealsTab: 'active' } });
                 }, 300));
         } catch (e: any) {
             console.error(e);

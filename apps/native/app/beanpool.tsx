@@ -26,6 +26,7 @@ import { isGlobalCommunity } from '../utils/global-join-existing';
 import { GLOBAL_NODE_URL } from '../utils/global-node-url';
 import { globalEntryLine } from '../utils/global-entry-line';
 import { useGlobalGuestVisit } from '../utils/use-global-guest-visit';
+import { openTab } from '../utils/open-tab';
 import { useIdentity } from './IdentityContext';
 import { SetUpServerRow } from '../components/SetUpServerRow';
 import appConfig from '../app.json';
@@ -167,9 +168,9 @@ export default function BeanPoolSheet() {
     // Where a guest joins and a phone with no community connects: the same places the header's pill goes.
     const join = () => {
         DeviceEventEmitter.emit('set_people_view', { view: 'invites' });
-        router.navigate({ pathname: '/(tabs)/people', params: { view: 'invites' } });
+        openTab({ pathname: '/(tabs)/people', params: { view: 'invites' } });
     };
-    const connect = () => router.navigate({ pathname: '/(tabs)/settings', params: { section: 'advanced' } });
+    const connect = () => openTab({ pathname: '/(tabs)/settings', params: { section: 'advanced' } });
 
     // The global community's row (DESIGN-global-entry §B.3, decisions 1 and 8): under YOUR COMMUNITIES there is always
     // exactly one, never hidden, never hideable. Its shape comes from the list: the saved row where the phone has one (its

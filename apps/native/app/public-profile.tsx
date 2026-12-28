@@ -50,6 +50,7 @@ import { useCreditGiver } from '../utils/use-credit-giver';
 import { ReadFailed } from '../components/ReadFailed';
 import { trustReadOutcome, type TrustRead } from '../utils/profile-read';
 import { SWITCH_LABEL_MIN_SCALE, switchLines } from '../utils/switch-label';
+import { openTab } from '../utils/open-tab';
 
 
 
@@ -1103,7 +1104,7 @@ export default function PublicProfileScreen() {
                 </Pressable>
                 <Text style={[styles.headerTitle, { flexShrink: 1, marginHorizontal: 8 }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{isSelf ? t('My Profile') : t('Trust Profile')}</Text>
                 {isSelf ? (
-                    <Pressable accessibilityRole="button" style={styles.editBtn} onPress={() => router.push({ pathname: '/(tabs)/settings', params: { section: 'profile' } })}>
+                    <Pressable accessibilityRole="button" style={styles.editBtn} onPress={() => openTab({ pathname: '/(tabs)/settings', params: { section: 'profile' } })}>
                         <MaterialCommunityIcons name="pencil" size={15} color={colors.brand.primary} />
                         <Text style={styles.editBtnText}>{t('Edit')}</Text>
                     </Pressable>
@@ -1644,7 +1645,7 @@ export default function PublicProfileScreen() {
                     figures on this phone yet (getBalance's `lineKnown: false`, a first open) its stand-in names Newcomer and 0 trust
                     for everyone, so the card waits, as the web's waits for its read (re-walk of 26 Dec 2026, Also seen 1). */}
                 {isSelf && balanceInfo && balanceInfo.lineKnown !== false && showsBeans && (
-                    <Pressable accessibilityRole="button" style={styles.trustCard} onPress={() => router.push('/(tabs)/ledger')}>
+                    <Pressable accessibilityRole="button" style={styles.trustCard} onPress={() => openTab('/(tabs)/ledger')}>
                         <View style={styles.trustLeft}>
                             <Text style={styles.trustEmoji} allowFontScaling={false}>{balanceInfo.tier?.emoji || '🌱'}</Text>
                             <View style={{ flexShrink: 1 }}>
@@ -1668,7 +1669,7 @@ export default function PublicProfileScreen() {
                     <View style={styles.statStrip}>
                         <Pressable accessibilityRole="button" style={styles.statTile} onPress={() => {
                             DeviceEventEmitter.emit('set_people_view', { view: 'friends' });
-                            router.push({ pathname: '/(tabs)/people', params: { view: 'friends' } });
+                            openTab({ pathname: '/(tabs)/people', params: { view: 'friends' } });
                         }}>
                             <Text style={styles.statTileNum} numberOfLines={1}>{friendsCount}</Text>
                             <Text style={styles.statTileLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{tn(friendsCount, 'Friend', 'Friends')}</Text>

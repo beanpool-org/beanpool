@@ -118,9 +118,26 @@ function iosVersion(ua: string): number | null {
     return m ? Number(m[1]) + Number(m[2]) / 100 : null;
 }
 
+/** An iPhone or iPad. An iPad asking for desktop sites calls itself a Macintosh, but has a touch screen. */
+export function isIos(env: Pick<PushEnv, 'userAgent' | 'maxTouchPoints'>): boolean {
+    return /\b(iPhone|iPad|iPod)\b/.test(env.userAgent) || (/\bMacintosh\b/.test(env.userAgent) && env.maxTouchPoints > 1);
+}
+
+/** Which browser this is, by its user agent (Brave by its own flag). Null: none of these. */
+export function browserName(env: Pick<PushEnv, 'userAgent' | 'brave'>): 'Edge' | 'Firefox' | 'Brave' | 'Chrome' | 'Safari' | null {
+    // Chrome-like browsers say Chrome in their user agent too, so Edge comes first.
+    if (/\bEdg\//.test(env.userAgent)) return 'Edge';
+    if (/\bFirefox\//.test(env.userAgent)) return 'Firefox';
+    if (env.brave) return 'Brave';
+    if (/Chrom(e|ium)\//.test(env.userAgent)) return 'Chrome';
+    // Every Chromium browser says Safari/ too: Safari itself says Version/ and no Chromium, Edge or Firefox.
+    if (/\bVersion\/[\d.]+.*\bSafari\//.test(env.userAgent) && !/Chrom|CriOS|FxiOS|Edg/.test(env.userAgent)) return 'Safari';
+    return null;
+}
+
 /** The feature tests (design §2.4): push primitives and a secure page first, then an iPhone outside the Home Screen, then permission. */
 export function pushPlace(env: PushEnv = pushEnv()): PushPlace {
-    const ios = /\b(iPhone|iPad|iPod)\b/.test(env.userAgent) || (/\bMacintosh\b/.test(env.userAgent) && env.maxTouchPoints > 1);
+    const ios = isIos(env);
     const phone = ios || /\bAndroid\b/.test(env.userAgent);
     const primitives = env.serviceWorker && env.pushManager && env.notification && env.secure;
     // Safari on an iPhone exposes no PushManager outside a Home Screen app, so this comes before the primitives' answer.
@@ -128,14 +145,10 @@ export function pushPlace(env: PushEnv = pushEnv()): PushPlace {
     if (!primitives) return { kind: 'none', phone };
     if (env.permission === 'denied') return { kind: 'blocked', phone };
     if (phone) return { kind: 'ok', device: 'phone' };
-    // Only for the words: which browser has to keep running. Chrome-like browsers say Chrome in their user agent too.
-    if (/\bEdg\//.test(env.userAgent)) return { kind: 'ok', device: 'computer', browser: 'Edge' };
-    if (/\bFirefox\//.test(env.userAgent)) return { kind: 'ok', device: 'computer', browser: 'Firefox' };
-    if (env.brave) return { kind: 'ok', device: 'computer', browser: 'Brave' };
-    if (/Chrom(e|ium)\//.test(env.userAgent)) return { kind: 'ok', device: 'computer', browser: 'Chrome' };
-    // Every Chromium browser says Safari/ too: Safari itself says Version/ and no Chromium, Edge or Firefox.
-    if (/\bVersion\/[\d.]+.*\bSafari\//.test(env.userAgent) && !/Chrom|CriOS|FxiOS|Edg/.test(env.userAgent)) return { kind: 'ok', device: 'safari' };
-    return { kind: 'ok', device: 'computer', browser: t('your browser') };
+    // Only for the words: which browser has to keep running.
+    const browser = browserName(env);
+    if (browser === 'Safari') return { kind: 'ok', device: 'safari' };
+    return { kind: 'ok', device: 'computer', browser: browser ?? t('your browser') };
 }
 
 /** The line under ✓ once this browser is subscribed: how long it can be told (design §2.4). */

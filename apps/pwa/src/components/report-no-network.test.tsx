@@ -2,7 +2,7 @@
  * A report that could not go, or went (the walk of 28 Dec): the app's own sentence, never the browser's "Failed to fetch";
  * the emergency line for Child safety; what became of it brought into view and focused; no Submit for a report that went.
  */
-import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
+import { act, render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ReportModal } from './ReportModal';
 import { MemberSheet } from './MemberSheet';
@@ -68,6 +68,32 @@ describe('the report card', () => {
         expect(scrolled).toHaveBeenCalled();
         expect(screen.queryByRole('button', { name: 'Submit report' })).toBeNull();
         expect(said.className).toContain('text-bp-ink-success');
+    });
+
+    it('a report sent before the card has taken its first focus: the sentence keeps the focus', async () => {
+        vi.useFakeTimers();
+        try {
+            card();
+            send(/^Spam or scam$/);
+            await act(async () => { await Promise.resolve(); });
+            const said = screen.getByTestId('report-sent');
+            expect(document.activeElement).toBe(said);
+            act(() => { vi.advanceTimersByTime(200); });
+            expect(document.activeElement).toBe(said);
+        } finally {
+            vi.useRealTimers();
+        }
+    });
+
+    it('opening the card with nothing sent puts the focus on the card', () => {
+        vi.useFakeTimers();
+        try {
+            card();
+            act(() => { vi.advanceTimersByTime(200); });
+            expect(document.activeElement).toBe(screen.getByRole('dialog').firstElementChild);
+        } finally {
+            vi.useRealTimers();
+        }
     });
 
     it.each(['over_limit', 'no_line', 'refused'] as const)('a report that did not go as asked (%s) is never in the success green', async (outcome) => {

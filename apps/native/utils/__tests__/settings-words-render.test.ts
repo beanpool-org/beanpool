@@ -428,6 +428,7 @@ import { communitySwitched } from '../community-switch';
 import { openPlace, openTab } from '../open-tab';
 import { readRootStackFrom } from '../root-stack';
 import { createRealNavigator } from './real-navigator';
+import { redirectSystemPath } from '../../app/+native-intent';
 import SettingsScreen from '../../app/(tabs)/settings';
 import { lightColors, darkColors } from '../../constants/colors';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -2728,7 +2729,7 @@ const where = () => {
 };
 
 describe('The phone moves to another community with Settings open: the admin row is that community\'s, or none', () => {
-    const NEXT = 'https://apollobay.example.org';
+    const NEXT = 'https://riverside.example';
     const LEFT_NAME = HERE_NAME;
     const adminRow = () => host.querySelector('[data-testid="settings-index-admin"]')?.textContent ?? null;
     const memberRow = () => host.querySelector('[data-testid="settings-how-this-community-works"]')?.textContent ?? null;
@@ -2747,16 +2748,16 @@ describe('The phone moves to another community with Settings open: the admin row
 
     it.each(ROLES.flatMap((here) => ROLES.map((there) => [here ?? 'a member', there ?? 'a member', here, there] as const)))('%s here, %s there', async (_h, _t, here, there) => {
         node.role = here;
-        node.at[NEXT] = { role: there, name: 'Apollo Bay' };
+        node.at[NEXT] = { role: there, name: 'Riverside' };
         await renderIn('en');
         if (here) expect(adminRow()).toContain(rowOf(here, LEFT_NAME)); else expect(adminRow()).toBeNull();
         await addAndConnectThenBack();
-        if (there) expect(adminRow()).toContain(rowOf(there, 'Apollo Bay')); else expect(adminRow()).toBeNull();
+        if (there) expect(adminRow()).toContain(rowOf(there, 'Riverside')); else expect(adminRow()).toBeNull();
         expect(Boolean(memberRow()), 'a member\'s own row, where there is no role').toBe(!there);
         expect(host.textContent).not.toContain(LEFT_NAME);
         if (!there) return;
         await goTo('admin');
-        expect(host.textContent).toContain(rowOf(there, 'Apollo Bay'));
+        expect(host.textContent).toContain(rowOf(there, 'Riverside'));
         expect(host.textContent).not.toContain(LEFT_NAME);
     });
 
@@ -2764,7 +2765,7 @@ describe('The phone moves to another community with Settings open: the admin row
         node.role = 'owner';
         node.core = { locked: true, at: '2026-11-03T10:00:00.000Z' };
         let say = () => {};
-        node.at[NEXT] = { role: 'admin', name: 'Apollo Bay', hold: new Promise<void>((r) => { say = r; }) };
+        node.at[NEXT] = { role: 'admin', name: 'Riverside', hold: new Promise<void>((r) => { say = r; }) };
         await renderIn('en');
         await addAndConnectThenBack();
         expect(where()).toBe('index');
@@ -2772,7 +2773,7 @@ describe('The phone moves to another community with Settings open: the admin row
         expect(memberRow(), 'not said to be a member either').toBeNull();
         await act(async () => { say(); });
         await settle();
-        expect(adminRow()).toContain('Manage Apollo Bay');
+        expect(adminRow()).toContain('Manage Riverside');
         await goTo('admin');
         expect(host.textContent).not.toContain('Locked since');
     });
@@ -2781,12 +2782,12 @@ describe('The phone moves to another community with Settings open: the admin row
         node.role = here;
         let say = () => {};
         node.hold = new Promise<void>((r) => { say = r; });
-        node.at[NEXT] = { role: there, name: 'Apollo Bay' };
+        node.at[NEXT] = { role: there, name: 'Riverside' };
         await renderIn('en');
         await addAndConnectThenBack();
         const drawn = () => [adminRow(), Boolean(memberRow())];
         const next = drawn();
-        expect(next).toEqual([there ? expect.stringContaining('Manage Apollo Bay') : null, !there]);
+        expect(next).toEqual([there ? expect.stringContaining('Manage Riverside') : null, !there]);
         await act(async () => { say(); });
         await settle();
         expect(drawn()).toEqual(next);
@@ -2794,7 +2795,7 @@ describe('The phone moves to another community with Settings open: the admin row
 
     it('moved by something else (a followed address) with the admin group open: the index, and only the next community\'s row', async () => {
         node.role = 'owner';
-        node.at[NEXT] = { role: null, name: 'Apollo Bay' };
+        node.at[NEXT] = { role: null, name: 'Riverside' };
         await renderIn('en');
         await goTo('admin');
         store.map.set('beanpool_anchor_url', NEXT);
@@ -2922,6 +2923,7 @@ describe('Settings opened again is its index; Back from the screen a row opened 
     const WAYS_IN: Array<[string, () => Promise<void>, string]> = [
         ['an alert\'s Review, or a tapped notice', () => go(() => openTab('/(tabs)/settings')), 'index'],
         ['a tapped notice\'s own way in', () => go(() => openPlace('/(tabs)/settings')), 'index'],
+        ['a link to Settings (beanpool://settings)', async () => { expect(await redirectSystemPath({ path: 'beanpool://settings', initial: false })).toBeTruthy(); await go(() => nav.real.router.navigate('/(tabs)/settings')); }, 'index'],
         ['Home, then the cog', async () => { await home(); await cog(); }, 'index'],
         ['the Pulse, then the cog', async () => { await go(() => openTab('/pulse')); await cog(); }, 'index'],
         ['Home and back again by Android\'s Back', async () => { await home(); await back(); }, 'index'],

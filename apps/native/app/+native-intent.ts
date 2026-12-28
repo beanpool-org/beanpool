@@ -123,9 +123,11 @@ export async function routeForumLink(
  */
 export function redirectSystemPath(link: { path: string; initial: boolean }): string | null | Promise<string | null> {
     const overNoTabs = (route: string | null) => {
-        if (link.initial || !route || !isMainTab(route)) return route;
-        if (openScreens()?.includes(TABS) !== false) { tabOpened(route); return route; }
-        return import('../utils/open-tab').then(({ openTab }) => { openTab(route); return null; });
+        // A link taken as it came still has its scheme (`beanpool://settings`).
+        const tab = route?.replace(/^beanpool:\/\/+/, '/');
+        if (link.initial || !tab || !isMainTab(tab)) return route;
+        if (openScreens()?.includes(TABS) !== false) { tabOpened(tab); return route; }
+        return import('../utils/open-tab').then(({ openTab }) => { openTab(tab); return null; });
     };
     const route = routeSystemPath(link);
     return route instanceof Promise ? route.then(overNoTabs) : overNoTabs(route);

@@ -252,6 +252,12 @@ describe('a link to a main tab, tapped with the app open on a link\'s own screen
         await settle();
         expect(nav.real.names()).toEqual(['(tabs)']);
         expect(nav.real.tab().name).toBe('projects');
+        // As the system hands over the app's own link, scheme and all.
+        await open('/post/p1', '/public-profile');
+        await act(async () => { expect(await redirectSystemPath({ path: 'beanpool://settings', initial: false })).toBeNull(); });
+        await settle();
+        expect(nav.real.names()).toEqual(['(tabs)']);
+        expect(nav.real.tab().name).toBe('settings');
         // With tabs open the router goes back to them itself, and at a cold start there is nothing over which to open them.
         await open('/(tabs)/people', '/public-profile');
         expect(await redirectSystemPath({ path: '/project-detail', initial: false })).toBe('/(tabs)/projects');

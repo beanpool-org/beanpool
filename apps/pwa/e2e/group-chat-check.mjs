@@ -546,6 +546,7 @@ async function main() {
         let signedOut = false;
         try {
             await a.page.getByRole('button', { name: 'Settings' }).first().click({ timeout: 15_000 });
+            await a.page.getByTestId('settings-index-leaving').click({ timeout: 15_000 });
             await a.page.getByText('Sign out of this browser').first().click({ timeout: 15_000 });
             // With no way back kept: the quiet link, then its question.
             const anyway = a.page.getByTestId('sign-out-leave-anyway');

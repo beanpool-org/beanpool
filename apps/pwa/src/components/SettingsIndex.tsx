@@ -23,9 +23,9 @@ export function SettingsIndexRow({ section, icon, title, inside, onOpen }: {
             <span className="text-xl" aria-hidden="true">{icon}</span>
             <span className="flex-1 min-w-0">
                 <span className="block text-sm leading-tight font-bold break-words">{title}</span>
-                <span className="block truncate text-xs font-normal text-nature-600 dark:text-nature-300">{inside.join(' · ')}</span>
+                <span className="block truncate text-xs font-normal text-text-secondary">{inside.join(' · ')}</span>
             </span>
-            <span aria-hidden="true" className="text-nature-400 dark:text-nature-300">›</span>
+            <span aria-hidden="true" className="text-text-muted">›</span>
         </button>
     );
 }

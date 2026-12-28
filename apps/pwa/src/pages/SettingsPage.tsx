@@ -712,8 +712,9 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
     const goBack = () => {
         if (mode !== 'menu') { if (straightTo.current) onBack(); else setMode('menu'); return; }
         if (!section) { onBack(); return; }
-        // A sign-out sheet or delete page left open is put away with its section, never found open the next time.
-        if (deletionMode !== 'signed_out') setDeletionMode('none');
+        // A sign-out sheet or delete page left open is put away with its section, never found open the next time; one whose delete
+        // is out stays (lib/delete-run.ts).
+        if (deletionMode !== 'signed_out' && !deleteIsUp()) setDeletionMode('none');
         setSection(null);
     };
 
@@ -849,7 +850,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                         {t('← Back')}
                     </button>
                     {/* The empty end keeps the title in the middle, and gives way first where a longer language needs the room. */}
-                    <h2 className="grow min-w-0 break-words text-center text-xl font-bold text-nature-950 dark:text-white tracking-tight m-0 transition-colors">
+                    <h2 className="grow min-w-0 break-words text-center text-base min-[360px]:text-xl font-bold text-nature-950 dark:text-white tracking-tight m-0 transition-colors">
                         {t('Settings')}
                     </h2>
                     <div className="w-12 shrink-[999]" />
@@ -862,13 +863,13 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                             <MemberAvatar avatarUrl={profile?.avatar} pubkey={identity.publicKey} callsign={identity.callsign} size={40} />
                         </div>
                         <div className="flex-1 min-w-0 text-base font-extrabold text-nature-950 dark:text-white line-clamp-2 [overflow-wrap:anywhere]">{identity.callsign}</div>
-                        {/* As narrow as its longest word on the smallest screens, so the name keeps its room beside a longer language's
+                        {/* As narrow as its longest word on the smallest screens (the pencil stays by its first), so the name keeps its room beside a longer language's
                             words (ru "Редактировать профиль"); at most half the row on any other. */}
                         <button
                             onClick={() => setMode('profile')}
                             className="shrink-0 w-min min-[360px]:w-auto max-w-[50%] min-h-[44px] break-words text-xs font-bold text-terra-600 dark:text-terra-400 bg-terra-50 dark:bg-terra-900/30 px-[10px] py-1 rounded-full border border-terra-200 dark:border-terra-800/60 cursor-pointer hover:bg-terra-100 dark:hover:bg-terra-900/60 dark:hover:text-terra-300 transition-all"
                         >
-                            {t('✏️ Edit Profile')}
+                            {t('✏️ Edit Profile').replace(' ', '\u00a0')}
                         </button>
                     </div>
                 )}
@@ -1475,7 +1476,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                         ) : (
                             <>
                                 {/* Status Banner */}
-                                <div className="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 p-4 rounded-xl flex items-center justify-between mb-5">
+                                <div className="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 p-4 rounded-xl flex flex-wrap items-center justify-between gap-2 mb-5">
                                     <span className="text-xs font-bold text-nature-700 dark:text-nature-300">{t('Database Status:')}</span>
                                     <span className="text-xs font-extrabold text-emerald-700 dark:text-emerald-300 px-3 py-1 bg-emerald-100 dark:bg-emerald-900/40 rounded-full border border-emerald-300 dark:border-emerald-700">
                                         {t('🟢 Healthy & Synced')}
@@ -1483,7 +1484,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 </div>
 
                                 {/* Cache Metrics Grid */}
-                                <div className="grid grid-cols-2 gap-3 mb-5">
+                                <div className="grid grid-cols-2 gap-3 mb-5 [overflow-wrap:anywhere]">
                                     {typeof dbStats?.members === 'number' && (
                                         <div className="p-3.5 rounded-xl border border-nature-200 dark:border-nature-800 bg-oat-50/50 dark:bg-nature-950/50" data-testid="diagnostics-members">
                                             <div className="text-xl mb-1">👥</div>

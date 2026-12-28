@@ -59,7 +59,7 @@ async function open({ lang, dark, name = 'Kim' }) {
     await page.goto(`${origin}/e2e/settings-320-harness.html?lang=${lang}&name=${encodeURIComponent(name)}`);
     await page.waitForSelector('[data-testid="settings-index"]', { timeout: 20_000 });
     await page.evaluate(() => document.fonts.ready);
-    await page.waitForTimeout(150);
+    await page.waitForTimeout(400);
     return page;
 }
 

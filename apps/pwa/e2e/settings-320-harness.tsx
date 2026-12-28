@@ -11,6 +11,8 @@ import { IDENTITY } from './fixtures.mjs';
 import '../src/index.css';
 
 const none = () => {};
+/** A made-up key of a real one's shape, so My key code draws its page. */
+const publicKey = 'a1'.repeat(32);
 const callsign = new URLSearchParams(location.search).get('name') ?? 'Kim';
 
 function Harness() {
@@ -18,7 +20,7 @@ function Harness() {
     return (
         <>
             <div data-testid="settings-overlay" className="page-overlay" style={{ zIndex: 100, overflowY: 'auto', paddingBottom: 'var(--bottom-nav-offset)' }}>
-                <SettingsPage identity={{ ...IDENTITY, callsign } as never} onIdentityUpdated={none} onBack={none} themePreference={themePreference} onThemePreferenceChange={setThemePreference}
+                <SettingsPage identity={{ ...IDENTITY, publicKey, callsign } as never} onIdentityUpdated={none} onBack={none} themePreference={themePreference} onThemePreferenceChange={setThemePreference}
                     onReRunSetup={none} nodeVersion="1.0.0" />
             </div>
             <div id="bottom-bar" style={{ position: 'fixed', left: 0, right: 0, bottom: 0, height: 'var(--bottom-nav-offset)', background: '#141a1a', zIndex: 100 }} />

@@ -46,7 +46,7 @@ describe('Settings: an index, and a page for each section', () => {
         show();
         const who = screen.getByTestId('settings-identity');
         expect(words(who)).toContain('Kim');
-        expect(within(who).getByRole('button', { name: '✏️ Edit Profile' })).toBeInTheDocument();
+        expect(within(who).getByRole('button', { name: /^✏️\sEdit Profile$/ })).toBeInTheDocument();
         expect(who.textContent).not.toMatch(/Public Key|Node:|Grows beans/);
         const rows = within(screen.getByTestId('settings-index')).getAllByRole('button');
         expect(rows.map((r) => r.getAttribute('data-testid'))).toEqual(SETTINGS_SECTIONS.map((s) => `settings-index-${s}`));

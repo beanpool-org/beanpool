@@ -256,7 +256,7 @@ export function NewPollModal({ visible, onClose, onSuccess, group = null, onShow
 
                     {waitUntil !== null ? (
                     <ScrollView style={styles.body} contentContainerStyle={{ paddingBottom: 40 }} testID="poll-week-notice">
-                        <WhoSeesItRow who={who} reveal={reveal} />
+                        <WhoSeesItRow who={who} />
                         <View style={styles.waitBanner}>
                             <Text style={styles.noticeIcon}>🗳️</Text>
                             <View style={{ flex: 1, marginLeft: 10 }}>

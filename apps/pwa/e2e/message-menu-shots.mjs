@@ -6,7 +6,8 @@
  *   3. mouse: a plain click opens nothing and words select by dragging; the arrow shows over the message and opens the menu, and so
  *      does a right-click;
  *   4. keyboard: Enter on the arrow opens it, Tab stays inside, Escape closes it;
- *   5. the menu: a sheet across the bottom at phone width, a small menu by the message on a wide screen, all on the screen,
+ *   5. the menu: a sheet across the bottom at phone width, a small menu by the message on a wide screen, inside the chat's own
+ *      column and never over the side menu, all on the screen,
  *      every row 48 px or more and every reaction 44 px or more both ways;
  *   6. closed by Escape, by a press beside it and by the browser's Back, the focus is on the message, the thread is where it was
  *      and the chat is still open; Reply leaves the cursor in the message box;
@@ -89,7 +90,7 @@ const LOOK = (names) => {
         bubble: bubble && box(bubble), top: Math.round(thread?.scrollTop ?? -1),
         focus: document.activeElement?.dataset?.testid ?? document.activeElement?.tagName, focusLine: document.activeElement?.closest?.('.bp-line')?.textContent ?? '',
         chat: !!document.querySelector('[data-testid="chat-back"]'),
-        sideways: document.documentElement.scrollWidth > document.documentElement.clientWidth, view: { w: innerWidth, h: innerHeight },
+        sideways: document.documentElement.scrollWidth > document.documentElement.clientWidth, view: { w: innerWidth, h: innerHeight }, column: box(document.querySelector('main')),
     };
 };
 
@@ -159,6 +160,7 @@ async function walk(look, phone) {
             check(m.x >= 0 && m.y >= 0 && m.r <= s.view.w && m.b <= s.view.h + 1, `${label}: ${what}: the menu is not all on the screen (${Math.round(m.y)} to ${Math.round(m.b)} of ${s.view.h})`);
             if (phone) check(m.w === s.view.w && Math.abs(m.b - s.view.h) <= 1, `${label}: ${what}: not a sheet across the bottom`);
             else if (!far) check(m.w <= 360 && s.bubble && m.x < s.bubble.r + 24 && m.r > s.bubble.x - 24 && m.y < s.bubble.b + 24 && m.b > s.bubble.y - 24, `${label}: ${what}: not a small menu by its message`);
+            if (!phone) check(m.x >= s.column.x && m.r <= s.column.r, `${label}: ${what}: from ${Math.round(m.x)} to ${Math.round(m.r)}, outside the chat's own column (${Math.round(s.column.x)} to ${Math.round(s.column.r)})`);
             const low = [...m.rows.filter((b) => b.h < 48), ...m.reactions.filter((b) => b.w < 44 || b.h < 44)];
             check(low.length === 0, `${label}: ${what}: too small: ${low.map((b) => `${b.name} ${Math.round(b.w)}×${Math.round(b.h)}`).join(', ')}`);
             check(m.reactions.length === (kind === 'event' ? 0 : 7), `${label}: ${what}: ${m.reactions.length} reactions`);

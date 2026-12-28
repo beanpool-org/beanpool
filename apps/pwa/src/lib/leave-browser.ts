@@ -3,7 +3,7 @@
  * said yes to (lib/delete-run.ts). Neither belongs to a screen: a delete's answer can land after its screen has gone.
  */
 import { getNodeApiUrl } from './api';
-import { accountHere, leaveThisCommunity, type WebDeletePlan } from './delete-here';
+import { accountHere, leaveThisCommunity, stillAt, type WebDeletePlan } from './delete-here';
 import { clearAccountStorage } from './device-prefs';
 import { wipeIdentity, type AccountHeld, type BeanPoolIdentity } from './identity';
 import { forgetThisBrowserAtSignOut } from './outside-mail';
@@ -15,10 +15,11 @@ import { stopEveryTellMeAtHome, turnOffWebPush, webPushOrigin } from './web-push
  * yes Y2), and their registrations end: nothing for the account that has gone can arrive here. With the key, this
  * browser's mail from other communities goes too (X2b): its mail id is read before the store is cleared, and this
  * community is asked to forget it, 4 s at most, alongside the rest (lib/outside-mail.ts forgetThisBrowserForMail).
- * `stillOurs`: asked again before this browser's own subscription ends, which another tab's account may have by then.
+ * `community`: the one that lets go. `stillOurs`: asked again before this browser's own subscription ends, which another
+ * tab's account may have by then.
  */
-async function stopWebPushHere(identity: BeanPoolIdentity, keyGoes: boolean, stillOurs?: () => Promise<boolean>): Promise<void> {
-    const origin = webPushOrigin(getNodeApiUrl());
+async function stopWebPushHere(identity: BeanPoolIdentity, community: string, keyGoes: boolean, stillOurs: () => Promise<boolean>): Promise<void> {
+    const origin = webPushOrigin(community);
     await Promise.all([
         origin ? turnOffWebPush(origin, identity, stillOurs).catch(() => {}) : undefined,
         keyGoes ? stopEveryTellMeAtHome(identity, origin).catch(() => {}) : undefined,
@@ -26,11 +27,21 @@ async function stopWebPushHere(identity: BeanPoolIdentity, keyGoes: boolean, sti
     ]);
 }
 
-/** The key and all this browser keeps of the account go. The community lets go of this browser first, signed while the key is here. */
-export async function signOutHere(identity: BeanPoolIdentity): Promise<void> {
-    await stopWebPushHere(identity, true);
-    await wipeIdentity();
-    await clearAccountStorage();
+/**
+ * The key and all this browser keeps of the account go. The community lets go of this browser first, signed while the key is here.
+ *
+ * Only while this browser still holds that account, the rule of the delete below: the page may have stood open while another tab
+ * signed it out, or signed another in, whose key, 12 words, storage and push are its own. Asked first, and again in the
+ * transaction that deletes the key. Returns whose it holds; but for 'same', nothing went.
+ */
+export async function signOutHere(identity: BeanPoolIdentity): Promise<AccountHeld> {
+    const here = () => accountHere(identity.publicKey);
+    let held = await here();
+    if (held !== 'same') return held;
+    await stopWebPushHere(identity, getNodeApiUrl(), true, async () => await here() !== 'another');
+    held = await wipeIdentity(identity.publicKey);
+    if (held === 'same') await clearAccountStorage();
+    return held;
 }
 
 /**
@@ -41,14 +52,17 @@ export async function signOutHere(identity: BeanPoolIdentity): Promise<void> {
  * Only while this browser still holds that account: a yes can land after another tab has signed it out, or signed another in,
  * whose key, 12 words, storage and push are its own. Asked first, and again after the wait on the network (at the last
  * community, in the transaction that deletes the key). Returns whose it holds; but for 'same', nothing more goes.
+ *
+ * What goes is the community's the plan was made for: another tab may have pointed the web app at a third one since, whose
+ * chats, address and notifications stay.
  */
 export async function leaveAfterDelete(identity: BeanPoolIdentity, plan: WebDeletePlan): Promise<AccountHeld> {
     const last = plan.kind === 'last';
     const here = () => accountHere(identity.publicKey);
     let held = await here();
     if (held !== 'same') return held;
-    await stopWebPushHere(identity, last, async () => await here() !== 'another');
+    await stopWebPushHere(identity, plan.here, last, async () => await here() !== 'another' && (last || stillAt(plan)));
     held = last ? await wipeIdentity(identity.publicKey) : await here();
-    if (held === 'same') await (last ? clearAccountStorage() : leaveThisCommunity());
+    if (held === 'same') await (last ? clearAccountStorage() : leaveThisCommunity(plan.here));
     return held;
 }

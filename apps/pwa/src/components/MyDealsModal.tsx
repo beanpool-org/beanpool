@@ -377,7 +377,7 @@ export function MyDealsModal({
                                 className={`flex-1 flex gap-2 justify-center items-center px-1 py-2 text-sm font-bold leading-tight rounded-lg transition-all ${preview ? 'min-h-[44px] ' : ''}${
                                     dealsTab === tab.id
                                         ? 'bg-white dark:bg-nature-900 text-nature-900 dark:text-white shadow-sm'
-                                        : 'text-text-muted hover:text-nature-700 dark:text-nature-300 dark:hover:text-nature-300'
+                                        : 'text-text-muted hover:text-nature-900 dark:text-nature-300 dark:hover:text-nature-300'
                                 }`}
                             >
                                 <span className="text-center">{tab.label}</span>

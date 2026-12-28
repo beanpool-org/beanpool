@@ -1781,9 +1781,13 @@ describe('Copy to a new date (docs/events-on-the-map.md §3, slice 5)', () => {
         await waitFor(() => expect(view!.getByTestId('map-new-post-panel')).toBeTruthy());
         const panel = view!.getByTestId('map-new-post-panel');
         await needFromChooser(panel);
-        // The pin and the title came across, so the button names the one thing still missing.
+        // The pin and the title came across, so the button names the one thing still missing, and a press goes there.
         const post = within(panel).getByRole('button', { name: /Add a title and start time/i }) as HTMLButtonElement;
-        expect(post.disabled).toBe(true);
+        expect(post).toHaveAttribute('aria-disabled', 'true');
+        const create = vi.spyOn(api, 'createMarketplacePost');
+        await act(async () => { fireEvent.click(post); });
+        expect(create).not.toHaveBeenCalled();
+        expect(document.activeElement).toBe(panel.querySelector('#event-start'));
     });
 });
 
@@ -4565,10 +4569,10 @@ describe('MapPage: a new pin starts Approximate where anyone can join', () => {
         expect(JSON.stringify(rounded), 'the exact spot is nowhere in the kept post').not.toMatch(/28\.5544|153\.5026/);
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Use the exact spot' })); });
         expect((await kept()).pin).toEqual({ lat: -28.5544, lng: 153.5026, approximate: false });
-        // Closed with its ✕, the pin goes from the form and from the kept post with it; the words stay kept.
+        // Closed with its ✕, the words stay kept, and their pin with them as it was chosen (it went with the ✕ until 29 Dec 2026).
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
         const closed = JSON.parse(localStorage.getItem('beanpool_composer_draft')!).post;
-        expect(closed).toMatchObject({ type: 'need', title: 'A ladder for a day', pin: null });
+        expect(closed).toMatchObject({ type: 'need', title: 'A ladder for a day', pin: { lat: -28.5544, lng: 153.5026, approximate: false } });
     });
 
     it('a local node: the pin is the spot, with no new control, as before', async () => {

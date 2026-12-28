@@ -10,12 +10,12 @@
  * 4 s at most (lib/outside-mail.ts forgetThisBrowserForMail).
  */
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { SettingsPage } from './SettingsPage';
 import { openSettingsSection } from '../lib/settings-nav.test-support';
 import { resetDeleteRunForTest } from '../lib/delete-run';
 import * as api from '../lib/api';
-import { wipeIdentity, type BeanPoolIdentity } from '../lib/identity';
+import { loadIdentityStrict, wipeIdentity, type BeanPoolIdentity } from '../lib/identity';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { resetHomeCacheForTest } from '../lib/home-cache';
 import { resetAccountEpochForTest } from '../lib/account-epoch';
@@ -138,6 +138,22 @@ describe("every path that takes the key from this browser lets go of Home's Tell
         await waitFor(() => expect(wipeIdentity).toHaveBeenCalledTimes(1));
         expectRiversideLetGo();
         expect(localStorage.getItem('beanpool_web_push')).toBeNull();
+    });
+
+    it('Sign out, once another tab has signed another account in: says that one was left as it is, and nothing goes', async () => {
+        openSettings();
+        openSettingsSection('leaving');
+        fireEvent.click(await screen.findByRole('button', { name: /Sign out of this browser/ }));
+        fireEvent.click(await screen.findByRole('button', { name: 'Sign out without them' }));
+        const held = vi.mocked(loadIdentityStrict).getMockImplementation();
+        onTestFinished(() => { vi.mocked(loadIdentityStrict).mockImplementation(held!); });
+        vi.mocked(loadIdentityStrict).mockResolvedValue({ publicKey: 'ben-pk' } as BeanPoolIdentity);
+        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Sign out anyway' })); });
+        expect(await screen.findByText('Another account is signed in here now. It was left as it is.')).toBeInTheDocument();
+        expect(screen.queryByText('You’re signed out') ?? screen.queryByText("You're signed out")).toBeNull();
+        expect(wipeIdentity).not.toHaveBeenCalled();
+        expect(deletesTo(RIVERSIDE)).toEqual([]);
+        expect(localStorage.getItem('beanpool_web_push')).not.toBeNull();
     });
 
     it('Permanently Delete Account at the last community this browser serves', async () => {

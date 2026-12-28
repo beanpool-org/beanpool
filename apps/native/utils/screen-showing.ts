@@ -56,10 +56,13 @@ export function sheetItself(state: StackStateLike | undefined | null, key: strin
     return SHEET_SCREENS.includes(name) && !SEE_THROUGH_SCREENS.includes(name);
 }
 
-/** True where the route with `key` has a sheet below it in the stack, so an iPhone draws it as a sheet as well. */
+/**
+ * True where the route with `key` has a sheet below it in the stack, so an iPhone draws it as a sheet as well. The stack's
+ * first screen counts as one: it is drawn full itself, but native-stack's getModalRouteKeys reads every route's own
+ * presentation, its own among them, so a plain page opened from a listing or a profile the app started on is a sheet too.
+ */
 export function drawnAsSheet(state: StackStateLike | undefined | null, key: string | undefined): boolean {
     if (!state || !key) return false;
     const at = state.routes.findIndex((r) => r.key === key);
-    // The stack's first screen is always drawn full (native-stack treats index 0 as a card).
-    return at > 1 && state.routes.slice(1, at).some((r) => SHEET_SCREENS.includes(r.name));
+    return at > 0 && state.routes.slice(0, at).some((r) => SHEET_SCREENS.includes(r.name));
 }

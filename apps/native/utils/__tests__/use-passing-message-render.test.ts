@@ -8,7 +8,7 @@ import { PASSING_MESSAGE_MS, usePassingMessage } from '../use-passing-message';
 
 let root: Root, seen: string, show: (message: string) => void;
 const Form = () => { [seen, show] = usePassingMessage(); return null; };
-beforeEach(() => { vi.useFakeTimers(); root = createRoot(document.createElement('div')); act(() => root.render(createElement(Form))); });
+beforeEach(() => { vi.useFakeTimers(); root = createRoot(document.createElement('div')); act(() => root.render(createElement(Form) as any)); });
 afterEach(() => { act(() => root.unmount()); vi.useRealTimers(); });
 const pass = (ms: number) => act(() => { vi.advanceTimersByTime(ms); });
 

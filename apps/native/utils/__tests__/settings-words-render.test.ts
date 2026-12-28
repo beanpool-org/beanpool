@@ -95,12 +95,16 @@ vi.mock('react-native', () => {
 });
 const androidBack = vi.hoisted(() => ({ asks: [] as Array<() => boolean> }));
 const params = vi.hoisted(() => ({ now: {} as Record<string, string> }));
+/** The app's two real navigators (real-navigator.ts), where a case is about how Settings is reached; else a stand-in that keeps it in front. */
+const nav = vi.hoisted(() => ({ real: null as any }));
 vi.mock('expo-router', async () => {
     const { useEffect: effect } = await import('react');
+    const { useFocusEffect: onFocus, useRoute } = await import('@react-navigation/core');
+    const standIn: Record<string, unknown> = { push: (to: unknown) => { visits.pushed.push(to); }, navigate() {}, replace: (to: unknown) => { visits.replaced.push(to); }, back() {}, setParams() {}, canGoBack: () => true };
     return {
-        router: { push: (to: unknown) => { visits.pushed.push(to); }, navigate() {}, replace: (to: unknown) => { visits.replaced.push(to); }, back() {}, setParams() {}, canGoBack: () => true },
-        useFocusEffect: (cb: () => void | (() => void)) => effect(() => cb(), [cb]),
-        useLocalSearchParams: () => params.now,
+        router: new Proxy({}, { get: (_t, call: string) => (nav.real?.router ?? standIn)[call] }),
+        useFocusEffect: (cb: () => void | (() => void)) => (nav.real ? onFocus(cb as () => void) : effect(() => cb(), [cb])),
+        useLocalSearchParams: () => (nav.real ? useRoute().params ?? {} : params.now),
     };
 });
 const store = vi.hoisted(() => ({ map: new Map<string, string>() }));
@@ -170,7 +174,7 @@ vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => ({ identity: wh
 vi.mock('../../components/AvatarPickerSheet', () => ({ AvatarPickerSheet: () => null }));
 // The panel's stand-in carries where Settings says a copy goes (its `copiesAt`); the sheet's keeps what Settings hands it.
 vi.mock('../../components/KeeperProtectionPanel', () => ({
-    KeeperProtectionPanel: ({ copiesAt, protection, rowAlone }: { copiesAt?: string; protection: { state: string }; rowAlone?: boolean }) => createElement('span', { 'data-later-sweep': 'KeeperProtectionPanel', 'data-copies-at': copiesAt, 'data-protection': protection.state, 'data-row-alone': String(!!rowAlone) }),
+    KeeperProtectionPanel: ({ copiesAt, protection, rowAlone, onProtectSso }: { copiesAt?: string; protection: { state: string }; rowAlone?: boolean; onProtectSso?: (provider: string, listCommunities: boolean) => void }) => createElement('span', { onClick: () => onProtectSso?.('google', false), 'data-later-sweep': 'KeeperProtectionPanel', 'data-copies-at': copiesAt, 'data-protection': protection.state, 'data-row-alone': String(!!rowAlone) }),
 }));
 vi.mock('../../components/AddWordsForm', () => ({
     AddWordsForm: ({ onAdded }: { onAdded: (to: unknown) => void }) => createElement('button', { 'data-later-sweep': 'AddWordsForm', onClick: () => { who.identity = { ...who.identity, mnemonic: WORDS }; onAdded(who.identity); } }),
@@ -216,6 +220,8 @@ const node = vi.hoisted(() => ({
     role: null as null | 'owner' | 'admin' | 'moderator',
     /** What the node says of the core settings to an owner or admin (GET /api/node-admin/me `coreSettings`); undefined: it says nothing. */
     core: undefined as undefined | { locked: boolean; at?: string },
+    /** Communities that answer for themselves, by address: their own role, name and time. Any other answers as this node does. */
+    at: {} as Record<string, { role: null | 'owner' | 'admin' | 'moderator'; name: string; hold?: Promise<void> }>,
     /** Whether `GET /api/node-admin/me` answered at all (false: offline, a timeout, a 5xx). */
     heard: true,
     /** While set, the node's role answer waits for it: the screen between asking and being told. */
@@ -318,13 +324,15 @@ const deleting = vi.hoisted(() => ({ answer: { kind: 'no-answer' } as DeleteAnsw
 vi.mock('../membership-probe', () => ({ fetchMembership: async () => ({ ok: true, json: async () => ({ isMember: true }) }) }));
 vi.mock('../node-admin', () => {
     // As the real pair: askNodeRole is null when the node gave no answer, and fetchMyNodeRole makes that "no role".
-    const askNodeRole = async () => {
+    const askNodeRole = async (url: string) => {
+        const own = node.at[url];
+        if (own) { await own.hold; return { role: own.role, communityName: own.name }; }
         if (node.hold) await node.hold;
         return node.heard ? { role: node.role, communityName: HERE_NAME, ...(node.core ? { coreSettings: node.core } : {}) } : null;
     };
     return {
         askNodeRole,
-        fetchMyNodeRole: async () => (await askNodeRole()) ?? { role: null, communityName: null },
+        fetchMyNodeRole: async (url: string) => (await askNodeRole(url)) ?? { role: null, communityName: null },
         rememberNodeRole: () => {},
         canManageNode: (role: string | null) => role === 'owner' || role === 'admin' || role === 'moderator',
     };
@@ -405,7 +413,7 @@ vi.mock('../use-global-guest-visit', () => ({
     useGlobalGuestVisit: () => ({ visit: async () => { visits.n++; return { kind: 'guest' }; }, get visiting() { return visits.visiting; } }),
 }));
 
-import { pseudoLocalise, setLanguage, t, type DeleteAnswer, type DeleteNotDone, type UiLang } from '@beanpool/core';
+import { BEANS_SIGN_WORDS, SIGN_OUT_WORDS, pseudoLocalise, setLanguage, t, type DeleteAnswer, type DeleteNotDone, type UiLang } from '@beanpool/core';
 import { resetUnclearAsksForTest } from '../delete-here';
 import { LanguageProvider, DrawnInLanguage } from '../../components/LanguageProvider';
 import { ownerRowWords } from '../../components/OwnerWordsCard';
@@ -416,6 +424,10 @@ import { copiesRuleNow } from '../copies-rule';
 import { SETTINGS_SECTIONS, type SettingsSection } from '../in-screen-back';
 import { PUSH_REGISTERED_AT_STORE_KEY } from '../storage-keys';
 import { readerFeaturesHeld } from '../reads-own';
+import { communitySwitched } from '../community-switch';
+import { openPlace, openTab } from '../open-tab';
+import { readRootStackFrom } from '../root-stack';
+import { createRealNavigator } from './real-navigator';
 import SettingsScreen from '../../app/(tabs)/settings';
 import { lightColors, darkColors } from '../../constants/colors';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -457,6 +469,7 @@ beforeEach(() => {
     node.sessions = [];
     node.role = null;
     node.core = undefined;
+    node.at = {};
     node.heard = true;
     node.hold = null;
     node.ownerChecked = null;
@@ -2703,6 +2716,227 @@ describe('Add a community by address: a server with no owner yet is claimed, not
         expect(store.map.get('beanpool_anchor_url')).toBe(SERVER);
         expect(alerts.said).toContain('Node Added');
     });
+});
+
+const HEADING: Record<SettingsSection, string> = {
+    admin: 'COMMUNITY ADMIN', account: 'ACCOUNT & IDENTITY', app: 'APP SETTINGS', signs: BEANS_SIGN_WORDS.heading, beanpool: 'BEANPOOL', legal: 'LEGAL & PRIVACY', system: 'SYSTEM', leaving: SIGN_OUT_WORDS.leaving,
+};
+/** Where Settings is: its index, or the section or page open, by its heading (an alert's heading is over any of them). */
+const where = () => {
+    if (host.querySelector('[data-testid="settings-index"]')) return 'index';
+    return Array.from(host.querySelectorAll('[role="heading"]'), (h) => h.textContent ?? '').find((h) => !h.startsWith('Someone is')) ?? 'nothing';
+};
+
+describe('The phone moves to another community with Settings open: the admin row is that community\'s, or none', () => {
+    const NEXT = 'https://apollobay.example.org';
+    const LEFT_NAME = HERE_NAME;
+    const adminRow = () => host.querySelector('[data-testid="settings-index-admin"]')?.textContent ?? null;
+    const memberRow = () => host.querySelector('[data-testid="settings-how-this-community-works"]')?.textContent ?? null;
+    /** Settings → System → Saved communities → Add & Connect → Back to the index. */
+    async function addAndConnectThenBack() {
+        await goTo('system');
+        await click(row('Saved communities', 'en'), 'Saved communities');
+        await type(host.querySelector('[data-testid="settings-add-address"]'), NEXT);
+        await click(host.querySelector('[data-testid="settings-add-connect"]'), 'Add & Connect');
+        await vi.waitFor(async () => { await settle(1); expect(host.querySelector('[data-testid="settings-add-connect"] [data-spinner]')).toBeNull(); }, { timeout: 5_000, interval: 10 });
+        expect(store.map.get('beanpool_anchor_url'), 'the phone moved').toBe(NEXT);
+        await toIndex();
+    }
+    const ROLES = [null, 'owner', 'admin', 'moderator'] as const;
+    const rowOf = (role: typeof ROLES[number], name: string) => (role === null ? null : role === 'moderator' ? `Moderate ${name}` : `Manage ${name}`);
+
+    it.each(ROLES.flatMap((here) => ROLES.map((there) => [here ?? 'a member', there ?? 'a member', here, there] as const)))('%s here, %s there', async (_h, _t, here, there) => {
+        node.role = here;
+        node.at[NEXT] = { role: there, name: 'Apollo Bay' };
+        await renderIn('en');
+        if (here) expect(adminRow()).toContain(rowOf(here, LEFT_NAME)); else expect(adminRow()).toBeNull();
+        await addAndConnectThenBack();
+        if (there) expect(adminRow()).toContain(rowOf(there, 'Apollo Bay')); else expect(adminRow()).toBeNull();
+        expect(Boolean(memberRow()), 'a member\'s own row, where there is no role').toBe(!there);
+        expect(host.textContent).not.toContain(LEFT_NAME);
+        if (!there) return;
+        await goTo('admin');
+        expect(host.textContent).toContain(rowOf(there, 'Apollo Bay'));
+        expect(host.textContent).not.toContain(LEFT_NAME);
+    });
+
+    it('while the next community\'s answer is out there is no admin row, and none of the old one\'s settings state is on the new row', async () => {
+        node.role = 'owner';
+        node.core = { locked: true, at: '2026-11-03T10:00:00.000Z' };
+        let say = () => {};
+        node.at[NEXT] = { role: 'admin', name: 'Apollo Bay', hold: new Promise<void>((r) => { say = r; }) };
+        await renderIn('en');
+        await addAndConnectThenBack();
+        expect(where()).toBe('index');
+        expect(adminRow()).toBeNull();
+        expect(memberRow(), 'not said to be a member either').toBeNull();
+        await act(async () => { say(); });
+        await settle();
+        expect(adminRow()).toContain('Manage Apollo Bay');
+        await goTo('admin');
+        expect(host.textContent).not.toContain('Locked since');
+    });
+
+    it.each([['owner', null], [null, 'owner']] as const)('the community left (%s there) answers after the next one (%s): its answer is dropped', async (here, there) => {
+        node.role = here;
+        let say = () => {};
+        node.hold = new Promise<void>((r) => { say = r; });
+        node.at[NEXT] = { role: there, name: 'Apollo Bay' };
+        await renderIn('en');
+        await addAndConnectThenBack();
+        const drawn = () => [adminRow(), Boolean(memberRow())];
+        const next = drawn();
+        expect(next).toEqual([there ? expect.stringContaining('Manage Apollo Bay') : null, !there]);
+        await act(async () => { say(); });
+        await settle();
+        expect(drawn()).toEqual(next);
+    });
+
+    it('moved by something else (a followed address) with the admin group open: the index, and only the next community\'s row', async () => {
+        node.role = 'owner';
+        node.at[NEXT] = { role: null, name: 'Apollo Bay' };
+        await renderIn('en');
+        await goTo('admin');
+        store.map.set('beanpool_anchor_url', NEXT);
+        await act(async () => { communitySwitched(); });
+        await settle();
+        expect(where()).toBe('index');
+        expect(adminRow()).toBeNull();
+        expect(memberRow()).not.toBeNull();
+    });
+});
+
+describe('Someone is recovering this account: said, with its Stop, on the index and in every section', () => {
+    it.each(['index', ...SETTINGS_SECTIONS] as const)('%s', async (at) => {
+        node.sessions = [{ collectionId: 'c1', startedAt: new Date(Date.now() - 3600_000).toISOString() }];
+        node.role = 'owner';
+        await renderIn('en');
+        if (at !== 'index') await goTo(at);
+        expect(where()).toBe(at === 'index' ? 'index' : HEADING[at]);
+        expect(host.textContent).toContain('Someone is recovering your account');
+        expect(row('Stop It Now', 'en'), 'Stop').not.toBeNull();
+    });
+});
+
+/**
+ * How Settings is reached, in the app's two real navigators (real-navigator.ts): Back from a screen one of its rows opened is that
+ * row's section; every other way in is the index (or the page the way in names, over the index).
+ */
+describe('Settings opened again is its index; Back from the screen a row opened is that row\'s section', () => {
+    let stop = () => {};
+    const go = async (move: () => void) => { await act(async () => { move(); }); await settle(4); };
+    const back = () => go(() => nav.real.router.back());
+    const cog = () => go(() => nav.real.router.push('/(tabs)/settings'));
+    const home = () => go(() => openTab('/(tabs)'));
+    const front = () => nav.real.names().at(-1);
+    async function openApp(...start: string[]) {
+        node.role = 'owner';
+        const kept = JSON.parse(store.map.get('beanpool_node_profiles')!);
+        kept[NODE].features.outsideMessages = true; // My address card's row
+        store.map.set('beanpool_node_profiles', JSON.stringify(kept));
+        nav.real = createRealNavigator(start, { '(tabs)/settings': SettingsScreen });
+        await act(async () => { root.render(createElement(LanguageProvider as any, { deviceTags: ['en-US'], initial: 'en' }, nav.real.element) as any); });
+        stop = readRootStackFrom(nav.real.containerRef);
+        await settle();
+    }
+    beforeEach(() => openApp('/(tabs)'));
+    afterEach(() => { stop(); act(() => root.unmount()); nav.real = null; root = createRoot(host); });
+
+    /** For each section with one, a row that opens another screen, and that screen. "On your street" has none, nor has "Leaving". */
+    const OPENS: Partial<Record<SettingsSection, [rows: string[], screen: string]>> = {
+        admin: [['Manage this community from a computer'], 'settings-signin'], account: [['Link a device'], 'pair-device'], app: [['Your area'], 'your-area'],
+        beanpool: [['Help & how it works'], 'beanpool'], legal: [['My address card'], 'address-card'], system: [['Saved communities', "In the hall? Enter the laptop's address"], 'hall'],
+    };
+    /** Settings opened with its cog, the section, and its row's screen if it has one. */
+    const intoSection = async (section: SettingsSection) => {
+        await cog();
+        expect(where()).toBe('index');
+        await goTo(section);
+        expect(where()).toBe(HEADING[section]);
+    };
+    const pressRow = async (section: SettingsSection) => {
+        const opens = OPENS[section];
+        if (!opens) return;
+        for (const words of opens[0]) await click(row(words, 'en'), words);
+        expect(front()).toBe(opens[1]);
+    };
+
+    it.each(Object.keys(OPENS) as SettingsSection[])('%s: Back from its row\'s screen, twice over', async (section) => {
+        await intoSection(section);
+        for (let i = 0; i < 2; i++) {
+            await pressRow(section);
+            await back();
+            expect(front()).toBe('(tabs)');
+            expect(where()).toBe(HEADING[section]);
+        }
+    });
+
+    /** The Pulse is a tab itself: Back from it is a step in the tabs' own list. */
+    const PULSE: Array<[string, () => Promise<void>, string]> = [
+        ['Back', back, HEADING.account],
+        ['Home from there, then Back and Back', async () => { await go(() => nav.real.router.navigate('/(tabs)')); await back(); expect(nav.real.tab().name).toBe('pulse'); await back(); }, HEADING.account],
+        ['a notice\'s chats from there, then Back and Back', async () => { await go(() => openPlace('/(tabs)/chats')); await back(); expect(nav.real.tab().name).toBe('pulse'); await back(); }, HEADING.account],
+        ['the cog from there', cog, 'index'],
+        ['Home from there, then the cog', async () => { await go(() => nav.real.router.navigate('/(tabs)')); await cog(); }, 'index'],
+        ['an alert\'s Review there', () => go(() => openTab('/(tabs)/settings')), 'index'],
+    ];
+    it.each(PULSE)('Account → The Pulse, then %s', async (_way, by, to) => {
+        await intoSection('account');
+        await click(byLabel('The Pulse community feed'), 'The Pulse');
+        expect(nav.real.tab().name).toBe('pulse');
+        await by();
+        expect(nav.real.tab().name).toBe('settings');
+        expect(where()).toBe(to);
+    });
+
+    it('opened at a page by a link, then a section and its row\'s screen: Back is that section, not the link\'s page again', async () => {
+        await go(() => nav.real.router.push({ pathname: '/(tabs)/settings', params: { section: 'protection' } }));
+        expect(where()).toBe('Your way back in');
+        await goTo('account');
+        await pressRow('account');
+        await back();
+        expect(where()).toBe(HEADING.account);
+    });
+
+    /** Account → Your way back in → its panel's "Protect with". */
+    const protectWith = async () => {
+        await intoSection('account');
+        await click(host.querySelector('[data-testid="settings-way-back"]'), 'Your way back in');
+        await click(host.querySelector('[data-later-sweep="KeeperProtectionPanel"]'), 'Protect with');
+    };
+    it('a sign-in that leaves the app and comes back finds "Your way back in" as it was', async () => {
+        await protectWith();
+        await go(() => nav.real.router.push('/pair-device')); // what takes the screen, as the sign-in's own page does
+        await back();
+        expect(where()).toBe('Your way back in');
+    });
+    it('a sign-in sheet closed with nothing done, Back, Home, then the cog: the index', async () => {
+        await protectWith();
+        await click(host.querySelector('[data-testid="settings-back"]'), 'Back');
+        expect(where()).toBe(HEADING.account);
+        await go(() => nav.real.router.navigate('/(tabs)'));
+        await cog();
+        expect(where()).toBe('index');
+    });
+
+    const WAYS_IN: Array<[string, () => Promise<void>, string]> = [
+        ['an alert\'s Review, or a tapped notice', () => go(() => openTab('/(tabs)/settings')), 'index'],
+        ['a tapped notice\'s own way in', () => go(() => openPlace('/(tabs)/settings')), 'index'],
+        ['Home, then the cog', async () => { await home(); await cog(); }, 'index'],
+        ['the Pulse, then the cog', async () => { await go(() => openTab('/pulse')); await cog(); }, 'index'],
+        ['Home and back again by Android\'s Back', async () => { await home(); await back(); }, 'index'],
+        ['Home\'s "Your way back in", and its Back', async () => { await home(); await go(() => nav.real.router.push({ pathname: '/(tabs)/settings', params: { section: 'protection' } })); expect(where()).toBe('Your way back in'); await click(host.querySelector('[data-testid="settings-back"]'), 'Back'); }, 'index'],
+        ['Review of a sign-in, twice, and its Back', async () => { for (let i = 0; i < 2; i++) { await go(() => openTab({ pathname: '/(tabs)/settings', params: { section: 'protection' } })); expect(where()).toBe('Your way back in'); await click(host.querySelector('[data-testid="settings-back"]'), 'Back'); } }, 'index'],
+    ];
+    it.each(WAYS_IN.flatMap(([way, by, to]) => SETTINGS_SECTIONS.flatMap((section) => (OPENS[section] ? [false, true] : [false]).map((over) => [way, over ? `the screen ${section} opened` : section, by, to, section, over] as const))))(
+        '%s, from %s', async (_way, _from, by, to, section, over) => {
+            await intoSection(section);
+            if (over) await pressRow(section);
+            await by();
+            expect(front()).toBe('(tabs)');
+            expect(nav.real.tab().name).toBe('settings');
+            expect(where()).toBe(to);
+        });
 });
 
 describe('A value the phone did not read is never saved back (bug + UX sweep B1: S1, S2, S3 on the phone; core no-blind-save.ts)', () => {

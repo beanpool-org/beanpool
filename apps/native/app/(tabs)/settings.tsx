@@ -45,8 +45,9 @@ import * as Location from 'expo-location';
 import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { SETTINGS_SECTIONS, settingsBack, settingsPart, signOutStepOn, type SettingsMode, type SettingsPart, type SettingsSection, type SignOutStep } from '../../utils/in-screen-back';
 import { useInScreenBack } from '../../utils/use-in-screen-back';
+import { useComesBack } from '../../utils/use-comes-back';
 import { useStepAtTop, useSubpageAtTop } from '../../utils/subpage-at-top';
-import { communitySwitched } from '../../utils/community-switch';
+import { communitySwitched, onCommunitySwitched } from '../../utils/community-switch';
 import { whileCommunityMoves, writeCommunityAddress } from '../../utils/community-move-lock';
 import Constants from 'expo-constants';
 import appConfig from '../../app.json';
@@ -277,8 +278,11 @@ export default function SettingsScreen() {
     // The section open under 'menu' (null: the index). It stays while a page opened from it shows, so Back comes back to it.
     const [section, setSection] = useState<SettingsSection | null>(null);
     const at = settingsPart(mode, section);
-    const comesBackRef = React.useRef(false);
-    const comeBackHere = () => { comesBackRef.current = true; };
+    // Back from a screen a row opened is that row's section; every other way into Settings is the index (utils/use-comes-back.ts).
+    // Left at a section's rows, at a page's, or at a sign-in, which leaves the app and may focus this screen as it returns.
+    const comesBack = useComesBack<'rows' | 'page' | 'signIn'>('/settings');
+    const comeBackHere = () => comesBack.leftAt(mode === 'menu' ? 'rows' : 'page');
+    useEffect(() => comesBack.forget(), [mode, section]);
     // Each section and page opens at its top, and Back puts the list where the member left it (utils/subpage-at-top, sweep W31 = N13).
     const settingsScroll = useSubpageAtTop<KeyboardAwareScrollViewRef, SettingsPart>(at, 'index', SETTINGS_SECTIONS);
     // The delete page's link to Holiday Mode: App settings opens, and once it is laid out its row is brought into view.
@@ -303,8 +307,6 @@ export default function SettingsScreen() {
     /** Where a copy made from this community goes, by its rule (vault rethink VR2): this build's place until it is read. */
     const [copiesAt, setCopiesAt] = useState<SignInCopies>(() => signInCopiesAt());
     const [showSsoSheet, setShowSsoSheet] = useState(false);
-    /** Set before an SSO flow leaves the app, so the return trip does not reset the section. */
-    const skipNextFocusResetRef = React.useRef(false);
     const [ssoEnrolProvider, setSsoEnrolProvider] = useState<SsoProvider>(Platform.OS === 'ios' ? 'apple' : 'google');
     /** What the tick beside Protect with shows (KeeperProtectionPanel `listShown`), vault rethink VR5. */
     const [listTickShown, setListTickShown] = useState(false);
@@ -428,6 +430,24 @@ export default function SettingsScreen() {
         }
     }, []);
 
+    // The phone can move to another community with Settings open ("Add a community by address", a followed address). What was
+    // asked of the one left goes at once, never drawn over the next: its role with the group, its name. `community` counts the
+    // moves, and an answer that was on its way through one is dropped.
+    const [community, setCommunity] = useState(0);
+    const communityRef = React.useRef(0);
+    const nameCommunity = React.useCallback(() => {
+        const asked = communityRef.current;
+        void resolveCommunityLabel().then((label) => { if (asked === communityRef.current) setProtectionNodeLabel(label); });
+    }, [resolveCommunityLabel]);
+    useEffect(() => onCommunitySwitched(() => {
+        communityRef.current += 1;
+        setCommunity(communityRef.current);
+        setRoleAsk('unknown');
+        setSection((s) => (s === 'admin' ? null : s));
+        setProtectionNodeLabel(null);
+        nameCommunity();
+    }), [nameCommunity]);
+
     /**
      * The sign-in block read again: the panel, and what its heading and the row go by. `quietly` after "Add a sign-in", whose
      * sheet is inside that block: the spinner would take the sheet away with what it is saying.
@@ -445,7 +465,7 @@ export default function SettingsScreen() {
         if (at === 'none') {
             setProtectionResult(null);
             setProtectionNote(null);
-            resolveCommunityLabel().then(setProtectionNodeLabel).catch(() => {});
+            nameCommunity();
             return;
         }
         // The vault's own line (didn't answer, paused) never sits above the community's copies.
@@ -453,7 +473,7 @@ export default function SettingsScreen() {
         if (!quietly) setProtectionLoading(true);
         try {
             if (!identity) return;
-            resolveCommunityLabel().then(setProtectionNodeLabel).catch(() => {});
+            nameCommunity();
             // BeanPool's key vault keeps the sign-in copies, for every community (utils/vault.ts). What it can't say
             // (paused or unreachable) is said in its own words, never shown as protection.
             setProtectionResult(await vaultProtection(identity));
@@ -472,7 +492,7 @@ export default function SettingsScreen() {
         try {
             const url = await getAnchorUrl();
             if (!url || !identity) return;
-            resolveCommunityLabel().then(setProtectionNodeLabel).catch(() => {});
+            nameCommunity();
             const res = await signedPost(url, '/api/recovery/shares/status', {}, identity);
             if (!res.ok) return;
             const body = await res.json() as {
@@ -609,21 +629,20 @@ export default function SettingsScreen() {
     // An SSO enrolment leaves the app entirely — Custom Tab, the Google sheet, or the Facebook app
     // takes the foreground and hands it back — so this screen re-focuses partway through the flow
     // and the reset threw the member out of "Your way back in" just as their provider connected.
-    // A ref rather than reading sheet state directly, because focus can arrive after the sheet has
+    // Kept as the sheet opens rather than read from it, because focus can arrive after the sheet has
     // already closed.
     useFocusEffect(
         React.useCallback(() => {
-            if (skipNextFocusResetRef.current) {
-                skipNextFocusResetRef.current = false;
-                return;
-            }
+            const from = comesBack.cameBackTo();
+            if (from === 'signIn') return;
             setSignOutStep('closed');
-            // Back from a screen a row opened is that row's section; Settings opened again is the index.
-            if (!comesBackRef.current) setSection(null);
-            comesBackRef.current = false;
+            if (!from) setSection(null);
             // The name under Delete my account.
-            void resolveCommunityLabel().then(setProtectionNodeLabel);
-            if (params.section === 'advanced') {
+            nameCommunity();
+            // Back at a section's rows: the page a link or a card once opened Settings at is not asked for again.
+            if (from === 'rows') {
+                setMode('menu');
+            } else if (params.section === 'advanced') {
                 setMode('advanced');
             } else if (params.section === 'profile') {
                 setMode('profile');
@@ -640,7 +659,7 @@ export default function SettingsScreen() {
             } else {
                 setMode('menu');
             }
-        }, [params.section])
+        }, [params.section, comesBack.opened])
     );
 
     // Notification preference state
@@ -1733,6 +1752,7 @@ export default function SettingsScreen() {
             // Inject alias to native node matrix
             const { addSavedNode, markGuestNode, clearGuestNode } = await import('../../utils/nodes');
             await addSavedNode(finalAnchorUrl, newNodeAlias.trim() || undefined);
+            nameCommunity(); // by the name just typed for it, which the switch above came before
 
             // Record whether this is a deliberate guest visit. Pointing at a community you
             // are not a member of is legitimate — you browse read-only, then register from
@@ -1898,7 +1918,7 @@ export default function SettingsScreen() {
             onProtectSso={Platform.OS !== 'web' ? (prov, listCommunities) => {
                 if (prov) setSsoEnrolProvider(prov);
                 setSsoListCommunities(listCommunities);
-                skipNextFocusResetRef.current = true;
+                comesBack.leftAt('signIn');
                 setShowSsoSheet(true);
             } : undefined}
             onDisconnectSso={Platform.OS !== 'web' ? handleDisconnectSso : undefined}
@@ -1939,7 +1959,6 @@ export default function SettingsScreen() {
             )}
 
             {at === 'index' && (
-                <>
                 <SettingsWho
                     colors={colors}
                     avatarUrl={cardAvatar}
@@ -1949,10 +1968,12 @@ export default function SettingsScreen() {
                     community={communityLabel || null}
                     onEdit={() => setMode('profile')}
                 />
-                {/* Mirrors the PWA, which mounts this at the top of the root settings
-                    screen. An active recovery against this account must be visible
-                    without first navigating into a sub-screen. */}
-                <RecoveryAlertBanner onStopSuccess={fetchProtectionStatus} />
+            )}
+            {/* As the PWA: an active recovery against this account is seen, with its Stop, wherever the member is in the lists, the index
+                or a section, without first going to another page. */}
+            {mode === 'menu' && <RecoveryAlertBanner onStopSuccess={fetchProtectionStatus} />}
+            {at === 'index' && (
+                <>
                 {/* A sign-in copy a community still keeps, moved to BeanPool's key vault with one sign-in (utils/vault-move.ts). */}
                 <VaultMoveCard onMoved={() => { void fetchProtectionStatus(); }} />
                 {/* Home's "Your way back in" card, here while nothing is kept; after that the row below says what is (design §2.2). */}
@@ -1963,12 +1984,15 @@ export default function SettingsScreen() {
             )}
 
             {/* Owners, admins and moderators only — the node answers the role; see components/NodeAdminEntry.tsx. The first row of the
-                index, and the group that row opens: one part, there for as long as Settings is, so neither asks the node again. */}
+                index, and the group that row opens: one part, there for as long as Settings is, so neither asks the node again. A new one
+                for each community the phone moves to (`key`): nothing of the one left is drawn, or said by an answer still on its way. */}
             <NodeAdminEntry
+                key={community}
                 styles={at === 'admin' ? { ...styles, sectionHeader: styles.pageHeading } : styles}
                 fallbackCommunityName={protectionNodeLabel}
                 onAppLockTurnedOn={onAppLockTurnedOn}
                 onRoleChange={(r) => {
+                    if (community !== communityRef.current) return;
                     const holds = canManageNode(r);
                     setRoleAsk(holds ? 'role' : 'none');
                     if (!holds) setSection((s) => (s === 'admin' ? null : s));

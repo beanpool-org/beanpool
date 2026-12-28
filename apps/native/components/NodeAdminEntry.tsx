@@ -2,7 +2,8 @@
  * Settings → "🛡️ Manage <community>" ("Moderate <community>" for a moderator): shown ONLY to a member the node
  * itself says is an owner, admin or moderator. A moderator's /settings is Reports only; the node enforces that.
  *
- * The role is asked of the node each time Settings is focused (utils/node-admin.ts → GET /api/node-admin/me)
+ * The role is asked of the node each time Settings is focused (utils/node-admin.ts → GET /api/node-admin/me), and of the next
+ * node at once when the phone moves there with Settings open (Settings draws a new entry for it, by its `key`),
  * and never stored on disk, so there is nothing on the phone to edit into a button. Pressing it asks for the
  * phone's own unlock, gets a one-time sign-in link, and opens the node's /settings in an in-app browser tab
  * (Custom Tabs / SFSafariViewController). /settings is not an app link, so the tab keeps it. The press itself

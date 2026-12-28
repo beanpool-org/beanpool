@@ -7,13 +7,15 @@ import React from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { AppColors } from '../../constants/colors';
 
-export function SettingsIndexRow({ colors, icon, title, inside, hint, last, onPress, testID }: {
+export function SettingsIndexRow({ colors, icon, title, inside, label, hint, last, onPress, testID }: {
     colors: AppColors;
     /** A picture Android 8 can draw, or an image. */
     icon: string | number;
     title: string;
     /** The section's first rows, by their own names, already in the member's language. */
     inside: readonly string[];
+    /** Read in place of the row's words where the row opens its one row's page straight away: that row's own name. */
+    label?: string;
     /** Read after the row where it opens its one row's page straight away: that row's own line. */
     hint?: string;
     last?: boolean;
@@ -25,7 +27,7 @@ export function SettingsIndexRow({ colors, icon, title, inside, hint, last, onPr
             style={[s.row, { borderBottomColor: colors.surface.subtle }, last && s.last]}
             onPress={onPress}
             accessibilityRole="button"
-            accessibilityLabel={`${title}. ${inside.join(', ')}`}
+            accessibilityLabel={label ?? [title, ...inside].join(', ')}
             accessibilityHint={hint}
             testID={testID}
         >

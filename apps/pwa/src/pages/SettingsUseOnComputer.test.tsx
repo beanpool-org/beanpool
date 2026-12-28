@@ -141,9 +141,10 @@ describe('Settings → "BeanPool works in any browser: open <address> on any com
         const row = await lineBlock();
         expect(row.textContent).toContain(LINE);
         // The owners' block stands on Settings' first page, under the index; the line is in BeanPool's section.
-        expect(screen.queryByRole('link', { name: /Manage Mullum/ })).toBeNull();
+        const manage = { name: /Manage Mullum/ };
+        expect(screen.queryByRole('link', manage)).toBeNull();
         backInSettings();
-        expect(await screen.findByRole('link', { name: /Manage Mullum/ })).toBeInTheDocument();
+        expect(await screen.findByRole('link', manage)).toBeInTheDocument();
         expect(screen.queryByTestId('settings-use-in-browser')).toBeNull();
     });
 

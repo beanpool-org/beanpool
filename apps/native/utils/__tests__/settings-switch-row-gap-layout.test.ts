@@ -360,12 +360,12 @@ describe('the control: the old column style (flex: 1 and nothing else) leaves no
 });
 
 /**
- * The frame (DESIGN-market-small-screens-2612-fable.md §6, SM10) on the oldest phone, 320 x 569 dp at 1.3x: between the app's header and
- * its tab bar Settings has 361 dp (the walk of 23 Dec: 144 to 505). Heights of words are estimates (yoga-dom-layout.ts), a line a
- * font size and a quarter, which is a little over what Android draws.
+ * The frame (DESIGN-market-small-screens-2612-fable.md §6, SM10) on the oldest phone, 320 x 569 dp at 1.3x: between the tabs (they end at
+ * 124 dp) and Android's own bar (from 521) Settings has 397 dp, as that design measures the first screen (§1.2). Heights of words are
+ * estimates (yoga-dom-layout.ts); on the Android 8 emulator an index row with a one-line name is 53 dp and with a two-line name 71.
  */
 describe('Settings at the floor: the header row and the index first, each section from its own heading', () => {
-    const FIRST_SCREEN = 361;
+    const FIRST_SCREEN = 397;
     const HEADING_AT_MOST = 120;
     const byId = (id: string) => host.querySelector(`[data-testid="${id}"]`)!;
     const placed = () => {

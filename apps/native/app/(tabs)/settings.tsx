@@ -1992,7 +1992,7 @@ export default function SettingsScreen() {
                         inside={[t(WAY_BACK_SCREEN_WORDS.title), t(MY_KEY_CODE_ROW_WORDS.title), t('Link a device')]} onPress={() => setSection('account')} />
                     {showsBeans && (
                         <SettingsIndexRow colors={colors} icon="💡" title={t("COMMUNITY PRICING GUIDE")} testID="settings-pricing-guide"
-                            inside={[t("Browse 500+ Item Estimates")]} hint={t("Search benchmark community prices & report feedback")} onPress={() => setShowPricingGuide(true)} />
+                            label={t("Open Community Pricing Guide")} inside={[t("Browse 500+ Item Estimates")]} hint={t("Search benchmark community prices & report feedback")} onPress={() => setShowPricingGuide(true)} />
                     )}
                     <SettingsIndexRow colors={colors} icon="🌙" title={t("APP SETTINGS")} testID="settings-index-app"
                         inside={[t("Appearance"), t("Language"), t("Notification Preferences"), t("Holiday Mode")]} onPress={() => setSection('app')} />

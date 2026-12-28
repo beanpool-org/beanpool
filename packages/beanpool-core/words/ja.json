@@ -4175,5 +4175,9 @@
   "Sign out": "サインアウト",
   "Sign out without them": "保管せずにサインアウト",
   "Signed out": "サインアウトしました",
-  "Your account is still in your community.": "アカウントは引き続きコミュニティに残っています。"
+  "Your account is still in your community.": "アカウントは引き続きコミュニティに残っています。",
+  "More from {name}": "{name}さんの投稿をもっと",
+  "{n} more from {name}|{n} more from {name}": {
+    "other": "{name}さん あと{n}件"
+  }
 }

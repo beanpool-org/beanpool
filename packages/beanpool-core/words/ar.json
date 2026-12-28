@@ -5300,5 +5300,14 @@
   "Sign out": "تسجيل الخروج",
   "Sign out without them": "تسجيل الخروج بدونها",
   "Signed out": "تم تسجيل الخروج",
-  "Your account is still in your community.": "لا يزال حسابك في مجتمعك."
+  "Your account is still in your community.": "لا يزال حسابك في مجتمعك.",
+  "More from {name}": "المزيد من {name}",
+  "{n} more from {name}|{n} more from {name}": {
+    "zero": "{n} أخرى من {name}",
+    "one": "{n} أخرى من {name}",
+    "two": "{n} أخرى من {name}",
+    "few": "{n} أخرى من {name}",
+    "many": "{n} أخرى من {name}",
+    "other": "{n} أخرى من {name}"
+  }
 }

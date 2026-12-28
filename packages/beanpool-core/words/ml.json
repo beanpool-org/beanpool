@@ -4400,5 +4400,10 @@
   "Sign out": "സൈൻ ഔട്ട് ചെയ്യുക",
   "Sign out without them": "അവയില്ലാതെ സൈൻ ഔട്ട് ചെയ്യുക",
   "Signed out": "സൈൻ ഔട്ട് ചെയ്തു",
-  "Your account is still in your community.": "നിങ്ങളുടെ അക്കൗണ്ട് ഇപ്പോഴും കമ്മ്യൂണിറ്റിയിൽ ഉണ്ട്."
+  "Your account is still in your community.": "നിങ്ങളുടെ അക്കൗണ്ട് ഇപ്പോഴും കമ്മ്യൂണിറ്റിയിൽ ഉണ്ട്.",
+  "More from {name}": "{name}: കൂടുതൽ",
+  "{n} more from {name}|{n} more from {name}": {
+    "one": "{name}: {n} കൂടി",
+    "other": "{name}: {n} കൂടി"
+  }
 }

@@ -4400,5 +4400,10 @@
     "one": "{names} तक पहुँचा नहीं जा सका, इसलिए इसे ऐसे समुदाय के रूप में गिना जाता है जिसमें आप अब भी हैं।",
     "other": "{names} तक पहुँचा नहीं जा सका, इसलिए इन्हें ऐसे समुदायों के रूप में गिना जाता है जिनमें आप अब भी हैं।"
   },
-  "{name} is blocked. You can unblock them in Settings, under Blocked members.": "{name} ब्लॉक हैं। आप उन्हें सेटिंग्स में ब्लॉक किए गए सदस्य के अंतर्गत अनब्लॉक कर सकते हैं।"
+  "{name} is blocked. You can unblock them in Settings, under Blocked members.": "{name} ब्लॉक हैं। आप उन्हें सेटिंग्स में ब्लॉक किए गए सदस्य के अंतर्गत अनब्लॉक कर सकते हैं।",
+  "More from {name}": "{name} की और पोस्ट",
+  "{n} more from {name}|{n} more from {name}": {
+    "one": "{name} की {n} और",
+    "other": "{name} की {n} और"
+  }
 }

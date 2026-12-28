@@ -4400,5 +4400,10 @@
   "Sign out": "Abmelden",
   "Sign out without them": "Ohne sie abmelden",
   "Signed out": "Abgemeldet",
-  "Your account is still in your community.": "Dein Konto ist noch in deiner Community."
+  "Your account is still in your community.": "Dein Konto ist noch in deiner Community.",
+  "More from {name}": "Mehr von {name}",
+  "{n} more from {name}|{n} more from {name}": {
+    "one": "{n} weitere von {name}",
+    "other": "{n} weitere von {name}"
+  }
 }

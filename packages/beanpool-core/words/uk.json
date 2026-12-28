@@ -4850,5 +4850,12 @@
   "Sign out": "Вийти",
   "Sign out without them": "Вийти без них",
   "Signed out": "Ви вийшли",
-  "Your account is still in your community.": "Ваш акаунт усе ще у вашій спільноті."
+  "Your account is still in your community.": "Ваш акаунт усе ще у вашій спільноті.",
+  "More from {name}": "Ще від {name}",
+  "{n} more from {name}|{n} more from {name}": {
+    "one": "Ще {n} від {name}",
+    "few": "Ще {n} від {name}",
+    "many": "Ще {n} від {name}",
+    "other": "Ще {n} від {name}"
+  }
 }

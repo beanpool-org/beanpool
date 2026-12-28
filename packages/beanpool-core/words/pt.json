@@ -4400,5 +4400,10 @@
   "{n} keeper|{n} keepers": {
     "one": "{n} custódio",
     "other": "{n} custódios"
+  },
+  "More from {name}": "Mais de {name}",
+  "{n} more from {name}|{n} more from {name}": {
+    "one": "Mais {n} de {name}",
+    "other": "Mais {n} de {name}"
   }
 }

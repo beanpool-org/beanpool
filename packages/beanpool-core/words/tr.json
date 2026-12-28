@@ -4400,5 +4400,10 @@
   "Sign out": "Çıkış yap",
   "Sign out without them": "Onlar olmadan çıkış yap",
   "Signed out": "Çıkış yapıldı",
-  "Your account is still in your community.": "Hesabın hâlâ topluluğunda."
+  "Your account is still in your community.": "Hesabın hâlâ topluluğunda.",
+  "More from {name}": "{name}: dahası",
+  "{n} more from {name}|{n} more from {name}": {
+    "one": "{name}: {n} tane daha",
+    "other": "{name}: {n} tane daha"
+  }
 }

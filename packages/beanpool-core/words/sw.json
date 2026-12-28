@@ -4400,5 +4400,10 @@
   "Sign out": "Ondoka",
   "Sign out without them": "Ondoka bila hayo",
   "Signed out": "Umeondoka",
-  "Your account is still in your community.": "Akaunti yako bado ipo katika jumuiya yako."
+  "Your account is still in your community.": "Akaunti yako bado ipo katika jumuiya yako.",
+  "More from {name}": "Zaidi za {name}",
+  "{n} more from {name}|{n} more from {name}": {
+    "one": "{n} zaidi za {name}",
+    "other": "{n} zaidi za {name}"
+  }
 }

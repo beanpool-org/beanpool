@@ -4850,5 +4850,12 @@
     "many": "Не удалось связаться с {names}, поэтому считается, что вы всё ещё в этих сообществах.",
     "other": "Не удалось связаться с {names}, поэтому считается, что вы всё ещё в этих сообществах."
   },
-  "{name} is blocked. You can unblock them in Settings, under Blocked members.": "Участник {name} заблокирован. Разблокировать можно в разделе Настройки → Заблокированные участники."
+  "{name} is blocked. You can unblock them in Settings, under Blocked members.": "Участник {name} заблокирован. Разблокировать можно в разделе Настройки → Заблокированные участники.",
+  "More from {name}": "Ещё от {name}",
+  "{n} more from {name}|{n} more from {name}": {
+    "one": "Ещё {n} от {name}",
+    "few": "Ещё {n} от {name}",
+    "many": "Ещё {n} от {name}",
+    "other": "Ещё {n} от {name}"
+  }
 }

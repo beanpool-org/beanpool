@@ -4175,5 +4175,9 @@
   "{names} couldn't be reached, so it counts as one you are still in.|{names} couldn't be reached, so they count as ones you are still in.": {
     "other": "Không thể kết nối với {names}, nên được tính là cộng đồng bạn vẫn đang tham gia."
   },
-  "{name} is blocked. You can unblock them in Settings, under Blocked members.": "{name} đã bị chặn. Bạn có thể bỏ chặn họ trong Cài đặt, mục Thành viên bị chặn."
+  "{name} is blocked. You can unblock them in Settings, under Blocked members.": "{name} đã bị chặn. Bạn có thể bỏ chặn họ trong Cài đặt, mục Thành viên bị chặn.",
+  "More from {name}": "Thêm từ {name}",
+  "{n} more from {name}|{n} more from {name}": {
+    "other": "Thêm {n} bài từ {name}"
+  }
 }

@@ -4400,5 +4400,10 @@
   "{names} couldn't be reached, so it counts as one you are still in.|{names} couldn't be reached, so they count as ones you are still in.": {
     "one": "امکان دسترسی به {names} وجود نداشت، بنابراین به‌عنوان جامعه‌ای که هنوز در آن هستید حساب می‌شود.",
     "other": "امکان دسترسی به {names} وجود نداشت، بنابراین به‌عنوان جوامعی که هنوز در آن‌ها هستید حساب می‌شوند."
+  },
+  "More from {name}": "بیشتر از {name}",
+  "{n} more from {name}|{n} more from {name}": {
+    "one": "{n} پست دیگر از {name}",
+    "other": "{n} پست دیگر از {name}"
   }
 }

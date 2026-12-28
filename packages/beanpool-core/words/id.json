@@ -4175,5 +4175,9 @@
   "Sign out": "Keluar",
   "Sign out without them": "Keluar tanpanya",
   "Signed out": "Sudah keluar",
-  "Your account is still in your community.": "Akunmu masih ada di komunitasmu."
+  "Your account is still in your community.": "Akunmu masih ada di komunitasmu.",
+  "More from {name}": "Lainnya dari {name}",
+  "{n} more from {name}|{n} more from {name}": {
+    "other": "{n} lagi dari {name}"
+  }
 }

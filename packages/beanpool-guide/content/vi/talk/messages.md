@@ -4,7 +4,7 @@ title: Tin nhắn
 summary: Bắt đầu cuộc trò chuyện, gửi tin nhắn và ảnh, trả lời, thả cảm xúc, chỉnh sửa, xóa, tắt thông báo và tính riêng tư.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Các đoạn chat. Chat 1-1 được mã hóa đầu cuối. Nhấn để mở, hoặc bắt đầu từ một bài đăng hay từ bạn bè.
-source-hash: 97586b83d083d97e
+source-hash: b4fc359798ebff85
 ---
 
 ## Cuộc trò chuyện của bạn
@@ -68,7 +68,7 @@ Hãy dùng các nút này thay vì nhập lại tin nhắn: nếu tin nhắn đ�
 
 ## Trả lời, bày tỏ cảm xúc, chỉnh sửa, xóa
 
-Trên điện thoại, hãy nhấn vào một tin nhắn, hoặc nhấn giữ. Một menu mở ra từ phía dưới: dòng bạn đã chọn, bảy biểu tượng cảm xúc, rồi các mục sau, mỗi mục chỉ có khi phù hợp:
+Hãy nhấn vào một tin nhắn, hoặc nhấn giữ. Một menu mở ra từ phía dưới: dòng bạn đã chọn, bảy biểu tượng cảm xúc, rồi các mục sau, mỗi mục chỉ có khi phù hợp. Dùng chuột thì nhấp vào mũi tên nhỏ ở góc tin nhắn, hoặc nhấp chuột phải vào tin nhắn, và menu mở ra ngay bên cạnh:
 
 - **Trả lời** trích dẫn tin nhắn đó phía trên nội dung bạn viết tiếp theo. Nhấn vào phần trích dẫn trong một tin nhắn đã gửi để quay lại tin nhắn mà nó trả lời.
 - **Các biểu tượng cảm xúc** dùng để bày tỏ cảm xúc với tin đó. Nhấn một biểu tượng để thêm vào, nhấn lại chính nó để gỡ bỏ. Mỗi người chỉ có một biểu tượng cảm xúc; nhấn vào biểu tượng khác sẽ đổi biểu tượng. Các lượt bày tỏ cảm xúc hiển thị dưới dạng một huy hiệu nhỏ bên dưới tin nhắn.
@@ -76,9 +76,7 @@ Trên điện thoại, hãy nhấn vào một tin nhắn, hoặc nhấn giữ. M
 - **Chỉnh sửa**, trên các tin nhắn của chính bạn, trong vòng 15 phút sau khi gửi. Tin nhắn sau đó sẽ hiển thị **đã sửa**. Ảnh không thể chỉnh sửa được.
 - **Xóa**, trên các tin nhắn của chính bạn, vào bất kỳ lúc nào — không có giới hạn thời gian. Ứng dụng sẽ hỏi **Xóa cho mọi người?** một lần. Tin nhắn sau đó hiển thị **Tin nhắn này đã bị xóa** cho cả hai bạn, và không ai có thể bày tỏ cảm xúc hay trả lời tin nhắn đó.
 
-Menu tương tự cũng có trong đoạn chat của một nhóm. Xem "Nhóm". Nhấn ra ngoài menu, hoặc dùng nút **Quay lại** của điện thoại, để đóng nó.
-
-Cả hai ứng dụng đều có **Trả lời**, **Bày tỏ cảm xúc**, **Chỉnh sửa** và **Xóa** (trong ứng dụng web, chúng là các chữ nhỏ trên mỗi tin nhắn).
+Menu tương tự cũng có trong đoạn chat của một nhóm. Xem "Nhóm". Nhấn ra ngoài menu, hoặc dùng nút **Quay lại** của điện thoại hay trình duyệt, để đóng nó. Cuộc trò chuyện vẫn ở đúng chỗ cũ.
 
 Việc xóa cũng gỡ các từ ngữ khỏi máy chủ cộng đồng của bạn, do đó một chiếc điện thoại mới đăng nhập sau này sẽ không bao giờ nhìn thấy chúng.
 

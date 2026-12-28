@@ -4,7 +4,7 @@ title: Grupos
 summary: Tus grupos y sus chats, conversar en ellos, crear un grupo, invitar personas, unirse con invitación y las votaciones propias del grupo.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Tus grupos y sus chats. Crea un grupo, invita a personas o abre uno para conversar y votar juntos.
-source-hash: 4e7f3ce580dbc60c
+source-hash: 70ef6283baa1e169
 ---
 
 ## Qué es un grupo
@@ -69,14 +69,14 @@ El chat de un grupo está cifrado de extremo a extremo: solo los miembros del gr
 - Un mensaje que no se pueda verificar como escrito por un miembro se muestra como **Sin verificar**, como de nadie, con **Este mensaje no se pudo verificar.** Un mensaje cuya clave aún no haya llegado a tu teléfono dice **Esperando la clave de este mensaje.**
 - Si el servidor de tu comunidad es anterior y aún no puede cifrar los chats de grupo, el chat indica que el servidor puede leerlo y que se cifrará una vez que el servidor se actualice. Cuando se actualice, los mensajes anteriores del grupo, que el servidor podía leer, se eliminarán y una línea en el chat así lo indicará. Cada mensaje anterior dirá entonces **Se eliminó un mensaje anterior al bloquearse este chat**, y varios seguidos se mostrarán como una sola línea, como **Se eliminaron 11 mensajes anteriores al bloquearse este chat**.
 
-En la aplicación web tus chats de grupo están en **Chat**, marcados con 👥. Puedes leer y escribir allí, con cifrado de extremo a extremo igual que en el teléfono: responder, reaccionar, editar durante 15 minutos, eliminar, quitar, silenciar notificaciones, buscar en el chat y reportar el mensaje de alguien (**Reportar**, debajo del mensaje). Toca el nombre del grupo en la parte superior de su chat para abrir el grupo. El menú **⋮** del chat tiene **Información del grupo**, **Invitar personas** (coordinadores), **Silenciar notificaciones** y **Buscar en este chat**. El chat de un emprendimiento no está cifrado: consulta «Mensajes».
+En la aplicación web tus chats de grupo están en **Chat**, marcados con 👥. Puedes leer y escribir allí, con cifrado de extremo a extremo igual que en el teléfono: responder, reaccionar, editar durante 15 minutos, eliminar, quitar, silenciar notificaciones, buscar en el chat y reportar el mensaje de alguien (**Reportar**, en su menú). Toca el nombre del grupo en la parte superior de su chat para abrir el grupo. El menú **⋮** del chat tiene **Información del grupo**, **Invitar personas** (coordinadores), **Silenciar notificaciones** y **Buscar en este chat**. El chat de un emprendimiento no está cifrado: consulta «Mensajes».
 
 ## Hablar en el chat de un grupo
 
-El chat de un grupo funciona exactamente como un chat con una persona. En el teléfono, toca un mensaje, o mantenlo pulsado, y se abre un menú desde abajo (en la app web las palabras están debajo de cada mensaje):
+El chat de un grupo funciona exactamente como un chat con una persona. Toca un mensaje, o mantenlo pulsado, y se abre un menú desde abajo (con un ratón, haz clic en la flechita de su esquina, o haz clic derecho sobre él, y el menú se abre a su lado):
 
 - **Responder** lo cita encima de lo que escribas a continuación. Toca la cita para saltar a lo que responde.
-- **Reaccionar**: en el teléfono, los siete emojis de la parte superior del menú. Uno para cada quien; tócalo de nuevo para quitarlo. Las reacciones se muestran como una insignia debajo del mensaje.
+- **Reaccionar**: los siete emojis de la parte superior del menú. Uno para cada quien; tócalo de nuevo para quitarlo. Las reacciones se muestran como una insignia debajo del mensaje.
 - **Copiar** copia las palabras del mensaje al portapapeles.
 - **Editar**, en tus propios mensajes, durante 15 minutos. El mensaje muestra entonces **editado**. Las fotos no se pueden editar.
 - **Eliminar**, en tus propios mensajes, en cualquier momento. Pregunta **¿Eliminar para todos?** una vez, y el mensaje pasa a decir **Este mensaje fue eliminado** para todos en el grupo.

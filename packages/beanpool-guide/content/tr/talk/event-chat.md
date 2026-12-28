@@ -3,7 +3,7 @@ slug: event-chat
 title: Etkinlik odası
 summary: Etkinliğin ev sahibi ve katılan herkesle sohbet edin.
 related: events, messages, pin-locations, reporting
-source-hash: d816d1b3909789f2
+source-hash: 508178f9aa2840b9
 ---
 
 ## Kimler katılır
@@ -25,6 +25,7 @@ Her etkinliğin kendi sohbeti vardır. Düzenleyici ve **Katılıyorum** seçene
 ## Faydalı bilgiler
 
 - Etkinlik sohbetleri uçtan uca şifreli değildir. Düzenleyici, katılan herkes (düzenleyicinin kişileri içeri aldığı durumlarda, düzenleyicinin içeri aldıkları) ve topluluğunuzun sunucusunu işleten kişiler bunları okuyabilir. Sohbet, mesaj kutusunun üzerinde bunu belirtir. Sunucu sohbeti okuyabildiği için etkinlik sohbetinde fotoğraf gönderilemez.
+- Bir mesajı kopyalamak için mesaja, ardından **Kopyala** seçeneğine dokunun. Fareyle, mesajın köşesindeki küçük oka tıklayın veya mesaja sağ tıklayın.
 - Düzenleyici herhangi bir mesajı kaldırabilir. Mesaja dokunun, ardından **Kaldır** seçeneğine dokunun. Daha sonra "düzenleyici tarafından kaldırıldı" şeklinde görünür.
 - Bir etkinliğin sohbetinde, bir kişiyle yapılan sohbetin veya bir grup sohbetinin aksine yanıtlama, tepki verme, düzenleme ve kendi mesajınızı silme özellikleri yoktur. Pişman olduğunuz bir şeyi kaldırmasını düzenleyiciden isteyin. Hesabınızı silerseniz burada yazdığınız her mesajda **Bu mesaj silindi** yazar.
 - Etkinlik sona erdiğinde veya iptal edildiğinde sohbet salt okunur hale gelir. Tekrarlanan bir etkinliğin sohbeti tarihler arasında açık kalır: düzenleyici bir **Bitiş** ayarladıysa son tarihine kadar, ayarlamadıysa düzenleyici etkinliği iptal edene kadar açık kalır. Bitişten 30 gün sonra kaybolur.

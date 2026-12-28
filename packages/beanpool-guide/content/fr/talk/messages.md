@@ -4,7 +4,7 @@ title: Messages
 summary: Lancer une discussion, envoyer des photos, répondre, réagir, modifier, supprimer, mettre en sourdine et ce qui reste privé.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Vos discussions. Un échange individuel est chiffré de bout en bout. Touchez un échange pour l'ouvrir ou démarrez-en un depuis une annonce ou vos amis.
-source-hash: 97586b83d083d97e
+source-hash: b4fc359798ebff85
 ---
 
 ## Vos discussions
@@ -68,7 +68,7 @@ Utilisez-les plutôt que de retaper le message : s'il a bien atteint le serveur 
 
 ## Répondre, réagir, modifier, supprimer
 
-Sur le téléphone, touchez un message, ou appuyez longuement dessus. Un menu s'ouvre depuis le bas : la ligne que vous avez choisie, sept émojis, puis ces actions, chacune seulement là où elle s'applique :
+Touchez un message, ou appuyez longuement dessus. Un menu s'ouvre depuis le bas : la ligne que vous avez choisie, sept émojis, puis ces actions, chacune seulement là où elle s'applique. Avec une souris, cliquez sur la petite flèche au coin du message, ou faites un clic droit sur le message, et le menu s'ouvre à côté :
 
 - **Répondre** cite le message au-dessus de votre saisie suivante. Touchez la citation dans un message envoyé pour revenir au message source.
 - **Les émojis** servent à réagir. Touchez-en un pour l'ajouter, touchez le même à nouveau pour le retirer. Une réaction par personne ; en toucher une autre remplace la précédente. Les réactions s'affichent sous forme de petit badge sous le message.
@@ -76,9 +76,7 @@ Sur le téléphone, touchez un message, ou appuyez longuement dessus. Un menu s'
 - **Modifier**, sur vos propres messages, pendant 15 minutes après l'envoi. Le message affiche alors la mention **modifié**. Les photos ne peuvent pas être modifiées.
 - **Supprimer**, sur vos propres messages, à tout moment — sans limite de temps. L'application demande une confirmation avec **Supprimer pour tout le monde ?**. Le message affiche ensuite **Ce message a été supprimé** pour vous deux, et personne ne peut plus y réagir ni y répondre.
 
-Le même menu se trouve dans la discussion d'un groupe. Voir « Groupes ». Touchez en dehors, ou utilisez le **Retour** de votre téléphone, pour le fermer.
-
-Les deux applications proposent **Répondre**, **Réagir**, **Modifier** et **Supprimer** (dans l'application web, ce sont de petits libellés sur chaque message).
+Le même menu se trouve dans la discussion d'un groupe. Voir « Groupes ». Touchez en dehors, ou utilisez le **Retour** de votre téléphone ou de votre navigateur, pour le fermer. La discussion reste là où elle était.
 
 La suppression retire également le texte du serveur de votre communauté, de sorte qu'un nouveau téléphone se connectant ultérieurement ne le voit jamais.
 

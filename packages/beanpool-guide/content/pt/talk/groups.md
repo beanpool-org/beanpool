@@ -4,7 +4,7 @@ title: Grupos
 summary: Seus grupos e chats, conversas, criar um grupo, convidar pessoas, entrar por convite e as votações internas do grupo.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Seus grupos e chats. Crie um grupo, convide pessoas ou abra um para conversar e votar juntos.
-source-hash: 4e7f3ce580dbc60c
+source-hash: 70ef6283baa1e169
 ---
 
 ## O que é um grupo
@@ -69,14 +69,14 @@ A conversa de um grupo é criptografada de ponta a ponta: somente os membros do 
 - Uma mensagem que não for verificada como escrita por um membro aparece com a marca **Não verificado**, como de ninguém, acompanhada de **Esta mensagem não pôde ser verificada.** Uma mensagem cuja chave ainda não chegou ao seu celular informa **Aguardando a chave desta mensagem.**
 - Se o servidor da comunidade for mais antigo e ainda não puder proteger conversas em grupo, o bate-papo avisa que o servidor pode lê-lo e que será protegido assim que o servidor for atualizado. Quando for atualizado, as mensagens anteriores do grupo, que o servidor conseguia ler, são removidas, e uma linha na conversa avisa isso. Cada mensagem anterior passa a exibir **Uma mensagem anterior foi removida quando este bate-papo foi bloqueado**, e várias em sequência aparecem em uma única linha, como **11 mensagens anteriores removidas quando este bate-papo foi bloqueado**.
 
-No app web, suas conversas de grupo ficam em **Bate-papo**, marcadas com 👥. Você pode ler e escrever lá, com criptografia de ponta a ponta como no celular: responder, reagir, editar por 15 minutos, excluir, remover, silenciar notificações, pesquisar na conversa e denunciar a mensagem de alguém (**Denunciar**, abaixo dela). Toque no nome do grupo no topo da conversa para abrir o grupo. O menu **⋮** da conversa tem **Informações do grupo**, **Convidar pessoas** (coordenadores), **Silenciar notificações** e **Buscar nesta conversa**. A conversa de um empreendimento não é criptografada: veja "Mensagens".
+No app web, suas conversas de grupo ficam em **Bate-papo**, marcadas com 👥. Você pode ler e escrever lá, com criptografia de ponta a ponta como no celular: responder, reagir, editar por 15 minutos, excluir, remover, silenciar notificações, pesquisar na conversa e denunciar a mensagem de alguém (**Denunciar**, no menu dela). Toque no nome do grupo no topo da conversa para abrir o grupo. O menu **⋮** da conversa tem **Informações do grupo**, **Convidar pessoas** (coordenadores), **Silenciar notificações** e **Buscar nesta conversa**. A conversa de um empreendimento não é criptografada: veja "Mensagens".
 
 ## Falando na conversa de um grupo
 
-A conversa de um grupo funciona exatamente como a conversa com uma pessoa. No celular, toque em uma mensagem, ou toque e segure, e um menu se abre por baixo (no aplicativo web, as palavras ficam abaixo de cada mensagem):
+A conversa de um grupo funciona exatamente como a conversa com uma pessoa. Toque em uma mensagem, ou toque e segure, e um menu se abre por baixo (com um mouse, clique na setinha no canto dela, ou clique nela com o botão direito, e o menu se abre ao lado):
 
 - **Responder** inclui uma citação dela acima do que você escrever a seguir. Toque na citação para voltar até a mensagem respondida.
-- **Reagir**: no celular, os sete emojis no topo do menu. Um por pessoa; toque nele novamente para retirá-lo. As reações aparecem como um selo sob a mensagem.
+- **Reagir**: os sete emojis no topo do menu. Um por pessoa; toque nele novamente para retirá-lo. As reações aparecem como um selo sob a mensagem.
 - **Copiar** coloca as palavras da mensagem na área de transferência.
 - **Editar**, nas suas próprias mensagens, por 15 minutos. A mensagem exibe então **editado**. Fotos não podem ser editadas.
 - **Excluir**, nas suas próprias mensagens, a qualquer momento. O app pergunta **Excluir para todos?** uma vez, e a mensagem passa a exibir **Esta mensagem foi apagada** para todos no grupo.

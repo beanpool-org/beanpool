@@ -4,7 +4,7 @@ title: Le Pouls
 summary: Ce que vos voisins créent et partagent ailleurs, réuni dans un seul flux.
 related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Liens partagés ou créés par vos voisins sur le web, dans un seul flux. Touchez un lien pour l'ouvrir.
-source-hash: e1f03770457af4c5
+source-hash: efb38e0c0e335e46
 ---
 
 ## Ce que c'est
@@ -17,6 +17,8 @@ Le Pouls rassemble ce que les membres de votre communauté publient sur d'autres
 
 - **Voisins :** publications issues des canaux des membres. Les boutons situés en haut permettent de choisir un sujet, comme Alimentation et potager ou Réparation et réemploi. **Tout** affiche l'ensemble.
 - **Comment ça marche :** des vidéos sur le fonctionnement de BeanPool. Voir « Vidéos Comment ça marche ». Sur le téléphone, elles ont leur propre espace ; dans l'application web, elles figurent aussi dans le flux, et **Comment ça marche** en haut n'affiche qu'elles.
+
+Quand une personne a cinq publications ou plus à la suite, les trois premières s'affichent et les autres se replient en une seule ligne, comme **12 autres de Ana** ; touchez-la pour les ouvrir, et touchez-la à nouveau pour les refermer.
 
 Tirez vers le bas pour actualiser. Dans l'application web, touchez plutôt 🔄 en haut.
 

@@ -4,7 +4,7 @@ title: Nachrichten
 summary: Einen Chat starten, Fotos senden, antworten, reagieren, bearbeiten, löschen, stummschalten und Privatsphäre.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Deine Chats. Einzelchats sind Ende-zu-Ende verschlüsselt. Tippe auf einen Chat zum Öffnen oder auf + zum Starten.
-source-hash: 97586b83d083d97e
+source-hash: b4fc359798ebff85
 ---
 
 ## Deine Chats
@@ -68,7 +68,7 @@ Nutze diese, statt die Nachricht neu zu tippen: Wenn sie den Server deiner Commu
 
 ## Antworten, reagieren, bearbeiten, löschen
 
-Tippe auf dem Telefon auf eine Nachricht oder halte sie gedrückt. Von unten öffnet sich ein Menü: die gewählte Zeile, sieben Emojis, dann diese Punkte, jeder nur dort, wo er passt:
+Tippe auf eine Nachricht oder halte sie gedrückt. Von unten öffnet sich ein Menü: die gewählte Zeile, sieben Emojis, dann diese Punkte, jeder nur dort, wo er passt. Mit der Maus klickst du auf den kleinen Pfeil an der Ecke der Nachricht oder machst einen Rechtsklick auf die Nachricht, und das Menü öffnet sich daneben:
 
 - **Antworten** zitiert die Nachricht über deiner nächsten Eingabe. Tippe in einer gesendeten Nachricht auf das Zitat, um zur beantworteten Nachricht zurückzuspringen.
 - **Die Emojis** reagieren auf die Nachricht. Tippe auf eines, um es hinzuzufügen, tippe erneut auf dasselbe, um es zurückzunehmen. Eine Reaktion pro Person; das Antippen eines anderen tauscht es aus. Die Reaktionen erscheinen als kleines Abzeichen unter der Nachricht.
@@ -76,9 +76,7 @@ Tippe auf dem Telefon auf eine Nachricht oder halte sie gedrückt. Von unten öf
 - **Bearbeiten**, bei eigenen Nachrichten, 15 Minuten lang nach dem Senden. Die Nachricht zeigt danach **bearbeitet**. Fotos können nicht bearbeitet werden.
 - **Löschen**, bei eigenen Nachrichten, jederzeit – es gibt kein Zeitlimit. Es erfolgt eine einmalige Nachfrage: **Für alle löschen?**. Die Nachricht lautet danach für euch beide: **Diese Nachricht wurde gelöscht**, und niemand kann mehr darauf reagieren oder antworten.
 
-Dasselbe Menü gibt es im Gruppenchat. Siehe „Gruppen“. Tippe daneben oder nutze **Zurück** auf deinem Smartphone, um es zu schließen.
-
-Beide Apps haben **Antworten**, **Reagieren**, **Bearbeiten** und **Löschen** (in der Web-App sind das kleine Wörter an jeder Nachricht).
+Dasselbe Menü gibt es im Gruppenchat. Siehe „Gruppen“. Tippe daneben oder nutze **Zurück** auf deinem Smartphone oder im Browser, um es zu schließen. Der Chat bleibt, wo er war.
 
 Das Löschen entfernt den Text auch vom Server deiner Community, sodass ein neues Telefon, das sich später anmeldet, ihn niemals sieht.
 

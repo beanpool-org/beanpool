@@ -3,7 +3,7 @@ slug: reporting
 title: Denunciar problema
 summary: Avise os moderadores da sua comunidade sobre uma publicação, evento, post no Pulso, projeto, empreendimento, mensagem de uma conversa ou publicação do fórum.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 8d8fb21383a67278
+source-hash: 1637f28852c85f87
 ---
 
 ## O que você pode denunciar
@@ -13,7 +13,7 @@ source-hash: 8d8fb21383a67278
 - **Um evento:** abra-o e toque em **Denunciar evento**.
 - **Uma publicação no Pulso:** toque na bandeira que aparece nela.
 - **Um projeto ou empreendimento:** abra-o e toque em **Denunciar projeto** ou **Denunciar empreendimento** na parte inferior.
-- **Uma mensagem em uma conversa:** no chat de um grupo ou em uma conversa com uma pessoa, no celular, toque na mensagem e depois em **Denunciar** no menu que se abre. No app web, toque em **Denunciar** abaixo dela. Você pode denunciar a mensagem de qualquer pessoa, menos as suas.
+- **Uma mensagem em uma conversa:** no chat de um grupo ou em uma conversa com uma pessoa, toque na mensagem e depois em **Denunciar** no menu que se abre. Com um mouse, clique na setinha no canto da mensagem, ou clique nela com o botão direito. Você pode denunciar a mensagem de qualquer pessoa, menos as suas.
 - **Uma publicação no fórum:** toque em **⋯** nela e depois em **Denunciar**. Veja "O fórum".
 - **Um pedido de mensagem:** toque em **Denunciar** no pedido. Isso também bloqueia a pessoa que o enviou. Se a pessoa tiver apagado a mensagem, ou se a sua comunidade não a aceitar, sua denúncia sobre essa pessoa vai sem as palavras. A pessoa continua bloqueada.
 

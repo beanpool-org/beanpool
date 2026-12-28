@@ -4,7 +4,7 @@ title: Mwenendo
 summary: Kile ambacho majirani wako hutengeneza na kushiriki kwingine, katika mlisho mmoja.
 related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Viungo ambavyo majirani wametengeneza au kushiriki, katika mlisho mmoja. Gusa kimoja kufungua.
-source-hash: e1f03770457af4c5
+source-hash: efb38e0c0e335e46
 ---
 
 ## Ni nini
@@ -17,6 +17,8 @@ Mwenendo hukusanya kile ambacho wanachama wa jumuiya yako huchapisha kwenye tovu
 
 - **Majirani:** machapisho kutoka kwa chaneli za wanachama. Vitufe vilivyo juu huchagua mada, kama vile Chakula na kilimo au Ukarabati na utumiaji upya. **Yote** huonyesha kila kitu.
 - **Jinsi inavyofanya kazi:** video kuhusu jinsi BeanPool inavyofanya kazi. Tazama "Video: Jinsi inavyofanya". Kwenye simu zina sehemu yake yenyewe; kwenye programu ya wavuti ziko kwenye mlisho pia, na **Jinsi inavyofanya kazi** juu kabisa huonyesha hizo pekee.
+
+Mtu mmoja akiwa na machapisho matano au zaidi mfululizo, matatu ya kwanza yanaonekana na mengine yanakunjwa kuwa mstari mmoja, kama **12 zaidi za Ana**, unaoyafungua ukiugusa na kuyafunga ukiugusa tena.
 
 Vuta chini ili kuonyesha upya. Kwenye programu ya wavuti, gusa 🔄 juu kabisa badala yake.
 

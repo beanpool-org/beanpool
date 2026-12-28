@@ -3,7 +3,7 @@ slug: web-app
 title: BeanPool en el navegador
 summary: La app web hace casi todo lo del teléfono. Unirte a la comunidad global en navegador, recuperar tu cuenta con tu inicio de sesión, tener la cuenta en tu teléfono y diferencias de nombres en botones.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: aa32fbd54673080d
+source-hash: d1b26361995c2d39
 ---
 
 ## La misma cuenta, otra pantalla
@@ -149,7 +149,14 @@ La app web puede avisarte de lo que pasó, como el teléfono: las mismas alertas
 
 ## Instalarla
 
-En una computadora, puedes instalar la app web para que se abra en su propia ventana, como una app, desde tu dock o tu barra de tareas: busca el ícono de instalar en la barra de direcciones de tu navegador, o usa **Ajustes** → **Instalar en esta computadora**. Sigue siendo la app web en la dirección de tu comunidad, no una app de escritorio aparte. En un teléfono, usa en su lugar la app del teléfono de Google Play, la App Store o beanpool.org/android: protege tu cuenta, recibe notificaciones sin nada más que configurar y evita crear una segunda cuenta o un segundo ícono.
+En una computadora, puedes instalar la app web para que se abra en su propia ventana, como una app, desde tu dock o tu barra de tareas. Sigue siendo la app web en la dirección de tu comunidad, no una app de escritorio aparte. Usa **Ajustes** → **Instalar en esta computadora**, que muestra los pasos para tu navegador:
+
+- **Chrome, Edge y otros navegadores Chromium**: el ícono de instalar en la barra de direcciones, o el menú del navegador.
+- **Safari en una Mac**: en la barra de menús, **Archivo** → **Agregar al Dock** (macOS Sonoma 14 o posterior).
+- **Firefox en Windows** (143 o más reciente): el botón de la barra de direcciones que agrega este sitio a tu barra de tareas.
+- **Firefox en una Mac o en Linux**: ahí Firefox no puede instalarla. Funciona igual en una pestaña, y Chrome o Edge (o Safari en una Mac) pueden instalarla.
+
+En un teléfono, usa en su lugar la app del teléfono de Google Play, la App Store o beanpool.org/android: protege tu cuenta, recibe notificaciones sin nada más que configurar y evita crear una segunda cuenta o un segundo ícono.
 
 ## Guarda tus 12 palabras
 

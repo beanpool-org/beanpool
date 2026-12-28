@@ -4,7 +4,7 @@ title: Nhịp đập
 summary: Những gì hàng xóm chia sẻ ở nơi khác, tập hợp trong một bảng tin duy nhất.
 related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Liên kết hàng xóm tạo hoặc chia sẻ, trong một bảng tin. Nhấn vào một mục để mở.
-source-hash: e1f03770457af4c5
+source-hash: efb38e0c0e335e46
 ---
 
 ## Nhịp đập là gì
@@ -17,6 +17,8 @@ Nhịp đập tập hợp những gì các thành viên trong cộng đồng c�
 
 - **Hàng xóm:** các bài đăng từ các kênh của thành viên. Các nút dọc theo phía trên cùng để chọn một chủ đề, chẳng hạn như Thực phẩm & trồng trọt hoặc Sửa chữa & tái sử dụng. **Tất cả** hiển thị mọi thứ.
 - **Cách thức hoạt động:** các video về cách BeanPool hoạt động. Xem "Video cách thức hoạt động". Trên điện thoại, chúng có một mục riêng; trong ứng dụng web, chúng cũng nằm trong bảng tin, và **Cách thức hoạt động** ở dọc trên cùng chỉ hiển thị các video đó.
+
+Khi một người có từ năm bài viết liền nhau trở lên, ba bài đầu được hiển thị và phần còn lại gộp vào một dòng, chẳng hạn **Thêm 12 bài từ Ana**; nhấn vào dòng đó để mở ra, nhấn lần nữa để đóng lại.
 
 Kéo xuống để làm mới. Trong ứng dụng web, hãy nhấn vào 🔄 ở trên cùng để thay thế.
 

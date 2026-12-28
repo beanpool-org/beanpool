@@ -4,7 +4,7 @@ title: Mensajes
 summary: Iniciar un chat, enviar mensajes y fotos, responder, reaccionar, editar, eliminar, silenciar y qué es privado.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Tus chats. Un chat individual tiene cifrado de extremo a extremo. Toca un chat para abrirlo, o inicia uno desde una publicación o tus amistades.
-source-hash: 97586b83d083d97e
+source-hash: b4fc359798ebff85
 ---
 
 ## Tus chats
@@ -68,7 +68,7 @@ Usa estas opciones en lugar de volver a escribir el mensaje: si llegó al servid
 
 ## Responder, reaccionar, editar, eliminar
 
-En el teléfono, toca un mensaje, o mantenlo pulsado. Se abre un menú desde abajo: la línea que elegiste, siete emojis y luego estas opciones, cada una solo donde corresponde:
+Toca un mensaje, o mantenlo pulsado. Se abre un menú desde abajo: la línea que elegiste, siete emojis y luego estas opciones, cada una solo donde corresponde. Con un ratón, haz clic en la flechita de la esquina del mensaje, o haz clic derecho sobre el mensaje, y el menú se abre a su lado:
 
 - **Responder** lo cita encima de lo que escribas a continuación. Toca la cita en un mensaje enviado para saltar a lo que responde.
 - **Los emojis** reaccionan al mensaje. Toca uno para añadirlo, toca el mismo de nuevo para quitarlo. Una reacción por persona; tocar una diferente la reemplaza. Las reacciones se muestran como una pequeña insignia debajo del mensaje.
@@ -76,9 +76,7 @@ En el teléfono, toca un mensaje, o mantenlo pulsado. Se abre un menú desde aba
 - **Editar**, en tus propios mensajes, durante 15 minutos después de haberlo enviado. El mensaje muestra entonces **editado**. Las fotos no se pueden editar.
 - **Eliminar**, en tus propios mensajes, en cualquier momento —no hay límite de tiempo. Pregunta **¿Eliminar para todos?** una vez. El mensaje pasa a mostrar **Este mensaje fue eliminado** para ambos, y nadie puede reaccionar a él ni responderle.
 
-El mismo menú está en el chat de un grupo. Consulta «Grupos». Toca fuera de él, o usa **Atrás** en tu teléfono, para cerrarlo.
-
-Ambas apps tienen **Responder**, **Reaccionar**, **Editar** y **Eliminar** (en la aplicación web son pequeñas palabras en cada mensaje).
+El mismo menú está en el chat de un grupo. Consulta «Grupos». Toca fuera de él, o usa **Atrás** en tu teléfono o navegador, para cerrarlo. El chat se queda donde estaba.
 
 Eliminar quita las palabras también del servidor de tu comunidad, por lo que un teléfono nuevo que inicie sesión más tarde nunca las verá.
 

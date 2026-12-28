@@ -3,7 +3,7 @@ slug: reporting
 title: Reportar un problema
 summary: Avisa a los moderadores de tu comunidad sobre una publicación, evento, publicación del Pulso, proyecto, emprendimiento, un mensaje de un chat o una publicación del foro.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 8d8fb21383a67278
+source-hash: 1637f28852c85f87
 ---
 
 ## Qué puedes reportar
@@ -13,7 +13,7 @@ source-hash: 8d8fb21383a67278
 - **Un evento:** ábrelo y toca **Reportar evento**.
 - **Una publicación de Pulso:** toca la bandera en ella.
 - **Un proyecto o un emprendimiento:** ábrelo y toca **Reportar proyecto** o **Reportar emprendimiento** en la parte inferior.
-- **Un mensaje en un chat:** en el chat de un grupo o en un chat con una persona, en el teléfono, toca el mensaje y luego **Reportar** en el menú que se abre. En la aplicación web, toca **Reportar** debajo de él. Puedes reportar el mensaje de cualquier persona, menos los tuyos.
+- **Un mensaje en un chat:** en el chat de un grupo o en un chat con una persona, toca el mensaje y luego **Reportar** en el menú que se abre. Con un ratón, haz clic en la flechita de la esquina del mensaje, o haz clic derecho sobre él. Puedes reportar el mensaje de cualquier persona, menos los tuyos.
 - **Una publicación en el foro:** toca **⋯** en ella y luego **Reportar**. Consulta "El foro".
 - **Una solicitud de mensaje:** toca **Reportar** en la solicitud. Esto también bloquea a la persona que la envió. Si esa persona eliminó el mensaje, o tu comunidad no lo acepta, tu reporte sobre ella se envía sin su texto. Igualmente queda bloqueada.
 

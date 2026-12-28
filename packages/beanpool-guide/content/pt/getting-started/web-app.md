@@ -3,7 +3,7 @@ slug: web-app
 title: BeanPool no navegador
 summary: O app web faz quase tudo o que o celular faz. Entrar na comunidade global pelo navegador, recuperar sua conta com seu login, usar a conta no celular e botões com nomes diferentes.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: aa32fbd54673080d
+source-hash: d1b26361995c2d39
 ---
 
 ## A mesma conta, uma tela diferente
@@ -149,7 +149,14 @@ Pediu a outra comunidade para deixar você entrar, pelo cartão **Encontre sua c
 
 ## Como instalar
 
-No computador, você pode instalar o aplicativo web para que ele abra na própria janela, como um app, a partir do seu dock ou da barra de tarefas: procure o ícone de instalação na barra de endereço do navegador, ou use **Configurações** → **Instalar neste computador**. Continua sendo o aplicativo web no endereço da sua comunidade, não um aplicativo de computador separado. No celular, use o aplicativo de celular do Google Play, da App Store ou de beanpool.org/android: ele mantém sua conta segura, recebe notificações sem nada mais a configurar e evita criar uma segunda conta ou um segundo ícone.
+No computador, você pode instalar o aplicativo web para que ele abra na própria janela, como um app, a partir do seu dock ou da barra de tarefas. Continua sendo o aplicativo web no endereço da sua comunidade, não um aplicativo de computador separado. Use **Configurações** → **Instalar neste computador**, que mostra os passos para o seu navegador:
+
+- **Chrome, Edge e outros navegadores Chromium**: o ícone de instalação na barra de endereço, ou o menu do navegador.
+- **Safari em um Mac**: na barra de menus, **Arquivo** → **Adicionar ao Dock** (macOS Sonoma 14 ou posterior).
+- **Firefox no Windows** (143 ou mais recente): o botão na barra de endereço que adiciona este site à sua barra de tarefas.
+- **Firefox em um Mac ou no Linux**: nesses, o Firefox não consegue instalá-lo. Ele funciona igual em uma aba, e o Chrome ou o Edge (ou o Safari em um Mac) conseguem instalá-lo.
+
+No celular, use o aplicativo de celular do Google Play, da App Store ou de beanpool.org/android: ele mantém sua conta segura, recebe notificações sem nada mais a configurar e evita criar uma segunda conta ou um segundo ícone.
 
 ## Guarde suas 12 palavras
 

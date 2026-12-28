@@ -3,7 +3,7 @@ slug: reporting
 title: Segnalare un problema
 summary: Segnala ai moderatori della comunità un post, un evento, un post su Polso, un progetto, un'impresa, un messaggio in una chat o un post nel forum.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 8d8fb21383a67278
+source-hash: 1637f28852c85f87
 ---
 
 ## Cosa puoi segnalare
@@ -13,7 +13,7 @@ source-hash: 8d8fb21383a67278
 - **Un evento:** aprilo e tocca **Segnala evento**.
 - **Un post nel Pulse:** tocca la bandierina su di esso.
 - **Un progetto o un'impresa:** aprilo e tocca in fondo **Segnala progetto** o **Segnala impresa**.
-- **Un messaggio in una chat:** in una chat di gruppo o in una chat con una persona, sul telefono, tocca il messaggio, poi **Segnala** nel menu che si apre. Nella web app, tocca **Segnala** sotto il messaggio. Puoi segnalare i messaggi di chiunque, tranne i tuoi.
+- **Un messaggio in una chat:** in una chat di gruppo o in una chat con una persona, tocca il messaggio, poi **Segnala** nel menu che si apre. Con un mouse, fai clic sulla freccetta nell'angolo del messaggio, o fai clic destro su di esso. Puoi segnalare i messaggi di chiunque, tranne i tuoi.
 - **Un post nel forum:** tocca **⋯** sul post, poi **Segnala**. Vedi "Il forum".
 - **Una richiesta di messaggio:** tocca **Segnala** sulla richiesta. In questo modo blocchi anche la persona che l'ha inviata. Se quella persona ha eliminato il messaggio, o se la tua comunità non lo accetta, la tua segnalazione parte senza le parole del messaggio. La persona resta comunque bloccata.
 

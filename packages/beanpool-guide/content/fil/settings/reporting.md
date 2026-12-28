@@ -3,7 +3,7 @@ slug: reporting
 title: Pag-ulat ng problema
 summary: Sabihin sa mga moderator ng komunidad mo ang tungkol sa post, event, post sa Balita, proyekto, negosyo, mensahe sa chat o post sa forum.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 8d8fb21383a67278
+source-hash: 1637f28852c85f87
 ---
 
 ## Kung ano ang maaari mong iulat
@@ -13,7 +13,7 @@ source-hash: 8d8fb21383a67278
 - **Isang kaganapan:** buksan ito at i-tap ang **Iulat ang event**.
 - **Isang post sa Pulse:** i-tap ang watawat (flag) dito.
 - **Isang proyekto o isang negosyo:** buksan ito at i-tap ang **I-ulat ang Proyekto** o **I-ulat ang Negosyo** sa ibaba.
-- **Isang mensahe sa chat:** sa chat ng isang grupo o chat sa isang tao, sa telepono, i-tap ang mensahe, pagkatapos ay **Iulat** sa menu na bubukas. Sa web app, i-tap ang **Iulat** sa ilalim nito. Maaari mong iulat ang mensahe ng sinuman maliban sa iyong sarili.
+- **Isang mensahe sa chat:** sa chat ng isang grupo o chat sa isang tao, i-tap ang mensahe, pagkatapos ay **I-report** sa menu na bubukas. Kung may mouse, i-click ang maliit na arrow sa sulok ng mensahe, o i-right-click ito. Maaari mong iulat ang mensahe ng sinuman maliban sa iyong sarili.
 - **Isang post sa forum:** i-tap ang **⋯** dito, pagkatapos ay **Iulat**. Tingnan ang "Ang forum".
 - **Isang kahilingan sa mensahe:** i-tap ang **Iulat** sa kahilingan. Bina-block din nito ang taong nagpadala nito. Kung binura nila ang mensahe, o hindi ito tinatanggap ng iyong komunidad, ipapadala ang iyong ulat tungkol sa kanila nang wala ang mga salita nito. Naka-block pa rin sila.
 

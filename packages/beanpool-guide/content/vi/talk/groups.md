@@ -4,7 +4,7 @@ title: Nhóm
 summary: Các nhóm và đoạn chat nhóm, trò chuyện, tạo nhóm, mời người khác, tham gia qua lời mời và các cuộc bỏ phiếu riêng của nhóm.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Các nhóm và đoạn chat của bạn. Tạo nhóm, mời người khác, hoặc mở nhóm để trò chuyện và bỏ phiếu cùng nhau.
-source-hash: 4e7f3ce580dbc60c
+source-hash: 70ef6283baa1e169
 ---
 
 ## Nhóm là gì
@@ -69,14 +69,14 @@ Cuộc trò chuyện của một nhóm được mã hóa đầu cuối: chỉ c�
 - Một tin nhắn không kiểm tra được là do thành viên viết sẽ hiển thị dưới dạng **Chưa xác minh**, như là của người lạ, kèm dòng **Không thể xác minh tin nhắn này.** Một tin nhắn mà khóa chưa đến điện thoại của bạn sẽ hiển thị **Đang đợi khóa cho tin nhắn này.**
 - Nếu máy chủ cộng đồng của bạn cũ hơn và chưa thể khóa các cuộc trò chuyện nhóm, cuộc trò chuyện sẽ thông báo rằng máy chủ có thể đọc được và nhóm sẽ được khóa khi máy chủ được cập nhật. Khi máy chủ được cập nhật, các tin nhắn trước đó của nhóm mà máy chủ có thể đọc được sẽ bị gỡ bỏ, và một dòng trong cuộc trò chuyện sẽ thông báo điều đó. Mỗi tin nhắn trước đó sau đó sẽ hiển thị **Một tin nhắn trước đó đã bị xóa khi đoạn chat này bị khóa**, và nhiều tin nhắn liên tiếp sẽ hiển thị thành một dòng, chẳng hạn như **11 tin nhắn trước đó đã bị xóa khi đoạn chat này bị khóa**.
 
-Trong ứng dụng web, các cuộc trò chuyện nhóm của bạn nằm trong mục **Chat**, được đánh dấu 👥. Bạn có thể đọc và viết ở đó, được mã hóa đầu cuối như trên điện thoại: trả lời, bày tỏ cảm xúc, chỉnh sửa trong vòng 15 phút, xóa, gỡ, tắt thông báo, tìm kiếm trong cuộc trò chuyện và báo cáo tin nhắn của ai đó (**Báo cáo**, bên dưới tin nhắn). Hãy nhấn vào tên nhóm ở trên cùng của cuộc trò chuyện để mở nhóm. Menu **⋮** của cuộc trò chuyện có **Thông tin nhóm**, **Mời mọi người** (điều hành viên), **Tắt thông báo** và **Tìm kiếm trong đoạn chat này**. Cuộc trò chuyện của một doanh nghiệp không được mã hóa: xem "Tin nhắn".
+Trong ứng dụng web, các cuộc trò chuyện nhóm của bạn nằm trong mục **Chat**, được đánh dấu 👥. Bạn có thể đọc và viết ở đó, được mã hóa đầu cuối như trên điện thoại: trả lời, bày tỏ cảm xúc, chỉnh sửa trong vòng 15 phút, xóa, gỡ, tắt thông báo, tìm kiếm trong cuộc trò chuyện và báo cáo tin nhắn của ai đó (**Báo cáo**, trong menu của tin nhắn). Hãy nhấn vào tên nhóm ở trên cùng của cuộc trò chuyện để mở nhóm. Menu **⋮** của cuộc trò chuyện có **Thông tin nhóm**, **Mời mọi người** (điều hành viên), **Tắt thông báo** và **Tìm kiếm trong đoạn chat này**. Cuộc trò chuyện của một doanh nghiệp không được mã hóa: xem "Tin nhắn".
 
 ## Nói chuyện trong đoạn chat của nhóm
 
-Cuộc trò chuyện của nhóm hoạt động giống hệt như cuộc trò chuyện với một người. Trên điện thoại, nhấn vào một tin nhắn, hoặc nhấn giữ, và một menu mở ra từ phía dưới (trong ứng dụng web, các từ nằm dưới mỗi tin nhắn):
+Cuộc trò chuyện của nhóm hoạt động giống hệt như cuộc trò chuyện với một người. Nhấn vào một tin nhắn, hoặc nhấn giữ, và một menu mở ra từ phía dưới (dùng chuột thì nhấp vào mũi tên nhỏ ở góc tin nhắn, hoặc nhấp chuột phải vào nó, và menu mở ra ngay bên cạnh):
 
 - **Trả lời** trích dẫn tin nhắn đó phía trên nội dung bạn viết tiếp theo. Nhấn vào phần trích dẫn để nhảy về nội dung được trả lời.
-- **Bày tỏ cảm xúc**: trên điện thoại, là bảy biểu tượng cảm xúc ở đầu menu. Mỗi người một biểu cảm; nhấn lại vào biểu cảm để rút lại. Các phản hồi hiển thị dưới dạng huy hiệu bên dưới tin nhắn.
+- **Bày tỏ cảm xúc**: là bảy biểu tượng cảm xúc ở đầu menu. Mỗi người một biểu cảm; nhấn lại vào biểu cảm để rút lại. Các phản hồi hiển thị dưới dạng huy hiệu bên dưới tin nhắn.
 - **Sao chép** đưa chữ của tin nhắn vào bảng nhớ tạm.
 - **Chỉnh sửa**, trên các tin nhắn của chính bạn, trong vòng 15 phút. Tin nhắn sau đó sẽ hiển thị **đã sửa**. Không thể chỉnh sửa ảnh.
 - **Xóa**, trên các tin nhắn của chính bạn, bất cứ lúc nào. Ứng dụng sẽ hỏi **Xóa cho mọi người?** một lần, và tin nhắn sau đó sẽ hiển thị **Tin nhắn này đã bị xóa** đối với mọi người trong nhóm.

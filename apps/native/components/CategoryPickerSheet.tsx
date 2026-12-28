@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, Pressable, Modal, ScrollView, StyleSheet, Dimensions } from 'react-native';
 import { useStyles } from '../app/ThemeContext';
+import { SheetBackdrop } from './SheetBackdrop';
 
 import { POST_CATEGORIES } from '../constants/categories';
 import { t } from '@beanpool/core';
@@ -101,8 +102,9 @@ export function CategoryPickerSheet({ visible, selected, onSelect, onClose }: Ca
 
     return (
         <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-            <Pressable style={styles.overlay} accessibilityRole="button" accessibilityLabel={t('Close category picker')} onPress={onClose}>
-                <Pressable style={styles.sheet} onPress={e => e.stopPropagation()}>
+            <View style={styles.overlay}>
+                <SheetBackdrop onPress={onClose} label={t('Close category picker')} />
+                <View style={styles.sheet}>
                     {/* Handle bar */}
                     <View style={styles.handleBar} />
 
@@ -111,8 +113,8 @@ export function CategoryPickerSheet({ visible, selected, onSelect, onClose }: Ca
                     <ScrollView showsVerticalScrollIndicator={false}>
                         <CategoryTiles selected={selected} onSelect={(id) => { onSelect(id); onClose(); }} />
                     </ScrollView>
-                </Pressable>
-            </Pressable>
+                </View>
+            </View>
         </Modal>
     );
 }

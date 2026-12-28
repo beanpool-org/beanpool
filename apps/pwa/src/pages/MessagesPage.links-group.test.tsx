@@ -12,6 +12,7 @@ import { resetGroupChatLockStoreForTest } from '../lib/group-chat-lock-store';
 import { forgetGroupKeys, groupKeyring, memoryGroupLockStore } from '../lib/group-chat-keys';
 import { sealLine } from '../lib/group-chat-crypto';
 import { fakeGroupNode, person, type FakeGroupNode } from '../lib/group-chat-fake-node.test-support';
+import { openMessageMenu } from '../message-menu.test-support';
 
 if (typeof window !== 'undefined' && window.HTMLElement) window.HTMLElement.prototype.scrollIntoView = vi.fn();
 
@@ -104,14 +105,16 @@ describe('a web group chat: a link in a line', () => {
         expect(link.closest('[data-testid="chat-bubble"]')!.textContent).toContain('Working bee at https://byron.beanpool.org on Sunday');
     });
 
-    it('a click on it opens no reaction row, and is left to the browser', async () => {
+    it('a click on it opens no menu, and is left to the browser', async () => {
         await benSays('https://byron.beanpool.org');
         await openChat();
         const link = screen.getByTestId('chat-link');
         let notPrevented = true;
         await act(async () => { notPrevented = fireEvent.click(link); });
         expect(notPrevented).toBe(true);
-        expect(screen.queryByRole('button', { name: /^React with/ })).toBeNull();
+        expect(screen.queryByTestId('message-menu')).toBeNull();
+        // The check can fail: the message has a menu.
+        openMessageMenu(link);
     });
 
     it('my own line shows its link in the bubble\'s own white', async () => {

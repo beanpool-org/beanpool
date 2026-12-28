@@ -423,6 +423,53 @@ html, body, #root {
   color: var(--bp-bubble-tint);
 }
 
+/* A chat message (components/ChatMessageMenu.tsx). On a touch screen a press and hold opens its menu, which has Copy, so the
+   words under the finger are not selected and iPhone's own link preview stays away. With a mouse they select as ever. */
+@media (hover: none) {
+  .bp-line,
+  .bp-line * {
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none;
+  }
+}
+
+/* Its arrow, on the bubble's corner: drawn while the mouse is over the message, the keyboard is on it or its menu is open.
+   Undrawn it takes no press, so it never sits on the end of a link. */
+.bp-line-arrow {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-primary);
+  border-radius: 14px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bp-line-arrow:focus-visible,
+.bp-line-arrow[aria-expanded="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: hover) {
+  .bp-line:hover > .bp-line-arrow {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
 /* Focus visible for accessibility: the accent (accent.fill: Classic's sage in light, its pale sage in dark, Dark's blue). */
 :focus-visible {
   outline: 2px solid var(--bp-accent-fill);

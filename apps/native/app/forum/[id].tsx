@@ -461,7 +461,7 @@ export default function ForumTopicScreen() {
                     </View>
                 )}
             </KeyboardAvoidingView>
-            <ForumMenu label={menu?.kind === 'post' ? t(TOPIC_WORDS.postMenu) : t(TOPIC_WORDS.topicMenu)} items={menu ? menuItems(menu) : null} onClose={() => setMenu(null)}
+            <ForumMenu items={menu ? menuItems(menu) : null} onClose={() => setMenu(null)}
                 onDismiss={afterMenu.release} />
             <ForumLinkPicker open={picking && !!topic} me={me} linked={(topic?.links ?? []).flatMap((l) => (l.shown ? [l.id] : []))} onClose={() => setPicking(false)}
                 onPick={(kind, targetId, on) => { setPicking(false); if (topic) void act(() => linkForumTarget(topic.id, kind, targetId, on)); }} />

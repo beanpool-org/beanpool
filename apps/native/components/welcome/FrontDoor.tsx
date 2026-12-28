@@ -22,6 +22,7 @@ import * as Clipboard from 'expo-clipboard';
 import { brandColours } from '@beanpool/core';
 import type { AppColors } from '../../constants/colors';
 import { useWords } from '../LanguageProvider';
+import { SheetBackdrop } from '../SheetBackdrop';
 import type { GlobalDoorState } from '../../utils/global-entry';
 import { useAfterDismiss } from '../../utils/screen-presented';
 
@@ -115,8 +116,9 @@ export function FrontDoor({ colors, door, exploring = false, appleTile, onInvite
             </Pressable>
 
             <Modal visible={sheet} transparent animationType="fade" onRequestClose={() => setSheet(false)} onDismiss={afterClose.release}>
-                <Pressable style={styles.backdrop} onPress={() => setSheet(false)} accessibilityRole="button" accessibilityLabel={t('Cancel')}>
-                    <Pressable style={styles.sheet} onPress={(e) => e.stopPropagation()} testID="front-door-more-sheet">
+                <View style={styles.backdrop}>
+                    <SheetBackdrop onPress={() => setSheet(false)} label={t('Cancel')} />
+                    <View style={styles.sheet} testID="front-door-more-sheet">
                         <Pressable style={styles.sheetRow} onPress={() => choose(onAskToJoin)} accessibilityRole="button" testID="welcome-ask-to-join">
                             <Text style={styles.sheetRowText}>{t('Ask a community to join')}</Text>
                         </Pressable>
@@ -126,8 +128,8 @@ export function FrontDoor({ colors, door, exploring = false, appleTile, onInvite
                         <Pressable style={styles.sheetCancel} onPress={() => setSheet(false)} accessibilityRole="button">
                             <Text style={styles.quietBtnText}>{t('Cancel')}</Text>
                         </Pressable>
-                    </Pressable>
-                </Pressable>
+                    </View>
+                </View>
             </Modal>
         </View>
     );

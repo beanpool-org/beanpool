@@ -13,6 +13,7 @@
  * and the stand-in list records where it is scrolled to: the closing and returning keyboard must not take the thread off
  * the line being answered, while a tap on the box or a send still shows the newest line. Nor may the sheet as it opens and
  * closes: on Android the library says a last movement and an end each time (keyboard.said), with the keyboard down already.
+ * A keyboard that is only put away leaves the thread where it is too, on both phones.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // The shipped pictures' requires (utils/bundled-avatars.ts, through MemberAvatar and the picture sheet) load as a number.
@@ -30,7 +31,8 @@ import { createRoot, type Root } from 'react-dom/client';
 
 const alerts = vi.hoisted(() => ({ said: [] as string[], opened: [] as string[] }));
 /** The phone's keyboard: asked up or down. `keepsCursor` is Android 8, where closing it leaves the cursor in the box. */
-type Heard = { onStart(e: { height: number }): void; onMove(e: { height: number }): void; onEnd(e: { height: number }): void };
+type Said = { height: number; target?: number };
+type Heard = { onStart(e: Said): void; onMove(e: Said): void; onEnd(e: Said): void };
 const keyboard = vi.hoisted(() => ({
     up: false, keepsCursor: false,
     /** What the library answers: it changes only as a slide ends. */
@@ -578,22 +580,61 @@ describe('the thread and the keyboard', () => {
     /** What the thread was scrolled to, one run of the keyboard's words at a time. */
     const after = (say: (k: Heard) => void) => { scrolled.length = 0; act(() => say(keyboard.heard!)); return [...scrolled]; };
 
-    it('Android: every real movement is followed, start to end; a word that moves nothing is not', async () => {
+    it('Android: a keyboard that comes up is followed, start to end; one that goes, or a word that moves nothing, is not', async () => {
         await openDm();
         expect(after((k) => { k.onStart(e(280)); k.onMove(e(120)); k.onMove(e(280)); k.onEnd(e(280)); }), 'it slides up').toEqual([0, 0, 0]);
         expect(after((k) => { k.onMove(e(280)); k.onEnd(e(280)); }), 'said again, up').toEqual([]);
         expect(after((k) => { k.onStart(e(320)); k.onMove(e(320)); k.onEnd(e(320)); }), 'it grows').toEqual([0, 0]);
         expect(after((k) => { k.onStart(e(320)); k.onEnd(e(320)); }), 'the cursor moves to another box').toEqual([0]);
-        expect(after((k) => { k.onMove(e(0)); k.onEnd(e(0)); }), 'a window over the chat took it down, with no start').toEqual([0, 0]);
+        expect(after((k) => { k.onMove(e(0)); k.onEnd(e(0)); }), 'a window over the chat took it down, with no start: the place is kept').toEqual([]);
         expect(after((k) => { k.onMove(e(0)); k.onEnd(e(0)); }), 'said again, down').toEqual([]);
     });
 
-    it('an iPhone: every word is followed, as before', async () => {
+    it('an iPhone: a keyboard that comes up is followed; one that goes is not', async () => {
         phone.os = 'ios';
         await openDm();
-        expect(after((k) => { k.onMove(e(0)); k.onEnd(e(0)); })).toEqual([0, 0]);
+        expect(after((k) => { k.onMove(e(0)); k.onEnd(e(0)); }), 'down already').toEqual([]);
         expect(after((k) => { k.onStart(e(300)); k.onMove(e(300)); k.onEnd(e(300)); })).toEqual([0, 0]);
+        expect(after((k) => { k.onStart(e(0)); k.onMove(e(120)); k.onMove(e(0)); k.onEnd(e(0)); }), 'it goes').toEqual([]);
     });
+
+    // Measured on an iPhone 17e, iOS 26.5: "start to 335" and "end 335" as the first letter is typed, the keyboard up at 335.
+    it('an iPhone says the keyboard is coming again as a member starts to type: the thread stays; another box taking the cursor still shows the newest line', async () => {
+        phone.os = 'ios';
+        await openDm();
+        const at = (height: number, target: number) => ({ height, target });
+        expect(after((k) => { k.onStart(at(335, 7)); k.onMove(at(335, 7)); k.onEnd(at(335, 7)); }), 'a tap on the box').toEqual([0, 0]);
+        expect(after((k) => { k.onStart(at(335, 7)); k.onEnd(at(335, 7)); }), 'typing').toEqual([]);
+        expect(after((k) => { k.onStart(at(335, 9)); k.onEnd(at(335, 9)); }), 'another box').toEqual([0]);
+        expect(after((k) => { k.onStart(at(335, 9)); k.onEnd(at(335, 9)); }), 'typing there').toEqual([]);
+    });
+});
+
+/**
+ * Hiding the keyboard while reading older lines (walk of 1.4.12, part F: Back on Android, a tap on empty space on an iPhone)
+ * threw the thread to the newest line. It keeps its place; a tap on the box and a send still show the newest line.
+ */
+describe.each([['Android', 'android', false], ['Android 8', 'android', true], ['an iPhone', 'ios', false]] as const)('the keyboard put away on %s, the thread scrolled up', (_phone, os, keepsCursor) => {
+    it.each([['a one-to-one chat', openDm], ['a group chat', openGroup]] as const)('%s: the thread stays; a tap on the box and a send show the newest line', async (_name, openChat) => {
+        phone.os = os;
+        keyboard.keepsCursor = keepsCursor;
+        await openChat();
+        for (const nth of ['first', 'second']) {
+            await tapBox();
+            expect(keyboard.shown).toBe(true);
+            scrolled.length = 0;
+            // It slides away: a start, its frames, an end.
+            act(() => { keyboard.up = false; if (!keepsCursor) box().blur(); keyboard.slides(); });
+            await wait(SETTLED_MS);
+            expect(keyboard.shown).toBe(false);
+            expect(scrolled, `the ${nth} time`).toEqual([]);
+            await tapBox();
+            expect(scrolled, 'a tap on the box').toContain(0);
+        }
+        scrolled.length = 0;
+        await send('Yes, come by');
+        expect(scrolled, 'a send').toContain(0);
+    }, 30_000);
 });
 
 /** Opens a menu on the hook alone: it opens once the keyboard has gone, or has had its time to. */

@@ -20,7 +20,7 @@ import {
 } from '../lib/api';
 import { MemberAvatar } from './MemberAvatar';
 import { FoldedChatText } from './FoldedChatText';
-import { CopyMessageButton } from './CopyMessageButton';
+import { ChatMessage } from './ChatMessageMenu';
 import { copyableChatText } from '../lib/copy-chat-text';
 import { imageFromTransfer, dragCarriesFile, NODE_READABLE_NO_PHOTOS_TEXT } from '../lib/chat-image-transfer';
 import type { BeanPoolIdentity } from '../lib/identity';
@@ -306,7 +306,12 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, mute, onSent,
                                 senderId: m.authorPubkey, text: copyWords, type: m.type, systemType: m.systemType, metadata: m.metadata, rawTimestamp: m.timestamp,
                             }, viewer);
                             return (
-                                <li key={m.id} className="py-3 flex items-start gap-2 min-w-0">
+                                <li key={m.id} className="min-w-0">
+                                  <ChatMessage testId="event-chat-line" className="py-3 flex items-start gap-2 min-w-0 rounded-lg" menu={{
+                                      actions, copy: copyWords, words: copyWords ?? '',
+                                      author: m.authorPubkey === identity?.publicKey ? t('You') : author,
+                                      onRemove: () => { void remove(m); },
+                                  }}>
                                     <MemberAvatar avatarUrl={m.authorAvatar} pubkey={m.authorPubkey} callsign={author} size={32} alt="" className="flex-shrink-0 bg-nature-100 dark:bg-nature-800" />
                                     <div className="flex-1 min-w-0">
                                         <div className="flex flex-wrap items-baseline gap-x-2 min-w-0">
@@ -316,28 +321,9 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, mute, onSent,
                                         <p dir="auto" className={`m-0 mt-1 text-sm leading-relaxed whitespace-pre-wrap break-words select-text ${isRemoved ? 'italic text-text-muted' : 'text-nature-800 dark:text-nature-200'}`}>
                                             <FoldedChatText text={decodeEventChatText(m.ciphertext, m.type, m.metadata)} enabled={!isRemoved} display="block" links={copyWords !== null} />
                                         </p>
-                                        {(actions.copy || actions.remove) && (
-                                            <div className="flex flex-wrap items-center -ml-2">
-                                                {actions.copy && copyWords !== null && (
-                                                    <CopyMessageButton
-                                                        text={copyWords}
-                                                        className="mt-1 min-h-[48px] px-2 bg-transparent border-0 text-xs font-bold text-nature-700 dark:text-nature-300 cursor-pointer"
-                                                    />
-                                                )}
-                                                {actions.remove && (
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => remove(m)}
-                                                        disabled={removingId === m.id}
-                                                        aria-label={t('Remove message from {name}', { name: author })}
-                                                        className="mt-1 min-h-[48px] px-2 bg-transparent border-0 text-xs font-bold text-rose-600 dark:text-rose-400 cursor-pointer disabled:opacity-50"
-                                                    >
-                                                        {removingId === m.id ? t('Removing…') : t('Remove')}
-                                                    </button>
-                                                )}
-                                            </div>
-                                        )}
+                                        {removingId === m.id && <p role="status" className="m-0 mt-1 text-xs text-text-muted">{t('Removing…')}</p>}
                                     </div>
+                                  </ChatMessage>
                                 </li>
                             );
                         })}

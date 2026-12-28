@@ -8,8 +8,8 @@
  * that has no http(s) address is just words. The link is underlined, so it does not rest on colour alone; long ones wrap
  * anywhere (`overflow-wrap: anywhere`, which also lets the bubble shrink to fit) so nothing scrolls sideways at 320 px.
  *
- * Nothing here opens a menu or starts a copy: the web bubble has no tap or hold of its own (Reply, React, Copy are buttons
- * beside it), and a click on a link does only what a link does.
+ * A tap or a click on a link does only what a link does. A press and hold on one opens the message's menu, as anywhere on the
+ * bubble (lib/message-press.ts).
  */
 
 import { Fragment } from 'react';

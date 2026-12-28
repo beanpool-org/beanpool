@@ -120,6 +120,7 @@ vi.mock('../../components/FilterChipPicker', () => ({ FilterChipButton: none, Fi
 vi.mock('../../components/QuickReturn', () => ({
     useQuickReturn: () => ({ show() {}, hidden: false, titleHeight: 0, listInset: 0, listProps: {} }),
     QuickReturnBlock: ({ children }: { children?: unknown }) => createElement('div', null, children as any),
+    QuickReturnRefreshControl: none,
     ActiveFilterChip: none,
 }));
 vi.mock('react-native-safe-area-context', () => ({

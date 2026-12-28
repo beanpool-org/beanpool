@@ -115,7 +115,6 @@ export function FoldedChatText({ text, enabled = true, display = 'inline', mine 
                         background: 'none',
                         border: 'none',
                         font: 'inherit',
-                        // As the bubble's own Reply, React and Edit buttons are drawn.
                         fontWeight: 600,
                         textDecoration: 'underline',
                         textUnderlineOffset: '2px',

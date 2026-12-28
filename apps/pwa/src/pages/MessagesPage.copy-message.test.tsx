@@ -6,10 +6,10 @@
  *
  * 1. The words sit in a bubble that is selectable, and nothing above it turns selection off; a member's own bubble carries the
  *    class that draws its selection; the time and the chips are the only unselectable parts.
- * 2. Copy puts the words on the clipboard as shown, and says "Copied".
+ * 2. Copy, in the message's menu, puts the words on the clipboard as shown, and says "Copied".
  * 3. A deleted line, and a line that did not open, offer no Copy.
  */
-import { render, screen, act, cleanup, within, fireEvent } from '@testing-library/react';
+import { render, screen, act, cleanup, within } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { ed25519 } from '@noble/curves/ed25519.js';
 import { bytesToHex } from '@noble/hashes/utils.js';
@@ -22,6 +22,7 @@ import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { resetGroupChatLockStoreForTest } from '../lib/group-chat-lock-store';
 import { forgetGroupKeys } from '../lib/group-chat-keys';
 import { isUserBlocked } from '../lib/blocklist';
+import { messageOffers, pressInMessageMenu } from '../message-menu.test-support';
 
 if (typeof window !== 'undefined' && window.HTMLElement) {
     window.HTMLElement.prototype.scrollIntoView = vi.fn();
@@ -140,19 +141,19 @@ describe('Web chats: select and copy a message', () => {
         thread.messages = [sent(ben, 'Bringing the ladder\nand a thermos')];
         await openChat();
         const line = (await screen.findByText(/Bringing the ladder/)).closest('[id^="msg-"]') as HTMLElement;
-        await act(async () => { fireEvent.click(within(line).getByRole('button', { name: 'Copy message' })); });
+        await pressInMessageMenu(line, 'copy');
         expect(writeText).toHaveBeenCalledTimes(1);
         expect(writeText).toHaveBeenCalledWith('Bringing the ladder\nand a thermos');
-        expect(within(line).getByRole('status').textContent).toBe('Copied');
-        // The button's name holds the word it shows (WCAG 2.5.3): "Copy message" for "Copy", "Copied" for "Copied".
-        expect(within(line).getByRole('button', { name: 'Copied' }).textContent).toBe('Copied');
+        const menu = screen.getByTestId('message-menu');
+        expect(within(menu).getByRole('status').textContent).toBe('Copied');
+        expect(within(menu).getByRole('button', { name: 'Copied' }).textContent).toBe('Copied');
     });
 
     it("copies the member's own words too", async () => {
         thread.messages = [sent(ana, 'Meet at the library at 3pm')];
         await openChat();
         const line = (await screen.findByText('Meet at the library at 3pm')).closest('[id^="msg-"]') as HTMLElement;
-        await act(async () => { fireEvent.click(within(line).getByRole('button', { name: 'Copy message' })); });
+        await pressInMessageMenu(line, 'copy');
         expect(writeText).toHaveBeenCalledWith('Meet at the library at 3pm');
     });
 
@@ -161,7 +162,7 @@ describe('Web chats: select and copy a message', () => {
         thread.messages = [{ ...gone, type: 'removed', metadata: JSON.stringify({ removed: true, removedBy: ben.publicKey }) } as ApiMessage];
         await openChat();
         const line = (await screen.findByText('This message was deleted')).closest('[id^="msg-"]') as HTMLElement;
-        expect(within(line).queryByRole('button', { name: 'Copy message' })).toBeNull();
+        expect(messageOffers(line)).toEqual([]);
     });
 
     it('offers no Copy on a line that did not open', async () => {
@@ -170,7 +171,7 @@ describe('Web chats: select and copy a message', () => {
         await openChat();
         await act(async () => {});
         expect(screen.queryByText('Sealed and then altered in transit')).toBeNull();
-        expect(screen.queryByRole('button', { name: 'Copy message' })).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Message menu' })).toBeNull();
         expect(writeText).not.toHaveBeenCalled();
     });
 });

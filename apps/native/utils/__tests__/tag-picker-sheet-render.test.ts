@@ -50,7 +50,8 @@ vi.mock('react-native', () => {
         Platform: { OS: 'android', select: (o: Record<string, unknown>) => o.android ?? o.default },
         View: el('div'), Text: el('span'), Pressable: el('button'), ScrollView: el('div'), TextInput: el('input'),
         Modal: ({ visible, children }: { visible: boolean; children?: unknown }) => (visible ? createElement('div', { 'data-modal': 'true' }, children as any) : null),
-        StyleSheet: { create: (s: unknown) => s, hairlineWidth: 1, absoluteFill: {}, absoluteFillObject: {}, flatten: flat },
+        // absoluteFill: as tall as the window it fills (the sheet's backdrop, a button too).
+        StyleSheet: { create: (s: unknown) => s, hairlineWidth: 1, absoluteFill: { minHeight: 568 }, absoluteFillObject: {}, flatten: flat },
         BackHandler: {
             addEventListener: (_name: string, cb: () => boolean) => {
                 device.backHandlers.push(cb);

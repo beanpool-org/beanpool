@@ -24,6 +24,7 @@ import { useStyles } from '../app/ThemeContext';
 import { VouchPresetChoice } from './VouchPresetChoice';
 import { RiskLine } from './CreditRisk';
 import { AskForMore } from './AskForMore';
+import { SheetBackdrop } from './SheetBackdrop';
 import { bottomSheetLayout } from '../utils/bottom-sheet-layout';
 import { fetchKnownRule } from '../utils/known-rule';
 import { askMyVouching, rereadMyVouching, vouchFromProfile, type MyVouching } from '../utils/vouchers';
@@ -160,8 +161,9 @@ export function GiveCreditSheet({ person: shown, sight, anchorUrl, identity, off
 
     return (
         <Modal visible transparent animationType="slide" onRequestClose={onClose}>
-            <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel={t('Close')} accessibilityRole="button">
-                <Pressable style={styles.sheet} onPress={() => {}} testID="give-credit-sheet">
+            <View style={styles.backdrop}>
+                <SheetBackdrop onPress={onClose} />
+                <View style={styles.sheet} testID="give-credit-sheet">
                     <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
                         <Text style={styles.title} accessibilityRole="header" maxFontSizeMultiplier={1.3}>{t('Give @{name} credit', { name: person.callsign })}</Text>
                         <Text style={styles.line} maxFontSizeMultiplier={1.3}>{text.credit}</Text>
@@ -251,8 +253,8 @@ export function GiveCreditSheet({ person: shown, sight, anchorUrl, identity, off
                             <Text style={styles.secondaryText} maxFontSizeMultiplier={1.3}>{t('Close')}</Text>
                         </Pressable>
                     </ScrollView>
-                </Pressable>
-            </Pressable>
+                </View>
+            </View>
         </Modal>
     );
 }

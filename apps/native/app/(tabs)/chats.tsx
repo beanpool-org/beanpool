@@ -26,7 +26,7 @@ import { beansOn } from '../../utils/node-profile';
 import { talkSort } from '../../utils/beans-off';
 import { orderTalkRows } from '../../utils/talk-list-order';
 import { PageTitle, useTabRetapScrollTop } from '../../components/PageTitle';
-import { useQuickReturn, QuickReturnBlock } from '../../components/QuickReturn';
+import { useQuickReturn, QuickReturnBlock, QuickReturnRefreshControl } from '../../components/QuickReturn';
 import { usePullRefresh } from '../../utils/use-pull-refresh';
 import { initialTalkView, type TalkView } from '../../utils/talk-views';
 import { unreadLabel, groupsUnreadTotal, yourGroupsPaneState, rowTime } from '../../utils/your-groups';
@@ -1331,13 +1331,12 @@ export default function ChatsScreen() {
                     contentContainerStyle={[styles.list, { paddingTop: styles.list.paddingTop + qr.listInset }]}
                     showsVerticalScrollIndicator={false}
                     refreshControl={
-                        <RefreshControl
+                        <QuickReturnRefreshControl
+                            qr={qr}
                             refreshing={chatsPull.refreshing}
                             onRefresh={chatsPull.onRefresh}
                             tintColor={colors.brand.primary}
                             colors={[colors.brand.primary]}
-                            // Below the controls, not behind them (as the Market's).
-                            progressViewOffset={qr.listInset}
                         />
                     }
                     ListEmptyComponent={listEmpty}

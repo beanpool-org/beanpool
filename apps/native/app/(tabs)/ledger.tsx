@@ -31,6 +31,7 @@ import { MemberAvatar } from '../../components/MemberAvatar';
 import { CommonsInfoModal } from '../../components/CommonsInfoModal';
 import { CreditSheet } from '../../components/CreditSheet';
 import { HowBeansSheet } from '../../components/HowBeansSheet';
+import { SheetBackdrop } from '../../components/SheetBackdrop';
 import { TrustBadge, TrustLevel } from '../../components/TrustBadge';
 import { CreditBar } from '../../components/CreditBar';
 import { CreditBarUnread } from '../../components/CreditBarUnread';
@@ -1467,13 +1468,10 @@ export default function LedgerScreen() {
                     animationType="fade"
                     onRequestClose={() => setShowBudgetModal(false)}
                 >
-                    <Pressable
-                        style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center', alignItems: 'center', padding: 16 }}
-                        onPress={() => setShowBudgetModal(false)}
-                    >
-                        <Pressable
+                    <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center', alignItems: 'center', padding: 16 }}>
+                        <SheetBackdrop onPress={() => setShowBudgetModal(false)} />
+                        <View
                             style={{ width: '100%', maxWidth: 440, maxHeight: '85%', backgroundColor: colors.surface.card, borderRadius: 16, padding: 16, borderWidth: 1, borderColor: colors.border.default }}
-                            onPress={() => {}}
                         >
                             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
                                 <Text style={{ fontSize: 16, fontWeight: '800', color: colors.text.heading }}>
@@ -1544,8 +1542,8 @@ export default function LedgerScreen() {
                                     )}
                                 </View>
                             </ScrollView>
-                        </Pressable>
-                    </Pressable>
+                        </View>
+                    </View>
                 </Modal>
             )}
         </View>

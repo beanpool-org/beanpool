@@ -305,7 +305,7 @@ export default function TreasuryPostScreen() {
 
                     {/* Price: on Each, the price for one */}
                     <View style={styles.field}>
-                        <Text style={styles.label}>{eachChosen ? upperCase(perItemLines.priceForOne()) : t('PRICE (🫘 BEANS)')}</Text>
+                        <Text style={styles.label}>{eachChosen ? upperCase(perItemLines.priceForOne()) : t('PRICE (BEANS)')}</Text>
                         <View style={styles.priceRow}>
                             <TextInput
                                 ref={priceInputRef}

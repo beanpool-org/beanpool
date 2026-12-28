@@ -252,7 +252,7 @@ export function isLocalGuide(badges: unknown): boolean {
  * It is a gift of the member's own Beans under today's rules: the node pays nothing, ever.
  */
 export const KNOWLEDGE_THANK = Object.freeze({
-    button: word('🫘 Thank {name}'),
+    button: word('Thank {name}'),
     note: word('Thanks for "{title}"'),
 });
 

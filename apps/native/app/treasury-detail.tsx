@@ -20,7 +20,7 @@ import {
     seasonBanner, LEDGER_PERIODS, ledgerSince, ledgerLineLabels, signedBeans, plSummaryText, type LedgerPeriod
 } from '../utils/enterprise-season';
 import { approvedApplicantText } from '../utils/keeper-governance';
-import { deadlineDaysRemaining, formatDate, formatHundredths, formatNumber, groupKindLine, inCapitalsOf, isHundredths, keeperWords, t, tn, isSampleId, parseHundredths, amountRefusalWords, isAmbiguousAmount, enterpriseSendOffered, enterpriseRowName } from '@beanpool/core';
+import { beansAmount, deadlineDaysRemaining, formatDate, formatHundredths, formatNumber, groupKindLine, inCapitalsOf, isHundredths, keeperWords, t, tn, isSampleId, parseHundredths, amountRefusalWords, isAmbiguousAmount, enterpriseSendOffered, enterpriseRowName } from '@beanpool/core';
 import { beansAfterFigure, beansMoving } from '../utils/beans-words';
 import { handOverSend } from '../utils/send-handoff';
 import { loadIdentity } from '../utils/identity';
@@ -582,8 +582,8 @@ export default function TreasuryDetailScreen() {
         try {
             await requestToJoinEnterprise(treasuryKey, amt);
             Alert.alert(t('Request Submitted 🌱'), project
-                ? t('Your request to join as a collaborator with {amount} 🫘 backing has been submitted for review.', { amount: formatHundredths(amt) })
-                : t('Your request to join as a keeper with {amount} 🫘 backing has been submitted for review.', { amount: formatHundredths(amt) }));
+                ? t('Your request to join as a collaborator with {amount} backing has been submitted for review.', { amount: beansAmount(amt) })
+                : t('Your request to join as a keeper with {amount} backing has been submitted for review.', { amount: beansAmount(amt) }));
             load();
         } catch (e: any) {
             Alert.alert(t('Request Failed'), e.message ? signedRequestWords(e.message) : (project ? t('Could not submit collaborator request.') : t('Could not submit keeper request.')));
@@ -636,7 +636,7 @@ export default function TreasuryDetailScreen() {
         const readBefore = pledgeHold.seenNow();
         const pressedAt = Date.now();
         const pledged = () => {
-            Alert.alert(t('Pledge Successful! 🌱'), t('Thank you for pledging {amount} 🫘 to {name}.', { amount: formatHundredths(amt), name }));
+            Alert.alert(t('Pledge Successful! 🌱'), t('Thank you for pledging {amount} to {name}.', { amount: beansAmount(amt), name }));
             setPledgeAmount('');
             setPledgeMemo('');
             load();
@@ -829,11 +829,11 @@ export default function TreasuryDetailScreen() {
                                         <View>
                                             <Text style={[styles.currentAmt, isFunded && { color: colors.brand.primary }]}>
                                                 <Sentence
-                                                    text={t('{amount} 🫘 {raised}', { amount: formatHundredths(current) })}
+                                                    text={t('{amount} {raised}', { amount: beansAmount(current) })}
                                                     parts={{ raised: <Text style={styles.progressLabel}>{t('raised', undefined, 'pledges towards a goal')}</Text> }}
                                                 />
                                             </Text>
-                                            <Text style={styles.goalAmt}>{t('Goal: {amount} 🫘', { amount: formatHundredths(goal) })}</Text>
+                                            <Text style={styles.goalAmt}>{t('Goal: {amount}', { amount: beansAmount(goal) })}</Text>
                                         </View>
                                         {daysRemaining && (
                                             <Text style={[styles.deadlineBadge, daysRemaining.expired && styles.deadlineExpired]}>
@@ -878,7 +878,7 @@ export default function TreasuryDetailScreen() {
                                             <TextInput
                                                 accessibilityLabel={t('Pledge amount')}
                                                 style={styles.pledgeAmountInput}
-                                                placeholder={t('Amount (🫘)')}
+                                                placeholder={t('Amount (Beans)')}
                                                 placeholderTextColor={colors.text.muted}
                                                 keyboardType="numeric"
                                                 value={pledgeAmount}
@@ -970,8 +970,8 @@ export default function TreasuryDetailScreen() {
                                             ? approvedApplicantText(myPendingRequest.pendingChange.appliesAt, undefined, kw)
                                             : project
                                                 // The pledge is whole hundredths (the node keeps the key pledgedBacking: a listed deviation of M1).
-                                                ? t('You asked to join this project with {amount} 🫘 of backing standing. Awaiting review by the leader.', { amount: formatHundredths(myPendingRequest.pledgedBacking) })
-                                                : t('You asked to join this enterprise with {amount} 🫘 of backing standing. Awaiting review by the lead keeper.', { amount: formatHundredths(myPendingRequest.pledgedBacking) })}
+                                                ? t('You asked to join this project with {amount} of backing standing. Awaiting review by the leader.', { amount: beansAmount(myPendingRequest.pledgedBacking) })
+                                                : t('You asked to join this enterprise with {amount} of backing standing. Awaiting review by the lead keeper.', { amount: beansAmount(myPendingRequest.pledgedBacking) })}
                                     </Text>
                                 </View>
                             ) : (
@@ -1007,7 +1007,7 @@ export default function TreasuryDetailScreen() {
                                                 : t('Back this enterprise with your standing: 0 to {n}', { n: formatHundredths(availableToBack) })}
                                         />
                                         <Text style={styles.joinAvailableText}>
-                                            {t('/ {n} 🫘 available', { n: formatHundredths(availableToBack) })}
+                                            {t('/ {n} available', { n: beansAmount(availableToBack) })}
                                         </Text>
                                     </View>
                                     <Text style={{ fontSize: 11, color: colors.text.muted, marginBottom: 12 }}>
@@ -1073,8 +1073,8 @@ export default function TreasuryDetailScreen() {
                                     >
                                         <Text style={{ fontSize: 11, color: colors.feedback.warning.fg, fontWeight: '700', lineHeight: 16 }}>
                                             {project
-                                                ? t('⚠️ OPERATOR EATS LAST: This project is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.', { amount: formatHundredths(balance) })
-                                                : t('⚠️ OPERATOR EATS LAST: This enterprise is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.', { amount: formatHundredths(balance) })}
+                                                ? t('⚠️ OPERATOR EATS LAST: This project is currently in deficit ({amount}). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.', { amount: beansAmount(balance) })
+                                                : t('⚠️ OPERATOR EATS LAST: This enterprise is currently in deficit ({amount}). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.', { amount: beansAmount(balance) })}
                                         </Text>
                                     </View>
                                 )}
@@ -1104,7 +1104,7 @@ export default function TreasuryDetailScreen() {
                                     <Text style={styles.plTitle}>{inCapitalsOf(project ? t('Backed by its collaborators') : t('Backed by its keepers'))}</Text>
                                     {keeperList.filter((k: any) => isHundredths(k.backing_c) && k.backing_c > 0).map((k: any) => (
                                         <Text key={k.publicKey} style={[styles.ledgerWith, { marginTop: 6 }]}>
-                                            {t('{name} · {amount} 🫘', { name: k.callsign, amount: formatHundredths(k.backing_c) }, "a keeper's backing")}
+                                            {t('{name} · {amount}', { name: k.callsign, amount: beansAmount(k.backing_c) }, "a keeper's backing")}
                                         </Text>
                                     ))}
                                 </View>
@@ -1211,7 +1211,7 @@ export default function TreasuryDetailScreen() {
                                                         </Text>
                                                         <View style={styles.ledgerLine}>
                                                             <Text style={styles.ledgerWhen} numberOfLines={1}>{when}</Text>
-                                                            <Text style={styles.ledgerRunning} numberOfLines={1}>{t('Balance {amount} 🫘', { amount: formatHundredths(entry.runningBalance) })}</Text>
+                                                            <Text style={styles.ledgerRunning} numberOfLines={1}>{t('Balance {amount}', { amount: beansAmount(entry.runningBalance) })}</Text>
                                                         </View>
                                                     </View>
                                                 );

@@ -587,7 +587,7 @@ function RootLayoutNav() {
                                                 .catch(() => {});
 
                                             if (redeemRes?.alreadyMember) {
-                                                Alert.alert(t("You're already in! 🫘"), t('Switched active node to {address}. You are already a registered member!', { address: targetOrigin }));
+                                                Alert.alert(t("You're already in!"), t('Switched active node to {address}. You are already a registered member!', { address: targetOrigin }));
                                             } else {
                                                 Alert.alert(t('Success'), t('Node switched and invite redeemed successfully!'));
                                             }
@@ -686,7 +686,7 @@ function RootLayoutNav() {
                                         redeemInvite(parsedCode, identity?.callsign || 'Unknown', identity)
                                             .then(async (redeemRes: any) => {
                                                 if (redeemRes?.alreadyMember) {
-                                                    Alert.alert(t("You're already in! 🫘"), t('Your connection is active and registered.'));
+                                                    Alert.alert(t("You're already in!"), t('Your connection is active and registered.'));
                                                 } else {
                                                     Alert.alert(t('Success'), t('Invite redeemed! Your connection is registered.'));
                                                 }
@@ -733,7 +733,7 @@ function RootLayoutNav() {
                         const isMember = !!(data && data.isMember);
                         if (isMember) {
                             console.log('[DeepLink] User is already an active member of current node.');
-                            Alert.alert(t("You're already in! 🫘"), t('You are already an active, registered member of this community.'));
+                            Alert.alert(t("You're already in!"), t('You are already an active, registered member of this community.'));
                             return;
                         }
                         showUnregisteredMemberDialog();
@@ -743,7 +743,7 @@ function RootLayoutNav() {
                         if (!isComponentMounted.current) return;
                         // Active node already saved & connected locally - show already in toast
                         console.log('[DeepLink] Active node locally connected.');
-                        Alert.alert(t("You're already in! 🫘"), t('You are already connected to this community.'));
+                        Alert.alert(t("You're already in!"), t('You are already connected to this community.'));
                     });
             }
         });

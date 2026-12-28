@@ -36,7 +36,7 @@ import { actualWorkedLabel, estimatedLabel, requestQuantityWords } from '../lib/
 import { StandingPanel, StandingTakeUp, type StandingChoice, type StandingLowerStep } from '../components/StandingDeal';
 import { LocalCommunityAction, LocalCommunityLine } from '../components/LocalCommunityMark';
 import { MarketCircleLine } from '../components/MarketCircleLine';
-import {
+import { beansAmount,
     LOCAL_COMMUNITY_EMOJI, LOCAL_COMMUNITY_LINES, placeShownRoughly, PLACE_WORDS, formatDate, formatNumber, t, tn, word, type WordKey,
     amountRefusalWords, ANY_DECIMALS, isAmbiguousAmount, parseAmount, dealQuantityUnit,
     dealsNeedingMe, dealMoves, listingDeals, listingDealLines, listingChips, listingChipWords, releaseLine, standingRoomOf, type DealMoves,
@@ -3012,7 +3012,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                 <span aria-hidden="true">🔗 </span>{commissionLink.name}
                                             </span>
                                             <span className="text-xs text-nature-700 dark:text-nature-400 tabular-nums">
-                                                {t('{n} 🫘 available', { n: commissionLink.allowance })}
+                                                {t('{n} available', { n: beansAmount(commissionLink.allowance) })}
                                             </span>
                                         </div>
                                         {/* THE SENTENCE, not a signed number. `redeemable` is the part of the
@@ -3042,11 +3042,11 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                             sentence adds nothing the words do not. */}
                                         {!isHundredths(commissionNeeded) ? null : commissionNeeded > commissionLink.allowance ? (
                                             <p className="text-[13px] leading-snug text-amber-700 dark:text-amber-400 font-medium">
-                                                <span aria-hidden="true">⚠️ </span>{t('This listing needs {needed} 🫘 with the fee, which is more than the {allowance} available. An operator can raise the ceiling in Settings.', { needed: formatHundredths(commissionNeeded), allowance: formatHundredths(commissionLink.allowance) })}
+                                                <span aria-hidden="true">⚠️ </span>{t('This listing needs {needed} with the fee, which is more than the {allowance} available. An operator can raise the ceiling in Settings.', { needed: beansAmount(commissionNeeded), allowance: beansAmount(commissionLink.allowance) })}
                                             </p>
                                         ) : commissionNeeded > commissionLink.commonsBalance ? (
                                             <p className="text-[13px] leading-snug text-amber-700 dark:text-amber-400 font-medium">
-                                                <span aria-hidden="true">⚠️ </span>{t('The Commons pot holds {pot} 🫘, less than the {needed} this needs. The pot fills from fees and demurrage.', { pot: formatHundredths(commissionLink.commonsBalance), needed: formatHundredths(commissionNeeded) })}
+                                                <span aria-hidden="true">⚠️ </span>{t('The Commons pot holds {pot}, less than the {needed} this needs. The pot fills from fees and demurrage.', { pot: beansAmount(commissionLink.commonsBalance), needed: beansAmount(commissionNeeded) })}
                                             </p>
                                         ) : (
                                             <button
@@ -3075,7 +3075,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                         // says: the confirmation should agree with what was pressed.
                                                         setCommissionResult(
                                                             r.status === 'settled'
-                                                                ? t('Commissioned. {amount} 🫘 to {community}, {drawn} of it drawn from the Commons.', { amount: formatHundredths(r.amount_c), community, drawn: formatHundredths(r.drawnFromCommons) })
+                                                                ? t('Commissioned. {amount} to {community}, {drawn} of it drawn from the Commons.', { amount: beansAmount(r.amount_c), community, drawn: beansAmount(r.drawnFromCommons) })
                                                                 : r.status === 'pending'
                                                                     ? t('Sent — still completing. It will finish on its own, or the beans come back.')
                                                                     : t('That did not go through, and nothing was spent.')
@@ -3095,7 +3095,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                             >
                                                 {commissioning
                                                     ? t('Commissioning…')
-                                                    : t('Commission for the community — {n} 🫘', { n: formatHundredths(commissionNeeded) })}
+                                                    : t('Commission for the community — {n}', { n: beansAmount(commissionNeeded) })}
                                             </button>
                                         )}
                                         {/* aria-live alongside role="status", which already implies polite — so

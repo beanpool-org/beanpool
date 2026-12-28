@@ -211,7 +211,7 @@ export function sinceLine(since: unknown): string | null {
 
 /** The money in one line (round 3 §0 row 9): its balance and its credit line, both whole hundredths of a Bean. */
 export function moneyLine(balance_c: number, creditLine_c: number): string {
-    return t('{balance} 🫘 · credit line {credit} 🫘', { balance: formatHundredths(balance_c), credit: formatHundredths(creditLine_c) });
+    return t('{balance} · credit line {credit}', { balance: beansAmount(balance_c), credit: beansAmount(creditLine_c) });
 }
 
 /**

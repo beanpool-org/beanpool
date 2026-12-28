@@ -10,7 +10,7 @@
  * Pure: no React Native imports, so it runs under the node test runner.
  */
 
-import { enterpriseLineFacts, enterpriseRowName, formatDate, formatHundredths, isHundredths, keeperWords, t, tn, windingUpLine, word, type EnterpriseLedgerLine, type WordKey } from '@beanpool/core';
+import { beansAmount, enterpriseLineFacts, enterpriseRowName, formatDate, formatHundredths, isHundredths, keeperWords, t, tn, windingUpLine, word, type EnterpriseLedgerLine, type WordKey } from '@beanpool/core';
 import { beansAfterFigure, beansMoving } from './beans-words';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -214,8 +214,8 @@ export function windUpDeficitText(detail: any): string | null {
     if (balance >= 0) return null;
     // formatHundredths writes the deficit with its true minus ("−9.82").
     return isProject(detail)
-        ? t('Cannot wind up a project in deficit ({amount} 🫘). Debt must be resolved or written off first.', { amount: formatHundredths(balance) })
-        : t('Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.', { amount: formatHundredths(balance) });
+        ? t('Cannot wind up a project in deficit ({amount}). Debt must be resolved or written off first.', { amount: beansAmount(balance) })
+        : t('Cannot wind up an enterprise in deficit ({amount}). Debt must be resolved or written off first.', { amount: beansAmount(balance) });
 }
 
 export function cancelWindUpConfirmText(name: string, lifecycle?: string | null): string {
@@ -310,6 +310,6 @@ export function plSummaryText(summary: { totalIncome?: number; totalSpend?: numb
         wentOut: signedTotal(spend, '−'),
         net: signedTotal(net, net < 0 ? '−' : '+'),
         netIsPositive: net >= 0,
-        feeNote: fees > 0 ? t('Came in is before fees: {amount} 🫘 in fees came off it.', { amount: formatHundredths(fees) }) : null,
+        feeNote: fees > 0 ? t('Came in is before fees: {amount} in fees came off it.', { amount: beansAmount(fees) }) : null,
     };
 }

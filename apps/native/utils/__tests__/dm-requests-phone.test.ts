@@ -110,8 +110,8 @@ vi.mock('../db', () => ({
 }));
 
 vi.mock('../../components/ReportMessageSheet', () => ({
-    ReportMessageSheet: ({ onSubmit }: any) => createElement('button', {
-        'data-testid': 'report-sheet-submit', onClick: () => { onSubmit('Harassment').catch(() => {}); },
+    ReportMessageSheet: ({ onSubmit, blocksName }: any) => createElement('button', {
+        'data-testid': 'report-sheet-submit', 'data-blocks-name': blocksName, onClick: () => { onSubmit('Harassment').catch(() => {}); },
     }, 'Submit'),
 }));
 
@@ -314,6 +314,8 @@ describe('MessageRequestsPane on phone', () => {
     it('Report: reports the line it shows with its words, blocks its sender, files no second report, and the card drops on OK', async () => {
         const onChanged = vi.fn();
         await reportFrom(onChanged);
+        // The sheet is given the sender's name, for what the moderators see of the block.
+        expect((await screen.findByTestId('report-sheet-submit')).getAttribute('data-blocks-name')).toBeTruthy();
         fireEvent.click(await screen.findByTestId('report-sheet-submit'));
         await waitFor(() => expect(alerts.said.length).toBe(1));
         expect(dbMocks.reportDmLine).toHaveBeenCalledWith('conv-req-1', 'line-1', 'Buy my crypto', 'Harassment');

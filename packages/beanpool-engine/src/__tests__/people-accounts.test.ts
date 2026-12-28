@@ -6,6 +6,7 @@
 import { describe, it, expect } from 'vitest';
 import Database from 'better-sqlite3';
 import { isPersonAccount, personAccountSql, SYSTEM_ACCOUNT_KEY } from '@beanpool/core';
+import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -147,14 +148,29 @@ const NOT_PEOPLE_READS: Array<[string, string, string]> = [
 const SOURCE_DIRS = ['apps/server/src', 'apps/native/app', 'apps/native/utils', 'apps/native/components', 'apps/pwa/src', 'apps/manager/src', 'packages'];
 const isTestFile = (rel: string) => /(^|\/)(test-[^/]*|[^/]*\.test\.[^/]*)$/.test(rel) || rel.includes('/__tests__/') || rel.includes('/e2e/');
 
-function sourceFiles(dir: string, out: string[] = []): string[] {
+const skipped = (name: string) => name === 'node_modules' || name === 'dist' || name === 'generated' || name.startsWith('.');
+
+function sourceFilesOnDisk(dir: string, out: string[] = []): string[] {
     for (const e of readdirSync(dir, { withFileTypes: true })) {
-        if (e.name === 'node_modules' || e.name === 'dist' || e.name === 'generated' || e.name.startsWith('.')) continue;
+        if (skipped(e.name)) continue;
         const p = path.join(dir, e.name);
-        if (e.isDirectory()) sourceFiles(p, out);
+        if (e.isDirectory()) sourceFilesOnDisk(p, out);
         else if (/\.(ts|tsx|mjs|js)$/.test(e.name)) out.push(p);
     }
     return out;
+}
+
+/**
+ * The source files git tracks under `dir` (a folder of ROOT): never one another test is writing there while this runs. A
+ * tree PEOPLE_RULE_ROOT names is an archive, not a checkout, and is read off the disk.
+ */
+function sourceFiles(dir: string): string[] {
+    if (process.env.PEOPLE_RULE_ROOT) return sourceFilesOnDisk(path.join(ROOT, dir));
+    return execFileSync('git', ['ls-files', '-z', '--', dir], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+        .split('\0')
+        .filter((f) => /\.(ts|tsx|mjs|js)$/.test(f) && !f.slice(dir.length + 1).split('/').some(skipped))
+        .map((f) => path.join(ROOT, f))
+        .filter((f) => existsSync(f));
 }
 
 describe('no source file holds a copy of the old rule', () => {
@@ -162,7 +178,7 @@ describe('no source file holds a copy of the old rule', () => {
         const found: string[] = [];
         for (const dir of SOURCE_DIRS) {
             if (!existsSync(path.join(ROOT, dir))) continue;
-            for (const file of sourceFiles(path.join(ROOT, dir))) {
+            for (const file of sourceFiles(dir)) {
                 const rel = path.relative(ROOT, file).split(path.sep).join('/');
                 if (isTestFile(rel) || rel === 'packages/beanpool-core/src/people-accounts.ts') continue;
                 readFileSync(file, 'utf8').split('\n').forEach((line, i) => {

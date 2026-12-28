@@ -188,6 +188,7 @@ describe('the chat (OutsideChatThread)', () => {
         const dialog = screen.getByRole('dialog');
         expect(within(dialog).getByRole('heading').textContent).toMatch(/^Block .*Sol.*\?$/);
         expect(dialog.textContent).toContain("They won't be told. Nothing more from them will reach you.");
+        expect(dialog.textContent).toContain('Your moderators see how many members have blocked Sol, not who.');
         fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
         expect(screen.queryByRole('dialog')).toBeNull();
         expect(here.blocked.size).toBe(0);
@@ -352,6 +353,7 @@ describe('changes to lines (X6)', () => {
         const card = await screen.findByRole('dialog');
         expect(card.textContent).toContain('Report this message');
         expect(card.textContent).toContain('Reporting a request blocks its sender too.');
+        expect(card.textContent).toContain('Your moderators see how many members have blocked Sol, not who.');
         fireEvent.click(screen.getByRole('button', { name: 'Spam or scam' }));
         fireEvent.click(screen.getByRole('button', { name: 'Submit report' }));
         expect(await screen.findByTestId('report-sent')).toBeTruthy();

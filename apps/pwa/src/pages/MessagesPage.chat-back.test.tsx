@@ -306,6 +306,10 @@ describe("Back closes a chat to the list, and the words typed wait in its box", 
 });
 
 describe('days and times in a chat', () => {
+    // A pill says the year of a line from another year, and these lines are September 2026's: the day is read in that year.
+    beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date(2026, 8, 30, 12)); });
+    afterEach(() => { vi.useRealTimers(); });
+
     const at = (day: number, hour: number) => new Date(2026, 8, day, hour, 5).toISOString();
     const line = (id: string, timestamp: string, more: Partial<ApiMessage> = {}): ApiMessage => ({
         id, conversationId: 'dm-kofi', authorPubkey: KOFI, ciphertext: `line ${id}`, nonce: '00000', type: 'text', timestamp, ...more,

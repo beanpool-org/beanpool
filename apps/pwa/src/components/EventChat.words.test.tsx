@@ -49,7 +49,7 @@ beforeEach(() => {
     resetGroupChatLockStoreForTest();
     vi.mocked(api.getEventChat).mockReset();
 });
-afterEach(() => { cleanup(); backToEnglish(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+afterEach(() => { cleanup(); backToEnglish(); vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 describe('an event chat in the pseudo-locale', () => {
     it("the host's chat: the note, the messages and their times, Remove and its question, the no-photos line", async () => {
@@ -102,6 +102,9 @@ describe('an event chat in the pseudo-locale', () => {
 
 describe('an event chat in English', () => {
     it('in English nothing is bracketed, and the words are as they were; the day is the pill, the time reads "9:05"', async () => {
+        // The lines are 28 Sep 2030's, and a pill says the year of a line from another year: the day is read in that year.
+        vi.useFakeTimers({ toFake: ['Date'] });
+        vi.setSystemTime(new Date(2030, 8, 30, 12));
         vi.mocked(api.getEventChat).mockResolvedValue(view());
         render(<EventChat postId="ev-1" identity={identity} refreshMs={0} onBack={vi.fn()} onOpenEvent={vi.fn()} />);
         expect(await screen.findByText('Bringing a thermos')).toBeInTheDocument();

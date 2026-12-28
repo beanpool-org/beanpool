@@ -639,6 +639,37 @@ describe.each([['Android', 'android', false], ['Android 8', 'android', true], ['
     }, 30_000);
 });
 
+/**
+ * Saving an edit (walk of 1.4.12, C: an iPhone's thread jumped to the newest line after it). The member is reading older
+ * lines: opening Edit, typing the new words and saving them leave the thread where it is, on both phones.
+ */
+describe.each([['Android', 'android'], ['an iPhone', 'ios']] as const)('saving an edit on %s, the thread scrolled up', (_phone, os) => {
+    it.each([['a one-to-one chat', openDm, 'db.editMessage'], ['a group chat', openGroup, 'db.editThreadMessage']] as const)('%s: the thread stays where it is', async (_name, openChat, saved) => {
+        phone.os = os;
+        await openChat();
+        const answer = net.answer!;
+        net.answer = (name, args) => {
+            if (name === 'editMessage' || name === 'editThreadMessage') return Promise.resolve(undefined);
+            if (name === 'whileChatInPlace') return (args[1] as () => Promise<unknown>)();
+            return answer(name, args);
+        };
+        net.calls.length = 0;
+        setKeyboard(true);
+        await wait(SETTLED_MS);
+        scrolled.length = 0;
+        await pick('Yes it is', 'edit');
+        await wait(SHEET_GONE_MS + SETTLED_MS);
+        // An iPhone says the keyboard is coming again, at the height it has, as the first letter is typed and the box emptied.
+        const again = () => { if (os === 'ios') act(() => { keyboard.heard!.onStart({ height: 280 }); keyboard.heard!.onEnd({ height: 280 }); }); };
+        again();
+        await send('Yes it is, both of them');
+        again();
+        await wait(SETTLED_MS);
+        expect(net.calls, 'the edit was saved').toContain(saved);
+        expect(scrolled).toEqual([]);
+    }, 30_000);
+});
+
 /** Opens a menu on the hook alone: it opens once the keyboard has gone, or has had its time to. */
 async function openMenu(open: () => Promise<void>) {
     let opened = false;

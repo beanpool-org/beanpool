@@ -820,6 +820,14 @@ describe("a member's copy on the global community, on the listing's page (slice 
 describe("the listing's own page: the person on it opens their profile", () => {
     beforeEach(() => { look.theme = 'light'; });
 
+    // A request opened before the person's card arrives: the row says plain words, and their profile is given no name.
+    it('a request from someone this phone holds no name for: the row says plain words, and the profile is given none of them', async () => {
+        node.mine = [deal({ status: 'requested', buyerPublicKey: 'kofi-key', buyerCallsign: null, sellerPublicKey: ME.publicKey, sellerCallsign: ME.callsign })];
+        await open(listing({ author_pubkey: ME.publicKey, author_callsign: ME.callsign, repeatable: 0 }));
+        await press(host, '🤝 A member or an enterprise');
+        expect(nav.to).toContainEqual({ pathname: '/public-profile', params: { publicKey: 'kofi-key', callsign: '' } });
+    });
+
     it('"Posted by" is a button, and a tap on it opens the poster\'s profile', async () => {
         await open(listing({ repeatable: 0 }));
         await press(host, 'POSTED BY');
@@ -1212,3 +1220,35 @@ describe('Approve and hold in trust on a small phone (320 dp × 1.3), laid out b
         expect(layout.width(approve)).toBeGreaterThan(layout.width(deny));
     });
 });
+
+// A free Offer priced for each one can be taken up for an enterprise too: nobody was paid, so nothing says Beans were.
+describe('an Offer taken up for an enterprise says what moved', () => {
+    it.each([
+        { price_c: 0, title: 'Done', said: 'This one is free. No Beans move.' },
+        { price_c: 1000, title: 'Payment Released ✅', said: 'The beans have been paid to the member.' },
+    ])('at $price_c', async ({ price_c, title, said }) => {
+        store.map.set('beanpool_node_profiles', JSON.stringify({ [NODE]: {
+            profile: 'local', features: { beans: true, escrow: true, enterprises: true, enterpriseTakeUp: true, showcase: false }, checkedAt: new Date().toISOString(),
+        } }));
+        node.keeperOf = [ENT];
+        const post = listing({ price_c, price_type: 'each', unitsLeft: 5, units_left: 5 });
+        const base = answers(post);
+        await open(post);
+        net.answer = (name, args) => (name === 'getEnterpriseStatuses' ? Promise.resolve([{ publicKey: ENT, name: 'Farm Co-op' }])
+            : name === 'treasuryTakeUp' ? Promise.resolve({ success: true, released: true }) : base(name, args));
+        act(() => root.unmount());
+        root = createRoot(host);
+        params.now = { id: String(post.id) };
+        await act(async () => { root.render(createElement(LanguageProvider as any, { deviceTags: ['en-US'], initial: 'en' }, createElement(PostDetailScreen)) as any); });
+        await settle();
+        const tap = async (testid: string) => {
+            await act(async () => { (host.querySelector(`[data-testid="${testid}"]`) as HTMLElement).click(); });
+            await settle(4);
+        };
+        await tap(`take-up-${ENT}`);
+        await tap('take-up-confirm');
+        expect(net.calls).toContain('db.treasuryTakeUp');
+        expect(alerts.said).toEqual([title, said]);
+    });
+});
+

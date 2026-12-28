@@ -76,6 +76,8 @@ export interface CreditStandingAnswer {
     liveOffers?: number;
     /** An admin froze the whole line (the manager's Freeze). */
     creditFrozen?: boolean;
+    /** An admin froze the confirmed member's part of it (a known-floor exception). The node refuses a vouch then too. */
+    knownFrozen?: boolean;
     vouchedBy?: readonly VouchRow[] | null;
     /**
      * Credit someone gave them and whether it is open (the node's balance answer since #3424: one Offer shared, ever, opens

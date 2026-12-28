@@ -11,7 +11,7 @@ import { resolveAvatarUrl } from '../lib/avatar';
 import { MemberAvatar } from '../components/MemberAvatar';
 import { ChannelChips } from '../components/ChannelChips';
 import { ArchetypeQuizModal } from '../components/ArchetypeQuizModal';
-import { parseArchetype, calculateSynergy, ARCHETYPES, formatDate, formatNumber, t, tn, vouchFor, raiseVouchFor, vouchMaxFor, type QuizResult, formatHundredths } from '@beanpool/core';
+import { parseArchetype, calculateSynergy, ARCHETYPES, formatDate, formatNumber, t, tn, vouchFor, raiseVouchFor, vouchMaxFor, vouchPresets, type QuizResult, formatHundredths } from '@beanpool/core';
 import { VouchPresetChoice } from '../components/VouchPresetChoice';
 import { ListPhoto } from '../components/ListPhoto';
 import { buildSynergyCollabMessage, buildSynergyNudgeMessage, setChatPrefill } from '../lib/archetypes';
@@ -65,7 +65,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
     const beansMarked = marked(beansMode);
     // Who invited them, and whom they brought in (I3), from the trust profile the server tailors to this reader. Beans-gated as
     // the phone's trust panel is (its inviter line sits there): where Beans are off, neither app draws it.
-    const [invite, setInvite] = useState<{ vouchedInBy: any; broughtIn?: number; voucherButton?: unknown; badges?: unknown; for: string } | null>(null);
+    const [invite, setInvite] = useState<{ vouchedInBy: any; broughtIn?: number; voucherButton?: unknown; badges?: unknown; callsign?: string; for: string } | null>(null);
     const [profile, setProfile] = useState<MemberProfile | null>(null);
     const [viewerProfile, setViewerProfile] = useState<MemberProfile | null>(null);
     const [showQuizModal, setShowQuizModal] = useState(false);
@@ -261,7 +261,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
         setInvite(null);
         if (beansMode !== 'live') return;
         getTrustProfile(pubkey)
-            .then((tp: any) => { if (!cancelled && tp) setInvite({ vouchedInBy: tp.vouchedInBy ?? null, broughtIn: tp.broughtIn, voucherButton: tp.voucherButton, badges: tp.badges, for: pubkey }); })
+            .then((tp: any) => { if (!cancelled && tp) setInvite({ vouchedInBy: tp.vouchedInBy ?? null, broughtIn: tp.broughtIn, voucherButton: tp.voucherButton, badges: tp.badges, callsign: tp.callsign, for: pubkey }); })
             .catch(() => null);
         return () => { cancelled = true; };
     }, [pubkey, beansMode]);
@@ -283,6 +283,10 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
     // One voucher's vouches for one person: 100, or 500 for an owner (core vouchMaxFor; the node's noLimit, Marty 9 Nov).
     const pairMax = vouchMaxFor(myVouching?.noLimit === true);
     const atMax = effectivePriorVouch >= pairMax;
+    // Whom the vouch words name: the profile's answer, else the trust answer for this same key. Where neither names them,
+    // each has a form without a name: never "@" and nothing (the phone's rule).
+    const vouchName: string | undefined = profile?.callsign || (invite?.for === pubkey ? invite?.callsign : undefined) || undefined;
+    const vouchWords = !vouchName ? t(vouchPresets.label) : isRaise ? raiseVouchFor(vouchName) : vouchFor(vouchName);
 
     const renderStars = (avg: number) => {
         const rounded = Math.round(avg || 0);
@@ -491,18 +495,19 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                     <div className="mx-4 mt-4 p-4 rounded-2xl bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 shadow-sm" data-testid="profile-vouch">
                         {!atMax && (
                             <>
-                                <h3 className="m-0 mb-1 text-base font-extrabold text-nature-950 dark:text-white">
-                                    {isRaise
-                                        ? raiseVouchFor(profile?.callsign || '')
-                                        : vouchFor(profile?.callsign || '')}
-                                </h3>
+                                {/* A first vouch with no name: the choices below say these words themselves. */}
+                                {(!!vouchName || isRaise) && (
+                                    <h3 className="m-0 mb-1 text-base font-extrabold text-nature-950 dark:text-white">{vouchWords}</h3>
+                                )}
                                 {isRaise && (
                                     <p className="m-0 mb-3 text-xs text-nature-600 dark:text-nature-300">
-                                        {t('You already vouched {prior} Beans for @{name}. You can raise it up to {max} Beans.', {
-                                            prior: formatHundredths(effectivePriorVouch),
-                                            name: profile?.callsign || '',
-                                            max: formatHundredths(pairMax),
-                                        })}
+                                        {vouchName
+                                            ? t('You already vouched {prior} Beans for @{name}. You can raise it up to {max} Beans.', {
+                                                prior: formatHundredths(effectivePriorVouch),
+                                                name: vouchName,
+                                                max: formatHundredths(pairMax),
+                                            })
+                                            : t('You vouched {amount}', { amount: formatHundredths(effectivePriorVouch) })}
                                     </p>
                                 )}
                                 <VouchPresetChoice
@@ -539,9 +544,11 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                         const res = await api.vouchForMember(pubkey, isRaise ? { raiseTo: profileVouchPreset } : { vouchAmount: profileVouchPreset });
                                         // The node's new total is what you have vouched now: the heading and the greyed presets follow it.
                                         if (typeof res?.total === 'number' && res.total > 0) setNodePriorVouch(res.total);
-                                        setVouchSuccess(isRaise
-                                            ? t('Raised vouch for @{name} to {total} Beans.', { name: profile?.callsign || '', total: formatHundredths(res?.total) })
-                                            : t('Vouched {amount} Beans for @{name}.', { name: profile?.callsign || '', amount: formatHundredths(profileVouchPreset) }));
+                                        setVouchSuccess(!vouchName
+                                            ? t('You vouched {amount}', { amount: formatHundredths(isRaise ? res?.total : profileVouchPreset) })
+                                            : isRaise
+                                                ? t('Raised vouch for @{name} to {total} Beans.', { name: vouchName, total: formatHundredths(res?.total) })
+                                                : t('Vouched {amount} Beans for @{name}.', { name: vouchName, amount: formatHundredths(profileVouchPreset) }));
                                         setProfileVouchPreset(null);
                                         void getMyVouching().then(setMyVouching).catch(() => {});
                                     } catch (err: any) {
@@ -561,7 +568,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                 className="w-full mt-3 min-h-[44px] py-2.5 px-4 rounded-xl text-sm font-bold bg-bp-commit-fill text-bp-commit-on border-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm transition-all"
                                 data-testid="profile-vouch-submit"
                             >
-                                {vouchBusy ? t('Saving...') : isRaise ? raiseVouchFor(profile?.callsign || '') : vouchFor(profile?.callsign || '')}
+                                {vouchBusy ? t('Saving...') : vouchWords}
                             </button>
                         )}
                     </div>

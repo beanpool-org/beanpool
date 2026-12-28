@@ -360,6 +360,7 @@ export function BillSheet({ bill, me, onDone, onRefused, onClose, onMessage, onO
                 {!!sheet.report && <Button label={sheet.report} testID="bill-report" disabled={busy} onPress={() => setReporting((r) => !r)} />}
                 <Button label={billLines.close()} testID="bill-close" disabled={busy} onPress={onClose} />
             </View>
+            {!!sheet.blockNote && <Text style={s.muted} testID="bill-block-note">{sheet.blockNote}</Text>}
             {!!sheet.report && reporting && (
                 <ReportReasonBox onCancel={() => setReporting(false)} onSubmit={async (reason) => {
                     try {

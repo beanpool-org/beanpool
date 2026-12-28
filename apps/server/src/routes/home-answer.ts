@@ -873,7 +873,10 @@ function needsCard(c: Ctx): HomeCards['needs'] | undefined {
     const unread = getListedUnreadCounts(me);
     const dms = getConversationsByMember(me)
         .filter(conv => conv.type === 'dm' && (unread[conv.id] ?? 0) > 0 && !chatHiddenFrom(conv, me))
-        .map(conv => ({ id: conv.id, unread: unread[conv.id], peer: clipName(conv.peerCallsign) || 'Someone' }));
+        .map(conv => {
+            const name = clipName(conv.peerCallsign);
+            return { id: conv.id, unread: unread[conv.id], name, peer: name || 'Someone' };
+        });
     if (dms.length) {
         const total = dms.reduce((n, d) => n + d.unread, 0);
         items.push({
@@ -881,6 +884,10 @@ function needsCard(c: Ctx): HomeCards['needs'] | undefined {
             label: dms.length === 1
                 ? (dms[0].unread === 1 ? `Unread message from ${dms[0].peer}` : `${dms[0].unread} unread messages from ${dms[0].peer}`)
                 : `${total} unread from ${dms.length} people`,
+            // The facts each app words this from in the member's language (core needs-you-words.ts): the unread lines, and,
+            // while it is one person, their name (left out when they have none).
+            lines: total,
+            ...(dms.length === 1 && dms[0].name ? { name: dms[0].name } : {}),
             target: dms.length === 1 ? { to: 'chat', conversationId: dms[0].id } : { to: 'unread-messages' },
         });
     }

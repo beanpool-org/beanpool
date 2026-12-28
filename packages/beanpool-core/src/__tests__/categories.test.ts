@@ -3,8 +3,9 @@
  * hand-kept lists held still resolves, and no file in the apps or packages declares a second list.
  */
 import { describe, expect, it } from 'vitest';
-import { readFileSync, readdirSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { MARKET_CATEGORIES, MARKET_CATEGORY_IDS, marketCategoryById } from '../categories.js';
 import { LEGACY_CATEGORY_ALIASES, PRICING_CATEGORIES, normalizeCategory } from '../pricing-catalog.js';
@@ -89,11 +90,16 @@ const SKIP_DIRS = new Set([
 const SKIP_PATHS = ['apps/server/static/settings.html', 'apps/server/static/settings.js'];
 const SKIP_FILES = /(\.test\.|\.spec\.|\/test-[^/]*$|\/check-[^/]*$|\/bench-[^/]*$)/;
 
-function sourceFiles(dir: string): string[] {
-    return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-        if (e.isDirectory()) return SKIP_DIRS.has(e.name) ? [] : sourceFiles(join(dir, e.name));
-        return /\.(tsx?|jsx?|mjs|html)$/.test(e.name) ? [join(dir, e.name)] : [];
-    });
+/**
+ * The source files git tracks under apps/ and packages/, as paths from the root. Never read off the disk: other tests make
+ * and remove files there while this one runs.
+ */
+function sourceFiles(): string[] {
+    return execFileSync('git', ['ls-files', '-z', '--', 'apps', 'packages'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+        .split('\0')
+        .filter((path) => /\.(tsx?|jsx?|mjs|html)$/.test(path)
+            && !path.split('/').slice(1, -1).some((dir) => SKIP_DIRS.has(dir))
+            && existsSync(join(ROOT, path)));
 }
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/&/g, '(?:&|&amp;)');
@@ -124,9 +130,7 @@ describe('no second list of category names or pictures', () => {
     });
 
     it('finds none in the apps or the packages', () => {
-        const files = ['apps', 'packages']
-            .flatMap((top) => sourceFiles(join(ROOT, top)))
-            .map((path) => relative(ROOT, path))
+        const files = sourceFiles()
             .filter((path) => path !== THE_LIST && !SKIP_PATHS.includes(path) && !SKIP_FILES.test(path));
         expect(files.length).toBeGreaterThan(500);
         const second = files

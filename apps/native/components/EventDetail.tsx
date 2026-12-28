@@ -696,7 +696,8 @@ export function EventDetail({ post, openMembership = false, onLocalCommunity = f
                                     id: post.id,
                                     // The cached row's photo paths are already resolved against the node.
                                     values: eventEditValues({ ...p, photos }),
-                                    audienceLabel: isGroupOnly && groupName ? t('🔒 Only {group} can see this.', { group: groupName }) : t('This community.'),
+                                    // A group whose name this phone doesn't have yet is still a group's: never "This community."
+                                    audienceLabel: isGroupOnly ? t('🔒 Only {group} can see this.', { group: groupName || t('the group') }) : t('This community.'),
                                 })}
                                 style={styles.editBtn}
                                 accessibilityRole="button"

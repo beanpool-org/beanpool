@@ -1245,7 +1245,7 @@ describe('nothing is asked, opened or lost after the member has left the listing
     };
     const NEED = { postType: 'need', postTitle: 'Borrow a ladder', postDescription: 'For the gutters', postCategory: 'tools', postPhotos: [], postCredits: '5' };
     const keepNeed = () => store.map.set('beanpool_need_aside', JSON.stringify({ anchorUrl: NODE, form: NEED, focus: null, seed: null }));
-    const OFFER = { anchorUrl: NODE, postType: 'offer', postTitle: 'Mower', postDescription: 'Sharp', postCategory: 'tools', postPhotos: ['data:image/jpeg;base64,/9j/'], postCredits: '2', postLat: -28.6, postLng: 153.6 };
+    const OFFER = { anchorUrl: NODE, postType: 'offer', postTitle: 'Mower', postDescription: 'Sharp', postCategory: 'tools', postPhotos: ['data:image/jpeg;base64,/9j/'], postCredits: '2', postLat: -28.6, postLng: 153.6, postAudience: { scope: 'public', groupId: '' } };
     const cancelChooser = () => click(host.querySelector('[data-testid="new-post-type-sheet"] [aria-label="Cancel"]'), 'Cancel');
     const closeForm = () => click(byLabel('Close'), 'the form\'s ✕');
     /** The navigator's own Back or a swipe: the screen goes without its `leave`. */

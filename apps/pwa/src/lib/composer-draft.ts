@@ -9,6 +9,7 @@
  * photos, or nothing, and the composer works as before. The member's own words and pin: sign-out clears it with the rest of
  * localStorage (lib/device-prefs.ts clearAccountStorage).
  */
+import { keptAudience, type PostAudience } from '@beanpool/core';
 import { getNodeApiUrl } from './api';
 
 export const COMPOSER_DRAFT_KEY = 'beanpool_composer_draft';
@@ -22,17 +23,6 @@ export interface KeptPin {
     lng: number;
     approximate: boolean;
 }
-
-/**
- * Who a post is for. A group whose id is '' is one that can't be named: what is kept says nothing of who it was for, so it is
- * never read as Everyone, and the member is asked (pages/MapPage.tsx THE AUDIENCE).
- */
-export interface PostAudience {
-    scope: 'public' | 'group';
-    /** The group, '' for Everyone. */
-    groupId: string;
-}
-export const EVERYONE: PostAudience = { scope: 'public', groupId: '' };
 
 /**
  * What is kept of the post being written: its kind, words, who it is for, category, tags, price, photos and their focus, its
@@ -87,12 +77,6 @@ function keptPin(v: unknown): KeptPin | null {
     if (typeof lat !== 'number' || typeof lng !== 'number' || !Number.isFinite(lat) || !Number.isFinite(lng)) return null;
     if (Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
     return { lat, lng, approximate: approximate === true };
-}
-
-/** Who a kept post was for, as read back: Everyone only when it says so; anything else is a group, named or not. */
-function keptAudience(v: unknown): PostAudience {
-    const { scope, groupId } = (v && typeof v === 'object' ? v : {}) as Record<string, unknown>;
-    return scope === 'public' ? EVERYONE : { scope: 'group', groupId: scope === 'group' && typeof groupId === 'string' ? groupId : '' };
 }
 
 /** What the member could change of a post, in one string: the same post written twice reads the same (its focus aside). */

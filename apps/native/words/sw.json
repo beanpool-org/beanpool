@@ -4863,9 +4863,7 @@
   "WHO CAN SEE IT": "NANI ANAYEWEZA KUONA",
   "{audience} Who can see it and who hosts it stay as they are.": "{audience} Wanaoweza kuona na anayepanga hubaki kama walivyo.",
   "POST AS": "CHAPISHA KAMA",
-  "🔒 Only {name} members, because the group is hosting.": "🔒 Wanachama wa {name} pekee, kwa sababu kikundi ndicho kinachopanga.",
   "{name} hosts for the whole community, so this event is not group-only.": "{name} inapanga kwa ajili ya jumuiya nzima, hivyo tukio hili si la kikundi pekee.",
-  "This community": "Jumuiya hii",
   "Add a sign-in": "Ongeza njia ya kuingia",
   "Show my 12 words": "Onyesha maneno yangu 12",
   "I still have my 12 words": "Bado ninayo maneno yangu 12",
@@ -7124,5 +7122,6 @@
   "More · {n} ▾": "Zaidi · {n} ▾",
   "More ▾": "Zaidi ▾",
   "Your report has not gone yet. This phone keeps trying until it does.": "Ripoti yako haijatumwa bado. Simu hii inaendelea kujaribu hadi itakapofika.",
-  "Your report has not gone yet. This phone keeps trying for 7 days.": "Ripoti yako haijatumwa bado. Simu hii inaendelea kujaribu kwa siku 7."
+  "Your report has not gone yet. This phone keeps trying for 7 days.": "Ripoti yako haijatumwa bado. Simu hii inaendelea kujaribu kwa siku 7.",
+  "the group": "kikundi"
 }

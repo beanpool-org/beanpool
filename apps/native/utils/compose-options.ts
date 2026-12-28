@@ -7,7 +7,7 @@
  * here, free of React Native imports, so vitest can hold both screens to the same four options.
  */
 
-import { KNOWLEDGE_EMOJI, KNOWLEDGE_NAMES, POST_TYPE_LINES, t, word, type WordKey } from '@beanpool/core';
+import { groupNameShown, KNOWLEDGE_EMOJI, KNOWLEDGE_NAMES, POST_TYPE_LINES, t, word, type WordKey } from '@beanpool/core';
 
 /** `knowledge`: Local knowledge (slice K4), offered only where Learn is on ({@link composeOptions}). */
 export type ComposePostType = 'offer' | 'need' | 'poll' | 'event' | 'knowledge';
@@ -98,6 +98,11 @@ export function composeTargetFor(type: ComposePostType): ComposeTarget {
 export function composeCarriesPin(type: ComposePostType): boolean {
     // Local knowledge has no place on the map, ever: a place is written in words (§2.6).
     return type !== 'poll' && type !== 'knowledge';
+}
+
+/** A group's own "Post to {name}": New Post, its chooser first, with Who sees it set to that group (app/new-listing.tsx). */
+export function groupPostDoor(group: { id: string; name: string; kind?: string | null }) {
+    return { pathname: '/new-listing' as const, params: { newPost: 'true', groupId: group.id, groupName: groupNameShown(group) } };
 }
 
 /**

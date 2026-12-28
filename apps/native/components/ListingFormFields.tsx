@@ -236,12 +236,15 @@ export function ListingReachField({
     );
 }
 
+export type LocationSource = 'mine' | 'pin' | null;
+
 /**
  * Location chip row ("My location" / "Drop a pin" / "✓ Set") shared by create and edit.
  */
 export function ListingLocationRow({
     hasLocation,
     pinDropActive = false,
+    source = null,
     invalid = false,
     required = true,
     onUseMyLocation,
@@ -250,6 +253,8 @@ export function ListingLocationRow({
 }: {
     hasLocation: boolean;
     pinDropActive?: boolean;
+    /** Which button set the location the form holds; null where the form can't say (a saved listing's), and then neither is lit. */
+    source?: LocationSource;
     invalid?: boolean;
     required?: boolean;
     onUseMyLocation: () => void;
@@ -271,6 +276,9 @@ export function ListingLocationRow({
         confirm: { color: colors.brand.primary, fontSize: 13, fontWeight: '800' },
     }));
 
+    const mine = hasLocation && !pinDropActive && source === 'mine';
+    const pin = pinDropActive || (hasLocation && source === 'pin');
+
     return (
         <View testID={testID}>
             <Text style={styles.sectionLabel}>
@@ -281,7 +289,8 @@ export function ListingLocationRow({
                 <Pressable
                     accessibilityRole="button"
                     testID={`${testID}-my-location`}
-                    style={[styles.chip, hasLocation && !pinDropActive && styles.chipActive, invalid && styles.chipInvalid]}
+                    accessibilityState={{ selected: mine }}
+                    style={[styles.chip, mine && styles.chipActive, invalid && styles.chipInvalid]}
                     onPress={onUseMyLocation}
                 >
                     <Text style={styles.icon}>📍</Text>
@@ -290,7 +299,8 @@ export function ListingLocationRow({
                 <Pressable
                     accessibilityRole="button"
                     testID={`${testID}-drop-pin`}
-                    style={[styles.chip, pinDropActive && styles.chipActive, invalid && styles.chipInvalid]}
+                    accessibilityState={{ selected: pin }}
+                    style={[styles.chip, pin && styles.chipActive, invalid && styles.chipInvalid]}
                     onPress={onDropPin}
                 >
                     <Text style={styles.icon}>📌</Text>

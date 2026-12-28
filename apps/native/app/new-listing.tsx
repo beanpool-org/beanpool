@@ -32,7 +32,7 @@ import { Alert } from '../utils/keyboard-alert';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { useKeepCaretVisible } from '../components/useKeepCaretVisible';
 import { PerItemFields } from '../components/PerItemFields';
-import { CashAlsoNeededField, ListingLocationRow, ListingReachField } from '../components/ListingFormFields';
+import { CashAlsoNeededField, ListingLocationRow, ListingReachField, type LocationSource } from '../components/ListingFormFields';
 import MapView, { Marker, PROVIDER_DEFAULT } from 'react-native-maps';
 import { MapAreaRing } from '../components/MapAreaRing';
 import * as Location from 'expo-location';
@@ -51,7 +51,7 @@ import { AUDIENCE_WORDS, audienceSent, EVERYONE, keptAudience } from '@beanpool/
 import { useWhoSeesIt, WhoSeesItRow } from '../components/WhoSeesIt';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { createPost, getReachablePeers } from '../utils/db';
-import { GIFT_THANKED_EVENT, GiftSpendSheetView, GiftThanksSheetView, useCommunityHere, useGiftIdeas } from '../components/GiftSheets';
+import { chatWithGiver, GIFT_THANKED_EVENT, GiftSpendSheetView, GiftThanksSheetView, useCommunityHere, useGiftIdeas } from '../components/GiftSheets';
 import { DotMark } from '../components/DotMark';
 import { noteNotifyMoment, LISTING_MOMENT } from '../components/NotifyLine';
 import { hasUsableAvatar as sharedHasUsableAvatar } from '../utils/profile-status';
@@ -357,6 +357,8 @@ export default function NewListingScreen() {
     const [postLat, setPostLat] = useState<number | null>(null);
     const [postLng, setPostLng] = useState<number | null>(null);
     const [pinDropMode, setPinDropMode] = useState(false);
+    // Which button set the pin the form holds: lights that one of "My location" and "Drop a pin".
+    const [pinSource, setPinSource] = useState<LocationSource>(null);
     useMapStatusBar(pinDropMode && showNewPost, theme === 'dark');
     const [posting, setPosting] = useState(false);
     const [validationErrors, setValidationErrors] = useState<Set<string>>(new Set());
@@ -366,7 +368,7 @@ export default function NewListingScreen() {
     const [showPricingGuideModal, setShowPricingGuideModal] = useState(false);
     const [pricingModalTab, setPricingModalTab] = useState<'guide' | 'tax'>('guide');
     // Keeps the field being typed in (and a growing Description's caret) above the keyboard with no scroll needed.
-    const { scrollRef: scrollViewRef, scrollProps: keepCaretVisible } = useKeepCaretVisible();
+    const { scrollRef: scrollViewRef, scrollProps: keepCaretVisible, reveal } = useKeepCaretVisible();
 
     // #143 step 4 — which communities a listing could be aimed at. Fetched once; failure is silent and
     // leaves the list empty, which hides the reach chooser. That is the right failure: a member should not be
@@ -455,7 +457,7 @@ export default function NewListingScreen() {
         setAlsoOnGlobal(false);
         setPostType('offer'); setPostCategory(''); setPostTags([]); setPostFreeTags([]); setPostTitle(''); setPostDescription('');
         setPostCredits(''); setPickedPriceType('fixed'); setPostItemCount(''); setPostItemLot(''); setItemRefusal(null); setPostRepeatable(false); setPostPhotos([]); photoFocus.resetFrom([]);
-        setPostLat(null); setPostLng(null); setPinDropMode(false); setValidationErrors(new Set());
+        setPostLat(null); setPostLng(null); setPinSource(null); setPinDropMode(false); setValidationErrors(new Set());
         setValidationToast(''); setPostReach('local'); setPostReachPeers([]); setPhotoHint('');
     };
 
@@ -472,7 +474,7 @@ export default function NewListingScreen() {
     /** The form as it stands, as the draft keeps it. */
     const formNow = () => ({
         postType, postCategory, postTags, postFreeTags, postTitle, postDescription, postCredits,
-        postPriceType: pickedPriceType, postItemCount, postItemLot, postRepeatable, postCashAlsoNeeded, postPhotos, postLat, postLng,
+        postPriceType: pickedPriceType, postItemCount, postItemLot, postRepeatable, postCashAlsoNeeded, postPhotos, postLat, postLng, ...(pinSource ? { postPinSource: pinSource } : {}),
         postReach, postReachPeers, postAudience: who.audience, ...(photoHint ? { postPhotoHint: photoHint } : {}),
     });
 
@@ -482,7 +484,7 @@ export default function NewListingScreen() {
             const draft = { anchorUrl, ...formNow(), savedAt: Date.now() };
             await AsyncStorage.setItem(OFFER_DRAFT_KEY, JSON.stringify(draft));
         } catch { /* draft is best-effort */ }
-    }, [postType, postCategory, postTags, postFreeTags, postTitle, postDescription, postCredits, pickedPriceType, postItemCount, postItemLot, postRepeatable, postCashAlsoNeeded, postPhotos, postLat, postLng, postReach, postReachPeers, who.audience, photoHint]);
+    }, [postType, postCategory, postTags, postFreeTags, postTitle, postDescription, postCredits, pickedPriceType, postItemCount, postItemLot, postRepeatable, postCashAlsoNeeded, postPhotos, postLat, postLng, pinSource, postReach, postReachPeers, who.audience, photoHint]);
 
     const clearDraft = async () => { try { await AsyncStorage.removeItem(OFFER_DRAFT_KEY); } catch {} };
 
@@ -503,6 +505,7 @@ export default function NewListingScreen() {
         setPostPhotos(Array.isArray(d.postPhotos) ? d.postPhotos : []);
         setPostLat(typeof d.postLat === 'number' ? d.postLat : null);
         setPostLng(typeof d.postLng === 'number' ? d.postLng : null);
+        setPinSource(d.postPinSource === 'mine' || d.postPinSource === 'pin' ? d.postPinSource : null);
         setPostReach(d.postReach === 'peers' || d.postReach === 'everywhere' ? d.postReach : 'local');
         setPostReachPeers(Array.isArray(d.postReachPeers) ? d.postReachPeers : []);
         setPhotoHint(typeof d.postPhotoHint === 'string' ? d.postPhotoHint : '');
@@ -635,7 +638,7 @@ export default function NewListingScreen() {
         setShowNewPost(false);
         setShowChooser(true);
     };
-    const cancelPinDrop = () => { setPinDropMode(false); setPostLat(null); setPostLng(null); };
+    const cancelPinDrop = () => { setPinDropMode(false); setPostLat(null); setPostLng(null); setPinSource(null); };
     // Android's Back: out of "Drop a pin" first, then from the form to the chooser it came from. Otherwise it is the stack's, and so
     // it is while a Post is sending: that Back leaves the screen, so what answers after it knows the member has gone (`hasLeft`).
     useInScreenBack(showNewPost && pinDropMode ? cancelPinDrop : showNewPost && fromChooser.current && !posting ? backToChooser : null);
@@ -723,14 +726,14 @@ export default function NewListingScreen() {
         if (!here) { Alert.alert(t("Error"), t("Could not get your location. Try 'Drop a pin' instead.")); return; }
         const lat = Math.round(here.latitude * 10000) / 10000;
         const lng = Math.round(here.longitude * 10000) / 10000;
-        setPostLat(lat); setPostLng(lng); setPinDropMode(false);
+        setPostLat(lat); setPostLng(lng); setPinSource('mine'); setPinDropMode(false);
         setValidationErrors(prev => { const n = new Set(prev); n.delete('location'); return n; });
         mapRef.current?.animateToRegion({ latitude: lat, longitude: lng, latitudeDelta: 0.02, longitudeDelta: 0.01 }, 500);
     };
 
     const enterPinDrop = () => {
         Keyboard.dismiss();
-        setPinDropMode(true); setPostLat(null); setPostLng(null);
+        setPinDropMode(true); setPostLat(null); setPostLng(null); setPinSource(null);
         setValidationErrors(prev => { const n = new Set(prev); n.delete('location'); return n; });
     };
 
@@ -739,7 +742,7 @@ export default function NewListingScreen() {
         const { latitude, longitude } = e.nativeEvent.coordinate;
         const lat = Math.round(latitude * 10000) / 10000;
         const lng = Math.round(longitude * 10000) / 10000;
-        setPostLat(lat); setPostLng(lng);
+        setPostLat(lat); setPostLng(lng); setPinSource('pin');
         setValidationErrors(prev => { const n = new Set(prev); n.delete('location'); return n; });
     };
 
@@ -957,7 +960,7 @@ export default function NewListingScreen() {
         // The idea's draft as its own door writes it (tools/doors.ts starterOfferDraft, loaded when asked, as Home loads it),
         // or a blank Offer for Something else.
         const draft = row ? (await import('../tools/doors')).starterOfferDraft(row.opening, null, Date.now()) : { postType: 'offer', postAudience: EVERYONE };
-        restoreDraft({ ...draft, postLat, postLng, postReach, postReachPeers });
+        restoreDraft({ ...draft, postLat, postLng, postPinSource: pinSource, postReach, postReachPeers });
         setItemRefusal(null); photoFocus.resetFrom([]); setValidationErrors(new Set());
         // The same form, now another post: from its top, never where the Need was left (its Post button, at the bottom),
         // which opened the Offer past its title and its empty photo (phone walk, 6 Dec 2026).
@@ -973,7 +976,9 @@ export default function NewListingScreen() {
         setItemRefusal(null); setValidationErrors(new Set());
         scrollViewRef.current?.scrollTo({ y: 0, animated: false });
     };
-    const ideas = useGiftIdeas({ gift: doorGift, beans: showsBeans, colors, me: identity?.publicKey, pick: (row) => { void offerHere(row); }, other: () => { void offerHere(null); } });
+    const ideas = useGiftIdeas({ gift: doorGift, beans: showsBeans, colors, me: identity?.publicKey, pick: (row) => { void offerHere(row); }, other: () => { void offerHere(null); },
+        // Asked from the middle of writing a post: the chat opens over the form, which is kept for Back. Every other chat door on a sheet closes it (openPage).
+        ask: (key) => { void chatWithGiver(identity?.publicKey, key, undefined, (href) => router.push(href)).catch(() => undefined); } });
 
     const fieldBorder = (field: string) => validationErrors.has(field) ? { borderColor: colors.feedback.danger.fg, borderWidth: 2, shadowColor: colors.feedback.danger.fg, shadowOpacity: 0.3, shadowRadius: 6 } : {};
 
@@ -1225,6 +1230,7 @@ export default function NewListingScreen() {
                                 <ListingLocationRow
                                     hasLocation={postLat != null && postLng != null}
                                     pinDropActive={pinDropMode}
+                                    source={pinSource}
                                     invalid={validationErrors.has('location')}
                                     onUseMyLocation={useMyLocation}
                                     onDropPin={enterPinDrop}
@@ -1320,7 +1326,7 @@ export default function NewListingScreen() {
                                 type={postType}
                             />
 
-                            <View onLayout={placed('audience')}><WhoSeesItRow who={who} /></View>
+                            <View onLayout={placed('audience')}><WhoSeesItRow who={who} reveal={reveal} /></View>
 
                             <ShowOnGlobalTick enabled={forEveryone && nodeProfile?.profile === 'local' && postLat !== null && postLng !== null} checked={alsoOnGlobal} onChange={setAlsoOnGlobal} listing need={postType === 'need'} />
                             {alsoOnGlobal && <TakeQuestionsTick checked={takesQuestions} onChange={setTakesQuestions} />}

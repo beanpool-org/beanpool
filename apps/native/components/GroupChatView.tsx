@@ -75,7 +75,7 @@ import { useNodeStatus } from '../app/NodeStatusContext';
 import * as ImagePicker from 'expo-image-picker';
 import { chatPhotoDataUri, withinMs } from '../utils/chat-photo';
 import { ChatPhoto, ChatPhotoViewer, ChatWaitingPhoto } from './chat/ChatPhoto';
-import { chatIsLocked, groupChatNotice, groupChatShownLines, openGroupThread, type OpenedGroupThread } from '../utils/group-chat-lines';
+import { chatIsLocked, groupChatNotice, groupChatShownLines, openGroupThread, GROUP_CHAT_LOCKED_NOTICE, type OpenedGroupThread } from '../utils/group-chat-lines';
 import { isSealedGroupLine, searchShownLines } from '../utils/group-line-display';
 import { groupKeysLookUnopenable, GroupChatKeyError, GROUP_KEY_WAITING_TEXT, GROUP_KEYS_UNOPENABLE_TEXT } from '../utils/group-chat-keys';
 import { refusedSendNotice } from '../utils/dm-lock';
@@ -160,6 +160,12 @@ interface PendingMessage {
     timestamp: string;
     /** The node's time of its line once the node's answer carried it (null: it named none); until then, none (takenAtOf). */
     takenAt?: string | null;
+}
+
+/** The group chat's note under the box. Its fixed encryption note goes while the keyboard is up, so lines of the thread show
+ *  on a small phone at large text; every other word (a warning) stays. */
+function groupNoticeShown(notice: string, keyboardUp: boolean): string | null {
+    return keyboardUp && notice === GROUP_CHAT_LOCKED_NOTICE ? null : chatLineWords(notice);
 }
 
 export function GroupChatView({ kind, id, justCreated, initialName, openInfo, inPlace }: Props) {
@@ -1201,7 +1207,7 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
                     busy={sending}
                     maxLength={GROUP_MESSAGE_MAX}
                     // The phone's own words for what it decided, never the node's notice (finding 4).
-                    notice={kind === 'group' ? chatLineWords(groupChatNotice({ nodeSaysLocked: chatIsLocked(view), seenLocked, keysUnread: keysUnread && !seenLocked })) : t(CHAT_NOTICE.enterprise)}
+                    notice={kind === 'group' ? groupNoticeShown(groupChatNotice({ nodeSaysLocked: chatIsLocked(view), seenLocked, keysUnread: keysUnread && !seenLocked }), keyboardVisible) : t(CHAT_NOTICE.enterprise)}
                     // On one line, whatever the screen and its text size: named only where the whole sentence fits the box
                     // (walk-s6: "Message River Clean-up…" wrapped at 320 dp × 1.3 and the box cut its second line).
                     placeholder={groupComposerPlaceholder(name, kind, { width: windowWidth, fontScale, photoButton: !!photoButton })}

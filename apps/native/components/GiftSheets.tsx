@@ -20,6 +20,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
+import { openPage } from '../utils/open-tab';
 import {
     giftIdeasSheet, t, type GiftCardThanks, type GiftGiver, type GiftSpendSheet, type PricingGuideItem, type StarterRow,
 } from '@beanpool/core';
@@ -181,11 +182,12 @@ export const GIFT_THANKED_EVENT = 'beanpool:gift-thanked';
  * `beforePush`: run once the chat is made, just before it opens, as Bills' own Message does (components/Bills.tsx BillsTab):
  * a screen drawn inside a Modal (Your deals) closes it there, so the chat opens on top and not behind it. No chat, no close.
  */
-export async function chatWithGiver(me: string | null | undefined, key: string, beforePush?: () => void): Promise<void> {
+export async function chatWithGiver(me: string | null | undefined, key: string, beforePush?: () => void,
+    go: (href: `/chat/${string}`) => void = openPage): Promise<void> {
     if (!me || !key || me === key) return;
     const conv = await createConversationApi('dm', [me, key], me);
     beforePush?.();
-    router.push(`/chat/${conv.id}`);
+    go(`/chat/${conv.id}`);
 }
 
 /**

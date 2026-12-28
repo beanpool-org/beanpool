@@ -294,6 +294,8 @@ export default function SettingsScreen() {
         settingsScroll.scrollTo(h.group + h.row - 80);
     };
     const openHoliday = () => { holidayAt.current = { asked: true, group: null, row: null }; setSection('app'); setMode('menu'); };
+    // Delete my account: what sits under its name box, button included, which the keyboard must not cover (measured, so it grows with the text size).
+    const [underDeleteName, setUnderDeleteName] = useState(0);
 
     // --- Protection state ---
     const [protectionResult, setProtectionResult] = useState<KeeperEnrolmentResult | null>(null);
@@ -1940,7 +1942,7 @@ export default function SettingsScreen() {
             onScroll={settingsScroll.onScroll}
             style={styles.container}
             contentContainerStyle={[styles.content, { paddingBottom: 48 }]}
-            bottomOffset={16}
+            bottomOffset={mode === 'delete' ? underDeleteName + 8 : 16}
             refreshControl={
                 // Also inside the profile editor: the loader refreshes only the fields the member has not touched.
                 <RefreshControl
@@ -3235,6 +3237,7 @@ export default function SettingsScreen() {
                         onHoliday={openHoliday}
                         onDelete={() => void handleDeleteAccount()}
                         onBack={goBack}
+                        onRoomBelowName={setUnderDeleteName}
                     />
                 </View>
             )}

@@ -35,6 +35,8 @@ export function ListingLocationField({
     const [locating, setLocating] = useState(false);
     const [geoError, setGeoError] = useState<string | null>(null);
     const [approximate, setApproximate] = useState(false);
+    // Which button set the location: lights "My location" or "Drop a pin". A saved listing doesn't say, and neither is lit.
+    const [pinSource, setPinSource] = useState<'mine' | 'pin' | null>(null);
     const exactPinRef = useRef<{ lat: number; lng: number } | null>(null);
     const mapContainerRef = useRef<HTMLDivElement>(null);
     const mapRef = useRef<any>(null);
@@ -52,7 +54,8 @@ export function ListingLocationField({
 
     const hasPin = lat != null && lng != null && !Number.isNaN(lat) && !Number.isNaN(lng);
 
-    const applyFreshPin = (nextLat: number, nextLng: number) => {
+    const applyFreshPin = (nextLat: number, nextLng: number, source: 'mine' | 'pin') => {
+        setPinSource(source);
         const rLat = Math.round(nextLat * 10000) / 10000;
         const rLng = Math.round(nextLng * 10000) / 10000;
         if (openMembershipRef.current) {
@@ -69,6 +72,9 @@ export function ListingLocationField({
     const applyFreshPinRef = useRef(applyFreshPin);
     applyFreshPinRef.current = applyFreshPin;
 
+    const mineLit = hasPin && !pinDropOpen && pinSource === 'mine';
+    const pinLit = pinDropOpen || (hasPin && pinSource === 'pin');
+
     const handleMyLocation = () => {
         setGeoError(null);
         if (typeof navigator === 'undefined' || !navigator.geolocation) {
@@ -80,7 +86,7 @@ export function ListingLocationField({
             (pos) => {
                 if (!mountedRef.current) return;
                 setLocating(false);
-                applyFreshPinRef.current(pos.coords.latitude, pos.coords.longitude);
+                applyFreshPinRef.current(pos.coords.latitude, pos.coords.longitude, 'mine');
                 setPinDropOpen(false);
             },
             () => {
@@ -126,13 +132,13 @@ export function ListingLocationField({
                     maxZoom: 18,
                 }).addTo(map);
                 map.on('click', (e: any) => {
-                    applyFreshPinRef.current(e.latlng.lat, e.latlng.lng);
+                    applyFreshPinRef.current(e.latlng.lat, e.latlng.lng, 'pin');
                 });
                 if (hasPin) {
                     const m = L.marker(center, { icon: makePinIcon(L), draggable: true }).addTo(map);
                     m.on('dragend', (e: any) => {
                         const next = e.target.getLatLng();
-                        applyFreshPinRef.current(next.lat, next.lng);
+                        applyFreshPinRef.current(next.lat, next.lng, 'pin');
                     });
                     markerRef.current = m;
                 }
@@ -163,7 +169,7 @@ export function ListingLocationField({
                 const m = L.marker(pos, { icon: makePinIcon(L), draggable: true }).addTo(map);
                 m.on('dragend', (e: any) => {
                     const next = e.target.getLatLng();
-                    applyFreshPinRef.current(next.lat, next.lng);
+                    applyFreshPinRef.current(next.lat, next.lng, 'pin');
                 });
                 markerRef.current = m;
             }
@@ -180,8 +186,9 @@ export function ListingLocationField({
                     onClick={handleMyLocation}
                     disabled={locating}
                     aria-busy={locating}
+                    aria-pressed={mineLit}
                     className={`flex-1 min-w-[7.5rem] min-h-[48px] flex flex-col items-center justify-center gap-1 py-2.5 px-3 rounded-xl border transition-all text-sm font-bold shadow-sm disabled:opacity-60 disabled:cursor-wait ${
-                        hasPin && !pinDropOpen
+                        mineLit
                             ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 ring-1 ring-emerald-500'
                             : 'border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-600 dark:text-nature-200 hover:bg-nature-50 dark:hover:bg-nature-700'
                     }`}
@@ -194,8 +201,9 @@ export function ListingLocationField({
                     data-testid={`${testId}-drop-pin`}
                     onClick={() => setPinDropOpen((v) => !v)}
                     aria-expanded={pinDropOpen}
+                    aria-pressed={pinLit}
                     className={`flex-1 min-w-[7.5rem] min-h-[48px] flex flex-col items-center justify-center gap-1 py-2.5 px-3 rounded-xl border transition-all text-sm font-bold shadow-sm ${
-                        pinDropOpen
+                        pinLit
                             ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/30 text-blue-700 dark:text-blue-300 ring-1 ring-blue-500'
                             : 'border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-600 dark:text-nature-200 hover:bg-nature-50 dark:hover:bg-nature-700'
                     }`}

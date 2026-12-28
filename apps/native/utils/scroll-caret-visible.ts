@@ -60,6 +60,18 @@ export function scrollTargetForCaret(a: CaretVisibleArgs): number | null {
 }
 
 /**
+ * Where to scroll so a block that has just grown (a row's choices, opened at the end of a form) is in view: its end is
+ * brought up to the viewport's, never past its own top, which stays visible. Null when it is all in view already.
+ */
+export function scrollTargetToReveal(a: { scrollY: number; viewportHeight: number; top: number; height: number; gap: number }): number | null {
+    if (a.viewportHeight <= 0 || a.height <= 0) return null;
+    const bottom = a.top + a.height + a.gap;
+    if (bottom <= a.scrollY + a.viewportHeight) return null;
+    const target = Math.min(bottom - a.viewportHeight, a.top);
+    return target > a.scrollY ? target : null;
+}
+
+/**
  * Is this the focused input of THIS scroll view, and (when an event is being judged) is the event about that input?
  *
  * The hook sees every focused input in the app, including one in a Modal that a form renders inside its own

@@ -50,7 +50,7 @@ import {
 import { mayManage } from '../utils/enterprise-manage';
 import { decodeThreadMessage } from '../utils/enterprise-thread';
 import { twoParagraphs } from '../utils/alert-words';
-import { openTab } from '../utils/open-tab';
+import { openPage, openTab } from '../utils/open-tab';
 
 // Ledger lines render in pages: an all-time ledger can run to hundreds of lines on a low-end phone.
 const LEDGER_PAGE = 20;
@@ -552,7 +552,7 @@ export default function TreasuryDetailScreen() {
                 return;
             }
             const conv = await createConversationApi('dm', [myPubkey, leadKeeper.publicKey], myPubkey);
-            router.push(`/chat/${conv.id}`);
+            openPage(`/chat/${conv.id}`);
         } catch (e: any) {
             const said: string = e?.message ?? '';
             const offline = !said || /off-grid|network|fetch failed|failed to fetch|offline|timeout|abort/i.test(said);

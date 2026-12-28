@@ -24,7 +24,7 @@ import {
 import { PerItemFields } from '../../components/PerItemFields';
 import {
     CashAlsoNeededField, EDIT_LOCK_LINES, ListingLocationRow, ListingPinDropModal, ListingReachField,
-    parseStoredReachPeers, requestDeviceLocation, type ReachChoice, type ReachPeerOption,
+    parseStoredReachPeers, requestDeviceLocation, type LocationSource, type ReachChoice, type ReachPeerOption,
 } from '../../components/ListingFormFields';
 import { chatMoment, noteNotifyMoment, useScreenShowing } from '../../components/NotifyLine';
 import { PerItemTakeUp } from '../../components/PerItemTakeUp';
@@ -72,6 +72,7 @@ import { EventDetail } from '../../components/EventDetail';
 import { ListingCopyDetail } from '../../components/ListingCopy';
 import { ShowOnGlobalHostRow, listingForCopy } from '../../components/ShowOnGlobalRow';
 import { isHiddenAuthor } from '../../utils/posts-view';
+import { getBlockedUsers, BLOCKLIST_UPDATED_EVENT } from '../../utils/blocklist';
 import { shownPostAfterReload } from '../../utils/shown-post';
 import { useNodeProfile } from '../../utils/use-node-profile';
 import { ForumLinkedTopics } from '../../components/forum/ForumLinks';
@@ -99,7 +100,7 @@ import { writeAnswerLost, signedRequestWords } from '../../components/signed-req
 import { useOpenDm } from '../../utils/open-dm';
 import { eventLineWords } from '../../components/event-lines';
 import { openLookDoor } from '../../utils/look-door';
-import { openTab } from '../../utils/open-tab';
+import { openPage, openTab } from '../../utils/open-tab';
 import { KnowledgeDetail, KnowledgeMissing } from '../../components/learn/KnowledgeDetail';
 import { useKnowledgePage } from '../../components/learn/useKnowledgePage';
 
@@ -464,6 +465,8 @@ function PostDetailModal() {
     const [editLat, setEditLat] = useState<number | null>(null);
     const [editLng, setEditLng] = useState<number | null>(null);
     const [editPinDropVisible, setEditPinDropVisible] = useState(false);
+    // Which button set the edit form's location; a saved listing doesn't say, so neither is lit until one is used.
+    const [editPinSource, setEditPinSource] = useState<LocationSource>(null);
     const [editReach, setEditReach] = useState<ReachChoice>('local');
     const [editReachPeers, setEditReachPeers] = useState<string[]>([]);
     const [editReachTouched, setEditReachTouched] = useState(false);
@@ -552,6 +555,19 @@ function PostDetailModal() {
     const [reportDetails, setReportDetails] = useState('');
     const [submittingReport, setSubmittingReport] = useState(false);
     const [blockSheetOpen, setBlockSheetOpen] = useState(false);
+    // Whoever posted is already blocked (from their profile, opened over this listing): no Block for them here then.
+    const [authorBlocked, setAuthorBlocked] = useState(false);
+    const authorKey: string | undefined = post?.author_pubkey;
+    useEffect(() => {
+        let live = true;
+        const read = () => {
+            if (!authorKey) { setAuthorBlocked(false); return; }
+            getBlockedUsers().then((list) => { if (live) setAuthorBlocked(list.includes(authorKey)); }).catch(() => {});
+        };
+        read();
+        const sub = DeviceEventEmitter.addListener(BLOCKLIST_UPDATED_EVENT, read);
+        return () => { live = false; sub.remove(); };
+    }, [authorKey]);
     const [promptReviewForTx, setPromptReviewForTx] = useState<{ txId: string; targetPubkey: string; targetCallsign: string } | null>(null);
     const [showDealsSheet, setShowDealsSheet] = useState(false);
     const [showPinSheet, setShowPinSheet] = useState(false);
@@ -1141,7 +1157,7 @@ function PostDetailModal() {
             // Then the chat with the one paid, as the phone's accept and approval of a one-off deal open it.
             try {
                 const conv = await createConversationApi('dm', [payee, identity.publicKey], identity.publicKey, undefined, post.id);
-                if (conv) router.replace(`/chat/${conv.id}`);
+                if (conv) openPage(`/chat/${conv.id}`);
             } catch (chatError) {
                 console.error('Failed to start chat after a standing deal began', chatError);
             }
@@ -1174,7 +1190,7 @@ function PostDetailModal() {
             // Then the chat with the seller, as every one-step accept opens it.
             try {
                 const conv = await createConversationApi('dm', [post.author_pubkey, identity.publicKey], identity.publicKey, undefined, post.id);
-                if (conv) { router.replace(`/chat/${conv.id}`); return; }
+                if (conv) { openPage(`/chat/${conv.id}`); return; }
             } catch (chatError) {
                 console.error('Failed to start chat after a per-item take-up', chatError);
             }
@@ -1300,7 +1316,7 @@ function PostDetailModal() {
     const messageRow = (peer: string, key = `row:${peer}`) => {
         if (!identity) return;
         void openDm(key, () => createConversationApi('dm', [peer, identity.publicKey], identity.publicKey, undefined, post.id),
-            (id) => { chatAboutDrafts.set(id, aboutOfPost(post)); router.push(`/chat/${id}`); });
+            (id) => { chatAboutDrafts.set(id, aboutOfPost(post)); openPage(`/chat/${id}`); });
     };
     // The time a payer confirms at Release, in the listing's unit and with what changing it does: the panel's and each
     // row's, one field (a bare number left a daily rate's payer guessing whether "8" was hours or days).
@@ -1440,6 +1456,7 @@ function PostDetailModal() {
         setEditCashAlsoNeeded(Boolean(post.cash_also_needed || post.cashAlsoNeeded));
         setEditLat(typeof post.lat === 'number' ? post.lat : null);
         setEditLng(typeof post.lng === 'number' ? post.lng : null);
+        setEditPinSource(null);
         setEditPinDropVisible(false);
         setEditReach(post.reach === 'peers' || post.reach === 'everywhere' ? post.reach : 'local');
         setEditReachPeers(parseStoredReachPeers(post.reach_peers ?? post.reachPeers));
@@ -1492,6 +1509,7 @@ function PostDetailModal() {
         if (!coords) return;
         setEditLat(coords.lat);
         setEditLng(coords.lng);
+        setEditPinSource('mine');
     };
 
     const handleSave = async () => {
@@ -1623,7 +1641,7 @@ function PostDetailModal() {
             if (peerPubkey) {
                 try {
                     const conv = await createConversationApi('dm', [peerPubkey, identity.publicKey], identity.publicKey, undefined, post.id);
-                    if (conv) router.replace(`/chat/${conv.id}`);
+                    if (conv) openPage(`/chat/${conv.id}`);
                 } catch (e) {
                     // Chat failed, fallback is normal UI refresh
                     console.error('Failed to create chat on approve', e);
@@ -1668,7 +1686,7 @@ function PostDetailModal() {
                         Alert.alert(t('Offer declined'), isDmNotLocked(e)
                             ? dmNotLockedLine(null)
                             : t("Your message wasn't sent. It's in the chat, ready to send again."));
-                        router.push({ pathname: '/chat/[id]', params: { id: convId, prefill: words } });
+                        openPage({ pathname: '/chat/[id]', params: { id: convId, prefill: words } });
                     } else {
                         Alert.alert(t('Offer declined'), e?.message
                             ? t("Your message wasn't sent: {reason}", { reason: signedRequestWords(e.message) })
@@ -2217,6 +2235,7 @@ function PostDetailModal() {
                             <ListingLocationRow
                                 hasLocation={editLat != null && editLng != null}
                                 pinDropActive={editPinDropVisible}
+                                source={editPinSource}
                                 required={false}
                                 onUseMyLocation={useEditMyLocation}
                                 onDropPin={() => { Keyboard.dismiss(); setEditPinDropVisible(true); }}
@@ -2227,7 +2246,7 @@ function PostDetailModal() {
                                 initialLat={editLat}
                                 initialLng={editLng}
                                 postType={editType}
-                                onConfirm={(lat, lng) => { setEditLat(lat); setEditLng(lng); setEditPinDropVisible(false); }}
+                                onConfirm={(lat, lng) => { setEditLat(lat); setEditLng(lng); setEditPinSource('pin'); setEditPinDropVisible(false); }}
                                 onCancel={() => setEditPinDropVisible(false)}
                             />
 
@@ -2531,7 +2550,7 @@ function PostDetailModal() {
                                                 if (conv) {
                                                     // The named line "Hear when Asha says yes." (slice N2a) in the chat it opens.
                                                     if (waitsForYes) noteNotifyMoment(chatMoment(String(conv.id)), { kind: 'offer', name: post.author_callsign || null });
-                                                    router.replace(`/chat/${conv.id}`);
+                                                    openPage(`/chat/${conv.id}`);
                                                     return;
                                                 }
                                             } catch (chatError) {
@@ -2895,7 +2914,7 @@ function PostDetailModal() {
                             >
                                 <Text style={{ color: colors.feedback.danger.fg, fontSize: 13, fontWeight: '700' }}>{t('🚩 Report Post')}</Text>
                             </Pressable>
-                            {canBlockAuthor && (
+                            {canBlockAuthor && !authorBlocked && (
                                 <>
                                     <Text style={{ color: colors.text.muted }}>•</Text>
                                     <Pressable testID="post-block" accessibilityRole="button" accessibilityLabel={blockAuthorLabel} style={{ minHeight: 48, justifyContent: 'center', flexShrink: 1 }} onPress={() => setBlockSheetOpen(true)}>

@@ -704,34 +704,6 @@ describe('the hold on the thread\'s place', () => {
     });
 });
 
-/**
- * Saving an edit of an older line (walk of 1.4.12, iPhone): the box empties and the Editing bar goes, and an iPhone's library
- * sends the thread to the newest line on any word of the keyboard. The thread is scrolled up, so any scroll is the jump.
- */
-describe.each([['a one-to-one chat', openDm], ['a group chat', openGroup]] as const)('saving an edit in %s on an iPhone', (_name, openChat) => {
-    it('keeps the thread on its line when the keyboard says it moved as the box empties; a later tap on the box still shows the newest', async () => {
-        phone.os = 'ios';
-        await openChat();
-        setKeyboard(true);
-        await wait(SETTLED_MS);
-        await pick('Yes it is', 'edit');
-        await wait(SHEET_GONE_MS + SETTLED_MS);
-        await act(async () => {
-            Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(box(), 'Yes, it is free');
-            box().dispatchEvent(new Event('input', { bubbles: true }));
-        });
-        scrolled.length = 0;
-        await act(async () => { host.querySelector<HTMLElement>('button[aria-label="Send message"]')!.click(); keyboard.said(true); });
-        await wait(SETTLED_MS);
-        expect(scrolled).toEqual([]);
-
-        await putAway();
-        scrolled.length = 0;
-        await tapBox();
-        expect(scrolled).toContain(0);
-    }, 30_000);
-});
-
 describe('a locked group chat\'s fixed encryption note (walk of 1.4.12, 320 dp at 1.3x)', () => {
     afterEach(() => { keyboard.stateUp = false; });
     const NOTE = 'End-to-end encrypted';

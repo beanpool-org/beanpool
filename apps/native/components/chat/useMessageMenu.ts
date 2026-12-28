@@ -89,14 +89,5 @@ export function useMessageMenu() {
         return () => clearTimeout(wait);
     }, [openId, hold]);
 
-    /**
-     * An edit being saved keeps the thread on its line: the box empties and the Editing bar goes, and a keyboard that says it
-     * moved then (an iPhone's, on any word of it) must not take the thread to the newest line. Answers what to call once saved.
-     */
-    const holdForSave = useCallback(() => {
-        hold(null, HOLD_CAP_MS);
-        return () => hold(null, KEYBOARD_MOVE_MS);
-    }, [hold]);
-
-    return { openId, open, close, backToBox, holdForSave, keepPlaceRef };
+    return { openId, open, close, backToBox, keepPlaceRef };
 }

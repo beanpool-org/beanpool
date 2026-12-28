@@ -732,7 +732,6 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
         try {
             if (editingMessage) {
                 const target = editingMessage;
-                const saved = messageMenu.holdForSave();
                 setEditingMessage(null);
                 try {
                     await whileChatInPlace(at, () => editThreadMessage(target.id, text, { groupId: id, metadata: target.metadata, locked: !!locked }, at));
@@ -740,8 +739,6 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
                 } catch (e: any) {
                     await Promise.race([KeyboardController.dismiss(), new Promise(r => setTimeout(r, 400))]);
                     Alert.alert(t('Not changed'), chatActionErrorMessage(e));
-                } finally {
-                    saved();
                 }
                 return;
             }

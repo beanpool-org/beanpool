@@ -46,6 +46,7 @@ vi.mock('react-native', () => {
         if (minimumFontScale !== undefined) attrs['data-min-scale'] = String(minimumFontScale);
         if (horizontal) attrs['data-horizontal'] = 'true';
         const s = flat(props.style);
+        if (s.flexDirection) attrs['data-flex-direction'] = s.flexDirection;
         if (s.flexWrap) attrs['data-wrap'] = s.flexWrap;
         if (s.flexShrink || s.flex) attrs['data-flex-shrink'] = String(s.flexShrink ?? s.flex);
         if (typeof s.fontSize === 'number') attrs['data-font'] = String(s.fontSize);
@@ -1039,9 +1040,9 @@ describe('the Pulse: three in a row from one person, then folded (core pulse-fol
         const box = () => Array.from(foldRow()!.querySelectorAll<HTMLElement>('*')).find((e) => e.textContent === 'Damo' && !e.children.length)!.parentElement!;
         feed.items = damo(1, 9);
         await renderIn('en', createElement(PulseScreen));
-        expect(box().style.flexDirection).toBe('row');
-        await renderIn('ur', createElement(PulseScreen));
-        expect(box().style.flexDirection).toBe('row-reverse');
+        expect(box().getAttribute('data-flex-direction')).toBe('row');
+        await again('ur', createElement(PulseScreen));
+        expect(box().getAttribute('data-flex-direction')).toBe('row-reverse');
     });
 
     it('a run over three pages: each page the list cannot show is followed by the next with no scroll; the number only once it is true; open stays open', async () => {

@@ -200,6 +200,22 @@ describe('openPlace: a tapped notice, whose place is known only then', () => {
         await run(() => openPlace('/post/p1' as any));
         expect(nav.real.names()).toEqual(['(tabs)', 'post/[id]']);
     });
+
+    // The root guard (app/_layout.tsx) does both in one go, for a notice from another community: the second asks what is open
+    // before the router has run the first. A push there left a second set of tabs over the first.
+    it.each([['alone', ['/welcome']], ['over the tabs', ['/(tabs)/people', '/welcome']]] as Array<[string, string[]]>)(
+        'straight after the tabs are started, from Welcome %s: a main tab in the one set, a listing over it', async (_name, start) => {
+            await open(...start);
+            await run(() => { startTabs('/(tabs)'); openPlace('/(tabs)/chats?view=messages' as any); });
+            expect(nav.real.names()).toEqual(['(tabs)']);
+            expect(shown.at(-1)).toMatchObject({ tab: 'chats', params: { view: 'messages' } });
+            await run(() => nav.real.router.back());
+            expect(nav.real.tab().name).toBe('index');
+
+            await open(...start);
+            await run(() => { startTabs('/(tabs)'); openPlace('/post/p1' as any); });
+            expect(nav.real.names()).toEqual(['(tabs)', 'post/[id]']);
+        });
 });
 
 describe('startTabs: at the start, or after the account or the community changed', () => {

@@ -154,7 +154,7 @@ source-hash: d1b26361995c2d39
 - **Chrome、Edge 和其他 Chromium 浏览器**：地址栏中的安装图标，或浏览器菜单。
 - **Mac 上的 Safari**：在菜单栏中选择**文件** → **添加到程序坞**（macOS Sonoma 14 或更高版本）。
 - **Windows 上的 Firefox**（143 或更新版本）：地址栏中把本网站添加到任务栏的按钮。
-- **Mac 或 Linux 上的 Firefox**：Firefox 在这些系统上无法安装。在标签页中使用效果相同，Chrome 或 Edge（或 Mac 上的 Safari）可以安装。
+- **Mac 或 Linux 上的 Firefox**：在这些系统上，Firefox 无法安装它。在标签页中使用效果相同，Chrome 或 Edge（或 Mac 上的 Safari）可以安装它。
 
 在手机上，请改用来自 Google Play、App Store 或 beanpool.org/android 的手机应用：它能保护好你的账户，无需额外设置即可收到通知，也不会产生第二个账户或图标。
 

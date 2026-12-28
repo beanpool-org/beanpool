@@ -154,7 +154,7 @@ source-hash: d1b26361995c2d39
 - **Chrome、Edge 和其他 Chromium 瀏覽器**：網址列中的安裝圖示，或瀏覽器選單。
 - **Mac 上的 Safari**：在選單列中選擇**檔案** → **加入 Dock**（macOS Sonoma 14 或以上版本）。
 - **Windows 上的 Firefox**（143 或更新版本）：網址列中把本網站加到工作列的按鈕。
-- **Mac 或 Linux 上的 Firefox**：Firefox 在這些系統上無法安裝。在分頁中使用效果相同，Chrome 或 Edge（或 Mac 上的 Safari）可以安裝。
+- **Mac 或 Linux 上的 Firefox**：在這些系統上，Firefox 無法安裝它。在分頁中使用效果相同，Chrome 或 Edge（或 Mac 上的 Safari）可以安裝它。
 
 在手機上，請改用從 Google Play、App Store 或 beanpool.org/android 取得的手機應用程式：它能保護你的帳號安全，不需額外設定就能收到通知，也能避免建立第二個帳號或圖示。
 

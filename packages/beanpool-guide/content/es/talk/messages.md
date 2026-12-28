@@ -76,7 +76,7 @@ Toca un mensaje, o mantenlo pulsado. Se abre un menú desde abajo: la línea que
 - **Editar**, en tus propios mensajes, durante 15 minutos después de haberlo enviado. El mensaje muestra entonces **editado**. Las fotos no se pueden editar.
 - **Eliminar**, en tus propios mensajes, en cualquier momento —no hay límite de tiempo. Pregunta **¿Eliminar para todos?** una vez. El mensaje pasa a mostrar **Este mensaje fue eliminado** para ambos, y nadie puede reaccionar a él ni responderle.
 
-El mismo menú está en el chat de un grupo. Consulta «Grupos». Toca fuera de él, o usa **Volver** en tu teléfono o navegador, para cerrarlo. El chat se queda donde estaba.
+El mismo menú está en el chat de un grupo. Consulta «Grupos». Toca fuera de él, o usa **Atrás** en tu teléfono o navegador, para cerrarlo. El chat se queda donde estaba.
 
 Eliminar quita las palabras también del servidor de tu comunidad, por lo que un teléfono nuevo que inicie sesión más tarde nunca las verá.
 

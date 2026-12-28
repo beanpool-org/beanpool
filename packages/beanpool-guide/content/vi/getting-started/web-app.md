@@ -154,7 +154,7 @@ Trên máy tính, bạn có thể cài đặt ứng dụng web để nó mở tr
 - **Chrome, Edge và các trình duyệt Chromium khác**: biểu tượng cài đặt trên thanh địa chỉ, hoặc menu của trình duyệt.
 - **Safari trên máy Mac**: trên thanh menu, **Tệp** → **Thêm vào Dock** (macOS Sonoma 14 trở lên).
 - **Firefox trên Windows** (143 trở lên): nút trên thanh địa chỉ để thêm trang web này vào thanh tác vụ.
-- **Firefox trên máy Mac hoặc Linux**: Firefox không cài được ở đó. Nó vẫn hoạt động như vậy trong một tab, và Chrome hoặc Edge (hoặc Safari trên máy Mac) có thể cài đặt.
+- **Firefox trên máy Mac hoặc Linux**: ở đó Firefox không cài được ứng dụng web này. Ứng dụng vẫn hoạt động như vậy trong một tab, và Chrome hoặc Edge (hoặc Safari trên máy Mac) có thể cài đặt nó.
 
 Trên điện thoại, hãy dùng ứng dụng điện thoại từ Google Play, App Store hoặc beanpool.org/android: ứng dụng này giữ tài khoản của bạn an toàn, nhận thông báo mà không cần thiết lập thêm gì, và tránh tạo ra tài khoản hoặc biểu tượng thứ hai.
 

@@ -60,7 +60,7 @@ export function NewPollModal({ visible, onClose, onSuccess, group = null, onShow
     const { identity } = useIdentity();
     // Android draws this pageSheet full-screen under the status bar; see utils/modal-safe-area.
     const topInset = pageSheetTopInset(Platform.OS, useSafeAreaInsets().top);
-    const { scrollRef, scrollProps: keepCaretVisible } = useKeepCaretVisible();
+    const { scrollRef, scrollProps: keepCaretVisible, reveal } = useKeepCaretVisible();
     // A page sheet starts below the window's top, so the keyboard view needs that much offset to lift the form clear of
     // the keyboard (and the caret-follow above needs that lift: it keeps the field inside the visible part of the form).
     const screenKeyboard = useScreenKeyboardOffset();
@@ -256,7 +256,7 @@ export function NewPollModal({ visible, onClose, onSuccess, group = null, onShow
 
                     {waitUntil !== null ? (
                     <ScrollView style={styles.body} contentContainerStyle={{ paddingBottom: 40 }} testID="poll-week-notice">
-                        <WhoSeesItRow who={who} />
+                        <WhoSeesItRow who={who} reveal={reveal} />
                         <View style={styles.waitBanner}>
                             <Text style={styles.noticeIcon}>🗳️</Text>
                             <View style={{ flex: 1, marginLeft: 10 }}>
@@ -282,7 +282,7 @@ export function NewPollModal({ visible, onClose, onSuccess, group = null, onShow
                         contentContainerStyle={{ paddingBottom: 40 }}
                         keyboardShouldPersistTaps="handled"
                     >
-                        <WhoSeesItRow who={who} />
+                        <WhoSeesItRow who={who} reveal={reveal} />
 
                         {/* Notice Banner */}
                         <View style={styles.noticeBanner}>

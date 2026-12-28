@@ -134,7 +134,7 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
     const [pin, setPin] = useState<{ lat: number; lng: number } | null>(null);
     const [approximate, setApproximate] = useState(false);
     const mapRef = useRef<MapView | null>(null);
-    const { scrollRef, scrollProps: keepCaretVisible } = useKeepCaretVisible();
+    const { scrollRef, scrollProps: keepCaretVisible, reveal } = useKeepCaretVisible();
     // A page sheet starts below the window's top, so the keyboard view needs that much offset to lift the form clear of
     // the keyboard (and the caret-follow above needs that lift: it keeps the field inside the visible part of the form).
     const screenKeyboard = useScreenKeyboardOffset();
@@ -1009,6 +1009,7 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
                         )}
 
                         <WhoSeesItRow
+                            reveal={reveal}
                             // A host who can't host for the new audience is let go, so it never comes back with a later one.
                             who={{ ...who, choose: (next) => { who.choose(next); setHostKey(h => (hostFits(h, next) ? h : 'me')); } }}
                             everyoneOnly={enterpriseHosts ? t('{name} hosts for the whole community, so this event is not group-only.', { name: host.label }) : undefined}

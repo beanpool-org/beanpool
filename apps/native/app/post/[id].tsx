@@ -24,7 +24,7 @@ import {
 import { PerItemFields } from '../../components/PerItemFields';
 import {
     CashAlsoNeededField, EDIT_LOCK_LINES, ListingLocationRow, ListingPinDropModal, ListingReachField,
-    parseStoredReachPeers, requestDeviceLocation, type ReachChoice, type ReachPeerOption,
+    parseStoredReachPeers, requestDeviceLocation, type LocationSource, type ReachChoice, type ReachPeerOption,
 } from '../../components/ListingFormFields';
 import { chatMoment, noteNotifyMoment, useScreenShowing } from '../../components/NotifyLine';
 import { PerItemTakeUp } from '../../components/PerItemTakeUp';
@@ -463,6 +463,8 @@ function PostDetailModal() {
     const [editLat, setEditLat] = useState<number | null>(null);
     const [editLng, setEditLng] = useState<number | null>(null);
     const [editPinDropVisible, setEditPinDropVisible] = useState(false);
+    // Which button set the edit form's location; a saved listing doesn't say, so neither is lit until one is used.
+    const [editPinSource, setEditPinSource] = useState<LocationSource>(null);
     const [editReach, setEditReach] = useState<ReachChoice>('local');
     const [editReachPeers, setEditReachPeers] = useState<string[]>([]);
     const [editReachTouched, setEditReachTouched] = useState(false);
@@ -1439,6 +1441,7 @@ function PostDetailModal() {
         setEditCashAlsoNeeded(Boolean(post.cash_also_needed || post.cashAlsoNeeded));
         setEditLat(typeof post.lat === 'number' ? post.lat : null);
         setEditLng(typeof post.lng === 'number' ? post.lng : null);
+        setEditPinSource(null);
         setEditPinDropVisible(false);
         setEditReach(post.reach === 'peers' || post.reach === 'everywhere' ? post.reach : 'local');
         setEditReachPeers(parseStoredReachPeers(post.reach_peers ?? post.reachPeers));
@@ -1491,6 +1494,7 @@ function PostDetailModal() {
         if (!coords) return;
         setEditLat(coords.lat);
         setEditLng(coords.lng);
+        setEditPinSource('mine');
     };
 
     const handleSave = async () => {
@@ -2216,6 +2220,7 @@ function PostDetailModal() {
                             <ListingLocationRow
                                 hasLocation={editLat != null && editLng != null}
                                 pinDropActive={editPinDropVisible}
+                                source={editPinSource}
                                 required={false}
                                 onUseMyLocation={useEditMyLocation}
                                 onDropPin={() => { Keyboard.dismiss(); setEditPinDropVisible(true); }}
@@ -2226,7 +2231,7 @@ function PostDetailModal() {
                                 initialLat={editLat}
                                 initialLng={editLng}
                                 postType={editType}
-                                onConfirm={(lat, lng) => { setEditLat(lat); setEditLng(lng); setEditPinDropVisible(false); }}
+                                onConfirm={(lat, lng) => { setEditLat(lat); setEditLng(lng); setEditPinSource('pin'); setEditPinDropVisible(false); }}
                                 onCancel={() => setEditPinDropVisible(false)}
                             />
 

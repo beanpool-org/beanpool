@@ -28,11 +28,11 @@
  * Spread `scrollProps` onto the ScrollView and pass `scrollRef` as its ref.
  */
 import { useCallback, useEffect, useRef } from 'react';
-import { findNodeHandle, TextInput, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollView } from 'react-native';
+import { findNodeHandle, TextInput, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollView, type View } from 'react-native';
 import { useAnimatedReaction, useSharedValue } from 'react-native-reanimated';
 import { useFocusedInputHandler, useReanimatedFocusedInput } from 'react-native-keyboard-controller';
 import { scheduleOnRN } from 'react-native-worklets';
-import { inputIsInScroll, scrollTargetForCaret } from '../utils/scroll-caret-visible';
+import { inputIsInScroll, scrollTargetForCaret, scrollTargetToReveal } from '../utils/scroll-caret-visible';
 
 const GAP = 24;
 const LINE_HEIGHT = 22;
@@ -139,6 +139,24 @@ export function useKeepCaretVisible(existingRef?: React.RefObject<ScrollView | n
         [schedule],
     );
 
+    // A block of the form that has just grown (Who sees it, opened): bring all of it above the form's end.
+    const reveal = useCallback((view: View | null) => {
+        const scroll: any = scrollRef.current;
+        const content: any = scroll?.getInnerViewRef?.() ?? scroll?.getInnerViewNode?.();
+        if (!view || !content || typeof view.measureLayout !== 'function') return;
+        view.measureLayout(
+            content,
+            (_x: number, y: number, _w: number, h: number) => {
+                const target = scrollTargetToReveal({ scrollY: scrollY.current, viewportHeight: viewportHeight.current, top: y, height: h, gap: GAP / 2 });
+                if (target != null) {
+                    scrollY.current = target;
+                    scroll.scrollTo({ y: target, animated: true });
+                }
+            },
+            () => { /* the block left the tree before the measure: nothing to do */ },
+        );
+    }, [scrollRef]);
+
     const onLayout = useCallback((e: LayoutChangeEvent) => {
         // The handle the library reports as an input's parentScrollViewTarget; known once the ScrollView is laid out.
         scrollHandle.value = findNodeHandle(scrollRef.current) ?? -1;
@@ -157,6 +175,7 @@ export function useKeepCaretVisible(existingRef?: React.RefObject<ScrollView | n
 
     return {
         scrollRef,
+        reveal,
         scrollProps: { onLayout, onScroll, onContentSizeChange, scrollEventThrottle: 32 },
     };
 }

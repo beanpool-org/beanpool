@@ -10,7 +10,9 @@
  * photo that is ready late. Then HOST AND AUDIENCE: who hosts x how the form was opened x what changed under it.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-vi.mock('../../components/useKeepCaretVisible', () => ({ useKeepCaretVisible: () => ({ scrollRef: { current: null }, scrollProps: {} }) }));
+// What a form asked to have brought into view (the real hook needs the keyboard library's native side).
+const revealed = vi.hoisted(() => ({ now: [] as unknown[] }));
+vi.mock('../../components/useKeepCaretVisible', () => ({ useKeepCaretVisible: () => ({ scrollRef: { current: null }, scrollProps: {}, reveal: (v: unknown) => { revealed.now.push(v); } }) }));
 import Module from 'node:module';
 import { act, createElement, forwardRef, useImperativeHandle } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -23,7 +25,9 @@ const alerts = vi.hoisted(() => ({ said: [] as string[], buttons: [] as Array<{ 
 vi.mock('react-native', async () => {
     const native = (await import('./profile-events-words-harness')).nativeMock(alerts) as Record<string, any>;
     // The harness doesn't draw which chip is chosen: here a chosen one is found by `on:` and its words.
-    const Pressable = (props: Record<string, any>) => createElement(native.Pressable, props.accessibilityState?.selected && !props.testID ? { ...props, testID: `on:${props.accessibilityLabel}` } : props);
+    // The location chips carry testIDs, so theirs is said in the label.
+    const Pressable = (props: Record<string, any>) => createElement(native.Pressable, props.testID?.startsWith('listing-location-row-') ? { ...props, accessibilityLabel: `${props.testID}:${props.accessibilityState?.selected ? 'on' : 'off'}` }
+        : props.accessibilityState?.selected && !props.testID ? { ...props, testID: `on:${props.accessibilityLabel}` } : props);
     return { ...native, Pressable };
 });
 const params = vi.hoisted(() => ({ now: {} as Record<string, string> }));
@@ -606,5 +610,43 @@ describe('host and audience: the next tap sends exactly what the screen shows, o
         expect(whoSees()).toBe('no row');
         expect(node.patches).toHaveLength(2);
         expect(JSON.stringify(node.patches)).not.toMatch(/audience|targetGroup|author|ent-1|g2/i);
+    });
+});
+
+const chips = () => ['my-location', 'drop-pin'].map((c) => byId(`listing-location-row-${c}`)?.getAttribute('aria-label')?.split(':')[1]);
+/** The walk of 28 Dec: New Post's location row and its last row. */
+describe('New Post: the location row says which button set the pin', () => {
+    const dropPin = async () => { await click(holding('Drop a pin'), 'Drop a pin'); await click(byId('map'), 'the map'); await click(holding('Confirm Pin'), 'Confirm Pin'); };
+
+    it('neither is lit before there is a location', async () => {
+        await open({ newPost: 'offer' });
+        expect(chips()).toEqual(['off', 'off']);
+    });
+
+    it('Drop a pin, Confirm: Drop a pin is lit, not My location', async () => {
+        await open({ newPost: 'offer' });
+        await dropPin();
+        expect(byId('listing-location-row-set')).toBeTruthy();
+        expect(chips()).toEqual(['off', 'on']);
+    });
+
+    it('and still is when the unfinished post is continued', async () => {
+        await open({ newPost: 'offer' });
+        await type(boxOf('What do you need/offer?'), 'Lemons');
+        await dropPin();
+        await open({ newPost: 'offer' });
+        await pressAlert('Continue');
+        expect(chips()).toEqual(['off', 'on']);
+    });
+});
+
+describe('New Post: Who sees it, opened at the end of the form', () => {
+    it('asks the form to bring the row and its choices into view, once opened and not before', async () => {
+        await open({ newPost: 'offer' });
+        revealed.now.length = 0;
+        expect(byId('who-sees-it-everyone')).toBeNull();
+        await click(byId('who-sees-it-row'), 'Who sees it');
+        expect(byId('who-sees-it-everyone')).toBeTruthy();
+        expect(revealed.now).toHaveLength(1);
     });
 });

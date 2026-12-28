@@ -238,6 +238,10 @@ vi.mock('../../app/ThemeContext', async () => {
     };
 });
 const ME = { publicKey: 'me-key', privateKey: 'me-priv', callsign: 'Ana' };
+// The group's page over its chat: what is on it does not matter here, only that the chat knows it is there.
+vi.mock('../../components/GroupDetailModal', () => ({
+    GroupDetailModal: ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => (isOpen ? createElement('button', { 'aria-label': 'Close group page', onClick: onClose }) : null),
+}));
 vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => ({ identity: ME }) }));
 vi.mock('../../components/MemberAvatar', () => ({ MemberAvatar: () => createElement('span', { 'data-avatar': 'true' }) }));
 vi.mock('../node-post', () => ({
@@ -644,30 +648,55 @@ describe.each([['Android', 'android', false], ['Android 8', 'android', true], ['
  * Android, the app-wide notices on an iPhone): typing a report's details took the thread behind it to the newest line.
  */
 describe.each([['Android', 'android'], ['an iPhone', 'ios']] as const)('a report opened over a thread scrolled up, on %s', (_phone, os) => {
-    it.each([['a one-to-one chat', openDm], ['a group chat', openGroup]] as const)('%s: its own keyboard leaves the thread where it is; after it closes, a tap on the box shows the newest line', async (_name, openChat) => {
+    /** What the library tells the chat as a window opens over it, then as the member taps a text box in that window. */
+    const typesInTheWindow = () => {
+        act(() => { const k = keyboard.heard!; k.onMove({ height: 0 }); k.onEnd({ height: 0 }); });
+        // Another box than the chat's, so an iPhone names another.
+        act(() => { const k = keyboard.heard!; k.onStart({ height: 280, target: 99 }); k.onMove({ height: 140, target: 99 }); k.onMove({ height: 280, target: 99 }); k.onEnd({ height: 280, target: 99 }); });
+    };
+    /** The window closed and the keyboard with it, then the chat as it was: a tap on its box shows the newest line. */
+    async function closedThenTapped(close: string) {
+        await act(async () => { host.querySelector<HTMLElement>(`button[aria-label="${close}"]`)!.click(); });
+        await wait(SETTLED_MS);
+        act(() => { const k = keyboard.heard!; k.onMove({ height: 0 }); k.onEnd({ height: 0 }); });
+        expect(scrolled, 'closed').toEqual([]);
+        await tapBox();
+        expect(scrolled, 'a tap on the box').toContain(0);
+    }
+
+    it('a one-to-one chat: the report\'s own keyboard leaves the thread where it is; after it closes, a tap on the box shows the newest line', async () => {
         phone.os = os;
-        await openChat();
+        await openDm();
         setKeyboard(true);
         await wait(SETTLED_MS);
         const bubble = await bubbleOf('Is the ladder free?');
         await act(async () => { bubble.click(); bubble.click(); });
         for (let i = 0; i < 100 && !sheet(); i++) await wait(20);
         await act(async () => { host.querySelector<HTMLElement>('[data-testid="message-menu-report"]')!.click(); });
+        // An iPhone opens it once the menu has gone, on a fallback here (utils/screen-presented.ts).
+        for (let i = 0; i < 100 && !host.textContent!.includes('Report this message'); i++) await wait(50);
         await wait(SETTLED_MS);
         expect(host.textContent, 'the report sheet').toContain('Report this message');
 
-        // As it opens, then as the member taps its details box (another box, so an iPhone names another).
         scrolled.length = 0;
-        act(() => { const k = keyboard.heard!; k.onMove({ height: 0 }); k.onEnd({ height: 0 }); });
-        act(() => { const k = keyboard.heard!; k.onStart({ height: 280, target: 99 }); k.onMove({ height: 140, target: 99 }); k.onMove({ height: 280, target: 99 }); k.onEnd({ height: 280, target: 99 }); });
+        typesInTheWindow();
         expect(scrolled, 'typing in the report').toEqual([]);
+        await closedThenTapped('Close');
+    }, 30_000);
 
-        await act(async () => { host.querySelector<HTMLElement>('button[aria-label="Close"]')!.click(); });
-        await wait(SETTLED_MS);
-        act(() => { const k = keyboard.heard!; k.onMove({ height: 0 }); k.onEnd({ height: 0 }); });
-        expect(scrolled, 'closed').toEqual([]);
-        await tapBox();
-        expect(scrolled, 'a tap on the box').toContain(0);
+    it('a group chat: the keyboard of the group\'s page over it leaves the thread where it is; after it closes, a tap on the box shows the newest line', async () => {
+        phone.os = os;
+        standIn({
+            getGroupChat: { messages: [], canPost: true, isConvenor: false, readOnly: false },
+            fetchGroupDetails: { group: { id: 'g1', name: 'Bakers' }, members: [] },
+            groupScreenKeyringFor: { seenLocked: async () => false, noteShownRoster: () => {}, serveMissing: async () => {}, sync: async () => null },
+        });
+        await draw(createElement(GroupChatView as any, { kind: 'group', id: 'g1', initialName: 'Bakers', openInfo: true }));
+        for (let i = 0; i < 100 && !host.querySelector('button[aria-label="Close group page"]'); i++) await wait(20);
+        scrolled.length = 0;
+        typesInTheWindow();
+        expect(scrolled, 'typing on the group\'s page').toEqual([]);
+        await closedThenTapped('Close group page');
     }, 30_000);
 });
 

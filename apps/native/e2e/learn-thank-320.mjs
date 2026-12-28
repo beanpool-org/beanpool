@@ -42,8 +42,9 @@ const ADA = 'ada'.padEnd(64, '0');
 const TITLE = 'How recycling works at the tip';
 const NOTE = `Thanks for "${TITLE}"`;
 const ALERTS = {
-    'first-trade': ['First trade required', 'Direct sends are unlocked after your first completed trade on the Marketplace, and require a positive balance.'],
-    'positive-balance': ['Positive balance required', 'You can only send beans you currently hold — direct sends require a positive balance.'],
+    // core WALLET_WORDS: sendAfterTrade and sendNoneHeld, under the alert's one title.
+    'first-trade': ['Send Beans', 'You can send Beans after your first trade in the Market.'],
+    'positive-balance': ['Send Beans', 'You can only send Beans you hold. You hold none right now.'],
 };
 
 const STUBS = {

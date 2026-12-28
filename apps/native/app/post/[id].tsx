@@ -71,6 +71,7 @@ import { EventDetail } from '../../components/EventDetail';
 import { ListingCopyDetail } from '../../components/ListingCopy';
 import { ShowOnGlobalHostRow, listingForCopy } from '../../components/ShowOnGlobalRow';
 import { isHiddenAuthor } from '../../utils/posts-view';
+import { getBlockedUsers, BLOCKLIST_UPDATED_EVENT } from '../../utils/blocklist';
 import { shownPostAfterReload } from '../../utils/shown-post';
 import { useNodeProfile } from '../../utils/use-node-profile';
 import { ForumLinkedTopics } from '../../components/forum/ForumLinks';
@@ -553,6 +554,19 @@ function PostDetailModal() {
     const [reportDetails, setReportDetails] = useState('');
     const [submittingReport, setSubmittingReport] = useState(false);
     const [blockSheetOpen, setBlockSheetOpen] = useState(false);
+    // Whoever posted is already blocked (from their profile, opened over this listing): no Block for them here then.
+    const [authorBlocked, setAuthorBlocked] = useState(false);
+    const authorKey: string | undefined = post?.author_pubkey;
+    useEffect(() => {
+        let live = true;
+        const read = () => {
+            if (!authorKey) { setAuthorBlocked(false); return; }
+            getBlockedUsers().then((list) => { if (live) setAuthorBlocked(list.includes(authorKey)); }).catch(() => {});
+        };
+        read();
+        const sub = DeviceEventEmitter.addListener(BLOCKLIST_UPDATED_EVENT, read);
+        return () => { live = false; sub.remove(); };
+    }, [authorKey]);
     const [promptReviewForTx, setPromptReviewForTx] = useState<{ txId: string; targetPubkey: string; targetCallsign: string } | null>(null);
     const [showDealsSheet, setShowDealsSheet] = useState(false);
     const [showPinSheet, setShowPinSheet] = useState(false);
@@ -2899,7 +2913,7 @@ function PostDetailModal() {
                             >
                                 <Text style={{ color: colors.feedback.danger.fg, fontSize: 13, fontWeight: '700' }}>{t('🚩 Report Post')}</Text>
                             </Pressable>
-                            {canBlockAuthor && (
+                            {canBlockAuthor && !authorBlocked && (
                                 <>
                                     <Text style={{ color: colors.text.muted }}>•</Text>
                                     <Pressable testID="post-block" accessibilityRole="button" accessibilityLabel={blockAuthorLabel} style={{ minHeight: 48, justifyContent: 'center', flexShrink: 1 }} onPress={() => setBlockSheetOpen(true)}>

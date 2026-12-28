@@ -36,6 +36,7 @@ import { starter } from '../../components/home/StarterOffersSheet';
 import { FAB_BAND_DP } from '../fab-band';
 import { chatCardStyles } from '../../components/home/chat-parts';
 import { marketTileStyles } from '../../components/home/market-tile-styles';
+import { interestChipStyles } from '../../components/home/interest-chip-styles';
 import { CHAT_CARD_WORDS } from '../home-chat';
 import { notifyAskCardStyles } from '../../components/home/NotifyAskCard';
 import { notifyOnceWords } from '@beanpool/core';
@@ -49,6 +50,7 @@ const SCREEN = 320;
 const FONT_SCALE = 1.3;
 const s = homeStyles(lightColors) as unknown as Record<string, Record<string, unknown>>;
 const num = (v: unknown) => (typeof v === 'number' ? v : 0);
+const ic = interestChipStyles(lightColors) as unknown as Record<string, Record<string, unknown>>;
 const read = (rel: string) => fs.readFileSync(path.resolve(__dirname, '../..', rel), 'utf-8');
 
 function textWidth(text: string, fontSize: number, opts: { scale?: number; caps?: boolean; letterSpacing?: number } = {}): number {
@@ -113,19 +115,19 @@ describe('a card at 320dp × 1.3', () => {
     });
 
     it('every interest chip fits a card\'s width whole, so the grid wraps and no chip is cut (§9; Transport and Education too)', () => {
-        const pad = 2 * num(s.chip.paddingHorizontal) + 2 * num(s.chip.borderWidth);
+        const pad = 2 * num(ic.chip.paddingHorizontal) + 2 * num(ic.chip.borderWidth);
         // The 22 a server from #3408 I2 keeps, in the words the card draws (core's short word), starred: the widest each gets.
         const chips = interestChips({ interestIds: INTEREST_IDS });
         expect(chips).toHaveLength(22);
         for (const c of chips) {
-            const w = textWidth(`${c.emoji} ${c.short} ★`, num(s.chipText.fontSize)) + pad;
+            const w = textWidth(`${c.emoji} ${c.short} ★`, num(ic.chipText.fontSize)) + pad;
             expect(w, c.short).toBeLessThanOrEqual(CARD_INNER);
         }
         // A server from before it: the 17 categories, the same words.
         expect(interestChips(null).map(c => c.id)).toEqual(chips.filter(c => c.category).map(c => c.id));
-        expect(s.chips.flexWrap).toBe('wrap');
-        expect(s.chip.flexShrink).toBe(0);
-        expect(s.chip.maxWidth).toBe('100%');
+        expect(ic.chips.flexWrap).toBe('wrap');
+        expect(ic.chip.flexShrink).toBe(0);
+        expect(ic.chip.maxWidth).toBe('100%');
         // The card draws exactly those chips in exactly those words (HomeCardBodies.tsx InterestsBody), never its own list.
         const body = read('components/home/HomeCardBodies.tsx');
         const interests = body.slice(body.indexOf('export function InterestsBody'), body.indexOf('export function DealsBody'));
@@ -137,14 +139,14 @@ describe('a card at 320dp × 1.3', () => {
     });
 
     it('as tiles, three go across the card, each tall enough to tap, and a single word shrinks to fit rather than breaking', () => {
-        const gap = num(s.tiles.gap);
-        const share = parseFloat(String(s.tile.width)) / 100;
+        const gap = num(ic.tiles.gap);
+        const share = parseFloat(String(ic.tile.width)) / 100;
         expect(3 * share * CARD_INNER + 2 * gap).toBeLessThanOrEqual(CARD_INNER);
-        expect(num(s.chip.minHeight)).toBeGreaterThanOrEqual(HOME_TARGET_DP);
+        expect(num(ic.chip.minHeight)).toBeGreaterThanOrEqual(HOME_TARGET_DP);
         // Each chip's longest word, at the smallest the tile lets it shrink to (0.7), inside the tile.
-        const room = share * CARD_INNER - 2 * num(s.tile.paddingHorizontal) - 2 * num(s.chip.borderWidth);
+        const room = share * CARD_INNER - 2 * num(ic.tile.paddingHorizontal) - 2 * num(ic.chip.borderWidth);
         for (const c of interestChips({ interestIds: [...INTEREST_IDS] })) {
-            expect(longestWord(`${c.short} ★`, num(s.tileText.fontSize) * 0.7), c.short).toBeLessThanOrEqual(room);
+            expect(longestWord(`${c.short} ★`, num(ic.tileText.fontSize) * 0.7), c.short).toBeLessThanOrEqual(room);
         }
         const body = read('components/home/HomeCardBodies.tsx');
         expect(body).toContain("numberOfLines={label.includes(' ') ? 2 : 1} adjustsFontSizeToFit minimumFontScale={0.7}");
@@ -214,6 +216,7 @@ describe('a card at 320dp × 1.3', () => {
         expect(num(s.link.minHeight)).toBeGreaterThanOrEqual(48);
         expect(num(s.button.minHeight)).toBeGreaterThanOrEqual(48);
         expect(num(s.chip.minHeight)).toBeGreaterThanOrEqual(48);
+        expect(num(ic.chip.minHeight)).toBeGreaterThanOrEqual(48);
         expect(num(s.menuButton.width)).toBeGreaterThanOrEqual(48);
         expect(num(s.menuButton.height)).toBeGreaterThanOrEqual(48);
         expect(num(s.captionRow.minHeight)).toBeGreaterThanOrEqual(48);

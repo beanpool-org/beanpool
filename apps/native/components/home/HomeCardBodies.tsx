@@ -7,6 +7,7 @@ import { MemberAvatar } from '../MemberAvatar';
 import { ExampleListings } from '../ExampleListings';
 import { CategoryTile, type CategoryTileKind } from '../CategoryTile';
 import { ListPhoto } from '../ListPhoto';
+import { interestChipStyles } from './interest-chip-styles';
 import { resolvePulseThumbnailUrl } from '../../utils/pulse';
 import { eventHomeWhen, formatDistance } from '../../utils/events';
 import { closesInWords, type NeedsYouEntry } from '../../utils/needs-you';
@@ -137,6 +138,7 @@ export function InterestsBody({ interests, chips = OLDER_SERVER_CHIPS, colors, o
     interests: readonly string[]; chips?: readonly Interest[]; colors: AppColors; onToggle: (id: string) => void; askedPush?: boolean; phone?: NotifyPhone | null; showing?: boolean;
 }) {
     const s = homeStyles(colors);
+    const ic = interestChipStyles(colors);
     const notify = useNotifyLine(null, showing);
     const promise = notifyInterestsPromise(askedPush, notify.line?.state === 'done' ? ALLOWED_HERE : phone);
     // Eight chips and More (core foldInterestChips, the web's rule too). The stars the card opened with lead; a tap after that
@@ -158,7 +160,7 @@ export function InterestsBody({ interests, chips = OLDER_SERVER_CHIPS, colors, o
     return (
         <>
             <Text style={s.note} testID="home-interests-note">{promise ? t(ASKED_PUSH_WORDS.interestsNote) : t(INTERESTS_WORDS.line)}</Text>
-            <FabAware id="interests:chips" style={[s.chips, tiles && s.tiles]}>
+            <FabAware id="interests:chips" style={[ic.chips, tiles && ic.tiles]}>
                 {drawn.map(c => {
                     const on = interests.includes(c.id);
                     const label = t(c.short);
@@ -166,7 +168,7 @@ export function InterestsBody({ interests, chips = OLDER_SERVER_CHIPS, colors, o
                         <Pressable
                             key={c.id}
                             onPress={() => toggle(c.id)}
-                            style={({ pressed }) => [s.chip, tiles && s.tile, on && s.chipOn, pressed && !on && s.pressed]}
+                            style={({ pressed }) => [ic.chip, tiles && ic.tile, on && ic.chipOn, pressed && !on && ic.pressed]}
                             accessibilityRole="button"
                             accessibilityState={{ selected: on }}
                             accessibilityLabel={on ? t('{category}, starred', { category: label }) : t('{category}, not starred', { category: label })}
@@ -174,12 +176,12 @@ export function InterestsBody({ interests, chips = OLDER_SERVER_CHIPS, colors, o
                         >
                             {tiles ? (
                                 <>
-                                    <Text style={[s.chipText, on && s.chipTextOn]}>{c.emoji}</Text>
+                                    <Text style={[ic.chipText, on && ic.chipTextOn]}>{c.emoji}</Text>
                                     {/* One word shrinks to its tile rather than breaking; two or more take two lines. */}
-                                    <Text style={[s.chipText, s.tileText, on && s.chipTextOn]} numberOfLines={label.includes(' ') ? 2 : 1} adjustsFontSizeToFit minimumFontScale={0.7}>{label}{on ? ' ★' : ''}</Text>
+                                    <Text style={[ic.chipText, ic.tileText, on && ic.chipTextOn]} numberOfLines={label.includes(' ') ? 2 : 1} adjustsFontSizeToFit minimumFontScale={0.7}>{label}{on ? ' ★' : ''}</Text>
                                 </>
                             ) : (
-                                <Text style={[s.chipText, on && s.chipTextOn]}>{c.emoji} {label}{on ? ' ★' : ''}</Text>
+                                <Text style={[ic.chipText, on && ic.chipTextOn]}>{c.emoji} {label}{on ? ' ★' : ''}</Text>
                             )}
                         </Pressable>
                     );
@@ -187,13 +189,13 @@ export function InterestsBody({ interests, chips = OLDER_SERVER_CHIPS, colors, o
                 {!more && at.rest.length > 0 && (
                     <Pressable
                         onPress={() => setMore(true)}
-                        style={({ pressed }) => [s.chip, tiles && s.tile, s.chipMore, pressed && s.pressed]}
+                        style={({ pressed }) => [ic.chip, tiles && ic.tile, ic.chipMore, pressed && ic.pressed]}
                         accessibilityRole="button"
                         accessibilityState={{ expanded: false }}
                         testID="home-interest-more"
                     >
-                        <Text style={s.chipText}>{t('More')}</Text>
-                        <Text style={s.chipText} importantForAccessibility="no">›</Text>
+                        <Text style={ic.chipText}>{t('More')}</Text>
+                        <Text style={ic.chipText} importantForAccessibility="no">›</Text>
                     </Pressable>
                 )}
             </FabAware>

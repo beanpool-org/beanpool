@@ -619,7 +619,7 @@ describe('interests (§4.3, §6.2)', () => {
         expect(chipIds(card)).toEqual([...eight, 'more']);
         openMore();
         expect(chipIds(card)).toEqual([...INTEREST_IDS]);
-        expect(screen.getByTestId(`home-interest-${INTEREST_IDS[8]}`)).toHaveFocus();
+        await waitFor(() => expect(screen.getByTestId(`home-interest-${INTEREST_IDS[8]}`)).toHaveFocus());
     });
 
     it("the member's stars lead the eight, every star shows however many there are, and a tap moves no chip", async () => {

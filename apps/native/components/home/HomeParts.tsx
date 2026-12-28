@@ -423,12 +423,6 @@ function make(colors: AppColors) {
         chipOn: { backgroundColor: colors.accent.fill, borderColor: colors.accent.primary },
         chipText: { fontSize: 14, fontWeight: '700', color: colors.text.body },
         chipTextOn: { color: colors.text.onAccent },
-        chipMore: { flexDirection: 'row', columnGap: 4, borderStyle: 'dashed' },
-        // What are you into? on a small screen or with big text: tiles, three across, the picture over the word, so eight
-        // chips and More are three rows.
-        tiles: { gap: 6 },
-        tile: { width: '31%', paddingHorizontal: 2, paddingVertical: 2, borderRadius: 12 },
-        tileText: { fontSize: 12, textAlign: 'center', alignSelf: 'stretch' },
         note: { fontSize: 13, lineHeight: 18, color: colors.text.secondary, marginBottom: 6 },
         faces: { flexDirection: 'row', marginRight: 2, flexShrink: 0 },
     });

@@ -106,11 +106,7 @@ key, before a take-over brought the community's, is found the same way: its find
 key's, which no take-over carries, so the start that locks the copy again with the community's key
 clears it, and so does a deposit or a disconnect that carries the copy forward. The apps moved to these routes in S1 (web) and
 S2 (phone), and S3 deleted the name routes (`/api/recovery/lookup/:callsign`, `callsign` in `/collect`,
-`/collect/sso-nonce`, `/collect/sso`): no account is found by a typed name. An app from before S2
-asking one of those addresses gets 404 and one sentence in JSON (code `no_restore_by_name`), never a 401
-or an empty page; a phone from 1.3.4 shows its own "Can't reach the community right now" for it, which
-is why S3 reaches nodes only in the same release as the S2 phone build, nodes first and the app the
-same day (Marty, 2026-11-09).
+`/collect/sso-nonce`, `/collect/sso`): no account is found by a typed name.
 
 **Before #750** the phone made two-part copies, `seed = A ⊕ B`: `A` (the hub) in the clear in the
 node's database, `B` sealed to the `sub`. #750 replaced them for correctness (an unauthenticated

@@ -27,8 +27,9 @@ const ME = { publicKey: 'a'.repeat(64), privateKey: '00'.repeat(48), callsign: '
 const TOUR_ENDED = { v: 1 as const, state: 'skipped' as const, at: '2026-10-01T00:00:00.000Z' };
 const LAYOUT = { v: 2, cards: [{ id: 'interests', type: 'interests' }, { id: 'market', type: 'market' }], dismissed: {}, updatedAt: null };
 const PROMISE = "Tap a few. What you star comes first here and in the Market, and we'll tell you when a neighbour asks for it.";
-const NO_PROMISE = 'Tap a few. What you star comes first here and in the Market.';
-const NOT_SENT_HERE = 'Tap what you like: those come first on Home and in the Market. Nothing is hidden.';
+// Without the promise the card says its one short line, core's INTERESTS_WORDS.line (small-screens design SM7).
+const NO_PROMISE = 'Star what you like to see it first.';
+const NOT_SENT_HERE = NO_PROMISE;
 const STAR_LINE = 'Hear when a neighbour asks for one of these.';
 
 function home(askedPush: boolean): HomeRead {

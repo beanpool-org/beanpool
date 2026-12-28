@@ -149,8 +149,10 @@ async function main(): Promise<void> {
     assert(JSON.stringify(ids) === JSON.stringify([n4, n3, n2, n1]),
         `with no stars: other members' open Needs, the newest made first; not her own, not an Offer (${show(ids)})`);
     const keys = Object.keys(plain?.items?.[0] ?? {}).sort();
-    assert(JSON.stringify(keys) === JSON.stringify(['category', 'createdAt', 'id', 'photoUrl', 'priceType', 'price_c', 'title']),
-        `a row carries the Market card's fields and no more: id, title, category, price_c (whole hundredths), priceType, createdAt, photoUrl (${show(keys)})`);
+    assert(JSON.stringify(keys) === JSON.stringify(['by', 'category', 'createdAt', 'id', 'photoUrl', 'priceType', 'price_c', 'title']),
+        `a row carries the Market card's fields and no more: id, title, category, price_c (whole hundredths), priceType, createdAt, photoUrl, and who asked (${show(keys)})`);
+    assert(plain?.items?.[0]?.by === 'AskEve' && plain?.items?.find((i: any) => i.id === n1)?.by === 'AskBen',
+        `a row names who asked (${show(plain?.items?.map((i: any) => i.by))})`);
     const row1 = plain?.items?.find((i: any) => i.id === n1);
     assert(row1?.title === 'Ben wants a trailer' && row1?.category === 'tools' && row1?.price_c === 3000 && row1?.priceType === 'hourly'
         && typeof row1?.createdAt === 'string' && Math.abs(Date.parse(row1.createdAt) - (Date.now() - 4 * HOUR)) < 60_000 && typeof row1?.photoUrl === 'string',
@@ -201,6 +203,19 @@ async function main(): Promise<void> {
     const noGroup = (await askedOf(ana))?.items?.map((i: any) => i.id);
     assert(!noGroup?.includes(n2) && noGroup?.includes(n1), `a group's Need she is not in is not there, as the Market reads it (${show(noGroup)})`);
     db.prepare("UPDATE posts SET audience_scope = 'public', target_group_id = NULL WHERE id = ?").run(n2);
+
+    // Thirty days (small-screens design SM7, sweep W3): up to its thirtieth day a Need is asked, after it not. An old one
+    // edited just now is still old, and takes no newer Need's row.
+    madeAgo(n1, 29 * DAY); madeAgo(n2, 30 * DAY - 60_000); madeAgo(n3, 30 * DAY + 60_000, 1_000); madeAgo(n4, 31 * DAY, 1_000);
+    const month = (await askedOf(ana))?.items?.map((i: any) => i.id);
+    assert(JSON.stringify(month) === JSON.stringify([n1, n2]), `a Need asked 29 or 30 days ago is listed, one past 30 days is not (${show(month)})`);
+    setInterests(ana, ['transport']);
+    const oldStar = (await askedOf(ana))?.items?.map((i: any) => i.id);
+    assert(JSON.stringify(oldStar) === JSON.stringify([n1, n2]), `a star does not bring an old Need back (${show(oldStar)})`);
+    setInterests(ana, []);
+    madeAgo(n1, 31 * DAY); madeAgo(n2, 45 * DAY);
+    assert((await askedOf(ana)) === undefined, `with every Need older than 30 days there is no card, not an empty one (${show(await askedOf(ana))})`);
+    madeAgo(n1, 4 * HOUR); madeAgo(n2, 3 * HOUR); madeAgo(n3, 2 * HOUR); madeAgo(n4, 1 * HOUR);
 
     // ── 3. Built only when asked; the layout; who is answered ───────────────────────────────────────────────────────────
     const b0 = homeCardBuilds.asked ?? 0;
@@ -262,8 +277,10 @@ async function main(): Promise<void> {
 
     // ── 5. Nothing private on a row ──────────────────────────────────────────────────────────────────────────────────────
     const text = JSON.stringify((await askedOf(ana))?.items ?? []);
-    assert(text.length > 10 && !/Private description words|AskBen|AskCy|AskDee|AskEve|authorPublicKey|authorCallsign|lat"|lng"|description/.test(text),
-        `a row names no author, gives no description and no place (${text.slice(0, 200)})`);
+    // The author's name is on the row (`by`, since SM7: the Market's card says it to the same reader); their key is not.
+    assert(text.length > 10 && !/Private description words|authorPublicKey|authorCallsign|lat"|lng"|description/.test(text)
+        && ![ben, cy, dee, eve].some(who => text.includes(who.pubKeyHex)),
+        `a row gives no author's key, no description and no place (${text.slice(0, 200)})`);
     assert(se.getMember(ana.pubKeyHex) !== undefined, 'setup sanity: the reader is a member');
 
     // ── 6. Someone she blocked is not on her Home (bug + UX sweep, 23 Dec 2026, B7) ────────────────────────────────────────

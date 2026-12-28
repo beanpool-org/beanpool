@@ -70,7 +70,7 @@ import { ForumVisitorHomeBody } from '../../components/home/ForumVisitorHomeBody
 import {
     HOME_DOORBELL_SETTLE_MS, HOME_HINT_LINE, HOME_SAFETY_POLL_MS, NOT_ON_ACCOUNT_LINE, NOTHING_TO_SHOW_LINE, SKY_NO_PLACE_LINE, addCard, addedLine, arrangeCards, listOf, moveCardTo, searchCardFor, askPinned, canMoveCard, canRemoveCard, cardLabelName, cardOnNode, cardRowName,
     canTailor, cardCaption, cardName, cardOrder, cardsToAsk, cardsToDraw, changeCardSettings, createDoorbellDebounce, dismissCommunityWelcome, dismissSafety, stampDismissed, homeCrowdFor, isHomeDoorbellFor,
-    effectiveInterests, shownLayout, firstSteps, homeBeansPreview, interestChips, invitesForReader, localNeeds, marketForward, marketInOrder, mergeNeeds, moveCard,
+    askedRows, effectiveInterests, shownLayout, firstSteps, homeBeansPreview, interestChips, invitesForReader, localNeeds, marketForward, marketInOrder, mergeNeeds, moveCard,
     ownMarkedSave, pickLayout, pickerGroups, pinnedCards, heardAtHome, rememberMarkSent, removeCard, removedLine, resetLayout, safetyWord, sameList, skyOf, starredFirst,
     welcomeFacts, welcomeShapeFor, welcomeUp, LEARN_OPENS, isArrivingCard, keepCard, homeNotifyLive,
     type HomeAnswer, type HomeCardInstance, type HomeLayout, type HomeRole, type LocalNeeds, type MarkSent, type PickerRow, type StepLine,
@@ -1604,7 +1604,7 @@ export default function HomeScreen() {
             // The stars first again here: the phone's can be newer than its answer (marketInOrder's reason); the node ordered the rest.
             case 'asked': return c.asked ? frame(
                 <AskedBody
-                    items={starredFirst(c.asked.items, i => ({ category: i.category, tags: i.tags }), interests)}
+                    items={starredFirst(askedRows(c.asked.items, now), i => ({ category: i.category, tags: i.tags }), interests)}
                     nodeUrl={answeredBy}
                     showsBeans={showsBeans}
                     colors={colors}

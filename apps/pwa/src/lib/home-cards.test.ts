@@ -15,7 +15,7 @@ import { CHAT_CARD_WORDS, chatCardFor, chatLineText, chatLinesShown } from './ho
 import { dateWords as frDates } from '@beanpool/core/words-dates/fr';
 import {
     HOME_CARD_IDS, SKY_NO_PLACE_LINE, beansLines, cardTitle, closesWords, communityFacts, communityLine, dealTitleLine, decideLine, enterpriseLatestLine, findBody, findListed, findOffersStart, joinedLine, monthSummaryLine, probationSentence, searchCardFor, shownFrame, skyOf,
-    askedFacts, starredFirst, stepLines, stepsSaySomething, toggleInterest, usePhoneAppCardDue, wayBackAtHome, wayBackOf, type HomeAnswer, type HomeCards, type HomeMe, type ShownOptions,
+    askedFacts, askedRows, starredFirst, stepLines, stepsSaySomething, toggleInterest, usePhoneAppCardDue, wayBackAtHome, wayBackOf, type HomeAnswer, type HomeCards, type HomeMe, type ShownOptions,
     homeEventWhere,
 } from './home-cards';
 import { cardsToAsk, type HomeLayoutV2 } from './home-layout';
@@ -609,6 +609,22 @@ describe('Asked near you, and the First steps line for a Need (cold-start N2)', 
         expect(shown(answer({ ...base, asked: { items: [need('n1')] } }, { me: me() }), { now: NOW }, onList)).toContain('asked');
         expect(shown(answer({ ...base }, { me: me() }), { now: NOW }, onList)).not.toContain('asked');
         expect(shown(answer({ ...base, asked: { items: [] } }, { me: me() }), { now: NOW }, onList)).not.toContain('asked');
+    });
+
+    it('a Need asked more than 30 days ago is not listed, and a card of only such Needs is not drawn (slice SM7)', () => {
+        const at = (ms: number) => need(`d${ms}`, { createdAt: new Date(NOW - ms).toISOString() });
+        const day = 86_400_000;
+        const items = [at(29 * day), at(30 * day), at(30 * day + 1), at(31 * day)];
+        expect(askedRows(items, NOW).map(i => i.id)).toEqual([items[0].id, items[1].id]);
+        const base = { steps, market, community };
+        expect(shown(answer({ ...base, asked: { items } }, { me: me() }), { now: NOW }, onList)).toContain('asked');
+        // A kept answer read again later: what has grown old since goes, and the card with it.
+        expect(shown(answer({ ...base, asked: { items } }, { me: me() }), { now: NOW + 2 * day }, onList)).not.toContain('asked');
+    });
+
+    it('a row says who asked, before the price', () => {
+        expect(askedFacts(need('a', { by: 'Vic', price_c: 2000 }), true, beansWords)).toMatch(/^Vic · 20 Beans · .+/);
+        expect(askedFacts(need('a', { by: 'Uma', createdAt: 'nonsense' }), false, beansWords)).toBe('Uma');
     });
 
     it('the starter set holds it after the Market, and a list that does not name it never asks for it', () => {

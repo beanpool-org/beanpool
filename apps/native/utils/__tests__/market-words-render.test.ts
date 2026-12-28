@@ -548,6 +548,21 @@ describe('the Market in the pseudo-locale: every word on it came through t() (wo
         }
     });
 
+    // The list's "tap to close" layer is under the block that carries the title, so a tap there did nothing (walk of 1.4.12).
+    it('the open category panel closes with a tap on the title, and the Pulse door on that line still opens the Pulse', async () => {
+        await renderIn('en');
+        await click(byLabel('Filter by category'), 'the category chip');
+        expect(byLabel('Close categories'), 'open').not.toBeNull();
+        await click(byTestId('page-title-market'), 'the title');
+        expect(byLabel('Close categories'), 'closed').toBeNull();
+
+        await click(byTestId('page-title-market'), 'the title with nothing open');
+        expect([byLabel('Close categories'), nav.pushed]).toEqual([null, []]);
+        await click(byLabel('Filter by category'), 'the category chip');
+        await click(byTestId('market-pulse-door'), 'the Pulse door');
+        expect(nav.pushed).toEqual(['/pulse']);
+    });
+
     it('the category tiles, More, the distance picker, Your deals (every tab) and the +', async () => {
         await renderIn('xx');
         await click(byLabel(pseudoLocalise('Filter by category')), 'the category chip');

@@ -68,14 +68,14 @@ A group's chat is end-to-end encrypted: only the group's members can read it, no
 - A message that does not check out as written by a member shows as **Unverified**, as nobody's, with **This message couldn't be verified.** A message whose key has not reached your phone yet reads **Waiting for the key to this message.**
 - If your community's server is older and cannot lock group chats yet, the chat says the server can read it, and that it will be locked once the server is updated. When it is updated, the group's earlier messages, which the server could read, are removed, and a line in the chat says so. Each earlier message then reads **An earlier message was removed when this chat was locked**, and several in a row show as one line, such as **11 earlier messages removed when this chat was locked**.
 
-In the web app your group chats are in **Chat**, marked 👥. You can read and write there, end-to-end encrypted as on the phone: reply, react, edit for 15 minutes, delete, remove, mute notifications, search the chat and report someone's message (**Report**, under it). Tap the group's name at the top of its chat to open the group. The chat's **⋮** menu has **Group info**, **Invite people** (convenors), **Mute notifications** and **Search this chat**. An enterprise's chat is not encrypted: see "Messages".
+In the web app your group chats are in **Chat**, marked 👥. You can read and write there, end-to-end encrypted as on the phone: reply, react, edit for 15 minutes, delete, remove, mute notifications, search the chat and report someone's message (**Report**, in its menu). Tap the group's name at the top of its chat to open the group. The chat's **⋮** menu has **Group info**, **Invite people** (convenors), **Mute notifications** and **Search this chat**. An enterprise's chat is not encrypted: see "Messages".
 
 ## Talking in a group's chat
 
-A group's chat works exactly like a chat with one person. On the phone, tap a message, or press and hold it, and a menu opens from the bottom (in the web app the words are under each message):
+A group's chat works exactly like a chat with one person. Tap a message, or press and hold it, and a menu opens from the bottom (with a mouse, click the small arrow on its corner, or right-click it, and the menu opens beside it):
 
 - **Reply** quotes it above what you write next. Tap the quote to jump back to what it answers.
-- **React**: on the phone, the seven emojis at the top of the menu. One each; tap it again to take it back. The reactions show as a badge under the message.
+- **React**: the seven emojis at the top of the menu. One each; tap it again to take it back. The reactions show as a badge under the message.
 - **Copy** puts the message's words on your clipboard.
 - **Edit**, on your own messages, for 15 minutes. The message then shows **edited**. Photos cannot be edited.
 - **Delete**, on your own messages, at any time. It asks **Delete for everyone?** once, and the message then reads **This message was deleted** to everyone in the group.

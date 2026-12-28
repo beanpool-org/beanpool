@@ -21,6 +21,7 @@ import { chooseAndShowLanguage } from '../lib/language';
 import { useLanguage } from '../lib/useLanguage';
 import { formatDate, rowTime } from '@beanpool/core';
 import { webCatalog } from '../web-catalog.test-support';
+import { messageArrow, messageOffers, openMessageMenu } from '../message-menu.test-support';
 /** The ru words as the web app shows them: its own catalog, then core's (web-catalog.test-support.ts). */
 const ruWords = webCatalog('ru');
 
@@ -205,15 +206,26 @@ describe('Talk on the web in the pseudo-locale', () => {
         expect(bypassing(document.body, { others: OTHERS })).toEqual([]);
         fireEvent.click(within(sheet).getByRole('button', { name: xx('Cancel') }));
 
-        fireEvent.click(screen.getAllByRole('button', { name: xx('React to message') })[0]);
-        expect(screen.getByRole('button', { name: xx('React with {emoji}').replace('{emoji}', '😂') })).toBeInTheDocument();
+        // Bob's line's menu: the reactions, Reply, Copy, Report.
+        const asked = screen.getAllByText('Is the ladder still free?').find((el) => el.closest('.bp-line') && !el.closest('[data-testid="dm-quote"]'))!;
+        expect(messageArrow(asked)).toHaveAccessibleName(xx('Message menu'));
+        const menu = openMessageMenu(asked);
+        expect(within(menu).getByRole('button', { name: xx('React with {emoji}').replace('{emoji}', '😂') })).toBeInTheDocument();
+        expect(within(menu).getByTestId('message-menu-copy').textContent).toBe(xx('Copy'));
+        expect(within(menu).getByTestId('message-menu-report').textContent).toBe(xx('Report'));
         expect(bypassing(document.body, { others: OTHERS, said })).toEqual([]);
 
-        fireEvent.click(screen.getAllByRole('button', { name: xx('Reply to message') })[0]);
+        fireEvent.click(within(menu).getByTestId('message-menu-reply'));
         expect(document.body.textContent).toContain(xx('Replying to {name}').replace('{name}', 'Bob'));
         expect(bypassing(document.body, { others: OTHERS })).toEqual([]);
 
-        fireEvent.click(screen.getByRole('button', { name: xx('Edit message') }));
+        // The one line of mine that can still be edited.
+        const editable = screen.getAllByTestId('chat-bubble').filter((b) => messageOffers(b).includes('edit'));
+        expect(editable).toHaveLength(1);
+        const mine = openMessageMenu(editable[0]);
+        expect(within(mine).getByTestId('message-menu-edit').textContent).toBe(xx('Edit'));
+        expect(bypassing(document.body, { others: OTHERS })).toEqual([]);
+        fireEvent.click(within(mine).getByTestId('message-menu-edit'));
         expect(screen.getByText(xx('Editing message'))).toBeInTheDocument();
         expect(composer).toHaveAttribute('placeholder', xx('Edit message...'));
         expect(bypassing(document.body, { others: OTHERS })).toEqual([]);

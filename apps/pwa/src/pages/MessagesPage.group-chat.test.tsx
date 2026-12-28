@@ -19,6 +19,7 @@ import { forgetGroupKeys, groupKeyring, memoryGroupLockStore } from '../lib/grou
 import { sealLine, openLine } from '../lib/group-chat-crypto';
 import { fakeGroupNode, person, type FakeGroupNode } from '../lib/group-chat-fake-node.test-support';
 import { backToEnglish, showIn, xx } from '../words-xx.test-support';
+import { messageOffers, pressInMessageMenu } from '../message-menu.test-support';
 
 if (typeof window !== 'undefined' && window.HTMLElement) window.HTMLElement.prototype.scrollIntoView = vi.fn();
 
@@ -289,7 +290,7 @@ describe('photos in a locked group chat on the web (DESIGN-group-chat-photos-fab
         expect(screen.queryByTestId('chat-image-preview')).toBeNull();
         const bubble = document.getElementById(`msg-${line.id}`)!;
         expect(within(bubble).getByText('The gate is fixed')).toBeTruthy();
-        expect(within(bubble).queryByRole('button', { name: 'Edit message' })).toBeNull();
+        expect(messageOffers(bubble)).toEqual(['react', 'reply', 'copy', 'delete']);
     });
 
     it("a member's photo shows in their bubble with its caption; a reply to it quotes it as 🔒 Photo, in the chat and in the reply banner", async () => {
@@ -303,7 +304,7 @@ describe('photos in a locked group chat on the web (DESIGN-group-chat-photos-fab
         expect(within(bubble).getByText('Gate before')).toBeTruthy();
         expect(within(bubble).getByTestId('group-line-author').textContent).toBe('Ben');
         expect(screen.getByTestId('dm-quote').textContent).toBe('Ben🔒 Photo');
-        fireEvent.click(within(bubble).getByRole('button', { name: 'Reply to message' }));
+        await pressInMessageMenu(bubble, 'reply');
         expect(screen.getByText('Replying to Ben').parentElement?.textContent).toContain('🔒 Photo');
     });
 

@@ -8,9 +8,9 @@
  * phone or browser shows only there." under "Kept in this browser only."; showing my card opens this browser's door and the
  * switch closes it; a blocked person's card opens no box; a request takes no reply until Accept; an open chat has its box.
  * Changes to lines (X6): an edit reads "edited", a deleted line "This message was deleted", reactions under the line with mine
- * marked; a tap on a line in an open chat offers the chat's reactions and, on mine only, Edit message and Delete message. Report
- * message (X6 round 3): on every line of theirs not deleted, in every state of the chat, a request's included; the table of
- * chat states x lines says what a tap offers (core outsideLineActions, the phone's table too).
+ * marked; a line's menu in an open chat has the chat's reactions and, on mine only, Edit and Delete. Report (X6 round 3): on
+ * every line of theirs not deleted, in every state of the chat, a request's included; the table of chat states x lines says what
+ * the menu offers (core outsideLineActions, the phone's table too), and Copy with it wherever there are words (CH8).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
@@ -54,6 +54,8 @@ import { doorOpen, reportOutsideLine, sendFromBox, sendOutsideChange } from '../
 import { AddressCardPanel } from './AddressCardPanel';
 import { OutsideChatThread, outsideRoundNow } from './OutsideChats';
 import { outOfView, recordScrolls, stopRecordingScrolls } from '../chat-end-in-view.test-support';
+import type { ActionName } from '@beanpool/core/message-actions-vectors';
+import { messageOffers, openMessageMenu, pressInMessageMenu } from '../message-menu.test-support';
 
 const chatId = relayConversationId(BEN.key, SOL.key);
 
@@ -253,32 +255,33 @@ describe('changes to lines (X6)', () => {
         expect(screen.getByTestId('outside-line-reactions').textContent).toBe('👍2');
     });
 
-    it('a tap on their line: the chat\'s seven reactions and Report message, no Edit or Delete; a reaction is sent, and tapped again it is taken back', async () => {
+    it('their line\'s menu: the chat\'s seven reactions, Copy and Report, no Edit or Delete; a reaction is sent, and tapped again it is taken back', async () => {
         const { theirs } = await openWithLines();
         render(<OutsideChatThread chatId={chatId} onBack={() => {}} />);
-        fireEvent.click(await screen.findByText('Bikes at 3'));
-        const actions = await screen.findByTestId('outside-line-actions');
-        expect([...actions.querySelectorAll('button[aria-label^="React with"]')].map((b) => b.textContent)).toEqual(['👍', '❤️', '😂', '😮', '😢', '🙏', '😁']);
-        expect(screen.getByTestId('outside-line-report').textContent).toBe('Report message');
-        expect(screen.queryByTestId('outside-line-edit')).toBeNull();
-        expect(screen.queryByTestId('outside-line-delete')).toBeNull();
+        const line = await screen.findByText('Bikes at 3');
+        expect(messageOffers(line)).toEqual(['react', 'copy', 'report']);
+        const menu = openMessageMenu(line);
+        expect([...menu.querySelectorAll('button[aria-label^="React with"]')].map((b) => b.textContent)).toEqual(['👍', '❤️', '😂', '😮', '😢', '🙏', '😁']);
+        expect(screen.getByTestId('message-menu-report').textContent).toBe('Report');
+        expect(screen.getByTestId('message-menu-quote').textContent).toBe('Sol: Bikes at 3');
         fireEvent.click(screen.getByLabelText('React with ❤️'));
+        expect(screen.queryByTestId('message-menu')).toBeNull();
         await waitFor(() => expect(sendOutsideChange).toHaveBeenCalledWith(here.ctx, chatId, { kind: 'dm-reaction', lineId: theirs, emoji: '❤️' }));
         await here.ctx.store.putChange(BEN.key, chatId, { kind: 'dm-reaction', itemId: crypto.randomUUID(), lineId: theirs, author: BEN.key, at: Date.now(), emoji: '❤️' });
-        fireEvent.click(await screen.findByText('Bikes at 3'));
+        openMessageMenu(screen.getByText('Bikes at 3'));
         await waitFor(() => expect(screen.getByLabelText('React with ❤️').getAttribute('aria-pressed')).toBe('true'));
         fireEvent.click(screen.getByLabelText('React with ❤️'));
         await waitFor(() => expect(sendOutsideChange).toHaveBeenLastCalledWith(here.ctx, chatId, { kind: 'dm-reaction', lineId: theirs, emoji: '' }));
     });
 
-    it('a tap on my line: Edit message fills the box and Save sends the edit; Delete message asks first', async () => {
+    it('my line\'s menu: Edit fills the box, with the cursor in it, and Save sends the edit; Delete asks first', async () => {
         const { mine } = await openWithLines();
         render(<OutsideChatThread chatId={chatId} onBack={() => {}} />);
         fireEvent.change(await screen.findByTestId('outside-chat-input'), { target: { value: 'half a thought' } });
-        fireEvent.click(await screen.findByText('See you there'));
-        fireEvent.click(await screen.findByTestId('outside-line-edit'));
+        await pressInMessageMenu(await screen.findByText('See you there'), 'edit');
         const box = screen.getByTestId('outside-chat-input') as HTMLTextAreaElement;
         expect(box.value).toBe('See you there');
+        await waitFor(() => expect(document.activeElement).toBe(box));
         expect(screen.getByTestId('outside-chat-send').textContent).toBe('Save');
         fireEvent.change(box, { target: { value: 'See you at 4' } });
         fireEvent.click(screen.getByTestId('outside-chat-send'));
@@ -286,14 +289,12 @@ describe('changes to lines (X6)', () => {
         await waitFor(() => expect(screen.getByTestId('outside-chat-send').textContent).toBe('Send'));
         // What was typed before the edit is back in the box, never lost.
         expect((screen.getByTestId('outside-chat-input') as HTMLTextAreaElement).value).toBe('half a thought');
-        fireEvent.click(await screen.findByText('See you there'));
-        fireEvent.click(await screen.findByTestId('outside-line-delete'));
+        await pressInMessageMenu(await screen.findByText('See you there'), 'delete');
         expect(await screen.findByText('Delete for everyone?')).toBeTruthy();
         expect(screen.getByText('It will read "This message was deleted" for both of you.')).toBeTruthy();
         fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
         expect(sendOutsideChange).toHaveBeenCalledTimes(1);
-        fireEvent.click(await screen.findByText('See you there'));
-        fireEvent.click(await screen.findByTestId('outside-line-delete'));
+        await pressInMessageMenu(await screen.findByText('See you there'), 'delete');
         fireEvent.click(await screen.findByRole('button', { name: 'Delete' }));
         await waitFor(() => expect(sendOutsideChange).toHaveBeenLastCalledWith(here.ctx, chatId, { kind: 'dm-delete', lineId: mine }));
     });
@@ -303,8 +304,7 @@ describe('changes to lines (X6)', () => {
         vi.mocked(sendFromBox).mockClear();
         const first = render(<OutsideChatThread chatId={chatId} onBack={() => {}} />);
         fireEvent.change(await screen.findByTestId('outside-chat-input'), { target: { value: 'see you' } });
-        fireEvent.click(await screen.findByText('See you there'));
-        fireEvent.click(await screen.findByTestId('outside-line-edit'));
+        await pressInMessageMenu(await screen.findByText('See you there'), 'edit');
         fireEvent.change(screen.getByTestId('outside-chat-input'), { target: { value: 'See you at 4' } });
         // Back: the chat closes mid-edit.
         first.unmount();
@@ -324,8 +324,7 @@ describe('changes to lines (X6)', () => {
         vi.mocked(sendFromBox).mockClear();
         const first = render(<OutsideChatThread chatId={chatId} onBack={() => {}} />);
         fireEvent.change(await screen.findByTestId('outside-chat-input'), { target: { value: 'see you' } });
-        fireEvent.click(await screen.findByText('See you there'));
-        fireEvent.click(await screen.findByTestId('outside-line-edit'));
+        await pressInMessageMenu(await screen.findByText('See you there'), 'edit');
         first.unmount();
         render(<OutsideChatThread chatId={chatId} onBack={() => {}} />);
         fireEvent.click(await screen.findByTestId('outside-chat-edit-cancel'));
@@ -343,16 +342,13 @@ describe('changes to lines (X6)', () => {
         expect(screen.queryByTestId('outside-line-state')).toBeNull();
     });
 
-    it('a request\'s line offers Report message and no reactions; the report goes, blocks its sender, and Done goes back (design §3.5)', async () => {
+    it('a request\'s line offers Copy and Report, and no reactions; the report goes, blocks its sender, and Done goes back (design §3.5)', async () => {
         const line = crypto.randomUUID();
         await here.ctx.store.writeTheirs(BEN.key, { id: line, chatId, author: SOL.key, text: 'Hello Ben', replyTo: null, at: Date.now(), sealed: '{}' }, { home: SOL_HOME, name: 'Sol' }, 'request');
         const onBack = vi.fn();
         render(<OutsideChatThread chatId={chatId} onBack={onBack} />);
-        fireEvent.click(await screen.findByText('Hello Ben'));
-        expect(screen.getByTestId('outside-line-theirs').getAttribute('role')).toBe('button');
-        expect(screen.getByTestId('outside-line-report')).toBeTruthy();
-        expect(screen.queryAllByLabelText(/^React with/)).toHaveLength(0);
-        fireEvent.click(screen.getByTestId('outside-line-report'));
+        expect(messageOffers(await screen.findByText('Hello Ben'))).toEqual(['copy', 'report']);
+        await pressInMessageMenu(screen.getByText('Hello Ben'), 'report');
         const card = await screen.findByRole('dialog');
         expect(card.textContent).toContain('Report this message');
         expect(card.textContent).toContain('Reporting a request blocks its sender too.');
@@ -370,8 +366,7 @@ describe('changes to lines (X6)', () => {
         const { theirs } = await openWithLines();
         vi.mocked(reportOutsideLine).mockRejectedValueOnce(new Error('the server said no'));
         render(<OutsideChatThread chatId={chatId} onBack={() => {}} />);
-        fireEvent.click(await screen.findByText('Bikes at 3'));
-        fireEvent.click(screen.getByTestId('outside-line-report'));
+        await pressInMessageMenu(await screen.findByText('Bikes at 3'), 'report');
         fireEvent.click(await screen.findByRole('button', { name: 'Spam or scam' }));
         fireEvent.click(screen.getByRole('button', { name: 'Submit report' }));
         expect(await screen.findByText('That did not go through. Please try again.')).toBeTruthy();
@@ -383,19 +378,17 @@ describe('changes to lines (X6)', () => {
 
     /**
      * The rule, as the screen draws it (core outsideLineActions, the phone's table too): every line of theirs not deleted can be
-     * reported, in every state of the chat; only what changes the chat (reactions, Edit, Delete) needs it open. "blocked" is a
-     * chat as Block leaves it: declined, its sender blocked.
+     * reported, in every state of the chat; only what changes the chat (reactions, Edit, Delete) needs it open. Any line with
+     * words can be copied. "blocked" is a chat as Block leaves it: declined, its sender blocked.
      */
-    describe('what a tap on a line offers, in every state of the chat', () => {
+    describe('what a line\'s menu offers, in every state of the chat', () => {
         type State = 'request' | 'open' | 'declined' | 'blocked';
         type Line = 'theirs' | 'mine' | 'theirs, deleted' | 'mine, deleted';
-        const offers = (react: boolean, edit: boolean, remove: boolean, report: boolean) => ({ react, edit, remove, report });
-        const nothing = offers(false, false, false, false);
-        const table: Record<State, Record<Line, ReturnType<typeof offers>>> = {
-            request: { theirs: offers(false, false, false, true), mine: nothing, 'theirs, deleted': nothing, 'mine, deleted': nothing },
-            open: { theirs: offers(true, false, false, true), mine: offers(true, true, true, false), 'theirs, deleted': nothing, 'mine, deleted': nothing },
-            declined: { theirs: offers(false, false, false, true), mine: nothing, 'theirs, deleted': nothing, 'mine, deleted': nothing },
-            blocked: { theirs: offers(false, false, false, true), mine: nothing, 'theirs, deleted': nothing, 'mine, deleted': nothing },
+        const table: Record<State, Record<Line, ActionName[]>> = {
+            request: { theirs: ['copy', 'report'], mine: ['copy'], 'theirs, deleted': [], 'mine, deleted': [] },
+            open: { theirs: ['react', 'copy', 'report'], mine: ['react', 'copy', 'edit', 'delete'], 'theirs, deleted': [], 'mine, deleted': [] },
+            declined: { theirs: ['copy', 'report'], mine: ['copy'], 'theirs, deleted': [], 'mine, deleted': [] },
+            blocked: { theirs: ['copy', 'report'], mine: ['copy'], 'theirs, deleted': [], 'mine, deleted': [] },
         };
         for (const state of Object.keys(table) as State[]) {
             for (const kind of Object.keys(table[state]) as Line[]) {
@@ -427,17 +420,9 @@ describe('changes to lines (X6)', () => {
                     render(<OutsideChatThread chatId={chatId} onBack={() => {}} />);
                     await screen.findByTestId('outside-chat-kept-here');
                     const bubble = (await screen.findAllByTestId(mine ? 'outside-line-mine' : 'outside-line-theirs'))[0];
-                    fireEvent.click(bubble);
-                    const want = table[state][kind];
-                    expect({
-                        react: screen.queryAllByLabelText(/^React with/).length === 7,
-                        edit: !!screen.queryByTestId('outside-line-edit'),
-                        remove: !!screen.queryByTestId('outside-line-delete'),
-                        report: !!screen.queryByTestId('outside-line-report'),
-                    }).toEqual(want);
-                    const any = Object.values(want).some(Boolean);
-                    expect(bubble.getAttribute('role')).toBe(any ? 'button' : null);
-                    if (!any) expect(screen.queryByTestId('outside-line-actions')).toBeNull();
+                    expect(messageOffers(bubble)).toEqual(table[state][kind]);
+                    // Nothing to press in the line itself.
+                    expect(within(bubble).queryAllByRole('button')).toHaveLength(0);
                 });
             }
         }

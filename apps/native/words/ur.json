@@ -4862,9 +4862,7 @@
   "WHO CAN SEE IT": "کون دیکھ سکتا ہے",
   "{audience} Who can see it and who hosts it stay as they are.": "{audience} کون دیکھ سکتا ہے اور میزبان کون ہے یہ بدستور برقرار رہے گا۔",
   "POST AS": "بطور پوسٹ کریں",
-  "🔒 Only {name} members, because the group is hosting.": "🔒 صرف {name} کے اراکین، کیونکہ گروپ میزبانی کر رہا ہے۔",
   "{name} hosts for the whole community, so this event is not group-only.": "{name} پوری کمیونٹی کے لیے میزبانی کرتا ہے، اس لیے یہ ایونٹ صرف گروپ تک محدود نہیں ہے۔",
-  "This community": "یہ کمیونٹی",
   "Add a sign-in": "سائن اِن شامل کریں",
   "Show my 12 words": "میرے 12 الفاظ دکھائیں",
   "I still have my 12 words": "میرے پاس اب بھی اپنے 12 الفاظ موجود ہیں",
@@ -7123,5 +7121,6 @@
   "Sent\u0004message status": "ارسال شدہ",
   "What things usually cost here": "یہاں چیزیں عام طور پر کتنے کی ہوتی ہیں",
   "Your report has not gone yet. This phone keeps trying for 7 days.": "آپ کی رپورٹ ابھی نہیں گئی۔ یہ فون 7 دن تک کوشش کرتا رہے گا۔",
-  "Your report has not gone yet. This phone keeps trying until it does.": "آپ کی رپورٹ ابھی نہیں گئی۔ یہ فون اس کے بھیجے جانے تک کوشش کرتا رہے گا۔"
+  "Your report has not gone yet. This phone keeps trying until it does.": "آپ کی رپورٹ ابھی نہیں گئی۔ یہ فون اس کے بھیجے جانے تک کوشش کرتا رہے گا۔",
+  "the group": "گروپ"
 }

@@ -4698,9 +4698,7 @@
   "WHO CAN SEE IT": "SIAPA YANG DAPAT MELIHATNYA",
   "{audience} Who can see it and who hosts it stay as they are.": "{audience} Siapa yang dapat melihat dan siapa yang menjadi tuan rumah tetap seperti semula.",
   "POST AS": "POSTING SEBAGAI",
-  "🔒 Only {name} members, because the group is hosting.": "🔒 Hanya anggota {name}, karena grup menjadi tuan rumah.",
   "{name} hosts for the whole community, so this event is not group-only.": "{name} menjadi tuan rumah untuk seluruh komunitas, jadi acara ini bukan khusus grup.",
-  "This community": "Komunitas ini",
   "Add a sign-in": "Tambahkan akun masuk",
   "Show my 12 words": "Tampilkan 12 kataku",
   "I still have my 12 words": "Saya masih memiliki 12 kataku",
@@ -6865,5 +6863,6 @@
   "More · {n} ▾": "Lainnya · {n} ▾",
   "More ▾": "Lainnya ▾",
   "Your report has not gone yet. This phone keeps trying until it does.": "Laporanmu belum terkirim. Ponsel ini terus mencoba sampai terkirim.",
-  "Your report has not gone yet. This phone keeps trying for 7 days.": "Laporanmu belum terkirim. Ponsel ini terus mencoba selama 7 hari."
+  "Your report has not gone yet. This phone keeps trying for 7 days.": "Laporanmu belum terkirim. Ponsel ini terus mencoba selama 7 hari.",
+  "the group": "grup"
 }

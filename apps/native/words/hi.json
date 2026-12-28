@@ -4876,9 +4876,7 @@
   "WHO CAN SEE IT": "इसे कौन देख सकता है",
   "{audience} Who can see it and who hosts it stay as they are.": "{audience} इसे कौन देख सकता है और कौन इसे होस्ट करता है, यह वैसा ही रहेगा।",
   "POST AS": "के रूप में पोस्ट करें",
-  "🔒 Only {name} members, because the group is hosting.": "🔒 केवल {name} के सदस्य, क्योंकि समूह इसे होस्ट कर रहा है।",
   "{name} hosts for the whole community, so this event is not group-only.": "{name} पूरे समुदाय के लिए होस्ट करता है, इसलिए यह कार्यक्रम केवल समूह के लिए नहीं है।",
-  "This community": "यह समुदाय",
   "Add a sign-in": "साइन-इन जोड़ें",
   "Show my 12 words": "मेरे 12 शब्द दिखाएं",
   "I still have my 12 words": "मेरे पास अभी भी मेरे 12 शब्द हैं",
@@ -7123,5 +7121,6 @@
   "Sent\u0004message status": "भेजा गया",
   "What things usually cost here": "यहाँ चीज़ों की आम तौर पर कीमत क्या होती है",
   "Your report has not gone yet. This phone keeps trying for 7 days.": "आपकी रिपोर्ट अभी नहीं गई है। यह फ़ोन 7 दिनों तक कोशिश करता रहेगा।",
-  "Your report has not gone yet. This phone keeps trying until it does.": "आपकी रिपोर्ट अभी नहीं गई है। जब तक यह नहीं जाती, यह फ़ोन कोशिश करता रहेगा।"
+  "Your report has not gone yet. This phone keeps trying until it does.": "आपकी रिपोर्ट अभी नहीं गई है। जब तक यह नहीं जाती, यह फ़ोन कोशिश करता रहेगा।",
+  "the group": "समूह"
 }

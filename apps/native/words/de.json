@@ -4876,9 +4876,7 @@
   "WHO CAN SEE IT": "WER KANN ES SEHEN",
   "{audience} Who can see it and who hosts it stay as they are.": "{audience} Wer es sehen kann und wer Gastgeber ist, bleibt unverändert.",
   "POST AS": "VERÖFFENTLICHEN ALS",
-  "🔒 Only {name} members, because the group is hosting.": "🔒 Nur Mitglieder von {name}, da die Gruppe Gastgeber ist.",
   "{name} hosts for the whole community, so this event is not group-only.": "{name} ist Gastgeber für die gesamte Community, daher ist diese Veranstaltung nicht auf die Gruppe beschränkt.",
-  "This community": "Diese Community",
   "Add a sign-in": "Anmeldung hinzufügen",
   "Show my 12 words": "Meine 12 Wörter anzeigen",
   "I still have my 12 words": "Ich habe meine 12 Wörter noch",
@@ -7119,5 +7117,6 @@
   "More · {n} ▾": "Mehr · {n} ▾",
   "More ▾": "Mehr ▾",
   "Your report has not gone yet. This phone keeps trying until it does.": "Deine Meldung wurde noch nicht gesendet. Dieses Telefon versucht es weiter, bis es klappt.",
-  "Your report has not gone yet. This phone keeps trying for 7 days.": "Deine Meldung wurde noch nicht gesendet. Dieses Telefon versucht es 7 Tage lang weiter."
+  "Your report has not gone yet. This phone keeps trying for 7 days.": "Deine Meldung wurde noch nicht gesendet. Dieses Telefon versucht es 7 Tage lang weiter.",
+  "the group": "die Gruppe"
 }

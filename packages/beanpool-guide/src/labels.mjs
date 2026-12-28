@@ -55,6 +55,19 @@ export const LABEL_EXCEPTIONS = Object.freeze([
     'ml/market/lending-and-borrowing.md: **With**',
     'sw/market/lending-and-borrowing.md: **With**',
     'ta/market/lending-and-borrowing.md: **With**',
+    // "Everyone" is what the Who sees it line says of a post every member sees (core post-audience.ts). These two pages bold
+    // it for other things: who may read a decision's case, and the community's rule for who decides one. Each says it as its
+    // own sentence needs; the line's word would be wrong there.
+    'es/commons/decisions.md: **Everyone**',
+    'hi/commons/decisions.md: **Everyone**',
+    'ml/commons/decisions.md: **Everyone**',
+    'ur/commons/decisions.md: **Everyone**',
+    'el/commons/decisions.md: **Everyone**',
+    'fil/commons/decisions.md: **Everyone**',
+    'hi/about/rules.md: **Everyone**',
+    'zh-Hans/about/rules.md: **Everyone**',
+    'vi/about/rules.md: **Everyone**',
+    'ko/about/rules.md: **Everyone**',
 ]);
 
 const CONTEXT_SEPARATOR = '\u0004';

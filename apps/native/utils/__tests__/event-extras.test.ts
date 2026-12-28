@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { notifyLineWords } from '@beanpool/core';
 import {
-    DEFAULT_REMINDER_OFFSETS, REMINDER_OFFSETS, buildIcs, buildShareText, effectiveEventAudience, eventLink,
+    DEFAULT_REMINDER_OFFSETS, REMINDER_OFFSETS, buildIcs, buildShareText, eventLink,
     formatReminderChoice, formatReminderOffsets, googleCalendarUrl, icsEscape, icsFileName, icsFold, myEventAsPost,
     normaliseReminderOffsets, parseReminderOffsets, postIdFromLink, sortMyEvents, type MyEvent, type ShareableEvent,
 } from '../event-extras';
@@ -230,28 +230,5 @@ describe('"Your events" rows', () => {
         expect(post.interestedCount).toBeUndefined();
         expect(post.event_going_count).toBeUndefined();
         expect(post.event_interested_count).toBeUndefined();
-    });
-});
-
-// #1054's leftover: an enterprise event aimed at a group was refused by the node, with a confusing message
-// about signatures. The pair can no longer be chosen in either form, nor sent from one.
-describe('effectiveEventAudience — who can see an event', () => {
-    const me = { key: 'me', groupId: null };
-    const enterprise = { key: 'ent:ent-pubkey', groupId: null };
-    const group = { key: 'grp:grp-1', groupId: 'grp-1' };
-
-    it('an enterprise host clears a group audience: it hosts for the whole community', () => {
-        expect(effectiveEventAudience(enterprise, 'grp-1')).toBeNull();
-        expect(effectiveEventAudience(enterprise, null)).toBeNull();
-    });
-
-    it('a group host posts to its own group, whatever else was picked', () => {
-        expect(effectiveEventAudience(group, null)).toBe('grp-1');
-        expect(effectiveEventAudience(group, 'grp-2')).toBe('grp-1');
-    });
-
-    it('anyone else gets the audience they chose', () => {
-        expect(effectiveEventAudience(me, 'grp-1')).toBe('grp-1');
-        expect(effectiveEventAudience(me, null)).toBeNull();
     });
 });

@@ -38,6 +38,7 @@ const LIMIT_S = Number(process.env.COMPOSE_PANEL_LIMIT_S || 240);
 setTimeout(() => { console.error(`\nStopped after ${LIMIT_S} s, not finished.`); process.exit(2); }, LIMIT_S * 1000).unref();
 
 const ME = 'a'.repeat(64);
+const LONG_GROUP = 'The Tuesday evening community garden and compost crew';
 function answer(pathname) {
     // Each, the kilo and the year, the online event and the poll's Other: every row the form can draw.
     if (pathname === '/api/community/info') return { profile: 'local', pollOther: true, features: { beans: true, perItem: true, priceUnitsKgYear: true, onlineEvents: true } };
@@ -45,7 +46,8 @@ function answer(pathname) {
     if (pathname === '/api/enterprises/map') return { enterprises: [] };
     if (pathname === '/api/enterprises/statuses') return { enterprises: [] };
     if (pathname === '/api/treasuries') return { treasuries: [] };
-    if (pathname === '/api/groups') return [];
+    // In a group, with a long name: every form below also draws the Who sees it row (design SM6).
+    if (pathname === '/api/groups') return [{ id: 'g1', name: LONG_GROUP, viewerRole: 'member', viewerStatus: 'active' }];
     if (pathname === '/api/activity/feed') return { feed: [] };
     if (pathname === '/api/community/members') return [];
     if (pathname === '/api/events/mine') return [];
@@ -218,6 +220,11 @@ try {
             // Design SM4: the title box starts at or above 140 px.
             const titleTop = await panel.locator('[data-field="title"] input').evaluate((el) => el.getBoundingClientRect().top);
             check(titleTop <= 140, `${tag} need: the title box starts at ${px(titleTop)}, at or above 140px`);
+
+            // Who sees it: the group chosen, its long name on the row.
+            await panel.locator('#who-sees-it').selectOption('group:g1');
+            check(await panel.locator('#who-sees-it option:checked').textContent() === LONG_GROUP, `${tag} need for a group: the row names the group`);
+            await judgePanel('need for a group', true);
 
             // 6. Your deals: In Progress (with its count), My Posts, History; then with Bills as the fourth.
             for (const bills of [false, true]) {

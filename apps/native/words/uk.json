@@ -5214,9 +5214,7 @@
   "WHO CAN SEE IT": "ХТО МОЖЕ БАЧИТИ",
   "{audience} Who can see it and who hosts it stay as they are.": "{audience} Коло глядачів та організатори залишаються без змін.",
   "POST AS": "ПУБЛІКУВАТИ ВІД ІМЕНІ",
-  "🔒 Only {name} members, because the group is hosting.": "🔒 Лише учасники групи {name}, оскільки група є організатором.",
   "{name} hosts for the whole community, so this event is not group-only.": "{name} організовує для всієї спільноти, тому ця подія не лише для групи.",
-  "This community": "Ця спільнота",
   "Add a sign-in": "Додати спосіб входу",
   "Show my 12 words": "Показати мої 12 слів",
   "I still have my 12 words": "Я все ще маю мої 12 слів",
@@ -7627,5 +7625,6 @@
   "More · {n} ▾": "Ще · {n} ▾",
   "More ▾": "Ще ▾",
   "Your report has not gone yet. This phone keeps trying until it does.": "Ваша скарга ще не надіслалася. Цей телефон повторюватиме спроби, доки вона не надійде.",
-  "Your report has not gone yet. This phone keeps trying for 7 days.": "Ваша скарга ще не надіслалася. Цей телефон повторюватиме спроби протягом 7 днів."
+  "Your report has not gone yet. This phone keeps trying for 7 days.": "Ваша скарга ще не надіслалася. Цей телефон повторюватиме спроби протягом 7 днів.",
+  "the group": "група"
 }

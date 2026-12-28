@@ -4862,9 +4862,7 @@
   "WHO CAN SEE IT": "QUIÉN PUEDE VERLO",
   "{audience} Who can see it and who hosts it stay as they are.": "{audience} Quién puede verlo y quién lo organiza permanecen igual.",
   "POST AS": "PUBLICAR COMO",
-  "🔒 Only {name} members, because the group is hosting.": "🔒 Solo miembros de {name}, porque el grupo lo organiza.",
   "{name} hosts for the whole community, so this event is not group-only.": "{name} organiza para toda la comunidad, por lo que este evento no es solo para el grupo.",
-  "This community": "Esta comunidad",
   "Add a sign-in": "Añadir un inicio de sesión",
   "Show my 12 words": "Mostrar mis 12 palabras",
   "I still have my 12 words": "Aún tengo mis 12 palabras",
@@ -7122,5 +7120,6 @@
   "More · {n} ▾": "Más · {n} ▾",
   "More ▾": "Más ▾",
   "Your report has not gone yet. This phone keeps trying until it does.": "Tu reporte aún no se ha enviado. Este teléfono seguirá intentando hasta enviarlo.",
-  "Your report has not gone yet. This phone keeps trying for 7 days.": "Tu reporte aún no se ha enviado. Este teléfono seguirá intentando durante 7 días."
+  "Your report has not gone yet. This phone keeps trying for 7 days.": "Tu reporte aún no se ha enviado. Este teléfono seguirá intentando durante 7 días.",
+  "the group": "el grupo"
 }

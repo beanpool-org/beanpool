@@ -1,9 +1,9 @@
 /**
  * A member starts one poll a week for the whole community (Marty, 4 Nov 2026). The node holds it (apps/server engine/poll-week.ts);
  * this is what both apps say BEFORE the member types: when the node says the next community poll cannot start yet, the poll form
- * opens as a notice with the day, not as an empty form. A poll for one of the member's groups is not held to the week, so the web
- * app, whose poll form can aim at a group, says that too (the phone's poll form is the community's alone). One module for the
- * phone and the web app, so they read the node's answer, and say it, the same way.
+ * opens as a notice with the day, not as an empty form. A poll for one of the member's groups is not held to the week, so the
+ * notice says that too, to a member who has one. One module for the phone and the web app, so they read the node's answer, and
+ * say it, the same way.
  *
  * The node answers GET /api/marketplace/polls/next-start with `{ nextAt }`: an ISO time, or null when the member may start a
  * community poll now (an owner or an admin always: their limit is the one in Settings). A node from before this rule answers 404, an offline
@@ -33,10 +33,7 @@ export function pollWeekNotice(nextAtMs: number): string {
     return t('You can start one community poll a week. Your next one can start on {date}.', { date: formatDate(new Date(nextAtMs), 'weekday-day-month') });
 }
 
-/**
- * The line after the notice, for a member who has a group to aim a poll at: a poll for a group is not held to the week.
- * Only the web app shows it; the phone's poll form has no group choice.
- */
+/** The line after the notice, for a member with a group to aim a poll at (the Who sees it row stands above it). */
 export function pollWeekGroupNote(): string {
-    return t('You can still start a poll for one of your groups. Choose Group above.');
+    return t('You can still start a poll for one of your groups. Pick the group above.');
 }

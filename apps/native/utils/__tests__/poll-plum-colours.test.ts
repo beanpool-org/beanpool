@@ -43,6 +43,8 @@ vi.mock('../../app/ThemeContext', () => {
 vi.mock('../../components/MemberAvatar', () => ({ MemberAvatar: () => null }));
 vi.mock('../../components/showcase/LocalCommunityMark', () => ({ LocalCommunityMark: () => null }));
 vi.mock('../db', () => ({
+    // The poll form asks for the member's groups (Who sees it): none here, so no row.
+    fetchGroups: async () => [],
     getPollNextStart: async () => null,
     isOwnerOrAdminHere: async () => false,
     votePoll: vi.fn(() => new Promise(() => {})), closePoll: vi.fn(), isOwnerHere: vi.fn(async () => false), createPost: vi.fn(),

@@ -5214,9 +5214,7 @@
   "WHO CAN SEE IT": "КТО МОЖЕТ ВИДЕТЬ",
   "{audience} Who can see it and who hosts it stay as they are.": "{audience} Аудитория и организаторы остаются без изменений.",
   "POST AS": "ОПУБЛИКОВАТЬ ОТ ИМЕНИ",
-  "🔒 Only {name} members, because the group is hosting.": "🔒 Только участники {name}, так как группа организует событие.",
   "{name} hosts for the whole community, so this event is not group-only.": "{name} организует событие для всего сообщества, поэтому оно доступно не только группе.",
-  "This community": "Это сообщество",
   "Add a sign-in": "Привязать способ входа",
   "Show my 12 words": "Показать мои 12 слов",
   "I still have my 12 words": "Мои 12 слов у меня",
@@ -7627,5 +7625,6 @@
   "Sent\u0004message status": "Отправлено",
   "What things usually cost here": "Сколько здесь обычно всё стоит",
   "Your report has not gone yet. This phone keeps trying for 7 days.": "Ваша жалоба ещё не отправилась. Этот телефон будет пробовать ещё 7 дней.",
-  "Your report has not gone yet. This phone keeps trying until it does.": "Ваша жалоба ещё не отправилась. Этот телефон продолжит пробовать, пока она не уйдёт."
+  "Your report has not gone yet. This phone keeps trying until it does.": "Ваша жалоба ещё не отправилась. Этот телефон продолжит пробовать, пока она не уйдёт.",
+  "the group": "группа"
 }

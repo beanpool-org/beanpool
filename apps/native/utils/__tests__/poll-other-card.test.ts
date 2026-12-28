@@ -29,6 +29,8 @@ vi.mock('../../app/ThemeContext', () => ({
 vi.mock('../../components/MemberAvatar', () => ({ MemberAvatar: () => null }));
 vi.mock('../../components/showcase/LocalCommunityMark', () => ({ LocalCommunityMark: () => null }));
 vi.mock('../db', () => ({
+    // The poll form asks for the member's groups (Who sees it): none here, so no row.
+    fetchGroups: async () => [],
     // The poll form asks when this member may start their next poll (poll-once-a-week): null = now.
     getPollNextStart: async () => null,
     // The poll form asks the signer's role for its 30 and 90 day lengths (poll-length-render.test.ts): a member here.

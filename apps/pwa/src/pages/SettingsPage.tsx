@@ -2248,6 +2248,8 @@ export function BeanPoolSettingsGroup({ onHelp, onSuggest, feedbackLive = FEEDBA
                             <span className="text-xl" aria-hidden="true">💻</span>
                             <span className="flex-1 min-w-0">
                                 <span className="block">{t('Install on this computer')}</span>
+                                {/* Said before the tap: "install" reads as a separate program to download. */}
+                                <span className="block text-xs font-normal text-nature-600 dark:text-nature-300">{t("It's this same web app in its own window, not a separate program.")}</span>
                             </span>
                             <span className="text-nature-400 dark:text-nature-300" aria-hidden="true">
                                 {deferredPrompt ? '↗' : (showInstallSteps ? '▾' : '›')}

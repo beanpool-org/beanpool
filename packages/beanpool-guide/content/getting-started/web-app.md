@@ -148,7 +148,14 @@ Asked another community to let you in, from the **Find your community** card on 
 
 ## Installing it
 
-On a computer, you can install the web app so it opens in its own window, like an app, from your dock or taskbar: look for the install icon in your browser's address bar, or use **Settings** → **Install on this computer**. It is still the web app at your community's address, not a separate desktop app. On a phone, use the phone app from Google Play, the App Store, or beanpool.org/android instead: it keeps your account safe, gets notifications with nothing more to set up, and avoids creating a second account or icon.
+On a computer, you can install the web app so it opens in its own window, like an app, from your dock or taskbar. It is still the web app at your community's address, not a separate desktop app. Use **Settings** → **Install on this computer**, which shows the steps for your browser:
+
+- **Chrome, Edge and other Chromium browsers**: the install icon in the address bar, or the browser's menu.
+- **Safari on a Mac**: in the menu bar, **File** → **Add to Dock** (macOS Sonoma 14 or later).
+- **Firefox on Windows** (143 or newer): the button in the address bar that adds this site to your taskbar.
+- **Firefox on a Mac or Linux**: Firefox can't install it there. It works the same in a tab, and Chrome or Edge (or Safari on a Mac) can install it.
+
+On a phone, use the phone app from Google Play, the App Store, or beanpool.org/android instead: it keeps your account safe, gets notifications with nothing more to set up, and avoids creating a second account or icon.
 
 ## Keep your 12 words
 

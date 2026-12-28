@@ -130,7 +130,7 @@ export function PostAuthorTrust({ callsign, energyCycled = 0, rating, mode = 'fu
                         </span>
                     )}
                     {/* Callsign */}
-                    <span className="text-xs text-nature-500 dark:text-nature-400 font-medium truncate flex-1">
+                    <span className="text-xs text-text-muted font-medium truncate flex-1">
                         {callsign}
                     </span>
                     {/* Stars / Founding mark */}
@@ -179,7 +179,7 @@ export function PostAuthorTrust({ callsign, energyCycled = 0, rating, mode = 'fu
                             {'★'.repeat(Math.min(Math.round(rating.average), 5))}
                             {'☆'.repeat(Math.max(0, 5 - Math.round(rating.average)))}
                         </span>
-                        <span className="text-[10px] text-nature-400 font-semibold">({rating.count})</span>
+                        <span className="text-[10px] text-text-muted font-semibold">({rating.count})</span>
                     </span>
                 ) : (
                     isFounding && (

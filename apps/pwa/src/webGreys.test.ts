@@ -6,9 +6,6 @@
  * A screen names a role instead: `text-text-muted` (quiet words), `text-text-secondary`, or `var(--bp-ink-danger)`,
  * `-warning`, `-success` for a state. A `dark:` twin in one of those steps is left alone: the dark looks draw it on their
  * own dark grounds (`dark:text-nature-500` excepted, which is under AA there too).
- *
- * NOT_DONE is the slice's second part: files that open pull requests were changing, and Chat and Settings. A name only
- * ever leaves it: a listed file with nothing left to fix fails until its name is deleted. Never add one.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,40 +13,22 @@ import { describe, expect, it } from 'vitest';
 
 const SRC = __dirname;
 
-const NOT_DONE = [
-    'components/CategoryPickerModal.tsx',
-    'components/CommonsInfoModal.tsx',
-    'components/DecideSection.tsx',
-    'components/MarketplaceCard.tsx',
-    'components/MyDealsModal.tsx',
-    'components/PostAuthorTrust.tsx',
-    'components/RadiusPickerPage.tsx',
-    'pages/ChannelsPage.tsx',
-    'pages/HomePage.tsx',
-    'pages/LedgerPage.tsx',
-    'pages/MapPage.tsx',
-    'pages/MarketplacePage.tsx',
-    'pages/MessagesPage.tsx',
-    'pages/PeoplePage.tsx',
-    'pages/ProjectsPage.tsx',
-    'pages/SettingsPage.tsx',
-];
-
-/** Named above and not written yet: an open pull request adds it. Once it is there it is held like the others. */
-const NOT_WRITTEN_YET: string[] = [];
-
 /** A typed hex that stays, each on a ground that is the same in every look: [file, a piece of its line, why]. */
 const FIXED_GROUND: [string, string, string][] = [
     ['pages/WelcomePage.tsx', "color: '#b91c1c' }}>{pairingDigitsNote}", 'on the pairing card, white in every look for its QR code (6.5:1)'],
     ['pages/WelcomePage.tsx', "color: pairingSecondsLeft < 20 ? '#dc2626' : '#047857'", 'the same white card (4.8:1 and 5.5:1)'],
     ['pages/WelcomePage.tsx', "color: '#047857' }}>{t('Device Linked Successfully!')}", 'the same white card (5.5:1)'],
     ['main.tsx', "color: '#ff6b6b',", "the crash screen's error text, on its own #1a1a1a box"],
+    ['pages/MapPage.tsx', "isPaused ? '#f59e0b' : '#e06d53'", "a paused enterprise's pin edge on the map's tiles: a mark, round its own dark fill"],
+    ['pages/MapPage.tsx', 'background: #b45309; color: #fef3c7;', "the pin's PAUSED badge, on its own amber fill in every look (4.6:1)"],
+    ['pages/MapPage.tsx', 'border: 1px solid #f59e0b; white-space: nowrap;', "that badge's edge"],
     ['components/ListingLocationField.tsx', 'background:#047857;border-radius:50%', "a pin on the map's tiles: a mark, not words"],
 ];
 
 /** Marks in `dark:text-nature-500`, which need 3:1 and not 4.5: [file, a piece of its line]. */
 const DARK_500_MARKS: [string, string][] = [
     ['pages/PublicProfilePage.tsx', '"text-nature-200 dark:text-nature-500"}>★'],
+    ['pages/MarketplacePage.tsx', '"text-nature-200 dark:text-nature-500"}>★'],
 ];
 
 /** Raw Tailwind shade classes in screens, counted 28 Dec 2026. It may only fall: lower it when a change removes some. */
@@ -87,16 +66,8 @@ function statusHex(rel: string, line: string, n: number): string[] {
 const found = (rel: string, text: string) => text.split('\n').flatMap((line, i) => [...greys(rel, line, i + 1), ...statusHex(rel, line, i + 1)]);
 
 describe("the web's screens name a colour role for quiet words and states", () => {
-    it('no word in text-nature-300/400/500 and no status hex, outside the files named as not done', () => {
-        expect(SOURCES.filter((s) => !NOT_DONE.includes(s.rel)).flatMap((s) => found(s.rel, s.text))).toEqual([]);
-    });
-
-    it('every file named as not done is there and still has something to fix: delete its name when it has none', () => {
-        const clean = NOT_DONE.filter((rel) => {
-            const source = SOURCES.find((s) => s.rel === rel);
-            return source ? found(source.rel, source.text).length === 0 : !NOT_WRITTEN_YET.includes(rel);
-        });
-        expect(clean).toEqual([]);
+    it('no word in text-nature-300/400/500 and no status hex in any screen', () => {
+        expect(SOURCES.flatMap((s) => found(s.rel, s.text))).toEqual([]);
     });
 
     it('every exception still matches a line: delete it when it does not', () => {

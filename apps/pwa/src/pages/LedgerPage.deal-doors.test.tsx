@@ -235,7 +235,7 @@ describe("each Ledger row says what happened, from the deal's state (design 2.8,
         ];
         for (const [name, quiet] of WANT) {
             const title = await screen.findByText(name, { selector: 'span.font-bold, p.font-bold' });
-            expect(title.className.includes('text-nature-500'), `${name} quiet`).toBe(quiet);
+            expect(title.className.includes('text-text-muted'), `${name} quiet`).toBe(quiet);
         }
         // A row between two people is as it was: the way the Beans went, and the member's note.
         expect(screen.getByText('↑ Sent')).toBeInTheDocument();

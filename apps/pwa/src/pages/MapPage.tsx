@@ -159,7 +159,7 @@ const MAP_LEAFLET_CSS = `
     }
     .leaflet-control-attribution {
         background: rgba(255, 255, 255, 0.7) !important;
-        color: #6b7280 !important; /* text-nature-500 */
+        color: #6b7280 !important; /* grey-500 */
         font-size: 10px !important;
         border-top-left-radius: 8px;
     }
@@ -2959,7 +2959,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                         </div>
                     ))}
                     {newPostPhotos.length < 5 && (
-                        <label className="w-16 h-16 rounded-xl border-2 border-dashed border-nature-300 dark:border-nature-600 flex items-center justify-center cursor-pointer bg-nature-50 dark:bg-nature-900 text-2xl text-nature-400 dark:text-nature-300 hover:text-nature-500 dark:hover:text-nature-300 hover:border-nature-400 hover:bg-oat-50 dark:hover:bg-nature-800 transition-all shadow-sm">
+                        <label className="w-16 h-16 rounded-xl border-2 border-dashed border-nature-300 dark:border-nature-600 flex items-center justify-center cursor-pointer bg-nature-50 dark:bg-nature-900 text-2xl text-text-muted dark:text-nature-300 hover:text-nature-900 dark:hover:text-nature-300 hover:border-nature-400 hover:bg-oat-50 dark:hover:bg-nature-800 transition-all shadow-sm">
                             📷
                             <input
                                 type="file"
@@ -2981,7 +2981,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 {newPostPhotoHint && newPostPhotos.length === 0 && (
                     <p data-testid="composer-photo-hint" className="m-0 mt-2 text-sm text-nature-700 dark:text-nature-200 break-words">{newPostPhotoHint}</p>
                 )}
-                <p className={`text-xs font-semibold mt-2 uppercase tracking-wide ${required && validationErrors.has('photos') && newPostPhotos.length === 0 ? 'text-red-500' : 'text-nature-400'}`}>
+                <p className={`text-xs font-semibold mt-2 uppercase tracking-wide ${required && validationErrors.has('photos') && newPostPhotos.length === 0 ? 'text-red-500' : 'text-text-muted'}`}>
                     {newPostPhotos.length === 0
                         ? (required ? t('0/5 photos (at least 1 required)') : t('0/5 photos (optional)'))
                         : t('{n}/5 photos', { n: newPostPhotos.length })}
@@ -3049,7 +3049,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                         className={`w-full py-3 rounded-xl border text-[15px] font-bold capitalize transition-all shadow-sm ${
                             chooserFrom === tName
                                 ? (tName === 'offer' ? 'bg-bp-commit-fill border-bp-commit-fill text-bp-commit-on shadow-md scale-[1.02]' : tName === 'need' ? 'bg-bp-action-fill border-bp-action-fill text-bp-action-on shadow-md scale-[1.02]' : tName === 'event' ? 'bg-violet-700 border-violet-700 text-white shadow-md scale-[1.02]' : 'bg-bp-poll-fill border-bp-ink-poll text-bp-poll-on shadow-md scale-[1.02]')
-                                : 'bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-500 dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
+                                : 'bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-text-muted dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
                         }`}
                     >
                         {tName === 'offer' ? t('🟢 Offer') : tName === 'need' ? t('🟠 Need') : tName === 'event' ? t('Event') : t('🗳️ Poll')}
@@ -3064,7 +3064,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 {learnLive && onNavigate && !visitor && (
                     <div className="min-w-0 col-span-2">
                         <button type="button" data-testid="new-post-type-knowledge" aria-describedby="new-post-type-line-knowledge" onClick={() => onNavigate('learn-suggest')}
-                            className="w-full py-3 rounded-xl border text-[15px] font-bold transition-all shadow-sm bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-500 dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-700 dark:hover:text-nature-200">
+                            className="w-full py-3 rounded-xl border text-[15px] font-bold transition-all shadow-sm bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-text-muted dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-700 dark:hover:text-nature-200">
                             {t('📖 Local knowledge')}
                         </button>
                         <p id="new-post-type-line-knowledge" className="m-0 mt-1 px-1 text-center text-xs leading-snug text-nature-600 dark:text-nature-300 break-words">
@@ -3836,9 +3836,9 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                             <div className="mt-1">
                                                 <label htmlFor="event-zone" className="block text-xs font-bold text-nature-600 dark:text-nature-300 uppercase tracking-wider mb-1">{t('Time zone')}</label>
                                                 {eventZoneList == null ? (
-                                                    <p className="m-0 text-xs text-nature-500 dark:text-nature-400">{t('Loading the list…')}</p>
+                                                    <p className="m-0 text-xs text-text-muted">{t('Loading the list…')}</p>
                                                 ) : eventZoneList.length === 0 ? (
-                                                    <p className="m-0 text-xs text-nature-500 dark:text-nature-400">{t('The list could not be loaded. Try again in a moment.')}</p>
+                                                    <p className="m-0 text-xs text-text-muted">{t('The list could not be loaded. Try again in a moment.')}</p>
                                                 ) : (
                                                     <select
                                                         id="event-zone"
@@ -3911,7 +3911,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                 {validationErrors.has('event_link') ? (
                                     <p className="m-0 mt-1 text-xs font-semibold text-red-600 dark:text-red-300">{eventLinkProblem(eventJoinLink)}</p>
                                 ) : (
-                                    <p className="m-0 mt-1 text-xs text-nature-500 dark:text-nature-400">{t('Only people who tap Going see it.')}</p>
+                                    <p className="m-0 mt-1 text-xs text-text-muted">{t('Only people who tap Going see it.')}</p>
                                 )}
                             </div>
                         )}
@@ -3930,7 +3930,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             {/* Where anyone can join, the place name is the one place everyone who can see the event reads
                                 (DESIGN-global-member-privacy-fable.md §4); a typed street address gets a gentle nudge. */}
                             {openMembership && (
-                                <p data-testid="event-place-helper" className="m-0 mt-1 text-xs text-nature-500 dark:text-nature-400 break-words">
+                                <p data-testid="event-place-helper" className="m-0 mt-1 text-xs text-text-muted break-words">
                                     {looksLikeStreetAddress(eventPlaceName) ? t(PLACE_WORDS.addressNudge) : t(PLACE_WORDS.nameHelper)}
                                 </p>
                             )}
@@ -4023,7 +4023,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                 rows={2}
                                 className={`w-full py-3 px-4 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-violet-300 shadow-sm transition-all resize-y ${validationErrors.has('event_note') ? 'border-red-400 bg-red-50 ring-1 ring-red-400' : 'border-nature-200 dark:border-nature-700'}`}
                             />
-                            <p data-testid="event-note-helper" className="m-0 mt-1 text-xs text-nature-500 dark:text-nature-400">{privateNoteHelper(eventHostLetsIn, openMembership)}</p>
+                            <p data-testid="event-note-helper" className="m-0 mt-1 text-xs text-text-muted">{privateNoteHelper(eventHostLetsIn, openMembership)}</p>
                             <label className="mt-2 flex items-start gap-2 min-h-[44px] cursor-pointer">
                                 <input
                                     type="checkbox"
@@ -4034,7 +4034,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                 />
                                 <span className="min-w-0">
                                     <span className="block text-sm font-bold text-nature-900 dark:text-white">{hostLetsInLabel()}</span>
-                                    <span className="block text-xs text-nature-500 dark:text-nature-400">{hostLetsInHint()}</span>
+                                    <span className="block text-xs text-text-muted">{hostLetsInHint()}</span>
                                 </span>
                             </label>
                             {/* Unticked on this edit: the chat so far opens too, said before saving (the #1953 review's N1). */}
@@ -4092,7 +4092,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             <div className="space-y-2">
                                 {pollOptions.map((opt, idx) => (
                                     <div key={idx} data-field={`option_${idx}`} className="flex gap-2 items-center scroll-mt-2">
-                                        <span className="w-6 text-center text-sm font-bold text-nature-500 dark:text-nature-400">{idx + 1}.</span>
+                                        <span className="w-6 text-center text-sm font-bold text-text-muted">{idx + 1}.</span>
                                         <input
                                             placeholder={t('Option {n}', { n: idx + 1 })}
                                             value={opt}
@@ -4109,7 +4109,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                             <button
                                                 type="button"
                                                 onClick={() => setPollOptions(pollOptions.filter((_, i) => i !== idx))}
-                                                className="text-nature-400 hover:text-red-500 dark:hover:text-red-300 min-w-[44px] min-h-[44px] flex items-center justify-center text-lg leading-none rounded-lg"
+                                                className="text-text-muted hover:text-red-500 dark:hover:text-red-300 min-w-[44px] min-h-[44px] flex items-center justify-center text-lg leading-none rounded-lg"
                                                 title={t('Remove option')}
                                                 aria-label={t('Remove option {n}', { n: idx + 1 })}
                                             >
@@ -4274,7 +4274,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                         <div className="flex flex-wrap gap-2 mb-3">
                             {/* The box, "Beans" and the unit stay together on one line; Free wraps under them where there is no room. */}
                             {eachChosen && (
-                                <span className="basis-full text-xs font-bold text-nature-500 dark:text-nature-300 uppercase tracking-widest -mb-1">
+                                <span className="basis-full text-xs font-bold text-text-muted dark:text-nature-300 uppercase tracking-widest -mb-1">
                                     {upperCase(perItemLines.priceForOne())} <span className="text-bp-ink-danger">*</span>
                                 </span>
                             )}

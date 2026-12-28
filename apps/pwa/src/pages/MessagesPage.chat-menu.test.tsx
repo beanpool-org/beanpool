@@ -262,6 +262,8 @@ async function acts(label: string, cell: Cell) {
             break;
         case 'Invite people': {
             const sheet = await screen.findByRole('dialog', { name: 'Invite people' });
+            // It opens on an answer, so it can be drawn before it listens: focus and its Escape come in the same step (dialog-focus.ts).
+            await waitFor(() => expect(sheet).toContainElement(document.activeElement as HTMLElement));
             fireEvent.keyDown(window, { key: 'Escape' });
             await waitFor(() => expect(sheet).not.toBeInTheDocument());
             break;

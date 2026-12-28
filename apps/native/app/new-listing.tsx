@@ -78,6 +78,7 @@ import { HAS_MAPS_KEY } from '../utils/maps';
 import { darkMapStyle, mapSchemeKey } from '../utils/map-scheme';
 import { categoryEmoji, categoryLabel, normalizeCategory } from '../constants/categories';
 import { useNodeProfile } from '../utils/use-node-profile';
+import { usePassingMessage } from '../utils/use-passing-message';
 import { ShowOnGlobalTick, TakeQuestionsTick, showEventOnGlobal, useTakeQuestionsTick } from '../components/ShowOnGlobalRow';
 import { getCachedNodeProfile } from '../utils/node-profile';
 import {
@@ -362,7 +363,7 @@ export default function NewListingScreen() {
     useMapStatusBar(pinDropMode && showNewPost, theme === 'dark');
     const [posting, setPosting] = useState(false);
     const [validationErrors, setValidationErrors] = useState<Set<string>>(new Set());
-    const [validationToast, setValidationToast] = useState('');
+    const [validationToast, setValidationToast] = usePassingMessage();
     const [showCategoryModal, setShowCategoryModal] = useState(false);
     const [showPricingModal, setShowPricingModal] = useState(false);
     const [showPricingGuideModal, setShowPricingGuideModal] = useState(false);
@@ -813,7 +814,6 @@ export default function NewListingScreen() {
             if (button.missing) goToField(button.missing);
             // Only a refused count or price for all: its own sentence (it is under the box too, which may be off screen).
             setValidationToast(item && !item.ok && errors.size === 1 ? item.refusal.text : t('⚠️ Please complete all required fields'));
-            setTimeout(() => setValidationToast(''), 3000);
             return;
         }
 
@@ -821,7 +821,6 @@ export default function NewListingScreen() {
         if (who.held) {
             goToField('audience');
             setValidationToast(t(AUDIENCE_WORDS.held));
-            setTimeout(() => setValidationToast(''), 3000);
             return;
         }
 

@@ -3,8 +3,16 @@ slug: whats-new
 title: Mga bago
 summary: Ang nagbago sa app, sa simpleng pananalita.
 related: home, the-bean, how-it-works, rules, faq, communities
-source-hash: 2ea738c8433a1855
+source-hash: cdce286188a4e890
 ---
+
+## Paraan mo pabalik
+
+Sa telepono, makukuha mo ito gamit ang updated na app. May parehong screen ang web app.
+
+- **Isang lugar sa Mga Setting.** Nasa **Paraan mo pabalik** ang iyong 12 salita, ang iyong sign-in at ang bawat kopya ng iyong account sa iisang screen, kapalit ng **Proteksyon ng Account** at **Tingnan ang Parirala sa Pagbawi**. Sinasabi ng linya sa ilalim ng pangalan nito kung ano ang naitatabi ngayon. Tingnan ang "Iyong 12 salita".
+- **Isang tap para makita ang iyong mga salita.** Hinihingi ng **Ipakita ang aking 12 salita** ang lock ng iyong telepono, at iyon lang. Walang salitang kailangang itipa muna. Sa web app, lumalabas ang mga ito pagka-tap, at wala kailanman sa pahina bago iyon.
+- May sariling hanay ang **Aking key code** sa **Mga Setting**. Tingnan ang "Kapag nagbago ang susi o pangalan".
 
 ## Credit na ibinigay sa iyo
 
@@ -67,10 +75,10 @@ Sa telepono, makukuha mo ang mga ito gamit ang updated na app; sa web browser, k
 
 Hindi pa tumatakbo ang key vault ng BeanPool. Hangga't hindi pa, ang sign-in na ili-link mo sa app sa telepono ay nagtatago ng kopya nito sa sariling server ng iyong komunidad, at sinasabi ito ng app. Ang sinasabi ng seksyong ito tungkol sa key vault ay magkakabisa kapag live na ito, at sasabihin iyon ng "Pagbawi sa iyong account".
 
-- **Sinasabi kung saan ito ginagawa.** Kapag nag-link ka ng Google, Apple o Facebook sa app sa telepono, o sumali gamit ang isa sa mga ito, sinasabi na ngayon ng **Safety Backup** at **Proteksyon ng Account**, sa ilalim ng **Isang sign-in na ili-link mo**, kung saan itinatago para dito ang isang naka-lock na kopya ng iyong susi at 12 salita, at kung sino ang makakabukas ng kopyang iyon, na may buong sagot sa ilalim ng **Sino ang makakabukas nito**. Tingnan ang "Pagbawi sa iyong account".
-- **Ang iyong 12 salita muna.** Inililista muna ng **Proteksyon ng Account** ang **Iyong 12 salita**, pagkatapos ay ang **Isang sign-in na ili-link mo**.
+- **Sinasabi kung saan ito ginagawa.** Kapag nag-link ka ng Google, Apple o Facebook sa app sa telepono, o sumali gamit ang isa sa mga ito, sinasabi na ngayon ng **Safety Backup** at **Paraan mo pabalik**, sa ilalim ng **Isang sign-in na ili-link mo**, kung saan itinatago para dito ang isang naka-lock na kopya ng iyong susi at 12 salita, at kung sino ang makakabukas ng kopyang iyon, na may buong sagot sa ilalim ng **Sino ang makakabukas nito**. Tingnan ang "Pagbawi sa iyong account".
+- **Ang iyong 12 salita muna.** Inililista muna ng **Paraan mo pabalik** ang **Iyong 12 salita**, pagkatapos ay ang **Isang sign-in na ili-link mo**.
 - **Sa web browser.** Sinasabi ng **Safety Backup** at ng Mga Setting kung nagtatago ang server ng komunidad ng kopya ng iyong account: sa pandaigdigang komunidad, oo, para sa sign-in na ginamit mo sa pagsali. Hindi kailanman ginagamit ng web app ang key vault ng BeanPool.
-- **Kung saan maibabalik ang iyong account.** Sa **Proteksyon ng Account**, may bagong screen na naglilista ng bawat kopya ng iyong account na mahahanap ng iyong telepono, sa mga server ng iyong mga komunidad at, kapag live na ito, sa key vault (kasama ang araw na ginawa ang bawat isa), na may **Alisin** sa tabi ng bawat isa at **Alisin ang lahat**. Bago mawala ang huli, nagtatanong ito ng **Ipakita muna ang aking 12 salita?**. Inililista ng Mga Setting ng web app ang kopyang itinatago ng server ng komunidad na iyon. Tingnan ang "Pagbawi sa iyong account".
+- **Saan maibabalik ang iyong account.** Sa **Paraan mo pabalik**, may bagong screen na naglilista ng bawat kopya ng iyong account na mahahanap ng iyong telepono, sa mga server ng iyong mga komunidad at, kapag live na ito, sa key vault (kasama ang araw na ginawa ang bawat isa), na may **Alisin** sa tabi ng bawat isa at **Alisin ang lahat**. Bago mawala ang huli, nagtatanong ito ng **Ipakita muna ang aking 12 salita?**. Inililista ng Mga Setting ng web app ang kopyang itinatago ng server ng komunidad na iyon. Tingnan ang "Pagbawi sa iyong account".
 - **Ang iyong komunidad ang pumipili kung saan napupunta ang mga kopya.** Maaaring itago ng mga may-ari nito ang mga kopya ng mga miyembro sa key vault ng BeanPool, sa sariling server ng komunidad, o huwag itago kahit saan. Hindi pa tumatakbo ang key vault: hangga't hindi pa, nananatili sa server ng komunidad ang mga kopyang para rito. Sinusunod ng app ang napili kapag nag-link ka ng sign-in, at sinasabi sa iyo ng isang card sa **Home** kapag nagbago ito. Mananatiling sa iyo ang kopyang mayroon ka na. Tingnan ang "Pagbawi sa iyong account".
 
 ## Ang pandaigdigang komunidad, malapit sa iyo

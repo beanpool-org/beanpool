@@ -4,7 +4,7 @@ title: Pesan
 summary: Mulai obrolan, kirim pesan dan foto, balas, beri reaksi, edit, hapus, bisukan, dan apa saja yang bersifat pribadi.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Obrolanmu. Obrolan pribadi terenkripsi penuh. Ketuk obrolan untuk membukanya.
-source-hash: 30521e9533523f53
+source-hash: 97586b83d083d97e
 ---
 
 ## Obrolan milikmu
@@ -84,7 +84,7 @@ Menghapus pesan juga menghapus kata-katanya dari server komunitasmu, sehingga po
 
 ## Membisukan obrolan
 
-Ketuk **⋯** di kanan atas (**⋮** di obrolan grup), lalu **Bisukan pemberitahuan**: **Selama 8 jam**, **Selama seminggu**, atau **Selalu**. Ketuk tombol yang sama dan **Bunyikan** untuk membatalkannya. Obrolan grup dapat dibisukan di kedua aplikasi; obrolan antarpribadi untuk saat ini hanya di ponsel. Lihat "Bisukan obrolan".
+Ketuk **⋮** di kanan atas (di ponsel, **⋯** dalam obrolan dengan satu orang), lalu **Bisukan pemberitahuan**: **Selama 8 jam**, **Selama seminggu**, atau **Selalu**. Ketuk tombol yang sama dan **Bunyikan** untuk membatalkannya. Kedua aplikasi memilikinya. Lihat "Bisukan obrolan".
 
 ## Apa yang bersifat pribadi
 
@@ -112,7 +112,7 @@ Ketuk **⋯** di kanan atas (**⋮** di obrolan grup), lalu **Bisukan pemberitah
 
 ## Memblokir seseorang dari obrolan
 
-Ketuk nama mereka di bagian atas obrolan untuk membuka profil mereka (halaman usaha untuk sebuah usaha), di ponsel dan di web. Di profil seseorang, **Blokir** ada di bawah **⋯** (aplikasi ponsel versi lama menampilkan **Blokir** di halaman). Lalu konfirmasikan dengan **Blokir**. Aplikasi ponsel versi lama menyebutnya **Blokir Pengguna**. Di aplikasi web kamu juga dapat mengetuk **Blokir** di bagian atas obrolan. Lihat "Memblokir seseorang".
+Ketuk nama mereka di bagian atas obrolan untuk membuka profil mereka (halaman usaha untuk sebuah usaha), di ponsel dan di web. Di profil seseorang, **Blokir** ada di bawah **⋯** (aplikasi ponsel versi lama menampilkan **Blokir** di halaman). Lalu konfirmasikan dengan **Blokir**. Aplikasi ponsel versi lama menyebutnya **Blokir Pengguna**. Di aplikasi web kamu juga dapat mengetuk **⋮** di kanan atas obrolan, lalu **Blokir**. Lihat "Memblokir seseorang".
 
 ## Permintaan pesan
 

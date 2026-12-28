@@ -3,7 +3,7 @@ slug: key-changed
 title: Sohbette anahtarın değiştiği uyarısı çıkarsa
 summary: Değişen bir anahtarla ilgili gri satırın ne anlama geldiği, anahtar kodunun kişiyle nasıl kontrol edileceği ve Doğrulanmış olarak işaretle seçeneğinin ne yaptığı.
 related: messages, your-12-words, people
-source-hash: 1d4e5fca22d88b3d
+source-hash: 6c3bea26a02b9faa
 ---
 
 ## Ne anlama gelir
@@ -29,7 +29,7 @@ Telefonunuz bunları kendi başına ayırt edemez. Siz anahtar koduyla ayırt ed
 
 - Sohbette üstteki **⋯** simgesine, ardından **Anahtar kodu** seçeneğine dokunun. Gri satıra dokunmak da onu açar.
 - Anahtar kodunu görürsünüz: dörderli beş grup halinde 20 basamak.
-- Kişiden size **Anahtar kodum** bilgisini okumasını isteyin. Telefon uygulamasında bu, **Ayarlar** içinde, **Hesap Koruması** altındadır. Web uygulamasında ise **Ayarlar** içinde, **Hesap ve Kimlik** altındadır.
+- Kişiden size **Anahtar kodum** bilgisini okumasını isteyin. Hem telefonda hem web uygulamasında **Ayarlar** içinde, **Hesap ve Kimlik** altında kendi satırı vardır.
 - Bunu **şahsen veya kendileri olduğunu bildiğiniz bir telefon ya da görüntülü görüşmede** kontrol edin. BeanPool'daki bir mesajla kontrol etmeyin: anahtar yanlışsa yanıt veren kişi de yanlıştır.
 - Her basamak eşleşiyorsa bu sohbet gerçekten onunladır. Ardından **Doğrulanmış olarak işaretle** seçeneğine dokunabilirsiniz.
 

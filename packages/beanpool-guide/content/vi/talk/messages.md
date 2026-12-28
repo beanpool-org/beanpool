@@ -4,7 +4,7 @@ title: Tin nhắn
 summary: Bắt đầu cuộc trò chuyện, gửi tin nhắn và ảnh, trả lời, thả cảm xúc, chỉnh sửa, xóa, tắt thông báo và tính riêng tư.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Các đoạn chat. Chat 1-1 được mã hóa đầu cuối. Nhấn để mở, hoặc bắt đầu từ một bài đăng hay từ bạn bè.
-source-hash: 30521e9533523f53
+source-hash: 97586b83d083d97e
 ---
 
 ## Cuộc trò chuyện của bạn
@@ -84,7 +84,7 @@ Việc xóa cũng gỡ các từ ngữ khỏi máy chủ cộng đồng của b�
 
 ## Tắt thông báo cuộc trò chuyện
 
-Nhấn vào **⋯** ở trên cùng bên phải (**⋮** trong đoạn chat nhóm), sau đó chọn **Tắt thông báo**: **Trong 8 giờ**, **Trong 1 tuần** hoặc **Luôn luôn**. Nhấn vào nút tương tự và chọn **Bật thông báo** để hoàn tác. Đoạn chat nhóm có thể tắt thông báo trong cả hai ứng dụng; cuộc trò chuyện riêng giữa hai người hiện chỉ tắt được trên điện thoại. Xem "Tắt thông báo chat".
+Nhấn vào **⋮** ở trên cùng bên phải (trên điện thoại, **⋯** trong cuộc trò chuyện với một người), sau đó chọn **Tắt thông báo**: **Trong 8 giờ**, **Trong 1 tuần** hoặc **Luôn luôn**. Nhấn lại chính nút đó và chọn **Bật thông báo** để hoàn tác. Cả hai ứng dụng đều có tính năng này. Xem "Tắt thông báo chat".
 
 ## Điều gì là riêng tư
 
@@ -112,7 +112,7 @@ Nhấn vào **⋯** ở trên cùng bên phải (**⋮** trong đoạn chat nhó
 
 ## Chặn ai đó khỏi cuộc trò chuyện
 
-Nhấn vào tên của họ ở đầu cuộc trò chuyện để mở hồ sơ của họ (trang của doanh nghiệp đối với một doanh nghiệp), trên điện thoại và trên web. Trên hồ sơ của một người, **Chặn** nằm dưới **⋯** (ứng dụng điện thoại cũ hơn hiện **Chặn** ngay trên trang). Sau đó xác nhận bằng **Chặn**. Ứng dụng điện thoại cũ hơn ghi **Chặn người dùng**. Trong ứng dụng web, bạn cũng có thể nhấn **Chặn** ở đầu cuộc trò chuyện. Xem "Chặn một người".
+Nhấn vào tên của họ ở đầu cuộc trò chuyện để mở hồ sơ của họ (trang của doanh nghiệp đối với một doanh nghiệp), trên điện thoại và trên web. Trên hồ sơ của một người, **Chặn** nằm dưới **⋯** (ứng dụng điện thoại cũ hơn hiện **Chặn** ngay trên trang). Sau đó xác nhận bằng **Chặn**. Ứng dụng điện thoại cũ hơn ghi **Chặn người dùng**. Trong ứng dụng web, bạn cũng có thể nhấn **⋮** ở trên cùng bên phải của cuộc trò chuyện, rồi chọn **Chặn**. Xem "Chặn một người".
 
 ## Yêu cầu nhắn tin
 

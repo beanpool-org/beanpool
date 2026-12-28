@@ -3,7 +3,7 @@ slug: key-changed
 title: Se a chave do chat mudou
 summary: O que significa a linha cinza sobre uma chave alterada, como conferir um código de chave com a pessoa e o que faz Marcar como verificado.
 related: messages, your-12-words, people
-source-hash: 1d4e5fca22d88b3d
+source-hash: 6c3bea26a02b9faa
 ---
 
 ## O que isso significa
@@ -29,7 +29,7 @@ Seu celular não consegue distinguir esses casos sozinho. Você consegue, usando
 
 - Na conversa, toque em **⋯** no topo e depois em **Código de chave**. Tocar na linha cinza também abre essa tela.
 - Você vê o código de chave da pessoa: 20 dígitos divididos em cinco grupos de quatro.
-- Peça para a pessoa ler para você o **Meu código de chave**. No app para celular, ele fica em **Configurações**, em **Proteção da conta**. No app web, fica em **Configurações**, em **Conta e identidade**.
+- Peça para a pessoa ler para você o **Meu código de chave**. Ele tem a própria linha em **Configurações**, em **Conta e identidade**, no celular e no app web.
 - Confira o código **pessoalmente ou por chamada de áudio ou vídeo** em que você tenha certeza de que é ela. Não confira por mensagem no BeanPool: se a chave estiver errada, quem responde também estará.
 - Se todos os dígitos coincidirem, esta conversa é realmente com ela. Então você pode tocar em **Marcar como verificado**.
 

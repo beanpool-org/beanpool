@@ -4,7 +4,7 @@ title: Pag-browse sa merkado
 summary: Maghanap ng Mga Alok at Mga Kahilingan gamit ang paghahanap, mga filter at distansya.
 related: home, posting, a-deal-step-by-step, near-you, trust-badges, beans-and-the-global-community
 help: Mga Alok at Kahilingan sa malapit. Maghanap, mag-filter ayon sa kategorya o distansya, o i-tap ang + MAGDAGDAG NG POST upang mag-post ng sarili.
-source-hash: 63686394e17ff34a
+source-hash: ae3926cb55c17b74
 ---
 
 ## Ang tab ng Merkado
@@ -85,7 +85,7 @@ Binabago ng button sa tabi ng **Mga kasunduan mo** kung paano lumalabas ang list
 - **MAY CASH DIN** kung may kaunting cash ding nagpapalitan ng kamay, para sa gasolina o mga materyales: sa isang Alok, kailangan din ito ng tao; sa isang Kahilingan, sila ang magbabayad nito;
 - **🤝 NASA TIWALA** kung may deal ka rito na may hawak na munggo, o **✋ HININGI** kung hiningi mo ito, o may humingi ng sa iyo. Ang dalawang tao lamang sa deal ang nakakakita nito: walang ibang sinasabihan kung sino ang nakipagkalakalan;
 - isang kandado at pangalan ng grupo kung ang grupong iyon lamang ang makakakita nito;
-- kung sino ang nag-post nito, kasama ang kanilang trust badge at mga bituin. Ang isang miyembro na hindi pa nakikipagkalakalan ay nagpapakita ng 🔑 sa linya ng kanilang pangalan.
+- kung sino ang nag-post nito, kasama ang kanilang trust badge at mga bituin (sa isang maliit na telepono, o kapag malaki ang teksto, ipinapakita ng listahan ang badge bilang larawan at hindi isinasama ang mga bituin). Ang isang miyembro na hindi pa nakikipagkalakalan ay nagpapakita ng 🔑 sa linya ng kanilang pangalan.
 
 I-tap ang isang post upang buksan ito. Walang hiwalay na button na VIEW; binubuksan ito ng pag-tap saanman sa card.
 

@@ -3,7 +3,7 @@ slug: check-your-12-words
 title: 12 katamu dan kunci server (pemilik)
 summary: Untuk pemilik komunitas. Memeriksa 12 katamu, mengambil alih atau memulihkan server dengan ponselmu, dan pemeriksaan otomatis oleh ponsel.
 related: your-12-words, recovery
-source-hash: d556b0909b34ce9c
+source-hash: 6fecdebf626ee196
 ---
 
 ## Untuk siapa panduan ini
@@ -31,9 +31,9 @@ Aplikasi menampilkan kartu di bagian atas Pasar (di aplikasi web, di bagian atas
 
 Jika benar, aplikasi akan menampilkan **Ini adalah kata-kata yang benar**. Jika tidak: **Ini bukan kata-kata untuk akun ini.**. Aplikasi tidak menyebutkan kata mana yang salah, jadi periksa kertasmu dan ketik ulang semuanya.
 
-Pada ponsel tanpa salinan 12 katamu (ponsel yang dipulihkan dengan akun masuk), kata-kata yang benar juga menampilkan **Simpan di ponsel ini**. Ketuk tombol tersebut dan **Lihat Frasa Pemulihan** akan menampilkannya sejak saat itu. Ini adalah pemeriksaan yang sama dan penyimpanan yang sama dengan **Tambahkan 12 katamu ke ponsel ini** (lihat "12 kata Anda").
+Pada ponsel tanpa salinan 12 katamu (ponsel yang dipulihkan dengan akun masuk), kata-kata yang benar juga menampilkan **Simpan di ponsel ini**. Ketuk tombol tersebut dan **Cara masuk kembali** akan menampilkannya sejak saat itu. Ini adalah pemeriksaan yang sama dan penyimpanan yang sama dengan **Tambahkan 12 katamu ke ponsel ini** (lihat "12 katamu").
 
-Tidak dapat menemukannya? Jika ponsel ini masih menyimpannya, **Pengaturan**, lalu **Lihat Frasa Pemulihan**, akan menampilkannya. Tuliskan kembali, lalu periksa. Pada ponsel tanpa salinan, aplikasi akan memberitahukan hal itu: ketika kamu menemukannya, periksa di sini, lalu simpan.
+Tidak dapat menemukannya? Jika ponsel atau browser ini masih menyimpannya, **Pengaturan**, lalu **Cara masuk kembali**, akan menampilkannya. Tuliskan kembali, lalu periksa. Pada ponsel tanpa salinan, aplikasi akan memberitahukan hal itu: ketika kamu menemukannya, periksa di sini, lalu simpan. Browser tanpa salinan juga memberitahukan hal itu: ketika kamu menemukannya, periksa di sini.
 
 ## Apa yang dikirim, dan apa yang tidak
 

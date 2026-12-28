@@ -4,7 +4,7 @@ title: Jajak pendapat
 summary: Ajukan pertanyaan cepat ke komunitas. Jajak pendapat melihat opini; tidak mengubah aturan apa pun secara langsung.
 related: decisions, proposing-a-decision, events, rules, beans-and-the-global-community
 help: Jajak pendapat menanyakan hal cepat ke komunitas. Ini melihat opini dan tidak mengubah aturan apa pun.
-source-hash: 28a7bf53863a8813
+source-hash: 5e3a1756a3b0afa5
 ---
 
 ## Jajak Pendapat atau Keputusan?
@@ -32,14 +32,14 @@ Saat jajak pendapat sedang terbuka, jajak pendapat tidak menyebutkan apa pun ten
 
 Di web app tipenya adalah **🗳️ Jajak pendapat**, catatannya adalah **Latar belakang / Konteks**, tombol pilihannya adalah **+ Tambah opsi**, dan tombol terakhirnya adalah **🗳️ Buat Jajak Pendapat**. Di Peta web, ketuk tanda bulat **+**.
 
-Kamu dapat memiliki satu jajak pendapat yang terbuka dalam satu waktu, dan kamu dapat memulai satu jajak pendapat untuk seluruh komunitas setiap minggu. Minggu itu dihitung sejak kamu memulai jajak pendapat komunitas terakhirmu, baik yang masih terbuka, sudah ditutup, maupun sudah diturunkan, jadi menurunkan jajak pendapat tidak membuatmu bisa memulai yang lain lebih cepat. Jika kamu belum bisa memulai, formulir jajak pendapat memberitahumu hari kapan jajak pendapat berikutnya bisa dimulai. Jajak pendapat untuk salah satu grupmu tidak terikat pada aturan mingguan ini, jadi kamu tetap bisa memulainya sambil menunggu: di web app, pilih **Grup** di atas formulir. Pemungutan suara untuk mengeluarkan seseorang dan Keputusan bukanlah jajak pendapat, jadi aturan mingguan ini tidak berlaku bagi keduanya. Sebuah komunitas dapat memiliki 5 jajak pendapat yang terbuka sekaligus. Kamu memerlukan kredit yang tidak dibekukan untuk memulai jajak pendapat, tetapi pembekuan tidak menghalangimu menjawabnya. Pemilik atau admin dapat memiliki jajak pendapat terbuka sebanyak yang diizinkan oleh **Batas pemilik dan admin** dari para pemilik (100 kecuali seorang pemilik mengubahnya), dalam batas 5 milik komunitas, dan mereka tidak terikat pada aturan mingguan ini.
+Kamu dapat memiliki satu jajak pendapat yang terbuka dalam satu waktu, dan kamu dapat memulai satu jajak pendapat untuk seluruh komunitas setiap minggu. Minggu itu dihitung sejak kamu memulai jajak pendapat komunitas terakhirmu, baik yang masih terbuka, sudah ditutup, maupun sudah diturunkan, jadi menurunkan jajak pendapat tidak membuatmu bisa memulai yang lain lebih cepat. Jika kamu belum bisa memulai, formulir jajak pendapat memberitahumu hari kapan jajak pendapat berikutnya bisa dimulai. Jajak pendapat untuk salah satu grupmu tidak terikat pada aturan mingguan ini, jadi kamu tetap bisa memulainya sambil menunggu: pilih grup tersebut di bawah **Siapa yang melihatnya**, di atas formulir. Pemungutan suara untuk mengeluarkan seseorang dan Keputusan bukanlah jajak pendapat, jadi aturan mingguan ini tidak berlaku bagi keduanya. Sebuah komunitas dapat memiliki 5 jajak pendapat yang terbuka sekaligus. Kamu memerlukan kredit yang tidak dibekukan untuk memulai jajak pendapat, tetapi pembekuan tidak menghalangimu menjawabnya. Pemilik atau admin dapat memiliki jajak pendapat terbuka sebanyak yang diizinkan oleh **Batas pemilik dan admin** dari para pemilik (100 kecuali seorang pemilik mengubahnya), dalam batas 5 milik komunitas, dan mereka tidak terikat pada aturan mingguan ini.
 
 ## Menemukan dan menjawab jajak pendapat
 
 Jajak pendapat ada di Pasar. Ketuk **Jajak Pendapat** di baris atas untuk hanya melihat jajak pendapat. Jajak pendapat ditampilkan lagi sekali, di bawah **Hari ini**, sehari sebelum ditutup.
 
 - Ketuk jawaban untuk memilihnya. Ketuk jawaban lain untuk mengubah pilihanmu, hingga jajak pendapat ditutup: aplikasi bertanya terlebih dahulu. Ketuk **Ubah**, atau **Pertahankan pilihan saya** untuk membiarkannya (**Oke** atau **Batal** di web app).
-- Kartu menampilkan berapa banyak orang yang memilih setiap jawaban.
+- Kamu melihat berapa banyak orang yang memilih setiap jawaban setelah kamu memberi suara, atau setelah jajak pendapat ditutup. Sampai saat itu, kamu melihat jumlah seluruh suara yang masuk. Di ponsel kecil, atau dengan teks besar, daftar Pasar menampilkan kartu singkat berisi pertanyaan dan **Beri suara**: ketuk untuk membuka jajak pendapat, tempat kamu memberi suara.
 - Jika jajak pendapat menawarkan **Lainnya**, ketuk pilihan itu, ketik satu baris pendek (paling banyak 140 karakter), lalu ketuk **Kirim jawaban saya**. Jangan cantumkan namamu.
 
 Pada jajak pendapat anonim yang menawarkan Lainnya, jawabanmu bersifat final, apa pun yang kamu pilih. Tidak ada yang menghubungkannya denganmu, jadi tidak ada yang dapat menemukannya untuk mengubahnya. Ponsel tempat kamu menjawab mengingat pilihanmu. Web app dan perangkat lain hanya dapat menyatakan bahwa kamu sudah menjawab.
@@ -48,14 +48,14 @@ Pada jajak pendapat anonim yang menawarkan Lainnya, jawabanmu bersifat final, ap
 
 Setiap jajak pendapat menyebutkan jenisnya, di atas tingkat partisipasi:
 
-- **Anonim** (jenis yang biasa): semua orang hanya melihat berapa banyak orang yang memilih setiap jawaban. Tidak ada yang melihat siapa yang memilih apa, termasuk orang yang memulainya.
-- **Pemungutan suara terbuka:** orang yang memulainya memilih untuk memperlihatkan para pemilih. Anggota dapat mengetuk **Lihat pemilih** (**Tampilkan Pemilih** di web app) untuk melihat siapa yang memilih apa. Anggota yang sedang ditangguhkan hanya melihat jumlah totalnya, sampai penangguhan berakhir.
+- **Anonim** (jenis yang biasa): semua orang hanya melihat berapa banyak orang yang memilih setiap jawaban, setelah mereka memberi suara atau jajak pendapat telah ditutup. Tidak ada yang melihat siapa yang memilih apa, termasuk orang yang memulainya.
+- **Pemungutan suara terbuka:** orang yang memulainya memilih untuk memperlihatkan para pemilih. Setelah memberi suara, atau setelah jajak pendapat ditutup, anggota dapat mengetuk **Lihat pemilih** (**Tampilkan Pemilih** di web app) untuk melihat siapa yang memilih apa. Anggota yang sedang ditangguhkan hanya melihat jumlah totalnya, sampai penangguhan berakhir.
 
 Pemilik dan admin yang mengelola server komunitasmu tetap dapat melihat setiap suara yang tersimpan di sana, kecuali pada jajak pendapat anonim yang menawarkan Lainnya, tempat server tidak menyimpan kaitan apa pun antara seseorang dan sebuah jawaban.
 
 ## Siapa yang membaca jawaban tertulis
 
-Semua orang yang dapat melihat jajak pendapat melihat berapa banyak yang memilih **Lainnya**. Hanya orang yang memulai jajak pendapat dan para pemilik komunitas yang dapat membaca kata-katanya. Admin, moderator, dan anggota lain tidak bisa.
+Semua orang yang dapat melihat jajak pendapat melihat berapa banyak yang memilih **Lainnya**, setelah mereka memberi suara atau jajak pendapat telah ditutup. Hanya orang yang memulai jajak pendapat dan para pemilik komunitas yang dapat membaca kata-katanya. Admin, moderator, dan anggota lain tidak bisa.
 
 Pada jajak pendapat anonim, kata-katanya tetap tersembunyi sampai jajak pendapat ditutup, lalu ditampilkan tanpa nama, tanpa waktu, dan tanpa urutan, sehingga tidak ada yang dapat mencocokkan satu baris dengan siapa yang sedang aktif saat baris itu masuk. Server menyimpannya terpisah dari siapa yang menjawab: server menyimpan bahwa kamu sudah menjawab, dan secara terpisah apa yang dijawab, tanpa apa pun yang menghubungkan keduanya. Jika hanya satu orang yang menjawab, satu jawaban itu tetap miliknya, jadi jangan cantumkan nama dan detail di dalamnya. Jika kamu menghapus akunmu, jawaban tertulis tetap ada, karena tidak ada yang menyatakan bahwa itu milikmu. Pemilik dapat menghapusnya.
 

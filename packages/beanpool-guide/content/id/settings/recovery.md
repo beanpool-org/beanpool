@@ -4,7 +4,7 @@ title: Memulihkan akunmu
 summary: Pulihkan akunmu di ponsel baru, dan lindungi dengan akun masuk yang terhubung.
 related: your-12-words, leaving-or-deleting, communities, faq, key-changed
 help: Cara mengembalikan akunmu di ponsel baru: 12 katamu, atau akun masuk yang terhubung.
-source-hash: 85c7ba0f27adc9e2
+source-hash: fffafd9676ec1076
 ---
 
 ## Di ponsel baru
@@ -44,20 +44,20 @@ Jika akun masuk dihubungkan dari ponsel yang memiliki 12 katamu, pada aplikasi y
 
 ## Melindungi akunmu sekarang
 
-**Perlindungan Akun** mencantumkan jalan-jalan kembalimu: **12 katamu** lebih dulu, lalu **Akun masuk yang kamu tautkan**, yang menyebutkan di mana salinannya disimpan sebelum kamu menautkannya. **Siapa yang bisa membukanya** di bawahnya menyebutkan siapa yang dapat membuka salinan itu (lihat "Siapa yang dapat membuka salinan tersebut"). **Tempat akunmu bisa dipulihkan**, di bawahnya, mencantumkan setiap salinan dan memungkinkanmu menghapusnya (lihat di bawah).
+Di **Pengaturan**, **Cara masuk kembali** menampilkan jalan-jalan kembalimu di satu layar: **12 katamu** lebih dulu, lalu **Akun masuk yang kamu tautkan**, yang menyebutkan di mana salinannya disimpan sebelum kamu menautkannya. **Siapa yang bisa membukanya** di bawahnya menyebutkan siapa yang dapat membuka salinan itu (lihat "Siapa yang dapat membuka salinan tersebut"). **Tempat akunmu bisa dipulihkan**, di bawahnya, mencantumkan setiap salinan dan memungkinkanmu menghapusnya (lihat di bawah).
 
-- Buka **Pengaturan** dan ketuk **Perlindungan Akun**.
+- Buka **Pengaturan** dan ketuk **Cara masuk kembali**.
 - Di bawah **Akun masuk yang kamu tautkan**, ketuk **Lindungi dengan** dan pilih sebuah akun.
 - Lewati pemeriksaan kunci layar ponselmu. Akun yang terhubung dapat memulihkan akunmu, jadi aplikasi meminta konfirmasi terlebih dahulu.
 - Dengan Google di iPhone, halaman web Google akan terbuka. Masuk di sana dan pilih akunmu, lalu kamu akan kembali ke BeanPool.
 
-**Simpan jalan untuk masuk kembali**, saat kamu bergabung dengan sebuah komunitas, menyatakan hal yang sama, di bawah judul yang sama, setelah kamu mengetuk **Tautkan akun masuk**: di mana akun masuk yang kamu tautkan di sana menyimpan salinannya. Akun masuk yang kamu pakai untuk bergabung dan salinannya sudah disimpan akan melewati langkah itu; **Perlindungan Akun** menampilkannya.
+**Simpan jalan untuk masuk kembali**, saat kamu bergabung dengan sebuah komunitas, menyatakan hal yang sama, di bawah judul yang sama, setelah kamu mengetuk **Tautkan akun masuk**: di mana akun masuk yang kamu tautkan di sana menyimpan salinannya. Akun masuk yang kamu pakai untuk bergabung dan salinannya sudah disimpan akan melewati langkah itu; **Cara masuk kembali** menampilkannya.
 
 Ke mana salinan itu disimpan adalah pilihan komunitasmu (lihat "Tempat komunitasmu menyimpan salinan"). Saat ini akun masuk yang kamu tautkan menyimpan salinannya di server komunitasmu sendiri, dan aplikasi menyatakannya di bawah tombol-tombol akun masuk. Brankas kunci BeanPool, server terpisah di luar komunitas mana pun, sedang disiapkan untuk menyimpan salinan-salinan ini sebagai gantinya: brankas itu belum berjalan, dan halaman ini akan memberitahukannya saat sudah berjalan. Komunitas yang tidak menyimpan salinan tidak menawarkan akun masuk untuk ditautkan: **12 katamu adalah jalanmu kembali di sini**.
 
 Satu akun masuk yang terhubung mencakup semua komunitasmu: kamu tidak perlu menghubungkannya lagi di setiap komunitas. Ini juga berfungsi pada ponsel yang tidak memiliki 12 kata.
 
-Jika kamu bergabung dengan komunitas global dengan 12 kata, gunakan **Tambahkan akun masuk**, di dekat bagian atas **Perlindungan Akun**, sebagai gantinya. Ini juga merupakan cara untuk kembali, dan juga menghapus batasan pada akun 12 kata yang baru. Lihat "12 katamu".
+Jika kamu bergabung dengan komunitas global dengan 12 kata, gunakan **Tambahkan akun masuk** di **Cara masuk kembali** sebagai gantinya. Ini juga merupakan cara untuk kembali, dan juga menghapus batasan pada akun 12 kata yang baru. Lihat "12 katamu".
 
 **Simpan juga daftar komunitasku di salinan**, di bawah tombol-tombol akun masuk, dicentang kecuali kamu menghapus centangnya: salinan yang kamu buat dengan **Lindungi dengan** atau **Hubungkan lagi** juga mencantumkan komunitas-komunitasmu (nama dan alamatnya, tidak lebih dari 20), terkunci dengan cara yang sama, dan ponsel baru yang dipulihkan dengan akun masuk itu menawarkan dan menyimpannya.
 
@@ -93,7 +93,7 @@ Di aplikasi, salinan akun masuk hanya disimpan di tempat yang telah dinyatakan l
 
 Salinan yang sudah kamu miliki adalah milikmu, di mana pun kamu membuatnya: satu kunci adalah anggota di semua komunitasmu, dan salinan yang dibuat melalui satu komunitas juga memulihkanmu ke komunitas lainnya. Tidak ada komunitas yang dapat menghapusnya; kamu bisa, di **Tempat akunmu bisa dipulihkan**.
 
-Saat komunitasmu mengubah pilihannya, kamu diberi tahu lewat pemberitahuan dari komunitas, dan saat berikutnya kamu membuka aplikasi, sebuah kartu di **Beranda** menjelaskan artinya bagimu: **Lihat di mana salinanku** membuka **Tempat akunmu bisa dipulihkan**, dan jika komunitasmu sekarang menyimpan salinan sendiri dan brankas kunci memiliki salinanmu, **Pindahkan milikku** membuka **Perlindungan Akun**, tempat kartu pemindahan di atas memindahkannya. Tidak ada yang berpindah dengan sendirinya.
+Saat komunitasmu mengubah pilihannya, kamu diberi tahu lewat pemberitahuan dari komunitas, dan saat berikutnya kamu membuka aplikasi, sebuah kartu di **Beranda** menjelaskan artinya bagimu: **Lihat di mana salinanku** membuka **Tempat akunmu bisa dipulihkan**, dan jika komunitasmu sekarang menyimpan salinan sendiri dan brankas kunci memiliki salinanmu, **Pindahkan milikku** membuka **Cara masuk kembali**, tempat kartu pemindahan di atas memindahkannya. Tidak ada yang berpindah dengan sendirinya.
 
 Versi aplikasi yang lebih lama tidak mengetahui pilihan komunitasmu: aplikasi itu terus menyimpan salinan baru di tempat yang selalu dipakainya. Perbarui aplikasi agar mengikuti pilihan itu.
 
@@ -105,13 +105,13 @@ Selama ponselmu tidak mengetahui jalan kembali apa pun untuk akunmu, **Beranda**
 - sekali 30 hari setelah kamu bergabung;
 - setelah itu, sekali setiap 90 hari, tetapi hanya selama kamu memiliki sesuatu yang bisa hilang di sini: Kacang (atau Kacang yang kamu utang), listing yang sedang tayang, kesepakatan yang terbuka, atau peran di komunitas.
 
-Selama kartu itu disembunyikan, daftar lonceng diakhiri dengan **Belum ada jalan untuk masuk kembali. Simpan satu ›**, yang membuka **Perlindungan Akun**. Kartu dan baris itu berhenti muncul setelah kamu menyimpan jalan kembali: kamu menambahkan akun masuk, kamu mengetuk **Saya masih memiliki 12 kataku**, atau kamu mencentang **Sudah kutulis** (di bawah). Tidak ada yang pernah diblokir selama kamu belum memilikinya.
+Selama kartu itu disembunyikan, daftar lonceng diakhiri dengan **Belum ada jalan untuk masuk kembali. Simpan satu ›**, yang membuka **Cara masuk kembali**. Kartu dan baris itu berhenti muncul setelah kamu menyimpan jalan kembali: kamu menambahkan akun masuk, kamu mengetuk **Saya masih memiliki 12 kataku**, atau kamu mencentang **Sudah kutulis** (di bawah). Tidak ada yang pernah diblokir selama kamu belum memilikinya.
 
 Kartu di web app muncul kembali pada hari-hari yang sama, dengan kata-kata untuk browser: **Jika browser ini melupakan akunmu, beginilah caramu masuk kembali.**, dan pada Kacang pertama **Kamu sekarang punya 40 Kacang di sini. Simpan jalan untuk masuk kembali, supaya tidak ikut hilang jika browser ini melupakan akunmu.** Untuk 90 hari itu, hanya Kacang (atau Kacang yang kamu utang) atau kesepakatan yang terbuka yang dihitung di sana, karena **Beranda** di web app tidak mengetahui listing atau peranmu, dan loncengnya belum memiliki baris seperti itu. **✕** di salah satu aplikasi menyembunyikan kartu di keduanya. Di web app, mencentang kotak di **Cadangan Keamanan** saat kamu bergabung, atau mengetuk **Saya masih memiliki 12 kataku**, menyimpan jalan kembali; melihat 12 katamu tidak (lihat "12 katamu").
 
 ## Tempat akunmu bisa dipulihkan
 
-Di aplikasi ponsel, buka **Pengaturan**, **Perlindungan Akun**, lalu **Tempat akunmu bisa dipulihkan**. Daftar ini mencantumkan setiap tempat salinan akunmu disimpan, sejauh yang dapat ditanyakan ponselmu:
+Di aplikasi ponsel, buka **Pengaturan**, **Cara masuk kembali**, lalu **Tempat akunmu bisa dipulihkan**. Daftar ini mencantumkan setiap tempat salinan akunmu disimpan, sejauh yang dapat ditanyakan ponselmu:
 
 - **12 katamu**: apakah ponsel ini memilikinya, dan **Sudah kutulis**, yang kamu centang sendiri. Aplikasi tidak pernah memeriksanya. Setelah dicentang, **Cara masuk kembali** tidak lagi muncul kembali di **Beranda**.
 - **Brankas kunci BeanPool**, setelah aktif: setiap akun masuk yang salinannya disimpan di sana, dan **Disimpan sejak**, hari salinan itu dibuat. Menautkan akun yang sama lagi membuat salinan baru, dengan hari yang baru. Jika kamu menautkan lebih dari satu akun dari layanan masuk yang sama (misalnya dua akun Google), setiap salinan dicantumkan di bawah layanan masuk itu, dan **Hapus** miliknya menghapus semuanya: brankas kunci menghapus salinan-salinan satu layanan masuk sekaligus. Jika brankas sedang dijeda atau tidak menjawab, layar memberitahukannya dan tidak mencantumkan apa pun di sana.
@@ -129,9 +129,9 @@ Ketuk **Hapus** di samping sebuah salinan, atau **Hapus semuanya** di bawah semu
 
 Sebelum kamu menghapus salinan terakhir yang diketahui ponselmu, aplikasi bertanya **Tampilkan 12 katamu dulu?**, kecuali kamu sudah mencentang **Sudah kutulis**. Di ponsel tanpa 12 kata, aplikasi menyatakan dengan jelas apa yang tersisa: jika kamu kehilangan ponsel dan tidak memiliki 12 kata yang tertulis, admin hanya dapat memindahkan Kacang dan namamu ke kunci baru (lihat "Kehilangan ponsel dan 12 katamu"). Aplikasi tidak pernah menghentikanmu.
 
-Tidak ada yang hilang dengan menghapus salinan: untuk memiliki jalan kembali itu lagi, tautkan akun masuk di **Perlindungan Akun** (lihat "Melindungi akunmu sekarang"). Di komunitas yang tidak menyimpan salinan, layar menyatakannya sebagai pengganti **Tautkan akun masuk**: salinan apa pun yang dicantumkannya dibuat sebelumnya, di sana atau di komunitas lain, dan tetap milikmu sampai kamu menghapusnya.
+Tidak ada yang hilang dengan menghapus salinan: untuk memiliki jalan kembali itu lagi, tautkan akun masuk di **Cara masuk kembali** (lihat "Melindungi akunmu sekarang"). Di komunitas yang tidak menyimpan salinan, layar menyatakannya sebagai pengganti **Tautkan akun masuk**: salinan apa pun yang dicantumkannya dibuat sebelumnya, di sana atau di komunitas lain, dan tetap milikmu sampai kamu menghapusnya.
 
-Di web app, **Pengaturan** juga memiliki **Tempat akunmu bisa dipulihkan**. Daftar ini mencantumkan apakah browser itu memiliki 12 katamu dan salinan yang disimpan server komunitas itu, termasuk salinan untuk adminnya, masing-masing dengan **Hapus**. Web app tidak dapat menjangkau brankas kunci, jadi tertulis **Salinan di brankas kunci BeanPool dikelola di aplikasi ponsel**. Untuk alasan yang sama, separuh salinan yang kamu buat di ponselmu dicantumkan di sana tanpa **Hapus**.
+Di web app, **Pengaturan**, **Cara masuk kembali** juga memiliki **Tempat akunmu bisa dipulihkan**. Daftar ini mencantumkan apakah browser itu memiliki 12 katamu dan salinan yang disimpan server komunitas itu, termasuk salinan untuk adminnya, masing-masing dengan **Hapus**. Web app tidak dapat menjangkau brankas kunci, jadi tertulis **Salinan di brankas kunci BeanPool dikelola di aplikasi ponsel**. Untuk alasan yang sama, separuh salinan yang kamu buat di ponselmu dicantumkan di sana tanpa **Hapus**.
 
 ## Apa yang disimpan brankas kunci tentangmu
 
@@ -159,7 +159,7 @@ Brankas tidak pernah menyimpan nama, email, nomor telepon, atau alamatmu, ID aku
 
 BeanPool tidak lagi menggunakan GitHub. ID akun GitHub bersifat publik, sehingga salinan yang dikunci padanya tidak terkunci pada sesuatu yang hanya kamu miliki. Ketika server komunitasmu diperbarui, server akan menghapus setiap salinan yang terhubung ke GitHub. Akunmu sendiri tidak disentuh, dan 12 katamu masih tetap berfungsi.
 
-- Jika GitHub adalah satu-satunya akun yang kamu hubungkan dan 12 katamu ada di ponsel ini tetapi belum dicatat di kertas, catat sekarang (**Pengaturan**, lalu **Lihat Frasa Pemulihan**), atau hubungkan Google, Facebook, atau (di iPhone) Apple, seperti di atas. Sebelum kamu melakukan salah satu dari hal ini, ponsel ini adalah satu-satunya jalan masuk ke akunmu.
+- Jika GitHub adalah satu-satunya akun yang kamu hubungkan dan 12 katamu ada di ponsel ini tetapi belum dicatat di kertas, catat sekarang (**Pengaturan**, lalu **Cara masuk kembali**), atau hubungkan Google, Facebook, atau (di iPhone) Apple, seperti di atas. Sebelum kamu melakukan salah satu dari hal ini, ponsel ini adalah satu-satunya jalan masuk ke akunmu.
 - Jika 12 katamu sudah dicatat di kertas, tidak ada yang perlu kamu lakukan. Untuk memiliki akun masuk juga, hubungkan Google, Facebook, atau (di iPhone) Apple, seperti di atas.
 - Jika GitHub adalah satu-satunya akun yang kamu hubungkan, ponsel ini tidak memiliki 12 kata dan kamu tidak mencatatnya di kertas, hubungkan Google, Facebook, atau (di iPhone) Apple sekarang. Sebelum melakukannya, ponsel ini adalah satu-satunya jalan masuk ke akunmu.
 
@@ -205,7 +205,7 @@ Tempat salinanmu disimpan bergantung pada pilihan komunitasmu (lihat "Tempat kom
 
 Bagaimanapun caranya:
 
-- Nyalakan di **Pengaturan**, **Perlindungan Akun**, **Admin komunitasmu**: ketuk **Nyalakan** dan lewati pemeriksaan kunci layar ponselmu. Di web app, letaknya di **Pengaturan**, di bawah jalan-jalan kembalimu. Baris itu kemudian menyatakan **Aktif** dan sejak kapan. Jika brankas kunci menyimpan separuh, baris itu menyatakan **Aktif** hanya setelah komunitasmu dan brankas kunci sama-sama memiliki separuhnya. Jika hanya salah satu yang memilikinya, baris itu menyatakan **Belum selesai: ketuk untuk mencoba lagi**.
+- Nyalakan di **Pengaturan**, **Cara masuk kembali**, **Admin komunitasmu**: ketuk **Nyalakan** dan lewati pemeriksaan kunci layar ponselmu. Di web app, letaknya di tempat yang sama, dan tidak ada kunci layar yang perlu dilewati. Baris itu kemudian menyatakan **Aktif** dan sejak kapan. Jika brankas kunci menyimpan separuh, baris itu menyatakan **Aktif** hanya setelah komunitasmu dan brankas kunci sama-sama memiliki separuhnya. Jika hanya salah satu yang memilikinya, baris itu menyatakan **Belum selesai: ketuk untuk mencoba lagi**.
 - Untuk masuk kembali di ponsel baru, datang dan temui admin secara langsung. Mereka membuat **kode pemulihan** (dimulai dengan BB-): ketuk **Saya pernah memakai BeanPool**, lalu **Komunitasku bisa memulihkan akunku**, dan pindai atau ketik kodenya. Ponselmu menampilkan dua digit; admin mengetikkannya. **Kunci yang sama** kembali, beserta Kacangmu, namamu, obrolanmu, dan setiap komunitas yang kamu ikuti, dengan 12 katamu jika salinan memilikinya. Tidak ada yang dipindahkan, dan ponsel-ponselmu yang lain tetap berfungsi. Jika ponsel baru sudah memiliki akun lain, aplikasi bertanya **Ganti akun di ponsel ini?** terlebih dahulu.
 - Jika komunitasmu menyimpan seluruh salinan, akunmu langsung kembali. Jika brankas kunci menyimpan separuhnya, ponsel barumu menunggu satu hari, atau kurang jika ponselmu yang lain mengetuk **Ya, ini saya**. Kamu dapat menutup aplikasi selama menunggu. Kode dari admin berakhir setelah satu hari, tetapi waktu tunggu tetap berjalan tanpanya.
 - Saat admin membuat kode untukmu, ponsel-ponselmu diberi tahu ("Seorang admin sedang memulihkan akunmu ke ponsel baru…"), dan sekali lagi saat proses itu selesai. Jika brankas kunci menyimpan separuhnya, brankas memberi tahu ponsel-ponselmu, dan ponsel-ponselmu dapat menghentikannya (lihat "Jika orang lain mencoba"). Jika itu bukan kamu, segera beri tahu pemilik.
@@ -222,8 +222,8 @@ Tanpa 12 katamu dan tanpa akun masuk yang terhubung, seorang admin komunitasmu d
 - Di ponsel barumu, buka BeanPool, ketuk **Saya pernah memakai BeanPool**, lalu **Admin memberiku kode ganti kunci**. Pindai QR di layar admin, atau ketik kodenya (dimulai dengan RK-) dan nama komunitasmu. Di browser, tautan QR membuka layar yang sama; atau buka aplikasi web komunitasmu, ketuk **Saya pernah memakai BeanPool** (atau **Sudah punya BeanPool?**, jika halaman menampilkan itu sebagai gantinya), lalu **Admin memberiku kode ganti kunci**, dan ketik kodenya.
 - Ponselmu menampilkan angka dua digit, dan di bawahnya alamat komunitas yang ditanyakan. Tunjukkan keduanya kepada admin: mereka mengetikkan nomor tersebut di layar mereka. Nomor tersebut memastikan ponselmulah yang mereka tautkan, dan bukan seseorang yang melihat kode itu. **Nanti saja** akan membiarkan nomor tersebut: ponselmu tetap berada di tempatnya, dan kode yang sama menampilkan nomor yang sama lagi.
 - Jika ponsel baru belum memiliki akun BeanPool, ponsel kemudian menampilkan 12 kata dari kunci **baru** milikmu. Catatlah dan centang **I've written my 12 words down**: kata-kata lamamu tidak lagi berfungsi, dan ponsel lamamu berhenti berfungsi untuk selamanya. Kamu bisa lanjut tanpa centang. Lalu aplikasi bertanya lagi: apa yang kamu katakan tentang kata-kata lamamu tidak berlaku untuk yang baru, jadi **Cara masuk kembali** bisa muncul lagi di **Beranda**, dan saat keluar kamu diingatkan untuk menyimpannya dulu. Ponsel yang sudah memiliki akun (untuk komunitas lain) tetap menyimpan 12 kata akun tersebut, dan kata-kata itu sekarang juga memulihkan akun ini.
-- Jika kamu sebelumnya telah menghubungkan akun masuk, ponselmu meminta kamu untuk menghubungkannya lagi di Perlindungan Akun: akun yang kamu miliki melindungi kunci lamamu, sehingga telah dihapus.
+- Jika kamu sebelumnya telah menghubungkan akun masuk, ponselmu meminta kamu untuk menghubungkannya lagi di **Cara masuk kembali**: tautan yang sebelumnya melindungi kunci lamamu, sehingga telah dihapus.
 - Daftar kontak pribadimu dikunci dengan kunci lamamu, jadi kunci barumu tidak dapat membukanya. Komunitasmu menyimpan daftar lama yang terkunci itu selama setahun: jika kamu menemukan 12 kata lamamu, buka daftar itu dari **Kontak** di ponsel. Lihat "Kontak pribadimu".
-- Orang yang mengobrol denganmu akan melihat bahwa kuncimu telah berubah. Beri tahu mereka bahwa itu kamu, dan bacakan **Kode kunci saya** milikmu, di **Pengaturan** di bawah **Perlindungan Akun** di ponsel. Lihat "Saat kunci atau nama berubah".
+- Orang yang mengobrol denganmu akan melihat bahwa kuncimu telah berubah. Beri tahu mereka bahwa itu kamu, dan bacakan **Kode kunci saya** milikmu, di **Pengaturan**. Lihat "Saat kunci atau nama berubah".
 
 Kode berlaku selama 24 jam. Jika adminmu menyatakan ponselmu bukan yang mereka lihat, atau kodenya habis masa berlakunya, mintalah kode baru kepada mereka.

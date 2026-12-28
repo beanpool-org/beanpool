@@ -3,7 +3,7 @@ slug: events
 title: Etkinlikler
 summary: Bir mekanda veya çevrim içi, tek seferlik veya tekrarlayan bir etkinlik oluşturun; katılacağınızı belirtin, paylaşın ve ev sahibi olarak yönetin.
 related: event-chat, notifications, pin-locations, map-pins, polls
-source-hash: 435f0fc3b304de71
+source-hash: c545c71e20653ea6
 ---
 
 ## Etkinlikleri bulma
@@ -74,7 +74,7 @@ Kayıt adı, saati, yeri ve etkinliğe geri dönen bağlantıyı taşır. Ev sah
 - İğneyi haritaya koyun: haritaya dokunun, **Bir adres bulun** ile arayın veya **Konumumu kullan**'a dokunun. Tam noktanın gösterilmesini istemiyorsanız **Yaklaşık (~100 m)**'ye dokunun. "İşaretinizin konumu" bölümüne bakın.
 - Bir **Açıklama** ve en az bir **Fotoğraf** (her yeni etkinliğin bir fotoğrafa ihtiyacı vardır).
 - **Katılacaklar için not:** Katılıyorum'a dokunan herkes onu görür; ancak **Yalnızca içeri aldığım kişiler notu ve sohbeti görür** seçeneğini işaretlerseniz (herkesin bir dakikada katılabildiği küresel toplulukta başlangıçta işaretlidir) onu ve etkinlik sohbetini yalnızca içeri aldığınız kişiler görür. Tam adres veya bir kapı kodu için iyi bir yerdir; yer adı ise herkes içindir.
-- **Kimler görebilir:** tüm topluluğunuz veya bir grup.
+- **Kimler görür:** **Herkes** veya gruplarınızdan biri. Bu satır yalnızca bir gruptaysanız görünür.
 - Bir projenin veya girişimin sorumlusuysanız ya da bir grubun düzenleyicisiyseniz, **Şu olarak paylaş** etkinliği onun adına paylaşmanızı sağlar. Bir grup yalnızca kendi üyeleri için ev sahipliği yapar; bir girişim tüm topluluk için ev sahipliği yapar, bu nedenle bir girişim etkinliği asla yalnızca gruba özel olmaz.
 - **Oluştur**'a dokunun. Etkinliğiniz Pazar'da ve Harita'dadır.
 

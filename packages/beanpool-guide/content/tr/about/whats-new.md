@@ -3,8 +3,16 @@ slug: whats-new
 title: Yenilikler
 summary: Uygulamada nelerin değiştiğine dair sade açıklamalar.
 related: home, the-bean, how-it-works, rules, faq, communities
-source-hash: 2ea738c8433a1855
+source-hash: cdce286188a4e890
 ---
+
+## Hesabına geri dönüş yolu
+
+Telefonda bu güncel bir uygulamayla gelir. Web uygulamasında da aynı ekran bulunur.
+
+- **Ayarlar'da tek bir yer.** **Hesabına geri dönüş yolu**, **Hesap Koruması** ve **Kurtarma İfadesini Görüntüle** yerine 12 kelimenizi, oturum açma yönteminizi ve hesabınızın her kopyasını tek bir ekranda toplar. Adının altındaki satır şu anda neyin saklandığını söyler. "12 kelimeniz" bölümüne bakın.
+- **Kelimelerinizi görmek için tek dokunuş.** **12 kelimemi göster** telefonunuzun kilidini ister, hepsi bu. Önce yazılacak bir kelime yoktur. Web uygulamasında dokunduğunuzda görünürler ve öncesinde sayfada asla bulunmazlar.
+- **Anahtar kodum**, **Ayarlar** içinde kendi satırına sahiptir. "Sohbette anahtarın değiştiği uyarısı çıkarsa" bölümüne bakın.
 
 ## Size verilen kredi
 
@@ -67,10 +75,10 @@ Telefonda bunlar güncel bir uygulamayla gelir; web tarayıcısında ise toplulu
 
 BeanPool'un anahtar kasası henüz çalışmıyor. Çalışana kadar, telefon uygulamasında bağladığınız bir oturum açma yönteminin kopyası topluluğunuzun kendi sunucusunda tutulur ve uygulama bunu belirtir. Bu bölümün anahtar kasası hakkında söyledikleri kasa yayına girdiğinde geçerli olur ve "Hesabınızı geri alma" bunu belirtecektir.
 
-- **Bağladığınız yerde söylenir.** Telefon uygulamasında Google, Apple veya Facebook'u bağladığınızda ya da bunlardan biriyle katıldığınızda, **Güvenlik Yedeği** ve **Hesap Koruması** artık **Bağladığın bir oturum açma** altında, bunun için anahtarınızın ve 12 kelimenizin kilitli bir kopyasının nerede tutulduğunu ve o kopyayı kimlerin açabileceğini söyler; yanıtın tamamı **Kimler açabilir** altındadır. "Hesabınızı geri alma" bölümüne bakın.
-- **Önce 12 kelimeniz.** **Hesap Koruması** önce **12 kelimeniz** satırını, ardından **Bağladığın bir oturum açma** satırını listeler.
+- **Bağladığınız yerde söylenir.** Telefon uygulamasında Google, Apple veya Facebook'u bağladığınızda ya da bunlardan biriyle katıldığınızda, **Güvenlik Yedeği** ve **Hesabına geri dönüş yolu** artık **Bağladığın bir oturum açma** altında, bunun için anahtarınızın ve 12 kelimenizin kilitli bir kopyasının nerede tutulduğunu ve o kopyayı kimlerin açabileceğini söyler; yanıtın tamamı **Kimler açabilir** altındadır. "Hesabınızı geri alma" bölümüne bakın.
+- **Önce 12 kelimeniz.** **Hesabına geri dönüş yolu** önce **12 kelimeniz** satırını, ardından **Bağladığın bir oturum açma** satırını listeler.
 - **Web tarayıcısında.** **Güvenlik Yedeği** ve Ayarlar, topluluğun sunucusunun hesabınızın bir kopyasını tutup tutmadığını söyler: küresel toplulukta, katılırken kullandığınız oturum açma yöntemi için tutar. Web uygulaması BeanPool'un anahtar kasasını asla kullanmaz.
-- **Hesabınızın nereden geri getirilebileceği.** **Hesap Koruması** içindeki yeni bir ekran, telefonunuzun bulabildiği hesabınızın her kopyasını topluluklarınızın sunucularında ve kasa yayına girdiğinde anahtar kasasında (her birinin oluşturulduğu günle birlikte) listeler; her birinin yanında **Kaldır** ve ayrıca **Her şeyi kaldır** bulunur. Sonuncusu gitmeden önce **Önce 12 kelimem gösterilsin mi?** diye sorar. Web uygulamasının Ayarlar bölümü, o topluluğun sunucusunun tuttuğu kopyayı listeler. "Hesabınızı geri alma" bölümüne bakın.
+- **Hesabının geri getirilebileceği yerler.** **Hesabına geri dönüş yolu** içindeki yeni bir ekran, telefonunuzun bulabildiği hesabınızın her kopyasını topluluklarınızın sunucularında ve kasa yayına girdiğinde anahtar kasasında (her birinin oluşturulduğu günle birlikte) listeler; her birinin yanında **Kaldır** ve ayrıca **Her şeyi kaldır** bulunur. Sonuncusu gitmeden önce **Önce 12 kelimem gösterilsin mi?** diye sorar. Web uygulamasının Ayarlar bölümü, o topluluğun sunucusunun tuttuğu kopyayı listeler. "Hesabınızı geri alma" bölümüne bakın.
 - **Kopyaların nereye gideceğini topluluğunuz seçer.** Topluluğun sahipleri, üyelerin kopyalarını BeanPool'un anahtar kasasında ya da topluluğun kendi sunucusunda tutabilir veya hiçbir yerde tutmayabilir. Anahtar kasası henüz çalışmıyor: çalışana kadar ona gidecek kopyalar topluluğun sunucusunda kalır. Bir oturum açma yöntemi bağladığınızda uygulama bu seçime uyar ve seçim değiştiğinde **Ana Sayfa**'daki bir kart size haber verir. Zaten sahip olduğunuz bir kopya sizin olarak kalır. "Hesabınızı geri alma" bölümüne bakın.
 
 ## Küresel topluluk, yakınınızda

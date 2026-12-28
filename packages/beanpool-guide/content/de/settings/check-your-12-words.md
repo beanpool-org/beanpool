@@ -3,7 +3,7 @@ slug: check-your-12-words
 title: Deine 12 Wörter und der Server
 summary: Für Eigentümer einer Community: 12 Wörter prüfen, den Server mit dem Handy übernehmen oder wiederherstellen, und automatische Handy-Checks.
 related: your-12-words, recovery
-source-hash: d556b0909b34ce9c
+source-hash: 6fecdebf626ee196
 ---
 
 ## Für wen dies gedacht ist
@@ -31,9 +31,9 @@ Sie zeigt eine Karte oben im Markt an (in der Web-App oben auf jedem Bildschirm 
 
 Wenn sie stimmen, meldet die App: **Dies sind die richtigen Wörter.** Wenn nicht: **Dies sind nicht die Wörter für dieses Konto.** Sie sagt nicht, welches Wort falsch ist; prüfe also das Papier und tippe alle Wörter noch einmal ein.
 
-Auf einem Smartphone ohne gespeicherte Kopie deiner 12 Wörter (ein Smartphone, das über ein Anmeldekonto wiederhergestellt wurde) blenden die richtigen Wörter zusätzlich **Auf diesem Telefon speichern** ein. Tippe darauf, und **12 Wörter anzeigen** zeigt sie von da an an. Dies ist dieselbe Überprüfung und dasselbe Speichern wie bei **Füge deine 12 Wörter diesem Telefon hinzu** (siehe „Deine 12 Wörter“).
+Auf einem Smartphone ohne gespeicherte Kopie deiner 12 Wörter (ein Smartphone, das über ein Anmeldekonto wiederhergestellt wurde) blenden die richtigen Wörter zusätzlich **Auf diesem Telefon speichern** ein. Tippe darauf, und **Dein Weg zurück ins Konto** zeigt sie von da an an. Dies ist dieselbe Überprüfung und dasselbe Speichern wie bei **Füge deine 12 Wörter diesem Telefon hinzu** (siehe „Deine 12 Wörter“).
 
-Kannst du sie nicht finden? Wenn dieses Smartphone sie noch hat, zeigt **Einstellungen** und dann **12 Wörter anzeigen** sie an. Schreibe sie erneut auf und führe dann die Überprüfung durch. Auf einem Smartphone ohne gespeicherte Kopie weist die App darauf hin: Wenn du sie findest, überprüfe sie hier und speichere sie anschließend.
+Kannst du sie nicht finden? Wenn dieses Smartphone oder dieser Browser sie noch hat, zeigt **Einstellungen** und dann **Dein Weg zurück ins Konto** sie an. Schreibe sie erneut auf und führe dann die Überprüfung durch. Auf einem Smartphone ohne gespeicherte Kopie weist die App darauf hin: Wenn du sie findest, überprüfe sie hier und speichere sie anschließend. Ein Browser ohne Kopie weist ebenfalls darauf hin: Wenn du sie findest, überprüfe sie hier.
 
 ## Was gesendet wird und was nicht
 

@@ -3,7 +3,7 @@ slug: events
 title: Acara
 summary: Buat acara, langsung di lokasi atau online, sekali atau berulang; konfirmasi kehadiran, pasang pengingat, bagikan, dan kelola sebagai tuan rumah.
 related: event-chat, notifications, pin-locations, map-pins, polls
-source-hash: 435f0fc3b304de71
+source-hash: c545c71e20653ea6
 ---
 
 ## Menemukan acara
@@ -74,7 +74,7 @@ Entri tersebut memuat nama, waktu, tempat, dan tautan kembali ke acara. Jika tua
 - Letakkan pin di peta: ketuk peta, cari dengan **Cari alamat**, atau ketuk **Gunakan lokasiku**. Ketuk **Perkiraan (~100 m)** jika kamu tidak ingin titik pastinya diperlihatkan. Lihat "Lokasi pin kamu".
 - **Deskripsi**, dan setidaknya satu **Foto** (setiap acara baru memerlukan foto).
 - **Catatan untuk yang hadir:** semua orang yang mengetuk Hadir dapat melihatnya, kecuali jika kamu mencentang **Hanya orang yang saya izinkan yang bisa melihat catatan dan obrolan** (sejak awal tercentang di komunitas global, tempat siapa pun dapat bergabung dalam sekejap): maka hanya orang yang kamu izinkan yang melihatnya, beserta obrolan acara. Tempat yang baik untuk alamat persis atau kode gerbang; nama tempat adalah untuk semua orang.
-- **Siapa yang dapat melihatnya:** seluruh komunitasmu, atau satu grup.
+- **Siapa yang melihatnya:** **Semua orang**, atau salah satu grupmu. Baris ini hanya muncul jika kamu berada dalam suatu grup.
 - Jika kamu mengelola proyek atau usaha atau merupakan koordinator suatu grup, **Posting sebagai** memungkinkanmu memasang acara atas namanya. Grup menjadi tuan rumah hanya untuk anggotanya sendiri; usaha menjadi tuan rumah bagi seluruh komunitas, sehingga acara usaha tidak pernah hanya untuk grup.
 - Ketuk **Buat**. Acaramu berada di Pasar dan di Peta.
 

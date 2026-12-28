@@ -3,7 +3,7 @@ slug: reporting
 title: Reportar un problema
 summary: Avisa a los moderadores de tu comunidad sobre una publicación, evento, publicación del Pulso, proyecto, emprendimiento, un mensaje de un chat o una publicación del foro.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 6a5efc2c890b213f
+source-hash: 8d8fb21383a67278
 ---
 
 ## Qué puedes reportar
@@ -31,7 +31,7 @@ Un chat con una persona también está cifrado de extremo a extremo, pero no tie
 
 Un mensaje de voz se reporta como cualquier otro mensaje. Los moderadores de tu comunidad todavía no pueden reproducir en Ajustes un mensaje de voz reportado: ven que se reportó, quién lo envió y tu motivo. Consulta "Mensajes de voz".
 
-En la aplicación web, un chat con una persona tiene un botón de reporte en la parte superior: una bandera, con la palabra **Reportar** en una pantalla ancha. El perfil de un miembro tiene **Reportar** bajo **⋯**, igual que en el teléfono. Ambos utilizan los mismos motivos.
+En la aplicación web, un chat con una persona tiene **Reportar** en el menú **⋮** en la esquina superior derecha. El perfil de un miembro tiene **Reportar** bajo **⋯**, igual que en el teléfono. Ambos utilizan los mismos motivos.
 
 ## Qué ocurre después
 

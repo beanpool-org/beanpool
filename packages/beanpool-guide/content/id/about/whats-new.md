@@ -3,8 +3,16 @@ slug: whats-new
 title: Yang baru
 summary: Apa yang berubah di aplikasi, dengan kata-kata sederhana.
 related: home, the-bean, how-it-works, rules, faq, communities
-source-hash: 2ea738c8433a1855
+source-hash: cdce286188a4e890
 ---
+
+## Cara masuk kembali
+
+Di ponsel, kamu mendapatkannya dengan aplikasi yang sudah diperbarui. Web app memiliki layar yang sama.
+
+- **Satu tempat di Pengaturan.** **Cara masuk kembali** menampilkan 12 katamu, akun masukmu, dan setiap salinan akunmu di satu layar, menggantikan **Perlindungan Akun** dan **Lihat Frasa Pemulihan**. Baris di bawah namanya menyebutkan apa yang disimpan sekarang. Lihat "12 katamu".
+- **Satu ketukan untuk melihat kata-katamu.** **Tampilkan 12 kataku** meminta kunci ponselmu, dan itu saja. Tidak ada kata yang harus diketik terlebih dahulu. Di web app, kata-kata itu tampil saat diketuk, dan tidak pernah ada di halaman sebelumnya.
+- **Kode kunci saya** memiliki barisnya sendiri di **Pengaturan**. Lihat "Saat kunci atau nama berubah".
 
 ## Kredit dari orang lain
 
@@ -67,10 +75,10 @@ Di ponsel, kamu mendapatkannya dengan aplikasi yang sudah diperbarui; di browser
 
 Brankas kunci BeanPool belum berjalan. Sampai brankas itu berjalan, akun masuk yang kamu hubungkan di aplikasi ponsel menyimpan salinannya di server komunitasmu sendiri, dan aplikasi menyatakan demikian. Apa yang dikatakan bagian ini tentang brankas kunci berlaku setelah brankas itu aktif, dan "Memulihkan akunmu" akan memberi tahu saat itu terjadi.
 
-- **Disebutkan di tempat salinan dibuat.** Saat kamu menghubungkan Google, Apple, atau Facebook di aplikasi ponsel, atau bergabung dengan salah satunya, **Cadangan aman** dan **Perlindungan Akun** kini menyebutkan, di bawah **Akun masuk yang kamu tautkan**, di mana salinan terkunci dari kunci dan 12 katamu disimpan untuknya, dan siapa yang dapat membuka salinan itu, dengan jawaban lengkapnya di bawah **Siapa yang bisa membukanya**. Lihat "Memulihkan akunmu".
-- **12 katamu lebih dulu.** **Perlindungan Akun** mencantumkan **12 katamu** lebih dulu, lalu **Akun masuk yang kamu tautkan**.
+- **Disebutkan di tempat salinan dibuat.** Saat kamu menghubungkan Google, Apple, atau Facebook di aplikasi ponsel, atau bergabung dengan salah satunya, **Cadangan aman** dan **Cara masuk kembali** kini menyebutkan, di bawah **Akun masuk yang kamu tautkan**, di mana salinan terkunci dari kunci dan 12 katamu disimpan untuknya, dan siapa yang dapat membuka salinan itu, dengan jawaban lengkapnya di bawah **Siapa yang bisa membukanya**. Lihat "Memulihkan akunmu".
+- **12 katamu lebih dulu.** **Cara masuk kembali** mencantumkan **12 katamu** lebih dulu, lalu **Akun masuk yang kamu tautkan**.
 - **Di browser web.** **Cadangan aman** dan Pengaturan menyatakan apakah server komunitas menyimpan salinan akunmu: di komunitas global, server menyimpannya, untuk akun masuk yang kamu gunakan saat bergabung. Web app tidak pernah menggunakan brankas kunci BeanPool.
-- **Dari mana akunmu dapat dipulihkan.** Di **Perlindungan Akun**, layar baru mencantumkan setiap salinan akunmu yang dapat ditemukan ponselmu, di server komunitas-komunitasmu dan, setelah aktif, di brankas kunci (dengan tanggal pembuatan masing-masing), dengan **Hapus** di samping masing-masing dan **Hapus semuanya**. Sebelum salinan terakhir dihapus, aplikasi bertanya **Tampilkan 12 katamu dulu?**. Pengaturan di web app mencantumkan salinan yang disimpan server komunitas tersebut. Lihat "Memulihkan akunmu".
+- **Tempat akunmu bisa dipulihkan.** Di **Cara masuk kembali**, layar baru mencantumkan setiap salinan akunmu yang dapat ditemukan ponselmu, di server komunitas-komunitasmu dan, setelah aktif, di brankas kunci (dengan tanggal pembuatan masing-masing), dengan **Hapus** di samping masing-masing dan **Hapus semuanya**. Sebelum salinan terakhir dihapus, aplikasi bertanya **Tampilkan 12 katamu dulu?**. Pengaturan di web app mencantumkan salinan yang disimpan server komunitas tersebut. Lihat "Memulihkan akunmu".
 - **Komunitasmu memilih ke mana salinan disimpan.** Pemiliknya dapat menyimpan salinan anggota di brankas kunci BeanPool, di server komunitas itu sendiri, atau tidak di mana pun. Brankas kunci belum berjalan: sampai brankas itu berjalan, salinan yang ditujukan ke sana tetap berada di server komunitas. Aplikasi mengikuti pilihan itu saat kamu menghubungkan akun masuk, dan sebuah kartu di **Beranda** memberitahumu saat pilihan itu berubah. Salinan yang sudah kamu miliki tetap milikmu. Lihat "Memulihkan akunmu".
 
 ## Komunitas global di dekatmu

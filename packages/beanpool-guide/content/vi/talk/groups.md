@@ -4,7 +4,7 @@ title: Nhóm
 summary: Các nhóm và đoạn chat nhóm, trò chuyện, tạo nhóm, mời người khác, tham gia qua lời mời và các cuộc bỏ phiếu riêng của nhóm.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Các nhóm và đoạn chat của bạn. Tạo nhóm, mời người khác, hoặc mở nhóm để trò chuyện và bỏ phiếu cùng nhau.
-source-hash: 7ca23cbb2b8388ba
+source-hash: 4e7f3ce580dbc60c
 ---
 
 ## Nhóm là gì
@@ -49,7 +49,7 @@ Bạn có thể mời mọi người trên điện thoại và trong ứng dụn
 - Nhấn **Mời mọi người**, tích chọn những người bạn muốn mời, và nhấn nút ở dưới cùng (ví dụ **Mời 2 người**). Một đoạn đầu ngắn của khóa hiện dưới tên mỗi người để bạn phân biệt được những người trùng tên.
 - Hoặc nhấn **Không phải bây giờ** để bỏ qua bước này.
 
-Sau đó, một điều hành viên có thể mời mọi người từ menu **⋮** của cuộc trò chuyện, chọn **Mời mọi người**. Trong ứng dụng web, một điều hành viên mở nhóm và nhấn **Mời mọi người**, tích chọn mọi người và nhấn nút ở dưới cùng theo cách tương tự. Mỗi người bạn mời sẽ được báo: một thông báo trên điện thoại của họ, "Bạn được mời tham gia một nhóm.", và một dòng trong **Cần bạn xử lý** trên Trang chủ của họ (trên điện thoại và trong ứng dụng web, còn có một biểu tượng ở trên cùng). Không ai khác nhận được thông báo, kể cả các thành viên khác của nhóm. Họ cũng thấy nhóm trong **Commons**, dưới mục **Nhóm**, được đánh dấu **ĐÃ MỜI** (trên điện thoại, trong cộng đồng không có tab **Commons**, mục này nằm dưới **Tìm nhóm** trong **Chat**). Khi họ tham gia, cuộc trò chuyện sẽ thông báo điều đó.
+Sau đó, một điều hành viên có thể mời mọi người từ menu **⋮** của cuộc trò chuyện, chọn **Mời mọi người**. Ứng dụng web cũng có mục này ở đó, và trên trang riêng của nhóm: một điều hành viên tích chọn mọi người và nhấn nút ở dưới cùng theo cách tương tự. Mỗi người bạn mời sẽ được báo: một thông báo trên điện thoại của họ, "Bạn được mời tham gia một nhóm.", và một dòng trong **Cần bạn xử lý** trên Trang chủ của họ (trên điện thoại và trong ứng dụng web, còn có một biểu tượng ở trên cùng). Không ai khác nhận được thông báo, kể cả các thành viên khác của nhóm. Họ cũng thấy nhóm trong **Chung**, dưới mục **Nhóm**, được đánh dấu **ĐÃ MỜI** (trên điện thoại, trong cộng đồng không có tab **Chung**, mục này nằm dưới **Tìm nhóm** trong **Chat**). Khi họ tham gia, cuộc trò chuyện sẽ thông báo điều đó.
 
 Nếu bạn rút lại lời mời rồi mời lại cùng một người, họ sẽ không nhận được thông báo thứ hai trong vòng một giờ. Người đã chặn bạn vẫn nhận được lời mời, nhưng không có thông báo.
 
@@ -69,7 +69,7 @@ Cuộc trò chuyện của một nhóm được mã hóa đầu cuối: chỉ c�
 - Một tin nhắn không kiểm tra được là do thành viên viết sẽ hiển thị dưới dạng **Chưa xác minh**, như là của người lạ, kèm dòng **Không thể xác minh tin nhắn này.** Một tin nhắn mà khóa chưa đến điện thoại của bạn sẽ hiển thị **Đang đợi khóa cho tin nhắn này.**
 - Nếu máy chủ cộng đồng của bạn cũ hơn và chưa thể khóa các cuộc trò chuyện nhóm, cuộc trò chuyện sẽ thông báo rằng máy chủ có thể đọc được và nhóm sẽ được khóa khi máy chủ được cập nhật. Khi máy chủ được cập nhật, các tin nhắn trước đó của nhóm mà máy chủ có thể đọc được sẽ bị gỡ bỏ, và một dòng trong cuộc trò chuyện sẽ thông báo điều đó. Mỗi tin nhắn trước đó sau đó sẽ hiển thị **Một tin nhắn trước đó đã bị xóa khi đoạn chat này bị khóa**, và nhiều tin nhắn liên tiếp sẽ hiển thị thành một dòng, chẳng hạn như **11 tin nhắn trước đó đã bị xóa khi đoạn chat này bị khóa**.
 
-Trong ứng dụng web, các cuộc trò chuyện nhóm của bạn nằm trong mục **Chat**, được đánh dấu 👥. Bạn có thể đọc và viết ở đó, được mã hóa đầu cuối như trên điện thoại: trả lời, bày tỏ cảm xúc, chỉnh sửa trong vòng 15 phút, xóa, gỡ, tắt thông báo, tìm kiếm trong cuộc trò chuyện và báo cáo tin nhắn của ai đó (**Báo cáo**, bên dưới tin nhắn). Hãy nhấn vào tên nhóm ở trên cùng của cuộc trò chuyện để mở nhóm; một điều hành viên có thể mời mọi người từ đó. Cuộc trò chuyện của một doanh nghiệp không được mã hóa: xem "Tin nhắn".
+Trong ứng dụng web, các cuộc trò chuyện nhóm của bạn nằm trong mục **Chat**, được đánh dấu 👥. Bạn có thể đọc và viết ở đó, được mã hóa đầu cuối như trên điện thoại: trả lời, bày tỏ cảm xúc, chỉnh sửa trong vòng 15 phút, xóa, gỡ, tắt thông báo, tìm kiếm trong cuộc trò chuyện và báo cáo tin nhắn của ai đó (**Báo cáo**, bên dưới tin nhắn). Hãy nhấn vào tên nhóm ở trên cùng của cuộc trò chuyện để mở nhóm. Menu **⋮** của cuộc trò chuyện có **Thông tin nhóm**, **Mời mọi người** (điều hành viên), **Tắt thông báo** và **Tìm kiếm trong đoạn chat này**. Cuộc trò chuyện của một doanh nghiệp không được mã hóa: xem "Tin nhắn".
 
 ## Nói chuyện trong đoạn chat của nhóm
 
@@ -144,7 +144,7 @@ Trong ứng dụng web, nhấn vào dòng trong **Cần bạn** trên Trang ch�
 
 ## Đăng bài vào một nhóm
 
-Trên web, hãy mở nhóm trong **Chung**, dưới mục **Nhóm**, và nhấn **Đăng vào** cùng tên của nhóm. Ứng dụng điện thoại hiện chưa thể đăng bài vào một nhóm bạn đã tham gia. Chỉ các thành viên của nhóm mới thấy bài đăng. Bài đăng hiển thị trên Chợ kèm biểu tượng ổ khóa và tên của nhóm.
+Mở nhóm trong **Chung**, dưới mục **Nhóm**, và nhấn **Đăng vào** cùng tên của nhóm. Hoặc bắt đầu bất kỳ bài đăng nào và chọn nhóm dưới mục **Ai thấy bài này**. Chỉ các thành viên của nhóm mới thấy bài đăng. Bài đăng hiển thị trên Chợ kèm biểu tượng ổ khóa và tên của nhóm.
 
 ## Điều hành viên và trưởng ban điều hành
 

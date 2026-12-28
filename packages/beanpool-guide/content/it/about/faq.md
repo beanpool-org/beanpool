@@ -3,7 +3,7 @@ slug: faq
 title: Domande
 summary: Brevi risposte alle domande più frequenti dei membri.
 related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
-source-hash: 7b234582d6adc1f1
+source-hash: 292be03c700fe69f
 ---
 
 ## Chi gestisce la mia comunità?
@@ -44,7 +44,7 @@ Tu, e le persone che danno credito in una comunità con i fagioli: i proprietari
 
 ## Ho perso il telefono. Il mio account è perso?
 
-No, se hai conservato la tua frase di recupero di 12 parole (parole in lingua inglese). Installa l'app e ripristina il tuo account con quelle 12 parole. Se hai collegato un account di accesso in Protezione dell'account, puoi usare anche quello. Conserva le tue 12 parole in un luogo sicuro e riservato. Chiunque le possieda può usare il tuo account.
+No, se hai conservato la tua frase di recupero di 12 parole (parole in lingua inglese). Installa l'app e ripristina il tuo account con quelle 12 parole. Se hai collegato un account di accesso in **Impostazioni**, **Come rientrare**, puoi usare anche quello. Conserva le tue 12 parole in un luogo sicuro e riservato. Chiunque le possieda può usare il tuo account.
 
 Hai perso anche le 12 parole? Un amministratore della tua comunità può trasferire il tuo account su un nuovo telefono, di persona: vedi "Telefono e 12 parole persi" in "Recuperare il tuo account".
 
@@ -82,4 +82,4 @@ Puoi eliminare il tuo account nelle Impostazioni. Prima completa o annulla event
 
 ## Qualcosa non va o potrebbe funzionare meglio. A chi lo segnalo?
 
-Per problemi con una persona o uno scambio, parla con gli amministratori della tua comunità. Per segnalare un annuncio, un evento o un post del Pulse, tocca la sua bandierina 🚩 **Segnala** (sul telefono, il pulsante di un annuncio indica **Segnala annuncio**). Nella chat di un gruppo, tocca un messaggio e poi **Segnala** per segnalarlo (nell'app web, **Segnala** sotto il messaggio). Nell'app web anche una chat con una singola persona ha un pulsante **Segnala**. Gli amministratori della tua comunità vengono avvisati. Scegli **Sicurezza dei minori** se un minore potrebbe essere a rischio. Vedi "Segnalare un problema". Per idee sull'app in sé, visita beanpool.org.
+Per problemi con una persona o uno scambio, parla con gli amministratori della tua comunità. Per segnalare un annuncio, un evento o un post del Pulse, tocca la sua bandierina 🚩 **Segnala** (sul telefono, il pulsante di un annuncio indica **Segnala annuncio**). Nella chat di un gruppo, tocca un messaggio e poi **Segnala** per segnalarlo (nell'app web, **Segnala** sotto il messaggio). Nell'app web anche una chat con una singola persona ha **Segnala** nel suo menu **⋮**. Gli amministratori della tua comunità vengono avvisati. Scegli **Sicurezza dei minori** se un minore potrebbe essere a rischio. Vedi "Segnalare un problema". Per idee sull'app in sé, visita beanpool.org.

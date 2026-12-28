@@ -3,8 +3,16 @@ slug: whats-new
 title: Nouveautés
 summary: Les changements dans l'application, en mots simples.
 related: home, the-bean, how-it-works, rules, faq, communities
-source-hash: 2ea738c8433a1855
+source-hash: cdce286188a4e890
 ---
+
+## Votre accès de secours
+
+Sur le téléphone, vous l'obtenez avec une application à jour. L'application web propose le même écran.
+
+- **Un seul endroit dans les Paramètres.** **Votre accès de secours** regroupe vos 12 mots, votre connexion et chaque copie de votre compte sur un seul écran, à la place de **Protection du compte** et **Afficher la phrase de récupération**. La ligne sous son nom indique ce qui est conservé actuellement. Voir « Vos 12 mots ».
+- **Un geste pour voir vos mots.** **Afficher mes 12 mots** demande le verrouillage de votre téléphone, et c'est tout. Aucun mot n'est à saisir avant. Dans l'application web, ils s'affichent quand vous touchez le bouton, et ne sont jamais présents sur la page avant.
+- **Mon code de clé** a sa propre ligne dans les **Paramètres**. Voir « Si la clé d'un contact change ».
 
 ## Crédit qu’on vous a accordé
 
@@ -67,10 +75,10 @@ Sur le téléphone, vous obtenez ces nouveautés avec une application à jour ; 
 
 Le coffre-fort de clés de BeanPool ne fonctionne pas encore. D'ici là, une connexion que vous liez dans l'application mobile conserve sa copie sur le propre serveur de votre communauté, et l'application l'indique. Ce que cette section dit du coffre-fort de clés s'appliquera lorsqu'il sera en service, et « Récupérer votre compte » l'indiquera.
 
-- **Indiqué au moment où cela se fait.** Lorsque vous liez Google, Apple ou Facebook dans l'application mobile, ou rejoignez avec l'un d'eux, **Sauvegarde de sécurité** et **Protection du compte** indiquent désormais, sous **Une connexion que vous liez**, où une copie verrouillée de votre clé et de vos 12 mots est conservée pour cette connexion, et qui peut ouvrir cette copie, avec la réponse complète sous **Qui peut l'ouvrir**. Voir « Récupérer votre compte ».
-- **Vos 12 mots d'abord.** **Protection du compte** affiche **Vos 12 mots** en premier, puis **Une connexion que vous liez**.
+- **Indiqué au moment où cela se fait.** Lorsque vous liez Google, Apple ou Facebook dans l'application mobile, ou rejoignez avec l'un d'eux, **Sauvegarde de sécurité** et **Votre accès de secours** indiquent désormais, sous **Une connexion que vous liez**, où une copie verrouillée de votre clé et de vos 12 mots est conservée pour cette connexion, et qui peut ouvrir cette copie, avec la réponse complète sous **Qui peut l'ouvrir**. Voir « Récupérer votre compte ».
+- **Vos 12 mots d'abord.** **Votre accès de secours** affiche **Vos 12 mots** en premier, puis **Une connexion que vous liez**.
 - **Dans un navigateur web.** **Sauvegarde de sécurité** et les Paramètres indiquent si le serveur de la communauté conserve une copie de votre compte : sur la communauté globale, c'est le cas, pour une connexion avec laquelle vous avez rejoint la communauté. L'application web n'utilise jamais le coffre-fort de clés de BeanPool.
-- **D'où votre compte peut être récupéré.** Dans **Protection du compte**, un nouvel écran liste chaque copie de votre compte que votre téléphone peut trouver, sur les serveurs de vos communautés et, une fois qu'il sera en service, au coffre-fort de clés (avec la date de création de chacune), avec **Retirer** à côté de chacune et **Tout retirer**. Avant que la dernière ne disparaisse, il demande **Afficher mes 12 mots d'abord ?**. Les Paramètres de l'application web listent la copie que conserve le serveur de cette communauté. Voir « Récupérer votre compte ».
+- **D'où votre compte peut être récupéré.** Dans **Votre accès de secours**, un nouvel écran liste chaque copie de votre compte que votre téléphone peut trouver, sur les serveurs de vos communautés et, une fois qu'il sera en service, au coffre-fort de clés (avec la date de création de chacune), avec **Retirer** à côté de chacune et **Tout retirer**. Avant que la dernière ne disparaisse, il demande **Afficher mes 12 mots d'abord ?**. Les Paramètres de l'application web listent la copie que conserve le serveur de cette communauté. Voir « Récupérer votre compte ».
 - **Votre communauté choisit où vont les copies.** Ses propriétaires peuvent conserver les copies des membres au coffre-fort de clés de BeanPool, sur le propre serveur de la communauté, ou nulle part. Le coffre-fort de clés ne fonctionne pas encore : d'ici là, les copies qui lui sont destinées restent sur le serveur de la communauté. L'application suit ce choix lorsque vous liez une connexion, et une carte sur l'**Accueil** vous prévient quand il change. Une copie que vous avez déjà reste la vôtre. Voir « Récupérer votre compte ».
 
 ## La communauté globale, près de chez vous

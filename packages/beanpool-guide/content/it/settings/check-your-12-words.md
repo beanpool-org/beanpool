@@ -3,7 +3,7 @@ slug: check-your-12-words
 title: Le 12 parole e le chiavi del server (proprietari)
 summary: Per i proprietari della comunità. Verificare le 12 parole, prendere il controllo o ripristinare il server dal telefono e la verifica automatica del telefono.
 related: your-12-words, recovery
-source-hash: d556b0909b34ce9c
+source-hash: 6fecdebf626ee196
 ---
 
 ## A chi è rivolto
@@ -31,9 +31,9 @@ Mostra una scheda nella parte superiore del Mercato (nella web app, in cima a og
 
 Se sono corrette, l'app dice **Queste sono le parole corrette.** Se no: **Queste non sono le parole per questo account.** Non dice quale parola sia errata, quindi controlla il foglio e riscrivile tutte.
 
-Su un telefono senza una copia delle tue 12 parole (uno ripristinato con un account di accesso), le parole corrette mostrano anche **Salvale su questo telefono**. Toccalo e **Visualizza frase di recupero** le mostrerà da quel momento in poi. È la stessa verifica e lo stesso salvataggio di **Aggiungi le tue 12 parole a questo telefono** (vedi "Le tue 12 parole").
+Su un telefono senza una copia delle tue 12 parole (uno ripristinato con un account di accesso), le parole corrette mostrano anche **Salvale su questo telefono**. Toccalo e **Come rientrare** le mostrerà da quel momento in poi. È la stessa verifica e lo stesso salvataggio di **Aggiungi le tue 12 parole a questo telefono** (vedi "Le tue 12 parole").
 
-Non riesci a trovarle? Se questo telefono le possiede ancora, **Impostazioni**, poi **Visualizza frase di recupero**, le mostra. Riscrivile di nuovo su carta, poi fai la verifica. Su un telefono senza una copia, l'app lo segnala: quando le trovi, verificale qui, poi salvale.
+Non riesci a trovarle? Se questo telefono o browser le possiede ancora, **Impostazioni**, poi **Come rientrare**, le mostra. Riscrivile di nuovo su carta, poi fai la verifica. Su un telefono senza una copia, l'app lo segnala: quando le trovi, verificale qui, poi salvale. Anche un browser senza una copia lo segnala: quando le trovi, verificale qui.
 
 ## Cosa viene inviato e cosa no
 

@@ -4,7 +4,7 @@ title: Hesabınızı geri alma
 summary: Hesabınızı yeni bir telefonda geri yükleyin ve bağlı bir giriş hesabıyla koruyun.
 related: your-12-words, leaving-or-deleting, communities, faq, key-changed
 help: Hesabınızı yeni telefonda geri alma: 12 kelimeniz veya bağladığınız giriş hesabı.
-source-hash: 85c7ba0f27adc9e2
+source-hash: fffafd9676ec1076
 ---
 
 ## Yeni bir telefonda
@@ -44,20 +44,20 @@ Oturum açma hesabı 12 kelimenizin bulunduğu bir telefondan ve güncel bir uyg
 
 ## Hesabınızı hemen koruma
 
-**Hesap Koruması** geri dönüş yollarınızı listeler: önce **12 kelimeniz**, ardından bir hesap bağlamadan önce kopyasının nerede saklandığını söyleyen **Bağladığın bir oturum açma**. Altındaki **Kimler açabilir** o kopyayı kimlerin açabileceğini söyler (bkz. "Kopyayı kimler açabilir"). Bunların altındaki **Hesabının geri getirilebileceği yerler** her kopyayı listeler ve onları kaldırmanıza izin verir (aşağıya bakın).
+**Ayarlar**'da **Hesabına geri dönüş yolu**, geri dönüş yollarınızı tek bir ekranda toplar: önce **12 kelimeniz**, ardından bir hesap bağlamadan önce kopyasının nerede saklandığını söyleyen **Bağladığın bir oturum açma**. Altındaki **Kimler açabilir** o kopyayı kimlerin açabileceğini söyler (bkz. "Kopyayı kimler açabilir"). Bunların altındaki **Hesabının geri getirilebileceği yerler** her kopyayı listeler ve onları kaldırmanıza izin verir (aşağıya bakın).
 
-- **Ayarlar**'ı açın ve **Hesap Koruması**'na dokunun.
+- **Ayarlar**'ı açın ve **Hesabına geri dönüş yolu**'na dokunun.
 - **Bağladığın bir oturum açma** altında **ile Koru**'ya dokunun ve bir hesap seçin.
 - Telefonunuzun kilit ekranı kontrolünü geçin. Bağlı hesap hesabınızı geri getirebilir, bu yüzden uygulama önce bunu sorar.
 - iPhone'da Google ile bir Google web sayfası açılır. Orada oturum açıp hesabınızı seçin; ardından BeanPool'a dönersiniz.
 
-Bir topluluğa katılırken **Geri dönmenin bir yolunu saklayın** ekranı da **Oturum açma bağla** seçeneğine dokunduğunuzda aynı başlığın altında aynısını söyler: orada bağladığınız bir oturum açmanın kopyasını nerede sakladığını. Kopyası saklanmış bir oturum açmayla katıldıysanız bu adım atlanır; **Hesap Koruması** onu gösterir.
+Bir topluluğa katılırken **Geri dönmenin bir yolunu saklayın** ekranı da **Oturum açma bağla** seçeneğine dokunduğunuzda aynı başlığın altında aynısını söyler: orada bağladığınız bir oturum açmanın kopyasını nerede sakladığını. Kopyası saklanmış bir oturum açmayla katıldıysanız bu adım atlanır; **Hesabına geri dönüş yolu** onu gösterir.
 
 Kopyanın nereye gideceği topluluğunuzun seçimidir (bkz. "Topluluğunuz kopyaları nerede saklar"). Bugün bağladığınız bir oturum açma kopyasını topluluğunuzun kendi sunucusunda saklar ve uygulama bunu oturum açma düğmelerinin altında söyler. Herhangi bir topluluğun dışında ayrı bir sunucu olan BeanPool'un anahtar kasası, bu kopyaları bunun yerine saklamak üzere hazırlanıyor: henüz çalışmıyor ve çalıştığında bu sayfa bunu belirtecek. Hiç kopya saklamayan bir topluluk bağlanacak bir oturum açma sunmaz: **12 kelimen burada geri dönüş yolundur**.
 
 Bağlı tek bir oturum açma hesabı tüm topluluklarınızı kapsar: her birinde onu yeniden bağlamazsınız. Bu, 12 kelimesi olmayan bir telefonda da çalışır.
 
-Küresel topluluğa 12 kelimeyle katıldıysanız, bunun yerine **Hesap Koruması**'nın üst kısmına yakın olan **Oturum açma yöntemi ekle** seçeneğini kullanın. Bu da bir geri dönüş yoludur ve ayrıca yeni bir 12 kelimelik hesaptaki sınırları kaldırır. Bkz. "12 kelimeniz".
+Küresel topluluğa 12 kelimeyle katıldıysanız, bunun yerine **Hesabına geri dönüş yolu**'ndaki **Oturum açma yöntemi ekle** seçeneğini kullanın. Bu da bir geri dönüş yoludur ve ayrıca yeni bir 12 kelimelik hesaptaki sınırları kaldırır. Bkz. "12 kelimeniz".
 
 Oturum açma düğmelerinin altındaki **Topluluk listemi de kopyada tut**, siz işaretini kaldırmadığınız sürece işaretlidir: **ile Koru** veya **Yeniden bağla** ile oluşturduğunuz bir kopya topluluklarınızı da (adları ve adresleri, en fazla 20) aynı şekilde kilitli olarak listeler ve o oturum açmayla geri yüklenen yeni bir telefon onları sunar ve saklar.
 
@@ -93,7 +93,7 @@ Uygulamada bir oturum açmanın kopyası yalnızca ekranın size söylediği yer
 
 Sahip olduğunuz bir kopya, nerede oluşturmuş olursanız olun sizindir: tek bir anahtar tüm topluluklarınızın üyesidir ve bir topluluk aracılığıyla oluşturulan bir kopya sizi diğerlerine de geri getirir. Hiçbir topluluk onu kaldıramaz; siz **Hesabının geri getirilebileceği yerler** bölümünden kaldırabilirsiniz.
 
-Topluluğunuz seçimini değiştirdiğinde bu size topluluktan gelen bir duyuruyla bildirilir ve uygulamayı bir sonraki açışınızda **Ana Sayfa**'daki bir kart bunun sizin için ne anlama geldiğini söyler: **Kopyalarımın nerede olduğunu gör**, **Hesabının geri getirilebileceği yerler** bölümünü açar; topluluğunuzun artık kopyaları kendisinin sakladığı ve anahtar kasasında sizin bir kopyanızın bulunduğu yerde ise **Kopyamı taşı**, **Hesap Koruması**'nı açar ve oradaki, yukarıda anlatılan taşıma kartı kopyayı taşır. Hiçbir şey kendiliğinden taşınmaz.
+Topluluğunuz seçimini değiştirdiğinde bu size topluluktan gelen bir duyuruyla bildirilir ve uygulamayı bir sonraki açışınızda **Ana Sayfa**'daki bir kart bunun sizin için ne anlama geldiğini söyler: **Kopyalarımın nerede olduğunu gör**, **Hesabının geri getirilebileceği yerler** bölümünü açar; topluluğunuzun artık kopyaları kendisinin sakladığı ve anahtar kasasında sizin bir kopyanızın bulunduğu yerde ise **Kopyamı taşı**, **Hesabına geri dönüş yolu**'nu açar ve oradaki, yukarıda anlatılan taşıma kartı kopyayı taşır. Hiçbir şey kendiliğinden taşınmaz.
 
 Uygulamanın eski bir sürümü topluluğunuzun seçimini bilmez: yeni kopyaları her zaman koyduğu yere koymaya devam eder. Seçime uyması için uygulamayı güncelleyin.
 
@@ -105,13 +105,13 @@ Telefonunuz hesabınız için hiçbir geri dönüş yolu bilmediği sürece **An
 - katılmanızdan 30 gün sonra bir kez;
 - bundan sonra her 90 günde bir, ama yalnızca burada kaybedecek bir şeyiniz olduğu sürece: Fasulye (veya borçlu olduğunuz Fasulye), yayında olan bir ilan, açık bir anlaşma ya da toplulukta bir rol.
 
-Kart kaldırılmışken zilin listesi **Henüz geri dönüş yolu yok. Bir tane saklayın ›** ile biter; bu satır **Hesap Koruması**'nı açar. Bir geri dönüş yolu sakladığınızda kart ve satır durur: bir oturum açma eklersiniz, **12 kelimem hâlâ duruyor** seçeneğine dokunursunuz veya **Onları yazdım** kutusunu işaretlersiniz (aşağıda). Hiç geri dönüş yolunuz yokken hiçbir şey asla engellenmez.
+Kart kaldırılmışken zilin listesi **Henüz geri dönüş yolu yok. Bir tane saklayın ›** ile biter; bu satır **Hesabına geri dönüş yolu**'nu açar. Bir geri dönüş yolu sakladığınızda kart ve satır durur: bir oturum açma eklersiniz, **12 kelimem hâlâ duruyor** seçeneğine dokunursunuz veya **Onları yazdım** kutusunu işaretlersiniz (aşağıda). Hiç geri dönüş yolunuz yokken hiçbir şey asla engellenmez.
 
 Web uygulamasının kartı aynı günlerde, bir tarayıcının sözleriyle geri gelir: **Bu tarayıcı hesabınızı unutursa, böyle geri girersiniz.** ve ilk Fasulyede **Şu anda burada 40 Fasulyeniz var. Bu tarayıcı hesabınızı unutursa gitmemeleri için bir geri dönüş yolu saklayın.** 90 gün için orada yalnızca Fasulye (veya borçlu olduğunuz Fasulye) ya da açık bir anlaşma sayılır, çünkü web uygulamasının **Ana Sayfa** ekranı ilanlarınızı veya rolünüzü bilmez ve zilinde henüz böyle bir satır yoktur. İki uygulamadan herhangi birindeki **✕** kartı her ikisinde de kaldırır. Web uygulamasında katılırken **Güvenlik Yedeğiniz** ekranındaki kutuyu işaretlemek ya da **12 kelimem hâlâ duruyor** seçeneğine dokunmak bir geri dönüş yolu saklar; 12 kelimenize bakmak saklamaz (bkz. "12 kelimeniz").
 
 ## Hesabınızın geri getirilebileceği yerler
 
-Telefon uygulamasında **Ayarlar**'ı, **Hesap Koruması**'nı, ardından **Hesabının geri getirilebileceği yerler** bölümünü açın. Telefonunuzun sorabildiği kadarıyla hesabınızın bir kopyasının saklandığı her yeri listeler:
+Telefon uygulamasında **Ayarlar**'ı, **Hesabına geri dönüş yolu**'nu, ardından **Hesabının geri getirilebileceği yerler** bölümünü açın. Telefonunuzun sorabildiği kadarıyla hesabınızın bir kopyasının saklandığı her yeri listeler:
 
 - **12 kelimeniz**: bu telefonda bulunup bulunmadığı ve kendiniz işaretlediğiniz **Onları yazdım**. Uygulama bunu asla denetlemez. İşaretlendikten sonra **Hesabına geri dönüş yolu** artık **Ana Sayfa**'da geri gelmez.
 - **BeanPool'un anahtar kasası**, yayına girdiğinde: kopyasını sakladığı her oturum açma hesabı ve o kopyanın oluşturulduğu günü gösteren **(tarih) tarihinden beri saklanıyor**. Aynı hesabı yeniden bağlamak yeni bir günle yeni bir kopya oluşturur. Aynı oturum açma türünden birden fazla hesap bağladıysanız (örneğin iki Google hesabı), her kopya o oturum açmanın altında listelenir ve onun **Kaldır** düğmesi hepsini kaldırır: anahtar kasası bir oturum açmanın kopyalarını birlikte kaldırır. Kasa duraklatılmışsa veya yanıt vermezse ekran bunu söyler ve orada hiçbir şey listelemez.
@@ -129,9 +129,9 @@ Bir kopyanın yanındaki **Kaldır**'a veya hepsinin altındaki **Her şeyi kald
 
 Telefonunuzun bildiği son kopyayı kaldırmadan önce, **Onları yazdım** kutusunu işaretlemediyseniz uygulama **Önce 12 kelimem gösterilsin mi?** diye sorar. 12 kelimesi olmayan bir telefonda geriye ne kaldığını açıkça söyler: telefonu kaybederseniz ve hiçbir yere yazılmış 12 kelimeniz yoksa, bir yönetici yalnızca Fasulyelerinizi ve adınızı yeni bir anahtara taşıyabilir (bkz. "Telefonunuzu ve 12 kelimenizi kaybettiyseniz"). Sizi asla durdurmaz.
 
-Bir kopyayı kaldırmakla hiçbir şey kaybolmaz: o geri dönüş yoluna yeniden sahip olmak için oturum açma hesabını **Hesap Koruması**'nda bağlayın (bkz. "Hesabınızı hemen koruma"). Hiç kopya saklamayan bir toplulukta ekran bunu **Oturum açma bağla** yerine söyler: listelediği her kopya daha önce, orada ya da başka bir toplulukta oluşturulmuştur ve siz kaldırana kadar sizindir.
+Bir kopyayı kaldırmakla hiçbir şey kaybolmaz: o geri dönüş yoluna yeniden sahip olmak için oturum açma hesabını **Hesabına geri dönüş yolu**'nda bağlayın (bkz. "Hesabınızı hemen koruma"). Hiç kopya saklamayan bir toplulukta ekran bunu **Oturum açma bağla** yerine söyler: listelediği her kopya daha önce, orada ya da başka bir toplulukta oluşturulmuştur ve siz kaldırana kadar sizindir.
 
-Web uygulamasında **Ayarlar**'da da **Hesabının geri getirilebileceği yerler** bulunur. O tarayıcıda 12 kelimenizin olup olmadığını ve o topluluğun sunucusunun sakladığı kopyaları, yöneticileri için olan kopya dahil, her birini bir **Kaldır** ile listeler. Web uygulaması anahtar kasasına ulaşamaz, bu yüzden **BeanPool'un anahtar kasasındaki kopyalar telefon uygulamasında yönetilir** der. Aynı nedenle telefonunuzda oluşturduğunuz bir kopyanın yarısı orada **Kaldır** olmadan listelenir.
+Web uygulamasında **Ayarlar**, **Hesabına geri dönüş yolu** içinde de **Hesabının geri getirilebileceği yerler** bulunur. O tarayıcıda 12 kelimenizin olup olmadığını ve o topluluğun sunucusunun sakladığı kopyaları, yöneticileri için olan kopya dahil, her birini bir **Kaldır** ile listeler. Web uygulaması anahtar kasasına ulaşamaz, bu yüzden **BeanPool'un anahtar kasasındaki kopyalar telefon uygulamasında yönetilir** der. Aynı nedenle telefonunuzda oluşturduğunuz bir kopyanın yarısı orada **Kaldır** olmadan listelenir.
 
 ## Anahtar kasasının hakkınızda sakladıkları
 
@@ -159,7 +159,7 @@ Adınızı, e-postanızı, telefon numaranızı veya adresinizi, oturum açma he
 
 BeanPool artık GitHub kullanmamaktadır. Bir GitHub hesabının kimliği herkese açıktır; bu nedenle ona kilitlenmiş bir kopya, yalnızca sizin sahip olduğunuz bir şeye kilitlenmiş değildi. Topluluğunuzun sunucusu güncellendiğinde, GitHub'a bağlı her kopyayı siler. Hesabınızın kendisine dokunulmaz ve 12 kelimeniz çalışmaya devam eder.
 
-- GitHub bağladığınız tek hesapsa ve 12 kelimeniz bu telefonda bulunup bir yere yazılmadıysa, onları şimdi yazın (**Ayarlar**, ardından **Kurtarma İfadesini Görüntüle**) veya yukarıda anlatıldığı gibi Google, Facebook ya da (iPhone'da) Apple bağlayın. Bunlardan birini yapana kadar bu telefon hesabınıza erişmenin tek yoludur.
+- GitHub bağladığınız tek hesapsa ve 12 kelimeniz bu telefonda bulunup bir yere yazılmadıysa, onları şimdi yazın (**Ayarlar**, ardından **Hesabına geri dönüş yolu**) veya yukarıda anlatıldığı gibi Google, Facebook ya da (iPhone'da) Apple bağlayın. Bunlardan birini yapana kadar bu telefon hesabınıza erişmenin tek yoludur.
 - 12 kelimeniz yazılıysa yapmanız gereken bir şey yoktur. Ayrıca bir oturum açma hesabına da sahip olmak için yukarıdaki gibi Google, Facebook veya (iPhone'da) Apple bağlayın.
 - GitHub bağladığınız tek hesapsa, bu telefonda 12 kelime yoksa ve hiçbir yere yazmadıysanız şimdi Google, Facebook veya (iPhone'da) Apple bağlayın. Bunu yapana kadar bu telefon hesabınıza erişmenin tek yoludur.
 
@@ -205,7 +205,7 @@ Kopyanızın nerede saklandığı topluluğunuzun seçimine bağlıdır (bkz. "T
 
 Her iki durumda da:
 
-- Bunu **Ayarlar**, **Hesap Koruması**, **Topluluğunuzun yöneticileri** yolundan açın: **Aç** seçeneğine dokunun ve telefonunuzun kilit ekranı denetimini geçin. Web uygulamasında **Ayarlar**'da, geri dönüş yollarınızın altındadır. Satır ardından **Açık** ve ne zamandan beri açık olduğunu gösterir. Anahtar kasasının yarısını sakladığı yerde, satır ancak topluluğunuz ve anahtar kasası kendi yarılarına sahip olduğunda **Açık** der. Yalnızca biri sahipse **Tamamlanmadı: tekrar denemek için dokunun** der.
+- Bunu **Ayarlar**, **Hesabına geri dönüş yolu**, **Topluluğunuzun yöneticileri** yolundan açın: **Aç** seçeneğine dokunun ve telefonunuzun kilit ekranı denetimini geçin. Web uygulamasında da aynı yerdedir ve geçilecek bir kilit yoktur. Satır ardından **Açık** ve ne zamandan beri açık olduğunu gösterir. Anahtar kasasının yarısını sakladığı yerde, satır ancak topluluğunuz ve anahtar kasası kendi yarılarına sahip olduğunda **Açık** der. Yalnızca biri sahipse **Tamamlanmadı: tekrar denemek için dokunun** der.
 - Yeni bir telefonda geri girmek için bir yöneticiyi şahsen görmeye gidin. Yönetici bir **geri getirme kodu** (BB- ile başlar) oluşturur: **BeanPool'u daha önce kullandım** seçeneğine, ardından **Topluluğum beni geri getirebilir** seçeneğine dokunun ve kodu tarayın veya yazın. Telefonunuz iki basamak gösterir; yönetici bunları yazar. **Aynı anahtar** geri gelir; Fasulyeleriniz, adınız, sohbetleriniz ve içinde bulunduğunuz her topluluk da, kopyada varsa 12 kelimenizle birlikte. Hiçbir şey taşınmaz ve diğer telefonlarınız çalışmaya devam eder. Yeni telefonda zaten başka bir hesap varsa uygulama önce **Bu telefondaki hesap değiştirilsin mi?** diye sorar.
 - Topluluğunuzun kopyanın tamamını sakladığı yerde hesabınız hemen geri gelir. Anahtar kasasının yarısını sakladığı yerde yeni telefonunuz bir gün bekler; başka bir telefonunuz **Evet, benim** seçeneğine dokunursa daha az. Beklerken uygulamayı kapatabilirsiniz. Yöneticinin kodu bir gün sonra sona erer, ama bekleme kod olmadan da sürer.
 - Bir yönetici sizin için bir kod oluşturduğunda telefonlarınıza haber verilir ("Bir yönetici hesabını yeni bir telefona geri getiriyor…") ve işlem tamamlandığında yeniden haber verilir. Anahtar kasasının yarısını sakladığı yerde kasa onlara haber verir ve onlar işlemi durdurabilir (bkz. "Başka biri denerse"). Bu siz değilseniz hemen bir sahibe haber verin.
@@ -222,8 +222,8 @@ Her iki durumda da:
 - Yeni telefonunuzda BeanPool'u açın, **BeanPool'u daha önce kullandım** seçeneğine, ardından **Bir yönetici bana anahtar yenileme kodu verdi** seçeneğine dokunun. Yöneticinin ekranındaki QR'ı tarayın veya kodu (RK- ile başlar) ve topluluğunuzun adını yazın. Bir tarayıcıda QR bağlantısı aynı ekranı açar; veya topluluğunuzun web uygulamasını açın, **BeanPool'u daha önce kullandım** seçeneğine (ya da sayfa onun yerine bunu gösteriyorsa **Zaten BeanPool hesabınız var mı?** seçeneğine), ardından **Bir yönetici bana anahtar yenileme kodu verdi** seçeneğine dokunun ve kodu yazın.
 - Telefonunuz iki basamaklı bir sayı ve altında sorguladığı topluluğun adresini gösterir. İkisini de yöneticiye gösterin: sayıyı kendi ekranına yazar. Sayı, kodun gördüğü başka birini değil, sizin telefonunuzu bağladıklarından emin olmalarını sağlar. **Şimdi değil** sayıdan çıkar: telefonunuz yerini korur ve aynı kod aynı sayıyı tekrar gösterir.
 - Yeni telefonda BeanPool hesabı yoksa, ardından **yeni** anahtarınızın 12 kelimesini gösterir. Onları bir yere yazın ve **12 kelimemi bir yere yazdım** kutusunu işaretleyin: eski kelimeleriniz artık çalışmaz ve eski telefonunuz tamamen çalışmayı durdurur. İşaretlemeden de devam edebilirsiniz. O zaman uygulama yeniden sorar: eski kelimeler için söyledikleriniz yenileri için geçerli sayılmaz; bu yüzden **Hesabına geri dönüş yolu** yeniden **Ana Sayfa**'da görünebilir ve çıkış yaparken önce onları saklamanız hatırlatılır. Zaten bir hesabı olan bir telefon (başka bir topluluk için) o hesabın 12 kelimesini korur ve bunlar artık bu hesabı da geri getirir.
-- Bir oturum açma hesabı bağladıysanız, telefonunuz bunu Hesap Koruması'nda yeniden bağlamanızı ister: daha önce sahip olduğunuz hesap eski anahtarınızı koruyordu, bu nedenle kaldırıldı.
+- Bir oturum açma hesabı bağladıysanız, telefonunuz bunu **Hesabına geri dönüş yolu**'nda yeniden bağlamanızı ister: daha önceki bağlantı eski anahtarınızı koruyordu, bu nedenle kaldırıldı.
 - Özel kişi listeniz eski anahtarınızla kilitlenmişti, bu yüzden yeni anahtarınız onu açamaz. Topluluğunuz o eski kilitli listeyi bir yıl saklar: eski 12 kelimenizi bulursanız telefonda **Kişiler** bölümünden onu açın. Bkz. "Özel kişi listeniz".
-- Sohbet ettiğiniz kişiler anahtarınızın değiştiğini görür. Onlara bunun siz olduğunu söyleyin ve telefonda **Ayarlar** altında **Hesap Koruması** bölümünde bulunan **Anahtar kodum** bilginizi onlara okuyun. Bkz. "Sohbette anahtarın değiştiği uyarısı çıkarsa".
+- Sohbet ettiğiniz kişiler anahtarınızın değiştiğini görür. Onlara bunun siz olduğunu söyleyin ve **Ayarlar**'da bulunan **Anahtar kodum** bilginizi onlara okuyun. Bkz. "Sohbette anahtarın değiştiği uyarısı çıkarsa".
 
 Kod 24 saat geçerlidir. Yöneticiniz telefonunuzun gördükleri telefon olmadığını söylerse veya kodun süresi dolarsa onlardan yeni bir kod isteyin.

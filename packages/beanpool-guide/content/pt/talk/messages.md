@@ -4,7 +4,7 @@ title: Mensagens
 summary: Iniciar uma conversa, enviar fotos, responder, reagir, editar, apagar, silenciar e o que é privado.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Suas conversas. Conversas individuais têm proteção de ponta a ponta. Toque para abrir ou inicie uma a partir de um anúncio ou amigos.
-source-hash: 30521e9533523f53
+source-hash: 97586b83d083d97e
 ---
 
 ## Suas conversas
@@ -84,7 +84,7 @@ Apagar uma mensagem retira o texto do servidor da comunidade também, para que u
 
 ## Silenciando uma conversa
 
-Toque em **⋯** no canto superior direito (**⋮** na conversa de um grupo) e depois em **Silenciar notificações**: **Por 8 horas**, **Por uma semana** ou **Sempre**. Toque no mesmo botão e em **Reativar notificações** para desfazer. Conversas de grupo podem ser silenciadas nos dois apps; conversas individuais, por enquanto, só no celular. Veja "Silenciar conversa".
+Toque em **⋮** no canto superior direito (no celular, **⋯** em uma conversa com uma pessoa) e depois em **Silenciar notificações**: **Por 8 horas**, **Por uma semana** ou **Sempre**. Toque no mesmo botão e em **Reativar notificações** para desfazer. Os dois apps têm essa opção. Veja "Silenciar conversa".
 
 ## O que é privado
 
@@ -112,7 +112,7 @@ Toque em **⋯** no canto superior direito (**⋮** na conversa de um grupo) e d
 
 ## Bloqueando alguém a partir de uma conversa
 
-Toque no nome da pessoa no topo da conversa para abrir o perfil dela (a página do empreendimento, no caso de um empreendimento), no celular e na web. No perfil de uma pessoa, **Bloquear** fica em **⋯** (um aplicativo de celular antigo mostra **Bloquear** na página). Depois confirme com **Bloquear**. Um aplicativo de celular antigo diz **Bloquear usuário**. No app web, você também pode tocar em **Bloquear** no topo da conversa. Veja "Bloquear alguém".
+Toque no nome da pessoa no topo da conversa para abrir o perfil dela (a página do empreendimento, no caso de um empreendimento), no celular e na web. No perfil de uma pessoa, **Bloquear** fica em **⋯** (um aplicativo de celular antigo mostra **Bloquear** na página). Depois confirme com **Bloquear**. Um aplicativo de celular antigo diz **Bloquear usuário**. No app web, você também pode tocar em **⋮** no canto superior direito da conversa e depois em **Bloquear**. Veja "Bloquear alguém".
 
 ## Pedidos de mensagem
 

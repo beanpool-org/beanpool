@@ -3,7 +3,7 @@ slug: faq
 title: Perguntas
 summary: Respostas curtas para as dúvidas mais comuns dos membros.
 related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
-source-hash: 7b234582d6adc1f1
+source-hash: 292be03c700fe69f
 ---
 
 ## Quem administra minha comunidade?
@@ -44,7 +44,7 @@ Você e as pessoas que dão crédito em uma comunidade com feijões: os propriet
 
 ## Perdi meu celular. Minha conta foi perdida?
 
-Não, caso você tenha guardado suas 12 palavras de recuperação em inglês. Instale o aplicativo e restaure sua conta com essas 12 palavras. Se você vinculou uma conta de login na Proteção da conta, também poderá usá-la. Guarde suas 12 palavras em um local seguro e reservado. Qualquer pessoa que tiver acesso a elas pode usar sua conta.
+Não, caso você tenha guardado suas 12 palavras de recuperação em inglês. Instale o aplicativo e restaure sua conta com essas 12 palavras. Se você vinculou uma conta de login em **Configurações**, **Sua forma de voltar**, também poderá usá-la. Guarde suas 12 palavras em um local seguro e reservado. Qualquer pessoa que tiver acesso a elas pode usar sua conta.
 
 Perdeu suas 12 palavras também? Um administrador da sua comunidade pode transferir sua conta para um novo celular, presencialmente: consulte "Se perdeu o celular e as 12 palavras" em "Recuperar sua conta".
 
@@ -82,4 +82,4 @@ Você pode excluir sua conta nas Configurações. Primeiro, conclua ou cancele q
 
 ## Algo está errado ou poderia ser melhor. A quem devo avisar?
 
-Para problemas com uma pessoa ou com uma troca, fale com os administradores da sua comunidade. Para denunciar uma publicação, um evento ou uma publicação do Pulso, toque no botão **🚩 Denunciar** (no celular, o botão de uma publicação diz **Denunciar anúncio**). No chat de um grupo, toque em uma mensagem e depois em **Denunciar** para denunciá-la (no aplicativo web, em **Denunciar** abaixo dela). No aplicativo web, uma conversa com uma pessoa também possui um botão **Denunciar**. Os administradores da sua comunidade serão avisados. Escolha **Segurança infantil** caso uma criança possa estar em risco. Consulte "Denunciar problema". Para sugestões sobre o aplicativo em si, acesse beanpool.org.
+Para problemas com uma pessoa ou com uma troca, fale com os administradores da sua comunidade. Para denunciar uma publicação, um evento ou uma publicação do Pulso, toque no botão **🚩 Denunciar** (no celular, o botão de uma publicação diz **Denunciar anúncio**). No chat de um grupo, toque em uma mensagem e depois em **Denunciar** para denunciá-la (no aplicativo web, em **Denunciar** abaixo dela). No aplicativo web, uma conversa com uma pessoa também possui **Denunciar** no menu **⋮** dela. Os administradores da sua comunidade serão avisados. Escolha **Segurança infantil** caso uma criança possa estar em risco. Consulte "Denunciar problema". Para sugestões sobre o aplicativo em si, acesse beanpool.org.

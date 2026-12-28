@@ -3,7 +3,7 @@ slug: check-your-12-words
 title: 12 kelimeniz ve sunucu anahtarları (sahipler)
 summary: Topluluk sahipleri için. 12 kelimenizi kontrol etme, telefonunuzla sunucuyu devralma veya geri yükleme ve telefonunuzun kendi kendine yaptığı kontrol.
 related: your-12-words, recovery
-source-hash: d556b0909b34ce9c
+source-hash: 6fecdebf626ee196
 ---
 
 ## Bu kimin içindir
@@ -31,9 +31,9 @@ Pazar'ın en üstünde (web uygulamasında Harita dışındaki her ekranın üst
 
 Doğruysalar uygulama **Bunlar doğru kelimeler** der. Değillerse: **Bunlar bu hesabın kelimeleri değil.** Hangi kelimenin yanlış olduğunu söylemez, bu nedenle kağıdı kontrol edin ve hepsini tekrar yazın.
 
-12 kelimenizin kopyası olmayan bir telefonda (bir oturum açma hesabıyla geri yüklenen bir telefon), doğru kelimeler **Onları bu telefona kaydet** seçeneğini de getirir. Dokunun ve **Kurtarma İfadesini Görüntüle** bundan sonra onları gösterir. Bu, **12 kelimenizi bu telefona ekleyin** ile aynı kontrol ve aynı kaydetme işlemidir ("12 kelimeniz" bölümüne bakın).
+12 kelimenizin kopyası olmayan bir telefonda (bir oturum açma hesabıyla geri yüklenen bir telefon), doğru kelimeler **Onları bu telefona kaydet** seçeneğini de getirir. Dokunun ve **Hesabına geri dönüş yolu** bundan sonra onları gösterir. Bu, **12 kelimenizi bu telefona ekleyin** ile aynı kontrol ve aynı kaydetme işlemidir ("12 kelimeniz" bölümüne bakın).
 
-Bulamıyor musunuz? Bu telefonda hâlâ duruyorsa, **Ayarlar**, ardından **Kurtarma İfadesini Görüntüle** onları gösterir. Onları tekrar yazın, ardından kontrol edin. Kopyası olmayan bir telefonda uygulama bunu belirtir: bulduğunuzda onları burada kontrol edin, ardından kaydedin.
+Bulamıyor musunuz? Bu telefonda veya tarayıcıda hâlâ duruyorlarsa **Ayarlar**, ardından **Hesabına geri dönüş yolu** onları gösterir. Onları tekrar yazın, ardından kontrol edin. Kopyası olmayan bir telefonda uygulama bunu belirtir: bulduğunuzda onları burada kontrol edin, ardından kaydedin. Kopyası olmayan bir tarayıcı da bunu belirtir: bulduğunuzda onları burada kontrol edin.
 
 ## Neler gönderilir, neler gönderilmez
 

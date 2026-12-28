@@ -3,7 +3,7 @@ slug: events
 title: Événements
 summary: Créer un événement, sur place ou en ligne, unique ou récurrent ; s'inscrire, recevoir un rappel, le partager et le gérer en tant qu'hôte.
 related: event-chat, notifications, pin-locations, map-pins, polls
-source-hash: 435f0fc3b304de71
+source-hash: c545c71e20653ea6
 ---
 
 ## Trouver des événements
@@ -74,7 +74,7 @@ L'entrée comporte le nom, l'heure, le lieu et le lien vers l'événement. Si l'
 - Placez le repère sur la carte : touchez la carte, cherchez dans **Trouver une adresse**, ou touchez **Utiliser ma position**. Touchez **Approximatif (~100 m)** si vous ne souhaitez pas montrer l'emplacement exact. Voir « Emplacement du repère ».
 - Une **Description**, et au moins une **Photo** (chaque nouvel événement doit avoir une photo).
 - **Note pour les participants :** toute personne qui touche J'y vais la voit, sauf si vous cochez **Seules les personnes que j'autorise voient la note et la discussion** (coché d'office sur la communauté mondiale, où n'importe qui peut entrer en une minute) : seules les personnes que vous faites entrer voient alors la note, ainsi que le chat événement. Un bon endroit pour l'adresse exacte ou un code de portail ; le nom du lieu est visible par tous.
-- **Qui peut le voir :** toute votre communauté, ou un groupe.
+- **Qui le voit :** **Tout le monde**, ou l'un de vos groupes. Cette ligne ne s'affiche que si vous faites partie d'un groupe.
 - Si vous gérez un projet ou une entreprise, ou coordonnez un groupe, **Publier en tant que** vous permet de publier l'événement en son nom. Un groupe n'organise que pour ses propres membres ; une entreprise organise pour toute la communauté, de sorte qu'un événement d'entreprise n'est jamais réservé à un groupe.
 - Touchez **Créer**. Votre événement est dans le Marché et sur la Carte.
 

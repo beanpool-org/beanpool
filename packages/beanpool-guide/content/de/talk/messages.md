@@ -4,7 +4,7 @@ title: Nachrichten
 summary: Einen Chat starten, Fotos senden, antworten, reagieren, bearbeiten, löschen, stummschalten und Privatsphäre.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Deine Chats. Einzelchats sind Ende-zu-Ende verschlüsselt. Tippe auf einen Chat zum Öffnen oder auf + zum Starten.
-source-hash: 30521e9533523f53
+source-hash: 97586b83d083d97e
 ---
 
 ## Deine Chats
@@ -84,7 +84,7 @@ Das Löschen entfernt den Text auch vom Server deiner Community, sodass ein neue
 
 ## Einen Chat stummschalten
 
-Tippe oben rechts auf **⋯** (**⋮** in einem Gruppenchat), dann auf **Benachrichtigungen stummschalten**: **Für 8 Stunden**, **Für eine Woche** oder **Immer**. Tippe auf dieselbe Schaltfläche und auf **Stummschaltung aufheben**, um dies rückgängig zu machen. Gruppenchats lassen sich in beiden Apps stummschalten, Einzelchats vorerst nur auf dem Telefon. Siehe „Chat stummschalten“.
+Tippe oben rechts auf **⋮** (auf dem Telefon auf **⋯** in einem Chat mit einer Person), dann auf **Benachrichtigungen stummschalten**: **Für 8 Stunden**, **Für eine Woche** oder **Immer**. Tippe auf dieselbe Schaltfläche und auf **Stummschaltung aufheben**, um dies rückgängig zu machen. Beide Apps haben diese Funktion. Siehe „Chat stummschalten“.
 
 ## Was privat ist
 
@@ -112,7 +112,7 @@ Tippe oben rechts auf **⋯** (**⋮** in einem Gruppenchat), dann auf **Benachr
 
 ## Jemanden aus einem Chat heraus blockieren
 
-Tippe oben im Chat auf den Namen der Person, um ihr Profil zu öffnen (bei einem Betrieb die Seite des Betriebs), auf dem Telefon und im Web. Auf dem Profil einer Person steht **Blockieren** unter **⋯** (eine ältere Telefon-App zeigt **Blockieren** auf der Seite). Bestätige dann mit **Blockieren**. Eine ältere Telefon-App sagt **Benutzer blockieren**. In der Web-App kannst du auch oben im Chat auf **Blockieren** tippen. Siehe „Jemanden blockieren“.
+Tippe oben im Chat auf den Namen der Person, um ihr Profil zu öffnen (bei einem Betrieb die Seite des Betriebs), auf dem Telefon und im Web. Auf dem Profil einer Person steht **Blockieren** unter **⋯** (eine ältere Telefon-App zeigt **Blockieren** auf der Seite). Bestätige dann mit **Blockieren**. Eine ältere Telefon-App sagt **Benutzer blockieren**. In der Web-App kannst du auch oben rechts im Chat auf **⋮** tippen und dann auf **Blockieren**. Siehe „Jemanden blockieren“.
 
 ## Nachrichtenanfragen
 

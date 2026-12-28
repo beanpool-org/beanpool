@@ -3,7 +3,7 @@ slug: posting
 title: Pag-post ng Alok o Kahilingan
 summary: Maglagay ng bagay na ibibigay o gagawin mo para sa iba, o bagay na hinahanap mo.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: 2297dad8baa5be49
+source-hash: db5e29a0d3c74af7
 ---
 
 ## Ang iyong unang Alok
@@ -88,7 +88,11 @@ Sa telepono, nagtatago ang app ng draft habang nagta-type ka. Kung aalis ka at b
 
 ## Pag-post lamang sa isang grupo
 
-Buksan ang **Komun**, pagkatapos ay **Mga Grupo**, pagkatapos ay ang iyong grupo, at i-tap ang **Mag-post sa** at ang pangalan ng grupo. Ang grupong iyon lamang ang makakakita nito. Sa telepono ang mas maikling form na ito ay walang lokasyon, at nangangailangan ng kahit isang larawan gaya ng anumang Alok o Kahilingan. Sa web app binubuksan nito ang karaniwang form sa Mapa, na nakatakda sa grupo.
+Kung nasa isang grupo ka, may linyang tinatawag na **Sino ang makakakita** ang form. **Lahat** ang nakasulat dito hanggang sa baguhin mo ito. I-tap ito at pumili ng isa sa iyong mga grupo, at ang mga miyembro lamang ng grupong iyon ang makakakita sa post. Babanggitin ng button sa ibaba ng isang Alok o Kahilingan ang pangalan ng grupo, tulad ng **I-post ang Alok sa Garden Crew**.
+
+O magsimula mula sa grupo: buksan ang **Komun**, pagkatapos ay **Mga Grupo**, pagkatapos ay ang iyong grupo, at i-tap ang **Mag-post sa** at ang pangalan nito. Bubukas ang parehong form na nakatakda na ang **Sino ang makakakita** sa grupong iyon.
+
+Kung aalis ka sa grupo bago ka mag-post, o magsara ito, sasabihin ng linya ang **Pumili ng isa**. Walang maipo-post hanggang sa piliin mo kung sino ang makakakita nito.
 
 ## Pagbabago o pag-alis ng post
 

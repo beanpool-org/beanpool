@@ -3,19 +3,19 @@ slug: mute
 title: Chat stummschalten
 summary: Benachrichtigungen für einen einzelnen Chat ausschalten, ohne ihn zu verlassen.
 related: notifications, blocking, groups, mentions, messages
-source-hash: 8eda79d5819242e8
+source-hash: 29830ffaaa5f75a0
 ---
 
 ## Einen Chat stummschalten
 
 In jedem Chat mit einer Person oder einer Gruppe, im Chat einer Veranstaltung sowie im Chat eines Betriebs, wenn du einer seiner Verwalter bist:
 
-- Tippe oben rechts auf **⋮** (**⋯** in einem Chat mit einer Person), dann auf **Benachrichtigungen stummschalten**.
+- Tippe oben rechts auf **⋮** (auf dem Telefon **⋯** in einem Chat mit einer Person), dann auf **Benachrichtigungen stummschalten**.
 - Wähle **Für 8 Stunden**, **Für eine Woche** oder **Immer**.
 
 Um dies rückgängig zu machen, tippe auf dieselbe Schaltfläche und dann auf **Stummschaltung aufheben**.
 
-Das Stummschalten eines Einzel-Chats oder eines Veranstaltungs-Chats gibt es vorerst nur auf dem Smartphone; Gruppenchats lassen sich in beiden Apps stummschalten.
+Der Chat eines Betriebs lässt sich vorerst nur auf dem Smartphone stummschalten. In der Web-App lässt sich ein Veranstaltungs-Chat stummschalten, sobald jemand darin geschrieben hat.
 
 ## Was das Stummschalten bewirkt
 

@@ -4,7 +4,7 @@ title: Recuperar tu cuenta
 summary: Restaura tu cuenta en un teléfono nuevo y protégela vinculando un inicio de sesión.
 related: your-12-words, leaving-or-deleting, communities, faq, key-changed
 help: Cómo recuperar tu cuenta en un teléfono nuevo: tus 12 palabras o una cuenta de acceso vinculada.
-source-hash: 85c7ba0f27adc9e2
+source-hash: fffafd9676ec1076
 ---
 
 ## En un teléfono nuevo
@@ -44,20 +44,20 @@ Si la cuenta de inicio de sesión se vinculó desde un teléfono que tenía tus 
 
 ## Proteger tu cuenta ahora
 
-**Protección de la cuenta** enumera tus formas de volver: primero **Tus 12 palabras**, luego **Un inicio de sesión que vinculas**, que indica dónde se guarda su copia antes de que vincules uno. **Quién puede abrirla**, debajo, dice quién puede abrir esa copia (consulta «Quién puede abrir la copia»). **Desde dónde se puede recuperar tu cuenta**, debajo de ellas, enumera cada copia y te permite quitarlas (ver más abajo).
+En **Ajustes**, **Tu forma de volver a entrar** reúne tus formas de volver en una sola pantalla: primero **Tus 12 palabras**, luego **Un inicio de sesión que vinculas**, que indica dónde se guarda su copia antes de que vincules uno. **Quién puede abrirla**, debajo, dice quién puede abrir esa copia (consulta «Quién puede abrir la copia»). **Desde dónde se puede recuperar tu cuenta**, debajo de ellas, enumera cada copia y te permite quitarlas (ver más abajo).
 
-- Abre **Ajustes** y toca **Protección de la cuenta**.
+- Abre **Ajustes** y toca **Tu forma de volver a entrar**.
 - En **Un inicio de sesión que vinculas**, toca **Proteger con** y elige una cuenta.
 - Supera la comprobación de la pantalla de bloqueo de tu teléfono. La cuenta vinculada puede recuperar tu cuenta, por lo que la app lo solicita primero.
 - Con Google en un iPhone, se abre una página web de Google. Inicia sesión allí y elige tu cuenta, y volverás a BeanPool.
 
-**Guarda una forma de volver a entrar**, cuando te unes a una comunidad, dice lo mismo, bajo el mismo título, una vez que tocas **Vincular un inicio de sesión**: dónde guarda su copia un inicio de sesión que vincules allí. Un inicio de sesión con el que te uniste y cuya copia se guardó se salta ese paso; **Protección de la cuenta** lo muestra.
+**Guarda una forma de volver a entrar**, cuando te unes a una comunidad, dice lo mismo, bajo el mismo título, una vez que tocas **Vincular un inicio de sesión**: dónde guarda su copia un inicio de sesión que vincules allí. Un inicio de sesión con el que te uniste y cuya copia se guardó se salta ese paso; **Tu forma de volver a entrar** lo muestra.
 
 Adónde va la copia lo decide tu comunidad (consulta «Dónde guarda copias tu comunidad»). Hoy, un inicio de sesión que vinculas guarda su copia en el propio servidor de tu comunidad, y la app lo indica debajo de los botones de inicio de sesión. El depósito de claves de BeanPool, un servidor aparte fuera de cualquier comunidad, se está preparando para guardar estas copias en su lugar: todavía no está en funcionamiento, y esta página lo dirá cuando lo esté. Una comunidad que no guarda ninguna no ofrece ningún inicio de sesión para vincular: **Tus 12 palabras son tu forma de volver a entrar aquí**.
 
 Una cuenta de inicio de sesión vinculada cubre todas tus comunidades: no la vuelves a vincular en cada una. Esto también funciona en un teléfono que no tiene 12 palabras.
 
-Si te uniste a la comunidad global con 12 palabras, usa en su lugar **Añadir un inicio de sesión**, cerca de la parte superior de **Protección de la cuenta**. Es una vía de acceso también y además elimina los límites de una cuenta nueva de 12 palabras. Consulta «Tus 12 palabras».
+Si te uniste a la comunidad global con 12 palabras, usa en su lugar **Añadir un inicio de sesión** en **Tu forma de volver a entrar**. Es una vía de acceso también y además elimina los límites de una cuenta nueva de 12 palabras. Consulta «Tus 12 palabras».
 
 **Guardar también mi lista de comunidades en la copia**, debajo de los botones de inicio de sesión, está marcada a menos que la desmarques: una copia que haces con **Proteger con** o **Conectar de nuevo** también enumera tus comunidades (sus nombres y direcciones, no más de 20), bloqueada de la misma forma, y un teléfono nuevo restaurado con ese inicio de sesión te las ofrece y las conserva.
 
@@ -93,7 +93,7 @@ En la app, la copia de un inicio de sesión va solo adonde la pantalla te dijo q
 
 Una copia que ya tienes es tuya, dondequiera que la hayas hecho: una sola clave es miembro de todas tus comunidades, y una copia hecha a través de una comunidad también te hace volver a las demás. Ninguna comunidad puede quitarla; tú sí puedes, en **Desde dónde se puede recuperar tu cuenta**.
 
-Cuando tu comunidad cambia su elección, se te informa con un aviso de la comunidad, y la próxima vez que abras la app, una tarjeta en **Inicio** dice qué significa para ti: **Ver dónde están mis copias** abre **Desde dónde se puede recuperar tu cuenta**, y donde tu comunidad ahora guarda copias ella misma y el depósito de claves tiene una tuya, **Mover la mía** abre **Protección de la cuenta**, donde la tarjeta de traslado de arriba la mueve. Nada se mueve por sí solo.
+Cuando tu comunidad cambia su elección, se te informa con un aviso de la comunidad, y la próxima vez que abras la app, una tarjeta en **Inicio** dice qué significa para ti: **Ver dónde están mis copias** abre **Desde dónde se puede recuperar tu cuenta**, y donde tu comunidad ahora guarda copias ella misma y el depósito de claves tiene una tuya, **Mover la mía** abre **Tu forma de volver a entrar**, donde la tarjeta de traslado de arriba la mueve. Nada se mueve por sí solo.
 
 Una versión anterior de la app no conoce la elección de tu comunidad: sigue poniendo las copias nuevas donde siempre lo hizo. Actualiza la app para que la siga.
 
@@ -105,13 +105,13 @@ Mientras tu teléfono no conozca ninguna forma de volver a tu cuenta, **Inicio**
 - una vez 30 días después de que te uniste;
 - después de eso, una vez cada 90 días, pero solo mientras tengas algo que perder aquí: frijoles (o frijoles que debes), una publicación activa, un trato abierto o un rol en la comunidad.
 
-Mientras está descartada, la lista de la campana termina con **Aún no tienes una forma de volver a entrar. Guardar una ›**, que abre **Protección de la cuenta**. La tarjeta y la línea dejan de aparecer cuando guardas una forma de volver: añades un inicio de sesión, tocas **Aún tengo mis 12 palabras** o marcas **Las tengo escritas** (abajo). Nunca se bloquea nada mientras no tengas ninguna.
+Mientras está descartada, la lista de la campana termina con **Aún no tienes una forma de volver a entrar. Guardar una ›**, que abre **Tu forma de volver a entrar**. La tarjeta y la línea dejan de aparecer cuando guardas una forma de volver: añades un inicio de sesión, tocas **Aún tengo mis 12 palabras** o marcas **Las tengo escritas** (abajo). Nunca se bloquea nada mientras no tengas ninguna.
 
 La tarjeta de la app web vuelve los mismos días, con palabras de navegador: **Si este navegador olvida tu cuenta, así vuelves a entrar.**, y con los primeros frijoles **Ahora tienes 40 frijoles aquí. Guarda una forma de volver a entrar, para que no se pierdan si este navegador olvida tu cuenta.** Para los 90 días, allí solo cuentan los frijoles (o los frijoles que debes) o un trato abierto, ya que el **Inicio** de la app web no conoce tus publicaciones ni tu rol, y su campana todavía no tiene esa línea. Un **✕** en cualquiera de las dos apps descarta la tarjeta en ambas. En la app web, marcar la casilla de **Respaldo seguro** al unirte, o tocar **Aún tengo mis 12 palabras**, guarda una forma de volver; mirar tus 12 palabras no (consulta «Tus 12 palabras»).
 
 ## Desde dónde se puede recuperar tu cuenta
 
-En la app del teléfono, abre **Ajustes**, **Protección de la cuenta** y luego **Desde dónde se puede recuperar tu cuenta**. Enumera cada lugar donde se guarda una copia de tu cuenta, hasta donde tu teléfono puede preguntar:
+En la app del teléfono, abre **Ajustes**, **Tu forma de volver a entrar** y luego **Desde dónde se puede recuperar tu cuenta**. Enumera cada lugar donde se guarda una copia de tu cuenta, hasta donde tu teléfono puede preguntar:
 
 - **Tus 12 palabras**: si este teléfono las tiene, y **Las tengo escritas**, que marcas tú. La app nunca lo comprueba. Una vez marcada, **Tu forma de volver a entrar** ya no vuelve a aparecer en **Inicio**.
 - **El depósito de claves de BeanPool**, cuando esté en funcionamiento: cada cuenta de inicio de sesión para la que guarda una copia, y **Copia guardada desde**, el día en que se hizo esa copia. Vincular de nuevo la misma cuenta hace una copia nueva, con un día nuevo. Si vinculaste más de una cuenta del mismo inicio de sesión (dos cuentas de Google, por ejemplo), cada copia aparece bajo ese inicio de sesión, y su **Quitar** las quita todas: el depósito de claves quita juntas las copias de un inicio de sesión. Si el depósito está en pausa o no responde, la pantalla lo indica y no enumera nada allí.
@@ -129,9 +129,9 @@ Toca **Quitar** junto a una copia, o **Quitar todo** debajo de todas ellas. Una 
 
 Antes de que quites la última copia que conoce tu teléfono, la app pregunta **¿Mostrar primero mis 12 palabras?**, a menos que hayas marcado **Las tengo escritas**. En un teléfono sin 12 palabras, dice claramente lo que queda: si pierdes el teléfono y no tienes 12 palabras anotadas, un administrador solo puede mover tus frijoles y tu nombre a una clave nueva (consulta «Perdiste tu teléfono y tus 12 palabras»). Nunca te lo impide.
 
-No se pierde nada al quitar una copia: para volver a tener esa forma de volver, vincula la cuenta de inicio de sesión en **Protección de la cuenta** (consulta «Proteger tu cuenta ahora»). En una comunidad que no guarda copias, la pantalla lo indica en lugar de **Vincular un inicio de sesión**: cualquier copia que enumere se hizo antes, allí o en otra comunidad, y es tuya hasta que la quites.
+No se pierde nada al quitar una copia: para volver a tener esa forma de volver, vincula la cuenta de inicio de sesión en **Tu forma de volver a entrar** (consulta «Proteger tu cuenta ahora»). En una comunidad que no guarda copias, la pantalla lo indica en lugar de **Vincular un inicio de sesión**: cualquier copia que enumere se hizo antes, allí o en otra comunidad, y es tuya hasta que la quites.
 
-En la app web, **Ajustes** también tiene **Desde dónde se puede recuperar tu cuenta**. Indica si ese navegador tiene tus 12 palabras y enumera las copias que guarda el servidor de esa comunidad, también la copia para sus administradores, cada una con **Quitar**. La app web no puede comunicarse con el depósito de claves, así que dice **Las copias en el depósito de claves de BeanPool se administran en la app del teléfono**. Por la misma razón, la mitad de una copia que hiciste en tu teléfono aparece allí sin **Quitar**.
+En la app web, **Ajustes**, **Tu forma de volver a entrar** también tiene **Desde dónde se puede recuperar tu cuenta**. Indica si ese navegador tiene tus 12 palabras y enumera las copias que guarda el servidor de esa comunidad, también la copia para sus administradores, cada una con **Quitar**. La app web no puede comunicarse con el depósito de claves, así que dice **Las copias en el depósito de claves de BeanPool se administran en la app del teléfono**. Por la misma razón, la mitad de una copia que hiciste en tu teléfono aparece allí sin **Quitar**.
 
 ## Qué guarda de ti el depósito de claves
 
@@ -159,7 +159,7 @@ Nunca guarda tu nombre, correo electrónico, número de teléfono ni dirección,
 
 BeanPool ya no utiliza GitHub. El identificador de una cuenta de GitHub es público, por lo que una copia vinculada a ella no estaba protegida con nada que solo tú tuvieras. Cuando el servidor de tu comunidad se actualiza, elimina todas las copias vinculadas a GitHub. Tu cuenta en sí no se ve afectada y tus 12 palabras siguen funcionando.
 
-- Si GitHub era la única cuenta que vinculaste y tus 12 palabras están en este teléfono pero no anotadas, anótalas ahora (**Ajustes**, luego **Ver frase de recuperación**), o vincula Google, Facebook o (en un iPhone) Apple, como se indica arriba. Hasta que hagas una de estas acciones, este teléfono es tu única vía de entrada a tu cuenta.
+- Si GitHub era la única cuenta que vinculaste y tus 12 palabras están en este teléfono pero no anotadas, anótalas ahora (**Ajustes**, luego **Tu forma de volver a entrar**), o vincula Google, Facebook o (en un iPhone) Apple, como se indica arriba. Hasta que hagas una de estas acciones, este teléfono es tu única vía de entrada a tu cuenta.
 - Si tienes anotadas tus 12 palabras, no necesitas hacer nada. Para tener también una cuenta de inicio de sesión, vincula Google, Facebook o (en un iPhone) Apple, como se indica arriba.
 - Si GitHub era la única cuenta que vinculaste, este teléfono no tiene 12 palabras y no las tienes anotadas, vincula Google, Facebook o (en un iPhone) Apple ahora. Hasta que lo hagas, este teléfono es tu única vía de entrada a tu cuenta.
 
@@ -205,7 +205,7 @@ Dónde se guarda tu copia depende de la elección de tu comunidad (consulta «D�
 
 En ambos casos:
 
-- Actívalo en **Ajustes**, **Protección de la cuenta**, **Administradores de tu comunidad**: toca **Activar** y supera la comprobación de la pantalla de bloqueo de tu teléfono. En la app web está en **Ajustes**, debajo de tus formas de volver. La fila dice entonces **Activadas** y desde cuándo. Donde el depósito de claves guarda una mitad, dice **Activadas** solo cuando tu comunidad y el depósito de claves tienen cada uno su mitad. Si solo uno la tiene, dice **Sin terminar: toca para intentarlo de nuevo**.
+- Actívalo en **Ajustes**, **Tu forma de volver a entrar**, **Administradores de tu comunidad**: toca **Activar** y supera la comprobación de la pantalla de bloqueo de tu teléfono. En la app web está en el mismo lugar, y no hay bloqueo que superar. La fila dice entonces **Activadas** y desde cuándo. Donde el depósito de claves guarda una mitad, dice **Activadas** solo cuando tu comunidad y el depósito de claves tienen cada uno su mitad. Si solo uno la tiene, dice **Sin terminar: toca para intentarlo de nuevo**.
 - Para volver a entrar en un teléfono nuevo, ve a ver a un administrador en persona. Genera un **código de recuperación** (empieza con BB-): toca **Ya he usado BeanPool**, luego **Mi comunidad puede recuperar mi cuenta**, y escanéalo o escríbelo. Tu teléfono muestra dos dígitos; el administrador los escribe. Vuelve **la misma clave**, tus frijoles, tu nombre, tus chats y cada comunidad en la que estás, con tus 12 palabras cuando la copia las tiene. No se mueve nada, y tus otros teléfonos siguen funcionando. Si el teléfono nuevo ya tiene otra cuenta, la app pregunta primero **¿Reemplazar la cuenta de este teléfono?**.
 - Donde tu comunidad guarda la copia completa, tu cuenta vuelve de inmediato. Donde el depósito de claves guarda una mitad, tu teléfono nuevo espera un día, o menos si otro teléfono tuyo toca **Sí, soy yo**. Puedes cerrar la app mientras espera. El código del administrador vence después de un día, pero la espera continúa sin él.
 - Cuando un administrador genera un código para ti, se avisa a tus teléfonos («Un administrador está recuperando tu cuenta en un teléfono nuevo…»), y de nuevo cuando se completa. Donde el depósito de claves guarda una mitad, es el depósito quien les avisa, y pueden detenerlo (consulta «Si alguien más lo intenta»). Si no fuiste tú, avisa a un propietario de inmediato.
@@ -222,8 +222,8 @@ Sin tus 12 palabras y sin una cuenta de inicio de sesión vinculada, un administ
 - En tu teléfono nuevo, abre BeanPool, toca **Ya he usado BeanPool** y luego **Un administrador me dio un código de cambio de clave**. Escanea el código QR en la pantalla del administrador, o escribe el código (empieza con RK-) y el nombre de tu comunidad. En un navegador, el enlace del código QR abre la misma pantalla; o abre la app web de tu comunidad, toca **Ya he usado BeanPool** (o **¿Ya tienes BeanPool?**, donde la página lo muestra en su lugar), luego **Un administrador me dio un código de cambio de clave**, y escribe el código.
 - Tu teléfono muestra un número de dos dígitos y, debajo, la dirección de la comunidad a la que consultó. Muestra ambos al administrador: él escribe el número en su pantalla. El número asegura que sea tu teléfono el que vinculen y no alguien que vio el código. **Ahora no** deja el número: tu teléfono conserva su lugar y el mismo código vuelve a mostrar el mismo número.
 - Si el teléfono nuevo no tenía cuenta de BeanPool, entonces muestra las 12 palabras de tu **nueva** clave. Anótalas y marca **Anoté mis 12 palabras**: tus palabras anteriores ya no funcionan y tu teléfono antiguo deja de funcionar definitivamente. Puedes seguir sin marcarlo. Entonces la app vuelve a preguntar: lo que dijiste sobre tus palabras anteriores no vale para las nuevas, así que **Tu forma de volver a entrar** puede volver a aparecer en **Inicio**, y al cerrar sesión se te recuerda que las guardes primero. Un teléfono que ya tenía una cuenta (para otra comunidad) conserva las 12 palabras de esa cuenta, y ahora recuperan esta cuenta también.
-- Si habías vinculado una cuenta de inicio de sesión, tu teléfono te pide que la vincules nuevamente en Protección de la cuenta: la que tenías protegía tu clave anterior, por lo que fue eliminada.
+- Si habías vinculado una cuenta de inicio de sesión, tu teléfono te pide que la vincules nuevamente en **Tu forma de volver a entrar**: la que tenías protegía tu clave anterior, por lo que fue eliminada.
 - Tu lista privada de contactos estaba bloqueada con tu clave anterior, así que tu clave nueva no puede abrirla. Tu comunidad guarda esa lista bloqueada anterior durante un año: si encuentras tus 12 palabras anteriores, ábrela desde **Contactos** en el teléfono. Consulta «Tus contactos privados».
-- Las personas con las que chateas verán que tu clave cambió. Diles que fuiste tú y léeles tu **Mi código de clave**, en **Ajustes**, en **Protección de la cuenta** en el teléfono. Consulta «Si la clave de un contacto cambió».
+- Las personas con las que chateas verán que tu clave cambió. Diles que fuiste tú y léeles tu **Mi código de clave**, en **Ajustes**. Consulta «Si la clave de un contacto cambió».
 
 El código dura 24 horas. Si tu administrador dice que tu teléfono no es el que vio o el código caduca, pídele uno nuevo.

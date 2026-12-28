@@ -4,14 +4,14 @@ title: Bloccare qualcuno
 summary: Nascondi i post e i messaggi di qualcuno e ripristinali in seguito se lo desideri.
 related: reporting, messages, privacy, getting-help
 help: Persone che hai bloccato. I loro post e messaggi sono nascosti; sblocca qualcuno qui.
-source-hash: 4ba520b93dec17a1
+source-hash: d9e4e1b7f4df3eb0
 ---
 
 ## Come bloccare
 
 - Sul loro profilo: tocca **⋯** (**Altre opzioni**), poi **Blocca** e il loro nome. In una versione più vecchia dell'app per telefono, tocca **Blocca**, oppure **Blocca** e il loro nome più in basso.
 - Su uno dei loro post o eventi: tocca **Blocca** e il loro nome in fondo. Una versione più vecchia dell'app per telefono ha **Blocca utente** su un post, e nessun blocco su un evento.
-- Da una chat: tocca il loro nome in alto per aprire il profilo (la pagina dell'impresa, per un'impresa), sul telefono e sul web, e blocca lì la persona. Nell'app web, una chat con una persona ha anch'essa **Blocca** in alto.
+- Da una chat: tocca il suo nome in alto per aprire il profilo (la pagina dell'impresa, per un'impresa), sul telefono e sul web, e blocca lì la persona. Nell'app web, una chat con una persona ha anch'essa **Blocca** nel suo menu **⋮**.
 
 Un riquadro ti chiede di confermare: tocca **Blocca**. C'è una casella, **Segnala anche … ai moderatori**, spenta finché non la tocchi. Con la casella spuntata, scegli un motivo, e il pulsante dice **Blocca e segnala**. In una versione più vecchia dell'app per telefono, conferma con **Blocca utente** (**Blocca** sulla pagina di un'impresa).
 

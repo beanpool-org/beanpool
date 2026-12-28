@@ -4,7 +4,7 @@ title: Explorer le Marché
 summary: Trouver des Offres et Demandes grâce à la recherche, aux filtres et à la distance.
 related: home, posting, a-deal-step-by-step, near-you, trust-badges, beans-and-the-global-community
 help: Offres et Demandes des personnes près de chez vous. Cherchez, filtrez par catégorie ou distance, ou touchez + PUBLIER pour créer la vôtre.
-source-hash: 63686394e17ff34a
+source-hash: ae3926cb55c17b74
 ---
 
 ## L'onglet Marché
@@ -85,7 +85,7 @@ Le bouton situé à côté de **Vos accords** modifie le mode d'affichage : list
 - **ESPÈCES AUSSI** si un peu d'argent liquide change aussi de mains, pour du carburant ou des fournitures : sur une Offre, la personne en a aussi besoin ; sur une Demande, elle le paiera ;
 - **🤝 EN FIDUCIE** si vous avez un accord dessus avec des haricots retenus, ou **✋ DEMANDÉ** si vous l'avez demandée, ou si quelqu'un a demandé la vôtre. Seules les 2 personnes de l'accord voient cela : personne d'autre n'apprend qui a échangé ;
 - un cadenas et le nom d'un groupe si seul ce groupe peut la voir ;
-- l'auteur de la publication, avec son badge de mérite et ses étoiles. Un membre qui n'a pas encore échangé affiche 🔑 sur sa ligne d'auteur.
+- l'auteur de la publication, avec son badge de mérite et ses étoiles (sur un petit téléphone, ou avec un grand texte, la liste affiche le badge sous forme d'image et omet les étoiles). Un membre qui n'a pas encore échangé affiche 🔑 sur sa ligne d'auteur.
 
 Touchez une annonce pour l'ouvrir. Il n'y a pas de bouton VOIR séparé : toucher n'importe où sur la carte l'ouvre.
 

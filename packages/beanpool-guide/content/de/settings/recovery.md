@@ -4,7 +4,7 @@ title: Konto wiederherstellen
 summary: Stelle dein Konto auf einem neuen Handy wieder her und schütze es mit einem Login.
 related: your-12-words, leaving-or-deleting, communities, faq, key-changed
 help: So holst du dein Konto auf einem neuen Handy zurück: mit deinen 12 Wörtern oder einem verknüpften Login.
-source-hash: 85c7ba0f27adc9e2
+source-hash: fffafd9676ec1076
 ---
 
 ## Auf einem neuen Telefon
@@ -44,20 +44,20 @@ Wurde das Anmeldekonto von einem Telefon aus verknüpft, das deine 12 Wörter ha
 
 ## Dein Konto jetzt schützen
 
-**Kontoschutz** listet deine Wege zurück auf: zuerst **Deine 12 Wörter**, dann **Eine Anmeldung, die du verknüpfst**, wo steht, wo deren Kopie aufbewahrt wird, bevor du eine verknüpfst. **Wer es öffnen kann** darunter sagt, wer diese Kopie öffnen kann (siehe „Wer die Kopie öffnen kann“). **Wo dein Konto wiederhergestellt werden kann** darunter listet jede Kopie auf und lässt dich sie entfernen (siehe unten).
+In den **Einstellungen** fasst **Dein Weg zurück ins Konto** deine Wege zurück auf einem Bildschirm zusammen: zuerst **Deine 12 Wörter**, dann **Eine Anmeldung, die du verknüpfst**, wo steht, wo deren Kopie aufbewahrt wird, bevor du eine verknüpfst. **Wer es öffnen kann** darunter sagt, wer diese Kopie öffnen kann (siehe „Wer die Kopie öffnen kann“). **Wo dein Konto wiederhergestellt werden kann** darunter listet jede Kopie auf und lässt dich sie entfernen (siehe unten).
 
-- Öffne die **Einstellungen** und tippe auf **Kontoschutz**.
+- Öffne die **Einstellungen** und tippe auf **Dein Weg zurück ins Konto**.
 - Tippe unter **Eine Anmeldung, die du verknüpfst** auf **Absichern mit** und wähle ein Konto.
 - Bestätige die Sperrbildschirm-Prüfung deines Telefons. Das verknüpfte Konto kann dein Konto wiederherstellen, daher fragt die App zuerst nach.
 - Bei Google auf einem iPhone öffnet sich eine Google-Webseite. Melde dich dort an und wähle dein Konto, und du kehrst zu BeanPool zurück.
 
-Beim Beitritt zu einer Community sagt **Sichere dir einen Weg zurück** dasselbe unter derselben Überschrift, sobald du auf **Anmeldung verknüpfen** tippst: wo eine Anmeldung, die du dort verknüpfst, ihre Kopie aufbewahrt. Eine Anmeldung, mit der du beigetreten bist und deren Kopie aufbewahrt wurde, überspringt diesen Schritt; **Kontoschutz** zeigt sie an.
+Beim Beitritt zu einer Community sagt **Sichere dir einen Weg zurück** dasselbe unter derselben Überschrift, sobald du auf **Anmeldung verknüpfen** tippst: wo eine Anmeldung, die du dort verknüpfst, ihre Kopie aufbewahrt. Eine Anmeldung, mit der du beigetreten bist und deren Kopie aufbewahrt wurde, überspringt diesen Schritt; **Dein Weg zurück ins Konto** zeigt sie an.
 
 Wohin die Kopie geht, entscheidet deine Community (siehe „Wo deine Community Kopien aufbewahrt“). Heute bewahrt eine Anmeldung, die du verknüpfst, ihre Kopie auf dem eigenen Server deiner Community auf, und die App sagt das unter den Anmelde-Schaltflächen. Der Schlüsseltresor von BeanPool, ein eigener Server außerhalb jeder Community, wird vorbereitet, um diese Kopien stattdessen aufzubewahren: Er läuft noch nicht, und diese Seite wird es sagen, sobald er läuft. Eine Community, die keine aufbewahrt, bietet keine Anmeldung zum Verknüpfen an: **Hier sind deine 12 Wörter dein Weg zurück**.
 
 Ein verknüpftes Anmeldekonto gilt für alle deine Communitys: Du verknüpfst es nicht in jeder einzeln erneut. Dies funktioniert auch auf einem Telefon ohne 12 Wörter.
 
-Wenn du der globalen Community mit 12 Wörtern beigetreten bist, nutze stattdessen **Anmeldung hinzufügen** oben unter **Kontoschutz**. Dies ist ebenfalls ein Weg zurück und hebt zudem die Beschränkungen eines neuen Kontos mit 12 Wörtern auf. Siehe „Deine 12 Wörter“.
+Wenn du der globalen Community mit 12 Wörtern beigetreten bist, nutze stattdessen **Anmeldung hinzufügen** unter **Dein Weg zurück ins Konto**. Dies ist ebenfalls ein Weg zurück und hebt zudem die Beschränkungen eines neuen Kontos mit 12 Wörtern auf. Siehe „Deine 12 Wörter“.
 
 **Auch meine Liste der Communities in der Kopie behalten** unter den Anmelde-Schaltflächen ist angehakt, solange du den Haken nicht entfernst: Eine Kopie, die du mit **Absichern mit** oder **Erneut verbinden** erstellst, enthält auch deine Communitys (ihre Namen und Adressen, höchstens 20), genauso verschlüsselt, und ein neues Telefon, das mit dieser Anmeldung wiederhergestellt wird, bietet sie an und behält sie.
 
@@ -93,7 +93,7 @@ In der App geht die Kopie einer Anmeldung nur dorthin, wo der Bildschirm es dir 
 
 Eine Kopie, die du schon hast, gehört dir, egal wo du sie erstellt hast: Ein einziger Schlüssel ist Mitglied in allen deinen Communitys, und eine Kopie, die über eine Community erstellt wurde, bringt dich auch in die anderen zurück. Keine Community kann sie entfernen; du kannst es, unter **Wo dein Konto wiederhergestellt werden kann**.
 
-Ändert deine Community ihre Wahl, erfährst du das in einer Mitteilung der Community, und wenn du die App das nächste Mal öffnest, sagt eine Karte auf der **Startseite**, was das für dich bedeutet: **Sehen, wo meine Kopien sind** öffnet **Wo dein Konto wiederhergestellt werden kann**, und wo deine Community jetzt selbst Kopien aufbewahrt und der Schlüsseltresor eine von dir hat, öffnet **Meine verschieben** den **Kontoschutz**, wo die Karte zum Verschieben (oben) sie verschiebt. Nichts wird von selbst verschoben.
+Ändert deine Community ihre Wahl, erfährst du das in einer Mitteilung der Community, und wenn du die App das nächste Mal öffnest, sagt eine Karte auf der **Startseite**, was das für dich bedeutet: **Sehen, wo meine Kopien sind** öffnet **Wo dein Konto wiederhergestellt werden kann**, und wo deine Community jetzt selbst Kopien aufbewahrt und der Schlüsseltresor eine von dir hat, öffnet **Meine verschieben** **Dein Weg zurück ins Konto**, wo die Karte zum Verschieben (oben) sie verschiebt. Nichts wird von selbst verschoben.
 
 Eine ältere Version der App kennt die Wahl deiner Community nicht: Sie legt neue Kopien weiter dort ab, wo sie es immer getan hat. Aktualisiere die App, damit sie der Wahl folgt.
 
@@ -105,13 +105,13 @@ Solange dein Telefon keinen Weg zurück zu deinem Konto kennt, zeigt die **Start
 - einmal 30 Tage nach deinem Beitritt;
 - danach einmal alle 90 Tage, aber nur, solange du hier etwas zu verlieren hast: Bohnen (oder Bohnen, die du schuldest), einen aktiven Eintrag, einen offenen Deal oder eine Rolle in der Community.
 
-Solange sie weggelegt ist, endet die Liste der Glocke mit **Noch kein Weg zurück. Sichere dir einen ›**, was den **Kontoschutz** öffnet. Karte und Zeile hören auf, sobald du dir einen Weg zurück sicherst: Du fügst eine Anmeldung hinzu, tippst auf **Ich habe meine 12 Wörter noch** oder hakst **Ich habe sie aufgeschrieben** an (unten). Solange du keinen hast, wird nie etwas blockiert.
+Solange sie weggelegt ist, endet die Liste der Glocke mit **Noch kein Weg zurück. Sichere dir einen ›**, was **Dein Weg zurück ins Konto** öffnet. Karte und Zeile hören auf, sobald du dir einen Weg zurück sicherst: Du fügst eine Anmeldung hinzu, tippst auf **Ich habe meine 12 Wörter noch** oder hakst **Ich habe sie aufgeschrieben** an (unten). Solange du keinen hast, wird nie etwas blockiert.
 
 Die Karte der Web-App kommt an denselben Tagen wieder, in den Worten eines Browsers: **Wenn dieser Browser dein Konto vergisst, kommst du so wieder rein.**, und bei den ersten Bohnen **Du hast hier jetzt 40 Bohnen. Sichere dir einen Weg zurück, damit sie nicht verschwinden, wenn dieser Browser dein Konto vergisst.** Für die 90 Tage zählen dort nur Bohnen (oder Bohnen, die du schuldest) oder ein offener Deal, da die **Startseite** der Web-App deine Einträge und deine Rolle nicht kennt, und ihre Glocke hat noch keine solche Zeile. Ein **✕** in einer der beiden Apps legt die Karte in beiden weg. In der Web-App sicherst du dir einen Weg zurück, indem du beim Beitritt das Kästchen auf **Sicherheitskopie** anhakst oder auf **Ich habe meine 12 Wörter noch** tippst; deine 12 Wörter nur anzusehen reicht nicht (siehe „Deine 12 Wörter“).
 
 ## Wo dein Konto wiederhergestellt werden kann
 
-Öffne in der Telefon-App **Einstellungen**, **Kontoschutz** und dann **Wo dein Konto wiederhergestellt werden kann**. Dort steht jeder Ort, an dem eine Kopie deines Kontos aufbewahrt wird, soweit dein Telefon nachfragen kann:
+Öffne in der Telefon-App **Einstellungen**, **Dein Weg zurück ins Konto** und dann **Wo dein Konto wiederhergestellt werden kann**. Dort steht jeder Ort, an dem eine Kopie deines Kontos aufbewahrt wird, soweit dein Telefon nachfragen kann:
 
 - **Deine 12 Wörter**: ob dieses Telefon sie hat, und **Ich habe sie aufgeschrieben**, was du selbst anhakst. Die App prüft das nie. Sobald es angehakt ist, kommt **Dein Weg zurück ins Konto** nicht mehr auf der **Startseite** wieder.
 - **Schlüsseltresor von BeanPool**, sobald er in Betrieb ist: jedes Anmeldekonto, für das er eine Kopie aufbewahrt, und **Aufbewahrt seit**, der Tag, an dem diese Kopie erstellt wurde. Verknüpfst du dasselbe Konto erneut, entsteht eine neue Kopie mit einem neuen Tag. Hast du mehr als ein Konto derselben Anmeldung verknüpft (etwa zwei Google-Konten), wird jede Kopie unter dieser Anmeldung aufgeführt, und ihr **Entfernen** entfernt sie alle: Der Schlüsseltresor entfernt die Kopien einer Anmeldung gemeinsam. Ist der Tresor pausiert oder antwortet er nicht, sagt der Bildschirm das und listet dort nichts auf.
@@ -129,9 +129,9 @@ Tippe neben einer Kopie auf **Entfernen** oder unter allen auf **Alles entfernen
 
 Bevor du die letzte Kopie entfernst, die dein Telefon kennt, fragt die App **Zuerst meine 12 Wörter anzeigen?**, es sei denn, du hast **Ich habe sie aufgeschrieben** angehakt. Auf einem Telefon ohne 12 Wörter sagt sie klar, was bleibt: Wenn du das Telefon verlierst und keine 12 Wörter aufgeschrieben hast, kann ein Admin nur deine Bohnen und deinen Namen auf einen neuen Schlüssel übertragen (siehe „Telefon und 12 Wörter verloren“). Sie hält dich nie davon ab.
 
-Durch das Entfernen einer Kopie geht nichts verloren: Um diesen Weg zurück wieder zu haben, verknüpfe das Anmeldekonto unter **Kontoschutz** (siehe „Dein Konto jetzt schützen“). In einer Community, die keine Kopien aufbewahrt, sagt der Bildschirm das anstelle von **Anmeldung verknüpfen**: Jede Kopie, die er auflistet, wurde früher erstellt, dort oder in einer anderen Community, und gehört dir, bis du sie entfernst.
+Durch das Entfernen einer Kopie geht nichts verloren: Um diesen Weg zurück wieder zu haben, verknüpfe das Anmeldekonto unter **Dein Weg zurück ins Konto** (siehe „Dein Konto jetzt schützen“). In einer Community, die keine Kopien aufbewahrt, sagt der Bildschirm das anstelle von **Anmeldung verknüpfen**: Jede Kopie, die er auflistet, wurde früher erstellt, dort oder in einer anderen Community, und gehört dir, bis du sie entfernst.
 
-In der Web-App haben die **Einstellungen** ebenfalls **Wo dein Konto wiederhergestellt werden kann**. Dort steht, ob dieser Browser deine 12 Wörter hat und welche Kopien der Server dieser Community aufbewahrt, auch die Kopie für ihre Admins, jeweils mit **Entfernen**. Die Web-App kann den Schlüsseltresor nicht erreichen, daher zeigt sie **Kopien im Schlüsseltresor von BeanPool werden in der Telefon-App verwaltet**. Aus demselben Grund wird die Hälfte einer Kopie, die du auf deinem Telefon erstellt hast, dort ohne **Entfernen** aufgeführt.
+In der Web-App hat **Dein Weg zurück ins Konto** in den **Einstellungen** ebenfalls **Wo dein Konto wiederhergestellt werden kann**. Dort steht, ob dieser Browser deine 12 Wörter hat und welche Kopien der Server dieser Community aufbewahrt, auch die Kopie für ihre Admins, jeweils mit **Entfernen**. Die Web-App kann den Schlüsseltresor nicht erreichen, daher zeigt sie **Kopien im Schlüsseltresor von BeanPool werden in der Telefon-App verwaltet**. Aus demselben Grund wird die Hälfte einer Kopie, die du auf deinem Telefon erstellt hast, dort ohne **Entfernen** aufgeführt.
 
 ## Was der Schlüsseltresor über dich aufbewahrt
 
@@ -159,7 +159,7 @@ Er bewahrt nie deinen Namen, deine E-Mail-Adresse, Telefonnummer oder Anschrift 
 
 BeanPool nutzt GitHub nicht mehr. Die ID eines GitHub-Kontos ist öffentlich, daher war eine daran gebundene Kopie nicht an etwas geschützt, das nur du besitzt. Wenn der Server deiner Community aktualisiert wird, löscht er jede mit GitHub verknüpfte Kopie. Dein Konto selbst wird nicht angetastet, und deine 12 Wörter funktionieren weiterhin.
 
-- Wenn GitHub das einzige Konto war, das du verknüpft hast, und deine 12 Wörter sich auf diesem Telefon befinden, aber nicht aufgeschrieben sind, schreibe sie jetzt auf (**Einstellungen**, dann **12 Wörter anzeigen**) oder verknüpfe Google, Facebook oder (auf einem iPhone) Apple wie oben beschrieben. Bis du eines davon tust, ist dieses Telefon dein einziger Zugang zu deinem Konto.
+- Wenn GitHub das einzige Konto war, das du verknüpft hast, und deine 12 Wörter sich auf diesem Telefon befinden, aber nicht aufgeschrieben sind, schreibe sie jetzt auf (**Einstellungen**, dann **Dein Weg zurück ins Konto**) oder verknüpfe Google, Facebook oder (auf einem iPhone) Apple wie oben beschrieben. Bis du eines davon tust, ist dieses Telefon dein einziger Zugang zu deinem Konto.
 - Wenn deine 12 Wörter aufgeschrieben sind, brauchst du nichts zu tun. Um zusätzlich ein Anmeldekonto zu haben, verknüpfe Google, Facebook oder (auf einem iPhone) Apple wie oben beschrieben.
 - Wenn GitHub das einzige Konto war, das du verknüpft hast, dieses Telefon keine 12 Wörter hat und du keine aufgeschrieben hast, verknüpfe jetzt Google, Facebook oder (auf einem iPhone) Apple. Bis du das tust, ist dieses Telefon dein einziger Zugang zu deinem Konto.
 
@@ -205,7 +205,7 @@ Wo deine Kopie aufbewahrt wird, hängt von der Wahl deiner Community ab (siehe �
 
 In beiden Fällen:
 
-- Schalte es ein unter **Einstellungen**, **Kontoschutz**, **Die Admins deiner Community**: Tippe auf **Einschalten** und bestätige die Sperrbildschirm-Prüfung deines Telefons. In der Web-App findest du es in den **Einstellungen** unter deinen Wegen zurück. Die Zeile zeigt dann **An** und seit wann. Wo der Schlüsseltresor eine Hälfte aufbewahrt, zeigt sie **An** erst, wenn deine Community und der Schlüsseltresor beide ihre Hälfte haben. Hat nur eine Seite sie, zeigt sie **Nicht abgeschlossen: Tippe, um es erneut zu versuchen**.
+- Schalte es ein unter **Einstellungen**, **Dein Weg zurück ins Konto**, **Die Admins deiner Community**: Tippe auf **Einschalten** und bestätige die Sperrbildschirm-Prüfung deines Telefons. In der Web-App findest du es an derselben Stelle, und es gibt keine Sperre zu bestehen. Die Zeile zeigt dann **An** und seit wann. Wo der Schlüsseltresor eine Hälfte aufbewahrt, zeigt sie **An** erst, wenn deine Community und der Schlüsseltresor beide ihre Hälfte haben. Hat nur eine Seite sie, zeigt sie **Nicht abgeschlossen: Tippe, um es erneut zu versuchen**.
 - Um auf einem neuen Telefon wieder hineinzukommen, geh persönlich zu einem Admin. Der Admin erstellt einen **Rückholcode** (er beginnt mit BB-): Tippe auf **Ich habe BeanPool schon benutzt**, dann auf **Meine Community kann mich zurückholen**, und scanne ihn oder gib ihn ein. Dein Telefon zeigt 2 Ziffern; der Admin gibt sie ein. **Derselbe Schlüssel** kommt zurück, deine Bohnen, dein Name, deine Chats und jede Community, in der du bist, mit deinen 12 Wörtern, wenn die Kopie sie enthält. Nichts wird übertragen, und deine anderen Telefone funktionieren weiter. Hat das neue Telefon bereits ein anderes Konto, fragt die App zuerst **Konto auf diesem Telefon ersetzen?**
 - Wo deine Community die ganze Kopie aufbewahrt, kommt dein Konto sofort zurück. Wo der Schlüsseltresor eine Hälfte aufbewahrt, wartet dein neues Telefon einen Tag, oder weniger, wenn ein anderes Telefon von dir auf **Ja, ich bin es** tippt. Du kannst die App schließen, während sie wartet. Der Code des Admins läuft nach einem Tag ab, aber die Wartezeit läuft ohne ihn weiter.
 - Wenn ein Admin einen Code für dich erstellt, werden deine Telefone benachrichtigt („Ein Admin holt dein Konto auf einem neuen Telefon zurück …“), und noch einmal, wenn es durchgeht. Wo der Schlüsseltresor eine Hälfte aufbewahrt, benachrichtigt er sie, und sie können es stoppen (siehe „Wenn es jemand anderes versucht“). Wenn du das nicht warst, sag sofort einem Eigentümer Bescheid.
@@ -222,8 +222,8 @@ Ohne deine 12 Wörter und ohne ein verknüpftes Anmeldekonto kann ein Admin dein
 - Öffne auf deinem neuen Telefon BeanPool, tippe auf **Ich habe BeanPool schon benutzt** und dann auf **Ein Admin hat mir einen Code zur Schlüsseländerung gegeben**. Scanne den QR-Code auf dem Bildschirm des Admins oder gib den Code (er beginnt mit RK-) und den Namen deiner Community ein. In einem Browser öffnet der Link des QR-Codes denselben Bildschirm; oder öffne die Web-App deiner Community, tippe auf **Ich habe BeanPool schon benutzt** (oder auf **Hast du schon BeanPool?**, wo die Seite stattdessen das anzeigt), dann auf **Ein Admin hat mir einen Code zur Schlüsseländerung gegeben** und gib den Code ein.
 - Dein Telefon zeigt eine zweistellige Zahl an und darunter die Adresse der angefragten Community. Zeige beides dem Admin: Er gibt die Zahl auf seinem Bildschirm ein. Die Zahl stellt sicher, dass sein System genau dein Telefon verknüpft und nicht jemanden, der den Code gesehen hat. **Nicht jetzt** verlässt die Zahl: Dein Telefon merkt sich die Stelle, und derselbe Code zeigt wieder dieselbe Zahl an.
 - Hatte das neue Telefon noch kein BeanPool-Konto, zeigt es anschließend die 12 Wörter deines **neuen** Schlüssels an (dies sind englische Wörter). Schreibe sie auf und hake **Ich habe meine 12 Wörter aufgeschrieben** an: Deine alten Wörter funktionieren nicht mehr, und dein altes Telefon wird dauerhaft unbrauchbar. Du kannst auch ohne Haken weitergehen. Dann fragt die App erneut: Was du zu deinen alten Wörtern gesagt hast, gilt nicht für die neuen, deshalb kann **Dein Weg zurück ins Konto** wieder auf der **Startseite** erscheinen, und beim Abmelden wirst du erinnert, sie zuerst aufzubewahren. Ein Telefon, das bereits ein Konto hatte (für eine andere Community), behält die 12 Wörter dieses Kontos, und sie bringen nun auch dieses Konto zurück.
-- Wenn du ein Anmeldekonto verknüpft hattest, bittet dein Telefon dich, dieses unter Kontoschutz erneut zu verknüpfen: Das bisherige schützte deinen alten Schlüssel und wurde daher entfernt.
+- Wenn du ein Anmeldekonto verknüpft hattest, bittet dein Telefon dich, dieses unter **Dein Weg zurück ins Konto** erneut zu verknüpfen: Das bisherige schützte deinen alten Schlüssel und wurde daher entfernt.
 - Deine private Kontaktliste war mit deinem alten Schlüssel verschlüsselt, daher kann dein neuer Schlüssel sie nicht öffnen. Deine Community bewahrt diese alte verschlüsselte Liste ein Jahr lang auf: Wenn du deine alten 12 Wörter wiederfindest, öffne sie auf dem Telefon über **Kontakte**. Siehe „Deine privaten Kontakte“.
-- Personen, mit denen du schreibst, sehen, dass sich dein Schlüssel geändert hat. Sage ihnen, dass du es warst, und lies ihnen deinen **Mein Schlüsselcode** vor, der in den **Einstellungen** unter **Kontoschutz** auf dem Telefon steht. Siehe „Wenn ein Schlüssel im Chat wechselt“.
+- Personen, mit denen du schreibst, sehen, dass sich dein Schlüssel geändert hat. Sage ihnen, dass du es warst, und lies ihnen deinen **Mein Schlüsselcode** vor, der in den **Einstellungen** steht. Siehe „Wenn ein Schlüssel im Chat wechselt“.
 
 Der Code ist 24 Stunden lang gültig. Wenn dein Admin feststellt, dass dein Telefon nicht dasjenige ist, das er gesehen hat, oder der Code abläuft, bitte ihn um einen neuen.

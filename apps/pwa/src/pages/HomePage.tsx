@@ -63,7 +63,7 @@ import { AskedCommunity } from '../components/AskedCommunity';
 import { AskToJoin } from '../components/AskToJoin';
 import {
     NOTICES_SEEN_EVENT, beansAmount, beansLines, cardTitle, closesIn, closesWords, communityFacts, communityLine, communityName, dealStatusLine, dealTitleLine,
-    askedFacts, dealsLine, decideLine, decideDoorLines, DECIDE_DOOR, distanceText, enterpriseLatestLine, findBody, findListed, findOffersStart, frameOf, groupLastLine, homeEventRepeats, homeEventWhen, homeEventWhere, isHomeCardId,
+    askedFacts, askedRows, dealsLine, decideLine, decideDoorLines, DECIDE_DOOR, distanceText, enterpriseLatestLine, findBody, findListed, findOffersStart, frameOf, groupLastLine, homeEventRepeats, homeEventWhen, homeEventWhere, isHomeCardId,
     joinedLine, monthSummaryLine, nearbyLine, notAnsweringLine, probationSentence, promiseLine, pulseByLine, searchCardFor, shownFrame, shownLayout, skyOf,
     pinnedFirst, starredFirst, stepLines, tierWords, toggleInterest, tourOverFor, usePhoneAppCardDue, wayBackOf, SKY_NO_PLACE_LINE, WELCOME_ALONE, GIFT_ROW,
     CHAT_CARD_WORDS, chatCardFor, chatLineText, chatLinesShown, type ChatOpeners,
@@ -93,7 +93,7 @@ import type { Guide } from '@beanpool/core';
 import { ASKED_PUSH_WORDS, askedPushOn, copyPriceLine, eventCopyOf, freePriceWords, notifyInterestsPromise, shapeFeaturesOf } from '@beanpool/core';
 import { perItemCard, perItemLines } from '@beanpool/core';
 // The chips a member can star here: core's one list, as the node names it (features.interestIds, #3408).
-import { interestsShown as interestChipsFor } from '@beanpool/core';
+import { INTERESTS_WORDS, interestsShown as interestChipsFor } from '@beanpool/core';
 import { BeansText } from '../components/BeansText';
 import { ShopHomeBody } from '../components/shop/ShopHomeBody';
 import type { ShopHomeCard } from '../lib/shop';
@@ -102,7 +102,7 @@ import { isNodeTooOldError } from '../lib/node-version-gate';
 import {
     endTourLayout, resumeStep, startCardButton, tourRecord, tourSteps, type TourProgress,
 } from '@beanpool/core';
-import { defaultHomeLayout, firstStepsCount, firstStepsLeft, readerMayInvite, welcomeDrawn, welcomeFacts, welcomeShape, welcomeTileLines, WELCOME_TILE_WORDS } from '@beanpool/core';
+import { defaultHomeLayout, firstStepsCount, readerMayInvite, welcomeDrawn, welcomeFacts, welcomeShape, welcomeTileLines, WELCOME_TILE_WORDS } from '@beanpool/core';
 import { COMMUNITY_WELCOME_DISMISSED_KEY, communityWelcomeAgainLine, communityWelcomeCard, communityWelcomeWords } from '@beanpool/core';
 import { CommunityWelcomeAgain, HomeWelcomeRow, type CommunityWelcomeProps } from '../components/HomeWelcome';
 import { HomeGiftCard, ideaDraft, useIdeasGuide } from '../components/GiftCard';
@@ -134,7 +134,9 @@ import { CommunityShapeModal } from '../components/CommunityShapeModal';
 import { HowBeansSheet } from '../components/HowBeansSheet';
 import { OneWayBackCard } from '../components/OneWayBack';
 import { keepWordsOnAccount, resendWordsKept, wordsSaidHere } from '../lib/words-kept';
-import { UsePhoneAppCard, isUsePhoneAppDismissed } from '../components/UsePhoneAppCard';
+import { UsePhoneAppBanner, isUsePhoneAppDismissed } from '../components/UsePhoneAppCard';
+import { FirstStepsList } from '../components/HomeFirstSteps';
+import { HomeInterestChips } from '../components/HomeInterestChips';
 import { AddButton } from '../components/AddButton';
 import { useWideScreen } from '../lib/useWideScreen';
 import { ToolHomeCard } from '../tools/home-card';
@@ -3208,26 +3210,21 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                 // The first Offer (and the global community's first post, free or for swap) starts from a dialog of drafts drawn from
                 // what the member starred; a step already done goes to the blank composer as it always did.
                 const firstPostOpens = (key: StepLine['key'], done: boolean) => (key === 'firstOffer' || key === 'firstPost') && !done;
-                // Only what is left is drawn, under one quiet line of progress (DESIGN-home-default-fable.md §2.4).
+                // Every line, the done ones ticked, under one line of progress: the phone's tick list (slice SM7).
                 const all = stepLines(a, myInterests, wordsKeptHere, !!gift);
-                const lines = firstStepsLeft(all).map(l => ({ ...l, go: firstPostOpens(l.key, l.done) ? () => setStarterOpen(true) : goes[l.key] }));
+                const lines = all.map(l => ({ ...l, go: firstPostOpens(l.key, l.done) ? () => setStarterOpen(true) : goes[l.key] }));
+                const offer = lines.find(l => l.key === 'firstOffer' && !l.done);
                 const limits = probationSentence(a.me?.probation);
                 return (
                     <HomeCard key={id} {...common}>
-                        {lines.map(l => {
-                            const body = (
-                                <>
-                                    <span aria-hidden="true" className="shrink-0 text-base">{l.done ? '☑' : '☐'}</span>
-                                    <span className={`min-w-0 break-words ${l.done ? 'line-through text-nature-500 dark:text-nature-400' : ''}`}>{l.text}</span>
-                                </>
-                            );
-                            const label = l.done ? t('Done: {text}', { text: l.text }) : t('To do: {text}', { text: l.text });
-                            return l.href
-                                ? <HomeLine key={l.text} href={l.href} external label={label}>{body}</HomeLine>
-                                : <HomeLine key={l.text} onClick={l.go} label={label}>{body}</HomeLine>;
-                        })}
-                        <p className="m-0 mt-1 text-sm text-nature-700 dark:text-nature-200 break-words" data-testid="home-steps-count">{firstStepsCount(all)}</p>
+                        <FirstStepsList lines={lines} count={firstStepsCount(all)} />
                         {limits && <p className="m-0 mt-1 text-sm text-nature-700 dark:text-nature-200 break-words" data-testid="home-steps-limits">{limits}</p>}
+                        {offer && (
+                            <button type="button" onClick={offer.go} data-testid="home-step-post-offer"
+                                className="w-full min-h-[44px] mt-2 px-4 rounded-xl border-0 bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on text-sm font-bold cursor-pointer break-words focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+                                {t('Post an Offer')}
+                            </button>
+                        )}
                     </HomeCard>
                 );
             }
@@ -3315,28 +3312,12 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                     <HomeCard key={id} {...common}>
                         <div ref={interestsCardRef}>
                             {/* Where the community tells a member when a neighbour asks for something they starred (core askedPushOn, cold
-                                start N3), the note says so, as the phone's does, only while this browser can tell them (slice N5b); off,
-                                the same note without its promise. Nowhere else. */}
-                            <p className="m-0 mb-2 text-sm text-nature-700 dark:text-nature-200" data-testid="home-interests-note">{interestsPromise
-                                ? t(ASKED_PUSH_WORDS.interestsNote)
-                                : askedPush
-                                    ? t('Tap a few. What you star comes first here and in the Market.')
-                                    : t('Tap what you like: those come first on Home and in the Market. Nothing is hidden.')}</p>
+                                start N3), the note says so, as the phone's does, only while this browser can tell them (slice N5b).
+                                Otherwise the card's one short line, core's. */}
+                            <p className="m-0 mb-2 text-sm text-nature-700 dark:text-nature-200" data-testid="home-interests-note">{interestsPromise ? t(ASKED_PUSH_WORDS.interestsNote) : t(INTERESTS_WORDS.line)}</p>
                             {/* The node's list in the picker's order (core interestsShown: the 17 categories where a node names none), each
                                 chip in the member's language with its short word ("Music", not "Music & Performance"; design §1.5). */}
-                            <div className="flex flex-wrap gap-1.5" role="group" aria-label={t('Things you like')}>
-                                {interestChipsFor(a.features.interestIds).map(item => {
-                                    const on = myInterests.includes(item.id);
-                                    return (
-                                        <button key={item.id} type="button" aria-pressed={on} onClick={() => toggleChip(item.id)} data-testid={`home-interest-${item.id}`}
-                                            className={`min-h-[44px] max-w-full px-3 rounded-full text-sm font-semibold border cursor-pointer break-words text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${on
-                                                ? 'bg-bp-commit-fill border-bp-commit-fill text-bp-commit-on'
-                                                : 'bg-transparent border-nature-300 dark:border-nature-700 text-nature-900 dark:text-nature-100'}`}>
-                                            <span className="emoji-disc" aria-hidden="true">{item.emoji}</span> {t(item.short)}
-                                        </button>
-                                    );
-                                })}
-                            </div>
+                            <HomeInterestChips chips={interestChipsFor(a.features.interestIds)} picked={myInterests} onToggle={toggleChip} />
                             {interestsLine.view && <div className="flex flex-col mt-1">{interestsLine.view}</div>}
                             {myInterests.length > 0 && (
                                 <HomeMore onClick={() => setInterestsOpen(false)} testId="home-interests-done">{t('Done')}</HomeMore>
@@ -3434,11 +3415,11 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
             // The member's stars first again here: this browser's can be newer than its answer (the Market card's reason).
             case 'asked': {
                 const asked = c.asked;
-                if (!asked || asked.items.length === 0) return null;
+                if (!asked || askedRows(asked.items, now).length === 0) return null;
                 return (
                     <HomeCard key={id} {...common}>
                         <AskedBody
-                            items={starredFirst(asked.items, isVisitor ? [] : myInterests)}
+                            items={starredFirst(askedRows(asked.items, now), isVisitor ? [] : myInterests)}
                             beansOn={beansOn}
                             onNavigate={onNavigate}
                             nextImageLoading={nextImageLoading}
@@ -3770,7 +3751,7 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                     </p>
                 )}
                 {!notesUnderFirst && firstNotes(false)}
-                {/* The "Use the phone app" card (front doors S4): after the first post or a week */}
+                {/* The phone app (front doors S4), one line after the first post or a week; it opens the full card (slice SM7). */}
                 {(() => {
                     const p = a.me?.probation;
                     const weekEnds = a.me?.joinedAt ? Date.parse(a.me.joinedAt) + 7 * 86_400_000 : null;
@@ -3782,7 +3763,7 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                         now,
                     }));
                     return due ? (
-                        <UsePhoneAppCard
+                        <UsePhoneAppBanner
                             publicKey={publicKey}
                             onDismiss={() => setPhoneAppDismissed(true)}
                         />

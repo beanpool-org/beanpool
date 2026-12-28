@@ -3,7 +3,7 @@ slug: check-your-12-words
 title: Iyong 12 salita at susi ng server (may-ari)
 summary: Para sa mga may-ari ng komunidad. Pagsuri sa iyong 12 salita, pamamahala o pagbabalik ng server gamit ang iyong telepono, at ang pagsusuring kusa ng iyong telepono.
 related: your-12-words, recovery
-source-hash: d556b0909b34ce9c
+source-hash: 6fecdebf626ee196
 ---
 
 ## Para kanino ito
@@ -31,9 +31,9 @@ Nagpapakita ito ng card sa itaas ng Merkado (sa web app, sa itaas ng bawat scree
 
 Kung tama ang mga ito, sinasabi ng app na **Ito ang mga tamang salita.** Kung hindi: **Hindi ito ang mga salita para sa account na ito.** Hindi nito sinasabi kung aling salita ang mali, kaya tingnan ang papel at i-type muli ang lahat ng ito.
 
-Sa isang teleponong walang kopya ng iyong 12 salita (isang naibalik gamit ang sign-in account), nagdadala rin ang mga tamang salita ng **I-save ang mga ito sa teleponong ito**. I-tap ito at ipinapakita na ng **Tingnan ang Parirala sa Pagbawi** ang mga ito mula noon. Ito ay parehong pagsusuri at parehong pag-save gaya ng **Idagdag ang iyong 12 salita sa teleponong ito** (tingnan ang "Iyong 12 salita").
+Sa isang teleponong walang kopya ng iyong 12 salita (isang naibalik gamit ang sign-in account), nagdadala rin ang mga tamang salita ng **I-save ang mga ito sa teleponong ito**. I-tap ito at ipinapakita na ng **Paraan mo pabalik** ang mga ito mula noon. Ito ay parehong pagsusuri at parehong pag-save gaya ng **Idagdag ang iyong 12 salita sa teleponong ito** (tingnan ang "Iyong 12 salita").
 
-Hindi mahanap ang mga ito? Kung nasa teleponong ito pa rin ang mga ito, ipinapakita ang mga ito ng **Mga Setting**, pagkatapos ay **Tingnan ang Parirala sa Pagbawi**. Isulat muli ang mga ito, pagkatapos ay suriin. Sa isang teleponong walang kopya, sinasabi ito ng app: kapag nahanap mo ang mga ito, suriin ang mga ito rito, pagkatapos ay i-save ang mga ito.
+Hindi mahanap ang mga ito? Kung nasa telepono o browser na ito pa rin ang mga ito, ipinapakita ang mga ito ng **Mga Setting**, pagkatapos ay **Paraan mo pabalik**. Isulat muli ang mga ito, pagkatapos ay suriin. Sa isang teleponong walang kopya, sinasabi ito ng app: kapag nahanap mo ang mga ito, suriin ang mga ito rito, pagkatapos ay i-save ang mga ito. Ganoon din ang sinasabi ng browser na walang kopya: kapag nahanap mo ang mga ito, suriin ang mga ito rito.
 
 ## Kung ano ang ipinapadala, at kung ano ang hindi
 

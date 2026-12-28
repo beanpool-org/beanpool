@@ -4,7 +4,7 @@ title: Ujumbe
 summary: Anzisha soga, tuma picha, jibu, toa hisia, hariri, futa, nyamazisha, na mambo ya faragha.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Soga zako. Mazungumzo ya mtu mmoja yamelindwa mwanzo hadi mwisho. Gusa soga kuifungua, au anza kutoka tangazo au marafiki.
-source-hash: 30521e9533523f53
+source-hash: 97586b83d083d97e
 ---
 
 ## Mazungumzo yako
@@ -84,7 +84,7 @@ Kufuta huondoa maneno hayo kutoka kwenye seva ya jumuiya yako pia, kwa hivyo sim
 
 ## Kunyamazisha soga
 
-Gusa **⋯** juu kulia (**⋮** katika gumzo la kikundi), kisha **Nyamazisha arifa**: **Kwa saa 8**, **Kwa wiki 1** au **Daima**. Gusa kitufe kilekile na **Acha kunyamazisha** ili kutendua. Gumzo za vikundi zinaweza kunyamazishwa katika programu zote mbili; gumzo za mtu mmoja kwa mmoja kwenye simu pekee kwa sasa. Tazama "Kunyamazisha soga".
+Gusa **⋮** juu kulia (kwenye simu, **⋯** katika gumzo na mtu mmoja), kisha **Nyamazisha arifa**: **Kwa saa 8**, **Kwa wiki 1** au **Daima**. Gusa kitufe kilekile na **Acha kunyamazisha** ili kutendua. Programu zote mbili zina kipengele hiki. Tazama "Kunyamazisha soga".
 
 ## Kile kilicho cha faragha
 
@@ -112,7 +112,7 @@ Gusa **⋯** juu kulia (**⋮** katika gumzo la kikundi), kisha **Nyamazisha ari
 
 ## Kumzuia mtu kutoka kwenye gumzo
 
-Gusa jina lake juu ya gumzo ili kufungua wasifu wake (ukurasa wa biashara ya kijamii kwa biashara ya kijamii), kwenye simu na kwenye wavuti. Kwenye wasifu wa mtu, **Zuia** iko chini ya **⋯** (programu ya simu ya zamani inaonyesha **Zuia** kwenye ukurasa). Kisha thibitisha kwa **Zuia**. Programu ya simu ya zamani inasema **Mzuie Mtumiaji**. Kwenye programu ya wavuti unaweza pia kugusa **Zuia** juu ya gumzo. Tazama "Kuzuia mtu".
+Gusa jina lake juu ya gumzo ili kufungua wasifu wake (ukurasa wa biashara ya kijamii kwa biashara ya kijamii), kwenye simu na kwenye wavuti. Kwenye wasifu wa mtu, **Zuia** iko chini ya **⋯** (programu ya simu ya zamani inaonyesha **Zuia** kwenye ukurasa). Kisha thibitisha kwa **Zuia**. Programu ya simu ya zamani inasema **Mzuie Mtumiaji**. Kwenye programu ya wavuti unaweza pia kugusa **⋮** juu kulia ya gumzo, kisha **Zuia**. Tazama "Kuzuia mtu".
 
 ## Maombi ya ujumbe
 

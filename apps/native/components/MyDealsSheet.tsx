@@ -9,6 +9,7 @@ import { palette } from '../constants/colors';
 import { useTheme, useStyles } from '../app/ThemeContext';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { listSheetLayout } from '../utils/bottom-sheet-layout';
+import { openTab } from '../utils/open-tab';
 import { billLines, dealsNeedingMe, openDeals, dealStep, dealStateWords, formatDate, formatHundredths, itemDealTitle, ledgerPeerName, notSeenOfDeal, notSeenWords, standingHistoryLine, standingLines, standingLoweredHistoryLine, standingPanel, t, word, type WordKey } from '@beanpool/core';
 import { CurrencyDisplay } from './CurrencyDisplay';
 import { ListingPrice } from './ListingPrice';
@@ -880,7 +881,7 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
                                     <Pressable
                                         accessibilityRole="button"
                                         style={styles.ctaBtn}
-                                        onPress={() => { onClose(); router.push('/(tabs)/market'); }}
+                                        onPress={() => { onClose(); openTab('/(tabs)/market'); }}
                                     >
                                         <Text style={styles.ctaBtnText}>{t('+ Create a Post')}</Text>
                                     </Pressable>

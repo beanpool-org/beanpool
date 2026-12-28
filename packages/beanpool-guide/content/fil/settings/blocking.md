@@ -4,14 +4,14 @@ title: Pag-block sa isang tao
 summary: Itago ang mga post at mensahe ng isang tao mula sa iyo, at bawiin ito sa ibang pagkakataon.
 related: reporting, messages, privacy, getting-help
 help: Mga taong na-block mo. Nakatago sa iyo ang kanilang mga post at mensahe; mag-unblock ng tao rito.
-source-hash: 4ba520b93dec17a1
+source-hash: d9e4e1b7f4df3eb0
 ---
 
 ## Pag-block
 
 - Sa kanilang profile: i-tap ang **⋯** (**Higit pang opsyon**), pagkatapos ay **I-block** at ang kanilang pangalan. Sa mas lumang app sa telepono, i-tap ang **I-block**, o **I-block** at ang kanilang pangalan sa ibaba.
 - Sa isa sa kanilang mga post o event: i-tap ang **I-block** at ang kanilang pangalan sa paanan. Ang mas lumang app sa telepono ay may **I-block ang User** sa isang post, at walang pag-block sa isang event.
-- Mula sa isang chat: i-tap ang kanilang pangalan sa itaas upang buksan ang kanilang profile (ang pahina ng negosyo para sa isang negosyo), sa telepono at sa web, at doon sila i-block. Sa web app, ang isang chat sa isang tao ay mayroon ding **I-block** sa itaas.
+- Mula sa isang chat: i-tap ang kanilang pangalan sa itaas upang buksan ang kanilang profile (ang pahina ng negosyo para sa isang negosyo), sa telepono at sa web, at doon sila i-block. Sa web app, ang isang chat sa isang tao ay mayroon ding **I-block** sa menu na **⋮** nito.
 
 May kahon na humihingi ng kumpirmasyon: i-tap ang **I-block**. Mayroon itong tsek, **I-report din si … sa mga moderator**, na naka-off hanggang i-tap mo. Kapag naka-on ang tsek, pumili ng dahilan, at **I-block at i-report** ang sinasabi ng button. Sa mas lumang app sa telepono, kumpirmahin gamit ang **I-block ang User** (**I-block** sa pahina ng isang negosyo).
 

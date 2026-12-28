@@ -3,7 +3,7 @@ slug: posting
 title: Memasang Penawaran atau Permintaan
 summary: Pasang sesuatu yang akan kamu berikan atau lakukan untuk orang lain, atau sesuatu yang kamu cari.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: 2297dad8baa5be49
+source-hash: db5e29a0d3c74af7
 ---
 
 ## Penawaran pertamamu
@@ -88,7 +88,11 @@ Di ponsel, aplikasi menyimpan draf saat kamu mengetik. Jika kamu keluar dan kemb
 
 ## Memposting hanya ke grup
 
-Buka **Sarana Bersama**, lalu **Grup**, kemudian grupmu, dan ketuk **Posting ke** dan nama grup tersebut. Hanya grup tersebut yang melihatnya. Di ponsel formulir yang lebih ringkas ini tidak memiliki lokasi, dan memerlukan setidaknya satu foto seperti Penawaran atau Permintaan lainnya. Di web app tindakan ini membuka formulir biasa di Peta, yang diatur khusus untuk grup tersebut.
+Jika kamu berada dalam suatu grup, formulir memiliki baris bernama **Siapa yang melihatnya**. Baris itu bertuliskan **Semua orang** sampai kamu mengubahnya. Ketuk baris itu dan pilih salah satu grupmu, maka hanya anggota grup tersebut yang melihat postingannya. Tombol di bagian bawah Penawaran atau Permintaan lalu menyebutkan nama grup tersebut, seperti **Posting Penawaran ke Tim Kebun**.
+
+Atau mulai dari grup: buka **Sarana Bersama**, lalu **Grup**, kemudian grupmu, dan ketuk **Posting ke** dan nama grup tersebut. Formulir yang sama terbuka dengan **Siapa yang melihatnya** yang sudah diatur ke grup tersebut.
+
+Jika kamu keluar dari grup sebelum memposting, atau grup itu ditutup, baris itu bertuliskan **Pilih satu**. Tidak ada yang diposting sampai kamu memilih siapa yang melihatnya.
 
 ## Mengubah atau menghapus postingan
 

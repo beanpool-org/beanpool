@@ -441,6 +441,7 @@ describe('a line on its way', () => {
         await typed(composer, 'Working late');
         await waitFor(() => expect(node.lines).toHaveLength(2));
         expect(screen.getByText('Working late')).toBeTruthy();
+        fireEvent.click(screen.getByTestId('group-chat-menu-toggle'));
         fireEvent.click(screen.getByTestId('group-chat-search-toggle'));
         fireEvent.change(screen.getByTestId('group-chat-search'), { target: { value: 'Working' } });
         await screen.findByText('Working bee Saturday 9am');

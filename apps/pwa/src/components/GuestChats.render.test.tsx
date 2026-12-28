@@ -298,13 +298,17 @@ describe("part 2: the guest's Leave and a convenor's Remove, each asked first", 
     it.each([['in', true], ['joining', true], ['invited', false], ['left', false], ['removed', false], ['declined', false]] as Array<[GuestChat['state'], boolean]>)(
         'Leave when %s: %s', async (state, drawn) => {
             await openChat(chat(state));
+            // The ⋮ is there only with something in it.
+            expect(!!q('guest-chat-menu-toggle')).toBe(drawn);
+            if (drawn) fireEvent.click(q('guest-chat-menu-toggle')!);
             expect(!!q('guest-chat-leave')).toBe(drawn);
         });
 
     it('Leave asks first: Cancel leaves nothing; Leave leaves this chat (a 44 px target, nothing cut at 320 px)', async () => {
         const live = await calls();
         await openChat(chat('in'));
-        expect(q('guest-chat-leave')!.style.minHeight).toBe('44px');
+        fireEvent.click(screen.getByTestId('guest-chat-menu-toggle'));
+        expect(q('guest-chat-leave')!.className).toMatch(/min-h-\[48px\]/);
         expect(q('guest-chat-leave')!.textContent).toBe('Leave this chat');
         fireEvent.click(screen.getByTestId('guest-chat-leave'));
         expect(screen.getByRole('dialog').textContent).toContain('Leave this chat?');
@@ -312,6 +316,7 @@ describe("part 2: the guest's Leave and a convenor's Remove, each asked first", 
         fireEvent.click(screen.getByText('Cancel'));
         expect(screen.queryByRole('dialog')).toBeNull();
         expect(live.leaveGuestChatNow).not.toHaveBeenCalled();
+        fireEvent.click(screen.getByTestId('guest-chat-menu-toggle'));
         fireEvent.click(screen.getByTestId('guest-chat-leave'));
         fireEvent.click(screen.getByText('Leave'));
         await waitFor(() => expect(live.leaveGuestChatNow).toHaveBeenCalledWith(ID));

@@ -4,7 +4,7 @@ title: Im Markt stöbern
 summary: Angebote und Gesuche über Suche, Filter und Entfernung finden.
 related: home, posting, a-deal-step-by-step, near-you, trust-badges, beans-and-the-global-community
 help: Angebote und Gesuche aus deiner Nähe. Suchen, nach Kategorie oder Distanz filtern, oder mit + BEITRAG ERSTELLEN inserieren.
-source-hash: 63686394e17ff34a
+source-hash: ae3926cb55c17b74
 ---
 
 ## Der Tab „Markt“
@@ -85,7 +85,7 @@ Die Schaltfläche neben **Deine Vereinbarungen** ändert, wie die Liste aussieht
 - **AUCH BARGELD**, wenn zusätzlich etwas Bargeld den Besitzer wechselt, für Treibstoff oder Material: Bei einem Angebot braucht die Person es zusätzlich, bei einem Gesuch zahlt sie es;
 - **🤝 TREUHAND**, wenn du dazu einen Deal mit verwahrten Bohnen hast, oder **✋ ANGEFRAGT**, wenn du danach gefragt hast oder jemand nach deinem gefragt hat. Nur die beiden Personen im Deal sehen das: Niemand sonst erfährt, wer gehandelt hat;
 - ein Schloss und einen Gruppennamen, wenn nur diese Gruppe den Beitrag sehen kann;
-- wer ihn eingestellt hat, mit Vertrauensabzeichen und Sternen. Ein Mitglied, das noch nicht gehandelt hat, zeigt 🔑 in der Autorenzeile.
+- wer ihn eingestellt hat, mit Vertrauensabzeichen und Sternen (auf einem kleinen Telefon oder bei großer Schrift zeigt die Liste das Abzeichen als Bild und lässt die Sterne weg). Ein Mitglied, das noch nicht gehandelt hat, zeigt 🔑 in der Autorenzeile.
 
 Tippe auf einen Beitrag, um ihn zu öffnen. Es gibt keine eigene Schaltfläche ANSEHEN; ein Tippen irgendwo auf die Karte öffnet ihn.
 

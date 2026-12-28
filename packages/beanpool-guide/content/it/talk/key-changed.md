@@ -3,7 +3,7 @@ slug: key-changed
 title: Quando cambia una chiave o un nome
 summary: Cosa significa la riga grigia su una chiave cambiata, come verificare un codice chiave con la persona e a cosa serve Segna come verificato.
 related: messages, your-12-words, people
-source-hash: 1d4e5fca22d88b3d
+source-hash: 6c3bea26a02b9faa
 ---
 
 ## Cosa significa
@@ -29,7 +29,7 @@ Il tuo telefono non è in grado di distinguere da solo questi due casi. Tu puoi 
 
 - Nella chat, tocca **⋯** in alto, poi **Codice chiave**. Si apre anche toccando la riga grigia.
 - Vedi il suo codice chiave: 20 cifre suddivise in cinque gruppi da quattro.
-- Chiedi alla persona di leggerti **Il mio codice chiave**. Nell'app per telefono si trova in **Impostazioni**, sotto **Protezione dell'account**. Nella web app si trova in **Impostazioni**, sotto **ACCOUNT E IDENTITÀ**.
+- Chiedi alla persona di leggerti **Il mio codice chiave**. Ha una riga tutta sua in **Impostazioni**, sotto **ACCOUNT E IDENTITÀ**, sul telefono e nella web app.
 - Effettua la verifica **di persona o tramite telefonata o videochiamata**, dove hai la certezza che si tratti di lei. Non effettuare la verifica tramite un messaggio su BeanPool: se la chiave è errata, lo è anche chiunque risponda.
 - Se ogni cifra corrisponde, questa chat è davvero con lei. Puoi allora toccare **Segna come verificato**.
 

@@ -3,7 +3,7 @@ slug: posting
 title: Publier Offre ou Demande
 summary: Publiez ce que vous donnerez ou ferez pour les autres, ou ce que vous cherchez.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: 2297dad8baa5be49
+source-hash: db5e29a0d3c74af7
 ---
 
 ## Votre première Offre
@@ -88,7 +88,11 @@ Sur le téléphone, l'application enregistre un brouillon au fil de votre saisie
 
 ## Publier uniquement pour un groupe
 
-Ouvrez **Communs**, puis **Groupes**, puis votre groupe, et touchez **Publier dans** et le nom du groupe. Seul ce groupe la voit. Sur le téléphone, ce formulaire allégé ne comporte pas de localisation, et nécessite au moins une photo comme toute Offre ou Demande. Dans l'application web, il ouvre le formulaire habituel sur la Carte, préconfiguré pour le groupe.
+Si vous faites partie d'un groupe, le formulaire comporte une ligne appelée **Qui le voit**. Elle indique **Tout le monde** jusqu'à ce que vous la changiez. Touchez-la et choisissez l'un de vos groupes : seuls les membres de ce groupe voient l'annonce. Le bouton en bas d'une Offre ou d'une Demande nomme alors le groupe, comme **Publier l'Offre dans Équipe jardin**.
+
+Ou partez du groupe : ouvrez **Communs**, puis **Groupes**, puis votre groupe, et touchez **Publier dans** et le nom du groupe. Le même formulaire s'ouvre avec **Qui le voit** déjà réglé sur ce groupe.
+
+Si vous quittez le groupe avant de publier, ou s'il ferme, la ligne indique **Choisissez**. Rien n'est publié tant que vous n'avez pas choisi qui la voit.
 
 ## Modifier ou supprimer une publication
 

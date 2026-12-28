@@ -3,8 +3,16 @@ slug: whats-new
 title: Novedades
 summary: Los cambios en la aplicación, en palabras sencillas.
 related: home, the-bean, how-it-works, rules, faq, communities
-source-hash: 2ea738c8433a1855
+source-hash: cdce286188a4e890
 ---
+
+## Tu forma de volver a entrar
+
+En el teléfono lo obtienes con una app actualizada. La app web tiene la misma pantalla.
+
+- **Un solo lugar en Ajustes.** **Tu forma de volver a entrar** reúne tus 12 palabras, tu inicio de sesión y cada copia de tu cuenta en una sola pantalla, en lugar de **Protección de la cuenta** y **Ver frase de recuperación**. La línea debajo de su nombre indica qué se conserva ahora. Consulta "Tus 12 palabras".
+- **Un toque para ver tus palabras.** **Mostrar mis 12 palabras** pide el bloqueo de tu teléfono, y eso es todo. No hay ninguna palabra que escribir primero. En la app web se muestran al tocar y nunca están en la página antes de eso.
+- **Mi código de clave** tiene su propia fila en **Ajustes**. Consulta "Si la clave de un contacto cambió".
 
 ## Crédito que te dieron
 
@@ -67,10 +75,10 @@ En el teléfono los obtienes con una app actualizada; en un navegador web, cuand
 
 El depósito de claves de BeanPool todavía no está en funcionamiento. Hasta que lo esté, un inicio de sesión que vinculas en la app del teléfono guarda su copia en el propio servidor de tu comunidad, y la app lo indica. Lo que esta sección dice sobre el depósito de claves llega cuando esté en funcionamiento, y "Recuperar tu cuenta" lo dirá.
 
-- **Se indica donde se hace.** Cuando vinculas Google, Apple o Facebook en la app del teléfono, o te unes con uno de ellos, **Respaldo seguro** y **Protección de la cuenta** ahora indican, en **Un inicio de sesión que vinculas**, dónde se guarda para él una copia bloqueada de tu clave y de tus 12 palabras, y quién puede abrir esa copia, con la respuesta completa en **Quién puede abrirla**. Consulta "Recuperar tu cuenta".
-- **Primero tus 12 palabras.** **Protección de la cuenta** enumera primero **Tus 12 palabras**, luego **Un inicio de sesión que vinculas**.
+- **Se indica donde se hace.** Cuando vinculas Google, Apple o Facebook en la app del teléfono, o te unes con uno de ellos, **Respaldo seguro** y **Tu forma de volver a entrar** ahora indican, en **Un inicio de sesión que vinculas**, dónde se guarda para él una copia bloqueada de tu clave y de tus 12 palabras, y quién puede abrir esa copia, con la respuesta completa en **Quién puede abrirla**. Consulta "Recuperar tu cuenta".
+- **Primero tus 12 palabras.** **Tu forma de volver a entrar** enumera primero **Tus 12 palabras**, luego **Un inicio de sesión que vinculas**.
 - **En un navegador web.** **Respaldo seguro** y Ajustes indican si el servidor de la comunidad guarda una copia de tu cuenta: en la comunidad global sí la guarda, para un inicio de sesión con el que te uniste. La app web nunca usa el depósito de claves de BeanPool.
-- **Desde dónde se puede recuperar tu cuenta.** En **Protección de la cuenta**, una pantalla nueva enumera cada copia de tu cuenta que tu teléfono puede encontrar, en los servidores de tus comunidades y, cuando esté en funcionamiento, en el depósito de claves (con el día en que se hizo cada una), con **Quitar** junto a cada una y **Quitar todo**. Antes de que se vaya la última, pregunta **¿Mostrar primero mis 12 palabras?**. Los Ajustes de la app web enumeran la copia que guarda el servidor de esa comunidad. Consulta "Recuperar tu cuenta".
+- **Desde dónde se puede recuperar tu cuenta.** En **Tu forma de volver a entrar**, una pantalla nueva enumera cada copia de tu cuenta que tu teléfono puede encontrar, en los servidores de tus comunidades y, cuando esté en funcionamiento, en el depósito de claves (con el día en que se hizo cada una), con **Quitar** junto a cada una y **Quitar todo**. Antes de que se vaya la última, pregunta **¿Mostrar primero mis 12 palabras?**. Los Ajustes de la app web enumeran la copia que guarda el servidor de esa comunidad. Consulta "Recuperar tu cuenta".
 - **Tu comunidad elige adónde van las copias.** Sus propietarios pueden guardar las copias de los miembros en el depósito de claves de BeanPool, en el propio servidor de la comunidad o en ningún lugar. El depósito de claves todavía no está en funcionamiento: hasta que lo esté, las copias destinadas a él se quedan en el servidor de la comunidad. La app sigue esa elección cuando vinculas un inicio de sesión, y una tarjeta en **Inicio** te avisa cuando cambia. Una copia que ya tienes sigue siendo tuya. Consulta "Recuperar tu cuenta".
 
 ## La comunidad global, cerca de ti

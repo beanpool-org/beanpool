@@ -2,7 +2,7 @@
  * Every link into the app's screens still lands on one (slice H2: Home took the tabs' first route, `index`, and the
  * Market moved to `market`). A grep over the app's own source, run in CI with the rest of the native suite:
  *
- * - every route the code names (`router.push/replace/navigate('…')`, `pathname: '…'`, `href`, and any literal starting
+ * - every route the code names (`router.push/replace/navigate('…')`, `openTab('…')`, `pathname: '…'`, `href`, and any literal starting
  *   `/(tabs)`) resolves to a file under app/, as expo-router matches them (groups like `(tabs)` may be left out of a
  *   path; `[id]` is any segment);
  * - every link that opens the Market's deals (`tab: 'deals'`) goes to the Market, or to `/`, which Home passes on;
@@ -33,7 +33,7 @@ function sources(): { file: string; text: string }[] {
 function routesIn(text: string): { route: string; line: number }[] {
     const found: { route: string; line: number }[] = [];
     const patterns = [
-        /router\.(?:push|replace|navigate)\(\s*(['`])([^'`]+)\1/g,
+        /(?:router\.(?:push|replace|navigate|dismissTo)|openTab|openPlace|startTabs)\(\s*(['`])([^'`]+)\1/g,
         /pathname:\s*(['`])([^'`]+)\1/g,
         /href[=:]\s*\{?\s*(['`"])(\/[^'`"]*)\1/g,
         /(['`])(\/\(tabs\)[^'`]*)\1/g,
@@ -103,7 +103,7 @@ describe('links that mean the Market go to the Market', () => {
         const chats = fs.readFileSync(path.join(APP, '(tabs)', 'chats.tsx'), 'utf-8');
         expect(chats).toMatch(/onPress=\{\(\) => router\.push\('\/\(tabs\)\/market'\)\}[\s\S]{0,300}Browse Market/);
         const sheet = fs.readFileSync(path.join(ROOT, 'components', 'MyDealsSheet.tsx'), 'utf-8');
-        expect(sheet).toMatch(/router\.push\('\/\(tabs\)\/market'\); \}\}[\s\S]{0,200}\+ Create a Post/);
+        expect(sheet).toMatch(/openTab\('\/\(tabs\)\/market'\); \}\}[\s\S]{0,200}\+ Create a Post/);
         const needs = fs.readFileSync(path.join(ROOT, 'utils', 'needs-you.ts'), 'utf-8');
         expect(needs).toContain("case 'my-deals': return { pathname: '/(tabs)/market', params: { tab: 'deals' } };");
         const icons = fs.readFileSync(path.join(ROOT, 'components', 'NeedsYouIcons.tsx'), 'utf-8');

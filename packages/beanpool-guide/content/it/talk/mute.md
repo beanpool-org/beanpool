@@ -3,19 +3,19 @@ slug: mute
 title: Silenziare chat
 summary: Silenzia una chat — di una persona, di un gruppo o di un'impresa — per 8 ore, una settimana o per sempre.
 related: notifications, blocking, groups, mentions, messages
-source-hash: 8eda79d5819242e8
+source-hash: 29830ffaaa5f75a0
 ---
 
 ## Silenziare una chat
 
 In qualsiasi chat con una persona o un gruppo, nella chat di un evento, e nella chat di un'impresa se sei uno dei suoi custodi:
 
-- Tocca **⋮** in alto a destra (**⋯** in una chat con una sola persona), poi **Silenzia notifiche**.
+- Tocca **⋮** in alto a destra (sul telefono, **⋯** in una chat con una sola persona), poi **Silenzia notifiche**.
 - Scegli **Per 8 ore**, **Per una settimana** o **Sempre**.
 
 Per annullare, tocca lo stesso pulsante, poi **Riattiva notifiche**.
 
-Silenziare una chat individuale o la chat di un evento è per ora possibile solo sul telefono; le chat di gruppo si possono silenziare in entrambe le app.
+La chat di un'impresa si può silenziare, per ora, solo sul telefono. Nell'app web, la chat di un evento si può silenziare dopo che qualcuno vi ha scritto.
 
 ## Cosa fa la disattivazione dell'audio
 

@@ -4,7 +4,7 @@ title: Messages
 summary: Lancer une discussion, envoyer des photos, répondre, réagir, modifier, supprimer, mettre en sourdine et ce qui reste privé.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Vos discussions. Un échange individuel est chiffré de bout en bout. Touchez un échange pour l'ouvrir ou démarrez-en un depuis une annonce ou vos amis.
-source-hash: 30521e9533523f53
+source-hash: 97586b83d083d97e
 ---
 
 ## Vos discussions
@@ -84,7 +84,7 @@ La suppression retire également le texte du serveur de votre communauté, de so
 
 ## Mettre en sourdine une discussion
 
-Touchez **⋯** en haut à droite (**⋮** dans la discussion d'un groupe), puis **Mettre en sourdine** : **Pendant 8 heures**, **Pendant une semaine** ou **Toujours**. Touchez le même bouton et **Réactiver les notifications** pour annuler. Les discussions de groupe peuvent être mises en sourdine dans les deux applications ; les discussions individuelles, sur le téléphone seulement pour l'instant. Voir « Mettre en sourdine ».
+Touchez **⋮** en haut à droite (sur le téléphone, **⋯** dans une discussion avec une seule personne), puis **Mettre en sourdine** : **Pendant 8 heures**, **Pendant une semaine** ou **Toujours**. Touchez le même bouton et **Réactiver les notifications** pour annuler. Les deux applications proposent cette option. Voir « Mettre en sourdine ».
 
 ## Ce qui reste privé
 
@@ -112,7 +112,7 @@ Touchez **⋯** en haut à droite (**⋮** dans la discussion d'un groupe), puis
 
 ## Bloquer quelqu'un depuis une discussion
 
-Touchez son nom en haut de la discussion pour ouvrir son profil (la page de l'entreprise s'il s'agit d'une entreprise), sur le téléphone comme sur le web. Sur le profil d'une personne, **Bloquer** est sous **⋯** (une ancienne application mobile affiche **Bloquer** sur la page). Confirmez ensuite avec **Bloquer**. Une ancienne application mobile dit **Bloquer l'utilisateur**. Dans l'application web, vous pouvez aussi toucher **Bloquer** en haut de la discussion. Voir « Bloquer quelqu'un ».
+Touchez son nom en haut de la discussion pour ouvrir son profil (la page de l'entreprise s'il s'agit d'une entreprise), sur le téléphone comme sur le web. Sur le profil d'une personne, **Bloquer** est sous **⋯** (une ancienne application mobile affiche **Bloquer** sur la page). Confirmez ensuite avec **Bloquer**. Une ancienne application mobile dit **Bloquer l'utilisateur**. Dans l'application web, vous pouvez aussi toucher **⋮** en haut à droite de la discussion, puis **Bloquer**. Voir « Bloquer quelqu'un ».
 
 ## Demandes de message
 

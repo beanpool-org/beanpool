@@ -3,26 +3,26 @@ slug: leaving-or-deleting
 title: Lasciare o eliminare l'account
 summary: Disconnettiti da questo telefono o elimina definitivamente il tuo account, e cosa succede ai tuoi fagioli.
 related: recovery, communities, holiday-mode, your-12-words
-source-hash: 0b1f70ae4317fe59
+source-hash: ee61cee7492a8559
 ---
 
 ## Due scelte
 
-Apri **Impostazioni**. In fondo, sotto **Leaving**, puoi:
+Apri **Impostazioni**. In fondo, sotto **Uscita**, puoi:
 
-- **Sign out of this phone** (nell'app web, **Sign out of this browser**): il tuo account viene tolto da questo telefono e resta nella tua comunità. Puoi rientrare con le tue 12 parole o con un account di accesso collegato.
+- **Esci da questo telefono** (nell'app web, **Esci da questo browser**): il tuo account viene tolto da questo telefono e resta nella tua comunità. Puoi rientrare con le tue 12 parole o con un account di accesso collegato.
 - **Delete my account:** elimina definitivamente il tuo account in questa comunità. Il telefono conserva la tua chiave per le altre comunità.
 
 Ti assenti per un po'? La Modalità vacanza potrebbe fare al caso tuo. Vedi "Assenza".
 
 ## Uscire
 
-Tocca **Sign out of this phone**. L'app controlla prima che tu abbia una via per rientrare nel tuo account: le tue 12 parole conservate, o un account di accesso collegato. Non ti impedisce mai di uscire.
+Tocca **Esci da questo telefono**. L'app controlla prima che tu abbia una via per rientrare nel tuo account: le tue 12 parole conservate, o un account di accesso collegato. Non ti impedisce mai di uscire.
 
-- **Hai una via per rientrare.** L'app dice come rientrare. Tocca **Sign out**.
-- **Non hai detto di aver conservato le 12 parole, e nessun account di accesso è collegato.** L'app dice **Keep your 12 words first**. Tocca **Mostra le mie 12 parole** e trascrivile, oppure tocca **Ho ancora le mie 12 parole** se le hai.
-- **Questo telefono non ha una copia delle tue 12 parole, e nessun account di accesso è collegato.** L'app dice **Keep a way back in first**. Tocca **Collega un account di accesso**, dove la tua comunità lo accetta, oppure tocca **Ho ancora le mie 12 parole** se le hai su carta.
-- **Per uscire senza una via per rientrare,** tocca **Sign out without them** (o **Esci comunque**), poi **Esci comunque**. Non potrai rientrare da solo. Dovresti chiedere agli amministratori della tua comunità, e potrebbero non riuscire ad aiutarti.
+- **Hai una via per rientrare.** L'app dice come rientrare. Tocca **Esci**.
+- **Non hai detto di aver conservato le 12 parole, e nessun account di accesso è collegato.** L'app dice **Conserva prima le tue 12 parole**. Tocca **Mostra le mie 12 parole** e trascrivile, oppure tocca **Ho ancora le mie 12 parole** se le hai.
+- **Questo telefono non ha una copia delle tue 12 parole, e nessun account di accesso è collegato.** L'app dice **Prepara prima una via per rientrare**. Tocca **Collega un account di accesso**, dove la tua comunità lo accetta, oppure tocca **Ho ancora le mie 12 parole** se le hai su carta.
+- **Per uscire senza una via per rientrare,** tocca **Esci senza di esse** (o **Esci comunque**), poi **Esci comunque**. Non potrai rientrare da solo. Dovresti chiedere agli amministratori della tua comunità, e potrebbero non riuscire ad aiutarti.
 
 Se l'app non riesce a raggiungere la tua comunità, non può controllare, e lo dice. Allora ti chiede di conservare prima una via per rientrare, anche se ne hai una.
 
@@ -32,14 +32,14 @@ Il tuo account e ogni comunità che hai salvato vengono rimossi da questo telefo
 
 ## Eliminare il tuo account
 
-- Tocca **Delete my account**. Una sola schermata dice cosa sparisce e cosa resta su questo telefono.
+- Tocca **Elimina il mio account**. Una sola schermata dice cosa sparisce e cosa resta su questo telefono.
 - L'app controlla prima le altre comunità su questo telefono. Attendi la risposta.
 - Scrivi il tuo nome, come lo mostra la schermata, oppure scrivi **DELETE**.
-- Tocca **Delete my account**, poi supera il controllo della schermata di blocco del telefono. Dopo non viene chiesto altro.
+- Tocca **Elimina il mio account**, poi supera il controllo della schermata di blocco del telefono. Dopo non viene chiesto altro.
 
-L'app web ha la stessa schermata. Non ha una schermata di blocco da controllare, quindi elimina quando tocchi **Delete my account**.
+L'app web ha la stessa schermata. Non ha una schermata di blocco da controllare, quindi elimina quando tocchi **Elimina il mio account**.
 
-La schermata ha anche due vie d'uscita più leggere: **Sign out instead** e **Modalità vacanza**.
+La schermata ha anche due vie d'uscita più leggere: **Esci invece** e **Modalità vacanza**.
 
 Questa operazione non può essere annullata, nemmeno con le tue 12 parole.
 
@@ -82,12 +82,12 @@ Il server della tua comunità elimina subito tutto quanto sopra indicato, tranne
 - Una comunità non raggiungibile dall'app conta come una comunità in cui sei ancora presente, così una connessione debole non cancellerà mai la tua chiave.
 - **Se questa è l'ultima comunità su questo telefono di cui sei membro,** anche la chiave e le 12 parole vengono rimosse dal telefono, esattamente come quando ti disconnetti. Trascrivi prima le 12 parole: ti permetteranno di rientrare in qualsiasi comunità non elencata su questo telefono.
 - **Se la cassaforte delle chiavi di BeanPool conserva una copia della tua chiave,** derivata da un account di accesso collegato, l'app la rimuove per prima cosa, mentre la tua chiave è ancora sul telefono. Solo la tua chiave può rimuoverla, quindi in seguito nessuno potrebbe farlo. La cassaforte la elimina subito, e dai suoi backup entro 30 giorni.
-- Se la cassaforte non lo conferma, l'app lo segnala e la tua chiave rimane per ora sul telefono. Tocca **Riprova** o **Elimina comunque**: la chiave lascia il telefono e la copia nella cassaforte rimane, vincolata al tuo account di accesso. Per rimuoverla in seguito, dovrai riavere la tua chiave, con le 12 parole o quell'account di accesso, e una comunità in cui sei presente: in **Protezione dell'account**, apri **Dove si può ripristinare il tuo account** e tocca **Rimuovi** accanto alla copia.
-- Per rimuovere completamente BeanPool dal telefono, usa **Sign out of this phone**.
+- Se la cassaforte non lo conferma, l'app lo segnala e la tua chiave rimane per ora sul telefono. Tocca **Riprova** o **Elimina comunque**: la chiave lascia il telefono e la copia nella cassaforte rimane, vincolata al tuo account di accesso. Per rimuoverla in seguito, dovrai riavere la tua chiave, con le 12 parole o quell'account di accesso, e una comunità in cui sei presente: in **Impostazioni**, **Come rientrare**, apri **Dove si può ripristinare il tuo account** e tocca **Rimuovi** accanto alla copia.
+- Per rimuovere completamente BeanPool dal telefono, usa **Esci da questo telefono**.
 - Se la comunità rifiuta l'eliminazione, o non risponde entro 20 secondi, sul telefono non cambia nulla. L'app lo segnala e puoi riprovare.
-- Se non arriva una risposta chiara, l'app non può sapere se il tuo account lì è stato eliminato, e dice **No clear answer**. Riprova: se era stato eliminato, questo completa l'operazione sul telefono.
+- Se non arriva una risposta chiara, l'app non può sapere se il tuo account lì è stato eliminato, e dice **Nessuna risposta chiara**. Riprova: se era stato eliminato, questo completa l'operazione sul telefono.
 
-La web app conserva la chiave nel browser per l'indirizzo web di ciascuna comunità, e l'eliminazione la rimuove solo per quell'indirizzo. L'app per telefono e gli indirizzi web di altre comunità conservano la propria copia. Se hai impostato la web app su un'altra comunità sotto **Avanzate / Sottosistema**, e la comunità a cui appartiene quell'indirizzo web ti include ancora, la chiave rimane e la web app torna a quella comunità. Se l'app per telefono ha messo una copia della tua chiave nella cassaforte delle chiavi di BeanPool, l'eliminazione nella web app non la rimuove: rimuovila prima nell'app per telefono: in **Protezione dell'account**, apri **Dove si può ripristinare il tuo account** e tocca **Rimuovi** accanto alla copia.
+La web app conserva la chiave nel browser per l'indirizzo web di ciascuna comunità, e l'eliminazione la rimuove solo per quell'indirizzo. L'app per telefono e gli indirizzi web di altre comunità conservano la propria copia. Se hai impostato la web app su un'altra comunità sotto **Avanzate / Sottosistema**, e la comunità a cui appartiene quell'indirizzo web ti include ancora, la chiave rimane e la web app torna a quella comunità. Se l'app per telefono ha messo una copia della tua chiave nella cassaforte delle chiavi di BeanPool, l'eliminazione nella web app non la rimuove: rimuovila prima nell'app per telefono: in **Impostazioni**, **Come rientrare**, apri **Dove si può ripristinare il tuo account** e tocca **Rimuovi** accanto alla copia.
 
 ### Se una comunità non ti riconosce
 
@@ -96,7 +96,7 @@ Quando la comunità impostata sul telefono non ti include come membro, l'app int
 - **Non sei ancora membro qui**, nella comunità globale, a cui chiunque può unirsi. Il tuo account è a posto: tocca **Unisciti con questo account** per unirti con la chiave e le 12 parole che già possiedi, oppure passa a una delle tue comunità. Per provare una comunità diversa, tocca **Non è questa la comunità? Inserisci un altro indirizzo**.
 - **Questa comunità non ti riconosce**, in una comunità a cui ci si unisce su invito. Di solito l'indirizzo è errato, o non ti sei ancora unito. Passa a una delle tue comunità, inserisci un altro indirizzo e tocca **Riconnetti**, oppure tocca **Incolla un invito** e **Unisciti con questo invito** se ne possiedi uno. Viene proposta anche la comunità globale, con una riga che indica se puoi unirti subito.
 - In una comunità in anteprima privata compare la frase specifica: **Questa comunità è in anteprima privata. Chiedi un invito al suo proprietario.**, con un campo per inserire l'invito del proprietario o di un amministratore.
-- **Il tuo account in** (nome della comunità) **è stato chiuso**, se lo hai eliminato lì o se la comunità lo ha rimosso. Le tue altre comunità non ne risentono: passa a una di esse oppure, dove l'app lo consente, unisciti alla comunità globale. Se la comunità ti ha rimosso, conserva ancora il tuo profilo: tocca **Elimina il mio account da** (il suo nome) per cancellarlo. Questo apre **Impostazioni** su **Delete my account**, secondo i passaggi sopra indicati. Le Impostazioni sono l'unico punto che l'app apre ancora per questa comunità; qualsiasi altra schermata ti riporta a questa pagina.
+- **Il tuo account in** (nome della comunità) **è stato chiuso**, se lo hai eliminato lì o se la comunità lo ha rimosso. Le tue altre comunità non ne risentono: passa a una di esse oppure, dove l'app lo consente, unisciti alla comunità globale. Se la comunità ti ha rimosso, conserva ancora il tuo profilo: tocca **Elimina il mio account da** (il suo nome) per cancellarlo. Questo apre **Impostazioni** su **Elimina il mio account**, secondo i passaggi sopra indicati. Le Impostazioni sono l'unico punto che l'app apre ancora per questa comunità; qualsiasi altra schermata ti riporta a questa pagina.
 
 **Riconnetti**, e la selezione di una delle tue comunità, interrogano prima quella comunità. Il telefono si sposta solo se ti riconosce come membro (o se hai scelto di visitarla come ospite). In caso contrario non cambia nulla: il telefono rimane sulla comunità attuale, il tuo elenco di comunità resta invariato e l'app mostra la pagina di quella comunità, spiegando che il telefono è rimasto dov'era e nulla è stato modificato.
 
@@ -104,7 +104,7 @@ Se un'altra comunità su questo telefono ti include ancora, o non può essere ra
 
 ### Se la tua comunità ti ha rimosso
 
-Quando una comunità rimuove un membro, conserva il suo profilo affinché una votazione possa riammetterlo. Puoi comunque eliminare il tuo account. Nell'app per telefono, la pagina che segnala che il tuo account lì è stato chiuso include **Elimina il mio account da** (nome della comunità), che apre **Delete my account** in **Impostazioni**: i passaggi sopra descritti. A quel punto:
+Quando una comunità rimuove un membro, conserva il suo profilo affinché una votazione possa riammetterlo. Puoi comunque eliminare il tuo account. Nell'app per telefono, la pagina che segnala che il tuo account lì è stato chiuso include **Elimina il mio account da** (nome della comunità), che apre **Elimina il mio account** in **Impostazioni**: i passaggi sopra descritti. A quel punto:
 
 - Il tuo nome, la foto, la biografia, i dettagli di contatto, gli amici e le copie di recupero tramite accesso vengono cancellati, così come i testi, le foto e i luoghi dei tuoi annunci, a eccezione dei sondaggi.
 - Ogni messaggio che hai scritto riporterà **Questo messaggio è stato eliminato**, e le foto che hai inviato verranno eliminate.

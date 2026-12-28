@@ -3,8 +3,16 @@ slug: whats-new
 title: Mambo mapya
 summary: Kilichobadilika katika programu, kwa maneno rahisi.
 related: home, the-bean, how-it-works, rules, faq, communities
-source-hash: 2ea738c8433a1855
+source-hash: cdce286188a4e890
 ---
+
+## Njia yako ya kurudi
+
+Kwenye simu unapata hili ukiwa na programu iliyosasishwa. Programu ya wavuti ina skrini ileile.
+
+- **Sehemu moja katika Mipangilio.** **Njia yako ya kurudi** ina maneno yako 12, njia yako ya kuingia na kila nakala ya akaunti yako kwenye skrini moja, mahali pa **Ulinzi wa Akaunti** na **Tazama Maneno ya Urejeshaji**. Mstari chini ya jina lake unasema kilichohifadhiwa sasa. Tazama "Maneno yako 12".
+- **Mguso mmoja kuona maneno yako.** **Onyesha maneno yangu 12** inaomba kufuli ya simu yako, na ni hivyo tu. Hakuna neno la kuandika kwanza. Kwenye programu ya wavuti yanaonekana unapogusa, na hayapo kamwe kwenye ukurasa kabla ya hapo.
+- **Msimbo wa ufunguo wangu** una safu yake yenyewe katika **Mipangilio**. Tazama "Soga ikisema ufunguo wa jina umebadilika".
 
 ## Mkopo uliopewa na mtu
 
@@ -67,10 +75,10 @@ Kwenye simu unapata haya ukiwa na programu iliyosasishwa; kwenye kivinjari cha w
 
 Hifadhi ya funguo ya BeanPool bado haifanyi kazi. Hadi itakapoanza, njia ya kuingia unayounganisha kwenye programu ya simu huweka nakala yake kwenye seva ya jumuiya yako yenyewe, na programu husema hivyo. Kile sehemu hii inachosema kuhusu hifadhi ya funguo kinakuja itakapoanza kufanya kazi, na "Kurejesha akaunti yako" itasema hivyo.
 
-- **Inaelezwa pale inapoundwa.** Unapounganisha Google, Apple au Facebook kwenye programu ya simu, au kujiunga kwa mojawapo, **Hifadhi salama** na **Ulinzi wa Akaunti** sasa husema, chini ya **Njia ya kuingia unayounganisha**, mahali ambapo nakala iliyofungwa ya ufunguo wako na maneno 12 huhifadhiwa kwa ajili yake, na nani anayeweza kuifungua nakala hiyo, jibu lote likiwa chini ya **Nani anaweza kuifungua**. Tazama "Kurejesha akaunti yako".
-- **Maneno yako 12 kwanza.** **Ulinzi wa Akaunti** huorodhesha **Maneno yako 12** kwanza, kisha **Njia ya kuingia unayounganisha**.
+- **Inaelezwa pale inapoundwa.** Unapounganisha Google, Apple au Facebook kwenye programu ya simu, au kujiunga kwa mojawapo, **Hifadhi salama** na **Njia yako ya kurudi** sasa husema, chini ya **Njia ya kuingia unayounganisha**, mahali ambapo nakala iliyofungwa ya ufunguo wako na maneno 12 huhifadhiwa kwa ajili yake, na nani anayeweza kuifungua nakala hiyo, jibu lote likiwa chini ya **Nani anaweza kuifungua**. Tazama "Kurejesha akaunti yako".
+- **Maneno yako 12 kwanza.** **Njia yako ya kurudi** huorodhesha **Maneno yako 12** kwanza, kisha **Njia ya kuingia unayounganisha**.
 - **Kwenye kivinjari cha wavuti.** **Hifadhi salama** na Mipangilio husema iwapo seva ya jumuiya huweka nakala ya akaunti yako: kwenye jumuiya ya kimataifa huweka, kwa njia ya kuingia uliyojiunga nayo. Programu ya wavuti haitumii kamwe hifadhi ya funguo ya BeanPool.
-- **Mahali akaunti yako inaweza kurejeshwa kutoka.** Katika **Ulinzi wa Akaunti**, skrini mpya huorodhesha kila nakala ya akaunti yako ambayo simu yako inaweza kupata, kwenye seva za jumuiya zako na, itakapoanza kufanya kazi, kwenye hifadhi ya funguo (pamoja na siku kila moja ilipoundwa), na **Ondoa** kando ya kila moja na **Ondoa vyote**. Kabla ya ile ya mwisho kuondoka, inauliza **Onyesha maneno yangu 12 kwanza?**. Mipangilio ya programu ya wavuti huorodhesha nakala ambayo seva ya jumuiya hiyo huweka. Tazama "Kurejesha akaunti yako".
+- **Mahali akaunti yako inaweza kurejeshwa kutoka.** Katika **Njia yako ya kurudi**, skrini mpya huorodhesha kila nakala ya akaunti yako ambayo simu yako inaweza kupata, kwenye seva za jumuiya zako na, itakapoanza kufanya kazi, kwenye hifadhi ya funguo (pamoja na siku kila moja ilipoundwa), na **Ondoa** kando ya kila moja na **Ondoa vyote**. Kabla ya ile ya mwisho kuondoka, inauliza **Onyesha maneno yangu 12 kwanza?**. Mipangilio ya programu ya wavuti huorodhesha nakala ambayo seva ya jumuiya hiyo huweka. Tazama "Kurejesha akaunti yako".
 - **Jumuiya yako huchagua nakala zinakokwenda.** Wamiliki wake wanaweza kuweka nakala za wanachama kwenye hifadhi ya funguo ya BeanPool, kwenye seva ya jumuiya yenyewe, au kutoziweka popote. Hifadhi ya funguo bado haifanyi kazi: hadi itakapoanza, nakala zilizokusudiwa kwake hubaki kwenye seva ya jumuiya. Programu hufuata chaguo hilo unapounganisha njia ya kuingia, na kadi kwenye **Nyumbani** hukujulisha linapobadilika. Nakala uliyo nayo tayari inabaki kuwa yako. Tazama "Kurejesha akaunti yako".
 
 ## Jumuiya ya kimataifa, karibu nawe

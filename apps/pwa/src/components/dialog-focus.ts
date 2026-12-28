@@ -11,7 +11,21 @@
  */
 import { useEffect, useRef, type RefObject } from 'react';
 
-const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+/** Drawn at this width. `md:hidden` takes a control off the screen, and the browser gives such a control no focus. */
+function drawn(el: Element): boolean {
+    for (let at: Element | null = el; at; at = at.parentElement) if (getComputedStyle(at).display === 'none') return false;
+    return getComputedStyle(el).visibility !== 'hidden';
+}
+
+/**
+ * Every control Tab stops at inside a dialog, in order: the one rule for every focus trap in the app (dialog-focus.test.tsx
+ * holds each to it). One that is disabled or not drawn is never the first or the last: focus() does nothing on it, and the
+ * keys would leave the dialog for the page behind or stay stuck at its end (review of #3552).
+ */
+export function tabStops(box: Element): HTMLElement[] {
+    return Array.from(box.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]'))
+        .filter((el) => !el.matches(':disabled') && el.tabIndex >= 0 && drawn(el));
+}
 
 export interface DialogFocusOptions {
     keepFocus?: RefObject<boolean>;
@@ -49,7 +63,7 @@ export function useDialogFocus(dialog: RefObject<HTMLDivElement | null>, onClose
                 return;
             }
             if (e.key !== 'Tab') return;
-            const items = Array.from(box.querySelectorAll<HTMLElement>(FOCUSABLE));
+            const items = tabStops(box);
             if (!items.length) return;
             const first = items[0];
             const last = items[items.length - 1];

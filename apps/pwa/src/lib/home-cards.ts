@@ -23,7 +23,7 @@ import { copyFromLine, dealChatLine, eventCopyOf, freePriceWords, formatHundredt
 import { readSearchSettings, readSkySettings, skyPlaceFor, skyToday, type SkyToday } from '@beanpool/core';
 import { readTourRecord, tourEnded } from '@beanpool/core';
 import { forumPublicOn } from '@beanpool/core';
-import { starredFirst as interestsStarredFirst } from '@beanpool/core';
+import { askedStillShown, starredFirst as interestsStarredFirst } from '@beanpool/core';
 import { learnHomeLines, type HomeLearnCard } from '@beanpool/core';
 import { FIRST_STEPS_WORDS, firstStepsLeft, firstStepsOver, wayBackKept, wayBackKind, welcomeShape, type WayBackState } from '@beanpool/core';
 import { FIND_COMMUNITY_WORDS, communitiesNear, communityPromiseLines, findCommunityState, isNearKm, knownCommunityCount, notAnsweringLately, t, type FindCommunityState } from '@beanpool/core';
@@ -190,6 +190,8 @@ export interface HomeMarketItem {
  */
 export interface HomeNeedItem {
     id: string; title: string; category: string; price_c?: number; priceType?: string; createdAt: string; photoUrl: string | null; photoFocus?: PhotoFocus | null;
+    /** Who asked. */
+    by?: string;
     /** Its tag ids as stored, as on a Market row: only on a tagged row. */
     tags?: string[];
 }
@@ -454,7 +456,7 @@ export function shownFrame(answer: HomeAnswer, layout: HomeLayoutV2 | null, opts
                 return true;
             // Real open Needs only: drawn while the node sent a row, never an empty box (cold-start N2).
             case 'asked':
-                return Array.isArray(answer.cards.asked?.items) && answer.cards.asked!.items.length > 0;
+                return askedRows(answer.cards.asked?.items, now).length > 0;
             // Learn something local (slice K7): while it has a row this app can draw (core learnHomeLines); a member with
             // nothing to show gets no card, and an arriving card is drawn by the same rule.
             case 'learn':
@@ -703,16 +705,24 @@ export function askedUnit(priceType: string | null | undefined): string {
 }
 
 /**
- * The second line of an "Asked near you" row ("20 Beans · 2h ago", "20 Beans /hr · 2h ago", "Free · 3d ago"): what the Need pays,
+ * The second line of an "Asked near you" row ("Vic · 20 Beans · 2h ago", "20 Beans /hr · 2h ago", "Free · 3d ago"): what the Need pays,
  * with its unit when it is priced by the hour, day, week or month (the Need it opens says the same), where Beans show, then how
  * long ago it was asked. A Need that asks nothing says Free, with no unit; a node that sent no figure, or one without Beans, says
  * no price. Never a price the node did not send. `priceWords`: the page's own wording of an amount of Beans.
  */
-export function askedFacts(p: Pick<HomeNeedItem, 'price_c' | 'priceType' | 'createdAt'>, beansOn: boolean, priceWords: (price_c: number) => string): string {
+export function askedFacts(p: Pick<HomeNeedItem, 'by' | 'price_c' | 'priceType' | 'createdAt'>, beansOn: boolean, priceWords: (price_c: number) => string): string {
     const price = beansOn && typeof p.price_c === 'number' && Number.isSafeInteger(p.price_c)
         ? (freePriceWords(p.price_c, 'need') ?? [priceWords(p.price_c), askedUnit(p.priceType)].filter(Boolean).join(' '))
         : null;
-    return [price, formatRelativeTime(p.createdAt)].filter(Boolean).join(' · ');
+    return [p.by, price, formatRelativeTime(p.createdAt)].filter(Boolean).join(' · ');
+}
+
+/**
+ * The Needs "Asked near you" lists: those asked in the last 30 days (core askedStillShown, the node's rule too), so a kept
+ * answer read again later drops what has grown old since. With none left the card is not drawn.
+ */
+export function askedRows(items: readonly HomeNeedItem[] | undefined, now: number): HomeNeedItem[] {
+    return Array.isArray(items) ? items.filter(i => askedStillShown(i.createdAt, now)) : [];
 }
 
 // ── interests ─────────────────────────────────────────────────────────────────────────────────────────────────────────

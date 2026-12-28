@@ -4,7 +4,7 @@ title: Gruplar
 summary: Gruplarınız ve sohbetleri, grup içinde konuşma, grup kurma, insanları davet etme, davetle katılma ve grubun kendi oylamaları.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Gruplarınız ve sohbetleri. Bir grup başlatın, insanları davet edin veya birlikte konuşup oylamak için açın.
-source-hash: 7ca23cbb2b8388ba
+source-hash: 4e7f3ce580dbc60c
 ---
 
 ## Bir grubun ne olduğu
@@ -49,7 +49,7 @@ Fasulye mi söz konusu? Bunun yerine bir proje veya girişim başlatın: **Ortak
 - **Kişileri davet et**'e dokunun, istediğiniz kişileri işaretleyin ve alttaki düğmeye dokunun (örneğin **2 kişiyi davet et**). Aynı ada sahip kişileri ayırt edebilmeniz için her kişinin adının altında kısa bir anahtar öneki görünür.
 - Veya geçmek için **Şimdi değil**'e dokunun.
 
-Daha sonra bir koordinatör, sohbetin **⋮** menüsünden **Kişileri davet et** seçeneğini kullanarak insanları davet edebilir. Web uygulamasında bir koordinatör grubu açar ve **Kişileri davet et**'e dokunur, kişileri işaretler ve aynı şekilde alttaki düğmeye dokunur. Davet ettiğiniz her kişiye haber verilir: telefonunda "Bir gruba katılmaya davet edildin." bildirimi ve Ana Sayfa'sında **Sana ihtiyacı var** içinde bir satır (telefonda ve web uygulamasında üstte bir simge de). Başka hiç kimse bildirim almaz, grubun diğer üyeleri bile. Ayrıca grubu **Ortak** içinde, **Gruplar** altında **DAVET EDİLDİ** olarak işaretlenmiş şekilde görürler (telefonda **Ortak** sekmesi olmayan bir toplulukta, **Sohbet** içinde **Grup bul** altında). Katıldıklarında sohbet bunu belirtir.
+Daha sonra bir koordinatör, sohbetin **⋮** menüsünden **Kişileri davet et** seçeneğini kullanarak insanları davet edebilir. Web uygulamasında da orada ve grubun kendi sayfasındadır: bir koordinatör kişileri işaretler ve aynı şekilde alttaki düğmeye dokunur. Davet ettiğiniz her kişiye haber verilir: telefonunda "Bir gruba katılmaya davet edildin." bildirimi ve Ana Sayfa'sında **Sana ihtiyacı var** içinde bir satır (telefonda ve web uygulamasında üstte bir simge de). Başka hiç kimse bildirim almaz, grubun diğer üyeleri bile. Ayrıca grubu **Ortak** içinde, **Gruplar** altında **DAVET EDİLDİ** olarak işaretlenmiş şekilde görürler (telefonda **Ortak** sekmesi olmayan bir toplulukta, **Sohbet** içinde **Grup bul** altında). Katıldıklarında sohbet bunu belirtir.
 
 Bir daveti geri alıp aynı kişiyi tekrar davet ederseniz, o kişi bir saat içinde ikinci bir bildirim almaz. Sizi engellemiş biri daveti yine alır, ancak bildirim almaz.
 
@@ -69,7 +69,7 @@ Bir grubun sohbeti uçtan uca şifrelidir: topluluğunuzun sunucusunu işleten k
 - Bir üye tarafından yazıldığı doğrulanamayan bir mesaj **Doğrulanmamış** olarak, kimseye ait olmadan **Bu mesaj doğrulanamadı.** ifadesiyle görünür. Anahtarı henüz telefonunuza ulaşmamış bir mesajda **Bu mesajın anahtarı bekleniyor.** yazar.
 - Topluluğunuzun sunucusu eskiyse ve grup sohbetlerini henüz kilitleyemiyorsa, sohbet sunucunun bunu okuyabileceğini ve sunucu güncellendiğinde kilitleneceğini söyler. Güncellendiğinde, grubun sunucunun okuyabildiği önceki mesajları kaldırılır ve sohbette bir satır bunu belirtir. Önceki her mesajda **Bu sohbet kilitlendiğinde önceki bir mesaj kaldırıldı** yazar ve art arda gelen birkaç mesaj tek bir satır olarak gösterilir, örneğin **Bu sohbet kilitlendiğinde önceki 11 mesaj kaldırıldı**.
 
-Web uygulamasında grup sohbetleriniz 👥 ile işaretlenmiş olarak **Sohbet** bölümündedir. Telefonda olduğu gibi uçtan uca şifreli olarak orada okuyabilir ve yazabilirsiniz: yanıtlayabilir, tepki verebilir, 15 dakika boyunca düzenleyebilir, silebilir, kaldırabilir, bildirimleri sessize alabilir, sohbette arama yapabilir ve başkasının mesajını bildirebilirsiniz (altındaki **Bildir** ile). Grubu açmak için sohbetinin üst kısmındaki grup adına dokunun; bir koordinatör oradan insanları davet edebilir. Bir girişimin sohbeti şifrelenmez: bkz. "Mesajlar".
+Web uygulamasında grup sohbetleriniz 👥 ile işaretlenmiş olarak **Sohbet** bölümündedir. Telefonda olduğu gibi uçtan uca şifreli olarak orada okuyabilir ve yazabilirsiniz: yanıtlayabilir, tepki verebilir, 15 dakika boyunca düzenleyebilir, silebilir, kaldırabilir, bildirimleri sessize alabilir, sohbette arama yapabilir ve başkasının mesajını bildirebilirsiniz (altındaki **Bildir** ile). Grubu açmak için sohbetinin üst kısmındaki grup adına dokunun. Sohbetin **⋮** menüsünde **Grup bilgisi**, **Kişileri davet et** (koordinatörler), **Bildirimleri sessize al** ve **Bu sohbette ara** bulunur. Bir girişimin sohbeti şifrelenmez: bkz. "Mesajlar".
 
 ## Grup sohbetinde konuşma
 
@@ -144,7 +144,7 @@ Web uygulamasında Ana Sayfa'daki **Sana ihtiyacı var** içindeki satıra veya 
 
 ## Bir gruba ilan paylaşma
 
-Web'de grubu **Ortak** içinde, **Gruplar** altında açın ve **Şuraya ilan ver:** ve adına dokunun. Telefon uygulaması henüz içinde olduğunuz bir gruba ilan paylaşamaz. İlanı yalnızca grubun üyeleri görür. Pazar'da bir kilit ve grup adıyla görünür.
+Grubu **Ortak** içinde, **Gruplar** altında açın ve **Şuraya ilan ver:** ve adına dokunun. Ya da herhangi bir ilan başlatın ve **Kimler görür** altında grubu seçin. İlanı yalnızca grubun üyeleri görür. Pazar'da bir kilit ve grup adıyla görünür.
 
 ## Koordinatörler ve baş koordinatör
 

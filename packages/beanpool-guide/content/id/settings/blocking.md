@@ -4,14 +4,14 @@ title: Memblokir seseorang
 summary: Sembunyikan kiriman dan pesan seseorang darimu, dan batalkan pemblokiran nanti jika diinginkan.
 related: reporting, messages, privacy, getting-help
 help: Orang yang telah kamu blokir. Kiriman dan pesan mereka disembunyikan; buka blokir di sini.
-source-hash: 4ba520b93dec17a1
+source-hash: d9e4e1b7f4df3eb0
 ---
 
 ## Memblokir
 
 - Di profil mereka: ketuk **⋯** (**Opsi lainnya**), lalu **Blokir** dan nama mereka. Di aplikasi ponsel versi lama, ketuk **Blokir**, atau **Blokir** dan nama mereka di bagian bawah.
 - Di salah satu postingan atau acara mereka: ketuk **Blokir** dan nama mereka di bagian bawah. Aplikasi ponsel versi lama memiliki **Blokir Pengguna** pada postingan, dan tidak ada blokir pada acara.
-- Dari obrolan: ketuk nama mereka di bagian atas untuk membuka profil mereka (halaman usaha untuk sebuah usaha), di ponsel maupun di web, lalu blokir mereka di sana. Di aplikasi web, obrolan dengan satu orang juga memiliki **Blokir** di bagian atas.
+- Dari obrolan: ketuk nama mereka di bagian atas untuk membuka profil mereka (halaman usaha untuk sebuah usaha), di ponsel maupun di web, lalu blokir mereka di sana. Di aplikasi web, obrolan dengan satu orang juga memiliki **Blokir** di menu **⋮** miliknya.
 
 Sebuah kotak memintamu mengonfirmasi: ketuk **Blokir**. Kotak itu punya centang, **Laporkan juga … ke moderator**, yang mati sampai kamu mengetuknya. Jika centang aktif, pilih alasan, dan tombolnya bertuliskan **Blokir dan laporkan**. Di aplikasi ponsel versi lama, konfirmasikan dengan **Blokir Pengguna** (**Blokir** di halaman usaha).
 

@@ -3,7 +3,7 @@ slug: posting
 title: Publicar Oferta o Necesidad
 summary: Publica algo que darás o harás por otros, o algo que estás buscando.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: 2297dad8baa5be49
+source-hash: db5e29a0d3c74af7
 ---
 
 ## Tu primera Oferta
@@ -88,7 +88,11 @@ En el teléfono, la app guarda un borrador mientras escribes. Si sales y regresa
 
 ## Publicar solo para un grupo
 
-Abre **Bienes comunes**, luego **Grupos**, luego tu grupo, y toca **Publicar en** y el nombre del grupo. Solo ese grupo la ve. En el teléfono, este formulario más corto no tiene ubicación y necesita al menos una foto, como cualquier Oferta o Necesidad. En la app web abre el formulario habitual en el Mapa, configurado para el grupo.
+Si estás en un grupo, el formulario tiene una línea llamada **Quién lo ve**. Dice **Todos** hasta que la cambias. Tócala y elige uno de tus grupos, y solo los miembros de ese grupo ven la publicación. El botón en la parte inferior de una Oferta o una Necesidad nombra entonces al grupo, como en **Publicar Oferta en Garden Crew**.
+
+O empieza desde el grupo: abre **Bienes comunes**, luego **Grupos**, luego tu grupo, y toca **Publicar en** y el nombre del grupo. Se abre el mismo formulario con **Quién lo ve** ya configurado para ese grupo.
+
+Si sales del grupo antes de publicar, o se cierra, la línea dice **Elige una opción**. No se publica nada hasta que elijas quién lo ve.
 
 ## Modificar o eliminar una publicación
 

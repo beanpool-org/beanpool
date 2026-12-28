@@ -4,7 +4,7 @@ title: Khôi phục tài khoản của bạn
 summary: Khôi phục tài khoản trên điện thoại mới và bảo vệ tài khoản bằng liên kết đăng nhập.
 related: your-12-words, leaving-or-deleting, communities, faq, key-changed
 help: Cách lấy lại tài khoản trên điện thoại mới: 12 từ của bạn hoặc tài khoản đăng nhập đã liên kết.
-source-hash: 85c7ba0f27adc9e2
+source-hash: fffafd9676ec1076
 ---
 
 ## Trên một điện thoại mới
@@ -44,20 +44,20 @@ Nếu tài khoản đăng nhập được liên kết từ một điện thoại
 
 ## Bảo vệ tài khoản của bạn ngay bây giờ
 
-**Bảo vệ tài khoản** liệt kê các cách quay lại của bạn: **12 từ của bạn** trước, rồi đến **Một phương thức đăng nhập bạn liên kết**, mục này cho biết bản sao của nó được lưu ở đâu trước khi bạn liên kết. **Ai có thể mở nó** bên dưới cho biết ai có thể mở bản sao đó (xem "Ai có thể mở bản sao"). **Nơi có thể khôi phục tài khoản của bạn**, bên dưới các mục đó, liệt kê mọi bản sao và cho phép bạn xóa chúng (xem bên dưới).
+Trong **Cài đặt**, **Cách khôi phục tài khoản** có các cách quay lại của bạn trên một màn hình: **12 từ của bạn** trước, rồi đến **Một phương thức đăng nhập bạn liên kết**, mục này cho biết bản sao của nó được lưu ở đâu trước khi bạn liên kết. **Ai có thể mở nó** bên dưới cho biết ai có thể mở bản sao đó (xem "Ai có thể mở bản sao"). **Nơi có thể khôi phục tài khoản của bạn**, bên dưới các mục đó, liệt kê mọi bản sao và cho phép bạn xóa chúng (xem bên dưới).
 
-- Mở **Cài đặt** và nhấn **Bảo vệ tài khoản**.
+- Mở **Cài đặt** và nhấn **Cách khôi phục tài khoản**.
 - Dưới mục **Một phương thức đăng nhập bạn liên kết**, nhấn **Bảo vệ bằng** và chọn một tài khoản.
 - Vượt qua bước kiểm tra màn hình khóa của điện thoại. Tài khoản liên kết có thể khôi phục tài khoản của bạn, vì vậy ứng dụng sẽ hỏi trước.
 - Với Google trên iPhone, một trang web của Google sẽ mở ra. Hãy đăng nhập ở đó và chọn tài khoản của bạn, rồi bạn sẽ quay lại BeanPool.
 
-**Giữ một cách để quay lại**, khi bạn tham gia một cộng đồng, cũng nói điều tương tự, dưới cùng tiêu đề đó, khi bạn nhấn **Liên kết một phương thức đăng nhập**: một đăng nhập bạn liên kết ở đó sẽ lưu bản sao của nó ở đâu. Một đăng nhập bạn đã dùng để tham gia mà bản sao của nó đã được lưu sẽ bỏ qua bước đó; **Bảo vệ tài khoản** sẽ hiển thị nó.
+**Giữ một cách để quay lại**, khi bạn tham gia một cộng đồng, cũng nói điều tương tự, dưới cùng tiêu đề đó, khi bạn nhấn **Liên kết một phương thức đăng nhập**: một đăng nhập bạn liên kết ở đó sẽ lưu bản sao của nó ở đâu. Một đăng nhập bạn đã dùng để tham gia mà bản sao của nó đã được lưu sẽ bỏ qua bước đó; **Cách khôi phục tài khoản** sẽ hiển thị nó.
 
 Bản sao được lưu ở đâu là lựa chọn của cộng đồng bạn (xem "Nơi cộng đồng của bạn lưu bản sao"). Hiện nay, một đăng nhập bạn liên kết sẽ lưu bản sao trên chính máy chủ của cộng đồng bạn, và ứng dụng cho biết điều đó bên dưới các nút đăng nhập. Kho khóa của BeanPool, một máy chủ riêng nằm ngoài mọi cộng đồng, đang được chuẩn bị để lưu các bản sao này thay thế: kho khóa chưa hoạt động, và trang này sẽ thông báo khi nó hoạt động. Một cộng đồng không lưu bản sao nào thì không đưa ra đăng nhập nào để liên kết: **12 từ của bạn là cách quay lại của bạn ở đây**.
 
 Một tài khoản đăng nhập đã liên kết áp dụng cho tất cả các cộng đồng của bạn: bạn không cần liên kết lại ở từng cộng đồng. Cách này cũng hoạt động trên một điện thoại không có 12 từ.
 
-Nếu bạn tham gia cộng đồng toàn cầu bằng 12 từ, hãy dùng **Thêm đăng nhập**, gần trên cùng của **Bảo vệ tài khoản**, để thay thế. Đây cũng là một cách để quay lại, và nó cũng dỡ bỏ các giới hạn đối với một tài khoản 12 từ mới. Xem "12 từ của bạn".
+Nếu bạn tham gia cộng đồng toàn cầu bằng 12 từ, hãy dùng **Thêm đăng nhập**, trong **Cách khôi phục tài khoản**, để thay thế. Đây cũng là một cách để quay lại, và nó cũng dỡ bỏ các giới hạn đối với một tài khoản 12 từ mới. Xem "12 từ của bạn".
 
 **Cũng lưu danh sách cộng đồng của tôi trong bản sao**, bên dưới các nút đăng nhập, được đánh dấu sẵn trừ khi bạn bỏ đánh dấu: một bản sao bạn tạo bằng **Bảo vệ bằng** hoặc **Kết nối lại** cũng liệt kê các cộng đồng của bạn (tên và địa chỉ của chúng, không quá 20), được khóa theo cùng cách, và một điện thoại mới được khôi phục bằng đăng nhập đó sẽ đưa ra các cộng đồng này và giữ chúng.
 
@@ -93,7 +93,7 @@ Trong ứng dụng, bản sao của một đăng nhập chỉ được lưu ở 
 
 Một bản sao bạn đã có là của bạn, dù bạn tạo nó ở đâu: một khóa là thành viên của tất cả các cộng đồng của bạn, và một bản sao tạo qua một cộng đồng cũng đưa bạn trở lại các cộng đồng khác. Không cộng đồng nào có thể xóa nó; bạn có thể, trong **Nơi có thể khôi phục tài khoản của bạn**.
 
-Khi cộng đồng của bạn thay đổi lựa chọn, bạn sẽ được báo bằng một thông báo từ cộng đồng, và lần tiếp theo bạn mở ứng dụng, một thẻ trên **Trang chủ** cho biết điều đó có ý nghĩa gì với bạn: **Xem các bản sao của tôi ở đâu** mở **Nơi có thể khôi phục tài khoản của bạn**, và ở nơi cộng đồng của bạn giờ tự lưu bản sao còn kho khóa có một bản sao của bạn, **Chuyển bản của tôi** mở **Bảo vệ tài khoản**, nơi thẻ chuyển ở trên sẽ chuyển nó. Không có gì tự di chuyển.
+Khi cộng đồng của bạn thay đổi lựa chọn, bạn sẽ được báo bằng một thông báo từ cộng đồng, và lần tiếp theo bạn mở ứng dụng, một thẻ trên **Trang chủ** cho biết điều đó có ý nghĩa gì với bạn: **Xem các bản sao của tôi ở đâu** mở **Nơi có thể khôi phục tài khoản của bạn**, và ở nơi cộng đồng của bạn giờ tự lưu bản sao còn kho khóa có một bản sao của bạn, **Chuyển bản của tôi** mở **Cách khôi phục tài khoản**, nơi thẻ chuyển ở trên sẽ chuyển nó. Không có gì tự di chuyển.
 
 Phiên bản ứng dụng cũ hơn không biết lựa chọn của cộng đồng bạn: nó tiếp tục lưu bản sao mới ở nơi nó vẫn luôn lưu. Hãy cập nhật ứng dụng để làm theo lựa chọn đó.
 
@@ -105,13 +105,13 @@ Trong khi điện thoại của bạn chưa biết cách quay lại nào cho tà
 - một lần sau 30 ngày kể từ khi bạn tham gia;
 - sau đó, cứ 90 ngày một lần, nhưng chỉ khi bạn có thứ gì đó có thể mất ở đây: Đậu (hoặc Đậu bạn đang nợ), một tin đăng đang hiển thị, một giao dịch đang mở, hoặc một vai trò trong cộng đồng.
 
-Trong khi thẻ được cất đi, danh sách của chuông kết thúc bằng **Chưa có cách quay lại. Hãy giữ một cách ›**, mở ra **Bảo vệ tài khoản**. Thẻ và dòng này sẽ dừng khi bạn giữ một cách quay lại: bạn thêm một đăng nhập, bạn nhấn **Tôi vẫn còn 12 từ của mình**, hoặc bạn đánh dấu **Tôi đã viết chúng ra** (bên dưới). Không có gì bị chặn khi bạn chưa có cách nào.
+Trong khi thẻ được cất đi, danh sách của chuông kết thúc bằng **Chưa có cách quay lại. Hãy giữ một cách ›**, mở ra **Cách khôi phục tài khoản**. Thẻ và dòng này sẽ dừng khi bạn giữ một cách quay lại: bạn thêm một đăng nhập, bạn nhấn **Tôi vẫn còn 12 từ của mình**, hoặc bạn đánh dấu **Tôi đã viết chúng ra** (bên dưới). Không có gì bị chặn khi bạn chưa có cách nào.
 
 Thẻ của ứng dụng web quay lại vào cùng những ngày đó, với lời lẽ dành cho trình duyệt: **Nếu trình duyệt này quên tài khoản của bạn, đây là cách bạn vào lại.**, và khi có Đậu lần đầu **Bạn hiện có 40 đậu ở đây. Hãy giữ một cách để quay lại, để chúng không mất đi nếu trình duyệt này quên tài khoản của bạn.** Với mốc 90 ngày, ở đó chỉ tính Đậu (hoặc Đậu bạn đang nợ) hoặc một giao dịch đang mở, vì **Trang chủ** của ứng dụng web không biết tin đăng hay vai trò của bạn, và chuông của nó chưa có dòng như vậy. Một **✕** ở ứng dụng nào cũng cất thẻ đi ở cả hai. Trong ứng dụng web, đánh dấu ô trên **Sao lưu an toàn** khi bạn tham gia, hoặc nhấn **Tôi vẫn còn 12 từ của mình**, được tính là giữ một cách quay lại; việc xem 12 từ của bạn thì không (xem "12 từ của bạn").
 
 ## Nơi có thể khôi phục tài khoản của bạn
 
-Trong ứng dụng điện thoại, mở **Cài đặt**, **Bảo vệ tài khoản**, rồi **Nơi có thể khôi phục tài khoản của bạn**. Mục này liệt kê mọi nơi đang lưu bản sao tài khoản của bạn, trong phạm vi điện thoại của bạn có thể hỏi được:
+Trong ứng dụng điện thoại, mở **Cài đặt**, **Cách khôi phục tài khoản**, rồi **Nơi có thể khôi phục tài khoản của bạn**. Mục này liệt kê mọi nơi đang lưu bản sao tài khoản của bạn, trong phạm vi điện thoại của bạn có thể hỏi được:
 
 - **12 từ của bạn**: điện thoại này có chúng hay không, và **Tôi đã viết chúng ra**, mục do bạn tự đánh dấu. Ứng dụng không bao giờ kiểm tra điều đó. Khi đã đánh dấu, **Cách khôi phục tài khoản** không còn quay lại trên **Trang chủ** nữa.
 - **Kho khóa của BeanPool**, khi kho khóa đã hoạt động: từng tài khoản đăng nhập mà kho khóa lưu bản sao, và **Lưu từ**, ngày bản sao đó được tạo. Liên kết lại cùng tài khoản sẽ tạo một bản sao mới, với ngày mới. Nếu bạn đã liên kết nhiều tài khoản của cùng một loại đăng nhập (chẳng hạn hai tài khoản Google), mỗi bản sao được liệt kê dưới loại đăng nhập đó, và nút **Xóa** của nó sẽ xóa tất cả: kho khóa xóa các bản sao của một loại đăng nhập cùng lúc. Nếu kho khóa đang tạm dừng hoặc không phản hồi, màn hình sẽ báo và không liệt kê gì ở đó.
@@ -129,9 +129,9 @@ Nhấn **Xóa** bên cạnh một bản sao, hoặc **Xóa tất cả** bên dư
 
 Trước khi bạn xóa bản sao cuối cùng mà điện thoại của bạn biết, ứng dụng sẽ hỏi **Hiện 12 từ của tôi trước?**, trừ khi bạn đã đánh dấu **Tôi đã viết chúng ra**. Trên một điện thoại không có 12 từ, ứng dụng nói rõ những gì còn lại: nếu bạn mất điện thoại và không có 12 từ được viết ra, một quản trị viên chỉ có thể chuyển số Đậu và tên của bạn sang một khóa mới (xem "Mất điện thoại và 12 từ của bạn"). Ứng dụng không bao giờ ngăn bạn.
 
-Xóa một bản sao không làm mất gì cả: để có lại cách quay lại đó, hãy liên kết tài khoản đăng nhập trong **Bảo vệ tài khoản** (xem "Bảo vệ tài khoản của bạn ngay bây giờ"). Trong một cộng đồng không lưu bản sao, màn hình sẽ báo điều đó thay cho **Liên kết một phương thức đăng nhập**: mọi bản sao mà nó liệt kê đều được tạo từ trước, ở đó hoặc ở một cộng đồng khác, và là của bạn cho đến khi bạn xóa.
+Xóa một bản sao không làm mất gì cả: để có lại cách quay lại đó, hãy liên kết tài khoản đăng nhập trong **Cách khôi phục tài khoản** (xem "Bảo vệ tài khoản của bạn ngay bây giờ"). Trong một cộng đồng không lưu bản sao, màn hình sẽ báo điều đó thay cho **Liên kết một phương thức đăng nhập**: mọi bản sao mà nó liệt kê đều được tạo từ trước, ở đó hoặc ở một cộng đồng khác, và là của bạn cho đến khi bạn xóa.
 
-Trong ứng dụng web, **Cài đặt** cũng có **Nơi có thể khôi phục tài khoản của bạn**. Mục này cho biết trình duyệt đó có 12 từ của bạn hay không và liệt kê các bản sao mà máy chủ của cộng đồng đó lưu, kể cả bản sao dành cho quản trị viên, mỗi bản sao có nút **Xóa**. Ứng dụng web không thể kết nối với kho khóa, nên nó ghi **Bản sao trong Kho khóa của BeanPool được quản lý trong ứng dụng điện thoại**. Cũng vì lý do đó, một nửa bản sao bạn tạo trên điện thoại được liệt kê ở đó mà không có nút **Xóa**.
+Trong ứng dụng web, **Cài đặt**, **Cách khôi phục tài khoản** cũng có **Nơi có thể khôi phục tài khoản của bạn**. Mục này cho biết trình duyệt đó có 12 từ của bạn hay không và liệt kê các bản sao mà máy chủ của cộng đồng đó lưu, kể cả bản sao dành cho quản trị viên, mỗi bản sao có nút **Xóa**. Ứng dụng web không thể kết nối với kho khóa, nên nó ghi **Các bản sao trong kho khóa của BeanPool được quản lý trong ứng dụng điện thoại**. Cũng vì lý do đó, một nửa bản sao bạn tạo trên điện thoại được liệt kê ở đó mà không có nút **Xóa**.
 
 ## Những gì kho khóa lưu về bạn
 
@@ -159,7 +159,7 @@ Kho khóa không bao giờ lưu tên, email, số điện thoại hay địa ch�
 
 BeanPool không còn sử dụng GitHub nữa. Mã định danh của tài khoản GitHub là công khai, vì vậy một bản sao được khóa vào tài khoản đó không được khóa vào thứ mà chỉ riêng bạn có. Khi máy chủ cộng đồng của bạn được cập nhật, máy chủ sẽ xóa mọi bản sao được liên kết với GitHub. Bản thân tài khoản của bạn không bị ảnh hưởng, và 12 từ của bạn vẫn hoạt động.
 
-- Nếu GitHub là tài khoản duy nhất bạn đã liên kết và 12 từ của bạn đang ở trên chiếc điện thoại này nhưng chưa được chép ra giấy, hãy chép chúng ra giấy ngay bây giờ (**Cài đặt**, sau đó chọn **Xem cụm từ khôi phục**), hoặc liên kết Google, Facebook hoặc (trên iPhone) Apple, như ở trên. Cho đến khi bạn thực hiện một trong những việc này, chiếc điện thoại này là cách duy nhất để bạn truy cập vào tài khoản của mình.
+- Nếu GitHub là tài khoản duy nhất bạn đã liên kết và 12 từ của bạn đang ở trên chiếc điện thoại này nhưng chưa được chép ra giấy, hãy chép chúng ra giấy ngay bây giờ (**Cài đặt**, sau đó chọn **Cách khôi phục tài khoản**), hoặc liên kết Google, Facebook hoặc (trên iPhone) Apple, như ở trên. Cho đến khi bạn thực hiện một trong những việc này, chiếc điện thoại này là cách duy nhất để bạn truy cập vào tài khoản của mình.
 - Nếu 12 từ của bạn đã được chép ra giấy, bạn không cần phải làm gì cả. Để có thêm một tài khoản đăng nhập dự phòng, hãy liên kết Google, Facebook hoặc (trên iPhone) Apple, như ở trên.
 - Nếu GitHub là tài khoản duy nhất bạn đã liên kết, điện thoại này không có 12 từ và bạn chưa chép từ nào ra giấy, hãy liên kết Google, Facebook hoặc (trên iPhone) Apple ngay bây giờ. Cho đến khi bạn làm điều đó, chiếc điện thoại này là cách duy nhất để bạn truy cập vào tài khoản của mình.
 
@@ -205,7 +205,7 @@ Bản sao của bạn được lưu ở đâu phụ thuộc vào lựa chọn c�
 
 Dù theo cách nào:
 
-- Bật tính năng này trong **Cài đặt**, **Bảo vệ tài khoản**, **Quản trị viên cộng đồng của bạn**: nhấn **Bật** và vượt qua bước kiểm tra màn hình khóa của điện thoại. Trong ứng dụng web, mục này nằm trong **Cài đặt**, dưới các cách quay lại của bạn. Khi đó hàng này ghi **Bật** và từ khi nào. Ở nơi kho khóa giữ một nửa, hàng chỉ ghi **Bật** khi cộng đồng của bạn và kho khóa đều đã có nửa của mình. Nếu chỉ một bên có, hàng sẽ ghi **Chưa xong: nhấn để thử lại**.
+- Bật tính năng này trong **Cài đặt**, **Cách khôi phục tài khoản**, **Quản trị viên cộng đồng của bạn**: nhấn **Bật** và vượt qua bước kiểm tra màn hình khóa của điện thoại. Trong ứng dụng web, mục này nằm ở cùng vị trí đó, và không có khóa màn hình nào cần vượt qua. Khi đó hàng này ghi **Bật** và từ khi nào. Ở nơi kho khóa giữ một nửa, hàng chỉ ghi **Bật** khi cộng đồng của bạn và kho khóa đều đã có nửa của mình. Nếu chỉ một bên có, hàng sẽ ghi **Chưa xong: nhấn để thử lại**.
 - Để truy cập lại trên một điện thoại mới, hãy đến gặp trực tiếp một quản trị viên. Họ tạo một **mã khôi phục** (bắt đầu bằng BB-): nhấn **Tôi đã từng dùng BeanPool**, rồi **Cộng đồng của tôi có thể đưa tôi trở lại**, và quét hoặc nhập mã. Điện thoại của bạn hiển thị hai chữ số; quản trị viên nhập chúng. **Chính khóa đó** quay lại, cùng số Đậu, tên, các cuộc trò chuyện và mọi cộng đồng bạn tham gia, kèm 12 từ của bạn khi bản sao có chúng. Không có gì bị chuyển đi, và các điện thoại khác của bạn vẫn hoạt động. Nếu điện thoại mới đã có một tài khoản khác, ứng dụng sẽ hỏi **Thay thế tài khoản trên điện thoại này?** trước.
 - Ở nơi cộng đồng của bạn giữ toàn bộ bản sao, tài khoản của bạn quay lại ngay lập tức. Ở nơi kho khóa giữ một nửa, điện thoại mới của bạn chờ một ngày, hoặc ít hơn nếu một điện thoại khác của bạn nhấn **Vâng, là tôi**. Bạn có thể đóng ứng dụng trong khi chờ. Mã của quản trị viên hết hạn sau một ngày, nhưng thời gian chờ vẫn tiếp tục mà không cần mã.
 - Khi một quản trị viên tạo mã cho bạn, các điện thoại của bạn sẽ được thông báo ("Một quản trị viên đang khôi phục tài khoản của bạn trên một điện thoại mới…"), và một lần nữa khi việc đó hoàn tất. Ở nơi kho khóa giữ một nửa, kho khóa báo cho các điện thoại đó, và bạn có thể dừng việc đó từ các điện thoại đó (xem "Nếu ai đó khác cố gắng truy cập"). Nếu đó không phải là bạn, hãy báo ngay cho một chủ sở hữu.
@@ -222,8 +222,8 @@ Nếu không có 12 từ và không có tài khoản đăng nhập đã liên k�
 - Trên điện thoại mới của bạn, mở BeanPool, nhấn **Tôi đã từng dùng BeanPool**, sau đó chọn **Quản trị viên đã đưa tôi mã đổi khóa**. Quét mã QR trên màn hình của quản trị viên, hoặc nhập mã (bắt đầu bằng RK-) và tên cộng đồng của bạn. Trong trình duyệt, liên kết của mã QR sẽ mở cùng một màn hình; hoặc mở ứng dụng web của cộng đồng, nhấn **Tôi đã từng dùng BeanPool** (hoặc **Đã có tài khoản BeanPool?**, ở nơi trang hiển thị nút này thay thế), sau đó chọn **Quản trị viên đã đưa tôi mã đổi khóa**, và nhập mã.
 - Điện thoại của bạn hiển thị một số có hai chữ số, và bên dưới là địa chỉ của cộng đồng mà nó đã hỏi. Hãy cho quản trị viên xem cả hai: họ sẽ nhập số đó trên màn hình của họ. Con số này đảm bảo rằng chính chiếc điện thoại của bạn được liên kết, chứ không phải một người nào đó nhìn thấy mã. **Không phải bây giờ** sẽ giữ lại con số đó: điện thoại của bạn giữ nguyên vị trí, và cùng một mã đó sẽ hiển thị lại cùng một con số.
 - Nếu chiếc điện thoại mới chưa từng có tài khoản BeanPool nào, sau đó nó sẽ hiển thị 12 từ của khóa **mới** của bạn. Hãy chép chúng ra giấy và đánh dấu **I've written my 12 words down**: các từ cũ của bạn không còn tác dụng nữa, và điện thoại cũ của bạn sẽ ngừng hoạt động vĩnh viễn. Bạn có thể đi tiếp mà không đánh dấu. Khi đó ứng dụng sẽ hỏi lại: những gì bạn đã nói về các từ cũ không tính cho các từ mới, nên **Cách khôi phục tài khoản** có thể xuất hiện lại trên **Trang chủ**, và khi đăng xuất bạn sẽ được nhắc giữ chúng trước. Một chiếc điện thoại đã có sẵn một tài khoản (cho một cộng đồng khác) sẽ giữ lại 12 từ của tài khoản đó, và những từ đó giờ đây cũng sẽ khôi phục cả tài khoản này.
-- Nếu bạn đã từng liên kết một tài khoản đăng nhập, điện thoại sẽ yêu cầu bạn liên kết lại trong mục Bảo vệ tài khoản: tài khoản bạn từng có đã bảo vệ khóa cũ của bạn, vì vậy nó đã bị gỡ bỏ.
+- Nếu bạn đã từng liên kết một tài khoản đăng nhập, điện thoại sẽ yêu cầu bạn liên kết lại trong **Cách khôi phục tài khoản**: liên kết trước đó đã bảo vệ khóa cũ của bạn, vì vậy nó đã bị gỡ bỏ.
 - Danh bạ riêng của bạn được khóa bằng khóa cũ, nên khóa mới của bạn không thể mở nó. Cộng đồng của bạn giữ danh sách đã khóa cũ đó trong một năm: nếu bạn tìm lại được 12 từ cũ, hãy mở nó từ **Danh bạ** trên điện thoại. Xem "Danh bạ riêng của bạn".
-- Những người bạn trò chuyện cùng sẽ thấy khóa của bạn đã thay đổi. Hãy nói với họ rằng đó chính là bạn, và đọc cho họ nghe **Mã khóa của tôi** của bạn, trong **Cài đặt** dưới mục **Bảo vệ tài khoản** trên điện thoại. Xem "Khi đoạn chat báo khóa của người trò chuyện đã đổi".
+- Những người bạn trò chuyện cùng sẽ thấy khóa của bạn đã thay đổi. Hãy nói với họ rằng đó chính là bạn, và đọc cho họ nghe **Mã khóa của tôi** của bạn, trong **Cài đặt**. Xem "Khi đoạn chat báo khóa của người trò chuyện đã đổi".
 
 Mã này có hiệu lực trong 24 giờ. Nếu quản trị viên cho biết điện thoại của bạn không phải là chiếc điện thoại họ đã thấy, hoặc mã đã hết hạn, hãy nhờ họ cung cấp một mã mới.

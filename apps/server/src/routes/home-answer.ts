@@ -75,7 +75,7 @@ import {
     openDeals as coreOpenDeals, pinLive, PINS_MAX, type HomeCardInstance, type HomeChatCard, type HomeChatLine, type HomeLayoutV2, type HomeSearchSettings,
     type ShopCounts, type TourRecord, HUNDREDTHS_PER_BEAN, knowledgeToCheckLine, wordsFor, decidePollOrder, firstStepsOver, homeCardType, type HomeNodeFacts,
     type HomeLearnCard, clipName, servedName, WAY_BACK_ASKS, forgiveDebtFigures, type ForgiveDebtFigures, DEAL_LINE_FIELDS, DEAL_LINE_TYPES,
-    isEscrowAccount, type NodeNeedsLine,
+    isEscrowAccount, type NodeNeedsLine, askedStillShown,
 } from '@beanpool/core';
 import { photoFocusAt, type PhotoFocus } from '@beanpool/core';
 import { ENTERPRISE_ON_BOARD_SQL, ONE_PASS_MAX_MEASURED, livePinIds, ON_HOLIDAY_SQL, UNNAMED_COPY_SQL, guestPost, haversineKm, type MarketplacePost, type ShownFrom } from '@beanpool/engine';
@@ -324,11 +324,13 @@ export interface MarketItem {
     tags?: string[];
 }
 /**
- * One row of "Asked near you": a neighbour's open Need, with the Market card's own fields for the row (the category tile, the
+ * One row of "Asked near you": a neighbour's open Need asked in the last 30 days, with the Market card's own fields for the row (the category tile, the
  * title, the price line and how long ago). `credits` only where Beans are on; `priceType` only when the post has one.
  */
 export interface NeedItem {
     id: string; title: string; category: string; price_c?: number; priceType?: string; createdAt: string; photoUrl: string | null; photoFocus?: PhotoFocus;
+    /** Who asked (core clipName): the row says it, so two neighbours' Needs that read the same are told apart. */
+    by?: string;
     /** Its tag ids as stored, as on a Market row: only on a tagged row. */
     tags?: string[];
 }
@@ -1311,11 +1313,15 @@ function askedCard(c: Ctx): HomeCards['asked'] | undefined {
         near: nearestFirst && c.point ? { ...c.point, radiusKm: NEAR_COMMUNITY_KM } : undefined,
         measureAtMost: nearestFirst && c.point ? ONE_PASS_MAX_MEASURED : undefined,
     }).filter(p => p.type === 'need' && p.status === 'active' && p.active !== false && p.authorPublicKey !== c.me && !p.shownCopy && !p.originNode
-        && !!bounded(p.id, ID_CHARS) && !!bounded(p.createdAt, ID_CHARS));
+        && !!bounded(p.id, ID_CHARS) && !!bounded(p.createdAt, ID_CHARS)
+        // Cut before the five are picked, so an old Need never takes a newer one's row (core askedStillShown).
+        && askedStillShown(p.createdAt, c.now));
     // The read gives the most recently changed first; the card is the newest ASKED, so an old Need that was edited today
     // does not push a new one down. Array.sort is stable, so equal stamps keep the read's order.
     const newest = [...pool].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
     const items = starredFirst(newest, listingInterestFields, c.interests).slice(0, ASKED_ITEMS).map((p): NeedItem => ({
+        // Who asked, as the Market's card names them to the same reader: two neighbours' Needs can read the same.
+        ...(clipName(p.authorCallsign) ? { by: clipName(p.authorCallsign) } : {}),
         id: p.id, title: clip(p.title, TITLE_CHARS), category: clip(String(p.category ?? ''), CATEGORY_CHARS),
         ...(c.switches.beans ? { price_c: p.price_c } : {}),
         ...(typeof p.priceType === 'string' && bounded(p.priceType, ID_CHARS) ? { priceType: p.priceType } : {}),

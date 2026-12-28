@@ -3,19 +3,19 @@ slug: mute
 title: Kunyamazisha soga
 summary: Nyamazisha soga — ya mtu binafsi, kikundi au mradi — kwa saa 8, wiki moja, au moja kwa moja.
 related: notifications, blocking, groups, mentions, messages
-source-hash: 8eda79d5819242e8
+source-hash: 29830ffaaa5f75a0
 ---
 
 ## Kunyamazisha soga
 
 Katika soga yoyote na mtu au kikundi, katika soga ya tukio, na katika soga ya biashara ya kijamii ikiwa wewe ni mmoja wa watunzaji wake:
 
-- Gusa **⋮** juu kulia (**⋯** katika soga na mtu mmoja), kisha **Nyamazisha arifa**.
+- Gusa **⋮** juu kulia (kwenye simu, **⋯** katika soga na mtu mmoja), kisha **Nyamazisha arifa**.
 - Chagua **Kwa saa 8**, **Kwa wiki 1** au **Daima**.
 
 Ili kutendua, gusa kitufe kilekile, kisha **Acha kunyamazisha**.
 
-Kunyamazisha soga ya mtu mmoja au soga ya tukio kunapatikana kwenye simu pekee kwa sasa; soga za vikundi zinaweza kunyamazishwa katika programu zote mbili.
+Soga ya biashara ya kijamii inaweza kunyamazishwa kwenye simu pekee kwa sasa. Kwenye programu ya wavuti, soga ya tukio inaweza kunyamazishwa mara tu mtu akishaandika ndani yake.
 
 ## Kile ambacho kunyamazisha hufanya
 

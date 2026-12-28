@@ -78,6 +78,7 @@ import { signedRequestWords } from '../../components/signed-request-lines';
 import { ReportMessageSheet } from '../../components/ReportMessageSheet';
 import { reportedAlertBody } from '../../utils/reportReasons';
 import { reportRequestAndBlock, ReportedNotBlockedError, requestLineIn, wordsOfLine } from '../../utils/request-report';
+import { openTab } from '../../utils/open-tab';
 import { useScreenKeyboardOffset } from '../../components/useScreenKeyboardOffset';
 
 // The edit window, the emoji row, the day labels, the link splitting, the bubble, the action buttons and
@@ -1632,7 +1633,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
             // and the sentence is the message, since Android cuts a title at two lines.
             Alert.alert(notSent ? t('User Blocked') : t('Reported'), notSent ?? reportedAlertBody(undefined, reason), [{ text: t('OK'), onPress: () => {
                 setReportingLine(null);
-                if (blocks) router.navigate('/(tabs)/chats');
+                if (blocks) openTab('/(tabs)/chats');
             } }]);
         } catch (e: any) {
             hapticWarning();
@@ -2309,7 +2310,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                                         void syncSingleConversation(String(id), at);
                                     } catch (e: any) {
                                         // Gone from the node (its opener cancelled it): back to Talk, as Ignore goes.
-                                        if (requestIsGone(e)) { router.navigate('/(tabs)/chats'); return; }
+                                        if (requestIsGone(e)) { openTab('/(tabs)/chats'); return; }
                                         Alert.alert(t('Message requests'), requestDecisionFailureWords(e));
                                     } finally {
                                         setDecidingRequest(false);
@@ -2328,9 +2329,9 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                                     setDecidingRequest(true);
                                     try {
                                         await decideMessageRequest(String(id), 'ignore', at);
-                                        router.navigate('/(tabs)/chats');
+                                        openTab('/(tabs)/chats');
                                     } catch (e: any) {
-                                        if (requestIsGone(e)) { router.navigate('/(tabs)/chats'); return; }
+                                        if (requestIsGone(e)) { openTab('/(tabs)/chats'); return; }
                                         Alert.alert(t('Message requests'), requestDecisionFailureWords(e));
                                     } finally {
                                         setDecidingRequest(false);
@@ -2419,7 +2420,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                     onClose={() => {
                         setPromptReviewForTx(null);
                         if (triggerReview === 'true') {
-                            router.navigate('/(tabs)/chats');
+                            openTab('/(tabs)/chats');
                         }
                     }}
                     onSuccess={() => {
@@ -2429,7 +2430,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                         loadDeals(); // reviewed deal drops off the pinned strip
                         void askDeals();
                         if (triggerReview === 'true') {
-                            router.navigate('/(tabs)/chats');
+                            openTab('/(tabs)/chats');
                         }
                     }}
                 />

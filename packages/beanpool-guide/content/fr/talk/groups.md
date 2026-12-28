@@ -4,7 +4,7 @@ title: Groupes
 summary: Vos groupes et leurs discussions, y échanger, créer un groupe, inviter des personnes, rejoindre sur invitation et les votes internes au groupe.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Vos groupes et leurs échanges. Créez un groupe, invitez des personnes ou ouvrez-en un pour échanger et voter ensemble.
-source-hash: 7ca23cbb2b8388ba
+source-hash: 4e7f3ce580dbc60c
 ---
 
 ## Ce qu'est un groupe
@@ -49,7 +49,7 @@ Vous pouvez inviter des personnes sur le téléphone et dans l'application web. 
 - Touchez **Inviter des personnes**, cochez les personnes souhaitées, et touchez le bouton en bas (par exemple **Inviter 2 personnes**). Un court préfixe de clé apparaît sous le nom de chaque personne, pour distinguer les personnes qui portent le même nom.
 - Ou touchez **Pas maintenant** pour passer cette étape.
 
-Plus tard, un coordinateur peut inviter des personnes depuis le menu **⋮** de la discussion, via **Inviter des personnes**. Dans l'application web, un coordinateur ouvre le groupe, clique sur **Inviter des personnes**, coche les personnes et clique sur le bouton en bas de la même façon. Chaque personne invitée est prévenue : une alerte sur son téléphone, « Une invitation à rejoindre un groupe vous attend. », et une ligne dans **Attend votre action** sur son Accueil (sur le téléphone et dans l'application web, une icône en haut aussi). Personne d'autre ne reçoit d'alerte, pas même les autres membres du groupe. Elle voit aussi le groupe dans **Communs**, sous **Groupes**, avec la mention **INVITÉ** (sur le téléphone, dans une communauté sans onglet **Communs**, sous **Trouver des groupes** dans **Chat**). Lorsqu'elle rejoint, la discussion l'indique.
+Plus tard, un coordinateur peut inviter des personnes depuis le menu **⋮** de la discussion, via **Inviter des personnes**. L'application web le propose aussi à cet endroit, ainsi que sur la propre page du groupe : un coordinateur coche les personnes et clique sur le bouton en bas de la même façon. Chaque personne invitée est prévenue : une alerte sur son téléphone, « Une invitation à rejoindre un groupe vous attend. », et une ligne dans **Attend votre action** sur son Accueil (sur le téléphone et dans l'application web, une icône en haut aussi). Personne d'autre ne reçoit d'alerte, pas même les autres membres du groupe. Elle voit aussi le groupe dans **Communs**, sous **Groupes**, avec la mention **INVITÉ** (sur le téléphone, dans une communauté sans onglet **Communs**, sous **Trouver des groupes** dans **Chat**). Lorsqu'elle rejoint, la discussion l'indique.
 
 Si vous retirez une invitation puis invitez de nouveau la même personne, elle ne reçoit pas de deuxième alerte dans l'heure. Une personne qui vous bloque reçoit quand même l'invitation, sans alerte.
 
@@ -69,7 +69,7 @@ La discussion d'un groupe est chiffrée de bout en bout : seuls les membres du g
 - Un message dont l'auteur ne peut pas être vérifié comme membre du groupe s'affiche comme **Non vérifié**, sans auteur identifiable, avec **Ce message n'a pas pu être vérifié.** Un message dont la clé n'est pas encore parvenue à votre téléphone indique **En attente de la clé de ce message.**
 - Si le serveur de votre communauté est plus ancien et ne gère pas encore le chiffrement des discussions de groupe, la discussion indique que le serveur peut la lire, et qu'elle sera verrouillée dès sa mise à jour. Lors de la mise à jour, les messages antérieurs lisibles par le serveur sont retirés, et une ligne dans la discussion vous en informe. Chaque message antérieur indique alors **Un message antérieur a été supprimé lors du verrouillage de cette discussion**, et plusieurs à la suite sont regroupés en une seule ligne, par exemple **11 messages antérieurs ont été supprimés lors du verrouillage de cette discussion**.
 
-Dans l'application web, vos discussions de groupe se trouvent dans **Chat**, repérées par l'icône 👥. Vous pouvez y lire et y écrire, avec le chiffrement de bout en bout comme sur le téléphone : répondre, réagir, modifier pendant 15 minutes, supprimer, retirer, mettre en sourdine les notifications, chercher dans la discussion et signaler le message de quelqu'un (**Signaler**, en dessous). Cliquez sur le nom du groupe en haut de sa discussion pour ouvrir la fiche du groupe ; un coordinateur peut y inviter des personnes. La discussion d'une entreprise n'est pas chiffrée : voir «Messages».
+Dans l'application web, vos discussions de groupe se trouvent dans **Chat**, repérées par l'icône 👥. Vous pouvez y lire et y écrire, avec le chiffrement de bout en bout comme sur le téléphone : répondre, réagir, modifier pendant 15 minutes, supprimer, retirer, mettre en sourdine les notifications, chercher dans la discussion et signaler le message de quelqu'un (**Signaler**, en dessous). Cliquez sur le nom du groupe en haut de sa discussion pour ouvrir la fiche du groupe. Le menu **⋮** de la discussion propose **Infos du groupe**, **Inviter des personnes** (coordinateurs), **Mettre en sourdine** et **Rechercher dans cette discussion**. La discussion d'une entreprise n'est pas chiffrée : voir «Messages».
 
 ## Échanger dans la discussion d'un groupe
 
@@ -144,7 +144,7 @@ Dans l'application web, touchez la ligne dans **Attend votre action** sur l'Accu
 
 ## Publier dans un groupe
 
-Sur le web, ouvrez le groupe dans **Communs**, sous **Groupes**, et touchez **Publier dans** suivi de son nom. L'application mobile ne permet pas encore de publier directement dans un groupe dont vous faites déjà partie. Seuls les membres du groupe voient l'annonce. Elle apparaît dans le Marché avec un cadenas et le nom du groupe.
+Ouvrez le groupe dans **Communs**, sous **Groupes**, et touchez **Publier dans** suivi de son nom. Ou commencez n'importe quelle publication et choisissez le groupe sous **Qui le voit**. Seuls les membres du groupe voient l'annonce. Elle apparaît dans le Marché avec un cadenas et le nom du groupe.
 
 ## Les coordinateurs et le coordinateur principal
 

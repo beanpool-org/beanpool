@@ -25,6 +25,9 @@ export function groupHeaderDetail(memberCount: number | null, muted: boolean): s
     return muted ? t('muted', undefined, 'chat') : null;
 }
 
+/** What POST /api/messages/mute takes. */
+export type MuteDuration = '8h' | '1w' | 'always' | 'off';
+
 export const MUTE_CHOICES: Array<{ key: '8h' | '1w' | 'always'; label: WordKey }> = [
     { key: '8h', label: word('For 8 hours') },
     { key: '1w', label: word('For a week') },

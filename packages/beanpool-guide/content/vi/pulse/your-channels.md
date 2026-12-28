@@ -41,7 +41,7 @@ Mỗi trang web hoạt động hơi khác nhau một chút. Màn hình sẽ cho 
 
 ## Chia sẻ một bài đăng
 
-Nhấn **Share a post to Pulse**. Dán **Liên kết bài đăng**, kiểm tra xem bài viết thuộc về kênh và chủ đề nào, rồi nhấn **Chia sẻ lên Pulse**.
+Nhấn **Chia sẻ bài đăng lên Nhịp đập**. Dán **Liên kết bài đăng**, kiểm tra xem bài viết thuộc về kênh và chủ đề nào, rồi nhấn **Chia sẻ lên Pulse**.
 
 ## Ghi nhớ
 

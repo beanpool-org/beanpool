@@ -4,7 +4,7 @@ title: Esplorare il mercato
 summary: Trova Offerte e Richieste tramite ricerca, filtri e distanza.
 related: home, posting, a-deal-step-by-step, near-you, trust-badges, beans-and-the-global-community
 help: Offerte e Richieste dalle persone vicine. Cerca, filtra per categoria o distanza, oppure tocca + PUBBLICA per inserire il tuo annuncio.
-source-hash: 63686394e17ff34a
+source-hash: ae3926cb55c17b74
 ---
 
 ## La scheda Mercato
@@ -85,7 +85,7 @@ Il pulsante accanto a **I tuoi accordi** cambia l'aspetto dell'elenco: elenco, g
 - **ANCHE CONTANTI** se passano di mano anche dei contanti, per carburante o materiali: su un'Offerta servono anche a chi la pubblica, su una Richiesta è chi la pubblica a pagarli;
 - **🤝 IN GARANZIA** se hai un accordo su di esso con fagioli trattenuti, oppure **✋ RICHIESTO** se l'hai chiesto tu, o se qualcuno ha chiesto il tuo. Lo vedono solo le due persone dell'accordo: a nessun altro viene detto chi ha scambiato;
 - un lucchetto e il nome di un gruppo se solo quel gruppo può vederlo;
-- chi lo ha pubblicato, con il suo badge di fiducia e le stelle. Un membro che non ha ancora scambiato mostra 🔑 nella riga dell'autore.
+- chi lo ha pubblicato, con il suo badge di fiducia e le stelle (su un telefono piccolo, o con il testo grande, l'elenco mostra il badge come immagine e omette le stelle). Un membro che non ha ancora scambiato mostra 🔑 nella riga dell'autore.
 
 Tocca un annuncio per aprirlo. Non c'è un pulsante VEDI separato: toccando un punto qualsiasi della scheda lo apri.
 

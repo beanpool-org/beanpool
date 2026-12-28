@@ -3,7 +3,7 @@ slug: faq
 title: Preguntas
 summary: Respuestas breves a las preguntas más frecuentes de los miembros.
 related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
-source-hash: 7b234582d6adc1f1
+source-hash: 292be03c700fe69f
 ---
 
 ## ¿Quién administra mi comunidad?
@@ -44,7 +44,7 @@ Tú, y quienes dan crédito en una comunidad con frijoles: sus propietarios, adm
 
 ## Perdí mi teléfono. ¿Perdí mi cuenta?
 
-No, si conservaste tu frase de recuperación de 12 palabras. Instala la app y restaura tu cuenta con esas 12 palabras. Si vinculaste una cuenta de inicio de sesión en Protección de la cuenta, también puedes usarla. Guarda tus 12 palabras en un lugar seguro y privado. Cualquiera que las tenga puede usar tu cuenta.
+No, si conservaste tu frase de recuperación de 12 palabras. Instala la app y restaura tu cuenta con esas 12 palabras. Si vinculaste una cuenta de inicio de sesión en **Ajustes**, **Tu forma de volver a entrar**, también puedes usarla. Guarda tus 12 palabras en un lugar seguro y privado. Cualquiera que las tenga puede usar tu cuenta.
 
 ¿También perdiste tus 12 palabras? Un administrador de tu comunidad puede transferir tu cuenta a un teléfono nuevo, en persona: consulta "Perdiste tu teléfono y tus 12 palabras" en "Recuperar tu cuenta".
 
@@ -82,4 +82,4 @@ Puedes eliminar tu cuenta en Ajustes. Primero completa o cancela cualquier trato
 
 ## Algo anda mal o podría ser mejor. ¿A quién le aviso?
 
-Para problemas con una persona o un trato, habla con los administradores de tu comunidad. Para reportar una publicación, un evento o una publicación del Pulso, toca su bandera **🚩 Reportar** (en el teléfono, el botón de una publicación dice **Reportar publicación**). En el chat de un grupo, toca un mensaje y luego **Reportar** para reportarlo (en la app web, **Reportar** debajo de él). En la app web, un chat individual también tiene un botón **Reportar**. Se avisa a los administradores de tu comunidad. Elige **Seguridad infantil** si un menor pudiera estar en riesgo. Consulta "Reportar un problema". Para sugerencias sobre la app en sí, visita beanpool.org.
+Para problemas con una persona o un trato, habla con los administradores de tu comunidad. Para reportar una publicación, un evento o una publicación del Pulso, toca su bandera **🚩 Reportar** (en el teléfono, el botón de una publicación dice **Reportar publicación**). En el chat de un grupo, toca un mensaje y luego **Reportar** para reportarlo (en la app web, **Reportar** debajo de él). En la app web, un chat individual también tiene **Reportar** en su menú **⋮**. Se avisa a los administradores de tu comunidad. Elige **Seguridad infantil** si un menor pudiera estar en riesgo. Consulta "Reportar un problema". Para sugerencias sobre la app en sí, visita beanpool.org.

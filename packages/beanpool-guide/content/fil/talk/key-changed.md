@@ -3,7 +3,7 @@ slug: key-changed
 title: Kapag nagbago ang susi o pangalan
 summary: Ano ang ibig sabihin ng kulay-abong linya tungkol sa nagbagong key, paano susuriin ang key code sa kausap, at ano ang ginagawa ng Markahan bilang na-verify.
 related: messages, your-12-words, people
-source-hash: 1d4e5fca22d88b3d
+source-hash: 6c3bea26a02b9faa
 ---
 
 ## Ano ang ibig sabihin nito
@@ -29,7 +29,7 @@ Hindi kayang pag-ibahin ng iyong telepono ang mga ito nang mag-isa. Magagawa mo 
 
 - Sa chat, i-tap ang **⋯** sa itaas, pagkatapos ay ang **Key code**. Nabubuksan din ito kapag na-tap ang kulay-abong linya.
 - Makikita mo ang kanilang key code: 20 digit sa limang pangkat ng apat.
-- Hilingin sa tao na basahin sa iyo ang **Aking key code**. Sa app sa telepono, nasa **Mga Setting** ito, sa ilalim ng **Proteksyon ng Account**. Sa web app, nasa **Mga Setting** ito, sa ilalim ng **ACCOUNT AT PAGKAKAKILANLAN**.
+- Hilingin sa tao na basahin sa iyo ang **Aking key code**. May sarili itong hanay sa **Mga Setting**, sa ilalim ng **Account at Pagkakakilanlan**, sa telepono at sa web app.
 - Suriin ito **nang personal, o sa isang tawag sa telepono o video** kung saan alam mong sila ito. Huwag itong suriin sa pamamagitan ng mensahe sa BeanPool: kung mali ang key, mali rin ang sinumang sumasagot.
 - Kung tumutugma ang bawat digit, talagang sila ang kausap mo sa chat na ito. Maaari mo nang i-tap ang **Markahan bilang na-verify**.
 

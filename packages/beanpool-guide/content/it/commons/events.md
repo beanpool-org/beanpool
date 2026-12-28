@@ -3,7 +3,7 @@ slug: events
 title: Eventi
 summary: Crea un evento, di persona o online, singolo o ricorrente; conferma la partecipazione, ricevi promemoria, condividilo e gestiscilo come organizzatore.
 related: event-chat, notifications, pin-locations, map-pins, polls
-source-hash: 435f0fc3b304de71
+source-hash: c545c71e20653ea6
 ---
 
 ## Trovare eventi
@@ -74,7 +74,7 @@ La voce include il nome, l'orario, il luogo e il link all'evento. Se in seguito 
 - Posiziona il pin sulla mappa: tocca la mappa, cerca con **Trova un indirizzo**, oppure tocca **Usa la mia posizione**. Tocca **Approssimativo (~100 m)** se non vuoi mostrare il punto esatto. Vedi "Dove va il tuo pin".
 - Una **Descrizione**, e almeno una **Foto** (ogni nuovo evento richiede una foto).
 - **Nota per chi partecipa:** tutti coloro che toccano Partecipo la vedono, a meno che tu non selezioni **Solo le persone che faccio entrare vedono la nota e la chat** (selezionato all'inizio nella comunità globale, dove chiunque può entrare in un minuto): in tal caso solo le persone che fai entrare vedono la nota e la chat dell'evento. Un buon posto per l'indirizzo esatto o il codice di un cancello; il nome del luogo è per tutti.
-- **Chi può vederlo:** l'intera comunità o un solo gruppo.
+- **Chi lo vede:** **Tutti**, o uno dei tuoi gruppi. La riga compare solo se fai parte di un gruppo.
 - Se sei custode di un progetto o di un'impresa o coordini un gruppo, **Pubblica come** ti consente di pubblicare l'evento a suo nome. Un gruppo organizza solo per i propri membri; un'impresa organizza per l'intera comunità, quindi un evento di un'impresa non è mai riservato a un solo gruppo.
 - Tocca **Crea**. Il tuo evento è nel Mercato e sulla Mappa.
 

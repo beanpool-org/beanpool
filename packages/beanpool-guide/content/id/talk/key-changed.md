@@ -3,7 +3,7 @@ slug: key-changed
 title: Saat kunci atau nama berubah
 summary: Arti baris abu-abu tentang kunci yang berubah, cara memeriksa kode kunci dengan orang tersebut, dan apa fungsi Tandai terverifikasi.
 related: messages, your-12-words, people
-source-hash: 1d4e5fca22d88b3d
+source-hash: 6c3bea26a02b9faa
 ---
 
 ## Apa artinya
@@ -29,7 +29,7 @@ Ponselmu tidak dapat membedakan kedua hal ini dengan sendirinya. Kamu bisa membe
 
 - Di obrolan, ketuk **⋯** di bagian atas, lalu **Kode kunci**. Mengetuk baris abu-abu juga membukanya.
 - Kamu melihat kode kunci mereka: 20 digit dalam lima kelompok yang masing-masing terdiri dari empat angka.
-- Minta orang tersebut membacakan **Kode kunci saya** untukmu. Di aplikasi ponsel, letaknya di **Pengaturan**, di bawah **Perlindungan Akun**. Di aplikasi web, letaknya di **Pengaturan**, di bawah **AKUN & IDENTITAS**.
+- Minta orang tersebut membacakan **Kode kunci saya** untukmu. Itu memiliki barisnya sendiri di **Pengaturan**, di bawah **AKUN & IDENTITAS**, baik di ponsel maupun di aplikasi web.
 - Periksa **secara langsung, atau melalui panggilan telepon atau video** saat kamu yakin itu memang mereka. Jangan memeriksanya melalui pesan di BeanPool: jika kuncinya salah, siapa pun yang menjawab juga bukan orang yang sebenarnya.
 - Jika setiap digit cocok, obrolan ini benar-benar dengan mereka. Kamu lalu dapat mengetuk **Tandai terverifikasi**.
 

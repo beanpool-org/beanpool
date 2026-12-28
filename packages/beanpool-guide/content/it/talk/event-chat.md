@@ -3,7 +3,7 @@ slug: event-chat
 title: Chat di eventi
 summary: Parla con gli organizzatori e con tutti i partecipanti all'evento.
 related: events, messages, pin-locations, reporting
-source-hash: 470a038ec48801a1
+source-hash: d816d1b3909789f2
 ---
 
 ## Chi vi partecipa
@@ -16,7 +16,7 @@ Ogni evento ha la propria chat. L'organizzatore e tutti coloro che hanno toccato
 - Quando qualcuno ci ha scritto, si trova anche in **Chat**, sotto **Gruppi**, contrassegnata con 📅 **Evento**. Nella web app si trova nella scheda **Chat**, insieme alle altre tue chat. Fino ad allora non compare in quegli elenchi: aprila dall'evento.
 - Sul telefono, anche le chat degli eventi che puoi leggere nelle altre comunità di cui sei membro su quel telefono si trovano sotto **Gruppi**, ciascuna con il nome della sua comunità sotto quello dell'evento. Toccane una per leggerla e scriverci: il telefono resta dove si trova, e ciò che scrivi va a quella comunità. Lì puoi silenziarla, o segnalare l'evento ai moderatori di quella comunità (tocca **⋮**, poi **Segnala evento**). Per aprire l'evento stesso, tocca **⋮**, poi **Apri Riverside ›** (con il nome di quella comunità). Se non partecipi più, o chi organizza non ti ha fatto entrare, la chat lo dice, con **Apri Riverside ›** sotto.
 
-In alto, un riquadro fissato mostra la **Nota per chi partecipa** dell'organizzatore, come l'indirizzo esatto. Tocca il nome dell'evento in cima (nella web app, **Visualizza evento**) per tornare alla pagina dell'evento.
+In alto, un riquadro fissato mostra la **Nota per chi partecipa** dell'organizzatore, come l'indirizzo esatto. Tocca il nome dell'evento in cima (nella web app, anche **⋮**, poi **Visualizza evento**) per tornare alla pagina dell'evento.
 
 ## Scrivere
 

@@ -80,9 +80,11 @@ describe('every focus trap goes round the controls that are drawn', () => {
 
         const [first, last] = width < 768 ? [top, bottom] : [own[0], own[own.length - 1]];
         act(() => last.focus());
-        fireEvent.keyDown(document.activeElement!, { key: 'Tab' });
+        // fireEvent answers false when the trap took the key. Left to the browser, it leaves the dialog from either end: with one
+        // button drawn, that is the only sign of it here.
+        expect(fireEvent.keyDown(document.activeElement!, { key: 'Tab' }), 'Tab on the last is the trap\'s').toBe(false);
         expect(first, 'Tab on the last goes round to the first').toHaveFocus();
-        fireEvent.keyDown(document.activeElement!, { key: 'Tab', shiftKey: true });
+        expect(fireEvent.keyDown(document.activeElement!, { key: 'Tab', shiftKey: true }), 'Shift+Tab on the first is the trap\'s').toBe(false);
         expect(last, 'Shift+Tab on the first goes round to the last').toHaveFocus();
     });
 

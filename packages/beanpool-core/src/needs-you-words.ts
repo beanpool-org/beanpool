@@ -2,7 +2,7 @@
  * The words of the "Needs you" lines a community's server counts for the member, one wording for the phone and the web.
  *
  * The server writes each line in English (apps/server routes/home-answer.ts) and sends the facts beside it: the admin
- * queue's counts, a group's name and new lines. Each app words the line from the facts in the member's own language; from
+ * queue's counts, a group's name and new lines, the person unread messages are from. Each app words the line from the facts in the member's own language; from
  * a server that sends none, the server's own sentence is shown (null here). Found by the 1.4.11 walk: two Home lines
  * stayed English in German and Hindi.
  */
@@ -63,7 +63,10 @@ export interface NodeNeedsLine {
     /** An admin line's parts, and the community's Decisions switch. */
     queue?: AdminQueueCount[];
     decisions?: boolean;
-    /** A group line's first group: its name and new lines (named in the words only while it is the only one). */
+    /**
+     * A group line's first group, or the person a message line is from: the name and the new lines (named in the words
+     * only while there is just the one). A person with no name is sent none.
+     */
     name?: string;
     lines?: number;
 }
@@ -76,6 +79,14 @@ export function nodeNeedsWords(item: NodeNeedsLine): string | null {
         case 'ask': return capitalFirst(inviteAskNeedsLine(item.count));
         case 'learn': return knowledgeToCheckLine(item.count);
         case 'group': return item.name && item.lines ? newGroupLinesWords(item.count, { name: item.name, lines: item.lines }) : null;
+        case 'message': {
+            // `count` is people, `lines` their unread messages. The same words as the phone's own line for the chats it
+            // holds (utils/needs-you.ts).
+            if (!item.lines) return null;
+            if (item.count > 1) return tn(item.count, 'Unread messages from {n} person', 'Unread messages from {n} people');
+            const name = item.name || t('Someone');
+            return item.lines === 1 ? t('Unread message from {name}', { name }) : tn(item.lines, '{n} unread message from {name}', '{n} unread messages from {name}', { name });
+        }
         default: return null;
     }
 }

@@ -5630,7 +5630,7 @@ describe('the web app draws the cards real content (DESIGN-home-wide-and-content
         // Pulse tile
         const pulseTile = screen.getByRole('button', { name: /How our LETS began/ });
         fireEvent.click(pulseTile);
-        expect(nav).toHaveBeenCalledWith('pulse');
+        expect(nav).toHaveBeenCalledWith('pulse', expect.any(String)); // the post's id goes with the tap
 
         // Deal
         const deal = screen.getByRole('button', { name: /Sourdough · with Ana/ });

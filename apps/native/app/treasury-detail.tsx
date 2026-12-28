@@ -568,7 +568,7 @@ export default function TreasuryDetailScreen() {
         const available = availableToBack;
         const amt = joinBacking_c;
         if (!isHundredths(amt) || amt < 0) {
-            Alert.alert(t('Invalid Backing'), t('Please enter 0 or a positive number of standing beans.'));
+            Alert.alert(t('Invalid Backing'), t('Please enter 0 or a positive number of standing Beans.'));
             return;
         }
         if (amt > available) {
@@ -849,8 +849,8 @@ export default function TreasuryDetailScreen() {
                                     <Text style={styles.escrowNotice}>
                                         {isFunded
                                             ? (project
-                                                ? t("🎉 This project reached its funding goal! Pledged funds are held securely in the project's account.")
-                                                : t("🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account."))
+                                                ? t("🎉 This project reached its funding goal! Pledged Beans are held securely in the project's account.")
+                                                : t("🎉 This enterprise reached its funding goal! Pledged Beans are held securely in the enterprise's account."))
                                             : (project
                                                 ? t("🔒 Pledges are held securely in the project's account, spendable only on transparent offers and needs that the whole community can see.")
                                                 : t("🔒 Pledges are held securely in the enterprise's account, spendable only on transparent offers and needs that the whole community can see."))}
@@ -1067,8 +1067,8 @@ export default function TreasuryDetailScreen() {
                                         accessible={true}
                                         accessibilityRole="alert"
                                         accessibilityLabel={project
-                                            ? t('Warning: Operator eats last. This project is currently in deficit with {amount} beans. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.', { amount: formatHundredths(balance) })
-                                            : t('Warning: Operator eats last. This enterprise is currently in deficit with {amount} beans. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.', { amount: formatHundredths(balance) })}
+                                            ? t('Warning: Operator eats last. This project is currently in deficit with {amount}. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.', { amount: beansAmount(balance) })
+                                            : t('Warning: Operator eats last. This enterprise is currently in deficit with {amount}. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.', { amount: beansAmount(balance) })}
                                         style={{ marginTop: 12, padding: 10, backgroundColor: colors.surface.app, borderRadius: 10, borderWidth: 1, borderColor: colors.feedback.warning.solid }}
                                     >
                                         <Text style={{ fontSize: 11, color: colors.feedback.warning.fg, fontWeight: '700', lineHeight: 16 }}>
@@ -1194,7 +1194,7 @@ export default function TreasuryDetailScreen() {
                                                         key={entry.id}
                                                         style={styles.ledgerRow}
                                                         accessible
-                                                        accessibilityLabel={tn(entry.runningBalance / 100, '{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.', '{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.', {
+                                                        accessibilityLabel={tn(entry.runningBalance / 100, '{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} Bean.', '{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} Beans.', {
                                                             flow: labels.flow, amount: signedBeans(entry.amount_c, entry.direction), what: labels.what, with: labels.with, when,
                                                             n: formatHundredths(entry.runningBalance),
                                                         })}

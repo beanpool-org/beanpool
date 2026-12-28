@@ -3022,10 +3022,10 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         <p className="text-[13px] leading-snug text-nature-700 dark:text-nature-400 mb-2">
                                             {/* "1 bean" for one, "beans" for more; a language with more forms has them. */}
                                             {commissionLink.redeemable > 0
-                                                ? tn(commissionLink.redeemable / 100, '{community} owes this community {n} bean of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.', '{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.', { community: commissionLink.name.replace(/ Link$/, ''), n: formatHundredths(commissionLink.redeemable) })
+                                                ? tn(commissionLink.redeemable / 100, '{community} owes this community {n} Bean of work. Commissioning this listing calls some of that in — the Beans come from the Commons, and the tab comes down.', '{community} owes this community {n} Beans of work. Commissioning this listing calls some of that in — the Beans come from the Commons, and the tab comes down.', { community: commissionLink.name.replace(/ Link$/, ''), n: formatHundredths(commissionLink.redeemable) })
                                                 : commissionLink.ceiling > 0
-                                                    ? tn(commissionLink.ceiling / 100, 'Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.', 'Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.', { n: formatHundredths(commissionLink.ceiling) })
-                                                    : t('Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.')}
+                                                    ? tn(commissionLink.ceiling / 100, 'Nothing is owed either way right now, so this would open a new tab of up to {n} Bean — within the ceiling set for this link.', 'Nothing is owed either way right now, so this would open a new tab of up to {n} Beans — within the ceiling set for this link.', { n: formatHundredths(commissionLink.ceiling) })
+                                                    : t('Nothing is owed either way right now, so this would open a new tab of Beans — within the ceiling set for this link.')}
                                         </p>
                                         {/* CONTRAST, measured rather than eyeballed. This panel sits on
                                             `bg-oat-50 dark:bg-nature-950`, and the review flagged amber-500 as
@@ -3077,7 +3077,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                             r.status === 'settled'
                                                                 ? t('Commissioned. {amount} to {community}, {drawn} of it drawn from the Commons.', { amount: beansAmount(r.amount_c), community, drawn: beansAmount(r.drawnFromCommons) })
                                                                 : r.status === 'pending'
-                                                                    ? t('Sent — still completing. It will finish on its own, or the beans come back.')
+                                                                    ? t('Sent — still completing. It will finish on its own, or the Beans come back.')
                                                                     : t('That did not go through, and nothing was spent.')
                                                         );
                                                         refreshCommissionCapacity();

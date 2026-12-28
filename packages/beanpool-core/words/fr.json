@@ -147,7 +147,7 @@
   "An example invitation.": "Une invitation d'exemple.",
   "Help earns Beans, getting help spends them, so help can go round, not just back.": "Aider fait gagner des haricots, recevoir de l'aide en fait dépenser : ainsi l'entraide circule au lieu de simplement revenir.",
   "A deal holds the Beans until the job is done. Neither side has to go first.": "Un accord retient les haricots jusqu'à ce que la tâche soit finie. Personne n'a à prendre de risque en premier.",
-  "Neighbours pool Beans for shared enterprises, and vote on what the pool funds.": "Les voisins mettent leurs haricots en commun pour des projets partagés et votent ce que le fonds finance.",
+  "Neighbours pool Beans for shared enterprises, and vote on what the pool pays for.": "Les voisins mettent leurs haricots en commun pour des entreprises partagées et votent ce que le fonds paie.",
   "Members decide together, and a Decision that passes carries itself out.": "Les membres décident ensemble, et une Décision adoptée s'exécute d'elle-même.",
   "A member vouches for each newcomer, so neighbours know who's who.": "Un membre répond de chaque arrivant, pour que les voisins sachent qui est qui.",
   "🏘️ An example · Why? ›": "🏘️ Un exemple · Pourquoi ? ›",
@@ -364,9 +364,9 @@
   "Member\u0004group role": "Membre",
   "Observer\u0004group role": "Observateur",
   "Make one of the observers a member first, then hand the lead to them.": "Faites d'abord d'un des observateurs un membre, puis confiez-lui la coordination.",
-  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
-    "one": "{name} reçoit {n} haricot. Les frais d'échange de 1.5% ({fee} haricots) vont aux Communs.",
-    "other": "{name} reçoit {n} haricots. Les frais d'échange de 1.5% ({fee} haricots) vont aux Communs."
+  "{name} receives {n} Bean. The {rate} market fee ({fee}) goes to the Commons.|{name} receives {n} Beans. The {rate} market fee ({fee}) goes to the Commons.": {
+    "one": "{name} reçoit {n} haricot. Les frais de marché de {rate} ({fee}) vont aux Communs.",
+    "other": "{name} reçoit {n} haricots. Les frais de marché de {rate} ({fee}) vont aux Communs."
   },
   "Enter an amount in Beans, like 40 or 12.50.": "Saisissez un montant en haricots, comme 40 ou 12.50.",
   "The amount must be more than 0 Beans.": "Le montant doit être supérieur à 0 haricot.",
@@ -2310,7 +2310,7 @@
   "Clear this notice": "Effacer cette notification",
   "Founding member": "Membre fondateur",
   "Here since the community began": "Présent depuis les débuts de la communauté",
-  "{tier} tier · tap to reach out": "Rang {tier} · toucher pour contacter",
+  "{tier} level · tap to reach out": "Niveau {tier} · toucher pour contacter",
   "🌱 Invited by {name}": "🌱 Invitation de {name}",
   "{list}, {item}": "{list}, {item}",
   "Pending ({count})": "En attente ({count})",
@@ -3073,7 +3073,10 @@
   "How many Beans?": "Combien de haricots ?",
   "About (optional)": "À propos (facultatif)",
   "{name} chooses whether to pay. Nothing is taken by itself.": "{name} choisit de payer ou non. Rien n’est prélevé automatiquement.",
-  "You receive {net} of {n} Beans: 1.5% goes to the community.": "Vous recevez {net} sur {n} haricots : 1,5 % va à la communauté.",
+  "You receive {net} of {n} Bean: {rate} goes to the Commons.|You receive {net} of {n} Beans: {rate} goes to the Commons.": {
+    "one": "Vous recevez {net} sur {n} haricot : {rate} va aux Communs.",
+    "other": "Vous recevez {net} sur {n} haricots : {rate} va aux Communs."
+  },
   "Send bill": "Envoyer la facture",
   "{name} · {whatFor} · {n} Beans · sent {date} · not paid": "{name} · {whatFor} · {n} haricots · envoyée le {date} · non payée",
   "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received": "{name} · {whatFor} · {n} haricots · payée le {date} · {net} haricots reçus",
@@ -3101,7 +3104,10 @@
   "Bill from {name}: {whatFor} · {n} Beans": "Facture de {name} : {whatFor} · {n} haricots",
   "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans": "Facture de {name}, avec qui vous n’avez pas encore échangé : {whatFor} · {n} haricots",
   "Bill · {whatFor}": "Facture · {whatFor}",
-  "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).": "{name} a payé votre facture : {whatFor} · {n} haricots ({net} après les 1,5 % de la communauté).",
+  "{name} paid your bill: {whatFor} · {n} Bean ({net} after the {rate} market fee).|{name} paid your bill: {whatFor} · {n} Beans ({net} after the {rate} market fee).": {
+    "one": "{name} a payé votre facture : {whatFor} · {n} haricot ({net} après les frais de marché de {rate}).",
+    "other": "{name} a payé votre facture : {whatFor} · {n} haricots ({net} après les frais de marché de {rate})."
+  },
   "You've sent {n} bill today. More from {time}.|You've sent {n} bills today. More from {time}.": {
     "one": "Vous avez envoyé {n} facture aujourd’hui. Vous pourrez en envoyer d’autres à partir de {time}.",
     "other": "Vous avez envoyé {n} factures aujourd’hui. Vous pourrez en envoyer d’autres à partir de {time}."
@@ -3992,9 +3998,13 @@
     "one": "🤝 {n} haricot en fiducie",
     "other": "🤝 {n} haricots en fiducie"
   },
-  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+  "{n} Bean is held in trust, for {units}.|{n} Beans are held in trust, for {units}.": {
     "one": "{n} haricot est en fiducie, en paiement de {units}.",
     "other": "{n} haricots sont en fiducie, en paiement de {units}."
+  },
+  "{n} Bean is held in trust, for {units} of work.|{n} Beans are held in trust, for {units} of work.": {
+    "one": "{n} haricot est en fiducie, en paiement de {units} de travail.",
+    "other": "{n} haricots sont en fiducie, en paiement de {units} de travail."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} haricot est en fiducie.",

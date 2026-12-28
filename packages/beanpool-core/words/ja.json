@@ -134,7 +134,7 @@
   "An example invitation.": "招待の例。",
   "Help earns Beans, getting help spends them, so help can go round, not just back.": "手助けすると豆を受け取り、手助けを受けると豆を支払います。こうして助け合いは一対一にとどまらず循環します。",
   "A deal holds the Beans until the job is done. Neither side has to go first.": "取引は仕事が終わるまで豆を預かります。どちらか一方が先にリスクを負う必要はありません。",
-  "Neighbours pool Beans for shared enterprises, and vote on what the pool funds.": "近隣の仲間と共有事業のために豆をプールし、資金の使い道を投票で決めます。",
+  "Neighbours pool Beans for shared enterprises, and vote on what the pool pays for.": "近隣の仲間と共有事業のために豆をプールし、そこから何を支払うかを投票で決めます。",
   "Members decide together, and a Decision that passes carries itself out.": "メンバーが一緒に決定し、可決された決定は自動的に実行に移されます。",
   "A member vouches for each newcomer, so neighbours know who's who.": "既存メンバーが新しい人を保証するため、近隣の誰もが互いを知ることができます。",
   "🏘️ An example · Why? ›": "🏘️ 一例 · その理由 ›",
@@ -340,8 +340,8 @@
   "Member\u0004group role": "メンバー",
   "Observer\u0004group role": "オブザーバー",
   "Make one of the observers a member first, then hand the lead to them.": "まずオブザーバーの1人をメンバーにしてから、リーダー役を引き継いでください。",
-  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
-    "other": "{name}が{n}豆を受け取ります。1.5%の取引手数料（{fee}豆）はコモンズに送られます。"
+  "{name} receives {n} Bean. The {rate} market fee ({fee}) goes to the Commons.|{name} receives {n} Beans. The {rate} market fee ({fee}) goes to the Commons.": {
+    "other": "{name}が{n}豆を受け取ります。{rate}のマーケット手数料（{fee}）はコモンズに送られます。"
   },
   "Enter an amount in Beans, like 40 or 12.50.": "40や12.50のように、豆の数量を入力してください。",
   "The amount must be more than 0 Beans.": "数量は0豆より多くある必要があります。",
@@ -2232,7 +2232,7 @@
   "Clear this notice": "この通知をクリア",
   "Founding member": "創設メンバー",
   "Here since the community began": "コミュニティ創設当初からのメンバー",
-  "{tier} tier · tap to reach out": "{tier}ランク · タップして連絡",
+  "{tier} level · tap to reach out": "{tier}レベル · タップして連絡",
   "🌱 Invited by {name}": "🌱 {name}による招待",
   "{list}, {item}": "{list}、{item}",
   "Pending ({count})": "保留中（{count}）",
@@ -2931,7 +2931,9 @@
   "How many Beans?": "豆の数量は？",
   "About (optional)": "対象（任意）",
   "{name} chooses whether to pay. Nothing is taken by itself.": "{name}が支払うかどうかを選びます。自動で引き落とされることはありません。",
-  "You receive {net} of {n} Beans: 1.5% goes to the community.": "{n}豆のうち{net}を受け取ります（1.5%はコミュニティに入ります）。",
+  "You receive {net} of {n} Bean: {rate} goes to the Commons.|You receive {net} of {n} Beans: {rate} goes to the Commons.": {
+    "other": "{n}豆のうち{net}を受け取ります（{rate}はコモンズに入ります）。"
+  },
   "Send bill": "請求を送る",
   "{name} · {whatFor} · {n} Beans · sent {date} · not paid": "{name} · {whatFor} · {n}豆 · {date}送信 · 未払い",
   "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received": "{name} · {whatFor} · {n}豆 · {date}支払い済み · {net}豆受取",
@@ -2959,7 +2961,9 @@
   "Bill from {name}: {whatFor} · {n} Beans": "{name}からの請求：{whatFor} · {n}豆",
   "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans": "まだ取引したことのない{name}からの請求：{whatFor} · {n}豆",
   "Bill · {whatFor}": "請求 · {whatFor}",
-  "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).": "{name}があなたの請求を支払いました：{whatFor} · {n}豆（コミュニティへの1.5%を差し引き、{net}）。",
+  "{name} paid your bill: {whatFor} · {n} Bean ({net} after the {rate} market fee).|{name} paid your bill: {whatFor} · {n} Beans ({net} after the {rate} market fee).": {
+    "other": "{name}があなたの請求を支払いました：{whatFor} · {n}豆（{rate}のマーケット手数料を差し引き、{net}）。"
+  },
   "You've sent {n} bill today. More from {time}.|You've sent {n} bills today. More from {time}.": {
     "other": "今日はすでに{n}件の請求を送りました。次は{time}から送れます。"
   },
@@ -3816,8 +3820,11 @@
   "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
     "other": "🤝 {n}豆を預かり中"
   },
-  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+  "{n} Bean is held in trust, for {units}.|{n} Beans are held in trust, for {units}.": {
     "other": "{units}分の{n}豆が預かり中です。"
+  },
+  "{n} Bean is held in trust, for {units} of work.|{n} Beans are held in trust, for {units} of work.": {
+    "other": "{units}分の仕事に対する{n}豆が預かり中です。"
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "other": "{n}豆が預かり中です。"

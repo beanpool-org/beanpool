@@ -822,7 +822,7 @@
   "Browse files": "Dosyalara göz at",
   "Offer": "Teklif",
   "Need": "İhtiyaç",
-  "💸 {cash} for fuel or materials, at cost. Time and tools are beans. Agree the details in chat — the app never handles the money.": "💸 Yakıt veya malzemeler için maliyetine {cash}. Zaman ve aletler fasulyedir. Detayları sohbette kararlaştırın — uygulama paraya asla dokunmaz.",
+  "💸 {cash} for fuel or materials, at cost. Time and tools are Beans. Agree the details in chat — the app never handles the money.": "💸 Yakıt veya malzemeler için maliyetine {cash}. Zaman ve aletler fasulyedir. Detayları sohbette kararlaştırın — uygulama paraya asla dokunmaz.",
   "Cash also needed": "Nakit de gerekli",
   "Cash offered too": "Nakit de ödenir",
   "Only {group} can see this": "Bunu yalnızca {group} görebilir",
@@ -854,7 +854,7 @@
   "Already Updated": "Zaten Güncellendi",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "Bu işlem başka bir cihazda zaten iptal edildi veya tamamlandı. Akışın otomatik olarak yenilenecektir.",
   "✅ Deal Completed": "✅ Takas Tamamlandı",
-  "This deal has concluded successfully and credits have been processed on the Ledger.": "Bu takas başarıyla sonuçlandı ve krediler Deftere işlendi.",
+  "This deal has concluded successfully and the Beans have been processed on the Ledger.": "Bu takas başarıyla sonuçlandı ve fasulyeler Deftere işlendi.",
   "✏️ Edit Post": "✏️ İlanı Düzenle",
   "Title": "Başlık",
   "Description": "Açıklama",
@@ -1375,7 +1375,7 @@
   "Failed to create group": "Grup oluşturulamadı",
   "Create a Group": "Grup Oluştur",
   "Close create group modal": "Grup oluşturma penceresini kapat",
-  "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust or voting standing.": "Grup, herkesle değil belirli kişilerle konuşabileceğin bir yerdir. Fasulye tutmaz ve güven ya da oy hakkı sağlamaz.",
+  "A group is a place to talk to some people rather than everyone. It does not hold Beans and gives you no extra trust or votes.": "Grup, herkesle değil belirli kişilerle konuşabileceğin bir yerdir. Fasulye tutmaz ve güven ya da oy hakkı sağlamaz.",
   "Group Name *": "Grup Adı *",
   "e.g. Riverside Garden Crew, Solar Guild": "ör. Riverside Bahçe Ekibi, Güneş Birliği",
   "Purpose / Description": "Amaç / Açıklama",
@@ -2120,8 +2120,6 @@
   },
   "Join policy: {policy}": "Katılım kuralı: {policy}",
   "View Details →": "Ayrıntıları Gör →",
-  "About the Commons Pool": "Ortak Havuz Hakkında",
-  "Commons Pool": "Ortak Havuz",
   "Voice credits": "Oy kredileri",
   "For money votes · opens after your first completed trade": "Mali oylamalar için · ilk tamamlanan takasından sonra açılır",
   "For money votes · from completed trades · N votes cost N×N": "Mali oylamalar için · tamamlanan takaslardan · N oyun maliyeti N×N",
@@ -2197,7 +2195,7 @@
   "HOW TO USE THE APP": "UYGULAMA NASIL KULLANILIR",
   "THE BEANPOOL PROJECT": "BEANPOOL PROJESİ",
   "The public website, to share with friends": "Arkadaşlarla paylaşmak için herkese açık web sitesi",
-  "BeanPool: trade with your neighbours using beans. {url}": "BeanPool: komşularınla fasulye kullanarak takas yap. {url}",
+  "BeanPool: trade with your neighbours using Beans. {url}": "BeanPool: komşularınla fasulye kullanarak takas yap. {url}",
   "Share beanpool.org": "beanpool.org'u paylaş",
   "BeanPool v{version} ({build})": "BeanPool v{version} ({build})",
   "Guide version {version} · built into the app": "Rehber sürümü {version} · uygulamaya yerleşik",
@@ -2383,27 +2381,27 @@
   "Show more avatars": "Daha fazla avatar göster",
   "Use Selected Avatar": "Seçilen Avatarı Kullan",
   "My Trade": "Takaslarım",
-  "Credits transacted through community exchange": "Topluluk takası yoluyla işlem gören krediler",
-  "Transaction Fee": "İşlem Ücreti",
-  "Flat 1.5% fee on completed marketplace trades (direct member transfers are free)": "Tamamlanan pazar yeri takaslarında %1,5 sabit ücret (üyeler arası doğrudan transferler ücretsizdir)",
+  "Beans transacted through community exchange": "Topluluk takası yoluyla işlem gören fasulyeler",
+  "Market fee": "Pazar Ücreti",
+  "Flat {rate} market fee on completed marketplace trades (direct member transfers are free)": "Tamamlanan pazar yeri takaslarında {rate} sabit pazar ücreti (üyeler arası doğrudan transferler ücretsizdir)",
   "Circulation Fee": "Dolaşım Ücreti",
   "Progressive monthly contribution from positive balances": "Pozitif bakiyelerden kademeli aylık katkı",
   "Community fund growing from all community and circulation fee contributions": "Tüm topluluk ve dolaşım ücreti katkılarıyla büyüyen topluluk fonu",
   "Decisions & Polls": "Kararlar ve Anketler",
   "Binding Decisions and feed Polls (1m1v for roles/polls; QV for pool grants)": "Bağlayıcı Kararlar ve akış Anketleri (roller/anketler için 1ü1o; havuz hibeleri için KO)",
   "Enterprises & Grants": "Girişimler ve Hibeler",
-  "Passed initiatives funded automatically from the Commons Pool": "Kabul edilen girişimler otomatik olarak Ortak Havuz'dan fonlanır",
+  "Passed initiatives funded automatically from the Commons": "Kabul edilen girişimler otomatik olarak Ortak Alan'dan fonlanır",
   "How It Works": "Nasıl Çalışır",
   "The Community Commons is a self-sustaining fund that redistributes value back to the community through democratically-voted projects.": "Topluluk Ortak Alanı, demokratik olarak oylanan projeler aracılığıyla değeri topluluğa geri dağıtan, kendi kendini sürdüren bir fondur.",
   "CURRENT COMMONS BALANCE": "GÜNCEL ORTAK HAVUZ BAKİYESİ",
   "SOLVENCY & ACCOUNT PRUNING": "ÖDEME GÜCÜ VE HESAP AYIKLAMA",
   "As a zero-sum mutual credit network, pruning inactive accounts requires balancing the ledger:": "Sıfır toplamlı bir karşılıklı kredi ağı olarak, etkin olmayan hesapları ayıklamak defterin dengelenmesini gerektirir:",
-  "{label} If an inactive account is pruned with a negative balance, the Commons Pool pays off their outstanding debt to maintain zero-sum equilibrium.": "{label} Etkin olmayan bir hesap negatif bakiye ile ayıklanırsa, sıfır toplam dengesini korumak için ödenmemiş borcunu Ortak Havuz öder.",
+  "{label} If an inactive account is pruned with a negative balance, the Commons pays off their outstanding debt to maintain zero-sum equilibrium.": "{label} Etkin olmayan bir hesap negatif bakiye ile ayıklanırsa, sıfır toplam dengesini korumak için ödenmemiş borcunu Ortak Alan öder.",
   "Bad Debt Payouts:": "Batık Borç Ödemeleri:",
-  "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons Pool to recycle the dormant value.": "{label} Etkin olmayan bir hesap pozitif bakiye ile ayıklanırsa, topluluk fazlalığı geri alır ve atıl değeri yeniden dolaşıma sokmak için Ortak Havuz'a aktarır.",
+  "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons to recycle the dormant value.": "{label} Etkin olmayan bir hesap pozitif bakiye ile ayıklanırsa, topluluk fazlalığı geri alır ve atıl değeri yeniden dolaşıma sokmak için Ortak Alan'a aktarır.",
   "Surplus Reclaims:": "Fazlalık Geri Alımları:",
   "Circulation Fees": "Dolaşım Ücretleri",
-  "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each tier is charged at that tier's rate.": "Dolaşım Ücreti, pozitif bakiyelerden alınan bir {contribution} katkısıdır. Kademeli dilimler gibi, bakiyenin yalnızca her dilim içindeki kısmına o dilimin oranı uygulanır.",
+  "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each bracket is charged at that bracket's rate.": "Dolaşım Ücreti, pozitif bakiyelerden alınan bir {contribution} katkısıdır. Kademeli dilimler gibi, bakiyenin yalnızca her dilim içindeki kısmına o dilimin oranı uygulanır.",
   "progressive monthly contribution": "kademeli aylık katkı",
   "{rate}%": "%{rate}",
   "EXAMPLE": "ÖRNEK",
@@ -2418,18 +2416,14 @@
     "one": "{n} oy",
     "other": "{n} oy"
   },
-  "{n} credit|{n} credits": {
-    "one": "{n} kredi",
-    "other": "{n} kredi"
-  },
-  "HOW CREDITS ARE EARNED": "KREDİLER NASIL KAZANILIR",
-  "Voice credits come from your {trades} — the beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.": "Oy kredileri {trades} ile elde edilir — diğer üyelerle takas ettiğin ve takas ortağı başına bir sınıra kadar sayılan fasulyelerdir. Topluluk parası hakkındaki her Kararda tam tutarı tekrar alırsın; asla tükenmezler. Topluluk parası oylaması, ilk tamamlanan takasından sonra açılır.",
+  "HOW VOICE CREDITS ARE EARNED": "OY KREDİLERİ NASIL KAZANILIR",
+  "Voice credits come from your {trades} — the Beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.": "Oy kredileri {trades} ile elde edilir — diğer üyelerle takas ettiğin ve takas ortağı başına bir sınıra kadar sayılan fasulyelerdir. Topluluk parası hakkındaki her Kararda tam tutarı tekrar alırsın; asla tükenmezler. Topluluk parası oylaması, ilk tamamlanan takasından sonra açılır.",
   "completed trades": "tamamlanan takaslarından",
   "PROCESS": "SÜREÇ",
   "2. Voting opens at once and runs for 7 days; members who joined before it opened can vote": "2. Oylama hemen açılır ve 7 gün sürer; açılmadan önce katılan üyeler oy kullanabilir",
   "3. Ballots are secret — everyone sees the totals and their own vote": "3. Oylar gizlidir — herkes toplamları ve yalnızca kendi oyunu görür",
   "4. Votes on community money cost voice credits; other Decisions are one member, one vote": "4. Topluluk parası oylamaları oy kredisi gerektirir; diğer Kararlar bir üye, bir oydur",
-  "5. At close, passed Decisions execute automatically — the node transfers approved funds to the enterprise account.": "5. Kapanışta, kabul edilen Kararlar otomatik olarak yürütülür — sunucu onaylanan fonları girişim hesabına aktarır.",
+  "5. At close, passed Decisions execute automatically — your community's server transfers the approved Beans to the enterprise account.": "5. Kapanışta, kabul edilen Kararlar otomatik olarak yürütülür — sunucu onaylanan fasulyeleri girişim hesabına aktarır.",
   "Community Commons": "Topluluk Ortak Alanı",
   "Suspend Member": "Üyeyi Askıya Al",
   "Unsuspend Member": "Üyenin Askısını Kaldır",
@@ -2449,7 +2443,7 @@
   "PASSED": "KABUL EDİLDİ",
   "FAILED": "REDDEDİLDİ",
   "UNRESOLVED": "ÇÖZÜME KAVUŞMADI",
-  "PASSED QUEUED FOR FUNDS": "KABUL EDİLDİ FON İÇİN SIRADA",
+  "PASSED, WAITING FOR BEANS": "KABUL EDİLDİ, FASULYE BEKLİYOR",
   "EXECUTION PENDING GRACE": "YÜRÜTME EK SÜRE BEKLİYOR",
   "EXECUTION BLOCKED": "YÜRÜTME ENGELLENDİ",
   "EXECUTION VOID": "YÜRÜTME GEÇERSİZ",
@@ -2483,15 +2477,15 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ Açık bir kararın var. Yenisini açmadan önce sonuçlanmasını bekle.",
   "No open decisions right now": "Şu anda açık karar yok",
   "Community decisions appear here when members propose binding actions.": "Üyeler bağlayıcı eylemler önerdiğinde topluluk kararları burada görünür.",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
-    "one": "Bakiyeler gizlidir: yalnızca bu oylamada oy kullanabilen üyeler {name} adlı kişinin bakiyesini ve borcunu görür. Ortak Havuz'da {n} fasulye bulunmaktadır.",
-    "other": "Bakiyeler gizlidir: yalnızca bu oylamada oy kullanabilen üyeler {name} adlı kişinin bakiyesini ve borcunu görür. Ortak Havuz'da {n} fasulye bulunmaktadır."
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Beans.": {
+    "one": "Bakiyeler gizlidir: yalnızca bu oylamada oy kullanabilen üyeler {name} adlı kişinin bakiyesini ve borcunu görür. Ortak Alan'da {n} fasulye bulunmaktadır.",
+    "other": "Bakiyeler gizlidir: yalnızca bu oylamada oy kullanabilen üyeler {name} adlı kişinin bakiyesini ve borcunu görür. Ortak Alan'da {n} fasulye bulunmaktadır."
   },
-  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
-    "one": "{name} adlı kişinin bakiyesi −{n} fasulyedir. Üyeyi çıkarmak bu {n} fasulyeyi, şu anda {pool} tutan Ortak Havuz'a borç olarak yansıtır.",
-    "other": "{name} adlı kişinin bakiyesi −{n} fasulyedir. Üyeyi çıkarmak bu {n} fasulyeyi, şu anda {pool} tutan Ortak Havuz'a borç olarak yansıtır."
+  "{name}'s balance is −{n} Bean. Removing them charges that {n} to the Commons, which currently holds {pool}.|{name}'s balance is −{n} Beans. Removing them charges that {n} to the Commons, which currently holds {pool}.": {
+    "one": "{name} adlı kişinin bakiyesi −{n} fasulyedir. Üyeyi çıkarmak bu {n} fasulyeyi, şu anda {pool} tutan Ortak Alan'a borç olarak yansıtır.",
+    "other": "{name} adlı kişinin bakiyesi −{n} fasulyedir. Üyeyi çıkarmak bu {n} fasulyeyi, şu anda {pool} tutan Ortak Alan'a borç olarak yansıtır."
   },
-  "{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.": "{name} adlı kişinin borcu yoktur. Üyeyi çıkarmak, şu anda {pool} tutan Ortak Havuz'a hiçbir yük getirmez.",
+  "{name} has no debt. Removing them charges nothing to the Commons, which currently holds {pool}.": "{name} adlı kişinin borcu yoktur. Üyeyi çıkarmak, şu anda {pool} tutan Ortak Alan'a hiçbir yük getirmez.",
   "Quadratic": "Kuadratik",
   "1m1v": "1ü1o",
   "a member": "bir üye",
@@ -2504,9 +2498,9 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "Sonuç: Evet {yes} (%{pct}) · Hayır {no}",
   "Needs {pct}%": "%{pct} gerekiyor",
   "Support progress": "Destek ilerlemesi",
-  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
-    "one": "Oy: {count} (Maliyet: {n} kredi)",
-    "other": "Oy: {count} (Maliyet: {n} kredi)"
+  "Votes: {count} (Cost: {n} voice credit)|Votes: {count} (Cost: {n} voice credits)": {
+    "one": "Oy: {count} (Maliyet: {n} oy kredisi)",
+    "other": "Oy: {count} (Maliyet: {n} oy kredisi)"
   },
   "Decrease votes": "Oyları azalt",
   "Decreases vote count from {n}": "Oy sayısını {n} değerinden azaltır",
@@ -2588,11 +2582,11 @@
   "Remove a lead keeper or project leader": "Bir baş sorumluyu veya proje liderini görevden alma",
   "Replace an enterprise's lead keeper or a project's leader": "Bir girişimin baş sorumlusunu veya bir projenin liderini değiştirme",
   "Give Beans to a project or enterprise": "Bir projeye veya girişime Fasulye verme",
-  "Pay Beans from the Commons pool straight into a project's or enterprise's account": "Fasulyeleri doğrudan Ortak Havuz'dan bir projenin veya girişimin hesabına ödeme",
+  "Pay Beans from the Commons straight into a project's or enterprise's account": "Fasulyeleri doğrudan Ortak Alan'dan bir projenin veya girişimin hesabına ödeme",
   "Hardship Grant": "Zor Durum Hibesi",
-  "Direct emergency support grant from Commons pool to a member": "Ortak Havuz'dan bir üyeye doğrudan acil destek hibesi",
+  "Direct emergency support grant from the Commons to a member": "Ortak Alan'dan bir üyeye doğrudan acil destek hibesi",
   "Pay off a project's or enterprise's debt": "Bir projenin veya girişimin borcunu kapatma",
-  "The Commons pool takes on the debt of a project or enterprise that can't pay it": "Ortak Havuz, ödeyemeyen bir projenin veya girişimin borcunu üstlenir",
+  "The Commons takes on the debt of a project or enterprise that can't pay it": "Ortak Alan, ödeyemeyen bir projenin veya girişimin borcunu üstlenir",
   "Missing leader": "Eksik lider",
   "Please enter the leader's callsign or public key.": "Lütfen liderin çağrı kodunu veya genel anahtarını girin.",
   "The leader to remove: callsign or public key": "Görevden alınacak lider: çağrı kodu veya genel anahtar",
@@ -2620,7 +2614,7 @@
   "Failed to propose decision": "Karar önerilemedi",
   "Close modal": "Pencereyi kapat",
   "What does this decision touch? (§3.6)": "Bu karar neyi kapsıyor? (§3.6)",
-  "e.g. Grant 200 beans to the Tool Library": "ör. Alet Kütüphanesine 200 fasulye hibe et",
+  "e.g. Grant 200 Beans to the Tool Library": "ör. Alet Kütüphanesine 200 fasulye hibe et",
   "Description & Case": "Açıklama ve Gerekçe",
   "Explain why this decision is needed, what will be done, and who is responsible.": "Bu karara neden ihtiyaç duyulduğunu, ne yapılacağını ve kimin sorumlu olduğunu açıkla.",
   "Select Specific Effect": "Belirli Bir Sonuç Seç",
@@ -2725,7 +2719,6 @@
     "one": "{sign}{n} Fasulye",
     "other": "{sign}{n} Fasulye"
   },
-  "Commons pool": "Ortak havuz",
   "About the Commons": "Ortak Alan Hakkında",
   "Pause": "Duraklat",
   "Green Bean\u0004avatar": "Yeşil Fasulye",
@@ -2885,7 +2878,7 @@
   "Because of the vouching system, we don't need invasive KYC (Know Your Customer) checks. Trust is maintained peer-to-peer!": "Kefalet sistemi sayesinde müdahaleci kimlik doğrulama (KYC) kontrollerine ihtiyacımız yok. Güven doğrudan kullanıcılar arasında sürdürülür!",
   "Invites & Vouching": "Davetler ve Kefalet",
   "💡 Pricing Guide": "💡 Fiyatlandırma Kılavuzu",
-  "BeanPool uses a mutual credit system. Since credits represent real value and time, we recommend following this general pricing guide for your offers and needs.": "BeanPool karşılıklı bir kredi sistemi kullanır. Krediler gerçek değeri ve zamanı temsil ettiğinden, teklifleriniz ve ihtiyaçlarınız için bu genel fiyatlandırma kılavuzunu izlemenizi öneririz.",
+  "BeanPool uses a mutual credit system. Since Beans represent real value and time, we recommend following this general pricing guide for your offers and needs.": "BeanPool karşılıklı bir kredi sistemi kullanır. Fasulyeler gerçek değeri ve zamanı temsil ettiğinden, teklifleriniz ve ihtiyaçlarınız için bu genel fiyatlandırma kılavuzunu izlemenizi öneririz.",
   "SUGGESTED PRICING BRACKETS": "ÖNERİLEN FİYAT DİLİMLERİ",
   "Gifts, freebies, and community contributions.": "Hediyeler, ücretsiz şeyler ve topluluk katkıları.",
   "Small favours, home produce, quick tasks, or simple tools.": "Küçük iyilikler, ev yapımı ürünler, hızlı işler veya basit aletler.",
@@ -2895,17 +2888,17 @@
   "Browse 500+ community price estimates": "500'den fazla topluluk fiyat tahminine göz atın",
   "Browse 500+ Community Estimates →": "500+ Topluluk Tahminine Göz Atın →",
   "These are just guidelines. You are free to negotiate prices with other members based on your own needs and the value of your time!": "Bunlar yalnızca genel kurallardır. Kendi ihtiyaçlarınıza ve zamanınızın değerine göre diğer üyelerle fiyat pazarlığı yapmakta özgürsünüz!",
-  "🔒 Transaction Fee": "🔒 İşlem Ücreti",
-  "To protect the integrity of the community ledger, BeanPool applies a flat **1.5% Transaction Fee** on completed marketplace trades. Direct member-to-member transfers are free.": "Topluluk defterinin bütünlüğünü korumak için BeanPool, tamamlanan pazar takaslarında sabit **%1.5 İşlem Ücreti** uygular. Üyeler arası doğrudan transferler ücretsizdir.",
-  "**🌱 100% Community-Owned:** This fee is never taken for private profit. All collected credits remain fully inside the Commons Pool to support local project grants and guarantee system solvency.": "**🌱 %100 Topluluğa Ait:** Bu ücret asla özel kâr amacıyla alınmaz. Toplanan tüm krediler, yerel proje hibelerini desteklemek ve sistemin mali güvencesini sağlamak için tamamen Ortak Alan Havuzunda kalır.",
+  "🔒 Market fee": "🔒 Pazar Ücreti",
+  "To protect the integrity of the community ledger, BeanPool applies a flat **{rate} market fee** on completed marketplace trades. Direct member-to-member transfers are free.": "Topluluk defterinin bütünlüğünü korumak için BeanPool, tamamlanan pazar takaslarında sabit **{rate} Pazar Ücreti** uygular. Üyeler arası doğrudan transferler ücretsizdir.",
+  "**🌱 100% Community-Owned:** This fee is never taken for private profit. All the Beans collected stay in the Commons to support local project grants and guarantee system solvency.": "**🌱 %100 Topluluğa Ait:** Bu ücret asla özel kâr amacıyla alınmaz. Toplanan tüm fasulyeler, yerel proje hibelerini desteklemek ve sistemin mali güvencesini sağlamak için Ortak Alan'da kalır.",
   "WHY DO WE COLLECT FEES?": "NEDEN ÜCRET TOPLUYORUZ?",
   "Solvency & Balance": "Ödeme Gücü ve Denge",
-  "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons Pool to cover write-offs of unpaid debts.": "Sıfır toplamlı bir karşılıklı kredi ağı olarak, etkin olmayan hesapların silinmesi defterin dengelenmesini gerektirir. Bu ücretler, ödenmemiş borçların silinmesini karşılamak için Ortak Alan Havuzunu fonlar.",
+  "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons to cover write-offs of unpaid debts.": "Sıfır toplamlı bir karşılıklı kredi ağı olarak, etkin olmayan hesapların silinmesi defterin dengelenmesini gerektirir. Bu ücretler, ödenmemiş borçların silinmesini karşılamak için Ortak Alan'ı fonlar.",
   "Circulation Fee Gap": "Dolaşım Ücreti Açığı",
   "In active economies, members spend earned Beans quickly (staying in the fee-free green zone under 200 Beans). Holding fees alone are insufficient to cover defaults.": "Aktif ekonomilerde üyeler kazandıkları fasulyeleri hızla harcarlar (200 Fasulye altındaki ücretsiz yeşil bölgede kalarak). Bakiye tutma ücretleri tek başına temerrütleri karşılamaya yetmez.",
   "Community Projects": "Topluluk Projeleri",
-  "Any surplus in the Commons Pool beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.": "Ortak Alan Havuzunda ödeme gücünü korumanın ötesindeki herhangi bir fazlalık, topluluk Kararları aracılığıyla topluluk girişimlerine ve projelerine geri aktarılır.",
-  "The **1.5% fee** is only applied when credits are successfully released to the recipient. Trust wallet deposits and cancellations (refunds) are completely fee-exempt.": "**%1.5 ücret** yalnızca krediler alıcıya başarıyla aktarıldığında uygulanır. Güven cüzdanı yatırımları ve iptaller (iadeler) tamamen ücretten muaftır.",
+  "Any surplus in the Commons beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.": "Ortak Alan'da ödeme gücünü korumanın ötesindeki herhangi bir fazlalık, topluluk Kararları aracılığıyla topluluk girişimlerine ve projelerine geri aktarılır.",
+  "The **{rate} market fee** is only applied when Beans held in trust are successfully released. Holding them and cancelled deals (the Beans go back) are completely fee-exempt.": "**{rate} pazar ücreti** yalnızca güvencede tutulan fasulyeler başarıyla aktarıldığında uygulanır. Fasulyelerin güvencede tutulması ve iptal edilen takaslar (fasulyeler geri döner) tamamen ücretten muaftır.",
   "Pricing & Fees": "Fiyatlandırma ve Ücretler",
   "yesterday": "dün",
   "{n} day ago|{n} days ago": {
@@ -2992,11 +2985,11 @@
   "This project only holds {amount}.": "Bu proje yalnızca {amount} tutuyor.",
   "This enterprise only holds {amount}.": "Bu girişim yalnızca {amount} tutuyor.",
   "Swept to the Commons 🌱": "Ortak'a aktarıldı 🌱",
-  "{amount} moved from {name} into the shared Commons pool.": "{name} hesabından paylaşılan Ortak havuzuna {amount} aktarıldı.",
+  "{amount} moved from {name} into the Commons.": "{name} hesabından Ortak Alan'a {amount} aktarıldı.",
   "Sweep failed": "Aktarma başarısız oldu",
   "Could not sweep to the Commons.": "Ortak'a aktarılamadı.",
   "Invalid Backing": "Geçersiz Destek",
-  "Please enter 0 or a positive number of standing beans.": "Lütfen 0 veya pozitif bir fasulye güvencesi gir.",
+  "Please enter 0 or a positive number of standing Beans.": "Lütfen 0 veya pozitif bir fasulye güvencesi gir.",
   "Exceeds Available Standing": "Kullanılabilir Güvenceyi Aşıyor",
   "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "one": "Bu projeyi desteklemek için kullanılabilir {n} fasulye güvencen var.",
@@ -3080,13 +3073,13 @@
   "Are you sure you want to release {amount} to the member? This cannot be undone.": "{amount} miktarını üyeye ödemek istediğinden emin misin? Bu işlem geri alınamaz.",
   "Release Payment": "Ödemeyi Yap",
   "Payment Released ✅": "Ödeme Yapıldı ✅",
-  "The beans have been paid to the member.": "Fasulyeler üyeye ödendi.",
+  "The Beans have been paid to the member.": "Fasulyeler üyeye ödendi.",
   "Release Failed": "Ödeme Başarısız Oldu",
   "Could not release payment.": "Ödeme yapılamadı.",
   "Couldn't load this group. Check your connection.": "Bu grup yüklenemedi. Bağlantını kontrol et.",
   "raised\u0004pledges towards a goal": "toplandı",
-  "🎉 This project reached its funding goal! Pledged funds are held securely in the project's account.": "🎉 Bu proje fonlama hedefine ulaştı! Taahhüt edilen fonlar projenin hesabında güvenle tutulur.",
-  "🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account.": "🎉 Bu girişim fonlama hedefine ulaştı! Taahhüt edilen fonlar girişimin hesabında güvenle tutulur.",
+  "🎉 This project reached its funding goal! Pledged Beans are held securely in the project's account.": "🎉 Bu proje fonlama hedefine ulaştı! Taahhüt edilen fasulyeler projenin hesabında güvenle tutulur.",
+  "🎉 This enterprise reached its funding goal! Pledged Beans are held securely in the enterprise's account.": "🎉 Bu girişim fonlama hedefine ulaştı! Taahhüt edilen fasulyeler girişimin hesabında güvenle tutulur.",
   "🔒 Pledges are held securely in the project's account, spendable only on transparent offers and needs that the whole community can see.": "🔒 Taahhütler projenin hesabında güvenle tutulur; yalnızca tüm topluluğun görebileceği şeffaf teklif ve ihtiyaçlar için harcanabilir.",
   "🔒 Pledges are held securely in the enterprise's account, spendable only on transparent offers and needs that the whole community can see.": "🔒 Taahhütler girişimin hesabında güvenle tutulur; yalnızca tüm topluluğun görebileceği şeffaf teklif ve ihtiyaçlar için harcanabilir.",
   "Pledge amount": "Taahhüt miktarı",
@@ -3146,8 +3139,8 @@
   "Earned surplus": "Kazanılan fazlalık",
   "Capital ceiling": "Sermaye tavanı",
   "Uncapped": "Limitsiz",
-  "Warning: Operator eats last. This project is currently in deficit with {amount} beans. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "Uyarı: Önce topluluk, en son yürütücü. Bu proje şu anda {amount} fasulye açıkta. Krediyle girdi ve malzeme alınır, ancak iş birlikçilere yalnızca kârdan ödeme yapılabilir. Proje açıkta olduğu sürece iş birlikçilere ödeme yapılamaz.",
-  "Warning: Operator eats last. This enterprise is currently in deficit with {amount} beans. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "Uyarı: Önce topluluk, en son yürütücü. Bu girişim şu anda {amount} fasulye açıkta. Krediyle girdi ve malzeme alınır, ancak sorumlulara yalnızca kârdan ödeme yapılabilir. Girişim açıkta olduğu sürece sorumlulara ödeme yapılamaz.",
+  "Warning: Operator eats last. This project is currently in deficit with {amount}. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "Uyarı: Önce topluluk, en son yürütücü. Bu proje şu anda {amount} açıkta. Krediyle girdi ve malzeme alınır, ancak iş birlikçilere yalnızca kârdan ödeme yapılabilir. Proje açıkta olduğu sürece iş birlikçilere ödeme yapılamaz.",
+  "Warning: Operator eats last. This enterprise is currently in deficit with {amount}. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "Uyarı: Önce topluluk, en son yürütücü. Bu girişim şu anda {amount} açıkta. Krediyle girdi ve malzeme alınır, ancak sorumlulara yalnızca kârdan ödeme yapılabilir. Girişim açıkta olduğu sürece sorumlulara ödeme yapılamaz.",
   "⚠️ OPERATOR EATS LAST: This project is currently in deficit ({amount}). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "⚠️ ÖNCE TOPLULUK, EN SON YÜRÜTÜCÜ: Bu proje şu anda açıkta ({amount}). Krediyle girdi ve malzeme alınır, ancak iş birlikçilere yalnızca kârdan ödeme yapılabilir. Proje açıkta olduğu sürece iş birlikçilere ödeme yapılamaz.",
   "⚠️ OPERATOR EATS LAST: This enterprise is currently in deficit ({amount}). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "⚠️ ÖNCE TOPLULUK, EN SON YÜRÜTÜCÜ: Bu girişim şu anda açıkta ({amount}). Krediyle girdi ve malzeme alınır, ancak sorumlulara yalnızca kârdan ödeme yapılabilir. Girişim açıkta olduğu sürece sorumlulara ödeme yapılamaz.",
   "Pending Wage Claims ({n})": "Bekleyen Ücret Talepleri ({n})",
@@ -3163,8 +3156,8 @@
   "ACTIVE DEALS ({n})": "AKTİF ANLAŞMALAR ({n})",
   "Fulfill Deal · Awaiting Customer Release": "Anlaşmayı Tamamla · Müşterinin Ödemeyi Onaylaması Bekleniyor",
   "Release Payment ({amount})": "Ödemeyi Yap ({amount})",
-  "Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.": "Projenin yinelenen Teklifini (sattığı şeyler) ve İhtiyaçlarını (ödediği işler) yayınla. Fazlalık, paylaşılan Ortak havuzuna aktarılabilir.",
-  "Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.": "Girişimin yinelenen Teklifini (sattığı şeyler) ve İhtiyaçlarını (ödediği işler) yayınla. Fazlalık, paylaşılan Ortak havuzuna aktarılabilir.",
+  "Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the Commons.": "Projenin yinelenen Teklifini (sattığı şeyler) ve İhtiyaçlarını (ödediği işler) yayınla. Fazlalık, Ortak Alan'a aktarılabilir.",
+  "Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the Commons.": "Girişimin yinelenen Teklifini (sattığı şeyler) ve İhtiyaçlarını (ödediği işler) yayınla. Fazlalık, Ortak Alan'a aktarılabilir.",
   "SEASON & LIFECYCLE CONTROLS": "SEZON VE YAŞAM DÖNGÜSÜ KONTROLLERİ",
   "Confirm Pause for Season": "Sezonluk Duraklatmayı Onayla",
   "Confirm Season Pause": "Sezonluk Duraklatmayı Onayla",
@@ -3197,7 +3190,7 @@
   "Net change": "Net değişim",
   "Loading ledger records…": "Defter kayıtları yükleniyor…",
   "No transactions recorded for this period.": "Bu dönem için kaydedilmiş işlem yok.",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} Bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} Beans.": {
     "one": "{flow}, {amount}, {what}, {with} ile, {when}. Güncel bakiye {n} fasulye.",
     "other": "{flow}, {amount}, {what}, {with} ile, {when}. Güncel bakiye {n} fasulye."
   },
@@ -3370,7 +3363,7 @@
   "Lead convenor\u0004group role": "Baş koordinatör",
   "Lead convenor: {name} (you). Only the lead can remove or demote a convenor, and nobody can remove the lead.": "Baş koordinatör: {name} (sen). Bir koordinatörü yalnızca baş koordinatör çıkarabilir veya yetkisini düşürebilir; baş koordinatörü hiç kimse çıkaramaz.",
   "Lead convenor: {name}. Only the lead can remove or demote a convenor, and nobody can remove the lead.": "Baş koordinatör: {name}. Bir koordinatörü yalnızca baş koordinatör çıkarabilir veya yetkisini düşürebilir; baş koordinatörü hiç kimse çıkaramaz.",
-  "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust.": "Grup, herkes yerine belirli kişilerle konuşabileceğin bir yerdir. Fasulye tutmaz ve güven puanı kazandırmaz.",
+  "A group is a place to talk to some people rather than everyone. It does not hold Beans and gives you no extra trust.": "Grup, herkes yerine belirli kişilerle konuşabileceğin bir yerdir. Fasulye tutmaz ve güven puanı kazandırmaz.",
   "Convenor Tools": "Koordinatör Araçları",
   "Join Policy: {policy}": "Katılma Politikası: {policy}",
   "Change join policy": "Katılma politikasını değiştir",
@@ -3416,7 +3409,7 @@
   "Proposing counts as your yes. The vote runs for 14 days, and closes at once if the lead comes back.": "Önermek 'evet' oyunuz sayılır. Oylama 14 gün sürer ve baş koordinatör geri dönerse derhal kapanır.",
   "WHY ARE YOU REPORTING IT?": "NEDEN BİLDİRİYORSUN?",
   "Add a few words (optional)": "Birkaç sözcük ekle (isteğe bağlı)",
-  "Please provide a title, category, and price/credits.": "Lütfen bir başlık, kategori ve fiyat/kredi belirt.",
+  "Please provide a title, category, and price in Beans.": "Lütfen bir başlık, kategori ve fasulye cinsinden fiyat belirt.",
   "Please provide a title and category.": "Lütfen bir başlık ve kategori belirt.",
   "This project has reached its goal, so it isn’t taking more pledges.": "Bu proje hedefine ulaştı, bu nedenle daha fazla taahhüt kabul etmiyor.",
   "This enterprise has reached its goal, so it isn’t taking more pledges.": "Bu girişim hedefine ulaştı, bu nedenle daha fazla taahhüt kabul etmiyor.",
@@ -3433,11 +3426,11 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Bu girişim tasfiye ediliyor. İlanlar devre dışıdır ve satın alınamaz. Herhangi bir sorumlu 7 günlük ek süre içinde bunu durdurabilir.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "7 günlük ek süre doldu. Tamamlanmaya hazır.",
   "Paused for the season": "Sezonluk duraklatıldı",
-  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} Bean until {date}.|Paused for the season. Credit held at {n} Beans until {date}.": {
     "one": "Sezonluk duraklatıldı. Kredi {date} tarihine kadar {n} fasulyede donduruldu.",
     "other": "Sezonluk duraklatıldı. Kredi {date} tarihine kadar {n} fasulyede donduruldu."
   },
-  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} Bean.|Paused for the season. Credit held at {n} Beans.": {
     "one": "Sezonluk duraklatıldı. Kredi {n} fasulyede donduruldu.",
     "other": "Sezonluk duraklatıldı. Kredi {n} fasulyede donduruldu."
   },
@@ -3538,19 +3531,19 @@
   "A member": "Bir üye",
   "Removing {name} as a collaborator": "{name} iş birlikçilikten çıkarılıyor",
   "Removing {name} as a keeper": "{name} sorumluluktan çıkarılıyor",
-  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} Bean|Adding {name} as a collaborator, backing {n} Beans": {
     "one": "{name} {n} fasulye güvenceyle iş birlikçi olarak ekleniyor",
     "other": "{name} {n} fasulye güvenceyle iş birlikçi olarak ekleniyor"
   },
-  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} Bean|Adding {name} as a keeper, backing {n} Beans": {
     "one": "{name} {n} fasulye güvenceyle sorumlu olarak ekleniyor",
     "other": "{name} {n} fasulye güvenceyle sorumlu olarak ekleniyor"
   },
-  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} Bean of named backing|Adding {name} as a collaborator, with {n} Beans of named backing": {
     "one": "{name} {n} fasulye adlandırılmış güvenceyle iş birlikçi olarak ekleniyor",
     "other": "{name} {n} fasulye adlandırılmış güvenceyle iş birlikçi olarak ekleniyor"
   },
-  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} Bean of named backing|Adding {name} as a keeper, with {n} Beans of named backing": {
     "one": "{name} {n} fasulye adlandırılmış güvenceyle sorumlu olarak ekleniyor",
     "other": "{name} {n} fasulye adlandırılmış güvenceyle sorumlu olarak ekleniyor"
   },
@@ -5311,7 +5304,7 @@
   "Second pause in 30 days. The last vote had fewer than 3 Yes votes.": "30 gün içinde ikinci duraklatma. Son oylamada 3 Evet oyundan az vardı.",
   "Second pause in 30 days. Too few members voted on the last one.": "30 gün içinde ikinci duraklatma. Son oylamada çok az üye oy kullandı.",
   "Second pause in 30 days. The last vote was stopped before it closed.": "30 gün içinde ikinci duraklatma. Son oylama kapanmadan önce durduruldu.",
-  "This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's beans did, and everyone else's still goes back to them.": "Bu işlem girişimi kapatacak ve emanetteki tüm taahhütleri derhal destekçilerine iade edecektir. O zamandan beri kapatılmış bir hesaptan (silinmiş veya tasfiye edilmiş bir girişim) gelen taahhüt, kapalı bir hesabın diğer fasulyeleri gibi bunun yerine Ortak Havuz'a gider ve diğer herkesinki yine kendilerine iade edilir.",
+  "This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's Beans did, and everyone else's still goes back to them.": "Bu işlem girişimi kapatacak ve emanetteki tüm taahhütleri derhal destekçilerine iade edecektir. O zamandan beri kapatılmış bir hesaptan (silinmiş veya tasfiye edilmiş bir girişim) gelen taahhüt, kapalı bir hesabın diğer fasulyeleri gibi bunun yerine Ortak Havuz'a gider ve diğer herkesinki yine kendilerine iade edilir.",
   "Removing a member also needs at least {n} Yes votes.": "Bir üyeyi çıkarmak için ayrıca en az {n} Evet oyu gerekir.",
   "Decided by the owner: too few members to vote. Their reason: {reason}": "Sahip karar verdi: Oy verebilecek üye sayısı çok azdı. Gerekçe: {reason}",
   "Too few members can vote, so an owner decided: unless more of them vote, {name} is removed 7 days after this vote closes. Their reason: {reason}": "Oy verebilecek üye sayısı çok az, bu yüzden bir sahip karar verdi: Daha fazla üye oy vermezse, bu oylama kapandıktan 7 gün sonra {name} çıkarılacak. Gerekçe: {reason}",
@@ -6367,19 +6360,19 @@
     "one": "Duraklatma için tutulan kredi limiti {n} gün içinde sona eriyor",
     "other": "Duraklatma için tutulan kredi limiti {n} gün içinde sona eriyor"
   },
-  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "Sezonluk duraklatmak, kredi limitinizi {date} tarihine kadar {n} fasulyede dondurur ve üyelerin satın alamaması için aktif ilanları duraklatır. Herhangi bir iş birlikçi istediği zaman devam ettirebilir.",
     "other": "Sezonluk duraklatmak, kredi limitinizi {date} tarihine kadar {n} fasulyede dondurur ve üyelerin satın alamaması için aktif ilanları duraklatır. Herhangi bir iş birlikçi istediği zaman devam ettirebilir."
   },
-  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "Sezonluk duraklatmak, kredi limitinizi 90 güne kadar {n} fasulyede dondurur ve üyelerin satın alamaması için aktif ilanları duraklatır. Herhangi bir iş birlikçi istediği zaman devam ettirebilir.",
     "other": "Sezonluk duraklatmak, kredi limitinizi 90 güne kadar {n} fasulyede dondurur ve üyelerin satın alamaması için aktif ilanları duraklatır. Herhangi bir iş birlikçi istediği zaman devam ettirebilir."
   },
-  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "Sezonluk duraklatmak, kredi limitinizi {date} tarihine kadar {n} fasulyede dondurur ve üyelerin satın alamaması için aktif ilanları duraklatır. Herhangi bir sorumlu istediği zaman devam ettirebilir.",
     "other": "Sezonluk duraklatmak, kredi limitinizi {date} tarihine kadar {n} fasulyede dondurur ve üyelerin satın alamaması için aktif ilanları duraklatır. Herhangi bir sorumlu istediği zaman devam ettirebilir."
   },
-  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "Sezonluk duraklatmak, kredi limitinizi 90 güne kadar {n} fasulyede dondurur ve üyelerin satın alamaması için aktif ilanları duraklatır. Herhangi bir sorumlu istediği zaman devam ettirebilir.",
     "other": "Sezonluk duraklatmak, kredi limitinizi 90 güne kadar {n} fasulyede dondurur ve üyelerin satın alamaması için aktif ilanları duraklatır. Herhangi bir sorumlu istediği zaman devam ettirebilir."
   },

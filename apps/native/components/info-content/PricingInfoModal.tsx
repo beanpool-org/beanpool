@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, Image, StyleSheet, Pressable } from 'react-native';
 import { InfoModal, InfoModalTab } from '../InfoModal';
 import { useStyles, useTheme } from '../../app/ThemeContext';
-import { t } from '@beanpool/core';
+import { marketFeeRate, t } from '@beanpool/core';
 import { richWords } from './rich-words';
 
 interface Props {
@@ -103,7 +103,7 @@ export function PricingInfoModal({ isOpen, onClose, initialTab, onOpenFullCatalo
             content: (
                 <View style={styles.tabContent}>
                     <Text style={styles.descriptionText}>
-                        {t('BeanPool uses a mutual credit system. Since credits represent real value and time, we recommend following this general pricing guide for your offers and needs.')}
+                        {t('BeanPool uses a mutual credit system. Since Beans represent real value and time, we recommend following this general pricing guide for your offers and needs.')}
                     </Text>
 
                     <View style={styles.processContainer}>
@@ -196,13 +196,13 @@ export function PricingInfoModal({ isOpen, onClose, initialTab, onOpenFullCatalo
         },
         {
             id: 'tax',
-            label: t('🔒 Transaction Fee'),
+            label: t('🔒 Market fee'),
             content: (
                 <View style={styles.tabContent}>
                     <Text style={styles.descriptionText}>
-                        {richWords(t('To protect the integrity of the community ledger, BeanPool applies a flat **1.5% Transaction Fee** on completed marketplace trades. Direct member-to-member transfers are free.'), styles.boldWhiteText)}
+                        {richWords(t('To protect the integrity of the community ledger, BeanPool applies a flat **{rate} market fee** on completed marketplace trades. Direct member-to-member transfers are free.', { rate: marketFeeRate() }), styles.boldWhiteText)}
                         {"\n\n"}
-                        {richWords(t('**🌱 100% Community-Owned:** This fee is never taken for private profit. All collected credits remain fully inside the Commons Pool to support local project grants and guarantee system solvency.'), { fontWeight: 'bold', color: colors.brand.primary })}
+                        {richWords(t('**🌱 100% Community-Owned:** This fee is never taken for private profit. All the Beans collected stay in the Commons to support local project grants and guarantee system solvency.'), { fontWeight: 'bold', color: colors.brand.primary })}
                     </Text>
 
                     <View style={styles.processContainer}>
@@ -211,7 +211,7 @@ export function PricingInfoModal({ isOpen, onClose, initialTab, onOpenFullCatalo
                         <View style={{ marginBottom: 12 }}>
                             <Text style={{ color: colors.text.heading, fontWeight: 'bold', fontSize: 14, marginBottom: 4 }}>{t('Solvency & Balance')}</Text>
                             <Text style={{ color: colors.text.body, fontSize: 13, lineHeight: 18 }}>
-                                {t('As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons Pool to cover write-offs of unpaid debts.')}
+                                {t('As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons to cover write-offs of unpaid debts.')}
                             </Text>
                         </View>
 
@@ -225,7 +225,7 @@ export function PricingInfoModal({ isOpen, onClose, initialTab, onOpenFullCatalo
                         <View>
                             <Text style={{ color: colors.text.heading, fontWeight: 'bold', fontSize: 14, marginBottom: 4 }}>{t('Community Projects')}</Text>
                             <Text style={{ color: colors.text.body, fontSize: 13, lineHeight: 18 }}>
-                                {t('Any surplus in the Commons Pool beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.')}
+                                {t('Any surplus in the Commons beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.')}
                             </Text>
                         </View>
                     </View>
@@ -233,7 +233,7 @@ export function PricingInfoModal({ isOpen, onClose, initialTab, onOpenFullCatalo
                     <View style={styles.infoBox}>
                         <Text style={styles.infoBoxIcon}>🛡️</Text>
                         <Text style={styles.infoBoxText}>
-                            {richWords(t('The **1.5% fee** is only applied when credits are successfully released to the recipient. Trust wallet deposits and cancellations (refunds) are completely fee-exempt.'), styles.boldWhiteText)}
+                            {richWords(t('The **{rate} market fee** is only applied when Beans held in trust are successfully released. Holding them and cancelled deals (the Beans go back) are completely fee-exempt.', { rate: marketFeeRate() }), styles.boldWhiteText)}
                         </Text>
                     </View>
                 </View>

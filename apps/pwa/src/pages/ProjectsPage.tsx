@@ -639,7 +639,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                     {enterprisesMode !== 'preview' && (
                         <div className={`bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-3 ${!showsOwnVoiceCredits ? 'col-span-2' : ''}`}>
                             <div className="text-[10px] font-bold uppercase tracking-wider text-nature-600 dark:text-nature-300">
-                                {t('Commons Pool')}
+                                {t('The Commons')}
                             </div>
                             <div className="text-base sm:text-lg font-black text-nature-950 dark:text-white mt-1 truncate" data-testid="commons-pool-figure">
                                 {poolShown === null ? '—' : `${beansAmount(poolShown)}`}

@@ -134,7 +134,7 @@
   "An example invitation.": "Contoh undangan.",
   "Help earns Beans, getting help spends them, so help can go round, not just back.": "Membantu menghasilkan kacang, menerima bantuan membelanjakannya, sehingga bantuan dapat berputar, bukan hanya kembali.",
   "A deal holds the Beans until the job is done. Neither side has to go first.": "Kesepakatan menahan kacang sampai pekerjaan selesai. Tidak ada pihak yang harus mulai duluan.",
-  "Neighbours pool Beans for shared enterprises, and vote on what the pool funds.": "Tetangga mengumpulkan kacang untuk usaha bersama, dan memberikan suara untuk hal yang didanai.",
+  "Neighbours pool Beans for shared enterprises, and vote on what the pool pays for.": "Tetangga mengumpulkan kacang untuk usaha bersama, dan memberikan suara untuk hal yang dibayar dari kumpulan itu.",
   "Members decide together, and a Decision that passes carries itself out.": "Anggota memutuskan bersama, dan Keputusan yang disetujui akan dijalankan secara otomatis.",
   "A member vouches for each newcomer, so neighbours know who's who.": "Seorang anggota menjamin setiap pendatang baru, agar tetangga tahu siapa mereka.",
   "🏘️ An example · Why? ›": "🏘️ Contoh · Mengapa? ›",
@@ -340,8 +340,8 @@
   "Member\u0004group role": "Anggota",
   "Observer\u0004group role": "Pengamat",
   "Make one of the observers a member first, then hand the lead to them.": "Jadikan salah satu pengamat sebagai anggota terlebih dahulu, lalu serahkan kepemimpinan kepadanya.",
-  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
-    "other": "{name} menerima {n} kacang. Biaya transaksi 1,5% ({fee} kacang) masuk ke sarana bersama."
+  "{name} receives {n} Bean. The {rate} market fee ({fee}) goes to the Commons.|{name} receives {n} Beans. The {rate} market fee ({fee}) goes to the Commons.": {
+    "other": "{name} menerima {n} kacang. Biaya pasar {rate} ({fee}) masuk ke sarana bersama."
   },
   "Enter an amount in Beans, like 40 or 12.50.": "Masukkan jumlah dalam kacang, seperti 40 atau 12.50.",
   "The amount must be more than 0 Beans.": "Jumlah harus lebih dari 0 kacang.",
@@ -2232,7 +2232,7 @@
   "Clear this notice": "Hapus pemberitahuan ini",
   "Founding member": "Anggota pendiri",
   "Here since the community began": "Di sini sejak komunitas dimulai",
-  "{tier} tier · tap to reach out": "Tingkat {tier} · ketuk untuk menghubungi",
+  "{tier} level · tap to reach out": "Tingkat {tier} · ketuk untuk menghubungi",
   "🌱 Invited by {name}": "🌱 Diundang oleh {name}",
   "{list}, {item}": "{list}, {item}",
   "Pending ({count})": "Tertunda ({count})",
@@ -2931,7 +2931,9 @@
   "How many Beans?": "Berapa banyak Kacang?",
   "About (optional)": "Tentang (opsional)",
   "{name} chooses whether to pay. Nothing is taken by itself.": "{name} yang memilih apakah akan membayar. Tidak ada yang diambil secara otomatis.",
-  "You receive {net} of {n} Beans: 1.5% goes to the community.": "Kamu menerima {net} dari {n} Kacang: 1.5% masuk ke komunitas.",
+  "You receive {net} of {n} Bean: {rate} goes to the Commons.|You receive {net} of {n} Beans: {rate} goes to the Commons.": {
+    "other": "Kamu menerima {net} dari {n} Kacang: {rate} masuk ke Sarana Bersama."
+  },
   "Send bill": "Kirim tagihan",
   "{name} · {whatFor} · {n} Beans · sent {date} · not paid": "{name} · {whatFor} · {n} Kacang · dikirim {date} · belum dibayar",
   "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received": "{name} · {whatFor} · {n} Kacang · dibayar {date} · {net} Kacang diterima",
@@ -2959,7 +2961,9 @@
   "Bill from {name}: {whatFor} · {n} Beans": "Tagihan dari {name}: {whatFor} · {n} Kacang",
   "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans": "Tagihan dari {name}, yang belum pernah bertransaksi denganmu: {whatFor} · {n} Kacang",
   "Bill · {whatFor}": "Tagihan · {whatFor}",
-  "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).": "{name} membayar tagihanmu: {whatFor} · {n} Kacang ({net} setelah potongan 1.5% komunitas).",
+  "{name} paid your bill: {whatFor} · {n} Bean ({net} after the {rate} market fee).|{name} paid your bill: {whatFor} · {n} Beans ({net} after the {rate} market fee).": {
+    "other": "{name} membayar tagihanmu: {whatFor} · {n} Kacang ({net} setelah potongan biaya pasar {rate})."
+  },
   "You've sent {n} bill today. More from {time}.|You've sent {n} bills today. More from {time}.": {
     "other": "Kamu sudah mengirim {n} tagihan hari ini. Bisa kirim lagi mulai {time}."
   },
@@ -3808,8 +3812,11 @@
   "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
     "other": "🤝 {n} kacang dalam jaminan"
   },
-  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+  "{n} Bean is held in trust, for {units}.|{n} Beans are held in trust, for {units}.": {
     "other": "{n} kacang disimpan dalam jaminan sebagai pembayaran untuk {units}."
+  },
+  "{n} Bean is held in trust, for {units} of work.|{n} Beans are held in trust, for {units} of work.": {
+    "other": "{n} kacang disimpan dalam jaminan sebagai pembayaran untuk {units} kerja."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "other": "{n} kacang disimpan dalam jaminan."

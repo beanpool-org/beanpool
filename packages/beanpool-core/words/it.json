@@ -147,7 +147,7 @@
   "An example invitation.": "Un invito di esempio.",
   "Help earns Beans, getting help spends them, so help can go round, not just back.": "Aiutare fa guadagnare fagioli, ricevere aiuto li spende, così l'aiuto circola invece di tornare indietro.",
   "A deal holds the Beans until the job is done. Neither side has to go first.": "Un accordo trattiene i fagioli finché il lavoro non è fatto. Nessuna delle due parti deve rischiare per prima.",
-  "Neighbours pool Beans for shared enterprises, and vote on what the pool funds.": "I vicini uniscono i fagioli per iniziative condivise e votano su cosa finanziare.",
+  "Neighbours pool Beans for shared enterprises, and vote on what the pool pays for.": "I vicini uniscono i fagioli per iniziative condivise e votano su cosa pagare con il fondo.",
   "Members decide together, and a Decision that passes carries itself out.": "I membri decidono insieme e una Decisione approvata viene eseguita.",
   "A member vouches for each newcomer, so neighbours know who's who.": "Un membro garantisce per ogni nuovo arrivato, così i vicini sanno chi è chi.",
   "🏘️ An example · Why? ›": "🏘️ Un esempio · Perché? ›",
@@ -364,9 +364,9 @@
   "Member\u0004group role": "Membro",
   "Observer\u0004group role": "Osservatore",
   "Make one of the observers a member first, then hand the lead to them.": "Rendi prima uno degli osservatori un membro, poi affidagli la guida.",
-  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
-    "one": "{name} riceve {n} fagiolo. La commissione di scambio dell'1,5% ({fee} fagioli) va ai Beni comuni.",
-    "other": "{name} riceve {n} fagioli. La commissione di scambio dell'1,5% ({fee} fagioli) va ai Beni comuni."
+  "{name} receives {n} Bean. The {rate} market fee ({fee}) goes to the Commons.|{name} receives {n} Beans. The {rate} market fee ({fee}) goes to the Commons.": {
+    "one": "{name} riceve {n} fagiolo. La commissione di mercato pari a {rate} ({fee}) va ai Beni comuni.",
+    "other": "{name} riceve {n} fagioli. La commissione di mercato pari a {rate} ({fee}) va ai Beni comuni."
   },
   "Enter an amount in Beans, like 40 or 12.50.": "Inserisci un importo in fagioli, come 40 o 12.50.",
   "The amount must be more than 0 Beans.": "L'importo deve essere superiore a 0 fagioli.",
@@ -2310,7 +2310,7 @@
   "Clear this notice": "Cancella questa notifica",
   "Founding member": "Membro fondatore",
   "Here since the community began": "Qui fin dalla nascita della comunità",
-  "{tier} tier · tap to reach out": "Livello {tier} · tocca per contattare",
+  "{tier} level · tap to reach out": "Livello {tier} · tocca per contattare",
   "🌱 Invited by {name}": "🌱 Invito di {name}",
   "{list}, {item}": "{list}, {item}",
   "Pending ({count})": "In sospeso ({count})",
@@ -3073,7 +3073,10 @@
   "How many Beans?": "Quanti fagioli?",
   "About (optional)": "Riguardo a (facoltativo)",
   "{name} chooses whether to pay. Nothing is taken by itself.": "{name} sceglie se pagare. Nulla viene prelevato in automatico.",
-  "You receive {net} of {n} Beans: 1.5% goes to the community.": "Ricevi {net} di {n} fagioli: l'1,5% va alla comunità.",
+  "You receive {net} of {n} Bean: {rate} goes to the Commons.|You receive {net} of {n} Beans: {rate} goes to the Commons.": {
+    "one": "Ricevi {net} di {n} fagiolo: {rate} va ai Beni comuni.",
+    "other": "Ricevi {net} di {n} fagioli: {rate} va ai Beni comuni."
+  },
   "Send bill": "Invia richiesta",
   "{name} · {whatFor} · {n} Beans · sent {date} · not paid": "{name} · {whatFor} · {n} fagioli · inviata il {date} · non pagata",
   "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received": "{name} · {whatFor} · {n} fagioli · pagata il {date} · {net} fagioli ricevuti",
@@ -3101,7 +3104,10 @@
   "Bill from {name}: {whatFor} · {n} Beans": "Richiesta di pagamento da {name}: {whatFor} · {n} fagioli",
   "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans": "Richiesta di pagamento da {name}, con cui non hai mai scambiato: {whatFor} · {n} fagioli",
   "Bill · {whatFor}": "Richiesta di pagamento · {whatFor}",
-  "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).": "{name} ha pagato la tua richiesta: {whatFor} · {n} fagioli ({net} dopo l'1,5% alla comunità).",
+  "{name} paid your bill: {whatFor} · {n} Bean ({net} after the {rate} market fee).|{name} paid your bill: {whatFor} · {n} Beans ({net} after the {rate} market fee).": {
+    "one": "{name} ha pagato la tua richiesta: {whatFor} · {n} fagiolo ({net} dopo la commissione di mercato pari a {rate}).",
+    "other": "{name} ha pagato la tua richiesta: {whatFor} · {n} fagioli ({net} dopo la commissione di mercato pari a {rate})."
+  },
   "You've sent {n} bill today. More from {time}.|You've sent {n} bills today. More from {time}.": {
     "one": "Oggi hai inviato {n} richiesta di pagamento. Altre dalle {time}.",
     "other": "Oggi hai inviato {n} richieste di pagamento. Altre dalle {time}."
@@ -3993,9 +3999,13 @@
     "one": "🤝 {n} fagiolo in garanzia",
     "other": "🤝 {n} fagioli in garanzia"
   },
-  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+  "{n} Bean is held in trust, for {units}.|{n} Beans are held in trust, for {units}.": {
     "one": "{n} fagiolo è in garanzia come pagamento di {units}.",
     "other": "{n} fagioli sono in garanzia come pagamento di {units}."
+  },
+  "{n} Bean is held in trust, for {units} of work.|{n} Beans are held in trust, for {units} of work.": {
+    "one": "{n} fagiolo è in garanzia come pagamento di {units} di lavoro.",
+    "other": "{n} fagioli sono in garanzia come pagamento di {units} di lavoro."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} fagiolo è in garanzia.",

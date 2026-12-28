@@ -134,7 +134,7 @@
   "An example invitation.": "Ví dụ về lời mời.",
   "Help earns Beans, getting help spends them, so help can go round, not just back.": "Giúp đỡ người khác mang lại đậu, nhận giúp đỡ thì chi tiêu đậu, nhờ đó sự giúp đỡ có thể luân chuyển cho mọi người, không chỉ trả lại người cũ.",
   "A deal holds the Beans until the job is done. Neither side has to go first.": "Giao dịch tạm giữ đậu cho đến khi công việc xong xuôi. Không bên nào phải chịu rủi ro làm trước.",
-  "Neighbours pool Beans for shared enterprises, and vote on what the pool funds.": "Hàng xóm gom đậu cho các dự án chung và biểu quyết về việc quỹ sẽ tài trợ cho điều gì.",
+  "Neighbours pool Beans for shared enterprises, and vote on what the pool pays for.": "Hàng xóm gom đậu cho các dự án chung và biểu quyết về việc quỹ sẽ chi trả cho điều gì.",
   "Members decide together, and a Decision that passes carries itself out.": "Các thành viên cùng nhau quyết định, và Quyết định được thông qua sẽ tự động được thực hiện.",
   "A member vouches for each newcomer, so neighbours know who's who.": "Một thành viên sẽ bảo lãnh cho mỗi người mới, để hàng xóm biết rõ ai là ai.",
   "🏘️ An example · Why? ›": "🏘️ Một ví dụ · Tại sao? ›",
@@ -340,8 +340,8 @@
   "Member\u0004group role": "Thành viên",
   "Observer\u0004group role": "Quan sát viên",
   "Make one of the observers a member first, then hand the lead to them.": "Hãy chuyển một trong các quan sát viên thành thành viên trước, rồi mới giao quyền điều hành cho họ.",
-  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
-    "other": "{name} nhận được {n} đậu. Phí giao dịch 1.5% ({fee} đậu) chuyển vào Commons."
+  "{name} receives {n} Bean. The {rate} market fee ({fee}) goes to the Commons.|{name} receives {n} Beans. The {rate} market fee ({fee}) goes to the Commons.": {
+    "other": "{name} nhận được {n} đậu. Phí chợ {rate} ({fee}) chuyển vào Commons."
   },
   "Enter an amount in Beans, like 40 or 12.50.": "Nhập số đậu, chẳng hạn 40 hoặc 12.50.",
   "The amount must be more than 0 Beans.": "Số lượng phải lớn hơn 0 đậu.",
@@ -2232,7 +2232,7 @@
   "Clear this notice": "Xóa thông báo này",
   "Founding member": "Thành viên sáng lập",
   "Here since the community began": "Có mặt từ khi cộng đồng mới bắt đầu",
-  "{tier} tier · tap to reach out": "Cấp {tier} · nhấn để liên hệ",
+  "{tier} level · tap to reach out": "Cấp {tier} · nhấn để liên hệ",
   "🌱 Invited by {name}": "🌱 Được mời bởi {name}",
   "{list}, {item}": "{list}, {item}",
   "Pending ({count})": "Đang chờ ({count})",
@@ -2931,7 +2931,9 @@
   "How many Beans?": "Bao nhiêu đậu?",
   "About (optional)": "Về mục (không bắt buộc)",
   "{name} chooses whether to pay. Nothing is taken by itself.": "{name} tự chọn có thanh toán hay không. Không có gì tự động bị trừ.",
-  "You receive {net} of {n} Beans: 1.5% goes to the community.": "Bạn nhận {net} trong tổng số {n} đậu: 1.5% chuyển cho cộng đồng.",
+  "You receive {net} of {n} Bean: {rate} goes to the Commons.|You receive {net} of {n} Beans: {rate} goes to the Commons.": {
+    "other": "Bạn nhận {net} trong tổng số {n} đậu: {rate} chuyển vào Commons."
+  },
   "Send bill": "Gửi hóa đơn",
   "{name} · {whatFor} · {n} Beans · sent {date} · not paid": "{name} · {whatFor} · {n} đậu · đã gửi {date} · chưa thanh toán",
   "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received": "{name} · {whatFor} · {n} đậu · đã trả {date} · nhận {net} đậu",
@@ -2959,7 +2961,9 @@
   "Bill from {name}: {whatFor} · {n} Beans": "Hóa đơn từ {name}: {whatFor} · {n} đậu",
   "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans": "Hóa đơn từ {name}, người bạn chưa từng giao dịch: {whatFor} · {n} đậu",
   "Bill · {whatFor}": "Hóa đơn · {whatFor}",
-  "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).": "{name} đã thanh toán hóa đơn của bạn: {whatFor} · {n} đậu (còn {net} sau 1.5% cho cộng đồng).",
+  "{name} paid your bill: {whatFor} · {n} Bean ({net} after the {rate} market fee).|{name} paid your bill: {whatFor} · {n} Beans ({net} after the {rate} market fee).": {
+    "other": "{name} đã thanh toán hóa đơn của bạn: {whatFor} · {n} đậu (còn {net} sau {rate} phí chợ)."
+  },
   "You've sent {n} bill today. More from {time}.|You've sent {n} bills today. More from {time}.": {
     "other": "Hôm nay bạn đã gửi {n} hóa đơn. Gửi thêm từ {time}."
   },
@@ -3808,8 +3812,11 @@
   "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
     "other": "🤝 {n} đậu đang giữ uỷ thác"
   },
-  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+  "{n} Bean is held in trust, for {units}.|{n} Beans are held in trust, for {units}.": {
     "other": "{n} đậu được giữ uỷ thác để trả cho {units}."
+  },
+  "{n} Bean is held in trust, for {units} of work.|{n} Beans are held in trust, for {units} of work.": {
+    "other": "{n} đậu được giữ an toàn, để trả cho {units} công việc."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "other": "{n} đậu được giữ uỷ thác."

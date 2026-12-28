@@ -968,7 +968,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
         const pressedAt = Date.now();
         const swept = () => {
             setSweepAmount('');
-            setActionFeedback({ type: 'success', message: t('Successfully swept {amount} to the shared Commons pool.', { amount: beansAmount(amt) }) });
+            setActionFeedback({ type: 'success', message: t('Successfully swept {amount} to the Commons.', { amount: beansAmount(amt) }) });
             void load(true).catch(() => {});
         };
         try {
@@ -1075,7 +1075,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
     const handleCancelInitiative = async () => {
         if (!pubkey || cancelling) return;
         const confirmed = window.confirm(
-            t('Cancel Initiative & Refund Backers?\n\nThis will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account\'s beans did, and everyone else\'s still goes back to them.')
+            t('Cancel Initiative & Refund Backers?\n\nThis will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account\'s Beans did, and everyone else\'s still goes back to them.')
         );
         if (!confirmed) return;
         try {
@@ -1752,11 +1752,11 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                 <p className="text-xs text-amber-900 dark:text-amber-200 leading-relaxed font-medium">
                                                                     {project
                                                                         ? (pauseDateFormatted
-                                                                            ? tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.', 'Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.', { n: formatHundredths(heldCredit), date: pauseDateFormatted })
-                                                                            : tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.', 'Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.', { n: formatHundredths(heldCredit) }))
+                                                                            ? tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.', 'Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.', { n: formatHundredths(heldCredit), date: pauseDateFormatted })
+                                                                            : tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.', 'Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.', { n: formatHundredths(heldCredit) }))
                                                                         : (pauseDateFormatted
-                                                                            ? tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.', 'Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.', { n: formatHundredths(heldCredit), date: pauseDateFormatted })
-                                                                            : tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.', 'Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.', { n: formatHundredths(heldCredit) }))}
+                                                                            ? tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.', 'Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.', { n: formatHundredths(heldCredit), date: pauseDateFormatted })
+                                                                            : tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.', 'Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.', { n: formatHundredths(heldCredit) }))}
                                                                 </p>
                                                                 <div className="flex gap-2 pt-1">
                                                                     <button
@@ -2238,8 +2238,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                         </div>
                                         <p className="text-sm sm:text-base font-bold text-amber-900 dark:text-amber-100 leading-snug">
                                             {pauseDateFormatted
-                                                ? tn(heldCredit / 100, 'Paused for the season. Credit held at {n} bean until {date}.', 'Paused for the season. Credit held at {n} beans until {date}.', { n: formatHundredths(heldCredit), date: pauseDateFormatted })
-                                                : tn(heldCredit / 100, 'Paused for the season. Credit held at {n} bean.', 'Paused for the season. Credit held at {n} beans.', { n: formatHundredths(heldCredit) })}
+                                                ? tn(heldCredit / 100, 'Paused for the season. Credit held at {n} Bean until {date}.', 'Paused for the season. Credit held at {n} Beans until {date}.', { n: formatHundredths(heldCredit), date: pauseDateFormatted })
+                                                : tn(heldCredit / 100, 'Paused for the season. Credit held at {n} Bean.', 'Paused for the season. Credit held at {n} Beans.', { n: formatHundredths(heldCredit) })}
                                         </p>
                                         <p className="text-xs text-amber-800 dark:text-amber-300">
                                             {t('Listings are paused and cannot be bought right now.')}
@@ -2366,8 +2366,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                             <p className="text-xs text-text-muted leading-relaxed">
                                                 {isFunded
                                                     ? (project
-                                                        ? t("🎉 This project reached its funding goal! Pledged funds are held securely in the project's account.")
-                                                        : t("🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account."))
+                                                        ? t("🎉 This project reached its funding goal! Pledged Beans are held securely in the project's account.")
+                                                        : t("🎉 This enterprise reached its funding goal! Pledged Beans are held securely in the enterprise's account."))
                                                     : (project
                                                         ? t("🔒 Pledges are held securely in the project's account, spendable only on transparent offers and needs that the whole community can see.")
                                                         : t("🔒 Pledges are held securely in the enterprise's account, spendable only on transparent offers and needs that the whole community can see."))}

@@ -779,7 +779,7 @@
   "Browse files": "瀏覽檔案",
   "Offer": "提供",
   "Need": "需求",
-  "💸 {cash} for fuel or materials, at cost. Time and tools are beans. Agree the details in chat — the app never handles the money.": "💸 {cash} 用於燃油或材料等按成本計收的費用。時間與工具以豆子計算。細節請在聊天中溝通——本應用程式絕不直接經手金錢。",
+  "💸 {cash} for fuel or materials, at cost. Time and tools are Beans. Agree the details in chat — the app never handles the money.": "💸 {cash} 用於燃油或材料等按成本計收的費用。時間與工具以豆子計算。細節請在聊天中溝通——本應用程式絕不直接經手金錢。",
   "Cash also needed": "亦需現金成本",
   "Cash offered too": "亦付現金",
   "Only {group} can see this": "僅 {group} 成員可見",
@@ -811,7 +811,7 @@
   "Already Updated": "已更新",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "此交易已在其他裝置上取消或完成。動態將自動重新整理。",
   "✅ Deal Completed": "✅ 交易已完成",
-  "This deal has concluded successfully and credits have been processed on the Ledger.": "這筆交易已順利完成，信用額度已在帳本上記錄完畢。",
+  "This deal has concluded successfully and the Beans have been processed on the Ledger.": "這筆交易已順利完成，豆子已在帳本上記錄完畢。",
   "✏️ Edit Post": "✏️ 編輯貼文",
   "Title": "標題",
   "Description": "描述",
@@ -1309,7 +1309,7 @@
   "Failed to create group": "無法建立群組",
   "Create a Group": "建立群組",
   "Close create group modal": "關閉建立群組視窗",
-  "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust or voting standing.": "群組是與部分成員而非所有人交流的地方。群組不持有豆子，也不賦予信任等級或投票權利。",
+  "A group is a place to talk to some people rather than everyone. It does not hold Beans and gives you no extra trust or votes.": "群組是與部分成員而非所有人交流的地方。群組不持有豆子，也不賦予信任等級或投票權利。",
   "Group Name *": "群組名稱 *",
   "e.g. Riverside Garden Crew, Solar Guild": "例如：Riverside 花園小組、太陽能公會",
   "Purpose / Description": "宗旨 / 說明",
@@ -2029,8 +2029,6 @@
   },
   "Join policy: {policy}": "加入規範：{policy}",
   "View Details →": "查看詳情 →",
-  "About the Commons Pool": "關於公共資金池",
-  "Commons Pool": "公共資金池",
   "Voice credits": "表決點數",
   "For money votes · opens after your first completed trade": "用於資金表決 · 完成首筆交易後開啟",
   "For money votes · from completed trades · N votes cost N×N": "用於資金表決 · 來自已完成的交易 · 投 N 票消耗 N×N 點",
@@ -2100,7 +2098,7 @@
   "HOW TO USE THE APP": "如何使用此 APP",
   "THE BEANPOOL PROJECT": "BEANPOOL 專案",
   "The public website, to share with friends": "官方網站，歡迎分享給朋友",
-  "BeanPool: trade with your neighbours using beans. {url}": "BeanPool：用豆子與鄰居進行互助交易。{url}",
+  "BeanPool: trade with your neighbours using Beans. {url}": "BeanPool：用豆子與鄰居進行互助交易。{url}",
   "Share beanpool.org": "分享 beanpool.org",
   "BeanPool v{version} ({build})": "BeanPool v{version} ({build})",
   "Guide version {version} · built into the app": "指南版本 {version} · 內建於 APP",
@@ -2283,27 +2281,27 @@
   "Show more avatars": "顯示更多頭像",
   "Use Selected Avatar": "使用選取的頭像",
   "My Trade": "我的交易",
-  "Credits transacted through community exchange": "透過社群互助交換所交易的信用額度",
-  "Transaction Fee": "交易手續費",
-  "Flat 1.5% fee on completed marketplace trades (direct member transfers are free)": "市集完成交易收取固定 1.5% 手續費（成員間直接轉帳免費）",
+  "Beans transacted through community exchange": "透過社群互助交換所交易的豆子",
+  "Market fee": "市集手續費",
+  "Flat {rate} market fee on completed marketplace trades (direct member transfers are free)": "市集完成交易收取固定 {rate} 市集手續費（成員間直接轉帳免費）",
   "Circulation Fee": "流通費",
   "Progressive monthly contribution from positive balances": "對正餘額按累進級距收取的每月貢獻",
   "Community fund growing from all community and circulation fee contributions": "由所有社群交易費與流通費提撥匯集而成的社群基金",
   "Decisions & Polls": "決策與民意調查",
   "Binding Decisions and feed Polls (1m1v for roles/polls; QV for pool grants)": "具約束力的決策與動態民意調查（角色/調查為一人一票；資金池補助採用平方投票制）",
   "Enterprises & Grants": "事業與補助",
-  "Passed initiatives funded automatically from the Commons Pool": "通過的發起項目將自動從公共資金池獲得補助",
+  "Passed initiatives funded automatically from the Commons": "通過的發起項目將自動從公共板塊獲得補助",
   "How It Works": "運作方式",
   "The Community Commons is a self-sustaining fund that redistributes value back to the community through democratically-voted projects.": "社群公共資金池是一筆自給自足的基金，透過民主投票決定的專案將價值回饋給社群。",
   "CURRENT COMMONS BALANCE": "目前公共資金池餘額",
   "SOLVENCY & ACCOUNT PRUNING": "償付能力與帳號清理",
   "As a zero-sum mutual credit network, pruning inactive accounts requires balancing the ledger:": "作為零和共同信用網路，清理未活動帳號時需要平衡帳目：",
-  "{label} If an inactive account is pruned with a negative balance, the Commons Pool pays off their outstanding debt to maintain zero-sum equilibrium.": "{label} 若清理的未活動帳號餘額為負，公共資金池會代為償還未結債務，以維持零和平衡。",
+  "{label} If an inactive account is pruned with a negative balance, the Commons pays off their outstanding debt to maintain zero-sum equilibrium.": "{label} 若清理的未活動帳號餘額為負，公共板塊會代為償還未結債務，以維持零和平衡。",
   "Bad Debt Payouts:": "呆帳打銷支出：",
-  "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons Pool to recycle the dormant value.": "{label} 若清理的未活動帳號餘額為正，社群會收回盈餘並轉入公共資金池，讓休眠的價值重回循環。",
+  "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons to recycle the dormant value.": "{label} 若清理的未活動帳號餘額為正，社群會收回盈餘並轉入公共板塊，讓休眠的價值重回循環。",
   "Surplus Reclaims:": "盈餘收回：",
   "Circulation Fees": "流通費",
-  "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each tier is charged at that tier's rate.": "流通費是對正餘額收取的{contribution}。類似累進級距，只有落在各級距內的餘額部分才會依該級距費率計費。",
+  "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each bracket is charged at that bracket's rate.": "流通費是對正餘額收取的{contribution}。類似累進級距，只有落在各級距內的餘額部分才會依該級距費率計費。",
   "progressive monthly contribution": "累進每月貢獻",
   "{rate}%": "{rate}%",
   "EXAMPLE": "範例",
@@ -2317,17 +2315,14 @@
   "{n} vote|{n} votes": {
     "other": "{n} 票"
   },
-  "{n} credit|{n} credits": {
-    "other": "{n} 點"
-  },
-  "HOW CREDITS ARE EARNED": "點數如何獲得",
-  "Voice credits come from your {trades} — the beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.": "表決點數來自你的{trades} — 即你與其他成員交易所累積的豆子數量（對每位交易夥伴計算至上限）。在每項涉及社群資金的決策中，你都能重新獲得全額點數；點數永遠不會耗盡。完成首筆交易後，即開啟社群資金投票權。",
+  "HOW VOICE CREDITS ARE EARNED": "表決點數如何獲得",
+  "Voice credits come from your {trades} — the Beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.": "表決點數來自你的{trades} — 即你與其他成員交易所累積的豆子數量（對每位交易夥伴計算至上限）。在每項涉及社群資金的決策中，你都能重新獲得全額點數；點數永遠不會耗盡。完成首筆交易後，即開啟社群資金投票權。",
   "completed trades": "已完成的交易",
   "PROCESS": "運作流程",
   "2. Voting opens at once and runs for 7 days; members who joined before it opened can vote": "2. 投票立即開啟並持續 7 天；在開啟前加入的成員均有權投票",
   "3. Ballots are secret — everyone sees the totals and their own vote": "3. 投票採無記名方式 — 每個人只能看到總票數及自己的投票",
   "4. Votes on community money cost voice credits; other Decisions are one member, one vote": "4. 對社群資金的投票消耗表決點數；其他決策為一人一票",
-  "5. At close, passed Decisions execute automatically — the node transfers approved funds to the enterprise account.": "5. 投票截止後，通過的決策會自動執行 — 節點將核准的資金轉入事業帳號。",
+  "5. At close, passed Decisions execute automatically — your community's server transfers the approved Beans to the enterprise account.": "5. 投票截止後，通過的決策會自動執行 — 節點將核准的豆子轉入事業帳號。",
   "Community Commons": "社群公共資金池",
   "Suspend Member": "暫停成員資格",
   "Unsuspend Member": "解除成員暫停",
@@ -2347,7 +2342,7 @@
   "PASSED": "已通過",
   "FAILED": "未通過",
   "UNRESOLVED": "未決",
-  "PASSED QUEUED FOR FUNDS": "已通過排隊撥款中",
+  "PASSED, WAITING FOR BEANS": "已通過，等待豆子",
   "EXECUTION PENDING GRACE": "待寬限期後執行",
   "EXECUTION BLOCKED": "執行受阻",
   "EXECUTION VOID": "執行作廢",
@@ -2379,13 +2374,13 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ 你已有進行中的決策。請等待其結束後再發起新的決策。",
   "No open decisions right now": "目前沒有進行中的決策",
   "Community decisions appear here when members propose binding actions.": "當成員發起具約束力的行動提案時，社群決策會顯示在這裡。",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
-    "other": "餘額是隱密的：只有在此表決中有投票權的成員能看到 {name} 的餘額及債務。公共資金池目前持有 {n} 顆豆子。"
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Beans.": {
+    "other": "餘額是隱密的：只有在此表決中有投票權的成員能看到 {name} 的餘額及債務。公共板塊目前持有 {n} 顆豆子。"
   },
-  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
-    "other": "{name} 的餘額為 −{n} 顆豆子。將其移除會從公共資金池（目前持有 {pool}）中扣除該筆 {n} 顆豆子。"
+  "{name}'s balance is −{n} Bean. Removing them charges that {n} to the Commons, which currently holds {pool}.|{name}'s balance is −{n} Beans. Removing them charges that {n} to the Commons, which currently holds {pool}.": {
+    "other": "{name} 的餘額為 −{n} 顆豆子。將其移除會從公共板塊（目前持有 {pool}）中扣除該筆 {n} 顆豆子。"
   },
-  "{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.": "{name} 沒有債務。將其移除不會對公共資金池（目前持有 {pool}）產生任何扣款。",
+  "{name} has no debt. Removing them charges nothing to the Commons, which currently holds {pool}.": "{name} 沒有債務。將其移除不會對公共板塊（目前持有 {pool}）產生任何扣款。",
   "Quadratic": "平方投票",
   "1m1v": "一人一票",
   "a member": "一位成員",
@@ -2398,8 +2393,8 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "計票：贊成 {yes} ({pct}%) · 反對 {no}",
   "Needs {pct}%": "需要 {pct}%",
   "Support progress": "支持率進度",
-  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
-    "other": "票數：{count}（花費：{n} 點）"
+  "Votes: {count} (Cost: {n} voice credit)|Votes: {count} (Cost: {n} voice credits)": {
+    "other": "票數：{count}（花費：{n} 表決點數）"
   },
   "Decrease votes": "減少票數",
   "Decreases vote count from {n}": "將票數從 {n} 減少",
@@ -2478,11 +2473,11 @@
   "Remove a lead keeper or project leader": "移除主要經營者或專案負責人",
   "Replace an enterprise's lead keeper or a project's leader": "更換事業的主要經營者或專案負責人",
   "Give Beans to a project or enterprise": "向專案或事業發放豆子",
-  "Pay Beans from the Commons pool straight into a project's or enterprise's account": "從公共資金池直接撥發豆子至專案或事業的帳號",
+  "Pay Beans from the Commons straight into a project's or enterprise's account": "從公共板塊直接撥發豆子至專案或事業的帳號",
   "Hardship Grant": "急難救助補助",
-  "Direct emergency support grant from Commons pool to a member": "從公共資金池直接向成員提供緊急急難救助補助",
+  "Direct emergency support grant from the Commons to a member": "從公共板塊直接向成員提供緊急急難救助補助",
   "Pay off a project's or enterprise's debt": "償還專案或事業的債務",
-  "The Commons pool takes on the debt of a project or enterprise that can't pay it": "公共資金池承擔無力償還的專案或事業債務",
+  "The Commons takes on the debt of a project or enterprise that can't pay it": "公共板塊承擔無力償還的專案或事業債務",
   "Missing leader": "缺少負責人",
   "Please enter the leader's callsign or public key.": "請輸入負責人的呼號或公鑰。",
   "The leader to remove: callsign or public key": "要移除的負責人：呼號或公鑰",
@@ -2510,7 +2505,7 @@
   "Failed to propose decision": "發起決策提案失敗",
   "Close modal": "關閉彈出視窗",
   "What does this decision touch? (§3.6)": "該決策涉及什麼？（§3.6）",
-  "e.g. Grant 200 beans to the Tool Library": "例如：撥款 200 顆豆子給工具圖書館",
+  "e.g. Grant 200 Beans to the Tool Library": "例如：撥款 200 顆豆子給工具圖書館",
   "Description & Case": "說明與理由",
   "Explain why this decision is needed, what will be done, and who is responsible.": "說明為何需要此決策、將開展哪些工作以及由誰負責。",
   "Select Specific Effect": "選擇具體影響",
@@ -2613,7 +2608,6 @@
   "{sign}{n} Bean|{sign}{n} Beans": {
     "other": "{sign}{n} 顆豆子"
   },
-  "Commons pool": "公共資金池",
   "About the Commons": "關於公共板塊",
   "Pause": "暫停",
   "Green Bean\u0004avatar": "綠豆",
@@ -2764,7 +2758,7 @@
   "Because of the vouching system, we don't need invasive KYC (Know Your Customer) checks. Trust is maintained peer-to-peer!": "由於有了擔保系統，我們不需要侵入性的身分認證（KYC）。信任是點對點維持的！",
   "Invites & Vouching": "邀請與擔保",
   "💡 Pricing Guide": "💡 定價指南",
-  "BeanPool uses a mutual credit system. Since credits represent real value and time, we recommend following this general pricing guide for your offers and needs.": "BeanPool 使用互助信用系統。由於信用額度代表實質的價值和時間，我們建議在發布供應和需求時遵循以下一般定價指南。",
+  "BeanPool uses a mutual credit system. Since Beans represent real value and time, we recommend following this general pricing guide for your offers and needs.": "BeanPool 使用互助信用系統。由於豆子代表實質的價值和時間，我們建議在發布供應和需求時遵循以下一般定價指南。",
   "SUGGESTED PRICING BRACKETS": "建議定價級距",
   "Gifts, freebies, and community contributions.": "贈品、免費物品和社群貢獻。",
   "Small favours, home produce, quick tasks, or simple tools.": "微小幫忙、自產農產品、簡短任務或簡單工具。",
@@ -2774,17 +2768,17 @@
   "Browse 500+ community price estimates": "瀏覽 500+ 則社群價格估算",
   "Browse 500+ Community Estimates →": "瀏覽 500+ 則社群估算 →",
   "These are just guidelines. You are free to negotiate prices with other members based on your own needs and the value of your time!": "這些只是參考指南。你可以根據自身需求和時間價值，自由與其他成員協商價格！",
-  "🔒 Transaction Fee": "🔒 交易費",
-  "To protect the integrity of the community ledger, BeanPool applies a flat **1.5% Transaction Fee** on completed marketplace trades. Direct member-to-member transfers are free.": "為保護社群帳本的完整性，BeanPool 對市集完成的交易收取固定的 **1.5% 交易費**。成員之間的直接轉帳免費。",
-  "**🌱 100% Community-Owned:** This fee is never taken for private profit. All collected credits remain fully inside the Commons Pool to support local project grants and guarantee system solvency.": "**🌱 100% 社群所有：**此費用絕不歸私人盈利。所有收集的信用額度完全保留在公共基金池中，以支持在地專案資助並確保系統償付能力。",
+  "🔒 Market fee": "🔒 市集手續費",
+  "To protect the integrity of the community ledger, BeanPool applies a flat **{rate} market fee** on completed marketplace trades. Direct member-to-member transfers are free.": "為保護社群帳本的完整性，BeanPool 對市集完成的交易收取固定的 **{rate} 市集手續費**。成員之間的直接轉帳免費。",
+  "**🌱 100% Community-Owned:** This fee is never taken for private profit. All the Beans collected stay in the Commons to support local project grants and guarantee system solvency.": "**🌱 100% 社群所有：**此費用絕不歸私人盈利。所有收集的豆子都留在公共板塊中，以支持在地專案資助並確保系統償付能力。",
   "WHY DO WE COLLECT FEES?": "為什麼我們要收費？",
   "Solvency & Balance": "償付能力與平衡",
-  "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons Pool to cover write-offs of unpaid debts.": "作為零和互助信用網路，清理不活躍帳號需要平衡帳本。這些費用為公共基金池提供資金，以沖銷未償債務。",
+  "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons to cover write-offs of unpaid debts.": "作為零和互助信用網路，清理不活躍帳號需要平衡帳本。這些費用為公共板塊提供資金，以沖銷未償債務。",
   "Circulation Fee Gap": "流通費差距",
   "In active economies, members spend earned Beans quickly (staying in the fee-free green zone under 200 Beans). Holding fees alone are insufficient to cover defaults.": "在活躍的經濟體中，成員會快速花掉賺取的豆子（保持在 200 顆豆子 以下的免收費綠色區域）。單靠持有費用不足以彌補違約。",
   "Community Projects": "社群專案",
-  "Any surplus in the Commons Pool beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.": "公共基金池中超出維持償付能力所需的盈餘，都會透過社群決策重新投入到社群企業和專案中。",
-  "The **1.5% fee** is only applied when credits are successfully released to the recipient. Trust wallet deposits and cancellations (refunds) are completely fee-exempt.": "**1.5% 費用**僅在信用額度成功釋放給接收方時收取。信託錢包儲值和取消（退款）完全免收手續費。",
+  "Any surplus in the Commons beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.": "公共板塊中超出維持償付能力所需的盈餘，都會透過社群決策重新投入到社群企業和專案中。",
+  "The **{rate} market fee** is only applied when Beans held in trust are successfully released. Holding them and cancelled deals (the Beans go back) are completely fee-exempt.": "**{rate} 市集手續費**僅在安全託管中的豆子成功釋放時收取。託管豆子以及取消的交易（豆子退回）完全免收手續費。",
   "Pricing & Fees": "定價與費用",
   "yesterday": "昨天",
   "{n} day ago|{n} days ago": {
@@ -2869,11 +2863,11 @@
   "This project only holds {amount}.": "此專案僅持有 {amount}。",
   "This enterprise only holds {amount}.": "此事業僅持有 {amount}。",
   "Swept to the Commons 🌱": "已劃轉至公共板塊 🌱",
-  "{amount} moved from {name} into the shared Commons pool.": "已將 {amount} 從 {name} 轉入共享的公共板塊資金池。",
+  "{amount} moved from {name} into the Commons.": "已將 {amount} 從 {name} 轉入公共板塊。",
   "Sweep failed": "劃轉失敗",
   "Could not sweep to the Commons.": "無法劃轉至公共板塊。",
   "Invalid Backing": "擔保金額無效",
-  "Please enter 0 or a positive number of standing beans.": "請輸入 0 或正數的信譽豆子數量。",
+  "Please enter 0 or a positive number of standing Beans.": "請輸入 0 或正數的信譽豆子數量。",
   "Exceeds Available Standing": "超出可用信譽額度",
   "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "other": "你有 {n} 顆可用信譽豆子來擔保此專案。"
@@ -2954,13 +2948,13 @@
   "Are you sure you want to release {amount} to the member? This cannot be undone.": "確定要發放 {amount} 給該成員嗎？此操作無法復原。",
   "Release Payment": "發放款項",
   "Payment Released ✅": "款項已發放 ✅",
-  "The beans have been paid to the member.": "豆子已支付給該成員。",
+  "The Beans have been paid to the member.": "豆子已支付給該成員。",
   "Release Failed": "發放失敗",
   "Could not release payment.": "無法發放款項。",
   "Couldn't load this group. Check your connection.": "無法載入此群組。請檢查你的網路連線。",
   "raised\u0004pledges towards a goal": "已籌得",
-  "🎉 This project reached its funding goal! Pledged funds are held securely in the project's account.": "🎉 此專案已達成募資目標！認捐資金安全託管於專案帳號中。",
-  "🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account.": "🎉 此事業已達成募資目標！認捐資金安全託管於事業帳號中。",
+  "🎉 This project reached its funding goal! Pledged Beans are held securely in the project's account.": "🎉 此專案已達成募資目標！認捐的豆子安全託管於專案帳號中。",
+  "🎉 This enterprise reached its funding goal! Pledged Beans are held securely in the enterprise's account.": "🎉 此事業已達成募資目標！認捐的豆子安全託管於事業帳號中。",
   "🔒 Pledges are held securely in the project's account, spendable only on transparent offers and needs that the whole community can see.": "🔒 認捐款項安全託管於專案帳號中，僅可用於全社群皆可見的透明「提供」與「需求」。",
   "🔒 Pledges are held securely in the enterprise's account, spendable only on transparent offers and needs that the whole community can see.": "🔒 認捐款項安全託管於事業帳號中，僅可用於全社群皆可見的透明「提供」與「需求」。",
   "Pledge amount": "認捐金額",
@@ -3020,8 +3014,8 @@
   "Earned surplus": "賺得盈餘",
   "Capital ceiling": "資金上限",
   "Uncapped": "無上限",
-  "Warning: Operator eats last. This project is currently in deficit with {amount} beans. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "警告：營運者最後支領。此專案目前赤字 {amount} 顆豆子。信用額度可用於購買投入與耗材，但協作者薪資只能從利潤中支付。專案處於赤字期間無法支付協作者薪資。",
-  "Warning: Operator eats last. This enterprise is currently in deficit with {amount} beans. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "警告：營運者最後支領。此事業目前赤字 {amount} 顆豆子。信用額度可用於購買投入與耗材，但管理人薪資只能從利潤中支付。事業處於赤字期間無法支付管理人薪資。",
+  "Warning: Operator eats last. This project is currently in deficit with {amount}. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "警告：營運者最後支領。此專案目前赤字 {amount}。信用額度可用於購買投入與耗材，但協作者薪資只能從利潤中支付。專案處於赤字期間無法支付協作者薪資。",
+  "Warning: Operator eats last. This enterprise is currently in deficit with {amount}. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "警告：營運者最後支領。此事業目前赤字 {amount}。信用額度可用於購買投入與耗材，但管理人薪資只能從利潤中支付。事業處於赤字期間無法支付管理人薪資。",
   "⚠️ OPERATOR EATS LAST: This project is currently in deficit ({amount}). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "⚠️ 營運者最後支領：此專案目前處於赤字（{amount}）。信用額度可用於購買投入與耗材，但協作者薪資只能從利潤中支付。專案處於赤字期間無法支付協作者薪資。",
   "⚠️ OPERATOR EATS LAST: This enterprise is currently in deficit ({amount}). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "⚠️ 營運者最後支領：此事業目前處於赤字（{amount}）。信用額度可用於購買投入與耗材，但管理人薪資只能從利潤中支付。事業處於赤字期間無法支付管理人薪資。",
   "Pending Wage Claims ({n})": "待發放薪資申請（{n}）",
@@ -3037,8 +3031,8 @@
   "ACTIVE DEALS ({n})": "進行中的交易（{n}）",
   "Fulfill Deal · Awaiting Customer Release": "完成交易 · 等待買方撥款",
   "Release Payment ({amount})": "發放款項（{amount}）",
-  "Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.": "發布專案的定期「提供」（銷售項目）與其「需求」（招標採購）。盈餘可劃轉入共享的公共板塊資金池。",
-  "Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.": "發布事業的定期「提供」（銷售項目）與其「需求」（招標採購）。盈餘可劃轉入共享的公共板塊資金池。",
+  "Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the Commons.": "發布專案的定期「提供」（銷售項目）與其「需求」（招標採購）。盈餘可劃轉入公共板塊。",
+  "Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the Commons.": "發布事業的定期「提供」（銷售項目）與其「需求」（招標採購）。盈餘可劃轉入公共板塊。",
   "SEASON & LIFECYCLE CONTROLS": "營運季與生命週期控制項",
   "Confirm Pause for Season": "確認因應季節暫停",
   "Confirm Season Pause": "確認季節性暫停",
@@ -3071,7 +3065,7 @@
   "Net change": "淨變動",
   "Loading ledger records…": "正在載入帳本紀錄…",
   "No transactions recorded for this period.": "此期間無交易紀錄。",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} Bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} Beans.": {
     "other": "{flow}，{amount}，{what}，交易對象：{with}，時間：{when}。目前餘額：{n} 顆豆子。"
   },
   "{flow} · with {name}": "{flow} · 對象：{name}",
@@ -3241,7 +3235,7 @@
   "Lead convenor\u0004group role": "首席召集人",
   "Lead convenor: {name} (you). Only the lead can remove or demote a convenor, and nobody can remove the lead.": "首席召集人：{name}（你）。只有首席召集人可以移除或降等召集人，且任何人都無法移除首席召集人。",
   "Lead convenor: {name}. Only the lead can remove or demote a convenor, and nobody can remove the lead.": "首席召集人：{name}。只有首席召集人可以移除或降等召集人，且任何人都無法移除首席召集人。",
-  "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust.": "群組是與部分成員而非所有人交流的地方。群組不持有豆子，也不賦予信任等級。",
+  "A group is a place to talk to some people rather than everyone. It does not hold Beans and gives you no extra trust.": "群組是與部分成員而非所有人交流的地方。群組不持有豆子，也不賦予信任等級。",
   "Convenor Tools": "召集人工具",
   "Join Policy: {policy}": "加入政策：{policy}",
   "Change join policy": "變更加入政策",
@@ -3287,7 +3281,7 @@
   "Proposing counts as your yes. The vote runs for 14 days, and closes at once if the lead comes back.": "提出提議即視同投贊成票。投票為期 14 天，若首席召集人返回則立即結束。",
   "WHY ARE YOU REPORTING IT?": "你為何要檢舉？",
   "Add a few words (optional)": "簡短說明幾句（選填）",
-  "Please provide a title, category, and price/credits.": "請提供標題、類別與價格／額度。",
+  "Please provide a title, category, and price in Beans.": "請提供標題、類別與豆子價格。",
   "Please provide a title and category.": "請提供標題與類別。",
   "This project has reached its goal, so it isn’t taking more pledges.": "此專案已達成目標，因此不再接受更多認捐。",
   "This enterprise has reached its goal, so it isn’t taking more pledges.": "此事業已達成目標，因此不再接受更多認捐。",
@@ -3304,10 +3298,10 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "此事業正在清算結束。刊登項目已停用且無法購買。在 7 天寬限期內，任何管理人皆可終止清算。",
   "The 7-day grace period has elapsed. Ready to be finalised.": "7 天寬限期已過。已可完成清算。",
   "Paused for the season": "因應季節暫停",
-  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} Bean until {date}.|Paused for the season. Credit held at {n} Beans until {date}.": {
     "other": "已因應季節暫停。信用額度凍結在 {n} 顆豆子，直至 {date}。"
   },
-  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} Bean.|Paused for the season. Credit held at {n} Beans.": {
     "other": "已因應季節暫停。信用額度凍結在 {n} 顆豆子。"
   },
   "Listings are paused and cannot be bought right now.": "刊登項目已暫停，目前無法購買。",
@@ -3394,10 +3388,10 @@
   "A member": "一位成員",
   "Removing {name} as a collaborator": "移除 {name} 的協作者身分",
   "Removing {name} as a keeper": "移除 {name} 的管理人身分",
-  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} Bean|Adding {name} as a collaborator, backing {n} Beans": {
     "other": "新增 {name} 為協作者，擔保 {n} 顆豆子"
   },
-  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} Bean|Adding {name} as a keeper, backing {n} Beans": {
     "other": "新增 {name} 為管理人，擔保 {n} 顆豆子"
   },
   "Adding {name} as a collaborator": "新增 {name} 為協作者",
@@ -4922,10 +4916,10 @@
   "The communities this phone has joined. Your key and 12 words are the same in each; switch to one to use it.": "此手機已加入的社群。你的金鑰與 12 個助記詞在每個社群中都相同；切換至其中一個即可使用。",
   "{name}, already invited": "{name}，已邀請",
   "A way back in if you lose this phone. It's linked to this same account.": "遺失此手機時的找回管道。它連結到同一個帳號。",
-  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} Bean of named backing|Adding {name} as a collaborator, with {n} Beans of named backing": {
     "other": "新增 {name} 為協作者，具名擔保 {n} 顆豆子"
   },
-  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} Bean of named backing|Adding {name} as a keeper, with {n} Beans of named backing": {
     "other": "新增 {name} 為管理人，具名擔保 {n} 顆豆子"
   },
   "Also add a sign-in": "另外新增登入方式",
@@ -5115,7 +5109,7 @@
   "Second pause in 30 days. The last vote had fewer than 3 Yes votes.": "30 天內第二次暫停。上次投票的贊成票少於 3 張。",
   "Second pause in 30 days. Too few members voted on the last one.": "30 天內第二次暫停。上次投票的參與成員太少。",
   "Second pause in 30 days. The last vote was stopped before it closed.": "30 天內第二次暫停。上次投票在結束前被中止。",
-  "This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's beans did, and everyone else's still goes back to them.": "這將關閉此倡議，並立即將所有託管中的認捐全額退還給支持者。自此之後已關閉的帳戶（已刪除，或已清算的事業）的認捐款項則會轉入公共資金池，就像已關閉帳戶的其餘豆子一樣，而其他所有人的認捐仍會退還給他們。",
+  "This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's Beans did, and everyone else's still goes back to them.": "這將關閉此倡議，並立即將所有託管中的認捐全額退還給支持者。自此之後已關閉的帳戶（已刪除，或已清算的事業）的認捐款項則會轉入公共資金池，就像已關閉帳戶的其餘豆子一樣，而其他所有人的認捐仍會退還給他們。",
   "Removing a member also needs at least {n} Yes votes.": "移除成員還需要至少 {n} 張贊成票。",
   "Decided by the owner: too few members to vote. Their reason: {reason}": "由所有者決定：能投票的成員太少。理由：{reason}",
   "Too few members can vote, so an owner decided: unless more of them vote, {name} is removed 7 days after this vote closes. Their reason: {reason}": "能投票的成員太少，因此一位所有者已作出決定：除非有更多成員投票，否則本次投票結束 7 天後將移除 {name}。理由：{reason}",
@@ -6148,16 +6142,16 @@
   "The credit line held for the pause ends in {n} day|The credit line held for the pause ends in {n} days": {
     "other": "為暫停而保留的信用額度將在 {n} 天後到期"
   },
-  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "other": "因應季節暫停會將你的信用額度維持在 {n} 顆豆子直至 {date}，並暫停有效刊登項目以防成員購買。任何協作者皆可隨時恢復運作。"
   },
-  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "other": "因應季節暫停會將你的信用額度維持在 {n} 顆豆子長達 90 天，並暫停有效刊登項目以防成員購買。任何協作者皆可隨時恢復運作。"
   },
-  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "other": "因應季節暫停會將你的信用額度維持在 {n} 顆豆子直至 {date}，並暫停有效刊登項目以防成員購買。任何管理人皆可隨時恢復運作。"
   },
-  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "other": "因應季節暫停會將你的信用額度維持在 {n} 顆豆子長達 90 天，並暫停有效刊登項目以防成員購買。任何管理人皆可隨時恢復運作。"
   },
   "Resuming reactivates all listings and restores the credit line to normal daily calculation.": "恢復運作會重新啟用所有刊登項目，並將信用額度恢復為常態每日計算。",

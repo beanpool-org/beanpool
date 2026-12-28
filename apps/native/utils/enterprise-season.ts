@@ -124,8 +124,8 @@ export function seasonBanner(detail: any, now: number = Date.now()): SeasonBanne
             kind: 'paused',
             label: t('Paused for the season'),
             headline: until
-                ? tn(held, 'Paused for the season. Credit held at {n} bean until {date}.', 'Paused for the season. Credit held at {n} beans until {date}.', { ...heldN, date: until })
-                : tn(held, 'Paused for the season. Credit held at {n} bean.', 'Paused for the season. Credit held at {n} beans.', heldN),
+                ? tn(held, 'Paused for the season. Credit held at {n} Bean until {date}.', 'Paused for the season. Credit held at {n} Beans until {date}.', { ...heldN, date: until })
+                : tn(held, 'Paused for the season. Credit held at {n} Bean.', 'Paused for the season. Credit held at {n} Beans.', heldN),
             body: t('Listings are paused and cannot be bought right now.'),
             warning,
         };
@@ -185,12 +185,12 @@ export function pauseConfirmText(detail: any): string {
     const [held, heldN] = heldValues(heldCredit(detail));
     if (isProject(detail)) {
         return until
-            ? tn(held, 'Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.', 'Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.', { ...heldN, date: until })
-            : tn(held, 'Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.', 'Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.', heldN);
+            ? tn(held, 'Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.', 'Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.', { ...heldN, date: until })
+            : tn(held, 'Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.', 'Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.', heldN);
     }
     return until
-        ? tn(held, 'Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.', 'Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.', { ...heldN, date: until })
-        : tn(held, 'Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.', 'Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.', heldN);
+        ? tn(held, 'Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.', 'Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.', { ...heldN, date: until })
+        : tn(held, 'Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.', 'Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.', heldN);
 }
 
 /** Marked here, translated where it is shown: t(RESUME_CONFIRM_TEXT). */

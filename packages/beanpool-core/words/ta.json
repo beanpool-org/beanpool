@@ -147,7 +147,7 @@
   "An example invitation.": "ஓர் எடுத்துக்காட்டு அழைப்பு.",
   "Help earns Beans, getting help spends them, so help can go round, not just back.": "உதவி செய்வது பயறுகளை ஈட்டுகிறது, உதவி பெறுவது அவற்றைச் செலவழிக்கிறது, இதனால் உதவி என்பது இருவரிடையே மட்டும் நின்றுவிடாமல் அனைவருக்கும் சுழல்கிறது.",
   "A deal holds the Beans until the job is done. Neither side has to go first.": "வேலை முடியும் வரை ஒப்பந்தம் பயறுகளைப் பாதுகாக்கிறது. எந்தத் தரப்பும் முதலில் ஆபத்தை எதிர்கொள்ள வேண்டியதில்லை.",
-  "Neighbours pool Beans for shared enterprises, and vote on what the pool funds.": "அண்டை வீட்டார் பகிரப்பட்ட முயற்சிகளுக்காகப் பயறுகளைச் சேர்க்கிறார்கள், மேலும் அந்த நிதி எதற்குப் பயன்பட வேண்டும் என்பதில் வாக்களிக்கிறார்கள்.",
+  "Neighbours pool Beans for shared enterprises, and vote on what the pool pays for.": "அண்டை வீட்டார் பகிரப்பட்ட முயற்சிகளுக்காகப் பயறுகளைச் சேர்க்கிறார்கள், மேலும் அந்தத் தொகுப்பு எதற்குச் செலுத்த வேண்டும் என்பதில் வாக்களிக்கிறார்கள்.",
   "Members decide together, and a Decision that passes carries itself out.": "உறுப்பினர்கள் இணைந்து முடிவெடுக்கிறார்கள், நிறைவேற்றப்படும் ஒரு முடிவு தானாகவே செயல்படுத்தப்படுகிறது.",
   "A member vouches for each newcomer, so neighbours know who's who.": "புதிதாக வருபவருக்கு ஓர் உறுப்பினர் உறுதியளிக்கிறார், இதனால் அண்டை வீட்டார் யார் யார் என்பதை அறிவார்கள்.",
   "🏘️ An example · Why? ›": "🏘️ ஓர் எடுத்துக்காட்டு · ஏன்? ›",
@@ -364,9 +364,9 @@
   "Member\u0004group role": "உறுப்பினர்",
   "Observer\u0004group role": "பார்வையாளர்",
   "Make one of the observers a member first, then hand the lead to them.": "முதலில் பார்வையாளர்களில் ஒருவரை உறுப்பினராக்குங்கள், பின்னர் அவரிடம் முதன்மைப் பொறுப்பை ஒப்படையுங்கள்.",
-  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
-    "one": "{name} {n} பயறு பெறுவார். 1.5% வர்த்தகக் கட்டணம் ({fee} பயறு) பொதுவுக்குச் செல்லும்.",
-    "other": "{name} {n} பயறுகள் பெறுவார். 1.5% வர்த்தகக் கட்டணம் ({fee} பயறுகள்) பொதுவுக்குச் செல்லும்."
+  "{name} receives {n} Bean. The {rate} market fee ({fee}) goes to the Commons.|{name} receives {n} Beans. The {rate} market fee ({fee}) goes to the Commons.": {
+    "one": "{name} {n} பயறு பெறுவார். {rate} சந்தைக் கட்டணம் ({fee}) பொதுவுக்குச் செல்லும்.",
+    "other": "{name} {n} பயறுகள் பெறுவார். {rate} சந்தைக் கட்டணம் ({fee}) பொதுவுக்குச் செல்லும்."
   },
   "Enter an amount in Beans, like 40 or 12.50.": "பயறுகளில் ஒரு தொகையை உள்ளிடுங்கள், எ.கா. 40 அல்லது 12.50.",
   "The amount must be more than 0 Beans.": "தொகை 0 பயறை விட அதிகமாக இருக்க வேண்டும்.",
@@ -2310,7 +2310,7 @@
   "Clear this notice": "இந்த அறிவிப்பை அழி",
   "Founding member": "நிறுவன உறுப்பினர்",
   "Here since the community began": "சமூகம் தொடங்கியதிலிருந்து இங்கே உள்ளார்",
-  "{tier} tier · tap to reach out": "{tier} நிலை · தொடர்பு கொள்ளத் தட்டவும்",
+  "{tier} level · tap to reach out": "{tier} நிலை · தொடர்பு கொள்ளத் தட்டவும்",
   "🌱 Invited by {name}": "🌱 {name} அழைத்தார்",
   "{list}, {item}": "{list}, {item}",
   "Pending ({count})": "நிலுவையில் ({count})",
@@ -3073,7 +3073,10 @@
   "How many Beans?": "எத்தனை பயறுகள்?",
   "About (optional)": "குறிப்பு (விருப்பத்தேர்வு)",
   "{name} chooses whether to pay. Nothing is taken by itself.": "செலுத்தலாமா என்பதை {name} முடிவு செய்வார். தானாக எதுவும் எடுக்கப்படாது.",
-  "You receive {net} of {n} Beans: 1.5% goes to the community.": "{n} பயறுகளில் {net} உங்களுக்குக் கிடைக்கும்: 1.5% சமூகத்திற்குச் செல்லும்.",
+  "You receive {net} of {n} Bean: {rate} goes to the Commons.|You receive {net} of {n} Beans: {rate} goes to the Commons.": {
+    "one": "{n} பயறில் {net} உங்களுக்குக் கிடைக்கும்: {rate} பொதுவுக்குச் செல்லும்.",
+    "other": "{n} பயறுகளில் {net} உங்களுக்குக் கிடைக்கும்: {rate} பொதுவுக்குச் செல்லும்."
+  },
   "Send bill": "பில் அனுப்பு",
   "{name} · {whatFor} · {n} Beans · sent {date} · not paid": "{name} · {whatFor} · {n} பயறுகள் · {date} அன்று அனுப்பப்பட்டது · செலுத்தப்படவில்லை",
   "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received": "{name} · {whatFor} · {n} பயறுகள் · {date} அன்று செலுத்தப்பட்டது · {net} பயறுகள் பெறப்பட்டன",
@@ -3101,7 +3104,10 @@
   "Bill from {name}: {whatFor} · {n} Beans": "{name} இடமிருந்து கட்டணக் கோரிக்கை: {whatFor} · {n} பயறுகள்",
   "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans": "இதற்கு முன் பரிமாறாத {name} இடமிருந்து கட்டணக் கோரிக்கை: {whatFor} · {n} பயறுகள்",
   "Bill · {whatFor}": "கட்டணக் கோரிக்கை · {whatFor}",
-  "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).": "{name} உங்கள் கட்டணக் கோரிக்கையைச் செலுத்தினார்: {whatFor} · {n} பயறுகள் (சமூகத்தின் 1.5% போக {net}).",
+  "{name} paid your bill: {whatFor} · {n} Bean ({net} after the {rate} market fee).|{name} paid your bill: {whatFor} · {n} Beans ({net} after the {rate} market fee).": {
+    "one": "{name} உங்கள் கட்டணக் கோரிக்கையைச் செலுத்தினார்: {whatFor} · {n} பயறு (சந்தைக் கட்டணம் {rate} போக {net}).",
+    "other": "{name} உங்கள் கட்டணக் கோரிக்கையைச் செலுத்தினார்: {whatFor} · {n} பயறுகள் (சந்தைக் கட்டணம் {rate} போக {net})."
+  },
   "You've sent {n} bill today. More from {time}.|You've sent {n} bills today. More from {time}.": {
     "one": "இன்று {n} கட்டணக் கோரிக்கை அனுப்பியுள்ளீர்கள். மேலும் {time} முதல் அனுப்பலாம்.",
     "other": "இன்று {n} கட்டணக் கோரிக்கைகள் அனுப்பியுள்ளீர்கள். மேலும் {time} முதல் அனுப்பலாம்."
@@ -3989,9 +3995,13 @@
     "one": "🤝 {n} பயறு பொறுப்பில்",
     "other": "🤝 {n} பயறுகள் பொறுப்பில்"
   },
-  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+  "{n} Bean is held in trust, for {units}.|{n} Beans are held in trust, for {units}.": {
     "one": "{units} என்பதற்கான விலையாக {n} பயறு பொறுப்பில் உள்ளது.",
     "other": "{units} என்பதற்கான விலையாக {n} பயறுகள் பொறுப்பில் உள்ளன."
+  },
+  "{n} Bean is held in trust, for {units} of work.|{n} Beans are held in trust, for {units} of work.": {
+    "one": "{units} வேலைக்கான விலையாக {n} பயறு பொறுப்பில் உள்ளது.",
+    "other": "{units} வேலைக்கான விலையாக {n} பயறுகள் பொறுப்பில் உள்ளன."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} பயறு பொறுப்பில் உள்ளது.",

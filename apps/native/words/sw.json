@@ -821,7 +821,7 @@
   "Browse files": "Vinjari faili",
   "Offer": "Ofa",
   "Need": "Hitaji",
-  "💸 {cash} for fuel or materials, at cost. Time and tools are beans. Agree the details in chat — the app never handles the money.": "💸 {cash} kwa mafuta au vifaa, kwa gharama halisi. Muda na zana ni maharagwe. Kubalianeni maelezo kwenye gumzo — programu haishughulikii pesa kamwe.",
+  "💸 {cash} for fuel or materials, at cost. Time and tools are Beans. Agree the details in chat — the app never handles the money.": "💸 {cash} kwa mafuta au vifaa, kwa gharama halisi. Muda na zana ni maharagwe. Kubalianeni maelezo kwenye gumzo — programu haishughulikii pesa kamwe.",
   "Cash also needed": "Pesa taslimu inahitajika pia",
   "Cash offered too": "Pesa taslimu inatolewa pia",
   "Only {group} can see this": "Ni {group} pekee wanaoweza kuona hili",
@@ -853,7 +853,7 @@
   "Already Updated": "Tayari Imesasishwa",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "Muamala huu tayari ulikatishwa au kukamilishwa kwenye kifaa kingine. Mlisho wako utajisasisha kiotomatiki.",
   "✅ Deal Completed": "✅ Biashara Imekamilika",
-  "This deal has concluded successfully and credits have been processed on the Ledger.": "Biashara hii imekamilika kwa mafanikio na mikopo imechakatwa kwenye Leja.",
+  "This deal has concluded successfully and the Beans have been processed on the Ledger.": "Biashara hii imekamilika kwa mafanikio na Maharagwe yamechakatwa kwenye Leja.",
   "✏️ Edit Post": "✏️ Hariri Tangazo",
   "Title": "Kichwa",
   "Description": "Maelezo",
@@ -1374,7 +1374,7 @@
   "Failed to create group": "Imeshindwa kuunda kikundi",
   "Create a Group": "Unda Kikundi",
   "Close create group modal": "Funga dirisha la kuunda kikundi",
-  "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust or voting standing.": "Kikundi ni mahali pa kuzungumza na baadhi ya watu badala ya kila mtu. Hakishikilii maharagwe na hakitoi uaminifu au haki ya kupiga kura.",
+  "A group is a place to talk to some people rather than everyone. It does not hold Beans and gives you no extra trust or votes.": "Kikundi ni mahali pa kuzungumza na baadhi ya watu badala ya kila mtu. Hakishikilii maharagwe na hakitoi uaminifu au haki ya kupiga kura.",
   "Group Name *": "Jina la Kikundi *",
   "e.g. Riverside Garden Crew, Solar Guild": "mf. Riverside Garden Crew, Solar Guild",
   "Purpose / Description": "Madhumuni / Maelezo",
@@ -2118,8 +2118,6 @@
   },
   "Join policy: {policy}": "Sera ya kujiunga: {policy}",
   "View Details →": "Tazama Maelezo →",
-  "About the Commons Pool": "Kuhusu Hazina ya Pamoja",
-  "Commons Pool": "Hazina ya Pamoja",
   "Voice credits": "Mikopo ya sauti",
   "For money votes · opens after your first completed trade": "Kwa kura za fedha · hufunguliwa baada ya biashara yako ya kwanza iliyokamilika",
   "For money votes · from completed trades · N votes cost N×N": "Kwa kura za fedha · kutoka kwa biashara zilizokamilika · kura N hugharimu N×N",
@@ -2195,7 +2193,7 @@
   "HOW TO USE THE APP": "JINSI YA KUTUMIA PROGRAMU",
   "THE BEANPOOL PROJECT": "MRADI WA BEANPOOL",
   "The public website, to share with friends": "Tovuti ya umma, ya kushiriki na marafiki",
-  "BeanPool: trade with your neighbours using beans. {url}": "BeanPool: fanya biashara na majirani zako ukitumia maharagwe. {url}",
+  "BeanPool: trade with your neighbours using Beans. {url}": "BeanPool: fanya biashara na majirani zako ukitumia maharagwe. {url}",
   "Share beanpool.org": "Shiriki beanpool.org",
   "BeanPool v{version} ({build})": "BeanPool v{version} ({build})",
   "Guide version {version} · built into the app": "Toleo la mwongozo {version} · limejengwa ndani ya programu",
@@ -2381,27 +2379,27 @@
   "Show more avatars": "Onyesha avatar zaidi",
   "Use Selected Avatar": "Tumia Avatar Iliyochaguliwa",
   "My Trade": "Biashara Yangu",
-  "Credits transacted through community exchange": "Mikopo iliyofanyiwa muamala kupitia ubadilishanaji wa jumuiya",
-  "Transaction Fee": "Ada ya Muamala",
-  "Flat 1.5% fee on completed marketplace trades (direct member transfers are free)": "Ada ya jumla ya 1.5% kwa biashara zilizokamilika sokoni (uhamisho wa moja kwa moja kati ya wanachama ni bure)",
+  "Beans transacted through community exchange": "Maharagwe yaliyofanyiwa muamala kupitia ubadilishanaji wa jumuiya",
+  "Market fee": "Ada ya Soko",
+  "Flat {rate} market fee on completed marketplace trades (direct member transfers are free)": "Ada ya soko ya jumla ya {rate} kwa biashara zilizokamilika sokoni (uhamisho wa moja kwa moja kati ya wanachama ni bure)",
   "Circulation Fee": "Ada ya Mzunguko",
   "Progressive monthly contribution from positive balances": "Mchango wa kila mwezi unaopanda kutoka kwenye salio chanya",
   "Community fund growing from all community and circulation fee contributions": "Mfuko wa jumuiya unaokua kutokana na michango yote ya jumuiya na ada za mzunguko",
   "Decisions & Polls": "Maamuzi na Kura za Maoni",
   "Binding Decisions and feed Polls (1m1v for roles/polls; QV for pool grants)": "Maamuzi ya lazima na Kura za maoni za mlisho (kura 1 kwa mwanachama 1 kwa majukumu/kura; QV kwa ruzuku za hazina)",
   "Enterprises & Grants": "Mashirika na Ruzuku",
-  "Passed initiatives funded automatically from the Commons Pool": "Mipango iliyopitishwa inayofadhiliwa kiotomatiki kutoka Hazina ya Pamoja",
+  "Passed initiatives funded automatically from the Commons": "Mipango iliyopitishwa inayofadhiliwa kiotomatiki kutoka Mali za Pamoja",
   "How It Works": "Jinsi Inavyofanya Kazi",
   "The Community Commons is a self-sustaining fund that redistributes value back to the community through democratically-voted projects.": "Mali za Pamoja za Jumuiya ni mfuko unaojitegemea unaogawa tena thamani kwa jumuiya kupitia miradi iliyopigiwa kura kidemokrasia.",
   "CURRENT COMMONS BALANCE": "SALIO LA SASA LA MALI ZA PAMOJA",
   "SOLVENCY & ACCOUNT PRUNING": "UWEZO WA KULIPA NA UPUNGUZAJI WA AKAUNTI",
   "As a zero-sum mutual credit network, pruning inactive accounts requires balancing the ledger:": "Kama mtandao wa mikopo ya kuaminiana usioongeza wala kupunguza thamani halisi (zero-sum), kupunguza akaunti zisizo na shughuli kunahitaji kusawazisha leja:",
-  "{label} If an inactive account is pruned with a negative balance, the Commons Pool pays off their outstanding debt to maintain zero-sum equilibrium.": "{label} Ikiwa akaunti isiyo na shughuli itaondolewa ikiwa na salio hasi, Hazina ya Pamoja hulipa deni lao linalosalia ili kudumisha usawa wa leja.",
+  "{label} If an inactive account is pruned with a negative balance, the Commons pays off their outstanding debt to maintain zero-sum equilibrium.": "{label} Ikiwa akaunti isiyo na shughuli itaondolewa ikiwa na salio hasi, Mali za Pamoja hulipa deni lao linalosalia ili kudumisha usawa wa leja.",
   "Bad Debt Payouts:": "Malipo ya Madeni Mabaya:",
-  "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons Pool to recycle the dormant value.": "{label} Ikiwa akaunti isiyo na shughuli itaondolewa ikiwa na salio chanya, jumuiya hudai ziada hiyo, na kuihamisha kwenye Hazina ya Pamoja ili kurudisha thamani hiyo kwenye mzunguko.",
+  "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons to recycle the dormant value.": "{label} Ikiwa akaunti isiyo na shughuli itaondolewa ikiwa na salio chanya, jumuiya hudai ziada hiyo, na kuihamisha kwenye Mali za Pamoja ili kurudisha thamani hiyo kwenye mzunguko.",
   "Surplus Reclaims:": "Urejesho wa Ziada:",
   "Circulation Fees": "Ada za Mzunguko",
-  "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each tier is charged at that tier's rate.": "Ada ya Mzunguko ni {contribution} kutoka kwenye salio chanya. Kama viwango vya ada vinavyopanda, ni sehemu tu ya salio lako iliyo ndani ya kila ngazi ndiyo inayotozwa kwa kiwango cha ngazi hiyo.",
+  "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each bracket is charged at that bracket's rate.": "Ada ya Mzunguko ni {contribution} kutoka kwenye salio chanya. Kama viwango vya ada vinavyopanda, ni sehemu tu ya salio lako iliyo ndani ya kila daraja ndiyo inayotozwa kwa kiwango cha daraja hilo.",
   "progressive monthly contribution": "mchango wa kila mwezi unaopanda",
   "{rate}%": "{rate}%",
   "EXAMPLE": "MFANO",
@@ -2416,18 +2414,14 @@
     "one": "kura {n}",
     "other": "kura {n}"
   },
-  "{n} credit|{n} credits": {
-    "one": "mkopo {n}",
-    "other": "mikopo {n}"
-  },
-  "HOW CREDITS ARE EARNED": "JINSI MIKOPO INAVYOPATIKANA",
-  "Voice credits come from your {trades} — the beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.": "Mikopo ya sauti inatokana na {trades} zako — maharagwe uliyofanya biashara na wanachama wengine, yakihesabiwa hadi kikomo kwa kila mshirika wa kibiashara. Unapata kiasi kamili tena kwa kila Uamuzi kuhusu fedha za jumuiya; haimaliziki kamwe. Upigaji kura kuhusu fedha za jumuiya hufunguliwa baada ya biashara yako ya kwanza iliyokamilika.",
+  "HOW VOICE CREDITS ARE EARNED": "JINSI MIKOPO YA SAUTI INAVYOPATIKANA",
+  "Voice credits come from your {trades} — the Beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.": "Mikopo ya sauti inatokana na {trades} zako — maharagwe uliyofanya biashara na wanachama wengine, yakihesabiwa hadi kikomo kwa kila mshirika wa kibiashara. Unapata kiasi kamili tena kwa kila Uamuzi kuhusu fedha za jumuiya; haimaliziki kamwe. Upigaji kura kuhusu fedha za jumuiya hufunguliwa baada ya biashara yako ya kwanza iliyokamilika.",
   "completed trades": "biashara zilizokamilika",
   "PROCESS": "MCHAKATO",
   "2. Voting opens at once and runs for 7 days; members who joined before it opened can vote": "2. Upigaji kura hufunguliwa mara moja na unaendelea kwa siku 7; wanachama waliojiunga kabla haijafunguliwa wanaweza kupiga kura",
   "3. Ballots are secret — everyone sees the totals and their own vote": "3. Kura ni za siri — kila mtu anaona jumla na kura yake mwenyewe",
   "4. Votes on community money cost voice credits; other Decisions are one member, one vote": "4. Kura kuhusu fedha za jumuiya hugharimu mikopo ya sauti; Maamuzi mengine ni mwanachama mmoja, kura moja",
-  "5. At close, passed Decisions execute automatically — the node transfers approved funds to the enterprise account.": "5. Wakati wa kufunga, Maamuzi yaliyopitishwa yanatekelezwa kiotomatiki — nodi huhamisha fedha zilizoidhinishwa kwenda kwenye akaunti ya shirika.",
+  "5. At close, passed Decisions execute automatically — your community's server transfers the approved Beans to the enterprise account.": "5. Wakati wa kufunga, Maamuzi yaliyopitishwa yanatekelezwa kiotomatiki — nodi huhamisha Maharagwe yaliyoidhinishwa kwenda kwenye akaunti ya shirika.",
   "Community Commons": "Mali za Pamoja za Jumuiya",
   "Suspend Member": "Simamisha Mwanachama",
   "Unsuspend Member": "Rejesha Mwanachama Aliyesimamishwa",
@@ -2447,7 +2441,7 @@
   "PASSED": "IMEPITA",
   "FAILED": "IMESHINDWA",
   "UNRESOLVED": "HAIJAAMULIWA",
-  "PASSED QUEUED FOR FUNDS": "IMEPITA INASUBIRI FEDHA KWENYE FOLENI",
+  "PASSED, WAITING FOR BEANS": "IMEPITA, INASUBIRI MAHARAGWE",
   "EXECUTION PENDING GRACE": "UTEKELEZAJI UNASUBIRI MUDA WA NEEMA",
   "EXECUTION BLOCKED": "UTEKELEZAJI UMEZUILIWA",
   "EXECUTION VOID": "UTEKELEZAJI NI BATILI",
@@ -2481,15 +2475,15 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ Una uamuzi ulio wazi. Subiri ukamilike kabla ya kufungua mwingine.",
   "No open decisions right now": "Hakuna maamuzi yaliyo wazi sasa hivi",
   "Community decisions appear here when members propose binding actions.": "Maamuzi ya jumuiya huonekana hapa wanachama wanapopendekeza hatua za lazima.",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
-    "one": "Salio ni la faragha: wanachama wanaoweza kupiga kura katika hili pekee ndio wanaoona salio la {name} na deni lolote. Hazina ya Pamoja inashikilia maharagwe {n}.",
-    "other": "Salio ni la faragha: wanachama wanaoweza kupiga kura katika hili pekee ndio wanaoona salio la {name} na deni lolote. Hazina ya Pamoja inashikilia maharagwe {n}."
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Beans.": {
+    "one": "Salio ni la faragha: wanachama wanaoweza kupiga kura katika hili pekee ndio wanaoona salio la {name} na deni lolote. Mali za Pamoja zinashikilia maharagwe {n}.",
+    "other": "Salio ni la faragha: wanachama wanaoweza kupiga kura katika hili pekee ndio wanaoona salio la {name} na deni lolote. Mali za Pamoja zinashikilia maharagwe {n}."
   },
-  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
-    "one": "Salio la {name} ni maharagwe −{n}. Kuwaondoa hutoza hiyo {n} kwenye Hazina ya Pamoja, ambayo kwa sasa inashikilia {pool}.",
-    "other": "Salio la {name} ni maharagwe −{n}. Kuwaondoa hutoza hayo {n} kwenye Hazina ya Pamoja, ambayo kwa sasa inashikilia {pool}."
+  "{name}'s balance is −{n} Bean. Removing them charges that {n} to the Commons, which currently holds {pool}.|{name}'s balance is −{n} Beans. Removing them charges that {n} to the Commons, which currently holds {pool}.": {
+    "one": "Salio la {name} ni maharagwe −{n}. Kuwaondoa hutoza hiyo {n} kwenye Mali za Pamoja, ambazo kwa sasa zinashikilia {pool}.",
+    "other": "Salio la {name} ni maharagwe −{n}. Kuwaondoa hutoza hayo {n} kwenye Mali za Pamoja, ambazo kwa sasa zinashikilia {pool}."
   },
-  "{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.": "{name} hana deni. Kuwaondoa hakutozi chochote kwenye Hazina ya Pamoja, ambayo kwa sasa inashikilia {pool}.",
+  "{name} has no debt. Removing them charges nothing to the Commons, which currently holds {pool}.": "{name} hana deni. Kuwaondoa hakutozi chochote kwenye Mali za Pamoja, ambazo kwa sasa zinashikilia {pool}.",
   "Quadratic": "Kiwango cha Mraba (Quadratic)",
   "1m1v": "1m1v",
   "a member": "mwanachama",
@@ -2502,9 +2496,9 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "Idadi ya Kura: Ndiyo {yes} ({pct}%) · Hapana {no}",
   "Needs {pct}%": "Inahitaji {pct}%",
   "Support progress": "Maendeleo ya uungwaji mkono",
-  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
-    "one": "Kura: {count} (Gharama: mkopo {n})",
-    "other": "Kura: {count} (Gharama: mikopo {n})"
+  "Votes: {count} (Cost: {n} voice credit)|Votes: {count} (Cost: {n} voice credits)": {
+    "one": "Kura: {count} (Gharama: mkopo {n} wa sauti)",
+    "other": "Kura: {count} (Gharama: mikopo {n} ya sauti)"
   },
   "Decrease votes": "Punguza kura",
   "Decreases vote count from {n}": "Hupunguza idadi ya kura kutoka {n}",
@@ -2586,11 +2580,11 @@
   "Remove a lead keeper or project leader": "Ondoa msimamizi mkuu au kiongozi wa mradi",
   "Replace an enterprise's lead keeper or a project's leader": "Badilisha msimamizi mkuu wa shirika au kiongozi wa mradi",
   "Give Beans to a project or enterprise": "Toa Maharagwe kwa mradi au shirika",
-  "Pay Beans from the Commons pool straight into a project's or enterprise's account": "Lipa Maharagwe kutoka Hazina ya Pamoja moja kwa moja kwenye akaunti ya mradi au ya shirika",
+  "Pay Beans from the Commons straight into a project's or enterprise's account": "Lipa Maharagwe kutoka Mali za Pamoja moja kwa moja kwenye akaunti ya mradi au ya shirika",
   "Hardship Grant": "Ruzuku ya Shida",
-  "Direct emergency support grant from Commons pool to a member": "Ruzuku ya moja kwa moja ya msaada wa dharura kutoka Hazina ya Pamoja kwa mwanachama",
+  "Direct emergency support grant from the Commons to a member": "Ruzuku ya moja kwa moja ya msaada wa dharura kutoka Mali za Pamoja kwa mwanachama",
   "Pay off a project's or enterprise's debt": "Lipa deni la mradi au la shirika",
-  "The Commons pool takes on the debt of a project or enterprise that can't pay it": "Hazina ya Pamoja inachukua deni la mradi au la shirika ambalo haliwezi kulipa",
+  "The Commons takes on the debt of a project or enterprise that can't pay it": "Mali za Pamoja zinachukua deni la mradi au la shirika ambalo haliwezi kulipa",
   "Missing leader": "Kiongozi anakosekana",
   "Please enter the leader's callsign or public key.": "Tafadhali weka jina la utambulisho au ufunguo wa umma wa kiongozi.",
   "The leader to remove: callsign or public key": "Kiongozi wa kuondolewa: jina la utambulisho au ufunguo wa umma",
@@ -2618,7 +2612,7 @@
   "Failed to propose decision": "Imeshindwa kupendekeza uamuzi",
   "Close modal": "Funga dirisha",
   "What does this decision touch? (§3.6)": "Uamuzi huu unagusa nini? (§3.6)",
-  "e.g. Grant 200 beans to the Tool Library": "mf. Toa ruzuku ya maharagwe 200 kwa Maktaba ya Zana",
+  "e.g. Grant 200 Beans to the Tool Library": "mf. Toa ruzuku ya maharagwe 200 kwa Maktaba ya Zana",
   "Description & Case": "Maelezo na Sababu",
   "Explain why this decision is needed, what will be done, and who is responsible.": "Eleza kwa nini uamuzi huu unahitajika, nini kitafanyika, na nani anawajibika.",
   "Select Specific Effect": "Chagua Athari Maalum",
@@ -2723,7 +2717,6 @@
     "one": "{sign}{n} Maharagwe",
     "other": "{sign}{n} Maharagwe"
   },
-  "Commons pool": "Hazina ya Pamoja",
   "About the Commons": "Kuhusu Mali za Pamoja",
   "Pause": "Sitisha",
   "Green Bean\u0004avatar": "Haragwe la Kijani",
@@ -2883,7 +2876,7 @@
   "Because of the vouching system, we don't need invasive KYC (Know Your Customer) checks. Trust is maintained peer-to-peer!": "Kwa sababu ya mfumo wa uthibitisho, hatuhitaji ukaguzi wa kina wa kumjua mteja (KYC). Uaminifu unadumishwa moja kwa moja baina ya watu!",
   "Invites & Vouching": "Mialiko na Uthibitishaji",
   "💡 Pricing Guide": "💡 Mwongozo wa Bei",
-  "BeanPool uses a mutual credit system. Since credits represent real value and time, we recommend following this general pricing guide for your offers and needs.": "BeanPool inatumia mfumo wa mikopo wa kusaidiana. Kwa kuwa mikopo inawakilisha thamani na wakati halisi, tunapendekeza kufuata mwongozo huu wa jumla wa bei kwa ofa na mahitaji yako.",
+  "BeanPool uses a mutual credit system. Since Beans represent real value and time, we recommend following this general pricing guide for your offers and needs.": "BeanPool inatumia mfumo wa mikopo wa kusaidiana. Kwa kuwa Maharagwe yanawakilisha thamani na wakati halisi, tunapendekeza kufuata mwongozo huu wa jumla wa bei kwa ofa na mahitaji yako.",
   "SUGGESTED PRICING BRACKETS": "MADARAJA YANAYOPENDEKEZWA YA BEI",
   "Gifts, freebies, and community contributions.": "Zawadi, vitu vya bure, na michango ya jumuiya.",
   "Small favours, home produce, quick tasks, or simple tools.": "Misaada midogo, mazao ya nyumbani, kazi za haraka, au zana rahisi.",
@@ -2893,17 +2886,17 @@
   "Browse 500+ community price estimates": "Vinjari makadirio 500+ ya bei za jumuiya",
   "Browse 500+ Community Estimates →": "Vinjari Makadirio 500+ ya Jumuiya →",
   "These are just guidelines. You are free to negotiate prices with other members based on your own needs and the value of your time!": "Hii ni miongozo tu. Uko huru kujadili bei na wanachama wengine kulingana na mahitaji yako na thamani ya wakati wako!",
-  "🔒 Transaction Fee": "🔒 Ada ya Muamala",
-  "To protect the integrity of the community ledger, BeanPool applies a flat **1.5% Transaction Fee** on completed marketplace trades. Direct member-to-member transfers are free.": "Ili kulinda uadilifu wa leja ya jumuiya, BeanPool inatoza **Ada ya Muamala ya 1.5%** kwa biashara zilizokamilika sokoni. Uhamisho wa moja kwa moja kati ya mwanachama na mwanachama ni bure.",
-  "**🌱 100% Community-Owned:** This fee is never taken for private profit. All collected credits remain fully inside the Commons Pool to support local project grants and guarantee system solvency.": "**🌱 Inamilikiwa 100% na Jumuiya:** Ada hii haichukuliwi kamwe kwa faida ya kibinafsi. Mikopo yote iliyokusanywa inabaki ndani ya Hazina ya Pamoja ili kusaidia ruzuku za miradi ya ndani na kuhakikisha uwezo wa mfumo kujiendesha.",
+  "🔒 Market fee": "🔒 Ada ya Soko",
+  "To protect the integrity of the community ledger, BeanPool applies a flat **{rate} market fee** on completed marketplace trades. Direct member-to-member transfers are free.": "Ili kulinda uadilifu wa leja ya jumuiya, BeanPool inatoza **Ada ya soko ya {rate}** kwa biashara zilizokamilika sokoni. Uhamisho wa moja kwa moja kati ya mwanachama na mwanachama ni bure.",
+  "**🌱 100% Community-Owned:** This fee is never taken for private profit. All the Beans collected stay in the Commons to support local project grants and guarantee system solvency.": "**🌱 Inamilikiwa 100% na Jumuiya:** Ada hii haichukuliwi kamwe kwa faida ya kibinafsi. Maharagwe yote yaliyokusanywa yanabaki ndani ya Mali za Pamoja ili kusaidia ruzuku za miradi ya ndani na kuhakikisha uwezo wa mfumo kujiendesha.",
   "WHY DO WE COLLECT FEES?": "KWA NINI TUNAKUSANYA ADA?",
   "Solvency & Balance": "Uwezo wa Kifedha na Usawa",
-  "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons Pool to cover write-offs of unpaid debts.": "Kama mtandao wa mikopo wa kusaidiana usio na faida wala hasara, kufuta akaunti zisizofanya kazi kunahitaji kusawazisha leja. Ada hizi zinafadhili Hazina ya Pamoja ili kulipia madeni ambayo hayajalipwa.",
+  "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons to cover write-offs of unpaid debts.": "Kama mtandao wa mikopo wa kusaidiana usio na faida wala hasara, kufuta akaunti zisizofanya kazi kunahitaji kusawazisha leja. Ada hizi zinafadhili Mali za Pamoja ili kulipia madeni ambayo hayajalipwa.",
   "Circulation Fee Gap": "Pengo la Ada ya Mzunguko",
   "In active economies, members spend earned Beans quickly (staying in the fee-free green zone under 200 Beans). Holding fees alone are insufficient to cover defaults.": "Katika uchumi ulio hai, wanachama hutumia maharagwe waliyochuma haraka (wakikaa katika eneo la kijani lisilo na ada chini ya Maharagwe 200). Ada za kuhifadhi pekee hazitoshi kufidia madeni yasiyolipwa.",
   "Community Projects": "Miradi ya Jumuiya",
-  "Any surplus in the Commons Pool beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.": "Ziada yoyote katika Hazina ya Pamoja zaidi ya kudumisha uwezo wa kifedha inarejeshwa kwenye biashara na miradi ya jumuiya kupitia Maamuzi ya jumuiya.",
-  "The **1.5% fee** is only applied when credits are successfully released to the recipient. Trust wallet deposits and cancellations (refunds) are completely fee-exempt.": "**Ada ya 1.5%** inatumika tu wakati mikopo inapowasilishwa kwa mafanikio kwa mpokeaji. Amana za mkoba wa amana na kughairiwa (urejeshaji pesa) hazina ada kabisa.",
+  "Any surplus in the Commons beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.": "Ziada yoyote katika Mali za Pamoja zaidi ya kudumisha uwezo wa kifedha inarejeshwa kwenye biashara na miradi ya jumuiya kupitia Maamuzi ya jumuiya.",
+  "The **{rate} market fee** is only applied when Beans held in trust are successfully released. Holding them and cancelled deals (the Beans go back) are completely fee-exempt.": "**Ada ya soko ya {rate}** inatumika tu wakati Maharagwe yaliyoshikiliwa kwa amana yanapowasilishwa kwa mafanikio. Kuyashikilia na biashara zilizoghairiwa (Maharagwe hurudi) hazina ada kabisa.",
   "Pricing & Fees": "Bei na Ada",
   "yesterday": "jana",
   "{n} day ago|{n} days ago": {
@@ -2990,11 +2983,11 @@
   "This project only holds {amount}.": "Mradi huu unashikilia {amount} pekee.",
   "This enterprise only holds {amount}.": "Biashara hii inashikilia {amount} pekee.",
   "Swept to the Commons 🌱": "Imehamishiwa kwenye Mali za Pamoja 🌱",
-  "{amount} moved from {name} into the shared Commons pool.": "{amount} zimehamishwa kutoka {name} kwenda kwenye hazina ya pamoja ya Mali za Pamoja.",
+  "{amount} moved from {name} into the Commons.": "{amount} zimehamishwa kutoka {name} kwenda kwenye Mali za Pamoja.",
   "Sweep failed": "Uhamishaji umeshindwa",
   "Could not sweep to the Commons.": "Haikuweza kuhamishia kwenye Mali za Pamoja.",
   "Invalid Backing": "Dhamana Batili",
-  "Please enter 0 or a positive number of standing beans.": "Tafadhali weka 0 au nambari chanya ya maharagwe ya sifa.",
+  "Please enter 0 or a positive number of standing Beans.": "Tafadhali weka 0 au nambari chanya ya maharagwe ya sifa.",
   "Exceeds Available Standing": "Inazidi Sifa Inayopatikana",
   "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "one": "Una maharagwe {n} ya sifa yanayopatikana ili kudhamini mradi huu.",
@@ -3078,13 +3071,13 @@
   "Are you sure you want to release {amount} to the member? This cannot be undone.": "Una uhakika unataka kutoa {amount} kwa mwanachama? Hatua hii haiwezi kutenduliwa.",
   "Release Payment": "Toa Malipo",
   "Payment Released ✅": "Malipo Yametolewa ✅",
-  "The beans have been paid to the member.": "Maharagwe yamelipwa kwa mwanachama.",
+  "The Beans have been paid to the member.": "Maharagwe yamelipwa kwa mwanachama.",
   "Release Failed": "Utoaji Umeshindwa",
   "Could not release payment.": "Haikuweza kutoa malipo.",
   "Couldn't load this group. Check your connection.": "Haikuweza kupakia kikundi hiki. Angalia muunganisho wako.",
   "raised\u0004pledges towards a goal": "zilizochangwa",
-  "🎉 This project reached its funding goal! Pledged funds are held securely in the project's account.": "🎉 Mradi huu umefikia lengo lake la ufadhili! Pesa zilizoahidiwa zinahifadhiwa salama katika akaunti ya mradi.",
-  "🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account.": "🎉 Biashara hii imefikia lengo lake la ufadhili! Pesa zilizoahidiwa zinahifadhiwa salama katika akaunti ya biashara.",
+  "🎉 This project reached its funding goal! Pledged Beans are held securely in the project's account.": "🎉 Mradi huu umefikia lengo lake la ufadhili! Maharagwe yaliyoahidiwa yanahifadhiwa salama katika akaunti ya mradi.",
+  "🎉 This enterprise reached its funding goal! Pledged Beans are held securely in the enterprise's account.": "🎉 Biashara hii imefikia lengo lake la ufadhili! Maharagwe yaliyoahidiwa yanahifadhiwa salama katika akaunti ya biashara.",
   "🔒 Pledges are held securely in the project's account, spendable only on transparent offers and needs that the whole community can see.": "🔒 Ahadi huwekwa salama katika akaunti ya mradi, zikitumika tu kwa matoleo na mahitaji ya wazi ambayo jumuiya nzima inaweza kuona.",
   "🔒 Pledges are held securely in the enterprise's account, spendable only on transparent offers and needs that the whole community can see.": "🔒 Ahadi huwekwa salama katika akaunti ya biashara, zikitumika tu kwa matoleo na mahitaji ya wazi ambayo jumuiya nzima inaweza kuona.",
   "Pledge amount": "Kiasi cha ahadi",
@@ -3144,8 +3137,8 @@
   "Earned surplus": "Ziada iliyopatikana",
   "Capital ceiling": "Kikomo cha juu cha mtaji",
   "Uncapped": "Bila kikomo",
-  "Warning: Operator eats last. This project is currently in deficit with {amount} beans. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "Onyo: Waendeshaji hupokea mwisho. Mradi huu kwa sasa una nakisi ya maharagwe {amount}. Mkopo unanunua pembejeo na vifaa, lakini washiriki wanaweza kulipwa tu kutokana na faida. Washiriki hawawezi kulipwa wakati mradi una nakisi.",
-  "Warning: Operator eats last. This enterprise is currently in deficit with {amount} beans. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "Onyo: Waendeshaji hupokea mwisho. Biashara hii kwa sasa ina nakisi ya maharagwe {amount}. Mkopo unanunua pembejeo na vifaa, lakini wasimamizi wanaweza kulipwa tu kutokana na faida. Wasimamizi hawawezi kulipwa wakati biashara ina nakisi.",
+  "Warning: Operator eats last. This project is currently in deficit with {amount}. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "Onyo: Waendeshaji hupokea mwisho. Mradi huu kwa sasa una nakisi ya {amount}. Mkopo unanunua pembejeo na vifaa, lakini washiriki wanaweza kulipwa tu kutokana na faida. Washiriki hawawezi kulipwa wakati mradi una nakisi.",
+  "Warning: Operator eats last. This enterprise is currently in deficit with {amount}. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "Onyo: Waendeshaji hupokea mwisho. Biashara hii kwa sasa ina nakisi ya {amount}. Mkopo unanunua pembejeo na vifaa, lakini wasimamizi wanaweza kulipwa tu kutokana na faida. Wasimamizi hawawezi kulipwa wakati biashara ina nakisi.",
   "⚠️ OPERATOR EATS LAST: This project is currently in deficit ({amount}). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "⚠️ WAENDESHAJI HUPOKEA MWISHO: Mradi huu kwa sasa una nakisi ({amount}). Mkopo unanunua pembejeo na vifaa, lakini washiriki wanaweza kulipwa tu kutokana na faida. Washiriki hawawezi kulipwa wakati mradi una nakisi.",
   "⚠️ OPERATOR EATS LAST: This enterprise is currently in deficit ({amount}). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "⚠️ WAENDESHAJI HUPOKEA MWISHO: Biashara hii kwa sasa ina nakisi ({amount}). Mkopo unanunua pembejeo na vifaa, lakini wasimamizi wanaweza kulipwa tu kutokana na faida. Wasimamizi hawawezi kulipwa wakati biashara ina nakisi.",
   "Pending Wage Claims ({n})": "Madai ya Mishahara Yanayosubiri ({n})",
@@ -3161,8 +3154,8 @@
   "ACTIVE DEALS ({n})": "MAKUBALIANO AMILIFU ({n})",
   "Fulfill Deal · Awaiting Customer Release": "Tekeleza Makubaliano · Inasubiri Utoaji wa Mteja",
   "Release Payment ({amount})": "Toa Malipo ({amount})",
-  "Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.": "Chapisha Toleo linalojirudia la mradi (kile inachouza) na Mahitaji yake (zabuni inazolipia). Ziada inaweza kuhamishiwa kwenye hazina ya pamoja ya Mali za Pamoja.",
-  "Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.": "Chapisha Toleo linalojirudia la biashara (kile inachouza) na Mahitaji yake (zabuni inazolipia). Ziada inaweza kuhamishiwa kwenye hazina ya pamoja ya Mali za Pamoja.",
+  "Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the Commons.": "Chapisha Toleo linalojirudia la mradi (kile inachouza) na Mahitaji yake (zabuni inazolipia). Ziada inaweza kuhamishiwa kwenye Mali za Pamoja.",
+  "Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the Commons.": "Chapisha Toleo linalojirudia la biashara (kile inachouza) na Mahitaji yake (zabuni inazolipia). Ziada inaweza kuhamishiwa kwenye Mali za Pamoja.",
   "SEASON & LIFECYCLE CONTROLS": "VIDHIBITI VYA MSIMU NA MZUNGUKO WA MAISHA",
   "Confirm Pause for Season": "Thibitisha Kusitisha kwa Msimu",
   "Confirm Season Pause": "Thibitisha Kusitisha kwa Msimu",
@@ -3195,7 +3188,7 @@
   "Net change": "Mabadiliko halisi",
   "Loading ledger records…": "Inapakia rekodi za leja…",
   "No transactions recorded for this period.": "Hakuna miamala iliyorekodiwa kwa kipindi hiki.",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} Bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} Beans.": {
     "one": "{flow}, {amount}, {what}, na {with}, {when}. Salio linaloendelea maharagwe {n}.",
     "other": "{flow}, {amount}, {what}, na {with}, {when}. Salio linaloendelea maharagwe {n}."
   },
@@ -3368,7 +3361,7 @@
   "Lead convenor\u0004group role": "Mratibu mkuu",
   "Lead convenor: {name} (you). Only the lead can remove or demote a convenor, and nobody can remove the lead.": "Mratibu mkuu: {name} (wewe). Ni mratibu mkuu pekee anayeweza kumwondoa au kumshusha cheo mratibu, na hakuna anayeweza kumwondoa mratibu mkuu.",
   "Lead convenor: {name}. Only the lead can remove or demote a convenor, and nobody can remove the lead.": "Mratibu mkuu: {name}. Ni mratibu mkuu pekee anayeweza kumwondoa au kumshusha cheo mratibu, na hakuna anayeweza kumwondoa mratibu mkuu.",
-  "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust.": "Kikundi ni mahali pa kuzungumza na baadhi ya watu badala ya kila mtu. Hakishikilii maharagwe na hakitoi uaminifu.",
+  "A group is a place to talk to some people rather than everyone. It does not hold Beans and gives you no extra trust.": "Kikundi ni mahali pa kuzungumza na baadhi ya watu badala ya kila mtu. Hakishikilii maharagwe na hakitoi uaminifu.",
   "Convenor Tools": "Zana za Mratibu",
   "Join Policy: {policy}": "Sera ya Kujiunga: {policy}",
   "Change join policy": "Badilisha sera ya kujiunga",
@@ -3414,7 +3407,7 @@
   "Proposing counts as your yes. The vote runs for 14 days, and closes at once if the lead comes back.": "Kupendekeza kunahesabiwa kama ndiyo yako. Kura inaendelea kwa siku 14, na inafungwa mara moja ikiwa kiongozi mkuu atarudi.",
   "WHY ARE YOU REPORTING IT?": "KWA NINI UNAIRIPOTI?",
   "Add a few words (optional)": "Ongeza maneno machache (si lazima)",
-  "Please provide a title, category, and price/credits.": "Tafadhali weka kichwa, kitengo, na bei/mikopo.",
+  "Please provide a title, category, and price in Beans.": "Tafadhali weka kichwa, kitengo, na bei kwa Maharagwe.",
   "Please provide a title and category.": "Tafadhali weka kichwa na kitengo.",
   "This project has reached its goal, so it isn’t taking more pledges.": "Mradi huu umefikia lengo lake, kwa hivyo haupokei ahadi zaidi.",
   "This enterprise has reached its goal, so it isn’t taking more pledges.": "Biashara hii imefikia lengo lake, kwa hivyo haipokei ahadi zaidi.",
@@ -3431,11 +3424,11 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Biashara hii inafungwa. Matangazo si amilifu na hayawezi kununuliwa. Msimamizi yeyote anaweza kusimamisha hili wakati wa kipindi cha siku 7 cha kusubiri.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "Kipindi cha siku 7 cha kusubiri kimekwisha. Tayari kukamilishwa.",
   "Paused for the season": "Imesitishwa kwa msimu",
-  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} Bean until {date}.|Paused for the season. Credit held at {n} Beans until {date}.": {
     "one": "Imesitishwa kwa msimu. Mkopo umeshikiliwa kwa maharagwe {n} hadi {date}.",
     "other": "Imesitishwa kwa msimu. Mkopo umeshikiliwa kwa maharagwe {n} hadi {date}."
   },
-  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} Bean.|Paused for the season. Credit held at {n} Beans.": {
     "one": "Imesitishwa kwa msimu. Mkopo umeshikiliwa kwa maharagwe {n}.",
     "other": "Imesitishwa kwa msimu. Mkopo umeshikiliwa kwa maharagwe {n}."
   },
@@ -3536,11 +3529,11 @@
   "A member": "Mwanachama",
   "Removing {name} as a collaborator": "Kumuondoa {name} kama mshiriki",
   "Removing {name} as a keeper": "Kumuondoa {name} kama msimamizi",
-  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} Bean|Adding {name} as a collaborator, backing {n} Beans": {
     "one": "Kumwongeza {name} kama mshiriki, akidhamini maharagwe {n}",
     "other": "Kumwongeza {name} kama mshiriki, akidhamini maharagwe {n}"
   },
-  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} Bean|Adding {name} as a keeper, backing {n} Beans": {
     "one": "Kumwongeza {name} kama msimamizi, akidhamini maharagwe {n}",
     "other": "Kumwongeza {name} kama msimamizi, akidhamini maharagwe {n}"
   },
@@ -5114,11 +5107,11 @@
   "The communities this phone has joined. Your key and 12 words are the same in each; switch to one to use it.": "Jumuiya ambazo simu hii imejiunga nazo. Ufunguo wako na maneno 12 ni sawa katika kila moja; badilisha hadi moja ili kuitumia.",
   "{name}, already invited": "{name}, tayari amealikwa",
   "A way back in if you lose this phone. It's linked to this same account.": "Njia ya kurudi ukipoteza simu hii. Imeunganishwa na akaunti hii hii.",
-  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} Bean of named backing|Adding {name} as a collaborator, with {n} Beans of named backing": {
     "one": "Kumwongeza {name} kama mshiriki, akiwa na maharagwe {n} ya dhamana iliyotajwa",
     "other": "Kumwongeza {name} kama mshiriki, akiwa na maharagwe {n} ya dhamana iliyotajwa"
   },
-  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} Bean of named backing|Adding {name} as a keeper, with {n} Beans of named backing": {
     "one": "Kumwongeza {name} kama msimamizi, akiwa na maharagwe {n} ya dhamana iliyotajwa",
     "other": "Kumwongeza {name} kama msimamizi, akiwa na maharagwe {n} ya dhamana iliyotajwa"
   },
@@ -5310,7 +5303,7 @@
   "Second pause in 30 days. The last vote had fewer than 3 Yes votes.": "Usitishaji wa pili ndani ya siku 30. Kura iliyopita ilikuwa na kura za Ndiyo chini ya 3.",
   "Second pause in 30 days. Too few members voted on the last one.": "Usitishaji wa pili ndani ya siku 30. Wanachama wachache mno walipiga kura iliyopita.",
   "Second pause in 30 days. The last vote was stopped before it closed.": "Usitishaji wa pili ndani ya siku 30. Kura iliyopita ilisimamishwa kabla haijafungwa.",
-  "This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's beans did, and everyone else's still goes back to them.": "Hii itafunga mpango na kurejesha mara moja ahadi zote zilizoshikiliwa kwa wafadhili wake. Ahadi kutoka kwa akaunti ambayo imefungwa tangu wakati huo (iliyofutwa, au biashara iliyomalizika) huenda kwa Commons badala yake, kama maharagwe mengine ya akaunti iliyofungwa, na ya kila mtu mwingine bado inarudi kwao.",
+  "This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's Beans did, and everyone else's still goes back to them.": "Hii itafunga mpango na kurejesha mara moja ahadi zote zilizoshikiliwa kwa wafadhili wake. Ahadi kutoka kwa akaunti ambayo imefungwa tangu wakati huo (iliyofutwa, au biashara iliyomalizika) huenda kwa Commons badala yake, kama maharagwe mengine ya akaunti iliyofungwa, na ya kila mtu mwingine bado inarudi kwao.",
   "Removing a member also needs at least {n} Yes votes.": "Kumwondoa mwanachama pia kunahitaji angalau kura {n} za Ndiyo.",
   "Decided by the owner: too few members to vote. Their reason: {reason}": "Imeamuliwa na mmiliki: wanachama wachache mno wangeweza kupiga kura. Sababu: {reason}",
   "Too few members can vote, so an owner decided: unless more of them vote, {name} is removed 7 days after this vote closes. Their reason: {reason}": "Wanachama wachache mno wanaweza kupiga kura, kwa hiyo mmiliki ameamua: wasipopiga kura wengi zaidi, {name} ataondolewa siku 7 baada ya kura hii kufungwa. Sababu: {reason}",
@@ -6371,19 +6364,19 @@
     "one": "Kikomo cha mkopo kilichoshikiliwa kwa ajili ya kusitisha kitakwisha baada ya siku {n}",
     "other": "Kikomo cha mkopo kilichoshikiliwa kwa ajili ya kusitisha kitakwisha baada ya siku {n}"
   },
-  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "Kusitisha kwa msimu kunashikilia kikomo chako cha mkopo kwa maharagwe {n} hadi {date} na kusitisha matangazo amilifu ili wanachama wasiweze kununua. Mshiriki yeyote anaweza kuendelea wakati wowote.",
     "other": "Kusitisha kwa msimu kunashikilia kikomo chako cha mkopo kwa maharagwe {n} hadi {date} na kusitisha matangazo amilifu ili wanachama wasiweze kununua. Mshiriki yeyote anaweza kuendelea wakati wowote."
   },
-  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "Kusitisha kwa msimu kunashikilia kikomo chako cha mkopo kwa maharagwe {n} kwa hadi siku 90 na kusitisha matangazo amilifu ili wanachama wasiweze kununua. Mshiriki yeyote anaweza kuendelea wakati wowote.",
     "other": "Kusitisha kwa msimu kunashikilia kikomo chako cha mkopo kwa maharagwe {n} kwa hadi siku 90 na kusitisha matangazo amilifu ili wanachama wasiweze kununua. Mshiriki yeyote anaweza kuendelea wakati wowote."
   },
-  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "Kusitisha kwa msimu kunashikilia kikomo chako cha mkopo kwa maharagwe {n} hadi {date} na kusitisha matangazo amilifu ili wanachama wasiweze kununua. Msimamizi yeyote anaweza kuendelea wakati wowote.",
     "other": "Kusitisha kwa msimu kunashikilia kikomo chako cha mkopo kwa maharagwe {n} hadi {date} na kusitisha matangazo amilifu ili wanachama wasiweze kununua. Msimamizi yeyote anaweza kuendelea wakati wowote."
   },
-  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "Kusitisha kwa msimu kunashikilia kikomo chako cha mkopo kwa maharagwe {n} kwa hadi siku 90 na kusitisha matangazo amilifu ili wanachama wasiweze kununua. Msimamizi yeyote anaweza kuendelea wakati wowote.",
     "other": "Kusitisha kwa msimu kunashikilia kikomo chako cha mkopo kwa maharagwe {n} kwa hadi siku 90 na kusitisha matangazo amilifu ili wanachama wasiweze kununua. Msimamizi yeyote anaweza kuendelea wakati wowote."
   },

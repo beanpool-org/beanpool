@@ -147,7 +147,7 @@
   "An example invitation.": "Isang halimbawa ng imbitasyon.",
   "Help earns Beans, getting help spends them, so help can go round, not just back.": "Ang pagtulong ay kumikita ng munggo, ang paghingi ng tulong ay gumagastos nito, kaya ang tulong ay umiikot at hindi lang bumabalik.",
   "A deal holds the Beans until the job is done. Neither side has to go first.": "Hawak ng kasunduan ang mga munggo hanggang sa matapos ang trabaho. Walang panig na kailangang mauna.",
-  "Neighbours pool Beans for shared enterprises, and vote on what the pool funds.": "Nagsasama-sama ng munggo ang mga kapitbahay para sa mga pinagsasaluhang negosyo, at bumoboto sa pinopondohan.",
+  "Neighbours pool Beans for shared enterprises, and vote on what the pool pays for.": "Nagsasama-sama ng munggo ang mga kapitbahay para sa mga pinagsasaluhang negosyo, at bumoboto sa binabayaran ng pondo.",
   "Members decide together, and a Decision that passes carries itself out.": "Sama-samang nagpapasya ang mga miyembro, at ang Desisyong pumasa ay kusang naisasakatuparan.",
   "A member vouches for each newcomer, so neighbours know who's who.": "Nagpapatunay ang isang miyembro para sa bawat bagong dating, kaya alam ng mga kapitbahay kung sino ang sino.",
   "🏘️ An example · Why? ›": "🏘️ Isang halimbawa · Bakit? ›",
@@ -364,9 +364,9 @@
   "Member\u0004group role": "Miyembro",
   "Observer\u0004group role": "Tagamasid",
   "Make one of the observers a member first, then hand the lead to them.": "Gawing miyembro muna ang isa sa mga tagamasid, bago ipasa sa kanila ang pamumuno.",
-  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
-    "one": "Tatanggap si {name} ng {n} munggo. Ang 1.5% na bayad sa palitan ({fee} munggo) ay mapupunta sa Komun.",
-    "other": "Tatanggap si {name} ng {n} munggo. Ang 1.5% na bayad sa palitan ({fee} munggo) ay mapupunta sa Komun."
+  "{name} receives {n} Bean. The {rate} market fee ({fee}) goes to the Commons.|{name} receives {n} Beans. The {rate} market fee ({fee}) goes to the Commons.": {
+    "one": "Tatanggap si {name} ng {n} munggo. Ang {rate} na bayad sa pamilihan ({fee}) ay mapupunta sa Komun.",
+    "other": "Tatanggap si {name} ng {n} munggo. Ang {rate} na bayad sa pamilihan ({fee}) ay mapupunta sa Komun."
   },
   "Enter an amount in Beans, like 40 or 12.50.": "Maglagay ng halaga sa munggo, tulad ng 40 o 12.50.",
   "The amount must be more than 0 Beans.": "Dapat higit sa 0 munggo ang halaga.",
@@ -2310,7 +2310,7 @@
   "Clear this notice": "I-clear ang abisong ito",
   "Founding member": "Nagtatag na miyembro",
   "Here since the community began": "Narito mula noong magsimula ang komunidad",
-  "{tier} tier · tap to reach out": "{tier} antas · i-tap para makipag-ugnayan",
+  "{tier} level · tap to reach out": "{tier} antas · i-tap para makipag-ugnayan",
   "🌱 Invited by {name}": "🌱 Inimbitahan ni {name}",
   "{list}, {item}": "{list}, {item}",
   "Pending ({count})": "Nakabinbin ({count})",
@@ -3073,7 +3073,10 @@
   "How many Beans?": "Ilang munggo?",
   "About (optional)": "Tungkol saan (opsyonal)",
   "{name} chooses whether to pay. Nothing is taken by itself.": "Si {name} ang pipili kung magbabayad. Walang awtomatikong kinukuha.",
-  "You receive {net} of {n} Beans: 1.5% goes to the community.": "Matatanggap mo ang {net} sa {n} munggo: 1.5% ang napupunta sa komunidad.",
+  "You receive {net} of {n} Bean: {rate} goes to the Commons.|You receive {net} of {n} Beans: {rate} goes to the Commons.": {
+    "one": "Matatanggap mo ang {net} sa {n} munggo: {rate} ang napupunta sa Komun.",
+    "other": "Matatanggap mo ang {net} sa {n} munggo: {rate} ang napupunta sa Komun."
+  },
   "Send bill": "Ipadala ang singil",
   "{name} · {whatFor} · {n} Beans · sent {date} · not paid": "{name} · {whatFor} · {n} munggo · ipinadala noong {date} · hindi pa bayad",
   "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received": "{name} · {whatFor} · {n} munggo · binayaran noong {date} · {net} munggo ang natanggap",
@@ -3101,7 +3104,10 @@
   "Bill from {name}: {whatFor} · {n} Beans": "Singil mula kay {name}: {whatFor} · {n} munggo",
   "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans": "Singil mula kay {name}, na hindi mo pa nakakakasundo: {whatFor} · {n} munggo",
   "Bill · {whatFor}": "Singil · {whatFor}",
-  "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).": "Binayaran ni {name} ang singil mo: {whatFor} · {n} munggo ({net} pagkatapos ng 1.5% para sa komunidad).",
+  "{name} paid your bill: {whatFor} · {n} Bean ({net} after the {rate} market fee).|{name} paid your bill: {whatFor} · {n} Beans ({net} after the {rate} market fee).": {
+    "one": "Binayaran ni {name} ang singil mo: {whatFor} · {n} munggo ({net} pagkatapos ng {rate} na bayad sa pamilihan).",
+    "other": "Binayaran ni {name} ang singil mo: {whatFor} · {n} munggo ({net} pagkatapos ng {rate} na bayad sa pamilihan)."
+  },
   "You've sent {n} bill today. More from {time}.|You've sent {n} bills today. More from {time}.": {
     "one": "Nakapagpadala ka na ng {n} singil ngayong araw. Makakapagpadala ulit mula {time}.",
     "other": "Nakapagpadala ka na ng {n} singil ngayong araw. Makakapagpadala ulit mula {time}."
@@ -3993,9 +3999,13 @@
     "one": "🤝 {n} munggo na hawak sa tiwala",
     "other": "🤝 {n} munggo na hawak sa tiwala"
   },
-  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+  "{n} Bean is held in trust, for {units}.|{n} Beans are held in trust, for {units}.": {
     "one": "{n} munggo ang hawak sa tiwala bilang bayad sa {units}.",
     "other": "{n} munggo ang hawak sa tiwala bilang bayad sa {units}."
+  },
+  "{n} Bean is held in trust, for {units} of work.|{n} Beans are held in trust, for {units} of work.": {
+    "one": "{n} munggo ang hawak sa tiwala, bilang bayad sa {units} ng trabaho.",
+    "other": "{n} munggo ang hawak sa tiwala, bilang bayad sa {units} ng trabaho."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} munggo ang hawak sa tiwala.",

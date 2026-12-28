@@ -412,7 +412,7 @@ export default function TreasuryManageScreen() {
         const readBefore = sweepHold.seenNow();
         const pressedAt = Date.now();
         const swept = () => {
-            Alert.alert(t('Swept to the Commons 🌱'), t('{amount} moved from {name} into the shared Commons pool.', { amount: beansAmount(amt), name }));
+            Alert.alert(t('Swept to the Commons 🌱'), t('{amount} moved from {name} into the Commons.', { amount: beansAmount(amt), name }));
             setSweepAmount('');
             load();
         };
@@ -586,7 +586,7 @@ export default function TreasuryManageScreen() {
         if (!treasuryKey || cancelling) return;
         Alert.alert(
             t('Cancel & Refund'),
-            twoParagraphs(t('Cancel Initiative & Refund Backers?'), t('This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account\'s beans did, and everyone else\'s still goes back to them.')),
+            twoParagraphs(t('Cancel Initiative & Refund Backers?'), t('This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account\'s Beans did, and everyone else\'s still goes back to them.')),
             [
                 { text: t('Keep Initiative'), style: 'cancel' },
                 {
@@ -658,7 +658,7 @@ export default function TreasuryManageScreen() {
     /** What a release that went through says: a free deal paid nobody, so it says that it was free. */
     const sayReleased = (d: { amount_c?: number }) => {
         if (d.amount_c === 0) Alert.alert(t('Done'), t(DEAL_WORDS.free));
-        else Alert.alert(t('Payment Released ✅'), t('The beans have been paid to the member.'));
+        else Alert.alert(t('Payment Released ✅'), t('The Beans have been paid to the member.'));
     };
 
     const handleCompleteDeal = (d: any) => {
@@ -1114,8 +1114,8 @@ export default function TreasuryManageScreen() {
 
                             <Text style={styles.opHint}>
                                 {project
-                                    ? t("Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.")
-                                    : t("Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.")}
+                                    ? t("Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the Commons.")
+                                    : t("Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the Commons.")}
                             </Text>
 
                             {cancelBlock}

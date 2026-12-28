@@ -821,7 +821,7 @@
   "Browse files": "ഫയലുകൾ ബ്രൗസ് ചെയ്യുക",
   "Offer": "ഓഫർ",
   "Need": "ആവശ്യം",
-  "💸 {cash} for fuel or materials, at cost. Time and tools are beans. Agree the details in chat — the app never handles the money.": "ഇന്ധനത്തിനോ സാധനങ്ങൾക്കോ യഥാർത്ഥ ചെലവ് കണക്കാക്കി 💸 {cash}. സമയവും ഉപകരണങ്ങളും പയറാണ്. വിശദാംശങ്ങൾ ചാറ്റിൽ ധാരണയിലെത്തുക — ആപ്പ് ഒരിക്കലും പണം കൈകാര്യം ചെയ്യില്ല.",
+  "💸 {cash} for fuel or materials, at cost. Time and tools are Beans. Agree the details in chat — the app never handles the money.": "ഇന്ധനത്തിനോ സാധനങ്ങൾക്കോ യഥാർത്ഥ ചെലവ് കണക്കാക്കി 💸 {cash}. സമയവും ഉപകരണങ്ങളും പയറാണ്. വിശദാംശങ്ങൾ ചാറ്റിൽ ധാരണയിലെത്തുക — ആപ്പ് ഒരിക്കലും പണം കൈകാര്യം ചെയ്യില്ല.",
   "Cash also needed": "പണവും ആവശ്യമാണ്",
   "Cash offered too": "പണവും നൽകും",
   "Only {group} can see this": "{group}-ന് മാത്രമേ ഇത് കാണാൻ കഴിയൂ",
@@ -853,7 +853,7 @@
   "Already Updated": "ഇതിനകം അപ്ഡേറ്റ് ചെയ്തു",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "ഈ ഇടപാട് മറ്റൊരു ഉപകരണത്തിൽ ഇതിനകം റദ്ദാക്കുകയോ പൂർത്തിയാക്കുകയോ ചെയ്തിട്ടുണ്ട്. ഫീഡ് സ്വയമേവ പുതുക്കപ്പെടും.",
   "✅ Deal Completed": "✅ ഇടപാട് പൂർത്തിയായി",
-  "This deal has concluded successfully and credits have been processed on the Ledger.": "ഈ ഇടപാട് വിജയകരമായി പൂർത്തിയായി, ലെഡ്ജറിൽ ക്രെഡിറ്റുകൾ ചേർത്തു.",
+  "This deal has concluded successfully and the Beans have been processed on the Ledger.": "ഈ ഇടപാട് വിജയകരമായി പൂർത്തിയായി, ലെഡ്ജറിൽ പയർ ചേർത്തു.",
   "✏️ Edit Post": "✏️ പോസ്റ്റ് എഡിറ്റ് ചെയ്യുക",
   "Title": "ശീർഷകം",
   "Description": "വിവരണം",
@@ -1374,7 +1374,7 @@
   "Failed to create group": "ഗ്രൂപ്പ് ഉണ്ടാക്കാനായില്ല",
   "Create a Group": "ഒരു ഗ്രൂപ്പ് ഉണ്ടാക്കുക",
   "Close create group modal": "ഗ്രൂപ്പ് ഉണ്ടാക്കുന്ന വിൻഡോ അടയ്ക്കുക",
-  "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust or voting standing.": "എല്ലാവരുമായും അല്ലാതെ കുറച്ചുപേരുമായി സംസാരിക്കാനുള്ള ഇടമാണ് ഗ്രൂപ്പ്. ഇതിൽ പയർ സൂക്ഷിക്കാറില്ല, ഇത് വിശ്വാസ്യതയോ വോട്ടിംഗ് അവകാശമോ നൽകുന്നില്ല.",
+  "A group is a place to talk to some people rather than everyone. It does not hold Beans and gives you no extra trust or votes.": "എല്ലാവരുമായും അല്ലാതെ കുറച്ചുപേരുമായി സംസാരിക്കാനുള്ള ഇടമാണ് ഗ്രൂപ്പ്. ഇതിൽ പയർ സൂക്ഷിക്കാറില്ല, ഇത് വിശ്വാസ്യതയോ വോട്ടിംഗ് അവകാശമോ നൽകുന്നില്ല.",
   "Group Name *": "ഗ്രൂപ്പ് പേര് *",
   "e.g. Riverside Garden Crew, Solar Guild": "ഉദാ: Riverside Garden Crew, Solar Guild",
   "Purpose / Description": "ഉദ്ദേശ്യം / വിവരണം",
@@ -2118,8 +2118,6 @@
   },
   "Join policy: {policy}": "ചേരൽ നയം: {policy}",
   "View Details →": "വിവരങ്ങൾ കാണുക →",
-  "About the Commons Pool": "കോമൺസ് പൂളിനെക്കുറിച്ച്",
-  "Commons Pool": "കോമൺസ് പൂൾ",
   "Voice credits": "വോയ്സ് ക്രെഡിറ്റുകൾ",
   "For money votes · opens after your first completed trade": "സാമ്പത്തിക വോട്ടുകൾക്കായി · ആദ്യ ഇടപാട് പൂർത്തിയായ ശേഷം തുറക്കുന്നു",
   "For money votes · from completed trades · N votes cost N×N": "സാമ്പത്തിക വോട്ടുകൾക്കായി · പൂർത്തിയായ ഇടപാടുകളിൽ നിന്ന് · N വോട്ടുകൾക്ക് N×N ചെലവാകും",
@@ -2195,7 +2193,7 @@
   "HOW TO USE THE APP": "ആപ്പ് എങ്ങനെ ഉപയോഗിക്കാം",
   "THE BEANPOOL PROJECT": "BEANPOOL പ്രോജക്റ്റ്",
   "The public website, to share with friends": "സുഹൃത്തുക്കളുമായി പങ്കിടാനുള്ള പൊതു വെബ്‌സൈറ്റ്",
-  "BeanPool: trade with your neighbours using beans. {url}": "BeanPool: പയർ ഉപയോഗിച്ച് നിങ്ങളുടെ അയൽക്കാരുമായി ഇടപാടുകൾ നടത്തൂ. {url}",
+  "BeanPool: trade with your neighbours using Beans. {url}": "BeanPool: പയർ ഉപയോഗിച്ച് നിങ്ങളുടെ അയൽക്കാരുമായി ഇടപാടുകൾ നടത്തൂ. {url}",
   "Share beanpool.org": "beanpool.org പങ്കിടുക",
   "BeanPool v{version} ({build})": "BeanPool v{version} ({build})",
   "Guide version {version} · built into the app": "ഗൈഡ് പതിപ്പ് {version} · ആപ്പിൽ ഉൾപ്പെടുത്തിയിട്ടുള്ളത്",
@@ -2381,27 +2379,27 @@
   "Show more avatars": "കൂടുതൽ അവതാറുകൾ കാണിക്കുക",
   "Use Selected Avatar": "തിരഞ്ഞെടുത്ത അവതാർ ഉപയോഗിക്കുക",
   "My Trade": "എന്റെ ഇടപാടുകൾ",
-  "Credits transacted through community exchange": "കമ്മ്യൂണിറ്റി വിനിമയത്തിലൂടെ കൈമാറ്റം ചെയ്ത ക്രെഡിറ്റുകൾ",
-  "Transaction Fee": "ഇടപാട് ഫീസ്",
-  "Flat 1.5% fee on completed marketplace trades (direct member transfers are free)": "പൂർത്തിയായ മാർക്കറ്റ്‌പ്ലേസ് ഇടപാടുകളിൽ 1.5% ഫീസ് (നേരിട്ടുള്ള അംഗ കൈമാറ്റങ്ങൾക്ക് ഫീസില്ല)",
+  "Beans transacted through community exchange": "കമ്മ്യൂണിറ്റി വിനിമയത്തിലൂടെ കൈമാറ്റം ചെയ്ത പയർ",
+  "Market fee": "മാർക്കറ്റ് ഫീസ്",
+  "Flat {rate} market fee on completed marketplace trades (direct member transfers are free)": "പൂർത്തിയായ മാർക്കറ്റ്‌പ്ലേസ് ഇടപാടുകളിൽ {rate} മാർക്കറ്റ് ഫീസ് (നേരിട്ടുള്ള അംഗ കൈമാറ്റങ്ങൾക്ക് ഫീസില്ല)",
   "Circulation Fee": "സർക്കുലേഷൻ ഫീസ്",
   "Progressive monthly contribution from positive balances": "പോസിറ്റീവ് ബാലൻസുകളിൽ നിന്നുള്ള പുരോഗമനപരമായ പ്രതിമാസ വിഹിതം",
   "Community fund growing from all community and circulation fee contributions": "എല്ലാ കമ്മ്യൂണിറ്റി, സർക്കുലേഷൻ ഫീസ് വിഹിതങ്ങളിൽ നിന്നും വളരുന്ന കമ്മ്യൂണിറ്റി ഫണ്ട്",
   "Decisions & Polls": "തീരുമാനങ്ങളും വോട്ടെടുപ്പുകളും",
   "Binding Decisions and feed Polls (1m1v for roles/polls; QV for pool grants)": "തീരുമാനങ്ങളും ഫീഡ് വോട്ടെടുപ്പുകളും (റോൾ/വോട്ടെടുപ്പിന് ഒരാൾക്ക് ഒരു വോട്ട്; പൂൾ ഗ്രാന്റുകൾക്ക് ക്വാഡ്രാറ്റിക് വോട്ടിംഗ്)",
   "Enterprises & Grants": "സംരംഭങ്ങളും ഗ്രാന്റുകളും",
-  "Passed initiatives funded automatically from the Commons Pool": "അംഗീകരിച്ച സംരംഭങ്ങൾക്ക് കോമൺസ് പൂളിൽ നിന്ന് സ്വയമേവ ഫണ്ട് ലഭിക്കുന്നു",
+  "Passed initiatives funded automatically from the Commons": "അംഗീകരിച്ച സംരംഭങ്ങൾക്ക് കോമൺസിൽ നിന്ന് സ്വയമേവ ഫണ്ട് ലഭിക്കുന്നു",
   "How It Works": "ഇത് എങ്ങനെ പ്രവർത്തിക്കുന്നു",
   "The Community Commons is a self-sustaining fund that redistributes value back to the community through democratically-voted projects.": "ജനാധിപത്യപരമായി വോട്ട് ചെയ്ത പ്രോജക്റ്റുകളിലൂടെ കമ്മ്യൂണിറ്റിയിലേക്ക് മൂല്യം പുനർവിതരണം ചെയ്യുന്ന സ്വയംപര്യാപ്തമായ ഒരു ഫണ്ടാണ് കമ്മ്യൂണിറ്റി കോമൺസ്.",
   "CURRENT COMMONS BALANCE": "നിലവിലെ കോമൺസ് ബാലൻസ്",
   "SOLVENCY & ACCOUNT PRUNING": "സാമ്പത്തിക സുസ്ഥിരതയും അക്കൗണ്ട് ഒഴിവാക്കലും",
   "As a zero-sum mutual credit network, pruning inactive accounts requires balancing the ledger:": "ഒരു സീറോ-സം മ്യൂച്വൽ ക്രെഡിറ്റ് നെറ്റ്‌വർക്ക് എന്ന നിലയിൽ, പ്രവർത്തനരഹിതമായ അക്കൗണ്ടുകൾ ഒഴിവാക്കുമ്പോൾ ലെഡ്ജർ സന്തുലിതമാക്കേണ്ടതുണ്ട്:",
-  "{label} If an inactive account is pruned with a negative balance, the Commons Pool pays off their outstanding debt to maintain zero-sum equilibrium.": "{label} പ്രവർത്തനരഹിതമായ ഒരു അക്കൗണ്ട് നെഗറ്റീവ് ബാലൻസോടെ ഒഴിവാക്കുകയാണെങ്കിൽ, സീറോ-സം സന്തുലിതാവസ്ഥ നിലനിർത്താൻ കോമൺസ് പൂൾ അവരുടെ കുടിശ്ശിക തീർക്കുന്നു.",
+  "{label} If an inactive account is pruned with a negative balance, the Commons pays off their outstanding debt to maintain zero-sum equilibrium.": "{label} പ്രവർത്തനരഹിതമായ ഒരു അക്കൗണ്ട് നെഗറ്റീവ് ബാലൻസോടെ ഒഴിവാക്കുകയാണെങ്കിൽ, സീറോ-സം സന്തുലിതാവസ്ഥ നിലനിർത്താൻ കോമൺസ് അവരുടെ കുടിശ്ശിക തീർക്കുന്നു.",
   "Bad Debt Payouts:": "കിട്ടാക്കടം തീർക്കൽ:",
-  "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons Pool to recycle the dormant value.": "{label} പ്രവർത്തനരഹിതമായ ഒരു അക്കൗണ്ട് പോസിറ്റീവ് ബാലൻസോടെ ഒഴിവാക്കുകയാണെങ്കിൽ, കമ്മ്യൂണിറ്റി ആ അധിക തുക കോമൺസ് പൂളിലേക്ക് മാറ്റുകയും വീണ്ടും ഉപയോഗിക്കുകയും ചെയ്യുന്നു.",
+  "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons to recycle the dormant value.": "{label} പ്രവർത്തനരഹിതമായ ഒരു അക്കൗണ്ട് പോസിറ്റീവ് ബാലൻസോടെ ഒഴിവാക്കുകയാണെങ്കിൽ, കമ്മ്യൂണിറ്റി ആ അധിക തുക കോമൺസിലേക്ക് മാറ്റുകയും വീണ്ടും ഉപയോഗിക്കുകയും ചെയ്യുന്നു.",
   "Surplus Reclaims:": "അധിക തുക വീണ്ടെടുക്കൽ:",
   "Circulation Fees": "സർക്കുലേഷൻ ഫീസ്",
-  "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each tier is charged at that tier's rate.": "സർക്കുലേഷൻ ഫീസ് എന്നത് പോസിറ്റീവ് ബാലൻസുകളിൽ നിന്നുള്ള {contribution} ആണ്. പുരോഗമന ഫീസ് നിരക്കുകൾ പോലെ, ഓരോ നിരക്കിലും വരുന്ന ബാലൻസിന് മാത്രമേ ആ നിരക്കിന്റെ ഫീസ് ഈടാക്കൂ.",
+  "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each bracket is charged at that bracket's rate.": "സർക്കുലേഷൻ ഫീസ് എന്നത് പോസിറ്റീവ് ബാലൻസുകളിൽ നിന്നുള്ള {contribution} ആണ്. പുരോഗമന ഫീസ് നിരക്കുകൾ പോലെ, ഓരോ നിരക്കിലും വരുന്ന ബാലൻസിന് മാത്രമേ ആ നിരക്കിന്റെ ഫീസ് ഈടാക്കൂ.",
   "progressive monthly contribution": "പുരോഗമനപരമായ പ്രതിമാസ വിഹിതം",
   "{rate}%": "{rate}%",
   "EXAMPLE": "ഉദാഹരണം",
@@ -2416,18 +2414,14 @@
     "one": "{n} വോട്ട്",
     "other": "{n} വോട്ടുകൾ"
   },
-  "{n} credit|{n} credits": {
-    "one": "{n} ക്രെഡിറ്റ്",
-    "other": "{n} ക്രെഡിറ്റുകൾ"
-  },
-  "HOW CREDITS ARE EARNED": "ക്രെഡിറ്റുകൾ എങ്ങനെ നേടാം",
-  "Voice credits come from your {trades} — the beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.": "വോയ്സ് ക്രെഡിറ്റുകൾ നിങ്ങളുടെ {trades}-ൽ നിന്നാണ് ലഭിക്കുന്നത് — മറ്റ് അംഗങ്ങളുമായി നിങ്ങൾ ഇടപാട് നടത്തിയ പയർ (ഓരോ പങ്കാളിക്കും ഒരു പരിധി വരെ). കമ്മ്യൂണിറ്റി ഫണ്ട് സംബന്ധിച്ച ഓരോ തീരുമാനത്തിലും നിങ്ങൾക്ക് മുഴുവൻ തുകയും വീണ്ടും ലഭിക്കും; അവ ഒരിക്കലും തീർന്നുപോകില്ല. ആദ്യത്തെ ഇടപാട് പൂർത്തിയായ ശേഷം കമ്മ്യൂണിറ്റി ഫണ്ടിൽ വോട്ട് ചെയ്യാം.",
+  "HOW VOICE CREDITS ARE EARNED": "വോയ്സ് ക്രെഡിറ്റുകൾ എങ്ങനെ നേടാം",
+  "Voice credits come from your {trades} — the Beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.": "വോയ്സ് ക്രെഡിറ്റുകൾ നിങ്ങളുടെ {trades}-ൽ നിന്നാണ് ലഭിക്കുന്നത് — മറ്റ് അംഗങ്ങളുമായി നിങ്ങൾ ഇടപാട് നടത്തിയ പയർ (ഓരോ പങ്കാളിക്കും ഒരു പരിധി വരെ). കമ്മ്യൂണിറ്റി ഫണ്ട് സംബന്ധിച്ച ഓരോ തീരുമാനത്തിലും നിങ്ങൾക്ക് മുഴുവൻ തുകയും വീണ്ടും ലഭിക്കും; അവ ഒരിക്കലും തീർന്നുപോകില്ല. ആദ്യത്തെ ഇടപാട് പൂർത്തിയായ ശേഷം കമ്മ്യൂണിറ്റി ഫണ്ടിൽ വോട്ട് ചെയ്യാം.",
   "completed trades": "പൂർത്തിയായ ഇടപാടുകൾ",
   "PROCESS": "പ്രക്രിയ",
   "2. Voting opens at once and runs for 7 days; members who joined before it opened can vote": "2. വോട്ടിംഗ് ഉടനടി ആരംഭിച്ച് 7 ദിവസം നീണ്ടുനിൽക്കും; വോട്ടിംഗ് ആരംഭിക്കുന്നതിന് മുമ്പ് ചേർന്ന അംഗങ്ങൾക്ക് വോട്ട് ചെയ്യാം",
   "3. Ballots are secret — everyone sees the totals and their own vote": "3. വോട്ടുകൾ രഹസ്യമാണ് — എല്ലാവർക്കും ആകെ കണക്കും സ്വന്തം വോട്ടും കാണാം",
   "4. Votes on community money cost voice credits; other Decisions are one member, one vote": "4. കമ്മ്യൂണിറ്റി ഫണ്ട് സംബന്ധിച്ച വോട്ടുകൾക്ക് വോയ്സ് ക്രെഡിറ്റുകൾ ആവശ്യമാണ്; മറ്റ് തീരുമാനങ്ങൾക്ക് ഒരാൾക്ക് ഒരു വോട്ട് വീതം",
-  "5. At close, passed Decisions execute automatically — the node transfers approved funds to the enterprise account.": "5. അവസാനിക്കുമ്പോൾ, പാസ്സായ തീരുമാനങ്ങൾ സ്വയമേവ നടപ്പിലാകും — നോഡ് അംഗീകരിച്ച ഫണ്ട് സംരംഭ അക്കൗണ്ടിലേക്ക് മാറ്റും.",
+  "5. At close, passed Decisions execute automatically — your community's server transfers the approved Beans to the enterprise account.": "5. അവസാനിക്കുമ്പോൾ, പാസ്സായ തീരുമാനങ്ങൾ സ്വയമേവ നടപ്പിലാകും — നോഡ് അംഗീകരിച്ച പയർ സംരംഭ അക്കൗണ്ടിലേക്ക് മാറ്റും.",
   "Community Commons": "കമ്മ്യൂണിറ്റി കോമൺസ്",
   "Suspend Member": "അംഗത്തെ സസ്‌പെൻഡ് ചെയ്യുക",
   "Unsuspend Member": "അംഗത്തിന്റെ സസ്‌പെൻഷൻ പിൻവലിക്കുക",
@@ -2447,7 +2441,7 @@
   "PASSED": "അംഗീകരിച്ചു",
   "FAILED": "പരാജയപ്പെട്ടു",
   "UNRESOLVED": "തീരുമാനമായിട്ടില്ല",
-  "PASSED QUEUED FOR FUNDS": "അംഗീകരിച്ചു, ഫണ്ടിനായി കാത്തിരിക്കുന്നു",
+  "PASSED, WAITING FOR BEANS": "അംഗീകരിച്ചു, പയറിനായി കാത്തിരിക്കുന്നു",
   "EXECUTION PENDING GRACE": "നടപ്പിലാക്കൽ ഗ്രേസ് പീരിയഡിലാണ്",
   "EXECUTION BLOCKED": "നടപ്പിലാക്കൽ തടസ്സപ്പെട്ടു",
   "EXECUTION VOID": "നടപ്പിലാക്കൽ അസാധുവായി",
@@ -2481,15 +2475,15 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ നിങ്ങൾക്ക് നിലവിൽ തുറന്ന ഒരു തീരുമാനമുണ്ട്. മറ്റൊന്ന് ആരംഭിക്കുന്നതിന് മുമ്പ് ഇത് പൂർത്തിയാകുന്നതുവരെ കാത്തിരിക്കുക.",
   "No open decisions right now": "നിലവിൽ തുറന്ന തീരുമാനങ്ങളൊന്നുമില്ല",
   "Community decisions appear here when members propose binding actions.": "അംഗങ്ങൾ നടപടികൾ നിർദ്ദേശിക്കുമ്പോൾ കമ്മ്യൂണിറ്റി തീരുമാനങ്ങൾ ഇവിടെ കാണാം.",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
-    "one": "ബാലൻസുകൾ സ്വകാര്യമാണ്: ഇതിൽ വോട്ട് ചെയ്യാൻ കഴിയുന്ന അംഗങ്ങൾക്ക് മാത്രമേ {name}-ന്റെ ബാലൻസും കടവും കാണാൻ കഴിയൂ. കോമൺസ് പൂളിൽ {n} പയർ ഉണ്ട്.",
-    "other": "ബാലൻസുകൾ സ്വകാര്യമാണ്: ഇതിൽ വോട്ട് ചെയ്യാൻ കഴിയുന്ന അംഗങ്ങൾക്ക് മാത്രമേ {name}-ന്റെ ബാലൻസും കടവും കാണാൻ കഴിയൂ. കോമൺസ് പൂളിൽ {n} പയർ ഉണ്ട്."
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Beans.": {
+    "one": "ബാലൻസുകൾ സ്വകാര്യമാണ്: ഇതിൽ വോട്ട് ചെയ്യാൻ കഴിയുന്ന അംഗങ്ങൾക്ക് മാത്രമേ {name}-ന്റെ ബാലൻസും കടവും കാണാൻ കഴിയൂ. കോമൺസിൽ {n} പയർ ഉണ്ട്.",
+    "other": "ബാലൻസുകൾ സ്വകാര്യമാണ്: ഇതിൽ വോട്ട് ചെയ്യാൻ കഴിയുന്ന അംഗങ്ങൾക്ക് മാത്രമേ {name}-ന്റെ ബാലൻസും കടവും കാണാൻ കഴിയൂ. കോമൺസിൽ {n} പയർ ഉണ്ട്."
   },
-  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
-    "one": "{name}-ന്റെ ബാലൻസ് −{n} പയർ ആണ്. അവരെ നീക്കം ചെയ്യുന്നത് ആ {n} പയർ കോമൺസ് പൂളിൽ നിന്ന് ഈടാക്കും, അതിൽ ഇപ്പോൾ {pool} ഉണ്ട്.",
-    "other": "{name}-ന്റെ ബാലൻസ് −{n} പയർ ആണ്. അവരെ നീക്കം ചെയ്യുന്നത് ആ {n} പയർ കോമൺസ് പൂളിൽ നിന്ന് ഈടാക്കും, അതിൽ ഇപ്പോൾ {pool} ഉണ്ട്."
+  "{name}'s balance is −{n} Bean. Removing them charges that {n} to the Commons, which currently holds {pool}.|{name}'s balance is −{n} Beans. Removing them charges that {n} to the Commons, which currently holds {pool}.": {
+    "one": "{name}-ന്റെ ബാലൻസ് −{n} പയർ ആണ്. അവരെ നീക്കം ചെയ്യുന്നത് ആ {n} പയർ കോമൺസിൽ നിന്ന് ഈടാക്കും, അതിൽ ഇപ്പോൾ {pool} ഉണ്ട്.",
+    "other": "{name}-ന്റെ ബാലൻസ് −{n} പയർ ആണ്. അവരെ നീക്കം ചെയ്യുന്നത് ആ {n} പയർ കോമൺസിൽ നിന്ന് ഈടാക്കും, അതിൽ ഇപ്പോൾ {pool} ഉണ്ട്."
   },
-  "{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.": "{name}-ന് കടമൊന്നുമില്ല. അവരെ നീക്കം ചെയ്യുന്നത് കോമൺസ് പൂളിൽ നിന്ന് ഒന്നും ഈടാക്കില്ല, അതിൽ ഇപ്പോൾ {pool} ഉണ്ട്.",
+  "{name} has no debt. Removing them charges nothing to the Commons, which currently holds {pool}.": "{name}-ന് കടമൊന്നുമില്ല. അവരെ നീക്കം ചെയ്യുന്നത് കോമൺസിൽ നിന്ന് ഒന്നും ഈടാക്കില്ല, അതിൽ ഇപ്പോൾ {pool} ഉണ്ട്.",
   "Quadratic": "ക്വാഡ്രാറ്റിക്",
   "1m1v": "ഒരാൾക്ക് ഒരു വോട്ട്",
   "a member": "ഒരു അംഗം",
@@ -2502,9 +2496,9 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "ഫലം: അതെ {yes} ({pct}%) · അല്ല {no}",
   "Needs {pct}%": "{pct}% ആവശ്യമാണ്",
   "Support progress": "പിന്തുണ പുരോഗതി",
-  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
-    "one": "വോട്ടുകൾ: {count} (ചെലവ്: {n} ക്രെഡിറ്റ്)",
-    "other": "വോട്ടുകൾ: {count} (ചെലവ്: {n} ക്രെഡിറ്റുകൾ)"
+  "Votes: {count} (Cost: {n} voice credit)|Votes: {count} (Cost: {n} voice credits)": {
+    "one": "വോട്ടുകൾ: {count} (ചെലവ്: {n} വോയ്സ് ക്രെഡിറ്റ്)",
+    "other": "വോട്ടുകൾ: {count} (ചെലവ്: {n} വോയ്സ് ക്രെഡിറ്റുകൾ)"
   },
   "Decrease votes": "വോട്ടുകൾ കുറയ്ക്കുക",
   "Decreases vote count from {n}": "{n}-ൽ നിന്ന് വോട്ട് എണ്ണം കുറയ്ക്കുന്നു",
@@ -2586,11 +2580,11 @@
   "Remove a lead keeper or project leader": "പ്രധാന സൂക്ഷിപ്പുകാരനെയോ പ്രോജക്റ്റ് ലീഡറെയോ നീക്കം ചെയ്യുക",
   "Replace an enterprise's lead keeper or a project's leader": "ഒരു സംരംഭത്തിന്റെ പ്രധാന സൂക്ഷിപ്പുകാരനെയോ പ്രോജക്റ്റ് ലീഡറെയോ മാറ്റുക",
   "Give Beans to a project or enterprise": "ഒരു പ്രോജക്റ്റിനോ സംരംഭത്തിനോ പയർ നൽകുക",
-  "Pay Beans from the Commons pool straight into a project's or enterprise's account": "കോമൺസ് പൂളിൽ നിന്ന് നേരിട്ട് പ്രോജക്റ്റിന്റെയോ സംരംഭത്തിന്റെയോ അക്കൗണ്ടിലേക്ക് പയർ നൽകുക",
+  "Pay Beans from the Commons straight into a project's or enterprise's account": "കോമൺസിൽ നിന്ന് നേരിട്ട് പ്രോജക്റ്റിന്റെയോ സംരംഭത്തിന്റെയോ അക്കൗണ്ടിലേക്ക് പയർ നൽകുക",
   "Hardship Grant": "ദുരിതാശ്വാസ ഗ്രാന്റ്",
-  "Direct emergency support grant from Commons pool to a member": "കോമൺസ് പൂളിൽ നിന്ന് ഒരു അംഗത്തിനുള്ള നേരിട്ടുള്ള അടിയന്തര സഹായ ഗ്രാന്റ്",
+  "Direct emergency support grant from the Commons to a member": "കോമൺസിൽ നിന്ന് ഒരു അംഗത്തിനുള്ള നേരിട്ടുള്ള അടിയന്തര സഹായ ഗ്രാന്റ്",
   "Pay off a project's or enterprise's debt": "ഒരു പ്രോജക്റ്റിന്റെയോ സംരംഭത്തിന്റെയോ കടം വീട്ടുക",
-  "The Commons pool takes on the debt of a project or enterprise that can't pay it": "തിരിച്ചടയ്ക്കാൻ കഴിയാത്ത ഒരു പ്രോജക്റ്റിന്റെയോ സംരംഭത്തിന്റെയോ കടം കോമൺസ് പൂൾ ഏറ്റെടുക്കുന്നു",
+  "The Commons takes on the debt of a project or enterprise that can't pay it": "തിരിച്ചടയ്ക്കാൻ കഴിയാത്ത ഒരു പ്രോജക്റ്റിന്റെയോ സംരംഭത്തിന്റെയോ കടം കോമൺസ് ഏറ്റെടുക്കുന്നു",
   "Missing leader": "ലീഡറെ നൽകിയിട്ടില്ല",
   "Please enter the leader's callsign or public key.": "ദയവായി ലീഡറുടെ കോൾസൈൻ അല്ലെങ്കിൽ പബ്ലിക് കീ നൽകുക.",
   "The leader to remove: callsign or public key": "നീക്കം ചെയ്യേണ്ട ലീഡർ: കോൾസൈൻ അല്ലെങ്കിൽ പബ്ലിക് കീ",
@@ -2618,7 +2612,7 @@
   "Failed to propose decision": "തീരുമാനം നിർദ്ദേശിക്കാനായില്ല",
   "Close modal": "മോഡൽ അടയ്ക്കുക",
   "What does this decision touch? (§3.6)": "ഈ തീരുമാനം എന്തിനെയാണ് ബാധിക്കുന്നത്? (§3.6)",
-  "e.g. Grant 200 beans to the Tool Library": "ഉദാ. ടൂൾ ലൈബ്രറിക്ക് 200 പയർ അനുവദിക്കുക",
+  "e.g. Grant 200 Beans to the Tool Library": "ഉദാ. ടൂൾ ലൈബ്രറിക്ക് 200 പയർ അനുവദിക്കുക",
   "Description & Case": "വിവരണവും കാരണങ്ങളും",
   "Explain why this decision is needed, what will be done, and who is responsible.": "എന്തുകൊണ്ട് ഈ തീരുമാനം ആവശ്യമാണ്, എന്ത് ചെയ്യും, ആർക്കാണ് ഇതിന്റെ ഉത്തരവാദിത്തം എന്ന് വിശദീകരിക്കുക.",
   "Select Specific Effect": "പ്രത്യേക നടപടി തിരഞ്ഞെടുക്കുക",
@@ -2723,7 +2717,6 @@
     "one": "{sign}{n} പയർ",
     "other": "{sign}{n} പയർ"
   },
-  "Commons pool": "കോമൺസ് പൂൾ",
   "About the Commons": "കോമൺസിനെക്കുറിച്ച്",
   "Pause": "താൽക്കാലികമായി നിർത്തുക",
   "Green Bean\u0004avatar": "പച്ച പയർ",
@@ -2883,7 +2876,7 @@
   "Because of the vouching system, we don't need invasive KYC (Know Your Customer) checks. Trust is maintained peer-to-peer!": "സാക്ഷ്യപ്പെടുത്തൽ സംവിധാനം ഉള്ളതിനാൽ, വ്യക്തിവിവര പരിശോധനകൾ (KYC) ആവശ്യമില്ല. വിശ്വാസം പരസ്പരം നിലനിർത്തുന്നു!",
   "Invites & Vouching": "ക്ഷണങ്ങളും സാക്ഷ്യപ്പെടുത്തലും",
   "💡 Pricing Guide": "💡 വിലനിർണ്ണയ ഗൈഡ്",
-  "BeanPool uses a mutual credit system. Since credits represent real value and time, we recommend following this general pricing guide for your offers and needs.": "BeanPool ഒരു മ്യൂച്വൽ ക്രെഡിറ്റ് സംവിധാനമാണ് ഉപയോഗിക്കുന്നത്. ക്രെഡിറ്റുകൾ യഥാർത്ഥ മൂല്യത്തെയും സമയത്തെയും പ്രതിനിധീകരിക്കുന്നതിനാൽ, നിങ്ങളുടെ ഓഫറുകൾക്കും ആവശ്യങ്ങൾക്കും ഈ പൊതുവായ വിലനിർണ്ണയ ഗൈഡ് പിന്തുടരാൻ ഞങ്ങൾ ശുപാർശ ചെയ്യുന്നു.",
+  "BeanPool uses a mutual credit system. Since Beans represent real value and time, we recommend following this general pricing guide for your offers and needs.": "BeanPool ഒരു മ്യൂച്വൽ ക്രെഡിറ്റ് സംവിധാനമാണ് ഉപയോഗിക്കുന്നത്. പയർ യഥാർത്ഥ മൂല്യത്തെയും സമയത്തെയും പ്രതിനിധീകരിക്കുന്നതിനാൽ, നിങ്ങളുടെ ഓഫറുകൾക്കും ആവശ്യങ്ങൾക്കും ഈ പൊതുവായ വിലനിർണ്ണയ ഗൈഡ് പിന്തുടരാൻ ഞങ്ങൾ ശുപാർശ ചെയ്യുന്നു.",
   "SUGGESTED PRICING BRACKETS": "നിർദ്ദേശിച്ച വില വിഭാഗങ്ങൾ",
   "Gifts, freebies, and community contributions.": "സമ്മാനങ്ങൾ, സൗജന്യങ്ങൾ, കമ്മ്യൂണിറ്റി സംഭാവനകൾ.",
   "Small favours, home produce, quick tasks, or simple tools.": "ചെറിയ സഹായങ്ങൾ, വീട്ടുൽപന്നങ്ങൾ, ലളിതമായ ജോലികൾ അല്ലെങ്കിൽ ചെറിയ ഉപകരണങ്ങൾ.",
@@ -2893,17 +2886,17 @@
   "Browse 500+ community price estimates": "500-ലധികം കമ്മ്യൂണിറ്റി വില എസ്റ്റിമേറ്റുകൾ ബ്രൗസ് ചെയ്യുക",
   "Browse 500+ Community Estimates →": "500+ കമ്മ്യൂണിറ്റി എസ്റ്റിമേറ്റുകൾ ബ്രൗസ് ചെയ്യുക →",
   "These are just guidelines. You are free to negotiate prices with other members based on your own needs and the value of your time!": "ഇവ മാർഗ്ഗനിർദ്ദേശങ്ങൾ മാത്രമാണ്. നിങ്ങളുടെ സ്വന്തം ആവശ്യങ്ങളും സമയത്തിന്റെ മൂല്യവും അടിസ്ഥാനമാക്കി മറ്റ് അംഗങ്ങളുമായി വില ചർച്ച ചെയ്യാൻ നിങ്ങൾക്ക് സ്വാതന്ത്ര്യമുണ്ട്!",
-  "🔒 Transaction Fee": "🔒 ഇടപാട് ഫീസ്",
-  "To protect the integrity of the community ledger, BeanPool applies a flat **1.5% Transaction Fee** on completed marketplace trades. Direct member-to-member transfers are free.": "കമ്മ്യൂണിറ്റി ലെഡ്ജറിന്റെ സുതാര്യത സംരക്ഷിക്കുന്നതിന്, പൂർത്തിയായ മാർക്കറ്റ്പ്ലേസ് വ്യാപാരങ്ങളിൽ BeanPool **1.5% ഇടപാട് ഫീസ്** ഈടാക്കുന്നു. അംഗങ്ങൾ തമ്മിലുള്ള നേരിട്ടുള്ള കൈമാറ്റങ്ങൾ സൗജന്യമാണ്.",
-  "**🌱 100% Community-Owned:** This fee is never taken for private profit. All collected credits remain fully inside the Commons Pool to support local project grants and guarantee system solvency.": "**🌱 100% കമ്മ്യൂണിറ്റി ഉടമസ്ഥതയിലുള്ളത്:** ഈ ഫീസ് ഒരിക്കലും സ്വകാര്യ ലാഭത്തിനായി എടുക്കുന്നില്ല. ശേഖരിച്ച എല്ലാ ക്രെഡിറ്റുകളും പ്രാദേശിക പ്രോജക്റ്റ് ഗ്രാന്റുകളെ പിന്തുണയ്ക്കുന്നതിനും സിസ്റ്റം സുരക്ഷിതത്വം ഉറപ്പാക്കുന്നതിനുമായി പൂർണ്ണമായും കോമൺസ് പൂളിൽ തന്നെ തുടരുന്നു.",
+  "🔒 Market fee": "🔒 മാർക്കറ്റ് ഫീസ്",
+  "To protect the integrity of the community ledger, BeanPool applies a flat **{rate} market fee** on completed marketplace trades. Direct member-to-member transfers are free.": "കമ്മ്യൂണിറ്റി ലെഡ്ജറിന്റെ സുതാര്യത സംരക്ഷിക്കുന്നതിന്, പൂർത്തിയായ മാർക്കറ്റ്പ്ലേസ് വ്യാപാരങ്ങളിൽ BeanPool **{rate} മാർക്കറ്റ് ഫീസ്** ഈടാക്കുന്നു. അംഗങ്ങൾ തമ്മിലുള്ള നേരിട്ടുള്ള കൈമാറ്റങ്ങൾ സൗജന്യമാണ്.",
+  "**🌱 100% Community-Owned:** This fee is never taken for private profit. All the Beans collected stay in the Commons to support local project grants and guarantee system solvency.": "**🌱 100% കമ്മ്യൂണിറ്റി ഉടമസ്ഥതയിലുള്ളത്:** ഈ ഫീസ് ഒരിക്കലും സ്വകാര്യ ലാഭത്തിനായി എടുക്കുന്നില്ല. ശേഖരിച്ച എല്ലാ പയറും പ്രാദേശിക പ്രോജക്റ്റ് ഗ്രാന്റുകളെ പിന്തുണയ്ക്കുന്നതിനും സിസ്റ്റം സുരക്ഷിതത്വം ഉറപ്പാക്കുന്നതിനുമായി പൂർണ്ണമായും കോമൺസിൽ തന്നെ തുടരുന്നു.",
   "WHY DO WE COLLECT FEES?": "എന്തിനാണ് ഞങ്ങൾ ഫീസ് ഈടാക്കുന്നത്?",
   "Solvency & Balance": "സുരക്ഷിതത്വവും ബാലൻസും",
-  "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons Pool to cover write-offs of unpaid debts.": "ഒരു സീറോ-സം മ്യൂച്വൽ ക്രെഡിറ്റ് നെറ്റ്‌വർക്ക് എന്ന നിലയിൽ, നിഷ്‌ക്രിയ അക്കൗണ്ടുകൾ ഇല്ലാതാക്കുന്നതിന് ലെഡ്ജർ സന്തുലിതമാക്കേണ്ടതുണ്ട്. തിരിച്ചടയ്ക്കാത്ത കടങ്ങൾ എഴുതിത്തള്ളുന്നതിന് ഈ ഫീസ് കോമൺസ് പൂളിനെ സഹായിക്കുന്നു.",
+  "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons to cover write-offs of unpaid debts.": "ഒരു സീറോ-സം മ്യൂച്വൽ ക്രെഡിറ്റ് നെറ്റ്‌വർക്ക് എന്ന നിലയിൽ, നിഷ്‌ക്രിയ അക്കൗണ്ടുകൾ ഇല്ലാതാക്കുന്നതിന് ലെഡ്ജർ സന്തുലിതമാക്കേണ്ടതുണ്ട്. തിരിച്ചടയ്ക്കാത്ത കടങ്ങൾ എഴുതിത്തള്ളുന്നതിന് ഈ ഫീസ് കോമൺസിനെ സഹായിക്കുന്നു.",
   "Circulation Fee Gap": "സർക്കുലേഷൻ ഫീസ് വിടവ്",
   "In active economies, members spend earned Beans quickly (staying in the fee-free green zone under 200 Beans). Holding fees alone are insufficient to cover defaults.": "സജീവമായ സമ്പദ്‌വ്യവസ്ഥകളിൽ, അംഗങ്ങൾ നേടിയ പയർ വേഗത്തിൽ ചെലവഴിക്കുന്നു (200 പയറുകൾ-ൽ താഴെയുള്ള ഫീസ് രഹിത ഗ്രീൻ സോണിൽ തുടരുന്നു). തകർച്ചകൾ പരിഹരിക്കാൻ ഹോൾഡിംഗ് ഫീസ് മാത്രം പര്യാപ്തമല്ല.",
   "Community Projects": "കമ്മ്യൂണിറ്റി പ്രോജക്റ്റുകൾ",
-  "Any surplus in the Commons Pool beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.": "സാമ്പത്തിക സുരക്ഷിതത്വം നിലനിർത്തുന്നതിനപ്പുറം കോമൺസ് പൂളിലുള്ള ഏതൊരു മിച്ചവും കമ്മ്യൂണിറ്റി തീരുമാനങ്ങളിലൂടെ കമ്മ്യൂണിറ്റി സംരംഭങ്ങളിലേക്കും പ്രോജക്റ്റുകളിലേക്കും തിരികെ നൽകുന്നു.",
-  "The **1.5% fee** is only applied when credits are successfully released to the recipient. Trust wallet deposits and cancellations (refunds) are completely fee-exempt.": "ക്രെഡിറ്റുകൾ സ്വീകർത്താവിന് വിജയകരമായി കൈമാറുമ്പോൾ മാത്രമേ **1.5% ഫീസ്** ബാധകമാകൂ. ട്രസ്റ്റ് വാലറ്റ് നിക്ഷേപങ്ങളും റദ്ദാക്കലുകളും (റീഫണ്ടുകൾ) പൂർണ്ണമായും ഫീസ് ഒഴിവാക്കപ്പെട്ടവയാണ്.",
+  "Any surplus in the Commons beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.": "സാമ്പത്തിക സുരക്ഷിതത്വം നിലനിർത്തുന്നതിനപ്പുറം കോമൺസിലുള്ള ഏതൊരു മിച്ചവും കമ്മ്യൂണിറ്റി തീരുമാനങ്ങളിലൂടെ കമ്മ്യൂണിറ്റി സംരംഭങ്ങളിലേക്കും പ്രോജക്റ്റുകളിലേക്കും തിരികെ നൽകുന്നു.",
+  "The **{rate} market fee** is only applied when Beans held in trust are successfully released. Holding them and cancelled deals (the Beans go back) are completely fee-exempt.": "സുരക്ഷിതമായി സൂക്ഷിച്ചിരിക്കുന്ന പയർ വിജയകരമായി കൈമാറുമ്പോൾ മാത്രമേ **{rate} മാർക്കറ്റ് ഫീസ്** ബാധകമാകൂ. അവ സൂക്ഷിക്കുന്നതും റദ്ദാക്കിയ ഇടപാടുകളും (പയർ തിരികെ പോകുന്നു) പൂർണ്ണമായും ഫീസ് ഒഴിവാക്കപ്പെട്ടവയാണ്.",
   "Pricing & Fees": "വിലനിർണ്ണയവും ഫീസും",
   "yesterday": "ഇന്നലെ",
   "{n} day ago|{n} days ago": {
@@ -2990,11 +2983,11 @@
   "This project only holds {amount}.": "ഈ പ്രോജക്റ്റിന്റെ കൈവശം {amount} മാത്രമേയുള്ളൂ.",
   "This enterprise only holds {amount}.": "ഈ സംരംഭത്തിന്റെ കൈവശം {amount} മാത്രമേയുള്ളൂ.",
   "Swept to the Commons 🌱": "കോമൺസിലേക്ക് മാറ്റി 🌱",
-  "{amount} moved from {name} into the shared Commons pool.": "{name}-ൽ നിന്ന് {amount} പങ്കിട്ട കോമൺസ് പൂളിലേക്ക് മാറ്റി.",
+  "{amount} moved from {name} into the Commons.": "{name}-ൽ നിന്ന് {amount} കോമൺസിലേക്ക് മാറ്റി.",
   "Sweep failed": "മാറ്റുന്നത് പരാജയപ്പെട്ടു",
   "Could not sweep to the Commons.": "കോമൺസിലേക്ക് മാറ്റാൻ കഴിഞ്ഞില്ല.",
   "Invalid Backing": "അസാധുവായ പിന്തുണ",
-  "Please enter 0 or a positive number of standing beans.": "ദയവായി 0 അല്ലെങ്കിൽ സ്റ്റാൻഡിംഗ് പയറിന്റെ ഒരു പോസിറ്റീവ് സംഖ്യ നൽകുക.",
+  "Please enter 0 or a positive number of standing Beans.": "ദയവായി 0 അല്ലെങ്കിൽ സ്റ്റാൻഡിംഗ് പയറിന്റെ ഒരു പോസിറ്റീവ് സംഖ്യ നൽകുക.",
   "Exceeds Available Standing": "ലഭ്യമായ സ്റ്റാൻഡിംഗിൽ കവിയുന്നു",
   "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "one": "ഈ പ്രോജക്റ്റിനെ പിന്തുണയ്ക്കാൻ നിങ്ങൾക്ക് {n} പയർ സ്റ്റാൻഡിംഗ് ലഭ്യമാണ്.",
@@ -3078,13 +3071,13 @@
   "Are you sure you want to release {amount} to the member? This cannot be undone.": "അംഗത്തിന് {amount} നൽകണമെന്ന് ഉറപ്പാണോ? ഇത് പഴയപടിയാക്കാൻ കഴിയില്ല.",
   "Release Payment": "പണം നൽകുക",
   "Payment Released ✅": "പണം നൽകി ✅",
-  "The beans have been paid to the member.": "പയർ അംഗത്തിന് നൽകി.",
+  "The Beans have been paid to the member.": "പയർ അംഗത്തിന് നൽകി.",
   "Release Failed": "പണം നൽകുന്നത് പരാജയപ്പെട്ടു",
   "Could not release payment.": "പണം നൽകാൻ കഴിഞ്ഞില്ല.",
   "Couldn't load this group. Check your connection.": "ഈ ഗ്രൂപ്പ് ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല. കണക്ഷൻ പരിശോധിക്കുക.",
   "raised\u0004pledges towards a goal": "സമാഹരിച്ചത്",
-  "🎉 This project reached its funding goal! Pledged funds are held securely in the project's account.": "🎉 ഈ പ്രോജക്റ്റ് അതിന്റെ ഫണ്ടിംഗ് ലക്ഷ്യത്തിലെത്തി! വാഗ്ദാനം ചെയ്ത ഫണ്ടുകൾ പ്രോജക്റ്റിന്റെ അക്കൗണ്ടിൽ സുരക്ഷിതമായി സൂക്ഷിച്ചിരിക്കുന്നു.",
-  "🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account.": "🎉 ഈ സംരംഭം അതിന്റെ ഫണ്ടിംഗ് ലക്ഷ്യത്തിലെത്തി! വാഗ്ദാനം ചെയ്ത ഫണ്ടുകൾ സംരംഭത്തിന്റെ അക്കൗണ്ടിൽ സുരക്ഷിതമായി സൂക്ഷിച്ചിരിക്കുന്നു.",
+  "🎉 This project reached its funding goal! Pledged Beans are held securely in the project's account.": "🎉 ഈ പ്രോജക്റ്റ് അതിന്റെ ഫണ്ടിംഗ് ലക്ഷ്യത്തിലെത്തി! വാഗ്ദാനം ചെയ്ത പയർ പ്രോജക്റ്റിന്റെ അക്കൗണ്ടിൽ സുരക്ഷിതമായി സൂക്ഷിച്ചിരിക്കുന്നു.",
+  "🎉 This enterprise reached its funding goal! Pledged Beans are held securely in the enterprise's account.": "🎉 ഈ സംരംഭം അതിന്റെ ഫണ്ടിംഗ് ലക്ഷ്യത്തിലെത്തി! വാഗ്ദാനം ചെയ്ത പയർ സംരംഭത്തിന്റെ അക്കൗണ്ടിൽ സുരക്ഷിതമായി സൂക്ഷിച്ചിരിക്കുന്നു.",
   "🔒 Pledges are held securely in the project's account, spendable only on transparent offers and needs that the whole community can see.": "🔒 വാഗ്ദാനങ്ങൾ പ്രോജക്റ്റിന്റെ അക്കൗണ്ടിൽ സുരക്ഷിതമായി സൂക്ഷിച്ചിരിക്കുന്നു, മുഴുവൻ കമ്മ്യൂണിറ്റിക്കും കാണാൻ കഴിയുന്ന സുതാര്യമായ ഓഫറുകളിലും ആവശ്യങ്ങളിലും മാത്രമേ ഇത് ചിലവഴിക്കാനാകൂ.",
   "🔒 Pledges are held securely in the enterprise's account, spendable only on transparent offers and needs that the whole community can see.": "🔒 വാഗ്ദാനങ്ങൾ സംരംഭത്തിന്റെ അക്കൗണ്ടിൽ സുരക്ഷിതമായി സൂക്ഷിച്ചിരിക്കുന്നു, മുഴുവൻ കമ്മ്യൂണിറ്റിക്കും കാണാൻ കഴിയുന്ന സുതാര്യമായ ഓഫറുകളിലും ആവശ്യങ്ങളിലും മാത്രമേ ഇത് ചിലവഴിക്കാനാകൂ.",
   "Pledge amount": "വാഗ്ദാന തുക",
@@ -3144,8 +3137,8 @@
   "Earned surplus": "നേടിയ മിച്ചം",
   "Capital ceiling": "മൂലധന പരിധി",
   "Uncapped": "പരിധിയില്ലാത്തത്",
-  "Warning: Operator eats last. This project is currently in deficit with {amount} beans. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "മുന്നറിയിപ്പ്: ഓപ്പറേറ്റർ അവസാനം സ്വീകരിക്കുന്നു. ഈ പ്രോജക്റ്റ് ഇപ്പോൾ {amount} പയർ കമ്മിയിലാണ്. ക്രെഡിറ്റ് വഴി അസംസ്കൃത വസ്തുക്കളും സാധനങ്ങളും വാങ്ങാമെങ്കിലും, ലാഭത്തിൽ നിന്ന് മാത്രമേ സഹകാരികൾക്ക് വേതനം നൽകാൻ കഴിയൂ. പ്രോജക്റ്റ് കമ്മിയിലായിരിക്കുമ്പോൾ സഹകാരികൾക്ക് പണം നൽകാനാകില്ല.",
-  "Warning: Operator eats last. This enterprise is currently in deficit with {amount} beans. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "മുന്നറിയിപ്പ്: ഓപ്പറേറ്റർ അവസാനം സ്വീകരിക്കുന്നു. ഈ സംരംഭം ഇപ്പോൾ {amount} പയർ കമ്മിയിലാണ്. ക്രെഡിറ്റ് വഴി അസംസ്കൃത വസ്തുക്കളും സാധനങ്ങളും വാങ്ങാമെങ്കിലും, ലാഭത്തിൽ നിന്ന് മാത്രമേ സൂക്ഷിപ്പുകാർക്ക് വേതനം നൽകാൻ കഴിയൂ. സംരംഭം കമ്മിയിലായിരിക്കുമ്പോൾ സൂക്ഷിപ്പുകാർക്ക് പണം നൽകാനാകില്ല.",
+  "Warning: Operator eats last. This project is currently in deficit with {amount}. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "മുന്നറിയിപ്പ്: ഓപ്പറേറ്റർ അവസാനം സ്വീകരിക്കുന്നു. ഈ പ്രോജക്റ്റ് ഇപ്പോൾ {amount} കമ്മിയിലാണ്. ക്രെഡിറ്റ് വഴി അസംസ്കൃത വസ്തുക്കളും സാധനങ്ങളും വാങ്ങാമെങ്കിലും, ലാഭത്തിൽ നിന്ന് മാത്രമേ സഹകാരികൾക്ക് വേതനം നൽകാൻ കഴിയൂ. പ്രോജക്റ്റ് കമ്മിയിലായിരിക്കുമ്പോൾ സഹകാരികൾക്ക് പണം നൽകാനാകില്ല.",
+  "Warning: Operator eats last. This enterprise is currently in deficit with {amount}. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "മുന്നറിയിപ്പ്: ഓപ്പറേറ്റർ അവസാനം സ്വീകരിക്കുന്നു. ഈ സംരംഭം ഇപ്പോൾ {amount} കമ്മിയിലാണ്. ക്രെഡിറ്റ് വഴി അസംസ്കൃത വസ്തുക്കളും സാധനങ്ങളും വാങ്ങാമെങ്കിലും, ലാഭത്തിൽ നിന്ന് മാത്രമേ സൂക്ഷിപ്പുകാർക്ക് വേതനം നൽകാൻ കഴിയൂ. സംരംഭം കമ്മിയിലായിരിക്കുമ്പോൾ സൂക്ഷിപ്പുകാർക്ക് പണം നൽകാനാകില്ല.",
   "⚠️ OPERATOR EATS LAST: This project is currently in deficit ({amount}). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "⚠️ ഓപ്പറേറ്റർ അവസാനം സ്വീകരിക്കുന്നു: ഈ പ്രോജക്റ്റ് ഇപ്പോൾ കമ്മിയിലാണ് ({amount}). ക്രെഡിറ്റ് വഴി അസംസ്കൃത വസ്തുക്കളും സാധനങ്ങളും വാങ്ങാമെങ്കിലും, ലാഭത്തിൽ നിന്ന് മാത്രമേ സഹകാരികൾക്ക് വേതനം നൽകാൻ കഴിയൂ. പ്രോജക്റ്റ് കമ്മിയിലായിരിക്കുമ്പോൾ സഹകാരികൾക്ക് പണം നൽകാനാകില്ല.",
   "⚠️ OPERATOR EATS LAST: This enterprise is currently in deficit ({amount}). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "⚠️ ഓപ്പറേറ്റർ അവസാനം സ്വീകരിക്കുന്നു: ഈ സംരംഭം ഇപ്പോൾ കമ്മിയിലാണ് ({amount}). ക്രെഡിറ്റ് വഴി അസംസ്കൃത വസ്തുക്കളും സാധനങ്ങളും വാങ്ങാമെങ്കിലും, ലാഭത്തിൽ നിന്ന് മാത്രമേ സൂക്ഷിപ്പുകാർക്ക് വേതനം നൽകാൻ കഴിയൂ. സംരംഭം കമ്മിയിലായിരിക്കുമ്പോൾ സൂക്ഷിപ്പുകാർക്ക് പണം നൽകാനാകില്ല.",
   "Pending Wage Claims ({n})": "തീർപ്പാക്കാത്ത വേതന അവകാശവാദങ്ങൾ ({n})",
@@ -3161,8 +3154,8 @@
   "ACTIVE DEALS ({n})": "സജീവ ഇടപാടുകൾ ({n})",
   "Fulfill Deal · Awaiting Customer Release": "ഇടപാട് പൂർത്തിയാക്കുക · ഉപഭോക്താവിന്റെ പണം കൈമാറലിനായി കാത്തിരിക്കുന്നു",
   "Release Payment ({amount})": "പണം നൽകുക ({amount})",
-  "Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.": "പ്രോജക്റ്റിന്റെ ആവർത്തിക്കുന്ന ഓഫറും (വിൽക്കുന്നത്) ആവശ്യങ്ങളും (പണം നൽകുന്ന ടെൻഡറുകൾ) പോസ്റ്റ് ചെയ്യുക. മിച്ച തുക പങ്കിട്ട കോമൺസ് പൂളിലേക്ക് മാറ്റാം.",
-  "Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.": "സംരംഭത്തിന്റെ ആവർത്തിക്കുന്ന ഓഫറും (വിൽക്കുന്നത്) ആവശ്യങ്ങളും (പണം നൽകുന്ന ടെൻഡറുകൾ) പോസ്റ്റ് ചെയ്യുക. മിച്ച തുക പങ്കിട്ട കോമൺസ് പൂളിലേക്ക് മാറ്റാം.",
+  "Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the Commons.": "പ്രോജക്റ്റിന്റെ ആവർത്തിക്കുന്ന ഓഫറും (വിൽക്കുന്നത്) ആവശ്യങ്ങളും (പണം നൽകുന്ന ടെൻഡറുകൾ) പോസ്റ്റ് ചെയ്യുക. മിച്ച തുക കോമൺസിലേക്ക് മാറ്റാം.",
+  "Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the Commons.": "സംരംഭത്തിന്റെ ആവർത്തിക്കുന്ന ഓഫറും (വിൽക്കുന്നത്) ആവശ്യങ്ങളും (പണം നൽകുന്ന ടെൻഡറുകൾ) പോസ്റ്റ് ചെയ്യുക. മിച്ച തുക കോമൺസിലേക്ക് മാറ്റാം.",
   "SEASON & LIFECYCLE CONTROLS": "സീസൺ & ലൈഫ്‌സൈക്കിൾ നിയന്ത്രണങ്ങൾ",
   "Confirm Pause for Season": "സീസണിലേക്ക് നിർത്തുന്നത് സ്ഥിരീകരിക്കുക",
   "Confirm Season Pause": "സീസൺ പോസ് സ്ഥിരീകരിക്കുക",
@@ -3195,7 +3188,7 @@
   "Net change": "ആകെ മാറ്റം",
   "Loading ledger records…": "ലെഡ്ജർ രേഖകൾ ലോഡ് ചെയ്യുന്നു…",
   "No transactions recorded for this period.": "ഈ കാലയളവിൽ ഇടപാടുകളൊന്നും രേഖപ്പെടുത്തിയിട്ടില്ല.",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} Bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} Beans.": {
     "one": "{flow}, {amount}, {what}, {with}-നൊപ്പം, {when}. നിലവിലെ ബാലൻസ് {n} പയർ.",
     "other": "{flow}, {amount}, {what}, {with}-നൊപ്പം, {when}. നിലവിലെ ബാലൻസ് {n} പയർ."
   },
@@ -3368,7 +3361,7 @@
   "Lead convenor\u0004group role": "പ്രധാന കൺവീനർ",
   "Lead convenor: {name} (you). Only the lead can remove or demote a convenor, and nobody can remove the lead.": "പ്രധാന കൺവീനർ: {name} (നിങ്ങൾ). പ്രധാന കൺവീനർക്ക് മാത്രമേ ഒരു കൺവീനറെ നീക്കം ചെയ്യാനോ തരംതാഴ്ത്താനോ കഴിയൂ, പ്രധാന കൺവീനറെ ആർക്കും നീക്കം ചെയ്യാനാകില്ല.",
   "Lead convenor: {name}. Only the lead can remove or demote a convenor, and nobody can remove the lead.": "പ്രധാന കൺവീനർ: {name}. പ്രധാന കൺവീനർക്ക് മാത്രമേ ഒരു കൺവീനറെ നീക്കം ചെയ്യാനോ തരംതാഴ്ത്താനോ കഴിയൂ, പ്രധാന കൺവീനറെ ആർക്കും നീക്കം ചെയ്യാനാകില്ല.",
-  "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust.": "എല്ലാവരുമായും അല്ലാതെ കുറച്ച് ആളുകളുമായി സംസാരിക്കാനുള്ള ഒരിടമാണ് ഗ്രൂപ്പ്. ഇത് പയർ കൈവശം വെക്കുകയോ വിശ്വാസ്യത നൽകുകയോ ചെയ്യുന്നില്ല.",
+  "A group is a place to talk to some people rather than everyone. It does not hold Beans and gives you no extra trust.": "എല്ലാവരുമായും അല്ലാതെ കുറച്ച് ആളുകളുമായി സംസാരിക്കാനുള്ള ഒരിടമാണ് ഗ്രൂപ്പ്. ഇത് പയർ കൈവശം വെക്കുകയോ വിശ്വാസ്യത നൽകുകയോ ചെയ്യുന്നില്ല.",
   "Convenor Tools": "കൺവീനർ ടൂളുകൾ",
   "Join Policy: {policy}": "ചേരൽ നയം: {policy}",
   "Change join policy": "ചേരൽ നയം മാറ്റുക",
@@ -3414,7 +3407,7 @@
   "Proposing counts as your yes. The vote runs for 14 days, and closes at once if the lead comes back.": "നിർദ്ദേശിക്കുന്നത് നിങ്ങളുടെ അനുകൂല വോട്ടായി കണക്കാക്കും. വോട്ടെടുപ്പ് 14 ദിവസം നീണ്ടുനിൽക്കും, പ്രധാന കൺവീനർ തിരികെ വന്നാൽ ഉടനടി അവസാനിക്കും.",
   "WHY ARE YOU REPORTING IT?": "നിങ്ങൾ എന്തിനാണ് ഇത് റിപ്പോർട്ട് ചെയ്യുന്നത്?",
   "Add a few words (optional)": "കുറച്ച് വാക്കുകൾ ചേർക്കുക (ഐച്ഛികം)",
-  "Please provide a title, category, and price/credits.": "ദയവായി ഒരു ശീർഷകം, വിഭാഗം, വില/ക്രെഡിറ്റുകൾ എന്നിവ നൽകുക.",
+  "Please provide a title, category, and price in Beans.": "ദയവായി ഒരു ശീർഷകം, വിഭാഗം, പയറിലുള്ള വില എന്നിവ നൽകുക.",
   "Please provide a title and category.": "ദയവായി ഒരു ശീർഷകവും വിഭാഗവും നൽകുക.",
   "This project has reached its goal, so it isn’t taking more pledges.": "ഈ പ്രോജക്റ്റ് അതിന്റെ ലക്ഷ്യത്തിലെത്തി, അതിനാൽ കൂടുതൽ വാഗ്ദാനങ്ങൾ സ്വീകരിക്കുന്നില്ല.",
   "This enterprise has reached its goal, so it isn’t taking more pledges.": "ഈ സംരംഭം അതിന്റെ ലക്ഷ്യത്തിലെത്തി, അതിനാൽ കൂടുതൽ വാഗ്ദാനങ്ങൾ സ്വീകരിക്കുന്നില്ല.",
@@ -3431,11 +3424,11 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "ഈ സംരംഭം നിർത്തലാക്കുകയാണ്. ലിസ്റ്റിംഗുകൾ നിഷ്ക്രിയമാണ്, വാങ്ങാൻ കഴിയില്ല. 7 ദിവസത്തെ ഗ്രേസ് പിരീഡിൽ ഏതൊരു സൂക്ഷിപ്പുകാരനും ഇത് നിർത്താനാകും.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് കഴിഞ്ഞു. പൂർത്തിയാക്കാൻ തയ്യാറാണ്.",
   "Paused for the season": "സീസണിലേക്ക് താൽക്കാലികമായി നിർത്തി",
-  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} Bean until {date}.|Paused for the season. Credit held at {n} Beans until {date}.": {
     "one": "സീസണിലേക്ക് താൽക്കാലികമായി നിർത്തി. {date} വരെ ക്രെഡിറ്റ് {n} പയറിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",
     "other": "സീസണിലേക്ക് താൽക്കാലികമായി നിർത്തി. {date} വരെ ക്രെഡിറ്റ് {n} പയറിൽ സൂക്ഷിച്ചിരിക്കുന്നു."
   },
-  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} Bean.|Paused for the season. Credit held at {n} Beans.": {
     "one": "സീസണിലേക്ക് താൽക്കാലികമായി നിർത്തി. ക്രെഡിറ്റ് {n} പയറിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",
     "other": "സീസണിലേക്ക് താൽക്കാലികമായി നിർത്തി. ക്രെഡിറ്റ് {n} പയറിൽ സൂക്ഷിച്ചിരിക്കുന്നു."
   },
@@ -3536,11 +3529,11 @@
   "A member": "ഒരു അംഗം",
   "Removing {name} as a collaborator": "{name}-നെ സഹകാരി സ്ഥാനത്ത് നിന്ന് നീക്കം ചെയ്യുന്നു",
   "Removing {name} as a keeper": "{name}-നെ സൂക്ഷിപ്പുകാര സ്ഥാനത്ത് നിന്ന് നീക്കം ചെയ്യുന്നു",
-  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} Bean|Adding {name} as a collaborator, backing {n} Beans": {
     "one": "{n} പയർ പിന്തുണയോടെ {name}-നെ സഹകാരിയായി ചേർക്കുന്നു",
     "other": "{n} പയർ പിന്തുണയോടെ {name}-നെ സഹകാരിയായി ചേർക്കുന്നു"
   },
-  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} Bean|Adding {name} as a keeper, backing {n} Beans": {
     "one": "{n} പയർ പിന്തുണയോടെ {name}-നെ സൂക്ഷിപ്പുകാരനായി ചേർക്കുന്നു",
     "other": "{n} പയർ പിന്തുണയോടെ {name}-നെ സൂക്ഷിപ്പുകാരനായി ചേർക്കുന്നു"
   },
@@ -5114,11 +5107,11 @@
   "The communities this phone has joined. Your key and 12 words are the same in each; switch to one to use it.": "ഈ ഫോൺ ചേർന്നിട്ടുള്ള കമ്മ്യൂണിറ്റികൾ. നിങ്ങളുടെ കീയും 12 വാക്കുകളും ഓരോന്നിലും ഒന്നുതന്നെയാണ്; അത് ഉപയോഗിക്കാൻ ഒന്നിലേക്ക് മാറുക.",
   "{name}, already invited": "{name}, ഇതിനകം ക്ഷണിച്ചു",
   "A way back in if you lose this phone. It's linked to this same account.": "ഈ ഫോൺ നഷ്ടപ്പെട്ടാൽ തിരികെ പ്രവേശിക്കാനുള്ള ഒരു വഴി. ഇത് ഇതേ അക്കൗണ്ടിലേക്ക് ലിങ്ക് ചെയ്‌തിരിക്കുന്നു.",
-  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} Bean of named backing|Adding {name} as a collaborator, with {n} Beans of named backing": {
     "one": "പേര് ചേർത്ത {n} പയർ പിന്തുണയോടെ {name}-നെ സഹകാരിയായി ചേർക്കുന്നു",
     "other": "പേര് ചേർത്ത {n} പയർ പിന്തുണയോടെ {name}-നെ സഹകാരിയായി ചേർക്കുന്നു"
   },
-  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} Bean of named backing|Adding {name} as a keeper, with {n} Beans of named backing": {
     "one": "പേര് ചേർത്ത {n} പയർ പിന്തുണയോടെ {name}-നെ സൂക്ഷിപ്പുകാരനായി ചേർക്കുന്നു",
     "other": "പേര് ചേർത്ത {n} പയർ പിന്തുണയോടെ {name}-നെ സൂക്ഷിപ്പുകാരനായി ചേർക്കുന്നു"
   },
@@ -5311,7 +5304,7 @@
   "Second pause in 30 days. The last vote had fewer than 3 Yes votes.": "30 ദിവസത്തിനുള്ളിൽ രണ്ടാമത്തെ താൽക്കാലിക നിർത്തൽ. കഴിഞ്ഞ വോട്ടിൽ 'അതെ' വോട്ടുകൾ 3-ൽ താഴെയായിരുന്നു.",
   "Second pause in 30 days. Too few members voted on the last one.": "30 ദിവസത്തിനുള്ളിൽ രണ്ടാമത്തെ താൽക്കാലിക നിർത്തൽ. കഴിഞ്ഞ വോട്ടിൽ വളരെ കുറച്ച് അംഗങ്ങളേ വോട്ട് ചെയ്തുള്ളൂ.",
   "Second pause in 30 days. The last vote was stopped before it closed.": "30 ദിവസത്തിനുള്ളിൽ രണ്ടാമത്തെ താൽക്കാലിക നിർത്തൽ. കഴിഞ്ഞ വോട്ട് അവസാനിക്കുന്നതിന് മുമ്പ് നിർത്തിവച്ചു.",
-  "This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's beans did, and everyone else's still goes back to them.": "ഇത് സംരംഭം അവസാനിപ്പിക്കുകയും എസ്‌ക്രോയിലുള്ള എല്ലാ വാഗ്ദാനങ്ങളും ഉടനടി പിന്തുണച്ചവർക്ക് തിരികെ നൽകുകയും ചെയ്യും. തുടർന്ന് ക്ലോസ് ചെയ്ത അക്കൗണ്ടിൽ നിന്നുള്ള (ഡിലീറ്റ് ചെയ്തതോ അല്ലെങ്കിൽ നിർത്തിവച്ചതോ ആയ സംരംഭം) വാഗ്ദാനം ക്ലോസ് ചെയ്ത അക്കൗണ്ടിന്റെ ബാക്കി ബീൻസുകൾ പോയതുപോലെ പകരം കോമൺസിലേക്ക് പോകുന്നു, മറ്റുള്ളവരുടേത് ഇപ്പോഴും അവർക്ക് തന്നെ തിരികെ ലഭിക്കും.",
+  "This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's Beans did, and everyone else's still goes back to them.": "ഇത് സംരംഭം അവസാനിപ്പിക്കുകയും എസ്‌ക്രോയിലുള്ള എല്ലാ വാഗ്ദാനങ്ങളും ഉടനടി പിന്തുണച്ചവർക്ക് തിരികെ നൽകുകയും ചെയ്യും. തുടർന്ന് ക്ലോസ് ചെയ്ത അക്കൗണ്ടിൽ നിന്നുള്ള (ഡിലീറ്റ് ചെയ്തതോ അല്ലെങ്കിൽ നിർത്തിവച്ചതോ ആയ സംരംഭം) വാഗ്ദാനം ക്ലോസ് ചെയ്ത അക്കൗണ്ടിന്റെ ബാക്കി ബീൻസുകൾ പോയതുപോലെ പകരം കോമൺസിലേക്ക് പോകുന്നു, മറ്റുള്ളവരുടേത് ഇപ്പോഴും അവർക്ക് തന്നെ തിരികെ ലഭിക്കും.",
   "Removing a member also needs at least {n} Yes votes.": "ഒരു അംഗത്തെ നീക്കം ചെയ്യാൻ കുറഞ്ഞത് {n} 'അതെ' വോട്ടുകളും വേണം.",
   "Decided by the owner: too few members to vote. Their reason: {reason}": "ഉടമ തീരുമാനിച്ചു: വോട്ട് ചെയ്യാൻ കഴിയുന്ന അംഗങ്ങൾ വളരെ കുറവായിരുന്നു. കാരണം: {reason}",
   "Too few members can vote, so an owner decided: unless more of them vote, {name} is removed 7 days after this vote closes. Their reason: {reason}": "വോട്ട് ചെയ്യാൻ കഴിയുന്ന അംഗങ്ങൾ വളരെ കുറവായതിനാൽ ഒരു ഉടമ തീരുമാനിച്ചു: കൂടുതൽ പേർ വോട്ട് ചെയ്തില്ലെങ്കിൽ, ഈ വോട്ടെടുപ്പ് അവസാനിച്ച് 7 ദിവസത്തിന് ശേഷം {name} നീക്കം ചെയ്യപ്പെടും. കാരണം: {reason}",
@@ -6367,19 +6360,19 @@
     "one": "താൽക്കാലികമായി നിർത്തിയപ്പോൾ പിടിച്ചുവച്ച ക്രെഡിറ്റ് ലൈൻ {n} ദിവസത്തിനുള്ളിൽ അവസാനിക്കും",
     "other": "താൽക്കാലികമായി നിർത്തിയപ്പോൾ പിടിച്ചുവച്ച ക്രെഡിറ്റ് ലൈൻ {n} ദിവസങ്ങൾക്കുള്ളിൽ അവസാനിക്കും"
   },
-  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "സീസണിലേക്ക് നിർത്തുന്നത് നിങ്ങളുടെ ക്രെഡിറ്റ് ലൈൻ {date} വരെ {n} പയറിൽ നിലനിർത്തുകയും സജീവ ലിസ്റ്റിംഗുകൾ അംഗങ്ങൾക്ക് വാങ്ങാൻ കഴിയാത്തവിധം നിർത്തുകയും ചെയ്യുന്നു. ഏത് സഹകാരിക്കും എപ്പോൾ വേണമെങ്കിലും ഇത് പുനരാരംഭിക്കാം.",
     "other": "സീസണിലേക്ക് നിർത്തുന്നത് നിങ്ങളുടെ ക്രെഡിറ്റ് ലൈൻ {date} വരെ {n} പയറിൽ നിലനിർത്തുകയും സജീവ ലിസ്റ്റിംഗുകൾ അംഗങ്ങൾക്ക് വാങ്ങാൻ കഴിയാത്തവിധം നിർത്തുകയും ചെയ്യുന്നു. ഏത് സഹകാരിക്കും എപ്പോൾ വേണമെങ്കിലും ഇത് പുനരാരംഭിക്കാം."
   },
-  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "സീസണിലേക്ക് നിർത്തുന്നത് നിങ്ങളുടെ ക്രെഡിറ്റ് ലൈൻ 90 ദിവസം വരെ {n} പയറിൽ നിലനിർത്തുകയും സജീവ ലിസ്റ്റിംഗുകൾ അംഗങ്ങൾക്ക് വാങ്ങാൻ കഴിയാത്തവിധം നിർത്തുകയും ചെയ്യുന്നു. ഏത് സഹകാരിക്കും എപ്പോൾ വേണമെങ്കിലും ഇത് പുനരാരംഭിക്കാം.",
     "other": "സീസണിലേക്ക് നിർത്തുന്നത് നിങ്ങളുടെ ക്രെഡിറ്റ് ലൈൻ 90 ദിവസം വരെ {n} പയറിൽ നിലനിർത്തുകയും സജീവ ലിസ്റ്റിംഗുകൾ അംഗങ്ങൾക്ക് വാങ്ങാൻ കഴിയാത്തവിധം നിർത്തുകയും ചെയ്യുന്നു. ഏത് സഹകാരിക്കും എപ്പോൾ വേണമെങ്കിലും ഇത് പുനരാരംഭിക്കാം."
   },
-  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "സീസണിലേക്ക് നിർത്തുന്നത് നിങ്ങളുടെ ക്രെഡിറ്റ് ലൈൻ {date} വരെ {n} പയറിൽ നിലനിർത്തുകയും സജീവ ലിസ്റ്റിംഗുകൾ അംഗങ്ങൾക്ക് വാങ്ങാൻ കഴിയാത്തവിധം നിർത്തുകയും ചെയ്യുന്നു. ഏത് സൂക്ഷിപ്പുകാരനും എപ്പോൾ വേണമെങ്കിലും ഇത് പുനരാരംഭിക്കാം.",
     "other": "സീസണിലേക്ക് നിർത്തുന്നത് നിങ്ങളുടെ ക്രെഡിറ്റ് ലൈൻ {date} വരെ {n} പയറിൽ നിലനിർത്തുകയും സജീവ ലിസ്റ്റിംഗുകൾ അംഗങ്ങൾക്ക് വാങ്ങാൻ കഴിയാത്തവിധം നിർത്തുകയും ചെയ്യുന്നു. ഏത് സൂക്ഷിപ്പുകാരനും എപ്പോൾ വേണമെങ്കിലും ഇത് പുനരാരംഭിക്കാം."
   },
-  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "സീസണിലേക്ക് നിർത്തുന്നത് നിങ്ങളുടെ ക്രെഡിറ്റ് ലൈൻ 90 ദിവസം വരെ {n} പയറിൽ നിലനിർത്തുകയും സജീവ ലിസ്റ്റിംഗുകൾ അംഗങ്ങൾക്ക് വാങ്ങാൻ കഴിയാത്തവിധം നിർത്തുകയും ചെയ്യുന്നു. ഏത് സൂക്ഷിപ്പുകാരനും എപ്പോൾ വേണമെങ്കിലും ഇത് പുനരാരംഭിക്കാം.",
     "other": "സീസണിലേക്ക് നിർത്തുന്നത് നിങ്ങളുടെ ക്രെഡിറ്റ് ലൈൻ 90 ദിവസം വരെ {n} പയറിൽ നിലനിർത്തുകയും സജീവ ലിസ്റ്റിംഗുകൾ അംഗങ്ങൾക്ക് വാങ്ങാൻ കഴിയാത്തവിധം നിർത്തുകയും ചെയ്യുന്നു. ഏത് സൂക്ഷിപ്പുകാരനും എപ്പോൾ വേണമെങ്കിലും ഇത് പുനരാരംഭിക്കാം."
   },

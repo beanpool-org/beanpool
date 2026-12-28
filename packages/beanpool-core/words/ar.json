@@ -199,7 +199,7 @@
   "An example invitation.": "مثال على الدعوة.",
   "Help earns Beans, getting help spends them, so help can go round, not just back.": "تقديم المساعدة يكسب فاصوليا، وتلقيها ينفقها، لتنتقل المساعدة بين الجميع ولا تقتصر على الرد.",
   "A deal holds the Beans until the job is done. Neither side has to go first.": "تحتفظ الصفقة بالفاصوليا حتى إنجاز العمل. لا يتعين على أي طرف البدء أولاً.",
-  "Neighbours pool Beans for shared enterprises, and vote on what the pool funds.": "يجمع الجيران الفاصوليا لمبادرات مشتركة، ويصوتون على ما يموله الصندوق.",
+  "Neighbours pool Beans for shared enterprises, and vote on what the pool pays for.": "يجمع الجيران الفاصوليا لمبادرات مشتركة، ويصوتون على ما يدفع الصندوق ثمنه.",
   "Members decide together, and a Decision that passes carries itself out.": "يقرر الأعضاء معًا، والقرار الذي يتم تمريره ينفذ تلقائيًا.",
   "A member vouches for each newcomer, so neighbours know who's who.": "يقوم عضو بتزكية كل قادم جديد، ليعرف الجيران هوية بعضهم البعض.",
   "🏘️ An example · Why? ›": "🏘️ مثال · لماذا؟ ›",
@@ -460,13 +460,13 @@
   "Member\u0004group role": "عضو",
   "Observer\u0004group role": "مراقب",
   "Make one of the observers a member first, then hand the lead to them.": "اجعل أحد المراقبين عضوًا أولاً، ثم سلّم القيادة إليه.",
-  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
-    "zero": "يتلقى {name} {n} فاصوليا. تذهب رسوم التداول البالغة 1.5% ({fee} فاصوليا) إلى المشاع.",
-    "one": "يتلقى {name} فاصوليا واحدة ({n}). تذهب رسوم التداول البالغة 1.5% ({fee} فاصوليا) إلى المشاع.",
-    "two": "يتلقى {name} فاصوليتين ({n}). تذهب رسوم التداول البالغة 1.5% ({fee} فاصوليا) إلى المشاع.",
-    "few": "يتلقى {name} {n} فاصوليا. تذهب رسوم التداول البالغة 1.5% ({fee} فاصوليا) إلى المشاع.",
-    "many": "يتلقى {name} {n} فاصوليا. تذهب رسوم التداول البالغة 1.5% ({fee} فاصوليا) إلى المشاع.",
-    "other": "يتلقى {name} {n} فاصوليا. تذهب رسوم التداول البالغة 1.5% ({fee} فاصوليا) إلى المشاع."
+  "{name} receives {n} Bean. The {rate} market fee ({fee}) goes to the Commons.|{name} receives {n} Beans. The {rate} market fee ({fee}) goes to the Commons.": {
+    "zero": "يتلقى {name} {n} فاصوليا. تذهب رسوم السوق البالغة {rate} ({fee}) إلى المشاع.",
+    "one": "يتلقى {name} فاصوليا واحدة ({n}). تذهب رسوم السوق البالغة {rate} ({fee}) إلى المشاع.",
+    "two": "يتلقى {name} فاصوليتين ({n}). تذهب رسوم السوق البالغة {rate} ({fee}) إلى المشاع.",
+    "few": "يتلقى {name} {n} فاصوليا. تذهب رسوم السوق البالغة {rate} ({fee}) إلى المشاع.",
+    "many": "يتلقى {name} {n} فاصوليا. تذهب رسوم السوق البالغة {rate} ({fee}) إلى المشاع.",
+    "other": "يتلقى {name} {n} فاصوليا. تذهب رسوم السوق البالغة {rate} ({fee}) إلى المشاع."
   },
   "Enter an amount in Beans, like 40 or 12.50.": "أدخل مبلغًا بالفاصوليا، مثل 40 أو 12.50.",
   "The amount must be more than 0 Beans.": "يجب أن يكون المبلغ أكثر من 0 فاصوليا.",
@@ -2622,7 +2622,7 @@
   "Clear this notice": "مسح هذا الإشعار",
   "Founding member": "عضو مؤسس",
   "Here since the community began": "هنا منذ بداية المجتمع",
-  "{tier} tier · tap to reach out": "مستوى {tier} · اضغط للتواصل",
+  "{tier} level · tap to reach out": "مستوى {tier} · اضغط للتواصل",
   "🌱 Invited by {name}": "🌱 بدعوة من {name}",
   "{list}, {item}": "{list}، {item}",
   "Pending ({count})": "قيد الانتظار ({count})",
@@ -3641,7 +3641,14 @@
   "How many Beans?": "كم عدد الفاصوليا؟",
   "About (optional)": "حول (اختياري)",
   "{name} chooses whether to pay. Nothing is taken by itself.": "يختار {name} ما إذا كان سيدفع. لا يُؤخذ أي شيء تلقائيًا.",
-  "You receive {net} of {n} Beans: 1.5% goes to the community.": "تستلم {net} من {n} فاصوليا: تذهب نسبة 1.5% إلى المجتمع.",
+  "You receive {net} of {n} Bean: {rate} goes to the Commons.|You receive {net} of {n} Beans: {rate} goes to the Commons.": {
+    "zero": "تستلم {net} من {n} فاصوليا: تذهب نسبة {rate} إلى المشاع.",
+    "one": "تستلم {net} من {n} فاصوليا: تذهب نسبة {rate} إلى المشاع.",
+    "two": "تستلم {net} من {n} فاصوليا: تذهب نسبة {rate} إلى المشاع.",
+    "few": "تستلم {net} من {n} فاصوليا: تذهب نسبة {rate} إلى المشاع.",
+    "many": "تستلم {net} من {n} فاصوليا: تذهب نسبة {rate} إلى المشاع.",
+    "other": "تستلم {net} من {n} فاصوليا: تذهب نسبة {rate} إلى المشاع."
+  },
   "Send bill": "إرسال الفاتورة",
   "{name} · {whatFor} · {n} Beans · sent {date} · not paid": "{name} · {whatFor} · {n} فاصوليا · أُرسلت {date} · غير مدفوعة",
   "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received": "{name} · {whatFor} · {n} فاصوليا · دُفعت {date} · تم استلام {net} فاصوليا",
@@ -3669,7 +3676,14 @@
   "Bill from {name}: {whatFor} · {n} Beans": "فاتورة من {name}: {whatFor} · {n} فاصوليا",
   "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans": "فاتورة من {name}، الذي لم تتعامل معه من قبل: {whatFor} · {n} فاصوليا",
   "Bill · {whatFor}": "فاتورة · {whatFor}",
-  "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).": "دفع {name} فاتورتك: {whatFor} · {n} فاصوليا ({net} بعد خصم 1.5% للمجتمع).",
+  "{name} paid your bill: {whatFor} · {n} Bean ({net} after the {rate} market fee).|{name} paid your bill: {whatFor} · {n} Beans ({net} after the {rate} market fee).": {
+    "zero": "دفع {name} فاتورتك: {whatFor} · {n} فاصوليا ({net} بعد خصم رسوم السوق البالغة {rate}).",
+    "one": "دفع {name} فاتورتك: {whatFor} · {n} فاصوليا ({net} بعد خصم رسوم السوق البالغة {rate}).",
+    "two": "دفع {name} فاتورتك: {whatFor} · {n} فاصوليا ({net} بعد خصم رسوم السوق البالغة {rate}).",
+    "few": "دفع {name} فاتورتك: {whatFor} · {n} فاصوليا ({net} بعد خصم رسوم السوق البالغة {rate}).",
+    "many": "دفع {name} فاتورتك: {whatFor} · {n} فاصوليا ({net} بعد خصم رسوم السوق البالغة {rate}).",
+    "other": "دفع {name} فاتورتك: {whatFor} · {n} فاصوليا ({net} بعد خصم رسوم السوق البالغة {rate})."
+  },
   "You've sent {n} bill today. More from {time}.|You've sent {n} bills today. More from {time}.": {
     "zero": "أرسلت {n} فاتورة اليوم. المزيد متاح بدءًا من {time}.",
     "one": "أرسلت فاتورة واحدة اليوم. المزيد متاح بدءًا من {time}.",
@@ -4725,13 +4739,21 @@
     "many": "🤝 {n} فاصوليا محجوزة في الضمان",
     "other": "🤝 {n} فاصوليا محجوزة في الضمان"
   },
-  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+  "{n} Bean is held in trust, for {units}.|{n} Beans are held in trust, for {units}.": {
     "zero": "{n} فاصوليا محجوزة في الضمان مقابل {units}.",
     "one": "{n} فاصوليا محجوزة في الضمان مقابل {units}.",
     "two": "{n} فاصوليا محجوزة في الضمان مقابل {units}.",
     "few": "{n} فاصوليا محجوزة في الضمان مقابل {units}.",
     "many": "{n} فاصوليا محجوزة في الضمان مقابل {units}.",
     "other": "{n} فاصوليا محجوزة في الضمان مقابل {units}."
+  },
+  "{n} Bean is held in trust, for {units} of work.|{n} Beans are held in trust, for {units} of work.": {
+    "zero": "{n} فاصوليا محفوظة بالأمانة، مقابل {units} من العمل.",
+    "one": "{n} فاصوليا محفوظة بالأمانة، مقابل {units} من العمل.",
+    "two": "{n} فاصوليا محفوظة بالأمانة، مقابل {units} من العمل.",
+    "few": "{n} فاصوليا محفوظة بالأمانة، مقابل {units} من العمل.",
+    "many": "{n} فاصوليا محفوظة بالأمانة، مقابل {units} من العمل.",
+    "other": "{n} فاصوليا محفوظة بالأمانة، مقابل {units} من العمل."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "zero": "{n} فاصوليا محجوزة في الضمان.",

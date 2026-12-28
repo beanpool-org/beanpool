@@ -1,181 +1,6 @@
 {
   "_about": "The sentences that had a retired money word when scripts/words/money-words.test.mjs came (27 Dec 2026, slice MW0), per rule and per area (node = server + engine). This list only shrinks: the test fails on a sentence not listed, and on a listed one that is now clean (take it out: MONEY_WORDS_SHRINK=1 node --test scripts/words/money-words.test.mjs).",
   "entries": {
-    "credits": {
-      "phone": [
-        "**🌱 100% Community-Owned:** This fee is never taken for private profit. All collected credits remain fully inside the Commons Pool to support local project grants and guarantee system solvency.",
-        "BeanPool uses a mutual credit system. Since credits represent real value and time, we recommend following this general pricing guide for your offers and needs.",
-        "Credits transacted through community exchange",
-        "HOW CREDITS ARE EARNED",
-        "Please provide a title, category, and price/credits.",
-        "The **1.5% fee** is only applied when credits are successfully released to the recipient. Trust wallet deposits and cancellations (refunds) are completely fee-exempt.",
-        "This deal has concluded successfully and credits have been processed on the Ledger.",
-        "Votes: {count} (Cost: {n} credits)",
-        "{n} credits"
-      ],
-      "web": [
-        "Credits transacted through community exchange",
-        "How Credits Are Earned",
-        "{n} credits"
-      ]
-    },
-    "trust wallet": {
-      "phone": [
-        "The **1.5% fee** is only applied when credits are successfully released to the recipient. Trust wallet deposits and cancellations (refunds) are completely fee-exempt."
-      ]
-    },
-    "Commons Pool": {
-      "phone": [
-        "**🌱 100% Community-Owned:** This fee is never taken for private profit. All collected credits remain fully inside the Commons Pool to support local project grants and guarantee system solvency.",
-        "About the Commons Pool",
-        "Any surplus in the Commons Pool beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.",
-        "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons Pool to cover write-offs of unpaid debts.",
-        "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.",
-        "Commons Pool",
-        "Commons pool",
-        "Direct emergency support grant from Commons pool to a member",
-        "Passed initiatives funded automatically from the Commons Pool",
-        "Pay Beans from the Commons pool straight into a project's or enterprise's account",
-        "Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.",
-        "Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.",
-        "The Commons pool takes on the debt of a project or enterprise that can't pay it",
-        "{label} If an inactive account is pruned with a negative balance, the Commons Pool pays off their outstanding debt to maintain zero-sum equilibrium.",
-        "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons Pool to recycle the dormant value.",
-        "{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.",
-        "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}."
-      ],
-      "web": [
-        "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.",
-        "Commons Pool",
-        "Commons pool",
-        "Direct emergency support grant from Commons pool to a member",
-        "Passed initiatives funded automatically from the Commons Pool",
-        "Pay Beans from the Commons pool straight into a project's or enterprise's account",
-        "The Commons pool takes on the debt of a project or enterprise that can't pay it",
-        "{label} If an inactive account is pruned with a negative balance, the Commons Pool pays off their outstanding debt to maintain zero-sum equilibrium.",
-        "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons Pool to recycle the dormant value.",
-        "{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.",
-        "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}."
-      ]
-    },
-    "transaction fee": {
-      "phone": [
-        "To protect the integrity of the community ledger, BeanPool applies a flat **1.5% Transaction Fee** on completed marketplace trades. Direct member-to-member transfers are free.",
-        "Transaction Fee",
-        "🔒 Transaction Fee"
-      ],
-      "web": [
-        "Transaction Fee"
-      ]
-    },
-    "funds": {
-      "phone": [
-        "5. At close, passed Decisions execute automatically — the node transfers approved funds to the enterprise account.",
-        "PASSED QUEUED FOR FUNDS",
-        "🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account.",
-        "🎉 This project reached its funding goal! Pledged funds are held securely in the project's account."
-      ],
-      "web": [
-        "passed queued for funds",
-        "🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account.",
-        "🎉 This project reached its funding goal! Pledged funds are held securely in the project's account."
-      ],
-      "core": [
-        "Neighbours pool Beans for shared enterprises, and vote on what the pool funds."
-      ],
-      "node": [
-        "Cannot delete enterprise account with non-zero balance ({balance} Beans). Sweep or refund funds first."
-      ]
-    },
-    "beans in lower case": {
-      "phone": [
-        "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust or voting standing.",
-        "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust.",
-        "Adding {name} as a collaborator, backing {n} beans",
-        "Adding {name} as a collaborator, with {n} beans of named backing",
-        "Adding {name} as a keeper, backing {n} beans",
-        "Adding {name} as a keeper, with {n} beans of named backing",
-        "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.",
-        "BeanPool: trade with your neighbours using beans. {url}",
-        "Paused for the season. Credit held at {n} beans until {date}.",
-        "Paused for the season. Credit held at {n} beans.",
-        "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.",
-        "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.",
-        "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.",
-        "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.",
-        "Please enter 0 or a positive number of standing beans.",
-        "The beans have been paid to the member.",
-        "This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's beans did, and everyone else's still goes back to them.",
-        "Voice credits come from your {trades} — the beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.",
-        "Warning: Operator eats last. This enterprise is currently in deficit with {amount} beans. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.",
-        "Warning: Operator eats last. This project is currently in deficit with {amount} beans. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.",
-        "e.g. Grant 200 beans to the Tool Library",
-        "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.",
-        "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.",
-        "💸 {cash} for fuel or materials, at cost. Time and tools are beans. Agree the details in chat — the app never handles the money."
-      ],
-      "web": [
-        "Adding {name} as a collaborator, backing {n} beans",
-        "Adding {name} as a collaborator, with {n} beans of named backing",
-        "Adding {name} as a keeper, backing {n} beans",
-        "Adding {name} as a keeper, with {n} beans of named backing",
-        "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.",
-        "Cancel Initiative & Refund Backers?\n\nThis will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's beans did, and everyone else's still goes back to them.",
-        "It does not hold beans and does not confer trust or voting standing.",
-        "It does not hold beans and does not confer trust.",
-        "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.",
-        "Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.",
-        "Paused for the season. Credit held at {n} beans until {date}.",
-        "Paused for the season. Credit held at {n} beans.",
-        "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.",
-        "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.",
-        "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.",
-        "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.",
-        "Sent — still completing. It will finish on its own, or the beans come back.",
-        "Voice credits come from your {trades} — the beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.",
-        "e.g. Grant 200 beans to the Tool Library",
-        "{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.",
-        "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}."
-      ],
-      "core": [
-        "Broad beans",
-        "Bush beans",
-        "Climbing beans",
-        "Green beans"
-      ],
-      "node": [
-        "Cannot release backing: enterprise is in deficit ({deficit} beans) and remaining allowance ({allowance} beans) would not cover it",
-        "This enterprise is {debt} beans in debt and your pledge is part of what covers it.",
-        "You can step down once the debt is down to {covered} beans, or once the other keepers pledge {gap} beans more.",
-        "Your own balance ({balance} beans) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor} beans); pay down first or pledge less."
-      ]
-    },
-    "tier": {
-      "phone": [
-        "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each tier is charged at that tier's rate."
-      ],
-      "web": [
-        "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each tier is charged at that tier's rate."
-      ],
-      "core": [
-        "{tier} tier · tap to reach out"
-      ]
-    },
-    "1.5% typed in": {
-      "phone": [
-        "Flat 1.5% fee on completed marketplace trades (direct member transfers are free)",
-        "The **1.5% fee** is only applied when credits are successfully released to the recipient. Trust wallet deposits and cancellations (refunds) are completely fee-exempt.",
-        "To protect the integrity of the community ledger, BeanPool applies a flat **1.5% Transaction Fee** on completed marketplace trades. Direct member-to-member transfers are free."
-      ],
-      "web": [
-        "Flat 1.5% fee on completed marketplace trades (direct member transfers are free)"
-      ],
-      "core": [
-        "You receive {net} of {n} Beans: 1.5% goes to the community.",
-        "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).",
-        "{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons."
-      ]
-    },
     "no form for one Bean": {
       "phone": [
         "Adds the known floor: {amount} Beans",
@@ -248,7 +73,6 @@
         "You need {n} Beans of room; you have {room}",
         "You need {n} Beans to pay this. Earn Beans by selling or helping: post an Offer. The bill waits until {date}.",
         "You owe {amount} Beans",
-        "You receive {net} of {n} Beans: 1.5% goes to the community.",
         "bill {n} Beans",
         "{amount} Beans",
         "{beans} Beans for {title} came in from {name} · month {n}",
@@ -259,7 +83,6 @@
         "{name} has to say yes. Until then nothing changes: we keep trying for the full {n} Beans until {date}.",
         "{name} lowered the month from {date} of {title} to {n} Beans. It counts as paid in full here.",
         "{name} lowered the week from {date} of {title} to {n} Beans. It counts as paid in full here.",
-        "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).",
         "{name} pays this instead of {now} Beans for the month from {date}, and that month counts as paid in full here. You can lower it again, not raise it back. The month after is {n} Beans again.",
         "{name} pays this instead of {now} Beans for the week from {date}, and that week counts as paid in full here. You can lower it again, not raise it back. The week after is {n} Beans again.",
         "{name} said no: the month from {date} of {title} stays {n} Beans.",
@@ -328,7 +151,6 @@
         "@{name}’s known floor is {now} Beans already. Pick a higher figure to raise it to.",
         "A known floor can be at most this community’s cap, {cap} Beans.",
         "A voucher has at most {max} Beans in hand, left and held together.",
-        "Cannot delete enterprise account with non-zero balance ({balance} Beans). Sweep or refund funds first.",
         "Credit you earned by trading is open while you have an Offer up. Post one, and {n} Beans of it are yours to use.",
         "Only {left} Beans are left on that debt. Pay {left} Beans to settle it.",
         "Part of the credit line someone gave you started as @{name}’s vouch and can’t go to them, so you can give them {most} Beans at most.",

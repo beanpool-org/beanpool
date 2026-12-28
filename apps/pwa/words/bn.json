@@ -145,20 +145,20 @@
   "Added {when}": "যোগ করা হয়েছে {when}",
   "Adding a sign-in was cancelled. Nothing changed.": "একটি সাইন-ইন যোগ করা বাতিল করা হয়েছে। কিছুই পরিবর্তন হয়নি।",
   "Adding {name} as a collaborator": "সহযোগী হিসেবে {name}-কে যোগ করা হচ্ছে",
-  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} Bean|Adding {name} as a collaborator, backing {n} Beans": {
     "one": "সহযোগী হিসেবে {name}-কে যোগ করা হচ্ছে, {n} শিমের সমর্থন সহ",
     "other": "সহযোগী হিসেবে {name}-কে যোগ করা হচ্ছে, {n} শিমের সমর্থন সহ"
   },
-  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} Bean of named backing|Adding {name} as a collaborator, with {n} Beans of named backing": {
     "one": "সহযোগী হিসেবে {name}-কে যোগ করা হচ্ছে, {n} শিমের নামযুক্ত সমর্থন সহ",
     "other": "সহযোগী হিসেবে {name}-কে যোগ করা হচ্ছে, {n} শিমের নামযুক্ত সমর্থন সহ"
   },
   "Adding {name} as a keeper": "কিপার হিসেবে {name}-কে যোগ করা হচ্ছে",
-  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} Bean|Adding {name} as a keeper, backing {n} Beans": {
     "one": "কিপার হিসেবে {name}-কে যোগ করা হচ্ছে, {n} শিমের সমর্থন সহ",
     "other": "কিপার হিসেবে {name}-কে যোগ করা হচ্ছে, {n} শিমের সমর্থন সহ"
   },
-  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} Bean of named backing|Adding {name} as a keeper, with {n} Beans of named backing": {
     "one": "কিপার হিসেবে {name}-কে যোগ করা হচ্ছে, {n} শিমের নামযুক্ত সমর্থন সহ",
     "other": "কিপার হিসেবে {name}-কে যোগ করা হচ্ছে, {n} শিমের নামযুক্ত সমর্থন সহ"
   },
@@ -266,7 +266,7 @@
   "Background pattern": "পটভূমির প্যাটার্ন",
   "Backing pledge: {amount}": "সমর্থনের অঙ্গীকার: {amount}",
   "Bad Debt Payouts:": "অনাদায়ী ঋণ পরিশোধ:",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Beans.": {
     "one": "ব্যালেন্স ব্যক্তিগত: শুধুমাত্র যে সদস্যরা এতে ভোট দিতে পারেন তারাই {name}-এর ব্যালেন্স ও যেকোনো ঋণ দেখতে পাবেন। যৌথ তহবিলে {n}টি শিম রয়েছে।",
     "other": "ব্যালেন্স ব্যক্তিগত: শুধুমাত্র যে সদস্যরা এতে ভোট দিতে পারেন তারাই {name}-এর ব্যালেন্স ও যেকোনো ঋণ দেখতে পাবেন। যৌথ তহবিলে {n}টি শিম রয়েছে।"
   },
@@ -318,7 +318,7 @@
   "Can't reach the community right now. Try again in a minute.": "এই মুহূর্তে কমিউনিটিতে পৌঁছানো যাচ্ছে না। এক মিনিট পরে আবার চেষ্টা করুন।",
   "Cancel": "বাতিল করুন",
   "Cancel Initiative & Refund Backers": "উদ্যোগ বাতিল করুন এবং সমর্থকদের অর্থ ফেরত দিন",
-  "Cancel Initiative & Refund Backers?\n\nThis will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's beans did, and everyone else's still goes back to them.": "উদ্যোগ বাতিল করবেন ও সমর্থকদের অর্থ ফেরত দেবেন?\n\nএটি উদ্যোগটি বন্ধ করে দেবে এবং অবিলম্বে সমস্ত এসক্রো করা অঙ্গীকার তাদের সমর্থকদের কাছে ফেরত দেবে। পরবর্তীতে বন্ধ হয়ে যাওয়া কোনো অ্যাকাউন্টের (মুছে ফেলা, বা যে উদ্যোগটি গুটিয়ে নেওয়া হয়েছে) প্রতিশ্রুতি পরিবর্তে কমনসে চলে যায়, যেমনটি বন্ধ অ্যাকাউন্টের বাকি বিনগুলির ক্ষেত্রে হয়েছিল, এবং বাকি সবার প্রতিশ্রুতি এখনও তাদের কাছে ফেরত যায়।",
+  "Cancel Initiative & Refund Backers?\n\nThis will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's Beans did, and everyone else's still goes back to them.": "উদ্যোগ বাতিল করবেন ও সমর্থকদের অর্থ ফেরত দেবেন?\n\nএটি উদ্যোগটি বন্ধ করে দেবে এবং অবিলম্বে সমস্ত এসক্রো করা অঙ্গীকার তাদের সমর্থকদের কাছে ফেরত দেবে। পরবর্তীতে বন্ধ হয়ে যাওয়া কোনো অ্যাকাউন্টের (মুছে ফেলা, বা যে উদ্যোগটি গুটিয়ে নেওয়া হয়েছে) প্রতিশ্রুতি পরিবর্তে কমনসে চলে যায়, যেমনটি বন্ধ অ্যাকাউন্টের বাকি বিনগুলির ক্ষেত্রে হয়েছিল, এবং বাকি সবার প্রতিশ্রুতি এখনও তাদের কাছে ফেরত যায়।",
   "Cancel Offer": "প্রস্তাব বাতিল করুন",
   "Cancel edit": "সম্পাদনা বাতিল করুন",
   "Cancel event": "ইভেন্ট বাতিল করুন",
@@ -390,7 +390,7 @@
   "Choose someone…": "কাউকে বেছে নিন…",
   "Choosing a new lead convenor": "নতুন প্রধান আহ্বায়ক নির্বাচন",
   "Circulation Fee": "সঞ্চালন ফি",
-  "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each tier is charged at that tier's rate.": "সার্কুলেশন ফি হলো পজিটিভ ব্যালেন্স থেকে নেওয়া একটি {contribution}। প্রোগ্রেসিভ ফি ব্র্যাকেটের মতো, প্রতিটি স্তরে আপনার ব্যালেন্সের কেবল সেই অংশের ওপরই সংশ্লিষ্ট স্তরের হারে ফি ধার্য করা হয়।",
+  "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each bracket is charged at that bracket's rate.": "সার্কুলেশন ফি হলো পজিটিভ ব্যালেন্স থেকে নেওয়া একটি {contribution}। প্রোগ্রেসিভ ফি ব্র্যাকেটের মতো, প্রতিটি ব্র্যাকেটে আপনার ব্যালেন্সের কেবল সেই অংশের ওপরই সংশ্লিষ্ট ব্র্যাকেটের হারে ফি ধার্য করা হয়।",
   "Circulation Fees": "সার্কুলেশন ফি",
   "Clear": "মুছুন",
   "Clear Filter": "ফিল্টার মুছুন",
@@ -434,9 +434,7 @@
   "Commissioned. {amount} to {community}, {drawn} of it drawn from the Commons.": "কমিশন করা হয়েছে। {community}-কে {amount}, যার মধ্যে {drawn} কমন্স থেকে নেওয়া হয়েছে।",
   "Commissioning…": "কমিশন করা হচ্ছে…",
   "Commons\u0004tab": "সম্পদ",
-  "Commons Pool": "যৌথ তহবিল",
   "Commons information tabs": "যৌথ তহবিল তথ্য ট্যাব",
-  "Commons pool": "যৌথ তহবিল",
   "Communities this listing is aimed at": "এই তালিকা যে কমিউনিটিগুলোর জন্য",
   "Community": "কমিউনিটি",
   "Community Commons": "কমিউনিটি যৌথ তহবিল",
@@ -547,7 +545,7 @@
   "Creator account linking:": "নির্মাতা অ্যাকাউন্ট সংযোগ:",
   "Credit Line": "ক্রেডিট লাইন",
   "Price (Beans)": "মূল্য (শিম)",
-  "Credits transacted through community exchange": "কমিউনিটি বিনিময়ের মাধ্যমে লেনদেন করা ক্রেডিট",
+  "Beans transacted through community exchange": "কমিউনিটি বিনিময়ের মাধ্যমে লেনদেন করা শিম",
   "Crystal": "স্ফটিক",
   "Current Commons Balance": "যৌথ তহবিলের বর্তমান ব্যালেন্স",
   "Customer: {name}": "গ্রাহক: {name}",
@@ -594,7 +592,7 @@
   "Description (optional)": "বিবরণ (ঐচ্ছিক)",
   "Detecting...": "শনাক্ত করা হচ্ছে...",
   "Device Linked Successfully!": "ডিভাইস সফলভাবে যুক্ত হয়েছে!",
-  "Direct emergency support grant from Commons pool to a member": "যৌথ তহবিল থেকে কোনো সদস্যকে সরাসরি জরুরি সহায়তা অনুদান",
+  "Direct emergency support grant from the Commons to a member": "যৌথ তহবিল থেকে কোনো সদস্যকে সরাসরি জরুরি সহায়তা অনুদান",
   "Dismiss": "বাতিল করুন",
   "Dismiss clipboard suggestion": "ক্লিপবোর্ডের পরামর্শ বাতিল করুন",
   "Dismiss error": "ত্রুটি খারিজ করুন",
@@ -767,7 +765,7 @@
   "Finish your profile first": "আগে আপনার প্রোফাইল সম্পূর্ণ করুন",
   "Fire": "আগুন",
   "Fixed Total": "নির্দিষ্ট মোট",
-  "Flat 1.5% fee on completed marketplace trades (direct member transfers are free)": "মার্কেটপ্লেসে সম্পন্ন লেনদেনের ওপর নির্দিষ্ট ১.৫% ফি (সদস্যদের সরাসরি স্থানান্তর বিনামূল্যে)",
+  "Flat {rate} market fee on completed marketplace trades (direct member transfers are free)": "মার্কেটপ্লেসে সম্পন্ন লেনদেনের ওপর নির্দিষ্ট {rate} বাজার ফি (সদস্যদের সরাসরি স্থানান্তর বিনামূল্যে)",
   "For 8 hours": "৮ ঘণ্টার জন্য",
   "For a week": "এক সপ্তাহের জন্য",
   "For example": "উদাহরণস্বরূপ",
@@ -851,7 +849,7 @@
   "Home is full: remove a card to add one.": "হোম পূর্ণ: একটি যোগ করতে একটি কার্ড সরান।",
   "Home updated.": "হোম আপডেট হয়েছে।",
   "Hourly (/hr)": "ঘণ্টাপ্রতি (/ঘণ্টা)",
-  "How Credits Are Earned": "কীভাবে ক্রেডিট অর্জিত হয়",
+  "How Voice Credits Are Earned": "কীভাবে ভয়েস ক্রেডিট অর্জিত হয়",
   "How It Works": "কীভাবে কাজ করে",
   "How it's going": "কেমন চলছে",
   "How long before an event you are going to, or interested in, starts. You can change it on any one event.": "আপনি যে ইভেন্টে যাচ্ছেন বা আগ্রহী তা শুরু হওয়ার কতক্ষণ আগে সতর্কতা পাবেন। যেকোনো একটি ইভেন্টে এটি পরিবর্তন করা যায়।",
@@ -915,8 +913,8 @@
   "Invited": "আমন্ত্রিত",
   "Inviting {name}...": "{name}-কে আমন্ত্রণ জানানো হচ্ছে...",
   "It couldn't be removed. Try again.": "এটি সরানো যায়নি। আবার চেষ্টা করুন।",
-  "It does not hold beans and does not confer trust or voting standing.": "এটি কোনো শিম ধারণ করে না এবং বিশ্বাস বা ভোটের মর্যাদা দেয় না।",
-  "It does not hold beans and does not confer trust.": "এটি কোনো শিম ধারণ করে না এবং বিশ্বাস প্রদান করে না।",
+  "It does not hold Beans and gives you no extra trust or votes.": "এটি কোনো শিম ধারণ করে না এবং বিশ্বাস বা ভোটের মর্যাদা দেয় না।",
+  "It does not hold Beans and gives you no extra trust.": "এটি কোনো শিম ধারণ করে না এবং বিশ্বাস প্রদান করে না।",
   "It holds {n} Bean now.|It holds {n} Beans now.": {
     "one": "এটিতে এখন {n} শিম রয়েছে।",
     "other": "এটিতে এখন {n} শিম রয়েছে।"
@@ -1236,8 +1234,8 @@
   "Nothing has come from your phone yet. This code is from {host}. If your phone says it is from a server it doesn't use, open BeanPool at your own community's address, or join {host} on your phone first, then scan again. If your phone shows no digits, update the BeanPool app on it, then scan again.": "আপনার ফোন থেকে এখনও কিছু আসেনি। এই কোডটি {host} থেকে। যদি আপনার ফোন বলে এটি এমন সার্ভারের যা সে ব্যবহার করে না, তাহলে আপনার নিজের কমিউনিটির ঠিকানায় BeanPool খুলুন, অথবা আগে আপনার ফোনে {host}-এ যোগ দিন, তারপর আবার স্ক্যান করুন। যদি আপনার ফোনে কোনো সংখ্যা না দেখায়, তাহলে ফোনের BeanPool অ্যাপটি আপডেট করুন, তারপর আবার স্ক্যান করুন।",
   "Nothing here yet. Be the first:": "এখানে এখনও কিছু নেই। প্রথম হন:",
   "Nothing is held until the lender says yes.": "ধারদাতা সম্মতি না দেওয়া পর্যন্ত কিছুই আটকে রাখা হয় না।",
-  "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "বর্তমানে কারও কাছে কিছু পাওনা নেই, তাই এটি শিমের একটি নতুন হিসাব খুলবে — যা এই লিঙ্কের জন্য নির্ধারিত সীমার মধ্যে।",
-  "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
+  "Nothing is owed either way right now, so this would open a new tab of Beans — within the ceiling set for this link.": "বর্তমানে কারও কাছে কিছু পাওনা নেই, তাই এটি শিমের একটি নতুন হিসাব খুলবে — যা এই লিঙ্কের জন্য নির্ধারিত সীমার মধ্যে।",
+  "Nothing is owed either way right now, so this would open a new tab of up to {n} Bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} Beans — within the ceiling set for this link.": {
     "one": "বর্তমানে কারও কাছে কিছু পাওনা নেই, তাই এটি সর্বোচ্চ {n}টি শিমের একটি নতুন হিসাব খুলবে — যা এই লিঙ্কের জন্য নির্ধারিত সীমার মধ্যে।",
     "other": "বর্তমানে কারও কাছে কিছু পাওনা নেই, তাই এটি সর্বোচ্চ {n}টি শিমের একটি নতুন হিসাব খুলবে — যা এই লিঙ্কের জন্য নির্ধারিত সীমার মধ্যে।"
   },
@@ -1335,7 +1333,7 @@
   "Paid for Service": "সেবার জন্য পরিশোধ করেছেন",
   "Pairing code expired": "যুক্ত করার কোডের মেয়াদ শেষ",
   "Partner": "অংশীদার",
-  "Passed initiatives funded automatically from the Commons Pool": "গৃহীত উদ্যোগগুলো যৌথ তহবিল থেকে স্বয়ংক্রিয়ভাবে অর্থায়ন পায়",
+  "Passed initiatives funded automatically from the Commons": "গৃহীত উদ্যোগগুলো যৌথ তহবিল থেকে স্বয়ংক্রিয়ভাবে অর্থায়ন পায়",
   "Past decisions, tallies, and executed effect provenances will be listed here.": "অতীতের সিদ্ধান্ত, গণনা এবং কার্যকর প্রভাবের উৎস এখানে তালিকাভুক্ত করা হবে।",
   "Paste": "পেস্ট করুন",
   "Paste Words": "শব্দ পেস্ট করুন",
@@ -1346,17 +1344,17 @@
   "Pause for season": "মৌসুমের জন্য স্থগিত করুন",
   "Paused for the season": "মৌসুমের জন্য স্থগিত",
   "Paused for the season — posting new listings is disabled.": "মৌসুমের জন্য স্থগিত — নতুন তালিকা পোস্ট করা নিষ্ক্রিয় করা হয়েছে।",
-  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} Bean until {date}.|Paused for the season. Credit held at {n} Beans until {date}.": {
     "one": "মৌসুমের জন্য স্থগিত। ক্রেডিট {date} পর্যন্ত {n} শিমে রাখা হয়েছে।",
     "other": "মৌসুমের জন্য স্থগিত। ক্রেডিট {date} পর্যন্ত {n} শিমে রাখা হয়েছে।"
   },
-  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} Bean.|Paused for the season. Credit held at {n} Beans.": {
     "one": "মৌসুমের জন্য স্থগিত। ক্রেডিট {n} শিমে রাখা হয়েছে।",
     "other": "মৌসুমের জন্য স্থগিত। ক্রেডিট {n} শিমে রাখা হয়েছে।"
   },
   "Pausing…": "স্থগিত করা হচ্ছে…",
   "Pay Ali for the stall repairs": "স্টল মেরামতের জন্য আলিকে অর্থ প্রদান করুন",
-  "Pay Beans from the Commons pool straight into a project's or enterprise's account": "যৌথ তহবিল থেকে সরাসরি কোনো প্রকল্প বা উদ্যোগের অ্যাকাউন্টে শিম প্রদান করুন",
+  "Pay Beans from the Commons straight into a project's or enterprise's account": "যৌথ তহবিল থেকে সরাসরি কোনো প্রকল্প বা উদ্যোগের অ্যাকাউন্টে শিম প্রদান করুন",
   "Pay off a project's or enterprise's debt": "কোনো প্রকল্প বা উদ্যোগের ঋণ পরিশোধ করুন",
   "Pay whom?": "কাকে প্রদান করবেন?",
   "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
@@ -1724,7 +1722,7 @@
   "Sending...": "পাঠানো হচ্ছে...",
   "Sending…": "পাঠানো হচ্ছে…",
   "Sent\u0004message status": "পাঠানো হয়েছে",
-  "Sent — still completing. It will finish on its own, or the beans come back.": "পাঠানো হয়েছে — প্রক্রিয়াধীন। এটি নিজে থেকেই শেষ হবে, অথবা শিম ফেরত আসবে।",
+  "Sent — still completing. It will finish on its own, or the Beans come back.": "পাঠানো হয়েছে — প্রক্রিয়াধীন। এটি নিজে থেকেই শেষ হবে, অথবা শিম ফেরত আসবে।",
   "Server: {host}": "সার্ভার: {host}",
   "Set map pin": "মানচিত্রে পিন নির্ধারণ করুন",
   "Set up profile": "প্রোফাইল সেট আপ করুন",
@@ -1828,7 +1826,7 @@
   "Successfully pledged {amount} to the enterprise!": "সফলভাবে উদ্যোগে {amount} অঙ্গীকার করা হয়েছে!",
   "Successfully pledged {amount} to the project!": "সফলভাবে প্রকল্পে {amount} অঙ্গীকার করা হয়েছে!",
   "Successfully pledged {amount} to {name}!": "সফলভাবে {name}-কে {amount} অঙ্গীকার করা হয়েছে!",
-  "Successfully swept {amount} to the shared Commons pool.": "সফলভাবে যৌথ কমনস পুলে {amount} পাঠানো হয়েছে।",
+  "Successfully swept {amount} to the Commons.": "সফলভাবে যৌথ তহবিলে {amount} পাঠানো হয়েছে।",
   "Succession passed! The lead keeper role moved to the candidate.": "উত্তরাধিকার পাস হয়েছে! প্রার্থীর কাছে প্রধান কিপারের ভূমিকা হস্তান্তর করা হয়েছে।",
   "Succession passed! The leader role moved to the candidate.": "উত্তরাধিকার পাস হয়েছে! প্রার্থীর কাছে নেতার ভূমিকা হস্তান্তর করা হয়েছে।",
   "Succession proposal submitted ({count} of {n} vote). Awaiting other collaborators.|Succession proposal submitted ({count} of {n} votes). Awaiting other collaborators.": {
@@ -1932,7 +1930,7 @@
   "The 7-day grace period has elapsed. Ready to be finalised.": "৭ দিনের গ্রেস পিরিয়ড শেষ হয়েছে। চূড়ান্ত করার জন্য প্রস্তুত।",
   "The BeanPool project": "BeanPool প্রকল্প",
   "The BeanPool project website": "BeanPool প্রকল্পের ওয়েবসাইট",
-  "The Commons pool takes on the debt of a project or enterprise that can't pay it": "যে প্রকল্প বা উদ্যোগ ঋণ পরিশোধ করতে পারছে না, যৌথ তহবিল তার ঋণভার গ্রহণ করে",
+  "The Commons takes on the debt of a project or enterprise that can't pay it": "যে প্রকল্প বা উদ্যোগ ঋণ পরিশোধ করতে পারছে না, যৌথ তহবিল তার ঋণভার গ্রহণ করে",
   "The Commons pot holds {pot}, less than the {needed} this needs. The pot fills from fees and demurrage.": "কমন্স পাত্রে {pot} রয়েছে, যা প্রয়োজনীয় {needed}-এর চেয়ে কম। পাত্রটি ফি এবং ডেমারেজ থেকে পূর্ণ হয়।",
   "The Community Commons is a self-sustaining fund that redistributes value back to the community through democratically-voted projects.": "কমিউনিটি যৌথ তহবিল হলো একটি স্বয়ংসম্পূর্ণ তহবিল, যা গণতান্ত্রিক ভোটে নির্বাচিত প্রকল্পের মাধ্যমে কমিউনিটিতে মূল্য ফিরিয়ে দেয়।",
   "The Pulse": "দ্য পালস",
@@ -2182,7 +2180,7 @@
   "Total\u0004a price for the whole job": "মোট",
   "Touches: {what}": "সম্পর্কিত: {what}",
   "Trade Partners": "লেনদেনের অংশীদার",
-  "Transaction Fee": "লেনদেন ফি",
+  "Market fee": "বাজার ফি",
   "Transfer failed": "স্থানান্তর ব্যর্থ হয়েছে",
   "Translated by machine: some words may be wrong.": "মেশিনে অনুবাদ করা: কিছু শব্দ ভুল হতে পারে।",
   "Transparency metrics for your local off-grid database cache. Structural check verifies zero data corruption.": "আপনার স্থানীয় অফ-গ্রিড ডেটাবেস ক্যাশের স্বচ্ছতার মেট্রিক্স। কাঠামোগত পরীক্ষা কোনো ডেটা বিকৃতি নেই তা যাচাই করে।",
@@ -2275,7 +2273,7 @@
   "View {name}'s public profile": "{name}-এর পাবলিক প্রোফাইল দেখুন",
   "Visible when you enter a trade": "আপনি যখন লেনদেনে প্রবেশ করবেন তখন দৃশ্যমান",
   "Voice credits": "ভয়েস ক্রেডিট",
-  "Voice credits come from your {trades} — the beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.": "ভয়েস ক্রেডিট আপনার {trades} থেকে আসে — অন্য সদস্যদের সাথে লেনদেন করা শিম, যা প্রতি লেনদেন সঙ্গীর জন্য একটি নির্দিষ্ট সীমা পর্যন্ত গণনা করা হয়। কমিউনিটির অর্থ সম্পর্কিত প্রতিটি সিদ্ধান্তে আপনি এই পুরো পরিমাণটি আবার পাবেন; এগুলো কখনই ফুরিয়ে যায় না। আপনার প্রথম লেনদেন সম্পন্ন হওয়ার পর কমিউনিটির অর্থে ভোটদান উন্মুক্ত হয়।",
+  "Voice credits come from your {trades} — the Beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.": "ভয়েস ক্রেডিট আপনার {trades} থেকে আসে — অন্য সদস্যদের সাথে লেনদেন করা শিম, যা প্রতি লেনদেন সঙ্গীর জন্য একটি নির্দিষ্ট সীমা পর্যন্ত গণনা করা হয়। কমিউনিটির অর্থ সম্পর্কিত প্রতিটি সিদ্ধান্তে আপনি এই পুরো পরিমাণটি আবার পাবেন; এগুলো কখনই ফুরিয়ে যায় না। আপনার প্রথম লেনদেন সম্পন্ন হওয়ার পর কমিউনিটির অর্থে ভোটদান উন্মুক্ত হয়।",
   "Void\u0004Decision history filter": "বাতিল",
   "Void: {reason}": "বাতিল: {reason}",
   "Vote Count: {count} (Cost: {cost})": "ভোট গণনা: {count} (খরচ: {cost})",
@@ -2575,7 +2573,7 @@
   "e.g. Riverside Garden Crew, Solar Guild": "যেমন: রিভারসাইড গার্ডেন ক্রু, সোলার গিল্ড",
   "e.g. Community Tool Shed or Shade House": "যেমন কমিউনিটি টুল শেড বা শেড হাউস",
   "e.g. Dozen fresh eggs": "যেমন এক ডজন তাজা ডিম",
-  "e.g. Grant 200 beans to the Tool Library": "যেমন: টুল লাইব্রেরিকে ২০০ শিম অনুদান দিন",
+  "e.g. Grant 200 Beans to the Tool Library": "যেমন: টুল লাইব্রেরিকে ২০০ শিম অনুদান দিন",
   "e.g. Riverbend": "যেমন রিভারবেন্ড",
   "e.g. Tend the chicken coop": "যেমন মুরগির খামারের যত্ন নেওয়া",
   "e.g. {amount}": "যেমন {amount}",
@@ -2629,7 +2627,7 @@
   "open\u0004join policy": "উন্মুক্ত",
   "or join here in your browser": "অথবা আপনার ব্রাউজারে এখানে যোগ দিন",
   "passed\u0004Decision status": "পাস হয়েছে",
-  "passed queued for funds\u0004Decision status": "অনুমোদিত তহবিলের অপেক্ষায়",
+  "passed, waiting for Beans\u0004Decision status": "অনুমোদিত, শিমের অপেক্ষায়",
   "pending\u0004deal status": "অপেক্ষমাণ",
   "photo {n}": "ছবি {n}",
   "pool\u0004what a Decision touches": "যৌথ তহবিল",
@@ -2680,9 +2678,9 @@
   "{card} is already on Home": "{card} ইতিমধ্যে হোমে রয়েছে",
   "{card} removed. Add a card brings it back.": "{card} সরানো হয়েছে। কার্ড যোগ করুন এটি ফিরিয়ে আনে।",
   "{channel} will no longer appear on your profile.": "{channel} আর আপনার প্রোফাইলে প্রদর্শিত হবে না।",
-  "{community} owes this community {n} bean of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.|{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.": {
-    "one": "{community} এই সম্প্রদায়কে {n}টি শিমের কাজ ধার করে। এই তালিকাটি কমিশন করলে তার কিছু ফেরত পাওয়া যায় — শিমগুলো কমন্স পাত্র থেকে আসে এবং বকেয়া হিসাব কমে যায়।",
-    "other": "{community} এই সম্প্রদায়কে {n}টি শিমের কাজ ধার করে। এই তালিকাটি কমিশন করলে তার কিছু ফেরত পাওয়া যায় — শিমগুলো কমন্স পাত্র থেকে আসে এবং বকেয়া হিসাব কমে যায়।"
+  "{community} owes this community {n} Bean of work. Commissioning this listing calls some of that in — the Beans come from the Commons, and the tab comes down.|{community} owes this community {n} Beans of work. Commissioning this listing calls some of that in — the Beans come from the Commons, and the tab comes down.": {
+    "one": "{community} এই সম্প্রদায়কে {n}টি শিমের কাজ ধার করে। এই তালিকাটি কমিশন করলে তার কিছু ফেরত পাওয়া যায় — শিমগুলো যৌথ তহবিল থেকে আসে এবং বকেয়া হিসাব কমে যায়।",
+    "other": "{community} এই সম্প্রদায়কে {n}টি শিমের কাজ ধার করে। এই তালিকাটি কমিশন করলে তার কিছু ফেরত পাওয়া যায় — শিমগুলো যৌথ তহবিল থেকে আসে এবং বকেয়া হিসাব কমে যায়।"
   },
   "{date}, {time}": "{date}, {time}",
   "{days} {hours} left": "{days} {hours} বাকি",
@@ -2698,8 +2696,8 @@
   "{items} and {last}": "{items} এবং {last}",
   "{kind} · {words}": "{kind} · {words}",
   "{km} away": "{km} দূরে",
-  "{label} If an inactive account is pruned with a negative balance, the Commons Pool pays off their outstanding debt to maintain zero-sum equilibrium.": "{label} কোনো নিষ্ক্রিয় অ্যাকাউন্ট যদি নেগেটিভ ব্যালেন্স থাকা অবস্থায় বাদ দেওয়া হয়, তবে জিরো-সাম ভারসাম্য বজায় রাখতে যৌথ তহবিল তাদের বকেয়া ঋণ পরিশোধ করে দেয়।",
-  "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons Pool to recycle the dormant value.": "{label} কোনো নিষ্ক্রিয় অ্যাকাউন্ট যদি পজিটিভ ব্যালেন্স থাকা অবস্থায় বাদ দেওয়া হয়, তবে কমিউনিটি সেই উদ্বৃত্ত অর্থ ফেরত নিয়ে যৌথ তহবিলে স্থানান্তর করে, যাতে অব্যবহৃত মূল্য পুনরায় ব্যবহার করা যায়।",
+  "{label} If an inactive account is pruned with a negative balance, the Commons pays off their outstanding debt to maintain zero-sum equilibrium.": "{label} কোনো নিষ্ক্রিয় অ্যাকাউন্ট যদি নেগেটিভ ব্যালেন্স থাকা অবস্থায় বাদ দেওয়া হয়, তবে জিরো-সাম ভারসাম্য বজায় রাখতে যৌথ তহবিল তাদের বকেয়া ঋণ পরিশোধ করে দেয়।",
+  "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons to recycle the dormant value.": "{label} কোনো নিষ্ক্রিয় অ্যাকাউন্ট যদি পজিটিভ ব্যালেন্স থাকা অবস্থায় বাদ দেওয়া হয়, তবে কমিউনিটি সেই উদ্বৃত্ত অর্থ ফেরত নিয়ে যৌথ তহবিলে স্থানান্তর করে, যাতে অব্যবহৃত মূল্য পুনরায় ব্যবহার করা যায়।",
   "{label} ✓": "{label} ✓",
   "{label}, price falling": "{label}, দাম কমছে",
   "{label}, price rising": "{label}, দাম বাড়ছে",
@@ -2725,7 +2723,7 @@
   "{name} came back, so the vote closed.": "{name} ফিরে এসেছেন, তাই ভোট বন্ধ হয়ে গেছে।",
   "{name} can't be chosen as lead, so the vote closed.": "{name}-কে প্রধান হিসেবে বেছে নেওয়া যাবে না, তাই ভোট বন্ধ হয়ে গেছে।",
   "{name} has been unblocked.": "{name}-কে আনব্লক করা হয়েছে।",
-  "{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.": "{name}-এর কোনো ঋণ নেই। তাঁকে অপসারণ করলে যৌথ তহবিল থেকে কিছুই নেওয়া হবে না, যাতে বর্তমানে {pool} রয়েছে।",
+  "{name} has no debt. Removing them charges nothing to the Commons, which currently holds {pool}.": "{name}-এর কোনো ঋণ নেই। তাঁকে অপসারণ করলে যৌথ তহবিল থেকে কিছুই নেওয়া হবে না, যাতে বর্তমানে {pool} রয়েছে।",
   "{name} has recorded no node activity for 30+ days. More than half of the other collaborators saying yes moves the leader role. Each proposal is open for 14 days. If the leader returns first, the proposal closes.": "{name} ৩০+ দিন ধরে কোনো নোড কার্যকলাপ রেকর্ড করেননি। অন্যান্য সহযোগীদের অর্ধেকের বেশি হ্যাঁ বললে নেতার দায়িত্ব হস্তান্তর হয়। প্রতিটি প্রস্তাব ১৪ দিনের জন্য উন্মুক্ত থাকে। নেতা আগে ফিরে এলে প্রস্তাবটি বন্ধ হয়ে যাবে।",
   "{name} has recorded no node activity for 30+ days. More than half of the other keepers saying yes moves the lead role. Each proposal is open for 14 days. If the lead returns first, the proposal closes.": "{name} ৩০+ দিন ধরে কোনো নোড কার্যকলাপ রেকর্ড করেননি। অন্যান্য কিপারদের অর্ধেকের বেশি হ্যাঁ বললে প্রধানের দায়িত্ব হস্তান্তর হয়। প্রতিটি প্রস্তাব ১৪ দিনের জন্য উন্মুক্ত থাকে। প্রধান আগে ফিরে এলে প্রস্তাবটি বন্ধ হয়ে যাবে।",
   "{name} hasn't been active for {n} day. Only convenors appointed by {date} can choose a new lead, and there are none, so no vote can open.|{name} hasn't been active for {n} days. Only convenors appointed by {date} can choose a new lead, and there are none, so no vote can open.": {
@@ -2755,7 +2753,7 @@
   "{name} was saved in this browser from another tab or window, so nothing here replaced it. A browser holds one account.": "{name} অন্য ট্যাব বা উইন্ডো থেকে এই ব্রাউজারে সেভ হয়েছে, তাই এখানে কিছুই সেটির জায়গা নেয়নি। একটি ব্রাউজারে একটিই অ্যাকাউন্ট থাকে।",
   "{name} • Current: {price}": "{name} • বর্তমান: {price}",
   "{name}'s 12 words": "{name}-এর 12 শব্দ",
-  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
+  "{name}'s balance is −{n} Bean. Removing them charges that {n} to the Commons, which currently holds {pool}.|{name}'s balance is −{n} Beans. Removing them charges that {n} to the Commons, which currently holds {pool}.": {
     "one": "{name}-এর ব্যালেন্স হলো −{n}টি শিম। তাঁকে অপসারণ করলে এই {n} যৌথ তহবিল থেকে নেওয়া হবে, যাতে বর্তমানে {pool} রয়েছে।",
     "other": "{name}-এর ব্যালেন্স হলো −{n}টি শিম। তাঁকে অপসারণ করলে এই {n} যৌথ তহবিল থেকে নেওয়া হবে, যাতে বর্তমানে {pool} রয়েছে।"
   },
@@ -2785,10 +2783,6 @@
   "{n} active session|{n} active sessions": {
     "one": "{n}টি সক্রিয় সেশন",
     "other": "{n}টি সক্রিয় সেশন"
-  },
-  "{n} credit|{n} credits": {
-    "one": "{n}টি ক্রেডিট",
-    "other": "{n}টি ক্রেডিট"
   },
   "{n} day ago|{n} days ago": {
     "one": "{n} দিন আগে",
@@ -3034,8 +3028,8 @@
   "🌳 Community Tree": "🌳 সম্প্রদায় বৃক্ষ",
   "🌳 Tree": "🌳 ট্রি",
   "🌴 Holiday mode is on — turn it off in Settings before trading.": "🌴 ছুটির মোড চালু আছে — লেনদেনের আগে সেটিংসে এটি বন্ধ করুন।",
-  "🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account.": "🎉 এই উদ্যোগটি তার অর্থায়নের লক্ষ্যে পৌঁছেছে! প্রতিশ্রুত তহবিল উদ্যোগের অ্যাকাউন্টে নিরাপদে রাখা হয়েছে।",
-  "🎉 This project reached its funding goal! Pledged funds are held securely in the project's account.": "🎉 এই প্রকল্পটি তার অর্থায়নের লক্ষ্যে পৌঁছেছে! প্রতিশ্রুত তহবিল প্রকল্পের অ্যাকাউন্টে নিরাপদে রাখা হয়েছে।",
+  "🎉 This enterprise reached its funding goal! Pledged Beans are held securely in the enterprise's account.": "🎉 এই উদ্যোগটি তার অর্থায়নের লক্ষ্যে পৌঁছেছে! প্রতিশ্রুত শিম উদ্যোগের অ্যাকাউন্টে নিরাপদে রাখা হয়েছে।",
+  "🎉 This project reached its funding goal! Pledged Beans are held securely in the project's account.": "🎉 এই প্রকল্পটি তার অর্থায়নের লক্ষ্যে পৌঁছেছে! প্রতিশ্রুত শিম প্রকল্পের অ্যাকাউন্টে নিরাপদে রাখা হয়েছে।",
   "🎟️ Invite Someone": "🎟️ কাউকে আমন্ত্রণ জানান",
   "🎟️ Invites": "🎟️ আমন্ত্রণ",
   "🎟️ Invites ({n})|🎟️ Invites ({n})": {
@@ -4224,19 +4218,19 @@
     "one": "বিরতির জন্য ধরে রাখা ক্রেডিট লাইন {n} দিনের মধ্যে শেষ হবে",
     "other": "বিরতির জন্য ধরে রাখা ক্রেডিট লাইন {n} দিনের মধ্যে শেষ হবে"
   },
-  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "মৌসুমের জন্য স্থগিত করলে আপনার ক্রেডিট লাইন {date} পর্যন্ত {n} শিমে থাকবে এবং সক্রিয় তালিকাগুলি স্থগিত হবে যাতে সদস্যরা কিনতে না পারেন। যে কোনো সহযোগী যে কোনো সময় এটি পুনরায় শুরু করতে পারেন।",
     "other": "মৌসুমের জন্য স্থগিত করলে আপনার ক্রেডিট লাইন {date} পর্যন্ত {n} শিমে থাকবে এবং সক্রিয় তালিকাগুলি স্থগিত হবে যাতে সদস্যরা কিনতে না পারেন। যে কোনো সহযোগী যে কোনো সময় এটি পুনরায় শুরু করতে পারেন।"
   },
-  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "মৌসুমের জন্য স্থগিত করলে আপনার ক্রেডিট লাইন 90 দিন পর্যন্ত {n} শিমে থাকবে এবং সক্রিয় তালিকাগুলি স্থগিত হবে যাতে সদস্যরা কিনতে না পারেন। যে কোনো সহযোগী যে কোনো সময় এটি পুনরায় শুরু করতে পারেন।",
     "other": "মৌসুমের জন্য স্থগিত করলে আপনার ক্রেডিট লাইন 90 দিন পর্যন্ত {n} শিমে থাকবে এবং সক্রিয় তালিকাগুলি স্থগিত হবে যাতে সদস্যরা কিনতে না পারেন। যে কোনো সহযোগী যে কোনো সময় এটি পুনরায় শুরু করতে পারেন।"
   },
-  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "মৌসুমের জন্য স্থগিত করলে আপনার ক্রেডিট লাইন {date} পর্যন্ত {n} শিমে থাকবে এবং সক্রিয় তালিকাগুলি স্থগিত হবে যাতে সদস্যরা কিনতে না পারেন। যে কোনো কিপার যে কোনো সময় এটি পুনরায় শুরু করতে পারেন।",
     "other": "মৌসুমের জন্য স্থগিত করলে আপনার ক্রেডিট লাইন {date} পর্যন্ত {n} শিমে থাকবে এবং সক্রিয় তালিকাগুলি স্থগিত হবে যাতে সদস্যরা কিনতে না পারেন। যে কোনো কিপার যে কোনো সময় এটি পুনরায় শুরু করতে পারেন।"
   },
-  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "মৌসুমের জন্য স্থগিত করলে আপনার ক্রেডিট লাইন 90 দিন পর্যন্ত {n} শিমে থাকবে এবং সক্রিয় তালিকাগুলি স্থগিত হবে যাতে সদস্যরা কিনতে না পারেন। যে কোনো কিপার যে কোনো সময় এটি পুনরায় শুরু করতে পারেন।",
     "other": "মৌসুমের জন্য স্থগিত করলে আপনার ক্রেডিট লাইন 90 দিন পর্যন্ত {n} শিমে থাকবে এবং সক্রিয় তালিকাগুলি স্থগিত হবে যাতে সদস্যরা কিনতে না পারেন। যে কোনো কিপার যে কোনো সময় এটি পুনরায় শুরু করতে পারেন।"
   },

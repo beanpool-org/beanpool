@@ -118,7 +118,7 @@ export const LOCAL_COMMUNITY_STRIP = Object.freeze({
     body: Object.freeze({
         beans: word('Help earns Beans, getting help spends them, so help can go round, not just back.'),
         escrow: word('A deal holds the Beans until the job is done. Neither side has to go first.'),
-        enterprises: word('Neighbours pool Beans for shared enterprises, and vote on what the pool funds.'),
+        enterprises: word('Neighbours pool Beans for shared enterprises, and vote on what the pool pays for.'),
         decisions: word('Members decide together, and a Decision that passes carries itself out.'),
         invites: word('A member vouches for each newcomer, so neighbours know who\'s who.'),
     } satisfies Record<ShowcaseFeature, string>),

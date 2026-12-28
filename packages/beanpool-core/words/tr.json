@@ -147,7 +147,7 @@
   "An example invitation.": "Örnek bir davetiye.",
   "Help earns Beans, getting help spends them, so help can go round, not just back.": "Yardım etmek fasulye kazandırır, yardım almak fasulye harcatır; böylece yardım sadece karşılıklı kalmaz, elden ele dolaşır.",
   "A deal holds the Beans until the job is done. Neither side has to go first.": "Bir anlaşma, iş bitene kadar fasulyeleri güvende tutar. İki tarafın da ilk riski alması gerekmez.",
-  "Neighbours pool Beans for shared enterprises, and vote on what the pool funds.": "Komşular ortak girişimler için fasulyeleri biriktirir ve havuzun neyi finanse edeceğini oylar.",
+  "Neighbours pool Beans for shared enterprises, and vote on what the pool pays for.": "Komşular ortak girişimler için fasulyeleri biriktirir ve havuzun neyin bedelini ödeyeceğini oylar.",
   "Members decide together, and a Decision that passes carries itself out.": "Üyeler birlikte karar verir ve kabul edilen bir Karar kendiliğinden uygulanır.",
   "A member vouches for each newcomer, so neighbours know who's who.": "Bir üye her yeni gelene kefil olur, böylece komşular kimin kim olduğunu bilir.",
   "🏘️ An example · Why? ›": "🏘️ Bir örnek · Neden? ›",
@@ -364,9 +364,9 @@
   "Member\u0004group role": "Üye",
   "Observer\u0004group role": "Gözlemci",
   "Make one of the observers a member first, then hand the lead to them.": "Önce gözlemcilerden birini üye yap, ardından liderliği ona devret.",
-  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
-    "one": "{name} {n} fasulye alır. %1.5 işlem ücreti ({fee} fasulye) Ortak'a gider.",
-    "other": "{name} {n} fasulye alır. %1.5 işlem ücreti ({fee} fasulye) Ortak'a gider."
+  "{name} receives {n} Bean. The {rate} market fee ({fee}) goes to the Commons.|{name} receives {n} Beans. The {rate} market fee ({fee}) goes to the Commons.": {
+    "one": "{name} {n} fasulye alır. {rate} pazar ücreti ({fee}) Ortak Alan'a gider.",
+    "other": "{name} {n} fasulye alır. {rate} pazar ücreti ({fee}) Ortak Alan'a gider."
   },
   "Enter an amount in Beans, like 40 or 12.50.": "40 veya 12.50 gibi fasulye cinsinden bir miktar gir.",
   "The amount must be more than 0 Beans.": "Miktar 0 fasulyeden fazla olmalıdır.",
@@ -2310,7 +2310,7 @@
   "Clear this notice": "Bu bildirimi temizle",
   "Founding member": "Kurucu üye",
   "Here since the community began": "Topluluk başladığından beri burada",
-  "{tier} tier · tap to reach out": "{tier} kademesi · iletişime geçmek için dokun",
+  "{tier} level · tap to reach out": "{tier} düzeyi · iletişime geçmek için dokun",
   "🌱 Invited by {name}": "🌱 {name} tarafından davet edildi",
   "{list}, {item}": "{list}, {item}",
   "Pending ({count})": "Bekleyen ({count})",
@@ -3073,7 +3073,10 @@
   "How many Beans?": "Kaç Fasulye?",
   "About (optional)": "Hakkında (isteğe bağlı)",
   "{name} chooses whether to pay. Nothing is taken by itself.": "{name} ödeyip ödemeyeceğine kendi karar verir. Kendiliğinden hiçbir şey alınmaz.",
-  "You receive {net} of {n} Beans: 1.5% goes to the community.": "{n} Fasulyenin {net} kadarını alırsın: %1,5 topluluğa gider.",
+  "You receive {net} of {n} Bean: {rate} goes to the Commons.|You receive {net} of {n} Beans: {rate} goes to the Commons.": {
+    "one": "{n} Fasulyenin {net} kadarını alırsın: {rate} Ortak Alan'a gider.",
+    "other": "{n} Fasulyenin {net} kadarını alırsın: {rate} Ortak Alan'a gider."
+  },
   "Send bill": "İstek gönder",
   "{name} · {whatFor} · {n} Beans · sent {date} · not paid": "{name} · {whatFor} · {n} Fasulye · {date} tarihinde gönderildi · ödenmedi",
   "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received": "{name} · {whatFor} · {n} Fasulye · {date} tarihinde ödendi · {net} Fasulye alındı",
@@ -3101,7 +3104,10 @@
   "Bill from {name}: {whatFor} · {n} Beans": "{name} kişisinden ödeme isteği: {whatFor} · {n} Fasulye",
   "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans": "Daha önce anlaşma yapmadığın {name} kişisinden ödeme isteği: {whatFor} · {n} Fasulye",
   "Bill · {whatFor}": "Ödeme isteği · {whatFor}",
-  "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).": "{name} ödeme isteğini ödedi: {whatFor} · {n} Fasulye (topluluğun %1,5 payından sonra {net}).",
+  "{name} paid your bill: {whatFor} · {n} Bean ({net} after the {rate} market fee).|{name} paid your bill: {whatFor} · {n} Beans ({net} after the {rate} market fee).": {
+    "one": "{name} ödeme isteğini ödedi: {whatFor} · {n} Fasulye ({rate} pazar ücretinden sonra {net}).",
+    "other": "{name} ödeme isteğini ödedi: {whatFor} · {n} Fasulye ({rate} pazar ücretinden sonra {net})."
+  },
   "You've sent {n} bill today. More from {time}.|You've sent {n} bills today. More from {time}.": {
     "one": "Bugün {n} ödeme isteği gönderdin. {time} saatinden sonra daha fazla gönderebilirsin.",
     "other": "Bugün {n} ödeme isteği gönderdin. {time} saatinden sonra daha fazla gönderebilirsin."
@@ -3993,9 +3999,13 @@
     "one": "🤝 {n} fasulye güvencede",
     "other": "🤝 {n} fasulye güvencede"
   },
-  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+  "{n} Bean is held in trust, for {units}.|{n} Beans are held in trust, for {units}.": {
     "one": "{units} karşılığında {n} fasulye güvencede tutuluyor.",
     "other": "{units} karşılığında {n} fasulye güvencede tutuluyor."
+  },
+  "{n} Bean is held in trust, for {units} of work.|{n} Beans are held in trust, for {units} of work.": {
+    "one": "{n} fasulye, {units} iş karşılığında güvencede tutuluyor.",
+    "other": "{n} fasulye, {units} iş karşılığında güvencede tutuluyor."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} fasulye güvencede tutuluyor.",

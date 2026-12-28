@@ -173,7 +173,7 @@
   "An example invitation.": "Пример приглашения.",
   "Help earns Beans, getting help spends them, so help can go round, not just back.": "Помощь приносит бобы, а получение помощи тратит их — так поддержка циркулирует по кругу, а не только возвращается обратно.",
   "A deal holds the Beans until the job is done. Neither side has to go first.": "Сделка удерживает бобы до выполнения работы. Никому не нужно рисковать первому.",
-  "Neighbours pool Beans for shared enterprises, and vote on what the pool funds.": "Соседи объединяют бобы для совместных предприятий и голосуют за то, что финансирует фонд.",
+  "Neighbours pool Beans for shared enterprises, and vote on what the pool pays for.": "Соседи объединяют бобы для совместных предприятий и голосуют за то, что оплачивает фонд.",
   "Members decide together, and a Decision that passes carries itself out.": "Участники решают вместе, а принятое решение исполняется автоматически.",
   "A member vouches for each newcomer, so neighbours know who's who.": "Участник ручается за каждого новичка, поэтому соседи знают, кто есть кто.",
   "🏘️ An example · Why? ›": "🏘️ Пример · Почему? ›",
@@ -412,11 +412,11 @@
   "Member\u0004group role": "Участник",
   "Observer\u0004group role": "Наблюдатель",
   "Make one of the observers a member first, then hand the lead to them.": "Сначала сделайте одного из наблюдателей участником, а затем передайте ему руководство.",
-  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
-    "one": "{name} получает {n} боб. Торговая комиссия 1.5% ({fee} бобов) перечисляется в Общие проекты.",
-    "few": "{name} получает {n} боба. Торговая комиссия 1.5% ({fee} бобов) перечисляется в Общие проекты.",
-    "many": "{name} получает {n} бобов. Торговая комиссия 1.5% ({fee} бобов) перечисляется в Общие проекты.",
-    "other": "{name} получает {n} боба. Торговая комиссия 1.5% ({fee} бобов) перечисляется в Общие проекты."
+  "{name} receives {n} Bean. The {rate} market fee ({fee}) goes to the Commons.|{name} receives {n} Beans. The {rate} market fee ({fee}) goes to the Commons.": {
+    "one": "{name} получает {n} боб. Плата за рынок {rate} ({fee}) перечисляется в Общие проекты.",
+    "few": "{name} получает {n} боба. Плата за рынок {rate} ({fee}) перечисляется в Общие проекты.",
+    "many": "{name} получает {n} бобов. Плата за рынок {rate} ({fee}) перечисляется в Общие проекты.",
+    "other": "{name} получает {n} боба. Плата за рынок {rate} ({fee}) перечисляется в Общие проекты."
   },
   "Enter an amount in Beans, like 40 or 12.50.": "Введите сумму в бобах, например 40 или 12.50.",
   "The amount must be more than 0 Beans.": "Сумма должна быть больше 0 бобов.",
@@ -2466,7 +2466,7 @@
   "Clear this notice": "Убрать это уведомление",
   "Founding member": "Участник-основатель",
   "Here since the community began": "В сообществе с момента основания",
-  "{tier} tier · tap to reach out": "Уровень «{tier}» · нажмите, чтобы связаться",
+  "{tier} level · tap to reach out": "Уровень «{tier}» · нажмите, чтобы связаться",
   "🌱 Invited by {name}": "🌱 Приглашение от {name}",
   "{list}, {item}": "{list}, {item}",
   "Pending ({count})": "Ожидают ({count})",
@@ -3357,7 +3357,12 @@
   "How many Beans?": "Сколько бобов?",
   "About (optional)": "По поводу (необязательно)",
   "{name} chooses whether to pay. Nothing is taken by itself.": "{name} решает, оплачивать ли счёт. Ничего не списывается само по себе.",
-  "You receive {net} of {n} Beans: 1.5% goes to the community.": "Вы получите {net} из {n} бобов: 1.5% идёт сообществу.",
+  "You receive {net} of {n} Bean: {rate} goes to the Commons.|You receive {net} of {n} Beans: {rate} goes to the Commons.": {
+    "one": "Вы получите {net} из {n} боба: {rate} идёт в Общие проекты.",
+    "few": "Вы получите {net} из {n} бобов: {rate} идёт в Общие проекты.",
+    "many": "Вы получите {net} из {n} бобов: {rate} идёт в Общие проекты.",
+    "other": "Вы получите {net} из {n} боба: {rate} идёт в Общие проекты."
+  },
   "Send bill": "Отправить счёт",
   "{name} · {whatFor} · {n} Beans · sent {date} · not paid": "{name} · {whatFor} · {n} бобов · отправлен {date} · не оплачен",
   "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received": "{name} · {whatFor} · {n} бобов · оплачен {date} · получено {net} бобов",
@@ -3385,7 +3390,12 @@
   "Bill from {name}: {whatFor} · {n} Beans": "Счёт от {name}: {whatFor} · {n} бобов",
   "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans": "Счёт от {name}, с кем у вас ещё не было сделок: {whatFor} · {n} бобов",
   "Bill · {whatFor}": "Счёт · {whatFor}",
-  "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).": "Ваш счёт оплачен участником {name}: {whatFor} · {n} бобов ({net} после 1.5% в сообщество).",
+  "{name} paid your bill: {whatFor} · {n} Bean ({net} after the {rate} market fee).|{name} paid your bill: {whatFor} · {n} Beans ({net} after the {rate} market fee).": {
+    "one": "Ваш счёт оплачен участником {name}: {whatFor} · {n} боб ({net} с учётом: плата за рынок {rate}).",
+    "few": "Ваш счёт оплачен участником {name}: {whatFor} · {n} боба ({net} с учётом: плата за рынок {rate}).",
+    "many": "Ваш счёт оплачен участником {name}: {whatFor} · {n} бобов ({net} с учётом: плата за рынок {rate}).",
+    "other": "Ваш счёт оплачен участником {name}: {whatFor} · {n} боба ({net} с учётом: плата за рынок {rate})."
+  },
   "You've sent {n} bill today. More from {time}.|You've sent {n} bills today. More from {time}.": {
     "one": "Сегодня вы отправили {n} счёт. Следующие — с {time}.",
     "few": "Сегодня вы отправили {n} счёта. Следующие — с {time}.",
@@ -4363,11 +4373,17 @@
     "many": "🤝 {n} бобов на удержании",
     "other": "🤝 {n} боба на удержании"
   },
-  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+  "{n} Bean is held in trust, for {units}.|{n} Beans are held in trust, for {units}.": {
     "one": "{n} боб на удержании как плата за {units}.",
     "few": "{n} боба на удержании как плата за {units}.",
     "many": "{n} бобов на удержании как плата за {units}.",
     "other": "{n} боба на удержании как плата за {units}."
+  },
+  "{n} Bean is held in trust, for {units} of work.|{n} Beans are held in trust, for {units} of work.": {
+    "one": "{n} боб на удержании как плата за {units} работы.",
+    "few": "{n} боба на удержании как плата за {units} работы.",
+    "many": "{n} бобов на удержании как плата за {units} работы.",
+    "other": "{n} боба на удержании как плата за {units} работы."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} боб на удержании.",

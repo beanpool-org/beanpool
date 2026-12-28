@@ -147,7 +147,7 @@
   "An example invitation.": "Mfano wa mwaliko.",
   "Help earns Beans, getting help spends them, so help can go round, not just back.": "Kutoa msaada huchuma maharagwe, kupokea msaada huyatumia, ili msaada uweze kuzunguka kwa wote na si kurudi tu pale pale.",
   "A deal holds the Beans until the job is done. Neither side has to go first.": "Makubaliano hushikilia maharagwe hadi kazi ikamilike. Hakuna upande unaolazimika kuanza kwa hatari.",
-  "Neighbours pool Beans for shared enterprises, and vote on what the pool funds.": "Majirani huchangia maharagwe kwa ajili ya miradi ya pamoja, na hupiga kura juu ya kile kinachofadhiliwa.",
+  "Neighbours pool Beans for shared enterprises, and vote on what the pool pays for.": "Majirani huchangia maharagwe kwa ajili ya miradi ya pamoja, na hupiga kura juu ya kile kinacholipiwa.",
   "Members decide together, and a Decision that passes carries itself out.": "Wanachama huamua pamoja, na Uamuzi unaopitishwa hutekelezwa wenyewe.",
   "A member vouches for each newcomer, so neighbours know who's who.": "Mwanachama humdhamini kila mgeni, hivyo majirani wanajua nani ni nani.",
   "🏘️ An example · Why? ›": "🏘️ Mfano · Kwa nini? ›",
@@ -364,9 +364,9 @@
   "Member\u0004group role": "Mwanachama",
   "Observer\u0004group role": "Mtazamaji",
   "Make one of the observers a member first, then hand the lead to them.": "Mteue mmoja wa watazamaji kuwa mwanachama kwanza, kisha umpe uongozi.",
-  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
-    "one": "{name} anapokea maharagwe {n}. Ada ya biashara ya 1.5% (maharagwe {fee}) huenda kwenye Mali za Pamoja.",
-    "other": "{name} anapokea maharagwe {n}. Ada ya biashara ya 1.5% (maharagwe {fee}) huenda kwenye Mali za Pamoja."
+  "{name} receives {n} Bean. The {rate} market fee ({fee}) goes to the Commons.|{name} receives {n} Beans. The {rate} market fee ({fee}) goes to the Commons.": {
+    "one": "{name} anapokea maharagwe {n}. Ada ya soko ya {rate} ({fee}) huenda kwenye Mali za Pamoja.",
+    "other": "{name} anapokea maharagwe {n}. Ada ya soko ya {rate} ({fee}) huenda kwenye Mali za Pamoja."
   },
   "Enter an amount in Beans, like 40 or 12.50.": "Weka kiasi katika Maharagwe, kama 40 au 12.50.",
   "The amount must be more than 0 Beans.": "Kiasi lazima kiwe zaidi ya Maharagwe 0.",
@@ -2310,7 +2310,7 @@
   "Clear this notice": "Futa arifa hii",
   "Founding member": "Mwanachama mwanzilishi",
   "Here since the community began": "Yuko hapa tangu jumuiya ianze",
-  "{tier} tier · tap to reach out": "Kiwango cha {tier} · gusa ili kuwasiliana",
+  "{tier} level · tap to reach out": "Ngazi ya {tier} · gusa ili kuwasiliana",
   "🌱 Invited by {name}": "🌱 Amealikwa na {name}",
   "{list}, {item}": "{list}, {item}",
   "Pending ({count})": "Yanayosubiri ({count})",
@@ -3073,7 +3073,10 @@
   "How many Beans?": "Maharagwe mangapi?",
   "About (optional)": "Kuhusu (hiari)",
   "{name} chooses whether to pay. Nothing is taken by itself.": "{name} anachagua kama kulipa. Hakuna kinachochukuliwa chenyewe.",
-  "You receive {net} of {n} Beans: 1.5% goes to the community.": "Unapokea {net} kati ya maharagwe {n}: 1.5% huenda kwa jumuiya.",
+  "You receive {net} of {n} Bean: {rate} goes to the Commons.|You receive {net} of {n} Beans: {rate} goes to the Commons.": {
+    "one": "Unapokea {net} kati ya maharagwe {n}: {rate} huenda kwenye Mali za Pamoja.",
+    "other": "Unapokea {net} kati ya maharagwe {n}: {rate} huenda kwenye Mali za Pamoja."
+  },
   "Send bill": "Tuma bili",
   "{name} · {whatFor} · {n} Beans · sent {date} · not paid": "{name} · {whatFor} · maharagwe {n} · imetumwa {date} · haijalipwa",
   "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received": "{name} · {whatFor} · maharagwe {n} · imelipwa {date} · maharagwe {net} yamepokewa",
@@ -3101,7 +3104,10 @@
   "Bill from {name}: {whatFor} · {n} Beans": "Bili kutoka kwa {name}: {whatFor} · maharagwe {n}",
   "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans": "Bili kutoka kwa {name}, ambaye hujawahi kufanya naye makubaliano: {whatFor} · maharagwe {n}",
   "Bill · {whatFor}": "Bili · {whatFor}",
-  "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).": "{name} amelipa bili yako: {whatFor} · maharagwe {n} ({net} baada ya 1.5% ya jumuiya).",
+  "{name} paid your bill: {whatFor} · {n} Bean ({net} after the {rate} market fee).|{name} paid your bill: {whatFor} · {n} Beans ({net} after the {rate} market fee).": {
+    "one": "{name} amelipa bili yako: {whatFor} · maharagwe {n} ({net} baada ya ada ya soko ya {rate}).",
+    "other": "{name} amelipa bili yako: {whatFor} · maharagwe {n} ({net} baada ya ada ya soko ya {rate})."
+  },
   "You've sent {n} bill today. More from {time}.|You've sent {n} bills today. More from {time}.": {
     "one": "Umetuma bili {n} leo. Zingine kuanzia {time}.",
     "other": "Umetuma bili {n} leo. Zingine kuanzia {time}."
@@ -3993,9 +3999,13 @@
     "one": "🤝 Maharagwe {n} yameshikiliwa kwa amana",
     "other": "🤝 Maharagwe {n} yameshikiliwa kwa amana"
   },
-  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+  "{n} Bean is held in trust, for {units}.|{n} Beans are held in trust, for {units}.": {
     "one": "Maharagwe {n} yameshikiliwa kwa amana kama malipo ya {units}.",
     "other": "Maharagwe {n} yameshikiliwa kwa amana kama malipo ya {units}."
+  },
+  "{n} Bean is held in trust, for {units} of work.|{n} Beans are held in trust, for {units} of work.": {
+    "one": "Maharagwe {n} yameshikiliwa kwa amana kama malipo ya kazi ya {units}.",
+    "other": "Maharagwe {n} yameshikiliwa kwa amana kama malipo ya kazi ya {units}."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "Maharagwe {n} yameshikiliwa kwa amana.",

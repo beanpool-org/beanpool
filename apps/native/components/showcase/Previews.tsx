@@ -47,7 +47,7 @@ export function CommonsPreview() {
             <ExampleHeader text="Example Valley" />
             <View style={s.card}>
                 <View style={s.row}>
-                    <Text style={s.label}>{t('Commons pool')}</Text>
+                    <Text style={s.label}>{t('The Commons')}</Text>
                     <Pressable onPress={() => setInfo(true)} accessibilityRole="button" accessibilityLabel={t('About the Commons')} hitSlop={12} style={s.infoBtn}>
                         <Text style={s.infoText}>ⓘ</Text>
                     </Pressable>

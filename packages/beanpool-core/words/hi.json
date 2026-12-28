@@ -147,7 +147,7 @@
   "An example invitation.": "एक उदाहरण आमंत्रण।",
   "Help earns Beans, getting help spends them, so help can go round, not just back.": "मदद करने से फलियाँ मिलती हैं, मदद लेने पर वे खर्च होती हैं, ताकि मदद चारों ओर घूम सके, सिर्फ वापस न लौटे।",
   "A deal holds the Beans until the job is done. Neither side has to go first.": "एक सौदा काम पूरा होने तक फलियों को रोककर रखता है। किसी भी पक्ष को पहले जोखिम नहीं लेना पड़ता।",
-  "Neighbours pool Beans for shared enterprises, and vote on what the pool funds.": "पड़ोसी साझा उपक्रमों के लिए फलियाँ जमा करते हैं, और वोट करते हैं कि पूल से क्या वित्तपोषित हो।",
+  "Neighbours pool Beans for shared enterprises, and vote on what the pool pays for.": "पड़ोसी साझा उपक्रमों के लिए फलियाँ जमा करते हैं, और वोट करते हैं कि पूल से किस चीज़ का भुगतान हो।",
   "Members decide together, and a Decision that passes carries itself out.": "सदस्य मिलकर निर्णय लेते हैं, और पारित निर्णय स्वतः लागू होता है।",
   "A member vouches for each newcomer, so neighbours know who's who.": "एक सदस्य प्रत्येक नवागंतुक की गारंटी देता है, ताकि पड़ोसी जान सकें कि कौन कौन है।",
   "🏘️ An example · Why? ›": "🏘️ एक उदाहरण · क्यों? ›",
@@ -364,9 +364,9 @@
   "Member\u0004group role": "सदस्य",
   "Observer\u0004group role": "पर्यवेक्षक",
   "Make one of the observers a member first, then hand the lead to them.": "पहले किसी एक पर्यवेक्षक को सदस्य बनाएं, फिर उन्हें नेतृत्व सौंपें।",
-  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
-    "one": "{name} को {n} फली मिलती है। 1.5% व्यापार शुल्क ({fee} फलियाँ) साझा संसाधन में जाता है।",
-    "other": "{name} को {n} फलियाँ मिलती हैं। 1.5% व्यापार शुल्क ({fee} फलियाँ) साझा संसाधन में जाता है।"
+  "{name} receives {n} Bean. The {rate} market fee ({fee}) goes to the Commons.|{name} receives {n} Beans. The {rate} market fee ({fee}) goes to the Commons.": {
+    "one": "{name} को {n} फली मिलती है। {rate} बाज़ार शुल्क ({fee}) साझा संसाधन में जाता है।",
+    "other": "{name} को {n} फलियाँ मिलती हैं। {rate} बाज़ार शुल्क ({fee}) साझा संसाधन में जाता है।"
   },
   "Enter an amount in Beans, like 40 or 12.50.": "फलियों में राशि दर्ज करें, जैसे 40 या 12.50।",
   "The amount must be more than 0 Beans.": "राशि 0 फलियों से अधिक होनी चाहिए।",
@@ -2310,7 +2310,7 @@
   "Clear this notice": "यह सूचना साफ़ करें",
   "Founding member": "संस्थापक सदस्य",
   "Here since the community began": "समुदाय की शुरुआत से यहीं हैं",
-  "{tier} tier · tap to reach out": "{tier} स्तर · संपर्क करने के लिए टैप करें",
+  "{tier} level · tap to reach out": "{tier} स्तर · संपर्क करने के लिए टैप करें",
   "🌱 Invited by {name}": "🌱 {name} द्वारा आमंत्रित",
   "{list}, {item}": "{list}, {item}",
   "Pending ({count})": "लंबित ({count})",
@@ -3073,7 +3073,10 @@
   "How many Beans?": "कितनी फलियाँ?",
   "About (optional)": "किस बारे में (वैकल्पिक)",
   "{name} chooses whether to pay. Nothing is taken by itself.": "{name} चुनेंगे कि भुगतान करना है या नहीं। अपने आप कुछ भी नहीं काटा जाता।",
-  "You receive {net} of {n} Beans: 1.5% goes to the community.": "आपको {n} फलियों में से {net} मिलती हैं: 1.5% समुदाय को जाता है।",
+  "You receive {net} of {n} Bean: {rate} goes to the Commons.|You receive {net} of {n} Beans: {rate} goes to the Commons.": {
+    "one": "आपको {n} फली में से {net} मिलती हैं: {rate} साझा कोष को जाता है।",
+    "other": "आपको {n} फलियों में से {net} मिलती हैं: {rate} साझा कोष को जाता है।"
+  },
   "Send bill": "बिल भेजें",
   "{name} · {whatFor} · {n} Beans · sent {date} · not paid": "{name} · {whatFor} · {n} फलियाँ · {date} को भेजा गया · भुगतान नहीं हुआ",
   "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received": "{name} · {whatFor} · {n} फलियाँ · {date} को भुगतान हुआ · {net} फलियाँ मिलीं",
@@ -3101,7 +3104,10 @@
   "Bill from {name}: {whatFor} · {n} Beans": "{name} से बिल: {whatFor} · {n} फलियाँ",
   "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans": "{name} से बिल, जिनसे आपने पहले सौदा नहीं किया है: {whatFor} · {n} फलियाँ",
   "Bill · {whatFor}": "बिल · {whatFor}",
-  "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).": "{name} ने आपका बिल चुकाया: {whatFor} · {n} फलियाँ (समुदाय के 1.5% के बाद {net})।",
+  "{name} paid your bill: {whatFor} · {n} Bean ({net} after the {rate} market fee).|{name} paid your bill: {whatFor} · {n} Beans ({net} after the {rate} market fee).": {
+    "one": "{name} ने आपका बिल चुकाया: {whatFor} · {n} फली ({rate} बाज़ार शुल्क के बाद {net})।",
+    "other": "{name} ने आपका बिल चुकाया: {whatFor} · {n} फलियाँ ({rate} बाज़ार शुल्क के बाद {net})।"
+  },
   "You've sent {n} bill today. More from {time}.|You've sent {n} bills today. More from {time}.": {
     "one": "आप आज {n} बिल भेज चुके हैं। {time} से और भेज सकेंगे।",
     "other": "आप आज {n} बिल भेज चुके हैं। {time} से और भेज सकेंगे।"
@@ -3993,9 +3999,13 @@
     "one": "🤝 {n} फली ट्रस्ट में",
     "other": "🤝 {n} फलियाँ ट्रस्ट में"
   },
-  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+  "{n} Bean is held in trust, for {units}.|{n} Beans are held in trust, for {units}.": {
     "one": "{units} के बदले {n} फली ट्रस्ट में रखी है।",
     "other": "{units} के बदले {n} फलियाँ ट्रस्ट में रखी हैं।"
+  },
+  "{n} Bean is held in trust, for {units} of work.|{n} Beans are held in trust, for {units} of work.": {
+    "one": "{units} के काम के बदले {n} फली ट्रस्ट में रखी है।",
+    "other": "{units} के काम के बदले {n} फलियाँ ट्रस्ट में रखी हैं।"
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} फली ट्रस्ट में रखी है।",

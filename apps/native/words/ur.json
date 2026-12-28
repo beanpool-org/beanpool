@@ -821,7 +821,7 @@
   "Browse files": "فائلیں تلاش کریں",
   "Offer": "پیشکش",
   "Need": "ضرورت",
-  "💸 {cash} for fuel or materials, at cost. Time and tools are beans. Agree the details in chat — the app never handles the money.": "💸 ایندھن یا سامان کے لیے {cash} اصل لاگت پر۔ وقت اور اوزار پھلیوں میں ہیں۔ تفصیلات پر چیٹ میں اتفاق کریں — ایپ کبھی نقدی کو نہیں چھوتی۔",
+  "💸 {cash} for fuel or materials, at cost. Time and tools are Beans. Agree the details in chat — the app never handles the money.": "💸 ایندھن یا سامان کے لیے {cash} اصل لاگت پر۔ وقت اور اوزار پھلیوں میں ہیں۔ تفصیلات پر چیٹ میں اتفاق کریں — ایپ کبھی نقدی کو نہیں چھوتی۔",
   "Cash also needed": "نقد رقم بھی درکار ہے",
   "Cash offered too": "نقد رقم بھی دی جائے گی",
   "Only {group} can see this": "صرف {group} یہ دیکھ سکتا ہے",
@@ -853,7 +853,7 @@
   "Already Updated": "پہلے سے اپ ڈیٹ شدہ",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "یہ سودا کسی دوسری ڈیوائس پر پہلے ہی منسوخ یا مکمل ہو چکا ہے۔ آپ کی فیڈ خود بخود تازہ ہو جائے گی۔",
   "✅ Deal Completed": "✅ سودا مکمل ہوا",
-  "This deal has concluded successfully and credits have been processed on the Ledger.": "یہ سودا کامیابی سے مکمل ہو گیا ہے اور لیجر پر کریڈٹس کی کارروائی مکمل ہو چکی ہے۔",
+  "This deal has concluded successfully and the Beans have been processed on the Ledger.": "یہ سودا کامیابی سے مکمل ہو گیا ہے اور لیجر پر پھلیوں کی کارروائی مکمل ہو چکی ہے۔",
   "✏️ Edit Post": "✏️ پوسٹ میں ترمیم کریں",
   "Title": "عنوان",
   "Description": "تفصیل",
@@ -1374,7 +1374,7 @@
   "Failed to create group": "گروپ بنانے میں ناکامی ہوئی",
   "Create a Group": "ایک گروپ بنائیں",
   "Close create group modal": "گروپ بنانے کی ونڈو بند کریں",
-  "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust or voting standing.": "گروپ سب کے بجائے مخصوص لوگوں سے بات کرنے کی جگہ ہے۔ اس میں پھلیاں نہیں ہوتیں اور یہ اعتماد یا ووٹنگ کی حیثیت فراہم نہیں کرتا۔",
+  "A group is a place to talk to some people rather than everyone. It does not hold Beans and gives you no extra trust or votes.": "گروپ سب کے بجائے مخصوص لوگوں سے بات کرنے کی جگہ ہے۔ اس میں پھلیاں نہیں ہوتیں اور یہ اعتماد یا ووٹنگ کی حیثیت فراہم نہیں کرتا۔",
   "Group Name *": "گروپ کا نام *",
   "e.g. Riverside Garden Crew, Solar Guild": "مثلاً Riverside Garden Crew, Solar Guild",
   "Purpose / Description": "مقصد / تفصیل",
@@ -2118,8 +2118,6 @@
   },
   "Join policy: {policy}": "شمولیت کی پالیسی: {policy}",
   "View Details →": "تفصیلات دیکھیں →",
-  "About the Commons Pool": "کامنز پول کے بارے میں",
-  "Commons Pool": "کامنز پول",
   "Voice credits": "وائس کریڈٹس",
   "For money votes · opens after your first completed trade": "مالی ووٹوں کے لیے · آپ کے پہلے مکمل تبادلے کے بعد کھلتا ہے",
   "For money votes · from completed trades · N votes cost N×N": "مالی ووٹوں کے لیے · مکمل شدہ تبادلوں سے · N ووٹوں کی قیمت N×N ہے",
@@ -2195,7 +2193,7 @@
   "HOW TO USE THE APP": "ایپ کا استعمال کیسے کریں",
   "THE BEANPOOL PROJECT": "BEANPOOL پروجیکٹ",
   "The public website, to share with friends": "عوامی ویب سائٹ، دوستوں کے ساتھ شیئر کرنے کے لیے",
-  "BeanPool: trade with your neighbours using beans. {url}": "BeanPool: پھلیاں استعمال کر کے اپنے پڑوسیوں کے ساتھ تبادلہ کریں۔ {url}",
+  "BeanPool: trade with your neighbours using Beans. {url}": "BeanPool: پھلیاں استعمال کر کے اپنے پڑوسیوں کے ساتھ تبادلہ کریں۔ {url}",
   "Share beanpool.org": "beanpool.org شیئر کریں",
   "BeanPool v{version} ({build})": "BeanPool ورژن {version} ({build})",
   "Guide version {version} · built into the app": "گائیڈ ورژن {version} · ایپ میں پہلے سے موجود",
@@ -2381,27 +2379,27 @@
   "Show more avatars": "مزید اوتار دکھائیں",
   "Use Selected Avatar": "منتخب اوتار استعمال کریں",
   "My Trade": "میرا تبادلہ",
-  "Credits transacted through community exchange": "کمیونٹی تبادلے کے ذریعے لین دین کیے گئے کریڈٹس",
-  "Transaction Fee": "ٹرانزیکشن فیس",
-  "Flat 1.5% fee on completed marketplace trades (direct member transfers are free)": "مارکیٹ کے مکمل تبادلوں پر یکساں 1.5% فیس (ارکان کے درمیان براہ راست منتقلی مفت ہے)",
+  "Beans transacted through community exchange": "کمیونٹی تبادلے کے ذریعے لین دین کی گئی پھلیاں",
+  "Market fee": "مارکیٹ فیس",
+  "Flat {rate} market fee on completed marketplace trades (direct member transfers are free)": "مارکیٹ کے مکمل تبادلوں پر یکساں {rate} مارکیٹ فیس (ارکان کے درمیان براہ راست منتقلی مفت ہے)",
   "Circulation Fee": "گردشی فیس",
   "Progressive monthly contribution from positive balances": "مثبت بیلنس سے ماہانہ بتدریج حصہ داری",
   "Community fund growing from all community and circulation fee contributions": "تمام کمیونٹی اور گردشی فیس کے تعاون سے بڑھنے والا کمیونٹی فنڈ",
   "Decisions & Polls": "فیصلے اور پولز",
   "Binding Decisions and feed Polls (1m1v for roles/polls; QV for pool grants)": "لازمی فیصلے اور فیڈ پولز (عہدوں/پولز کے لیے ایک رکن ایک ووٹ؛ پول گرانٹس کے لیے QV)",
   "Enterprises & Grants": "انٹرپرائزز اور گرانٹس",
-  "Passed initiatives funded automatically from the Commons Pool": "منظور شدہ اقدامات جنہیں کامنز پول سے خود بخود فنڈ ملتا ہے",
+  "Passed initiatives funded automatically from the Commons": "منظور شدہ اقدامات جنہیں کامنز سے خود بخود فنڈ ملتا ہے",
   "How It Works": "یہ کیسے کام کرتا ہے",
   "The Community Commons is a self-sustaining fund that redistributes value back to the community through democratically-voted projects.": "کمیونٹی کامنز ایک خود کفیل فنڈ ہے جو جمہوری طور پر منظور شدہ پروجیکٹس کے ذریعے کمیونٹی کو فائدہ واپس پہنچاتا ہے۔",
   "CURRENT COMMONS BALANCE": "موجودہ کامنز بیلنس",
   "SOLVENCY & ACCOUNT PRUNING": "استحکام اور غیر فعال اکاؤنٹس کی صفائی",
   "As a zero-sum mutual credit network, pruning inactive accounts requires balancing the ledger:": "زیرو سم باہمی کریڈٹ نیٹ ورک کے طور پر، غیر فعال اکاؤنٹس کو ہٹانے کے لیے کھاتے میں توازن برقرار رکھنا ضروری ہے:",
-  "{label} If an inactive account is pruned with a negative balance, the Commons Pool pays off their outstanding debt to maintain zero-sum equilibrium.": "{label} اگر کسی غیر فعال اکاؤنٹ کو منفی بیلنس کے ساتھ ہٹایا جائے، تو کھاتے کا توازن برقرار رکھنے کے لیے کامنز پول ان کا بقایا قرض ادا کرتا ہے۔",
+  "{label} If an inactive account is pruned with a negative balance, the Commons pays off their outstanding debt to maintain zero-sum equilibrium.": "{label} اگر کسی غیر فعال اکاؤنٹ کو منفی بیلنس کے ساتھ ہٹایا جائے، تو کھاتے کا توازن برقرار رکھنے کے لیے کامنز ان کا بقایا قرض ادا کرتا ہے۔",
   "Bad Debt Payouts:": "ڈوبے ہوئے قرض کی ادائیگیاں:",
-  "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons Pool to recycle the dormant value.": "{label} اگر کسی غیر فعال اکاؤنٹ کو مثبت بیلنس کے ساتھ ہٹایا جائے، تو کمیونٹی اضافی رقم واپس لے کر کامنز پول میں منتقل کر دیتی ہے تاکہ غیر استعمال شدہ رقم کو گردش میں لایا جا سکے۔",
+  "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons to recycle the dormant value.": "{label} اگر کسی غیر فعال اکاؤنٹ کو مثبت بیلنس کے ساتھ ہٹایا جائے، تو کمیونٹی اضافی رقم واپس لے کر کامنز میں منتقل کر دیتی ہے تاکہ غیر استعمال شدہ رقم کو گردش میں لایا جا سکے۔",
   "Surplus Reclaims:": "اضافی رقم کی واپسی:",
   "Circulation Fees": "گردشی فیس",
-  "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each tier is charged at that tier's rate.": "گردشی فیس مثبت بیلنس سے ایک {contribution} ہے۔ بتدریج ٹیکس سلیب کی طرح، آپ کے بیلنس کا صرف وہی حصہ چارج کیا جاتا ہے جو متعلقہ درجے کی شرح میں آتا ہے۔",
+  "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each bracket is charged at that bracket's rate.": "گردشی فیس مثبت بیلنس سے ایک {contribution} ہے۔ بتدریج ٹیکس سلیب کی طرح، آپ کے بیلنس کا صرف وہی حصہ چارج کیا جاتا ہے جو متعلقہ سلیب کی شرح میں آتا ہے۔",
   "progressive monthly contribution": "ماہانہ بتدریج حصہ داری",
   "{rate}%": "{rate}%",
   "EXAMPLE": "مثال",
@@ -2416,18 +2414,14 @@
     "one": "{n} ووٹ",
     "other": "{n} ووٹ"
   },
-  "{n} credit|{n} credits": {
-    "one": "{n} کریڈٹ",
-    "other": "{n} کریڈٹس"
-  },
-  "HOW CREDITS ARE EARNED": "کریڈٹس کیسے حاصل ہوتے ہیں",
-  "Voice credits come from your {trades} — the beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.": "وائس کریڈٹس آپ کے {trades} سے حاصل ہوتے ہیں — یعنی وہ پھلیاں جو آپ نے دوسرے ارکان کے ساتھ تبادلے میں استعمال کیں، ہر پارٹنر کے لیے ایک حد تک۔ کمیونٹی فنڈ کے ہر فیصلے پر آپ کو دوبارہ پوری رقم ملتی ہے؛ یہ کبھی ختم نہیں ہوتے۔ کمیونٹی فنڈ پر ووٹنگ آپ کے پہلے مکمل تبادلے کے بعد کھلتی ہے۔",
+  "HOW VOICE CREDITS ARE EARNED": "وائس کریڈٹس کیسے حاصل ہوتے ہیں",
+  "Voice credits come from your {trades} — the Beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.": "وائس کریڈٹس آپ کے {trades} سے حاصل ہوتے ہیں — یعنی وہ پھلیاں جو آپ نے دوسرے ارکان کے ساتھ تبادلے میں استعمال کیں، ہر پارٹنر کے لیے ایک حد تک۔ کمیونٹی فنڈ کے ہر فیصلے پر آپ کو دوبارہ پوری رقم ملتی ہے؛ یہ کبھی ختم نہیں ہوتے۔ کمیونٹی فنڈ پر ووٹنگ آپ کے پہلے مکمل تبادلے کے بعد کھلتی ہے۔",
   "completed trades": "مکمل شدہ تبادلے",
   "PROCESS": "طریقہ کار",
   "2. Voting opens at once and runs for 7 days; members who joined before it opened can vote": "2. ووٹنگ فوراً کھلتی ہے اور 7 دن تک جاری رہتی ہے؛ کھلنے سے پہلے شامل ہونے والے ارکان ووٹ دے سکتے ہیں",
   "3. Ballots are secret — everyone sees the totals and their own vote": "3. بیلٹ خفیہ ہوتے ہیں — ہر کوئی صرف مجموعی نتائج اور اپنا ووٹ دیکھتا ہے",
   "4. Votes on community money cost voice credits; other Decisions are one member, one vote": "4. کمیونٹی فنڈ کے ووٹوں پر وائس کریڈٹس خرچ ہوتے ہیں؛ دیگر فیصلوں میں ایک رکن، ایک ووٹ ہوتا ہے",
-  "5. At close, passed Decisions execute automatically — the node transfers approved funds to the enterprise account.": "5. اختتام پر، منظور شدہ فیصلے خود بخود نافذ ہو جاتے ہیں — سرور منظور شدہ رقم انٹرپرائز اکاؤنٹ میں منتقل کر دیتا ہے۔",
+  "5. At close, passed Decisions execute automatically — your community's server transfers the approved Beans to the enterprise account.": "5. اختتام پر، منظور شدہ فیصلے خود بخود نافذ ہو جاتے ہیں — سرور منظور شدہ پھلیاں انٹرپرائز اکاؤنٹ میں منتقل کر دیتا ہے۔",
   "Community Commons": "کمیونٹی کامنز",
   "Suspend Member": "رکن کو معطل کریں",
   "Unsuspend Member": "رکن کی معطلی ختم کریں",
@@ -2447,7 +2441,7 @@
   "PASSED": "منظور شدہ",
   "FAILED": "ناکام",
   "UNRESOLVED": "غیر حل شدہ",
-  "PASSED QUEUED FOR FUNDS": "منظور شدہ فنڈز کی قطار میں",
+  "PASSED, WAITING FOR BEANS": "منظور شدہ، پھلیوں کا منتظر",
   "EXECUTION PENDING GRACE": "نفاذ مہلت کے انتظار میں",
   "EXECUTION BLOCKED": "نفاذ روکا گیا",
   "EXECUTION VOID": "نفاذ کالعدم",
@@ -2481,15 +2475,15 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ آپ کا ایک فیصلہ پہلے سے کھلا ہے۔ دوسرا شروع کرنے سے پہلے اس کے مکمل ہونے کا انتظار کریں۔",
   "No open decisions right now": "ابھی کوئی کھلا فیصلہ نہیں ہے",
   "Community decisions appear here when members propose binding actions.": "کمیونٹی کے فیصلے یہاں اس وقت ظاہر ہوتے ہیں جب ارکان لازمی اقدامات تجویز کرتے ہیں۔",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
-    "one": "بیلنس نجی ہیں: صرف اس پر ووٹ دینے کے مجاز ارکان ہی {name} کا بیلنس اور قرض دیکھ سکتے ہیں۔ کامنز پول میں {n} پھلی ہے۔",
-    "other": "بیلنس نجی ہیں: صرف اس پر ووٹ دینے کے مجاز ارکان ہی {name} کا بیلنس اور قرض دیکھ سکتے ہیں۔ کامنز پول میں {n} پھلیاں ہیں۔"
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Beans.": {
+    "one": "بیلنس نجی ہیں: صرف اس پر ووٹ دینے کے مجاز ارکان ہی {name} کا بیلنس اور قرض دیکھ سکتے ہیں۔ کامنز میں {n} پھلی ہے۔",
+    "other": "بیلنس نجی ہیں: صرف اس پر ووٹ دینے کے مجاز ارکان ہی {name} کا بیلنس اور قرض دیکھ سکتے ہیں۔ کامنز میں {n} پھلیاں ہیں۔"
   },
-  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
-    "one": "{name} کا بیلنس −{n} پھلی ہے۔ انہیں ہٹانے پر یہ {n} کامنز پول سے کاٹی جائے گی، جس میں اس وقت {pool} ہے۔",
-    "other": "{name} کا بیلنس −{n} پھلیاں ہے۔ انہیں ہٹانے پر یہ {n} کامنز پول سے کاٹی جائیں گی، جس میں اس وقت {pool} ہے۔"
+  "{name}'s balance is −{n} Bean. Removing them charges that {n} to the Commons, which currently holds {pool}.|{name}'s balance is −{n} Beans. Removing them charges that {n} to the Commons, which currently holds {pool}.": {
+    "one": "{name} کا بیلنس −{n} پھلی ہے۔ انہیں ہٹانے پر یہ {n} کامنز سے کاٹی جائے گی، جس میں اس وقت {pool} ہے۔",
+    "other": "{name} کا بیلنس −{n} پھلیاں ہے۔ انہیں ہٹانے پر یہ {n} کامنز سے کاٹی جائیں گی، جس میں اس وقت {pool} ہے۔"
   },
-  "{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.": "{name} پر کوئی قرض نہیں ہے۔ انہیں ہٹانے پر کامنز پول سے کچھ نہیں کٹے گا، جس میں اس وقت {pool} ہے۔",
+  "{name} has no debt. Removing them charges nothing to the Commons, which currently holds {pool}.": "{name} پر کوئی قرض نہیں ہے۔ انہیں ہٹانے پر کامنز سے کچھ نہیں کٹے گا، جس میں اس وقت {pool} ہے۔",
   "Quadratic": "کوڈریٹک",
   "1m1v": "ایک رکن ایک ووٹ",
   "a member": "ایک رکن",
@@ -2502,9 +2496,9 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "گنتی: ہاں {yes} ({pct}%) · نہیں {no}",
   "Needs {pct}%": "{pct}% درکار ہے",
   "Support progress": "حمایت کی پیش رفت",
-  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
-    "one": "ووٹ: {count} (لاگت: {n} کریڈٹ)",
-    "other": "ووٹ: {count} (لاگت: {n} کریڈٹس)"
+  "Votes: {count} (Cost: {n} voice credit)|Votes: {count} (Cost: {n} voice credits)": {
+    "one": "ووٹ: {count} (لاگت: {n} وائس کریڈٹ)",
+    "other": "ووٹ: {count} (لاگت: {n} وائس کریڈٹس)"
   },
   "Decrease votes": "ووٹ کم کریں",
   "Decreases vote count from {n}": "{n} سے ووٹوں کی تعداد کم کرتا ہے",
@@ -2586,11 +2580,11 @@
   "Remove a lead keeper or project leader": "سربراہ نگران یا پروجیکٹ لیڈر کو ہٹائیں",
   "Replace an enterprise's lead keeper or a project's leader": "کسی انٹرپرائز کے سربراہ نگران یا پروجیکٹ لیڈر کو تبدیل کریں",
   "Give Beans to a project or enterprise": "کسی پروجیکٹ یا انٹرپرائز کو پھلیاں دیں",
-  "Pay Beans from the Commons pool straight into a project's or enterprise's account": "کامنز پول سے براہ راست کسی پروجیکٹ یا انٹرپرائز کے اکاؤنٹ میں پھلیاں منتقل کریں",
+  "Pay Beans from the Commons straight into a project's or enterprise's account": "کامنز سے براہ راست کسی پروجیکٹ یا انٹرپرائز کے اکاؤنٹ میں پھلیاں منتقل کریں",
   "Hardship Grant": "مالی امداد کی گرانٹ",
-  "Direct emergency support grant from Commons pool to a member": "کامنز پول سے کسی رکن کو براہ راست ہنگامی امدادی گرانٹ",
+  "Direct emergency support grant from the Commons to a member": "کامنز سے کسی رکن کو براہ راست ہنگامی امدادی گرانٹ",
   "Pay off a project's or enterprise's debt": "کسی پروجیکٹ یا انٹرپرائز کا قرض ادا کریں",
-  "The Commons pool takes on the debt of a project or enterprise that can't pay it": "کامنز پول ایسے پروجیکٹ یا انٹرپرائز کا قرض اپنے ذمے لیتا ہے جو اسے ادا نہیں کر سکتا",
+  "The Commons takes on the debt of a project or enterprise that can't pay it": "کامنز ایسے پروجیکٹ یا انٹرپرائز کا قرض اپنے ذمے لیتا ہے جو اسے ادا نہیں کر سکتا",
   "Missing leader": "لیڈر غائب ہے",
   "Please enter the leader's callsign or public key.": "براہ کرم لیڈر کی عرفیت یا پبلک کی درج کریں۔",
   "The leader to remove: callsign or public key": "ہٹائے جانے والے لیڈر: عرفیت یا پبلک کی",
@@ -2618,7 +2612,7 @@
   "Failed to propose decision": "فیصلہ تجویز کرنے میں ناکامی",
   "Close modal": "کھڑکی بند کریں",
   "What does this decision touch? (§3.6)": "یہ فیصلہ کس سے متعلق ہے؟ (§3.6)",
-  "e.g. Grant 200 beans to the Tool Library": "مثلاً ٹول لائبریری کو 200 پھلیاں گرانٹ دیں",
+  "e.g. Grant 200 Beans to the Tool Library": "مثلاً ٹول لائبریری کو 200 پھلیاں گرانٹ دیں",
   "Description & Case": "تفصیل اور جواز",
   "Explain why this decision is needed, what will be done, and who is responsible.": "وضاحت کریں کہ اس فیصلے کی ضرورت کیوں ہے، کیا کیا جائے گا اور کون ذمہ دار ہے۔",
   "Select Specific Effect": "مخصوص اثر منتخب کریں",
@@ -2723,7 +2717,6 @@
     "one": "{sign}{n} پھلی",
     "other": "{sign}{n} پھلیاں"
   },
-  "Commons pool": "کامنز پول",
   "About the Commons": "کامنز کے بارے میں",
   "Pause": "روکیں",
   "Green Bean\u0004avatar": "سبز پھلی",
@@ -2883,7 +2876,7 @@
   "Because of the vouching system, we don't need invasive KYC (Know Your Customer) checks. Trust is maintained peer-to-peer!": "ضمانت کے نظام کی وجہ سے، ہمیں شناختی جانچ پڑتال (KYC) کی ضرورت نہیں ہے۔ اعتماد براہ راست ارکان کے درمیان قائم رہتا ہے!",
   "Invites & Vouching": "دعوتیں اور ضمانت",
   "💡 Pricing Guide": "💡 قیمتوں کا رہنما اصول",
-  "BeanPool uses a mutual credit system. Since credits represent real value and time, we recommend following this general pricing guide for your offers and needs.": "BeanPool ایک باہمی کریڈٹ سسٹم استعمال کرتا ہے۔ چونکہ کریڈٹ حقیقی قدر اور وقت کی نمائندگی کرتے ہیں، اس لیے ہم تجویز کرتے ہیں کہ اپنی پیشکشوں اور ضروریات کے لیے اس قیمت کے گائیڈ پر عمل کریں۔",
+  "BeanPool uses a mutual credit system. Since Beans represent real value and time, we recommend following this general pricing guide for your offers and needs.": "BeanPool ایک باہمی کریڈٹ سسٹم استعمال کرتا ہے۔ چونکہ پھلیاں حقیقی قدر اور وقت کی نمائندگی کرتی ہیں، اس لیے ہم تجویز کرتے ہیں کہ اپنی پیشکشوں اور ضروریات کے لیے اس قیمت کے گائیڈ پر عمل کریں۔",
   "SUGGESTED PRICING BRACKETS": "تجویز کردہ قیمت کے سلیبس",
   "Gifts, freebies, and community contributions.": "تحائف، مفت اشیاء اور کمیونٹی کے لیے تعاون۔",
   "Small favours, home produce, quick tasks, or simple tools.": "چھوٹی مدد، گھریلو پیداوار، فوری کام یا آسان اوزار۔",
@@ -2893,17 +2886,17 @@
   "Browse 500+ community price estimates": "500 سے زیادہ کمیونٹی قیمت کے تخمینے براؤز کریں",
   "Browse 500+ Community Estimates →": "500+ کمیونٹی کے تخمینے براؤز کریں →",
   "These are just guidelines. You are free to negotiate prices with other members based on your own needs and the value of your time!": "یہ صرف رہنما خطوط ہیں۔ آپ اپنی ضروریات اور اپنے وقت کی قدر کے مطابق دوسرے ارکان کے ساتھ قیمتوں پر بات چیت کرنے کے لیے آزاد ہیں!",
-  "🔒 Transaction Fee": "🔒 ٹرانزیکشن فیس",
-  "To protect the integrity of the community ledger, BeanPool applies a flat **1.5% Transaction Fee** on completed marketplace trades. Direct member-to-member transfers are free.": "کمیونٹی لیجر کی سالمیت کے تحفظ کے لیے، BeanPool مارکیٹ میں مکمل ہونے والی تجارت پر فلیٹ **1.5% ٹرانزیکشن فیس** لاگو کرتا ہے۔ ممبران کے درمیان براہ راست منتقلی مفت ہے۔",
-  "**🌱 100% Community-Owned:** This fee is never taken for private profit. All collected credits remain fully inside the Commons Pool to support local project grants and guarantee system solvency.": "**🌱 100% کمیونٹی کی ملکیت:** یہ فیس کبھی بھی ذاتی منافع کے لیے نہیں لی جاتی۔ جمع شدہ تمام کریڈٹ مقامی منصوبوں کی گرانٹس اور نظام کے تحفظ کے لیے مکمل طور پر کامنز پول کے اندر رہتے ہیں۔",
+  "🔒 Market fee": "🔒 مارکیٹ فیس",
+  "To protect the integrity of the community ledger, BeanPool applies a flat **{rate} market fee** on completed marketplace trades. Direct member-to-member transfers are free.": "کمیونٹی لیجر کی سالمیت کے تحفظ کے لیے، BeanPool مارکیٹ میں مکمل ہونے والی تجارت پر فلیٹ **{rate} مارکیٹ فیس** لاگو کرتا ہے۔ ممبران کے درمیان براہ راست منتقلی مفت ہے۔",
+  "**🌱 100% Community-Owned:** This fee is never taken for private profit. All the Beans collected stay in the Commons to support local project grants and guarantee system solvency.": "**🌱 100% کمیونٹی کی ملکیت:** یہ فیس کبھی بھی ذاتی منافع کے لیے نہیں لی جاتی۔ جمع شدہ تمام پھلیاں مقامی منصوبوں کی گرانٹس اور نظام کے تحفظ کے لیے کامنز میں ہی رہتی ہیں۔",
   "WHY DO WE COLLECT FEES?": "ہم فیس کیوں وصول کرتے ہیں؟",
   "Solvency & Balance": "استحکام اور توازن",
-  "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons Pool to cover write-offs of unpaid debts.": "زیرو سم باہمی کریڈٹ نیٹ ورک کے طور پر، غیر فعال اکاؤنٹس کو حذف کرنے کے لیے لیجر کو متوازن کرنا ضروری ہے۔ یہ فیسیں غیر ادا شدہ قرضوں کو معاف کرنے کے لیے کامنز پول کو فنڈ دیتی ہیں۔",
+  "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons to cover write-offs of unpaid debts.": "زیرو سم باہمی کریڈٹ نیٹ ورک کے طور پر، غیر فعال اکاؤنٹس کو حذف کرنے کے لیے لیجر کو متوازن کرنا ضروری ہے۔ یہ فیسیں غیر ادا شدہ قرضوں کو معاف کرنے کے لیے کامنز کو فنڈ دیتی ہیں۔",
   "Circulation Fee Gap": "گردش فیس کا فرق",
   "In active economies, members spend earned Beans quickly (staying in the fee-free green zone under 200 Beans). Holding fees alone are insufficient to cover defaults.": "فعال معیشتوں میں، ممبران کمائی ہوئی پھلیوں کو تیزی سے خرچ کرتے ہیں (200 پھلیاں کے تحت فیس سے پاک گرین زون میں رہ کر)۔ صرف ہولڈنگ فیس نادہندگان کو پورا کرنے کے لیے ناکافی ہے۔",
   "Community Projects": "کمیونٹی پروجیکٹس",
-  "Any surplus in the Commons Pool beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.": "استحکام برقرار رکھنے کے علاوہ کامنز پول میں کسی بھی اضافی رقم کو کمیونٹی کے فیصلوں کے ذریعے کمیونٹی کے منصوبوں میں واپس ری سائیکل کیا جاتا ہے۔",
-  "The **1.5% fee** is only applied when credits are successfully released to the recipient. Trust wallet deposits and cancellations (refunds) are completely fee-exempt.": "**1.5% فیس** صرف اس وقت لاگو ہوتی ہے جب کریڈٹ کامیابی کے ساتھ وصول کنندہ کو جاری کر دیے جائیں۔ ٹرسٹ والیٹ کے ڈیپازٹس اور منسوخی (ریفنڈز) مکمل طور پر فیس سے مستثنیٰ ہیں۔",
+  "Any surplus in the Commons beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.": "استحکام برقرار رکھنے کے علاوہ کامنز میں کسی بھی اضافی رقم کو کمیونٹی کے فیصلوں کے ذریعے کمیونٹی کے منصوبوں میں واپس ری سائیکل کیا جاتا ہے۔",
+  "The **{rate} market fee** is only applied when Beans held in trust are successfully released. Holding them and cancelled deals (the Beans go back) are completely fee-exempt.": "**{rate} مارکیٹ فیس** صرف اس وقت لاگو ہوتی ہے جب امانت میں محفوظ پھلیاں کامیابی کے ساتھ جاری کر دی جائیں۔ انہیں امانت میں رکھنا اور منسوخ شدہ سودے (پھلیاں واپس چلی جاتی ہیں) مکمل طور پر فیس سے مستثنیٰ ہیں۔",
   "Pricing & Fees": "قیمتیں اور فیسیں",
   "yesterday": "کل",
   "{n} day ago|{n} days ago": {
@@ -2990,11 +2983,11 @@
   "This project only holds {amount}.": "اس منصوبے کے پاس صرف {amount} ہیں۔",
   "This enterprise only holds {amount}.": "اس انٹرپرائز کے پاس صرف {amount} ہیں۔",
   "Swept to the Commons 🌱": "کامنز کو منتقل کر دی گئیں 🌱",
-  "{amount} moved from {name} into the shared Commons pool.": "{amount} {name} سے مشترکہ کامنز پول میں منتقل کر دی گئیں۔",
+  "{amount} moved from {name} into the Commons.": "{amount} {name} سے کامنز میں منتقل کر دی گئیں۔",
   "Sweep failed": "منتقلی ناکام ہو گئی",
   "Could not sweep to the Commons.": "کامنز کو رقم منتقل نہیں کی جا سکی۔",
   "Invalid Backing": "غیر درست ضمانت",
-  "Please enter 0 or a positive number of standing beans.": "براہ کرم 0 یا ساکھ والی پھلیوں کی مثبت تعداد درج کریں۔",
+  "Please enter 0 or a positive number of standing Beans.": "براہ کرم 0 یا ساکھ والی پھلیوں کی مثبت تعداد درج کریں۔",
   "Exceeds Available Standing": "دستیاب ساکھ سے زیادہ ہے",
   "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "one": "اس منصوبے کی حمایت کے لیے آپ کے پاس {n} پھلی کی ساکھ دستیاب ہے۔",
@@ -3078,13 +3071,13 @@
   "Are you sure you want to release {amount} to the member? This cannot be undone.": "کیا آپ واقعی رکن کو {amount} جاری کرنا چاہتے ہیں؟ یہ عمل واپس نہیں ہو سکتا۔",
   "Release Payment": "ادائیگی جاری کریں",
   "Payment Released ✅": "ادائیگی جاری کر دی گئی ✅",
-  "The beans have been paid to the member.": "رکن کو پھلیاں ادا کر دی گئی ہیں۔",
+  "The Beans have been paid to the member.": "رکن کو پھلیاں ادا کر دی گئی ہیں۔",
   "Release Failed": "ادائیگی جاری کرنے میں ناکامی",
   "Could not release payment.": "ادائیگی جاری نہیں کی جا سکی۔",
   "Couldn't load this group. Check your connection.": "یہ گروپ لوڈ نہیں کیا جا سکا۔ اپنا کنکشن چیک کریں۔",
   "raised\u0004pledges towards a goal": "حاصل شدہ",
-  "🎉 This project reached its funding goal! Pledged funds are held securely in the project's account.": "🎉 اس منصوبے نے اپنے فنڈنگ کا ہدف حاصل کر لیا! وعدہ شدہ فنڈز منصوبے کے اکاؤنٹ میں محفوظ رکھے گئے ہیں۔",
-  "🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account.": "🎉 اس انٹرپرائز نے اپنے فنڈنگ کا ہدف حاصل کر لیا! وعدہ شدہ فنڈز انٹرپرائز کے اکاؤنٹ میں محفوظ رکھے گئے ہیں۔",
+  "🎉 This project reached its funding goal! Pledged Beans are held securely in the project's account.": "🎉 اس منصوبے نے اپنے فنڈنگ کا ہدف حاصل کر لیا! وعدہ شدہ پھلیاں منصوبے کے اکاؤنٹ میں محفوظ رکھی گئی ہیں۔",
+  "🎉 This enterprise reached its funding goal! Pledged Beans are held securely in the enterprise's account.": "🎉 اس انٹرپرائز نے اپنے فنڈنگ کا ہدف حاصل کر لیا! وعدہ شدہ پھلیاں انٹرپرائز کے اکاؤنٹ میں محفوظ رکھی گئی ہیں۔",
   "🔒 Pledges are held securely in the project's account, spendable only on transparent offers and needs that the whole community can see.": "🔒 وعدے منصوبے کے اکاؤنٹ میں محفوظ رکھے جاتے ہیں، جو صرف شفاف پیشکشوں اور ضروریات پر خرچ کیے جا سکتے ہیں جنہیں پوری کمیونٹی دیکھ سکتی ہے۔",
   "🔒 Pledges are held securely in the enterprise's account, spendable only on transparent offers and needs that the whole community can see.": "🔒 وعدے انٹرپرائز کے اکاؤنٹ میں محفوظ رکھے جاتے ہیں، جو صرف شفاف پیشکشوں اور ضروریات پر خرچ کیے جا سکتے ہیں جنہیں پوری کمیونٹی دیکھ سکتی ہے۔",
   "Pledge amount": "وعدے کی رقم",
@@ -3144,8 +3137,8 @@
   "Earned surplus": "کمایا ہوا منافع",
   "Capital ceiling": "سرمائے کی حد",
   "Uncapped": "لامحدود",
-  "Warning: Operator eats last. This project is currently in deficit with {amount} beans. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "انتباہ: منتظم آخر میں وصول کرتا ہے۔ یہ منصوبہ فی الوقت {amount} پھلیوں کے خسارے میں ہے۔ کریڈٹ سامان اور رسد خریدتا ہے، لیکن معاونین کو ادائیگی صرف منافع سے ہو سکتی ہے۔ جب تک منصوبہ خسارے میں ہے، معاونین کو ادائیگی نہیں ہو سکتی۔",
-  "Warning: Operator eats last. This enterprise is currently in deficit with {amount} beans. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "انتباہ: منتظم آخر میں وصول کرتا ہے۔ یہ انٹرپرائز فی الوقت {amount} پھلیوں کے خسارے میں ہے۔ کریڈٹ سامان اور رسد خریدتا ہے، لیکن نگرانوں کو ادائیگی صرف منافع سے ہو سکتی ہے۔ جب تک انٹرپرائز خسارے میں ہے، نگرانوں کو ادائیگی نہیں ہو سکتی۔",
+  "Warning: Operator eats last. This project is currently in deficit with {amount}. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "انتباہ: منتظم آخر میں وصول کرتا ہے۔ یہ منصوبہ فی الوقت خسارے میں ہے ({amount})۔ کریڈٹ سامان اور رسد خریدتا ہے، لیکن معاونین کو ادائیگی صرف منافع سے ہو سکتی ہے۔ جب تک منصوبہ خسارے میں ہے، معاونین کو ادائیگی نہیں ہو سکتی۔",
+  "Warning: Operator eats last. This enterprise is currently in deficit with {amount}. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "انتباہ: منتظم آخر میں وصول کرتا ہے۔ یہ انٹرپرائز فی الوقت خسارے میں ہے ({amount})۔ کریڈٹ سامان اور رسد خریدتا ہے، لیکن نگرانوں کو ادائیگی صرف منافع سے ہو سکتی ہے۔ جب تک انٹرپرائز خسارے میں ہے، نگرانوں کو ادائیگی نہیں ہو سکتی۔",
   "⚠️ OPERATOR EATS LAST: This project is currently in deficit ({amount}). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "⚠️ منتظم آخر میں وصول کرتا ہے: یہ منصوبہ فی الوقت خسارے میں ہے ({amount})۔ کریڈٹ سامان اور رسد خریدتا ہے، لیکن معاونین کو ادائیگی صرف منافع سے ہو سکتی ہے۔ جب تک منصوبہ خسارے میں ہے، معاونین کو ادائیگی نہیں ہو سکتی۔",
   "⚠️ OPERATOR EATS LAST: This enterprise is currently in deficit ({amount}). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "⚠️ منتظم آخر میں وصول کرتا ہے: یہ انٹرپرائز فی الوقت خسارے میں ہے ({amount})۔ کریڈٹ سامان اور رسد خریدتا ہے، لیکن نگرانوں کو ادائیگی صرف منافع سے ہو سکتی ہے۔ جب تک انٹرپرائز خسارے میں ہے، نگرانوں کو ادائیگی نہیں ہو سکتی۔",
   "Pending Wage Claims ({n})": "اجرت کے زیر التواء دعوے ({n})",
@@ -3161,8 +3154,8 @@
   "ACTIVE DEALS ({n})": "فعال سودے ({n})",
   "Fulfill Deal · Awaiting Customer Release": "سودا مکمل کریں · گاہک کی منظوری کا انتظار",
   "Release Payment ({amount})": "ادائیگی جاری کریں ({amount})",
-  "Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.": "منصوبے کی بار بار ہونے والی پیشکش (جو یہ فروخت کرتا ہے) اور اس کی ضروریات (جن کے لیے یہ رقم ادا کرتا ہے) پوسٹ کریں۔ اضافی رقم مشترکہ کامنز پول میں منتقل کی جا سکتی ہے۔",
-  "Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.": "انٹرپرائز کی بار بار ہونے والی پیشکش (جو یہ فروخت کرتا ہے) اور اس کی ضروریات (جن کے لیے یہ رقم ادا کرتا ہے) پوسٹ کریں۔ اضافی رقم مشترکہ کامنز پول میں منتقل کی جا سکتی ہے۔",
+  "Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the Commons.": "منصوبے کی بار بار ہونے والی پیشکش (جو یہ فروخت کرتا ہے) اور اس کی ضروریات (جن کے لیے یہ رقم ادا کرتا ہے) پوسٹ کریں۔ اضافی رقم کامنز میں منتقل کی جا سکتی ہے۔",
+  "Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the Commons.": "انٹرپرائز کی بار بار ہونے والی پیشکش (جو یہ فروخت کرتا ہے) اور اس کی ضروریات (جن کے لیے یہ رقم ادا کرتا ہے) پوسٹ کریں۔ اضافی رقم کامنز میں منتقل کی جا سکتی ہے۔",
   "SEASON & LIFECYCLE CONTROLS": "سیزن اور لائف سائیکل کنٹرولز",
   "Confirm Pause for Season": "موسم کے لیے موقوف کرنے کی تصدیق کریں",
   "Confirm Season Pause": "موسمی وقفے کی تصدیق کریں",
@@ -3195,7 +3188,7 @@
   "Net change": "خالص تبدیلی",
   "Loading ledger records…": "کھاتے کے ریکارڈز لوڈ ہو رہے ہیں…",
   "No transactions recorded for this period.": "اس مدت کے لیے کوئی لین دین ریکارڈ نہیں ہوا۔",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} Bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} Beans.": {
     "one": "{flow}، {amount}، {what}، مع {with}، {when}۔ جاری بیلنس {n} پھلی۔",
     "other": "{flow}، {amount}، {what}، مع {with}، {when}۔ جاری بیلنس {n} پھلیاں۔"
   },
@@ -3368,7 +3361,7 @@
   "Lead convenor\u0004group role": "سربراہ کنوینر",
   "Lead convenor: {name} (you). Only the lead can remove or demote a convenor, and nobody can remove the lead.": "سربراہ کنوینر: {name} (آپ)۔ صرف سربراہ ہی کسی کنوینر کو ہٹا یا اس کا عہدہ کم کر سکتا ہے، اور کوئی بھی سربراہ کو نہیں ہٹا سکتا۔",
   "Lead convenor: {name}. Only the lead can remove or demote a convenor, and nobody can remove the lead.": "سربراہ کنوینر: {name}۔ صرف سربراہ ہی کسی کنوینر کو ہٹا یا اس کا عہدہ کم کر سکتا ہے، اور کوئی بھی سربراہ کو نہیں ہٹا سکتا۔",
-  "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust.": "گروپ ہر ایک کے بجائے چند لوگوں سے بات کرنے کی جگہ ہے۔ یہ پھلیاں نہیں رکھتا اور نہ ہی اعتبار تفویض کرتا ہے۔",
+  "A group is a place to talk to some people rather than everyone. It does not hold Beans and gives you no extra trust.": "گروپ ہر ایک کے بجائے چند لوگوں سے بات کرنے کی جگہ ہے۔ یہ پھلیاں نہیں رکھتا اور نہ ہی اعتبار تفویض کرتا ہے۔",
   "Convenor Tools": "کنوینر ٹولز",
   "Join Policy: {policy}": "شمولیت کی پالیسی: {policy}",
   "Change join policy": "شمولیت کی پالیسی تبدیل کریں",
@@ -3414,7 +3407,7 @@
   "Proposing counts as your yes. The vote runs for 14 days, and closes at once if the lead comes back.": "تجویز کرنا آپ کے «ہاں» ووٹ کے طور پر شمار ہوتا ہے۔ ووٹنگ 14 دن تک جاری رہتی ہے، اور اگر سربراہ واپس آجائے تو فوری طور پر بند ہو جاتی ہے۔",
   "WHY ARE YOU REPORTING IT?": "آپ اس کی اطلاع کیوں دے رہے ہیں؟",
   "Add a few words (optional)": "چند الفاظ شامل کریں (اختیاری)",
-  "Please provide a title, category, and price/credits.": "براہ کرم عنوان، کیٹیگری اور قیمت/کریڈٹس فراہم کریں۔",
+  "Please provide a title, category, and price in Beans.": "براہ کرم عنوان، کیٹیگری اور پھلیوں میں قیمت فراہم کریں۔",
   "Please provide a title and category.": "براہ کرم عنوان اور کیٹیگری فراہم کریں۔",
   "This project has reached its goal, so it isn’t taking more pledges.": "اس منصوبے نے اپنا ہدف حاصل کر لیا ہے، لہٰذا یہ مزید وعدے قبول نہیں کر رہا ہے۔",
   "This enterprise has reached its goal, so it isn’t taking more pledges.": "اس انٹرپرائز نے اپنا ہدف حاصل کر لیا ہے، لہٰذا یہ مزید وعدے قبول نہیں کر رہا ہے۔",
@@ -3431,11 +3424,11 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "یہ انٹرپرائز ختم ہو رہا ہے۔ لسٹنگز غیر فعال ہیں اور خریدی نہیں جا سکتیں۔ 7 دن کی رعایتی مدت کے دوران کوئی بھی نگران اسے روک سکتا ہے۔",
   "The 7-day grace period has elapsed. Ready to be finalised.": "7 دن کی رعایتی مدت ختم ہو چکی ہے۔ حتمی شکل دینے کے لیے تیار ہے۔",
   "Paused for the season": "موسم کے لیے موقوف",
-  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} Bean until {date}.|Paused for the season. Credit held at {n} Beans until {date}.": {
     "one": "موسم کے لیے موقوف۔ کریڈٹ {date} تک {n} پھلی پر برقرار ہے۔",
     "other": "موسم کے لیے موقوف۔ کریڈٹ {date} تک {n} پھلیوں پر برقرار ہے۔"
   },
-  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} Bean.|Paused for the season. Credit held at {n} Beans.": {
     "one": "موسم کے لیے موقوف۔ کریڈٹ {n} پھلی پر برقرار ہے۔",
     "other": "موسم کے لیے موقوف۔ کریڈٹ {n} پھلیوں پر برقرار ہے۔"
   },
@@ -3536,11 +3529,11 @@
   "A member": "ایک رکن",
   "Removing {name} as a collaborator": "{name} کو بطور معاون ہٹایا جا رہا ہے",
   "Removing {name} as a keeper": "{name} کو بطور نگران ہٹایا جا رہا ہے",
-  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} Bean|Adding {name} as a collaborator, backing {n} Beans": {
     "one": "{name} کو بطور معاون شامل کیا جا رہا ہے، {n} پھلی کی ضمانت",
     "other": "{name} کو بطور معاون شامل کیا جا رہا ہے، {n} پھلیوں کی ضمانت"
   },
-  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} Bean|Adding {name} as a keeper, backing {n} Beans": {
     "one": "{name} کو بطور نگران شامل کیا جا رہا ہے، {n} پھلی کی ضمانت",
     "other": "{name} کو بطور نگران شامل کیا جا رہا ہے، {n} پھلیوں کی ضمانت"
   },
@@ -5114,11 +5107,11 @@
   "The communities this phone has joined. Your key and 12 words are the same in each; switch to one to use it.": "وہ کمیونٹیز جن میں یہ فون شامل ہو چکا ہے۔ آپ کی کلید اور 12 الفاظ ہر ایک میں یکساں ہیں؛ استعمال کرنے کے لیے کسی ایک پر سوئچ کریں۔",
   "{name}, already invited": "{name}، پہلے ہی مدعو ہیں",
   "A way back in if you lose this phone. It's linked to this same account.": "اگر آپ کا یہ فون گم ہو جائے تو واپسی کا ایک راستہ۔ یہ اسی اکاؤنٹ سے منسلک ہے۔",
-  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} Bean of named backing|Adding {name} as a collaborator, with {n} Beans of named backing": {
     "one": "{name} کو بطور معاون شامل کیا جا رہا ہے، {n} پھلی کی نامزد ضمانت کے ساتھ",
     "other": "{name} کو بطور معاون شامل کیا جا رہا ہے، {n} پھلیوں کی نامزد ضمانت کے ساتھ"
   },
-  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} Bean of named backing|Adding {name} as a keeper, with {n} Beans of named backing": {
     "one": "{name} کو بطور نگران شامل کیا جا رہا ہے، {n} پھلی کی نامزد ضمانت کے ساتھ",
     "other": "{name} کو بطور نگران شامل کیا جا رہا ہے، {n} پھلیوں کی نامزد ضمانت کے ساتھ"
   },
@@ -5310,7 +5303,7 @@
   "Second pause in 30 days. The last vote had fewer than 3 Yes votes.": "30 دنوں میں دوسری بار روک۔ پچھلی ووٹنگ میں 3 سے کم «ہاں» ووٹ تھے۔",
   "Second pause in 30 days. Too few members voted on the last one.": "30 دنوں میں دوسری بار روک۔ پچھلی ووٹنگ میں بہت کم ارکان نے ووٹ دیا۔",
   "Second pause in 30 days. The last vote was stopped before it closed.": "30 دنوں میں دوسری بار روک۔ پچھلی ووٹنگ بند ہونے سے پہلے روک دی گئی۔",
-  "This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's beans did, and everyone else's still goes back to them.": "یہ اس پہل کاری کو بند کر دے گا اور امانت میں رکھے گئے تمام وعدے فوری طور پر ان کے حامیوں کو واپس کر دے گا۔ کسی ایسے اکاؤنٹ سے کیا گیا وعدہ جو بند ہو چکا ہو (حذف شدہ، یا کوئی انٹرپرائز جو ختم ہو چکا ہو) بجائے اس کے کامنز کو جاتا ہے، جیسے بند اکاؤنٹ کے باقی بینز گئے تھے، اور باقی تمام لوگوں کا وعدہ اب بھی انہیں واپس ملتا ہے۔",
+  "This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's Beans did, and everyone else's still goes back to them.": "یہ اس پہل کاری کو بند کر دے گا اور امانت میں رکھے گئے تمام وعدے فوری طور پر ان کے حامیوں کو واپس کر دے گا۔ کسی ایسے اکاؤنٹ سے کیا گیا وعدہ جو بند ہو چکا ہو (حذف شدہ، یا کوئی انٹرپرائز جو ختم ہو چکا ہو) بجائے اس کے کامنز کو جاتا ہے، جیسے بند اکاؤنٹ کے باقی بینز گئے تھے، اور باقی تمام لوگوں کا وعدہ اب بھی انہیں واپس ملتا ہے۔",
   "Removing a member also needs at least {n} Yes votes.": "کسی رکن کو نکالنے کے لیے کم از کم {n} «ہاں» ووٹ بھی چاہییں۔",
   "Decided by the owner: too few members to vote. Their reason: {reason}": "مالک کا فیصلہ: ووٹ دے سکنے والے ارکان بہت کم تھے۔ وجہ: {reason}",
   "Too few members can vote, so an owner decided: unless more of them vote, {name} is removed 7 days after this vote closes. Their reason: {reason}": "ووٹ دے سکنے والے ارکان بہت کم ہیں، اس لیے ایک مالک نے فیصلہ کیا: اگر مزید ارکان ووٹ نہ دیں تو یہ ووٹنگ بند ہونے کے 7 دن بعد {name} کو نکال دیا جائے گا۔ وجہ: {reason}",
@@ -6371,19 +6364,19 @@
     "one": "وقفے کے لیے روکی گئی کریڈٹ لائن {n} دن میں ختم ہو جائے گی",
     "other": "وقفے کے لیے روکی گئی کریڈٹ لائن {n} دنوں میں ختم ہو جائے گی"
   },
-  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "موسمی وقفہ آپ کی کریڈٹ لائن کو {date} تک {n} پھلیوں پر روک دیتا ہے اور فعال لسٹنگز کو موقوف کر دیتا ہے تاکہ اراکین خرید نہ سکیں۔ کوئی بھی معاون کسی بھی وقت بحال کر سکتا ہے۔",
     "other": "موسمی وقفہ آپ کی کریڈٹ لائن کو {date} تک {n} پھلیوں پر روک دیتا ہے اور فعال لسٹنگز کو موقوف کر دیتا ہے تاکہ اراکین خرید نہ سکیں۔ کوئی بھی معاون کسی بھی وقت بحال کر سکتا ہے۔"
   },
-  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "موسمی وقفہ آپ کی کریڈٹ لائن کو 90 دن تک {n} پھلیوں پر روک دیتا ہے اور فعال لسٹنگز کو موقوف کر دیتا ہے تاکہ اراکین خرید نہ سکیں۔ کوئی بھی معاون کسی بھی وقت بحال کر سکتا ہے۔",
     "other": "موسمی وقفہ آپ کی کریڈٹ لائن کو 90 دن تک {n} پھلیوں پر روک دیتا ہے اور فعال لسٹنگز کو موقوف کر دیتا ہے تاکہ اراکین خرید نہ سکیں۔ کوئی بھی معاون کسی بھی وقت بحال کر سکتا ہے۔"
   },
-  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "موسمی وقفہ آپ کی کریڈٹ لائن کو {date} تک {n} پھلیوں پر روک دیتا ہے اور فعال لسٹنگز کو موقوف کر دیتا ہے تاکہ اراکین خرید نہ سکیں۔ کوئی بھی نگران کسی بھی وقت بحال کر سکتا ہے۔",
     "other": "موسمی وقفہ آپ کی کریڈٹ لائن کو {date} تک {n} پھلیوں پر روک دیتا ہے اور فعال لسٹنگز کو موقوف کر دیتا ہے تاکہ اراکین خرید نہ سکیں۔ کوئی بھی نگران کسی بھی وقت بحال کر سکتا ہے۔"
   },
-  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "موسمی وقفہ آپ کی کریڈٹ لائن کو 90 دن تک {n} پھلیوں پر روک دیتا ہے اور فعال لسٹنگز کو موقوف کر دیتا ہے تاکہ اراکین خرید نہ سکیں۔ کوئی بھی نگران کسی بھی وقت بحال کر سکتا ہے۔",
     "other": "موسمی وقفہ آپ کی کریڈٹ لائن کو 90 دن تک {n} پھلیوں پر روک دیتا ہے اور فعال لسٹنگز کو موقوف کر دیتا ہے تاکہ اراکین خرید نہ سکیں۔ کوئی بھی نگران کسی بھی وقت بحال کر سکتا ہے۔"
   },

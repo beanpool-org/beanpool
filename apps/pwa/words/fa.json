@@ -145,20 +145,20 @@
   "Added {when}": "اضافه‌شده در {when}",
   "Adding a sign-in was cancelled. Nothing changed.": "افزودن ورود لغو شد. تغییری ایجاد نشد.",
   "Adding {name} as a collaborator": "افزودن {name} به عنوان همکار",
-  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} Bean|Adding {name} as a collaborator, backing {n} Beans": {
     "one": "افزودن {name} به عنوان همکار، با پشتوانه {n} لوبیا",
     "other": "افزودن {name} به عنوان همکار، با پشتوانه {n} لوبیا"
   },
-  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} Bean of named backing|Adding {name} as a collaborator, with {n} Beans of named backing": {
     "one": "افزودن {name} به عنوان همکار، با {n} لوبیا پشتوانه نام‌برده",
     "other": "افزودن {name} به عنوان همکار، با {n} لوبیا پشتوانه نام‌برده"
   },
   "Adding {name} as a keeper": "افزودن {name} به عنوان مدیر",
-  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} Bean|Adding {name} as a keeper, backing {n} Beans": {
     "one": "افزودن {name} به عنوان مدیر، با پشتوانه {n} لوبیا",
     "other": "افزودن {name} به عنوان مدیر، با پشتوانه {n} لوبیا"
   },
-  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} Bean of named backing|Adding {name} as a keeper, with {n} Beans of named backing": {
     "one": "افزودن {name} به عنوان مدیر، با {n} لوبیا پشتوانه نام‌برده",
     "other": "افزودن {name} به عنوان مدیر، با {n} لوبیا پشتوانه نام‌برده"
   },
@@ -266,9 +266,9 @@
   "Background pattern": "الگوی پس‌زمینه",
   "Backing pledge: {amount}": "تعهد پشتوانه: {amount}",
   "Bad Debt Payouts:": "پرداخت بدهی‌های معوق:",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
-    "one": "موجودی‌ها خصوصی هستند: فقط اعضایی که می‌توانند در این مورد رأی دهند، موجودی و بدهی احتمالی {name} را می‌بینند. صندوق مشترک حاوی {n} لوبیا است.",
-    "other": "موجودی‌ها خصوصی هستند: فقط اعضایی که می‌توانند در این مورد رأی دهند، موجودی و بدهی احتمالی {name} را می‌بینند. صندوق مشترک حاوی {n} لوبیا است."
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Beans.": {
+    "one": "موجودی‌ها خصوصی هستند: فقط اعضایی که می‌توانند در این مورد رأی دهند، موجودی و بدهی احتمالی {name} را می‌بینند. مشاع حاوی {n} لوبیا است.",
+    "other": "موجودی‌ها خصوصی هستند: فقط اعضایی که می‌توانند در این مورد رأی دهند، موجودی و بدهی احتمالی {name} را می‌بینند. مشاع حاوی {n} لوبیا است."
   },
   "BeanPool": "BeanPool",
   "BeanPool Icon": "آیکون BeanPool",
@@ -318,7 +318,7 @@
   "Can't reach the community right now. Try again in a minute.": "فعلاً نمی‌توان به جامعه دسترسی پیدا کرد. یک دقیقهٔ دیگر دوباره تلاش کنید.",
   "Cancel": "لغو",
   "Cancel Initiative & Refund Backers": "لغو طرح و بازپرداخت به حامیان",
-  "Cancel Initiative & Refund Backers?\n\nThis will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's beans did, and everyone else's still goes back to them.": "لغو طرح و استرداد وجوه به حامیان؟\n\nاین کار طرح را می‌بندد و بلافاصله تمام تعهدهای امانی را به حامیانشان بازمی‌گرداند. تعهد حسابی که از آن زمان بسته شده است (حذف شده، یا طرح تجاری که برچیده شده است) در عوض به اموال عمومی می‌رود، همان‌طور که بقیه لوبیاهای یک حساب بسته شده رفتند، و تعهدات سایر افراد همچنان به آن‌ها بازمی‌گردد.",
+  "Cancel Initiative & Refund Backers?\n\nThis will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's Beans did, and everyone else's still goes back to them.": "لغو طرح و استرداد وجوه به حامیان؟\n\nاین کار طرح را می‌بندد و بلافاصله تمام تعهدهای امانی را به حامیانشان بازمی‌گرداند. تعهد حسابی که از آن زمان بسته شده است (حذف شده، یا طرح تجاری که برچیده شده است) در عوض به اموال عمومی می‌رود، همان‌طور که بقیه لوبیاهای یک حساب بسته شده رفتند، و تعهدات سایر افراد همچنان به آن‌ها بازمی‌گردد.",
   "Cancel Offer": "لغو پیشنهاد",
   "Cancel edit": "لغو ویرایش",
   "Cancel event": "لغو رویداد",
@@ -390,7 +390,7 @@
   "Choose someone…": "انتخاب یک فرد…",
   "Choosing a new lead convenor": "انتخاب هماهنگ‌کننده ارشد جدید",
   "Circulation Fee": "کارمزد گردش",
-  "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each tier is charged at that tier's rate.": "کارمزد گردش یک {contribution} از موجودی‌های مثبت است. همانند پلکان‌های کارمزد تصاعدی، فقط آن بخش از موجودی شما که در هر طبقه قرار می‌گیرد با نرخ همان طبقه محاسبه می‌شود.",
+  "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each bracket is charged at that bracket's rate.": "کارمزد گردش یک {contribution} از موجودی‌های مثبت است. همانند پلکان‌های کارمزد تصاعدی، فقط آن بخش از موجودی شما که در هر طبقه قرار می‌گیرد با نرخ همان طبقه محاسبه می‌شود.",
   "Circulation Fees": "کارمزدهای گردش",
   "Clear": "پاک کردن",
   "Clear Filter": "پاک کردن فیلتر",
@@ -434,9 +434,7 @@
   "Commissioned. {amount} to {community}, {drawn} of it drawn from the Commons.": "سفارش داده شد. {amount} به {community}، که {drawn} آن از صندوق عمومی تأمین شد.",
   "Commissioning…": "در حال سفارش…",
   "Commons\u0004tab": "مشاع",
-  "Commons Pool": "صندوق مشترک",
   "Commons information tabs": "زبانه‌های اطلاعات مشاع",
-  "Commons pool": "صندوق مشترک",
   "Communities this listing is aimed at": "جامعه‌هایی که این آگهی برای آن‌هاست",
   "Community": "جامعه",
   "Community Commons": "مشاع جامعه",
@@ -547,7 +545,7 @@
   "Creator account linking:": "اتصال حساب سازنده:",
   "Credit Line": "سقف اعتبار",
   "Price (Beans)": "قیمت (لوبیا)",
-  "Credits transacted through community exchange": "اعتبارهای مبادله‌شده از طریق تبادل جامعه",
+  "Beans transacted through community exchange": "لوبیاهای مبادله‌شده از طریق تبادل جامعه",
   "Crystal": "کریستال",
   "Current Commons Balance": "موجودی فعلی مشاع",
   "Customer: {name}": "مشتری: {name}",
@@ -594,7 +592,7 @@
   "Description (optional)": "توضیحات (اختیاری)",
   "Detecting...": "در حال تشخیص...",
   "Device Linked Successfully!": "دستگاه با موفقیت متصل شد!",
-  "Direct emergency support grant from Commons pool to a member": "کمک‌هزینه حمایتی اضطراری مستقیم از صندوق مشترک به یک عضو",
+  "Direct emergency support grant from the Commons to a member": "کمک‌هزینه حمایتی اضطراری مستقیم از مشاع به یک عضو",
   "Dismiss": "بستن",
   "Dismiss clipboard suggestion": "رد کردن پیشنهاد کلیپ‌بورد",
   "Dismiss error": "رد خطا",
@@ -767,7 +765,7 @@
   "Finish your profile first": "اول نمایهٔ خود را کامل کنید",
   "Fire": "آتش",
   "Fixed Total": "مجموع ثابت",
-  "Flat 1.5% fee on completed marketplace trades (direct member transfers are free)": "کارمزد ثابت ۱.۵٪ برای معاملات تکمیل‌شده در بازارچه (انتقال‌های مستقیم میان اعضا رایگان است)",
+  "Flat {rate} market fee on completed marketplace trades (direct member transfers are free)": "کارمزد ثابت بازار {rate} برای معاملات تکمیل‌شده در بازارچه (انتقال‌های مستقیم میان اعضا رایگان است)",
   "For 8 hours": "به مدت ۸ ساعت",
   "For a week": "به مدت یک هفته",
   "For example": "برای مثال",
@@ -851,7 +849,7 @@
   "Home is full: remove a card to add one.": "صفحه خانه پر است: برای افزودن، یک کارت را حذف کنید.",
   "Home updated.": "خانه به‌روز شد.",
   "Hourly (/hr)": "ساعتی (/ساعت)",
-  "How Credits Are Earned": "نحوه کسب اعتبارها",
+  "How Voice Credits Are Earned": "نحوه کسب اعتبارهای رأی",
   "How It Works": "نحوه کار",
   "How it's going": "اوضاع چطور پیش می‌رود",
   "How long before an event you are going to, or interested in, starts. You can change it on any one event.": "مدت‌زمان پیش از شروع رویدادی که قصد شرکت در آن را دارید یا به آن علاقه‌مندید. می‌توانید آن را برای هر رویداد جداگانه تغییر دهید.",
@@ -915,8 +913,8 @@
   "Invited": "دعوت‌شده",
   "Inviting {name}...": "در حال دعوت {name}...",
   "It couldn't be removed. Try again.": "حذف نشد. دوباره امتحان کنید.",
-  "It does not hold beans and does not confer trust or voting standing.": "گروه لوبیا نگهداری نمی‌کند و جایگاه اعتماد یا حق رأی به همراه ندارد.",
-  "It does not hold beans and does not confer trust.": "گروه لوبیا نگهداری نمی‌کند و اعتماد به همراه ندارد.",
+  "It does not hold Beans and gives you no extra trust or votes.": "گروه لوبیا نگهداری نمی‌کند و جایگاه اعتماد یا حق رأی به همراه ندارد.",
+  "It does not hold Beans and gives you no extra trust.": "گروه لوبیا نگهداری نمی‌کند و اعتماد به همراه ندارد.",
   "It holds {n} Bean now.|It holds {n} Beans now.": {
     "one": "اکنون {n} لوبیا دارد.",
     "other": "اکنون {n} لوبیا دارد."
@@ -1236,8 +1234,8 @@
   "Nothing has come from your phone yet. This code is from {host}. If your phone says it is from a server it doesn't use, open BeanPool at your own community's address, or join {host} on your phone first, then scan again. If your phone shows no digits, update the BeanPool app on it, then scan again.": "هنوز چیزی از تلفن شما نرسیده است. این کد از {host} است. اگر تلفن شما می‌گوید این کد از سروری است که از آن استفاده نمی‌کند، BeanPool را در نشانی جامعهٔ خودتان باز کنید، یا ابتدا در تلفن خود به {host} بپیوندید و سپس دوباره اسکن کنید. اگر تلفن شما هیچ رقمی نشان نمی‌دهد، برنامهٔ BeanPool را روی آن به‌روز کنید و سپس دوباره اسکن کنید.",
   "Nothing here yet. Be the first:": "هنوز چیزی اینجا نیست. اولین نفر باشید:",
   "Nothing is held until the lender says yes.": "تا زمانی که امانت‌دهنده موافقت نکند، چیزی نگه داشته نمی‌شود.",
-  "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "در حال حاضر بدهی وجود ندارد، بنابراین حساب جدیدی از لوبیا باز می‌شود — در محدوده سقف تعیین‌شده برای این پیوند.",
-  "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
+  "Nothing is owed either way right now, so this would open a new tab of Beans — within the ceiling set for this link.": "در حال حاضر بدهی وجود ندارد، بنابراین حساب جدیدی از لوبیا باز می‌شود — در محدوده سقف تعیین‌شده برای این پیوند.",
+  "Nothing is owed either way right now, so this would open a new tab of up to {n} Bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} Beans — within the ceiling set for this link.": {
     "one": "در حال حاضر بدهی دوطرفه‌ای وجود ندارد، بنابراین این کار حساب جدیدی تا سقف {n} لوبیا باز می‌کند — در محدوده سقف تعیین‌شده برای این پیوند.",
     "other": "در حال حاضر بدهی دوطرفه‌ای وجود ندارد، بنابراین این کار حساب جدیدی تا سقف {n} لوبیا باز می‌کند — در محدوده سقف تعیین‌شده برای این پیوند."
   },
@@ -1335,7 +1333,7 @@
   "Paid for Service": "پرداخت‌شده بابت خدمت",
   "Pairing code expired": "کد جفت‌سازی منقضی شد",
   "Partner": "همکار",
-  "Passed initiatives funded automatically from the Commons Pool": "ابتکارات تصویب‌شده به‌طور خودکار از صندوق مشترک تأمین مالی می‌شوند",
+  "Passed initiatives funded automatically from the Commons": "ابتکارات تصویب‌شده به‌طور خودکار از مشاع تأمین مالی می‌شوند",
   "Past decisions, tallies, and executed effect provenances will be listed here.": "تصمیم‌های گذشته، شمارش آرا و سوابق اجرای اثرات در اینجا فهرست می‌شوند.",
   "Paste": "چسباندن",
   "Paste Words": "چسباندن واژه‌ها",
@@ -1346,17 +1344,17 @@
   "Pause for season": "توقف موقت فصلی",
   "Paused for the season": "متوقف به دلیل پایان فصل",
   "Paused for the season — posting new listings is disabled.": "متوقف به دلیل پایان فصل — ارسال آگهی جدید غیرفعال است.",
-  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} Bean until {date}.|Paused for the season. Credit held at {n} Beans until {date}.": {
     "one": "به دلیل پایان فصل متوقف شد. اعتبار تا {date} در سطح {n} لوبیا حفظ می‌شود.",
     "other": "به دلیل پایان فصل متوقف شد. اعتبار تا {date} در سطح {n} لوبیا حفظ می‌شود."
   },
-  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} Bean.|Paused for the season. Credit held at {n} Beans.": {
     "one": "به دلیل پایان فصل متوقف شد. اعتبار در سطح {n} لوبیا حفظ می‌شود.",
     "other": "به دلیل پایان فصل متوقف شد. اعتبار در سطح {n} لوبیا حفظ می‌شود."
   },
   "Pausing…": "در حال توقف…",
   "Pay Ali for the stall repairs": "پرداخت به علی بابت تعمیرات غرفه",
-  "Pay Beans from the Commons pool straight into a project's or enterprise's account": "پرداخت لوبیا از صندوق مشترک مستقیماً به حساب یک پروژه یا طرح تجاری",
+  "Pay Beans from the Commons straight into a project's or enterprise's account": "پرداخت لوبیا از مشاع مستقیماً به حساب یک پروژه یا طرح تجاری",
   "Pay off a project's or enterprise's debt": "تسویه بدهی یک پروژه یا طرح تجاری",
   "Pay whom?": "پرداخت به چه کسی؟",
   "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
@@ -1724,7 +1722,7 @@
   "Sending...": "در حال ارسال...",
   "Sending…": "در حال ارسال…",
   "Sent\u0004message status": "ارسال شد",
-  "Sent — still completing. It will finish on its own, or the beans come back.": "ارسال شد — در حال نهایی‌سازی. خودکار تمام خواهد شد یا لوبیاها بازمی‌گردند.",
+  "Sent — still completing. It will finish on its own, or the Beans come back.": "ارسال شد — در حال نهایی‌سازی. خودکار تمام خواهد شد یا لوبیاها بازمی‌گردند.",
   "Server: {host}": "سرور: {host}",
   "Set map pin": "تنظیم سنجاق نقشه",
   "Set up profile": "تنظیم نمایه",
@@ -1828,7 +1826,7 @@
   "Successfully pledged {amount} to the enterprise!": "تعهد {amount} به طرح تجاری با موفقیت انجام شد!",
   "Successfully pledged {amount} to the project!": "تعهد {amount} به پروژه با موفقیت انجام شد!",
   "Successfully pledged {amount} to {name}!": "تعهد {amount} به {name} با موفقیت انجام شد!",
-  "Successfully swept {amount} to the shared Commons pool.": "مبلغ {amount} با موفقیت به صندوق مشترک مشاع منتقل شد.",
+  "Successfully swept {amount} to the Commons.": "مبلغ {amount} با موفقیت به مشاع منتقل شد.",
   "Succession passed! The lead keeper role moved to the candidate.": "جانشینی تصویب شد! نقش مدیر ارشد به نامزد واگذار گردید.",
   "Succession passed! The leader role moved to the candidate.": "جانشینی تصویب شد! نقش رهبر پروژه به نامزد واگذار گردید.",
   "Succession proposal submitted ({count} of {n} vote). Awaiting other collaborators.|Succession proposal submitted ({count} of {n} votes). Awaiting other collaborators.": {
@@ -1932,7 +1930,7 @@
   "The 7-day grace period has elapsed. Ready to be finalised.": "مهلت ۷ روزه به پایان رسیده است. آماده نهایی‌سازی.",
   "The BeanPool project": "پروژه BeanPool",
   "The BeanPool project website": "وب‌سایت پروژه BeanPool",
-  "The Commons pool takes on the debt of a project or enterprise that can't pay it": "صندوق مشترک بدهی پروژه یا طرح تجاری‌ای را که قادر به پرداخت آن نیست بر عهده می‌گیرد",
+  "The Commons takes on the debt of a project or enterprise that can't pay it": "مشاع بدهی پروژه یا طرح تجاری‌ای را که قادر به پرداخت آن نیست بر عهده می‌گیرد",
   "The Commons pot holds {pot}, less than the {needed} this needs. The pot fills from fees and demurrage.": "صندوق عمومی دارای {pot} است که کمتر از {needed} مورد نیاز است. صندوق از کارمزدها پر می‌شود.",
   "The Community Commons is a self-sustaining fund that redistributes value back to the community through democratically-voted projects.": "مشاع جامعه صندوقی خودکفا است که از طریق پروژه‌های منتخب با رأی‌گیری دموکراتیک، ارزش را به جامعه بازمی‌گرداند.",
   "The Pulse": "نبض",
@@ -2182,7 +2180,7 @@
   "Total\u0004a price for the whole job": "مجموع",
   "Touches: {what}": "مربوط به: {what}",
   "Trade Partners": "شرکای مبادله",
-  "Transaction Fee": "کارمزد معامله",
+  "Market fee": "کارمزد بازار",
   "Transfer failed": "انتقال ناموفق بود",
   "Translated by machine: some words may be wrong.": "ترجمه ماشینی است: ممکن است برخی کلمه‌ها غلط باشند.",
   "Transparency metrics for your local off-grid database cache. Structural check verifies zero data corruption.": "معیارهای شفافیت برای حافظه پنهان پایگاه داده محلی و مستقل شما. بررسی ساختاری عدم وجود هرگونه خرابی داده را تأیید می‌کند.",
@@ -2275,7 +2273,7 @@
   "View {name}'s public profile": "مشاهده نمایه عمومی {name}",
   "Visible when you enter a trade": "هنگام ورود به یک مبادله قابل مشاهده است",
   "Voice credits": "اعتبار رأی",
-  "Voice credits come from your {trades} — the beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.": "اعتبار رأی از {trades} شما می‌آید — لوبیایی که با دیگر اعضا معامله کرده‌اید، تا سقف مشخصی برای هر طرف معامله محاسبه می‌شود. در هر تصمیم‌گیری درباره پول جامعه، دوباره کل مقدار را دریافت می‌کنید؛ آن‌ها هرگز تمام نمی‌شوند. رأی‌گیری درباره پول جامعه پس از اولین معامله انجام‌شده شما باز می‌شود.",
+  "Voice credits come from your {trades} — the Beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.": "اعتبار رأی از {trades} شما می‌آید — لوبیایی که با دیگر اعضا معامله کرده‌اید، تا سقف مشخصی برای هر طرف معامله محاسبه می‌شود. در هر تصمیم‌گیری درباره پول جامعه، دوباره کل مقدار را دریافت می‌کنید؛ آن‌ها هرگز تمام نمی‌شوند. رأی‌گیری درباره پول جامعه پس از اولین معامله انجام‌شده شما باز می‌شود.",
   "Void\u0004Decision history filter": "باطل‌شده",
   "Void: {reason}": "باطل: {reason}",
   "Vote Count: {count} (Cost: {cost})": "تعداد رأی: {count} (هزینه: {cost})",
@@ -2575,7 +2573,7 @@
   "e.g. Riverside Garden Crew, Solar Guild": "مثلاً گروه باغداری، انجمن انرژی خورشیدی",
   "e.g. Community Tool Shed or Shade House": "مثلاً انبار ابزار جامعه یا گلخانه سایبان‌دار",
   "e.g. Dozen fresh eggs": "مثلاً یک شانه تخم‌مرغ تازه",
-  "e.g. Grant 200 beans to the Tool Library": "مثلاً: اختصاص ۲۰۰ لوبیا به بانک ابزار",
+  "e.g. Grant 200 Beans to the Tool Library": "مثلاً: اختصاص ۲۰۰ لوبیا به بانک ابزار",
   "e.g. Riverbend": "مثلاً ریوربند",
   "e.g. Tend the chicken coop": "مثلاً رسیدگی به لانه مرغ‌ها",
   "e.g. {amount}": "مثلاً {amount}",
@@ -2629,7 +2627,7 @@
   "open\u0004join policy": "آزاد",
   "or join here in your browser": "یا اینجا در مرورگر بپیوندید",
   "passed\u0004Decision status": "تصویب‌شده",
-  "passed queued for funds\u0004Decision status": "تصویب‌شده در صف تأمین بودجه",
+  "passed, waiting for Beans\u0004Decision status": "تصویب‌شده در انتظار لوبیا",
   "pending\u0004deal status": "در انتظار",
   "photo {n}": "عکس {n}",
   "pool\u0004what a Decision touches": "صندوق مشترک",
@@ -2680,9 +2678,9 @@
   "{card} is already on Home": "{card} از قبل در خانه قرار دارد",
   "{card} removed. Add a card brings it back.": "{card} حذف شد. «افزودن کارت» آن را بازمی‌گرداند.",
   "{channel} will no longer appear on your profile.": "{channel} دیگر در نمایه شما نمایش داده نخواهد شد.",
-  "{community} owes this community {n} bean of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.|{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.": {
-    "one": "جامعه {community} به این جامعه معادل {n} لوبیا کار بدهکار است. سفارش این آگهی بخشی از آن را بازمی‌گرداند — لوبیاها از صندوق عمومی تأمین شده و بدهی کاهش می‌یابد.",
-    "other": "جامعه {community} به این جامعه معادل {n} لوبیا کار بدهکار است. سفارش این آگهی بخشی از آن را بازمی‌گرداند — لوبیاها از صندوق عمومی تأمین شده و بدهی کاهش می‌یابد."
+  "{community} owes this community {n} Bean of work. Commissioning this listing calls some of that in — the Beans come from the Commons, and the tab comes down.|{community} owes this community {n} Beans of work. Commissioning this listing calls some of that in — the Beans come from the Commons, and the tab comes down.": {
+    "one": "جامعه {community} به این جامعه معادل {n} لوبیا کار بدهکار است. سفارش این آگهی بخشی از آن را بازمی‌گرداند — لوبیاها از مشاع تأمین شده و بدهی کاهش می‌یابد.",
+    "other": "جامعه {community} به این جامعه معادل {n} لوبیا کار بدهکار است. سفارش این آگهی بخشی از آن را بازمی‌گرداند — لوبیاها از مشاع تأمین شده و بدهی کاهش می‌یابد."
   },
   "{date}, {time}": "{date}، {time}",
   "{days} {hours} left": "{days} {hours} باقی‌مانده",
@@ -2698,8 +2696,8 @@
   "{items} and {last}": "{items} و {last}",
   "{kind} · {words}": "{kind} · {words}",
   "{km} away": "{km} دور",
-  "{label} If an inactive account is pruned with a negative balance, the Commons Pool pays off their outstanding debt to maintain zero-sum equilibrium.": "{label} اگر یک حساب غیرفعال با موجودی منفی پاک‌سازی شود، صندوق مشترک بدهی معوقه آن را تسویه می‌کند تا تعادل مجموع صفر حفظ شود.",
-  "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons Pool to recycle the dormant value.": "{label} اگر یک حساب غیرفعال با موجودی مثبت پاک‌سازی شود، جامعه مازاد را بازپس می‌گیرد و به صندوق مشترک منتقل می‌کند تا ارزش راکد را دوباره به گردش درآورد.",
+  "{label} If an inactive account is pruned with a negative balance, the Commons pays off their outstanding debt to maintain zero-sum equilibrium.": "{label} اگر یک حساب غیرفعال با موجودی منفی پاک‌سازی شود، مشاع بدهی معوقه آن را تسویه می‌کند تا تعادل مجموع صفر حفظ شود.",
+  "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons to recycle the dormant value.": "{label} اگر یک حساب غیرفعال با موجودی مثبت پاک‌سازی شود، جامعه مازاد را بازپس می‌گیرد و به مشاع منتقل می‌کند تا ارزش راکد را دوباره به گردش درآورد.",
   "{label} ✓": "{label} ✓",
   "{label}, price falling": "{label}، قیمت رو به کاهش",
   "{label}, price rising": "{label}، قیمت رو به افزایش",
@@ -2725,7 +2723,7 @@
   "{name} came back, so the vote closed.": "{name} بازگشت، بنابراین رأی‌گیری بسته شد.",
   "{name} can't be chosen as lead, so the vote closed.": "{name} نمی‌تواند به عنوان ارشد انتخاب شود، بنابراین رأی‌گیری بسته شد.",
   "{name} has been unblocked.": "{name} از مسدودی خارج شد.",
-  "{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.": "{name} بدهی ندارد. حذف او هزینه‌ای برای صندوق مشترک ندارد، که در حال حاضر حاوی {pool} است.",
+  "{name} has no debt. Removing them charges nothing to the Commons, which currently holds {pool}.": "{name} بدهی ندارد. حذف او هزینه‌ای برای مشاع ندارد، که در حال حاضر حاوی {pool} است.",
   "{name} has recorded no node activity for 30+ days. More than half of the other collaborators saying yes moves the leader role. Each proposal is open for 14 days. If the leader returns first, the proposal closes.": "{name} بیش از ۳۰ روز است که هیچ فعالیتی در گره ثبت نکرده است. موافقت بیش از نیمی از سایر همکاران، نقش رهبری را منتقل می‌کند. هر پیشنهاد به مدت ۱۴ روز باز است. اگر رهبر زودتر بازگردد، پیشنهاد بسته می‌شود.",
   "{name} has recorded no node activity for 30+ days. More than half of the other keepers saying yes moves the lead role. Each proposal is open for 14 days. If the lead returns first, the proposal closes.": "{name} بیش از ۳۰ روز است که هیچ فعالیتی در گره ثبت نکرده است. موافقت بیش از نیمی از سایر مدیران، نقش مدیریت ارشد را منتقل می‌کند. هر پیشنهاد به مدت ۱۴ روز باز است. اگر مدیر ارشد زودتر بازگردد، پیشنهاد بسته می‌شود.",
   "{name} hasn't been active for {n} day. Only convenors appointed by {date} can choose a new lead, and there are none, so no vote can open.|{name} hasn't been active for {n} days. Only convenors appointed by {date} can choose a new lead, and there are none, so no vote can open.": {
@@ -2755,9 +2753,9 @@
   "{name} was saved in this browser from another tab or window, so nothing here replaced it. A browser holds one account.": "{name} از زبانه یا پنجرهٔ دیگری در این مرورگر ذخیره شد، پس چیزی در اینجا جای آن را نگرفت. هر مرورگر فقط یک حساب دارد.",
   "{name} • Current: {price}": "{name} • فعلی: {price}",
   "{name}'s 12 words": "12 واژهٔ {name}",
-  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
-    "one": "موجودی {name} برابر −{n} لوبیا است. حذف او این {n} را از صندوق مشترک کسر می‌کند، که در حال حاضر حاوی {pool} است.",
-    "other": "موجودی {name} برابر −{n} لوبیا است. حذف او این {n} را از صندوق مشترک کسر می‌کند، که در حال حاضر حاوی {pool} است."
+  "{name}'s balance is −{n} Bean. Removing them charges that {n} to the Commons, which currently holds {pool}.|{name}'s balance is −{n} Beans. Removing them charges that {n} to the Commons, which currently holds {pool}.": {
+    "one": "موجودی {name} برابر −{n} لوبیا است. حذف او این {n} را از مشاع کسر می‌کند، که در حال حاضر حاوی {pool} است.",
+    "other": "موجودی {name} برابر −{n} لوبیا است. حذف او این {n} را از مشاع کسر می‌کند، که در حال حاضر حاوی {pool} است."
   },
   "{name}'s key is kept on this device too: write down {name}'s 12 words to keep {name}.": "کلید {name} هم روی این دستگاه نگه داشته شده است: برای حفظ {name}، 12 واژهٔ {name} را بنویسید.",
   "{name}'s key is kept on this device. Write down its 12 words to keep it.": "کلید {name} روی این دستگاه نگهداری می‌شود. ۱۲ کلمه آن را یادداشت کنید تا آن را حفظ نمایید.",
@@ -2785,10 +2783,6 @@
   "{n} active session|{n} active sessions": {
     "one": "{n} نشست فعال",
     "other": "{n} نشست فعال"
-  },
-  "{n} credit|{n} credits": {
-    "one": "{n} اعتبار",
-    "other": "{n} اعتبار"
   },
   "{n} day ago|{n} days ago": {
     "one": "{n} روز پیش",
@@ -3034,8 +3028,8 @@
   "🌳 Community Tree": "🌳 درخت جامعه",
   "🌳 Tree": "🌳 درخت",
   "🌴 Holiday mode is on — turn it off in Settings before trading.": "🌴 حالت تعطیلات روشن است — پیش از معامله آن را در تنظیمات خاموش کنید.",
-  "🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account.": "🎉 این طرح تجاری به هدف تأمین مالی خود رسید! وجوه تعهدشده با امنیت در حساب طرح تجاری نگهداری می‌شوند.",
-  "🎉 This project reached its funding goal! Pledged funds are held securely in the project's account.": "🎉 این پروژه به هدف تأمین مالی خود رسید! وجوه تعهدشده با امنیت در حساب پروژه نگهداری می‌شوند.",
+  "🎉 This enterprise reached its funding goal! Pledged Beans are held securely in the enterprise's account.": "🎉 این طرح تجاری به هدف تأمین مالی خود رسید! لوبیاهای تعهدشده با امنیت در حساب طرح تجاری نگهداری می‌شوند.",
+  "🎉 This project reached its funding goal! Pledged Beans are held securely in the project's account.": "🎉 این پروژه به هدف تأمین مالی خود رسید! لوبیاهای تعهدشده با امنیت در حساب پروژه نگهداری می‌شوند.",
   "🎟️ Invite Someone": "🎟️ دعوت از یک فرد",
   "🎟️ Invites": "🎟️ دعوت‌ها",
   "🎟️ Invites ({n})|🎟️ Invites ({n})": {
@@ -4224,19 +4218,19 @@
     "one": "خط اعتباری نگه‌داشته‌شده برای توقف در {n} روز به پایان می‌رسد",
     "other": "خط اعتباری نگه‌داشته‌شده برای توقف در {n} روز به پایان می‌رسد"
   },
-  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "توقف فصلی خط اعتباری شما را تا {date} در سطح {n} لوبیا حفظ کرده و آگهی‌های فعال را متوقف می‌کند تا اعضا نتوانند خرید کنند. هر همکاری در هر زمان می‌تواند آن را از سر بگیرد.",
     "other": "توقف فصلی خط اعتباری شما را تا {date} در سطح {n} لوبیا حفظ کرده و آگهی‌های فعال را متوقف می‌کند تا اعضا نتوانند خرید کنند. هر همکاری در هر زمان می‌تواند آن را از سر بگیرد."
   },
-  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "توقف فصلی خط اعتباری شما را تا ۹۰ روز در سطح {n} لوبیا حفظ کرده و آگهی‌های فعال را متوقف می‌کند تا اعضا نتوانند خرید کنند. هر همکاری در هر زمان می‌تواند آن را از سر بگیرد.",
     "other": "توقف فصلی خط اعتباری شما را تا ۹۰ روز در سطح {n} لوبیا حفظ کرده و آگهی‌های فعال را متوقف می‌کند تا اعضا نتوانند خرید کنند. هر همکاری در هر زمان می‌تواند آن را از سر بگیرد."
   },
-  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "توقف فصلی خط اعتباری شما را تا {date} در سطح {n} لوبیا حفظ کرده و آگهی‌های فعال را متوقف می‌کند تا اعضا نتوانند خرید کنند. هر مدیری در هر زمان می‌تواند آن را از سر بگیرد.",
     "other": "توقف فصلی خط اعتباری شما را تا {date} در سطح {n} لوبیا حفظ کرده و آگهی‌های فعال را متوقف می‌کند تا اعضا نتوانند خرید کنند. هر مدیری در هر زمان می‌تواند آن را از سر بگیرد."
   },
-  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "توقف فصلی خط اعتباری شما را تا ۹۰ روز در سطح {n} لوبیا حفظ کرده و آگهی‌های فعال را متوقف می‌کند تا اعضا نتوانند خرید کنند. هر مدیری در هر زمان می‌تواند آن را از سر بگیرد.",
     "other": "توقف فصلی خط اعتباری شما را تا ۹۰ روز در سطح {n} لوبیا حفظ کرده و آگهی‌های فعال را متوقف می‌کند تا اعضا نتوانند خرید کنند. هر مدیری در هر زمان می‌تواند آن را از سر بگیرد."
   },

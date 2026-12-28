@@ -821,7 +821,7 @@
   "Browse files": "Αναζήτηση αρχείων",
   "Offer": "Προσφορά",
   "Need": "Ζήτηση",
-  "💸 {cash} for fuel or materials, at cost. Time and tools are beans. Agree the details in chat — the app never handles the money.": "💸 {cash} για καύσιμα ή υλικά, σε τιμή κόστους. Ο χρόνος και τα εργαλεία είναι φασόλια. Συμφωνήστε τις λεπτομέρειες στη συνομιλία — η εφαρμογή δεν διαχειρίζεται ποτέ χρήματα.",
+  "💸 {cash} for fuel or materials, at cost. Time and tools are Beans. Agree the details in chat — the app never handles the money.": "💸 {cash} για καύσιμα ή υλικά, σε τιμή κόστους. Ο χρόνος και τα εργαλεία είναι φασόλια. Συμφωνήστε τις λεπτομέρειες στη συνομιλία — η εφαρμογή δεν διαχειρίζεται ποτέ χρήματα.",
   "Cash also needed": "Χρειάζονται και μετρητά",
   "Cash offered too": "Προσφέρονται και μετρητά",
   "Only {group} can see this": "Μόνο η ομάδα {group} μπορεί να το δει αυτό",
@@ -853,7 +853,7 @@
   "Already Updated": "Έχει ήδη ενημερωθεί",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "Αυτή η συναλλαγή έχει ήδη ακυρωθεί ή ολοκληρωθεί σε άλλη συσκευή. Η ροή σας θα ανανεωθεί αυτόματα.",
   "✅ Deal Completed": "✅ Η συμφωνία ολοκληρώθηκε",
-  "This deal has concluded successfully and credits have been processed on the Ledger.": "Αυτή η συμφωνία ολοκληρώθηκε επιτυχώς και οι πιστώσεις καταχωρήθηκαν στο Καθολικό.",
+  "This deal has concluded successfully and the Beans have been processed on the Ledger.": "Αυτή η συμφωνία ολοκληρώθηκε επιτυχώς και τα φασόλια καταχωρήθηκαν στο Καθολικό.",
   "✏️ Edit Post": "✏️ Επεξεργασία ανάρτησης",
   "Title": "Τίτλος",
   "Description": "Περιγραφή",
@@ -1374,7 +1374,7 @@
   "Failed to create group": "Αποτυχία δημιουργίας ομάδας",
   "Create a Group": "Δημιουργία ομάδας",
   "Close create group modal": "Κλείσιμο παραθύρου δημιουργίας ομάδας",
-  "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust or voting standing.": "Μια ομάδα είναι ένα μέρος για να μιλάτε με ορισμένα άτομα αντί για όλους. Δεν διακρατά φασόλια και δεν παρέχει εμπιστοσύνη ή δικαίωμα ψήφου.",
+  "A group is a place to talk to some people rather than everyone. It does not hold Beans and gives you no extra trust or votes.": "Μια ομάδα είναι ένα μέρος για να μιλάτε με ορισμένα άτομα αντί για όλους. Δεν διακρατά φασόλια και δεν παρέχει εμπιστοσύνη ή δικαίωμα ψήφου.",
   "Group Name *": "Όνομα ομάδας *",
   "e.g. Riverside Garden Crew, Solar Guild": "π.χ. Ομάδα Κήπου, Ηλιακή Συντεχνία",
   "Purpose / Description": "Σκοπός / Περιγραφή",
@@ -2118,8 +2118,6 @@
   },
   "Join policy: {policy}": "Πολιτική συμμετοχής: {policy}",
   "View Details →": "Προβολή λεπτομερειών →",
-  "About the Commons Pool": "Σχετικά με το Κοινό Ταμείο",
-  "Commons Pool": "Κοινό Ταμείο",
   "Voice credits": "Πιστώσεις ψήφου",
   "For money votes · opens after your first completed trade": "Για ψηφοφορίες χρημάτων · ενεργοποιείται μετά την πρώτη σου ολοκληρωμένη συναλλαγή",
   "For money votes · from completed trades · N votes cost N×N": "Για ψηφοφορίες χρημάτων · από ολοκληρωμένες συναλλαγές · N ψήφοι κοστίζουν N×N",
@@ -2195,7 +2193,7 @@
   "HOW TO USE THE APP": "ΠΩΣ ΝΑ ΧΡΗΣΙΜΟΠΟΙΗΣΕΙΣ ΤΗΝ ΕΦΑΡΜΟΓΗ",
   "THE BEANPOOL PROJECT": "ΤΟ ΕΡΓΟ BEANPOOL",
   "The public website, to share with friends": "Ο δημόσιος ιστότοπος, για να τον μοιραστείς με φίλους",
-  "BeanPool: trade with your neighbours using beans. {url}": "BeanPool: κάνε συναλλαγές με τους γείτονές σου χρησιμοποιώντας φασόλια. {url}",
+  "BeanPool: trade with your neighbours using Beans. {url}": "BeanPool: κάνε συναλλαγές με τους γείτονές σου χρησιμοποιώντας φασόλια. {url}",
   "Share beanpool.org": "Κοινοποίηση beanpool.org",
   "BeanPool v{version} ({build})": "BeanPool v{version} ({build})",
   "Guide version {version} · built into the app": "Έκδοση οδηγού {version} · ενσωματωμένη στην εφαρμογή",
@@ -2381,27 +2379,27 @@
   "Show more avatars": "Εμφάνιση περισσότερων avatar",
   "Use Selected Avatar": "Χρήση επιλεγμένου avatar",
   "My Trade": "Οι συναλλαγές μου",
-  "Credits transacted through community exchange": "Πιστώσεις που διακινούνται μέσω κοινοτικών συναλλαγών",
-  "Transaction Fee": "Τέλος συναλλαγής",
-  "Flat 1.5% fee on completed marketplace trades (direct member transfers are free)": "Σταθερό τέλος 1.5% σε ολοκληρωμένες συναλλαγές στην αγορά (οι άμεσες μεταφορές μεταξύ μελών είναι δωρεάν)",
+  "Beans transacted through community exchange": "Φασόλια που διακινούνται μέσω κοινοτικών συναλλαγών",
+  "Market fee": "Τέλος αγοράς",
+  "Flat {rate} market fee on completed marketplace trades (direct member transfers are free)": "Σταθερό τέλος αγοράς {rate} σε ολοκληρωμένες συναλλαγές στην αγορά (οι άμεσες μεταφορές μεταξύ μελών είναι δωρεάν)",
   "Circulation Fee": "Τέλος κυκλοφορίας",
   "Progressive monthly contribution from positive balances": "Κλιμακωτή μηνιαία συνεισφορά από θετικά υπόλοιπα",
   "Community fund growing from all community and circulation fee contributions": "Κοινοτικό ταμείο που μεγαλώνει από όλες τις συνεισφορές της κοινότητας και των τελών κυκλοφορίας",
   "Decisions & Polls": "Αποφάσεις & Ψηφοφορίες",
   "Binding Decisions and feed Polls (1m1v for roles/polls; QV for pool grants)": "Δεσμευτικές Αποφάσεις και ψηφοφορίες στη ροή (1m1v για ρόλους/ψηφοφορίες, QV για επιχορηγήσεις ταμείου)",
   "Enterprises & Grants": "Εγχειρήματα & Επιχορηγήσεις",
-  "Passed initiatives funded automatically from the Commons Pool": "Εγκεκριμένες πρωτοβουλίες που χρηματοδοτούνται αυτόματα από το Κοινό Ταμείο",
+  "Passed initiatives funded automatically from the Commons": "Εγκεκριμένες πρωτοβουλίες που χρηματοδοτούνται αυτόματα από τα Κοινά",
   "How It Works": "Πώς λειτουργεί",
   "The Community Commons is a self-sustaining fund that redistributes value back to the community through democratically-voted projects.": "Τα Κοινά της Κοινότητας είναι ένα αυτοσυντηρούμενο ταμείο που αναδιανέμει αξία πίσω στην κοινότητα μέσω δημοκρατικά ψηφισμένων έργων.",
   "CURRENT COMMONS BALANCE": "ΤΡΕΧΟΝ ΥΠΟΛΟΙΠΟ ΚΟΙΝΟΥ ΤΑΜΕΙΟΥ",
   "SOLVENCY & ACCOUNT PRUNING": "ΦΕΡΕΓΓΥΟΤΗΤΑ & ΕΚΚΑΘΑΡΙΣΗ ΛΟΓΑΡΙΑΣΜΩΝ",
   "As a zero-sum mutual credit network, pruning inactive accounts requires balancing the ledger:": "Ως δίκτυο αμοιβαίας πίστωσης μηδενικού αθροίσματος, η εκκαθάριση ανενεργών λογαριασμών απαιτεί εξισορρόπηση του καθολικού:",
-  "{label} If an inactive account is pruned with a negative balance, the Commons Pool pays off their outstanding debt to maintain zero-sum equilibrium.": "{label} Εάν ένας ανενεργός λογαριασμός εκκαθαριστεί με αρνητικό υπόλοιπο, το Κοινό Ταμείο εξοφλεί το ανεξόφλητο χρέος του για να διατηρηθεί η ισορροπία μηδενικού αθροίσματος.",
+  "{label} If an inactive account is pruned with a negative balance, the Commons pays off their outstanding debt to maintain zero-sum equilibrium.": "{label} Εάν ένας ανενεργός λογαριασμός εκκαθαριστεί με αρνητικό υπόλοιπο, τα Κοινά εξοφλούν το ανεξόφλητο χρέος του για να διατηρηθεί η ισορροπία μηδενικού αθροίσματος.",
   "Bad Debt Payouts:": "Κάλυψη επισφαλών χρεών:",
-  "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons Pool to recycle the dormant value.": "{label} Εάν ένας ανενεργός λογαριασμός εκκαθαριστεί με θετικό υπόλοιπο, η κοινότητα ανακτά το πλεόνασμα, μεταφέροντάς το στο Κοινό Ταμείο για να ανακυκλώσει την αδρανή αξία.",
+  "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons to recycle the dormant value.": "{label} Εάν ένας ανενεργός λογαριασμός εκκαθαριστεί με θετικό υπόλοιπο, η κοινότητα ανακτά το πλεόνασμα, μεταφέροντάς το στα Κοινά για να ανακυκλώσει την αδρανή αξία.",
   "Surplus Reclaims:": "Ανάκτηση πλεονάσματος:",
   "Circulation Fees": "Τέλη κυκλοφορίας",
-  "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each tier is charged at that tier's rate.": "Το τέλος κυκλοφορίας είναι μια {contribution} από θετικά υπόλοιπα. Όπως και στα κλιμακωτά τέλη, μόνο το μέρος του υπολοίπου σου μέσα σε κάθε κλίμακα χρεώνεται με τον συντελεστή αυτής της κλίμακας.",
+  "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each bracket is charged at that bracket's rate.": "Το τέλος κυκλοφορίας είναι μια {contribution} από θετικά υπόλοιπα. Όπως και στα κλιμακωτά τέλη, μόνο το μέρος του υπολοίπου σου μέσα σε κάθε κλίμακα χρεώνεται με τον συντελεστή αυτής της κλίμακας.",
   "progressive monthly contribution": "κλιμακωτή μηνιαία συνεισφορά",
   "{rate}%": "{rate}%",
   "EXAMPLE": "ΠΑΡΑΔΕΙΓΜΑ",
@@ -2416,18 +2414,14 @@
     "one": "{n} ψήφος",
     "other": "{n} ψήφοι"
   },
-  "{n} credit|{n} credits": {
-    "one": "{n} πίστωση",
-    "other": "{n} πιστώσεις"
-  },
-  "HOW CREDITS ARE EARNED": "ΠΩΣ ΚΕΡΔΙΖΟΝΤΑΙ ΟΙ ΠΙΣΤΩΣΕΙΣ",
-  "Voice credits come from your {trades} — the beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.": "Οι πιστώσεις ψήφου προέρχονται από τις {trades} σου — τα φασόλια που έχεις ανταλλάξει με άλλα μέλη, υπολογισμένα μέχρι ένα όριο ανά συναλλασσόμενο. Λαμβάνεις ξανά ολόκληρο το ποσό σε κάθε Απόφαση για κοινοτικά χρήματα· δεν εξαντλούνται ποτέ. Η ψηφοφορία για κοινοτικά χρήματα ανοίγει μετά την πρώτη σου ολοκληρωμένη συναλλαγή.",
+  "HOW VOICE CREDITS ARE EARNED": "ΠΩΣ ΚΕΡΔΙΖΟΝΤΑΙ ΟΙ ΠΙΣΤΩΣΕΙΣ ΨΗΦΟΥ",
+  "Voice credits come from your {trades} — the Beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.": "Οι πιστώσεις ψήφου προέρχονται από τις {trades} σου — τα φασόλια που έχεις ανταλλάξει με άλλα μέλη, υπολογισμένα μέχρι ένα όριο ανά συναλλασσόμενο. Λαμβάνεις ξανά ολόκληρο το ποσό σε κάθε Απόφαση για κοινοτικά χρήματα· δεν εξαντλούνται ποτέ. Η ψηφοφορία για κοινοτικά χρήματα ανοίγει μετά την πρώτη σου ολοκληρωμένη συναλλαγή.",
   "completed trades": "ολοκληρωμένες συναλλαγές",
   "PROCESS": "ΔΙΑΔΙΚΑΣΙΑ",
   "2. Voting opens at once and runs for 7 days; members who joined before it opened can vote": "2. Η ψηφοφορία ανοίγει αμέσως και διαρκεί 7 ημέρες· τα μέλη που εγγράφηκαν πριν από την έναρξή της μπορούν να ψηφίσουν",
   "3. Ballots are secret — everyone sees the totals and their own vote": "3. Οι ψηφοφορίες είναι μυστικές — όλοι βλέπουν τα σύνολα και τη δική τους ψήφο",
   "4. Votes on community money cost voice credits; other Decisions are one member, one vote": "4. Οι ψήφοι για κοινοτικά χρήματα κοστίζουν πιστώσεις ψήφου· οι άλλες Αποφάσεις είναι ένα μέλος, μία ψήφος",
-  "5. At close, passed Decisions execute automatically — the node transfers approved funds to the enterprise account.": "5. Με τη λήξη, οι εγκεκριμένες Αποφάσεις εκτελούνται αυτόματα — ο κόμβος μεταφέρει τα εγκεκριμένα κεφάλαια στον λογαριασμό του εγχειρήματος.",
+  "5. At close, passed Decisions execute automatically — your community's server transfers the approved Beans to the enterprise account.": "5. Με τη λήξη, οι εγκεκριμένες Αποφάσεις εκτελούνται αυτόματα — ο κόμβος μεταφέρει τα εγκεκριμένα φασόλια στον λογαριασμό του εγχειρήματος.",
   "Community Commons": "Κοινά της Κοινότητας",
   "Suspend Member": "Αναστολή μέλους",
   "Unsuspend Member": "Άρση αναστολής μέλους",
@@ -2447,7 +2441,7 @@
   "PASSED": "ΕΓΚΡΙΘΗΚΕ",
   "FAILED": "ΑΠΟΡΡΙΦΘΗΚΕ",
   "UNRESOLVED": "ΑΝΕΠΙΛΥΤΗ",
-  "PASSED QUEUED FOR FUNDS": "ΕΓΚΡΙΘΗΚΕ – ΣΕ ΑΝΑΜΟΝΗ ΚΕΦΑΛΑΙΩΝ",
+  "PASSED, WAITING FOR BEANS": "ΕΓΚΡΙΘΗΚΕ – ΣΕ ΑΝΑΜΟΝΗ ΦΑΣΟΛΙΩΝ",
   "EXECUTION PENDING GRACE": "ΕΚΤΕΛΕΣΗ ΣΕ ΠΕΡΙΟΔΟ ΧΑΡΙΤΟΣ",
   "EXECUTION BLOCKED": "ΕΚΤΕΛΕΣΗ ΣΕ ΑΝΑΣΤΟΛΗ",
   "EXECUTION VOID": "ΑΚΥΡΗ ΕΚΤΕΛΕΣΗ",
@@ -2481,15 +2475,15 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ Έχεις μια ανοιχτή απόφαση. Περίμενε να ολοκληρωθεί πριν ανοίξεις άλλη.",
   "No open decisions right now": "Δεν υπάρχουν ανοιχτές αποφάσεις αυτή τη στιγμή",
   "Community decisions appear here when members propose binding actions.": "Οι αποφάσεις της κοινότητας εμφανίζονται εδώ όταν τα μέλη προτείνουν δεσμευτικές ενέργειες.",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
-    "one": "Τα υπόλοιπα είναι ιδιωτικά: μόνο τα μέλη που μπορούν να ψηφίσουν εδώ βλέπουν το υπόλοιπο και τυχόν χρέη του μέλους {name}. Το Κοινό Ταμείο περιέχει {n} φασόλι.",
-    "other": "Τα υπόλοιπα είναι ιδιωτικά: μόνο τα μέλη που μπορούν να ψηφίσουν εδώ βλέπουν το υπόλοιπο και τυχόν χρέη του μέλους {name}. Το Κοινό Ταμείο περιέχει {n} φασόλια."
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Beans.": {
+    "one": "Τα υπόλοιπα είναι ιδιωτικά: μόνο τα μέλη που μπορούν να ψηφίσουν εδώ βλέπουν το υπόλοιπο και τυχόν χρέη του μέλους {name}. Τα Κοινά περιέχουν {n} φασόλι.",
+    "other": "Τα υπόλοιπα είναι ιδιωτικά: μόνο τα μέλη που μπορούν να ψηφίσουν εδώ βλέπουν το υπόλοιπο και τυχόν χρέη του μέλους {name}. Τα Κοινά περιέχουν {n} φασόλια."
   },
-  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
-    "one": "Το υπόλοιπο του μέλους {name} είναι −{n} φασόλι. Η αφαίρεσή του χρεώνει αυτό το {n} στο Κοινό Ταμείο, το οποίο αυτή τη στιγμή διαθέτει {pool}.",
-    "other": "Το υπόλοιπο του μέλους {name} είναι −{n} φασόλια. Η αφαίρεσή του χρεώνει αυτά τα {n} στο Κοινό Ταμείο, το οποίο αυτή τη στιγμή διαθέτει {pool}."
+  "{name}'s balance is −{n} Bean. Removing them charges that {n} to the Commons, which currently holds {pool}.|{name}'s balance is −{n} Beans. Removing them charges that {n} to the Commons, which currently holds {pool}.": {
+    "one": "Το υπόλοιπο του μέλους {name} είναι −{n} φασόλι. Η αφαίρεσή του χρεώνει αυτό το {n} στα Κοινά, τα οποία αυτή τη στιγμή διαθέτουν {pool}.",
+    "other": "Το υπόλοιπο του μέλους {name} είναι −{n} φασόλια. Η αφαίρεσή του χρεώνει αυτά τα {n} στα Κοινά, τα οποία αυτή τη στιγμή διαθέτουν {pool}."
   },
-  "{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.": "Το μέλος {name} δεν έχει χρέος. Η αφαίρεσή του δεν χρεώνει τίποτα στο Κοινό Ταμείο, το οποίο αυτή τη στιγμή διαθέτει {pool}.",
+  "{name} has no debt. Removing them charges nothing to the Commons, which currently holds {pool}.": "Το μέλος {name} δεν έχει χρέος. Η αφαίρεσή του δεν χρεώνει τίποτα στα Κοινά, τα οποία αυτή τη στιγμή διαθέτουν {pool}.",
   "Quadratic": "Τετραγωνική",
   "1m1v": "1m1v",
   "a member": "ένα μέλος",
@@ -2502,9 +2496,9 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "Καταμέτρηση: Ναι {yes} ({pct}%) · Όχι {no}",
   "Needs {pct}%": "Απαιτείται {pct}%",
   "Support progress": "Πρόοδος υποστήριξης",
-  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
-    "one": "Ψήφοι: {count} (Κόστος: {n} πίστωση)",
-    "other": "Ψήφοι: {count} (Κόστος: {n} πιστώσεις)"
+  "Votes: {count} (Cost: {n} voice credit)|Votes: {count} (Cost: {n} voice credits)": {
+    "one": "Ψήφοι: {count} (Κόστος: {n} πίστωση ψήφου)",
+    "other": "Ψήφοι: {count} (Κόστος: {n} πιστώσεις ψήφου)"
   },
   "Decrease votes": "Μείωση ψήφων",
   "Decreases vote count from {n}": "Μειώνει τον αριθμό ψήφων από {n}",
@@ -2586,11 +2580,11 @@
   "Remove a lead keeper or project leader": "Αφαίρεση επικεφαλής υπευθύνου ή επικεφαλής έργου",
   "Replace an enterprise's lead keeper or a project's leader": "Αντικατάσταση του επικεφαλής υπευθύνου εγχειρήματος ή του επικεφαλής έργου",
   "Give Beans to a project or enterprise": "Χορήγηση φασολιών σε έργο ή εγχείρημα",
-  "Pay Beans from the Commons pool straight into a project's or enterprise's account": "Πληρωμή φασολιών από το κοινό ταμείο απευθείας στον λογαριασμό έργου ή εγχειρήματος",
+  "Pay Beans from the Commons straight into a project's or enterprise's account": "Πληρωμή φασολιών από τα Κοινά απευθείας στον λογαριασμό έργου ή εγχειρήματος",
   "Hardship Grant": "Έκτακτο βοήθημα",
-  "Direct emergency support grant from Commons pool to a member": "Άμεσο έκτακτο βοήθημα στήριξης από το κοινό ταμείο προς ένα μέλος",
+  "Direct emergency support grant from the Commons to a member": "Άμεσο έκτακτο βοήθημα στήριξης από τα Κοινά προς ένα μέλος",
   "Pay off a project's or enterprise's debt": "Εξόφληση χρέους έργου ή εγχειρήματος",
-  "The Commons pool takes on the debt of a project or enterprise that can't pay it": "Το κοινό ταμείο αναλαμβάνει το χρέος έργου ή εγχειρήματος που δεν μπορεί να το πληρώσει",
+  "The Commons takes on the debt of a project or enterprise that can't pay it": "Τα Κοινά αναλαμβάνουν το χρέος έργου ή εγχειρήματος που δεν μπορεί να το πληρώσει",
   "Missing leader": "Λείπει ο επικεφαλής",
   "Please enter the leader's callsign or public key.": "Παρακαλώ εισάγαγε το διακριτικό ή το δημόσιο κλειδί του επικεφαλής.",
   "The leader to remove: callsign or public key": "Ο επικεφαλής προς αφαίρεση: διακριτικό ή δημόσιο κλειδί",
@@ -2618,7 +2612,7 @@
   "Failed to propose decision": "Αποτυχία πρότασης απόφασης",
   "Close modal": "Κλείσιμο παραθύρου",
   "What does this decision touch? (§3.6)": "Τι αφορά αυτή η απόφαση; (§3.6)",
-  "e.g. Grant 200 beans to the Tool Library": "π.χ. Χορήγηση 200 φασολιών στη Δανειστική Βιβλιοθήκη Εργαλείων",
+  "e.g. Grant 200 Beans to the Tool Library": "π.χ. Χορήγηση 200 φασολιών στη Δανειστική Βιβλιοθήκη Εργαλείων",
   "Description & Case": "Περιγραφή & Σκεπτικό",
   "Explain why this decision is needed, what will be done, and who is responsible.": "Εξήγησε γιατί χρειάζεται αυτή η απόφαση, τι θα γίνει και ποιος είναι υπεύθυνος.",
   "Select Specific Effect": "Επιλογή συγκεκριμένου αποτελέσματος",
@@ -2723,7 +2717,6 @@
     "one": "{sign}{n} φασόλι",
     "other": "{sign}{n} φασόλια"
   },
-  "Commons pool": "Κοινό ταμείο",
   "About the Commons": "Σχετικά με τα Κοινά",
   "Pause": "Παύση",
   "Green Bean\u0004avatar": "Πράσινο φασόλι",
@@ -2883,7 +2876,7 @@
   "Because of the vouching system, we don't need invasive KYC (Know Your Customer) checks. Trust is maintained peer-to-peer!": "Χάρη στο σύστημα εγγύησης, δεν χρειαζόμαστε παρεμβατικούς ελέγχους ταυτοπροσωπίας (KYC). Η εμπιστοσύνη διατηρείται μεταξύ των μελών!",
   "Invites & Vouching": "Προσκλήσεις & Εγγυήσεις",
   "💡 Pricing Guide": "💡 Οδηγός τιμολόγησης",
-  "BeanPool uses a mutual credit system. Since credits represent real value and time, we recommend following this general pricing guide for your offers and needs.": "Το BeanPool χρησιμοποιεί ένα σύστημα αμοιβαίας πίστωσης. Καθώς οι πιστώσεις αντιπροσωπεύουν πραγματική αξία και χρόνο, συνιστούμε να ακολουθείτε αυτόν τον οδηγό τιμολόγησης για προσφορές και ανάγκες.",
+  "BeanPool uses a mutual credit system. Since Beans represent real value and time, we recommend following this general pricing guide for your offers and needs.": "Το BeanPool χρησιμοποιεί ένα σύστημα αμοιβαίας πίστωσης. Καθώς τα φασόλια αντιπροσωπεύουν πραγματική αξία και χρόνο, συνιστούμε να ακολουθείτε αυτόν τον οδηγό τιμολόγησης για προσφορές και ανάγκες.",
   "SUGGESTED PRICING BRACKETS": "ΠΡΟΤΕΙΝΟΜΕΝΕΣ ΚΛΙΜΑΚΕΣ ΤΙΜΩΝ",
   "Gifts, freebies, and community contributions.": "Δώρα, δωρεάν παροχές και συνεισφορές στην κοινότητα.",
   "Small favours, home produce, quick tasks, or simple tools.": "Μικρές εξυπηρετήσεις, σπιτικά προϊόντα, γρήγορες εργασίες ή απλά εργαλεία.",
@@ -2893,17 +2886,17 @@
   "Browse 500+ community price estimates": "Περιηγηθείτε σε 500+ εκτιμήσεις τιμών της κοινότητας",
   "Browse 500+ Community Estimates →": "Περιήγηση σε 500+ εκτιμήσεις κοινότητας →",
   "These are just guidelines. You are free to negotiate prices with other members based on your own needs and the value of your time!": "Αυτές είναι μόνο κατευθυντήριες γραμμές. Είστε ελεύθεροι να διαπραγματευτείτε τιμές με άλλα μέλη με βάση τις ανάγκες σας και την αξία του χρόνου σας!",
-  "🔒 Transaction Fee": "🔒 Τέλος συναλλαγής",
-  "To protect the integrity of the community ledger, BeanPool applies a flat **1.5% Transaction Fee** on completed marketplace trades. Direct member-to-member transfers are free.": "Για την προστασία του καθολικού, το BeanPool εφαρμόζει σταθερό **τέλος συναλλαγής 1,5%** σε ολοκληρωμένες συναλλαγές στην αγορά. Οι άμεσες μεταφορές μεταξύ μελών είναι δωρεάν.",
-  "**🌱 100% Community-Owned:** This fee is never taken for private profit. All collected credits remain fully inside the Commons Pool to support local project grants and guarantee system solvency.": "**🌱 100% Κοινοτική ιδιοκτησία:** Αυτό το τέλος δεν προορίζεται ποτέ για ιδιωτικό κέρδος. Όλες οι πιστώσεις παραμένουν πλήρως στα Κοινά για επιχορηγήσεις τοπικών έργων και τη διασφάλιση της φερεγγυότητας.",
+  "🔒 Market fee": "🔒 Τέλος αγοράς",
+  "To protect the integrity of the community ledger, BeanPool applies a flat **{rate} market fee** on completed marketplace trades. Direct member-to-member transfers are free.": "Για την προστασία του καθολικού, το BeanPool εφαρμόζει σταθερό **τέλος αγοράς {rate}** σε ολοκληρωμένες συναλλαγές στην αγορά. Οι άμεσες μεταφορές μεταξύ μελών είναι δωρεάν.",
+  "**🌱 100% Community-Owned:** This fee is never taken for private profit. All the Beans collected stay in the Commons to support local project grants and guarantee system solvency.": "**🌱 100% Κοινοτική ιδιοκτησία:** Αυτό το τέλος δεν προορίζεται ποτέ για ιδιωτικό κέρδος. Όλα τα φασόλια που συλλέγονται παραμένουν στα Κοινά για επιχορηγήσεις τοπικών έργων και τη διασφάλιση της φερεγγυότητας.",
   "WHY DO WE COLLECT FEES?": "ΓΙΑΤΙ ΣΥΛΛΕΓΟΥΜΕ ΤΕΛΗ;",
   "Solvency & Balance": "Φερεγγυότητα & Ισορροπία",
-  "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons Pool to cover write-offs of unpaid debts.": "Σε ένα δίκτυο μηδενικού αθροίσματος, η διαγραφή ανενεργών λογαριασμών απαιτεί εξισορρόπηση του καθολικού. Αυτά τα τέλη χρηματοδοτούν τα Κοινά για τη διαγραφή ανεξόφλητων οφειλών.",
+  "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons to cover write-offs of unpaid debts.": "Σε ένα δίκτυο μηδενικού αθροίσματος, η διαγραφή ανενεργών λογαριασμών απαιτεί εξισορρόπηση του καθολικού. Αυτά τα τέλη χρηματοδοτούν τα Κοινά για τη διαγραφή ανεξόφλητων οφειλών.",
   "Circulation Fee Gap": "Κενό τελών κυκλοφορίας",
   "In active economies, members spend earned Beans quickly (staying in the fee-free green zone under 200 Beans). Holding fees alone are insufficient to cover defaults.": "Σε ενεργές οικονομίες, τα μέλη ξοδεύουν γρήγορα τα φασόλια τους (παραμένοντας στην πράσινη ζώνη κάτω των 200 φασολιών). Τα τέλη διακράτησης από μόνα τους δεν επαρκούν για την κάλυψη αθετήσεων.",
   "Community Projects": "Κοινοτικά έργα",
-  "Any surplus in the Commons Pool beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.": "Κάθε πλεόνασμα στα Κοινά πέραν της διατήρησης της φερεγγυότητας ανακυκλώνεται σε έργα της κοινότητας μέσω των Αποφάσεων.",
-  "The **1.5% fee** is only applied when credits are successfully released to the recipient. Trust wallet deposits and cancellations (refunds) are completely fee-exempt.": "Το **τέλος 1,5%** εφαρμόζεται μόνο όταν οι πιστώσεις αποδεσμεύονται επιτυχώς στον παραλήπτη. Οι καταθέσεις και οι ακυρώσεις σε πορτοφόλι καταπιστεύματος απαλλάσσονται πλήρως από τέλη.",
+  "Any surplus in the Commons beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.": "Κάθε πλεόνασμα στα Κοινά πέραν της διατήρησης της φερεγγυότητας ανακυκλώνεται σε έργα της κοινότητας μέσω των Αποφάσεων.",
+  "The **{rate} market fee** is only applied when Beans held in trust are successfully released. Holding them and cancelled deals (the Beans go back) are completely fee-exempt.": "Το **τέλος αγοράς {rate}** εφαρμόζεται μόνο όταν τα φασόλια σε καταπίστευμα αποδεσμεύονται επιτυχώς. Η φύλαξή τους και οι ακυρωμένες συμφωνίες (τα φασόλια επιστρέφουν) απαλλάσσονται πλήρως από τέλη.",
   "Pricing & Fees": "Τιμολόγηση & Τέλη",
   "yesterday": "χθες",
   "{n} day ago|{n} days ago": {
@@ -2995,7 +2988,7 @@
   "Lead convenor\u0004group role": "Επικεφαλής συντονιστής",
   "Lead convenor: {name} (you). Only the lead can remove or demote a convenor, and nobody can remove the lead.": "Επικεφαλής συντονιστής: {name} (εσύ). Μόνο ο επικεφαλής μπορεί να αφαιρέσει ή να υποβιβάσει συντονιστή και κανείς δεν μπορεί να αφαιρέσει τον επικεφαλής.",
   "Lead convenor: {name}. Only the lead can remove or demote a convenor, and nobody can remove the lead.": "Επικεφαλής συντονιστής: {name}. Μόνο ο επικεφαλής μπορεί να αφαιρέσει ή να υποβιβάσει συντονιστή και κανείς δεν μπορεί να αφαιρέσει τον επικεφαλής.",
-  "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust.": "Μια ομάδα είναι ένας χώρος για να μιλάς με ορισμένα άτομα αντί για όλους. Δεν διατηρεί φασόλια και δεν αποδίδει εμπιστοσύνη.",
+  "A group is a place to talk to some people rather than everyone. It does not hold Beans and gives you no extra trust.": "Μια ομάδα είναι ένας χώρος για να μιλάς με ορισμένα άτομα αντί για όλους. Δεν διατηρεί φασόλια και δεν αποδίδει εμπιστοσύνη.",
   "Convenor Tools": "Εργαλεία συντονιστή",
   "Join Policy: {policy}": "Πολιτική συμμετοχής: {policy}",
   "Change join policy": "Αλλαγή πολιτικής συμμετοχής",
@@ -3104,11 +3097,11 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Αυτό το εγχείρημα εκκαθαρίζεται. Οι καταχωρίσεις είναι ανενεργές και δεν μπορούν να αγοραστούν. Οποιοσδήποτε υπεύθυνος μπορεί να το σταματήσει κατά τη διάρκεια της 7ήμερης περιόδου χάριτος.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "Η 7ήμερη περίοδος χάριτος παρήλθε. Έτοιμο για οριστικοποίηση.",
   "Paused for the season": "Σε εποχική παύση",
-  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} Bean until {date}.|Paused for the season. Credit held at {n} Beans until {date}.": {
     "one": "Σε εποχική παύση. Το πιστωτικό όριο παραμένει σε {n} φασόλι έως {date}.",
     "other": "Σε εποχική παύση. Το πιστωτικό όριο παραμένει σε {n} φασόλια έως {date}."
   },
-  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} Bean.|Paused for the season. Credit held at {n} Beans.": {
     "one": "Σε εποχική παύση. Το πιστωτικό όριο παραμένει σε {n} φασόλι.",
     "other": "Σε εποχική παύση. Το πιστωτικό όριο παραμένει σε {n} φασόλια."
   },
@@ -3159,11 +3152,11 @@
   "A member": "Ένα μέλος",
   "Removing {name} as a collaborator": "Αφαίρεση {name} ως συνεργάτη",
   "Removing {name} as a keeper": "Αφαίρεση {name} ως υπευθύνου",
-  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} Bean|Adding {name} as a collaborator, backing {n} Beans": {
     "one": "Προσθήκη {name} ως συνεργάτη, με κάλυψη {n} φασολιού",
     "other": "Προσθήκη {name} ως συνεργάτη, με κάλυψη {n} φασολιών"
   },
-  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} Bean|Adding {name} as a keeper, backing {n} Beans": {
     "one": "Προσθήκη {name} ως υπευθύνου, με κάλυψη {n} φασολιού",
     "other": "Προσθήκη {name} ως υπευθύνου, με κάλυψη {n} φασολιών"
   },
@@ -3310,7 +3303,7 @@
   "Ada leads the guild": "Η Ada ηγείται της συντεχνίας",
   "WHY ARE YOU REPORTING IT?": "ΓΙΑΤΙ ΤΟ ΑΝΑΦΕΡΕΙΣ;",
   "Add a few words (optional)": "Πρόσθεσε λίγα λόγια (προαιρετικό)",
-  "Please provide a title, category, and price/credits.": "Παρακαλώ καταχώρισε τίτλο, κατηγορία και τιμή/μονάδες.",
+  "Please provide a title, category, and price in Beans.": "Παρακαλώ καταχώρισε τίτλο, κατηγορία και τιμή σε φασόλια.",
   "Please provide a title and category.": "Παρακαλώ καταχώρισε τίτλο και κατηγορία.",
   "removed by a collaborator": "αφαιρέθηκε από έναν συνεργάτη",
   "{name}, leader, suspended": "{name}, επικεφαλής, σε αναστολή",
@@ -3354,11 +3347,11 @@
   "This project only holds {amount}.": "Αυτό το έργο διαθέτει μόνο {amount}.",
   "This enterprise only holds {amount}.": "Αυτό το εγχείρημα διαθέτει μόνο {amount}.",
   "Swept to the Commons 🌱": "Μεταφέρθηκαν στα Κοινά 🌱",
-  "{amount} moved from {name} into the shared Commons pool.": "{amount} μεταφέρθηκαν από {name} στο κοινό ταμείο των Κοινών.",
+  "{amount} moved from {name} into the Commons.": "{amount} μεταφέρθηκαν από {name} στα Κοινά.",
   "Sweep failed": "Η μεταφορά απέτυχε",
   "Could not sweep to the Commons.": "Δεν ήταν δυνατή η μεταφορά στα Κοινά.",
   "Invalid Backing": "Μη έγκυρη κάλυψη",
-  "Please enter 0 or a positive number of standing beans.": "Παρακαλώ εισάγαγε 0 ή έναν θετικό αριθμό φασολιών κύρους.",
+  "Please enter 0 or a positive number of standing Beans.": "Παρακαλώ εισάγαγε 0 ή έναν θετικό αριθμό φασολιών κύρους.",
   "Exceeds Available Standing": "Υπερβαίνει το διαθέσιμο κύρος",
   "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "one": "Έχεις {n} φασόλι κύρους διαθέσιμο για να στηρίξεις αυτό το έργο.",
@@ -3442,13 +3435,13 @@
   "Are you sure you want to release {amount} to the member? This cannot be undone.": "Είσαι σίγουρος/-η ότι θέλεις να αποδεσμεύσεις {amount} στο μέλος; Αυτό δεν μπορεί να αναιρεθεί.",
   "Release Payment": "Αποδέσμευση πληρωμής",
   "Payment Released ✅": "Η πληρωμή αποδεσμεύτηκε ✅",
-  "The beans have been paid to the member.": "Τα φασόλια πληρώθηκαν στο μέλος.",
+  "The Beans have been paid to the member.": "Τα φασόλια πληρώθηκαν στο μέλος.",
   "Release Failed": "Η αποδέσμευση απέτυχε",
   "Could not release payment.": "Δεν ήταν δυνατή η αποδέσμευση της πληρωμής.",
   "Couldn't load this group. Check your connection.": "Δεν ήταν δυνατή η φόρτωση αυτής της ομάδας. Έλεγξε τη σύνδεσή σου.",
   "raised\u0004pledges towards a goal": "συγκεντρώθηκαν",
-  "🎉 This project reached its funding goal! Pledged funds are held securely in the project's account.": "🎉 Αυτό το έργο έφτασε στον χρηματοδοτικό του στόχο! Τα δεσμευμένα κεφάλαια φυλάσσονται με ασφάλεια στον λογαριασμό του έργου.",
-  "🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account.": "🎉 Αυτό το εγχείρημα έφτασε στον χρηματοδοτικό του στόχο! Τα δεσμευμένα κεφάλαια φυλάσσονται με ασφάλεια στον λογαριασμό του εγχειρήματος.",
+  "🎉 This project reached its funding goal! Pledged Beans are held securely in the project's account.": "🎉 Αυτό το έργο έφτασε στον χρηματοδοτικό του στόχο! Τα δεσμευμένα φασόλια φυλάσσονται με ασφάλεια στον λογαριασμό του έργου.",
+  "🎉 This enterprise reached its funding goal! Pledged Beans are held securely in the enterprise's account.": "🎉 Αυτό το εγχείρημα έφτασε στον χρηματοδοτικό του στόχο! Τα δεσμευμένα φασόλια φυλάσσονται με ασφάλεια στον λογαριασμό του εγχειρήματος.",
   "🔒 Pledges are held securely in the project's account, spendable only on transparent offers and needs that the whole community can see.": "🔒 Οι δεσμεύσεις φυλάσσονται με ασφάλεια στον λογαριασμό του έργου, και μπορούν να δαπανηθούν μόνο σε διαφανείς προσφορές και αιτήματα που μπορεί να δει ολόκληρη η κοινότητα.",
   "🔒 Pledges are held securely in the enterprise's account, spendable only on transparent offers and needs that the whole community can see.": "🔒 Οι δεσμεύσεις φυλάσσονται με ασφάλεια στον λογαριασμό του εγχειρήματος, και μπορούν να δαπανηθούν μόνο σε διαφανείς προσφορές και αιτήματα που μπορεί να δει ολόκληρη η κοινότητα.",
   "Pledge amount": "Ποσό δέσμευσης",
@@ -3508,8 +3501,8 @@
   "Earned surplus": "Δεδουλευμένο πλεόνασμα",
   "Capital ceiling": "Ανώτατο όριο κεφαλαίου",
   "Uncapped": "Χωρίς όριο",
-  "Warning: Operator eats last. This project is currently in deficit with {amount} beans. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "Προειδοποίηση: Ο διαχειριστής πληρώνεται τελευταίος. Αυτό το έργο έχει επί του παρόντος έλλειμμα {amount} φασολιών. Η πίστωση αγοράζει εφόδια και υλικά, αλλά οι συνεργάτες πληρώνονται μόνο από τα κέρδη. Οι συνεργάτες δεν μπορούν να πληρωθούν όσο το έργο έχει έλλειμμα.",
-  "Warning: Operator eats last. This enterprise is currently in deficit with {amount} beans. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "Προειδοποίηση: Ο διαχειριστής πληρώνεται τελευταίος. Αυτό το εγχείρημα έχει επί του παρόντος έλλειμμα {amount} φασολιών. Η πίστωση αγοράζει εφόδια και υλικά, αλλά οι υπεύθυνοι πληρώνονται μόνο από τα κέρδη. Οι υπεύθυνοι δεν μπορούν να πληρωθούν όσο το εγχείρημα έχει έλλειμμα.",
+  "Warning: Operator eats last. This project is currently in deficit with {amount}. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "Προειδοποίηση: Ο διαχειριστής πληρώνεται τελευταίος. Αυτό το έργο έχει επί του παρόντος έλλειμμα {amount}. Η πίστωση αγοράζει εφόδια και υλικά, αλλά οι συνεργάτες πληρώνονται μόνο από τα κέρδη. Οι συνεργάτες δεν μπορούν να πληρωθούν όσο το έργο έχει έλλειμμα.",
+  "Warning: Operator eats last. This enterprise is currently in deficit with {amount}. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "Προειδοποίηση: Ο διαχειριστής πληρώνεται τελευταίος. Αυτό το εγχείρημα έχει επί του παρόντος έλλειμμα {amount}. Η πίστωση αγοράζει εφόδια και υλικά, αλλά οι υπεύθυνοι πληρώνονται μόνο από τα κέρδη. Οι υπεύθυνοι δεν μπορούν να πληρωθούν όσο το εγχείρημα έχει έλλειμμα.",
   "⚠️ OPERATOR EATS LAST: This project is currently in deficit ({amount}). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "⚠️ Ο ΔΙΑΧΕΙΡΙΣΤΗΣ ΠΛΗΡΩΝΕΤΑΙ ΤΕΛΕΥΤΑΙΟΣ: Αυτό το έργο έχει επί του παρόντος έλλειμμα ({amount}). Η πίστωση αγοράζει εφόδια και υλικά, αλλά οι συνεργάτες πληρώνονται μόνο από τα κέρδη. Οι συνεργάτες δεν μπορούν να πληρωθούν όσο το έργο έχει έλλειμμα.",
   "⚠️ OPERATOR EATS LAST: This enterprise is currently in deficit ({amount}). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "⚠️ Ο ΔΙΑΧΕΙΡΙΣΤΗΣ ΠΛΗΡΩΝΕΤΑΙ ΤΕΛΕΥΤΑΙΟΣ: Αυτό το εγχείρημα έχει επί του παρόντος έλλειμμα ({amount}). Η πίστωση αγοράζει εφόδια και υλικά, αλλά οι υπεύθυνοι πληρώνονται μόνο από τα κέρδη. Οι υπεύθυνοι δεν μπορούν να πληρωθούν όσο το εγχείρημα έχει έλλειμμα.",
   "Pending Wage Claims ({n})": "Εκκρεμείς αξιώσεις αμοιβών ({n})",
@@ -3525,8 +3518,8 @@
   "ACTIVE DEALS ({n})": "ΕΝΕΡΓΕΣ ΣΥΝΑΛΛΑΓΕΣ ({n})",
   "Fulfill Deal · Awaiting Customer Release": "Εκπλήρωση συναλλαγής · Αναμονή αποδέσμευσης από πελάτη",
   "Release Payment ({amount})": "Αποδέσμευση πληρωμής ({amount})",
-  "Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.": "Ανάρτησε την επαναλαμβανόμενη Προσφορά του έργου (τι πουλάει) και τα Αιτήματά του (διαγωνισμοί που πληρώνει). Το πλεόνασμα μπορεί να μεταφερθεί στο κοινό ταμείο των Κοινών.",
-  "Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.": "Ανάρτησε την επαναλαμβανόμενη Προσφορά του εγχειρήματος (τι πουλάει) και τα Αιτήματά του (διαγωνισμοί που πληρώνει). Το πλεόνασμα μπορεί να μεταφερθεί στο κοινό ταμείο των Κοινών.",
+  "Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the Commons.": "Ανάρτησε την επαναλαμβανόμενη Προσφορά του έργου (τι πουλάει) και τα Αιτήματά του (διαγωνισμοί που πληρώνει). Το πλεόνασμα μπορεί να μεταφερθεί στα Κοινά.",
+  "Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the Commons.": "Ανάρτησε την επαναλαμβανόμενη Προσφορά του εγχειρήματος (τι πουλάει) και τα Αιτήματά του (διαγωνισμοί που πληρώνει). Το πλεόνασμα μπορεί να μεταφερθεί στα Κοινά.",
   "SEASON & LIFECYCLE CONTROLS": "ΕΛΕΓΧΟΙ ΕΠΟΧΗΣ & ΚΥΚΛΟΥ ΖΩΗΣ",
   "Confirm Pause for Season": "Επιβεβαίωση εποχικής παύσης",
   "Confirm Season Pause": "Επιβεβαίωση εποχικής παύσης",
@@ -3559,7 +3552,7 @@
   "Net change": "Καθαρή μεταβολή",
   "Loading ledger records…": "Φόρτωση εγγραφών καθολικού…",
   "No transactions recorded for this period.": "Δεν έχουν καταγραφεί συναλλαγές για αυτή την περίοδο.",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} Bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} Beans.": {
     "one": "{flow}, {amount}, {what}, με {with}, {when}. Τρέχον υπόλοιπο {n} φασόλι.",
     "other": "{flow}, {amount}, {what}, με {with}, {when}. Τρέχον υπόλοιπο {n} φασόλια."
   },
@@ -5114,11 +5107,11 @@
   "The communities this phone has joined. Your key and 12 words are the same in each; switch to one to use it.": "Οι κοινότητες στις οποίες έχει συνδεθεί αυτό το τηλέφωνο. Το κλειδί σου και οι 12 λέξεις σου είναι τα ίδια σε καθεμία· κάνε εναλλαγή σε μία για να τη χρησιμοποιήσεις.",
   "{name}, already invited": "{name}, έχει ήδη προσκληθεί",
   "A way back in if you lose this phone. It's linked to this same account.": "Ένας τρόπος επιστροφής αν χάσεις αυτό το τηλέφωνο. Συνδέεται με αυτόν τον ίδιο λογαριασμό.",
-  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} Bean of named backing|Adding {name} as a collaborator, with {n} Beans of named backing": {
     "one": "Προσθήκη {name} ως συνεργάτη, με επώνυμη κάλυψη {n} φασολιού",
     "other": "Προσθήκη {name} ως συνεργάτη, με επώνυμη κάλυψη {n} φασολιών"
   },
-  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} Bean of named backing|Adding {name} as a keeper, with {n} Beans of named backing": {
     "one": "Προσθήκη {name} ως υπευθύνου, με επώνυμη κάλυψη {n} φασολιού",
     "other": "Προσθήκη {name} ως υπευθύνου, με επώνυμη κάλυψη {n} φασολιών"
   },
@@ -5310,7 +5303,7 @@
   "Second pause in 30 days. The last vote had fewer than 3 Yes votes.": "Δεύτερη παύση μέσα σε 30 ημέρες. Η τελευταία ψηφοφορία είχε λιγότερες από 3 ψήφους «Ναι».",
   "Second pause in 30 days. Too few members voted on the last one.": "Δεύτερη παύση μέσα σε 30 ημέρες. Στην τελευταία ψηφοφορία ψήφισαν πολύ λίγα μέλη.",
   "Second pause in 30 days. The last vote was stopped before it closed.": "Δεύτερη παύση μέσα σε 30 ημέρες. Η τελευταία ψηφοφορία σταμάτησε πριν κλείσει.",
-  "This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's beans did, and everyone else's still goes back to them.": "Αυτό θα κλείσει την πρωτοβουλία και θα επιστρέψει αμέσως όλες τις δεσμεύσεις υπό μεσεγγύηση στους υποστηρικτές τους. Μια δέσμευση από λογαριασμό που έχει κλείσει έκτοτε (διαγράφηκε ή μια επιχείρηση που έχει εκκαθαριστεί) πηγαίνει αντ' αυτού στα Κοινά, όπως έκαναν και τα υπόλοιπα beans ενός κλειστού λογαριασμού, και των υπολοίπων επιστρέφονται κανονικά σε αυτούς.",
+  "This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's Beans did, and everyone else's still goes back to them.": "Αυτό θα κλείσει την πρωτοβουλία και θα επιστρέψει αμέσως όλες τις δεσμεύσεις υπό μεσεγγύηση στους υποστηρικτές τους. Μια δέσμευση από λογαριασμό που έχει κλείσει έκτοτε (διαγράφηκε ή μια επιχείρηση που έχει εκκαθαριστεί) πηγαίνει αντ' αυτού στα Κοινά, όπως έκαναν και τα υπόλοιπα beans ενός κλειστού λογαριασμού, και των υπολοίπων επιστρέφονται κανονικά σε αυτούς.",
   "Removing a member also needs at least {n} Yes votes.": "Για να αφαιρεθεί ένα μέλος χρειάζονται επίσης τουλάχιστον {n} ψήφοι «Ναι».",
   "Decided by the owner: too few members to vote. Their reason: {reason}": "Αποφάσισε ο ιδιοκτήτης: πολύ λίγα μέλη μπορούσαν να ψηφίσουν. Αιτιολογία: {reason}",
   "Too few members can vote, so an owner decided: unless more of them vote, {name} is removed 7 days after this vote closes. Their reason: {reason}": "Πολύ λίγα μέλη μπορούν να ψηφίσουν, οπότε αποφάσισε ένας ιδιοκτήτης: αν δεν ψηφίσουν περισσότερα, το μέλος {name} αφαιρείται 7 ημέρες αφότου κλείσει αυτή η ψηφοφορία. Αιτιολογία: {reason}",
@@ -6367,19 +6360,19 @@
     "one": "Το πιστωτικό όριο που κρατιέται για την παύση λήγει σε {n} ημέρα",
     "other": "Το πιστωτικό όριο που κρατιέται για την παύση λήγει σε {n} ημέρες"
   },
-  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "Η εποχική παύση διατηρεί το πιστωτικό σου όριο σε {n} φασόλι έως {date} και θέτει σε παύση τις ενεργές καταχωρίσεις ώστε να μην μπορούν να αγοράσουν τα μέλη. Οποιοσδήποτε συνεργάτης μπορεί να το επαναφέρει ανά πάσα στιγμή.",
     "other": "Η εποχική παύση διατηρεί το πιστωτικό σου όριο σε {n} φασόλια έως {date} και θέτει σε παύση τις ενεργές καταχωρίσεις ώστε να μην μπορούν να αγοράσουν τα μέλη. Οποιοσδήποτε συνεργάτης μπορεί να το επαναφέρει ανά πάσα στιγμή."
   },
-  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "Η εποχική παύση διατηρεί το πιστωτικό σου όριο σε {n} φασόλι για έως και 90 ημέρες και θέτει σε παύση τις ενεργές καταχωρίσεις ώστε να μην μπορούν να αγοράσουν τα μέλη. Οποιοσδήποτε συνεργάτης μπορεί να το επαναφέρει ανά πάσα στιγμή.",
     "other": "Η εποχική παύση διατηρεί το πιστωτικό σου όριο σε {n} φασόλια για έως και 90 ημέρες και θέτει σε παύση τις ενεργές καταχωρίσεις ώστε να μην μπορούν να αγοράσουν τα μέλη. Οποιοσδήποτε συνεργάτης μπορεί να το επαναφέρει ανά πάσα στιγμή."
   },
-  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "Η εποχική παύση διατηρεί το πιστωτικό σου όριο σε {n} φασόλι έως {date} και θέτει σε παύση τις ενεργές καταχωρίσεις ώστε να μην μπορούν να αγοράσουν τα μέλη. Οποιοσδήποτε υπεύθυνος μπορεί να το επαναφέρει ανά πάσα στιγμή.",
     "other": "Η εποχική παύση διατηρεί το πιστωτικό σου όριο σε {n} φασόλια έως {date} και θέτει σε παύση τις ενεργές καταχωρίσεις ώστε να μην μπορούν να αγοράσουν τα μέλη. Οποιοσδήποτε υπεύθυνος μπορεί να το επαναφέρει ανά πάσα στιγμή."
   },
-  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "Η εποχική παύση διατηρεί το πιστωτικό σου όριο σε {n} φασόλι για έως και 90 ημέρες και θέτει σε παύση τις ενεργές καταχωρίσεις ώστε να μην μπορούν να αγοράσουν τα μέλη. Οποιοσδήποτε υπεύθυνος μπορεί να το επαναφέρει ανά πάσα στιγμή.",
     "other": "Η εποχική παύση διατηρεί το πιστωτικό σου όριο σε {n} φασόλια για έως και 90 ημέρες και θέτει σε παύση τις ενεργές καταχωρίσεις ώστε να μην μπορούν να αγοράσουν τα μέλη. Οποιοσδήποτε υπεύθυνος μπορεί να το επαναφέρει ανά πάσα στιγμή."
   },

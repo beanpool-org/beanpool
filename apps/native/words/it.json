@@ -821,7 +821,7 @@
   "Browse files": "Sfoglia file",
   "Offer": "Offerta",
   "Need": "Richiesta",
-  "💸 {cash} for fuel or materials, at cost. Time and tools are beans. Agree the details in chat — the app never handles the money.": "💸 {cash} per carburante o materiali, a prezzo di costo. Tempo e attrezzi sono fagioli. Concordate i dettagli in chat — l'app non gestisce mai il denaro.",
+  "💸 {cash} for fuel or materials, at cost. Time and tools are Beans. Agree the details in chat — the app never handles the money.": "💸 {cash} per carburante o materiali, a prezzo di costo. Tempo e attrezzi sono fagioli. Concordate i dettagli in chat — l'app non gestisce mai il denaro.",
   "Cash also needed": "Richiesti anche contanti",
   "Cash offered too": "Offerti anche contanti",
   "Only {group} can see this": "Solo {group} può vedere questo",
@@ -853,7 +853,7 @@
   "Already Updated": "Già aggiornato",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "Questa transazione è già stata annullata o completata su un altro dispositivo. Il feed si aggiornerà automaticamente.",
   "✅ Deal Completed": "✅ Accordo completato",
-  "This deal has concluded successfully and credits have been processed on the Ledger.": "Questo accordo si è concluso con successo e i crediti sono stati registrati sul libro mastro.",
+  "This deal has concluded successfully and the Beans have been processed on the Ledger.": "Questo accordo si è concluso con successo e i fagioli sono stati registrati sul libro mastro.",
   "✏️ Edit Post": "✏️ Modifica annuncio",
   "Title": "Titolo",
   "Description": "Descrizione",
@@ -1374,7 +1374,7 @@
   "Failed to create group": "Impossibile creare il gruppo",
   "Create a Group": "Crea un gruppo",
   "Close create group modal": "Chiudi modale di creazione gruppo",
-  "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust or voting standing.": "Un gruppo è uno spazio per parlare con alcune persone anziché con tutti. Non contiene fagioli e non conferisce fiducia né diritto di voto.",
+  "A group is a place to talk to some people rather than everyone. It does not hold Beans and gives you no extra trust or votes.": "Un gruppo è uno spazio per parlare con alcune persone anziché con tutti. Non contiene fagioli e non conferisce fiducia né diritto di voto.",
   "Group Name *": "Nome del gruppo *",
   "e.g. Riverside Garden Crew, Solar Guild": "es. Squadra dell'orto, Gilda solare",
   "Purpose / Description": "Scopo / Descrizione",
@@ -2118,8 +2118,6 @@
   },
   "Join policy: {policy}": "Politica di accesso: {policy}",
   "View Details →": "Vedi dettagli →",
-  "About the Commons Pool": "Informazioni sul Fondo Comune",
-  "Commons Pool": "Fondo Comune",
   "Voice credits": "Crediti di voto",
   "For money votes · opens after your first completed trade": "Per i voti sul denaro · si attiva dopo il tuo primo scambio completato",
   "For money votes · from completed trades · N votes cost N×N": "Per i voti sul denaro · dagli scambi completati · N voti costano N×N",
@@ -2195,7 +2193,7 @@
   "HOW TO USE THE APP": "COME USARE L'APP",
   "THE BEANPOOL PROJECT": "IL PROGETTO BEANPOOL",
   "The public website, to share with friends": "Il sito pubblico, da condividere con gli amici",
-  "BeanPool: trade with your neighbours using beans. {url}": "BeanPool: scambia con i tuoi vicini usando i fagioli. {url}",
+  "BeanPool: trade with your neighbours using Beans. {url}": "BeanPool: scambia con i tuoi vicini usando i fagioli. {url}",
   "Share beanpool.org": "Condividi beanpool.org",
   "BeanPool v{version} ({build})": "BeanPool v{version} ({build})",
   "Guide version {version} · built into the app": "Versione della guida {version} · integrata nell'app",
@@ -2381,27 +2379,27 @@
   "Show more avatars": "Mostra altri avatar",
   "Use Selected Avatar": "Usa l'avatar selezionato",
   "My Trade": "I miei scambi",
-  "Credits transacted through community exchange": "Crediti movimentati attraverso gli scambi della comunità",
-  "Transaction Fee": "Commissione di transazione",
-  "Flat 1.5% fee on completed marketplace trades (direct member transfers are free)": "Commissione fissa dell'1,5% sugli scambi completati nel mercato (i trasferimenti diretti tra membri sono gratuiti)",
+  "Beans transacted through community exchange": "Fagioli movimentati attraverso gli scambi della comunità",
+  "Market fee": "Commissione di mercato",
+  "Flat {rate} market fee on completed marketplace trades (direct member transfers are free)": "Commissione di mercato fissa pari a {rate} sugli scambi completati nel mercato (i trasferimenti diretti tra membri sono gratuiti)",
   "Circulation Fee": "Commissione di circolazione",
   "Progressive monthly contribution from positive balances": "Contributo mensile progressivo sui saldi positivi",
   "Community fund growing from all community and circulation fee contributions": "Fondo della comunità alimentato da tutti i contributi della comunità e dalle commissioni di circolazione",
   "Decisions & Polls": "Decisioni & sondaggi",
   "Binding Decisions and feed Polls (1m1v for roles/polls; QV for pool grants)": "Decisioni vincolanti e sondaggi nel feed (1m1v per ruoli/sondaggi; QV per i finanziamenti del fondo)",
   "Enterprises & Grants": "Imprese & finanziamenti",
-  "Passed initiatives funded automatically from the Commons Pool": "Iniziative approvate finanziate automaticamente dal Fondo Comune",
+  "Passed initiatives funded automatically from the Commons": "Iniziative approvate finanziate automaticamente dai Beni comuni",
   "How It Works": "Come funziona",
   "The Community Commons is a self-sustaining fund that redistributes value back to the community through democratically-voted projects.": "I Beni comuni della comunità sono un fondo autosufficiente che ridistribuisce valore alla comunità attraverso progetti votati democraticamente.",
   "CURRENT COMMONS BALANCE": "SALDO ATTUALE DEI BENI COMUNI",
   "SOLVENCY & ACCOUNT PRUNING": "SOLVIBILITÀ & PULIZIA ACCOUNT",
   "As a zero-sum mutual credit network, pruning inactive accounts requires balancing the ledger:": "Essendo una rete di credito reciproco a somma zero, la pulizia degli account inattivi richiede di bilanciare il registro:",
-  "{label} If an inactive account is pruned with a negative balance, the Commons Pool pays off their outstanding debt to maintain zero-sum equilibrium.": "{label} Se un account inattivo viene rimosso con un saldo negativo, il Fondo Comune ripiana il suo debito residuo per mantenere l'equilibrio a somma zero.",
+  "{label} If an inactive account is pruned with a negative balance, the Commons pays off their outstanding debt to maintain zero-sum equilibrium.": "{label} Se un account inattivo viene rimosso con un saldo negativo, i Beni comuni ripianano il suo debito residuo per mantenere l'equilibrio a somma zero.",
   "Bad Debt Payouts:": "Copertura crediti inesigibili:",
-  "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons Pool to recycle the dormant value.": "{label} Se un account inattivo viene rimosso con un saldo positivo, la comunità recupera l'eccedenza, trasferendola nel Fondo Comune per rimettere in circolo il valore inattivo.",
+  "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons to recycle the dormant value.": "{label} Se un account inattivo viene rimosso con un saldo positivo, la comunità recupera l'eccedenza, trasferendola nei Beni comuni per rimettere in circolo il valore inattivo.",
   "Surplus Reclaims:": "Recupero eccedenze:",
   "Circulation Fees": "Commissioni di circolazione",
-  "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each tier is charged at that tier's rate.": "La commissione di circolazione è un {contribution} sui saldi positivi. Proprio come per gli scaglioni progressivi, solo la parte del tuo saldo in ciascuna fascia viene calcolata con la percentuale di quella fascia.",
+  "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each bracket is charged at that bracket's rate.": "La commissione di circolazione è un {contribution} sui saldi positivi. Proprio come per gli scaglioni progressivi, solo la parte del tuo saldo in ciascuna fascia viene calcolata con la percentuale di quella fascia.",
   "progressive monthly contribution": "contributo mensile progressivo",
   "{rate}%": "{rate}%",
   "EXAMPLE": "ESEMPIO",
@@ -2416,18 +2414,14 @@
     "one": "{n} voto",
     "other": "{n} voti"
   },
-  "{n} credit|{n} credits": {
-    "one": "{n} credito",
-    "other": "{n} crediti"
-  },
-  "HOW CREDITS ARE EARNED": "COME SI OTTENGONO I CREDITI",
-  "Voice credits come from your {trades} — the beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.": "I crediti di voto provengono dai tuoi {trades} — i fagioli che hai scambiato con gli altri membri, conteggiati fino a un limite per ciascun partner di scambio. Ricevi di nuovo l'intero importo per ogni Decisione sui fondi della comunità; non si esauriscono mai. La votazione sui fondi della comunità si apre dopo il tuo primo scambio completato.",
+  "HOW VOICE CREDITS ARE EARNED": "COME SI OTTENGONO I CREDITI DI VOTO",
+  "Voice credits come from your {trades} — the Beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.": "I crediti di voto provengono dai tuoi {trades} — i fagioli che hai scambiato con gli altri membri, conteggiati fino a un limite per ciascun partner di scambio. Ricevi di nuovo l'intero importo per ogni Decisione sui fondi della comunità; non si esauriscono mai. La votazione sui fondi della comunità si apre dopo il tuo primo scambio completato.",
   "completed trades": "scambi completati",
   "PROCESS": "PROCEDURA",
   "2. Voting opens at once and runs for 7 days; members who joined before it opened can vote": "2. La votazione si apre subito e dura 7 giorni; i membri iscritti prima dell'apertura possono votare",
   "3. Ballots are secret — everyone sees the totals and their own vote": "3. Il voto è segreto — tutti vedono i totali e il proprio voto",
   "4. Votes on community money cost voice credits; other Decisions are one member, one vote": "4. I voti sui fondi della comunità costano crediti di voto; le altre Decisioni sono un membro, un voto",
-  "5. At close, passed Decisions execute automatically — the node transfers approved funds to the enterprise account.": "5. Alla chiusura, le Decisioni approvate vengono eseguite automaticamente — il nodo trasferisce i fondi approvati al conto dell'impresa.",
+  "5. At close, passed Decisions execute automatically — your community's server transfers the approved Beans to the enterprise account.": "5. Alla chiusura, le Decisioni approvate vengono eseguite automaticamente — il nodo trasferisce i fagioli approvati al conto dell'impresa.",
   "Community Commons": "Beni comuni della comunità",
   "Suspend Member": "Sospendi membro",
   "Unsuspend Member": "Revoca sospensione membro",
@@ -2447,7 +2441,7 @@
   "PASSED": "APPROVATA",
   "FAILED": "RESPINTA",
   "UNRESOLVED": "NON RISOLTA",
-  "PASSED QUEUED FOR FUNDS": "APPROVATA IN ATTESA DI FONDI",
+  "PASSED, WAITING FOR BEANS": "APPROVATA, IN ATTESA DI FAGIOLI",
   "EXECUTION PENDING GRACE": "ESECUZIONE IN ATTESA DI TOLLERANZA",
   "EXECUTION BLOCKED": "ESECUZIONE BLOCCATA",
   "EXECUTION VOID": "ESECUZIONE ANNULLATA",
@@ -2481,15 +2475,15 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ Hai già una decisione aperta. Attendi che si concluda prima di aprirne un'altra.",
   "No open decisions right now": "Nessuna decisione aperta al momento",
   "Community decisions appear here when members propose binding actions.": "Le decisioni della comunità compariranno qui quando i membri proporranno azioni vincolanti.",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
-    "one": "I saldi sono privati: solo i membri che possono votare vedono il saldo e gli eventuali debiti di {name}. Il Fondo Comune contiene {n} fagiolo.",
-    "other": "I saldi sono privati: solo i membri che possono votare vedono il saldo e gli eventuali debiti di {name}. Il Fondo Comune contiene {n} fagioli."
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Beans.": {
+    "one": "I saldi sono privati: solo i membri che possono votare vedono il saldo e gli eventuali debiti di {name}. I Beni comuni contengono {n} fagiolo.",
+    "other": "I saldi sono privati: solo i membri che possono votare vedono il saldo e gli eventuali debiti di {name}. I Beni comuni contengono {n} fagioli."
   },
-  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
-    "one": "Il saldo di {name} è −{n} fagiolo. La sua rimozione addebita quel {n} al Fondo Comune, che al momento contiene {pool}.",
-    "other": "Il saldo di {name} è −{n} fagioli. La sua rimozione addebita quei {n} al Fondo Comune, che al momento contiene {pool}."
+  "{name}'s balance is −{n} Bean. Removing them charges that {n} to the Commons, which currently holds {pool}.|{name}'s balance is −{n} Beans. Removing them charges that {n} to the Commons, which currently holds {pool}.": {
+    "one": "Il saldo di {name} è −{n} fagiolo. La sua rimozione addebita quel {n} ai Beni comuni, che al momento contengono {pool}.",
+    "other": "Il saldo di {name} è −{n} fagioli. La sua rimozione addebita quei {n} ai Beni comuni, che al momento contengono {pool}."
   },
-  "{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.": "{name} non ha debiti. La sua rimozione non addebita nulla al Fondo Comune, che al momento contiene {pool}.",
+  "{name} has no debt. Removing them charges nothing to the Commons, which currently holds {pool}.": "{name} non ha debiti. La sua rimozione non addebita nulla ai Beni comuni, che al momento contengono {pool}.",
   "Quadratic": "Quadratico",
   "1m1v": "1m1v",
   "a member": "un membro",
@@ -2502,9 +2496,9 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "Conteggio: Sì {yes} ({pct}%) · No {no}",
   "Needs {pct}%": "Serve il {pct}%",
   "Support progress": "Avanzamento consensi",
-  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
-    "one": "Voti: {count} (Costo: {n} credito)",
-    "other": "Voti: {count} (Costo: {n} crediti)"
+  "Votes: {count} (Cost: {n} voice credit)|Votes: {count} (Cost: {n} voice credits)": {
+    "one": "Voti: {count} (Costo: {n} credito di voto)",
+    "other": "Voti: {count} (Costo: {n} crediti di voto)"
   },
   "Decrease votes": "Diminuisci voti",
   "Decreases vote count from {n}": "Diminuisce il conteggio dei voti da {n}",
@@ -2586,11 +2580,11 @@
   "Remove a lead keeper or project leader": "Rimuovi un custode principale o un responsabile di progetto",
   "Replace an enterprise's lead keeper or a project's leader": "Sostituisci il custode principale di un'impresa o il responsabile di un progetto",
   "Give Beans to a project or enterprise": "Assegna fagioli a un progetto o a un'impresa",
-  "Pay Beans from the Commons pool straight into a project's or enterprise's account": "Paga fagioli dal fondo comune direttamente sul conto di un progetto o di un'impresa",
+  "Pay Beans from the Commons straight into a project's or enterprise's account": "Paga fagioli dai Beni comuni direttamente sul conto di un progetto o di un'impresa",
   "Hardship Grant": "Contributo di solidarietà",
-  "Direct emergency support grant from Commons pool to a member": "Contributo di emergenza diretto dal fondo comune a un membro",
+  "Direct emergency support grant from the Commons to a member": "Contributo di emergenza diretto dai Beni comuni a un membro",
   "Pay off a project's or enterprise's debt": "Salda il debito di un progetto o di un'impresa",
-  "The Commons pool takes on the debt of a project or enterprise that can't pay it": "Il fondo comune si fa carico del debito di un progetto o di un'impresa che non può pagarlo",
+  "The Commons takes on the debt of a project or enterprise that can't pay it": "I Beni comuni si fanno carico del debito di un progetto o di un'impresa che non può pagarlo",
   "Missing leader": "Responsabile mancante",
   "Please enter the leader's callsign or public key.": "Inserisci il nominativo o la chiave pubblica del responsabile.",
   "The leader to remove: callsign or public key": "Il responsabile da rimuovere: nominativo o chiave pubblica",
@@ -2618,7 +2612,7 @@
   "Failed to propose decision": "Impossibile proporre la decisione",
   "Close modal": "Chiudi finestra",
   "What does this decision touch? (§3.6)": "Cosa riguarda questa decisione? (§3.6)",
-  "e.g. Grant 200 beans to the Tool Library": "es. Assegna 200 fagioli alla biblioteca degli attrezzi",
+  "e.g. Grant 200 Beans to the Tool Library": "es. Assegna 200 fagioli alla biblioteca degli attrezzi",
   "Description & Case": "Descrizione e motivazione",
   "Explain why this decision is needed, what will be done, and who is responsible.": "Spiega perché questa decisione è necessaria, cosa verrà fatto e chi ne sarà responsabile.",
   "Select Specific Effect": "Seleziona l'effetto specifico",
@@ -2723,7 +2717,6 @@
     "one": "{sign}{n} fagiolo",
     "other": "{sign}{n} fagioli"
   },
-  "Commons pool": "Fondo Comune",
   "About the Commons": "Informazioni sui Beni comuni",
   "Pause": "Pausa",
   "Green Bean\u0004avatar": "Fagiolo verde",
@@ -2883,7 +2876,7 @@
   "Because of the vouching system, we don't need invasive KYC (Know Your Customer) checks. Trust is maintained peer-to-peer!": "Grazie al sistema di garanzia tra pari, non servono verifiche KYC invasive. La fiducia si coltiva da persona a persona!",
   "Invites & Vouching": "Inviti e garanzie",
   "💡 Pricing Guide": "💡 Guida ai prezzi",
-  "BeanPool uses a mutual credit system. Since credits represent real value and time, we recommend following this general pricing guide for your offers and needs.": "BeanPool utilizza un sistema di credito reciproco. Poiché i crediti rappresentano valore e tempo reale, consigliamo di seguire questa guida orientativa per offerte e richieste.",
+  "BeanPool uses a mutual credit system. Since Beans represent real value and time, we recommend following this general pricing guide for your offers and needs.": "BeanPool utilizza un sistema di credito reciproco. Poiché i fagioli rappresentano valore e tempo reale, consigliamo di seguire questa guida orientativa per offerte e richieste.",
   "SUGGESTED PRICING BRACKETS": "SCAGLIONI DI PREZZO SUGGERITI",
   "Gifts, freebies, and community contributions.": "Doni, oggetti gratuiti e contributi comunitari.",
   "Small favours, home produce, quick tasks, or simple tools.": "Piccoli favori, prodotti dell'orto, mansioni rapide o attrezzi semplici.",
@@ -2893,17 +2886,17 @@
   "Browse 500+ community price estimates": "Sfoglia oltre 500 stime di prezzo della comunità",
   "Browse 500+ Community Estimates →": "Sfoglia oltre 500 stime comunitarie →",
   "These are just guidelines. You are free to negotiate prices with other members based on your own needs and the value of your time!": "Queste sono solo linee guida. Sei libero di concordare i prezzi con gli altri membri in base alle tue necessità e al valore del tuo tempo!",
-  "🔒 Transaction Fee": "🔒 Commissione di transazione",
-  "To protect the integrity of the community ledger, BeanPool applies a flat **1.5% Transaction Fee** on completed marketplace trades. Direct member-to-member transfers are free.": "Per tutelare l'integrità del libro mastro comunitario, BeanPool applica una **Commissione di transazione fissa dell'1.5%** sugli scambi conclusi nel mercato. I trasferimenti diretti tra membri sono gratuiti.",
-  "**🌱 100% Community-Owned:** This fee is never taken for private profit. All collected credits remain fully inside the Commons Pool to support local project grants and guarantee system solvency.": "**🌱 100% della comunità:** Questa commissione non genera mai profitto privato. Tutti i crediti raccolti restano interamente nel fondo dei beni comuni per finanziare progetti locali e garantire la solvibilità del sistema.",
+  "🔒 Market fee": "🔒 Commissione di mercato",
+  "To protect the integrity of the community ledger, BeanPool applies a flat **{rate} market fee** on completed marketplace trades. Direct member-to-member transfers are free.": "Per tutelare l'integrità del libro mastro comunitario, BeanPool applica una **Commissione di mercato fissa pari a {rate}** sugli scambi conclusi nel mercato. I trasferimenti diretti tra membri sono gratuiti.",
+  "**🌱 100% Community-Owned:** This fee is never taken for private profit. All the Beans collected stay in the Commons to support local project grants and guarantee system solvency.": "**🌱 100% della comunità:** Questa commissione non genera mai profitto privato. Tutti i fagioli raccolti restano nei Beni comuni per finanziare progetti locali e garantire la solvibilità del sistema.",
   "WHY DO WE COLLECT FEES?": "PERCHÉ RACCOGLIAMO LE COMMISSIONI?",
   "Solvency & Balance": "Solvibilità e pareggio",
-  "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons Pool to cover write-offs of unpaid debts.": "In quanto rete di credito reciproco a somma zero, l'eliminazione di account inattivi richiede il pareggio del mastro. Queste commissioni alimentano il fondo comune per coprire i debiti non saldati.",
+  "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons to cover write-offs of unpaid debts.": "In quanto rete di credito reciproco a somma zero, l'eliminazione di account inattivi richiede il pareggio del mastro. Queste commissioni alimentano i Beni comuni per coprire i debiti non saldati.",
   "Circulation Fee Gap": "Divario della commissione di circolazione",
   "In active economies, members spend earned Beans quickly (staying in the fee-free green zone under 200 Beans). Holding fees alone are insufficient to cover defaults.": "Nelle economie attive, i membri spendono rapidamente i fagioli guadagnati (restando nella fascia verde gratuita sotto i 200 fagioli). Le sole commissioni di giacenza non bastano a coprire le insolvenze.",
   "Community Projects": "Progetti comunitari",
-  "Any surplus in the Commons Pool beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.": "Ogni surplus nel fondo comune che ecceda la riserva di solvibilità viene reinvestito in imprese e progetti attraverso le Decisioni della comunità.",
-  "The **1.5% fee** is only applied when credits are successfully released to the recipient. Trust wallet deposits and cancellations (refunds) are completely fee-exempt.": "La **commissione dell'1.5%** si applica solo quando i crediti vengono effettivamente sbloccati al destinatario. I depositi nel portafoglio di garanzia e gli annullamenti (rimborsi) sono totalmente esenti.",
+  "Any surplus in the Commons beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.": "Ogni surplus nei Beni comuni che ecceda la riserva di solvibilità viene reinvestito in imprese e progetti attraverso le Decisioni della comunità.",
+  "The **{rate} market fee** is only applied when Beans held in trust are successfully released. Holding them and cancelled deals (the Beans go back) are completely fee-exempt.": "La **commissione di mercato pari a {rate}** si applica solo quando i fagioli trattenuti in garanzia vengono effettivamente sbloccati. La loro messa in garanzia e gli accordi annullati (i fagioli tornano indietro) sono totalmente esenti da commissioni.",
   "Pricing & Fees": "Prezzi e commissioni",
   "yesterday": "ieri",
   "{n} day ago|{n} days ago": {
@@ -2990,11 +2983,11 @@
   "This project only holds {amount}.": "Questo progetto dispone solo di {amount}.",
   "This enterprise only holds {amount}.": "Questa impresa dispone solo di {amount}.",
   "Swept to the Commons 🌱": "Trasferito ai Beni comuni 🌱",
-  "{amount} moved from {name} into the shared Commons pool.": "{amount} trasferiti da {name} al fondo comune dei Beni comuni.",
+  "{amount} moved from {name} into the Commons.": "{amount} trasferiti da {name} ai Beni comuni.",
   "Sweep failed": "Trasferimento non riuscito",
   "Could not sweep to the Commons.": "Impossibile trasferire ai Beni comuni.",
   "Invalid Backing": "Sostegno non valido",
-  "Please enter 0 or a positive number of standing beans.": "Inserisci 0 o un numero positivo di fagioli di reputazione.",
+  "Please enter 0 or a positive number of standing Beans.": "Inserisci 0 o un numero positivo di fagioli di reputazione.",
   "Exceeds Available Standing": "Supera la reputazione disponibile",
   "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "one": "Hai a disposizione {n} fagiolo di reputazione per sostenere questo progetto.",
@@ -3078,13 +3071,13 @@
   "Are you sure you want to release {amount} to the member? This cannot be undone.": "Sei sicuro di voler sbloccare {amount} per il membro? L'azione non può essere annullata.",
   "Release Payment": "Sblocca pagamento",
   "Payment Released ✅": "Pagamento sbloccato ✅",
-  "The beans have been paid to the member.": "I fagioli sono stati pagati al membro.",
+  "The Beans have been paid to the member.": "I fagioli sono stati pagati al membro.",
   "Release Failed": "Sblocco non riuscito",
   "Could not release payment.": "Impossibile sbloccare il pagamento.",
   "Couldn't load this group. Check your connection.": "Impossibile caricare questo gruppo. Controlla la tua connessione.",
   "raised\u0004pledges towards a goal": "raccolti",
-  "🎉 This project reached its funding goal! Pledged funds are held securely in the project's account.": "🎉 Questo progetto ha raggiunto il suo obiettivo di finanziamento! I fondi promessi sono custoditi al sicuro nel conto del progetto.",
-  "🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account.": "🎉 Questa impresa ha raggiunto il suo obiettivo di finanziamento! I fondi promessi sono custoditi al sicuro nel conto dell'impresa.",
+  "🎉 This project reached its funding goal! Pledged Beans are held securely in the project's account.": "🎉 Questo progetto ha raggiunto il suo obiettivo di finanziamento! I fagioli promessi sono custoditi al sicuro nel conto del progetto.",
+  "🎉 This enterprise reached its funding goal! Pledged Beans are held securely in the enterprise's account.": "🎉 Questa impresa ha raggiunto il suo obiettivo di finanziamento! I fagioli promessi sono custoditi al sicuro nel conto dell'impresa.",
   "🔒 Pledges are held securely in the project's account, spendable only on transparent offers and needs that the whole community can see.": "🔒 Le promesse sono custodite al sicuro nel conto del progetto, spendibili solo per offerte e bisogni trasparenti visibili a tutta la comunità.",
   "🔒 Pledges are held securely in the enterprise's account, spendable only on transparent offers and needs that the whole community can see.": "🔒 Le promesse sono custodite al sicuro nel conto dell'impresa, spendibili solo per offerte e bisogni trasparenti visibili a tutta la comunità.",
   "Pledge amount": "Importo della promessa",
@@ -3144,8 +3137,8 @@
   "Earned surplus": "Surplus maturato",
   "Capital ceiling": "Tetto di capitale",
   "Uncapped": "Senza limite",
-  "Warning: Operator eats last. This project is currently in deficit with {amount} beans. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "Avviso: I custodi mangiano per ultimi. Questo progetto è attualmente in disavanzo di {amount} fagioli. Il credito acquista materiali e forniture, ma i collaboratori possono essere pagati solo dagli utili. I collaboratori non possono essere retribuiti finché il progetto è in disavanzo.",
-  "Warning: Operator eats last. This enterprise is currently in deficit with {amount} beans. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "Avviso: I custodi mangiano per ultimi. Questa impresa è attualmente in disavanzo di {amount} fagioli. Il credito acquista materiali e forniture, ma i custodi possono essere pagati solo dagli utili. I custodi non possono essere retribuiti finché l'impresa è in disavanzo.",
+  "Warning: Operator eats last. This project is currently in deficit with {amount}. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "Avviso: I custodi mangiano per ultimi. Questo progetto è attualmente in disavanzo di {amount}. Il credito acquista materiali e forniture, ma i collaboratori possono essere pagati solo dagli utili. I collaboratori non possono essere retribuiti finché il progetto è in disavanzo.",
+  "Warning: Operator eats last. This enterprise is currently in deficit with {amount}. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "Avviso: I custodi mangiano per ultimi. Questa impresa è attualmente in disavanzo di {amount}. Il credito acquista materiali e forniture, ma i custodi possono essere pagati solo dagli utili. I custodi non possono essere retribuiti finché l'impresa è in disavanzo.",
   "⚠️ OPERATOR EATS LAST: This project is currently in deficit ({amount}). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "⚠️ I CUSTODI MANGIANO PER ULTIMI: Questo progetto è attualmente in disavanzo ({amount}). Il credito acquista materiali e forniture, ma i collaboratori possono essere pagati solo dagli utili. I collaboratori non possono essere retribuiti finché il progetto è in disavanzo.",
   "⚠️ OPERATOR EATS LAST: This enterprise is currently in deficit ({amount}). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "⚠️ I CUSTODI MANGIANO PER ULTIMI: Questa impresa è attualmente in disavanzo ({amount}). Il credito acquista materiali e forniture, ma i custodi possono essere pagati solo dagli utili. I custodi non possono essere retribuiti finché l'impresa è in disavanzo.",
   "Pending Wage Claims ({n})": "Richieste di compenso in sospeso ({n})",
@@ -3161,8 +3154,8 @@
   "ACTIVE DEALS ({n})": "ACCORDI ATTIVI ({n})",
   "Fulfill Deal · Awaiting Customer Release": "Completa accordo · In attesa dello sblocco del cliente",
   "Release Payment ({amount})": "Sblocca pagamento ({amount})",
-  "Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.": "Pubblica l'Offerta ricorrente del progetto (ciò che vende) e i suoi Bisogni (incarichi che retribuisce). Il surplus può essere trasferito ai Beni comuni.",
-  "Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.": "Pubblica l'Offerta ricorrente dell'impresa (ciò che vende) e i suoi Bisogni (incarichi che retribuisce). Il surplus può essere trasferito ai Beni comuni.",
+  "Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the Commons.": "Pubblica l'Offerta ricorrente del progetto (ciò che vende) e i suoi Bisogni (incarichi che retribuisce). Il surplus può essere trasferito ai Beni comuni.",
+  "Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the Commons.": "Pubblica l'Offerta ricorrente dell'impresa (ciò che vende) e i suoi Bisogni (incarichi che retribuisce). Il surplus può essere trasferito ai Beni comuni.",
   "SEASON & LIFECYCLE CONTROLS": "CONTROLLI STAGIONE E CICLO VITALE",
   "Confirm Pause for Season": "Conferma pausa stagionale",
   "Confirm Season Pause": "Conferma pausa stagionale",
@@ -3195,7 +3188,7 @@
   "Net change": "Variazione netta",
   "Loading ledger records…": "Caricamento voci di registro…",
   "No transactions recorded for this period.": "Nessuna transazione registrata per questo periodo.",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} Bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} Beans.": {
     "one": "{flow}, {amount}, {what}, con {with}, {when}. Saldo progressivo {n} fagiolo.",
     "other": "{flow}, {amount}, {what}, con {with}, {when}. Saldo progressivo {n} fagioli."
   },
@@ -3368,7 +3361,7 @@
   "Lead convenor\u0004group role": "Coordinatore principale",
   "Lead convenor: {name} (you). Only the lead can remove or demote a convenor, and nobody can remove the lead.": "Coordinatore principale: {name} (tu). Solo chi guida può rimuovere o retrocedere un coordinatore, e nessuno può rimuovere la guida.",
   "Lead convenor: {name}. Only the lead can remove or demote a convenor, and nobody can remove the lead.": "Coordinatore principale: {name}. Solo chi guida può rimuovere o retrocedere un coordinatore, e nessuno può rimuovere la guida.",
-  "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust.": "Un gruppo è uno spazio per parlare con alcune persone anziché con tutti. Non contiene fagioli e non conferisce fiducia.",
+  "A group is a place to talk to some people rather than everyone. It does not hold Beans and gives you no extra trust.": "Un gruppo è uno spazio per parlare con alcune persone anziché con tutti. Non contiene fagioli e non conferisce fiducia.",
   "Convenor Tools": "Strumenti di coordinamento",
   "Join Policy: {policy}": "Politica di accesso: {policy}",
   "Change join policy": "Modifica politica di accesso",
@@ -3414,7 +3407,7 @@
   "Proposing counts as your yes. The vote runs for 14 days, and closes at once if the lead comes back.": "Proporre conta come il tuo sì. La votazione dura 14 giorni e si chiude immediatamente se la guida ritorna.",
   "WHY ARE YOU REPORTING IT?": "PERCHÉ LO STAI SEGNALANDO?",
   "Add a few words (optional)": "Aggiungi qualche parola (opzionale)",
-  "Please provide a title, category, and price/credits.": "Fornisci un titolo, una categoria e un prezzo/crediti.",
+  "Please provide a title, category, and price in Beans.": "Fornisci un titolo, una categoria e un prezzo in fagioli.",
   "Please provide a title and category.": "Fornisci un titolo e una categoria.",
   "This project has reached its goal, so it isn’t taking more pledges.": "Questo progetto ha raggiunto il suo obiettivo, quindi non accetta altre promesse.",
   "This enterprise has reached its goal, so it isn’t taking more pledges.": "Questa impresa ha raggiunto il suo obiettivo, quindi non accetta altre promesse.",
@@ -3431,11 +3424,11 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Questa impresa è nel periodo di grazia di 7 giorni prima della liquidazione definitiva. Qualsiasi custode può annullarla in qualunque momento.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "Il periodo di grazia di 7 giorni è trascorso. Pronto per essere finalizzato.",
   "Paused for the season": "In pausa per la stagione",
-  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} Bean until {date}.|Paused for the season. Credit held at {n} Beans until {date}.": {
     "one": "In pausa per la stagione. Credito bloccato a {n} fagiolo fino al {date}.",
     "other": "In pausa per la stagione. Credito bloccato a {n} fagioli fino al {date}."
   },
-  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} Bean.|Paused for the season. Credit held at {n} Beans.": {
     "one": "In pausa per la stagione. Credito bloccato a {n} fagiolo.",
     "other": "In pausa per la stagione. Credito bloccato a {n} fagioli."
   },
@@ -3536,11 +3529,11 @@
   "A member": "Un membro",
   "Removing {name} as a collaborator": "Rimozione di {name} come collaboratore",
   "Removing {name} as a keeper": "Rimozione di {name} come custode",
-  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} Bean|Adding {name} as a collaborator, backing {n} Beans": {
     "one": "Aggiunta di {name} come collaboratore, a sostegno {n} fagiolo",
     "other": "Aggiunta di {name} come collaboratore, a sostegno {n} fagioli"
   },
-  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} Bean|Adding {name} as a keeper, backing {n} Beans": {
     "one": "Aggiunta di {name} come custode, a sostegno {n} fagiolo",
     "other": "Aggiunta di {name} come custode, a sostegno {n} fagioli"
   },
@@ -5114,11 +5107,11 @@
   "The communities this phone has joined. Your key and 12 words are the same in each; switch to one to use it.": "Le comunità a cui questo telefono si è unito. La tua chiave e le tue 12 parole sono le stesse in ciascuna; passa a una di esse per usarla.",
   "{name}, already invited": "{name}, già invitato",
   "A way back in if you lose this phone. It's linked to this same account.": "Una via di recupero se perdi questo telefono. È collegato a questo stesso account.",
-  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} Bean of named backing|Adding {name} as a collaborator, with {n} Beans of named backing": {
     "one": "Aggiunta di {name} come collaboratore, con {n} fagiolo di sostegno nominativo",
     "other": "Aggiunta di {name} come collaboratore, con {n} fagioli di sostegno nominativo"
   },
-  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} Bean of named backing|Adding {name} as a keeper, with {n} Beans of named backing": {
     "one": "Aggiunta di {name} come custode, con {n} fagiolo di sostegno nominativo",
     "other": "Aggiunta di {name} come custode, con {n} fagioli di sostegno nominativo"
   },
@@ -5311,7 +5304,7 @@
   "Second pause in 30 days. The last vote had fewer than 3 Yes votes.": "Seconda pausa in 30 giorni. L'ultima votazione ha avuto meno di 3 voti Sì.",
   "Second pause in 30 days. Too few members voted on the last one.": "Seconda pausa in 30 giorni. All'ultima votazione hanno votato troppo pochi membri.",
   "Second pause in 30 days. The last vote was stopped before it closed.": "Seconda pausa in 30 giorni. L'ultima votazione è stata fermata prima della chiusura.",
-  "This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's beans did, and everyone else's still goes back to them.": "Questo chiuderà l'iniziativa e rimborserà immediatamente tutte le promesse vincolate ai rispettivi sostenitori. Una promessa proveniente da un conto che da allora è stato chiuso (eliminato o un'attività liquidata) va invece ai Beni Comuni, come il resto dei fagioli di un conto chiuso, e quella di tutti gli altri torna comunque a loro.",
+  "This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's Beans did, and everyone else's still goes back to them.": "Questo chiuderà l'iniziativa e rimborserà immediatamente tutte le promesse vincolate ai rispettivi sostenitori. Una promessa proveniente da un conto che da allora è stato chiuso (eliminato o un'attività liquidata) va invece ai Beni Comuni, come il resto dei fagioli di un conto chiuso, e quella di tutti gli altri torna comunque a loro.",
   "Removing a member also needs at least {n} Yes votes.": "Per rimuovere un membro servono anche almeno {n} voti Sì.",
   "Decided by the owner: too few members to vote. Their reason: {reason}": "Deciso dal proprietario: troppo pochi membri potevano votare. Il motivo: {reason}",
   "Too few members can vote, so an owner decided: unless more of them vote, {name} is removed 7 days after this vote closes. Their reason: {reason}": "Troppo pochi membri possono votare, quindi un proprietario ha deciso: se non votano altri, la rimozione di {name} avviene 7 giorni dopo la chiusura di questa votazione. Il motivo: {reason}",
@@ -6367,19 +6360,19 @@
     "one": "La linea di credito mantenuta durante la pausa termina tra {n} giorno",
     "other": "La linea di credito mantenuta durante la pausa termina tra {n} giorni"
   },
-  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "La pausa stagionale mantiene la tua linea di credito a {n} fagiolo fino al {date} e sospende gli annunci attivi in modo che i membri non possano acquistare. Qualsiasi collaboratore può riprendere in qualsiasi momento.",
     "other": "La pausa stagionale mantiene la tua linea di credito a {n} fagioli fino al {date} e sospende gli annunci attivi in modo che i membri non possano acquistare. Qualsiasi collaboratore può riprendere in qualsiasi momento."
   },
-  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "La pausa stagionale mantiene la tua linea di credito a {n} fagiolo per un massimo di 90 giorni e sospende gli annunci attivi in modo che i membri non possano acquistare. Qualsiasi collaboratore può riprendere in qualsiasi momento.",
     "other": "La pausa stagionale mantiene la tua linea di credito a {n} fagioli per un massimo di 90 giorni e sospende gli annunci attivi in modo che i membri non possano acquistare. Qualsiasi collaboratore può riprendere in qualsiasi momento."
   },
-  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "La pausa stagionale mantiene la tua linea di credito a {n} fagiolo fino al {date} e sospende gli annunci attivi in modo che i membri non possano acquistare. Qualsiasi custode può riprendere in qualsiasi momento.",
     "other": "La pausa stagionale mantiene la tua linea di credito a {n} fagioli fino al {date} e sospende gli annunci attivi in modo che i membri non possano acquistare. Qualsiasi custode può riprendere in qualsiasi momento."
   },
-  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "La pausa stagionale mantiene la tua linea di credito a {n} fagiolo per un massimo di 90 giorni e sospende gli annunci attivi in modo che i membri non possano acquistare. Qualsiasi custode può riprendere in qualsiasi momento.",
     "other": "La pausa stagionale mantiene la tua linea di credito a {n} fagioli per un massimo di 90 giorni e sospende gli annunci attivi in modo che i membri non possano acquistare. Qualsiasi custode può riprendere in qualsiasi momento."
   },

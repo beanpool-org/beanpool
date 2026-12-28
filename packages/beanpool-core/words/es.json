@@ -147,7 +147,7 @@
   "An example invitation.": "Una invitación de ejemplo.",
   "Help earns Beans, getting help spends them, so help can go round, not just back.": "Ayudar da frijoles y recibir ayuda los gasta, para que la ayuda circule y no solo vuelva.",
   "A deal holds the Beans until the job is done. Neither side has to go first.": "Un trato retiene los frijoles hasta terminar el trabajo. Ninguna de las partes tiene que dar el primer paso.",
-  "Neighbours pool Beans for shared enterprises, and vote on what the pool funds.": "Los vecinos juntan frijoles para emprendimientos compartidos y votan qué financia el fondo.",
+  "Neighbours pool Beans for shared enterprises, and vote on what the pool pays for.": "Los vecinos juntan frijoles para emprendimientos compartidos y votan qué paga el fondo.",
   "Members decide together, and a Decision that passes carries itself out.": "Los miembros deciden juntos, y una Decisión que se aprueba se ejecuta por sí misma.",
   "A member vouches for each newcomer, so neighbours know who's who.": "Un miembro responde por cada recién llegado, para que los vecinos sepan quién es quién.",
   "🏘️ An example · Why? ›": "🏘️ Un ejemplo · ¿Por qué? ›",
@@ -364,9 +364,9 @@
   "Member\u0004group role": "Miembro",
   "Observer\u0004group role": "Observador",
   "Make one of the observers a member first, then hand the lead to them.": "Convierte primero a uno de los observadores en miembro y luego delega el liderazgo en él.",
-  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
-    "one": "{name} recibe {n} frijol. La comisión comercial del 1.5% ({fee} frijoles) va a Bienes comunes.",
-    "other": "{name} recibe {n} frijoles. La comisión comercial del 1.5% ({fee} frijoles) va a Bienes comunes."
+  "{name} receives {n} Bean. The {rate} market fee ({fee}) goes to the Commons.|{name} receives {n} Beans. The {rate} market fee ({fee}) goes to the Commons.": {
+    "one": "{name} recibe {n} frijol. La cuota de mercado del {rate} ({fee}) va a Bienes comunes.",
+    "other": "{name} recibe {n} frijoles. La cuota de mercado del {rate} ({fee}) va a Bienes comunes."
   },
   "Enter an amount in Beans, like 40 or 12.50.": "Introduce una cantidad en frijoles, como 40 o 12.50.",
   "The amount must be more than 0 Beans.": "La cantidad debe ser superior a 0 frijoles.",
@@ -2310,7 +2310,7 @@
   "Clear this notice": "Borrar esta notificación",
   "Founding member": "Miembro fundador",
   "Here since the community began": "Aquí desde que comenzó la comunidad",
-  "{tier} tier · tap to reach out": "Nivel {tier} · toca para contactar",
+  "{tier} level · tap to reach out": "Nivel {tier} · toca para contactar",
   "🌱 Invited by {name}": "🌱 Invitación de {name}",
   "{list}, {item}": "{list}, {item}",
   "Pending ({count})": "Pendientes ({count})",
@@ -3073,7 +3073,10 @@
   "How many Beans?": "¿Cuántos frijoles?",
   "About (optional)": "Acerca de (opcional)",
   "{name} chooses whether to pay. Nothing is taken by itself.": "{name} decide si paga. Nada se cobra por sí solo.",
-  "You receive {net} of {n} Beans: 1.5% goes to the community.": "Recibes {net} de {n} frijoles: el 1.5% va a la comunidad.",
+  "You receive {net} of {n} Bean: {rate} goes to the Commons.|You receive {net} of {n} Beans: {rate} goes to the Commons.": {
+    "one": "Recibes {net} de {n} frijoles: el {rate} va a los Bienes comunes.",
+    "other": "Recibes {net} de {n} frijoles: el {rate} va a los Bienes comunes."
+  },
   "Send bill": "Enviar cobro",
   "{name} · {whatFor} · {n} Beans · sent {date} · not paid": "{name} · {whatFor} · {n} frijoles · enviado {date} · sin pagar",
   "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received": "{name} · {whatFor} · {n} frijoles · pagado {date} · {net} frijoles recibidos",
@@ -3101,7 +3104,10 @@
   "Bill from {name}: {whatFor} · {n} Beans": "Cobro de {name}: {whatFor} · {n} frijoles",
   "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans": "Cobro de {name}, con quien no has hecho tratos: {whatFor} · {n} frijoles",
   "Bill · {whatFor}": "Cobro · {whatFor}",
-  "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).": "{name} pagó tu cobro: {whatFor} · {n} frijoles ({net} después del 1.5% de la comunidad).",
+  "{name} paid your bill: {whatFor} · {n} Bean ({net} after the {rate} market fee).|{name} paid your bill: {whatFor} · {n} Beans ({net} after the {rate} market fee).": {
+    "one": "{name} pagó tu cobro: {whatFor} · {n} frijol ({net} después de la cuota de mercado del {rate}).",
+    "other": "{name} pagó tu cobro: {whatFor} · {n} frijoles ({net} después de la cuota de mercado del {rate})."
+  },
   "You've sent {n} bill today. More from {time}.|You've sent {n} bills today. More from {time}.": {
     "one": "Enviaste {n} cobro hoy. Más desde {time}.",
     "other": "Enviaste {n} cobros hoy. Más desde {time}."
@@ -4001,9 +4007,13 @@
     "one": "🤝 {n} frijol en custodia",
     "other": "🤝 {n} frijoles en custodia"
   },
-  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+  "{n} Bean is held in trust, for {units}.|{n} Beans are held in trust, for {units}.": {
     "one": "{n} frijol está en custodia como pago de {units}.",
     "other": "{n} frijoles están en custodia como pago de {units}."
+  },
+  "{n} Bean is held in trust, for {units} of work.|{n} Beans are held in trust, for {units} of work.": {
+    "one": "{n} frijol está en custodia como pago de {units} de trabajo.",
+    "other": "{n} frijoles están en custodia como pago de {units} de trabajo."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} frijol está en custodia.",

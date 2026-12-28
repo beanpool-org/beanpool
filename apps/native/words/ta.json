@@ -823,7 +823,7 @@
   "Browse files": "கோப்புகளை உலாவுக",
   "Offer": "சலுகை",
   "Need": "தேவை",
-  "💸 {cash} for fuel or materials, at cost. Time and tools are beans. Agree the details in chat — the app never handles the money.": "💸 எரிபொருள் அல்லது பொருட்களுக்கான அடக்கச் செலவு {cash}. நேரமும் கருவிகளும் பயறுகள். அரட்டையில் விவரங்களை ஒப்புக்கொள்ளுங்கள் — பயன்பாடு பணத்தைக் கையாளுவதில்லை.",
+  "💸 {cash} for fuel or materials, at cost. Time and tools are Beans. Agree the details in chat — the app never handles the money.": "💸 எரிபொருள் அல்லது பொருட்களுக்கான அடக்கச் செலவு {cash}. நேரமும் கருவிகளும் பயறுகள். அரட்டையில் விவரங்களை ஒப்புக்கொள்ளுங்கள் — பயன்பாடு பணத்தைக் கையாளுவதில்லை.",
   "Cash also needed": "பணமும் தேவைப்படுகிறது",
   "Cash offered too": "பணமும் வழங்கப்படும்",
   "Only {group} can see this": "{group} மட்டுமே இதைப் பார்க்க முடியும்",
@@ -855,7 +855,7 @@
   "Already Updated": "ஏற்கனவே புதுப்பிக்கப்பட்டது",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "இந்த பரிவர்த்தனை ஏற்கனவே மற்றொரு சாதனத்தில் ரத்து செய்யப்பட்டது அல்லது முடிக்கப்பட்டது. உங்கள் ஊட்டம் தானாகவே புதுப்பிக்கப்படும்.",
   "✅ Deal Completed": "✅ பரிமாற்றம் முடிந்தது",
-  "This deal has concluded successfully and credits have been processed on the Ledger.": "இந்த பரிமாற்றம் வெற்றிகரமாக முடிவடைந்து பேரேட்டில் வரவுகள் பதிவு செய்யப்பட்டன.",
+  "This deal has concluded successfully and the Beans have been processed on the Ledger.": "இந்த பரிமாற்றம் வெற்றிகரமாக முடிவடைந்து பேரேட்டில் பயறுகள் பதிவு செய்யப்பட்டன.",
   "✏️ Edit Post": "✏️ பதிவைத் திருத்து",
   "Title": "தலைப்பு",
   "Description": "விளக்கம்",
@@ -1376,7 +1376,7 @@
   "Failed to create group": "குழுவை உருவாக்க முடியவில்லை",
   "Create a Group": "குழுவை உருவாக்கு",
   "Close create group modal": "குழு உருவாக்கும் சாளரத்தை மூடு",
-  "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust or voting standing.": "குழு என்பது அனைவருடனும் பேசாமல் சிலருடன் மட்டும் பேசுவதற்கான இடம். இது பயறுகளை வைத்திருக்காது மற்றும் நம்பிக்கை அல்லது வாக்குரிமை அந்தஸ்தை வழங்காது.",
+  "A group is a place to talk to some people rather than everyone. It does not hold Beans and gives you no extra trust or votes.": "குழு என்பது அனைவருடனும் பேசாமல் சிலருடன் மட்டும் பேசுவதற்கான இடம். இது பயறுகளை வைத்திருக்காது மற்றும் நம்பிக்கை அல்லது வாக்குரிமை அந்தஸ்தை வழங்காது.",
   "Group Name *": "குழுவின் பெயர் *",
   "e.g. Riverside Garden Crew, Solar Guild": "எ.கா. Riverside Garden Crew, Solar Guild",
   "Purpose / Description": "நோக்கம் / விளக்கம்",
@@ -2120,8 +2120,6 @@
   },
   "Join policy: {policy}": "இணைப்புக் கொள்கை: {policy}",
   "View Details →": "விவரங்களைப் பார் →",
-  "About the Commons Pool": "பொதுத் தொகுப்பு பற்றி",
-  "Commons Pool": "பொதுத் தொகுப்பு",
   "Voice credits": "குரல் வரவுகள்",
   "For money votes · opens after your first completed trade": "பண வாக்குகளுக்கு · உங்கள் முதல் முடிந்த வர்த்தகத்திற்குப் பிறகு தொடங்கும்",
   "For money votes · from completed trades · N votes cost N×N": "பண வாக்குகளுக்கு · முடிந்த வர்த்தகங்களிலிருந்து · N வாக்குகளுக்கு N×N செலவாகும்",
@@ -2197,7 +2195,7 @@
   "HOW TO USE THE APP": "செயலியை எவ்வாறு பயன்படுத்துவது",
   "THE BEANPOOL PROJECT": "BEANPOOL திட்டம்",
   "The public website, to share with friends": "நண்பர்களுடன் பகிர்வதற்கான பொது வலைத்தளம்",
-  "BeanPool: trade with your neighbours using beans. {url}": "BeanPool: பயறுகளைப் பயன்படுத்தி உங்கள் அண்டை வீட்டாருடன் வர்த்தகம் செய்யுங்கள். {url}",
+  "BeanPool: trade with your neighbours using Beans. {url}": "BeanPool: பயறுகளைப் பயன்படுத்தி உங்கள் அண்டை வீட்டாருடன் வர்த்தகம் செய்யுங்கள். {url}",
   "Share beanpool.org": "beanpool.org ஐப் பகிரவும்",
   "BeanPool v{version} ({build})": "BeanPool v{version} ({build})",
   "Guide version {version} · built into the app": "வழிகாட்டி பதிப்பு {version} · செயலியில் கட்டமைக்கப்பட்டுள்ளது",
@@ -2383,27 +2381,27 @@
   "Show more avatars": "கூடுதல் அவதார்களைக் காட்டு",
   "Use Selected Avatar": "தேர்ந்தெடுத்த அவதாரைப் பயன்படுத்து",
   "My Trade": "எனது வர்த்தகம்",
-  "Credits transacted through community exchange": "சமூகப் பரிமாற்றம் மூலம் பரிவர்த்தனை செய்யப்பட்ட வரவுகள்",
-  "Transaction Fee": "பரிவர்த்தனைக் கட்டணம்",
-  "Flat 1.5% fee on completed marketplace trades (direct member transfers are free)": "முடிந்த சந்தை வர்த்தகங்களுக்கு நிலையான 1.5% கட்டணம் (நேரடி உறுப்பினர் பரிமாற்றங்கள் இலவசம்)",
+  "Beans transacted through community exchange": "சமூகப் பரிமாற்றம் மூலம் பரிவர்த்தனை செய்யப்பட்ட பயறுகள்",
+  "Market fee": "சந்தைக் கட்டணம்",
+  "Flat {rate} market fee on completed marketplace trades (direct member transfers are free)": "முடிந்த சந்தை வர்த்தகங்களுக்கு நிலையான {rate} சந்தைக் கட்டணம் (நேரடி உறுப்பினர் பரிமாற்றங்கள் இலவசம்)",
   "Circulation Fee": "சுழற்சிக் கட்டணம்",
   "Progressive monthly contribution from positive balances": "நேர்மறை இருப்புகளிலிருந்து படிப்படியான மாதாந்திரப் பங்களிப்பு",
   "Community fund growing from all community and circulation fee contributions": "அனைத்து சமூக மற்றும் சுழற்சிக் கட்டணப் பங்களிப்புகளிலிருந்தும் வளரும் சமூக நிதி",
   "Decisions & Polls": "முடிவுகளும் வாக்கெடுப்புகளும்",
   "Binding Decisions and feed Polls (1m1v for roles/polls; QV for pool grants)": "கட்டுப்படுத்தும் முடிவுகளும் ஊட்ட வாக்கெடுப்புகளும் (பொறுப்புகள்/வாக்கெடுப்புகளுக்கு 1m1v; நிதி மானியங்களுக்கு QV)",
   "Enterprises & Grants": "கூட்டு முயற்சிகளும் மானியங்களும்",
-  "Passed initiatives funded automatically from the Commons Pool": "வெற்றி பெற்ற முயற்சிகளுக்குப் பொதுத் தொகுப்பிலிருந்து தானாக நிதி அளிக்கப்படும்",
+  "Passed initiatives funded automatically from the Commons": "வெற்றி பெற்ற முயற்சிகளுக்குப் பொதுவிலிருந்து தானாக நிதி அளிக்கப்படும்",
   "How It Works": "செயல்படும் விதம்",
   "The Community Commons is a self-sustaining fund that redistributes value back to the community through democratically-voted projects.": "சமூகப் பொது என்பது ஒரு தன்னிறைவு நிதியாகும், இது ஜனநாயக ரீதியாக வாக்களிக்கப்பட்ட திட்டங்கள் மூலம் சமூகத்திற்கு மதிப்பை மீண்டும் பகிர்ந்தளிக்கிறது.",
   "CURRENT COMMONS BALANCE": "தற்போதைய பொது இருப்பு",
   "SOLVENCY & ACCOUNT PRUNING": "கடன் தீர்வு & கணக்கு நீக்கம்",
   "As a zero-sum mutual credit network, pruning inactive accounts requires balancing the ledger:": "பூஜ்ஜிய-கூட்டு பரஸ்பர கடன் நெட்வொர்க் என்பதால், செயலற்ற கணக்குகளை நீக்குவதற்கு பேரேட்டை சமநிலைப்படுத்த வேண்டும்:",
-  "{label} If an inactive account is pruned with a negative balance, the Commons Pool pays off their outstanding debt to maintain zero-sum equilibrium.": "{label} எதிர்மறை இருப்புடன் உள்ள ஒரு செயலற்ற கணக்கு நீக்கப்பட்டால், பூஜ்ஜிய சமநிலையைப் பராமரிக்க அவர்களின் நிலுவைக் கடனை பொதுத் தொகுப்பு செலுத்துகிறது.",
+  "{label} If an inactive account is pruned with a negative balance, the Commons pays off their outstanding debt to maintain zero-sum equilibrium.": "{label} எதிர்மறை இருப்புடன் உள்ள ஒரு செயலற்ற கணக்கு நீக்கப்பட்டால், பூஜ்ஜிய சமநிலையைப் பராமரிக்க அவர்களின் நிலுவைக் கடனைப் பொது செலுத்துகிறது.",
   "Bad Debt Payouts:": "வாராக்கடன் செலுத்துதல்கள்:",
-  "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons Pool to recycle the dormant value.": "{label} நேர்மறை இருப்புடன் உள்ள ஒரு செயலற்ற கணக்கு நீக்கப்பட்டால், சமூகம் உபரியை மீட்டெடுத்து, செயலற்ற மதிப்பை மீண்டும் பயன்படுத்த பொதுத் தொகுப்பிற்கு மாற்றுகிறது.",
+  "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons to recycle the dormant value.": "{label} நேர்மறை இருப்புடன் உள்ள ஒரு செயலற்ற கணக்கு நீக்கப்பட்டால், சமூகம் உபரியை மீட்டெடுத்து, செயலற்ற மதிப்பை மீண்டும் பயன்படுத்த பொதுவுக்கு மாற்றுகிறது.",
   "Surplus Reclaims:": "உபரி மீட்புகள்:",
   "Circulation Fees": "சுழற்சிக் கட்டணங்கள்",
-  "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each tier is charged at that tier's rate.": "சுழற்சிக் கட்டணம் என்பது நேர்மறை இருப்புகளிலிருந்து பெறப்படும் ஒரு {contribution} ஆகும். படிப்படியான கட்டண அடுக்குகளைப் போல, ஒவ்வொரு அடுக்குக்குள்ளும் இருக்கும் உங்கள் இருப்பின் பகுதிக்கு மட்டுமே அந்த அடுக்கின் விகிதத்தில் கட்டணம் வசூலிக்கப்படுகிறது.",
+  "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each bracket is charged at that bracket's rate.": "சுழற்சிக் கட்டணம் என்பது நேர்மறை இருப்புகளிலிருந்து பெறப்படும் ஒரு {contribution} ஆகும். படிப்படியான கட்டண அடுக்குகளைப் போல, ஒவ்வொரு அடுக்குக்குள்ளும் இருக்கும் உங்கள் இருப்பின் பகுதிக்கு மட்டுமே அந்த அடுக்கின் விகிதத்தில் கட்டணம் வசூலிக்கப்படுகிறது.",
   "progressive monthly contribution": "படிப்படியான மாதாந்திரப் பங்களிப்பு",
   "{rate}%": "{rate}%",
   "EXAMPLE": "எடுத்துக்காட்டு",
@@ -2418,18 +2416,14 @@
     "one": "{n} வாக்கு",
     "other": "{n} வாக்குகள்"
   },
-  "{n} credit|{n} credits": {
-    "one": "{n} வரவு",
-    "other": "{n} வரவுகள்"
-  },
-  "HOW CREDITS ARE EARNED": "வரவுகள் எவ்வாறு பெறப்படுகின்றன",
-  "Voice credits come from your {trades} — the beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.": "குரல் வரவுகள் உங்கள் {trades} மூலம் கிடைக்கின்றன — பிற உறுப்பினர்களுடன் நீங்கள் வர்த்தகம் செய்த பயறுகள், வர்த்தக கூட்டாளருக்கு ஒரு உச்சவரம்பு வரை கணக்கிடப்படும். சமூகப் பணம் குறித்த ஒவ்வொரு முடிவிலும் முழுத் தொகையையும் மீண்டும் பெறுவீர்கள்; அவை ஒருபோதும் தீர்ந்துபோகாது. உங்கள் முதல் முடிந்த வர்த்தகத்திற்குப் பிறகு சமூகப் பணம் மீதான வாக்களிப்பு தொடங்கும்.",
+  "HOW VOICE CREDITS ARE EARNED": "குரல் வரவுகள் எவ்வாறு பெறப்படுகின்றன",
+  "Voice credits come from your {trades} — the Beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.": "குரல் வரவுகள் உங்கள் {trades} மூலம் கிடைக்கின்றன — பிற உறுப்பினர்களுடன் நீங்கள் வர்த்தகம் செய்த பயறுகள், வர்த்தக கூட்டாளருக்கு ஒரு உச்சவரம்பு வரை கணக்கிடப்படும். சமூகப் பணம் குறித்த ஒவ்வொரு முடிவிலும் முழுத் தொகையையும் மீண்டும் பெறுவீர்கள்; அவை ஒருபோதும் தீர்ந்துபோகாது. உங்கள் முதல் முடிந்த வர்த்தகத்திற்குப் பிறகு சமூகப் பணம் மீதான வாக்களிப்பு தொடங்கும்.",
   "completed trades": "முடிந்த வர்த்தகங்கள்",
   "PROCESS": "செயல்முறை",
   "2. Voting opens at once and runs for 7 days; members who joined before it opened can vote": "2. வாக்களிப்பு உடனடியாகத் தொடங்கி 7 நாட்கள் நடைபெறும்; அது தொடங்குவதற்கு முன் இணைந்த உறுப்பினர்கள் வாக்களிக்கலாம்",
   "3. Ballots are secret — everyone sees the totals and their own vote": "3. வாக்குகள் ரகசியமானவை — அனைவரும் மொத்தங்களையும் தங்கள் சொந்த வாக்கையும் மட்டுமே பார்ப்பார்கள்",
   "4. Votes on community money cost voice credits; other Decisions are one member, one vote": "4. சமூகப் பணம் மீதான வாக்குகளுக்குக் குரல் வரவுகள் செலவாகும்; பிற முடிவுகளுக்கு ஒரு உறுப்பினருக்கு ஒரு வாக்கு",
-  "5. At close, passed Decisions execute automatically — the node transfers approved funds to the enterprise account.": "5. முடிவில், வெற்றி பெற்ற முடிவுகள் தானாகவே செயல்படுத்தப்படும் — சர்வர் அங்கீகரிக்கப்பட்ட நிதியை கூட்டு முயற்சிக் கணக்கிற்கு மாற்றும்.",
+  "5. At close, passed Decisions execute automatically — your community's server transfers the approved Beans to the enterprise account.": "5. முடிவில், வெற்றி பெற்ற முடிவுகள் தானாகவே செயல்படுத்தப்படும் — சர்வர் அங்கீகரிக்கப்பட்ட பயறுகளை கூட்டு முயற்சிக் கணக்கிற்கு மாற்றும்.",
   "Community Commons": "சமூகப் பொது",
   "Suspend Member": "உறுப்பினரை இடைநீக்கம் செய்",
   "Unsuspend Member": "உறுப்பினரின் இடைநீக்கத்தை நீக்கு",
@@ -2449,7 +2443,7 @@
   "PASSED": "வெற்றி பெற்றது",
   "FAILED": "தோல்வியடைந்தது",
   "UNRESOLVED": "தீர்வு காணப்படவில்லை",
-  "PASSED QUEUED FOR FUNDS": "வெற்றி பெற்றது, நிதிக்காக வரிசையில் உள்ளது",
+  "PASSED, WAITING FOR BEANS": "வெற்றி பெற்றது, பயறுகளுக்காகக் காத்திருக்கிறது",
   "EXECUTION PENDING GRACE": "அவகாசக் காலம் நிலுவையில் உள்ளதால் செயலாக்கம் காத்திருக்கிறது",
   "EXECUTION BLOCKED": "செயலாக்கம் தடுக்கப்பட்டது",
   "EXECUTION VOID": "செயலாக்கம் செல்லாது",
@@ -2483,15 +2477,15 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ உங்களிடம் ஒரு திறந்த முடிவு உள்ளது. மற்றொன்றைத் தொடங்குவதற்கு முன் அது முடியும் வரை காத்திருக்கவும்.",
   "No open decisions right now": "தற்போது திறந்த முடிவுகள் எதுவும் இல்லை",
   "Community decisions appear here when members propose binding actions.": "உறுப்பினர்கள் கட்டுப்படுத்தும் நடவடிக்கைகளை முன்மொழியும் போது சமூக முடிவுகள் இங்கே தோன்றும்.",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
-    "one": "இருப்புகள் தனிப்பட்டவை: இதில் வாக்களிக்கக்கூடிய உறுப்பினர்கள் மட்டுமே {name}-இன் இருப்பையும் கடனையும் பார்க்க முடியும். பொதுத் தொகுப்பில் {n} பயறு உள்ளது.",
-    "other": "இருப்புகள் தனிப்பட்டவை: இதில் வாக்களிக்கக்கூடிய உறுப்பினர்கள் மட்டுமே {name}-இன் இருப்பையும் கடனையும் பார்க்க முடியும். பொதுத் தொகுப்பில் {n} பயறுகள் உள்ளன."
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Beans.": {
+    "one": "இருப்புகள் தனிப்பட்டவை: இதில் வாக்களிக்கக்கூடிய உறுப்பினர்கள் மட்டுமே {name}-இன் இருப்பையும் கடனையும் பார்க்க முடியும். பொதுவில் {n} பயறு உள்ளது.",
+    "other": "இருப்புகள் தனிப்பட்டவை: இதில் வாக்களிக்கக்கூடிய உறுப்பினர்கள் மட்டுமே {name}-இன் இருப்பையும் கடனையும் பார்க்க முடியும். பொதுவில் {n} பயறுகள் உள்ளன."
   },
-  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
-    "one": "{name}-இன் இருப்பு −{n} பயறு. அவர்களை நீக்குவது அந்த {n} பயறை பொதுத் தொகுப்பிற்குச் சுமத்தும், அதில் தற்போது {pool} உள்ளது.",
-    "other": "{name}-இன் இருப்பு −{n} பயறுகள். அவர்களை நீக்குவது அந்த {n} பயறுகளைப் பொதுத் தொகுப்பிற்குச் சுமத்தும், அதில் தற்போது {pool} உள்ளது."
+  "{name}'s balance is −{n} Bean. Removing them charges that {n} to the Commons, which currently holds {pool}.|{name}'s balance is −{n} Beans. Removing them charges that {n} to the Commons, which currently holds {pool}.": {
+    "one": "{name}-இன் இருப்பு −{n} பயறு. அவர்களை நீக்குவது அந்த {n} பயறை பொதுவுக்குச் சுமத்தும், அதில் தற்போது {pool} உள்ளது.",
+    "other": "{name}-இன் இருப்பு −{n} பயறுகள். அவர்களை நீக்குவது அந்த {n} பயறுகளைப் பொதுவுக்குச் சுமத்தும், அதில் தற்போது {pool} உள்ளது."
   },
-  "{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.": "{name}-க்கு கடன் இல்லை. அவர்களை நீக்குவது பொதுத் தொகுப்பிற்கு எந்தச் செலவையும் ஏற்படுத்தாது, அதில் தற்போது {pool} உள்ளது.",
+  "{name} has no debt. Removing them charges nothing to the Commons, which currently holds {pool}.": "{name}-க்கு கடன் இல்லை. அவர்களை நீக்குவது பொதுவுக்கு எந்தச் செலவையும் ஏற்படுத்தாது, அதில் தற்போது {pool} உள்ளது.",
   "Quadratic": "இருபடி (Quadratic)",
   "1m1v": "1 நபர் 1 வாக்கு",
   "a member": "ஓர் உறுப்பினர்",
@@ -2504,9 +2498,9 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "வாக்கு எண்ணிக்கை: ஆம் {yes} ({pct}%) · இல்லை {no}",
   "Needs {pct}%": "{pct}% தேவை",
   "Support progress": "ஆதரவு முன்னேற்றம்",
-  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
-    "one": "வாக்குகள்: {count} (செலவு: {n} வரவு)",
-    "other": "வாக்குகள்: {count} (செலவு: {n} வரவுகள்)"
+  "Votes: {count} (Cost: {n} voice credit)|Votes: {count} (Cost: {n} voice credits)": {
+    "one": "வாக்குகள்: {count} (செலவு: {n} குரல் வரவு)",
+    "other": "வாக்குகள்: {count} (செலவு: {n} குரல் வரவுகள்)"
   },
   "Decrease votes": "வாக்குகளைக் குறைக்கவும்",
   "Decreases vote count from {n}": "வாக்கு எண்ணிக்கையை {n} இலிருந்து குறைக்கிறது",
@@ -2588,11 +2582,11 @@
   "Remove a lead keeper or project leader": "முதன்மைப் பொறுப்பாளர் அல்லது திட்டத் தலைவரை நீக்குதல்",
   "Replace an enterprise's lead keeper or a project's leader": "கூட்டு முயற்சியின் முதன்மைப் பொறுப்பாளரையோ அல்லது திட்டத் தலைவரையோ மாற்றுதல்",
   "Give Beans to a project or enterprise": "ஒரு திட்டம் அல்லது கூட்டு முயற்சிக்குப் பயறுகளை வழங்குதல்",
-  "Pay Beans from the Commons pool straight into a project's or enterprise's account": "பொதுத் தொகுப்பிலிருந்து நேரடியாக ஒரு திட்டம் அல்லது கூட்டு முயற்சியின் கணக்கிற்குப் பயறுகளைச் செலுத்துதல்",
+  "Pay Beans from the Commons straight into a project's or enterprise's account": "பொதுவிலிருந்து நேரடியாக ஒரு திட்டம் அல்லது கூட்டு முயற்சியின் கணக்கிற்குப் பயறுகளைச் செலுத்துதல்",
   "Hardship Grant": "துயர் துடைப்பு மானியம்",
-  "Direct emergency support grant from Commons pool to a member": "பொதுத் தொகுப்பிலிருந்து ஓர் உறுப்பினருக்கு நேரடி அவசரகால உதவி மானியம்",
+  "Direct emergency support grant from the Commons to a member": "பொதுவிலிருந்து ஓர் உறுப்பினருக்கு நேரடி அவசரகால உதவி மானியம்",
   "Pay off a project's or enterprise's debt": "ஒரு திட்டம் அல்லது கூட்டு முயற்சியின் கடனை அடைத்தல்",
-  "The Commons pool takes on the debt of a project or enterprise that can't pay it": "கடன் அடைக்க முடியாத ஒரு திட்டம் அல்லது கூட்டு முயற்சியின் கடனை பொதுத் தொகுப்பு ஏற்றுக்கொள்கிறது",
+  "The Commons takes on the debt of a project or enterprise that can't pay it": "கடன் அடைக்க முடியாத ஒரு திட்டம் அல்லது கூட்டு முயற்சியின் கடனைப் பொது ஏற்றுக்கொள்கிறது",
   "Missing leader": "தலைவர் விடுபட்டுள்ளார்",
   "Please enter the leader's callsign or public key.": "தலைவரின் அழைப்புப் பெயர் அல்லது பொதுச் சாவியை உள்ளிடவும்.",
   "The leader to remove: callsign or public key": "நீக்க வேண்டிய தலைவர்: அழைப்புப் பெயர் அல்லது பொதுச் சாவி",
@@ -2620,7 +2614,7 @@
   "Failed to propose decision": "முடிவை முன்மொழிய முடியவில்லை",
   "Close modal": "சாளரத்தை மூடு",
   "What does this decision touch? (§3.6)": "இந்த முடிவு எதனுடன் தொடர்புடையது? (§3.6)",
-  "e.g. Grant 200 beans to the Tool Library": "எ.கா. கருவி நூலகத்திற்கு 200 பயறுகள் மானியம் வழங்கு",
+  "e.g. Grant 200 Beans to the Tool Library": "எ.கா. கருவி நூலகத்திற்கு 200 பயறுகள் மானியம் வழங்கு",
   "Description & Case": "விளக்கம் & நியாயம்",
   "Explain why this decision is needed, what will be done, and who is responsible.": "இந்த முடிவு ஏன் தேவை, என்ன செய்யப்படும், யார் பொறுப்பு என்பதை விளக்கவும்.",
   "Select Specific Effect": "குறிப்பிட்ட விளைவைத் தேர்ந்தெடுக்கவும்",
@@ -2725,7 +2719,6 @@
     "one": "{sign}{n} பயறு",
     "other": "{sign}{n} பயறுகள்"
   },
-  "Commons pool": "பொதுத் தொகுப்பு",
   "About the Commons": "பொது பற்றி",
   "Pause": "இடைநிறுத்து",
   "Green Bean\u0004avatar": "பச்சை பயறு",
@@ -2885,7 +2878,7 @@
   "Because of the vouching system, we don't need invasive KYC (Know Your Customer) checks. Trust is maintained peer-to-peer!": "உத்தரவாத அமைப்பின் காரணமாக, கடுமையான KYC சோதனைகள் எங்களுக்குத் தேவையில்லை. நம்பிக்கை உறுப்பினர்களிடையே நேரடியாகப் பராமரிக்கப்படுகிறது!",
   "Invites & Vouching": "அழைப்புகள் மற்றும் உத்தரவாதம்",
   "💡 Pricing Guide": "💡 விலை வழிகாட்டி",
-  "BeanPool uses a mutual credit system. Since credits represent real value and time, we recommend following this general pricing guide for your offers and needs.": "BeanPool ஒரு பரஸ்பர கடன் முறையைப் பயன்படுத்துகிறது. வரவுகள் உண்மையான மதிப்பையும் நேரத்தையும் குறிப்பதால், உங்கள் வழங்கல்கள் மற்றும் தேவைகளுக்கான இந்த பொதுவான விலை வழிகாட்டியைப் பின்பற்றுமாறு பரிந்துரைக்கிறோம்.",
+  "BeanPool uses a mutual credit system. Since Beans represent real value and time, we recommend following this general pricing guide for your offers and needs.": "BeanPool ஒரு பரஸ்பர கடன் முறையைப் பயன்படுத்துகிறது. பயறுகள் உண்மையான மதிப்பையும் நேரத்தையும் குறிப்பதால், உங்கள் வழங்கல்கள் மற்றும் தேவைகளுக்கான இந்த பொதுவான விலை வழிகாட்டியைப் பின்பற்றுமாறு பரிந்துரைக்கிறோம்.",
   "SUGGESTED PRICING BRACKETS": "பரிந்துரைக்கப்பட்ட விலை அடுக்குகள்",
   "Gifts, freebies, and community contributions.": "பரிசுகள், இலவசங்கள் மற்றும் சமூகப் பங்களிப்புகள்.",
   "Small favours, home produce, quick tasks, or simple tools.": "சிறிய உதவிகள், வீட்டு விளைபொருட்கள், விரைவான பணிகள் அல்லது எளிய கருவிகள்.",
@@ -2895,17 +2888,17 @@
   "Browse 500+ community price estimates": "500+ சமூக விலை மதிப்பீடுகளை உலாவவும்",
   "Browse 500+ Community Estimates →": "500+ சமூக மதிப்பீடுகளை உலாவவும் →",
   "These are just guidelines. You are free to negotiate prices with other members based on your own needs and the value of your time!": "இவை வெறும் வழிகாட்டுதல்கள் மட்டுமே. உங்கள் சொந்த தேவைகள் மற்றும் உங்கள் நேரத்தின் மதிப்பைப் பொறுத்து மற்ற உறுப்பினர்களுடன் விலையை பேச்சுவார்த்தை நடத்த உங்களுக்கு சுதந்திரம் உள்ளது!",
-  "🔒 Transaction Fee": "🔒 பரிவர்த்தனை கட்டணம்",
-  "To protect the integrity of the community ledger, BeanPool applies a flat **1.5% Transaction Fee** on completed marketplace trades. Direct member-to-member transfers are free.": "சமூகப் பேரேட்டின் நம்பகத்தன்மையைப் பாதுகாக்க, சந்தையில் நிறைவுற்ற வர்த்தகங்களுக்கு BeanPool நிலையான **1.5% பரிவர்த்தனை கட்டணத்தை** விதிக்கிறது. உறுப்பினர்களுக்கு இடையிலான நேரடிப் பரிமாற்றங்கள் இலவசம்.",
-  "**🌱 100% Community-Owned:** This fee is never taken for private profit. All collected credits remain fully inside the Commons Pool to support local project grants and guarantee system solvency.": "**🌱 100% சமூகத்திற்குச் சொந்தமானது:** இந்தக் கட்டணம் ஒருபோதும் தனிப்பட்ட லாபத்திற்காக எடுக்கப்படுவதில்லை. சேகரிக்கப்பட்ட அனைத்து வரவுகளும் உள்ளூர் திட்ட மானியங்களை ஆதரிக்கவும் அமைப்பின் நிதித்திறனை உத்தரவாதம் செய்யவும் பொது நிதித் தொகுப்பிலேயே இருக்கும்.",
+  "🔒 Market fee": "🔒 சந்தைக் கட்டணம்",
+  "To protect the integrity of the community ledger, BeanPool applies a flat **{rate} market fee** on completed marketplace trades. Direct member-to-member transfers are free.": "சமூகப் பேரேட்டின் நம்பகத்தன்மையைப் பாதுகாக்க, சந்தையில் நிறைவுற்ற வர்த்தகங்களுக்கு BeanPool நிலையான **{rate} சந்தைக் கட்டணத்தை** விதிக்கிறது. உறுப்பினர்களுக்கு இடையிலான நேரடிப் பரிமாற்றங்கள் இலவசம்.",
+  "**🌱 100% Community-Owned:** This fee is never taken for private profit. All the Beans collected stay in the Commons to support local project grants and guarantee system solvency.": "**🌱 100% சமூகத்திற்குச் சொந்தமானது:** இந்தக் கட்டணம் ஒருபோதும் தனிப்பட்ட லாபத்திற்காக எடுக்கப்படுவதில்லை. சேகரிக்கப்பட்ட அனைத்துப் பயறுகளும் உள்ளூர் திட்ட மானியங்களை ஆதரிக்கவும் அமைப்பின் நிதித்திறனை உத்தரவாதம் செய்யவும் பொதுவிலேயே இருக்கும்.",
   "WHY DO WE COLLECT FEES?": "நாங்கள் ஏன் கட்டணம் வசூலிக்கிறோம்?",
   "Solvency & Balance": "நிதித்திறன் மற்றும் இருப்புச் சமநிலை",
-  "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons Pool to cover write-offs of unpaid debts.": "பூஜ்ஜியத் தொகை பரஸ்பர கடன் வலையமைப்பாக இருப்பதால், செயலற்ற கணக்குகளை நீக்குவதற்குப் பேரேட்டைச் சமநிலைப்படுத்த வேண்டும். செலுத்தப்படாத கடன்களை ஈடுகட்ட இந்தக் கட்டணங்கள் பொது நிதித் தொகுப்பிற்கு உதவுகின்றன.",
+  "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons to cover write-offs of unpaid debts.": "பூஜ்ஜியத் தொகை பரஸ்பர கடன் வலையமைப்பாக இருப்பதால், செயலற்ற கணக்குகளை நீக்குவதற்குப் பேரேட்டைச் சமநிலைப்படுத்த வேண்டும். செலுத்தப்படாத கடன்களை ஈடுகட்ட இந்தக் கட்டணங்கள் பொதுவுக்கு உதவுகின்றன.",
   "Circulation Fee Gap": "சுழற்சி கட்டண இடைவெளி",
   "In active economies, members spend earned Beans quickly (staying in the fee-free green zone under 200 Beans). Holding fees alone are insufficient to cover defaults.": "செயலில் உள்ள பொருளாதாரங்களில், உறுப்பினர்கள் சம்பாதித்த பயறுகளை விரைவாகச் செலவிடுகிறார்கள் (200 பயறுகள்-க்குக் கீழ் கட்டணமில்லா பச்சைப் பகுதியில் தங்கியிருக்கிறார்கள்). இருப்பு கட்டணங்கள் மட்டுமே கடன் தவறுகைகளை ஈடுகட்ட போதுமானதாக இல்லை.",
   "Community Projects": "சமூகத் திட்டங்கள்",
-  "Any surplus in the Commons Pool beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.": "நிதித்திறனைப் பராமரிப்பதற்கு அப்பால் பொது நிதித் தொகுப்பில் உள்ள எந்தவொரு உபரியும் சமூக முடிவுகள் மூலம் சமூக நிறுவனங்கள் மற்றும் திட்டங்களுக்குத் திருப்பி விடப்படுகிறது.",
-  "The **1.5% fee** is only applied when credits are successfully released to the recipient. Trust wallet deposits and cancellations (refunds) are completely fee-exempt.": "வரவுகள் பெறுநருக்கு வெற்றிகரமாக விடுவிக்கப்படும் போது மட்டுமே **1.5% கட்டணம்** விதிக்கப்படும். நம்பகப் பணப்பை வைப்புகள் மற்றும் ரத்துசெய்தல்களுக்கு (பணத்தைத் திரும்பப்பெறுதல்) முற்றிலும் கட்டணம் இல்லை.",
+  "Any surplus in the Commons beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.": "நிதித்திறனைப் பராமரிப்பதற்கு அப்பால் பொதுவில் உள்ள எந்தவொரு உபரியும் சமூக முடிவுகள் மூலம் சமூக நிறுவனங்கள் மற்றும் திட்டங்களுக்குத் திருப்பி விடப்படுகிறது.",
+  "The **{rate} market fee** is only applied when Beans held in trust are successfully released. Holding them and cancelled deals (the Beans go back) are completely fee-exempt.": "நம்பிக்கையுடன் வைக்கப்பட்டுள்ள பயறுகள் வெற்றிகரமாக விடுவிக்கப்படும் போது மட்டுமே **{rate} சந்தைக் கட்டணம்** விதிக்கப்படும். அவற்றை வைத்திருப்பதற்கும் ரத்துசெய்யப்பட்ட பரிமாற்றங்களுக்கும் (பயறுகள் திரும்பிச் செல்லும்) முற்றிலும் கட்டணம் இல்லை.",
   "Pricing & Fees": "விலை நிர்ணயம் & கட்டணங்கள்",
   "yesterday": "நேற்று",
   "{n} day ago|{n} days ago": {
@@ -2992,11 +2985,11 @@
   "This project only holds {amount}.": "இந்தத் திட்டத்திடம் {amount} மட்டுமே உள்ளது.",
   "This enterprise only holds {amount}.": "இந்தக் கூட்டு முயற்சியிடம் {amount} மட்டுமே உள்ளது.",
   "Swept to the Commons 🌱": "பொதுவுக்கு மாற்றப்பட்டது 🌱",
-  "{amount} moved from {name} into the shared Commons pool.": "{name}-இலிருந்து {amount} பகிரப்பட்ட பொதுத் தொகுப்பிற்கு மாற்றப்பட்டது.",
+  "{amount} moved from {name} into the Commons.": "{name}-இலிருந்து {amount} பொதுவுக்கு மாற்றப்பட்டது.",
   "Sweep failed": "மாற்றுவது தோல்வியடைந்தது",
   "Could not sweep to the Commons.": "பொதுவுக்கு மாற்ற முடியவில்லை.",
   "Invalid Backing": "செல்லுபடியாகாத ஆதரவு",
-  "Please enter 0 or a positive number of standing beans.": "தயவுசெய்து 0 அல்லது நேர்மறை எண்ணிக்கையிலான தகுதிப் பயறுகளை உள்ளிடவும்.",
+  "Please enter 0 or a positive number of standing Beans.": "தயவுசெய்து 0 அல்லது நேர்மறை எண்ணிக்கையிலான தகுதிப் பயறுகளை உள்ளிடவும்.",
   "Exceeds Available Standing": "கிடைக்கக்கூடிய தகுதியை விட அதிகம்",
   "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "one": "இந்தத் திட்டத்தை ஆதரிக்க உங்களிடம் {n} பயறு மதிப்புள்ள தகுதி உள்ளது.",
@@ -3080,13 +3073,13 @@
   "Are you sure you want to release {amount} to the member? This cannot be undone.": "உறுப்பினருக்கு {amount} கொடுப்பனவை வெளியிட நிச்சயமாக விரும்புகிறீர்களா? இதை மாற்றியமைக்க முடியாது.",
   "Release Payment": "கொடுப்பனவை வெளியிடு",
   "Payment Released ✅": "கொடுப்பனவு வெளியிடப்பட்டது ✅",
-  "The beans have been paid to the member.": "பயறுகள் உறுப்பினருக்குச் செலுத்தப்பட்டுவிட்டன.",
+  "The Beans have been paid to the member.": "பயறுகள் உறுப்பினருக்குச் செலுத்தப்பட்டுவிட்டன.",
   "Release Failed": "வெளியிடுதல் தோல்வியடைந்தது",
   "Could not release payment.": "கொடுப்பனவை வெளியிட முடியவில்லை.",
   "Couldn't load this group. Check your connection.": "இந்தக் குழுவை ஏற்ற முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்க்கவும்.",
   "raised\u0004pledges towards a goal": "திரட்டப்பட்டது",
-  "🎉 This project reached its funding goal! Pledged funds are held securely in the project's account.": "🎉 இந்தத் திட்டம் அதன் நிதி இலக்கை அடைந்தது! உறுதியளிக்கப்பட்ட நிதி திட்டக் கணக்கில் பாதுகாப்பாக வைக்கப்பட்டுள்ளது.",
-  "🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account.": "🎉 இந்தக் கூட்டு முயற்சி அதன் நிதி இலக்கை அடைந்தது! உறுதியளிக்கப்பட்ட நிதி கூட்டு முயற்சிக் கணக்கில் பாதுகாப்பாக வைக்கப்பட்டுள்ளது.",
+  "🎉 This project reached its funding goal! Pledged Beans are held securely in the project's account.": "🎉 இந்தத் திட்டம் அதன் நிதி இலக்கை அடைந்தது! உறுதியளிக்கப்பட்ட பயறுகள் திட்டக் கணக்கில் பாதுகாப்பாக வைக்கப்பட்டுள்ளன.",
+  "🎉 This enterprise reached its funding goal! Pledged Beans are held securely in the enterprise's account.": "🎉 இந்தக் கூட்டு முயற்சி அதன் நிதி இலக்கை அடைந்தது! உறுதியளிக்கப்பட்ட பயறுகள் கூட்டு முயற்சிக் கணக்கில் பாதுகாப்பாக வைக்கப்பட்டுள்ளன.",
   "🔒 Pledges are held securely in the project's account, spendable only on transparent offers and needs that the whole community can see.": "🔒 உறுதிமொழிகள் திட்டக் கணக்கில் பாதுகாப்பாக வைக்கப்படுகின்றன, முழு சமூகமும் பார்க்கக்கூடிய வெளிப்படையான சலுகைகள் மற்றும் தேவைகளுக்கு மட்டுமே செலவிட முடியும்.",
   "🔒 Pledges are held securely in the enterprise's account, spendable only on transparent offers and needs that the whole community can see.": "🔒 உறுதிமொழிகள் கூட்டு முயற்சிக் கணக்கில் பாதுகாப்பாக வைக்கப்படுகின்றன, முழு சமூகமும் பார்க்கக்கூடிய வெளிப்படையான சலுகைகள் மற்றும் தேவைகளுக்கு மட்டுமே செலவிட முடியும்.",
   "Pledge amount": "உறுதிமொழித் தொகை",
@@ -3146,8 +3139,8 @@
   "Earned surplus": "ஈட்டிய உபரி",
   "Capital ceiling": "மூலதன உச்சவரம்பு",
   "Uncapped": "வரம்பற்றது",
-  "Warning: Operator eats last. This project is currently in deficit with {amount} beans. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "எச்சரிக்கை: இயக்குபவர் கடைசியாகவே பெறுகிறார். இந்தத் திட்டம் தற்போது {amount} பயறுகள் பற்றாக்குறையில் உள்ளது. கடன் மூலம் உள்ளீடுகளையும் பொருட்களையும் வாங்கலாம், ஆனால் லாபத்திலிருந்து மட்டுமே பங்களிப்பாளர்களுக்கு ஊதியம் வழங்க முடியும். திட்டம் பற்றாக்குறையில் இருக்கும்போது பங்களிப்பாளர்களுக்கு ஊதியம் வழங்க முடியாது.",
-  "Warning: Operator eats last. This enterprise is currently in deficit with {amount} beans. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "எச்சரிக்கை: இயக்குபவர் கடைசியாகவே பெறுகிறார். இந்தக் கூட்டு முயற்சி தற்போது {amount} பயறுகள் பற்றாக்குறையில் உள்ளது. கடன் மூலம் உள்ளீடுகளையும் பொருட்களையும் வாங்கலாம், ஆனால் லாபத்திலிருந்து மட்டுமே பொறுப்பாளர்களுக்கு ஊதியம் வழங்க முடியும். கூட்டு முயற்சி பற்றாக்குறையில் இருக்கும்போது பொறுப்பாளர்களுக்கு ஊதியம் வழங்க முடியாது.",
+  "Warning: Operator eats last. This project is currently in deficit with {amount}. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "எச்சரிக்கை: இயக்குபவர் கடைசியாகவே பெறுகிறார். இந்தத் திட்டம் தற்போது {amount} பற்றாக்குறையில் உள்ளது. கடன் மூலம் உள்ளீடுகளையும் பொருட்களையும் வாங்கலாம், ஆனால் லாபத்திலிருந்து மட்டுமே பங்களிப்பாளர்களுக்கு ஊதியம் வழங்க முடியும். திட்டம் பற்றாக்குறையில் இருக்கும்போது பங்களிப்பாளர்களுக்கு ஊதியம் வழங்க முடியாது.",
+  "Warning: Operator eats last. This enterprise is currently in deficit with {amount}. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "எச்சரிக்கை: இயக்குபவர் கடைசியாகவே பெறுகிறார். இந்தக் கூட்டு முயற்சி தற்போது {amount} பற்றாக்குறையில் உள்ளது. கடன் மூலம் உள்ளீடுகளையும் பொருட்களையும் வாங்கலாம், ஆனால் லாபத்திலிருந்து மட்டுமே பொறுப்பாளர்களுக்கு ஊதியம் வழங்க முடியும். கூட்டு முயற்சி பற்றாக்குறையில் இருக்கும்போது பொறுப்பாளர்களுக்கு ஊதியம் வழங்க முடியாது.",
   "⚠️ OPERATOR EATS LAST: This project is currently in deficit ({amount}). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "⚠️ இயக்குபவர் கடைசியாகவே பெறுகிறார்: இந்தத் திட்டம் தற்போது பற்றாக்குறையில் உள்ளது ({amount}). கடன் மூலம் உள்ளீடுகளையும் பொருட்களையும் வாங்கலாம், ஆனால் லாபத்திலிருந்து மட்டுமே பங்களிப்பாளர்களுக்கு ஊதியம் வழங்க முடியும். திட்டம் பற்றாக்குறையில் இருக்கும்போது பங்களிப்பாளர்களுக்கு ஊதியம் வழங்க முடியாது.",
   "⚠️ OPERATOR EATS LAST: This enterprise is currently in deficit ({amount}). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "⚠️ இயக்குபவர் கடைசியாகவே பெறுகிறார்: இந்தக் கூட்டு முயற்சி தற்போது பற்றாக்குறையில் உள்ளது ({amount}). கடன் மூலம் உள்ளீடுகளையும் பொருட்களையும் வாங்கலாம், ஆனால் லாபத்திலிருந்து மட்டுமே பொறுப்பாளர்களுக்கு ஊதியம் வழங்க முடியும். கூட்டு முயற்சி பற்றாக்குறையில் இருக்கும்போது பொறுப்பாளர்களுக்கு ஊதியம் வழங்க முடியாது.",
   "Pending Wage Claims ({n})": "நிலுவையிலுள்ள ஊதியக் கோரிக்கைகள் ({n})",
@@ -3163,8 +3156,8 @@
   "ACTIVE DEALS ({n})": "செயலில் உள்ள ஒப்பந்தங்கள் ({n})",
   "Fulfill Deal · Awaiting Customer Release": "ஒப்பந்தத்தை நிறைவு செய் · வாடிக்கையாளர் வெளியீட்டிற்குக் காத்திருக்கிறது",
   "Release Payment ({amount})": "கொடுப்பனவை வெளியிடு ({amount})",
-  "Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.": "திட்டத்தின் தொடர் சலுகை (அது விற்பவை) மற்றும் அதன் தேவைகளை (அது செலுத்தும் ஒப்பந்தப்புள்ளிகள்) பதிவிடுங்கள். உபரியைப் பகிரப்பட்ட பொதுத் தொகுப்பிற்கு மாற்றலாம்.",
-  "Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.": "கூட்டு முயற்சியின் தொடர் சலுகை (அது விற்பவை) மற்றும் அதன் தேவைகளை (அது செலுத்தும் ஒப்பந்தப்புள்ளிகள்) பதிவிடுங்கள். உபரியைப் பகிரப்பட்ட பொதுத் தொகுப்பிற்கு மாற்றலாம்.",
+  "Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the Commons.": "திட்டத்தின் தொடர் சலுகை (அது விற்பவை) மற்றும் அதன் தேவைகளை (அது செலுத்தும் ஒப்பந்தப்புள்ளிகள்) பதிவிடுங்கள். உபரியைப் பொதுவுக்கு மாற்றலாம்.",
+  "Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the Commons.": "கூட்டு முயற்சியின் தொடர் சலுகை (அது விற்பவை) மற்றும் அதன் தேவைகளை (அது செலுத்தும் ஒப்பந்தப்புள்ளிகள்) பதிவிடுங்கள். உபரியைப் பொதுவுக்கு மாற்றலாம்.",
   "SEASON & LIFECYCLE CONTROLS": "பருவ மற்றும் வாழ்க்கைச் சுழற்சிக் கட்டுப்பாடுகள்",
   "Confirm Pause for Season": "பருவத்திற்கான இடைநிறுத்தத்தை உறுதிசெய்",
   "Confirm Season Pause": "பருவ இடைநிறுத்தத்தை உறுதிசெய்",
@@ -3197,7 +3190,7 @@
   "Net change": "நிகர மாற்றம்",
   "Loading ledger records…": "பேரேட்டுப் பதிவுகள் ஏற்றப்படுகின்றன…",
   "No transactions recorded for this period.": "இந்தக் காலக்கட்டத்தில் எந்தப் பரிவர்த்தனைகளும் பதிவாகவில்லை.",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} Bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} Beans.": {
     "one": "{flow}, {amount}, {what}, உடன் {with}, {when}. தற்போதைய இருப்பு {n} பயறு.",
     "other": "{flow}, {amount}, {what}, உடன் {with}, {when}. தற்போதைய இருப்பு {n} பயறுகள்."
   },
@@ -3370,7 +3363,7 @@
   "Lead convenor\u0004group role": "முதன்மை ஒருங்கிணைப்பாளர்",
   "Lead convenor: {name} (you). Only the lead can remove or demote a convenor, and nobody can remove the lead.": "முதன்மை ஒருங்கிணைப்பாளர்: {name} (நீங்கள்). முதன்மை ஒருங்கிணைப்பாளர் மட்டுமே ஒருங்கிணைப்பாளரை நீக்கவோ பதவி குறைக்கவோ முடியும்; எவரும் முதன்மை ஒருங்கிணைப்பாளரை நீக்க முடியாது.",
   "Lead convenor: {name}. Only the lead can remove or demote a convenor, and nobody can remove the lead.": "முதன்மை ஒருங்கிணைப்பாளர்: {name}. முதன்மை ஒருங்கிணைப்பாளர் மட்டுமே ஒருங்கிணைப்பாளரை நீக்கவோ பதவி குறைக்கவோ முடியும்; எவரும் முதன்மை ஒருங்கிணைப்பாளரை நீக்க முடியாது.",
-  "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust.": "ஒரு குழு என்பது அனைவருடனும் பேசுவதற்குப் பதிலாக குறிப்பிட்ட சிலருடன் பேசுவதற்கான இடம். இது பயறுகளை வைத்திருக்காது மற்றும் நம்பிக்கையை வழங்காது.",
+  "A group is a place to talk to some people rather than everyone. It does not hold Beans and gives you no extra trust.": "ஒரு குழு என்பது அனைவருடனும் பேசுவதற்குப் பதிலாக குறிப்பிட்ட சிலருடன் பேசுவதற்கான இடம். இது பயறுகளை வைத்திருக்காது மற்றும் நம்பிக்கையை வழங்காது.",
   "Convenor Tools": "ஒருங்கிணைப்பாளர் கருவிகள்",
   "Join Policy: {policy}": "இணைதல் கொள்கை: {policy}",
   "Change join policy": "இணைதல் கொள்கையை மாற்று",
@@ -3416,7 +3409,7 @@
   "Proposing counts as your yes. The vote runs for 14 days, and closes at once if the lead comes back.": "முன்மொழிவது உங்கள் 'ஆம்' வாக்காகக் கருதப்படும். வாக்கெடுப்பு 14 நாட்கள் நடைபெறும், முதன்மைப் பொறுப்பாளர் திரும்பி வந்தால் உடனடியாக முடிவடையும்.",
   "WHY ARE YOU REPORTING IT?": "நீங்கள் இதை ஏன் புகாரளிக்கிறீர்கள்?",
   "Add a few words (optional)": "சில வார்த்தைகளைச் சேர்க்கவும் (விருப்பத்திற்குரியது)",
-  "Please provide a title, category, and price/credits.": "தலைப்பு, வகை மற்றும் விலை/வரவுகளை வழங்கவும்.",
+  "Please provide a title, category, and price in Beans.": "தலைப்பு, வகை மற்றும் பயறுகளில் விலையை வழங்கவும்.",
   "Please provide a title and category.": "தலைப்பு மற்றும் வகையை வழங்கவும்.",
   "This project has reached its goal, so it isn’t taking more pledges.": "இந்தத் திட்டம் அதன் இலக்கை அடைந்துவிட்டது, எனவே கூடுதல் உறுதிமொழிகளை ஏற்கவில்லை.",
   "This enterprise has reached its goal, so it isn’t taking more pledges.": "இந்தக் கூட்டு முயற்சி அதன் இலக்கை அடைந்துவிட்டது, எனவே கூடுதல் உறுதிமொழிகளை ஏற்கவில்லை.",
@@ -3433,11 +3426,11 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "இந்தக் கூட்டு முயற்சி முடித்துக்கொள்ளப்படுகிறது. பதிவுகள் செயலற்றவை மற்றும் அவற்றை வாங்க முடியாது. 7 நாள் சலுகைக் காலத்தில் எந்தவொரு பொறுப்பாளரும் இதை நிறுத்தலாம்.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "7 நாள் சலுகைக் காலம் முடிவடைந்துவிட்டது. இறுதி செய்யத் தயாராக உள்ளது.",
   "Paused for the season": "பருவத்திற்காக இடைநிறுத்தப்பட்டது",
-  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} Bean until {date}.|Paused for the season. Credit held at {n} Beans until {date}.": {
     "one": "பருவத்திற்காக இடைநிறுத்தப்பட்டது. கடன் {date} வரை {n} பயறாக நிறுத்தி வைக்கப்பட்டுள்ளது.",
     "other": "பருவத்திற்காக இடைநிறுத்தப்பட்டது. கடன் {date} வரை {n} பயறுகளாக நிறுத்தி வைக்கப்பட்டுள்ளது."
   },
-  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} Bean.|Paused for the season. Credit held at {n} Beans.": {
     "one": "பருவத்திற்காக இடைநிறுத்தப்பட்டது. கடன் {n} பயறாக நிறுத்தி வைக்கப்பட்டுள்ளது.",
     "other": "பருவத்திற்காக இடைநிறுத்தப்பட்டது. கடன் {n} பயறுகளாக நிறுத்தி வைக்கப்பட்டுள்ளது."
   },
@@ -3538,19 +3531,19 @@
   "A member": "ஓர் உறுப்பினர்",
   "Removing {name} as a collaborator": "{name}-ஐப் பங்களிப்பாளர் பொறுப்பிலிருந்து நீக்குகிறது",
   "Removing {name} as a keeper": "{name}-ஐப் பொறுப்பாளர் பொறுப்பிலிருந்து நீக்குகிறது",
-  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} Bean|Adding {name} as a collaborator, backing {n} Beans": {
     "one": "{name}-ஐப் பங்களிப்பாளராகச் சேர்க்கிறது, {n} பயறு ஆதரவளிக்கிறது",
     "other": "{name}-ஐப் பங்களிப்பாளராகச் சேர்க்கிறது, {n} பயறுகள் ஆதரவளிக்கிறது"
   },
-  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} Bean|Adding {name} as a keeper, backing {n} Beans": {
     "one": "{name}-ஐப் பொறுப்பாளராகச் சேர்க்கிறது, {n} பயறு ஆதரவளிக்கிறது",
     "other": "{name}-ஐப் பொறுப்பாளராகச் சேர்க்கிறது, {n} பயறுகள் ஆதரவளிக்கிறது"
   },
-  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} Bean of named backing|Adding {name} as a collaborator, with {n} Beans of named backing": {
     "one": "{name}-ஐப் பங்களிப்பாளராகச் சேர்க்கிறது, பெயரிடப்பட்ட {n} பயறு ஆதரவுடன்",
     "other": "{name}-ஐப் பங்களிப்பாளராகச் சேர்க்கிறது, பெயரிடப்பட்ட {n} பயறுகள் ஆதரவுடன்"
   },
-  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} Bean of named backing|Adding {name} as a keeper, with {n} Beans of named backing": {
     "one": "{name}-ஐப் பொறுப்பாளராகச் சேர்க்கிறது, பெயரிடப்பட்ட {n} பயறு ஆதரவுடன்",
     "other": "{name}-ஐப் பொறுப்பாளராகச் சேர்க்கிறது, பெயரிடப்பட்ட {n} பயறுகள் ஆதரவுடன்"
   },
@@ -5310,7 +5303,7 @@
   "Second pause in 30 days. The last vote had fewer than 3 Yes votes.": "30 நாட்களில் இரண்டாவது இடைநிறுத்தம். கடந்த வாக்கெடுப்பில் 3-க்கும் குறைவான 'ஆம்' வாக்குகள் இருந்தன.",
   "Second pause in 30 days. Too few members voted on the last one.": "30 நாட்களில் இரண்டாவது இடைநிறுத்தம். கடந்த வாக்கெடுப்பில் மிகக் குறைவான உறுப்பினர்களே வாக்களித்தனர்.",
   "Second pause in 30 days. The last vote was stopped before it closed.": "30 நாட்களில் இரண்டாவது இடைநிறுத்தம். கடந்த வாக்கெடுப்பு முடிவதற்கு முன்பே நிறுத்தப்பட்டது.",
-  "This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's beans did, and everyone else's still goes back to them.": "இது முயற்சியை முடித்து, பாதுகாப்பில் வைக்கப்பட்டுள்ள அனைத்து உறுதிமொழிகளையும் அவற்றின் ஆதரவாளர்களுக்கு உடனடியாகத் திருப்பித் தரும். அதன் பிறகு மூடப்பட்ட கணக்கிலிருந்து (நீக்கப்பட்ட அல்லது கலைக்கப்பட்ட ஒரு முயற்சி) வரும் உறுதிமொழி, மூடப்பட்ட கணக்கின் மீதமுள்ள பீன்ஸ்களைப் போலவே பொதுவளத்திற்குச் செல்லும், மற்றவர்களின் உறுதிமொழி இன்னும் அவர்களுக்கே திருப்பித் தரப்படும்.",
+  "This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's Beans did, and everyone else's still goes back to them.": "இது முயற்சியை முடித்து, பாதுகாப்பில் வைக்கப்பட்டுள்ள அனைத்து உறுதிமொழிகளையும் அவற்றின் ஆதரவாளர்களுக்கு உடனடியாகத் திருப்பித் தரும். அதன் பிறகு மூடப்பட்ட கணக்கிலிருந்து (நீக்கப்பட்ட அல்லது கலைக்கப்பட்ட ஒரு முயற்சி) வரும் உறுதிமொழி, மூடப்பட்ட கணக்கின் மீதமுள்ள பீன்ஸ்களைப் போலவே பொதுவளத்திற்குச் செல்லும், மற்றவர்களின் உறுதிமொழி இன்னும் அவர்களுக்கே திருப்பித் தரப்படும்.",
   "Removing a member also needs at least {n} Yes votes.": "ஒரு உறுப்பினரை நீக்க குறைந்தது {n} 'ஆம்' வாக்குகளும் தேவை.",
   "Decided by the owner: too few members to vote. Their reason: {reason}": "உரிமையாளர் முடிவு செய்தார்: வாக்களிக்கக்கூடிய உறுப்பினர்கள் மிகக் குறைவு. காரணம்: {reason}",
   "Too few members can vote, so an owner decided: unless more of them vote, {name} is removed 7 days after this vote closes. Their reason: {reason}": "வாக்களிக்கக்கூடிய உறுப்பினர்கள் மிகக் குறைவு, எனவே ஒரு உரிமையாளர் முடிவு செய்தார்: மேலும் பலர் வாக்களிக்காவிட்டால், இந்த வாக்கெடுப்பு முடிந்து 7 நாட்களுக்குப் பிறகு {name} நீக்கப்படுவார். காரணம்: {reason}",
@@ -6367,19 +6360,19 @@
     "one": "இடைநிறுத்தத்திற்காக வைக்கப்பட்ட கடன் வரம்பு {n} நாளில் காலாவதியாகிறது",
     "other": "இடைநிறுத்தத்திற்காக வைக்கப்பட்ட கடன் வரம்பு {n} நாட்களில் காலாவதியாகிறது"
   },
-  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "பருவத்திற்காக இடைநிறுத்துவது உங்கள் கடன் வரம்பை {date} வரை {n} பயறாக வைத்திருக்கும் மற்றும் செயலில் உள்ள பதிவுகளை இடைநிறுத்தும், இதனால் உறுப்பினர்கள் வாங்க முடியாது. எந்தவொரு பங்களிப்பாளரும் எப்போது வேண்டுமானாலும் மீண்டும் தொடங்கலாம்.",
     "other": "பருவத்திற்காக இடைநிறுத்துவது உங்கள் கடன் வரம்பை {date} வரை {n} பயறுகளாக வைத்திருக்கும் மற்றும் செயலில் உள்ள பதிவுகளை இடைநிறுத்தும், இதனால் உறுப்பினர்கள் வாங்க முடியாது. எந்தவொரு பங்களிப்பாளரும் எப்போது வேண்டுமானாலும் மீண்டும் தொடங்கலாம்."
   },
-  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "பருவத்திற்காக இடைநிறுத்துவது உங்கள் கடன் வரம்பை 90 நாட்கள் வரை {n} பயறாக வைத்திருக்கும் மற்றும் செயலில் உள்ள பதிவுகளை இடைநிறுத்தும், இதனால் உறுப்பினர்கள் வாங்க முடியாது. எந்தவொரு பங்களிப்பாளரும் எப்போது வேண்டுமானாலும் மீண்டும் தொடங்கலாம்.",
     "other": "பருவத்திற்காக இடைநிறுத்துவது உங்கள் கடன் வரம்பை 90 நாட்கள் வரை {n} பயறுகளாக வைத்திருக்கும் மற்றும் செயலில் உள்ள பதிவுகளை இடைநிறுத்தும், இதனால் உறுப்பினர்கள் வாங்க முடியாது. எந்தவொரு பங்களிப்பாளரும் எப்போது வேண்டுமானாலும் மீண்டும் தொடங்கலாம்."
   },
-  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "பருவத்திற்காக இடைநிறுத்துவது உங்கள் கடன் வரம்பை {date} வரை {n} பயறாக வைத்திருக்கும் மற்றும் செயலில் உள்ள பதிவுகளை இடைநிறுத்தும், இதனால் உறுப்பினர்கள் வாங்க முடியாது. எந்தவொரு பொறுப்பாளரும் எப்போது வேண்டுமானாலும் மீண்டும் தொடங்கலாம்.",
     "other": "பருவத்திற்காக இடைநிறுத்துவது உங்கள் கடன் வரம்பை {date} வரை {n} பயறுகளாக வைத்திருக்கும் மற்றும் செயலில் உள்ள பதிவுகளை இடைநிறுத்தும், இதனால் உறுப்பினர்கள் வாங்க முடியாது. எந்தவொரு பொறுப்பாளரும் எப்போது வேண்டுமானாலும் மீண்டும் தொடங்கலாம்."
   },
-  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "பருவத்திற்காக இடைநிறுத்துவது உங்கள் கடன் வரம்பை 90 நாட்கள் வரை {n} பயறாக வைத்திருக்கும் மற்றும் செயலில் உள்ள பதிவுகளை இடைநிறுத்தும், இதனால் உறுப்பினர்கள் வாங்க முடியாது. எந்தவொரு பொறுப்பாளரும் எப்போது வேண்டுமானாலும் மீண்டும் தொடங்கலாம்.",
     "other": "பருவத்திற்காக இடைநிறுத்துவது உங்கள் கடன் வரம்பை 90 நாட்கள் வரை {n} பயறுகளாக வைத்திருக்கும் மற்றும் செயலில் உள்ள பதிவுகளை இடைநிறுத்தும், இதனால் உறுப்பினர்கள் வாங்க முடியாது. எந்தவொரு பொறுப்பாளரும் எப்போது வேண்டுமானாலும் மீண்டும் தொடங்கலாம்."
   },

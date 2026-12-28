@@ -147,7 +147,7 @@
   "An example invitation.": "ഒരു മാതൃകാ ക്ഷണം.",
   "Help earns Beans, getting help spends them, so help can go round, not just back.": "സഹായം നൽകുന്നത് പയർ നേടുന്നു, സഹായം സ്വീകരിക്കുന്നത് അത് ചെലവഴിക്കുന്നു, അതിനാൽ സഹായം പരസ്പരം കൈമാറ്റം ചെയ്യപ്പെടുന്നു.",
   "A deal holds the Beans until the job is done. Neither side has to go first.": "ജോലി കഴിയുന്നതുവരെ ഒരു ഇടപാട് പയർ തടഞ്ഞുവെക്കുന്നു. ആർക്കും ആദ്യം റിസ്ക് എടുക്കേണ്ടതില്ല.",
-  "Neighbours pool Beans for shared enterprises, and vote on what the pool funds.": "അയൽക്കാർ പങ്കിട്ട സംരംഭങ്ങൾക്കായി പയർ ശേഖരിക്കുകയും പൂൾ എന്തിനൊക്കെ പണം നൽകണമെന്ന് വോട്ട് ചെയ്യുകയും ചെയ്യുന്നു.",
+  "Neighbours pool Beans for shared enterprises, and vote on what the pool pays for.": "അയൽക്കാർ പങ്കിട്ട സംരംഭങ്ങൾക്കായി പയർ ശേഖരിക്കുകയും പൂൾ എന്തിനൊക്കെ പണം നൽകണമെന്ന് വോട്ട് ചെയ്യുകയും ചെയ്യുന്നു.",
   "Members decide together, and a Decision that passes carries itself out.": "അംഗങ്ങൾ ഒരുമിച്ച് തീരുമാനമെടുക്കുന്നു, പാസാകുന്ന തീരുമാനം സ്വയം നടപ്പിലാക്കപ്പെടുന്നു.",
   "A member vouches for each newcomer, so neighbours know who's who.": "പുതുതായി വരുന്ന ഓരോ വ്യക്തിക്കും ഒരു അംഗം ഉറപ്പുനൽകുന്നു, അതിനാൽ അയൽക്കാർക്ക് പരസ്പരം അറിയാൻ കഴിയും.",
   "🏘️ An example · Why? ›": "🏘️ ഒരു ഉദാഹരണം · എന്തുകൊണ്ട്? ›",
@@ -364,9 +364,9 @@
   "Member\u0004group role": "അംഗം",
   "Observer\u0004group role": "നിരീക്ഷകൻ",
   "Make one of the observers a member first, then hand the lead to them.": "ആദ്യം നിരീക്ഷകരിലൊരാളെ അംഗമാക്കുക, തുടർന്ന് അവർക്ക് നേതൃത്വം നൽകുക.",
-  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
-    "one": "{name}-ന് {n} പയർ ലഭിക്കുന്നു. 1.5% വ്യാപാര ഫീസ് ({fee} പയർ) കോമൺസിലേക്ക് പോകുന്നു.",
-    "other": "{name}-ന് {n} പയർ ലഭിക്കുന്നു. 1.5% വ്യാപാര ഫീസ് ({fee} പയർ) കോമൺസിലേക്ക് പോകുന്നു."
+  "{name} receives {n} Bean. The {rate} market fee ({fee}) goes to the Commons.|{name} receives {n} Beans. The {rate} market fee ({fee}) goes to the Commons.": {
+    "one": "{name}-ന് {n} പയർ ലഭിക്കുന്നു. {rate} മാർക്കറ്റ് ഫീസ് ({fee}) കോമൺസിലേക്ക് പോകുന്നു.",
+    "other": "{name}-ന് {n} പയർ ലഭിക്കുന്നു. {rate} മാർക്കറ്റ് ഫീസ് ({fee}) കോമൺസിലേക്ക് പോകുന്നു."
   },
   "Enter an amount in Beans, like 40 or 12.50.": "40 അല്ലെങ്കിൽ 12.50 പോലെ, പയറിൽ ഒരു തുക നൽകുക.",
   "The amount must be more than 0 Beans.": "തുക 0 പയറിലും കൂടുതലായിരിക്കണം.",
@@ -2310,7 +2310,7 @@
   "Clear this notice": "ഈ അറിയിപ്പ് മായ്ക്കുക",
   "Founding member": "സ്ഥാപകാംഗം",
   "Here since the community began": "കമ്മ്യൂണിറ്റി തുടങ്ങിയതുമുതൽ ഇവിടെയുണ്ട്",
-  "{tier} tier · tap to reach out": "{tier} തലം · ബന്ധപ്പെടാൻ ടാപ്പ് ചെയ്യുക",
+  "{tier} level · tap to reach out": "{tier} നില · ബന്ധപ്പെടാൻ ടാപ്പ് ചെയ്യുക",
   "🌱 Invited by {name}": "🌱 {name} ക്ഷണിച്ചു",
   "{list}, {item}": "{list}, {item}",
   "Pending ({count})": "തീർപ്പാക്കാത്തവ ({count})",
@@ -3073,7 +3073,10 @@
   "How many Beans?": "എത്ര പയർ?",
   "About (optional)": "വിവരണം (ഓപ്ഷണൽ)",
   "{name} chooses whether to pay. Nothing is taken by itself.": "നൽകണമോ എന്ന് {name} തീരുമാനിക്കും. തനിയെ ഒന്നും എടുക്കില്ല.",
-  "You receive {net} of {n} Beans: 1.5% goes to the community.": "{n} പയറിൽ {net} നിങ്ങൾക്ക് ലഭിക്കും: 1.5% കമ്മ്യൂണിറ്റിയിലേക്ക് പോകും.",
+  "You receive {net} of {n} Bean: {rate} goes to the Commons.|You receive {net} of {n} Beans: {rate} goes to the Commons.": {
+    "one": "{n} പയറിൽ {net} നിങ്ങൾക്ക് ലഭിക്കും: {rate} കോമൺസിലേക്ക് പോകും.",
+    "other": "{n} പയറിൽ {net} നിങ്ങൾക്ക് ലഭിക്കും: {rate} കോമൺസിലേക്ക് പോകും."
+  },
   "Send bill": "ബിൽ അയയ്ക്കുക",
   "{name} · {whatFor} · {n} Beans · sent {date} · not paid": "{name} · {whatFor} · {n} പയർ · {date}-ന് അയച്ചു · നൽകിയിട്ടില്ല",
   "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received": "{name} · {whatFor} · {n} പയർ · {date}-ന് നൽകി · {net} പയർ ലഭിച്ചു",
@@ -3101,7 +3104,10 @@
   "Bill from {name}: {whatFor} · {n} Beans": "{name}-ൽ നിന്നുള്ള ബിൽ: {whatFor} · {n} പയർ",
   "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans": "നിങ്ങൾ ഇടപാട് നടത്തിയിട്ടില്ലാത്ത {name}-ൽ നിന്നുള്ള ബിൽ: {whatFor} · {n} പയർ",
   "Bill · {whatFor}": "ബിൽ · {whatFor}",
-  "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).": "{name} നിങ്ങളുടെ ബിൽ നൽകി: {whatFor} · {n} പയർ (കമ്മ്യൂണിറ്റിയുടെ 1.5% കഴിച്ച് {net}).",
+  "{name} paid your bill: {whatFor} · {n} Bean ({net} after the {rate} market fee).|{name} paid your bill: {whatFor} · {n} Beans ({net} after the {rate} market fee).": {
+    "one": "{name} നിങ്ങളുടെ ബിൽ നൽകി: {whatFor} · {n} പയർ ({rate} മാർക്കറ്റ് ഫീസ് കഴിച്ച് {net}).",
+    "other": "{name} നിങ്ങളുടെ ബിൽ നൽകി: {whatFor} · {n} പയർ ({rate} മാർക്കറ്റ് ഫീസ് കഴിച്ച് {net})."
+  },
   "You've sent {n} bill today. More from {time}.|You've sent {n} bills today. More from {time}.": {
     "one": "നിങ്ങൾ ഇന്ന് {n} ബിൽ അയച്ചു. {time} മുതൽ കൂടുതൽ അയയ്ക്കാം.",
     "other": "നിങ്ങൾ ഇന്ന് {n} ബില്ലുകൾ അയച്ചു. {time} മുതൽ കൂടുതൽ അയയ്ക്കാം."
@@ -3989,9 +3995,13 @@
     "one": "🤝 {n} പയർ ട്രസ്റ്റിൽ",
     "other": "🤝 {n} പയർ ട്രസ്റ്റിൽ"
   },
-  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+  "{n} Bean is held in trust, for {units}.|{n} Beans are held in trust, for {units}.": {
     "one": "{units} എന്നതിനുള്ള വിലയായി {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",
     "other": "{units} എന്നതിനുള്ള വിലയായി {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു."
+  },
+  "{n} Bean is held in trust, for {units} of work.|{n} Beans are held in trust, for {units} of work.": {
+    "one": "{units} ജോലിക്കുള്ള വിലയായി {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",
+    "other": "{units} ജോലിക്കുള്ള വിലയായി {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",

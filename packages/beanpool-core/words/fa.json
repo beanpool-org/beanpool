@@ -147,7 +147,7 @@
   "An example invitation.": "یک نمونه دعوت‌نامه.",
   "Help earns Beans, getting help spends them, so help can go round, not just back.": "کمک کردن لوبیا به همراه دارد، کمک گرفتن آن را خرج می‌کند، تا کمک در گردش باشد، نه فقط بازگشت.",
   "A deal holds the Beans until the job is done. Neither side has to go first.": "یک معامله لوبیاها را تا پایان کار نگه می‌دارد. هیچ‌یک از طرفین مجبور نیست اول شروع کند.",
-  "Neighbours pool Beans for shared enterprises, and vote on what the pool funds.": "همسایگان برای طرح‌های مشترک لوبیا جمع می‌کنند و درباره تأمین مالی طرح‌ها رأی می‌دهند.",
+  "Neighbours pool Beans for shared enterprises, and vote on what the pool pays for.": "همسایگان برای طرح‌های مشترک لوبیا جمع می‌کنند و درباره اینکه صندوق هزینهٔ چه چیزی را بپردازد رأی می‌دهند.",
   "Members decide together, and a Decision that passes carries itself out.": "اعضا با هم تصمیم می‌گیرند، و تصمیمی که تصویب شود خودبه‌خود اجرا می‌شود.",
   "A member vouches for each newcomer, so neighbours know who's who.": "یک عضو برای هر تازه‌وارد ضمانت می‌کند، تا همسایگان بدانند چه کسی کیست.",
   "🏘️ An example · Why? ›": "🏘️ یک نمونه · چرا؟ ›",
@@ -364,9 +364,9 @@
   "Member\u0004group role": "عضو",
   "Observer\u0004group role": "ناظر",
   "Make one of the observers a member first, then hand the lead to them.": "ابتدا یکی از ناظران را به عضو تبدیل کنید، سپس مسئولیت اصلی را به او واگذار نمایید.",
-  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
-    "one": "{name} {n} لوبیا دریافت می‌کند. ۱.۵٪ کارمزد مبادله ({fee} لوبیا) به مشاع می‌رود.",
-    "other": "{name} {n} لوبیا دریافت می‌کند. ۱.۵٪ کارمزد مبادله ({fee} لوبیا) به مشاع می‌رود."
+  "{name} receives {n} Bean. The {rate} market fee ({fee}) goes to the Commons.|{name} receives {n} Beans. The {rate} market fee ({fee}) goes to the Commons.": {
+    "one": "{name} {n} لوبیا دریافت می‌کند. {rate} کارمزد بازار ({fee}) به مشاع می‌رود.",
+    "other": "{name} {n} لوبیا دریافت می‌کند. {rate} کارمزد بازار ({fee}) به مشاع می‌رود."
   },
   "Enter an amount in Beans, like 40 or 12.50.": "مبلغی به لوبیا وارد کنید، مانند ۴۰ یا ۱۲.۵۰.",
   "The amount must be more than 0 Beans.": "مبلغ باید بیشتر از ۰ لوبیا باشد.",
@@ -2310,7 +2310,7 @@
   "Clear this notice": "پاک کردن این اعلان",
   "Founding member": "عضو مؤسس",
   "Here since the community began": "حاضر از ابتدای شکل‌گیری جامعه",
-  "{tier} tier · tap to reach out": "سطح {tier} · برای ارتباط ضربه بزنید",
+  "{tier} level · tap to reach out": "سطح {tier} · برای ارتباط ضربه بزنید",
   "🌱 Invited by {name}": "🌱 دعوت‌شده توسط {name}",
   "{list}, {item}": "{list}، {item}",
   "Pending ({count})": "در انتظار ({count})",
@@ -3073,7 +3073,10 @@
   "How many Beans?": "چند لوبیا؟",
   "About (optional)": "درباره (اختیاری)",
   "{name} chooses whether to pay. Nothing is taken by itself.": "{name} انتخاب می‌کند که آیا پرداخت کند یا نه. هیچ مبلغی خودکار برداشت نمی‌شود.",
-  "You receive {net} of {n} Beans: 1.5% goes to the community.": "شما {net} از {n} لوبیا را دریافت می‌کنید: ۱٫۵٪ به جامعه می‌رود.",
+  "You receive {net} of {n} Bean: {rate} goes to the Commons.|You receive {net} of {n} Beans: {rate} goes to the Commons.": {
+    "one": "شما {net} از {n} لوبیا را دریافت می‌کنید: {rate} به مشاع می‌رود.",
+    "other": "شما {net} از {n} لوبیا را دریافت می‌کنید: {rate} به مشاع می‌رود."
+  },
   "Send bill": "ارسال صورت‌حساب",
   "{name} · {whatFor} · {n} Beans · sent {date} · not paid": "{name} · {whatFor} · {n} لوبیا · ارسال‌شده در {date} · پرداخت‌نشده",
   "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received": "{name} · {whatFor} · {n} لوبیا · پرداخت‌شده در {date} · {net} لوبیا دریافت شد",
@@ -3101,7 +3104,10 @@
   "Bill from {name}: {whatFor} · {n} Beans": "صورت‌حساب از {name}: {whatFor} · {n} لوبیا",
   "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans": "صورت‌حساب از {name} که پیش‌تر با او معامله نداشته‌اید: {whatFor} · {n} لوبیا",
   "Bill · {whatFor}": "صورت‌حساب · {whatFor}",
-  "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).": "{name} صورت‌حساب شما را پرداخت کرد: {whatFor} · {n} لوبیا ({net} پس از ۱٫۵٪ سهم جامعه).",
+  "{name} paid your bill: {whatFor} · {n} Bean ({net} after the {rate} market fee).|{name} paid your bill: {whatFor} · {n} Beans ({net} after the {rate} market fee).": {
+    "one": "{name} صورت‌حساب شما را پرداخت کرد: {whatFor} · {n} لوبیا ({net} پس از {rate} کارمزد بازار).",
+    "other": "{name} صورت‌حساب شما را پرداخت کرد: {whatFor} · {n} لوبیا ({net} پس از {rate} کارمزد بازار)."
+  },
   "You've sent {n} bill today. More from {time}.|You've sent {n} bills today. More from {time}.": {
     "one": "امروز {n} صورت‌حساب فرستاده‌اید. ارسال بیشتر از {time}.",
     "other": "امروز {n} صورت‌حساب فرستاده‌اید. ارسال بیشتر از {time}."
@@ -3993,9 +3999,13 @@
     "one": "🤝 {n} لوبیا در امانت",
     "other": "🤝 {n} لوبیا در امانت"
   },
-  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+  "{n} Bean is held in trust, for {units}.|{n} Beans are held in trust, for {units}.": {
     "one": "{n} لوبیا بابت {units} در امانت است.",
     "other": "{n} لوبیا بابت {units} در امانت است."
+  },
+  "{n} Bean is held in trust, for {units} of work.|{n} Beans are held in trust, for {units} of work.": {
+    "one": "{n} لوبیا بابت {units} کار در امانت است.",
+    "other": "{n} لوبیا بابت {units} کار در امانت است."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} لوبیا در امانت است.",

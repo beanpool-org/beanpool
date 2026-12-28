@@ -134,7 +134,7 @@
   "An example invitation.": "邀请示例。",
   "Help earns Beans, getting help spends them, so help can go round, not just back.": "提供帮助可以赚取豆子，获得帮助则花费豆子，这样互助就能在社区循环流转，而不仅是一对一的回报。",
   "A deal holds the Beans until the job is done. Neither side has to go first.": "交易会暂管豆子，直到工作完成。双方都不必承担单方面先付出的风险。",
-  "Neighbours pool Beans for shared enterprises, and vote on what the pool funds.": "邻里们为共同的事业筹集豆子，并投票决定资金的用途。",
+  "Neighbours pool Beans for shared enterprises, and vote on what the pool pays for.": "邻里们为共同的事业筹集豆子，并投票决定资金池支付什么。",
   "Members decide together, and a Decision that passes carries itself out.": "成员们共同决定，一旦决策通过就会自动执行。",
   "A member vouches for each newcomer, so neighbours know who's who.": "老成员为每位新人提供担保，因此邻居们彼此知根知底。",
   "🏘️ An example · Why? ›": "🏘️ 示例 · 为什么？ ›",
@@ -340,8 +340,8 @@
   "Member\u0004group role": "成员",
   "Observer\u0004group role": "观察员",
   "Make one of the observers a member first, then hand the lead to them.": "先将其中一位观察员设为成员，然后再将首席召集人移交给他们。",
-  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
-    "other": "{name} 收到 {n} 豆子。1.5% 的交易手续费（{fee} 豆子）将转入公共资金池。"
+  "{name} receives {n} Bean. The {rate} market fee ({fee}) goes to the Commons.|{name} receives {n} Beans. The {rate} market fee ({fee}) goes to the Commons.": {
+    "other": "{name} 收到 {n} 豆子。{rate} 的市集手续费（{fee}）将转入公共资金池。"
   },
   "Enter an amount in Beans, like 40 or 12.50.": "输入豆子数额，例如 40 或 12.50。",
   "The amount must be more than 0 Beans.": "数额必须大于 0 豆子。",
@@ -2232,7 +2232,7 @@
   "Clear this notice": "清除此通知",
   "Founding member": "创始成员",
   "Here since the community began": "自社区创建起即在此",
-  "{tier} tier · tap to reach out": "{tier} 等级 · 点击联系",
+  "{tier} level · tap to reach out": "{tier} 等级 · 点击联系",
   "🌱 Invited by {name}": "🌱 由 {name} 邀请",
   "{list}, {item}": "{list}, {item}",
   "Pending ({count})": "待处理（{count}）",
@@ -2931,7 +2931,9 @@
   "How many Beans?": "多少豆子？",
   "About (optional)": "相关内容（可选）",
   "{name} chooses whether to pay. Nothing is taken by itself.": "{name} 可以选择是否支付。不会自动扣款。",
-  "You receive {net} of {n} Beans: 1.5% goes to the community.": "这 {n} 豆子中你将收到 {net}：1.5% 归社区。",
+  "You receive {net} of {n} Bean: {rate} goes to the Commons.|You receive {net} of {n} Beans: {rate} goes to the Commons.": {
+    "other": "这 {n} 豆子中你将收到 {net}：{rate} 归入公共资金池。"
+  },
   "Send bill": "发送账单",
   "{name} · {whatFor} · {n} Beans · sent {date} · not paid": "{name} · {whatFor} · {n} 豆子 · 发送于 {date} · 未支付",
   "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received": "{name} · {whatFor} · {n} 豆子 · 支付于 {date} · 实收 {net} 豆子",
@@ -2959,7 +2961,9 @@
   "Bill from {name}: {whatFor} · {n} Beans": "来自 {name} 的账单：{whatFor} · {n} 豆子",
   "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans": "来自未曾交易过的 {name} 的账单：{whatFor} · {n} 豆子",
   "Bill · {whatFor}": "账单 · {whatFor}",
-  "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).": "{name} 支付了你的账单：{whatFor} · {n} 豆子（扣除社区 1.5% 费用后实收 {net}）。",
+  "{name} paid your bill: {whatFor} · {n} Bean ({net} after the {rate} market fee).|{name} paid your bill: {whatFor} · {n} Beans ({net} after the {rate} market fee).": {
+    "other": "{name} 支付了你的账单：{whatFor} · {n} 豆子（扣除 {rate} 市集手续费后实收 {net}）。"
+  },
   "You've sent {n} bill today. More from {time}.|You've sent {n} bills today. More from {time}.": {
     "other": "你今天已发送 {n} 张账单。{time} 后可继续发送。"
   },
@@ -3816,8 +3820,11 @@
   "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
     "other": "🤝 {n} 颗豆子托管中"
   },
-  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+  "{n} Bean is held in trust, for {units}.|{n} Beans are held in trust, for {units}.": {
     "other": "{n} 颗豆子已托管，对应 {units}。"
+  },
+  "{n} Bean is held in trust, for {units} of work.|{n} Beans are held in trust, for {units} of work.": {
+    "other": "{n} 颗豆子暂管中，对应 {units} 的工作。"
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "other": "{n} 颗豆子已托管。"

@@ -779,7 +779,7 @@
   "Browse files": "파일 탐색",
   "Offer": "제공",
   "Need": "요청",
-  "💸 {cash} for fuel or materials, at cost. Time and tools are beans. Agree the details in chat — the app never handles the money.": "💸 연료나 재료 실비로 {cash}. 시간과 도구는 콩으로 계산해요. 자세한 내용은 대화로 정하세요. 앱은 직접 돈을 다루지 않아요.",
+  "💸 {cash} for fuel or materials, at cost. Time and tools are Beans. Agree the details in chat — the app never handles the money.": "💸 연료나 재료 실비로 {cash}. 시간과 도구는 콩으로 계산해요. 자세한 내용은 대화로 정하세요. 앱은 직접 돈을 다루지 않아요.",
   "Cash also needed": "현금 실비 필요",
   "Cash offered too": "현금도 드려요",
   "Only {group} can see this": "{group} 멤버만 볼 수 있어요",
@@ -811,7 +811,7 @@
   "Already Updated": "이미 업데이트됨",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "이 거래는 다른 기기에서 이미 취소되거나 완료되었어요. 피드가 자동으로 새로고침돼요.",
   "✅ Deal Completed": "✅ 거래 완료됨",
-  "This deal has concluded successfully and credits have been processed on the Ledger.": "거래가 성공적으로 마무리되었으며 장부에 크레딧이 처리되었어요.",
+  "This deal has concluded successfully and the Beans have been processed on the Ledger.": "거래가 성공적으로 마무리되었으며 장부에 콩이 처리되었어요.",
   "✏️ Edit Post": "✏️ 게시물 수정",
   "Title": "제목",
   "Description": "설명",
@@ -1309,7 +1309,7 @@
   "Failed to create group": "모임을 만들지 못했어요",
   "Create a Group": "모임 만들기",
   "Close create group modal": "모임 만들기 창 닫기",
-  "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust or voting standing.": "모임은 모든 사람이 아닌 특정 사람들과 대화하는 공간이에요. 콩을 보관하지 않으며 신뢰나 투표 자격을 부여하지 않아요.",
+  "A group is a place to talk to some people rather than everyone. It does not hold Beans and gives you no extra trust or votes.": "모임은 모든 사람이 아닌 특정 사람들과 대화하는 공간이에요. 콩을 보관하지 않으며 신뢰나 투표 자격을 부여하지 않아요.",
   "Group Name *": "모임 이름 *",
   "e.g. Riverside Garden Crew, Solar Guild": "예: Riverside 텃밭 동아리, Solar 길드",
   "Purpose / Description": "목적 / 설명",
@@ -2029,8 +2029,6 @@
   },
   "Join policy: {policy}": "가입 방식: {policy}",
   "View Details →": "세부정보 보기 →",
-  "About the Commons Pool": "공유 풀 정보",
-  "Commons Pool": "공유 풀",
   "Voice credits": "보이스 크레딧",
   "For money votes · opens after your first completed trade": "재정 투표용 · 첫 거래 완료 후 이용 가능",
   "For money votes · from completed trades · N votes cost N×N": "재정 투표용 · 거래 완료 시 적립 · N표 행사 시 N×N 소모",
@@ -2100,7 +2098,7 @@
   "HOW TO USE THE APP": "앱 사용 방법",
   "THE BEANPOOL PROJECT": "BEANPOOL 프로젝트",
   "The public website, to share with friends": "친구들에게 공유할 수 있는 공식 웹사이트",
-  "BeanPool: trade with your neighbours using beans. {url}": "BeanPool: 콩으로 이웃과 거래하세요. {url}",
+  "BeanPool: trade with your neighbours using Beans. {url}": "BeanPool: 콩으로 이웃과 거래하세요. {url}",
   "Share beanpool.org": "beanpool.org 공유",
   "BeanPool v{version} ({build})": "BeanPool v{version} ({build})",
   "Guide version {version} · built into the app": "가이드 버전 {version} · 앱 내장",
@@ -2283,27 +2281,27 @@
   "Show more avatars": "아바타 더 보기",
   "Use Selected Avatar": "선택한 아바타 사용",
   "My Trade": "내 거래",
-  "Credits transacted through community exchange": "커뮤니티 교환을 통해 거래된 크레딧",
-  "Transaction Fee": "거래 수수료",
-  "Flat 1.5% fee on completed marketplace trades (direct member transfers are free)": "장터 완료 거래에 부과되는 정률 1.5% 수수료(멤버 간 직접 이체는 무료)",
+  "Beans transacted through community exchange": "커뮤니티 교환을 통해 거래된 콩",
+  "Market fee": "장터 수수료",
+  "Flat {rate} market fee on completed marketplace trades (direct member transfers are free)": "장터 완료 거래에 부과되는 정률 {rate} 장터 수수료(멤버 간 직접 이체는 무료)",
   "Circulation Fee": "유통 수수료",
   "Progressive monthly contribution from positive balances": "플러스 잔액에 대해 누진적으로 부과되는 월 기여금",
   "Community fund growing from all community and circulation fee contributions": "모든 커뮤니티 및 유통 수수료 기여금으로 조성되는 커뮤니티 기금",
   "Decisions & Polls": "결정 및 투표",
   "Binding Decisions and feed Polls (1m1v for roles/polls; QV for pool grants)": "구속력 있는 결정 및 피드 투표(역할/투표는 1인 1표, 풀 지원금은 2차 투표(QV))",
   "Enterprises & Grants": "기업 및 지원금",
-  "Passed initiatives funded automatically from the Commons Pool": "통과된 이니셔티브는 공유 풀에서 자동으로 자금이 지원돼요",
+  "Passed initiatives funded automatically from the Commons": "통과된 이니셔티브는 공유지에서 자동으로 자금이 지원돼요",
   "How It Works": "운영 원리",
   "The Community Commons is a self-sustaining fund that redistributes value back to the community through democratically-voted projects.": "커뮤니티 공유지는 민주적 투표로 선정된 프로젝트를 통해 가치를 커뮤니티에 환원하는 자립형 기금이에요.",
   "CURRENT COMMONS BALANCE": "현재 공유지 잔액",
   "SOLVENCY & ACCOUNT PRUNING": "재정 건전성 및 휴면 계정 정리",
   "As a zero-sum mutual credit network, pruning inactive accounts requires balancing the ledger:": "제로섬 상호 신용 네트워크이므로 비활성 계정을 정리할 때 원장의 균형을 맞춰야 해요:",
-  "{label} If an inactive account is pruned with a negative balance, the Commons Pool pays off their outstanding debt to maintain zero-sum equilibrium.": "{label} 마이너스 잔액인 비활성 계정이 정리되면, 제로섬 균형을 유지하기 위해 공유 풀에서 남은 부채를 대신 갚아요.",
+  "{label} If an inactive account is pruned with a negative balance, the Commons pays off their outstanding debt to maintain zero-sum equilibrium.": "{label} 마이너스 잔액인 비활성 계정이 정리되면, 제로섬 균형을 유지하기 위해 공유지에서 남은 부채를 대신 갚아요.",
   "Bad Debt Payouts:": "부실 채권 대위 변제:",
-  "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons Pool to recycle the dormant value.": "{label} 플러스 잔액인 비활성 계정이 정리되면, 커뮤니티가 잉여금을 회수하여 공유 풀로 이전함으로써 잠자던 가치를 재순환시켜요.",
+  "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons to recycle the dormant value.": "{label} 플러스 잔액인 비활성 계정이 정리되면, 커뮤니티가 잉여금을 회수하여 공유지로 이전함으로써 잠자던 가치를 재순환시켜요.",
   "Surplus Reclaims:": "잉여금 회수:",
   "Circulation Fees": "유통 수수료",
-  "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each tier is charged at that tier's rate.": "유통 수수료는 플러스 잔액에 부과되는 {contribution}이에요. 누진 세율과 마찬가지로 각 구간에 해당하는 잔액 부분에 대해서만 해당 구간의 세율이 적용돼요.",
+  "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each bracket is charged at that bracket's rate.": "유통 수수료는 플러스 잔액에 부과되는 {contribution}이에요. 누진 세율과 마찬가지로 각 구간에 해당하는 잔액 부분에 대해서만 해당 구간의 세율이 적용돼요.",
   "progressive monthly contribution": "누진적 월 기여금",
   "{rate}%": "{rate}%",
   "EXAMPLE": "예시",
@@ -2317,17 +2315,14 @@
   "{n} vote|{n} votes": {
     "other": "{n}표"
   },
-  "{n} credit|{n} credits": {
-    "other": "{n} 크레딧"
-  },
-  "HOW CREDITS ARE EARNED": "크레딧 획득 방법",
-  "Voice credits come from your {trades} — the beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.": "보이스 크레딧은 회원님의 {trades}에서 나와요. 다른 멤버와 거래한 콩의 양(거래 상대방별 상한선까지)을 바탕으로 산정돼요. 커뮤니티 재정에 관한 결정이 있을 때마다 전액이 다시 주어지며 절대 소진되지 않아요. 커뮤니티 재정에 대한 투표권은 첫 거래를 완료한 후에 활성화돼요.",
+  "HOW VOICE CREDITS ARE EARNED": "보이스 크레딧 획득 방법",
+  "Voice credits come from your {trades} — the Beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.": "보이스 크레딧은 회원님의 {trades}에서 나와요. 다른 멤버와 거래한 콩의 양(거래 상대방별 상한선까지)을 바탕으로 산정돼요. 커뮤니티 재정에 관한 결정이 있을 때마다 전액이 다시 주어지며 절대 소진되지 않아요. 커뮤니티 재정에 대한 투표권은 첫 거래를 완료한 후에 활성화돼요.",
   "completed trades": "완료된 거래",
   "PROCESS": "절차",
   "2. Voting opens at once and runs for 7 days; members who joined before it opened can vote": "2. 투표는 즉시 시작되어 7일간 진행되며, 발의 전에 가입한 멤버가 투표할 수 있어요",
   "3. Ballots are secret — everyone sees the totals and their own vote": "3. 비밀 투표로 진행돼요 — 총계와 본인의 투표 내용만 볼 수 있어요",
   "4. Votes on community money cost voice credits; other Decisions are one member, one vote": "4. 커뮤니티 재정에 관한 투표는 보이스 크레딧이 들고, 기타 결정은 1인 1표로 진행돼요",
-  "5. At close, passed Decisions execute automatically — the node transfers approved funds to the enterprise account.": "5. 투표 종료 시 통과된 결정은 자동 집행돼요 — 서버가 승인된 자금을 기업 계정으로 이체해요.",
+  "5. At close, passed Decisions execute automatically — your community's server transfers the approved Beans to the enterprise account.": "5. 투표 종료 시 통과된 결정은 자동 집행돼요 — 서버가 승인된 콩을 기업 계정으로 이체해요.",
   "Community Commons": "커뮤니티 공유지",
   "Suspend Member": "멤버 자격 정지",
   "Unsuspend Member": "멤버 자격 정지 해제",
@@ -2347,7 +2342,7 @@
   "PASSED": "통과됨",
   "FAILED": "부결됨",
   "UNRESOLVED": "미결",
-  "PASSED QUEUED FOR FUNDS": "통과됨 자금 지급 대기",
+  "PASSED, WAITING FOR BEANS": "통과됨, 콩 대기 중",
   "EXECUTION PENDING GRACE": "집행 대기 유예 기간",
   "EXECUTION BLOCKED": "집행 차단됨",
   "EXECUTION VOID": "집행 무효",
@@ -2379,13 +2374,13 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ 이미 진행 중인 결정이 있어요. 다른 결정을 제안하려면 먼저 종료될 때까지 기다려 주세요.",
   "No open decisions right now": "지금은 진행 중인 결정이 없어요",
   "Community decisions appear here when members propose binding actions.": "멤버들이 구속력 있는 조치를 제안하면 여기에 결정 사항이 나타나요.",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
-    "other": "잔액은 비공개예요. 이 투표에 참여할 수 있는 멤버에게만 {name}님의 잔액과 채무가 보여요. 공유 풀에는 현재 콩 {n}개가 보관되어 있어요."
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Beans.": {
+    "other": "잔액은 비공개예요. 이 투표에 참여할 수 있는 멤버에게만 {name}님의 잔액과 채무가 보여요. 공유지에는 현재 콩 {n}개가 보관되어 있어요."
   },
-  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
-    "other": "{name}님의 잔액은 −{n} 콩이에요. 제명하면 해당 {n} 콩이 현재 {pool}을(를) 보유한 공유 풀에 청구돼요."
+  "{name}'s balance is −{n} Bean. Removing them charges that {n} to the Commons, which currently holds {pool}.|{name}'s balance is −{n} Beans. Removing them charges that {n} to the Commons, which currently holds {pool}.": {
+    "other": "{name}님의 잔액은 −{n} 콩이에요. 제명하면 해당 {n} 콩이 현재 {pool}을(를) 보유한 공유지에 청구돼요."
   },
-  "{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.": "{name}님은 부채가 없어요. 제명하더라도 현재 {pool}을(를) 보유한 공유 풀에 아무런 비용도 청구되지 않아요.",
+  "{name} has no debt. Removing them charges nothing to the Commons, which currently holds {pool}.": "{name}님은 부채가 없어요. 제명하더라도 현재 {pool}을(를) 보유한 공유지에 아무런 비용도 청구되지 않아요.",
   "Quadratic": "2차 투표(QV)",
   "1m1v": "1인 1표",
   "a member": "멤버",
@@ -2398,8 +2393,8 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "집계: 찬성 {yes} ({pct}%) · 반대 {no}",
   "Needs {pct}%": "{pct}% 필요",
   "Support progress": "찬성률 진행도",
-  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
-    "other": "투표수: {count} (비용: {n} 크레딧)"
+  "Votes: {count} (Cost: {n} voice credit)|Votes: {count} (Cost: {n} voice credits)": {
+    "other": "투표수: {count} (비용: {n} 보이스 크레딧)"
   },
   "Decrease votes": "투표수 감소",
   "Decreases vote count from {n}": "{n}표에서 투표수를 줄입니다",
@@ -2478,11 +2473,11 @@
   "Remove a lead keeper or project leader": "대표 관리자 또는 프로젝트 리더 해임",
   "Replace an enterprise's lead keeper or a project's leader": "기업의 대표 관리자 또는 프로젝트의 리더 교체",
   "Give Beans to a project or enterprise": "프로젝트나 기업에 콩 지원",
-  "Pay Beans from the Commons pool straight into a project's or enterprise's account": "공유 풀에서 프로젝트나 기업 계정으로 콩을 직접 지급",
+  "Pay Beans from the Commons straight into a project's or enterprise's account": "공유지에서 프로젝트나 기업 계정으로 콩을 직접 지급",
   "Hardship Grant": "긴급 구호 지원금",
-  "Direct emergency support grant from Commons pool to a member": "공유 풀에서 멤버에게 직접 지급하는 긴급 구호 지원금",
+  "Direct emergency support grant from the Commons to a member": "공유지에서 멤버에게 직접 지급하는 긴급 구호 지원금",
   "Pay off a project's or enterprise's debt": "프로젝트나 기업의 부채 변제",
-  "The Commons pool takes on the debt of a project or enterprise that can't pay it": "상환 능력이 없는 프로젝트나 기업의 부채를 공유 풀에서 인수",
+  "The Commons takes on the debt of a project or enterprise that can't pay it": "상환 능력이 없는 프로젝트나 기업의 부채를 공유지에서 인수",
   "Missing leader": "리더 정보 누락",
   "Please enter the leader's callsign or public key.": "리더의 호출 부호나 공개키를 입력해 주세요.",
   "The leader to remove: callsign or public key": "해임할 리더: 호출 부호 또는 공개키",
@@ -2510,7 +2505,7 @@
   "Failed to propose decision": "결정을 제안하지 못했어요",
   "Close modal": "창 닫기",
   "What does this decision touch? (§3.6)": "이 결정의 대상은 무엇인가요? (제3조 6항)",
-  "e.g. Grant 200 beans to the Tool Library": "예: 공구 도서관에 200 콩 지원",
+  "e.g. Grant 200 Beans to the Tool Library": "예: 공구 도서관에 200 콩 지원",
   "Description & Case": "설명 및 제안 이유",
   "Explain why this decision is needed, what will be done, and who is responsible.": "이 결정이 필요한 이유, 진행할 내용, 담당자를 설명해 주세요.",
   "Select Specific Effect": "세부 조치 선택",
@@ -2613,7 +2608,6 @@
   "{sign}{n} Bean|{sign}{n} Beans": {
     "other": "{sign}{n} 콩"
   },
-  "Commons pool": "공유 풀",
   "About the Commons": "공유지 정보",
   "Pause": "일시 정지",
   "Green Bean\u0004avatar": "초록 콩",
@@ -2764,7 +2758,7 @@
   "Because of the vouching system, we don't need invasive KYC (Know Your Customer) checks. Trust is maintained peer-to-peer!": "보증 시스템 덕분에 번거로운 신원 확인(KYC) 절차가 필요 없습니다. 신뢰는 이웃 간에 직접 유지됩니다!",
   "Invites & Vouching": "초대 및 보증",
   "💡 Pricing Guide": "💡 가격 가이드",
-  "BeanPool uses a mutual credit system. Since credits represent real value and time, we recommend following this general pricing guide for your offers and needs.": "BeanPool은 상호 신용 시스템을 사용합니다. 크레딧은 실질적인 가치와 시간을 나타내므로, 제공 및 요청 글을 작성할 때 이 가격 가이드를 참고하시길 권장합니다.",
+  "BeanPool uses a mutual credit system. Since Beans represent real value and time, we recommend following this general pricing guide for your offers and needs.": "BeanPool은 상호 신용 시스템을 사용합니다. 콩은 실질적인 가치와 시간을 나타내므로, 제공 및 요청 글을 작성할 때 이 가격 가이드를 참고하시길 권장합니다.",
   "SUGGESTED PRICING BRACKETS": "권장 가격 구간",
   "Gifts, freebies, and community contributions.": "선물, 나눔, 커뮤니티 기여 활동.",
   "Small favours, home produce, quick tasks, or simple tools.": "작은 도움, 텃밭 농산물, 간단한 심부름, 단순 공구 대여.",
@@ -2774,17 +2768,17 @@
   "Browse 500+ community price estimates": "500개 이상의 커뮤니티 추정 가격 둘러보기",
   "Browse 500+ Community Estimates →": "500개 이상의 커뮤니티 추정 가격 보기 →",
   "These are just guidelines. You are free to negotiate prices with other members based on your own needs and the value of your time!": "이는 가이드라인일 뿐입니다. 내 필요와 시간 가치에 따라 다른 이웃과 자유롭게 가격을 조율하세요!",
-  "🔒 Transaction Fee": "🔒 거래 수수료",
-  "To protect the integrity of the community ledger, BeanPool applies a flat **1.5% Transaction Fee** on completed marketplace trades. Direct member-to-member transfers are free.": "커뮤니티 장부의 건전성을 지키기 위해, BeanPool은 장터에서 완료된 거래에 일률적으로 **1.5%의 거래 수수료**를 적용합니다. 이웃 간 직접 송금은 무료입니다.",
-  "**🌱 100% Community-Owned:** This fee is never taken for private profit. All collected credits remain fully inside the Commons Pool to support local project grants and guarantee system solvency.": "**🌱 100% 커뮤니티 자산:** 이 수수료는 사적 이익을 위해 쓰이지 않습니다. 수금된 모든 크레딧은 공유 공간 기금에 그대로 보관되어 지역 프로젝트 지원과 시스템 건전성 보장에 쓰입니다.",
+  "🔒 Market fee": "🔒 장터 수수료",
+  "To protect the integrity of the community ledger, BeanPool applies a flat **{rate} market fee** on completed marketplace trades. Direct member-to-member transfers are free.": "커뮤니티 장부의 건전성을 지키기 위해, BeanPool은 장터에서 완료된 거래에 일률적으로 **{rate}의 장터 수수료**를 적용합니다. 이웃 간 직접 송금은 무료입니다.",
+  "**🌱 100% Community-Owned:** This fee is never taken for private profit. All the Beans collected stay in the Commons to support local project grants and guarantee system solvency.": "**🌱 100% 커뮤니티 자산:** 이 수수료는 사적 이익을 위해 쓰이지 않습니다. 수금된 모든 콩은 공유지에 그대로 보관되어 지역 프로젝트 지원과 시스템 건전성 보장에 쓰입니다.",
   "WHY DO WE COLLECT FEES?": "수수료를 모으는 이유",
   "Solvency & Balance": "지급 능력 및 장부 균형",
-  "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons Pool to cover write-offs of unpaid debts.": "총합이 0인 상호 신용 네트워크에서는 비활성 계정을 정리할 때 장부 균형을 맞춰야 합니다. 이 수수료는 미상환 부채 결손을 처리하기 위한 공유 공간 기금으로 쓰입니다.",
+  "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons to cover write-offs of unpaid debts.": "총합이 0인 상호 신용 네트워크에서는 비활성 계정을 정리할 때 장부 균형을 맞춰야 합니다. 이 수수료는 미상환 부채 결손을 처리하기 위해 공유지 기금으로 쓰입니다.",
   "Circulation Fee Gap": "순환 수수료 격차 보완",
   "In active economies, members spend earned Beans quickly (staying in the fee-free green zone under 200 Beans). Holding fees alone are insufficient to cover defaults.": "경제가 활발하면 회원들이 번 콩을 빠르게 소비하여(콩 200개 미만의 수수료 면제 녹색 구간 유지) 잔액 보관 수수료만으로는 부도를 감당하기 어렵습니다.",
   "Community Projects": "커뮤니티 프로젝트 지원",
-  "Any surplus in the Commons Pool beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.": "건전성 유지에 필요한 수준을 넘어서는 기금 잉여분은 커뮤니티 결정을 통해 지역 사업체와 프로젝트로 환원됩니다.",
-  "The **1.5% fee** is only applied when credits are successfully released to the recipient. Trust wallet deposits and cancellations (refunds) are completely fee-exempt.": "**1.5% 수수료**는 수취인에게 크레딧이 정상 지급될 때만 적용됩니다. 안전 지갑 보관 및 거래 취소(환불)에는 수수료가 전혀 부과되지 않습니다.",
+  "Any surplus in the Commons beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.": "건전성 유지에 필요한 수준을 넘어서는 공유지의 잉여분은 커뮤니티 결정을 통해 지역 사업체와 프로젝트로 환원됩니다.",
+  "The **{rate} market fee** is only applied when Beans held in trust are successfully released. Holding them and cancelled deals (the Beans go back) are completely fee-exempt.": "**{rate} 장터 수수료**는 안전 보관 중인 콩이 정상 지급될 때만 적용됩니다. 콩 보관과 취소된 거래(콩은 돌아갑니다)에는 수수료가 전혀 부과되지 않습니다.",
   "Pricing & Fees": "가격 및 수수료",
   "yesterday": "어제",
   "{n} day ago|{n} days ago": {
@@ -2869,11 +2863,11 @@
   "This project only holds {amount}.": "이 프로젝트의 보유 잔액은 {amount}뿐이에요.",
   "This enterprise only holds {amount}.": "이 기업의 보유 잔액은 {amount}뿐이에요.",
   "Swept to the Commons 🌱": "공유 공간으로 귀속됨 🌱",
-  "{amount} moved from {name} into the shared Commons pool.": "{name}에서 공유 풀로 {amount}이(가) 이전되었습니다.",
+  "{amount} moved from {name} into the Commons.": "{name}에서 공유지로 {amount}이(가) 이전되었습니다.",
   "Sweep failed": "귀속 실패",
   "Could not sweep to the Commons.": "공유 공간으로 귀속할 수 없음.",
   "Invalid Backing": "잘못된 보증금",
-  "Please enter 0 or a positive number of standing beans.": "0 또는 양수의 신용 콩을 입력해 주세요.",
+  "Please enter 0 or a positive number of standing Beans.": "0 또는 양수의 신용 콩을 입력해 주세요.",
   "Exceeds Available Standing": "사용 가능한 신용 한도 초과",
   "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "other": "이 프로젝트를 보증하는 데 사용할 수 있는 신용이 {n} 콩 남아 있어요."
@@ -2954,13 +2948,13 @@
   "Are you sure you want to release {amount} to the member? This cannot be undone.": "멤버에게 {amount}을(를) 지급하시겠어요? 이 작업은 취소할 수 없어요.",
   "Release Payment": "대금 지급",
   "Payment Released ✅": "대금 지급됨 ✅",
-  "The beans have been paid to the member.": "콩이 멤버에게 지급되었어요.",
+  "The Beans have been paid to the member.": "콩이 멤버에게 지급되었어요.",
   "Release Failed": "지급 실패",
   "Could not release payment.": "대금을 지급할 수 없음.",
   "Couldn't load this group. Check your connection.": "이 모임을 불러올 수 없습니다. 인터넷 연결을 확인하세요.",
   "raised\u0004pledges towards a goal": "모금됨",
-  "🎉 This project reached its funding goal! Pledged funds are held securely in the project's account.": "🎉 이 프로젝트가 모금 목표를 달성했어요! 약정된 자금은 프로젝트 계정에 안전하게 보관돼요.",
-  "🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account.": "🎉 이 기업이 모금 목표를 달성했어요! 약정된 자금은 기업 계정에 안전하게 보관돼요.",
+  "🎉 This project reached its funding goal! Pledged Beans are held securely in the project's account.": "🎉 이 프로젝트가 모금 목표를 달성했어요! 약정된 콩은 프로젝트 계정에 안전하게 보관돼요.",
+  "🎉 This enterprise reached its funding goal! Pledged Beans are held securely in the enterprise's account.": "🎉 이 기업이 모금 목표를 달성했어요! 약정된 콩은 기업 계정에 안전하게 보관돼요.",
   "🔒 Pledges are held securely in the project's account, spendable only on transparent offers and needs that the whole community can see.": "🔒 약정금은 프로젝트 계정에 안전하게 보관되며, 커뮤니티 전체가 볼 수 있는 투명한 제안과 수요에만 지출할 수 있어요.",
   "🔒 Pledges are held securely in the enterprise's account, spendable only on transparent offers and needs that the whole community can see.": "🔒 약정금은 기업 계정에 안전하게 보관되며, 커뮤니티 전체가 볼 수 있는 투명한 제안과 수요에만 지출할 수 있어요.",
   "Pledge amount": "약정 금액",
@@ -3020,8 +3014,8 @@
   "Earned surplus": "수익 잉여금",
   "Capital ceiling": "자본 상한",
   "Uncapped": "제한 없음",
-  "Warning: Operator eats last. This project is currently in deficit with {amount} beans. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "경고: 운영자 후순위 원칙. 이 프로젝트는 현재 {amount} 콩의 적자 상태입니다. 신용으로 자재와 물품을 구매할 수 있지만, 협력자는 이익이 발생했을 때만 지급받을 수 있어요. 프로젝트가 적자 상태일 때는 협력자에게 대금을 지급할 수 없습니다.",
-  "Warning: Operator eats last. This enterprise is currently in deficit with {amount} beans. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "경고: 운영자 후순위 원칙. 이 기업은 현재 {amount} 콩의 적자 상태입니다. 신용으로 자재와 물품을 구매할 수 있지만, 운영자는 이익이 발생했을 때만 지급받을 수 있어요. 기업이 적자 상태일 때는 운영자에게 대금을 지급할 수 없습니다.",
+  "Warning: Operator eats last. This project is currently in deficit with {amount}. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "경고: 운영자 후순위 원칙. 이 프로젝트는 현재 {amount}의 적자 상태입니다. 신용으로 자재와 물품을 구매할 수 있지만, 협력자는 이익이 발생했을 때만 지급받을 수 있어요. 프로젝트가 적자 상태일 때는 협력자에게 대금을 지급할 수 없습니다.",
+  "Warning: Operator eats last. This enterprise is currently in deficit with {amount}. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "경고: 운영자 후순위 원칙. 이 기업은 현재 {amount}의 적자 상태입니다. 신용으로 자재와 물품을 구매할 수 있지만, 운영자는 이익이 발생했을 때만 지급받을 수 있어요. 기업이 적자 상태일 때는 운영자에게 대금을 지급할 수 없습니다.",
   "⚠️ OPERATOR EATS LAST: This project is currently in deficit ({amount}). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "⚠️ 운영자 후순위 원칙: 이 프로젝트는 현재 적자 상태({amount})입니다. 신용으로 자재와 물품을 구매할 수 있지만, 협력자는 이익이 발생했을 때만 지급받을 수 있어요. 프로젝트가 적자 상태일 때는 협력자에게 대금을 지급할 수 없습니다.",
   "⚠️ OPERATOR EATS LAST: This enterprise is currently in deficit ({amount}). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "⚠️ 운영자 후순위 원칙: 이 기업은 현재 적자 상태({amount})입니다. 신용으로 자재와 물품을 구매할 수 있지만, 운영자는 이익이 발생했을 때만 지급받을 수 있어요. 기업이 적자 상태일 때는 운영자에게 대금을 지급할 수 없습니다.",
   "Pending Wage Claims ({n})": "대기 중인 임금 청구 ({n})",
@@ -3037,8 +3031,8 @@
   "ACTIVE DEALS ({n})": "진행 중인 거래 ({n})",
   "Fulfill Deal · Awaiting Customer Release": "거래 완료 · 구매자 승인 대기 중",
   "Release Payment ({amount})": "대금 지급 ({amount})",
-  "Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.": "프로젝트의 정기 제안(판매할 상품/서비스)과 수요(대가를 지불하는 외주)를 게시하세요. 잉여금은 공유 풀로 귀속할 수 있어요.",
-  "Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.": "기업의 정기 제안(판매할 상품/서비스)과 수요(대가를 지불하는 외주)를 게시하세요. 잉여금은 공유 풀로 귀속할 수 있어요.",
+  "Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the Commons.": "프로젝트의 정기 제안(판매할 상품/서비스)과 수요(대가를 지불하는 외주)를 게시하세요. 잉여금은 공유지로 귀속할 수 있어요.",
+  "Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the Commons.": "기업의 정기 제안(판매할 상품/서비스)과 수요(대가를 지불하는 외주)를 게시하세요. 잉여금은 공유지로 귀속할 수 있어요.",
   "SEASON & LIFECYCLE CONTROLS": "시즌 및 운영 주기 관리",
   "Confirm Pause for Season": "시즌 일시 중단 확인",
   "Confirm Season Pause": "시즌 일시 중단 확인",
@@ -3071,7 +3065,7 @@
   "Net change": "순변동",
   "Loading ledger records…": "장부 기록을 불러오는 중…",
   "No transactions recorded for this period.": "이 기간에 기록된 거래 내역이 없어요.",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} Bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} Beans.": {
     "other": "{flow}, {amount}, {what}, {with} 님과 거래, {when}. 잔액 {n} 콩."
   },
   "{flow} · with {name}": "{flow} · {name} 님과 거래",
@@ -3241,7 +3235,7 @@
   "Lead convenor\u0004group role": "대표 주최자",
   "Lead convenor: {name} (you). Only the lead can remove or demote a convenor, and nobody can remove the lead.": "대표 주최자: {name} (나). 대표만이 주최자를 해임하거나 강등할 수 있으며, 누구도 대표를 해임할 수 없어요.",
   "Lead convenor: {name}. Only the lead can remove or demote a convenor, and nobody can remove the lead.": "대표 주최자: {name}. 대표만이 주최자를 해임하거나 강등할 수 있으며, 누구도 대표를 해임할 수 없어요.",
-  "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust.": "모임은 모든 사람이 아닌 특정 사람들과 대화하는 공간입니다. 콩을 보유하지 않으며 신용을 부여하지 않아요.",
+  "A group is a place to talk to some people rather than everyone. It does not hold Beans and gives you no extra trust.": "모임은 모든 사람이 아닌 특정 사람들과 대화하는 공간입니다. 콩을 보유하지 않으며 신용을 부여하지 않아요.",
   "Convenor Tools": "주최자 도구",
   "Join Policy: {policy}": "가입 방식: {policy}",
   "Change join policy": "가입 방식 변경",
@@ -3287,7 +3281,7 @@
   "Proposing counts as your yes. The vote runs for 14 days, and closes at once if the lead comes back.": "제안하면 본인의 찬성표로 인정돼요. 투표는 14일 동안 진행되며, 기존 대표가 활동을 재개하면 즉시 종료돼요.",
   "WHY ARE YOU REPORTING IT?": "신고 사유가 무엇인가요?",
   "Add a few words (optional)": "설명 추가 (선택 사항)",
-  "Please provide a title, category, and price/credits.": "제목, 카테고리, 가격/크레딧을 입력해 주세요.",
+  "Please provide a title, category, and price in Beans.": "제목, 카테고리, 콩 가격을 입력해 주세요.",
   "Please provide a title and category.": "제목과 카테고리를 입력해 주세요.",
   "This project has reached its goal, so it isn’t taking more pledges.": "이 프로젝트는 목표를 달성하여 더 이상 약정을 받지 않아요.",
   "This enterprise has reached its goal, so it isn’t taking more pledges.": "이 기업은 목표를 달성하여 더 이상 약정을 받지 않아요.",
@@ -3304,10 +3298,10 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "이 기업은 정리 절차를 밟고 있습니다. 등록 항목은 비활성화되어 구매할 수 없어요. 7일간의 유예 기간 동안 운영자 누구나 이를 중단할 수 있어요.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "7일간의 유예 기간이 지났습니다. 최종 정리할 준비가 되었어요.",
   "Paused for the season": "시즌 종료로 일시 중단",
-  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} Bean until {date}.|Paused for the season. Credit held at {n} Beans until {date}.": {
     "other": "시즌 종료로 일시 중단되었습니다. 신용은 {date}까지 {n} 콩으로 유지돼요."
   },
-  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} Bean.|Paused for the season. Credit held at {n} Beans.": {
     "other": "시즌 종료로 일시 중단되었습니다. 신용은 {n} 콩으로 유지돼요."
   },
   "Listings are paused and cannot be bought right now.": "등록 항목이 일시 중지되어 지금은 구매할 수 없어요.",
@@ -3394,10 +3388,10 @@
   "A member": "멤버",
   "Removing {name} as a collaborator": "{name}님을 협력자에서 해임",
   "Removing {name} as a keeper": "{name}님을 운영자에서 해임",
-  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} Bean|Adding {name} as a collaborator, backing {n} Beans": {
     "other": "{name}님을 {n} 콩 보증과 함께 협력자로 추가"
   },
-  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} Bean|Adding {name} as a keeper, backing {n} Beans": {
     "other": "{name}님을 {n} 콩 보증과 함께 운영자로 추가"
   },
   "Adding {name} as a collaborator": "{name}님을 협력자로 추가",
@@ -4922,10 +4916,10 @@
   "The communities this phone has joined. Your key and 12 words are the same in each; switch to one to use it.": "이 휴대폰이 참여한 커뮤니티예요. 각 커뮤니티에서 키와 12개 단어는 동일하며, 사용할 커뮤니티로 전환해 이용하세요.",
   "{name}, already invited": "{name}, 이미 초대됨",
   "A way back in if you lose this phone. It's linked to this same account.": "휴대폰을 분실했을 때 복구할 수 있는 방법입니다. 동일한 이 계정과 연결됩니다.",
-  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} Bean of named backing|Adding {name} as a collaborator, with {n} Beans of named backing": {
     "other": "{name}님을 {n} 콩의 기명 보증과 함께 협력자로 추가"
   },
-  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} Bean of named backing|Adding {name} as a keeper, with {n} Beans of named backing": {
     "other": "{name}님을 {n} 콩의 기명 보증과 함께 운영자로 추가"
   },
   "Also add a sign-in": "로그인도 추가",
@@ -5115,7 +5109,7 @@
   "Second pause in 30 days. The last vote had fewer than 3 Yes votes.": "30일 안에 두 번째 일시 정지입니다. 지난 투표는 찬성이 3표 미만이었습니다.",
   "Second pause in 30 days. Too few members voted on the last one.": "30일 안에 두 번째 일시 정지입니다. 지난 투표에는 투표한 회원이 너무 적었습니다.",
   "Second pause in 30 days. The last vote was stopped before it closed.": "30일 안에 두 번째 일시 정지입니다. 지난 투표는 마감 전에 중단되었습니다.",
-  "This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's beans did, and everyone else's still goes back to them.": "이니셔티브를 종료하고 에스크로에 보관된 모든 약정금을 후원자들에게 즉시 환불해요. 그 이후 폐쇄된 계정(삭제되었거나 청산된 사업체)의 약정금은 폐쇄된 계정의 나머지 빈과 마찬가지로 대신 커먼즈로 가며, 다른 모든 사람의 약정금은 그대로 환불돼요.",
+  "This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's Beans did, and everyone else's still goes back to them.": "이니셔티브를 종료하고 에스크로에 보관된 모든 약정금을 후원자들에게 즉시 환불해요. 그 이후 폐쇄된 계정(삭제되었거나 청산된 사업체)의 약정금은 폐쇄된 계정의 나머지 빈과 마찬가지로 대신 커먼즈로 가며, 다른 모든 사람의 약정금은 그대로 환불돼요.",
   "Removing a member also needs at least {n} Yes votes.": "회원을 제명하려면 찬성표도 최소 {n}표가 필요합니다.",
   "Decided by the owner: too few members to vote. Their reason: {reason}": "소유자 결정: 투표할 수 있는 회원이 너무 적었습니다. 사유: {reason}",
   "Too few members can vote, so an owner decided: unless more of them vote, {name} is removed 7 days after this vote closes. Their reason: {reason}": "투표할 수 있는 회원이 너무 적어 소유자가 결정했습니다: 더 많은 회원이 투표하지 않으면 이 투표가 끝나고 7일 후에 {name} 님이 제명됩니다. 사유: {reason}",
@@ -6148,16 +6142,16 @@
   "The credit line held for the pause ends in {n} day|The credit line held for the pause ends in {n} days": {
     "other": "일시 중단 때 유지한 신용 한도가 {n}일 후 끝나요"
   },
-  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "other": "시즌 일시 중단 시 {date}까지 신용 한도가 {n} 콩으로 유지되며, 진행 중인 항목이 일시 중지되어 멤버들이 구매할 수 없게 돼요. 협력자 누구나 언제든 재개할 수 있어요."
   },
-  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "other": "시즌 일시 중단 시 최대 90일 동안 신용 한도가 {n} 콩으로 유지되며, 진행 중인 항목이 일시 중지되어 멤버들이 구매할 수 없게 돼요. 협력자 누구나 언제든 재개할 수 있어요."
   },
-  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "other": "시즌 일시 중단 시 {date}까지 신용 한도가 {n} 콩으로 유지되며, 진행 중인 항목이 일시 중지되어 멤버들이 구매할 수 없게 돼요. 운영자 누구나 언제든 재개할 수 있어요."
   },
-  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "other": "시즌 일시 중단 시 최대 90일 동안 신용 한도가 {n} 콩으로 유지되며, 진행 중인 항목이 일시 중지되어 멤버들이 구매할 수 없게 돼요. 운영자 누구나 언제든 재개할 수 있어요."
   },
   "Resuming reactivates all listings and restores the credit line to normal daily calculation.": "재개하면 모든 등록 항목이 다시 활성화되고 신용 한도가 정상적인 일일 계산 방식으로 복원돼요.",

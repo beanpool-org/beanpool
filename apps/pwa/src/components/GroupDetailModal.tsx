@@ -451,7 +451,7 @@ export function GroupDetailModal({
 
                     {/* Framing statement */}
                     <div className="p-3 bg-nature-200/60 dark:bg-nature-900/60 border border-nature-300 dark:border-nature-800 rounded-xl text-xs text-nature-700 dark:text-nature-300 leading-relaxed">
-                        <span aria-hidden="true">ℹ️ </span><strong>{t('A group is a place to talk to some people rather than everyone.')}</strong> {t('It does not hold beans and does not confer trust.')}
+                        <span aria-hidden="true">ℹ️ </span><strong>{t('A group is a place to talk to some people rather than everyone.')}</strong> {t('It does not hold Beans and gives you no extra trust.')}
                     </div>
 
                     {error && (

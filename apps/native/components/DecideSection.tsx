@@ -65,7 +65,7 @@ const EFFECT_WORDS: Readonly<Record<string, WordKey>> = {
 const TOUCH_WORDS: Readonly<Record<string, WordKey>> = { member: word('member', 'what a Decision touches'), pool: word('pool', 'what a Decision touches') };
 const STATUS_WORDS: Readonly<Record<string, WordKey>> = {
     open: word('OPEN', 'Decision status'), passed: word('PASSED'), failed: word('FAILED'), unresolved: word('UNRESOLVED'),
-    passed_queued_for_funds: word('PASSED QUEUED FOR FUNDS'), execution_pending_grace: word('EXECUTION PENDING GRACE'),
+    passed_queued_for_funds: word('PASSED, WAITING FOR BEANS'), execution_pending_grace: word('EXECUTION PENDING GRACE'),
     execution_blocked: word('EXECUTION BLOCKED'), execution_void: word('EXECUTION VOID'), executed: word('EXECUTED'), admin_halted: word('ADMIN HALTED'),
 };
 const HISTORY_FILTER_WORDS: Readonly<Record<'all' | 'executed' | 'failed' | 'void', WordKey>> = {
@@ -986,10 +986,10 @@ export function DecideSection({
                             // Whole sentences: "1 bean" for one, "beans" for more.
                             const debtWriteOffLine = !knowsDebt
                                 // Each figure from whole hundredths (formatHundredths); the count, in Beans, only picks the form.
-                                ? tn(poolAmount / 100, "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.", "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.", { name: targetName, n: formatHundredths(poolAmount) })
+                                ? tn(poolAmount / 100, "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Bean.", "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Beans.", { name: targetName, n: formatHundredths(poolAmount) })
                                 : debtAmount > 0
-                                    ? tn(debtAmount / 100, "{name}'s balance is \u2212{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.", "{name}'s balance is \u2212{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.", { name: targetName, n: formatHundredths(debtAmount), pool: formatHundredths(poolAmount) })
-                                    : t('{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.', { name: targetName, pool: formatHundredths(poolAmount) });
+                                    ? tn(debtAmount / 100, "{name}'s balance is \u2212{n} Bean. Removing them charges that {n} to the Commons, which currently holds {pool}.", "{name}'s balance is \u2212{n} Beans. Removing them charges that {n} to the Commons, which currently holds {pool}.", { name: targetName, n: formatHundredths(debtAmount), pool: formatHundredths(poolAmount) })
+                                    : t('{name} has no debt. Removing them charges nothing to the Commons, which currently holds {pool}.', { name: targetName, pool: formatHundredths(poolAmount) });
 
                             return (
                                 <View key={item.id} style={styles.card} testID={preview ? 'sample-decision' : undefined}>
@@ -1135,7 +1135,7 @@ export function DecideSection({
                                             <View style={styles.qvStepper}>
                                                 <Text style={styles.qvLabel}>
                                                     {/* "1 credit" for one, "credits" for more; a language with more forms has them. */}
-                                                    {tn(currentCount * currentCount, 'Votes: {count} (Cost: {n} credit)', 'Votes: {count} (Cost: {n} credits)', { count: currentCount })}
+                                                    {tn(currentCount * currentCount, 'Votes: {count} (Cost: {n} voice credit)', 'Votes: {count} (Cost: {n} voice credits)', { count: currentCount })}
                                                 </Text>
                                                 <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
                                                     <Pressable

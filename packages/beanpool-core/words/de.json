@@ -147,7 +147,7 @@
   "An example invitation.": "Eine Beispiel-Einladung.",
   "Help earns Beans, getting help spends them, so help can go round, not just back.": "Helfen bringt Bohnen ein, Hilfe in Anspruch nehmen gibt sie aus – so kann Hilfe im Kreis weitergegeben werden, nicht nur zurück.",
   "A deal holds the Beans until the job is done. Neither side has to go first.": "Eine Vereinbarung hält die Bohnen verwahrt, bis die Arbeit erledigt ist. Niemand muss in Vorleistung gehen.",
-  "Neighbours pool Beans for shared enterprises, and vote on what the pool funds.": "Nachbarn bündeln Bohnen für gemeinsame Betriebe und stimmen darüber ab, was der Pool finanziert.",
+  "Neighbours pool Beans for shared enterprises, and vote on what the pool pays for.": "Nachbarn bündeln Bohnen für gemeinsame Betriebe und stimmen darüber ab, was der Pool bezahlt.",
   "Members decide together, and a Decision that passes carries itself out.": "Mitglieder entscheiden gemeinsam, und ein angenommener Beschluss wird automatisch ausgeführt.",
   "A member vouches for each newcomer, so neighbours know who's who.": "Ein Mitglied bürgt für jeden Neuling, damit Nachbarn wissen, wer wer ist.",
   "🏘️ An example · Why? ›": "🏘️ Ein Beispiel · Warum? ›",
@@ -364,9 +364,9 @@
   "Member\u0004group role": "Mitglied",
   "Observer\u0004group role": "Beobachter",
   "Make one of the observers a member first, then hand the lead to them.": "Mache zuerst einen der Beobachter zum Mitglied und übergib ihm dann die Leitung.",
-  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
-    "one": "{name} erhält {n} Bohne. Die Handelsgebühr von 1,5 % ({fee} Bohnen) geht an das Gemeingut.",
-    "other": "{name} erhält {n} Bohnen. Die Handelsgebühr von 1,5 % ({fee} Bohnen) geht an das Gemeingut."
+  "{name} receives {n} Bean. The {rate} market fee ({fee}) goes to the Commons.|{name} receives {n} Beans. The {rate} market fee ({fee}) goes to the Commons.": {
+    "one": "{name} erhält {n} Bohne. Die Marktgebühr von {rate} ({fee}) geht an das Gemeingut.",
+    "other": "{name} erhält {n} Bohnen. Die Marktgebühr von {rate} ({fee}) geht an das Gemeingut."
   },
   "Enter an amount in Beans, like 40 or 12.50.": "Gib einen Betrag in Bohnen ein, z. B. 40 oder 12.50.",
   "The amount must be more than 0 Beans.": "Der Betrag muss mehr als 0 Bohnen betragen.",
@@ -2310,7 +2310,7 @@
   "Clear this notice": "Diese Benachrichtigung löschen",
   "Founding member": "Gründungsmitglied",
   "Here since the community began": "Dabei seit Gründung der Community",
-  "{tier} tier · tap to reach out": "Stufe {tier} · tippen zum Kontaktieren",
+  "{tier} level · tap to reach out": "Stufe {tier} · tippen zum Kontaktieren",
   "🌱 Invited by {name}": "🌱 Eingeladen von {name}",
   "{list}, {item}": "{list}, {item}",
   "Pending ({count})": "Ausstehend ({count})",
@@ -3623,7 +3623,10 @@
   },
   "You need {n} Beans of room; you have {room}": "Du brauchst {n} Bohnen Spielraum; du hast {room}",
   "You need {n} Beans to pay this. Earn Beans by selling or helping: post an Offer. The bill waits until {date}.": "Du brauchst {n} Bohnen, um dies zu bezahlen. Verdiene Bohnen durch Verkaufen oder Helfen: Stelle ein Angebot ein. Die Rechnung wartet bis {date}.",
-  "You receive {net} of {n} Beans: 1.5% goes to the community.": "Du erhältst {net} von {n} Bohnen: 1,5 % gehen an die Community.",
+  "You receive {net} of {n} Bean: {rate} goes to the Commons.|You receive {net} of {n} Beans: {rate} goes to the Commons.": {
+    "one": "Du erhältst {net} von {n} Bohnen: {rate} gehen an das Gemeingut.",
+    "other": "Du erhältst {net} von {n} Bohnen: {rate} gehen an das Gemeingut."
+  },
   "You were invited with an owner’s invite card": "Du wurdest mit der Einladungskarte eines Eigentümers eingeladen",
   "You've asked about this month three times, which is the most.": "Du hast für diesen Monat dreimal angefragt – mehr ist nicht möglich.",
   "You've asked about this week three times, which is the most.": "Du hast für diese Woche dreimal angefragt – mehr ist nicht möglich.",
@@ -3722,7 +3725,10 @@
   "{name} has to say yes. Until then nothing changes: we keep trying for the full {n} Beans until {date}.": "{name} muss Ja sagen. Bis dahin ändert sich nichts: Wir versuchen bis {date} weiterhin, die vollen {n} Bohnen zu zahlen.",
   "{name} lowered the month from {date} of {title} to {n} Beans. It counts as paid in full here.": "{name} hat den Monat ab {date} für {title} auf {n} Bohnen gesenkt. Er gilt hier als vollständig bezahlt.",
   "{name} lowered the week from {date} of {title} to {n} Beans. It counts as paid in full here.": "{name} hat die Woche ab {date} für {title} auf {n} Bohnen gesenkt. Sie gilt hier als vollständig bezahlt.",
-  "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).": "{name} hat deine Rechnung bezahlt: {whatFor} · {n} Bohnen ({net} nach 1,5 % für die Community).",
+  "{name} paid your bill: {whatFor} · {n} Bean ({net} after the {rate} market fee).|{name} paid your bill: {whatFor} · {n} Beans ({net} after the {rate} market fee).": {
+    "one": "{name} hat deine Rechnung bezahlt: {whatFor} · {n} Bohnen ({net} nach {rate} Marktgebühr).",
+    "other": "{name} hat deine Rechnung bezahlt: {whatFor} · {n} Bohnen ({net} nach {rate} Marktgebühr)."
+  },
   "{name} pays this instead of {now} Beans for the month from {date}, and that month counts as paid in full here. You can lower it again, not raise it back. The month after is {n} Beans again.": "{name} zahlt dies statt {now} Bohnen für den Monat ab {date}, und dieser Monat gilt hier als vollständig bezahlt. Du kannst ihn erneut senken, nicht wieder erhöhen. Der Monat danach beträgt wieder {n} Bohnen.",
   "{name} pays this instead of {now} Beans for the week from {date}, and that week counts as paid in full here. You can lower it again, not raise it back. The week after is {n} Beans again.": "{name} zahlt dies statt {now} Bohnen für die Woche ab {date}, und diese Woche gilt hier als vollständig bezahlt. Du kannst sie erneut senken, nicht wieder erhöhen. Die Woche danach beträgt wieder {n} Bohnen.",
   "{name} said no: the month from {date} of {title} stays {n} Beans.": "{name} hat Nein gesagt: Der Monat ab {date} für {title} bleibt bei {n} Bohnen.",
@@ -4001,9 +4007,13 @@
     "one": "🤝 {n} Bohne verwahrt",
     "other": "🤝 {n} Bohnen verwahrt"
   },
-  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+  "{n} Bean is held in trust, for {units}.|{n} Beans are held in trust, for {units}.": {
     "one": "{n} Bohne wird als Bezahlung für {units} verwahrt.",
     "other": "{n} Bohnen werden als Bezahlung für {units} verwahrt."
+  },
+  "{n} Bean is held in trust, for {units} of work.|{n} Beans are held in trust, for {units} of work.": {
+    "one": "{n} Bohne wird treuhänderisch als Bezahlung für {units} Arbeit verwahrt.",
+    "other": "{n} Bohnen werden treuhänderisch als Bezahlung für {units} Arbeit verwahrt."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} Bohne wird treuhänderisch verwahrt.",

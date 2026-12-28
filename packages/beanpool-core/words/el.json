@@ -147,7 +147,7 @@
   "An example invitation.": "Ένα παράδειγμα πρόσκλησης.",
   "Help earns Beans, getting help spends them, so help can go round, not just back.": "Η βοήθεια κερδίζει φασόλια, η λήψη βοήθειας τα ξοδεύει, ώστε η βοήθεια να κυκλοφορεί και όχι μόνο να επιστρέφει.",
   "A deal holds the Beans until the job is done. Neither side has to go first.": "Μια συμφωνία κρατά τα φασόλια μέχρι να ολοκληρωθεί η εργασία. Καμία πλευρά δεν χρειάζεται να κάνει το πρώτο βήμα.",
-  "Neighbours pool Beans for shared enterprises, and vote on what the pool funds.": "Οι γείτονες συγκεντρώνουν φασόλια για κοινά εγχειρήματα και ψηφίζουν για το τι χρηματοδοτείται.",
+  "Neighbours pool Beans for shared enterprises, and vote on what the pool pays for.": "Οι γείτονες συγκεντρώνουν φασόλια για κοινά εγχειρήματα και ψηφίζουν για το τι πληρώνεται.",
   "Members decide together, and a Decision that passes carries itself out.": "Τα μέλη αποφασίζουν μαζί, και μια Απόφαση που ψηφίζεται εκτελείται αυτόματα.",
   "A member vouches for each newcomer, so neighbours know who's who.": "Ένα μέλος εγγυάται για κάθε νεοεισερχόμενο, ώστε οι γείτονες να γνωρίζουν ποιος είναι ποιος.",
   "🏘️ An example · Why? ›": "🏘️ Ένα παράδειγμα · Γιατί; ›",
@@ -364,9 +364,9 @@
   "Member\u0004group role": "Μέλος",
   "Observer\u0004group role": "Παρατηρητής",
   "Make one of the observers a member first, then hand the lead to them.": "Κάνε πρώτα έναν από τους παρατηρητές μέλος και μετά ανάθεσέ του την ηγεσία.",
-  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
-    "one": "Ο/Η {name} λαμβάνει {n} φασόλι. Το τέλος συναλλαγής 1,5% ({fee} φασόλια) πηγαίνει στα Κοινά.",
-    "other": "Ο/Η {name} λαμβάνει {n} φασόλια. Το τέλος συναλλαγής 1,5% ({fee} φασόλια) πηγαίνει στα Κοινά."
+  "{name} receives {n} Bean. The {rate} market fee ({fee}) goes to the Commons.|{name} receives {n} Beans. The {rate} market fee ({fee}) goes to the Commons.": {
+    "one": "Ο/Η {name} λαμβάνει {n} φασόλι. Το τέλος αγοράς {rate} ({fee}) πηγαίνει στα Κοινά.",
+    "other": "Ο/Η {name} λαμβάνει {n} φασόλια. Το τέλος αγοράς {rate} ({fee}) πηγαίνει στα Κοινά."
   },
   "Enter an amount in Beans, like 40 or 12.50.": "Εισάγαγε ένα ποσό σε φασόλια, όπως 40 ή 12,50.",
   "The amount must be more than 0 Beans.": "Το ποσό πρέπει να είναι μεγαλύτερο από 0 φασόλια.",
@@ -2310,7 +2310,7 @@
   "Clear this notice": "Διαγραφή αυτής της ειδοποίησης",
   "Founding member": "Ιδρυτικό μέλος",
   "Here since the community began": "Εδώ από την ίδρυση της κοινότητας",
-  "{tier} tier · tap to reach out": "Επίπεδο {tier} · πάτα για επικοινωνία",
+  "{tier} level · tap to reach out": "Επίπεδο {tier} · πάτα για επικοινωνία",
   "🌱 Invited by {name}": "🌱 Προσκλήθηκε από {name}",
   "{list}, {item}": "{list}, {item}",
   "Pending ({count})": "Σε αναμονή ({count})",
@@ -3073,7 +3073,10 @@
   "How many Beans?": "Πόσα φασόλια;",
   "About (optional)": "Σχετικά με (προαιρετικά)",
   "{name} chooses whether to pay. Nothing is taken by itself.": "Το μέλος {name} επιλέγει αν θα πληρώσει. Τίποτα δεν λαμβάνεται αυτόματα.",
-  "You receive {net} of {n} Beans: 1.5% goes to the community.": "Λαμβάνεις {net} από {n} φασόλια: 1,5% πηγαίνει στην κοινότητα.",
+  "You receive {net} of {n} Bean: {rate} goes to the Commons.|You receive {net} of {n} Beans: {rate} goes to the Commons.": {
+    "one": "Λαμβάνεις {net} από {n} φασόλια: {rate} πηγαίνει στα Κοινά.",
+    "other": "Λαμβάνεις {net} από {n} φασόλια: {rate} πηγαίνει στα Κοινά."
+  },
   "Send bill": "Αποστολή αιτήματος",
   "{name} · {whatFor} · {n} Beans · sent {date} · not paid": "{name} · {whatFor} · {n} φασόλια · στάλθηκε {date} · απλήρωτο",
   "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received": "{name} · {whatFor} · {n} φασόλια · πληρώθηκε {date} · λήφθηκαν {net} φασόλια",
@@ -3101,7 +3104,10 @@
   "Bill from {name}: {whatFor} · {n} Beans": "Αίτημα πληρωμής από {name}: {whatFor} · {n} φασόλια",
   "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans": "Αίτημα πληρωμής από {name}, με το οποίο δεν είχες συναλλαγή: {whatFor} · {n} φασόλια",
   "Bill · {whatFor}": "Αίτημα πληρωμής · {whatFor}",
-  "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).": "Το μέλος {name} πλήρωσε το αίτημα πληρωμής σου: {whatFor} · {n} φασόλια ({net} μετά το 1,5% της κοινότητας).",
+  "{name} paid your bill: {whatFor} · {n} Bean ({net} after the {rate} market fee).|{name} paid your bill: {whatFor} · {n} Beans ({net} after the {rate} market fee).": {
+    "one": "Το μέλος {name} πλήρωσε το αίτημα πληρωμής σου: {whatFor} · {n} φασόλια ({net} μετά το τέλος αγοράς {rate}).",
+    "other": "Το μέλος {name} πλήρωσε το αίτημα πληρωμής σου: {whatFor} · {n} φασόλια ({net} μετά το τέλος αγοράς {rate})."
+  },
   "You've sent {n} bill today. More from {time}.|You've sent {n} bills today. More from {time}.": {
     "one": "Έχεις στείλει {n} αίτημα πληρωμής σήμερα. Περισσότερα από {time}.",
     "other": "Έχεις στείλει {n} αιτήματα πληρωμής σήμερα. Περισσότερα από {time}."
@@ -3993,9 +3999,13 @@
     "one": "🤝 {n} φασόλι σε καταπίστευμα",
     "other": "🤝 {n} φασόλια σε καταπίστευμα"
   },
-  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+  "{n} Bean is held in trust, for {units}.|{n} Beans are held in trust, for {units}.": {
     "one": "{n} φασόλι σε καταπίστευμα ως πληρωμή για {units}.",
     "other": "{n} φασόλια σε καταπίστευμα ως πληρωμή για {units}."
+  },
+  "{n} Bean is held in trust, for {units} of work.|{n} Beans are held in trust, for {units} of work.": {
+    "one": "{n} φασόλι σε καταπίστευμα ως πληρωμή για {units} εργασίας.",
+    "other": "{n} φασόλια σε καταπίστευμα ως πληρωμή για {units} εργασίας."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} φασόλι σε καταπίστευμα.",

@@ -134,7 +134,7 @@
   "An example invitation.": "邀請範例。",
   "Help earns Beans, getting help spends them, so help can go round, not just back.": "提供幫助可以賺取豆子，獲得幫助則花費豆子，讓互助在鄰里間循環流轉，而不僅是一對一的回報。",
   "A deal holds the Beans until the job is done. Neither side has to go first.": "交易會託管豆子，直到事情完成。雙方都不必承擔單方面先付出的風險。",
-  "Neighbours pool Beans for shared enterprises, and vote on what the pool funds.": "鄰里們為共同的在地事業籌集豆子，並投票決定資金的用途。",
+  "Neighbours pool Beans for shared enterprises, and vote on what the pool pays for.": "鄰里們為共同的在地事業籌集豆子，並投票決定資金池支付什麼。",
   "Members decide together, and a Decision that passes carries itself out.": "成員們共同決定，一旦決策通過就會自動執行。",
   "A member vouches for each newcomer, so neighbours know who's who.": "既有成員為每位新人擔保，讓鄰居們彼此清楚對方的身分。",
   "🏘️ An example · Why? ›": "🏘️ 範例 · 為什麼？ ›",
@@ -340,8 +340,8 @@
   "Member\u0004group role": "成員",
   "Observer\u0004group role": "觀察員",
   "Make one of the observers a member first, then hand the lead to them.": "請先將其中一位觀察員設為成員，再將主導權交給對方。",
-  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
-    "other": "{name} 收到 {n} 顆豆子。1.5% 的交易手續費（{fee} 顆豆子）將歸入公共板塊。"
+  "{name} receives {n} Bean. The {rate} market fee ({fee}) goes to the Commons.|{name} receives {n} Beans. The {rate} market fee ({fee}) goes to the Commons.": {
+    "other": "{name} 收到 {n} 顆豆子。{rate} 的市集手續費（{fee}）將歸入公共板塊。"
   },
   "Enter an amount in Beans, like 40 or 12.50.": "請輸入豆子數量，例如 40 或 12.50。",
   "The amount must be more than 0 Beans.": "金額必須大於 0 顆豆子。",
@@ -2232,7 +2232,7 @@
   "Clear this notice": "清除此通知",
   "Founding member": "創始成員",
   "Here since the community began": "社群成立時即加入",
-  "{tier} tier · tap to reach out": "{tier} 等級 · 輕觸以聯絡",
+  "{tier} level · tap to reach out": "{tier} 等級 · 輕觸以聯絡",
   "🌱 Invited by {name}": "🌱 由 {name} 邀請",
   "{list}, {item}": "{list}、{item}",
   "Pending ({count})": "待處理（{count}）",
@@ -2931,7 +2931,9 @@
   "How many Beans?": "多少顆豆子？",
   "About (optional)": "相關項目（選填）",
   "{name} chooses whether to pay. Nothing is taken by itself.": "由 {name} 決定是否支付。不會自動扣款。",
-  "You receive {net} of {n} Beans: 1.5% goes to the community.": "你會收到 {n} 顆豆子中的 {net} 顆：1.5% 歸社群所有。",
+  "You receive {net} of {n} Bean: {rate} goes to the Commons.|You receive {net} of {n} Beans: {rate} goes to the Commons.": {
+    "other": "你會收到 {n} 顆豆子中的 {net} 顆：{rate} 歸入公共板塊。"
+  },
   "Send bill": "傳送帳單",
   "{name} · {whatFor} · {n} Beans · sent {date} · not paid": "{name} · {whatFor} · {n} 顆豆子 · 於 {date} 傳送 · 未支付",
   "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received": "{name} · {whatFor} · {n} 顆豆子 · 於 {date} 支付 · 已收到 {net} 顆豆子",
@@ -2959,7 +2961,9 @@
   "Bill from {name}: {whatFor} · {n} Beans": "來自 {name} 的帳單：{whatFor} · {n} 顆豆子",
   "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans": "來自尚未交易過的 {name} 的帳單：{whatFor} · {n} 顆豆子",
   "Bill · {whatFor}": "帳單 · {whatFor}",
-  "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).": "{name} 支付了你的帳單：{whatFor} · {n} 顆豆子（扣除社群的 1.5% 後實收 {net}）。",
+  "{name} paid your bill: {whatFor} · {n} Bean ({net} after the {rate} market fee).|{name} paid your bill: {whatFor} · {n} Beans ({net} after the {rate} market fee).": {
+    "other": "{name} 支付了你的帳單：{whatFor} · {n} 顆豆子（扣除 {rate} 市集手續費後實收 {net}）。"
+  },
   "You've sent {n} bill today. More from {time}.|You've sent {n} bills today. More from {time}.": {
     "other": "你今天已傳送 {n} 張帳單。{time} 後可再傳送更多。"
   },
@@ -3816,8 +3820,11 @@
   "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
     "other": "🤝 {n} 顆豆子代管中"
   },
-  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+  "{n} Bean is held in trust, for {units}.|{n} Beans are held in trust, for {units}.": {
     "other": "{n} 顆豆子已代管，對應 {units}。"
+  },
+  "{n} Bean is held in trust, for {units} of work.|{n} Beans are held in trust, for {units} of work.": {
+    "other": "{n} 顆豆子安全託管中，對應 {units} 的工作。"
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "other": "{n} 顆豆子已代管。"

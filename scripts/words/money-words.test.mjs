@@ -20,6 +20,10 @@ import { countedBeansOneForm } from './counted-beans.test.mjs';
 
 export const MONEY_WORDS_BASELINE = 'scripts/words/money-words-baseline.json';
 
+/** The plants: a garden's beans are not the currency, and keep their small letter. Whole sentences, never a part of one. */
+const PLANTS = new Set(['Broad beans', 'Bush beans', 'Climbing beans', 'Green beans']);
+const lowerBeans = says(/(?<!\p{L})beans(?!\p{L})/u);
+
 /** Each rule: the name in the list, what to write instead, and whether a sentence breaks it. */
 export const RULES = [
     { name: 'credits', instead: 'Beans ("voice credits" in a vote is another thing)', breaks: says(/(?<!\bvoice )\bcredits\b/i) },
@@ -34,7 +38,7 @@ export const RULES = [
     { name: 'transaction fee', instead: 'market fee', breaks: says(/\btransaction fee\b/i) },
     { name: 'community fee', instead: 'market fee', breaks: says(/\bcommunity fee\b/i) },
     { name: 'funds', instead: 'Beans, or "goes to the Commons"', breaks: says(/\bfunds\b/i) },
-    { name: 'beans in lower case', instead: 'Beans', breaks: says(/(?<!\p{L})beans(?!\p{L})/u) },
+    { name: 'beans in lower case', instead: 'Beans', breaks: (text) => !PLANTS.has(text) && lowerBeans(text) },
     { name: 'tier', instead: 'level', breaks: says(/\btiers?\b/i) },
     { name: '1.5% typed in', instead: '"{rate}" from the rate the node charges (core marketFeeRate)', breaks: says(/(?<![\d.])1\.5\s?%/) },
     // counted-beans.test.mjs's own rule: t()/word() writing a figure straight before "Beans".
@@ -73,6 +77,8 @@ test('each rule, case by case: what is retired and what is not', () => {
         ['The community fee', ['community fee']],
         ['Send the funds', ['funds']],
         ['Your beans', ['beans in lower case']],
+        ['Green beans', []],
+        ['Green beans for 5 beans', ['beans in lower case']],
         ['{beans} more to trade', []],
         ['BeanPool and Beans', []],
         ['Your tier', ['tier']],

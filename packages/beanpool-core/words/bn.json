@@ -147,7 +147,7 @@
   "An example invitation.": "একটি উদাহরণ আমন্ত্রণ।",
   "Help earns Beans, getting help spends them, so help can go round, not just back.": "সাহায্য করলে শিম পাওয়া যায়, সাহায্য নিলে খরচ হয়, যাতে সাহায্য সবার মাঝে ছড়ায়, কেবল ফেরত না আসে।",
   "A deal holds the Beans until the job is done. Neither side has to go first.": "কাজ শেষ না হওয়া পর্যন্ত একটি চুক্তি শিম আটকে রাখে। কাউকে আগে ঝুঁকি নিতে হয় না।",
-  "Neighbours pool Beans for shared enterprises, and vote on what the pool funds.": "প্রতিবেশীরা যৌথ উদ্যোগের জন্য শিম একত্রিত করে, এবং কী অর্থায়ন করা হবে তাতে ভোট দেয়।",
+  "Neighbours pool Beans for shared enterprises, and vote on what the pool pays for.": "প্রতিবেশীরা যৌথ উদ্যোগের জন্য শিম একত্রিত করে, এবং কীসের জন্য শিম দেওয়া হবে তাতে ভোট দেয়।",
   "Members decide together, and a Decision that passes carries itself out.": "সদস্যরা একসাথে সিদ্ধান্ত নেন, এবং পাস হওয়া সিদ্ধান্ত নিজে থেকেই কার্যকর হয়।",
   "A member vouches for each newcomer, so neighbours know who's who.": "একজন সদস্য প্রতিটি নবাগতের জন্য নিশ্চয়তা দেন, যাতে প্রতিবেশীরা একে অপরকে চেনেন।",
   "🏘️ An example · Why? ›": "🏘️ একটি উদাহরণ · কেন? ›",
@@ -364,9 +364,9 @@
   "Member\u0004group role": "সদস্য",
   "Observer\u0004group role": "পর্যবেক্ষক",
   "Make one of the observers a member first, then hand the lead to them.": "প্রথমে পর্যবেক্ষকদের একজনকে সদস্য করুন, তারপর তাঁর হাতে নেতৃত্ব তুলে দিন।",
-  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
-    "one": "{name} {n} শিম পাবেন। ১.৫% ট্রেড ফি ({fee} শিম) কমনসে যাবে।",
-    "other": "{name} {n} শিম পাবেন। ১.৫% ট্রেড ফি ({fee} শিম) কমনসে যাবে।"
+  "{name} receives {n} Bean. The {rate} market fee ({fee}) goes to the Commons.|{name} receives {n} Beans. The {rate} market fee ({fee}) goes to the Commons.": {
+    "one": "{name} {n} শিম পাবেন। {rate} বাজার ফি ({fee}) যৌথ তহবিলে যাবে।",
+    "other": "{name} {n} শিম পাবেন। {rate} বাজার ফি ({fee}) যৌথ তহবিলে যাবে।"
   },
   "Enter an amount in Beans, like 40 or 12.50.": "শিমে একটি পরিমাণ লিখুন, যেমন 40 বা 12.50।",
   "The amount must be more than 0 Beans.": "পরিমাণটি 0 শিমের বেশি হতে হবে।",
@@ -2310,7 +2310,7 @@
   "Clear this notice": "এই বিজ্ঞপ্তিটি মুছুন",
   "Founding member": "প্রতিষ্ঠাতা সদস্য",
   "Here since the community began": "কমিউনিটির শুরু থেকেই আছেন",
-  "{tier} tier · tap to reach out": "{tier} স্তর · যোগাযোগ করতে ট্যাপ করুন",
+  "{tier} level · tap to reach out": "{tier} স্তর · যোগাযোগ করতে ট্যাপ করুন",
   "🌱 Invited by {name}": "🌱 {name} কর্তৃক আমন্ত্রিত",
   "{list}, {item}": "{list}, {item}",
   "Pending ({count})": "অপেক্ষমাণ ({count})",
@@ -3073,7 +3073,10 @@
   "How many Beans?": "কত শিম?",
   "About (optional)": "সম্পর্কে (ঐচ্ছিক)",
   "{name} chooses whether to pay. Nothing is taken by itself.": "{name} ঠিক করবেন পরিশোধ করবেন কি না। নিজে থেকে কিছু কাটা হবে না।",
-  "You receive {net} of {n} Beans: 1.5% goes to the community.": "আপনি {n} শিমের মধ্যে {net} পাবেন: 1.5% কমিউনিটিতে যায়।",
+  "You receive {net} of {n} Bean: {rate} goes to the Commons.|You receive {net} of {n} Beans: {rate} goes to the Commons.": {
+    "one": "আপনি {n} শিমের মধ্যে {net} পাবেন: {rate} যৌথ তহবিলে যায়।",
+    "other": "আপনি {n} শিমের মধ্যে {net} পাবেন: {rate} যৌথ তহবিলে যায়।"
+  },
   "Send bill": "বিল পাঠান",
   "{name} · {whatFor} · {n} Beans · sent {date} · not paid": "{name} · {whatFor} · {n} শিম · পাঠানো {date} · অপরিশোধিত",
   "{name} · {whatFor} · {n} Beans · paid {date} · {net} Beans received": "{name} · {whatFor} · {n} শিম · পরিশোধিত {date} · {net} শিম প্রাপ্ত",
@@ -3101,7 +3104,10 @@
   "Bill from {name}: {whatFor} · {n} Beans": "{name}-এর কাছ থেকে বিল: {whatFor} · {n} শিম",
   "Bill from {name}, who you haven't dealt with: {whatFor} · {n} Beans": "{name}-এর কাছ থেকে বিল, যাঁর সাথে আপনি আগে লেনদেন করেননি: {whatFor} · {n} শিম",
   "Bill · {whatFor}": "বিল · {whatFor}",
-  "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).": "{name} আপনার বিল পরিশোধ করেছেন: {whatFor} · {n} শিম (কমিউনিটির 1.5% বাদে {net})।",
+  "{name} paid your bill: {whatFor} · {n} Bean ({net} after the {rate} market fee).|{name} paid your bill: {whatFor} · {n} Beans ({net} after the {rate} market fee).": {
+    "one": "{name} আপনার বিল পরিশোধ করেছেন: {whatFor} · {n} শিম ({rate} বাজার ফি বাদে {net})।",
+    "other": "{name} আপনার বিল পরিশোধ করেছেন: {whatFor} · {n} শিম ({rate} বাজার ফি বাদে {net})।"
+  },
   "You've sent {n} bill today. More from {time}.|You've sent {n} bills today. More from {time}.": {
     "one": "আপনি আজ {n}টি বিল পাঠিয়েছেন। আরও পাঠানো যাবে {time} থেকে।",
     "other": "আপনি আজ {n}টি বিল পাঠিয়েছেন। আরও পাঠানো যাবে {time} থেকে।"
@@ -3993,9 +3999,13 @@
     "one": "🤝 {n}টি শিম আস্থায়",
     "other": "🤝 {n}টি শিম আস্থায়"
   },
-  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+  "{n} Bean is held in trust, for {units}.|{n} Beans are held in trust, for {units}.": {
     "one": "{units} বাবদ {n}টি শিম আস্থায় রাখা হয়েছে।",
     "other": "{units} বাবদ {n}টি শিম আস্থায় রাখা হয়েছে।"
+  },
+  "{n} Bean is held in trust, for {units} of work.|{n} Beans are held in trust, for {units} of work.": {
+    "one": "{units} কাজ বাবদ {n}টি শিম আমানতে রাখা হয়েছে।",
+    "other": "{units} কাজ বাবদ {n}টি শিম আমানতে রাখা হয়েছে।"
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n}টি শিম আস্থায় রাখা হয়েছে।",

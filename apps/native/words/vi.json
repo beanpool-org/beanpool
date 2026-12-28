@@ -779,7 +779,7 @@
   "Browse files": "Duyệt tệp",
   "Offer": "Chia sẻ",
   "Need": "Nhu cầu",
-  "💸 {cash} for fuel or materials, at cost. Time and tools are beans. Agree the details in chat — the app never handles the money.": "💸 {cash} cho tiền xăng hoặc vật liệu, theo giá vốn. Thời gian và dụng cụ được tính bằng đậu. Thỏa thuận chi tiết qua chat — ứng dụng không bao giờ giữ tiền mặt.",
+  "💸 {cash} for fuel or materials, at cost. Time and tools are Beans. Agree the details in chat — the app never handles the money.": "💸 {cash} cho tiền xăng hoặc vật liệu, theo giá vốn. Thời gian và dụng cụ được tính bằng đậu. Thỏa thuận chi tiết qua chat — ứng dụng không bao giờ giữ tiền mặt.",
   "Cash also needed": "Cần thêm tiền mặt",
   "Cash offered too": "Có trả thêm tiền mặt",
   "Only {group} can see this": "Chỉ thành viên {group} mới có thể xem",
@@ -811,7 +811,7 @@
   "Already Updated": "Đã được cập nhật",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "Giao dịch này đã được hủy hoặc hoàn tất trên một thiết bị khác. Bảng tin của bạn sẽ tự động làm mới.",
   "✅ Deal Completed": "✅ Giao dịch đã hoàn tất",
-  "This deal has concluded successfully and credits have been processed on the Ledger.": "Giao dịch này đã kết thúc thành công và tín dụng đã được xử lý trên Sổ cái.",
+  "This deal has concluded successfully and the Beans have been processed on the Ledger.": "Giao dịch này đã kết thúc thành công và đậu đã được xử lý trên Sổ cái.",
   "✏️ Edit Post": "✏️ Chỉnh sửa bài đăng",
   "Title": "Tiêu đề",
   "Description": "Mô tả",
@@ -1309,7 +1309,7 @@
   "Failed to create group": "Không thể tạo nhóm",
   "Create a Group": "Tạo nhóm",
   "Close create group modal": "Đóng cửa sổ tạo nhóm",
-  "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust or voting standing.": "Nhóm là nơi trò chuyện với một số người thay vì tất cả mọi người. Nhóm không giữ đậu và không trao quyền tin cậy hoặc quyền biểu quyết.",
+  "A group is a place to talk to some people rather than everyone. It does not hold Beans and gives you no extra trust or votes.": "Nhóm là nơi trò chuyện với một số người thay vì tất cả mọi người. Nhóm không giữ đậu và không trao quyền tin cậy hoặc quyền biểu quyết.",
   "Group Name *": "Tên nhóm *",
   "e.g. Riverside Garden Crew, Solar Guild": "ví dụ: Đội làm vườn Riverside, Hội năng lượng mặt trời",
   "Purpose / Description": "Mục đích / Mô tả",
@@ -2029,8 +2029,6 @@
   },
   "Join policy: {policy}": "Chính sách tham gia: {policy}",
   "View Details →": "Xem chi tiết →",
-  "About the Commons Pool": "Giới thiệu Quỹ Commons",
-  "Commons Pool": "Quỹ Commons",
   "Voice credits": "Tín chỉ biểu quyết",
   "For money votes · opens after your first completed trade": "Dành cho bỏ phiếu về tiền · mở sau giao dịch hoàn thành đầu tiên của bạn",
   "For money votes · from completed trades · N votes cost N×N": "Dành cho bỏ phiếu về tiền · từ các giao dịch hoàn thành · N phiếu tốn N×N",
@@ -2100,7 +2098,7 @@
   "HOW TO USE THE APP": "CÁCH SỬ DỤNG ỨNG DỤNG",
   "THE BEANPOOL PROJECT": "DỰ ÁN BEANPOOL",
   "The public website, to share with friends": "Trang web công khai, để chia sẻ với bạn bè",
-  "BeanPool: trade with your neighbours using beans. {url}": "BeanPool: trao đổi với hàng xóm của bạn bằng đậu. {url}",
+  "BeanPool: trade with your neighbours using Beans. {url}": "BeanPool: trao đổi với hàng xóm của bạn bằng đậu. {url}",
   "Share beanpool.org": "Chia sẻ beanpool.org",
   "BeanPool v{version} ({build})": "BeanPool v{version} ({build})",
   "Guide version {version} · built into the app": "Phiên bản hướng dẫn {version} · tích hợp sẵn trong ứng dụng",
@@ -2283,27 +2281,27 @@
   "Show more avatars": "Hiển thị thêm avatar",
   "Use Selected Avatar": "Dùng avatar đã chọn",
   "My Trade": "Giao dịch của tôi",
-  "Credits transacted through community exchange": "Điểm tín dụng được giao dịch qua trao đổi cộng đồng",
-  "Transaction Fee": "Phí giao dịch",
-  "Flat 1.5% fee on completed marketplace trades (direct member transfers are free)": "Phí cố định 1.5% trên các giao dịch chợ đã hoàn thành (chuyển trực tiếp giữa các thành viên là miễn phí)",
+  "Beans transacted through community exchange": "Đậu được giao dịch qua trao đổi cộng đồng",
+  "Market fee": "Phí chợ",
+  "Flat {rate} market fee on completed marketplace trades (direct member transfers are free)": "Phí chợ cố định {rate} trên các giao dịch chợ đã hoàn thành (chuyển trực tiếp giữa các thành viên là miễn phí)",
   "Circulation Fee": "Phí lưu thông",
   "Progressive monthly contribution from positive balances": "Khoản đóng góp lũy tiến hàng tháng từ số dư dương",
   "Community fund growing from all community and circulation fee contributions": "Quỹ cộng đồng phát triển từ tất cả các khoản đóng góp phí cộng đồng và phí lưu thông",
   "Decisions & Polls": "Quyết định & Bình chọn",
   "Binding Decisions and feed Polls (1m1v for roles/polls; QV for pool grants)": "Quyết định có tính ràng buộc và Bình chọn bảng tin (1m1v cho vai trò/bình chọn; QV cho tài trợ quỹ)",
   "Enterprises & Grants": "Doanh nghiệp & Tài trợ",
-  "Passed initiatives funded automatically from the Commons Pool": "Các sáng kiến được thông qua sẽ tự động nhận kinh phí từ Quỹ Commons",
+  "Passed initiatives funded automatically from the Commons": "Các sáng kiến được thông qua sẽ tự động nhận đậu từ Commons",
   "How It Works": "Cách hoạt động",
   "The Community Commons is a self-sustaining fund that redistributes value back to the community through democratically-voted projects.": "Community Commons là quỹ tự duy trì nhằm phân bổ lại giá trị cho cộng đồng thông qua các dự án được biểu quyết dân chủ.",
   "CURRENT COMMONS BALANCE": "SỐ DƯ COMMONS HIỆN TẠI",
   "SOLVENCY & ACCOUNT PRUNING": "KHẢ NĂNG THANH TOÁN & TINH LỌC TÀI KHOẢN",
   "As a zero-sum mutual credit network, pruning inactive accounts requires balancing the ledger:": "Là một mạng lưới tín dụng tương hỗ tổng bằng không, việc tinh lọc tài khoản không hoạt động đòi hỏi cân đối sổ cái:",
-  "{label} If an inactive account is pruned with a negative balance, the Commons Pool pays off their outstanding debt to maintain zero-sum equilibrium.": "{label} Nếu một tài khoản không hoạt động bị loại bỏ với số dư âm, Quỹ Commons sẽ chi trả nợ tồn đọng để duy trì cân bằng tổng bằng không.",
+  "{label} If an inactive account is pruned with a negative balance, the Commons pays off their outstanding debt to maintain zero-sum equilibrium.": "{label} Nếu một tài khoản không hoạt động bị loại bỏ với số dư âm, Commons sẽ chi trả nợ tồn đọng để duy trì cân bằng tổng bằng không.",
   "Bad Debt Payouts:": "Chi trả nợ khó đòi:",
-  "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons Pool to recycle the dormant value.": "{label} Nếu một tài khoản không hoạt động bị loại bỏ với số dư dương, cộng đồng sẽ thu hồi phần thặng dư và chuyển vào Quỹ Commons để tái sử dụng giá trị chưa dùng.",
+  "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons to recycle the dormant value.": "{label} Nếu một tài khoản không hoạt động bị loại bỏ với số dư dương, cộng đồng sẽ thu hồi phần thặng dư và chuyển vào Commons để tái sử dụng giá trị chưa dùng.",
   "Surplus Reclaims:": "Thu hồi thặng dư:",
   "Circulation Fees": "Phí lưu thông",
-  "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each tier is charged at that tier's rate.": "Phí lưu thông là {contribution} từ số dư dương. Tương tự biểu phí lũy tiến, chỉ phần số dư trong từng bậc mới bị tính phí theo tỷ lệ của bậc đó.",
+  "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each bracket is charged at that bracket's rate.": "Phí lưu thông là {contribution} từ số dư dương. Tương tự biểu phí lũy tiến, chỉ phần số dư trong từng bậc mới bị tính phí theo tỷ lệ của bậc đó.",
   "progressive monthly contribution": "khoản đóng góp lũy tiến hàng tháng",
   "{rate}%": "{rate}%",
   "EXAMPLE": "VÍ DỤ",
@@ -2317,17 +2315,14 @@
   "{n} vote|{n} votes": {
     "other": "{n} phiếu"
   },
-  "{n} credit|{n} credits": {
-    "other": "{n} tín chỉ"
-  },
-  "HOW CREDITS ARE EARNED": "CÁCH NHẬN ĐƯỢC TÍN CHỈ",
-  "Voice credits come from your {trades} — the beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.": "Tín chỉ biểu quyết đến từ {trades} của bạn — số đậu bạn đã trao đổi với các thành viên khác, được tính đến một mức trần cho mỗi đối tác giao dịch. Bạn nhận lại toàn bộ số tín chỉ đó trong mỗi Quyết định về tiền cộng đồng; chúng không bao giờ bị mất đi. Bỏ phiếu về tiền cộng đồng sẽ mở sau giao dịch hoàn thành đầu tiên của bạn.",
+  "HOW VOICE CREDITS ARE EARNED": "CÁCH NHẬN ĐƯỢC TÍN CHỈ BIỂU QUYẾT",
+  "Voice credits come from your {trades} — the Beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.": "Tín chỉ biểu quyết đến từ {trades} của bạn — số đậu bạn đã trao đổi với các thành viên khác, được tính đến một mức trần cho mỗi đối tác giao dịch. Bạn nhận lại toàn bộ số tín chỉ đó trong mỗi Quyết định về tiền cộng đồng; chúng không bao giờ bị mất đi. Bỏ phiếu về tiền cộng đồng sẽ mở sau giao dịch hoàn thành đầu tiên của bạn.",
   "completed trades": "các giao dịch hoàn thành",
   "PROCESS": "QUY TRÌNH",
   "2. Voting opens at once and runs for 7 days; members who joined before it opened can vote": "2. Bỏ phiếu mở ngay lập tức và diễn ra trong 7 ngày; các thành viên tham gia trước khi mở cuộc bỏ phiếu đều có thể tham gia",
   "3. Ballots are secret — everyone sees the totals and their own vote": "3. Lá phiếu được bảo mật — mọi người chỉ thấy tổng số và phiếu bầu của chính mình",
   "4. Votes on community money cost voice credits; other Decisions are one member, one vote": "4. Bỏ phiếu về tiền cộng đồng tốn tín chỉ biểu quyết; các Quyết định khác áp dụng một thành viên, một phiếu bầu",
-  "5. At close, passed Decisions execute automatically — the node transfers approved funds to the enterprise account.": "5. Khi kết thúc, các Quyết định được thông qua sẽ tự động thực thi — máy chủ chuyển khoản tiền được phê duyệt vào tài khoản doanh nghiệp.",
+  "5. At close, passed Decisions execute automatically — your community's server transfers the approved Beans to the enterprise account.": "5. Khi kết thúc, các Quyết định được thông qua sẽ tự động thực thi — máy chủ chuyển số đậu được phê duyệt vào tài khoản doanh nghiệp.",
   "Community Commons": "Commons Cộng đồng",
   "Suspend Member": "Tạm đình chỉ thành viên",
   "Unsuspend Member": "Hủy tạm đình chỉ thành viên",
@@ -2347,7 +2342,7 @@
   "PASSED": "ĐÃ THÔNG QUA",
   "FAILED": "KHÔNG THÔNG QUA",
   "UNRESOLVED": "CHƯA GIẢI QUYẾT",
-  "PASSED QUEUED FOR FUNDS": "ĐÃ THÔNG QUA - CHỜ KINH PHÍ",
+  "PASSED, WAITING FOR BEANS": "ĐÃ THÔNG QUA - CHỜ ĐẬU",
   "EXECUTION PENDING GRACE": "CHỜ HẾT THỜI GIAN ÂN HẠN",
   "EXECUTION BLOCKED": "BỊ CHẶN THỰC THI",
   "EXECUTION VOID": "THỰC THI VÔ HIỆU",
@@ -2379,13 +2374,13 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ Bạn đã có một quyết định đang mở. Hãy đợi quyết định đó kết thúc trước khi mở quyết định khác.",
   "No open decisions right now": "Hiện không có quyết định nào đang mở",
   "Community decisions appear here when members propose binding actions.": "Các quyết định cộng đồng sẽ xuất hiện ở đây khi thành viên đề xuất những hành động có tính ràng buộc.",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
-    "other": "Số dư được bảo mật: chỉ những thành viên có thể bỏ phiếu trong cuộc này mới thấy số dư và khoản nợ của {name}. Quỹ Commons hiện có {n} đậu."
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons holds {n} Beans.": {
+    "other": "Số dư được bảo mật: chỉ những thành viên có thể bỏ phiếu trong cuộc này mới thấy số dư và khoản nợ của {name}. Commons hiện có {n} đậu."
   },
-  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
-    "other": "Số dư của {name} là −{n} đậu. Việc khai trừ họ sẽ tính khoản {n} đó vào Quỹ Commons, hiện đang có {pool}."
+  "{name}'s balance is −{n} Bean. Removing them charges that {n} to the Commons, which currently holds {pool}.|{name}'s balance is −{n} Beans. Removing them charges that {n} to the Commons, which currently holds {pool}.": {
+    "other": "Số dư của {name} là −{n} đậu. Việc khai trừ họ sẽ tính khoản {n} đó vào Commons, hiện đang có {pool}."
   },
-  "{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.": "{name} không có nợ. Việc khai trừ họ không làm tốn chi phí của Quỹ Commons, hiện đang có {pool}.",
+  "{name} has no debt. Removing them charges nothing to the Commons, which currently holds {pool}.": "{name} không có nợ. Việc khai trừ họ không làm tốn chi phí của Commons, hiện đang có {pool}.",
   "Quadratic": "Bậc hai",
   "1m1v": "1 thành viên 1 phiếu",
   "a member": "một thành viên",
@@ -2398,8 +2393,8 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "Kiểm phiếu: Đồng ý {yes} ({pct}%) · Không đồng ý {no}",
   "Needs {pct}%": "Cần {pct}%",
   "Support progress": "Tiến trình ủng hộ",
-  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
-    "other": "Số phiếu: {count} (Chi phí: {n} tín chỉ)"
+  "Votes: {count} (Cost: {n} voice credit)|Votes: {count} (Cost: {n} voice credits)": {
+    "other": "Số phiếu: {count} (Chi phí: {n} tín chỉ biểu quyết)"
   },
   "Decrease votes": "Giảm số phiếu",
   "Decreases vote count from {n}": "Giảm số phiếu từ {n}",
@@ -2478,11 +2473,11 @@
   "Remove a lead keeper or project leader": "Bãi nhiệm người quản lý chính hoặc trưởng dự án",
   "Replace an enterprise's lead keeper or a project's leader": "Thay thế người quản lý chính của doanh nghiệp hoặc trưởng dự án",
   "Give Beans to a project or enterprise": "Cấp Đậu cho một dự án hoặc doanh nghiệp",
-  "Pay Beans from the Commons pool straight into a project's or enterprise's account": "Chuyển Đậu từ Quỹ Commons trực tiếp vào tài khoản của dự án hoặc doanh nghiệp",
+  "Pay Beans from the Commons straight into a project's or enterprise's account": "Chuyển Đậu từ Commons trực tiếp vào tài khoản của dự án hoặc doanh nghiệp",
   "Hardship Grant": "Trợ cấp khó khăn",
-  "Direct emergency support grant from Commons pool to a member": "Khoản trợ cấp khẩn cấp trực tiếp từ Quỹ Commons cho một thành viên",
+  "Direct emergency support grant from the Commons to a member": "Khoản trợ cấp khẩn cấp trực tiếp từ Commons cho một thành viên",
   "Pay off a project's or enterprise's debt": "Trả hết nợ của một dự án hoặc doanh nghiệp",
-  "The Commons pool takes on the debt of a project or enterprise that can't pay it": "Quỹ Commons gánh khoản nợ của một dự án hoặc doanh nghiệp không có khả năng chi trả",
+  "The Commons takes on the debt of a project or enterprise that can't pay it": "Commons gánh khoản nợ của một dự án hoặc doanh nghiệp không có khả năng chi trả",
   "Missing leader": "Thiếu trưởng dự án",
   "Please enter the leader's callsign or public key.": "Vui lòng nhập tên gọi hoặc khóa công khai của trưởng dự án.",
   "The leader to remove: callsign or public key": "Trưởng dự án cần bãi nhiệm: tên gọi hoặc khóa công khai",
@@ -2510,7 +2505,7 @@
   "Failed to propose decision": "Không thể đề xuất quyết định",
   "Close modal": "Đóng cửa sổ",
   "What does this decision touch? (§3.6)": "Quyết định này tác động đến đối tượng nào? (§3.6)",
-  "e.g. Grant 200 beans to the Tool Library": "ví dụ: Tài trợ 200 đậu cho Thư viện Dụng cụ",
+  "e.g. Grant 200 Beans to the Tool Library": "ví dụ: Tài trợ 200 đậu cho Thư viện Dụng cụ",
   "Description & Case": "Mô tả & Lý do",
   "Explain why this decision is needed, what will be done, and who is responsible.": "Giải thích vì sao cần quyết định này, sẽ làm những gì và ai chịu trách nhiệm.",
   "Select Specific Effect": "Chọn tác động cụ thể",
@@ -2613,7 +2608,6 @@
   "{sign}{n} Bean|{sign}{n} Beans": {
     "other": "{sign}{n} Đậu"
   },
-  "Commons pool": "Quỹ Commons",
   "About the Commons": "Giới thiệu về Commons",
   "Pause": "Tạm dừng",
   "Green Bean\u0004avatar": "Đậu xanh",
@@ -2764,7 +2758,7 @@
   "Because of the vouching system, we don't need invasive KYC (Know Your Customer) checks. Trust is maintained peer-to-peer!": "Nhờ hệ thống bảo lãnh, chúng ta không cần đến quy trình xác minh danh tính xâm lấn. Niềm tin được duy trì ngang hàng!",
   "Invites & Vouching": "Lời mời & Bảo lãnh",
   "💡 Pricing Guide": "💡 Hướng dẫn định giá",
-  "BeanPool uses a mutual credit system. Since credits represent real value and time, we recommend following this general pricing guide for your offers and needs.": "BeanPool sử dụng hệ thống tín dụng tương hỗ. Vì tín dụng đại diện cho giá trị và thời gian thực, chúng tôi khuyên bạn nên tham khảo hướng dẫn định giá chung này cho các ưu đãi và nhu cầu.",
+  "BeanPool uses a mutual credit system. Since Beans represent real value and time, we recommend following this general pricing guide for your offers and needs.": "BeanPool sử dụng hệ thống tín dụng tương hỗ. Vì đậu đại diện cho giá trị và thời gian thực, chúng tôi khuyên bạn nên tham khảo hướng dẫn định giá chung này cho các ưu đãi và nhu cầu.",
   "SUGGESTED PRICING BRACKETS": "CÁC KHUNG GIÁ ĐỀ XUẤT",
   "Gifts, freebies, and community contributions.": "Quà tặng, đồ miễn phí và đóng góp cho cộng đồng.",
   "Small favours, home produce, quick tasks, or simple tools.": "Giúp đỡ nhỏ, nông sản nhà làm, công việc nhanh, hoặc công cụ đơn giản.",
@@ -2774,17 +2768,17 @@
   "Browse 500+ community price estimates": "Xem 500+ mức giá ước tính từ cộng đồng",
   "Browse 500+ Community Estimates →": "Xem 500+ mức giá ước tính từ cộng đồng →",
   "These are just guidelines. You are free to negotiate prices with other members based on your own needs and the value of your time!": "Đây chỉ là những hướng dẫn tham khảo. Bạn hoàn toàn có thể thương lượng giá với các thành viên khác dựa trên nhu cầu của bản thân và giá trị thời gian của bạn!",
-  "🔒 Transaction Fee": "🔒 Phí giao dịch",
-  "To protect the integrity of the community ledger, BeanPool applies a flat **1.5% Transaction Fee** on completed marketplace trades. Direct member-to-member transfers are free.": "Để bảo vệ tính toàn vẹn của sổ cái cộng đồng, BeanPool áp dụng mức **Phí giao dịch 1.5%** cố định trên các giao dịch chợ đã hoàn tất. Chuyển khoản trực tiếp giữa các thành viên là miễn phí.",
-  "**🌱 100% Community-Owned:** This fee is never taken for private profit. All collected credits remain fully inside the Commons Pool to support local project grants and guarantee system solvency.": "**🌱 100% sở hữu cộng đồng:** Khoản phí này không bao giờ được dùng vì lợi nhuận tư nhân. Toàn bộ tín dụng thu được nằm trọn trong Quỹ chung để hỗ trợ các dự án địa phương và bảo đảm khả năng thanh khoản của hệ thống.",
+  "🔒 Market fee": "🔒 Phí chợ",
+  "To protect the integrity of the community ledger, BeanPool applies a flat **{rate} market fee** on completed marketplace trades. Direct member-to-member transfers are free.": "Để bảo vệ tính toàn vẹn của sổ cái cộng đồng, BeanPool áp dụng mức **phí chợ {rate}** cố định trên các giao dịch chợ đã hoàn tất. Chuyển khoản trực tiếp giữa các thành viên là miễn phí.",
+  "**🌱 100% Community-Owned:** This fee is never taken for private profit. All the Beans collected stay in the Commons to support local project grants and guarantee system solvency.": "**🌱 100% sở hữu cộng đồng:** Khoản phí này không bao giờ được dùng vì lợi nhuận tư nhân. Toàn bộ đậu thu được nằm lại trong Commons để hỗ trợ các dự án địa phương và bảo đảm khả năng thanh khoản của hệ thống.",
   "WHY DO WE COLLECT FEES?": "TẠI SAO CHÚNG TÔI THU PHÍ?",
   "Solvency & Balance": "Khả năng thanh toán & Cân đối",
-  "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons Pool to cover write-offs of unpaid debts.": "Là một mạng lưới tín dụng tương hỗ tổng bằng không, việc xóa tài khoản không hoạt động đòi hỏi phải cân đối sổ cái. Các khoản phí này tạo nguồn cho Quỹ chung để xử lý các khoản nợ chưa thanh toán.",
+  "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons to cover write-offs of unpaid debts.": "Là một mạng lưới tín dụng tương hỗ tổng bằng không, việc xóa tài khoản không hoạt động đòi hỏi phải cân đối sổ cái. Các khoản phí này tạo nguồn cho Commons để xử lý các khoản nợ chưa thanh toán.",
   "Circulation Fee Gap": "Khoảng cách phí lưu thông",
   "In active economies, members spend earned Beans quickly (staying in the fee-free green zone under 200 Beans). Holding fees alone are insufficient to cover defaults.": "Trong các nền kinh tế năng động, thành viên tiêu số Đậu kiếm được nhanh (giữ ở vùng xanh miễn phí dưới 200 đậu). Phí lưu giữ đơn thuần không đủ để bù đắp cho các khoản nợ xấu.",
   "Community Projects": "Dự án cộng đồng",
-  "Any surplus in the Commons Pool beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.": "Bất kỳ thặng dư nào trong Quỹ chung ngoài việc duy trì khả năng thanh toán đều được tái đầu tư vào các sáng kiến và dự án thông qua Quyết định của cộng đồng.",
-  "The **1.5% fee** is only applied when credits are successfully released to the recipient. Trust wallet deposits and cancellations (refunds) are completely fee-exempt.": "Khoản **phí 1.5%** chỉ được áp dụng khi tín dụng được giải phóng thành công cho người nhận. Tiền nộp vào ví tín thác và các trường hợp hủy (hoàn tiền) hoàn toàn được miễn phí.",
+  "Any surplus in the Commons beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.": "Bất kỳ thặng dư nào trong Commons ngoài việc duy trì khả năng thanh toán đều được tái đầu tư vào các sáng kiến và dự án thông qua Quyết định của cộng đồng.",
+  "The **{rate} market fee** is only applied when Beans held in trust are successfully released. Holding them and cancelled deals (the Beans go back) are completely fee-exempt.": "Khoản **phí chợ {rate}** chỉ được áp dụng khi đậu đang được giữ an toàn được giải phóng thành công. Việc giữ đậu và các giao dịch bị hủy (đậu được trả lại) hoàn toàn được miễn phí.",
   "Pricing & Fees": "Định giá & Phí",
   "yesterday": "hôm qua",
   "{n} day ago|{n} days ago": {
@@ -2869,11 +2863,11 @@
   "This project only holds {amount}.": "Dự án này chỉ còn {amount}.",
   "This enterprise only holds {amount}.": "Doanh nghiệp này chỉ còn {amount}.",
   "Swept to the Commons 🌱": "Đã chuyển vào Commons 🌱",
-  "{amount} moved from {name} into the shared Commons pool.": "{amount} đã được chuyển từ {name} vào quỹ chung Commons.",
+  "{amount} moved from {name} into the Commons.": "{amount} đã được chuyển từ {name} vào Commons.",
   "Sweep failed": "Chuyển tiền thất bại",
   "Could not sweep to the Commons.": "Không thể chuyển vào Commons.",
   "Invalid Backing": "Bảo đảm không hợp lệ",
-  "Please enter 0 or a positive number of standing beans.": "Vui lòng nhập 0 hoặc một số đậu uy tín dương.",
+  "Please enter 0 or a positive number of standing Beans.": "Vui lòng nhập 0 hoặc một số đậu uy tín dương.",
   "Exceeds Available Standing": "Vượt quá mức uy tín khả dụng",
   "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "other": "Bạn có {n} đậu uy tín khả dụng để bảo đảm cho dự án này."
@@ -2954,13 +2948,13 @@
   "Are you sure you want to release {amount} to the member? This cannot be undone.": "Bạn có chắc chắn muốn giải ngân {amount} cho thành viên không? Thao tác này không thể hoàn tác.",
   "Release Payment": "Giải ngân thanh toán",
   "Payment Released ✅": "Đã giải ngân thanh toán ✅",
-  "The beans have been paid to the member.": "Đậu đã được thanh toán cho thành viên.",
+  "The Beans have been paid to the member.": "Đậu đã được thanh toán cho thành viên.",
   "Release Failed": "Giải ngân thất bại",
   "Could not release payment.": "Không thể giải ngân thanh toán.",
   "Couldn't load this group. Check your connection.": "Không thể tải nhóm này. Vui lòng kiểm tra kết nối mạng của bạn.",
   "raised\u0004pledges towards a goal": "đã huy động",
-  "🎉 This project reached its funding goal! Pledged funds are held securely in the project's account.": "🎉 Dự án này đã đạt mục tiêu gây quỹ! Tiền cam kết được giữ an toàn trong tài khoản của dự án.",
-  "🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account.": "🎉 Doanh nghiệp này đã đạt mục tiêu gây quỹ! Tiền cam kết được giữ an toàn trong tài khoản của doanh nghiệp.",
+  "🎉 This project reached its funding goal! Pledged Beans are held securely in the project's account.": "🎉 Dự án này đã đạt mục tiêu gây quỹ! Đậu cam kết được giữ an toàn trong tài khoản của dự án.",
+  "🎉 This enterprise reached its funding goal! Pledged Beans are held securely in the enterprise's account.": "🎉 Doanh nghiệp này đã đạt mục tiêu gây quỹ! Đậu cam kết được giữ an toàn trong tài khoản của doanh nghiệp.",
   "🔒 Pledges are held securely in the project's account, spendable only on transparent offers and needs that the whole community can see.": "🔒 Các khoản cam kết được giữ an toàn trong tài khoản của dự án, chỉ có thể chi tiêu cho các đề nghị và nhu cầu minh bạch mà toàn bộ cộng đồng đều có thể thấy.",
   "🔒 Pledges are held securely in the enterprise's account, spendable only on transparent offers and needs that the whole community can see.": "🔒 Các khoản cam kết được giữ an toàn trong tài khoản của doanh nghiệp, chỉ có thể chi tiêu cho các đề nghị và nhu cầu minh bạch mà toàn bộ cộng đồng đều có thể thấy.",
   "Pledge amount": "Số tiền cam kết",
@@ -3020,8 +3014,8 @@
   "Earned surplus": "Thặng dư kiếm được",
   "Capital ceiling": "Mức trần vốn",
   "Uncapped": "Không giới hạn trần",
-  "Warning: Operator eats last. This project is currently in deficit with {amount} beans. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "Cảnh báo: Người điều hành hưởng quyền lợi sau cùng. Dự án này hiện đang thâm hụt {amount} đậu. Tín dụng dùng để mua nguyên vật liệu và đồ tiếp liệu, nhưng cộng tác viên chỉ có thể được trả lương từ lợi nhuận. Cộng tác viên không thể được trả thù lao khi dự án đang thâm hụt.",
-  "Warning: Operator eats last. This enterprise is currently in deficit with {amount} beans. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "Cảnh báo: Người điều hành hưởng quyền lợi sau cùng. Doanh nghiệp này hiện đang thâm hụt {amount} đậu. Tín dụng dùng để mua nguyên vật liệu và đồ tiếp liệu, nhưng người quản lý chỉ có thể được trả lương từ lợi nhuận. Người quản lý không thể được trả thù lao khi doanh nghiệp đang thâm hụt.",
+  "Warning: Operator eats last. This project is currently in deficit with {amount}. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "Cảnh báo: Người điều hành hưởng quyền lợi sau cùng. Dự án này hiện đang thâm hụt {amount}. Tín dụng dùng để mua nguyên vật liệu và đồ tiếp liệu, nhưng cộng tác viên chỉ có thể được trả lương từ lợi nhuận. Cộng tác viên không thể được trả thù lao khi dự án đang thâm hụt.",
+  "Warning: Operator eats last. This enterprise is currently in deficit with {amount}. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "Cảnh báo: Người điều hành hưởng quyền lợi sau cùng. Doanh nghiệp này hiện đang thâm hụt {amount}. Tín dụng dùng để mua nguyên vật liệu và đồ tiếp liệu, nhưng người quản lý chỉ có thể được trả lương từ lợi nhuận. Người quản lý không thể được trả thù lao khi doanh nghiệp đang thâm hụt.",
   "⚠️ OPERATOR EATS LAST: This project is currently in deficit ({amount}). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.": "⚠️ NGƯỜI ĐIỀU HÀNH HƯỞNG QUYỀN LỢI SAU CÙNG: Dự án này hiện đang thâm hụt ({amount}). Tín dụng dùng để mua nguyên vật liệu và đồ tiếp liệu, nhưng cộng tác viên chỉ có thể được trả lương từ lợi nhuận. Cộng tác viên không thể được trả thù lao khi dự án đang thâm hụt.",
   "⚠️ OPERATOR EATS LAST: This enterprise is currently in deficit ({amount}). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.": "⚠️ NGƯỜI ĐIỀU HÀNH HƯỞNG QUYỀN LỢI SAU CÙNG: Doanh nghiệp này hiện đang thâm hụt ({amount}). Tín dụng dùng để mua nguyên vật liệu và đồ tiếp liệu, nhưng người quản lý chỉ có thể được trả lương từ lợi nhuận. Người quản lý không thể được trả thù lao khi doanh nghiệp đang thâm hụt.",
   "Pending Wage Claims ({n})": "Yêu cầu tiền công đang chờ ({n})",
@@ -3037,8 +3031,8 @@
   "ACTIVE DEALS ({n})": "GIAO DỊCH ĐANG HOẠT ĐỘNG ({n})",
   "Fulfill Deal · Awaiting Customer Release": "Hoàn thành giao dịch · Chờ khách hàng giải ngân",
   "Release Payment ({amount})": "Giải ngân thanh toán ({amount})",
-  "Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.": "Đăng Đề nghị định kỳ của dự án (những gì bán ra) và Nhu cầu (các gói thầu chi trả). Thặng dư có thể được chuyển vào quỹ chung Commons.",
-  "Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the shared Commons pool.": "Đăng Đề nghị định kỳ của doanh nghiệp (những gì bán ra) và Nhu cầu (các gói thầu chi trả). Thặng dư có thể được chuyển vào quỹ chung Commons.",
+  "Post the project's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the Commons.": "Đăng Đề nghị định kỳ của dự án (những gì bán ra) và Nhu cầu (các gói thầu chi trả). Thặng dư có thể được chuyển vào Commons.",
+  "Post the enterprise's recurring Offer (what it sells) and its Needs (tenders it pays for). Surplus can be swept into the Commons.": "Đăng Đề nghị định kỳ của doanh nghiệp (những gì bán ra) và Nhu cầu (các gói thầu chi trả). Thặng dư có thể được chuyển vào Commons.",
   "SEASON & LIFECYCLE CONTROLS": "ĐIỀU KHIỂN THEO MÙA & VÒNG ĐỜI",
   "Confirm Pause for Season": "Xác nhận tạm dừng theo mùa",
   "Confirm Season Pause": "Xác nhận tạm dừng theo mùa",
@@ -3071,7 +3065,7 @@
   "Net change": "Thay đổi ròng",
   "Loading ledger records…": "Đang tải bản ghi sổ cái…",
   "No transactions recorded for this period.": "Không có giao dịch nào được ghi nhận trong khoảng thời gian này.",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} Bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} Beans.": {
     "other": "{flow}, {amount}, {what}, với {with}, {when}. Số dư hiện tại {n} đậu."
   },
   "{flow} · with {name}": "{flow} · với {name}",
@@ -3241,7 +3235,7 @@
   "Lead convenor\u0004group role": "Trưởng ban điều hành",
   "Lead convenor: {name} (you). Only the lead can remove or demote a convenor, and nobody can remove the lead.": "Trưởng ban điều hành: {name} (bạn). Chỉ trưởng ban mới có thể xóa hoặc giáng chức điều hành viên, và không ai có thể xóa trưởng ban.",
   "Lead convenor: {name}. Only the lead can remove or demote a convenor, and nobody can remove the lead.": "Trưởng ban điều hành: {name}. Chỉ trưởng ban mới có thể xóa hoặc giáng chức điều hành viên, và không ai có thể xóa trưởng ban.",
-  "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust.": "Nhóm là nơi trò chuyện với một số người thay vì tất cả mọi người. Nhóm không giữ đậu và không mang lại mức tin cậy.",
+  "A group is a place to talk to some people rather than everyone. It does not hold Beans and gives you no extra trust.": "Nhóm là nơi trò chuyện với một số người thay vì tất cả mọi người. Nhóm không giữ đậu và không mang lại mức tin cậy.",
   "Convenor Tools": "Công cụ cho điều hành viên",
   "Join Policy: {policy}": "Chính sách tham gia: {policy}",
   "Change join policy": "Thay đổi chính sách tham gia",
@@ -3287,7 +3281,7 @@
   "Proposing counts as your yes. The vote runs for 14 days, and closes at once if the lead comes back.": "Việc đề xuất được tính là phiếu đồng ý của bạn. Cuộc biểu quyết diễn ra trong 14 ngày, và sẽ đóng ngay lập tức nếu trưởng ban quay trở lại.",
   "WHY ARE YOU REPORTING IT?": "TẠI SAO BẠN BÁO CÁO?",
   "Add a few words (optional)": "Thêm một vài từ (tùy chọn)",
-  "Please provide a title, category, and price/credits.": "Vui lòng cung cấp tiêu đề, danh mục và giá/tín dụng.",
+  "Please provide a title, category, and price in Beans.": "Vui lòng cung cấp tiêu đề, danh mục và giá bằng đậu.",
   "Please provide a title and category.": "Vui lòng cung cấp tiêu đề và danh mục.",
   "This project has reached its goal, so it isn’t taking more pledges.": "Dự án này đã đạt mục tiêu, nên không nhận thêm cam kết.",
   "This enterprise has reached its goal, so it isn’t taking more pledges.": "Doanh nghiệp này đã đạt mục tiêu, nên không nhận thêm cam kết.",
@@ -3304,10 +3298,10 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Doanh nghiệp này đang trong quá trình kết thúc hoạt động. Tin đăng không còn hoạt động và không thể mua. Bất kỳ người quản lý nào cũng có thể dừng việc này trong thời gian ân hạn 7 ngày.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "Thời gian ân hạn 7 ngày đã trôi qua. Đã sẵn sàng để hoàn tất.",
   "Paused for the season": "Tạm dừng theo mùa",
-  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} Bean until {date}.|Paused for the season. Credit held at {n} Beans until {date}.": {
     "other": "Tạm dừng theo mùa. Tín dụng được giữ ở mức {n} đậu cho đến {date}."
   },
-  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} Bean.|Paused for the season. Credit held at {n} Beans.": {
     "other": "Tạm dừng theo mùa. Tín dụng được giữ ở mức {n} đậu."
   },
   "Listings are paused and cannot be bought right now.": "Các tin đăng đang tạm dừng và hiện không thể mua.",
@@ -3394,10 +3388,10 @@
   "A member": "Một thành viên",
   "Removing {name} as a collaborator": "Đang xóa {name} khỏi vai trò cộng tác viên",
   "Removing {name} as a keeper": "Đang xóa {name} khỏi vai trò người quản lý",
-  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} Bean|Adding {name} as a collaborator, backing {n} Beans": {
     "other": "Thêm {name} làm cộng tác viên, bảo đảm {n} đậu"
   },
-  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} Bean|Adding {name} as a keeper, backing {n} Beans": {
     "other": "Thêm {name} làm người quản lý, bảo đảm {n} đậu"
   },
   "Adding {name} as a collaborator": "Thêm {name} làm cộng tác viên",
@@ -4922,10 +4916,10 @@
   "The communities this phone has joined. Your key and 12 words are the same in each; switch to one to use it.": "Các cộng đồng điện thoại này đã tham gia. Khóa và 12 từ của bạn đều giống nhau ở mỗi cộng đồng; chuyển sang một cộng đồng để sử dụng.",
   "{name}, already invited": "{name}, đã được mời",
   "A way back in if you lose this phone. It's linked to this same account.": "Một cách vào lại nếu bạn mất điện thoại này. Nó được liên kết với chính tài khoản này.",
-  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} Bean of named backing|Adding {name} as a collaborator, with {n} Beans of named backing": {
     "other": "Thêm {name} làm cộng tác viên, với {n} đậu bảo đảm đích danh"
   },
-  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} Bean of named backing|Adding {name} as a keeper, with {n} Beans of named backing": {
     "other": "Thêm {name} làm người quản lý, với {n} đậu bảo đảm đích danh"
   },
   "Also add a sign-in": "Thêm cả cách đăng nhập",
@@ -5115,7 +5109,7 @@
   "Second pause in 30 days. The last vote had fewer than 3 Yes votes.": "Lần tạm dừng thứ hai trong 30 ngày. Lần bỏ phiếu trước có ít hơn 3 phiếu Đồng ý.",
   "Second pause in 30 days. Too few members voted on the last one.": "Lần tạm dừng thứ hai trong 30 ngày. Lần bỏ phiếu trước có quá ít thành viên tham gia.",
   "Second pause in 30 days. The last vote was stopped before it closed.": "Lần tạm dừng thứ hai trong 30 ngày. Lần bỏ phiếu trước đã bị dừng trước khi kết thúc.",
-  "This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's beans did, and everyone else's still goes back to them.": "Thao tác này sẽ đóng sáng kiến và ngay lập tức hoàn trả tất cả các khoản cam kết đang ký quỹ cho người ủng hộ. Khoản cam kết từ một tài khoản đã bị đóng kể từ đó (bị xóa, hoặc một doanh nghiệp đã giải thể) sẽ được chuyển đến Commons, giống như số đậu còn lại của một tài khoản đã đóng, và khoản của những người khác vẫn được hoàn lại cho họ.",
+  "This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account's Beans did, and everyone else's still goes back to them.": "Thao tác này sẽ đóng sáng kiến và ngay lập tức hoàn trả tất cả các khoản cam kết đang ký quỹ cho người ủng hộ. Khoản cam kết từ một tài khoản đã bị đóng kể từ đó (bị xóa, hoặc một doanh nghiệp đã giải thể) sẽ được chuyển đến Commons, giống như số đậu còn lại của một tài khoản đã đóng, và khoản của những người khác vẫn được hoàn lại cho họ.",
   "Removing a member also needs at least {n} Yes votes.": "Khai trừ một thành viên cũng cần ít nhất {n} phiếu Đồng ý.",
   "Decided by the owner: too few members to vote. Their reason: {reason}": "Do chủ sở hữu quyết định: quá ít thành viên có thể bỏ phiếu. Lý do: {reason}",
   "Too few members can vote, so an owner decided: unless more of them vote, {name} is removed 7 days after this vote closes. Their reason: {reason}": "Quá ít thành viên có thể bỏ phiếu, nên một chủ sở hữu đã quyết định: nếu không có thêm người bỏ phiếu, {name} sẽ bị khai trừ 7 ngày sau khi cuộc bỏ phiếu này kết thúc. Lý do: {reason}",
@@ -6148,16 +6142,16 @@
   "The credit line held for the pause ends in {n} day|The credit line held for the pause ends in {n} days": {
     "other": "Hạn mức tín dụng được giữ trong thời gian tạm dừng sẽ hết hạn sau {n} ngày"
   },
-  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "other": "Việc tạm dừng theo mùa sẽ giữ hạn mức tín dụng của bạn ở mức {n} đậu cho đến {date} và tạm dừng các tin đăng đang hoạt động để thành viên không thể mua. Bất kỳ cộng tác viên nào cũng có thể tiếp tục bất cứ lúc nào."
   },
-  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "other": "Việc tạm dừng theo mùa sẽ giữ hạn mức tín dụng của bạn ở mức {n} đậu trong tối đa 90 ngày và tạm dừng các tin đăng đang hoạt động để thành viên không thể mua. Bất kỳ cộng tác viên nào cũng có thể tiếp tục bất cứ lúc nào."
   },
-  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} Beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "other": "Việc tạm dừng theo mùa sẽ giữ hạn mức tín dụng của bạn ở mức {n} đậu cho đến {date} và tạm dừng các tin đăng đang hoạt động để thành viên không thể mua. Bất kỳ người quản lý nào cũng có thể tiếp tục bất cứ lúc nào."
   },
-  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} Bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} Beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "other": "Việc tạm dừng theo mùa sẽ giữ hạn mức tín dụng của bạn ở mức {n} đậu trong tối đa 90 ngày và tạm dừng các tin đăng đang hoạt động để thành viên không thể mua. Bất kỳ người quản lý nào cũng có thể tiếp tục bất cứ lúc nào."
   },
   "Resuming reactivates all listings and restores the credit line to normal daily calculation.": "Tiếp tục hoạt động sẽ kích hoạt lại tất cả tin đăng và khôi phục hạn mức tín dụng về cách tính hàng ngày bình thường.",

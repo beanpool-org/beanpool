@@ -838,33 +838,35 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
     const workingStyle = parseArchetype(shownWorkingStyle(identity.publicKey, profile?.archetype));
 
     return (
-        <div ref={pageTop} className="flex justify-center p-4 min-h-screen page-surface transition-colors">
+        <div ref={pageTop} className="flex justify-center px-[16px] pt-[4px] pb-4 min-h-screen page-surface transition-colors">
             <div className="max-w-3xl w-full pb-32">
                 {/* Header */}
-                <div className="flex items-center mb-3">
+                <div className="flex items-center gap-2 mb-1.5">
                     <button
                         onClick={goBack}
-                        className="min-h-[44px] text-nature-600 dark:text-nature-400 font-semibold text-sm cursor-pointer border-none bg-transparent hover:text-nature-900 dark:hover:text-white"
+                        className="shrink-0 min-h-[44px] px-0 whitespace-nowrap text-nature-600 dark:text-nature-400 font-semibold text-sm cursor-pointer border-none bg-transparent hover:text-nature-900 dark:hover:text-white"
                     >
                         {t('← Back')}
                     </button>
-                    <h2 className="flex-1 text-center text-xl font-bold text-nature-950 dark:text-white tracking-tight m-0 transition-colors">
+                    {/* The empty end keeps the title in the middle, and gives way first where a longer language needs the room. */}
+                    <h2 className="grow min-w-0 break-words text-center text-xl font-bold text-nature-950 dark:text-white tracking-tight m-0 transition-colors">
                         {t('Settings')}
                     </h2>
-                    <div className="w-12" />
+                    <div className="w-12 shrink-[999]" />
                 </div>
 
                 {/* Who this is, on one row: only over the index, so every page and section starts at its own heading. */}
                 {at === 'index' && (
-                    <div data-testid="settings-identity" className="flex items-center gap-3 bg-white dark:bg-nature-900 rounded-2xl px-3 py-2 mb-3 shadow-soft border border-nature-200 dark:border-nature-800 transition-colors">
-                        <div className="shrink-0 w-11 h-11 rounded-full border-2 border-terra-300 dark:border-terra-600 flex items-center justify-center bg-oat-50 dark:bg-nature-800 overflow-hidden transition-colors">
+                    <div data-testid="settings-identity" className="flex items-center gap-[10px] bg-white dark:bg-nature-900 rounded-2xl px-[10px] py-[6px] mb-2 shadow-soft border border-nature-200 dark:border-nature-800 transition-colors">
+                        <div className="shrink-0 w-[44px] h-[44px] rounded-full border-2 border-terra-300 dark:border-terra-600 flex items-center justify-center bg-oat-50 dark:bg-nature-800 overflow-hidden transition-colors">
                             <MemberAvatar avatarUrl={profile?.avatar} pubkey={identity.publicKey} callsign={identity.callsign} size={40} />
                         </div>
                         <div className="flex-1 min-w-0 text-base font-extrabold text-nature-950 dark:text-white line-clamp-2 [overflow-wrap:anywhere]">{identity.callsign}</div>
-                        {/* A longer language's words (ru "Редактировать профиль") wrap in their half, and never run over the name. */}
+                        {/* As narrow as its longest word on the smallest screens, so the name keeps its room beside a longer language's
+                            words (ru "Редактировать профиль"); at most half the row on any other. */}
                         <button
                             onClick={() => setMode('profile')}
-                            className="max-w-[50%] min-h-[44px] break-words text-xs font-bold text-terra-600 dark:text-terra-400 bg-terra-50 dark:bg-terra-900/30 px-3 py-1.5 rounded-full border border-terra-200 dark:border-terra-800/60 cursor-pointer hover:bg-terra-100 dark:hover:bg-terra-900/60 dark:hover:text-terra-300 transition-all"
+                            className="shrink-0 w-min min-[360px]:w-auto max-w-[50%] min-h-[44px] break-words text-xs font-bold text-terra-600 dark:text-terra-400 bg-terra-50 dark:bg-terra-900/30 px-[10px] py-1 rounded-full border border-terra-200 dark:border-terra-800/60 cursor-pointer hover:bg-terra-100 dark:hover:bg-terra-900/60 dark:hover:text-terra-300 transition-all"
                         >
                             {t('✏️ Edit Profile')}
                         </button>
@@ -1048,7 +1050,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                     className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white font-bold border border-nature-200 dark:border-nature-800 shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-left flex items-center gap-3 group cursor-pointer"
                                 >
                                     <span className="text-xl">✨</span>
-                                    <div className="flex-1">
+                                    <div className="flex-1 min-w-0 break-words">
                                         <div className="text-[15px] font-bold">{t('Re-run Setup')}</div>
                                         <div className="text-xs font-normal text-nature-500 dark:text-nature-300">{t('Update your name & photo')}</div>
                                     </div>
@@ -1116,7 +1118,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                             <div className="bg-white dark:bg-nature-900 rounded-2xl px-5 py-4 shadow-sm border border-nature-200 dark:border-nature-800">
                                 <label className="flex items-center gap-3 cursor-pointer">
                                     <span className="text-xl">🎨</span>
-                                    <div className="flex-1">
+                                    <div className="flex-1 min-w-0 break-words">
                                         <div className="text-[15px] font-bold text-nature-900 dark:text-white">{t('Background pattern')}</div>
                                         <div className="text-xs text-nature-500 dark:text-nature-400">{t('Doodles behind the app, or a plain background')}</div>
                                     </div>
@@ -1138,7 +1140,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white font-bold border border-nature-200 dark:border-nature-800 shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-left flex items-center gap-3 group cursor-pointer"
                             >
                                 <span className="text-xl">🔔</span>
-                                <div className="flex-1">
+                                <div className="flex-1 min-w-0 break-words">
                                     <div className="text-[15px] font-bold">{t('Notification Preferences')}</div>
                                     <div className="text-xs font-normal text-nature-500 dark:text-nature-300">{t('Control push alerts by category')}</div>
                                 </div>
@@ -1301,7 +1303,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white font-bold border border-nature-200 dark:border-nature-800 shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-left flex items-center gap-3 group cursor-pointer"
                             >
                                 <span className="text-xl">📊</span>
-                                <div className="flex-1">
+                                <div className="flex-1 min-w-0 break-words">
                                     <div className="text-[15px] font-bold">{t('Database Health & Stats')}</div>
                                     <div className="text-xs font-normal text-nature-500 dark:text-nature-300">{t('Local storage metrics & integrity checks')}</div>
                                 </div>
@@ -1313,7 +1315,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white font-bold border border-nature-200 dark:border-nature-800 shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-left flex items-center gap-3 group cursor-pointer"
                             >
                                 <span className="text-xl">⚙️</span>
-                                <div className="flex-1">
+                                <div className="flex-1 min-w-0 break-words">
                                     <div className="text-[15px] font-bold">{t('Advanced / Subsystem')}</div>
                                     <div className="text-xs font-normal text-nature-500 dark:text-nature-300">{t('Node management & cache controls')}</div>
                                 </div>
@@ -1463,7 +1465,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                 {/* ─── MODE: DATABASE DIAGNOSTICS & HEALTH ─── */}
                 {mode === 'diagnostics' && (
                     <div className="bg-white dark:bg-nature-900 rounded-2xl p-6 shadow-soft border border-nature-200 dark:border-nature-800">
-                        <h3 className="text-lg font-bold text-nature-950 dark:text-white mb-2">{t('📊 Database Diagnostics & Health')}</h3>
+                        <h3 className="text-lg font-bold text-nature-950 dark:text-white [overflow-wrap:anywhere] mb-2">{t('📊 Database Diagnostics & Health')}</h3>
                         <p className="text-xs text-nature-500 dark:text-nature-400 mb-5 leading-relaxed">
                             {t('Transparency metrics for your local off-grid database cache. Structural check verifies zero data corruption.')}
                         </p>
@@ -1551,7 +1553,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                 {mode === 'area' && (
                     areaLimits ? (
                         <div className="bg-white dark:bg-nature-900 rounded-2xl p-6 shadow-soft border border-nature-200 dark:border-nature-800" data-testid="settings-area">
-                            <h3 className="text-lg font-bold text-nature-950 dark:text-white mb-1">📍 <>{t(AREA_STEP_WORDS.settingsRow)}</></h3>
+                            <h3 className="text-lg font-bold text-nature-950 dark:text-white [overflow-wrap:anywhere] mb-1">📍 <>{t(AREA_STEP_WORDS.settingsRow)}</></h3>
                             <p className="text-[15px] font-semibold text-nature-900 dark:text-white mb-3 break-words" data-testid="settings-area-current">{areaLine}</p>
                             {myArea && (
                                 <button
@@ -1590,7 +1592,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                 {/* ─── MODE: NOTIFICATION PREFERENCES ─── */}
                 {mode === 'notifications' && (
                     <div className="bg-white dark:bg-nature-900 rounded-2xl p-6 shadow-soft border border-nature-200 dark:border-nature-800">
-                        <h3 className="text-lg font-bold text-nature-950 dark:text-white mb-2">{t('🔔 Notification Preferences')}</h3>
+                        <h3 className="text-lg font-bold text-nature-950 dark:text-white [overflow-wrap:anywhere] mb-2">{t('🔔 Notification Preferences')}</h3>
                         {/* The phone's words (apps/native app/(tabs)/settings.tsx): the switches now reach this browser too (web push W2). */}
                         <p className="m-0 mb-1 text-xs text-nature-600 dark:text-nature-300 leading-relaxed">{t('Control which push notifications wake up your device. Changes are saved automatically.')}</p>
                         <p className="m-0 mb-5 text-xs text-nature-600 dark:text-nature-300 leading-relaxed">{t('Alerts reach your phone from every community you keep. You can turn them off for a community on the BeanPool sheet.')}</p>
@@ -1766,7 +1768,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                 {/* ─── MODE: BLOCKED MEMBERS ─── */}
                 {mode === 'blocked-users' && (
                     <div className="bg-white dark:bg-nature-900 rounded-2xl p-6 shadow-soft border border-nature-200 dark:border-nature-800">
-                        <h3 className="text-lg font-bold text-nature-950 dark:text-white mb-2">{t('🚫 Blocked Members')}</h3>
+                        <h3 className="text-lg font-bold text-nature-950 dark:text-white [overflow-wrap:anywhere] mb-2">{t('🚫 Blocked Members')}</h3>
                         <p className="text-xs text-nature-500 dark:text-nature-400 mb-5 leading-relaxed">
                             {t('Members you have blocked cannot message you, and their posts and profiles are hidden from your feed. Your community keeps this list with your account, so it comes back when you sign in on any browser. Its operator can see it.')}
                         </p>
@@ -1860,7 +1862,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                 {/* ─── MODE: ADVANCED / SUBSYSTEM ─── */}
                 {mode === 'advanced' && (
                     <div className="bg-white dark:bg-nature-900 rounded-2xl p-6 shadow-soft border border-nature-200 dark:border-nature-800">
-                        <h3 className="text-lg font-bold text-nature-950 dark:text-white mb-3 m-0">{t('⚙️ Advanced Settings')}</h3>
+                        <h3 className="text-lg font-bold text-nature-950 dark:text-white [overflow-wrap:anywhere] mb-3 m-0">{t('⚙️ Advanced Settings')}</h3>
                         <p className="text-nature-600 dark:text-nature-400 text-xs mb-5 leading-relaxed">
                             {t('Manage referral connections and client-side database/state cache sync.')}
                         </p>

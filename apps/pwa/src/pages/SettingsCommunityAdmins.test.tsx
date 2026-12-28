@@ -8,6 +8,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SettingsPage } from './SettingsPage';
+import { openSettingsSection } from '../lib/settings-nav.test-support';
 import * as api from '../lib/api';
 import * as copyLib from '../lib/community-copy';
 import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
@@ -43,6 +44,7 @@ const SERVER_RULE = { memberCount: 3, postCount: 0, transactionCount: 0, commons
 
 function renderSettings() {
     render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+    openSettingsSection('account');
     fireEvent.click(screen.getByTestId('settings-way-back'));
 }
 

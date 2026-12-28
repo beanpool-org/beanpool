@@ -18,6 +18,7 @@ import { loadPendingLink } from '../lib/link-signin';
 import { readWayBack } from '../lib/way-back-answer';
 import { forgetWordsSaidForTests, keepWordsOnAccount } from '../lib/words-kept';
 import { SettingsPage } from '../pages/SettingsPage';
+import { backInSettings, openSettingsSection } from '../lib/settings-nav.test-support';
 import { OneWayBackCard, ONE_WAY_BACK_WORDS, readWayBackHere, startWayBackShown, type WayBackHere } from './OneWayBack';
 
 vi.mock('../lib/api', async () => {
@@ -149,6 +150,7 @@ describe('in Settings: every member whose words are the only way back, from the 
         fireEvent.click(await screen.findByTestId('one-way-back-kept'));
         expect(saidToTheAccount()).toEqual([{ words_kept: true }]);
         expect(screen.queryByTestId('one-way-back-settings')).toBeNull();
+        openSettingsSection('account');
         expect(screen.getByTestId('settings-way-back-line').textContent).toBe('12 words kept safe');
         fireEvent.click(screen.getByTestId('settings-way-back'));
         expect(screen.queryByTestId('add-sign-in')).toBeNull();
@@ -184,6 +186,7 @@ describe('in Settings: every member whose words are the only way back, from the 
         expect(saidToTheAccount()).toEqual([{ words_kept: true }]);
         expect(screen.queryByTestId('one-way-back-settings')).toBeNull();
         expect(screen.queryByTestId('add-sign-in')).toBeNull();
+        openSettingsSection('account');
         fireEvent.click(screen.getByTestId('settings-way-back'));
         expect(screen.getByTestId('way-back-sign-in')).toContainElement(screen.getByTestId('add-sign-in'));
         cleanup();
@@ -192,8 +195,11 @@ describe('in Settings: every member whose words are the only way back, from the 
         // Said before (on Home, the phone, sign-up): the node leaves `safety` out; Settings still offers the sign-in quietly.
         vi.mocked(api.getHome).mockResolvedValue(doorKeptRead());
         settings();
+        openSettingsSection('account');
         await waitFor(() => expect(screen.getByTestId('settings-way-back-line').textContent).toBe('12 words kept safe'));
+        backInSettings();
         expect(screen.queryByTestId('one-way-back-settings')).toBeNull();
+        openSettingsSection('account');
         fireEvent.click(screen.getByTestId('settings-way-back'));
         expect(screen.getByTestId('way-back-sign-in')).toContainElement(screen.getByTestId('add-sign-in'));
     });

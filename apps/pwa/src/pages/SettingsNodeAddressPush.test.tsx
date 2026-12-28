@@ -8,6 +8,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SettingsPage } from './SettingsPage';
+import { openSettingsSection } from '../lib/settings-nav.test-support';
 import * as webPush from '../lib/web-push';
 import { LanguageRoot } from '../words-w3.test-support';
 
@@ -63,6 +64,7 @@ const openAdvanced = async () => {
                 onReRunSetup={() => {}} nodeVersion="1.4.0" />
         )} />,
     );
+    openSettingsSection('system');
     fireEvent.click(await screen.findByText('Advanced / Subsystem'));
 };
 

@@ -1,6 +1,7 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { SettingsPage } from './SettingsPage';
+import { openSettingsSection } from '../lib/settings-nav.test-support';
 import * as api from '../lib/api';
 
 vi.mock('../lib/api', async () => {
@@ -22,6 +23,7 @@ const identity: any = { publicKey: 'me-pk', privateKey: 'priv', callsign: 'Me' }
 async function openNotifications(prefs: Record<string, unknown> = {}) {
     vi.mocked(api.getNotificationPreferences).mockResolvedValue(prefs as any);
     render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+    openSettingsSection('app');
     fireEvent.click(screen.getByText('Notification Preferences'));
     await screen.findByText('Event reminders');
 }

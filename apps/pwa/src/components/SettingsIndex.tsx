@@ -18,11 +18,11 @@ export function SettingsIndexRow({ section, icon, title, inside, onOpen }: {
             type="button"
             data-testid={`settings-index-${section}`}
             onClick={() => onOpen(section)}
-            className="w-full min-h-[56px] px-4 py-2 flex items-center gap-3 text-left bg-transparent border-none cursor-pointer text-nature-900 dark:text-white hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors"
+            className="w-full min-h-[52px] px-[12px] py-[6px] flex items-center gap-[10px] text-left bg-transparent border-none cursor-pointer text-nature-900 dark:text-white hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors"
         >
             <span className="text-xl" aria-hidden="true">{icon}</span>
             <span className="flex-1 min-w-0">
-                <span className="block text-[15px] font-bold break-words">{title}</span>
+                <span className="block text-sm leading-tight font-bold break-words">{title}</span>
                 <span className="block truncate text-xs font-normal text-nature-600 dark:text-nature-300">{inside.join(' · ')}</span>
             </span>
             <span aria-hidden="true" className="text-nature-400 dark:text-nature-300">›</span>
@@ -38,7 +38,7 @@ export function SettingsSectionPage({ section, title, onBack, children }: {
 }) {
     return (
         <div data-testid={`settings-section-${section}`}>
-            {title && <h3 className="m-0 mb-2 px-1 text-lg font-bold text-nature-950 dark:text-white break-words">{title}</h3>}
+            {title && <h3 className="m-0 mb-2 px-1 text-lg font-bold text-nature-950 dark:text-white [overflow-wrap:anywhere]">{title}</h3>}
             {children}
             <button
                 type="button"

@@ -663,6 +663,7 @@ const SCENARIOS = [
             if ((await pendingKey(page)) !== null) throw new Failure('the pending join was left behind');
             // Settings says the sign-in is connected (G11-c), read from the node.
             await page.getByRole('button', { name: 'Settings' }).filter({ visible: true }).first().click();
+            await page.getByTestId('settings-index-account').click({ timeout: 20_000 });
             await page.getByTestId('settings-way-back').click({ timeout: 20_000 });
             await page.getByTestId('way-back-sign-in').getByText('Connected', { exact: false }).first().waitFor({ timeout: 20_000 });
             const line = (await page.getByTestId('way-back-sign-in').innerText()).replace(/\s+/g, ' ');

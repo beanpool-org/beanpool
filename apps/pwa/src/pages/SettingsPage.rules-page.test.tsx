@@ -6,6 +6,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SettingsPage } from './SettingsPage';
+import { openSettingsSection } from '../lib/settings-nav.test-support';
 import * as api from '../lib/api';
 import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
 
@@ -41,6 +42,7 @@ async function openRulesPage(features: Record<string, unknown>, beside: Record<s
     vi.mocked(api.getCommunityMe).mockResolvedValue({ features, ...beside } as Awaited<ReturnType<typeof api.getCommunityMe>>);
     render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
     await waitFor(() => expect(api.getCommunityMe).toHaveBeenCalled());
+    openSettingsSection('beanpool');
     fireEvent.click(await screen.findByTestId('settings-how-this-community-works'));
     return screen.findByTestId('community-shape-modal');
 }

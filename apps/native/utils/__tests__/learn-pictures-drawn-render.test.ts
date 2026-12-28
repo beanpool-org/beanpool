@@ -191,7 +191,7 @@ vi.mock('../../components/signed-request-lines', () => ({ signedRequestWords: (m
 // The Pulse tab's own furniture, none of it a picture; the creator's card says the thumbnail it would draw (PulseFeedCard's own line).
 vi.mock('expo-haptics', () => ({ impactAsync: async () => {}, notificationAsync: async () => {}, selectionAsync: async () => {}, ImpactFeedbackStyle: {}, NotificationFeedbackType: {} }));
 vi.mock('../use-node-profile', () => ({ useNodeProfile: () => ({ profile: 'local', features: {} }) }));
-vi.mock('../../components/QuickReturn', () => ({ useQuickReturn: () => ({ show: () => {}, listProps: {}, listInset: 0 }), QuickReturnBlock: ({ title, children }: any) => createElement('div', null, title, children) }));
+vi.mock('../../components/QuickReturn', () => ({ useQuickReturn: () => ({ show: () => {}, listProps: {}, listInset: 0 }), QuickReturnRefreshControl: () => null, QuickReturnBlock: ({ title, children }: any) => createElement('div', null, title, children) }));
 vi.mock('../../components/PageTitle', () => ({ PageTitle: () => null, useTabRetapScrollTop: () => {} }));
 vi.mock('../../components/PulseFeedCard', async () => {
     const { resolvePulseThumbnailUrl } = await import('../pulse');

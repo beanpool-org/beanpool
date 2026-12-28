@@ -10,6 +10,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useTheme } from '../app/ThemeContext';
 import type { AppColors } from '../constants/colors';
 import { makeChatStyles } from './chat/styles';
+import { SheetBackdrop } from './SheetBackdrop';
 import { LOCKED_HISTORY_ASK, LOCKED_HISTORY_KEEP, LOCKED_HISTORY_SHEET_BODY, LOCKED_HISTORY_SHEET_TITLE, LOCKED_HISTORY_WORDS } from '../utils/group-history-unlock';
 // group-history-unlock.ts is on the 12 words' key path and never reaches the words layer: its sentences are translated here.
 import { chatAuthorWords, chatLineWords } from '../utils/chat-line-words';
@@ -74,7 +75,8 @@ export function LockedHistorySheet({ open, bottomInset, onClose, onWords, onAsk 
     ];
     return (
         <Modal visible={open} transparent animationType="fade" onRequestClose={onClose}>
-            <Pressable style={styles.menuBackdrop} onPress={onClose} accessibilityLabel={t('Close')}>
+            <View style={styles.menuBackdrop}>
+                <SheetBackdrop onPress={onClose} />
                 <View style={[styles.menuSheet, { paddingBottom: Math.max(bottomInset, 12) }]}>
                     <Text style={[styles.menuTitle, { textTransform: 'none' }]}>{chatLineWords(LOCKED_HISTORY_SHEET_TITLE)}</Text>
                     {/* text.secondary, not menuHint's muted grey: 2.6:1 on the sheet in light, 3.6:1 in dark (e2e/locked-history-320.mjs). */}
@@ -86,7 +88,7 @@ export function LockedHistorySheet({ open, bottomInset, onClose, onWords, onAsk 
                         </Pressable>
                     ))}
                 </View>
-            </Pressable>
+            </View>
         </Modal>
     );
 }

@@ -25,6 +25,7 @@ import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { isForumLinkKind, t, tn, type ForumLink, type ForumLinkKind } from '@beanpool/core';
 import { useForumStyles } from './forum-style';
+import { SheetBackdrop } from '../SheetBackdrop';
 import { FORUM_WORDS, LINK_WORDS, TOPIC_WORDS } from './forum-words';
 import type { ForumLinkedTopic } from '../../utils/forum';
 import { openForumAt } from '../../utils/forum-open';
@@ -127,8 +128,9 @@ export function ForumLinkPicker({ open, me, linked, onPick, onClose }: {
     );
     return (
         <Modal visible={open} transparent animationType="fade" onRequestClose={onClose}>
-            <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel={t(LINK_WORDS.pickKind)}>
-                <Pressable style={[styles.sheet, { maxHeight: '85%' }]} onPress={() => {}} testID="forum-link-picker">
+            <View style={styles.backdrop}>
+                <SheetBackdrop onPress={onClose} />
+                <View style={[styles.sheet, { maxHeight: '85%' }]} testID="forum-link-picker">
                     <ScrollView>
                         <Text style={[styles.label, { paddingHorizontal: 16, paddingVertical: 12 }]} accessibilityRole="header">
                             {kind === 'group' ? t(LINK_WORDS.groups) : kind === 'listing' ? t(LINK_WORDS.listings) : kind === 'event' ? t(LINK_WORDS.events) : t(LINK_WORDS.pickKind)}
@@ -144,8 +146,8 @@ export function ForumLinkPicker({ open, me, linked, onPick, onClose }: {
                         {kind ? item(t(LINK_WORDS.back), () => setKind(null), 'forum-link-back') : null}
                         {item(t(TOPIC_WORDS.cancel), onClose, 'forum-link-cancel')}
                     </ScrollView>
-                </Pressable>
-            </Pressable>
+                </View>
+            </View>
         </Modal>
     );
 }

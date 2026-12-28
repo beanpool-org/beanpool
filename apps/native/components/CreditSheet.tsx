@@ -19,6 +19,7 @@ import {
     type CreditSheetRow,
     type CreditStandingAnswer,
 } from '@beanpool/core';
+import { SheetBackdrop } from './SheetBackdrop';
 
 /** The marks drawn as signs, not letters (never colour alone). */
 const SIGN: Record<string, string> = { open: '✓', closed: '🔒', progress: '🌱' };
@@ -94,8 +95,9 @@ export function CreditSheet({ visible, answer, earning, colors, set, onClose, on
 
     return (
         <Modal visible transparent animationType="fade" onRequestClose={onClose}>
-            <Pressable style={s.backdrop} onPress={onClose}>
-                <Pressable style={s.card} onPress={() => {}} testID="credit-sheet">
+            <View style={s.backdrop}>
+                <SheetBackdrop onPress={onClose} />
+                <View style={s.card} testID="credit-sheet">
                     <View style={s.head}>
                         <Text style={s.title} accessibilityRole="header">{sheet.title}</Text>
                         <Pressable
@@ -143,8 +145,8 @@ export function CreditSheet({ visible, answer, earning, colors, set, onClose, on
                             </View>
                         ))}
                     </ScrollView>
-                </Pressable>
-            </Pressable>
+                </View>
+            </View>
         </Modal>
     );
 }

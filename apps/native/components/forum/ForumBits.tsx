@@ -15,6 +15,7 @@ import { forumPhotoUri } from '../../utils/forum';
 import { chatPhotoDataUri, withinMs } from '../../utils/chat-photo';
 import { askPhotoSource } from '../../utils/post-photo';
 import { useTheme } from '../../app/ThemeContext';
+import { SheetBackdrop } from '../SheetBackdrop';
 import { TOLD_WORDS, TOPIC_WORDS } from './forum-words';
 import { useForumStyles } from './forum-style';
 
@@ -124,12 +125,13 @@ export type ForumMenuItem = [string, (() => void) | null, boolean?];
  * What a ⋯ opens: a sheet of 48 dp rows from the bottom, closed by a tap outside it or by Cancel (its last row).
  * `onDismiss`: the sheet has gone (iOS), the moment a row that opens another Modal may open it (useAfterDismiss).
  */
-export function ForumMenu({ label, items, onClose, onDismiss }: { label: string; items: ForumMenuItem[] | null; onClose: () => void; onDismiss?: () => void }) {
+export function ForumMenu({ items, onClose, onDismiss }: { items: ForumMenuItem[] | null; onClose: () => void; onDismiss?: () => void }) {
     const styles = useForumStyles();
     return (
         <Modal visible={!!items} transparent animationType="fade" onRequestClose={onClose} onDismiss={onDismiss}>
-            <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel={label}>
-                <Pressable style={styles.sheet} onPress={() => {}} testID="forum-menu">
+            <View style={styles.backdrop}>
+                <SheetBackdrop onPress={onClose} />
+                <View style={styles.sheet} testID="forum-menu">
                     {(items ?? []).map(([words, fn, danger]) => (fn
                         ? (
                             <Pressable key={words} onPress={fn} accessibilityRole="button" style={styles.menuItem}>
@@ -137,8 +139,8 @@ export function ForumMenu({ label, items, onClose, onDismiss }: { label: string;
                             </Pressable>
                         )
                         : <Text key={words} style={[styles.small, { paddingHorizontal: 16, paddingVertical: 12 }]}>{words}</Text>))}
-                </Pressable>
-            </Pressable>
+                </View>
+            </View>
         </Modal>
     );
 }

@@ -9,6 +9,7 @@ import React from 'react';
 import { View, Text, Pressable, Modal } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useTheme } from '../../app/ThemeContext';
+import { SheetBackdrop } from '../SheetBackdrop';
 import type { ChatStyles } from './styles';
 import { t, word, type WordKey } from '@beanpool/core';
 
@@ -90,7 +91,8 @@ export function ChatMenuSheet({ styles, menuOpen, muteOpen, title, items, muteHi
     const { colors } = useTheme();
     return (
         <Modal visible={menuOpen || muteOpen} transparent animationType="fade" onRequestClose={onClose} onDismiss={onDismiss}>
-            <Pressable style={styles.menuBackdrop} onPress={onClose} accessibilityLabel={t('Close menu')}>
+            <View style={styles.menuBackdrop}>
+                <SheetBackdrop onPress={onClose} label={t('Close menu')} />
                 <View style={[styles.menuSheet, { paddingBottom: Math.max(bottomInset, 12) }]}>
                     <Text style={styles.menuTitle} numberOfLines={1}>{muteOpen ? t('Mute notifications') : title}</Text>
                     {muteOpen ? (
@@ -110,7 +112,7 @@ export function ChatMenuSheet({ styles, menuOpen, muteOpen, title, items, muteHi
                         </Pressable>
                     ))}
                 </View>
-            </Pressable>
+            </View>
         </Modal>
     );
 }

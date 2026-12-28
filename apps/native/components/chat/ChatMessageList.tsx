@@ -9,7 +9,7 @@
  *
  * Also here, because every chat needs them and only the DM screen had them:
  *  - day separators between calendar days (built by utils/chat-actions.buildChatListItems);
- *  - following the keyboard frame by frame as it opens;
+ *  - following the keyboard frame by frame as it opens, and keeping the thread's place as it goes;
  *  - growing the history window when the oldest loaded message comes into view (onEndReached).
  *
  * onEndReached is wired by the DM screen only. A DM reads its messages out of this phone's own database, so it
@@ -68,27 +68,28 @@ export function ChatMessageList({
         scrollChatToBottom(listRef, animated);
     }, [listRef, keepPlaceRef]);
 
-    // Android: each time a window over the chat closes (a line's menu, a report, a photo seen whole), the keyboard library
-    // says its last movement and its end again, though the keyboard has not moved (ModalAttachedWatcher.kt, on dismiss), and
-    // the thread went to the newest line under a member reading an older one. A real slide says it starts, or gives a new
-    // height; a word that does neither moves nothing. An iPhone's library sends no such word, and is followed as it always was.
+    // Only a keyboard that comes up takes the thread to the newest line. One that goes leaves it where it is: the list grows
+    // upwards over its last line, so a member reading older messages keeps their place (walk of 28 Dec 2026). The height says
+    // which way it goes. A start says it for a movement that changes no height (the cursor moves to another box); a word with
+    // neither moves nothing: Android's library repeats its last one each time a window over the chat closes (a line's menu, a
+    // report, a photo seen whole), though the keyboard has not moved (ModalAttachedWatcher.kt, on dismiss).
     const keyboardAt = useRef(0);
-    const sliding = useRef(false);
-    const keyboardStarts = useCallback(() => { sliding.current = true; }, []);
+    const comingUp = useRef(false);
+    const keyboardStarts = useCallback((to: number) => { comingUp.current = to > 0 && to >= keyboardAt.current; }, []);
     const followKeyboard = useCallback((height: number, ended: boolean) => {
-        if (height !== keyboardAt.current) sliding.current = true;
+        if (height !== keyboardAt.current) comingUp.current = height > keyboardAt.current;
         keyboardAt.current = height;
-        const moved = sliding.current || Platform.OS !== 'android';
-        if (ended) sliding.current = false;
-        if (moved) scrollToBottom(false);
+        const follow = comingUp.current;
+        if (ended) comingUp.current = false;
+        if (follow) scrollToBottom(false);
     }, [scrollToBottom]);
 
     // Keep the newest messages pinned to the bottom as the keyboard slides in, following it frame by frame
     // (WhatsApp-style) instead of a single delayed jump that lands before the avoid-view padding has settled.
     useKeyboardHandler({
-        onStart: () => {
+        onStart: (e) => {
             'worklet';
-            scheduleOnRN(keyboardStarts);
+            scheduleOnRN(keyboardStarts, e.height);
         },
         onMove: (e) => {
             'worklet';

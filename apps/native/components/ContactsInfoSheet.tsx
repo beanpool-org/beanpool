@@ -7,6 +7,7 @@ import React from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { t } from '@beanpool/core';
 import { useStyles } from '../app/ThemeContext';
+import { SheetBackdrop } from './SheetBackdrop';
 
 export function contactsInfoLines(): string[] {
     return [
@@ -31,8 +32,9 @@ export function ContactsInfoSheet({ visible, onClose }: { visible: boolean; onCl
     }));
     return (
         <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-            <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel={t('Close')}>
-                <Pressable style={styles.sheet} onPress={() => {}} testID="contacts-info">
+            <View style={styles.backdrop}>
+                <SheetBackdrop onPress={onClose} />
+                <View style={styles.sheet} testID="contacts-info">
                     <ScrollView>
                         <Text style={styles.title} accessibilityRole="header">{t('Your private contacts')}</Text>
                         {contactsInfoLines().map((line) => (
@@ -45,8 +47,8 @@ export function ContactsInfoSheet({ visible, onClose }: { visible: boolean; onCl
                             <Text style={styles.buttonText}>{t('Got it')}</Text>
                         </Pressable>
                     </ScrollView>
-                </Pressable>
-            </Pressable>
+                </View>
+            </View>
         </Modal>
     );
 }

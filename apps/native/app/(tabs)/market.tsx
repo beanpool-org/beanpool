@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useReducer, useCallback, useMemo } from 'react';
-import { StyleSheet, View, Text, FlatList, Animated, Pressable, useWindowDimensions, Platform, TextInput, ScrollView, DeviceEventEmitter, ActivityIndicator, RefreshControl, LayoutAnimation, AppState } from 'react-native';
+import { StyleSheet, View, Text, FlatList, Animated, Pressable, useWindowDimensions, Platform, TextInput, ScrollView, DeviceEventEmitter, ActivityIndicator, LayoutAnimation, AppState } from 'react-native';
 import { fabClearanceDp } from '../../utils/fab-band';
 import { isSmallScreen } from '../../utils/small-screen';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -46,7 +46,7 @@ import { gridRows, type GridRow } from '../../utils/market-grid-rows';
 import { NewEventModal } from '../../components/NewEventModal';
 import { OwnerWordsPrompt } from '../../components/OwnerWordsPrompt';
 import { PageTitle, useTabRetapScrollTop } from '../../components/PageTitle';
-import { useQuickReturn, QuickReturnBlock, ActiveFilterChip } from '../../components/QuickReturn';
+import { useQuickReturn, QuickReturnBlock, QuickReturnRefreshControl, ActiveFilterChip } from '../../components/QuickReturn';
 import { EVENT_TYPES_QUERY, type EventWindow } from '../../utils/events';
 import { myEventAsPost, type MyEvent } from '../../utils/event-extras';
 import { FilterChipRow, FilterChipBar } from '../../components/FilterChipRow';
@@ -1988,13 +1988,12 @@ export default function MarketScreen() {
                 // Dragging the feed puts the keyboard away and blurs the search, which lets the controls go again.
                 keyboardDismissMode="on-drag"
                 refreshControl={
-                    <RefreshControl
+                    <QuickReturnRefreshControl
+                        qr={qr}
                         refreshing={refreshing}
                         onRefresh={onRefresh}
                         colors={[colors.brand.primary]}
                         tintColor={colors.brand.primary}
-                        // Below the controls, not behind them.
-                        progressViewOffset={qr.listInset}
                     />
                 }
                 ListEmptyComponent={

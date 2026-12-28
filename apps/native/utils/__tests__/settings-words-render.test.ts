@@ -413,6 +413,7 @@ import { holdEndsWords } from '../../components/RecoveryAlertBanner';
 import { OWNER_WORDS_COPY } from '../owner-words';
 import { holdEndsText } from '../vault';
 import { copiesRuleNow } from '../copies-rule';
+import { SETTINGS_SECTIONS, type SettingsSection } from '../in-screen-back';
 import { PUSH_REGISTERED_AT_STORE_KEY } from '../storage-keys';
 import { readerFeaturesHeld } from '../reads-own';
 import SettingsScreen from '../../app/(tabs)/settings';
@@ -503,9 +504,15 @@ const click = async (el: Element | null | undefined, what: string) => {
     await act(async () => { (el as HTMLElement).click(); });
     await settle(6);
 };
+/** Settings at one of its sections, as a member gets there: Back to the index, then the section's row. */
+const toIndex = async () => { for (let i = 0; i < 5 && host.querySelector('[data-testid="settings-back"]'); i++) await click(host.querySelector('[data-testid="settings-back"]'), 'Back'); };
+const goTo = async (section: SettingsSection) => {
+    await toIndex();
+    await click(host.querySelector(`[data-testid="settings-index-${section}"]`), `the index's row for ${section}`);
+};
 /** The sign-out sheet once it has checked what is kept (utils/sign-out-facts.ts asks the community first). */
 const openSignOut = async () => {
-    await click(row('Sign out of this phone'), 'Sign out of this phone');
+    await goTo('leaving'); await click(row('Sign out of this phone'), 'Sign out of this phone');
     await checked();
 };
 const checked = async () => { await vi.waitFor(async () => { await settle(2); expect(host.querySelector('[data-spinner]')).toBeNull(); }, { timeout: 10_000 }); };
@@ -565,21 +572,28 @@ function bypassing(): string[] {
 const bracketed = () => Array.from(host.querySelectorAll('span')).filter((s) => /^\[.*\]$/su.test(s.textContent ?? '')).length;
 
 describe('Settings in the pseudo-locale: every word on it came through t() (words S3d)', () => {
-    it('the menu: the profile card, every group and row, the toggles, Appearance, the Language row, the version', async () => {
+    it('the index and every section: the header row, every group and row, the toggles, Appearance, the Language row, the version', async () => {
         await renderIn('xx');
-        expect(host.textContent).toContain('Grows beans by the river');
         expect(host.textContent).toContain(pseudoLocalise('ACCOUNT & IDENTITY'));
-        expect(host.textContent).toContain(pseudoLocalise('Holiday Mode'));
-        expect(host.textContent).toContain(pseudoLocalise('Same as phone'));
-        expect(host.querySelector('[data-testid="settings-your-area"]')).not.toBeNull();
-        expect(bracketed()).toBeGreaterThan(40);
-        expect(bypassing()).toEqual([]);
+        expect(host.textContent).toContain(pseudoLocalise('BEANPOOL OS {version} (Build {build})').split('{version}')[0]);
+        expect(bypassing(), 'the index').toEqual([]);
+        let words = bracketed();
+        for (const section of SETTINGS_SECTIONS.filter((x) => x !== 'admin')) {
+            await goTo(section);
+            words += bracketed();
+            expect(bypassing(), section).toEqual([]);
+            if (section !== 'app') continue;
+            expect(host.textContent).toContain(pseudoLocalise('Holiday Mode'));
+            expect(host.textContent).toContain(pseudoLocalise('Same as phone'));
+            expect(host.querySelector('[data-testid="settings-your-area"]')).not.toBeNull();
+        }
+        expect(words).toBeGreaterThan(60);
     });
 
     it('a phone without the 12 words: "Your way back in" says there is no copy, and its button opens the form', async () => {
         who.identity = { publicKey: KEY, privateKey: 'me-priv', callsign: 'Ana' };
         await renderIn('xx');
-        await click(row('Your way back in'), 'Your way back in');
+        await goTo('account'); await click(host.querySelector('[data-testid="settings-way-back"]'), 'Your way back in');
         expect(host.textContent).toContain(pseudoLocalise('This phone has no copy of your 12 words.'));
         expect(row('Show my 12 words')).toBeNull();
         namedByItsWords('Add my 12 words');
@@ -611,6 +625,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         await click(row('Stop'), 'Stop (the vault)');
         await click(row("Yes, it's me"), "Yes, it's me");
         await click(row('Remove it instead'), 'Remove it instead');
+        await goTo('admin');
         await click(row('Sign out everywhere'), 'Sign out everywhere');
         expect(alerts.said.length).toBeGreaterThan(8);
         expect(bypassing()).toEqual([]);
@@ -637,7 +652,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         await click(row('Hide'), 'Hide');
         expect(host.textContent).not.toContain('apple');
         await click(row('← Back'), 'Back');
-        await click(row('My key code'), 'My key code');
+        await goTo('account'); await click(row('My key code'), 'My key code');
         expect(host.textContent).toContain(pseudoLocalise("If a chat with you ever says your key changed, the other person can check this code against the one their phone shows. It isn't secret: it's safe to read out."));
         expect(bypassing(), 'My key code').toEqual([]);
     });
@@ -688,19 +703,19 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         expect(host.textContent).toContain(pseudoLocalise('People you have added as friends'));
         expect(bypassing(), 'profile').toEqual([]);
         await click(row('Cancel'), 'Cancel');
-        await click(row('Notification Preferences'), 'Notification Preferences');
+        await goTo('app'); await click(row('Notification Preferences'), 'Notification Preferences');
         expect(host.textContent).toContain(pseudoLocalise('1 day before'));
         expect(host.textContent).toContain(pseudoLocalise('Reminders arrive with your Marketplace alerts, so they stop if you switch those off. You can change the reminder on any one event.'));
         expect(bypassing(), 'notifications').toEqual([]);
         await click(row('← Back'), 'Back');
-        await click(row('Chat memory'), 'Chat memory');
+        await goTo('account'); await click(row('Chat memory'), 'Chat memory');
         expect(host.textContent).toContain(pseudoLocalise('Reset'));
         expect(bypassing(), 'chat memory').toEqual([]);
     });
 
     it('Advanced: saved communities, the global door, Add Manual Node; Database Health with its numbers', async () => {
         await renderIn('xx');
-        await click(row('Saved communities'), 'Saved communities');
+        await goTo('system'); await click(row('Saved communities'), 'Saved communities');
         await settle();
         expect(host.textContent).toContain(pseudoLocalise('Saved communities'));
         expect(host.textContent).toContain(pseudoLocalise('The communities this phone has joined. Your key and 12 words are the same in each; switch to one to use it.'));
@@ -717,7 +732,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         await click(row("Clear this phone's copy and download again"), "Clear this phone's copy and download again");
         expect(bypassing(), 'resync question').toEqual([]);
         await click(row('← Back'), 'Back');
-        await click(row('Database Health & Stats'), 'Database Health');
+        await goTo('system'); await click(row('Database Health & Stats'), 'Database Health');
         await settle();
         expect(host.textContent).toContain(pseudoLocalise('Cached Members'));
         expect(host.textContent).toContain(pseudoLocalise('⚠️ Node has {n}').replace('{n}', '14'));
@@ -727,6 +742,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
 
     it('Sign out of this phone: the rows, each sheet and the question, with no word to type and no pop-up before the lock', async () => {
         await renderIn('xx');
+        await goTo('leaving');
         expect(host.textContent).toContain(pseudoLocalise('Leaving'));
         expect(host.textContent).toContain(pseudoLocalise('In {community}, for good').replace('{community}', new URL(NODE).host));
         await openSignOut();
@@ -753,26 +769,29 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         expect(alerts.said).toEqual([]);
     });
 
-    // The profile card is above every page: its Edit and its photo leave the sheet without its Cancel (deciding review of #3499).
+    // The header row is over the index alone, so its Edit and photo can't leave the sheet without its Cancel (deciding review of #3499).
     it.each([
         ['Edit', 'the sheet', 'Cancel'], ['Edit', 'the question', 'Cancel'], ['the photo', 'the sheet', 'Cancel'], ['Edit', 'the sheet', 'Save Profile'],
-    ])('%s tapped over %s, then %s: Back from the next page is the list, never the sheet', async (by, over, out) => {
+    ])('no %s over %s; tapped from the index, then %s: Back from the next page is its section, never the sheet', async (by, over, out) => {
         // The community takes the profile, so Save goes back to the list.
         const answered = globalThis.fetch;
         globalThis.fetch = vi.fn(async (url: RequestInfo | URL, init?: RequestInit) => (String(url).includes('/api/profile/update')
             ? new Response(JSON.stringify({ success: true, profile: {} }), { status: 200 }) : answered(url, init))) as typeof fetch;
         await renderIn('en');
-        await click(row('Sign out of this phone', 'en'), 'Sign out of this phone');
+        await goTo('leaving'); await click(row('Sign out of this phone', 'en'), 'Sign out of this phone');
         await checked();
         if (over === 'the question') await click(row('Sign out without them', 'en'), 'Sign out without them');
-        await click(by === 'Edit' ? row('✏️ Edit', 'en') : byLabel('Edit profile'), by);
+        const edit = () => (by === 'Edit' ? row('✏️ Edit', 'en') : byLabel('Edit profile'));
+        expect(edit()).toBeNull();
+        await toIndex();
+        await click(edit(), by);
         expect(row('Save Profile', 'en')).toBeTruthy();
         await click(row(out, 'en'), out);
-        const list = () => { expect(row('Sign out of this phone', 'en')).toBeTruthy(); expect(host.textContent).not.toContain('Keep your 12 words first'); };
-        list();
-        await click(row('Your way back in', 'en'), 'Your way back in');
+        const list = (has: string) => { expect(row(has, 'en')).toBeTruthy(); expect(host.textContent).not.toContain('Keep your 12 words first'); };
+        list('ACCOUNT & IDENTITY');
+        await goTo('account'); await click(row('Your way back in', 'en'), 'Your way back in');
         await click(row('← Back', 'en'), 'Back');
-        list();
+        list('Link a device');
     });
 
     it('a phone without the 12 words: Keep a way back in first', async () => {
@@ -785,7 +804,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
     });
 
     describe('signing out asks the lock first, on every path', () => {
-        const ready = async () => { await renderIn('en'); await click(row('Sign out of this phone', 'en'), 'the row'); await checked(); await click(row('I still have my 12 words', 'en'), 'said kept'); };
+        const ready = async () => { await renderIn('en'); await goTo('leaving'); await click(row('Sign out of this phone', 'en'), 'the row'); await checked(); await click(row('I still have my 12 words', 'en'), 'said kept'); };
         /** The sheet's own Sign out: the row with these words is behind it. */
         const signOut = () => Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Sign out');
 
@@ -799,7 +818,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
             who.identity = { ...who.identity };
             store.map.clear();
             store.map.set('beanpool_anchor_url', NODE);
-            await click(row('Sign out of this phone', 'en'), 'the row');
+            await goTo('leaving'); await click(row('Sign out of this phone', 'en'), 'the row');
             await checked();
             await click(row('Show my 12 words', 'en'), 'Show my 12 words');
             expect(host.textContent).toContain('Keep your 12 words first');
@@ -832,7 +851,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
 
         it('a pass that lands after Go back signs nobody out: the member is on the sheet that warns', async () => {
             await renderIn('en');
-            await click(row('Sign out of this phone', 'en'), 'the row');
+            await goTo('leaving'); await click(row('Sign out of this phone', 'en'), 'the row');
             await checked();
             await click(row('Sign out without them', 'en'), 'Sign out without them');
             let pass = (_: boolean) => {};
@@ -852,7 +871,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
 
         it.each([['confirmed', []], ['not confirmed', [{ anchor: NODE, onlyKey: 2 }]]])("Android's Back while the names list's copies are saved (%s): nobody is signed out, and the sheet that warns gets no Sign out of its own", async (_, unconfirmed) => {
             await renderIn('en');
-            await click(row('Sign out of this phone', 'en'), 'the row');
+            await goTo('leaving'); await click(row('Sign out of this phone', 'en'), 'the row');
             await checked();
             await click(row('Sign out without them', 'en'), 'Sign out without them');
             let saved = (_: unknown[]) => {};
@@ -884,7 +903,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
     /** The page, once the other communities have answered. */
     const openDelete = async (lang: UiLang = 'en') => {
         await renderIn(lang);
-        await click(row('Delete my account', lang), 'Delete my account');
+        await goTo('leaving'); await click(row('Delete my account', lang), 'Delete my account');
         await settle();
     };
     /** The page's own red button: the list's row has more words than these. */
@@ -954,7 +973,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         await checked();
         expect(host.textContent).toContain('Keep your 12 words first');
         await click(row('Cancel', 'en'), 'Cancel');
-        await click(row('Delete my account', 'en'), 'the row');
+        await goTo('leaving'); await click(row('Delete my account', 'en'), 'the row');
         await click(row('Holiday Mode', 'en'), 'Holiday Mode');
         expect(byLabel('Toggle Holiday Mode')).not.toBeNull();
         expect(deleting.asked + leaving.asked).toBe(0);
@@ -1098,7 +1117,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
     it('Manage Blocked Members: a blocked friend, "Also remove from friends" and its question', async () => {
         node.blocked = ['mia-key'];
         await renderIn('xx');
-        await click(row('Manage Blocked Members'), 'Manage Blocked Members');
+        await goTo('legal'); await click(row('Manage Blocked Members'), 'Manage Blocked Members');
         expect(host.textContent).toContain('Mia');
         expect(host.textContent).toContain(pseudoLocalise('Still your friend. They can notice a removal.'));
         await click(row('Also remove from friends'), 'Also remove from friends');
@@ -1109,14 +1128,15 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
     it('in English nothing is bracketed, and the words are as they were', async () => {
         node.role = 'owner';
         await renderIn('en');
-        expect(bracketed()).toBe(0);
+        expect(byLabel('Edit profile')).not.toBeNull();
+        expect(host.textContent).toMatch(/BEANPOOL OS \S+ \(Build \d+\)/);
+        let all = '';
+        for (const section of SETTINGS_SECTIONS) { await goTo(section); expect(bracketed(), section).toBe(0); all += host.textContent; }
         for (const english of ['ACCOUNT & IDENTITY', 'Re-run Setup', 'Your way back in', 'My key code', 'APP SETTINGS', 'Holiday Mode', 'Going away? Hide your offers and pause requests',
             'LEGAL & PRIVACY', 'Leaving', 'Sign out of this phone', 'Your account stays in your community', 'Delete my account', 'COMMUNITY ADMIN', 'Manage Mullum Commons', "You're an owner · opens the node's settings, signed in as you",
             'Sign out everywhere', 'Same as phone']) {
-            expect(host.textContent, english).toContain(english);
+            expect(all, english).toContain(english);
         }
-        expect(byLabel('Edit profile')).not.toBeNull();
-        expect(host.textContent).toMatch(/BEANPOOL OS \S+ \(Build \d+\)/);
     });
 });
 
@@ -1125,7 +1145,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
 describe('"Your way back in": the row, the card above the list, and the screen', () => {
     const wayBackRow = () => host.querySelector('[data-testid="settings-way-back"]') as HTMLElement;
     const cardUp = () => host.querySelector('[data-place="settings"]') !== null;
-    const open = async (lang: UiLang = 'en') => { await renderIn(lang); await click(wayBackRow(), 'Your way back in'); };
+    const open = async (lang: UiLang = 'en') => { await renderIn(lang); await goTo('account'); await click(wayBackRow(), 'Your way back in'); };
     const back = async () => { await act(async () => { androidBack.asks.at(-1)!(); }); await settle(); };
     const showButton = () => Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Show my 12 words');
     const tick = () => host.querySelector('[data-testid="way-back-written-down"]') as HTMLElement;
@@ -1142,8 +1162,9 @@ describe('"Your way back in": the row, the card above the list, and the screen',
     ] as const)('%s: the row says so, and Home\'s card is above the list only when nothing is kept', async (_, says, line, card) => {
         Object.assign(kept, says);
         await renderIn('en');
-        expect(wayBackRow().textContent).toBe(`🔑Your way back in${line}›`);
         expect(cardUp()).toBe(card);
+        await goTo('account');
+        expect(wayBackRow().textContent).toBe(`🔑Your way back in${line}›`);
         // Read aloud, the row says the same, without the dot.
         expect(wayBackRow().getAttribute('aria-label')).toBe(['Your way back in', line.replace('● ', '')].filter(Boolean).join('. '));
     });
@@ -1153,11 +1174,13 @@ describe('"Your way back in": the row, the card above the list, and the screen',
         let answered = () => {};
         kept.hold = new Promise((r) => { answered = r; });
         await renderIn('en');
-        expect(wayBackRow().textContent).toBe('🔑Your way back inChecking…›');
         expect(cardUp()).toBe(false);
+        await goTo('account');
+        expect(wayBackRow().textContent).toBe('🔑Your way back inChecking…›');
         await act(async () => answered());
         await settle();
         expect(wayBackRow().textContent).toBe('🔑Your way back in● Not kept safe yet›');
+        await back();
         expect(cardUp()).toBe(true);
     });
 
@@ -1168,6 +1191,7 @@ describe('"Your way back in": the row, the card above the list, and the screen',
         await renderIn('en');
         const byRow = kept.vaultAsked;
         expect(byRow > 0).toBe(asks > 0);
+        await goTo('account');
         expect(wayBackRow().textContent).toContain(asks ? 'Google sign-in' : 'Not kept safe yet');
     });
 
@@ -1180,6 +1204,7 @@ describe('"Your way back in": the row, the card above the list, and the screen',
         await back();
         await click(host.querySelector('[data-testid="card-settings-still-have"]'), 'the card: I still have my 12 words');
         expect(cardUp()).toBe(false);
+        await goTo('account');
         expect(wayBackRow().textContent).toContain('12 words kept safe');
         expect(kept.saved).toEqual([['/api/members/preferences', { words_kept: true }]]);
     });
@@ -1202,7 +1227,7 @@ describe('"Your way back in": the row, the card above the list, and the screen',
         expect(shown()).toBe(12);
         await back();
         expect(shown()).toBe(0);
-        expect(row('Sign out of this phone', 'en'), 'Back is Settings').toBeTruthy();
+        expect(row('Link a device', 'en'), 'Back is the section it was opened from').toBeTruthy();
         await click(wayBackRow(), 'Your way back in');
         expect(shown(), 'opened again: put away').toBe(0);
     });
@@ -1219,7 +1244,7 @@ describe('"Your way back in": the row, the card above the list, and the screen',
         await act(async () => pass(true));
         await settle();
         expect(shown()).toBe(0);
-        expect(row('Sign out of this phone', 'en'), 'still on the list').toBeTruthy();
+        expect(row('Link a device', 'en'), 'still on the list').toBeTruthy();
     });
 
     it("I've written them down: on is kept on the account, off is kept on this phone, and the row and the heading follow", async () => {
@@ -1270,7 +1295,7 @@ describe('"Your way back in": the row, the card above the list, and the screen',
     it('from the sign-out sheet: the lock, then the words; Back is the sheet, with nothing shown', async () => {
         Object.assign(kept, { words: false, there: [] });
         await renderIn('en');
-        await click(row('Sign out of this phone', 'en'), 'Sign out of this phone');
+        await goTo('leaving'); await click(row('Sign out of this phone', 'en'), 'Sign out of this phone');
         await checked();
         await click(showButton(), 'Show my 12 words');
         expect(shown()).toBe(12);
@@ -1281,8 +1306,9 @@ describe('"Your way back in": the row, the card above the list, and the screen',
         expect(shown()).toBe(0);
     });
 
-    it('My key code is its own page, one tap from the list, with nothing of the account\'s way back on it', async () => {
+    it('My key code is its own page, one tap from its section, with nothing of the account\'s way back on it', async () => {
         await renderIn('en');
+        await goTo('account');
         await click(host.querySelector('[data-testid="settings-my-key-code"]'), 'My key code');
         expect(host.textContent).toContain('My key code');
         expect(row('Show my 12 words', 'en')).toBeNull();
@@ -1311,6 +1337,7 @@ describe('the 12 words: what the member said holds, whatever the record and the 
     const theTick = () => host.querySelector('[data-testid="way-back-written-down"]') as HTMLElement;
     const back = async () => { await act(async () => { androidBack.asks.at(-1)!(); }); await settle(3); };
     const openWords = async () => {
+        await goTo('account');
         await click(wayBackRow(), 'Your way back in');
         await click(row('Show my 12 words', 'en'), 'Show my 12 words');
     };
@@ -1320,7 +1347,9 @@ describe('the 12 words: what the member said holds, whatever the record and the 
         const ticked = theTick().getAttribute('aria-checked') === 'true';
         expect(host.textContent!.includes('✓ Kept safe'), 'the heading and the tick say one thing').toBe(ticked);
         await back();
-        return `${wayBackRow().textContent!.replace('🔑Your way back in', '').replace('›', '')} | ${card_() ? 'card' : 'no card'} | ${ticked ? 'ticked' : 'not ticked'}`;
+        const line = wayBackRow().textContent!.replace('🔑Your way back in', '').replace('›', '');
+        await back();
+        return `${line} | ${card_() ? 'card' : 'no card'} | ${ticked ? 'ticked' : 'not ticked'}`;
     };
     const restart = async () => {
         act(() => root.unmount());
@@ -1383,6 +1412,7 @@ describe('the 12 words: what the member said holds, whatever the record and the 
         card.real = true;
         Object.assign(kept, { words: true, there: [] });
         await renderIn('en');
+        await goTo('account');
         await vi.waitFor(async () => { await settle(2); expect(wayBackRow().textContent).toContain('12 words kept safe'); }, { timeout: 10_000 });
         expect(await says()).toBe(KEPT);
         await openWords();
@@ -1405,6 +1435,7 @@ describe('"Add a sign-in" on "Your way back in": the heading and the panel under
         Object.assign(kept, { words: true, there: [] });
         store.map.set(oneWayBackStoreKey(KEY), JSON.stringify({ url: NODE, joinedAt: 1, done: 'checked' }));
         await renderIn('en');
+        await goTo('account');
         await click(host.querySelector('[data-testid="settings-way-back"]'), 'Your way back in');
         await vi.waitFor(async () => { await settle(2); expect([heading(), panel()]).toEqual(['Not connected', 'words-only']); }, { timeout: 10_000 });
         await click(button('Add a sign-in'), 'Add a sign-in');
@@ -1467,20 +1498,24 @@ describe('one answer, wherever a sign-in is kept: the row, the card, the heading
     const theTick = () => host.querySelector('[data-testid="way-back-written-down"]');
     const back = async () => { await act(async () => { androidBack.asks.at(-1)!(); }); await settle(3); };
     const openScreen = async () => {
+        await goTo('account');
         await click(wayBackRow(), 'Your way back in');
         await vi.waitFor(async () => { await settle(1); expect(host.querySelector('[data-protection]')).not.toBeNull(); }, { timeout: 10_000 });
     };
 
     /** What a member can read: the row, the card, the heading with what is under it, and the sign-out sheet's lines. */
     const says = async () => {
-        const list = { row: wayBackRow().textContent!.replace('🔑Your way back in', '').replace('›', ''), card: cardUp() };
+        await toIndex();
+        const card = cardUp();
+        await goTo('account');
+        const list = { row: wayBackRow().textContent!.replace('🔑Your way back in', '').replace('›', ''), card };
         await openScreen();
         const block = host.querySelector('[data-testid="way-back-sign-in"]')!;
         const heading = block.firstElementChild!.textContent!.replace('A sign-in', '');
         const under = block.children[1]?.textContent!.startsWith('To get back into') ? block.children[1].textContent : null;
         const panelAlone = block.querySelector('[data-row-alone]')!.getAttribute('data-row-alone') === 'true';
         await back();
-        await click(row('Sign out of this phone', 'en'), 'Sign out of this phone');
+        await goTo('leaving'); await click(row('Sign out of this phone', 'en'), 'Sign out of this phone');
         await checked();
         const text = host.textContent!;
         const sheet = ['Keep your 12 words first', "Your 12 words are the only way back into your account, and you haven't said you've kept them.", "Your 12 words may be the only way back into your account. We can't check right now.",
@@ -1516,14 +1551,19 @@ describe('one answer, wherever a sign-in is kept: the row, the card, the heading
         Object.assign(kept, { words: r.here === 'no answer' ? null : false, there: copies(r.here), away: copies(r.there) });
         if (RECORDS[r.record]) store.map.set(oneWayBackStoreKey(KEY), JSON.stringify(RECORDS[r.record]));
         const state = { said: r.here === 'no answer' ? null : false as boolean | null, vault: false, here: r.here === 'a copy', there: r.there === 'a copy' };
-        const heard = async () => { await vi.waitFor(async () => { await settle(2); expect(wayBackRow().textContent).not.toContain('Checking…'); }, { timeout: 10_000 }); await settle(4); };
+        const heard = async () => {
+            await goTo('account');
+            await vi.waitFor(async () => { await settle(2); expect(wayBackRow().textContent).not.toContain('Checking…'); }, { timeout: 10_000 });
+            await toIndex();
+            await settle(4);
+        };
         await renderIn('en');
         await heard();
         expect(await says(), 'before').toEqual(expected(r, state));
 
         if (r.act.startsWith('Add a sign-in')) {
             const onCard = r.act.endsWith('the card');
-            if (!onCard) await openScreen();
+            if (onCard) await toIndex(); else await openScreen();
             await settle(3);
             const add = cardButton('Add a sign-in');
             // Offered where there is a record to add it for, and on the card only while the card is up.
@@ -1544,6 +1584,7 @@ describe('one answer, wherever a sign-in is kept: the row, the card, the heading
             state[at] = true;
             if (!onCard) await back();
         } else if (r.act === 'my 12 words') {
+            await toIndex();
             if (cardUp()) await click(cardButton('✓ I still have my 12 words'), 'I still have my 12 words');
             else { await openScreen(); await click(row('Show my 12 words', 'en'), 'Show my 12 words'); await click(theTick(), 'the tick'); await back(); }
             state.said = true;
@@ -1572,7 +1613,7 @@ describe('Settings → Database Health on a community that shares no counts with
     // Count off. The compare is drawn only for a count the node gave: never "Node has 0", and no false "Out of Sync".
     async function openHealth() {
         await renderIn('en');
-        await click(row('Database Health & Stats', 'en'), 'Database Health');
+        await goTo('system'); await click(row('Database Health & Stats', 'en'), 'Database Health');
         await settle();
     }
     for (const theme of ['light', 'dark'] as const) {
@@ -1606,7 +1647,7 @@ describe('Notification Preferences: "Requests to join" only where it changes som
     const knockSwitch = () => byLabel('Requests to join notifications');
     const openPreferences = async () => {
         await renderIn('en');
-        await click(row('Notification Preferences', 'en'), 'Notification Preferences');
+        await goTo('app'); await click(row('Notification Preferences', 'en'), 'Notification Preferences');
         expect(host.textContent).toContain('1 day before');
     };
 
@@ -1637,7 +1678,7 @@ describe('Notification Preferences: "When a neighbour asks for something I\'m in
     }));
     const openPreferences = async () => {
         await renderIn('en');
-        await click(row('Notification Preferences', 'en'), 'Notification Preferences');
+        await goTo('app'); await click(row('Notification Preferences', 'en'), 'Notification Preferences');
         expect(host.textContent).toContain('1 day before');
     };
 
@@ -1677,7 +1718,7 @@ describe('Notification Preferences: the Forum switch only where the community se
     }));
     const openPreferences = async () => {
         await renderIn('en');
-        await click(row('Notification Preferences', 'en'), 'Notification Preferences');
+        await goTo('app'); await click(row('Notification Preferences', 'en'), 'Notification Preferences');
         expect(host.textContent).toContain('1 day before');
     };
 
@@ -1726,7 +1767,7 @@ describe('Notification Preferences: "When someone posts a new event" only where 
     }));
     const openPreferences = async (lang: UiLang = 'en') => {
         await renderIn(lang);
-        await click(row('Notification Preferences', lang), 'Notification Preferences');
+        await goTo('app'); await click(row('Notification Preferences', lang), 'Notification Preferences');
         expect(host.textContent).toContain(lang === 'xx' ? pseudoLocalise('1 day before') : '1 day before');
     };
     /** What the node keeps of what was saved, served back as the server serves it: each value a string. */
@@ -1762,7 +1803,7 @@ describe('Notification Preferences: "When someone posts a new event" only where 
                         ? new Response('', { status: 503 })
                         : answered(url, init))) as typeof fetch;
                     await renderIn('en');
-                    await click(row('Notification Preferences', 'en'), 'Notification Preferences');
+                    await goTo('app'); await click(row('Notification Preferences', 'en'), 'Notification Preferences');
                     expect(host.textContent).toContain(READ_FAILED_LINE);
                     expect(host.querySelector('[data-testid="settings-notif-read-failed"]')).not.toBeNull();
                     expect(host.textContent).not.toContain('1 day before');
@@ -1853,6 +1894,7 @@ describe('Settings → "Use BeanPool on a computer: open <address>": every membe
     const shareButton = () => host.querySelector('[data-testid="settings-use-on-computer-share"]') as HTMLElement | null;
     /** The rows under a section's header, as the phone draws them: the header, then its group. */
     const groupUnder = (header: string) => Array.from(host.querySelectorAll('span')).find((e) => e.textContent === header)?.nextElementSibling ?? null;
+    const openAccount = async (lang: UiLang = 'en') => { await renderIn(lang); await goTo('account'); };
     const holdTheAnswer = () => {
         let release = () => {};
         node.hold = new Promise<void>((resolve) => { release = resolve; });
@@ -1860,7 +1902,7 @@ describe('Settings → "Use BeanPool on a computer: open <address>": every membe
     };
 
     it('a member with no role sees the line with this community\'s address, and not the owners\' row', async () => {
-        await renderIn('en');
+        await openAccount();
         expect(lineRow(), 'the row').toBeTruthy();
         expect(lineShown()).toBe(SHOWN);
         expect(host.textContent).not.toContain('Manage this community from a computer');
@@ -1868,7 +1910,7 @@ describe('Settings → "Use BeanPool on a computer: open <address>": every membe
     });
 
     it('it sits in Account & identity, right above Link a device, where a member looks for a computer', async () => {
-        await renderIn('en');
+        await openAccount();
         const group = groupUnder('ACCOUNT & IDENTITY');
         expect(group, 'the group').toBeTruthy();
         expect(group!.contains(lineRow())).toBe(true);
@@ -1877,7 +1919,7 @@ describe('Settings → "Use BeanPool on a computer: open <address>": every membe
 
     it('it does not wait for the node: shown while the role is still being asked', async () => {
         const release = holdTheAnswer();
-        await renderIn('en');
+        await openAccount();
         expect(lineShown()).toBe(SHOWN);
         release();
         await settle();
@@ -1886,24 +1928,27 @@ describe('Settings → "Use BeanPool on a computer: open <address>": every membe
 
     it('an owner sees both rows: Manage this community from a computer in the admin group, and this line outside it', async () => {
         node.role = 'owner';
-        await renderIn('en');
+        await openAccount();
+        expect(lineShown()).toBe(SHOWN);
+        expect(groupUnder('ACCOUNT & IDENTITY')!.contains(lineRow())).toBe(true);
+        expect(byLabel('Manage this community from a computer'), 'the owners\' row is in their own group').toBeNull();
+        await goTo('admin');
         const manage = byLabel('Manage this community from a computer');
         expect(manage, 'the owners\' row').toBeTruthy();
         expect(groupUnder('COMMUNITY ADMIN')!.contains(manage!)).toBe(true);
-        expect(lineShown()).toBe(SHOWN);
-        expect(groupUnder('COMMUNITY ADMIN')!.contains(lineRow())).toBe(false);
-        expect(groupUnder('ACCOUNT & IDENTITY')!.contains(lineRow())).toBe(true);
+        expect(lineRow()).toBeNull();
     });
 
     it.each([['admin', 'Manage this community from a computer'], ['moderator', 'Moderate this community from a computer']] as const)('%s: keeps %s and sees the line too', async (role, label) => {
         node.role = role;
-        await renderIn('en');
-        expect(byLabel(label)).toBeTruthy();
+        await openAccount();
         expect(lineShown()).toBe(SHOWN);
+        await goTo('admin');
+        expect(byLabel(label)).toBeTruthy();
     });
 
     it('Copy puts this community\'s address on the clipboard, and says Copied', async () => {
-        await renderIn('en');
+        await openAccount();
         expect(copyButton()!.textContent).toBe('Copy');
         await click(copyButton(), 'Copy');
         expect(sent.copied).toEqual([NODE]);
@@ -1911,14 +1956,14 @@ describe('Settings → "Use BeanPool on a computer: open <address>": every membe
     });
 
     it('Share hands the share sheet the same line', async () => {
-        await renderIn('en');
+        await openAccount();
         await click(shareButton(), 'Share');
         expect(sent.shared).toEqual([{ message: LINE }]);
     });
 
     it('the address is the one the phone uses now: another community\'s, with a path or a slash on it, is shown as an origin', async () => {
         store.map.set('beanpool_anchor_url', 'https://byron.beanpool.org/');
-        await renderIn('en');
+        await openAccount();
         expect(lineShown()).toBe('Use BeanPool on a computer: open byron.beanpool.org');
         await click(copyButton(), 'Copy');
         expect(sent.copied).toEqual(['https://byron.beanpool.org']);
@@ -1943,7 +1988,7 @@ describe('Settings → "Use BeanPool on a computer: open <address>": every membe
         it('anchor mullum + primary byron, byron not saved: shows mullum (Link a device would refuse byron\'s code), Copy and Share give the full https://mullum.beanpool.org', async () => {
             store.map.set('beanpool_anchor_url', MULLUM);
             keepNames(MULLUM, BYRON_NAMES);
-            await renderIn('en');
+            await openAccount();
             expect(lineShown()).toBe('Use BeanPool on a computer: open mullum.beanpool.org');
             expect(lineRow()!.textContent).not.toContain('https://');
             expect(byLabel(MULLUM_LINE), 'a screen reader gets the whole line, https:// and all').toBeTruthy();
@@ -1960,7 +2005,7 @@ describe('Settings → "Use BeanPool on a computer: open <address>": every membe
         it('anchor byron + primary byron: shows byron.beanpool.org (no https://), Copy and Share give the full https://byron.beanpool.org', async () => {
             store.map.set('beanpool_anchor_url', BYRON);
             keepNames(BYRON, BYRON_NAMES);
-            await renderIn('en');
+            await openAccount();
             expect(lineShown()).toBe('Use BeanPool on a computer: open byron.beanpool.org');
             expect(lineRow()!.textContent).not.toContain('https://');
             expect(byLabel(BYRON_LINE)).toBeTruthy();
@@ -1975,7 +2020,7 @@ describe('Settings → "Use BeanPool on a computer: open <address>": every membe
             store.map.set('beanpool_anchor_url', MULLUM);
             store.map.set('beanpool_saved_nodes', JSON.stringify([{ url: MULLUM }, { url: BYRON }]));
             keepNames(MULLUM, BYRON_NAMES);
-            await renderIn('en');
+            await openAccount();
             expect(lineShown()).toBe('Use BeanPool on a computer: open byron.beanpool.org');
             await click(copyButton(), 'Copy');
             expect(sent.copied).toEqual([BYRON]);
@@ -1986,7 +2031,7 @@ describe('Settings → "Use BeanPool on a computer: open <address>": every membe
         it('a main name that is not one of the community\'s own addresses is never shown: the phone\'s own address', async () => {
             store.map.set('beanpool_anchor_url', MULLUM);
             keepNames(MULLUM, { primaryAddress: 'evil.example', addresses: ['mullum.beanpool.org'] });
-            await renderIn('en');
+            await openAccount();
             expect(lineShown()).toBe('Use BeanPool on a computer: open mullum.beanpool.org');
             await click(copyButton(), 'Copy');
             expect(sent.copied).toEqual([MULLUM]);
@@ -1995,14 +2040,14 @@ describe('Settings → "Use BeanPool on a computer: open <address>": every membe
         it('no answer kept from the community: the phone\'s own address, as before', async () => {
             store.map.set('beanpool_anchor_url', MULLUM);
             store.map.delete('beanpool_node_profiles');
-            await renderIn('en');
+            await openAccount();
             expect(lineShown()).toBe('Use BeanPool on a computer: open mullum.beanpool.org');
         });
 
         it('a plain-http address (a home network\'s) keeps itself, with its http://', async () => {
             store.map.set('beanpool_anchor_url', 'http://192.168.1.20:3000');
             keepNames('http://192.168.1.20:3000', BYRON_NAMES);
-            await renderIn('en');
+            await openAccount();
             expect(lineShown()).toBe('Use BeanPool on a computer: open http://192.168.1.20:3000');
             await click(copyButton(), 'Copy');
             expect(sent.copied).toEqual(['http://192.168.1.20:3000']);
@@ -2011,13 +2056,13 @@ describe('Settings → "Use BeanPool on a computer: open <address>": every membe
 
     it('a phone with no community address has no row: never a line with a blank in it', async () => {
         store.map.delete('beanpool_anchor_url');
-        await renderIn('en');
+        await openAccount();
         expect(lineRow()).toBeNull();
         expect(host.textContent).not.toContain('Use BeanPool on a computer');
     });
 
     it('at 320 dp and 1.3x text: the sentence and the address wrap (no line count, no shrinking), read as one line, the buttons are 48 dp and wrap beside them', async () => {
-        await renderIn('en');
+        await openAccount();
         const words = Array.from(lineRow()!.querySelectorAll('span')).filter((e) => e.getAttribute('data-font') === '15');
         expect(lineShown()).toBe(SHOWN);
         // The address on its own line under the lead-in: ONE text holding a nested piece for each dotted part ("mullum." "example").
@@ -2034,7 +2079,7 @@ describe('Settings → "Use BeanPool on a computer: open <address>": every membe
     });
 
     it('in the pseudo-locale every word of it came through t(), the address as written', async () => {
-        await renderIn('xx');
+        await openAccount('xx');
         expect(lineShown()).toBe(`${pseudoLocalise('Use BeanPool on a computer: open')} mullum.example`);
         expect(copyButton()!.textContent).toBe(pseudoLocalise('Copy'));
         expect(shareButton()!.textContent).toBe(pseudoLocalise('Share'));
@@ -2071,6 +2116,8 @@ describe('Settings → COMMUNITY: "How this community works" for a member, and i
         release();
         await settle();
         expect(communitySection()).toBe(0);
+        expect(shapeRows()).toBe(0);
+        await goTo('admin');
         expect(host.textContent).toContain('COMMUNITY ADMIN');
         expect(shapeRows(), 'one row, not the admin group\'s and the section\'s').toBe(1);
     });
@@ -2092,6 +2139,7 @@ describe('Settings → Community admin: an owner\'s and admin\'s row is "Core se
         node.role = role;
         node.core = { locked: true, at: '2026-11-03T10:00:00.000Z' };
         await renderIn('en');
+        await goTo('admin');
         expect(rowText()).toBe(`📜Core settings${LIST} · Locked since 3 Nov›`);
         expect(host.textContent).not.toContain('How this community works');
     });
@@ -2100,12 +2148,14 @@ describe('Settings → Community admin: an owner\'s and admin\'s row is "Core se
         node.role = 'owner';
         node.core = { locked: false };
         await renderIn('en');
+        await goTo('admin');
         expect(rowText()).toContain(`${LIST} · Not confirmed yet`);
     });
 
     it('an owner of a node that says nothing of the lock: the list alone, never "Not confirmed yet"', async () => {
         node.role = 'owner';
         await renderIn('en');
+        await goTo('admin');
         expect(rowText()).toContain('Core settings');
         expect(rowText()).toContain(LIST);
         expect(rowText()).not.toContain('Not confirmed');
@@ -2116,6 +2166,7 @@ describe('Settings → Community admin: an owner\'s and admin\'s row is "Core se
         node.role = 'moderator';
         node.core = { locked: true, at: '2026-11-03T10:00:00.000Z' };
         await renderIn('en');
+        await goTo('admin');
         expect(rowText()).toContain('How this community works');
         expect(rowText()).not.toContain('Core settings');
         expect(rowText()).not.toContain('Locked');
@@ -2131,6 +2182,7 @@ describe('Settings → Community admin: an owner\'s and admin\'s row is "Core se
         node.role = 'owner';
         node.core = { locked: true, at: '2026-11-03T10:00:00.000Z' };
         await renderIn('xx');
+        await goTo('admin');
         expect(rowText()).toContain(pseudoLocalise('Core settings'));
         expect(rowText()).not.toContain('Who can join');
     });
@@ -2140,6 +2192,7 @@ describe('Settings → Community admin: an owner\'s and admin\'s row is "Core se
         node.core = { locked: true, at: '2026-11-03T10:00:00.000Z' };
         node.me = { beans: true, escrow: true, door: 'members' };
         await renderIn('en');
+        await goTo('admin');
         await click(host.querySelector('[data-testid="settings-how-this-community-works"]'), 'the row');
         const sheet = host.querySelector('[data-testid="community-shape-sheet"]')?.textContent ?? '';
         // Only the row is "Core settings": the sheet also lists everyday settings, so its lock line names what it covers (review of #2809).
@@ -2182,6 +2235,8 @@ describe('Settings → "How this community works": the floor and the rule throug
         node.role = role;
         node.me = WIRE;
         await renderIn('en');
+        expect(host.textContent, "the index's first row").toContain(group);
+        await goTo('admin');
         expect(host.textContent).toContain(group);
         await open();
         expect(shapeSheet()).toContain(`get a credit line of 10 Beans.${RULE}`);
@@ -2192,6 +2247,7 @@ describe('Settings → "How this community works": the floor and the rule throug
         node.me = { ...WIRE, debtLinePct: 30, quietDays: 90 };
         node.knownRule = { known: true, knownFloor: 1000, debtLinePct: 30, quietDays: 90, ruleFrom: '2026-11-01T04:00:00.000Z', debtLineFrom: '2026-11-16T04:00:00.000Z', quietDaysFrom: null };
         await renderIn('en');
+        if (role) await goTo('admin');
         await open();
         expect(shapeSheet()).toContain("more than 30% of their credit line, or are in debit and haven't made a sale for 90 days");
         expect(shapeSheet()).toContain('The line of 30% applies from 16 November.');
@@ -2291,14 +2347,20 @@ describe('Settings at 320 dp with 1.3× text, in the pseudo-locale', () => {
     it('every menu row\'s words fit their column: no word is wider than the column beside a switch or a chevron', async () => {
         node.role = 'owner';
         await renderIn('xx');
-        expect(host.querySelectorAll('span[data-font="15"]').length).toBeGreaterThan(20);
-        expect(tooWide()).toEqual([]);
+        let rows = 0;
+        for (const section of SETTINGS_SECTIONS) {
+            await goTo(section);
+            rows += host.querySelectorAll('span[data-font="15"]').length;
+            expect(tooWide(), section).toEqual([]);
+        }
+        expect(rows).toBeGreaterThan(20);
     });
 
     it.each([['nothing kept', { words: false, there: [] }], ['everything kept', { words: true, there: ['google', 'apple', 'facebook'] }]])(
         'Your way back in and My key code, with %s: their names and lines fit beside the chevron', async (_, says) => {
             Object.assign(kept, says);
             await renderIn('xx');
+            await goTo('account');
             expect(tooWide()).toEqual([]);
             for (const id of ['settings-way-back', 'settings-my-key-code']) {
                 expect(host.querySelectorAll(`[data-testid="${id}"] span[data-font="12"]`).length, id).toBeGreaterThan(0);
@@ -2314,7 +2376,7 @@ describe('Settings at 320 dp with 1.3× text, in the pseudo-locale', () => {
             act(() => root.unmount());
             root = createRoot(host);
             await renderIn('xx');
-            await click(row('Notification Preferences'), 'Notification Preferences');
+            await goTo('app'); await click(row('Notification Preferences'), 'Notification Preferences');
             const newEvents = host.querySelector('[data-testid="settings-notify-new-events"]');
             expect(newEvents, theme).not.toBeNull();
             const spans = Array.from(newEvents!.querySelectorAll('span[data-font="15"], span[data-font="12"]'));
@@ -2332,13 +2394,16 @@ describe('Settings at 320 dp with 1.3× text, in the pseudo-locale', () => {
     it('section headers carry their own capitals: none is upper-cased by the phone', async () => {
         node.role = 'moderator';
         await renderIn('xx');
-        const headers = Array.from(host.querySelectorAll('span[data-font="11"]'));
-        expect(headers.length).toBeGreaterThan(4);
+        const words = () => Array.from(host.querySelectorAll('[data-testid="settings-index"] span, [data-testid="settings-index-admin"] span, [role="heading"], span[data-font="11"]'));
+        const headers = words();
+        for (const section of SETTINGS_SECTIONS) { await goTo(section); headers.push(...words()); }
+        expect(headers.length).toBeGreaterThan(20);
         for (const h of headers) expect(h.getAttribute('data-transform'), h.textContent ?? '').toBeNull();
     });
 
     it('Appearance\'s four choices: a full-width row each, 48 dp tall, its name and line wrapping whole in the row, none cut short or shrunk', async () => {
         await renderIn('xx');
+        await goTo('app');
         const radios = Array.from(host.querySelectorAll('[role="radio"]'));
         expect(radios).toHaveLength(4);
         expect(radios.map((r) => r.getAttribute('aria-label'))).toEqual(
@@ -2367,6 +2432,7 @@ describe('Settings at 320 dp with 1.3× text, in the pseudo-locale', () => {
 
     it('Appearance: the chosen row is the one the phone holds, and a tap on another chooses it at once', async () => {
         await renderIn('en');
+        await goTo('app');
         const checked = () => Array.from(host.querySelectorAll('[role="radio"]')).filter((r) => r.getAttribute('aria-checked') === 'true').map((r) => r.getAttribute('aria-label'));
         // The test's ThemeContext holds Light (its mock, above).
         expect(checked()).toEqual(['Light']);
@@ -2385,17 +2451,19 @@ describe('Settings follows a language picked on it', () => {
         });
         await settle();
         const languageRow = () => host.querySelector('[data-testid="settings-language"]');
-        const before = languageRow()?.textContent ?? '';
         expect(host.textContent).toContain('Link a device');
+        await goTo('app');
+        const before = languageRow()?.textContent ?? '';
         await click(languageRow(), 'Settings → Language');
         await click(host.querySelector('[data-testid="language-fr"]'), 'Français');
         await settle();
         expect(typeof fr['Link a device']).toBe('string');
         expect(host.textContent).toContain(fr['Link a device'] as string);
         expect(host.textContent).not.toContain('Link a device');
+        expect(host.querySelector('[data-testid="settings-identity"]')!.textContent, "the member's own name, as it is").toContain('Ana');
+        await goTo('app');
         expect(languageRow()?.textContent).not.toBe(before);
         expect(languageRow()?.textContent).toContain('Français');
-        expect(host.textContent).toContain('Grows beans by the river');
     });
 });
 
@@ -2406,7 +2474,7 @@ describe('Saved communities: Forget goes by the community, not by how its addres
     /** Saved communities open, and Forget tapped on the first row that has one: the row spelled as the phone is set draws none. */
     async function forgetFirstRow(): Promise<void> {
         await renderIn('en');
-        await click(row('Saved communities', 'en'), 'Saved communities');
+        await goTo('system'); await click(row('Saved communities', 'en'), 'Saved communities');
         await settle();
         await click(forgetButtons()[0], 'Forget');
     }
@@ -2478,7 +2546,7 @@ describe('Saved communities: Forget goes by the community, not by how its addres
 describe('Saved communities: the global community, guest view first (Marty, 21 Oct 2026)', () => {
     it('on another community: Look around opens the global community as a guest, never the door (fails on origin/main: the door)', async () => {
         await renderIn('en');
-        await click(row('Saved communities', 'en'), 'Saved communities');
+        await goTo('system'); await click(row('Saved communities', 'en'), 'Saved communities');
         await settle();
         expect(row('🌍 Join the global community', 'en')).toBeNull();
         await click(host.querySelector('[data-testid="settings-global-visit"]'), 'Look around the global community');
@@ -2489,7 +2557,7 @@ describe('Saved communities: the global community, guest view first (Marty, 21 O
     it('on the global community already, as a guest: the door itself, as before (the next step is joining)', async () => {
         store.map.set('beanpool_anchor_url', 'https://global.beanpool.org');
         await renderIn('en');
-        await click(row('Saved communities', 'en'), 'Saved communities');
+        await goTo('system'); await click(row('Saved communities', 'en'), 'Saved communities');
         await settle();
         expect(host.querySelector('[data-testid="settings-global-visit"]')).toBeNull();
         await click(row('🌍 Join the global community', 'en'), 'Join the global community');
@@ -2500,7 +2568,7 @@ describe('Saved communities: the global community, guest view first (Marty, 21 O
     it('while visiting: has an accessible name, busy and disabled in accessibilityState', async () => {
         visits.visiting = true;
         await renderIn('en');
-        await click(row('Saved communities', 'en'), 'Saved communities');
+        await goTo('system'); await click(row('Saved communities', 'en'), 'Saved communities');
         await settle();
         const button = host.querySelector('[data-testid="settings-global-visit"]');
         expect(button).not.toBeNull();
@@ -2537,7 +2605,7 @@ describe('Add a community by address: a server with no owner yet is claimed, not
     /** Types the address and presses Add & Connect; what the watched keys held just before the press. */
     async function addAndConnect(lang: UiLang): Promise<Array<string | null>> {
         await renderIn(lang);
-        await click(row('Saved communities', lang), 'Saved communities');
+        await goTo('system'); await click(row('Saved communities', lang), 'Saved communities');
         await settle();
         await type(host.querySelector('[data-testid="settings-add-address"]'), TYPED);
         vi.mocked(AsyncStorage.setItem).mockClear();
@@ -2603,7 +2671,7 @@ describe('Add a community by address: a server with no owner yet is claimed, not
 
     it('an empty address: the alert says what to type', async () => {
         await renderIn('en');
-        await click(row('Saved communities', 'en'), 'Saved communities');
+        await goTo('system'); await click(row('Saved communities', 'en'), 'Saved communities');
         await settle();
         // The field starts with the address in use; emptied, Add & Connect says what to type.
         await type(host.querySelector('[data-testid="settings-add-address"]'), '');
@@ -2640,7 +2708,7 @@ describe('Add a community by address: a server with no owner yet is claimed, not
 describe('A value the phone did not read is never saved back (bug + UX sweep B1: S1, S2, S3 on the phone; core no-blind-save.ts)', () => {
     const openPreferences = async () => {
         await renderIn('en');
-        await click(row('Notification Preferences', 'en'), 'Notification Preferences');
+        await goTo('app'); await click(row('Notification Preferences', 'en'), 'Notification Preferences');
     };
     const chat = () => byLabel('Direct messages notifications') as HTMLElement | null;
 
@@ -2685,6 +2753,7 @@ describe('A value the phone did not read is never saved back (bug + UX sweep B1:
 
     it('"Show me as a connection in common": a save that fails goes back, and says "Not saved"', async () => {
         await renderIn('en');
+        await goTo('legal');
         expect(connection()?.getAttribute('aria-checked')).toBe('true');
         node.prefsSaveFails = true;
         await click(connection(), 'Show me as a connection in common');
@@ -2694,6 +2763,7 @@ describe('A value the phone did not read is never saved back (bug + UX sweep B1:
 
     it('"Show me as a connection in common": two taps whose saves both fail end on, as the community holds', async () => {
         await renderIn('en');
+        await goTo('legal');
         const held: Array<() => void> = [];
         node.prefsSaveHeld = held;
         await click(connection(), 'Show me as a connection in common');
@@ -2855,14 +2925,14 @@ describe("Edit Profile's name: the node's length, and whether it is free as the 
 });
 
 describe("the profile card's Edit button at 320 dp × 1.3 (walk of 1.4.11)", () => {
-    // German "✏️ Bearbeiten" and Hindi "✏️ संपादित करें" reach across the middle of the card: drawn absolutely in the top
-    // corner it covered the avatar. In the card's own flow it takes its own row above the picture and can't overlap it.
-    it.each(['de', 'hi'] as const)('%s: takes its own place in the card, above the picture, never floating over it', async (lang) => {
+    // German "✏️ Bearbeiten" and Hindi "✏️ संपादित करें" are long: drawn absolutely in the card's corner it covered the avatar. In the
+    // header row's own flow it takes its place after the picture and the name, and can't overlap them.
+    it.each(['de', 'hi'] as const)('%s: takes its own place in the row, after the picture, never floating over it', async (lang) => {
         await renderIn(lang);
         const edit = Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes('✏️'));
         expect(edit, 'the Edit button').toBeTruthy();
         expect(edit!.getAttribute('data-position')).toBeNull();
         const picture = byLabel(t('Edit profile'))!;
-        expect(edit!.compareDocumentPosition(picture) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(picture.compareDocumentPosition(edit!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 });

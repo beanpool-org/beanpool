@@ -41,6 +41,7 @@ import {
     appLockOnForRoleWords, computerSigninLabelWords, coreSettingsLabelWords, coreSettingsSubtitleWords, howThisCommunityWorksLabelWords, howThisCommunityWorksSubtitleWords, manageLabelWords, manageSubtitleWords, settingsLineWords, signOutEverywhereWarningWords,
 } from './settings/settings-lines';
 import { CommunityShapeSheet } from './CommunityShapeSheet';
+import { SettingsIndexRow } from './settings/SettingsIndex';
 
 /** The Settings screen's own menu styles, so the entry looks like every other row. */
 interface MenuStyles {
@@ -48,7 +49,7 @@ interface MenuStyles {
     menuIconWrap: any; menuIcon: any; menuText: any; menuSub: any; menuChevron: any;
 }
 
-export function NodeAdminEntry({ styles, fallbackCommunityName, onAppLockTurnedOn, onRoleChange, activeFeatures }: {
+export function NodeAdminEntry({ styles, fallbackCommunityName, onAppLockTurnedOn, onRoleChange, activeFeatures, asRow, onLeave }: {
     styles: MenuStyles;
     fallbackCommunityName?: string | null;
     /** Settings' App Lock switch, told when this turned App Lock on for a role holder. */
@@ -56,6 +57,10 @@ export function NodeAdminEntry({ styles, fallbackCommunityName, onAppLockTurnedO
     /** Told when the role is determined or changed, so Settings knows whether to draw the Community section for non-role holders. */
     onRoleChange?: (role: ManageRole | null) => void;
     activeFeatures?: NodeFeatures | null;
+    /** Settings' index draws the group as one row, the first, which opens it. */
+    asRow?: () => void;
+    /** Told as a row opens another screen, so Back from there comes back to this group. */
+    onLeave?: () => void;
 }) {
     const { identity } = useIdentity();
     const { colors } = useTheme();
@@ -165,9 +170,17 @@ export function NodeAdminEntry({ styles, fallbackCommunityName, onAppLockTurnedO
     // Public Address is the owners' (the node's Settings), so the nudge is theirs. The addresses are the profile's copy.
     const numberOnly = role === 'owner' ? numberOnlyAddress(anchor, profile?.addresses) : null;
 
+    const heading = role === 'moderator' ? t('COMMUNITY MODERATION') : t('COMMUNITY ADMIN');
+
+    if (asRow) return (
+        <View style={[styles.menuGroup, { marginBottom: 8 }]}>
+            <SettingsIndexRow colors={colors} icon="🛡️" title={heading} inside={[label, shapeLabel, computerLabel]} last onPress={asRow} testID="settings-index-admin" />
+        </View>
+    );
+
     return (
         <>
-            <Text style={styles.sectionHeader}>{role === 'moderator' ? t('COMMUNITY MODERATION') : t('COMMUNITY ADMIN')}</Text>
+            <Text style={styles.sectionHeader} accessibilityRole="header">{heading}</Text>
             <View style={styles.menuGroup}>
                 <Pressable
                     style={[styles.menuBtn, { minHeight: 48 }]}
@@ -210,7 +223,7 @@ export function NodeAdminEntry({ styles, fallbackCommunityName, onAppLockTurnedO
                 {offersNamesList(role, profile?.profile) ? (
                     <Pressable
                         style={[styles.menuBtn, { minHeight: 48 }]}
-                        onPress={() => router.push({ pathname: '/names-list', params: { community: name } })}
+                        onPress={() => { onLeave?.(); router.push({ pathname: '/names-list', params: { community: name } }); }}
                         disabled={busy}
                         accessibilityRole="button"
                         accessibilityLabel={t('Names list')}
@@ -260,7 +273,7 @@ export function NodeAdminEntry({ styles, fallbackCommunityName, onAppLockTurnedO
                 </Pressable>
                 <Pressable
                     style={[styles.menuBtn, styles.menuBtnLast, { minHeight: 48 }]}
-                    onPress={() => router.push({ pathname: '/settings-signin', params: { community: name } })}
+                    onPress={() => { onLeave?.(); router.push({ pathname: '/settings-signin', params: { community: name } }); }}
                     disabled={busy}
                     accessibilityRole="button"
                     accessibilityLabel={computerLabel}

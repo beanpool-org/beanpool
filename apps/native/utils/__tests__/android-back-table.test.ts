@@ -29,7 +29,7 @@ import { act, createElement as h } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { TabRouter } from '@react-navigation/routers';
 import { tabRouterOverride } from 'expo-router/build/layouts/TabRouter';
-import { chatMessagesBack, chatRequestsShown, settingsBack, signOutStepOn, type ChatPlace, type SettingsMode, type SettingsPlace, type SignOutStep } from '../in-screen-back';
+import { SETTINGS_SECTIONS, chatMessagesBack, chatRequestsShown, settingsBack, settingsPart, signOutStepOn, type ChatPlace, type SettingsMode, type SettingsPlace, type SignOutStep } from '../in-screen-back';
 import { useInScreenBack } from '../use-in-screen-back';
 
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
@@ -154,8 +154,9 @@ describe("Android's Back between the tabs (A1)", () => {
 
 const SETTINGS = read('app/(tabs)/settings.tsx');
 const CHATS = read('app/(tabs)/chats.tsx');
-/** Every page settings.tsx draws (`mode === '…'`), the list included. */
-const SETTINGS_MODES = [...new Set([...SETTINGS.matchAll(/\bmode === '([a-zA-Z]+)'/g)].map((m) => m[1]))].sort();
+/** Every page settings.tsx draws (`mode === '…'`), and the lists, which it draws by `settingsPart` (`at === '…'`). */
+const SETTINGS_MODES = [...new Set(['menu', ...[...SETTINGS.matchAll(/\bmode === '([a-zA-Z]+)'/g)].map((m) => m[1])])].sort();
+const SETTINGS_LISTS = [...new Set([...SETTINGS.matchAll(/^ {12}\{\(?at === '([a-zA-Z]+)'(?: \|\| at === '([a-zA-Z]+)'\))? && \($/gm)].flatMap((m) => [m[1], m[2] ?? m[1]]))].sort();
 const ALL_MODES: SettingsMode[] = ['menu', 'profile', 'advanced', 'signOut', 'delete', 'notifications', 'diagnostics', 'protection', 'addWords', 'keyCode', 'chatMemory', 'copyProfile'];
 /** Pages opened from the list itself, so Back is the list; the add-words form is opened from "Your way back in" ('protection'). */
 const FROM_THE_LIST = ALL_MODES.filter((m) => m !== 'menu' && m !== 'signOut' && m !== 'addWords');
@@ -172,7 +173,7 @@ function settingsBacks(place: SettingsPlace): string[] {
     let at: SettingsPlace | null = place;
     for (let i = 0; i < 5 && at; i++) {
         at = settingsBack(at);
-        out.push(at ? (at.mode === 'signOut' ? `signOut:${at.signOutStep}` : at.mode) : 'navigator');
+        out.push(at ? (at.mode === 'signOut' ? `signOut:${at.signOutStep}` : at.section && at.mode === 'menu' ? at.section : at.mode) : 'navigator');
     }
     return out;
 }
@@ -183,6 +184,24 @@ describe("Android's Back on a page inside a screen (A2)", () => {
         // The screen's state is that type, so a new page is a type error until it is in the rule.
         expect(SETTINGS).toMatch(/useState<SettingsMode>\('menu'\)/);
         expect(SETTINGS).toMatch(/useState<SignOutStep>\('closed'\)/);
+        expect(SETTINGS_LISTS).toEqual(['index', ...SETTINGS_SECTIONS].sort());
+        expect(SETTINGS).toMatch(/useState<SettingsSection \| null>\(null\)/);
+    });
+
+    // One step at a time, the way the member came (SM10): a page, its section, the index, then the tabs.
+    it.each(SETTINGS_SECTIONS.flatMap((section) => ALL_MODES.map((mode) => ({ section, mode }))))('Settings → $section → $mode: Back is the section, the index, then the tabs', ({ section, mode }) => {
+        const backs = settingsBacks({ mode, signOutStep: signOutStepOn(mode, mode === 'delete' ? 'delete' : 'sheet'), section });
+        expect(backs.slice(mode === 'menu' ? -2 : -3)).toEqual(mode === 'menu' ? ['menu', 'navigator'] : [section, 'menu', 'navigator']);
+        // What is drawn on the way is each time another part, so each opens at its own place (utils/subpage-at-top).
+        const parts: string[] = [];
+        for (let at: SettingsPlace | null = { mode, signOutStep: 'closed', section }; at; at = settingsBack(at)) parts.push(settingsPart(at.mode, at.section ?? null));
+        expect(new Set(parts).size).toBe(parts.length);
+        expect(parts.at(-1)).toBe('index');
+    });
+
+    it("the ← Back over every page and section goes where Android's does, and is not over the index", () => {
+        expect(SETTINGS).toMatch(/\{backStep && \(\s*<Pressable style=\{styles\.backTop\} onPress=\{goBack\}[^>]*testID="settings-back">[\s\S]{0,120}← Back/);
+        expect(settingsBack({ mode: 'menu', signOutStep: 'closed', section: null })).toBeNull();
     });
 
     it.each(FROM_THE_LIST)('Settings → %s → Back is the list, then the tabs', (mode) => {
@@ -237,8 +256,7 @@ describe("Android's Back on a page inside a screen (A2)", () => {
         expect(settingsBack({ mode: 'menu', signOutStep: 'closed' })).toBeNull();
     });
 
-    // The profile card is above every page, so any page can be reached with the sheet still up (deciding review of #3499): every
-    // page × every step. The sheet lasts only where it is drawn, on the page it opens and on that page's form; from any other, the list.
+    // Whatever page is reached with the sheet still up (deciding review of #3499): every page × every step. The sheet lasts only where it is drawn, on the page it opens and on that page's form; from any other, the list.
     it.each(ALL_MODES.flatMap((mode) => (['closed', 'sheet', 'question', 'delete'] as SignOutStep[]).map((step) => ({ mode, step }))))(
         'the way out at $step, then the page $mode: it is kept only where it leads',
         ({ mode, step }) => {
@@ -294,7 +312,7 @@ describe("Android's Back on a page inside a screen (A2)", () => {
     );
 
     it('both screens hand their rule to Android while they are in front', () => {
-        expect(SETTINGS).toMatch(/settingsBack\(\{ mode, signOutStep \}\)/);
+        expect(SETTINGS).toMatch(/settingsBack\(\{ mode, signOutStep, section \}\)/);
         expect(SETTINGS).toMatch(/useInScreenBack\(backStep \? /);
         // Chat hands Android its rule for the place it is in, and draws Message requests on the same test. On the real
         // screen: utils/__tests__/chat-frame-render.test.ts ("Android's Back in Chat").

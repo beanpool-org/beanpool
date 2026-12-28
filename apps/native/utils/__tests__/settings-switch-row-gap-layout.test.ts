@@ -7,7 +7,7 @@
  * normal phone's, in English, in German and Russian (their machine drafts) and in the pseudo-locale (every sentence
  * padded ~35 %).
  *
- * What it proves: for EVERY switch row on the Settings menu and on Settings → Notifications (a `toggle`: 50 x 28), the
+ * What it proves: for EVERY switch row in Settings' sections (App settings, Legal & privacy) and on Settings → Notifications (a `toggle`: 50 x 28), the
  * text column before it ends at least Spacing.sm (8) short of the switch, the switch keeps its 50 dp, and no line of the
  * column is cut to a number of lines (the words wrap). What it does not prove: pixels of words. Yoga here measures a Text by
  * a character-count rule (yoga-dom-layout.ts), so a text-heavy height is an estimate; the gap is a box, which Yoga gives
@@ -227,7 +227,7 @@ import SettingsScreen from '../../app/(tabs)/settings';
 const NODE = 'https://mullum.example';
 /** styles.toggle in settings.tsx: the switch every row ends in. */
 const TOGGLE = { width: 50, height: 28 };
-/** The Settings menu's switches (Background pattern, App Lock, Location, Holiday Mode, Show me as a connection) and the Notifications screen's (Direct Messages, Forum, Marketplace, asked, Held in Trust, Requests to join). */
+/** The sections' switches (App settings: Background pattern, App Lock, Location, Holiday Mode; Legal & privacy: Show me as a connection) and the Notifications screen's (Direct Messages, Forum, Marketplace, asked, Held in Trust, Requests to join). */
 const MENU_SWITCHES = 5;
 const NOTIFICATION_SWITCHES = 6;
 
@@ -270,8 +270,16 @@ const switches = () => Array.from(host.querySelectorAll('button')).filter((b) =>
 });
 /** The text column of a switch's row: what is drawn just before it. */
 const columnOf = (toggle: Element) => toggle.previousElementSibling!;
-/** Settings → Notification Preferences: the menu row with the bell (found by its icon, which every language shares). */
+/** From the index, or from a section by its Back. */
+const openSection = async (section: 'app' | 'legal') => {
+    for (const id of ['settings-back', `settings-index-${section}`]) {
+        await act(async () => { host.querySelector<HTMLElement>(`[data-testid="${id}"]`)?.click(); });
+        await settle(4);
+    }
+};
+/** App settings → Notification Preferences: the row with the bell (found by its icon, which every language shares). */
 const openNotifications = async () => {
+    await openSection('app');
     const row = Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes('🔔'));
     expect(row, 'the Notification Preferences row').toBeTruthy();
     await act(async () => { (row as HTMLElement).click(); });
@@ -303,10 +311,13 @@ const LANGUAGES: UiLang[] = ['en', 'de', 'ru', 'xx'];
 
 describe.each(LANGUAGES)('Settings in %s: the words beside a switch leave a gap before it', (lang) => {
     describe.each(PHONES)('$name', ({ width, fontScale }) => {
-        it(`the Settings menu: all ${MENU_SWITCHES} switch rows`, async () => {
+        it(`the sections: all ${MENU_SWITCHES} switch rows`, async () => {
             await renderIn(lang, width);
+            await openSection('app');
             const rows = measure(width, fontScale);
-            expect(rows.length, 'switch rows drawn on the menu').toBe(MENU_SWITCHES);
+            await openSection('legal');
+            rows.push(...measure(width, fontScale));
+            expect(rows.length, 'switch rows drawn in the sections').toBe(MENU_SWITCHES);
             for (const r of rows) {
                 expect(r.gap, `${r.name}: room between its words and its switch`).toBeGreaterThanOrEqual(Spacing.sm);
                 expect(r.switchWidth, `${r.name}: the switch keeps its width`).toBe(TOGGLE.width);

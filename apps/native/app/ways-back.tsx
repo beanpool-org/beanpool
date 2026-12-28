@@ -37,6 +37,7 @@ import {
 } from '../utils/ways-back';
 import { sayWordsKept } from '../utils/words-kept';
 import { accountSaidKept, readSaidKept } from '../utils/way-back-answer';
+import { openTab } from '../utils/open-tab';
 
 export { ErrorBoundary };
 
@@ -121,7 +122,7 @@ export default function WaysBackScreen() {
         return () => { turn.current++; };
     }, [load]));
 
-    const showWords = () => router.push({ pathname: '/(tabs)/settings', params: { section: 'protection' } });
+    const showWords = () => openTab({ pathname: '/(tabs)/settings', params: { section: 'protection' } });
 
     const after = async (lines: string[]) => {
         setResult(lines);

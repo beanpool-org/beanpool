@@ -47,6 +47,7 @@ import { TOOL_SCREEN_PARAM, toolHref, toolParams, toolScreenOf } from '../../too
 import { shopToggleState, type ShopToggleState } from '../../components/shop/ShopToggle';
 import { SHOP_TOGGLE_READ_MS, readMyShop } from '../../utils/shop';
 import { oneAskAtATime } from '../../utils/one-ask';
+import { openTab } from '../../utils/open-tab';
 
 /** What every open screen of one tool, for one owner, shares. */
 interface SharedState { doc: unknown; stored: boolean; settings: ToolSettings; copyNote: ToolCopyNote }
@@ -389,7 +390,7 @@ function ToolHostScreen({ manifest, screenName, Screen, params }: {
                         onHomeAnswer={(add) => {
                             void saveSettings({ ...settingsRef.current, homeOffered: true });
                             // Home adds it, through its own Add (the same as its picker's), and says so.
-                            if (add) router.navigate({ pathname: '/(tabs)', params: { addTool: manifest.id } });
+                            if (add) openTab({ pathname: '/(tabs)', params: { addTool: manifest.id } });
                         }}
                     />
                 ) : null}

@@ -154,6 +154,7 @@ import { forgetKnock, readKnockStatus, rememberedKnocks, type KnockStatusResult,
 import { useKnockStatusWatch } from '../utils/use-knock-status-watch';
 import { forgetKnockKey, knockKeyIsNew } from '../utils/knock-key';
 import { phoneIsWaiting, readWaitingFacts, takeKnockYes, waitingLines, type KnockYes, type WaitingLine } from '../utils/waiting-to-join';
+import { startTabs } from '../utils/open-tab';
 
 // Some devices (custom ROMs, emulators) have no https handler — swallow the
 // rejection rather than crash with an unhandled promise warning.
@@ -2167,7 +2168,7 @@ export default function WelcomeScreen() {
         // Opened from the look: back to it, still a visitor. The door was the only screen (utils/look-around.ts LOOK_DOOR).
         if (doorFromLook && !accountOnPhone) {
             setDoorFromLook(false);
-            router.replace(LOOK_LANDING);
+            startTabs(LOOK_LANDING);
             return;
         }
         goBack();
@@ -2199,7 +2200,7 @@ export default function WelcomeScreen() {
             if (answer?.kind === 'guest') {
                 // The sync reads the visitors' view unsigned; the root guard lets a visitor stay on the look's screens.
                 import('../services/pillar-sync').then(({ requestSync }) => requestSync()).catch(() => {});
-                router.replace(LOOK_LANDING);
+                startTabs(LOOK_LANDING);
                 return;
             }
             openGlobalDoor();

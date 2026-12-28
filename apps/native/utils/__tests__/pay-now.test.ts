@@ -269,7 +269,7 @@ describe('the item page and the request (pins)', () => {
 
     it('held, not released: the node\'s words, and a way to Your deals, where Release is', () => {
         expect(page).toContain("Alert.alert(t('Your deals'), answer.held ?? t(PAY_NOW_WORDS.held), [");
-        expect(page).toContain("{ text: t('Your deals'), onPress: () => router.replace({ pathname: '/(tabs)/market', params: { tab: 'deals', dealsTab: 'pending' } }) },");
+        expect(page).toContain("{ text: t('Your deals'), onPress: () => openTab({ pathname: '/(tabs)/market', params: { tab: 'deals', dealsTab: 'pending' } }) },");
     });
 
     it('db.ts sends the body unchanged to the Pay now door (red if a key field is added or the path changes)', () => {

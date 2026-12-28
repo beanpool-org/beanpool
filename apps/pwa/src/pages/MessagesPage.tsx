@@ -78,11 +78,14 @@ import { ReportModal } from '../components/ReportModal';
 import { reportDmLine, reportRequestAndBlock } from '../lib/dm-line-report';
 import { ChatConfirmDialog } from '../components/ChatConfirmDialog';
 import { ChatDealStrip } from '../components/ChatDealStrip';
-import { ChatMenuModal } from '../components/ChatMenuModal';
-import { DmChatMenu } from '../components/DmChatMenu';
+import { ChatHeader } from '../components/ChatHeader';
+import { ChatMenu, muteItem } from '../components/ChatMenu';
+import { DmKeyCodeView } from '../components/DmKeyCodeView';
+import { InvitePeopleSheet } from '../components/InvitePeopleSheet';
+import { alreadyInGroup, type GroupMembershipSplit } from '../lib/group-invite';
 import { ContactsPage } from './ContactsPage';
 import { clearContactsRestored, openContacts, useContacts } from '../lib/contacts-store';
-import { isMuted, groupHeaderDetail, chatMuteFromAnswer } from '../lib/chat-mute';
+import { isMuted, groupHeaderDetail, chatMuteFromAnswer, type MuteDuration } from '../lib/chat-mute';
 import { EventChat } from '../components/EventChat';
 import { notifyConversationRead } from '../lib/conversation-read';
 import { FoldedChatText } from '../components/FoldedChatText';
@@ -427,6 +430,12 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     const [groupChat, setGroupChat] = useState<GroupChatView | null>(null);
     // In-thread search (design §10): over the loaded thread only, in this browser.
     const [chatSearch, setChatSearch] = useState<string | null>(null);
+    // Opened from the ⋮ menu, which gives the keys back to the ⋮ as it closes: the box takes them after that, not as it is drawn.
+    // Asked for again while it is open, it keeps its words and takes the keys again: each ask counts. Closed, the ⋮ has them.
+    const chatSearchRef = useRef<HTMLInputElement>(null);
+    const chatDotsRef = useRef<HTMLButtonElement>(null);
+    const [searchAsks, setSearchAsks] = useState(0);
+    useEffect(() => { if (searchAsks) chatSearchRef.current?.focus(); }, [searchAsks]);
     // Full-screen photo viewer (parity gap 4): the photo tapped in the thread.
     const [viewerUri, setViewerUri] = useState<string | null>(null);
     useEffect(() => { setViewerUri(null); }, [activeConv?.id]);
@@ -558,8 +567,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     const [reportingRequest, setReportingRequest] = useState<(Conversation & { request: NonNullable<Conversation['request']> }) | null>(null);
     const requestReported = useRef<typeof reportingRequest>(null);
     const [chatMute, setChatMute] = useState<YourChatMute | null>(null);
-    const [chatMenuOpen, setChatMenuOpen] = useState(false);
-    const [muteDialogOpen, setMuteDialogOpen] = useState(false);
+    // The group whose Invite people is open, with who is in it, invited or asking already.
+    const [inviting, setInviting] = useState<{ id: string; name: string; who: GroupMembershipSplit } | null>(null);
     const [confirmDeleteMsg, setConfirmDeleteMsg] = useState<ApiMessage | null>(null);
     const [confirmRemoveMsg, setConfirmRemoveMsg] = useState<ApiMessage | null>(null);
     const [cancellingRequest, setCancellingRequest] = useState(false);
@@ -592,12 +601,21 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         else alert(err?.message || fallback);
     }
 
-    async function handleSetMute(duration: '8h' | '1w' | 'always' | 'off') {
+    /** Invite people, from a group chat's ⋮: its roster read first, so nobody already in it or asking is offered. */
+    async function openInvite(conv: Conversation) {
+        try {
+            const who = alreadyInGroup(await getGroupMembers(groupIdKey(conv.id)));
+            if (activeConvIdRef.current === conv.id) setInviting({ id: groupIdKey(conv.id), name: getConversationTitle(conv), who });
+        } catch {
+            if (activeConvIdRef.current === conv.id) alert(t('Could not reach the node.'));
+        }
+    }
+
+    /** Mute for a time, or unmute, the open chat: a person's, a group's or an event's, by the one route the phone uses. */
+    async function handleSetMute(duration: MuteDuration) {
         if (!activeConv) return;
         const targetId = activeConv.id;
         const convId = activeConv.type === 'group_thread' ? groupIdKey(activeConv.id) : activeConv.id;
-        setChatMenuOpen(false);
-        setMuteDialogOpen(false);
         try {
             const res = await muteChatApi(convId, duration);
             if (res?.success) {
@@ -887,8 +905,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         activeConvIdRef.current = activeConv?.id ?? null;
         openingRef.current += 1;
         setChatMute(null);
-        setChatMenuOpen(false);
-        setMuteDialogOpen(false);
+        setInviting(null);
         setConfirmDeleteMsg(null);
         setConfirmRemoveMsg(null);
         // After the box's draft was kept (a layout effect), so an edit under way is never kept as a draft.
@@ -1103,11 +1120,11 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     }, [chatOnScreen]);
     // Back, the browser's and the phone's own, closes it as its arrow does; a photo or a sheet over it goes first.
     useChatBack(chatOnScreen, backToList);
-    const overChat = !!viewerUri || !!memberSheet || !!reportingLine || !!reportingRequest || chatMenuOpen || muteDialogOpen
+    const overChat = !!viewerUri || !!memberSheet || !!reportingLine || !!reportingRequest || !!inviting
         || !!confirmDeleteMsg || !!confirmRemoveMsg || !!activeEmojiPickerId;
     useOverChat(chatOnScreen && overChat, () => {
-        setViewerUri(null); setMemberSheet(null); setReportingLine(null); if (reportingRequest) closeRequestReport(); setChatMenuOpen(false);
-        setMuteDialogOpen(false); setConfirmDeleteMsg(null); setConfirmRemoveMsg(null); setActiveEmojiPickerId(null);
+        setViewerUri(null); setMemberSheet(null); setReportingLine(null); if (reportingRequest) closeRequestReport(); setInviting(null);
+        setConfirmDeleteMsg(null); setConfirmRemoveMsg(null); setActiveEmojiPickerId(null);
     });
 
     const groupsUnread = groupsUnreadCount(listedChats(conversations, identity.publicKey));
@@ -2577,6 +2594,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                 postId={activeConv.id}
                 identity={identity}
                 onOpenEvent={() => onNavigate?.('marketplace', activeConv.id)}
+                // Only once the list has said whether it is muted: a chat nobody has written in yet isn't listed.
+                mute={activeConv.mute === undefined ? undefined : { muted: isMutedNow(activeConv.mute), onPick: handleSetMute }}
                 onSent={() => movedByMyLine(activeConv.id)}
                 onBack={() => {
                     setActiveConv(null);
@@ -2593,20 +2612,6 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
             : '';
         // Blocked when any other key the DM lists is (as its list above, and the phone's thread).
         const isPeerBlocked = activeConv.type === 'dm' && (activeConv.participants || []).some(p => p !== identity.publicKey && isUserBlocked(p));
-        // A DM's ⋮ (DESIGN-dm-key-signal-model §5, S3): its one item, Key code, reads the listed key's digits, so it is there
-        // in every DM, the one whose other side is unknown too (it says there is no code yet).
-        const dmMenuButton = activeConv.type === 'dm' ? (
-            <button
-                type="button"
-                data-testid="dm-chat-menu-toggle"
-                onClick={() => setChatMenuOpen(true)}
-                aria-label={t('Chat menu')}
-                aria-haspopup="dialog"
-                style={{ background: 'none', border: 'none', color: 'var(--text-primary)', cursor: 'pointer', fontSize: '1.25rem', minWidth: '44px', minHeight: '44px', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
-            >
-                ⋮
-            </button>
-        ) : null;
         const inRequest = requestMode !== 'none';
         // Who this member is in this chat, for core's rule on what a line offers (the phone's screens say the same three things).
         const viewer: ChatViewer = {
@@ -2644,6 +2649,59 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
             .map((m) => ({ id: m.id, at: m.timestamp as string | number }));
         const goingLines = chatSearch?.trim() ? [] : pendingHere;
         const dayStarts = chatDayStarts([...drawnLines, ...goingLines.map((l) => ({ id: l.id, at: Date.now() }))]);
+
+        /** The chat's one row (components/ChatHeader.tsx), and its ⋮: the rows and their order are the design's table (§5.2). */
+        const chatHeader = () => {
+            const conv = activeConv;
+            const title = getConversationTitle(conv);
+            // The chat's unsent words wait in its box (useKeptDraft above); an edit and a reply under way are let go.
+            const onBack = () => { setActiveConv(null); void loadConversations(); };
+            const person = (kind: MemberSheetKind) => () => setMemberSheet({ kind, pubkey: peerPubkey, name: title });
+            if (conv.type === 'dm') {
+                const listedPeer = dmListedPeer(conv, identity.publicKey);
+                const openProfile = peerPubkey && onOpenProfile ? () => onOpenProfile(peerPubkey) : null;
+                return (
+                    <ChatHeader
+                        onBack={onBack}
+                        face={renderAvatar(conv.peerAvatar, chatFaceKey(conv), 32)}
+                        title={title}
+                        line={listedPeer ? t('🔒 End-to-end encrypted') : null}
+                        // The person's public profile, or an enterprise's page (the phone's public-profile route). The visible name
+                        // first, so speech input matches it (review of #1979, X2).
+                        owner={openProfile && { onOpen: openProfile, testId: requestMode === 'to-me' ? 'request-header-profile' : 'dm-header-profile', label: t("{name}, see {name}'s profile", { name: title }) }}
+                        menu={<ChatMenu key={conv.id} testId="dm-chat-menu-toggle" items={[
+                            openProfile && { testId: 'chat-menu-profile', label: t('View profile'), onPress: openProfile },
+                            muteItem(isMutedNow(conv.mute), handleSetMute),
+                            // In every DM, the one whose other side is unknown too: it says there is no code yet.
+                            { testId: 'dm-chat-menu-key-code', label: t('Key code'), view: { title: t('Key code'), body: () => <DmKeyCodeView peerName={peerNameFor(conv)} peerKey={listedPeer} /> } },
+                            peerPubkey && { testId: 'chat-menu-report', label: t('Report', undefined, 'button: report a member'), onPress: person('report') },
+                            peerPubkey && {
+                                testId: 'chat-menu-block', danger: true, onPress: person(isPeerBlocked ? 'unblock' : 'block'),
+                                label: isPeerBlocked ? t('Unblock') : t('Block', undefined, 'button: block a member'),
+                            },
+                        ]} />}
+                    />
+                );
+            }
+            // A group's chat opens its group info, an enterprise's thread its enterprise page (its id is the enterprise's key).
+            const group = conv.type === 'group_thread';
+            const openOwner = onNavigate && (() => (group ? onNavigate('group', groupIdKey(conv.id)) : onNavigate('enterprise', conv.id)));
+            return (
+                <ChatHeader
+                    onBack={onBack}
+                    face={group ? renderAvatar(groupChatPicture(conv), conv.id, 32) : renderAvatar(conv.peerAvatar, chatFaceKey(conv), 32)}
+                    title={title}
+                    line={group ? groupHeaderDetail(conv.participants.length, isMuted(chatMute)) : null}
+                    owner={openOwner ? { onOpen: openOwner, testId: 'chat-owner-header', label: group ? t('{name}, group info', { name: title }) : t('{name}, enterprise page', { name: title }) } : null}
+                    menu={group && <ChatMenu key={conv.id} testId="group-chat-menu-toggle" buttonRef={chatDotsRef} items={[
+                        openOwner && { testId: 'chat-menu-group-info', label: t('Group info'), onPress: openOwner },
+                        !!openGroup?.answer?.isConvenor && openGroup.answer.canPost !== false && { testId: 'chat-menu-invite', label: t('Invite people'), onPress: () => void openInvite(conv) },
+                        muteItem(isMuted(chatMute), handleSetMute, t('@mentions still reach you.')),
+                        { testId: 'group-chat-search-toggle', label: t('Search this chat'), onPress: () => { setChatSearch((words) => words ?? ''); setSearchAsks((n) => n + 1); } },
+                    ]} />}
+                />
+            );
+        };
 
         return (
             <div
@@ -2694,169 +2752,30 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                         {t('Drop the picture to send it')}
                     </div>
                 )}
-                {/* Chat header. Report and Block move under the name when both can't sit beside it (at 320 px with 1.3x text
-                    the name was cut to its first letter, and to nothing in a longer language). */}
-                {/* Under 768 px the rows sit close: the two rows of 44 px buttons leave the messages 400 px at 320 × 569 with 1.3x text. */}
-                <div data-testid="chat-header" className="px-4 py-0.5 md:py-3 gap-y-0 md:gap-y-2" style={{
-                    display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between',
-                    borderBottom: '1px solid var(--border-primary)',
-                }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 'min(100%, 10rem)', flex: '1 1 auto' }}>
-                        {/* Its own 44 x 44 target (a click anywhere in the square goes back), the arrow centred in it; the chat's
-                            unsent words wait in its box (useKeptDraft above), an edit and a reply under way are let go. */}
-                        <button
-                            type="button"
-                            data-testid="chat-back"
-                            onClick={() => {
-                                setActiveConv(null);
-                                loadConversations();
-                            }}
-                            aria-label={t('Back to chats')}
-                            style={{
-                                background: 'none', border: 'none', color: 'var(--bp-accent-fill)', fontSize: '1rem', cursor: 'pointer', fontFamily: 'inherit',
-                                flexShrink: 0, width: '44px', height: '44px', minWidth: '44px', minHeight: '44px', padding: 0,
-                                display: 'inline-flex', alignItems: 'center', justifyContent: 'center', borderRadius: '8px',
-                            }}
-                        >
-                            <span aria-hidden="true">←</span>
-                        </button>
-                        {(() => {
-                            // The phone's header (GroupChatView openOwner): a group's chat opens its group info, an
-                            // enterprise's thread its enterprise page (its id is the enterprise's key, as the phone's
-                            // treasury-detail). A group chat's id IS the group's id (lib/api.ts Conversation), compared
-                            // in lower case (lib/group-hold groupIdKey). A DM header opens the person's public profile
-                            // or the enterprise's page (matching the phone's public-profile route).
-                            const ownerTab = activeConv.type === 'group_thread' ? 'group'
-                                : (activeConv.type as string) === 'enterprise_thread' ? 'enterprise' : null;
-                            const ownerId = ownerTab === 'group' ? groupIdKey(activeConv.id) : activeConv.id;
-                            const title = getConversationTitle(activeConv);
-                            const body = (
-                                <>
-                                    {activeConv.type === 'group_thread'
-                                        ? renderAvatar(groupChatPicture(activeConv), activeConv.id, 32)
-                                        : renderAvatar(activeConv.peerAvatar, chatFaceKey(activeConv), 32)}
-                                    <span style={{ display: 'flex', flexDirection: 'column', minWidth: 0, textAlign: 'left' }}>
-                                        <span style={{ fontWeight: 600, fontSize: '1rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                                            {title}
-                                        </span>
-                                        {activeConv.type === 'group_thread' && (
-                                            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                                                {groupHeaderDetail(activeConv.participants.length, isMuted(chatMute))}
-                                            </span>
-                                        )}
-                                    </span>
-                                </>
-                            );
-                            if (activeConv.type === 'dm' && peerPubkey && onOpenProfile) {
-                                return (
-                                    <button
-                                        type="button"
-                                        data-testid={requestMode === 'to-me' ? 'request-header-profile' : 'dm-header-profile'}
-                                        className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 hover:bg-[var(--bg-hover)]"
-                                        onClick={() => onOpenProfile(peerPubkey)}
-                                        // The visible name first, so speech input matches it (review of #1979, X2).
-                                        aria-label={t("{name}, see {name}'s profile", { name: title })}
-                                        style={{
-                                            display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0, flex: '1 1 auto',
-                                            minHeight: '44px', padding: '0 0.25rem', background: 'none', border: 'none',
-                                            color: 'inherit', font: 'inherit', cursor: 'pointer', borderRadius: '0.5rem',
-                                        }}
-                                    >
-                                        {body}
-                                    </button>
-                                );
-                            }
-                            if (!ownerTab || !onNavigate) return <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0 }}>{body}</div>;
-                            return (
-                                <button
-                                    type="button"
-                                    data-testid="chat-owner-header"
-                                    className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 hover:bg-[var(--bg-hover)]"
-                                    onClick={() => onNavigate(ownerTab, ownerId)}
-                                    // The visible name first, so speech input matches it (review of #1979, X2).
-                                    aria-label={ownerTab === 'group'
-                                        ? t('{name}, group info', { name: title })
-                                        : t('{name}, enterprise page', { name: title })}
-                                    style={{
-                                        display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0, flex: '1 1 auto',
-                                        minHeight: '44px', padding: '0 0.25rem', background: 'none', border: 'none',
-                                        color: 'inherit', font: 'inherit', cursor: 'pointer', borderRadius: '0.5rem',
-                                    }}
-                                >
-                                    {body}
-                                </button>
-                            );
-                        })()}
-                    </div>
-                    {activeConv.type === 'group_thread' && (
-                        <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '0.25rem', flexShrink: 0 }}>
-                            <button
-                                type="button"
-                                data-testid="group-chat-search-toggle"
-                                onClick={() => setChatSearch((q) => (q === null ? '' : null))}
-                                aria-label={chatSearch === null ? t('Search this chat') : t('Close search')}
-                                aria-expanded={chatSearch !== null}
-                                style={{ background: 'none', border: 'none', color: 'var(--bp-accent-fill)', cursor: 'pointer', fontSize: '1rem', minWidth: '44px', minHeight: '44px', flexShrink: 0 }}
-                            >
-                                {chatSearch === null ? '🔍' : '✕'}
-                            </button>
-                            <button
-                                type="button"
-                                data-testid="group-chat-menu-toggle"
-                                onClick={() => { setMuteDialogOpen(false); setChatMenuOpen(true); }}
-                                aria-label={t('Chat menu')}
-                                style={{ background: 'none', border: 'none', color: 'var(--text-primary)', cursor: 'pointer', fontSize: '1.25rem', minWidth: '44px', minHeight: '44px', flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
-                            >
-                                ⋮
-                            </button>
-                        </div>
-                    )}
-
-                    {activeConv.type === 'dm' && peerPubkey && (
-                        <div className="flex items-center gap-1.5 ml-auto">
-                            <button
-                                type="button"
-                                onClick={() => setMemberSheet({ kind: 'report', pubkey: peerPubkey, name: getConversationTitle(activeConv) })}
-                                title={t('Report user')}
-                                aria-label={t('Report user')}
-                                className="px-2.5 py-1 rounded-lg border border-nature-300 dark:border-nature-700 bg-white/80 dark:bg-nature-800 text-nature-600 dark:text-nature-300 font-bold text-xs cursor-pointer hover:bg-nature-100 dark:hover:bg-nature-700 dark:hover:text-nature-200 transition-colors flex items-center gap-1"
-                            >
-                                <span>🚩</span> <span className="hidden sm:inline">{t('Report', undefined, 'button: report a member')}</span>
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => setMemberSheet({ kind: isPeerBlocked ? 'unblock' : 'block', pubkey: peerPubkey, name: getConversationTitle(activeConv) })}
-                                aria-label={isPeerBlocked ? t('Unblock user') : t('Block user')}
-                                className={`px-2.5 py-1 rounded-lg border font-bold text-xs cursor-pointer transition-colors flex items-center gap-1 ${
-                                    isPeerBlocked
-                                        ? 'border-nature-300 dark:border-nature-700 bg-nature-100 dark:bg-nature-800 text-nature-700 dark:text-nature-300 hover:bg-nature-200 dark:hover:bg-nature-700 dark:hover:text-nature-200'
-                                        : 'border-bp-chip-danger-ink bg-bp-chip-danger-tint text-bp-chip-danger-ink hover:brightness-95'
-                                }`}
-                            >
-                                <span>{isPeerBlocked ? '🛡️' : '🚫'}</span>
-                                <span>{isPeerBlocked ? t('Unblock') : t('Block', undefined, 'button: block a member')}</span>
-                            </button>
-                            {dmMenuButton}
-                        </div>
-                    )}
-                    {activeConv.type === 'dm' && !peerPubkey && (
-                        <div className="flex items-center ml-auto">{dmMenuButton}</div>
-                    )}
-                </div>
+                {chatHeader()}
 
                 {activeConv.type === 'group_thread' && chatSearch !== null && (
                     // Search this chat (design §10): the loaded lines only, as opened in this browser; nothing is asked of the node.
-                    <div style={{ padding: '0.5rem 1rem', borderBottom: '1px solid var(--border-primary)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', padding: '0.25rem 0.5rem 0.25rem 1rem', borderBottom: '1px solid var(--border-primary)' }}>
                         <input
+                            ref={chatSearchRef}
                             type="search"
                             data-testid="group-chat-search"
                             value={chatSearch}
                             onChange={(e) => setChatSearch(e.target.value)}
                             placeholder={t('Search this chat')}
                             aria-label={t('Search this chat')}
-                            autoFocus
-                            style={{ ...inputStyle, width: '100%', minHeight: '44px' }}
+                            style={{ ...inputStyle, flex: 1, minWidth: 0, minHeight: '44px' }}
                         />
+                        <button
+                            type="button"
+                            data-testid="group-chat-search-close"
+                            onClick={() => { chatDotsRef.current?.focus(); setChatSearch(null); }}
+                            aria-label={t('Close search')}
+                            style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1rem', minWidth: '44px', minHeight: '44px', flexShrink: 0 }}
+                        >
+                            ✕
+                        </button>
                     </div>
                 )}
 
@@ -4183,26 +4102,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                     onCancel={() => setConfirmRemoveMsg(null)}
                     onConfirm={handleConfirmRemove}
                 />
-                {activeConv && activeConv.type === 'group_thread' && (
-                    <ChatMenuModal
-                        isOpen={chatMenuOpen || muteDialogOpen}
-                        muteOpen={muteDialogOpen}
-                        isMuted={isMuted(chatMute)}
-                        isConvenor={!!openGroup?.answer?.isConvenor}
-                        onClose={() => { setChatMenuOpen(false); setMuteDialogOpen(false); }}
-                        onOpenMute={() => setMuteDialogOpen(true)}
-                        onPickMute={handleSetMute}
-                        onSearch={() => setChatSearch('')}
-                        onGroupInfo={() => onNavigate?.('group', groupIdKey(activeConv.id))}
-                    />
-                )}
-                {activeConv.type === 'dm' && (
-                    <DmChatMenu
-                        isOpen={chatMenuOpen}
-                        peerName={peerNameFor(activeConv)}
-                        peerKey={dmListedPeer(activeConv, identity.publicKey)}
-                        onClose={() => setChatMenuOpen(false)}
-                    />
+                {inviting && (
+                    <InvitePeopleSheet groupId={inviting.id} groupName={inviting.name} existing={inviting.who} myPubkey={identity.publicKey} onClose={() => setInviting(null)} />
                 )}
                 {/* A chat photo opened full screen (parity gap 4). */}
                 <ChatPhotoViewer uri={viewerUri} onClose={() => setViewerUri(null)} />

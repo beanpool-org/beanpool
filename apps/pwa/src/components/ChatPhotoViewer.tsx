@@ -11,13 +11,12 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { t } from '@beanpool/core';
+import { tabStops } from './dialog-focus';
 
 export interface ChatPhotoViewerProps {
     uri: string | null;
     onClose: () => void;
 }
-
-const FOCUSABLE = 'button:not([disabled]):not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])';
 
 export function ChatPhotoViewer({ uri, onClose }: ChatPhotoViewerProps): ReactNode {
     const dialogRef = useRef<HTMLDivElement | null>(null);
@@ -57,7 +56,7 @@ export function ChatPhotoViewer({ uri, onClose }: ChatPhotoViewerProps): ReactNo
         }
 
         if (e.key !== 'Tab') return;
-        const items = Array.from(mine.querySelectorAll<HTMLElement>(FOCUSABLE));
+        const items = tabStops(mine);
         if (!items.length) return;
         const first = items[0];
         const last = items[items.length - 1];

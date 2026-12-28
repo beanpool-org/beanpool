@@ -41,6 +41,7 @@ import { signedRequestWords } from '../signed-request-lines';
 import { LANGUAGE_NAMES } from '../../utils/language-choice';
 import type { KnowledgePage } from '../../utils/learn-copy';
 import { anchorUrl } from '../../utils/node-post';
+import { openTab } from '../../utils/open-tab';
 import { ChipText } from './KnowledgeRowCard';
 import { LEARN_LINES, monthYear, topicOf } from './learn-lines';
 import { LEARN_KEEP, LEARN_PAGE_READ, pageActions, pagePhotoUri, pagePhotosOf } from './learn-keep';
@@ -316,7 +317,7 @@ export function KnowledgeDetail({ page: held, beansLive = false }: { page: Knowl
                         onPress={() => {
                             // Handed over in memory, never in the route (utils/send-handoff.ts): the Ledger names the writer from the member list.
                             handOverSend({ to: page.authorPublicKey ?? '', note: knowledgeThankNote(page.title ?? '') });
-                            router.push('/(tabs)/ledger');
+                            openTab('/(tabs)/ledger');
                         }}>
                         <Text style={styles.toolText}>{withGlyphsThisPhoneHas(t(KNOWLEDGE_THANK.button, { name: page.authorCallsign ?? '' }))}</Text>
                     </Pressable>

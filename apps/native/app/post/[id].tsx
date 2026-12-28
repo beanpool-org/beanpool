@@ -98,6 +98,7 @@ import { writeAnswerLost, signedRequestWords } from '../../components/signed-req
 import { useOpenDm } from '../../utils/open-dm';
 import { eventLineWords } from '../../components/event-lines';
 import { openLookDoor } from '../../utils/look-door';
+import { openTab } from '../../utils/open-tab';
 import { KnowledgeDetail, KnowledgeMissing } from '../../components/learn/KnowledgeDetail';
 import { useKnowledgePage } from '../../components/learn/useKnowledgePage';
 
@@ -961,7 +962,7 @@ function PostDetailModal() {
         return (
             <View style={[styles.errorContainer, { paddingTop: insets.top }]}>
                 <Text style={styles.errorText} testID="post-missing-line">{missingListingLine(cameFor)}</Text>
-                <Pressable accessibilityRole="button" onPress={() => { if (cameFor) router.replace('/(tabs)/market'); else leaveScreen(router, 'post/[id]'); }} style={styles.closeBtn}>
+                <Pressable accessibilityRole="button" onPress={() => { if (cameFor) openTab('/(tabs)/market'); else leaveScreen(router, 'post/[id]'); }} style={styles.closeBtn}>
                     <Text style={styles.closeBtnText}>{t('Return to Market')}</Text>
                 </Pressable>
             </View>
@@ -1176,7 +1177,7 @@ function PostDetailModal() {
             } catch (chatError) {
                 console.error('Failed to start chat after a per-item take-up', chatError);
             }
-            router.replace({ pathname: '/(tabs)/market', params: { tab: 'deals', dealsTab: 'pending' } });
+            openTab({ pathname: '/(tabs)/market', params: { tab: 'deals', dealsTab: 'pending' } });
         } catch (e: any) {
             hapticWarning();
             const refused = itemTakeUpRefusalIn(e);
@@ -1248,7 +1249,7 @@ function PostDetailModal() {
         hapticWarning();
         Alert.alert(t('Your deals'), answer.held ?? t(PAY_NOW_WORDS.held), [
             { text: t('OK'), style: 'cancel' },
-            { text: t('Your deals'), onPress: () => router.replace({ pathname: '/(tabs)/market', params: { tab: 'deals', dealsTab: 'pending' } }) },
+            { text: t('Your deals'), onPress: () => openTab({ pathname: '/(tabs)/market', params: { tab: 'deals', dealsTab: 'pending' } }) },
         ]);
     };
     // Release where the reader pays, as themselves or, a keeper, at the enterprise's own door (routes/treasury.ts).
@@ -2537,7 +2538,7 @@ function PostDetailModal() {
                                             }
                                             
                                             // Fallback if chat fails
-                                            router.replace({ pathname: '/(tabs)/market', params: { tab: 'deals', dealsTab: 'pending' } });
+                                            openTab({ pathname: '/(tabs)/market', params: { tab: 'deals', dealsTab: 'pending' } });
                                         } catch (e: any) {
                                             if (changedElsewhere(e, 'post_gone')) {
                                                 Alert.alert(t('Already Updated'), t('This post was already accepted or modified elsewhere. Refreshing your screen...'));

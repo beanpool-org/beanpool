@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { openInTheRootStack } from './root-stack-stand-in';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 
@@ -28,7 +29,7 @@ const h = vi.hoisted(() => ({
     insets: { top: 0, bottom: 0, left: 0, right: 0 },
     dark: false,
 }));
-const router = vi.hoisted(() => ({ push: vi.fn(), back: vi.fn(), replace: vi.fn(), navigate: vi.fn(), canGoBack: vi.fn(() => true) }));
+const router = vi.hoisted(() => ({ push: vi.fn(), back: vi.fn(), replace: vi.fn(), navigate: vi.fn(), dismissTo: vi.fn(), canGoBack: vi.fn(() => true) }));
 
 vi.mock('expo-router', () => ({ useRouter: () => router, useLocalSearchParams: () => ({}), router }));
 vi.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => h.insets }));
@@ -113,6 +114,7 @@ beforeEach(() => {
     takeSendRequest();   // nothing handed over from the case before
     Object.assign(h, { mode: 'live', checks: false, identity: { publicKey: ME, privateKey: 'p' }, byId: null, sent: [], reads: [], platform: { os: '', api: NaN }, insets: { top: 0, bottom: 0, left: 0, right: 0 }, dark: false });
     vi.clearAllMocks();
+    openInTheRootStack('(tabs)', 'learn');
 });
 afterEach(() => {
     act(() => root.unmount());
@@ -158,7 +160,8 @@ describe('the table: who is offered "🫘 Thank {name}", and what it opens (§2.
             await act(async () => { button!.click(); });
             await settle();
             // The Ledger tab, with nothing in the route: the writer's key and the note are handed over in memory, taken once.
-            expect(router.push.mock.calls).toEqual([['/(tabs)/ledger']]);
+            expect(router.dismissTo.mock.calls).toEqual([['/(tabs)/ledger']]);
+            expect(router.push).not.toHaveBeenCalled();
             expect(takeSendRequest()).toEqual({ to: ADA, note: 'Thanks for "How recycling works at the tip"' });
             expect(takeSendRequest()).toBeNull();
         }

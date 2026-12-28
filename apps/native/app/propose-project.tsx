@@ -9,6 +9,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 export { ErrorBoundary };
 import { ChatStatusBar } from '../components/ChatStatusBar';
 import { createEnterpriseApi } from '../utils/db';
+import { usePassingMessage } from '../utils/use-passing-message';
 import { AvatarPickerSheet } from '../components/AvatarPickerSheet';
 import { MemberAvatar } from '../components/MemberAvatar';
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
@@ -72,7 +73,7 @@ export default function ProposeProjectModal() {
     const [photos, setPhotos] = useState<string[]>([]);
     const [pickingLogo, setPickingLogo] = useState(false);
     const [validationErrors, setValidationErrors] = useState<Set<string>>(new Set());
-    const [validationToast, setValidationToast] = useState('');
+    const [validationToast, setValidationToast] = usePassingMessage();
     const keyboardVisible = useKeyboardState(s => s.isVisible);
 
     const [maxExpiryDays, setMaxExpiryDays] = useState<number>(DEFAULT_PROJECT_EXPIRY_DAYS);
@@ -109,12 +110,10 @@ export default function ProposeProjectModal() {
         if (errors.size > 0) {
             if (errors.has('lifecycle')) {
                 setValidationToast(t('Choose a project or an enterprise first'));
-                setTimeout(() => setValidationToast(''), 3000);
                 return;
             }
             const goalWhy = errors.has('goalAmount') && !goal.ok ? goal.words : null;
             setValidationToast(goalWhy ?? deadlineWhy ?? t('⚠️ Please complete all required fields'));
-            setTimeout(() => setValidationToast(''), 3000);
             return;
         }
 

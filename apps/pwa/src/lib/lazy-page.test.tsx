@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { lazyPage } from './lazy-page';
+import { forgetMissedPageForTests, lazyPage } from './lazy-page';
 import { preloadedScripts } from './page-preloads';
 
 // Walk of 28 Dec 2026, row 3: New Post pressed with no connection, its page never opened before, replaced the whole app with
@@ -23,6 +23,7 @@ const stop = vi.fn();
 const realLocation = window.location;
 
 beforeEach(() => {
+    forgetMissedPageForTests();
     reload.mockReset();
     stop.mockReset();
     vi.stubGlobal('stop', stop);
@@ -64,6 +65,26 @@ describe('lazyPage: a page whose code could not be fetched', () => {
         // It can be pressed again after a no; after a yes the app is already on its way.
         expect(asked).toHaveBeenCalledTimes(reloads ? 1 : 2);
         expect(screen.getByRole('alert')).toHaveTextContent(LINE);
+    });
+
+    // Third review of #3555: Distance pressed with no connection, then the Map with one: its shared stylesheet is never asked
+    // for again, and the map was drawn in scattered pieces with nothing said.
+    it('once one could not be loaded, the next page says so too and is not half drawn; one opened before stays', async () => {
+        const Before = lazyPage(async () => ({ default: () => <p>Opened before</p> }));
+        const Missed = lazyPage(CSS_GONE as () => Promise<{ default: ComponentType }>);
+        const load = vi.fn(async () => ({ default: () => <p>A map without its styles</p> }));
+        const Next = lazyPage(load);
+        const app = (page: ReactNode) => <AppBoundary><nav>Tabs</nav><Suspense fallback={<p>Loading map...</p>}>{page}</Suspense></AppBoundary>;
+        const view = render(app(<Before />));
+        await screen.findByText('Opened before');
+        view.rerender(app(<Missed />));
+        await screen.findByRole('alert');
+        view.rerender(app(<Before />));
+        expect(await screen.findByText('Opened before')).toBeInTheDocument();
+        view.rerender(app(<Next />));
+        expect(await screen.findByRole('alert')).toHaveTextContent(LINE);
+        expect(load).not.toHaveBeenCalled();
+        expect(screen.queryByText('A map without its styles')).toBeNull();
     });
 
     // Review of #3555: the answer came after the member had gone on to Market and typed there, and the reload took the words.

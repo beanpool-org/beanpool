@@ -5,6 +5,10 @@ import { ReadFailed } from '../components/ReadFailed';
 /** A page's own code that didn't arrive. Its message is for the console, never for the screen. */
 class PageNotLoaded extends Error {}
 
+/** A page could not be loaded since the app was (see `lazyPage`). */
+let missed = false;
+export function forgetMissedPageForTests(): void { missed = false; }
+
 const ASK_MS = 10_000;
 
 /** Does the community's server answer now? The page's code comes from the same place. A sign-in page put in its way (hotel
@@ -102,13 +106,15 @@ class PageBoundary extends Component<{ onClose?: () => void; children: ReactNode
  *
  * Try again asks the server first, and only when it answers loads the app anew: offline, a reload would lose the app for
  * the browser's own "no internet" page. Never a second `import()`: Vite marks a page's stylesheet as asked for even when it
- * failed, so a second import can draw the page without its styles. (Known and rare: the Map and the two pickers share one
- * stylesheet, so if that file alone fails under one of them, another opened before the app is loaded anew has no map styles.)
+ * failed, so a second import can draw the page without its styles. The Map and the two pickers share a stylesheet, so that
+ * holds for the next page too: once one could not be loaded, every page not opened yet says so as well, until the app is
+ * loaded anew. A page already opened stays as it is.
  *
  * `closeWith` names the prop that closes a page drawn over the others, so a member is never held under one that didn't come.
  */
 export function lazyPage<T extends ComponentType<any>>(load: () => Promise<{ default: T }>, closeWith?: keyof ComponentProps<T>): ComponentType<ComponentProps<T>> {
-    const Page = lazy(() => load().catch((e: unknown) => {
+    const Page = lazy(() => (missed ? Promise.reject(new Error('another page could not be loaded before it')) : load()).catch((e: unknown) => {
+        missed = true;
         console.error('A page of the app could not be loaded:', e);
         throw new PageNotLoaded(e instanceof Error ? e.message : String(e));
     })) as unknown as ComponentType<ComponentProps<T>>;

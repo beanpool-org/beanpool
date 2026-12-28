@@ -41,7 +41,7 @@ describe('the Commons information modal in the pseudo-locale', () => {
         expect(screen.getByRole('heading', { name: xx('Community Commons') })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: xx('Close information modal') })).toBeInTheDocument();
         expect(screen.getByRole('tablist', { name: xx('Commons information tabs') })).toBeInTheDocument();
-        expect(screen.getByText('123.45 🫘')).toBeInTheDocument();
+        expect(screen.getByText('123.45 Beans')).toBeInTheDocument();
         expect(bracketed()).toBeGreaterThan(15);
         expect(bypassing()).toEqual([]);
 

@@ -10,8 +10,7 @@
  * Pure: no React Native imports, so it runs under the node test runner.
  */
 
-import { beansAmount, enterpriseLineFacts, enterpriseRowName, formatDate, formatHundredths, isHundredths, keeperWords, t, tn, windingUpLine, word, type EnterpriseLedgerLine, type WordKey } from '@beanpool/core';
-import { beansAfterFigure, beansMoving } from './beans-words';
+import { beansAmount, signedBeans as coreSignedBeans, enterpriseLineFacts, enterpriseRowName, formatDate, formatHundredths, isHundredths, keeperWords, t, tn, windingUpLine, word, type EnterpriseLedgerLine, type WordKey } from '@beanpool/core';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const PAUSE_DAYS = 90;
@@ -271,18 +270,18 @@ export function ledgerLineLabels(entry: EnterpriseLedgerLine): { flow: string; w
 }
 
 /**
- * One ledger line's amount (whole hundredths, the entry's amount_c) with its direction: "+12.50 🫘" in, "−40 🫘" out (a true
+ * One ledger line's amount (whole hundredths, the entry's amount_c) with its direction: "+12.50 Beans" in, "−40 Beans" out (a true
  * minus, as every figure below zero is written). Not whole hundredths: "—", never a number.
  */
 export function signedBeans(amount_c: number, direction: 'income' | 'spend'): string {
-    if (!isHundredths(amount_c)) return beansAfterFigure(amount_c);
-    return beansMoving(direction === 'income' ? '+' : '−', Math.abs(amount_c));
+    if (!isHundredths(amount_c)) return beansAmount(Number.NaN);
+    return coreSignedBeans(direction === 'income' ? Math.abs(amount_c) : -Math.abs(amount_c));
 }
 
 /** A total (whole hundredths) with a sign, but never "−0" / "+0": nothing is plain "0". */
 function signedTotal(c: number, sign: '+' | '−'): string {
     const abs = Math.abs(c);
-    return abs === 0 ? beansAfterFigure(0) : beansMoving(sign, abs);
+    return abs === 0 ? beansAmount(0) : coreSignedBeans(sign === '+' ? abs : -abs);
 }
 
 export interface PlSummaryText {

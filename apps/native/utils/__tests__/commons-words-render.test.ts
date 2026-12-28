@@ -529,7 +529,7 @@ describe('the Commons in the pseudo-locale: every word on it came through t() (w
         await click(byLabel(pseudoLocalise('About the Commons')), 'About the Commons');
         expect(host.textContent).toContain(pseudoLocalise('Community Commons'));
         expect(host.textContent).toContain(pseudoLocalise('progressive monthly contribution'));
-        expect(host.textContent).toContain(pseudoLocalise('{n} credits').replace('{n}', '25'));
+        expect(host.textContent).toContain(pseudoLocalise('{n} voice credits').replace('{n}', '25'));
         expect(host.textContent).toContain('200 × 0% = 0.0 + 300 × 1.0% = 3.0 + 100 × 1.5% = 1.5');
         expect(host.textContent).toContain(pseudoLocalise('5. At close, passed Decisions execute automatically — the node transfers the approved Beans to the enterprise account.'));
         expect(bypassing()).toEqual([]);
@@ -731,7 +731,7 @@ describe('the Commons in the pseudo-locale: every word on it came through t() (w
         expect(bracketed()).toBe(0);
         await toGroups('en');
         for (const english of ['Commons', 'What this community runs together: its pool, decisions, enterprises and groups.',
-            'COMMONS POOL', 'VOICE CREDITS', 'For money votes · from completed trades · N votes cost N×N', 'Decide', 'Groups', 'YOURS', 'GROUPS, PROJECTS AND ENTERPRISES HERE',
+            'THE COMMONS', 'VOICE CREDITS', 'For money votes · from completed trades · N votes cost N×N', 'Decide', 'Groups', 'YOURS', 'GROUPS, PROJECTS AND ENTERPRISES HERE',
             '🏷️ working group · 4 members · request to join', 'Join policy: request to join', 'View Details →', 'INVITED', 'OBSERVER', '1 keeper',
             'Paused for season · 2 keepers', '10 days left', 'Expired', '40 raised of 300 Beans', 'No description provided.']) {
             expect(host.textContent, english).toContain(english);

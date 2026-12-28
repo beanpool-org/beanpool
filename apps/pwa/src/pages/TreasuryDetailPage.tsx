@@ -2337,7 +2337,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                         <Sentence
                                                             text={t('{amount} {raised}')}
                                                             parts={{
-                                                                amount: formatHundredths(current),
+                                                                amount: beansAmount(current),
                                                                 raised: <span className="text-xs font-semibold text-text-muted">{t('raised of {goal} goal', { goal: beansAmount(goal) })}</span>,
                                                             }}
                                                         />

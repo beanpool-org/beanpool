@@ -16,6 +16,7 @@ vi.mock('../lib/api', () => ({
 vi.mock('../lib/sync', () => ({ onSyncActivity: vi.fn(() => () => {}) }));
 
 import { ActivityWaterfall } from './ActivityWaterfall';
+import { beansAmount } from '@beanpool/core';
 
 const now = new Date().toISOString();
 const FEED = [

@@ -145,7 +145,7 @@ vi.mock('../../components/LinkSignInSheet', () => ({ LinkSignInSheet: () => null
 vi.mock('../../services/pillar-sync', () => ({ getLastSyncTime: async () => Date.now() - 90_000 }));
 
 import { Platform } from 'react-native';
-import { DEFAULT_PRICING_CATALOG, MARKET_CATEGORIES, PRICING_CATEGORIES, WAY_BACK_WORDS, pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
+import { beansAmount, DEFAULT_PRICING_CATALOG, MARKET_CATEGORIES, PRICING_CATEGORIES, WAY_BACK_WORDS, pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
 import { LanguageProvider, DrawnInLanguage } from '../../components/LanguageProvider';
 import { LanguagePickerSheet } from '../../components/LanguagePicker';
 import { PricingGuideModal } from '../../components/PricingGuideModal';
@@ -309,7 +309,7 @@ describe('the Community Pricing Guide opens on the categories (design SM8)', () 
         await renderIn('en', guide({ onSelectOfferItem: picked, key: 'offer' }));
         await openCategory('en', first.category);
         // By the attribute itself: jsdom's selector engine misses a label holding the bean.
-        const select = Array.from(host.querySelectorAll('button')).find((b) => b.getAttribute('aria-label') === `Select ${first.name} for 🫘 ${first.priceBeans}`);
+        const select = Array.from(host.querySelectorAll('button')).find((b) => b.getAttribute('aria-label') === `Select ${first.name} for ${beansAmount(Math.round(first.priceBeans * 100))}`);
         await click(select, 'the row');
         expect(picked).toHaveBeenCalledWith(expect.objectContaining({ id: first.id }), first.priceBeans);
         await click(picture(), 'its picture');

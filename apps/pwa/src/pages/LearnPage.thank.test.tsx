@@ -101,7 +101,7 @@ describe('the table: who is offered "🫘 Thank {name}", and what it hands the L
         const button = screen.queryByTestId('learn-post-thank');
         expect(button !== null, `${reader}: Thank shown`).toBe(offered);
         if (!offered) return;
-        expect(button!.textContent).toBe('🫘 Thank Ada');
+        expect(button!.textContent).toBe('Thank Ada');
         const before = request.mock.calls.length;
         fireEvent.click(button!);
         await wait();

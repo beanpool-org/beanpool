@@ -215,35 +215,35 @@ describe('P&L helpers', () => {
         expect(ledgerLineLabels({ direction: 'spend', counterparty: 'escrow_11111111-2222', counterpartyName: 'Escrow', memo: 'Escrow hold for offer 11111111-2222' }))
             .toEqual({ flow: 'Went out', with: 'Market deal', what: 'Market deal' });
         // The line's amount_c, whole hundredths: written as every figure is, a spend with the true minus.
-        expect(signedBeans(1200, 'income')).toBe('+12 🫘');
-        expect(signedBeans(350, 'spend')).toBe('−3.50 🫘');
-        expect(signedBeans(1, 'income')).toBe('+0.01 🫘');
-        expect(signedBeans(4925, 'spend')).toBe('−49.25 🫘');
-        expect(signedBeans(50000, 'income')).toBe('+500 🫘');
+        expect(signedBeans(1200, 'income')).toBe('+12 Beans');
+        expect(signedBeans(350, 'spend')).toBe('−3.50 Beans');
+        expect(signedBeans(1, 'income')).toBe('+0.01 Beans');
+        expect(signedBeans(4925, 'spend')).toBe('−49.25 Beans');
+        expect(signedBeans(50000, 'income')).toBe('+500 Beans');
         // Not whole hundredths: no figure, never a number made up.
-        expect(signedBeans(3.5, 'spend')).toBe('— 🫘');
+        expect(signedBeans(3.5, 'spend')).toBe('— Beans');
     });
 
     // The summary's totals are whole hundredths of a Bean (the node keeps their names: M1's listed deviations).
     it('P&L totals: an empty period and zero spend read 0, never −0', () => {
         const empty = plSummaryText({ totalIncome: 0, totalSpend: 0, netChange: 0 });
-        expect(empty).toEqual({ cameIn: '0 🫘', wentOut: '0 🫘', net: '0 🫘', netIsPositive: true, feeNote: null });
+        expect(empty).toEqual({ cameIn: '0 Beans', wentOut: '0 Beans', net: '0 Beans', netIsPositive: true, feeNote: null });
         expect(plSummaryText(null)).toEqual(empty);
-        expect(plSummaryText(undefined).wentOut).toBe('0 🫘');
+        expect(plSummaryText(undefined).wentOut).toBe('0 Beans');
         // A total that isn't whole hundredths is no figure: it counts as nothing, never as a signed dust.
-        expect(plSummaryText({ totalIncome: 0, totalSpend: 0.001, netChange: -0.001 }).net).toBe('0 🫘');
+        expect(plSummaryText({ totalIncome: 0, totalSpend: 0.001, netChange: -0.001 }).net).toBe('0 Beans');
         const spent = plSummaryText({ totalIncome: 0, totalSpend: 350, netChange: -350 });
-        expect(spent.wentOut).toBe('−3.50 🫘');
-        expect(spent.net).toBe('−3.50 🫘');
+        expect(spent.wentOut).toBe('−3.50 Beans');
+        expect(spent.net).toBe('−3.50 Beans');
         expect(spent.netIsPositive).toBe(false);
     });
 
     it('P&L fee note: shown only when income − spend − net > 0, with the fee amount', () => {
         // The Community Eggs screen: 36 came in, nothing went out, balance moved 35.82.
         const eggs = plSummaryText({ totalIncome: 3600, totalSpend: 0, netChange: 3582 });
-        expect(eggs.cameIn).toBe('+36 🫘');
-        expect(eggs.wentOut).toBe('0 🫘');
-        expect(eggs.net).toBe('+35.82 🫘');
+        expect(eggs.cameIn).toBe('+36 Beans');
+        expect(eggs.wentOut).toBe('0 Beans');
+        expect(eggs.net).toBe('+35.82 Beans');
         expect(eggs.feeNote).toBe('Came in is before fees: 0.18 Beans in fees came off it.');
         expect(plSummaryText({ totalIncome: 3600, totalSpend: 1000, netChange: 2600 }).feeNote).toBeNull();
         expect(plSummaryText({ totalIncome: 3600, totalSpend: 1000, netChange: 2650 }).feeNote).toBeNull();

@@ -493,10 +493,7 @@ async function main() {
         await node.ask({ op: 'resetLimits' });
         await a.page.goto(`${node.origin}/app`, { waitUntil: 'load' });
         await a.page.addStyleTag({ content: `html { font-size: ${TEXT_SCALE * 100}% !important; }` });
-        // Home: Add a card -> Your groups -> tap the group.
-        await a.page.getByTestId('home-add-open').click({ timeout: 30_000 });
-        await a.page.getByTestId('home-add-groups').click({ timeout: 15_000 });
-        await a.page.keyboard.press('Escape').catch(() => {});
+        // Home: Your groups is one of Home's own cards -> tap the group.
         await a.page.getByRole('button', { name: /^Garden group ·/ }).first().click({ timeout: 30_000 });
         // A held group opened by its id is its own group chat, never the event chat (review of #1816, finding 2).
         const door = await a.page.getByPlaceholder('Message everyone going…').waitFor({ timeout: 5_000 }).then(() => true).catch(() => false);

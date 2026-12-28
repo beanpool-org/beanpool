@@ -54,7 +54,7 @@ import { HAS_MAPS_KEY } from '../utils/maps';
 import { darkMapStyle, mapSchemeKey } from '../utils/map-scheme';
 import { pageSheetTopInset } from '../utils/modal-safe-area';
 import {
-    buildEventDraft, buildEventEditPatch, approximatePin, freshEventPin, defaultEventEnd, formatPickerValue,
+    buildEventDraft, buildEventEditPatch, eventErrorField, type EventField, approximatePin, freshEventPin, defaultEventEnd, formatPickerValue,
     EVENT_PIN_WARNING, EVENT_PIN_HINT, EVENT_PLACE_NAME_MAX, EVENT_PRIVATE_NOTE_MAX, EVENT_TITLE_MAX,
     EVENT_TIME_WORDS, EVENT_LINK_MAX, deviceTimeZone, eventTimeAdjustedText, eventZoneLine, filterZones, sameZone, zonePickerEntry,
     hostLetsInLabel, hostLetsInHint, hostLetsInOffWarning, hostLetsInDefault, privateNoteHelper,
@@ -140,6 +140,11 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
     const screenKeyboard = useScreenKeyboardOffset();
     // Where the address box sits in the scroll content, for bringing it (and the map under it) into view.
     const addressY = useRef(0);
+    // Where each field starts in the form's scroll, and the boxes to type in, for the button to take the member there.
+    const fieldTop = useRef<Partial<Record<EventField | 'audience', number>>>({});
+    const inputs = useRef<Partial<Record<EventField, TextInput | null>>>({});
+    const placed = (field: EventField | 'audience') => (e: { nativeEvent: { layout: { y: number } } }) => { fieldTop.current[field] = e.nativeEvent.layout.y; };
+    const boxRef = (field: EventField) => (input: TextInput | null) => { inputs.current[field] = input; };
     // The spot a new pin was placed at, kept while the pin shows Approximate, so the host can still choose it.
     const exactPin = useRef<{ lat: number; lng: number } | null>(null);
     const centreMap = (latitude: number, longitude: number) => {
@@ -502,15 +507,25 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
     });
     const editCheck = editOf ? buildEventEditPatch(editOf.values, editValues()) : null;
 
+    /** To the first thing wanting, with its words; a box to type in gets the keyboard once they are read. */
+    const goToField = (field: EventField | 'audience' | null, title: string, words: string) => {
+        if (field) scrollRef.current?.scrollTo({ y: Math.max(0, (fieldTop.current[field] ?? 0) - 8), animated: true });
+        // The button itself says Add a photo, so it opens the photos, as the Offer and Need form's does.
+        if (field === 'photo') { void pickPhoto(); return; }
+        const input = field && field !== 'audience' ? inputs.current[field] : null;
+        if (input) Alert.alert(title, words, [{ text: t('OK'), onPress: () => input.focus() }]);
+        else Alert.alert(title, words);
+    };
+
     const handleSave = async () => {
         Keyboard.dismiss();
         if (!editOf || !editCheck) return;
         if (!editCheck.ok) {
-            Alert.alert(t('Almost there'), editCheck.error);
+            goToField(eventErrorField(editCheck), t('Almost there'), editCheck.error);
             return;
         }
-        if (editOf?.values?.photo && !photo) {
-            Alert.alert(t('Almost there'), t('Add a photo first'));
+        if (photoMissing) {
+            goToField('photo', t('Almost there'), t('Add a photo first'));
             return;
         }
         if (Object.keys(editCheck.patch).length === 0) {
@@ -567,15 +582,15 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
             hostLetsIn, repeat, repeatUntil,
         });
         if (!built.ok) {
-            Alert.alert(t('Almost there'), built.error);
+            goToField(eventErrorField(built), t('Almost there'), built.error);
             return;
         }
         if (!photo) {
-            Alert.alert(t('Almost there'), t('Add a photo first'));
+            goToField('photo', t('Almost there'), t('Add a photo first'));
             return;
         }
         if (who.held) {
-            Alert.alert(t('Who can see this?'), t(AUDIENCE_WORDS.held));
+            goToField('audience', t('Who can see this?'), t(AUDIENCE_WORDS.held));
             return;
         }
         setSubmitting(true);
@@ -606,7 +621,7 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
     };
 
     const dateRow = (field: Field, label: string, value: Date | null, placeholder: string) => (
-        <View style={styles.field}>
+        <View style={styles.field} onLayout={placed(field)}>
             <Text style={styles.label}>{label}</Text>
             <View style={styles.dateRow}>
                 <Pressable
@@ -669,7 +684,15 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
     );
 
     const photoMissing = editOf ? (Boolean(editOf.values.photo) && !photo) : !photo;
-    const submitDisabled = submitting || photoMissing;
+    // What the button finds wanting first, by the same check the press makes. It is greyed then, and still pressed: the press
+    // goes there. It is off only while sending.
+    const check = editOf ? editCheck : buildEventDraft({
+        title, description, start, end, placeName, lat: pin?.lat ?? null, lng: pin?.lng ?? null, privateNote: note,
+        audienceGroupId, authorPubkey: host.authorPubkey || identity?.publicKey || '', online, link,
+        tz: zone.tz, tzOffsetMinutes: zoneOffset, hostLetsIn, repeat, repeatUntil,
+    });
+    const wantsPhoto = photoMissing && check?.ok !== false;
+    const greyed = submitting || photoMissing || check?.ok === false;
 
     return (
         <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose} onShow={onShow}>
@@ -682,21 +705,22 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
                         <Text style={styles.headerTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{editOf ? t('Edit Event') : isCopy ? t('Copy Event') : t('New Event')}</Text>
                         <Pressable
                             onPress={editOf ? handleSave : handleCreate}
-                            disabled={submitDisabled}
-                            style={[styles.postBtn, submitDisabled && { opacity: 0.5 }]}
+                            disabled={submitting}
+                            style={[styles.postBtn, greyed && { opacity: 0.5 }]}
                             accessibilityRole="button"
                             accessibilityLabel={editOf ? (submitting ? t('Saving event') : t('Save changes')) : (submitting ? t('Creating event') : t('Create event'))}
                             accessibilityHint={editOf ? t('Saves changes to this event') : isCopy ? t('Creates a copy of this event') : t('Publishes your new event to the Market feed')}
-                            accessibilityState={{ disabled: submitDisabled, busy: submitting }}
+                            accessibilityState={{ disabled: submitting, busy: submitting }}
                         >
-                            {submitting ? <ActivityIndicator size="small" color="#fff" /> : <Text style={styles.postText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{photoMissing ? t('📷 Add a photo') : editOf ? t('Save') : t('Create')}</Text>}
+                            {submitting ? <ActivityIndicator size="small" color="#fff" /> : <Text style={styles.postText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{wantsPhoto ? t('📷 Add a photo') : editOf ? t('Save') : t('Create')}</Text>}
                         </Pressable>
                     </View>
 
                     <ScrollView ref={scrollRef} {...keepCaretVisible} style={styles.body} contentContainerStyle={{ paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
-                        <View style={styles.field}>
+                        <View style={styles.field} onLayout={placed('title')}>
                             <Text style={styles.label}>{t('TITLE *')}</Text>
                             <TextInput
+                                ref={boxRef('title')}
                                 style={styles.input}
                                 placeholder={t('e.g. Working bee at the hall')}
                                 placeholderTextColor={colors.text.muted}
@@ -775,8 +799,10 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
                             </View>
                         )}
 
-                        <EventRepeatFields start={start} end={end} repeat={repeat} until={repeatUntil} onRepeatChange={setRepeat} onUntilChange={setRepeatUntil}
-                            kept={editOf?.values.start ? { firstDate: deviceLocalClock(editOf.values.start).slice(0, 10), rule: editOf.values.repeatRule ?? null } : null} />
+                        <View onLayout={placed('repeat')}>
+                            <EventRepeatFields start={start} end={end} repeat={repeat} until={repeatUntil} onRepeatChange={setRepeat} onUntilChange={setRepeatUntil}
+                                kept={editOf?.values.start ? { firstDate: deviceLocalClock(editOf.values.start).slice(0, 10), rule: editOf.values.repeatRule ?? null } : null} />
+                        </View>
 
                         {onlineOffered && (
                             <View style={styles.field}>
@@ -789,9 +815,10 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
                         )}
 
                         {online ? (
-                            <View style={styles.field}>
+                            <View style={styles.field} onLayout={placed('link')}>
                                 <Text style={styles.label}>{t('LINK TO JOIN')}</Text>
                                 <TextInput
+                                    ref={boxRef('link')}
                                     style={styles.input}
                                     placeholder={t('https://')}
                                     placeholderTextColor={colors.text.muted}
@@ -806,9 +833,10 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
                                 <Text style={styles.helper}>{hostLetsIn ? t(EVENT_TIME_WORDS.linkHintLetIn) : t(EVENT_TIME_WORDS.linkHint)}</Text>
                             </View>
                         ) : (<>
-                        <View style={styles.field}>
+                        <View style={styles.field} onLayout={placed('placeName')}>
                             <Text style={styles.label}>{t('PLACE NAME *')}</Text>
                             <TextInput
+                                ref={boxRef('placeName')}
                                 style={styles.input}
                                 placeholder={t('e.g. The old bowls club')}
                                 placeholderTextColor={colors.text.muted}
@@ -835,7 +863,7 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
                             />
                         </View>
 
-                        <View style={styles.field}>
+                        <View style={styles.field} onLayout={placed('pin')}>
                             <Text style={styles.label}>{t('PIN ON THE MAP *')}</Text>
                             <View style={styles.mapBox}>
                                 {HAS_MAPS_KEY ? (
@@ -907,9 +935,10 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
                         </View>
                         </>)}
 
-                        <View style={styles.field}>
+                        <View style={styles.field} onLayout={placed('description')}>
                             <Text style={styles.label}>{t('DESCRIPTION')}</Text>
                             <TextInput
+                                ref={boxRef('description')}
                                 style={[styles.input, styles.textArea]}
                                 placeholder={t('What is happening, and who is it for?')}
                                 placeholderTextColor={colors.text.muted}
@@ -932,7 +961,7 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
                             />
                         </View>
 
-                        <View style={styles.field}>
+                        <View style={styles.field} onLayout={placed('photo')}>
                             <Text style={styles.label}>{editOf && !editOf.values.photo ? t('PHOTO (OPTIONAL)') : t('PHOTO *')}</Text>
                             <View style={styles.photoRow}>
                                 {photo ? (
@@ -944,9 +973,10 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
                             </View>
                         </View>
 
-                        <View style={styles.field}>
+                        <View style={styles.field} onLayout={placed('note')}>
                             <Text style={styles.label}>{t('NOTE FOR PEOPLE WHO ARE GOING')}</Text>
                             <TextInput
+                                ref={boxRef('note')}
                                 style={[styles.input, styles.textArea]}
                                 placeholder={t('Gate code, parking, what to bring')}
                                 placeholderTextColor={colors.text.muted}
@@ -1008,12 +1038,14 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
                             </View>
                         )}
 
-                        <WhoSeesItRow
-                            reveal={reveal}
-                            // A host who can't host for the new audience is let go, so it never comes back with a later one.
-                            who={{ ...who, choose: (next) => { who.choose(next); setHostKey(h => (hostFits(h, next) ? h : 'me')); } }}
-                            everyoneOnly={enterpriseHosts ? t('{name} hosts for the whole community, so this event is not group-only.', { name: host.label }) : undefined}
-                        />
+                        <View onLayout={placed('audience')}>
+                            <WhoSeesItRow
+                                reveal={reveal}
+                                // A host who can't host for the new audience is let go, so it never comes back with a later one.
+                                who={{ ...who, choose: (next) => { who.choose(next); setHostKey(h => (hostFits(h, next) ? h : 'me')); } }}
+                                everyoneOnly={enterpriseHosts ? t('{name} hosts for the whole community, so this event is not group-only.', { name: host.label }) : undefined}
+                            />
+                        </View>
                         </>)}
                     </ScrollView>
                 </View>

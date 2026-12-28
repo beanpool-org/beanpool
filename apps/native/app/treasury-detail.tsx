@@ -7,7 +7,7 @@ import { router, useLocalSearchParams, useFocusEffect, ErrorBoundary } from 'exp
 
 export { ErrorBoundary };
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { StatusBar } from 'expo-status-bar';
+import { ChatStatusBar } from '../components/ChatStatusBar';
 import {
     getTreasuryDetail, getBalance, createConversationApi, treasuryPledge, reportAbuse, requestToJoinEnterprise,
     getEnterpriseThread, postEnterpriseThreadMessage, getEnterpriseLedger, readNodeTransactions, sentTransactionIds, type EnterpriseLedgerResponse
@@ -701,7 +701,7 @@ export default function TreasuryDetailScreen() {
 
     return (
         <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
-            <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
+            <ChatStatusBar dark={theme === 'dark'} />
             <View style={styles.header}>
                 <Pressable onPress={() => router.back()} style={styles.backButton} accessibilityRole="button" accessibilityLabel={t('Go back')}>
                     <MaterialCommunityIcons name="chevron-left" size={30} color={colors.text.heading} />

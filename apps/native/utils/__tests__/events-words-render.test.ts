@@ -476,9 +476,10 @@ describe('the event form in the pseudo-locale', () => {
         expect(byLabel(xx('Publishes your new event to the Market feed')) ?? host.querySelector(`[data-hint="${xx('Publishes your new event to the Market feed')}"]`)).not.toBeNull();
         expect(bypassing(host, MEMBERS, said())).toEqual([]);
 
-        // With no photo, the header's button asks for one and does nothing else; with one, it is Create.
+        // With nothing typed and no photo, the header's button is pressed and goes to the title, with its words.
         await click(byLabel(xx('Create event')), 'Create');
-        expect(said()).toEqual([]);
+        expect(said()).toEqual([xx('Almost there'), xx('Give the event a title.')]);
+        alerts.said.length = 0;
         await addPhoto();
         expect(byLabel(xx('Create event'))?.textContent).toBe(xx('Create'));
         expect(host.textContent).toContain(xx('Remove photo'));

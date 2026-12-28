@@ -52,7 +52,7 @@ import { MessageRequestsRow } from '../../components/MessageRequestsRow';
 import { OtherCommunityNotices } from '../../components/OtherCommunityNotices';
 import { RequestsElsewhereCards } from '../../components/RequestsElsewhereCards';
 import { useRequestsUnseen } from '../requests-seen';
-import { lightColors, darkColors } from '../../constants/colors';
+import { lightColors, darkColors, COLOUR_SETS } from '../../constants/colors';
 
 const ME = 'a'.repeat(64);
 const NODE = 'https://riverside.example';
@@ -104,7 +104,7 @@ describe('the Message requests row', () => {
             expect(dot()).not.toBeNull();
             expect(row()?.getAttribute('data-hint')).toBe('New since you last looked');
             const colors = dark ? darkColors : lightColors;
-            expect(style(dot()).backgroundColor).toBe(colors.feedback.danger.solid);
+            expect(style(dot()).backgroundColor).toBe(colors.feedback.danger.fg);
             // A card with a border: it reads as something to tap, not a heading.
             expect(style(row()).backgroundColor).toBe(colors.surface.card);
             expect(style(row()).borderWidth).toBe(1);
@@ -227,5 +227,29 @@ describe('requests in the phone\'s other communities (Marty, 19 Nov 2026, S0)', 
         expect(host.querySelector('[data-testid="message-requests-elsewhere-note"]')?.textContent).toBe('Something went wrong. Try again in a moment.');
         await show(createElement(RequestsElsewhereCards, { places: [], busy: false, onOpen: () => {} }));
         expect(host.textContent).toBe('');
+    });
+});
+
+// The dot is the row's only mark of a new request: the danger ink (as the web's), readable on the card in every look. The
+// danger fill it had was about 1.66:1 in the dark looks (the review of #3516).
+describe('the Message requests dot can be seen in every look', () => {
+    const luminance = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+        .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+        .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+    const contrast = (a: string, b: string) => {
+        const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+        return (hi + 0.05) / (lo + 0.05);
+    };
+
+    it.each(Object.entries(COLOUR_SETS))('%s: at least 3:1 on the card', (_name, colors) => {
+        const dot = colors.feedback.danger.fg;
+        expect(contrast(dot, colors.surface.card)).toBeGreaterThanOrEqual(3);
+    });
+
+    it.each([['light', false, lightColors], ['dark', true, darkColors]] as const)('the drawn dot takes it, %s', async (_n, dark, colors) => {
+        theme.dark = dark;
+        restart();
+        await show(createElement(MessageRequestsRow, { count: 1, unseen: true, onPress: () => {} }));
+        expect(style(dot()).backgroundColor).toBe(colors.feedback.danger.fg);
     });
 });

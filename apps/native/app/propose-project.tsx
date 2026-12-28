@@ -7,7 +7,7 @@ import { router, useLocalSearchParams, ErrorBoundary } from 'expo-router';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 export { ErrorBoundary };
-import { StatusBar } from 'expo-status-bar';
+import { ChatStatusBar } from '../components/ChatStatusBar';
 import { createEnterpriseApi } from '../utils/db';
 import { usePassingMessage } from '../utils/use-passing-message';
 import { AvatarPickerSheet } from '../components/AvatarPickerSheet';
@@ -155,7 +155,7 @@ export default function ProposeProjectModal() {
 
     return (
         <SafeAreaView style={styles.container}>
-            <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
+            <ChatStatusBar dark={theme === 'dark'} />
             <View style={styles.header}>
                 <Pressable onPress={() => router.back()} style={styles.backButton} accessibilityRole="button" accessibilityLabel={t('Close')}>
                     <MaterialCommunityIcons name="close" size={28} color={colors.text.inverse} />

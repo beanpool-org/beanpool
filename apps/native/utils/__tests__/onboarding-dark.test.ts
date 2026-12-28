@@ -38,7 +38,8 @@ describe('onboarding screens follow dark mode', () => {
     it.each(ONBOARDING_SCREENS)('%s sets light status-bar icons in dark', (rel) => {
         const src = read(rel);
         expect(src).not.toContain('<StatusBar style="dark" />');
-        expect(src).toContain("<StatusBar style={dark ? 'light' : 'dark'} />");
+        // By the drawn theme, and light over a sheet: components/ChatStatusBar.tsx.
+        expect(src).toContain('<ChatStatusBar dark={dark} />');
     });
 
     it('welcome hands its light or dark tokens to the shared parts that take a colours prop (they default to light)', () => {

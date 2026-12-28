@@ -59,7 +59,7 @@ import { doorKeeperWords, globalPlace } from '../utils/open-door-words';
 import { anchorUrl as currentAnchorUrl } from '../utils/node-post';
 import { addSavedNode, clearGuestNode } from '../utils/nodes';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { StatusBar } from 'expo-status-bar';
+import { ChatStatusBar } from '../components/ChatStatusBar';
 import { useGlobalSearchParams, router, useFocusEffect, ErrorBoundary } from 'expo-router';
 import * as Clipboard from 'expo-clipboard';
 
@@ -2800,7 +2800,7 @@ export default function WelcomeScreen() {
     if (mode === 'profileSetup' && pendingIdentity) {
         return (
             <SafeAreaView style={styles.container}>
-                <StatusBar style={dark ? 'light' : 'dark'} />
+                <ChatStatusBar dark={dark} />
                 <ScrollView key={mode} contentContainerStyle={styles.scroll}>
                     {/* ‹ only on an invite's join: a global join or a claim is done by this step (the node has the member), so
                         there is nothing to go back to: the door would only say "already a member", the claim "already owned". */}
@@ -2927,7 +2927,7 @@ export default function WelcomeScreen() {
         const button = wayBackButton(wayBackIsKept, next);
         return (
             <SafeAreaView style={styles.container}>
-                <StatusBar style={dark ? 'light' : 'dark'} />
+                <ChatStatusBar dark={dark} />
                 <ScrollView key={mode} contentContainerStyle={styles.scroll}>
                     <StepBar step="wayBack" flow={joinFlow} notify={notifyDue} busy={loading} onBack={handleSeedBackPress} />
                     <View style={styles.card}>
@@ -3233,7 +3233,7 @@ export default function WelcomeScreen() {
         const regName = ownerAddresses === undefined ? null : registrarNameOf(createAnchorUrl, ownerAddresses);
         return (
             <SafeAreaView style={styles.container}>
-                <StatusBar style={dark ? 'light' : 'dark'} />
+                <ChatStatusBar dark={dark} />
                 <ScrollView key={mode} contentContainerStyle={styles.scroll}>
                     <View style={styles.card}>
                         <Text style={styles.title} testID="owner-card-title">{claimedName ? t('You own {name}', { name: claimedName }) : t('You own this community')}</Text>
@@ -3307,7 +3307,7 @@ export default function WelcomeScreen() {
         );
         return (
             <SafeAreaView style={styles.container}>
-                <StatusBar style={dark ? 'light' : 'dark'} />
+                <ChatStatusBar dark={dark} />
                 <KeyboardAwareScrollView key="invite" contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" bottomOffset={24 + stepFooterHeight}>
                     <View style={styles.card} testID="your-invite">
                         <Text style={styles.title} accessibilityRole="header">{t('Your invite')}</Text>
@@ -3399,7 +3399,7 @@ export default function WelcomeScreen() {
         );
         return (
             <SafeAreaView style={styles.container}>
-                <StatusBar style={dark ? 'light' : 'dark'} />
+                <ChatStatusBar dark={dark} />
                 <KeyboardAwareScrollView ref={inviteStepScroll} key={mode} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" bottomOffset={24 + stepFooterHeight} onLayout={(e) => nameStepMeasured({ view: e.nativeEvent.layout.height }, true)}>
                     {/* ‹ is the front door. It waits while Join is out: its answer decides where the member goes (utils/invite-next.ts `runNext`). */}
                     <StepBar step="name" flow={joinFlow} wayBack={!skipWayBack} notify={notifyDue} busy={loading} onBack={() => leaveUnlessNextIsOut(nextOutRef, goBack)} backLabel={t('Back to Home')} />
@@ -3561,7 +3561,7 @@ export default function WelcomeScreen() {
         const doorSkipsWayBack = wayBackSkipped('global', wayBackKept({ signIn: doorKeepsSignInCopy(doorWay, globalDoorCopies), wordsTicked: false, before: keptBefore }));
         return (
             <SafeAreaView style={styles.container}>
-                <StatusBar style={dark ? 'light' : 'dark'} />
+                <ChatStatusBar dark={dark} />
                 <KeyboardAwareScrollView key={mode} contentContainerStyle={styles.scrollToEnd} keyboardShouldPersistTaps="handled" bottomOffset={24}>
                         <StepBar step="name" flow="global" wayBack={!doorSkipsWayBack} notify={notifyDue} busy={loading} />
                         <View style={styles.card}>
@@ -3778,7 +3778,7 @@ export default function WelcomeScreen() {
     if (mode === 'member') {
         return (
             <SafeAreaView style={styles.container}>
-                <StatusBar style={dark ? 'light' : 'dark'} />
+                <ChatStatusBar dark={dark} />
                 <ScrollView key={mode} contentContainerStyle={styles.scrollToEnd} keyboardShouldPersistTaps="handled">
                     <View style={styles.card}>
                         <Text style={styles.title} accessibilityRole="header">{t('🔑 Restore your account')}</Text>
@@ -3830,7 +3830,7 @@ export default function WelcomeScreen() {
         const hasOutgoingSeed = hasMnemonic(outgoingIdentity);
         return (
             <SafeAreaView style={styles.container}>
-                <StatusBar style={dark ? 'light' : 'dark'} />
+                <ChatStatusBar dark={dark} />
                 <KeyboardAwareScrollView key={mode} contentContainerStyle={styles.scrollToEnd} bottomOffset={24}>
                         <View style={styles.card}>
                             <Text style={styles.title}>{t("⚠️ Replace this phone's account?")}</Text>
@@ -3943,7 +3943,7 @@ export default function WelcomeScreen() {
     if (mode === 'recover') {
         return (
             <SafeAreaView style={styles.container}>
-                <StatusBar style={dark ? 'light' : 'dark'} />
+                <ChatStatusBar dark={dark} />
                 {/* "handled": with the keyboard up from the words, one tap on a community chip chooses it. */}
                     <KeyboardAwareScrollView key={mode} contentContainerStyle={styles.scrollToEnd} keyboardShouldPersistTaps="handled" bottomOffset={24}>
                     <View style={styles.card}>
@@ -4016,7 +4016,7 @@ export default function WelcomeScreen() {
         const anotherAddress = addressFieldShown(anchorAddressPick, recoveryAnchorUrl, restoreCommunityChoices(savedNodes));
         return (
             <SafeAreaView style={styles.container}>
-                <StatusBar style={dark ? 'light' : 'dark'} />
+                <ChatStatusBar dark={dark} />
                 {/* "handled", as the 12 words' screen: after typing an address, one tap on a sign-in starts it. Without it,
                     Android before API 30 swallowed that first tap while the field kept focus (measured on API 26). */}
                 <KeyboardAwareScrollView key={mode} contentContainerStyle={styles.scrollToEnd} keyboardShouldPersistTaps="handled" bottomOffset={24}>
@@ -4169,7 +4169,7 @@ export default function WelcomeScreen() {
         const waitingUntil = !ssoReleased && ssoWaiting?.holdId && ssoWaiting.until ? ssoWaiting.until : null;
         return (
             <SafeAreaView style={styles.container}>
-                <StatusBar style={dark ? 'light' : 'dark'} />
+                <ChatStatusBar dark={dark} />
                 <KeyboardAwareScrollView key={mode} contentContainerStyle={styles.scrollToEnd} keyboardShouldPersistTaps="handled" bottomOffset={24}>
                         <View style={styles.card}>
                             <Text style={styles.title} accessibilityRole="header">
@@ -4356,7 +4356,7 @@ export default function WelcomeScreen() {
     if (mode === 'home' && waitingToJoin && accountOnPhone) {
         return (
             <SafeAreaView style={styles.container}>
-                <StatusBar style={dark ? 'light' : 'dark'} />
+                <ChatStatusBar dark={dark} />
                 <ScrollView contentContainerStyle={styles.homeContent}>
                     <View style={styles.homeMain}>
                         <LanguageSwitch />
@@ -4386,7 +4386,7 @@ export default function WelcomeScreen() {
     // top: the line under Look around arrives after drawing and moves only what is under it. The language switch stays first.
     return (
         <SafeAreaView style={styles.container}>
-            <StatusBar style={dark ? 'light' : 'dark'} />
+            <ChatStatusBar dark={dark} />
             <ScrollView contentContainerStyle={styles.homeContent}>
                 <View style={styles.homeMain}>
                     {/* The language, before anything else: a small switch, never a step (director amendment 2). */}

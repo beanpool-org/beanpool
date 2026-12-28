@@ -33,7 +33,7 @@ export function MessageRequestsRow({ count, unseen, onPress }: { count: number; 
         icon: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: c.accent.tint },
         dot: {
             position: 'absolute', top: 0, right: 0, width: 10, height: 10, borderRadius: 5,
-            backgroundColor: c.feedback.danger.solid, borderWidth: 1.5, borderColor: c.surface.card,
+            backgroundColor: c.feedback.danger.fg, borderWidth: 1.5, borderColor: c.surface.card,
         },
         text: { flex: 1, fontSize: 15, fontWeight: '700', color: c.text.body },
         pill: { minWidth: 26, height: 22, paddingHorizontal: 7, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: c.surface.subtle, borderWidth: 1, borderColor: c.border.default },

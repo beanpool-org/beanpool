@@ -7,9 +7,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { WelcomePage } from './WelcomePage';
 import {
-    generateIdentity, identityFromMnemonic, importIdentity, loadIdentity, loadPendingJoin, savePendingJoin, seedViewedKey, PENDING_JOIN_TTL_MS,
+    generateIdentity, identityFromMnemonic, importIdentity, loadPendingJoin, savePendingJoin, PENDING_JOIN_TTL_MS,
     type BeanPoolIdentity, type PendingJoin,
 } from '../lib/identity';
+import { storedAccount } from '../lib/stored-account.test-support';
 import { generateMnemonic } from '../lib/mnemonic';
 import { resetCapturedAuthReturn } from '../lib/web-join';
 import { loadPendingLink } from '../lib/link-signin';
@@ -186,7 +187,7 @@ describe('after the door says yes: the same steps every new member has', () => {
         await waitFor(() => expect(onComplete).toHaveBeenCalledTimes(1));
         expect(onComplete.mock.calls[0][0]).toMatchObject({ publicKey: identity.publicKey, callsign: 'Alice2' });
         expect(persist).toHaveBeenCalledTimes(1);
-        expect((await loadIdentity())?.publicKey).toBe(identity.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(identity.publicKey);
         // The door registered the member: nothing registers or redeems again.
         expect(calls.some((c) => c.path === '/api/community/register' || c.path === '/api/invite/redeem')).toBe(false);
         expect(calls.filter((c) => c.path === '/api/join')).toHaveLength(1);
@@ -527,7 +528,8 @@ describe('a 12-words member who adds a sign-in from Safety Backup (review 416172
         await waitFor(() => expect(calls.filter((c) => c.path === '/api/members/preferences').map((c) => c.body.preferences)).toEqual([{ words_kept: true }]));
         expect(calls.filter((c) => c.path === '/api/funnel-event' && c.body?.event === 'protection_choice').map((c) => c.body.variant))
             .toEqual([oncePerPersonVariant('words')]);
-        expect(localStorage.getItem(seedViewedKey(identity.publicKey))).toBe('true');
+        // No note that the words were seen is kept in this browser.
+        expect(Object.keys(localStorage).filter((k) => /seed/i.test(k))).toEqual([]);
         // The words kept: no "Later" for Home's way-back card to show after (slice B2).
         expect(readWayBackHere(identity.publicKey)).toEqual({});
     });
@@ -578,7 +580,7 @@ describe('a join whose answer was lost (review 4106075404)', () => {
         // Step 3: the words the member never saw.
         await screen.findByText(/Your Safety Backup/);
         for (const w of identity.mnemonic!) expect(screen.getAllByText(w).length).toBeGreaterThan(0);
-        expect((await loadIdentity())?.publicKey).toBe(identity.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(identity.publicKey);
         expect(await loadPendingJoin()).toBeNull();
         expect(calls.some((c) => c.path.startsWith('/api/join'))).toBe(false);
         expect(onComplete).not.toHaveBeenCalled();
@@ -614,7 +616,7 @@ describe('a key restored here on the open door', () => {
         const pending = (await loadPendingJoin())!;
         expect(pending.restored).toBe(true);
         expect(pending.identity.mnemonic).toEqual(words);
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(onComplete).not.toHaveBeenCalled();
     });
 
@@ -625,7 +627,7 @@ describe('a key restored here on the open door', () => {
         await restoreWithWords(generateMnemonic());
         await waitFor(() => expect(onComplete).toHaveBeenCalledTimes(1));
         expect(onComplete.mock.calls[0][0]).toMatchObject({ callsign: 'Sam' });
-        expect((await loadIdentity())?.callsign).toBe('Sam');
+        expect((await storedAccount())?.callsign).toBe('Sam');
         expect(await loadPendingJoin()).toBeNull();
     });
 
@@ -638,7 +640,7 @@ describe('a key restored here on the open door', () => {
         await savePendingJoin({ identity, provider: 'google', nonce: null, startedAt: Date.now(), expiresAt: Date.now() + PENDING_JOIN_TTL_MS, restored: false });
         await restoreWithWords(generateMnemonic());
         await waitFor(() => expect(onComplete).toHaveBeenCalledTimes(1));
-        expect((await loadIdentity())?.callsign).toBe('Sam');
+        expect((await storedAccount())?.callsign).toBe('Sam');
         expect(await loadPendingJoin()).toBeNull();
     });
 
@@ -658,7 +660,7 @@ describe('a key restored here on the open door', () => {
         await restoreWithWords(generateMnemonic());
         // The earlier join's key is this browser's account now, with the steps and its 12 words to come; Sam isn't added.
         expect(await screen.findByTestId('joined-as-note')).toHaveTextContent('This browser had already joined as Alice');
-        expect(await loadIdentity()).toMatchObject({ publicKey: identity.publicKey, mnemonic: identity.mnemonic });
+        expect(await storedAccount()).toMatchObject({ publicKey: identity.publicKey, mnemonic: identity.mnemonic });
         expect(await loadPendingJoin()).toBeNull();
         expect(calls.some((c) => c.path === `/api/community/membership/${identity.publicKey}`)).toBe(true);
         expect(onComplete).not.toHaveBeenCalled();
@@ -671,7 +673,7 @@ describe('a key restored here on the open door', () => {
         await restoreWithWords(generateMnemonic());
         expect(await screen.findByText("Can't reach the community right now. Try again in a minute.")).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Recover Identity' })).toBeInTheDocument();
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(onComplete).not.toHaveBeenCalled();
     });
 
@@ -690,7 +692,7 @@ describe('a key restored here on the open door', () => {
         await restoreWithWords(words);
 
         expect(await screen.findByTestId('join-held')).toHaveTextContent('may still go through');
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(await loadPendingJoin()).toMatchObject({ identity: { publicKey: identity.publicKey }, sentAt: t0 });
         expect(calls.some((c) => c.path === `/api/community/membership/${identity.publicKey}`)).toBe(true);
         expect(onComplete).not.toHaveBeenCalled();
@@ -701,7 +703,7 @@ describe('a key restored here on the open door', () => {
         fireEvent.click(await screen.findByTestId('join-abandon-confirm'));
         await waitFor(() => expect(onComplete).toHaveBeenCalledTimes(1));
         expect(onComplete.mock.calls[0][0]).toMatchObject({ publicKey: sam.publicKey });
-        expect((await loadIdentity())?.publicKey).toBe(sam.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(sam.publicKey);
         expect(await loadPendingJoin()).toBeNull();
     });
 });
@@ -731,7 +733,7 @@ describe('a join that went out is settled wherever the page lands, the door open
         fireEvent.click(screen.getByTitle('Green Bean'));
         expect(screen.queryByTestId('front-door')).toBeNull();
         expect(probed(calls, identity.publicKey)).toBe(true);
-        expect(await loadIdentity()).toMatchObject({ publicKey: identity.publicKey, mnemonic: identity.mnemonic });
+        expect(await storedAccount()).toMatchObject({ publicKey: identity.publicKey, mnemonic: identity.mnemonic });
         expect(await loadPendingJoin()).toBeNull();
         fireEvent.click(screen.getByTestId('photo-step-next'));
         await screen.findByText(/Your Safety Backup/);
@@ -758,7 +760,7 @@ describe('a join that went out is settled wherever the page lands, the door open
         fireEvent.change(await screen.findByLabelText('Recovery word 1'), { target: { value: words.join(' ') } });
         fireEvent.click(screen.getByRole('button', { name: 'Recover Identity' }));
         await waitFor(() => expect(onComplete).toHaveBeenCalledTimes(1));
-        expect((await loadIdentity())?.publicKey).toBe(sam.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(sam.publicKey);
     });
 
     it('the door shut, a join sent two minutes ago that the node does not have yet: the member is told to wait, never shown the invite page, and checking again after the window lets the page go on', async () => {
@@ -771,7 +773,7 @@ describe('a join that went out is settled wherever the page lands, the door open
         // The door is shut: nothing offers to join again.
         expect(screen.queryByRole('button', { name: /Finish joining/ })).toBeNull();
         expect(screen.queryByText(/No invite needed/)).toBeNull();
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
 
         vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 10 * MIN);
         fireEvent.click(screen.getByRole('button', { name: 'Check again' }));
@@ -797,7 +799,7 @@ describe('a join that went out is settled wherever the page lands, the door open
         reachable = true;
         fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
         await screen.findByText('Choose your look');
-        expect((await loadIdentity())?.publicKey).toBe(identity.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(identity.publicKey);
     });
 
     it('the invite page, and another tab sends a join before the member uses an invite: that join is settled first, and no identity is made', async () => {
@@ -819,7 +821,7 @@ describe('a join that went out is settled wherever the page lands, the door open
 
         expect(await screen.findByTestId('join-held')).toHaveTextContent('may still go through');
         expect(probed(calls, identity.publicKey)).toBe(true);
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(calls.some((c) => c.path.startsWith('/api/invite/redeem'))).toBe(false);
         expect(onComplete).not.toHaveBeenCalled();
     });
@@ -843,7 +845,7 @@ describe('one browser, one account on the welcome page too (review 4106962020, d
         fireEvent.click(screen.getByTestId('name-step-join'));
 
         expect(await screen.findByTestId('welcome-held')).toHaveTextContent('Alice');
-        expect(await loadIdentity()).toMatchObject({ publicKey: identity.publicKey, mnemonic: identity.mnemonic });
+        expect(await storedAccount()).toMatchObject({ publicKey: identity.publicKey, mnemonic: identity.mnemonic });
         expect(calls.some((c) => c.path.startsWith('/api/invite/redeem'))).toBe(false);
         fireEvent.click(screen.getByRole('button', { name: 'Open Alice' }));
         expect(onComplete).toHaveBeenCalledTimes(1);
@@ -863,7 +865,7 @@ describe('one browser, one account on the welcome page too (review 4106962020, d
         fireEvent.click(screen.getByRole('button', { name: 'Recover Identity' }));
 
         expect(await screen.findByTestId('welcome-held')).toHaveTextContent('Alice');
-        expect((await loadIdentity())?.publicKey).toBe(identity.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(identity.publicKey);
         expect(onComplete).not.toHaveBeenCalled();
     });
 });

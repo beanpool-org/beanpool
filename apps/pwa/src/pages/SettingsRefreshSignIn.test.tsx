@@ -36,6 +36,8 @@ const LINE = "This sign-in's copy was made before your community's server could 
 
 function renderSettings(linkResult: any = null, who: any = identity) {
     render(<SettingsPage identity={who} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} linkResult={linkResult} />);
+    // The sign-in's block is on Your way back in; a result is said where Settings opens.
+    if (!linkResult) fireEvent.click(screen.getByTestId('settings-way-back'));
 }
 
 beforeEach(() => {

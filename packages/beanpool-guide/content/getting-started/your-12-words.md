@@ -29,7 +29,7 @@ Your account is not a password kept by someone else. It is a key kept on your ph
 The recovery kit is one printable page: your 12 words in order, your community's name and address, the date you made it, and the steps to get back in on a phone and in a web browser. It does not say whose account it is. It is optional: you can carry on without it.
 
 - **On the phone**: next to your 12 words (on **Keep a way back in** when you join, once you tap **Write down 12 words**, and in Settings), tap **Print your recovery kit** to print it, or **Save as PDF** to make a PDF and choose where it goes. Before saving, the app warns: "Keep this file off cloud backups and chats. Anyone who has it can sign in as you." The phone deletes its own copy of the PDF afterwards.
-- **In the web app**: next to your 12 words (when you join, and in Settings under **View Recovery Phrase**), click **Print or save your recovery kit**. The app warns: "Keep this page or file off cloud backups and chats. Anyone who has it can sign in as you." Click **Continue** for your browser's print dialog. To keep a PDF instead of paper, choose **Save as PDF** there.
+- **In the web app**: next to your 12 words (when you join, and in **Settings** under **Your way back in**, once they are showing), click **Print or save your recovery kit**. The app warns: "Keep this page or file off cloud backups and chats. Anyone who has it can sign in as you." Click **Continue** for your browser's print dialog. To keep a PDF instead of paper, choose **Save as PDF** there.
 - Keep the page as you would the words: anyone who has it can sign in as you.
 
 ## Where to see them again
@@ -43,7 +43,7 @@ On the phone:
 
 The words also hide when you leave that screen, or leave the app for 15 seconds or more, and the phone asks again next time. A lock screen check that takes more than two minutes shows nothing: tap again.
 
-In the web app, **View Recovery Phrase** under **Account & Identity** shows them straight away.
+In the web app the path is the same, and there is no lock to pass: **Show my 12 words** shows them at the tap, and never before it. They go again when you tap **Hide**, leave that screen, switch to another tab, put the browser out of sight, or open another page over it. **Copy** puts them on your clipboard for a minute. In a browser that never had them, **Your way back in** says **This browser has no copy of your 12 words**, and what brings your account back instead.
 
 A phone restored with a sign-in account gets your 12 words back only if that sign-in account was linked from a phone that had them, on an up-to-date app. Otherwise the phone has no copy of them: they can't be rebuilt from a sign-in. **Your way back in** says **This phone has no copy of your 12 words**. On that phone a linked sign-in account is how you get back in, so keep one linked there.
 
@@ -67,7 +67,7 @@ The app says so when you join, beside your words (**Keep a way back in**; in a w
 - **Show my 12 words** opens **Your way back in** in **Settings**, where you can see them again.
 - **I still have my 12 words** puts the card away for good. **Add a sign-in** stays in **Your way back in**.
 
-In the web app the card is headed **Your way back in**, with **See my 12 words**, **I still have my 12 words** and, where your community takes one, **Add a sign-in**. **✕** puts it away, there and on your phone: it comes back on the same days as on the phone, but for the 90 days only Beans or an open deal count (the web app's **Home** doesn't know your listings or your role). **See my 12 words** shows them, and the card stays: tap **I still have my 12 words** once they are written down. It stays at the top of **Settings** until you do, or until you add a sign-in.
+In the web app the card is headed **Your way back in**, with **Show my 12 words**, **I still have my 12 words** and, where your community takes one, **Add a sign-in**. **✕** puts it away, there and on your phone: it comes back on the same days as on the phone, but for the 90 days only Beans or an open deal count (the web app's **Home** doesn't know your listings or your role). **Show my 12 words** opens **Your way back in** in **Settings**, where you tap to see them, and the card stays: tap **I still have my 12 words** once they are written down. It stays at the top of **Settings** until you do, or until you add a sign-in. Ticking **I've written them down** under your words does the same.
 
 An account made with 12 words also starts slower than one made with a sign-in, for its first week. See "Reporting a problem" for its limits, and why.
 
@@ -95,4 +95,4 @@ A sign-in account you link from a phone that has your 12 words keeps them too, s
 
 ## In a web browser
 
-On the global community, a sign-in you join with in a browser is kept as a second way back: Settings shows **Sign-in recovery: connected**. Its copy is kept on the global community's server, and **Safety Backup** and Settings say so. In a cleared or new browser, tap **Already have BeanPool?**, then **Use my sign-in**, and it brings your account back, with its 12 words (see "Using BeanPool in a web browser"). If you join there with 12 words instead, they are your only way back until you add a sign-in: a card called **One way back** says so, with **See my 12 words** and **Add a sign-in**, after you join and in Settings. On other communities the web app has no sign-in recovery, and your 12 words are the way back. Browsers can also clear saved data, so write the words down before you rely on the web app.
+On the global community, a sign-in you join with in a browser is kept as a second way back: in **Settings**, **Your way back in** shows it as **Connected**. Its copy is kept on the global community's server, and **Safety Backup** and **Your way back in** say so. In a cleared or new browser, tap **Already have BeanPool?**, then **Use my sign-in**, and it brings your account back, with its 12 words (see "Using BeanPool in a web browser"). If you join there with 12 words instead, they are your only way back until you add a sign-in: the **Your way back in** card says so, with **Show my 12 words** and **Add a sign-in**, on **Home** and in **Settings**. On other communities the web app has no sign-in recovery, and your 12 words are the way back. Browsers can also clear saved data, so write the words down before you rely on the web app.

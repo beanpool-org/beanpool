@@ -1,8 +1,9 @@
 /**
- * Settings → Account & Identity: whether a sign-in also brings this account back (G11-c), read from the node's own
- * list. Both states, and the case where the node could not be asked, which draws nothing rather than a guess. A browser
- * restored from a copy without words has no `mnemonic`: it is never told to rely on, save or view its 12 words, and
- * each place that promised them (the sign-in line, the banner, View Recovery Phrase; signing out has its own sheet, components/SignOutSheet.test.tsx) says what is true.
+ * Settings → Your way back in: whether a sign-in also brings this account back (G11-c), read from the node's own list,
+ * on the one row and its screen (slice AS5). Both states, and the case where the node could not be asked, which says so
+ * rather than guess. A browser restored from a copy without words has none stored: it is never told to rely on, save or
+ * view its 12 words, and each place that promised them (the sign-in's block, the words' own; signing out has its own
+ * sheet, components/SignOutSheet.test.tsx) says what is true.
  */
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -36,6 +37,17 @@ const noWordsIdentity: any = { publicKey: 'me-pk', privateKey: 'priv', callsign:
 function renderSettings(who: any = identity) {
     render(<SettingsPage identity={who} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
 }
+/** Settings, and in it the one row's screen, where the sign-in's block is. */
+function renderWayBack(who: any = identity) {
+    renderSettings(who);
+    fireEvent.click(screen.getByTestId('settings-way-back'));
+}
+const signInBlock = () => screen.getByTestId('way-back-sign-in');
+/** What the row says is kept, on the way back to the menu. */
+async function rowLine() {
+    fireEvent.click(screen.getByRole('button', { name: '← Back to Settings' }));
+    return (await screen.findByTestId('settings-way-back')).querySelector('[data-testid="settings-way-back-line"]')?.textContent ?? null;
+}
 
 beforeEach(() => {
     localStorage.clear();
@@ -48,26 +60,27 @@ afterEach(() => {
 });
 
 describe('Settings: sign-in recovery', () => {
-    it('connected: says which sign-in, and the words banner no longer says they are the only way', async () => {
+    it('connected: says which sign-in, and the row says it is a way back', async () => {
         vi.mocked(api.getSignInRecovery).mockResolvedValue(['google']);
-        renderSettings();
+        renderWayBack();
         const line = await screen.findByTestId('signin-recovery');
-        expect(line).toHaveTextContent('Sign-in recovery: connected (Google)');
+        expect(signInBlock()).toHaveTextContent('A sign-in✓ Connected');
         expect(line).toHaveTextContent('Signing in with Google also brings this account back, as your 12 words do.');
         // Recovery seal S3 (card sso-copy-lock, D-2 = a): who can open the copy, under the connected sign-in.
         expect(SIGN_IN_COPY_OPENERS).toBe("The people who run your community's server can open the copy of your account kept for your sign-in, because their server checks your sign-in. A stolen copy of the server's database can't.");
         expect(SIGN_IN_COPY_WORDS_ONLY).toBe('If you would rather nobody but you could get in, use only your 12 words.');
         expect(screen.getByTestId('signin-recovery-openers').textContent).toBe("The people who run your community's server can open the copy of your account kept for your sign-in, because their server checks your sign-in. A stolen copy of the server's database can't. If you would rather nobody but you could get in, use only your 12 words.");
         expect(line).toContainElement(screen.getByTestId('signin-recovery-openers'));
-        expect(screen.getByText(/and so does signing in with Google\./)).toBeInTheDocument();
-        expect(screen.queryByText('only', { selector: 'strong' })).toBeNull();
+        // The words are never said to be the only way, and the row on the menu names the sign-in.
+        expect(document.body.textContent).not.toMatch(/\bonly\b way/);
+        expect(await rowLine()).toBe('Google sign-in');
     });
 
     it('connected, but this browser has no 12 words: who can open the copy, and never "use only your 12 words"', async () => {
         vi.mocked(api.getSignInRecovery).mockResolvedValue(['google']);
-        renderSettings(noWordsIdentity);
+        renderWayBack(noWordsIdentity);
         const line = await screen.findByTestId('signin-recovery');
-        expect(line).toHaveTextContent('Sign-in recovery: connected (Google)');
+        expect(signInBlock()).toHaveTextContent('A sign-in✓ Connected');
         expect(screen.getByTestId('signin-recovery-openers').textContent).toBe(SIGN_IN_COPY_OPENERS);
         expect(line).not.toHaveTextContent(/12 words\./);
         expect(line).not.toHaveTextContent(/use only your/);
@@ -79,26 +92,26 @@ describe('Settings: sign-in recovery', () => {
 
     it('two sign-ins (a phone connected another): both named', async () => {
         vi.mocked(api.getSignInRecovery).mockResolvedValue(['google', 'apple']);
-        renderSettings();
-        expect(await screen.findByTestId('signin-recovery')).toHaveTextContent('Sign-in recovery: connected (Google and Apple)');
+        renderWayBack();
+        expect(await screen.findByTestId('signin-recovery')).toHaveTextContent('Signing in with Google and Apple also brings this account back');
+        expect(await rowLine()).toBe('Google sign-in · Apple sign-in');
     });
 
     it('not connected: says so, and the words are the way back', async () => {
         vi.mocked(api.getSignInRecovery).mockResolvedValue([]);
-        renderSettings();
+        renderWayBack();
         const line = await screen.findByTestId('signin-recovery');
-        expect(line).toHaveTextContent('Sign-in recovery: not connected');
+        expect(signInBlock()).toHaveTextContent('A sign-inNot connected');
         expect(line).toHaveTextContent('Your 12 words are the way back to this account.');
         expect(screen.queryByTestId('signin-recovery-openers')).toBeNull();
         expect(line).not.toHaveTextContent(/can open the copy/);
-        expect(screen.getByText('only', { selector: 'strong' })).toBeInTheDocument();
     });
 
     // Vault rethink VR0: where the copy is, from the server's own list (the web app has no key vault client, so a copy the
     // phone app put at the vault is never on it, and the line never names the vault).
     it("connected: this community's server keeps the copy; not connected: it keeps none; both under the way back", async () => {
         vi.mocked(api.getSignInRecovery).mockResolvedValue(['google']);
-        renderSettings();
+        renderWayBack();
         const line = await screen.findByTestId('signin-recovery');
         const where = screen.getByTestId('signin-recovery-where');
         expect(where.textContent).toBe("This community's server keeps the copy of your account that your sign-in opens.");
@@ -109,14 +122,14 @@ describe('Settings: sign-in recovery', () => {
         cleanup();
 
         vi.mocked(api.getSignInRecovery).mockResolvedValue([]);
-        renderSettings(noWordsIdentity);
+        renderWayBack(noWordsIdentity);
         await screen.findByTestId('signin-recovery');
         expect(screen.getByTestId('signin-recovery-where').textContent).toBe("This community's server keeps no copy of your account that a sign-in opens.");
         cleanup();
 
         // A list naming only a sign-in the app no longer offers (an old GitHub copy): never "keeps no copy".
         vi.mocked(api.getSignInRecovery).mockResolvedValue(['github']);
-        renderSettings();
+        renderWayBack();
         await screen.findByTestId('signin-recovery');
         expect(screen.queryByTestId('signin-recovery-where')).toBeNull();
     });
@@ -126,7 +139,7 @@ describe('Settings: sign-in recovery', () => {
         const NONE = { memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: 'local' as const, recoveryCopies: 'none' as const };
         vi.mocked(api.getCommunityInfo).mockResolvedValue(NONE);
         vi.mocked(api.getSignInRecovery).mockResolvedValue([]);
-        renderSettings();
+        renderWayBack();
         await waitFor(() => expect(screen.getByTestId('signin-recovery-where').textContent)
             .toBe("This community keeps no copies of members' accounts: your 12 words are your way back here."));
         cleanup();
@@ -134,7 +147,7 @@ describe('Settings: sign-in recovery', () => {
 
         vi.mocked(api.getCommunityInfo).mockResolvedValue(NONE);
         vi.mocked(api.getSignInRecovery).mockResolvedValue(['google']);
-        renderSettings();
+        renderWayBack();
         await waitFor(() => expect(screen.getByTestId('signin-recovery-where').textContent)
             .toBe("This community's server keeps the copy of your account that your sign-in opens. This community keeps no new copies now. This one stays until you remove it."));
         cleanup();
@@ -143,7 +156,7 @@ describe('Settings: sign-in recovery', () => {
         // `server` and `vault` read as before: the web app keeps its own copy on this server either way.
         vi.mocked(api.getCommunityInfo).mockResolvedValue({ ...NONE, recoveryCopies: 'server' });
         vi.mocked(api.getSignInRecovery).mockResolvedValue([]);
-        renderSettings();
+        renderWayBack();
         await screen.findByTestId('signin-recovery');
         await waitFor(() => expect(api.getCommunityInfo).toHaveBeenCalled());
         expect(screen.getByTestId('signin-recovery-where').textContent).toBe("This community's server keeps no copy of your account that a sign-in opens.");
@@ -153,7 +166,7 @@ describe('Settings: sign-in recovery', () => {
     // copies, its sign-in only lifts the limits, as the phone's add-a-sign-in sheet says.
     it("a community that keeps no copies: the one-way-back card's sign-in promises no copy and no way back", async () => {
         const NONE = { memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: 'global' as const, recoveryCopies: 'none' as const };
-        // The card's word is the node's Home answer (components/OneWayBack.tsx useWayBackWord): the 12-words door's own member, no sign-in.
+        // The card's word is the node's Home answer (lib/way-back-answer.ts): the 12-words door's own member, no sign-in.
         const wordsOnly = {
             notModified: false, etag: null,
             answer: {
@@ -184,70 +197,69 @@ describe('Settings: sign-in recovery', () => {
         }
     });
 
-    it('the node could not be asked: no line at all, and the banner as it was', async () => {
+    it("the node could not be asked: it says so, nothing is said of a sign-in, and the row says nothing", async () => {
         vi.mocked(api.getSignInRecovery).mockResolvedValue(null);
-        renderSettings();
-        await screen.findByText('View Recovery Phrase');
-        await vi.waitFor(() => expect(api.getSignInRecovery).toHaveBeenCalled());
+        renderWayBack();
+        await waitFor(() => expect(signInBlock()).toHaveTextContent("A sign-inCouldn't check right now"));
         expect(screen.queryByTestId('signin-recovery')).toBeNull();
-        expect(screen.getByText('only', { selector: 'strong' })).toBeInTheDocument();
+        expect(await rowLine()).toBeNull();
+        expect(screen.getByTestId('settings-way-back')).toHaveAccessibleName('Your way back in');
     });
 
-    it('with the words: the banner and View Recovery Phrase say what they always said', async () => {
-        vi.mocked(api.getSignInRecovery).mockResolvedValue(['google']);
+    it('while the node is asked: "Checking…", on the row and on the screen, and never that nothing is kept', async () => {
+        vi.mocked(api.getSignInRecovery).mockReturnValue(new Promise(() => {}));
         renderSettings();
-        await screen.findByTestId('signin-recovery');
-        expect(screen.getByText(/You haven't saved your recovery phrase yet/)).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: /View & Save Recovery Phrase/ })).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: /View Recovery Phrase.*View your 12-word backup seed/ })).toBeInTheDocument();
+        expect(screen.getByTestId('settings-way-back-line').textContent).toBe('Checking…');
+        fireEvent.click(screen.getByTestId('settings-way-back'));
+        expect(signInBlock()).toHaveTextContent('A sign-inChecking…');
+        expect(document.body.textContent).not.toMatch(/Not kept safe yet|Not connected/);
     });
 
-    it('with the words, the words screen shows them and says to write them down', async () => {
+    it('with the words: not one of them on the row or the screen; the words screen shows them at the tap, English and marked never to translate', async () => {
         vi.mocked(api.getSignInRecovery).mockResolvedValue(['google']);
-        renderSettings();
+        renderWayBack();
         await screen.findByTestId('signin-recovery');
-        fireEvent.click(screen.getByRole('button', { name: /View Recovery Phrase.*View your 12-word backup seed/ }));
+        expect(document.body.textContent).not.toMatch(/abandon|absorb|absurd|accident/);
+        expect(screen.queryByTestId('seed-words')).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: 'Show my 12 words' }));
         expect(await screen.findByText('abandon')).toBeInTheDocument();
-        expect(screen.getByText(/Write these words on paper/)).toBeInTheDocument();
+        expect(screen.getByLabelText("I've written them down")).not.toBeChecked();
         expect(screen.queryByTestId('seed-not-here')).toBeNull();
         // English in every language, and never rewritten by the browser's page translation (#1947 confirmation N-B).
         const grid = screen.getByTestId('seed-words');
-        expect(grid).toHaveTextContent('abandon');
+        expect([...grid.querySelectorAll('li')].map((li) => li.lastElementChild!.textContent)).toEqual(WORDS);
         expect(grid).toHaveAttribute('translate', 'no');
         expect(grid).toHaveClass('notranslate');
     });
 
     describe('a browser without its 12 words', () => {
-        it('connected: no "save your recovery phrase" banner, and View Recovery Phrase says they are not here', async () => {
+        it('connected: nothing asks for its words, and its block says they are not here', async () => {
             vi.mocked(api.getSignInRecovery).mockResolvedValue(['google']);
-            renderSettings(noWordsIdentity);
+            renderWayBack(noWordsIdentity);
             await screen.findByTestId('signin-recovery');
-            expect(screen.queryByText(/You haven't saved your recovery phrase yet/)).toBeNull();
-            expect(screen.queryByRole('button', { name: /View & Save Recovery Phrase/ })).toBeNull();
-            expect(screen.queryByText(/View your 12-word backup seed/)).toBeNull();
-            expect(screen.getByRole('button', { name: /View Recovery Phrase.*Not saved in this browser/ })).toBeInTheDocument();
+            expect(screen.queryByRole('button', { name: 'Show my 12 words' })).toBeNull();
+            expect(screen.queryByText('They open your account on any phone or computer.')).toBeNull();
+            expect(screen.getByTestId('way-back-words')).toHaveTextContent('This browser has no copy of your 12 words.');
+            expect(await rowLine()).toBe('Google sign-in');
         });
 
         it('not connected: the line says the words are not here, and what is left', async () => {
             vi.mocked(api.getSignInRecovery).mockResolvedValue([]);
-            renderSettings(noWordsIdentity);
+            renderWayBack(noWordsIdentity);
             const line = await screen.findByTestId('signin-recovery');
-            expect(line).toHaveTextContent('Sign-in recovery: not connected');
+            expect(signInBlock()).toHaveTextContent('A sign-inNot connected');
             expect(screen.getByTestId('signin-recovery-way-back').textContent).toBe(
                 "Your 12 words aren't saved in this browser. If you have them written down, they bring your account back. If you don't, only a phone that has this account can.");
             expect(line).not.toHaveTextContent(/are the way back to this account/);
-            expect(screen.queryByText(/You haven't saved your recovery phrase yet/)).toBeNull();
-            expect(screen.queryByText('only', { selector: 'strong' })).toBeNull();
         });
 
-        it('the node could not be asked: no line, no banner, and View Recovery Phrase still says they are not here', async () => {
+        it('the node could not be asked: no line, and its block still says the words are not here', async () => {
             vi.mocked(api.getSignInRecovery).mockResolvedValue(null);
-            renderSettings(noWordsIdentity);
-            await screen.findByText('View Recovery Phrase');
-            await vi.waitFor(() => expect(api.getSignInRecovery).toHaveBeenCalled());
+            renderWayBack(noWordsIdentity);
+            await waitFor(() => expect(signInBlock()).toHaveTextContent("Couldn't check right now"));
             expect(screen.queryByTestId('signin-recovery')).toBeNull();
-            expect(screen.queryByText(/You haven't saved your recovery phrase yet/)).toBeNull();
-            expect(screen.getByRole('button', { name: /View Recovery Phrase.*Not saved in this browser/ })).toBeInTheDocument();
+            expect(screen.getByTestId('seed-not-here')).toHaveTextContent('This browser has no copy of your 12 words.');
+            expect(await rowLine()).toBeNull();
         });
 
         it.each([
@@ -256,18 +268,14 @@ describe('Settings: sign-in recovery', () => {
             ['not known', null, 'If you have them written down, they bring your account back, and so does any sign-in connected to it.'],
         ] as const)('%s: the words screen says they can\'t be shown and what brings the account back, and asks to write down nothing', async (_, enrolled, wayBack) => {
             vi.mocked(api.getSignInRecovery).mockResolvedValue(enrolled as string[] | null);
-            renderSettings(noWordsIdentity);
-            await vi.waitFor(() => expect(api.getSignInRecovery).toHaveBeenCalled());
-            // The node's answer lands before the screen is opened.
-            await new Promise(r => setTimeout(r, 0));
-            fireEvent.click(screen.getByRole('button', { name: /View Recovery Phrase/ }));
+            renderWayBack(noWordsIdentity);
             const box = await screen.findByTestId('seed-not-here');
             expect(waysBackWithoutWords(enrolled as string[] | null)).toBe(wayBack);
-            expect(box).toHaveTextContent("Your 12 words aren't saved in this browser, so they can't be shown here.");
-            expect(box).toHaveTextContent(wayBack);
-            expect(screen.queryByText(/generated without seed phrase storage/)).toBeNull();
-            expect(screen.queryByText(/Write these words on paper/)).toBeNull();
-            expect(screen.queryByRole('button', { name: /Copy All Words/ })).toBeNull();
+            expect(box).toHaveTextContent('This browser has no copy of your 12 words.');
+            await waitFor(() => expect(box).toHaveTextContent(wayBack));
+            expect(screen.queryByTestId('seed-words')).toBeNull();
+            expect(screen.queryByLabelText("I've written them down")).toBeNull();
+            expect(screen.queryByRole('button', { name: /^(Copy|Show my 12 words|Save a recovery kit.*)$/ })).toBeNull();
         });
     });
 });
@@ -286,7 +294,7 @@ describe('Settings: on your phone later, and the global community (W1)', () => {
     it('at global.beanpool.org, connected: Global community and your 12 words, and Recover with Social; no Global community row', async () => {
         vi.mocked(api.getCommunityInfo).mockResolvedValue(OURS);
         vi.mocked(api.getSignInRecovery).mockResolvedValue(['google']);
-        renderSettings();
+        renderWayBack();
         const card = await screen.findByTestId('signin-recovery');
         await waitFor(() => expect(screen.getByTestId('signin-recovery-phone-later')).toHaveTextContent(/choose Global community/));
         expect(lines()).toEqual([
@@ -294,13 +302,14 @@ describe('Settings: on your phone later, and the global community (W1)', () => {
             'If you joined with Google, Recover with Social works too.',
         ]);
         expect(card).toContainElement(screen.getByTestId('signin-recovery-phone-later'));
+        await rowLine();
         expect(screen.queryByTestId('settings-global-community')).toBeNull();
     });
 
     it('not connected: the words line alone, never Recover with Social', async () => {
         vi.mocked(api.getCommunityInfo).mockResolvedValue(OURS);
         vi.mocked(api.getSignInRecovery).mockResolvedValue([]);
-        renderSettings();
+        renderWayBack();
         await screen.findByTestId('signin-recovery');
         await waitFor(() => expect(screen.getByTestId('signin-recovery-phone-later')).toHaveTextContent(/choose Global community/));
         expect(lines()).toEqual(['To use BeanPool on your phone later: install the app, tap I\'ve used BeanPool before, choose Global community and type your 12 words.']);
@@ -310,7 +319,7 @@ describe('Settings: on your phone later, and the global community (W1)', () => {
     it('a browser without its 12 words is never told to type them: the sign-in line alone, saying how onto a phone', async () => {
         vi.mocked(api.getCommunityInfo).mockResolvedValue(OURS);
         vi.mocked(api.getSignInRecovery).mockResolvedValue(['google']);
-        renderSettings(noWordsIdentity);
+        renderWayBack(noWordsIdentity);
         await screen.findByTestId('signin-recovery');
         await waitFor(() => expect(screen.getByTestId('signin-recovery-phone-later')).toHaveTextContent(/Recover with Social/));
         // Review 4302869392: on its own, never "works too" pointing at a line that isn't drawn.
@@ -320,7 +329,7 @@ describe('Settings: on your phone later, and the global community (W1)', () => {
     it('a browser without its 12 words on a local community: the sign-in line names its address', async () => {
         vi.mocked(api.getCommunityInfo).mockResolvedValue(LOCAL);
         vi.mocked(api.getSignInRecovery).mockResolvedValue(['google']);
-        renderSettings(noWordsIdentity);
+        renderWayBack(noWordsIdentity);
         await screen.findByTestId('signin-recovery');
         await waitFor(() => expect(screen.getByTestId('signin-recovery-phone-later')).toHaveTextContent(/Recover with Social/));
         expect(lines()).toEqual([
@@ -344,6 +353,8 @@ describe('Settings: on your phone later, and the global community (W1)', () => {
         expect(row).toHaveTextContent(about);
         expect(row).toHaveAccessibleDescription(about);
         // jsdom serves the page at http://localhost:3000: the address keeps its port (review 4302869884).
+        fireEvent.click(screen.getByTestId('settings-way-back'));
+        await screen.findByTestId('signin-recovery-phone-later');
         expect(lines()).toEqual(["To use BeanPool on your phone later: install the app, tap I've used BeanPool before and type your 12 words and this community's address, localhost:3000."]);
     });
 
@@ -354,7 +365,7 @@ describe('Settings: on your phone later, and the global community (W1)', () => {
         try {
             vi.mocked(api.getCommunityInfo).mockResolvedValue({ ...LOCAL, addresses: ['mynode.example.org'] });
             vi.mocked(api.getSignInRecovery).mockResolvedValue(['google']);
-            renderSettings();
+            renderWayBack();
             await screen.findByTestId('signin-recovery');
             await waitFor(() => expect(screen.getByTestId('signin-recovery-phone-later')).toHaveTextContent(/12 words/));
             expect(lines()).toEqual([
@@ -365,7 +376,7 @@ describe('Settings: on your phone later, and the global community (W1)', () => {
             resetCommunityInfoOnce();
 
             // The same for a browser without its words, in the sign-in line that stands alone.
-            renderSettings(noWordsIdentity);
+            renderWayBack(noWordsIdentity);
             await screen.findByTestId('signin-recovery');
             await waitFor(() => expect(screen.getByTestId('signin-recovery-phone-later')).toHaveTextContent(/Recover with Social/));
             expect(lines()).toEqual([
@@ -379,16 +390,18 @@ describe('Settings: on your phone later, and the global community (W1)', () => {
     it('a node that names no global community, or one that cannot be asked: no row, never a guess at ours', async () => {
         vi.mocked(api.getCommunityInfo).mockResolvedValue(LOCAL);
         vi.mocked(api.getSignInRecovery).mockResolvedValue([]);
-        renderSettings();
+        renderWayBack();
         await screen.findByTestId('signin-recovery');
         await waitFor(() => expect(api.getCommunityInfo).toHaveBeenCalled());
+        await rowLine();
         expect(screen.queryByTestId('settings-global-community')).toBeNull();
         cleanup();
         resetCommunityInfoOnce();
 
         vi.mocked(api.getCommunityInfo).mockRejectedValue(new Error('offline'));
-        renderSettings();
+        renderWayBack();
         await screen.findByTestId('signin-recovery');
+        await rowLine();
         expect(screen.queryByTestId('settings-global-community')).toBeNull();
         expect(document.querySelector('a[href*="global.beanpool.org"]')).toBeNull();
     });

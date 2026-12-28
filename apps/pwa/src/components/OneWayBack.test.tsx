@@ -5,22 +5,24 @@
  * (way-back-schedule.ts, the phone's rule): from the first landing after a join here that kept none, then at the first
  * Beans, at 30 days, then every 90 days while there is something to lose; ✕ puts it away here and on the account, and the
  * account's put-away (the phone's ✕) counts here. One sentence on every card, in a browser's words. In Settings it stays
- * until a way back is kept. Away from Home (Settings) the card asks for that answer itself (`GET /api/home?cards=safety`).
+ * until a way back is kept, by the one answer Settings reads (lib/way-back-answer.ts); the card itself asks nobody.
  * "Add a sign-in" asks the node which sign-ins it offers for this member and leaves for the one chosen. Never a gate:
  * nothing here blocks anything. The node is stubbed.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import * as api from '../lib/api';
-import type { HomeAnswer } from '../lib/home-cards';
+import { wayBackOf, type HomeAnswer, type WayBackOnHome } from '../lib/home-cards';
 import { generateIdentity, type BeanPoolIdentity } from '../lib/identity';
 import { loadPendingLink } from '../lib/link-signin';
-import { keepWordsOnAccount } from '../lib/words-kept';
-import { OneWayBackCard, ONE_WAY_BACK_WORDS, readWayBackHere, startWayBackShown, wayBackWordOf, type WayBackHere, type WayBackWord } from './OneWayBack';
+import { readWayBack } from '../lib/way-back-answer';
+import { forgetWordsSaidForTests, keepWordsOnAccount } from '../lib/words-kept';
+import { SettingsPage } from '../pages/SettingsPage';
+import { OneWayBackCard, ONE_WAY_BACK_WORDS, readWayBackHere, startWayBackShown, type WayBackHere } from './OneWayBack';
 
 vi.mock('../lib/api', async () => {
     const actual = await vi.importActual<typeof import('../lib/api')>('../lib/api');
-    return { ...actual, getHome: vi.fn(), getCommunityMe: vi.fn(), saveHomePreferences: vi.fn() };
+    return { ...actual, getHome: vi.fn(), getSignInRecovery: vi.fn(async () => []), getCommunityMe: vi.fn(), saveHomePreferences: vi.fn() };
 });
 
 const DAY = 24 * 3600_000;
@@ -61,9 +63,15 @@ function doorKeptRead(where: 'global' | 'local' = 'global'): api.HomeRead {
     return { ...read, answer: { ...read.answer, me: { ...read.answer.me!, wordsKept: true }, cards: {} } };
 }
 
+/** What the card is handed for an answer: Home's own reading of it. */
+const homeOf = (read: api.HomeRead): WayBackOnHome => wayBackOf((read as Extract<api.HomeRead, { notModified: false }>).answer);
+
 let identity: BeanPoolIdentity;
 beforeEach(async () => {
     localStorage.clear();
+    forgetWordsSaidForTests();
+    vi.mocked(api.getSignInRecovery).mockReset().mockResolvedValue([]);
+    vi.mocked(api.getCommunityMe).mockReset().mockRejectedValue(new Error('offline'));
     identity = await generateIdentity('Bea');
 });
 afterEach(() => {
@@ -75,10 +83,15 @@ afterEach(() => {
     document.documentElement.classList.remove('dark');
 });
 
+/** Settings, where the card is while nothing is known to be kept. */
+const settings = () =>
+    render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+/** What the member's "I still have my 12 words" sent to the account. */
+const saidToTheAccount = () => vi.mocked(api.saveHomePreferences).mock.calls.map((c) => c.filter((a) => typeof a === 'object' && a !== null && 'words_kept' in a)).flat();
+
 describe('who it is for: the node says so', () => {
     it('a member who joined with 12 words and has no sign-in: the card, in its one sentence for a browser', async () => {
-        vi.mocked(api.getHome).mockResolvedValue(standing('words'));
-        render(<OneWayBackCard identity={identity} placement="landing" onSeeWords={() => {}} />);
+        render(<OneWayBackCard identity={identity} placement="landing" onSeeWords={() => {}} home={homeOf(standing('words'))} />);
         expect(await screen.findByTestId('one-way-back-text')).toHaveTextContent(LINE);
         expect(screen.getByRole('heading')).toHaveTextContent('Your way back in');
         // Never the phone's words in a browser.
@@ -86,10 +99,12 @@ describe('who it is for: the node says so', () => {
     });
 
     it('anyone else, a node that does not say, or no answer: nothing', async () => {
-        const answers = [async () => standing('ordinary'), async () => standing(undefined), async () => { throw new Error('offline'); }];
-        for (const answer of answers) {
+        // A member with a sign-in's copy here: the community lists it.
+        const answers = [[async () => standing('ordinary'), ['google']], [async () => standing(undefined), []], [async () => { throw new Error('offline'); }, null]] as const;
+        for (const [answer, listed] of answers) {
             vi.mocked(api.getHome).mockImplementation(answer);
-            render(<OneWayBackCard identity={identity} placement="settings" onSeeWords={() => {}} />);
+            vi.mocked(api.getSignInRecovery).mockResolvedValue(listed && [...listed]);
+            settings();
             await waitFor(() => expect(api.getHome).toHaveBeenCalled());
             await new Promise((r) => setTimeout(r, 20));
             expect(screen.queryByTestId('one-way-back-settings')).toBeNull();
@@ -103,22 +118,22 @@ describe('who it is for: the node says so', () => {
 // way back. The web's Settings asked `/me`, whose `rules` says how a member joined, so a member who came by invite had no
 // reminder anywhere once Home's returns were over. Settings now reads the Home answer's `me`, as Home does.
 describe('in Settings: every member whose words are the only way back, from the Home answer, as on the phone', () => {
-    const settings = (onKept?: () => void) =>
-        render(<OneWayBackCard identity={identity} placement="settings" onSeeWords={() => {}} onKept={onKept} />);
-
     it('asks the Home answer for this card alone, and never `/me`', async () => {
         vi.mocked(api.getHome).mockResolvedValue(invitedRead());
-        settings();
-        await screen.findByTestId('one-way-back-settings');
+        await readWayBack(identity);
         expect(api.getHome).toHaveBeenCalledWith({ cards: ['safety'] });
         expect(api.getCommunityMe).not.toHaveBeenCalled();
+        // Settings asks `/me` for the community's features: the card waits on none of it.
+        vi.mocked(api.getCommunityMe).mockReturnValue(new Promise(() => {}));
+        settings();
+        await screen.findByTestId('one-way-back-settings');
     });
 
     it('a member who came by invite: the card, in its one sentence, with only what works there', async () => {
         vi.mocked(api.getHome).mockResolvedValue(invitedRead());
-        settings(vi.fn());
-        await screen.findByTestId('one-way-back-settings');
-        expect(screen.getByRole('heading')).toHaveTextContent('Your way back in');
+        settings();
+        const card = await screen.findByTestId('one-way-back-settings');
+        expect(within(card).getByRole('heading')).toHaveTextContent('Your way back in');
         expect(screen.getByTestId('one-way-back-text')).toHaveTextContent(LINE);
         // The node takes no sign-in from them (404 invite_only): never offered.
         expect(screen.queryByTestId('add-sign-in')).toBeNull();
@@ -129,17 +144,20 @@ describe('in Settings: every member whose words are the only way back, from the 
     });
 
     it('"I still have my 12 words" in Settings: kept on the account (onKept), the card goes at once, and nothing is offered in its place', async () => {
-        const onKept = vi.fn();
         vi.mocked(api.getHome).mockResolvedValue(invitedRead());
-        settings(onKept);
+        settings();
         fireEvent.click(await screen.findByTestId('one-way-back-kept'));
-        expect(onKept).toHaveBeenCalledTimes(1);
+        expect(saidToTheAccount()).toEqual([{ words_kept: true }]);
         expect(screen.queryByTestId('one-way-back-settings')).toBeNull();
-        expect(screen.queryByTestId('one-way-back-quiet')).toBeNull();
+        expect(screen.getByTestId('settings-way-back-line').textContent).toBe('12 words kept safe');
+        fireEvent.click(screen.getByTestId('settings-way-back'));
+        expect(screen.queryByTestId('add-sign-in')).toBeNull();
         cleanup();
+        forgetWordsSaidForTests();
+        localStorage.clear();
         // The next visit: the account says so.
         vi.mocked(api.getHome).mockResolvedValue(invitedRead({ kept: true }));
-        settings(onKept);
+        settings();
         await waitFor(() => expect(api.getHome).toHaveBeenCalledTimes(2));
         await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
         expect(screen.queryByTestId('one-way-back-settings')).toBeNull();
@@ -150,29 +168,34 @@ describe('in Settings: every member whose words are the only way back, from the 
     it('one sentence on every card, the worldwide community and a local one alike; "Add a sign-in" where the node takes one', async () => {
         for (const where of ['local', 'global'] as const) {
             vi.mocked(api.getHome).mockResolvedValue(standing('words', 1, where));
-            settings(vi.fn());
-            await screen.findByTestId('one-way-back-settings');
-            expect(screen.getByRole('heading'), where).toHaveTextContent('Your way back in');
+            settings();
+            const card = await screen.findByTestId('one-way-back-settings');
+            expect(within(card).getByRole('heading'), where).toHaveTextContent('Your way back in');
             expect(screen.getByTestId('one-way-back-text'), where).toHaveTextContent(LINE);
             expect(screen.getByTestId('add-sign-in'), where).toBeInTheDocument();
             cleanup();
         }
     });
 
-    it('the 12-words door\'s own member who said they still have them: no warning, a sign-in still offered quietly, as on the phone', async () => {
-        const onKept = vi.fn();
+    it('the 12-words door\'s own member who said they still have them: no warning, a sign-in still offered quietly on Your way back in, as on the phone', async () => {
         vi.mocked(api.getHome).mockResolvedValue(standing('words'));
-        settings(onKept);
+        settings();
         fireEvent.click(await screen.findByTestId('one-way-back-kept'));
-        expect(onKept).toHaveBeenCalledTimes(1);
+        expect(saidToTheAccount()).toEqual([{ words_kept: true }]);
         expect(screen.queryByTestId('one-way-back-settings')).toBeNull();
-        expect(screen.getByTestId('one-way-back-quiet')).toContainElement(screen.getByTestId('add-sign-in'));
+        expect(screen.queryByTestId('add-sign-in')).toBeNull();
+        fireEvent.click(screen.getByTestId('settings-way-back'));
+        expect(screen.getByTestId('way-back-sign-in')).toContainElement(screen.getByTestId('add-sign-in'));
         cleanup();
+        forgetWordsSaidForTests();
+        localStorage.clear();
         // Said before (on Home, the phone, sign-up): the node leaves `safety` out; Settings still offers the sign-in quietly.
         vi.mocked(api.getHome).mockResolvedValue(doorKeptRead());
-        settings(onKept);
-        expect(await screen.findByTestId('one-way-back-quiet')).toContainElement(screen.getByTestId('add-sign-in'));
+        settings();
+        await waitFor(() => expect(screen.getByTestId('settings-way-back-line').textContent).toBe('12 words kept safe'));
         expect(screen.queryByTestId('one-way-back-settings')).toBeNull();
+        fireEvent.click(screen.getByTestId('settings-way-back'));
+        expect(screen.getByTestId('way-back-sign-in')).toContainElement(screen.getByTestId('add-sign-in'));
     });
 });
 
@@ -198,7 +221,7 @@ const hereKey = () => `beanpool_one_way_back_${identity.publicKey}`;
 const keepHere = (here: WayBackHere | Record<string, unknown>) => localStorage.setItem(hereKey(), JSON.stringify(here));
 
 /** The card on Home at 320 px with the text at 130 %, in light or dark (the `dark` class Tailwind's dark: reads). */
-function landing(home: WayBackWord, o: { dark?: boolean; accountPutAwayAt?: string | null; onDrawn?: (drawn: boolean) => void } = {}) {
+function landing(home: WayBackOnHome, o: { dark?: boolean; accountPutAwayAt?: string | null; onDrawn?: (drawn: boolean) => void } = {}) {
     document.documentElement.classList.toggle('dark', !!o.dark);
     return render(
         <div style={{ width: 320, fontSize: '130%' }}>
@@ -288,7 +311,7 @@ describe("Home's card on core's schedule, in a browser's words (slice B2): one t
             vi.spyOn(console, 'warn').mockImplementation(() => {});
             keepWordsOnAccount(identity.publicKey, 'test');
         }
-        const home = { ...wayBackWordOf(homeAnswer({ ...r.answer, now })) };
+        const home = wayBackOf(homeAnswer({ ...r.answer, now }));
         const drawn: boolean[] = [];
         landing(home, { dark: r.dark, onDrawn: (d) => drawn.push(d), accountPutAwayAt: r.accountPutAwayDay !== undefined ? new Date(joined + r.accountPutAwayDay * DAY).toISOString() : null });
         // Settled at the first paint: never drawn and pulled, never popping in a beat later (a card arriving late moved
@@ -309,7 +332,7 @@ describe("Home's card on core's schedule, in a browser's words (slice B2): one t
 describe("on Home, the Home answer is the one word (`home`), and `/me` is never asked", () => {
     const NOW = Date.UTC(2026, 10, 21, 2, 0);
     const at = (day: number) => vi.spyOn(Date, 'now').mockReturnValue(NOW + day * DAY);
-    const home = (o: Omit<Parameters<typeof homeAnswer>[0], 'now' | 'joinedDaysAgo'>, day: number) => wayBackWordOf(homeAnswer({ ...o, joinedDaysAgo: day, now: NOW + day * DAY }));
+    const home = (o: Omit<Parameters<typeof homeAnswer>[0], 'now' | 'joinedDaysAgo'>, day: number) => wayBackOf(homeAnswer({ ...o, joinedDaysAgo: day, now: NOW + day * DAY }));
     const settle = () => act(async () => { await new Promise((r) => setTimeout(r, 20)); });
 
     it("the 12-words door's own member: drawn at the first paint, with a sign-in, and nothing asked", async () => {
@@ -407,7 +430,7 @@ describe("on Home, the Home answer is the one word (`home`), and `/me` is never 
         expect(card()).toBeInTheDocument();
     });
 
-    it('"See my 12 words" opens them, and the card stays on its schedule: looking at them is not keeping them, as on the phone', () => {
+    it('"Show my 12 words" opens them, and the card stays on its schedule: looking at them is not keeping them, as on the phone', () => {
         at(0);
         startWayBackShown(identity.publicKey, NOW);
         const onSeeWords = vi.fn();
@@ -454,7 +477,6 @@ describe("on Home, the Home answer is the one word (`home`), and `/me` is never 
 
 describe('adding a sign-in from the card', () => {
     it("asks the node for this member's link nonce, offers its sign-ins, and leaves for the one chosen", async () => {
-        vi.mocked(api.getHome).mockResolvedValue(standing('words'));
         const calls: Array<{ path: string; headers: Record<string, string> }> = [];
         vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init: RequestInit = {}) => {
             calls.push({ path: String(input), headers: (init.headers ?? {}) as Record<string, string> });
@@ -464,7 +486,7 @@ describe('adding a sign-in from the card', () => {
             }), { status: 200 });
         }));
         const navigate = vi.fn();
-        render(<OneWayBackCard identity={identity} placement="settings" onSeeWords={() => {}} navigate={navigate} origin="https://global.beanpool.org" />);
+        render(<OneWayBackCard identity={identity} placement="settings" onSeeWords={() => {}} home={homeOf(standing('words'))} navigate={navigate} origin="https://global.beanpool.org" />);
         fireEvent.click(await screen.findByTestId('add-sign-in-start'));
         fireEvent.click(await screen.findByTestId('add-sign-in-google'));
         expect(screen.queryByTestId('add-sign-in-facebook')).toBeNull();
@@ -478,7 +500,6 @@ describe('adding a sign-in from the card', () => {
     // Review 4162062801: the node keeps a nonce ten minutes; one held over five is asked for again before the trip, as
     // WebJoin does, so time spent reading (the tour) doesn't come back as a failed sign-in.
     it('a nonce held more than five minutes is fetched again before the trip; a fresh one is used as it is', async () => {
-        vi.mocked(api.getHome).mockResolvedValue(standing('words'));
         let n = 0;
         const asked: string[] = [];
         vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
@@ -491,7 +512,7 @@ describe('adding a sign-in from the card', () => {
         const t0 = Date.now();
         const clock = vi.spyOn(Date, 'now').mockReturnValue(t0);
         const navigate = vi.fn();
-        render(<OneWayBackCard identity={identity} placement="settings" onSeeWords={() => {}} navigate={navigate} origin="https://global.beanpool.org" />);
+        render(<OneWayBackCard identity={identity} placement="settings" onSeeWords={() => {}} home={homeOf(standing('words'))} navigate={navigate} origin="https://global.beanpool.org" />);
         fireEvent.click(await screen.findByTestId('add-sign-in-start'));
         await screen.findByTestId('add-sign-in-google');
         // Six minutes on the page.
@@ -508,7 +529,7 @@ describe('adding a sign-in from the card', () => {
         navigate.mockClear();
         asked.length = 0;
         clock.mockReturnValue(t0);
-        render(<OneWayBackCard identity={identity} placement="settings" onSeeWords={() => {}} navigate={navigate} origin="https://global.beanpool.org" />);
+        render(<OneWayBackCard identity={identity} placement="settings" onSeeWords={() => {}} home={homeOf(standing('words'))} navigate={navigate} origin="https://global.beanpool.org" />);
         fireEvent.click(await screen.findByTestId('add-sign-in-start'));
         await screen.findByTestId('add-sign-in-google');
         clock.mockReturnValue(t0 + 4 * 60_000);
@@ -520,8 +541,7 @@ describe('adding a sign-in from the card', () => {
 
     // Vault rethink VR2: where this community keeps no copies (its rule `none`), a sign-in only lifts the limits.
     it('where this community keeps no copies: the sign-in is said to lift the limits, never to lock a copy or be a way back', async () => {
-        vi.mocked(api.getHome).mockResolvedValue(standing('words'));
-        render(<OneWayBackCard identity={identity} placement="settings" onSeeWords={() => {}} keepsNoCopies
+        render(<OneWayBackCard identity={identity} placement="settings" onSeeWords={() => {}} home={homeOf(standing('words'))} keepsNoCopies
             result={{ kind: 'linked', provider: 'google', recoveryStored: false, noCopies: true }} />);
         const add = await screen.findByTestId('add-sign-in');
         expect(add).toHaveTextContent(ONE_WAY_BACK_WORDS.whyNoCopies);
@@ -531,14 +551,13 @@ describe('adding a sign-in from the card', () => {
         cleanup();
 
         // Anywhere else, as before.
-        render(<OneWayBackCard identity={identity} placement="settings" onSeeWords={() => {}} />);
+        render(<OneWayBackCard identity={identity} placement="settings" onSeeWords={() => {}} home={homeOf(standing('words'))} />);
         expect(await screen.findByTestId('add-sign-in')).toHaveTextContent(ONE_WAY_BACK_WORDS.why);
     });
 
     it("a refusal is a sentence beside the button; the result of one that came back is said", async () => {
-        vi.mocked(api.getHome).mockResolvedValue(standing('words'));
         vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ error: 'This account already has a sign-in.', code: 'already_linked' }), { status: 409 })));
-        render(<OneWayBackCard identity={identity} placement="settings" onSeeWords={() => {}}
+        render(<OneWayBackCard identity={identity} placement="settings" onSeeWords={() => {}} home={homeOf(standing('words'))}
             result={{ kind: 'failed', provider: 'google', message: "This Google account already has another BeanPool account here, so it can't be added to this one. Choose another sign-in." }} />);
         expect(screen.getByTestId('link-result')).toHaveTextContent('This Google account already has another BeanPool account here');
         fireEvent.click(await screen.findByTestId('add-sign-in-start'));

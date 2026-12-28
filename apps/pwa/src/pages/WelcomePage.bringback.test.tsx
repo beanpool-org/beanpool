@@ -12,7 +12,8 @@ import { sha256 } from '@noble/hashes/sha2.js';
 import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js';
 import { communityCopyForRelease, communityHalfForRelease, sealReleaseToDevice, sealSeedToCopyKey } from '@beanpool/core';
 import { WelcomePage } from './WelcomePage';
-import { generateIdentity, importIdentity, loadIdentity, loadPendingJoin } from '../lib/identity';
+import { generateIdentity, importIdentity, loadPendingJoin } from '../lib/identity';
+import { storedAccount } from '../lib/stored-account.test-support';
 import { resetCapturedAuthReturn } from '../lib/web-join';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { WEB_REKEY_POLL_MS } from '../lib/web-rekey';
@@ -91,7 +92,7 @@ describe('a bring-back code for a copy half kept at the key vault (vault rethink
         await act(async () => { await vi.advanceTimersByTimeAsync(WEB_REKEY_POLL_MS + 50); });
         expect(await screen.findByText(/which only the phone app can reach\. Ask the admin for a new code, and use it in the phone app\./)).toBeTruthy();
         expect(screen.queryByTestId('web-rekey-brought-back')).toBeNull();
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(await loadPendingJoin()).toBeNull();
         expect(onComplete).not.toHaveBeenCalled();
     });
@@ -113,7 +114,7 @@ describe('a bring-back code in the web app', () => {
         await act(async () => { await vi.advanceTimersByTimeAsync(WEB_REKEY_POLL_MS + 50); });
         expect(await screen.findByTestId('web-rekey-brought-back')).toBeTruthy();
         expect(screen.getByText(/Your 12 words came back with it/)).toBeTruthy();
-        const saved = (await loadIdentity())!;
+        const saved = (await storedAccount())!;
         expect(saved.publicKey).toBe(MEMBER_KEY);
         expect(saved.callsign).toBe('MiaMember');
         expect(saved.mnemonic).toEqual(WORDS);
@@ -134,7 +135,7 @@ describe('a bring-back code in the web app', () => {
         await screen.findByTestId('web-rekey-number');
         await act(async () => { await vi.advanceTimersByTimeAsync(WEB_REKEY_POLL_MS + 50); });
         expect(await screen.findByText(/This browser holds another BeanPool account, so this one wasn’t saved here\./)).toBeTruthy();
-        expect((await loadIdentity())!.publicKey).toBe(mine.publicKey);
+        expect((await storedAccount())!.publicKey).toBe(mine.publicKey);
         expect(screen.queryByTestId('web-rekey-brought-back')).toBeNull();
     });
 });

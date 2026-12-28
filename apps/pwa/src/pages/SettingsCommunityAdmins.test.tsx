@@ -43,6 +43,7 @@ const SERVER_RULE = { memberCount: 3, postCount: 0, transactionCount: 0, commons
 
 function renderSettings() {
     render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+    fireEvent.click(screen.getByTestId('settings-way-back'));
 }
 
 async function openWaysBack() {

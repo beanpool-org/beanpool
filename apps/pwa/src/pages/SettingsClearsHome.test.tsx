@@ -193,7 +193,7 @@ describe('a Home still open when each path runs (another tab of this browser) dr
     }
     /**
      * Home's own reads. Settings' 12-words card asks the node for its one card (`{ cards: ['safety'] }`, never cached,
-     * components/OneWayBack.tsx useWayBackWord): not Home's read, so not counted here.
+     * lib/way-back-answer.ts): not Home's read, so not counted here.
      */
     const homeReads = () => vi.mocked(api.getHome).mock.calls.filter(([params]) => !(params?.cards?.length === 1 && params.cards[0] === 'safety'));
     /** That Home, after the path: signed out, it reads nothing more however it is asked, and shows nothing of hers. */

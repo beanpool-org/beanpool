@@ -32,7 +32,7 @@ If they are right, the app says **These are the right words**. If not: **These a
 
 On a phone with no copy of your 12 words (one restored with a sign-in account), right words also bring **Save them on this phone**. Tap it and **Your way back in** shows them from then on. It is the same check and the same save as **Add your 12 words to this phone** (see "Your 12 words").
 
-Can't find them? If this phone still has them, **Settings**, then **Your way back in**, shows them. Write them down again, then check. On a phone with no copy, the app says so: when you find them, check them here, then save them.
+Can't find them? If this phone or browser still has them, **Settings**, then **Your way back in**, shows them. Write them down again, then check. On a phone with no copy, the app says so: when you find them, check them here, then save them. A browser with no copy says so too: when you find them, check them here.
 
 ## What is sent, and what is not
 

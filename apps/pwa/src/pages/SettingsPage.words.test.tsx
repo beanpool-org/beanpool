@@ -145,10 +145,11 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
     it('the 12 words: the screen\'s sentences translated, the words themselves English and marked never to translate', async () => {
         await showIn('xx');
         renderSettings();
-        await tap('View Recovery Phrase');
+        await tap('Your way back in');
+        await tap('Show my 12 words');
         const grid = await screen.findByTestId('seed-words');
         await waitFor(() => expect(within(grid).getByText('accident')).toBeInTheDocument());
-        expect([...grid.querySelectorAll('.font-mono.font-bold')].map((s) => s.textContent)).toEqual(WORDS);
+        expect([...grid.querySelectorAll('li')].map((li) => li.lastElementChild!.textContent)).toEqual(WORDS);
         expect(grid).toHaveAttribute('translate', 'no');
         expect(unwrapped()).toEqual([]);
     });

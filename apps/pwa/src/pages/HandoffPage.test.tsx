@@ -13,7 +13,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { HandoffPage } from './HandoffPage';
 import { accountMessage, answerMessage, readyMessage } from '../lib/handoff';
-import { generateIdentity, importIdentity, loadIdentity, type BeanPoolIdentity } from '../lib/identity';
+import { generateIdentity, importIdentity, type BeanPoolIdentity } from '../lib/identity';
+import { storedAccount } from '../lib/stored-account.test-support';
 import { isEstablishedKey, isKnockKey } from '../lib/knock-key';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { hearNodeVersionForTests, nodeTooOldText, resetNodeVersionGateForTests } from '../lib/node-version-gate';
@@ -85,7 +86,7 @@ describe('the handoff door at the community', () => {
         await new Promise((r) => setTimeout(r, 50));
         expect(screen.getByTestId('handoff-waiting')).toBeInTheDocument();
         expect(statusReads).toEqual([]);
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(answers()).toEqual([]);
     });
 
@@ -96,7 +97,7 @@ describe('the handoff door at the community', () => {
         expect(await screen.findByTestId('handoff-refused')).toHaveTextContent('This account has no yes here.');
         expect(statusReads).toEqual([account.publicKey]);
         expect(answers()).toEqual([[answerMessage(NONCE, 'refused'), GLOBAL]]);
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         // Its last word to the page that opened it: the link goes.
         expect(window.opener).toBeNull();
     });
@@ -109,7 +110,7 @@ describe('the handoff door at the community', () => {
         expect(await screen.findByTestId('handoff-refused')).toHaveTextContent(nodeTooOldText('1.2.37'));
         expect(screen.getByTestId('handoff-refused')).not.toHaveTextContent('This account has no yes here.');
         expect(statusReads).toEqual([]);
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
     });
 
     it('a browser with another account here: says so, answers held, and that account is untouched', async () => {
@@ -119,7 +120,7 @@ describe('the handoff door at the community', () => {
         send(accountMessage(NONCE, handed(), null));
         expect(await screen.findByTestId('handoff-held')).toHaveTextContent('This browser already has an account here.');
         expect(answers()).toEqual([[answerMessage(NONCE, 'held'), GLOBAL]]);
-        expect((await loadIdentity())?.publicKey).toBe(other.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(other.publicKey);
     });
 
     it('a yes: asks, naming where it came from, with the name it came with and the photo off; Join keeps it as the waiting key', async () => {
@@ -130,7 +131,7 @@ describe('the handoff door at the community', () => {
         expect(screen.getByTestId('handoff-from')).toHaveTextContent('Your account from global.example.org comes with you. Your 12 words stay the same.');
         expect(screen.getByTestId('handoff-callsign')).toHaveValue('CJ Asked');
         expect(screen.getByTestId('handoff-photo-box')).not.toBeChecked();
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
 
         fireEvent.change(screen.getByTestId('handoff-callsign'), { target: { value: 'CJ Byron' } });
         expect(form).toHaveTextContent('Join Byron Shire BeanPool as CJ Byron?');
@@ -141,7 +142,7 @@ describe('the handoff door at the community', () => {
         expect(kept.callsign).toBe('CJ Byron');
         expect(invite).toBe('INV-KN0C-K1NV');
         expect(name).toBe('Byron Shire BeanPool');
-        const stored = await loadIdentity();
+        const stored = await storedAccount();
         expect(stored?.publicKey).toBe(account.publicKey);
         expect(stored?.mnemonic).toEqual(account.mnemonic);
         expect(isKnockKey(stored)).toBe(true);
@@ -158,7 +159,7 @@ describe('the handoff door at the community', () => {
         fireEvent.click(screen.getByTestId('handoff-join'));
         expect(await screen.findByTestId('handoff-error')).toHaveTextContent('Please give a name of at least 2 characters.');
         expect(onJoin).not.toHaveBeenCalled();
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
     });
 
     it('Not mine: answers declined, keeps nothing', async () => {
@@ -167,7 +168,7 @@ describe('the handoff door at the community', () => {
         fireEvent.click(await screen.findByTestId('handoff-not-mine'));
         expect(await screen.findByTestId('handoff-declined')).toHaveTextContent('Nothing was kept here. You can close this tab.');
         expect(answers()).toEqual([[answerMessage(NONCE, 'declined'), GLOBAL]]);
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
     });
 
     it('opened by nothing (no opener): says to go back and tap Join again', async () => {

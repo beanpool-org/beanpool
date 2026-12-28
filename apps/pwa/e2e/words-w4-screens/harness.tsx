@@ -9,6 +9,7 @@ import type { ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { UiLang } from '@beanpool/core';
 import { showLanguage } from '../../src/lib/language';
+import type { WayBackOnHome } from '../../src/lib/home-cards';
 import { createIdentity, generateIdentity, savePendingJoin, savePendingRestore, PENDING_JOIN_TTL_MS, PENDING_RESTORE_TTL_MS, type BeanPoolIdentity } from '../../src/lib/identity';
 import { makeEphemeralKey } from '../../src/lib/web-restore';
 import { readAuthReturn } from '../../src/lib/web-join';
@@ -55,6 +56,9 @@ function rekeyDeps(answer: unknown): WebRekeyDeps {
 
 let me: BeanPoolIdentity;
 
+/** Home's reading of a 12-words joiner's answer: nothing kept, and a sign-in taken (lib/home-cards.ts wayBackOf). */
+const WAY_BACK: WayBackOnHome = { forThem: true, canAddSignIn: true, startsAway: false, joinedAt: Date.now(), balance_c: null, holds: false };
+
 const SCREENS: Record<string, () => ReactNode> = {
     'join-lobby': () => join(),
     'join-guard': () => join({ start: 'guard' }),
@@ -73,7 +77,7 @@ const SCREENS: Record<string, () => ReactNode> = {
     'rekey-form': () => <Page><WebRekey initialCode="RK-12" onBound={noop} onBack={noop} deps={rekeyDeps({})} /></Page>,
     'rekey-waiting': () => <Page><WebRekey initialCode="RK-AB12-CD34" onBound={noop} onBack={noop} deps={rekeyDeps({ state: 'waiting', match: '42' })} /></Page>,
     'add-sign-in': () => <Page><AddSignIn identity={me} navigate={noop} origin={location.origin} /></Page>,
-    'one-way-back': () => <Page><OneWayBackCard identity={me} placement="landing" onSeeWords={noop} result={{ kind: 'linked', provider: 'facebook', recoveryStored: false }} /></Page>,
+    'one-way-back': () => <Page><OneWayBackCard identity={me} placement="landing" onSeeWords={noop} home={WAY_BACK} result={{ kind: 'linked', provider: 'facebook', recoveryStored: false }} /></Page>,
     'owner-unlock': () => <Page><OwnerUnlockCard identity={me} communityName="Riverbend" /></Page>,
     'recovery-alert': () => <Page><RecoveryAlertBanner /></Page>,
     'signin-recovery': () => <Page><SignInRecoveryLine enrolled={['google', 'apple', 'facebook']} hasWords={false} /><div className="h-3" /><SignInRecoveryLine enrolled={[]} hasWords={false} /></Page>,

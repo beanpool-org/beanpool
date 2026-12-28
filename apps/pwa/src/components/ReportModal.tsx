@@ -76,7 +76,9 @@ export function ReportModal({
             setSent(null);
             setNotAsAsked(false);
             const timer = setTimeout(() => {
-                modalCardRef.current?.focus();
+                // Only when nothing in the card has the focus yet: a quick send's sentence keeps it.
+                const el = modalCardRef.current;
+                if (el && !el.contains(document.activeElement)) el.focus();
             }, 50);
             return () => clearTimeout(timer);
         }

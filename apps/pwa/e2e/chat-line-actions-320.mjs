@@ -1,14 +1,15 @@
 /**
- * A chat line's actions on the web stay inside the line and the window (emulator walk 147, 20 Nov 2026: on the phone, Reply,
+ * A chat line on the web stays inside the window, and so does its menu (emulator walk 147, 20 Nov 2026: on the phone, Reply,
  * React, Edit and Delete beside a wide line of mine pushed it past the screen's right edge at 320 dp with 1.3x text; #3307
- * fixed the phone's row). The web draws a line's actions in the line itself, after its time, in a span that wraps
- * (pages/MessagesPage.tsx), so the same overflow should not happen here: this MEASURES it in a real Chromium layout, light
- * and dark, at the documented floor (320 px with 1.3x text), at 320 px with 1x and in a wide window. The real MessagesPage draws
- * a group chat's lines (e2e/long-message-more-shots-harness.tsx, the same page at the same chat); a one-to-one chat draws its
- * bubbles by the same code. For each it checks that:
- *   1. my wide line, my four-line line and someone else's offer Reply and React, and mine Delete and Edit;
- *   2. every line's bubble lies inside the window, and every one of its buttons inside its bubble;
- *   3. nothing scrolls sideways.
+ * fixed the phone's row). Until slice CH8 the web drew the actions in the line, and this held each inside its bubble; they are in
+ * the line's menu now (components/ChatMessageMenu.tsx). It MEASURES it in a real Chromium layout, light and dark, at the
+ * documented floor (320 px with 1.3x text), at 320 px with 1x and in a wide window. The real MessagesPage draws a group chat's
+ * lines (e2e/long-message-more-shots-harness.tsx, the same page at the same chat); a one-to-one chat draws its bubbles by the
+ * same code. For each it checks that:
+ *   1. no line has an action in it, only its arrow; and in the menus, mine has Reply, the reactions, Delete and Edit, and
+ *      someone else's Reply and the reactions;
+ *   2. every line's bubble lies inside the window, its arrow and every row of its menu too;
+ *   3. nothing scrolls sideways, with a menu open or not.
  * It photographs the chat at 320 px with 1.3x text to e2e/shots/ or the folder given.
  *
  * Nothing here touches a BeanPool node: every /api request is answered by the page route below, and any other /api or /ws
@@ -97,9 +98,22 @@ const MEASURE = () => {
     };
 };
 
-const server = await createServer({ configFile: path.join(PWA_DIR, 'vite.config.ts'), root: PWA_DIR, server: { port: 0 }, logLevel: 'error' });
+/** Runs in the page: the open menu's rows and the reactions, and whatever of it is past the window. */
+const MENU = () => {
+    const { clientWidth: width, clientHeight: height, scrollWidth } = document.documentElement;
+    const box = document.querySelector('[data-testid="message-menu"]');
+    const parts = [box, ...box.querySelectorAll('button')];
+    return {
+        rows: Array.from(box.querySelectorAll('[data-testid^="message-menu-"]')).map((el) => el.dataset.testid),
+        out: parts.filter((el) => { const r = el.getBoundingClientRect(); return r.left < -0.5 || r.right > width + 0.5 || r.top < -0.5 || r.bottom > height + 0.5; }).map((el) => el.dataset.testid || el.getAttribute('aria-label') || el.textContent),
+        sideways: scrollWidth > width,
+    };
+};
+
+// An address, not `localhost`: Vite takes 0 as 5173, and another tree's server on 5173 of the other family would answer for it.
+const server = await createServer({ configFile: path.join(PWA_DIR, 'vite.config.ts'), root: PWA_DIR, server: { port: 0, host: '127.0.0.1' }, logLevel: 'error' });
 await server.listen();
-const base = `http://localhost:${server.httpServer.address().port}`;
+const base = `http://127.0.0.1:${server.httpServer.address().port}`;
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 const browser = await chromium.launch();
@@ -143,20 +157,21 @@ try {
 
         const m = await page.evaluate(MEASURE);
         check(m.lines.length === MESSAGES.length, `${m.lines.length} of ${MESSAGES.length} lines drawn`);
-        const names = (id) => (m.lines.find((l) => l.id === id)?.buttons ?? []).map((b) => b.name);
-        // 1: the actions each line offers, drawn.
-        for (const id of ['m-mine-two', 'm-mine-four']) {
-            const n = names(id);
-            check(['Reply to message', 'React to message', 'Delete message', 'Edit message'].every((w) => n.includes(w)), `${id}: Reply, React, Delete and Edit (${n.join(', ')})`);
-        }
-        const ben = names('m-ben-four');
-        check(['Reply to message', 'React to message'].every((w) => ben.includes(w)), `m-ben-four: Reply and React (${ben.join(', ')})`);
-        // 2: every bubble inside the window, every button inside its bubble.
+        // 1 and 2: each line, then its menu, opened as the mouse opens it.
         for (const l of m.lines) {
             const b = l.bubble;
             check(!!b && b.left >= -0.5 && b.right <= m.width + 0.5, `${l.id}: its bubble inside the window (${b ? `${b.left.toFixed(1)} to ${b.right.toFixed(1)} of ${m.width}` : 'none'})`);
-            const out = l.buttons.filter((x) => !b || x.left < b.left - 0.5 || x.right > b.right + 0.5 || x.top < b.top - 0.5 || x.bottom > b.bottom + 0.5);
-            check(out.length === 0, `${l.id}: its ${l.buttons.length} buttons inside its bubble${out.length ? ` (out: ${out.map((x) => `${x.name} ${x.left.toFixed(1)}-${x.right.toFixed(1)}`).join(', ')})` : ''}`);
+            check(l.buttons.length === 1 && l.buttons[0].name === 'Message menu' && l.buttons[0].left >= -0.5 && l.buttons[0].right <= m.width + 0.5,
+                `${l.id}: only its arrow to press, inside the window (${l.buttons.map((x) => `${x.name} ${x.left.toFixed(1)}-${x.right.toFixed(1)}`).join(', ')})`);
+            const row = page.locator(`#msg-${l.id}`);
+            await row.getByTestId('chat-bubble').hover();
+            await row.getByTestId('message-menu-toggle').click();
+            const menu = await page.evaluate(MENU);
+            const want = l.id.startsWith('m-mine') ? ['reply', 'reactions', 'delete', 'edit'] : ['reply', 'reactions'];
+            check(want.every((w) => menu.rows.includes(`message-menu-${w}`)), `${l.id}: its menu has ${want.join(', ')} (${menu.rows.map((r) => r.slice(13)).join(', ')})`);
+            check(menu.out.length === 0 && !menu.sideways, `${l.id}: its menu inside the window, nothing sideways${menu.out.length ? ` (out: ${menu.out.join(', ')})` : ''}`);
+            await page.keyboard.press('Escape');
+            await page.getByTestId('message-menu').waitFor({ state: 'detached', timeout: 5_000 });
         }
         // 3: nothing scrolls sideways.
         check(!m.sideways, 'the page does not scroll sideways');
@@ -175,4 +190,4 @@ if (failures.length) {
     console.error(`\n✗ ${failures.length} check(s) failed:\n  ${failures.join('\n  ')}`);
     process.exit(1);
 }
-console.log('\n✓ a chat line\'s actions stay inside the line and the window on the web, light and dark, 320 px at 1.3x and 1x, and wide');
+console.log('\n✓ a chat line and its menu stay inside the window on the web, light and dark, 320 px at 1.3x and 1x, and wide');

@@ -14,6 +14,7 @@ import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { resetGroupChatLockStoreForTest } from '../lib/group-chat-lock-store';
 import { forgetGroupKeys } from '../lib/group-chat-keys';
 import { requestsSeenStoreKey } from '../lib/requests-seen';
+import { messageOffers, pressInMessageMenu } from '../message-menu.test-support';
 
 // Message requests in the web app (DESIGN-message-a-friend-fable.md §4, slice S3), against the server's answers as PR #2392
 // gives them at 7d20c62d: every listing, read and refusal below was captured from that server on localhost (an open, a first
@@ -920,7 +921,7 @@ describe('a request card', () => {
 });
 
 describe('a line of an ordinary direct message (R0)', () => {
-    it('Report under someone else\'s line sends that line, as sealed and signed, with its words, and blocks nobody', async () => {
+    it('Report on someone else\'s line sends that line, as sealed and signed, with its words, and blocks nobody', async () => {
         const hello = line(bo, 'Hello');
         const mine = line(ann, 'Mine', '2026-10-27T01:00:00.000Z');
         const { addedYou: _, ...entry } = requestEntry(bo, CONV, { request: null });
@@ -929,9 +930,8 @@ describe('a line of an ordinary direct message (R0)', () => {
         render(<MessagesPage identity={idOf(ann)} />);
         fireEvent.click(await screen.findByText('Bo'));
         await screen.findByText('Hello');
-        const reports = await screen.findAllByRole('button', { name: 'Report message' });
-        expect(reports).toHaveLength(1);
-        await act(async () => { fireEvent.click(reports[0]); });
+        expect(messageOffers(screen.getByText('Mine'))).not.toContain('report');
+        await pressInMessageMenu(screen.getByText('Hello'), 'report');
         const card = screen.getByRole('dialog');
         expect(within(card).getByTestId('report-note')).not.toHaveTextContent('blocks');
         fireEvent.click(within(card).getByRole('button', { name: 'Spam or scam' }));
@@ -997,9 +997,10 @@ describe('the chat in request mode, for the person it is for', () => {
         const bar = screen.getByTestId('request-mode');
         expect(bar).toHaveTextContent('Bo wants to message you');
         for (const b of ['Accept', 'Decline', 'Report']) expect(within(bar).getByRole('button', { name: b })).toBeInTheDocument();
-        expect(screen.getAllByText('Hello').length).toBeGreaterThan(0);
-        expect(screen.queryByRole('button', { name: 'React to message' })).toBeNull();
-        expect(screen.queryByRole('button', { name: 'Reply to message' })).toBeNull();
+        const bubble = screen.getByTestId('chat-bubble');
+        expect(bubble).toHaveTextContent('Hello');
+        expect(within(bubble).queryAllByRole('button')).toHaveLength(0);
+        expect(messageOffers(bubble)).toEqual(['copy']);
         expect(decideMessageRequest).not.toHaveBeenCalled();
     });
 
@@ -1132,8 +1133,9 @@ describe('the sender\'s side', () => {
         render(<MessagesPage identity={idOf(bo)} openConversationId={CONV} />);
         expect(await screen.findByTestId('request-waiting')).toHaveTextContent('Sent as a message request. Ann will see it under Message requests, without a notification. You can write again once they accept.');
         expect(screen.queryByPlaceholderText('Message...')).toBeNull();
-        expect(screen.queryByRole('button', { name: 'React to message' })).toBeNull();
-        expect(screen.queryByRole('button', { name: 'Reply to message' })).toBeNull();
+        const offers = messageOffers(screen.getByTestId('chat-bubble'));
+        expect(offers).not.toContain('react');
+        expect(offers).not.toContain('reply');
         // Nothing beyond what the node said: no "seen", no "ignored".
         expect(screen.queryByText(/ignored|blocked|seen/i)).toBeNull();
     });
@@ -1250,8 +1252,9 @@ describe('the sender\'s side', () => {
         node.list.conversations[0].request = node.reads[CONV].conversation.request;
         render(<MessagesPage identity={idOf(bo)} openConversationId={CONV} />);
         await screen.findByTestId('request-waiting');
-        fireEvent.click(screen.getByRole('button', { name: 'Edit message' }));
-        expect(await screen.findByPlaceholderText('Edit message...')).toBeInTheDocument();
+        await pressInMessageMenu(screen.getByTestId('chat-bubble'), 'edit');
+        // The box comes with Edit, and the cursor is in it.
+        await waitFor(() => expect(screen.getByPlaceholderText('Edit message...')).toHaveFocus());
     });
 
     it('a blocked member who reached out sees their request accepted when the blocker writes; nothing tells them they are blocked', async () => {
@@ -1423,6 +1426,6 @@ describe('where requests are off', () => {
         expect(await screen.findByPlaceholderText('Message...')).toBeEnabled();
         expect(screen.queryByTestId('request-waiting')).toBeNull();
         expect(screen.queryByTestId('request-first-line')).toBeNull();
-        expect(await screen.findByRole('button', { name: 'React to message' })).toBeInTheDocument();
+        expect(messageOffers(await screen.findByTestId('chat-bubble'))).toContain('react');
     });
 });

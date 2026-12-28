@@ -32,7 +32,6 @@ import {
     Pressable,
     FlatList,
     ActivityIndicator,
-    RefreshControl,
     Animated,
     ScrollView,
     useWindowDimensions,
@@ -63,7 +62,7 @@ import { useNodeProfile } from '../../utils/use-node-profile';
 import { fabClearanceDp } from '../../utils/fab-band';
 import { FloatingAddButton } from '../../components/FloatingAddButton';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useQuickReturn, QuickReturnBlock } from '../../components/QuickReturn';
+import { useQuickReturn, QuickReturnBlock, QuickReturnRefreshControl } from '../../components/QuickReturn';
 import { SWITCH_LABEL_MIN_SCALE, switchLabel, switchLines } from '../../utils/switch-label';
 
 type LaneId = 'neighbours' | 'local' | 'learn';
@@ -655,12 +654,12 @@ export default function PulseScreen() {
                     contentContainerStyle={[styles.listContent, { paddingTop: styles.listContent.padding + qr.listInset, paddingBottom: fabClearanceDp(fontScale, insets.bottom) }]}
                     ListHeaderComponent={errorBox}
                     refreshControl={
-                        <RefreshControl
+                        <QuickReturnRefreshControl
+                            qr={qr}
                             refreshing={refreshing}
                             onRefresh={handleRefresh}
                             tintColor={colors.brand.primary}
                             colors={[colors.brand.primary]}
-                            progressViewOffset={qr.listInset}
                         />
                     }
                     onViewableItemsChanged={handleViewableItemsChanged}

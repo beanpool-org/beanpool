@@ -2,12 +2,12 @@
  * The web gives core's answer in every cell (slice CH6): what a chat message offers, chat x role x author x state, from the
  * one hand-written table the phone's screens are held to as well (@beanpool/core/message-actions-vectors). The real screens
  * are drawn (MessagesPage for a DM, a group and an enterprise's chat; EventChat for an event's) with real sealed lines, and
- * each line's own buttons are read off the page. An enterprise keeper's Remove is on the enterprise's page, in its Manage
+ * each line's menu is opened and read, top to bottom (CH8). An enterprise keeper's Remove is on the enterprise's page, in its Manage
  * tab (EnterpriseThread.test.tsx runs those cells).
  */
 import { render, screen, act, cleanup, within, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { ACTION_ORDER, ACTION_ROLES, messageActionCells, type ActionCell, type ActionName, type ActionRoleKey } from '@beanpool/core/message-actions-vectors';
+import { ACTION_ROLES, messageActionCells, type ActionCell, type ActionName, type ActionRoleKey } from '@beanpool/core/message-actions-vectors';
 import { MessagesPage } from './MessagesPage';
 import { EventChat } from '../components/EventChat';
 import type { BeanPoolIdentity } from '../lib/identity';
@@ -18,6 +18,7 @@ import { resetGroupChatLockStoreForTest } from '../lib/group-chat-lock-store';
 import { forgetGroupKeys, groupKeyring, memoryGroupLockStore } from '../lib/group-chat-keys';
 import { sealLine } from '../lib/group-chat-crypto';
 import { fakeGroupNode, person, type FakeGroupNode } from '../lib/group-chat-fake-node.test-support';
+import { messageOffers } from '../message-menu.test-support';
 
 if (typeof window !== 'undefined' && window.HTMLElement) window.HTMLElement.prototype.scrollIntoView = vi.fn();
 
@@ -86,21 +87,6 @@ function rowOf(cell: ActionCell): any {
     };
 }
 
-const NAMES: [string, ActionName][] = [
-    ['Reply to message', 'reply'], ['React to message', 'react'], ['Copy message', 'copy'], ['Delete message', 'delete'], ['Remove message', 'remove'], ['Report message', 'report'],
-];
-const CLOSED = 'You can edit a message for 15 minutes after sending it.';
-/** The actions a line's own buttons offer. Edit past its 15 minutes is the same button, which then says why. */
-function offeredBy(line: HTMLElement): ActionName[] {
-    const got = new Set<ActionName>(NAMES.filter(([name]) => within(line).queryByRole('button', { name })).map(([, action]) => action));
-    const edit = within(line).queryByRole('button', { name: 'Edit message' });
-    if (edit) {
-        fireEvent.click(edit);
-        got.add(within(line).queryByText(CLOSED) ? 'editClosed' : 'edit');
-    }
-    return ACTION_ORDER.filter((a) => got.has(a));
-}
-
 /** Opens the page on a role's cells and gives what each line offers, by the cell's name. */
 async function drawnOnThePage(role: ActionRoleKey): Promise<{ got: Record<string, ActionName[]>; want: Record<string, readonly ActionName[]> }> {
     const { viewer } = ACTION_ROLES[role];
@@ -134,7 +120,7 @@ async function drawnOnThePage(role: ActionRoleKey): Promise<{ got: Record<string
         const line = document.getElementById(`msg-${id}`);
         // The node's own line is drawn with no anchor of its own: it is there, and it is no bubble.
         if (!line) expect(cell.state, `${cell.name}: not drawn`).toBe('system');
-        got[cell.name] = line ? offeredBy(line) : [];
+        got[cell.name] = line ? messageOffers(line) : [];
         want[cell.name] = cell.offers;
     }
     return { got, want };
@@ -178,11 +164,9 @@ describe('every line of a chat on the web offers what core says, and nothing els
         await waitFor(() => { expect(screen.getAllByText('Bring the ladder').length).toBe(2); });
         const lines = Array.from(screen.getByTestId('event-chat').querySelectorAll('li'));
         expect(lines).toHaveLength(cells.length);
-        const got = Object.fromEntries(cells.map((c, i) => [c.name, ACTION_ORDER.filter((a) =>
-            (a === 'copy' && within(lines[i]).queryByRole('button', { name: 'Copy message' }))
-            || (a === 'remove' && within(lines[i]).queryByRole('button', { name: /^Remove message from / })))]));
-        // Nothing else to press in any line.
-        for (const [i, li] of lines.entries()) expect(within(li).queryAllByRole('button'), cells[i].name).toHaveLength(got[cells[i].name].length);
+        const got = Object.fromEntries(cells.map((c, i) => [c.name, messageOffers(lines[i])]));
+        // Nothing else to press in any line: its menu's arrow, where it has a menu.
+        for (const [i, li] of lines.entries()) expect(within(li).queryAllByRole('button'), cells[i].name).toHaveLength(got[cells[i].name].length ? 1 : 0);
         expect(got).toEqual(Object.fromEntries(cells.map((c) => [c.name, c.offers])));
     });
 });
@@ -200,11 +184,11 @@ describe('a line of mine that the node has not taken', () => {
         await act(async () => { fireEvent.change(box, { target: { value: 'Bring the ladder now' } }); });
         await act(async () => { fireEvent.keyDown(box, { key: 'Enter' }); });
         const line = await screen.findByTestId('chat-line-pending');
-        expect(offeredBy(line)).toEqual([]);
+        expect(messageOffers(line)).toEqual([]);
         expect(within(line).queryAllByRole('button')).toHaveLength(0);
         await waitFor(() => { expect(api.sendMessageApi).toHaveBeenCalledTimes(1); });
         await act(async () => { refuse(new TypeError('Failed to fetch')); });
         await waitFor(() => { expect(within(screen.getByTestId('chat-line-pending')).getByTestId('chat-line-discard')).toBeInTheDocument(); });
-        expect(offeredBy(screen.getByTestId('chat-line-pending'))).toEqual([]);
+        expect(messageOffers(screen.getByTestId('chat-line-pending'))).toEqual([]);
     });
 });

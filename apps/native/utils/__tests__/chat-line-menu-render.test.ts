@@ -167,7 +167,7 @@ describe('the outside chat\'s actions and the forum\'s ⋯', () => {
         it(`a forum post's ⋯ at ${p.name}, ${s}×: every row in the window, each a 48-dp target`, () => {
             flat.window = { width: p.width, height: p.window, fontScale: s };
             act(() => root.render(createElement('div', { 'data-testid': 'window', 'data-style': JSON.stringify({ width: p.width, height: p.window }) },
-                createElement(ForumMenu, { label: 'Close', items: POST.map((w) => [w, () => {}] as any), onClose: () => {} })) as Parameters<Root['render']>[0]));
+                createElement(ForumMenu, { items: POST.map((w) => [w, () => {}] as any), onClose: () => {} })) as Parameters<Root['render']>[0]));
             const win = host.querySelector('[data-testid="window"]')!;
             const layout = layOut(win, { width: p.width, height: p.window }, { fontScale: s });
             const sheet = host.querySelector('[data-testid="forum-menu"]')!;

@@ -44,9 +44,10 @@ const small = (list) => list.filter((b) => b.w < 44 || b.h < 44).map((b) => `${b
 const least = (list) => Math.round(Math.min(...list.map((b) => b.h)));
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
-const server = await createServer({ configFile: path.join(PWA_DIR, 'vite.config.ts'), root: PWA_DIR, server: { port: 0 }, logLevel: 'error' });
+// An address, not `localhost`: Vite takes 0 as 5173, and another tree's server on 5173 of the other family would answer for it.
+const server = await createServer({ configFile: path.join(PWA_DIR, 'vite.config.ts'), root: PWA_DIR, server: { port: 0, host: '127.0.0.1' }, logLevel: 'error' });
 await server.listen();
-const base = `http://localhost:${server.httpServer.address().port}`;
+const base = `http://127.0.0.1:${server.httpServer.address().port}`;
 const browser = await chromium.launch();
 const failures = [];
 const check = (ok, what) => { if (!ok) { failures.push(what); console.error(`  ✗ ${what}`); } };
@@ -59,7 +60,8 @@ try {
         await context.route('**/*', (route) => (new URL(route.request().url()).pathname.startsWith('/api/') ? route.fulfill(answer(route.request().url(), route.request().method())) : route.continue()));
         const page = await context.newPage();
         await page.addInitScript(([l, t]) => {
-            try { localStorage.setItem('beanpool-theme-mode', l); } catch { /* private mode */ }
+            // As the app stores them (lib/useTheme.ts): 'dark' is Classic, 'night' is Dark.
+            try { localStorage.setItem('beanpool-theme-mode', { light: 'light', classic: 'dark', dark: 'night' }[l]); } catch { /* private mode */ }
             document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = t; });
         }, [look, text]);
         await page.goto(`${base}/e2e/chat-full-page.html`, { waitUntil: 'load' });

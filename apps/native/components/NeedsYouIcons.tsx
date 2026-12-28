@@ -18,6 +18,7 @@ import {
 } from '../utils/needs-you';
 import { useManageNode } from './useManageNode';
 import { NotificationsOffLine } from './NotificationsOffLine';
+import { SheetBackdrop } from './SheetBackdrop';
 import { WayBackBellLine } from './WayBackBellLine';
 import { useNotifyLine } from './NotifyLine';
 import {
@@ -406,11 +407,12 @@ export function NeedsYouIcons({ sheetTop }: { sheetTop: number }) {
             )}
 
             <Modal visible={sheet} transparent animationType="fade" onRequestClose={() => (reading ? setReadingId(null) : closeSheet())}>
-                <Pressable style={s.sheetBg} onPress={closeSheet} accessibilityRole="button" accessibilityLabel={t('Close')}>
+                <View style={s.sheetBg}>
+                    <SheetBackdrop onPress={closeSheet} />
                     <View style={[s.sheet, { marginTop: sheetTop, backgroundColor: colors.surface.card }]}>
                         {reading ? (
-                            // The notice in full. A tap inside it is not a tap on the backdrop (which would close the sheet).
-                            <Pressable accessible={false} onPress={() => undefined} style={s.readWrap} testID="bell-read">
+                            // The notice in full.
+                            <View style={s.readWrap} testID="bell-read">
                                 <Pressable style={({ pressed }) => [s.readBack, pressed && { backgroundColor: colors.surface.subtle }]}
                                     onPress={() => setReadingId(null)} accessibilityRole="button" accessibilityLabel={readWords.back}>
                                     <MaterialCommunityIcons name="chevron-left" size={22} color={colors.text.link} />
@@ -438,7 +440,7 @@ export function NeedsYouIcons({ sheetTop }: { sheetTop: number }) {
                                         </Pressable>
                                     )}
                                 </View>
-                            </Pressable>
+                            </View>
                         ) : (<>
                         <Text style={[s.sheetTitle, { color: colors.text.secondary }]} accessibilityRole="header">{t('Notifications')}</Text>
                         <ScrollView style={s.sheetScroll}>
@@ -495,7 +497,7 @@ export function NeedsYouIcons({ sheetTop }: { sheetTop: number }) {
                         </ScrollView>
                         </>)}
                     </View>
-                </Pressable>
+                </View>
             </Modal>
             {manage.dialog}
         </View>

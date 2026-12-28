@@ -20,6 +20,7 @@ import { resetPendingChatLinesForTest } from '../lib/pending-chat-lines';
 import { makeEpochRecord } from '../lib/group-chat-crypto';
 import { endAccountEpoch, resetAccountEpochForTest } from '../lib/account-epoch';
 import { epochEndsInAnotherTab } from '../lib/another-tab';
+import { messageOffers, pressInMessageMenu } from '../message-menu.test-support';
 
 if (typeof window !== 'undefined' && window.HTMLElement) window.HTMLElement.prototype.scrollIntoView = vi.fn();
 
@@ -149,11 +150,13 @@ async function openIt(type: string) {
  */
 async function openEdit(kind: string) {
     const box = await openIt(kind === 'enterprise_thread' ? 'group_thread' : kind);
-    fireEvent.click(screen.getAllByLabelText('Edit message')[0]);
+    await pressInMessageMenu(screen.getByText('my first words'), 'edit');
     if (kind === 'enterprise_thread') {
         nodeType = kind;
         await act(async () => { for (const [ring] of vi.mocked(onSyncActivity).mock.calls) await (ring as () => unknown)(); });
-        await waitFor(() => expect(screen.queryAllByLabelText('Edit message')).toHaveLength(0));
+        // Its words are in the box too, while it is edited.
+        const line = screen.getAllByText('my first words').find((el) => el.closest('[id^="msg-"]'))!;
+        await waitFor(() => expect(messageOffers(line)).not.toContain('edit'));
     }
     expect(box.value).toBe('my first words');
     return box;

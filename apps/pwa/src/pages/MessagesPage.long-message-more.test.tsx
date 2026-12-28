@@ -16,6 +16,7 @@ import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { resetGroupChatLockStoreForTest } from '../lib/group-chat-lock-store';
 import { forgetGroupKeys } from '../lib/group-chat-keys';
 import { installFoldLayout, removeFoldLayout } from '../chat-fold-layout.test-support';
+import { messageOffers, pressInMessageMenu } from '../message-menu.test-support';
 
 if (typeof window !== 'undefined' && window.HTMLElement) {
     window.HTMLElement.prototype.scrollIntoView = vi.fn();
@@ -141,13 +142,12 @@ describe('a web one-to-one chat folds a long message with …more', () => {
         expect(within(long).getByRole('button', { name: '…more' })).toBeTruthy();
     });
 
-    it('folds my own long message too, and keeps its Edit and Delete beside it', async () => {
+    it('folds my own long message too, and keeps its Edit and Delete in its menu', async () => {
         thread.messages = [sent(ana, fortyLines('Ana'))];
         await openChat();
         const mine = rowWith('Ana line 1 of')!;
         expect(within(mine).getByRole('button', { name: '…more' })).toBeTruthy();
-        expect(within(mine).getByRole('button', { name: 'Edit message' })).toBeTruthy();
-        expect(within(mine).getByRole('button', { name: 'Delete message' })).toBeTruthy();
+        expect(messageOffers(mine)).toEqual(['react', 'reply', 'copy', 'edit', 'delete']);
     });
 
     it('never folds the message being edited, and folds it again when the edit is cancelled', async () => {
@@ -156,7 +156,7 @@ describe('a web one-to-one chat folds a long message with …more', () => {
         const mine = rowWith('Ana line 1 of')!;
         expect(within(mine).getByTestId('chat-text').dataset.fold).toBe('folded');
 
-        await act(async () => { fireEvent.click(within(mine).getByRole('button', { name: 'Edit message' })); });
+        await pressInMessageMenu(mine, 'edit');
         expect(screen.getByPlaceholderText('Edit message...')).toBeTruthy();
         // Whole: no clamp, no control, all forty lines in the bubble.
         expect(within(mine).queryByTestId('chat-text')).toBeNull();

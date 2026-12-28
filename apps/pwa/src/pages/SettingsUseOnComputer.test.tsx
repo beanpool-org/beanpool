@@ -8,6 +8,7 @@
 import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { SettingsPage } from './SettingsPage';
+import { backInSettings, openSettingsSection } from '../lib/settings-nav.test-support';
 
 const node = vi.hoisted(() => ({ role: null as null | 'owner' | 'admin' }));
 vi.mock('../lib/api', async () => {
@@ -30,7 +31,7 @@ vi.mock('../lib/api', async () => {
 const identity: any = { publicKey: 'a1'.repeat(32), privateKey: 'priv', callsign: 'Me' };
 const ORIGIN = window.location.origin;
 const LINE = `BeanPool works in any browser: open ${ORIGIN} on any computer or phone`;
-const openSettings = () => render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+const openSettings = () => { render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />); openSettingsSection('beanpool'); };
 const lineBlock = async () => screen.findByTestId('settings-use-in-browser');
 const writeText = vi.fn(async (_text: string) => {});
 
@@ -137,10 +138,14 @@ describe('Settings → "BeanPool works in any browser: open <address> on any com
     it('an owner sees both: the Manage link and this line, and the line is not in the owners\' block', async () => {
         node.role = 'owner';
         openSettings();
-        const manage = await screen.findByRole('link', { name: /Manage Mullum/ });
         const row = await lineBlock();
         expect(row.textContent).toContain(LINE);
-        expect(manage.closest('div.overflow-hidden')!.contains(row)).toBe(false);
+        // The owners' block stands on Settings' first page, under the index; the line is in BeanPool's section.
+        const manage = { name: /Manage Mullum/ };
+        expect(screen.queryByRole('link', manage)).toBeNull();
+        backInSettings();
+        expect(await screen.findByRole('link', manage)).toBeInTheDocument();
+        expect(screen.queryByTestId('settings-use-in-browser')).toBeNull();
     });
 
     it('wraps rather than runs off a 320 px screen: the address is on its own line and breaks after a dot (or, for one part wider than the screen, anywhere), and the words wrap', async () => {

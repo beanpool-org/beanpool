@@ -7,6 +7,7 @@
 import { cleanup, render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { afterEach, describe, it, expect, vi, beforeEach } from 'vitest';
 import { SettingsPage } from './SettingsPage';
+import { openSettingsSection } from '../lib/settings-nav.test-support';
 import * as api from '../lib/api';
 import { communityInfoOnce } from '../lib/visitor-lobby-gate';
 
@@ -50,7 +51,7 @@ beforeEach(() => {
 });
 afterEach(() => cleanup());
 
-const open = () => render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+const open = () => { render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />); openSettingsSection('app'); };
 
 describe('Settings → Your area (S4)', () => {
     it('no row on a community that does not sync by area', async () => {

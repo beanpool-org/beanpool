@@ -301,6 +301,7 @@ describe.each(SCHEMES)('Settings, %s scheme: its solid buttons read', (scheme, t
 
     it('Your way back in: Show my 12 words', async () => {
         await renderSettings();
+        await click(host.querySelector('[data-testid="settings-index-account"]'), 'ACCOUNT & IDENTITY');
         await click(host.querySelector('[data-testid="settings-way-back"]'), 'Your way back in');
         expectReadableBrandPair(pairOf(buttonSaying('Show my 12 words'), 'Show my 12 words'), tree, `${scheme} Show my 12 words`);
     });
@@ -308,6 +309,7 @@ describe.each(SCHEMES)('Settings, %s scheme: its solid buttons read', (scheme, t
     it('Sign out of this phone: the main button of each sheet', async () => {
         await renderSettings();
         const open = () => Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes('Sign out of this phone'));
+        await click(host.querySelector('[data-testid="settings-index-leaving"]'), 'Leaving');
         await click(open(), 'Sign out of this phone');
         // The sheet checks what is kept first (utils/sign-out-facts.ts).
         await vi.waitFor(async () => { await settle(2); expect(buttonSaying('Show my 12 words')).not.toBeNull(); }, { timeout: 10_000 });

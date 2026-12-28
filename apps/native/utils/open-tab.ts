@@ -12,11 +12,12 @@
  * utils/__tests__/tab-doors-source.test.ts reads every such call in the app and fails on one that doesn't come through here.
  */
 import { router, type Href } from 'expo-router';
-import { isMainTab, openScreens, TABS } from './root-stack';
+import { isMainTab, openScreens, tabOpened, TABS } from './root-stack';
 import { SHEET_SCREENS } from './screen-showing';
 
 /** Opens a main tab: back to the tabs already there, whatever is open over them, with the tab's own params. */
 export function openTab(href: Href): void {
+    tabOpened(href);
     const open = openScreens();
     // On the tabs already (this part is drawn on one too), or nothing over them yet: an ordinary move between tabs.
     if (!open || open[open.length - 1] === TABS) router.navigate(href);

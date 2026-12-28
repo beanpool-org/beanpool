@@ -17,6 +17,7 @@ import { memoryIndexedDB } from './memory-indexeddb';
 import { resetCapturedAuthReturn } from './web-join';
 import { WelcomePage } from '../pages/WelcomePage';
 import { SettingsPage } from '../pages/SettingsPage';
+import { openSettingsSection } from './settings-nav.test-support';
 import { LanguageSwitch } from '../components/LanguageSwitch';
 import { webCatalog } from '../web-catalog.test-support';
 /** The fr words as the web app shows them: its own catalog, then core's (web-catalog.test-support.ts). */
@@ -236,6 +237,7 @@ describe('choosing a language, live', () => {
     it('Settings → Language changes the words live and says machine drafts are new, with where to say what reads wrong', async () => {
         const identity = { publicKey: 'a1'.repeat(32), privateKey: 'priv', callsign: 'Me' } as never;
         render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+        openSettingsSection('app');
         const row = await screen.findByTestId('settings-language');
         expect(row.textContent).toContain('Language');
         expect(screen.queryByTestId('settings-language-draft')).toBeNull();
@@ -280,6 +282,7 @@ describe('a language whose words cannot be fetched (#1947 review N3)', () => {
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
         const identity = { publicKey: 'a1'.repeat(32), privateKey: 'priv', callsign: 'Me' } as never;
         render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+        openSettingsSection('app');
         const row = await screen.findByTestId('settings-language');
         fireEvent.change(row.querySelector('select')!, { target: { value: 'sw' } });
         await waitFor(() => expect(row.querySelector('[data-testid="language-load-note"]')?.textContent).toBe(NOTE));

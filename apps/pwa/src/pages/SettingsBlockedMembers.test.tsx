@@ -7,6 +7,7 @@
 import { render, screen, fireEvent, waitFor, within, act } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { SettingsPage } from './SettingsPage';
+import { openSettingsSection } from '../lib/settings-nav.test-support';
 import * as api from '../lib/api';
 import { resetBlocklistForTests, blockUser } from '../lib/blocklist';
 
@@ -38,6 +39,7 @@ const offline = () => new TypeError('Failed to fetch');
 
 async function openBlocked() {
     render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+    openSettingsSection('legal');
     fireEvent.click(screen.getByText('🚫 Manage Blocked Members'));
     await screen.findByText('🚫 Blocked Members');
 }

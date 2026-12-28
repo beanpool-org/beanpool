@@ -417,6 +417,15 @@ async function focusStops(page) {
 
 // ---------- the screens ----------
 
+/** Settings' sections, in the order of its index: each opens as its own page, so each is a screen of its own. */
+const SETTINGS_SECTIONS = [...fs.readFileSync(path.join(PWA_DIR, 'src/lib/settings-sections.ts'), 'utf8').match(/ = \[([^\]]+)\]/)[1].matchAll(/'(\w+)'/g)].map(([, section]) => section);
+const settingsSection = (section) => async (page) => {
+    await clickRole('button', 'Settings')(page);
+    await press(page.getByTestId(`settings-index-${section}`));
+    await page.getByTestId(`settings-section-${section}`).waitFor({ timeout: 10_000 });
+    await wait(900);
+};
+
 /** Each: the profile it is on, who is signed in ('member' | null), how to reach it from a fresh landing. `check`: in the regression set. */
 const SCREENS = [
     { name: 'local-welcome', profile: 'local', who: null, check: true },
@@ -440,18 +449,20 @@ const SCREENS = [
     { name: 'member-people-profile', profile: 'local', who: 'member', check: true, go: steps(people, clickRole('tab', /community/i), clickText('Kofi')) },
     { name: 'member-ledger', profile: 'local', who: 'member', check: true, go: tab('Ledger') },
     { name: 'member-settings', profile: 'local', who: 'member', check: true, go: clickRole('button', 'Settings') },
+    ...SETTINGS_SECTIONS.map((section) => ({ name: `member-settings-section-${section}`, profile: 'local', who: 'member', check: true, go: settingsSection(section) })),
     // The Appearance list (components/AppearanceChoice.tsx), scrolled to its middle so all four rows show (slice T3).
-    { name: 'member-settings-appearance', profile: 'local', who: 'member', check: true, go: steps(clickRole('button', 'Settings'), async (p) => {
+    { name: 'member-settings-appearance', profile: 'local', who: 'member', check: true, go: steps(settingsSection('app'), async (p) => {
         const group = p.getByRole('radiogroup', { name: 'Appearance' });
         await group.scrollIntoViewIfNeeded();
         await group.evaluate((el) => el.scrollIntoView({ block: 'center' }));
     }) },
-    { name: 'member-settings-account', profile: 'local', who: 'member', go: steps(clickRole('button', 'Settings'), clickText('Sign out of this browser')) },
+    { name: 'member-settings-account', profile: 'local', who: 'member', go: steps(settingsSection('leaving'), clickRole('button', /Sign out of this browser/), (p) => p.getByTestId('sign-out-sheet').waitFor({ timeout: 10_000 })) },
     { name: 'member-invite', profile: 'local', who: 'member', check: true, go: steps(people, clickRole('tab', /invites/i)) },
     { name: 'global-member-home', profile: 'global', who: 'member', check: true, ready: (p) => p.getByTestId('home-card-community').waitFor({ timeout: 30_000 }) },
     { name: 'global-member-market', profile: 'global', who: 'member', go: tab('Market') },
     { name: 'global-member-people', profile: 'global', who: 'member', go: people },
     { name: 'global-member-settings', profile: 'global', who: 'member', go: clickRole('button', 'Settings') },
+    ...SETTINGS_SECTIONS.map((section) => ({ name: `global-member-settings-section-${section}`, profile: 'global', who: 'member', go: settingsSection(section) })),
 ];
 
 /**

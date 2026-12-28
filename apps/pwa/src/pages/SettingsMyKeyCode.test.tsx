@@ -7,6 +7,7 @@ import { fireEvent, render, screen, within, cleanup } from '@testing-library/rea
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import path from 'node:path';
 import { SettingsPage } from './SettingsPage';
+import { openSettingsSection } from '../lib/settings-nav.test-support';
 import { MyKeyCodeCard } from '../components/KeyCode';
 import type { BeanPoolIdentity } from '../lib/identity';
 
@@ -49,6 +50,7 @@ describe('Settings → My key code (web)', () => {
     it("shows this browser's own key code, the phone's digits for that key, with the phone's words, behind a row of its own after Your way back in", async () => {
         const phone = await phoneHelper();
         render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+        openSettingsSection('account');
         // In ACCOUNT & IDENTITY, after the one row for the ways back; the code itself is not on the menu.
         const section = screen.getByText('ACCOUNT & IDENTITY');
         const wayBack = screen.getByTestId('settings-way-back');
@@ -67,7 +69,7 @@ describe('Settings → My key code (web)', () => {
         expect(within(card).getByText(`My key code: ${phone.keyCodeSpoken(phone.keyCodeOf(KEY)!)}`)).toHaveClass('sr-only');
         expect(within(card).getByText(BODY)).toBeInTheDocument();
         expect(card.textContent).not.toMatch(/verif/i);
-        // Its own screen, and back to the menu.
+        // Its own screen, and back to the section it was opened from.
         expect(screen.queryByText('ACCOUNT & IDENTITY')).toBeNull();
         fireEvent.click(screen.getByRole('button', { name: '← Back to Settings' }));
         expect(await screen.findByText('ACCOUNT & IDENTITY')).toBeInTheDocument();

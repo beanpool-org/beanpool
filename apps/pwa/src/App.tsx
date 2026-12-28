@@ -338,6 +338,14 @@ function AppScreens() {
     const [peopleFromNotice, setPeopleFromNotice] = useState(false);
     const [showSettings, setShowSettings] = useState(false);
     const [settingsInitialMode, setSettingsInitialMode] = useState<'menu' | 'profile' | 'way-back' | 'guide' | 'area'>('menu');
+    // Counts the openings: Settings stays up under a page over it, and an opening finds it at its index, or at the page it names,
+    // wherever it was left. Every way in is this one (App.settingsOpenedAgain.test.tsx).
+    const [settingsOpening, setSettingsOpening] = useState(0);
+    const openSettings = (at: typeof settingsInitialMode = 'menu') => {
+        setSettingsInitialMode(at);
+        setSettingsOpening((n) => n + 1);
+        setShowSettings(true);
+    };
     // The guide page Settings opens at (Home's Tips card, Read more); null: the guide's front page.
     const [settingsGuidePage, setSettingsGuidePage] = useState<string | null>(null);
     // A sign-in added to an account made with 12 words (lib/link-signin.ts): what came of it, said in Settings.
@@ -564,8 +572,9 @@ function AppScreens() {
     // The Help dialog's ways into the guide open it so too: the sidebar's "?" is tapped with a page open beside it.
     const settingsSeen = showSettings && !pageOver;
     const setSettingsFromCog = (open: boolean) => {
-        if (open) closePagesOver();
-        setShowSettings(open);
+        if (!open) { setShowSettings(false); return; }
+        closePagesOver();
+        openSettings();
     };
 
     useEffect(() => {
@@ -821,13 +830,11 @@ function AppScreens() {
             return;
         }
         if (tab === 'settings-profile') {
-            setSettingsInitialMode('profile');
-            setShowSettings(true);
+            openSettings('profile');
             return;
         }
         if (tab === 'settings-area') {
-            setSettingsInitialMode('area');
-            setShowSettings(true);
+            openSettings('area');
             return;
         }
         // A chat's "Rate your partner": the Market with that trade's rating form open.
@@ -845,8 +852,7 @@ function AppScreens() {
         // The Tips card's Read more: the members' guide in Settings, open at that page (Back walks to its front page).
         if (tab === 'guide') {
             setSettingsGuidePage(contextId ?? null);
-            setSettingsInitialMode('guide');
-            setShowSettings(true);
+            openSettings('guide');
             return;
         }
         // A forum door (slice F9): `forum-topic` + a topic's id ("Talked about in the forum", "Topics about this group", "From the
@@ -1154,8 +1160,7 @@ function AppScreens() {
         finishLink(identity, ret).then((result) => {
             if (cancelled) return;
             setLinkResult(result);
-            setSettingsInitialMode('menu');
-            setShowSettings(true);
+            openSettings();
         });
         return () => { cancelled = true; };
     }, [identity]);
@@ -1764,6 +1769,7 @@ function AppScreens() {
                                 themePreference={themePreference}
                                 onThemePreferenceChange={setThemePreference}
                                 initialMode={settingsInitialMode}
+                                opening={settingsOpening}
                                 initialGuidePage={settingsGuidePage}
                                 linkResult={linkResult}
                                 openOwnerWordsCheck={ownerWordsOpen}
@@ -1795,7 +1801,7 @@ function AppScreens() {
                                     <OwnerWordsPrompt
                                         publicKey={identity?.publicKey}
                                         identity={identity}
-                                        onCheckNow={() => { setSettingsInitialMode('menu'); setOwnerWordsOpen(true); setShowSettings(true); }}
+                                        onCheckNow={() => { setOwnerWordsOpen(true); openSettings(); }}
                                     />
                                     {/* A member only: a guest has no standing here to read. A pause is never put away. */}
                                     {isGuest === false && <ModerationPauseCard refreshKey={standingKey} />}
@@ -1847,7 +1853,7 @@ function AppScreens() {
                                     onAddCardTaken={clearAddHomeCard}
                                     onNavigate={(tab, ctxId, txId) => navigateToTab(tab, ctxId, txId)}
                                     onComposer={openComposerFromTool}
-                                    onSeeWords={() => { setSettingsInitialMode('way-back'); setShowSettings(true); }}
+                                    onSeeWords={() => openSettings('way-back')}
                                     askedCommunity={askedCommunity}
                                     onAskedCommunitySeen={clearAskedCommunity}
                                     knockRow={knockRow}
@@ -2045,8 +2051,7 @@ function AppScreens() {
                             }}
                             onEditProfile={() => {
                                 closePagesOver();
-                                setSettingsInitialMode('profile');
-                                setShowSettings(true);
+                                openSettings('profile');
                             }}
                             onNavigateTab={(tab, subView) => {
                                 closePagesOver();
@@ -2280,14 +2285,14 @@ function AppScreens() {
                     onReadPage={() => {
                         setHelpOpen(false);
                         setSettingsGuidePage(helpWords.slug);
-                        setSettingsInitialMode('guide');
-                        setSettingsFromCog(true);
+                        closePagesOver();
+                        openSettings('guide');
                     }}
                     onSearch={() => {
                         setHelpOpen(false);
                         setSettingsGuidePage(null);
-                        setSettingsInitialMode('guide');
-                        setSettingsFromCog(true);
+                        closePagesOver();
+                        openSettings('guide');
                     }}
                     onTour={() => {
                         setHelpOpen(false);

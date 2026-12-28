@@ -96,7 +96,8 @@ try {
             // Settings → Notification Preferences.
             {
                 const { context, page } = await open('settings-recovery-harness', { width, dark, textScale });
-                await page.getByText('Notification Preferences').first().click();
+                await page.getByTestId('settings-index-app').click();
+                await page.getByText('Notification Preferences', { exact: true }).first().click();
                 await page.waitForSelector('[data-testid="settings-notify-asked"]', { timeout: 60_000 });
                 await settle(page);
                 check(!(await sideways(page)), `${label}: Settings does not scroll sideways`);

@@ -11,6 +11,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { signOutSheet } from '@beanpool/core';
 import { SettingsPage } from '../pages/SettingsPage';
+import { backInSettings, openSettingsSection } from './settings-nav.test-support';
 import { stepLines, wayBackAtHome, wayBackOf, type HomeAnswer } from './home-cards';
 import { generateIdentity, type BeanPoolIdentity } from './identity';
 import { readSignOutFacts } from './sign-out-facts';
@@ -54,9 +55,13 @@ afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); vi.resto
 async function settings() {
     render(<SettingsPage identity={me} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
     const line = () => screen.queryByTestId('settings-way-back-line')?.textContent ?? null;
+    // Both are asked once, as Settings opens: the card over the index, the line in the section's row.
+    openSettingsSection('account');
     await waitFor(() => expect(line()).not.toBe('Checking…'));
     // The amber dot beside "Not kept safe yet" is drawn, never read out.
-    const drawn = { line: line()?.replace(/^● /, '') ?? null, card: !!screen.queryByTestId('one-way-back-settings') };
+    const said = line()?.replace(/^● /, '') ?? null;
+    backInSettings();
+    const drawn = { line: said, card: !!screen.queryByTestId('one-way-back-settings') };
     cleanup();
     return drawn;
 }
@@ -107,10 +112,13 @@ describe('every place says the same of the same answers', () => {
         render(<SettingsPage identity={me} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
         fireEvent.click(await screen.findByTestId('one-way-back-kept'));
         expect(screen.queryByTestId('one-way-back-settings')).toBeNull();
+        openSettingsSection('account');
         expect(screen.getByTestId('settings-way-back-line').textContent).toBe('12 words kept safe');
         fireEvent.click(screen.getByTestId('settings-way-back'));
         expect(screen.getByTestId('way-back-words')).toHaveTextContent('✓ Kept safe');
         fireEvent.click(screen.getByRole('button', { name: '← Back to Settings' }));
+        backInSettings();
+        openSettingsSection('leaving');
         fireEvent.click(await screen.findByRole('button', { name: /Sign out of this browser/ }));
         expect(await screen.findByText('Sign out of this browser?')).toBeInTheDocument();
         expect(wayBackOf(homeOf({ wayBack: 'words', wordsKept: false }), true).forThem).toBe(false);

@@ -10,6 +10,7 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SettingsPage } from './SettingsPage';
+import { openSettingsSection } from '../lib/settings-nav.test-support';
 import { HomePage } from './HomePage';
 import { resetDeleteRunForTest } from '../lib/delete-run';
 import * as api from '../lib/api';
@@ -96,6 +97,7 @@ function openSettings() {
 
 async function openDelete() {
     openSettings();
+    openSettingsSection('leaving');
     fireEvent.click(await screen.findByRole('button', { name: /Delete my account/ }));
     fireEvent.change(screen.getByLabelText('Type your name, Kim, to delete your account'), { target: { value: 'DELETE' } });
 }
@@ -124,6 +126,7 @@ describe("every path that clears this browser's account storage takes the cached
         const key = await keepKimsHome();
         openSettings();
         // Nothing kept that this test's community says: the sheet warns, and the quiet link still lets go.
+        openSettingsSection('leaving');
         fireEvent.click(await screen.findByRole('button', { name: /Sign out of this browser/ }));
         fireEvent.click(await screen.findByRole('button', { name: 'Sign out without them' }));
         await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Sign out anyway' })); });
@@ -158,6 +161,7 @@ describe("every path that clears this browser's account storage takes the cached
         // The diagnostics' storage estimate, answered at once.
         Object.defineProperty(navigator, 'storage', { configurable: true, value: { estimate: async () => ({ usage: 1024 }) } });
         openSettings();
+        openSettingsSection('system');
         fireEvent.click(await screen.findByText('Database Health & Stats'));
         const clear = await screen.findByText('⚡ Force Clear & Re-Sync Database');
         await act(async () => { fireEvent.click(clear); });
@@ -215,6 +219,7 @@ describe('a Home still open when each path runs (another tab of this browser) dr
         await homeOpen(key);
         openSettings();
         // Nothing kept that this test's community says: the sheet warns, and the quiet link still lets go.
+        openSettingsSection('leaving');
         fireEvent.click(await screen.findByRole('button', { name: /Sign out of this browser/ }));
         fireEvent.click(await screen.findByRole('button', { name: 'Sign out without them' }));
         await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Sign out anyway' })); });
@@ -254,6 +259,7 @@ describe('a Home still open when each path runs (another tab of this browser) dr
         vi.stubGlobal('confirm', vi.fn(() => true));
         Object.defineProperty(navigator, 'storage', { configurable: true, value: { estimate: async () => ({ usage: 1024 }) } });
         openSettings();
+        openSettingsSection('system');
         fireEvent.click(await screen.findByText('Database Health & Stats'));
         const clear = await screen.findByText('⚡ Force Clear & Re-Sync Database');
         await act(async () => { fireEvent.click(clear); });

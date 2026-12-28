@@ -8,6 +8,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SettingsPage } from './SettingsPage';
+import { backInSettings, openSettingsSection } from '../lib/settings-nav.test-support';
 import * as api from '../lib/api';
 import { SIGN_IN_COPY_OPENERS, SIGN_IN_COPY_WORDS_ONLY, waysBackWithoutWords } from '../components/SignInRecoveryLine';
 import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
@@ -40,6 +41,7 @@ function renderSettings(who: any = identity) {
 /** Settings, and in it the one row's screen, where the sign-in's block is. */
 function renderWayBack(who: any = identity) {
     renderSettings(who);
+    openSettingsSection('account');
     fireEvent.click(screen.getByTestId('settings-way-back'));
 }
 const signInBlock = () => screen.getByTestId('way-back-sign-in');
@@ -209,6 +211,7 @@ describe('Settings: sign-in recovery', () => {
     it('while the node is asked: "Checking…", on the row and on the screen, and never that nothing is kept', async () => {
         vi.mocked(api.getSignInRecovery).mockReturnValue(new Promise(() => {}));
         renderSettings();
+        openSettingsSection('account');
         expect(screen.getByTestId('settings-way-back-line').textContent).toBe('Checking…');
         fireEvent.click(screen.getByTestId('settings-way-back'));
         expect(signInBlock()).toHaveTextContent('A sign-inChecking…');
@@ -303,6 +306,8 @@ describe('Settings: on your phone later, and the global community (W1)', () => {
         ]);
         expect(card).toContainElement(screen.getByTestId('signin-recovery-phone-later'));
         await rowLine();
+        backInSettings();
+        openSettingsSection('beanpool');
         expect(screen.queryByTestId('settings-global-community')).toBeNull();
     });
 
@@ -341,6 +346,7 @@ describe('Settings: on your phone later, and the global community (W1)', () => {
         vi.mocked(api.getCommunityInfo).mockResolvedValue({ ...LOCAL, globalCommunityUrl: 'https://global.example.org' });
         vi.mocked(api.getSignInRecovery).mockResolvedValue([]);
         renderSettings();
+        openSettingsSection('beanpool');
         const row = await screen.findByTestId('settings-global-community');
         expect(row).toHaveTextContent('Global community');
         expect(row).toHaveTextContent('global.example.org');
@@ -353,6 +359,8 @@ describe('Settings: on your phone later, and the global community (W1)', () => {
         expect(row).toHaveTextContent(about);
         expect(row).toHaveAccessibleDescription(about);
         // jsdom serves the page at http://localhost:3000: the address keeps its port (review 4302869884).
+        backInSettings();
+        openSettingsSection('account');
         fireEvent.click(screen.getByTestId('settings-way-back'));
         await screen.findByTestId('signin-recovery-phone-later');
         expect(lines()).toEqual(["To use BeanPool on your phone later: install the app, tap I've used BeanPool before and type your 12 words and this community's address, localhost:3000."]);
@@ -394,6 +402,8 @@ describe('Settings: on your phone later, and the global community (W1)', () => {
         await screen.findByTestId('signin-recovery');
         await waitFor(() => expect(api.getCommunityInfo).toHaveBeenCalled());
         await rowLine();
+        backInSettings();
+        openSettingsSection('beanpool');
         expect(screen.queryByTestId('settings-global-community')).toBeNull();
         cleanup();
         resetCommunityInfoOnce();
@@ -402,6 +412,8 @@ describe('Settings: on your phone later, and the global community (W1)', () => {
         renderWayBack();
         await screen.findByTestId('signin-recovery');
         await rowLine();
+        backInSettings();
+        openSettingsSection('beanpool');
         expect(screen.queryByTestId('settings-global-community')).toBeNull();
         expect(document.querySelector('a[href*="global.beanpool.org"]')).toBeNull();
     });

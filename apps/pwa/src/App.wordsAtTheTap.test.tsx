@@ -14,6 +14,7 @@ import { App } from './App';
 import { generateIdentity, importIdentity, type BeanPoolIdentity } from './lib/identity';
 import { memoryIndexedDB, type MemoryIndexedDB } from './lib/memory-indexeddb';
 import { forgetWordsSaidForTests } from './lib/words-kept';
+import { backInSettings, openSettingsSection } from './lib/settings-nav.test-support';
 
 window.matchMedia ??= ((query: string) => ({
     matches: false, media: query, onchange: null, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent: () => false,
@@ -88,6 +89,8 @@ async function wayBack() {
     render(<App />);
     await screen.findByTestId('home-page');
     fireEvent.click(cog());
+    await screen.findByTestId('settings-index');
+    openSettingsSection('account');
     fireEvent.click(await screen.findByTestId('settings-way-back'));
     await waitFor(() => expect(screen.getByTestId('way-back-sign-in')).toHaveTextContent('Not connected'));
 }
@@ -111,7 +114,9 @@ describe('before the tap', () => {
         fireEvent.click(screen.getByRole('button', { name: '← Back to Settings' }));
         fireEvent.click(await screen.findByTestId('settings-my-key-code'));
         await screen.findByTestId('my-key-code');
-        fireEvent.click(screen.getByRole('button', { name: '← Back to Settings' }));
+        backInSettings();
+        backInSettings();
+        openSettingsSection('leaving');
         fireEvent.click(await screen.findByRole('button', { name: /Sign out of this browser/ }));
         await screen.findByTestId('sign-out-show-words');
         fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));

@@ -417,7 +417,7 @@ const settingsButton = (page) => page.locator('button[aria-label="Settings"]:vis
 
 async function settingsOpensOnMenu(page, how) {
     await settingsButton(page).click();
-    await page.getByTestId('settings-way-back').or(page.getByTestId('way-back-screen')).first().waitFor({ timeout: 10_000 });
+    await page.getByTestId('settings-index').or(page.getByTestId('way-back-screen')).first().waitFor({ timeout: 10_000 });
     if (await page.getByTestId('way-back-screen').count()) throw new Failure(`Settings opened from the header (${how}) on the 12 words, not the menu`);
 }
 
@@ -448,7 +448,7 @@ async function seeWordsThenSettings(browser, origin, node, seen) {
         await settingsOpensOnMenu(page, "after Settings' ← Back");
         // Closed by going to the Map tab, then opened again: the menu.
         await page.getByTestId('mobile-bottom-nav').getByRole('button', { name: /Map/ }).click();
-        await page.getByTestId('settings-way-back').waitFor({ state: 'detached', timeout: 10_000 });
+        await page.getByTestId('settings-index').waitFor({ state: 'detached', timeout: 10_000 });
         await settingsOpensOnMenu(page, 'after the Map tab');
         await noSideScroll(page, 'Settings, opened from the header');
         await shot(page, '7-settings-menu');

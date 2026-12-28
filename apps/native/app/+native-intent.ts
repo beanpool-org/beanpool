@@ -14,7 +14,7 @@ import { doorLinkFromSystemPath, doorLinkRoute, type DoorLink } from '../utils/o
 import { cardRouteFromSystemPath, isCommunityCardPath } from '../utils/community-card-link';
 import { isPeekPath, peekRouteFromSystemPath } from '../utils/peek-link';
 import { forumLinkFromSystemPath, forumLinkRoute, isForumPath, type ForumPhone } from '../utils/forum-link';
-import { isMainTab, openScreens, TABS } from '../utils/root-stack';
+import { isMainTab, openScreens, tabOpened, TABS } from '../utils/root-stack';
 
 /**
  * What the global community's link needs to know about the phone: whether it keeps a key, whether a join wizard was left
@@ -123,8 +123,11 @@ export async function routeForumLink(
  */
 export function redirectSystemPath(link: { path: string; initial: boolean }): string | null | Promise<string | null> {
     const overNoTabs = (route: string | null) => {
-        if (link.initial || !route || !isMainTab(route) || openScreens()?.includes(TABS) !== false) return route;
-        return import('../utils/open-tab').then(({ openTab }) => { openTab(route); return null; });
+        // A link taken as it came still has its scheme (`beanpool://settings`).
+        const tab = route?.replace(/^beanpool:\/\/+/, '/');
+        if (link.initial || !tab || !isMainTab(tab)) return route;
+        if (openScreens()?.includes(TABS) !== false) { tabOpened(tab); return route; }
+        return import('../utils/open-tab').then(({ openTab }) => { openTab(tab); return null; });
     };
     const route = routeSystemPath(link);
     return route instanceof Promise ? route.then(overNoTabs) : overNoTabs(route);

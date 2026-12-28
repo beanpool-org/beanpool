@@ -43,10 +43,11 @@ import * as FileSystem from 'expo-file-system/legacy';
 import { databaseFileUris, storageSizeWords } from '../../utils/database-file-size';
 import * as Location from 'expo-location';
 import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
-import { settingsBack, signOutStepOn, type SettingsMode, type SignOutStep } from '../../utils/in-screen-back';
+import { SETTINGS_SECTIONS, settingsBack, settingsPart, signOutStepOn, type SettingsMode, type SettingsPart, type SettingsSection, type SignOutStep } from '../../utils/in-screen-back';
 import { useInScreenBack } from '../../utils/use-in-screen-back';
+import { useComesBack } from '../../utils/use-comes-back';
 import { useStepAtTop, useSubpageAtTop } from '../../utils/subpage-at-top';
-import { communitySwitched } from '../../utils/community-switch';
+import { communitySwitched, onCommunitySwitched } from '../../utils/community-switch';
 import { whileCommunityMoves, writeCommunityAddress } from '../../utils/community-move-lock';
 import Constants from 'expo-constants';
 import appConfig from '../../app.json';
@@ -74,7 +75,7 @@ import { copiesRuleForScreen } from '../../utils/copies-rule';
 import { VaultMoveCard } from '../../components/VaultMoveCard';
 import { SSO_PROVIDER_NAMES, type SsoProvider } from '../../utils/sso-providers';
 import { signedPost, anchorUrl as getAnchorUrl } from '../../utils/node-post';
-import { DEAL_WORDS, ASKED_PUSH_WORDS, FEEDBACK_LIVE, FORUM_PUSH_WORDS, NEW_EVENT_PUSH_WORDS, askedPushOn, forumNoticesOn, forumPublicOn, newEventPushOn, beanPoolSettingsEntries, CONTACT_VALUE_LIMIT, knockSwitchShown, ledgerPeerName, MEMBER_NAME_MAX, memberNameLine, NAME_BOX_WORDS, notANameIn, PEEK_WORDS, signInsToRefresh, settingSaver, t, word, formatNumber, type QuizResult, type ReadState, showInviterSwitchWords, SIGN_OUT_WORDS, deleteRowLine, deletedButWords, deletedWords, notDoneWords, typedToDelete, type DeleteAskNotDone, type DeleteSaid, MY_KEY_CODE_ROW_WORDS, WAY_BACK_SCREEN_WORDS, signInElsewhereLine, wayBackSignedIn, wayBackState } from '@beanpool/core';
+import { BEANS_SIGN_WORDS, DEAL_WORDS, ASKED_PUSH_WORDS, FEEDBACK_LIVE, FORUM_PUSH_WORDS, NEW_EVENT_PUSH_WORDS, askedPushOn, forumNoticesOn, forumPublicOn, newEventPushOn, beanPoolSettingsEntries, CONTACT_VALUE_LIMIT, knockSwitchShown, ledgerPeerName, MEMBER_NAME_MAX, memberNameLine, NAME_BOX_WORDS, notANameIn, PEEK_WORDS, signInsToRefresh, settingSaver, t, word, formatNumber, type QuizResult, type ReadState, showInviterSwitchWords, SIGN_OUT_WORDS, deleteRowLine, deletedButWords, deletedWords, notDoneWords, typedToDelete, type DeleteAskNotDone, type DeleteSaid, MY_KEY_CODE_ROW_WORDS, WAY_BACK_SCREEN_WORDS, signInElsewhereLine, wayBackSignedIn, wayBackState } from '@beanpool/core';
 import { openBeanPoolWebsite } from '../../utils/beanpool-links';
 import { PricingGuideModal } from '../../components/PricingGuideModal';
 import { useNodeProfile } from '../../utils/use-node-profile';
@@ -85,6 +86,8 @@ import { useReaderFeatures } from '../../utils/use-reader-features';
 import { NodeAdminEntry } from '../../components/NodeAdminEntry';
 import { UseOnComputerRow } from '../../components/UseOnComputerRow';
 import { CommunityShapeSheet } from '../../components/CommunityShapeSheet';
+import { SettingsIndexRow } from '../../components/settings/SettingsIndexRow';
+import { SettingsWho } from '../../components/settings/SettingsWho';
 import { SignOutSheet, type NamesNote } from '../../components/settings/SignOutSheet';
 import { DeleteAccountPage } from '../../components/settings/DeleteAccountPage';
 import { WayBackScreen } from '../../components/settings/WayBackScreen';
@@ -124,53 +127,11 @@ export default function SettingsScreen() {
 
     const styles = useStyles(({ theme, colors, patternEnabled }) => StyleSheet.create({
         container: { flex: 1, backgroundColor: patternEnabled ? colors.surface.page : (theme === 'dark' ? colors.surface.app : palette.grayAlt100) },
-        content: { padding: 20, paddingTop: 16, paddingBottom: 48 },
+        content: { padding: 16, paddingTop: 8, paddingBottom: 48 },
 
-        // ─── Identity Dashboard ───
-        identityCard: {
-            borderRadius: 20, marginBottom: 28, overflow: 'hidden',
-            backgroundColor: palette.emerald950, // Premium very dark green
-            shadowColor: '#000', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.15, shadowRadius: 16, elevation: 6,
-            borderWidth: 1, borderColor: palette.emerald800,
-        },
-        identityInner: {
-            alignItems: 'center', paddingTop: 16, paddingBottom: 28, paddingHorizontal: 20,
-        },
-        // In the card's own flow, on its own row above the picture: a long word ("Bearbeiten") floating in the corner
-        // covered the avatar at 320 dp × 1.3 (walk of 1.4.11).
-        editBadge: {
-            alignSelf: 'flex-end', marginBottom: 8,
-            backgroundColor: palette.emerald800, paddingHorizontal: 12, paddingVertical: 6,
-            borderRadius: 20, borderWidth: 1, borderColor: colors.brand.primary,
-        },
-        editBadgeText: { fontSize: 13, color: palette.emerald200, fontWeight: 'bold' },
-        avatarWrap: {
-            width: 96, height: 96, borderRadius: 48,
-            marginBottom: 16, position: 'relative',
-        },
-        avatarRing: {
-            position: 'absolute', top: -3, left: -3, right: -3, bottom: -3,
-            borderRadius: 51, borderWidth: 2.5, borderColor: palette.emerald400,
-        },
-        callsignText: {
-            fontSize: 24, fontWeight: '800', color: colors.text.inverse, letterSpacing: 0.5, marginBottom: 4,
-        },
-        communitySubtext: {
-            fontSize: 13, color: palette.emerald200, textAlign: 'center',
-            marginBottom: 8, paddingHorizontal: 12,
-        },
-        bioText: {
-            fontSize: 14, color: palette.emerald200, lineHeight: 20, textAlign: 'center',
-            marginBottom: 12, paddingHorizontal: 12, fontStyle: 'italic',
-        },
-        contactRow: {
-            flexDirection: 'row', alignItems: 'center', marginBottom: 16,
-            backgroundColor: palette.emerald900, paddingHorizontal: 12, paddingVertical: 6,
-            borderRadius: 16, borderWidth: 1, borderColor: palette.emerald800,
-        },
-        contactText: { fontSize: 13, color: palette.emerald100, marginLeft: 6, fontWeight: '600' },
+        // ─── The key, at the foot of System ───
         pubkeyRow: {
-            flexDirection: 'row', alignItems: 'center',
+            flexDirection: 'row', alignItems: 'center', alignSelf: 'center', minHeight: 48, marginTop: 16,
             backgroundColor: palette.emerald950, paddingHorizontal: 14, paddingVertical: 8,
             borderRadius: 20, borderWidth: 1, borderColor: palette.emerald800,
         },
@@ -183,6 +144,9 @@ export default function SettingsScreen() {
             fontSize: 11, fontWeight: '800', color: colors.text.muted, letterSpacing: 1,
             marginBottom: 8, marginTop: 24, marginLeft: 4,
         },
+
+        // A section's own heading, at the top of its page.
+        pageHeading: { fontSize: 18, fontWeight: 'bold', color: colors.text.heading, marginBottom: 10, marginLeft: 4 },
 
         // ─── Menu Groups ───
         menuGroup: {
@@ -272,6 +236,7 @@ export default function SettingsScreen() {
         primaryBtn: { backgroundColor: colors.brand.fill, padding: 16, borderRadius: 12, alignItems: 'center', marginTop: 8 },
         primaryBtnText: { color: colors.text.onBrand, fontSize: 16, fontWeight: 'bold' },
         backBtn: { marginTop: 16, alignItems: 'center', padding: 10 },
+        backTop: { alignSelf: 'flex-start', minHeight: 48, justifyContent: 'center', paddingHorizontal: 4 },
         backBtnText: { color: colors.text.secondary, fontSize: 14, fontWeight: '600' },
         infoText: { fontSize: 14, color: colors.text.secondary, marginBottom: 16, lineHeight: 20 },
         errorText: { color: colors.feedback.danger.fg, marginBottom: 16, textAlign: 'center' },
@@ -310,12 +275,27 @@ export default function SettingsScreen() {
     }));
 
     const [mode, setMode] = useState<SettingsMode>('menu');
-    // A subpage opens at its top, and Back puts the list where the member left it (utils/subpage-at-top, sweep W31 = N13).
-    const settingsScroll = useSubpageAtTop<KeyboardAwareScrollViewRef, SettingsMode>(mode, 'menu');
+    // The section open under 'menu' (null: the index). It stays while a page opened from it shows, so Back comes back to it.
+    const [section, setSection] = useState<SettingsSection | null>(null);
+    const at = settingsPart(mode, section);
+    // Back from a screen a row opened is that row's section; every other way into Settings is the index (utils/use-comes-back.ts).
+    // Left at a section's rows, at a page's, or at a sign-in, which leaves the app and may focus this screen as it returns.
+    const comesBack = useComesBack<'rows' | 'page' | 'signIn'>('/settings');
+    const comeBackHere = () => comesBack.leftAt(mode === 'menu' ? 'rows' : 'page');
+    useEffect(() => comesBack.forget(), [mode, section]);
+    // Each section and page opens at its top, and Back puts the list where the member left it (utils/subpage-at-top, sweep W31 = N13).
+    const settingsScroll = useSubpageAtTop<KeyboardAwareScrollViewRef, SettingsPart>(at, 'index', SETTINGS_SECTIONS);
+    // The delete page's link to Holiday Mode: App settings opens, and once it is laid out its row is brought into view.
+    const holidayAt = React.useRef<{ asked: boolean; group: number | null; row: number | null }>({ asked: false, group: null, row: null });
+    const landOnHoliday = (where: { group?: number; row?: number }) => {
+        const h = Object.assign(holidayAt.current, where);
+        if (!h.asked || h.group === null || h.row === null) return;
+        h.asked = false;
+        settingsScroll.scrollTo(h.group + h.row - 80);
+    };
+    const openHoliday = () => { holidayAt.current = { asked: true, group: null, row: null }; setSection('app'); setMode('menu'); };
     // Delete my account: what sits under its name box, button included, which the keyboard must not cover (measured, so it grows with the text size).
     const [underDeleteName, setUnderDeleteName] = useState(0);
-    // Where the list draws Holiday Mode, for the delete page's link to it.
-    const holidayAt = React.useRef({ group: 0, row: 0 });
 
     // --- Protection state ---
     const [protectionResult, setProtectionResult] = useState<KeeperEnrolmentResult | null>(null);
@@ -329,8 +309,6 @@ export default function SettingsScreen() {
     /** Where a copy made from this community goes, by its rule (vault rethink VR2): this build's place until it is read. */
     const [copiesAt, setCopiesAt] = useState<SignInCopies>(() => signInCopiesAt());
     const [showSsoSheet, setShowSsoSheet] = useState(false);
-    /** Set before an SSO flow leaves the app, so the return trip does not reset the section. */
-    const skipNextFocusResetRef = React.useRef(false);
     const [ssoEnrolProvider, setSsoEnrolProvider] = useState<SsoProvider>(Platform.OS === 'ios' ? 'apple' : 'google');
     /** What the tick beside Protect with shows (KeeperProtectionPanel `listShown`), vault rethink VR5. */
     const [listTickShown, setListTickShown] = useState(false);
@@ -454,6 +432,24 @@ export default function SettingsScreen() {
         }
     }, []);
 
+    // The phone can move to another community with Settings open ("Add a community by address", a followed address). What was
+    // asked of the one left goes at once, never drawn over the next: its role with the group, its name. `community` counts the
+    // moves, and an answer that was on its way through one is dropped.
+    const [community, setCommunity] = useState(0);
+    const communityRef = React.useRef(0);
+    const nameCommunity = React.useCallback(() => {
+        const asked = communityRef.current;
+        void resolveCommunityLabel().then((label) => { if (asked === communityRef.current) setProtectionNodeLabel(label); });
+    }, [resolveCommunityLabel]);
+    useEffect(() => onCommunitySwitched(() => {
+        communityRef.current += 1;
+        setCommunity(communityRef.current);
+        setRoleAsk('unknown');
+        setSection((s) => (s === 'admin' ? null : s));
+        setProtectionNodeLabel(null);
+        nameCommunity();
+    }), [nameCommunity]);
+
     /**
      * The sign-in block read again: the panel, and what its heading and the row go by. `quietly` after "Add a sign-in", whose
      * sheet is inside that block: the spinner would take the sheet away with what it is saying.
@@ -471,7 +467,7 @@ export default function SettingsScreen() {
         if (at === 'none') {
             setProtectionResult(null);
             setProtectionNote(null);
-            resolveCommunityLabel().then(setProtectionNodeLabel).catch(() => {});
+            nameCommunity();
             return;
         }
         // The vault's own line (didn't answer, paused) never sits above the community's copies.
@@ -479,7 +475,7 @@ export default function SettingsScreen() {
         if (!quietly) setProtectionLoading(true);
         try {
             if (!identity) return;
-            resolveCommunityLabel().then(setProtectionNodeLabel).catch(() => {});
+            nameCommunity();
             // BeanPool's key vault keeps the sign-in copies, for every community (utils/vault.ts). What it can't say
             // (paused or unreachable) is said in its own words, never shown as protection.
             setProtectionResult(await vaultProtection(identity));
@@ -498,7 +494,7 @@ export default function SettingsScreen() {
         try {
             const url = await getAnchorUrl();
             if (!url || !identity) return;
-            resolveCommunityLabel().then(setProtectionNodeLabel).catch(() => {});
+            nameCommunity();
             const res = await signedPost(url, '/api/recovery/shares/status', {}, identity);
             if (!res.ok) return;
             const body = await res.json() as {
@@ -635,18 +631,20 @@ export default function SettingsScreen() {
     // An SSO enrolment leaves the app entirely — Custom Tab, the Google sheet, or the Facebook app
     // takes the foreground and hands it back — so this screen re-focuses partway through the flow
     // and the reset threw the member out of "Your way back in" just as their provider connected.
-    // A ref rather than reading sheet state directly, because focus can arrive after the sheet has
+    // Kept as the sheet opens rather than read from it, because focus can arrive after the sheet has
     // already closed.
     useFocusEffect(
         React.useCallback(() => {
-            if (skipNextFocusResetRef.current) {
-                skipNextFocusResetRef.current = false;
-                return;
-            }
+            const from = comesBack.cameBackTo();
+            if (from === 'signIn') return;
             setSignOutStep('closed');
+            if (!from) setSection(null);
             // The name under Delete my account.
-            void resolveCommunityLabel().then(setProtectionNodeLabel);
-            if (params.section === 'advanced') {
+            nameCommunity();
+            // Back at a section's rows: the page a link or a card once opened Settings at is not asked for again.
+            if (from === 'rows') {
+                setMode('menu');
+            } else if (params.section === 'advanced') {
                 setMode('advanced');
             } else if (params.section === 'profile') {
                 setMode('profile');
@@ -663,7 +661,7 @@ export default function SettingsScreen() {
             } else {
                 setMode('menu');
             }
-        }, [params.section])
+        }, [params.section, comesBack.opened])
     );
 
     // Notification preference state
@@ -1059,12 +1057,12 @@ export default function SettingsScreen() {
     // The question takes the sheet's place in the same card, so it opens at that card's top, its title whole.
     const signOutCardY = React.useRef(0);
     useStepAtTop(settingsScroll.ref, signOutStep, (step) => (step === 'question' ? signOutCardY.current - 16 : null));
-    // Android's Back on a page opened from the list goes where that page's own Back or Cancel button goes: the list, or the
-    // sign-out sheet or the delete page it was opened from (utils/in-screen-back.ts). It used to leave the app (sweep 23 Dec, A2).
-    const backStep = settingsBack({ mode, signOutStep });
+    // Android's Back, and the "← Back" over every page, go where that page's own Back or Cancel button goes: the section it was
+    // opened from, the sign-out sheet or the delete page; from a section, the index (utils/in-screen-back.ts, sweep 23 Dec, A2).
+    const backStep = settingsBack({ mode, signOutStep, section });
     const signOutAskedRef = React.useRef(false);
     const signOutTurnRef = React.useRef(0);
-    const goBack = () => { if (backStep) { setMode(backStep.mode); setSignOutStep(backStep.signOutStep); } };
+    const goBack = () => { if (backStep) { setMode(backStep.mode); setSignOutStep(backStep.signOutStep); setSection(backStep.section ?? null); } };
     useInScreenBack(backStep ? goBack : null);
     const [purgeConfirm, setPurgeConfirm] = useState('');
     // What Delete my account does on this phone (delete-here.ts): the other saved communities are asked as the member opens
@@ -1756,6 +1754,7 @@ export default function SettingsScreen() {
             // Inject alias to native node matrix
             const { addSavedNode, markGuestNode, clearGuestNode } = await import('../../utils/nodes');
             await addSavedNode(finalAnchorUrl, newNodeAlias.trim() || undefined);
+            nameCommunity(); // by the name just typed for it, which the switch above came before
 
             // Record whether this is a deliberate guest visit. Pointing at a community you
             // are not a member of is legitimate — you browse read-only, then register from
@@ -1921,7 +1920,7 @@ export default function SettingsScreen() {
             onProtectSso={Platform.OS !== 'web' ? (prov, listCommunities) => {
                 if (prov) setSsoEnrolProvider(prov);
                 setSsoListCommunities(listCommunities);
-                skipNextFocusResetRef.current = true;
+                comesBack.leftAt('signIn');
                 setShowSsoSheet(true);
             } : undefined}
             onDisconnectSso={Platform.OS !== 'web' ? handleDisconnectSso : undefined}
@@ -1955,112 +1954,99 @@ export default function SettingsScreen() {
                 />
             }
         >
-            {/* ─── Identity Dashboard Card ─── */}
-            <View style={styles.identityCard}>
-                <View style={styles.identityInner}>
-                    {/* Edit button — on its own row at the top right */}
-                    <Pressable style={styles.editBadge} onPress={() => setMode('profile')} accessibilityRole="button">
-                        <Text style={styles.editBadgeText}>{t('✏️ Edit')}</Text>
-                    </Pressable>
+            {backStep && (
+                <Pressable style={styles.backTop} onPress={goBack} accessibilityRole="button" testID="settings-back">
+                    <Text style={styles.backBtnText}>{t("← Back")}</Text>
+                </Pressable>
+            )}
 
-                    {/* Avatar */}
-                    {/* Rendered through MemberAvatar, like every other avatar in the app. A raw
-                        react-native Image was given the local members row verbatim — which since
-                        #725 is the RELATIVE `/api/avatar/<pk>?size=thumb` the node emits, and
-                        RN Image cannot load a relative path. The card showed an empty ring while
-                        My Profile showed the photo. MemberAvatar resolves the path against the
-                        anchor node and falls back to initials, never to a blank circle. Same
-                        96px, same ring, same tap target and labels. */}
-                    <Pressable onPress={() => setMode('profile')} style={styles.avatarWrap} accessibilityRole="button" accessibilityLabel={t('Edit profile')}>
-                        <MemberAvatar
-                            avatarUrl={cardAvatar}
-                            updatedAt={cardAvatar === own.avatarUrl ? own.updatedAt : undefined}
-                            pubkey={identity.publicKey}
-                            callsign={cardCallsign}
-                            size={96}
-                        />
-                        <View style={styles.avatarRing} />
-                    </Pressable>
-
-                    {/* Callsign */}
-                    <Text style={styles.callsignText}>{cardCallsign}</Text>
-
-                    {/* Community name: names are per community */}
-                    {communityLabel ? (
-                        <Text style={styles.communitySubtext} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
-                            {t('Your name in {name}', { name: communityLabel })}
-                        </Text>
-                    ) : null}
-
-                    {/* Bio */}
-                    {bio ? <Text style={styles.bioText}>{bio}</Text> : null}
-
-                    {/* Contact */}
-                    {contact ? (
-                        <View style={styles.contactRow}>
-                            <Text style={{ fontSize: 13 }}>📱</Text>
-                            <Text style={styles.contactText}>{contact}</Text>
-                        </View>
-                    ) : null}
-
-                    {/* Public Key — truncated, tap to copy */}
-                    <Pressable
-                        style={styles.pubkeyRow}
-                        accessibilityRole="button"
-                        accessibilityLabel={t('Copy public key')}
-                        onPress={async () => {
-                            await Clipboard.setStringAsync(identity.publicKey);
-                            Alert.alert(t('Copied'), t('Public key copied to clipboard.'));
-                        }}
-                    >
-                        <Text style={styles.pubkeyText}>
-                            {identity.publicKey.slice(0, 6)}...{identity.publicKey.slice(-6)}
-                        </Text>
-                        <Text style={{ fontSize: 12, marginLeft: 6 }}>📋</Text>
-                    </Pressable>
-                </View>
-            </View>
-
-            {mode === 'menu' && (
+            {at === 'index' && (
+                <SettingsWho
+                    colors={colors}
+                    avatarUrl={cardAvatar}
+                    updatedAt={cardAvatar === own.avatarUrl ? own.updatedAt : undefined}
+                    pubkey={identity.publicKey}
+                    callsign={cardCallsign}
+                    community={communityLabel || null}
+                    onEdit={() => setMode('profile')}
+                />
+            )}
+            {/* As the PWA: an active recovery against this account is seen, with its Stop, wherever the member is in the lists, the index
+                or a section, without first going to another page. */}
+            {mode === 'menu' && <RecoveryAlertBanner onStopSuccess={fetchProtectionStatus} />}
+            {at === 'index' && (
                 <>
-                {/* Mirrors the PWA, which mounts this at the top of the root settings
-                    screen. An active recovery against this account must be visible
-                    without first navigating into a sub-screen. */}
-                <RecoveryAlertBanner onStopSuccess={fetchProtectionStatus} />
                 {/* A sign-in copy a community still keeps, moved to BeanPool's key vault with one sign-in (utils/vault-move.ts). */}
                 <VaultMoveCard onMoved={() => { void fetchProtectionStatus(); }} />
                 {/* Home's "Your way back in" card, here while nothing is kept; after that the row below says what is (design §2.2). */}
                 {wayBackNow?.kind === 'nothing' && (
                     <OneWayBackCard place="settings" colors={colors} onShowWords={() => setMode('protection')} onStillHave={() => sayKept(true)} onLinked={checkWayBack} />
                 )}
-                {/* Owners and admins only — the node answers the role; see components/NodeAdminEntry.tsx. */}
-                <NodeAdminEntry styles={styles} fallbackCommunityName={protectionNodeLabel} onAppLockTurnedOn={onAppLockTurnedOn} onRoleChange={(r) => setRoleAsk(canManageNode(r) ? 'role' : 'none')} activeFeatures={activeFeatures} />
+                </>
+            )}
+
+            {/* Owners, admins and moderators only — the node answers the role; see components/NodeAdminEntry.tsx. The first row of the
+                index, and the group that row opens: one part, there for as long as Settings is, so neither asks the node again. A new one
+                for each community the phone moves to (`key`): nothing of the one left is drawn, or said by an answer still on its way. */}
+            <NodeAdminEntry
+                key={community}
+                styles={at === 'admin' ? { ...styles, sectionHeader: styles.pageHeading } : styles}
+                fallbackCommunityName={protectionNodeLabel}
+                onAppLockTurnedOn={onAppLockTurnedOn}
+                onRoleChange={(r) => {
+                    if (community !== communityRef.current) return;
+                    const holds = canManageNode(r);
+                    setRoleAsk(holds ? 'role' : 'none');
+                    if (!holds) setSection((s) => (s === 'admin' ? null : s));
+                }}
+                activeFeatures={activeFeatures}
+                hidden={at !== 'index' && at !== 'admin'}
+                asRow={at === 'index' ? () => setSection('admin') : undefined}
+                onLeave={comeBackHere}
+            />
+
+            {at === 'index' && (
+                <>
+                {/* ─── THE INDEX: a row for each section, by its own heading. A section of one row opens that row's page straight away. ─── */}
+                <View style={styles.menuGroup} testID="settings-index">
+                    {roleAsk === 'none' && (
+                        <SettingsIndexRow colors={colors} icon="📜" title={t("COMMUNITY")} testID="settings-how-this-community-works"
+                            inside={[howThisCommunityWorksLabelWords()]} hint={howThisCommunityWorksSubtitleWords()} onPress={() => setShapeSheetOpen(true)} />
+                    )}
+                    <SettingsIndexRow colors={colors} icon="👤" title={t("ACCOUNT & IDENTITY")} testID="settings-index-account"
+                        inside={[t(WAY_BACK_SCREEN_WORDS.title), t(MY_KEY_CODE_ROW_WORDS.title), t('Link a device')]} onPress={() => setSection('account')} />
+                    {showsBeans && (
+                        <SettingsIndexRow colors={colors} icon="💡" title={t("COMMUNITY PRICING GUIDE")} testID="settings-pricing-guide"
+                            label={t("Open Community Pricing Guide")} inside={[t("Browse 500+ Item Estimates")]} hint={t("Search benchmark community prices & report feedback")} onPress={() => setShowPricingGuide(true)} />
+                    )}
+                    <SettingsIndexRow colors={colors} icon="🌙" title={t("APP SETTINGS")} testID="settings-index-app"
+                        inside={[t("Appearance"), t("Language"), t("Notification Preferences"), t("Holiday Mode")]} onPress={() => setSection('app')} />
+                    <SettingsIndexRow colors={colors} icon="🖼️" title={t(BEANS_SIGN_WORDS.heading)} testID="settings-index-signs"
+                        inside={[t(BEANS_SIGN_WORDS.a4), t(BEANS_SIGN_WORDS.a6)]} onPress={() => setSection('signs')} />
+                    <SettingsIndexRow colors={colors} icon={require('../../assets/images/bean.png')} title={t("BEANPOOL")} testID="settings-index-beanpool"
+                        inside={[t("Help & how it works"), 'beanpool.org']} onPress={() => setSection('beanpool')} />
+                    <SettingsIndexRow colors={colors} icon="⚖️" title={t("LEGAL & PRIVACY")} testID="settings-index-legal"
+                        inside={[t("Manage Blocked Members"), t("Privacy Policy")]} onPress={() => setSection('legal')} />
+                    <SettingsIndexRow colors={colors} icon="📊" title={t("SYSTEM")} testID="settings-index-system"
+                        inside={[t("Database Health & Stats"), t("Saved communities")]} onPress={() => setSection('system')} />
+                    <SettingsIndexRow colors={colors} icon="🚪" title={t(SIGN_OUT_WORDS.leaving)} testID="settings-index-leaving" last
+                        inside={[t(SIGN_OUT_WORDS.row.phone), t(SIGN_OUT_WORDS.deleteRow)]} onPress={() => setSection('leaving')} />
+                </View>
                 {/* Owners only: "Check your 12 words" (sealed-keys.md §7); see components/OwnerWordsCard.tsx. */}
                 <OwnerWordsCard styles={styles} />
-                {roleAsk === 'none' && (
-                    <>
-                        <Text style={styles.sectionHeader}>{t("COMMUNITY")}</Text>
-                        <View style={styles.menuGroup}>
-                            <Pressable
-                                style={[styles.menuBtn, styles.menuBtnLast, { minHeight: 48 }]}
-                                onPress={() => setShapeSheetOpen(true)}
-                                accessibilityRole="button"
-                                accessibilityLabel={howThisCommunityWorksLabelWords()}
-                                testID="settings-how-this-community-works"
-                            >
-                                <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>📜</Text></View>
-                                <View style={{ flex: 1 }}>
-                                    <Text style={styles.menuText}>{howThisCommunityWorksLabelWords()}</Text>
-                                    <Text style={styles.menuSub}>{howThisCommunityWorksSubtitleWords()}</Text>
-                                </View>
-                                <Text style={styles.menuChevron}>›</Text>
-                            </Pressable>
-                        </View>
-                    </>
-                )}
-                <Text style={styles.sectionHeader}>{t("ACCOUNT & IDENTITY")}</Text>
+
+                {/* ─── Version Footer ─── */}
+                <Text style={styles.versionText}>
+                    {t('BEANPOOL OS {version} (Build {build})', { version: appConfig.expo.version, build: Platform.OS === 'ios' ? appConfig.expo.ios.buildNumber : String(appConfig.expo.android.versionCode) })}
+                </Text>
+                </>
+            )}
+
+            {at === 'account' && (
+                <>
+                <Text style={styles.pageHeading} accessibilityRole="header">{t("ACCOUNT & IDENTITY")}</Text>
                 <View style={styles.menuGroup}>
-                    <Pressable style={styles.menuBtn} onPress={() => router.push('/profile-setup')} accessibilityRole="button">
+                    <Pressable style={styles.menuBtn} onPress={() => { comeBackHere(); router.push('/profile-setup'); }} accessibilityRole="button">
                         <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>✨</Text></View>
                         <View style={{ flex: 1 }}>
                             <Text style={styles.menuText}>{t("Re-run Setup")}</Text>
@@ -2122,7 +2108,7 @@ export default function SettingsScreen() {
                     </Pressable>
 
 
-                    <Pressable style={styles.menuBtn} onPress={() => router.push('/pulse')} accessibilityRole="button" accessibilityLabel={t("The Pulse community feed")}>
+                    <Pressable style={styles.menuBtn} onPress={() => { comeBackHere(); router.push('/pulse'); }} accessibilityRole="button" accessibilityLabel={t("The Pulse community feed")}>
                         <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🗞️</Text></View>
                         <View style={{ flex: 1 }}>
                             <Text style={styles.menuText}>{t("The Pulse")}</Text>
@@ -2131,7 +2117,7 @@ export default function SettingsScreen() {
                         <Text style={styles.menuChevron}>›</Text>
                     </Pressable>
 
-                    <Pressable style={styles.menuBtn} onPress={() => router.push('/channels')} accessibilityRole="button" accessibilityLabel={t("Channels and showcase")}>
+                    <Pressable style={styles.menuBtn} onPress={() => { comeBackHere(); router.push('/channels'); }} accessibilityRole="button" accessibilityLabel={t("Channels and showcase")}>
                         <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>📡</Text></View>
                         <View style={{ flex: 1 }}>
                             <Text style={styles.menuText}>{t("Channels & Showcase")}</Text>
@@ -2140,7 +2126,7 @@ export default function SettingsScreen() {
                         <Text style={styles.menuChevron}>›</Text>
                     </Pressable>
 
-                    <Pressable style={styles.menuBtn} onPress={() => router.push('/pulse-intake')} accessibilityRole="button" accessibilityLabel={t("Share post to Pulse")}>
+                    <Pressable style={styles.menuBtn} onPress={() => { comeBackHere(); router.push('/pulse-intake'); }} accessibilityRole="button" accessibilityLabel={t("Share post to Pulse")}>
                         <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>✨</Text></View>
                         <View style={{ flex: 1 }}>
                             <Text style={styles.menuText}>{t("Share to Pulse")}</Text>
@@ -2151,7 +2137,7 @@ export default function SettingsScreen() {
 
                     {/* The links this member shared outside the community (front doors S6, app/shared-outside.tsx): only where it allows it. */}
                     {shareOutsideOn(nodeProfile?.features) && (
-                        <Pressable style={styles.menuBtn} onPress={() => router.push('/shared-outside' as any)} accessibilityRole="button" testID="settings-shared-outside">
+                        <Pressable style={styles.menuBtn} onPress={() => { comeBackHere(); router.push('/shared-outside' as any); }} accessibilityRole="button" testID="settings-shared-outside">
                             <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🔗</Text></View>
                             <View style={{ flex: 1 }}>
                                 <Text style={styles.menuText}>{t(PEEK_WORDS.sharedOutside)}</Text>
@@ -2163,7 +2149,7 @@ export default function SettingsScreen() {
                     {/* For every member, owners too: BeanPool on a computer is the web app at this community's address (there is no desktop app). Above Link a device, which brings the account across. Not the owners' "Manage this community from a computer" (NodeAdminEntry). */}
                     <UseOnComputerRow />
 
-                    <Pressable style={[styles.menuBtn, styles.menuBtnLast]} onPress={() => router.push('/pair-device')} accessibilityRole="button" accessibilityLabel={t('Link a device')} accessibilityHint={t('Copies your own account to a browser, to use BeanPool there as you')}>
+                    <Pressable style={[styles.menuBtn, styles.menuBtnLast]} onPress={() => { comeBackHere(); router.push('/pair-device'); }} accessibilityRole="button" accessibilityLabel={t('Link a device')} accessibilityHint={t('Copies your own account to a browser, to use BeanPool there as you')}>
                         <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>📲</Text></View>
                         {/* Not "Manage this community from a computer" (NodeAdminEntry), which signs a browser into the community's Settings. Older apps: "Use your account on another device", before it "Link Another Device" (Marty, 16 Oct: renamed). */}
                         <View style={{ flex: 1 }}>
@@ -2173,27 +2159,13 @@ export default function SettingsScreen() {
                         <Text style={styles.menuChevron}>›</Text>
                     </Pressable>
                 </View>
-
-                {/* ─── Community Pricing Guide ─── */}
-                {showsBeans && (
-                <>
-                <Text style={styles.sectionHeader}>{t("COMMUNITY PRICING GUIDE")}</Text>
-                <View style={styles.menuGroup}>
-                    <Pressable style={[styles.menuBtn, styles.menuBtnLast]} onPress={() => setShowPricingGuide(true)} accessibilityRole="button" accessibilityLabel={t("Open Community Pricing Guide")}>
-                        <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>💡</Text></View>
-                        <View style={{ flex: 1 }}>
-                            <Text style={styles.menuText}>{t("Browse 500+ Item Estimates")}</Text>
-                            <Text style={styles.menuSub}>{t("Search benchmark community prices & report feedback")}</Text>
-                        </View>
-                        <Text style={styles.menuChevron}>›</Text>
-                    </Pressable>
-                </View>
                 </>
-                )}
+            )}
 
-                {/* ─── App Settings ─── */}
-                <Text style={styles.sectionHeader}>{t("APP SETTINGS")}</Text>
-                <View style={styles.menuGroup} onLayout={(e) => { holidayAt.current.group = e.nativeEvent.layout.y; }}>
+            {at === 'app' && (
+                <>
+                <Text style={styles.pageHeading} accessibilityRole="header">{t("APP SETTINGS")}</Text>
+                <View style={styles.menuGroup} onLayout={(e) => landOnHoliday({ group: e.nativeEvent.layout.y })}>
                     {/* Appearance: the look, one list of four (components/AppearanceChoice.tsx); per device, the same in every community */}
                     <View style={styles.appearanceBlock}>
                         <View style={styles.appearanceHeader}>
@@ -2274,7 +2246,7 @@ export default function SettingsScreen() {
                     {byArea && (
                         <Pressable
                             style={styles.menuBtn}
-                            onPress={() => router.push('/your-area' as any)}
+                            onPress={() => { comeBackHere(); router.push('/your-area' as any); }}
                             accessibilityRole="button"
                             accessibilityLabel={t('Your area: {area}', { area: settingsLineWords(areaLine) })}
                             testID="settings-your-area"
@@ -2288,7 +2260,7 @@ export default function SettingsScreen() {
                         </Pressable>
                     )}
                     {/* Holiday Mode — pause your presence; hides your offers, stops new requests */}
-                    <View style={[styles.menuBtn, styles.menuBtnLast]} onLayout={(e) => { holidayAt.current.row = e.nativeEvent.layout.y; }}>
+                    <View style={[styles.menuBtn, styles.menuBtnLast]} onLayout={(e) => landOnHoliday({ row: e.nativeEvent.layout.y })}>
                         <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🌴</Text></View>
                         <View style={styles.menuTextBesideSwitch}>
                             <Text style={styles.menuText}>{t("Holiday Mode")}</Text>
@@ -2306,20 +2278,26 @@ export default function SettingsScreen() {
                         </Pressable>
                     </View>
                 </View>
+                </>
+            )}
 
-                {/* ─── "Beans accepted here": the A4 window sign and the A6 stall card for this community, as a PDF to share
+            {/* ─── "Beans accepted here": the A4 window sign and the A6 stall card for this community, as a PDF to share
                     (components/BeansSignButtons.tsx). Anyone may print one; the keepers of an enterprise have the same in their Manage console. ─── */}
+            {at === 'signs' && (
                 <View style={styles.card}>
                     <BeansSignButtons colors={colors} />
                 </View>
+            )}
 
-                {/* ─── BeanPool: the members' sheet, Suggest a change (goes to beanpool.org, not this community's node), the website ─── */}
-                <Text style={styles.sectionHeader}>{t("BEANPOOL")}</Text>
+            {/* ─── BeanPool: the members' sheet, Suggest a change (goes to beanpool.org, not this community's node), the website ─── */}
+            {at === 'beanpool' && (
+                <>
+                <Text style={styles.pageHeading} accessibilityRole="header">{t("BEANPOOL")}</Text>
                 <View style={styles.menuGroup}>
                     {beanPoolSettingsEntries(FEEDBACK_LIVE).map((entry, i, all) => {
                         const last = i === all.length - 1 ? styles.menuBtnLast : null;
                         if (entry === 'help') return (
-                            <Pressable key={entry} style={[styles.menuBtn, last]} onPress={() => router.push('/beanpool')} accessibilityRole="button" accessibilityLabel={t("BeanPool: help and how it works")}>
+                            <Pressable key={entry} style={[styles.menuBtn, last]} onPress={() => { comeBackHere(); router.push('/beanpool'); }} accessibilityRole="button" accessibilityLabel={t("BeanPool: help and how it works")}>
                                 <View style={styles.menuIconWrap}><Image source={require('../../assets/images/bean.png')} style={styles.menuBeanIcon} /></View>
                                 <View style={{ flex: 1 }}>
                                     <Text style={styles.menuText}>{t("Help & how it works")}</Text>
@@ -2330,7 +2308,7 @@ export default function SettingsScreen() {
                         );
                         // Only while FEEDBACK_LIVE: the same suggest-change screen the BeanPool sheet opens.
                         if (entry === 'suggest') return (
-                            <Pressable key={entry} style={[styles.menuBtn, last]} onPress={() => router.push('/suggest-change')} accessibilityRole="button" accessibilityLabel={t("Suggest a change to BeanPool")}>
+                            <Pressable key={entry} style={[styles.menuBtn, last]} onPress={() => { comeBackHere(); router.push('/suggest-change'); }} accessibilityRole="button" accessibilityLabel={t("Suggest a change to BeanPool")}>
                                 <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>💬</Text></View>
                                 <View style={{ flex: 1 }}>
                                     <Text style={styles.menuText}>{t("Suggest a change")}</Text>
@@ -2351,9 +2329,12 @@ export default function SettingsScreen() {
                         );
                     })}
                 </View>
+                </>
+            )}
 
-                {/* ─── Legal & Privacy ─── */}
-                <Text style={styles.sectionHeader}>{t("LEGAL & PRIVACY")}</Text>
+            {at === 'legal' && (
+                <>
+                <Text style={styles.pageHeading} accessibilityRole="header">{t("LEGAL & PRIVACY")}</Text>
                 <View style={styles.menuGroup}>
                     <Pressable style={styles.menuBtn} onPress={handleOpenBlockedModal} accessibilityRole="button">
                         <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🚫</Text></View>
@@ -2387,7 +2368,7 @@ export default function SettingsScreen() {
                         </View>
                     )}
                     {outsideMessagesOn(nodeProfile?.features) && (
-                        <Pressable style={styles.menuBtn} onPress={() => router.push('/address-card')} accessibilityRole="button" testID="settings-address-card">
+                        <Pressable style={styles.menuBtn} onPress={() => { comeBackHere(); router.push('/address-card'); }} accessibilityRole="button" testID="settings-address-card">
                             <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>📨</Text></View>
                             <View style={styles.menuTextBesideSwitch}>
                                 <Text style={styles.menuText}>{t('My address card')}</Text>
@@ -2412,9 +2393,12 @@ export default function SettingsScreen() {
                         <Text style={styles.menuChevron}>›</Text>
                     </Pressable>
                 </View>
+                </>
+            )}
 
-                {/* ─── Advanced ─── */}
-                <Text style={styles.sectionHeader}>{t("SYSTEM")}</Text>
+            {at === 'system' && (
+                <>
+                <Text style={styles.pageHeading} accessibilityRole="header">{t("SYSTEM")}</Text>
                 <View style={styles.menuGroup}>
                     <Pressable style={styles.menuBtn} onPress={async () => {
                         setMode('diagnostics');
@@ -2436,9 +2420,27 @@ export default function SettingsScreen() {
                         <Text style={styles.menuChevron}>›</Text>
                     </Pressable>
                 </View>
+                {/* Public Key — truncated, tap to copy */}
+                <Pressable
+                    style={styles.pubkeyRow}
+                    accessibilityRole="button"
+                    accessibilityLabel={t('Copy public key')}
+                    onPress={async () => {
+                        await Clipboard.setStringAsync(identity.publicKey);
+                        Alert.alert(t('Copied'), t('Public key copied to clipboard.'));
+                    }}
+                >
+                    <Text style={styles.pubkeyText}>
+                        {identity.publicKey.slice(0, 6)}...{identity.publicKey.slice(-6)}
+                    </Text>
+                    <Text style={{ fontSize: 12, marginLeft: 6 }}>📋</Text>
+                </Pressable>
+                </>
+            )}
 
-                {/* ─── Leaving ─── */}
-                <Text style={styles.sectionHeader}>{t(SIGN_OUT_WORDS.leaving)}</Text>
+            {at === 'leaving' && (
+                <>
+                <Text style={styles.pageHeading} accessibilityRole="header">{t(SIGN_OUT_WORDS.leaving)}</Text>
                 <View style={styles.menuGroup}>
                     <Pressable style={styles.menuBtn} onPress={openSignOut} accessibilityRole="button">
                         <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🚪</Text></View>
@@ -2457,11 +2459,6 @@ export default function SettingsScreen() {
                         <Text style={styles.menuChevron}>›</Text>
                     </Pressable>
                 </View>
-
-                {/* ─── Version Footer ─── */}
-                <Text style={styles.versionText}>
-                    {t('BEANPOOL OS {version} (Build {build})', { version: appConfig.expo.version, build: Platform.OS === 'ios' ? appConfig.expo.ios.buildNumber : String(appConfig.expo.android.versionCode) })}
-                </Text>
                 </>
             )}
 
@@ -2507,7 +2504,7 @@ export default function SettingsScreen() {
                             {/* Every place a copy of this key is kept, as far as this phone can ask, since when, and removing
                                 them (vault rethink VR1, design §5.1): app/ways-back.tsx. In every build: a community's copies
                                 are listed there too. */}
-                            <Pressable style={[styles.menuBtn, { borderBottomWidth: 0, minHeight: 48 }]} onPress={() => router.push('/ways-back')} accessibilityRole="button">
+                            <Pressable style={[styles.menuBtn, { borderBottomWidth: 0, minHeight: 48 }]} onPress={() => { comeBackHere(); router.push('/ways-back'); }} accessibilityRole="button">
                                 <View style={{ flex: 1 }}>
                                     <Text style={styles.menuText}>{t('Where your account can be brought back from')}</Text>
                                     <Text style={styles.menuSub}>{t('Every copy, since when, and removing them')}</Text>
@@ -2971,7 +2968,7 @@ export default function SettingsScreen() {
                             {onGlobalNow ? (
                                 <>
                                     <Text style={styles.infoText}>{t("Meet people from everywhere and find communities near you, as the account on this phone. Sign in once: your key and your 12 words stay the same, and nothing changes in your other communities.")}</Text>
-                                    <Pressable style={[styles.primaryBtn, { backgroundColor: colors.brand.fill }]} onPress={() => router.push('/join-global')} accessibilityRole="button">
+                                    <Pressable style={[styles.primaryBtn, { backgroundColor: colors.brand.fill }]} onPress={() => { comeBackHere(); router.push('/join-global'); }} accessibilityRole="button">
                                         <Text style={styles.primaryBtnText}>{t("🌍 Join the global community")}</Text>
                                     </Pressable>
                                 </>
@@ -3033,7 +3030,7 @@ export default function SettingsScreen() {
 
                     {/* Lights-out H2: the typed hall door (app/hall.tsx). Your own community, on the hall laptop's number,
                         checked first and with your copy carried: not a new community in this list. */}
-                    <Pressable testID="settings-hall-door" style={styles.backBtn} onPress={() => router.push('/hall')} accessibilityRole="button">
+                    <Pressable testID="settings-hall-door" style={styles.backBtn} onPress={() => { comeBackHere(); router.push('/hall'); }} accessibilityRole="button">
                         <Text style={styles.backBtnText}>{t("In the hall? Enter the laptop's address")}</Text>
                     </Pressable>
 
@@ -3213,7 +3210,7 @@ export default function SettingsScreen() {
                         onStillHave={() => sayKept(true)}
                         onAddSignIn={() => setMode('protection')}
                         onSignOut={handleSignOut}
-                        onSavePdf={() => router.push('/names-list')}
+                        onSavePdf={() => { comeBackHere(); router.push('/names-list'); }}
                         onClose={() => { setMode('menu'); setSignOutStep('closed'); }}
                     />
                 </View>
@@ -3237,7 +3234,7 @@ export default function SettingsScreen() {
                         onShowWords={() => void handleShowWords()}
                         onWaysBack={() => setMode('protection')}
                         onSignOut={openSignOut}
-                        onHoliday={() => { settingsScroll.landHomeAt(holidayAt.current.group + holidayAt.current.row - 80); setMode('menu'); }}
+                        onHoliday={openHoliday}
                         onDelete={() => void handleDeleteAccount()}
                         onBack={goBack}
                         onRoomBelowName={setUnderDeleteName}

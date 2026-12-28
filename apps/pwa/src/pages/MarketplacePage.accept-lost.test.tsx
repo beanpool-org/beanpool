@@ -10,6 +10,8 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { MarketplacePage } from './MarketplacePage';
 import type { BeanPoolIdentity } from '../lib/identity';
 import * as api from '../lib/api';
+import { NO_ANSWER_WORDS } from '../lib/no-answer';
+import { getProfileStatus } from '../lib/profile-status';
 import { backToEnglish, showIn, xx } from '../words-xx.test-support';
 
 vi.mock('../lib/avatar', () => ({ resolveAvatarUrl: vi.fn((url) => url) }));
@@ -137,5 +139,16 @@ describe('a lost answer to Accept or Ask', () => {
         await open('offer-course', /Pottery course/, xx('🤝 Accept Offer'));
         fireEvent.click(await screen.findByText(xx('Confirm')));
         await waitFor(() => expect(said).toEqual([xx(LOST)]));
+    });
+
+    it('with no connection before the tap: Accept says so, never that a photo is missing, and opens nothing (walk of 28 Dec, row 3)', async () => {
+        stubNode([course]);
+        vi.mocked(getProfileStatus).mockResolvedValueOnce({ complete: false, missingName: false, missingAvatar: false, notRead: true });
+        await open('offer-course', /Pottery course/, '🤝 Accept Offer');
+        const gate = await screen.findByRole('dialog', { name: NO_ANSWER_WORDS.line });
+        expect(gate.textContent).not.toMatch(/photo|Finish your profile|Set up profile/);
+        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Close' })); });
+        expect(screen.queryByRole('dialog')).toBeNull();
+        expect(screen.getByRole('button', { name: '🤝 Accept Offer' })).toBeEnabled();
     });
 });

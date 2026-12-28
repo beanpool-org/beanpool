@@ -1,7 +1,7 @@
 import { Component, Suspense, type ComponentType, type ReactNode } from 'react';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { lazyPage } from './lazy-page';
 
@@ -120,7 +120,7 @@ describe('lazyPage: a page whose code could not be fetched', () => {
         const Page = lazyPage(CSS_GONE as unknown as () => Promise<{ default: ComponentType<{ onCancel: () => void }> }>, 'onCancel');
         draw(<Page onCancel={close} />);
         const button = await screen.findByRole('button', { name: 'Close' });
-        expect(button.parentElement).toHaveFocus();
+        await waitFor(() => expect(button.parentElement).toHaveFocus());
         fireEvent.click(button);
         expect(close).toHaveBeenCalledTimes(1);
         expect(close).toHaveBeenCalledWith();

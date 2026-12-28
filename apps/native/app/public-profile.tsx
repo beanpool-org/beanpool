@@ -34,7 +34,7 @@ import { cardNeedsFetch, fetchCardByKey } from '../utils/members-lookup';
 import { useShowcaseMode } from '../utils/use-reader-features';
 import { readsOwn } from '../utils/reads-own';
 import { LocalCommunityMark } from '../components/showcase/LocalCommunityMark';
-import { LOCAL_COMMUNITY_LINES, LOCAL_GUIDE_WORDS, formatDate, formatHundredths, formatNumber, isHundredths, isLocalGuide, ledgerPeerName, t, tn, type TierName, vouchMaxFor, vouchFor, raiseVouchFor } from '@beanpool/core';
+import { LOCAL_COMMUNITY_LINES, LOCAL_GUIDE_WORDS, formatDate, formatHundredths, formatNumber, isHundredths, isLocalGuide, ledgerPeerName, t, tn, type TierName, vouchMaxFor, vouchFor, raiseVouchFor, vouchPresets } from '@beanpool/core';
 import { beansOn, membersByKey } from '../utils/node-profile';
 import { enterprisesOn } from '../utils/commons-sections';
 import { meetingTips } from '../utils/market-global';
@@ -614,13 +614,18 @@ export default function PublicProfileScreen() {
     const passedName = Array.isArray(callsign) ? callsign[0] : callsign;
     const knownName: string | undefined = (isSelf
         ? (ownShown ? own.callsign || profile?.callsign : undefined)
-        : passedName || (membersOnDemand || profile?.public_key === pubKeyStr ? profile?.callsign : undefined)) || undefined;
+        : passedName || (membersOnDemand || profile?.public_key === pubKeyStr ? profile?.callsign : undefined)
+            // No card and a door with no name: the node's answer for this same key names them.
+            || (trust?.publicKey === pubKeyStr ? trust?.callsign : undefined)) || undefined;
     const isPerson = profile?.public_key === pubKeyStr || trust?.publicKey === pubKeyStr || !enterprisesOn(nodeProfile?.features);
     // What the title says; a sentence with words of its own for no name ("Hey there!") asks `knownName`.
     const callsignStr = knownName
         ?? (isSelf ? (ownShown ? t('You') : undefined) : membersOnDemand ? (isPerson ? t('A member') : ledgerPeerName({})) : undefined);
     // The title is never a blank on any community; a sentence about them keeps its own words for no name.
     const titleStr = callsignStr ?? (isSelf ? undefined : isPerson ? t('A member') : ledgerPeerName({}));
+    // Whom the vouch words name. Where nothing names them, each has a form without a name: never "@" and nothing.
+    const vouchName: string | undefined = profile?.callsign || knownName;
+    const vouchWords = !vouchName ? t(vouchPresets.label) : isRaise ? raiseVouchFor(vouchName) : vouchFor(vouchName);
     const [cardUnreachable, setCardUnreachable] = useState(false);
 
     useEffect(() => {
@@ -1522,7 +1527,7 @@ export default function PublicProfileScreen() {
                                 <ProfileVoucherButton
                                     button={trust.voucherButton}
                                     memberPubkey={pubKeyStr ?? ''}
-                                    callsign={profile?.callsign || callsignStr || ''}
+                                    callsign={vouchName || ''}
                                     anchorUrl={anchorUrl ?? ''}
                                     identity={identity}
                                 />
@@ -1533,18 +1538,17 @@ export default function PublicProfileScreen() {
                                 <View style={styles.vouchCard} testID="profile-vouch">
                                     {!atMax && (
                                         <>
-                                            <Text style={styles.vouchTitle}>
-                                                {isRaise
-                                                    ? raiseVouchFor(profile?.callsign || callsignStr || '')
-                                                    : vouchFor(profile?.callsign || callsignStr || '')}
-                                            </Text>
+                                            {/* A first vouch with no name: the choices below say these words themselves. */}
+                                            {(!!vouchName || isRaise) && <Text style={styles.vouchTitle}>{vouchWords}</Text>}
                                             {isRaise && (
                                                 <Text style={styles.vouchSub}>
-                                                    {t('You already vouched {prior} Beans for @{name}. You can raise it up to {max} Beans.', {
-                                                        prior: formatHundredths(effectivePriorVouch),
-                                                        name: profile?.callsign || callsignStr || '',
-                                                        max: formatHundredths(pairMax),
-                                                    })}
+                                                    {vouchName
+                                                        ? t('You already vouched {prior} Beans for @{name}. You can raise it up to {max} Beans.', {
+                                                            prior: formatHundredths(effectivePriorVouch),
+                                                            name: vouchName,
+                                                            max: formatHundredths(pairMax),
+                                                        })
+                                                        : t('You vouched {amount}', { amount: formatHundredths(effectivePriorVouch) })}
                                                 </Text>
                                             )}
                                             <VouchPresetChoice
@@ -1592,9 +1596,11 @@ export default function PublicProfileScreen() {
                                                     if (res.ok) {
                                                         // The node's new total: the heading and the raise choices follow it.
                                                         if (res.total > 0) setNodePriorVouch(res.total);
-                                                        setVouchSuccess(isRaise
-                                                            ? t('Raised vouch for @{name} to {total} Beans.', { name: profile?.callsign || callsignStr || '', total: formatHundredths(res.total) })
-                                                            : t('Vouched {amount} Beans for @{name}.', { name: profile?.callsign || callsignStr || '', amount: formatHundredths(profileVouchPreset) }));
+                                                        setVouchSuccess(!vouchName
+                                                            ? t('You vouched {amount}', { amount: formatHundredths(isRaise ? res.total : profileVouchPreset) })
+                                                            : isRaise
+                                                                ? t('Raised vouch for @{name} to {total} Beans.', { name: vouchName, total: formatHundredths(res.total) })
+                                                                : t('Vouched {amount} Beans for @{name}.', { name: vouchName, amount: formatHundredths(profileVouchPreset) }));
                                                         setProfileVouchPreset(null);
                                                         setVouchesLanded((n) => n + 1);
                                                         // A failed re-read keeps the card, its figures and this banner.
@@ -1612,7 +1618,7 @@ export default function PublicProfileScreen() {
                                             }}
                                         >
                                             <Text style={styles.vouchSubmitText}>
-                                                {vouchBusy ? t('Saving...') : isRaise ? raiseVouchFor(profile?.callsign || callsignStr || '') : vouchFor(profile?.callsign || callsignStr || '')}
+                                                {vouchBusy ? t('Saving...') : vouchWords}
                                             </Text>
                                         </Pressable>
                                     )}

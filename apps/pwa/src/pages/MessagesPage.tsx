@@ -431,8 +431,11 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     // In-thread search (design §10): over the loaded thread only, in this browser.
     const [chatSearch, setChatSearch] = useState<string | null>(null);
     // Opened from the ⋮ menu, which gives the keys back to the ⋮ as it closes: the box takes them after that, not as it is drawn.
+    // Asked for again while it is open, it keeps its words and takes the keys again: each ask counts. Closed, the ⋮ has them.
     const chatSearchRef = useRef<HTMLInputElement>(null);
-    useEffect(() => { if (chatSearch !== null) chatSearchRef.current?.focus(); }, [chatSearch !== null]);
+    const chatDotsRef = useRef<HTMLButtonElement>(null);
+    const [searchAsks, setSearchAsks] = useState(0);
+    useEffect(() => { if (searchAsks) chatSearchRef.current?.focus(); }, [searchAsks]);
     // Full-screen photo viewer (parity gap 4): the photo tapped in the thread.
     const [viewerUri, setViewerUri] = useState<string | null>(null);
     useEffect(() => { setViewerUri(null); }, [activeConv?.id]);
@@ -2690,11 +2693,11 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                     title={title}
                     line={group ? groupHeaderDetail(conv.participants.length, isMuted(chatMute)) : null}
                     owner={openOwner ? { onOpen: openOwner, testId: 'chat-owner-header', label: group ? t('{name}, group info', { name: title }) : t('{name}, enterprise page', { name: title }) } : null}
-                    menu={group && <ChatMenu key={conv.id} testId="group-chat-menu-toggle" items={[
+                    menu={group && <ChatMenu key={conv.id} testId="group-chat-menu-toggle" buttonRef={chatDotsRef} items={[
                         openOwner && { testId: 'chat-menu-group-info', label: t('Group info'), onPress: openOwner },
                         !!openGroup?.answer?.isConvenor && openGroup.answer.canPost !== false && { testId: 'chat-menu-invite', label: t('Invite people'), onPress: () => void openInvite(conv) },
                         muteItem(isMuted(chatMute), handleSetMute, t('@mentions still reach you.')),
-                        { testId: 'group-chat-search-toggle', label: t('Search this chat'), onPress: () => setChatSearch('') },
+                        { testId: 'group-chat-search-toggle', label: t('Search this chat'), onPress: () => { setChatSearch((words) => words ?? ''); setSearchAsks((n) => n + 1); } },
                     ]} />}
                 />
             );
@@ -2767,7 +2770,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                         <button
                             type="button"
                             data-testid="group-chat-search-close"
-                            onClick={() => setChatSearch(null)}
+                            onClick={() => { chatDotsRef.current?.focus(); setChatSearch(null); }}
                             aria-label={t('Close search')}
                             style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1rem', minWidth: '44px', minHeight: '44px', flexShrink: 0 }}
                         >

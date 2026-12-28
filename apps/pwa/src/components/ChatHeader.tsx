@@ -2,7 +2,7 @@
  * The one row at the top of every chat on the web (slice CH4, DESIGN-chat-whatsapp-2612-fable.md §5.1 rule 2, the phone's
  * header): back, face, the name with one small line under it, and the ⋮ (ChatMenu.tsx), which holds everything else.
  */
-import type { CSSProperties, ReactNode } from 'react';
+import { useId, type CSSProperties, type ReactNode } from 'react';
 import { t } from '@beanpool/core';
 
 interface Props {
@@ -21,6 +21,7 @@ interface Props {
 }
 
 export function ChatHeader({ testId = 'chat-header', onBack, face, title, line, lineTestId, wholeLine, owner, menu, style }: Props): ReactNode {
+    const lineId = useId();
     const named = (
         <>
             {face && <span style={{ flexShrink: 0, display: 'inline-flex' }}>{face}</span>}
@@ -28,7 +29,7 @@ export function ChatHeader({ testId = 'chat-header', onBack, face, title, line, 
             <span style={{ display: 'flex', flexDirection: 'column', minWidth: 0, textAlign: 'left', lineHeight: 1.3 }}>
                 <span className="truncate" style={{ fontWeight: 600, fontSize: '1rem' }}>{title}</span>
                 {line && (
-                    <span data-testid={lineTestId} className={wholeLine ? undefined : 'truncate'} style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', ...(wholeLine ? { overflowWrap: 'anywhere' } : {}) }}>{line}</span>
+                    <span id={lineId} data-testid={lineTestId} className={wholeLine ? undefined : 'truncate'} style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', ...(wholeLine ? { overflowWrap: 'anywhere' } : {}) }}>{line}</span>
                 )}
             </span>
         </>
@@ -56,6 +57,8 @@ export function ChatHeader({ testId = 'chat-header', onBack, face, title, line, 
                     className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 hover:bg-[var(--bg-hover)]"
                     onClick={owner.onOpen}
                     aria-label={owner.label}
+                    // The label stands in for what is inside, so the small line is read after it.
+                    aria-describedby={owner.label && line ? lineId : undefined}
                     style={{ ...block, padding: '0 0.25rem', background: 'none', border: 'none', color: 'inherit', font: 'inherit', cursor: 'pointer', borderRadius: '0.5rem' }}
                 >
                     {named}

@@ -5,7 +5,9 @@
  *   1. the header is one row: Back, the name and the ⋮ side by side, each 44 px or more both ways, nothing cut off sideways;
  *   2. the menu: every row and button 44 px or more, all of it on the screen; a sheet at the bottom at phone width, a small
  *      drop-down under the ⋮ on a wide screen;
- *   3. Tab stays in the menu, Escape closes it, and the ⋮ has the focus again.
+ *   3. Tab from the last row goes round to the first control drawn and Shift+Tab back to the last (the ✕ is drawn at phone
+ *      width only), Escape closes it, and the ⋮ has the focus again;
+ *   4. a group's search, asked for again while it is open, keeps its words and has the focus; closed, the ⋮ has it.
  * It prints a table and exits non-zero on any failed check. Nothing here touches a BeanPool node (chat-full-page-answers.mjs).
  *
  *   node e2e/chat-menu-shots.mjs [shots-dir]
@@ -89,12 +91,31 @@ try {
             const on = shut.buttons[2];
             if (phone) check(menu.w === view.w && Math.abs(menu.b - view.h) <= 1, `${label}: not a sheet at the bottom`);
             else check(menu.w <= 360 && menu.y >= on.b - 1 && menu.y - on.b < 16 && Math.abs(menu.r - on.r) < 16, `${label}: not a drop-down under the ⋮`);
-            for (let i = 0; i < menu.buttons.length + 2; i += 1) await page.keyboard.press('Tab');
-            check(await page.evaluate(() => !!document.activeElement.closest('[data-testid="chat-menu"]')), `${label}: Tab leaves the menu`);
+            // Which of the menu's drawn buttons has the focus: -1 is none, so the page behind has it.
+            const at = () => page.evaluate(() => [...document.querySelectorAll('[data-testid="chat-menu"] button')].filter((b) => b.getClientRects().length).indexOf(document.activeElement));
+            const count = menu.buttons.length, start = phone ? 1 : 0;
+            const walked = [await at()];
+            for (let i = 0; i < count; i += 1) { await page.keyboard.press('Tab'); walked.push(await at()); }
+            for (let i = 0; i < count; i += 1) { await page.keyboard.press('Shift+Tab'); walked.push(await at()); }
+            const round = Array.from({ length: count + 1 }, (_, i) => (start + i) % count);
+            const want = [...round, ...round.slice(0, -1).reverse()];
+            check(String(walked) === String(want), `${label}: Tab went ${walked.join(' ')} round the menu's ${count} buttons, not ${want.join(' ')}`);
             await page.keyboard.press('Escape');
             await page.waitForTimeout(250);
             const [left, focus] = await page.evaluate(() => [!!document.querySelector('[data-testid="chat-menu"]'), document.activeElement.dataset.testid]);
             check(!left && focus === dots, `${label}: after Escape the menu is ${left ? 'open' : 'gone'} and the focus is on ${focus}`);
+            if (kind === 'group') {
+                const search = page.getByTestId('group-chat-search');
+                const focused = () => page.evaluate(() => document.activeElement.dataset.testid ?? document.activeElement.tagName);
+                const ask = async () => { await page.getByTestId(dots).click(); await page.getByTestId('group-chat-search-toggle').click(); await page.waitForTimeout(250); };
+                await ask();
+                await page.keyboard.type('hall');
+                await ask();
+                check(await search.inputValue() === 'hall' && await focused() === 'group-chat-search', `${label}: search asked for again holds "${await search.inputValue()}", the focus on ${await focused()}`);
+                await page.getByTestId('group-chat-search-close').click();
+                await page.waitForTimeout(100);
+                check(await focused() === dots, `${label}: search closed, the focus is on ${await focused()}`);
+            }
             rows.push(`| ${label} | ${Math.round(shut.header.h)} | ${least(shut.buttons)} | ${Math.round(menu.w)} × ${Math.round(menu.h)} | ${least(menu.buttons)} | ${shut.cut.join('; ') || 'nothing'} |`);
             await page.getByTestId('chat-back').click();
         }

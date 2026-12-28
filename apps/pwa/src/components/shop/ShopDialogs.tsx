@@ -12,14 +12,13 @@ import {
     SHOP_BLURB_LIMIT, SHOP_CATEGORIES, SHOP_HOW_TO_DEAL_LIMIT, SHOP_NAME_LIMIT, t,
     type ShopCategory,
 } from '@beanpool/core';
+import { tabStops } from '../dialog-focus';
 import { backOnChoices, shopCategoryLabel, type BackOnChoice, type ShopListing } from '../../lib/shop';
 
 export interface ShopSheetRefusal {
     message: string;
     code?: string;
 }
-
-const FOCUSABLE = 'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 interface BaseDialogProps {
     open: boolean;
@@ -37,9 +36,8 @@ function BaseShopDialog({ open, title, onClose, testId, children }: BaseDialogPr
         if (!open) return;
         const opener = document.activeElement as HTMLElement | null;
         // Focus input/textarea if present, else first focusable element inside the dialog
-        const initial = dialogRef.current?.querySelector<HTMLElement>('input:not([disabled]), textarea:not([disabled])')
-            ?? dialogRef.current?.querySelector<HTMLElement>(FOCUSABLE);
-        initial?.focus();
+        const stops = dialogRef.current ? tabStops(dialogRef.current) : [];
+        (stops.find((el) => el.matches('input, textarea')) ?? stops[0])?.focus();
         return () => {
             if (opener && opener !== document.body && opener.isConnected) {
                 opener.focus?.();
@@ -58,7 +56,7 @@ function BaseShopDialog({ open, title, onClose, testId, children }: BaseDialogPr
             return;
         }
         if (e.key !== 'Tab') return;
-        const items = Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE));
+        const items = tabStops(dialog);
         if (!items.length) return;
         const first = items[0];
         const last = items[items.length - 1];

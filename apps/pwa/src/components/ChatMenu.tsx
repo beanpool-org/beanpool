@@ -52,8 +52,14 @@ export function muteItem(muted: boolean, onPick: (duration: MuteDuration) => voi
     };
 }
 
-export function ChatMenu({ testId, items }: { testId: string; items: MenuRows }): ReactNode {
-    const button = useRef<HTMLButtonElement>(null);
+export function ChatMenu({ testId, items, buttonRef }: {
+    testId: string;
+    items: MenuRows;
+    /** The ⋮ itself, for a chat that gives it the keys back later: its search, closed. */
+    buttonRef?: RefObject<HTMLButtonElement | null>;
+}): ReactNode {
+    const own = useRef<HTMLButtonElement>(null);
+    const button = buttonRef ?? own;
     const [open, setOpen] = useState(false);
     const rows = items.filter((i): i is ChatMenuItem => !!i);
     const shown = open && rows.length > 0;

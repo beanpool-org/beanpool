@@ -10,6 +10,7 @@
  */
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { hiddenAtWidth } from '../hidden-at-width.test-support';
 import { MessagesPage } from './MessagesPage';
 import { OutsideChatThread } from '../components/OutsideChats';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
@@ -244,8 +245,20 @@ async function acts(label: string, cell: Cell) {
             break;
         case 'Search this chat':
             await waitFor(() => expect(screen.getByTestId('group-chat-search')).toHaveFocus());
+            // Asked for again while it is open: the words typed stay, and the box has the keys again.
+            fireEvent.change(screen.getByTestId('group-chat-search'), { target: { value: 'hall' } });
+            press(kind, label);
+            await waitFor(() => expect(screen.getByTestId('group-chat-search')).toHaveFocus());
+            expect(screen.getByTestId('group-chat-search')).toHaveValue('hall');
+            // Its ✕ goes with it: the ⋮ has the keys, never the page behind. Opened again, it starts empty.
+            screen.getByRole('button', { name: 'Close search' }).focus();
             fireEvent.click(screen.getByRole('button', { name: 'Close search' }));
             expect(screen.queryByTestId('group-chat-search')).toBeNull();
+            expect(screen.getByTestId(kind.menu!)).toHaveFocus();
+            press(kind, label);
+            await waitFor(() => expect(screen.getByTestId('group-chat-search')).toHaveFocus());
+            expect(screen.getByTestId('group-chat-search')).toHaveValue('');
+            fireEvent.click(screen.getByRole('button', { name: 'Close search' }));
             break;
         case 'Invite people': {
             const sheet = await screen.findByRole('dialog', { name: 'Invite people' });
@@ -337,6 +350,10 @@ describe('every chat, every member, every state: the rows of the ⋮, and what e
         const header = back.parentElement as HTMLElement;
         expect(within(header).getAllByRole('button').map((b) => b.dataset.testid)).toEqual(['chat-back', kind.name?.testId, kind.menu].filter(Boolean));
         if (kind.name) { fireEvent.click(screen.getByTestId(kind.name.testId)); kind.name.opens(); }
+        // A label stands in for what the name's button holds: the small line is then its description, so it is still read out.
+        const named = kind.name && screen.getByTestId(kind.name.testId);
+        const line = named?.querySelector('span > span + span')?.textContent;
+        if (named?.hasAttribute('aria-label') && line) expect(named).toHaveAccessibleDescription(line);
         // A muted group's or event's chat says so under its name, as the phone's does.
         if (['group', 'event'].includes(kind.chat)) expect(/ · muted/.test(header.textContent!), 'muted, under the name').toBe(cell.muted);
 
@@ -364,7 +381,11 @@ describe('the menu by keyboard, and what closes it', () => {
     const WITH_MENU = [KINDS[0], KINDS[6], KINDS[9], outside('open'), guest('in')];
     const back = async () => { window.history.back(); await settled(); await settled(); };
 
-    it.each(WITH_MENU.map((k) => [k.chat, k] as const))('a chat of the kind "%s"', async (_what, kind) => {
+    let shownAgain = () => {};
+    afterEach(() => shownAgain());
+
+    it.each(WITH_MENU.flatMap((k) => [320, 1280].map((width) => [k.chat, width, k] as const)))('a chat of the kind "%s" at %i px', async (_what, width, kind) => {
+        shownAgain = hiddenAtWidth(width);
         await openChat(kind, { blocked: false, muted: false });
         const dots = screen.getByTestId(kind.menu!);
         dots.focus();
@@ -375,8 +396,10 @@ describe('the menu by keyboard, and what closes it', () => {
         expect(dots).toHaveAttribute('aria-expanded', 'true');
         const rows = [...menu.querySelectorAll<HTMLElement>('[data-chat-menu-row]')];
         expect(rows[0]).toHaveFocus();
-        // Tab goes round inside: past the last row to the first control, and back.
-        const first = menu.querySelector<HTMLElement>('button')!, last = rows[rows.length - 1];
+        // Tab goes round inside: past the last row to the first control, and back. The drop-down of a wide screen has no ✕, so
+        // there the first control is the first row.
+        const sheet = width < 768;
+        const first = sheet ? within(menu).getByRole('button', { name: 'Close menu' }) : rows[0], last = rows[rows.length - 1];
         last.focus();
         fireEvent.keyDown(window, { key: 'Tab' });
         expect(first).toHaveFocus();
@@ -388,7 +411,7 @@ describe('the menu by keyboard, and what closes it', () => {
             ['Escape', () => fireEvent.keyDown(window, { key: 'Escape' })],
             ['Back', back],
             ['a press beside it', () => fireEvent.click(screen.getByTestId('chat-menu').parentElement!)],
-            ['its ✕', () => fireEvent.click(screen.getByRole('button', { name: 'Close menu' }))],
+            ...(sheet ? [['its ✕', () => fireEvent.click(screen.getByRole('button', { name: 'Close menu' }))] as [string, () => unknown]] : []),
         ];
         for (const [what, close] of closers) {
             if (!screen.queryByTestId('chat-menu')) { openMenu(kind); await settled(); }

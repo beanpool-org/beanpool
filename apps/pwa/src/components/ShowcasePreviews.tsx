@@ -39,7 +39,7 @@ function ago(days: number): string {
 
 function ExampleChip() {
     return (
-        <span className="inline-flex shrink-0 items-center rounded-full border border-dashed border-nature-400 dark:border-nature-500 px-2 py-0.5 text-[11px] font-black uppercase text-nature-600 dark:text-nature-300">
+        <span className="inline-flex shrink-0 items-center rounded-full border border-dashed border-nature-400 dark:border-nature-500 px-2 py-0.5 text-[11px] font-black uppercase text-text-muted dark:text-nature-300">
             {t('Example')}
         </span>
     );

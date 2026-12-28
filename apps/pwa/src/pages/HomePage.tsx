@@ -436,7 +436,7 @@ function MarketListingItem({
                 aria-label={label}
                 data-testid={testId}
                 data-tile="picture"
-                className="w-full min-w-0 p-0 pb-1 text-left bg-transparent border-0 hover:bg-bg-hover rounded-xl cursor-pointer flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill"
+                className="group w-full min-w-0 p-0 pb-1 text-left bg-transparent border-0 hover:bg-bg-hover rounded-xl cursor-pointer flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill"
             >
                 {/* The Market grid's own frame (core market-card-shell.ts photo.grid): 4:3, cropped towards the top third. The slot is
                     the chip's container (index.css .home-tile-photo), so OFFER/NEED is sized to the photo it sits on. */}
@@ -463,7 +463,7 @@ function MarketListingItem({
                     {item.pinned && <span aria-hidden="true" data-testid="home-pin">📌 </span>}{item.title}
                 </span>
                 {(price || km) && (
-                    <span className={`block mt-0.5 text-xs break-words ${beansOn && price ? 'font-bold text-bp-ink-brand' : 'text-text-secondary'}`}>
+                    <span className={`block mt-0.5 text-xs break-words ${beansOn && price ? 'font-bold text-bp-ink-brand group-hover:text-bp-chip-ok-ink dark:group-hover:text-bp-ink-brand' : 'text-text-secondary'}`}>
                         {[price, km].filter(Boolean).join(' · ')}
                     </span>
                 )}
@@ -839,7 +839,7 @@ function DealsBody({
                             <span className="block break-words font-semibold">{titleLine}</span>
                             <span className="block text-xs text-text-secondary break-words">
                                 {item.waitsOnMe && (
-                                    <span aria-hidden="true" className="shrink-0 text-amber-700 dark:text-amber-400 font-black mr-1">▲</span>
+                                    <span aria-hidden="true" className="shrink-0 text-bp-ink-warning font-black mr-1">▲</span>
                                 )}
                                 {statusLine}
                             </span>
@@ -891,7 +891,7 @@ function EnterpriseBody({
                         <span className="block text-xs text-text-secondary break-words">{latestText}</span>
                     )}
                     {requests && (
-                        <span className="block text-xs font-bold text-amber-700 dark:text-amber-400 break-words">{requests}</span>
+                        <span className="block text-xs font-bold text-bp-ink-warning break-words">{requests}</span>
                     )}
                 </span>
             </HomeLine>
@@ -2677,7 +2677,7 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                             </button>
                         </div>
                     ) : (
-                        <p className="text-sm text-nature-600 dark:text-nature-300" role="status">{t('Loading your Home…')}</p>
+                        <p className="text-sm text-text-muted dark:text-nature-300" role="status">{t('Loading your Home…')}</p>
                     )}
                 </div>
             </div>
@@ -2831,7 +2831,7 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
         const body = (
             <>
                 {item.accent
-                    ? <span aria-hidden="true" className="shrink-0 text-amber-700 dark:text-amber-400 font-black">▲</span>
+                    ? <span aria-hidden="true" className="shrink-0 text-bp-ink-warning font-black">▲</span>
                     : <span aria-hidden="true" className="shrink-0 w-[1ch]" />}
                 <span className={`min-w-0 break-words ${item.accent ? 'font-bold' : ''}`}>{words}</span>
             </>
@@ -3161,7 +3161,7 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                                     className="w-full min-h-[44px] px-4 rounded-xl border border-nature-300 dark:border-nature-700 bg-transparent text-sm font-bold text-nature-900 dark:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
                                     {t('Share my area')}
                                 </button>
-                                <p className="m-0 mt-1 text-xs text-nature-600 dark:text-nature-300">{t("Only a rough area (about 10 km) is used, to find what's near.")}</p>
+                                <p className="m-0 mt-1 text-xs text-text-muted dark:text-nature-300">{t("Only a rough area (about 10 km) is used, to find what's near.")}</p>
                                 {pointProblem && <p role="alert" className="m-0 mt-1 text-xs text-nature-800 dark:text-nature-100">{pointProblem}</p>}
                                 {!townOpen && !townName && (
                                     <button type="button" onClick={() => setTownOpen(true)} data-testid="home-type-town" className={TOWN_LINK}>
@@ -3378,7 +3378,7 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                                         )}
                                         {repeats && <span data-testid="home-event-repeats" className="block break-words text-xs font-bold text-violet-800 dark:text-violet-200"><span aria-hidden="true">↻ </span>{repeats}</span>}
                                         <span dir="auto" className="block break-words font-semibold">{item.pinned && <span aria-hidden="true" data-testid="home-pin">📌 </span>}{item.title}</span>
-                                        {(where || km) && <span className="block text-xs text-nature-600 dark:text-nature-300 break-words">{[where, km].filter(Boolean).join(' · ')}</span>}
+                                        {(where || km) && <span className="block text-xs text-text-muted dark:text-nature-300 break-words">{[where, km].filter(Boolean).join(' · ')}</span>}
                                     </span>
                                     {rsvp && <span className="shrink-0 text-xs font-bold text-emerald-800 dark:text-emerald-300">{rsvp}</span>}
                                 </HomeLine>
@@ -3509,7 +3509,7 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                     <HomeCard key={id} {...common}>
                         <p className="m-0 text-sm font-semibold text-nature-900 dark:text-white break-words">{inviteAskNoticeHere(n.first.title)}</p>
                         {n.first.line && <p className="m-0 text-sm text-nature-700 dark:text-nature-200 break-words">{inviteAskNoticeHere(n.first.line)}</p>}
-                        {n.unseen > 1 && <p className="m-0 mt-1 text-xs text-nature-600 dark:text-nature-300">{tn(n.unseen - 1, 'and {n} more', 'and {n} more')}</p>}
+                        {n.unseen > 1 && <p className="m-0 mt-1 text-xs text-text-muted dark:text-nature-300">{tn(n.unseen - 1, 'and {n} more', 'and {n} more')}</p>}
                         <HomeMore onClick={() => {
                             // Never a notice of a Home this page no longer holds (another community's, in a tab that missed the news).
                             if (landedEpoch() === null) return;

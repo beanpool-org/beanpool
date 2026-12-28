@@ -217,7 +217,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                             {pinnedChip}
                             {dealPill}
                             {distanceTag}
-                            {each && <span data-testid="card-stock" className="font-semibold text-nature-600 dark:text-nature-300">{each.stock}</span>}
+                            {each && <span data-testid="card-stock" className="font-semibold text-text-muted dark:text-nature-300">{each.stock}</span>}
                             {foundingChip && (
                                 <span data-testid="author-founding" className="text-[8px] font-black tracking-wider px-1.5 py-0.5 rounded bg-bp-chip-ok-tint text-bp-chip-ok-ink border border-transparent min-w-0 max-w-full whitespace-normal break-words">
                                     {t('🔑 FOUNDING')}
@@ -241,7 +241,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                             {freePrice ?? (each ? (<>
                                 <BeansAmount amount_c={post.price_c} words={each.price!} />
                                 {each.allShort && (
-                                    <span data-testid="compact-each-all" className="text-[10px] font-medium text-nature-600 dark:text-nature-300"><BeansAmount amount_c={post.lot?.price_c} words={each.allShort} /></span>
+                                    <span data-testid="compact-each-all" className="text-[10px] font-medium text-text-muted dark:text-nature-300"><BeansAmount amount_c={post.lot?.price_c} words={each.allShort} /></span>
                                 )}
                             </>) : <BeansAmount amount_c={post.price_c} per={post.priceType} unknown="?" />)}
                         </span>
@@ -368,7 +368,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
 
                 {/* Node Overlays - Top Right floating if remote (in the pop-up, a chip: the ✕ has this corner) */}
                 {nodeBadge && !popUp && !floor && (
-                    <div className="absolute top-2 right-2 font-bold bg-indigo-500/90 text-white backdrop-blur-sm rounded-lg shadow-sm text-[0.6rem] px-1.5 py-0.5">
+                    <div className="absolute top-2 right-2 font-bold bg-bp-info-fill text-bp-info-on backdrop-blur-sm rounded-lg shadow-sm text-[0.6rem] px-1.5 py-0.5">
                         🌐 {nodeBadge}
                     </div>
                 )}
@@ -424,7 +424,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
 
                     {/* Top-trailing: Remote node badge if any */}
                     {nodeBadge && (
-                        <div className="absolute top-2 right-2 font-bold bg-indigo-500/90 text-white backdrop-blur-sm rounded-lg shadow-sm text-[0.6rem] px-1.5 py-0.5">
+                        <div className="absolute top-2 right-2 font-bold bg-bp-info-fill text-bp-info-on backdrop-blur-sm rounded-lg shadow-sm text-[0.6rem] px-1.5 py-0.5">
                             🌐 {nodeBadge}
                         </div>
                     )}

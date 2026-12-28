@@ -20,7 +20,7 @@ export function ShopToggle({
     if (state.kind === 'hidden') return null;
     if (state.kind === 'paused' && !state.inShop) {
         return (
-            <p className="m-0 text-sm text-nature-600 dark:text-nature-300 break-words" data-testid={`${testId}-paused`}>
+            <p className="m-0 text-sm text-text-muted dark:text-nature-300 break-words" data-testid={`${testId}-paused`}>
                 {t('Your shop is closed for now, so this stays out of it.')}
             </p>
         );
@@ -62,7 +62,7 @@ export function ShopToggle({
                 </span>
             </button>
             {state.kind === 'paused' ? (
-                <p className="m-0 text-xs text-nature-600 dark:text-nature-300 break-words" data-testid={`${testId}-closed`}>
+                <p className="m-0 text-xs text-text-muted dark:text-nature-300 break-words" data-testid={`${testId}-closed`}>
                     {t('Your shop is closed for now. Taken out, this stays out.')}
                 </p>
             ) : null}

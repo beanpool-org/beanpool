@@ -48,7 +48,7 @@ export function GroupInvitedList({ groupId, myPubkey, reloadKey = 0, onChanged }
     // A refusal is said even when the re-read leaves nothing to list: withdrawing the only open invitation just after it was
     // accepted must not look like it worked (the row would simply vanish).
     if (!hasInvitationsToShow(inv)) {
-        return error ? <div className="mt-4" role="alert" data-testid="group-invited-error"><span className="text-xs text-red-600 dark:text-red-400">{error}</span></div> : null;
+        return error ? <div className="mt-4" role="alert" data-testid="group-invited-error"><span className="text-xs text-bp-ink-danger dark:text-red-400">{error}</span></div> : null;
     }
 
     const withdraw = async (p: InvitedPerson) => {
@@ -78,7 +78,7 @@ export function GroupInvitedList({ groupId, myPubkey, reloadKey = 0, onChanged }
     const more = moreInvitationsLine(inv);
     return (
         <div className="mt-4 space-y-4" data-testid="group-invited-list">
-            {error && <div role="alert" className="text-xs text-red-600 dark:text-red-400">{error}</div>}
+            {error && <div role="alert" className="text-xs text-bp-ink-danger dark:text-red-400">{error}</div>}
             {inv.pending.length > 0 && (
                 <section aria-label={invitedListTitle(inv.pendingTotal)}>
                     <h3 className={HEADING}>{inCapitalsOf(invitedListTitle(inv.pendingTotal))}</h3>

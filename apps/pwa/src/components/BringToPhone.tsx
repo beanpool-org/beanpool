@@ -189,7 +189,7 @@ export function BringToPhone({ isPhone = false, onRemoveHere }: { isPhone?: bool
         return (
             <button type="button" onClick={() => void start()} className={`${box} w-full text-left cursor-pointer`} data-testid="bring-to-phone-open">
                 <span className="block font-bold text-nature-900 dark:text-white">{t(BRING_TO_PHONE_WORDS.open)}</span>
-                <span className="block mt-0.5 text-xs text-nature-600 dark:text-nature-300">{t(BRING_TO_PHONE_WORDS.openSub)}</span>
+                <span className="block mt-0.5 text-xs text-text-muted dark:text-nature-300">{t(BRING_TO_PHONE_WORDS.openSub)}</span>
             </button>
         );
     }

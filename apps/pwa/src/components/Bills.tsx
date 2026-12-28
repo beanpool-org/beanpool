@@ -127,7 +127,7 @@ export function BillsPanel({ me, openBillId, onBillOpened, onMessage, onOpenPost
                 </div>
             )}
             {side === 'to-pay' && bills && (toPay.length === 0
-                ? <p className="text-sm text-nature-600 dark:text-nature-300 text-center py-8">{billLines.noneToPay()}</p>
+                ? <p className="text-sm text-text-muted dark:text-nature-300 text-center py-8">{billLines.noneToPay()}</p>
                 : toPay.map(({ b, row }) => (
                     <button key={b.id} type="button" data-testid={`bill-row-${b.id}`} onClick={() => { setSaid(null); setOpen(billBinding(b)); }}
                         className={`text-left w-full min-h-[48px] rounded-2xl p-4 border break-words text-sm font-bold text-nature-900 dark:text-white ${row!.accent
@@ -137,7 +137,7 @@ export function BillsPanel({ me, openBillId, onBillOpened, onMessage, onOpenPost
                     </button>
                 )))}
             {side === 'sent' && bills && (sent.length === 0
-                ? <p className="text-sm text-nature-600 dark:text-nature-300 text-center py-8">{billLines.noneSent()}</p>
+                ? <p className="text-sm text-text-muted dark:text-nature-300 text-center py-8">{billLines.noneSent()}</p>
                 : sent.map((r) => (
                     <div key={r.billId} data-testid={`bill-sent-${r.billId}`} aria-current={shown === r.billId ? 'true' : undefined}
                         className={`rounded-2xl p-4 bg-white dark:bg-nature-900 flex flex-col gap-2 ${shown === r.billId

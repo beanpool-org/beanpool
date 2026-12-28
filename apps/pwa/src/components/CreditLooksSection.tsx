@@ -75,7 +75,7 @@ export function CreditLooksSection() {
     }
 
     if (!may) return null;
-    const note = 'm-0 text-[12px] leading-relaxed text-nature-600 dark:text-nature-300 break-words';
+    const note = 'm-0 text-[12px] leading-relaxed text-text-muted dark:text-nature-300 break-words';
 
     return (
         <div data-testid="credit-looks">

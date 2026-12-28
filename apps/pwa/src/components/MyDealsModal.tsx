@@ -546,7 +546,7 @@ export function MyDealsModal({
                                                             </div>
                                                             <div className="flex items-center shrink-0 whitespace-nowrap ml-auto">
                                                                 {/* A cancelled or turned-down deal moved nothing: its figure has no sign and no loss colour (W19). */}
-                                                                <span data-testid={`deal-amount-${item.id}`} className={`font-black text-sm ${movesNoBeans(item) ? 'text-text-muted' : isBuyer ? 'text-red-500 dark:text-red-300' : 'text-emerald-500 dark:text-emerald-400'}`}>
+                                                                <span data-testid={`deal-amount-${item.id}`} className={`font-black text-sm ${movesNoBeans(item) ? 'text-text-muted' : isBuyer ? 'text-bp-ink-danger' : 'text-bp-ink-success'}`}>
                                                                     <BeansAmount amount_c={item.amount_c} sign={movesNoBeans(item) ? '' : isBuyer ? '−' : '+'} unknown={beans(item.amount_c)} />
                                                                 </span>
                                                             </div>
@@ -632,11 +632,11 @@ export function MyDealsModal({
                                             <div className="flex gap-3 mb-2">
                                                 {item.coverImage ? (
                                                     <div className="relative w-14 h-14 rounded-xl overflow-hidden border border-nature-100 dark:border-nature-800 shrink-0">
-                                                        <ListPhoto photo={item.coverImage} fallback={<span className="w-full h-full flex items-center justify-center bg-nature-100 dark:bg-nature-800 text-xl text-nature-600 dark:text-nature-300" aria-hidden="true">{isBuyer ? '🛒' : '🏷️'}</span>} alt={t('Cover', undefined, "a listing's cover photo")} className="w-full h-full object-cover" />
+                                                        <ListPhoto photo={item.coverImage} fallback={<span className="w-full h-full flex items-center justify-center bg-nature-100 dark:bg-nature-800 text-xl text-text-muted dark:text-nature-300" aria-hidden="true">{isBuyer ? '🛒' : '🏷️'}</span>} alt={t('Cover', undefined, "a listing's cover photo")} className="w-full h-full object-cover" />
                                                     </div>
                                                 ) : (
                                                     <div className="w-14 h-14 rounded-xl bg-nature-100 dark:bg-nature-800 flex items-center justify-center shrink-0">
-                                                        <span className="text-xl text-nature-600 dark:text-nature-300">{isBuyer ? '🛒' : '🏷️'}</span>
+                                                        <span className="text-xl text-text-muted dark:text-nature-300">{isBuyer ? '🛒' : '🏷️'}</span>
                                                     </div>
                                                 )}
                                                 <div className="flex-1 min-w-0">
@@ -655,7 +655,7 @@ export function MyDealsModal({
                                                             </span>
                                                         </div>
                                                         <div className="flex items-center shrink-0 whitespace-nowrap ml-auto">
-                                                            <span className={`font-black text-sm whitespace-nowrap shrink-0 ${movesNoBeans(item) ? 'text-text-muted' : isBuyer ? 'text-bp-ink-danger' : 'text-emerald-500 dark:text-emerald-400'}`}>
+                                                            <span className={`font-black text-sm whitespace-nowrap shrink-0 ${movesNoBeans(item) ? 'text-text-muted' : isBuyer ? 'text-bp-ink-danger' : 'text-bp-ink-success'}`}>
                                                                 <BeansAmount amount_c={item.amount_c} sign={movesNoBeans(item) ? '' : isBuyer ? '−' : '+'} unknown={beans(item.amount_c)} />
                                                             </span>
                                                         </div>
@@ -779,7 +779,7 @@ export function MyDealsModal({
                                                             )}
                                                         </div>
                                                         <div className="flex items-center">
-                                                            <span className="font-black text-sm text-indigo-500 dark:text-indigo-300">
+                                                            <span className="font-black text-sm text-bp-ink-info dark:text-indigo-300">
                                                                 <PostPrice item={item} />
                                                             </span>
                                                         </div>
@@ -847,7 +847,7 @@ export function MyDealsModal({
                                                         {postTypeWords(item.type)}
                                                     </span>
                                                     <div className="flex items-center ml-auto">
-                                                        <span className="font-black text-sm text-indigo-500 dark:text-indigo-300">
+                                                        <span className="font-black text-sm text-bp-ink-info dark:text-indigo-300">
                                                             <PostPrice item={item} />
                                                         </span>
                                                     </div>

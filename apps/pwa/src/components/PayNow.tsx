@@ -124,7 +124,7 @@ export function PayNow({ listing, postId, me, sellerName, disabled = false, befo
             {refusal && <p data-testid="pay-now-refusal" role="alert" className={`${LINE} text-bp-ink-danger`}>{refusal}</p>}
             <div className="flex gap-2">
                 <button type="button" data-testid="pay-now-cancel" onClick={close} disabled={busy}
-                    className="flex-1 min-h-[48px] py-2.5 rounded-lg border border-nature-200 dark:border-nature-700 text-nature-600 dark:text-nature-300 font-bold hover:bg-nature-100 dark:hover:bg-nature-800 transition-colors text-sm">
+                    className="flex-1 min-h-[48px] py-2.5 rounded-lg border border-nature-200 dark:border-nature-700 text-text-muted dark:text-nature-300 font-bold hover:bg-nature-100 dark:hover:bg-nature-800 transition-colors text-sm">
                     {t('Cancel')}
                 </button>
                 <button type="button" data-testid="pay-now-confirm" onClick={confirm} disabled={!canSend}

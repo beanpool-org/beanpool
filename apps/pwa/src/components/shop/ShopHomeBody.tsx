@@ -20,7 +20,7 @@ export function ShopHomeBody({
         >
             <span className="min-w-0 flex-1">
                 <span className="block break-words font-semibold text-nature-900 dark:text-white">{t('Tools')}</span>
-                <span className="block text-xs text-nature-600 dark:text-nature-300 break-words">{t('Things you can do on your own')}</span>
+                <span className="block text-xs text-text-muted dark:text-nature-300 break-words">{t('Things you can do on your own')}</span>
             </span>
         </HomeLine>
     );
@@ -35,7 +35,7 @@ export function ShopHomeBody({
                 >
                     <span className="min-w-0 flex-1">
                         <span className="block break-words font-bold text-nature-900 dark:text-white">{t('Open your shop')}</span>
-                        <span className="block text-xs text-nature-600 dark:text-nature-300 break-words">
+                        <span className="block text-xs text-text-muted dark:text-nature-300 break-words">
                             {t('A front window on your own account, for the Offers you choose.')}
                         </span>
                     </span>
@@ -57,7 +57,7 @@ export function ShopHomeBody({
             >
                 <span className="min-w-0 flex-1">
                     <span className="block break-words font-bold text-nature-900 dark:text-white">{title}</span>
-                    <span className="block text-xs text-nature-600 dark:text-nature-300 break-words">{state}</span>
+                    <span className="block text-xs text-text-muted dark:text-nature-300 break-words">{state}</span>
                 </span>
             </HomeLine>
             {tools}

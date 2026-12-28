@@ -269,8 +269,8 @@ export function StandingPanel({ tx, actingAs, busy, onStop, onMessage, messageLa
                     onCancel={() => { setOpen(null); setError(null); }}
                     onMessage={onMessage} messageLabel={messageLabel} />
             )}
-            {p.lastLine && <p className="text-xs text-nature-600 dark:text-nature-400 break-words">{p.lastLine}</p>}
-            {p.periodOf && <p className="text-xs font-semibold text-nature-600 dark:text-nature-400">{p.periodOf}</p>}
+            {p.lastLine && <p className="text-xs text-text-muted break-words">{p.lastLine}</p>}
+            {p.periodOf && <p className="text-xs font-semibold text-text-muted">{p.periodOf}</p>}
             {(p.stop || onMessage) && !sheet && (
                 <div className="flex flex-wrap gap-2 mt-1">
                     {p.stop && <button type="button" data-testid="standing-stop" className={QUIET} disabled={off} onClick={ask}>{p.stopLabel}</button>}

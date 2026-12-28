@@ -32,7 +32,7 @@ export function NodeApkLink() {
             <a
                 href={NODE_APK_PAGE}
                 data-testid="node-apk-link"
-                className="text-nature-600 dark:text-nature-400 hover:underline font-semibold min-h-[44px] inline-flex items-center"
+                className="text-text-muted hover:underline font-semibold min-h-[44px] inline-flex items-center"
                 style={{ overflowWrap: 'anywhere' }}
             >
                 {t('Get the Android app')}

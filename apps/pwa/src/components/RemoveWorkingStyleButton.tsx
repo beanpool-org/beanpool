@@ -27,7 +27,7 @@ export function RemoveWorkingStyleButton({ publicKey, onRemoved }: { publicKey: 
             aria-label={t('Remove my working style')}
             disabled={busy}
             onClick={remove}
-            className="w-full min-h-[44px] px-2 rounded-xl text-xs font-semibold text-nature-600 dark:text-nature-300 underline bg-transparent border-none cursor-pointer break-words disabled:opacity-60"
+            className="w-full min-h-[44px] px-2 rounded-xl text-xs font-semibold text-text-muted dark:text-nature-300 underline bg-transparent border-none cursor-pointer break-words disabled:opacity-60"
         >
             {t('Remove my working style')}
         </button>

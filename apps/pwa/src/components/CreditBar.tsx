@@ -51,7 +51,7 @@ export function CreditBar({ answer, onOpen, className = '', part }: Props) {
             <span className="flex items-start justify-between gap-2">
                 <span className="text-base leading-tight font-extrabold text-nature-950 dark:text-white" data-testid={part === 'bar' ? 'credit-title' : 'credit-headline'}>{part === 'bar' ? t(WALLET_WORDS.yourBalance) : card.headline}</span>
                 {/* The small "i": the card is a button. Drawn by CSS, so no letter sits outside the words layer. */}
-                {part !== 'words' && <span aria-hidden="true" data-testid="credit-info" className="shrink-0 w-5 h-5 rounded-full border-[1.5px] border-solid border-nature-600 dark:border-nature-300 text-nature-600 dark:text-nature-300 text-xs leading-[1.0625rem] text-center italic font-bold font-serif after:content-['i']" />}
+                {part !== 'words' && <span aria-hidden="true" data-testid="credit-info" className="shrink-0 w-5 h-5 rounded-full border-[1.5px] border-solid border-nature-600 dark:border-nature-300 text-text-muted dark:text-nature-300 text-xs leading-[1.0625rem] text-center italic font-bold font-serif after:content-['i']" />}
             </span>
             {part !== 'bar' && <span className="block mt-1 text-[0.84375rem] leading-snug text-nature-700 dark:text-nature-200" data-testid="credit-sentence">{card.sentence}</span>}
 
@@ -113,7 +113,7 @@ export function CreditBar({ answer, onOpen, className = '', part }: Props) {
                 {/* Narrow: the middle word takes its own width, up to 40 % (so "balanced" is never cut inside the word),
                     and the sides share the rest equally, so it stays under 0. From 640 px wide: fixed columns, each with
                     its mark's line. */}
-                <span className="grid grid-cols-[minmax(0,1fr)_fit-content(40%)_minmax(0,1fr)] sm:grid-cols-[36%_28%_36%] mt-px text-xs leading-tight text-nature-600 dark:text-nature-300">
+                <span className="grid grid-cols-[minmax(0,1fr)_fit-content(40%)_minmax(0,1fr)] sm:grid-cols-[36%_28%_36%] mt-px text-xs leading-tight text-text-muted dark:text-nature-300">
                     <span className="min-w-0 [overflow-wrap:break-word] pr-1">{limit.words}<span className="hidden sm:block mt-[3px]">{limit.line}</span></span>
                     <span className="min-w-0 [overflow-wrap:break-word] text-center px-1.5">{zero.words}<span className="hidden sm:block mt-[3px]">{zero.line}</span></span>
                     <span className="min-w-0 [overflow-wrap:break-word] pl-1.5">{fee.words}<span className="hidden sm:block mt-[3px]">{fee.line}</span></span>

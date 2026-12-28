@@ -401,7 +401,7 @@ export function EventReminder({ post, identity, myRsvp, choice: given }: Reminde
                             </button>
                         )}
                     </div>
-                    {error && <p role="alert" className="m-0 text-xs text-red-600 dark:text-red-400">{error}</p>}
+                    {error && <p role="alert" className="m-0 text-xs text-bp-ink-danger dark:text-red-400">{error}</p>}
                 </div>
             )}
         </div>

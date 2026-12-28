@@ -2737,9 +2737,9 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                     <div
                         data-testid="chat-drop-hint"
                         aria-hidden="true"
-                        // The accent as words on --bg-hover (ramp 800): Light and Classic read the accent fill as they did; in
+                        // The accent as words on --bg-hover (ramp 800): the accent ink (Classic: the accent fill's own colour); in
                         // Dark the blue is 4.35:1 there, so every dark look takes the quiet chip's own pair (Classic: the same #c0ccc0).
-                        className="text-bp-accent-fill dark:text-bp-chip-quiet-ink"
+                        className="text-bp-ink-accent dark:text-bp-chip-quiet-ink"
                         style={{
                             padding: '0.5rem 1rem', textAlign: 'center', fontWeight: 600,
                             fontSize: '0.9rem', background: 'var(--bg-hover)',
@@ -3582,13 +3582,13 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                 {isPeerBlocked ? (
                     <div
                         role="alert"
-                        className="p-3.5 m-3 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 text-xs sm:text-sm font-bold flex flex-wrap items-center justify-between gap-2 sm:gap-3"
+                        className="p-3.5 m-3 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-bp-ink-danger dark:text-red-400 text-xs sm:text-sm font-bold flex flex-wrap items-center justify-between gap-2 sm:gap-3"
                     >
                         <span className="min-w-0 flex-1 break-words"><span aria-hidden="true">🚫 </span>{t('You have blocked this user. Messaging is disabled.')}</span>
                         <button
                             type="button"
                             onClick={() => setMemberSheet({ kind: 'unblock', pubkey: peerPubkey, name: getConversationTitle(activeConv) })}
-                            className="px-3 py-1 bg-white dark:bg-nature-900 border border-red-300 dark:border-red-700 text-red-600 dark:text-red-300 font-bold rounded-lg text-xs cursor-pointer hover:bg-red-50 dark:hover:bg-red-950/30 shrink-0"
+                            className="px-3 py-1 bg-white dark:bg-nature-900 border border-red-300 dark:border-red-700 text-bp-ink-danger font-bold rounded-lg text-xs cursor-pointer hover:bg-red-50 dark:hover:bg-red-950/30 shrink-0"
                         >
                             {t('Unblock')}
                         </button>
@@ -3720,7 +3720,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                             // come from the colour tokens here, as classes, not inputStyle's inline copies of the same
                             // tokens: the dark-mode check (e2e/dark-class-check.mjs) reads classes only, and with the fill
                             // inline it measured the dark hint on a white box (2.31:1) that no member ever sees.
-                            className="placeholder:truncate bg-bg-secondary text-text-primary"
+                            className="placeholder:truncate placeholder:text-text-muted dark:placeholder:text-gray-400 bg-bg-secondary text-text-primary"
                             style={{
                                 ...inputStyle,
                                 background: undefined,

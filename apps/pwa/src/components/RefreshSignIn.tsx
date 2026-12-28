@@ -49,7 +49,7 @@ export function RefreshSignIn({ identity, provider, navigate, origin }: Props) {
     return (
         <div data-testid={`refresh-sign-in-${provider}`} className="mt-2 min-w-0">
             {/* nature-600 on white and 400 on nature-900, as the line's other sentences (e2e/signin-recovery-check.mjs). */}
-            <p className="m-0 text-xs font-normal text-nature-600 dark:text-nature-400 break-words">{t(SIGN_IN_REFRESH_WORDS.line)}</p>
+            <p className="m-0 text-xs font-normal text-text-muted break-words">{t(SIGN_IN_REFRESH_WORDS.line)}</p>
             {/* The button names its sign-in in its own words: two sign-ins to refresh draw two of these blocks in one card,
                 and the phone sets each Refresh inside that sign-in's own "Google Connected" row instead. Its text is
                 its accessible name, so a screen reader hears what a sighted member reads. */}

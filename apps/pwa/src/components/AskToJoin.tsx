@@ -153,7 +153,7 @@ export function AskToJoin({ community, identity, asked, onAsked, testId, forumPi
                 placeholder={t("Where you live, what you'd like to share or learn")}
                 data-testid={`${tid}-message`}
             />
-            <p className="m-0 mt-1 text-xs text-right text-nature-600 dark:text-nature-300" aria-hidden="true">{Array.from(message).length}/{KNOCK_MESSAGE_CHARS}</p>
+            <p className="m-0 mt-1 text-xs text-right text-text-muted dark:text-nature-300" aria-hidden="true">{Array.from(message).length}/{KNOCK_MESSAGE_CHARS}</p>
             <KnockForumPicker picks={forumPicks} testId={`${tid}-forum`} />
             {problem && <p role="alert" className="m-0 mt-1 text-sm text-bp-ink-danger break-words" data-testid={`${tid}-problem`}>{problem}</p>}
             <div className="flex flex-wrap gap-2 mt-2">

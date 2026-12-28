@@ -17,7 +17,7 @@ export function KnockForumPicker({ picks, testId = 'knock-forum-picker' }: { pic
     return (
         <fieldset className="m-0 mt-3 p-0 border-0 min-w-0" aria-describedby={`${id}-about`} data-testid={testId}>
             <legend className="p-0 mb-1 text-sm font-bold text-nature-900 dark:text-nature-100 break-words">{t(FORUM_ASK_PICKER_WORDS.heading)}</legend>
-            <p id={`${id}-about`} className="m-0 mb-2 text-xs text-nature-600 dark:text-nature-300 break-words">{t(FORUM_ASK_PICKER_WORDS.about)}</p>
+            <p id={`${id}-about`} className="m-0 mb-2 text-xs text-text-muted dark:text-nature-300 break-words">{t(FORUM_ASK_PICKER_WORDS.about)}</p>
             <div className="flex flex-col gap-2 min-w-0">
                 {offered.posts.map((p) => {
                     const on = picked.includes(p.postId);
@@ -54,7 +54,7 @@ export function KnockForumPicker({ picks, testId = 'knock-forum-picker' }: { pic
                     );
                 })}
             </div>
-            {full && <p role="status" className="m-0 mt-2 text-xs text-nature-600 dark:text-nature-300 break-words" data-testid={`${testId}-full`}>{t(FORUM_ASK_PICKER_WORDS.full)}</p>}
+            {full && <p role="status" className="m-0 mt-2 text-xs text-text-muted dark:text-nature-300 break-words" data-testid={`${testId}-full`}>{t(FORUM_ASK_PICKER_WORDS.full)}</p>}
         </fieldset>
     );
 }

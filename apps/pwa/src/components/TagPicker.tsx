@@ -243,7 +243,7 @@ export function TagPicker({
     return (
         <div className="my-2" data-testid={testID}>
             <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-nature-600 dark:text-nature-400 uppercase tracking-wider">
+                <span className="text-xs font-bold text-text-muted uppercase tracking-wider">
                     {t('Tags · optional')}
                 </span>
             </div>
@@ -256,7 +256,7 @@ export function TagPicker({
                     <button
                         type="button"
                         onClick={() => setIsOpen(true)}
-                        className="min-h-[44px] px-4 py-1.5 rounded-full text-sm font-bold flex items-center gap-1 border border-dashed border-terra-500 text-terra-600 dark:text-terra-400 hover:bg-terra-50 dark:hover:bg-terra-950/30 transition-colors"
+                        className="min-h-[44px] px-4 py-1.5 rounded-full text-sm font-bold flex items-center gap-1 border border-dashed border-terra-500 text-bp-ink-terra hover:bg-terra-50 dark:hover:bg-terra-950/30 transition-colors"
                         aria-label={t('+ Add tag')}
                     >
                         {t('+ Add')}
@@ -288,7 +288,7 @@ export function TagPicker({
                             <button
                                 type="button"
                                 onClick={finish}
-                                className="min-h-[44px] min-w-[44px] flex items-center justify-center text-terra-600 dark:text-terra-400 font-bold text-sm hover:underline"
+                                className="min-h-[44px] min-w-[44px] flex items-center justify-center text-bp-ink-terra font-bold text-sm hover:underline"
                             >
                                 {t('Done')}
                             </button>
@@ -393,7 +393,7 @@ export function TagPicker({
                                                             className="min-h-[44px] max-w-full break-words px-3.5 py-1.5 rounded-2xl text-sm font-semibold flex flex-col items-start text-left transition-colors bg-nature-100 dark:bg-nature-800 text-nature-800 dark:text-nature-200 hover:bg-nature-200 dark:hover:bg-nature-700"
                                                         >
                                                             <span className="min-w-0">{label}</span>
-                                                            <span className="text-xs font-normal text-nature-600 dark:text-nature-200">
+                                                            <span className="text-xs font-normal text-text-secondary dark:text-nature-200">
                                                                 {[c.mergeInto ? `#${c.tag}` : '', c.listings > 0 ? tn(c.listings, 'Used on {n} listing', 'Used on {n} listings') : '']
                                                                     .filter(Boolean).join(' · ')}
                                                             </span>

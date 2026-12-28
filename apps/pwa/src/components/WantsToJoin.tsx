@@ -135,7 +135,7 @@ export function WantsToJoin({ onCount, canSee = true, fromNotice = false }: { on
                 </p>
             )}
             {hidden ? null : requests === null && !error ? (
-                <p className="m-0 my-3 text-sm text-nature-600 dark:text-nature-300">{t('Loading…')}</p>
+                <p className="m-0 my-3 text-sm text-text-muted dark:text-nature-300">{t('Loading…')}</p>
             ) : requests?.map(req => {
                 const meta = requestMeta(req);
                 return (

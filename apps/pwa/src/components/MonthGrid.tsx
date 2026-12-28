@@ -43,7 +43,7 @@ export function MonthGrid({
     const weekdays = (inGrid: boolean) => (
         <div role={inGrid ? 'row' : undefined} aria-hidden={inGrid ? undefined : true} className="grid grid-cols-7 gap-1 px-3 py-1.5 border-b border-nature-100 dark:border-nature-800 text-center">
             {month.weekdayHeaders.map((header, idx) => (
-                <span key={idx} role={inGrid ? 'columnheader' : undefined} className="text-xs font-bold text-gray-500 dark:text-gray-400 select-none py-1">
+                <span key={idx} role={inGrid ? 'columnheader' : undefined} className="text-xs font-bold text-text-muted dark:text-gray-400 select-none py-1">
                     {header}
                 </span>
             ))}

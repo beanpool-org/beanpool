@@ -605,7 +605,7 @@ export function InvitePage({ identity, onNavigate, preview: propPreview, ...ways
                     className={`flex-1 py-3 rounded-xl border-none text-[14px] font-bold cursor-pointer transition-all shadow-sm ${
                         activeSection === 'invites' 
                             ? 'bg-bp-commit-fill text-bp-commit-on shadow-md' 
-                            : 'bg-oat-100 dark:bg-nature-800 text-nature-600 dark:text-nature-200 hover:bg-oat-200 dark:hover:bg-nature-700'
+                            : 'bg-oat-100 dark:bg-nature-800 text-text-muted dark:text-nature-200 hover:bg-oat-200 dark:hover:bg-nature-700'
                     }`}
                 >
                     {t('🎟️ Invites')}
@@ -615,7 +615,7 @@ export function InvitePage({ identity, onNavigate, preview: propPreview, ...ways
                     className={`flex-1 py-3 rounded-xl border-none text-[14px] font-bold cursor-pointer transition-all shadow-sm ${
                         activeSection === 'tree' 
                             ? 'bg-bp-commit-fill text-bp-commit-on shadow-md' 
-                            : 'bg-oat-100 dark:bg-nature-800 text-nature-600 dark:text-nature-200 hover:bg-oat-200 dark:hover:bg-nature-700'
+                            : 'bg-oat-100 dark:bg-nature-800 text-text-muted dark:text-nature-200 hover:bg-oat-200 dark:hover:bg-nature-700'
                     }`}
                 >
                     {t('🌳 Tree')}
@@ -758,7 +758,7 @@ export function InvitePage({ identity, onNavigate, preview: propPreview, ...ways
                             </button>
                         )}
                         {notice && (
-                            <p role="alert" className="text-amber-700 dark:text-amber-400 text-[14px] -mt-3 mb-6 leading-relaxed">{refusalWords(notice)}</p>
+                            <p role="alert" className="text-bp-ink-warning text-[14px] -mt-3 mb-6 leading-relaxed">{refusalWords(notice)}</p>
                         )}
 
                         </>
@@ -870,7 +870,7 @@ export function InvitePage({ identity, onNavigate, preview: propPreview, ...ways
                                 <div>
                                     <h3 className="text-[13px] font-bold text-text-muted mb-3 uppercase tracking-wider mt-6">{t('✅ Redeemed ({count})', { count: usedInvites.length })}</h3>
                                     {usedInvites.map(inv => (
-                                        <div key={inv.code} className="bg-oat-50 dark:bg-nature-950 border border-nature-200 dark:border-nature-800 rounded-xl p-4 mb-3 opacity-70">
+                                        <div key={inv.code} className="bg-oat-50 dark:bg-nature-950 border border-nature-200 dark:border-nature-800 rounded-xl p-4 mb-3 dark:opacity-70">
                                             <div className="flex flex-col gap-1">
                                                 {inv.intendedFor && (
                                                     <span className="text-[13px] text-text-muted dark:text-nature-300 font-medium">
@@ -1022,7 +1022,7 @@ function TreeNodeView({ node, depth, identity }: { node: TreeNode; depth: number
                 <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                         <span className={`text-[14px] font-bold truncate ${
-                            isMe ? 'text-emerald-600 dark:text-emerald-500' : 'text-nature-900 dark:text-white'
+                            isMe ? 'text-bp-ink-success dark:text-emerald-500' : 'text-nature-900 dark:text-white'
                         }`}>
                             {node.callsign}
                         </span>

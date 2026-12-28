@@ -244,7 +244,7 @@ export function CreditPeoplePanel({ query, blocked, onOpenProfile, start, onShow
 
     const chips: CreditFilter[] = committee ? ['all', 'no_credit', 'has_offers', 'mine', 'vouchers'] : ['all', 'no_credit', 'has_offers', 'mine'];
     const budget = vouching?.voucher && !vouching.noLimit && vouching.budget ? vouching.budget : null;
-    const note = 'm-0 text-[12px] leading-relaxed text-nature-600 dark:text-nature-300 break-words';
+    const note = 'm-0 text-[12px] leading-relaxed text-text-muted dark:text-nature-300 break-words';
 
     return (
         <section className="mb-4" data-testid="credit-panel" aria-label={t(W.showCredit)}>

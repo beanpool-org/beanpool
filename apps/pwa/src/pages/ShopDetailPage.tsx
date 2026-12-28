@@ -203,13 +203,13 @@ export function ShopDetailPage({
                         ) : null}
 
                         {listings === undefined ? (
-                            <p className="m-0 text-sm text-nature-600 dark:text-nature-300">
+                            <p className="m-0 text-sm text-text-muted dark:text-nature-300">
                                 {t('Reading what is in it…')}
                             </p>
                         ) : null}
 
                         {listings === null ? (
-                            <p data-testid="shop-page-listings-unread" className="m-0 text-sm text-nature-600 dark:text-nature-300">
+                            <p data-testid="shop-page-listings-unread" className="m-0 text-sm text-text-muted dark:text-nature-300">
                                 {t("What is in this shop couldn't be read just now.")}
                             </p>
                         ) : null}
@@ -233,7 +233,7 @@ export function ShopDetailPage({
 
                         {mine ? (
                             <div data-testid="shop-page-mine" className="flex flex-col gap-2 mb-4">
-                                <p className="m-0 text-sm text-nature-600 dark:text-nature-300">
+                                <p className="m-0 text-sm text-text-muted dark:text-nature-300">
                                     {t('This is your shop as members here see it.')}
                                 </p>
                                 <ToolButton onClick={onOpenYourShop ?? (() => {})} testId="shop-page-change">

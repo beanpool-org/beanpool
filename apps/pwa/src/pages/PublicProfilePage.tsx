@@ -344,7 +344,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                 {isSelf ? (
                     <button 
                         onClick={onEditProfile}
-                        className="shrink-0 min-h-[48px] flex items-center gap-1 px-3 py-1 rounded-lg border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/20 text-emerald-600 dark:text-emerald-400 font-extrabold text-sm cursor-pointer hover:bg-emerald-100/50 dark:hover:bg-emerald-950/40"
+                        className="shrink-0 min-h-[48px] flex items-center gap-1 px-3 py-1 rounded-lg border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/20 text-bp-ink-success font-extrabold text-sm cursor-pointer hover:bg-emerald-100/50 dark:hover:bg-emerald-950/40"
                     >
                         {t('✏️ Edit')}
                     </button>
@@ -396,7 +396,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                     <div className="text-2xl font-black text-nature-900 dark:text-white flex items-center gap-2">
                         {profile?.callsign || (loading ? t('Loading...') : t('Member'))}
                         {/* No tick for a key the node holds nobody for (its own "Member not found"): never a believable member. */}
-                        {!nobodyHere && keyKnown && <span className="text-emerald-500">✓</span>}
+                        {!nobodyHere && keyKnown && <span className="text-bp-ink-success dark:text-emerald-500">✓</span>}
                     </div>
                     {notHere && !loading && (
                         <p data-testid="profile-not-here" className="mt-2 mb-0 text-sm font-semibold text-nature-700 dark:text-nature-300 text-center break-words">{notHere}</p>
@@ -426,7 +426,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                     {/* Nobody to write to or befriend where the node holds nobody for this key (walk of 25 Dec, row D: the phone's twin). */}
                     {!isSelf && !nobodyHere && keyKnown && (
                         isBlocked ? (
-                            <div className="mt-4 px-4 py-2.5 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 text-xs font-bold flex flex-wrap items-center gap-2 break-words">
+                            <div className="mt-4 px-4 py-2.5 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-bp-ink-danger dark:text-red-400 text-xs font-bold flex flex-wrap items-center gap-2 break-words">
                                 <span>🚫</span> <span className="min-w-0 flex-1 break-words">{t('You have blocked this member. Messaging is disabled.')}</span>
                             </div>
                         ) : (
@@ -464,7 +464,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                     )}
 
                     {profile?.bio && (
-                        <div className="mt-4 text-sm text-nature-600 dark:text-nature-300 italic text-center max-w-sm">
+                        <div className="mt-4 text-sm text-text-muted dark:text-nature-300 italic text-center max-w-sm">
                             "{profile.bio}"
                         </div>
                     )}
@@ -585,7 +585,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                         <div className="text-base font-extrabold text-nature-950 dark:text-white break-words">
                                             {t(synergy.title)}
                                         </div>
-                                        <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 break-words">
+                                        <div className="text-xs font-bold text-bp-ink-success break-words">
                                             {t(synergy.headline)}
                                         </div>
                                     </div>
@@ -598,7 +598,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                 <div className="space-y-1.5 pt-1">
                                     {synergy.strengths.map((_, idx: number) => (
                                         <div key={idx} className="flex items-start gap-2 text-xs text-nature-700 dark:text-nature-300">
-                                            <span className="text-emerald-600 dark:text-emerald-400 font-bold shrink-0">✓</span>
+                                            <span className="text-bp-ink-success font-bold shrink-0">✓</span>
                                             <span>{t(synergy.strengths[idx])}</span>
                                         </div>
                                     ))}
@@ -735,7 +735,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                         </div>
                         <div className="flex items-center gap-1.5">
                             <div className="text-right">
-                                <span className="font-black text-emerald-600 dark:text-emerald-400 text-[15px]">{balanceInfo.balance_c > 0 ? '+' : ''}{formatHundredths(balanceInfo.balance_c)}</span>
+                                <span className="font-black text-bp-ink-success text-[15px]">{balanceInfo.balance_c > 0 ? '+' : ''}{formatHundredths(balanceInfo.balance_c)}</span>
                                 <p className="text-[10px] font-bold text-text-muted uppercase tracking-wider">{t('Beans')}</p>
                             </div>
                             <svg className="w-5 h-5 text-text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -782,7 +782,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                         <div className="text-base font-extrabold text-nature-950 dark:text-white break-words">
                                             {t(primary.name)}
                                         </div>
-                                        <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 break-words">
+                                        <div className="text-xs font-bold text-bp-ink-success break-words">
                                             {t(primary.tagline)}
                                         </div>
                                     </div>
@@ -801,7 +801,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                 <div className="space-y-1.5 pt-1">
                                     {primary.superpowers.map((_, idx: number) => (
                                         <div key={idx} className="flex items-start gap-2 text-xs text-nature-700 dark:text-nature-300">
-                                            <span className="text-emerald-600 dark:text-emerald-400 font-bold shrink-0">✓</span>
+                                            <span className="text-bp-ink-success font-bold shrink-0">✓</span>
                                             <span>{t(primary.superpowers[idx])}</span>
                                         </div>
                                     ))}
@@ -886,14 +886,14 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                         {stats && stats.count > 0 && (
                             <div className="grid grid-cols-3 gap-3 p-4">
                                 <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-3 flex flex-col items-center justify-center shadow-sm">
-                                    <div className="text-amber-500 text-sm mb-1">{renderStars(stats.average)}</div>
+                                    <div className="text-bp-ink-warning dark:text-amber-500 text-sm mb-1">{renderStars(stats.average)}</div>
                                     <div className="text-xl font-black text-nature-900 dark:text-white">{formatNumber(stats.average, 1)}</div>
                                     <div className="text-[10px] font-bold text-text-muted uppercase mt-1">{t('Overall')}</div>
                                 </div>
                                 <div className="bg-emerald-50 dark:bg-emerald-900/10 border border-emerald-100 dark:border-emerald-900/30 rounded-xl p-3 flex flex-col items-center justify-center shadow-sm">
                                     <div className="text-sm mb-1">📤</div>
                                     <div className="text-xl font-black text-emerald-600 dark:text-emerald-400">{stats.asProvider ? formatNumber(stats.asProvider.average, 1) : '-'}</div>
-                                    <div className="text-[10px] font-bold text-emerald-600 dark:text-emerald-500 uppercase mt-1">{t('As Provider')}</div>
+                                    <div className="text-[10px] font-bold text-bp-ink-success dark:text-emerald-500 uppercase mt-1">{t('As Provider')}</div>
                                 </div>
                                 <div className="bg-indigo-50 dark:bg-indigo-900/10 border border-indigo-100 dark:border-indigo-900/30 rounded-xl p-3 flex flex-col items-center justify-center shadow-sm">
                                     <div className="text-sm mb-1">📥</div>
@@ -908,7 +908,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                             <button
                                 className={`flex-1 py-3 text-center border-b-2 font-bold text-sm bg-transparent cursor-pointer transition-all ${
                                     activeTab === 'listings'
-                                        ? 'border-emerald-500 text-emerald-600 dark:text-emerald-400 font-extrabold'
+                                        ? 'border-emerald-500 text-bp-ink-success font-extrabold'
                                         : 'border-transparent text-text-muted hover:text-nature-900 dark:hover:text-nature-200'
                                 }`}
                                 onClick={() => setActiveTab('listings')}
@@ -918,7 +918,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                             <button
                                 className={`flex-1 py-3 text-center border-b-2 font-bold text-sm bg-transparent cursor-pointer transition-all ${
                                     activeTab === 'reviews'
-                                        ? 'border-emerald-500 text-emerald-600 dark:text-emerald-400 font-extrabold'
+                                        ? 'border-emerald-500 text-bp-ink-success font-extrabold'
                                         : 'border-transparent text-text-muted hover:text-nature-900 dark:hover:text-nature-200'
                                 }`}
                                 onClick={() => setActiveTab('reviews')}
@@ -931,7 +931,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                 <button
                                     className={`flex-1 py-3 text-center border-b-2 font-bold text-sm bg-transparent cursor-pointer transition-all ${
                                         activeTab === 'given'
-                                            ? 'border-emerald-500 text-emerald-600 dark:text-emerald-400 font-extrabold'
+                                            ? 'border-emerald-500 text-bp-ink-success font-extrabold'
                                             : 'border-transparent text-text-muted hover:text-nature-900 dark:hover:text-nature-200'
                                     }`}
                                     onClick={() => setActiveTab('given')}
@@ -1048,7 +1048,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                                 <div key={i} className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-4 shadow-sm">
                                                     <div className="flex justify-between items-start mb-2">
                                                         <div className="flex items-center gap-2">
-                                                            <div className="text-amber-500 text-xs">{renderStars(r.stars)}</div>
+                                                            <div className="text-bp-ink-warning dark:text-amber-500 text-xs">{renderStars(r.stars)}</div>
                                                             <div className={`text-[9px] font-bold uppercase px-1.5 py-0.5 rounded ${
                                                                 r.role === 'provider'
                                                                     ? 'bg-bp-chip-ok-tint text-bp-chip-ok-ink'
@@ -1095,7 +1095,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                                             {formatDate(new Date(r.createdAt || Date.now()), 'month-year')}
                                                         </div>
                                                     </div>
-                                                    <div className="text-amber-500 text-xs mb-2">{renderStars(r.stars)}</div>
+                                                    <div className="text-bp-ink-warning dark:text-amber-500 text-xs mb-2">{renderStars(r.stars)}</div>
                                                     {r.comment ? (
                                                         <div className="text-sm text-nature-600 dark:text-nature-300 italic bg-nature-50 dark:bg-nature-800/50 p-3 rounded-lg">
                                                             "{r.comment}"
@@ -1113,7 +1113,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                                                     setReviewStars(r.stars);
                                                                     setReviewComment(r.comment || '');
                                                                 }}
-                                                                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-nature-200 dark:border-nature-800 bg-nature-50 hover:bg-nature-100 dark:bg-nature-950 dark:hover:bg-nature-900 text-nature-600 dark:text-nature-400 font-bold text-xs cursor-pointer transition-colors"
+                                                                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-nature-200 dark:border-nature-800 bg-nature-50 hover:bg-nature-100 dark:bg-nature-950 dark:hover:bg-nature-900 text-text-muted font-bold text-xs cursor-pointer transition-colors"
                                                             >
                                                                 {t('✏️ Edit Review')}
                                                             </button>
@@ -1149,7 +1149,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                         aria-label={tn(star, 'Rate {n} star', 'Rate {n} stars')}
                                         className="text-4xl hover:scale-110 transition-transform bg-transparent border-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-lg"
                                     >
-                                        <span className={star <= reviewStars ? "text-amber-400" : "text-nature-200 dark:text-nature-500"}>★</span>
+                                        <span className={star <= reviewStars ? "text-bp-ink-warning" : "text-text-muted dark:text-nature-500"}>★</span>
                                     </button>
                                 ))}
                             </div>
@@ -1165,7 +1165,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                             <div className="flex gap-2">
                                 <button
                                     onClick={() => setEditingReview(null)}
-                                    className="flex-1 py-3 text-nature-600 dark:text-nature-300 text-sm font-bold bg-nature-100 hover:bg-nature-200 dark:bg-nature-800 dark:hover:bg-nature-700 dark:hover:text-nature-200 rounded-xl transition-colors border-none cursor-pointer"
+                                    className="flex-1 py-3 text-text-secondary dark:text-nature-300 text-sm font-bold bg-nature-100 hover:bg-nature-200 dark:bg-nature-800 dark:hover:bg-nature-700 dark:hover:text-nature-200 rounded-xl transition-colors border-none cursor-pointer"
                                 >
                                     {t('Cancel')}
                                 </button>

@@ -278,7 +278,7 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
                 {avatar && (
                     <button
                         onClick={() => setAvatar(null)}
-                        className="bg-transparent mt-3 border-none text-red-500 dark:text-red-300 hover:text-red-700 text-xs font-semibold cursor-pointer transition-colors px-2 py-1 rounded-md hover:bg-red-50 dark:hover:bg-red-950/30 dark:hover:text-red-300"
+                        className="bg-transparent mt-3 border-none text-bp-ink-danger hover:text-red-900 text-xs font-semibold cursor-pointer transition-colors px-2 py-1 rounded-md hover:bg-red-50 dark:hover:bg-red-950/30 dark:hover:text-red-300"
                     >
                         {t('Remove photo')}
                     </button>
@@ -357,7 +357,7 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
                                         </div>
                                     </div>
                                     {contactVisibility === opt.value && (
-                                        <div className="text-terra-500 dark:text-terra-400 text-lg font-bold">✓</div>
+                                        <div className="text-bp-ink-terra text-lg font-bold">✓</div>
                                     )}
                                 </button>
                             ))}
@@ -381,7 +381,7 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
                                     <div className="text-[15px] font-bold text-nature-950 dark:text-white break-words">
                                         {t(primary.name)}
                                     </div>
-                                    <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 break-words">
+                                    <div className="text-xs font-semibold text-bp-ink-success break-words">
                                         {t(primary.tagline)}
                                     </div>
                                 </div>
@@ -400,7 +400,7 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
                             <div className="space-y-1.5 pt-1">
                                 {primary.superpowers.map((_, idx) => (
                                     <div key={idx} className="flex items-start gap-2 text-xs text-nature-700 dark:text-nature-300">
-                                        <span className="text-emerald-600 dark:text-emerald-400 font-bold shrink-0">✓</span>
+                                        <span className="text-bp-ink-success font-bold shrink-0">✓</span>
                                         <span>{t(primary.superpowers[idx])}</span>
                                     </div>
                                 ))}

@@ -28,7 +28,7 @@ export function LearnHomeBody({ lines, community, onOpen, onSeeAll, onToCheck, o
             {toCheck && onToCheck && (
                 <HomeLine onClick={onToCheck} label={toCheck} testId="home-learn-check">
                     {/* Never colour alone: the amber is a ▲ too, as Needs you draws it. */}
-                    <span aria-hidden="true" className="shrink-0 text-amber-700 dark:text-amber-400 font-black">▲</span>
+                    <span aria-hidden="true" className="shrink-0 text-bp-ink-warning font-black">▲</span>
                     <span className="min-w-0 break-words font-bold">{toCheck}</span>
                 </HomeLine>
             )}

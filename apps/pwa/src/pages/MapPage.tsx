@@ -2882,13 +2882,13 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             <>
             <div className="flex gap-2 mb-2">
                 <button aria-pressed={postLat != null && !pinDropMode && pinSource === 'mine'} onClick={() => { useMyLocation(); setValidationErrors(prev => { const n = new Set(prev); n.delete('location'); return n; }); }} className={`flex-1 flex flex-col items-center justify-center gap-1 py-3 rounded-xl border transition-all text-sm font-bold shadow-sm ${
-                    validationErrors.has('location') ? 'border-red-400 bg-red-50 text-red-600 shadow-md ring-1 ring-red-400' 
+                    validationErrors.has('location') ? 'border-red-400 bg-red-50 text-bp-danger-fill shadow-md ring-1 ring-red-400' 
                     : (postLat != null && !pinDropMode && pinSource === 'mine') ? 'border-emerald-500 bg-emerald-50 text-emerald-700 shadow-md ring-1 ring-emerald-500' : 'border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-600 dark:text-nature-300 hover:bg-nature-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
                 }`}>
                     <span className="text-xl leading-none">📍</span> {t('My location')}
                 </button>
                 <button aria-pressed={pinDropMode || (postLat != null && pinSource === 'pin')} onClick={() => { openPinStep(); setValidationErrors(prev => { const n = new Set(prev); n.delete('location'); return n; }); }} className={`flex-1 flex flex-col items-center justify-center gap-1 py-3 rounded-xl border transition-all text-sm font-bold shadow-sm ${
-                    validationErrors.has('location') ? 'border-red-400 bg-red-50 text-red-600 shadow-md ring-1 ring-red-400' 
+                    validationErrors.has('location') ? 'border-red-400 bg-red-50 text-bp-danger-fill shadow-md ring-1 ring-red-400' 
                     : (pinDropMode || (postLat != null && pinSource === 'pin')) ? 'border-blue-500 bg-blue-50 text-blue-700 shadow-md ring-1 ring-blue-500' : 'border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-600 dark:text-nature-300 hover:bg-nature-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
                 }`}>
                     <span className="text-xl leading-none">📌</span> {t('Drop a pin')}
@@ -2900,7 +2900,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 </p>
             )}
             {postLat != null && postLng != null && (
-                <p className="m-0 mb-3 text-emerald-600 text-sm font-semibold text-center flex items-center justify-center gap-1">
+                <p className="m-0 mb-3 text-bp-ink-success dark:text-emerald-600 text-sm font-semibold text-center flex items-center justify-center gap-1">
                     {t('✓ Location set')}
                 </p>
             )}
@@ -2908,7 +2908,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 form has its own Approximate box below the address search. */}
             {openMembership && newPostType !== 'event' && postLat != null && postLng != null && (
                 <div data-testid="listing-pin-precision" className="mb-3 flex items-center gap-2 flex-wrap">
-                    <p className="m-0 flex-1 min-w-0 text-xs text-nature-600 dark:text-nature-300 break-words">
+                    <p className="m-0 flex-1 min-w-0 text-xs text-text-muted dark:text-nature-300 break-words">
                         {postApproximate ? t('Saved to about 100 m. Other members see about 1 km.') : t('Saved at the exact spot. Other members see about 1 km.')}
                     </p>
                     {postApproximate ? (
@@ -2984,13 +2984,13 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 {newPostPhotoHint && newPostPhotos.length === 0 && (
                     <p data-testid="composer-photo-hint" className="m-0 mt-2 text-sm text-nature-700 dark:text-nature-200 break-words">{newPostPhotoHint}</p>
                 )}
-                <p className={`text-xs font-semibold mt-2 uppercase tracking-wide ${required && validationErrors.has('photos') && newPostPhotos.length === 0 ? 'text-red-500' : 'text-text-muted'}`}>
+                <p className={`text-xs font-semibold mt-2 uppercase tracking-wide ${required && validationErrors.has('photos') && newPostPhotos.length === 0 ? 'text-bp-ink-danger dark:text-red-500' : 'text-text-muted'}`}>
                     {newPostPhotos.length === 0
                         ? (required ? t('0/5 photos (at least 1 required)') : t('0/5 photos (optional)'))
                         : t('{n}/5 photos', { n: newPostPhotos.length })}
                 </p>
                 {newPostPhotos.length > 0 && (
-                    <p className="m-0 mt-1 text-sm text-nature-600 dark:text-nature-300">{t('Tap a photo to choose what its card shows.')}</p>
+                    <p className="m-0 mt-1 text-sm text-text-muted dark:text-nature-300">{t('Tap a photo to choose what its card shows.')}</p>
                 )}
                 {newPostFocus.adjusting !== null && newPostPhotos.includes(newPostFocus.adjusting) && (
                     <PhotoFocusDialog
@@ -3003,7 +3003,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                     />
                 )}
                 {visitorNote && (
-                    <p data-testid="composer-visitor-note" className="m-0 mt-2 text-sm text-nature-600 dark:text-nature-300">{visitorNote}</p>
+                    <p data-testid="composer-visitor-note" className="m-0 mt-2 text-sm text-text-muted dark:text-nature-300">{visitorNote}</p>
                 )}
             </div>
         );
@@ -3208,7 +3208,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             data-testid="map-filter-clear"
             aria-label={t('Clear filters')}
             onClick={clearMapFilters}
-            className={`flex-shrink-0 min-h-[44px] min-w-[44px] px-2 rounded-full text-sm font-extrabold text-nature-600 dark:text-nature-300 cursor-pointer ${
+            className={`flex-shrink-0 min-h-[44px] min-w-[44px] px-2 rounded-full text-sm font-extrabold text-text-muted dark:text-nature-300 cursor-pointer ${
                 // On row two it stands outside the pill group, so it needs a ground of its own over the map.
                 narrow ? 'pointer-events-auto border border-nature-200 dark:border-nature-700 bg-white/95 dark:bg-nature-900/95 shadow-md' : ''
             }`}
@@ -3967,7 +3967,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                         onClick={approximatePin}
                                         disabled={postLat == null || postLng == null}
                                         aria-pressed={postApproximate}
-                                        className="min-h-[48px] px-3 py-1 rounded-md bg-terra-100 dark:bg-terra-900/40 hover:bg-terra-200 dark:hover:bg-terra-900/70 disabled:opacity-40 disabled:pointer-events-none text-sm font-semibold text-terra-700 dark:text-terra-300 border border-terra-300 dark:border-terra-700/60 transition-colors"
+                                        className="min-h-[48px] px-3 py-1 rounded-md bg-terra-100 dark:bg-terra-900/40 hover:bg-terra-200 dark:hover:bg-terra-900/70 disabled:opacity-40 disabled:pointer-events-none text-sm font-semibold text-terra-700 hover:text-terra-900 dark:text-terra-300 dark:hover:text-terra-300 border border-terra-300 dark:border-terra-700/60 transition-colors"
                                     >
                                         {t('Approximate (~100m)')}
                                     </button>
@@ -4114,7 +4114,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                             <button
                                                 type="button"
                                                 onClick={() => setPollOptions(pollOptions.filter((_, i) => i !== idx))}
-                                                className="text-text-muted hover:text-red-500 dark:hover:text-red-300 min-w-[44px] min-h-[44px] flex items-center justify-center text-lg leading-none rounded-lg"
+                                                className="text-text-muted hover:text-bp-ink-danger min-w-[44px] min-h-[44px] flex items-center justify-center text-lg leading-none rounded-lg"
                                                 title={t('Remove option')}
                                                 aria-label={t('Remove option {n}', { n: idx + 1 })}
                                             >
@@ -4134,13 +4134,13 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                 </button>
                             )}
                             {validationErrors.has('options_empty') && (
-                                <p className="text-red-500 dark:text-red-300 text-xs mt-1">{t('Please fill or remove blank options.')}</p>
+                                <p className="text-bp-ink-danger text-xs mt-1">{t('Please fill or remove blank options.')}</p>
                             )}
                             {validationErrors.has('options_duplicate') && (
-                                <p className="text-red-500 dark:text-red-300 text-xs mt-1">{t('Options must be distinct.')}</p>
+                                <p className="text-bp-ink-danger text-xs mt-1">{t('Options must be distinct.')}</p>
                             )}
                             {validationErrors.has('options') && (
-                                <p className="text-red-500 dark:text-red-300 text-xs mt-1">{t('Please provide at least 2 non-empty options.')}</p>
+                                <p className="text-bp-ink-danger text-xs mt-1">{t('Please provide at least 2 non-empty options.')}</p>
                             )}
                         </div>
 
@@ -4390,8 +4390,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                 // The fee as the node takes it (core feeOf, whole hundredths, truncated once).
                                 if (!isNaN(parsed) && parsed > 0) return newPostType === 'offer' ? youGetLine(parsed) : helperGetsLine(parsed);
                                 return marketFeeLine();
-                            })()}{' '}<span className="text-amber-600 dark:text-amber-500 font-bold underline decoration-dotted underline-offset-2 ml-1">{t('Learn more ⓘ')}</span>
-                            <span className="text-emerald-600 dark:text-emerald-400 font-bold ml-1">{t('(100% community owned)')}</span>
+                            })()}{' '}<span className="text-bp-ink-warning dark:text-amber-500 font-bold underline decoration-dotted underline-offset-2 ml-1">{t('Learn more ⓘ')}</span>
+                            <span className="text-bp-ink-success font-bold ml-1">{t('(100% community owned)')}</span>
                         </p>}
                         </PostFieldBox>
 

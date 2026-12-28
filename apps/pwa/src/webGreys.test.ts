@@ -27,12 +27,12 @@ const FIXED_GROUND: [string, string, string][] = [
 
 /** Marks in `dark:text-nature-500`, which need 3:1 and not 4.5: [file, a piece of its line]. */
 const DARK_500_MARKS: [string, string][] = [
-    ['pages/PublicProfilePage.tsx', '"text-nature-200 dark:text-nature-500"}>★'],
-    ['pages/MarketplacePage.tsx', '"text-nature-200 dark:text-nature-500"}>★'],
+    ['pages/PublicProfilePage.tsx', '"text-text-muted dark:text-nature-500"}>★'],
+    ['pages/MarketplacePage.tsx', '"text-text-muted dark:text-nature-500"}>★'],
 ];
 
-/** Raw Tailwind shade classes in screens, counted 28 Dec 2026. It may only fall: lower it when a change removes some. */
-const RAW_SHADE_CEILING = 2609;
+/** Raw Tailwind shade classes in screens, counted 29 Dec 2026. It may only fall: lower it when a change removes some. */
+const RAW_SHADE_CEILING = 2340;
 
 /** A class in one of the pale steps: its variants, and its step. */
 const GREY = /(?<![\w-])((?:[\w\-[\]=&]+:)*)text-nature-(300|400|500)(?![\d])/g;
@@ -40,6 +40,8 @@ const GREY = /(?<![\w-])((?:[\w\-[\]=&]+:)*)text-nature-(300|400|500)(?![\d])/g;
 const STATUS_HEX = /#(?:ef4444|dc2626|b91c1c|991b1b|f87171|fca5a5|ff6b6b|f59e0b|d97706|b45309|fbbf24|eab308|f97316|10b981|059669|047857|22c55e|16a34a|15803d|34d399)(?![0-9a-f])/i;
 /** `/NN` on a class whose colour is a variable compiles to nothing. */
 const STRENGTH_ON_A_ROLE = /(?<![\w-])(?:text|bg|border|ring|fill|stroke|from|via|to|decoration|outline|accent|caret|divide|placeholder|shadow)-(?:bp-[a-z-]+|text-(?:primary|secondary|muted)|bg-(?:primary|secondary|card|input|hover)|border-(?:primary|secondary|input))\/(?:\d|\[)/;
+/** A hover ink that leaves a muted word as it was. */
+const FLAT_HOVER = /(?<![\w:-])hover:text-nature-(?:600|700)(?!\d)/;
 const RAW_SHADE = /(?<![\w-])(?:text|bg|border(?:-[trblxyse])?|ring(?:-offset)?|from|via|to|fill|stroke|decoration|outline|accent|caret|divide|placeholder|shadow)-(?:emerald|red|amber|zinc|violet|blue|slate|gray|stone|neutral|green|yellow|orange|purple|indigo|sky|cyan|teal|rose|pink|fuchsia|lime)-(?:50|[1-9]00|950)(?!\d)/g;
 
 const files = (dir: string): string[] => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -85,6 +87,13 @@ describe("the web's screens name a colour role for quiet words and states", () =
         expect(at("style={{ color: '#ef4444' }}")).toBe(1);
         expect(at('className="text-text-muted dark:text-nature-300 dark:hover:text-nature-400 text-nature-600"')).toBe(0);
         expect(at("style={{ color: 'var(--bp-ink-danger)' }}")).toBe(0);
+    });
+
+    it('a quiet word darkens under the pointer: not nature-600 or -700, which are no darker than the muted ink', () => {
+        expect('text-text-muted hover:text-nature-700').toMatch(FLAT_HOVER);
+        expect('text-text-muted hover:text-nature-900 dark:hover:text-nature-700').not.toMatch(FLAT_HOVER);
+        expect(SOURCES.flatMap((s) => s.text.split('\n')
+            .flatMap((line, i) => (line.includes('text-text-muted') && FLAT_HOVER.test(line) ? [`${s.rel}:${i + 1}`] : [])))).toEqual([]);
     });
 
     it('no /NN strength on a bp- or text role class: it compiles to nothing', () => {

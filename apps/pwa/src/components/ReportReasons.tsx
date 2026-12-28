@@ -29,7 +29,7 @@ export function ReportReasons({ picked, onPick }: { picked: string; onPick: (rea
                     );
                 })}
             </div>
-            <p className="mt-2 text-xs text-nature-600 dark:text-nature-300">
+            <p className="mt-2 text-xs text-text-muted dark:text-nature-300">
                 <Sentence text={t('{reason}: {hint}', { hint: t(REPORT_WORDS.childSafetyHint) })} parts={{ reason: <span className="font-bold">{t(REPORT_WORDS.childSafety)}</span> }} />
             </p>
         </>

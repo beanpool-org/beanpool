@@ -49,7 +49,7 @@ export function RepeatableField({
                 </span>
             </label>
             {lockNote && (
-                <p className="m-0 ml-8 text-xs text-nature-600 dark:text-nature-400 leading-snug break-words">
+                <p className="m-0 ml-8 text-xs text-text-muted leading-snug break-words">
                     {lockNote}
                 </p>
             )}
@@ -83,7 +83,7 @@ export function CashAlsoNeededField({
                     type="checkbox"
                     checked={checked}
                     onChange={e => onChange(e.target.checked)}
-                    className="mt-0.5 w-5 h-5 shrink-0 rounded border-nature-300 text-amber-600 focus:ring-amber-500 shadow-sm accent-amber-600 cursor-pointer transition-all"
+                    className="mt-0.5 w-5 h-5 shrink-0 rounded border-nature-300 focus:ring-amber-500 shadow-sm accent-amber-600 cursor-pointer transition-all"
                 />
                 <span className="min-w-0 break-words leading-snug">
                     {type === 'need'
@@ -185,7 +185,7 @@ export function ListingReachField({
             )}
             <p className={`text-[13px] leading-snug mt-1.5 break-words ${
                 reach === 'peers' && reachPeers.length === 0
-                    ? 'text-amber-600 dark:text-amber-400 font-medium'
+                    ? 'text-bp-ink-warning font-medium'
                     : 'text-text-muted'
             }`}>
                 {reach === 'local'

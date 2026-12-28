@@ -24,7 +24,7 @@ export interface PerItemTakeUpProps {
 
 const STEP = 'w-12 h-12 shrink-0 rounded-lg border border-nature-300 dark:border-nature-600 bg-white dark:bg-nature-900 text-nature-900 dark:text-white text-xl font-extrabold disabled:opacity-40 disabled:cursor-not-allowed';
 const CHOICE = 'flex items-start gap-3 py-2 min-h-[48px] w-full text-left cursor-pointer';
-const NOTE = 'block text-[13px] leading-snug text-nature-600 dark:text-nature-300 mt-0.5';
+const NOTE = 'block text-[13px] leading-snug text-text-muted dark:text-nature-300 mt-0.5';
 
 /**
  * A choice's ring, drawn (the browser's own radio is a solid white disc in dark, which reads as ticked): a grey ring, or the
@@ -73,7 +73,7 @@ export function PerItemTakeUp({ listing, box, state, onState, nodeRefusal = null
                 </label>
             )}
             {box.total && <p data-testid="each-total" className="m-0 mt-2 text-base font-extrabold text-nature-900 dark:text-white break-words">{box.total}</p>}
-            {box.trust && <p data-testid="each-trust" className="m-0 mt-1 text-[13px] leading-snug text-nature-600 dark:text-nature-300 break-words">{box.trust}</p>}
+            {box.trust && <p data-testid="each-trust" className="m-0 mt-1 text-[13px] leading-snug text-text-muted dark:text-nature-300 break-words">{box.trust}</p>}
             {refusal && <p data-testid="each-refusal" role="alert" className="m-0 mt-2 text-[13px] leading-snug text-bp-ink-danger font-semibold break-words">{refusal}</p>}
         </div>
     );

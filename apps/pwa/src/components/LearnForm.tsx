@@ -26,9 +26,9 @@ const NO_LIBRARY = () => {};
 
 export type LearnFormUse = 'suggest' | 'publish' | 'approve' | 'fix' | 'edit';
 
-const LABEL = 'block mb-1 text-xs font-bold uppercase tracking-wider text-nature-600 dark:text-nature-300';
+const LABEL = 'block mb-1 text-xs font-bold uppercase tracking-wider text-text-muted dark:text-nature-300';
 const FIELD = 'w-full min-h-[44px] py-2 px-3 rounded-xl border border-nature-200 dark:border-nature-600 bg-white dark:bg-nature-900 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-bp-ink-learn';
-const MUTED = 'text-nature-600 dark:text-nature-300';
+const MUTED = 'text-text-muted dark:text-nature-300';
 /** A link's box shows how an address starts: the same in every language. */
 const URL_HINT = 'https://';
 const SMALL = 'self-start min-h-[44px] px-3 rounded-lg text-sm font-bold border border-nature-300 dark:border-nature-600 bg-white dark:bg-nature-900 text-nature-900 dark:text-white cursor-pointer';

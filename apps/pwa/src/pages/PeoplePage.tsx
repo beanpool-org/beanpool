@@ -419,7 +419,7 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
         );
     };
     const listBox = 'bg-white dark:bg-nature-900 rounded-2xl border border-nature-200 dark:border-nature-800 shadow-sm divide-y divide-nature-100 dark:divide-nature-800 overflow-hidden';
-    const lineText = 'm-0 px-1 text-sm text-nature-600 dark:text-nature-300';
+    const lineText = 'm-0 px-1 text-sm text-text-muted dark:text-nature-300';
     const linkButton = 'min-h-[44px] px-2 font-bold underline text-nature-800 dark:text-nature-100 bg-transparent border-none cursor-pointer';
 
     // Filtered community members (excluding blocked users)
@@ -486,7 +486,7 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                         className={`grow basis-[min-content] max-w-full break-words break-keep leading-tight min-h-[48px] py-2 px-1 border-none rounded-lg text-xs font-bold cursor-pointer transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
                             view === v 
                                 ? 'bg-bp-commit-fill text-bp-commit-on border border-transparent shadow-sm scale-95' 
-                                : 'bg-transparent text-text-muted hover:text-nature-700 dark:hover:text-oat-50 hover:bg-oat-200 dark:hover:bg-nature-800'
+                                : 'bg-transparent text-text-muted hover:text-nature-900 dark:hover:text-oat-50 hover:bg-oat-200 dark:hover:bg-nature-800'
                         }`}
                     >
                         {v === 'invites' && knockCount > 0 ? tn(knockCount, '🎟️ Invites ({n})', '🎟️ Invites ({n})') : t(PANE_WORDS[v])}
@@ -590,7 +590,7 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                                             onClick={() => handleRemoveFriend(f.publicKey, f.callsign)}
                                             aria-label={t('Remove {name} from friends', { name: f.callsign })}
                                             title={t('Remove {name} from friends', { name: f.callsign })}
-                                            className={`min-h-[44px] min-w-[44px] whitespace-nowrap bg-transparent border-none text-red-500 dark:text-red-300 text-xs font-semibold cursor-pointer px-2.5 py-1 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${markClass(marks, "before:content-['✕']")}`}
+                                            className={`min-h-[44px] min-w-[44px] whitespace-nowrap bg-transparent border-none text-bp-ink-danger text-xs font-semibold cursor-pointer px-2.5 py-1 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 ${markClass(marks, "before:content-['✕']")}`}
                                         >
                                             <span className={marks ? 'sr-only' : ''}>{t('Remove')}</span>
                                         </button>
@@ -626,7 +626,7 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                             onChange={e => setSearchQuery(e.target.value)}
                             className="w-full min-h-[44px] p-3 rounded-xl border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-900 text-nature-900 dark:text-white text-[14px] font-medium focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none shadow-sm placeholder:text-text-muted"
                         />
-                        <div className="text-xs text-nature-600 dark:text-nature-300 mt-1.5 font-medium" aria-live="polite" data-testid="people-search-status">
+                        <div className="text-xs text-text-muted dark:text-nature-300 mt-1.5 font-medium" aria-live="polite" data-testid="people-search-status">
                             {searchQuery.trim() && searchQuery.trim().length < MEMBERS_SEARCH_MIN_CHARS
                                 ? tn(MEMBERS_SEARCH_MIN_CHARS, 'Type at least {n} letter of a name.', 'Type at least {n} letters of a name.')
                                 : searchState === 'searching' ? t('Searching…')
@@ -686,7 +686,7 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
             {view === 'community' && onDemand !== true && (
                 <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
                     <p className="text-[13px] font-medium text-text-muted mb-4 bg-oat-50 dark:bg-nature-900 p-3 rounded-xl border border-nature-200 dark:border-nature-800 shadow-sm">
-                        <Sentence text={t('All members on this node. Tap {add} to add someone as a friend.')} parts={{ add: <strong className="text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-900/40 px-1.5 py-0.5 rounded shadow-sm border border-emerald-100 dark:border-emerald-800">{t('+ Add')}</strong> }} />
+                        <Sentence text={t('All members on this node. Tap {add} to add someone as a friend.')} parts={{ add: <strong className="text-bp-ink-success font-bold bg-emerald-50 dark:bg-emerald-900/40 px-1.5 py-0.5 rounded shadow-sm border border-emerald-100 dark:border-emerald-800">{t('+ Add')}</strong> }} />
                     </p>
 
                     {/* Show credit: only for someone who can give credit, the node's word; off at every visit (components/CreditPeoplePanel). */}

@@ -1060,6 +1060,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
 
         sendingRef.current = true;
         const wasEditing = editingMessage;
+        const saved = wasEditing ? messageMenu.holdForSave() : null;
         try {
             if (wasEditing) {
                 await withTimeout(editMessage(id as string, wasEditing.id, currentDraft, at), 15_000, t('Editing is taking too long — please try again.'));
@@ -1097,6 +1098,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
             if (wasEditing) setEditingMessage(null); // drop back to normal compose on failure (e.g. window expired)
         } finally {
             sendingRef.current = false;
+            saved?.();
         }
     };
 

@@ -85,7 +85,8 @@ import { useReaderFeatures } from '../../utils/use-reader-features';
 import { NodeAdminEntry } from '../../components/NodeAdminEntry';
 import { UseOnComputerRow } from '../../components/UseOnComputerRow';
 import { CommunityShapeSheet } from '../../components/CommunityShapeSheet';
-import { SettingsIndexRow, SettingsWho } from '../../components/settings/SettingsIndex';
+import { SettingsIndexRow } from '../../components/settings/SettingsIndexRow';
+import { SettingsWho } from '../../components/settings/SettingsWho';
 import { SignOutSheet, type NamesNote } from '../../components/settings/SignOutSheet';
 import { DeleteAccountPage } from '../../components/settings/DeleteAccountPage';
 import { WayBackScreen } from '../../components/settings/WayBackScreen';
@@ -125,7 +126,7 @@ export default function SettingsScreen() {
 
     const styles = useStyles(({ theme, colors, patternEnabled }) => StyleSheet.create({
         container: { flex: 1, backgroundColor: patternEnabled ? colors.surface.page : (theme === 'dark' ? colors.surface.app : palette.grayAlt100) },
-        content: { padding: 16, paddingTop: 12, paddingBottom: 48 },
+        content: { padding: 16, paddingTop: 8, paddingBottom: 48 },
 
         // ─── The key, at the foot of System ───
         pubkeyRow: {

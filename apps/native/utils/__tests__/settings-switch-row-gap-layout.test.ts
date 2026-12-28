@@ -93,7 +93,9 @@ vi.mock('react-native-safe-area-context', () => ({
 }));
 vi.mock('react-native-keyboard-controller', () => {
     const pass = ({ children }: { children?: unknown }) => createElement('div', null, children as any);
-    return { KeyboardAvoidingView: pass, KeyboardAwareScrollView: pass, KeyboardController: { dismiss: async () => {} }, useKeyboardState: () => false };
+    const scroll = ({ children, contentContainerStyle }: { children?: unknown; contentContainerStyle?: unknown }) =>
+        createElement('div', { 'data-style': JSON.stringify(Object.assign({}, ...[contentContainerStyle].flat(4).filter(Boolean))) }, children as any);
+    return { KeyboardAvoidingView: pass, KeyboardAwareScrollView: scroll, KeyboardController: { dismiss: async () => {} }, useKeyboardState: () => false };
 });
 vi.mock('expo-crypto', async () => {
     const { randomBytes } = await import('node:crypto');
@@ -170,9 +172,10 @@ vi.mock('../node-post', async (importOriginal) => {
     };
 });
 vi.mock('../membership-probe', () => ({ fetchMembership: async () => ({ ok: true, json: async () => ({ isMember: true }) }) }));
+const node = vi.hoisted(() => ({ role: null as string | null }));
 vi.mock('../node-admin', () => {
-    // A plain member: no role, so Requests to join has a switch (knockSwitchShown).
-    const askNodeRole = async () => ({ role: null, communityName: 'Mullum Commons' });
+    // A plain member unless a test says so: no role, so Requests to join has a switch (knockSwitchShown).
+    const askNodeRole = async () => ({ role: node.role, communityName: 'Mullum Commons' });
     return {
         askNodeRole,
         fetchMyNodeRole: async () => (await askNodeRole()),
@@ -220,6 +223,7 @@ vi.mock('../use-global-entry', () => ({ useGlobalEntry: () => 'join' }));
 vi.mock('../use-global-guest-visit', () => ({ useGlobalGuestVisit: () => ({ visit: async () => ({ kind: 'guest' }), visiting: false }) }));
 
 import { type UiLang } from '@beanpool/core';
+import { SETTINGS_SECTIONS, type SettingsSection } from '../in-screen-back';
 import { LanguageProvider } from '../../components/LanguageProvider';
 import { Spacing } from '../../constants/responsive';
 import SettingsScreen from '../../app/(tabs)/settings';
@@ -237,6 +241,7 @@ beforeEach(() => {
     host = document.createElement('div');
     document.body.appendChild(host);
     root = createRoot(host);
+    node.role = null;
     store.map.clear();
     store.map.set('beanpool_anchor_url', NODE);
     store.map.set('beanpool_node_profiles', JSON.stringify({
@@ -271,7 +276,7 @@ const switches = () => Array.from(host.querySelectorAll('button')).filter((b) =>
 /** The text column of a switch's row: what is drawn just before it. */
 const columnOf = (toggle: Element) => toggle.previousElementSibling!;
 /** From the index, or from a section by its Back. */
-const openSection = async (section: 'app' | 'legal') => {
+const openSection = async (section: SettingsSection) => {
     for (const id of ['settings-back', `settings-index-${section}`]) {
         await act(async () => { host.querySelector<HTMLElement>(`[data-testid="${id}"]`)?.click(); });
         await settle(4);
@@ -351,5 +356,55 @@ describe('the control: the old column style (flex: 1 and nothing else) leaves no
         const rows = measure(320, 1.3);
         expect(rows.length).toBe(NOTIFICATION_SWITCHES);
         for (const r of rows) expect(r.gap, r.name).toBe(0);
+    });
+});
+
+/**
+ * The frame (DESIGN-market-small-screens-2612-fable.md §6, SM10) on the oldest phone, 320 x 569 dp at 1.3x: between the app's header and
+ * its tab bar Settings has 361 dp (the walk of 23 Dec: 144 to 505). Heights of words are estimates (yoga-dom-layout.ts), a line a
+ * font size and a quarter, which is a little over what Android draws.
+ */
+describe('Settings at the floor: the header row and the index first, each section from its own heading', () => {
+    const FIRST_SCREEN = 361;
+    const HEADING_AT_MOST = 120;
+    const byId = (id: string) => host.querySelector(`[data-testid="${id}"]`)!;
+    const placed = () => {
+        const layout = layOut(floor(), { width: 320, height: 20000 }, { fontScale: 1.3, words: true });
+        const top = (el: Element): number => { let y = 0; for (let e = el; e !== floor(); e = e.parentElement!) y += layout.box(e).top; return y; };
+        return { top, bottom: (el: Element) => top(el) + layout.box(el).height, height: layout.height };
+    };
+    /** Every row of the index, a role holder's first, in the order drawn. */
+    const rows = () => Array.from(host.querySelectorAll('[data-testid="settings-index-admin"], [data-testid="settings-index"] > button'));
+
+    it.each([['member', null, 'en'], ['member', null, 'de'], ['member', null, 'ru'], ['owner', 'owner', 'en'], ['owner', 'owner', 'de'], ['owner', 'owner', 'ru']] as const)('a %s, %s, %s: the header row and four whole rows on the first screen, no name cut', async (_who, role, lang) => {
+        node.role = role;
+        await renderIn(lang, 320);
+        const at = placed();
+        const who_ = byId('settings-identity');
+        expect(at.top(who_)).toBeLessThanOrEqual(16);
+        expect(at.height(who_), 'one row').toBeLessThanOrEqual(90);
+        const ends = rows().map((r) => Math.round(at.bottom(r)));
+        expect(ends.length).toBe(9);
+        expect(ends.filter((y) => y <= FIRST_SCREEN).length, `rows end at ${ends.join(', ')}`).toBeGreaterThanOrEqual(4);
+        for (const r of rows()) {
+            expect(at.height(r), r.textContent ?? '').toBeGreaterThanOrEqual(48);
+            const [name, inside] = Array.from(r.children[1].querySelectorAll('span'));
+            expect(name.getAttribute('data-lines'), 'the name wraps, never cut').toBeNull();
+            expect(inside.getAttribute('data-lines'), 'the line under it is one').toBe('1');
+        }
+    });
+
+    it.each(['en', 'de', 'ru', 'xx'] as const)("%s: each section starts with Back, then its own heading, in the first 120 dp", async (lang) => {
+        node.role = 'owner';
+        await renderIn(lang, 320);
+        for (const section of SETTINGS_SECTIONS) {
+            await openSection(section);
+            const heading = host.querySelector('[role="heading"]')!;
+            expect(heading, section).not.toBeNull();
+            const at = placed();
+            expect(at.top(heading), section).toBeLessThanOrEqual(HEADING_AT_MOST);
+            expect(at.top(byId('settings-back')), section).toBeLessThan(at.top(heading));
+            expect(byId('settings-identity'), 'the header row is the index\'s').toBeNull();
+        }
     });
 });

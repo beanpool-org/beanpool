@@ -41,7 +41,7 @@ import {
     appLockOnForRoleWords, computerSigninLabelWords, coreSettingsLabelWords, coreSettingsSubtitleWords, howThisCommunityWorksLabelWords, howThisCommunityWorksSubtitleWords, manageLabelWords, manageSubtitleWords, settingsLineWords, signOutEverywhereWarningWords,
 } from './settings/settings-lines';
 import { CommunityShapeSheet } from './CommunityShapeSheet';
-import { SettingsIndexRow } from './settings/SettingsIndex';
+import { SettingsIndexRow } from './settings/SettingsIndexRow';
 
 /** The Settings screen's own menu styles, so the entry looks like every other row. */
 interface MenuStyles {

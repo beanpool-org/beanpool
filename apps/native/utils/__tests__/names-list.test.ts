@@ -2921,7 +2921,7 @@ describe('§8 23. Sign Out saves the copy first; what it says when the node didn
         expect(sheet).toMatch(/settingsLineWords\(NAMES_COPY\.signOutAnyway\), look: 'danger' \}[^\n]*onPress=\{\(\) => signOut\(true\)\}/);
         expect(sheet).toMatch(/settingsLineWords\(NAMES_COPY\.tryAgain\)[^\n]*onPress=\{\(\) => signOut\(false\)\}/);
         expect(sheet).toMatch(/note\.pdf && <SheetButton button=\{\{[^\n]*settingsLineWords\(NAMES_COPY\.savePdf\)/);
-        expect(src).toContain("onSavePdf={() => router.push('/names-list')}");
+        expect(src).toContain("onSavePdf={() => { comeBackHere(); router.push('/names-list'); }}");
     });
 });
 

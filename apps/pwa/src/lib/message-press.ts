@@ -19,6 +19,13 @@ const OWN_TAP = 'a, button, input, audio, [role="button"], [role="slider"], [dat
 
 export interface PressPoint { x: number; y: number }
 
+/** Where a button was pressed. Enter or Space on it is a click too, but of no place (`detail` 0): the button's own corner. */
+export function clickPoint(e: MouseEvent): PressPoint {
+    if (e.detail > 0) return { x: e.clientX, y: e.clientY };
+    const { left, bottom } = e.currentTarget.getBoundingClientRect();
+    return { x: left, y: bottom + 4 };
+}
+
 /**
  * The finger that held is still down as the menu opens over it. Some browsers make a click of its lift, or a long press of
  * their own after ours: neither may land on the menu it has just opened.

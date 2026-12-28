@@ -11,11 +11,11 @@
  *
  * Closed, the keys are on the arrow again and the thread stays where it was (dialog-focus.ts).
  */
-import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { OUTSIDE_REACTIONS, hasAnyAction, t, type MessageActions } from '@beanpool/core';
 import { useOverChat } from '../lib/chat-back';
 import { copyChatText } from '../lib/copy-chat-text';
-import { useMessagePress, type PressPoint } from '../lib/message-press';
+import { clickPoint, useMessagePress, type PressPoint } from '../lib/message-press';
 import { ChatMenuBox, type ChatMenuItem } from './ChatMenu';
 
 /** How long "Copied" shows on its row before the menu goes: the phone's. */
@@ -42,8 +42,8 @@ export interface MessageMenu {
 
 export function ChatMessage({ menu, after, className = '', style, testId, children }: {
     menu: MessageMenu;
-    /** Under the bubble, and what opens the menu from there: the reactions' badge. */
-    after?: (open: () => void) => ReactNode;
+    /** Under the bubble, and the click that opens the menu from there: the reactions' badge. The menu opens by it. */
+    after?: (open: (e: MouseEvent) => void) => ReactNode;
     className?: string;
     style?: CSSProperties;
     testId?: string;
@@ -87,7 +87,7 @@ export function ChatMessage({ menu, after, className = '', style, testId, childr
                     </button>
                 )}
             </div>
-            {after?.(() => openAt(null))}
+            {after?.((e) => openAt(clickPoint(e)))}
             {shown && <OpenMenu menu={menu} anchor={arrow} at={open.at} onClose={close} />}
         </>
     );

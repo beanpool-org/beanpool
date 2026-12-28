@@ -134,11 +134,14 @@ export function ChatMenuBox({ anchor, rows, onClose, message }: { anchor: RefObj
             let top = r.bottom + 4;
             let right = wide - r.right;
             if (byMessage) {
-                // By a message, which can be anywhere in the window: under the press, or above it where there is no room under.
+                // By a message, which can be anywhere: under the press, or above it where there is no room under. Its arrow can be
+                // scrolled out of the window, off either end; the menu never is: 16 px or more from the top and from the bottom.
                 const tall = Math.min(el.scrollHeight + 2, high - 32);
+                const lowest = high - tall - 16;
                 const above = (pressedAt?.y ?? r.top) - tall - 4;
                 top = pressedAt?.y ?? top;
-                if (top + tall + 16 > high) top = above >= 16 ? above : Math.max(16, high - tall - 16);
+                if (top > lowest && above >= 16) top = above;
+                top = Math.max(16, Math.min(top, lowest));
                 if (pressedAt) right = wide - pressedAt.x - el.offsetWidth;
                 right = Math.min(right, wide - el.offsetWidth - 8);
             }

@@ -187,6 +187,83 @@ describe('a mouse', () => {
     });
 });
 
+describe('where the menu is on a wide screen', () => {
+    const HIGH = 800, WIDE = 1280, MARGIN = 16;
+    const rect = (left: number, top: number, w: number, h: number) => ({ left, top, right: left + w, bottom: top + h, width: w, height: h, x: left, y: top, toJSON: () => ({}) }) as DOMRect;
+    /** A window of 1280 × 800, a menu `tall`, the message's arrow at `arrow` and its reactions' badge at `badge` (px from the window's top). */
+    const layout = (tall: number, arrow: number, badge = 600) => {
+        const html = document.documentElement;
+        vi.spyOn(html, 'clientWidth', 'get').mockReturnValue(WIDE);
+        vi.spyOn(html, 'clientHeight', 'get').mockReturnValue(HIGH);
+        vi.spyOn(Element.prototype, 'scrollHeight', 'get').mockReturnValue(tall - 2);
+        vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(336);
+        vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+            if (this.hasAttribute('data-message-arrow')) return rect(500, arrow, 28, 28);
+            return this.dataset.testid === 'badge' ? rect(300, badge, 40, 24) : rect(0, 0, 0, 0);
+        });
+    };
+    const place = () => {
+        const style = open()!.style;
+        return { top: parseFloat(style.getPropertyValue('--chat-menu-top')), right: parseFloat(style.getPropertyValue('--chat-menu-right')) };
+    };
+    afterEach(() => { vi.restoreAllMocks(); });
+
+    // Every way in × a message anywhere, in the window or scrolled out of it either way × a menu short, tall and taller than the window.
+    const presses: Array<[string, (y: number) => void]> = [
+        ['its arrow, or Enter on it', () => fireEvent.click(messageArrow(words())!)],
+        ['a right-click', (y) => fireEvent.contextMenu(words(), { clientX: 40, clientY: y })],
+        ['its badge, by mouse', (y) => fireEvent.click(screen.getByTestId('badge'), { detail: 1, clientX: 310, clientY: y })],
+        ['its badge, by Enter', () => fireEvent.click(screen.getByTestId('badge'), { detail: 0 })],
+    ];
+    for (const [how, press] of presses) {
+        it(`${how}: all of it in the window, wherever the message is`, () => {
+            const out: string[] = [];
+            for (const tall of [256, 332, 700, 1500]) {
+                for (const y of [-5000, -799, -60, -29, 0, 15, 16, 300, 500, 760, 799, 830, 2400]) {
+                    layout(tall, y, y);
+                    const view = render(<Chat />);
+                    press(Math.min(HIGH, Math.max(0, y)));
+                    const { top } = place();
+                    const bottom = top + Math.min(tall, HIGH - 2 * MARGIN);
+                    if (!(top >= MARGIN && bottom <= HIGH - MARGIN)) out.push(`${tall} px menu, message at ${y}: ${top} to ${bottom}`);
+                    view.unmount();
+                    vi.restoreAllMocks();
+                }
+            }
+            expect(out).toEqual([]);
+        });
+    }
+
+    it('the badge of a message whose top is scrolled away: the menu opens where the badge was pressed, or by the badge from the keyboard', () => {
+        layout(256, -799, 430);
+        render(<Chat />);
+        const badge = screen.getByTestId('badge');
+        fireEvent.click(badge, { detail: 1, clientX: 310, clientY: 440 });
+        expect(place()).toEqual({ top: 440, right: WIDE - 310 - 336 });
+        fireEvent.keyDown(window, { key: 'Escape' });
+        fireEvent.click(badge, { detail: 0 });
+        expect(place()).toEqual({ top: 458, right: WIDE - 300 - 336 });
+    });
+
+    it('in view, it is where it was: under the arrow, under the press, or above either where there is no room under', () => {
+        for (const [arrow, want] of [[100, 132], [700, 700 - 256 - 4]]) {
+            layout(256, arrow);
+            const view = render(<Chat />);
+            openMessageMenu(words());
+            expect(place().top, `arrow at ${arrow}`).toBe(want);
+            view.unmount();
+            vi.restoreAllMocks();
+        }
+        layout(256, 100);
+        render(<Chat />);
+        for (const [y, want] of [[300, 300], [700, 700 - 256 - 4]]) {
+            fireEvent.contextMenu(words(), { clientX: 40, clientY: y });
+            expect(place().top, `pressed at ${y}`).toBe(want);
+            fireEvent.keyDown(window, { key: 'Escape' });
+        }
+    });
+});
+
 describe('the keys', () => {
     it('go to the first row, and back to the message without scrolling to it, however the menu closes', () => {
         render(<Chat />);

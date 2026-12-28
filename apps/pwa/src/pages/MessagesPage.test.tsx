@@ -1,6 +1,7 @@
 import { render, screen, act, waitFor, fireEvent, createEvent, cleanup, within } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach, onTestFinished, type Mock } from 'vitest';
 import React from 'react';
+import { flushSync } from 'react-dom';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { setLanguage } from '@beanpool/core';
@@ -1313,6 +1314,70 @@ describe('MessagesPage: paste or drop a picture into a chat', () => {
 
         await waitFor(() => expect(screen.queryByTestId('chat-image-preview')).not.toBeInTheDocument());
         expect(sendMessageApi).not.toHaveBeenCalled();
+    });
+
+    /**
+     * With a photo waiting, a key belongs to what is open in front of it. Two listeners on the window hear it, the page's and
+     * the open menu's, in the order they were added: the page adds its own again each time it draws. So each case runs both
+     * ways: the menu opened last, and the page drawn last. A real browser lets React draw between two listeners, so by the
+     * second one the menu may be gone from the page: `draws` does that here, where a test's event would hold it back.
+     */
+    describe('what is open in front of a waiting photo has the keys', () => {
+        const LINE = 'the back fence';
+        const row = (testId: string) => fireEvent.click(screen.getByTestId(testId));
+        const inFront: Array<[string, { open: () => void; shown: () => Element | null }]> = [
+            ['a message\'s menu', { open: () => { openMessageMenu(screen.getByText(LINE)); }, shown: () => screen.queryByTestId('message-menu') }],
+            ['the chat\'s own menu', { open: () => row('dm-chat-menu-toggle'), shown: () => screen.queryByTestId('chat-menu') }],
+            ['how long to mute for, in that menu', { open: () => { row('dm-chat-menu-toggle'); row('chat-menu-mute'); }, shown: () => screen.queryByTestId('chat-menu') }],
+            ['Delete for everyone?', { open: () => { openMessageMenu(screen.getByText(LINE)); row('message-menu-delete'); }, shown: () => screen.queryByRole('heading', { name: 'Delete for everyone?' }) }],
+        ];
+        /** Closes on Escape and marks the key as nobody's, as a group's page does (GroupDetailModal.tsx). */
+        function Sheet() {
+            const [open, setOpen] = React.useState(true);
+            React.useEffect(() => {
+                const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+                window.addEventListener('keydown', onKey);
+                return () => window.removeEventListener('keydown', onKey);
+            }, []);
+            return open ? <div role="dialog" aria-modal="true" data-testid="sheet" /> : null;
+        }
+        const draws = () => flushSync(() => {});
+        afterEach(() => window.removeEventListener('keydown', draws));
+
+        for (const last of ['opened', 'page'] as const) {
+            for (const [name, front] of [...inFront, ['a sheet that marks no key', { open: () => { render(<Sheet />); }, shown: () => screen.queryByTestId('sheet') }] as const]) {
+                it(`${name}, ${last === 'opened' ? 'opened last' : 'the page drawn last'}: Escape closes only that, Enter sends nothing, and the next Escape drops the photo`, async () => {
+                    mockMessagesByConv['conv-1'] = [{ id: 'm-1', conversationId: 'conv-1', authorPubkey: 'my-pubkey', ciphertext: LINE, nonce: '00000', timestamp: new Date(Date.now() - 60_000).toISOString() } as ApiMessage];
+                    const view = render(<MessagesPage identity={mockIdentity} openConversationId="conv-1" />);
+                    const composer = await screen.findByPlaceholderText('Message...');
+                    await screen.findByText(LINE);
+                    await act(async () => {});
+                    fireEvent.paste(composer, { clipboardData: imageClipboard(pictureFile()) });
+                    await screen.findByTestId('chat-image-preview');
+
+                    front.open();
+                    expect(front.shown()).not.toBeNull();
+                    window.addEventListener('keydown', draws);
+                    if (last === 'page') view.rerender(<MessagesPage identity={{ ...mockIdentity }} openConversationId="conv-1" />);
+
+                    // Enter with the keys on what is no button: a dialog's heading, where they start.
+                    const heading = front.shown()!.querySelector('h2') ?? front.shown()!;
+                    fireEvent.keyDown(heading, { key: 'Enter' });
+                    await act(async () => {});
+                    expect(sendMessageApi).not.toHaveBeenCalled();
+                    expect(front.shown()).not.toBeNull();
+
+                    fireEvent.keyDown(document.activeElement ?? document.body, { key: 'Escape' });
+                    await act(async () => {});
+                    expect(front.shown()).toBeNull();
+                    expect(screen.getByTestId('chat-image-preview')).toBeInTheDocument();
+
+                    fireEvent.keyDown(document.activeElement ?? document.body, { key: 'Escape' });
+                    await waitFor(() => expect(screen.queryByTestId('chat-image-preview')).not.toBeInTheDocument());
+                    expect(sendMessageApi).not.toHaveBeenCalled();
+                });
+            }
+        }
     });
 
     it('Enter sends the previewed picture instead of the text underneath it', async () => {

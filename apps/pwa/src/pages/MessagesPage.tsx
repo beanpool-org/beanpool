@@ -2134,9 +2134,14 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
 
     // While the preview is open it owns Enter and Escape, wherever focus sits —
     // the person may still be typing the caption, or be on one of the buttons.
+    // Not the keys of what is open in front of it (a message's menu, the ⋮, a
+    // photo, a group's page): those close that, and the photo waits. Heard on
+    // the way down (capture), while whatever is in front is still drawn: by the
+    // time a key came back up, its own listener could have closed it already.
     useEffect(() => {
         if (!pendingImage) return;
         function onKeyDown(e: KeyboardEvent) {
+            if (e.defaultPrevented || document.querySelector('[aria-modal="true"]')) return;
             if (e.key === 'Escape') {
                 e.preventDefault();
                 clearPendingImage();
@@ -2149,8 +2154,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                 void sendPendingImage();
             }
         }
-        window.addEventListener('keydown', onKeyDown);
-        return () => window.removeEventListener('keydown', onKeyDown);
+        window.addEventListener('keydown', onKeyDown, true);
+        return () => window.removeEventListener('keydown', onKeyDown, true);
     });
 
     // Leaving a conversation drops anything it was holding.

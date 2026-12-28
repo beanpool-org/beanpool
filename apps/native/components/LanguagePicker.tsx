@@ -16,6 +16,7 @@ import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-nati
 import { areCatalogsMachineDraft, PSEUDO_LANG, type Lang, type UiLang } from '@beanpool/core';
 import { useTheme } from '../app/ThemeContext';
 import { useWords } from './LanguageProvider';
+import { SheetBackdrop } from './SheetBackdrop';
 import { LANGUAGE_NAMES, PSEUDO_ROW_NAME, languagePickerRows } from '../utils/language-choice';
 import { catalogsFor } from '../utils/words-catalogs';
 
@@ -46,8 +47,9 @@ export function LanguagePickerSheet({ visible, onClose }: { visible: boolean; on
     const pick = (lang: UiLang | null) => { chooseLanguage(lang); onClose(); };
     return (
         <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-            <Pressable style={styles.backdrop} onPress={onClose} accessibilityRole="button" accessibilityLabel={t('Close')}>
-                <Pressable style={styles.sheet} onPress={() => {}} testID="language-picker">
+            <View style={styles.backdrop}>
+                <SheetBackdrop onPress={onClose} />
+                <View style={styles.sheet} testID="language-picker">
                     <Text style={styles.title} accessibilityRole="header">{t('Language')}</Text>
                     <ScrollView style={styles.list} accessibilityRole="radiogroup">
                         <Row
@@ -63,8 +65,8 @@ export function LanguagePickerSheet({ visible, onClose }: { visible: boolean; on
                     <Pressable style={styles.doneBtn} onPress={onClose} accessibilityRole="button">
                         <Text style={styles.doneText}>{t('Close')}</Text>
                     </Pressable>
-                </Pressable>
-            </Pressable>
+                </View>
+            </View>
         </Modal>
     );
 }

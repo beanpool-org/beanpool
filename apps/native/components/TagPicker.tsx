@@ -11,6 +11,7 @@ import {
 } from '@beanpool/core';
 import { loadCommunityTags, loadLibraryTagFor } from '../utils/community-tags';
 import { useTheme, useStyles } from '../app/ThemeContext';
+import { SheetBackdrop } from './SheetBackdrop';
 import { hapticTick, hapticWarning } from '../utils/haptics';
 import { dismissKeyboardWithin } from '../utils/keyboard-dismiss';
 import { LANGUAGE_NAMES } from '../utils/language-choice';
@@ -546,8 +547,9 @@ export function TagPicker({
             >
                 {/* The search sits low in a short sheet at 320 dp: the root KeyboardProvider's lift, never a nested one. */}
                 <KeyboardAvoidingView style={styles.keyboardLift} behavior="padding">
-                <Pressable style={styles.overlay} onPress={() => setSheetVisible(false)}>
-                    <Pressable testID="tag-picker-sheet" style={styles.sheet} onPress={(e) => e.stopPropagation()}>
+                <View style={styles.overlay}>
+                    <SheetBackdrop onPress={() => setSheetVisible(false)} />
+                    <View testID="tag-picker-sheet" style={styles.sheet}>
                         <View style={styles.handleBar} />
                         <View style={styles.headerRow}>
                             <Text style={styles.headerTitle}>{t('Tags')}</Text>
@@ -773,8 +775,8 @@ export function TagPicker({
                                 <Text style={styles.addTypedText}>{t(TYPED_TAG_WORDS.add, { tag: `#${addable}` })}</Text>
                             </Pressable>
                         )}
-                    </Pressable>
-                </Pressable>
+                    </View>
+                </View>
                 </KeyboardAvoidingView>
             </Modal>
         </View>

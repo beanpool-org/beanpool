@@ -45,6 +45,7 @@ import { missingListingLine, openedForListing } from '../../utils/listing-after-
 import { isPostPinned, pinnedDetailLine, showPinMenu, pinFailureText } from '../../utils/pins';
 import { usePinRole } from '../../utils/use-pin-role';
 import { PinSheet } from '../../components/PinSheet';
+import { SheetBackdrop } from '../../components/SheetBackdrop';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useIdentity } from '../IdentityContext';
 import { loadIdentity } from '../../utils/identity';
@@ -3017,11 +3018,12 @@ function PostDetailModal() {
             {/* Reject Request Modal */}
             {rejectModalTxId && (
                 <View style={StyleSheet.absoluteFill}>
-                    <Pressable accessibilityRole="button" accessibilityLabel={t('Close')} style={styles.modalOverlay} onPress={() => setRejectModalTxId(null)}>
+                    <View style={styles.modalOverlay}>
+                        <SheetBackdrop onPress={() => setRejectModalTxId(null)} />
                         {/* A scroll view, not a second KeyboardAvoidingView stacked on the page's own: it scrolls the message box above
                             the keyboard, and flexGrow 0 keeps the card centred (and no taller than the overlay) when there is no keyboard. */}
                         <KeyboardAwareScrollView style={{ width: '100%', flexGrow: 0 }} keyboardShouldPersistTaps="handled" bottomOffset={24}>
-                            <Pressable style={styles.modalContent} onPress={e => e.stopPropagation()}>
+                            <View style={styles.modalContent}>
                                 <Text style={styles.modalTitle}>{t('Decline Offer')}</Text>
                                 <Text style={styles.modalSubtext}>{t('Are you sure you want to decline this offer?')}</Text>
                                 <TextInput
@@ -3042,9 +3044,9 @@ function PostDetailModal() {
                                         <Text style={styles.deletePostBtnText}>{accepting ? '...' : t('Decline')}</Text>
                                     </Pressable>
                                 </View>
-                            </Pressable>
+                            </View>
                         </KeyboardAwareScrollView>
-                    </Pressable>
+                    </View>
                 </View>
             )}
 

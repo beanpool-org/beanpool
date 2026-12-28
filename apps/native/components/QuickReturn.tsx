@@ -1,13 +1,13 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import {
-    AccessibilityInfo, Animated, Easing, Pressable, Text, View, StyleSheet,
-    type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type StyleProp, type ViewStyle,
+    AccessibilityInfo, Animated, Easing, Platform, Pressable, RefreshControl, Text, View, StyleSheet,
+    type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type RefreshControlProps, type StyleProp, type ViewStyle,
 } from 'react-native';
 import { t } from '@beanpool/core';
 import { useTheme } from '../app/ThemeContext';
 import {
-    ACTIVE_FILTER_CHIP, INITIAL_QUICK_RETURN, quickReturnControlsHidden, quickReturnListInset, quickReturnStep,
-    type QuickReturnState,
+    ACTIVE_FILTER_CHIP, INITIAL_QUICK_RETURN, listTop, quickReturnControlsHidden, quickReturnListInset, quickReturnStep,
+    type ListTop, type QuickReturnState,
 } from '../utils/quick-return';
 
 /** A system accessibility setting, kept current by its change event. */
@@ -36,8 +36,10 @@ export interface QuickReturn {
     };
     /** The block's measured height (title + controls). */
     blockHeight: number;
-    /** Room the list leaves at its top for the block: add to its paddingTop (and the refresh spinner's offset). 0 when docked. */
+    /** Room the list leaves at its top for the block: add to its paddingTop. 0 when docked. */
     listInset: number;
+    /** Whether the list is at its very top, to be asked or listened to: it draws nothing by itself (QuickReturnRefreshControl). */
+    top: ListTop;
     /** Screen reader on: the block sits above the list in the layout instead of over it, so no row is ever under it. */
     docked: boolean;
     titleHeight: number;
@@ -86,6 +88,10 @@ export function useQuickReturn({ pinned = false, resetKey, onScrollY }: {
     const [controlsH, setControlsH] = useState(0);
     const [hidden, setHidden] = useState(false);
 
+    const [top] = useState(listTop);
+    /** Where the list is now, said to those who asked. */
+    const told = useCallback((y: number) => { scrollYListener.current?.(y); top.set(y <= 0); }, [top]);
+
     const state = useRef<QuickReturnState>(INITIAL_QUICK_RETURN);
     const revealedNow = useRef(false);
     const live = useRef({ fixed, reduceMotion, blockH: 0 });
@@ -109,7 +115,7 @@ export function useQuickReturn({ pinned = false, resetKey, onScrollY }: {
             useNativeDriver: true,
             listener: (e: NativeSyntheticEvent<NativeScrollEvent>) => {
                 const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
-                scrollYListener.current?.(contentOffset.y);
+                told(contentOffset.y);
                 apply(quickReturnStep(state.current, {
                     y: contentOffset.y,
                     maxY: contentSize.height - layoutMeasurement.height,
@@ -128,9 +134,9 @@ export function useQuickReturn({ pinned = false, resetKey, onScrollY }: {
         const maxY = Math.max(0, h - viewportH.current);
         if (state.current.lastY <= maxY) return;
         scrollY.setValue(maxY);
-        scrollYListener.current?.(maxY);
+        told(maxY);
         apply(quickReturnStep(state.current, { y: maxY, fixed: live.current.fixed }));
-    }, [scrollY, apply]);
+    }, [scrollY, apply, told]);
 
     // Screen reader switched on, or the page pinned the controls: back at once, wherever the list is.
     useEffect(() => {
@@ -141,9 +147,9 @@ export function useQuickReturn({ pinned = false, resetKey, onScrollY }: {
     useEffect(() => {
         if (first.current) { first.current = false; return; }
         scrollY.setValue(0);
-        scrollYListener.current?.(0);
+        told(0);
         apply(INITIAL_QUICK_RETURN);
-    }, [resetKey, scrollY, apply]);
+    }, [resetKey, scrollY, apply, told]);
 
     const show = useCallback(() => {
         const s = state.current;
@@ -163,7 +169,7 @@ export function useQuickReturn({ pinned = false, resetKey, onScrollY }: {
     const onTitleLayout = useCallback((e: LayoutChangeEvent) => setTitleH(Math.round(e.nativeEvent.layout.height)), []);
     const onControlsLayout = useCallback((e: LayoutChangeEvent) => setControlsH(Math.round(e.nativeEvent.layout.height)), []);
 
-    return { listProps: { onScroll, scrollEventThrottle: 16, onLayout, onContentSizeChange }, blockHeight: titleH + controlsH, listInset: quickReturnListInset(titleH + controlsH, screenReader), docked: screenReader, titleHeight: titleH, translateY, onTitleLayout, onControlsLayout, hidden: hidden && !fixed, fixed, show };
+    return { listProps: { onScroll, scrollEventThrottle: 16, onLayout, onContentSizeChange }, blockHeight: titleH + controlsH, listInset: quickReturnListInset(titleH + controlsH, screenReader), top, docked: screenReader, titleHeight: titleH, translateY, onTitleLayout, onControlsLayout, hidden: hidden && !fixed, fixed, show };
 }
 
 /**
@@ -202,6 +208,21 @@ export function QuickReturnBlock({ qr, title, children, below, style }: {
             {below !== undefined ? <Animated.View testID="quick-return-below" pointerEvents="box-none" style={[styles.below, rides]}>{below}</Animated.View> : null}
         </>
     );
+}
+
+/**
+ * Pull to refresh for a list under a QuickReturnBlock: the circle comes out below the controls, not behind them.
+ *
+ * Android keeps the hidden circle in the list, resting just above the place it comes out at, and React Native gives it the taps
+ * that land there: its search for what was touched never asks whether a view is hidden (TouchTargetHelper.kt). With the
+ * controls scrolled away that was a spot 40dp high in the middle of the screen where a tap on a card did nothing. So the
+ * circle waits above the list, where no tap lands, and takes its place only at the list's top: a pull starts nowhere else,
+ * and there the controls cover the spot. Once it turns it stays, wherever the list goes: moving it would stop it.
+ */
+export function QuickReturnRefreshControl({ qr, ...pull }: Omit<RefreshControlProps, 'progressViewOffset'> & { qr: QuickReturn }) {
+    const atTop = useSyncExternalStore(qr.top.listen, qr.top.now);
+    const placed = Platform.OS !== 'android' || atTop || pull.refreshing;
+    return <RefreshControl {...pull} progressViewOffset={placed ? qr.listInset : 0} />;
 }
 
 /**

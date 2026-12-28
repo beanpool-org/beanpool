@@ -13,6 +13,7 @@ import { openTab } from '../utils/open-tab';
 import { billLines, dealsNeedingMe, openDeals, dealStep, dealStateWords, formatDate, formatHundredths, itemDealTitle, ledgerPeerName, notSeenOfDeal, notSeenWords, standingHistoryLine, standingLines, standingLoweredHistoryLine, standingPanel, t, word, type WordKey } from '@beanpool/core';
 import { CurrencyDisplay } from './CurrencyDisplay';
 import { ListingPrice } from './ListingPrice';
+import { SheetBackdrop } from './SheetBackdrop';
 import { Sentence } from './Sentence';
 import { LISTING_MOMENT, takeNotifyMoment, useNotifyLine } from './NotifyLine';
 import { ExampleHeader, LocalCommunityMark, LocalCommunitySheet } from './showcase/LocalCommunityMark';
@@ -779,8 +780,9 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
 
     return (
         <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-            <Pressable accessibilityRole="button" accessibilityLabel={t('Close')} style={styles.overlay} onPress={onClose} onLayout={e => setRoom(e.nativeEvent.layout.height)}>
-                <Pressable accessibilityRole="button" style={[styles.sheet, sheetLayout]} onPress={e => e.stopPropagation()} testID="deals-sheet">
+            <View style={styles.overlay} onLayout={e => setRoom(e.nativeEvent.layout.height)}>
+                <SheetBackdrop onPress={onClose} />
+                <View style={[styles.sheet, sheetLayout]} testID="deals-sheet">
                     {/* Handle bar */}
                     <View style={styles.handleBar} />
 
@@ -890,8 +892,8 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
                         }
                     />
                     )}
-                </Pressable>
-            </Pressable>
+                </View>
+            </View>
 
             <LocalCommunitySheet feature="escrow" visible={markOpen} onClose={() => setMarkOpen(false)} onLeave={onClose} />
 

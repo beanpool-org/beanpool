@@ -1921,10 +1921,11 @@ describe('MessagesPage: a block or an unblock the community did not take is said
         vi.restoreAllMocks();
     });
 
-    it('Block in the chat header that failed: the community\'s words, and the chat is not shown as blocked', async () => {
+    it('Block in the chat menu that failed: the community\'s words, and the chat is not shown as blocked', async () => {
         vi.mocked(blockUser).mockRejectedValueOnce(new Error(OFFLINE_BLOCK));
         render(<MessagesPage identity={mockIdentity} openConversationId="conv-1" />);
-        fireEvent.click(await screen.findByRole('button', { name: 'Block user' }));
+        fireEvent.click(await screen.findByRole('button', { name: 'Chat menu' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Block' }));
         fireEvent.click(within(screen.getByTestId('member-sheet-block')).getByTestId('member-sheet-go'));
         await waitFor(() => expect(screen.getByTestId('member-sheet-error')).toHaveTextContent(OFFLINE_BLOCK));
         // A block alone sends no report (it sent 'Abusive user reported via Chat'), and the browser asks and says nothing.
@@ -1933,12 +1934,14 @@ describe('MessagesPage: a block or an unblock the community did not take is said
         expect(window.alert).not.toHaveBeenCalled();
         fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
         expect(screen.queryByText(/You have blocked this user/)).toBeNull();
-        expect(screen.getByRole('button', { name: 'Block user' })).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Chat menu' }));
+        expect(screen.getByRole('button', { name: 'Block' })).toBeInTheDocument();
     });
 
-    it.each([['Report user', 'report'], ['Block user', 'block']] as const)('Child safety from %s in the chat header reaches the owners at once', async (name, kind) => {
+    it.each([['Report', 'report'], ['Block', 'block']] as const)('Child safety from %s in the chat menu reaches the owners at once', async (name, kind) => {
         render(<MessagesPage identity={mockIdentity} openConversationId="conv-1" />);
-        fireEvent.click(await screen.findByRole('button', { name }));
+        fireEvent.click(await screen.findByRole('button', { name: 'Chat menu' }));
+        fireEvent.click(screen.getByRole('button', { name }));
         await childSafetyGoesAtOnce(kind, 'peer-pubkey', vi.mocked(reportAbuse) as unknown as Mock, vi.mocked(blockUser) as unknown as Mock);
     });
 

@@ -9,12 +9,12 @@ related: notifications, blocking, groups, mentions, messages
 
 In any chat with a person or a group, in an event's chat, and in an enterprise's chat if you are one of its keepers:
 
-- Tap **⋮** at the top right (**⋯** in a chat with one person), then **Mute notifications**.
+- Tap **⋮** at the top right (on the phone, **⋯** in a chat with one person), then **Mute notifications**.
 - Choose **For 8 hours**, **For a week** or **Always**.
 
 To undo it, tap the same button, then **Unmute**.
 
-Muting a one-to-one chat or an event's chat is on the phone only for now; group chats can be muted in both apps.
+An enterprise's chat can be muted on the phone only for now. In the web app, an event's chat can be muted once someone has written in it.
 
 ## What muting does
 

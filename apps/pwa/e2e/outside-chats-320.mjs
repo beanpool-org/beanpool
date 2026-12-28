@@ -11,8 +11,9 @@
  *     on another phone or browser shows only there."; Ben answers. The node recorded this browser's device and its confirm.
  *   Cy's card (hillside.example) pasted: the first-message box, sent, on into the chat.
  * Light for the walk; then Dark for the card, the requests and the chat. Fails on any sideways scroll at 320 px, a control
- * under 44 px on these screens, a request from the browser to any host but this machine, or the requests' "‹ Back to chats"
- * anywhere but at the top of their view, where the chat's sits (walk 2, 15 Nov).
+ * under 44 px on these screens, a request from the browser to any host but this machine, the requests' "‹ Back to chats"
+ * anywhere but at the top of their view (walk 2, 15 Nov), or the chat's Back anywhere but at the top of the screen (a full page
+ * with no app header since slice CH3; its header's arrow since CH4).
  *
  * Run (from apps/pwa): node e2e/outside-chats-320.mjs   OUTSIDE_TMP sets where the build and the node's data go (os.tmpdir());
  * OUTSIDE_SHOTS a folder for screenshots. Needs Chromium for Playwright once: pnpm --filter @beanpool/pwa exec playwright install --only-shell chromium
@@ -180,11 +181,11 @@ async function holdFirstLine(node, sol, ben, benHome, text) {
     return itemId;
 }
 
-/** Where "‹ Back to chats" sits in a view (`scope`): its top on the screen, and whether the list's filter chips show with it. */
+/** Where Back to chats sits in a view (`scope`): its top on the screen, and whether the list's filter chips show with it. */
 async function backAt(page, scope) {
     return page.evaluate((sel) => {
         const view = document.querySelector(sel);
-        const back = view && Array.from(view.querySelectorAll('button')).find((b) => (b.textContent || '').includes('Back to chats'));
+        const back = view && Array.from(view.querySelectorAll('button')).find((b) => `${b.textContent} ${b.getAttribute('aria-label')}`.includes('Back to chats'));
         const firstCard = view?.querySelector('[data-testid="outside-request-card"]');
         const r = back?.getBoundingClientRect();
         return {
@@ -266,8 +267,7 @@ async function main() {
         await page.getByTestId('outside-line-mine').waitFor({ timeout: 15_000 });
         await fits(page, 'the chat');
         const chatBack = await backAt(page, '[data-testid="outside-chat"]');
-        check(chatBack.top !== null && requestsBack.top !== null && Math.abs(chatBack.top - requestsBack.top) <= 24,
-            `the requests' back link sits where the chat's does (${requestsBack.top}px and ${chatBack.top}px)`);
+        check(chatBack.top !== null && chatBack.top >= 0 && chatBack.top <= 24, `the chat's Back is at the top of the screen (${chatBack.top}px)`);
         await shot(page, '07-chat-light');
 
         console.log('Cy\'s card, pasted: one line as a request');

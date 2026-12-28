@@ -10,7 +10,7 @@ related: reporting, messages, privacy, getting-help
 
 - On their profile: tap **⋯** (**More options**), then **Block** and their name. In an older phone app, tap **Block**, or **Block** and their name lower down.
 - On one of their posts or events: tap **Block** and their name at the foot. An older phone app has **Block User** on a post, and no block on an event.
-- From a chat: tap their name at the top to open their profile (an enterprise's page for an enterprise), on the phone and the web, and block them there. In the web app, a chat with one person also has **Block** at the top.
+- From a chat: tap their name at the top to open their profile (an enterprise's page for an enterprise), on the phone and the web, and block them there. In the web app, a chat with one person also has **Block** in its **⋮** menu.
 
 A box asks you to confirm: tap **Block**. It has a tick, **Also report** them **to the moderators**, which is off until you tap it. With the tick on, pick a reason, and the button reads **Block and report**. In an older phone app, confirm with **Block User** (**Block** on an enterprise's page).
 

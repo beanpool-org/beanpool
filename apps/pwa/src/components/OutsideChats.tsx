@@ -22,6 +22,9 @@ import { chatDayStarts } from '../lib/chat-days';
 import { useOverChat } from '../lib/chat-back';
 import { ChatDayPill } from './ChatLineTimes';
 import { chatTopRow } from './chat-top-row';
+import { ChatHeader } from './ChatHeader';
+import { ChatMenu } from './ChatMenu';
+import { MemberAvatar } from './MemberAvatar';
 import {
     OUTSIDE_CHATS_EVENT, OUTSIDE_SEND_MS, OutsideMailError, heldReceiptsOn, outsideContext, outsideErrorWords, outsideQuiet, reportOutsideLine, ring, sendFromBox, sendOutsideChange,
     setOutsideQuiet, syncOutsideMailNow,
@@ -318,33 +321,26 @@ export function OutsideChatThread({ chatId, onBack, onAccepted }: { chatId: stri
 
     return (
         <div data-testid="outside-chat" className="p-4 max-w-3xl mx-auto w-full" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            {/* Back stays at the top as the chat scrolls: below 768 px there is no tab bar to leave by (slice CH3). Back alone:
-                Mute and Block wrap under it on a narrow screen, and pinned too they covered a third of the chat. */}
-            <div data-testid="chat-top-row" style={chatTopRow}>
-                <button type="button" data-testid="chat-back" onClick={onBack} style={{ ...button, flex: '0 0 auto', background: 'none', border: 'none', paddingLeft: 0, minHeight: '44px', minWidth: '44px' }}>
-                    <span aria-hidden="true">‹ </span>{t('Back to chats')}
-                </button>
-            </div>
-            {chat && chat.state !== 'request' && (
-                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: '0.5rem' }}>
-                    {chat.state === 'open' && (
-                        <button type="button" data-testid="outside-chat-quiet" aria-pressed={quiet} onClick={() => void toggleQuiet()} style={{ ...button, flex: '0 0 auto' }}>
-                            {quiet ? t('Unmute') : t('Mute notifications')}
-                        </button>
-                    )}
-                    <button type="button" data-testid="outside-chat-block" onClick={() => setBlocking(true)} style={{ ...danger, flex: '0 0 auto' }}>
-                        {t('Block')}
-                    </button>
-                </div>
-            )}
+            {/* Stays at the top as the chat scrolls: below 768 px there is no tab bar to leave by (slice CH3). Mute and Block are
+                in its ⋮; a request's Block is beside its Accept, below. */}
+            <ChatHeader
+                testId="chat-top-row"
+                style={chatTopRow}
+                onBack={onBack}
+                face={chat && <MemberAvatar pubkey={chat.peerKey} size={32} alt="" />}
+                title={name}
+                line={chat && fromLine(chat)}
+                lineTestId="outside-chat-home"
+                wholeLine
+                menu={<ChatMenu testId="outside-chat-menu-toggle" items={[
+                    chat?.state === 'open' && { testId: 'outside-chat-quiet', label: quiet ? t('Unmute') : t('Mute notifications'), onPress: () => void toggleQuiet() },
+                    !!chat && chat.state !== 'request' && { testId: 'outside-chat-block', danger: true, label: t('Block'), onPress: () => setBlocking(true) },
+                ]} />}
+            />
             {!chat ? (
                 <p style={{ color: 'var(--text-secondary)' }}>{t('This chat is not in this browser.')}</p>
             ) : (
                 <>
-                    <div>
-                        <h2 style={{ margin: 0, fontSize: '1.2rem', ...wrap }}>{name}</h2>
-                        <p data-testid="outside-chat-home" style={{ margin: '0.15rem 0 0', fontSize: '0.85rem', color: 'var(--text-secondary)', ...wrap }}>{fromLine(chat)}</p>
-                    </div>
                     <div data-testid="outside-chat-kept-here" style={{
                         padding: '0.75rem', borderRadius: '12px', background: 'var(--bg-secondary)', border: '1px solid var(--border-primary)', fontSize: '0.85rem',
                     }}>

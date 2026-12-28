@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { resolveImageUrl } from '../lib/avatar';
 import { t } from '@beanpool/core';
+import { tabStops } from './dialog-focus';
 
 export interface ImageLightboxProps {
     isOpen: boolean;
@@ -123,9 +124,7 @@ export function ImageLightbox({
                 const container = dialogRef.current;
                 if (!container) return;
 
-                const focusable = container.querySelectorAll<HTMLElement>(
-                    'button:not([disabled]), [tabindex]:not([tabindex="-1"])'
-                );
+                const focusable = tabStops(container);
                 if (focusable.length === 0) return;
 
                 const first = focusable[0];

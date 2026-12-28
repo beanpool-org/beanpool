@@ -282,12 +282,14 @@ describe("Back closes a chat to the list, and the words typed wait in its box", 
         await onTheList('one Back');
     });
 
-    // Mute and Block wrap under Back on a narrow screen: pinned with it, they covered a third of a 320 × 569 chat.
-    it('the row that stays at the top of a chat with another community holds Back and nothing else', async () => {
+    // Mute and Block wrapped under Back on a narrow screen: pinned with it, they covered a third of a 320 × 569 chat. They
+    // are in the ⋮ (slice CH4), which is all the row holds beside Back.
+    it('the row that stays at the top of a chat with another community holds Back and the ⋮, and nothing else', async () => {
         await show();
         await CHATS.find((c) => c.where === 'a chat with someone in another community')!.open();
         const pinned = screen.getByTestId('chat-top-row');
-        expect(within(pinned).getAllByRole('button')).toEqual([screen.getByTestId('chat-back')]);
+        expect(within(pinned).getAllByRole('button')).toEqual([screen.getByTestId('chat-back'), screen.getByTestId('outside-chat-menu-toggle')]);
+        fireEvent.click(screen.getByTestId('outside-chat-menu-toggle'));
         expect(screen.getByTestId('outside-chat-quiet')).toBeInTheDocument();
         expect(screen.getByTestId('outside-chat-block')).toBeInTheDocument();
     });

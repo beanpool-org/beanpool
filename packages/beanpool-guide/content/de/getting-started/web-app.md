@@ -3,7 +3,7 @@ slug: web-app
 title: BeanPool im Webbrowser nutzen
 summary: Die Web-App bietet fast alles wie die Smartphone-App. Beitritt im Browser, Wiederherstellung per Login, Nutzung auf dem Handy und abweichende Tastenbezeichnungen.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: aa32fbd54673080d
+source-hash: d1b26361995c2d39
 ---
 
 ## Dasselbe Konto, ein anderer Bildschirm
@@ -149,7 +149,14 @@ Hast du über die Karte **Finde deine Community** auf der **Startseite** eine an
 
 ## Installieren
 
-Auf einem Computer kannst du die Web-App installieren, sodass sie sich wie eine App in einem eigenen Fenster öffnet, aus deinem Dock oder deiner Taskleiste: Achte auf das Installationssymbol in der Adressleiste deines Browsers oder nutze **Einstellungen** → **Auf diesem Computer installieren**. Es ist weiterhin die Web-App unter der Adresse deiner Community, keine eigene Desktop-App. Nutze auf einem Smartphone stattdessen die Smartphone-App aus Google Play, dem App Store oder von beanpool.org/android: Sie hält dein Konto sicher, bekommt Benachrichtigungen ohne weitere Einrichtung und vermeidet ein zweites Konto oder Symbol.
+Auf einem Computer kannst du die Web-App installieren, sodass sie sich wie eine App in einem eigenen Fenster öffnet, aus deinem Dock oder deiner Taskleiste. Es ist weiterhin die Web-App unter der Adresse deiner Community, keine eigene Desktop-App. Nutze **Einstellungen** → **Auf diesem Computer installieren**; dort stehen die Schritte für deinen Browser:
+
+- **Chrome, Edge und andere Chromium-Browser**: das Installationssymbol in der Adressleiste oder das Menü des Browsers.
+- **Safari auf einem Mac**: in der Menüleiste **Ablage** → **Zum Dock hinzufügen** (macOS Sonoma 14 oder neuer).
+- **Firefox unter Windows** (143 oder neuer): die Schaltfläche in der Adressleiste, die diese Website zu deiner Taskleiste hinzufügt.
+- **Firefox auf einem Mac oder unter Linux**: Dort kann Firefox sie nicht installieren. In einem Tab funktioniert sie genauso, und Chrome oder Edge (oder Safari auf einem Mac) können sie installieren.
+
+Nutze auf einem Smartphone stattdessen die Smartphone-App aus Google Play, dem App Store oder von beanpool.org/android: Sie hält dein Konto sicher, bekommt Benachrichtigungen ohne weitere Einrichtung und vermeidet ein zweites Konto oder Symbol.
 
 ## Bewahre deine 12 Wörter auf
 

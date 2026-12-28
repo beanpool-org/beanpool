@@ -4,7 +4,7 @@ title: Mesajlar
 summary: Sohbet başlatma, fotoğraf gönderme, yanıtlama, tepki verme, düzenleme, silme, sessize alma ve gizlilik.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Sohbetleriniz. Bire bir sohbetler uçtan uca şifrelidir. Açmak için bir sohbete dokunun veya bir ilandan başlatın.
-source-hash: 97586b83d083d97e
+source-hash: b4fc359798ebff85
 ---
 
 ## Sohbetleriniz
@@ -68,7 +68,7 @@ Mesajı yeniden yazmak yerine bunları kullanın: mesaj topluluğunuzun sunucusu
 
 ## Yanıtlama, tepki verme, düzenleme, silme
 
-Telefonda bir mesaja dokunun ya da basılı tutun. Alttan bir menü açılır: seçtiğiniz satır, yedi emoji ve ardından her biri yalnızca geçerli olduğu yerde şunlar:
+Bir mesaja dokunun ya da basılı tutun. Alttan bir menü açılır: seçtiğiniz satır, yedi emoji ve ardından her biri yalnızca geçerli olduğu yerde şunlar. Fareyle, mesajın köşesindeki küçük oka tıklayın veya mesaja sağ tıklayın; menü yanında açılır:
 
 - **Yanıtla**, bir sonraki yazacağınız şeyin üzerinde alıntılar. Neye yanıt verdiğine geri dönmek için gönderilen bir mesajdaki alıntıya dokunun.
 - **Emojiler** mesaja tepki verir. Eklemek için birine dokunun, geri almak için aynısına tekrar dokunun. Her biri için bir tepki; farklı birine dokunmak onu değiştirir. Tepkiler mesajın altında küçük bir rozet olarak görünür.
@@ -76,9 +76,7 @@ Telefonda bir mesaja dokunun ya da basılı tutun. Alttan bir menü açılır: s
 - Kendi mesajlarınızda, gönderdikten sonra 15 dakika boyunca **Düzenle**. Mesaj daha sonra **düzenlendi** olarak gösterilir. Fotoğraflar düzenlenemez.
 - Kendi mesajlarınızda, istediğiniz zaman **Sil** — zaman sınırı yoktur. Bir kez **Herkesten silinsin mi?** diye sorar. Mesaj daha sonra ikiniz için de **Bu mesaj silindi** olarak görünür ve hiç kimse mesaja tepki veremez veya yanıtlayamaz.
 
-Aynı menü bir grubun sohbetinde de vardır. Bkz. "Gruplar". Kapatmak için dışına dokunun ya da telefonunuzun **Geri** düğmesini kullanın.
-
-Her iki uygulamada da **Yanıtla**, **Tepki ver**, **Düzenle** ve **Sil** bulunur (web uygulamasında bunlar her mesajda küçük sözcüklerdir).
+Aynı menü bir grubun sohbetinde de vardır. Bkz. "Gruplar". Kapatmak için dışına dokunun ya da telefonunuzun veya tarayıcınızın **Geri** düğmesini kullanın. Sohbet olduğu yerde kalır.
 
 Silmek, kelimeleri topluluğunuzun sunucusundan da kaldırır; böylece daha sonra oturum açan yeni bir telefon onları asla görmez.
 

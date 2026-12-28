@@ -3,7 +3,7 @@ slug: web-app
 title: Paggamit ng BeanPool sa web browser
 summary: Karamihan sa kaya ng phone app ay kaya rin ng web app. Pagsali sa pandaigdigang komunidad sa browser, pagbawi sa account doon gamit ang sign-in, paglalagay ng account sa telepono, at saan iba ang pangalan ng mga button sa web.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: aa32fbd54673080d
+source-hash: d1b26361995c2d39
 ---
 
 ## Ang parehong account, ibang screen
@@ -149,7 +149,14 @@ Humiling sa ibang komunidad na papasukin ka, mula sa card na **Hanapin ang komun
 
 ## Pag-install nito
 
-Sa isang computer, maaari mong i-install ang web app para magbukas ito sa sarili nitong window, tulad ng isang app, mula sa iyong dock o taskbar: hanapin ang icon ng pag-install sa address bar ng iyong browser, o gamitin ang **Mga Setting** → **I-install sa computer na ito**. Ito pa rin ang web app sa address ng iyong komunidad, hindi isang hiwalay na desktop app. Sa isang telepono, gamitin na lang ang app sa telepono mula sa Google Play, sa App Store, o sa beanpool.org/android: pinapanatili nitong ligtas ang iyong account, nakakatanggap ito ng mga notification nang wala nang ibang kailangang i-set up, at naiiwasan ang paggawa ng pangalawang account o icon.
+Sa isang computer, maaari mong i-install ang web app para magbukas ito sa sarili nitong window, tulad ng isang app, mula sa iyong dock o taskbar. Ito pa rin ang web app sa address ng iyong komunidad, hindi isang hiwalay na desktop app. Gamitin ang **Mga Setting** → **I-install sa computer na ito**, na nagpapakita ng mga hakbang para sa iyong browser:
+
+- **Chrome, Edge at iba pang Chromium browser**: ang icon ng pag-install sa address bar, o ang menu ng browser.
+- **Safari sa Mac**: sa menu bar, **File** → **Add to Dock** (macOS Sonoma 14 o mas bago).
+- **Firefox sa Windows** (143 o mas bago): ang button sa address bar na nagdaragdag ng site na ito sa iyong taskbar.
+- **Firefox sa Mac o Linux**: hindi ito ma-install ng Firefox doon. Gumagana ito nang pareho sa isang tab, at kayang i-install ito ng Chrome o Edge (o Safari sa Mac).
+
+Sa isang telepono, gamitin na lang ang app sa telepono mula sa Google Play, sa App Store, o sa beanpool.org/android: pinapanatili nitong ligtas ang iyong account, nakakatanggap ito ng mga notification nang wala nang ibang kailangang i-set up, at naiiwasan ang paggawa ng pangalawang account o icon.
 
 ## Itago ang iyong 12 salita
 

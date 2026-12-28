@@ -3,7 +3,7 @@ slug: web-app
 title: 在网页浏览器中使用 BeanPool
 summary: 网页版拥有手机版的大部分功能。在浏览器中加入全球社区、通过登录找回账户、在手机上同步相同账户，以及网页版按钮名称的不同之处。
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: aa32fbd54673080d
+source-hash: d1b26361995c2d39
 ---
 
 ## 同一个账户，不同的屏幕
@@ -149,7 +149,14 @@ source-hash: aa32fbd54673080d
 
 ## 安装网页版
 
-在电脑上，你可以安装网页版，让它像应用一样在自己的窗口中打开，从程序坞或任务栏启动：在浏览器地址栏中找安装图标，或使用**设置** → **安装到这台电脑**。它仍然是你社区地址上的网页版，而不是单独的桌面应用。在手机上，请改用来自 Google Play、App Store 或 beanpool.org/android 的手机应用：它能保护好你的账户，无需额外设置即可收到通知，也不会产生第二个账户或图标。
+在电脑上，你可以安装网页版，让它像应用一样在自己的窗口中打开，从程序坞或任务栏启动。它仍然是你社区地址上的网页版，而不是单独的桌面应用。使用**设置** → **安装到这台电脑**，那里会显示适用于你浏览器的步骤：
+
+- **Chrome、Edge 和其他 Chromium 浏览器**：地址栏中的安装图标，或浏览器菜单。
+- **Mac 上的 Safari**：在菜单栏中选择**文件** → **添加到程序坞**（macOS Sonoma 14 或更高版本）。
+- **Windows 上的 Firefox**（143 或更新版本）：地址栏中把本网站添加到任务栏的按钮。
+- **Mac 或 Linux 上的 Firefox**：Firefox 在这些系统上无法安装。在标签页中使用效果相同，Chrome 或 Edge（或 Mac 上的 Safari）可以安装。
+
+在手机上，请改用来自 Google Play、App Store 或 beanpool.org/android 的手机应用：它能保护好你的账户，无需额外设置即可收到通知，也不会产生第二个账户或图标。
 
 ## 保管好你的 12 个助记词
 

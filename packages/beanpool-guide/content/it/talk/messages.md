@@ -4,7 +4,7 @@ title: Messaggi
 summary: Avvia una chat, invia messaggi e foto, rispondi, invia reazioni, modifica, elimina, silenzia e gestisci la privacy.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Le tue chat. Le chat individuali sono protette da crittografia end-to-end. Tocca una chat per aprirla.
-source-hash: 97586b83d083d97e
+source-hash: b4fc359798ebff85
 ---
 
 ## Le tue chat
@@ -68,7 +68,7 @@ Usa questi pulsanti invece di riscrivere il messaggio: se è davvero arrivato al
 
 ## Rispondi, reagisci, modifica, elimina
 
-Sul telefono, tocca un messaggio, o tienilo premuto. Dal basso si apre un menu: la riga che hai scelto, sette emoji, poi queste voci, ciascuna solo dove si applica:
+Tocca un messaggio, o tienilo premuto. Dal basso si apre un menu: la riga che hai scelto, sette emoji, poi queste voci, ciascuna solo dove si applica. Con un mouse, fai clic sulla freccetta nell'angolo del messaggio, o fai clic destro sul messaggio, e il menu si apre accanto:
 
 - **Rispondi** lo cita sopra ciò che scriverai successivamente. Tocca la citazione in un messaggio inviato per tornare a ciò a cui risponde.
 - **Le emoji** reagiscono al messaggio. Toccane una per aggiungerla, tocca di nuovo la stessa per ritirarla. Una sola reazione a testa; toccarne una diversa la sostituisce. Le reazioni compaiono come un piccolo distintivo sotto il messaggio.
@@ -76,9 +76,7 @@ Sul telefono, tocca un messaggio, o tienilo premuto. Dal basso si apre un menu: 
 - **Modifica**, sui tuoi messaggi, per 15 minuti dopo l'invio. Il messaggio mostra poi **modificato**. Le foto non possono essere modificate.
 - **Elimina**, sui tuoi messaggi, in qualsiasi momento: non c'è limite di tempo. Chiede **Eliminare per tutti?** una sola volta. Il messaggio riporta poi **Questo messaggio è stato eliminato** per entrambi, e nessuno può reagire o rispondere ad esso.
 
-Lo stesso menu è nella chat di un gruppo. Vedi "Gruppi". Tocca fuori, o usa il tasto **Indietro** del telefono, per chiuderlo.
-
-Entrambe le app hanno **Rispondi**, **Reagisci**, **Modifica** ed **Elimina** (nella web app sono piccole parole su ciascun messaggio).
+Lo stesso menu è nella chat di un gruppo. Vedi "Gruppi". Tocca fuori, o usa il tasto **Indietro** del telefono o del browser, per chiuderlo. La chat resta dov'era.
 
 L'eliminazione rimuove le parole anche dal server della tua comunità, così un nuovo telefono che effettua l'accesso in seguito non le vedrà mai.
 

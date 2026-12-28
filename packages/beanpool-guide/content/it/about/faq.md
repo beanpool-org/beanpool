@@ -3,7 +3,7 @@ slug: faq
 title: Domande
 summary: Brevi risposte alle domande più frequenti dei membri.
 related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
-source-hash: 292be03c700fe69f
+source-hash: e17a161fa2a31221
 ---
 
 ## Chi gestisce la mia comunità?
@@ -82,4 +82,4 @@ Puoi eliminare il tuo account nelle Impostazioni. Prima completa o annulla event
 
 ## Qualcosa non va o potrebbe funzionare meglio. A chi lo segnalo?
 
-Per problemi con una persona o uno scambio, parla con gli amministratori della tua comunità. Per segnalare un annuncio, un evento o un post del Pulse, tocca la sua bandierina 🚩 **Segnala** (sul telefono, il pulsante di un annuncio indica **Segnala annuncio**). Nella chat di un gruppo, tocca un messaggio e poi **Segnala** per segnalarlo (nell'app web, **Segnala** sotto il messaggio). Nell'app web anche una chat con una singola persona ha **Segnala** nel suo menu **⋮**. Gli amministratori della tua comunità vengono avvisati. Scegli **Sicurezza dei minori** se un minore potrebbe essere a rischio. Vedi "Segnalare un problema". Per idee sull'app in sé, visita beanpool.org.
+Per problemi con una persona o uno scambio, parla con gli amministratori della tua comunità. Per segnalare un annuncio, un evento o un post del Pulse, tocca la sua bandierina 🚩 **Segnala** (sul telefono, il pulsante di un annuncio indica **Segnala annuncio**). Nella chat di un gruppo, tocca un messaggio e poi **Segnala** per segnalarlo (con un mouse, fai clic destro sul messaggio). Nell'app web anche una chat con una singola persona ha **Segnala** nel suo menu **⋮**. Gli amministratori della tua comunità vengono avvisati. Scegli **Sicurezza dei minori** se un minore potrebbe essere a rischio. Vedi "Segnalare un problema". Per idee sull'app in sé, visita beanpool.org.

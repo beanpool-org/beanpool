@@ -4,7 +4,7 @@ title: The Pulse
 summary: Apa yang dibuat dan dibagikan tetangga di platform lain, dalam satu umpan kabar.
 related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Tautan yang dibuat atau dibagikan tetangga di platform lain. Ketuk tautan untuk membukanya.
-source-hash: e1f03770457af4c5
+source-hash: efb38e0c0e335e46
 ---
 
 ## Apa itu The Pulse
@@ -17,6 +17,8 @@ The Pulse mengumpulkan apa yang diposting anggota komunitasmu di situs lain: vid
 
 - **Tetangga:** postingan dari saluran anggota. Tombol-tombol di sepanjang bagian atas memilih topik, seperti Makanan & bercocok tanam atau Perbaikan & penggunaan kembali. **Semua** menampilkan semuanya.
 - **Cara kerja:** video tentang cara kerja BeanPool. Lihat "Video cara kerja". Di ponsel, video-video itu memiliki jalurnya sendiri; di web app, video-video itu juga ada di feed, dan **Cara kerja** di sepanjang bagian atas hanya menampilkan video tersebut.
+
+Jika satu orang punya lima kiriman atau lebih secara berurutan, tiga yang pertama ditampilkan dan sisanya dilipat menjadi satu baris, seperti **12 lagi dari Ana**, yang membukanya saat kamu ketuk dan menutupnya saat kamu ketuk lagi.
 
 Tarik ke bawah untuk menyegarkan. Di web app, ketuk 🔄 di bagian atas sebagai gantinya.
 

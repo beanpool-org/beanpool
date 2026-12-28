@@ -3,7 +3,7 @@ slug: faq
 title: Maswali
 summary: Majibu mafupi kwa maswali ambayo wanachama huuliza mara nyingi.
 related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
-source-hash: 292be03c700fe69f
+source-hash: e17a161fa2a31221
 ---
 
 ## Nani anayeendesha jumuiya yangu?
@@ -82,4 +82,4 @@ Unaweza kufuta akaunti yako katika Mipangilio. Kwanza maliza au ghairi biashara 
 
 ## Kitu hakiko sawa au kingeweza kuwa bora zaidi. Nimwambie nani?
 
-Kwa matatizo yanayohusu mtu au biashara, zungumza na wasimamizi wa jumuiya yako. Ili kuripoti tangazo, tukio au chapisho la Mwenendo, gusa bendera yake ya **🚩 Ripoti** (kwenye simu, kitufe cha tangazo kinasema **Ripoti Tangazo**). Katika gumzo la kikundi, gusa ujumbe kisha **Ripoti** ili kuuripoti (kwenye programu ya wavuti, **Ripoti** chini yake). Kwenye programu ya wavuti, gumzo na mtu mmoja pia lina **Ripoti** kwenye menyu yake ya **⋮**. Wasimamizi wa jumuiya yako huarifiwa. Chagua **Usalama wa mtoto** ikiwa mtoto anaweza kuwa hatarini. Tazama "Kuripoti tatizo". Kwa mawazo kuhusu programu yenyewe, tembelea beanpool.org.
+Kwa matatizo yanayohusu mtu au biashara, zungumza na wasimamizi wa jumuiya yako. Ili kuripoti tangazo, tukio au chapisho la Mwenendo, gusa bendera yake ya **🚩 Ripoti** (kwenye simu, kitufe cha tangazo kinasema **Ripoti Tangazo**). Katika gumzo la kikundi, gusa ujumbe kisha **Ripoti** ili kuuripoti (ukiwa na kipanya, ubofye kulia). Kwenye programu ya wavuti, gumzo na mtu mmoja pia lina **Ripoti** kwenye menyu yake ya **⋮**. Wasimamizi wa jumuiya yako huarifiwa. Chagua **Usalama wa mtoto** ikiwa mtoto anaweza kuwa hatarini. Tazama "Kuripoti tatizo". Kwa mawazo kuhusu programu yenyewe, tembelea beanpool.org.

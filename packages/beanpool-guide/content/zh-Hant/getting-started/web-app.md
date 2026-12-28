@@ -3,7 +3,7 @@ slug: web-app
 title: 在網頁瀏覽器中使用 BeanPool
 summary: 網頁版擁有手機版的大部分功能。在瀏覽器中加入全球社群、透過登入找回帳號、在手機上同步相同帳號，以及網頁版按鈕名稱的不同之處。
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: aa32fbd54673080d
+source-hash: d1b26361995c2d39
 ---
 
 ## 同一個帳號，不同的螢幕
@@ -149,7 +149,14 @@ source-hash: aa32fbd54673080d
 
 ## 安裝
 
-在電腦上，你可以安裝網頁版應用程式，讓它像應用程式一樣在自己的視窗中開啟，並從 Dock 或工作列啟動：在瀏覽器網址列中找安裝圖示，或使用**設定** → **安裝到這台電腦**。它仍然是你社群位址上的網頁版應用程式，而不是另外的桌面應用程式。在手機上，請改用從 Google Play、App Store 或 beanpool.org/android 取得的手機應用程式：它能保護你的帳號安全，不需額外設定就能收到通知，也能避免建立第二個帳號或圖示。
+在電腦上，你可以安裝網頁版應用程式，讓它像應用程式一樣在自己的視窗中開啟，並從 Dock 或工作列啟動。它仍然是你社群位址上的網頁版應用程式，而不是另外的桌面應用程式。使用**設定** → **安裝到這台電腦**，那裡會顯示適用於你瀏覽器的步驟：
+
+- **Chrome、Edge 和其他 Chromium 瀏覽器**：網址列中的安裝圖示，或瀏覽器選單。
+- **Mac 上的 Safari**：在選單列中選擇**檔案** → **加入 Dock**（macOS Sonoma 14 或以上版本）。
+- **Windows 上的 Firefox**（143 或更新版本）：網址列中把本網站加到工作列的按鈕。
+- **Mac 或 Linux 上的 Firefox**：Firefox 在這些系統上無法安裝。在分頁中使用效果相同，Chrome 或 Edge（或 Mac 上的 Safari）可以安裝。
+
+在手機上，請改用從 Google Play、App Store 或 beanpool.org/android 取得的手機應用程式：它能保護你的帳號安全，不需額外設定就能收到通知，也能避免建立第二個帳號或圖示。
 
 ## 妥善保管 12 個助記詞
 

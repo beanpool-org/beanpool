@@ -3,7 +3,7 @@ slug: reporting
 title: Signaler un problème
 summary: Alerter les modérateurs de votre communauté à propos d'une annonce, d'un événement, d'une publication du Pouls, d'un projet, d'une entreprise, d'un message dans une discussion ou d'une publication du forum.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 8d8fb21383a67278
+source-hash: 1637f28852c85f87
 ---
 
 ## Ce que vous pouvez signaler
@@ -13,7 +13,7 @@ source-hash: 8d8fb21383a67278
 - **Un événement :** ouvrez-le et touchez **Signaler l'événement**.
 - **Une publication du Pouls :** touchez le petit drapeau dessus.
 - **Un projet ou une entreprise :** ouvrez-le et touchez **Signaler le projet** ou **Signaler l'entreprise** en bas.
-- **Un message dans une discussion :** dans la discussion d'un groupe ou une discussion avec une personne, sur le téléphone, touchez le message, puis **Signaler** dans le menu qui s'ouvre. Dans l'application web, touchez **Signaler** en dessous. Vous pouvez signaler les messages de n'importe qui, sauf les vôtres.
+- **Un message dans une discussion :** dans la discussion d'un groupe ou une discussion avec une personne, touchez le message, puis **Signaler** dans le menu qui s'ouvre. Avec une souris, cliquez sur la petite flèche au coin du message, ou faites un clic droit dessus. Vous pouvez signaler les messages de n'importe qui, sauf les vôtres.
 - **Une publication du forum :** touchez **⋯** dessus, puis **Signaler**. Voir « Le forum ».
 - **Une demande de message :** touchez **Signaler** sur la demande. Cela bloque aussi la personne qui l'a envoyée. Si elle a supprimé le message, ou si votre communauté ne l'accepte pas, votre signalement la concernant part sans ses mots. Elle reste tout de même bloquée.
 

@@ -3,7 +3,7 @@ slug: event-chat
 title: Chat sa event
 summary: Makipag-usap sa host at sa lahat ng pupunta sa isang event.
 related: events, messages, pin-locations, reporting
-source-hash: d816d1b3909789f2
+source-hash: 508178f9aa2840b9
 ---
 
 ## Sino ang kasama rito
@@ -25,6 +25,7 @@ Mag-type sa **Magpadala ng mensahe sa lahat ng pupunta…** at i-tap ang send bu
 ## Mabuting malaman
 
 - Ang mga event chat ay hindi naka-encrypt nang end-to-end. Mababasa ang mga ito ng host, ng bawat pupunta (kung saan nagpapasok ang host ng mga tao, ang mga pinapasok ng host), at ng mga taong nagpapatakbo ng server ng iyong komunidad. Sinasabi ito ng chat sa itaas ng kahon ng mensahe. Dahil nababasa ng server ang chat, hindi maaaring magpadala ng mga larawan sa isang event chat.
+- Para kopyahin ang isang mensahe, i-tap ito, pagkatapos ay **Kopyahin**. Kung may mouse, i-click ang maliit na arrow sa sulok nito, o i-right-click ito.
 - Maaaring alisin ng host ang anumang mensahe. I-tap ito, pagkatapos ay **Alisin**. Sinasabi nito pagkatapos na "inalis ng host".
 - Ang event chat ay walang tugon (reply), walang mga reaksyon, walang pag-edit, at walang pagbura ng iyong sariling mensahe — hindi katulad ng chat sa isang tao o chat ng isang grupo. Hilingin sa host na alisin ang isang bagay na pinagsisisihan mo. Kung buburahin mo ang iyong account, bawat mensaheng isinulat mo rito ay mababasang **Binura ang mensaheng ito**.
 - Kapag natapos o nakansela ang kaganapan, magiging read-only ang chat. Ang chat ng isang umuulit na kaganapan ay nananatiling bukas sa pagitan ng mga petsa: hanggang sa huling petsa nito kung nagtakda ang host ng **HANGGANG**, at hanggang sa kanselahin ng host ang kaganapan kung hindi. Tatlumpung araw pagkatapos ng pagtatapos, mawawala na ito.

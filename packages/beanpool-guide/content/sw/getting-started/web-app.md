@@ -3,7 +3,7 @@ slug: web-app
 title: Kutumia BeanPool kwenye kivinjari
 summary: Programu ya wavuti hufanya mengi sawa na ya simu. Kujiunga na jumuiya ya kimataifa kwenye kivinjari, kurejesha akaunti, kuiweka kwenye simu, na tofauti za majina ya vitufe.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: aa32fbd54673080d
+source-hash: d1b26361995c2d39
 ---
 
 ## Akaunti ileile, skrini tofauti
@@ -149,7 +149,14 @@ Uliomba jumuiya nyingine ikuruhusu kuingia, kutoka kwenye kadi ya **Tafuta jumui
 
 ## Kuisakinisha
 
-Kwenye kompyuta, unaweza kusakinisha programu ya wavuti ili ifunguke katika dirisha lake lenyewe, kama programu, kutoka kwenye gati (dock) au upau wa kazi wako: tafuta aikoni ya kusakinisha kwenye upau wa anwani wa kivinjari chako, au tumia **Mipangilio** → **Sakinisha kwenye kompyuta hii**. Bado ni programu ya wavuti kwenye anwani ya jumuiya yako, si programu tofauti ya kompyuta. Kwenye simu, tumia programu ya simu kutoka Google Play, App Store, au beanpool.org/android badala yake: inaweka akaunti yako salama, inapata arifa bila kuweka kitu kingine chochote, na inaepuka kutengeneza akaunti au aikoni ya pili.
+Kwenye kompyuta, unaweza kusakinisha programu ya wavuti ili ifunguke katika dirisha lake lenyewe, kama programu, kutoka kwenye gati (dock) au upau wa kazi wako. Bado ni programu ya wavuti kwenye anwani ya jumuiya yako, si programu tofauti ya kompyuta. Tumia **Mipangilio** → **Sakinisha kwenye kompyuta hii**, ambayo inaonyesha hatua za kivinjari chako:
+
+- **Chrome, Edge na vivinjari vingine vya Chromium**: aikoni ya kusakinisha kwenye upau wa anwani, au menyu ya kivinjari.
+- **Safari kwenye Mac**: katika upau wa menyu, **File** → **Add to Dock** (macOS Sonoma 14 au mpya zaidi).
+- **Firefox kwenye Windows** (143 au mpya zaidi): kitufe kwenye upau wa anwani kinachoongeza tovuti hii kwenye upau wako wa kazi.
+- **Firefox kwenye Mac au Linux**: Firefox haiwezi kuisakinisha huko. Inafanya kazi vivyo hivyo katika kichupo, na Chrome au Edge (au Safari kwenye Mac) zinaweza kuisakinisha.
+
+Kwenye simu, tumia programu ya simu kutoka Google Play, App Store, au beanpool.org/android badala yake: inaweka akaunti yako salama, inapata arifa bila kuweka kitu kingine chochote, na inaepuka kutengeneza akaunti au aikoni ya pili.
 
 ## Weka maneno yako 12
 

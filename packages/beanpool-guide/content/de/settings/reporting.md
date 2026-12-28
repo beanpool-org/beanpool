@@ -3,7 +3,7 @@ slug: reporting
 title: Ein Problem melden
 summary: Den Moderatoren deiner Community einen Beitrag, ein Event, einen Puls-Beitrag, ein Projekt, einen Betrieb, eine Nachricht in einem Chat oder einen Beitrag im Forum melden.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 8d8fb21383a67278
+source-hash: 1637f28852c85f87
 ---
 
 ## Was du melden kannst
@@ -13,7 +13,7 @@ source-hash: 8d8fb21383a67278
 - **Eine Veranstaltung:** Öffne sie und tippe auf **Veranstaltung melden**.
 - **Ein Puls-Beitrag:** Tippe auf die Flagge darauf.
 - **Ein Projekt oder ein Betrieb:** Öffne das Element und tippe ganz unten auf **Projekt melden** oder **Betrieb melden**.
-- **Eine Nachricht in einem Chat:** Tippe auf dem Smartphone in einem Gruppenchat oder einem Chat mit einer Person auf die Nachricht und dann im Menü, das sich öffnet, auf **Melden**. In der Web-App tippe darunter auf **Melden**. Du kannst die Nachricht jeder Person melden, nur nicht deine eigene.
+- **Eine Nachricht in einem Chat:** Tippe in einem Gruppenchat oder einem Chat mit einer Person auf die Nachricht und dann im Menü, das sich öffnet, auf **Melden**. Mit der Maus klickst du auf den kleinen Pfeil an der Ecke der Nachricht oder machst einen Rechtsklick auf sie. Du kannst die Nachricht jeder Person melden, nur nicht deine eigene.
 - **Ein Beitrag im Forum:** Tippe darauf auf **⋯** und dann auf **Melden**. Siehe „Das Forum“.
 - **Eine Nachrichtenanfrage:** Tippe bei der Anfrage auf **Melden**. Damit blockierst du auch die Person, die sie gesendet hat. Hat die Person die Nachricht gelöscht oder nimmt deine Community die Nachricht nicht an, geht deine Meldung über die Person ohne den Wortlaut der Nachricht ein. Die Person bleibt trotzdem blockiert.
 

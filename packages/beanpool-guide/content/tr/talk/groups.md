@@ -4,7 +4,7 @@ title: Gruplar
 summary: Gruplarınız ve sohbetleri, grup içinde konuşma, grup kurma, insanları davet etme, davetle katılma ve grubun kendi oylamaları.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Gruplarınız ve sohbetleri. Bir grup başlatın, insanları davet edin veya birlikte konuşup oylamak için açın.
-source-hash: 4e7f3ce580dbc60c
+source-hash: 70ef6283baa1e169
 ---
 
 ## Bir grubun ne olduğu
@@ -69,14 +69,14 @@ Bir grubun sohbeti uçtan uca şifrelidir: topluluğunuzun sunucusunu işleten k
 - Bir üye tarafından yazıldığı doğrulanamayan bir mesaj **Doğrulanmamış** olarak, kimseye ait olmadan **Bu mesaj doğrulanamadı.** ifadesiyle görünür. Anahtarı henüz telefonunuza ulaşmamış bir mesajda **Bu mesajın anahtarı bekleniyor.** yazar.
 - Topluluğunuzun sunucusu eskiyse ve grup sohbetlerini henüz kilitleyemiyorsa, sohbet sunucunun bunu okuyabileceğini ve sunucu güncellendiğinde kilitleneceğini söyler. Güncellendiğinde, grubun sunucunun okuyabildiği önceki mesajları kaldırılır ve sohbette bir satır bunu belirtir. Önceki her mesajda **Bu sohbet kilitlendiğinde önceki bir mesaj kaldırıldı** yazar ve art arda gelen birkaç mesaj tek bir satır olarak gösterilir, örneğin **Bu sohbet kilitlendiğinde önceki 11 mesaj kaldırıldı**.
 
-Web uygulamasında grup sohbetleriniz 👥 ile işaretlenmiş olarak **Sohbet** bölümündedir. Telefonda olduğu gibi uçtan uca şifreli olarak orada okuyabilir ve yazabilirsiniz: yanıtlayabilir, tepki verebilir, 15 dakika boyunca düzenleyebilir, silebilir, kaldırabilir, bildirimleri sessize alabilir, sohbette arama yapabilir ve başkasının mesajını bildirebilirsiniz (altındaki **Bildir** ile). Grubu açmak için sohbetinin üst kısmındaki grup adına dokunun. Sohbetin **⋮** menüsünde **Grup bilgisi**, **Kişileri davet et** (koordinatörler), **Bildirimleri sessize al** ve **Bu sohbette ara** bulunur. Bir girişimin sohbeti şifrelenmez: bkz. "Mesajlar".
+Web uygulamasında grup sohbetleriniz 👥 ile işaretlenmiş olarak **Sohbet** bölümündedir. Telefonda olduğu gibi uçtan uca şifreli olarak orada okuyabilir ve yazabilirsiniz: yanıtlayabilir, tepki verebilir, 15 dakika boyunca düzenleyebilir, silebilir, kaldırabilir, bildirimleri sessize alabilir, sohbette arama yapabilir ve başkasının mesajını bildirebilirsiniz (menüsündeki **Bildir** ile). Grubu açmak için sohbetinin üst kısmındaki grup adına dokunun. Sohbetin **⋮** menüsünde **Grup bilgisi**, **Kişileri davet et** (koordinatörler), **Bildirimleri sessize al** ve **Bu sohbette ara** bulunur. Bir girişimin sohbeti şifrelenmez: bkz. "Mesajlar".
 
 ## Grup sohbetinde konuşma
 
-Grup sohbeti tam olarak bir kişiyle yapılan sohbet gibi çalışır. Telefonda bir mesaja dokunun ya da basılı tutun; alttan bir menü açılır (web uygulamasında sözcükler her mesajın altındadır):
+Grup sohbeti tam olarak bir kişiyle yapılan sohbet gibi çalışır. Bir mesaja dokunun ya da basılı tutun; alttan bir menü açılır (fareyle, köşesindeki küçük oka tıklayın veya mesaja sağ tıklayın; menü yanında açılır):
 
 - **Yanıtla**, bir sonraki yazacağınız şeyin üzerinde alıntılar. Neye yanıt verdiğine geri dönmek için alıntıya dokunun.
-- **Tepki ver**: telefonda menünün üstündeki yedi emoji. Her biri için bir tane; geri almak için tekrar dokunun. Tepkiler mesajın altında bir rozet olarak görünür.
+- **Tepki ver**: menünün üstündeki yedi emoji. Her biri için bir tane; geri almak için tekrar dokunun. Tepkiler mesajın altında bir rozet olarak görünür.
 - **Kopyala** mesajın sözlerini panoya kopyalar.
 - Kendi mesajlarınızda 15 dakika boyunca **Düzenle**. Mesaj daha sonra **düzenlendi** olarak gösterilir. Fotoğraflar düzenlenemez.
 - Kendi mesajlarınızda istediğiniz zaman **Sil**. Bir kez **Herkesten silinsin mi?** diye sorar ve mesaj daha sonra gruptaki herkes için **Bu mesaj silindi** olarak görünür.

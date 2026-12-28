@@ -1,10 +1,12 @@
 import { render, screen, act, waitFor, fireEvent, createEvent, cleanup, within } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach, onTestFinished, type Mock } from 'vitest';
 import React from 'react';
+import { flushSync } from 'react-dom';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { setLanguage } from '@beanpool/core';
-import { BRAND_SETS, brandCssVariableMap, contrastRatio } from '@beanpool/core/brand-colours';
+import { BRAND_SETS, brandGreys, brandGrounds, contrastRatio } from '@beanpool/core/brand-colours';
+import { messageArrow, messageOffers, openMessageMenu, pressInMessageMenu } from '../message-menu.test-support';
 import { MessagesPage } from './MessagesPage';
 import type { BeanPoolIdentity } from '../lib/identity';
 import { getConversations, getConversationMessages, getEventChat, postEventChatMessage, createConversationApi, sendMessageApi, editMessageApi, createGroup, getGroupChat, reportAbuse, type Conversation, type ApiMessage } from '../lib/api';
@@ -1314,6 +1316,85 @@ describe('MessagesPage: paste or drop a picture into a chat', () => {
         expect(sendMessageApi).not.toHaveBeenCalled();
     });
 
+    /**
+     * With a photo waiting, a key belongs to what is open in front of it. Two listeners on the window hear it, the page's and
+     * the open menu's, in the order they were added: the page adds its own again each time it draws. So each case runs both
+     * ways: the menu opened last, and the page drawn last. A real browser lets React draw between two listeners, so by the
+     * second one the menu may be gone from the page: `draws` does that here, where a test's event would hold it back.
+     */
+    describe('what is open in front of a waiting photo has the keys', () => {
+        const LINE = 'the back fence';
+        const row = (testId: string) => fireEvent.click(screen.getByTestId(testId));
+        const inFront: Array<[string, { open: () => void; shown: () => Element | null }]> = [
+            ['a message\'s menu', { open: () => { openMessageMenu(screen.getByText(LINE)); }, shown: () => screen.queryByTestId('message-menu') }],
+            ['the chat\'s own menu', { open: () => row('dm-chat-menu-toggle'), shown: () => screen.queryByTestId('chat-menu') }],
+            ['how long to mute for, in that menu', { open: () => { row('dm-chat-menu-toggle'); row('chat-menu-mute'); }, shown: () => screen.queryByTestId('chat-menu') }],
+            ['Delete for everyone?', { open: () => { openMessageMenu(screen.getByText(LINE)); row('message-menu-delete'); }, shown: () => screen.queryByRole('heading', { name: 'Delete for everyone?' }) }],
+        ];
+        /** Closes on Escape and marks the key as nobody's, as a group's page does (GroupDetailModal.tsx). */
+        function Sheet() {
+            const [open, setOpen] = React.useState(true);
+            React.useEffect(() => {
+                const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+                window.addEventListener('keydown', onKey);
+                return () => window.removeEventListener('keydown', onKey);
+            }, []);
+            return open ? <div role="dialog" aria-modal="true" data-testid="sheet" /> : null;
+        }
+        /** A page App draws over the chat, as a member's profile (held to its source below): it closes on Escape, and is no dialog, as the side menu beside it stays in use. */
+        function PageOver() {
+            const [open, setOpen] = React.useState(true);
+            React.useEffect(() => {
+                const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); setOpen(false); } };
+                window.addEventListener('keydown', onKey);
+                return () => window.removeEventListener('keydown', onKey);
+            }, []);
+            return open ? <div className="page-overlay z-[110]" data-testid="page-over"><h2>Bob</h2></div> : null;
+        }
+        it('the pages App draws over a chat are marked so, by the class that places them', () => {
+            for (const page of ['PublicProfilePage', 'TreasuryDetailPage', 'ShopDetailPage', 'ToolsPage']) expect(readFileSync(path.join(__dirname, `${page}.tsx`), 'utf8').includes(' className="page-overlay z-[110]'), page).toBe(true);
+            expect(readFileSync(path.join(__dirname, '../App.tsx'), 'utf8')).toMatch(/data-testid="settings-overlay" className="page-overlay"/);
+        });
+        const draws = () => flushSync(() => {});
+        afterEach(() => window.removeEventListener('keydown', draws));
+
+        for (const last of ['opened', 'page'] as const) {
+            for (const [name, front] of [...inFront, ['a sheet that marks no key', { open: () => { render(<Sheet />); }, shown: () => screen.queryByTestId('sheet') }] as const,
+                ['a member\'s profile over the chat', { open: () => { render(<PageOver />); }, shown: () => screen.queryByTestId('page-over') }] as const]) {
+                it(`${name}, ${last === 'opened' ? 'opened last' : 'the page drawn last'}: Escape closes only that, Enter sends nothing, and the next Escape drops the photo`, async () => {
+                    mockMessagesByConv['conv-1'] = [{ id: 'm-1', conversationId: 'conv-1', authorPubkey: 'my-pubkey', ciphertext: LINE, nonce: '00000', timestamp: new Date(Date.now() - 60_000).toISOString() } as ApiMessage];
+                    const view = render(<MessagesPage identity={mockIdentity} openConversationId="conv-1" />);
+                    const composer = await screen.findByPlaceholderText('Message...');
+                    await screen.findByText(LINE);
+                    await act(async () => {});
+                    fireEvent.paste(composer, { clipboardData: imageClipboard(pictureFile()) });
+                    await screen.findByTestId('chat-image-preview');
+
+                    front.open();
+                    expect(front.shown()).not.toBeNull();
+                    window.addEventListener('keydown', draws);
+                    if (last === 'page') view.rerender(<MessagesPage identity={{ ...mockIdentity }} openConversationId="conv-1" />);
+
+                    // Enter with the keys on what is no button: a dialog's heading, where they start.
+                    const heading = front.shown()!.querySelector('h2') ?? front.shown()!;
+                    fireEvent.keyDown(heading, { key: 'Enter' });
+                    await act(async () => {});
+                    expect(sendMessageApi).not.toHaveBeenCalled();
+                    expect(front.shown()).not.toBeNull();
+
+                    fireEvent.keyDown(document.activeElement ?? document.body, { key: 'Escape' });
+                    await act(async () => {});
+                    expect(front.shown()).toBeNull();
+                    expect(screen.getByTestId('chat-image-preview')).toBeInTheDocument();
+
+                    fireEvent.keyDown(document.activeElement ?? document.body, { key: 'Escape' });
+                    await waitFor(() => expect(screen.queryByTestId('chat-image-preview')).not.toBeInTheDocument());
+                    expect(sendMessageApi).not.toHaveBeenCalled();
+                });
+            }
+        }
+    });
+
     it('Enter sends the previewed picture instead of the text underneath it', async () => {
         const composer = await openDm();
         fireEvent.change(composer, { target: { value: 'look at this' } });
@@ -1632,7 +1713,7 @@ describe('MessagesPage: a DM that cannot be locked is not sent (PR #1283 review)
             } as ApiMessage],
         };
         const composer = await openDm();
-        await act(async () => { fireEvent.click(await screen.findByRole('button', { name: 'Edit message' })); });
+        await pressInMessageMenu(await screen.findByText('meet at 6'), 'edit');
         fireEvent.change(composer, { target: { value: 'actually 7' } });
         await pressEnter(composer);
 
@@ -1677,7 +1758,7 @@ describe('MessagesPage: a DM that cannot be locked is not sent (PR #1283 review)
     });
 
     describe('15-minute edit window explanation', () => {
-        it('no sentence on old own messages until their actions are opened; opening shows it once', async () => {
+        it('no sentence on old own messages until a menu is opened; it shows once there, under a greyed Edit that does nothing', async () => {
             mockMessagesByConv = {
                 'conv-1': [
                     { id: 'm1', conversationId: 'conv-1', authorPubkey: 'my-pubkey', ciphertext: 'old msg 1', nonce: '00000', timestamp: new Date(Date.now() - 16 * 60 * 1000).toISOString() } as ApiMessage,
@@ -1692,15 +1773,18 @@ describe('MessagesPage: a DM that cannot be locked is not sent (PR #1283 review)
             // 4 old messages: zero sentences before any click
             expect(screen.queryAllByText('You can edit a message for 15 minutes after sending it.')).toHaveLength(0);
 
-            // Reaching for Edit / opening actions shows it once for that message
-            const editButtons = screen.getAllByRole('button', { name: 'Edit message' });
-            expect(editButtons).toHaveLength(4);
-            fireEvent.click(editButtons[0]);
-
+            for (const n of [2, 3, 4]) expect(messageOffers(screen.getByText(`old msg ${n}`))).toContain('editClosed');
+            const menu = openMessageMenu(screen.getByText('old msg 1'));
+            const edit = within(menu).getByTestId('message-menu-edit-closed');
+            expect(edit).toHaveAccessibleName('Edit You can edit a message for 15 minutes after sending it.');
+            expect(edit).toHaveAttribute('aria-disabled', 'true');
+            fireEvent.click(edit);
             expect(screen.getAllByText('You can edit a message for 15 minutes after sending it.')).toHaveLength(1);
+            expect(screen.getByTestId('message-menu')).toBeInTheDocument();
+            expect(screen.queryByPlaceholderText('Edit message...')).toBeNull();
         });
 
-        it('shows the pencil edit button and no explanation when own DM message is 14 minutes old', async () => {
+        it('offers Edit and no explanation when own DM message is 14 minutes old', async () => {
             mockMessagesByConv = {
                 'conv-1': [{
                     id: 'msg-fresh', conversationId: 'conv-1', authorPubkey: 'my-pubkey',
@@ -1711,11 +1795,12 @@ describe('MessagesPage: a DM that cannot be locked is not sent (PR #1283 review)
             render(<MessagesPage identity={mockIdentity} openConversationId="conv-1" />);
             await screen.findByText('within window text');
 
-            expect(screen.getByRole('button', { name: 'Edit message' })).toBeInTheDocument();
+            const menu = openMessageMenu(screen.getByText('within window text'));
+            expect(within(menu).getByTestId('message-menu-edit').textContent).toBe('Edit');
             expect(screen.queryByText('You can edit a message for 15 minutes after sending it.')).toBeNull();
         });
 
-        it('shows no explanation and no edit button for someone else\'s message at 16 minutes old', async () => {
+        it('offers no Edit and no explanation on someone else\'s message at 16 minutes old', async () => {
             mockMessagesByConv = {
                 'conv-1': [{
                     id: 'msg-peer-old', conversationId: 'conv-1', authorPubkey: 'peer-pubkey',
@@ -1724,13 +1809,14 @@ describe('MessagesPage: a DM that cannot be locked is not sent (PR #1283 review)
                 } as ApiMessage],
             };
             render(<MessagesPage identity={mockIdentity} openConversationId="conv-1" />);
-            await screen.findByText('peer old text');
-
-            expect(screen.queryByRole('button', { name: 'Edit message' })).toBeNull();
+            const offers = messageOffers(await screen.findByText('peer old text'));
+            expect(offers).toContain('reply');
+            expect(offers).not.toContain('edit');
+            expect(offers).not.toContain('editClosed');
             expect(screen.queryByText('You can edit a message for 15 minutes after sending it.')).toBeNull();
         });
 
-        it('shows the explanation when own group chat message is 16 minutes old and its actions are opened', async () => {
+        it('shows the explanation when own group chat message is 16 minutes old and its menu is opened', async () => {
             mockConversations = [{
                 id: 'group-1', type: 'group_thread' as any, name: 'Garden crew',
                 participants: ['my-pubkey', 'peer-pubkey'], createdBy: 'my-pubkey',
@@ -1748,8 +1834,7 @@ describe('MessagesPage: a DM that cannot be locked is not sent (PR #1283 review)
             await screen.findByText('group past window text');
 
             expect(screen.queryByText('You can edit a message for 15 minutes after sending it.')).toBeNull();
-            const editBtn = screen.getByRole('button', { name: 'Edit message' });
-            fireEvent.click(editBtn);
+            openMessageMenu(screen.getByText('group past window text'));
             expect(screen.getByText('You can edit a message for 15 minutes after sending it.')).toBeInTheDocument();
         });
 
@@ -1763,12 +1848,11 @@ describe('MessagesPage: a DM that cannot be locked is not sent (PR #1283 review)
                 } as ApiMessage],
             };
             render(<MessagesPage identity={mockIdentity} openConversationId="conv-1" />);
-            await screen.findByText('deleted msg');
-            expect(screen.queryByRole('button', { name: 'Edit message' })).toBeNull();
+            expect(messageOffers(await screen.findByText('deleted msg'))).toEqual([]);
             expect(screen.queryByText('You can edit a message for 15 minutes after sending it.')).toBeNull();
         });
 
-        it('contrast of the sentence colour token on the own bubble, as the app draws it, meets 4.5:1 in every set (Light, Classic, Dark)', async () => {
+        it('the sentence, muted on the menu it is drawn in, meets 4.5:1 in every set (Light, Classic, Dark)', async () => {
             mockMessagesByConv = {
                 'conv-1': [{
                     id: 'msg-contrast', conversationId: 'conv-1', authorPubkey: 'my-pubkey',
@@ -1779,34 +1863,20 @@ describe('MessagesPage: a DM that cannot be locked is not sent (PR #1283 review)
             render(<MessagesPage identity={mockIdentity} openConversationId="conv-1" />);
             await screen.findByText('contrast test text');
 
-            const editBtn = screen.queryByRole('button', { name: 'Edit message' });
-            if (editBtn) fireEvent.click(editBtn);
-
-            const sentence = screen.getByText('You can edit a message for 15 minutes after sending it.');
-            const varMatch = /var\((--[a-z0-9-]+)\)/.exec(sentence.style.color);
-            expect(varMatch, 'must use a central CSS variable token, not a raw rgba/hex').not.toBeNull();
-
-            const token = varMatch![1];
-            // The ground is the bubble the app draws around the sentence, read from its own style and resolved per set from
-            // the library, never a copied hex: the own bubble moved from the old accent to the sage fill in T1, and a
-            // pinned '#809380' went on passing the old ink while the bubble under it changed.
-            const bubble = sentence.closest('[data-testid="chat-bubble"]') as HTMLElement | null;
-            expect(bubble, 'the sentence is drawn inside the own bubble').not.toBeNull();
-            const bubbleMatch = /^var\((--[a-z0-9-]+)\)$/.exec(bubble!.style.background);
-            expect(bubbleMatch, 'the own bubble must be a central CSS variable token').not.toBeNull();
-            const bubbleToken = bubbleMatch![1];
-
+            const menu = openMessageMenu(screen.getByText('contrast test text'));
+            // The ink and the ground are read off what is drawn, never a copied hex: the row's own colour (tailwind.config.js gives
+            // text-text-muted and nature-900 the library's, per set), on the menu's white, or in the dark sets on nature-900.
+            const row = screen.getByText('You can edit a message for 15 minutes after sending it.').closest('button')!;
+            expect(row.className).toContain('text-text-muted');
+            expect(row.className).not.toMatch(/(^| )(dark:)?(text-bp-ink-danger|opacity-)/);
+            expect(menu.className).toMatch(/(^| )bg-white dark:bg-nature-900( |$)/);
             for (const set of BRAND_SETS) {
-                const vars = brandCssVariableMap(set);
-                const ink = vars[token];
-                const ground = vars[bubbleToken];
-                expect(ink, `${token} in ${set}`).toBeDefined();
-                expect(ground, `${bubbleToken} in ${set}`).toBeDefined();
-                expect(contrastRatio(ink, ground), `${token} on ${bubbleToken} in ${set}`).toBeGreaterThanOrEqual(4.5);
+                const ground = set === 'light' ? '#ffffff' : brandGrounds(set).web.ramp['900'];
+                expect(contrastRatio(brandGreys(set).text.web.muted, ground), `the reason in ${set}`).toBeGreaterThanOrEqual(4.5);
             }
         });
 
-        it('clicking an expired Edit gives the sentence role="status" and keeps focus off body', async () => {
+        it('an expired Edit keeps the keys in the menu, and once it closes they are the composer\'s to keep', async () => {
             mockMessagesByConv = {
                 'conv-1': [{
                     id: 'msg-expired-edit', conversationId: 'conv-1', authorPubkey: 'my-pubkey',
@@ -1815,28 +1885,26 @@ describe('MessagesPage: a DM that cannot be locked is not sent (PR #1283 review)
                 } as ApiMessage],
             };
             const { container } = render(<MessagesPage identity={mockIdentity} openConversationId="conv-1" />);
-            await screen.findByText('expired edit text');
+            const words = await screen.findByText('expired edit text');
 
-            const editBtn = screen.getByRole('button', { name: 'Edit message' });
+            const editBtn = within(openMessageMenu(words)).getByTestId('message-menu-edit-closed');
             editBtn.focus();
             fireEvent.click(editBtn);
+            expect(document.activeElement).toBe(editBtn);
+            fireEvent.keyDown(window, { key: 'Escape' });
+            expect(document.activeElement).toBe(messageArrow(words));
 
-            const sentence = screen.getByText('You can edit a message for 15 minutes after sending it.');
-            expect(sentence).toHaveAttribute('role', 'status');
-            expect(document.activeElement).not.toBe(document.body);
-
-            // Re-rendering (e.g. typing in composer) must not steal focus back to the status notice
+            // Re-rendering (e.g. typing in composer) must not steal focus back to the message
             const textarea = container.querySelector('textarea')!;
             textarea.focus();
             expect(document.activeElement).toBe(textarea);
             fireEvent.change(textarea, { target: { value: 'drafting next message' } });
             expect(document.activeElement).toBe(textarea);
 
-            // Focus falling to <body> later (the composer is disabled while a message sends) must not pull it back to the notice
+            // Focus falling to <body> later (the composer is disabled while a message sends) must not pull it back to the message
             textarea.blur();
             expect(document.activeElement).toBe(document.body);
             fireEvent.change(textarea, { target: { value: 'a re-render while focus is on body' } });
-            expect(sentence).toBeInTheDocument();
             expect(document.activeElement).toBe(document.body);
         });
     });

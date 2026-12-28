@@ -103,6 +103,8 @@ import {
     hostLetsInLabel, hostLetsInHint, hostLetsInOffWarning, hostLetsInDefault, privateNoteHelper,
 } from '../lib/events';
 
+type PinSource = 'mine' | 'pin' | null;
+
 // The map's list read, and whether a listing pushed over the live feed belongs on it (lib/live-posts).
 const MAP_LIST_FILTER = { types: CLIENT_POST_TYPES };
 const fitsMapList = (p: MarketplacePost) => postFitsList(p, MAP_LIST_FILTER);
@@ -157,7 +159,7 @@ const MAP_LEAFLET_CSS = `
     }
     .leaflet-control-attribution {
         background: rgba(255, 255, 255, 0.7) !important;
-        color: #6b7280 !important; /* text-nature-500 */
+        color: #6b7280 !important; /* grey-500 */
         font-size: 10px !important;
         border-top-left-radius: 8px;
     }
@@ -355,7 +357,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // The kind of the form Back was pressed on: the chooser shows it pressed. None on a new opening.
     const [chooserFrom, setChooserFrom] = useState<'offer' | 'need' | 'poll' | 'event' | null>(null);
     // The pin as it was when the pin step opened, for its Cancel. Written by openPinStep only, the one way in.
-    const pinBeforeRef = useRef<{ lat: number; lng: number; approximate: boolean; exact: { lat: number; lng: number } | null } | null>(null);
+    const pinBeforeRef = useRef<{ lat: number; lng: number; approximate: boolean; exact: { lat: number; lng: number } | null; source: PinSource } | null>(null);
     // Which opening of the composer this is: a send that answers after the member left it asks and opens nothing.
     const composerSession = useRef(0);
     // The page gone is the form left too.
@@ -377,6 +379,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     const [postLat, setPostLat] = useState<number | null>(null);
     const [postLng, setPostLng] = useState<number | null>(null);
     const [pinDropMode, setPinDropMode] = useState(false);
+    // Which button set that pin: lights "My location" or "Drop a pin". A kept or copied pin doesn't say, and neither is lit.
+    const [pinSource, setPinSource] = useState<PinSource>(null);
     const pinDropMarkerRef = useRef<L.Marker | null>(null);
     const [postApproximate, setPostApproximate] = useState(false);
     // The spot a new pin was placed at, kept while the pin shows Approximate, so the member can still choose it.
@@ -547,10 +551,10 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // Poll or an Event posted from the topic's draft, a refusal's close. The listing's own post reads it before it closes.
     // Declared above the openDraft effect, so on a first render with a draft this clears first and the draft's topic stays.
     // The unfinished post kept in this browser (below) carries the topic, so a Need from a topic that waits while the page is
-    // gone ("See my Offer" leaves the Map) is still linked once it posts: a composer closed lets the kept topic go too, and
-    // the kept pin, as every close takes the pin off the map (the ✕). Only a close: the page mounting shut keeps them, for
-    // the kept post read just below. And only the topic and pin of a post the form held: a kept post a door left outside the
-    // form (`keptAside`, below) keeps its own (invariant A).
+    // gone ("See my Offer" leaves the Map) is still linked once it posts: a composer closed lets the kept topic go too. Only a
+    // close: the page mounting shut keeps it, for the kept post read just below. And only the topic of a post the form held: a
+    // kept post a door left outside the form (`keptAside`, below) keeps its own (invariant A). The pin stays with the words, as
+    // the phone's draft keeps it (closeNewPost).
     const composerWasOpen = useRef(false);
     useEffect(() => {
         if (showNewPost) { composerWasOpen.current = true; return; }
@@ -568,7 +572,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         if (keptAside.current) return;
         if (asking) { setKeptAside(); return; }
         const pending = keptPending.current;
-        if (pending) keptPending.current = { ...pending, post: { ...pending.post, topic: null, pin: null } };
+        if (pending) keptPending.current = { ...pending, post: { ...pending.post, topic: null } };
         if (identity?.publicKey) keptPostClosed(identity.publicKey);
     }, [showNewPost, identity?.publicKey]);
     // The Need door (DESIGN-credit-unlock-offer-fable.md §2.7, "What they typed is kept"; the phone's FO3 the same): the Need the
@@ -617,7 +621,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // changes it; `doorArm`: a door has just put its draft in, read as the form next draws.
     const doorPrint = useRef<string | null>(null);
     const doorArm = useRef(false);
-    // A kept post's pin put back but not yet drawn on the map (the effect below putKeptIn).
+    // A pin the form holds that is not on the map: a kept post's put back, or one a close took off it (the effect below putKeptIn).
     const keptPinToDraw = useRef<KeptPost['pin']>(null);
     function putKeptIn(kept: KeptPost) {
         keptAside.current = false;
@@ -636,15 +640,15 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         const pin = kept.pin;
         keptPinToDraw.current = pin;
         if (pin) {
-            setPostLat(pin.lat); setPostLng(pin.lng); setPostApproximate(pin.approximate);
+            setPostLat(pin.lat); setPostLng(pin.lng); setPostApproximate(pin.approximate); setPinSource(null);
             exactPinRef.current = null;
             setPinDropMode(false);
         }
         doorPrint.current = kept.door ? keptPostPrint(kept) : null;
         setResumed(true);
     }
-    // A kept pin put back as the page mounts (before the map is drawn) or while the composer is shut (keptPinToDraw, above):
-    // drawn on the map once both are there, as a pin placed in the open composer is. Only while the form still holds that pin.
+    // A pin put back as the page mounts (before the map is drawn) or while the composer is shut (keptPinToDraw, above): drawn on
+    // the map once both are there, as a pin placed in the open composer is. Only while the form still holds that pin.
     useEffect(() => {
         const at = keptPinToDraw.current;
         if (!showNewPost || !at || !mapRef.current) return;
@@ -889,7 +893,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         else {
             const begunHere = !!formKept.current;
             setKeptAside();
-            // Begun in this form and sent as a poll or an event: its topic and pin go with the form, as a close lets them go.
+            // Begun in this form and sent as a poll or an event: its topic goes with the form, as a close lets it go.
             if (begunHere) keptPostClosed(author);
             keptAside.current = !!readComposerPost(author);
         }
@@ -1705,7 +1709,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
 
     /**
      * The page's own change of who the form is for, never the member's (THE AUDIENCE): what was written for a group, under any
-     * kind, goes first. Called before the form's new words are put in.
+     * kind, goes first. A host who can't host for the new audience is Me, as when the member changes it. Called before the
+     * form's new words are put in.
      */
     function audienceBecomes(next: Audience) {
         const now = audienceNow.current;
@@ -1715,10 +1720,12 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 blankListing();
                 resetEventWords();
                 resetPoll();
+                takeKeptPinOff(); // where it is was the group's to know, as its words were
             }
         }
         audienceNow.current = next; // before the next draw, for a door that changes it twice
         setAudience(next);
+        setEventHost(host => (hostFits(host, next) ? host : 'me'));
     }
 
     /** The member's own change of it, in the open form: the words stay. A host who can't host for the new audience is Me. */
@@ -2176,7 +2183,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         setNewPostCashAlsoNeeded(n.cashAlsoNeeded); setNewPostReach(n.reach); setNewPostReachPeers(n.reachPeers);
         putPhotosIn(n.photos); notePhotosLeftOut(0, 0); resetNewPostFocus(n.photos, n.focus); setNewPostPhotoHint(null);
         draftTopicRef.current = n.topic;
-        setPostLat(n.lat); setPostLng(n.lng); setPostApproximate(n.approximate);
+        setPostLat(n.lat); setPostLng(n.lng); setPostApproximate(n.approximate); setPinSource(null);
         exactPinRef.current = n.exact;
         if (n.lat != null && n.lng != null) placePreviewPin(n.lat, n.lng);
         setValidationErrors(new Set());
@@ -2190,7 +2197,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             mapRef.current,
             false,
             (latlng) => {
-                if (turn === pinTurn.current) placeFreshPin(Math.round(latlng.lat * 10000) / 10000, Math.round(latlng.lng * 10000) / 10000);
+                if (turn === pinTurn.current) placeFreshPin(Math.round(latlng.lat * 10000) / 10000, Math.round(latlng.lng * 10000) / 10000, 'mine');
             },
             () => {
                 if (turn === pinTurn.current) openPinStep();
@@ -2201,7 +2208,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     /** The one way into the pin step, whichever door: Drop a pin, or My location failing. The pin there now is what Cancel puts back. */
     function openPinStep() {
         pinTurn.current += 1;
-        pinBeforeRef.current = postLat != null && postLng != null ? { lat: postLat, lng: postLng, approximate: postApproximate, exact: exactPinRef.current } : null;
+        pinBeforeRef.current = postLat != null && postLng != null ? { lat: postLat, lng: postLng, approximate: postApproximate, exact: exactPinRef.current, source: pinSource } : null;
         setPinDropMode(true);
         setPostLat(null);
         setPostLng(null);
@@ -2220,6 +2227,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         setPostLat(before?.lat ?? null);
         setPostLng(before?.lng ?? null);
         setPostApproximate(before?.approximate ?? false);
+        setPinSource(before?.source ?? null);
         exactPinRef.current = before?.exact ?? null;
         if (before) placePreviewPin(before.lat, before.lng);
         else if (pinDropMarkerRef.current) {
@@ -2233,8 +2241,9 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
      * global node) it starts Approximate, rounded to about 100 m, and the member can still choose the exact spot
      * (DESIGN-global-member-privacy-fable.md, director amendment 1 item 3); elsewhere it is the spot, as always.
      */
-    function placeFreshPin(lat: number, lng: number) {
+    function placeFreshPin(lat: number, lng: number, source: PinSource) {
         pinTurn.current += 1;
+        setPinSource(source);
         exactPinRef.current = { lat, lng };
         const at = openMembershipRef.current ? approximateLocation(lat, lng) : { lat, lng };
         setPostLat(at.lat);
@@ -2269,7 +2278,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     function pickAddress(result: AddressResult) {
         const lat = Math.round(result.lat * 10000) / 10000;
         const lng = Math.round(result.lng * 10000) / 10000;
-        placeFreshPin(lat, lng);
+        placeFreshPin(lat, lng, null);
         setPinDropMode(false);
         setValidationErrors(prev => { const n = new Set(prev); n.delete('location'); if (result.shortName) n.delete('event_place'); return n; });
         setEventPlaceName(prev => prev.trim() ? prev : result.shortName.slice(0, EVENT_PLACE_NAME_MAX));
@@ -2317,7 +2326,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         const map = mapRef.current;
         function onMapClick(e: L.LeafletMouseEvent) {
             if (!pinDropMode) return;
-            placeFreshPin(Math.round(e.latlng.lat * 10000) / 10000, Math.round(e.latlng.lng * 10000) / 10000);
+            placeFreshPin(Math.round(e.latlng.lat * 10000) / 10000, Math.round(e.latlng.lng * 10000) / 10000, 'pin');
         }
         map.on('click', onMapClick);
         return () => { map.off('click', onMapClick); };
@@ -2674,6 +2683,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             setEventHost(copy.enterprisePubkey ? `ent:${copy.enterprisePubkey}` : copy.groupId ? `group:${copy.groupId}` : 'me');
             setPostLat(copy.lat);
             setPostLng(copy.lng);
+            setPinSource(null);
             setPostApproximate(false);
             setPinDropMode(false);
             setValidationErrors(new Set());
@@ -2751,6 +2761,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             setEventHostLetsIn(form.hostLetsIn);
             setPostLat(form.lat);
             setPostLng(form.lng);
+            setPinSource(null);
             setPostApproximate(false);
             setPinDropMode(false);
             setValidationErrors(new Set());
@@ -2870,15 +2881,15 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         return (
             <>
             <div className="flex gap-2 mb-2">
-                <button onClick={() => { useMyLocation(); setValidationErrors(prev => { const n = new Set(prev); n.delete('location'); return n; }); }} className={`flex-1 flex flex-col items-center justify-center gap-1 py-3 rounded-xl border transition-all text-sm font-bold shadow-sm ${
+                <button aria-pressed={postLat != null && !pinDropMode && pinSource === 'mine'} onClick={() => { useMyLocation(); setValidationErrors(prev => { const n = new Set(prev); n.delete('location'); return n; }); }} className={`flex-1 flex flex-col items-center justify-center gap-1 py-3 rounded-xl border transition-all text-sm font-bold shadow-sm ${
                     validationErrors.has('location') ? 'border-red-400 bg-red-50 text-red-600 shadow-md ring-1 ring-red-400' 
-                    : (postLat != null && !pinDropMode) ? 'border-emerald-500 bg-emerald-50 text-emerald-700 shadow-md ring-1 ring-emerald-500' : 'border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-600 dark:text-nature-300 hover:bg-nature-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
+                    : (postLat != null && !pinDropMode && pinSource === 'mine') ? 'border-emerald-500 bg-emerald-50 text-emerald-700 shadow-md ring-1 ring-emerald-500' : 'border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-600 dark:text-nature-300 hover:bg-nature-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
                 }`}>
                     <span className="text-xl leading-none">📍</span> {t('My location')}
                 </button>
-                <button onClick={() => { openPinStep(); setValidationErrors(prev => { const n = new Set(prev); n.delete('location'); return n; }); }} className={`flex-1 flex flex-col items-center justify-center gap-1 py-3 rounded-xl border transition-all text-sm font-bold shadow-sm ${
+                <button aria-pressed={pinDropMode || (postLat != null && pinSource === 'pin')} onClick={() => { openPinStep(); setValidationErrors(prev => { const n = new Set(prev); n.delete('location'); return n; }); }} className={`flex-1 flex flex-col items-center justify-center gap-1 py-3 rounded-xl border transition-all text-sm font-bold shadow-sm ${
                     validationErrors.has('location') ? 'border-red-400 bg-red-50 text-red-600 shadow-md ring-1 ring-red-400' 
-                    : pinDropMode ? 'border-blue-500 bg-blue-50 text-blue-700 shadow-md ring-1 ring-blue-500' : 'border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-600 dark:text-nature-300 hover:bg-nature-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
+                    : (pinDropMode || (postLat != null && pinSource === 'pin')) ? 'border-blue-500 bg-blue-50 text-blue-700 shadow-md ring-1 ring-blue-500' : 'border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-600 dark:text-nature-300 hover:bg-nature-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
                 }`}>
                     <span className="text-xl leading-none">📌</span> {t('Drop a pin')}
                 </button>
@@ -2951,7 +2962,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                         </div>
                     ))}
                     {newPostPhotos.length < 5 && (
-                        <label className="w-16 h-16 rounded-xl border-2 border-dashed border-nature-300 dark:border-nature-600 flex items-center justify-center cursor-pointer bg-nature-50 dark:bg-nature-900 text-2xl text-nature-400 dark:text-nature-300 hover:text-nature-500 dark:hover:text-nature-300 hover:border-nature-400 hover:bg-oat-50 dark:hover:bg-nature-800 transition-all shadow-sm">
+                        <label className="w-16 h-16 rounded-xl border-2 border-dashed border-nature-300 dark:border-nature-600 flex items-center justify-center cursor-pointer bg-nature-50 dark:bg-nature-900 text-2xl text-text-muted dark:text-nature-300 hover:text-nature-900 dark:hover:text-nature-300 hover:border-nature-400 hover:bg-oat-50 dark:hover:bg-nature-800 transition-all shadow-sm">
                             📷
                             <input
                                 type="file"
@@ -2973,7 +2984,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 {newPostPhotoHint && newPostPhotos.length === 0 && (
                     <p data-testid="composer-photo-hint" className="m-0 mt-2 text-sm text-nature-700 dark:text-nature-200 break-words">{newPostPhotoHint}</p>
                 )}
-                <p className={`text-xs font-semibold mt-2 uppercase tracking-wide ${required && validationErrors.has('photos') && newPostPhotos.length === 0 ? 'text-red-500' : 'text-nature-400'}`}>
+                <p className={`text-xs font-semibold mt-2 uppercase tracking-wide ${required && validationErrors.has('photos') && newPostPhotos.length === 0 ? 'text-red-500' : 'text-text-muted'}`}>
                     {newPostPhotos.length === 0
                         ? (required ? t('0/5 photos (at least 1 required)') : t('0/5 photos (optional)'))
                         : t('{n}/5 photos', { n: newPostPhotos.length })}
@@ -3041,7 +3052,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                         className={`w-full py-3 rounded-xl border text-[15px] font-bold capitalize transition-all shadow-sm ${
                             chooserFrom === tName
                                 ? (tName === 'offer' ? 'bg-bp-commit-fill border-bp-commit-fill text-bp-commit-on shadow-md scale-[1.02]' : tName === 'need' ? 'bg-bp-action-fill border-bp-action-fill text-bp-action-on shadow-md scale-[1.02]' : tName === 'event' ? 'bg-violet-700 border-violet-700 text-white shadow-md scale-[1.02]' : 'bg-bp-poll-fill border-bp-ink-poll text-bp-poll-on shadow-md scale-[1.02]')
-                                : 'bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-500 dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
+                                : 'bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-text-muted dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
                         }`}
                     >
                         {tName === 'offer' ? t('🟢 Offer') : tName === 'need' ? t('🟠 Need') : tName === 'event' ? t('Event') : t('🗳️ Poll')}
@@ -3056,7 +3067,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 {learnLive && onNavigate && !visitor && (
                     <div className="min-w-0 col-span-2">
                         <button type="button" data-testid="new-post-type-knowledge" aria-describedby="new-post-type-line-knowledge" onClick={() => onNavigate('learn-suggest')}
-                            className="w-full py-3 rounded-xl border text-[15px] font-bold transition-all shadow-sm bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-500 dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-700 dark:hover:text-nature-200">
+                            className="w-full py-3 rounded-xl border text-[15px] font-bold transition-all shadow-sm bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-text-muted dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-700 dark:hover:text-nature-200">
                             {t('📖 Local knowledge')}
                         </button>
                         <p id="new-post-type-line-knowledge" className="m-0 mt-1 px-1 text-center text-xs leading-snug text-nature-600 dark:text-nature-300 break-words">
@@ -3133,20 +3144,21 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             type="button"
             data-testid="new-post-submit"
             onClick={offerNeed?.missing && !busy ? () => goToMissing(offerNeed.missing!) : handleCreatePost}
-            // An Offer or a Need with something missing is greyed and still pressed: the press goes to it.
-            disabled={offerNeed ? busy : submitDisabled}
+            // With something missing it is greyed and still pressed: the press goes to it (a poll's and an event's through
+            // `refused`, which marks everything missing and goes to the first in the form).
+            disabled={busy}
             aria-disabled={submitDisabled}
             className={`w-full p-3 min-h-[48px] rounded-xl font-semibold transition-all ${
                 submitDisabled
-                    // A held Offer or Need can be pressed (it goes to what is missing), so its words are read as any button's.
-                    ? (offerNeed && !busy ? 'bg-oat-200 text-nature-700 dark:bg-nature-800 dark:text-nature-300 cursor-pointer' : 'bg-oat-200 text-oat-500 dark:bg-nature-800 dark:text-nature-300 cursor-not-allowed')
+                    // A held button can be pressed (it goes to what is missing), so its words are read as any button's.
+                    ? (!busy ? 'bg-oat-200 text-nature-700 dark:bg-nature-800 dark:text-nature-300 cursor-pointer' : 'bg-oat-200 text-oat-500 dark:bg-nature-800 dark:text-nature-300 cursor-not-allowed')
                     : (newPostType === 'poll' ? 'bg-bp-poll-fill hover:bg-bp-poll-hover text-bp-poll-on shadow-md' : newPostType === 'event' ? 'bg-violet-700 hover:bg-violet-800 text-white shadow-md' : 'bg-nature-600 text-white hover:bg-nature-700 shadow-md')
             }`}
         >
             {posting ? t('Posting...') :
              waiting ? t('Still sending…') :
              audienceHeld && !offerNeed ? t('Who can see this?') :
-             newPostType === 'event' ? (!eventOnline && postLat == null ? t('📍 Map location required') : !newPostTitle.trim() || !eventStart ? t('✏️ Add a title and start time') : eventPhotoMissing ? t('📷 Add a photo') : eventEdit ? t('Save changes') : audienceName ? t('Post to {name}', { name: audienceName }) : t('Create Event')) :
+             newPostType === 'event' ? (!newPostTitle.trim() || !eventStart ? t('✏️ Add a title and start time') : !eventOnline && postLat == null ? t('📍 Map location required') : eventPhotoMissing ? t('📷 Add a photo') : eventEdit ? t('Save changes') : audienceName ? t('Post to {name}', { name: audienceName }) : t('Create Event')) :
              newPostType === 'poll' ? (audienceName ? t('Post to {name}', { name: audienceName }) : t('🗳️ Create Poll')) :
              offerNeed?.label}
         </button>
@@ -3161,10 +3173,15 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 // What is written keeps who it is for, put away as open; an edit's or a copy's words are the event's, and go.
                 if (audienceScope === 'group' && (eventEdit || eventIsCopy || !written())) audienceBecomes(EVERYONE);
                 else setAudience({ ...audience, kept: true });
-                setPostApproximate(false);
-                setPinDropMode(false);
-                setPostLat(null);
-                setPostLng(null);
+                // The pin goes off the map. Words that wait keep it, at the precision the member chose, never the exact spot behind an
+                // Approximate one: it is drawn again as the form opens (keptPinToDraw). With no words nothing waits, nor does it.
+                const waits = !eventEdit && !eventIsCopy && keptPostHasWords({ title: newPostTitle, description: newPostDescription, photos: newPostPhotos });
+                const pin = waits && postLat != null && postLng != null ? { lat: postLat, lng: postLng, approximate: postApproximate } : null;
+                takeKeptPinOff();
+                if (pin) {
+                    setPostLat(pin.lat); setPostLng(pin.lng); setPostApproximate(pin.approximate);
+                    keptPinToDraw.current = pin;
+                }
                 cancelDraftShopRef.current?.();
                 setComposerShop({ kind: 'hidden' });
                 setComposerInShop(false);
@@ -3177,10 +3194,6 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                     setNewPostDescription('');
                     putPhotosIn([]);
                     resetEventForm();
-                }
-                if (pinDropMarkerRef.current) {
-                    pinDropMarkerRef.current.remove();
-                    pinDropMarkerRef.current = null;
                 }
                 // Opened by a door on another tab: back there, as Back from the phone's new-listing (lib/door-return.ts).
                 closedBackIfDoor();
@@ -3828,9 +3841,9 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                             <div className="mt-1">
                                                 <label htmlFor="event-zone" className="block text-xs font-bold text-nature-600 dark:text-nature-300 uppercase tracking-wider mb-1">{t('Time zone')}</label>
                                                 {eventZoneList == null ? (
-                                                    <p className="m-0 text-xs text-nature-500 dark:text-nature-400">{t('Loading the list…')}</p>
+                                                    <p className="m-0 text-xs text-text-muted">{t('Loading the list…')}</p>
                                                 ) : eventZoneList.length === 0 ? (
-                                                    <p className="m-0 text-xs text-nature-500 dark:text-nature-400">{t('The list could not be loaded. Try again in a moment.')}</p>
+                                                    <p className="m-0 text-xs text-text-muted">{t('The list could not be loaded. Try again in a moment.')}</p>
                                                 ) : (
                                                     <select
                                                         id="event-zone"
@@ -3903,7 +3916,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                 {validationErrors.has('event_link') ? (
                                     <p className="m-0 mt-1 text-xs font-semibold text-red-600 dark:text-red-300">{eventLinkProblem(eventJoinLink)}</p>
                                 ) : (
-                                    <p className="m-0 mt-1 text-xs text-nature-500 dark:text-nature-400">{t('Only people who tap Going see it.')}</p>
+                                    <p className="m-0 mt-1 text-xs text-text-muted">{t('Only people who tap Going see it.')}</p>
                                 )}
                             </div>
                         )}
@@ -3922,7 +3935,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             {/* Where anyone can join, the place name is the one place everyone who can see the event reads
                                 (DESIGN-global-member-privacy-fable.md §4); a typed street address gets a gentle nudge. */}
                             {openMembership && (
-                                <p data-testid="event-place-helper" className="m-0 mt-1 text-xs text-nature-500 dark:text-nature-400 break-words">
+                                <p data-testid="event-place-helper" className="m-0 mt-1 text-xs text-text-muted break-words">
                                     {looksLikeStreetAddress(eventPlaceName) ? t(PLACE_WORDS.addressNudge) : t(PLACE_WORDS.nameHelper)}
                                 </p>
                             )}
@@ -4015,7 +4028,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                 rows={2}
                                 className={`w-full py-3 px-4 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-violet-300 shadow-sm transition-all resize-y ${validationErrors.has('event_note') ? 'border-red-400 bg-red-50 ring-1 ring-red-400' : 'border-nature-200 dark:border-nature-700'}`}
                             />
-                            <p data-testid="event-note-helper" className="m-0 mt-1 text-xs text-nature-500 dark:text-nature-400">{privateNoteHelper(eventHostLetsIn, openMembership)}</p>
+                            <p data-testid="event-note-helper" className="m-0 mt-1 text-xs text-text-muted">{privateNoteHelper(eventHostLetsIn, openMembership)}</p>
                             <label className="mt-2 flex items-start gap-2 min-h-[44px] cursor-pointer">
                                 <input
                                     type="checkbox"
@@ -4026,7 +4039,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                 />
                                 <span className="min-w-0">
                                     <span className="block text-sm font-bold text-nature-900 dark:text-white">{hostLetsInLabel()}</span>
-                                    <span className="block text-xs text-nature-500 dark:text-nature-400">{hostLetsInHint()}</span>
+                                    <span className="block text-xs text-text-muted">{hostLetsInHint()}</span>
                                 </span>
                             </label>
                             {/* Unticked on this edit: the chat so far opens too, said before saving (the #1953 review's N1). */}
@@ -4084,7 +4097,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             <div className="space-y-2">
                                 {pollOptions.map((opt, idx) => (
                                     <div key={idx} data-field={`option_${idx}`} className="flex gap-2 items-center scroll-mt-2">
-                                        <span className="w-6 text-center text-sm font-bold text-nature-500 dark:text-nature-400">{idx + 1}.</span>
+                                        <span className="w-6 text-center text-sm font-bold text-text-muted">{idx + 1}.</span>
                                         <input
                                             placeholder={t('Option {n}', { n: idx + 1 })}
                                             value={opt}
@@ -4101,7 +4114,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                             <button
                                                 type="button"
                                                 onClick={() => setPollOptions(pollOptions.filter((_, i) => i !== idx))}
-                                                className="text-nature-400 hover:text-red-500 dark:hover:text-red-300 min-w-[44px] min-h-[44px] flex items-center justify-center text-lg leading-none rounded-lg"
+                                                className="text-text-muted hover:text-red-500 dark:hover:text-red-300 min-w-[44px] min-h-[44px] flex items-center justify-center text-lg leading-none rounded-lg"
                                                 title={t('Remove option')}
                                                 aria-label={t('Remove option {n}', { n: idx + 1 })}
                                             >
@@ -4266,7 +4279,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                         <div className="flex flex-wrap gap-2 mb-3">
                             {/* The box, "Beans" and the unit stay together on one line; Free wraps under them where there is no room. */}
                             {eachChosen && (
-                                <span className="basis-full text-xs font-bold text-nature-500 dark:text-nature-300 uppercase tracking-widest -mb-1">
+                                <span className="basis-full text-xs font-bold text-text-muted dark:text-nature-300 uppercase tracking-widest -mb-1">
                                     {upperCase(perItemLines.priceForOne())} <span className="text-bp-ink-danger">*</span>
                                 </span>
                             )}

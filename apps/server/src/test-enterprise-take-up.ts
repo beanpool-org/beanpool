@@ -919,6 +919,17 @@ async function main(): Promise<void> {
     assert(toActiveAgain.status === 200 && bal(everyOther) === everyOtherHeld + hc(1), `the same enterprise, active again, takes Bob's 1 Bean (${brief(toActiveAgain)})`);
     conserved('the sends to enterprises open and not open for trade');
 
+    // A free Offer priced for each one is taken up the same way, and the node answers it released with nothing moved: the
+    // apps say it was free, never that Beans were paid.
+    const freeStall = await makeStall('Free windfalls stall', [kim], [], 1);
+    const windfalls = eachOffer(alice.pk, 'Windfall apples, free', 0, 5);
+    const freeBefore = [bal(freeStall), bal(alice.pk), commons()];
+    const freely = await takeUp(kim, freeStall, each(windfalls, 2, 0));
+    assert(freely.status === 200 && freely.body?.released === true && JSON.stringify([bal(freeStall), bal(alice.pk), commons()]) === JSON.stringify(freeBefore)
+        && deal(freely.body?.transaction?.id)?.amount_c === 0 && listing(windfalls).units_left === 3,
+        `Kim takes up 2 free windfalls for the stall: released, no Beans moved (${brief(freely)})`);
+    conserved('a free take-up');
+
     console.log(`\n${passed}/${run} passed`);
     process.exit(passed === run && process.exitCode !== 1 ? 0 : 1);
 }

@@ -2,13 +2,14 @@
  * An event chat: a link in a line is a link, for everyone going (Marty, 9 Nov: on the phone a URL in a message opens; on the
  * web it was plain words). A removed line has none. The rule is core's chat-links.ts, the same as the phone's.
  */
-import { render, screen, fireEvent, act, within } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { EventChat } from './EventChat';
 import * as api from '../lib/api';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { resetGroupChatLockStoreForTest } from '../lib/group-chat-lock-store';
 import { forgetGroupKeys } from '../lib/group-chat-keys';
+import { pressInMessageMenu } from '../message-menu.test-support';
 
 vi.mock('../lib/api', async () => {
     const actual = await vi.importActual('../lib/api');
@@ -76,10 +77,11 @@ describe('EventChat: a link in a line', () => {
         let notPrevented = true;
         await act(async () => { notPrevented = fireEvent.click(link); });
         expect(notPrevented).toBe(true);
+        expect(screen.queryByTestId('message-menu')).toBeNull();
         expect(writeText).not.toHaveBeenCalled();
 
         const line = link.closest('li') as HTMLElement;
-        await act(async () => { fireEvent.click(within(line).getByRole('button', { name: 'Copy message' })); });
+        await pressInMessageMenu(line, 'copy');
         expect(writeText).toHaveBeenCalledWith('www.beanpool.org');
     });
 

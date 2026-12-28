@@ -507,7 +507,8 @@ export function PollCard({ post, currentPubkey, onVoteSuccess, informal = false,
             {onOpenProfile && authorKey ? (
                 <Pressable
                     style={styles.authorRow}
-                    onPress={() => onOpenProfile({ publicKey: authorKey, callsign: authorName })}
+                    // Their name as this phone holds it, or none: never "Unknown", which the profile would keep as their name.
+                    onPress={() => onOpenProfile({ publicKey: authorKey, callsign: post.author_callsign || post.authorCallsign || '' })}
                     accessibilityRole="button"
                     accessibilityLabel={t('Open {name}', { name: authorName })}
                     testID="poll-author"

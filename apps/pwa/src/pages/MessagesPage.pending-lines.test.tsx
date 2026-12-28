@@ -18,6 +18,7 @@ import { sealLine, openLine } from '../lib/group-chat-crypto';
 import { fakeGroupNode, person, type FakeGroupNode } from '../lib/group-chat-fake-node.test-support';
 import { isPendingChatLine, resetPendingChatLinesForTest, sendChatLine } from '../lib/pending-chat-lines';
 import { installFoldLayout, removeFoldLayout } from '../chat-fold-layout.test-support';
+import { pressInMessageMenu } from '../message-menu.test-support';
 
 const scrolls = vi.hoisted(() => ({ count: 0 }));
 window.HTMLElement.prototype.scrollIntoView = (() => { scrolls.count++; }) as never;
@@ -417,7 +418,7 @@ describe('a line on its way', () => {
         const asked = sealedDm(ben, 'Are you free Saturday?');
         dm.rows = [asked];
         const { composer } = await openDm();
-        fireEvent.click(screen.getByRole('button', { name: 'Reply to message' }));
+        await pressInMessageMenu(screen.getByText('Are you free Saturday?'), 'reply');
         vi.mocked(sendMessageApi).mockResolvedValueOnce({ success: true } as never);
         await typed(composer, 'Saturday suits');
         await waitFor(() => expect(sendMessageApi).toHaveBeenCalledTimes(1));
@@ -653,14 +654,14 @@ describe('a refused reply keeps what it answers', () => {
     const limit = () => Object.assign(new Error('You can send 5 messages a day for now.'), { status: 429, code: 'probation_limit' });
     const groupWithNoPosting = () => ({ conversation: groupConv(), messages: groupRows(), canPost: false, encryption: { current: node.current(), stale: false, fromEpoch: 1 } });
     const pressSend = async (composer: HTMLElement) => { await act(async () => { fireEvent.keyDown(composer, { key: 'Enter' }); }); };
-    const replyTo = (words: string) => fireEvent.click(within(screen.getByText(words).closest('[id^="msg-"]') as HTMLElement).getByRole('button', { name: 'Reply to message' }));
+    const replyTo = (words: string) => pressInMessageMenu(screen.getByText(words), 'reply');
     const metadataOf = (call: unknown[]) => (call[6] ? JSON.parse(String(call[6])) : {});
 
     it('in a DM: Send from the composer goes as the reply it was, sealed to what it answers, and the failed line goes', async () => {
         const asked = sealedDm(ben, 'Can you bring the ladder?');
         dm.rows = [asked];
         const { composer } = await openDm();
-        replyTo('Can you bring the ladder?');
+        await replyTo('Can you bring the ladder?');
         vi.mocked(sendMessageApi).mockRejectedValueOnce(limit());
         await typed(composer, 'Yes');
         await screen.findByText('You can send 5 messages a day for now.');
@@ -697,7 +698,7 @@ describe('a refused reply keeps what it answers', () => {
     ])('in a locked group: %s, and Send from the composer goes as the reply it was, sealed to it', async (_why, refuse) => {
         const { composer } = await openGroup();
         const asked = node.lines[0].id;
-        replyTo('Working bee Saturday 9am');
+        await replyTo('Working bee Saturday 9am');
         refuse();
         await typed(composer, 'I can do Saturday');
         await screen.findByTestId('chat-line-failed');
@@ -717,7 +718,7 @@ describe('a refused reply keeps what it answers', () => {
         const asked = sealedDm(ben, 'Can you bring the ladder?');
         dm.rows = [asked];
         const { composer, unmount } = await openDm();
-        replyTo('Can you bring the ladder?');
+        await replyTo('Can you bring the ladder?');
         vi.mocked(sendMessageApi).mockRejectedValueOnce(new TypeError('Failed to fetch'));
         await typed(composer, 'Yes');
         await screen.findByTestId('chat-line-failed');
@@ -750,7 +751,7 @@ describe('a refused reply keeps what it answers', () => {
         const asked = sealedDm(ben, 'Can you bring the ladder?');
         dm.rows = [asked];
         const { composer } = await openDm();
-        replyTo('Can you bring the ladder?');
+        await replyTo('Can you bring the ladder?');
         let refuse!: (e: Error) => void;
         vi.mocked(sendMessageApi).mockReturnValueOnce(new Promise((_, reject) => { refuse = reject; }) as never);
         await typed(composer, 'Yes');
@@ -768,12 +769,12 @@ describe('a refused reply keeps what it answers', () => {
         const other = sealedDm(ben, 'And the barrow?', asked.id);
         dm.rows = [asked, other];
         const { composer } = await openDm();
-        replyTo('Can you bring the ladder?');
+        await replyTo('Can you bring the ladder?');
         let refuse!: (e: Error) => void;
         vi.mocked(sendMessageApi).mockReturnValueOnce(new Promise((_, reject) => { refuse = reject; }) as never);
         await typed(composer, 'Yes');
         await waitFor(() => expect(sendMessageApi).toHaveBeenCalledTimes(1));
-        replyTo('And the barrow?');
+        await replyTo('And the barrow?');
         await act(async () => { refuse(limit()); });
         await screen.findByTestId('chat-line-failed');
         expect(composer.value).toBe('');
@@ -784,7 +785,7 @@ describe('a refused reply keeps what it answers', () => {
         const asked = sealedDm(ben, 'Can you bring the ladder?');
         dm.rows = [asked];
         const { composer } = await openDm();
-        replyTo('Can you bring the ladder?');
+        await replyTo('Can you bring the ladder?');
         vi.mocked(sendMessageApi).mockRejectedValueOnce(limit());
         await typed(composer, 'Yes');
         await waitFor(() => expect(composer.value).toBe('Yes'));

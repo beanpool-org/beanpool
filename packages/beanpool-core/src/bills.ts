@@ -20,6 +20,7 @@ import { t, tn } from './words.js';
 import { feeOf, formatHundredths, isHundredths, parseHundredths, type Hundredths } from './hundredths.js';
 import { BUSY_CODE, busyWords } from './busy-answer.js';
 import { standingChangeId } from './standing-deal.js';
+import { blockCountLine } from './member-report.js';
 import { offerLadder } from './credit-standing.js';
 import { GIFT_WORDS, giftFactsOf, giftWaitingLine } from './gift-words.js';
 
@@ -377,6 +378,8 @@ export interface BillPaySheet {
     decline: string;
     message: string;
     block: string | null;
+    /** Beside Block: what the moderators see of it, the Block sheet's line ({@link blockCountLine}). Null where Block isn't offered. */
+    blockNote: string | null;
     report: string | null;
     postOffer: string | null;
     confirmTitle: string;
@@ -414,6 +417,7 @@ export function billPaySheet(b: BillView, me: string, read: BillBalanceState, no
         decline: billLines.decline(),
         message: billLines.message(name),
         block: stranger ? billLines.block() : null,
+        blockNote: stranger ? blockCountLine(b.billerName) : null,
         report: stranger ? billLines.report() : null,
         postOffer: money?.postMine ? t(GIFT_WORDS.post) : money?.postOffer ? billLines.postOffer() : null,
         confirmTitle: billLines.payConfirmTitle(name, b.amount_c),

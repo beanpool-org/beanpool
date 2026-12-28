@@ -22,6 +22,7 @@ import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { resetGroupChatLockStoreForTest } from '../lib/group-chat-lock-store';
 import { forgetGroupKeys } from '../lib/group-chat-keys';
 import { isUserBlocked } from '../lib/blocklist';
+import { openMessageMenu, pressInMessageMenu } from '../message-menu.test-support';
 
 if (typeof window !== 'undefined' && window.HTMLElement) {
     window.HTMLElement.prototype.scrollIntoView = vi.fn();
@@ -161,7 +162,7 @@ describe('Web chats: a link in a message', () => {
         expect(link.style.textDecoration).toBe('underline');
     });
 
-    it('a click on it opens nothing of the chat\'s: no reaction row, no copy, and the click is left to the browser', async () => {
+    it('a click on it opens nothing of the chat\'s: no menu, no copy, and the click is left to the browser', async () => {
         thread.messages = [sent(ben, 'See https://byron.beanpool.org please')];
         await openChat();
         const link = (await screen.findAllByTestId('chat-link'))[0] as HTMLAnchorElement;
@@ -170,13 +171,12 @@ describe('Web chats: a link in a message', () => {
         let notPrevented = true;
         await act(async () => { notPrevented = fireEvent.click(link); });
         expect(notPrevented).toBe(true);
-        expect(screen.queryByRole('button', { name: /^React with/ })).toBeNull();
+        expect(screen.queryByTestId('message-menu')).toBeNull();
         expect(writeText).not.toHaveBeenCalled();
-        expect(within(line).queryByText('Copied')).toBeNull();
+        expect(screen.queryByText('Copied')).toBeNull();
 
-        // The check can fail: the bubble's own React button does open the row.
-        await act(async () => { fireEvent.click(within(line).getByRole('button', { name: 'React to message' })); });
-        expect(screen.queryAllByRole('button', { name: /^React with/ }).length).toBeGreaterThan(0);
+        // The check can fail: the message has a menu.
+        openMessageMenu(line);
     });
 
     it('a press and hold on it (pointer down, a pause, up) starts no copy', async () => {
@@ -191,7 +191,8 @@ describe('Web chats: a link in a message', () => {
             fireEvent.pointerUp(link);
             fireEvent.mouseUp(link);
             expect(writeText).not.toHaveBeenCalled();
-            expect(screen.queryByRole('button', { name: /^React with/ })).toBeNull();
+            // With a mouse, that is: a finger's hold opens the menu (ChatMessageMenu.test.tsx).
+            expect(screen.queryByTestId('message-menu')).toBeNull();
         } finally {
             vi.useRealTimers();
         }
@@ -201,7 +202,7 @@ describe('Web chats: a link in a message', () => {
         thread.messages = [sent(ben, 'See https://byron.beanpool.org please')];
         await openChat();
         const line = (await screen.findAllByTestId('chat-link'))[0].closest('[id^="msg-"]') as HTMLElement;
-        await act(async () => { fireEvent.click(within(line).getByRole('button', { name: 'Copy message' })); });
+        await pressInMessageMenu(line, 'copy');
         expect(writeText).toHaveBeenCalledWith('See https://byron.beanpool.org please');
     });
 

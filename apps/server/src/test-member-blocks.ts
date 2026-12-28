@@ -52,6 +52,7 @@ delete process.env.ENFORCE_WS_AUTH;
 delete process.env.ENFORCE_READ_AUTH;
 const PW = 'MemberBlocksPass123!';
 
+import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -736,24 +737,19 @@ async function main(): Promise<void> {
     const where: string[] = [];
     const schemaChanges: string[] = [];
     const ownDatabase: string[] = [];
-    const walk = (dir: string) => {
-        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-            const full = path.join(dir, entry.name);
-            if (entry.isDirectory()) {
-                if (!['node_modules', 'dist', '__tests__', 'build', '.turbo'].includes(entry.name)) walk(full);
-                continue;
-            }
-            if (!/\.(ts|mts|js|mjs|sql)$/.test(entry.name) || entry.name.endsWith('.d.ts') || /^test-|\.test\.|\.spec\./.test(entry.name)) continue;
-            const text = fs.readFileSync(full, 'utf8');
-            const rel = path.relative(root, full);
-            const lineOf = (i: number) => text.slice(0, i).split('\n').length;
-            for (const m of text.matchAll(WRITE)) { found[rel] = (found[rel] ?? 0) + 1; where.push(`${rel}:${lineOf(m.index!)}`); }
-            for (const m of text.matchAll(SCHEMA_CHANGE)) schemaChanges.push(`${rel}:${lineOf(m.index!)}`);
-            if (found[rel] && /new\s+Database\s*\(/.test(text)) ownDatabase.push(rel);
-        }
-    };
-    walk(path.join(root, 'packages'));
-    walk(path.join(root, 'apps/server/src'));
+    // The files git tracks, never the disk: other suites make and remove files under packages/ while this one runs.
+    const tracked = execFileSync('git', ['ls-files', '-z', '--', 'packages', 'apps/server/src'], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+        .split('\0').filter((f) => !f.split('/').slice(1, -1).some((dir) => ['node_modules', 'dist', '__tests__', 'build', '.turbo'].includes(dir)));
+    for (const rel of tracked) {
+        const full = path.join(root, rel);
+        const name = path.basename(rel);
+        if (!/\.(ts|mts|js|mjs|sql)$/.test(name) || name.endsWith('.d.ts') || /^test-|\.test\.|\.spec\./.test(name) || !fs.existsSync(full)) continue;
+        const text = fs.readFileSync(full, 'utf8');
+        const lineOf = (i: number) => text.slice(0, i).split('\n').length;
+        for (const m of text.matchAll(WRITE)) { found[rel] = (found[rel] ?? 0) + 1; where.push(`${rel}:${lineOf(m.index!)}`); }
+        for (const m of text.matchAll(SCHEMA_CHANGE)) schemaChanges.push(`${rel}:${lineOf(m.index!)}`);
+        if (found[rel] && /new\s+Database\s*\(/.test(text)) ownDatabase.push(rel);
+    }
     const unlisted = Object.keys(found).filter(f => found[f] !== WRITERS[f]);
     const gone = Object.keys(WRITERS).filter(f => !found[f]);
     assert(unlisted.length === 0 && gone.length === 0,

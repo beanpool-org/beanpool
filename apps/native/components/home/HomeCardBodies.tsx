@@ -697,7 +697,8 @@ export function PulseBody({ card, nodeUrl, colors }: { card: NonNullable<HomeCar
                         text={title}
                         sub={sub}
                         a11y={a11y}
-                        onPress={() => router.push('/(tabs)/pulse')}
+                        // The post's id goes with the tap: the Pulse opens the row it is folded in, when it is (core pulse-fold.ts).
+                        onPress={() => router.push({ pathname: '/(tabs)/pulse', params: { open: p.id } })}
                         left={<Thumb uri={resolvePulseThumbnailUrl(nodeUrl, p)} kind="pulse" colors={colors} />}
                         testID={`home-pulse-${p.id}`}
                     />

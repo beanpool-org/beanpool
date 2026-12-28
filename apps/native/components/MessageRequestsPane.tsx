@@ -323,7 +323,7 @@ function RequestCard({ entry, myPubkey, onOpen, onAccepted, onChanged, community
                     <Text style={styles.reportBtnText}>{t('Report', undefined, 'button: report a message request')}</Text>
                 </Pressable>
             </View>
-            {reporting && <ReportMessageSheet isOpen photo={false} blocks onSubmit={submitReport} onClose={() => setReporting(false)} />}
+            {reporting && <ReportMessageSheet isOpen photo={false} blocks blocksName={entry.peerCallsign || entry.name} onSubmit={submitReport} onClose={() => setReporting(false)} />}
         </View>
     );
 }

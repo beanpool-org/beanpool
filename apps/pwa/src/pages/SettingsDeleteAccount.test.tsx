@@ -15,6 +15,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SettingsPage } from './SettingsPage';
+import { openSettingsSection } from '../lib/settings-nav.test-support';
 import { DeleteRunDialog } from '../components/DeleteRunDialog';
 import * as api from '../lib/api';
 import { resetDeleteRunForTest } from '../lib/delete-run';
@@ -78,6 +79,7 @@ const said = (dialog: HTMLElement) => [...dialog.querySelectorAll('h2, p')].map(
 const pressable = (dialog: HTMLElement) => within(dialog).queryAllByRole('button').map((b) => b.textContent);
 async function openDelete(me = identity) {
     render(settings(me));
+    openSettingsSection('leaving');
     fireEvent.click(await screen.findByRole('button', { name: /Delete my account/ }));
     type('DELETE');
 }
@@ -303,7 +305,8 @@ describe('the screen (§2.5)', () => {
     it('an account with no name: an empty box is not its name', async () => {
         pageNode('member');
         render(settings({ ...identity, callsign: '' }));
-        fireEvent.click(await screen.findByRole('button', { name: /Delete my account/ }));
+        openSettingsSection('leaving');
+    fireEvent.click(await screen.findByRole('button', { name: /Delete my account/ }));
         await screen.findByText(LAST);
         expect(purgeButton()).toBeDisabled();
         fireEvent.change(screen.getByLabelText('Type DELETE to delete your account'), { target: { value: 'DELETE' } });

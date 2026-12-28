@@ -477,17 +477,20 @@ function injectHeadLinks(out, page, lang) {
 export const SITEMAP_FILE = path.join(WEBSITE_DIR, 'sitemap.xml');
 
 /**
- * sitemap.xml: every page in every language it is published in (the 404 page left out), each with its language alternates,
- * so search engines find all 25 languages. Built from the same page lists as the hreflang tags; --check keeps it in step.
+ * sitemap.xml: every page in every language it is published in, each with its language alternates, so search engines find
+ * all 25 languages. A page that says noindex (404, global, status) is left out: the sitemap only offers pages that may be
+ * listed. Built from the same page lists as the hreflang tags; --check keeps it in step.
  */
 export function buildSitemap(websiteDir = WEBSITE_DIR) {
-    const published = (page, lang) => fs.existsSync(lang === 'en' ? path.join(websiteDir, page) : path.join(websiteDir, lang, page));
+    const published = (page, lang) => {
+        const file = lang === 'en' ? path.join(websiteDir, page) : path.join(websiteDir, lang, page);
+        return fs.existsSync(file) && !/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(fs.readFileSync(file, 'utf8'));
+    };
     const lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
     ];
     for (const page of ALL_PAGES) {
-        if (page === '404.html') continue;
         const langs = LANGS.filter((lang) => published(page, lang));
         for (const lang of langs) {
             lines.push('  <url>', `    <loc>${pageUrl(page, lang)}</loc>`);
@@ -495,7 +498,7 @@ export function buildSitemap(websiteDir = WEBSITE_DIR) {
                 for (const alt of langs) {
                     lines.push(`    <xhtml:link rel="alternate" hreflang="${alt}" href="${pageUrl(page, alt)}"/>`);
                 }
-                lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl(page, 'en')}"/>`);
+                if (langs.includes('en')) lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl(page, 'en')}"/>`);
             }
             lines.push('  </url>');
         }

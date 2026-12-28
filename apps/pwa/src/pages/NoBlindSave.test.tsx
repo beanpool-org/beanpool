@@ -11,6 +11,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ProfilePage } from './ProfilePage';
 import { SettingsPage } from './SettingsPage';
+import { openSettingsSection } from '../lib/settings-nav.test-support';
 import { ProfileSetup } from '../components/ProfileSetup';
 import * as api from '../lib/api';
 
@@ -69,6 +70,7 @@ async function openWizard() {
 }
 async function openNotifications() {
     render(<SettingsPage identity={ME} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+    openSettingsSection('app');
     fireEvent.click(screen.getByText('Notification Preferences'));
     await waitFor(() => expect(screen.queryByText('Loading preferences...')).toBeNull());
 }

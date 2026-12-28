@@ -16,6 +16,8 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AREA_STEP_WORDS, AREA_TOWN_SEARCH_WORDS, NOMINATIM_SEARCH_URL, notDoneWords, t } from '@beanpool/core';
 import { SettingsPage } from './SettingsPage';
+import { openSettingsSection } from '../lib/settings-nav.test-support';
+import { SETTINGS_SECTIONS, type SettingsSection } from '../lib/settings-sections';
 import { DeleteRunDialog } from '../components/DeleteRunDialog';
 import { resetDeleteRunForTest } from '../lib/delete-run';
 import { NO_WORDS_HERE } from '../components/SignInRecoveryLine';
@@ -104,6 +106,11 @@ function renderSettings(props: Partial<Parameters<typeof SettingsPage>[0]> = {})
         )} />,
     );
 }
+/** Back to the index (in whatever language it is drawn) and into `section`. */
+const goTo = (section: SettingsSection) => {
+    for (let i = 0; i < 2 && !screen.queryByTestId('settings-index'); i++) fireEvent.click(screen.getByRole('button', { name: xx('← Back to Settings') }));
+    openSettingsSection(section);
+};
 const unwrapped = (extra: string[] = []) => bypassing(document.body, { others: [...OTHERS, ...extra], said });
 /** The button or link whose words are `english`, as the pseudo-locale draws them. */
 const tap = async (english: string) => {
@@ -112,21 +119,29 @@ const tap = async (english: string) => {
 };
 
 describe('Settings in the pseudo-locale: every word on it came through t() (words W3)', () => {
-    it('the menu: the identity card, every group and row, the toggles, Appearance, Language, the BeanPool rows', async () => {
+    it('the index and every section: the header, every group and row, the toggles, Appearance, Language, the BeanPool rows', async () => {
         await showIn('xx');
         renderSettings();
         expect(await screen.findByText(xx('ACCOUNT & IDENTITY'))).toBeInTheDocument();
-        await screen.findByText(`🤝 ${xx('Show me as a connection in common')}`);
-        expect(screen.getByText('Grows beans by the river')).toBeInTheDocument();
-        expect(screen.getByRole('radiogroup', { name: xx('Appearance') })).toBeInTheDocument();
-        expect(screen.getByRole('radio', { name: xx('Same as device') })).toBeInTheDocument();
-        expect(bracketed()).toBeGreaterThan(40);
         expect(unwrapped()).toEqual([]);
+        let words = bracketed();
+        for (const section of SETTINGS_SECTIONS) {
+            goTo(section);
+            if (section === 'legal') await screen.findByText(`🤝 ${xx('Show me as a connection in common')}`);
+            if (section === 'app') {
+                expect(screen.getByRole('radiogroup', { name: xx('Appearance') })).toBeInTheDocument();
+                expect(screen.getByRole('radio', { name: xx('Same as device') })).toBeInTheDocument();
+            }
+            words += bracketed();
+            expect(unwrapped(), section).toEqual([]);
+        }
+        expect(words).toBeGreaterThan(40);
     });
 
     it('"BeanPool works in any browser: open <address> on any computer or phone": its words through t(), the address as written', async () => {
         await showIn('xx');
         renderSettings();
+        goTo('beanpool');
         const line = await screen.findByTestId('settings-use-in-browser-line');
         expect(line.textContent).toBe(xx('BeanPool works in any browser: open {address} on any computer or phone').replace('{address}', window.location.origin));
         expect(screen.getByRole('button', { name: xx("Copy this community's link") }).textContent).toBe(xx('📋 Copy'));
@@ -137,6 +152,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         vi.mocked(api.getMemberProfile).mockResolvedValue({ publicKey: 'me-pk', callsign: 'Kim', avatar: null, bio: '', contact: null, archetype: ARCHETYPE } as any);
         await showIn('xx');
         renderSettings();
+        goTo('style');
         expect(await screen.findByText(xx('9 Qs'))).toBeInTheDocument();
         expect(screen.getByText(xx('🌟 What you tend to enjoy'))).toBeInTheDocument();
         expect(unwrapped()).toEqual([]);
@@ -145,6 +161,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
     it('the 12 words: the screen\'s sentences translated, the words themselves English and marked never to translate', async () => {
         await showIn('xx');
         renderSettings();
+        goTo('account');
         await tap('Your way back in');
         await tap('Show my 12 words');
         const grid = await screen.findByTestId('seed-words');
@@ -157,15 +174,16 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
     it('Database Health, Notification Preferences and Advanced', async () => {
         await showIn('xx');
         renderSettings();
+        goTo('system');
         await tap('Database Health & Stats');
         expect(await screen.findByText(xx('Community Members'))).toBeInTheDocument();
         expect(unwrapped()).toEqual([]);
-        await tap('← Back to Settings');
+        goTo('app');
         await tap('Notification Preferences');
         expect(await screen.findByText(xx('1 day before'))).toBeInTheDocument();
         expect(screen.getByText(xx('Off'))).toBeInTheDocument();
         expect(unwrapped()).toEqual([]);
-        await tap('← Back to Settings');
+        goTo('system');
         await tap('Advanced / Subsystem');
         expect(await screen.findByText(xx('Redeem Code'))).toBeInTheDocument();
         expect(unwrapped()).toEqual([]);
@@ -174,6 +192,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
     it('Blocked Members: a blocked member who is still a friend, and the confirm before removing them', async () => {
         await showIn('xx');
         renderSettings();
+        goTo('legal');
         await tap('Manage Blocked Members');
         expect(await screen.findByText('Blocked Bea')).toBeInTheDocument();
         expect(await screen.findByText(xx('Still your friend. They can notice a removal.'))).toBeInTheDocument();
@@ -195,6 +214,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         vi.mocked(readMyArea).mockResolvedValue({ lat: -28.6, lng: 153.6 });
         await showIn('xx');
         renderSettings();
+        goTo('app');
         await tap('Your area');
         const area = await screen.findByTestId('settings-area');
         expect(within(area).getByText(xx(AREA_STEP_WORDS.privacy))).toBeInTheDocument();
@@ -231,6 +251,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         await showIn('xx');
         try {
             renderSettings();
+            goTo('legal');
             await tap('Manage Blocked Members');
             expect(await screen.findByText(xx('Couldn’t load your blocked members from your community. Check your connection and try again.'))).toBeInTheDocument();
             expect(unwrapped()).toEqual([]);
@@ -243,6 +264,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         await showIn('xx');
         renderSettings();
         expect(await screen.findByText(xx('Leaving'))).toBeInTheDocument();
+        goTo('leaving');
         await tap('Sign out of this browser');
         expect(await screen.findByText(xx('Keep your 12 words first'))).toBeInTheDocument();
         expect(unwrapped()).toEqual([]);
@@ -268,6 +290,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         vi.stubGlobal('fetch', vi.fn(async (url: unknown) => new Response('{}', { status: String(url).includes('/api/member/purge') ? 200 : 404 })));
         await showIn('xx');
         renderSettings();
+        goTo('leaving');
         await tap('Delete my account');
         const box = await screen.findByLabelText(xx('Type your name, {name}, to delete your account').replace('{name}', 'Kim'));
         fireEvent.change(box, { target: { value: 'DELETE' } });
@@ -301,6 +324,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
     it('the working style quiz from Settings: its intro, all nine questions and the result', async () => {
         await showIn('xx');
         renderSettings();
+        goTo('style');
         await tap('⚡ Take 60s Quiz');
         expect(await screen.findByText(xx('Community Working Style'))).toBeInTheDocument();
         expect(unwrapped()).toEqual([]);
@@ -321,21 +345,30 @@ describe('Settings in English and on a language switch', () => {
         renderSettings();
         expect(await screen.findByText('ACCOUNT & IDENTITY')).toBeInTheDocument();
         expect(bracketed()).toBe(0);
-        expect(screen.getByText('Sign out of this browser')).toBeInTheDocument();
-        expect(screen.getByText('🛡️ Privacy Policy')).toBeInTheDocument();
-        expect(screen.getByRole('radio', { name: 'Same as device' })).toBeInTheDocument();
+        for (const [section, there] of [
+            ['leaving', () => screen.getByText('Sign out of this browser')],
+            ['legal', () => screen.getByText('🛡️ Privacy Policy')],
+            ['app', () => screen.getByRole('radio', { name: 'Same as device' })],
+        ] as const) {
+            openSettingsSection(section);
+            expect(there()).toBeInTheDocument();
+            expect(bracketed()).toBe(0);
+            fireEvent.click(screen.getByRole('button', { name: '← Back to Settings' }));
+        }
     });
 
     it('choosing Русский in Settings → Language redraws Settings in Russian at once; any language redraws every section', async () => {
         renderSettings();
+        openSettingsSection('app');
         const select = await screen.findByRole('combobox', { name: 'Language' });
         await act(async () => { fireEvent.change(select, { target: { value: 'ru' } }); });
         await waitFor(() => expect(document.documentElement.lang).toBe('ru'));
         expect(typeof RU['Language']).toBe('string');
         expect(await screen.findByRole('combobox', { name: RU['Language'] as string })).toBeInTheDocument();
-        expect(screen.getByText(t('ACCOUNT & IDENTITY'))).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: t('APP SETTINGS') })).toBeInTheDocument();
         // The same page, redrawn in another language without a reload: every section heading follows.
         await showIn('xx');
+        fireEvent.click(screen.getByRole('button', { name: xx('← Back to Settings') }));
         for (const heading of ['ACCOUNT & IDENTITY', 'APP SETTINGS', 'LEGAL & PRIVACY', 'SYSTEM', 'Leaving', 'BEANPOOL']) {
             expect(screen.getByText(xx(heading))).toBeInTheDocument();
         }

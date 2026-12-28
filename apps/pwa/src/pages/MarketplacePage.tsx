@@ -1797,7 +1797,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             setEditPhotos([]);
                             backOut?.onBack();
                         }}
-                        className="mb-4 min-h-[48px] flex items-center gap-2 text-nature-500 hover:text-nature-700 dark:hover:text-nature-400 font-bold transition-colors cursor-pointer"
+                        className="mb-4 min-h-[48px] flex items-center gap-2 text-text-muted hover:text-nature-900 dark:hover:text-nature-200 font-bold transition-colors cursor-pointer"
                     >
                         <span className="text-xl leading-none">←</span> {backLabel}
                     </button>
@@ -1839,7 +1839,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             setEditPhotos([]);
                             backOut?.onBack();
                         }}
-                        className="mb-4 flex items-center gap-2 text-nature-500 hover:text-nature-700 dark:hover:text-nature-400 font-bold transition-colors cursor-pointer"
+                        className="mb-4 flex items-center gap-2 text-text-muted hover:text-nature-900 dark:hover:text-nature-200 font-bold transition-colors cursor-pointer"
                     >
                         <span className="text-xl leading-none">←</span> {backLabel}
                     </button>
@@ -2285,7 +2285,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                         setEditPhotos([]);
                         backOut?.onBack();
                     }}
-                    className="mb-4 min-h-[48px] flex items-center gap-2 text-nature-500 hover:text-nature-700 dark:hover:text-nature-400 font-bold transition-colors cursor-pointer"
+                    className="mb-4 min-h-[48px] flex items-center gap-2 text-text-muted hover:text-nature-900 dark:hover:text-nature-200 font-bold transition-colors cursor-pointer"
                 >
                     <span className="text-xl leading-none">←</span> {backLabel}
                 </button>
@@ -2467,11 +2467,11 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                              }) : t('✅ You took this up on {date}', { date: formatDate(new Date(activeTx.createdAt), 'day-month') }))}
                                      </p>
                                  )}
-                                 <p className="text-xs text-nature-500 text-center mb-2 px-4 shadow-sm">
+                                 <p className="text-xs text-text-muted text-center mb-2 px-4 shadow-sm">
                                      {held_c === 0 ? t('Waiting on you: mark it done') : t("Release the Beans when it's done.")}
                                  </p>
                                  {selectedPost.type === 'offer' && !!selectedPost.repeatable && (
-                                     <p className="text-xs text-nature-500 text-center -mt-1 mb-2 px-4">
+                                     <p className="text-xs text-text-muted text-center -mt-1 mb-2 px-4">
                                          {t('You can take it up again once this one is done.')}
                                      </p>
                                  )}
@@ -2587,7 +2587,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                  <p className="text-amber-700 dark:text-amber-400 text-sm font-semibold text-center mt-2 mb-2">
                                      {held_c === 0 ? t('Waiting on {name} to mark it done', { name: targetPeerCallsign }) : t('⏳ Pending Release by {name}', { name: targetPeerCallsign })}
                                  </p>
-                                 <p className="text-xs text-nature-500 text-center mb-2 px-4 shadow-sm">
+                                 <p className="text-xs text-text-muted text-center mb-2 px-4 shadow-sm">
                                      {helperWaitingLine(held_c, targetPeerCallsign)}
                                  </p>
                              </>
@@ -2680,7 +2680,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                 ? tn(req.bidderRating.count, '★ {average} ({n} review)', '★ {average} ({n} reviews)', { average: formatNumber(req.bidderRating.average, 1) })
                                                 : t('☆☆☆☆☆ No ratings yet')}
                                         </span>
-                                        <span className="text-xs text-nature-500 dark:text-nature-400 mt-1">
+                                        <span className="text-xs text-text-muted mt-1">
                                             {req.hours ? requestQuantityWords(dealQuantityUnit(selectedPost.priceType, selectedPost.lendable), Boolean(selectedPost.lendable), req.hours) : t('Offered to fulfill')}
                                         </span>
                                     </div>
@@ -2876,7 +2876,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         />
                                         {/* A Need's author pays, on their yes. On an Offer the box below says it. */}
                                         {selectedPost.type === 'need' && needStepNote(selectedPost, selectedPost.authorCallsign) !== null && (
-                                            <p className="text-[10px] text-nature-500 mt-1 text-center">
+                                            <p className="text-[10px] text-text-muted mt-1 text-center">
                                                 {needStepNote(selectedPost, selectedPost.authorCallsign)}
                                             </p>
                                         )}
@@ -3127,7 +3127,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                     : ''}
                                     </span>
                                 </button>
-                                <p className="text-xs text-nature-500 dark:text-nature-400 text-center font-medium">
+                                <p className="text-xs text-text-muted text-center font-medium">
                                     {authorEnterpriseInactive.status === 'completed'
                                         ? t('This community enterprise has wound up.')
                                         : authorEnterpriseInactive.status === 'winding_up'
@@ -3244,7 +3244,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                         onClick={() => setMyRating(star)}
                                                         aria-label={tn(star, 'Rate {n} star', 'Rate {n} stars')}
                                                         className={`text-4xl leading-none transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-lg ${
-                                                            star <= myRating ? 'text-amber-400 scale-110 drop-shadow-sm' : 'text-nature-300 scale-100'
+                                                            star <= myRating ? 'text-amber-400 scale-110 drop-shadow-sm' : 'text-text-muted dark:text-nature-300 scale-100'
                                                         }`}
                                                     >
                                                         {star <= myRating ? '★' : '☆'}
@@ -3524,7 +3524,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     </div>
                                 ) : (<>
                                 {editEach && (
-                                    <p className="text-xs font-bold text-nature-500 dark:text-nature-300 uppercase tracking-widest mb-1">
+                                    <p className="text-xs font-bold text-text-muted dark:text-nature-300 uppercase tracking-widest mb-1">
                                         {upperCase(perItemLines.priceForOne())} <span className="text-bp-ink-danger">*</span>
                                     </p>
                                 )}
@@ -3585,7 +3585,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
 
                                 {/* Each: how many are left, and the price for all of them, with their live line (core per-item-form) */}
                                 {editEach && (editItemLoading ? (
-                                    <p className="text-sm text-nature-500 dark:text-nature-300 mb-4" data-testid="per-item-loading">{t('Loading...')}</p>
+                                    <p className="text-sm text-text-muted dark:text-nature-300 mb-4" data-testid="per-item-loading">{t('Loading...')}</p>
                                 ) : (
                                     <PerItemFields
                                         edit
@@ -3668,7 +3668,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
 
                                 {/* Photos */}
                                 <div className="mb-5">
-                                    <p className="text-xs font-bold text-nature-400 uppercase tracking-widest mb-2">
+                                    <p className="text-xs font-bold text-text-muted uppercase tracking-widest mb-2">
                                         {t('Photos ({n}/{max})', { n: editPhotos.length, max: 5 })}
                                         {Boolean(selectedPost.photos && selectedPost.photos.length > 0) && <span className="text-bp-ink-danger font-bold"> *</span>}
                                     </p>
@@ -3694,7 +3694,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                             </div>
                                         ))}
                                         {editPhotos.length < 5 && (
-                                            <label className="w-16 h-16 rounded-xl border-2 border-dashed border-nature-300 flex items-center justify-center cursor-pointer text-nature-400 text-2xl hover:bg-nature-50 dark:hover:bg-nature-800 dark:hover:text-nature-200 hover:border-nature-400 transition-colors">
+                                            <label className="w-16 h-16 rounded-xl border-2 border-dashed border-nature-300 flex items-center justify-center cursor-pointer text-text-muted text-2xl hover:bg-nature-50 dark:hover:bg-nature-800 dark:hover:text-nature-200 hover:border-nature-400 transition-colors">
                                                 +
                                                 <input
                                                     type="file"
@@ -4361,7 +4361,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     key={peer.publicUrl}
                                     onClick={() => { setEnabledPeers(togglePeer(enabledPeers, peer.publicUrl)); }}
                                     className={`min-h-[44px] px-3 py-1.5 rounded-lg border-2 text-xs font-bold cursor-pointer whitespace-nowrap transition-all shadow-sm ${
-                                        isOn ? 'border-indigo-400 dark:border-indigo-600 bg-indigo-100 dark:bg-indigo-900/40 text-indigo-800 dark:text-indigo-300' : 'border-nature-200 dark:border-nature-800 bg-white/50 dark:bg-nature-950/50 text-nature-500 dark:text-nature-400'
+                                        isOn ? 'border-indigo-400 dark:border-indigo-600 bg-indigo-100 dark:bg-indigo-900/40 text-indigo-800 dark:text-indigo-300' : 'border-nature-200 dark:border-nature-800 bg-white/50 dark:bg-nature-950/50 text-text-muted'
                                     }`}
                                 >
                                     {isOn ? '🌐' : '○'} {peer.callsign}
@@ -4402,7 +4402,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
 
             {/* Posts */}
             {loading ? (
-                <p className="text-nature-500 text-center py-8">{t('Loading...')}</p>
+                <p className="text-text-muted text-center py-8">{t('Loading...')}</p>
             ) : membersOnly ? null : (() => {
                 let filtered = clientFilter(searchResults !== null ? searchRows(searchResults, posts, searchQuery) : posts);
 
@@ -4532,7 +4532,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     <h4 className="font-bold text-lg text-nature-900 dark:text-white mb-2">
                                         {nothingPosted ? t('Nothing posted here yet') : t('No items found')}
                                     </h4>
-                                    <p className="text-nature-500 dark:text-nature-400 text-sm m-0">
+                                    <p className="text-text-muted text-sm m-0">
                                         {searchQuery.trim()
                                             ? t('No matches for "{query}".', { query: searchQuery })
                                             : nothingPosted ? t('Join to post the first offer.') : t('Try adjusting your filters.')}
@@ -4851,7 +4851,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         <span>★</span> {t('Customize Interests')}
                                     </h4>
                                     {/* Core's one line for starring, Home's card's and the phone's panel's too: five of the chips are themes, not categories. */}
-                                    <p data-testid="for-you-panel-line" className="text-nature-500 dark:text-nature-400 text-xs mb-3">
+                                    <p data-testid="for-you-panel-line" className="text-text-muted text-xs mb-3">
                                         {t(INTERESTS_WORDS.line)}
                                     </p>
                                     {/* The node's list in the picker's order, the same chips and short words as Home's (core interestsShown). */}
@@ -4949,7 +4949,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                 </p>
                                 {!isVisitor && <MarketCircleLine onMeet={onNavigate ? () => onNavigate('home') : undefined} />}
                                 {fillPending ? (
-                                    <p className="text-nature-500 text-center py-8">{t('Loading...')}</p>
+                                    <p className="text-text-muted text-center py-8">{t('Loading...')}</p>
                                 ) : fillSection}
                                 {examples}
                             </div>
@@ -4960,7 +4960,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         {searchQuery.trim() ? '🔍' : radiusSettings ? '📍' : '🛒'}
                                     </div>
                                     <h4 className="font-bold text-lg text-nature-900 dark:text-white mb-2">{typeFilter === 'event' && !searchQuery.trim() ? calendarNoEventsComingUpText() : t('No items found')}</h4>
-                                    <p className="text-nature-500 dark:text-nature-400 text-sm">
+                                    <p className="text-text-muted text-sm">
                                         {searchQuery.trim()
                                             ? t('No matches for "{query}".', { query: searchQuery })
                                             : typeFilter === 'for-you'

@@ -143,7 +143,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
     const isGrid = viewMode === 'grid';
     // How far, as the node measured it (S5): one tag for every layout, nothing without a number.
     const distanceTag = typeof distanceKm === 'number' && Number.isFinite(distanceKm) ? (
-        <span data-testid="card-distance" className="text-[10px] font-black text-nature-500 dark:text-nature-400 inline-flex items-center gap-1 shrink-0">
+        <span data-testid="card-distance" className="text-[10px] font-black text-text-muted inline-flex items-center gap-1 shrink-0">
             <span aria-hidden="true">📍</span>
             <span>{distanceWords(distanceKm)}</span>
         </span>
@@ -202,7 +202,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                         <h3 dir="auto" data-testid="listing-compact-title" className={COMPACT_TITLE}>
                             {post.title}
                         </h3>
-                        <span className="text-[10px] text-nature-500 flex items-center gap-1 flex-wrap min-w-0 break-words">
+                        <span className="text-[10px] text-text-muted flex items-center gap-1 flex-wrap min-w-0 break-words">
                             {/* One sentence per variant, as the phone's byLine: the name is the member's, the Elder mark
                                 and the blue "(You)" are parts of it wherever the language puts them. A copy has no name:
                                 its line, as on the full card, and as a span since this row is one. */}

@@ -2,10 +2,11 @@
  * Settings, the third place to take the quiz on the web (scratch/fable-design/DESIGN-archetype-across-fable.md, slice S1):
  * the browser keeps the result, this community is sent a day and no clock, and the card shows the newest of the two.
  */
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ARCHETYPES, type QuizResult } from '@beanpool/core';
 import { SettingsPage } from './SettingsPage';
+import { openSettingsSection } from '../lib/settings-nav.test-support';
 import * as api from '../lib/api';
 import { readWorkingStyle } from '../lib/working-style';
 import { LanguageRoot } from '../words-w3.test-support';
@@ -69,6 +70,7 @@ describe('Settings and the working style', () => {
     it('the quiz: the browser keeps the result, the community is sent the day and no clock', async () => {
         vi.mocked(api.getMemberProfile).mockResolvedValue(row(null) as any);
         renderSettings();
+        openSettingsSection('style');
         fireEvent.click(await screen.findByText('⚡ Take 60s Quiz'));
         fireEvent.click(await screen.findByText('Finish quiz'));
         await waitFor(() => expect(api.updateMemberProfile).toHaveBeenCalledWith('me-pk', { archetype: newerSent }));
@@ -79,6 +81,9 @@ describe('Settings and the working style', () => {
         localStorage.setItem('bp_working_style_me-pk', JSON.stringify(newer));
         vi.mocked(api.getMemberProfile).mockResolvedValue(row(older) as any);
         renderSettings();
+        // The index names it too, under the section's heading.
+        expect(await within(screen.getByTestId('settings-index-style')).findByText(ARCHETYPES.spark.name)).toBeInTheDocument();
+        openSettingsSection('style');
         expect(await screen.findByText(ARCHETYPES.spark.name, { exact: false })).toBeInTheDocument();
         expect(screen.queryByText(ARCHETYPES.guardian.name, { exact: false })).toBeNull();
     });

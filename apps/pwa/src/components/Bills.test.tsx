@@ -224,6 +224,7 @@ describe('the sheet', () => {
     it("Block: a block the node didn't take says so on the sheet; one it took closes the sheet and reads again", async () => {
         const { blockUser } = await import('../lib/blocklist');
         await open(bill('to-pay', { known: false }));
+        expect(screen.getByTestId('bill-block-note').textContent).toBe('Your moderators see how many members have blocked Rob, not who.');
         vi.mocked(blockUser).mockRejectedValueOnce(new Error("Couldn't block them just now. Nothing changed. Try again."));
         await click(screen.getByTestId('bill-block'));
         expect(screen.getByTestId('bill-refusal').textContent).toBe("Couldn't block them just now. Nothing changed. Try again.");

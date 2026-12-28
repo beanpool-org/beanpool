@@ -982,7 +982,7 @@ describe('10  a round never acts for an account or a community it no longer belo
             window.dispatchEvent(new StorageEvent('storage', { key: 'bp_node_url', newValue: C }));
         },
         // The delete at the community the web app was pointed at, the key kept for the page's own (lib/delete-here.ts).
-        'delete here': async () => { const { leaveThisCommunity } = await import('./delete-here'); await leaveThisCommunity(); },
+        'delete here': async () => { const { leaveThisCommunity } = await import('./delete-here'); await leaveThisCommunity(B); },
     };
     /** The wait was asked before the event and answered after it, or it was under way and asks only after it. */
     const WHEN = { 'answered after': 'late', 'asked after': 'gap' } as const;
@@ -1108,7 +1108,7 @@ describe('10  a round never acts for an account or a community it no longer belo
         await outsideChatStore('https://b.example.org').setMeta(BEN.key, 'device', nearDevice);
         expect(ofB(docs()).length, 'b holds chats, lines, receipts and meta').toBeGreaterThanOrEqual(3);
         const { leaveThisCommunity } = await import('./delete-here');
-        await leaveThisCommunity();
+        await leaveThisCommunity(B);
         expect(ofB(docs())).toEqual([]);
         expect(await outsideChatStore(own).getMeta(BEN.key, 'device')).toBe(ownDevice);
         expect(await outsideChatStore('https://b.example.org').getMeta(BEN.key, 'device')).toBe(nearDevice);

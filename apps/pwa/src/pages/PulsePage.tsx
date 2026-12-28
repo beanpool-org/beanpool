@@ -18,10 +18,12 @@
  *   own order under Neighbours ("All" only: the node gives none under a category). Its rows open the page in Learn, its foot
  *   Learn. A day's card can move between two page reads, so Load more keeps the newest copy where it stands (core
  *   mergePulseFeedPages, the phone's rule).
+ * - At most three posts in a row from one person; the rest of the run is one row that opens them (core pulse-fold.ts, the
+ *   phone's rule). A post Home sends the member to (`openItemId`) opens the row it is folded in.
  */
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { CATEGORIES, PULSE_PAGE_WORDS, isPulseKnowledgeCard, mergePulseFeedPages, pulseAddsHere, t, type ChannelCategory } from '@beanpool/core';
+import { CATEGORIES, PULSE_PAGE_WORDS, isPulseKnowledgeCard, mergePulseFeedPages, pulseAddsHere, pulseFoldAwaitsNextPage, pulseFoldHiding, pulseFoldRows, t, togglePulseFold, type ChannelCategory, type PulseOpenFolds } from '@beanpool/core';
 import {
     type PulseFeedItem,
     type MemberCreatorChannel,
@@ -34,6 +36,7 @@ import { type BeanPoolIdentity } from '../lib/identity';
 import { isOfficialSource } from '../lib/pulse';
 import { PulseFeedCard } from '../components/PulseFeedCard';
 import { PulseKnowledgeCard } from '../components/PulseKnowledgeCard';
+import { PulseFoldRow } from '../components/PulseFoldRow';
 import { PulseNudges } from '../components/PulseNudges';
 import { AddButton } from '../components/AddButton';
 import { ChannelsPage } from './ChannelsPage';
@@ -50,9 +53,12 @@ interface Props {
     profile?: string | null;
     /** The app's doors (App.tsx navigateToTab): the knowledge card opens `learn-page` + the page's id, or `learn`. */
     onNavigate?: (tab: string, contextId?: string) => void;
+    /** A post the member was sent here for (Home's Pulse card): the row it is folded in opens. */
+    openItemId?: string | null;
+    onOpenItemTaken?: () => void;
 }
 
-export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Props) {
+export function PulsePage({ identity, onOpenProfile, profile, onNavigate, openItemId, onOpenItemTaken }: Props) {
     // Add to Pulse waits on the worldwide community (Marty's pick 3 of 14 Nov 2026); a local community adds at once.
     const addsHere = pulseAddsHere(profile);
     const [view, setView] = useState<'feed' | 'channels' | 'intake'>('feed');
@@ -85,6 +91,8 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
     // newest is dropped, and only the newest read ends the wait. A check on the chip alone let an old read through
     // when the member went to chip B and back to A while A's earlier refresh was still reading (Sonnet on #3462).
     const feedRead = useRef(0);
+    // The read whose pages the list holds: an answer not yet in leaves the old cursor behind.
+    const listRead = useRef(0);
 
     const loadFeed = useCallback(async (isRefresh = false, category = selectedCategory, cover = 0) => {
         const read = ++feedRead.current;
@@ -121,6 +129,7 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
                 shown = merged;
             }
 
+            listRead.current = read;
             setItems(shown);
             setNextCursor(cursor);
             setMoreFailed(false);
@@ -164,8 +173,11 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
         await loadChannels();
     };
 
+    // Set at once, where `loadingMore` is only set for the next draw: the button and a fold can both ask in one.
+    const moreAsked = useRef(false);
     const handleLoadMore = async () => {
-        if (loadingMore || !nextCursor || loading || refreshing) return;
+        if (moreAsked.current || loadingMore || !nextCursor || loading || refreshing) return;
+        moreAsked.current = true;
         setLoadingMore(true);
         setMoreFailed(false);
         // A page of the list as it is now: a chip tapped or a new read of the list since makes it another list's.
@@ -189,9 +201,40 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
             console.warn('[PulsePage] Failed to load more items:', e);
             if (feedRead.current === read) setMoreFailed(true);
         } finally {
+            moreAsked.current = false;
             setLoadingMore(false);
         }
     };
+
+    // What the list draws: at most three posts in a row from one person, the rest of the run as one row.
+    const [openFolds, setOpenFolds] = useState<PulseOpenFolds>([]);
+    const rows = pulseFoldRows(visibleItems, { open: openFolds, hasMore: !!nextCursor });
+
+    // A page that lands wholly inside a closed fold at the end changes nothing on screen, so Load more would look broken:
+    // the next page is asked for here until something new shows. Each cursor once per read; a failure leaves it to the button.
+    const awaitsNext = pulseFoldAwaitsNextPage(rows);
+    const foldAsked = useRef('');
+    useEffect(() => {
+        if (view !== 'feed' || !awaitsNext || moreFailed || loading || refreshing || loadingMore || listRead.current !== feedRead.current) return;
+        const asking = `${feedRead.current}:${nextCursor}`;
+        if (foldAsked.current === asking) return;
+        foldAsked.current = asking;
+        void handleLoadMore();
+    }, [view, awaitsNext, nextCursor, moreFailed, loading, refreshing, loadingMore]);
+
+    // The post Home sent the member for: when it sits in a fold, the fold opens, whichever page it comes on.
+    const [reveal, setReveal] = useState<string | null>(null);
+    useEffect(() => {
+        if (!openItemId) return;
+        setReveal(openItemId);
+        onOpenItemTaken?.();
+    }, [openItemId]);
+    useEffect(() => {
+        if (!reveal || loading) return;
+        const fold = pulseFoldHiding(rows, reveal);
+        if (fold) setOpenFolds(open => togglePulseFold(open, fold));
+        if (fold || rows.some(r => r.kind === 'item' && r.item.id === reveal)) setReveal(null);
+    }, [reveal, rows, loading]);
 
     // A new chip shows its own posts or its spinner, never the chip before's posts under it.
     const handleSelectCategory = (cat: ChannelCategory | 'all') => {
@@ -511,7 +554,12 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
             ) : (
                 <div>
                     <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,20rem),1fr))] gap-4">
-                        {visibleItems.map(item => (isPulseKnowledgeCard(item) ? (
+                        {rows.map(row => {
+                            if (row.kind === 'fold') {
+                                return <PulseFoldRow key={row.fold.key} fold={row.fold} onToggle={(fold) => setOpenFolds(open => togglePulseFold(open, fold))} />;
+                            }
+                            const item = row.item;
+                            return isPulseKnowledgeCard(item) ? (
                             <PulseKnowledgeCard
                                 key={item.id}
                                 card={item}
@@ -527,7 +575,8 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
                                 onDelete={handleDelete}
                                 onOpenProfile={onOpenProfile}
                             />
-                        )))}
+                            );
+                        })}
                     </div>
 
                     {/* Pagination / Load more */}

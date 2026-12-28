@@ -41,12 +41,14 @@ vi.mock('../lib/api', async (importOriginal) => {
     };
 });
 
+// Vouching is only where Beans are live, and the trust answer is only read there.
+vi.mock('../lib/features', async (importOriginal) => ({ ...(await importOriginal<typeof import('../lib/features')>()), useFeatureMode: () => 'live' as const }));
 vi.mock('../components/MemberAvatar', () => ({ MemberAvatar: () => <span data-testid="avatar" /> }));
 vi.mock('../components/ChannelChips', () => ({ ChannelChips: () => null }));
 vi.mock('../components/ListPhoto', () => ({ ListPhoto: () => null }));
 
 import { PublicProfilePage } from './PublicProfilePage';
-import { getMyVouching, vouchForMember } from '../lib/api';
+import { getMemberProfile, getMyVouching, getTrustProfile, vouchForMember } from '../lib/api';
 
 const IDENTITY = {
     publicKey: 'me-pk'.padEnd(64, '0'),
@@ -503,4 +505,59 @@ describe('PublicProfilePage Vouching (§9)', () => {
         expect(screen.queryByTestId('profile-vouch-submit')).not.toBeInTheDocument();
         expect(screen.queryByTestId('invite-vouch-100')).not.toBeInTheDocument();
     });
+});
+
+/**
+ * The profile read brought no name (it failed). The vouch words are a credit action: they name the person where anything
+ * does, and have a form without a name where nothing does. Never "@" and nothing.
+ */
+describe('PublicProfilePage Vouching: who it names when the profile read brings no name', () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+    });
+
+    const CASES = [
+        { title: "the node's trust answer names them", trustName: 'sam' as string | undefined },
+        { title: 'nothing names them', trustName: undefined },
+    ];
+    const open = (trustName: string | undefined, vouched: number) => {
+        vi.mocked(getMemberProfile).mockImplementation(async () => { throw new Error('offline'); });
+        vi.mocked(getTrustProfile).mockResolvedValue({ mutualCount: 0, mutualConnections: [], vouchedInBy: null, ...(trustName ? { callsign: trustName } : {}) });
+        vi.mocked(getMyVouching).mockResolvedValue({
+            voucher: true,
+            budget: { left: 55000, held: 10000, heldInvites: 1, vouched: 35000, peopleVouched: 4, level: 100000 },
+            presets: [2500, 5000, 7500, 10000],
+            vouchMax: 10000,
+            budgetMax: 200000,
+            vouchedBy: [],
+            history: vouched ? [{ kind: 'hold', amount_c: -vouched, at: '2026-11-01T00:00:00.000Z', for: 'profile', person: { memberPubkey: TARGET_PK } }] : [],
+        } as any);
+        render(
+            <PublicProfilePage identity={IDENTITY} pubkey={TARGET_PK} onBack={() => {}} onMessage={() => {}} onNavigateTab={() => {}} onNavigatePost={() => {}} />
+        );
+    };
+    /** An "@" with no name after it. */
+    const BLANK_NAME = /@(?![A-Za-z])/;
+
+    for (const c of CASES) {
+        for (const vouched of [0, 2500]) {
+            it(`${c.title}: ${vouched ? 'a raise' : 'a first vouch'}`, async () => {
+                open(c.trustName, vouched);
+                const submit = await screen.findByTestId('profile-vouch-submit');
+                const verb = vouched ? 'Raise vouch for' : 'Vouch for';
+                await waitFor(() => expect(submit).toHaveTextContent(c.trustName ? `${verb} @${c.trustName}` : 'Vouch for them'));
+                const card = screen.getByTestId('profile-vouch');
+                expect(card.textContent).not.toMatch(BLANK_NAME);
+                if (vouched) expect(card).toHaveTextContent(c.trustName ? `You already vouched 25 Beans for @${c.trustName}.` : 'You vouched 25');
+
+                fireEvent.click(screen.getByTestId(vouched ? 'invite-vouch-75' : 'invite-vouch-25'));
+                fireEvent.click(submit);
+                const said = await screen.findByTestId('profile-vouch-success');
+                expect(said.textContent).toBe(c.trustName
+                    ? (vouched ? `Raised vouch for @${c.trustName} to 25 Beans.` : `Vouched 25 Beans for @${c.trustName}.`)
+                    : 'You vouched 25');
+                expect(card.textContent).not.toMatch(BLANK_NAME);
+            });
+        }
+    }
 });

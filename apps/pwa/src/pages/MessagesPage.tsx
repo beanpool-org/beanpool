@@ -90,7 +90,7 @@ import { EventChat } from '../components/EventChat';
 import { notifyConversationRead } from '../lib/conversation-read';
 import { FoldedChatText } from '../components/FoldedChatText';
 import { ChatTick } from '../components/ChatTick';
-import { CopyMessageButton } from '../components/CopyMessageButton';
+import { ChatMessage } from '../components/ChatMessageMenu';
 import { copyableChatText } from '../lib/copy-chat-text';
 import { CreateGroupModal } from '../components/CreateGroupModal';
 import { groupsUnreadCount, isGroupLikeChat, isMutedNow, type ConversationTab } from '../lib/conversation-tabs';
@@ -108,7 +108,6 @@ import { useGrowingComposer } from '../lib/use-growing-composer';
 import { giftSheetFor } from '../lib/gift-moment';
 import { draftKey, draftSent, keepDraft, useKeptDraft } from '../lib/chat-drafts';
 
-const ALLOWED_REACTIONS = ['👍', '❤️', '😂', '😮', '😢', '🙏', '😁'];
 
 /**
  * A group chat as this page holds it (lib/group-chat-lines.ts): the node's chat answer, whether it is locked (by the node's
@@ -149,6 +148,11 @@ const POST_STATUS_WORDS: Readonly<Record<string, WordKey>> = {
 
 function postStatusWords(status: string): string {
     return Object.prototype.hasOwnProperty.call(POST_STATUS_WORDS, status) ? t(POST_STATUS_WORDS[status]) : status.toUpperCase();
+}
+
+/** The library chip a listing's status takes in the chat list: blue while active, green while pending, else the quiet grey. */
+function postStatusChip(status: string): 'info' | 'ok' | 'quiet' {
+    return status === 'active' ? 'info' : status === 'pending' ? 'ok' : 'quiet';
 }
 
 /**
@@ -555,10 +559,6 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     const replyToRef = useRef(replyToMessage);
     replyToRef.current = replyToMessage;
     const [editingMessage, setEditingMessage] = useState<ApiMessage | null>(null);
-    const [activeEmojiPickerId, setActiveEmojiPickerId] = useState<string | null>(null);
-    const [activeEditNoticeId, setActiveEditNoticeId] = useState<string | null>(null);
-    // Set by the expired Edit button, read once by the notice: focus moves to it on that press only, never on a later render
-    const focusEditNoticeRef = useRef(false);
     // Report, Block or Unblock on the person a direct message is with: the one sheet (components/MemberSheet.tsx).
     const [memberSheet, setMemberSheet] = useState<{ kind: MemberSheetKind; pubkey: string; name: string } | null>(null);
     // One line of a locked group chat being reported with its key (group chat photos S6): its report card is open while set.
@@ -866,15 +866,6 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     useGrowingComposer(draftRef);
 
     useEffect(() => {
-        const handleGlobalClick = () => {
-            setActiveEmojiPickerId(null);
-            setActiveEditNoticeId(null);
-        };
-        window.addEventListener('click', handleGlobalClick);
-        return () => window.removeEventListener('click', handleGlobalClick);
-    }, []);
-
-    useEffect(() => {
         loadConversations();
         const unsubscribe = onSyncActivity(() => loadConversations(), { chats: true });
         const unsubBlocklist = onBlocklistUpdated(() => {
@@ -915,7 +906,6 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
             messageRequestIdRef.current++;
             setGroupChat(null);
             setChatSearch(null);
-            setActiveEmojiPickerId(null);
             // The box was emptied in the layout effect above, before anyone could type in it.
             // The initial load happens in startPolling() below; calling it here as well fired two
             // concurrent loads (and two decrypt passes) for the same conversation on open, which
@@ -1121,10 +1111,10 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     // Back, the browser's and the phone's own, closes it as its arrow does; a photo or a sheet over it goes first.
     useChatBack(chatOnScreen, backToList);
     const overChat = !!viewerUri || !!memberSheet || !!reportingLine || !!reportingRequest || !!inviting
-        || !!confirmDeleteMsg || !!confirmRemoveMsg || !!activeEmojiPickerId;
+        || !!confirmDeleteMsg || !!confirmRemoveMsg;
     useOverChat(chatOnScreen && overChat, () => {
         setViewerUri(null); setMemberSheet(null); setReportingLine(null); if (reportingRequest) closeRequestReport(); setInviting(null);
-        setConfirmDeleteMsg(null); setConfirmRemoveMsg(null); setActiveEmojiPickerId(null);
+        setConfirmDeleteMsg(null); setConfirmRemoveMsg(null);
     });
 
     const groupsUnread = groupsUnreadCount(listedChats(conversations, identity.publicKey));
@@ -1385,18 +1375,19 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
             setDraft('');
         }
         setReplyToMessage(msg);
-        setActiveEmojiPickerId(null);
         draftRef.current?.focus();
     }
 
     function handleStartEdit(msg: ApiMessage) {
         setEditingMessage(msg);
         setReplyToMessage(null);
-        setActiveEmojiPickerId(null);
         const plainText = decryptMessage(msg);
         setDraft(plainText);
         draftRef.current?.focus();
     }
+
+    // A request of mine still waiting has no message box until Edit brings it: the cursor goes in once it is there.
+    useEffect(() => { if (editingMessage) draftRef.current?.focus(); }, [editingMessage?.id]);
 
     function handleCancelEdit() {
         setEditingMessage(null);
@@ -1430,7 +1421,6 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
             }
             return { ...m, metadata: JSON.stringify(meta) };
         }));
-        setActiveEmojiPickerId(null);
 
         try {
             const res = await toggleMessageReactionApi(messageId, identity.publicKey, emoji);
@@ -2149,9 +2139,15 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
 
     // While the preview is open it owns Enter and Escape, wherever focus sits —
     // the person may still be typing the caption, or be on one of the buttons.
+    // Not the keys of what is open in front of it (a message's menu, the ⋮, a
+    // photo, a group's page; a page App draws over the chat, a member's profile
+    // among them): those close that, and the photo waits. Heard on
+    // the way down (capture), while whatever is in front is still drawn: by the
+    // time a key came back up, its own listener could have closed it already.
     useEffect(() => {
         if (!pendingImage) return;
         function onKeyDown(e: KeyboardEvent) {
+            if (e.defaultPrevented || document.querySelector('[aria-modal="true"], .page-overlay')) return;
             if (e.key === 'Escape') {
                 e.preventDefault();
                 clearPendingImage();
@@ -2164,8 +2160,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                 void sendPendingImage();
             }
         }
-        window.addEventListener('keydown', onKeyDown);
-        return () => window.removeEventListener('keydown', onKeyDown);
+        window.addEventListener('keydown', onKeyDown, true);
+        return () => window.removeEventListener('keydown', onKeyDown, true);
     });
 
     // Leaving a conversation drops anything it was holding.
@@ -2175,7 +2171,6 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         setChatRefusal(null);
         setDragActive(false);
         dragDepthRef.current = 0;
-        setActiveEditNoticeId(null);
     }, [activeConv?.id]);
 
     // A picture waiting for Send goes once the chat takes none: the opener's line found in it when its read lands, or a
@@ -2271,6 +2266,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         return (
             <div
                 data-testid="dm-quote"
+                data-own-tap
                 style={{
                     background: ink === 'var(--bp-chip-danger-ink)' ? 'transparent' : isMe ? 'var(--bg-card)' : 'var(--bg-secondary)',
                     borderLeft: `3px solid ${ink}`,
@@ -2871,7 +2867,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                             disabled={actionLoading}
                                             style={{
                                                 background: 'rgba(239, 68, 68, 0.15)',
-                                                color: '#ef4444',
+                                                color: 'var(--bp-ink-danger)',
                                                 border: '1px solid rgba(239, 68, 68, 0.3)',
                                                 borderRadius: '8px',
                                                 padding: '0.4rem 0.6rem',
@@ -2884,7 +2880,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                         </button>}
                                     </div>
                                 ) : (
-                                    <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#f59e0b' }}>{t('⏳ Pending')}</span>
+                                    <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--bp-ink-warning)' }}>{t('⏳ Pending')}</span>
                                 )}
                             </div>
                         );
@@ -2935,7 +2931,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                             {t('No messages in this chat match.')}
                         </p>
                     )}
-                    {searchedMessages.map((msg, index) => <Fragment key={msg.id}>{dayStarts.has(msg.id) && <ChatDayPill label={dayStarts.get(msg.id)!} />}{((): ReactNode => {
+                    {searchedMessages.map((msg) => <Fragment key={msg.id}>{dayStarts.has(msg.id) && <ChatDayPill label={dayStarts.get(msg.id)!} />}{((): ReactNode => {
                         const isSystem = msg.type === 'system' || msg.authorPubkey === 'SYSTEM';
                         const lineView = lineViews?.get(msg.id);
                         const groupLine = groupShown?.get(msg.id) ?? null;
@@ -3122,8 +3118,6 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                         const uniqueEmojis = Object.keys(reactionCounts);
                         const totalReactionsCount = reactions.length;
                         const myReaction = reactions.find((r: any) => r && r.author === identity.publicKey);
-                        const showEmojiPicker = actions.react && activeEmojiPickerId === msg.id;
-                        const isTopMessage = index < 2;
                         // A long message folds with "…more" (FoldedChatText); never a removed line, nor one being edited.
                         const foldable = !removed && editingMessage?.id !== msg.id;
                         // Links in the words open, as on the phone (chat-links.ts): never in a line that did not open or was
@@ -3151,59 +3145,59 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                             : (membersByPublicKey.get(msg.authorPubkey)?.callsign || t('A member'))}
                                     </div>
                                 )}
-                                {showEmojiPicker && (
-                                    <div
-                                        onClick={(e) => e.stopPropagation()}
+                                {/* The words, the time and the ticks: what can be done with a line is in its menu (ChatMessageMenu.tsx), the
+                                    rows core's rule gives it. The words are selectable with the mouse; only the time is not (userSelect
+                                    below). A member's own bubble is the library's `bubble` tint, as on the phone, with its own selection
+                                    (index.css .bp-bubble-mine). */}
+                                <ChatMessage className={isMe ? 'bp-bubble-mine' : undefined} testId="chat-bubble" menu={{
+                                    actions,
+                                    author: isMe ? t('You') : groupLine ? chatAuthorWords(groupLine.name) : isDm ? peerNameFor(activeConv) : (membersByPublicKey.get(msg.authorPubkey)?.callsign || t('A member')),
+                                    words: copyWords ?? (msg.type === 'image' ? t('🔒 Photo') : msg.type === 'voice' ? t(VOICE_WORDS.line) : ''),
+                                    copy: copyWords,
+                                    reaction: myReaction?.emoji,
+                                    onReact: (emoji) => { void handleToggleReaction(msg.id, emoji); },
+                                    onReply: () => handleStartReply(msg),
+                                    onEdit: () => handleStartEdit(msg),
+                                    onDelete: () => setConfirmDeleteMsg(msg),
+                                    onRemove: () => setConfirmRemoveMsg(msg),
+                                    // Someone else's line of a locked group chat, opened here: reported with its own key (S6); or of a
+                                    // direct message: reported as sealed, with its sender's signature (R0).
+                                    onReport: () => setReportingLine(msg),
+                                }} after={(openMenu) => totalReactionsCount > 0 && (
+                                    <button
+                                        type="button"
+                                        onClick={openMenu}
                                         style={{
-                                            position: 'absolute',
-                                            ...(isTopMessage ? { top: '100%', marginTop: '4px' } : { bottom: '100%', marginBottom: '4px' }),
-                                            [isMe ? 'right' : 'left']: 0,
+                                            marginTop: '3px',
+                                            marginBottom: '2px',
+                                            display: 'inline-flex',
+                                            alignItems: 'center',
+                                            gap: '3px',
                                             background: 'var(--bg-card)',
-                                            border: '1px solid var(--border-primary)',
-                                            borderRadius: '20px',
-                                            padding: '4px 6px',
-                                            display: 'flex',
-                                            flexWrap: 'wrap',
-                                            gap: '4px',
-                                            maxWidth: 'calc(100vw - 32px)',
+                                            border: `1px solid ${myReaction ? 'var(--bp-accent-fill)' : 'var(--border-primary)'}`,
+                                            borderRadius: '12px',
+                                            padding: '2px 8px',
+                                            minHeight: '24px',
+                                            fontSize: '0.75rem',
+                                            lineHeight: 1,
+                                            cursor: 'pointer',
                                             boxShadow: 'var(--shadow-card)',
-                                            zIndex: 30,
+                                            color: 'var(--text-primary)',
+                                            userSelect: 'none',
                                         }}
+                                        aria-label={t('Reactions: {emojis}. Total: {total}', { emojis: uniqueEmojis.join(' '), total: totalReactionsCount })}
+                                        title={reactions.map((r: any) => t('{name}: {emoji}', { name: r.author === identity.publicKey ? t('You') : (membersByPublicKey.get(r.author)?.callsign || t('A member')), emoji: r.emoji })).join('\n')}
                                     >
-                                        {ALLOWED_REACTIONS.map((emoji) => (
-                                            <button
-                                                key={emoji}
-                                                type="button"
-                                                onClick={(e) => {
-                                                    e.stopPropagation();
-                                                    handleToggleReaction(msg.id, emoji);
-                                                }}
-                                                style={{
-                                                    background: myReaction?.emoji === emoji ? 'var(--bg-hover)' : 'transparent',
-                                                    border: myReaction?.emoji === emoji ? '1px solid var(--bp-accent-fill)' : '1px solid transparent',
-                                                    borderRadius: '16px',
-                                                    padding: '2px 4px',
-                                                    width: '32px',
-                                                    height: '32px',
-                                                    display: 'inline-flex',
-                                                    alignItems: 'center',
-                                                    justifyContent: 'center',
-                                                    fontSize: '1.2rem',
-                                                    cursor: 'pointer',
-                                                    lineHeight: 1,
-                                                }}
-                                                aria-label={t('React with {emoji}', { emoji })}
-                                                title={t('React with {emoji}', { emoji })}
-                                            >
-                                                {emoji}
-                                            </button>
-                                        ))}
-                                    </div>
-                                )}
-                                {/* The words are selectable with the mouse and copyable by hand; only the time and the chips are not
-                                    (userSelect below). A member's own bubble is the library's `bubble` tint, as on the phone, with its own
-                                    selection (index.css .bp-bubble-mine). */}
-                                <div className={isMe ? 'bp-bubble-mine' : undefined} data-testid="chat-bubble" style={{
+                                        <span>{uniqueEmojis.join(' ')}</span>
+                                        {totalReactionsCount > 1 && (
+                                            <span style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-secondary)' }}>
+                                                {totalReactionsCount}
+                                            </span>
+                                        )}
+                                    </button>
+                                )} style={{
+                                    // Its own box for the time, which floats: under a short line it stays inside the bubble.
+                                    display: 'flow-root',
                                     background: isMe ? 'var(--bp-bubble-tint)' : 'var(--bg-card)',
                                     color: isMe ? 'var(--bp-bubble-ink)' : 'var(--text-primary)',
                                     borderRadius: isMe
@@ -3353,269 +3347,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                                 <ChatTick state={readByPeer ? 'read' : 'sent'} label={readByPeer ? t('Read by recipient') : t('Sent', undefined, 'message status')} />
                                             </span>
                                         )}
-                                        {actions.reply && <button
-                                            type="button"
-                                            onClick={(e) => { e.stopPropagation(); handleStartReply(msg); }}
-                                            style={{
-                                                background: 'none',
-                                                border: 'none',
-                                                font: 'inherit',
-                                                fontSize: '0.75rem',
-                                                lineHeight: 1,
-                                                padding: '4px 6px',
-                                                minHeight: '24px',
-                                                cursor: 'pointer',
-                                                color: isMe ? 'var(--bp-bubble-ink)' : 'var(--bp-accent-fill)',
-                                                fontWeight: 600,
-                                                display: 'inline-flex',
-                                                alignItems: 'center',
-                                                textDecoration: 'underline',
-                                                textUnderlineOffset: '2px',
-                                            }}
-                                            aria-label={t('Reply to message')}
-                                        >
-                                            {t('Reply')}
-                                        </button>}
-                                        {actions.react && <button
-                                            type="button"
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                setActiveEmojiPickerId(activeEmojiPickerId === msg.id ? null : msg.id);
-                                            }}
-                                            style={{
-                                                background: 'none',
-                                                border: 'none',
-                                                font: 'inherit',
-                                                fontSize: '0.75rem',
-                                                lineHeight: 1,
-                                                padding: '4px 6px',
-                                                minHeight: '24px',
-                                                cursor: 'pointer',
-                                                color: isMe ? 'var(--bp-bubble-ink)' : 'var(--bp-accent-fill)',
-                                                fontWeight: 600,
-                                                display: 'inline-flex',
-                                                alignItems: 'center',
-                                                textDecoration: 'underline',
-                                                textUnderlineOffset: '2px',
-                                            }}
-                                            aria-label={t('React to message')}
-                                            title={t('React')}
-                                        >
-                                            {t('React')}
-                                        </button>}
-                                        {/* Someone else's line of a locked group chat, opened here: reported with its own key (S6);
-                                            or of a direct message: reported as sealed, with its sender's signature (R0). */}
-                                        {actions.report && (
-                                            <button
-                                                type="button"
-                                                onClick={(e) => { e.stopPropagation(); setReportingLine(msg); }}
-                                                style={{
-                                                    background: 'none',
-                                                    border: 'none',
-                                                    font: 'inherit',
-                                                    fontSize: '0.75rem',
-                                                    lineHeight: 1,
-                                                    padding: '4px 6px',
-                                                    minHeight: '24px',
-                                                    cursor: 'pointer',
-                                                    color: 'var(--bp-accent-fill)',
-                                                    fontWeight: 600,
-                                                    display: 'inline-flex',
-                                                    alignItems: 'center',
-                                                    textDecoration: 'underline',
-                                                    textUnderlineOffset: '2px',
-                                                }}
-                                                aria-label={t('Report message')}
-                                            >
-                                                {t('Report', undefined, 'button: report a message')}
-                                            </button>
-                                        )}
-                                        {actions.copy && copyWords !== null && (
-                                            <CopyMessageButton
-                                                text={copyWords}
-                                                style={{
-                                                    background: 'none',
-                                                    border: 'none',
-                                                    font: 'inherit',
-                                                    fontSize: '0.75rem',
-                                                    lineHeight: 1,
-                                                    padding: '4px 6px',
-                                                    minHeight: '24px',
-                                                    cursor: 'pointer',
-                                                    color: isMe ? 'var(--bp-bubble-ink)' : 'var(--bp-accent-fill)',
-                                                    fontWeight: 600,
-                                                    display: 'inline-flex',
-                                                    alignItems: 'center',
-                                                    textDecoration: 'underline',
-                                                    textUnderlineOffset: '2px',
-                                                }}
-                                            />
-                                        )}
-                                        {actions.delete && (
-                                            <button
-                                                type="button"
-                                                onClick={(e) => { e.stopPropagation(); setConfirmDeleteMsg(msg); }}
-                                                style={{
-                                                    background: 'none',
-                                                    border: 'none',
-                                                    font: 'inherit',
-                                                    fontSize: '0.75rem',
-                                                    lineHeight: 1,
-                                                    padding: '4px 6px',
-                                                    minHeight: '24px',
-                                                    cursor: 'pointer',
-                                                    color: isMe ? 'var(--bp-bubble-ink)' : 'var(--bp-accent-fill)',
-                                                    fontWeight: 600,
-                                                    display: 'inline-flex',
-                                                    alignItems: 'center',
-                                                    textDecoration: 'underline',
-                                                    textUnderlineOffset: '2px',
-                                                }}
-                                                aria-label={t('Delete message')}
-                                            >
-                                                {t('Delete')}
-                                            </button>
-                                        )}
-                                        {actions.remove && (
-                                            <button
-                                                type="button"
-                                                onClick={(e) => { e.stopPropagation(); setConfirmRemoveMsg(msg); }}
-                                                style={{
-                                                    background: 'none',
-                                                    border: 'none',
-                                                    font: 'inherit',
-                                                    fontSize: '0.75rem',
-                                                    lineHeight: 1,
-                                                    padding: '4px 6px',
-                                                    minHeight: '24px',
-                                                    cursor: 'pointer',
-                                                    color: isMe ? 'var(--bp-bubble-ink)' : 'var(--bp-accent-fill)',
-                                                    fontWeight: 600,
-                                                    display: 'inline-flex',
-                                                    alignItems: 'center',
-                                                    textDecoration: 'underline',
-                                                    textUnderlineOffset: '2px',
-                                                }}
-                                                aria-label={t('Remove message')}
-                                            >
-                                                {t('Remove')}
-                                            </button>
-                                        )}
-                                        {actions.edit && (
-                                            <button
-                                                type="button"
-                                                onClick={(e) => { e.stopPropagation(); handleStartEdit(msg); }}
-                                                style={{
-                                                    background: 'none',
-                                                    border: 'none',
-                                                    font: 'inherit',
-                                                    fontSize: '0.75rem',
-                                                    lineHeight: 1,
-                                                    padding: '4px 6px',
-                                                    minHeight: '24px',
-                                                    cursor: 'pointer',
-                                                    color: isMe ? 'var(--bp-bubble-ink)' : 'var(--bp-accent-fill)',
-                                                    fontWeight: 600,
-                                                    display: 'inline-flex',
-                                                    alignItems: 'center',
-                                                    textDecoration: 'underline',
-                                                    textUnderlineOffset: '2px',
-                                                }}
-                                                aria-label={t('Edit message')}
-                                            >
-                                                {t('Edit', undefined, 'button: edit a message')}
-                                            </button>
-                                        )}
-                                        {actions.editClosed && (
-                                            activeEditNoticeId === msg.id ? (
-                                                <span
-                                                    role="status"
-                                                    tabIndex={-1}
-                                                    ref={(el) => {
-                                                        if (el && focusEditNoticeRef.current) {
-                                                            focusEditNoticeRef.current = false;
-                                                            el.focus();
-                                                        }
-                                                    }}
-                                                    style={{
-                                                        fontSize: '0.75rem',
-                                                        lineHeight: 1.3,
-                                                        padding: '4px 6px',
-                                                        color: isMe ? 'var(--bp-bubble-meta)' : 'var(--text-muted)',
-                                                        whiteSpace: 'normal',
-                                                        outline: 'none',
-                                                    }}
-                                                >
-                                                    {t('You can edit a message for 15 minutes after sending it.')}
-                                                </span>
-                                            ) : (
-                                                <button
-                                                    type="button"
-                                                    onClick={(e) => {
-                                                        e.stopPropagation();
-                                                        focusEditNoticeRef.current = activeEditNoticeId !== msg.id;
-                                                        setActiveEditNoticeId(activeEditNoticeId === msg.id ? null : msg.id);
-                                                    }}
-                                                    style={{
-                                                        background: 'none',
-                                                        border: 'none',
-                                                        font: 'inherit',
-                                                        fontSize: '0.75rem',
-                                                        lineHeight: 1,
-                                                        padding: '4px 6px',
-                                                        minHeight: '24px',
-                                                        cursor: 'pointer',
-                                                        color: isMe ? 'var(--bp-bubble-ink)' : 'var(--bp-accent-fill)',
-                                                        fontWeight: 600,
-                                                        display: 'inline-flex',
-                                                        alignItems: 'center',
-                                                        textDecoration: 'underline',
-                                                        textUnderlineOffset: '2px',
-                                                    }}
-                                                    aria-label={t('Edit message')}
-                                                >
-                                                    {t('Edit', undefined, 'button: edit a message')}
-                                                </button>
-                                            )
-                                        )}
                                     </span>
-                                </div>
-                                {totalReactionsCount > 0 && (
-                                    <button
-                                        type="button"
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            setActiveEmojiPickerId(activeEmojiPickerId === msg.id ? null : msg.id);
-                                        }}
-                                        style={{
-                                            marginTop: '3px',
-                                            marginBottom: '2px',
-                                            display: 'inline-flex',
-                                            alignItems: 'center',
-                                            gap: '3px',
-                                            background: 'var(--bg-card)',
-                                            border: `1px solid ${myReaction ? 'var(--bp-accent-fill)' : 'var(--border-primary)'}`,
-                                            borderRadius: '12px',
-                                            padding: '2px 8px',
-                                            minHeight: '24px',
-                                            fontSize: '0.75rem',
-                                            lineHeight: 1,
-                                            cursor: 'pointer',
-                                            boxShadow: 'var(--shadow-card)',
-                                            color: 'var(--text-primary)',
-                                            userSelect: 'none',
-                                        }}
-                                        aria-label={t('Reactions: {emojis}. Total: {total}', { emojis: uniqueEmojis.join(' '), total: totalReactionsCount })}
-                                        title={reactions.map((r: any) => t('{name}: {emoji}', { name: r.author === identity.publicKey ? t('You') : (membersByPublicKey.get(r.author)?.callsign || t('A member')), emoji: r.emoji })).join('\n')}
-                                    >
-                                        <span>{uniqueEmojis.join(' ')}</span>
-                                        {totalReactionsCount > 1 && (
-                                            <span style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-secondary)' }}>
-                                                {totalReactionsCount}
-                                            </span>
-                                        )}
-                                    </button>
-                                )}
+                                </ChatMessage>
                             </div>
                         );
                     })()}{notSeenHere?.id === msg.id && (
@@ -4425,8 +4158,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                             {conv.postStatus && (
                                                 <div style={{
                                                     padding: '2px 6px', borderRadius: '4px', fontSize: '0.65rem', fontWeight: 800, letterSpacing: '0.5px',
-                                                    background: conv.postStatus === 'active' ? '#dbeafe' : conv.postStatus === 'pending' ? '#d1fae5' : '#f3f4f6',
-                                                    color: conv.postStatus === 'active' ? '#1d4ed8' : conv.postStatus === 'pending' ? '#047857' : '#4b5563',
+                                                    background: `var(--bp-chip-${postStatusChip(conv.postStatus)}-tint)`,
+                                                    color: `var(--bp-chip-${postStatusChip(conv.postStatus)}-ink)`,
                                                 }}>
                                                     {postStatusWords(conv.postStatus)}
                                                 </div>

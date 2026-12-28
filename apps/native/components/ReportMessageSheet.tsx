@@ -10,14 +10,14 @@ import React from 'react';
 import { Modal, View, Text, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { t } from '@beanpool/core';
+import { blockCountLine, t } from '@beanpool/core';
 import { useTheme, useStyles } from '../app/ThemeContext';
 import { useModalKeyboardLift } from './useModalKeyboardLift';
 import { useScrollFieldIntoView } from './useScrollFieldIntoView';
 import { ScrollFieldContext } from './ScrollFieldContext';
 import { ReportReasonBox } from './ReportReasonBox';
 
-export function ReportMessageSheet({ isOpen, photo, blocks, onSubmit, onClose, title, note }: {
+export function ReportMessageSheet({ isOpen, photo, blocks, blocksName, onSubmit, onClose, title, note }: {
     isOpen: boolean;
     /** The sheet's title in place of "Report this message" (a forum post's, "Report this post"), already in the member's language. */
     title?: string;
@@ -27,6 +27,8 @@ export function ReportMessageSheet({ isOpen, photo, blocks, onSubmit, onClose, t
     photo: boolean;
     /** Report on a message request: it blocks its sender too. */
     blocks?: boolean;
+    /** With `blocks`: the sender's name as the screen has it, for what the moderators see of the block; none is fine. */
+    blocksName?: string | null;
     /** Sends the report with the reason as it goes to the node; says why a send failed, then throws (the box keeps the words). */
     onSubmit: (reason: string) => Promise<void>;
     onClose: () => void;
@@ -46,6 +48,7 @@ export function ReportMessageSheet({ isOpen, photo, blocks, onSubmit, onClose, t
         closeBtn: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
         body: { paddingHorizontal: 16, paddingTop: 12 },
         shared: { fontSize: 14, lineHeight: 20, color: colors.text.body },
+        countLine: { fontSize: 14, lineHeight: 20, color: colors.text.body, marginTop: 8 },
     }));
 
     return (
@@ -66,6 +69,7 @@ export function ReportMessageSheet({ isOpen, photo, blocks, onSubmit, onClose, t
                                     ? t("This community's moderators will see this one message, its photo and who sent it. Nothing else in this chat is shared with them.")
                                     : t("This community's moderators will see this one message and who sent it. Nothing else in this chat is shared with them."))}
                         </Text>
+                        {blocks && <Text style={styles.countLine}>{blockCountLine(blocksName)}</Text>}
                         <ScrollFieldContext.Provider value={fieldScroll}>
                             <ReportReasonBox onSubmit={onSubmit} onCancel={onClose} />
                         </ScrollFieldContext.Provider>

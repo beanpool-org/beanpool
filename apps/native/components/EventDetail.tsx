@@ -31,6 +31,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, StyleSheet, Pressable, ActivityIndicator, Linking, Platform, DeviceEventEmitter } from 'react-native';
 import { Alert } from '../utils/keyboard-alert';
 import { router } from 'expo-router';
+import { openPage } from '../utils/open-tab';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { useTheme, useStyles, type ThemeContextType } from '../app/ThemeContext';
@@ -377,7 +378,7 @@ export function EventDetail({ post, openMembership = false, onLocalCommunity = f
         </View>
     ) : chatOffered ? (
         <Pressable
-            onPress={() => router.push({ pathname: `/chat/${post.id}`, params: { event: '1' } })}
+            onPress={() => openPage({ pathname: `/chat/${post.id}`, params: { event: '1' } })}
             style={[shell.pageButton, styles.chatBtn]}
             accessibilityRole="button"
             accessibilityLabel={chatNew > 0 ? `${chatLabel}, ${eventChatNewLines(chatNew)}` : chatLabel}
@@ -634,7 +635,7 @@ export function EventDetail({ post, openMembership = false, onLocalCommunity = f
                         disabled={!canOpenHost}
                         testID={canOpenHost ? 'event-host-open' : 'event-host-card'}
                         style={styles.hostCard}
-                        onPress={() => router.push({ pathname: '/public-profile', params: { publicKey: hostKey, callsign: hostName } })}
+                        onPress={() => router.push({ pathname: '/public-profile', params: { publicKey: hostKey, callsign: p.authorCallsign || p.author_callsign || '' } })}
                     />
                 )}
                 {!copy && isGroupOnly && !!groupName && (

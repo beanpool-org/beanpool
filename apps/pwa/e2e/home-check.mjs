@@ -303,6 +303,7 @@ const homeEntries = (page) => page.evaluate(async () => {
 
 /** Settings → Sign out of this browser, up to its last button: with no way back kept, past the question behind the quiet link. */
 async function openSignOut(page) {
+    await page.getByTestId('settings-index-leaving').click();
     await page.getByRole('button', { name: /Sign out of this browser/ }).click();
     const last = page.getByTestId('sign-out-sign-out');
     const anyway = page.getByTestId('sign-out-leave-anyway');
@@ -1037,6 +1038,7 @@ async function twoTabs(browser, root) {
         check(fHeldStatus === 200, `a read held across the clear, her whole answer (${fHeldStatus})`);
         f.page.on('dialog', (dlg) => { void dlg.accept(); });
         await f.page.getByRole('button', { name: 'Settings' }).first().click();
+        await f.page.getByTestId('settings-index-system').click();
         await f.page.getByText('Database Health & Stats').click();
         await node.ask({ op: 'resetLimits' });
         const fReloaded = f.page.waitForEvent('load', { timeout: 15_000 });
@@ -1094,6 +1096,7 @@ async function twoTabs(browser, root) {
         const dHeldStatus = await dHeld.fetched;
         check(dHeldStatus === 200, `a read held across the delete, her whole answer (${dHeldStatus})`);
         await d.page.getByRole('button', { name: 'Settings' }).first().click();
+        await d.page.getByTestId('settings-index-leaving').click();
         await d.page.getByRole('button', { name: /Delete my account/ }).click();
         await d.page.getByLabel('Type your name, Bea, to delete your account').fill('DELETE');
         await d.page.getByTestId('delete-stays').getByText(/This is your only community in this browser/).waitFor({ timeout: 15_000 });
@@ -1198,6 +1201,7 @@ async function pointedAtAnother(browser, root) {
 
         // Settings → Delete my account, at X: the panel says the key stays, for P.
         await ctx.page.getByRole('button', { name: 'Settings' }).first().click();
+        await ctx.page.getByTestId('settings-index-leaving').click();
         await ctx.page.getByRole('button', { name: /Delete my account/ }).click();
         await ctx.page.getByLabel('Type your name, Ana, to delete your account').fill('DELETE');
         await ctx.page.getByTestId('delete-stays').getByText(/You stay signed in on this browser/).waitFor({ timeout: 15_000 });

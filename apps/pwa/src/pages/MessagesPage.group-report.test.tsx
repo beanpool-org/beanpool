@@ -1,5 +1,5 @@
 /**
- * "Report message" in a locked group chat on the web (group chat photos S6): real group crypto, a node in memory behind the
+ * Report, in a message's menu, in a locked group chat on the web (group chat photos S6): real group crypto, a node in memory behind the
  * page's own transport (group-chat-fake-node.test-support.ts), the real report card (components/ReportModal.tsx, the DM
  * report card's reasons and words). Someone else's opened line offers Report, my own doesn't; the card says what the
  * moderators get; Submit sends that line's own key (core groupMessageKey under the epoch that opened it here), which opens
@@ -56,6 +56,7 @@ vi.mock('../lib/api', () => ({
     },
 }));
 import { reportAbuse } from '../lib/api';
+import { messageOffers, pressInMessageMenu } from '../message-menu.test-support';
 
 function conv() {
     return { id: G, type: 'group_thread', name: 'Garden crew', participants: [ana.publicKey, ben.publicKey], createdBy: ana.publicKey, createdAt: '2026-10-01T00:00:00Z', unreadCount: 0 };
@@ -89,13 +90,13 @@ async function openChat() {
     await screen.findByText('You are all useless', {}, { timeout: 5000 });
     await screen.findByText('Please be kind');
 }
-const reportButtons = () => screen.queryAllByRole('button', { name: 'Report message' });
+const reportBens = () => pressInMessageMenu(screen.getByText('You are all useless'), 'report');
 
-describe('Report message in a locked group chat on the web (S6)', () => {
+describe('Report in a locked group chat on the web (S6)', () => {
     it("someone else's line offers Report, my own doesn't; the card says what is shared", async () => {
         await openChat();
-        expect(reportButtons()).toHaveLength(1);
-        await act(async () => { fireEvent.click(reportButtons()[0]); });
+        expect(messageOffers(screen.getByText('Please be kind'))).not.toContain('report');
+        await reportBens();
         const card = screen.getByRole('dialog');
         expect(within(card).getByText('Report this message')).toBeInTheDocument();
         expect(within(card).getByTestId('report-note').textContent)
@@ -105,7 +106,7 @@ describe('Report message in a locked group chat on the web (S6)', () => {
 
     it("Submit sends that line's own key, which opens it and no other line, and the card thanks them", async () => {
         await openChat();
-        await act(async () => { fireEvent.click(reportButtons()[0]); });
+        await reportBens();
         const card = screen.getByRole('dialog');
         fireEvent.click(within(card).getByRole('button', { name: 'Spam or scam' }));
         fireEvent.change(within(card).getByRole('textbox'), { target: { value: 'again and again' } });
@@ -126,7 +127,7 @@ describe('Report message in a locked group chat on the web (S6)', () => {
         node.lie = (method, path) => (method === 'POST' && path.endsWith('/chat/report')
             ? new Response(JSON.stringify({ error: 'Message not found', code: 'not_found' }), { status: 404, headers: { 'Content-Type': 'application/json' } })
             : undefined);
-        await act(async () => { fireEvent.click(reportButtons()[0]); });
+        await reportBens();
         const card = screen.getByRole('dialog');
         fireEvent.click(within(card).getByRole('button', { name: 'Offensive content' }));
         await act(async () => { fireEvent.click(within(card).getByRole('button', { name: 'Submit report' })); });

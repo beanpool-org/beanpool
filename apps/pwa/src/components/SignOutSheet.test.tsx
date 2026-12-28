@@ -13,6 +13,7 @@ import { readSignOutFacts } from '../lib/sign-out-facts';
 import { WAY_BACK_CHECK_MS } from '../lib/way-back-answer';
 import { forgetWordsSaidForTests, keepWordsOnAccount } from '../lib/words-kept';
 import { SettingsPage } from '../pages/SettingsPage';
+import { openSettingsSection } from '../lib/settings-nav.test-support';
 import { SignOutSheet } from './SignOutSheet';
 
 vi.mock('../lib/api', async () => ({
@@ -159,6 +160,7 @@ describe('the sheet', () => {
     it('in Settings: the words open at the tap, and Back returns to the sheet, which asks again', async () => {
         answers({ wayBack: 'words', wordsKept: false }, []);
         render(<SettingsPage identity={ME} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+        openSettingsSection('leaving');
         fireEvent.click(await screen.findByRole('button', { name: /Sign out of this browser/ }));
         await screen.findByText('Keep your 12 words first');
         expect(document.body.textContent).not.toContain(WORDS[0]);
@@ -174,6 +176,7 @@ describe('the sheet', () => {
     it('in Settings: Remove from this browser, after the account went to a phone, opens the same sheet', async () => {
         answers({ wayBack: 'covered', wordsKept: false }, ['google']);
         render(<SettingsPage identity={ME} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+        openSettingsSection('beanpool');
         for (const more of screen.queryAllByRole('button', { name: /Use the phone app/ })) fireEvent.click(more);
         fireEvent.click(await screen.findByRole('button', { name: 'Remove from this browser' }));
         expect(await screen.findByText('Sign out of this browser?')).toBeInTheDocument();

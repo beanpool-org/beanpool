@@ -9,6 +9,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SIGN_IN_REFRESH_WORDS, signInsToRefresh } from '@beanpool/core';
 import { SettingsPage } from './SettingsPage';
+import { openSettingsSection } from '../lib/settings-nav.test-support';
 import * as api from '../lib/api';
 import { SignInRecoveryLine } from '../components/SignInRecoveryLine';
 import { generateIdentity, type BeanPoolIdentity } from '../lib/identity';
@@ -37,7 +38,7 @@ const LINE = "This sign-in's copy was made before your community's server could 
 function renderSettings(linkResult: any = null, who: any = identity) {
     render(<SettingsPage identity={who} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} linkResult={linkResult} />);
     // The sign-in's block is on Your way back in; a result is said where Settings opens.
-    if (!linkResult) fireEvent.click(screen.getByTestId('settings-way-back'));
+    if (!linkResult) { openSettingsSection('account'); fireEvent.click(screen.getByTestId('settings-way-back')); }
 }
 
 beforeEach(() => {

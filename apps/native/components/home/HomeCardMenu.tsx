@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ARRANGE_WORDS, t } from '@beanpool/core';
 import type { AppColors } from '../../constants/colors';
 import { HOME_TARGET_DP } from './HomeParts';
+import { SheetBackdrop } from '../SheetBackdrop';
 
 /**
  * A Home card's "…" menu (CARD-FRAME §1.3, design §10): Settings… (only on a type that has them), Arrange, Remove.
@@ -57,15 +58,16 @@ export function HomeCardMenu({ visible, name, label, colors, canRemove, onSettin
 
     return (
         <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent>
-            <Pressable style={s.backdrop} onPress={onClose} accessibilityRole="button" accessibilityLabel={t('Close card options')}>
-                <Pressable style={[s.sheet, { backgroundColor: colors.surface.card, paddingBottom: 16 + insets.bottom }]} onPress={() => {}} accessible={false}>
+            <View style={s.backdrop}>
+                <SheetBackdrop onPress={onClose} label={t('Close card options')} />
+                <View style={[s.sheet, { backgroundColor: colors.surface.card, paddingBottom: 16 + insets.bottom }]}>
                     <Text style={[s.title, { color: colors.text.secondary }]} accessibilityRole="header" accessibilityLabel={t('Card options for {card}', { card: said })} numberOfLines={2}>{name}</Text>
                     {onSettings && item(t('Settings…'), t('Settings for {card}', { card: said }), true, onSettings, 'home-menu-settings')}
                     {item(t(ARRANGE_WORDS.name), t(ARRANGE_WORDS.link), true, onArrange, 'home-menu-arrange')}
                     {item(t('Remove'), t('Remove {card} from Home', { card: said }), canRemove, onRemove, 'home-menu-remove')}
                     {item(t('Cancel'), t('Cancel'), true, () => {}, 'home-menu-cancel')}
-                </Pressable>
-            </Pressable>
+                </View>
+            </View>
         </Modal>
     );
 }

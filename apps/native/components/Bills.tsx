@@ -15,6 +15,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
+import { openPage } from '../utils/open-tab';
 import {
     billAnswerLost, billBalanceOf, billBinding, billBoundSheet, billDoor, billLines, billPayRequestFor, billPaySheet, billSentRow, billToPayRow,
     formatDate, t, type BillBalanceState, type BillBinding, type BillPayRequest, type BillView,
@@ -95,7 +96,7 @@ export function BillsTab({ me, openBillId, onBillOpened, leave, gift }: { me: st
                 try {
                     const conv = await createConversationApi('dm', [me, peer], me);
                     leave();
-                    router.push(`/chat/${conv.id}`);
+                    openPage(`/chat/${conv.id}`);
                 } catch (e: any) {
                     // db.ts's own sentences in the member's language, and never the platform's "Network request failed" (walk of 25 Dec).
                     Alert.alert(t('Error'), typeof e?.message === 'string' && e.message ? signedRequestWords(e.message) : t('Connect to your community to start a chat.'));
@@ -359,6 +360,7 @@ export function BillSheet({ bill, me, onDone, onRefused, onClose, onMessage, onO
                 {!!sheet.report && <Button label={sheet.report} testID="bill-report" disabled={busy} onPress={() => setReporting((r) => !r)} />}
                 <Button label={billLines.close()} testID="bill-close" disabled={busy} onPress={onClose} />
             </View>
+            {!!sheet.blockNote && <Text style={s.muted} testID="bill-block-note">{sheet.blockNote}</Text>}
             {!!sheet.report && reporting && (
                 <ReportReasonBox onCancel={() => setReporting(false)} onSubmit={async (reason) => {
                     try {

@@ -14,6 +14,7 @@ import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/re
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { NEW_EVENT_PUSH_WORDS } from '@beanpool/core';
 import { SettingsPage } from './SettingsPage';
+import { openSettingsSection } from '../lib/settings-nav.test-support';
 import * as api from '../lib/api';
 import * as features from '../lib/features';
 
@@ -53,6 +54,7 @@ function featuresOf(node: Node) {
 async function openNotifications(node: Node) {
     vi.mocked(features.useCommunityInfo).mockReturnValue({ profile: 'local', features: featuresOf(node) } as any);
     render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+    openSettingsSection('app');
     fireEvent.click(screen.getByText('Notification Preferences'));
     // Read, or said not to be (a read that failed draws no switches, sweep B1).
     await waitFor(() => expect(screen.queryByText('Loading preferences...')).toBeNull());
@@ -123,7 +125,7 @@ describe('Settings → Notifications → When someone posts a new event (notific
                 // Light and dark: a dark colour beside every light one, the palette the rows around it use.
                 expect(row!.className.split(/\s+/)).toEqual(expect.arrayContaining(['border-nature-200', 'dark:border-nature-800']));
                 expect(screen.getByText(SWITCH).className.split(/\s+/)).toEqual(expect.arrayContaining(['text-nature-900', 'dark:text-white']));
-                expect(screen.getByText(LINE).className.split(/\s+/)).toEqual(expect.arrayContaining(['text-nature-500', 'dark:text-nature-400']));
+                expect(screen.getByText(LINE).className.split(/\s+/)).toContain('text-text-muted');
             });
         }
     }

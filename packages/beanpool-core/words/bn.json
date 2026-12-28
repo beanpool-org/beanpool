@@ -4401,6 +4401,11 @@
   "Sign out without them": "সেগুলো ছাড়াই সাইন আউট করুন",
   "Signed out": "সাইন আউট করা হয়েছে",
   "Your account is still in your community.": "আপনার অ্যাকাউন্ট এখনও আপনার কমিউনিটিতে আছে।",
+  "More from {name}": "{name}-এর আরও",
+  "{n} more from {name}|{n} more from {name}": {
+    "one": "{name}-এর আরও {n}টি",
+    "other": "{name}-এর আরও {n}টি"
+  },
   "Who sees it": "কে এটি দেখবে",
   "Everyone": "সবাই",
   "Pick one": "একটি বেছে নিন",

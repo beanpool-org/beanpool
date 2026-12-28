@@ -8,6 +8,7 @@ import { BUNDLED_AVATARS } from '../utils/bundled-avatars';
 import { colors as lightColors, palette, type AppColors } from '../constants/colors';
 import { bottomSheetLayout } from '../utils/bottom-sheet-layout';
 import { PictureCropView } from './PictureCrop';
+import { SheetBackdrop } from './SheetBackdrop';
 import { AVATAR_PICTURE, t } from '@beanpool/core';
 
 interface AvatarPickerSheetProps {
@@ -114,8 +115,9 @@ export function AvatarPickerSheet({ visible, onClose, onSelectImage, colors, tit
                     }}
                 />
             ) : (
-            <Pressable style={styles.backdrop} accessibilityRole="button" accessibilityLabel={t('Close')} onPress={onClose}>
-                <Pressable style={[styles.sheet, { maxHeight: layout.maxHeight }]} accessibilityRole="button" onPress={(e) => e.stopPropagation()}>
+            <View style={styles.backdrop}>
+                <SheetBackdrop onPress={onClose} />
+                <View testID="avatar-sheet" style={[styles.sheet, { maxHeight: layout.maxHeight }]}>
                     {/* Header */}
                     <View style={styles.header}>
                         <Text style={styles.title}>{title ?? t('Profile Photo')}</Text>
@@ -235,8 +237,8 @@ export function AvatarPickerSheet({ visible, onClose, onSelectImage, colors, tit
                     ) : (
                         <View style={{ height: layout.footerPaddingBottom }} />
                     )}
-                </Pressable>
-            </Pressable>
+                </View>
+            </View>
             )}
         </Modal>
     );

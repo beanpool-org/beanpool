@@ -4401,6 +4401,11 @@
   "Sign out without them": "அவை இல்லாமல் வெளியேறு",
   "Signed out": "வெளியேறிவிட்டீர்கள்",
   "Your account is still in your community.": "உங்கள் கணக்கு இன்னும் உங்கள் சமூகத்தில் உள்ளது.",
+  "More from {name}": "{name}: மேலும்",
+  "{n} more from {name}|{n} more from {name}": {
+    "one": "{name}: மேலும் {n}",
+    "other": "{name}: மேலும் {n}"
+  },
   "Who sees it": "யார் பார்ப்பார்கள்",
   "Everyone": "அனைவரும்",
   "Pick one": "ஒன்றைத் தேர்ந்தெடுக்கவும்",

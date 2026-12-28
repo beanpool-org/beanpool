@@ -1731,7 +1731,7 @@ const TABLE: Record<'local' | 'global', Record<1 | 2, string[]>> = {
             'home-group-ev1 → /chat/[id] id=ev1&event=1',
             'home-groups-all → /(tabs)/chats view=groups',
             'home-joined-line → /(tabs)/people',
-            'home-pulse-q1 → /(tabs)/pulse',
+            'home-pulse-q1 → /(tabs)/pulse open=q1',
             'home-pulse-all → /(tabs)/pulse',
             'home-beans-line → /(tabs)/ledger',
             'home-invite → /(tabs)/people view=invites',
@@ -1755,7 +1755,7 @@ const TABLE: Record<'local' | 'global', Record<1 | 2, string[]>> = {
             'home-group-ev1 → /chat/[id] id=ev1&event=1',
             'home-groups-all → /(tabs)/chats view=groups',
             'home-joined-line → /(tabs)/people',
-            'home-pulse-q1 → /(tabs)/pulse',
+            'home-pulse-q1 → /(tabs)/pulse open=q1',
             'home-pulse-all → /(tabs)/pulse',
             'home-beans-line → /(tabs)/ledger',
         ],
@@ -1789,7 +1789,7 @@ const TABLE: Record<'local' | 'global', Record<1 | 2, string[]>> = {
             'home-group-ent1 → /chat/[id] id=ent1&enterprise=1',
             'home-group-ev1 → /chat/[id] id=ev1&event=1',
             'home-groups-all → /(tabs)/chats view=groups',
-            'home-pulse-q1 → /(tabs)/pulse',
+            'home-pulse-q1 → /(tabs)/pulse open=q1',
             'home-pulse-all → /(tabs)/pulse',
         ],
         2: [
@@ -1814,7 +1814,7 @@ const TABLE: Record<'local' | 'global', Record<1 | 2, string[]>> = {
             'home-group-ent1 → /chat/[id] id=ent1&enterprise=1',
             'home-group-ev1 → /chat/[id] id=ev1&event=1',
             'home-groups-all → /(tabs)/chats view=groups',
-            'home-pulse-q1 → /(tabs)/pulse',
+            'home-pulse-q1 → /(tabs)/pulse open=q1',
             'home-pulse-all → /(tabs)/pulse',
         ],
     },
@@ -1846,7 +1846,8 @@ function wrongOn(features: HomeAnswer['features'], l: Link): string | null {
             if (!getBundledGuide().guides.some(g => g.slug === v)) return `slug=${v}, which the bundled guide has no page for`;
             continue;
         }
-        if (FREE_PARAMS.has(k) || v === '1' || (tab === 'projects' && k === 'section') || (tab === 'market' && k === 'filter')) continue;
+        // `open` on the Pulse is the id of the post tapped, as `id` is elsewhere.
+        if (FREE_PARAMS.has(k) || v === '1' || (tab === 'projects' && k === 'section') || (tab === 'market' && k === 'filter') || (tab === 'pulse' && k === 'open')) continue;
         if (!text.includes(`'${v}'`)) return `${k}=${v}, which its screen never names`;
     }
     return null;

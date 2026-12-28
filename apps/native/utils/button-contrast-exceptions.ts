@@ -49,5 +49,5 @@ export const BUTTON_CONTRAST_EXCEPTIONS: readonly ContrastException[] = [
     header('colors.feedback.warning.solid', 476),
     header("'#ffffff'", 476),
     // The bell's pressed wash, in the same header.
-    { file: 'components/NeedsYouIcons.tsx', words: 'NEUTRAL', wordsLine: 399, background: "'rgba(255,255,255,0.15)'", backgroundLine: 510, theme: 'light', reason: OVER_BANNER },
+    { file: 'components/NeedsYouIcons.tsx', words: 'NEUTRAL', wordsLine: 400, background: "'rgba(255,255,255,0.15)'", backgroundLine: 512, theme: 'light', reason: OVER_BANNER },
 ];

@@ -14,6 +14,7 @@ import { sendMessageApi } from '../lib/api';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { resetGroupChatLockStoreForTest } from '../lib/group-chat-lock-store';
 import { forgetGroupKeys } from '../lib/group-chat-keys';
+import { messageOffers } from '../message-menu.test-support';
 
 // What the node operator can do to a direct message, as the web app's chat shows it (crypto review M F2, 2026-10-02).
 // Real encryption, no crypto mocks: every line here is sealed by this app's own lib/dm-lock.ts, as MessagesPage sends
@@ -163,7 +164,7 @@ describe('the web app\'s chat, after the node has been at the thread', () => {
         thread.messages = [sent(ana, 'See you at the hall')];
         await openChat();
         const line = (await screen.findByText('See you at the hall')).closest('[id^="msg-"]') as HTMLElement;
-        expect(within(line).getByRole('button', { name: 'Delete message' })).toBeInTheDocument();
+        expect(messageOffers(line)).toContain('delete');
     });
 
     it('Ben\'s answer shown before Ana\'s question is marked', async () => {

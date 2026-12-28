@@ -188,6 +188,7 @@ const DOORS = FILES.filter((f) => rel(f) !== 'utils/open-tab.ts').flatMap((f) =>
 
 /** Calls whose place is known only as the app runs, each read by hand: `file` + what the call is given, and why no tab is among them. */
 const NOT_READ: Record<string, string> = {
+    'app/new-listing.tsx href': 'components/GiftSheets.tsx chatWithGiver: a chat, its type says `/chat/…`; pushed to keep the form under it',
     'app/pair-device.tsx join.href as any': 'utils/pair-device-target.ts refusalJoin: the global community\'s door, its type says no other',
     'app/profile-setup.tsx params.redirect as any': 'the line before asks isMainTab, and starts the tabs where it is one',
     'components/forum/ForumVisitorPane.tsx to as never': 'utils/forum-public.ts openVisitorDoor: the global community\'s door, or the first look\'s',

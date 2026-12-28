@@ -23,7 +23,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { FORUM_LIMITS, currentLanguage, forumSectionName, forumWriterLine, t, timeAgo, word, type ForumFollow } from '@beanpool/core';
+import { FORUM_LIMITS, blockCountLine, currentLanguage, forumSectionName, forumWriterLine, t, timeAgo, word, type ForumFollow } from '@beanpool/core';
 import {
     closeForumTopic, followForumTopic, forgetForumTopic, getForumTopic, keptTopic, linkForumThing, markForumTold, readForumTopic, removeForumPost, replyInForum,
     reportForumPost, type ForumFront, type ForumPost, type ForumTopicPage, type ForumWriter,
@@ -421,8 +421,12 @@ export function ForumTopicView({ topicId, at, front, me, staff = false, onBack, 
         const post = m.post;
         const mine = post.writer.publicKey === me;
         if (m.confirm === 'block') {
+            // The writer named as in the rows around it, community label and all.
+            const counted = blockCountLine(name(post));
             return [
                 [t(TOPIC_WORDS.blockSure, { name: name(post) }), null],
+                // What the moderators see of a block, the Block sheet's line (core member-report.ts).
+                ...(counted ? [[counted, null] as [string, null]] : []),
                 // Blocking the topic's own writer takes their topic away for this member: the list says why.
                 // A web block holds in this community only: the confirmation says so (design S7 section 3.4, slice S7b).
                 [t(TOPIC_WORDS.block, { name: name(post) }), () => {

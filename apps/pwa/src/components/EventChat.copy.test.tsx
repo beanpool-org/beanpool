@@ -1,14 +1,15 @@
 /**
- * An event chat's Copy (Marty, 9 Nov: "I can't select and copy text from previous messages"): every line with words has a
- * Copy button for everyone going, not only the host; a removed line has none; the words are selectable.
+ * An event chat's Copy (Marty, 9 Nov: "I can't select and copy text from previous messages"): every line with words has Copy
+ * in its menu for everyone going, not only the host; a removed line has none; the words are selectable.
  */
-import { render, screen, fireEvent, act, within } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { EventChat } from './EventChat';
 import * as api from '../lib/api';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { resetGroupChatLockStoreForTest } from '../lib/group-chat-lock-store';
 import { forgetGroupKeys } from '../lib/group-chat-keys';
+import { messageArrow, messageOffers, pressInMessageMenu } from '../message-menu.test-support';
 
 vi.mock('../lib/api', async () => {
     const actual = await vi.importActual('../lib/api');
@@ -54,22 +55,21 @@ describe('EventChat: Copy message', () => {
 
         const words = await screen.findByText('Bringing a thermos');
         const line = words.closest('li') as HTMLElement;
-        const copy = within(line).getByRole('button', { name: 'Copy message' });
-        expect(within(line).queryByRole('button', { name: /^Remove message from/ })).toBeNull();
+        expect(messageOffers(line)).toEqual(['copy']);
 
-        await act(async () => { fireEvent.click(copy); });
+        await pressInMessageMenu(line, 'copy');
         expect(writeText).toHaveBeenCalledWith('Bringing a thermos');
-        expect(within(line).getAllByText('Copied').length).toBeGreaterThan(0);
+        const menu = screen.getByTestId('message-menu');
+        expect(within(menu).getByTestId('message-menu-copy').textContent).toBe('Copied');
         // Said to a screen reader too.
-        expect(within(line).getByRole('status').textContent).toBe('Copied');
+        expect(within(menu).getByRole('status').textContent).toBe('Copied');
     });
 
     it('keeps the host\'s Remove beside Copy', async () => {
         vi.mocked(api.getEventChat).mockResolvedValue(view({ isHost: true }));
         render(<EventChat postId="ev-1" identity={identity} refreshMs={0} />);
         const line = (await screen.findByText('Bringing a thermos')).closest('li') as HTMLElement;
-        expect(within(line).getByRole('button', { name: 'Copy message' })).toBeTruthy();
-        expect(within(line).getByRole('button', { name: 'Remove message from Goer' })).toBeTruthy();
+        expect(messageOffers(line)).toEqual(['copy', 'remove']);
     });
 
     it('offers no Copy on a removed line', async () => {
@@ -79,7 +79,7 @@ describe('EventChat: Copy message', () => {
         }));
         render(<EventChat postId="ev-1" identity={identity} refreshMs={0} />);
         const line = (await screen.findByText('removed by the host')).closest('li') as HTMLElement;
-        expect(within(line).queryByRole('button', { name: 'Copy message' })).toBeNull();
+        expect(messageArrow(line)).toBeNull();
     });
 
     it('draws the words selectable', async () => {

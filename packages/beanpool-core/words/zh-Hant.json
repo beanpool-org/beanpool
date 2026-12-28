@@ -4176,6 +4176,10 @@
   "Sign out without them": "沒有它們仍要登出",
   "Signed out": "已登出",
   "Your account is still in your community.": "你的帳號仍在你的社群中。",
+  "More from {name}": "{name} 的更多內容",
+  "{n} more from {name}|{n} more from {name}": {
+    "other": "{name} 的另外 {n} 則"
+  },
   "Who sees it": "誰能看見",
   "Everyone": "所有人",
   "Pick one": "請選擇",

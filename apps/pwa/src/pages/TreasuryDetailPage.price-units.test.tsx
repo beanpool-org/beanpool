@@ -226,6 +226,20 @@ describe("a keeper releasing an enterprise's deal on the web: asked in the deal'
         });
     }
 
+    // A Need priced at 0 pays nobody: nothing on the way says Beans were paid (core DEAL_WORDS).
+    it('a free deal is marked done: the question and the line after it say it is free', async () => {
+        stubNode([{ ...deal('fixed', null), amount_c: 0 }]);
+        const complete = vi.spyOn(api, 'treasuryComplete').mockResolvedValue({ success: true } as any);
+        const confirms: string[] = [];
+        vi.spyOn(window, 'confirm').mockImplementation((m?: string) => { confirms.push(String(m)); return true; });
+        await openManage();
+        await act(async () => { fireEvent.click(await screen.findByRole('button', { name: 'Mark as done' })); });
+        expect(confirms).toEqual(['Mark this deal as done? It is free, so no Beans move.']);
+        await waitFor(() => expect(complete).toHaveBeenCalledWith(ENT, 'd-fixed', undefined));
+        expect(await screen.findByText('This one is free. No Beans move.')).toBeInTheDocument();
+        expect(screen.queryByText(/has been paid/)).not.toBeInTheDocument();
+    });
+
     it('fixed: no quantity is asked, the amount held is released as it is', async () => {
         stubNode([deal('fixed', null)]);
         const complete = vi.spyOn(api, 'treasuryComplete').mockResolvedValue({ success: true } as any);

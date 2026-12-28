@@ -12,10 +12,12 @@
  * utils/__tests__/tab-doors-source.test.ts reads every such call in the app and fails on one that doesn't come through here.
  */
 import { router, type Href } from 'expo-router';
-import { isMainTab, openScreens, TABS } from './root-stack';
+import { isMainTab, openScreens, tabOpened, TABS } from './root-stack';
+import { SHEET_SCREENS } from './screen-showing';
 
 /** Opens a main tab: back to the tabs already there, whatever is open over them, with the tab's own params. */
 export function openTab(href: Href): void {
+    tabOpened(href);
     const open = openScreens();
     // On the tabs already (this part is drawn on one too), or nothing over them yet: an ordinary move between tabs.
     if (!open || open[open.length - 1] === TABS) router.navigate(href);
@@ -39,9 +41,20 @@ export function openPlace(href: Href): void {
  * but in the one move, so Welcome is never drawn.
  */
 export function startTabs(href: Href): void {
-    if ((openScreens()?.length ?? 1) > 1) {
-        router.dismissAll();
-        router.replace('/welcome');
-    }
+    const open = openScreens();
+    if (open && open.length > 1) router.dismissAll();
+    // Tabs already there, under something or alone on the screen, go by way of Welcome: from a tab a bare replace only moves
+    // within them (an invite link tapped there, then Switch & Join).
+    if (open && (open.length > 1 || open[0] === TABS)) router.replace('/welcome');
     router.replace(href);
+}
+
+/** Opens a full page (a chat) from a sheet: the sheets close first, so the page is a page, never inside the pop-up. */
+export function openPage(href: Href): void {
+    const open = openScreens();
+    const sheet = open ? open.findIndex((name) => SHEET_SCREENS.includes(name)) : -1;
+    if (open && sheet > 0) router.dismiss(open.length - sheet);
+    // A link opened the app on the sheet, nothing under it: Chats takes its place first, so the chat is a page and Back lands there.
+    if (open && sheet === 0) openTab('/(tabs)/chats');
+    router.push(href);
 }

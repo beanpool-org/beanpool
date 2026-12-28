@@ -45,7 +45,7 @@ export function CategoryTiles({ selected, onSelect, all = true }: { selected: st
                         <span data-tile-label style={{ fontSize: 'calc(0.6875rem * var(--fit-scale, 1))' }} className={`w-full text-center font-bold ${
                             isActive
                                 ? 'text-indigo-700 dark:text-indigo-300'
-                                : 'text-nature-500 dark:text-nature-400'
+                                : 'text-text-muted'
                         }`}>
                             {t(cat.label)}
                         </span>

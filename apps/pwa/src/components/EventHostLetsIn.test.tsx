@@ -8,6 +8,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { EventDetail } from './EventCard';
 import { EventChat } from './EventChat';
 import * as api from '../lib/api';
+import { messageOffers } from '../message-menu.test-support';
 import {
     eventEditForm, eventEditPayload, hostLetsInDefault, privateNoteHelper, eventLetInState, eventWaitingCount, hostLetsInOffWarning,
 } from '../lib/events';
@@ -153,7 +154,9 @@ describe("the chat's line when the host opens it to everyone going", () => {
         const line = await screen.findByTestId('event-chat-system-line');
         expect(line).toHaveTextContent('The host opened this chat to everyone going.');
         expect(within(line).queryByRole('button')).toBeNull();
-        expect(screen.getAllByRole('button', { name: /Remove message from/ }).map(b => b.getAttribute('aria-label'))).toEqual(['Remove message from Sam']);
+        // One menu in the chat, Sam's line's, and Remove is in it.
+        expect(screen.getAllByRole('button', { name: 'Message menu' })).toHaveLength(1);
+        expect(messageOffers(screen.getByText('Gate is blue'))).toEqual(['copy', 'remove']);
         expect(document.body.textContent).not.toContain('SYSTEM');
     });
 });

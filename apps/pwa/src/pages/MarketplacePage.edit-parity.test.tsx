@@ -12,7 +12,7 @@
  */
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { StrictMode } from 'react';
+import { StrictMode, useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MarketplacePage } from './MarketplacePage';
@@ -25,11 +25,14 @@ import { setLanguage } from '@beanpool/core';
 const leafletSpies = vi.hoisted(() => ({
     markerCalls: [] as Array<{ pos: unknown; opts: any }>,
     divIconCalls: [] as any[],
+    // The last handler each pin map and marker was given, so a test can tap the map and drag the pin.
+    mapOn: {} as Record<string, (e: any) => void>,
+    markerOn: {} as Record<string, (e: any) => void>,
 }));
 vi.mock('leaflet', () => {
     const mapInstance = {
         setView() { return this; },
-        on() { return this; },
+        on(ev: string, fn: (e: any) => void) { leafletSpies.mapOn[ev] = fn; return this; },
         remove() {},
         getZoom() { return 13; },
     };
@@ -43,7 +46,7 @@ vi.mock('leaflet', () => {
         },
         marker: (pos: unknown, opts: any) => {
             leafletSpies.markerCalls.push({ pos, opts });
-            return { addTo() { return this; }, on() { return this; }, setLatLng() { return this; } };
+            return { addTo() { return this; }, on(ev: string, fn: (e: any) => void) { leafletSpies.markerOn[ev] = fn; return this; }, setLatLng() { return this; } };
         },
     };
     return { default: L, ...L };
@@ -202,6 +205,8 @@ beforeEach(() => {
     vi.restoreAllMocks();
     leafletSpies.markerCalls.length = 0;
     leafletSpies.divIconCalls.length = 0;
+    leafletSpies.mapOn = {};
+    leafletSpies.markerOn = {};
     localStorage.clear();
     resetCommunityInfoOnce();
     info = { features: { beans: true, escrow: true, perItem: true } };
@@ -425,5 +430,94 @@ describe('web Edit Post form behaviour', () => {
         expect(leafletSpies.divIconCalls.length).toBeGreaterThanOrEqual(1);
         expect(leafletSpies.markerCalls[0].opts.draggable).toBe(true);
         expect(leafletSpies.markerCalls[0].opts.icon?.__isDivIcon).toBe(true);
+    });
+});
+
+// ── 3. The button that set the pin is the one lit, as on the phone's edit form (ListingLocationRow) ───────────
+describe('web Edit Post: which location button is lit', () => {
+    let locate: { found: () => void; failed: () => void };
+    beforeEach(() => {
+        Object.defineProperty(navigator, 'geolocation', {
+            configurable: true,
+            value: {
+                getCurrentPosition: (ok: (pos: any) => void, err: () => void) => {
+                    locate = { found: () => ok({ coords: { latitude: -28.61234, longitude: 153.61234 } }), failed: err };
+                },
+            },
+        });
+    });
+
+    type At = { lat: number; lng: number } | null;
+    const SAVED: At = { lat: -28.55, lng: 153.5 };
+    function Field({ start, arrives }: { start: At; arrives?: At }) {
+        const [at, setAt] = useState(start);
+        return (
+            <>
+                <ListingLocationField lat={at?.lat ?? null} lng={at?.lng ?? null} onChange={(lat, lng) => setAt({ lat, lng })} openMembership />
+                {arrives && <button type="button" onClick={() => setAt(arrives)}>arrives</button>}
+            </>
+        );
+    }
+    const mineButton = () => screen.getByTestId('edit-location-my-location');
+    const pinButton = () => screen.getByTestId('edit-location-drop-pin');
+    const lit = () => [mineButton(), pinButton()].map((b) => b.className.includes('ring-1'));
+    const pressed = () => [mineButton(), pinButton()].map((b) => b.getAttribute('aria-pressed') === 'true');
+
+    const press = (el: HTMLElement) => act(async () => { fireEvent.click(el); });
+    const mapReady = () => waitFor(() => expect(leafletSpies.mapOn.click).toBeTypeOf('function'));
+    const STEPS = {
+        openMap: async () => { await press(pinButton()); await mapReady(); },
+        closeMap: async () => { await press(pinButton()); leafletSpies.mapOn = {}; },
+        tapMap: () => act(async () => { leafletSpies.mapOn.click({ latlng: { lat: -28.7, lng: 153.4 } }); }),
+        dragPin: () => act(async () => { leafletSpies.markerOn.dragend({ target: { getLatLng: () => ({ lat: -28.71, lng: 153.41 }) } }); }),
+        found: async () => { await press(mineButton()); await act(async () => { locate.found(); }); },
+        failed: async () => { await press(mineButton()); await act(async () => { locate.failed(); }); },
+        approximate: () => press(screen.getByRole('button', { name: 'Approximate (~100m)' })),
+        exact: () => press(screen.getByRole('button', { name: 'Use the exact spot' })),
+    };
+    const NEITHER = [false, false];
+    const MINE = [true, false];
+    const PIN = [false, true];
+
+    it.each<[string, At, (keyof typeof STEPS)[], boolean[]]>([
+        ['a saved location, nothing pressed', SAVED, [], NEITHER],
+        ['no location', null, [], NEITHER],
+        ['the pin map open', SAVED, ['openMap'], PIN],
+        ['the pin map opened and closed untouched', SAVED, ['openMap', 'closeMap'], NEITHER],
+        ['the map tapped', SAVED, ['openMap', 'tapMap'], PIN],
+        ['the map tapped, then closed', SAVED, ['openMap', 'tapMap', 'closeMap'], PIN],
+        ['the saved pin dragged, then closed', SAVED, ['openMap', 'dragPin', 'closeMap'], PIN],
+        ['My location', SAVED, ['found'], MINE],
+        ['My location, then the map open', SAVED, ['found', 'openMap'], PIN],
+        ['My location, then the map opened and closed untouched', SAVED, ['found', 'openMap', 'closeMap'], MINE],
+        ['My location, then the map tapped and closed', SAVED, ['found', 'openMap', 'tapMap', 'closeMap'], PIN],
+        ['the map tapped, then My location', SAVED, ['openMap', 'tapMap', 'found'], MINE],
+        ['My location failed, which opens the map', SAVED, ['failed'], PIN],
+        ['My location failed, map closed', SAVED, ['failed', 'closeMap'], NEITHER],
+        ['My location, then the exact spot, then Approximate', SAVED, ['found', 'exact', 'approximate'], MINE],
+    ])('%s', async (_name, start, steps, expected) => {
+        render(<Field start={start} />);
+        for (const step of steps) await STEPS[step]();
+        expect(lit()).toEqual(expected);
+        expect(pressed()).toEqual(expected);
+    });
+
+    it('a pin drawn after the map opened lights Drop a pin when dragged', async () => {
+        render(<Field start={null} arrives={SAVED} />);
+        await STEPS.openMap();
+        expect(leafletSpies.markerCalls).toHaveLength(0);
+        await press(screen.getByRole('button', { name: 'arrives' }));
+        await STEPS.dragPin();
+        await STEPS.closeMap();
+        expect(lit()).toEqual(PIN);
+    });
+
+    it('in the Edit Post form: neither on opening a saved listing, Drop a pin after a tap and close', async () => {
+        await openEdit(basePost());
+        expect(lit()).toEqual(NEITHER);
+        await STEPS.openMap();
+        await STEPS.tapMap();
+        await STEPS.closeMap();
+        expect(lit()).toEqual(PIN);
     });
 });

@@ -13,6 +13,7 @@ import { App } from './App';
 import * as api from './lib/api';
 import { resetDeleteRunForTest } from './lib/delete-run';
 import * as identityLib from './lib/identity';
+import { backInSettings, openSettingsSection } from './lib/settings-nav.test-support';
 
 window.matchMedia = window.matchMedia || vi.fn().mockImplementation(() => ({
     matches: false, media: '', onchange: null,
@@ -97,8 +98,14 @@ const buttons = (box: HTMLElement) => within(box).queryAllByRole('button').map((
 const tap = (el: HTMLElement) => act(async () => { fireEvent.click(el); });
 const openSettings = async () => tap((await screen.findAllByRole('button', { name: /settings/i }))[0]);
 
-async function typeNameInSettings() {
+/** Settings, at its Leaving section. */
+async function openLeaving() {
     await openSettings();
+    await screen.findByTestId('settings-index');
+    await act(async () => { openSettingsSection('leaving'); });
+}
+async function typeNameInSettings() {
+    await openLeaving();
     await tap(await screen.findByRole('button', { name: /Delete my account/ }));
     await screen.findByText('This is your only community in this browser, so the app signs out too.');
     fireEvent.change(screen.getByLabelText('Type your name, Kim, to delete your account'), { target: { value: 'Kim' } });
@@ -115,10 +122,14 @@ async function askForDelete() {
 
 const WAYS_OUT: [string, () => Promise<void>][] = [
     ['another Settings page, and back', async () => {
+        await act(async () => { backInSettings(); });
+        await act(async () => { openSettingsSection('system'); });
         await tap(screen.getByText('Advanced / Subsystem'));
         expect(screen.queryByTestId('delete-account')).toBeNull();
         expect(screen.getByRole('dialog')).toHaveTextContent('Deleting…');
-        await tap(screen.getByRole('button', { name: '← Back to Settings' }));
+        await act(async () => { backInSettings(); });
+        await act(async () => { backInSettings(); });
+        await act(async () => { openSettingsSection('leaving'); });
         expect(screen.getByTestId('delete-account')).toBeInTheDocument();
     }],
     ['another tab', async () => {
@@ -186,7 +197,7 @@ describe('while it is out', () => {
         expect(screen.getByTestId('delete-button')).toBeDisabled();
         for (const b of within(screen.getByTestId('delete-account')).getAllByRole('button')) expect(b).toBeDisabled();
         await tap(screen.getAllByRole('button', { name: /Market/ })[0]);
-        await openSettings();
+        await openLeaving();
         await tap(screen.getByRole('button', { name: /Sign out of this browser/ }));
         await tap(await screen.findByTestId('sign-out-leave-anyway'));
         await tap(screen.getByRole('button', { name: 'Sign out anyway' }));

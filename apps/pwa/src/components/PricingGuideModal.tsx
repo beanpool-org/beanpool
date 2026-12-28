@@ -246,11 +246,12 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem, reporter
                         )}
                     </div>
                     {/* relative z-10 keeps this above the overlay spanning the row; the row's `isolate` keeps that z-10 local.
-                        The ::after makes the 28 × 24 flag a 44 px target without making the row taller. */}
+                        The ::after makes the 28 × 24 flag a 44 px target without making the row taller: down from the flag, never
+                        up over the picture, whose tap is the row's. */}
                     <button
                         type="button"
                         onClick={() => handleOpenReport(item)}
-                        className="relative z-10 w-[28px] h-[24px] flex items-center justify-center text-[12px] rounded-md text-text-muted dark:text-zinc-400 after:absolute after:-inset-x-[8px] after:-inset-y-[10px] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        className="relative z-10 w-[28px] h-[24px] flex items-center justify-center text-[12px] rounded-md text-text-muted dark:text-zinc-400 after:absolute after:-inset-x-[8px] after:top-0 after:-bottom-[20px] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                         title={t('Report price feedback')}
                         aria-label={t('Report price for {name}', { name: item.name })}
                     >

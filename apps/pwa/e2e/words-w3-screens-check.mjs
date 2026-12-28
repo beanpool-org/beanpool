@@ -12,7 +12,9 @@
  *
  * Fails on: the page scrolling sideways; any element with words reaching past either edge (outside a box that scrolls
  * sideways); any words clipped by their own box (overflow hidden or clip with more text than fits: a label cut short
- * with an ellipsis counts). /api is answered here; every other host is refused. Nothing here talks to a node.
+ * with an ellipsis counts). Said, not failed: a one-line field's placeholder, and the line under a row of Settings' index,
+ * which names what is inside and ends in "…" on purpose (slice SM10): each name in it is measured whole on its section's
+ * page. /api is answered here; every other host is refused. Nothing here talks to a node.
  *
  * Run: pnpm --filter @beanpool/pwa exec node e2e/words-w3-screens-check.mjs [out-dir]
  *   WORDS_W3_ONLY=settings,quiz    only these screens
@@ -80,19 +82,29 @@ const API = {
     listing: [{ id: 'p1', type: 'offer', title: 'Sourdough loaves', status: 'active', price_c: 1200, photos: null, authorPublicKey: PEER }],
 };
 
+/** Settings' index opens a section as its own page. */
+const openPart = async (page, section) => {
+    await page.getByTestId(`settings-index-${section}`).click();
+    await page.getByTestId(`settings-section-${section}`).waitFor();
+};
 /** Each screen: its `?screen=`, what shows it is drawn, what to do first, and (for the shell) where to measure. */
 const SCREENS = [
     { name: 'settings', ready: 'text=/ĀÇÇÖŪÑŢ/' },
+    ...['style', 'account', 'app', 'signs', 'beanpool', 'legal', 'system'].map((section) => (
+        { name: `settings-${section}`, screen: 'settings', ready: '[data-testid="settings-index"]', act: (page) => openPart(page, section) })),
     { name: 'settings-delete', screen: 'settings', ready: 'text=/ĀÇÇÖŪÑŢ/', act: async (page, lang) => {
+        await openPart(page, 'leaving');
         await page.getByText(wordIn(lang, 'Delete my account')).scrollIntoViewIfNeeded();
     } },
     { name: 'settings-purge', screen: 'settings', ready: 'text=/ĀÇÇÖŪÑŢ/', act: async (page, lang) => {
+        await openPart(page, 'leaving');
         await page.getByText(wordIn(lang, 'Delete my account')).click();
         await page.locator('#delete-type-name').waitFor();
         // What leaves this browser and the key vault's copy (W4: lib/delete-here's sentences, translated).
         await page.locator('[data-testid="delete-vault-copy"]').waitFor();
     } },
     { name: 'settings-signout', screen: 'settings', ready: 'text=/ĀÇÇÖŪÑŢ/', act: async (page, lang) => {
+        await openPart(page, 'leaving');
         await page.getByText(wordIn(lang, 'Sign out of this browser')).click();
         await page.getByTestId('sign-out-cancel').waitFor();
     } },
@@ -174,10 +186,12 @@ function measure([scope, pseudo]) {
         // language, so a longer language never lengthens it.
         if (pseudo && !/[[\]]/.test(el.textContent || el.getAttribute('placeholder') || '')) continue;
         out.measured++;
+        // The one line meant to end in "…": its box is held to the edges, its words are not.
+        const endsOnPurpose = el.matches('[data-testid="settings-index"] [data-testid^="settings-index-"] .truncate');
         let left = r.left;
         let right = r.right;
         for (const n of el.childNodes) {
-            if (n.nodeType !== Node.TEXT_NODE || !n.textContent.trim()) continue;
+            if (endsOnPurpose || n.nodeType !== Node.TEXT_NODE || !n.textContent.trim()) continue;
             const range = document.createRange();
             range.selectNodeContents(n);
             for (const rr of range.getClientRects()) { left = Math.min(left, rr.left); right = Math.max(right, rr.right); }
@@ -186,7 +200,7 @@ function measure([scope, pseudo]) {
         const clips = (v) => v === 'hidden' || v === 'clip';
         if ((clips(cs.overflowX) && el.scrollWidth > el.clientWidth + 1) || (clips(cs.overflowY) && el.scrollHeight > el.clientHeight + 1 && cs.webkitLineClamp === 'none')) {
             // A one-line field's placeholder can't wrap: a long one is cut at its end. Said, not failed (the field works).
-            (el.tagName === 'INPUT' ? out.notes : out.clipped).push(`${label(el)} needs ${el.scrollWidth}×${el.scrollHeight} in ${el.clientWidth}×${el.clientHeight}`);
+            (el.tagName === 'INPUT' || endsOnPurpose ? out.notes : out.clipped).push(`${label(el)} needs ${el.scrollWidth}×${el.scrollHeight} in ${el.clientWidth}×${el.clientHeight}`);
         }
     }
     if (out.scrollWidth > W) {
@@ -254,7 +268,7 @@ async function main() {
                 if (m.scrollWidth > m.width) failures.push(`${run}: the page scrolls sideways (${m.scrollWidth}px in ${m.width}px): ${(m.widest ?? []).join('; ')}`);
                 for (const p of m.past) failures.push(`${run}: past the edge: ${p}`);
                 for (const c of m.clipped) failures.push(`${run}: clipped: ${c}`);
-                for (const n of m.notes) notes.push(`${run}: a field's placeholder is cut at its end: ${n}`);
+                for (const n of m.notes) notes.push(`${run}: a line that may be cut at its end is: ${n}`);
                 console.log(`${run}: ${m.measured} elements with words measured, ${m.past.length + m.clipped.length + (m.scrollWidth > m.width ? 1 : 0)} overflow(s)`);
             } catch (e) {
                 failures.push(`${run}: ${e.message.split('\n')[0]}${pageErrors.length ? ` (page: ${pageErrors.slice(0, 3).join(' | ').slice(0, 400)})` : ''}`);

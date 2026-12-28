@@ -416,7 +416,7 @@ export default function PeopleScreen() {
         router.setParams({ credit: undefined, voucher: undefined });
     }, [params.credit, params.voucher]);
     const openCreditProfile = useCallback((p: { memberPubkey: string; callsign: string }) => {
-        router.push({ pathname: '/public-profile', params: { publicKey: p.memberPubkey, callsign: p.callsign || t('Unknown') } });
+        router.push({ pathname: '/public-profile', params: { publicKey: p.memberPubkey, callsign: p.callsign || '' } });
     }, []);
     useEffect(() => {
         // The tab stays mounted across a switch of community: a count read on the last one must not ride along.
@@ -1324,7 +1324,7 @@ export default function PeopleScreen() {
                                 <Pressable
                                     accessibilityRole="button"
                                     style={styles.cardHeader}
-                                    onPress={() => router.push({ pathname: '/public-profile', params: { publicKey: item.publicKey, callsign: item.callsign || t('Unknown') } })}
+                                    onPress={() => router.push({ pathname: '/public-profile', params: { publicKey: item.publicKey, callsign: item.callsign || '' } })}
                                 >
                                     <View style={styles.avatar}>
                                         <MemberAvatar avatarUrl={item.avatar_url} pubkey={item.publicKey} callsign={item.callsign || '?'} size={44} />
@@ -1479,7 +1479,7 @@ export default function PeopleScreen() {
                             <Pressable
                                 accessibilityRole="button"
                                 style={styles.cardHeader}
-                                onPress={() => router.push({ pathname: '/public-profile', params: { publicKey: item.public_key, callsign: item.callsign || t('Unknown') } })}
+                                onPress={() => router.push({ pathname: '/public-profile', params: { publicKey: item.public_key, callsign: item.callsign || '' } })}
                             >
                                 <View style={styles.avatar}>
                                     <MemberAvatar avatarUrl={item.avatar_url} pubkey={item.public_key} callsign={item.callsign || '?'} size={44} />

@@ -4401,6 +4401,11 @@
     "other": "{names} سے رابطہ نہیں ہو سکا، اس لیے انہیں ان میں شمار کیا جاتا ہے جن میں آپ ابھی شامل ہیں۔"
   },
   "{name} is blocked. You can unblock them in Settings, under Blocked members.": "{name} بلاک ہیں۔ آپ انہیں سیٹنگز میں «بلاک کردہ اراکین» کے تحت ان بلاک کر سکتے ہیں۔",
+  "More from {name}": "{name} کی مزید پوسٹس",
+  "{n} more from {name}|{n} more from {name}": {
+    "one": "{name} کی مزید {n}",
+    "other": "{name} کی مزید {n}"
+  },
   "Who sees it": "اسے کون دیکھے گا",
   "Everyone": "سب",
   "Pick one": "ایک منتخب کریں",

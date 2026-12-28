@@ -51,7 +51,9 @@ export function PricingInfoModal({ isOpen, onClose, initialTab, onOpenFullCatalo
         priceCol: {
             flexDirection: 'row',
             alignItems: 'center',
-            width: 70,
+            // Wide enough for "40–100" and its bean at large text, so the bean never lies over the price; grows past that.
+            minWidth: 96,
+            marginRight: 8,
             justifyContent: 'flex-start',
         },
         priceText: {

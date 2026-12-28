@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, waitFor, createEvent, act } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, createEvent, act, within } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { EventChat, decodeEventChatText } from './EventChat';
 import { EventDetail } from './EventCard';
@@ -8,6 +8,7 @@ import { indexedDbGroupLockStore, resetGroupChatLockStoreForTest } from '../lib/
 import { forgetGroupKeys } from '../lib/group-chat-keys';
 import { GROUP_HOLD_EVENT_TEXT, GROUP_HOLD_UNREAD_TEXT } from '../lib/group-hold';
 import { installFoldLayout, removeFoldLayout } from '../chat-fold-layout.test-support';
+import { messageOffers, openMessageMenu, pressInMessageMenu } from '../message-menu.test-support';
 
 vi.mock('../lib/api', async () => {
     const actual = await vi.importActual('../lib/api');
@@ -144,14 +145,13 @@ describe('EventChat (docs/events-on-the-map.md §2.2, §3)', () => {
     it('offers Remove to the host only, and shows a removed message as removed', async () => {
         vi.mocked(api.getEventChat).mockResolvedValue(view());
         const { unmount } = renderAt320(<EventChat postId="ev-1" identity={identity} refreshMs={0} />);
-        expect(await screen.findByText('Bringing a thermos')).toBeTruthy();
-        expect(screen.queryByRole('button', { name: /Remove message/ })).toBeNull();
+        expect(messageOffers(await screen.findByText('Bringing a thermos'))).toEqual(['copy']);
         unmount();
 
         vi.mocked(api.getEventChat).mockResolvedValue(view({ isHost: true }));
         vi.mocked(api.removeEventChatMessage).mockResolvedValue({ success: true, message: message({ type: 'removed' }) });
         renderAt320(<EventChat postId="ev-1" identity={identity} refreshMs={0} />);
-        fireEvent.click(await screen.findByRole('button', { name: 'Remove message from Goer' }));
+        await pressInMessageMenu(await screen.findByText('Bringing a thermos'), 'remove');
         await waitFor(() => expect(api.removeEventChatMessage).toHaveBeenCalledWith('ev-1', 'm1'));
         expect(decodeEventChatText(b64('anything'), 'removed')).toBe('removed by the host');
     });
@@ -179,9 +179,11 @@ describe('EventChat (docs/events-on-the-map.md §2.2, §3)', () => {
         renderAt320(<EventChat postId="ev-1" identity={identity} refreshMs={0} onBack={() => {}} />);
         const title = await screen.findByText(/Working bee at the hall/);
         expect(title.className).toMatch(/truncate/);
-        for (const name of ['Back to chats', 'Send', 'Remove message from Goer']) {
+        for (const name of ['Back to chats', 'Send']) {
             expect(screen.getByRole('button', { name }).className).toMatch(/min-h-\[48px\]/);
         }
+        const menu = openMessageMenu(screen.getByText('Bringing a thermos'));
+        for (const row of ['message-menu-copy', 'message-menu-remove']) expect(within(menu).getByTestId(row).className).toMatch(/min-h-\[48px\]/);
         expect((screen.getByLabelText('Message everyone going') as HTMLElement).className).toMatch(/min-h-\[48px\]/);
     });
 });

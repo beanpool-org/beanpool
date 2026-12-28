@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Server status — BeanPool</title>
     <meta name="description" content="Whether BeanPool's own servers answer: the global community, the test community and the registrar, checked from outside every 5 minutes.">
+    <meta name="robots" content="noindex">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="stylesheet" href="fonts/fonts.css">
     <link rel="stylesheet" href="style.css?v=2.8">
@@ -13,7 +14,9 @@
          status.json (apps/registrar/src/status.js); this page reads it from the visitor's browser at
          /api/registrar/status.json and draws it. Only our servers are on it, never a community's: local communities
          run on their own servers and no node reads this page. Colours are the site's tokens (style.css), light and
-         dark. Checked by scripts/website-status.test.mjs. -->
+         dark. Checked by scripts/website-status.test.mjs.
+         noindex: without JavaScript the page says only that it is reading the status, so search engines are asked not
+         to list it (and the sitemap leaves it out). -->
     <style>
         .status-page { max-width: 40rem; margin: 120px auto 60px; padding: 2.5rem; border-radius: var(--radius-lg); overflow-wrap: anywhere; }
         .status-page [hidden] { display: none; }

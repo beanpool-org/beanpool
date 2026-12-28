@@ -20,6 +20,7 @@ import { forgetGroupKeys, groupKeyring, memoryGroupLockStore } from '../lib/grou
 import { sealLine } from '../lib/group-chat-crypto';
 import { fakeGroupNode, person, type FakeGroupNode } from '../lib/group-chat-fake-node.test-support';
 import * as api from '../lib/api';
+import { messageOffers, pressInMessageMenu } from '../message-menu.test-support';
 
 if (typeof window !== 'undefined' && window.HTMLElement) window.HTMLElement.prototype.scrollIntoView = vi.fn();
 
@@ -193,19 +194,19 @@ describe('Web group chats: Delete, Remove, Mute, photo report wording', () => {
 
         // Ana's own text message bubble
         const anaTextBubble = screen.getByText('Ana speaks').closest('[id^="msg-"]') as HTMLElement;
-        expect(within(anaTextBubble).getByRole('button', { name: 'Delete message' })).toBeInTheDocument();
+        expect(messageOffers(anaTextBubble)).toContain('delete');
 
         // Ana's own photo line
         const anaPhotoBubble = document.getElementById(`msg-${anaPhotoId}`) as HTMLElement;
-        expect(within(anaPhotoBubble).getByRole('button', { name: 'Delete message' })).toBeInTheDocument();
+        expect(messageOffers(anaPhotoBubble)).toContain('delete');
 
         // Ben's text message bubble
         const benTextBubble = screen.getByText('Ben speaks').closest('[id^="msg-"]') as HTMLElement;
-        expect(within(benTextBubble).queryByRole('button', { name: 'Delete message' })).toBeNull();
+        expect(messageOffers(benTextBubble)).toEqual(['react', 'reply', 'copy', 'remove', 'report']);
 
         // Ben's photo line
         const benPhotoBubble = document.getElementById(`msg-${benPhotoId}`) as HTMLElement;
-        expect(within(benPhotoBubble).queryByRole('button', { name: 'Delete message' })).toBeNull();
+        expect(messageOffers(benPhotoBubble)).toEqual(['react', 'reply', 'copy', 'remove', 'report']);
     });
 
     it("convenor sees Remove on others' lines and plain member sees neither on others'", async () => {
@@ -214,12 +215,12 @@ describe('Web group chats: Delete, Remove, Mute, photo report wording', () => {
 
         // Convenor Ana sees Remove on Ben's line
         const benBubble = screen.getByText('Ben speaks').closest('[id^="msg-"]') as HTMLElement;
-        expect(within(benBubble).getByRole('button', { name: 'Remove message' })).toBeInTheDocument();
+        expect(messageOffers(benBubble)).toContain('remove');
 
         // Convenor Ana does NOT see Remove on her own line (she sees Delete)
         const anaBubble = screen.getByText('Ana speaks').closest('[id^="msg-"]') as HTMLElement;
-        expect(within(anaBubble).queryByRole('button', { name: 'Remove message' })).toBeNull();
-        expect(within(anaBubble).getByRole('button', { name: 'Delete message' })).toBeInTheDocument();
+        expect(messageOffers(anaBubble)).not.toContain('remove');
+        expect(messageOffers(anaBubble)).toContain('delete');
 
         cleanup();
 
@@ -228,16 +229,14 @@ describe('Web group chats: Delete, Remove, Mute, photo report wording', () => {
         await openChat();
 
         const benBubblePlain = screen.getByText('Ben speaks').closest('[id^="msg-"]') as HTMLElement;
-        expect(within(benBubblePlain).queryByRole('button', { name: 'Remove message' })).toBeNull();
-        expect(within(benBubblePlain).queryByRole('button', { name: 'Delete message' })).toBeNull();
+        expect(messageOffers(benBubblePlain)).toEqual(['react', 'reply', 'copy', 'report']);
     });
 
     it('confirming Delete calls deleteMessageApi with messageId and updates the line to tombstone', async () => {
         await openChat();
 
         const anaBubble = screen.getByText('Ana speaks').closest('[id^="msg-"]') as HTMLElement;
-        const delBtn = within(anaBubble).getByRole('button', { name: 'Delete message' });
-        await act(async () => { fireEvent.click(delBtn); });
+        await pressInMessageMenu(anaBubble, 'delete');
 
         // Confirm dialog appears
         const dialog = screen.getByRole('dialog');
@@ -249,7 +248,7 @@ describe('Web group chats: Delete, Remove, Mute, photo report wording', () => {
         expect(api.deleteMessageApi).not.toHaveBeenCalled();
 
         // Click Delete again and confirm
-        await act(async () => { fireEvent.click(delBtn); });
+        await pressInMessageMenu(anaBubble, 'delete');
         const dialog2 = screen.getByRole('dialog');
         await act(async () => {
             fireEvent.click(within(dialog2).getByRole('button', { name: 'Delete' }));
@@ -265,8 +264,7 @@ describe('Web group chats: Delete, Remove, Mute, photo report wording', () => {
         await openChat();
 
         const benBubble = screen.getByText('Ben speaks').closest('[id^="msg-"]') as HTMLElement;
-        const remBtn = within(benBubble).getByRole('button', { name: 'Remove message' });
-        await act(async () => { fireEvent.click(remBtn); });
+        await pressInMessageMenu(benBubble, 'remove');
 
         // Confirm dialog appears
         const dialog = screen.getByRole('dialog');
@@ -278,7 +276,7 @@ describe('Web group chats: Delete, Remove, Mute, photo report wording', () => {
         expect(api.removeGroupChatMessage).not.toHaveBeenCalled();
 
         // Click Remove again and confirm
-        await act(async () => { fireEvent.click(remBtn); });
+        await pressInMessageMenu(benBubble, 'remove');
         const dialog2 = screen.getByRole('dialog');
         await act(async () => {
             fireEvent.click(within(dialog2).getByRole('button', { name: 'Remove' }));
@@ -341,8 +339,7 @@ describe('Web group chats: Delete, Remove, Mute, photo report wording', () => {
         await screen.findByText('A picture to report');
 
         const benPhotoBubble = document.getElementById(`msg-${benPhotoId}`) as HTMLElement;
-        const reportBtn = within(benPhotoBubble).getByRole('button', { name: 'Report message' });
-        await act(async () => { fireEvent.click(reportBtn); });
+        await pressInMessageMenu(benPhotoBubble, 'report');
 
         const card = screen.getByRole('dialog');
         expect(within(card).getByText('Report this message')).toBeInTheDocument();

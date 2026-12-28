@@ -148,7 +148,7 @@ describe('leaving the community the web app was pointed at', () => {
         localStorage.setItem('beanpool-theme-mode', 'dark');
         localStorage.setItem(`beanpool_seed_viewed_${KEY}`, 'true');
 
-        leaveThisCommunity();
+        leaveThisCommunity(CASTLEMAINE);
 
         expect(localStorage.getItem('bp_node_url')).toBeNull();
         expect(localStorage.getItem('beanpool-theme-mode')).toBe('dark');
@@ -166,7 +166,7 @@ describe('leaving the community the web app was pointed at', () => {
         localStorage.setItem('bp_node_url', CASTLEMAINE);
         await writeToolRecord('ana', 'notes', { body: '{"v":1}', updatedAt: '2026-10-21T00:00:00Z', syncedAt: null });
 
-        await leaveThisCommunity();
+        await leaveThisCommunity(CASTLEMAINE);
 
         localStorage.setItem('bp_node_url', CASTLEMAINE);
         expect(await readToolRecord('ana', 'notes')).toBeNull();

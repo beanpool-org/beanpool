@@ -3,7 +3,7 @@
  * database diagnostics, notification preferences, and subsystem controls.
  */
 
-import { DEAL_WORDS, ASKED_PUSH_WORDS, AREA_STEP_WORDS, addressBreakPoints, addressToOpenOnAComputer, addressToShow, askedPushOn, COMMUNITY_SHAPE_CARD_WORDS, FORUM_PUSH_WORDS, forumNoticesOn, forumPublicOn, LANGS, describeArea, MY_KEY_CODE_ROW_WORDS, WAY_BACK_SCREEN_WORDS, wayBackState, formatNumber, isLang, knockSwitchShown, ledgerPeerName, NEW_EVENT_PUSH_WORDS, newEventPushOn, settingSaver, shapeFeaturesOf, showInviterSwitchWords, SIGN_OUT_WORDS, deleteRowLine, t, tn, USE_ON_COMPUTER_WORDS, type ReadState } from '@beanpool/core';
+import { BEANS_SIGN_WORDS, DEAL_WORDS, ASKED_PUSH_WORDS, AREA_STEP_WORDS, addressBreakPoints, addressToOpenOnAComputer, addressToShow, askedPushOn, COMMUNITY_SHAPE_CARD_WORDS, FORUM_PUSH_WORDS, forumNoticesOn, forumPublicOn, LANGS, describeArea, MY_KEY_CODE_ROW_WORDS, WAY_BACK_SCREEN_WORDS, wayBackState, formatNumber, isLang, knockSwitchShown, ledgerPeerName, NEW_EVENT_PUSH_WORDS, newEventPushOn, settingSaver, shapeFeaturesOf, showInviterSwitchWords, SIGN_OUT_WORDS, DELETE_ACCOUNT_WORDS, deleteRowLine, t, tn, USE_ON_COMPUTER_WORDS, type ReadState } from '@beanpool/core';
 import { copyChatText } from '../lib/copy-chat-text';
 import { CommunityShapeModal } from '../components/CommunityShapeModal';
 import { AreaStep, areaFailureWords } from '../components/AreaStep';
@@ -76,6 +76,8 @@ import { DeleteAccountPanel } from '../components/DeleteAccountPanel';
 import { beansOn } from '../lib/visitor-lobby';
 import { contactsHost } from '../lib/contacts-store';
 import { useOpensAtTop } from '../lib/opens-at-top';
+import { SettingsIndexRow, SettingsSectionPage } from '../components/SettingsIndex';
+import { SETTINGS_SECTIONS, type SettingsSection } from '../lib/settings-sections';
 import { friendNotRemovedWords } from '../lib/lost-answer';
 
 const BEANPOOL_DOMAIN = 'beanpool.org';
@@ -87,6 +89,8 @@ interface Props {
     themePreference: ThemePreference;
     onThemePreferenceChange: (preference: ThemePreference) => void;
     initialMode?: 'menu' | 'profile' | 'advanced' | 'way-back' | 'key-code' | 'diagnostics' | 'notifications' | 'blocked-users' | 'suggest' | 'guide' | 'area';
+    /** A new number for each opening (App.tsx openSettings): Settings already up goes to `initialMode` again, from wherever it was left. */
+    opening?: number;
     /** With initialMode 'guide': the guide page to open at (Home's Tips card, Read more); absent: its front page. */
     initialGuidePage?: string | null;
     onReRunSetup?: () => void;
@@ -167,7 +171,7 @@ function LanguageRow() {
                 <span className="text-xl" aria-hidden="true">🌐</span>
                 <div className="flex-1 min-w-0">
                     <div className="text-[15px] font-bold text-nature-900 dark:text-white">{t('Language')}</div>
-                    <div className="text-xs text-nature-500 dark:text-nature-400">{t('The words of the app, on this device')}</div>
+                    <div className="text-xs text-text-muted">{t('The words of the app, on this device')}</div>
                 </div>
             </label>
             <select
@@ -192,11 +196,16 @@ function LanguageRow() {
 }
 
 
-export function SettingsPage({ identity, onIdentityUpdated, onBack, themePreference, onThemePreferenceChange, initialMode, initialGuidePage, onReRunSetup, nodeVersion, openOwnerWordsCheck, linkResult, covered = false }: Props) {
+export function SettingsPage({ identity, onIdentityUpdated, onBack, themePreference, onThemePreferenceChange, initialMode, opening, initialGuidePage, onReRunSetup, nodeVersion, openOwnerWordsCheck, linkResult, covered = false }: Props) {
     const [mode, setMode] = useState<'menu' | 'profile' | 'advanced' | 'way-back' | 'key-code' | 'diagnostics' | 'notifications' | 'blocked-users' | 'suggest' | 'guide' | 'area'>(initialMode || 'menu');
     const [guidePage, setGuidePage] = useState<string | null>(initialGuidePage ?? null);
-    // A subpage opens at its top, and Back puts the list where the member left it (lib/opens-at-top, sweep W31 = N13).
-    const pageTop = useOpensAtTop<HTMLDivElement, typeof mode>(mode, 'menu');
+    // 'menu' is the list: its index, or the section opened from it (lib/settings-sections.ts), which stays open under a page
+    // opened from it, so Back from that page comes back to the section.
+    const [section, setSection] = useState<SettingsSection | null>(null);
+    // Each opens at its top, and Back puts what it goes back to where the member left it (lib/opens-at-top, sweep W31 = N13).
+    const pageTop = useOpensAtTop<HTMLDivElement, typeof mode | SettingsSection>(mode === 'menu' ? section ?? 'menu' : mode, 'menu', SETTINGS_SECTIONS);
+    // Settings opened straight at a page (Home's card, a link): the header's Back leaves Settings, until the member is on the list.
+    const straightTo = useRef(false);
     const [shapeModalOpen, setShapeModalOpen] = useState(false);
     // Your area (design DESIGN-global-sync-by-area §3.5): only on a community that gives each member the listings near
     // their area. The line is the node's value (GET /api/community/me), with the town typed in this browser.
@@ -229,9 +238,14 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
 
     useEffect(() => {
         if (initialMode) {
+            straightTo.current = initialMode !== 'menu';
+            putAwayLeaving();
+            setSection(null);
+            setGuidePage(initialGuidePage ?? null);
             setMode(initialMode);
         }
-    }, [initialMode]);
+    }, [initialMode, opening]);
+    useEffect(() => { if (mode === 'menu') straightTo.current = false; }, [mode]);
 
     // App Preferences & Toggles
     const [patternEnabled, setPatternEnabled] = useState(loadPatternPreference);
@@ -686,17 +700,36 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
             throw e;
         }
     };
-    const [deletionMode, setDeletionMode] = useState<'none' | 'sign_out' | 'signed_out' | 'delete'>('none');
+    const [deletionMode, setDeletionMode] = useState<'none' | 'sign_out' | 'signed_out' | 'another_account' | 'delete'>('none');
     const [isSigningOut, setIsSigningOut] = useState(false);
     const holidayRow = useRef<HTMLDivElement>(null);
+    // The delete page's Holiday Mode link: the row is drawn with App settings, then brought into view with its switch in focus.
+    const [toHoliday, setToHoliday] = useState(false);
+    useEffect(() => {
+        if (!toHoliday || !holidayRow.current) return;
+        setToHoliday(false);
+        holidayRow.current.scrollIntoView?.({ block: 'center' });
+        holidayRow.current.querySelector('button')?.focus({ preventScroll: true });
+    }, [toHoliday, section]);
+    const openSection = (to: SettingsSection) => { setSection(to); setMode('menu'); };
+    /** A sign-out sheet or delete page left open is put away with its section, never found open the next time; one whose delete is
+     *  out stays (lib/delete-run.ts). */
+    const putAwayLeaving = () => { if (deletionMode !== 'signed_out' && deletionMode !== 'another_account' && !deleteIsUp()) setDeletionMode('none'); };
+    /** One step back, the way the member came: a page to its section (or the index), a section to the index, the index out. */
+    const goBack = () => {
+        if (mode !== 'menu') { if (straightTo.current) onBack(); else setMode('menu'); return; }
+        if (!section) { onBack(); return; }
+        putAwayLeaving();
+        setSection(null);
+    };
 
     const signOutOfThisBrowser = async () => {
         // A delete that is out says what goes from here, and only on the community's yes (lib/delete-run.ts).
         if (deleteIsUp()) return;
         setIsSigningOut(true);
         try {
-            await signOutHere(identity);
-            setDeletionMode('signed_out');
+            // Another tab may have signed another account in since this page opened: that one is not this button's, and stays.
+            setDeletionMode(await signOutHere(identity) === 'another' ? 'another_account' : 'signed_out');
             setTimeout(() => window.location.reload(), 1500);
         } finally {
             setIsSigningOut(false);
@@ -803,84 +836,92 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
     if (mode === 'guide') {
         // The members' sheet and manual, full screen. Its Suggest a change opens the same form as the Settings row.
         // From Home's Tips card it opens at the tip's page; Back from there walks to the guide's front page, then Settings.
-        return <MemberGuide onBack={() => { setGuidePage(null); setMode('menu'); }} onSuggest={() => setMode('suggest')} initialPage={guidePage ?? undefined} />;
+        // A new guide for each opening and each page asked for, as it takes its page only as it is drawn first: with the guide up,
+        // the opening's number comes a draw before the page it is for (the effect on `opening` above).
+        return <MemberGuide key={`${opening}:${guidePage ?? ''}`} onBack={() => { setGuidePage(null); setMode('menu'); }} onSuggest={() => setMode('suggest')} initialPage={guidePage ?? undefined} />;
     }
 
-    // These open at their own heading: the photo, the key and the versions stay on the pages about them.
     const ownHeading = mode === 'way-back' || mode === 'key-code';
+    const at = mode === 'menu' ? section ?? 'index' : null;
+    const workingStyle = parseArchetype(shownWorkingStyle(identity.publicKey, profile?.archetype));
 
     return (
-        <div ref={pageTop} className="flex justify-center p-4 min-h-screen page-surface transition-colors">
-            <div className="max-w-3xl w-full mt-2 pb-32">
+        <div ref={pageTop} className="flex justify-center px-[16px] pt-[4px] pb-4 min-h-screen page-surface transition-colors">
+            <div className="max-w-3xl w-full pb-32">
                 {/* Header */}
-                <div className="flex items-center mb-6">
+                <div className="flex items-center gap-2 mb-1.5">
                     <button
-                        onClick={ownHeading && initialMode !== mode ? () => setMode('menu') : onBack}
-                        className="text-nature-600 dark:text-nature-400 font-semibold text-sm cursor-pointer border-none bg-transparent hover:text-nature-900 dark:hover:text-white"
+                        onClick={goBack}
+                        className="shrink-0 min-h-[44px] px-0 whitespace-nowrap text-nature-600 dark:text-nature-400 font-semibold text-sm cursor-pointer border-none bg-transparent hover:text-nature-900 dark:hover:text-white"
                     >
                         {t('← Back')}
                     </button>
-                    <h2 className="flex-1 text-center text-xl font-bold text-nature-950 dark:text-white tracking-tight m-0 transition-colors">
-                        {t('Settings')}
-                    </h2>
-                    <div className="w-12" />
+                    {/* The empty end keeps the title in the middle. Only it gives way where a longer language needs the room (the title never
+                        does, not by a hundredth of a pixel, which broke its one word in two), until the title has all of it. */}
+                    <div className="flex-1 min-w-0 flex items-center">
+                        <h2 className="grow shrink-0 max-w-full break-words text-center text-base min-[360px]:text-xl font-bold text-nature-950 dark:text-white tracking-tight m-0 transition-colors">
+                            {t('Settings')}
+                        </h2>
+                        <div className="w-14" />
+                    </div>
                 </div>
 
-                {/* Identity Card */}
-                {!ownHeading && <div className="bg-white dark:bg-nature-900 rounded-2xl p-6 mb-6 shadow-soft border border-nature-200 dark:border-nature-800 transition-colors relative">
-                    {/* In the card's flow, above the photo: a longer language's words (ru "Редактировать профиль") ran over the
-                        photo when it sat in the corner (e2e/words-w3-screens-check.mjs). */}
-                    <div className="flex justify-end -mt-2 -mr-2 mb-1">
+                {/* Who this is, on one row: only over the index, so every page and section starts at its own heading. */}
+                {at === 'index' && (
+                    <div data-testid="settings-identity" className="flex items-center gap-[10px] bg-white dark:bg-nature-900 rounded-2xl px-[10px] py-[6px] mb-2 shadow-soft border border-nature-200 dark:border-nature-800 transition-colors">
+                        <div className="shrink-0 w-[44px] h-[44px] rounded-full border-2 border-terra-300 dark:border-terra-600 flex items-center justify-center bg-oat-50 dark:bg-nature-800 overflow-hidden transition-colors">
+                            <MemberAvatar avatarUrl={profile?.avatar} pubkey={identity.publicKey} callsign={identity.callsign} size={40} />
+                        </div>
+                        <div className="flex-1 min-w-0 text-base font-extrabold text-nature-950 dark:text-white line-clamp-2 [overflow-wrap:anywhere]">{identity.callsign}</div>
+                        {/* As narrow as its longest word on the smallest screens (the pencil stays by its first), so the name keeps its room beside a longer language's
+                            words (ru "Редактировать профиль"); at most half the row on any other. */}
                         <button
                             onClick={() => setMode('profile')}
-                            className="max-w-full break-words text-xs font-bold text-terra-600 dark:text-terra-400 bg-terra-50 dark:bg-terra-900/30 px-3 py-1.5 rounded-full border border-terra-200 dark:border-terra-800/60 cursor-pointer hover:bg-terra-100 dark:hover:bg-terra-900/60 dark:hover:text-terra-300 transition-all"
+                            className="shrink-0 w-min min-[360px]:w-auto max-w-[50%] min-h-[44px] break-words text-xs font-bold text-terra-600 dark:text-terra-400 bg-terra-50 dark:bg-terra-900/30 px-[10px] py-1 rounded-full border border-terra-200 dark:border-terra-800/60 cursor-pointer hover:bg-terra-100 dark:hover:bg-terra-900/60 dark:hover:text-terra-300 transition-all"
                         >
-                            {t('✏️ Edit Profile')}
+                            {t('✏️ Edit Profile').replace(' ', '\u00a0')}
                         </button>
                     </div>
-                    <div className="flex justify-center mb-4">
-                        <div className="w-20 h-20 rounded-full border-4 border-terra-300 dark:border-terra-600 flex items-center justify-center text-3xl bg-oat-50 dark:bg-nature-800 shadow-inner overflow-hidden transition-colors">
-                            <MemberAvatar avatarUrl={profile?.avatar} pubkey={identity.publicKey} callsign={identity.callsign} size={72} />
-                        </div>
-                    </div>
-                    <div className="text-center mb-4">
-                        <div className="text-xl font-extrabold text-nature-950 dark:text-white">{identity.callsign}</div>
-                        {profile?.bio && <div className="text-xs text-nature-500 dark:text-nature-400 italic mt-1">{profile.bio}</div>}
-                    </div>
+                )}
 
-                    <div className="text-xs font-semibold uppercase tracking-wider text-nature-500 dark:text-nature-400 mb-1">{t('Public Key')}</div>
-                    <div className="text-sm font-mono text-terra-600 dark:text-terra-400 bg-terra-50 dark:bg-terra-900/30 px-3 py-2 rounded-lg border border-terra-100 dark:border-terra-800/50 transition-colors break-all mb-3 flex items-center justify-between">
-                        <span>{fingerprint}</span>
-                        <button
-                            onClick={() => {
-                                anotherCopyMade();
-                                navigator.clipboard.writeText(identity.publicKey);
-                                alert(t('Public Key copied to clipboard'));
-                            }}
-                            className="text-xs border-none bg-transparent cursor-pointer"
-                            title={t('Copy Public Key')}
-                        >
-                            📋
-                        </button>
-                    </div>
+                {/* An active recovery against this account is seen, with its Stop, wherever the member is in the lists: the index or a section. */}
+                {mode === 'menu' && <div className="mb-3 empty:hidden"><RecoveryAlertBanner identity={identity} /></div>}
 
-                    {/* Two versions, named: the node you are talking to, and the app in this
-                        browser. Collapsing them into one number hides a stale cached bundle. */}
-                    <div className="flex flex-wrap justify-between items-center gap-x-2 gap-y-1 text-xs text-nature-500 dark:text-nature-400 pt-2 border-t border-nature-100 dark:border-nature-800">
-                        <span className="min-w-0 break-words"><Sentence text={t('Node: {address}')} parts={{ address: <code className="font-mono text-nature-700 dark:text-nature-300 break-all">{window.location.host}</code> }} />{nodeVersion && <span className="font-mono ml-1">{t('v{version}', { version: nodeVersion })}</span>}</span>
-                        <span className="whitespace-nowrap" aria-label={t('App version {version}', { version: __APP_VERSION__ })}>{t('App v{version}', { version: __APP_VERSION__ })}</span>
-                    </div>
-                </div>}
-
-                {mode === 'menu' && (
-                    <div className="space-y-6">
-                        <RecoveryAlertBanner identity={identity} />
+                {at === 'index' && (
+                    <div className="space-y-3">
                         {/* A paused member only, until a moderator lifts it (G3). */}
                         <ModerationPauseCard />
                         {/* Home's card, here too only while nothing is known to be kept (DESIGN-account-safety-words-2612-fable.md §2.2),
                             with a sign-in to add where the node takes one. With the result of one that just came back. */}
                         <OneWayBackCard identity={identity} placement="settings" home={wayBackInSettings(wayBack)} onSeeWords={showWords} result={linkResult}
                             keepsNoCopies={communityInfo?.recoveryCopies === 'none'} onKept={sayKept} />
+                        {/* Owners only: "Check your 12 words" (sealed-keys.md §7). Over the index, open, when Home's prompt asked for it. */}
+                        {openOwnerWordsCheck && <OwnerWordsCheck identity={identity} startOpen hasWords={hasWords} />}
+
+                        {/* ─── THE INDEX: a row for each section, by its own heading; each opens its own page ─── */}
+                        <div data-testid="settings-index" className="bg-white dark:bg-nature-900 rounded-2xl shadow-sm border border-nature-200 dark:border-nature-800 overflow-hidden divide-y divide-nature-100 dark:divide-nature-800">
+                            <SettingsIndexRow section="style" icon="🌱" title={t('COMMUNITY WORKING STYLE')} onOpen={openSection}
+                                inside={[workingStyle ? t(ARCHETYPES[workingStyle.primary].name) : t('How you like to work')]} />
+                            <SettingsIndexRow section="account" icon="👤" title={t('ACCOUNT & IDENTITY')} onOpen={openSection}
+                                inside={[t(WAY_BACK_SCREEN_WORDS.title), t(MY_KEY_CODE_ROW_WORDS.title)]} />
+                            <SettingsIndexRow section="app" icon="🌙" title={t('APP SETTINGS')} onOpen={openSection}
+                                inside={[t('Appearance'), t('Language'), t('Notification Preferences'), t('Holiday Mode')]} />
+                            <SettingsIndexRow section="signs" icon="🖼️" title={t(BEANS_SIGN_WORDS.heading)} onOpen={openSection}
+                                inside={[t(BEANS_SIGN_WORDS.a4), t(BEANS_SIGN_WORDS.a6)]} />
+                            <SettingsIndexRow section="beanpool" icon="🫘" title={t('BEANPOOL')} onOpen={openSection}
+                                inside={[t('Help & how it works'), t(COMMUNITY_SHAPE_CARD_WORDS.title), t('Use the phone app')]} />
+                            <SettingsIndexRow section="legal" icon="⚖️" title={t('LEGAL & PRIVACY')} onOpen={openSection}
+                                inside={[t('Manage Blocked Members'), t('Privacy Policy')]} />
+                            <SettingsIndexRow section="system" icon="📊" title={t('SYSTEM')} onOpen={openSection}
+                                inside={[t('Database Health & Stats'), t('Advanced / Subsystem')]} />
+                            <SettingsIndexRow section="leaving" icon="🚪" title={t(SIGN_OUT_WORDS.leaving)} onOpen={openSection}
+                                inside={[t(SIGN_OUT_WORDS.row.browser), t(SIGN_OUT_WORDS.deleteRow)]} />
+                        </div>
+
+                        {/* ─── Shared outside (front doors S6): the links this member shared outside the community, and Stop
+                             sharing. Only where the community lets members share outside. It opens where it stands. ─── */}
+                        <SharedOutsideSection />
+
                         {/* A new account only, until the node says its limits are over (G11-e). */}
                         <NewAccountCard />
                         {/* Owners and admins only — the node answers the role. */}
@@ -888,306 +929,308 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                         {/* Owners and admins only, and only where credit lives (Beans on, never the global node; the section
                             checks both itself, lib/credit-sight creditOnNode): who looked at credit, the log of looks. */}
                         <CreditLooksSection />
-                        {/* Owners only: "Check your 12 words" (sealed-keys.md §7). */}
-                        <OwnerWordsCheck identity={identity} startOpen={openOwnerWordsCheck} hasWords={hasWords} />
+                        {!openOwnerWordsCheck && <OwnerWordsCheck identity={identity} hasWords={hasWords} />}
                         {/* Owners only, remembered: take over or restore with this browser (sealed keys slice 6). */}
                         <OwnerUnlockCard identity={identity} />
-                        {/* ─── COMMUNITY WORKING STYLE ─── */}
-                        <div>
-                            <div className="text-xs font-bold uppercase tracking-wider text-nature-400 dark:text-nature-400 mb-2 px-1">
-                                {t('COMMUNITY WORKING STYLE')}
-                            </div>
-                            {(() => {
-                                const parsed = parseArchetype(shownWorkingStyle(identity.publicKey, profile?.archetype));
-                                const primary = parsed ? ARCHETYPES[parsed.primary] : null;
-                                const secondary = parsed ? ARCHETYPES[parsed.secondary] : null;
+                    </div>
+                )}
 
-                                if (parsed && primary) {
-                                    return (
-                                        <div className="bg-white dark:bg-nature-900 rounded-2xl p-5 shadow-sm border border-nature-200 dark:border-nature-800 space-y-3">
-                                            <div className="flex items-center gap-3">
-                                                <span className="text-3xl select-none" aria-hidden="true">{primary.emoji}</span>
-                                                <div className="flex-1 min-w-0">
-                                                    <div className="flex items-center justify-between gap-2">
-                                                        <span className="min-w-0 text-[15px] font-bold text-nature-950 dark:text-white break-words">
-                                                            {t(primary.name)}
-                                                        </span>
-                                                        <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-bp-chip-ok-tint text-bp-chip-ok-ink border border-transparent shrink-0">
-                                                            {parsed.mode === 'deep' ? t('27 Qs') : t('9 Qs')}
-                                                        </span>
-                                                    </div>
-                                                    <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 break-words">
-                                                        {t(primary.tagline)}
-                                                    </div>
+                {/* ─── COMMUNITY WORKING STYLE ─── */}
+                {at === 'style' && (
+                    <SettingsSectionPage section="style" title={t('COMMUNITY WORKING STYLE')} onBack={goBack}>
+                        {(() => {
+                            const parsed = workingStyle;
+                            const primary = parsed ? ARCHETYPES[parsed.primary] : null;
+                            const secondary = parsed ? ARCHETYPES[parsed.secondary] : null;
+
+                            if (parsed && primary) {
+                                return (
+                                    <div className="bg-white dark:bg-nature-900 rounded-2xl p-5 shadow-sm border border-nature-200 dark:border-nature-800 space-y-3">
+                                        <div className="flex items-center gap-3">
+                                            <span className="text-3xl select-none" aria-hidden="true">{primary.emoji}</span>
+                                            <div className="flex-1 min-w-0">
+                                                <div className="flex items-center justify-between gap-2">
+                                                    <span className="min-w-0 text-[15px] font-bold text-nature-950 dark:text-white break-words">
+                                                        {t(primary.name)}
+                                                    </span>
+                                                    <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-bp-chip-ok-tint text-bp-chip-ok-ink border border-transparent shrink-0">
+                                                        {parsed.mode === 'deep' ? t('27 Qs') : t('9 Qs')}
+                                                    </span>
+                                                </div>
+                                                <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 break-words">
+                                                    {t(primary.tagline)}
                                                 </div>
                                             </div>
+                                        </div>
 
-                                            <p className="text-xs sm:text-sm text-nature-600 dark:text-nature-400 leading-relaxed m-0">
-                                                {t(primary.description)}
-                                            </p>
+                                        <p className="text-xs sm:text-sm text-nature-600 dark:text-nature-400 leading-relaxed m-0">
+                                            {t(primary.description)}
+                                        </p>
 
-                                            {secondary && (
-                                                <div className="inline-block px-3 py-1 rounded-full bg-oat-100 dark:bg-nature-800 text-xs font-semibold text-nature-800 dark:text-nature-300 border border-nature-200 dark:border-nature-700">
-                                                    {t('Secondary Rhythm: {emoji} {name}', { emoji: secondary.emoji, name: t(secondary.name) })}
-                                                </div>
-                                            )}
-
-                                            <div className="border-t border-nature-100 dark:border-nature-800 pt-3">
-                                                <div className="text-xs font-bold uppercase tracking-wider text-nature-400 dark:text-nature-400 mb-2">
-                                                    {t('🌟 What you tend to enjoy')}
-                                                </div>
-                                                <ul className="space-y-1.5 m-0 p-0 list-none">
-                                                    {primary.superpowers.map((_, i) => (
-                                                        <li key={i} className="flex items-start gap-2 text-xs text-nature-700 dark:text-nature-300">
-                                                            <span className="text-emerald-600 dark:text-emerald-400 font-bold shrink-0">•</span>
-                                                            <span>{t(primary.superpowers[i])}</span>
-                                                        </li>
-                                                    ))}
-                                                </ul>
+                                        {secondary && (
+                                            <div className="inline-block px-3 py-1 rounded-full bg-oat-100 dark:bg-nature-800 text-xs font-semibold text-nature-800 dark:text-nature-300 border border-nature-200 dark:border-nature-700">
+                                                {t('Secondary Rhythm: {emoji} {name}', { emoji: secondary.emoji, name: t(secondary.name) })}
                                             </div>
+                                        )}
 
-                                            <div className="flex flex-wrap sm:flex-nowrap gap-2 pt-2">
-                                                {parsed.mode === 'quick' && (
-                                                    <button
-                                                        type="button"
-                                                        aria-label={t('Take the longer 27 question quiz for a more accurate result')}
-                                                        onClick={() => {
-                                                            setQuizInitialMode('deep');
-                                                            setShowQuizModal(true);
-                                                        }}
-                                                        className="flex-1 min-w-0 py-2.5 px-3 rounded-xl text-xs font-bold bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on border-none cursor-pointer transition-colors shadow-sm break-words"
-                                                    >
-                                                        {t('🎯 More accurate')}
-                                                    </button>
-                                                )}
+                                        <div className="border-t border-nature-100 dark:border-nature-800 pt-3">
+                                            <div className="text-xs font-bold uppercase tracking-wider text-text-muted mb-2">
+                                                {t('🌟 What you tend to enjoy')}
+                                            </div>
+                                            <ul className="space-y-1.5 m-0 p-0 list-none">
+                                                {primary.superpowers.map((_, i) => (
+                                                    <li key={i} className="flex items-start gap-2 text-xs text-nature-700 dark:text-nature-300">
+                                                        <span className="text-emerald-600 dark:text-emerald-400 font-bold shrink-0">•</span>
+                                                        <span>{t(primary.superpowers[i])}</span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+
+                                        <div className="flex flex-wrap sm:flex-nowrap gap-2 pt-2">
+                                            {parsed.mode === 'quick' && (
                                                 <button
                                                     type="button"
-                                                    aria-label={t('Retake community working style quiz')}
+                                                    aria-label={t('Take the longer 27 question quiz for a more accurate result')}
                                                     onClick={() => {
-                                                        setQuizInitialMode('quick');
+                                                        setQuizInitialMode('deep');
                                                         setShowQuizModal(true);
                                                     }}
-                                                    className={`min-w-0 py-2.5 px-3 rounded-xl text-xs font-bold border border-nature-200 dark:border-nature-700 bg-nature-50 dark:bg-nature-800 hover:bg-nature-100 dark:hover:bg-nature-700 text-nature-800 dark:text-nature-200 cursor-pointer transition-colors shadow-sm break-words ${
-                                                        parsed.mode === 'quick' ? 'flex-1' : 'w-full'
-                                                    }`}
+                                                    className="flex-1 min-w-0 py-2.5 px-3 rounded-xl text-xs font-bold bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on border-none cursor-pointer transition-colors shadow-sm break-words"
                                                 >
-                                                    {t('🔄 Retake')}
+                                                    {t('🎯 More accurate')}
                                                 </button>
-                                            </div>
-                                            <RemoveWorkingStyleButton publicKey={identity.publicKey} onRemoved={() => setProfile(prev => (prev ? { ...prev, archetype: null } : prev))} />
+                                            )}
+                                            <button
+                                                type="button"
+                                                aria-label={t('Retake community working style quiz')}
+                                                onClick={() => {
+                                                    setQuizInitialMode('quick');
+                                                    setShowQuizModal(true);
+                                                }}
+                                                className={`min-w-0 py-2.5 px-3 rounded-xl text-xs font-bold border border-nature-200 dark:border-nature-700 bg-nature-50 dark:bg-nature-800 hover:bg-nature-100 dark:hover:bg-nature-700 text-nature-800 dark:text-nature-200 cursor-pointer transition-colors shadow-sm break-words ${
+                                                    parsed.mode === 'quick' ? 'flex-1' : 'w-full'
+                                                }`}
+                                            >
+                                                {t('🔄 Retake')}
+                                            </button>
                                         </div>
-                                    );
-                                }
-
-                                return (
-                                    <div className="bg-white dark:bg-nature-900 rounded-2xl p-5 shadow-sm border border-nature-200 dark:border-nature-800">
-                                        <div className="flex items-start gap-3.5 mb-4">
-                                            <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-2xl shrink-0">
-                                                🌱
-                                            </div>
-                                            <div className="flex-1 min-w-0">
-                                                <div className="text-[15px] font-bold text-nature-950 dark:text-white mb-1">
-                                                    {t('How you like to work')}
-                                                </div>
-                                                <p className="text-xs text-nature-600 dark:text-nature-400 leading-normal m-0">
-                                                    {t('Take the 60-second quiz on how you prefer to work, and get tips for working well with neighbours.')}
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <button
-                                            type="button"
-                                            aria-label={t('Take 60-second community working style quiz')}
-                                            onClick={() => {
-                                                setQuizInitialMode('quick');
-                                                setShowQuizModal(true);
-                                            }}
-                                            className="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on border-none cursor-pointer transition-colors shadow-sm"
-                                        >
-                                            {t('⚡ Take 60s Quiz')}
-                                        </button>
+                                        <RemoveWorkingStyleButton publicKey={identity.publicKey} onRemoved={() => setProfile(prev => (prev ? { ...prev, archetype: null } : prev))} />
                                     </div>
                                 );
-                            })()}
-                        </div>
+                            }
 
-                        {/* ─── ACCOUNT & IDENTITY ─── */}
-                        <div>
-                            <div className="text-xs font-bold uppercase tracking-wider text-nature-400 dark:text-nature-400 mb-2 px-1">
-                                {t('ACCOUNT & IDENTITY')}
-                            </div>
-                            <div className="space-y-2.5">
-
-                                {onReRunSetup && (
-                                    <button
-                                        onClick={onReRunSetup}
-                                        className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white font-bold border border-nature-200 dark:border-nature-800 shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-left flex items-center gap-3 group cursor-pointer"
-                                    >
-                                        <span className="text-xl">✨</span>
-                                        <div className="flex-1">
-                                            <div className="text-[15px] font-bold">{t('Re-run Setup')}</div>
-                                            <div className="text-xs font-normal text-nature-500 dark:text-nature-300">{t('Update your name & photo')}</div>
+                            return (
+                                <div className="bg-white dark:bg-nature-900 rounded-2xl p-5 shadow-sm border border-nature-200 dark:border-nature-800">
+                                    <div className="flex items-start gap-3.5 mb-4">
+                                        <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-2xl shrink-0">
+                                            🌱
                                         </div>
-                                        <span className="text-nature-400 dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
-                                    </button>
-                                )}
-                                {/* Copy on request (Profile S4): the photo this browser kept from another community, into this one, only on the tap. */}
-                                <CopyPhotoHere publicKey={identity.publicKey} />
-
-                                {/* The one place for the 12 words, a sign-in and every kept copy; its line is what is kept now. */}
-                                <button
-                                    data-testid="settings-way-back"
-                                    onClick={() => { setShowWordsNow(0); setMode('way-back'); }}
-                                    aria-label={[t(WAY_BACK_SCREEN_WORDS.title), wayBackLineNow].filter(Boolean).join('. ')}
-                                    className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white font-bold border border-nature-200 dark:border-nature-800 shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-left flex items-center gap-3 group cursor-pointer"
-                                >
-                                    <span className="text-xl" aria-hidden="true">🔑</span>
-                                    <span className="flex-1 min-w-0">
-                                        <span className="block text-[15px] font-bold break-words">{t(WAY_BACK_SCREEN_WORDS.title)}</span>
-                                        {wayBackLineNow && (
-                                            <span data-testid="settings-way-back-line" className="block text-xs font-normal text-nature-600 dark:text-nature-300 break-words">
-                                                {wayBackNow?.kind === 'nothing' && <span aria-hidden="true" className="text-bp-ink-warning">● </span>}{wayBackLineNow}
-                                            </span>
-                                        )}
-                                    </span>
-                                    <span aria-hidden="true" className="text-nature-400 dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
-                                </button>
-                                {/* The code a chat partner checks when their app says the key behind this name changed. */}
-                                <button
-                                    data-testid="settings-my-key-code"
-                                    onClick={() => setMode('key-code')}
-                                    className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white font-bold border border-nature-200 dark:border-nature-800 shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-left flex items-center gap-3 group cursor-pointer"
-                                >
-                                    <span className="text-xl" aria-hidden="true">🔢</span>
-                                    <span className="flex-1 min-w-0">
-                                        <span className="block text-[15px] font-bold break-words">{t(MY_KEY_CODE_ROW_WORDS.title)}</span>
-                                        <span className="block text-xs font-normal text-nature-600 dark:text-nature-300 break-words">{t(MY_KEY_CODE_ROW_WORDS.line)}</span>
-                                    </span>
-                                    <span aria-hidden="true" className="text-nature-400 dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        {/* ─── APP SETTINGS ─── */}
-                        <div>
-                            <div className="text-xs font-bold uppercase tracking-wider text-nature-400 dark:text-nature-400 mb-2 px-1">
-                                {t('APP SETTINGS')}
-                            </div>
-                            <div className="space-y-2.5">
-                                {/* Appearance: the look, one list of four (components/AppearanceChoice.tsx); per device */}
-                                <div className="bg-white dark:bg-nature-900 rounded-2xl px-5 py-4 shadow-sm border border-nature-200 dark:border-nature-800">
-                                    <div className="flex items-center gap-3">
-                                        <span className="text-xl">🌙</span>
-                                        <div>
-                                            <div className="text-[15px] font-bold text-nature-900 dark:text-white">{t('Appearance')}</div>
-                                            <div className="text-xs text-nature-500 dark:text-nature-400">{t('How BeanPool looks on this device')}</div>
-                                        </div>
-                                    </div>
-                                    <AppearanceChoice value={themePreference} onChange={onThemePreferenceChange} />
-                                </div>
-
-                                {/* Language: per device, like Appearance (lib/language.ts). Each language listed in itself. */}
-                                <LanguageRow />
-
-                                {/* Background pattern: the doodle wallpaper, or a plain colour. Per device. */}
-                                <div className="bg-white dark:bg-nature-900 rounded-2xl px-5 py-4 shadow-sm border border-nature-200 dark:border-nature-800">
-                                    <label className="flex items-center gap-3 cursor-pointer">
-                                        <span className="text-xl">🎨</span>
-                                        <div className="flex-1">
-                                            <div className="text-[15px] font-bold text-nature-900 dark:text-white">{t('Background pattern')}</div>
-                                            <div className="text-xs text-nature-500 dark:text-nature-400">{t('Doodles behind the app, or a plain background')}</div>
-                                        </div>
-                                        <input
-                                            type="checkbox"
-                                            className="w-12 h-7 cursor-pointer accent-nature-600"
-                                            checked={patternEnabled}
-                                            onChange={(e) => {
-                                                setPatternEnabled(e.target.checked);
-                                                setPatternPreference(e.target.checked);
-                                            }}
-                                        />
-                                    </label>
-                                </div>
-
-                                {/* Notification Preferences */}
-                                <button
-                                    onClick={() => setMode('notifications')}
-                                    className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white font-bold border border-nature-200 dark:border-nature-800 shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-left flex items-center gap-3 group cursor-pointer"
-                                >
-                                    <span className="text-xl">🔔</span>
-                                    <div className="flex-1">
-                                        <div className="text-[15px] font-bold">{t('Notification Preferences')}</div>
-                                        <div className="text-xs font-normal text-nature-500 dark:text-nature-300">{t('Control push alerts by category')}</div>
-                                    </div>
-                                    <span className="text-nature-400 dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
-                                </button>
-
-                                {/* Your area: a community that syncs listings by area */}
-                                {areaLimits && (
-                                    <button
-                                        data-testid="settings-your-area"
-                                        onClick={() => { setAreaError(null); setMode('area'); }}
-                                        className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white font-bold border border-nature-200 dark:border-nature-800 shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-left flex items-center gap-3 group cursor-pointer"
-                                    >
-                                        <span className="text-xl">📍</span>
                                         <div className="flex-1 min-w-0">
-                                            <div className="text-[15px] font-bold">{t(AREA_STEP_WORDS.settingsRow)}</div>
-                                            <div className="text-xs font-normal text-nature-500 dark:text-nature-300 break-words">{areaLine}</div>
-                                        </div>
-                                        <span className="text-nature-400 dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
-                                    </button>
-                                )}
-
-                                {/* Modern Map Pins */}
-                                <div className="bg-white dark:bg-nature-900 rounded-2xl px-5 py-4 shadow-sm border border-nature-200 dark:border-nature-800 flex justify-between items-center gap-3">
-                                    <div className="flex items-center gap-3 min-w-0">
-                                        <span className="text-xl">🗺️</span>
-                                        <div className="min-w-0">
-                                            <div className="text-[15px] font-bold text-nature-900 dark:text-white">{t('Modern Map Pins')}</div>
-                                            <div className="text-xs text-nature-500 dark:text-nature-400">{t('Toggle custom pin markers')}</div>
-                                        </div>
-                                    </div>
-                                    <ToggleSwitch
-                                        checked={useModernMarkers}
-                                        onChange={handleToggleModernMarkers}
-                                        label={t('Modern Map Pins')}
-                                        activeBgClass="bg-bp-commit-fill border-bp-commit-fill"
-                                    />
-                                </div>
-
-                                {/* Holiday Mode */}
-                                <div ref={holidayRow} className="bg-white dark:bg-nature-900 rounded-2xl px-5 py-4 shadow-sm border border-nature-200 dark:border-nature-800 flex justify-between items-center gap-3">
-                                    <div className="flex items-center gap-3 min-w-0">
-                                        <span className="text-xl">🌴</span>
-                                        <div className="min-w-0">
-                                            <div className="text-[15px] font-bold text-nature-900 dark:text-white">{t('Holiday Mode')}</div>
-                                            <div className="text-xs text-nature-500 dark:text-nature-400">
-                                                {holidayMode ? t('Away — offers hidden') : t('Hide offers & pause requests')}
+                                            <div className="text-[15px] font-bold text-nature-950 dark:text-white mb-1">
+                                                {t('How you like to work')}
                                             </div>
+                                            <p className="text-xs text-nature-600 dark:text-nature-400 leading-normal m-0">
+                                                {t('Take the 60-second quiz on how you prefer to work, and get tips for working well with neighbours.')}
+                                            </p>
                                         </div>
                                     </div>
-                                    <ToggleSwitch
-                                        checked={holidayMode}
-                                        onChange={handleToggleHoliday}
-                                        disabled={holidayLoading}
-                                        label={t('Holiday Mode')}
-                                        activeBgClass="bg-bp-gold-fill border-bp-gold-fill"
-                                    />
+                                    <button
+                                        type="button"
+                                        aria-label={t('Take 60-second community working style quiz')}
+                                        onClick={() => {
+                                            setQuizInitialMode('quick');
+                                            setShowQuizModal(true);
+                                        }}
+                                        className="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on border-none cursor-pointer transition-colors shadow-sm"
+                                    >
+                                        {t('⚡ Take 60s Quiz')}
+                                    </button>
                                 </div>
+                            );
+                        })()}
+                    </SettingsSectionPage>
+                )}
+
+                {/* ─── ACCOUNT & IDENTITY ─── */}
+                {at === 'account' && (
+                    <SettingsSectionPage section="account" title={t('ACCOUNT & IDENTITY')} onBack={goBack}>
+                        <div className="space-y-2.5">
+
+                            {onReRunSetup && (
+                                <button
+                                    onClick={onReRunSetup}
+                                    className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white font-bold border border-nature-200 dark:border-nature-800 shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-left flex items-center gap-3 group cursor-pointer"
+                                >
+                                    <span className="text-xl">✨</span>
+                                    <div className="flex-1 min-w-0 break-words">
+                                        <div className="text-[15px] font-bold">{t('Re-run Setup')}</div>
+                                        <div className="text-xs font-normal text-text-muted dark:text-nature-300">{t('Update your name & photo')}</div>
+                                    </div>
+                                    <span className="text-text-muted dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
+                                </button>
+                            )}
+                            {/* Copy on request (Profile S4): the photo this browser kept from another community, into this one, only on the tap. */}
+                            <CopyPhotoHere publicKey={identity.publicKey} />
+
+                            {/* The one place for the 12 words, a sign-in and every kept copy; its line is what is kept now. */}
+                            <button
+                                data-testid="settings-way-back"
+                                onClick={() => { setShowWordsNow(0); setMode('way-back'); }}
+                                aria-label={[t(WAY_BACK_SCREEN_WORDS.title), wayBackLineNow].filter(Boolean).join('. ')}
+                                className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white font-bold border border-nature-200 dark:border-nature-800 shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-left flex items-center gap-3 group cursor-pointer"
+                            >
+                                <span className="text-xl" aria-hidden="true">🔑</span>
+                                <span className="flex-1 min-w-0">
+                                    <span className="block text-[15px] font-bold break-words">{t(WAY_BACK_SCREEN_WORDS.title)}</span>
+                                    {wayBackLineNow && (
+                                        <span data-testid="settings-way-back-line" className="block text-xs font-normal text-nature-600 dark:text-nature-300 break-words">
+                                            {wayBackNow?.kind === 'nothing' && <span aria-hidden="true" className="text-bp-ink-warning">● </span>}{wayBackLineNow}
+                                        </span>
+                                    )}
+                                </span>
+                                <span aria-hidden="true" className="text-text-muted dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
+                            </button>
+                            {/* The code a chat partner checks when their app says the key behind this name changed. */}
+                            <button
+                                data-testid="settings-my-key-code"
+                                onClick={() => setMode('key-code')}
+                                className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white font-bold border border-nature-200 dark:border-nature-800 shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-left flex items-center gap-3 group cursor-pointer"
+                            >
+                                <span className="text-xl" aria-hidden="true">🔢</span>
+                                <span className="flex-1 min-w-0">
+                                    <span className="block text-[15px] font-bold break-words">{t(MY_KEY_CODE_ROW_WORDS.title)}</span>
+                                    <span className="block text-xs font-normal text-nature-600 dark:text-nature-300 break-words">{t(MY_KEY_CODE_ROW_WORDS.line)}</span>
+                                </span>
+                                <span aria-hidden="true" className="text-text-muted dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
+                            </button>
+                        </div>
+                    </SettingsSectionPage>
+                )}
+
+                {/* ─── APP SETTINGS ─── */}
+                {at === 'app' && (
+                    <SettingsSectionPage section="app" title={t('APP SETTINGS')} onBack={goBack}>
+                        <div className="space-y-2.5">
+                            {/* Appearance: the look, one list of four (components/AppearanceChoice.tsx); per device */}
+                            <div className="bg-white dark:bg-nature-900 rounded-2xl px-5 py-4 shadow-sm border border-nature-200 dark:border-nature-800">
+                                <div className="flex items-center gap-3">
+                                    <span className="text-xl">🌙</span>
+                                    <div>
+                                        <div className="text-[15px] font-bold text-nature-900 dark:text-white">{t('Appearance')}</div>
+                                        <div className="text-xs text-text-muted">{t('How BeanPool looks on this device')}</div>
+                                    </div>
+                                </div>
+                                <AppearanceChoice value={themePreference} onChange={onThemePreferenceChange} />
+                            </div>
+
+                            {/* Language: per device, like Appearance (lib/language.ts). Each language listed in itself. */}
+                            <LanguageRow />
+
+                            {/* Background pattern: the doodle wallpaper, or a plain colour. Per device. */}
+                            <div className="bg-white dark:bg-nature-900 rounded-2xl px-5 py-4 shadow-sm border border-nature-200 dark:border-nature-800">
+                                <label className="flex items-center gap-3 cursor-pointer">
+                                    <span className="text-xl">🎨</span>
+                                    <div className="flex-1 min-w-0 break-words">
+                                        <div className="text-[15px] font-bold text-nature-900 dark:text-white">{t('Background pattern')}</div>
+                                        <div className="text-xs text-text-muted">{t('Doodles behind the app, or a plain background')}</div>
+                                    </div>
+                                    <input
+                                        type="checkbox"
+                                        className="w-12 h-7 cursor-pointer accent-nature-600"
+                                        checked={patternEnabled}
+                                        onChange={(e) => {
+                                            setPatternEnabled(e.target.checked);
+                                            setPatternPreference(e.target.checked);
+                                        }}
+                                    />
+                                </label>
+                            </div>
+
+                            {/* Notification Preferences */}
+                            <button
+                                onClick={() => setMode('notifications')}
+                                className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white font-bold border border-nature-200 dark:border-nature-800 shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-left flex items-center gap-3 group cursor-pointer"
+                            >
+                                <span className="text-xl">🔔</span>
+                                <div className="flex-1 min-w-0 break-words">
+                                    <div className="text-[15px] font-bold">{t('Notification Preferences')}</div>
+                                    <div className="text-xs font-normal text-text-muted dark:text-nature-300">{t('Control push alerts by category')}</div>
+                                </div>
+                                <span className="text-text-muted dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
+                            </button>
+
+                            {/* Your area: a community that syncs listings by area */}
+                            {areaLimits && (
+                                <button
+                                    data-testid="settings-your-area"
+                                    onClick={() => { setAreaError(null); setMode('area'); }}
+                                    className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white font-bold border border-nature-200 dark:border-nature-800 shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-left flex items-center gap-3 group cursor-pointer"
+                                >
+                                    <span className="text-xl">📍</span>
+                                    <div className="flex-1 min-w-0">
+                                        <div className="text-[15px] font-bold">{t(AREA_STEP_WORDS.settingsRow)}</div>
+                                        <div className="text-xs font-normal text-text-muted dark:text-nature-300 break-words">{areaLine}</div>
+                                    </div>
+                                    <span className="text-text-muted dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
+                                </button>
+                            )}
+
+                            {/* Modern Map Pins */}
+                            <div className="bg-white dark:bg-nature-900 rounded-2xl px-5 py-4 shadow-sm border border-nature-200 dark:border-nature-800 flex justify-between items-center gap-3">
+                                <div className="flex items-center gap-3 min-w-0">
+                                    <span className="text-xl">🗺️</span>
+                                    <div className="min-w-0">
+                                        <div className="text-[15px] font-bold text-nature-900 dark:text-white">{t('Modern Map Pins')}</div>
+                                        <div className="text-xs text-text-muted">{t('Toggle custom pin markers')}</div>
+                                    </div>
+                                </div>
+                                <ToggleSwitch
+                                    checked={useModernMarkers}
+                                    onChange={handleToggleModernMarkers}
+                                    label={t('Modern Map Pins')}
+                                    activeBgClass="bg-bp-commit-fill border-bp-commit-fill"
+                                />
+                            </div>
+
+                            {/* Holiday Mode */}
+                            <div ref={holidayRow} className="bg-white dark:bg-nature-900 rounded-2xl px-5 py-4 shadow-sm border border-nature-200 dark:border-nature-800 flex justify-between items-center gap-3">
+                                <div className="flex items-center gap-3 min-w-0">
+                                    <span className="text-xl">🌴</span>
+                                    <div className="min-w-0">
+                                        <div className="text-[15px] font-bold text-nature-900 dark:text-white">{t('Holiday Mode')}</div>
+                                        <div className="text-xs text-text-muted">
+                                            {holidayMode ? t('Away — offers hidden') : t('Hide offers & pause requests')}
+                                        </div>
+                                    </div>
+                                </div>
+                                <ToggleSwitch
+                                    checked={holidayMode}
+                                    onChange={handleToggleHoliday}
+                                    disabled={holidayLoading}
+                                    label={t('Holiday Mode')}
+                                    activeBgClass="bg-bp-gold-fill border-bp-gold-fill"
+                                />
                             </div>
                         </div>
+                    </SettingsSectionPage>
+                )}
 
-                        {/* ─── Shared outside (front doors S6): the links this member shared outside the community, and Stop
-                             sharing. Only where the community lets members share outside. ─── */}
-                        <SharedOutsideSection />
 
-                        {/* ─── "Beans accepted here": the A4 window sign and the A6 stall card for this community, printed or saved as a PDF
-                             (components/BeansSignButtons.tsx). Anyone may print one; the keepers of an enterprise have the same in their Manage tab. ─── */}
+                {/* ─── "Beans accepted here": the A4 window sign and the A6 stall card for this community, printed or saved as a PDF
+                     (components/BeansSignButtons.tsx). Anyone may print one; the keepers of an enterprise have the same in their Manage tab. ─── */}
+                {at === 'signs' && (
+                    <SettingsSectionPage section="signs" onBack={goBack}>
                         <div className="bg-white dark:bg-nature-900 rounded-2xl px-5 py-4 shadow-sm border border-nature-200 dark:border-nature-800">
                             <BeansSignButtons />
                         </div>
+                    </SettingsSectionPage>
+                )}
 
-                        {/* ─── BEANPOOL: the members' guide, Suggest a change (only while FEEDBACK_LIVE; goes to beanpool.org,
-                             not this community's node), the website. The same rows as the member app's Settings. ─── */}
+                {/* ─── BEANPOOL: the members' guide, Suggest a change (only while FEEDBACK_LIVE; goes to beanpool.org,
+                     not this community's node), the website. The same rows as the member app's Settings. ─── */}
+                {at === 'beanpool' && (
+                    <SettingsSectionPage section="beanpool" title={t('BEANPOOL')} onBack={goBack}>
                         <BeanPoolSettingsGroup
                             onHelp={() => {
                                 setGuidePage(null);
@@ -1197,179 +1240,199 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                             globalCommunity={globalCommunity}
                             phoneLater={phoneLater}
                             onOpenShape={() => setShapeModalOpen(true)}
-                            onRemoveHere={() => {
-                                setDeletionMode('sign_out');
-                                setTimeout(() => document.querySelector('[data-testid="sign-out-sheet"]')?.scrollIntoView?.({ block: 'center' }), 0);
-                            }}
+                            onRemoveHere={() => { openSection('leaving'); setDeletionMode('sign_out'); }}
                         />
+                    </SettingsSectionPage>
+                )}
 
-                        {/* ─── LEGAL & PRIVACY ─── */}
-                        <div>
-                            <div className="text-xs font-bold uppercase tracking-wider text-nature-400 dark:text-nature-400 mb-2 px-1">
-                                {t('LEGAL & PRIVACY')}
-                            </div>
-                            <div className="bg-white dark:bg-nature-900 rounded-2xl shadow-sm border border-nature-200 dark:border-nature-800 overflow-hidden divide-y divide-nature-100 dark:divide-nature-800">
+                {/* ─── LEGAL & PRIVACY ─── */}
+                {at === 'legal' && (
+                    <SettingsSectionPage section="legal" title={t('LEGAL & PRIVACY')} onBack={goBack}>
+                        <div className="bg-white dark:bg-nature-900 rounded-2xl shadow-sm border border-nature-200 dark:border-nature-800 overflow-hidden divide-y divide-nature-100 dark:divide-nature-800">
+                            <button
+                                type="button"
+                                onClick={() => setMode('blocked-users')}
+                                className="w-full p-4 text-nature-900 dark:text-white font-bold text-[15px] flex items-center justify-between hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors bg-transparent border-none cursor-pointer text-left"
+                            >
+                                <span className="flex items-center gap-3">🚫 <>{t('Manage Blocked Members')}</></span>
+                                <span className="text-text-muted dark:text-nature-300">›</span>
+                            </button>
+                            {showAsConnection !== null && (
+                                <div className="p-4 flex items-center justify-between gap-3" data-testid="show-as-connection">
+                                    <span className="min-w-0">
+                                        <span className="block text-text-primary font-bold text-[15px]">🤝 <>{t('Show me as a connection in common')}</></span>
+                                        <span className="block text-text-muted text-[12px] mt-0.5">{t("When you and two people are friends both ways, each can see your name on the other's profile")}</span>
+                                        {showAsConnectionError && <span role="alert" className="block text-text-primary text-[12px] mt-1 font-semibold">{showAsConnectionError}</span>}
+                                    </span>
+                                    <ToggleSwitch
+                                        checked={showAsConnection}
+                                        onChange={handleToggleShowAsConnection}
+                                        label={t('Show me as a connection in common')}
+                                        activeBgClass="bg-bp-sage-fill border-bp-sage-fill"
+                                        inactiveBgClass="bg-bg-hover border-border-primary"
+                                    />
+                                </div>
+                            )}
+                            {/* What shows beside the member's name on the worldwide forum (slice F10): only where the forum is public. */}
+                            {forumPublicOn(communityInfo?.features) && <ForumLabelRow myName={identity.callsign} />}
+                            {inviterShown !== null && (
+                                <div className="p-4 flex items-center justify-between gap-3" data-testid="show-inviter">
+                                    <span className="min-w-0">
+                                        <span className="block text-text-primary font-bold text-[15px]">🌱 <>{showInviterSwitchWords().label}</></span>
+                                        <span className="block text-text-muted text-[12px] mt-0.5">{showInviterSwitchWords().hint}</span>
+                                        {inviterShownError && <span role="alert" className="block text-text-primary text-[12px] mt-1 font-semibold">{inviterShownError}</span>}
+                                    </span>
+                                    <ToggleSwitch
+                                        checked={inviterShown}
+                                        onChange={handleToggleInviterShown}
+                                        label={showInviterSwitchWords().label}
+                                        activeBgClass="bg-bp-sage-fill border-bp-sage-fill"
+                                        inactiveBgClass="bg-bg-hover border-border-primary"
+                                    />
+                                </div>
+                            )}
+                            <a href="https://beanpool.org/privacy.html" target="_blank" rel="noopener noreferrer" className="p-4 text-nature-900 dark:text-white font-bold text-[15px] flex items-center justify-between hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors no-underline">
+                                <span className="flex items-center gap-3">🛡️ <>{t('Privacy Policy')}</></span>
+                                <span className="text-text-muted dark:text-nature-300">›</span>
+                            </a>
+                            <a href="https://beanpool.org/terms.html" target="_blank" rel="noopener noreferrer" className="p-4 text-nature-900 dark:text-white font-bold text-[15px] flex items-center justify-between hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors no-underline">
+                                <span className="flex items-center gap-3">⚖️ <>{t('Terms of Service & EULA')}</></span>
+                                <span className="text-text-muted dark:text-nature-300">›</span>
+                            </a>
+                            <a href="https://beanpool.org/safety.html" target="_blank" rel="noopener noreferrer" className="p-4 text-nature-900 dark:text-white font-bold text-[15px] flex items-center justify-between hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors no-underline">
+                                <span className="flex items-center gap-3">🚸 <>{t('Child Safety Standards')}</></span>
+                                <span className="text-text-muted dark:text-nature-300">›</span>
+                            </a>
+                        </div>
+                    </SettingsSectionPage>
+                )}
+
+                {/* ─── SYSTEM ─── */}
+                {at === 'system' && (
+                    <SettingsSectionPage section="system" title={t('SYSTEM')} onBack={goBack}>
+                        <div className="space-y-2.5">
+                            <button
+                                onClick={() => { setMode('diagnostics'); loadDiagnostics(); }}
+                                className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white font-bold border border-nature-200 dark:border-nature-800 shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-left flex items-center gap-3 group cursor-pointer"
+                            >
+                                <span className="text-xl">📊</span>
+                                <div className="flex-1 min-w-0 break-words">
+                                    <div className="text-[15px] font-bold">{t('Database Health & Stats')}</div>
+                                    <div className="text-xs font-normal text-text-muted dark:text-nature-300">{t('Local storage metrics & integrity checks')}</div>
+                                </div>
+                                <span className="text-text-muted dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
+                            </button>
+
+                            <button
+                                onClick={() => setMode('advanced')}
+                                className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white font-bold border border-nature-200 dark:border-nature-800 shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-left flex items-center gap-3 group cursor-pointer"
+                            >
+                                <span className="text-xl">⚙️</span>
+                                <div className="flex-1 min-w-0 break-words">
+                                    <div className="text-[15px] font-bold">{t('Advanced / Subsystem')}</div>
+                                    <div className="text-xs font-normal text-text-muted dark:text-nature-300">{t('Node management & cache controls')}</div>
+                                </div>
+                                <span className="text-text-muted dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
+                            </button>
+                        </div>
+                        {/* Which key and which versions this is, for whoever is helping: they stood over every page of Settings. */}
+                        <div data-testid="settings-key-and-versions" className="mt-4 bg-white dark:bg-nature-900 rounded-2xl p-4 shadow-sm border border-nature-200 dark:border-nature-800">
+                            <div className="text-xs font-semibold uppercase tracking-wider text-text-muted mb-1">{t('Public Key')}</div>
+                            <div className="text-sm font-mono text-terra-600 dark:text-terra-400 bg-terra-50 dark:bg-terra-900/30 px-3 py-2 rounded-lg border border-terra-100 dark:border-terra-800/50 transition-colors break-all mb-3 flex items-center justify-between">
+                                <span>{fingerprint}</span>
                                 <button
-                                    type="button"
-                                    onClick={() => setMode('blocked-users')}
-                                    className="w-full p-4 text-nature-900 dark:text-white font-bold text-[15px] flex items-center justify-between hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors bg-transparent border-none cursor-pointer text-left"
+                                    onClick={() => {
+                                        anotherCopyMade();
+                                        navigator.clipboard.writeText(identity.publicKey);
+                                        alert(t('Public Key copied to clipboard'));
+                                    }}
+                                    className="text-xs border-none bg-transparent cursor-pointer"
+                                    title={t('Copy Public Key')}
                                 >
-                                    <span className="flex items-center gap-3">🚫 <>{t('Manage Blocked Members')}</></span>
-                                    <span className="text-nature-400 dark:text-nature-300">›</span>
+                                    📋
                                 </button>
-                                {showAsConnection !== null && (
-                                    <div className="p-4 flex items-center justify-between gap-3" data-testid="show-as-connection">
-                                        <span className="min-w-0">
-                                            <span className="block text-text-primary font-bold text-[15px]">🤝 <>{t('Show me as a connection in common')}</></span>
-                                            <span className="block text-text-muted text-[12px] mt-0.5">{t("When you and two people are friends both ways, each can see your name on the other's profile")}</span>
-                                            {showAsConnectionError && <span role="alert" className="block text-text-primary text-[12px] mt-1 font-semibold">{showAsConnectionError}</span>}
-                                        </span>
-                                        <ToggleSwitch
-                                            checked={showAsConnection}
-                                            onChange={handleToggleShowAsConnection}
-                                            label={t('Show me as a connection in common')}
-                                            activeBgClass="bg-bp-sage-fill border-bp-sage-fill"
-                                            inactiveBgClass="bg-bg-hover border-border-primary"
-                                        />
-                                    </div>
-                                )}
-                                {/* What shows beside the member's name on the worldwide forum (slice F10): only where the forum is public. */}
-                                {forumPublicOn(communityInfo?.features) && <ForumLabelRow myName={identity.callsign} />}
-                                {inviterShown !== null && (
-                                    <div className="p-4 flex items-center justify-between gap-3" data-testid="show-inviter">
-                                        <span className="min-w-0">
-                                            <span className="block text-text-primary font-bold text-[15px]">🌱 <>{showInviterSwitchWords().label}</></span>
-                                            <span className="block text-text-muted text-[12px] mt-0.5">{showInviterSwitchWords().hint}</span>
-                                            {inviterShownError && <span role="alert" className="block text-text-primary text-[12px] mt-1 font-semibold">{inviterShownError}</span>}
-                                        </span>
-                                        <ToggleSwitch
-                                            checked={inviterShown}
-                                            onChange={handleToggleInviterShown}
-                                            label={showInviterSwitchWords().label}
-                                            activeBgClass="bg-bp-sage-fill border-bp-sage-fill"
-                                            inactiveBgClass="bg-bg-hover border-border-primary"
-                                        />
-                                    </div>
-                                )}
-                                <a href="https://beanpool.org/privacy.html" target="_blank" rel="noopener noreferrer" className="p-4 text-nature-900 dark:text-white font-bold text-[15px] flex items-center justify-between hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors no-underline">
-                                    <span className="flex items-center gap-3">🛡️ <>{t('Privacy Policy')}</></span>
-                                    <span className="text-nature-400 dark:text-nature-300">›</span>
-                                </a>
-                                <a href="https://beanpool.org/terms.html" target="_blank" rel="noopener noreferrer" className="p-4 text-nature-900 dark:text-white font-bold text-[15px] flex items-center justify-between hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors no-underline">
-                                    <span className="flex items-center gap-3">⚖️ <>{t('Terms of Service & EULA')}</></span>
-                                    <span className="text-nature-400 dark:text-nature-300">›</span>
-                                </a>
-                                <a href="https://beanpool.org/safety.html" target="_blank" rel="noopener noreferrer" className="p-4 text-nature-900 dark:text-white font-bold text-[15px] flex items-center justify-between hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors no-underline">
-                                    <span className="flex items-center gap-3">🚸 <>{t('Child Safety Standards')}</></span>
-                                    <span className="text-nature-400 dark:text-nature-300">›</span>
-                                </a>
+                            </div>
+
+                            {/* Two versions, named: the node you are talking to, and the app in this
+                                browser. Collapsing them into one number hides a stale cached bundle. */}
+                            <div className="flex flex-wrap justify-between items-center gap-x-2 gap-y-1 text-xs text-text-muted pt-2 border-t border-nature-100 dark:border-nature-800">
+                                <span className="min-w-0 break-words"><Sentence text={t('Node: {address}')} parts={{ address: <code className="font-mono text-nature-700 dark:text-nature-300 break-all">{window.location.host}</code> }} />{nodeVersion && <span className="font-mono ml-1">{t('v{version}', { version: nodeVersion })}</span>}</span>
+                                <span className="whitespace-nowrap" aria-label={t('App version {version}', { version: __APP_VERSION__ })}>{t('App v{version}', { version: __APP_VERSION__ })}</span>
                             </div>
                         </div>
+                    </SettingsSectionPage>
+                )}
 
-                        {/* ─── SYSTEM ─── */}
-                        <div>
-                            <div className="text-xs font-bold uppercase tracking-wider text-nature-400 dark:text-nature-400 mb-2 px-1">
-                                {t('SYSTEM')}
-                            </div>
+                {/* ─── LEAVING: sign out of this browser, or delete the account here (#99) ─── */}
+                {at === 'leaving' && (
+                    <SettingsSectionPage section="leaving" title={t(SIGN_OUT_WORDS.leaving)} onBack={goBack}>
+                        {deletionMode === 'none' && (
                             <div className="space-y-2.5">
                                 <button
-                                    onClick={() => { setMode('diagnostics'); loadDiagnostics(); }}
-                                    className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white font-bold border border-nature-200 dark:border-nature-800 shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-left flex items-center gap-3 group cursor-pointer"
+                                    onClick={() => setDeletionMode('sign_out')}
+                                    className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white font-bold border border-nature-200 dark:border-nature-800 shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-left flex items-center gap-3 cursor-pointer"
                                 >
-                                    <span className="text-xl">📊</span>
-                                    <div className="flex-1">
-                                        <div className="text-[15px] font-bold">{t('Database Health & Stats')}</div>
-                                        <div className="text-xs font-normal text-nature-500 dark:text-nature-300">{t('Local storage metrics & integrity checks')}</div>
-                                    </div>
-                                    <span className="text-nature-400 dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
+                                    <span className="text-xl" aria-hidden="true">🚪</span>
+                                    <span className="flex-1 min-w-0">
+                                        <span className="block text-[15px] font-bold break-words">{t(SIGN_OUT_WORDS.row.browser)}</span>
+                                        <span className="block text-xs font-normal text-nature-600 dark:text-nature-300 break-words">{t(SIGN_OUT_WORDS.rowLine)}</span>
+                                    </span>
+                                    <span aria-hidden="true">→</span>
                                 </button>
-
                                 <button
-                                    onClick={() => setMode('advanced')}
-                                    className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white font-bold border border-nature-200 dark:border-nature-800 shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-left flex items-center gap-3 group cursor-pointer"
+                                    onClick={() => setDeletionMode('delete')}
+                                    className="w-full p-4 rounded-2xl bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 font-bold border border-red-200 dark:border-red-800 shadow-sm hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors text-left flex items-center gap-3 cursor-pointer"
                                 >
-                                    <span className="text-xl">⚙️</span>
-                                    <div className="flex-1">
-                                        <div className="text-[15px] font-bold">{t('Advanced / Subsystem')}</div>
-                                        <div className="text-xs font-normal text-nature-500 dark:text-nature-300">{t('Node management & cache controls')}</div>
-                                    </div>
-                                    <span className="text-nature-400 dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
+                                    <span className="text-xl" aria-hidden="true">🗑️</span>
+                                    <span className="flex-1 min-w-0">
+                                        <span className="block text-[15px] font-bold break-words">{t(SIGN_OUT_WORDS.deleteRow)}</span>
+                                        <span className="block text-xs font-normal break-words">{deleteRowLine(contactsHost())}</span>
+                                    </span>
+                                    <span aria-hidden="true">→</span>
                                 </button>
                             </div>
-                        </div>
+                        )}
 
-                        {/* ─── LEAVING: sign out of this browser, or delete the account here (#99) ─── */}
-                        <div>
-                            <div className="text-xs font-bold tracking-wider text-nature-400 dark:text-nature-400 mb-2 px-1">
-                                {t(SIGN_OUT_WORDS.leaving)}
+                        {deletionMode === 'sign_out' && (
+                            <SignOutSheet
+                                identity={identity}
+                                busy={isSigningOut}
+                                keepsNoCopies={communityInfo?.recoveryCopies === 'none'}
+                                ask={checkWayBack}
+                                onShowWords={showWords}
+                                onStillHave={sayKept}
+                                onSignOut={signOutOfThisBrowser}
+                                onClose={() => setDeletionMode('none')}
+                            />
+                        )}
+
+                        {deletionMode === 'signed_out' && (
+                            <div role="status" className="rounded-2xl p-4 text-center text-sm bg-white dark:bg-nature-900 text-nature-900 dark:text-white border border-nature-200 dark:border-nature-800">
+                                <p className="font-bold m-0">{t(SIGN_OUT_WORDS.doneTitle)}</p>
+                                <p className="m-0 mt-1">{t(SIGN_OUT_WORDS.done)}</p>
                             </div>
+                        )}
 
-                            {deletionMode === 'none' && (
-                                <div className="space-y-2.5">
-                                    <button
-                                        onClick={() => setDeletionMode('sign_out')}
-                                        className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white font-bold border border-nature-200 dark:border-nature-800 shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-left flex items-center gap-3 cursor-pointer"
-                                    >
-                                        <span className="text-xl" aria-hidden="true">🚪</span>
-                                        <span className="flex-1 min-w-0">
-                                            <span className="block text-[15px] font-bold break-words">{t(SIGN_OUT_WORDS.row.browser)}</span>
-                                            <span className="block text-xs font-normal text-nature-600 dark:text-nature-300 break-words">{t(SIGN_OUT_WORDS.rowLine)}</span>
-                                        </span>
-                                        <span aria-hidden="true">→</span>
-                                    </button>
-                                    <button
-                                        onClick={() => setDeletionMode('delete')}
-                                        className="w-full p-4 rounded-2xl bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 font-bold border border-red-200 dark:border-red-800 shadow-sm hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors text-left flex items-center gap-3 cursor-pointer"
-                                    >
-                                        <span className="text-xl" aria-hidden="true">🗑️</span>
-                                        <span className="flex-1 min-w-0">
-                                            <span className="block text-[15px] font-bold break-words">{t(SIGN_OUT_WORDS.deleteRow)}</span>
-                                            <span className="block text-xs font-normal break-words">{deleteRowLine(contactsHost())}</span>
-                                        </span>
-                                        <span aria-hidden="true">→</span>
-                                    </button>
-                                </div>
-                            )}
+                        {deletionMode === 'another_account' && (
+                            <p role="status" className="m-0 rounded-2xl p-4 text-center text-sm font-bold bg-white dark:bg-nature-900 text-nature-900 dark:text-white border border-nature-200 dark:border-nature-800">
+                                {t(DELETE_ACCOUNT_WORDS.otherAccountKept)}
+                            </p>
+                        )}
 
-                            {deletionMode === 'sign_out' && (
-                                <SignOutSheet
-                                    identity={identity}
-                                    busy={isSigningOut}
-                                    keepsNoCopies={communityInfo?.recoveryCopies === 'none'}
-                                    ask={checkWayBack}
-                                    onShowWords={showWords}
-                                    onStillHave={sayKept}
-                                    onSignOut={signOutOfThisBrowser}
-                                    onClose={() => setDeletionMode('none')}
-                                />
-                            )}
-
-                            {deletionMode === 'signed_out' && (
-                                <div role="status" className="rounded-2xl p-4 text-center text-sm bg-white dark:bg-nature-900 text-nature-900 dark:text-white border border-nature-200 dark:border-nature-800">
-                                    <p className="font-bold m-0">{t(SIGN_OUT_WORDS.doneTitle)}</p>
-                                    <p className="m-0 mt-1">{t(SIGN_OUT_WORDS.done)}</p>
-                                </div>
-                            )}
-
-                            {deletionMode === 'delete' && (
-                                <DeleteAccountPanel
-                                    identity={identity}
-                                    community={contactsHost()}
-                                    names={[profile?.callsign, identity.callsign]}
-                                    beans={beansOn(communityInfo)}
-                                    wordsHere={hasWords}
-                                    onShowWords={showWords}
-                                    onSignOut={() => setDeletionMode('sign_out')}
-                                    onHoliday={() => {
-                                        setDeletionMode('none');
-                                        holidayRow.current?.scrollIntoView?.({ block: 'center' });
-                                        holidayRow.current?.querySelector('button')?.focus({ preventScroll: true });
-                                    }}
-                                    onClose={() => setDeletionMode('none')}
-                                />
-                            )}
-                        </div>
-                    </div>
+                        {deletionMode === 'delete' && (
+                            <DeleteAccountPanel
+                                identity={identity}
+                                community={contactsHost()}
+                                names={[profile?.callsign, identity.callsign]}
+                                beans={beansOn(communityInfo)}
+                                wordsHere={hasWords}
+                                onShowWords={showWords}
+                                onSignOut={() => setDeletionMode('sign_out')}
+                                onHoliday={() => { setDeletionMode('none'); setToHoliday(true); setSection('app'); }}
+                                onClose={() => setDeletionMode('none')}
+                            />
+                        )}
+                    </SettingsSectionPage>
                 )}
 
                 {ownHeading && (
@@ -1421,17 +1484,17 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                 {/* ─── MODE: DATABASE DIAGNOSTICS & HEALTH ─── */}
                 {mode === 'diagnostics' && (
                     <div className="bg-white dark:bg-nature-900 rounded-2xl p-6 shadow-soft border border-nature-200 dark:border-nature-800">
-                        <h3 className="text-lg font-bold text-nature-950 dark:text-white mb-2">{t('📊 Database Diagnostics & Health')}</h3>
-                        <p className="text-xs text-nature-500 dark:text-nature-400 mb-5 leading-relaxed">
+                        <h3 className="text-lg font-bold text-nature-950 dark:text-white [overflow-wrap:anywhere] mb-2">{t('📊 Database Diagnostics & Health')}</h3>
+                        <p className="text-xs text-text-muted mb-5 leading-relaxed">
                             {t('Transparency metrics for your local off-grid database cache. Structural check verifies zero data corruption.')}
                         </p>
 
                         {diagLoading ? (
-                            <div className="py-10 text-center text-sm text-nature-500 dark:text-nature-400 animate-pulse">{t('Running Structural Integrity Check...')}</div>
+                            <div className="py-10 text-center text-sm text-text-muted animate-pulse">{t('Running Structural Integrity Check...')}</div>
                         ) : (
                             <>
                                 {/* Status Banner */}
-                                <div className="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 p-4 rounded-xl flex items-center justify-between mb-5">
+                                <div className="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 p-4 rounded-xl flex flex-wrap items-center justify-between gap-2 mb-5">
                                     <span className="text-xs font-bold text-nature-700 dark:text-nature-300">{t('Database Status:')}</span>
                                     <span className="text-xs font-extrabold text-emerald-700 dark:text-emerald-300 px-3 py-1 bg-emerald-100 dark:bg-emerald-900/40 rounded-full border border-emerald-300 dark:border-emerald-700">
                                         {t('🟢 Healthy & Synced')}
@@ -1439,43 +1502,43 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 </div>
 
                                 {/* Cache Metrics Grid */}
-                                <div className="grid grid-cols-2 gap-3 mb-5">
+                                <div className="grid grid-cols-2 gap-3 mb-5 [overflow-wrap:anywhere]">
                                     {typeof dbStats?.members === 'number' && (
                                         <div className="p-3.5 rounded-xl border border-nature-200 dark:border-nature-800 bg-oat-50/50 dark:bg-nature-950/50" data-testid="diagnostics-members">
                                             <div className="text-xl mb-1">👥</div>
                                             <div className="text-lg font-black text-nature-900 dark:text-white">{dbStats.members}</div>
-                                            <div className="text-[11px] text-nature-500 dark:text-nature-400 font-semibold">{t('Community Members')}</div>
+                                            <div className="text-[11px] text-text-muted font-semibold">{t('Community Members')}</div>
                                         </div>
                                     )}
                                     {typeof dbStats?.posts === 'number' && (
                                         <div className="p-3.5 rounded-xl border border-nature-200 dark:border-nature-800 bg-oat-50/50 dark:bg-nature-950/50" data-testid="diagnostics-posts">
                                             <div className="text-xl mb-1">🛒</div>
                                             <div className="text-lg font-black text-nature-900 dark:text-white">{dbStats.posts}</div>
-                                            <div className="text-[11px] text-nature-500 dark:text-nature-400 font-semibold">{t('Active Posts')}</div>
+                                            <div className="text-[11px] text-text-muted font-semibold">{t('Active Posts')}</div>
                                         </div>
                                     )}
                                     {typeof dbStats?.transactions === 'number' && (
                                         <div className="p-3.5 rounded-xl border border-nature-200 dark:border-nature-800 bg-oat-50/50 dark:bg-nature-950/50" data-testid="diagnostics-transactions">
                                             <div className="text-xl mb-1">💸</div>
                                             <div className="text-lg font-black text-nature-900 dark:text-white">{dbStats.transactions}</div>
-                                            <div className="text-[11px] text-nature-500 dark:text-nature-400 font-semibold">{t('Ledger Deals')}</div>
+                                            <div className="text-[11px] text-text-muted font-semibold">{t('Ledger Deals')}</div>
                                         </div>
                                     )}
                                     <div className="p-3.5 rounded-xl border border-nature-200 dark:border-nature-800 bg-oat-50/50 dark:bg-nature-950/50">
                                         <div className="text-xl mb-1">💬</div>
                                         <div className="text-lg font-black text-nature-900 dark:text-white">{dbStats?.messages ?? 0}</div>
-                                        <div className="text-[11px] text-nature-500 dark:text-nature-400 font-semibold">{t('Messages')}</div>
+                                        <div className="text-[11px] text-text-muted font-semibold">{t('Messages')}</div>
                                     </div>
                                 </div>
 
                                 {/* Storage info */}
                                 <div className="p-4 rounded-xl border border-nature-200 dark:border-nature-800 bg-oat-50/50 dark:bg-nature-950/50 mb-5 text-xs space-y-1.5">
                                     <div className="flex flex-wrap justify-between gap-x-2">
-                                        <span className="text-nature-500 dark:text-nature-400">{t('Storage Usage:')}</span>
+                                        <span className="text-text-muted">{t('Storage Usage:')}</span>
                                         <span className="font-bold text-nature-900 dark:text-white">{storageEstimate}</span>
                                     </div>
                                     <div className="flex flex-wrap justify-between gap-x-2">
-                                        <span className="text-nature-500 dark:text-nature-400">{t('Active Node:')}</span>
+                                        <span className="text-text-muted">{t('Active Node:')}</span>
                                         <span className="min-w-0 font-mono text-nature-900 dark:text-white break-all">{window.location.origin}</span>
                                     </div>
                                 </div>
@@ -1509,7 +1572,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                 {mode === 'area' && (
                     areaLimits ? (
                         <div className="bg-white dark:bg-nature-900 rounded-2xl p-6 shadow-soft border border-nature-200 dark:border-nature-800" data-testid="settings-area">
-                            <h3 className="text-lg font-bold text-nature-950 dark:text-white mb-1">📍 <>{t(AREA_STEP_WORDS.settingsRow)}</></h3>
+                            <h3 className="text-lg font-bold text-nature-950 dark:text-white [overflow-wrap:anywhere] mb-1">📍 <>{t(AREA_STEP_WORDS.settingsRow)}</></h3>
                             <p className="text-[15px] font-semibold text-nature-900 dark:text-white mb-3 break-words" data-testid="settings-area-current">{areaLine}</p>
                             {myArea && (
                                 <button
@@ -1548,13 +1611,13 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                 {/* ─── MODE: NOTIFICATION PREFERENCES ─── */}
                 {mode === 'notifications' && (
                     <div className="bg-white dark:bg-nature-900 rounded-2xl p-6 shadow-soft border border-nature-200 dark:border-nature-800">
-                        <h3 className="text-lg font-bold text-nature-950 dark:text-white mb-2">{t('🔔 Notification Preferences')}</h3>
+                        <h3 className="text-lg font-bold text-nature-950 dark:text-white [overflow-wrap:anywhere] mb-2">{t('🔔 Notification Preferences')}</h3>
                         {/* The phone's words (apps/native app/(tabs)/settings.tsx): the switches now reach this browser too (web push W2). */}
                         <p className="m-0 mb-1 text-xs text-nature-600 dark:text-nature-300 leading-relaxed">{t('Control which push notifications wake up your device. Changes are saved automatically.')}</p>
                         <p className="m-0 mb-5 text-xs text-nature-600 dark:text-nature-300 leading-relaxed">{t('Alerts reach your phone from every community you keep. You can turn them off for a community on the BeanPool sheet.')}</p>
 
                         {notifRead === 'loading' ? (
-                            <div className="py-8 text-center text-sm text-nature-400 animate-pulse">{t('Loading preferences...')}</div>
+                            <div className="py-8 text-center text-sm text-text-muted animate-pulse">{t('Loading preferences...')}</div>
                         ) : notifRead === 'failed' ? (
                             <div className="mb-6">
                                 <p role="alert" data-testid="notif-read-failed" className="m-0 mb-4 text-sm font-semibold text-bp-ink-danger break-words">
@@ -1579,7 +1642,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 <div className="flex justify-between items-center gap-3 p-4 rounded-xl border border-nature-200 dark:border-nature-800">
                                     <div className="min-w-0">
                                         <div className="text-sm font-bold text-nature-900 dark:text-white">{t('Direct Messages')}</div>
-                                        <div className="text-xs text-nature-500 dark:text-nature-400">{t('Get notified when someone messages you')}</div>
+                                        <div className="text-xs text-text-muted">{t('Get notified when someone messages you')}</div>
                                     </div>
                                     <ToggleSwitch
                                         checked={notifChat}
@@ -1592,7 +1655,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                     <div className="flex justify-between items-center gap-3 p-4 rounded-xl border border-nature-200 dark:border-nature-800" data-testid="settings-notify-forum">
                                         <div className="min-w-0">
                                             <div className="text-sm font-bold text-nature-900 dark:text-white">{t(FORUM_PUSH_WORDS.switchName)}</div>
-                                            <div className="text-xs text-nature-500 dark:text-nature-400">{t(FORUM_PUSH_WORDS.switchLine)}</div>
+                                            <div className="text-xs text-text-muted">{t(FORUM_PUSH_WORDS.switchLine)}</div>
                                         </div>
                                         <ToggleSwitch
                                             checked={notifForum}
@@ -1605,7 +1668,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 <div className="flex justify-between items-center gap-3 p-4 rounded-xl border border-nature-200 dark:border-nature-800">
                                     <div className="min-w-0">
                                         <div className="text-sm font-bold text-nature-900 dark:text-white">{t('Marketplace Activity')}</div>
-                                        <div className="text-xs text-nature-500 dark:text-nature-400">{t('Requests, approvals & rejections')}</div>
+                                        <div className="text-xs text-text-muted">{t('Requests, approvals & rejections')}</div>
                                     </div>
                                     <ToggleSwitch
                                         checked={notifMarketplace}
@@ -1618,7 +1681,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                     <div className="flex justify-between items-center gap-3 p-4 rounded-xl border border-nature-200 dark:border-nature-800" data-testid="settings-notify-asked">
                                         <div className="min-w-0">
                                             <div className="text-sm font-bold text-nature-900 dark:text-white">{t(ASKED_PUSH_WORDS.switchName)}</div>
-                                            <div className="text-xs text-nature-500 dark:text-nature-400">{t(ASKED_PUSH_WORDS.switchLine)}</div>
+                                            <div className="text-xs text-text-muted">{t(ASKED_PUSH_WORDS.switchLine)}</div>
                                         </div>
                                         <ToggleSwitch
                                             checked={notifAsked}
@@ -1632,7 +1695,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                     <div className="flex justify-between items-center gap-3 p-4 rounded-xl border border-nature-200 dark:border-nature-800" data-testid="settings-notify-new-events">
                                         <div className="min-w-0">
                                             <div className="text-sm font-bold text-nature-900 dark:text-white">{t(NEW_EVENT_PUSH_WORDS.switchName)}</div>
-                                            <div className="text-xs text-nature-500 dark:text-nature-400">{t(NEW_EVENT_PUSH_WORDS.switchLine)}</div>
+                                            <div className="text-xs text-text-muted">{t(NEW_EVENT_PUSH_WORDS.switchLine)}</div>
                                         </div>
                                         <ToggleSwitch
                                             checked={notifNewEvents}
@@ -1645,7 +1708,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 <div className="flex justify-between items-center gap-3 p-4 rounded-xl border border-nature-200 dark:border-nature-800">
                                     <div className="min-w-0">
                                         <div className="text-sm font-bold text-nature-900 dark:text-white">{t('Held in Trust & System')}</div>
-                                        <div className="text-xs text-nature-500 dark:text-nature-400">{t(DEAL_WORDS.settingsAlerts)}</div>
+                                        <div className="text-xs text-text-muted">{t(DEAL_WORDS.settingsAlerts)}</div>
                                     </div>
                                     <ToggleSwitch
                                         checked={notifEscrow}
@@ -1659,7 +1722,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                     <div className="flex justify-between items-center gap-3 p-4 rounded-xl border border-nature-200 dark:border-nature-800">
                                         <div className="min-w-0">
                                             <div className="text-sm font-bold text-nature-900 dark:text-white">{t('Requests to join')}</div>
-                                            <div className="text-xs text-nature-500 dark:text-nature-400">{t('When someone asks to join your community')}</div>
+                                            <div className="text-xs text-text-muted">{t('When someone asks to join your community')}</div>
                                         </div>
                                         <ToggleSwitch
                                             checked={notifKnocks}
@@ -1676,7 +1739,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 <div className="p-4 rounded-xl border border-nature-200 dark:border-nature-800">
                                     <fieldset className="m-0 p-0 border-0 flex flex-col gap-1">
                                         <legend className="text-sm font-bold text-nature-900 dark:text-white p-0">{t('Event reminders')}</legend>
-                                        <p className="m-0 mb-3 text-xs text-nature-500 dark:text-nature-400">
+                                        <p className="m-0 mb-3 text-xs text-text-muted">
                                             {t('How long before an event you are going to, or interested in, starts. You can change it on any one event.')}
                                         </p>
                                         {REMINDER_OFFSETS.map(minutes => (
@@ -1700,7 +1763,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                             {t('Off', undefined, 'event reminders')}
                                         </label>
                                     </fieldset>
-                                    <p className="m-0 mt-2 text-xs text-nature-500 dark:text-nature-400">
+                                    <p className="m-0 mt-2 text-xs text-text-muted">
                                         {t('Reminders arrive with your Marketplace alerts, so they stop if you switch those off.')}
                                     </p>
                                 </div>
@@ -1724,8 +1787,8 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                 {/* ─── MODE: BLOCKED MEMBERS ─── */}
                 {mode === 'blocked-users' && (
                     <div className="bg-white dark:bg-nature-900 rounded-2xl p-6 shadow-soft border border-nature-200 dark:border-nature-800">
-                        <h3 className="text-lg font-bold text-nature-950 dark:text-white mb-2">{t('🚫 Blocked Members')}</h3>
-                        <p className="text-xs text-nature-500 dark:text-nature-400 mb-5 leading-relaxed">
+                        <h3 className="text-lg font-bold text-nature-950 dark:text-white [overflow-wrap:anywhere] mb-2">{t('🚫 Blocked Members')}</h3>
+                        <p className="text-xs text-text-muted mb-5 leading-relaxed">
                             {t('Members you have blocked cannot message you, and their posts and profiles are hidden from your feed. Your community keeps this list with your account, so it comes back when you sign in on any browser. Its operator can see it.')}
                         </p>
 
@@ -1746,12 +1809,12 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                         )}
 
                         {loadingBlockedList ? (
-                            <div className="py-8 text-center text-sm text-nature-400 animate-pulse">{t('Loading blocked members...')}</div>
+                            <div className="py-8 text-center text-sm text-text-muted animate-pulse">{t('Loading blocked members...')}</div>
                         ) : blockedUsersList.length === 0 && blockedListError ? null : blockedUsersList.length === 0 ? (
-                            <div className="text-center py-10 text-nature-500 dark:text-nature-400">
+                            <div className="text-center py-10 text-text-muted">
                                 <p className="text-3xl mb-2">🕊️</p>
                                 <p className="text-sm font-semibold text-nature-800 dark:text-white">{t('No blocked members')}</p>
-                                <p className="text-xs mt-1 text-nature-500 dark:text-nature-400">{t("You haven't blocked anyone yet.")}</p>
+                                <p className="text-xs mt-1 text-text-muted">{t("You haven't blocked anyone yet.")}</p>
                             </div>
                         ) : (
                             <div className="space-y-4 mb-6">
@@ -1763,7 +1826,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                                     <div className="text-sm font-bold text-nature-900 dark:text-white truncate">
                                                         {item.callsign}
                                                     </div>
-                                                    <div className="text-[11px] text-nature-400 dark:text-nature-300 font-mono truncate">
+                                                    <div className="text-[11px] text-text-muted dark:text-nature-300 font-mono truncate">
                                                         {item.pubkey.slice(0, 16)}...{item.pubkey.slice(-8)}
                                                     </div>
                                                 </div>
@@ -1818,7 +1881,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                 {/* ─── MODE: ADVANCED / SUBSYSTEM ─── */}
                 {mode === 'advanced' && (
                     <div className="bg-white dark:bg-nature-900 rounded-2xl p-6 shadow-soft border border-nature-200 dark:border-nature-800">
-                        <h3 className="text-lg font-bold text-nature-950 dark:text-white mb-3 m-0">{t('⚙️ Advanced Settings')}</h3>
+                        <h3 className="text-lg font-bold text-nature-950 dark:text-white [overflow-wrap:anywhere] mb-3 m-0">{t('⚙️ Advanced Settings')}</h3>
                         <p className="text-nature-600 dark:text-nature-400 text-xs mb-5 leading-relaxed">
                             {t('Manage referral connections and client-side database/state cache sync.')}
                         </p>
@@ -2007,9 +2070,6 @@ export function BeanPoolSettingsGroup({ onHelp, onSuggest, feedbackLive = FEEDBA
     const rowClass = 'w-full min-h-[56px] p-4 text-nature-900 dark:text-white font-bold text-[15px] flex items-center gap-3 hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors bg-transparent border-none cursor-pointer text-left no-underline';
     return (
         <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-nature-400 dark:text-nature-400 mb-2 px-1">
-                {t('BEANPOOL')}
-            </div>
             <div className="bg-white dark:bg-nature-900 rounded-2xl shadow-sm border border-nature-200 dark:border-nature-800 overflow-hidden divide-y divide-nature-100 dark:divide-nature-800">
                 {beanPoolSettingsEntries(feedbackLive).map(entry => {
                     if (entry === 'help') return (
@@ -2019,7 +2079,7 @@ export function BeanPoolSettingsGroup({ onHelp, onSuggest, feedbackLive = FEEDBA
                                 <span className="block">{t('Help & how it works')}</span>
                                 <span className="block text-xs font-normal text-nature-600 dark:text-nature-300">{t('How to use every part of the app, the rules, questions')}</span>
                             </span>
-                            <span className="text-nature-400 dark:text-nature-300" aria-hidden="true">›</span>
+                            <span className="text-text-muted dark:text-nature-300" aria-hidden="true">›</span>
                         </button>
                     );
                     if (entry === 'suggest') return (
@@ -2029,7 +2089,7 @@ export function BeanPoolSettingsGroup({ onHelp, onSuggest, feedbackLive = FEEDBA
                                 <span className="block">{t('Suggest a change')}</span>
                                 <span className="block text-xs font-normal text-nature-600 dark:text-nature-300">{t('Ideas and problems go to the BeanPool project team')}</span>
                             </span>
-                            <span className="text-nature-400 dark:text-nature-300" aria-hidden="true">›</span>
+                            <span className="text-text-muted dark:text-nature-300" aria-hidden="true">›</span>
                         </button>
                     );
                     return (
@@ -2039,7 +2099,7 @@ export function BeanPoolSettingsGroup({ onHelp, onSuggest, feedbackLive = FEEDBA
                                 <span className="block">{BEANPOOL_DOMAIN}</span>
                                 <span className="block text-xs font-normal text-nature-600 dark:text-nature-300">{t('The BeanPool project website')}</span>
                             </span>
-                            <span className="text-nature-400 dark:text-nature-300" aria-hidden="true">↗</span>
+                            <span className="text-text-muted dark:text-nature-300" aria-hidden="true">↗</span>
                         </a>
                     );
                 })}
@@ -2056,7 +2116,7 @@ export function BeanPoolSettingsGroup({ onHelp, onSuggest, feedbackLive = FEEDBA
                                 {t('The global community is one community among many. Your own community runs on its own server and never needs it.')}
                             </span>
                         </span>
-                        <span className="text-nature-400 dark:text-nature-300" aria-hidden="true">↗</span>
+                        <span className="text-text-muted dark:text-nature-300" aria-hidden="true">↗</span>
                     </a>
                 )}
                 <button
@@ -2073,7 +2133,7 @@ export function BeanPoolSettingsGroup({ onHelp, onSuggest, feedbackLive = FEEDBA
                             {t(COMMUNITY_SHAPE_CARD_WORDS.settingsRowSubtitle)}
                         </span>
                     </span>
-                    <span className="text-nature-400 dark:text-nature-300" aria-hidden="true">›</span>
+                    <span className="text-text-muted dark:text-nature-300" aria-hidden="true">›</span>
                 </button>
                 {/* BeanPool on a computer is this web app (there is no desktop app): the community's address, in any browser. For every
                     member, owners too; the phone's Settings says the same line. Text, not a link: the page is already open. */}
@@ -2122,7 +2182,7 @@ export function BeanPoolSettingsGroup({ onHelp, onSuggest, feedbackLive = FEEDBA
                             <span className="block">{t('Use the phone app')}</span>
                             <span className="block text-xs font-normal text-nature-600 dark:text-nature-300">{t('Your account comes with you.')}</span>
                         </span>
-                        <span className="text-nature-400 dark:text-nature-300" aria-hidden="true">{showPhoneApp ? '▾' : '›'}</span>
+                        <span className="text-text-muted dark:text-nature-300" aria-hidden="true">{showPhoneApp ? '▾' : '›'}</span>
                     </button>
                     {showPhoneApp && (
                         <div className="p-4 bg-nature-50 dark:bg-nature-950/50" data-testid="settings-use-phone-app-details">
@@ -2155,8 +2215,10 @@ export function BeanPoolSettingsGroup({ onHelp, onSuggest, feedbackLive = FEEDBA
                             <span className="text-xl" aria-hidden="true">💻</span>
                             <span className="flex-1 min-w-0">
                                 <span className="block">{t('Install on this computer')}</span>
+                                {/* Said before the tap: "install" reads as a separate program to download. */}
+                                <span className="block text-xs font-normal text-nature-600 dark:text-nature-300">{t("It's this same web app in its own window, not a separate program.")}</span>
                             </span>
-                            <span className="text-nature-400 dark:text-nature-300" aria-hidden="true">
+                            <span className="text-text-muted dark:text-nature-300" aria-hidden="true">
                                 {deferredPrompt ? '↗' : (showInstallSteps ? '▾' : '›')}
                             </span>
                         </button>

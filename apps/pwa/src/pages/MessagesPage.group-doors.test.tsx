@@ -19,6 +19,7 @@ import { isKnownDmConversation } from '../lib/dm-guard';
 import { GROUP_HOLD_UNREAD_TEXT, GROUP_HOLD_UNREAD_OPEN_TEXT, GROUP_HOLD_STARTED_DM_TEXT } from '../lib/group-hold';
 import { GROUP_CHAT_NOT_MEMBER_TEXT, GROUP_CHAT_UNREAD_TEXT } from '../lib/group-chat-lines';
 import { fakeGroupNode, person, type FakeGroupNode } from '../lib/group-chat-fake-node.test-support';
+import { messageOffers, pressInMessageMenu, reactInMessageMenu } from '../message-menu.test-support';
 
 if (typeof window !== 'undefined' && window.HTMLElement) window.HTMLElement.prototype.scrollIntoView = vi.fn();
 
@@ -434,7 +435,7 @@ describe('a held group\'s id by every door (review of #1816)', () => {
     it('a line sealed by Ben with the author column naming Ana: drawn as Ben\'s, never mine (no Edit, no Delete on it)', async () => {
         node.lines[0] = { ...node.lines[0], author: ana.publicKey };
         await openChat();
-        expect(screen.queryAllByLabelText('Edit message')).toHaveLength(0);
+        expect(messageOffers(screen.getByText('Working bee Saturday 9am'))).toEqual(['react', 'reply', 'copy', 'report']);
         expect(screen.getAllByText('Ben').length).toBeGreaterThan(0);
     });
 
@@ -446,18 +447,18 @@ describe('a held group\'s id by every door (review of #1816)', () => {
         chatLocked = false;
         composer = await openChat();
         await screen.findByText('gloves from me');
+        /** The line's own words, not a reply's quote of them. */
+        const lineOf = (words: string) => screen.getAllByText(words).find((el) => !el.closest('[data-testid="dm-quote"]'))!;
         // Reply to Ben's line.
-        fireEvent.click(screen.getAllByLabelText('Reply to message')[0]);
+        await pressInMessageMenu(screen.getByText('Working bee Saturday 9am'), 'reply');
         await send(composer, 'replying sealed');
         await waitFor(() => expect(node.lines).toHaveLength(3));
         const replyCall = node.calls.filter((c) => c.method === 'POST' && c.path.endsWith('/chat/message')).pop();
         // React to Ben's line.
-        fireEvent.click(screen.getAllByLabelText('React to message')[0]);
-        fireEvent.click(screen.getAllByLabelText('React with 👍')[0]);
+        await reactInMessageMenu(lineOf('Working bee Saturday 9am'), '👍');
         await waitFor(() => expect(toggleMessageReactionApi).toHaveBeenCalled());
         // Edit my own line.
-        const edits = screen.getAllByLabelText('Edit message');
-        fireEvent.click(edits[0]);
+        await pressInMessageMenu(lineOf('gloves from me'), 'edit');
         await send(composer, 'gloves from me (edited)');
         await waitFor(() => expect(node.calls.some((c) => c.path === '/api/messages/edit')).toBe(true));
         const editCall = node.calls.find((c) => c.path === '/api/messages/edit')!;

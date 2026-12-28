@@ -100,3 +100,25 @@ export const ACTIVE_FILTER_CHIP = {
     clearWidth: 48,
     gap: 8,
 } as const;
+
+/** Whether a list is at its very top: kept outside React, so only what listens is drawn again as the list leaves it or comes back. */
+export interface ListTop {
+    now: () => boolean;
+    listen: (heard: () => void) => () => void;
+    set: (atTop: boolean) => void;
+}
+
+/** A list starts at its top. */
+export function listTop(): ListTop {
+    let atTop = true;
+    const listening = new Set<() => void>();
+    return {
+        now: () => atTop,
+        listen: (heard) => { listening.add(heard); return () => { listening.delete(heard); }; },
+        set: (next) => {
+            if (next === atTop) return;
+            atTop = next;
+            for (const heard of [...listening]) heard();
+        },
+    };
+}

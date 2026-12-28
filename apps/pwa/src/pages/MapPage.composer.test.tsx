@@ -12,8 +12,9 @@
  * - HOST AND AUDIENCE: after any refusal, reload, lost role, closed group or lost connection, the next press sends exactly the host
  *   and the audience the form shows, or nothing. Who hosts x how the form was opened x what changed under it.
  * - PINS: one way into the pin step. Every way in x Cancel or Confirm x the pins there were before; and a late answer from My
- *   location after each thing that can happen to the pin first.
- * - PRESSES: a live button whose press is refused goes to the first field that is wrong.
+ *   location after each thing that can happen to the pin first. Words that wait keep their pin, whichever way they come back;
+ *   a pin placed for a group goes with the group's words.
+ * - PRESSES: a live button whose press is refused goes to the first field that is wrong, and a greyed one to the first missing.
  * - QUESTIONS and SHEETS: a door's question answered on the chooser shows the form; a form emptied closes what was open over it.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
@@ -574,7 +575,7 @@ describe('PINS: one way into the pin step, and what each way out leaves', () => 
     const late: Array<[string, () => Promise<void>, number[] | null]> = [
         ['a pin dropped by hand', () => dropPin(C[0], C[1]), C],
         ['the pin step opened, then cancelled', async () => { await press(within(form()).getByRole('button', { name: /Drop a pin/ })); await inStep('Cancel'); }, B],
-        ['the form closed and opened again', async () => { await press(within(form()).getByRole('button', { name: 'Close new post' })); await plus(); }, null],
+        ['the form closed and opened again', async () => { await press(within(form()).getByRole('button', { name: 'Close new post' })); await plus(); }, B],
     ];
     it.each(late.flatMap(([what, happens, pin]) => (['found', 'fails'] as const).map(how => ({ what, happens, pin, how }))))('a location that $how after $what does nothing', async ({ happens, pin, how }) => {
         await anOffer();
@@ -659,6 +660,51 @@ describe('PINS: one way into the pin step, and what each way out leaves', () => 
         await LOCATE(how);
         expect(step()).toBeTruthy();
         expect(within(step()!).getByRole('button', { name: 'Confirm' })).toBeDisabled();
+    });
+
+    // Noted by the web walk of 28 Dec: ✕ then + brought the words back and asked for the pin again.
+    const BACK_BY: Array<[string, Kind[], (page: ReturnType<typeof render>) => Promise<void>]> = [
+        ['the +', KINDS, () => plus()],
+        ['a door for any kind', KINDS, async (page) => { await act(async () => { page.rerender(<MapPage identity={ME} openNewPost />); }); }],
+        ['the Map left and come back to', ['offer', 'need'], async (page) => { page.unmount(); await act(async () => { render(<MapPage identity={ME} />); }); await plus(); }],
+    ];
+    it.each(BACK_BY.flatMap(([back, kinds, go]) => kinds.filter(k => k !== 'poll').map(kind => ({ kind, back, go }))))('$kind put away with ✕, back by $back: its pin is still there, and goes out with it', async ({ kind, go }) => {
+        let page!: ReturnType<typeof render>;
+        await act(async () => { page = render(<MapPage identity={ME} />); });
+        await plus();
+        await fill(kind, 'Lemons');
+        await dropPin(B[0], B[1]);
+        await press(btn('Close new post'));
+        await go(page);
+        await pick(kind);
+        expect(box(TITLE_BOX[kind])!.value).toBe('Lemons');
+        expect(within(form()).getByText('✓ Location set')).toBeInTheDocument();
+        const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'p1' } } as any);
+        await press(submit()!);
+        expect([create.mock.calls[0]?.[0].lat, create.mock.calls[0]?.[0].lng]).toEqual(B);
+    });
+
+    it('a pin alone, nothing written, goes with the ✕', async () => {
+        await pinned([B]);
+        await press(btn('Close new post'));
+        await plus();
+        await pick('offer');
+        expect(within(form()).queryByText('✓ Location set')).toBeNull();
+    });
+
+    // Its place was the group's to know, as its words were (THE AUDIENCE): the page never puts it in a form for Everyone.
+    it.each(['over the open form', 'after ✕'] as const)("an Offer for a group, its pin set, then an event's door for everyone, %s: neither its words nor its pin", async (when) => {
+        vi.spyOn(api, 'getGroups').mockResolvedValue([CREW, CHOIR] as any);
+        let page!: ReturnType<typeof render>;
+        await act(async () => { page = render(<MapPage identity={ME} />); });
+        await plus();
+        await fill('offer', 'Lemons');
+        await waitFor(() => expect(whoRow()).toBeTruthy());
+        await choose('Choir');
+        if (when === 'after ✕') await press(btn('Close new post'));
+        await act(async () => { page.rerender(<MapPage identity={ME} openNewPost initialPostType="event" />); });
+        expect([box(TITLE_BOX.event)!.value, whoSees()]).toEqual(['', 'Everyone']);
+        expect(within(form()).queryByText('✓ Location set')).toBeNull();
     });
 
     it('My location tapped twice and failing once opens the step once, and Cancel still has the pin', async () => {
@@ -759,6 +805,35 @@ describe('PRESSES: a live button that is refused goes to the first field that is
         expect(went.mock.calls).toEqual([[where]]);
         expect(field(where).contains(document.activeElement)).toBe(true);
         expect(document.activeElement!.matches('input, select')).toBe(true);
+    });
+
+    // A poll's and an event's button was dead until everything was in; an Offer's and a Need's went to what was missing.
+    const MISSING: Array<[string, Kind, (() => Promise<void>) | null, string]> = [
+        ['nothing in it', 'poll', null, 'title'],
+        ['no answers', 'poll', async () => { for (const o of within(form()).getAllByPlaceholderText(/^Option/)) type(o, ''); }, 'option_0'],
+        ['one answer', 'poll', async () => type(within(form()).getAllByPlaceholderText(/^Option/)[1], ''), 'option_1'],
+        ['nothing in it', 'event', null, 'title'],
+        ['no title', 'event', async () => type(box(TITLE_BOX.event)!, ''), 'title'],
+        ['no start', 'event', async () => at('event-start', ''), 'event_start'],
+        ['no pin', 'event', null, 'location'],
+        ['no photo', 'event', async () => { await press(within(form()).getByRole('button', { name: /Remove photo/ })); }, 'photos'],
+    ];
+    it.each(MISSING)('greyed, with %s (%s): the press goes there, and nothing is sent', async (what, kind, without, where) => {
+        const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true } as any);
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        if (what === 'no pin') { await pick(kind); type(box(TITLE_BOX.event)!, 'Lemons'); at('event-start', '2090-01-01T10:00'); }
+        else if (without) { await fill(kind, 'Lemons'); await without(); }
+        else await pick(kind);
+        const went = vi.fn();
+        Element.prototype.scrollIntoView = function (this: HTMLElement) { went(this.dataset.field); };
+        expect(submit()).toHaveAttribute('aria-disabled', 'true');
+        expect(submit()).toBeEnabled();
+        await press(submit()!);
+        expect(create).not.toHaveBeenCalled();
+        expect(went.mock.calls).toEqual([[where]]);
+        // The photo box has no control that takes the keys (its file input is out of sight): it is brought into view, as an Offer's is.
+        if (where !== 'photos') expect(field(where).contains(document.activeElement)).toBe(true);
     });
 });
 
@@ -1436,10 +1511,103 @@ describe('SENT: a post goes to exactly who the row showed when the button was pr
         if (kept?.photos.includes(PHOTO)) expect(lands).toBe(true);
     });
 
+    // Nothing else written: the ✕ keeps no words, so it keeps no group either, and a photo still being prepared for the group goes
+    // with it (the note of #3545's review; closed by #3549, held here for every kind and every way back).
+    const NOTHING_WRITTEN: Array<[string, () => Promise<void>]> = [
+        ['the +', () => plus()],
+        ['a door without a group', () => again({ openNewPost: true })],
+        ['the +, once it is ready', async () => {}],
+    ];
+    it.each(KINDS.filter(k => k !== 'poll').flatMap(kind => NOTHING_WRITTEN.map(([back, go]) => ({ kind, back, go }))))('$kind: a photo picked for a group, nothing else written, ✕, then $back: never in a form for Everyone', async ({ kind, go }) => {
+        groups([CREW, CHOIR]);
+        await show();
+        await plus();
+        await pick(kind);
+        await listed();
+        await choose('Choir');
+        let ready!: () => void;
+        vi.mocked(pickedPostPhotos).mockReturnValueOnce(new Promise(resolve => { ready = () => resolve({ photos: [PHOTO], leftOut: 0 }); }));
+        await act(async () => { fireEvent.change(form().querySelector('input[type="file"]')!, { target: { files: [new File(['x'], 'p.jpg', { type: 'image/jpeg' })] } }); });
+        await CLOSE();
+        await go();
+        await act(async () => { ready(); });
+        if (!screen.queryByTestId('map-new-post-panel')) await plus();
+        await pick(kind);
+        expect(whoSees()).toBe('Everyone');
+        expect(screen.queryByAltText('photo 1')).toBeNull();
+        expect(readComposerPost(ME.publicKey)).toBeNull();
+    });
+
+    // The enterprise picked for Everyone, then a group reached by the page rather than the row: the enterprise is let go there
+    // too, so the member's Everyone afterwards is from them.
+    it.each(['✕, then the group’s own door', 'the group’s own door over the open form'] as const)('an enterprise picked to host, %s, then Everyone picked: the member hosts', async (way) => {
+        groups([CREW, CHOIR]);
+        keeps(['ent-1']);
+        const sent = refusing();
+        await show();
+        await plus();
+        await pick('event');
+        await waitFor(() => expect(hostBox()).toBeTruthy());
+        await fill('event', 'Lemons');
+        await act(async () => { fireEvent.change(hostBox()!, { target: { value: 'ent:ent-1' } }); });
+        expect(hostShown()).toBe('The hall');
+        if (way.startsWith('✕')) await CLOSE();
+        await again(crewDoor);
+        await pick('event');
+        expect([hostShown(), whoSees()]).toEqual(['Me', 'Garden Crew']);
+        await choose('Everyone');
+        await fill('event', 'Lemons');
+        expect(hostShown(), 'the enterprise went when the group came').toBe('Me');
+        await tap(sent, 'event');
+        expect(sent).toEqual([['me', 'Everyone']]);
+    });
+
+    // The group's own unfinished post, whatever put it outside the form on this page: its own door brings it back.
+    it.each(['put away with ✕', "set aside by an event's Copy"] as const)("the group's unfinished Offer, %s, comes back by the group's own door", async (how) => {
+        groups([CREW, CHOIR]);
+        vi.spyOn(api, 'getMarketplacePosts').mockImplementation(async (filter?: any) => (filter?.id === HOSTED.id ? [HOSTED] : []) as any);
+        const bodies = node();
+        await show();
+        await plus();
+        await fill('offer', 'Lemons');
+        await listed();
+        await choose('Garden Crew');
+        await CLOSE();
+        if (how.includes('Copy')) {
+            await again({ copyEventPostId: HOSTED.id, onCopyEventHandled: () => {} });
+            await waitFor(() => expect(box(TITLE_BOX.event)?.value).toBe('Working bee'));
+            await CLOSE();
+        }
+        await again(crewDoor);
+        expect(box(TITLE_BOX.offer)?.value).toBe('Lemons');
+        await fill('offer', 'Lemons');
+        await post(bodies, 'Garden Crew');
+    });
+
     it("a listing also asked for on the global community never goes there once it is a group's", async () => {
         const source = fs.readFileSync(path.join(__dirname, 'MapPage.tsx'), 'utf8');
         const sends = source.split('\n').filter(line => /void showEventOnGlobal\(/.test(line)).map(line => line.trim());
         expect(sends).toHaveLength(2);
         for (const line of sends) expect(line).toMatch(/^if \(alsoOnGlobal && (sent\.)?audienceScope === 'public' && /);
+    });
+});
+
+describe('PINS: the button that set the pin is the one lit', () => {
+    const lit = () => [/My location/, /Drop a pin/].map(name => within(form()).getByRole('button', { name }).getAttribute('aria-pressed'));
+    it('Drop a pin, Confirm: Drop a pin, not My location', async () => {
+        await pinned([B]);
+        expect(lit()).toEqual(['false', 'true']);
+    });
+    it('My location: My location', async () => {
+        await pinned([]);
+        await askLocation(); await LOCATE('found');
+        expect(lit()).toEqual(['true', 'false']);
+    });
+    it('the step opened after My location and cancelled: My location again', async () => {
+        await pinned([]);
+        await askLocation(); await LOCATE('found');
+        await press(within(form()).getByRole('button', { name: /Drop a pin/ }));
+        await inStep('Cancel');
+        expect(lit()).toEqual(['true', 'false']);
     });
 });

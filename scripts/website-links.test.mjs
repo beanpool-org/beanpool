@@ -10,19 +10,31 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import process from 'node:process';
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.resolve(process.env.WEBSITE_ROOT ?? path.join(ROOT, 'apps/website'));
 
-/** Recursively collects all .html files in dir. */
+/**
+ * All .html files in dir: the ones git tracks, never the disk, where website-lang.test.mjs writes a page while it runs. A
+ * site WEBSITE_ROOT names (or a test's own folder) is no part of this checkout, and is walked.
+ */
 function collectHtmlFiles(dir) {
+    const rel = path.relative(ROOT, dir);
+    if (!process.env.WEBSITE_ROOT && !rel.startsWith('..') && !path.isAbsolute(rel)) {
+        return execFileSync('git', ['ls-files', '-z', '--', rel], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+            .split('\0').filter((f) => f.endsWith('.html')).map((f) => path.join(ROOT, f)).filter((f) => fs.existsSync(f));
+    }
+    return walkHtmlFiles(dir);
+}
+
+function walkHtmlFiles(dir) {
     const files = [];
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
         const full = path.join(dir, entry.name);
         if (entry.isDirectory()) {
-            files.push(...collectHtmlFiles(full));
+            files.push(...walkHtmlFiles(full));
         } else if (entry.isFile() && entry.name.endsWith('.html')) {
             files.push(full);
         }

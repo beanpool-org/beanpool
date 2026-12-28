@@ -14,6 +14,7 @@
 import React, { useCallback, useState } from 'react';
 import { View, Text, ScrollView, Pressable, ActivityIndicator, StyleSheet, Alert } from 'react-native';
 import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
+import { openPage } from '../../utils/open-tab';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { t } from '@beanpool/core';
@@ -79,7 +80,7 @@ export default function ShopPageScreen() {
                 return;
             }
             const conv = await createConversationApi('dm', [identity.publicKey, shop.ownerPublicKey], identity.publicKey);
-            router.push(`/chat/${conv.id}`);
+            openPage(`/chat/${conv.id}`);
         } catch (e) {
             const said = e instanceof Error ? e.message : '';
             const offline = !said || /off-grid|network|fetch failed|failed to fetch|offline|timeout|abort/i.test(said);

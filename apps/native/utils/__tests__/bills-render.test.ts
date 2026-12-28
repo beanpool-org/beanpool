@@ -164,6 +164,7 @@ describe('bill states x readers, through the real panel and sheet', () => {
         db.getBills.mockResolvedValue({ toPay: [bill('to-pay', { known: false })], sent: [] });
         await panel(KIM);
         await tap(byId('bill-row-bill-0001'));
+        expect(byId('bill-block-note')!.textContent).toBe('Your moderators see how many members have blocked Rob, not who.');
         blocks.list = [ROB];
         await tap(byId('bill-block'));
         // The block alone: no reporter and no reason, so it reports nobody (parity slice R1).

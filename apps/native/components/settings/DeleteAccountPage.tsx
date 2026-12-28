@@ -17,7 +17,7 @@ import { NoWordsNotice } from '../NoWordsNotice';
 import { SheetButton } from './SignOutSheet';
 import { deletePlanFailedWords, settingsLineWords, vaultCopyGoesWords } from './settings-lines';
 
-export function DeleteAccountPage({ colors, community, names, beans, wordsHere, withVault, plan, planError, typed, busy, onType, onAskAgain, onShowWords, onWaysBack, onSignOut, onHoliday, onDelete, onBack }: {
+export function DeleteAccountPage({ colors, community, names, beans, wordsHere, withVault, plan, planError, typed, busy, onType, onAskAgain, onShowWords, onWaysBack, onSignOut, onHoliday, onDelete, onBack, onRoomBelowName }: {
     colors: AppColors;
     /** The community's name, until the plan names it. */
     community: string | null;
@@ -40,6 +40,8 @@ export function DeleteAccountPage({ colors, community, names, beans, wordsHere, 
     onHoliday: () => void;
     onDelete: () => void;
     onBack: () => void;
+    /** The height from the name's box to the delete button's foot, so the form can keep the button above the keyboard. */
+    onRoomBelowName?: (height: number) => void;
 }): React.JSX.Element {
     const s = deleteAccountScreen({
         on: 'phone',
@@ -111,15 +113,19 @@ export function DeleteAccountPage({ colors, community, names, beans, wordsHere, 
                 autoCorrect={false}
                 accessibilityLabel={s.orWord ? `${s.typeLabel}. ${s.orWord}` : s.typeLabel}
             />
-            {s.orWord && <Text style={[styles.line, { color: colors.text.secondary }]}>{s.orWord}</Text>}
-            <SheetButton button={{ label: busy ? s.working : s.button, look: 'danger' }} colors={colors} disabled={busy || !plan || !typedToDelete(typed, names)} onPress={onDelete} />
+            <View style={styles.stack} onLayout={(e) => onRoomBelowName?.(e.nativeEvent.layout.height + STACK_GAP)}>
+                {s.orWord && <Text style={[styles.line, { color: colors.text.secondary }]}>{s.orWord}</Text>}
+                <SheetButton button={{ label: busy ? s.working : s.button, look: 'danger' }} colors={colors} disabled={busy || !plan || !typedToDelete(typed, names)} onPress={onDelete} />
+            </View>
             <SheetButton button={{ label: t('Back to Settings'), look: 'quiet' }} colors={colors} onPress={onBack} />
         </View>
     );
 }
 
+const STACK_GAP = 12;
+
 const styles = StyleSheet.create({
-    stack: { gap: 12 },
+    stack: { gap: STACK_GAP },
     title: { fontSize: 18, fontWeight: 'bold' },
     box: { borderWidth: 1, borderRadius: 12, padding: 12, gap: 8 },
     point: { flexDirection: 'row', gap: 8 },

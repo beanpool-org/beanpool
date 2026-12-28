@@ -4401,6 +4401,11 @@
   "Sign out without them": "Αποσύνδεση χωρίς αυτές",
   "Signed out": "Αποσυνδεθήκατε",
   "Your account is still in your community.": "Ο λογαριασμός σας εξακολουθεί να βρίσκεται στην κοινότητά σας.",
+  "More from {name}": "Περισσότερα από: {name}",
+  "{n} more from {name}|{n} more from {name}": {
+    "one": "{n} ακόμη από: {name}",
+    "other": "{n} ακόμη από: {name}"
+  },
   "Who sees it": "Ποιος το βλέπει",
   "Everyone": "Όλοι",
   "Pick one": "Επιλέξτε",

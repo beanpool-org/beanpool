@@ -159,7 +159,8 @@ async function fits(page, where) {
     const r = await page.evaluate(() => {
         const over = document.documentElement.scrollWidth - document.documentElement.clientWidth;
         const scope = document.querySelector('[data-testid="address-card"], [data-testid="outside-chat"], [data-testid="outside-request-card"]');
-        const small = scope ? Array.from(scope.querySelectorAll('button, input:not([type=file]):not([type=checkbox]), textarea'))
+        // A message's arrow is the mouse's and the keyboard's: a finger presses the message itself (index.css .bp-line-arrow).
+        const small = scope ? Array.from(scope.querySelectorAll('button:not([data-message-arrow]), input:not([type=file]):not([type=checkbox]), textarea'))
             .filter((el) => el.offsetParent !== null).map((el) => ({ h: el.getBoundingClientRect().height, label: (el.getAttribute('aria-label') || el.textContent || el.tagName).trim().slice(0, 30) }))
             .filter((b) => b.h < 43.5) : [];
         return { over, small, scoped: !!scope };

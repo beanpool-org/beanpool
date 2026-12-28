@@ -1,4 +1,4 @@
-import { useState, useEffect, type CSSProperties } from 'react';
+import { useState, useEffect } from 'react';
 import { formatNumber, t, tn, word, formatHundredths } from '@beanpool/core';
 import { Sentence } from './Sentence';
 
@@ -7,23 +7,23 @@ import { Sentence } from './Sentence';
  * progressive demurrage brackets, QV redistribution, and the project funding flow.
  */
 
-/** Each tier: its bright colour in the dark looks, and in Light the library's ink for the same step (words and bar). */
+/** Each tier, in the library's ink for its step: the rate and its bar. */
 const BRACKETS = [
-    { min: 0, max: 200, rate: 0.0, color: '#22c55e', ink: 'text-bp-ink-success', fill: 'bg-bp-ink-success' },
-    { min: 200, max: 500, rate: 1.0, color: '#84cc16', ink: 'text-bp-ink-success', fill: 'bg-bp-ink-success' },
-    { min: 500, max: 1000, rate: 1.5, color: '#eab308', ink: 'text-bp-ink-warning', fill: 'bg-bp-ink-warning' },
-    { min: 1000, max: 2000, rate: 2.0, color: '#f97316', ink: 'text-bp-chip-need-ink', fill: 'bg-bp-chip-need-ink' },
-    { min: 2000, max: Infinity, rate: 2.5, color: '#ef4444', ink: 'text-bp-ink-danger', fill: 'bg-bp-ink-danger' },
+    { min: 0, max: 200, rate: 0.0, ink: 'text-bp-ink-success', fill: 'bg-bp-ink-success' },
+    { min: 200, max: 500, rate: 1.0, ink: 'text-bp-ink-success', fill: 'bg-bp-ink-success' },
+    { min: 500, max: 1000, rate: 1.5, ink: 'text-bp-ink-warning', fill: 'bg-bp-ink-warning' },
+    { min: 1000, max: 2000, rate: 2.0, ink: 'text-bp-chip-need-ink', fill: 'bg-bp-chip-need-ink' },
+    { min: 2000, max: Infinity, rate: 2.5, ink: 'text-bp-ink-danger', fill: 'bg-bp-ink-danger' },
 ];
 
 /**
- * The sheet follows the member's look: in Light the library's words and inks, in the dark looks the same colours as
- * before (the part after `dark:`).
+ * The sheet follows the member's look: the library's words and inks. A part after `dark:` is what the dark looks draw
+ * on the sheet's own near-black.
  */
 const STRONG = 'text-text-primary dark:text-white';
 const WORDS = 'text-text-secondary dark:text-[#d1d5db]';
 const QUIET = 'text-text-muted dark:text-[#9ca3af]';
-const GOOD = 'text-bp-ink-success dark:text-[#10b981]';
+const GOOD = 'text-bp-ink-success';
 const VOICE = 'text-bp-ink-event dark:text-[#a78bfa]';
 const PANEL = 'bg-nature-100 dark:bg-white/[0.03] border border-nature-200 dark:border-white/5';
 
@@ -84,7 +84,7 @@ export function CommonsInfoModal({ isOpen, onClose, commonsBalance }: Props) {
                         <span className="text-xl" aria-hidden="true">🏛️</span>
                         <h2 id="commons-modal-title" className="font-bold text-nature-900 dark:text-white text-lg">{t('Community Commons')}</h2>
                     </div>
-                    <button type="button" onClick={onClose} className="min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center text-text-muted dark:text-nature-500 hover:text-nature-900 dark:hover:text-white bg-transparent border-none cursor-pointer text-lg font-bold p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-xl transition-colors" aria-label={t('Close information modal')}>✕</button>
+                    <button type="button" onClick={onClose} className="min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center text-text-muted hover:text-nature-900 dark:hover:text-white bg-transparent border-none cursor-pointer text-lg font-bold p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-xl transition-colors" aria-label={t('Close information modal')}>✕</button>
                 </div>
 
                 {/* Tabs */}
@@ -101,7 +101,7 @@ export function CommonsInfoModal({ isOpen, onClose, commonsBalance }: Props) {
                             aria-selected={activeTab === tab.id}
                             onClick={() => setActiveTab(tab.id)}
                             className={`min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-xl ${activeTab === tab.id
-                                ? 'bg-bp-chip-ok-tint text-bp-chip-ok-ink dark:bg-[rgba(16,185,129,0.15)] dark:text-[#10b981]'
+                                ? 'bg-bp-chip-ok-tint text-bp-chip-ok-ink'
                                 : 'bg-transparent text-text-muted dark:text-[#9ca3af]'}`}
                             style={{
                                 flex: 1,
@@ -214,15 +214,13 @@ export function CommonsInfoModal({ isOpen, onClose, commonsBalance }: Props) {
                                         <div key={i} className={PANEL} style={{
                                             borderRadius: 10,
                                             padding: '10px 14px',
-                                            '--rate': b.color,
-                                            '--rate-soft': `${b.color}88`,
-                                        } as CSSProperties}>
+                                        }}>
                                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
                                                 <span className={STRONG} style={{ fontSize: 13, fontWeight: 700 }}>{range} 🫘</span>
-                                                <span className={`${b.ink} dark:text-[color:var(--rate)]`} style={{ fontSize: 14, fontWeight: 900 }}>{t('{rate}%', { rate: b.rate })}</span>
+                                                <span className={b.ink} style={{ fontSize: 14, fontWeight: 900 }}>{t('{rate}%', { rate: b.rate })}</span>
                                             </div>
                                             <div className="bg-nature-200 dark:bg-white/5" style={{ height: 6, borderRadius: 3, overflow: 'hidden' }}>
-                                                <div className={`${b.fill} dark:bg-transparent dark:bg-[linear-gradient(90deg,var(--rate-soft),var(--rate))]`} style={{
+                                                <div className={b.fill} style={{
                                                     height: '100%',
                                                     width: `${width}%`,
                                                     borderRadius: 3,

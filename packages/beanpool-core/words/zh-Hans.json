@@ -4176,6 +4176,10 @@
     "other": "无法联系到 {names}，因此暂视为你仍在其中。"
   },
   "{name} is blocked. You can unblock them in Settings, under Blocked members.": "{name} 已被屏蔽。你可以在“设置”的“已屏蔽成员”中取消屏蔽。",
+  "More from {name}": "{name} 的更多内容",
+  "{n} more from {name}|{n} more from {name}": {
+    "other": "{name} 的另外 {n} 条"
+  },
   "Who sees it": "谁能看到",
   "Everyone": "所有人",
   "Pick one": "请选择",

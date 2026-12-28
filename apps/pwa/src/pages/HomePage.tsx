@@ -723,7 +723,7 @@ function PulseBody({
     nextImageLoading,
 }: {
     items: NonNullable<HomeCards['pulse']>['items'];
-    onNavigate: (page: string) => void;
+    onNavigate: (page: string, id?: string) => void;
     nextImageLoading: () => 'eager' | 'lazy';
 }) {
     const { wide } = useCardContainer();
@@ -745,7 +745,8 @@ function PulseBody({
                             <button
                                 key={p.id}
                                 type="button"
-                                onClick={() => onNavigate('pulse')}
+                                // The post's id goes with the tap: the Pulse opens the row it is folded in, when it is.
+                                onClick={() => onNavigate('pulse', p.id)}
                                 aria-label={label}
                                 data-testid="home-pulse-tile"
                                 className="w-full min-h-[44px] p-2 text-left bg-transparent border border-border-primary hover:bg-bg-hover rounded-xl cursor-pointer flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill"
@@ -776,7 +777,7 @@ function PulseBody({
                     return (
                         <HomeLine
                             key={p.id}
-                            onClick={() => onNavigate('pulse')}
+                            onClick={() => onNavigate('pulse', p.id)}
                             label={label}
                             testId="home-pulse-item"
                         >
@@ -3666,7 +3667,7 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                 <PackedBlock tag="p" onHeight={under ? reportHeight(NOTE_HINT) : undefined} data-testid="home-hint" style={under ? notePacking(NOTE_HINT) : undefined} className={`${under ? '-mt-1' : 'm-0'} mb-3 pl-3 flex items-center gap-2 rounded-xl bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 text-sm text-nature-800 dark:text-nature-100`}>
                     <span className="min-w-0 flex-1 break-words">{t(LIB_LINES.hint)}</span>
                     <button type="button" aria-label={t('Close this tip')} onClick={() => { setHintOpen(false); if (publicKey && landedEpoch() !== null) writeFlag(hintKey(publicKey)); }}
-                        className="shrink-0 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-transparent border-0 text-nature-500 dark:text-nature-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+                        className="shrink-0 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-transparent border-0 text-text-muted dark:text-nature-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
                         ✕
                     </button>
                 </PackedBlock>

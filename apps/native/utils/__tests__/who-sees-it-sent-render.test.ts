@@ -10,7 +10,9 @@
  * photo that is ready late. Then HOST AND AUDIENCE: who hosts x how the form was opened x what changed under it.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-vi.mock('../../components/useKeepCaretVisible', () => ({ useKeepCaretVisible: () => ({ scrollRef: { current: null }, scrollProps: {} }) }));
+// What a form asked to have brought into view (the real hook needs the keyboard library's native side).
+const revealed = vi.hoisted(() => ({ now: [] as unknown[] }));
+vi.mock('../../components/useKeepCaretVisible', () => ({ useKeepCaretVisible: () => ({ scrollRef: { current: null }, scrollProps: {}, reveal: (v: unknown) => { revealed.now.push(v); } }) }));
 import Module from 'node:module';
 import { act, createElement, forwardRef, useImperativeHandle } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -20,11 +22,16 @@ import { createRoot, type Root } from 'react-dom/client';
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 
 const alerts = vi.hoisted(() => ({ said: [] as string[], buttons: [] as Array<{ text?: string; onPress?: () => unknown }> }));
+/** Android's Back: who listens, in the order they asked. The last to ask is asked first. */
+const backs = vi.hoisted(() => [] as Array<() => boolean>);
 vi.mock('react-native', async () => {
     const native = (await import('./profile-events-words-harness')).nativeMock(alerts) as Record<string, any>;
     // The harness doesn't draw which chip is chosen: here a chosen one is found by `on:` and its words.
-    const Pressable = (props: Record<string, any>) => createElement(native.Pressable, props.accessibilityState?.selected && !props.testID ? { ...props, testID: `on:${props.accessibilityLabel}` } : props);
-    return { ...native, Pressable };
+    // The location chips carry testIDs, so theirs is said in the label.
+    const Pressable = (props: Record<string, any>) => createElement(native.Pressable, props.testID?.startsWith('listing-location-row-') ? { ...props, accessibilityLabel: `${props.testID}:${props.accessibilityState?.selected ? 'on' : 'off'}` }
+        : props.accessibilityState?.selected && !props.testID ? { ...props, testID: `on:${props.accessibilityLabel}` } : props);
+    const BackHandler = { addEventListener: (_e: string, run: () => boolean) => { backs.push(run); return { remove: () => { const i = backs.indexOf(run); if (i >= 0) backs.splice(i, 1); } }; } };
+    return { ...native, Pressable, BackHandler };
 });
 const params = vi.hoisted(() => ({ now: {} as Record<string, string> }));
 const nav = vi.hoisted(() => ({ pushed: [] as unknown[] }));
@@ -140,12 +147,15 @@ vi.mock('../event-global', async (orig) => ({ ...(await orig<Record<string, unkn
 // The node: the member's groups (or a promise that never answers), and each post answered in turn from `refuse`.
 const node = vi.hoisted(() => ({
     groups: [] as unknown[] | Error | null, sent: [] as Record<string, unknown>[], refuse: [] as Array<Error | null>, patches: [] as unknown[],
+    /** A post held on its way, to be answered by the case. */
+    held: null as null | Promise<unknown>,
     /** The enterprises they keep; null where the community has none, so none are asked about. */
     keeps: null as string[] | null, offline: false, nextPoll: null as number | null, calls: [] as string[], refusePatch: 0,
 }));
 vi.mock('../db', async () => (await import('./net-spy-db')).dbStandIn(node.calls, (name, args) => {
     if (name === 'createPost') {
         node.sent.push(args[0] as Record<string, unknown>);
+        if (node.held) return node.held;
         const refused = node.refuse.shift();
         return refused ? Promise.reject(refused) : Promise.resolve({ post: { id: `p${node.sent.length}` }, giftOpened: null });
     }
@@ -188,6 +198,8 @@ beforeEach(() => {
     root = createRoot(host);
     Object.assign(node, { groups: [CREW, CHOIR], sent: [], refuse: [], patches: [], keeps: null, offline: false, nextPoll: null, refusePatch: 0 });
     node.calls.length = 0;
+    node.held = null;
+    backs.length = 0;
     roll.wait = null;
     params.now = {};
     nav.pushed.length = 0;
@@ -606,5 +618,70 @@ describe('host and audience: the next tap sends exactly what the screen shows, o
         expect(whoSees()).toBe('no row');
         expect(node.patches).toHaveLength(2);
         expect(JSON.stringify(node.patches)).not.toMatch(/audience|targetGroup|author|ent-1|g2/i);
+    });
+});
+
+const chips = () => ['my-location', 'drop-pin'].map((c) => byId(`listing-location-row-${c}`)?.getAttribute('aria-label')?.split(':')[1]);
+/** The walk of 28 Dec: New Post's location row and its last row. */
+describe('New Post: the location row says which button set the pin', () => {
+    const dropPin = async () => { await click(holding('Drop a pin'), 'Drop a pin'); await click(byId('map'), 'the map'); await click(holding('Confirm Pin'), 'Confirm Pin'); };
+
+    it('neither is lit before there is a location', async () => {
+        await open({ newPost: 'offer' });
+        expect(chips()).toEqual(['off', 'off']);
+    });
+
+    it('Drop a pin, Confirm: Drop a pin is lit, not My location', async () => {
+        await open({ newPost: 'offer' });
+        await dropPin();
+        expect(byId('listing-location-row-set')).toBeTruthy();
+        expect(chips()).toEqual(['off', 'on']);
+    });
+
+    it('and still is when the unfinished post is continued', async () => {
+        await open({ newPost: 'offer' });
+        await type(boxOf('What do you need/offer?'), 'Lemons');
+        await dropPin();
+        await open({ newPost: 'offer' });
+        await pressAlert('Continue');
+        expect(chips()).toEqual(['off', 'on']);
+    });
+});
+
+describe('New Post: Who sees it, opened at the end of the form', () => {
+    it('asks the form to bring the row and its choices into view, once opened and not before', async () => {
+        await open({ newPost: 'offer' });
+        revealed.now.length = 0;
+        expect(byId('who-sees-it-everyone')).toBeNull();
+        await click(byId('who-sees-it-row'), 'Who sees it');
+        expect(byId('who-sees-it-everyone')).toBeTruthy();
+        expect(revealed.now).toHaveLength(1);
+    });
+});
+
+// The category tiles are drawn inside the screen and answer Back themselves (components/ScreenSheet.tsx). A Post that is
+// refused while they are open puts the screen's own Back in again, and it must not come ahead of theirs.
+describe("Android's Back after a Post fails with the category tiles open", () => {
+    const back = () => act(async () => { for (let i = backs.length - 1; i >= 0; i--) if (backs[i]()) break; });
+    it('closes the tiles and leaves the form; the next Back goes to the chooser', async () => {
+        await open();
+        await pick('offer');
+        await fill('offer');
+        let refuse!: (e: Error) => void;
+        node.held = new Promise((_r, reject) => { refuse = reject; });
+        await click(button('offer'), 'Post Offer');
+        expect(node.sent, 'on its way').toHaveLength(1);
+        await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.includes('Tools') && !b.closest('[data-testid="category-tiles-sheet"]')), 'the category field');
+        expect(byId('category-tiles-sheet'), 'the tiles').not.toBeNull();
+        await act(async () => { refuse(new Error('Not now.')); });
+        await settle();
+        await back();
+        await settle();
+        expect(byId('category-tiles-sheet'), 'the first Back closes the tiles').toBeNull();
+        expect(byId('new-post-type-sheet'), 'not the chooser').toBeNull();
+        expect(boxOf('What do you need/offer?')?.value).toBe('Lemons');
+        await back();
+        await settle();
+        expect(byId('new-post-type-sheet'), 'the next Back: the chooser').not.toBeNull();
     });
 });

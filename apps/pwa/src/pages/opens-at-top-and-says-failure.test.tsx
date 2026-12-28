@@ -22,6 +22,8 @@ import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { importIdentity, type BeanPoolIdentity } from '../lib/identity';
 import { changeContacts, resetContactsStoreForTest } from '../lib/contacts-store';
 import { SettingsPage } from './SettingsPage';
+import { openSettingsSection } from '../lib/settings-nav.test-support';
+import type { SettingsSection } from '../lib/settings-sections';
 import { PulsePage } from './PulsePage';
 import { ChannelsPage } from './ChannelsPage';
 import { ContactsPage } from './ContactsPage';
@@ -95,8 +97,9 @@ const channel = (over: Partial<api.MemberCreatorChannel>): api.MemberCreatorChan
     id: 'c1', platform: 'youtube', url: 'https://youtube.com/@riverside', handle: '@riverside', category: 'food',
     isPrimaryVideo: true, supportsAutolist: true, oauthVerifiedAt: null, syndicateToNode: true, ...over,
 });
+// Each post from its own member: these tests are about pages kept, not about one person's run folding (PulsePage.fold.test.tsx).
 const feedItem = (id: string, title: string): api.PulseFeedItem => ({
-    id, ownerPubkey: 'owner-1', url: `https://youtube.com/watch?v=${id}`, platform: 'youtube', category: 'food', title,
+    id, ownerPubkey: `owner-${id}`, url: `https://youtube.com/watch?v=${id}`, platform: 'youtube', category: 'food', title,
     thumbnailUrl: null, callsign: 'GreenThumb', avatarUrl: null, source: 'user', isVerified: false, publishedAt: null,
 } as api.PulseFeedItem);
 
@@ -126,23 +129,24 @@ afterEach(() => {
 });
 
 // ── 1. A part that opens in place opens at its top; Back puts the list back where it was ───────────────────────────
-type OpensCase = { name: string; page: () => ReactNode; ready: () => Promise<unknown>; open: () => void; opened: () => Promise<unknown>; back?: () => void };
+type OpensCase = { name: string; page: () => ReactNode; ready: () => Promise<unknown>; first?: () => void; open: () => void; opened: () => Promise<unknown>; back?: () => void };
 const settings = () => <SettingsPage identity={me} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />;
 /** A Settings row, by its button's name (the row's words, its line under them and any emoji before them). */
 const rowButton = (row: string) => ({ name: new RegExp(row.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')) });
-const settingsRow = (row: string, heading: RegExp): OpensCase => ({
+const settingsRow = (section: SettingsSection, row: string, heading: RegExp): OpensCase => ({
     name: `Settings › ${row}`,
     page: settings,
+    first: () => openSettingsSection(section),
     ready: () => screen.findByRole('button', rowButton(row)),
     open: () => fireEvent.click(screen.getByRole('button', rowButton(row))),
     opened: () => screen.findByRole('heading', { name: heading }),
     back: () => fireEvent.click(screen.getByText('← Back to Settings')),
 });
 const OPENS: OpensCase[] = [
-    settingsRow('Notification Preferences', /Notification Preferences/),
-    settingsRow('Database Health & Stats', /Database/),
-    settingsRow('Advanced / Subsystem', /Advanced/),
-    settingsRow('Manage Blocked Members', /Blocked/),
+    settingsRow('app', 'Notification Preferences', /Notification Preferences/),
+    settingsRow('system', 'Database Health & Stats', /Database/),
+    settingsRow('system', 'Advanced / Subsystem', /Advanced/),
+    settingsRow('legal', 'Manage Blocked Members', /Blocked/),
     {
         name: 'Pulse › Your channels',
         page: () => <PulsePage identity={me} onOpenProfile={() => {}} />,
@@ -171,6 +175,7 @@ const OPENS: OpensCase[] = [
 describe('a part that opens in place opens at its top (W31 = N13)', () => {
     it.each(OPENS)('$name', async (c) => {
         inBox(c.page());
+        c.first?.();
         await c.ready();
         const box = scrollBox();
         box.scrollTo(900);
@@ -181,6 +186,28 @@ describe('a part that opens in place opens at its top (W31 = N13)', () => {
         await act(async () => { c.back!(); });
         await c.ready();
         expect(box.top).toBe(900);
+    });
+
+    it('Settings, two steps in and out: the index, a section and its page each open at their top, and each Back finds its own place', async () => {
+        inBox(settings());
+        const box = scrollBox();
+        box.scrollTo(120);
+        await act(async () => { openSettingsSection('app'); });
+        expect(box.top).toBe(0);
+        box.scrollTo(640);
+        await act(async () => { fireEvent.click(screen.getByRole('button', rowButton('Notification Preferences'))); });
+        expect(box.top).toBe(0);
+        const back = () => act(async () => { fireEvent.click(screen.getByText('← Back to Settings')); });
+        await back();
+        expect(box.top).toBe(640);
+        await back();
+        expect(box.top).toBe(120);
+        // Another visit starts at the section's top, and so does the way back to it when nothing was scrolled.
+        await act(async () => { openSettingsSection('app'); });
+        expect(box.top).toBe(0);
+        await act(async () => { fireEvent.click(screen.getByRole('button', rowButton('Notification Preferences'))); });
+        await back();
+        expect(box.top).toBe(0);
     });
 });
 

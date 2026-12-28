@@ -57,6 +57,12 @@ export function ReportModal({
     // That sentence says the report did not go as asked: never in the success green.
     const [notAsAsked, setNotAsAsked] = useState(false);
     const modalCardRef = useRef<HTMLDivElement>(null);
+    // Which opening of the card this is: the browser's Back closes it mid-send (lib/chat-back.ts), though its own buttons don't.
+    const opening = useRef(0);
+    useEffect(() => {
+        opening.current += 1;
+        return () => { opening.current += 1; };
+    }, [isOpen]);
     // What became of a send: brought into view and focused, so a small screen never keeps it above the fold.
     const outcomeRef = useRef<HTMLDivElement>(null);
     useEffect(() => {
@@ -76,7 +82,9 @@ export function ReportModal({
             setSent(null);
             setNotAsAsked(false);
             const timer = setTimeout(() => {
-                modalCardRef.current?.focus();
+                // Only when nothing in the card has the focus yet: a quick send's sentence keeps it.
+                const el = modalCardRef.current;
+                if (el && !el.contains(document.activeElement)) el.focus();
             }, 50);
             return () => clearTimeout(timer);
         }
@@ -111,20 +119,27 @@ export function ReportModal({
         const finalReason = details.trim()
             ? `${selectedReason}: ${details.trim()}`
             : selectedReason;
+        const sentFrom = opening.current;
+        const gone = () => sentFrom !== opening.current;
+        // The card has gone, so there is nowhere on it to say that the report didn't go: said over whatever is there now.
+        const sayItAnyway = (words: string) => window.alert([...reportUrgentLines(finalReason), words].join('\n\n'));
         try {
             let said: void | string = undefined;
             if (onSubmitReason) said = await onSubmitReason(finalReason);
             else await reportAbuse(reporterPubkey, targetPubkey, finalReason, targetPostId, targetPulseItemId);
+            if (gone()) { if (said) sayItAnyway(said); return; }
             // A sentence of its own says the report did not go as asked.
             if (said) setUrgent(reportUrgentLines(finalReason));
             setNotAsAsked(!!said);
             setSent(said || t(REPORT_WORDS.sent));
         } catch (e) {
+            const words = reportFailureText(e, t('Failed to submit report. Please try again.'));
+            if (gone()) { sayItAnyway(words); return; }
             // The choice and the words stay, so the member can send again without retyping.
             setUrgent(reportUrgentLines(finalReason));
-            setError(reportFailureText(e, t('Failed to submit report. Please try again.')));
+            setError(words);
         } finally {
-            setSubmitting(false);
+            if (!gone()) setSubmitting(false);
         }
     }
 

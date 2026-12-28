@@ -2098,7 +2098,10 @@ export async function getConversations(myPubkey: string) {
                 defaultText: row.lastMessage
             });
         }
-        if (lastIsDmNotice) displayMsg = `${dmQuoteLabel('notice')}: ${displayMsg}`;
+        // A cancelled deal's line and a ruling were drawn above from their data, already in the member's language, so
+        // chat-line-words.ts cannot know them by their English: their label is put in that language here.
+        const drawnInLanguage = row.lastNonce === '00000' && (row.lastSysType === 'ESCROW_CANCELLED' || row.lastSysType === 'ESCROW_DISPUTE_RESOLVED');
+        if (lastIsDmNotice) displayMsg = drawnInLanguage ? t('Notice: {text}', { text: displayMsg }) : `${dmQuoteLabel('notice')}: ${displayMsg}`;
 
         const isPayer = row.txBuyerPubkey === myPubkey;
         const isPayee = row.txSellerPubkey === myPubkey;
@@ -2735,6 +2738,21 @@ export async function refreshHeldDms(myPubkey: string, community: string, still:
 }
 
 /**
+ * The name of an account the member list doesn't hold, an enterprise's: as the node gave it with a payment to it
+ * (ledger_accounts), else as one of its listings carries it. Null where the phone has neither.
+ */
+async function unlistedName(database: SQLite.SQLiteDatabase, key: string | null | undefined): Promise<string | null> {
+    if (!key) return null;
+    const found = await database.getFirstAsync<{ name: string | null }>(
+        `SELECT COALESCE(
+            (SELECT name FROM ledger_accounts WHERE public_key = ?),
+            (SELECT carried_callsign FROM posts WHERE author_pubkey = ? AND carried_callsign <> '' LIMIT 1)) AS name`,
+        [key, key]
+    );
+    return found?.name ?? null;
+}
+
+/**
  * Per-deal action items for the inbox "Action Required" section, now that conversations are
  * consolidated per-person (so action lives at the deal level, not the thread level). Derives
  * from the locally-synced marketplace_transactions + ratings, and resolves each deal to the
@@ -2764,6 +2782,7 @@ export async function getActionableDeals(myPubkey: string): Promise<any[]> {
           AND mt.status IN ('requested', 'pending', 'completed')
         ORDER BY mt.created_at DESC
     `, [myPubkey, myPubkey, myPubkey, myPubkey, myPubkey, myPubkey]);
+    for (const r of rows) r.peerCallsign ??= await unlistedName(database, r.peerPubkey);
 
     return rows.map(r => {
         const iAmBuyer = r.buyerPubkey === myPubkey;
@@ -3499,6 +3518,13 @@ async function readTransactionsCopy(database: SQLite.SQLiteDatabase, pubkey: str
         LIMIT 50
     `, [pubkey, pubkey, pubkey, pubkey, pubkey, pubkey]);
     
+    // A deal's other side that the member list doesn't name (an enterprise): the held and paid rows name it too.
+    for (const row of rows) {
+        if (!row.deal_id) continue;
+        if (row.buyer_pubkey === pubkey) row.seller_callsign ??= await unlistedName(database, row.seller_pubkey);
+        else row.buyer_callsign ??= await unlistedName(database, row.buyer_pubkey);
+    }
+
     return rows.map(row => {
         // Its name where one is known, else null: the Ledger tab then says plain words (core ledgerPeerName), never its key.
         const peerName: string | null = (row.peer_enterprise ? row.enterprise_name : null) ?? row.peer_callsign ?? null;

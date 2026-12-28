@@ -131,7 +131,7 @@ function PersonButton({ person, avatarUrl, size = 36, line, onOpen }: { person: 
             <Avatar callsign={person.callsign} avatarUrl={avatarUrl} pubkey={person.publicKey} size={size} />
             <span className="min-w-0">
                 <span data-fits data-testid="person-name" title={person.callsign} className="block truncate font-bold text-[0.875rem] leading-tight text-nature-900 dark:text-white group-hover:underline">{person.callsign}</span>
-                <span data-fits className="block truncate text-[0.6875rem] leading-tight font-medium mt-0.5 text-nature-500 dark:text-nature-400">{line}</span>
+                <span data-fits className="block truncate text-[0.6875rem] leading-tight font-medium mt-0.5 text-text-muted">{line}</span>
             </span>
         </button>
     );
@@ -486,7 +486,7 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                         className={`grow basis-[min-content] max-w-full break-words break-keep leading-tight min-h-[48px] py-2 px-1 border-none rounded-lg text-xs font-bold cursor-pointer transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
                             view === v 
                                 ? 'bg-bp-commit-fill text-bp-commit-on border border-transparent shadow-sm scale-95' 
-                                : 'bg-transparent text-nature-500 dark:text-nature-400 hover:text-nature-700 dark:hover:text-oat-50 hover:bg-oat-200 dark:hover:bg-nature-800'
+                                : 'bg-transparent text-text-muted hover:text-nature-700 dark:hover:text-oat-50 hover:bg-oat-200 dark:hover:bg-nature-800'
                         }`}
                     >
                         {v === 'invites' && knockCount > 0 ? tn(knockCount, '🎟️ Invites ({n})', '🎟️ Invites ({n})') : t(PANE_WORDS[v])}
@@ -543,10 +543,10 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                         </ul>
                     )}
                     {visibleFriends.length === 0 ? (
-                        <div className="text-center p-10 text-nature-500 dark:text-nature-400 bg-white dark:bg-nature-900 rounded-2xl border border-nature-200 dark:border-nature-800 shadow-sm mt-4">
+                        <div className="text-center p-10 text-text-muted bg-white dark:bg-nature-900 rounded-2xl border border-nature-200 dark:border-nature-800 shadow-sm mt-4">
                             <p className="text-4xl mb-3">👫</p>
                             <p className="text-[15px] font-semibold text-nature-800 dark:text-white">{t('No friends yet')}</p>
-                            <p className="text-xs mt-2 text-nature-500 dark:text-nature-400 leading-relaxed">
+                            <p className="text-xs mt-2 text-text-muted leading-relaxed">
                                 <Sentence text={t('Go to {community} to browse members and add friends.')} parts={{ community: (
                                     <button
                                         type="button"
@@ -624,7 +624,7 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                             placeholder={t('🔍 Search by name...')}
                             value={searchQuery}
                             onChange={e => setSearchQuery(e.target.value)}
-                            className="w-full min-h-[44px] p-3 rounded-xl border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-900 text-nature-900 dark:text-white text-[14px] font-medium focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none shadow-sm placeholder:text-nature-500 dark:placeholder:text-nature-400"
+                            className="w-full min-h-[44px] p-3 rounded-xl border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-900 text-nature-900 dark:text-white text-[14px] font-medium focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none shadow-sm placeholder:text-text-muted"
                         />
                         <div className="text-xs text-nature-600 dark:text-nature-300 mt-1.5 font-medium" aria-live="polite" data-testid="people-search-status">
                             {searchQuery.trim() && searchQuery.trim().length < MEMBERS_SEARCH_MIN_CHARS
@@ -685,7 +685,7 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
             )}
             {view === 'community' && onDemand !== true && (
                 <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
-                    <p className="text-[13px] font-medium text-nature-500 dark:text-nature-400 mb-4 bg-oat-50 dark:bg-nature-900 p-3 rounded-xl border border-nature-200 dark:border-nature-800 shadow-sm">
+                    <p className="text-[13px] font-medium text-text-muted mb-4 bg-oat-50 dark:bg-nature-900 p-3 rounded-xl border border-nature-200 dark:border-nature-800 shadow-sm">
                         <Sentence text={t('All members on this node. Tap {add} to add someone as a friend.')} parts={{ add: <strong className="text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-900/40 px-1.5 py-0.5 rounded shadow-sm border border-emerald-100 dark:border-emerald-800">{t('+ Add')}</strong> }} />
                     </p>
 
@@ -699,10 +699,10 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                             placeholder={t('🔍 Search members...')}
                             value={searchQuery}
                             onChange={e => setSearchQuery(e.target.value)}
-                            className="w-full p-3 rounded-xl border border-nature-200 dark:border-nature-500 bg-white dark:bg-nature-900 text-nature-900 dark:text-white text-[14px] font-medium focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none shadow-sm transition-all placeholder:text-nature-400"
+                            className="w-full p-3 rounded-xl border border-nature-200 dark:border-nature-500 bg-white dark:bg-nature-900 text-nature-900 dark:text-white text-[14px] font-medium focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none shadow-sm transition-all placeholder:text-text-muted"
                         />
                         {searchQuery && !creditShowing && (
-                            <div className="text-xs text-nature-400 mt-1.5 font-medium">
+                            <div className="text-xs text-text-muted mt-1.5 font-medium">
                                 {tn(filteredMembers.length, '{n} member found', '{n} members found')}
                             </div>
                         )}
@@ -730,7 +730,7 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                     )}
 
                     {creditShowing ? null : loading || onDemand === null ? (
-                        <p className="text-center text-nature-500 p-8 font-medium animate-pulse">{t('Loading community...')}</p>
+                        <p className="text-center text-text-muted p-8 font-medium animate-pulse">{t('Loading community...')}</p>
                     ) : membersFailed && members.length === 0 ? (
                         <p className={`${lineText} flex flex-wrap items-center gap-x-2`} data-testid="people-members-failed">
                             <span>{t("Couldn't load this community's members just now.")}</span>

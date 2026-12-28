@@ -4401,6 +4401,11 @@
   "Sign out without them": "Mag-sign out nang wala ang mga ito",
   "Signed out": "Naka-sign out na",
   "Your account is still in your community.": "Nasa komunidad mo pa rin ang iyong account.",
+  "More from {name}": "Iba pa mula kay {name}",
+  "{n} more from {name}|{n} more from {name}": {
+    "one": "{n} pa mula kay {name}",
+    "other": "{n} pa mula kay {name}"
+  },
   "Who sees it": "Sino ang makakakita",
   "Everyone": "Lahat",
   "Pick one": "Pumili ng isa",

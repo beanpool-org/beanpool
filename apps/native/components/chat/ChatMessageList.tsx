@@ -9,7 +9,7 @@
  *
  * Also here, because every chat needs them and only the DM screen had them:
  *  - day separators between calendar days (built by utils/chat-actions.buildChatListItems);
- *  - following the keyboard frame by frame as it opens;
+ *  - following the keyboard frame by frame as it opens, and keeping the thread's place as it goes;
  *  - growing the history window when the oldest loaded message comes into view (onEndReached).
  *
  * onEndReached is wired by the DM screen only. A DM reads its messages out of this phone's own database, so it
@@ -20,8 +20,8 @@
  * before this component existed.
  */
 
-import React, { useCallback } from 'react';
-import { FlatList, type NativeSyntheticEvent, type NativeScrollEvent } from 'react-native';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { FlatList, Platform, type GestureResponderEvent, type NativeSyntheticEvent, type NativeScrollEvent } from 'react-native';
 import { useKeyboardHandler } from 'react-native-keyboard-controller';
 import { scheduleOnRN } from 'react-native-worklets';
 import { isAtBottom, isDaySeparator, isRemovedRun, type ChatListItem } from '../../utils/chat-actions';
@@ -34,6 +34,14 @@ export function scrollChatToBottom(listRef: React.RefObject<FlatList<any> | null
     listRef.current?.scrollToOffset({ offset: 0, animated });
 }
 
+/** The thread's place while a line's menu opens and closes: made by useMessageMenu, given to the list by every chat screen. */
+export interface KeepPlace {
+    /** Up while the thread must not follow the keyboard to the newest line. */
+    current: boolean;
+    /** The list's own: said just before the menu closes the keyboard, maybe with the finger that held the line still down. */
+    keyboardCloses?: () => void;
+}
+
 interface Props {
     listRef: React.RefObject<FlatList<any> | null>;
     /** Already reversed and interleaved with day pills — see buildChatListItems. */
@@ -41,7 +49,7 @@ interface Props {
     styles: ChatStyles;
     renderMessage: (item: any) => React.ReactElement | null;
     /** Up while a line's menu closes the keyboard, and while Reply or Edit brings it back (useMessageMenu): neither move may take the thread off that line. */
-    keepPlaceRef?: React.RefObject<boolean>;
+    keepPlaceRef?: KeepPlace;
     onAtBottomChange?: (atBottom: boolean) => void;
     /** The oldest loaded message came into view: grow the window by a page. */
     onEndReached?: () => void;
@@ -60,18 +68,60 @@ export function ChatMessageList({
         scrollChatToBottom(listRef, animated);
     }, [listRef, keepPlaceRef]);
 
+    // Only a keyboard that comes up takes the thread to the newest line. One that goes leaves it where it is: the list grows
+    // upwards over its last line, so a member reading older messages keeps their place (walk of 28 Dec 2026). The height says
+    // which way it goes, and a word that changes no height moves nothing. Android's library repeats its last one each time a
+    // window over the chat closes (a line's menu, a report, a photo seen whole: ModalAttachedWatcher.kt, on dismiss). An
+    // iPhone says the keyboard is coming, at the height it has already, as a member starts to type (measured, iOS 26.5).
+    // The one exception is a start with the keyboard up because the cursor has moved to another box.
+    const keyboardAt = useRef(0);
+    const comingUp = useRef(false);
+    const cursorIn = useRef<number | undefined>(undefined);
+    const keyboardStarts = useCallback((to: number, box: number | undefined) => {
+        // Android says a start at the same height for a moved cursor only; an iPhone's names the box it is in.
+        const moved = Platform.OS === 'android' || box !== cursorIn.current;
+        cursorIn.current = box;
+        comingUp.current = to > keyboardAt.current || (to > 0 && to === keyboardAt.current && moved);
+    }, []);
+    const followKeyboard = useCallback((height: number, ended: boolean) => {
+        if (height !== keyboardAt.current) comingUp.current = height > keyboardAt.current;
+        keyboardAt.current = height;
+        const follow = comingUp.current;
+        if (ended) comingUp.current = false;
+        if (follow) scrollToBottom(false);
+    }, [scrollToBottom]);
+
     // Keep the newest messages pinned to the bottom as the keyboard slides in, following it frame by frame
     // (WhatsApp-style) instead of a single delayed jump that lands before the avoid-view padding has settled.
     useKeyboardHandler({
-        onMove: () => {
+        onStart: (e) => {
             'worklet';
-            scheduleOnRN(scrollToBottom, false);
+            scheduleOnRN(keyboardStarts, e.height, e.target);
         },
-        onEnd: () => {
+        onMove: (e) => {
             'worklet';
-            scheduleOnRN(scrollToBottom, false);
+            scheduleOnRN(followKeyboard, e.height, false);
         },
-    }, [scrollToBottom]);
+        onEnd: (e) => {
+            'worklet';
+            scheduleOnRN(followKeyboard, e.height, true);
+        },
+    }, [keyboardStarts, followKeyboard]);
+
+    // Android: the finger that holds a line is often still down as its menu closes the keyboard. The list grows under it, and
+    // the scroll view takes that for a drag: the thread slid up to a keyboard's height towards the newest line. So it takes
+    // no drag from then until that finger is lifted. After a tap no finger is down, and nothing changes.
+    const fingerDown = useRef(false);
+    const [noDrag, setNoDrag] = useState(false);
+    useEffect(() => {
+        if (!keepPlaceRef || Platform.OS !== 'android') return;
+        keepPlaceRef.keyboardCloses = () => { if (fingerDown.current) setNoDrag(true); };
+        return () => { keepPlaceRef.keyboardCloses = undefined; };
+    }, [keepPlaceRef]);
+    const onFinger = useCallback((e: GestureResponderEvent) => {
+        fingerDown.current = e.nativeEvent.touches.length > 0;
+        if (!fingerDown.current) setNoDrag(false);
+    }, []);
 
     const renderItem = useCallback(({ item }: { item: ChatListItem }) => {
         if (isDaySeparator(item)) return <ChatDaySeparator label={item.label} styles={styles} />;
@@ -94,6 +144,10 @@ export function ChatMessageList({
                 showsVerticalScrollIndicator={false}
                 keyboardShouldPersistTaps="handled"
                 inverted
+                scrollEnabled={!noDrag}
+                onTouchStart={onFinger}
+                onTouchEnd={onFinger}
+                onTouchCancel={onFinger}
                 initialNumToRender={15}
                 windowSize={9}
                 onScroll={onAtBottomChange ? onScroll : undefined}

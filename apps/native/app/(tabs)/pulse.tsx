@@ -20,6 +20,8 @@
  * - One add button, Add to Pulse, bottom right as the Market's ADD POST; none on the worldwide community until adding
  *   there has rules for new people (§3.2, §3.8; core pulseAddsHere).
  * - Responsive at 320dp and 1.3x font scale with pull-to-refresh & infinite cursor scroll.
+ * - At most three posts in a row from one person; the rest of the run is one row that opens them (core pulse-fold.ts, the
+ *   web's rule). A post Home sends the member to (`?open=<id>`) opens the row it is folded in.
  */
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
@@ -30,15 +32,14 @@ import {
     Pressable,
     FlatList,
     ActivityIndicator,
-    RefreshControl,
     Animated,
     ScrollView,
     useWindowDimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import * as Haptics from 'expo-haptics';
-import { CATEGORIES, PULSE_PAGE_WORDS, formatNumber, isPulseKnowledgeCard, pulseAddsHere, t, tn, word, type ChannelCategory, type WordKey } from '@beanpool/core';
+import { CATEGORIES, PULSE_PAGE_WORDS, formatNumber, isPulseKnowledgeCard, pulseAddsHere, pulseFoldAwaitsNextPage, pulseFoldHiding, pulseFoldRows, t, tn, togglePulseFold, word, type ChannelCategory, type PulseFold, type PulseFoldRow as FoldRowData, type PulseOpenFolds, type WordKey } from '@beanpool/core';
 import { useIdentity } from '../IdentityContext';
 import { useTheme, useStyles } from '../ThemeContext';
 import {
@@ -52,15 +53,16 @@ import {
     type PulseFeedItem,
 } from '../../utils/pulse';
 import { PulseFeedCard } from '../../components/PulseFeedCard';
+import { PulseFoldRow } from '../../components/PulseFoldRow';
 import { PulseKnowledgeCard } from '../../components/PulseKnowledgeCard';
 import { pulseLineWords } from '../../components/pulse-lines';
-import { pulseVideoViewabilityChanged } from '../../utils/pulse-video-player';
+import { pulseVideoViewabilityChanged, stopPulseVideo } from '../../utils/pulse-video-player';
 import { PageTitle, useTabRetapScrollTop } from '../../components/PageTitle';
 import { useNodeProfile } from '../../utils/use-node-profile';
 import { fabClearanceDp } from '../../utils/fab-band';
 import { FloatingAddButton } from '../../components/FloatingAddButton';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useQuickReturn, QuickReturnBlock } from '../../components/QuickReturn';
+import { useQuickReturn, QuickReturnBlock, QuickReturnRefreshControl } from '../../components/QuickReturn';
 import { SWITCH_LABEL_MIN_SCALE, switchLabel, switchLines } from '../../utils/switch-label';
 
 type LaneId = 'neighbours' | 'local' | 'learn';
@@ -153,6 +155,8 @@ export default function PulseScreen() {
     // through when the member went to chip B and back to A while A's pull-to-refresh was still reading (as the web's,
     // Sonnet on #3462).
     const feedRead = useRef(0);
+    // The read whose pages the list holds: a chip or lane just tapped leaves the old list and its cursor on screen.
+    const listRead = useRef(0);
 
     const loadFeed = useCallback(async (isRefresh = false, currentLane = lane, category = selectedCategory) => {
         const read = ++feedRead.current;
@@ -177,6 +181,7 @@ export default function PulseScreen() {
             // A chip or lane switched, or a newer read began, while this one was out: its answer is not the list now.
             if (!stillNewest()) return;
 
+            listRead.current = read;
             setItems(pulseItemsOf(res));
             setNextCursor(res.nextCursor);
             // A read that came back is the list now: an earlier Load more's failure is not said under it (as the web's).
@@ -203,8 +208,11 @@ export default function PulseScreen() {
         await loadFeed(true, lane, selectedCategory);
     };
 
+    // Set at once, where `loadingMore` is only set for the next draw: the list's end and a fold can both ask in one.
+    const moreAsked = useRef(false);
     const handleLoadMore = async () => {
-        if (loadingMore || !nextCursor || loading || refreshing) return;
+        if (moreAsked.current || loadingMore || !nextCursor || loading || refreshing) return;
+        moreAsked.current = true;
         setLoadingMore(true);
         setMoreFailed(false);
         // A page of the list as it is now: a chip or lane tapped, or a new read of the list, since makes it another list's.
@@ -230,9 +238,47 @@ export default function PulseScreen() {
             console.warn('[PulseScreen] Failed to load more items:', e);
             if (feedRead.current === read) setMoreFailed(true);
         } finally {
+            moreAsked.current = false;
             setLoadingMore(false);
         }
     };
+
+    // What the list draws: at most three posts in a row from one person, the rest of the run as one row.
+    const [openFolds, setOpenFolds] = useState<PulseOpenFolds>([]);
+    const rows = pulseFoldRows(visibleItems, { open: openFolds, hasMore: !!nextCursor });
+    const handleToggleFold = (fold: PulseFold<PulseFeedItem>) => {
+        void Haptics.selectionAsync().catch(() => {});
+        // A video in a post being folded away stops with it.
+        if (fold.open) for (const hidden of fold.hidden) stopPulseVideo(hidden.id);
+        setOpenFolds(open => togglePulseFold(open, fold));
+    };
+
+    // A page that lands wholly inside a closed fold at the end moves nothing, so the list's end is never reached again: the
+    // next page is asked for here until something new shows. Each cursor once per read; a failure leaves it to Retry.
+    const awaitsNext = pulseFoldAwaitsNextPage(rows);
+    const foldAsked = useRef('');
+    useEffect(() => {
+        if (!awaitsNext || moreFailed || loading || refreshing || loadingMore || listRead.current !== feedRead.current) return;
+        const asking = `${feedRead.current}:${nextCursor}`;
+        if (foldAsked.current === asking) return;
+        foldAsked.current = asking;
+        void handleLoadMore();
+    }, [awaitsNext, nextCursor, moreFailed, loading, refreshing, loadingMore]);
+
+    // Home's Pulse card names the post tapped (`?open=`): when it sits in a fold, the fold opens, whichever page it comes on.
+    const { open: openParam } = useLocalSearchParams<{ open?: string }>();
+    const [reveal, setReveal] = useState<string | null>(null);
+    useEffect(() => {
+        if (!openParam) return;
+        setReveal(openParam);
+        router.setParams({ open: undefined });
+    }, [openParam]);
+    useEffect(() => {
+        if (!reveal || loading) return;
+        const fold = pulseFoldHiding(rows, reveal);
+        if (fold) setOpenFolds(open => togglePulseFold(open, fold));
+        if (fold || rows.some(r => r.kind === 'item' && r.item.id === reveal)) setReveal(null);
+    }, [reveal, rows, loading]);
 
     const handleSelectCategory = (cat: ChannelCategory | 'all') => {
         if (cat === selectedCategory) return;
@@ -583,32 +629,37 @@ export default function PulseScreen() {
                 <Animated.FlatList
                     ref={listRef}
                     {...qr.listProps}
-                    data={visibleItems}
-                    keyExtractor={(item: any) => item.id}
+                    data={rows}
+                    // A post's key is its id: the video rule above reads these keys.
+                    keyExtractor={(row: any) => row.kind === 'item' ? row.item.id : row.fold.key}
                     // `nodeUrl`: each card's pictures are asked of the community its item came from, never the one in use as it is drawn.
-                    renderItem={({ item, item: { nodeUrl } }: { item: PulseFeedItem }) => isPulseKnowledgeCard(item) ? (
-                        // Local knowledge's card first, before anything else reads the item (amended §3.8): it has no owner,
-                        // no link and nothing to hide or report, so the creator's card must never draw it.
-                        <PulseKnowledgeCard item={item} nodeUrl={nodeUrl} />
-                    ) : (
-                        <PulseFeedCard
-                            item={item}
-                            currentPubkey={identity?.publicKey}
-                            onMute={handleMute}
-                            onDelete={handleDelete}
-                            onReport={handleReport}
-                            nodeUrl={nodeUrl}
-                        />
-                    )}
+                    renderItem={({ item: row }: { item: FoldRowData<PulseFeedItem> }) => {
+                        if (row.kind === 'fold') return <PulseFoldRow fold={row.fold} onToggle={handleToggleFold} />;
+                        const { item, item: { nodeUrl } } = row;
+                        return isPulseKnowledgeCard(item) ? (
+                            // Local knowledge's card first, before anything else reads the item (amended §3.8): it has no owner,
+                            // no link and nothing to hide or report, so the creator's card must never draw it.
+                            <PulseKnowledgeCard item={item} nodeUrl={nodeUrl} />
+                        ) : (
+                            <PulseFeedCard
+                                item={item}
+                                currentPubkey={identity?.publicKey}
+                                onMute={handleMute}
+                                onDelete={handleDelete}
+                                onReport={handleReport}
+                                nodeUrl={nodeUrl}
+                            />
+                        );
+                    }}
                     contentContainerStyle={[styles.listContent, { paddingTop: styles.listContent.padding + qr.listInset, paddingBottom: fabClearanceDp(fontScale, insets.bottom) }]}
                     ListHeaderComponent={errorBox}
                     refreshControl={
-                        <RefreshControl
+                        <QuickReturnRefreshControl
+                            qr={qr}
                             refreshing={refreshing}
                             onRefresh={handleRefresh}
                             tintColor={colors.brand.primary}
                             colors={[colors.brand.primary]}
-                            progressViewOffset={qr.listInset}
                         />
                     }
                     onViewableItemsChanged={handleViewableItemsChanged}

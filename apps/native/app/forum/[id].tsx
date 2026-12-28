@@ -334,10 +334,12 @@ export default function ForumTopicScreen() {
         const post = m.post;
         const mine = post.writer.publicKey === me;
         if (m.confirm === 'block') {
+            // The writer named as in the rows around it, community label and all.
+            const counted = blockCountLine(name(post));
             return [
                 [t(TOPIC_WORDS.blockSure, { name: name(post) }), null],
                 // What the moderators see of a block, the Block sheet's line (core member-report.ts).
-                ...(blockCountLine(post.writer.name) ? [[blockCountLine(post.writer.name)!, null] as [string, null]] : []),
+                ...(counted ? [[counted, null] as [string, null]] : []),
                 // Blocking the topic's own writer takes their topic away for this member: the list says why.
                 [t(TOPIC_WORDS.block, { name: name(post) }), () => void act(() => blockUser(post.writer.publicKey), t(TOPIC_WORDS.goneBlocked, { name: name(post) })), true],
                 [t(TOPIC_WORDS.cancel), () => setMenu(null)],

@@ -520,6 +520,16 @@ describe.each(LOOKS)('a topic in %s (%s)', (_name, set) => {
         expectHoldsSmall(host);
     });
 
+    it('the block confirmation names a writer the same way in every row, community label and all', async () => {
+        const labelled = { ...writer('d'.repeat(64), 'Dax'), label: { kind: 'community', community: 'Riverside' } };
+        node.topic = { ...TOPIC, posts: TOPIC.posts.map((p) => (p.number === 3 ? { ...p, writer: labelled } : p)) };
+        const host = await render(set, ForumTopicScreen);
+        await press(byId(host, 'forum-post-menu-3'));
+        await press(Array.from(byId(host, 'forum-menu').querySelectorAll('button')).find((b) => words(b) === 'Block Dax · Riverside')!);
+        expect(words(byId(host, 'forum-menu'))).toContain('Block Dax · Riverside? You won’t see their posts or messages.');
+        expect(words(byId(host, 'forum-menu'))).toContain('Your moderators see how many members have blocked Dax · Riverside, not who.');
+    });
+
     it('each post\'s ⋯ offers what the web\'s does, only where it applies: another\'s post Reply, Copy, Report, Block; mine Reply, Copy, Remove', async () => {
         const host = await render(set, ForumTopicScreen);
         const menuWords = () => Array.from(byId(host, 'forum-menu').querySelectorAll('button')).map(words);

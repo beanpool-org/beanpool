@@ -232,6 +232,15 @@ describe('a topic', () => {
         expect(screen.queryByTestId('forum-told')).toBeNull();
     });
 
+    it('the block confirmation names a writer the same way in every row, community label and all', async () => {
+        state.posts = [state.posts[0], post(2, 'I have runner beans.', { writer: { publicKey: 'ben-key', name: 'Ben', label: { kind: 'community', community: 'Riverside' } } })];
+        await openTopic();
+        fireEvent.click(screen.getByTestId('forum-post-menu-2'));
+        fireEvent.click(within(screen.getByTestId('forum-menu')).getByRole('button', { name: 'Block Ben · Riverside' }));
+        expect(screen.getByTestId('forum-menu')).toHaveTextContent('Block Ben · Riverside? You won’t see their posts or messages.');
+        expect(screen.getByTestId('forum-menu')).toHaveTextContent('Your moderators see how many members have blocked Ben · Riverside, not who.');
+    });
+
     it('Report sends a report naming the forum post; Block asks first, then blocks its writer', async () => {
         await openTopic();
         fireEvent.click(screen.getByTestId('forum-post-menu-2'));

@@ -9,6 +9,7 @@ import * as api from '../lib/api';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { resetGroupChatLockStoreForTest } from '../lib/group-chat-lock-store';
 import { forgetGroupKeys } from '../lib/group-chat-keys';
+import { pressInMessageMenu } from '../message-menu.test-support';
 
 vi.mock('../lib/api', async () => {
     const actual = await vi.importActual('../lib/api');
@@ -76,10 +77,11 @@ describe('EventChat: a link in a line', () => {
         let notPrevented = true;
         await act(async () => { notPrevented = fireEvent.click(link); });
         expect(notPrevented).toBe(true);
+        expect(screen.queryByTestId('message-menu')).toBeNull();
         expect(writeText).not.toHaveBeenCalled();
 
         const line = link.closest('li') as HTMLElement;
-        await act(async () => { fireEvent.click(within(line).getByRole('button', { name: 'Copy message' })); });
+        await pressInMessageMenu(line, 'copy');
         expect(writeText).toHaveBeenCalledWith('www.beanpool.org');
     });
 

@@ -26,6 +26,7 @@ import { resetGroupChatLockStoreForTest } from '../lib/group-chat-lock-store';
 import { forgetGroupKeys } from '../lib/group-chat-keys';
 import * as api from '../lib/api';
 import { isUserBlocked } from '../lib/blocklist';
+import { messageOffers, pressInMessageMenu } from '../message-menu.test-support';
 
 if (typeof window !== 'undefined' && window.HTMLElement) {
     window.HTMLElement.prototype.scrollIntoView = vi.fn();
@@ -140,14 +141,9 @@ describe('Web one-to-one chats: Delete own line', () => {
         await openChat(anaIdentity);
         const anaLine = (await screen.findByText('See you at the library at 3pm')).closest('[id^="msg-"]') as HTMLElement;
 
-        // Author sees Delete button
-        const delBtn = within(anaLine).getByRole('button', { name: 'Delete message' });
-        expect(delBtn).toBeInTheDocument();
-
-        // Clicking Delete opens confirm dialog with phone's DM wording
-        await act(async () => {
-            fireEvent.click(delBtn);
-        });
+        // Author sees Delete in the message's menu; pressing it opens the confirm dialog with phone's DM wording
+        expect(messageOffers(anaLine)).toContain('delete');
+        await pressInMessageMenu(anaLine, 'delete');
 
         const dialog = screen.getByRole('dialog');
         expect(within(dialog).getByText('Delete for everyone?')).toBeInTheDocument();
@@ -159,9 +155,7 @@ describe('Web one-to-one chats: Delete own line', () => {
         expect(screen.getByText('See you at the library at 3pm')).toBeInTheDocument();
 
         // Click Delete again and confirm
-        await act(async () => {
-            fireEvent.click(delBtn);
-        });
+        await pressInMessageMenu(anaLine, 'delete');
         const dialog2 = screen.getByRole('dialog');
         await act(async () => {
             fireEvent.click(within(dialog2).getByRole('button', { name: 'Delete' }));
@@ -174,9 +168,8 @@ describe('Web one-to-one chats: Delete own line', () => {
         expect(screen.queryByText('See you at the library at 3pm')).toBeNull();
         // A deleted line offers no Reply, React or Report (the node refuses a reaction to it), as on the phone
         const goneLine = screen.getByText('This message was deleted').closest('[id^="msg-"]') as HTMLElement;
-        for (const name of ['Reply to message', 'React to message', 'Report message', 'Delete message']) {
-            expect(within(goneLine).queryByRole('button', { name })).toBeNull();
-        }
+        expect(messageOffers(goneLine)).toEqual([]);
+        expect(within(goneLine).queryAllByRole('button')).toHaveLength(0);
 
         // Ben also sees the line as deleted ("for both of you")
         cleanup();
@@ -193,7 +186,7 @@ describe('Web one-to-one chats: Delete own line', () => {
         render(<MessagesPage identity={anaIdentity} openConversationId={CONV} />);
         const line = (await screen.findByText('Bring the ladder please')).closest('[id^="msg-"]') as HTMLElement;
 
-        expect(within(line).queryByRole('button', { name: 'Delete message' })).toBeNull();
+        expect(messageOffers(line)).toEqual(['copy']);
     });
 
     it("others' lines in a DM offer no Delete button", async () => {
@@ -203,7 +196,7 @@ describe('Web one-to-one chats: Delete own line', () => {
         await openChat(anaIdentity);
         const benLine = (await screen.findByText('I will bring the books')).closest('[id^="msg-"]') as HTMLElement;
 
-        expect(within(benLine).queryByRole('button', { name: 'Delete message' })).toBeNull();
+        expect(messageOffers(benLine)).toEqual(['react', 'reply', 'copy', 'report']);
     });
 
     it('enterprise chats offer no Delete button', async () => {
@@ -232,7 +225,8 @@ describe('Web one-to-one chats: Delete own line', () => {
         await openChat(anaIdentity, ENT_ID);
         const line = (await screen.findByText('Bread is fresh out of the oven')).closest('[id^="msg-"]') as HTMLElement;
 
-        expect(within(line).queryByRole('button', { name: 'Delete message' })).toBeNull();
+        expect(messageOffers(line)).not.toContain('delete');
+        expect(messageOffers(line)).toContain('copy');
     });
 
     it('event chats offer no Delete button', async () => {
@@ -259,8 +253,8 @@ describe('Web one-to-one chats: Delete own line', () => {
         ];
 
         render(<MessagesPage identity={anaIdentity} openConversationId={EVT_ID} />);
-        await screen.findByText('Bringing apples');
 
-        expect(screen.queryByRole('button', { name: 'Delete message' })).toBeNull();
+        // Ana hosts it: the host's Remove, never Delete.
+        expect(messageOffers(await screen.findByText('Bringing apples'))).toEqual(['copy', 'remove']);
     });
 });

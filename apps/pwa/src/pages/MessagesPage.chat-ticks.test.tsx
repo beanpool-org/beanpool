@@ -130,8 +130,8 @@ describe("Web chats: your own bubble, its time and its ticks", () => {
         expect(tick.getAttribute('data-state')).toBe('sent');
         expect(tick.style.color).toBe('var(--bp-bubble-meta)');
         expect(within(theirs).queryByTestId('chat-tick')).toBeNull();
-        // The words beside them are the bubble's ink too, never white on the pale tint.
-        expect(within(mine).getByRole('button', { name: 'Reply to message' }).style.color).toBe('var(--bp-bubble-ink)');
+        // Nothing to press is drawn in a bubble any more (CH8): its actions are in its menu.
+        for (const bubble of [mine, theirs]) expect(within(bubble).queryAllByRole('button')).toHaveLength(0);
     });
 
     it('draws two read ticks in `read` once the other person has read the line', async () => {

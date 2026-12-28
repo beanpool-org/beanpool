@@ -11,7 +11,7 @@
  *      them; a `missing` list naming them gets them no top-up (top-ups only to the epoch's signed record's members);
  *   3. across clients: Ana's web line opens with the phone's own crypto module (apps/native/utils/group-chat-crypto.ts)
  *      under Ben's key in the phone's form, and a line the phone module seals as Ben is drawn under Ben on the web;
- *   1b. a member reports someone else's line (group chat photos S6): Report under it, the report card at 320 px with 1.3x
+ *   1b. a member reports someone else's line (group chat photos S6): Report in its menu, the report card at 320 px with 1.3x
  *      text in light and dark, and the node holds one report naming that line with its key, which opens that line alone;
  *   4. the review of #1816's checks: R1 an unsealed row in a locked chat is "Unverified"; R2 a held group opened from
  *      Home's "Your groups", left out of the node's list while the node answers the event-chat route, opens as its group
@@ -246,11 +246,22 @@ async function main() {
         check(readable.length === 0, `no readable words in the messages table (${readable.length} rows readable)`);
 
         console.log('1b. Ana reports Ben\'s line, with its key (S6)');
-        const reportOn = a.page.getByRole('button', { name: 'Report message' });
-        check(await reportOn.count() === 1, `Report is offered under Ben's line, and not under Ana's own (${await reportOn.count()})`);
-        await reportOn.first().scrollIntoViewIfNeeded();
-        await shot(a.page, '1b-ana-report-under-bens-line');
-        await reportOn.first().click();
+        /** The menu of the line with these words, opened with a right-click (components/ChatMessageMenu.tsx). */
+        const menuOf = async (page, said) => {
+            await page.getByTestId('chat-bubble').filter({ hasText: said }).click({ button: 'right' });
+            const menu = page.getByTestId('message-menu');
+            await menu.waitFor({ timeout: 10_000 });
+            return menu;
+        };
+        const mine = await menuOf(a.page, 'Working bee Saturday at nine');
+        const onMine = await mine.getByTestId('message-menu-report').count();
+        await a.page.keyboard.press('Escape');
+        await mine.waitFor({ state: 'detached', timeout: 10_000 });
+        const onBens = (await menuOf(a.page, 'I will bring the gloves')).getByTestId('message-menu-report');
+        check(onMine === 0 && await onBens.count() === 1, `Report is in Ben's line's menu, and not in Ana's own (${onMine}, ${await onBens.count()})`);
+        await noSidewaysScroll(a.page, "Ben's line's menu");
+        await shot(a.page, '1b-ana-report-in-bens-lines-menu');
+        await onBens.click();
         const card = a.page.getByRole('dialog');
         await card.getByText('Report this message').waitFor({ timeout: 10_000 });
         const note = await card.getByTestId('report-note').textContent();
@@ -287,9 +298,9 @@ async function main() {
         const dark = await openAs(browser, node.origin, ana, 'dark');
         await openGroupChat(dark.page, node, 'Garden group');
         await dark.page.getByText('I will bring the gloves').waitFor({ timeout: 20_000 });
-        await dark.page.getByRole('button', { name: 'Report message' }).first().scrollIntoViewIfNeeded();
-        await shot(dark.page, '1b-ana-report-under-bens-line-dark');
-        await dark.page.getByRole('button', { name: 'Report message' }).first().click();
+        const darkMenu = await menuOf(dark.page, 'I will bring the gloves');
+        await shot(dark.page, '1b-ana-report-in-bens-lines-menu-dark');
+        await darkMenu.getByTestId('message-menu-report').click();
         await dark.page.getByRole('dialog').getByText('Report this message').waitFor({ timeout: 10_000 });
         await dark.page.getByRole('dialog').getByRole('button', { name: 'Spam or scam' }).click();
         await noSidewaysScroll(dark.page, "Ana's report card, dark");

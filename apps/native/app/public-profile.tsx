@@ -618,7 +618,9 @@ export default function PublicProfileScreen() {
     const isPerson = profile?.public_key === pubKeyStr || trust?.publicKey === pubKeyStr || !enterprisesOn(nodeProfile?.features);
     // What the title says; a sentence with words of its own for no name ("Hey there!") asks `knownName`.
     const callsignStr = knownName
-        ?? (isSelf ? (ownShown ? t('You') : undefined) : isPerson ? t('A member') : ledgerPeerName({}));
+        ?? (isSelf ? (ownShown ? t('You') : undefined) : membersOnDemand ? (isPerson ? t('A member') : ledgerPeerName({})) : undefined);
+    // The title is never a blank on any community; a sentence about them keeps its own words for no name.
+    const titleStr = callsignStr ?? (isSelf ? undefined : isPerson ? t('A member') : ledgerPeerName({}));
     const [cardUnreachable, setCardUnreachable] = useState(false);
 
     useEffect(() => {
@@ -1132,10 +1134,10 @@ export default function PublicProfileScreen() {
                 {/* Banner */}
                 <View style={styles.banner}>
                     <View style={styles.avatarRing}>
-                        <MemberAvatar avatarUrl={ownShown ? own.avatarUrl : profile?.avatar_url} updatedAt={ownShown ? own.updatedAt : undefined} pubkey={pubKeyStr || ''} callsign={callsignStr || '?'} size={80} enlargeable />
+                        <MemberAvatar avatarUrl={ownShown ? own.avatarUrl : profile?.avatar_url} updatedAt={ownShown ? own.updatedAt : undefined} pubkey={pubKeyStr || ''} callsign={titleStr || '?'} size={80} enlargeable />
                     </View>
                     <View style={styles.nameRow}>
-                        <Text style={styles.callsignText} numberOfLines={1}>{callsignStr}</Text>
+                        <Text style={styles.callsignText} numberOfLines={1}>{titleStr}</Text>
                         {/* The tick for a member this phone holds a card for, or the node answered for: never for a key nobody answered about. */}
                         {(isSelf || hasCard || !!trust) && (
                             <MaterialCommunityIcons name="check-decagram" size={22} color={colors.brand.primary} style={{ marginLeft: 6, marginTop: 2, flexShrink: 0 }} />
@@ -1175,7 +1177,7 @@ export default function PublicProfileScreen() {
                             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 }}>
                                 <Text style={styles.blockedEmoji}>🚫</Text>
                                 <Text style={styles.blockedText}>
-                                    {t('You blocked {name}.', { name: callsignStr || '…' })}
+                                    {t('You blocked {name}.', { name: titleStr || '…' })}
                                 </Text>
                             </View>
                             <Pressable

@@ -20,8 +20,8 @@
  * before this component existed.
  */
 
-import React, { useCallback } from 'react';
-import { FlatList, type NativeSyntheticEvent, type NativeScrollEvent } from 'react-native';
+import React, { useCallback, useRef } from 'react';
+import { FlatList, Platform, type NativeSyntheticEvent, type NativeScrollEvent } from 'react-native';
 import { useKeyboardHandler } from 'react-native-keyboard-controller';
 import { scheduleOnRN } from 'react-native-worklets';
 import { isAtBottom, isDaySeparator, isRemovedRun, type ChatListItem } from '../../utils/chat-actions';
@@ -60,18 +60,37 @@ export function ChatMessageList({
         scrollChatToBottom(listRef, animated);
     }, [listRef, keepPlaceRef]);
 
+    // Android: each time a window over the chat closes (a line's menu, a report, a photo seen whole), the keyboard library
+    // says its last movement and its end again, though the keyboard has not moved (ModalAttachedWatcher.kt, on dismiss), and
+    // the thread went to the newest line under a member reading an older one. A real slide says it starts, or gives a new
+    // height; a word that does neither moves nothing. An iPhone's library sends no such word, and is followed as it always was.
+    const keyboardAt = useRef(0);
+    const sliding = useRef(false);
+    const keyboardStarts = useCallback(() => { sliding.current = true; }, []);
+    const followKeyboard = useCallback((height: number, ended: boolean) => {
+        if (height !== keyboardAt.current) sliding.current = true;
+        keyboardAt.current = height;
+        const moved = sliding.current || Platform.OS !== 'android';
+        if (ended) sliding.current = false;
+        if (moved) scrollToBottom(false);
+    }, [scrollToBottom]);
+
     // Keep the newest messages pinned to the bottom as the keyboard slides in, following it frame by frame
     // (WhatsApp-style) instead of a single delayed jump that lands before the avoid-view padding has settled.
     useKeyboardHandler({
-        onMove: () => {
+        onStart: () => {
             'worklet';
-            scheduleOnRN(scrollToBottom, false);
+            scheduleOnRN(keyboardStarts);
         },
-        onEnd: () => {
+        onMove: (e) => {
             'worklet';
-            scheduleOnRN(scrollToBottom, false);
+            scheduleOnRN(followKeyboard, e.height, false);
         },
-    }, [scrollToBottom]);
+        onEnd: (e) => {
+            'worklet';
+            scheduleOnRN(followKeyboard, e.height, true);
+        },
+    }, [keyboardStarts, followKeyboard]);
 
     const renderItem = useCallback(({ item }: { item: ChatListItem }) => {
         if (isDaySeparator(item)) return <ChatDaySeparator label={item.label} styles={styles} />;

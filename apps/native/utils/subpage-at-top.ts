@@ -5,7 +5,7 @@
  * each new part opens at its top, and coming back to `home` puts the list where the member left it, or where a page's
  * link said (`landHomeAt`: the delete page's Holiday Mode).
  */
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, type RefObject } from 'react';
 
 type Scrollable = { scrollTo: (to: { y: number; animated?: boolean }) => void };
 type ScrollEvent = { nativeEvent: { contentOffset: { y: number } } };
@@ -32,4 +32,21 @@ export function useSubpageAtTop<R extends Scrollable, P>(part: P, home: P) {
     }, [part, home]);
     const landHomeAt = useCallback((y: number) => { homeY.current = Math.max(0, y); }, []);
     return { ref, onScroll, landHomeAt };
+}
+
+/**
+ * A page whose words change in place, its part the same (the sign-out sheet, then its question): the new words kept the scroll
+ * their button was tapped at, their title under the header (walk of 1.4.12, A8). Each new `step` scrolls to where `topOf` says
+ * its words begin, or stays for null. Not to 0: the identity card is there, and on a small phone it fills the screen.
+ */
+export function useStepAtTop<S>(view: RefObject<Scrollable | null>, step: S, topOf: (step: S) => number | null) {
+    const was = useRef(step);
+    const top = useRef(topOf);
+    top.current = topOf;
+    useEffect(() => {
+        if (Object.is(was.current, step)) return;
+        was.current = step;
+        const y = top.current(step);
+        if (y !== null) view.current?.scrollTo({ y: Math.max(0, y), animated: false });
+    }, [view, step]);
 }

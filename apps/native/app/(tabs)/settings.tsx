@@ -1963,22 +1963,21 @@ export default function SettingsScreen() {
             )}
 
             {/* Owners, admins and moderators only — the node answers the role; see components/NodeAdminEntry.tsx. The first row of the
-                index, and the group that row opens: one part, so opening it asks nothing again. */}
-            {(at === 'index' || at === 'admin') && (
-                <NodeAdminEntry
-                    styles={at === 'admin' ? { ...styles, sectionHeader: styles.pageHeading } : styles}
-                    fallbackCommunityName={protectionNodeLabel}
-                    onAppLockTurnedOn={onAppLockTurnedOn}
-                    onRoleChange={(r) => {
-                        const holds = canManageNode(r);
-                        setRoleAsk(holds ? 'role' : 'none');
-                        if (!holds) setSection((s) => (s === 'admin' ? null : s));
-                    }}
-                    activeFeatures={activeFeatures}
-                    asRow={at === 'index' ? () => setSection('admin') : undefined}
-                    onLeave={comeBackHere}
-                />
-            )}
+                index, and the group that row opens: one part, there for as long as Settings is, so neither asks the node again. */}
+            <NodeAdminEntry
+                styles={at === 'admin' ? { ...styles, sectionHeader: styles.pageHeading } : styles}
+                fallbackCommunityName={protectionNodeLabel}
+                onAppLockTurnedOn={onAppLockTurnedOn}
+                onRoleChange={(r) => {
+                    const holds = canManageNode(r);
+                    setRoleAsk(holds ? 'role' : 'none');
+                    if (!holds) setSection((s) => (s === 'admin' ? null : s));
+                }}
+                activeFeatures={activeFeatures}
+                hidden={at !== 'index' && at !== 'admin'}
+                asRow={at === 'index' ? () => setSection('admin') : undefined}
+                onLeave={comeBackHere}
+            />
 
             {at === 'index' && (
                 <>

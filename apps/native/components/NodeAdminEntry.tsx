@@ -49,7 +49,7 @@ interface MenuStyles {
     menuIconWrap: any; menuIcon: any; menuText: any; menuSub: any; menuChevron: any;
 }
 
-export function NodeAdminEntry({ styles, fallbackCommunityName, onAppLockTurnedOn, onRoleChange, activeFeatures, asRow, onLeave }: {
+export function NodeAdminEntry({ styles, fallbackCommunityName, onAppLockTurnedOn, onRoleChange, activeFeatures, hidden, asRow, onLeave }: {
     styles: MenuStyles;
     fallbackCommunityName?: string | null;
     /** Settings' App Lock switch, told when this turned App Lock on for a role holder. */
@@ -57,6 +57,8 @@ export function NodeAdminEntry({ styles, fallbackCommunityName, onAppLockTurnedO
     /** Told when the role is determined or changed, so Settings knows whether to draw the Community section for non-role holders. */
     onRoleChange?: (role: ManageRole | null) => void;
     activeFeatures?: NodeFeatures | null;
+    /** Another section or page of Settings is open: nothing is drawn, and the role is kept, so the index has its first row at once on Back. */
+    hidden?: boolean;
     /** Settings' index draws the group as one row, the first, which opens it. */
     asRow?: () => void;
     /** Told as a row opens another screen, so Back from there comes back to this group. */
@@ -107,7 +109,7 @@ export function NodeAdminEntry({ styles, fallbackCommunityName, onAppLockTurnedO
         }, [identity, onAppLockTurnedOn, fallbackCommunityName])
     );
 
-    if (!canManageNode(role) || !identity) return null;
+    if (hidden || !canManageNode(role) || !identity) return null;
 
     // An owner's break-glass code: shown once, to write down; the phone keeps no copy (utils/break-glass.ts says why).
     // One at a time (issueBreakGlassCodeOnce, and the row is disabled meanwhile): a second code would retire the first.

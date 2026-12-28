@@ -395,6 +395,17 @@ describe('Settings at the floor: the header row and the index first, each sectio
         }
     });
 
+    it("an owner's Back from a section: the first row is there at once, never dropped in above the others once the role is asked again", async () => {
+        node.role = 'owner';
+        await renderIn('en', 320);
+        for (const section of SETTINGS_SECTIONS) {
+            await openSection(section);
+            act(() => (byId('settings-back') as HTMLElement).click());
+            expect(byId('settings-index'), section).not.toBeNull();
+            expect(byId('settings-index-admin'), section).not.toBeNull();
+        }
+    });
+
     it.each(['en', 'de', 'ru', 'xx'] as const)("%s: each section starts with Back, then its own heading, in the first 120 dp", async (lang) => {
         node.role = 'owner';
         await renderIn(lang, 320);

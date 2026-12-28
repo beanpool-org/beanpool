@@ -154,9 +154,11 @@ describe("Android's Back between the tabs (A1)", () => {
 
 const SETTINGS = read('app/(tabs)/settings.tsx');
 const CHATS = read('app/(tabs)/chats.tsx');
-/** Every page settings.tsx draws (`mode === '…'`), and the lists, which it draws by `settingsPart` (`at === '…'`). */
+/**
+ * Every page settings.tsx draws (`mode === '…'`), and the lists, which it draws by `settingsPart` (`at === '…'`; the admins' part
+ * hides itself where `at !== '…'`). */
 const SETTINGS_MODES = [...new Set(['menu', ...[...SETTINGS.matchAll(/\bmode === '([a-zA-Z]+)'/g)].map((m) => m[1])])].sort();
-const SETTINGS_LISTS = [...new Set([...SETTINGS.matchAll(/^ {12}\{\(?at === '([a-zA-Z]+)'(?: \|\| at === '([a-zA-Z]+)'\))? && \($/gm)].flatMap((m) => [m[1], m[2] ?? m[1]]))].sort();
+const SETTINGS_LISTS = [...new Set([...SETTINGS.matchAll(/^ {12}\{at === '([a-zA-Z]+)' && \($|\bat !== '([a-zA-Z]+)'/gm)].map((m) => m[1] ?? m[2]))].sort();
 const ALL_MODES: SettingsMode[] = ['menu', 'profile', 'advanced', 'signOut', 'delete', 'notifications', 'diagnostics', 'protection', 'addWords', 'keyCode', 'chatMemory', 'copyProfile'];
 /** Pages opened from the list itself, so Back is the list; the add-words form is opened from "Your way back in" ('protection'). */
 const FROM_THE_LIST = ALL_MODES.filter((m) => m !== 'menu' && m !== 'signOut' && m !== 'addWords');

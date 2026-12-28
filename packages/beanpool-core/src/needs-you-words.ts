@@ -2,9 +2,9 @@
  * The words of the "Needs you" lines a community's server counts for the member, one wording for the phone and the web.
  *
  * The server writes each line in English (apps/server routes/home-answer.ts) and sends the facts beside it: the admin
- * queue's counts, a group's name and new lines, the person unread messages are from. Each app words the line from the facts in the member's own language; from
- * a server that sends none, the server's own sentence is shown (null here). Found by the 1.4.11 walk: two Home lines
- * stayed English in German and Hindi.
+ * queue's counts, a group's name and new lines, unread messages and who they are from. Each app words the line from the
+ * facts in the member's own language; from a server that sends none, the server's own sentence is shown (null here).
+ * Found by the 1.4.11 walk: two Home lines stayed English in German and Hindi.
  */
 
 import { inviteAskNeedsLine } from './invite-ask.js';

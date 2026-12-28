@@ -162,6 +162,7 @@ const FETCH_SITES: Record<string, string[]> = {
     'src/lib/forum-public.ts': ['the visitors\' forum on this web app\'s own community, public JSON: a refusal is the app\'s own words'],
     'src/lib/guide.ts': ['the members\' guide from the website, in the reader\'s language already', 'a language\'s guide pages from the website'],
     'src/lib/handoff.ts': ['a profile picture from this web app\'s own community: a file'],
+    'src/lib/lazy-page.tsx': ['does this web app\'s own community answer: /api/version, read for its version alone; no words'],
     'src/lib/main-address-proof.ts': ['a community\'s signed address proof: public, its CORS allows no request header, no words'],
     'src/lib/node-version-gate.ts': ['the health read: public, its CORS allows no request header, no words'],
     'src/lib/outside-mail.ts': ['this community\'s /api/community/info, read for its address'],

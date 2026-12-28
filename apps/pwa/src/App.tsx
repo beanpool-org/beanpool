@@ -45,12 +45,13 @@ import { LedgerPage, type LedgerSendStart } from './pages/LedgerPage';
 import { readsOwn, useCommunityInfo, useFeatureMode } from './lib/features';
 import { onlyAdminsInvite, readInviteRole, roleReadRefused, mayInviteHere, takesKnocks, type InviteRole } from './lib/node-invites';
 import { SettingsPage } from './pages/SettingsPage';
-import { lazy, Suspense } from 'react';
+import { Suspense } from 'react';
+import { lazyPage } from './lib/lazy-page';
 import { webAppBehindServer } from './lib/app-version';
 import { retryPendingReports, startBlocklist } from './lib/blocklist';
-const MapPage = lazy(() => import('./pages/MapPage').then(m => ({ default: m.MapPage })));
+const MapPage = lazyPage(() => import('./pages/MapPage').then(m => ({ default: m.MapPage })));
 // The tools' covered page is its own chunk, as each tool is (tools/index.ts): a member who never opens one never fetches it.
-const ToolsPage = lazy(() => import('./pages/ToolsPage').then(m => ({ default: m.ToolsPage })));
+const ToolsPage = lazyPage(() => import('./pages/ToolsPage').then(m => ({ default: m.ToolsPage })), 'onClose');
 import { parseToolTarget, type OpenTool } from './tools/route';
 import { BACK_TO, itemDoorReturn, keptItemBack, newPostDoorReturn, wayBacksLetGoOn, type ItemReturn, type NewPostReturn, type Tab } from './lib/door-return';
 import { parseCopyEventContext } from './lib/events';

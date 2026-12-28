@@ -29,7 +29,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, createElement as h, type ReactElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { StackActions, StackRouter } from '@react-navigation/routers';
-import { drawnAsSheet, SEE_THROUGH_SCREENS, SHEET_SCREENS } from '../screen-showing';
+import { drawnAsSheet, sheetItself, SEE_THROUGH_SCREENS, SHEET_SCREENS } from '../screen-showing';
 
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -108,7 +108,7 @@ import { StatusBar } from 'expo-status-bar';
 import { Modal as NativeModal } from 'react-native';
 import { ScreenStatusBar } from '../../components/ScreenStatusBar';
 import { LightBarModal } from '../../components/LightBarModal';
-import { ChatStatusBar, DrawnAsSheetContext } from '../../components/ChatStatusBar';
+import { ChatStatusBar, DrawnAsSheetContext, SheetBar } from '../../components/ChatStatusBar';
 
 const NATIVE = path.resolve(__dirname, '../..');
 const APP = path.join(NATIVE, 'app');
@@ -491,5 +491,56 @@ describe('a chat drawn over a sheet shows light icons; full screen it follows th
             .map((m) => m[1]);
         expect(sheets.sort()).toEqual([...SHEET_SCREENS].sort());
         expect(layout).toContain('<DrawnAsSheetContext.Provider value={asSheet}>');
+    });
+});
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// The sheets themselves (a listing, an event, a profile …). On an iPhone what is under the clock is the screen behind, dimmed,
+// so the icons are light in every theme: the dark clock of the light look could not be read there.
+// ---------------------------------------------------------------------------------------------------------------------------
+describe('a sheet on an iPhone shows light icons in every theme', () => {
+    const SHEETS = SHEET_SCREENS.filter((name) => !SEE_THROUGH_SCREENS.includes(name));
+
+    it.each(SHEETS.flatMap((name) => (['light', 'dark'] as const).map((theme) => [name, theme] as const)))('%s in %s', (name, theme) => {
+        const route = ROUTES.find((r) => r.id === name)!;
+        host = document.createElement('div');
+        document.body.appendChild(host);
+        root = createRoot(host);
+        const start = opened();
+        const over = push(start, name);
+        const screen = over.routes[over.index];
+        const tree = (state: any, open: boolean) => {
+            nav.state = state;
+            const ownSheet = open && sheetItself(state, screen.key);
+            return h('div', {},
+                drawBars(ROOT_BARS, theme, { key: 'root', name: 'root' }, 'root'),
+                drawBars(layoutBars(TABS_LAYOUT), theme, start.routes[0], 'tabs'),
+                // As app/_layout.tsx draws a sheet: the screen's own bars, then the sheet's.
+                open ? h(DrawnAsSheetContext.Provider, { key: 'screen', value: ownSheet },
+                    drawBars(route.own, theme, screen, 'own'), ownSheet ? h(SheetBar, { key: 'sheet' }) : null) : null);
+        };
+        act(() => root!.render(tree(over, true)));
+        expect({ name, theme, bar: top() }).toEqual({ name, theme, bar: 'light-content' });
+        act(() => root!.render(tree(start, false)));
+        expect({ name, theme, backOnTheTabs: top() }).toEqual({ name, theme, backOnTheTabs: 'light-content' });
+    });
+
+    const stack = (...names: string[]) => ({ type: 'stack', index: names.length - 1, routes: names.map((name, i) => ({ key: `${name}-${i}`, name })) });
+    it.each([
+        [['(tabs)', 'post/[id]'], true],
+        [['(tabs)', 'public-profile'], true],
+        [['(tabs)', 'chat/[id]', 'post/[id]'], true],
+        [['post/[id]'], false],
+        [['(tabs)', 'new-listing'], false],
+        [['(tabs)', 'contacts'], false],
+    ] as Array<[string[], boolean]>)('%j: the last is a sheet itself: %s', (names, sheet) => {
+        const state = stack(...names);
+        expect(sheetItself(state, state.routes[state.index].key)).toBe(sheet);
+    });
+
+    it('app/_layout.tsx asks that of each sheet and adds the light bar', () => {
+        const layout = read(path.join(APP, '_layout.tsx'));
+        expect(layout).toContain("Platform.OS === 'ios' && sheetItself(navigation.getState(), route.key)");
+        expect(layout).toContain('{ownSheet && <SheetBar />}');
     });
 });

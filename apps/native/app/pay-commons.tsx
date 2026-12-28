@@ -20,7 +20,7 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams, ErrorBoundary } from 'expo-router';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { StatusBar } from 'expo-status-bar';
+import { ChatStatusBar } from '../components/ChatStatusBar';
 import { useIdentity } from './IdentityContext';
 import { useTheme, useStyles } from './ThemeContext';
 import { anchorUrl } from '../utils/node-post';
@@ -122,7 +122,7 @@ export default function PayCommonsScreen() {
 
     return (
         <SafeAreaView style={styles.screen} edges={['top', 'left', 'right', 'bottom']}>
-            <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
+            <ChatStatusBar dark={theme === 'dark'} />
             <View style={styles.header}>
                 <Pressable onPress={() => router.back()} style={styles.backButton} accessibilityRole="button" accessibilityLabel={t('Back')}>
                     <MaterialCommunityIcons name="arrow-left" size={24} color={colors.text.heading} />

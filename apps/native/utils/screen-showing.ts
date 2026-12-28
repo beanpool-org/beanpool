@@ -43,6 +43,19 @@ export const SHEET_SCREENS: readonly string[] = [
     'post/[id]', 'propose-project', 'treasury-post', 'suggest-change', 'public-profile', 'new-listing', 'pulse-intake',
 ];
 
+/**
+ * True where the route with `key` is itself one of those sheets, over another screen: an iPhone then leaves what is behind it,
+ * dimmed, under the clock. Not a see-through one (it keeps the bar of the screen under it), nor the stack's first screen
+ * (drawn full).
+ */
+export function sheetItself(state: StackStateLike | undefined | null, key: string | undefined): boolean {
+    if (!state || !key) return false;
+    const at = state.routes.findIndex((r) => r.key === key);
+    if (at < 1) return false;
+    const { name } = state.routes[at];
+    return SHEET_SCREENS.includes(name) && !SEE_THROUGH_SCREENS.includes(name);
+}
+
 /** True where the route with `key` has a sheet below it in the stack, so an iPhone draws it as a sheet as well. */
 export function drawnAsSheet(state: StackStateLike | undefined | null, key: string | undefined): boolean {
     if (!state || !key) return false;

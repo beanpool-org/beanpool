@@ -24,7 +24,7 @@ import { router, useLocalSearchParams, ErrorBoundary } from 'expo-router';
 import { leaveScreen } from '../../utils/leave-screen';
 
 export { ErrorBoundary };
-import { StatusBar } from 'expo-status-bar';
+import { ChatStatusBar } from '../../components/ChatStatusBar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useTheme, useStyles, type ThemeContextType } from '../ThemeContext';
@@ -296,7 +296,7 @@ export default function GroupInviteLanding() {
 
     return (
         <View style={[styles.container, { paddingTop: insets.top }]}>
-            <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
+            <ChatStatusBar dark={theme === 'dark'} />
             {topBar}
             {page}
         </View>

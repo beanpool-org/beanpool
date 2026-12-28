@@ -40,7 +40,7 @@ function nodeServer({ version = '1.2.30', commit = 'aaaaaaa1111111', recoveries 
         if (typeof fail === 'number') return new Response('no', { status: fail });
         if (fail === 'html') return new Response('<html><body>Welcome</body></html>', { headers: { 'content-type': 'text/html' } });   // a parked page
         if (fail === 'foreign') return Response.json({ status: 'ok', uptime: 5 });   // some other server's JSON
-        if (path === '/api/version') return Response.json({ version: s.version, commit: s.commit, buildTime: 'x', node: 'n', extra: { added: 1 } });
+        if (path === '/api/version') return Response.json({ version: s.version, commit: s.commit, node: 'n', extra: { added: 1 } });
         if (path === '/api/community/health') return Response.json({ nodeName: 'X', version: s.version, watchdog: { present: true, recoveries: s.recoveries, healthy: true } });
         return new Response('not found', { status: 404 });
     };

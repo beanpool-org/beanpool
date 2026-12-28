@@ -38,8 +38,8 @@ import { lookingAroundHere } from '../utils/look-around';
 import { DEFAULT_MEMBER_LANDING, guestRedirect, memberRedirect, takeOpenAfterLanding } from '../utils/member-landing';
 import { notRecognisedStays } from '../utils/mismatch-plan';
 import { ThemeProvider, useTheme } from './ThemeContext';
-import { DrawnAsSheetContext } from '../components/ChatStatusBar';
-import { drawnAsSheet, type StackStateLike } from '../utils/screen-showing';
+import { DrawnAsSheetContext, SheetBar } from '../components/ChatStatusBar';
+import { drawnAsSheet, sheetItself, type StackStateLike } from '../utils/screen-showing';
 import { DrawnInLanguage, LanguageProvider, useWords, whenLanguagePicked } from '../components/LanguageProvider';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Device from 'expo-device';
@@ -183,7 +183,19 @@ function patternScreenLayout({ options, children, route, navigation }: {
     route: { key: string };
     navigation: { getState: () => StackStateLike | undefined };
 }): ReactElement {
-    if (options.presentation && options.presentation !== 'card') return <AppLockSurface>{children}</AppLockSurface>;
+    if (options.presentation && options.presentation !== 'card') {
+        // A sheet itself: on an iPhone its bar is over the dimmed screen behind, so light in every theme. The bar comes after
+        // the screen, so it is over one the screen sets as it mounts.
+        const ownSheet = Platform.OS === 'ios' && sheetItself(navigation.getState(), route.key);
+        return (
+            <AppLockSurface>
+                <DrawnAsSheetContext.Provider value={ownSheet}>
+                    {children}
+                    {ownSheet && <SheetBar />}
+                </DrawnAsSheetContext.Provider>
+            </AppLockSurface>
+        );
+    }
     // A plain screen pushed over a sheet is a sheet too on an iPhone, and its status bar sits over the header behind
     // (components/ChatStatusBar.tsx reads this). Android has no sheets.
     const asSheet = Platform.OS === 'ios' && drawnAsSheet(navigation.getState(), route.key);

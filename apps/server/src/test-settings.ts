@@ -54,7 +54,6 @@ interface AndroidAssetLink {
 interface VersionResponse {
     version?: string;
     commit?: string;
-    buildTime?: string;
     node?: string;
 }
 

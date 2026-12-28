@@ -25,7 +25,7 @@ export function SettingsIndexRow({ section, icon, title, inside, onOpen }: {
                 <span className="block text-sm leading-tight font-bold break-words">{title}</span>
                 <span className="block truncate text-xs font-normal text-text-secondary">{inside.join(' · ')}</span>
             </span>
-            <span aria-hidden="true" className="text-text-muted">›</span>
+            <span aria-hidden="true" className="text-text-secondary">›</span>
         </button>
     );
 }

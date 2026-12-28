@@ -849,11 +849,14 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                     >
                         {t('← Back')}
                     </button>
-                    {/* The empty end keeps the title in the middle, and gives way first where a longer language needs the room. */}
-                    <h2 className="grow min-w-0 break-words text-center text-base min-[360px]:text-xl font-bold text-nature-950 dark:text-white tracking-tight m-0 transition-colors">
-                        {t('Settings')}
-                    </h2>
-                    <div className="w-12 shrink-[999]" />
+                    {/* The empty end keeps the title in the middle. Only it gives way where a longer language needs the room (the title never
+                        does, not by a hundredth of a pixel, which broke its one word in two), until the title has all of it. */}
+                    <div className="flex-1 min-w-0 flex items-center">
+                        <h2 className="grow shrink-0 max-w-full break-words text-center text-base min-[360px]:text-xl font-bold text-nature-950 dark:text-white tracking-tight m-0 transition-colors">
+                            {t('Settings')}
+                        </h2>
+                        <div className="w-14" />
+                    </div>
                 </div>
 
                 {/* Who this is, on one row: only over the index, so every page and section starts at its own heading. */}

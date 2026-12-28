@@ -5,7 +5,9 @@
  *   1. at 320 x 545 with 1.3x text the first screen shows the one-row header and at least four whole rows of the index, above the
  *      bottom bar;
  *   2. each section, and each page opened from one, opened from a scrolled list, has its heading in the first 120 px;
- *   3. nothing scrolls sideways, no name or heading is cut, and no row or Back on the way is under 44 px tall.
+ *   3. the header's title is on one line (Portuguese and Ukrainian too, read at the index only: with Malayalam, the three whose
+ *      one word broke in two);
+ *   4. nothing scrolls sideways, no name or heading is cut, and no row or Back on the way is under 44 px tall.
  *
  * Run from the repo root: node apps/pwa/e2e/settings-320.mjs [--shots <dir>]
  * Run by the pwa_wide_pages check (package.json wide-pages-check).
@@ -68,11 +70,12 @@ const read = (page) => page.evaluate(() => {
     const over = document.querySelector('[data-testid="settings-overlay"]');
     const seen = [...over.querySelectorAll('h1, h2, h3, h4')].filter((h) => h.getBoundingClientRect().height > 0);
     const own = seen.find((h, i) => i > 0);
+    const lines = (el) => { const words = document.createRange(); words.selectNodeContents(el); return new Set([...words.getClientRects()].map((r) => Math.round(r.top))).size; };
     const cut = [...over.querySelectorAll('h2, h3, [data-testid^="settings-index-"] > span > span:first-child, [data-testid="settings-identity"] *')]
         .filter((el) => el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0).map((el) => el.textContent.trim());
     const steps = [...over.querySelectorAll('[data-testid^="settings-index-"], [data-testid="settings-identity"] button, [data-testid^="settings-section-"] > button:last-child')].concat(over.querySelector('button'));
     return {
-        heading: own ? Math.round(own.getBoundingClientRect().top) : null, says: own?.textContent.trim() ?? '', cut,
+        titleLines: lines(over.querySelector('h2')), heading: own ? Math.round(own.getBoundingClientRect().top) : null, says: own?.textContent.trim() ?? '', cut,
         sideways: over.scrollWidth - over.clientWidth, scrolled: over.scrollTop,
         small: steps.filter((b) => b.getBoundingClientRect().height < 43.5).map((b) => `${b.textContent.trim()} ${Math.round(b.getBoundingClientRect().height)}`),
     };
@@ -82,7 +85,7 @@ const press = async (page, selector) => { await page.waitForSelector(selector, {
 /** A selector only Playwright reads, as one the page reads. */
 async function mark(page, selector) { await page.locator(selector).first().evaluate((el) => { document.querySelectorAll('[data-press]').forEach((e) => e.removeAttribute('data-press')); el.setAttribute('data-press', ''); }); return '[data-press]'; }
 
-async function walk({ lang, dark, name }) {
+async function walk({ lang, dark, name, indexOnly = !!name }) {
     const where = `${lang} ${dark ? 'Classic' : 'Light'}${name ? ` "${name}"` : ''}`;
     const page = await open({ lang, dark, name });
     const shot = async (what) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `${lang}-${dark ? 'classic' : 'light'}-${what}.png`) }); };
@@ -96,8 +99,9 @@ async function walk({ lang, dark, name }) {
     console.log(`  ${where}: header row ${Math.round(first.who.top)}-${Math.round(first.who.bottom)}, ${first.whole} whole rows above ${Math.round(first.bar)}, index ends at ${Math.round(first.end)}`);
     need(first.who.bottom <= first.bar && first.whole >= ROWS_AT_LEAST, where, `${first.whole} rows of the index on the first screen, not ${ROWS_AT_LEAST}`);
     need(index.sideways <= 0 && !index.cut.length && !index.small.length, where, `index: sideways ${index.sideways}, cut ${JSON.stringify(index.cut)}, small ${JSON.stringify(index.small)}`);
+    need(index.titleLines === 1, where, `the header's title is on ${index.titleLines} lines`);
     await shot('index');
-    if (name) { await page.context().close(); return; }
+    if (indexOnly) { await page.context().close(); return; }
 
     const tops = [];
     const check = async (what) => {
@@ -134,6 +138,7 @@ try {
     await walk({ lang: 'en', dark: false });
     await Promise.all([walk({ lang: 'de', dark: true }), walk({ lang: 'ml', dark: false })]);
     await Promise.all([walk({ lang: 'ru', dark: true }), walk({ lang: 'ru', dark: false, name: 'Marianne Featherstonehaugh-Wether' })]);
+    await Promise.all(['pt', 'uk'].map((lang) => walk({ lang, dark: false, indexOnly: true })));
 } finally {
     await browser.close();
     await server.close();

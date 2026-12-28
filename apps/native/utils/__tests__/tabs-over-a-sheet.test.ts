@@ -110,8 +110,10 @@ async function close() {
 beforeEach(() => { (globalThis as any).fetch = vi.fn(async () => ({ ok: true, status: 200, json: async () => ({}) })); });
 afterEach(close);
 
+/** The button with these words on the topmost profile. */
 const button = (words: string) => {
-    const found = [...host!.querySelectorAll('button')].filter((b) => (b.textContent ?? '').includes(words));
+    const profile = Array.from(host!.querySelectorAll('[data-screen="public-profile"]')).at(-1)!;
+    const found = Array.from(profile.querySelectorAll('button')).filter((b) => (b.textContent ?? '').includes(words));
     expect(found.map((b) => b.textContent), `one button reads ${words}`).toHaveLength(1);
     return found[0];
 };
@@ -137,10 +139,7 @@ describe('My Profile, the real screen, in the real navigators', () => {
         '%s, %s: one set of tabs is left, on the right tab, and nothing is in a pop-up', async (_name, _from, start, words, tab, params) => {
             await open(...start);
             const before = nav.real.tabsKey();
-            const drawn = [...host!.querySelectorAll('[data-screen="public-profile"]')].at(-1) as HTMLElement;
-            const press = [...drawn.querySelectorAll('button')].filter((b) => (b.textContent ?? '').includes(words));
-            expect(press.map((b) => b.textContent), `one button reads ${words}`).toHaveLength(1);
-            await run(() => press[0].click());
+            await run(() => button(words).click());
             expect(nav.real.names()).toEqual(['(tabs)']);
             expect(nav.real.inASheet()).toEqual([]);
             expect(nav.real.tab().name).toBe(tab);

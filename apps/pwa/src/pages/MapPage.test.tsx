@@ -14,6 +14,7 @@ import { loadEnabledPeers } from '../lib/peer-prefs';
 import { routeLivePostChange, resetLivePostsForTest } from '../lib/live-posts';
 import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
 import { getProfileStatus } from '../lib/profile-status';
+import { NO_ANSWER_WORDS } from '../lib/no-answer';
 import { peekGiftMoment, showGiftMoment } from '../lib/gift-moment';
 import { GiftMomentHost } from '../components/GiftCard';
 import type { ComposerDraft } from '../tools/builder';
@@ -669,6 +670,20 @@ describe('MapPage: closing New Post opened by a door goes back where the door wa
         expect(view!.queryByTestId('map-calendar')).toBeNull();
         await act(async () => { fireEvent.click(within(gate).getByRole('button', { name: 'Not now' })); });
         expect(view!.getByTestId('map-calendar')).toBeInTheDocument();
+    });
+
+    it("a door with no connection: the gate says so, never that a photo is missing, and Close goes back (walk of 28 Dec, row 3)", async () => {
+        vi.mocked(getProfileStatus).mockResolvedValueOnce({ complete: false, missingName: false, missingAvatar: false, notRead: true });
+        vi.spyOn(api, 'getCommunityInfo').mockResolvedValue({ memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: 'local', features: {} } as any);
+        resetCommunityInfoOnce();
+        const back = vi.fn();
+        let view: ReturnType<typeof render> | undefined;
+        await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost onNewPostClosedBack={back} />); });
+        const gate = await view!.findByRole('dialog', { name: NO_ANSWER_WORDS.line });
+        expect(gate.textContent).not.toMatch(/photo|Finish your profile|Set up profile/);
+        expect(view!.queryByTestId('map-new-post-panel')).toBeNull();
+        await act(async () => { fireEvent.click(within(gate).getByRole('button', { name: 'Close' })); });
+        expect(back).toHaveBeenCalledTimes(1);
     });
 
     it("a door whose member has no photo yet: the gate stands in the composer's place, and its close goes back too", async () => {

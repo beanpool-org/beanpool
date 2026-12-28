@@ -5,7 +5,10 @@
 //   - building twice changes a page, or the tags change an English page's content hash (every translation would turn stale);
 //   - the home page (English or translated) has no JSON-LD, it does not parse, lacks Organization, WebSite or SoftwareApplication,
 //     or its store links are not the ones the page's own badges carry;
-//   - apps/website/og-image.jpg is not a 1200 x 630 JPEG under 200 KB.
+//   - apps/website/og-image.jpg is not a 1200 x 630 JPEG under 200 KB;
+//   - either sitemap (sitemap.xml, guide/sitemap.xml) lists an address a search engine would refuse or find nearly empty
+//     ("soft 404"): no built file for it, a redirect, noindex, disallowed, a canonical naming another address, or too few words
+//     without JavaScript; or a status or 404 page, in any language, does not ask not to be listed.
 // No browser, no network.
 //
 //   node --test scripts/website-seo.test.mjs
@@ -13,6 +16,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -22,6 +26,7 @@ import {
     OG_IMAGE_URL,
     OG_LOCALES,
     buildJsonLd,
+    buildSitemap,
     buildSocialTags,
     checkOgImage,
     formatEnglishPage,
@@ -149,4 +154,131 @@ test('the share image is a 1200 x 630 JPEG under 200 KB', () => {
     assert.deepEqual(checkOgImage(), []);
     assert.deepEqual(checkOgImage(path.join(WEBSITE_DIR, 'missing.jpg')).length, 1);
     assert.equal(checkOgImage(path.join(WEBSITE_DIR, 'bean.png')).length > 0, true, 'a PNG is refused');
+});
+
+// ── What the sitemaps list ───────────────────────────────────────────────────────────────────────────────────────
+
+const SITE = 'https://beanpool.org';
+const isNoindex = (html) => /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html);
+const sitemapUrls = (file) => [...fs.readFileSync(path.join(WEBSITE_DIR, file), 'utf8').matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
+
+/** The built file Cloudflare Pages serves at this path with a 200; null if it would redirect or has none. */
+function servedFile(pathname) {
+    if (/(\.html|\/index)$/.test(pathname)) return null; // Pages answers 308 with the extensionless address
+    const file = path.join(WEBSITE_DIR, pathname.endsWith('/') ? `${pathname}index.html` : `${pathname}.html`);
+    return fs.existsSync(file) ? file : null; // /dir without its slash is a 308 too: there is no dir.html
+}
+
+/** The path patterns of a Cloudflare Pages rules file (_headers, _redirects) or robots.txt, as regular expressions. */
+const pattern = (source) => new RegExp(`^${source.split(/(\*|:[a-z]+)/i).map((part) => (part === '*' ? '.*' : /^:[a-z]+$/i.test(part) ? '[^/]+' : part.replace(/[.+?^${}()|[\]\\]/g, '\\$&'))).join('')}`);
+const lines = (file) => (fs.existsSync(path.join(WEBSITE_DIR, file)) ? fs.readFileSync(path.join(WEBSITE_DIR, file), 'utf8').split('\n') : []);
+
+/** Paths _headers marks noindex (rules for other hosts, like the pages.dev one, are not beanpool.org's). */
+function headerNoindexPatterns() {
+    const out = [];
+    let rule = null;
+    for (const line of lines('_headers')) {
+        if (/^\S/.test(line) && !line.startsWith('#')) rule = line.trim();
+        else if (rule?.startsWith('/') && /^\s+x-robots-tag:.*noindex/i.test(line)) out.push(new RegExp(`${pattern(rule).source}$`));
+    }
+    return out;
+}
+
+const VOID_TAGS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+
+/**
+ * The words of the page's own content as a reader without JavaScript gets them: <main> (the whole body on a page with none),
+ * leaving out the menus, scripts, styles, <noscript> notes and anything `hidden`.
+ */
+function wordsWithoutScript(html) {
+    const bare = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '');
+    const root = bare.match(/<main\b[\s\S]*<\/main>/i)?.[0] ?? bare.match(/<body\b[\s\S]*<\/body>/i)?.[0] ?? '';
+    const open = [];
+    let words = '';
+    for (const [, close, name, attrs, text] of root.matchAll(/<(\/?)([a-z][\w-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>|([^<]+)/gi)) {
+        if (text !== undefined) {
+            if (!open.some((el) => el.skip)) words += text;
+            continue;
+        }
+        const tag = name.toLowerCase();
+        words += ' ';
+        if (close) {
+            const at = open.map((el) => el.tag).lastIndexOf(tag);
+            if (at >= 0) open.length = at;
+        } else if (!VOID_TAGS.has(tag) && !attrs.endsWith('/')) {
+            const bareAttrs = attrs.replace(/"[^"]*"|'[^']*'/g, '""');
+            open.push({ tag, skip: ['nav', 'footer', 'noscript', 'template', 'svg'].includes(tag) || /\shidden(\s|=|$)/i.test(bareAttrs) });
+        }
+    }
+    return words.replace(/&[#\w]+;/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+/** Fewer characters than this and there is nothing to list. The shortest listed pages (a short guide page in Chinese) have about 500. */
+const FEWEST_CHARACTERS = 400;
+
+/** Why a search engine should not be sent to this address; empty when it should. */
+function sitemapFaults(url) {
+    if (!url.startsWith(`${SITE}/`)) return ['is not a beanpool.org address'];
+    const { pathname } = new URL(url);
+    const file = servedFile(pathname);
+    if (!file) return ['has no built file served there with a 200 (missing, or a redirect)'];
+    const html = fs.readFileSync(file, 'utf8');
+    const faults = [];
+    if (isNoindex(html) || headerNoindexPatterns().some((re) => re.test(pathname))) faults.push('is noindex');
+    for (const line of lines('robots.txt')) {
+        const rule = line.match(/^Disallow:\s*(\S+)/i)?.[1];
+        if (rule && pattern(rule).test(pathname)) faults.push(`is disallowed by robots.txt (${rule})`);
+    }
+    for (const line of lines('_redirects')) {
+        const from = line.trim().split(/\s+/)[0];
+        if (from?.startsWith('/') && new RegExp(`${pattern(from).source}$`).test(pathname)) faults.push(`is redirected by _redirects (${from})`);
+    }
+    const canonical = html.match(/<link rel="canonical" href="([^"]*)">/)?.[1];
+    if (canonical !== url) faults.push(`names ${canonical ?? 'no address'} as its canonical`);
+    // A <noscript> note says the page is not there without JavaScript.
+    if (/<noscript\b/i.test(html.replace(/<!--[\s\S]*?-->/g, ''))) faults.push('needs JavaScript (it has a <noscript> note)');
+    const { length } = wordsWithoutScript(html);
+    if (length < FEWEST_CHARACTERS) faults.push(`has only ${length} characters of words without JavaScript`);
+    return faults;
+}
+
+for (const sitemap of ['sitemap.xml', 'guide/sitemap.xml']) {
+    test(`every address in ${sitemap} exists, answers without a redirect, may be listed and has words without JavaScript`, () => {
+        const urls = sitemapUrls(sitemap);
+        assert.ok(urls.length > 0, 'the sitemap lists something');
+        assert.equal(new Set(urls).size, urls.length, 'no address twice');
+        const bad = urls.flatMap((url) => sitemapFaults(url).map((fault) => `${url} ${fault}`));
+        assert.deepEqual(bad, [], `${bad.length} fault(s)`);
+    });
+}
+
+test('the check counts only words a reader without JavaScript sees', () => {
+    const html = '<body><nav>Menu words</nav><main><h1>Title</h1><p hidden><b>not shown</b></p><noscript>needs script</noscript>'
+        + '<script>var a = "<p>code</p>";</script><p data-x="a hidden thing">Seen<br>too</p></main><footer>Footer</footer></body>';
+    assert.equal(wordsWithoutScript(html), 'Title Seen too');
+});
+
+test('the status and 404 pages ask not to be listed, in every language', () => {
+    for (const lang of LANGS) {
+        for (const page of ['status.html', '404.html']) {
+            assert.ok(isNoindex(read(lang, page)), `${lang}/${page} is noindex`);
+        }
+    }
+});
+
+test('a page that says noindex is left out of the sitemap, language by language', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'website-sitemap-'));
+    try {
+        const listed = '<head></head>';
+        const unlisted = '<head><meta name="robots" content="noindex"></head>';
+        fs.mkdirSync(path.join(dir, 'es'));
+        fs.writeFileSync(path.join(dir, 'rules.html'), listed);
+        fs.writeFileSync(path.join(dir, 'es', 'rules.html'), unlisted);
+        fs.writeFileSync(path.join(dir, 'help.html'), unlisted);
+        const xml = buildSitemap(dir);
+        assert.deepEqual([...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]), [`${SITE}/rules`]);
+        assert.ok(!xml.includes('/es/rules'), 'an unlisted copy is not offered as another language either');
+    } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+    }
 });

@@ -18,10 +18,14 @@ import { useFocusEffect as onFocus, useRoute } from '@react-navigation/core';
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 
 const nav = vi.hoisted(() => ({ real: null as any, params: {} as Record<string, string> }));
-vi.mock('expo-router', () => ({
+vi.mock('expo-router', async () => {
+    const { useEffect } = await import('react');
+    return {
     router: new Proxy({}, { get: (_t, call: string) => (...args: unknown[]) => nav.real.router[call](...args) }),
-    useLocalSearchParams: () => nav.params, ErrorBoundary: () => null, useFocusEffect: (cb: () => void) => { cb(); },
-}));
+    // As a focus does: once per callback, not on every draw (another member's profile would read itself for ever).
+    useLocalSearchParams: () => nav.params, ErrorBoundary: () => null, useFocusEffect: (cb: () => void | (() => void)) => useEffect(() => cb(), [cb]),
+    };
+});
 
 const KEY = 'a'.repeat(64);
 const COMMUNITY = 'https://second.example.test';
@@ -44,7 +48,11 @@ vi.mock('expo-web-browser', () => ({ dismissBrowser: async () => {} }));
 vi.mock('@react-native-async-storage/async-storage', () => ({
     default: { getItem: async (k: string) => (k === 'beanpool_anchor_url' ? COMMUNITY : null), setItem: async () => {}, removeItem: async () => {} },
 }));
-vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => ({ identity: { publicKey: KEY, privateKey: 'b'.repeat(64), callsign: 'Rosa' }, setIdentity: () => {} }) }));
+// The same objects on every draw, as the app's contexts hand them out: new ones would re-run another member's reads for ever.
+vi.mock('../../app/IdentityContext', () => {
+    const ctx = { identity: { publicKey: KEY, privateKey: 'b'.repeat(64), callsign: 'Rosa' }, setIdentity: () => {} };
+    return { useIdentity: () => ctx };
+});
 vi.mock('../../app/ThemeContext', async () => {
     const { lightColors } = await import('../../constants/colors');
     const ctx = { colors: lightColors, theme: 'light' };
@@ -57,12 +65,15 @@ vi.mock('../db', () => ({
     getMemberRatings: async () => ({ average: 5, count: 1, asProvider: { average: 5 }, asReceiver: { average: 5 }, ratings: [] }),
     getMemberPosts: async () => [], getRatingsGiven: async () => [], getFriendsLocal: async () => [], getTrustProfile: async () => null,
     getBalance: async () => ({ balance: 100, balance_c: 10000, lineKnown: true }), isFriendLocal: async () => false,
-    addFriendLocal: async () => {}, removeFriendLocal: async () => {}, createConversationApi: async () => ({}), updateMemberProfile: async () => {}, pushWaitingArchetype: async () => true,
+    addFriendLocal: async () => {}, removeFriendLocal: async () => {}, createConversationApi: async () => ({ id: 'dm1' }), updateMemberProfile: async () => {}, pushWaitingArchetype: async () => true,
 }));
 vi.mock('../blocklist', () => ({ BLOCKLIST_UPDATED_EVENT: 'beanpool_blocklist_updated', blockUser: async () => true, unblockUser: async () => true, isUserBlocked: async () => false }));
 vi.mock('../channels', () => ({ fetchPublicChannels: async () => [] }));
 vi.mock('../crypto', () => ({ buildSignedHeaders: async () => ({}) }));
-vi.mock('../use-node-profile', () => ({ useNodeProfile: () => ({ profile: 'local', checkedAt: '2026-12-28T00:00:00Z', features: { beans: true } }) }));
+vi.mock('../use-node-profile', () => {
+    const profile = { profile: 'local', checkedAt: '2026-12-28T00:00:00Z', features: { beans: true } };
+    return { useNodeProfile: () => profile };
+});
 vi.mock('../use-reader-features', () => ({ useShowcaseMode: () => 'off' }));
 vi.mock('../reads-own', () => ({ readsOwn: async () => true }));
 vi.mock('../members-lookup', () => ({ cardNeedsFetch: () => false, fetchCardByKey: async () => null }));
@@ -71,7 +82,9 @@ for (const part of ['ReportBlockSheet', 'MemberAvatar', 'ReviewModal', 'ChannelC
 vi.mock('../../components/showcase/LocalCommunityMark', () => ({ LocalCommunityMark: () => null }));
 
 import { createRealNavigator } from './real-navigator';
-import { openPlace, openTab, startTabs } from '../open-tab';
+import { openPlace, openTab, SHEET_SCREENS, startTabs } from '../open-tab';
+import * as fs from 'node:fs';
+import * as path from 'node:path';
 import { readRootStackFrom, TAB_PATHS } from '../root-stack';
 
 const { default: MyProfile } = await import('../../app/public-profile');
@@ -90,9 +103,12 @@ const SCREENS = { 'public-profile': MyProfile as any, ...Object.fromEntries(['in
 
 const settle = async () => { for (let i = 0; i < 5; i++) await act(async () => { await new Promise((r) => setTimeout(r, 0)); }); };
 const run = async (go: () => void) => { await act(async () => { go(); }); await settle(); };
+/** Whose profile the next {@link open} draws. */
+let whose = KEY;
 async function open(...start: string[]) {
     await close();
-    nav.params = { publicKey: KEY };
+    // Another member's profile is opened with their name, as a tap on them does.
+    nav.params = whose === KEY ? { publicKey: whose } : { publicKey: whose, callsign: 'Kofi' };
     nav.real = createRealNavigator(start, SCREENS);
     host = document.body.appendChild(document.createElement('div'));
     root = createRoot(host);
@@ -280,5 +296,32 @@ describe('what each call of the router leaves, asked for Settings', () => {
         await open('/(tabs)/people');
         await run(() => nav.real.router.dismissTo('/(tabs)/settings'));
         expect(nav.real.tab().name).toBe('people');
+    });
+});
+
+/** Walk of 28 Dec: a profile opened from a chat, then Message, drew the chat inside the pop-up. */
+describe("Message on someone's profile: the chat is a page, never inside the pop-up", () => {
+    afterEach(() => { whose = KEY; });
+
+    it('the sheets it closes are the ones app/_layout.tsx presents as sheets', () => {
+        const layout = fs.readFileSync(path.resolve(__dirname, '../../app/_layout.tsx'), 'utf8');
+        const sheets = [...layout.matchAll(/<Stack\.Screen name="([^"]+)" options=\{([^\n]*)\} \/>/g)]
+            .filter(([, , options]) => options === 'sheetOptions' || /presentation: '(modal|transparentModal)'/.test(options)).map(([, name]) => name);
+        expect([...SHEET_SCREENS].sort()).toEqual(sheets.sort());
+    });
+
+    it.each([
+        ['from a chat', ['/(tabs)/chats', '/chat/g1', '/public-profile'], ['(tabs)', 'chat/[id]', 'chat/[id]']],
+        ['from People', ['/(tabs)/people', '/public-profile'], ['(tabs)', 'chat/[id]']],
+        ['from a listing opened from a chat', ['/(tabs)/chats', '/chat/g1', '/post/p1', '/public-profile'], ['(tabs)', 'chat/[id]', 'chat/[id]']],
+        ['from a link that opened the app on it', ['/public-profile'], ['(tabs)', 'chat/[id]']],
+    ])('%s', async (_from, start, left) => {
+        whose = 'c'.repeat(64);
+        await open(...start);
+        const message = Array.from(host!.querySelectorAll('[data-screen="public-profile"] button')).find((b) => b.getAttribute('aria-label') === 'Message');
+        expect(message, 'Message').toBeTruthy();
+        await run(() => (message as HTMLElement).click());
+        expect(nav.real.names()).toEqual(left);
+        expect(nav.real.inASheet()).toEqual([]);
     });
 });

@@ -37,7 +37,9 @@ export interface ChatMenuItem {
 
 type MenuRows = ReadonlyArray<ChatMenuItem | false | null | undefined | ''>;
 
-const ROW = 'w-full text-left min-h-[48px] py-2.5 px-3 rounded-xl text-sm font-semibold break-words hover:bg-nature-100 dark:hover:bg-nature-800 border-none bg-transparent cursor-pointer transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
+const ROW = 'w-full text-left min-h-[48px] py-2.5 px-3 rounded-xl text-sm font-semibold break-words border-none bg-transparent transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
+/** Not on a greyed row: nothing happens there, and its muted words are under 4.5:1 on the hover's shade. */
+const PRESS = 'cursor-pointer hover:bg-nature-100 dark:hover:bg-nature-800';
 const PLAIN = 'text-nature-900 dark:text-white';
 
 /** Mute notifications, which asks for how long, or Unmute: the same row in every chat this community's server mutes. */
@@ -51,7 +53,7 @@ export function muteItem(muted: boolean, onPick: (duration: MuteDuration) => voi
             body: (close) => (
                 <div className="flex flex-col gap-1 pt-1">
                     {MUTE_CHOICES.map((c) => (
-                        <button key={c.key} type="button" onClick={() => { close(); onPick(c.key); }} className={`${ROW} ${PLAIN}`}>{t(c.label)}</button>
+                        <button key={c.key} type="button" onClick={() => { close(); onPick(c.key); }} className={`${ROW} ${PRESS} ${PLAIN}`}>{t(c.label)}</button>
                     ))}
                     {hint && <p className="m-0 pt-2 text-xs text-text-muted text-center">{hint}</p>}
                 </div>
@@ -197,7 +199,7 @@ export function ChatMenuBox({ anchor, rows, onClose, message }: { anchor: RefObj
                     <div className="flex flex-col gap-1 pt-1 md:pt-0">
                         {rows.map((row) => (
                             <button key={row.testId} type="button" data-chat-menu-row data-testid={row.testId} disabled={row.disabled} aria-disabled={row.why ? true : undefined} onClick={() => press(row)}
-                                className={`${ROW} ${row.why ? 'text-text-muted' : row.danger ? 'text-bp-ink-danger' : PLAIN}`}>
+                                className={`${ROW} ${row.why ? 'cursor-default text-text-muted' : row.danger ? `${PRESS} text-bp-ink-danger` : `${PRESS} ${PLAIN}`}`}>
                                 {row.label}{row.why && ' '}
                                 {row.why && <span className="block text-xs font-normal">{row.why}</span>}
                             </button>

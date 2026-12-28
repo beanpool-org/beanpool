@@ -234,12 +234,14 @@ describe('the keys', () => {
         }
     });
 
-    it('a greyed Edit says why, and does nothing', () => {
+    it('a greyed Edit says why, lights up under no mouse, and does nothing', () => {
         menu = { actions: { ...ALL, edit: false, editClosed: true } };
         render(<Chat />);
         expect(messageOffers(words())).toEqual(['react', 'reply', 'copy', 'editClosed', 'delete', 'remove', 'report']);
         const row = within(openMessageMenu(words())).getByTestId('message-menu-edit-closed');
         expect(row).toHaveAccessibleName('Edit You can edit a message for 15 minutes after sending it.');
+        expect(row.className).not.toContain('hover:');
+        expect(screen.getByTestId('message-menu-reply').className).toContain('hover:');
         fireEvent.click(row);
         expect(did).not.toHaveBeenCalled();
         expect(open()).not.toBeNull();

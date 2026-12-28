@@ -89,6 +89,8 @@ interface Props {
     themePreference: ThemePreference;
     onThemePreferenceChange: (preference: ThemePreference) => void;
     initialMode?: 'menu' | 'profile' | 'advanced' | 'way-back' | 'key-code' | 'diagnostics' | 'notifications' | 'blocked-users' | 'suggest' | 'guide' | 'area';
+    /** A new number for each opening (App.tsx openSettings): Settings already up goes to `initialMode` again, from wherever it was left. */
+    opening?: number;
     /** With initialMode 'guide': the guide page to open at (Home's Tips card, Read more); absent: its front page. */
     initialGuidePage?: string | null;
     onReRunSetup?: () => void;
@@ -194,7 +196,7 @@ function LanguageRow() {
 }
 
 
-export function SettingsPage({ identity, onIdentityUpdated, onBack, themePreference, onThemePreferenceChange, initialMode, initialGuidePage, onReRunSetup, nodeVersion, openOwnerWordsCheck, linkResult, covered = false }: Props) {
+export function SettingsPage({ identity, onIdentityUpdated, onBack, themePreference, onThemePreferenceChange, initialMode, opening, initialGuidePage, onReRunSetup, nodeVersion, openOwnerWordsCheck, linkResult, covered = false }: Props) {
     const [mode, setMode] = useState<'menu' | 'profile' | 'advanced' | 'way-back' | 'key-code' | 'diagnostics' | 'notifications' | 'blocked-users' | 'suggest' | 'guide' | 'area'>(initialMode || 'menu');
     const [guidePage, setGuidePage] = useState<string | null>(initialGuidePage ?? null);
     // 'menu' is the list: its index, or the section opened from it (lib/settings-sections.ts), which stays open under a page
@@ -237,10 +239,12 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
     useEffect(() => {
         if (initialMode) {
             straightTo.current = initialMode !== 'menu';
+            putAwayLeaving();
             setSection(null);
+            setGuidePage(initialGuidePage ?? null);
             setMode(initialMode);
         }
-    }, [initialMode]);
+    }, [initialMode, opening]);
     useEffect(() => { if (mode === 'menu') straightTo.current = false; }, [mode]);
 
     // App Preferences & Toggles
@@ -708,13 +712,14 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
         holidayRow.current.querySelector('button')?.focus({ preventScroll: true });
     }, [toHoliday, section]);
     const openSection = (to: SettingsSection) => { setSection(to); setMode('menu'); };
+    /** A sign-out sheet or delete page left open is put away with its section, never found open the next time; one whose delete is
+     *  out stays (lib/delete-run.ts). */
+    const putAwayLeaving = () => { if (deletionMode !== 'signed_out' && !deleteIsUp()) setDeletionMode('none'); };
     /** One step back, the way the member came: a page to its section (or the index), a section to the index, the index out. */
     const goBack = () => {
         if (mode !== 'menu') { if (straightTo.current) onBack(); else setMode('menu'); return; }
         if (!section) { onBack(); return; }
-        // A sign-out sheet or delete page left open is put away with its section, never found open the next time; one whose delete
-        // is out stays (lib/delete-run.ts).
-        if (deletionMode !== 'signed_out' && !deleteIsUp()) setDeletionMode('none');
+        putAwayLeaving();
         setSection(null);
     };
 
@@ -831,7 +836,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
     if (mode === 'guide') {
         // The members' sheet and manual, full screen. Its Suggest a change opens the same form as the Settings row.
         // From Home's Tips card it opens at the tip's page; Back from there walks to the guide's front page, then Settings.
-        return <MemberGuide onBack={() => { setGuidePage(null); setMode('menu'); }} onSuggest={() => setMode('suggest')} initialPage={guidePage ?? undefined} />;
+        return <MemberGuide key={opening} onBack={() => { setGuidePage(null); setMode('menu'); }} onSuggest={() => setMode('suggest')} initialPage={guidePage ?? undefined} />;
     }
 
     const ownHeading = mode === 'way-back' || mode === 'key-code';
@@ -877,9 +882,11 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                     </div>
                 )}
 
+                {/* An active recovery against this account is seen, with its Stop, wherever the member is in the lists: the index or a section. */}
+                {mode === 'menu' && <div className="mb-3 empty:hidden"><RecoveryAlertBanner identity={identity} /></div>}
+
                 {at === 'index' && (
                     <div className="space-y-3">
-                        <RecoveryAlertBanner identity={identity} />
                         {/* A paused member only, until a moderator lifts it (G3). */}
                         <ModerationPauseCard />
                         {/* Home's card, here too only while nothing is known to be kept (DESIGN-account-safety-words-2612-fable.md §2.2),

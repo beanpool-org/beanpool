@@ -16,7 +16,10 @@ vi.mock('../lib/api', async (importOriginal) => ({
     getNotificationPreferences: vi.fn(async () => ({})),
     getNodeStats: vi.fn(async () => null),
     getFriends: vi.fn(async () => []),
+    getMyActiveRecoveryCollections: vi.fn(async () => ({ count: recovering.now.length, collections: recovering.now })),
 }));
+/** The recoveries of this account under way, as the community lists them. */
+const recovering = vi.hoisted(() => ({ now: [] as any[] }));
 
 const identity: any = { publicKey: 'ab'.repeat(32), privateKey: 'priv', callsign: 'Kim', mnemonic: ['abandon', 'ability'] };
 const onBack = vi.fn();
@@ -25,7 +28,7 @@ const show = (over: Record<string, unknown> = {}) => render(
         onReRunSetup={() => {}} nodeVersion="1.4.12" {...over} />,
 );
 
-beforeEach(() => { localStorage.clear(); onBack.mockClear(); vi.stubGlobal('fetch', vi.fn(async () => new Response('{}', { status: 404 }))); });
+beforeEach(() => { localStorage.clear(); onBack.mockClear(); recovering.now = []; vi.stubGlobal('fetch', vi.fn(async () => new Response('{}', { status: 404 }))); });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 /** What each section holds, by its rows' own words: the grouping the one long page had. */
@@ -100,6 +103,16 @@ describe('Settings: an index, and a page for each section', () => {
         fireEvent.click(screen.getByRole('button', { name: '← Back' }));
         expect(screen.getByTestId('settings-section-account')).toBeInTheDocument();
         expect(onBack).toHaveBeenCalledTimes(1);
+    });
+
+    // The one alert that can't wait: on the one long page it was always there (review of #3565).
+    it.each(['menu', ...SETTINGS_SECTIONS] as const)('%s: someone is recovering this account, said once with its Stop', async (at) => {
+        recovering.now = [{ collectionId: 'c1', requester: 'x', startedAt: new Date(Date.now() - 3600_000).toISOString() }];
+        show();
+        if (at !== 'menu') openSettingsSection(at);
+        expect(await screen.findAllByRole('button', { name: 'Stop It Now' })).toHaveLength(1);
+        expect(screen.getAllByText(/Someone is recovering your account/)).toHaveLength(1);
+        expect(screen.queryByTestId('settings-index') !== null).toBe(at === 'menu');
     });
 
     it('a sign-out sheet left open is put away with its section', () => {

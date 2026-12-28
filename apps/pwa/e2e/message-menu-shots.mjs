@@ -107,12 +107,15 @@ async function walk(look, phone) {
     const opened = [];
     context.on('page', (p) => { if (p !== page) { opened.push(p.url()); void p.close(); } });
     await page.addInitScript(([l, t]) => {
-        try { localStorage.setItem('beanpool-theme-mode', l); } catch { /* private mode */ }
+        // As the app stores them (lib/useTheme.ts): 'dark' is Classic, 'night' is Dark.
+        try { localStorage.setItem('beanpool-theme-mode', { light: 'light', classic: 'dark', dark: 'night' }[l]); } catch { /* private mode */ }
         document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = t; });
     }, [look, text]);
     await page.goto(`${base}/e2e/chat-full-page.html`, { waitUntil: 'load', timeout: 60_000 });
     if (phone) check(await page.evaluate(() => matchMedia('(hover: none)').matches), 'the phone has no hover');
     await page.locator(phone ? '[data-testid="mobile-bottom-nav"] button' : 'aside nav button').filter({ hasText: 'Chat' }).click({ timeout: 30_000 });
+    const drawn = await page.evaluate(() => [document.documentElement.dataset.bpTheme ?? '', document.documentElement.classList.contains('dark')].join());
+    check(drawn === { light: ',false', classic: ',true', dark: 'night,true' }[look], `${look} is drawn as "${drawn}"`);
     const cdp = await context.newCDPSession(page);
     const seen = () => page.evaluate(LOOK, NAMES.source);
     const pause = (ms = 250) => page.waitForTimeout(ms);
@@ -125,7 +128,9 @@ async function walk(look, phone) {
         const line = (words) => page.locator('.bp-line').filter({ hasText: words });
         await line('On my way').waitFor({ timeout: 15_000 });
         await pause(700);
-        if (process.env.TOPS) { const tops = []; for (let i = 0; i < 6; i += 1) { tops.push((await seen()).top); await pause(500); } console.log(label, tops.join()); }
+        // The stand-in's group is one its node doesn't lock, which opens at its oldest line (on main too): to the newest, as a member would.
+        await line('On my way').evaluate((el) => el.scrollIntoView({ block: 'end' }));
+        await pause();
 
         /** Where on a message to press: the middle of its first words. */
         const at = async (words) => {
@@ -251,14 +256,15 @@ async function walk(look, phone) {
 }
 
 try {
-    for (const look of ['light', 'classic', 'dark']) await Promise.all([walk(look, true), walk(look, false)]);
+    // Side by side: each is mostly waiting for the page to settle.
+    await Promise.all(['light', 'classic', 'dark'].flatMap((look) => [walk(look, true), walk(look, false)]));
 } finally {
     await browser.close();
     await server.close();
 }
 console.log('\n| Case | Rows, a message of mine past 15 minutes | Menu px | Least row px | A reaction px | Scrolls |');
 console.log('|---|---|---|---|---|---|');
-for (const r of table) console.log(r);
+for (const r of table.sort()) console.log(r);
 console.log(`\nshots in ${OUT_DIR}`);
 if (failures.length) { console.error(`\n${failures.length} check(s) failed`); process.exit(1); }
 console.log('✓ a message\'s menu: finger, mouse and keyboard, phone width and wide, in each look');

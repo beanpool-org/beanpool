@@ -198,7 +198,7 @@ export function ChatMenuBox({ anchor, rows, onClose, message }: { anchor: RefObj
                         {rows.map((row) => (
                             <button key={row.testId} type="button" data-chat-menu-row data-testid={row.testId} disabled={row.disabled} aria-disabled={row.why ? true : undefined} onClick={() => press(row)}
                                 className={`${ROW} ${row.why ? 'text-text-muted' : row.danger ? 'text-bp-ink-danger' : PLAIN}`}>
-                                {row.label}
+                                {row.label}{row.why && ' '}
                                 {row.why && <span className="block text-xs font-normal">{row.why}</span>}
                             </button>
                         ))}

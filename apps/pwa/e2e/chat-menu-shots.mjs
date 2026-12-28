@@ -59,7 +59,8 @@ try {
         await context.route('**/*', (route) => (new URL(route.request().url()).pathname.startsWith('/api/') ? route.fulfill(answer(route.request().url(), route.request().method())) : route.continue()));
         const page = await context.newPage();
         await page.addInitScript(([l, t]) => {
-            try { localStorage.setItem('beanpool-theme-mode', l); } catch { /* private mode */ }
+            // As the app stores them (lib/useTheme.ts): 'dark' is Classic, 'night' is Dark.
+            try { localStorage.setItem('beanpool-theme-mode', { light: 'light', classic: 'dark', dark: 'night' }[l]); } catch { /* private mode */ }
             document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = t; });
         }, [look, text]);
         await page.goto(`${base}/e2e/chat-full-page.html`, { waitUntil: 'load' });

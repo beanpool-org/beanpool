@@ -281,7 +281,7 @@ describe('changes to lines (X6)', () => {
         await pressInMessageMenu(await screen.findByText('See you there'), 'edit');
         const box = screen.getByTestId('outside-chat-input') as HTMLTextAreaElement;
         expect(box.value).toBe('See you there');
-        expect(document.activeElement).toBe(box);
+        await waitFor(() => expect(document.activeElement).toBe(box));
         expect(screen.getByTestId('outside-chat-send').textContent).toBe('Save');
         fireEvent.change(box, { target: { value: 'See you at 4' } });
         fireEvent.click(screen.getByTestId('outside-chat-send'));

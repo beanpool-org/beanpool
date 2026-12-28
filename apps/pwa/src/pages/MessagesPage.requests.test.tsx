@@ -1254,7 +1254,7 @@ describe('the sender\'s side', () => {
         await screen.findByTestId('request-waiting');
         await pressInMessageMenu(screen.getByTestId('chat-bubble'), 'edit');
         // The box comes with Edit, and the cursor is in it.
-        expect(await screen.findByPlaceholderText('Edit message...')).toHaveFocus();
+        await waitFor(() => expect(screen.getByPlaceholderText('Edit message...')).toHaveFocus());
     });
 
     it('a blocked member who reached out sees their request accepted when the blocker writes; nothing tells them they are blocked', async () => {

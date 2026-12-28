@@ -36,6 +36,7 @@ import { DoorRuleLine } from '../components/DoorRuleLine';
 import { communityRecordNaming, linkLanding, recordAddresses } from '../utils/community-index';
 import { askMemberHere } from '../utils/member-here';
 import { communityRecordsReady } from '../utils/community-record';
+import { openTab } from '../utils/open-tab';
 
 export { ErrorBoundary };
 
@@ -434,7 +435,7 @@ export default function CommunityCardScreen() {
                         {!formOpen && (
                             <View style={styles.actions}>
                                 <Pressable style={styles.secondary} accessibilityRole="button" testID="community-card-invite"
-                                    onPress={() => router.push({ pathname: '/(tabs)/people', params: { view: 'invites' } })}>
+                                    onPress={() => openTab({ pathname: '/(tabs)/people', params: { view: 'invites' } })}>
                                     <Text style={styles.secondaryText}>{t(W.haveInvite)}</Text>
                                 </Pressable>
                             </View>

@@ -1,0 +1,277 @@
+// @vitest-environment jsdom
+/**
+ * Every way to a main tab goes back to the tabs already there (utils/open-tab.ts), never to a second set on top.
+ *
+ * A member's iPhone, 28 Dec 2026: My Profile, Edit, and from then on the whole app sat in a pop-up sheet whose only way out was to
+ * close it. My Profile is a sheet of the root Stack (app/_layout.tsx) and Edit pushed `/(tabs)/settings`, which put a second tab
+ * navigator over it. Here the real My Profile is drawn and pressed in the app's two real navigators (real-navigator.ts), and what
+ * is left in the root Stack is read. What iOS draws of it is owed on an iPhone.
+ *
+ * tab-doors-source.test.ts holds every other door to a tab to the same way in.
+ */
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, createElement, useCallback } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { useFocusEffect as onFocus, useRoute } from '@react-navigation/core';
+
+(globalThis as any).__DEV__ = false;
+(globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
+
+const nav = vi.hoisted(() => ({ real: null as any, params: {} as Record<string, string> }));
+vi.mock('expo-router', () => ({
+    router: new Proxy({}, { get: (_t, call: string) => (...args: unknown[]) => nav.real.router[call](...args) }),
+    useLocalSearchParams: () => nav.params, ErrorBoundary: () => null, useFocusEffect: (cb: () => void) => { cb(); },
+}));
+
+const KEY = 'a'.repeat(64);
+const COMMUNITY = 'https://second.example.test';
+vi.mock('react-native', () => {
+    const el = (tag: string) => ({ children, onPress, accessibilityLabel, testID, disabled }: Record<string, any>) => createElement(tag, {
+        ...(onPress && !disabled ? { onClick: () => onPress() } : {}), 'aria-label': accessibilityLabel, 'data-testid': testID,
+    }, children);
+    return {
+        Platform: { OS: 'ios', select: (o: any) => o.ios ?? o.default }, Alert: { alert: vi.fn() },
+        View: el('div'), Text: el('span'), Pressable: el('button'), ScrollView: el('div'), SafeAreaView: el('div'), TextInput: el('input'), KeyboardAvoidingView: el('div'),
+        ActivityIndicator: () => null, Modal: ({ visible, children }: any) => (visible ? createElement('div', null, children) : null),
+        StyleSheet: { create: (s: unknown) => s, hairlineWidth: 1, absoluteFill: {} },
+        useWindowDimensions: () => ({ width: 390, height: 844, scale: 3, fontScale: 1 }),
+        DeviceEventEmitter: { addListener: () => ({ remove() {} }), emit: vi.fn() },
+    };
+});
+vi.mock('expo-status-bar', () => ({ StatusBar: () => null }));
+vi.mock('expo-image', () => ({ Image: () => null }));
+vi.mock('expo-web-browser', () => ({ dismissBrowser: async () => {} }));
+vi.mock('@react-native-async-storage/async-storage', () => ({
+    default: { getItem: async (k: string) => (k === 'beanpool_anchor_url' ? COMMUNITY : null), setItem: async () => {}, removeItem: async () => {} },
+}));
+vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => ({ identity: { publicKey: KEY, privateKey: 'b'.repeat(64), callsign: 'Rosa' }, setIdentity: () => {} }) }));
+vi.mock('../../app/ThemeContext', async () => {
+    const { lightColors } = await import('../../constants/colors');
+    const ctx = { colors: lightColors, theme: 'light' };
+    return { useTheme: () => ctx, useStyles: (f: (t: unknown) => unknown) => f(ctx) };
+});
+vi.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 47, bottom: 34, left: 0, right: 0 }), SafeAreaView: ({ children }: any) => createElement('div', null, children) }));
+vi.mock('@expo/vector-icons', () => ({ MaterialCommunityIcons: () => null }));
+vi.mock('../db', () => ({
+    getMemberProfile: async () => ({ public_key: KEY, callsign: 'Rosa', avatar_url: null, bio: null, archetype: null }),
+    getMemberRatings: async () => ({ average: 5, count: 1, asProvider: { average: 5 }, asReceiver: { average: 5 }, ratings: [] }),
+    getMemberPosts: async () => [], getRatingsGiven: async () => [], getFriendsLocal: async () => [], getTrustProfile: async () => null,
+    getBalance: async () => ({ balance: 100, balance_c: 10000, lineKnown: true }), isFriendLocal: async () => false,
+    addFriendLocal: async () => {}, removeFriendLocal: async () => {}, createConversationApi: async () => ({}), updateMemberProfile: async () => {}, pushWaitingArchetype: async () => true,
+}));
+vi.mock('../blocklist', () => ({ BLOCKLIST_UPDATED_EVENT: 'beanpool_blocklist_updated', blockUser: async () => true, unblockUser: async () => true, isUserBlocked: async () => false }));
+vi.mock('../channels', () => ({ fetchPublicChannels: async () => [] }));
+vi.mock('../crypto', () => ({ buildSignedHeaders: async () => ({}) }));
+vi.mock('../use-node-profile', () => ({ useNodeProfile: () => ({ profile: 'local', checkedAt: '2026-12-28T00:00:00Z', features: { beans: true } }) }));
+vi.mock('../use-reader-features', () => ({ useShowcaseMode: () => 'off' }));
+vi.mock('../reads-own', () => ({ readsOwn: async () => true }));
+vi.mock('../members-lookup', () => ({ cardNeedsFetch: () => false, fetchCardByKey: async () => null }));
+vi.mock('../canonical-profile', () => ({ getCanonicalProfile: async () => null, saveCanonicalProfile: async () => {} }));
+for (const part of ['ReportBlockSheet', 'MemberAvatar', 'ReviewModal', 'ChannelChips', 'ArchetypeQuizModal']) vi.doMock(`../../components/${part}`, () => ({ [part]: () => null }));
+vi.mock('../../components/showcase/LocalCommunityMark', () => ({ LocalCommunityMark: () => null }));
+
+import { createRealNavigator } from './real-navigator';
+import { openPlace, openTab, startTabs } from '../open-tab';
+import { readRootStackFrom, TAB_PATHS } from '../root-stack';
+
+const { default: MyProfile } = await import('../../app/public-profile');
+
+let root: Root | null = null;
+let host: HTMLElement | null = null;
+let stop = () => {};
+/** What each tab was handed, each time it came on screen: every tab in the app reads its params as it does (`useFocusEffect`). */
+const shown: Array<{ tab: string; params: Record<string, unknown> | undefined }> = [];
+const tabScreen = (tab: string) => function Tab() {
+    const { params } = useRoute() as { params?: Record<string, unknown> };
+    onFocus(useCallback(() => { shown.push({ tab, params }); }, [params]));
+    return null;
+};
+const SCREENS = { 'public-profile': MyProfile as any, ...Object.fromEntries(['index', 'market', 'people', 'ledger', 'settings', 'chats'].map((tab) => [`(tabs)/${tab}`, tabScreen(tab)])) };
+
+const settle = async () => { for (let i = 0; i < 5; i++) await act(async () => { await new Promise((r) => setTimeout(r, 0)); }); };
+const run = async (go: () => void) => { await act(async () => { go(); }); await settle(); };
+async function open(...start: string[]) {
+    await close();
+    nav.params = { publicKey: KEY };
+    nav.real = createRealNavigator(start, SCREENS);
+    host = document.body.appendChild(document.createElement('div'));
+    root = createRoot(host);
+    await act(async () => { root!.render(nav.real.element); });
+    stop = readRootStackFrom(nav.real.containerRef);
+    await settle();
+    shown.length = 0;
+}
+async function close() {
+    stop();
+    if (root) await act(async () => { root!.unmount(); });
+    host?.remove();
+    root = host = null;
+}
+beforeEach(() => { (globalThis as any).fetch = vi.fn(async () => ({ ok: true, status: 200, json: async () => ({}) })); });
+afterEach(close);
+
+/** The button with these words on the topmost profile. */
+const button = (words: string) => {
+    const profile = Array.from(host!.querySelectorAll('[data-screen="public-profile"]')).at(-1)!;
+    const found = Array.from(profile.querySelectorAll('button')).filter((b) => (b.textContent ?? '').includes(words));
+    expect(found.map((b) => b.textContent), `one button reads ${words}`).toHaveLength(1);
+    return found[0];
+};
+const tabsOpen = () => nav.real.names().filter((name: string) => name === '(tabs)').length;
+
+/** Where a member can be when they open My Profile, or a link does: the root Stack, the lowest first. */
+const STARTS: Array<[string, string[]]> = [
+    ['from People', ['/(tabs)/people', '/public-profile']],
+    ['from Settings itself, its menu showing', ['/(tabs)/settings', '/public-profile']],
+    ['from a listing', ['/(tabs)/market', '/post/p1', '/public-profile']],
+    ['from one profile to another', ['/(tabs)/people', '/public-profile', '/public-profile']],
+    ['a link opened the app on it: nothing under it', ['/public-profile']],
+    ['a link opened the app on a listing', ['/post/p1', '/public-profile']],
+];
+
+describe('My Profile, the real screen, in the real navigators', () => {
+    const BUTTONS: Array<[string, string, string, Record<string, string>]> = [
+        ['Edit', 'Edit', 'settings', { section: 'profile' }],
+        ['the trust card', 'trust points', 'ledger', {}],
+        ['Friends', 'Friends', 'people', { view: 'friends' }],
+    ];
+    it.each(STARTS.flatMap(([from, start]) => BUTTONS.map(([name, words, tab, params]) => [name, from, start, words, tab, params] as const)))(
+        '%s, %s: one set of tabs is left, on the right tab, and nothing is in a pop-up', async (_name, _from, start, words, tab, params) => {
+            await open(...start);
+            const before = nav.real.tabsKey();
+            await run(() => button(words).click());
+            expect(nav.real.names()).toEqual(['(tabs)']);
+            expect(nav.real.inASheet()).toEqual([]);
+            expect(nav.real.tab().name).toBe(tab);
+            // The tab is on screen, and was handed what the button asks of it, mounted before or not.
+            expect(shown.at(-1)).toMatchObject({ tab, params: expect.objectContaining(params) });
+            // The member's own tabs, with their lists and places, not new ones.
+            if (before) expect(nav.real.tabsKey()).toBe(before);
+        });
+
+    it('Edit twice: Settings opens the profile form the second time too, and the gear after it opens the menu', async () => {
+        await open('/(tabs)/market', '/public-profile');
+        await run(() => button('Edit').click());
+        await run(() => nav.real.router.push('/(tabs)/market'));
+        await run(() => nav.real.router.push('/public-profile'));
+        shown.length = 0;
+        await run(() => button('Edit').click());
+        expect(nav.real.names()).toEqual(['(tabs)']);
+        expect(shown.at(-1)).toMatchObject({ tab: 'settings', params: { section: 'profile' } });
+        // As the header's gear goes there (components/GlobalHeader.tsx): no section is left from Edit.
+        await run(() => nav.real.router.push('/(tabs)/market'));
+        await run(() => nav.real.router.push('/(tabs)/settings'));
+        expect(shown.at(-1)!.tab).toBe('settings');
+        expect(shown.at(-1)!.params?.section).toBeUndefined();
+    });
+
+    it('Back from there: the tab the member was on; and Home where a link had opened the app with no tabs', async () => {
+        await open('/(tabs)/people', '/public-profile');
+        await run(() => button('Edit').click());
+        await run(() => nav.real.router.back());
+        expect(nav.real.tab().name).toBe('people');
+
+        await open('/public-profile');
+        await run(() => button('Edit').click());
+        await run(() => nav.real.router.back());
+        expect(nav.real.names()).toEqual(['(tabs)']);
+        expect(nav.real.tab().name).toBe('index');
+    });
+});
+
+describe('openTab', () => {
+    const TABS = TAB_PATHS.map((p) => (p === '/' ? '/(tabs)' : `/(tabs)${p}`));
+    it.each([['on a tab', ['/(tabs)/people']] as [string, string[]], ...STARTS])('%s: every main tab opens in the one set of tabs, in no pop-up', async (_from, start) => {
+        for (const href of TABS) {
+            await open(...start);
+            await run(() => openTab(href as any));
+            const tab = href === '/(tabs)' ? 'index' : href.slice('/(tabs)/'.length);
+            expect({ href, names: nav.real.names(), tab: nav.real.tab().name, sheet: nav.real.inASheet() }).toEqual({ href, names: ['(tabs)'], tab, sheet: [] });
+        }
+    });
+});
+
+describe('openPlace: a tapped notice, whose place is known only then', () => {
+    it('a main tab: the tabs already there; a listing: over what is open', async () => {
+        await open('/(tabs)/people', '/public-profile');
+        await run(() => openPlace('/(tabs)/chats?view=messages' as any));
+        expect(nav.real.names()).toEqual(['(tabs)']);
+        expect(shown.at(-1)).toMatchObject({ tab: 'chats', params: { view: 'messages' } });
+        await run(() => openPlace('/post/p1' as any));
+        expect(nav.real.names()).toEqual(['(tabs)', 'post/[id]']);
+    });
+
+    // The root guard (app/_layout.tsx) does both in one go, for a notice from another community: the second asks what is open
+    // before the router has run the first. A push there left a second set of tabs over the first.
+    it.each([['alone', ['/welcome']], ['over the tabs', ['/(tabs)/people', '/welcome']]] as Array<[string, string[]]>)(
+        'straight after the tabs are started, from Welcome %s: a main tab in the one set, a listing over it', async (_name, start) => {
+            await open(...start);
+            await run(() => { startTabs('/(tabs)'); openPlace('/(tabs)/chats?view=messages' as any); });
+            expect(nav.real.names()).toEqual(['(tabs)']);
+            expect(shown.at(-1)).toMatchObject({ tab: 'chats', params: { view: 'messages' } });
+            // Back goes Home from Welcome alone, which is where a switch for a notice leaves the phone (utils/use-communities.ts closes
+            // all to it first). Over older tabs, which no switch leaves, the new ones hold only the notice's own.
+            if (start.length === 1) {
+                await run(() => nav.real.router.back());
+                expect(nav.real.tab().name).toBe('index');
+            }
+
+            await open(...start);
+            await run(() => { startTabs('/(tabs)'); openPlace('/post/p1' as any); });
+            expect(nav.real.names()).toEqual(['(tabs)', 'post/[id]']);
+        });
+});
+
+describe('startTabs: at the start, or after the account or the community changed', () => {
+    it.each([['over the tabs', ['/(tabs)/people', '/rekey-code']], ['over a sheet', ['/(tabs)/people', '/public-profile', '/welcome']], ['alone', ['/welcome']]] as Array<[string, string[]]>)(
+        '%s: one set of tabs, new, so every tab reads the community in use now; Welcome is never shown on the way', async (_name, start) => {
+            await open(...start);
+            const before = nav.real.tabsKey();
+            const tops: string[] = [];
+            nav.real.containerRef.current.addListener('state', () => { tops.push(nav.real.names().at(-1)); });
+            await run(() => startTabs('/(tabs)/settings'));
+            expect(nav.real.names()).toEqual(['(tabs)']);
+            expect(nav.real.tab().name).toBe('settings');
+            expect(nav.real.tabsKey()).not.toBe(before);
+            expect(new Set(tops)).toEqual(new Set(['(tabs)']));
+        });
+});
+
+describe('a link to a main tab, tapped with the app open on a link\'s own screen and no tabs under it', () => {
+    it('the tabs take its place: the router is told there is nothing new', async () => {
+        const { redirectSystemPath } = await import('../../app/+native-intent');
+        await open('/post/p1', '/public-profile');
+        await act(async () => { expect(await redirectSystemPath({ path: '/project-detail', initial: false })).toBeNull(); });
+        await settle();
+        expect(nav.real.names()).toEqual(['(tabs)']);
+        expect(nav.real.tab().name).toBe('projects');
+        // With tabs open the router goes back to them itself, and at a cold start there is nothing over which to open them.
+        await open('/(tabs)/people', '/public-profile');
+        expect(await redirectSystemPath({ path: '/project-detail', initial: false })).toBe('/(tabs)/projects');
+        await open('/public-profile');
+        expect(await redirectSystemPath({ path: '/project-detail', initial: true })).toBe('/(tabs)/projects');
+    });
+});
+
+/** Why there is an openTab at all: what expo-router's own calls leave. An update of it that changes a row is worth a look. */
+describe('what each call of the router leaves, asked for Settings', () => {
+    const LEFT: Array<[string, string[], string[], string[]]> = [
+        ['push', ['/(tabs)/people', '/public-profile'], ['(tabs)', 'public-profile', '(tabs)'], ['public-profile', '(tabs)']],
+        ['navigate', ['/(tabs)/people', '/public-profile'], ['(tabs)', 'public-profile', '(tabs)'], ['public-profile', '(tabs)']],
+        ['replace', ['/(tabs)/people', '/public-profile'], ['(tabs)', '(tabs)'], []],
+        ['replace', ['/(tabs)/market', '/post/p1', '/public-profile'], ['(tabs)', 'post/[id]', '(tabs)'], ['post/[id]', '(tabs)']],
+        ['dismissTo', ['/(tabs)/people', '/public-profile'], ['(tabs)'], []],
+        ['dismissTo', ['/post/p1', '/public-profile'], ['post/[id]', '(tabs)'], ['(tabs)']],
+    ];
+    it.each(LEFT)('%s from %j', async (call, start, names, sheet) => {
+        await open(...start);
+        await run(() => nav.real.router[call]('/(tabs)/settings?section=profile'));
+        expect({ names: nav.real.names(), sheet: nav.real.inASheet() }).toEqual({ names, sheet });
+        expect(tabsOpen()).toBe(names.filter((n) => n === '(tabs)').length);
+    });
+    it('dismissTo from a tab does nothing at all', async () => {
+        await open('/(tabs)/people');
+        await run(() => nav.real.router.dismissTo('/(tabs)/settings'));
+        expect(nav.real.tab().name).toBe('people');
+    });
+});

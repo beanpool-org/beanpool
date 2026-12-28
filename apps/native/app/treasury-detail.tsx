@@ -50,6 +50,7 @@ import {
 import { mayManage } from '../utils/enterprise-manage';
 import { decodeThreadMessage } from '../utils/enterprise-thread';
 import { twoParagraphs } from '../utils/alert-words';
+import { openTab } from '../utils/open-tab';
 
 // Ledger lines render in pages: an all-time ledger can run to hundreds of lines on a low-end phone.
 const LEDGER_PAGE = 20;
@@ -538,7 +539,7 @@ export default function TreasuryDetailScreen() {
     const sendBeansHere = () => {
         if (!treasuryKey) return;
         handOverSend({ to: treasuryKey, note: '', enterprise: true });
-        router.push('/(tabs)/ledger');
+        openTab('/(tabs)/ledger');
     };
     const shopListings: ShopfrontListing[] = ownListings ?? listingsFromDetailPosts(detail?.posts);
     const openListingHere = (id: string) => { if (!isEffectivePreview) openListing(id); };

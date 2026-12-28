@@ -40,6 +40,7 @@ import { usePictureCrop } from '../../components/PictureCrop';
 import { Image } from 'expo-image';
 import { DefaultBanner } from '../../components/DefaultBanner';
 import { useNodeUri } from '../../utils/node-uri';
+import { openTab } from '../../utils/open-tab';
 
 type Where = 'screen' | 'text' | 'category' | 'banner' | 'pause' | 'close' | 'add';
 
@@ -111,7 +112,7 @@ export default function YourShopScreen() {
     const refusedAt = (where: Where) => (refusal?.where === where ? refusal : null);
     const openDeals = () => {
         setSheet(null);
-        router.push({ pathname: '/(tabs)/market', params: { tab: 'deals' } });
+        openTab({ pathname: '/(tabs)/market', params: { tab: 'deals' } });
     };
 
     /** One change, then the shop as the node answered it; false when it was refused (said where it was asked). */

@@ -52,6 +52,7 @@ import {
     rekeyCommunityUrl, resumeRekey, REKEY_POLL_MS, REKEY_TEXT, RekeyHeldError, type RekeyAnswer, type RekeyDeps, type RekeySlot,
 } from '../utils/rekey-redeem';
 import { twoParagraphs } from '../utils/alert-words';
+import { startTabs } from '../utils/open-tab';
 
 type Phase = 'form' | 'asking' | 'waiting' | 'holding' | 'words' | 'linkAgain' | 'broughtBack' | 'ended';
 
@@ -544,7 +545,7 @@ export default function RekeyCodeScreen() {
                         ? t('Your 12 words came back with it. Settings shows them: check you have them written down.')
                         : t('Your 12 words weren’t in the copy. Settings shows you how to keep them safe.')}
                 </Text>
-                <Pressable style={styles.primary} onPress={() => router.replace('/(tabs)')} accessibilityRole="button">
+                <Pressable style={styles.primary} onPress={() => startTabs('/(tabs)')} accessibilityRole="button">
                     <Text style={styles.primaryText}>{t('Done')}</Text>
                 </Pressable>
             </View>
@@ -554,7 +555,7 @@ export default function RekeyCodeScreen() {
             <View>
                 <Text style={styles.title} accessibilityRole="header">{t('You’re in')}</Text>
                 <Text style={styles.lead}>{t('This phone now holds your account: your Beans, your name and your history.')}</Text>
-                <Pressable style={styles.primary} onPress={() => router.replace('/(tabs)')} accessibilityRole="button">
+                <Pressable style={styles.primary} onPress={() => startTabs('/(tabs)')} accessibilityRole="button">
                     <Text style={styles.primaryText}>{t('Done')}</Text>
                 </Pressable>
             </View>
@@ -564,10 +565,10 @@ export default function RekeyCodeScreen() {
             <View>
                 <Text style={styles.title} accessibilityRole="header">{t('Link your sign-in again')}</Text>
                 <Text style={styles.lead}>{t('A sign-in you had linked protected your old key, so it was removed. Link it again from this phone, so you can get back in if you lose it.')}</Text>
-                <Pressable style={styles.primary} onPress={() => router.replace({ pathname: '/(tabs)/settings', params: { section: 'protection' } })} accessibilityRole="button">
+                <Pressable style={styles.primary} onPress={() => startTabs({ pathname: '/(tabs)/settings', params: { section: 'protection' } })} accessibilityRole="button">
                     <Text style={styles.primaryText}>{t('Link my sign-in')}</Text>
                 </Pressable>
-                <Pressable style={styles.secondary} onPress={() => router.replace('/(tabs)')} accessibilityRole="button">
+                <Pressable style={styles.secondary} onPress={() => startTabs('/(tabs)')} accessibilityRole="button">
                     <Text style={styles.secondaryText}>{t('Later')}</Text>
                 </Pressable>
             </View>

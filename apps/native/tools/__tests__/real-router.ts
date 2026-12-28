@@ -14,6 +14,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import ts from 'typescript';
 import { createContext } from 'react';
 import { CommonActions, StackRouter, type NavigationAction } from '@react-navigation/routers';
 
@@ -32,7 +33,11 @@ function appFiles(dir = APP, at = '.'): string[] {
         : /\.tsx?$/.test(e.name) ? [`${at}/${e.name}`] : []));
 }
 
-export function createRealRouter(start: { name: string; params?: Record<string, unknown> }) {
+/**
+ * expo-router's own modules, read and run as above, and the app's route table built from the files in app/. `more` stubs what a
+ * module only a test asks for needs (utils/__tests__/real-navigator.ts: the root Stack's override).
+ */
+export function loadExpoRouter(more: Record<string, unknown> = {}) {
     const store: Record<string, any> = {};
     const stubs: Record<string, unknown> = {
         'expo/dom': { IS_DOM: false },
@@ -44,6 +49,7 @@ export function createRealRouter(start: { name: string; params?: Record<string, 
             emitDomLinkEvent: () => false, emitDomDismiss: () => false, emitDomDismissAll: () => false, emitDomGoBack: () => false, emitDomSetParams: () => false,
         },
         './router-store': { store },
+        ...more,
     };
     const loaded = new Map<string, { exports: any }>();
     const load = (file: string): any => {
@@ -58,7 +64,10 @@ export function createRealRouter(start: { name: string; params?: Record<string, 
             const target = req.resolve(id);
             return target.endsWith('.js') ? load(target) : req(target);
         };
-        new Function('require', 'exports', 'module', fs.readFileSync(file, 'utf8'))(inner, mod.exports, mod);
+        const src = fs.readFileSync(file, 'utf8');
+        // A layout's file keeps its JSX (Metro turns it); nothing here ever draws it.
+        const js = file.includes(`${path.sep}layouts${path.sep}`) ? ts.transpile(src, { jsx: ts.JsxEmit.React, target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS }) : src;
+        new Function('require', 'exports', 'module', js)(inner, mod.exports, mod);
         return mod.exports;
     };
     const fromRouter = (rel: string) => load(path.join(ER, 'build', rel));
@@ -68,6 +77,13 @@ export function createRealRouter(start: { name: string; params?: Record<string, 
     const routes = fromRouter('getRoutes.js').getRoutes(context, { ignore: [/\/__tests__\//], skipGenerated: true });
     if (!routes) throw new Error('expo-router found no routes in app/');
     const config = { screens: { __root: { path: '', ...fromRouter('getReactNavigationConfig.js').getReactNavigationConfig(routes, true) } } };
+    /** The state expo-router reads from a path: `__root` over the root Stack's screen, over a tab where the path is one's. */
+    const stateFor = (href: string) => fromRouter('fork/getStateFromPath.js').getStateFromPath(href, config);
+    return { store, fromRouter, config, stateFor };
+}
+
+export function createRealRouter(start: { name: string; params?: Record<string, unknown> }) {
+    const { store, fromRouter, config } = loadExpoRouter();
     const routeNames = Object.keys(config.screens.__root.screens);
 
     const stackRouter = StackRouter({});

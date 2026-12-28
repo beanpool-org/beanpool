@@ -8,6 +8,7 @@
  * text, a 44 dp target, one button that reads its own words, and a tap that opens Account Protection and closes the sheet.
  */
 import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
+import { openInTheRootStack } from './root-stack-stand-in';
 import { act, createElement, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 
@@ -29,8 +30,8 @@ vi.mock('react-native', () => {
     };
     return { Platform: { OS: 'android' }, View: el('div'), Text: el('span'), Pressable: el('button'), StyleSheet: { create: (s: unknown) => s } };
 });
-const pushed = vi.hoisted(() => ({ to: [] as unknown[] }));
-vi.mock('expo-router', () => ({ router: { push: (to: unknown) => { pushed.to.push(to); } } }));
+const pushed = vi.hoisted(() => ({ to: [] as unknown[], backTo: [] as unknown[] }));
+vi.mock('expo-router', () => ({ router: { push: (to: unknown) => { pushed.to.push(to); }, dismissTo: (to: unknown) => { pushed.backTo.push(to); } } }));
 /** What each keeper says: null is no answer. `here`/`away`: the sign-ins the community in use, and any other, keeps a copy for. */
 const NOTHING_KEPT = vi.hoisted(() => ({ vault: false, vaultLists: [] as string[] | null, said: false as boolean | null, here: [] as string[] | null, away: [] as string[] | null }));
 const mem = vi.hoisted(() => ({ async: new Map<string, string>(), says: { ...NOTHING_KEPT }, asked: [] as string[] }));
@@ -109,6 +110,8 @@ beforeEach(() => {
     mem.asked.length = 0;
     resetWayBackAnswersForTests();
     pushed.to.length = 0;
+    pushed.backTo.length = 0;
+    openInTheRootStack('(tabs)', 'post/[id]');
 });
 afterEach(() => {
     act(() => root?.unmount());
@@ -232,7 +235,8 @@ describe('Keep one', () => {
         await draw(createElement(WayBackBellLine, { identity: ME, colors: COLOUR_SETS.light, onOpen }));
         await act(async () => { (line()!.querySelector('[role="button"]') as HTMLButtonElement).click(); });
         expect(onOpen).toHaveBeenCalledTimes(1);
-        expect(pushed.to).toEqual([{ pathname: '/(tabs)/settings', params: { section: 'protection' } }]);
+        expect(pushed.backTo).toEqual([{ pathname: '/(tabs)/settings', params: { section: 'protection' } }]);
+        expect(pushed.to).toEqual([]);
     });
 });
 

@@ -21,6 +21,7 @@
  * - **Every look, 320 dp, 1.3x:** every word in readable ink on its own ground (4.5:1), every button 48 dp tall, nothing fixed-width.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { openInTheRootStack } from './root-stack-stand-in';
 import { act, createElement, useEffect, useImperativeHandle, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { BRAND_SETS, contrastRatio, type ForumLink } from '@beanpool/core';
@@ -54,9 +55,9 @@ vi.mock('react-native', async () => {
     };
 });
 // useFocusEffect as the stack runs it: once as the screen shows, and again each time it shows again (`refocus`).
-const nav = vi.hoisted(() => ({ pushed: [] as unknown[], params: { id: 't1' } as Record<string, string>, focus: new Set<() => void>() }));
+const nav = vi.hoisted(() => ({ pushed: [] as unknown[], backTo: [] as unknown[], params: { id: 't1' } as Record<string, string>, focus: new Set<() => void>() }));
 vi.mock('expo-router', () => ({
-    router: { push: (to: unknown) => { nav.pushed.push(to); }, back: () => {}, replace: (to: unknown) => { nav.pushed.push(to); }, canGoBack: () => true },
+    router: { push: (to: unknown) => { nav.pushed.push(to); }, dismissTo: (to: unknown) => { nav.backTo.push(to); }, back: () => {}, replace: (to: unknown) => { nav.pushed.push(to); }, canGoBack: () => true },
     useLocalSearchParams: () => nav.params,
     useFocusEffect: (effect: () => void) => { useEffect(() => { nav.focus.add(effect); effect(); return () => { nav.focus.delete(effect); }; }, [effect]); },
 }));
@@ -246,6 +247,8 @@ function expectHoldsSmall(host: HTMLElement) {
 beforeEach(() => {
     document.body.innerHTML = '';
     nav.pushed = [];
+    nav.backTo = [];
+    openInTheRootStack('(tabs)', 'chat/[id]');
     nav.params = { id: 't1' };
     nav.focus.clear();
     mine.failed = false;
@@ -505,7 +508,8 @@ describe.each(LOOKS)('the topics that link one thing in %s (%s)', (_name, set) =
         expect(host.querySelector('[data-role="header"]')).toBeNull();
         await press(row);
         expect(onLeave).toHaveBeenCalled();
-        expect(nav.pushed).toEqual([{ pathname: '/(tabs)/chats', params: { view: 'forum' } }]);
+        expect(nav.backTo).toEqual([{ pathname: '/(tabs)/chats', params: { view: 'forum' } }]);
+        expect(nav.pushed).toEqual([]);
         expect(takeForumAt()).toBe('sec-g1');
         expectReadable(byId(host, 'forum-linked-group'), set, 1);
         expectHoldsSmall(byId(host, 'forum-linked-group'));

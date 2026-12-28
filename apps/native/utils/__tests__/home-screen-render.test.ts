@@ -1940,7 +1940,7 @@ describe('every line on Home opens a screen this node shows, with what the line 
 
     it('the "one way back" card\'s own link (drawn by OneWayBackCard) opens Settings, which no node hides, on a section it opens', () => {
         const card = fs.readFileSync(path.join(__dirname, '../../components/OneWayBackCard.tsx'), 'utf-8');
-        const pushes = [...card.matchAll(/router\.push\(\{ pathname: '([^']+)', params: \{ section: '([^']+)' \} \}\)/g)];
+        const pushes = [...card.matchAll(/openTab\(\{ pathname: '([^']+)', params: \{ section: '([^']+)' \} \}\)/g)];
         expect(pushes.map(m => `${m[1]} ${m[2]}`)).toEqual(['/(tabs)/settings protection']);
         for (const features of [LOCAL_FEATURES, GLOBAL_FEATURES]) {
             expect(wrongOn(features, { card: 'safety', control: 'one-way-back', href: { pathname: pushes[0][1], params: { section: pushes[0][2] } } })).toBeNull();

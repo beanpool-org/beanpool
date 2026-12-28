@@ -18,6 +18,7 @@ import { onCommunitySwitched } from '../utils/community-switch';
 import { PUSH_TOKEN_STORE_KEY } from '../utils/storage-keys';
 import { toolReminderRoute } from '../tools/reminders';
 import { emitAppEvent, PUSH_RECEIVED_EVENT } from '../utils/app-events';
+import { openPlace } from '../utils/open-tab';
 
 const isExpoGo = Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
 let Notifications: typeof import('expo-notifications') | null = null;
@@ -304,7 +305,7 @@ async function followNotificationTap(response: NotificationResponse, options: No
                     recheck: options.recheck,
                 });
             },
-        }, (route) => router.push(route));
+        }, (route) => openPlace(route));
     } catch (e) {
         console.warn('[Push] Could not follow a tapped notification', e);
     }

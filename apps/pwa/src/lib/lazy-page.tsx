@@ -1,4 +1,4 @@
-import { Component, lazy, useState, type ComponentProps, type ComponentType, type ReactNode } from 'react';
+import { Component, lazy, useEffect, useRef, useState, type ComponentProps, type ComponentType, type ReactNode } from 'react';
 import { t } from '@beanpool/core';
 import { ReadFailed } from '../components/ReadFailed';
 
@@ -7,12 +7,13 @@ class PageNotLoaded extends Error {}
 
 const ASK_MS = 10_000;
 
-/** Does the community's server answer now? The page's code comes from the same place. */
-async function answers(): Promise<boolean> {
-    const stop = new AbortController();
+/** Does the community's server answer now? The page's code comes from the same place. A sign-in page put in its way (hotel
+ *  Wi-Fi, a gateway) answers too, with a 200: only the server's own version counts. */
+async function answers(stop: AbortController): Promise<boolean> {
     const timer = setTimeout(() => stop.abort(), ASK_MS);
     try {
-        return (await fetch('/api/version', { cache: 'no-store', signal: stop.signal })).ok;
+        const said = await fetch('/api/version', { cache: 'no-store', signal: stop.signal });
+        return said.ok && typeof (await said.json())?.version === 'string';
     } catch {
         return false;
     } finally {
@@ -22,16 +23,49 @@ async function answers(): Promise<boolean> {
 
 function NotLoaded({ onClose }: { onClose?: () => void }) {
     const [asking, setAsking] = useState(false);
+    const box = useRef<HTMLDivElement>(null);
+    const asked = useRef<AbortController | null>(null);
+
     const again = async () => {
-        if (asking) return;
+        if (asked.current) return;
+        const mine = asked.current = new AbortController();
         setAsking(true);
-        if (await answers()) window.location.reload();
-        else setAsking(false);
+        const yes = await answers(mine);
+        // Let go of meanwhile (below): nobody is waiting for this answer.
+        if (asked.current !== mine) return;
+        // After a yes it stays "asking": the app is on its way.
+        if (yes) { window.location.reload(); return; }
+        asked.current = null;
+        setAsking(false);
     };
-    const said = <ReadFailed testId="page-not-loaded" onRetry={() => { void again(); }} />;
-    if (!onClose) return <div className="flex-1 w-full max-w-md mx-auto p-4" aria-busy={asking}>{said}</div>;
+
+    // The answer can take ten seconds, and a reload loses whatever is being typed (an unsent chat message is kept in memory
+    // only). So the question is let go of as soon as the member leaves this box, or does anything outside it: another tab, or
+    // a panel opened over the Map with this box still under it.
+    useEffect(() => {
+        if (!asking) return;
+        const letGo = (e: Event) => {
+            if (box.current?.contains(e.target as Node)) return;
+            asked.current?.abort();
+            asked.current = null;
+            setAsking(false);
+        };
+        const does = ['pointerdown', 'click', 'keydown', 'input'] as const;
+        does.forEach(d => window.addEventListener(d, letGo, true));
+        return () => does.forEach(d => window.removeEventListener(d, letGo, true));
+    }, [asking]);
+    useEffect(() => () => { asked.current?.abort(); asked.current = null; }, []);
+
+    // Drawn over the others, it takes the keyboard's focus too: the controls it covers were next otherwise.
+    const over = !!onClose;
+    useEffect(() => { if (over) box.current?.focus(); }, [over]);
+
+    const said = <ReadFailed testId="page-not-loaded" onRetry={() => { void again(); }} asking={asking} />;
+    // Where a page would be is the Map's place, and there the header lies over the page (below 768 px): clear of it, as the
+    // Map's own controls are.
+    if (!onClose) return <div ref={box} className="flex-1 w-full max-w-md mx-auto p-4 pt-[4.25rem] md:pt-4" aria-busy={asking}>{said}</div>;
     return (
-        <div className="page-overlay z-[110] flex flex-col items-center justify-center gap-3 p-4" aria-busy={asking}>
+        <div ref={box} tabIndex={-1} className="page-overlay z-[110] flex flex-col items-center justify-center gap-3 p-4 outline-none" aria-busy={asking}>
             {said}
             <button type="button" onClick={onClose} className="min-h-[44px] px-4 font-bold text-nature-700 dark:text-nature-200">{t('Close')}</button>
         </div>
@@ -61,7 +95,8 @@ class PageBoundary extends Component<{ onClose?: () => void; children: ReactNode
  *
  * Try again asks the server first, and only when it answers loads the app anew: offline, a reload would lose the app for
  * the browser's own "no internet" page. Never a second `import()`: Vite marks a page's stylesheet as asked for even when it
- * failed, so a second import can draw the page without its styles.
+ * failed, so a second import can draw the page without its styles. (Known and rare: the Map and the two pickers share one
+ * stylesheet, so if that file alone fails under one of them, another opened before the app is loaded anew has no map styles.)
  *
  * `closeWith` names the prop that closes a page drawn over the others, so a member is never held under one that didn't come.
  */

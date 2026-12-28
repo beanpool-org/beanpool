@@ -16,6 +16,7 @@ class AppBoundary extends Component<{ children: ReactNode }, { error: Error | nu
 const draw = (page: ReactNode) => render(<AppBoundary><nav>Tabs</nav><Suspense fallback={<p>Loading map...</p>}>{page}</Suspense></AppBoundary>);
 const LINE = "Couldn't reach your community. Check your connection and try again.";
 const CSS_GONE = () => Promise.reject(new Error('Unable to preload CSS for /assets/MapPage-3yaWYNWa.css'));
+const VERSION = { ok: true, json: async () => ({ version: '1.4.12' }) };
 const reload = vi.fn();
 const realLocation = window.location;
 
@@ -42,8 +43,10 @@ describe('lazyPage: a page whose code could not be fetched', () => {
 
     it.each([
         ['no connection', () => Promise.reject(new TypeError('Failed to fetch')), 0],
-        ["a gateway's page", async () => ({ ok: false }), 0],
-        ['the server answers', async () => ({ ok: true }), 1],
+        ['a gateway says no', async () => ({ ok: false }), 0],
+        ["a sign-in page in the server's place, with a 200", async () => ({ ok: true, json: () => Promise.reject(new SyntaxError('<!doctype')) }), 0],
+        ["an answer that isn't the server's", async () => ({ ok: true, json: async () => ({ hello: 1 }) }), 0],
+        ['the server answers', async () => VERSION, 1],
     ] as const)('Try again, %s: the app is loaded anew only when the server answers', async (_, answer, reloads) => {
         const asked = vi.fn(answer);
         vi.stubGlobal('fetch', asked);
@@ -59,11 +62,66 @@ describe('lazyPage: a page whose code could not be fetched', () => {
         expect(screen.getByRole('alert')).toHaveTextContent(LINE);
     });
 
-    it('a page drawn over the others can still be closed', async () => {
+    // Review of #3555: the answer came after the member had gone on to Market and typed there, and the reload took the words.
+    describe('Try again, and the member goes on before the answer', () => {
+        const ask = async (page: ReactNode) => {
+            let answer!: (v: unknown) => void;
+            const asked = vi.fn((_url: string, _o: { signal: AbortSignal }) => new Promise(r => { answer = r; }));
+            vi.stubGlobal('fetch', asked);
+            const view = draw(page);
+            const again = await screen.findByRole('button', { name: 'Try again' });
+            await act(async () => { fireEvent.click(again); });
+            return { asked, view, yes: () => act(async () => { answer(VERSION); }) };
+        };
+        const Page = lazyPage(CSS_GONE as unknown as () => Promise<{ default: ComponentType<{ onClose?: () => void }> }>, 'onClose');
+
+        it('the button says it is asking, a second press asks nothing more, and the app comes back', async () => {
+            const { asked, yes } = await ask(<Page />);
+            const busy = screen.getByRole('button', { name: 'Checking…' });
+            await act(async () => { fireEvent.pointerDown(busy); fireEvent.click(busy); });
+            expect(asked).toHaveBeenCalledTimes(1);
+            await yes();
+            expect(reload).toHaveBeenCalledTimes(1);
+        });
+
+        it('to another tab, or Close: no reload', async () => {
+            const { asked, view, yes } = await ask(<Page onClose={() => {}} />);
+            view.rerender(<AppBoundary><nav>Tabs</nav><input aria-label="A message" /></AppBoundary>);
+            expect(asked.mock.calls[0][1].signal.aborted).toBe(true);
+            await yes();
+            expect(reload).not.toHaveBeenCalled();
+        });
+
+        it.each([
+            ['presses', (el: Element) => fireEvent.pointerDown(el)],
+            ['clicks', (el: Element) => fireEvent.click(el)],
+            ['types', (el: Element) => fireEvent.input(el, { target: { value: 'half a message' } })],
+            ['uses a key', (el: Element) => fireEvent.keyDown(el, { key: 'a' })],
+        ] as const)('%s in a panel over the Map, the box still under it: no reload, and Try again can be pressed anew', async (_, does) => {
+            const { asked, yes } = await ask(<><Page /><input aria-label="A message" /></>);
+            does(screen.getByLabelText('A message'));
+            await yes();
+            expect(reload).not.toHaveBeenCalled();
+            await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Try again' })); });
+            expect(asked).toHaveBeenCalledTimes(2);
+            await yes();
+            expect(reload).toHaveBeenCalledTimes(1);
+        });
+    });
+
+    it("where the Map would be, the box is clear of the header that lies over it", async () => {
+        const Page = lazyPage(CSS_GONE as () => Promise<{ default: ComponentType }>);
+        draw(<Page />);
+        expect((await screen.findByRole('alert')).parentElement!.className).toContain('pt-[4.25rem] md:pt-4');
+    });
+
+    it('a page drawn over the others can still be closed, and has the focus', async () => {
         const close = vi.fn();
         const Page = lazyPage(CSS_GONE as unknown as () => Promise<{ default: ComponentType<{ onCancel: () => void }> }>, 'onCancel');
         draw(<Page onCancel={close} />);
-        fireEvent.click(await screen.findByRole('button', { name: 'Close' }));
+        const button = await screen.findByRole('button', { name: 'Close' });
+        expect(button.parentElement).toHaveFocus();
+        fireEvent.click(button);
         expect(close).toHaveBeenCalledTimes(1);
         expect(close).toHaveBeenCalledWith();
     });

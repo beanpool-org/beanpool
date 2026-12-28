@@ -76,6 +76,9 @@ const keyboard = vi.hoisted(() => ({
 const phone = vi.hoisted(() => ({ os: 'android' as 'android' | 'ios' }));
 /** Each time the thread's list was scrolled. */
 const scrolled = vi.hoisted(() => [] as number[]);
+/** The thread's list as last drawn: whether it takes a drag, and what it asks to hear of the fingers on it. */
+type Touch = (e: { nativeEvent: { touches: unknown[] } }) => void;
+const thread = vi.hoisted(() => ({ props: {} as { scrollEnabled?: boolean; onTouchStart?: Touch; onTouchEnd?: Touch; onTouchCancel?: Touch } }));
 
 vi.mock('react-native', async () => {
     const { useImperativeHandle } = await import('react');
@@ -114,7 +117,8 @@ vi.mock('react-native', async () => {
             held.blur();
         },
     }, children);
-    const FlatList = ({ ref, data, renderItem, keyExtractor, ListHeaderComponent, ListFooterComponent, ListEmptyComponent }: Record<string, any>) => {
+    const FlatList = ({ ref, data, renderItem, keyExtractor, ListHeaderComponent, ListFooterComponent, ListEmptyComponent, inverted, scrollEnabled, onTouchStart, onTouchEnd, onTouchCancel }: Record<string, any>) => {
+        if (inverted) thread.props = { scrollEnabled, onTouchStart, onTouchEnd, onTouchCancel };
         useImperativeHandle(ref, () => ({ scrollToOffset: ({ offset }: { offset: number }) => { scrolled.push(offset); }, scrollToIndex() {} }), []);
         return createElement('div', null,
             ListHeaderComponent,
@@ -510,6 +514,63 @@ describe.each([['a one-to-one chat', openDm], ['a group chat', openGroup]] as co
         await send('Yes, come by');
         expect(scrolled).toContain(0);
     }, 30_000);
+});
+
+/**
+ * The finger that holds a line is still down as its menu closes the keyboard. The list grows under it and Android's scroll
+ * view takes that for a drag (measured on an emulator: the thread slid 807 px towards the newest line under a still finger).
+ */
+describe.each([['a one-to-one chat', openDm], ['a group chat', openGroup]] as const)('the finger that holds a line in %s', (_name, openChat) => {
+    const fingers = (n: number) => ({ nativeEvent: { touches: Array.from({ length: n }, () => ({})) } });
+    const touch = (how: 'onTouchStart' | 'onTouchEnd' | 'onTouchCancel', left: number) => act(() => thread.props[how]?.(fingers(left)));
+    const drags = () => thread.props.scrollEnabled !== false;
+    /** Holds the line until its sheet is up. `lifted`: the finger was gone as the menu was asked for (a tap). */
+    const holdLine = async (lifted = false) => {
+        const bubble = await bubbleOf('Is the ladder free?');
+        await touch('onTouchStart', 1);
+        if (lifted) await touch('onTouchEnd', 0);
+        await act(async () => { bubble.click(); });
+    };
+
+    it.each([['lifted', 'onTouchEnd'], ['taken by the phone', 'onTouchCancel']] as const)('Android, keyboard up: no drag from the hold until the finger is %s', async (_how, end) => {
+        await openChat();
+        setKeyboard(true);
+        await wait(SETTLED_MS);
+        expect(drags()).toBe(true);
+        await holdLine();
+        expect(drags(), 'as the keyboard starts to close').toBe(false);
+        await wait(SETTLED_MS);
+        expect(sheet()).not.toBeNull();
+        expect(drags(), 'the sheet up, the finger still down').toBe(false);
+        // A second finger lifted leaves the first.
+        await touch('onTouchEnd', 1);
+        expect(drags()).toBe(false);
+        await touch(end, 0);
+        expect(drags(), 'let go').toBe(true);
+    });
+
+    it('a tap, the keyboard down, or an iPhone: the thread can be dragged throughout', async () => {
+        await openChat();
+        setKeyboard(true);
+        await wait(SETTLED_MS);
+        await holdLine(true);
+        expect(drags(), 'a tap').toBe(true);
+        await wait(SETTLED_MS);
+        await act(async () => { host.querySelector<HTMLElement>('button[aria-label="Close menu"]')!.click(); });
+        await wait(SETTLED_MS);
+        await putAway();
+        await holdLine();
+        expect(drags(), 'the keyboard down').toBe(true);
+
+        act(() => root.unmount());
+        root = createRoot(host);
+        phone.os = 'ios';
+        await openChat();
+        setKeyboard(true);
+        await wait(SETTLED_MS);
+        await holdLine();
+        expect(drags(), 'an iPhone').toBe(true);
+    });
 });
 
 describe('the thread and the keyboard', () => {

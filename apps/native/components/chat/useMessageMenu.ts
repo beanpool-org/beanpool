@@ -15,6 +15,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { KeyboardController, KeyboardEvents } from 'react-native-keyboard-controller';
+import type { KeepPlace } from './ChatMessageList';
 
 /** How long the sheet waits for the keyboard to go, and how long the thread's place is held after it has gone. */
 const KEYBOARD_MOVE_MS = 400;
@@ -27,7 +28,7 @@ export const SHEET_GONE_MS = 400;
 
 export function useMessageMenu() {
     const [openId, setOpenId] = useState<string | null>(null);
-    const keepPlaceRef = useRef(false);
+    const keepPlaceRef: KeepPlace = useRef(false);
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
     /** The keyboard's word that it has finished moving, while a hold waits for it. */
     const finished = useRef<{ remove(): void } | null>(null);
@@ -60,6 +61,7 @@ export function useMessageMenu() {
             keyboardWasUp.current = KeyboardController.isVisible();
             // With the keyboard down already there is nothing to wait for.
             hold(keyboardWasUp.current ? 'keyboardDidHide' : null, KEYBOARD_MOVE_MS);
+            if (keyboardWasUp.current) keepPlaceRef.keyboardCloses?.();
         }
         opening.current = true;
         // Nothing asked before this menu is its own: a line removed under an open menu leaves that menu's state behind.

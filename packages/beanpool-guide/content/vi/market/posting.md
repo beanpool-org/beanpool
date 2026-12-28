@@ -3,7 +3,7 @@ slug: posting
 title: Đăng Lời đề nghị hoặc Nhu cầu
 summary: Đăng thứ bạn sẽ trao hoặc làm cho người khác, hoặc thứ bạn đang tìm kiếm.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: 2297dad8baa5be49
+source-hash: db5e29a0d3c74af7
 ---
 
 ## Lời đề nghị đầu tiên của bạn
@@ -88,7 +88,11 @@ Trên điện thoại, ứng dụng lưu bản nháp khi bạn nhập. Nếu b�
 
 ## Chỉ đăng cho một nhóm
 
-Mở **Chung**, sau đó nhấn **Nhóm**, rồi chọn nhóm của bạn, và nhấn **Đăng vào** cùng tên nhóm. Chỉ nhóm đó mới nhìn thấy bài đăng. Trên điện thoại, biểu mẫu ngắn hơn này không có vị trí, và cần ít nhất một ảnh như mọi Lời đề nghị hoặc Nhu cầu. Trong ứng dụng web, nó mở biểu mẫu thông thường trên Bản đồ, được thiết lập cho nhóm đó.
+Nếu bạn ở trong một nhóm, biểu mẫu có một dòng gọi là **Ai thấy bài này**. Dòng đó ghi **Mọi người** cho đến khi bạn thay đổi. Nhấn vào đó và chọn một trong các nhóm của bạn, và chỉ các thành viên của nhóm đó mới thấy bài đăng. Nút ở cuối Lời đề nghị hoặc Nhu cầu sau đó sẽ ghi tên nhóm, ví dụ như **Đăng lời đề nghị vào Garden Crew**.
+
+Hoặc bắt đầu từ nhóm: mở **Chung**, sau đó nhấn **Nhóm**, rồi chọn nhóm của bạn, và nhấn **Đăng vào** cùng tên nhóm. Chính biểu mẫu đó sẽ mở ra với **Ai thấy bài này** đã được đặt sẵn là nhóm đó.
+
+Nếu bạn rời khỏi nhóm trước khi đăng bài, hoặc nhóm đóng lại, dòng đó sẽ ghi **Chọn một**. Sẽ không có gì được đăng cho đến khi bạn chọn ai được thấy bài.
 
 ## Thay đổi hoặc xóa bài đăng
 

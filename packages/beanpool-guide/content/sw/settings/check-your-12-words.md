@@ -3,7 +3,7 @@ slug: check-your-12-words
 title: Maneno yako 12 na funguo za seva (wamiliki)
 summary: Kwa wamiliki wa jumuiya. Kuangalia maneno yako 12, kuchukua au kurejesha seva kwa simu yako, na ukaguzi ambao simu yako hufanya yenyewe.
 related: your-12-words, recovery
-source-hash: d556b0909b34ce9c
+source-hash: 6fecdebf626ee196
 ---
 
 ## Ni kwa ajili ya nani
@@ -31,9 +31,9 @@ Inaonyesha kadi juu ya Soko (kwenye programu ya wavuti, juu ya kila skrini isipo
 
 Ikiwa ni sahihi, programu husema **Haya ndiyo maneno sahihi**. Ikiwa sivyo: **Haya si maneno ya akaunti hii.** Haisemi ni neno gani lisilo sahihi, kwa hivyo kagua karatasi na uyaandike yote tena.
 
-Kwenye simu isiyo na nakala ya maneno yako 12 (iliyorejeshwa kwa akaunti ya kuingia), maneno sahihi pia huleta **Yahifadhi kwenye simu hii**. Liguse na **Tazama Maneno ya Urejeshaji** huyaonyesha kuanzia wakati huo na kuendelea. Ni ukaguzi uleule na uhifadhi uleule kama **Ongeza maneno yako 12 kwenye simu hii** (tazama "Maneno yako 12").
+Kwenye simu isiyo na nakala ya maneno yako 12 (iliyorejeshwa kwa akaunti ya kuingia), maneno sahihi pia huleta **Yahifadhi kwenye simu hii**. Liguse na **Njia yako ya kurudi** huyaonyesha kuanzia wakati huo na kuendelea. Ni ukaguzi uleule na uhifadhi uleule kama **Ongeza maneno yako 12 kwenye simu hii** (tazama "Maneno yako 12").
 
-Huwezi kuyapata? Ikiwa simu hii bado inayo, **Mipangilio**, kisha **Tazama Maneno ya Urejeshaji**, huyaonyesha. Yaandike tena chini, kisha ukague. Kwenye simu isiyo na nakala, programu husema hivyo: utakapoyapata, yakague hapa, kisha uyahifadhi.
+Huwezi kuyapata? Ikiwa simu hii au kivinjari hiki bado vinayo, **Mipangilio**, kisha **Njia yako ya kurudi**, huyaonyesha. Yaandike tena chini, kisha ukague. Kwenye simu isiyo na nakala, programu husema hivyo: utakapoyapata, yakague hapa, kisha uyahifadhi. Kivinjari kisicho na nakala husema hivyo pia: utakapoyapata, yakague hapa.
 
 ## Kile kinachotumwa, na kisichotumwa
 

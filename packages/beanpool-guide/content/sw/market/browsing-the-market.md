@@ -4,7 +4,7 @@ title: Kuvinjari sokoni
 summary: Pata Ofa na Mahitaji kwa utafutaji, vichujio na umbali.
 related: home, posting, a-deal-step-by-step, near-you, trust-badges, beans-and-the-global-community
 help: Ofa na Mahitaji kutoka kwa watu walio karibu. Tafuta, chagua kategoria au umbali, au gusa WEKA TANGAZO kuweka lako.
-source-hash: 63686394e17ff34a
+source-hash: ae3926cb55c17b74
 ---
 
 ## Kichupo cha Soko
@@ -85,7 +85,7 @@ Kitufe kilicho kando ya **Makubaliano yako** hubadilisha jinsi orodha inavyoonek
 - **PESA TASLIMU PIA** ikiwa pesa taslimu kiasi pia zinabadilishana mikono, kwa ajili ya mafuta au vifaa: kwenye Ofa mtu huyo pia anazihitaji, kwenye Hitaji atazilipa;
 - **🤝 KWA AMANA** ikiwa una makubaliano juu yake yenye maharagwe yaliyoshikiliwa, au **✋ IMEOMBWA** ikiwa umeliomba, au mtu ameomba lako. Ni watu wawili walio kwenye makubaliano pekee wanaoona hili: hakuna mwingine anayeambiwa nani alifanya biashara;
 - kufuli na jina la kikundi ikiwa ni kikundi hicho tu kinachoweza kuliona;
-- nani aliyelichapisha, akiwa na beji yake ya uaminifu na nyota. Mwanachama ambaye bado hajafanya biashara huonyesha 🔑 kwenye mstari wa jina lake.
+- nani aliyelichapisha, akiwa na beji yake ya uaminifu na nyota (kwenye simu ndogo, au ukiwa na maandishi makubwa, orodha huonyesha beji kama picha na kuacha nyota nje). Mwanachama ambaye bado hajafanya biashara huonyesha 🔑 kwenye mstari wa jina lake.
 
 Gusa chapisho ili kulifungua. Hakuna kitufe tofauti cha KUTAZAMA; kugusa popote kwenye kadi hulifungua.
 

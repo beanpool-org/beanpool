@@ -4,7 +4,7 @@ title: Mesajlar
 summary: Sohbet başlatma, fotoğraf gönderme, yanıtlama, tepki verme, düzenleme, silme, sessize alma ve gizlilik.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Sohbetleriniz. Bire bir sohbetler uçtan uca şifrelidir. Açmak için bir sohbete dokunun veya bir ilandan başlatın.
-source-hash: 30521e9533523f53
+source-hash: 97586b83d083d97e
 ---
 
 ## Sohbetleriniz
@@ -84,7 +84,7 @@ Silmek, kelimeleri topluluğunuzun sunucusundan da kaldırır; böylece daha son
 
 ## Bir sohbeti sessize alma
 
-Sağ üstteki **⋯** simgesine (bir grup sohbetinde **⋮**), ardından **Bildirimleri sessize al** seçeneğine dokunun: **8 saatliğine**, **1 haftalığına** veya **Her zaman**. Geri almak için aynı düğmeye ve **Sesi aç** seçeneğine dokunun. Grup sohbetleri her iki uygulamada da sessize alınabilir; bire bir sohbetler şimdilik yalnızca telefonda. Bkz. "Sohbeti susturma".
+Sağ üstteki **⋮** simgesine (telefonda tek bir kişiyle yapılan sohbette **⋯**), ardından **Bildirimleri sessize al** seçeneğine dokunun: **8 saatliğine**, **1 haftalığına** veya **Her zaman**. Geri almak için aynı düğmeye ve **Sesi aç** seçeneğine dokunun. İki uygulamada da vardır. Bkz. "Sohbeti susturma".
 
 ## Neler gizlidir
 
@@ -112,7 +112,7 @@ Sağ üstteki **⋯** simgesine (bir grup sohbetinde **⋮**), ardından **Bildi
 
 ## Birini sohbetten engelleme
 
-Profilini açmak için (bir girişim için girişimin sayfasını) sohbetin üst kısmındaki adına dokunun; telefonda ve web'de. Bir kişinin profilinde **Engelle**, **⋯** altındadır (eski bir telefon uygulamasında **Engelle** sayfanın üzerindedir). Sonra **Engelle** ile onaylayın. Eski bir telefon uygulamasında **Kullanıcıyı Engelle** yazar. Web uygulamasında sohbetin üst kısmındaki **Engelle**'ye de dokunabilirsiniz. Bkz. "Birini engelleme".
+Profilini açmak için (bir girişim için girişimin sayfasını) sohbetin üst kısmındaki adına dokunun; telefonda ve web'de. Bir kişinin profilinde **Engelle**, **⋯** altındadır (eski bir telefon uygulamasında **Engelle** sayfanın üzerindedir). Sonra **Engelle** ile onaylayın. Eski bir telefon uygulamasında **Kullanıcıyı Engelle** yazar. Web uygulamasında sohbetin sağ üstündeki **⋮** simgesine, ardından **Engelle**'ye de dokunabilirsiniz. Bkz. "Birini engelleme".
 
 ## Mesaj istekleri
 

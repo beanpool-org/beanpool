@@ -3,8 +3,16 @@ slug: whats-new
 title: Có gì mới
 summary: Những thay đổi trong ứng dụng, được diễn đạt dễ hiểu.
 related: home, the-bean, how-it-works, rules, faq, communities
-source-hash: 2ea738c8433a1855
+source-hash: cdce286188a4e890
 ---
+
+## Cách khôi phục tài khoản
+
+Trên điện thoại, bạn nhận được tính năng này với một ứng dụng đã cập nhật. Ứng dụng web có cùng màn hình đó.
+
+- **Một nơi duy nhất trong Cài đặt.** **Cách khôi phục tài khoản** có 12 từ của bạn, phương thức đăng nhập của bạn và mọi bản sao tài khoản của bạn trên một màn hình, thay cho **Bảo vệ tài khoản** và **Xem cụm từ khôi phục**. Dòng dưới tên mục cho biết hiện đang giữ gì. Xem "12 từ của bạn".
+- **Một lần nhấn để xem 12 từ của bạn.** **Hiện 12 từ của tôi** chỉ yêu cầu khóa màn hình điện thoại của bạn, vậy là xong. Không cần nhập từ nào trước. Trong ứng dụng web, chúng hiện ra ngay khi nhấn, và không bao giờ có trên trang trước đó.
+- **Mã khóa của tôi** có hàng riêng trong **Cài đặt**. Xem "Khi đoạn chat báo khóa của người trò chuyện đã đổi".
 
 ## Tín dụng người khác cấp cho bạn
 
@@ -67,10 +75,10 @@ Trên điện thoại, bạn có những điều này khi dùng ứng dụng đ�
 
 Kho khóa của BeanPool chưa hoạt động. Cho đến khi hoạt động, một phương thức đăng nhập bạn liên kết trong ứng dụng điện thoại sẽ lưu bản sao của nó trên chính máy chủ cộng đồng của bạn, và ứng dụng sẽ cho biết điều đó. Những gì phần này nói về kho khóa sẽ có khi kho khóa hoạt động, và "Khôi phục tài khoản của bạn" sẽ thông báo điều đó.
 
-- **Được nói rõ ngay tại nơi tạo.** Khi bạn liên kết Google, Apple hoặc Facebook trong ứng dụng điện thoại, hoặc tham gia bằng một trong số đó, **Sao lưu** và **Bảo vệ tài khoản** giờ đây cho biết, dưới **Một phương thức đăng nhập bạn liên kết**, nơi lưu một bản sao đã khóa của khóa và 12 từ của bạn cho phương thức đó, và ai có thể mở bản sao đó, với câu trả lời đầy đủ dưới **Ai có thể mở nó**. Xem "Khôi phục tài khoản của bạn".
-- **12 từ của bạn đứng đầu.** **Bảo vệ tài khoản** liệt kê **12 từ của bạn** trước, sau đó là **Một phương thức đăng nhập bạn liên kết**.
+- **Được nói rõ ngay tại nơi tạo.** Khi bạn liên kết Google, Apple hoặc Facebook trong ứng dụng điện thoại, hoặc tham gia bằng một trong số đó, **Sao lưu** và **Cách khôi phục tài khoản** giờ đây cho biết, dưới **Một phương thức đăng nhập bạn liên kết**, nơi lưu một bản sao đã khóa của khóa và 12 từ của bạn cho phương thức đó, và ai có thể mở bản sao đó, với câu trả lời đầy đủ dưới **Ai có thể mở nó**. Xem "Khôi phục tài khoản của bạn".
+- **12 từ của bạn đứng đầu.** **Cách khôi phục tài khoản** liệt kê **12 từ của bạn** trước, sau đó là **Một phương thức đăng nhập bạn liên kết**.
 - **Trên trình duyệt web.** **Sao lưu** và Cài đặt cho biết máy chủ của cộng đồng có giữ một bản sao tài khoản của bạn hay không: trên cộng đồng toàn cầu thì có, đối với phương thức đăng nhập bạn đã dùng để tham gia. Ứng dụng web không bao giờ dùng kho khóa của BeanPool.
-- **Nơi tài khoản của bạn có thể được khôi phục.** Trong **Bảo vệ tài khoản**, một màn hình mới liệt kê mọi bản sao tài khoản của bạn mà điện thoại tìm thấy, tại các máy chủ cộng đồng của bạn và, khi đã hoạt động, tại kho khóa (kèm ngày tạo của từng bản), với **Xóa** bên cạnh mỗi bản và **Xóa tất cả**. Trước khi bản cuối cùng bị xóa, nó hỏi **Hiện 12 từ của tôi trước?**. Cài đặt của ứng dụng web liệt kê bản sao mà máy chủ của cộng đồng đó giữ. Xem "Khôi phục tài khoản của bạn".
+- **Nơi tài khoản của bạn có thể được khôi phục.** Trong **Cách khôi phục tài khoản**, một màn hình mới liệt kê mọi bản sao tài khoản của bạn mà điện thoại tìm thấy, tại các máy chủ cộng đồng của bạn và, khi đã hoạt động, tại kho khóa (kèm ngày tạo của từng bản), với **Xóa** bên cạnh mỗi bản và **Xóa tất cả**. Trước khi bản cuối cùng bị xóa, nó hỏi **Hiện 12 từ của tôi trước?**. Cài đặt của ứng dụng web liệt kê bản sao mà máy chủ của cộng đồng đó giữ. Xem "Khôi phục tài khoản của bạn".
 - **Cộng đồng của bạn chọn nơi lưu các bản sao.** Chủ sở hữu có thể lưu bản sao của thành viên tại kho khóa của BeanPool, trên chính máy chủ của cộng đồng, hoặc không lưu ở đâu cả. Kho khóa chưa hoạt động: cho đến khi hoạt động, các bản sao dành cho kho khóa sẽ ở lại trên máy chủ của cộng đồng. Ứng dụng làm theo lựa chọn đó khi bạn liên kết một phương thức đăng nhập, và một thẻ trên **Trang chủ** sẽ báo cho bạn khi lựa chọn thay đổi. Bản sao bạn đã có vẫn là của bạn. Xem "Khôi phục tài khoản của bạn".
 
 ## Cộng đồng toàn cầu, ở gần bạn

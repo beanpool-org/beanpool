@@ -8,6 +8,7 @@
  * and opens the Ledger, which names it from the node's read (ledger-send-start-render.test.ts). 320 dp at 1.3x, light and dark.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { openInTheRootStack } from './root-stack-stand-in';
 import Module from 'node:module';
 import { act, createElement, useEffect } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -59,11 +60,11 @@ vi.mock('react-native', () => {
     };
 });
 const params = vi.hoisted(() => ({ now: {} as Record<string, string> }));
-const nav = vi.hoisted(() => ({ pushes: [] as unknown[] }));
+const nav = vi.hoisted(() => ({ pushes: [] as unknown[], backTo: [] as unknown[] }));
 vi.mock('expo-router', async () => {
     const { useEffect: effect } = await import('react');
     return {
-        router: { push(to: unknown) { nav.pushes.push(to); }, navigate() {}, replace() {}, back() {}, setParams() {}, canGoBack: () => true },
+        router: { push(to: unknown) { nav.pushes.push(to); }, dismissTo(to: unknown) { nav.backTo.push(to); }, navigate() {}, replace() {}, back() {}, setParams() {}, canGoBack: () => true },
         useFocusEffect: (cb: () => void | (() => void)) => effect(() => cb(), [cb]),
         useNavigation: () => ({ addListener: () => () => {}, isFocused: () => true }),
         useLocalSearchParams: () => params.now,
@@ -192,6 +193,8 @@ beforeEach(() => {
     net.args.length = 0;
     params.now = { publicKey: ENT, name: NAME };
     nav.pushes.length = 0;
+    nav.backTo.length = 0;
+    openInTheRootStack('(tabs)', 'treasury-detail');
     theme.dark = false;
     me.identity = { publicKey: ME, callsign: 'Ana' };
     store.map.clear();
@@ -258,7 +261,8 @@ describe('Send Beans on an enterprise\'s page (phone)', () => {
             await click(byId('enterprise-send-beans'), 'Send Beans');
             // Red if the tap hands over anything but this enterprise's key, as an enterprise, with no name; or opens anything but the Ledger.
             expect(takeSendRequest()).toEqual({ to: ENT, note: '', enterprise: true });
-            expect(nav.pushes).toEqual(['/(tabs)/ledger']);
+            expect(nav.backTo).toEqual(['/(tabs)/ledger']);
+            expect(nav.pushes).toEqual([]);
         }
     });
 

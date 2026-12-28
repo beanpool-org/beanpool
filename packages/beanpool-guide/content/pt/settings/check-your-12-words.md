@@ -3,7 +3,7 @@ slug: check-your-12-words
 title: Suas 12 palavras e chaves (donos)
 summary: Para proprietários de comunidades. Como checar suas 12 palavras, assumir ou restaurar o servidor pelo celular e verificação automática pelo aparelho.
 related: your-12-words, recovery
-source-hash: d556b0909b34ce9c
+source-hash: 6fecdebf626ee196
 ---
 
 ## A quem se destina
@@ -31,9 +31,9 @@ Ele exibe um cartão no topo do Mercado (no aplicativo web, no topo de todas as 
 
 Se estiverem corretas, o aplicativo informa: **Estas são as palavras corretas.** Caso contrário: **Estas não são as palavras desta conta.** Ele não indica qual palavra está incorreta, portanto confira o papel e digite todas novamente.
 
-Em um celular sem cópia das suas 12 palavras (um aparelho restaurado por meio de conta de login), palavras corretas também exibem **Salvar neste celular**. Toque nessa opção e **Ver frase de recuperação** passará a mostrá-las a partir de então. É a mesma verificação e o mesmo salvamento de **Adicionar suas 12 palavras a este celular** (consulte "Suas 12 palavras").
+Em um celular sem cópia das suas 12 palavras (um aparelho restaurado por meio de conta de login), palavras corretas também exibem **Salvar neste celular**. Toque nessa opção e **Sua forma de voltar** passará a mostrá-las a partir de então. É a mesma verificação e o mesmo salvamento de **Adicionar suas 12 palavras a este celular** (consulte "Suas 12 palavras").
 
-Não consegue encontrá-las? Se este celular ainda as tiver salvas, abra **Configurações** e toque em **Ver frase de recuperação** para visualizá-las. Anote-as novamente no papel e faça a verificação. Em um celular sem cópia salva, o aplicativo avisa sobre isso: quando você as encontrar, verifique-as aqui e depois salve-as.
+Não consegue encontrá-las? Se este celular ou navegador ainda as tiver salvas, abra **Configurações** e toque em **Sua forma de voltar** para visualizá-las. Anote-as novamente no papel e faça a verificação. Em um celular sem cópia salva, o aplicativo avisa sobre isso: quando você as encontrar, verifique-as aqui e depois salve-as. Um navegador sem cópia também avisa: quando você as encontrar, verifique-as aqui.
 
 ## O que é enviado e o que não é
 

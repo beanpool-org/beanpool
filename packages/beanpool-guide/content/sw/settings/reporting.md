@@ -3,7 +3,7 @@ slug: reporting
 title: Kuripoti tatizo
 summary: Waambie wasimamizi wa jumuiya yako kuhusu chapisho, tukio, chapisho la Mwenendo, mradi, biashara, ujumbe kwenye gumzo au chapisho kwenye jukwaa.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 6a5efc2c890b213f
+source-hash: 8d8fb21383a67278
 ---
 
 ## Kile unachoweza kuripoti
@@ -31,7 +31,7 @@ Gumzo na mtu mmoja limesimbwa mwanzo hadi mwisho pia, lakini halina ufunguo wa u
 
 Ujumbe wa sauti huripotiwa kama ujumbe mwingine wowote. Wasimamizi wa jumuiya yako bado hawawezi kucheza ujumbe wa sauti ulioripotiwa katika Mipangilio: wanaona kwamba uliripotiwa, nani aliyeutuma na sababu yako. Tazama "Jumbe za sauti".
 
-Kwenye programu ya wavuti, gumzo na mtu mmoja ina kitufe cha kuripoti juu: bendera, yenye neno **Ripoti** kwenye skrini pana. Wasifu wa mwanachama una **Ripoti** chini ya **⋯**, sawa na kwenye simu. Zote mbili zinatumia sababu hizohizo.
+Kwenye programu ya wavuti, gumzo na mtu mmoja ina **Ripoti** kwenye menyu ya **⋮** juu kulia. Wasifu wa mwanachama una **Ripoti** chini ya **⋯**, sawa na kwenye simu. Zote mbili zinatumia sababu hizohizo.
 
 ## Nini kinachotokea baadaye
 

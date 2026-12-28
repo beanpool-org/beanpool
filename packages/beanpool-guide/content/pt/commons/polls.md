@@ -4,7 +4,7 @@ title: Enquetes
 summary: Faça uma pergunta rápida à comunidade. Enquetes mostram opiniões; não mudam nada sozinhas.
 related: decisions, proposing-a-decision, events, rules, beans-and-the-global-community
 help: Uma enquete faz uma pergunta rápida à comunidade. Mostra o que as pessoas pensam; não altera nada sozinha.
-source-hash: 28a7bf53863a8813
+source-hash: 5e3a1756a3b0afa5
 ---
 
 ## Enquete ou Decisão?
@@ -32,14 +32,14 @@ Enquanto a enquete está aberta, ela não menciona nada sobre isso. Se mencionas
 
 No aplicativo web, o tipo é **🗳️ Enquete**, as anotações são **Histórico / Contexto**, o botão de opção é **+ Adicionar opção** e o último botão é **🗳️ Criar enquete**. No Mapa da web, toque no **+** redondo.
 
-Você pode ter uma enquete aberta por vez e pode criar uma enquete para a comunidade inteira por semana. A semana conta a partir de quando você criou sua última enquete da comunidade, esteja ela ainda aberta, encerrada ou removida, então remover uma enquete não permite criar outra mais cedo. Se você ainda não pode criar uma, o formulário da enquete informa o dia em que a próxima pode começar. Uma enquete para um dos seus grupos não segue essa semana, então você ainda pode criar uma enquanto espera: no aplicativo web, escolha **Grupo** acima do formulário. Votações para remover alguém e Decisões não são enquetes, então a semana não se aplica a elas. Uma comunidade pode ter 5 abertas ao mesmo tempo. Você precisa de crédito que não esteja congelado para criar uma enquete, mas um congelamento não impede você de responder a uma. Um proprietário ou administrador pode ter tantas abertas quanto a configuração **Owner and admin limit** dos proprietários permitir (100, a menos que um proprietário altere), dentro das 5 da comunidade, e não segue a semana.
+Você pode ter uma enquete aberta por vez e pode criar uma enquete para a comunidade inteira por semana. A semana conta a partir de quando você criou sua última enquete da comunidade, esteja ela ainda aberta, encerrada ou removida, então remover uma enquete não permite criar outra mais cedo. Se você ainda não pode criar uma, o formulário da enquete informa o dia em que a próxima pode começar. Uma enquete para um dos seus grupos não segue essa semana, então você ainda pode criar uma enquanto espera: escolha o grupo em **Quem vê**, acima do formulário. Votações para remover alguém e Decisões não são enquetes, então a semana não se aplica a elas. Uma comunidade pode ter 5 abertas ao mesmo tempo. Você precisa de crédito que não esteja congelado para criar uma enquete, mas um congelamento não impede você de responder a uma. Um proprietário ou administrador pode ter tantas abertas quanto a configuração **Owner and admin limit** dos proprietários permitir (100, a menos que um proprietário altere), dentro das 5 da comunidade, e não segue a semana.
 
 ## Encontrar e responder enquetes
 
 As enquetes ficam no Mercado. Toque em **Enquetes** na linha superior para ver apenas enquetes. Uma enquete é listada de novo uma vez, em **Hoje**, no dia anterior ao encerramento.
 
 - Toque em uma resposta para escolhê-la. Toque em outra para mudar de ideia, até que a enquete seja encerrada: o aplicativo pergunta antes. Toque em **Alterar**, ou em **Manter meu voto** para deixar como está (**OK** ou **Cancelar** no aplicativo web).
-- O cartão mostra quantas pessoas escolheram cada resposta.
+- Você vê quantas pessoas escolheram cada resposta depois de votar ou depois que a enquete encerrar. Até lá, você vê quantos votos existem no total. Em um celular pequeno, ou com texto grande, a lista do Mercado mostra um cartão curto com a pergunta e **Votar**: toque nele para abrir a enquete, onde você vota.
 - Se uma enquete oferece **Outro**, toque nessa opção, escreva uma linha curta (no máximo 140 caracteres) e toque em **Enviar minha resposta**. Não coloque o seu nome.
 
 Em uma enquete anônima que oferece Outro, a sua resposta é definitiva, seja qual for a escolha. Nada a liga a você, então nada consegue encontrá-la para alterá-la. O celular em que você respondeu lembra o que você escolheu. O aplicativo web e qualquer outro aparelho só conseguem dizer que você já respondeu.
@@ -48,14 +48,14 @@ Em uma enquete anônima que oferece Outro, a sua resposta é definitiva, seja qu
 
 Cada enquete indica de qual tipo ela é, acima da participação:
 
-- **Anônimo** (o tipo habitual): todos veem apenas quantas pessoas escolheram cada resposta. Ninguém vê quem escolheu o quê, inclusive quem a criou.
-- **Voto aberto:** quem criou escolheu mostrar os votantes. Os membros podem tocar em **Ver votantes** (**Mostrar votantes** no aplicativo web) para ver quem escolheu o quê. Um membro suspenso vê apenas os totais, até que a suspensão termine.
+- **Anônimo** (o tipo habitual): todos veem apenas quantas pessoas escolheram cada resposta, depois de votar ou depois que a enquete encerrar. Ninguém vê quem escolheu o quê, inclusive quem a criou.
+- **Voto aberto:** quem criou escolheu mostrar os votantes. Depois de votar, ou depois que a enquete encerrar, os membros podem tocar em **Ver votantes** (**Mostrar votantes** no aplicativo web) para ver quem escolheu o quê. Um membro suspenso vê apenas os totais, até que a suspensão termine.
 
 Os proprietários e administradores que operam o servidor da sua comunidade ainda podem ver cada voto registrado nele, exceto em uma enquete anônima que oferece Outro, em que o servidor não guarda nenhuma ligação entre uma pessoa e uma resposta.
 
 ## Quem lê uma resposta escrita
 
-Todos que podem ver a enquete veem quantas pessoas escolheram **Outro**. Somente quem criou a enquete e os proprietários da comunidade podem ler as palavras. Administradores, moderadores e outros membros não podem.
+Todos que podem ver a enquete veem quantas pessoas escolheram **Outro**, depois de votar ou depois que a enquete encerrar. Somente quem criou a enquete e os proprietários da comunidade podem ler as palavras. Administradores, moderadores e outros membros não podem.
 
 Em uma enquete anônima, as palavras ficam ocultas até a enquete encerrar e então aparecem sem nome, sem horário e sem ordem, para que ninguém consiga ligar uma linha a quem estava por perto quando ela chegou. O servidor as guarda separadas de quem respondeu: ele registra que você respondeu e, à parte, o que foi respondido, sem nada que leve de um ao outro. Se apenas uma pessoa responder, essa única resposta ainda é dela, então não coloque nomes nem detalhes. Se você excluir a sua conta, uma resposta escrita continua, porque nada diz que ela era sua. Um proprietário pode removê-la.
 

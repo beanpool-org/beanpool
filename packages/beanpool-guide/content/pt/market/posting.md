@@ -3,7 +3,7 @@ slug: posting
 title: Publicar Oferta ou Pedido
 summary: Publique algo que você vai dar ou fazer pelos outros, ou algo que está procurando.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: 2297dad8baa5be49
+source-hash: db5e29a0d3c74af7
 ---
 
 ## Sua primeira Oferta
@@ -88,7 +88,11 @@ No celular, o aplicativo salva um rascunho enquanto você digita. Se você sair 
 
 ## Publicar apenas para um grupo
 
-Abra **Bens comuns**, depois **Grupos**, depois o seu grupo, e toque em **Publicar em** e no nome do grupo. Só esse grupo vê a publicação. No celular, esse formulário mais curto não tem localização e precisa de pelo menos uma foto, como qualquer Oferta ou Pedido. No aplicativo web, ele abre o formulário habitual no Mapa, direcionado ao grupo.
+Se você estiver em um grupo, o formulário tem uma linha chamada **Quem vê**. Ela diz **Todos** até você mudá-la. Toque nela e escolha um dos seus grupos, e apenas os membros desse grupo verão a publicação. O botão na parte inferior de uma Oferta ou de um Pedido passa então a indicar o nome do grupo, como em **Publicar Oferta em Equipe do Jardim**.
+
+Ou comece pelo grupo: abra **Bens comuns**, depois **Grupos**, depois o seu grupo, e toque em **Publicar em** e no nome do grupo. O mesmo formulário se abre com **Quem vê** já definido para esse grupo.
+
+Se você sair do grupo antes de publicar, ou se ele encerrar, a linha diz **Escolha uma opção**. Nada é publicado até você escolher quem vê.
 
 ## Alterar ou remover uma publicação
 

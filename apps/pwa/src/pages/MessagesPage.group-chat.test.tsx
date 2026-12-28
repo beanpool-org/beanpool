@@ -203,6 +203,7 @@ describe('a locked group chat on the web', () => {
 
     it('searches the loaded thread by its opened words', async () => {
         await openChat();
+        fireEvent.click(screen.getByTestId('group-chat-menu-toggle'));
         fireEvent.click(screen.getByTestId('group-chat-search-toggle'));
         fireEvent.change(screen.getByTestId('group-chat-search'), { target: { value: 'BEE' } });
         expect(screen.getByText('Working bee Saturday 9am')).toBeTruthy();

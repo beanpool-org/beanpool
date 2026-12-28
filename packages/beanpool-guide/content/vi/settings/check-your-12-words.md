@@ -3,7 +3,7 @@ slug: check-your-12-words
 title: 12 từ của bạn và khóa máy chủ (chủ sở hữu)
 summary: Dành cho chủ sở hữu cộng đồng. Kiểm tra 12 từ, tiếp quản hoặc khôi phục máy chủ bằng điện thoại và tự động kiểm tra.
 related: your-12-words, recovery
-source-hash: d556b0909b34ce9c
+source-hash: 6fecdebf626ee196
 ---
 
 ## Dành cho ai
@@ -31,9 +31,9 @@ Vì vậy, ứng dụng sẽ yêu cầu mỗi chủ sở hữu, thỉnh thoảng
 
 Nếu các từ chính xác, ứng dụng sẽ báo **Đây đúng là các từ chính xác.** Nếu không: **Đây không phải là các từ của tài khoản này.** Ứng dụng không cho biết từ nào bị sai, vì vậy hãy kiểm tra lại tờ giấy và nhập lại toàn bộ các từ.
 
-Trên một điện thoại không có bản sao của 12 từ của bạn (chiếc điện thoại được khôi phục bằng tài khoản đăng nhập), các từ chính xác cũng sẽ hiển thị **Lưu trên điện thoại này**. Nhấn vào đó và mục **Xem cụm từ khôi phục** sẽ hiển thị chúng kể từ thời điểm đó. Đây là cùng một bước kiểm tra và cùng một bước lưu như **Thêm 12 từ của bạn vào điện thoại này** (xem "12 từ của bạn").
+Trên một điện thoại không có bản sao của 12 từ của bạn (chiếc điện thoại được khôi phục bằng tài khoản đăng nhập), các từ chính xác cũng sẽ hiển thị **Lưu trên điện thoại này**. Nhấn vào đó và **Cách khôi phục tài khoản** sẽ hiển thị chúng kể từ thời điểm đó. Đây là cùng một bước kiểm tra và cùng một bước lưu như **Thêm 12 từ của bạn vào điện thoại này** (xem "12 từ của bạn").
 
-Không thể tìm thấy chúng? Nếu điện thoại này vẫn còn lưu các từ đó, hãy vào **Cài đặt**, sau đó chọn **Xem cụm từ khôi phục** để xem. Hãy viết lại chúng ra giấy, sau đó kiểm tra. Trên một điện thoại không có bản sao, ứng dụng sẽ thông báo điều đó: khi bạn tìm thấy chúng, hãy kiểm tra chúng tại đây, rồi lưu lại.
+Không thể tìm thấy chúng? Nếu điện thoại hoặc trình duyệt này vẫn còn lưu các từ đó, hãy vào **Cài đặt**, sau đó chọn **Cách khôi phục tài khoản** để xem. Hãy viết lại chúng ra giấy, sau đó kiểm tra. Trên một điện thoại không có bản sao, ứng dụng sẽ thông báo điều đó: khi bạn tìm thấy chúng, hãy kiểm tra chúng tại đây, rồi lưu lại. Trình duyệt không có bản sao cũng thông báo như vậy: khi bạn tìm thấy chúng, hãy kiểm tra chúng tại đây.
 
 ## Những gì được gửi đi, và những gì không
 

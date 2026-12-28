@@ -4,14 +4,14 @@ title: Kuzuia mtu
 summary: Ficha matangazo na ujumbe wa mtu usikuonekanie, na ubadilishe baadaye.
 related: reporting, messages, privacy, getting-help
 help: Watu uliowazuia. Matangazo na ujumbe wao vimefichwa kwako; ondoa kizuizi cha mtu hapa.
-source-hash: 4ba520b93dec17a1
+source-hash: d9e4e1b7f4df3eb0
 ---
 
 ## Kuzuia
 
 - Kwenye wasifu wake: gusa **⋯** (**Chaguo zaidi**), kisha **Zuia** na jina lake. Katika programu ya simu ya zamani, gusa **Zuia**, au **Zuia** na jina lake chini zaidi.
 - Kwenye mojawapo ya machapisho au matukio yake: gusa **Zuia** na jina lake chini kabisa. Programu ya simu ya zamani ina **Mzuie Mtumiaji** kwenye chapisho, na haina kuzuia kwenye tukio.
-- Kutoka kwenye gumzo: gusa jina lake juu ili kufungua wasifu wake (ukurasa wa shirika kwa shirika), kwenye simu na kwenye wavuti, na umzuie huko. Kwenye programu ya wavuti, gumzo na mtu mmoja pia lina **Zuia** juu kabisa.
+- Kutoka kwenye gumzo: gusa jina lake juu ili kufungua wasifu wake (ukurasa wa shirika kwa shirika), kwenye simu na kwenye wavuti, na umzuie huko. Kwenye programu ya wavuti, gumzo na mtu mmoja pia lina **Zuia** kwenye menyu yake ya **⋮**.
 
 Kisanduku kinakuomba uthibitishe: gusa **Zuia**. Kina alama ya tiki, **Pia mripoti … kwa wasimamizi**, ambayo imezimwa hadi uiguse. Alama ikiwa imewekwa, chagua sababu, na kitufe kinasoma **Zuia na uripoti**. Katika programu ya simu ya zamani, thibitisha kwa **Mzuie Mtumiaji** (**Zuia** kwenye ukurasa wa shirika).
 

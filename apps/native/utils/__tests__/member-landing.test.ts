@@ -334,11 +334,11 @@ describe('the model is the app', () => {
         const body = guard.slice(0, guard.indexOf('}, [identity, isLoading, segments, recognition, pendingOnboarding, noCommunity]);'));
         // After the landing: the notice, or else (invite-and-share) the listing held since the join. Both only over the tabs' index
         // (`landing === DEFAULT_MEMBER_LANDING`), nothing else (utils/post-after-join.ts).
-        expect(body).toMatch(/\n\s*const landing = memberRedirect\(segments as string\[\], identity\.publicKey\);\n\s*if \(landing\) router\.replace\(landing\);\n\s*const notice = landing === DEFAULT_MEMBER_LANDING \? takeOpenAfterLanding\(identity\.publicKey, nodeUrl\) : null;\n\s*if \(notice\) router\.push\(notice\);(?:\n\s*\/\/.*)*\n\s*else if \(landing === DEFAULT_MEMBER_LANDING\) \{(?:\n\s*\/\/.*)*\n\s*void \(async \(\) => \{[\s\S]*?takePostAfterJoin\(community\);\n\s*if \(route && isComponentMounted\.current\) router\.push\(route as any\);\n\s*\}\)\(\);\n\s*\}\n\s*$/);
-        // Still one replace after the landing line (the landing's own); the only pushes are the notice's and the held listing's.
+        expect(body).toMatch(/\n\s*const landing = memberRedirect\(segments as string\[\], identity\.publicKey\);\n\s*if \(landing\) startTabs\(landing\);\n\s*const notice = landing === DEFAULT_MEMBER_LANDING \? takeOpenAfterLanding\(identity\.publicKey, nodeUrl\) : null;\n\s*if \(notice\) openPlace\(notice\);(?:\n\s*\/\/.*)*\n\s*else if \(landing === DEFAULT_MEMBER_LANDING\) \{(?:\n\s*\/\/.*)*\n\s*void \(async \(\) => \{[\s\S]*?takePostAfterJoin\(community\);\n\s*if \(route && isComponentMounted\.current\) router\.push\(route as any\);\n\s*\}\)\(\);\n\s*\}\n\s*$/);
+        // Still one landing after its line, on tabs that are new; the only things opened over them are the notice and the held listing.
         const tail = body.slice(body.indexOf('const landing = memberRedirect('));
-        expect(tail.match(/router\.replace\(/g)).toHaveLength(1);
-        expect(tail.match(/router\.push\(/g)).toHaveLength(2);
+        expect(tail.match(/startTabs\(|router\.replace\(/g)).toEqual(['startTabs(']);
+        expect(tail.match(/openPlace\(|openTab\(|router\.push\(/g)).toEqual(['openPlace(', 'router.push(']);
         expect(body).not.toMatch(/root === 'welcome'\) \{\s*router\.replace/);
     });
 
@@ -383,7 +383,7 @@ describe('the model is the app', () => {
             String.raw`\s*return;`,
             String.raw`\s*\}`,
             String.raw`\s*const landing = guestRedirect\(segments as string\[\], publicKey\);`,
-            String.raw`\s*if \(landing && isComponentMounted\.current\) router\.replace\(landing\);`,
+            String.raw`\s*if \(landing && isComponentMounted\.current\) startTabs\(landing\);`,
             String.raw`\s*\}\)\(\);`,
             String.raw`\s*\}`,
             String.raw`\s*return;`,

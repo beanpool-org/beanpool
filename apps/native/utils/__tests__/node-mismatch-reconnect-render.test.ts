@@ -13,6 +13,7 @@
  * Nothing is contacted: fetch answers the global community's membership probe and info only, and refuses anything else.
  */
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { openInTheRootStack } from './root-stack-stand-in';
 import Module from 'node:module';
 import { act, createElement } from 'react';
 import * as ReactAll from 'react';
@@ -175,6 +176,7 @@ beforeEach(() => {
     asked.length = 0;
     nav.replaced.length = 0;
     nav.pushed.length = 0;
+    openInTheRootStack('node-mismatch');   // alone, as the guard puts it there
     recognition.asked = 0;
     recognition.now = 'stranger';
     recognition.retired = false;
@@ -360,10 +362,10 @@ describe("the not-recognised screen's pages (§C.1, §C.3)", () => {
         // The phone-only delete stays, last.
         expect(there).toBeLessThan(all.findIndex(l => /Delete this account from this phone/.test(l)));
         await act(async () => { button('Delete my account at Riverside')!.click(); });
-        expect(nav.pushed).toEqual([{ pathname: '/(tabs)/settings', params: { section: 'delete' } }]);
+        expect(nav.replaced).toEqual([{ pathname: '/(tabs)/settings', params: { section: 'delete' } }]);
         // Nothing moved: Settings deletes at the community the phone is on, which is Riverside.
         expect(store.map.get('beanpool_anchor_url')).toBe(LOCAL);
-        expect(nav.replaced).toEqual([]);
+        expect(nav.pushed).toEqual([]);
     });
 
     it('no such button for a stranger: it has no account there to delete', async () => {
@@ -424,7 +426,7 @@ describe("the closed page for an account an owner retired as an empty duplicate 
         expect(host.querySelector('input')).toBeNull();
         // The closed page's way out stays: the community still takes its own Delete account from this key.
         await act(async () => { button('Delete my account at Riverside')!.click(); });
-        expect(nav.pushed).toEqual([{ pathname: '/(tabs)/settings', params: { section: 'delete' } }]);
+        expect(nav.replaced).toEqual([{ pathname: '/(tabs)/settings', params: { section: 'delete' } }]);
         expect(store.map.get('beanpool_anchor_url')).toBe(LOCAL);
     });
 

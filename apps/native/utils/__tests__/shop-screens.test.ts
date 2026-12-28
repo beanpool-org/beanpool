@@ -20,6 +20,7 @@
  * a card's inside at 320 dp × 1.3, every target is at least 44 dp, and no colour is written outside the central tokens.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { openInTheRootStack } from './root-stack-stand-in';
 vi.hoisted(() => {
     const Loader = (process as any).getBuiltinModule('node:module');
     Loader._extensions['.jpg'] = (m: { exports: unknown }) => { m.exports = 1; };
@@ -91,12 +92,13 @@ vi.mock('react-native', () => {
         I18nManager: { isRTL: false, allowRTL: () => {}, forceRTL: () => {} },
     };
 });
-const nav = vi.hoisted(() => ({ pushed: [] as unknown[], navigated: [] as unknown[], backs: 0 }));
+const nav = vi.hoisted(() => ({ pushed: [] as unknown[], navigated: [] as unknown[], backTo: [] as unknown[], backs: 0 }));
 vi.mock('expo-router', async () => {
     const { useEffect: effect } = await import('react');
     return {
         router: {
             push: (r: unknown) => { nav.pushed.push(r); }, navigate: (r: unknown) => { nav.navigated.push(r); }, replace: () => {},
+            dismissTo: (r: unknown) => { nav.backTo.push(r); },
             back: () => { nav.backs++; }, canGoBack: () => true,
         },
         useFocusEffect: (cb: () => void | (() => void)) => effect(() => cb(), [cb]),
@@ -229,7 +231,8 @@ beforeEach(() => {
     root = createRoot(host);
     store.map.clear();
     store.map.set('beanpool_anchor_url', 'https://mullum.example');
-    nav.pushed.length = 0; nav.navigated.length = 0; nav.backs = 0;
+    nav.pushed.length = 0; nav.navigated.length = 0; nav.backTo.length = 0; nav.backs = 0;
+    openInTheRootStack('(tabs)', 'shop/mine');
     alerts.said.length = 0;
     alerts.buttons = [];
     theme.dark = false;
@@ -580,7 +583,7 @@ describe('Your shop (app/shop/mine.tsx)', () => {
         expect(byTestId('shop-pause-error')?.textContent).toBe(said);
         atTheFloor();
         await click('shop-pause-deals');
-        expect(nav.pushed.at(-1)).toEqual({ pathname: '/(tabs)/market', params: { tab: 'deals' } });
+        expect(nav.backTo).toEqual([{ pathname: '/(tabs)/market', params: { tab: 'deals' } }]);
         expect(node.shop?.paused).toBe(false);
     });
 

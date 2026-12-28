@@ -37,6 +37,7 @@ import { rowOnCommunity } from '../utils/photo-address';
 import { learnFront, learnRows, learnSearch, type KnowledgePage } from '../utils/learn-copy';
 import { samplePages } from '../components/showcase/sample-screens';
 import { useLearnMode } from '../utils/use-learn-mode';
+import { openTab } from '../utils/open-tab';
 import { ReadFailed } from '../components/ReadFailed';
 
 /** The pause after the last key before the node is asked to search. */
@@ -288,7 +289,7 @@ export default function LearnScreen() {
                                 </Pressable>
                                 {!preview ? (
                                     <Pressable accessibilityRole="button" style={styles.emptyAction} testID="learn-search-market"
-                                        onPress={() => router.navigate({ pathname: '/(tabs)/market', params: { q: words } } as any)}>
+                                        onPress={() => openTab({ pathname: '/(tabs)/market', params: { q: words } })}>
                                         <Text style={styles.emptyActionText}>{t(LEARN_LINES.searchMarket, { words })}</Text>
                                     </Pressable>
                                 ) : null}

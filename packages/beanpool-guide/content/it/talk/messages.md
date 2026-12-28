@@ -4,7 +4,7 @@ title: Messaggi
 summary: Avvia una chat, invia messaggi e foto, rispondi, invia reazioni, modifica, elimina, silenzia e gestisci la privacy.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Le tue chat. Le chat individuali sono protette da crittografia end-to-end. Tocca una chat per aprirla.
-source-hash: 30521e9533523f53
+source-hash: 97586b83d083d97e
 ---
 
 ## Le tue chat
@@ -84,7 +84,7 @@ L'eliminazione rimuove le parole anche dal server della tua comunità, così un 
 
 ## Disattivare l'audio di una chat
 
-Tocca **⋯** in alto a destra (**⋮** nella chat di un gruppo), poi **Silenzia notifiche**: **Per 8 ore**, **Per una settimana** o **Sempre**. Tocca lo stesso pulsante e **Riattiva notifiche** per annullare. Le chat di gruppo si possono silenziare in entrambe le app; le chat a due, per ora, solo sul telefono. Vedi "Silenziare chat".
+Tocca **⋮** in alto a destra (sul telefono, **⋯** in una chat con una sola persona), poi **Silenzia notifiche**: **Per 8 ore**, **Per una settimana** o **Sempre**. Tocca lo stesso pulsante e **Riattiva notifiche** per annullare. È disponibile in entrambe le app. Vedi "Silenziare chat".
 
 ## Cosa è privato
 
@@ -112,7 +112,7 @@ Tocca **⋯** in alto a destra (**⋮** nella chat di un gruppo), poi **Silenzia
 
 ## Bloccare qualcuno da una chat
 
-Tocca il suo nome in cima alla chat per aprire il suo profilo (la pagina dell'impresa, per un'impresa), sul telefono e sul web. Sul profilo di una persona, **Blocca** è sotto **⋯** (una versione più vecchia dell'app per telefono mostra **Blocca** sulla pagina). Poi conferma con **Blocca**. Una versione più vecchia dell'app per telefono dice **Blocca utente**. Nella web app puoi anche toccare **Blocca** in cima alla chat. Vedi "Bloccare qualcuno".
+Tocca il suo nome in cima alla chat per aprire il suo profilo (la pagina dell'impresa, per un'impresa), sul telefono e sul web. Sul profilo di una persona, **Blocca** è sotto **⋯** (una versione più vecchia dell'app per telefono mostra **Blocca** sulla pagina). Poi conferma con **Blocca**. Una versione più vecchia dell'app per telefono dice **Blocca utente**. Nella web app puoi anche toccare **⋮** in alto a destra nella chat, poi **Blocca**. Vedi "Bloccare qualcuno".
 
 ## Richieste di messaggio
 

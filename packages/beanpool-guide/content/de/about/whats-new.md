@@ -3,8 +3,16 @@ slug: whats-new
 title: Was neu ist
 summary: Was sich in der App geändert hat, in einfachen Worten.
 related: home, the-bean, how-it-works, rules, faq, communities
-source-hash: 2ea738c8433a1855
+source-hash: cdce286188a4e890
 ---
+
+## Dein Weg zurück ins Konto
+
+Auf dem Telefon bekommst du das mit einer aktuellen App. Die Web-App hat denselben Bildschirm.
+
+- **Ein Ort in den Einstellungen.** **Dein Weg zurück ins Konto** fasst deine 12 Wörter, deine Anmeldung und jede Kopie deines Kontos auf einem Bildschirm zusammen, anstelle von **Kontoschutz** und **12 Wörter anzeigen**. Die Zeile unter seinem Namen sagt, was jetzt aufbewahrt wird. Siehe „Deine 12 Wörter“.
+- **Ein Tippen, um deine Wörter zu sehen.** **Meine 12 Wörter anzeigen** fragt nach der Sperre deines Telefons, und das ist alles. Es gibt kein Wort, das du vorher eintippen musst. In der Web-App erscheinen sie beim Tippen und stehen vorher nie auf der Seite.
+- **Mein Schlüsselcode** hat eine eigene Zeile in den **Einstellungen**. Siehe „Wenn ein Schlüssel im Chat wechselt“.
 
 ## Kredit, den du bekommen hast
 
@@ -67,10 +75,10 @@ Auf dem Telefon bekommst du diese Neuerungen mit einer aktuellen App; im Webbrow
 
 Der Schlüsseltresor von BeanPool läuft noch nicht. Bis dahin bewahrt eine Anmeldung, die du in der Smartphone-App verknüpfst, ihre Kopie auf dem eigenen Server deiner Community auf, und die App sagt das. Was dieser Abschnitt über den Schlüsseltresor sagt, kommt, sobald er in Betrieb ist, und „Konto wiederherstellen“ wird es dann sagen.
 
-- **Gesagt, wo sie entsteht.** Wenn du Google, Apple oder Facebook in der Smartphone-App verknüpfst oder damit beitrittst, sagen **Sicherheitskopie** und **Kontoschutz** jetzt unter **Eine Anmeldung, die du verknüpfst**, wo eine verschlüsselte Kopie deines Schlüssels und deiner 12 Wörter dafür aufbewahrt wird und wer diese Kopie öffnen kann, mit der ganzen Antwort unter **Wer es öffnen kann**. Siehe „Konto wiederherstellen“.
-- **Zuerst deine 12 Wörter.** **Kontoschutz** listet zuerst **Deine 12 Wörter** auf, dann **Eine Anmeldung, die du verknüpfst**.
+- **Gesagt, wo sie entsteht.** Wenn du Google, Apple oder Facebook in der Smartphone-App verknüpfst oder damit beitrittst, sagen **Sicherheitskopie** und **Dein Weg zurück ins Konto** jetzt unter **Eine Anmeldung, die du verknüpfst**, wo eine verschlüsselte Kopie deines Schlüssels und deiner 12 Wörter dafür aufbewahrt wird und wer diese Kopie öffnen kann, mit der ganzen Antwort unter **Wer es öffnen kann**. Siehe „Konto wiederherstellen“.
+- **Zuerst deine 12 Wörter.** **Dein Weg zurück ins Konto** listet zuerst **Deine 12 Wörter** auf, dann **Eine Anmeldung, die du verknüpfst**.
 - **In einem Webbrowser.** **Sicherheitskopie** und die Einstellungen sagen, ob der Server der Community eine Kopie deines Kontos aufbewahrt: In der globalen Community tut er das, für eine Anmeldung, mit der du beigetreten bist. Die Web-App nutzt den Schlüsseltresor von BeanPool nie.
-- **Wo dein Konto wiederhergestellt werden kann.** In **Kontoschutz** listet ein neuer Bildschirm jede Kopie deines Kontos auf, die dein Telefon finden kann, auf den Servern deiner Communitys und, sobald er in Betrieb ist, im Schlüsseltresor (mit dem Tag, an dem jede erstellt wurde), mit **Entfernen** neben jeder und **Alles entfernen**. Bevor die letzte verschwindet, fragt er **Zuerst meine 12 Wörter anzeigen?**. Die Einstellungen der Web-App listen die Kopie auf, die der Server dieser Community aufbewahrt. Siehe „Konto wiederherstellen“.
+- **Wo dein Konto wiederhergestellt werden kann.** In **Dein Weg zurück ins Konto** listet ein neuer Bildschirm jede Kopie deines Kontos auf, die dein Telefon finden kann, auf den Servern deiner Communitys und, sobald er in Betrieb ist, im Schlüsseltresor (mit dem Tag, an dem jede erstellt wurde), mit **Entfernen** neben jeder und **Alles entfernen**. Bevor die letzte verschwindet, fragt er **Zuerst meine 12 Wörter anzeigen?**. Die Einstellungen der Web-App listen die Kopie auf, die der Server dieser Community aufbewahrt. Siehe „Konto wiederherstellen“.
 - **Deine Community entscheidet, wohin Kopien gehen.** Ihre Eigentümer können die Kopien der Mitglieder im Schlüsseltresor von BeanPool, auf dem eigenen Server der Community oder nirgends aufbewahren lassen. Der Schlüsseltresor läuft noch nicht: Bis dahin bleiben Kopien, die für ihn gedacht sind, auf dem Server der Community. Die App folgt der Wahl, wenn du eine Anmeldung verknüpfst, und eine Karte auf der **Startseite** sagt dir, wenn sie sich ändert. Eine Kopie, die du schon hast, bleibt deine. Siehe „Konto wiederherstellen“.
 
 ## Die globale Community in deiner Nähe

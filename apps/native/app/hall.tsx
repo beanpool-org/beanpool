@@ -16,6 +16,7 @@ import { leaveScreen } from '../utils/leave-screen';
 import { t } from '@beanpool/core';
 import { useStyles } from './ThemeContext';
 import { enterHall, hallAddressOf, hallDepsWith, hallRefusalText, parseHallLink, type HallLink } from '../utils/hall';
+import { startTabs } from '../utils/open-tab';
 
 export { ErrorBoundary };
 
@@ -64,7 +65,7 @@ export default function HallScreen() {
         try {
             const result = await enterHall(link, await hallDepsWith());
             if (result.kind === 'moved' || result.kind === 'here') {
-                router.replace('/(tabs)');
+                startTabs('/(tabs)');
                 return;
             }
             setStep({ kind: 'refused', text: hallRefusalText(result, Platform.OS === 'ios') });

@@ -4,14 +4,14 @@ title: Birini engelleme
 summary: Birinin ilanlarını ve mesajlarını sizden gizleyin ve daha sonra bu işlemi geri alın.
 related: reporting, messages, privacy, getting-help
 help: Engellediğiniz kişiler. İlanları ve mesajları sizden gizlenir; engeli buradan kaldırabilirsiniz.
-source-hash: 4ba520b93dec17a1
+source-hash: d9e4e1b7f4df3eb0
 ---
 
 ## Engelleme
 
 - Profillerinde: **⋯** (**Daha fazla seçenek**), ardından **Engelle** ve adlarına dokunun. Eski bir telefon uygulamasında **Engelle** seçeneğine ya da daha altta **Engelle** ve adlarına dokunun.
 - Gönderilerinden veya etkinliklerinden birinde: en alttaki **Engelle** ve adlarına dokunun. Eski bir telefon uygulamasında gönderide **Kullanıcıyı Engelle** vardır, etkinlikte ise engelleme yoktur.
-- Bir sohbetten: telefonda ve web'de profillerini (bir girişim için girişimin sayfasını) açmak için üstteki adlarına dokunun ve oradan engelleyin. Web uygulamasında tek bir kişiyle yapılan sohbetin üst kısmında da **Engelle** bulunur.
+- Bir sohbetten: telefonda ve web'de profillerini (bir girişim için girişimin sayfasını) açmak için üstteki adlarına dokunun ve oradan engelleyin. Web uygulamasında tek bir kişiyle yapılan sohbetin **⋮** menüsünde de **Engelle** bulunur.
 
 Bir kutu onaylamanızı ister: **Engelle**'ye dokunun. Kutuda bir onay işareti vardır: **… kişisini moderatörlere de bildir**. Siz dokunana kadar kapalıdır. İşaret açıksa bir neden seçin; düğmede **Engelle ve bildir** yazar. Eski bir telefon uygulamasında **Kullanıcıyı Engelle** ile (bir girişimin sayfasında **Engelle** ile) onaylayın.
 

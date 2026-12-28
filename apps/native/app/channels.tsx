@@ -84,6 +84,7 @@ import {
     PulseOAuthError,
 } from '../utils/pulse-oauth';
 import { twoParagraphs } from '../utils/alert-words';
+import { openTab } from '../utils/open-tab';
 
 interface Channel {
     id: string;
@@ -471,7 +472,7 @@ export default function ChannelsScreen() {
                         <Text style={styles.backText}>{t('‹ Back')}</Text>
                     </Pressable>
                     <Pressable
-                        onPress={() => router.push('/pulse')}
+                        onPress={() => openTab('/pulse')}
                         style={styles.feedLinkBtn}
                         accessibilityRole="button"
                         accessibilityLabel={t('View The Pulse community feed')}

@@ -83,7 +83,7 @@ Deleting takes the words off your community's server too, so a new phone signing
 
 ## Muting a chat
 
-Tap **⋯** at the top right (**⋮** in a group's chat), then **Mute notifications**: **For 8 hours**, **For a week** or **Always**. Tap the same button and **Unmute** to undo it. Group chats can be muted in both apps; one-to-one chats on the phone only for now. See "Muting a chat".
+Tap **⋮** at the top right (on the phone, **⋯** in a chat with one person), then **Mute notifications**: **For 8 hours**, **For a week** or **Always**. Tap the same button and **Unmute** to undo it. Both apps have it. See "Muting a chat".
 
 ## What is private
 
@@ -111,7 +111,7 @@ Tap **⋯** at the top right (**⋮** in a group's chat), then **Mute notificati
 
 ## Blocking someone from a chat
 
-Tap their name at the top of the chat to open their profile (an enterprise's page for an enterprise), on the phone and the web. On a person's profile, **Block** is under **⋯** (an older phone app shows **Block** on the page). Then confirm with **Block**. An older phone app says **Block User**. In the web app you can also tap **Block** at the top of the chat. See "Blocking someone".
+Tap their name at the top of the chat to open their profile (an enterprise's page for an enterprise), on the phone and the web. On a person's profile, **Block** is under **⋯** (an older phone app shows **Block** on the page). Then confirm with **Block**. An older phone app says **Block User**. In the web app you can also tap **⋮** at the top right of the chat, then **Block**. See "Blocking someone".
 
 ## Message requests
 

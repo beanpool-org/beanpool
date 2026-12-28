@@ -4,7 +4,7 @@ title: Mga Poll
 summary: Magtanong sa komunidad ng mabilisang tanong. Nagpapakita ang mga poll ng opinyon; wala itong binabago nang kusa.
 related: decisions, proposing-a-decision, events, rules, beans-and-the-global-community
 help: Nagtatanong ang poll sa komunidad ng mabilisang tanong. Ipinapakita nito kung ano ang iniisip ng mga tao; wala itong binabago nang kusa.
-source-hash: 28a7bf53863a8813
+source-hash: 5e3a1756a3b0afa5
 ---
 
 ## Botohan o Desisyon?
@@ -32,14 +32,14 @@ Habang bukas ang isang botohan ay wala itong sinasabi tungkol dito. Kung sasabih
 
 Sa web app ang uri ay **🗳️ Botohan**, ang mga tala ay **Background / Konteksto**, ang button ng opsyon ay **+ Magdagdag ng opsyon** at ang huling button ay **🗳️ Gumawa ng Poll**. Sa Mapa sa web, i-tap ang bilog na **+**.
 
-Maaari kang magkaroon ng isang bukas na botohan sa bawat pagkakataon, at maaari kang magsimula ng isang botohan para sa buong komunidad bawat linggo. Tumatakbo ang linggo mula noong sinimulan mo ang huli mong botohan ng komunidad, bukas pa man ito, sarado o inalis na, kaya hindi ka makakapagsimula ng bago nang mas maaga kapag inalis mo ang isang botohan. Kung hindi ka pa makakapagsimula, sinasabi sa iyo ng form ng botohan ang araw na makakapagsimula ang susunod mo. Ang botohan para sa isa sa iyong mga grupo ay hindi saklaw ng linggo, kaya makakapagsimula ka pa rin ng isa habang naghihintay: sa web app, piliin ang **Grupo** sa itaas ng form. Hindi botohan ang mga boto sa pag-alis ng isang tao at ang Mga Desisyon, kaya hindi sila saklaw ng linggo. Ang isang komunidad ay maaaring magkaroon ng 5 bukas nang sabay. Kailangan mo ng kredito na hindi naka-freeze para magsimula ng botohan, pero hindi ka pinipigilan ng freeze na sumagot sa isa. Ang may-ari o admin ay maaaring magkaroon ng kasindami ng bukas na pinapayagan ng **Limitasyon ng may-ari at admin** ng mga may-ari (100 maliban kung baguhin ito ng isang may-ari), sa loob ng 5 ng komunidad, at hindi sila saklaw ng linggo.
+Maaari kang magkaroon ng isang bukas na botohan sa bawat pagkakataon, at maaari kang magsimula ng isang botohan para sa buong komunidad bawat linggo. Tumatakbo ang linggo mula noong sinimulan mo ang huli mong botohan ng komunidad, bukas pa man ito, sarado o inalis na, kaya hindi ka makakapagsimula ng bago nang mas maaga kapag inalis mo ang isang botohan. Kung hindi ka pa makakapagsimula, sinasabi sa iyo ng form ng botohan ang araw na makakapagsimula ang susunod mo. Ang botohan para sa isa sa iyong mga grupo ay hindi saklaw ng linggo, kaya makakapagsimula ka pa rin ng isa habang naghihintay: piliin ang grupo sa ilalim ng **Sino ang makakakita**, sa itaas ng form. Hindi botohan ang mga boto sa pag-alis ng isang tao at ang Mga Desisyon, kaya hindi sila saklaw ng linggo. Ang isang komunidad ay maaaring magkaroon ng 5 bukas nang sabay. Kailangan mo ng kredito na hindi naka-freeze para magsimula ng botohan, pero hindi ka pinipigilan ng freeze na sumagot sa isa. Ang may-ari o admin ay maaaring magkaroon ng kasindami ng bukas na pinapayagan ng **Limitasyon ng may-ari at admin** ng mga may-ari (100 maliban kung baguhin ito ng isang may-ari), sa loob ng 5 ng komunidad, at hindi sila saklaw ng linggo.
 
 ## Paghahanap at pagsagot sa mga botohan
 
 Nasa Merkado ang mga botohan. I-tap ang **Mga Poll** sa itaas na hanay upang makita lamang ang mga botohan. Inililista muli nang isang beses ang isang botohan, sa ilalim ng **Ngayong araw**, sa araw bago ito magsara.
 
 - I-tap ang isang sagot upang piliin ito. I-tap ang isa pa upang magbago ang iyong isip, hanggang sa magsara ang botohan: magtatanong muna ang app. I-tap ang **Palitan**, o **Panatilihin ang aking boto** upang iwan ito (**OK** o **Kanselahin** sa web app).
-- Ipinapakita ng card kung ilan ang pumili sa bawat sagot.
+- Makikita mo kung ilan ang pumili sa bawat sagot kapag nakaboto ka na, o kapag nagsara na ang botohan. Hanggang noon, makikita mo kung ilan ang kabuuang boto. Sa isang maliit na telepono, o kapag malaki ang teksto, nagpapakita ang listahan ng Merkado ng maikling card na may tanong at **Bumoto**: i-tap ito upang buksan ang botohan, kung saan ka boboto.
 - Kung nag-aalok ang botohan ng **Iba pa**, i-tap ito, mag-type ng maikling linya (hindi hihigit sa 140 character) at i-tap ang **Ipadala ang sagot ko**. Huwag ilagay ang iyong pangalan.
 
 Sa isang hindi nagpapakilalang botohan na nag-aalok ng Iba pa, pinal na ang iyong sagot, alinman ang piliin mo. Walang nag-uugnay nito sa iyo, kaya walang makakahanap nito para baguhin. Naaalala ng teleponong ginamit mo sa pagsagot kung alin ang pinili mo. Ang web app at anumang ibang device ay makakapagsabi lamang na sumagot ka na.
@@ -48,14 +48,14 @@ Sa isang hindi nagpapakilalang botohan na nag-aalok ng Iba pa, pinal na ang iyon
 
 Sinasabi ng bawat botohan kung anong uri ito, sa itaas ng partisipasyon:
 
-- **Hindi nagpakilala** (ang karaniwang uri): nakikita lamang ng lahat kung ilan ang pumili sa bawat sagot. Walang nakakakita kung sino ang pumili ng ano, kasama ang taong nagsimula nito.
-- **Bukas na botohan:** pinili ng taong nagsimula nito na ipakita ang mga botante. Maaaring mag-tap ang mga miyembro ng **Tingnan ang mga bumoto** (**Ipakita ang mga Botante** sa web app) upang makita kung sino ang pumili ng ano. Ang isang miyembro na suspendido ay nakikita lamang ang kabuuan, hanggang sa matapos ang suspensyon.
+- **Hindi nagpakilala** (ang karaniwang uri): nakikita lamang ng lahat kung ilan ang pumili sa bawat sagot, kapag nakaboto na sila o nagsara na ang botohan. Walang nakakakita kung sino ang pumili ng ano, kasama ang taong nagsimula nito.
+- **Bukas na botohan:** pinili ng taong nagsimula nito na ipakita ang mga botante. Kapag nakaboto na sila, o nagsara na ang botohan, maaaring mag-tap ang mga miyembro ng **Tingnan ang mga bumoto** (**Ipakita ang mga Botante** sa web app) upang makita kung sino ang pumili ng ano. Ang isang miyembro na suspendido ay nakikita lamang ang kabuuan, hanggang sa matapos ang suspensyon.
 
 Makikita pa rin ng mga may-ari at admin na nagpapatakbo ng server ng iyong komunidad ang bawat botong nakaimbak doon, maliban sa isang hindi nagpapakilalang botohan na nag-aalok ng Iba pa, kung saan walang itinatagong ugnayan ang server sa pagitan ng isang tao at ng isang sagot.
 
 ## Sino ang nakakabasa ng isinulat na sagot
 
-Nakikita ng lahat ng nakakakita sa botohan kung ilan ang pumili ng **Iba pa**. Ang taong nagsimula ng botohan at ang mga may-ari ng komunidad lamang ang makakabasa ng mga salita. Hindi ito mababasa ng mga admin, moderator at ibang miyembro.
+Nakikita ng lahat ng nakakakita sa botohan kung ilan ang pumili ng **Iba pa**, kapag nakaboto na sila o nagsara na ang botohan. Ang taong nagsimula ng botohan at ang mga may-ari ng komunidad lamang ang makakabasa ng mga salita. Hindi ito mababasa ng mga admin, moderator at ibang miyembro.
 
 Sa isang hindi nagpapakilalang botohan, nananatiling nakatago ang mga salita hanggang sa magsara ang botohan, at saka ipinapakita nang walang pangalan, walang oras at walang pagkakasunod-sunod, para walang makapagtugma ng isang linya sa kung sino ang naroon noong dumating ito. Itinatago ng server ang mga ito nang hiwalay sa kung sino ang sumagot: itinatala nito na sumagot ka, at nang hiwalay kung ano ang isinagot, nang walang anumang nag-uugnay sa isa't isa. Kung iisang tao lamang ang sumagot, sa kanya pa rin ang iisang sagot na iyon, kaya huwag maglagay ng mga pangalan at detalye rito. Kung buburahin mo ang iyong account, mananatili ang isinulat na sagot, dahil walang nagsasabing sa iyo ito. Maaari itong alisin ng isang may-ari.
 

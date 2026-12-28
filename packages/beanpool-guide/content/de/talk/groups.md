@@ -4,7 +4,7 @@ title: Gruppen
 summary: Einer Gruppe beitreten, eine gründen, Gruppenchats, offene und geschlossene Gruppen, Koordinatoren und neue Leitung wählen.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Deine Gruppen und Gruppen zum Beitreten. Tippe auf eine Gruppe zum Öffnen des Chats oder auf + zum Starten.
-source-hash: 7ca23cbb2b8388ba
+source-hash: 4e7f3ce580dbc60c
 ---
 
 ## Was eine Gruppe ist
@@ -49,7 +49,7 @@ Du kannst Personen auf dem Telefon und in der Web-App einladen. Auf dem Telefon 
 - Tippe auf **Personen einladen**, hake die gewünschten Personen an und tippe auf die Schaltfläche unten (beispielsweise **2 Personen einladen**). Unter dem Namen jeder Person erscheint der kurze Anfang ihres Schlüssels, damit du Personen mit demselben Namen unterscheiden kannst.
 - Oder tippe auf **Nicht jetzt**, um dies zu überspringen.
 
-Später kann ein Koordinator Personen über das Menü **⋮** des Chats unter **Personen einladen** einladen. In der Web-App öffnet ein Koordinator die Gruppe, tippt auf **Personen einladen**, wählt die Personen aus und tippt unten auf dieselbe Weise auf die Schaltfläche. Jede eingeladene Person wird benachrichtigt: eine Benachrichtigung auf ihrem Telefon, „Du wurdest eingeladen, einer Gruppe beizutreten.“, und eine Zeile in **Braucht dich** auf ihrer Startseite (auf dem Telefon und in der Web-App zusätzlich ein Symbol oben). Sonst bekommt niemand eine Benachrichtigung, nicht einmal die anderen Mitglieder der Gruppe. Die Person sieht die Gruppe außerdem im **Gemeingut** unter **Gruppen**, mit **EINGELADEN** gekennzeichnet (auf dem Telefon in einer Community ohne **Gemeingut**-Reiter unter **Gruppen finden** im **Chat**). Wenn sie beitritt, weist der Chat darauf hin.
+Später kann ein Koordinator Personen über das Menü **⋮** des Chats unter **Personen einladen** einladen. Die Web-App hat das dort ebenfalls sowie auf der eigenen Seite der Gruppe: Ein Koordinator wählt die Personen aus und tippt unten auf dieselbe Weise auf die Schaltfläche. Jede eingeladene Person wird benachrichtigt: eine Benachrichtigung auf ihrem Telefon, „Du wurdest eingeladen, einer Gruppe beizutreten.“, und eine Zeile in **Braucht dich** auf ihrer Startseite (auf dem Telefon und in der Web-App zusätzlich ein Symbol oben). Sonst bekommt niemand eine Benachrichtigung, nicht einmal die anderen Mitglieder der Gruppe. Die Person sieht die Gruppe außerdem im **Gemeingut** unter **Gruppen**, mit **EINGELADEN** gekennzeichnet (auf dem Telefon in einer Community ohne **Gemeingut**-Reiter unter **Gruppen finden** im **Chat**). Wenn sie beitritt, weist der Chat darauf hin.
 
 Wenn du eine Einladung zurückziehst und dieselbe Person erneut einlädst, bekommt sie innerhalb einer Stunde keine zweite Benachrichtigung. Wer dich blockiert hat, bekommt die Einladung trotzdem, aber ohne Benachrichtigung.
 
@@ -69,7 +69,7 @@ Der Chat einer Gruppe ist Ende-zu-Ende verschlüsselt: Nur die Mitglieder der Gr
 - Eine Nachricht, die sich nicht als von einem Mitglied verfasst bestätigt, erscheint als **Unverifiziert** ohne Zuordnung, mit dem Hinweis: **Diese Nachricht konnte nicht verifiziert werden.** Eine Nachricht, deren Schlüssel dein Telefon noch nicht erreicht hat, zeigt: **Warten auf den Schlüssel zu dieser Nachricht.**
 - Wenn der Server deiner Community älter ist und Gruppenchats noch nicht verschlüsseln kann, meldet der Chat, dass der Server mitlesen kann und dass er verschlüsselt wird, sobald der Server aktualisiert wird. Nach der Aktualisierung werden frühere Nachrichten, die der Server lesen konnte, entfernt, worauf eine Zeile im Chat hinweist. Jede frühere Nachricht lautet dann **Eine frühere Nachricht wurde entfernt, als dieser Chat gesperrt wurde**, und mehrere hintereinander erscheinen als eine Zeile, etwa **11 frühere Nachrichten entfernt, als dieser Chat gesperrt wurde**.
 
-In der Web-App befinden sich deine Gruppenchats unter **Chat**, gekennzeichnet mit 👥. Du kannst dort Ende-zu-Ende verschlüsselt wie auf dem Telefon lesen und schreiben: antworten, reagieren, 15 Minuten lang bearbeiten, löschen, entfernen, Benachrichtigungen stummschalten, den Chat durchsuchen und die Nachricht einer anderen Person melden (**Melden**, darunter). Klicke oben im Chat auf den Gruppennamen, um die Gruppe zu öffnen; Koordinatoren können von dort aus Personen einladen. Der Chat eines Betriebs ist nicht verschlüsselt: Siehe „Nachrichten“.
+In der Web-App befinden sich deine Gruppenchats unter **Chat**, gekennzeichnet mit 👥. Du kannst dort Ende-zu-Ende verschlüsselt wie auf dem Telefon lesen und schreiben: antworten, reagieren, 15 Minuten lang bearbeiten, löschen, entfernen, Benachrichtigungen stummschalten, den Chat durchsuchen und die Nachricht einer anderen Person melden (**Melden**, darunter). Klicke oben im Chat auf den Gruppennamen, um die Gruppe zu öffnen. Das Menü **⋮** des Chats hat **Gruppeninfo**, **Personen einladen** (Koordinatoren), **Benachrichtigungen stummschalten** und **Diesen Chat durchsuchen**. Der Chat eines Betriebs ist nicht verschlüsselt: Siehe „Nachrichten“.
 
 ## Im Gruppenchat sprechen
 
@@ -144,7 +144,7 @@ Tippe in der Web-App auf die Zeile in **Braucht dich** auf der Startseite oder a
 
 ## In einer Gruppe inserieren
 
-Öffne die Gruppe im Web im **Gemeingut** unter **Gruppen** und klicke auf **Einstellen in** gefolgt von ihrem Namen. Die Telefon-App kann noch keine Inserate in bestehenden Gruppen erstellen. Nur Gruppenmitglieder sehen das Inserat. Es erscheint im Markt mit einem Schloss und dem Gruppennamen.
+Öffne die Gruppe im **Gemeingut** unter **Gruppen** und tippe auf **In … posten** gefolgt von ihrem Namen. Oder starte ein beliebiges Inserat und wähle die Gruppe unter **Wer es sieht**. Nur Gruppenmitglieder sehen das Inserat. Es erscheint im Markt mit einem Schloss und dem Gruppennamen.
 
 ## Koordinatoren und der Hauptkoordinator
 

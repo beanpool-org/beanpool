@@ -3,7 +3,7 @@ slug: key-changed
 title: Soga ikisema ufunguo wa jina umebadilika
 summary: Maana ya mstari wa kijivu kuhusu ufunguo uliobadilika, jinsi ya kukagua msimbo wa ufunguo na mhusika, na kazi ya Weka alama ya kuthibitishwa.
 related: messages, your-12-words, people
-source-hash: 1d4e5fca22d88b3d
+source-hash: 6c3bea26a02b9faa
 ---
 
 ## Maana yake
@@ -29,7 +29,7 @@ Simu yako haiwezi kutofautisha haya yenyewe. Wewe unaweza, ukitumia msimbo wa uf
 
 - Kwenye gumzo, gusa **⋯** juu, kisha **Msimbo wa ufunguo**. Kugusa mstari wa kijivu pia huufungua.
 - Unaona msimbo wake wa ufunguo: tarakimu 20 katika makundi matano ya tarakimu nne.
-- Mwombe mhusika akusomee **Msimbo wa ufunguo wangu**. Kwenye programu ya simu uko katika **Mipangilio**, chini ya **Ulinzi wa Akaunti**. Kwenye programu ya wavuti uko katika **Mipangilio**, chini ya **AKAUNTI & KITAMBULISHO**.
+- Mwombe mhusika akusomee **Msimbo wa ufunguo wangu**. Una safu yake yenyewe katika **Mipangilio**, chini ya **Akaunti & Kitambulisho**, kwenye simu na kwenye programu ya wavuti.
 - Ukague **ana kwa ana, au kwenye simu au simu ya video** ambapo unajua hakika ni wao. Usiukague kwa ujumbe katika BeanPool: ikiwa ufunguo si sahihi, yeyote anayejibu pia si sahihi.
 - Ikiwa kila tarakimu inalingana, gumzo hili kweli ni naye. Kisha unaweza kugusa **Weka alama ya kuthibitishwa**.
 

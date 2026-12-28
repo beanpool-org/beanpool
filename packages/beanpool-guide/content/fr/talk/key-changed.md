@@ -3,7 +3,7 @@ slug: key-changed
 title: Si la clé d'un contact change
 summary: Ce que signifie la ligne grise sur une clé modifiée, comment vérifier un code de clé avec la personne et à quoi sert Marquer comme vérifié.
 related: messages, your-12-words, people
-source-hash: 1d4e5fca22d88b3d
+source-hash: 6c3bea26a02b9faa
 ---
 
 ## Ce que cela signifie
@@ -29,7 +29,7 @@ Votre téléphone ne peut pas faire la distinction par lui-même. Vous le pouvez
 
 - Dans la discussion, touchez **⋯** en haut, puis **Code de clé**. Toucher la ligne grise l'ouvre aussi.
 - Vous voyez son code de clé : 20 chiffres répartis en cinq groupes de quatre.
-- Demandez à la personne de vous lire **Mon code de clé**. Dans l'application mobile, il se trouve dans **Paramètres**, sous **Protection du compte**. Dans l'application web, il se trouve dans **Paramètres**, sous **Compte et identité**.
+- Demandez à la personne de vous lire **Mon code de clé**. Il a sa propre ligne dans les **Paramètres**, sous **Compte et identité**, sur le téléphone et dans l'application web.
 - Vérifiez-le **en personne, ou lors d'un appel téléphonique ou vidéo** où vous avez la certitude de vous adresser à elle. Ne le vérifiez pas par message dans BeanPool : si la clé n'est pas la bonne, votre interlocuteur ne l'est pas non plus.
 - Si chaque chiffre concorde, cette discussion se fait bien avec elle. Vous pouvez alors toucher **Marquer comme vérifié**.
 

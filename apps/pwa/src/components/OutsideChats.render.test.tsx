@@ -177,15 +177,19 @@ describe('the chat (OutsideChatThread)', () => {
         const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
         const onBack = vi.fn();
         render(<OutsideChatThread chatId={chatId} onBack={onBack} />);
-        const door = await screen.findByTestId(state === 'request' ? 'outside-request-block' : 'outside-chat-block');
-        fireEvent.click(door);
+        // A request's Block is beside its Accept; an open chat's is in the ⋮ menu.
+        const pressBlock = async () => {
+            if (state === 'open') fireEvent.click(await screen.findByTestId('outside-chat-menu-toggle'));
+            fireEvent.click(await screen.findByTestId(state === 'request' ? 'outside-request-block' : 'outside-chat-block'));
+        };
+        await pressBlock();
         const dialog = screen.getByRole('dialog');
         expect(within(dialog).getByRole('heading').textContent).toMatch(/^Block .*Sol.*\?$/);
         expect(dialog.textContent).toContain("They won't be told. Nothing more from them will reach you.");
         fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
         expect(screen.queryByRole('dialog')).toBeNull();
         expect(here.blocked.size).toBe(0);
-        fireEvent.click(door);
+        await pressBlock();
         fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Block' }));
         await waitFor(() => expect(onBack).toHaveBeenCalled());
         expect(here.blocked.has(SOL.key)).toBe(true);

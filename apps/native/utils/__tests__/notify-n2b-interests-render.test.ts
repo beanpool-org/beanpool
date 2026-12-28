@@ -70,7 +70,7 @@ import { InterestsBody } from '../../components/home/HomeCardBodies';
 import { darkColors, lightColors } from '../../constants/colors';
 
 const ASK = { available: true, granted: false, canAskAgain: true };
-const NOTE = 'Tap a few. What you star comes first here and in the Market.';
+const NOTE = 'Star what you like to see it first.';
 const PROMISE = "Tap a few. What you star comes first here and in the Market, and we'll tell you when a neighbour asks for it.";
 
 let host: HTMLDivElement;

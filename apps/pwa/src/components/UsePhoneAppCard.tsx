@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { t } from '@beanpool/core';
+import { Shell } from './AddCardDialog';
 import { BoldWords } from './BoldWords';
+import { useDialogFocus } from './dialog-focus';
 import { isPhoneBrowser } from '../lib/global-entry';
 
 const DISMISS_KEY_PREFIX = 'beanpool_use_phone_app_dismissed_';
@@ -82,6 +84,36 @@ export function ApkDownloadLink() {
     );
 }
 
+/** What the card says, on the card and in the sheet the Home banner opens. */
+function PhoneAppWords({ phoneLater }: { phoneLater?: string[] }) {
+    const isPhone = isPhoneBrowser();
+    return (
+        <>
+            <p className="text-sm text-nature-700 dark:text-nature-300 m-0 mb-2 leading-relaxed">
+                {t('Your account comes with you.')}
+            </p>
+            <p className="text-xs text-text-muted m-0 mb-3 leading-relaxed">
+                {isPhone
+                    ? t('BeanPool works best as the app on your phone: notifications, photos from your camera, your account kept safe.')
+                    : t('Have a phone? BeanPool works best as the app on your phone: notifications, photos from your camera, your account kept safe.')}
+            </p>
+
+            <StoreBadges />
+            <ApkDownloadLink />
+
+            {phoneLater && phoneLater.length > 0 && (
+                <div className="mt-3 space-y-1 text-xs text-nature-700 dark:text-nature-300">
+                    {phoneLater.map((line, i) => (
+                        <p key={i} className="m-0 leading-relaxed">
+                            <BoldWords text={line} />
+                        </p>
+                    ))}
+                </div>
+            )}
+        </>
+    );
+}
+
 export function UsePhoneAppCard({
     publicKey,
     onDismiss,
@@ -91,7 +123,6 @@ export function UsePhoneAppCard({
     onDismiss?: () => void;
     phoneLater?: string[];
 }) {
-    const isPhone = isPhoneBrowser();
     const handleDismiss = () => {
         dismissUsePhoneApp(publicKey);
         onDismiss?.();
@@ -118,29 +149,47 @@ export function UsePhoneAppCard({
                     <h3 className="font-bold text-base m-0 mb-1">
                         {t('Use the phone app')}
                     </h3>
-                    <p className="text-sm text-nature-600 dark:text-nature-300 m-0 mb-2 leading-relaxed">
-                        {t('Your account comes with you.')}
-                    </p>
-                    <p className="text-xs text-text-muted m-0 mb-3 leading-relaxed">
-                        {isPhone
-                            ? t('BeanPool works best as the app on your phone: notifications, photos from your camera, your account kept safe.')
-                            : t('Have a phone? BeanPool works best as the app on your phone: notifications, photos from your camera, your account kept safe.')}
-                    </p>
-
-                    <StoreBadges />
-                    <ApkDownloadLink />
-
-                    {phoneLater && phoneLater.length > 0 && (
-                        <div className="mt-3 space-y-1 text-xs text-nature-600 dark:text-nature-300">
-                            {phoneLater.map((line, i) => (
-                                <p key={i} className="m-0 leading-relaxed">
-                                    <BoldWords text={line} />
-                                </p>
-                            ))}
-                        </div>
-                    )}
+                    <PhoneAppWords phoneLater={phoneLater} />
                 </div>
             </div>
         </div>
+    );
+}
+
+/**
+ * Home's form of the card (small-screens design §6, slice SM7): one line, "Get the phone app ›", with its ✕, so the first
+ * screen of a small phone is the member's own. The line opens the whole card as a sheet; only the ✕ puts it away.
+ */
+export function UsePhoneAppBanner({ publicKey, onDismiss }: { publicKey: string; onDismiss?: () => void }) {
+    const [open, setOpen] = useState(false);
+    const handleDismiss = () => {
+        dismissUsePhoneApp(publicKey);
+        onDismiss?.();
+    };
+    return (
+        <>
+            <div data-testid="home-phone-banner" className="w-full mb-3 pl-3 pr-1 py-1 flex items-center gap-1 rounded-2xl bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 text-nature-900 dark:text-white">
+                <button type="button" data-testid="home-phone-banner-open" aria-haspopup="dialog" onClick={() => setOpen(true)}
+                    className="min-w-0 flex-1 min-h-[44px] flex items-center gap-2 p-0 text-left text-sm font-bold bg-transparent border-0 rounded-lg text-inherit cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+                    <span aria-hidden="true">📲</span>
+                    <span className="min-w-0 break-words">{t('Get the phone app')} <span aria-hidden="true">›</span></span>
+                </button>
+                <button type="button" onClick={handleDismiss} aria-label={t('Dismiss')}
+                    className="shrink-0 min-w-[44px] min-h-[44px] flex items-center justify-center p-0 text-lg bg-transparent border-0 text-text-muted dark:text-nature-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg">
+                    ✕
+                </button>
+            </div>
+            {open && <PhoneAppSheet onClose={() => setOpen(false)} />}
+        </>
+    );
+}
+
+function PhoneAppSheet({ onClose }: { onClose: () => void }) {
+    const dialog = useRef<HTMLDivElement | null>(null);
+    useDialogFocus(dialog, onClose);
+    return (
+        <Shell id="home-phone-app-title" testId="home-phone-sheet" title={t('Use the phone app')} onClose={onClose} dialog={dialog}>
+            <PhoneAppWords />
+        </Shell>
     );
 }

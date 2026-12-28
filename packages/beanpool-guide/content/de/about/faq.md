@@ -3,7 +3,7 @@ slug: faq
 title: Fragen
 summary: Kurze Antworten auf die häufigsten Fragen der Mitglieder.
 related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
-source-hash: 7b234582d6adc1f1
+source-hash: 292be03c700fe69f
 ---
 
 ## Wer betreibt meine Community?
@@ -44,7 +44,7 @@ Du selbst und in einer Community mit Bohnen die Personen, die Kredit geben: ihre
 
 ## Ich habe mein Telefon verloren. Ist mein Konto weg?
 
-Nein, wenn du deine 12 Wiederherstellungswörter aufbewahrt hast (es sind englische Wörter). Installiere die App und stelle dein Konto mit diesen 12 Wörtern wieder her. Wenn du im Kontoschutz ein Anmeldekonto verknüpft hast, kannst du auch dieses verwenden. Bewahre deine 12 Wörter an einem sicheren und privaten Ort auf. Jeder, der sie hat, kann dein Konto nutzen.
+Nein, wenn du deine 12 Wiederherstellungswörter aufbewahrt hast (es sind englische Wörter). Installiere die App und stelle dein Konto mit diesen 12 Wörtern wieder her. Wenn du in den **Einstellungen** unter **Dein Weg zurück ins Konto** ein Anmeldekonto verknüpft hast, kannst du auch dieses verwenden. Bewahre deine 12 Wörter an einem sicheren und privaten Ort auf. Jeder, der sie hat, kann dein Konto nutzen.
 
 Hast du auch deine 12 Wörter verloren? Ein Admin deiner Community kann dein Konto persönlich auf ein neues Telefon übertragen: Siehe „Telefon und 12 Wörter verloren“ unter „Dein Konto wiederherstellen“.
 
@@ -82,4 +82,4 @@ Du kannst dein Konto in den Einstellungen löschen. Schließe vorher offene Hand
 
 ## Etwas stimmt nicht oder könnte besser sein. Wem sage ich das?
 
-Bei Problemen mit einer Person oder einem Handel wende dich an die Admins deiner Community. Um einen Beitrag, eine Veranstaltung oder einen Pulse-Beitrag zu melden, tippe auf dessen Flagge **🚩 Melden** (auf dem Smartphone heißt die Schaltfläche eines Beitrags **Beitrag melden**). Tippe in einem Gruppenchat auf eine Nachricht und dann auf **Melden**, um sie zu melden (in der Web-App darunter auf **Melden**). In der Web-App hat ein Einzel-Chat ebenfalls eine Schaltfläche **Melden**. Die Admins deiner Community werden benachrichtigt. Wähle **Kinderschutz**, wenn ein Kind gefährdet sein könnte. Siehe „Ein Problem melden“. Für Ideen zur App selbst besuche beanpool.org.
+Bei Problemen mit einer Person oder einem Handel wende dich an die Admins deiner Community. Um einen Beitrag, eine Veranstaltung oder einen Pulse-Beitrag zu melden, tippe auf dessen Flagge **🚩 Melden** (auf dem Smartphone heißt die Schaltfläche eines Beitrags **Beitrag melden**). Tippe in einem Gruppenchat auf eine Nachricht und dann auf **Melden**, um sie zu melden (in der Web-App darunter auf **Melden**). In der Web-App hat ein Einzel-Chat ebenfalls **Melden** in seinem Menü **⋮**. Die Admins deiner Community werden benachrichtigt. Wähle **Kinderschutz**, wenn ein Kind gefährdet sein könnte. Siehe „Ein Problem melden“. Für Ideen zur App selbst besuche beanpool.org.

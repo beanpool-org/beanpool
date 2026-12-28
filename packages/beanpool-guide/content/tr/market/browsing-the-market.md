@@ -4,7 +4,7 @@ title: Pazarda gezinme
 summary: Arama, filtreler ve mesafe ile Teklifleri ve İhtiyaçları bulun.
 related: home, posting, a-deal-step-by-step, near-you, trust-badges, beans-and-the-global-community
 help: Yakınınızdaki kişilerden Teklifler ve İhtiyaçlar. Arayın, filtreleyin veya kendinizinkini eklemek için + İLAN EKLE'ye dokunun.
-source-hash: 63686394e17ff34a
+source-hash: ae3926cb55c17b74
 ---
 
 ## Pazar sekmesi
@@ -85,7 +85,7 @@ Telefonda aşağı kaydırdığınızda ve bir arama veya filtre açık olduğun
 - yakıt veya malzeme için biraz nakit de el değiştiriyorsa **NAKİT DE GEÇERLİ**: bir Teklifte kişinin buna da ihtiyacı vardır, bir İhtiyaçta kişi bunu öder;
 - üzerinde fasulyelerin güvencede tutulduğu bir anlaşmanız varsa **GÜVENCEDE**, siz istediyseniz ya da biri sizinkini istediyse **İSTENDİ**. Bunu yalnızca anlaşmadaki iki kişi görür: kimin takas yaptığı başka kimseye söylenmez;
 - yalnızca o grup görebiliyorsa bir kilit ve grup adı;
-- güven rozeti ve yıldızlarıyla birlikte kimin paylaştığı. Henüz takas yapmamış bir üyenin yazar satırında 🔑 görünür.
+- güven rozeti ve yıldızlarıyla birlikte kimin paylaştığı (küçük bir telefonda veya büyük metinle, liste rozeti bir resim olarak gösterir ve yıldızları göstermez). Henüz takas yapmamış bir üyenin yazar satırında 🔑 görünür.
 
 Açmak için bir gönderiye dokunun. Ayrı bir GÖRÜNTÜLE düğmesi yoktur; kartın herhangi bir yerine dokunmak onu açar.
 

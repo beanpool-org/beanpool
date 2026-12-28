@@ -26,6 +26,7 @@ import type { AppColors } from '../constants/colors';
 import { HOME_TARGET_DP, HomeLink, HomeRow, homeStyles } from '../components/home/HomeParts';
 import { sheetStyles } from '../components/home/sheet-parts';
 import { openUpdate } from '../utils/update-destination';
+import { openTab } from '../utils/open-tab';
 import { reminderOn, readToolDoc, subscribeToolStore, type ToolSettings } from './store';
 import { keepsNodeCopy } from './node-copy';
 import { toolHref } from './route-params';
@@ -412,7 +413,7 @@ export function ToolNotInThisVersion({ colors }: { colors: AppColors }) {
                     <Pressable onPress={openStore} style={[s.button, s.buttonPrimary]} accessibilityRole="button" accessibilityLabel={t('Update')} testID="tool-update">
                         <Text style={[s.buttonText, s.buttonTextPrimary]}>{t('Update')}</Text>
                     </Pressable>
-                    <Pressable onPress={() => router.navigate('/(tabs)/settings')} style={s.button} accessibilityRole="button" accessibilityLabel={t('Settings')} testID="tool-open-settings">
+                    <Pressable onPress={() => openTab('/(tabs)/settings')} style={s.button} accessibilityRole="button" accessibilityLabel={t('Settings')} testID="tool-open-settings">
                         <Text style={s.buttonText}>{t('Settings')}</Text>
                     </Pressable>
                     <Pressable onPress={toolBack} style={s.button} accessibilityRole="button" accessibilityLabel={t('Back')} testID="tool-not-in-version-back">

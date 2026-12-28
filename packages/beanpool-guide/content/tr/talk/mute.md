@@ -3,19 +3,19 @@ slug: mute
 title: Sohbeti susturma
 summary: Bir kişinin, grubun veya girişimin sohbetini 8 saat, bir hafta veya tamamen sessize alın.
 related: notifications, blocking, groups, mentions, messages
-source-hash: 8eda79d5819242e8
+source-hash: 29830ffaaa5f75a0
 ---
 
 ## Bir sohbeti sessize alma
 
 Bir kişiyle veya bir grupla yapılan herhangi bir sohbette, bir etkinliğin sohbetinde ve sorumlularından biriyseniz bir girişimin sohbetinde:
 
-- Sağ üstteki **⋮** simgesine (tek bir kişiyle yapılan sohbette **⋯**), ardından **Bildirimleri sessize al** seçeneğine dokunun.
+- Sağ üstteki **⋮** simgesine (telefonda tek bir kişiyle yapılan sohbette **⋯**), ardından **Bildirimleri sessize al** seçeneğine dokunun.
 - **8 saatliğine**, **1 haftalığına** veya **Her zaman** seçeneğini belirleyin.
 
 Geri almak için aynı düğmeye, ardından **Sesi aç** seçeneğine dokunun.
 
-Bire bir bir sohbeti veya bir etkinliğin sohbetini sessize almak şimdilik yalnızca telefonda var; grup sohbetleri iki uygulamada da sessize alınabilir.
+Bir girişimin sohbeti şimdilik yalnızca telefonda sessize alınabilir. Web uygulamasında bir etkinliğin sohbeti, birisi içine bir şey yazdıktan sonra sessize alınabilir.
 
 ## Sessize almanın yaptıkları
 

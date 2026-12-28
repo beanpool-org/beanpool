@@ -3,7 +3,7 @@ slug: check-your-12-words
 title: Vos 12 mots et clés (gestion)
 summary: Pour les propriétaires d'une communauté. Vérifier vos 12 mots, reprendre la main ou restaurer le serveur avec votre téléphone, et vérification automatique par le téléphone.
 related: your-12-words, recovery
-source-hash: d556b0909b34ce9c
+source-hash: 6fecdebf626ee196
 ---
 
 ## À qui cela s'adresse
@@ -31,9 +31,9 @@ Elle affiche une carte en haut du Marché (dans l'application web, en haut de ch
 
 S'ils sont corrects, l'application indique **Ce sont les bons mots.** Sinon : **Ce ne sont pas les mots associés à ce compte.** Elle ne précise pas quel mot est erroné, vérifiez donc votre papier et saisissez-les à nouveau.
 
-Sur un téléphone ne disposant pas d'une copie de vos 12 mots (un appareil restauré avec un compte de connexion), des mots corrects proposent également **Les enregistrer sur ce téléphone**. Touchez cette option et **Afficher la phrase de récupération** vous les présentera désormais. Il s'agit de la même vérification et du même enregistrement que dans **Ajouter vos 12 mots à ce téléphone** (voir « Vos 12 mots »).
+Sur un téléphone ne disposant pas d'une copie de vos 12 mots (un appareil restauré avec un compte de connexion), des mots corrects proposent également **Les enregistrer sur ce téléphone**. Touchez cette option et **Votre accès de secours** vous les présentera désormais. Il s'agit de la même vérification et du même enregistrement que dans **Ajouter vos 12 mots à ce téléphone** (voir « Vos 12 mots »).
 
-Vous ne les retrouvez pas ? Si ce téléphone les conserve encore, ouvrez **Paramètres**, puis **Afficher la phrase de récupération** pour les voir. Recopiez-les à nouveau, puis faites la vérification. Sur un téléphone qui n'en possède pas de copie, l'application vous l'indique : lorsque vous les retrouverez, vérifiez-les ici, puis enregistrez-les.
+Vous ne les retrouvez pas ? Si ce téléphone ou ce navigateur les conserve encore, ouvrez **Paramètres**, puis **Votre accès de secours** pour les voir. Recopiez-les à nouveau, puis faites la vérification. Sur un téléphone qui n'en possède pas de copie, l'application vous l'indique : lorsque vous les retrouverez, vérifiez-les ici, puis enregistrez-les. Un navigateur qui n'en possède pas de copie vous l'indique aussi : lorsque vous les retrouverez, vérifiez-les ici.
 
 ## Ce qui est transmis, et ce qui ne l'est pas
 

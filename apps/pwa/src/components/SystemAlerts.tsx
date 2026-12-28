@@ -24,6 +24,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { inviteAskNoticeHere, own, requestsClearedNotice, t } from '@beanpool/core';
 import { onSystemAnnouncement, onSocketOpen } from '../lib/sync';
 import { getUnseenNotices, markNoticesSeen, type KeptNotice } from '../lib/api';
+import { tabStops } from './dialog-focus';
 
 export interface ShownAlert {
     key: string;
@@ -216,7 +217,7 @@ export function SystemAlerts({ memberPubkey, isGuest, onShown, held = false, rer
             if (typesACharacter(e)) typedAt.current = performance.now();
             const dialog = dialogRef.current;
             if (e.key !== 'Tab' || !dialog) return;
-            const stops = Array.from(dialog.querySelectorAll<HTMLElement>('button:not(:disabled)'));
+            const stops = tabStops(dialog);
             const at = stops.indexOf(document.activeElement as HTMLElement);
             const last = stops.length - 1;
             // From one of its buttons to the next: the browser's own Tab. Anywhere else, round to the other end.

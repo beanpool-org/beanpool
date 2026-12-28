@@ -3,19 +3,19 @@ slug: mute
 title: Tắt thông báo chat
 summary: Tắt tiếng một cuộc trò chuyện — cá nhân, nhóm hoặc dự án — trong 8 giờ, một tuần hoặc vĩnh viễn.
 related: notifications, blocking, groups, mentions, messages
-source-hash: 8eda79d5819242e8
+source-hash: 29830ffaaa5f75a0
 ---
 
 ## Tắt thông báo một cuộc trò chuyện
 
 Trong bất kỳ cuộc trò chuyện nào với một người hoặc một nhóm, trong cuộc trò chuyện của một sự kiện, và trong cuộc trò chuyện của một doanh nghiệp nếu bạn là một trong những người quản lý của doanh nghiệp đó:
 
-- Nhấn vào **⋮** ở trên cùng bên phải (**⋯** trong cuộc trò chuyện với một người), sau đó chọn **Tắt thông báo**.
+- Nhấn vào **⋮** ở trên cùng bên phải (trên điện thoại, **⋯** trong cuộc trò chuyện với một người), sau đó chọn **Tắt thông báo**.
 - Chọn **Trong 8 giờ**, **Trong 1 tuần** hoặc **Luôn luôn**.
 
 Để hoàn tác, hãy nhấn vào nút tương tự, sau đó chọn **Bật thông báo**.
 
-Hiện tại, chỉ có thể tắt thông báo cuộc trò chuyện riêng với một người hoặc cuộc trò chuyện của sự kiện trên điện thoại; cuộc trò chuyện nhóm có thể tắt thông báo trên cả hai ứng dụng.
+Hiện tại, cuộc trò chuyện của một doanh nghiệp chỉ có thể tắt thông báo trên điện thoại. Trong ứng dụng web, cuộc trò chuyện của một sự kiện có thể tắt thông báo khi đã có ai đó nhắn tin trong đó.
 
 ## Tác dụng của việc tắt thông báo
 

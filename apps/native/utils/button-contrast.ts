@@ -247,9 +247,11 @@ function findCreate(n: ts.Node, hops = 0, want?: string): ts.ObjectLiteralExpres
  * The forum's (components/forum/forum-style.ts, slice F3) is one table every forum screen reads through `useForumStyles()`, the
  * spec beside it, as the names list's. Home's Market tiles (components/home/market-tile-styles.ts, slice S8) are one static
  * StyleSheet.create table in a file of its own (so the 320dp layout check reads it without the screen), imported by name.
+ * Home's interest chips (components/home/interest-chip-styles.ts) are the same, built from the colours they are handed.
  */
 const FOLLOWED_MODULES = new Set([
     'components/market-card-shell', 'utils/names-list-style', 'components/forum/forum-style', 'utils/dm-key-change', 'components/home/market-tile-styles',
+    'components/home/interest-chip-styles',
 ]);
 
 /** The object literal a style-spec function returns: `(c) => ({ ... })`, or the first top-level `return { ... }` of its body. */

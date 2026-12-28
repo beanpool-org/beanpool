@@ -3,7 +3,7 @@ slug: reporting
 title: Báo cáo vấn đề
 summary: Báo cho điều hành viên cộng đồng về một bài đăng, sự kiện, bài đăng Nhịp đập, dự án, doanh nghiệp, tin nhắn trong chat hoặc bài trong diễn đàn.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 6a5efc2c890b213f
+source-hash: 8d8fb21383a67278
 ---
 
 ## Những gì bạn có thể báo cáo
@@ -31,7 +31,7 @@ Cuộc trò chuyện với một người cũng được mã hóa đầu cuối,
 
 Tin nhắn thoại được báo cáo giống như mọi tin nhắn khác. Các kiểm duyệt viên cộng đồng của bạn chưa thể phát tin nhắn thoại bị báo cáo trong Cài đặt: họ thấy rằng nó đã bị báo cáo, ai đã gửi và lý do của bạn. Xem "Tin nhắn thoại".
 
-Trong ứng dụng web, cuộc trò chuyện với một người có nút báo cáo ở trên cùng: biểu tượng lá cờ, kèm chữ **Báo cáo** trên màn hình rộng. Hồ sơ của một thành viên có **Báo cáo** dưới **⋯**, giống như trên điện thoại. Cả hai đều sử dụng các lý do tương tự.
+Trong ứng dụng web, cuộc trò chuyện với một người có **Báo cáo** trong menu **⋮** ở trên cùng bên phải. Hồ sơ của một thành viên có **Báo cáo** dưới **⋯**, giống như trên điện thoại. Cả hai đều sử dụng các lý do tương tự.
 
 ## Điều gì xảy ra tiếp theo
 

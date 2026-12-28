@@ -4,7 +4,7 @@ title: Mga Grupo
 summary: Iyong mga grupo at kanilang mga chat, pakikipag-usap sa mga ito, pagsisimula ng grupo, pag-imbita ng tao, pagsali sa pamamagitan ng imbitasyon, at sariling botohan ng grupo.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Iyong mga grupo at kanilang mga chat. Magsimula ng grupo, mag-imbita ng mga tao, o magbukas ng isa upang mag-usap at sama-samang bumoto.
-source-hash: 7ca23cbb2b8388ba
+source-hash: 4e7f3ce580dbc60c
 ---
 
 ## Ano ang isang grupo
@@ -49,7 +49,7 @@ Maaari kang mag-imbita ng mga tao sa telepono at sa web app. Sa telepono, nagtat
 - I-tap ang **Mag-imbita ng mga tao**, lagyan ng tsek ang mga taong gusto mo, at i-tap ang button sa ibaba (halimbawa **Mag-imbita ng 2 tao**). May lumalabas na maikling simula ng susi sa ilalim ng pangalan ng bawat tao para makilala mo ang mga taong magkapareho ang pangalan.
 - O i-tap ang **Huwag muna** upang laktawan ito.
 
-Mamaya, maaaring mag-imbita ang isang tagapag-ugnay ng mga tao mula sa menu na **⋮** ng chat, **Mag-imbita ng mga tao**. Sa web app, binubuksan ng isang tagapag-ugnay ang grupo at tina-tap ang **Mag-imbita ng mga tao**, nilalagyan ng tsek ang mga tao, at tina-tap ang button sa ibaba sa parehong paraan. Inaabisuhan ang bawat taong inimbitahan mo: isang alerto sa kanilang telepono, "Inimbitahan kang sumali sa isang grupo.", at isang linya sa **Kailangan ka** sa kanilang Home (sa telepono at sa web app, may icon din sa itaas). Walang ibang nakakatanggap ng alerto, kahit ang ibang miyembro ng grupo. Nakikita rin nila ang grupo sa **Komun**, sa ilalim ng **Mga Grupo**, na minarkahang **INIMBITAHAN** (sa telepono, sa isang komunidad na walang tab na **Komun**, sa ilalim ng **Maghanap ng mga grupo** sa **Usapan**). Kapag sumali sila, sinasabi ito ng chat.
+Mamaya, maaaring mag-imbita ang isang tagapag-ugnay ng mga tao mula sa menu na **⋮** ng chat, **Mag-imbita ng mga tao**. Naroon din ito sa web app, at sa sariling pahina ng grupo: nilalagyan ng tsek ng tagapag-ugnay ang mga tao at tina-tap ang button sa ibaba sa parehong paraan. Inaabisuhan ang bawat taong inimbitahan mo: isang alerto sa kanilang telepono, "Inimbitahan kang sumali sa isang grupo.", at isang linya sa **Kailangan ka** sa kanilang Home (sa telepono at sa web app, may icon din sa itaas). Walang ibang nakakatanggap ng alerto, kahit ang ibang miyembro ng grupo. Nakikita rin nila ang grupo sa **Komun**, sa ilalim ng **Mga Grupo**, na minarkahang **INIMBITAHAN** (sa telepono, sa isang komunidad na walang tab na **Komun**, sa ilalim ng **Maghanap ng mga grupo** sa **Usapan**). Kapag sumali sila, sinasabi ito ng chat.
 
 Kung babawiin mo ang isang imbitasyon at iimbitahan muli ang parehong tao, wala silang matatanggap na pangalawang alerto sa loob ng isang oras. Natatanggap pa rin ng taong nag-block sa iyo ang imbitasyon, nang walang alerto.
 
@@ -69,7 +69,7 @@ Naka-encrypt nang end-to-end ang chat ng isang grupo: ang mga miyembro lamang ng
 - Ang isang mensaheng hindi pumasa bilang isinulat ng isang miyembro ay ipinapakita bilang **Hindi Na-verify**, bilang walang nagmamay-ari, na may **Hindi ma-verify ang mensaheng ito.** Ang isang mensaheng ang susi ay hindi pa nakakarating sa iyong telepono ay mababasang **Naghihintay ng key para sa mensaheng ito.**
 - Kung mas luma ang server ng iyong komunidad at hindi pa makapag-lock ng mga group chat, sinasabi ng chat na mababasa ito ng server, at mai-lock ito kapag na-update na ang server. Kapag na-update ito, ang mga naunang mensahe ng grupo, na mababasa ng server, ay aalisin, at sinasabi ito ng isang linya sa chat. Bawat naunang mensahe ay mababasang **May naunang mensahe na inalis noong na-lock ang chat na ito**, at ang ilan na magkakasunod ay ipinapakita bilang isang linya, tulad ng **11 naunang mensahe ang inalis noong na-lock ang chat na ito**.
 
-Sa web app ang iyong mga group chat ay nasa **Usapan**, na minarkahang 👥. Maaari kang magbasa at sumulat doon, na naka-encrypt nang end-to-end tulad sa telepono: tumugon, mag-react, mag-edit sa loob ng 15 minuto, magbura, mag-alis, i-mute ang mga abiso, maghanap sa chat at i-report ang mensahe ng iba (**Iulat**, sa ilalim nito). I-tap ang pangalan ng grupo sa itaas ng chat nito upang buksan ang grupo; maaaring mag-imbita ang isang tagapag-ugnay ng mga tao mula roon. Ang chat ng isang negosyo ay hindi naka-encrypt: tingnan ang "Mga Mensahe".
+Sa web app ang iyong mga group chat ay nasa **Usapan**, na minarkahang 👥. Maaari kang magbasa at sumulat doon, na naka-encrypt nang end-to-end tulad sa telepono: tumugon, mag-react, mag-edit sa loob ng 15 minuto, magbura, mag-alis, i-mute ang mga abiso, maghanap sa chat at i-report ang mensahe ng iba (**Iulat**, sa ilalim nito). I-tap ang pangalan ng grupo sa itaas ng chat nito upang buksan ang grupo. May **Impormasyon ng grupo**, **Mag-imbita ng mga tao** (mga tagapag-ugnay), **I-mute ang mga abiso** at **Maghanap sa chat na ito** sa menu na **⋮** ng chat. Ang chat ng isang negosyo ay hindi naka-encrypt: tingnan ang "Mga Mensahe".
 
 ## Pakikipag-usap sa chat ng grupo
 
@@ -144,7 +144,7 @@ Sa web app, i-tap ang linya sa **Kailangan ka** sa Home, o ang grupong minarkaha
 
 ## Pag-post sa isang grupo
 
-Sa web, buksan ang grupo sa **Komun**, sa ilalim ng **Mga Grupo**, at i-tap ang **Mag-post sa** at ang pangalan nito. Hindi pa makakapag-post ang app sa telepono sa isang grupong kinabibilangan mo na. Ang mga miyembro lamang ng grupo ang makakakita sa post. Lumalabas ito sa Merkado na may lock at ang pangalan ng grupo.
+Buksan ang grupo sa **Komun**, sa ilalim ng **Mga Grupo**, at i-tap ang **Mag-post sa** at ang pangalan nito. O magsimula ng anumang post at piliin ang grupo sa ilalim ng **Sino ang makakakita**. Ang mga miyembro lamang ng grupo ang makakakita sa post. Lumalabas ito sa Merkado na may lock at ang pangalan ng grupo.
 
 ## Mga tagapag-ugnay at ang punong tagapag-ugnay
 

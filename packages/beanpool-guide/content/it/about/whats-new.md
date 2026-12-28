@@ -3,8 +3,16 @@ slug: whats-new
 title: Novità
 summary: Cosa è cambiato nell'app, spiegato in parole semplici.
 related: home, the-bean, how-it-works, rules, faq, communities
-source-hash: 2ea738c8433a1855
+source-hash: cdce286188a4e890
 ---
+
+## Come rientrare
+
+Sul telefono lo ricevi con un'app aggiornata. L'app web ha la stessa schermata.
+
+- **Un solo posto nelle Impostazioni.** **Come rientrare** raccoglie in un'unica schermata le tue 12 parole, il tuo accesso e ogni copia del tuo account, al posto di **Protezione dell'account** e **Visualizza frase di recupero**. La riga sotto il suo nome dice cosa è conservato adesso. Vedi "Le tue 12 parole".
+- **Un solo tocco per vedere le tue parole.** **Mostra le mie 12 parole** chiede solo lo sblocco del telefono, e nient'altro. Non c'è nessuna parola da digitare prima. Nell'app web compaiono al tocco, e prima non si trovano mai nella pagina.
+- **Il mio codice chiave** ha una riga tutta sua in **Impostazioni**. Vedi "Quando cambia una chiave o un nome".
 
 ## Credito che ti hanno dato
 
@@ -67,10 +75,10 @@ Sul telefono li ricevi con un'app aggiornata; in un browser web, quando il serve
 
 La cassaforte delle chiavi di BeanPool non è ancora attiva. Finché non lo sarà, un accesso che colleghi nell'app per telefono conserva la sua copia sul server della tua comunità, e l'app lo dice. Ciò che questa sezione dice sulla cassaforte delle chiavi arriverà quando sarà attiva, e "Recuperare il tuo account" lo dirà.
 
-- **Spiegato nel momento in cui lo fai.** Quando colleghi Google, Apple o Facebook nell'app per telefono, o li usi per unirti, **Backup di sicurezza** e **Protezione dell'account** ora dicono, sotto **Un accesso che colleghi**, dove viene conservata per esso una copia protetta della tua chiave e delle tue 12 parole, e chi può aprire quella copia, con la risposta completa sotto **Chi può aprirla**. Vedi "Recuperare il tuo account".
-- **Prima le tue 12 parole.** **Protezione dell'account** elenca per prime **Le tue 12 parole**, poi **Un accesso che colleghi**.
+- **Spiegato nel momento in cui lo fai.** Quando colleghi Google, Apple o Facebook nell'app per telefono, o li usi per unirti, **Backup di sicurezza** e **Come rientrare** ora dicono, sotto **Un accesso che colleghi**, dove viene conservata per esso una copia protetta della tua chiave e delle tue 12 parole, e chi può aprire quella copia, con la risposta completa sotto **Chi può aprirla**. Vedi "Recuperare il tuo account".
+- **Prima le tue 12 parole.** **Come rientrare** elenca per prime **Le tue 12 parole**, poi **Un accesso che colleghi**.
 - **In un browser web.** **Backup di sicurezza** e le Impostazioni dicono se il server della comunità conserva una copia del tuo account: nella comunità globale lo fa, per un accesso usato per unirti. L'app web non usa mai la cassaforte delle chiavi di BeanPool.
-- **Da dove si può recuperare il tuo account.** In **Protezione dell'account**, una nuova schermata elenca ogni copia del tuo account che il tuo telefono riesce a trovare, sui server delle tue comunità e, quando sarà attiva, nella cassaforte delle chiavi (con il giorno in cui ciascuna è stata creata), con **Rimuovi** accanto a ciascuna e **Rimuovi tutto**. Prima che se ne vada l'ultima, chiede **Mostrare prima le mie 12 parole?**. Le Impostazioni dell'app web elencano la copia che conserva il server di quella comunità. Vedi "Recuperare il tuo account".
+- **Dove si può ripristinare il tuo account.** In **Come rientrare**, una nuova schermata elenca ogni copia del tuo account che il tuo telefono riesce a trovare, sui server delle tue comunità e, quando sarà attiva, nella cassaforte delle chiavi (con il giorno in cui ciascuna è stata creata), con **Rimuovi** accanto a ciascuna e **Rimuovi tutto**. Prima che se ne vada l'ultima, chiede **Mostrare prima le mie 12 parole?**. Le Impostazioni dell'app web elencano la copia che conserva il server di quella comunità. Vedi "Recuperare il tuo account".
 - **La tua comunità sceglie dove vanno le copie.** I suoi proprietari possono conservare le copie dei membri nella cassaforte delle chiavi di BeanPool, sul server della comunità stessa, o da nessuna parte. La cassaforte delle chiavi non è ancora attiva: finché non lo sarà, le copie destinate a essa restano sul server della comunità. L'app segue la scelta quando colleghi un accesso, e una scheda nella **Home** ti avvisa quando cambia. Una copia che hai già resta tua. Vedi "Recuperare il tuo account".
 
 ## La comunità globale, vicino a te

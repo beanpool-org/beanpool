@@ -3,26 +3,26 @@ slug: leaving-or-deleting
 title: Kuondoka au kufuta akaunti yako
 summary: Ondoka kwenye simu hii, au ufute akaunti yako kabisa, na kitakachotokea kwa maharagwe yako.
 related: recovery, communities, holiday-mode, your-12-words
-source-hash: 0b1f70ae4317fe59
+source-hash: ee61cee7492a8559
 ---
 
 ## Chaguo mbili
 
-Fungua **Mipangilio**. Chini kabisa, chini ya **Leaving**, unaweza:
+Fungua **Mipangilio**. Chini kabisa, chini ya **Kuondoka**, unaweza:
 
-- **Sign out of this phone** (kwenye programu ya wavuti, **Sign out of this browser**): akaunti yako inaondoka kwenye simu hii na inabaki kwenye jumuiya yako. Unaweza kurudi ukitumia maneno yako 12, au kwa akaunti ya kuingia iliyounganishwa.
+- **Ondoka kwenye simu hii** (kwenye programu ya wavuti, **Ondoka kwenye kivinjari hiki**): akaunti yako inaondoka kwenye simu hii na inabaki kwenye jumuiya yako. Unaweza kurudi ukitumia maneno yako 12, au kwa akaunti ya kuingia iliyounganishwa.
 - **Delete my account:** futa kabisa akaunti yako kwenye jumuiya hii. Simu inahifadhi ufunguo wako kwa ajili ya jumuiya zako zingine.
 
 Unaenda mbali kwa muda? Hali ya Likizo inaweza kuwa kile unachotaka. Tazama "Hali ya Likizo".
 
 ## Kuondoka
 
-Gusa **Sign out of this phone**. Programu kwanza hukagua kwamba una njia ya kurudi kwenye akaunti yako: maneno yako 12 yaliyohifadhiwa, au akaunti ya kuingia iliyounganishwa. Haikuzuii kamwe kuondoka.
+Gusa **Ondoka kwenye simu hii**. Programu kwanza hukagua kwamba una njia ya kurudi kwenye akaunti yako: maneno yako 12 yaliyohifadhiwa, au akaunti ya kuingia iliyounganishwa. Haikuzuii kamwe kuondoka.
 
-- **Una njia ya kurudi.** Programu inasema utarudi vipi. Gusa **Sign out**.
-- **Hujasema umehifadhi maneno yako 12, na hakuna akaunti ya kuingia iliyounganishwa.** Programu inasema **Keep your 12 words first**. Gusa **Onyesha maneno yangu 12** uyaandike, au gusa **Bado ninayo maneno yangu 12** ikiwa unayo.
-- **Simu hii haina nakala ya maneno yako 12, na hakuna akaunti ya kuingia iliyounganishwa.** Programu inasema **Keep a way back in first**. Gusa **Unganisha kuingia**, pale jumuiya yako inapokubali, au gusa **Bado ninayo maneno yangu 12** ikiwa unayo kwenye karatasi.
-- **Ili kuondoka bila njia ya kurudi,** gusa **Sign out without them** (au **Ondoka hata hivyo**), kisha **Ondoka hata hivyo**. Hutaweza kurudi ndani peke yako. Itakubidi uwaombe wasimamizi wa jumuiya yako, na huenda wasiweze kusaidia.
+- **Una njia ya kurudi.** Programu inasema utarudi vipi. Gusa **Ondoka**.
+- **Hujasema umehifadhi maneno yako 12, na hakuna akaunti ya kuingia iliyounganishwa.** Programu inasema **Hifadhi maneno yako 12 kwanza**. Gusa **Onyesha maneno yangu 12** uyaandike, au gusa **Bado ninayo maneno yangu 12** ikiwa unayo.
+- **Simu hii haina nakala ya maneno yako 12, na hakuna akaunti ya kuingia iliyounganishwa.** Programu inasema **Weka njia ya kurudi kwanza**. Gusa **Unganisha kuingia**, pale jumuiya yako inapokubali, au gusa **Bado ninayo maneno yangu 12** ikiwa unayo kwenye karatasi.
+- **Ili kuondoka bila njia ya kurudi,** gusa **Ondoka bila hayo** (au **Ondoka hata hivyo**), kisha **Ondoka hata hivyo**. Hutaweza kurudi ndani peke yako. Itakubidi uwaombe wasimamizi wa jumuiya yako, na huenda wasiweze kusaidia.
 
 Ikiwa programu haiwezi kufikia jumuiya yako, haiwezi kukagua, na inasema hivyo. Kisha inakuomba uweke kwanza njia ya kurudi, hata kama unayo.
 
@@ -32,14 +32,14 @@ Akaunti yako na kila jumuiya uliyohifadhi zinaondolewa kwenye simu hii. Vilevile
 
 ## Kufuta akaunti yako
 
-- Gusa **Delete my account**. Skrini moja inasema kile kinachoondoka, na kile kinachobaki kwenye simu hii.
+- Gusa **Futa akaunti yangu**. Skrini moja inasema kile kinachoondoka, na kile kinachobaki kwenye simu hii.
 - Programu kwanza hukagua jumuiya zingine kwenye simu hii. Isubiri.
 - Andika jina lako, kama skrini inavyolionyesha, au andika **DELETE**.
-- Gusa **Delete my account**, kisha pita ukaguzi wa kufunga skrini wa simu yako. Hakuna kingine kinachoulizwa baada ya hapo.
+- Gusa **Futa akaunti yangu**, kisha pita ukaguzi wa kufunga skrini wa simu yako. Hakuna kingine kinachoulizwa baada ya hapo.
 
-Programu ya wavuti ina skrini hiyohiyo. Haina skrini iliyofungwa ya kuuliza, kwa hivyo inafuta unapogusa **Delete my account**.
+Programu ya wavuti ina skrini hiyohiyo. Haina skrini iliyofungwa ya kuuliza, kwa hivyo inafuta unapogusa **Futa akaunti yangu**.
 
-Skrini hiyo pia ina njia mbili za upole zaidi za kuondoka: **Sign out instead**, na **Hali ya Likizo**.
+Skrini hiyo pia ina njia mbili za upole zaidi za kuondoka: **Ondoka badala yake**, na **Hali ya Likizo**.
 
 Hili haliwezi kutenduliwa, hata ukiwa na maneno yako 12.
 
@@ -82,12 +82,12 @@ Seva ya jumuiya yako hufuta yote yaliyo hapo juu mara moja, isipokuwa ujumbe amb
 - Jumuiya ambayo programu haiwezi kuifikia inahesabiwa kama jumuiya ambayo bado umo ndani yake, kwa hivyo muunganisho mbaya hauondoi kamwe ufunguo wako.
 - **Ikiwa hii ndiyo jumuiya ya mwisho kwenye simu hii ambapo wewe ni mwanachama,** ufunguo wako na maneno 12 huondoka kwenye simu pia, kama unapoondoka. Andika maneno yako 12 chini kwanza: yanakurudisha kwenye jumuiya yoyote ambayo simu hii haiorodheshi.
 - **Ikiwa ghala la funguo la BeanPool linaweka nakala ya ufunguo wako,** kutoka kwa akaunti ya kuingia uliyounganisha, programu huiondoa kwanza, wakati ufunguo wako bado uko kwenye simu. Ufunguo wako pekee ndio unaoweza kuiondoa, kwa hivyo baada ya hapo hakuna mtu anayeweza. Ghala huifuta mara moja, na kutoka kwenye nakala zake rudufu ndani ya siku 30.
-- Ikiwa ghala halithibitishi hilo, programu husema hivyo, na ufunguo wako unabaki kwenye simu kwa sasa. Gusa **Jaribu Tena**, au **Futa Hata Hivyo**: ufunguo wako unaondoka kwenye simu na nakala ya ghala inabaki, ikiwa imefungwa kwa akaunti yako ya kuingia. Ili kuiondoa baadaye, unahitaji ufunguo wako tena, ukiwa na maneno yako 12 au akaunti hiyo ya kuingia, na jumuiya inayokutambua: katika **Ulinzi wa Akaunti**, fungua **Mahali akaunti yako inapoweza kurejeshwa** na uguse **Ondoa** kando yake.
-- Ili kuondoa BeanPool kabisa kwenye simu, tumia **Sign out of this phone**.
+- Ikiwa ghala halithibitishi hilo, programu husema hivyo, na ufunguo wako unabaki kwenye simu kwa sasa. Gusa **Jaribu Tena**, au **Futa Hata Hivyo**: ufunguo wako unaondoka kwenye simu na nakala ya ghala inabaki, ikiwa imefungwa kwa akaunti yako ya kuingia. Ili kuiondoa baadaye, unahitaji ufunguo wako tena, ukiwa na maneno yako 12 au akaunti hiyo ya kuingia, na jumuiya inayokutambua: katika **Mipangilio**, **Njia yako ya kurudi**, fungua **Mahali akaunti yako inapoweza kurejeshwa** na uguse **Ondoa** kando yake.
+- Ili kuondoa BeanPool kabisa kwenye simu, tumia **Ondoka kwenye simu hii**.
 - Ikiwa jumuiya itakataa ufutaji, au haitajibu ndani ya sekunde 20, hakuna chochote kwenye simu kinachobadilika. Programu husema hivyo, na unaweza kujaribu tena.
-- Ikiwa hakuna jibu wazi lililokuja, programu haiwezi kujua ikiwa akaunti yako huko ilifutwa, na inasema **No clear answer**. Jaribu tena: ikiwa ilifutwa, hiyo inakamilisha kwenye simu.
+- Ikiwa hakuna jibu wazi lililokuja, programu haiwezi kujua ikiwa akaunti yako huko ilifutwa, na inasema **Hakuna jibu la wazi**. Jaribu tena: ikiwa ilifutwa, hiyo inakamilisha kwenye simu.
 
-Programu ya wavuti huweka ufunguo wako kwenye kivinjari kwa kila anwani ya wavuti ya jumuiya, na kufuta huuondoa kwa anwani hiyo pekee. Programu ya simu na anwani za wavuti za jumuiya zingine huweka nakala zao zenyewe. Ikiwa ulielekeza programu ya wavuti kwenye jumuiya nyingine chini ya **Kina / Mfumo Mdogo**, na jumuiya ambayo anwani hiyo ya wavuti ni yake bado inakutambua, ufunguo unabaki na programu ya wavuti inarudi kwenye jumuiya hiyo. Ikiwa programu ya simu iliweka nakala ya ufunguo wako kwenye ghala la funguo la BeanPool, kufuta katika programu ya wavuti hakuiondoi: iondoe katika programu ya simu kwanza: katika **Ulinzi wa Akaunti**, fungua **Mahali akaunti yako inapoweza kurejeshwa** na uguse **Ondoa** kando yake.
+Programu ya wavuti huweka ufunguo wako kwenye kivinjari kwa kila anwani ya wavuti ya jumuiya, na kufuta huuondoa kwa anwani hiyo pekee. Programu ya simu na anwani za wavuti za jumuiya zingine huweka nakala zao zenyewe. Ikiwa ulielekeza programu ya wavuti kwenye jumuiya nyingine chini ya **Kina / Mfumo Mdogo**, na jumuiya ambayo anwani hiyo ya wavuti ni yake bado inakutambua, ufunguo unabaki na programu ya wavuti inarudi kwenye jumuiya hiyo. Ikiwa programu ya simu iliweka nakala ya ufunguo wako kwenye ghala la funguo la BeanPool, kufuta katika programu ya wavuti hakuiondoi: iondoe katika programu ya simu kwanza: katika **Mipangilio**, **Njia yako ya kurudi**, fungua **Mahali akaunti yako inapoweza kurejeshwa** na uguse **Ondoa** kando yake.
 
 ### Ikiwa jumuiya haikutambui
 
@@ -96,7 +96,7 @@ Wakati jumuiya ambayo simu imewekwa haitambui wewe kama mwanachama, programu huu
 - **Bado wewe si mwanachama hapa**, kwenye jumuiya ya kimataifa, ambayo mtu yeyote anaweza kujiunga nayo. Akaunti yako iko sawa: gusa **Jiunge na akaunti hii** ili kujiunga nayo ukitumia ufunguo na maneno 12 uliyonayo tayari, au badilisha hadi mojawapo ya jumuiya zako. Ili kujaribu jumuiya tofauti, gusa **Si jumuiya hii? Weka anwani nyingine**.
 - **Jumuiya hii haikutambui**, kwenye jumuiya inayowaunga watu kwa mwaliko. Kwa kawaida anwani huwa si sahihi, au bado hujajiunga nayo. Badilisha hadi mojawapo ya jumuiya zako, weka anwani nyingine na uguse **Unganisha tena**, au uguse **Bandika mwaliko** na **Jiunge na mwaliko huu** ikiwa unao. Jumuiya ya kimataifa hutolewa pia, kukiwa na mstari unaosema kama unaweza kujiunga nayo sasa.
 - Kwenye jumuiya iliyo katika onyesho la faragha, sentensi yake yenyewe, **Jumuiya hii iko katika onyesho la faragha. Muombe mmiliki wake mwaliko.**, kukiwa na nafasi ya mwaliko kutoka kwa mmiliki au msimamizi wake.
-- **Akaunti yako katika** (jina la jumuiya) **ilifungwa**, ulipoifuta huko au jumuiya ilipoiondoa. Jumuiya zako zingine haziathiriwi: badilisha hadi mojawapo ya hizo au, pale programu inapotoa nafasi, jiunge na jumuiya ya kimataifa. Ikiwa jumuiya ilikuondoa, bado huweka wasifu wako: gusa **Futa akaunti yangu kwenye** (jina lake) ili kuufuta. Hiyo hufungua **Mipangilio** kwenye **Delete my account**, hatua zilizo hapo juu. Mipangilio ndio mahali pekee ambapo programu bado inafungua kwa ajili ya jumuiya hii; skrini nyingine yoyote inakurudisha kwenye ukurasa huu.
+- **Akaunti yako katika** (jina la jumuiya) **ilifungwa**, ulipoifuta huko au jumuiya ilipoiondoa. Jumuiya zako zingine haziathiriwi: badilisha hadi mojawapo ya hizo au, pale programu inapotoa nafasi, jiunge na jumuiya ya kimataifa. Ikiwa jumuiya ilikuondoa, bado huweka wasifu wako: gusa **Futa akaunti yangu kwenye** (jina lake) ili kuufuta. Hiyo hufungua **Mipangilio** kwenye **Futa akaunti yangu**, hatua zilizo hapo juu. Mipangilio ndio mahali pekee ambapo programu bado inafungua kwa ajili ya jumuiya hii; skrini nyingine yoyote inakurudisha kwenye ukurasa huu.
 
 **Unganisha tena**, na kuchagua mojawapo ya jumuiya zako, huuliza jumuiya hiyo kwanza. Simu huhamia tu ikiwa inakutambua kama mwanachama (au ulichagua kuitembelea kama mgeni). Ikiwa sivyo, hakuna kinachobadilika: simu inabaki kwenye jumuiya iliyokuwepo, orodha yako ya jumuiya inabaki kama ilivyokuwa, na programu inaonyesha ukurasa wa jumuiya hiyo, ikisema simu yako bado iko pale ilipokuwa na hakuna kilichobadilishwa.
 
@@ -104,7 +104,7 @@ Ikiwa jumuiya nyingine kwenye simu hii bado inakutambua, au haiwezi kufikiwa, pr
 
 ### Ikiwa jumuiya yako ilikuondoa
 
-Jumuiya inapomwondoa mwanachama, huhifadhi wasifu wake, ili kura iweze kumrudisha. Bado unaweza kufuta akaunti yako. Kwenye programu ya simu, ukurasa unaosema akaunti yako huko ilifungwa una chaguo la **Futa akaunti yangu kwenye** (jina la jumuiya), ambalo hufungua **Delete my account** katika **Mipangilio**: hatua zilizo hapo juu. Kisha:
+Jumuiya inapomwondoa mwanachama, huhifadhi wasifu wake, ili kura iweze kumrudisha. Bado unaweza kufuta akaunti yako. Kwenye programu ya simu, ukurasa unaosema akaunti yako huko ilifungwa una chaguo la **Futa akaunti yangu kwenye** (jina la jumuiya), ambalo hufungua **Futa akaunti yangu** katika **Mipangilio**: hatua zilizo hapo juu. Kisha:
 
 - Jina lako, picha, wasifu mfupi, maelezo ya mawasiliano, marafiki na nakala za kurejesha za kuingia hufutwa, na vivyo hivyo maneno, picha na maeneo ya machapisho yako, isipokuwa kura zako za maoni.
 - Kila ujumbe ulioandika unasomeka **Ujumbe huu ulifutwa**, na picha ulizotuma zinafutwa.

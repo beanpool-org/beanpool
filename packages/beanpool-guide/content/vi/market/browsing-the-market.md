@@ -4,7 +4,7 @@ title: Xem qua chợ
 summary: Tìm Lời đề nghị và Nhu cầu bằng tìm kiếm, bộ lọc và khoảng cách.
 related: home, posting, a-deal-step-by-step, near-you, trust-badges, beans-and-the-global-community
 help: Lời đề nghị và Nhu cầu từ mọi người gần bạn. Tìm kiếm, lọc theo danh mục hoặc khoảng cách, hoặc nhấn ĐĂNG TIN để đăng tin của bạn.
-source-hash: 63686394e17ff34a
+source-hash: ae3926cb55c17b74
 ---
 
 ## Tab Chợ
@@ -85,7 +85,7 @@ Nút bên cạnh **Giao dịch của bạn** thay đổi cách hiển thị danh
 - **KÈM TIỀN MẶT** nếu cũng có một ít tiền mặt được trao tay, để trả tiền xăng hoặc nguyên vật liệu: trên một Lời đề nghị, người đăng cũng cần khoản đó; trên một Nhu cầu, người đăng sẽ trả khoản đó;
 - **🤝 ĐANG ỦY THÁC** nếu bạn có một giao dịch trên bài đó với Đậu đang được giữ, hoặc **✋ ĐÃ HỎI** nếu bạn đã yêu cầu bài đó, hoặc ai đó đã yêu cầu bài của bạn. Chỉ hai người trong giao dịch thấy điều này: không ai khác được biết ai đã giao dịch;
 - biểu tượng ổ khóa và tên nhóm nếu chỉ nhóm đó mới có thể nhìn thấy;
-- người đã đăng, cùng với huy hiệu tin cậy và số sao của họ. Thành viên chưa từng giao dịch sẽ hiển thị 🔑 trên dòng tên tác giả.
+- người đã đăng, cùng với huy hiệu tin cậy và số sao của họ (trên điện thoại nhỏ, hoặc khi dùng chữ cỡ lớn, danh sách hiển thị huy hiệu dưới dạng hình ảnh và bỏ qua số sao). Thành viên chưa từng giao dịch sẽ hiển thị 🔑 trên dòng tên tác giả.
 
 Nhấn vào bài đăng để mở bài đó. Không có nút XEM riêng; nhấn vào bất kỳ đâu trên thẻ cũng sẽ mở bài đăng.
 

@@ -11,6 +11,7 @@ import { DELETE_ACCOUNT_WORDS, deletedButWords, deletedWords, notDoneWords, t, t
 import { hostOf } from '../lib/delete-here';
 import { cantTell, closeDeleteRun, holdBack, tryDeleteAgain, useDeleteRun, type DeleteRun } from '../lib/delete-run';
 import { useLanguage } from '../lib/useLanguage';
+import { tabStops } from './dialog-focus';
 import { keyLineWords } from './key-lines';
 import { SheetButton } from './SignOutSheet';
 
@@ -41,15 +42,14 @@ function Dialog({ run }: { run: DeleteRun }) {
 
     useEffect(() => {
         const before = document.activeElement;
-        const buttons = () => Array.from(box.current?.querySelectorAll('button') ?? []);
         // Ahead of whatever the page behind listens with (another dialog's Escape among them), so nothing there hears these keys.
         const onKeyDown = (e: KeyboardEvent) => {
             if (e.key !== 'Escape' && e.key !== 'Tab') return;
             e.preventDefault();
             e.stopPropagation();
             if (e.key === 'Escape') { closeDeleteRun(); return; }
-            const stops = buttons();
-            const at = stops.indexOf(document.activeElement as HTMLButtonElement);
+            const stops = box.current ? tabStops(box.current) : [];
+            const at = stops.indexOf(document.activeElement as HTMLElement);
             const next = e.shiftKey ? stops.at(at <= 0 ? -1 : at - 1) : stops[(at + 1) % stops.length];
             (next ?? title.current)?.focus();
         };

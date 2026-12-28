@@ -3,7 +3,7 @@ slug: key-changed
 title: Si la clave de un contacto cambió
 summary: Qué significa la línea gris sobre un cambio de clave, cómo comprobar un código de clave con la persona y qué hace Marcar como verificado.
 related: messages, your-12-words, people
-source-hash: 1d4e5fca22d88b3d
+source-hash: 6c3bea26a02b9faa
 ---
 
 ## Qué significa
@@ -29,7 +29,7 @@ Tu teléfono no puede distinguir estas situaciones por sí solo. Tú sí puedes,
 
 - En el chat, toca **⋯** arriba y luego **Código de clave**. También se abre al tocar la línea gris.
 - Verás su código de clave: 20 dígitos en cinco grupos de cuatro.
-- Pídele a la persona que te lea **Mi código de clave**. En la app del teléfono está en **Ajustes**, bajo **Protección de la cuenta**. En la aplicación web está en **Configuración**, bajo **CUENTA E IDENTIDAD**.
+- Pídele a la persona que te lea **Mi código de clave**. Tiene su propia fila en **Ajustes**, bajo **Cuenta e identidad**, en el teléfono y en la aplicación web.
 - Compruébalo **en persona, o en una llamada telefónica o de video** donde sepas con certeza que es esa persona. No lo compruebes mediante un mensaje en BeanPool: si la clave es incorrecta, quien responda también lo será.
 - Si cada dígito coincide, este chat es realmente con esa persona. Entonces puedes tocar **Marcar como verificado**.
 

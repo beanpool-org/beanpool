@@ -3,7 +3,7 @@ slug: key-changed
 title: Wenn ein Schlüssel im Chat wechselt
 summary: Was die graue Zeile über einen geänderten Schlüssel bedeutet, wie du einen Schlüsselcode mit der Person abgleichst und was „Als verifiziert markieren“ bewirkt.
 related: messages, your-12-words, people
-source-hash: 1d4e5fca22d88b3d
+source-hash: 6c3bea26a02b9faa
 ---
 
 ## Was es bedeutet
@@ -29,7 +29,7 @@ Dein Telefon kann diese Fälle nicht von allein unterscheiden. Du kannst es – 
 
 - Tippe im Chat oben auf **⋯** und dann auf **Schlüsselcode**. Ein Tippen auf die graue Zeile öffnet ihn ebenfalls.
 - Du siehst den Schlüsselcode der Person: 20 Ziffern in fünf Vierergruppen.
-- Bitte die Person, dir ihren Code unter **Mein Schlüsselcode** vorzulesen. In der Telefon-App steht er unter **Einstellungen**, bei **Kontoschutz**. In der Web-App steht er unter **Einstellungen**, bei **Konto & Identität**.
+- Bitte die Person, dir ihren Code unter **Mein Schlüsselcode** vorzulesen. Er hat eine eigene Zeile in den **Einstellungen** unter **Konto & Identität**, auf dem Telefon und in der Web-App.
 - Prüfe ihn **persönlich oder in einem Telefon- oder Videoanruf**, bei dem du sicher bist, dass es die Person ist. Prüfe ihn nicht über eine Nachricht in BeanPool: Wenn der Schlüssel falsch ist, gilt das auch für jeden, der antwortet.
 - Stimmt jede Ziffer überein, ist dieser Chat wirklich mit der Person. Dann kannst du auf **Als verifiziert markieren** tippen.
 

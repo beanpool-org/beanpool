@@ -3,7 +3,7 @@ slug: posting
 title: Pubblicare un'offerta o richiesta
 summary: Pubblica qualcosa che darai o farai per gli altri, oppure qualcosa che stai cercando.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: 2297dad8baa5be49
+source-hash: db5e29a0d3c74af7
 ---
 
 ## La tua prima Offerta
@@ -88,7 +88,11 @@ Sul telefono, l'app conserva una bozza mentre scrivi. Se esci e ritorni, ti chie
 
 ## Pubblicare solo per un gruppo
 
-Apri **Beni comuni**, poi **Gruppi**, quindi il tuo gruppo, e tocca **Pubblica in** e il nome del gruppo. Solo quel gruppo lo vedrà. Sul telefono questo modulo più breve non prevede la posizione, e ha bisogno di almeno una foto come qualsiasi Offerta o Richiesta. Nell'app web apre il consueto modulo sulla Mappa, impostato per il gruppo.
+Se fai parte di un gruppo, il modulo ha una riga chiamata **Chi lo vede**. Dice **Tutti** finché non la cambi. Toccala e scegli uno dei tuoi gruppi, e solo i membri di quel gruppo vedranno il post. Il pulsante in fondo a un'Offerta o a una Richiesta indica poi il nome del gruppo, come in **Pubblica Offerta in Garden Crew**.
+
+Oppure parti dal gruppo: apri **Beni comuni**, poi **Gruppi**, quindi il tuo gruppo, e tocca **Pubblica in** e il nome del gruppo. Si apre lo stesso modulo con **Chi lo vede** già impostato su quel gruppo.
+
+Se lasci il gruppo prima di pubblicare, o il gruppo si chiude, la riga dice **Scegli**. Nulla viene pubblicato finché non scegli chi lo vede.
 
 ## Modificare o rimuovere un post
 

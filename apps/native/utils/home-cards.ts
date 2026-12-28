@@ -35,7 +35,7 @@ import {
     readerMayInvite, arrivingCards, keepArrivedCard, learnHomeLines, type HomeLearnCard, type LearnHomeOpens,
     COMMUNITY_WELCOME_DISMISSED_KEY, isPriceUnit,
     interestsShown, starredFirst as coreStarredFirst, type Interest,
-    nodeNeedsWords, type NodeNeedsLine,
+    nodeNeedsWords, type NodeNeedsLine, askedStillShown,
 } from '@beanpool/core';
 import { communityOrigin } from './community-origin';
 import { TIER_WORDS } from './trust-tier';
@@ -184,7 +184,7 @@ export interface HomeMarketItem {
  * own fields for the row. `price_c` (whole hundredths of a Bean) only where Beans are on; `priceType` only when the post has one;
  * `tags` (its tag ids, for a theme star) only where it has some, and never from a node before #3408 I2.
  */
-export interface HomeNeedItem { id: string; title: string; category: string; price_c?: number; priceType?: string; createdAt: string; photoUrl: string | null; tags?: string[] }
+export interface HomeNeedItem { id: string; title: string; category: string; price_c?: number; priceType?: string; createdAt: string; photoUrl: string | null; by?: string; tags?: string[] }
 export interface HomeEventItem {
     id: string; title: string; startsAt: string; endsAt: string | null; place: string | null; rsvp: 'going' | 'interested' | null; distanceKm?: number | null;
     /** The host's clock, its zone and online (DESIGN-event-times §4), when the node's Home answer carries them. */
@@ -1264,17 +1264,25 @@ export function askedUnit(priceType: string | null | undefined): string {
 }
 
 /**
- * The second line of an "Asked near you" row ("20 Beans · 2h ago", "20 Beans /Hr · 2h ago", "Free · 3d ago"): what the Need pays,
+ * The second line of an "Asked near you" row ("Vic · 20 Beans · 2h ago", "20 Beans /Hr · 2h ago", "Free · 3d ago"): what the Need pays,
  * with its unit when it is priced by the hour, day, week or month (the Need it opens says the same), where Beans show, then how
  * long ago it was asked. A Need that asks nothing says Free, with no unit; a node that sent no figure, or one without Beans, says
  * no price. Never a price the node did not send.
  */
-export function askedFacts(p: Pick<HomeNeedItem, 'price_c' | 'priceType' | 'createdAt'>, showsBeans: boolean, nowMs: number = Date.now()): string {
+export function askedFacts(p: Pick<HomeNeedItem, 'by' | 'price_c' | 'priceType' | 'createdAt'>, showsBeans: boolean, nowMs: number = Date.now()): string {
     // Whole hundredths only (isHundredths): a figure that isn't one says no price, never a number.
     const price = showsBeans && isHundredths(p.price_c)
         ? (freePriceWords(p.price_c, 'need') ?? [beansAmount(p.price_c), askedUnit(p.priceType)].filter(Boolean).join(' '))
         : null;
-    return [price, timeAgoInWords(p.createdAt, nowMs)].filter(Boolean).join(' · ');
+    return [p.by, price, timeAgoInWords(p.createdAt, nowMs)].filter(Boolean).join(' · ');
+}
+
+/**
+ * The Needs "Asked near you" lists: those asked in the last 30 days (core askedStillShown, the node's rule too), so a kept
+ * answer read again later drops what has grown old since. With none left the card is not drawn.
+ */
+export function askedRows(items: readonly HomeNeedItem[] | undefined, nowMs: number = Date.now()): HomeNeedItem[] {
+    return Array.isArray(items) ? items.filter(i => askedStillShown(i.createdAt, nowMs)) : [];
 }
 
 /** The 📌 a pinned Home row draws before its title (DESIGN-pinning-fable.md §2.2): nothing on any other row. */
@@ -1317,7 +1325,7 @@ export function cardsToDraw(answer: HomeAnswer, layout: HomeLayout | null, ctx: 
             case 'invite': return !global && canInvite && !!answer.me?.firstOffer;
             case 'market': return !!c.market && (c.market.items.length > 0 || !!c.market.examples);
             // Real open Needs only: drawn while the node sent a row, never an empty box (cold-start N2).
-            case 'asked': return !!c.asked && Array.isArray(c.asked.items) && c.asked.items.length > 0;
+            case 'asked': return askedRows(c.asked?.items, ctx.now).length > 0;
             // Learn something local (slice K7): while it has a row this app can draw (core learnHomeLines); a member with
             // nothing to show gets no card, and an arriving card is drawn by the same rule.
             case 'learn': return learnHomeLines(c.learn, LEARN_OPENS) !== null;

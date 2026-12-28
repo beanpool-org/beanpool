@@ -4,7 +4,7 @@ title: Récupérer votre compte
 summary: Restaurez votre compte sur un nouveau téléphone et protégez-le en associant un compte de connexion.
 related: your-12-words, leaving-or-deleting, communities, faq, key-changed
 help: Comment récupérer votre compte sur un nouveau téléphone : vos 12 mots ou un compte de connexion associé.
-source-hash: 85c7ba0f27adc9e2
+source-hash: fffafd9676ec1076
 ---
 
 ## Sur un nouveau téléphone
@@ -44,20 +44,20 @@ Si le compte de connexion a été associé depuis un téléphone disposant de vo
 
 ## Protéger votre compte dès maintenant
 
-**Protection du compte** liste vos moyens de retour : **Vos 12 mots** d'abord, puis **Une connexion que vous liez**, qui indique où sa copie est conservée avant que vous en associiez une. **Qui peut l'ouvrir**, en dessous, indique qui peut ouvrir cette copie (voir « Qui peut ouvrir la copie »). **D'où votre compte peut être récupéré**, sous ces éléments, liste chaque copie et vous permet de les retirer (voir ci-dessous).
+Dans les **Paramètres**, **Votre accès de secours** regroupe vos moyens de retour sur un seul écran : **Vos 12 mots** d'abord, puis **Une connexion que vous liez**, qui indique où sa copie est conservée avant que vous en associiez une. **Qui peut l'ouvrir**, en dessous, indique qui peut ouvrir cette copie (voir « Qui peut ouvrir la copie »). **D'où votre compte peut être récupéré**, sous ces éléments, liste chaque copie et vous permet de les retirer (voir ci-dessous).
 
-- Ouvrez les **Paramètres** et touchez **Protection du compte**.
+- Ouvrez les **Paramètres** et touchez **Votre accès de secours**.
 - Sous **Une connexion que vous liez**, touchez **Protéger avec** et choisissez un compte.
 - Validez le contrôle de l'écran de verrouillage de votre téléphone. Le compte associé pouvant restaurer votre compte, l'application effectue cette vérification préalable.
 - Avec Google sur un iPhone, une page web Google s'ouvre. Connectez-vous, sélectionnez votre compte et vous revenez dans BeanPool.
 
-**Gardez un moyen de revenir**, quand vous rejoignez une communauté, indique la même chose, sous le même titre, une fois que vous touchez **Lier une connexion** : l'endroit où une connexion associée à cet endroit conserve sa copie. Une connexion avec laquelle vous avez rejoint et dont la copie a été conservée saute cette étape ; **Protection du compte** l'affiche.
+**Gardez un moyen de revenir**, quand vous rejoignez une communauté, indique la même chose, sous le même titre, une fois que vous touchez **Lier une connexion** : l'endroit où une connexion associée à cet endroit conserve sa copie. Une connexion avec laquelle vous avez rejoint et dont la copie a été conservée saute cette étape ; **Votre accès de secours** l'affiche.
 
 L'endroit où va la copie est le choix de votre communauté (voir « Où votre communauté conserve les copies »). Aujourd'hui, une connexion que vous associez conserve sa copie sur le propre serveur de votre communauté, et l'application l'indique sous les boutons de connexion. Le coffre-fort de clés de BeanPool, un serveur distinct en dehors de toute communauté, est en préparation pour conserver ces copies à la place : il n'est pas encore en service, et cette page l'indiquera quand il le sera. Une communauté qui n'en conserve aucune ne propose aucune connexion à associer : **Vos 12 mots sont votre moyen de revenir ici**.
 
 Un seul compte de connexion associé couvre toutes vos communautés : vous ne l'associez pas à nouveau dans chacune. Cela fonctionne aussi sur un téléphone sans 12 mots.
 
-Si vous avez rejoint la communauté globale avec 12 mots, utilisez plutôt **Ajouter une connexion**, près du haut de **Protection du compte**. C'est également un moyen de récupération, qui lève en outre les limites imposées aux nouveaux comptes à 12 mots. Voir « Vos 12 mots ».
+Si vous avez rejoint la communauté globale avec 12 mots, utilisez plutôt **Ajouter une connexion** dans **Votre accès de secours**. C'est également un moyen de récupération, qui lève en outre les limites imposées aux nouveaux comptes à 12 mots. Voir « Vos 12 mots ».
 
 La case **Garder aussi ma liste de communautés dans la copie**, sous les boutons de connexion, est cochée sauf si vous la décochez : une copie que vous créez avec **Protéger avec** ou **Associer à nouveau** liste aussi vos communautés (leurs noms et adresses, 20 au maximum), verrouillées de la même façon, et un nouveau téléphone restauré avec cette connexion les propose et les conserve.
 
@@ -93,7 +93,7 @@ Dans l'application, la copie d'une connexion ne va que là où l'écran vous l'a
 
 Une copie que vous avez déjà vous appartient, où que vous l'ayez créée : une seule clé est membre de toutes vos communautés, et une copie créée via une communauté vous ramène aussi dans les autres. Aucune communauté ne peut la retirer ; vous le pouvez, dans **D'où votre compte peut être récupéré**.
 
-Quand votre communauté change son choix, un avis de la communauté vous en informe, et la prochaine fois que vous ouvrez l'application, une carte sur l'**Accueil** indique ce que cela signifie pour vous : **Voir où sont mes copies** ouvre **D'où votre compte peut être récupéré**, et là où votre communauté conserve désormais elle-même les copies et où le coffre-fort de clés a l'une des vôtres, **Déplacer ma copie** ouvre **Protection du compte**, où la carte de transfert ci-dessus la transfère. Rien ne se déplace tout seul.
+Quand votre communauté change son choix, un avis de la communauté vous en informe, et la prochaine fois que vous ouvrez l'application, une carte sur l'**Accueil** indique ce que cela signifie pour vous : **Voir où sont mes copies** ouvre **D'où votre compte peut être récupéré**, et là où votre communauté conserve désormais elle-même les copies et où le coffre-fort de clés a l'une des vôtres, **Déplacer ma copie** ouvre **Votre accès de secours**, où la carte de transfert ci-dessus la transfère. Rien ne se déplace tout seul.
 
 Une ancienne version de l'application ne connaît pas le choix de votre communauté : elle continue de placer les nouvelles copies là où elle l'a toujours fait. Mettez l'application à jour pour qu'elle suive ce choix.
 
@@ -105,13 +105,13 @@ Tant que votre téléphone ne connaît aucun moyen de retour pour votre compte, 
 - une fois 30 jours après votre adhésion ;
 - ensuite, une fois tous les 90 jours, mais seulement tant que vous avez quelque chose à perdre ici : des haricots (ou des haricots que vous devez), une annonce en ligne, un accord en cours, ou un rôle dans la communauté.
 
-Tant qu'elle est rangée, la liste de la cloche se termine par **Pas encore de moyen de revenir. En garder un ›**, qui ouvre **Protection du compte**. La carte et la ligne s'arrêtent dès que vous gardez un moyen de retour : vous ajoutez une connexion, vous touchez **J'ai toujours mes 12 mots**, ou vous cochez **Je les ai notés** (ci-dessous). Rien n'est jamais bloqué tant que vous n'en avez aucun.
+Tant qu'elle est rangée, la liste de la cloche se termine par **Pas encore de moyen de revenir. En garder un ›**, qui ouvre **Votre accès de secours**. La carte et la ligne s'arrêtent dès que vous gardez un moyen de retour : vous ajoutez une connexion, vous touchez **J'ai toujours mes 12 mots**, ou vous cochez **Je les ai notés** (ci-dessous). Rien n'est jamais bloqué tant que vous n'en avez aucun.
 
 La carte de l'application web revient les mêmes jours, avec les mots d'un navigateur : **Si ce navigateur oublie votre compte, c'est ainsi que vous pourrez revenir.**, et aux premiers haricots **Vous avez maintenant 40 haricots ici. Gardez un moyen de revenir, pour qu'ils ne disparaissent pas si ce navigateur oublie votre compte.** Pour les 90 jours, seuls les haricots (ou les haricots que vous devez) ou un accord en cours y comptent, car l'**Accueil** de l'application web ne connaît pas vos annonces ni votre rôle, et sa cloche n'a pas encore cette ligne. Un **✕** dans l'une ou l'autre application range la carte dans les deux. Dans l'application web, cocher la case de **Sauvegarde de sécurité** lors de l'adhésion, ou toucher **J'ai toujours mes 12 mots**, garde un moyen de retour ; regarder vos 12 mots ne suffit pas (voir « Vos 12 mots »).
 
 ## D'où votre compte peut être récupéré
 
-Dans l'application mobile, ouvrez les **Paramètres**, **Protection du compte**, puis **D'où votre compte peut être récupéré**. Cet écran liste chaque endroit où une copie de votre compte est conservée, dans la mesure où votre téléphone peut le demander :
+Dans l'application mobile, ouvrez les **Paramètres**, **Votre accès de secours**, puis **D'où votre compte peut être récupéré**. Cet écran liste chaque endroit où une copie de votre compte est conservée, dans la mesure où votre téléphone peut le demander :
 
 - **Vos 12 mots** : si ce téléphone les a, et **Je les ai notés**, que vous cochez vous-même. L'application ne le vérifie jamais. Une fois cette case cochée, **Votre accès de secours** ne revient plus sur l'**Accueil**.
 - **Le coffre-fort de clés de BeanPool**, une fois en service : chaque compte de connexion pour lequel il conserve une copie, et **Copie conservée depuis le**, le jour où cette copie a été créée. Associer à nouveau le même compte crée une nouvelle copie, avec un nouveau jour. Si vous avez associé plus d'un compte du même service de connexion (deux comptes Google, par exemple), chaque copie est listée sous cette connexion, et son bouton **Retirer** les retire toutes : le coffre-fort de clés retire ensemble les copies d'une connexion. Si le coffre-fort est en pause ou ne répond pas, l'écran l'indique et n'y liste rien.
@@ -129,9 +129,9 @@ Touchez **Retirer** à côté d'une copie, ou **Tout retirer** sous l'ensemble. 
 
 Avant que vous retiriez la dernière copie connue de votre téléphone, l'application demande **Afficher mes 12 mots d'abord ?**, sauf si vous avez coché **Je les ai notés**. Sur un téléphone sans 12 mots, elle dit clairement ce qui reste : si vous perdez le téléphone et n'avez pas noté vos 12 mots, un administrateur peut seulement transférer vos haricots et votre nom vers une nouvelle clé (voir « Perte du téléphone et de vos 12 mots »). Elle ne vous en empêche jamais.
 
-Retirer une copie ne fait rien perdre : pour retrouver ce moyen de retour, associez le compte de connexion dans **Protection du compte** (voir « Protéger votre compte dès maintenant »). Dans une communauté qui ne conserve aucune copie, l'écran l'indique à la place de **Lier une connexion** : toute copie qu'il liste a été créée auparavant, dans cette communauté ou dans une autre, et vous appartient jusqu'à ce que vous la retiriez.
+Retirer une copie ne fait rien perdre : pour retrouver ce moyen de retour, associez le compte de connexion dans **Votre accès de secours** (voir « Protéger votre compte dès maintenant »). Dans une communauté qui ne conserve aucune copie, l'écran l'indique à la place de **Lier une connexion** : toute copie qu'il liste a été créée auparavant, dans cette communauté ou dans une autre, et vous appartient jusqu'à ce que vous la retiriez.
 
-Dans l'application web, les **Paramètres** proposent aussi **D'où votre compte peut être récupéré**. Cet écran indique si ce navigateur a vos 12 mots et liste les copies que conserve le serveur de cette communauté, y compris la copie destinée à ses administrateurs, chacune avec **Retirer**. L'application web ne peut pas joindre le coffre-fort de clés, elle affiche donc **Les copies dans le coffre-fort de clés de BeanPool se gèrent dans l’appli du téléphone**. Pour la même raison, la moitié d'une copie créée sur votre téléphone y est listée sans **Retirer**.
+Dans l'application web, **Paramètres**, **Votre accès de secours** propose aussi **D'où votre compte peut être récupéré**. Cet écran indique si ce navigateur a vos 12 mots et liste les copies que conserve le serveur de cette communauté, y compris la copie destinée à ses administrateurs, chacune avec **Retirer**. L'application web ne peut pas joindre le coffre-fort de clés, elle affiche donc **Les copies dans le coffre-fort de clés de BeanPool se gèrent dans l’appli du téléphone**. Pour la même raison, la moitié d'une copie créée sur votre téléphone y est listée sans **Retirer**.
 
 ## Ce que le coffre-fort de clés conserve sur vous
 
@@ -159,7 +159,7 @@ Il ne conserve jamais votre nom, votre e-mail, votre numéro de téléphone ni v
 
 BeanPool n'utilise plus GitHub. L'identifiant d'un compte GitHub étant public, une copie verrouillée avec celui-ci n'était pas protégée par un élément que vous êtes seul à détenir. Dès que le serveur de votre communauté est mis à jour, il supprime toute copie associée à GitHub. Votre compte lui-même n'est pas touché, et vos 12 mots fonctionnent toujours.
 
-- Si GitHub était le seul compte associé et que vos 12 mots sont sur ce téléphone sans être notés sur papier, notez-les dès maintenant (**Paramètres**, puis **Afficher la phrase de récupération**), ou associez Google, Facebook ou (sur iPhone) Apple, comme indiqué ci-dessus. Tant que vous n'avez pas accompli l'une de ces démarches, ce téléphone constitue votre unique accès à votre compte.
+- Si GitHub était le seul compte associé et que vos 12 mots sont sur ce téléphone sans être notés sur papier, notez-les dès maintenant (**Paramètres**, puis **Votre accès de secours**), ou associez Google, Facebook ou (sur iPhone) Apple, comme indiqué ci-dessus. Tant que vous n'avez pas accompli l'une de ces démarches, ce téléphone constitue votre unique accès à votre compte.
 - Si vos 12 mots sont écrits sur papier, vous n'avez rien à faire. Pour disposer également d'un compte de connexion, associez Google, Facebook ou (sur iPhone) Apple, comme indiqué plus haut.
 - Si GitHub était le seul compte associé, que ce téléphone n'a pas de 12 mots et que vous ne les avez pas notés sur papier, associez Google, Facebook ou (sur iPhone) Apple dès maintenant. Sans cela, ce téléphone est votre seul moyen d'accéder à votre compte.
 
@@ -205,7 +205,7 @@ L'endroit où votre copie est conservée dépend du choix de votre communauté (
 
 Dans les deux cas :
 
-- Activez cette option dans les **Paramètres**, **Protection du compte**, **Les administrateurs de votre communauté** : touchez **Activer** et validez le verrouillage d'écran de votre téléphone. Dans l'application web, elle se trouve dans les **Paramètres**, sous vos moyens de retour. La ligne indique alors **Activées** et depuis quand. Là où le coffre-fort de clés conserve une moitié, elle n'indique **Activées** qu'une fois que votre communauté et le coffre-fort de clés ont tous deux leur moitié. Si un seul l'a, elle indique **Pas terminé : touchez pour réessayer**.
+- Activez cette option dans les **Paramètres**, **Votre accès de secours**, **Les administrateurs de votre communauté** : touchez **Activer** et validez le verrouillage d'écran de votre téléphone. Dans l'application web, elle se trouve au même endroit, et il n'y a pas de verrouillage à passer. La ligne indique alors **Activées** et depuis quand. Là où le coffre-fort de clés conserve une moitié, elle n'indique **Activées** qu'une fois que votre communauté et le coffre-fort de clés ont tous deux leur moitié. Si un seul l'a, elle indique **Pas terminé : touchez pour réessayer**.
 - Pour revenir sur un nouveau téléphone, allez voir un administrateur en personne. Cette personne crée un **code de restauration** (il commence par BB-) : touchez **J'ai déjà utilisé BeanPool**, puis **Ma communauté peut me redonner accès**, et scannez-le ou saisissez-le. Votre téléphone affiche deux chiffres ; l'administrateur les saisit. **La même clé** revient, avec vos haricots, votre nom, vos discussions et chaque communauté dont vous faites partie, avec vos 12 mots si la copie les contient. Rien n'est déplacé, et vos autres téléphones continuent de fonctionner. Si le nouveau téléphone a déjà un autre compte, l'application demande d'abord **Remplacer le compte de ce téléphone ?**.
 - Là où votre communauté conserve la copie entière, votre compte revient immédiatement. Là où le coffre-fort de clés conserve une moitié, votre nouveau téléphone attend un jour, ou moins si un autre de vos téléphones touche **Oui, c'est moi**. Vous pouvez fermer l'application pendant l'attente. Le code de l'administrateur expire au bout d'un jour, mais l'attente continue sans lui.
 - Quand un administrateur crée un code pour vous, vos téléphones sont prévenus (« Un administrateur ramène votre compte sur un nouveau téléphone… »), puis à nouveau quand cela aboutit. Là où le coffre-fort de clés conserve une moitié, c'est lui qui les prévient, et ils peuvent l'arrêter (voir « Si quelqu'un d'autre essaie »). Si ce n'était pas vous, prévenez immédiatement un propriétaire.
@@ -222,8 +222,8 @@ Sans vos 12 mots et sans compte de connexion associé, un administrateur de votr
 - Sur votre nouveau téléphone, ouvrez BeanPool, touchez **J'ai déjà utilisé BeanPool**, puis **Un administrateur m'a donné un code de renouvellement de clé**. Scannez le QR code sur l'écran de l'administrateur, ou saisissez le code (il commence par RK-) et le nom de votre communauté. Dans un navigateur, le lien du QR code ouvre le même écran ; ou ouvrez l'application web de votre communauté, touchez **J'ai déjà utilisé BeanPool** (ou **Vous utilisez déjà BeanPool ?**, là où la page l'affiche à la place), puis **Un administrateur m'a donné un code de renouvellement de clé**, et saisissez le code.
 - Votre téléphone affiche un nombre à deux chiffres, et en dessous l'adresse de la communauté sollicitée. Montrez les deux à l'administrateur : il saisit le nombre sur son écran. Ce nombre garantit que c'est bien votre téléphone qui est associé, et non celui d'une personne ayant aperçu le code. **Pas maintenant** quitte cet écran : votre téléphone conserve sa place, et le même code présentera à nouveau le même nombre.
 - Si le nouveau téléphone n'avait pas de compte BeanPool, il affiche ensuite les 12 mots de votre **nouvelle** clé. Notez-les et cochez **J'ai bien noté mes 12 mots** : vos anciens mots ne fonctionnent plus, et votre ancien téléphone cesse définitivement de fonctionner. Vous pouvez continuer sans cocher. L'application redemande alors : ce que vous avez dit de vos anciens mots ne compte pas pour les nouveaux, **Votre accès de secours** peut donc revenir sur l'**Accueil**, et la déconnexion vous rappelle de les conserver d'abord. Un téléphone qui possédait déjà un compte (pour une autre communauté) conserve les 12 mots de ce compte, qui permettent désormais de restaurer également ce compte-ci.
-- Si vous aviez associé un compte de connexion, votre téléphone vous invite à l'associer à nouveau dans Protection du compte : celui que vous aviez protégeait votre ancienne clé, il a donc été retiré.
+- Si vous aviez associé un compte de connexion, votre téléphone vous invite à l'associer à nouveau dans **Votre accès de secours** : celui que vous aviez protégeait votre ancienne clé, il a donc été retiré.
 - Votre liste de contacts privés était verrouillée avec votre ancienne clé, votre nouvelle clé ne peut donc pas l'ouvrir. Votre communauté conserve cette ancienne liste verrouillée pendant un an : si vous retrouvez vos anciens 12 mots, ouvrez-la depuis **Contacts** sur le téléphone. Voir « Vos contacts privés ».
-- Les personnes avec qui vous échangez verront que votre clé a changé. Confirmez-leur qu'il s'agit bien de vous et lisez-leur votre **Mon code de clé**, dans les **Paramètres** sous **Protection du compte** sur le téléphone. Voir « Si la clé d'un contact change ».
+- Les personnes avec qui vous échangez verront que votre clé a changé. Confirmez-leur qu'il s'agit bien de vous et lisez-leur votre **Mon code de clé**, dans les **Paramètres**. Voir « Si la clé d'un contact change ».
 
 Le code est valable 24 heures. Si l'administrateur vous signale que votre téléphone ne correspond pas à celui qu'il voyait, ou si le code expire, demandez-lui en un nouveau.

@@ -3,7 +3,7 @@ slug: events
 title: Matukio
 summary: Unda tukio, mahali au mtandaoni, la mara moja au linalojirudia; sema unakwenda, kumbushwa, shiriki, na liendeshe kama mwenyeji.
 related: event-chat, notifications, pin-locations, map-pins, polls
-source-hash: 435f0fc3b304de71
+source-hash: c545c71e20653ea6
 ---
 
 ## Kupata matukio
@@ -74,7 +74,7 @@ Kipengele hicho hubeba jina, muda, mahali na kiungo cha kurudi kwenye tukio. Iki
 - Weka pini kwenye ramani: gusa ramani, tafuta **Tafuta anwani**, au gusa **Tumia mahali nilipo**. Gusa **Makadirio (~100 m)** ikiwa hutaki mahali kamili paonekane. Tazama "Pini yako inapokwenda".
 - **Maelezo**, na angalau **Picha** moja (kila tukio jipya linahitaji picha).
 - **Dokezo kwa watu wanaokwenda:** kila mtu anayegusa Nitaenda huliona, isipokuwa uweke alama kwenye **Watu niliowaruhusu tu ndio wanaoona dokezo na gumzo** (imewekwa alama mwanzoni kwenye jumuiya ya kimataifa, ambapo mtu yeyote anaweza kujiunga kwa dakika moja): ndipo watu uliowaruhusu tu huliona, pamoja na gumzo la tukio. Ni mahali pazuri kwa ajili ya anwani kamili au msimbo wa lango; jina la eneo ni la kila mtu.
-- **Nani anayeweza kuona:** jumuiya yako yote, au kikundi kimoja.
+- **Nani anaona:** **Kila mtu**, au kikundi chako kimoja. Mstari huo huonekana tu ikiwa umo katika kikundi.
 - Ikiwa unasimamia mradi au biashara ya pamoja au wewe ni mratibu wa kikundi, **Chapisha kama** hukuruhusu kuchapisha tukio hilo kwa jina lake. Kikundi huandaa kwa wanachama wake wenyewe tu; biashara ya pamoja huandaa kwa ajili ya jumuiya nzima, hivyo tukio la biashara ya pamoja si la kikundi tu kamwe.
 - Gusa **Unda**. Tukio lako lipo Sokoni na kwenye Ramani.
 

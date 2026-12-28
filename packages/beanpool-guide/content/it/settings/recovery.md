@@ -4,7 +4,7 @@ title: Recuperare il tuo account
 summary: Ripristina il tuo account su un nuovo telefono e proteggilo con un metodo di accesso collegato.
 related: your-12-words, leaving-or-deleting, communities, faq, key-changed
 help: Come recuperare l'account su un nuovo telefono: le 12 parole o un account di accesso collegato.
-source-hash: 85c7ba0f27adc9e2
+source-hash: fffafd9676ec1076
 ---
 
 ## Su un nuovo telefono
@@ -44,20 +44,20 @@ Se l'account di accesso è stato collegato da un telefono che conteneva le tue 1
 
 ## Proteggere il tuo account adesso
 
-**Protezione dell'account** elenca i tuoi modi per rientrare: prima **Le tue 12 parole**, poi **Un accesso che colleghi**, che indica dove viene conservata la sua copia prima che tu ne colleghi uno. **Chi può aprirla**, sotto, dice chi può aprire quella copia (vedi "Chi può aprire la copia"). **Dove si può ripristinare il tuo account**, sotto di essi, elenca ogni copia e ti consente di rimuoverle (vedi sotto).
+In **Impostazioni**, **Come rientrare** raccoglie in un'unica schermata i tuoi modi per rientrare: prima **Le tue 12 parole**, poi **Un accesso che colleghi**, che indica dove viene conservata la sua copia prima che tu ne colleghi uno. **Chi può aprirla**, sotto, dice chi può aprire quella copia (vedi "Chi può aprire la copia"). **Dove si può ripristinare il tuo account**, sotto di essi, elenca ogni copia e ti consente di rimuoverle (vedi sotto).
 
-- Apri **Impostazioni** e tocca **Protezione dell'account**.
+- Apri **Impostazioni** e tocca **Come rientrare**.
 - Sotto **Un accesso che colleghi**, tocca **Proteggi con** e scegli un account.
 - Supera il controllo della schermata di blocco del telefono. L'account collegato può ripristinare il tuo account, quindi l'app chiede prima conferma.
 - Con Google su un iPhone, si apre una pagina web di Google. Accedi lì e scegli il tuo account per tornare in BeanPool.
 
-**Tieni una via per rientrare**, quando aderisci a una comunità, dice la stessa cosa, sotto la stessa intestazione, una volta che tocchi **Collega un accesso**: dove un accesso che colleghi lì conserva la sua copia. Se hai aderito con un accesso la cui copia è stata conservata, quel passaggio viene saltato; lo mostra **Protezione dell'account**.
+**Tieni una via per rientrare**, quando aderisci a una comunità, dice la stessa cosa, sotto la stessa intestazione, una volta che tocchi **Collega un accesso**: dove un accesso che colleghi lì conserva la sua copia. Se hai aderito con un accesso la cui copia è stata conservata, quel passaggio viene saltato; lo mostra **Come rientrare**.
 
 Dove va la copia lo sceglie la tua comunità (vedi "Dove la tua comunità conserva le copie"). Oggi un accesso che colleghi conserva la sua copia sul server della tua comunità, e l'app lo dice sotto i pulsanti di accesso. La cassaforte delle chiavi di BeanPool, un server a parte fuori da qualsiasi comunità, è in preparazione per conservare invece queste copie: non è ancora attiva, e questa pagina lo dirà quando lo sarà. Una comunità che non ne conserva nessuna non offre alcun accesso da collegare: **Le tue 12 parole sono il tuo modo per rientrare qui**.
 
 Un solo account di accesso collegato copre tutte le tue comunità: non devi collegarlo di nuovo in ognuna. Funziona anche su un telefono che non possiede le 12 parole.
 
-Se ti sei unito alla comunità globale con le 12 parole, usa invece **Aggiungi un accesso**, in alto in **Protezione dell'account**. È anche questo un modo per rientrare ed elimina inoltre i limiti previsti per un nuovo account a 12 parole. Vedi "Le tue 12 parole".
+Se ti sei unito alla comunità globale con le 12 parole, usa invece **Aggiungi un accesso** in **Come rientrare**. È anche questo un modo per rientrare ed elimina inoltre i limiti previsti per un nuovo account a 12 parole. Vedi "Le tue 12 parole".
 
 **Tieni anche la lista delle mie comunità nella copia**, sotto i pulsanti di accesso, è spuntato a meno che tu non tolga la spunta: una copia che crei con **Proteggi con** o **Collega di nuovo** elenca anche le tue comunità (nomi e indirizzi, non più di 20), protette allo stesso modo, e un nuovo telefono ripristinato con quell'accesso te le propone e le conserva.
 
@@ -93,7 +93,7 @@ Nell'app, la copia di un accesso va solo dove la schermata ti ha detto che sareb
 
 Una copia che hai già è tua, ovunque tu l'abbia creata: una sola chiave è membro di tutte le tue comunità, e una copia creata tramite una comunità ti fa rientrare anche nelle altre. Nessuna comunità può rimuoverla; tu puoi farlo, in **Dove si può ripristinare il tuo account**.
 
-Quando la tua comunità cambia la sua scelta, ricevi un avviso dalla comunità, e la prossima volta che apri l'app una scheda sulla **Home** spiega cosa significa per te: **Vedi dove sono le mie copie** apre **Dove si può ripristinare il tuo account**, e dove la tua comunità ora conserva essa stessa le copie e la cassaforte delle chiavi ne ha una tua, **Sposta la mia** apre **Protezione dell'account**, dove la scheda di spostamento descritta sopra la sposta. Nulla si sposta da solo.
+Quando la tua comunità cambia la sua scelta, ricevi un avviso dalla comunità, e la prossima volta che apri l'app una scheda sulla **Home** spiega cosa significa per te: **Vedi dove sono le mie copie** apre **Dove si può ripristinare il tuo account**, e dove la tua comunità ora conserva essa stessa le copie e la cassaforte delle chiavi ne ha una tua, **Sposta la mia** apre **Come rientrare**, dove la scheda di spostamento descritta sopra la sposta. Nulla si sposta da solo.
 
 Una versione precedente dell'app non conosce la scelta della tua comunità: continua a mettere le nuove copie dove le ha sempre messe. Aggiorna l'app per seguirla.
 
@@ -105,13 +105,13 @@ Finché il tuo telefono non conosce alcun modo per rientrare nel tuo account, la
 - una volta 30 giorni dopo la tua iscrizione;
 - dopo, una volta ogni 90 giorni, ma solo finché qui hai qualcosa da perdere: fagioli (o fagioli che devi), un annuncio pubblicato, un accordo aperto o un ruolo nella comunità.
 
-Finché è chiusa, l'elenco della campanella termina con **Ancora nessuna via per rientrare. Tienine una ›**, che apre **Protezione dell'account**. La scheda e la riga smettono di comparire quando tieni una via per rientrare: aggiungi un accesso, tocchi **Ho ancora le mie 12 parole**, oppure spunti **Le ho scritte** (sotto). Anche se non ne hai nessuna, nulla viene mai bloccato.
+Finché è chiusa, l'elenco della campanella termina con **Ancora nessuna via per rientrare. Tienine una ›**, che apre **Come rientrare**. La scheda e la riga smettono di comparire quando tieni una via per rientrare: aggiungi un accesso, tocchi **Ho ancora le mie 12 parole**, oppure spunti **Le ho scritte** (sotto). Anche se non ne hai nessuna, nulla viene mai bloccato.
 
 La scheda dell'app web ricompare negli stessi giorni, con parole da browser: **Se questo browser dimentica il tuo account, ecco come rientri.**, e ai primi fagioli **Ora qui hai 40 fagioli. Tieni una via per rientrare, così non spariscono se questo browser dimentica il tuo account.** Per i 90 giorni lì contano solo i fagioli (o i fagioli che devi) o un accordo aperto, perché la **Home** dell'app web non conosce i tuoi annunci né il tuo ruolo, e la sua campanella non ha ancora una riga del genere. Una **✕** in una delle due app chiude la scheda in entrambe. Nell'app web, spuntare la casella in **Backup di sicurezza** quando aderisci, o toccare **Ho ancora le mie 12 parole**, conta come via per rientrare; guardare le tue 12 parole no (vedi "Le tue 12 parole").
 
 ## Dove si può ripristinare il tuo account
 
-Nell'app per telefono, apri **Impostazioni**, **Protezione dell'account**, poi **Dove si può ripristinare il tuo account**. Elenca ogni luogo in cui è conservata una copia del tuo account, per quanto il tuo telefono possa chiedere:
+Nell'app per telefono, apri **Impostazioni**, **Come rientrare**, poi **Dove si può ripristinare il tuo account**. Elenca ogni luogo in cui è conservata una copia del tuo account, per quanto il tuo telefono possa chiedere:
 
 - **Le tue 12 parole**: se questo telefono le ha, e **Le ho scritte**, che spunti tu. L'app non lo verifica mai. Una volta spuntato, **Come rientrare** non ricompare più sulla **Home**.
 - **La cassaforte delle chiavi di BeanPool**, quando sarà attiva: ogni account di accesso per cui conserva una copia, e **Copia conservata dal**, il giorno in cui quella copia è stata creata. Collegare di nuovo lo stesso account crea una nuova copia, con un nuovo giorno. Se hai collegato più di un account dello stesso tipo di accesso (due account Google, ad esempio), ogni copia è elencata sotto quell'accesso, e il suo **Rimuovi** le toglie tutte: la cassaforte delle chiavi rimuove insieme le copie di un accesso. Se la cassaforte è in pausa o non risponde, la schermata lo dice e lì non elenca nulla.
@@ -129,9 +129,9 @@ Tocca **Rimuovi** accanto a una copia, o **Rimuovi tutto** sotto tutte. Una copi
 
 Prima che tu rimuova l'ultima copia nota al tuo telefono, l'app chiede **Mostrare prima le mie 12 parole?**, a meno che tu non abbia spuntato **Le ho scritte**. Su un telefono senza le 12 parole, dice chiaramente cosa resta: se perdi il telefono e non hai le 12 parole scritte, un amministratore può solo trasferire i tuoi fagioli e il tuo nome su una nuova chiave (vedi "Telefono e 12 parole persi"). Non ti impedisce mai di procedere.
 
-Rimuovere una copia non fa perdere nulla: per avere di nuovo quel modo per rientrare, collega l'account di accesso in **Protezione dell'account** (vedi "Proteggere il tuo account adesso"). In una comunità che non conserva copie, la schermata lo dice al posto di **Collega un accesso**: qualsiasi copia che elenca è stata creata prima, lì o in un'altra comunità, ed è tua finché non la rimuovi.
+Rimuovere una copia non fa perdere nulla: per avere di nuovo quel modo per rientrare, collega l'account di accesso in **Come rientrare** (vedi "Proteggere il tuo account adesso"). In una comunità che non conserva copie, la schermata lo dice al posto di **Collega un accesso**: qualsiasi copia che elenca è stata creata prima, lì o in un'altra comunità, ed è tua finché non la rimuovi.
 
-Nell'app web, anche **Impostazioni** ha **Dove si può ripristinare il tuo account**. Elenca se quel browser ha le tue 12 parole e le copie che il server di quella comunità conserva, compresa quella per i suoi amministratori, ciascuna con **Rimuovi**. L'app web non può raggiungere la cassaforte delle chiavi, quindi dice **Le copie nella cassaforte delle chiavi di BeanPool si gestiscono nell'app per telefono**. Per lo stesso motivo, la metà di una copia creata sul telefono è elencata lì senza **Rimuovi**.
+Nell'app web, anche **Impostazioni**, **Come rientrare** ha **Dove si può ripristinare il tuo account**. Elenca se quel browser ha le tue 12 parole e le copie che il server di quella comunità conserva, compresa quella per i suoi amministratori, ciascuna con **Rimuovi**. L'app web non può raggiungere la cassaforte delle chiavi, quindi dice **Le copie nella cassaforte delle chiavi di BeanPool si gestiscono nell'app per telefono**. Per lo stesso motivo, la metà di una copia creata sul telefono è elencata lì senza **Rimuovi**.
 
 ## Cosa conserva su di te la cassaforte delle chiavi
 
@@ -159,7 +159,7 @@ Non conserva mai il tuo nome, la tua email, il tuo numero di telefono o il tuo i
 
 BeanPool non supporta più GitHub. L'identificativo di un account GitHub è pubblico, pertanto una copia protetta con esso non era legata a qualcosa in tuo possesso esclusivo. Quando il server della tua comunità viene aggiornato, elimina ogni copia collegata a GitHub. Il tuo account in sé non viene toccato e le tue 12 parole continuano a funzionare.
 
-- Se GitHub era l'unico account collegato e le tue 12 parole si trovano su questo telefono ma non sono scritte su carta, trascrivile subito (**Impostazioni**, poi **Visualizza frase di recupero**), oppure collega Google, Facebook o (su iPhone) Apple, come indicato sopra. Finché non esegui una di queste operazioni, questo telefono è l'unico modo per accedere al tuo account.
+- Se GitHub era l'unico account collegato e le tue 12 parole si trovano su questo telefono ma non sono scritte su carta, trascrivile subito (**Impostazioni**, poi **Come rientrare**), oppure collega Google, Facebook o (su iPhone) Apple, come indicato sopra. Finché non esegui una di queste operazioni, questo telefono è l'unico modo per accedere al tuo account.
 - Se le tue 12 parole sono trascritte su carta, non devi fare nulla. Se desideri anche un account di accesso, collega Google, Facebook o (su iPhone) Apple, come descritto sopra.
 - Se GitHub era l'unico account collegato, questo telefono non possiede le 12 parole e non ne hai una copia scritta, collega subito Google, Facebook o (su iPhone) Apple. Finché non lo fai, questo telefono è l'unico modo per accedere al tuo account.
 
@@ -205,7 +205,7 @@ Dove viene conservata la tua copia dipende dalla scelta della tua comunità (ved
 
 In entrambi i casi:
 
-- Attivala in **Impostazioni**, **Protezione dell'account**, **Amministratori della tua comunità**: tocca **Attiva** e supera il controllo della schermata di blocco del telefono. Nell'app web si trova in **Impostazioni**, sotto i tuoi modi per rientrare. La riga dice poi **Attive** e da quando. Dove la cassaforte delle chiavi conserva metà, dice **Attive** solo quando la tua comunità e la cassaforte delle chiavi hanno entrambe la loro metà. Se ce l'ha solo una delle due, dice **Non completato: tocca per riprovare**.
+- Attivala in **Impostazioni**, **Come rientrare**, **Amministratori della tua comunità**: tocca **Attiva** e supera il controllo della schermata di blocco del telefono. Nell'app web si trova nello stesso posto, e non c'è alcun blocco da superare. La riga dice poi **Attive** e da quando. Dove la cassaforte delle chiavi conserva metà, dice **Attive** solo quando la tua comunità e la cassaforte delle chiavi hanno entrambe la loro metà. Se ce l'ha solo una delle due, dice **Non completato: tocca per riprovare**.
 - Per rientrare su un nuovo telefono, incontra di persona un amministratore. L'amministratore crea un **codice di ripristino** (inizia con BB-): tocca **Ho già usato BeanPool**, poi **La mia comunità può farmi rientrare**, e scansionalo o digitalo. Il tuo telefono mostra due cifre; l'amministratore le digita. Torna **la stessa chiave**, con i tuoi fagioli, il tuo nome, le tue chat e ogni comunità di cui fai parte, e con le tue 12 parole quando la copia le contiene. Nulla viene trasferito, e i tuoi altri telefoni continuano a funzionare. Se il nuovo telefono ha già un altro account, l'app chiede prima **Sostituire l'account di questo telefono?**.
 - Dove la tua comunità conserva l'intera copia, il tuo account torna subito. Dove la cassaforte delle chiavi conserva metà, il tuo nuovo telefono attende un giorno, o meno se un altro tuo telefono tocca **Sì, sono io**. Puoi chiudere l'app durante l'attesa. Il codice dell'amministratore scade dopo un giorno, ma l'attesa prosegue anche senza di esso.
 - Quando un amministratore crea un codice per te, i tuoi telefoni vengono avvisati ("Un amministratore sta ripristinando il tuo account su un nuovo telefono…"), e di nuovo quando va a buon fine. Dove la cassaforte delle chiavi conserva metà, è lei ad avvisarli, e i telefoni possono fermarlo (vedi "Se qualcun altro ci prova"). Se non eri tu, avvisa subito un proprietario.
@@ -222,8 +222,8 @@ Senza le tue 12 parole e senza un account di accesso collegato, un amministrator
 - Sul tuo nuovo telefono, apri BeanPool, tocca **Ho già usato BeanPool**, poi **Un amministratore mi ha dato un codice per rinnovare la chiave**. Inquadra il QR sullo schermo dell'amministratore, oppure digita il codice (inizia con RK-) e il nome della tua comunità. In un browser, il link del codice QR apre la stessa schermata; oppure apri l'app web della tua comunità, tocca **Ho già usato BeanPool** (o **Hai già BeanPool?**, dove la pagina mostra invece quello), poi **Un amministratore mi ha dato un codice per rinnovare la chiave**, e scrivi il codice.
 - Il telefono mostra un numero di due cifre e, sotto di esso, l'indirizzo della comunità interrogata. Mostra entrambi all'amministratore: inserirà il numero sul proprio schermo. Il numero garantisce che venga associato il tuo telefono e non quello di qualcun altro che ha visto il codice. **Non ora** interrompe la procedura del numero: il telefono mantiene la posizione e lo stesso codice mostrerà nuovamente lo stesso numero.
 - Se il nuovo telefono non aveva un account BeanPool, mostrerà le 12 parole della tua **nuova** chiave. Trascrivile su carta e spunta **Ho trascritto le mie 12 parole**: le tue vecchie parole non funzioneranno più e il vecchio telefono smetterà definitivamente di funzionare. Puoi andare avanti senza spuntare. Allora l'app te lo chiede di nuovo: ciò che hai detto delle vecchie parole non vale per le nuove, quindi **Come rientrare** può ricomparire in **Home**, e uscendo ti viene ricordato di conservarle prima. Un telefono che conteneva già un account (per un'altra comunità) mantiene le 12 parole di quell'account, che ora ripristineranno anche questo account.
-- Se avevi collegato un account di accesso, il telefono ti chiederà di collegarlo di nuovo in Protezione dell'account: quello precedente proteggeva la vecchia chiave, quindi è stato rimosso.
+- Se avevi collegato un account di accesso, il telefono ti chiederà di collegarlo di nuovo in **Come rientrare**: quello precedente proteggeva la vecchia chiave, quindi è stato rimosso.
 - Il tuo elenco privato dei contatti era protetto con la tua vecchia chiave, quindi la nuova chiave non può aprirlo. La tua comunità conserva quel vecchio elenco protetto per un anno: se ritrovi le tue vecchie 12 parole, aprilo da **Contatti** sul telefono. Vedi "I tuoi contatti privati".
-- Le persone con cui chatti vedranno che la tua chiave è cambiata. Di' loro che eri tu e leggi loro il codice in **Il mio codice chiave**, in **Impostazioni** sotto **Protezione dell'account** sul telefono. Vedi "Quando cambia una chiave o un nome".
+- Le persone con cui chatti vedranno che la tua chiave è cambiata. Di' loro che eri tu e leggi loro il codice in **Il mio codice chiave**, in **Impostazioni**. Vedi "Quando cambia una chiave o un nome".
 
 Il codice dura 24 ore. Se l'amministratore dice che il tuo telefono non è quello verificato o se il codice scade, chiedine uno nuovo.

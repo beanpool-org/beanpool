@@ -24,6 +24,7 @@ import {
     t, zoomCropView, type CropView, type PictureShape,
 } from '@beanpool/core';
 import { drawPictureCrop, readPictureFile, type LoadedPicture } from '../lib/picture-crop';
+import { tabStops } from './dialog-focus';
 
 const primary = 'min-w-[44px] min-h-[44px] px-4 rounded-xl border-0 bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on text-base font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 disabled:opacity-50';
 const plain = 'min-w-[44px] min-h-[44px] px-4 rounded-xl border border-nature-300 dark:border-nature-700 bg-transparent text-base font-bold text-nature-800 dark:text-nature-100 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
@@ -33,7 +34,6 @@ const zoomButton = 'shrink-0 w-11 h-11 rounded-full border border-nature-300 dar
 const FALLBACK_WIDTH = 288;
 /** The space kept round the frame inside the stage, so the dimmed picture shows what lies outside it. */
 const FRAME_MARGIN = 16;
-const FOCUSABLE = 'button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /** The frame inside a stage of this size: as large as fits, centred. */
 function frameIn(width: number, height: number, aspect: number) {
@@ -178,7 +178,7 @@ export function PictureCropDialog({ picture, shape, onCancel, onDone, onFailed }
             return;
         }
         if (e.key !== 'Tab') return;
-        const items = Array.from(mine.querySelectorAll<HTMLElement>(FOCUSABLE));
+        const items = tabStops(mine);
         if (!items.length) return;
         const first = items[0];
         const last = items[items.length - 1];

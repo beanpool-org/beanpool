@@ -3,7 +3,7 @@ slug: events
 title: Mga Event
 summary: Gumawa ng event, sa isang lugar o online, minsanan o umuulit; sabihing pupunta ka, maabisuhan, ibahagi ito, at pamunuan ito bilang host.
 related: event-chat, notifications, pin-locations, map-pins, polls
-source-hash: 435f0fc3b304de71
+source-hash: c545c71e20653ea6
 ---
 
 ## Paghahanap ng mga event
@@ -74,7 +74,7 @@ Dala ng entry ang pangalan, oras, lugar at ang link pabalik sa event. Kung babag
 - Ilagay ang pin sa mapa: i-tap ang mapa, maghanap sa **Maghanap ng address**, o i-tap ang **Gamitin ang aking lokasyon**. I-tap ang **Tantiya (~100 m)** kung ayaw mong ipakita ang eksaktong lugar. Tingnan ang "Saan mapupunta ang pin mo".
 - Isang **Paglalarawan**, at kahit isang **Larawan** (kailangan ng larawan ang bawat bagong event).
 - **Paalala para sa mga pupunta:** makikita ito ng lahat ng nag-tap ng Pupunta, maliban kung lalagyan mo ng tsek ang **Tanging mga taong pinapasok ko ang makakakita sa tala at chat** (naka-tsek sa simula sa pandaigdigang komunidad, kung saan kahit sino ay maaaring sumali sa loob ng isang minuto): kung gayon ang mga taong pinapasok mo lamang ang makakakita nito, at ang chat sa event. Isang magandang lugar para sa eksaktong address o gate code; ang pangalan ng lugar ay para sa lahat.
-- **Sino ang makakakita nito:** ang iyong buong komunidad, o isang grupo.
+- **Sino ang makakakita:** **Lahat**, o isa sa iyong mga grupo. Lumalabas lamang ang linyang ito kung nasa isang grupo ka.
 - Kung nangangalaga ka ng isang proyekto o negosyo o ikaw ay convenor ng isang grupo, hinahayaan ka ng **I-post bilang** na i-post ang event sa ngalan nito. Nagho-host ang isang grupo para lamang sa sarili nitong mga miyembro; nagho-host ang isang negosyo para sa buong komunidad, kaya ang event ng negosyo ay hindi kailanman para sa grupo lamang.
 - I-tap ang **Gumawa**. Ang iyong event ay nasa Merkado at nasa Mapa.
 

@@ -107,7 +107,8 @@ describe('an event chat in English', () => {
         expect(screen.getByText('removed by the host')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Remove message from Goer' }).textContent).toBe('Remove');
         expect(screen.getByPlaceholderText('Message everyone going…')).toBeInTheDocument();
-        expect(screen.getByTestId('event-chat-open-event').textContent).toBe('View event');
         expect(screen.getByText('Event chat')).toBeInTheDocument();
+        fireEvent.click(screen.getByTestId('event-chat-menu-toggle'));
+        expect(screen.getByTestId('event-chat-open-event').textContent).toBe('View event');
     });
 });

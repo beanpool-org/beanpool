@@ -4,14 +4,14 @@ title: Bloquear a alguien
 summary: Oculta las publicaciones y mensajes de alguien para no verlos, y reviértelo cuando quieras.
 related: reporting, messages, privacy, getting-help
 help: Personas que has bloqueado. Sus publicaciones y mensajes quedan ocultos; desbloquea a alguien aquí.
-source-hash: 4ba520b93dec17a1
+source-hash: d9e4e1b7f4df3eb0
 ---
 
 ## Cómo bloquear
 
 - En su perfil: toca **⋯** (**Más opciones**), luego **Bloquear** y su nombre. En una app de teléfono antigua, toca **Bloquear**, o **Bloquear** y su nombre más abajo.
 - En una de sus publicaciones o eventos: toca **Bloquear** y su nombre al pie. Una app de teléfono antigua tiene **Bloquear usuario** en una publicación, y no tiene bloqueo en un evento.
-- Desde un chat: toca su nombre en la parte superior para abrir su perfil (la página del emprendimiento, si es un emprendimiento), en el teléfono y en la web, y bloquéale allí. En la app web, un chat con una persona también tiene **Bloquear** en la parte superior.
+- Desde un chat: toca su nombre en la parte superior para abrir su perfil (la página del emprendimiento, si es un emprendimiento), en el teléfono y en la web, y bloquéale allí. En la app web, un chat con una persona también tiene **Bloquear** en su menú **⋮**.
 
 Un cuadro te pide confirmar: toca **Bloquear**. Tiene una casilla, **También denunciar a … ante los moderadores**, que está desmarcada hasta que la tocas. Con la casilla marcada, elige un motivo, y el botón dice **Bloquear y denunciar**. En una app de teléfono antigua, confirma con **Bloquear usuario** (**Bloquear** en la página de un emprendimiento).
 

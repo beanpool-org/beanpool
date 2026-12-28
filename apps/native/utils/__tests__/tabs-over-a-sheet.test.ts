@@ -201,29 +201,36 @@ describe('openPlace: a tapped notice, whose place is known only then', () => {
         expect(nav.real.names()).toEqual(['(tabs)', 'post/[id]']);
     });
 
-    // The root guard (app/_layout.tsx) does both in one go, for a notice from another community: the second asks what is open
-    // before the router has run the first. A push there left a second set of tabs over the first.
-    it.each([['alone', ['/welcome']], ['over the tabs', ['/(tabs)/people', '/welcome']]] as Array<[string, string[]]>)(
-        'straight after the tabs are started, from Welcome %s: a main tab in the one set, a listing over it', async (_name, start) => {
+    // The root guard (app/_layout.tsx) does both in one go, for a notice from another community, and Switch & Join does for the
+    // listing its link was sent from: the second asks what is open before the router has run the first. A push there left a
+    // second set of tabs over the first.
+    it.each([['from Welcome alone', ['/welcome']], ['from Welcome over the tabs', ['/(tabs)/people', '/welcome']], ['from a tab', ['/(tabs)/people']]] as Array<[string, string[]]>)(
+        'straight after the tabs are started, %s: a main tab in the one set, a listing over it', async (_name, start) => {
             await open(...start);
+            const before = nav.real.tabsKey();
             await run(() => { startTabs('/(tabs)'); openPlace('/(tabs)/chats?view=messages' as any); });
             expect(nav.real.names()).toEqual(['(tabs)']);
             expect(shown.at(-1)).toMatchObject({ tab: 'chats', params: { view: 'messages' } });
+            expect(nav.real.tabsKey()).not.toBe(before);
             // Back goes Home from Welcome alone, which is where a switch for a notice leaves the phone (utils/use-communities.ts closes
-            // all to it first). Over older tabs, which no switch leaves, the new ones hold only the notice's own.
-            if (start.length === 1) {
+            // all to it first). With older tabs there, which no switch for a notice leaves, the new ones hold only the notice's own.
+            if (start.join() === '/welcome') {
                 await run(() => nav.real.router.back());
                 expect(nav.real.tab().name).toBe('index');
             }
 
             await open(...start);
+            const under = nav.real.tabsKey();
             await run(() => { startTabs('/(tabs)'); openPlace('/post/p1' as any); });
             expect(nav.real.names()).toEqual(['(tabs)', 'post/[id]']);
+            expect(nav.real.tabsKey()).not.toBe(under);
         });
 });
 
 describe('startTabs: at the start, or after the account or the community changed', () => {
-    it.each([['over the tabs', ['/(tabs)/people', '/rekey-code']], ['over a sheet', ['/(tabs)/people', '/public-profile', '/welcome']], ['alone', ['/welcome']]] as Array<[string, string[]]>)(
+    // On a tab with nothing over it: an invite link tapped there, then Switch & Join. A bare replace only moved within the old
+    // tabs, and People's Invites went on making invites for the community just left.
+    it.each([['over the tabs', ['/(tabs)/people', '/rekey-code']], ['over a sheet', ['/(tabs)/people', '/public-profile', '/welcome']], ['alone', ['/welcome']], ['from a tab', ['/(tabs)/people']]] as Array<[string, string[]]>)(
         '%s: one set of tabs, new, so every tab reads the community in use now; Welcome is never shown on the way', async (_name, start) => {
             await open(...start);
             const before = nav.real.tabsKey();

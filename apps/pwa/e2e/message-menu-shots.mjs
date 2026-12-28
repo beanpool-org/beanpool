@@ -9,14 +9,17 @@
  *   5. the menu: a sheet across the bottom at phone width, a small menu by the message on a wide screen, all on the screen,
  *      every row 48 px or more and every reaction 44 px or more both ways;
  *   6. closed by Escape, by a press beside it and by the browser's Back, the focus is on the message, the thread is where it was
- *      and the chat is still open; Reply leaves the cursor in the message box.
+ *      and the chat is still open; Reply leaves the cursor in the message box;
+ *   7. a message taller than the window, its arrow scrolled off the top or the bottom: its menu, opened from its reactions, by a
+ *      right-click or by Enter, is still all on the screen (review of #3564);
+ *   8. a photo waiting in the DM: Escape closes a message's menu, or the chat's own, and the photo stays; the next one drops it.
  * Prints a table, photographs each, and exits non-zero on any failed check. Nothing here touches a BeanPool node.
  *
  *   node e2e/message-menu-shots.mjs [shots-dir]
  *
  * Run from apps/pwa: Tailwind reads its config from the working directory. Needs @beanpool/core built.
  */
-/* global process, console, document, localStorage, URL, Buffer, innerWidth, innerHeight, matchMedia, getSelection, getComputedStyle */
+/* global process, console, document, localStorage, URL, Buffer, innerWidth, innerHeight, matchMedia, getSelection, getComputedStyle, DataTransfer, File, ClipboardEvent, HTMLTextAreaElement, Event */
 import { createServer } from 'vite';
 import { chromium } from 'playwright';
 import { sealDmLine } from '@beanpool/core';
@@ -37,8 +40,10 @@ const DM = 'c0ffee00-0000-4000-8000-0000000000d1', EVENT = 'c0ffee00-0000-4000-8
 const person = (seed) => { const s = new Uint8Array(32).fill(seed); return { key: bytesToHex(ed25519.getPublicKey(s)), seed: bytesToHex(s) }; };
 const me = person(7), bob = person(9);
 const LONG = 'The trays are ready on the back step. Come by after four, bring the twine if you have it, and the pots too; I will leave the gate open for you.';
+// Past the window's height once "…more" has opened it, and the oldest, so nothing else here moves with it.
+const TALL = Array.from({ length: 60 }, (_, i) => `Bed ${i + 1}: water it on Tuesday.`).join('\n');
 const WORDS = [
-    [bob, 'Could you help me with the raised beds on Saturday?'], [me, 'Of course! What time?'], [bob, LONG], [me, 'Nine suits me.'], [bob, 'Bring gloves.'],
+    [bob, TALL], [bob, 'Could you help me with the raised beds on Saturday?'], [me, 'Of course! What time?'], [bob, LONG], [me, 'Nine suits me.'], [bob, 'Bring gloves.'],
     [me, LONG], [bob, 'The plan is at https://riverside.example/beds'], [me, 'Read it, thanks.'], [bob, 'See you at the hall'], [me, 'I sent this a while ago'], [bob, 'Lovely.'], [me, 'On my way'],
 ];
 const linesOf = (chat) => {
@@ -46,12 +51,13 @@ const linesOf = (chat) => {
     return WORDS.map(([who, text], i) => {
         const id = crypto.randomUUID();
         // The last two are inside the 15 minutes; "I sent this a while ago" is past them, so its Edit is greyed.
-        const at = new Date(Date.now() - (i > 9 ? 12 - i : (12 - i) * 60) * 60_000).toISOString();
+        const left = WORDS.length - i;
+        const at = new Date(Date.now() - (left > 2 ? left * 60 : left) * 60_000).toISOString();
         const body = chat === DM
             ? sealDmLine(text, { myEdPrivHex: who.seed, peerEdPubHex: (who === me ? bob : me).key, conversationId: DM }, { conversationId: DM, senderPubHex: who.key, messageId: id, after, at })
             : { ciphertext: Buffer.from(text).toString('base64'), nonce: 'plaintext-v1' };
         after = id;
-        const metadata = chat !== EVENT && i === 8 ? JSON.stringify({ reactions: [{ emoji: '👍', author: me.key }] }) : undefined;
+        const metadata = chat !== EVENT && (text === TALL || text === 'See you at the hall') ? JSON.stringify({ reactions: [{ emoji: '👍', author: me.key }] }) : undefined;
         return { id, conversationId: chat, authorPubkey: who.key, authorCallsign: who === me ? 'Alice' : 'Bob', ...body, type: 'text', metadata, timestamp: at };
     });
 };
@@ -146,12 +152,13 @@ async function walk(look, phone) {
             await pause(500);
             return down;
         };
-        const menuIs = (s, what) => {
+        /** `far`: its message is not in the window at all, so the menu can't be by it. */
+        const menuIs = (s, what, far = false) => {
             const m = s.menu;
             if (!m) { check(false, `${label}: ${what}: no menu`); return; }
             check(m.x >= 0 && m.y >= 0 && m.r <= s.view.w && m.b <= s.view.h + 1, `${label}: ${what}: the menu is not all on the screen (${Math.round(m.y)} to ${Math.round(m.b)} of ${s.view.h})`);
             if (phone) check(m.w === s.view.w && Math.abs(m.b - s.view.h) <= 1, `${label}: ${what}: not a sheet across the bottom`);
-            else check(m.w <= 360 && s.bubble && m.x < s.bubble.r + 24 && m.r > s.bubble.x - 24 && m.y < s.bubble.b + 24 && m.b > s.bubble.y - 24, `${label}: ${what}: not a small menu by its message`);
+            else if (!far) check(m.w <= 360 && s.bubble && m.x < s.bubble.r + 24 && m.r > s.bubble.x - 24 && m.y < s.bubble.b + 24 && m.b > s.bubble.y - 24, `${label}: ${what}: not a small menu by its message`);
             const low = [...m.rows.filter((b) => b.h < 48), ...m.reactions.filter((b) => b.w < 44 || b.h < 44)];
             check(low.length === 0, `${label}: ${what}: too small: ${low.map((b) => `${b.name} ${Math.round(b.w)}×${Math.round(b.h)}`).join(', ')}`);
             check(m.reactions.length === (kind === 'event' ? 0 : 7), `${label}: ${what}: ${m.reactions.length} reactions`);
@@ -228,6 +235,55 @@ async function walk(look, phone) {
             await page.mouse.click(1200, 90);
             await pause();
             closedOn(await seen(), shut.top, 'On my way', 'a press beside it');
+
+            // The tall message, opened in full, its end by the window's: its arrow is far above, and stays there.
+            const tall = line('Bed 1: water it'), row = tall.locator('xpath=..');
+            const arrowAt = () => tall.getByTestId('message-menu-toggle').evaluate((el) => Math.round(el.getBoundingClientRect().top));
+            // The whole row, its reactions with it: a click on what is out of view would scroll the thread to it first.
+            const show = async (block) => { await row.evaluate((el, b) => el.scrollIntoView({ block: b }), block); await pause(); };
+            await show('end');
+            await tall.getByRole('button', { name: '…more' }).click();
+            await pause();
+            await show('end');
+            const deep = (await seen()).top;
+            check(await arrowAt() < -300, `${label}: the tall message's arrow is not out of the window (${await arrowAt()})`);
+            if (kind !== 'event') {
+                const badge = row.getByRole('button', { name: /^Reactions:/ });
+                for (const [how, open] of [['a click on the reactions of a tall message', () => badge.click()], ['Enter on the reactions of a tall message', async () => { await badge.evaluate((el) => el.focus({ preventScroll: true })); await page.keyboard.press('Enter'); }]]) {
+                    const b = await badge.boundingBox();
+                    await open();
+                    await pause();
+                    s = await seen();
+                    menuIs(s, how);
+                    check(s.menu && s.menu.y < b.y + b.height + 24 && s.menu.b > b.y - 24, `${label}: ${how}: the menu is not by them (${Math.round(s.menu?.y)} to ${Math.round(s.menu?.b)}, they are at ${Math.round(b.y)})`);
+                    if (how.startsWith('a click')) await page.screenshot({ path: path.join(OUT_DIR, `ch8-${kind}-${width}-${look}-tall.png`) });
+                    await page.keyboard.press('Escape');
+                    await pause();
+                    closedOn(await seen(), deep, 'Bed 1: water it', `Escape after ${how}`);
+                }
+            }
+            const t = await tall.boundingBox();
+            await page.mouse.click(Math.round(t.x + 40), Math.round(t.y + t.height - 60), { button: 'right' });
+            await pause();
+            menuIs(await seen(), 'a right-click low on a tall message');
+            await page.keyboard.press('Escape');
+            await pause();
+            closedOn(await seen(), deep, 'Bed 1: water it', 'Escape on a tall message\'s menu');
+            // The focus is on its arrow, above the window; then on a newer message's, below it.
+            await page.keyboard.press('Enter');
+            await pause();
+            menuIs(await seen(), 'Enter, the arrow above the window');
+            await page.keyboard.press('Escape');
+            await line('I sent this a while ago').getByTestId('message-menu-toggle').evaluate((el) => el.focus({ preventScroll: true }));
+            await show('start');
+            const under = await page.evaluate(() => Math.round(document.activeElement.getBoundingClientRect().top - innerHeight));
+            check(under > 0, `${label}: the newer message's arrow is not below the window (${under})`);
+            await page.keyboard.press('Enter');
+            await pause();
+            menuIs(await seen(), 'Enter, the arrow below the window', true);
+            await page.keyboard.press('Escape');
+            await line('On my way').evaluate((el) => el.scrollIntoView({ block: 'end' }));
+            await pause();
         }
         // By keyboard, on the member's own message past its 15 minutes: Edit is there, greyed, with why.
         await line('I sent this a while ago').getByTestId('message-menu-toggle').focus();
@@ -249,6 +305,29 @@ async function walk(look, phone) {
             await page.getByTestId('message-menu-reply').click();
             await pause();
             check((await seen()).focus === 'TEXTAREA' || await page.evaluate(() => document.activeElement.tagName === 'TEXTAREA'), `${label}: Reply left the cursor out of the message box`);
+        }
+        if (kind === 'DM') {
+            const photo = page.getByTestId('chat-image-preview');
+            await page.locator('textarea').evaluate((el) => {
+                const data = new DataTransfer();
+                data.items.add(new File([new Uint8Array(64)], 'beds.png', { type: 'image/png' }));
+                el.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+            });
+            await photo.waitFor();
+            const opens = { 'a message\'s menu': () => line('On my way').getByTestId('message-menu-toggle').focus().then(() => page.keyboard.press('Enter')), 'the chat\'s own menu': () => page.getByTestId('dm-chat-menu-toggle').click() };
+            const menus = page.locator('[data-testid="message-menu"], [data-testid="chat-menu"]');
+            for (const [what, open] of Object.entries(opens)) for (const typed of [false, true]) {
+                await open();
+                await menus.waitFor();
+                // The page draws again under the open menu, as it does when a line comes in: its listener is then the later of the two.
+                if (typed) await page.locator('textarea').evaluate((el) => { Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(el, `${el.value}.`); el.dispatchEvent(new Event('input', { bubbles: true })); });
+                await page.keyboard.press('Escape');
+                await pause();
+                check(await menus.count() === 0 && await photo.count() === 1, `${label}: Escape on ${what}${typed ? ', the page drawn since' : ''}: menus ${await menus.count()}, photo waiting ${await photo.count()}`);
+            }
+            await page.keyboard.press('Escape');
+            await pause();
+            check(await photo.count() === 0, `${label}: Escape with no menu open left the photo waiting`);
         }
         table.push(`| ${label} | ${names.join(', ')} | ${s.menu ? `${Math.round(s.menu.w)} × ${Math.round(s.menu.h)}` : 'none'} | ${s.menu ? Math.round(Math.min(...s.menu.rows.map((r) => r.h))) : ''} | ${s.menu?.reactions.length ? `${s.menu.reactions[0].w.toFixed(1)} × ${Math.round(s.menu.reactions[0].h)}` : 'none'} | ${s.menu?.over > 1 ? `${s.menu.over} px` : 'no'} |`);
         await page.getByTestId('chat-back').click();

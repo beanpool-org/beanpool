@@ -36,6 +36,7 @@ vi.mock('react-native', () => {
         Platform: { OS: 'android', select: (o: Record<string, unknown>) => o.android ?? o.default },
         View: el('div'), Text: el('span'), Pressable: el('button'), SafeAreaView: el('div'), ScrollView: el('div'),
         Modal: ({ visible, children }: { visible: boolean; children?: ReactNode }) => (visible ? createElement('div', null, children) : null),
+        StatusBar: { pushStackEntry: () => ({}), popStackEntry: () => {} },
         StyleSheet: { create: (s: unknown) => s },
         Alert: { alert: vi.fn() },
         Linking: { openSettings: vi.fn() },

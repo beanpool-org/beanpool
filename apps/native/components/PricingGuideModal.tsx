@@ -22,6 +22,8 @@ import { wordsThatFit } from '../utils/words-that-fit';
 // bar and the close button collided with the battery. This one applies real insets.
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useModalKeyboardLift } from './useModalKeyboardLift';
+import { useLookBarModal } from '../utils/use-look-bar-modal';
+import { photoOnCommunity } from '../utils/photo-address';
 import { useScrollFieldIntoView } from './useScrollFieldIntoView';
 import { useTheme, useStyles } from '../app/ThemeContext';
 import { palette } from '../constants/colors';
@@ -61,7 +63,8 @@ interface Props {
 }
 
 export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props) {
-    const { colors } = useTheme();
+    const { colors, theme } = useTheme();
+    const modalVisible = useLookBarModal(isOpen, theme === 'dark');
     // The report box is lifted by the keyboard's height (useModalKeyboardLift), never React Native's KeyboardAvoidingView
     // (iOS-only: on Android the box stayed under the keyboard) and never a nested KeyboardProvider.
     const insets = useSafeAreaInsets();
@@ -76,6 +79,8 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
     const [selectedCategory, setSelectedCategory] = useState<PricingCategory | null>(null);
     /** Read-only rows: the one whose description is showing. */
     const [openItemId, setOpenItemId] = useState<string | null>(null);
+    // Pictures that wouldn't load: the row draws the item's own emoji instead of a blank.
+    const [brokenPictures, setBrokenPictures] = useState<ReadonlySet<string>>(() => new Set());
     const [items, setItems] = useState<PricingGuideItem[]>(DEFAULT_PRICING_CATALOG);
     const [config, setConfig] = useState<PricingConfig>(DEFAULT_PRICING_CONFIG);
     const [loading, setLoading] = useState(false);
@@ -111,7 +116,8 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
                     const data = await res.json();
                     if (isMounted) {
                         if (Array.isArray(data.items) && data.items.length > 0) {
-                            setItems(data.items);
+                            // A matched listing's picture comes as a path on the community: <Image> needs the whole address.
+                            setItems((data.items as PricingGuideItem[]).map((i) => (i.thumbnailUrl ? { ...i, thumbnailUrl: photoOnCommunity(nodeUrl, i.thumbnailUrl) } : i)));
                         }
                         if (data.config) {
                             setConfig(data.config);
@@ -522,8 +528,9 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
                         importantForAccessibility="no-hide-descendants"
                         testID={`pricing-picture-${item.id}`}
                     >
-                        {item.thumbnailUrl ? (
-                            <Image source={{ uri: item.thumbnailUrl }} style={styles.thumbnailImage} resizeMode="cover" />
+                        {item.thumbnailUrl && !brokenPictures.has(item.thumbnailUrl) ? (
+                            <Image source={{ uri: item.thumbnailUrl }} style={styles.thumbnailImage} resizeMode="cover" testID={`pricing-thumb-${item.id}`}
+                                onError={() => setBrokenPictures((b) => new Set(b).add(item.thumbnailUrl!))} />
                         ) : (
                             // A picture, not text: it keeps its size at large text so the name gets the room.
                             <Text style={styles.thumbnailEmoji} allowFontScaling={false}>{item.emoji}</Text>
@@ -577,7 +584,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
 
     return (
         <Modal
-            visible={isOpen}
+            visible={modalVisible}
             animationType="slide"
             presentationStyle="pageSheet"
             // Android's Back: a search first, then from a category to the tiles, from the tiles out. On an iPhone this is the

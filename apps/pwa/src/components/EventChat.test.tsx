@@ -221,18 +221,22 @@ describe('EventDetail chat entry (docs/events-on-the-map.md §3)', () => {
 });
 
 describe('EventChat: the way back to the event (A4)', () => {
-    it('carries a View event button in the header, so a cancelled or ended event can still be opened', async () => {
+    it('carries View event in its ⋮ menu, and its name opens it, so a cancelled or ended event can still be opened', async () => {
         vi.mocked(api.getEventChat).mockResolvedValue(view({
             readOnly: true, canPost: false, eventState: 'cancelled',
             readOnlyReason: 'This event was cancelled. The chat is read-only.',
         }));
         const onOpenEvent = vi.fn();
         renderAt320(<EventChat postId="ev-1" identity={identity} refreshMs={0} onOpenEvent={onOpenEvent} />);
-        const btn = await screen.findByTestId('event-chat-open-event');
+        await screen.findByTestId('event-chat-readonly');
+        fireEvent.click(screen.getByTestId('event-chat-menu-toggle'));
+        const btn = screen.getByTestId('event-chat-open-event');
         expect(btn.textContent).toBe('View event');
         expect(btn.className).toMatch(/min-h-\[48px\]/);
         fireEvent.click(btn);
         expect(onOpenEvent).toHaveBeenCalledTimes(1);
+        fireEvent.click(screen.getByTestId('event-chat-owner'));
+        expect(onOpenEvent).toHaveBeenCalledTimes(2);
     });
 });
 

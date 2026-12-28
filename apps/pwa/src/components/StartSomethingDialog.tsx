@@ -5,6 +5,7 @@ import {
     type StartRowKey,
     type StartNodeFeatures,
 } from '@beanpool/core';
+import { tabStops } from './dialog-focus';
 
 interface Props {
     isOpen: boolean;
@@ -52,9 +53,7 @@ export function StartSomethingDialog({
             if (e.key === 'Tab') {
                 const box = dialogRef.current;
                 if (!box) return;
-                const items = Array.from(box.querySelectorAll<HTMLElement>(
-                    'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
-                ));
+                const items = tabStops(box);
                 if (!items.length) return;
                 const first = items[0];
                 const last = items[items.length - 1];

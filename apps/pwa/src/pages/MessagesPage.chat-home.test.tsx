@@ -7,7 +7,7 @@
  *                                                     words typed and not sent are in the box when that chat opens again.
  *
  * Also: a way in that names a chat still opens it (openConversationId), and one still being found when the member chose Chat
- * does not open over the list; the back arrow keeps the draft too and is its own 44 x 44 target named "Back to chats".
+ * does not open over the list; the back arrow keeps the draft too and is its own 44 x 48 target named "Back to chats".
  */
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -369,16 +369,17 @@ describe('ways in that name a chat still open it', () => {
 });
 
 describe('the back arrow', () => {
-    it('is its own 44 x 44 target named "Back to chats", and keeps the draft', async () => {
+    it('is its own 44 x 48 target named "Back to chats", and keeps the draft', async () => {
         await show({ open: 'dm-kofi', home: 0 });
         await type('back soon');
         const back = await screen.findByTestId('chat-back');
         expect(back).toHaveAccessibleName('Back to chats');
         expect(back.tagName).toBe('BUTTON');
-        expect(back.style.width).toBe('44px');
-        expect(back.style.height).toBe('44px');
+        // The size every chat's Back has now (components/ChatHeader.tsx), an event chat's since 16 Nov: 44 wide, 48 tall.
+        expect(back.className).toMatch(/min-w-\[44px\]/);
+        expect(back.className).toMatch(/min-h-\[48px\]/);
         expect(back.style.minWidth).toBe('44px');
-        expect(back.style.minHeight).toBe('44px');
+        expect(back.style.flexShrink).toBe('0');
         fireEvent.click(back);
         await onTheList('back');
         await show({ open: null, home: 0 });

@@ -22,6 +22,7 @@ import { SampleHeader, sampleDealChip, sampleDeals } from './ShowcasePreviews';
 import { Sentence } from './Sentence';
 import { BillsPanel } from './Bills';
 import { BeansAmount } from './BeansAmount';
+import { tabStops } from './dialog-focus';
 
 /** A marker's own sheet or Start screen (LocalCommunityAction draws them inside the card): its Escape is its own. */
 const MARKER_SHEET = '[data-testid="local-community-sheet"], [data-testid="start-community-screen"]';
@@ -203,9 +204,7 @@ export function MyDealsModal({
                 const container = modalRef.current;
                 if (!container) return;
 
-                const focusable = container.querySelectorAll<HTMLElement>(
-                    'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-                );
+                const focusable = tabStops(container);
                 if (focusable.length === 0) return;
 
                 const first = focusable[0];

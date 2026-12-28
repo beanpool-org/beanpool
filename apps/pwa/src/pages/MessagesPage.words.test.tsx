@@ -193,7 +193,9 @@ describe('Talk on the web in the pseudo-locale', () => {
         // The deal's two actions ask first, and Block on the app's own sheet, in the member's language.
         fireEvent.click(screen.getByRole('button', { name: xx('✅ Release Beans') }));
         fireEvent.click(screen.getByRole('button', { name: xx('Cancel') }));
-        fireEvent.click(screen.getByRole('button', { name: xx('Block user') }));
+        fireEvent.click(screen.getByRole('button', { name: xx('Chat menu') }));
+        expect(bypassing(document.body, { others: OTHERS })).toEqual([]);
+        fireEvent.click(within(screen.getByTestId('chat-menu')).getByRole('button', { name: xx('Block') }));
         expect(said).toEqual([
             xx('Release {n} Beans to the provider? This action is final.').replace('{n}', '3'),
             xx('Cancel this deal? The Beans held in trust go back to you.'),
@@ -246,6 +248,8 @@ describe('Talk on the web in the pseudo-locale', () => {
         const others = [...OTHERS, 'G'];
         expect(bypassing(document.body, { others })).toEqual([]);
 
+        fireEvent.click(screen.getByRole('button', { name: xx('Chat menu') }));
+        expect(bypassing(document.body, { others })).toEqual([]);
         fireEvent.click(screen.getByRole('button', { name: xx('Search this chat') }));
         fireEvent.change(screen.getByPlaceholderText(xx('Search this chat')), { target: { value: 'zzz' } });
         expect(await screen.findByText(xx('No messages in this chat match.'))).toBeInTheDocument();

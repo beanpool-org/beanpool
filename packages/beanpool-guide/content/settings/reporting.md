@@ -30,7 +30,7 @@ A chat with one person is end-to-end encrypted too, but it has no key for one me
 
 A voice message is reported like any other message. Your community's moderators can't play a reported voice message in Settings yet: they see that it was reported, who sent it and your reason. See "Voice messages".
 
-In the web app, a chat with one person has a report button at the top: a flag, with the word **Report** on a wide screen. A member's profile has **Report** under **⋯**, the same as on the phone. Both use the same reasons.
+In the web app, a chat with one person has **Report** in the **⋮** menu at the top right. A member's profile has **Report** under **⋯**, the same as on the phone. Both use the same reasons.
 
 ## What happens next
 

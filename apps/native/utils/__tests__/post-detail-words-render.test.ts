@@ -126,9 +126,9 @@ vi.mock('../../components/MemberAvatar', () => ({ MemberAvatar: () => createElem
 // An event's page is its own screen (components/EventDetail), for the events sweep.
 vi.mock('../../components/EventDetail', () => ({ EventDetail: () => null }));
 vi.mock('../../components/useModalKeyboardLift', () => ({ useModalKeyboardLift: () => ({ lift: 0, maxHeight: 500 }) }));
-const blocks = vi.hoisted(() => ({ calls: [] as unknown[][] }));
+const blocks = vi.hoisted(() => ({ calls: [] as unknown[][], list: [] as string[] }));
 vi.mock('../members-lookup', async (importOriginal) => ({ ...(await importOriginal<typeof import('../members-lookup')>()), memberSeesReports: async () => null }));
-vi.mock('../blocklist', () => ({ blockAndReport: async (...args: unknown[]) => { blocks.calls.push(args); return { made: true, report: args[1] ? 'sent' : 'none' }; }, isUserBlocked: async () => false, getBlockedUsers: async () => [], BLOCKLIST_UPDATED_EVENT: 'blocklist_updated' }));
+vi.mock('../blocklist', () => ({ blockAndReport: async (...args: unknown[]) => { blocks.calls.push(args); return { made: true, report: args[1] ? 'sent' : 'none' }; }, isUserBlocked: async () => false, getBlockedUsers: async () => blocks.list, BLOCKLIST_UPDATED_EVENT: 'blocklist_updated' }));
 const profile = vi.hoisted(() => ({ status: { complete: true, missingName: false, missingAvatar: false } }));
 vi.mock('../profile-status', async (importOriginal) => ({ ...(await importOriginal<typeof import('../profile-status')>()), getProfileStatus: async () => profile.status }));
 const net = vi.hoisted(() => ({ calls: [] as string[], answer: null as null | ((name: string, args: unknown[]) => Promise<unknown> | undefined) }));
@@ -564,6 +564,16 @@ describe("a listing's page in the pseudo-locale: every word on it came through t
 // The photo opens whole (DESIGN-detail-pages-fable.md §2.6, slice DP4; Marty, 7 Nov: "maybe we should? why not"): the page's 4:3
 // frame crops, so a tap shows the SAME photo the page already holds, whole, in the chat's full-screen viewer. No bigger copy
 // exists (memory photos-stay-800px): the viewer gets the photo's own URL, its keys and all.
+describe('a listing by someone the member has blocked (walk of 28 Dec)', () => {
+    afterEach(() => { blocks.list = []; });
+
+    it.each([['not blocked', false], ['blocked from their profile', true]])('%s: Block is offered only while it would do something', async (_name, blocked) => {
+        blocks.list = blocked ? [KOFI.pubkey] : [];
+        await open(HOURLY);
+        expect(host.querySelector('[data-testid="post-block"]') === null).toBe(blocked);
+    });
+});
+
 describe('the photo opens whole', () => {
     const photoButton = (n: number, of: number) => host.querySelector<HTMLElement>(`button[aria-label="Photo ${n} of ${of}"]`);
     const viewer = () => host.querySelector('[data-modal]');

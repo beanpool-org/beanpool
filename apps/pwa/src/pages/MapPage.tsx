@@ -103,6 +103,8 @@ import {
     hostLetsInLabel, hostLetsInHint, hostLetsInOffWarning, hostLetsInDefault, privateNoteHelper,
 } from '../lib/events';
 
+type PinSource = 'mine' | 'pin' | null;
+
 // The map's list read, and whether a listing pushed over the live feed belongs on it (lib/live-posts).
 const MAP_LIST_FILTER = { types: CLIENT_POST_TYPES };
 const fitsMapList = (p: MarketplacePost) => postFitsList(p, MAP_LIST_FILTER);
@@ -355,7 +357,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // The kind of the form Back was pressed on: the chooser shows it pressed. None on a new opening.
     const [chooserFrom, setChooserFrom] = useState<'offer' | 'need' | 'poll' | 'event' | null>(null);
     // The pin as it was when the pin step opened, for its Cancel. Written by openPinStep only, the one way in.
-    const pinBeforeRef = useRef<{ lat: number; lng: number; approximate: boolean; exact: { lat: number; lng: number } | null } | null>(null);
+    const pinBeforeRef = useRef<{ lat: number; lng: number; approximate: boolean; exact: { lat: number; lng: number } | null; source: PinSource } | null>(null);
     // Which opening of the composer this is: a send that answers after the member left it asks and opens nothing.
     const composerSession = useRef(0);
     // The page gone is the form left too.
@@ -377,6 +379,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     const [postLat, setPostLat] = useState<number | null>(null);
     const [postLng, setPostLng] = useState<number | null>(null);
     const [pinDropMode, setPinDropMode] = useState(false);
+    // Which button set that pin: lights "My location" or "Drop a pin". A kept or copied pin doesn't say, and neither is lit.
+    const [pinSource, setPinSource] = useState<PinSource>(null);
     const pinDropMarkerRef = useRef<L.Marker | null>(null);
     const [postApproximate, setPostApproximate] = useState(false);
     // The spot a new pin was placed at, kept while the pin shows Approximate, so the member can still choose it.
@@ -636,7 +640,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         const pin = kept.pin;
         keptPinToDraw.current = pin;
         if (pin) {
-            setPostLat(pin.lat); setPostLng(pin.lng); setPostApproximate(pin.approximate);
+            setPostLat(pin.lat); setPostLng(pin.lng); setPostApproximate(pin.approximate); setPinSource(null);
             exactPinRef.current = null;
             setPinDropMode(false);
         }
@@ -2176,7 +2180,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         setNewPostCashAlsoNeeded(n.cashAlsoNeeded); setNewPostReach(n.reach); setNewPostReachPeers(n.reachPeers);
         putPhotosIn(n.photos); notePhotosLeftOut(0, 0); resetNewPostFocus(n.photos, n.focus); setNewPostPhotoHint(null);
         draftTopicRef.current = n.topic;
-        setPostLat(n.lat); setPostLng(n.lng); setPostApproximate(n.approximate);
+        setPostLat(n.lat); setPostLng(n.lng); setPostApproximate(n.approximate); setPinSource(null);
         exactPinRef.current = n.exact;
         if (n.lat != null && n.lng != null) placePreviewPin(n.lat, n.lng);
         setValidationErrors(new Set());
@@ -2190,7 +2194,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             mapRef.current,
             false,
             (latlng) => {
-                if (turn === pinTurn.current) placeFreshPin(Math.round(latlng.lat * 10000) / 10000, Math.round(latlng.lng * 10000) / 10000);
+                if (turn === pinTurn.current) placeFreshPin(Math.round(latlng.lat * 10000) / 10000, Math.round(latlng.lng * 10000) / 10000, 'mine');
             },
             () => {
                 if (turn === pinTurn.current) openPinStep();
@@ -2201,7 +2205,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     /** The one way into the pin step, whichever door: Drop a pin, or My location failing. The pin there now is what Cancel puts back. */
     function openPinStep() {
         pinTurn.current += 1;
-        pinBeforeRef.current = postLat != null && postLng != null ? { lat: postLat, lng: postLng, approximate: postApproximate, exact: exactPinRef.current } : null;
+        pinBeforeRef.current = postLat != null && postLng != null ? { lat: postLat, lng: postLng, approximate: postApproximate, exact: exactPinRef.current, source: pinSource } : null;
         setPinDropMode(true);
         setPostLat(null);
         setPostLng(null);
@@ -2220,6 +2224,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         setPostLat(before?.lat ?? null);
         setPostLng(before?.lng ?? null);
         setPostApproximate(before?.approximate ?? false);
+        setPinSource(before?.source ?? null);
         exactPinRef.current = before?.exact ?? null;
         if (before) placePreviewPin(before.lat, before.lng);
         else if (pinDropMarkerRef.current) {
@@ -2233,8 +2238,9 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
      * global node) it starts Approximate, rounded to about 100 m, and the member can still choose the exact spot
      * (DESIGN-global-member-privacy-fable.md, director amendment 1 item 3); elsewhere it is the spot, as always.
      */
-    function placeFreshPin(lat: number, lng: number) {
+    function placeFreshPin(lat: number, lng: number, source: PinSource) {
         pinTurn.current += 1;
+        setPinSource(source);
         exactPinRef.current = { lat, lng };
         const at = openMembershipRef.current ? approximateLocation(lat, lng) : { lat, lng };
         setPostLat(at.lat);
@@ -2269,7 +2275,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     function pickAddress(result: AddressResult) {
         const lat = Math.round(result.lat * 10000) / 10000;
         const lng = Math.round(result.lng * 10000) / 10000;
-        placeFreshPin(lat, lng);
+        placeFreshPin(lat, lng, null);
         setPinDropMode(false);
         setValidationErrors(prev => { const n = new Set(prev); n.delete('location'); if (result.shortName) n.delete('event_place'); return n; });
         setEventPlaceName(prev => prev.trim() ? prev : result.shortName.slice(0, EVENT_PLACE_NAME_MAX));
@@ -2317,7 +2323,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         const map = mapRef.current;
         function onMapClick(e: L.LeafletMouseEvent) {
             if (!pinDropMode) return;
-            placeFreshPin(Math.round(e.latlng.lat * 10000) / 10000, Math.round(e.latlng.lng * 10000) / 10000);
+            placeFreshPin(Math.round(e.latlng.lat * 10000) / 10000, Math.round(e.latlng.lng * 10000) / 10000, 'pin');
         }
         map.on('click', onMapClick);
         return () => { map.off('click', onMapClick); };
@@ -2674,6 +2680,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             setEventHost(copy.enterprisePubkey ? `ent:${copy.enterprisePubkey}` : copy.groupId ? `group:${copy.groupId}` : 'me');
             setPostLat(copy.lat);
             setPostLng(copy.lng);
+            setPinSource(null);
             setPostApproximate(false);
             setPinDropMode(false);
             setValidationErrors(new Set());
@@ -2751,6 +2758,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             setEventHostLetsIn(form.hostLetsIn);
             setPostLat(form.lat);
             setPostLng(form.lng);
+            setPinSource(null);
             setPostApproximate(false);
             setPinDropMode(false);
             setValidationErrors(new Set());
@@ -2870,15 +2878,15 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         return (
             <>
             <div className="flex gap-2 mb-2">
-                <button onClick={() => { useMyLocation(); setValidationErrors(prev => { const n = new Set(prev); n.delete('location'); return n; }); }} className={`flex-1 flex flex-col items-center justify-center gap-1 py-3 rounded-xl border transition-all text-sm font-bold shadow-sm ${
+                <button aria-pressed={postLat != null && !pinDropMode && pinSource === 'mine'} onClick={() => { useMyLocation(); setValidationErrors(prev => { const n = new Set(prev); n.delete('location'); return n; }); }} className={`flex-1 flex flex-col items-center justify-center gap-1 py-3 rounded-xl border transition-all text-sm font-bold shadow-sm ${
                     validationErrors.has('location') ? 'border-red-400 bg-red-50 text-red-600 shadow-md ring-1 ring-red-400' 
-                    : (postLat != null && !pinDropMode) ? 'border-emerald-500 bg-emerald-50 text-emerald-700 shadow-md ring-1 ring-emerald-500' : 'border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-600 dark:text-nature-300 hover:bg-nature-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
+                    : (postLat != null && !pinDropMode && pinSource === 'mine') ? 'border-emerald-500 bg-emerald-50 text-emerald-700 shadow-md ring-1 ring-emerald-500' : 'border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-600 dark:text-nature-300 hover:bg-nature-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
                 }`}>
                     <span className="text-xl leading-none">📍</span> {t('My location')}
                 </button>
-                <button onClick={() => { openPinStep(); setValidationErrors(prev => { const n = new Set(prev); n.delete('location'); return n; }); }} className={`flex-1 flex flex-col items-center justify-center gap-1 py-3 rounded-xl border transition-all text-sm font-bold shadow-sm ${
+                <button aria-pressed={pinDropMode || (postLat != null && pinSource === 'pin')} onClick={() => { openPinStep(); setValidationErrors(prev => { const n = new Set(prev); n.delete('location'); return n; }); }} className={`flex-1 flex flex-col items-center justify-center gap-1 py-3 rounded-xl border transition-all text-sm font-bold shadow-sm ${
                     validationErrors.has('location') ? 'border-red-400 bg-red-50 text-red-600 shadow-md ring-1 ring-red-400' 
-                    : pinDropMode ? 'border-blue-500 bg-blue-50 text-blue-700 shadow-md ring-1 ring-blue-500' : 'border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-600 dark:text-nature-300 hover:bg-nature-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
+                    : (pinDropMode || (postLat != null && pinSource === 'pin')) ? 'border-blue-500 bg-blue-50 text-blue-700 shadow-md ring-1 ring-blue-500' : 'border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-600 dark:text-nature-300 hover:bg-nature-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
                 }`}>
                     <span className="text-xl leading-none">📌</span> {t('Drop a pin')}
                 </button>

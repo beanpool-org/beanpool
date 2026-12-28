@@ -13,6 +13,7 @@
  */
 import { router, type Href } from 'expo-router';
 import { isMainTab, openScreens, tabOpened, TABS } from './root-stack';
+import { SHEET_SCREENS } from './screen-showing';
 
 /** Opens a main tab: back to the tabs already there, whatever is open over them, with the tab's own params. */
 export function openTab(href: Href): void {
@@ -46,4 +47,14 @@ export function startTabs(href: Href): void {
     // within them (an invite link tapped there, then Switch & Join).
     if (open && (open.length > 1 || open[0] === TABS)) router.replace('/welcome');
     router.replace(href);
+}
+
+/** Opens a full page (a chat) from a sheet: the sheets close first, so the page is a page, never inside the pop-up. */
+export function openPage(href: Href): void {
+    const open = openScreens();
+    const sheet = open ? open.findIndex((name) => SHEET_SCREENS.includes(name)) : -1;
+    if (open && sheet > 0) router.dismiss(open.length - sheet);
+    // A link opened the app on the sheet, nothing under it: Chats takes its place first, so the chat is a page and Back lands there.
+    if (open && sheet === 0) openTab('/(tabs)/chats');
+    router.push(href);
 }

@@ -50,7 +50,7 @@ import { useCreditGiver } from '../utils/use-credit-giver';
 import { ReadFailed } from '../components/ReadFailed';
 import { trustReadOutcome, type TrustRead } from '../utils/profile-read';
 import { SWITCH_LABEL_MIN_SCALE, switchLines } from '../utils/switch-label';
-import { openTab } from '../utils/open-tab';
+import { openTab, openPage } from '../utils/open-tab';
 
 
 
@@ -932,13 +932,14 @@ export default function PublicProfileScreen() {
                 return;
             }
             const conv = await createConversationApi('dm', [identity.publicKey, pubKeyStr], identity.publicKey);
+            // This profile is a pop-up sheet: the chat opens as a page, not inside it (utils/open-tab.ts).
             if (prefill) {
-                router.push({
+                openPage({
                     pathname: `/chat/${conv.id}`,
                     params: { prefill },
                 });
             } else {
-                router.push(`/chat/${conv.id}`);
+                openPage(`/chat/${conv.id}`);
             }
         } catch (e: any) {
             const isOffline = !e?.message || /off-grid|network|fetch failed|failed to fetch|offline|timeout|abort/i.test(e.message);

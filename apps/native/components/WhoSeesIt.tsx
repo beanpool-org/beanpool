@@ -80,9 +80,11 @@ export function useWhoSeesIt(open: boolean, me: string | undefined, door: GroupD
 }
 
 /** The row, its choices under it once tapped, and why it asks. `everyoneOnly`: why no group can be picked (an enterprise hosts). */
-export function WhoSeesItRow({ who, everyoneOnly }: { who: WhoSeesIt; everyoneOnly?: string }) {
+export function WhoSeesItRow({ who, everyoneOnly, reveal }: { who: WhoSeesIt; everyoneOnly?: string; reveal?: (view: View | null) => void }) {
     const styles = useStyles(makeStyles);
     const [open, setOpen] = useState(false);
+    // The form's `reveal` (useKeepCaretVisible): the row ends each form, so its choices open below what the form shows.
+    const wrap = useRef<View>(null);
     if (!who.shown) return null;
     const value = who.held ? (who.known ? t(AUDIENCE_WORDS.ask) : '…') : who.groupName ?? t(AUDIENCE_WORDS.everyone);
     const option = (id: string, label: string, next: PostAudience) => {
@@ -103,7 +105,7 @@ export function WhoSeesItRow({ who, everyoneOnly }: { who: WhoSeesIt; everyoneOn
         );
     };
     return (
-        <View style={styles.wrap} testID="who-sees-it">
+        <View style={styles.wrap} testID="who-sees-it" ref={wrap}>
             <Pressable
                 testID="who-sees-it-row"
                 accessibilityRole="button"
@@ -117,7 +119,7 @@ export function WhoSeesItRow({ who, everyoneOnly }: { who: WhoSeesIt; everyoneOn
                 <Text style={styles.value}><Text testID="who-sees-it-value">{value}</Text> {open ? '▴' : '▾'}</Text>
             </Pressable>
             {open && (
-                <View style={styles.options} accessibilityRole="radiogroup">
+                <View style={styles.options} accessibilityRole="radiogroup" onLayout={() => reveal?.(wrap.current)}>
                     {option('everyone', t(AUDIENCE_WORDS.everyone), EVERYONE)}
                     {!everyoneOnly && who.groups.map((g) => option(g.id, g.name, audienceOfGroup(g.id)))}
                 </View>

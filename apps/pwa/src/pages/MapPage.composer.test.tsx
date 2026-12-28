@@ -1443,3 +1443,23 @@ describe('SENT: a post goes to exactly who the row showed when the button was pr
         for (const line of sends) expect(line).toMatch(/^if \(alsoOnGlobal && (sent\.)?audienceScope === 'public' && /);
     });
 });
+
+describe('PINS: the button that set the pin is the one lit', () => {
+    const lit = () => [/My location/, /Drop a pin/].map(name => within(form()).getByRole('button', { name }).getAttribute('aria-pressed'));
+    it('Drop a pin, Confirm: Drop a pin, not My location', async () => {
+        await pinned([B]);
+        expect(lit()).toEqual(['false', 'true']);
+    });
+    it('My location: My location', async () => {
+        await pinned([]);
+        await askLocation(); await LOCATE('found');
+        expect(lit()).toEqual(['true', 'false']);
+    });
+    it('the step opened after My location and cancelled: My location again', async () => {
+        await pinned([]);
+        await askLocation(); await LOCATE('found');
+        await press(within(form()).getByRole('button', { name: /Drop a pin/ }));
+        await inStep('Cancel');
+        expect(lit()).toEqual(['true', 'false']);
+    });
+});

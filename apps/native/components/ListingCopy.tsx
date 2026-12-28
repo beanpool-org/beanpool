@@ -14,6 +14,7 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Alert } from '../utils/keyboard-alert';
 import { router } from 'expo-router';
+import { openPage } from '../utils/open-tab';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { askButton, askLine, copyAsk, copyCardLine, copyPriceLine, eventCopyOf, listingFreeTags, t } from '@beanpool/core';
@@ -80,7 +81,7 @@ export function ListingCopyDetail({ post }: { post: any }) {
         setAsking(true);
         try {
             const conv = await createConversationApi('dm', [ask.key, identity.publicKey], identity.publicKey);
-            if (conv) router.push(`/chat/${conv.id}`);
+            if (conv) openPage(`/chat/${conv.id}`);
         } catch (e: any) {
             Alert.alert(t('Error'), e?.message ? signedRequestWords(String(e.message)) : t('Could not reach the node.'));
         } finally {

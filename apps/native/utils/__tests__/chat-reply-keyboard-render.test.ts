@@ -35,6 +35,8 @@ type Said = { height: number; target?: number };
 type Heard = { onStart(e: Said): void; onMove(e: Said): void; onEnd(e: Said): void };
 const keyboard = vi.hoisted(() => ({
     up: false, keepsCursor: false,
+    /** What useKeyboardState tells the screen: down unless a row says otherwise. */
+    stateUp: false,
     /** What the library answers: it changes only as a slide ends. */
     shown: false,
     /** How long after a sheet has left the tree its window is gone: longer on a slow phone. */
@@ -223,7 +225,7 @@ vi.mock('react-native-keyboard-controller', () => {
             setInputMode: () => {}, setDefaultMode: () => {},
         },
         KeyboardEvents: { addListener: (event: string, run: () => void) => keyboard.listen(event, run) },
-        AndroidSoftInputModes: {}, useKeyboardState: (pick?: (s: { isVisible: boolean; height: number }) => unknown) => (pick ? pick({ isVisible: false, height: 0 }) : { isVisible: false, height: 0 }),
+        AndroidSoftInputModes: {}, useKeyboardState: (pick?: (s: { isVisible: boolean; height: number }) => unknown) => (pick ? pick({ isVisible: keyboard.stateUp, height: 0 }) : { isVisible: keyboard.stateUp, height: 0 }),
         useKeyboardHandler: (handler: Partial<Heard>) => { keyboard.heard = { onStart() {}, onMove() {}, onEnd() {}, ...handler }; },
     };
 });
@@ -699,5 +701,24 @@ describe('the hold on the thread\'s place', () => {
         expect([...keyboard.waiting].map((one) => one.event)).toContain('keyboardDidShow');
         await act(async () => { root.render(null as unknown as Parameters<Root['render']>[0]); });
         expect(keyboard.waiting.size).toBe(0);
+    });
+});
+
+describe('a locked group chat\'s fixed encryption note (walk of 1.4.12, 320 dp at 1.3x)', () => {
+    afterEach(() => { keyboard.stateUp = false; });
+    const NOTE = 'End-to-end encrypted';
+
+    it.each([['down', false], ['up', true]] as const)('with the keyboard %s', async (_way, up) => {
+        keyboard.stateUp = up;
+        standIn({
+            getGroupChat: { messages: [], canPost: true, isConvenor: false, readOnly: false, encryption: {} },
+            fetchGroupDetails: null,
+            groupScreenKeyringFor: { seenLocked: async () => false, noteShownRoster: () => {}, serveMissing: async () => {}, sync: async () => null },
+        });
+        await draw(createElement(GroupChatView as any, { kind: 'group', id: 'g1', initialName: 'Bakers' }));
+        for (let i = 0; i < 100 && !host.querySelector('input'); i++) await wait(20);
+        expect(box()).toBeTruthy();
+        for (let i = 0; i < 100 && !up && !host.textContent!.includes(NOTE); i++) await wait(20);
+        expect(host.textContent!.includes(NOTE)).toBe(!up);
     });
 });

@@ -59,7 +59,7 @@ const realLoad = (Module as any)._load;
 };
 afterAll(() => { (Module as any)._load = realLoad; });
 
-import { applyDelta, clearDB, getDb, getTransactions } from '../db';
+import { applyDelta, clearDB, getActionableDeals, getDb, getTransactions } from '../db';
 
 const EGGS = '7d566ff8'.padEnd(64, 'a');
 const MILL = '1c2d3e4f'.padEnd(64, 'b');
@@ -141,5 +141,20 @@ describe("the phone's Ledger names an enterprise", () => {
         await applyDelta({ transactions: [row('t1', EGGS, { name: 'Riverside Eggs' })] });
         await clearDB();
         expect(sql.prepare('SELECT COUNT(*) AS n FROM ledger_accounts').get()).toEqual({ n: 0 });
+    });
+
+    // Walk of 1.4.12 (B5): a held row and Chat's deal line for a deal with an enterprise named nobody.
+    it.each(['a listing of theirs carries it', 'a payment to them brought it'])('names the enterprise on the other side of a deal, on the Ledger and in Chat, where %s', async (how) => {
+        for (const table of ['posts', 'marketplace_transactions', 'conversations', 'conversation_participants']) sql.exec(`DELETE FROM ${table}`);
+        sql.prepare("INSERT INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, amount_c, status, post_title) VALUES ('d1', 'p1', ?, ?, 10, 'pending', 'eggs')").run(ME, EGGS);
+        sql.prepare("INSERT INTO transactions (id, from_pubkey, to_pubkey, amount_c, timestamp) VALUES ('h1', ?, 'escrow_d1', 10, '2026-12-27T10:00:01.000Z')").run(ME);
+        sql.prepare("INSERT INTO conversations (id, type) VALUES ('c1', 'dm')").run();
+        for (const key of [ME, EGGS]) sql.prepare("INSERT INTO conversation_participants (conversation_id, public_key) VALUES ('c1', ?)").run(key);
+        const named = async () => [(await getTransactions(ME)).find((r) => r.id === 'h1')!.deal!.name, (await getActionableDeals(ME))[0]?.peerCallsign];
+        globalThis.fetch = vi.fn(async () => new Response('no', { status: 500 })) as typeof fetch;
+        expect(await named()).toEqual([null, null]);
+        if (how.startsWith('a listing')) sql.prepare("INSERT INTO posts (id, type, category, title, description, author_pubkey, carried_callsign) VALUES ('p1', 'offer', 'food', 'eggs', 'eggs', ?, 'Riverside Eggs')").run(EGGS);
+        else sql.prepare("INSERT INTO ledger_accounts (public_key, enterprise, name) VALUES (?, 1, 'Riverside Eggs')").run(EGGS);
+        expect(await named()).toEqual(['Riverside Eggs', 'Riverside Eggs']);
     });
 });

@@ -130,7 +130,8 @@ vi.mock('react-native-safe-area-context', () => ({
 }));
 vi.mock('react-native-keyboard-controller', () => {
     const pass = ({ children }: { children?: unknown }) => createElement('div', null, children as any);
-    return { KeyboardAvoidingView: pass, KeyboardAwareScrollView: pass, KeyboardController: { dismiss: async () => {} }, useKeyboardState: () => false };
+    const aware = ({ children, bottomOffset }: { children?: unknown; bottomOffset?: number }) => createElement('div', { 'data-bottom-offset': bottomOffset }, children as any);
+    return { KeyboardAvoidingView: pass, KeyboardAwareScrollView: aware, KeyboardController: { dismiss: async () => {} }, useKeyboardState: () => false };
 });
 vi.mock('expo-crypto', async () => {
     const { randomBytes } = await import('node:crypto');
@@ -922,6 +923,16 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
     };
     /** The page's own red button: the list's row has more words than these. */
     const deleteButton = () => Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Delete my account')!;
+
+    it('Delete my account: with the keyboard up, the form keeps the button under the name box above it (walk of 1.4.12)', async () => {
+        const offset = () => Number(host.querySelector('[data-bottom-offset]')!.getAttribute('data-bottom-offset'));
+        await renderIn('en');
+        expect(offset()).toBe(16);
+        await goTo('leaving'); await click(row('Delete my account', 'en'), 'Delete my account');
+        await settle();
+        // The block under the name box as this harness lays it out (40), the stack's gap (12) and a little air (8).
+        expect(offset()).toBe(60);
+    });
 
     it('Delete my account: one screen, section 2.5, with what this phone keeps; every word through t()', async () => {
         await openDelete('xx');

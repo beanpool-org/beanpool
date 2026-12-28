@@ -9,6 +9,7 @@ import { palette } from '../constants/colors';
 import { useTheme, useStyles, type ThemeContextType } from '../app/ThemeContext';
 import { HAS_MAPS_KEY } from '../utils/maps';
 import { pageSheetTopInset } from '../utils/modal-safe-area';
+import { useLookBarModal } from '../utils/use-look-bar-modal';
 import { radiusWords } from '../utils/market-filters';
 import { darkMapStyle, mapSchemeKey } from '../utils/map-scheme';
 import { t, tn } from '@beanpool/core';
@@ -39,10 +40,12 @@ interface RadiusPickerModalProps {
 
 export function RadiusPickerModal({ visible, initialRadius, initialLat, initialLng, onApply, onCancel, onReset }: RadiusPickerModalProps) {
     const { colors, theme } = useTheme();
+    const modalVisible = useLookBarModal(visible, theme === 'dark');
     const styles = useStyles(makeStyles);
     const defaultRadius = 20;
     // Android draws this pageSheet full-screen under the status bar; see utils/modal-safe-area.
     const topInset = pageSheetTopInset(Platform.OS, useSafeAreaInsets().top);
+    const insets = useSafeAreaInsets();
     const mapRef = useRef<MapView | null>(null);
 
     const getInitialIndex = (rad: number | null) => {
@@ -119,7 +122,7 @@ export function RadiusPickerModal({ visible, initialRadius, initialLat, initialL
     };
 
     return (
-        <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onCancel}>
+        <Modal visible={modalVisible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onCancel}>
             <View style={styles.container}>
                 <View style={[styles.header, { paddingTop: HEADER_PAD_TOP + topInset }]}>
                     <Pressable onPress={onCancel} accessibilityRole="button" accessibilityLabel={t('Cancel location picker')} style={styles.headerBtn}>
@@ -177,7 +180,8 @@ export function RadiusPickerModal({ visible, initialRadius, initialLat, initialL
                     </Pressable>
                 </View>
 
-                <View style={styles.bottomPanel}>
+                {/* Clear of Android's three-button bar and the home indicator: the Modal is drawn under both. */}
+                <View style={[styles.bottomPanel, { paddingBottom: Math.max(40, insets.bottom + 16) }]} testID="radius-bottom-panel">
                     <View style={styles.radiusHeaderRow}>
                         <Text style={styles.radiusLabel}>{t('Search radius')}</Text>
                         <Text style={styles.radiusValue}>{radiusWords(radius)}</Text>

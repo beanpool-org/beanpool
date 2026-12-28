@@ -148,6 +148,8 @@ async function openGroupChat(page, node, name) {
     await page.goto(`${node.origin}/app`, { waitUntil: 'load' });
     await page.addStyleTag({ content: `html { font-size: ${TEXT_SCALE * 100}% !important; }` });
     await page.getByRole('button', { name: /Chat/ }).first().click({ timeout: 30_000 });
+    // Group chats have a tab of their own in the list of chats.
+    await page.getByTestId('conversation-filter-chips').getByText('Groups', { exact: true }).click({ timeout: 30_000 });
     await page.getByText(name, { exact: true }).first().click({ timeout: 30_000 });
     await page.getByPlaceholder('Message...').waitFor({ timeout: 30_000 });
     await page.getByTestId('group-chat-notice').waitFor({ timeout: 30_000 });

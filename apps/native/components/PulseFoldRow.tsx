@@ -26,7 +26,7 @@ export function PulseFoldRow({ fold, onToggle }: { fold: PulseFold<PulseFeedItem
             accessibilityLabel={words.line}
         >
             <MemberAvatar avatarUrl={fold.first.avatarUrl} pubkey={fold.ownerPubkey} callsign={words.name} size={28} />
-            <View style={styles.words}>
+            <View style={[styles.words, words.rtl && styles.wordsRtl]}>
                 {before ? <Text style={[styles.text, styles.fixed]} numberOfLines={1}>{before}</Text> : null}
                 <Text style={[styles.text, styles.name]} numberOfLines={1} ellipsizeMode="tail">{words.name}</Text>
                 {after ? <Text style={[styles.text, styles.fixed]} numberOfLines={1}>{after}</Text> : null}
@@ -52,6 +52,8 @@ const makeStyles = ({ colors }: { colors: any }) =>
             backgroundColor: colors.surface.card,
         },
         words: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center' },
+        // Arabic, Persian and Urdu: the pieces run from the right, and stay by the picture. The app itself is always left to right.
+        wordsRtl: { flexDirection: 'row-reverse', justifyContent: 'flex-end' },
         text: { fontSize: 14, fontWeight: '600', color: colors.text.body },
         // The number's side of the sentence keeps its width; the name gives way, but never to nothing.
         fixed: { flexShrink: 0 },

@@ -2,6 +2,9 @@
  * The web's Pulse draws at most three posts in a row from one person, the rest of the run as one row (core pulse-fold.ts, the
  * phone's rule; Marty, 28 Dec 2026). What a member sees and taps, over more than two pages and from Home's card.
  */
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { setLanguage } from '@beanpool/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { PulsePage } from './PulsePage';
@@ -98,5 +101,22 @@ describe('the Pulse: three in a row from one person, then folded', () => {
         await screen.findByText('d post 1.');
         const pieces = Array.from(foldRow().querySelector('span.whitespace-pre')!.children).map((e) => [e.textContent, /\btruncate\b/.test(e.className)]);
         expect(pieces).toEqual([['6 more from ', false], ['Damo of the very long valley name', true], ['', false]]);
+    });
+
+    it('in Urdu the pieces run from the right, so a name in that script lands where the sentence puts it', async () => {
+        const direction = () => foldRow().querySelector('span.whitespace-pre')!.getAttribute('dir');
+        vi.mocked(getPulseFeed).mockResolvedValue(feed(damo(1, 9)));
+        show();
+        await screen.findByText('d post 1.');
+        expect(direction()).toBe('ltr');
+        cleanup();
+        setLanguage('ur', [JSON.parse(readFileSync(path.resolve(__dirname, '../../../../packages/beanpool-core/words/ur.json'), 'utf8'))]);
+        try {
+            show();
+            await screen.findByText('d post 1.');
+            expect(direction()).toBe('rtl');
+        } finally {
+            setLanguage('en');
+        }
     });
 });

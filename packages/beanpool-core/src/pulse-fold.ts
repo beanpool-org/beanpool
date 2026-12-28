@@ -16,6 +16,9 @@
 
 import { t, tn } from './words.js';
 
+/** A letter of the Hebrew or Arabic script, its presentation forms included. */
+const RTL_LETTER = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC]/;
+
 /** How many posts in a row one person shows before the rest fold. */
 export const PULSE_RUN_SHOWN = 3;
 
@@ -114,8 +117,12 @@ export function pulseFoldAwaitsNextPage<T>(rows: readonly PulseFoldRow<T>[]): bo
 /**
  * The fold row's words: the whole line for a screen reader, and the same line cut at the name, so a long name can be shortened
  * on screen with the number still showing wherever the language puts it. A number only when it is the whole run's.
+ *
+ * `rtl`: the sentence is written right to left (Arabic, Persian, Urdu), so the screens draw `before` at the right, then the name,
+ * then `after`. Both apps lay everything out left to right, and three pieces laid that way read "Ahmad others from 12". Told
+ * from the sentence itself, not the language: an English sentence shown for want of a translation still goes left to right.
  */
-export function pulseFoldWords<T>(fold: PulseFold<T>, name: string): { line: string; before: string; name: string; after: string } {
+export function pulseFoldWords<T>(fold: PulseFold<T>, name: string): { line: string; before: string; name: string; after: string; rtl: boolean } {
     const NAME = '\u0000';
     const template = fold.more
         ? t('More from {name}', { name: NAME })
@@ -123,5 +130,5 @@ export function pulseFoldWords<T>(fold: PulseFold<T>, name: string): { line: str
     const at = template.indexOf(NAME);
     const before = at < 0 ? template : template.slice(0, at);
     const after = at < 0 ? '' : template.slice(at + NAME.length);
-    return { line: before + name + after, before, name, after };
+    return { line: before + name + after, before, name, after, rtl: RTL_LETTER.test(before + after) };
 }

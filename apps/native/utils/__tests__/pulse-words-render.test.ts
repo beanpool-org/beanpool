@@ -1034,6 +1034,16 @@ describe('the Pulse: three in a row from one person, then folded (core pulse-fol
         expect(damoDrawn()).toEqual([1, 2, 3]);
     });
 
+    it('in Urdu the pieces of the row run from the right, so a name in that script lands where the sentence puts it', async () => {
+        // The words' own box: the one that holds the name's piece.
+        const box = () => Array.from(foldRow()!.querySelectorAll<HTMLElement>('*')).find((e) => e.textContent === 'Damo' && !e.children.length)!.parentElement!;
+        feed.items = damo(1, 9);
+        await renderIn('en', createElement(PulseScreen));
+        expect(box().style.flexDirection).toBe('row');
+        await renderIn('ur', createElement(PulseScreen));
+        expect(box().style.flexDirection).toBe('row-reverse');
+    });
+
     it('a run over three pages: each page the list cannot show is followed by the next with no scroll; the number only once it is true; open stays open', async () => {
         feed.holding = true;
         await renderIn('en', createElement(PulseScreen));

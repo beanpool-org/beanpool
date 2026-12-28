@@ -2,6 +2,7 @@
  * The Pulse draws at most three posts in a row from one person; the rest of the run fold into one row (Marty, 28 Dec 2026).
  * The table: what is drawn for a run of each length, runs that are interrupted, a run over several pages, and what stays open.
  */
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
     pulseFoldAwaitsNextPage, pulseFoldHiding, pulseFoldRows, pulseFoldWords, togglePulseFold,
@@ -160,7 +161,7 @@ describe('pulseFoldWords', () => {
 
     it('the number of posts folded, when the run is finished', () => {
         setLanguage('en');
-        expect(pulseFoldWords(fold(15), 'Damo')).toEqual({ line: '12 more from Damo', before: '12 more from ', name: 'Damo', after: '' });
+        expect(pulseFoldWords(fold(15), 'Damo')).toEqual({ line: '12 more from Damo', before: '12 more from ', name: 'Damo', after: '', rtl: false });
         expect(pulseFoldWords(fold(5), 'Damo').line).toBe('2 more from Damo');
     });
 
@@ -172,6 +173,19 @@ describe('pulseFoldWords', () => {
     it('a name is written as it is, braces and all', () => {
         setLanguage('en');
         expect(pulseFoldWords(fold(5), '{n} {name}').line).toBe('2 more from {n} {name}');
+    });
+
+    it('says when the sentence runs right to left, by the sentence and not the name', async () => {
+        setLanguage('en');
+        expect(pulseFoldWords(fold(5), '\u0623\u062D\u0645\u062F').rtl).toBe(false);
+        try {
+            for (const lang of ['ar', 'fa', 'ur', 'de', 'ja'] as const) {
+                setLanguage(lang, [JSON.parse(readFileSync(new URL(`../../words/${lang}.json`, import.meta.url), 'utf8'))]);
+                for (const more of [false, true]) expect(pulseFoldWords(fold(15, more), 'Damo').rtl, `${lang} ${more}`).toBe(['ar', 'fa', 'ur'].includes(lang));
+            }
+        } finally {
+            setLanguage('en');
+        }
     });
 
     it('goes through the words layer', () => {

@@ -23,8 +23,9 @@ export function PulseFoldRow({ fold, onToggle }: { fold: PulseFold<PulseFeedItem
             <span aria-hidden="true" className="shrink-0 flex">
                 <MemberAvatar avatarUrl={resolveAvatarUrl(fold.first.avatarUrl)} pubkey={fold.ownerPubkey} callsign={words.name} size={28} alt="" />
             </span>
-            {/* The sentence in three pieces, so only the name gives way. The edge spaces are kept (whitespace-pre). */}
-            <span className="min-w-0 flex-1 flex items-center text-sm font-semibold text-text-primary whitespace-pre">
+            {/* The sentence in three pieces, so only the name gives way. The edge spaces are kept (whitespace-pre). In Arabic,
+                Persian and Urdu the pieces run from the right, and stay by the picture (justify-end). */}
+            <span dir={words.rtl ? 'rtl' : 'ltr'} className={`min-w-0 flex-1 flex items-center text-sm font-semibold text-text-primary whitespace-pre ${words.rtl ? 'justify-end' : ''}`}>
                 <span className="shrink-0">{words.before}</span>
                 <span dir="auto" className="min-w-[2ch] truncate">{words.name}</span>
                 <span className="shrink-0">{words.after}</span>

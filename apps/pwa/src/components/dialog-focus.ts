@@ -85,8 +85,10 @@ export function useDialogFocus(dialog: RefObject<HTMLDivElement | null>, onClose
         return () => {
             window.removeEventListener('keydown', onKeyDown);
             if (keepFocus?.current) return;
-            const to = back && back !== document.body && back.isConnected ? back : fallbackRef.current?.();
-            to?.focus?.();
+            // What opened it is where it was, so the page behind stays where it was too: a message's menu opens from words whose
+            // arrow may be scrolled out of view above them, and focus() would scroll the chat to it.
+            if (back && back !== document.body && back.isConnected) back.focus?.({ preventScroll: true });
+            else fallbackRef.current?.()?.focus?.();
         };
     }, [dialog, keepFocus]);
 }

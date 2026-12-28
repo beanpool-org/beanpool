@@ -91,7 +91,7 @@ describe('InvitedByCard', () => {
         await draw({ vouchedInBy: member(null) });
         expect(host.textContent).toContain('🌱 Invited by Olive');
         expect(host.textContent).not.toContain('· owner');
-        expect(host.textContent).toContain('Elder tier · tap to reach out');
+        expect(host.textContent).toContain('Elder level · tap to reach out');
     });
 
     it('on your own profile: "You were invited by"', async () => {

@@ -88,7 +88,7 @@ describe('Enterprise keeper answers (A, G, M)', () => {
     it('a keeper steps down; the server\'s refusal is shown as it says it', async () => {
         vi.spyOn(api, 'getTreasury').mockResolvedValue(treasury());
         vi.spyOn(window, 'confirm').mockReturnValue(true);
-        const refusal = 'This enterprise is 30 beans in debt and your pledge is part of what covers it. You can step down once the debt is down to 10 beans, or once the other keepers pledge 20 beans more.';
+        const refusal = 'This enterprise is 30 in debt and your pledge is part of what covers it. You can step down once the debt is down to 10, or once the other keepers pledge 20 more.';
         const stepSpy = vi.spyOn(api, 'stepDownAsKeeper').mockRejectedValue(new Error(refusal));
         render(<TreasuryDetailPage identity={BOB} pubkey={ENT} onBack={vi.fn()} />);
         await openManage();

@@ -135,7 +135,7 @@ describe('LedgerPage at 320px with 1.3x text', () => {
         for (const row of rows) expect(row).toHaveClass('flex', 'flex-wrap');
     });
 
-    // PR #2020 fix round 2: side by side, the Wallet's Credit line and Commons Pool pushed Commons Pool past the right
+    // PR #2020 fix round 2: side by side, the Wallet's Credit line and The Commons pushed The Commons past the right
     // edge (343 px in a 320 px window). Each tile now asks 9rem, so the pair stacks on a small phone with large text, and
     // can shrink below its words' width; a long number wraps rather than spilling out. Same tiles in preview.
     for (const preview of [false, true]) {

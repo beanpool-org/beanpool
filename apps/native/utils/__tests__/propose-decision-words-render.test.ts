@@ -105,7 +105,7 @@ const submit = async () => {
 describe('the phone propose-a-Decision form names projects and enterprises (§3.1)', () => {
     it('shows the three new effect labels and none of the old ones', () => {
         expect(radio('Remove a lead keeper or project leader')).toBeTruthy();
-        click(button('Commons Pool'));
+        click(button('The Commons'));
         expect(radio('Give Beans to a project or enterprise')).toBeTruthy();
         expect(radio("Pay off a project's or enterprise's debt")).toBeTruthy();
         click(button('Member'));
@@ -131,7 +131,7 @@ describe('the phone propose-a-Decision form names projects and enterprises (§3.
 
     it('the alerts use the new words for a missing project or enterprise', async () => {
         click(radio('Remove a lead keeper or project leader'));
-        type('e.g. Grant 200 beans to the Tool Library', 'Replace the roof lead');
+        type('e.g. Grant 200 Beans to the Tool Library', 'Replace the roof lead');
         type('Explain why this decision is needed, what will be done, and who is responsible.', 'They left town');
         type("Enter the lead keeper or leader's callsign or pubkey...", 'b'.repeat(64));
         await submit();
@@ -139,9 +139,9 @@ describe('the phone propose-a-Decision form names projects and enterprises (§3.
         click(button('New hall roof'));
         await submit();
         expect(created).toEqual([expect.objectContaining({ effect: 'remove_lead_keeper', params: { enterprisePubkey: ROOF, leadPubkey: 'b'.repeat(64) } })]);
-        click(button('Commons Pool'));
+        click(button('The Commons'));
         click(radio("Pay off a project's or enterprise's debt"));
-        type('e.g. Grant 200 beans to the Tool Library', 'Clear the stall debt');
+        type('e.g. Grant 200 Beans to the Tool Library', 'Clear the stall debt');
         type('Explain why this decision is needed, what will be done, and who is responsible.', 'The stall closed');
         await submit();
         expect(alerts.at(-1)?.[0]).toBe('Missing project or enterprise');
@@ -163,7 +163,7 @@ describe('the phone propose form on a Beans-off community ({ beans: false, decis
     });
 
     it('offers only member touch and accepted kinds, no Beans placeholder or words, no pool debt box', () => {
-        expect(button('Commons Pool')).toBeFalsy();
+        expect(button('The Commons')).toBeFalsy();
         expect(button('Member')).toBeTruthy();
 
         // Allowed member effects are present. Not a removal (removal by vote S3): a pause opens that vote, and the form
@@ -188,9 +188,9 @@ describe('the phone propose form on a Beans-off community ({ beans: false, decis
         // Placeholder does not mention Beans
         expect(container.querySelector('input[placeholder*="bean"]')).toBeFalsy();
 
-        // No Commons pool debt box: the form has no removal to show one for
+        // No Commons debt box: the form has no removal to show one for
         expect(container.querySelector('[data-testid="removal-debt-write-off-box"]')).toBeFalsy();
-        expect(text()).not.toMatch(/Commons pool, which holds \d+ beans/i);
+        expect(text()).not.toMatch(/The Commons, which holds \d+ beans/i);
 
         // No Beans words anywhere on the sheet
         expect(text()).not.toMatch(/\bbeans?\b/i);

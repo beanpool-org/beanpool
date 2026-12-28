@@ -482,7 +482,7 @@ async function main(): Promise<void> {
     const dialOff = await change({ knownFloor: { on: false } });
     assert(dialOff.status === 200 && knownFloorSettings().confirmation === false && dialOff.body.shape.settings.knownFloor.value.on === false,
         `the dial off (${show(dialOff)})`);
-    assert(isDeepStrictEqual(toldEach(nMark), [SENT('confirmed members no longer get that credit line, and go back to the credit they have earned.')]), 'members are told');
+    assert(isDeepStrictEqual(toldEach(nMark), [SENT('confirmed members no longer get a credit line for being confirmed, and go back to the credit they have earned.')]), 'members are told');
     nMark = noticeMark();
     const dialOn = await change({ knownFloor: { on: true, floor_c: hc(1500) } }, 'Welcome, neighbours');
     lines = linesSince(mark);

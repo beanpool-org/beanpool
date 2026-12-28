@@ -24,7 +24,7 @@ describe('invitedByLines', () => {
     });
     it('the tier line only when the app gives its tier words', () => {
         expect(invitedByLines(member(null), false).sub).toBeNull();
-        expect(invitedByLines(member(null), false, (t) => `<${t}>`).sub).toBe('<Elder> tier · tap to reach out');
+        expect(invitedByLines(member(null), false, (t) => `<${t}>`).sub).toBe('<Elder> level · tap to reach out');
     });
     it('a password card and the founder name nobody, and the old sentences are gone for every kind', () => {
         const card = invitedByLines({ kind: 'card', publicKey: null, callsign: null, avatarUrl: null, tier: null, role: null }, false);

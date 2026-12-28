@@ -482,7 +482,7 @@ type View = 'lead' | 'paused' | 'windingUp' | 'leadProject' | 'quietProject' | '
 const ACTIONS: Array<{ what: string; view: View; label?: string; button?: string; testID?: string }> = [
     { what: "approve a member's request to keep it", view: 'lead', label: 'Approve Ivo as a keeper' },
     { what: "decline a member's request to keep it", view: 'lead', label: 'Decline Ivo as a keeper' },
-    { what: 'object to a keeper change', view: 'lead', label: 'Object: Adding Zoe as a keeper, backing 10 beans' },
+    { what: 'object to a keeper change', view: 'lead', label: 'Object: Adding Zoe as a keeper, backing 10 Beans' },
     { what: 'remove a keeper', view: 'lead', button: 'Remove Kofi' },
     { what: 'step down', view: 'lead', button: 'Step down as a keeper' },
     { what: 'post its Offer', view: 'lead', button: '🏷️ Post Offer' },

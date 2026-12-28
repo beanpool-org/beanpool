@@ -338,7 +338,7 @@ describe('ProjectsPage small screens (320x640 at 1.3x text)', () => {
         expect(within(tabs).queryByText('Enterprises')).toBeNull();
         expect(within(tabs).getByText('Groups')).toBeInTheDocument();
 
-        for (const text of ['Commons', 'Commons Pool', 'Voice credits', '🌱 Projects', '🏛️ Enterprises', '👥 Chat groups']) {
+        for (const text of ['Commons', 'The Commons', 'Voice credits', '🌱 Projects', '🏛️ Enterprises', '👥 Chat groups']) {
             expect(screen.getByText(text).closest('.sticky')).toBeNull();
         }
     });
@@ -699,11 +699,11 @@ describe('ProjectsPage where the node has no formal Decisions (the global node)'
         expect(kindChips()).toEqual(['All', '👥 Chat groups']);
     });
 
-    it('and with Decisions off and enterprises on: Decide tab in preview, no sample enterprise, the real Commons pool', async () => {
+    it('and with Decisions off and enterprises on: Decide tab in preview, no sample enterprise, the real The Commons', async () => {
         const info = { ...globalInfo, features: { ...globalInfo.features, beans: true, decisions: false, enterprises: true, showcase: true } };
         vi.mocked(communityInfoOnce).mockResolvedValue(info);
         render(<ProjectsPage identity={backerIdentity} />);
-        expect(await screen.findByText('Commons Pool')).toBeInTheDocument();
+        expect(await screen.findByText('The Commons')).toBeInTheDocument();
         expect(screen.queryByTestId('voice-credits-card')).toBeNull();
         expect(screen.queryByTestId('sample-enterprise')).toBeNull();
         expect(sectionTabs()).toHaveLength(2);

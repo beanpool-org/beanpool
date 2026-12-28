@@ -169,7 +169,7 @@ describe('the enterprise page in the pseudo-locale', () => {
         await openManage(xx('Manage'));
         expect(screen.getByText(xx('Keepers ({n})').replace('{n}', '3'))).toBeInTheDocument();
         expect(screen.getByRole('button', { name: xx('Yes, make {name} lead keeper').replace('{name}', 'Cara') })).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: xx('Object: {change}').replace('{change}', xx('Adding {name} as a keeper, backing {n} beans').replace('{name}', 'Gus').replace('{n}', '4')) })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: xx('Object: {change}').replace('{change}', xx('Adding {name} as a keeper, backing {n} Beans').replace('{name}', 'Gus').replace('{n}', '4')) })).toBeInTheDocument();
         expect(onPage + bracketed()).toBeGreaterThan(60);
         expect(clean(INITIALS)).toEqual([]);
 
@@ -215,7 +215,7 @@ describe('the enterprise page in the pseudo-locale', () => {
         // The date in the language's own words too (xx writes its month names as it writes everything).
         const until = formatDate(new Date('2026-12-14T12:00:00.000Z'), 'day-month', { width: 'long' });
         expect(until).not.toBe('14 December');
-        expect(await screen.findByText(xx('Paused for the season. Credit held at {n} beans until {date}.').replace('{n}', '200').replace('{date}', until))).toBeInTheDocument();
+        expect(await screen.findByText(xx('Paused for the season. Credit held at {n} Beans until {date}.').replace('{n}', '200').replace('{date}', until))).toBeInTheDocument();
         expect(screen.getByText(xx('The credit line held for the pause ends in {n} days').replace('{n}', '3'))).toBeInTheDocument();
         expect(screen.getAllByText(xx('⏸️ Paused')).length).toBe(2);
         expect(clean(INITIALS)).toEqual([]);
@@ -365,7 +365,7 @@ describe('the enterprise page in English', () => {
         expect(screen.getAllByText(/^Backing pledge:/).map((e) => e.textContent)).toEqual(['Backing pledge: 5 🫘', 'Backing pledge: 0 🫘']);
         expect(screen.getByText(/^Approved\. Joins when the objection window ends \(2 days/)).toBeInTheDocument();
         expect(screen.getByText('Keeper changes waiting (1)')).toBeInTheDocument();
-        expect(screen.getByText('Adding Gus as a keeper, backing 4 beans')).toBeInTheDocument();
+        expect(screen.getByText('Adding Gus as a keeper, backing 4 Beans')).toBeInTheDocument();
         expect(screen.getByText(/^Active Succession Proposal:/).textContent).toBe('Active Succession Proposal: Move the lead keeper role to Cara');
         expect(screen.getByRole('button', { name: 'No, do not make Cara lead keeper' })).toBeInTheDocument();
         expect(screen.getByText('Keepers (3)')).toBeInTheDocument();

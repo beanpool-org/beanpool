@@ -474,7 +474,7 @@ try {
                 const said = (await page.locator('[data-testid="need-answer-line"]').innerText()).replace(/\s+/g, ' ').trim();
                 if (said !== want) problems.push(`${tag}: the sentence reads "${said}", not "${want}"`);
                 const body = await page.evaluate(() => document.body.innerText);
-                if (/1\.5%|Trust Wallet|Commons Pool|Offer to Fulfill/.test(body)) problems.push(`${tag}: the first screen still carries the fee, the Trust Wallet box or the old words`);
+                if (/1\.5%|Trust Wallet|The Commons|Offer to Fulfill/.test(body)) problems.push(`${tag}: the first screen still carries the fee, the Trust Wallet box or the old words`);
                 if (!body.includes('I can do this')) problems.push(`${tag}: the confirmation is not headed "I can do this"`);
                 await page.locator('[data-testid="need-answer-line"]').scrollIntoViewIfNeeded();
                 await page.waitForTimeout(200);

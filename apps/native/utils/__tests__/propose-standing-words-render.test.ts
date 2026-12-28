@@ -114,7 +114,7 @@ describe('who may propose a Decision, in the phone\'s words: a completed trade o
     });
 });
 
-describe('removal card Commons pool debt line', () => {
+describe('removal card The Commons debt line', () => {
     const removalDecision = {
         id: 'rem-1',
         authorPubkey: 'a'.repeat(64),
@@ -131,7 +131,7 @@ describe('removal card Commons pool debt line', () => {
         params: { memberName: 'BadActor', commonsPool: 50 },
     } as any;
 
-    it('Beans off: removal card does not show Commons pool debt line or warning box', async () => {
+    it('Beans off: removal card does not show The Commons debt line or warning box', async () => {
         await render(createElement(DecideSection, {
             decisions: [removalDecision],
             myPoolVoting: null,
@@ -146,10 +146,10 @@ describe('removal card Commons pool debt line', () => {
             features: { beans: false, decisions: true },
         }));
         expect(host.querySelector('[data-testid="removal-debt-write-off-box"]')).toBeFalsy();
-        expect(text()).not.toMatch(/Commons pool/i);
+        expect(text()).not.toMatch(/The Commons/i);
     });
 
-    it('Beans on: removal card shows Commons pool debt line', async () => {
+    it('Beans on: removal card shows The Commons debt line', async () => {
         await render(createElement(DecideSection, {
             decisions: [removalDecision],
             myPoolVoting: null,
@@ -164,7 +164,7 @@ describe('removal card Commons pool debt line', () => {
             features: { beans: true, decisions: true },
         }));
         expect(host.querySelector('[data-testid="removal-debt-write-off-box"]')).toBeTruthy();
-        expect(text()).toMatch(/Commons pool/i);
+        expect(text()).toMatch(/The Commons/i);
     });
 });
 

@@ -222,10 +222,10 @@ describe('deals (§2.4)', () => {
     it('says held, cancelled, released and the fee lines', () => {
         expect(heldChipLine(1500)).toBe('🤝 15 Beans held in trust');
         expect(heldChipLine(100)).toBe('🤝 1 Bean held in trust');
-        expect(heldForLine(3000, 'day', 2)).toBe('30 Beans are held in trust for 2 days.');
-        expect(heldForLine(100, 'hour', 1)).toBe('1 Bean is held in trust for 1 hour.');
-        expect(heldForLine(1500, 'hour', 1.5)).toBe('15 Beans are held in trust for 1.5 hours.');
-        expect(heldForLine(1500, 'kilo', 1)).toBe('15 Beans are held in trust for 1 kilo.');
+        expect(heldForLine(3000, 'day', 2)).toBe('30 Beans are held in trust, for 2 days of work.');
+        expect(heldForLine(100, 'hour', 1)).toBe('1 Bean is held in trust, for 1 hour of work.');
+        expect(heldForLine(1500, 'hour', 1.5)).toBe('15 Beans are held in trust, for 1.5 hours of work.');
+        expect(heldForLine(1500, 'kilo', 1)).toBe('15 Beans are held in trust, for 1 kilo.');
         expect(heldForLine(1500)).toBe('15 Beans are held in trust.');
         expect(cancelDealQuestion(1500, { name: 'Wren' })).toBe('Cancel this deal? The Beans held in trust go back to Wren.');
         expect(cancelDealQuestion(1500, { you: true })).toBe('Cancel this deal? The Beans held in trust go back to you.');
@@ -343,7 +343,7 @@ describe('deals (§2.4)', () => {
             ar: /لمدة/, bn: /জন্য/, de: /verwahrt für|wird für|werden für/, el: /καταπίστευμα για/, es: /custodia por/, fa: /برای/, fil: /para sa/, fr: /fiducie pour/, hi: /के लिए/,
             id: /jaminan untuk/, it: /garanzia per/, ko: /동안/, ml: /ന് /, pt: /custódia por/, ru: / на \{units\}/, sw: /amana kwa \{units\}/, ta: /க்கு/, tr: /için/, uk: /ться за/, ur: /کے لیے/, vi: /thác cho/,
         };
-        const key = '{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.';
+        const key = '{n} Bean is held in trust, for {units} of work.|{n} Beans are held in trust, for {units} of work.';
         for (const [lang, duration] of Object.entries(DURATION)) {
             for (const form of Object.values(catalog(lang)[key] as Record<string, string>)) {
                 expect(form, lang).not.toMatch(duration);

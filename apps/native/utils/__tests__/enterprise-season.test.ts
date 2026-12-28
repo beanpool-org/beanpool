@@ -35,7 +35,7 @@ describe('state banners every member sees', () => {
             pauseDaysRemaining: 80,
         }), NOW);
         expect(b?.kind).toBe('paused');
-        expect(b?.headline).toBe('Paused for the season. Credit held at 250 beans until 6 December.');
+        expect(b?.headline).toBe('Paused for the season. Credit held at 250 Beans until 6 December.');
         expect(b?.body).toBe('Listings are paused and cannot be bought right now.');
         expect(b?.kind === 'paused' && b.warning).toBeNull();
     });
@@ -43,7 +43,7 @@ describe('state banners every member sees', () => {
     it('paused: falls back to pausedAt + 90 days when the node sends no expiry', () => {
         const pausedAt = new Date(2026, 8, 1, 12).toISOString();
         const b = seasonBanner(enterprise({ paused: true, pausedAt, pausedFloorSnapshot_c: -10000 }), NOW);
-        expect(b?.headline).toBe('Paused for the season. Credit held at 100 beans until 30 November.');
+        expect(b?.headline).toBe('Paused for the season. Credit held at 100 Beans until 30 November.');
     });
 
     it("paused: carries the server's expiry warning, or builds it inside 14 days", () => {
@@ -175,7 +175,7 @@ describe('plain words before the tap', () => {
 
     it('pause names the floor it holds', () => {
         expect(pauseConfirmText(enterprise())).toBe(
-            'Pausing for the season holds your credit line at 300 beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.'
+            'Pausing for the season holds your credit line at 300 Beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.'
         );
     });
 

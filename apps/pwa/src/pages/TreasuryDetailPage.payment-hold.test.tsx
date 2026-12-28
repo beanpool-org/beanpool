@@ -115,7 +115,7 @@ async function pay(kind: Kind) {
     fireEvent.change(amountBox(kind), { target: { value: '20' } });
     await act(async () => { fireEvent.click(payButton(kind)); });
 }
-const WENT: Record<Kind, string> = { pledge: 'Successfully pledged 20 🫘 to Riverside stall!', sweep: 'Successfully swept 20 🫘 to the shared Commons pool.' };
+const WENT: Record<Kind, string> = { pledge: 'Successfully pledged 20 🫘 to Riverside stall!', sweep: 'Successfully swept 20 🫘 to the Commons.' };
 /**
  * The row a held read finds when it went: the member's pledge to the project's escrow, or the sweep's spend to the Commons.
  * Each a new id, as the node's are.

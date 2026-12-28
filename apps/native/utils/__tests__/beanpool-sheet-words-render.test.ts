@@ -267,7 +267,7 @@ describe('the BeanPool sheet in the pseudo-locale: every word on it came through
         // The website's share says its sentence in the member's language, the address as it is.
         const share = host.querySelector(`[aria-label="${pseudoLocalise('Share beanpool.org')}"]`) as HTMLElement;
         await act(async () => { share.click(); });
-        expect(shared.messages).toEqual([xx('BeanPool: trade with your neighbours using beans. {url}', { url: 'https://beanpool.org' })]);
+        expect(shared.messages).toEqual([xx('BeanPool: trade with your neighbours using Beans. {url}', { url: 'https://beanpool.org' })]);
     });
 
     it('a guest, a phone with no community, a connection being checked: each line and its next step', async () => {

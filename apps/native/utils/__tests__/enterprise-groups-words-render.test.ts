@@ -362,7 +362,7 @@ describe('the enterprise page in the pseudo-locale: every word on it came throug
         expect(host.textContent).toContain('see you at the stall');
         expect(host.textContent).toContain('Pay Mia for the oven door');
         // A keeper change in the member's language, and the removed stand-in in the console's discussion.
-        expect(host.textContent).toContain(xx('Adding {name} as a keeper, backing {n} beans').replace('{name}', 'Zoe').replace('{n}', '10'));
+        expect(host.textContent).toContain(xx('Adding {name} as a keeper, backing {n} Beans').replace('{name}', 'Zoe').replace('{n}', '10'));
         expect(host.textContent).toContain(xx('removed by a keeper'));
         expect(host.querySelector('[data-testid="manage-face"]')?.textContent).toContain(xx('Its shopfront'));
         expect(host.querySelector('[data-testid="manage-featured"]')).not.toBeNull();
@@ -529,7 +529,7 @@ describe('the enterprise page in the pseudo-locale: every word on it came throug
         await again('en', consoleScreen());
         expect(bracketed()).toBe(0);
         expect(host.textContent).toContain('PENDING KEEPER REQUESTS (2)');
-        expect(host.textContent).toContain('Adding Zoe as a keeper, backing 10 beans');
+        expect(host.textContent).toContain('Adding Zoe as a keeper, backing 10 Beans');
         expect(host.textContent).toContain('Bid by Ivo · 30 🫘');
         expect(host.textContent).toContain('Worker: Member · 30 🫘 held in trust');
         expect(host.textContent).toContain('Votes among this enterprise\'s keepers. More than half must vote.');

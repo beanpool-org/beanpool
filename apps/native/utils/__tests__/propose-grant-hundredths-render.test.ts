@@ -101,9 +101,9 @@ const submit = async () => {
 
 /** A grant to the roof project, `amount` typed in Beans. */
 async function proposeGrant(amount: string) {
-    click(button('Commons Pool'));
+    click(button('The Commons'));
     click(radio('Give Beans to a project or enterprise'));
-    type('e.g. Grant 200 beans to the Tool Library', 'Fund the roof');
+    type('e.g. Grant 200 Beans to the Tool Library', 'Fund the roof');
     type('Explain why this decision is needed, what will be done, and who is responsible.', 'The hall leaks every winter');
     type('Enter its public key...', ROOF);
     type('e.g. 250', amount);
@@ -139,9 +139,9 @@ describe('a pool grant goes to the node in whole hundredths (params.amount_c)', 
     });
 
     it('a hardship grant goes the same way: params.amount_c', async () => {
-        click(button('Commons Pool'));
+        click(button('The Commons'));
         click(radio('Hardship Grant'));
-        type('e.g. Grant 200 beans to the Tool Library', 'Help after the flood');
+        type('e.g. Grant 200 Beans to the Tool Library', 'Help after the flood');
         type('Explain why this decision is needed, what will be done, and who is responsible.', 'Their kitchen flooded in the storm');
         type('Enter recipient pubkey...', NEIGHBOUR);
         type('e.g. 100', '75.30');

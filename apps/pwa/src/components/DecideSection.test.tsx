@@ -540,7 +540,7 @@ describe('DecideSection in preview mode', () => {
         const previewItem = {
             id: 'sample-decide-1',
             authorPubkey: 'author',
-            title: 'Grant 50 Beans from the Commons pool to Example Valley Bakery for community grain mill repairs',
+            title: 'Grant 50 Beans from the Commons to Example Valley Bakery for community grain mill repairs',
             description: '50 Beans from the pool: Community grain mill repairs.',
             touches: 'pool' as const,
             effect: 'grant_enterprise' as const,

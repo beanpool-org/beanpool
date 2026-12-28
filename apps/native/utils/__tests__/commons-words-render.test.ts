@@ -526,12 +526,12 @@ describe('the Commons in the pseudo-locale: every word on it came through t() (w
 
     it('the Commons info sheet: every tab, the worked example and the process', async () => {
         await renderIn('xx');
-        await click(byLabel(pseudoLocalise('About the Commons Pool')), 'About the Commons Pool');
+        await click(byLabel(pseudoLocalise('About the Commons')), 'About the Commons');
         expect(host.textContent).toContain(pseudoLocalise('Community Commons'));
         expect(host.textContent).toContain(pseudoLocalise('progressive monthly contribution'));
         expect(host.textContent).toContain(pseudoLocalise('{n} credits').replace('{n}', '25'));
         expect(host.textContent).toContain('200 × 0% = 0.0 + 300 × 1.0% = 3.0 + 100 × 1.5% = 1.5');
-        expect(host.textContent).toContain(pseudoLocalise('5. At close, passed Decisions execute automatically — the node transfers approved funds to the enterprise account.'));
+        expect(host.textContent).toContain(pseudoLocalise('5. At close, passed Decisions execute automatically — the node transfers the approved Beans to the enterprise account.'));
         expect(bypassing()).toEqual([]);
     });
 
@@ -692,7 +692,7 @@ describe('the Commons in the pseudo-locale: every word on it came through t() (w
         await click(button('Remove a lead keeper or project leader'), 'Remove a lead');
         expect(host.textContent).toContain(inCapitalsOf(pseudoLocalise('The lead keeper or leader to remove: callsign or public key')));
         expect(byPlaceholder("Enter the lead keeper or leader's callsign or pubkey...")).not.toBeNull();
-        await type(byPlaceholder('e.g. Grant 200 beans to the Tool Library'), 'Replace the lead');
+        await type(byPlaceholder('e.g. Grant 200 Beans to the Tool Library'), 'Replace the lead');
         await type(byPlaceholder('Explain why this decision is needed, what will be done, and who is responsible.'), 'They left');
         // The Egg flock's key: the form knows it for an enterprise (the screen hands it the node's list, #2200), so it
         // asks for its lead keeper.
@@ -701,7 +701,7 @@ describe('the Commons in the pseudo-locale: every word on it came through t() (w
         // No lead named: the form asks for the member first (its lead alert follows only a named one, never reached).
         await click(byLabel(pseudoLocalise('Submit Community Decision')), 'Submit');
         expect(alerts.said).toContain(pseudoLocalise('Please enter or select a valid member callsign or 64-character public key.'));
-        await click(button('Commons Pool'), 'Commons Pool');
+        await click(button('The Commons'), 'The Commons');
         await click(button('Give Beans to a project or enterprise'), 'Give Beans');
         await click(byLabel(pseudoLocalise('Submit Community Decision')), 'Submit');
         expect(alerts.said).toContain(pseudoLocalise('Invalid Amount'));
@@ -715,7 +715,7 @@ describe('the Commons in the pseudo-locale: every word on it came through t() (w
         node.features = GLOBAL;
         await renderIn('xx');
         expect(host.querySelector('[data-testid="commons-preview"]')).not.toBeNull();
-        expect(host.textContent).toContain(pseudoLocalise('Commons pool'));
+        expect(host.textContent).toContain(pseudoLocalise('The Commons'));
         expect(host.textContent).toContain(pseudoLocalise('Pledge'));
         expect(bypassing(), 'Groups').toEqual([]);
         await click(byLabel(pseudoLocalise('Decide Section')), 'Decide');
@@ -737,11 +737,11 @@ describe('the Commons in the pseudo-locale: every word on it came through t() (w
             expect(host.textContent, english).toContain(english);
         }
         await click(byLabel('Decide Section'), 'Decide');
-        for (const english of ['TOUCHES: MEMBER', 'Remove Member', "Dave's balance is −20 beans. Removing them charges that 20 to the Commons pool, which currently holds 500.",
+        for (const english of ['TOUCHES: MEMBER', 'Remove Member', "Dave's balance is −20 Beans. Removing them charges that 20 to the Commons, which currently holds 500.",
             // The pot exactly, as every figure is written (formatHundredths), as the web's card says it: never rounded to 1235.
-            "Balances are private: only the members who can vote in this see Mia's balance and any debt. The Commons pool holds 1,234.50 beans.",
-            'Kofi has no debt. Removing them charges nothing to the Commons pool, which currently holds 1,234.50.', 'Turnout: 4 of 6 votes needed', 'Pending', 'Turnout: 4 of 3 votes needed', 'Met ✅',
-            '30% of 4 members active in the last 30 days (at least 3)', 'Tally: Yes 3 (75%) · No 1', 'Needs 50%', 'Votes: 3 (Cost: 9 credits)',
+            "Balances are private: only the members who can vote in this see Mia's balance and any debt. The Commons holds 1,234.50 Beans.",
+            'Kofi has no debt. Removing them charges nothing to the Commons, which currently holds 1,234.50.', 'Turnout: 4 of 6 votes needed', 'Pending', 'Turnout: 4 of 3 votes needed', 'Met ✅',
+            '30% of 4 members active in the last 30 days (at least 3)', 'Tally: Yes 3 (75%) · No 1', 'Needs 50%', 'Votes: 3 (Cost: 9 voice credits)',
             'You have 16 voice credits: up to 4 votes on this Decision.', 'You voted No (3 votes)', 'Change to Yes', 'Voted No', 'You voted Yes',
             'An admin suspended Ana on 3 Oct 2026. Keep the suspension?', '🔒 Secret ballot: members see the totals, never who voted how.', '3 days left', 'Closing now',
             'Reach The Moon', 'TOUCHES: SKY', 'Keep Suspension?', 'Grant Enterprise', 'Quadratic', '1m1v', 'Vote YES', 'Vote NO',
@@ -946,7 +946,7 @@ describe('the Commons at 320 dp with 1.3× text, in the pseudo-locale', () => {
             expect(span.getAttribute('data-shrink'), label).toBe('1');
             expect(widthOf(longestWord(span.textContent!), 13 * SCALE) * minScale(span), span.textContent!).toBeLessThanOrEqual(half);
         }
-        const stepper = Array.from(host.querySelectorAll('span')).find((s) => (s.textContent ?? '').startsWith(pseudoLocalise('Votes: {count} (Cost: {n} credits)').slice(0, 5)))!;
+        const stepper = Array.from(host.querySelectorAll('span')).find((s) => (s.textContent ?? '').startsWith(pseudoLocalise('Votes: {count} (Cost: {n} voice voice credits)').slice(0, 5)))!;
         expect(stepper.getAttribute('data-shrink')).toBe('1');
         await click(byLabel(pseudoLocalise('Decisions History')), 'History');
         expect(button('Executed')!.parentElement!.getAttribute('data-wrap')).toBe('wrap');
@@ -975,7 +975,7 @@ describe('the Commons at 320 dp with 1.3× text, in the pseudo-locale', () => {
         await click(button('+ Propose a Decision'), 'Propose');
         const title = Array.from(host.querySelectorAll('span')).find((s) => s.textContent === pseudoLocalise('Propose a Community Decision'))!;
         expect(title.getAttribute('data-shrink')).toBe('1');
-        for (const touch of ['Member', 'Commons Pool']) {
+        for (const touch of ['Member', 'The Commons']) {
             const span = Array.from(button(touch)!.querySelectorAll('span')).find((s) => s.textContent === pseudoLocalise(touch))!;
             expect(span.getAttribute('data-shrink'), touch).toBe('1');
         }
@@ -1009,7 +1009,7 @@ describe('the Commons at 320 dp with 1.3× text, in the pseudo-locale', () => {
 
     it('labels in capitals carry them in their words: none is upper-cased by the phone', async () => {
         await renderIn('xx');
-        await click(byLabel(pseudoLocalise('About the Commons Pool')), 'info');
+        await click(byLabel(pseudoLocalise('About the Commons')), 'info');
         await click(byLabel(pseudoLocalise('Decide Section')), 'Decide');
         await click(button('+ Propose a Decision'), 'Propose');
         const transformed = Array.from(host.querySelectorAll('[data-transform]')).map((e) => e.textContent);

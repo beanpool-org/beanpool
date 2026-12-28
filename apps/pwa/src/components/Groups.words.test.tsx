@@ -232,7 +232,7 @@ describe('groups in English', () => {
         await screen.findByText('Zed');
         expect(bracketed()).toBe(0);
         expect(screen.getByText(/Lead convenor:/).textContent).toBe('Lead convenor: Marty (you). Only the lead can remove or demote a convenor, and nobody can remove the lead.');
-        expect(screen.getByText(/A group is a place/).closest('div')!.textContent).toBe('ℹ️ A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust.');
+        expect(screen.getByText(/A group is a place/).closest('div')!.textContent).toBe('ℹ️ A group is a place to talk to some people rather than everyone. It does not hold Beans and does not confer trust.');
         expect(screen.getByText('working group')).toBeInTheDocument();
         expect(screen.getAllByText('request to join')).toHaveLength(2);
         expect(screen.getByText(/^Join Policy:/).textContent).toBe('Join Policy: request to join');
@@ -247,7 +247,7 @@ describe('groups in English', () => {
 
         render(<CreateGroupModal isOpen onClose={() => {}} onCreated={() => {}} />);
         expect(screen.getByText(/A group is a place/).closest('div')!.textContent)
-            .toBe('ℹ️ A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust or voting standing.');
+            .toBe('ℹ️ A group is a place to talk to some people rather than everyone. It does not hold Beans and does not confer trust or voting standing.');
         expect(screen.getByRole('button', { name: 'Create Group (You become Convenor)' })).toBeInTheDocument();
         cleanup();
 

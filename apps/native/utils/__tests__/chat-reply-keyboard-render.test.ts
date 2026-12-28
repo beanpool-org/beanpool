@@ -640,6 +640,38 @@ describe.each([['Android', 'android', false], ['Android 8', 'android', true], ['
 });
 
 /**
+ * The report box has a text box of its own, and the library tells the chat of that keyboard too (ModalAttachedWatcher.kt on
+ * Android, the app-wide notices on an iPhone): typing a report's details took the thread behind it to the newest line.
+ */
+describe.each([['Android', 'android'], ['an iPhone', 'ios']] as const)('a report opened over a thread scrolled up, on %s', (_phone, os) => {
+    it.each([['a one-to-one chat', openDm], ['a group chat', openGroup]] as const)('%s: its own keyboard leaves the thread where it is; after it closes, a tap on the box shows the newest line', async (_name, openChat) => {
+        phone.os = os;
+        await openChat();
+        setKeyboard(true);
+        await wait(SETTLED_MS);
+        const bubble = await bubbleOf('Is the ladder free?');
+        await act(async () => { bubble.click(); bubble.click(); });
+        for (let i = 0; i < 100 && !sheet(); i++) await wait(20);
+        await act(async () => { host.querySelector<HTMLElement>('[data-testid="message-menu-report"]')!.click(); });
+        await wait(SETTLED_MS);
+        expect(host.textContent, 'the report sheet').toContain('Report this message');
+
+        // As it opens, then as the member taps its details box (another box, so an iPhone names another).
+        scrolled.length = 0;
+        act(() => { const k = keyboard.heard!; k.onMove({ height: 0 }); k.onEnd({ height: 0 }); });
+        act(() => { const k = keyboard.heard!; k.onStart({ height: 280, target: 99 }); k.onMove({ height: 140, target: 99 }); k.onMove({ height: 280, target: 99 }); k.onEnd({ height: 280, target: 99 }); });
+        expect(scrolled, 'typing in the report').toEqual([]);
+
+        await act(async () => { host.querySelector<HTMLElement>('button[aria-label="Close"]')!.click(); });
+        await wait(SETTLED_MS);
+        act(() => { const k = keyboard.heard!; k.onMove({ height: 0 }); k.onEnd({ height: 0 }); });
+        expect(scrolled, 'closed').toEqual([]);
+        await tapBox();
+        expect(scrolled, 'a tap on the box').toContain(0);
+    }, 30_000);
+});
+
+/**
  * Saving an edit (walk of 1.4.12, C: an iPhone's thread jumped to the newest line after it). The member is reading older
  * lines: opening Edit, typing the new words and saving them leave the thread where it is, on both phones.
  */

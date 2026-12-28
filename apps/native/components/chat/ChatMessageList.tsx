@@ -50,6 +50,12 @@ interface Props {
     renderMessage: (item: any) => React.ReactElement | null;
     /** Up while a line's menu closes the keyboard, and while Reply or Edit brings it back (useMessageMenu): neither move may take the thread off that line. */
     keepPlaceRef?: KeepPlace;
+    /**
+     * Up while a window with a text box of its own lies over the chat (a report, a rating, a group's page). The library tells
+     * the chat of that keyboard too (Android forwards a Modal's to the main window; an iPhone's notices are the whole app's),
+     * and it is not the chat's: the thread stays where the member left it.
+     */
+    covered?: boolean;
     onAtBottomChange?: (atBottom: boolean) => void;
     /** The oldest loaded message came into view: grow the window by a page. */
     onEndReached?: () => void;
@@ -60,13 +66,13 @@ interface Props {
 }
 
 export function ChatMessageList({
-    listRef, items, styles, renderMessage, keepPlaceRef, onAtBottomChange,
+    listRef, items, styles, renderMessage, keepPlaceRef, covered, onAtBottomChange,
     onEndReached, ListEmptyComponent, ListFooterComponent, contentContainerStyle,
 }: Props) {
     const scrollToBottom = useCallback((animated: boolean) => {
-        if (keepPlaceRef?.current) return;
+        if (keepPlaceRef?.current || covered) return;
         scrollChatToBottom(listRef, animated);
-    }, [listRef, keepPlaceRef]);
+    }, [listRef, keepPlaceRef, covered]);
 
     // Only a keyboard that comes up takes the thread to the newest line. One that goes leaves it where it is: the list grows
     // upwards over its last line, so a member reading older messages keeps their place (walk of 28 Dec 2026). The height says

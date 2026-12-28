@@ -1157,6 +1157,7 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
                 styles={chat}
                 renderMessage={renderMessage}
                 keepPlaceRef={messageMenu.keepPlaceRef}
+                covered={!!reportingMessage || inviteOpen || infoOpen}
                 onAtBottomChange={atBottom => { atBottomRef.current = atBottom; }}
                 // Inverted: the footer is what renders at the visual TOP, above the oldest message.
                 ListFooterComponent={showInvitePrompt ? invitePrompt : null}

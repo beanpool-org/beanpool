@@ -81,14 +81,15 @@ vi.mock('@react-navigation/native', async () => {
     };
 });
 
+/** The phone, and the Modal react-native exports: its own (`native`), or that wrapped as app/_layout.tsx does (`drawn`). */
+const phone = vi.hoisted(() => ({ Platform: { OS: 'ios' }, theme: 'light', native: null as any, drawn: null as any }));
+vi.mock('../../app/ThemeContext', () => ({ useTheme: () => ({ theme: phone.theme }) }));
+
 /**
  * React Native's own StatusBar stack calls (pushStackEntry / popStackEntry, the same stack as above), and its Modal on Android
  * with edge-to-edge: a dialog window of its own, drawn under the status bar, that copies the phone's light/dark bar once,
  * as it opens (ReactModalHostView.showOrUpdate -> updateSystemAppearance, React Native 0.83), and never reads it again.
  */
-/** The phone, and the Modal react-native exports: its own (`native`), or that wrapped as app/_layout.tsx does (`drawn`). */
-const phone = vi.hoisted(() => ({ Platform: { OS: 'ios' }, theme: 'light', native: null as any, drawn: null as any }));
-vi.mock('../../app/ThemeContext', () => ({ useTheme: () => ({ theme: phone.theme }) }));
 vi.mock('react-native', async () => {
     const React = await import('react');
     const StatusBar = {

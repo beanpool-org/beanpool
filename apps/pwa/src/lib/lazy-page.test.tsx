@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { lazyPage } from './lazy-page';
+import { preloadedScripts } from './page-preloads';
 
 // Walk of 28 Dec 2026, row 3: New Post pressed with no connection, its page never opened before, replaced the whole app with
 // "⚠️ BeanPool Error … Unable to preload CSS for /assets/MapPage-….css". The same happens to a page left open while the
@@ -18,10 +19,13 @@ const LINE = "Couldn't reach your community. Check your connection and try again
 const CSS_GONE = () => Promise.reject(new Error('Unable to preload CSS for /assets/MapPage-3yaWYNWa.css'));
 const VERSION = { ok: true, json: async () => ({ version: '1.4.12' }) };
 const reload = vi.fn();
+const stop = vi.fn();
 const realLocation = window.location;
 
 beforeEach(() => {
     reload.mockReset();
+    stop.mockReset();
+    vi.stubGlobal('stop', stop);
     vi.spyOn(console, 'error').mockImplementation(() => {});
     Object.defineProperty(window, 'location', { configurable: true, value: { ...realLocation, reload } });
 });
@@ -90,6 +94,31 @@ describe('lazyPage: a page whose code could not be fetched', () => {
             expect(asked.mock.calls[0][1].signal.aborted).toBe(true);
             await yes();
             expect(reload).not.toHaveBeenCalled();
+            // No reload was on its way: the page's other requests are left alone.
+            expect(stop).not.toHaveBeenCalled();
+        });
+
+        // Second review of #3555: `reload()` leaves the page usable until the new one comes (2 s of 4 on a slow phone line).
+        it('to another tab after the yes, the reload on its way: it is stopped', async () => {
+            const { view, yes } = await ask(<Page onClose={() => {}} />);
+            await yes();
+            expect(reload).toHaveBeenCalledTimes(1);
+            expect(stop).not.toHaveBeenCalled();
+            view.rerender(<AppBoundary><nav>Tabs</nav><input aria-label="A message" /></AppBoundary>);
+            expect(stop).toHaveBeenCalledTimes(1);
+        });
+
+        it('something typed in a panel over the box after the yes: the reload is stopped, once, and can be asked for anew', async () => {
+            const { yes } = await ask(<><Page /><input aria-label="A message" /></>);
+            await yes();
+            const words = screen.getByLabelText('A message');
+            fireEvent.pointerDown(words);
+            fireEvent.click(words);
+            fireEvent.input(words, { target: { value: 'half a message' } });
+            expect(stop).toHaveBeenCalledTimes(1);
+            await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Try again' })); });
+            await yes();
+            expect(reload).toHaveBeenCalledTimes(2);
         });
 
         it.each([
@@ -109,10 +138,11 @@ describe('lazyPage: a page whose code could not be fetched', () => {
         });
     });
 
-    it("where the Map would be, the box is clear of the header that lies over it", async () => {
+    it("where the Map would be, the box is clear of the header that lies over it, at every width", async () => {
         const Page = lazyPage(CSS_GONE as () => Promise<{ default: ComponentType }>);
         draw(<Page />);
-        expect((await screen.findByRole('alert')).parentElement!.className).toContain('pt-[4.25rem] md:pt-4');
+        expect((await screen.findByRole('alert')).parentElement!.className).not.toMatch(/:p[ty]?-/);
+        expect((await screen.findByRole('alert')).parentElement!.className).toMatch(/(^| )pt-\[4\.25rem\]( |$)/);
     });
 
     it('a page drawn over the others can still be closed, and has the focus', async () => {
@@ -144,6 +174,12 @@ describe('lazyPage: otherwise as `lazy`', () => {
         expect(await screen.findByText('THE WHOLE APP FELL: a bug in the page')).toBeInTheDocument();
         expect(screen.queryByRole('alert')).toBeNull();
     });
+});
+
+it('no page opened later has its scripts preloaded: WebKit keeps a failed one across a reload, and Try again could not help', () => {
+    expect(preloadedScripts('assets/MapPage-a.js', ['assets/leaflet-b.js'], { hostType: 'js' })).toEqual([]);
+    expect(preloadedScripts('assets/index-a.js', ['assets/core-b.js'], { hostType: 'html' })).toEqual(['assets/core-b.js']);
+    expect(readFileSync(join(process.cwd(), 'vite.config.ts'), 'utf8')).toContain('modulePreload: { resolveDependencies: preloadedScripts },');
 });
 
 it("no page or panel uses React's own lazy, which takes the whole app down with it", () => {

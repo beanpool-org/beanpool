@@ -1,4 +1,4 @@
-import { Component, lazy, useEffect, useRef, useState, type ComponentProps, type ComponentType, type ReactNode } from 'react';
+import { Component, lazy, useCallback, useEffect, useRef, useState, type ComponentProps, type ComponentType, type ReactNode } from 'react';
 import { t } from '@beanpool/core';
 import { ReadFailed } from '../components/ReadFailed';
 
@@ -25,6 +25,7 @@ function NotLoaded({ onClose }: { onClose?: () => void }) {
     const [asking, setAsking] = useState(false);
     const box = useRef<HTMLDivElement>(null);
     const asked = useRef<AbortController | null>(null);
+    const coming = useRef(false);
 
     const again = async () => {
         if (asked.current) return;
@@ -33,39 +34,45 @@ function NotLoaded({ onClose }: { onClose?: () => void }) {
         const yes = await answers(mine);
         // Let go of meanwhile (below): nobody is waiting for this answer.
         if (asked.current !== mine) return;
-        // After a yes it stays "asking": the app is on its way.
-        if (yes) { window.location.reload(); return; }
+        // After a yes it stays "asking", and can still be let go of, until the app loaded anew takes this page's place.
+        if (yes) { coming.current = true; window.location.reload(); return; }
         asked.current = null;
         setAsking(false);
     };
 
-    // The answer can take ten seconds, and a reload loses whatever is being typed (an unsent chat message is kept in memory
-    // only). So the question is let go of as soon as the member leaves this box, or does anything outside it: another tab, or
-    // a panel opened over the Map with this box still under it.
+    // The answer can take ten seconds and the app after it longer still, with this page usable all the while; a reload loses
+    // whatever is being typed (an unsent chat message is kept in memory only). So both are let go of as soon as the member
+    // leaves this box, or does anything outside it: another tab, or a panel opened over the Map with this box still under it.
+    const letGo = useCallback(() => {
+        asked.current?.abort();
+        asked.current = null;
+        // A reload already on its way: only this stops it. Never otherwise: it cuts off the page's other requests too.
+        if (coming.current) window.stop();
+        coming.current = false;
+    }, []);
     useEffect(() => {
         if (!asking) return;
-        const letGo = (e: Event) => {
+        const elsewhere = (e: Event) => {
             if (box.current?.contains(e.target as Node)) return;
-            asked.current?.abort();
-            asked.current = null;
+            letGo();
             setAsking(false);
         };
         const does = ['pointerdown', 'click', 'keydown', 'input'] as const;
-        does.forEach(d => window.addEventListener(d, letGo, true));
-        return () => does.forEach(d => window.removeEventListener(d, letGo, true));
-    }, [asking]);
-    useEffect(() => () => { asked.current?.abort(); asked.current = null; }, []);
+        does.forEach(d => window.addEventListener(d, elsewhere, true));
+        return () => does.forEach(d => window.removeEventListener(d, elsewhere, true));
+    }, [asking, letGo]);
+    useEffect(() => letGo, [letGo]);
 
     // Drawn over the others, it takes the keyboard's focus too: the controls it covers were next otherwise.
     const over = !!onClose;
     useEffect(() => { if (over) box.current?.focus(); }, [over]);
 
     const said = <ReadFailed testId="page-not-loaded" onRetry={() => { void again(); }} asking={asking} />;
-    // Where a page would be is the Map's place, and there the header lies over the page (below 768 px): clear of it, as the
-    // Map's own controls are.
-    if (!onClose) return <div ref={box} className="flex-1 w-full max-w-md mx-auto p-4 pt-[4.25rem] md:pt-4" aria-busy={asking}>{said}</div>;
+    // Where a page would be is the Map's place, and there the header lies over the page: clear of it, as the Map's own
+    // controls are.
+    if (!onClose) return <div ref={box} className="flex-1 w-full max-w-md mx-auto p-4 pt-[4.25rem]" aria-busy={asking}>{said}</div>;
     return (
-        <div ref={box} tabIndex={-1} className="page-overlay z-[110] flex flex-col items-center justify-center gap-3 p-4 outline-none" aria-busy={asking}>
+        <div ref={box} tabIndex={-1} className="page-overlay !my-0 z-[110] flex flex-col items-center justify-center gap-3 p-4 outline-none" aria-busy={asking}>
             {said}
             <button type="button" onClick={onClose} className="min-h-[44px] px-4 font-bold text-nature-700 dark:text-nature-200">{t('Close')}</button>
         </div>

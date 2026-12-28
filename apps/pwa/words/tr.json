@@ -4999,5 +4999,6 @@
   "Filters on": "Filtreler açık",
   "Couldn't load your friends just now.": "Arkadaşların şu an yüklenemedi.",
   "🔒 End-to-end encrypted": "🔒 Uçtan uca şifreli",
-  "View profile": "Profili görüntüle"
+  "View profile": "Profili görüntüle",
+  "{kind} · {detail}": "{kind} · {detail}"
 }

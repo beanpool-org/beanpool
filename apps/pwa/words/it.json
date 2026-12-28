@@ -5001,5 +5001,6 @@
   "Filters on": "Filtri attivi",
   "Couldn't load your friends just now.": "Impossibile caricare i tuoi amici in questo momento.",
   "🔒 End-to-end encrypted": "🔒 Crittografia end-to-end",
-  "View profile": "Visualizza profilo"
+  "View profile": "Visualizza profilo",
+  "{kind} · {detail}": "{kind} · {detail}"
 }

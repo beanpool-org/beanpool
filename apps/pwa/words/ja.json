@@ -4819,5 +4819,6 @@
   "Filters on": "フィルター適用中",
   "Couldn't load your friends just now.": "フレンドを読み込めませんでした。",
   "🔒 End-to-end encrypted": "🔒 エンドツーエンド暗号化",
-  "View profile": "プロフィールを見る"
+  "View profile": "プロフィールを見る",
+  "{kind} · {detail}": "{kind} · {detail}"
 }

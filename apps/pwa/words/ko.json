@@ -4819,5 +4819,6 @@
   "Filters on": "필터 켜짐",
   "Couldn't load your friends just now.": "지금은 친구 목록을 불러오지 못했어요.",
   "🔒 End-to-end encrypted": "🔒 종단간 암호화됨",
-  "View profile": "프로필 보기"
+  "View profile": "프로필 보기",
+  "{kind} · {detail}": "{kind} · {detail}"
 }

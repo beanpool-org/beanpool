@@ -5007,5 +5007,6 @@
   "Filters on": "فیلترها روشن",
   "Couldn't load your friends just now.": "بارگیری دوستانتان همین الان انجام نشد.",
   "🔒 End-to-end encrypted": "🔒 رمزگذاری سرتاسری",
-  "View profile": "مشاهده پروفایل"
+  "View profile": "مشاهده پروفایل",
+  "{kind} · {detail}": "{kind} · {detail}"
 }

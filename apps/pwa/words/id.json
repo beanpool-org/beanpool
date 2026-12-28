@@ -4819,5 +4819,6 @@
   "Filters on": "Filter aktif",
   "Couldn't load your friends just now.": "Tidak bisa memuat temanmu saat ini.",
   "🔒 End-to-end encrypted": "🔒 Terenkripsi ujung-ke-ujung",
-  "View profile": "Lihat profil"
+  "View profile": "Lihat profil",
+  "{kind} · {detail}": "{kind} · {detail}"
 }

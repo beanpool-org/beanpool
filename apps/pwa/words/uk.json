@@ -5359,5 +5359,6 @@
   "Filters on": "Фільтри увімк.",
   "Couldn't load your friends just now.": "Зараз не вдалося завантажити ваших друзів.",
   "🔒 End-to-end encrypted": "🔒 Наскрізне шифрування",
-  "View profile": "Переглянути профіль"
+  "View profile": "Переглянути профіль",
+  "{kind} · {detail}": "{kind} · {detail}"
 }

@@ -4999,5 +4999,6 @@
   "Your report about a member has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "Η αναφορά σας για ένα μέλος δεν στάλθηκε ακόμη. Κρατήστε αυτή τη σελίδα ανοιχτή και θα γίνει ξανά προσπάθεια. Αν την κλείσετε, αναφέρετέ το ξανά.",
   "Your report about {name} has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "Η αναφορά σας για το μέλος {name} δεν στάλθηκε ακόμη. Κρατήστε αυτή τη σελίδα ανοιχτή και θα γίνει ξανά προσπάθεια. Αν την κλείσετε, αναφέρετέ το ξανά.",
   "🔒 End-to-end encrypted": "🔒 Κρυπτογραφημένο από άκρο σε άκρο",
-  "View profile": "Προβολή προφίλ"
+  "View profile": "Προβολή προφίλ",
+  "{kind} · {detail}": "{kind} · {detail}"
 }

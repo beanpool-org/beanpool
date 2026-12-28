@@ -4999,5 +4999,6 @@
   "Filters on": "ഫിൽട്ടറുകൾ ഓൺ",
   "Couldn't load your friends just now.": "ഇപ്പോൾ നിങ്ങളുടെ സുഹൃത്തുക്കളെ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല.",
   "🔒 End-to-end encrypted": "🔒 എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തത്",
-  "View profile": "പ്രൊഫൈൽ കാണുക"
+  "View profile": "പ്രൊഫൈൽ കാണുക",
+  "{kind} · {detail}": "{kind} · {detail}"
 }

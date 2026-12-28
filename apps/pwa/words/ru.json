@@ -5359,5 +5359,6 @@
   "Your report about a member has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "Ваша жалоба на участника ещё не отправилась. Не закрывайте эту страницу — попытка повторится. Если закроете её, пожалуйтесь снова.",
   "Your report about {name} has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "Ваша жалоба на {name} ещё не отправилась. Не закрывайте эту страницу — попытка повторится. Если закроете её, пожалуйтесь снова.",
   "🔒 End-to-end encrypted": "🔒 Сквозное шифрование",
-  "View profile": "Открыть профиль"
+  "View profile": "Открыть профиль",
+  "{kind} · {detail}": "{kind} · {detail}"
 }

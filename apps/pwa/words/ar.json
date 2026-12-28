@@ -5727,5 +5727,6 @@
   "Your report about a member has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "لم يُرسل بلاغك عن أحد الأعضاء بعد. أبقِ هذه الصفحة مفتوحة وستُعاد المحاولة. إذا أغلقتها، فأبلغ عنه مجددًا.",
   "Your report about {name} has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "لم يُرسل بلاغك عن {name} بعد. أبقِ هذه الصفحة مفتوحة وستُعاد المحاولة. إذا أغلقتها، فأبلغ عنه مجددًا.",
   "🔒 End-to-end encrypted": "🔒 تشفير تام بين الطرفين",
-  "View profile": "عرض الملف الشخصي"
+  "View profile": "عرض الملف الشخصي",
+  "{kind} · {detail}": "{kind} · {detail}"
 }

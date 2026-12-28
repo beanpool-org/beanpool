@@ -5001,5 +5001,6 @@
   "Your report about a member has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "Sua denúncia sobre um membro ainda não foi enviada. Mantenha esta página aberta para tentar novamente. Se fechá-la, denuncie a pessoa de novo.",
   "Your report about {name} has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "Sua denúncia sobre {name} ainda não foi enviada. Mantenha esta página aberta para tentar novamente. Se fechá-la, denuncie {name} de novo.",
   "🔒 End-to-end encrypted": "🔒 Criptografia de ponta a ponta",
-  "View profile": "Ver perfil"
+  "View profile": "Ver perfil",
+  "{kind} · {detail}": "{kind} · {detail}"
 }

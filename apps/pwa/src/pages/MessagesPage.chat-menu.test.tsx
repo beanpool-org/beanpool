@@ -337,6 +337,8 @@ describe('every chat, every member, every state: the rows of the ⋮, and what e
         const header = back.parentElement as HTMLElement;
         expect(within(header).getAllByRole('button').map((b) => b.dataset.testid)).toEqual(['chat-back', kind.name?.testId, kind.menu].filter(Boolean));
         if (kind.name) { fireEvent.click(screen.getByTestId(kind.name.testId)); kind.name.opens(); }
+        // A muted group's or event's chat says so under its name, as the phone's does.
+        if (['group', 'event'].includes(kind.chat)) expect(/ · muted/.test(header.textContent!), 'muted, under the name').toBe(cell.muted);
 
         const want = kind.rows(cell);
         if (!kind.menu) { expect(want).toEqual([]); expect(kind.before(cell)).toEqual([]); return; }

@@ -4999,5 +4999,6 @@
   "Filters on": "May filter",
   "Couldn't load your friends just now.": "Hindi ma-load ang iyong mga kaibigan ngayon.",
   "🔒 End-to-end encrypted": "🔒 End-to-end encrypted",
-  "View profile": "Tingnan ang profile"
+  "View profile": "Tingnan ang profile",
+  "{kind} · {detail}": "{kind} · {detail}"
 }

@@ -4819,5 +4819,6 @@
   "Your report about a member has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "Báo cáo của bạn về một thành viên chưa gửi được. Hãy giữ trang này mở để hệ thống thử gửi lại. Nếu bạn đóng trang, hãy báo cáo lại họ.",
   "Your report about {name} has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "Báo cáo của bạn về {name} chưa gửi được. Hãy giữ trang này mở để hệ thống thử gửi lại. Nếu bạn đóng trang, hãy báo cáo lại họ.",
   "🔒 End-to-end encrypted": "🔒 Mã hóa đầu cuối",
-  "View profile": "Xem hồ sơ"
+  "View profile": "Xem hồ sơ",
+  "{kind} · {detail}": "{kind} · {detail}"
 }

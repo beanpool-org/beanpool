@@ -4819,5 +4819,6 @@
   "Your report about a member has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "你對一位成員的檢舉尚未送出。請保持此頁面開啟，系統會再次嘗試送出。如果關閉此頁面，請重新檢舉對方。",
   "Your report about {name} has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "你對 {name} 的檢舉尚未送出。請保持此頁面開啟，系統會再次嘗試送出。如果關閉此頁面，請重新檢舉對方。",
   "🔒 End-to-end encrypted": "🔒 端對端加密",
-  "View profile": "查看個人檔案"
+  "View profile": "查看個人檔案",
+  "{kind} · {detail}": "{kind} · {detail}"
 }

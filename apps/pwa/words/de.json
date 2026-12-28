@@ -4999,5 +4999,6 @@
   "Filters on": "Filter aktiv",
   "Couldn't load your friends just now.": "Deine Freunde konnten gerade nicht geladen werden.",
   "🔒 End-to-end encrypted": "🔒 Ende-zu-Ende-verschlüsselt",
-  "View profile": "Profil ansehen"
+  "View profile": "Profil ansehen",
+  "{kind} · {detail}": "{kind} · {detail}"
 }

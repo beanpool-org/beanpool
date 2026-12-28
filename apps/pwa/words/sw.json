@@ -5007,5 +5007,6 @@
   "Filters on": "Vichujio vimewashwa",
   "Couldn't load your friends just now.": "Haikuweza kupakia marafiki wako sasa hivi.",
   "🔒 End-to-end encrypted": "🔒 Imesimbwa mwanzo hadi mwisho",
-  "View profile": "Tazama wasifu"
+  "View profile": "Tazama wasifu",
+  "{kind} · {detail}": "{kind} · {detail}"
 }

@@ -4999,5 +4999,6 @@
   "Filters on": "வடிகட்டிகள் ஆன்",
   "Couldn't load your friends just now.": "உங்கள் நண்பர்களை இப்போது ஏற்ற முடியவில்லை.",
   "🔒 End-to-end encrypted": "🔒 தொடக்கம் முதல் இறுதி வரை குறியாக்கம் செய்யப்பட்டது",
-  "View profile": "சுயவிவரத்தைக் காண்க"
+  "View profile": "சுயவிவரத்தைக் காண்க",
+  "{kind} · {detail}": "{kind} · {detail}"
 }

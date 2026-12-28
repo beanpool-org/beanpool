@@ -209,7 +209,8 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, mute, onSent,
             testId="event-chat-header"
             onBack={onBack}
             title={view?.title ?? t('Event chat')}
-            line={t('Event chat')}
+            // Muted, it says so, as the phone's header does.
+            line={view && mute?.muted ? t('{kind} · {detail}', { kind: t('Event chat'), detail: t('muted', undefined, 'chat') }) : t('Event chat')}
             owner={onOpenEvent ? { onOpen: onOpenEvent, testId: 'event-chat-owner' } : null}
             menu={<ChatMenu key={postId} testId="event-chat-menu-toggle" items={[
                 onOpenEvent && { testId: 'event-chat-open-event', label: t('View event'), onPress: onOpenEvent },

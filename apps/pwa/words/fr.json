@@ -5001,5 +5001,6 @@
   "Your report about a member has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "Votre signalement concernant un membre n'est pas encore parti. Gardez cette page ouverte pour qu'il soit renvoyé. Si vous la fermez, signalez ce membre de nouveau.",
   "Your report about {name} has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "Votre signalement concernant {name} n'est pas encore parti. Gardez cette page ouverte pour qu'il soit renvoyé. Si vous la fermez, signalez {name} de nouveau.",
   "🔒 End-to-end encrypted": "🔒 Chiffrement de bout en bout",
-  "View profile": "Voir le profil"
+  "View profile": "Voir le profil",
+  "{kind} · {detail}": "{kind} · {detail}"
 }

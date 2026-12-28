@@ -5007,5 +5007,6 @@
   "Your report about a member has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "किसी सदस्य के बारे में आपकी रिपोर्ट अभी नहीं गई है। इस पेज को खुला रखें और इसे फिर से आज़माया जाएगा। अगर आप इसे बंद कर देते हैं, तो उनकी फिर से रिपोर्ट करें।",
   "Your report about {name} has not gone yet. Keep this page open and it is tried again. If you close it, report them again.": "{name} के बारे में आपकी रिपोर्ट अभी नहीं गई है। इस पेज को खुला रखें और इसे फिर से आज़माया जाएगा। अगर आप इसे बंद कर देते हैं, तो उनकी फिर से रिपोर्ट करें।",
   "🔒 End-to-end encrypted": "🔒 शुरू से अंत तक सुरक्षित",
-  "View profile": "प्रोफ़ाइल देखें"
+  "View profile": "प्रोफ़ाइल देखें",
+  "{kind} · {detail}": "{kind} · {detail}"
 }

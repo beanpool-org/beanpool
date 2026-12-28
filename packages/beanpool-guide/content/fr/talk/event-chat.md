@@ -3,7 +3,7 @@ slug: event-chat
 title: Chat événement
 summary: Échanger avec l'hôte et tous les participants à un événement.
 related: events, messages, pin-locations, reporting
-source-hash: d816d1b3909789f2
+source-hash: 508178f9aa2840b9
 ---
 
 ## Qui y participe
@@ -25,6 +25,7 @@ Tapez dans **Envoyer un message à tous les participants…** et touchez le bout
 ## Bon à savoir
 
 - Les discussions d'événements ne sont pas chiffrées de bout en bout. L'hôte, tous les participants (lorsque l'hôte valide les accès, ceux qu'il a acceptés), et les personnes administrant le serveur de votre communauté peuvent les lire. La discussion le précise au-dessus du champ de saisie. Comme le serveur peut lire la discussion, il est impossible d'envoyer des photos dans une discussion d'événement.
+- Pour copier un message, touchez-le, puis **Copier**. Avec une souris, cliquez sur la petite flèche à son coin, ou faites un clic droit dessus.
 - L'hôte peut retirer n'importe quel message. Touchez-le, puis **Retirer**. Il indique alors « supprimé par l'hôte ».
 - Une discussion d'événement ne permet ni réponse directe, ni réactions, ni modification, ni suppression de son propre message — à la différence d'un échange individuel ou d'une discussion de groupe. Demandez à l'hôte de retirer un message que vous regrettez. Si vous supprimez votre compte, chaque message écrit par vous ici affichera **Ce message a été supprimé**.
 - Lorsque l'événement prend fin ou est annulé, la discussion passe en lecture seule. La discussion d'un événement récurrent reste ouverte entre les dates : jusqu'à sa dernière date si l'hôte a défini une mention **Jusqu'au**, et jusqu'à ce que l'hôte annule l'événement dans le cas contraire. Trente jours après la fin, elle disparaît.

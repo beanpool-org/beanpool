@@ -3,7 +3,7 @@ slug: web-app
 title: Dùng BeanPool trên trình duyệt web
 summary: Ứng dụng web làm được hầu hết những gì ứng dụng điện thoại làm. Tham gia cộng đồng toàn cầu trên trình duyệt, khôi phục tài khoản, đồng bộ sang điện thoại và các tên nút khác biệt.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: aa32fbd54673080d
+source-hash: d1b26361995c2d39
 ---
 
 ## Cùng một tài khoản, một màn hình khác
@@ -149,7 +149,14 @@ Màn hình 1 của việc tham gia trên trình duyệt cũng nêu điều tươ
 
 ## Cài đặt ứng dụng
 
-Trên máy tính, bạn có thể cài đặt ứng dụng web để nó mở trong cửa sổ riêng, như một ứng dụng, từ dock hoặc thanh tác vụ: hãy tìm biểu tượng cài đặt trên thanh địa chỉ của trình duyệt, hoặc dùng **Cài đặt** → **Cài đặt trên máy tính này**. Đó vẫn là ứng dụng web tại địa chỉ cộng đồng của bạn, không phải một ứng dụng máy tính riêng. Trên điện thoại, hãy dùng ứng dụng điện thoại từ Google Play, App Store hoặc beanpool.org/android: ứng dụng này giữ tài khoản của bạn an toàn, nhận thông báo mà không cần thiết lập thêm gì, và tránh tạo ra tài khoản hoặc biểu tượng thứ hai.
+Trên máy tính, bạn có thể cài đặt ứng dụng web để nó mở trong cửa sổ riêng, như một ứng dụng, từ dock hoặc thanh tác vụ. Đó vẫn là ứng dụng web tại địa chỉ cộng đồng của bạn, không phải một ứng dụng máy tính riêng. Hãy dùng **Cài đặt** → **Cài đặt trên máy tính này**, mục này chỉ các bước cho trình duyệt của bạn:
+
+- **Chrome, Edge và các trình duyệt Chromium khác**: biểu tượng cài đặt trên thanh địa chỉ, hoặc menu của trình duyệt.
+- **Safari trên máy Mac**: trên thanh menu, **Tệp** → **Thêm vào Dock** (macOS Sonoma 14 trở lên).
+- **Firefox trên Windows** (143 trở lên): nút trên thanh địa chỉ để thêm trang web này vào thanh tác vụ.
+- **Firefox trên máy Mac hoặc Linux**: ở đó Firefox không cài được ứng dụng web này. Ứng dụng vẫn hoạt động như vậy trong một tab, và Chrome hoặc Edge (hoặc Safari trên máy Mac) có thể cài đặt nó.
+
+Trên điện thoại, hãy dùng ứng dụng điện thoại từ Google Play, App Store hoặc beanpool.org/android: ứng dụng này giữ tài khoản của bạn an toàn, nhận thông báo mà không cần thiết lập thêm gì, và tránh tạo ra tài khoản hoặc biểu tượng thứ hai.
 
 ## Giữ 12 từ của bạn
 

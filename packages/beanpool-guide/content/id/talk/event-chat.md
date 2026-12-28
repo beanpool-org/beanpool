@@ -3,7 +3,7 @@ slug: event-chat
 title: Obrolan acara
 summary: Mengobrol dengan tuan rumah dan semua orang yang menghadiri acara.
 related: events, messages, pin-locations, reporting
-source-hash: d816d1b3909789f2
+source-hash: 508178f9aa2840b9
 ---
 
 ## Siapa yang ada di dalamnya
@@ -25,6 +25,7 @@ Ketik di **Kirim pesan ke semua yang hadir…** dan ketuk tombol kirim. Kamu dap
 ## Hal yang perlu diketahui
 
 - Obrolan acara tidak dienkripsi dari ujung ke ujung. Penyelenggara, setiap orang yang hadir (jika penyelenggara menyaring izin masuk, mereka yang telah diizinkan masuk oleh penyelenggara), dan orang-orang yang menjalankan server komunitasmu dapat membacanya. Obrolan menyatakan hal itu di atas kotak pesan. Karena server dapat membaca obrolan, foto tidak dapat dikirim di obrolan acara.
+- Untuk menyalin pesan, ketuk pesan itu, lalu **Salin**. Dengan mouse, klik panah kecil di sudutnya, atau klik kanan pesan itu.
 - Penyelenggara dapat menghapus pesan apa pun. Ketuk pesan tersebut, lalu **Hapus**. Pesan kemudian bertuliskan "dihapus oleh penyelenggara".
 - Obrolan acara tidak memiliki fitur balas, reaksi, pengeditan, atau penghapusan pesanmu sendiri — tidak seperti obrolan dengan seseorang atau obrolan grup. Mintalah penyelenggara untuk menghapus pesan yang kamu sesali. Jika kamu menghapus akunmu, setiap pesan yang kamu tulis di sini bertuliskan **Pesan ini telah dihapus**.
 - Ketika acara berakhir atau dibatalkan, obrolan menjadi hanya-baca. Obrolan acara berulang tetap terbuka di antara tanggal-tanggal pelaksanaan: sampai tanggal terakhirnya jika penyelenggara mengatur **Sampai**, dan sampai penyelenggara membatalkan acara jika tidak diatur. Tiga puluh hari setelah selesai, obrolan akan hilang.

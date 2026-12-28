@@ -3,7 +3,7 @@ slug: web-app
 title: Usare BeanPool nel browser web
 summary: L'app web fa quasi tutto ciò che fa l'app per telefono. Accedere alla comunità globale da browser, recuperare l'account con il login, sincronizzarlo sul telefono e dove i pulsanti hanno nomi diversi.
 related: home, the-bean, your-12-words, joining, messages, reporting
-source-hash: aa32fbd54673080d
+source-hash: d1b26361995c2d39
 ---
 
 ## Lo stesso account, uno schermo diverso
@@ -149,7 +149,14 @@ Hai chiesto a un'altra comunità di farti entrare, dalla scheda **Trova la tua c
 
 ## Installarla
 
-Su un computer, puoi installare l'app web così che si apra in una propria finestra, come un'app, dal dock o dalla barra delle applicazioni: cerca l'icona di installazione nella barra degli indirizzi del browser, oppure usa **Impostazioni** → **Installa su questo computer**. Resta comunque l'app web all'indirizzo della tua comunità, non un'app desktop separata. Su un telefono, usa invece l'app per telefono da Google Play, dall'App Store o da beanpool.org/android: protegge il tuo account, riceve le notifiche senza altro da configurare ed evita di creare un secondo account o una seconda icona.
+Su un computer, puoi installare l'app web così che si apra in una propria finestra, come un'app, dal dock o dalla barra delle applicazioni. Resta comunque l'app web all'indirizzo della tua comunità, non un'app desktop separata. Usa **Impostazioni** → **Installa su questo computer**, che mostra i passaggi per il tuo browser:
+
+- **Chrome, Edge e altri browser Chromium**: l'icona di installazione nella barra degli indirizzi, o il menu del browser.
+- **Safari su un Mac**: nella barra dei menu, **File** → **Aggiungi al Dock** (macOS Sonoma 14 o successivo).
+- **Firefox su Windows** (143 o più recente): il pulsante nella barra degli indirizzi che aggiunge questo sito alla barra delle applicazioni.
+- **Firefox su un Mac o su Linux**: lì Firefox non può installarla. Funziona allo stesso modo in una scheda, e Chrome o Edge (o Safari su un Mac) possono installarla.
+
+Su un telefono, usa invece l'app per telefono da Google Play, dall'App Store o da beanpool.org/android: protegge il tuo account, riceve le notifiche senza altro da configurare ed evita di creare un secondo account o una seconda icona.
 
 ## Conserva le tue 12 parole
 

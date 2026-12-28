@@ -4,7 +4,7 @@ title: Nabız Akışı
 summary: Komşularınızın başka yerlerde ürettikleri ve paylaştıkları tek bir akışta.
 related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Komşularınızın paylaştığı bağlantılar tek bir akışta. Açmak için birine dokunun.
-source-hash: e1f03770457af4c5
+source-hash: efb38e0c0e335e46
 ---
 
 ## Nedir
@@ -17,6 +17,8 @@ Nabız, topluluğunuzun üyelerinin diğer sitelerde paylaştıklarını bir ara
 
 - **Komşular:** üyelerin kanallarından gönderiler. Üst kısımdaki düğmeler Yiyecek ve yetiştiricilik veya Onarım ve yeniden kullanım gibi bir konu seçer. **Tümü** her şeyi gösterir.
 - **Nasıl çalışır:** BeanPool'un nasıl çalıştığına dair videolar. "Nasıl çalışır videoları" bölümüne bakın. Telefonda kendi bölümleri vardır; web uygulamasında akışın içinde de bulunurlar ve üst kısımdaki **Nasıl çalışır** yalnızca onları gösterir.
+
+Bir kişinin art arda beş veya daha fazla gönderisi olduğunda ilk üçü görünür, kalanlar **Ana: 12 tane daha** gibi tek bir satırda toplanır; satıra dokununca açılır, tekrar dokununca kapanır.
 
 Yenilemek için aşağı çekin. Web uygulamasında bunun yerine üstteki 🔄 simgesine dokunun.
 

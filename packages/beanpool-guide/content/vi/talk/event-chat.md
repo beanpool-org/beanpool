@@ -3,7 +3,7 @@ slug: event-chat
 title: Chat sự kiện
 summary: Trò chuyện với người tổ chức và tất cả những người tham gia sự kiện.
 related: events, messages, pin-locations, reporting
-source-hash: d816d1b3909789f2
+source-hash: 508178f9aa2840b9
 ---
 
 ## Những ai có mặt trong đoạn chat
@@ -25,6 +25,7 @@ Nhập vào ô **Nhắn tin cho tất cả người tham gia…** và nhấn nú
 ## Những điều nên biết
 
 - Các cuộc trò chuyện sự kiện không được mã hóa đầu cuối. Người tổ chức, tất cả những người tham gia (nơi người tổ chức duyệt người vào, là những người được người tổ chức cho vào), và những người vận hành máy chủ cộng đồng của bạn đều có thể đọc được chúng. Cuộc trò chuyện sẽ thông báo điều đó phía trên ô tin nhắn. Vì máy chủ có thể đọc cuộc trò chuyện, nên không thể gửi ảnh trong cuộc trò chuyện sự kiện.
+- Để sao chép một tin nhắn, nhấn vào nó, rồi nhấn **Sao chép**. Dùng chuột thì nhấp vào mũi tên nhỏ ở góc tin nhắn, hoặc nhấp chuột phải vào tin nhắn.
 - Người tổ chức có thể gỡ bỏ bất kỳ tin nhắn nào. Nhấn vào tin nhắn, sau đó nhấn **Xóa**. Tin nhắn sau đó sẽ hiển thị "đã bị người tổ chức gỡ".
 - Một cuộc trò chuyện sự kiện không có tính năng trả lời, không có biểu cảm, không có chỉnh sửa và không thể xóa tin nhắn của chính bạn — không giống như cuộc trò chuyện với một người hoặc cuộc trò chuyện của nhóm. Hãy nhờ người tổ chức gỡ bỏ điều gì đó mà bạn hối tiếc. Nếu bạn xóa tài khoản của mình, mọi tin nhắn bạn đã viết tại đây sẽ hiển thị **Tin nhắn này đã bị xóa**.
 - Khi sự kiện kết thúc hoặc bị hủy, cuộc trò chuyện sẽ chuyển sang chế độ chỉ đọc. Cuộc trò chuyện của một sự kiện lặp lại vẫn mở giữa các ngày diễn ra: cho đến ngày cuối cùng nếu người tổ chức đặt **Đến ngày**, và cho đến khi người tổ chức hủy sự kiện nếu không đặt. Ba mươi ngày sau khi kết thúc, cuộc trò chuyện sẽ biến mất.

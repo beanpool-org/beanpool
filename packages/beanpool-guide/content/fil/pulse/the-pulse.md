@@ -4,7 +4,7 @@ title: The Pulse
 summary: Kung ano ang ginagawa at ibinabahagi ng mga kapitbahay sa ibang lugar, sa iisang feed.
 related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Mga link na ginawa o ibinahagi ng mga kapitbahay sa ibang lugar, sa iisang feed. I-tap ang isa para buksan ito.
-source-hash: e1f03770457af4c5
+source-hash: efb38e0c0e335e46
 ---
 
 ## Ano ito
@@ -17,6 +17,8 @@ Tinitipon ng Pulse kung ano ang ipinopost ng mga miyembro ng iyong komunidad sa 
 
 - **Mga Kapitbahay:** mga post mula sa mga channel ng mga miyembro. Pinipili ng mga button sa may itaas ang isang paksa, tulad ng Pagkain at pagtatanim o Pag-aayos at muling paggamit. Ipinapakita ng **Lahat** ang lahat.
 - **Paano ito gumagana:** mga video tungkol sa kung paano gumagana ang BeanPool. Tingnan ang "Video: Paano ito gumagana". Sa telepono may sarili silang seksyon; sa web app nasa feed din sila, at ang **Paano ito gumagana** sa may itaas ay nagpapakita lamang sa mga ito.
+
+Kapag may lima o higit pang sunud-sunod na post ang isang tao, lumalabas ang unang tatlo at ang iba ay natitiklop sa isang hanay, gaya ng **12 pa mula kay Ana**, na nagbubukas sa mga ito kapag tinap mo at nagsasara kapag tinap mo ulit.
 
 Hilahin pababa upang i-refresh. Sa web app, i-tap ang 🔄 sa itaas sa halip.
 

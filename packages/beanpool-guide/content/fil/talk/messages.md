@@ -4,7 +4,7 @@ title: Mga Mensahe
 summary: Magsimula ng chat, magpadala ng larawan, sumagot, mag-react, mag-edit, magbura, mag-mute, at ano ang pribado.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Iyong mga chat. Naka-lock nang end-to-end ang chat sa isang tao. I-tap ang chat para buksan ito.
-source-hash: 97586b83d083d97e
+source-hash: b4fc359798ebff85
 ---
 
 ## Iyong mga chat
@@ -68,7 +68,7 @@ Gamitin ang mga ito sa halip na i-type muli ang mensahe: kung nakarating ito sa 
 
 ## Tumugon, mag-react, mag-edit, magbura
 
-Sa telepono, i-tap ang isang mensahe, o pindutin ito nang matagal. May bubukas na menu mula sa ibaba: ang linyang pinili mo, pitong emoji, pagkatapos ay ang mga ito, bawat isa kung saan lang naaangkop:
+I-tap ang isang mensahe, o pindutin ito nang matagal. May bubukas na menu mula sa ibaba: ang linyang pinili mo, pitong emoji, pagkatapos ay ang mga ito, bawat isa kung saan lang naaangkop. Kung may mouse, i-click ang maliit na arrow sa sulok ng mensahe, o i-right-click ang mensahe, at bubukas ang menu sa tabi nito:
 
 - Ang **Sumagot** ay nagko-quote nito sa itaas ng susunod mong isusulat. I-tap ang quote sa isang naipadalang mensahe upang lumukso pabalik sa sinasagot nito.
 - **Ang mga emoji** ang nagre-react dito. I-tap ang isa upang idagdag ito, i-tap muli ang parehong isa upang bawiin. Isang reaksyon para sa bawat isa; ang pag-tap sa iba ay nagpapalit nito. Ipinapakita ang mga reaksyon bilang isang maliit na badge sa ilalim ng mensahe.
@@ -76,9 +76,7 @@ Sa telepono, i-tap ang isang mensahe, o pindutin ito nang matagal. May bubukas n
 - **I-edit**, sa sarili mong mga mensahe, sa loob ng 15 minuto pagkatapos mong ipadala ito. Ipinapakita ng mensahe pagkatapos ang **na-edit**. Hindi maaaring i-edit ang mga larawan.
 - **Burahin**, sa sarili mong mga mensahe, anumang oras — walang limitasyon sa oras. Nagtatanong ito ng **Burahin para sa lahat?** nang isang beses. Ang mensahe ay mababasang **Binura ang mensaheng ito** para sa inyong dalawa, at walang sinuman ang makakapag-react dito o makakatugon dito.
 
-Ang parehong menu ay nasa chat ng isang grupo. Tingnan ang "Mga Grupo". I-tap sa labas nito, o gamitin ang **Bumalik** ng iyong telepono, upang isara ito.
-
-Parehong may **Sumagot**, **Mag-react**, **I-edit** at **Burahin** ang dalawang app (sa web app, maliliit na salita ang mga ito sa bawat mensahe).
+Ang parehong menu ay nasa chat ng isang grupo. Tingnan ang "Mga Grupo". I-tap sa labas nito, o gamitin ang **Bumalik** ng iyong telepono o browser, upang isara ito. Nananatili ang chat kung nasaan ito.
 
 Inaalis din ng pagbura ang mga salita sa server ng iyong komunidad, kaya hindi na kailanman makikita ng isang bagong telepono na magsa-sign in mamaya ang mga ito.
 

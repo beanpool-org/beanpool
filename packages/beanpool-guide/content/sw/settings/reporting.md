@@ -3,7 +3,7 @@ slug: reporting
 title: Kuripoti tatizo
 summary: Waambie wasimamizi wa jumuiya yako kuhusu chapisho, tukio, chapisho la Mwenendo, mradi, biashara, ujumbe kwenye gumzo au chapisho kwenye jukwaa.
 related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
-source-hash: 8d8fb21383a67278
+source-hash: 1637f28852c85f87
 ---
 
 ## Kile unachoweza kuripoti
@@ -13,7 +13,7 @@ source-hash: 8d8fb21383a67278
 - **Tukio:** lifungue na uguse **Ripoti tukio**.
 - **Chapisho la Mwenendo:** gusa bendera iliyo juu yake.
 - **Mradi au biashara ya kijamii:** ifungue na uguse **Ripoti Mradi** au **Ripoti Biashara** chini kabisa.
-- **Ujumbe katika gumzo:** katika gumzo la kikundi au gumzo na mtu mmoja, kwenye simu, gusa ujumbe, kisha **Ripoti** kwenye menyu inayofunguka. Kwenye programu ya wavuti, gusa **Ripoti** chini yake. Unaweza kuripoti ujumbe wa mtu yeyote isipokuwa wako mwenyewe.
+- **Ujumbe katika gumzo:** katika gumzo la kikundi au gumzo na mtu mmoja, gusa ujumbe, kisha **Ripoti** kwenye menyu inayofunguka. Ukiwa na kipanya, bofya mshale mdogo kwenye kona ya ujumbe, au uubofye kulia. Unaweza kuripoti ujumbe wa mtu yeyote isipokuwa wako mwenyewe.
 - **Chapisho kwenye jukwaa:** gusa **⋯** juu yake, kisha **Ripoti**. Tazama "Jukwaa".
 - **Ombi la ujumbe:** gusa **Ripoti** kwenye ombi hilo. Hii pia humzuia mtu aliyelituma. Ikiwa amefuta ujumbe, au jumuiya yako haiupokei, ripoti yako kumhusu huenda bila maneno yake. Bado anabaki amezuiwa.
 

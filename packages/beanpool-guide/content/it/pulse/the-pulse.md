@@ -4,7 +4,7 @@ title: The Pulse
 summary: Cosa creano e condividono altrove i tuoi vicini, raccolto in un unico feed.
 related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Link condivisi o creati dai tuoi vicini altrove, in un solo feed. Tocca per aprirli.
-source-hash: e1f03770457af4c5
+source-hash: efb38e0c0e335e46
 ---
 
 ## Che cos'è
@@ -17,6 +17,8 @@ Il Polso raccoglie ciò che i membri della tua comunità pubblicano su altri sit
 
 - **Vicini:** post provenienti dai canali dei membri. I pulsanti in alto permettono di scegliere un argomento, come Cibo e coltivazione o Riparazione e riuso. **Tutti** mostra tutto.
 - **Come funziona:** video su come funziona BeanPool. Vedi "Video Come funziona". Sul telefono hanno una propria corsia; nell'app web si trovano anche nel feed, e **Come funziona** in alto mostra solo quelli.
+
+Quando una persona ha cinque o più post di fila, si vedono i primi tre e gli altri si raccolgono in un'unica riga, come **Altri 12 da Ana**, che li apre quando la tocchi e li richiude quando la tocchi di nuovo.
 
 Trascina verso il basso per aggiornare. Nell'app web, tocca invece 🔄 in alto.
 

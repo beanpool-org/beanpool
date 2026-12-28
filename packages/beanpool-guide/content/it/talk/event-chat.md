@@ -3,7 +3,7 @@ slug: event-chat
 title: Chat di eventi
 summary: Parla con gli organizzatori e con tutti i partecipanti all'evento.
 related: events, messages, pin-locations, reporting
-source-hash: d816d1b3909789f2
+source-hash: 508178f9aa2840b9
 ---
 
 ## Chi vi partecipa
@@ -25,6 +25,7 @@ Digita in **Invia un messaggio a tutti i partecipanti…** e tocca il pulsante d
 ## Informazioni utili
 
 - Le chat degli eventi non sono crittografate end-to-end. L'organizzatore, tutti i partecipanti (laddove sia richiesta l'approvazione, coloro che sono stati ammessi) e le persone che gestiscono il server della tua comunità possono leggerle. La chat lo segnala sopra la casella del messaggio. Poiché il server può leggere la chat, non è possibile inviare foto nella chat di un evento.
+- Per copiare un messaggio, toccalo, poi **Copia**. Con un mouse, fai clic sulla freccetta nel suo angolo, o fai clic destro su di esso.
 - L'organizzatore può rimuovere qualsiasi messaggio. Toccalo, poi tocca **Rimuovi**. Mostrerà quindi "rimosso dall'organizzatore".
 - Una chat di evento non prevede risposte ai singoli messaggi, né reazioni, modifiche o eliminazione autonoma del proprio messaggio — a differenza di una chat con una persona o di una chat di gruppo. Chiedi all'organizzatore di rimuovere ciò che preferisci cancellare. Se elimini il tuo account, ogni messaggio scritto da te qui riporterà **Questo messaggio è stato eliminato**.
 - Quando l'evento si conclude o viene annullato, la chat diventa di sola lettura. La chat di un evento ricorrente rimane aperta tra una data e l'altra: fino all'ultima data se l'organizzatore ha impostato **Fino a**, e finché l'organizzatore non annulla l'evento in caso contrario. Trascorsi 30 giorni dalla conclusione, la chat scompare.

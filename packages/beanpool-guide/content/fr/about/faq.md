@@ -3,7 +3,7 @@ slug: faq
 title: Questions
 summary: Réponses courtes aux questions les plus posées par les membres.
 related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
-source-hash: 292be03c700fe69f
+source-hash: e17a161fa2a31221
 ---
 
 ## Qui gère ma communauté ?
@@ -82,4 +82,4 @@ Vous pouvez supprimer votre compte dans les Paramètres. Terminez ou annulez d'a
 
 ## Quelque chose ne va pas ou pourrait être amélioré. À qui m'adresser ?
 
-Pour les problèmes avec une personne ou un échange, parlez-en aux administrateurs de votre communauté. Pour signaler une annonce, un événement ou une publication du Pouls, touchez le drapeau **🚩 Signaler** (sur le téléphone, le bouton d'une annonce indique **Signaler l'annonce**). Dans la discussion d'un groupe, touchez un message puis **Signaler** pour le signaler (dans l'application web, **Signaler** en dessous). Dans l'application web, une discussion avec une personne propose également **Signaler** dans son menu **⋮**. Les administrateurs de votre communauté en sont informés. Choisissez **Protection de l'enfance** si un enfant peut être en danger. Voir « Signaler un problème ». Pour soumettre des idées concernant l'application elle-même, visitez beanpool.org.
+Pour les problèmes avec une personne ou un échange, parlez-en aux administrateurs de votre communauté. Pour signaler une annonce, un événement ou une publication du Pouls, touchez le drapeau **🚩 Signaler** (sur le téléphone, le bouton d'une annonce indique **Signaler l'annonce**). Dans la discussion d'un groupe, touchez un message puis **Signaler** pour le signaler (avec une souris, faites un clic droit dessus). Dans l'application web, une discussion avec une personne propose également **Signaler** dans son menu **⋮**. Les administrateurs de votre communauté en sont informés. Choisissez **Protection de l'enfance** si un enfant peut être en danger. Voir « Signaler un problème ». Pour soumettre des idées concernant l'application elle-même, visitez beanpool.org.

@@ -3,7 +3,7 @@ slug: faq
 title: Sorular
 summary: Üyelerin en çok sorduğu sorulara kısa ve net yanıtlar.
 related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
-source-hash: 292be03c700fe69f
+source-hash: e17a161fa2a31221
 ---
 
 ## Topluluğumu kim yönetiyor?
@@ -82,4 +82,4 @@ Hesabınızı Ayarlar'dan silebilirsiniz. Önce açık takasları tamamlayın ve
 
 ## Bir sorun var veya daha iyi olabilir. Kime söylemeliyim?
 
-Bir kişiyle veya bir takasla ilgili sorunlar için topluluğunuzun yöneticileriyle görüşün. Bir ilanı, bir etkinliği veya bir Nabız gönderisini bildirmek için **Bildir** bayrağına dokunun (telefonda bir ilanın düğmesinde **İlanı Bildir** yazar). Bir grubun sohbetinde bir mesajı bildirmek için mesaja, ardından **Bildir** seçeneğine dokunun (web uygulamasında altındaki **Bildir**). Web uygulamasında tek bir kişiyle yapılan sohbetin **⋮** menüsünde de **Bildir** bulunur. Topluluğunuzun yöneticilerine haber verilir. Bir çocuk risk altında olabileceği durumlarda **Çocuk güvenliği** seçeneğini belirleyin. "Sorun bildirme" bölümüne bakın. Uygulamanın kendisiyle ilgili fikirler için beanpool.org adresini ziyaret edin.
+Bir kişiyle veya bir takasla ilgili sorunlar için topluluğunuzun yöneticileriyle görüşün. Bir ilanı, bir etkinliği veya bir Nabız gönderisini bildirmek için **Bildir** bayrağına dokunun (telefonda bir ilanın düğmesinde **İlanı Bildir** yazar). Bir grubun sohbetinde bir mesajı bildirmek için mesaja, ardından **Bildir** seçeneğine dokunun (fareyle, mesaja sağ tıklayın). Web uygulamasında tek bir kişiyle yapılan sohbetin **⋮** menüsünde de **Bildir** bulunur. Topluluğunuzun yöneticilerine haber verilir. Bir çocuk risk altında olabileceği durumlarda **Çocuk güvenliği** seçeneğini belirleyin. "Sorun bildirme" bölümüne bakın. Uygulamanın kendisiyle ilgili fikirler için beanpool.org adresini ziyaret edin.

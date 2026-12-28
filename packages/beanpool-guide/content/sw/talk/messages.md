@@ -4,7 +4,7 @@ title: Ujumbe
 summary: Anzisha soga, tuma picha, jibu, toa hisia, hariri, futa, nyamazisha, na mambo ya faragha.
 related: people, blocking, event-chat, groups, mute, the-top-bar, key-changed, how-your-community-works
 help: Soga zako. Mazungumzo ya mtu mmoja yamelindwa mwanzo hadi mwisho. Gusa soga kuifungua, au anza kutoka tangazo au marafiki.
-source-hash: 97586b83d083d97e
+source-hash: b4fc359798ebff85
 ---
 
 ## Mazungumzo yako
@@ -68,7 +68,7 @@ Tumia hizi badala ya kuandika ujumbe tena: ikiwa ulifika kwenye seva ya jumuiya 
 
 ## Kujibu, kutoa hisia, kuhariri, kufuta
 
-Kwenye simu, gusa ujumbe, au ubonyeze na ushikilie. Menyu inafunguka kutoka chini: mstari uliouchagua, emoji saba, kisha hivi, kila kimoja pale tu kinapofaa:
+Gusa ujumbe, au ubonyeze na ushikilie. Menyu inafunguka kutoka chini: mstari uliouchagua, emoji saba, kisha hivi, kila kimoja pale tu kinapofaa. Ukiwa na kipanya, bofya mshale mdogo kwenye kona ya ujumbe, au ubofye ujumbe kulia, na menyu inafunguka kando yake:
 
 - **Jibu** hulinukuu juu ya kile utakachoandika baadaye. Gusa nukuu katika ujumbe uliotumwa ili kuruka kwenye kile inachojibu.
 - **Emoji** huitikia ujumbe. Gusa moja ili kuiongeza, gusa ileile tena ili kuiondoa. Hisia moja kwa kila mtu; kugusa tofauti huibadilisha. Hisia huonekana kama beji ndogo chini ya ujumbe.
@@ -76,9 +76,7 @@ Kwenye simu, gusa ujumbe, au ubonyeze na ushikilie. Menyu inafunguka kutoka chin
 - **Hariri**, kwenye jumbe zako mwenyewe, kwa dakika 15 baada ya kuituma. Ujumbe basi huonyesha **imehaririwa**. Picha haziwezi kuhaririwa.
 - **Futa**, kwenye jumbe zako mwenyewe, wakati wowote — hakuna kikomo cha muda. Huuliza **Futa kwa kila mtu?** mara moja. Ujumbe basi unasomeka **Ujumbe huu ulifutwa** kwa nyote wawili, na hakuna anayeweza kutoa hisia kwake au kuujibu.
 
-Menyu hiyohiyo imo katika gumzo la kikundi. Tazama "Vikundi". Gusa nje yake, au tumia **Rudi** ya simu yako, ili kuifunga.
-
-Programu zote mbili zina **Jibu**, **Itikia**, **Hariri** na **Futa** (kwenye programu ya wavuti ni maneno madogo kwenye kila ujumbe).
+Menyu hiyohiyo imo katika gumzo la kikundi. Tazama "Vikundi". Gusa nje yake, au tumia **Rudi** ya simu au kivinjari chako, ili kuifunga. Gumzo linabaki pale lilipokuwa.
 
 Kufuta huondoa maneno hayo kutoka kwenye seva ya jumuiya yako pia, kwa hivyo simu mpya inayoingia baadaye haioni kamwe maneno hayo.
 

@@ -8,6 +8,7 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { SettingsPage } from './SettingsPage';
+import { openSettingsSection } from '../lib/settings-nav.test-support';
 import * as api from '../lib/api';
 
 vi.mock('../lib/api', async () => {
@@ -26,7 +27,7 @@ vi.mock('../lib/api', async () => {
 });
 
 const identity: any = { publicKey: 'a1'.repeat(32), privateKey: 'priv', callsign: 'Me' };
-const open = () => render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+const open = () => { render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />); openSettingsSection('legal'); };
 const toggle = () => screen.findByRole('switch', { name: 'Show me as a connection in common' });
 
 beforeEach(() => {

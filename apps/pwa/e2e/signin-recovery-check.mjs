@@ -247,7 +247,7 @@ try {
         }
     }
 
-    // The real Settings page: the menu's two rows, Your way back in as it opens and with the words shown, and My key code.
+    // The real Settings page: the two rows of Account & identity, Your way back in as it opens and with the words shown, and My key code.
     const SETTINGS_CASES = [
         { name: 'words-kept-nothing', words: true, enrolled: [], home: { wayBack: 'words', wordsKept: false }, row: '● Not kept safe yet' },
         { name: 'words-connected', words: true, enrolled: ['google', 'apple'], home: { wayBack: 'covered', wordsKept: true }, row: '12 words kept safe · Google sign-in · Apple sign-in' },
@@ -276,6 +276,8 @@ try {
         await page.goto(`${base}/e2e/settings-recovery-harness.html?words=${sc.words ? 1 : 0}`, { waitUntil: 'networkidle' });
         await page.evaluate((scale) => { document.documentElement.style.fontSize = `${scale * 100}%`; }, size.fontScale);
         await page.evaluate(() => document.fonts.ready);
+        await page.getByTestId('settings-index-account').click();
+        await page.waitForSelector('[data-testid="settings-way-back"]');
         await page.waitForFunction(() => document.querySelector('[data-testid="settings-way-back-line"]')?.textContent !== 'Checking…');
         const lineOf = () => page.evaluate(() => document.querySelector('[data-testid="settings-way-back-line"]')?.textContent ?? null);
         const said = await lineOf();

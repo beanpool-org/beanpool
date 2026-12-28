@@ -10,6 +10,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { WebJoin } from './WebJoin';
 import { WebRestore } from './WebRestore';
 import { SettingsPage } from '../pages/SettingsPage';
+import { openSettingsSection } from '../lib/settings-nav.test-support';
 import * as api from '../lib/api';
 import {
     generateIdentity,
@@ -151,6 +152,7 @@ describe("Settings, Your way back in: the sign-in block names Google, Apple and 
     function renderWayBack() {
         const me = { ...identity, callsign: 'Me' };
         render(<SettingsPage identity={me} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+        openSettingsSection('account');
         fireEvent.click(screen.getByTestId('settings-way-back'));
     }
 

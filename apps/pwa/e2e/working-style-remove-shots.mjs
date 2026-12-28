@@ -24,7 +24,7 @@ const SCALE = 1.3;
 const SCREENS = [
     { name: 'profile-edit', ready: '[aria-label="Retake community working style quiz"]' },
     { name: 'profile-self', ready: '[aria-label="Retake community working style quiz"]' },
-    { name: 'settings', ready: '[aria-label="Retake community working style quiz"]' },
+    { name: 'settings', open: '[data-testid="settings-index-style"]', ready: '[aria-label="Retake community working style quiz"]' },
 ];
 const mine = { publicKey: ME, callsign: 'Alice', avatar: null, bio: 'Bakes on Fridays', role: 'member', joinedAt: '2026-01-01T00:00:00Z', contact: null,
     archetype: JSON.stringify({ primary: 'weaver', secondary: 'sage', mode: 'quick', takenOn: '2026-11-02' }) };
@@ -93,6 +93,7 @@ try {
         try {
             await page.goto(`${origin}/e2e/words-w3-screens/index.html?screen=${sc.name}&lang=en`, { waitUntil: 'load' });
             await page.waitForSelector('body[data-ready="true"]', { timeout: 60_000 });
+            if (sc.open) await page.click(sc.open, { timeout: 20_000 });
             await page.waitForSelector(sc.ready, { timeout: 20_000 });
             if (theme === 'dark') await page.evaluate(() => { document.documentElement.classList.add('dark', 'dark-theme'); document.documentElement.style.colorScheme = 'dark'; });
             await page.waitForTimeout(400);

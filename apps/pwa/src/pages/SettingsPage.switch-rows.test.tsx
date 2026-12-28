@@ -9,6 +9,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SettingsPage } from './SettingsPage';
+import { backInSettings, openSettingsSection } from '../lib/settings-nav.test-support';
 import * as api from '../lib/api';
 import { LanguageRoot } from '../words-w3.test-support';
 
@@ -81,14 +82,19 @@ function expectGapBeforeEverySwitch(names: string[]) {
 }
 
 describe('Settings: the words beside a switch leave a gap before it', () => {
-    it('the menu: Modern Map Pins, Holiday Mode and Show me as a connection in common', async () => {
+    it('App settings and Legal & privacy: Modern Map Pins, Holiday Mode and Show me as a connection in common', async () => {
         renderSettings();
+        openSettingsSection('app');
+        expectGapBeforeEverySwitch(['Modern Map Pins', 'Holiday Mode']);
+        backInSettings();
+        openSettingsSection('legal');
         await screen.findByTestId('show-as-connection');
-        expectGapBeforeEverySwitch(['Modern Map Pins', 'Holiday Mode', 'Show me as a connection in common']);
+        expectGapBeforeEverySwitch(['Show me as a connection in common']);
     });
 
     it("Notification Preferences: Direct Messages, Marketplace Activity and Held in Trust & System, the phone's names (and every other switch drawn there)", async () => {
         renderSettings();
+        openSettingsSection('app');
         fireEvent.click(await screen.findByText('Notification Preferences'));
         await waitFor(() => expect(api.getNotificationPreferences).toHaveBeenCalled());
         await screen.findByText('Direct Messages');

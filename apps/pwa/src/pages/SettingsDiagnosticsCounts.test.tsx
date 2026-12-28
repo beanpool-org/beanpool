@@ -6,6 +6,7 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SettingsPage } from './SettingsPage';
+import { openSettingsSection } from '../lib/settings-nav.test-support';
 import * as api from '../lib/api';
 import { LanguageRoot } from '../words-w3.test-support';
 
@@ -54,6 +55,7 @@ async function openDiagnostics() {
                 onReRunSetup={() => {}} nodeVersion="1.4.7" />
         )} />,
     );
+    openSettingsSection('system');
     fireEvent.click(await screen.findByText('Database Health & Stats'));
     return (await screen.findByText('Messages')).closest('.grid') as HTMLElement;
 }

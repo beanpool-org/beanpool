@@ -5,6 +5,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { SettingsPage } from './SettingsPage';
+import { openSettingsSection } from '../lib/settings-nav.test-support';
 import * as api from '../lib/api';
 import { rememberLastPhoto } from '../lib/last-photo';
 
@@ -26,7 +27,7 @@ const HERE = 'https://second.example.test';
 const FIRST = 'https://first.example.test';
 const LAST_PHOTO = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==';
 const identity: any = { publicKey: 'a1'.repeat(32), privateKey: 'priv', callsign: 'Me' };
-const open = () => render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} onReRunSetup={() => {}} />);
+const open = () => { render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} onReRunSetup={() => {}} />); openSettingsSection('account'); };
 
 beforeEach(() => {
     localStorage.clear();

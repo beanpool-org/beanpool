@@ -16,6 +16,7 @@
 import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { SettingsPage } from './SettingsPage';
+import { openSettingsSection } from '../lib/settings-nav.test-support';
 
 vi.mock('../lib/api', async () => {
     const actual = await vi.importActual<typeof import('../lib/api')>('../lib/api');
@@ -40,7 +41,7 @@ const writeText = vi.fn(async (_text: string) => {});
 /** What the node answers to GET /api/community/info; null: it cannot be asked. The row never asks (and so is not changed by it). */
 const asked = vi.hoisted(() => ({ info: null as null | Record<string, unknown> }));
 
-const openSettings = () => render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+const openSettings = () => { const view = render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />); openSettingsSection('beanpool'); return view; };
 const rowBlock = async () => screen.findByTestId('settings-use-in-browser');
 const lineOf = (row: HTMLElement) => within(row).getByTestId('settings-use-in-browser-line');
 const addressOf = (row: HTMLElement) => within(row).getByTestId('settings-use-in-browser-address');

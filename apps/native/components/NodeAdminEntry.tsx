@@ -2,7 +2,8 @@
  * Settings → "🛡️ Manage <community>" ("Moderate <community>" for a moderator): shown ONLY to a member the node
  * itself says is an owner, admin or moderator. A moderator's /settings is Reports only; the node enforces that.
  *
- * The role is asked of the node each time Settings is focused (utils/node-admin.ts → GET /api/node-admin/me)
+ * The role is asked of the node each time Settings is focused (utils/node-admin.ts → GET /api/node-admin/me), and of the next
+ * node at once when the phone moves there with Settings open (Settings draws a new entry for it, by its `key`),
  * and never stored on disk, so there is nothing on the phone to edit into a button. Pressing it asks for the
  * phone's own unlock, gets a one-time sign-in link, and opens the node's /settings in an in-app browser tab
  * (Custom Tabs / SFSafariViewController). /settings is not an app link, so the tab keeps it. The press itself
@@ -41,6 +42,7 @@ import {
     appLockOnForRoleWords, computerSigninLabelWords, coreSettingsLabelWords, coreSettingsSubtitleWords, howThisCommunityWorksLabelWords, howThisCommunityWorksSubtitleWords, manageLabelWords, manageSubtitleWords, settingsLineWords, signOutEverywhereWarningWords,
 } from './settings/settings-lines';
 import { CommunityShapeSheet } from './CommunityShapeSheet';
+import { SettingsIndexRow } from './settings/SettingsIndexRow';
 
 /** The Settings screen's own menu styles, so the entry looks like every other row. */
 interface MenuStyles {
@@ -48,7 +50,7 @@ interface MenuStyles {
     menuIconWrap: any; menuIcon: any; menuText: any; menuSub: any; menuChevron: any;
 }
 
-export function NodeAdminEntry({ styles, fallbackCommunityName, onAppLockTurnedOn, onRoleChange, activeFeatures }: {
+export function NodeAdminEntry({ styles, fallbackCommunityName, onAppLockTurnedOn, onRoleChange, activeFeatures, hidden, asRow, onLeave }: {
     styles: MenuStyles;
     fallbackCommunityName?: string | null;
     /** Settings' App Lock switch, told when this turned App Lock on for a role holder. */
@@ -56,6 +58,12 @@ export function NodeAdminEntry({ styles, fallbackCommunityName, onAppLockTurnedO
     /** Told when the role is determined or changed, so Settings knows whether to draw the Community section for non-role holders. */
     onRoleChange?: (role: ManageRole | null) => void;
     activeFeatures?: NodeFeatures | null;
+    /** Another section or page of Settings is open: nothing is drawn, and the role is kept, so the index has its first row at once on Back. */
+    hidden?: boolean;
+    /** Settings' index draws the group as one row, the first, which opens it. */
+    asRow?: () => void;
+    /** Told as a row opens another screen, so Back from there comes back to this group. */
+    onLeave?: () => void;
 }) {
     const { identity } = useIdentity();
     const { colors } = useTheme();
@@ -102,7 +110,7 @@ export function NodeAdminEntry({ styles, fallbackCommunityName, onAppLockTurnedO
         }, [identity, onAppLockTurnedOn, fallbackCommunityName])
     );
 
-    if (!canManageNode(role) || !identity) return null;
+    if (hidden || !canManageNode(role) || !identity) return null;
 
     // An owner's break-glass code: shown once, to write down; the phone keeps no copy (utils/break-glass.ts says why).
     // One at a time (issueBreakGlassCodeOnce, and the row is disabled meanwhile): a second code would retire the first.
@@ -165,9 +173,17 @@ export function NodeAdminEntry({ styles, fallbackCommunityName, onAppLockTurnedO
     // Public Address is the owners' (the node's Settings), so the nudge is theirs. The addresses are the profile's copy.
     const numberOnly = role === 'owner' ? numberOnlyAddress(anchor, profile?.addresses) : null;
 
+    const heading = role === 'moderator' ? t('COMMUNITY MODERATION') : t('COMMUNITY ADMIN');
+
+    if (asRow) return (
+        <View style={[styles.menuGroup, { marginBottom: 8 }]}>
+            <SettingsIndexRow colors={colors} icon="🛡️" title={heading} inside={[label, shapeLabel, computerLabel]} last onPress={asRow} testID="settings-index-admin" />
+        </View>
+    );
+
     return (
         <>
-            <Text style={styles.sectionHeader}>{role === 'moderator' ? t('COMMUNITY MODERATION') : t('COMMUNITY ADMIN')}</Text>
+            <Text style={styles.sectionHeader} accessibilityRole="header">{heading}</Text>
             <View style={styles.menuGroup}>
                 <Pressable
                     style={[styles.menuBtn, { minHeight: 48 }]}
@@ -210,7 +226,7 @@ export function NodeAdminEntry({ styles, fallbackCommunityName, onAppLockTurnedO
                 {offersNamesList(role, profile?.profile) ? (
                     <Pressable
                         style={[styles.menuBtn, { minHeight: 48 }]}
-                        onPress={() => router.push({ pathname: '/names-list', params: { community: name } })}
+                        onPress={() => { onLeave?.(); router.push({ pathname: '/names-list', params: { community: name } }); }}
                         disabled={busy}
                         accessibilityRole="button"
                         accessibilityLabel={t('Names list')}
@@ -260,7 +276,7 @@ export function NodeAdminEntry({ styles, fallbackCommunityName, onAppLockTurnedO
                 </Pressable>
                 <Pressable
                     style={[styles.menuBtn, styles.menuBtnLast, { minHeight: 48 }]}
-                    onPress={() => router.push({ pathname: '/settings-signin', params: { community: name } })}
+                    onPress={() => { onLeave?.(); router.push({ pathname: '/settings-signin', params: { community: name } }); }}
                     disabled={busy}
                     accessibilityRole="button"
                     accessibilityLabel={computerLabel}

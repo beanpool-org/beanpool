@@ -25,6 +25,7 @@ vi.mock('./api', async () => {
 });
 
 import { SettingsPage } from '../pages/SettingsPage';
+import { backInSettings, openSettingsSection } from './settings-nav.test-support';
 import type { BeanPoolIdentity } from './identity';
 
 const WORDS = ['abandon', 'ability', 'able', 'about', 'above', 'absent', 'absorb', 'abstract', 'absurd', 'abuse', 'access', 'accident'];
@@ -349,8 +350,8 @@ describe('Settings → Your way back in, its 12 words shown', () => {
         expect(browser.clip).toBe('');
     });
 
-    /** The Public Key is on Settings' menu, not beside the words. */
-    const toTheMenu = () => act(async () => { fireEvent.click(screen.getByRole('button', { name: '← Back to Settings' })); });
+    /** The Public Key is in Settings' System section, not beside the words. */
+    const toTheKey = async () => { await act(async () => { backInSettings(); }); await act(async () => { openSettingsSection('system'); }); };
 
     it('Chrome: the Public Key copied after the words is still there after the minute', async () => {
         vi.spyOn(window, 'alert').mockImplementation(() => {});
@@ -358,7 +359,7 @@ describe('Settings → Your way back in, its 12 words shown', () => {
         await screen.findByText('accident');
         await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Copy' })); });
         await act(async () => { await vi.advanceTimersByTimeAsync(20_000); });
-        await toTheMenu();
+        await toTheKey();
         await act(async () => { fireEvent.click(screen.getByTitle('Copy Public Key')); });
         expect(browser.clip).toBe('me-pk');
         await act(async () => { await vi.advanceTimersByTimeAsync(60_000); });
@@ -372,7 +373,7 @@ describe('Settings → Your way back in, its 12 words shown', () => {
         await screen.findByText('accident');
         browser.inGesture = true;
         await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Copy' })); });
-        await toTheMenu();
+        await toTheKey();
         await act(async () => { fireEvent.click(screen.getByTitle('Copy Public Key')); });
         browser.inGesture = false;
         expect(browser.clip).toBe('me-pk');

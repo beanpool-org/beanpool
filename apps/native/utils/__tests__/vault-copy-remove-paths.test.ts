@@ -203,7 +203,7 @@ function screenSteps(): string[] {
     // Settings' "Your way back in" row, and, in it, the row that opens "Where your account can be brought back from".
     const settings = read(path.join(NATIVE, 'app/(tabs)/settings.tsx'));
     expect(settings).toMatch(/onPress=\{\(\) => setMode\('protection'\)\}[^]{0,600}<Text style=\{styles\.menuText\}>\{t\(WAY_BACK_SCREEN_WORDS\.title\)\}/);
-    expect(settings).toMatch(/onPress=\{\(\) => router\.push\('\/ways-back'\)\}[^]{0,200}\{t\('Where your account can be brought back from'\)\}/);
+    expect(settings).toMatch(/onPress=\{\(\) => \{ comeBackHere\(\); router\.push\('\/ways-back'\); \}\}[^]{0,200}\{t\('Where your account can be brought back from'\)\}/);
     expect(WAYS_BACK_LINES.title).toBe('Where your account can be brought back from');
     return ['Settings', WAY_BACK_SCREEN_WORDS.title, WAYS_BACK_LINES.title, WAYS_BACK_LINES.remove];
 }

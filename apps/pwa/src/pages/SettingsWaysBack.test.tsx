@@ -7,6 +7,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SettingsPage } from './SettingsPage';
+import { openSettingsSection } from '../lib/settings-nav.test-support';
 import * as api from '../lib/api';
 import { WAYS_BACK_WEB } from '../components/WaysBackSection';
 import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
@@ -32,6 +33,7 @@ const noWordsIdentity: any = { publicKey: 'me-pk', privateKey: 'priv', callsign:
 
 function renderSettings(who: any = identity) {
     render(<SettingsPage identity={who} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+    openSettingsSection('account');
     fireEvent.click(screen.getByTestId('settings-way-back'));
 }
 

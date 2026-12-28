@@ -12,6 +12,7 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SettingsPage } from './SettingsPage';
+import { openSettingsSection } from '../lib/settings-nav.test-support';
 import { resetDeleteRunForTest } from '../lib/delete-run';
 import * as api from '../lib/api';
 import { wipeIdentity, type BeanPoolIdentity } from '../lib/identity';
@@ -85,6 +86,7 @@ function openSettings() {
 
 async function openDelete() {
     openSettings();
+    openSettingsSection('leaving');
     fireEvent.click(await screen.findByRole('button', { name: /Delete my account/ }));
     fireEvent.change(screen.getByLabelText('Type your name, Kim, to delete your account'), { target: { value: 'DELETE' } });
 }
@@ -129,6 +131,7 @@ describe("every path that takes the key from this browser lets go of Home's Tell
     it('Sign out of this browser', async () => {
         openSettings();
         // Nothing kept that this test's community says: the sheet warns, and the quiet link still lets go.
+        openSettingsSection('leaving');
         fireEvent.click(await screen.findByRole('button', { name: /Sign out of this browser/ }));
         fireEvent.click(await screen.findByRole('button', { name: 'Sign out without them' }));
         await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Sign out anyway' })); });
@@ -168,6 +171,7 @@ describe('Sign Out: the community forgets this browser for mail from other commu
     async function signOut() {
         openSettings();
         // Nothing kept that this test's community says: the sheet warns, and the quiet link still lets go.
+        openSettingsSection('leaving');
         fireEvent.click(await screen.findByRole('button', { name: /Sign out of this browser/ }));
         fireEvent.click(await screen.findByRole('button', { name: 'Sign out without them' }));
         await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Sign out anyway' })); });

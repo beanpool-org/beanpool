@@ -408,6 +408,9 @@ function androidDevice() {
                     if (now && attr(now.tag, 'checked') === 'true') { log(`Appearance: ${label}`); return; }
                     throw new Error(`tapped ${label} in Settings but it is not the checked choice`);
                 }
+                // Settings opens on its index: Appearance is inside App settings.
+                const part = findNode(xml, { re: /^APP SETTINGS, / });
+                if (part && part.bottom < SIZE.height - 120) { dev.tap(part.x, part.y); await sleep(1500); continue; }
                 dev.swipeUp();
                 await sleep(1200);
             }

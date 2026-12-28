@@ -151,7 +151,7 @@
   "Cannot change whether a poll is an open vote once votes have been cast": "Oylar verildikten sonra bir anketin açık oylama olup olmadığı değiştirilemez",
   "Cannot close poll on behalf of another member": "Başka bir üye adına anket kapatılamaz",
   "Cannot complete — transaction not found or not authorized": "Tamamlanamaz — işlem bulunamadı veya yetki yok",
-  "Cannot delete enterprise account with non-zero balance ({balance}). Sweep or send back the Beans first.": "Bakiyesi sıfır olmayan ({balance}) girişim hesabı silinemez. Önce fasulyeleri aktar ya da geri gönder.",
+  "Cannot delete an enterprise account whose balance in Beans is not zero ({balance}). Sweep or send back the Beans first.": "Bakiyesi sıfır olmayan ({balance} Fasulye) girişim hesabı silinemez. Önce fonları aktar ya da iade et.",
   "Cannot delete project with non-zero balance: would violate ledger conservation": "Bakiyesi sıfır olmayan proje silinemez: defterin dengesini bozar",
   "Cannot demote the last active convenor of a group": "Bir grubun son etkin düzenleyicisinin rütbesi düşürülemez",
   "Cannot edit a cancelled event": "İptal edilmiş bir etkinlik düzenlenemez",
@@ -163,7 +163,7 @@
   "Cannot finalise wind-up: {n} open transaction(s) pending settlement": "Tasfiye tamamlanamaz: {n} açık işlem ödeme bekliyor",
   "You can't delete your account while you have a deal under way or a request waiting for an answer. Finish or cancel it first.": "Süren bir takasın ya da yanıt bekleyen bir isteğin varken hesabını silemezsin. Önce onu bitir ya da iptal et.",
   "Cannot reject — request not found or unauthorized": "Reddedilemez — istek bulunamadı veya yetki yok",
-  "Cannot release backing: enterprise is in deficit ({deficit}) and remaining allowance ({allowance}) would not cover it": "Destek serbest bırakılamaz: girişim açıkta ({deficit}) ve kalan pay ({allowance}) bunu karşılamaz",
+  "Cannot release backing: the enterprise is in deficit (Beans: {deficit}) and the remaining allowance (Beans: {allowance}) would not cover it": "Destek serbest bırakılamaz: girişim açıkta ({deficit} fasulye) ve kalan pay ({allowance} fasulye) bunu karşılamaz",
   "Cannot remove the last active convenor while other active members remain": "Başka etkin üyeler kalırken son etkin düzenleyici çıkarılamaz",
   "Cannot request — post not found or unauthorized": "İstek yapılamaz — gönderi bulunamadı veya yetki yok",
   "Cannot sweep more than the treasury holds": "Kasanın elindekinden fazlası aktarılamaz",
@@ -703,7 +703,7 @@
   "This enterprise has been wound up, so its shop can no longer be changed.": "Bu girişim tasfiye edildi, bu yüzden dükkânı artık değiştirilemez.",
   "This enterprise has been wound up, so its tools can no longer be changed.": "Bu girişim tasfiye edildi, bu yüzden araçları artık değiştirilemez.",
   "This enterprise is not active, so it takes no new votes.": "Bu girişim etkin değil, bu yüzden yeni oy almıyor.",
-  "This enterprise is {debt} in debt and your pledge is part of what covers it.": "Bu girişimin {debt} borcu var ve taahhüdün onu karşılayanın bir parçası.",
+  "This enterprise is in debt and your pledge is part of what covers it (debt in Beans: {debt}).": "Bu girişimin {debt} fasulye borcu var ve taahhüdün onu karşılayanın bir parçası.",
   "This event has been cancelled": "Bu etkinlik iptal edildi",
   "This event has ended": "Bu etkinlik bitti",
   "This event is no longer open": "Bu etkinlik artık açık değil",
@@ -825,7 +825,7 @@
   "You can keep up to {n} people quiet. Let someone ring again to keep another quiet.": "En fazla {n} kişiyi sessize alabilirsin. Bir başkasını sessize almak için birinin sesini aç.",
   "You can have up to {n} channels. Remove one first.": "En fazla {n} kanalın olabilir. Önce birini kaldır.",
   "You can propose a Decision once you have completed a trade": "Bir takas tamamladıktan sonra bir Karar önerebilirsin",
-  "You can step down once the debt is down to {covered}, or once the other keepers pledge {gap} more.": "Borç {covered} düzeyine düştüğünde ya da diğer sorumlular {gap} daha taahhüt ettiğinde görevden çekilebilirsin.",
+  "You can step down once the debt in Beans is down to {covered}, or once the other keepers pledge more Beans: {gap}.": "Borç {covered} fasulyeye düştüğünde ya da diğer sorumlular {gap} fasulye daha taahhüt ettiğinde görevden çekilebilirsin.",
   "You can't propose paying yourself. Another keeper can propose it.": "Kendine ödeme öneremezsin. Başka bir sorumlu önerebilir.",
   "You can't vote on a Decision about removing you.": "Seni çıkarmaya dair bir Karar için oy veremezsin.",
   "You cancelled your request to join less than a day ago. You can ask again {n} hours after you cancelled.": "Katılma isteğini bir günden kısa süre önce iptal ettin. İptalinden {n} saat sonra yeniden isteyebilirsin.",
@@ -906,7 +906,7 @@
   "Your name needs at least 2 characters.": "Adın en az 2 karakter olmalı.",
   "Your names-list record is too big to keep a copy on this server.": "Ad listesi kaydın bu sunucuda kopya tutulamayacak kadar büyük.",
   "Your operator access is switched off by a node admin, so you cannot join as a keeper": "Operatör erişimin bir sunucu yöneticisi tarafından kapatılmış, bu yüzden sorumlu olarak katılamazsın",
-  "Your own balance ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "Kendi bakiyen ({balance}) bilinen tabanını kullanıyor. O kısmı bir girişime taahhüt etmek seni kendi tabanının ({floor}) altına indirir; önce öde ya da daha azını taahhüt et.",
+  "Your own balance in Beans ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "Kendi bakiyen ({balance} fasulye) bilinen tabanını kullanıyor. O kısmı bir girişime taahhüt etmek seni kendi tabanının ({floor} fasulye) altına indirir; önce öde ya da daha azını taahhüt et.",
   "Your own tags must be a list of words": "Kendi etiketlerin bir kelime listesi olmalı",
   "Your {n} active Offer unlock a −{unlockedAt} credit line.|Your {n} active Offers unlock a −{unlockedAt} credit line.": {
     "one": "{n} etkin Teklifin −{unlockedAt} kredi limitinin kilidini açar.",
@@ -1594,9 +1594,5 @@
   "Blocked by several members": "Birkaç üye tarafından engellendi",
   "This account can’t be erased while a deal or a payment between communities is still under way. Once the other member or an admin closes it, it can be.": "Bir anlaşma veya topluluklar arası bir ödeme hâlâ sürerken bu hesap silinemez. Diğer üye veya bir yönetici bunu kapattığında silinebilir.",
   "You are this community's only owner. Make someone else an owner first.": "Bu topluluğun tek sahibi sensin. Önce başka birini sahip yap.",
-  "A payment between communities is still going through. Try again when it has finished.": "Topluluklar arası bir ödeme hâlâ işleniyor. Bittiğinde tekrar dene.",
-  "{n} Bean|{n} Beans": {
-    "one": "{n} fasulye",
-    "other": "{n} fasulye"
-  }
+  "A payment between communities is still going through. Try again when it has finished.": "Topluluklar arası bir ödeme hâlâ işleniyor. Bittiğinde tekrar dene."
 }

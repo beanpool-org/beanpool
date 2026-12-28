@@ -155,7 +155,7 @@
   "Cannot change whether a poll is an open vote once votes have been cast": "Не можна змінити, чи є опитування відкритим голосуванням, після того як голоси подано",
   "Cannot close poll on behalf of another member": "Не можна закрити опитування від імені іншого учасника",
   "Cannot complete — transaction not found or not authorized": "Не можна завершити — транзакцію не знайдено або немає прав",
-  "Cannot delete enterprise account with non-zero balance ({balance}). Sweep or send back the Beans first.": "Не можна видалити рахунок підприємства з ненульовим балансом ({balance}). Спершу переведіть або поверніть боби.",
+  "Cannot delete an enterprise account whose balance in Beans is not zero ({balance}). Sweep or send back the Beans first.": "Не можна видалити рахунок підприємства з ненульовим балансом ({balance} бобів). Спершу переведіть або поверніть кошти.",
   "Cannot delete project with non-zero balance: would violate ledger conservation": "Не можна видалити проєкт з ненульовим балансом: це порушило б збереження реєстру",
   "Cannot demote the last active convenor of a group": "Не можна понизити останнього активного координатора групи",
   "Cannot edit a cancelled event": "Скасовану подію не можна змінити",
@@ -167,7 +167,7 @@
   "Cannot finalise wind-up: {n} open transaction(s) pending settlement": "Не можна завершити ліквідацію: {n} відкритих транзакцій очікують розрахунку",
   "You can't delete your account while you have a deal under way or a request waiting for an answer. Finish or cancel it first.": "Ви не можете видалити акаунт, поки у вас є незавершена угода або запит, що чекає на відповідь. Спершу завершіть або скасуйте їх.",
   "Cannot reject — request not found or unauthorized": "Не можна відхилити — запит не знайдено або немає прав",
-  "Cannot release backing: enterprise is in deficit ({deficit}) and remaining allowance ({allowance}) would not cover it": "Не можна звільнити підтримку: підприємство в дефіциті ({deficit}), а решти запасу ({allowance}) не вистачить, щоб його покрити",
+  "Cannot release backing: the enterprise is in deficit (Beans: {deficit}) and the remaining allowance (Beans: {allowance}) would not cover it": "Не можна звільнити підтримку: підприємство в дефіциті ({deficit} бобів), а решти запасу ({allowance} бобів) не вистачить, щоб його покрити",
   "Cannot remove the last active convenor while other active members remain": "Не можна вилучити останнього активного координатора, поки лишаються інші активні учасники",
   "Cannot request — post not found or unauthorized": "Не можна запросити — допис не знайдено або немає прав",
   "Cannot sweep more than the treasury holds": "Не можна переказати більше, ніж є в скарбниці",
@@ -713,7 +713,7 @@
   "This enterprise has been wound up, so its shop can no longer be changed.": "Це підприємство ліквідовано, тому його крамницю більше не можна змінювати.",
   "This enterprise has been wound up, so its tools can no longer be changed.": "Це підприємство ліквідовано, тому його інструменти більше не можна змінювати.",
   "This enterprise is not active, so it takes no new votes.": "Це підприємство не активне, тому нових голосів не приймає.",
-  "This enterprise is {debt} in debt and your pledge is part of what covers it.": "Це підприємство в боргу на {debt}, і ваше зобов’язання — частина того, що його покриває.",
+  "This enterprise is in debt and your pledge is part of what covers it (debt in Beans: {debt}).": "Це підприємство в боргу на {debt} бобів, і ваше зобов’язання — частина того, що його покриває.",
   "This event has been cancelled": "Цю подію скасовано",
   "This event has ended": "Ця подія завершилася",
   "This event is no longer open": "Ця подія більше не відкрита",
@@ -835,7 +835,7 @@
   "You can keep up to {n} people quiet. Let someone ring again to keep another quiet.": "Можна вимкнути звук не більше ніж для {n} людей. Увімкніть звук для когось, щоб вимкнути його для іншого.",
   "You can have up to {n} channels. Remove one first.": "Можна мати до {n} каналів. Спершу вилучіть один.",
   "You can propose a Decision once you have completed a trade": "Запропонувати Рішення можна після того, як ви завершите торгівлю",
-  "You can step down once the debt is down to {covered}, or once the other keepers pledge {gap} more.": "Ви можете залишити посаду, коли борг зменшиться до {covered} або коли інші доглядачі зобов’яжуться внести ще {gap}.",
+  "You can step down once the debt in Beans is down to {covered}, or once the other keepers pledge more Beans: {gap}.": "Ви можете залишити посаду, коли борг зменшиться до {covered} бобів або коли інші доглядачі зобов’яжуться внести ще {gap} бобів.",
   "You can't propose paying yourself. Another keeper can propose it.": "Ви не можете запропонувати заплатити собі. Це може запропонувати інший доглядач.",
   "You can't vote on a Decision about removing you.": "Ви не можете голосувати за Рішення про ваше вилучення.",
   "You cancelled your request to join less than a day ago. You can ask again {n} hours after you cancelled.": "Ви скасували запит на вступ менш ніж добу тому. Знову просити можна через {n} год після скасування.",
@@ -918,7 +918,7 @@
   "Your name needs at least 2 characters.": "Ваше ім’я має містити щонайменше 2 символи.",
   "Your names-list record is too big to keep a copy on this server.": "Ваш запис у списку імен завеликий, щоб зберігати його копію на цьому сервері.",
   "Your operator access is switched off by a node admin, so you cannot join as a keeper": "Ваш доступ оператора вимкнено адміністратором вузла, тож ви не можете приєднатися як доглядач",
-  "Your own balance ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "Ваш власний баланс ({balance}) використовує вашу відому нижню межу. Якщо зобов’язати цю частину підприємству, ви опинитеся нижче власної межі ({floor}); спершу погасіть борг або вкладіть менше.",
+  "Your own balance in Beans ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "Ваш власний баланс ({balance} бобів) використовує вашу відому нижню межу. Якщо зобов’язати цю частину підприємству, ви опинитеся нижче власної межі ({floor} бобів); спершу погасіть борг або вкладіть менше.",
   "Your own tags must be a list of words": "Ваші власні мітки мають бути списком слів",
   "Your {n} active Offer unlock a −{unlockedAt} credit line.|Your {n} active Offers unlock a −{unlockedAt} credit line.": {
     "one": "Ваша {n} активна Пропозиція відкриває кредитну лінію −{unlockedAt}.",
@@ -1648,11 +1648,5 @@
   "Blocked by several members": "Заблоковано кількома учасниками",
   "This account can’t be erased while a deal or a payment between communities is still under way. Once the other member or an admin closes it, it can be.": "Цей акаунт не можна видалити, доки триває угода або платіж між спільнотами. Щойно інший учасник або адміністратор закриє їх, це стане можливим.",
   "You are this community's only owner. Make someone else an owner first.": "Ви єдиний власник цієї спільноти. Спершу призначте власником когось іншого.",
-  "A payment between communities is still going through. Try again when it has finished.": "Платіж між спільнотами ще обробляється. Спробуйте ще раз, коли він завершиться.",
-  "{n} Bean|{n} Beans": {
-    "one": "{n} біб",
-    "few": "{n} боби",
-    "many": "{n} бобів",
-    "other": "{n} боба"
-  }
+  "A payment between communities is still going through. Try again when it has finished.": "Платіж між спільнотами ще обробляється. Спробуйте ще раз, коли він завершиться."
 }

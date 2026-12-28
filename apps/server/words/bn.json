@@ -151,7 +151,7 @@
   "Cannot change whether a poll is an open vote once votes have been cast": "ভোট পড়ে যাওয়ার পর একটি পোল খোলা ভোট কি না, তা বদলানো যায় না",
   "Cannot close poll on behalf of another member": "অন্য সদস্যের হয়ে পোল বন্ধ করা যায় না",
   "Cannot complete — transaction not found or not authorized": "সম্পন্ন করা যায় না — লেনদেন পাওয়া যায়নি বা অনুমতি নেই",
-  "Cannot delete enterprise account with non-zero balance ({balance}). Sweep or send back the Beans first.": "শূন্য নয় এমন ব্যালেন্স ({balance}) থাকলে উদ্যোগের অ্যাকাউন্ট মুছে ফেলা যায় না। আগে শিম সরিয়ে নিন বা ফেরত দিন।",
+  "Cannot delete an enterprise account whose balance in Beans is not zero ({balance}). Sweep or send back the Beans first.": "শূন্য নয় এমন ব্যালেন্স ({balance} শিম) থাকলে উদ্যোগের অ্যাকাউন্ট মুছে ফেলা যায় না। আগে তহবিল সরিয়ে নিন বা ফেরত দিন।",
   "Cannot delete project with non-zero balance: would violate ledger conservation": "শূন্য নয় এমন ব্যালেন্স থাকলে প্রকল্প মুছে ফেলা যায় না: এতে খতিয়ানের সংরক্ষণ নিয়ম লঙ্ঘিত হবে",
   "Cannot demote the last active convenor of a group": "গ্রুপের শেষ সক্রিয় আহ্বায়কের ভূমিকা কমানো যায় না",
   "Cannot edit a cancelled event": "বাতিল হওয়া ইভেন্ট সম্পাদনা করা যায় না",
@@ -163,7 +163,7 @@
   "Cannot finalise wind-up: {n} open transaction(s) pending settlement": "গুটিয়ে ফেলার প্রক্রিয়া চূড়ান্ত করা যাচ্ছে না: নিষ্পত্তির অপেক্ষায় {n}টি খোলা লেনদেন আছে",
   "You can't delete your account while you have a deal under way or a request waiting for an answer. Finish or cancel it first.": "কোনো চুক্তি চলতে থাকলে বা কোনো অনুরোধ উত্তরের অপেক্ষায় থাকলে আপনি আপনার অ্যাকাউন্ট মুছতে পারবেন না। আগে সেটি শেষ করুন বা বাতিল করুন।",
   "Cannot reject — request not found or unauthorized": "প্রত্যাখ্যান করা যায় না — অনুরোধ পাওয়া যায়নি বা অনুমতি নেই",
-  "Cannot release backing: enterprise is in deficit ({deficit}) and remaining allowance ({allowance}) would not cover it": "সমর্থন প্রত্যাহার করা যাবে না: উদ্যোগটি ঘাটতিতে আছে ({deficit}) এবং অবশিষ্ট বরাদ্দ ({allowance}) তা পূরণ করতে পারবে না",
+  "Cannot release backing: the enterprise is in deficit (Beans: {deficit}) and the remaining allowance (Beans: {allowance}) would not cover it": "সমর্থন প্রত্যাহার করা যাবে না: উদ্যোগটি ঘাটতিতে আছে ({deficit} শিম) এবং অবশিষ্ট বরাদ্দ ({allowance} শিম) তা পূরণ করতে পারবে না",
   "Cannot remove the last active convenor while other active members remain": "অন্য সক্রিয় সদস্যরা থাকা অবস্থায় শেষ সক্রিয় আহ্বায়ককে সরানো যায় না",
   "Cannot request — post not found or unauthorized": "অনুরোধ করা যায় না — পোস্ট পাওয়া যায়নি বা অনুমতি নেই",
   "Cannot sweep more than the treasury holds": "কোষাগারে যা আছে তার চেয়ে বেশি সরিয়ে নেওয়া যায় না",
@@ -703,7 +703,7 @@
   "This enterprise has been wound up, so its shop can no longer be changed.": "এই উদ্যোগটি গুটিয়ে ফেলা হয়েছে, তাই এর দোকান আর বদলানো যাবে না।",
   "This enterprise has been wound up, so its tools can no longer be changed.": "এই উদ্যোগটি গুটিয়ে ফেলা হয়েছে, তাই এর সরঞ্জাম আর বদলানো যাবে না।",
   "This enterprise is not active, so it takes no new votes.": "এই উদ্যোগ সক্রিয় নয়, তাই এতে আর নতুন ভোট নেওয়া হয় না।",
-  "This enterprise is {debt} in debt and your pledge is part of what covers it.": "এই উদ্যোগ {debt} পরিমাণ ঋণে আছে এবং যা দিয়ে এটি পূরণ হচ্ছে তার একটি অংশ আপনার অঙ্গীকার।",
+  "This enterprise is in debt and your pledge is part of what covers it (debt in Beans: {debt}).": "এই উদ্যোগ {debt} শিম ঋণে আছে এবং যা দিয়ে এটি পূরণ হচ্ছে তার একটি অংশ আপনার অঙ্গীকার।",
   "This event has been cancelled": "এই ইভেন্ট বাতিল করা হয়েছে",
   "This event has ended": "এই ইভেন্ট শেষ হয়ে গেছে",
   "This event is no longer open": "এই ইভেন্ট আর খোলা নেই",
@@ -825,7 +825,7 @@
   "You can keep up to {n} people quiet. Let someone ring again to keep another quiet.": "আপনি সর্বোচ্চ {n} জনকে মিউট রাখতে পারেন। আরেকজনকে মিউট করতে কাউকে আনমিউট করুন।",
   "You can have up to {n} channels. Remove one first.": "আপনি সর্বোচ্চ {n}টি চ্যানেল রাখতে পারেন। আগে একটি সরিয়ে ফেলুন।",
   "You can propose a Decision once you have completed a trade": "একটি লেনদেন সম্পন্ন করার পর আপনি সিদ্ধান্ত উত্থাপন করতে পারবেন",
-  "You can step down once the debt is down to {covered}, or once the other keepers pledge {gap} more.": "ঋণ {covered}-এ নেমে এলে, অথবা অন্য কিপাররা আরও {gap} অঙ্গীকার করলে আপনি পদ ছেড়ে দিতে পারবেন।",
+  "You can step down once the debt in Beans is down to {covered}, or once the other keepers pledge more Beans: {gap}.": "ঋণ {covered} শিমে নেমে এলে, অথবা অন্য কিপাররা আরও {gap} শিমের অঙ্গীকার করলে আপনি পদ ছেড়ে দিতে পারবেন।",
   "You can't propose paying yourself. Another keeper can propose it.": "নিজেকে পরিশোধ করার বিষয়টি আপনি উত্থাপন করতে পারবেন না। অন্য একজন কিপার তা উত্থাপন করতে পারেন।",
   "You can't vote on a Decision about removing you.": "আপনাকে সরানোর বিষয়ে কোনো সিদ্ধান্তে আপনি ভোট দিতে পারবেন না।",
   "You cancelled your request to join less than a day ago. You can ask again {n} hours after you cancelled.": "আপনি এক দিনেরও কম সময় আগে যোগ দেওয়ার অনুরোধ বাতিল করেছেন। বাতিল করার {n} ঘণ্টা পরে আপনি আবার অনুরোধ করতে পারবেন।",
@@ -906,7 +906,7 @@
   "Your name needs at least 2 characters.": "আপনার নামে কমপক্ষে 2টি অক্ষর থাকতে হবে।",
   "Your names-list record is too big to keep a copy on this server.": "আপনার নামের তালিকার রেকর্ড এত বড় যে এই সার্ভারে এর কপি রাখা যায় না।",
   "Your operator access is switched off by a node admin, so you cannot join as a keeper": "নোড অ্যাডমিন আপনার অপারেটর অ্যাক্সেস বন্ধ করে রেখেছেন, তাই আপনি কিপার হিসেবে যোগ দিতে পারবেন না",
-  "Your own balance ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "আপনার নিজের ব্যালেন্স ({balance}) আপনার পরিচিত নিম্নসীমা ব্যবহার করছে। সেই অংশ কোনো উদ্যোগে অঙ্গীকার করলে আপনি নিজের নিম্নসীমার ({floor}) নিচে চলে যাবেন; আগে ঋণ কমান বা কম অঙ্গীকার করুন।",
+  "Your own balance in Beans ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "আপনার নিজের ব্যালেন্স ({balance} শিম) আপনার পরিচিত নিম্নসীমা ব্যবহার করছে। সেই অংশ কোনো উদ্যোগে অঙ্গীকার করলে আপনি নিজের নিম্নসীমার ({floor} শিম) নিচে চলে যাবেন; আগে ঋণ কমান বা কম অঙ্গীকার করুন।",
   "Your own tags must be a list of words": "আপনার নিজের ট্যাগ অবশ্যই শব্দের একটি তালিকা হতে হবে",
   "Your {n} active Offer unlock a −{unlockedAt} credit line.|Your {n} active Offers unlock a −{unlockedAt} credit line.": {
     "one": "আপনার {n}টি সক্রিয় প্রস্তাব −{unlockedAt} ক্রেডিট লাইন খুলে দেয়।",
@@ -1594,9 +1594,5 @@
   "{n} member has blocked {name} in the last 30 days. Open {name}'s profile to see their posts. Any reports about them are in the Reports queue.|{n} members have blocked {name} in the last 30 days. Open {name}'s profile to see their posts. Any reports about them are in the Reports queue.": {
     "one": "গত 30 দিনে {n} জন সদস্য {name}-কে ব্লক করেছেন। তাঁর পোস্ট দেখতে {name}-এর প্রোফাইল খুলুন। তাঁর সম্পর্কে কোনো রিপোর্ট থাকলে তা রিপোর্টের সারিতে আছে।",
     "other": "গত 30 দিনে {n} জন সদস্য {name}-কে ব্লক করেছেন। তাঁর পোস্ট দেখতে {name}-এর প্রোফাইল খুলুন। তাঁর সম্পর্কে কোনো রিপোর্ট থাকলে তা রিপোর্টের সারিতে আছে।"
-  },
-  "{n} Bean|{n} Beans": {
-    "one": "{n}টি শিম",
-    "other": "{n}টি শিম"
   }
 }

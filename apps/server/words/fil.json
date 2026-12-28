@@ -151,7 +151,7 @@
   "Cannot change whether a poll is an open vote once votes have been cast": "Hindi mababago kung hayag na botohan ang isang poll kapag may mga boto nang naibigay",
   "Cannot close poll on behalf of another member": "Hindi maaaring magsara ng poll para sa ibang miyembro",
   "Cannot complete — transaction not found or not authorized": "Hindi makukumpleto — hindi nahanap ang transaksyon o walang pahintulot",
-  "Cannot delete enterprise account with non-zero balance ({balance}). Sweep or send back the Beans first.": "Hindi mabubura ang account ng negosyo na may hindi zero na balanse ({balance}). Ilipat o ibalik muna ang mga munggo.",
+  "Cannot delete an enterprise account whose balance in Beans is not zero ({balance}). Sweep or send back the Beans first.": "Hindi mabubura ang account ng negosyo na may hindi zero na balanse ({balance} Munggo). Ilipat o ibalik muna ang pondo.",
   "Cannot delete project with non-zero balance: would violate ledger conservation": "Hindi mabubura ang proyektong may hindi zero na balanse: malalabag nito ang konserbasyon ng talaan",
   "Cannot demote the last active convenor of a group": "Hindi maaaring ibaba ang ranggo ng huling aktibong tagapag-ugnay ng isang grupo",
   "Cannot edit a cancelled event": "Hindi maaaring i-edit ang kinanselang event",
@@ -163,7 +163,7 @@
   "Cannot finalise wind-up: {n} open transaction(s) pending settlement": "Hindi maaaring pagtibayin ang pagsasara: {n} bukas na transaksyon ang naghihintay ng settlement",
   "You can't delete your account while you have a deal under way or a request waiting for an answer. Finish or cancel it first.": "Hindi mo mabubura ang account mo habang may deal kang isinasagawa o kahilingang naghihintay ng sagot. Tapusin o kanselahin muna ito.",
   "Cannot reject — request not found or unauthorized": "Hindi maire-reject — hindi nahanap ang request o walang pahintulot",
-  "Cannot release backing: enterprise is in deficit ({deficit}) and remaining allowance ({allowance}) would not cover it": "Hindi mailalabas ang backing: may kakulangan ang negosyo ({deficit}) at hindi ito masasakop ng natitirang allowance ({allowance})",
+  "Cannot release backing: the enterprise is in deficit (Beans: {deficit}) and the remaining allowance (Beans: {allowance}) would not cover it": "Hindi mailalabas ang backing: may kakulangan ang negosyo ({deficit} Munggo) at hindi ito masasakop ng natitirang allowance ({allowance} Munggo)",
   "Cannot remove the last active convenor while other active members remain": "Hindi maaaring alisin ang huling aktibong tagapag-ugnay habang may iba pang aktibong miyembro",
   "Cannot request — post not found or unauthorized": "Hindi makakahiling — hindi nahanap ang post o walang pahintulot",
   "Cannot sweep more than the treasury holds": "Hindi maaaring maglipat ng higit sa hawak ng treasury",
@@ -703,7 +703,7 @@
   "This enterprise has been wound up, so its shop can no longer be changed.": "Naisara na ang negosyong ito, kaya hindi na mababago ang tindahan nito.",
   "This enterprise has been wound up, so its tools can no longer be changed.": "Naisara na ang negosyong ito, kaya hindi na mababago ang mga tool nito.",
   "This enterprise is not active, so it takes no new votes.": "Hindi aktibo ang negosyong ito, kaya hindi ito tumatanggap ng bagong boto.",
-  "This enterprise is {debt} in debt and your pledge is part of what covers it.": "May utang na {debt} ang negosyong ito at bahagi ng pangako mo ang sumasakop dito.",
+  "This enterprise is in debt and your pledge is part of what covers it (debt in Beans: {debt}).": "May utang na {debt} Munggo ang negosyong ito at bahagi ng pangako mo ang sumasakop dito.",
   "This event has been cancelled": "Nakansela ang event na ito",
   "This event has ended": "Natapos na ang event na ito",
   "This event is no longer open": "Hindi na bukas ang event na ito",
@@ -825,7 +825,7 @@
   "You can keep up to {n} people quiet. Let someone ring again to keep another quiet.": "Maaari kang mag-mute ng hanggang {n} tao. Mag-unmute ng isa para makapag-mute ng iba.",
   "You can have up to {n} channels. Remove one first.": "Maaari kang magkaroon ng hanggang {n} channel. Mag-alis muna ng isa.",
   "You can propose a Decision once you have completed a trade": "Maaari kang magpanukala ng Desisyon kapag nakakumpleto ka na ng palitan",
-  "You can step down once the debt is down to {covered}, or once the other keepers pledge {gap} more.": "Maaari kang bumaba sa pwesto kapag bumaba na ang utang sa {covered}, o kapag nangako ang ibang tagapangalaga ng karagdagang {gap}.",
+  "You can step down once the debt in Beans is down to {covered}, or once the other keepers pledge more Beans: {gap}.": "Maaari kang bumaba sa pwesto kapag bumaba na ang utang sa {covered} Munggo, o kapag nangako ang ibang tagapangalaga ng karagdagang {gap} Munggo.",
   "You can't propose paying yourself. Another keeper can propose it.": "Hindi mo maaaring ipanukala ang pagbabayad sa sarili mo. Maaari itong ipanukala ng ibang tagapangalaga.",
   "You can't vote on a Decision about removing you.": "Hindi ka maaaring bumoto sa Desisyon tungkol sa pag-aalis sa iyo.",
   "You cancelled your request to join less than a day ago. You can ask again {n} hours after you cancelled.": "Kinansela mo ang iyong request na sumali wala pang isang araw ang nakalipas. Maaari kang humiling muli {n} oras pagkatapos mong kanselahin.",
@@ -906,7 +906,7 @@
   "Your name needs at least 2 characters.": "Kailangan ng hindi bababa sa 2 character ang pangalan mo.",
   "Your names-list record is too big to keep a copy on this server.": "Masyadong malaki ang record mo sa listahan ng mga pangalan para maitabi ang kopya sa server na ito.",
   "Your operator access is switched off by a node admin, so you cannot join as a keeper": "Pinatay ng isang admin ng server ang operator access mo, kaya hindi ka makakasali bilang tagapangalaga",
-  "Your own balance ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "Ginagamit ng sarili mong balanse ({balance}) ang known floor mo. Kapag ipinangako ang bahaging iyon sa isang negosyo, bababa ka sa ilalim ng sarili mong floor ({floor}); magbayad muna o mangako ng mas kaunti.",
+  "Your own balance in Beans ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "Ginagamit ng sarili mong balanse ({balance} Munggo) ang known floor mo. Kapag ipinangako ang bahaging iyon sa isang negosyo, bababa ka sa ilalim ng sarili mong floor ({floor} Munggo); magbayad muna o mangako ng mas kaunti.",
   "Your own tags must be a list of words": "Dapat listahan ng mga salita ang sarili mong mga tag",
   "Your {n} active Offer unlock a −{unlockedAt} credit line.|Your {n} active Offers unlock a −{unlockedAt} credit line.": {
     "one": "Ang {n} aktibo mong Alok ay nagbubukas ng −{unlockedAt} credit line.",
@@ -1594,9 +1594,5 @@
   "Blocked by several members": "Na-block ng ilang miyembro",
   "This account can’t be erased while a deal or a payment between communities is still under way. Once the other member or an admin closes it, it can be.": "Hindi mabubura ang account na ito habang may kasunduan o bayad sa pagitan ng mga komunidad na isinasagawa pa. Kapag isinara na ito ng kabilang miyembro o ng isang admin, maaari na itong burahin.",
   "You are this community's only owner. Make someone else an owner first.": "Ikaw lang ang may-ari ng komunidad na ito. Gawing may-ari muna ang ibang tao.",
-  "A payment between communities is still going through. Try again when it has finished.": "Isinasagawa pa ang isang bayad sa pagitan ng mga komunidad. Subukan muli kapag natapos na ito.",
-  "{n} Bean|{n} Beans": {
-    "one": "{n} Munggo",
-    "other": "{n} Munggo"
-  }
+  "A payment between communities is still going through. Try again when it has finished.": "Isinasagawa pa ang isang bayad sa pagitan ng mga komunidad. Subukan muli kapag natapos na ito."
 }

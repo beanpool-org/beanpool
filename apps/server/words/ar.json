@@ -159,7 +159,7 @@
   "Cannot change whether a poll is an open vote once votes have been cast": "لا يمكن تغيير كون الاستطلاع تصويتًا مفتوحًا بعد الإدلاء بالأصوات",
   "Cannot close poll on behalf of another member": "لا يمكن إغلاق الاستطلاع نيابة عن عضو آخر",
   "Cannot complete — transaction not found or not authorized": "تعذر الإكمال — المعاملة غير موجودة أو غير مصرح بها",
-  "Cannot delete enterprise account with non-zero balance ({balance}). Sweep or send back the Beans first.": "لا يمكن حذف حساب مؤسسة رصيده غير صفري ({balance}). حوّل الفاصوليا أو أعدها أولًا.",
+  "Cannot delete an enterprise account whose balance in Beans is not zero ({balance}). Sweep or send back the Beans first.": "لا يمكن حذف حساب مؤسسة رصيده غير صفري ({balance} فاصوليا). حوّل الأموال أو أعدها أولًا.",
   "Cannot delete project with non-zero balance: would violate ledger conservation": "لا يمكن حذف مشروع رصيده غير صفري: سيخل ذلك بحفظ دفتر الحسابات",
   "Cannot demote the last active convenor of a group": "لا يمكن خفض رتبة آخر منسّق نشط في المجموعة",
   "Cannot edit a cancelled event": "لا يمكن تعديل فعالية ملغاة",
@@ -171,7 +171,7 @@
   "Cannot finalise wind-up: {n} open transaction(s) pending settlement": "لا يمكن إنهاء التصفية: {n} معاملة (معاملات) مفتوحة بانتظار التسوية",
   "You can't delete your account while you have a deal under way or a request waiting for an answer. Finish or cancel it first.": "لا يمكنك حذف حسابك ما دامت لديك صفقة جارية أو طلب ينتظر ردًا. أنهِ ذلك أو ألغِه أولًا.",
   "Cannot reject — request not found or unauthorized": "تعذر الرفض — الطلب غير موجود أو غير مصرح به",
-  "Cannot release backing: enterprise is in deficit ({deficit}) and remaining allowance ({allowance}) would not cover it": "لا يمكن إطلاق الدعم: المؤسسة في عجز ({deficit}) والمخصص المتبقي ({allowance}) لن يغطيه",
+  "Cannot release backing: the enterprise is in deficit (Beans: {deficit}) and the remaining allowance (Beans: {allowance}) would not cover it": "لا يمكن إطلاق الدعم: المؤسسة في عجز ({deficit} فاصوليا) والمخصص المتبقي ({allowance} فاصوليا) لن يغطيه",
   "Cannot remove the last active convenor while other active members remain": "لا يمكن إزالة آخر منسّق نشط بينما لا يزال أعضاء نشطون آخرون",
   "Cannot request — post not found or unauthorized": "تعذر الطلب — المنشور غير موجود أو غير مصرح به",
   "Cannot sweep more than the treasury holds": "لا يمكن تحويل أكثر مما تحتويه الخزينة",
@@ -723,7 +723,7 @@
   "This enterprise has been wound up, so its shop can no longer be changed.": "صُفّيت هذه المؤسسة، لذا لم يعد تغيير متجرها ممكنًا.",
   "This enterprise has been wound up, so its tools can no longer be changed.": "صُفّيت هذه المؤسسة، لذا لم يعد تغيير أدواتها ممكنًا.",
   "This enterprise is not active, so it takes no new votes.": "هذه المؤسسة غير نشطة، لذا لا تقبل تصويتات جديدة.",
-  "This enterprise is {debt} in debt and your pledge is part of what covers it.": "على هذه المؤسسة دين قدره {debt} وتعهدك جزء مما يغطيه.",
+  "This enterprise is in debt and your pledge is part of what covers it (debt in Beans: {debt}).": "على هذه المؤسسة دين قدره {debt} فاصوليا وتعهدك جزء مما يغطيه.",
   "This event has been cancelled": "تم إلغاء هذه الفعالية",
   "This event has ended": "انتهت هذه الفعالية",
   "This event is no longer open": "لم تعد هذه الفعالية مفتوحة",
@@ -845,7 +845,7 @@
   "You can keep up to {n} people quiet. Let someone ring again to keep another quiet.": "يمكنك كتم ما يصل إلى {n} شخصًا. ألغِ كتم أحدهم لكتم آخر.",
   "You can have up to {n} channels. Remove one first.": "يمكنك امتلاك ما يصل إلى {n} قنوات. أزل واحدة أولًا.",
   "You can propose a Decision once you have completed a trade": "يمكنك اقتراح قرار بعد إتمام عملية تداول",
-  "You can step down once the debt is down to {covered}, or once the other keepers pledge {gap} more.": "يمكنك التنحي حين ينخفض الدين إلى {covered}، أو حين يتعهد المسؤولون الآخرون بـ {gap} أخرى.",
+  "You can step down once the debt in Beans is down to {covered}, or once the other keepers pledge more Beans: {gap}.": "يمكنك التنحي حين ينخفض الدين إلى {covered} فاصوليا، أو حين يتعهد المسؤولون الآخرون بـ {gap} فاصوليا أخرى.",
   "You can't propose paying yourself. Another keeper can propose it.": "لا يمكنك اقتراح الدفع لنفسك. يمكن لمسؤول آخر اقتراحه.",
   "You can't vote on a Decision about removing you.": "لا يمكنك التصويت على قرار بشأن إزالتك.",
   "You cancelled your request to join less than a day ago. You can ask again {n} hours after you cancelled.": "ألغيت طلب انضمامك منذ أقل من يوم. يمكنك الطلب مجددًا بعد {n} ساعة من إلغائك.",
@@ -930,7 +930,7 @@
   "Your name needs at least 2 characters.": "يحتاج اسمك إلى حرفين (2) على الأقل.",
   "Your names-list record is too big to keep a copy on this server.": "سجل قائمة الأسماء الخاص بك كبير جدًا لحفظ نسخة منه على هذا الخادم.",
   "Your operator access is switched off by a node admin, so you cannot join as a keeper": "أوقف مسؤول الخادم صلاحيتك التشغيلية، لذا لا يمكنك الانضمام مسؤولًا",
-  "Your own balance ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "رصيدك ({balance}) يستخدم حدك الأدنى المعروف. التعهد بذلك الجزء لمؤسسة سينزلك دون حدك الأدنى ({floor})؛ سدِّد أولًا أو تعهد بأقل.",
+  "Your own balance in Beans ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "رصيدك ({balance} فاصوليا) يستخدم حدك الأدنى المعروف. التعهد بذلك الجزء لمؤسسة سينزلك دون حدك الأدنى ({floor} فاصوليا)؛ سدِّد أولًا أو تعهد بأقل.",
   "Your own tags must be a list of words": "يجب أن تكون وسومك الخاصة قائمة كلمات",
   "Your {n} active Offer unlock a −{unlockedAt} credit line.|Your {n} active Offers unlock a −{unlockedAt} credit line.": {
     "zero": "عروضك النشطة الـ {n} تفتح خط ائتمان قدره −{unlockedAt}.",
@@ -1702,13 +1702,5 @@
     "few": "قام {n} أعضاء بحظر {name} خلال آخر 30 يومًا. افتح الملف الشخصي لـ {name} للاطلاع على منشوراته. توجد أي بلاغات عنه في قائمة البلاغات.",
     "many": "قام {n} عضوًا بحظر {name} خلال آخر 30 يومًا. افتح الملف الشخصي لـ {name} للاطلاع على منشوراته. توجد أي بلاغات عنه في قائمة البلاغات.",
     "other": "قام {n} عضو بحظر {name} خلال آخر 30 يومًا. افتح الملف الشخصي لـ {name} للاطلاع على منشوراته. توجد أي بلاغات عنه في قائمة البلاغات."
-  },
-  "{n} Bean|{n} Beans": {
-    "zero": "{n} فاصوليا",
-    "one": "فاصوليا واحدة",
-    "two": "فاصوليتان",
-    "few": "{n} فاصوليا",
-    "many": "{n} فاصوليا",
-    "other": "{n} فاصوليا"
   }
 }

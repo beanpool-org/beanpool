@@ -151,7 +151,7 @@
   "Cannot change whether a poll is an open vote once votes have been cast": "Huwezi kubadilisha kama kura ya maoni ni kura ya wazi baada ya kura kupigwa",
   "Cannot close poll on behalf of another member": "Huwezi kufunga kura ya maoni kwa niaba ya mwanachama mwingine",
   "Cannot complete — transaction not found or not authorized": "Haiwezi kukamilisha — muamala haujapatikana au huna ruhusa",
-  "Cannot delete enterprise account with non-zero balance ({balance}). Sweep or send back the Beans first.": "Haiwezi kufuta akaunti ya biashara yenye salio lisilo sifuri ({balance}). Hamisha au rejesha Maharagwe kwanza.",
+  "Cannot delete an enterprise account whose balance in Beans is not zero ({balance}). Sweep or send back the Beans first.": "Haiwezi kufuta akaunti ya biashara yenye salio lisilo sifuri (Maharagwe {balance}). Hamisha au rejesha fedha kwanza.",
   "Cannot delete project with non-zero balance: would violate ledger conservation": "Haiwezi kufuta mradi wenye salio lisilo sifuri: ingevunja usawa wa leja",
   "Cannot demote the last active convenor of a group": "Huwezi kumshusha cheo mratibu wa mwisho aliye hai wa kikundi",
   "Cannot edit a cancelled event": "Huwezi kuhariri tukio lililoghairiwa",
@@ -163,7 +163,7 @@
   "Cannot finalise wind-up: {n} open transaction(s) pending settlement": "Huwezi kukamilisha ufungaji: miamala {n} iliyo wazi inasubiri kusuluhishwa",
   "You can't delete your account while you have a deal under way or a request waiting for an answer. Finish or cancel it first.": "Huwezi kufuta akaunti yako ukiwa na makubaliano yanayoendelea au ombi linalosubiri jibu. Yamalize au yaghairi kwanza.",
   "Cannot reject — request not found or unauthorized": "Haiwezi kukataa — ombi halijapatikana au huna ruhusa",
-  "Cannot release backing: enterprise is in deficit ({deficit}) and remaining allowance ({allowance}) would not cover it": "Haiwezi kuachilia dhamana: biashara iko katika nakisi ({deficit}) na kiwango kinachobaki ({allowance}) hakingeifidia",
+  "Cannot release backing: the enterprise is in deficit (Beans: {deficit}) and the remaining allowance (Beans: {allowance}) would not cover it": "Haiwezi kuachilia dhamana: biashara iko katika nakisi (Maharagwe {deficit}) na kiwango kinachobaki (Maharagwe {allowance}) hakingeifidia",
   "Cannot remove the last active convenor while other active members remain": "Huwezi kumwondoa mratibu wa mwisho aliye hai wakati wanachama wengine walio hai wanabaki",
   "Cannot request — post not found or unauthorized": "Haiwezi kuomba — chapisho halijapatikana au huna ruhusa",
   "Cannot sweep more than the treasury holds": "Huwezi kuhamisha zaidi ya kinachoshikiliwa na hazina",
@@ -703,7 +703,7 @@
   "This enterprise has been wound up, so its shop can no longer be changed.": "Biashara hii imeshafungwa, kwa hivyo duka lake haliwezi kubadilishwa tena.",
   "This enterprise has been wound up, so its tools can no longer be changed.": "Biashara hii imeshafungwa, kwa hivyo zana zake haziwezi kubadilishwa tena.",
   "This enterprise is not active, so it takes no new votes.": "Biashara hii si hai, kwa hivyo haipokei kura mpya.",
-  "This enterprise is {debt} in debt and your pledge is part of what covers it.": "Biashara hii ina deni la {debt} na ahadi yako ni sehemu ya kinachoifidia.",
+  "This enterprise is in debt and your pledge is part of what covers it (debt in Beans: {debt}).": "Biashara hii ina deni la Maharagwe {debt} na ahadi yako ni sehemu ya kinachoifidia.",
   "This event has been cancelled": "Tukio hili limeghairiwa",
   "This event has ended": "Tukio hili limeisha",
   "This event is no longer open": "Tukio hili halijafunguliwa tena",
@@ -825,7 +825,7 @@
   "You can keep up to {n} people quiet. Let someone ring again to keep another quiet.": "Unaweza kunyamazisha hadi watu {n}. Ondoa unyamazishaji kwa mtu ili kumnyamazisha mwingine.",
   "You can have up to {n} channels. Remove one first.": "Unaweza kuwa na hadi njia {n}. Ondoa moja kwanza.",
   "You can propose a Decision once you have completed a trade": "Unaweza kupendekeza Uamuzi mara tu utakapokamilisha biashara",
-  "You can step down once the debt is down to {covered}, or once the other keepers pledge {gap} more.": "Unaweza kujiuzulu deni likishafikia {covered}, au wasimamizi wengine wakiahidi {gap} zaidi.",
+  "You can step down once the debt in Beans is down to {covered}, or once the other keepers pledge more Beans: {gap}.": "Unaweza kujiuzulu deni likishafikia Maharagwe {covered}, au wasimamizi wengine wakiahidi Maharagwe {gap} zaidi.",
   "You can't propose paying yourself. Another keeper can propose it.": "Huwezi kupendekeza kujilipa mwenyewe. Msimamizi mwingine anaweza kuipendekeza.",
   "You can't vote on a Decision about removing you.": "Huwezi kupiga kura kwenye Uamuzi kuhusu kukuondoa.",
   "You cancelled your request to join less than a day ago. You can ask again {n} hours after you cancelled.": "Ulighairi ombi lako la kujiunga chini ya siku moja iliyopita. Unaweza kuomba tena saa {n} baada ya kughairi.",
@@ -906,7 +906,7 @@
   "Your name needs at least 2 characters.": "Jina lako linahitaji angalau herufi 2.",
   "Your names-list record is too big to keep a copy on this server.": "Kumbukumbu yako ya orodha ya majina ni kubwa mno kuweza kuhifadhi nakala kwenye seva hii.",
   "Your operator access is switched off by a node admin, so you cannot join as a keeper": "Ufikiaji wako wa mwendeshaji umezimwa na msimamizi wa seva, kwa hivyo huwezi kujiunga kama msimamizi",
-  "Your own balance ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "Salio lako mwenyewe ({balance}) linatumia kiwango chako cha chini kinachojulikana. Kuahidi sehemu hiyo kwa biashara kungekushusha chini ya kiwango chako cha chini ({floor}); punguza deni kwanza au ahidi kidogo zaidi.",
+  "Your own balance in Beans ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "Salio lako mwenyewe (Maharagwe {balance}) linatumia kiwango chako cha chini kinachojulikana. Kuahidi sehemu hiyo kwa biashara kungekushusha chini ya kiwango chako cha chini (Maharagwe {floor}); punguza deni kwanza au ahidi kidogo zaidi.",
   "Your own tags must be a list of words": "Lebo zako mwenyewe lazima ziwe orodha ya maneno",
   "Your {n} active Offer unlock a −{unlockedAt} credit line.|Your {n} active Offers unlock a −{unlockedAt} credit line.": {
     "one": "Ofa yako {n} inayoendelea hufungua kikomo cha mkopo cha −{unlockedAt}.",
@@ -1594,9 +1594,5 @@
   "Blocked by several members": "Amezuiwa na wanachama kadhaa",
   "This account can’t be erased while a deal or a payment between communities is still under way. Once the other member or an admin closes it, it can be.": "Akaunti hii haiwezi kufutwa wakati makubaliano au malipo kati ya jumuiya bado yanaendelea. Mara mwanachama mwingine au msimamizi atakapoyafunga, inaweza kufutwa.",
   "You are this community's only owner. Make someone else an owner first.": "Wewe ndiye mmiliki pekee wa jumuiya hii. Mfanye mtu mwingine awe mmiliki kwanza.",
-  "A payment between communities is still going through. Try again when it has finished.": "Malipo kati ya jumuiya bado yanaendelea. Jaribu tena yakikamilika.",
-  "{n} Bean|{n} Beans": {
-    "one": "Maharagwe {n}",
-    "other": "Maharagwe {n}"
-  }
+  "A payment between communities is still going through. Try again when it has finished.": "Malipo kati ya jumuiya bado yanaendelea. Jaribu tena yakikamilika."
 }

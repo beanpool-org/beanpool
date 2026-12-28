@@ -1688,8 +1688,6 @@ import { cleanLabel, AREA_NAME_MAX } from './config/clean-label.js';
 // A refusal with values in it, in English as a template literal wrote it, its sentence marked for the way out to find
 // again in the member's language (member-words.ts).
 const { t: tr, tn: trn } = wordsFor('en');
-/** "15 Beans", "1 Bean", in the English a refusal is written in (core beansAmount's form). */
-const beansEn = (c: number): string => trn(c / 100, '{n} Bean', '{n} Beans', { n: formatHundredths(c, 'en') });
 export { getPostsVersion, bumpPostsVersion, getMembersVersion, bumpMembersVersion, getActivityVersion, bumpActivityVersion } from './engine/versions.js';
 
 // SRV-4: what a /ws socket without a verified member gets (see WS_AUTH_MODE in https-server.ts).
@@ -4333,7 +4331,7 @@ function assertKeeperOwnDebtCovered(keeperPubkey: string, othersRefusal?: string
     const floor = usableFloor(keeperPubkey);
     if (balance < floor) {
         // A refusal, not a passing database error: the scheduler's applyKeeperChange closes the change instead of retrying it.
-        throw new KeeperChangeRefused(othersRefusal ?? tr('Your own balance ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.', { balance: beansEn(balance), floor: beansEn(floor) }));
+        throw new KeeperChangeRefused(othersRefusal ?? tr('Your own balance in Beans ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.', { balance: formatHundredths(balance, 'en'), floor: formatHundredths(floor, 'en') }));
     }
 }
 
@@ -4700,7 +4698,7 @@ export function releaseEnterpriseBacking(
         // earned pledges + known pledges as the floor counts them, whichever is bigger); refused, the transaction writes nothing.
         const newAllowance = engine.enterpriseAllowance(db, enterprisePubkey).allowance;
         if (newAllowance < deficit) {
-            throw new Error(tr('Cannot release backing: enterprise is in deficit ({deficit}) and remaining allowance ({allowance}) would not cover it', { deficit: beansEn(deficit), allowance: beansEn(newAllowance) }));
+            throw new Error(tr('Cannot release backing: the enterprise is in deficit (Beans: {deficit}) and the remaining allowance (Beans: {allowance}) would not cover it', { deficit: formatHundredths(deficit, 'en'), allowance: formatHundredths(newAllowance, 'en') }));
         }
 
         return { releasedAmount: toRelease, remainingPledge };
@@ -5499,8 +5497,8 @@ export function stepDownAsKeeper(enterprisePubkey: string, memberPubkey: string)
         const gap = ((deficit - othersCover));
         const dr = deficit;
         const oc = othersCover;
-        const inDebt = tr('This enterprise is {debt} in debt and your pledge is part of what covers it.', { debt: beansEn(dr) });
-        const whenFree = tr('You can step down once the debt is down to {covered}, or once the other keepers pledge {gap} more.', { covered: beansEn(oc), gap: beansEn(gap) });
+        const inDebt = tr('This enterprise is in debt and your pledge is part of what covers it (debt in Beans: {debt}).', { debt: formatHundredths(dr, 'en') });
+        const whenFree = tr('You can step down once the debt in Beans is down to {covered}, or once the other keepers pledge more Beans: {gap}.', { covered: formatHundredths(oc, 'en'), gap: formatHundredths(gap, 'en') });
         throw new Error(`${inDebt} ${whenFree}`);
     }
 
@@ -6934,7 +6932,7 @@ export function getEnterpriseLedger(
     const resolveName = (pk: string): string => {
         if (nameCache.has(pk)) return nameCache.get(pk)!;
         let resolved = pk;
-        if (pk === 'COMMONS_POOL') resolved = 'The Commons';
+        if (pk === 'COMMONS_POOL') resolved = 'Commons Pool';
         else if (pk === 'genesis') resolved = 'Genesis';
         else if (pk.startsWith('escrow_')) {
             const postId = pk.replace('escrow_', '');
@@ -10563,7 +10561,7 @@ export function deleteProject(proposerPubkey: string, projectId: string): boolea
 
     const acc = db.prepare('SELECT balance_c FROM accounts WHERE public_key = ?').get(projectId) as { balance_c: number } | undefined;
     if (acc && acc.balance_c !== 0) {
-        throw new Error(tr('Cannot delete enterprise account with non-zero balance ({balance}). Sweep or send back the Beans first.', { balance: beansEn(acc.balance_c) }));
+        throw new Error(tr('Cannot delete an enterprise account whose balance in Beans is not zero ({balance}). Sweep or send back the Beans first.', { balance: formatHundredths(acc.balance_c, 'en') }));
     }
     const acct = ledger.getAccount(projectId);
     if (acct && acct.balance_c !== 0) {

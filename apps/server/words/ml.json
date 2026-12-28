@@ -151,7 +151,7 @@
   "Cannot change whether a poll is an open vote once votes have been cast": "വോട്ടുകൾ രേഖപ്പെടുത്തിക്കഴിഞ്ഞാൽ, ഒരു പോൾ തുറന്ന വോട്ട് ആണോ എന്നത് മാറ്റാൻ കഴിയില്ല",
   "Cannot close poll on behalf of another member": "മറ്റൊരു അംഗത്തിന് വേണ്ടി പോൾ അടയ്ക്കാൻ കഴിയില്ല",
   "Cannot complete — transaction not found or not authorized": "പൂർത്തിയാക്കാൻ കഴിയില്ല — ഇടപാട് കണ്ടെത്തിയില്ല അല്ലെങ്കിൽ അനുമതിയില്ല",
-  "Cannot delete enterprise account with non-zero balance ({balance}). Sweep or send back the Beans first.": "ബാലൻസ് പൂജ്യമല്ലാത്ത സംരംഭ അക്കൗണ്ട് ഇല്ലാതാക്കാൻ കഴിയില്ല ({balance}). ആദ്യം പയർ സ്വീപ്പ് ചെയ്യുകയോ തിരികെ നൽകുകയോ ചെയ്യുക.",
+  "Cannot delete an enterprise account whose balance in Beans is not zero ({balance}). Sweep or send back the Beans first.": "ബാലൻസ് പൂജ്യമല്ലാത്ത സംരംഭ അക്കൗണ്ട് ഇല്ലാതാക്കാൻ കഴിയില്ല ({balance} പയർ). ആദ്യം ഫണ്ട് സ്വീപ്പ് ചെയ്യുകയോ തിരികെ നൽകുകയോ ചെയ്യുക.",
   "Cannot delete project with non-zero balance: would violate ledger conservation": "ബാലൻസ് പൂജ്യമല്ലാത്ത പ്രോജക്റ്റ് ഇല്ലാതാക്കാൻ കഴിയില്ല: ലെഡ്ജറിലെ ആകെ തുക മാറാതെ നിലനിൽക്കണം എന്ന തത്വം ഇത് ലംഘിക്കും",
   "Cannot demote the last active convenor of a group": "ഒരു ഗ്രൂപ്പിലെ അവസാനത്തെ സജീവ കൺവീനറുടെ റോൾ താഴ്ത്താൻ കഴിയില്ല",
   "Cannot edit a cancelled event": "റദ്ദാക്കിയ ഇവന്റ് എഡിറ്റ് ചെയ്യാൻ കഴിയില്ല",
@@ -163,7 +163,7 @@
   "Cannot finalise wind-up: {n} open transaction(s) pending settlement": "പിരിച്ചുവിടൽ അന്തിമമാക്കാൻ കഴിയില്ല: തീർപ്പാകാൻ ബാക്കിയുള്ള {n} തുറന്ന ഇടപാടുകൾ ഉണ്ട്",
   "You can't delete your account while you have a deal under way or a request waiting for an answer. Finish or cancel it first.": "ഒരു ഇടപാട് നടന്നുകൊണ്ടിരിക്കുമ്പോഴോ ഒരു അഭ്യർത്ഥന മറുപടി കാത്തിരിക്കുമ്പോഴോ നിങ്ങളുടെ അക്കൗണ്ട് ഇല്ലാതാക്കാൻ കഴിയില്ല. ആദ്യം അത് പൂർത്തിയാക്കുക അല്ലെങ്കിൽ റദ്ദാക്കുക.",
   "Cannot reject — request not found or unauthorized": "നിരസിക്കാൻ കഴിയില്ല — അഭ്യർത്ഥന കണ്ടെത്തിയില്ല അല്ലെങ്കിൽ അനുമതിയില്ല",
-  "Cannot release backing: enterprise is in deficit ({deficit}) and remaining allowance ({allowance}) would not cover it": "പിന്തുണ വിട്ടുനൽകാൻ കഴിയില്ല: സംരംഭം കമ്മിയിലാണ് ({deficit}), ബാക്കിയുള്ള അനുവദിച്ച പരിധി ({allowance}) അത് നികത്തില്ല",
+  "Cannot release backing: the enterprise is in deficit (Beans: {deficit}) and the remaining allowance (Beans: {allowance}) would not cover it": "പിന്തുണ വിട്ടുനൽകാൻ കഴിയില്ല: സംരംഭം കമ്മിയിലാണ് ({deficit} പയർ), ബാക്കിയുള്ള അനുവദിച്ച പരിധി ({allowance} പയർ) അത് നികത്തില്ല",
   "Cannot remove the last active convenor while other active members remain": "മറ്റ് സജീവ അംഗങ്ങൾ ശേഷിക്കുമ്പോൾ അവസാനത്തെ സജീവ കൺവീനറെ നീക്കം ചെയ്യാൻ കഴിയില്ല",
   "Cannot request — post not found or unauthorized": "അഭ്യർത്ഥിക്കാൻ കഴിയില്ല — പോസ്റ്റ് കണ്ടെത്തിയില്ല അല്ലെങ്കിൽ അനുമതിയില്ല",
   "Cannot sweep more than the treasury holds": "ഖജനാവിൽ ഉള്ളതിനേക്കാൾ കൂടുതൽ സ്വീപ്പ് ചെയ്യാൻ കഴിയില്ല",
@@ -703,7 +703,7 @@
   "This enterprise has been wound up, so its shop can no longer be changed.": "ഈ സംരംഭം പിരിച്ചുവിട്ടതിനാൽ അതിന്റെ ഷോപ്പ് ഇനി മാറ്റാൻ കഴിയില്ല.",
   "This enterprise has been wound up, so its tools can no longer be changed.": "ഈ സംരംഭം പിരിച്ചുവിട്ടതിനാൽ അതിന്റെ ഉപകരണങ്ങൾ ഇനി മാറ്റാൻ കഴിയില്ല.",
   "This enterprise is not active, so it takes no new votes.": "ഈ സംരംഭം സജീവമല്ല, അതിനാൽ പുതിയ വോട്ടുകൾ സ്വീകരിക്കുന്നില്ല.",
-  "This enterprise is {debt} in debt and your pledge is part of what covers it.": "ഈ സംരംഭം {debt} കടത്തിലാണ്, നിങ്ങളുടെ വാഗ്ദാനം അത് നികത്തുന്നതിന്റെ ഭാഗമാണ്.",
+  "This enterprise is in debt and your pledge is part of what covers it (debt in Beans: {debt}).": "ഈ സംരംഭം {debt} പയർ കടത്തിലാണ്, നിങ്ങളുടെ വാഗ്ദാനം അത് നികത്തുന്നതിന്റെ ഭാഗമാണ്.",
   "This event has been cancelled": "ഈ ഇവന്റ് റദ്ദാക്കി",
   "This event has ended": "ഈ ഇവന്റ് അവസാനിച്ചു",
   "This event is no longer open": "ഈ ഇവന്റ് ഇനി തുറന്നിട്ടില്ല",
@@ -825,7 +825,7 @@
   "You can keep up to {n} people quiet. Let someone ring again to keep another quiet.": "നിങ്ങൾക്ക് പരമാവധി {n} പേരെ മ്യൂട്ട് ചെയ്യാം. മറ്റൊരാളെ മ്യൂട്ട് ചെയ്യാൻ ആരെയെങ്കിലും അൺമ്യൂട്ട് ചെയ്യുക.",
   "You can have up to {n} channels. Remove one first.": "നിങ്ങൾക്ക് {n} ചാനലുകൾ വരെ ഉണ്ടാകാം. ആദ്യം ഒന്ന് നീക്കം ചെയ്യുക.",
   "You can propose a Decision once you have completed a trade": "ഒരു വ്യാപാരം പൂർത്തിയാക്കിയ ശേഷം നിങ്ങൾക്ക് ഒരു തീരുമാനം നിർദേശിക്കാം",
-  "You can step down once the debt is down to {covered}, or once the other keepers pledge {gap} more.": "കടം {covered} ആയി കുറഞ്ഞാൽ, അല്ലെങ്കിൽ മറ്റ് സൂക്ഷിപ്പുകാർ {gap} കൂടി വാഗ്ദാനം ചെയ്താൽ നിങ്ങൾക്ക് സ്ഥാനമൊഴിയാം.",
+  "You can step down once the debt in Beans is down to {covered}, or once the other keepers pledge more Beans: {gap}.": "കടം {covered} പയർ ആയി കുറഞ്ഞാൽ, അല്ലെങ്കിൽ മറ്റ് സൂക്ഷിപ്പുകാർ {gap} പയർ കൂടി വാഗ്ദാനം ചെയ്താൽ നിങ്ങൾക്ക് സ്ഥാനമൊഴിയാം.",
   "You can't propose paying yourself. Another keeper can propose it.": "നിങ്ങൾക്ക് സ്വയം പണം നൽകാൻ നിർദേശിക്കാൻ കഴിയില്ല. മറ്റൊരു സൂക്ഷിപ്പുകാരന് അത് നിർദേശിക്കാം.",
   "You can't vote on a Decision about removing you.": "നിങ്ങളെ നീക്കം ചെയ്യുന്നതിനെക്കുറിച്ചുള്ള ഒരു തീരുമാനത്തിൽ നിങ്ങൾക്ക് വോട്ട് ചെയ്യാൻ കഴിയില്ല.",
   "You cancelled your request to join less than a day ago. You can ask again {n} hours after you cancelled.": "ഒരു ദിവസത്തിൽ താഴെ മുമ്പാണ് നിങ്ങൾ ചേരാനുള്ള അഭ്യർത്ഥന റദ്ദാക്കിയത്. റദ്ദാക്കി {n} മണിക്കൂറിന് ശേഷം നിങ്ങൾക്ക് വീണ്ടും അഭ്യർത്ഥിക്കാം.",
@@ -906,7 +906,7 @@
   "Your name needs at least 2 characters.": "നിങ്ങളുടെ പേരിൽ കുറഞ്ഞത് 2 അക്ഷരങ്ങൾ വേണം.",
   "Your names-list record is too big to keep a copy on this server.": "നിങ്ങളുടെ പേരുകളുടെ ലിസ്റ്റ് റെക്കോർഡ് ഈ സെർവറിൽ പകർപ്പ് സൂക്ഷിക്കാൻ കഴിയാത്തത്ര വലുതാണ്.",
   "Your operator access is switched off by a node admin, so you cannot join as a keeper": "ഒരു നോഡ് അഡ്മിൻ നിങ്ങളുടെ ഓപ്പറേറ്റർ ആക്സസ് ഓഫ് ചെയ്തിരിക്കുന്നു, അതിനാൽ സൂക്ഷിപ്പുകാരനായി ചേരാൻ കഴിയില്ല",
-  "Your own balance ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "നിങ്ങളുടെ സ്വന്തം ബാലൻസ് ({balance}) നിങ്ങളുടെ അറിയപ്പെടുന്ന താഴ്ന്ന പരിധി ഉപയോഗിക്കുന്നു. ആ ഭാഗം ഒരു സംരംഭത്തിന് വാഗ്ദാനം ചെയ്താൽ നിങ്ങൾ സ്വന്തം താഴ്ന്ന പരിധിക്ക് ({floor}) താഴെയാകും; ആദ്യം കടം കുറയ്ക്കുക, അല്ലെങ്കിൽ കുറച്ച് വാഗ്ദാനം ചെയ്യുക.",
+  "Your own balance in Beans ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "നിങ്ങളുടെ സ്വന്തം ബാലൻസ് ({balance} പയർ) നിങ്ങളുടെ അറിയപ്പെടുന്ന താഴ്ന്ന പരിധി ഉപയോഗിക്കുന്നു. ആ ഭാഗം ഒരു സംരംഭത്തിന് വാഗ്ദാനം ചെയ്താൽ നിങ്ങൾ സ്വന്തം താഴ്ന്ന പരിധിക്ക് ({floor} പയർ) താഴെയാകും; ആദ്യം കടം കുറയ്ക്കുക, അല്ലെങ്കിൽ കുറച്ച് വാഗ്ദാനം ചെയ്യുക.",
   "Your own tags must be a list of words": "നിങ്ങളുടെ സ്വന്തം ടാഗുകൾ വാക്കുകളുടെ ഒരു ലിസ്റ്റ് ആയിരിക്കണം",
   "Your {n} active Offer unlock a −{unlockedAt} credit line.|Your {n} active Offers unlock a −{unlockedAt} credit line.": {
     "one": "നിങ്ങളുടെ {n} സജീവ ഓഫർ −{unlockedAt} ക്രെഡിറ്റ് ലൈൻ തുറക്കുന്നു.",
@@ -1594,9 +1594,5 @@
   "Blocked by several members": "നിരവധി അംഗങ്ങൾ ബ്ലോക്ക് ചെയ്തു",
   "This account can’t be erased while a deal or a payment between communities is still under way. Once the other member or an admin closes it, it can be.": "ഒരു ഇടപാടോ കമ്മ്യൂണിറ്റികൾക്കിടയിലുള്ള ഒരു പേയ്‌മെന്റോ ഇപ്പോഴും നടന്നുകൊണ്ടിരിക്കുമ്പോൾ ഈ അക്കൗണ്ട് മായ്ക്കാൻ കഴിയില്ല. മറ്റ് അംഗമോ ഒരു അഡ്മിനോ അത് അടച്ചുകഴിഞ്ഞാൽ, അത് ചെയ്യാം.",
   "You are this community's only owner. Make someone else an owner first.": "ഈ കമ്മ്യൂണിറ്റിയുടെ ഏക ഉടമ നിങ്ങളാണ്. ആദ്യം മറ്റാരെയെങ്കിലും ഉടമയാക്കുക.",
-  "A payment between communities is still going through. Try again when it has finished.": "കമ്മ്യൂണിറ്റികൾക്കിടയിലുള്ള ഒരു പേയ്‌മെന്റ് ഇപ്പോഴും നടക്കുകയാണ്. അത് പൂർത്തിയാകുമ്പോൾ വീണ്ടും ശ്രമിക്കുക.",
-  "{n} Bean|{n} Beans": {
-    "one": "{n} പയർ",
-    "other": "{n} പയർ"
-  }
+  "A payment between communities is still going through. Try again when it has finished.": "കമ്മ്യൂണിറ്റികൾക്കിടയിലുള്ള ഒരു പേയ്‌മെന്റ് ഇപ്പോഴും നടക്കുകയാണ്. അത് പൂർത്തിയാകുമ്പോൾ വീണ്ടും ശ്രമിക്കുക."
 }

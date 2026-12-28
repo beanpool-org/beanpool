@@ -151,7 +151,7 @@
   "Cannot change whether a poll is an open vote once votes have been cast": "वोट डाले जाने के बाद यह नहीं बदला जा सकता कि पोल खुला वोट है या नहीं",
   "Cannot close poll on behalf of another member": "किसी दूसरे सदस्य की ओर से पोल बंद नहीं किया जा सकता",
   "Cannot complete — transaction not found or not authorized": "पूरा नहीं किया जा सकता — लेनदेन नहीं मिला या अनुमति नहीं है",
-  "Cannot delete enterprise account with non-zero balance ({balance}). Sweep or send back the Beans first.": "जिस उद्यम खाते का शेष शून्य नहीं है ({balance}), उसे हटाया नहीं जा सकता। पहले फलियाँ निकाल लें या लौटा दें।",
+  "Cannot delete an enterprise account whose balance in Beans is not zero ({balance}). Sweep or send back the Beans first.": "जिस उद्यम खाते का शेष शून्य नहीं है ({balance} फलियाँ), उसे हटाया नहीं जा सकता। पहले राशि निकाल लें या लौटा दें।",
   "Cannot delete project with non-zero balance: would violate ledger conservation": "जिस प्रोजेक्ट का शेष शून्य नहीं है, उसे हटाया नहीं जा सकता: इससे खाते का संरक्षण नियम टूट जाएगा",
   "Cannot demote the last active convenor of a group": "किसी समूह के अंतिम सक्रिय संयोजक का पद घटाया नहीं जा सकता",
   "Cannot edit a cancelled event": "रद्द किए गए कार्यक्रम को संपादित नहीं किया जा सकता",
@@ -163,7 +163,7 @@
   "Cannot finalise wind-up: {n} open transaction(s) pending settlement": "समापन को अंतिम रूप नहीं दिया जा सकता: {n} खुले लेनदेन निपटान के लिए लंबित हैं",
   "You can't delete your account while you have a deal under way or a request waiting for an answer. Finish or cancel it first.": "जब तक आपका कोई सौदा चल रहा है या कोई अनुरोध जवाब का इंतज़ार कर रहा है, आप अपना खाता नहीं हटा सकते। पहले उसे पूरा करें या रद्द करें।",
   "Cannot reject — request not found or unauthorized": "अस्वीकार नहीं किया जा सकता — अनुरोध नहीं मिला या अनुमति नहीं है",
-  "Cannot release backing: enterprise is in deficit ({deficit}) and remaining allowance ({allowance}) would not cover it": "बैकिंग वापस नहीं ली जा सकती: उद्यम घाटे में है ({deficit}) और बची हुई सीमा ({allowance}) उसे पूरा नहीं कर पाएगी",
+  "Cannot release backing: the enterprise is in deficit (Beans: {deficit}) and the remaining allowance (Beans: {allowance}) would not cover it": "बैकिंग वापस नहीं ली जा सकती: उद्यम घाटे में है ({deficit} फलियाँ) और बची हुई सीमा ({allowance} फलियाँ) उसे पूरा नहीं कर पाएगी",
   "Cannot remove the last active convenor while other active members remain": "जब तक अन्य सक्रिय सदस्य बचे हैं, अंतिम सक्रिय संयोजक को हटाया नहीं जा सकता",
   "Cannot request — post not found or unauthorized": "अनुरोध नहीं किया जा सकता — पोस्ट नहीं मिली या अनुमति नहीं है",
   "Cannot sweep more than the treasury holds": "कोष में जितनी राशि है, उससे ज़्यादा निकाली नहीं जा सकती",
@@ -703,7 +703,7 @@
   "This enterprise has been wound up, so its shop can no longer be changed.": "इस उद्यम का समापन हो चुका है, इसलिए इसकी दुकान अब बदली नहीं जा सकती।",
   "This enterprise has been wound up, so its tools can no longer be changed.": "इस उद्यम का समापन हो चुका है, इसलिए इसके उपकरण अब बदले नहीं जा सकते।",
   "This enterprise is not active, so it takes no new votes.": "यह उद्यम सक्रिय नहीं है, इसलिए वह कोई नया वोट नहीं लेता।",
-  "This enterprise is {debt} in debt and your pledge is part of what covers it.": "इस उद्यम पर {debt} का कर्ज़ है और आपका संकल्प उसे पूरा करने वाली राशि का हिस्सा है।",
+  "This enterprise is in debt and your pledge is part of what covers it (debt in Beans: {debt}).": "इस उद्यम पर {debt} फलियों का कर्ज़ है और आपका संकल्प उसे पूरा करने वाली राशि का हिस्सा है।",
   "This event has been cancelled": "यह कार्यक्रम रद्द कर दिया गया है",
   "This event has ended": "यह कार्यक्रम समाप्त हो चुका है",
   "This event is no longer open": "यह कार्यक्रम अब खुला नहीं है",
@@ -825,7 +825,7 @@
   "You can keep up to {n} people quiet. Let someone ring again to keep another quiet.": "आप अधिकतम {n} लोगों को म्यूट रख सकते हैं। किसी और को म्यूट करने के लिए पहले किसी को अनम्यूट करें।",
   "You can have up to {n} channels. Remove one first.": "आपके अधिकतम {n} चैनल हो सकते हैं। पहले एक हटाएं।",
   "You can propose a Decision once you have completed a trade": "एक लेनदेन पूरा होने के बाद निर्णय का प्रस्ताव रखा जा सकता है",
-  "You can step down once the debt is down to {covered}, or once the other keepers pledge {gap} more.": "जब कर्ज़ घटकर {covered} तक रह जाए, या जब बाकी व्यवस्थापक {gap} और संकल्प करें, तब आप पद छोड़ सकते हैं।",
+  "You can step down once the debt in Beans is down to {covered}, or once the other keepers pledge more Beans: {gap}.": "जब कर्ज़ घटकर {covered} फलियों तक रह जाए, या जब बाकी व्यवस्थापक {gap} फलियाँ और संकल्प करें, तब आप पद छोड़ सकते हैं।",
   "You can't propose paying yourself. Another keeper can propose it.": "खुद को भुगतान करने का प्रस्ताव नहीं रखा जा सकता। कोई दूसरा व्यवस्थापक यह प्रस्ताव रख सकता है।",
   "You can't vote on a Decision about removing you.": "आपको अपने ही हटाए जाने के निर्णय पर वोट देने की अनुमति नहीं है।",
   "You cancelled your request to join less than a day ago. You can ask again {n} hours after you cancelled.": "आपने एक दिन से कम पहले जुड़ने का अनुरोध रद्द किया था। रद्द करने के {n} घंटे बाद आप फिर अनुरोध कर सकते हैं।",
@@ -906,7 +906,7 @@
   "Your name needs at least 2 characters.": "आपके नाम में कम से कम 2 अक्षर होने चाहिए।",
   "Your names-list record is too big to keep a copy on this server.": "आपका नाम-सूची रिकॉर्ड इतना बड़ा है कि इस सर्वर पर उसकी प्रति नहीं रखी जा सकती।",
   "Your operator access is switched off by a node admin, so you cannot join as a keeper": "आपकी ऑपरेटर पहुँच नोड एडमिन ने बंद कर रखी है, इसलिए आप व्यवस्थापक के रूप में नहीं जुड़ सकते",
-  "Your own balance ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "आपका अपना शेष ({balance}) आपकी ज्ञात न्यूनतम सीमा का उपयोग कर रहा है। उस हिस्से को किसी उद्यम के लिए संकल्प करने पर आप अपनी न्यूनतम सीमा ({floor}) से नीचे चले जाएंगे; पहले कुछ चुकाएं या कम संकल्प करें।",
+  "Your own balance in Beans ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "आपका अपना शेष ({balance} फलियाँ) आपकी ज्ञात न्यूनतम सीमा का उपयोग कर रहा है। उस हिस्से को किसी उद्यम के लिए संकल्प करने पर आप अपनी न्यूनतम सीमा ({floor} फलियाँ) से नीचे चले जाएंगे; पहले कुछ चुकाएं या कम संकल्प करें।",
   "Your own tags must be a list of words": "आपके अपने टैग शब्दों की सूची होने चाहिए",
   "Your {n} active Offer unlock a −{unlockedAt} credit line.|Your {n} active Offers unlock a −{unlockedAt} credit line.": {
     "one": "आपका {n} सक्रिय ऑफ़र −{unlockedAt} की क्रेडिट लाइन खोलता है।",
@@ -1594,9 +1594,5 @@
   "{n} member has blocked {name} in the last 30 days. Open {name}'s profile to see their posts. Any reports about them are in the Reports queue.|{n} members have blocked {name} in the last 30 days. Open {name}'s profile to see their posts. Any reports about them are in the Reports queue.": {
     "one": "{n} सदस्य ने पिछले 30 दिनों में {name} को ब्लॉक किया है। उनकी पोस्ट देखने के लिए {name} की प्रोफ़ाइल खोलें। उनके बारे में कोई भी रिपोर्ट रिपोर्ट कतार में है।",
     "other": "{n} सदस्यों ने पिछले 30 दिनों में {name} को ब्लॉक किया है। उनकी पोस्ट देखने के लिए {name} की प्रोफ़ाइल खोलें। उनके बारे में कोई भी रिपोर्ट रिपोर्ट कतार में है।"
-  },
-  "{n} Bean|{n} Beans": {
-    "one": "{n} फली",
-    "other": "{n} फलियाँ"
   }
 }

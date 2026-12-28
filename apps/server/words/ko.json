@@ -149,7 +149,7 @@
   "Cannot change whether a poll is an open vote once votes have been cast": "투표가 이루어진 뒤에는 공개 투표 여부를 바꿀 수 없어요",
   "Cannot close poll on behalf of another member": "다른 멤버를 대신해 투표를 마감할 수 없어요",
   "Cannot complete — transaction not found or not authorized": "완료할 수 없어요 — 거래를 찾을 수 없거나 권한이 없어요",
-  "Cannot delete enterprise account with non-zero balance ({balance}). Sweep or send back the Beans first.": "잔액이 0이 아닌({balance}) 기업 계정은 삭제할 수 없어요. 먼저 콩을 옮기거나 돌려주세요.",
+  "Cannot delete an enterprise account whose balance in Beans is not zero ({balance}). Sweep or send back the Beans first.": "잔액이 0이 아닌({balance} 콩) 기업 계정은 삭제할 수 없어요. 먼저 자금을 옮기거나 돌려주세요.",
   "Cannot delete project with non-zero balance: would violate ledger conservation": "잔액이 0이 아닌 프로젝트는 삭제할 수 없어요: 장부 보존에 어긋나요",
   "Cannot demote the last active convenor of a group": "그룹의 마지막 현직 주최자는 강등할 수 없어요",
   "Cannot edit a cancelled event": "취소된 행사는 수정할 수 없어요",
@@ -161,7 +161,7 @@
   "Cannot finalise wind-up: {n} open transaction(s) pending settlement": "청산을 확정할 수 없어요: 정산 대기 중인 미완료 거래가 {n}건 있어요",
   "You can't delete your account while you have a deal under way or a request waiting for an answer. Finish or cancel it first.": "진행 중인 거래나 답을 기다리는 요청이 있는 동안에는 계정을 삭제할 수 없어요. 먼저 마치거나 취소하세요.",
   "Cannot reject — request not found or unauthorized": "거절할 수 없어요 — 요청을 찾을 수 없거나 권한이 없어요",
-  "Cannot release backing: enterprise is in deficit ({deficit}) and remaining allowance ({allowance}) would not cover it": "후원금을 해제할 수 없어요: 기업이 적자({deficit})이고 남은 한도({allowance})로는 감당할 수 없어요",
+  "Cannot release backing: the enterprise is in deficit (Beans: {deficit}) and the remaining allowance (Beans: {allowance}) would not cover it": "후원금을 해제할 수 없어요: 기업이 적자({deficit} 콩)이고 남은 한도({allowance} 콩)로는 감당할 수 없어요",
   "Cannot remove the last active convenor while other active members remain": "다른 현직 멤버가 남아 있는 동안에는 마지막 현직 주최자를 내보낼 수 없어요",
   "Cannot request — post not found or unauthorized": "요청할 수 없어요 — 게시물을 찾을 수 없거나 권한이 없어요",
   "Cannot sweep more than the treasury holds": "금고에 있는 것보다 많이 옮길 수 없어요",
@@ -698,7 +698,7 @@
   "This enterprise has been wound up, so its shop can no longer be changed.": "이 기업은 청산되어서 가게를 더 이상 바꿀 수 없어요.",
   "This enterprise has been wound up, so its tools can no longer be changed.": "이 기업은 청산되어서 도구를 더 이상 바꿀 수 없어요.",
   "This enterprise is not active, so it takes no new votes.": "이 기업은 활성 상태가 아니어서 새 투표를 받지 않아요.",
-  "This enterprise is {debt} in debt and your pledge is part of what covers it.": "이 기업은 빚이 {debt}이고, 내 약정은 그것을 메우는 일부예요.",
+  "This enterprise is in debt and your pledge is part of what covers it (debt in Beans: {debt}).": "이 기업은 빚이 {debt} 콩이고, 내 약정은 그것을 메우는 일부예요.",
   "This event has been cancelled": "이 이벤트는 취소되었어요",
   "This event has ended": "이 행사는 끝났어요",
   "This event is no longer open": "이 행사는 더 이상 열려 있지 않아요",
@@ -820,7 +820,7 @@
   "You can keep up to {n} people quiet. Let someone ring again to keep another quiet.": "최대 {n}명까지 알림을 끌 수 있어요. 다른 사람의 알림을 끄려면 누군가의 알림을 다시 켜세요.",
   "You can have up to {n} channels. Remove one first.": "채널은 최대 {n}개까지 가질 수 있어요. 먼저 하나를 삭제하세요.",
   "You can propose a Decision once you have completed a trade": "거래를 한 번 마치면 의사결정을 제안할 수 있어요",
-  "You can step down once the debt is down to {covered}, or once the other keepers pledge {gap} more.": "채무가 {covered}으로 줄어들거나 다른 운영자들이 {gap}을 더 약정하면 물러날 수 있어요.",
+  "You can step down once the debt in Beans is down to {covered}, or once the other keepers pledge more Beans: {gap}.": "채무가 {covered} 콩으로 줄어들거나 다른 운영자들이 {gap} 콩을 더 약정하면 물러날 수 있어요.",
   "You can't propose paying yourself. Another keeper can propose it.": "나 자신에게 지급하는 것은 제안할 수 없어요. 다른 운영자는 제안할 수 있어요.",
   "You can't vote on a Decision about removing you.": "나를 제명하는 의사결정에는 투표할 수 없어요.",
   "You cancelled your request to join less than a day ago. You can ask again {n} hours after you cancelled.": "하루도 안 되기 전에 가입 신청을 취소했어요. 취소한 지 {n}시간 뒤에 다시 신청할 수 있어요.",
@@ -900,7 +900,7 @@
   "Your name needs at least 2 characters.": "이름은 2자 이상이어야 해요.",
   "Your names-list record is too big to keep a copy on this server.": "내 명부 기록이 너무 커서 이 서버에 사본을 보관할 수 없어요.",
   "Your operator access is switched off by a node admin, so you cannot join as a keeper": "내 운영자 접근이 노드 관리자에 의해 꺼져 있어서 운영자로 가입할 수 없어요",
-  "Your own balance ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "내 잔액({balance})이 알려진 하한을 쓰고 있어요. 그 부분을 기업에 약정하면 내 하한({floor}) 아래로 내려가요. 먼저 갚거나 약정을 줄이세요.",
+  "Your own balance in Beans ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "내 잔액({balance} 콩)이 알려진 하한을 쓰고 있어요. 그 부분을 기업에 약정하면 내 하한({floor} 콩) 아래로 내려가요. 먼저 갚거나 약정을 줄이세요.",
   "Your own tags must be a list of words": "내 태그는 단어의 목록이어야 해요",
   "Your {n} active Offer unlock a −{unlockedAt} credit line.|Your {n} active Offers unlock a −{unlockedAt} credit line.": {
     "other": "내 진행 중인 제공 {n}개로 −{unlockedAt}의 신용 한도가 열려요."
@@ -1567,8 +1567,5 @@
   "Blocked by several members": "여러 멤버가 차단함",
   "This account can’t be erased while a deal or a payment between communities is still under way. Once the other member or an admin closes it, it can be.": "거래나 커뮤니티 간 결제가 아직 진행 중인 동안에는 이 계정을 삭제할 수 없어요. 상대방이나 관리자가 이를 마무리하면 삭제할 수 있어요.",
   "You are this community's only owner. Make someone else an owner first.": "이 커뮤니티의 유일한 소유자예요. 먼저 다른 사람을 소유자로 지정하세요.",
-  "A payment between communities is still going through. Try again when it has finished.": "커뮤니티 간 결제가 아직 처리 중이에요. 끝나면 다시 시도하세요.",
-  "{n} Bean|{n} Beans": {
-    "other": "콩 {n}개"
-  }
+  "A payment between communities is still going through. Try again when it has finished.": "커뮤니티 간 결제가 아직 처리 중이에요. 끝나면 다시 시도하세요."
 }

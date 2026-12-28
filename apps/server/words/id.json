@@ -149,7 +149,7 @@
   "Cannot change whether a poll is an open vote once votes have been cast": "Tidak dapat mengubah apakah jajak pendapat adalah suara terbuka setelah suara diberikan",
   "Cannot close poll on behalf of another member": "Tidak dapat menutup jajak pendapat atas nama anggota lain",
   "Cannot complete — transaction not found or not authorized": "Tidak dapat menyelesaikan — transaksi tidak ditemukan atau tidak diizinkan",
-  "Cannot delete enterprise account with non-zero balance ({balance}). Sweep or send back the Beans first.": "Tidak dapat menghapus akun usaha dengan saldo bukan nol ({balance}). Sapu atau kembalikan kacangnya lebih dulu.",
+  "Cannot delete an enterprise account whose balance in Beans is not zero ({balance}). Sweep or send back the Beans first.": "Tidak dapat menghapus akun usaha dengan saldo bukan nol ({balance} Kacang). Sapu atau kembalikan dananya lebih dulu.",
   "Cannot delete project with non-zero balance: would violate ledger conservation": "Tidak dapat menghapus proyek dengan saldo bukan nol: akan melanggar kekekalan buku kas",
   "Cannot demote the last active convenor of a group": "Tidak dapat menurunkan koordinator aktif terakhir sebuah grup",
   "Cannot edit a cancelled event": "Tidak dapat mengedit acara yang dibatalkan",
@@ -161,7 +161,7 @@
   "Cannot finalise wind-up: {n} open transaction(s) pending settlement": "Tidak dapat menyelesaikan penutupan: {n} transaksi terbuka menunggu penyelesaian",
   "You can't delete your account while you have a deal under way or a request waiting for an answer. Finish or cancel it first.": "Kamu tidak dapat menghapus akunmu selama ada kesepakatan yang sedang berjalan atau permintaan yang menunggu jawaban. Selesaikan atau batalkan dulu.",
   "Cannot reject — request not found or unauthorized": "Tidak dapat menolak — permintaan tidak ditemukan atau tidak diizinkan",
-  "Cannot release backing: enterprise is in deficit ({deficit}) and remaining allowance ({allowance}) would not cover it": "Tidak dapat melepaskan dukungan: usaha dalam defisit ({deficit}) dan sisa jatah ({allowance}) tidak akan menutupinya",
+  "Cannot release backing: the enterprise is in deficit (Beans: {deficit}) and the remaining allowance (Beans: {allowance}) would not cover it": "Tidak dapat melepaskan dukungan: usaha dalam defisit ({deficit} Kacang) dan sisa jatah ({allowance} Kacang) tidak akan menutupinya",
   "Cannot remove the last active convenor while other active members remain": "Tidak dapat menghapus koordinator aktif terakhir selama anggota aktif lain masih ada",
   "Cannot request — post not found or unauthorized": "Tidak dapat meminta — postingan tidak ditemukan atau tidak diizinkan",
   "Cannot sweep more than the treasury holds": "Tidak dapat menyapu lebih dari yang dimiliki kas",
@@ -698,7 +698,7 @@
   "This enterprise has been wound up, so its shop can no longer be changed.": "Usaha ini telah ditutup melalui penutupan, jadi tokonya tidak dapat diubah lagi.",
   "This enterprise has been wound up, so its tools can no longer be changed.": "Usaha ini telah ditutup melalui penutupan, jadi alatnya tidak dapat diubah lagi.",
   "This enterprise is not active, so it takes no new votes.": "Usaha ini tidak aktif, jadi tidak menerima suara baru.",
-  "This enterprise is {debt} in debt and your pledge is part of what covers it.": "Usaha ini berutang {debt} dan komitmenmu adalah bagian dari yang menutupinya.",
+  "This enterprise is in debt and your pledge is part of what covers it (debt in Beans: {debt}).": "Usaha ini berutang {debt} Kacang dan komitmenmu adalah bagian dari yang menutupinya.",
   "This event has been cancelled": "Acara ini dibatalkan",
   "This event has ended": "Acara ini telah berakhir",
   "This event is no longer open": "Acara ini sudah tidak terbuka",
@@ -820,7 +820,7 @@
   "You can keep up to {n} people quiet. Let someone ring again to keep another quiet.": "Kamu dapat membisukan sampai {n} orang. Bunyikan lagi seseorang untuk membisukan yang lain.",
   "You can have up to {n} channels. Remove one first.": "Kamu dapat memiliki sampai {n} kanal. Hapus satu dulu.",
   "You can propose a Decision once you have completed a trade": "Kamu dapat mengusulkan Keputusan setelah menyelesaikan satu transaksi",
-  "You can step down once the debt is down to {covered}, or once the other keepers pledge {gap} more.": "Kamu dapat mengundurkan diri setelah utang turun menjadi {covered}, atau setelah pengurus lain memberi komitmen {gap} lagi.",
+  "You can step down once the debt in Beans is down to {covered}, or once the other keepers pledge more Beans: {gap}.": "Kamu dapat mengundurkan diri setelah utang turun menjadi {covered} Kacang, atau setelah pengurus lain memberi komitmen {gap} Kacang lagi.",
   "You can't propose paying yourself. Another keeper can propose it.": "Kamu tidak dapat mengusulkan membayar dirimu sendiri. Pengurus lain dapat mengusulkannya.",
   "You can't vote on a Decision about removing you.": "Kamu tidak dapat memberi suara pada Keputusan tentang menghapusmu.",
   "You cancelled your request to join less than a day ago. You can ask again {n} hours after you cancelled.": "Kamu membatalkan permintaan bergabungmu kurang dari sehari yang lalu. Kamu dapat meminta lagi {n} jam setelah kamu membatalkan.",
@@ -900,7 +900,7 @@
   "Your name needs at least 2 characters.": "Namamu memerlukan minimal 2 karakter.",
   "Your names-list record is too big to keep a copy on this server.": "Catatan daftar namamu terlalu besar untuk disimpan salinannya di server ini.",
   "Your operator access is switched off by a node admin, so you cannot join as a keeper": "Akses operatormu dimatikan oleh admin node, jadi kamu tidak dapat bergabung sebagai pengurus",
-  "Your own balance ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "Saldomu sendiri ({balance}) memakai batas bawahmu yang dikenal. Mengomitmenkan bagian itu ke sebuah usaha akan membawamu di bawah batas bawahmu sendiri ({floor}); kurangi utangmu dulu atau komitmenkan lebih sedikit.",
+  "Your own balance in Beans ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "Saldomu sendiri ({balance} Kacang) memakai batas bawahmu yang dikenal. Mengomitmenkan bagian itu ke sebuah usaha akan membawamu di bawah batas bawahmu sendiri ({floor} Kacang); kurangi utangmu dulu atau komitmenkan lebih sedikit.",
   "Your own tags must be a list of words": "Tag milikmu sendiri harus berupa daftar kata",
   "Your {n} active Offer unlock a −{unlockedAt} credit line.|Your {n} active Offers unlock a −{unlockedAt} credit line.": {
     "other": "{n} Penawaran aktifmu membuka batas kredit −{unlockedAt}."
@@ -1567,8 +1567,5 @@
   "Blocked by several members": "Diblokir oleh beberapa anggota",
   "This account can’t be erased while a deal or a payment between communities is still under way. Once the other member or an admin closes it, it can be.": "Akun ini tidak dapat dihapus selama kesepakatan atau pembayaran antarkomunitas masih berjalan. Setelah anggota lain atau admin menutupnya, akun ini dapat dihapus.",
   "You are this community's only owner. Make someone else an owner first.": "Kamu adalah satu-satunya pemilik komunitas ini. Jadikan orang lain sebagai pemilik terlebih dahulu.",
-  "A payment between communities is still going through. Try again when it has finished.": "Pembayaran antarkomunitas masih diproses. Coba lagi setelah selesai.",
-  "{n} Bean|{n} Beans": {
-    "other": "{n} Kacang"
-  }
+  "A payment between communities is still going through. Try again when it has finished.": "Pembayaran antarkomunitas masih diproses. Coba lagi setelah selesai."
 }

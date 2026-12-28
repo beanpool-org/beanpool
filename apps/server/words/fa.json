@@ -151,7 +151,7 @@
   "Cannot change whether a poll is an open vote once votes have been cast": "پس از ثبت رأی‌ها نمی‌شود تغییر داد که نظرسنجی رأی علنی باشد یا نه",
   "Cannot close poll on behalf of another member": "نمی‌شود از طرف عضو دیگری نظرسنجی را بست",
   "Cannot complete — transaction not found or not authorized": "تکمیل ممکن نیست — معامله پیدا نشد یا مجاز نیست",
-  "Cannot delete enterprise account with non-zero balance ({balance}). Sweep or send back the Beans first.": "حساب طرح تجاری با موجودی غیرصفر ({balance}) قابل حذف نیست. نخست لوبیاها را منتقل کنید یا برگردانید.",
+  "Cannot delete an enterprise account whose balance in Beans is not zero ({balance}). Sweep or send back the Beans first.": "حساب طرح تجاری با موجودی غیرصفر ({balance} لوبیا) قابل حذف نیست. نخست وجه را منتقل یا بازپرداخت کنید.",
   "Cannot delete project with non-zero balance: would violate ledger conservation": "پروژه با موجودی غیرصفر قابل حذف نیست: تراز دفتر کل را به هم می‌زند",
   "Cannot demote the last active convenor of a group": "آخرین گردانندهٔ فعال یک گروه را نمی‌شود تنزل داد",
   "Cannot edit a cancelled event": "رویداد لغوشده قابل ویرایش نیست",
@@ -163,7 +163,7 @@
   "Cannot finalise wind-up: {n} open transaction(s) pending settlement": "نهایی کردن تصفیه ممکن نیست: {n} معامله منتظر تسویه است",
   "You can't delete your account while you have a deal under way or a request waiting for an answer. Finish or cancel it first.": "تا وقتی معامله‌ای در جریان یا درخواستی در انتظار پاسخ دارید، نمی‌توانید حسابتان را حذف کنید. نخست آن را تمام یا لغو کنید.",
   "Cannot reject — request not found or unauthorized": "رد ممکن نیست — درخواست پیدا نشد یا مجاز نیست",
-  "Cannot release backing: enterprise is in deficit ({deficit}) and remaining allowance ({allowance}) would not cover it": "آزاد کردن پشتیبانی ممکن نیست: طرح تجاری در کسری است ({deficit}) و سهم باقی‌مانده ({allowance}) آن را پوشش نمی‌دهد",
+  "Cannot release backing: the enterprise is in deficit (Beans: {deficit}) and the remaining allowance (Beans: {allowance}) would not cover it": "آزاد کردن پشتیبانی ممکن نیست: طرح تجاری در کسری است ({deficit} لوبیا) و سهم باقی‌مانده ({allowance} لوبیا) آن را پوشش نمی‌دهد",
   "Cannot remove the last active convenor while other active members remain": "تا وقتی اعضای فعال دیگر مانده‌اند، آخرین گردانندهٔ فعال را نمی‌شود حذف کرد",
   "Cannot request — post not found or unauthorized": "درخواست ممکن نیست — پست پیدا نشد یا مجاز نیست",
   "Cannot sweep more than the treasury holds": "نمی‌شود بیشتر از آنچه خزانه دارد منتقل کرد",
@@ -703,7 +703,7 @@
   "This enterprise has been wound up, so its shop can no longer be changed.": "این طرح تجاری تصفیه شده است، پس دیگر نمی‌شود فروشگاهش را تغییر داد.",
   "This enterprise has been wound up, so its tools can no longer be changed.": "این طرح تجاری تصفیه شده است، پس دیگر نمی‌شود ابزارهایش را تغییر داد.",
   "This enterprise is not active, so it takes no new votes.": "این طرح تجاری فعال نیست، پس رأی تازه نمی‌پذیرد.",
-  "This enterprise is {debt} in debt and your pledge is part of what covers it.": "این طرح تجاری {debt} بدهکار است و تعهد شما بخشی از آن چیزی است که آن را پوشش می‌دهد.",
+  "This enterprise is in debt and your pledge is part of what covers it (debt in Beans: {debt}).": "این طرح تجاری {debt} لوبیا بدهکار است و تعهد شما بخشی از آن چیزی است که آن را پوشش می‌دهد.",
   "This event has been cancelled": "این رویداد لغو شده است",
   "This event has ended": "این رویداد تمام شده است",
   "This event is no longer open": "این رویداد دیگر باز نیست",
@@ -825,7 +825,7 @@
   "You can keep up to {n} people quiet. Let someone ring again to keep another quiet.": "می‌توانید تا {n} نفر را بی‌صدا کنید. برای بی‌صدا کردن یکی دیگر، صدای کسی را دوباره روشن کنید.",
   "You can have up to {n} channels. Remove one first.": "می‌توانید تا {n} کانال داشته باشید. نخست یکی را حذف کنید.",
   "You can propose a Decision once you have completed a trade": "پس از کامل کردن یک معامله می‌توانید یک تصمیم پیشنهاد دهید",
-  "You can step down once the debt is down to {covered}, or once the other keepers pledge {gap} more.": "وقتی بدهی به {covered} برسد، یا وقتی مدیران دیگر {gap} بیشتر تعهد کنند، می‌توانید کنار بکشید.",
+  "You can step down once the debt in Beans is down to {covered}, or once the other keepers pledge more Beans: {gap}.": "وقتی بدهی به {covered} لوبیا برسد، یا وقتی مدیران دیگر {gap} لوبیا بیشتر تعهد کنند، می‌توانید کنار بکشید.",
   "You can't propose paying yourself. Another keeper can propose it.": "نمی‌توانید پرداخت به خودتان را پیشنهاد دهید. مدیر دیگری می‌تواند آن را پیشنهاد دهد.",
   "You can't vote on a Decision about removing you.": "نمی‌توانید دربارهٔ تصمیمی که حذف شماست رأی بدهید.",
   "You cancelled your request to join less than a day ago. You can ask again {n} hours after you cancelled.": "کمتر از یک روز پیش درخواست پیوستنتان را لغو کردید. می‌توانید {n} ساعت پس از لغوتان دوباره درخواست بدهید.",
@@ -906,7 +906,7 @@
   "Your name needs at least 2 characters.": "نام شما دست‌کم ۲ نویسه لازم دارد.",
   "Your names-list record is too big to keep a copy on this server.": "رکورد فهرست نام‌های شما برای نگه داشتن یک نسخه روی این سرور خیلی بزرگ است.",
   "Your operator access is switched off by a node admin, so you cannot join as a keeper": "دسترسی اپراتوری شما توسط یک مدیر سرور خاموش شده، پس نمی‌توانید به‌عنوان مدیر بپیوندید",
-  "Your own balance ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "موجودی خودتان ({balance}) از کف شناخته‌شدهٔ شما استفاده می‌کند. تعهد آن بخش به یک طرح تجاری شما را زیر کف خودتان ({floor}) می‌برد؛ نخست بپردازید یا کمتر تعهد کنید.",
+  "Your own balance in Beans ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "موجودی خودتان ({balance} لوبیا) از کف شناخته‌شدهٔ شما استفاده می‌کند. تعهد آن بخش به یک طرح تجاری شما را زیر کف خودتان ({floor} لوبیا) می‌برد؛ نخست بپردازید یا کمتر تعهد کنید.",
   "Your own tags must be a list of words": "برچسب‌های خودتان باید فهرستی از کلمه‌ها باشند",
   "Your {n} active Offer unlock a −{unlockedAt} credit line.|Your {n} active Offers unlock a −{unlockedAt} credit line.": {
     "one": "{n} پیشنهاد فعال شما یک خط اعتباری −{unlockedAt} باز می‌کند.",
@@ -1594,9 +1594,5 @@
   "Blocked by several members": "مسدودشده توسط چند عضو",
   "This account can’t be erased while a deal or a payment between communities is still under way. Once the other member or an admin closes it, it can be.": "تا زمانی که یک معامله یا پرداخت بین جوامع در جریان است، این حساب را نمی‌توان پاک کرد. پس از اینکه عضو دیگر یا یکی از مدیران آن را ببندد، امکان پاک کردن آن وجود دارد.",
   "You are this community's only owner. Make someone else an owner first.": "شما تنها مالک این جامعه هستید. ابتدا شخص دیگری را مالک کنید.",
-  "A payment between communities is still going through. Try again when it has finished.": "یک پرداخت بین جوامع هنوز در حال انجام است. پس از پایان آن دوباره تلاش کنید.",
-  "{n} Bean|{n} Beans": {
-    "one": "{n} لوبیا",
-    "other": "{n} لوبیا"
-  }
+  "A payment between communities is still going through. Try again when it has finished.": "یک پرداخت بین جوامع هنوز در حال انجام است. پس از پایان آن دوباره تلاش کنید."
 }

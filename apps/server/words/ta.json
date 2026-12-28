@@ -151,7 +151,7 @@
   "Cannot change whether a poll is an open vote once votes have been cast": "வாக்குகள் பதிவான பிறகு, வாக்கெடுப்பு திறந்த வாக்கா இல்லையா என்பதை மாற்ற முடியாது",
   "Cannot close poll on behalf of another member": "மற்றொரு உறுப்பினர் சார்பாக வாக்கெடுப்பை மூட முடியாது",
   "Cannot complete — transaction not found or not authorized": "முடிக்க முடியாது — பரிவர்த்தனை கிடைக்கவில்லை அல்லது அனுமதி இல்லை",
-  "Cannot delete enterprise account with non-zero balance ({balance}). Sweep or send back the Beans first.": "பூஜ்ஜியம் அல்லாத இருப்புள்ள ({balance}) கூட்டு முயற்சிக் கணக்கை நீக்க முடியாது. முதலில் பயறுகளை மாற்றவும் அல்லது திருப்பித் தரவும்.",
+  "Cannot delete an enterprise account whose balance in Beans is not zero ({balance}). Sweep or send back the Beans first.": "பூஜ்ஜியம் அல்லாத இருப்புள்ள ({balance} பயறுகள்) கூட்டு முயற்சிக் கணக்கை நீக்க முடியாது. முதலில் நிதியை மாற்றவும் அல்லது திருப்பித் தரவும்.",
   "Cannot delete project with non-zero balance: would violate ledger conservation": "பூஜ்ஜியம் அல்லாத இருப்புள்ள திட்டத்தை நீக்க முடியாது: அது பேரேட்டின் மொத்த அளவு மாறாமல் இருக்கும் விதியை மீறும்",
   "Cannot demote the last active convenor of a group": "ஒரு குழுவின் கடைசிச் செயலில் உள்ள ஒருங்கிணைப்பாளரைப் பதவி இறக்க முடியாது",
   "Cannot edit a cancelled event": "ரத்து செய்யப்பட்ட நிகழ்வைத் திருத்த முடியாது",
@@ -163,7 +163,7 @@
   "Cannot finalise wind-up: {n} open transaction(s) pending settlement": "முடித்துவைப்பை இறுதிசெய்ய முடியாது: தீர்வுக்காகக் காத்திருக்கும் {n} பரிவர்த்தனை(கள்) உள்ளன",
   "You can't delete your account while you have a deal under way or a request waiting for an answer. Finish or cancel it first.": "ஓர் ஒப்பந்தம் நடந்துகொண்டிருக்கும்போதோ ஒரு கோரிக்கை பதிலுக்காகக் காத்திருக்கும்போதோ உங்கள் கணக்கை நீக்க முடியாது. முதலில் அதை முடிக்கவும் அல்லது ரத்து செய்யவும்.",
   "Cannot reject — request not found or unauthorized": "நிராகரிக்க முடியாது — கோரிக்கை கிடைக்கவில்லை அல்லது அனுமதி இல்லை",
-  "Cannot release backing: enterprise is in deficit ({deficit}) and remaining allowance ({allowance}) would not cover it": "ஆதரவை விடுவிக்க முடியாது: கூட்டு முயற்சி பற்றாக்குறையில் உள்ளது ({deficit}), மீதமுள்ள அனுமதி அளவு ({allowance}) அதை ஈடுசெய்யாது",
+  "Cannot release backing: the enterprise is in deficit (Beans: {deficit}) and the remaining allowance (Beans: {allowance}) would not cover it": "ஆதரவை விடுவிக்க முடியாது: கூட்டு முயற்சி பற்றாக்குறையில் உள்ளது ({deficit} பயறுகள்), மீதமுள்ள அனுமதி அளவு ({allowance} பயறுகள்) அதை ஈடுசெய்யாது",
   "Cannot remove the last active convenor while other active members remain": "பிற செயலில் உள்ள உறுப்பினர்கள் இருக்கும்போது கடைசிச் செயலில் உள்ள ஒருங்கிணைப்பாளரை அகற்ற முடியாது",
   "Cannot request — post not found or unauthorized": "கோர முடியாது — பதிவு கிடைக்கவில்லை அல்லது அனுமதி இல்லை",
   "Cannot sweep more than the treasury holds": "கருவூலத்தில் உள்ளதை விட அதிகமாக மாற்ற முடியாது",
@@ -703,7 +703,7 @@
   "This enterprise has been wound up, so its shop can no longer be changed.": "இந்தக் கூட்டு முயற்சி முடித்துவைக்கப்பட்டுவிட்டது, எனவே அதன் கடையை இனி மாற்ற முடியாது.",
   "This enterprise has been wound up, so its tools can no longer be changed.": "இந்தக் கூட்டு முயற்சி முடித்துவைக்கப்பட்டுவிட்டது, எனவே அதன் கருவிகளை இனி மாற்ற முடியாது.",
   "This enterprise is not active, so it takes no new votes.": "இந்தக் கூட்டு முயற்சி செயலில் இல்லை, எனவே புதிய வாக்குகளை ஏற்காது.",
-  "This enterprise is {debt} in debt and your pledge is part of what covers it.": "இந்தக் கூட்டு முயற்சி {debt} கடனில் உள்ளது, உங்கள் உறுதிமொழி அதை ஈடுசெய்யும் பகுதியாகும்.",
+  "This enterprise is in debt and your pledge is part of what covers it (debt in Beans: {debt}).": "இந்தக் கூட்டு முயற்சி {debt} பயறுகள் கடனில் உள்ளது, உங்கள் உறுதிமொழி அதை ஈடுசெய்யும் பகுதியாகும்.",
   "This event has been cancelled": "இந்த நிகழ்வு ரத்து செய்யப்பட்டது",
   "This event has ended": "இந்த நிகழ்வு முடிந்துவிட்டது",
   "This event is no longer open": "இந்த நிகழ்வு இனி திறந்திருக்கவில்லை",
@@ -825,7 +825,7 @@
   "You can keep up to {n} people quiet. Let someone ring again to keep another quiet.": "நீங்கள் அதிகபட்சம் {n} நபர்களை முடக்கி வைக்கலாம். மற்றொருவரை முடக்க, ஒருவரின் முடக்கத்தை நீக்கவும்.",
   "You can have up to {n} channels. Remove one first.": "உங்களிடம் {n} சேனல்கள் வரை இருக்கலாம். முதலில் ஒன்றை அகற்றவும்.",
   "You can propose a Decision once you have completed a trade": "ஒரு வர்த்தகத்தை முடித்த பிறகு நீங்கள் ஒரு முடிவை முன்மொழியலாம்",
-  "You can step down once the debt is down to {covered}, or once the other keepers pledge {gap} more.": "கடன் {covered} ஆகக் குறைந்ததும், அல்லது மற்ற பொறுப்பாளர்கள் மேலும் {gap} உறுதியளித்ததும் நீங்கள் பதவி விலகலாம்.",
+  "You can step down once the debt in Beans is down to {covered}, or once the other keepers pledge more Beans: {gap}.": "கடன் {covered} பயறுகளாகக் குறைந்ததும், அல்லது மற்ற பொறுப்பாளர்கள் மேலும் {gap} பயறுகள் உறுதியளித்ததும் நீங்கள் பதவி விலகலாம்.",
   "You can't propose paying yourself. Another keeper can propose it.": "உங்களுக்கே பணம் செலுத்துவதை நீங்கள் முன்மொழிய முடியாது. மற்றொரு பொறுப்பாளர் அதை முன்மொழியலாம்.",
   "You can't vote on a Decision about removing you.": "உங்களை அகற்றுவது பற்றிய முடிவில் நீங்கள் வாக்களிக்க முடியாது.",
   "You cancelled your request to join less than a day ago. You can ask again {n} hours after you cancelled.": "ஒரு நாளுக்கும் குறைவான நேரத்துக்கு முன் உங்கள் சேர்க்கைக் கோரிக்கையை ரத்து செய்தீர்கள். ரத்து செய்த {n} மணிநேரத்துக்குப் பிறகு மீண்டும் கோரலாம்.",
@@ -906,7 +906,7 @@
   "Your name needs at least 2 characters.": "உங்கள் பெயருக்குக் குறைந்தது 2 எழுத்துகள் தேவை.",
   "Your names-list record is too big to keep a copy on this server.": "உங்கள் பெயர்ப் பட்டியல் பதிவேடு இந்த சர்வரில் நகல் வைத்திருக்க முடியாத அளவுக்குப் பெரிதாக உள்ளது.",
   "Your operator access is switched off by a node admin, so you cannot join as a keeper": "உங்கள் இயக்குநர் அணுகல் முனை நிர்வாகியால் அணைக்கப்பட்டுள்ளது, எனவே பொறுப்பாளராகச் சேர முடியாது",
-  "Your own balance ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "உங்கள் சொந்த இருப்பு ({balance}) உங்களுக்கு அறியப்பட்ட குறைந்தபட்ச வரம்பைப் பயன்படுத்துகிறது. அந்தப் பகுதியை ஒரு கூட்டு முயற்சிக்கு உறுதியளித்தால் உங்கள் சொந்த குறைந்தபட்ச வரம்புக்கு ({floor}) கீழே செல்வீர்கள்; முதலில் கடனைக் குறைக்கவும் அல்லது குறைவாக உறுதியளிக்கவும்.",
+  "Your own balance in Beans ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "உங்கள் சொந்த இருப்பு ({balance} பயறுகள்) உங்களுக்கு அறியப்பட்ட குறைந்தபட்ச வரம்பைப் பயன்படுத்துகிறது. அந்தப் பகுதியை ஒரு கூட்டு முயற்சிக்கு உறுதியளித்தால் உங்கள் சொந்த குறைந்தபட்ச வரம்புக்கு ({floor} பயறுகள்) கீழே செல்வீர்கள்; முதலில் கடனைக் குறைக்கவும் அல்லது குறைவாக உறுதியளிக்கவும்.",
   "Your own tags must be a list of words": "உங்கள் சொந்தக் குறிச்சொற்கள் சொற்களின் பட்டியலாக இருக்க வேண்டும்",
   "Your {n} active Offer unlock a −{unlockedAt} credit line.|Your {n} active Offers unlock a −{unlockedAt} credit line.": {
     "one": "உங்கள் {n} செயலில் உள்ள சலுகை −{unlockedAt} கடன் வரம்பைத் திறக்கிறது.",
@@ -1594,9 +1594,5 @@
   "Blocked by several members": "பல உறுப்பினர்களால் தடுக்கப்பட்டது",
   "This account can’t be erased while a deal or a payment between communities is still under way. Once the other member or an admin closes it, it can be.": "ஒரு ஒப்பந்தம் அல்லது சமூகங்களுக்கு இடையிலான கட்டணம் இன்னும் நடைபெற்றுக் கொண்டிருக்கும்போது இந்தக் கணக்கை நீக்க முடியாது. மற்ற உறுப்பினரோ அல்லது நிர்வாகியோ அதை முடித்த பிறகு நீக்கலாம்.",
   "You are this community's only owner. Make someone else an owner first.": "நீங்கள் மட்டுமே இந்தச் சமூகத்தின் உரிமையாளர். முதலில் வேறொருவரை உரிமையாளராக்கவும்.",
-  "A payment between communities is still going through. Try again when it has finished.": "சமூகங்களுக்கு இடையிலான கட்டணம் இன்னும் நடைபெறுகிறது. அது முடிந்த பிறகு மீண்டும் முயற்சிக்கவும்.",
-  "{n} Bean|{n} Beans": {
-    "one": "{n} பயறு",
-    "other": "{n} பயறுகள்"
-  }
+  "A payment between communities is still going through. Try again when it has finished.": "சமூகங்களுக்கு இடையிலான கட்டணம் இன்னும் நடைபெறுகிறது. அது முடிந்த பிறகு மீண்டும் முயற்சிக்கவும்."
 }

@@ -151,7 +151,7 @@
   "Cannot change whether a poll is an open vote once votes have been cast": "Non si può cambiare se un sondaggio è un voto aperto dopo che sono stati espressi dei voti",
   "Cannot close poll on behalf of another member": "Non puoi chiudere un sondaggio al posto di un altro membro",
   "Cannot complete — transaction not found or not authorized": "Impossibile completare: transazione non trovata o non autorizzata",
-  "Cannot delete enterprise account with non-zero balance ({balance}). Sweep or send back the Beans first.": "Impossibile eliminare l'account di un'impresa con saldo diverso da zero ({balance}). Prima trasferisci o restituisci i fagioli.",
+  "Cannot delete an enterprise account whose balance in Beans is not zero ({balance}). Sweep or send back the Beans first.": "Impossibile eliminare l'account di un'impresa con saldo diverso da zero ({balance} fagioli). Prima trasferisci o rimborsa i fondi.",
   "Cannot delete project with non-zero balance: would violate ledger conservation": "Impossibile eliminare un progetto con saldo diverso da zero: violerebbe la conservazione del mastro",
   "Cannot demote the last active convenor of a group": "Non si può retrocedere l'ultimo coordinatore attivo di un gruppo",
   "Cannot edit a cancelled event": "Non si può modificare un evento annullato",
@@ -163,7 +163,7 @@
   "Cannot finalise wind-up: {n} open transaction(s) pending settlement": "Impossibile completare la liquidazione: {n} transazioni aperte in attesa di regolamento",
   "You can't delete your account while you have a deal under way or a request waiting for an answer. Finish or cancel it first.": "Non puoi eliminare il tuo account finché hai un accordo in corso o una richiesta in attesa di risposta. Prima concludilo o annullalo.",
   "Cannot reject — request not found or unauthorized": "Impossibile rifiutare: richiesta non trovata o non autorizzata",
-  "Cannot release backing: enterprise is in deficit ({deficit}) and remaining allowance ({allowance}) would not cover it": "Impossibile rilasciare il sostegno: l'impresa è in disavanzo ({deficit}) e il margine rimanente ({allowance}) non lo coprirebbe",
+  "Cannot release backing: the enterprise is in deficit (Beans: {deficit}) and the remaining allowance (Beans: {allowance}) would not cover it": "Impossibile rilasciare il sostegno: l'impresa è in disavanzo ({deficit} fagioli) e il margine rimanente ({allowance} fagioli) non lo coprirebbe",
   "Cannot remove the last active convenor while other active members remain": "Non si può rimuovere l'ultimo coordinatore attivo finché restano altri membri attivi",
   "Cannot request — post not found or unauthorized": "Impossibile richiedere: post non trovato o non autorizzato",
   "Cannot sweep more than the treasury holds": "Non si può trasferire più di quanto contiene la tesoreria",
@@ -703,7 +703,7 @@
   "This enterprise has been wound up, so its shop can no longer be changed.": "Questa impresa è stata liquidata, quindi il suo negozio non può più essere modificato.",
   "This enterprise has been wound up, so its tools can no longer be changed.": "Questa impresa è stata liquidata, quindi i suoi strumenti non possono più essere modificati.",
   "This enterprise is not active, so it takes no new votes.": "Questa impresa non è attiva, quindi non accetta nuovi voti.",
-  "This enterprise is {debt} in debt and your pledge is part of what covers it.": "Questa impresa è in debito di {debt} e la tua promessa fa parte di ciò che lo copre.",
+  "This enterprise is in debt and your pledge is part of what covers it (debt in Beans: {debt}).": "Questa impresa è in debito di {debt} fagioli e la tua promessa fa parte di ciò che lo copre.",
   "This event has been cancelled": "Questo evento è stato annullato",
   "This event has ended": "Questo evento è terminato",
   "This event is no longer open": "Questo evento non è più aperto",
@@ -825,7 +825,7 @@
   "You can keep up to {n} people quiet. Let someone ring again to keep another quiet.": "Puoi silenziare fino a {n} persone. Riattiva qualcuno per silenziare un'altra persona.",
   "You can have up to {n} channels. Remove one first.": "Puoi avere fino a {n} canali. Prima rimuovine uno.",
   "You can propose a Decision once you have completed a trade": "Puoi proporre una Decisione dopo aver completato uno scambio",
-  "You can step down once the debt is down to {covered}, or once the other keepers pledge {gap} more.": "Potrai dimetterti quando il debito sarà sceso a {covered}, oppure quando gli altri custodi prometteranno altri {gap}.",
+  "You can step down once the debt in Beans is down to {covered}, or once the other keepers pledge more Beans: {gap}.": "Potrai dimetterti quando il debito sarà sceso a {covered} fagioli, oppure quando gli altri custodi prometteranno altri {gap} fagioli.",
   "You can't propose paying yourself. Another keeper can propose it.": "Non puoi proporre un pagamento a te. Può proporlo un altro custode.",
   "You can't vote on a Decision about removing you.": "Non puoi votare su una Decisione che riguarda la tua rimozione.",
   "You cancelled your request to join less than a day ago. You can ask again {n} hours after you cancelled.": "Hai annullato la tua richiesta di adesione meno di un giorno fa. Puoi chiedere di nuovo {n} ore dopo averla annullata.",
@@ -906,7 +906,7 @@
   "Your name needs at least 2 characters.": "Il tuo nome deve avere almeno 2 caratteri.",
   "Your names-list record is too big to keep a copy on this server.": "Il tuo record dell'elenco dei nomi è troppo grande per conservarne una copia su questo server.",
   "Your operator access is switched off by a node admin, so you cannot join as a keeper": "Il tuo accesso da operatore è disattivato da un amministratore del nodo, quindi non puoi entrare come custode",
-  "Your own balance ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "Il tuo saldo ({balance}) sta usando il tuo limite noto. Promettere quella parte a un'impresa ti porterebbe sotto il tuo limite ({floor}); prima riduci il debito oppure prometti meno.",
+  "Your own balance in Beans ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "Il tuo saldo ({balance} fagioli) sta usando il tuo limite noto. Promettere quella parte a un'impresa ti porterebbe sotto il tuo limite ({floor} fagioli); prima riduci il debito oppure prometti meno.",
   "Your own tags must be a list of words": "Le tue etichette devono essere un elenco di parole",
   "Your {n} active Offer unlock a −{unlockedAt} credit line.|Your {n} active Offers unlock a −{unlockedAt} credit line.": {
     "one": "Con {n} Offerta attiva apri una linea di credito di −{unlockedAt}.",
@@ -1594,9 +1594,5 @@
   "Blocked by several members": "Blocco da parte di più membri",
   "This account can’t be erased while a deal or a payment between communities is still under way. Once the other member or an admin closes it, it can be.": "Questo account non può essere cancellato mentre un accordo o un pagamento tra comunità è ancora in corso. Quando l'altro membro o un amministratore lo chiude, sarà possibile.",
   "You are this community's only owner. Make someone else an owner first.": "Sei l'unico proprietario di questa comunità. Nomina prima un altro proprietario.",
-  "A payment between communities is still going through. Try again when it has finished.": "Un pagamento tra comunità è ancora in corso. Riprova quando sarà terminato.",
-  "{n} Bean|{n} Beans": {
-    "one": "{n} fagiolo",
-    "other": "{n} fagioli"
-  }
+  "A payment between communities is still going through. Try again when it has finished.": "Un pagamento tra comunità è ancora in corso. Riprova quando sarà terminato."
 }

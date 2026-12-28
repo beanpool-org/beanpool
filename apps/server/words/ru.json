@@ -171,7 +171,7 @@
   "Cannot change whether a poll is an open vote once votes have been cast": "Нельзя изменить, является ли опрос открытым голосованием, после того как голоса поданы",
   "Cannot close poll on behalf of another member": "Нельзя закрыть опрос от имени другого участника",
   "Cannot complete — transaction not found or not authorized": "Нельзя завершить — транзакция не найдена или нет прав",
-  "Cannot delete enterprise account with non-zero balance ({balance}). Sweep or send back the Beans first.": "Нельзя удалить счёт предприятия с ненулевым балансом ({balance}). Сначала переведите или верните бобы.",
+  "Cannot delete an enterprise account whose balance in Beans is not zero ({balance}). Sweep or send back the Beans first.": "Нельзя удалить счёт предприятия с ненулевым балансом ({balance} бобов). Сначала переведите или верните средства.",
   "Cannot delete project with non-zero balance: would violate ledger conservation": "Нельзя удалить проект с ненулевым балансом: это нарушило бы сохранность реестра",
   "Cannot demote the last active convenor of a group": "Нельзя понизить последнего активного координатора группы",
   "Cannot edit a cancelled event": "Нельзя изменить отменённое событие",
@@ -183,7 +183,7 @@
   "Cannot finalise wind-up: {n} open transaction(s) pending settlement": "Нельзя завершить ликвидацию: {n} открытых транзакций ожидают расчёта",
   "You can't delete your account while you have a deal under way or a request waiting for an answer. Finish or cancel it first.": "Нельзя удалить аккаунт, пока у вас есть незавершённая сделка или запрос, ожидающий ответа. Сначала завершите или отмените их.",
   "Cannot reject — request not found or unauthorized": "Нельзя отклонить — запрос не найден или нет прав",
-  "Cannot release backing: enterprise is in deficit ({deficit}) and remaining allowance ({allowance}) would not cover it": "Нельзя освободить поддержку: предприятие в дефиците ({deficit}), а оставшегося запаса ({allowance}) не хватит, чтобы его покрыть",
+  "Cannot release backing: the enterprise is in deficit (Beans: {deficit}) and the remaining allowance (Beans: {allowance}) would not cover it": "Нельзя освободить поддержку: предприятие в дефиците ({deficit} бобов), а оставшегося запаса ({allowance} бобов) не хватит, чтобы его покрыть",
   "Cannot remove the last active convenor while other active members remain": "Нельзя удалить последнего активного координатора, пока остаются другие активные участники",
   "Cannot request — post not found or unauthorized": "Нельзя запросить — запись не найдена или нет прав",
   "Cannot sweep more than the treasury holds": "Нельзя перевести больше, чем есть в казне",
@@ -717,7 +717,7 @@
   "This enterprise has been wound up, so its shop can no longer be changed.": "Это предприятие ликвидировано, поэтому его витрину больше нельзя менять.",
   "This enterprise has been wound up, so its tools can no longer be changed.": "Это предприятие ликвидировано, поэтому его инструменты больше нельзя менять.",
   "This enterprise is not active, so it takes no new votes.": "Это предприятие не активно, поэтому не принимает новых голосов.",
-  "This enterprise is {debt} in debt and your pledge is part of what covers it.": "Это предприятие в долгу на {debt}, и ваш вклад — часть того, что его покрывает.",
+  "This enterprise is in debt and your pledge is part of what covers it (debt in Beans: {debt}).": "Это предприятие в долгу на {debt} бобов, и ваш вклад — часть того, что его покрывает.",
   "This event has been cancelled": "Это событие отменено",
   "This event has ended": "Это событие закончилось",
   "This event is no longer open": "Это событие больше не открыто",
@@ -836,7 +836,7 @@
   "You can keep up to {n} people quiet. Let someone ring again to keep another quiet.": "Вы можете отключить звук не более чем для {n} человек. Включите звук для кого-нибудь, чтобы отключить его для другого.",
   "You can have up to {n} channels. Remove one first.": "У вас может быть до {n} каналов. Сначала удалите один.",
   "You can propose a Decision once you have completed a trade": "Вы можете предложить решение, когда совершите сделку",
-  "You can step down once the debt is down to {covered}, or once the other keepers pledge {gap} more.": "Вы сможете уйти с должности, когда долг снизится до {covered} или когда остальные хранители вложат ещё {gap}.",
+  "You can step down once the debt in Beans is down to {covered}, or once the other keepers pledge more Beans: {gap}.": "Вы сможете уйти с должности, когда долг снизится до {covered} бобов или когда остальные хранители вложат ещё {gap} бобов.",
   "You can't propose paying yourself. Another keeper can propose it.": "Вы не можете предложить заплатить самому себе. Это может предложить другой хранитель.",
   "You can't vote on a Decision about removing you.": "Вы не можете голосовать по решению о вашем исключении.",
   "You cancelled your request to join less than a day ago. You can ask again {n} hours after you cancelled.": "Вы отменили свой запрос на вступление менее суток назад. Запросить снова можно через {n} часов после отмены.",
@@ -918,7 +918,7 @@
   "Your name needs at least 2 characters.": "Ваше имя должно содержать не менее 2 символов.",
   "Your names-list record is too big to keep a copy on this server.": "Запись вашего списка имён слишком велика, чтобы хранить копию на этом сервере.",
   "Your operator access is switched off by a node admin, so you cannot join as a keeper": "Ваш доступ оператора отключён администратором узла, поэтому вы не можете вступить как хранитель",
-  "Your own balance ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "Ваш собственный баланс ({balance}) использует ваш известный минимум. Вложение этой части в предприятие опустило бы вас ниже вашего собственного минимума ({floor}); сначала погасите долг или вложите меньше.",
+  "Your own balance in Beans ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "Ваш собственный баланс ({balance} бобов) использует ваш известный минимум. Вложение этой части в предприятие опустило бы вас ниже вашего собственного минимума ({floor} бобов); сначала погасите долг или вложите меньше.",
   "Your own tags must be a list of words": "Ваши собственные метки должны быть списком слов",
   "Your {n} active Offer unlock a −{unlockedAt} credit line.|Your {n} active Offers unlock a −{unlockedAt} credit line.": {
     "one": "Ваше {n} активное Предложение открывает кредитную линию −{unlockedAt}.",
@@ -1648,11 +1648,5 @@
     "few": "За последние 30 дней участника {name} заблокировали {n} участника. Откройте профиль {name}, чтобы посмотреть записи. Все жалобы на этого участника находятся в очереди жалоб.",
     "many": "За последние 30 дней участника {name} заблокировали {n} участников. Откройте профиль {name}, чтобы посмотреть записи. Все жалобы на этого участника находятся в очереди жалоб.",
     "other": "За последние 30 дней участника {name} заблокировали {n} участника. Откройте профиль {name}, чтобы посмотреть записи. Все жалобы на этого участника находятся в очереди жалоб."
-  },
-  "{n} Bean|{n} Beans": {
-    "one": "{n} боб",
-    "few": "{n} боба",
-    "many": "{n} бобов",
-    "other": "{n} боба"
   }
 }

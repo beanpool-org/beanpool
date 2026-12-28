@@ -151,7 +151,7 @@
   "Cannot change whether a poll is an open vote once votes have been cast": "Δεν μπορείτε να αλλάξετε αν μια ψηφοφορία είναι ανοιχτή ψηφοφορία αφού έχουν δοθεί ψήφοι",
   "Cannot close poll on behalf of another member": "Δεν μπορείτε να κλείσετε ψηφοφορία εκ μέρους άλλου μέλους",
   "Cannot complete — transaction not found or not authorized": "Δεν είναι δυνατή η ολοκλήρωση — η συναλλαγή δεν βρέθηκε ή δεν έχετε δικαίωμα",
-  "Cannot delete enterprise account with non-zero balance ({balance}). Sweep or send back the Beans first.": "Δεν είναι δυνατή η διαγραφή λογαριασμού εγχειρήματος με μη μηδενικό υπόλοιπο ({balance}). Μεταφέρετε ή επιστρέψτε πρώτα τα φασόλια.",
+  "Cannot delete an enterprise account whose balance in Beans is not zero ({balance}). Sweep or send back the Beans first.": "Δεν είναι δυνατή η διαγραφή λογαριασμού εγχειρήματος με μη μηδενικό υπόλοιπο ({balance} φασόλια). Μεταφέρετε ή επιστρέψτε πρώτα τα κεφάλαια.",
   "Cannot delete project with non-zero balance: would violate ledger conservation": "Δεν είναι δυνατή η διαγραφή έργου με μη μηδενικό υπόλοιπο: θα παραβίαζε τη διατήρηση του καθολικού",
   "Cannot demote the last active convenor of a group": "Δεν μπορείτε να υποβιβάσετε τον τελευταίο ενεργό συντονιστή μιας ομάδας",
   "Cannot edit a cancelled event": "Δεν μπορείτε να επεξεργαστείτε ακυρωμένη εκδήλωση",
@@ -163,7 +163,7 @@
   "Cannot finalise wind-up: {n} open transaction(s) pending settlement": "Δεν είναι δυνατή η ολοκλήρωση της εκκαθάρισης: {n} ανοιχτές συναλλαγές εκκρεμούν για διακανονισμό",
   "You can't delete your account while you have a deal under way or a request waiting for an answer. Finish or cancel it first.": "Δεν μπορείτε να διαγράψετε τον λογαριασμό σας όσο έχετε μια συμφωνία σε εξέλιξη ή ένα αίτημα που περιμένει απάντηση. Ολοκληρώστε το ή ακυρώστε το πρώτα.",
   "Cannot reject — request not found or unauthorized": "Δεν είναι δυνατή η απόρριψη — το αίτημα δεν βρέθηκε ή δεν έχετε δικαίωμα",
-  "Cannot release backing: enterprise is in deficit ({deficit}) and remaining allowance ({allowance}) would not cover it": "Δεν είναι δυνατή η αποδέσμευση της υποστήριξης: το εγχείρημα έχει έλλειμμα ({deficit}) και το υπόλοιπο όριο ({allowance}) δεν θα το κάλυπτε",
+  "Cannot release backing: the enterprise is in deficit (Beans: {deficit}) and the remaining allowance (Beans: {allowance}) would not cover it": "Δεν είναι δυνατή η αποδέσμευση της υποστήριξης: το εγχείρημα έχει έλλειμμα ({deficit} φασόλια) και το υπόλοιπο όριο ({allowance} φασόλια) δεν θα το κάλυπτε",
   "Cannot remove the last active convenor while other active members remain": "Δεν μπορείτε να αφαιρέσετε τον τελευταίο ενεργό συντονιστή ενώ παραμένουν άλλα ενεργά μέλη",
   "Cannot request — post not found or unauthorized": "Δεν είναι δυνατή η αίτηση — η ανάρτηση δεν βρέθηκε ή δεν έχετε δικαίωμα",
   "Cannot sweep more than the treasury holds": "Δεν μπορείτε να μεταφέρετε περισσότερα από όσα κρατά το ταμείο",
@@ -703,7 +703,7 @@
   "This enterprise has been wound up, so its shop can no longer be changed.": "Αυτό το εγχείρημα έχει εκκαθαριστεί, οπότε το κατάστημά του δεν μπορεί πλέον να αλλάξει.",
   "This enterprise has been wound up, so its tools can no longer be changed.": "Αυτό το εγχείρημα έχει εκκαθαριστεί, οπότε τα εργαλεία του δεν μπορούν πλέον να αλλάξουν.",
   "This enterprise is not active, so it takes no new votes.": "Αυτό το εγχείρημα δεν είναι ενεργό, οπότε δεν δέχεται νέες ψήφους.",
-  "This enterprise is {debt} in debt and your pledge is part of what covers it.": "Αυτό το εγχείρημα έχει χρέος {debt} και η δέσμευσή σας είναι μέρος αυτού που το καλύπτει.",
+  "This enterprise is in debt and your pledge is part of what covers it (debt in Beans: {debt}).": "Αυτό το εγχείρημα έχει χρέος {debt} φασόλια και η δέσμευσή σας είναι μέρος αυτού που το καλύπτει.",
   "This event has been cancelled": "Αυτή η εκδήλωση έχει ακυρωθεί",
   "This event has ended": "Αυτή η εκδήλωση έχει τελειώσει",
   "This event is no longer open": "Αυτή η εκδήλωση δεν είναι πλέον ανοιχτή",
@@ -825,7 +825,7 @@
   "You can keep up to {n} people quiet. Let someone ring again to keep another quiet.": "Μπορείτε να θέσετε σε σίγαση έως {n} άτομα. Άρετε τη σίγαση κάποιου για να θέσετε σε σίγαση άλλον.",
   "You can have up to {n} channels. Remove one first.": "Μπορείτε να έχετε έως {n} κανάλια. Αφαιρέστε πρώτα ένα.",
   "You can propose a Decision once you have completed a trade": "Μπορείτε να προτείνετε Απόφαση αφού ολοκληρώσετε μια συναλλαγή",
-  "You can step down once the debt is down to {covered}, or once the other keepers pledge {gap} more.": "Μπορείτε να παραιτηθείτε όταν το χρέος μειωθεί σε {covered} ή όταν οι άλλοι υπεύθυνοι δεσμευτούν για {gap} ακόμη.",
+  "You can step down once the debt in Beans is down to {covered}, or once the other keepers pledge more Beans: {gap}.": "Μπορείτε να παραιτηθείτε όταν το χρέος μειωθεί σε {covered} φασόλια ή όταν οι άλλοι υπεύθυνοι δεσμευτούν για {gap} φασόλια ακόμη.",
   "You can't propose paying yourself. Another keeper can propose it.": "Δεν μπορείτε να προτείνετε να πληρώσετε τον εαυτό σας. Μπορεί να το προτείνει ένας άλλος υπεύθυνος.",
   "You can't vote on a Decision about removing you.": "Δεν μπορείτε να ψηφίσετε σε Απόφαση για την αφαίρεσή σας.",
   "You cancelled your request to join less than a day ago. You can ask again {n} hours after you cancelled.": "Ακυρώσατε το αίτημα συμμετοχής σας πριν από λιγότερο από μία ημέρα. Μπορείτε να ζητήσετε ξανά {n} ώρες μετά την ακύρωση.",
@@ -906,7 +906,7 @@
   "Your name needs at least 2 characters.": "Το όνομά σας χρειάζεται τουλάχιστον 2 χαρακτήρες.",
   "Your names-list record is too big to keep a copy on this server.": "Η εγγραφή σας στη λίστα ονομάτων είναι πολύ μεγάλη για να κρατηθεί αντίγραφο σε αυτόν τον διακομιστή.",
   "Your operator access is switched off by a node admin, so you cannot join as a keeper": "Η πρόσβαση χειριστή σας έχει απενεργοποιηθεί από διαχειριστή του διακομιστή, οπότε δεν μπορείτε να συμμετάσχετε ως υπεύθυνος",
-  "Your own balance ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "Το δικό σας υπόλοιπο ({balance}) χρησιμοποιεί το γνωστό κατώτατο όριό σας. Η δέσμευση αυτού του μέρους σε ένα εγχείρημα θα σας έβγαζε κάτω από το δικό σας όριο ({floor})· εξοφλήστε πρώτα ή δεσμεύστε λιγότερα.",
+  "Your own balance in Beans ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "Το δικό σας υπόλοιπο ({balance} φασόλια) χρησιμοποιεί το γνωστό κατώτατο όριό σας. Η δέσμευση αυτού του μέρους σε ένα εγχείρημα θα σας έβγαζε κάτω από το δικό σας όριο ({floor} φασόλια)· εξοφλήστε πρώτα ή δεσμεύστε λιγότερα.",
   "Your own tags must be a list of words": "Οι δικές σας ετικέτες πρέπει να είναι λίστα λέξεων",
   "Your {n} active Offer unlock a −{unlockedAt} credit line.|Your {n} active Offers unlock a −{unlockedAt} credit line.": {
     "one": "Η {n} ενεργή Προσφορά σας ξεκλειδώνει πιστωτικό όριο −{unlockedAt}.",
@@ -1594,9 +1594,5 @@
   "Blocked by several members": "Αποκλείστηκε από αρκετά μέλη",
   "This account can’t be erased while a deal or a payment between communities is still under way. Once the other member or an admin closes it, it can be.": "Αυτός ο λογαριασμός δεν μπορεί να διαγραφεί όσο βρίσκεται σε εξέλιξη μια συναλλαγή ή μια πληρωμή μεταξύ κοινοτήτων. Μόλις την κλείσει το άλλο μέλος ή ένας διαχειριστής, θα μπορεί να διαγραφεί.",
   "You are this community's only owner. Make someone else an owner first.": "Είστε ο μόνος ιδιοκτήτης αυτής της κοινότητας. Ορίστε πρώτα κάποιον άλλον ως ιδιοκτήτη.",
-  "A payment between communities is still going through. Try again when it has finished.": "Μια πληρωμή μεταξύ κοινοτήτων βρίσκεται ακόμη σε εξέλιξη. Δοκιμάστε ξανά όταν ολοκληρωθεί.",
-  "{n} Bean|{n} Beans": {
-    "one": "{n} φασόλι",
-    "other": "{n} φασόλια"
-  }
+  "A payment between communities is still going through. Try again when it has finished.": "Μια πληρωμή μεταξύ κοινοτήτων βρίσκεται ακόμη σε εξέλιξη. Δοκιμάστε ξανά όταν ολοκληρωθεί."
 }

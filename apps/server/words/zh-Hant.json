@@ -149,7 +149,7 @@
   "Cannot change whether a poll is an open vote once votes have been cast": "一旦有人投票，就不能再更改投票是否為公開投票",
   "Cannot close poll on behalf of another member": "不能代其他成員關閉投票",
   "Cannot complete — transaction not found or not authorized": "無法完成 — 找不到交易，或沒有權限",
-  "Cannot delete enterprise account with non-zero balance ({balance}). Sweep or send back the Beans first.": "無法刪除餘額不為零（{balance}）的在地事業帳號。請先轉出或退還豆子。",
+  "Cannot delete an enterprise account whose balance in Beans is not zero ({balance}). Sweep or send back the Beans first.": "無法刪除餘額不為零（{balance} 顆豆子）的在地事業帳號。請先轉出或退還資金。",
   "Cannot delete project with non-zero balance: would violate ledger conservation": "無法刪除餘額不為零的專案：這會破壞帳本守恆",
   "Cannot demote the last active convenor of a group": "不能降級群組中最後一位在任召集人",
   "Cannot edit a cancelled event": "不能編輯已取消的活動",
@@ -161,7 +161,7 @@
   "Cannot finalise wind-up: {n} open transaction(s) pending settlement": "無法完成清算結業：還有 {n} 筆未結算的交易",
   "You can't delete your account while you have a deal under way or a request waiting for an answer. Finish or cancel it first.": "你還有進行中的交易或等待答覆的請求時，無法刪除帳號。請先完成或取消它。",
   "Cannot reject — request not found or unauthorized": "無法拒絕 — 找不到請求，或沒有權限",
-  "Cannot release backing: enterprise is in deficit ({deficit}) and remaining allowance ({allowance}) would not cover it": "無法釋放支持款：在地事業處於虧空狀態（{deficit}），而剩餘額度（{allowance}）不足以覆蓋",
+  "Cannot release backing: the enterprise is in deficit (Beans: {deficit}) and the remaining allowance (Beans: {allowance}) would not cover it": "無法釋放支持款：在地事業處於虧空狀態（{deficit} 顆豆子），而剩餘額度（{allowance} 顆豆子）不足以覆蓋",
   "Cannot remove the last active convenor while other active members remain": "在仍有其他在任成員時，不能移除最後一位在任召集人",
   "Cannot request — post not found or unauthorized": "無法請求 — 找不到貼文，或沒有權限",
   "Cannot sweep more than the treasury holds": "轉出的金額不能超過資金庫的餘額",
@@ -698,7 +698,7 @@
   "This enterprise has been wound up, so its shop can no longer be changed.": "這個在地事業已清算結業，所以其小店無法再更改。",
   "This enterprise has been wound up, so its tools can no longer be changed.": "這個在地事業已清算結業，所以其工具無法再更改。",
   "This enterprise is not active, so it takes no new votes.": "這個在地事業未處於活躍狀態，所以不再接受新的投票。",
-  "This enterprise is {debt} in debt and your pledge is part of what covers it.": "這個在地事業欠債 {debt}，而你的認捐是用來償付它的一部分。",
+  "This enterprise is in debt and your pledge is part of what covers it (debt in Beans: {debt}).": "這個在地事業欠債 {debt} 顆豆子，而你的認捐是用來償付它的一部分。",
   "This event has been cancelled": "此活動已被取消",
   "This event has ended": "這場活動已結束",
   "This event is no longer open": "這場活動已不再開放",
@@ -820,7 +820,7 @@
   "You can keep up to {n} people quiet. Let someone ring again to keep another quiet.": "你最多可以對 {n} 個人設為勿擾。請先取消某人的勿擾，才能再對另一個人設為勿擾。",
   "You can have up to {n} channels. Remove one first.": "你最多可以有 {n} 個頻道。請先移除一個。",
   "You can propose a Decision once you have completed a trade": "完成過一筆交易後，你才可以提出決策",
-  "You can step down once the debt is down to {covered}, or once the other keepers pledge {gap} more.": "等債務降到 {covered}，或者其他管理人再認捐 {gap} 之後，你就可以退任了。",
+  "You can step down once the debt in Beans is down to {covered}, or once the other keepers pledge more Beans: {gap}.": "等債務降到 {covered} 顆豆子，或者其他管理人再認捐 {gap} 顆豆子之後，你就可以退任了。",
   "You can't propose paying yourself. Another keeper can propose it.": "你不能提議向自己付款。可以由另一位管理人來提議。",
   "You can't vote on a Decision about removing you.": "你不能對關於移除你的決策投票。",
   "You cancelled your request to join less than a day ago. You can ask again {n} hours after you cancelled.": "你在不到一天前取消了加入申請。取消 {n} 小時後你可以再次申請。",
@@ -900,7 +900,7 @@
   "Your name needs at least 2 characters.": "你的名字至少需要 2 個字元。",
   "Your names-list record is too big to keep a copy on this server.": "你的名冊記錄太大，無法在本伺服器上保存副本。",
   "Your operator access is switched off by a node admin, so you cannot join as a keeper": "你的營運權限已被伺服器管理員關閉，所以不能作為管理人加入",
-  "Your own balance ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "你自己的餘額（{balance}）正在使用你的已知底線。把這一部分認捐給在地事業會讓你低於自己的底線（{floor}）；請先還一部分，或認捐少一點。",
+  "Your own balance in Beans ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "你自己的餘額（{balance} 顆豆子）正在使用你的已知底線。把這一部分認捐給在地事業會讓你低於自己的底線（{floor} 顆豆子）；請先還一部分，或認捐少一點。",
   "Your own tags must be a list of words": "你自己的標籤必須是詞語的清單",
   "Your {n} active Offer unlock a −{unlockedAt} credit line.|Your {n} active Offers unlock a −{unlockedAt} credit line.": {
     "other": "你的 {n} 項進行中的提供可解鎖 −{unlockedAt} 的信用額度。"
@@ -1567,8 +1567,5 @@
   "Blocked by several members": "已被多位成員封鎖",
   "This account can’t be erased while a deal or a payment between communities is still under way. Once the other member or an admin closes it, it can be.": "在交易或跨社群付款仍在進行期間，無法刪除此帳號。一旦對方成員或管理員將其關閉，即可刪除。",
   "You are this community's only owner. Make someone else an owner first.": "你是這個社群唯一的擁有者。請先將其他成員設為擁有者。",
-  "A payment between communities is still going through. Try again when it has finished.": "有一筆跨社群付款仍在處理中。請等它完成後再試一次。",
-  "{n} Bean|{n} Beans": {
-    "other": "{n} 顆豆子"
-  }
+  "A payment between communities is still going through. Try again when it has finished.": "有一筆跨社群付款仍在處理中。請等它完成後再試一次。"
 }

@@ -167,7 +167,7 @@
   "Cannot change whether a poll is an open vote once votes have been cast": "Impossible de changer si un sondage est un vote ouvert une fois que des votes ont été exprimés",
   "Cannot close poll on behalf of another member": "Impossible de clore un sondage au nom d’un autre membre",
   "Cannot complete — transaction not found or not authorized": "Impossible de terminer — transaction introuvable ou non autorisée",
-  "Cannot delete enterprise account with non-zero balance ({balance}). Sweep or send back the Beans first.": "Impossible de supprimer le compte d’une entreprise dont le solde n’est pas nul ({balance}). Reversez ou renvoyez d’abord les haricots.",
+  "Cannot delete an enterprise account whose balance in Beans is not zero ({balance}). Sweep or send back the Beans first.": "Impossible de supprimer le compte d’une entreprise dont le solde n’est pas nul ({balance} haricots). Reversez ou remboursez d’abord les fonds.",
   "Cannot delete project with non-zero balance: would violate ledger conservation": "Impossible de supprimer un projet dont le solde n’est pas nul : cela violerait la conservation du registre",
   "Cannot demote the last active convenor of a group": "Impossible de rétrograder le dernier coordinateur actif d’un groupe",
   "Cannot edit a cancelled event": "Impossible de modifier un événement annulé",
@@ -179,7 +179,7 @@
   "Cannot finalise wind-up: {n} open transaction(s) pending settlement": "Impossible de finaliser la clôture : {n} transaction(s) ouverte(s) en attente de règlement",
   "You can't delete your account while you have a deal under way or a request waiting for an answer. Finish or cancel it first.": "Vous ne pouvez pas supprimer votre compte tant que vous avez un accord en cours ou une demande en attente de réponse. Terminez-le ou annulez-le d’abord.",
   "Cannot reject — request not found or unauthorized": "Impossible de refuser — demande introuvable ou non autorisée",
-  "Cannot release backing: enterprise is in deficit ({deficit}) and remaining allowance ({allowance}) would not cover it": "Impossible de libérer le soutien : l’entreprise est en déficit ({deficit}) et la marge restante ({allowance}) ne le couvrirait pas",
+  "Cannot release backing: the enterprise is in deficit (Beans: {deficit}) and the remaining allowance (Beans: {allowance}) would not cover it": "Impossible de libérer le soutien : l’entreprise est en déficit ({deficit} haricots) et la marge restante ({allowance} haricots) ne le couvrirait pas",
   "Cannot remove the last active convenor while other active members remain": "Impossible de retirer le dernier coordinateur actif tant que d’autres membres actifs restent",
   "Cannot request — post not found or unauthorized": "Impossible de demander — annonce introuvable ou non autorisée",
   "Cannot sweep more than the treasury holds": "Impossible de reverser plus que ce que la trésorerie détient",
@@ -707,7 +707,7 @@
   "This enterprise has been wound up, so its shop can no longer be changed.": "Cette entreprise a été clôturée : sa boutique ne peut donc plus être modifiée.",
   "This enterprise has been wound up, so its tools can no longer be changed.": "Cette entreprise a été clôturée : ses outils ne peuvent donc plus être modifiés.",
   "This enterprise is not active, so it takes no new votes.": "Cette entreprise n’est pas active : elle n’accepte donc pas de nouveaux votes.",
-  "This enterprise is {debt} in debt and your pledge is part of what covers it.": "Cette entreprise est endettée de {debt} et votre promesse fait partie de ce qui la couvre.",
+  "This enterprise is in debt and your pledge is part of what covers it (debt in Beans: {debt}).": "Cette entreprise est endettée de {debt} haricots et votre promesse fait partie de ce qui la couvre.",
   "This event has been cancelled": "Cet événement a été annulé",
   "This event has ended": "Cet événement est terminé",
   "This event is no longer open": "Cet événement n’est plus ouvert",
@@ -826,7 +826,7 @@
   "You can keep up to {n} people quiet. Let someone ring again to keep another quiet.": "Vous pouvez mettre en sourdine jusqu’à {n} personnes. Réactivez quelqu’un pour en mettre une autre en sourdine.",
   "You can have up to {n} channels. Remove one first.": "Vous pouvez avoir jusqu’à {n} canaux. Retirez-en un d’abord.",
   "You can propose a Decision once you have completed a trade": "Vous pouvez proposer une Décision une fois un échange terminé",
-  "You can step down once the debt is down to {covered}, or once the other keepers pledge {gap} more.": "Vous pourrez quitter vos fonctions une fois la dette descendue à {covered}, ou une fois que les autres gestionnaires auront promis {gap} de plus.",
+  "You can step down once the debt in Beans is down to {covered}, or once the other keepers pledge more Beans: {gap}.": "Vous pourrez quitter vos fonctions une fois la dette descendue à {covered} haricots, ou une fois que les autres gestionnaires auront promis {gap} haricots de plus.",
   "You can't propose paying yourself. Another keeper can propose it.": "Vous ne pouvez pas proposer de vous payer vous-même. Un autre gestionnaire peut le proposer.",
   "You can't vote on a Decision about removing you.": "Vous ne pouvez pas voter sur une Décision visant à vous retirer.",
   "You cancelled your request to join less than a day ago. You can ask again {n} hours after you cancelled.": "Vous avez annulé votre demande d’adhésion il y a moins d’un jour. Vous pourrez redemander {n} heures après l’annulation.",
@@ -906,7 +906,7 @@
   "Your name needs at least 2 characters.": "Votre nom doit comporter au moins 2 caractères.",
   "Your names-list record is too big to keep a copy on this server.": "Votre enregistrement de la liste des noms est trop volumineux pour en garder une copie sur ce serveur.",
   "Your operator access is switched off by a node admin, so you cannot join as a keeper": "Votre accès opérateur est désactivé par un administrateur du nœud : vous ne pouvez donc pas rejoindre comme gestionnaire",
-  "Your own balance ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "Votre propre solde ({balance}) utilise votre plancher connu. Promettre cette part à une entreprise vous mettrait sous votre propre plancher ({floor}) ; remboursez d’abord ou promettez moins.",
+  "Your own balance in Beans ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "Votre propre solde ({balance} haricots) utilise votre plancher connu. Promettre cette part à une entreprise vous mettrait sous votre propre plancher ({floor} haricots) ; remboursez d’abord ou promettez moins.",
   "Your own tags must be a list of words": "Vos propres étiquettes doivent être une liste de mots",
   "Your {n} active Offer unlock a −{unlockedAt} credit line.|Your {n} active Offers unlock a −{unlockedAt} credit line.": {
     "one": "Votre {n} Offre active débloque une ligne de crédit de −{unlockedAt}.",
@@ -1594,9 +1594,5 @@
   "Blocked by several members": "Bloqué par plusieurs membres",
   "This account can’t be erased while a deal or a payment between communities is still under way. Once the other member or an admin closes it, it can be.": "Ce compte ne peut pas être effacé tant qu'un accord ou un paiement entre communautés est encore en cours. Une fois que l'autre membre ou un administrateur l'a clôturé, ce sera possible.",
   "You are this community's only owner. Make someone else an owner first.": "Vous êtes l'unique propriétaire de cette communauté. Nommez d'abord quelqu'un d'autre propriétaire.",
-  "A payment between communities is still going through. Try again when it has finished.": "Un paiement entre communautés est encore en cours. Réessayez lorsqu'il sera terminé.",
-  "{n} Bean|{n} Beans": {
-    "one": "{n} haricot",
-    "other": "{n} haricots"
-  }
+  "A payment between communities is still going through. Try again when it has finished.": "Un paiement entre communautés est encore en cours. Réessayez lorsqu'il sera terminé."
 }

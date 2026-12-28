@@ -149,7 +149,7 @@
   "Cannot change whether a poll is an open vote once votes have been cast": "投票が行われたあとは、公開投票かどうかを変更できません",
   "Cannot close poll on behalf of another member": "他のメンバーに代わって投票を締め切ることはできません",
   "Cannot complete — transaction not found or not authorized": "完了できません — 取引が見つからないか、権限がありません",
-  "Cannot delete enterprise account with non-zero balance ({balance}). Sweep or send back the Beans first.": "残高がゼロでない事業体のアカウント（{balance}）は削除できません。先に豆を移すか返してください。",
+  "Cannot delete an enterprise account whose balance in Beans is not zero ({balance}). Sweep or send back the Beans first.": "残高がゼロでない事業体のアカウント（{balance}豆）は削除できません。先に資金を移すか返してください。",
   "Cannot delete project with non-zero balance: would violate ledger conservation": "残高がゼロでないプロジェクトは削除できません：台帳の保存則に反します",
   "Cannot demote the last active convenor of a group": "グループの最後の現役のまとめ役は降格できません",
   "Cannot edit a cancelled event": "取り消されたイベントは編集できません",
@@ -161,7 +161,7 @@
   "Cannot finalise wind-up: {n} open transaction(s) pending settlement": "清算を確定できません：決済待ちの未完了の取引が{n}件あります",
   "You can't delete your account while you have a deal under way or a request waiting for an answer. Finish or cancel it first.": "進行中の取引や返事待ちのリクエストがある間は、アカウントを削除できません。先に完了するか、取り消してください。",
   "Cannot reject — request not found or unauthorized": "却下できません — リクエストが見つからないか、権限がありません",
-  "Cannot release backing: enterprise is in deficit ({deficit}) and remaining allowance ({allowance}) would not cover it": "支援を解除できません：事業体が赤字（{deficit}）で、残りの枠（{allowance}）では足りません",
+  "Cannot release backing: the enterprise is in deficit (Beans: {deficit}) and the remaining allowance (Beans: {allowance}) would not cover it": "支援を解除できません：事業体が赤字（{deficit}豆）で、残りの枠（{allowance}豆）では足りません",
   "Cannot remove the last active convenor while other active members remain": "ほかの現役のメンバーが残っている間は、最後の現役のまとめ役を外せません",
   "Cannot request — post not found or unauthorized": "リクエストできません — 投稿が見つからないか、権限がありません",
   "Cannot sweep more than the treasury holds": "資金庫にある以上は移せません",
@@ -698,7 +698,7 @@
   "This enterprise has been wound up, so its shop can no longer be changed.": "この事業体は清算されたため、そのお店はもう変更できません。",
   "This enterprise has been wound up, so its tools can no longer be changed.": "この事業体は清算されたため、その道具はもう変更できません。",
   "This enterprise is not active, so it takes no new votes.": "この事業体は有効ではないため、新しい投票は受け付けません。",
-  "This enterprise is {debt} in debt and your pledge is part of what covers it.": "この事業体は{debt}の債務があり、あなたのプレッジはそれをまかなう一部です。",
+  "This enterprise is in debt and your pledge is part of what covers it (debt in Beans: {debt}).": "この事業体は{debt}豆の債務があり、あなたのプレッジはそれをまかなう一部です。",
   "This event has been cancelled": "このイベントは中止されました",
   "This event has ended": "このイベントは終了しました",
   "This event is no longer open": "このイベントはもう受け付けていません",
@@ -820,7 +820,7 @@
   "You can keep up to {n} people quiet. Let someone ring again to keep another quiet.": "通知をオフにできるのは最大{n}人までです。別の人の通知をオフにするには、だれかの通知をオンに戻してください。",
   "You can have up to {n} channels. Remove one first.": "チャンネルは最大{n}個まで持てます。先にひとつ削除してください。",
   "You can propose a Decision once you have completed a trade": "取引をひとつ完了すると、決定を提案できます",
-  "You can step down once the debt is down to {covered}, or once the other keepers pledge {gap} more.": "債務が{covered}まで減るか、ほかの運営者があと{gap}プレッジすれば、退任できます。",
+  "You can step down once the debt in Beans is down to {covered}, or once the other keepers pledge more Beans: {gap}.": "債務が{covered}豆まで減るか、ほかの運営者があと{gap}豆プレッジすれば、退任できます。",
   "You can't propose paying yourself. Another keeper can propose it.": "自分への支払いは提案できません。ほかの運営者なら提案できます。",
   "You can't vote on a Decision about removing you.": "自分の除名についての決定には投票できません。",
   "You cancelled your request to join less than a day ago. You can ask again {n} hours after you cancelled.": "1日足らず前に参加申請を取り消しました。取り消してから{n}時間後に、もう一度申請できます。",
@@ -900,7 +900,7 @@
   "Your name needs at least 2 characters.": "名前は2文字以上必要です。",
   "Your names-list record is too big to keep a copy on this server.": "あなたの名簿の記録は大きすぎて、このサーバーにコピーを保管できません。",
   "Your operator access is switched off by a node admin, so you cannot join as a keeper": "運営者アクセスがノード管理者によってオフにされているため、運営者として参加できません",
-  "Your own balance ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "あなた自身の残高（{balance}）が、既知の下限を使っています。その分を事業体にプレッジすると、あなた自身の下限（{floor}）を下回ります。先に返すか、プレッジを減らしてください。",
+  "Your own balance in Beans ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "あなた自身の残高（{balance}豆）が、既知の下限を使っています。その分を事業体にプレッジすると、あなた自身の下限（{floor}豆）を下回ります。先に返すか、プレッジを減らしてください。",
   "Your own tags must be a list of words": "あなた自身のタグは、言葉のリストでなければなりません",
   "Your {n} active Offer unlock a −{unlockedAt} credit line.|Your {n} active Offers unlock a −{unlockedAt} credit line.": {
     "other": "あなたの現役の提供{n}件で、−{unlockedAt}のクレジット枠が開きます。"
@@ -1567,8 +1567,5 @@
   "Blocked by several members": "複数のメンバーにブロックされました",
   "This account can’t be erased while a deal or a payment between communities is still under way. Once the other member or an admin closes it, it can be.": "取引またはコミュニティ間の支払いが進行中のため、このアカウントは削除できません。相手のメンバーまたは管理者が終了すると、削除できるようになります。",
   "You are this community's only owner. Make someone else an owner first.": "あなたはこのコミュニティの唯一のオーナーです。先にほかの人をオーナーにしてください。",
-  "A payment between communities is still going through. Try again when it has finished.": "コミュニティ間の支払いがまだ処理中です。完了してからもう一度お試しください。",
-  "{n} Bean|{n} Beans": {
-    "other": "{n}豆"
-  }
+  "A payment between communities is still going through. Try again when it has finished.": "コミュニティ間の支払いがまだ処理中です。完了してからもう一度お試しください。"
 }

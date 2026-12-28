@@ -149,7 +149,7 @@
   "Cannot change whether a poll is an open vote once votes have been cast": "Không thể đổi việc một cuộc thăm dò có phải là biểu quyết công khai hay không sau khi đã có phiếu được bỏ",
   "Cannot close poll on behalf of another member": "Không thể đóng cuộc thăm dò thay cho thành viên khác",
   "Cannot complete — transaction not found or not authorized": "Không thể hoàn thành — không tìm thấy giao dịch hoặc không có quyền",
-  "Cannot delete enterprise account with non-zero balance ({balance}). Sweep or send back the Beans first.": "Không thể xóa tài khoản doanh nghiệp khi số dư khác 0 ({balance}). Hãy chuyển hết hoặc gửi trả số đậu trước.",
+  "Cannot delete an enterprise account whose balance in Beans is not zero ({balance}). Sweep or send back the Beans first.": "Không thể xóa tài khoản doanh nghiệp khi số dư khác 0 ({balance} Đậu). Hãy chuyển hết hoặc hoàn trả số tiền trước.",
   "Cannot delete project with non-zero balance: would violate ledger conservation": "Không thể xóa dự án khi số dư khác 0: việc đó sẽ vi phạm nguyên tắc bảo toàn của sổ cái",
   "Cannot demote the last active convenor of a group": "Không thể hạ cấp điều hành viên đang hoạt động cuối cùng của một nhóm",
   "Cannot edit a cancelled event": "Không thể sửa sự kiện đã bị hủy",
@@ -161,7 +161,7 @@
   "Cannot finalise wind-up: {n} open transaction(s) pending settlement": "Không thể hoàn tất việc giải thể: còn {n} giao dịch đang mở chờ tất toán",
   "You can't delete your account while you have a deal under way or a request waiting for an answer. Finish or cancel it first.": "Bạn không thể xóa tài khoản khi còn giao dịch đang diễn ra hoặc yêu cầu đang chờ trả lời. Hãy hoàn thành hoặc hủy trước.",
   "Cannot reject — request not found or unauthorized": "Không thể từ chối — không tìm thấy yêu cầu hoặc không có quyền",
-  "Cannot release backing: enterprise is in deficit ({deficit}) and remaining allowance ({allowance}) would not cover it": "Không thể giải phóng khoản bảo chứng: doanh nghiệp đang thâm hụt ({deficit}) và hạn mức còn lại ({allowance}) sẽ không đủ bù",
+  "Cannot release backing: the enterprise is in deficit (Beans: {deficit}) and the remaining allowance (Beans: {allowance}) would not cover it": "Không thể giải phóng khoản bảo chứng: doanh nghiệp đang thâm hụt ({deficit} Đậu) và hạn mức còn lại ({allowance} Đậu) sẽ không đủ bù",
   "Cannot remove the last active convenor while other active members remain": "Không thể xóa điều hành viên đang hoạt động cuối cùng khi vẫn còn các thành viên đang hoạt động khác",
   "Cannot request — post not found or unauthorized": "Không thể yêu cầu — không tìm thấy bài đăng hoặc không có quyền",
   "Cannot sweep more than the treasury holds": "Không thể chuyển nhiều hơn số quỹ đang giữ",
@@ -698,7 +698,7 @@
   "This enterprise has been wound up, so its shop can no longer be changed.": "Doanh nghiệp này đã giải thể, nên không thể thay đổi cửa hàng của doanh nghiệp nữa.",
   "This enterprise has been wound up, so its tools can no longer be changed.": "Doanh nghiệp này đã giải thể, nên không thể thay đổi dụng cụ của doanh nghiệp nữa.",
   "This enterprise is not active, so it takes no new votes.": "Doanh nghiệp này không hoạt động, nên không nhận phiếu bầu mới.",
-  "This enterprise is {debt} in debt and your pledge is part of what covers it.": "Doanh nghiệp này đang nợ {debt} và cam kết của bạn là một phần dùng để bù khoản nợ đó.",
+  "This enterprise is in debt and your pledge is part of what covers it (debt in Beans: {debt}).": "Doanh nghiệp này đang nợ {debt} Đậu và cam kết của bạn là một phần dùng để bù khoản nợ đó.",
   "This event has been cancelled": "Sự kiện này đã bị hủy",
   "This event has ended": "Sự kiện này đã kết thúc",
   "This event is no longer open": "Sự kiện này không còn mở",
@@ -820,7 +820,7 @@
   "You can keep up to {n} people quiet. Let someone ring again to keep another quiet.": "Bạn có thể tắt thông báo của tối đa {n} người. Hãy bật lại thông báo của một người để tắt thông báo của người khác.",
   "You can have up to {n} channels. Remove one first.": "Bạn có thể có tối đa {n} kênh. Hãy xóa một kênh trước.",
   "You can propose a Decision once you have completed a trade": "Bạn có thể đề xuất một Quyết định sau khi hoàn thành một giao dịch",
-  "You can step down once the debt is down to {covered}, or once the other keepers pledge {gap} more.": "Bạn có thể từ nhiệm khi khoản nợ giảm xuống còn {covered}, hoặc khi các người quản lý khác cam kết đóng góp thêm {gap}.",
+  "You can step down once the debt in Beans is down to {covered}, or once the other keepers pledge more Beans: {gap}.": "Bạn có thể từ nhiệm khi khoản nợ giảm xuống còn {covered} Đậu, hoặc khi các người quản lý khác cam kết đóng góp thêm {gap} Đậu.",
   "You can't propose paying yourself. Another keeper can propose it.": "Bạn không thể đề xuất tự trả tiền cho mình. Một người quản lý khác có thể đề xuất.",
   "You can't vote on a Decision about removing you.": "Bạn không thể bỏ phiếu cho một Quyết định về việc khai trừ chính bạn.",
   "You cancelled your request to join less than a day ago. You can ask again {n} hours after you cancelled.": "Bạn đã hủy yêu cầu tham gia cách đây chưa đầy một ngày. Bạn có thể xin lại sau khi hủy {n} giờ.",
@@ -900,7 +900,7 @@
   "Your name needs at least 2 characters.": "Tên của bạn cần có ít nhất 2 ký tự.",
   "Your names-list record is too big to keep a copy on this server.": "Bản ghi danh sách tên của bạn quá lớn để giữ một bản sao trên máy chủ này.",
   "Your operator access is switched off by a node admin, so you cannot join as a keeper": "Quyền vận hành của bạn đã bị quản trị viên máy chủ tắt, nên bạn không thể tham gia làm người quản lý",
-  "Your own balance ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "Số dư của chính bạn ({balance}) đang dùng mức sàn đã biết của bạn. Cam kết phần đó cho một doanh nghiệp sẽ đưa bạn xuống dưới mức sàn của chính bạn ({floor}); hãy trả bớt trước hoặc cam kết ít hơn.",
+  "Your own balance in Beans ({balance}) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor}); pay down first or pledge less.": "Số dư của chính bạn ({balance} Đậu) đang dùng mức sàn đã biết của bạn. Cam kết phần đó cho một doanh nghiệp sẽ đưa bạn xuống dưới mức sàn của chính bạn ({floor} Đậu); hãy trả bớt trước hoặc cam kết ít hơn.",
   "Your own tags must be a list of words": "Các thẻ riêng của bạn phải là một danh sách từ",
   "Your {n} active Offer unlock a −{unlockedAt} credit line.|Your {n} active Offers unlock a −{unlockedAt} credit line.": {
     "other": "{n} lời đề nghị đang hoạt động của bạn mở ra hạn mức tín dụng −{unlockedAt}."
@@ -1567,8 +1567,5 @@
   "You are this community's only owner. Make someone else an owner first.": "Bạn là chủ sở hữu duy nhất của cộng đồng này. Hãy chỉ định người khác làm chủ sở hữu trước.",
   "{n} member has blocked {name} in the last 30 days. Open {name}'s profile to see their posts. Any reports about them are in the Reports queue.|{n} members have blocked {name} in the last 30 days. Open {name}'s profile to see their posts. Any reports about them are in the Reports queue.": {
     "other": "{n} thành viên đã chặn {name} trong 30 ngày qua. Mở hồ sơ của {name} để xem bài đăng của họ. Mọi báo cáo về họ đều nằm trong hàng đợi Báo cáo."
-  },
-  "{n} Bean|{n} Beans": {
-    "other": "{n} Đậu"
   }
 }

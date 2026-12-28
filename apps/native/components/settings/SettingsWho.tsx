@@ -28,7 +28,8 @@ export function SettingsWho({ colors, avatarUrl, updatedAt, pubkey, callsign, co
                 {community ? <Text style={s.nameWhere} numberOfLines={2}>{t('Your name in {name}', { name: community })}</Text> : null}
             </View>
             <Pressable style={[s.edit, { borderColor: colors.brand.primary }]} onPress={onEdit} accessibilityRole="button">
-                <Text style={s.editText}>{t('✏️ Edit')}</Text>
+                {/* One line, a little smaller where the word is long (Russian on the oldest phone): never broken inside a word. */}
+                <Text style={s.editText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('✏️ Edit')}</Text>
             </Pressable>
         </View>
     );
@@ -43,6 +44,6 @@ const s = StyleSheet.create({
     words: { flex: 1, minWidth: 0 },
     name: { fontSize: 17, fontWeight: '800', color: palette.white },
     nameWhere: { fontSize: 12, color: palette.emerald200 },
-    edit: { flexShrink: 0, maxWidth: '45%', minHeight: 48, justifyContent: 'center', paddingHorizontal: 12, borderRadius: 24, borderWidth: 1, backgroundColor: palette.emerald800 },
+    edit: { flexShrink: 0, maxWidth: '45%', minHeight: 48, justifyContent: 'center', paddingHorizontal: 10, borderRadius: 24, borderWidth: 1, backgroundColor: palette.emerald800 },
     editText: { fontSize: 13, fontWeight: 'bold', color: palette.emerald200 },
 });

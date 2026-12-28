@@ -383,6 +383,7 @@ describe('Settings at the floor: the header row and the index first, each sectio
         const who_ = byId('settings-identity');
         expect(at.top(who_)).toBeLessThanOrEqual(16);
         expect(at.height(who_), 'one row').toBeLessThanOrEqual(90);
+        expect(who_.lastElementChild!.querySelector('span')!.getAttribute('data-lines'), 'Edit is one line, never broken inside a word').toBe('1');
         const ends = rows().map((r) => Math.round(at.bottom(r)));
         expect(ends.length).toBe(9);
         expect(ends.filter((y) => y <= FIRST_SCREEN).length, `rows end at ${ends.join(', ')}`).toBeGreaterThanOrEqual(4);

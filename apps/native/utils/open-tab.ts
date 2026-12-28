@@ -39,9 +39,10 @@ export function openPlace(href: Href): void {
  * but in the one move, so Welcome is never drawn.
  */
 export function startTabs(href: Href): void {
-    if ((openScreens()?.length ?? 1) > 1) {
-        router.dismissAll();
-        router.replace('/welcome');
-    }
+    const open = openScreens();
+    if (open && open.length > 1) router.dismissAll();
+    // Tabs already there, under something or alone on the screen, go by way of Welcome: from a tab a bare replace only moves
+    // within them (an invite link tapped there, then Switch & Join).
+    if (open && (open.length > 1 || open[0] === TABS)) router.replace('/welcome');
     router.replace(href);
 }

@@ -173,7 +173,10 @@ export function useQuickReturn({ pinned = false, resetKey, onScrollY }: {
  * that container: its zIndex draws it on top, and a screen reader then reads the controls first.
  *
  * `below` is drawn under the controls but not counted in the block's height: a panel that opens over
- * the list (Market's category tiles) instead of pushing it down.
+ * the list (Market's category tiles) instead of pushing it down. It is laid out from the block's top and moves
+ * with it, but in a layer as tall as the container, beside the block and not inside it: Android gives a drag only
+ * to a view inside its parent's bounds, so a panel hanging out of the block could be tapped but never scrolled,
+ * and at 320dp with large text its last categories were out of reach. The layer itself takes no touch.
  */
 export function QuickReturnBlock({ qr, title, children, below, style }: {
     qr: QuickReturn;
@@ -183,18 +186,21 @@ export function QuickReturnBlock({ qr, title, children, below, style }: {
     style?: StyleProp<ViewStyle>;
 }) {
     const { colors } = useTheme();
+    const rides = { transform: [{ translateY: qr.translateY }] };
     return (
-        <Animated.View
-            style={[styles.block, qr.docked && styles.blockDocked, { backgroundColor: colors.surface.chrome, transform: [{ translateY: qr.translateY }] }, style]}
-            // Off screen it cannot be reached by touch; keep it out of the accessibility tree too. (With a
-            // screen reader on it is never off screen.)
-            importantForAccessibility={qr.hidden ? 'no-hide-descendants' : 'auto'}
-            accessibilityElementsHidden={qr.hidden}
-        >
-            <View onLayout={qr.onTitleLayout}>{title}</View>
-            <View onLayout={qr.onControlsLayout}>{children}</View>
-            {below}
-        </Animated.View>
+        <>
+            <Animated.View
+                style={[styles.block, qr.docked && styles.blockDocked, { backgroundColor: colors.surface.chrome }, rides, style]}
+                // Off screen it cannot be reached by touch; keep it out of the accessibility tree too. (With a
+                // screen reader on it is never off screen.)
+                importantForAccessibility={qr.hidden ? 'no-hide-descendants' : 'auto'}
+                accessibilityElementsHidden={qr.hidden}
+            >
+                <View onLayout={qr.onTitleLayout}>{title}</View>
+                <View onLayout={qr.onControlsLayout}>{children}</View>
+            </Animated.View>
+            {below !== undefined ? <Animated.View testID="quick-return-below" pointerEvents="box-none" style={[styles.below, rides]}>{below}</Animated.View> : null}
+        </>
     );
 }
 
@@ -239,6 +245,7 @@ export function ActiveFilterChip({ label, onPress, onClear }: { label: string; o
 const styles = StyleSheet.create({
     block: { position: 'absolute', top: 0, left: 0, right: 0, zIndex: 1 },
     blockDocked: { position: 'relative' },
+    below: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 1 },
     chipWrap: { position: 'absolute', top: 0, left: 16, right: 16, zIndex: 2, alignItems: 'center' },
     chipRow: { flexDirection: 'row', alignItems: 'center', maxWidth: '100%', gap: ACTIVE_FILTER_CHIP.gap },
     chipMain: { flexShrink: 1, minHeight: ACTIVE_FILTER_CHIP.target, justifyContent: 'center' },

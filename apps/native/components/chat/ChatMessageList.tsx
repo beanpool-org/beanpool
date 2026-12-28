@@ -20,8 +20,8 @@
  * before this component existed.
  */
 
-import React, { useCallback } from 'react';
-import { FlatList, type NativeSyntheticEvent, type NativeScrollEvent } from 'react-native';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { FlatList, Platform, type GestureResponderEvent, type NativeSyntheticEvent, type NativeScrollEvent } from 'react-native';
 import { useKeyboardHandler } from 'react-native-keyboard-controller';
 import { scheduleOnRN } from 'react-native-worklets';
 import { isAtBottom, isDaySeparator, isRemovedRun, type ChatListItem } from '../../utils/chat-actions';
@@ -34,6 +34,14 @@ export function scrollChatToBottom(listRef: React.RefObject<FlatList<any> | null
     listRef.current?.scrollToOffset({ offset: 0, animated });
 }
 
+/** The thread's place while a line's menu opens and closes: made by useMessageMenu, given to the list by every chat screen. */
+export interface KeepPlace {
+    /** Up while the thread must not follow the keyboard to the newest line. */
+    current: boolean;
+    /** The list's own: said just before the menu closes the keyboard, maybe with the finger that held the line still down. */
+    keyboardCloses?: () => void;
+}
+
 interface Props {
     listRef: React.RefObject<FlatList<any> | null>;
     /** Already reversed and interleaved with day pills — see buildChatListItems. */
@@ -41,7 +49,7 @@ interface Props {
     styles: ChatStyles;
     renderMessage: (item: any) => React.ReactElement | null;
     /** Up while a line's menu closes the keyboard, and while Reply or Edit brings it back (useMessageMenu): neither move may take the thread off that line. */
-    keepPlaceRef?: React.RefObject<boolean>;
+    keepPlaceRef?: KeepPlace;
     onAtBottomChange?: (atBottom: boolean) => void;
     /** The oldest loaded message came into view: grow the window by a page. */
     onEndReached?: () => void;
@@ -60,18 +68,52 @@ export function ChatMessageList({
         scrollChatToBottom(listRef, animated);
     }, [listRef, keepPlaceRef]);
 
+    // Android: each time a window over the chat closes (a line's menu, a report, a photo seen whole), the keyboard library
+    // says its last movement and its end again, though the keyboard has not moved (ModalAttachedWatcher.kt, on dismiss), and
+    // the thread went to the newest line under a member reading an older one. A real slide says it starts, or gives a new
+    // height; a word that does neither moves nothing. An iPhone's library sends no such word, and is followed as it always was.
+    const keyboardAt = useRef(0);
+    const sliding = useRef(false);
+    const keyboardStarts = useCallback(() => { sliding.current = true; }, []);
+    const followKeyboard = useCallback((height: number, ended: boolean) => {
+        if (height !== keyboardAt.current) sliding.current = true;
+        keyboardAt.current = height;
+        const moved = sliding.current || Platform.OS !== 'android';
+        if (ended) sliding.current = false;
+        if (moved) scrollToBottom(false);
+    }, [scrollToBottom]);
+
     // Keep the newest messages pinned to the bottom as the keyboard slides in, following it frame by frame
     // (WhatsApp-style) instead of a single delayed jump that lands before the avoid-view padding has settled.
     useKeyboardHandler({
-        onMove: () => {
+        onStart: () => {
             'worklet';
-            scheduleOnRN(scrollToBottom, false);
+            scheduleOnRN(keyboardStarts);
         },
-        onEnd: () => {
+        onMove: (e) => {
             'worklet';
-            scheduleOnRN(scrollToBottom, false);
+            scheduleOnRN(followKeyboard, e.height, false);
         },
-    }, [scrollToBottom]);
+        onEnd: (e) => {
+            'worklet';
+            scheduleOnRN(followKeyboard, e.height, true);
+        },
+    }, [keyboardStarts, followKeyboard]);
+
+    // Android: the finger that holds a line is often still down as its menu closes the keyboard. The list grows under it, and
+    // the scroll view takes that for a drag: the thread slid up to a keyboard's height towards the newest line. So it takes
+    // no drag from then until that finger is lifted. After a tap no finger is down, and nothing changes.
+    const fingerDown = useRef(false);
+    const [noDrag, setNoDrag] = useState(false);
+    useEffect(() => {
+        if (!keepPlaceRef || Platform.OS !== 'android') return;
+        keepPlaceRef.keyboardCloses = () => { if (fingerDown.current) setNoDrag(true); };
+        return () => { keepPlaceRef.keyboardCloses = undefined; };
+    }, [keepPlaceRef]);
+    const onFinger = useCallback((e: GestureResponderEvent) => {
+        fingerDown.current = e.nativeEvent.touches.length > 0;
+        if (!fingerDown.current) setNoDrag(false);
+    }, []);
 
     const renderItem = useCallback(({ item }: { item: ChatListItem }) => {
         if (isDaySeparator(item)) return <ChatDaySeparator label={item.label} styles={styles} />;
@@ -94,6 +136,10 @@ export function ChatMessageList({
                 showsVerticalScrollIndicator={false}
                 keyboardShouldPersistTaps="handled"
                 inverted
+                scrollEnabled={!noDrag}
+                onTouchStart={onFinger}
+                onTouchEnd={onFinger}
+                onTouchCancel={onFinger}
                 initialNumToRender={15}
                 windowSize={9}
                 onScroll={onAtBottomChange ? onScroll : undefined}

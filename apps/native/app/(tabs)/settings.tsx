@@ -45,7 +45,7 @@ import * as Location from 'expo-location';
 import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { settingsBack, signOutStepOn, type SettingsMode, type SignOutStep } from '../../utils/in-screen-back';
 import { useInScreenBack } from '../../utils/use-in-screen-back';
-import { useSubpageAtTop } from '../../utils/subpage-at-top';
+import { useStepAtTop, useSubpageAtTop } from '../../utils/subpage-at-top';
 import { communitySwitched } from '../../utils/community-switch';
 import { whileCommunityMoves, writeCommunityAddress } from '../../utils/community-move-lock';
 import Constants from 'expo-constants';
@@ -1054,6 +1054,9 @@ export default function SettingsScreen() {
     const [changeConfirm, setChangeConfirm] = useState('');
     // The sign-out sheet or the delete page (utils/in-screen-back.ts SignOutStep). It stays open under the 12 words or a sign-in opened from it.
     const [signOutStep, setSignOutStep] = useState<SignOutStep>('closed');
+    // The question takes the sheet's place in the same card, so it opens at that card's top, its title whole.
+    const signOutCardY = React.useRef(0);
+    useStepAtTop(settingsScroll.ref, signOutStep, (step) => (step === 'question' ? signOutCardY.current - 16 : null));
     // Android's Back on a page opened from the list goes where that page's own Back or Cancel button goes: the list, or the
     // sign-out sheet or the delete page it was opened from (utils/in-screen-back.ts). It used to leave the app (sweep 23 Dec, A2).
     const backStep = settingsBack({ mode, signOutStep });
@@ -3197,7 +3200,7 @@ export default function SettingsScreen() {
             )}
 
             {mode === 'signOut' && identity && (
-                <View style={styles.card}>
+                <View style={styles.card} onLayout={(e) => { signOutCardY.current = e.nativeEvent.layout.y; }}>
                     <SignOutSheet
                         identity={identity}
                         colors={colors}

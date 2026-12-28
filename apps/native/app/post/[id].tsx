@@ -1235,7 +1235,9 @@ function PostDetailModal() {
         readListingAgain();
         if (answer.released) {
             hapticSuccess();
-            Alert.alert(t('Payment Released ✅'), t('The beans have been paid to the member.'));
+            // A free Offer paid nobody, so it says that it was free (as the enterprise's console does).
+            if (post.price_c === 0) Alert.alert(t('Done'), t(DEAL_WORDS.free));
+            else Alert.alert(t('Payment Released ✅'), t('The beans have been paid to the member.'));
             return;
         }
         hapticWarning();

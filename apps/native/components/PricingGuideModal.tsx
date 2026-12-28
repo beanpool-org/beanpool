@@ -92,12 +92,13 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
     const [reportSubmitting, setReportSubmitting] = useState(false);
     const [reportSuccess, setReportSuccess] = useState(false);
 
-    // Opened again, it starts on the tiles.
+    // Opened again, it starts on the tiles, and tries again for any picture that wouldn't load.
     useEffect(() => {
         if (isOpen) return;
         setSelectedCategory(null);
         setSearchQuery('');
         setOpenItemId(null);
+        setBrokenPictures(new Set());
     }, [isOpen]);
 
     useEffect(() => {

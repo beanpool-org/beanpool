@@ -101,9 +101,10 @@ describe('the radius picker on Android with a three-button bar', () => {
 
 describe('the Pricing Guide', () => {
     const lemons = { ...DEFAULT_PRICING_CATALOG.find((i) => i.category === 'food')!, id: 'citrus', thumbnailUrl: '/api/marketplace/posts/p1/photos/0' };
+    const guide = (isOpen: boolean) => createElement(PricingGuideModal, { isOpen, onClose() {} });
     const open = async () => {
         globalThis.fetch = vi.fn(async () => new Response(JSON.stringify({ items: [lemons] }), { status: 200 })) as typeof fetch;
-        await show(createElement(PricingGuideModal, { isOpen: true, onClose() {} }));
+        await show(guide(true));
         const tile = host.querySelector('[data-testid="pricing-tile-food"], [data-testid="category-tile-food"]') ?? Array.from(host.querySelectorAll('button')).find((b) => /Food/.test(b.getAttribute('aria-label') ?? b.textContent ?? ''));
         await act(async () => { (tile as HTMLElement).click(); });
         await settle();
@@ -124,6 +125,15 @@ describe('the Pricing Guide', () => {
         await act(async () => { phone.errors['pricing-thumb-citrus'](); });
         expect(host.querySelector('[data-testid="pricing-thumb-citrus"]')).toBeNull();
         expect(host.querySelector('[data-testid="pricing-picture-citrus"]')!.textContent).toBe(lemons.emoji);
+    });
+
+    // Settings and New Post keep the guide mounted while it is closed: one failed load must not last until a restart.
+    it('tries a failed picture again when the guide is closed and opened again', async () => {
+        await open();
+        await act(async () => { phone.errors['pricing-thumb-citrus'](); });
+        await show(guide(false));
+        await open();
+        expect(host.querySelector('[data-testid="pricing-thumb-citrus"]')).not.toBeNull();
     });
 });
 

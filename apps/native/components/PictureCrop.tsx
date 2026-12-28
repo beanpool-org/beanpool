@@ -25,6 +25,8 @@ import {
 // Static colours: only the default of the `colors` prop. Every caller passes its screen's set (measured 12 Nov 2026, colour themes T2), so a colour set reaches it through the prop. usePictureCrop's three callers pass theirs too.
 import { colors as lightColors, palette, type AppColors } from '../constants/colors';
 import { cutPicture, type CropPicture, type WorkingPicture } from '../utils/picture-crop';
+import { useFullPageBar } from '../utils/use-map-status-bar';
+import { useTheme } from '../app/ThemeContext';
 
 /** The space kept round the frame inside the stage, so the dimmed photo shows what lies outside it. */
 const FRAME_MARGIN = 16;
@@ -54,6 +56,8 @@ export function PictureCropView({ picture, shape, colors = lightColors, onCancel
 }) {
     const insets = useSafeAreaInsets();
     const window = useWindowDimensions();
+    // Full screen even inside a see-through sheet's Modal (AvatarPickerSheet): the clock is over this page, not the sheet's opener.
+    useFullPageBar(true, useTheme().theme === 'dark');
     const s = useMemo(() => makeStyles(colors), [colors]);
     // The stage's size, measured; until then the window's less the words and buttons, so the first frame is near right.
     const [stage, setStage] = useState(() => ({ width: window.width, height: Math.max(200, window.height - 320) }));

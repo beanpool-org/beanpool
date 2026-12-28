@@ -53,6 +53,7 @@ import { appLockLocks } from '../utils/LocalAuth';
 import { createReturnLock, unlockWithPhoneLock } from '../utils/return-lock';
 import { setAppCovered, setAppLocked, setAppLockLaunchDecided, setAppUnlockAction, useAppLockScreen, whenAppShows } from '../utils/app-lock-screen';
 import { AppLockSurface, installLockCovers } from '../components/AppLock';
+import { installPopUpBars } from '../components/PopUpBar';
 import { closeInAppBrowserForLock } from '../utils/app-lock-browser';
 import { installNodeRequestSigning } from '../utils/node-request-signing';
 import { sweepPrintedPdfs } from '../utils/recovery-kit';
@@ -156,6 +157,8 @@ Object.defineProperty(RN, 'TextInput', {
 // App Lock's lock screen inside every pop-up (Modal), each of which is its own window above this layout, and every
 // Alert's buttons waiting for the unlock: components/AppLock.tsx. Same mechanism as Text above.
 installLockCovers(RN);
+// An iPhone's clock over a full-screen pop-up follows the drawn theme: components/PopUpBar.tsx. The same way.
+installPopUpBars(RN);
 
 // The wallpaper is drawn INSIDE every pushed screen, not only behind the navigator.
 //
@@ -196,8 +199,8 @@ function patternScreenLayout({ options, children, route, navigation }: {
             </AppLockSurface>
         );
     }
-    // A plain screen pushed over a sheet is a sheet too on an iPhone, and its status bar sits over the header behind
-    // (components/ChatStatusBar.tsx reads this). Android has no sheets.
+    // A plain screen pushed over a sheet is a sheet too on an iPhone, and its status bar sits over the header behind: light
+    // here, whether the screen sets a bar (components/ChatStatusBar.tsx reads this) or none. Android has no sheets.
     const asSheet = Platform.OS === 'ios' && drawnAsSheet(navigation.getState(), route.key);
     return (
         <AppLockSurface>
@@ -206,6 +209,7 @@ function patternScreenLayout({ options, children, route, navigation }: {
                     <PatternBackground />
                     {children}
                 </View>
+                {asSheet && <SheetBar />}
             </DrawnAsSheetContext.Provider>
         </AppLockSurface>
     );

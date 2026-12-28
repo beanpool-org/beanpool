@@ -1,5 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { createContext, useEffect, useState } from 'react';
 import { Modal, StatusBar, type ModalProps } from 'react-native';
+
+/** True round a pop-up whose opener has set its bar: components/PopUpBar.tsx then leaves an iPhone's bar to it. */
+export const PopUpSetsOwnBar = createContext(false);
 
 /**
  * A React Native Modal whose content is dark in every theme (a camera scanner, a full-size photo on near-black): it shows
@@ -16,7 +19,8 @@ import { Modal, StatusBar, type ModalProps } from 'react-native';
  * a microtask in bridgeless React Native), and the Modal itself is asked to show on a microtask queued after that flush: the
  * flush sends the light style to the phone before React even draws the Modal (React's render is a later task), so the dialog
  * copies light icons. Closing (or unmounting) takes the entry off, so the screen under it reads its own bar again.
- * status-bar-every-screen.test.ts holds every dark Modal in the app to this.
+ * status-bar-every-screen.test.ts holds every dark Modal in the app to this. On an iPhone, a full-screen Modal otherwise takes the
+ * drawn theme's bar (components/PopUpBar.tsx), so this one says it has set its own.
  *
  * Android's Back reaches a Modal only through onRequestClose (it is its own window), so the type asks for it: without one, Back
  * did nothing while the Modal showed (sweep 23 Dec, A3; utils/__tests__/android-back-table.test.ts holds every Modal to it).
@@ -36,5 +40,5 @@ export function LightBarModal({ visible = true, ...props }: ModalProps & Require
             StatusBar.popStackEntry(entry);
         };
     }, [visible]);
-    return <Modal {...props} visible={visible && shown} />;
+    return <PopUpSetsOwnBar.Provider value={true}><Modal {...props} visible={visible && shown} /></PopUpSetsOwnBar.Provider>;
 }

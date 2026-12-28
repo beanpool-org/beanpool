@@ -25,7 +25,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, createElement as h, type ReactElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { StackActions, StackRouter } from '@react-navigation/routers';
@@ -86,13 +86,16 @@ vi.mock('@react-navigation/native', async () => {
  * with edge-to-edge: a dialog window of its own, drawn under the status bar, that copies the phone's light/dark bar once,
  * as it opens (ReactModalHostView.showOrUpdate -> updateSystemAppearance, React Native 0.83), and never reads it again.
  */
+/** The phone, and the Modal react-native exports: its own (`native`), or that wrapped as app/_layout.tsx does (`drawn`). */
+const phone = vi.hoisted(() => ({ Platform: { OS: 'ios' }, theme: 'light', native: null as any, drawn: null as any }));
+vi.mock('../../app/ThemeContext', () => ({ useTheme: () => ({ theme: phone.theme }) }));
 vi.mock('react-native', async () => {
     const React = await import('react');
     const StatusBar = {
         pushStackEntry(props: { barStyle: string }) { const entry = { barStyle: props.barStyle }; bars.stack.push(entry); bars.changed(); return entry; },
         popStackEntry(entry: { barStyle: string }) { const at = bars.stack.indexOf(entry); if (at >= 0) bars.stack.splice(at, 1); bars.changed(); },
     };
-    function Modal({ visible = true, children }: { visible?: boolean; children?: React.ReactNode }) {
+    function OwnModal({ visible = true, children }: { visible?: boolean; children?: React.ReactNode }) {
         const open = React.useRef(false);
         // The dialog is shown as the commit that makes it visible is mounted; its window copies the bar the phone has then.
         React.useLayoutEffect(() => {
@@ -101,13 +104,17 @@ vi.mock('react-native', async () => {
         });
         return visible ? React.createElement('section', null, children) : null;
     }
-    return { Modal, StatusBar };
+    phone.native = OwnModal;
+    const Modal = (props: Record<string, unknown>) => React.createElement(phone.drawn ?? OwnModal, props);
+    return { Modal, Platform: phone.Platform, StatusBar };
 });
 
 import { StatusBar } from 'expo-status-bar';
 import { Modal as NativeModal } from 'react-native';
 import { ScreenStatusBar } from '../../components/ScreenStatusBar';
 import { LightBarModal } from '../../components/LightBarModal';
+import { fillsTheScreen, installPopUpBars } from '../../components/PopUpBar';
+import { useFullPageBar } from '../use-map-status-bar';
 import { ChatStatusBar, DrawnAsSheetContext, SheetBar } from '../../components/ChatStatusBar';
 
 const NATIVE = path.resolve(__dirname, '../..');
@@ -159,7 +166,10 @@ function barsNamedIn(file: string): Bar[] {
     return [...src.matchAll(/<(ScreenStatusBar|StatusBar|ChatStatusBar)\b([^>]*?)\/>/g)].map((m) => ({
         // A chat's bar takes the drawn theme (opened from the tabs, as here, never over a sheet: see the sheet rows below).
         component: m[1] as Bar['component'],
-        kind: m[1] === 'ChatStatusBar' ? (/^\s*dark=\{theme === 'dark'\}\s*$/.test(m[2]) ? 'themed' : `unread: ${m[2]}`) : styleKind(m[2], src),
+        // The onboarding screens' `dark` is read as styleKind reads it.
+        kind: m[1] === 'ChatStatusBar'
+            ? (/^\s*dark=\{theme === 'dark'\}\s*$/.test(m[2]) || (/^\s*dark=\{dark\}\s*$/.test(m[2]) && /\{[^}]*\bdark\b[^}]*\} = useOnboardingColors\(\)/.test(src)) ? 'themed' : `unread: ${m[2]}`)
+            : styleKind(m[2], src),
         file: path.relative(NATIVE, file),
     }));
 }
@@ -257,6 +267,8 @@ afterEach(() => {
     bars.stack = [];
     bars.native = 'none';
     bars.copied = [];
+    phone.drawn = null;
+    phone.Platform.OS = 'ios';
 });
 const top = () => bars.stack.at(-1)?.barStyle ?? 'none';
 
@@ -542,5 +554,178 @@ describe('a sheet on an iPhone shows light icons in every theme', () => {
         const layout = read(path.join(APP, '_layout.tsx'));
         expect(layout).toContain("Platform.OS === 'ios' && sheetItself(navigation.getState(), route.key)");
         expect(layout).toContain('{ownSheet && <SheetBar />}');
+        // A plain page pushed over one: the same, whether it sets a bar or none.
+        expect(layout).toContain('{asSheet && <SheetBar />}');
+    });
+});
+
+// ---------------------------------------------------------------------------------------------------------------------------
+// An iPhone's clock follows what is really behind it (review of #3573): light while a sheet lies over the green header, a page
+// pushed over the sheet included; by the theme on a pop-up that fills the screen, wherever it was opened from. One table:
+// every sheet x (nothing over it, each full-screen pop-up it draws, each page over it, each full-screen pop-up of that page).
+// ---------------------------------------------------------------------------------------------------------------------------
+describe('an iPhone\'s clock over a sheet, over what is opened from it, and over a full-screen pop-up from anywhere', () => {
+    /** The app's files a screen is drawn from: its own, and what it imports from app/ and components/, followed through. */
+    const drawnFrom = (file: string, seen = new Set<string>()): Set<string> => {
+        if (seen.has(file)) return seen;
+        seen.add(file);
+        for (const m of read(file).matchAll(/(?:from\s+|import\(\s*)'(\.{1,2}\/[^']+)'/g)) {
+            const next = resolveImport(file, m[1]);
+            if (next && !/\/_layout\.tsx$/.test(next) && [APP, path.join(NATIVE, 'components')].some((d) => next.startsWith(d + path.sep))) drawnFrom(next, seen);
+        }
+        return seen;
+    };
+    /** A pop-up over the whole screen: `dark` where its content is dark in every theme, `crop` for the crop page in a see-through sheet. */
+    type PopUp = { name: string; kind: 'themed' | 'dark' | 'crop'; props: { transparent?: boolean; presentationStyle?: string } };
+    const propsIn = (opening: string) => ({
+        transparent: /\stransparent(?!=\{false\})/.test(opening) || undefined,
+        presentationStyle: /\spresentationStyle="(\w+)"/.exec(opening)?.[1],
+    });
+    const CROP_IN_SHEET = 'components/AvatarPickerSheet.tsx';
+    const FULL_SCREEN: Array<PopUp & { file: string }> = [
+        ...BLOCKS.map((b) => ({ file: b.file, name: `${b.file}:${b.line}`, kind: b.tag === 'LightBarModal' ? 'dark' as const : 'themed' as const, props: propsIn(b.opening) }))
+            .filter((p) => fillsTheScreen(p.props)),
+        { file: CROP_IN_SHEET, name: `${CROP_IN_SHEET} (the crop page)`, kind: 'crop', props: { transparent: true } },
+    ];
+    const popUpsOf = (file: string): PopUp[] => {
+        const files = new Set([...drawnFrom(file)].map((f) => path.relative(NATIVE, f).split(path.sep).join('/')));
+        return FULL_SCREEN.filter((p) => files.has(p.file));
+    };
+    const ROOT_ROUTES = ROUTES.filter((r) => !r.group);
+    const routeOf = (id: string) => ROUTES.find((r) => r.id === id)!;
+    const POP_UPS = new Map(ROUTES.map((r) => [r.id, popUpsOf(r.file)]));
+
+    /** As components/PictureCrop.tsx sets it (picture-crop-render.test.ts holds the real crop page to it). */
+    const CropPage = () => { useFullPageBar(true, phone.theme === 'dark'); return null; };
+    const drawPopUp = (p: PopUp, open: boolean) => (p.kind === 'dark'
+        ? h(LightBarModal, { key: 'pop-up', ...p.props, visible: open, onRequestClose: () => {} } as any)
+        : h(NativeModal, { key: 'pop-up', ...p.props, visible: open } as any, p.kind === 'crop' ? h(CropPage) : null));
+
+    /**
+     * One screen of the root stack, as app/_layout.tsx patternScreenLayout draws it on this phone. Its own bars come once it has
+     * `loaded`, after the sheet's: a page that draws its bar only then (a chat, Welcome's steps) puts it on top.
+     */
+    const drawScreen = (state: any, at: number, theme: Theme, popUp: ReactElement | null, loaded: boolean) => {
+        const screen = state.routes[at];
+        const sheet = phone.Platform.OS === 'ios' && (SHEET_SCREENS.includes(screen.name) ? sheetItself(state, screen.key) : drawnAsSheet(state, screen.key));
+        return h(DrawnAsSheetContext.Provider, { key: screen.key, value: sheet },
+            loaded ? drawBars(routeOf(screen.name).own, theme, screen, 'own') : null, popUp, sheet ? h(SheetBar, { key: 'sheet' }) : null);
+    };
+    /** The bar with `screens` opened one over another from the tabs, then with `popUp` open on the last, then with it closed again. */
+    async function clock(screens: string[], theme: Theme, popUp?: PopUp, tab?: string): Promise<{ before: string; open: string; after: string }> {
+        phone.theme = theme;
+        host = document.createElement('div');
+        root = createRoot(host);
+        const states = [opened()];
+        for (const name of screens) states.push(push(states.at(-1), name));
+        const draw = (state: any, open: boolean, loaded = true) => act(async () => {
+            nav.state = state;
+            const last = state.routes.length - 1;
+            const over = popUp && screens.length === last ? drawPopUp(popUp, open) : null;
+            root!.render(h('div', {},
+                drawBars(ROOT_BARS, theme, { key: 'root', name: 'root' }, 'root'),
+                drawBars(layoutBars(TABS_LAYOUT), theme, state.routes[0], 'tabs'),
+                tab ? h('div', { key: 'tab' }, over) : null,
+                ...state.routes.slice(1).map((_r: unknown, i: number) => drawScreen(state, i + 1, theme, i + 1 === last ? over : null, loaded || i + 1 < last))));
+        });
+        for (const state of states) { await draw(state, false, false); await draw(state, false); }
+        const before = top();
+        if (popUp) await draw(states.at(-1), true);
+        const open = top();
+        if (popUp) await draw(states.at(-1), false);
+        const after = top();
+        act(() => root!.unmount());
+        root = null;
+        return { before, open, after };
+    }
+    const byTheme = (theme: Theme) => (theme === 'dark' ? 'light-content' : 'dark-content');
+    /** What is wrong with a row, if anything: `under` is the bar wanted with nothing open over it. */
+    async function wrong(screens: string[], theme: Theme, under: string, popUp?: PopUp, tab?: string): Promise<string[]> {
+        const want = { before: under, open: !popUp ? under : popUp.kind === 'dark' ? 'light-content' : byTheme(theme), after: under };
+        const got = await clock(screens, theme, popUp, tab);
+        return JSON.stringify(got) === JSON.stringify(want) ? [] : [`${[tab ?? '(tabs)', ...screens].join(' > ')}${popUp ? ` + ${popUp.name}` : ''}: ${JSON.stringify(got)}, not ${JSON.stringify(want)}`];
+    }
+    beforeEach(() => {
+        const rn = { Modal: phone.native };
+        installPopUpBars(rn);
+        phone.drawn = rn.Modal;
+    });
+
+    it('finds the pop-ups from the files (a guard on the search): the ones the review named among them', () => {
+        const names = (id: string) => (POP_UPS.get(id) ?? []).map((p) => `${p.name.replace(/:\d+$/, '')} ${p.kind}`);
+        expect(names('post/[id]')).toContain('components/ListingFormFields.tsx themed');
+        expect(names('public-profile')).toContain('components/ProfileVoucherButton.tsx themed');
+        expect(names('propose-project')).toContain('components/AvatarPickerSheet.tsx (the crop page) crop');
+        expect(names('names-list').sort()).toEqual(['app/names-list.tsx dark', 'app/names-list.tsx themed', 'app/names-list.tsx themed']);
+        expect(names('(tabs)/people')).toContain('app/(tabs)/people.tsx themed');
+        // The crop page is the one page that fills the screen from inside a see-through pop-up.
+        const crops = BLOCKS.filter((b) => /<PictureCropView\b/.test(b.body)).map((b) => `${b.file} ${fillsTheScreen(propsIn(b.opening)) ? 'full' : 'see-through'}`);
+        expect(crops.sort()).toEqual(['components/AvatarPickerSheet.tsx see-through', 'components/PictureCrop.tsx full']);
+    });
+
+    it('the model can fail: with react-native\'s own Modal, the clock over a sheet\'s full-screen pop-up stays light in Light', async () => {
+        phone.drawn = null;
+        const pin = POP_UPS.get('post/[id]')!.find((p) => p.name.startsWith('components/ListingFormFields.tsx'))!;
+        expect(await clock(['post/[id]'], 'light', pin)).toEqual({ before: 'light-content', open: 'light-content', after: 'light-content' });
+    });
+
+    describe.each(['light', 'dark'] as const)('in %s', (theme) => {
+        it.each(SHEET_SCREENS.map((s) => [s] as const))('%s: nothing over it, each full-screen pop-up, each page over it and that page\'s pop-ups', async (sheet) => {
+            const bad = await wrong([sheet], theme, 'light-content');
+            for (const p of POP_UPS.get(sheet)!) bad.push(...await wrong([sheet], theme, 'light-content', p));
+            for (const page of ROOT_ROUTES) {
+                bad.push(...await wrong([sheet, page.id], theme, 'light-content'));
+                for (const p of POP_UPS.get(page.id)!) bad.push(...await wrong([sheet, page.id], theme, 'light-content', p));
+            }
+            expect(bad).toEqual([]);
+        });
+
+        it('a full-screen pop-up opened from a tab, or from a page of its own, goes by the theme too, and gives the bar back', async () => {
+            const bad: string[] = [];
+            for (const r of ROUTES) {
+                for (const p of POP_UPS.get(r.id)!) {
+                    if (r.group) bad.push(...await wrong([], theme, 'light-content', p, r.id));
+                    else if (!SHEET_SCREENS.includes(r.id)) bad.push(...await wrong([r.id], theme, wanted(r.id, theme), p));
+                }
+            }
+            expect(bad).toEqual([]);
+        });
+    });
+
+    it('Android: a pop-up leaves the bar as it was (its window copies the bar as it opens)', async () => {
+        phone.Platform.OS = 'android';
+        const was = 'light-content';
+        for (const p of FULL_SCREEN.filter((x) => x.kind !== 'dark')) {
+            // From the tabs, whose bar is light: an iPhone's goes dark here in Light.
+            expect({ popUp: p.name, ...await clock([], 'light', p, '(tabs)/people') }).toEqual({ popUp: p.name, before: was, open: was, after: was });
+        }
+    });
+
+    it('a see-through pop-up, or a page sheet, leaves the clock over what is behind it', () => {
+        expect(fillsTheScreen({})).toBe(true);
+        expect(fillsTheScreen({ presentationStyle: 'fullScreen' })).toBe(true);
+        expect(fillsTheScreen({ transparent: true })).toBe(false);
+        for (const presentationStyle of ['pageSheet', 'formSheet', 'overFullScreen']) expect(fillsTheScreen({ presentationStyle })).toBe(false);
+    });
+
+    it('no page has a plain bar by the theme: only the root layout; every page uses the one that knows it is over a sheet', () => {
+        const plain = [...walk(APP), ...walk(path.join(NATIVE, 'components'))].filter((f) => f.endsWith('.tsx'))
+            .flatMap((f) => barsNamedIn(f).filter((b) => b.component === 'StatusBar' && b.kind !== 'light').map((b) => b.file))
+            // The two bar components themselves, whose style is their own to work out.
+            .filter((f) => !['components/ChatStatusBar.tsx', 'components/ScreenStatusBar.tsx'].includes(f));
+        expect(plain).toEqual(['app/_layout.tsx']);
+    });
+
+    it('app/_layout.tsx gives every pop-up this as it loads, once, after the lock covers', () => {
+        const layout = read(path.join(APP, '_layout.tsx'));
+        const at = layout.indexOf('\ninstallPopUpBars(RN);');
+        expect(at).toBeGreaterThan(layout.indexOf('\ninstallLockCovers(RN);'));
+        expect(at).toBeLessThan(layout.indexOf('function RootLayoutNav('));
+        const rn = { Modal: phone.native };
+        installPopUpBars(rn);
+        const once = rn.Modal;
+        installPopUpBars(rn);
+        expect(once).not.toBe(phone.native);
+        expect(rn.Modal).toBe(once);
     });
 });

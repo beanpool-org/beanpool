@@ -6,7 +6,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { router, ErrorBoundary } from 'expo-router';
 import { leaveScreen } from '../utils/leave-screen';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { StatusBar } from 'expo-status-bar';
+import { ChatStatusBar } from '../components/ChatStatusBar';
 import { useTheme, useStyles } from './ThemeContext';
 import { useGuide } from '../utils/use-guide';
 import { useWords } from '../components/LanguageProvider';
@@ -361,7 +361,7 @@ export default function BeanPoolSheet() {
 
     return (
         <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
-            <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
+            <ChatStatusBar dark={theme === 'dark'} />
             <View style={styles.header}>
                 {/* The global community's link opens this sheet for a member (utils/global-link.ts), on a cold start too. */}
                 <Pressable onPress={() => leaveScreen(router, 'beanpool')} style={styles.backButton} accessibilityRole="button" accessibilityLabel={t('Back')}>

@@ -64,10 +64,9 @@ vi.mock('react-native-maps', () => ({
     Marker: () => null, PROVIDER_DEFAULT: 'default',
 }));
 vi.mock('expo-location', () => ({ getForegroundPermissionsAsync: async () => ({ status: 'denied', canAskAgain: false }), getLastKnownPositionAsync: async () => null }));
-vi.mock('expo-image-picker', () => ({
-    requestMediaLibraryPermissionsAsync: async () => { seen.pickerOpens++; return { status: 'denied', granted: false }; },
-    launchImageLibraryAsync: async () => { seen.pickerOpens++; return { canceled: true }; },
-}));
+// The photo's own ask (camera or library), as utils/post-photo.ts makes it.
+vi.mock('../post-photo', () => ({ askForPostPhoto: () => { seen.pickerOpens++; } }));
+vi.mock('expo-image-picker', () => ({}));
 vi.mock('expo-image-manipulator', () => ({}));
 vi.mock('expo-haptics', () => ({ impactAsync: async () => {}, notificationAsync: async () => {}, selectionAsync: async () => {}, ImpactFeedbackStyle: {}, NotificationFeedbackType: {} }));
 vi.mock('expo-crypto', () => ({ randomUUID: () => 'uuid' }));
@@ -106,7 +105,7 @@ const press = () => act(async () => { submit().click(); await tick(); });
 const type = (label: string, v: string) => act(async () => { seen.type.get(label)!(v); });
 /** Where the block headed `heading` starts, as laid out. */
 const topOf = (heading: string) => {
-    const label = [...host.querySelectorAll('span')].find((s) => s.textContent === heading)!;
+    const label = Array.from(host.querySelectorAll('span')).find((s) => s.textContent === heading)!;
     return Number(label.closest('[data-y]')!.getAttribute('data-y'));
 };
 const wentTo = (heading: string) => expect(seen.scrolls.at(-1)).toBe(topOf(heading) - 8);
@@ -153,8 +152,8 @@ describe('New Event with something missing: the button is pressed, and goes to t
         const alerts = seen.alerts.length;
         await press();
         wentTo('PHOTO *');
-        expect(seen.pickerOpens).toBeGreaterThan(0);
-        expect(seen.alerts.slice(alerts).map((a) => a.words)).not.toContain('Give the event a title.');
+        expect(seen.pickerOpens).toBe(1);
+        expect(seen.alerts.length).toBe(alerts);
         expect(createPost).not.toHaveBeenCalled();
     });
 });

@@ -122,11 +122,6 @@ export interface EventPostDraft {
     targetGroupId?: string;
 }
 
-/**
- * Check the form the way the server will (posts.ts event branch) and build the create payload, so a member
- * hears about a past start or a missing pin before a round trip on a poor network. `end` blank → start + 2 h.
- * Reach is always local in v1 (§2.4): the linked-communities option is not offered.
- */
 /** The New Event form's fields that can be found wanting, in the order the form draws them (Repeats is checked last). */
 export type EventField = 'title' | 'start' | 'end' | 'repeat' | 'link' | 'placeName' | 'pin' | 'description' | 'photo' | 'note';
 const FIELD_OF = new WeakMap<object, EventField>();
@@ -137,6 +132,11 @@ function wanting<T extends { ok: false; error: string }>(field: EventField, refu
 }
 export const eventErrorField = (result: object): EventField | null => FIELD_OF.get(result) ?? null;
 
+/**
+ * Check the form the way the server will (posts.ts event branch) and build the create payload, so a member
+ * hears about a past start or a missing pin before a round trip on a poor network. `end` blank → start + 2 h.
+ * Reach is always local in v1 (§2.4): the linked-communities option is not offered.
+ */
 export function buildEventDraft(input: EventFormInput, now: Date = new Date()):
     { ok: true; draft: EventPostDraft } | { ok: false; error: string } {
     const title = input.title.trim();

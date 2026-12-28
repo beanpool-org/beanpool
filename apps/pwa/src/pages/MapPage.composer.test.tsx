@@ -684,6 +684,36 @@ describe('PINS: one way into the pin step, and what each way out leaves', () => 
         expect([create.mock.calls[0]?.[0].lat, create.mock.calls[0]?.[0].lng]).toEqual(B);
     });
 
+    // Review of #3571: an event is not a kept post, so only its title counted as written, and its pin went with the ✕.
+    it.each(['a start time', 'a place name'] as const)('an event with %s and a pin but no title, put away with ✕: its pin is still there', async (what) => {
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        await pick('event');
+        if (what === 'a start time') type(form().querySelector<HTMLElement>('#event-start')!, '2090-01-01T10:00');
+        else type(box('The old bowls club')!, 'The hall');
+        await dropPin(B[0], B[1]);
+        await press(btn('Close new post'));
+        await plus();
+        await pick('event');
+        expect(within(form()).getByText('✓ Location set')).toBeInTheDocument();
+    });
+
+    it("a group's event with a start time and a pin but no title, put away with ✕: it stays the group's, its pin with it", async () => {
+        vi.spyOn(api, 'getGroups').mockResolvedValue([CREW, CHOIR] as any);
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        await pick('event');
+        type(form().querySelector<HTMLElement>('#event-start')!, '2090-01-01T10:00');
+        await waitFor(() => expect(whoRow()).toBeTruthy());
+        await choose('Choir');
+        await dropPin(B[0], B[1]);
+        await press(btn('Close new post'));
+        await plus();
+        await pick('event');
+        expect([whoSees(), (form().querySelector('#event-start') as HTMLInputElement).value]).toEqual(['Choir', '2090-01-01T10:00']);
+        expect(within(form()).getByText('✓ Location set')).toBeInTheDocument();
+    });
+
     it('a pin alone, nothing written, goes with the ✕', async () => {
         await pinned([B]);
         await press(btn('Close new post'));

@@ -2962,13 +2962,15 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                         </div>
                     ))}
                     {newPostPhotos.length < 5 && (
-                        <label className="w-16 h-16 rounded-xl border-2 border-dashed border-nature-300 dark:border-nature-600 flex items-center justify-center cursor-pointer bg-nature-50 dark:bg-nature-900 text-2xl text-text-muted dark:text-nature-300 hover:text-nature-900 dark:hover:text-nature-300 hover:border-nature-400 hover:bg-oat-50 dark:hover:bg-nature-800 transition-all shadow-sm">
+                        <label className="w-16 h-16 rounded-xl border-2 border-dashed border-nature-300 dark:border-nature-600 relative focus-within:ring-2 focus-within:ring-nature-500 flex items-center justify-center cursor-pointer bg-nature-50 dark:bg-nature-900 text-2xl text-text-muted dark:text-nature-300 hover:text-nature-900 dark:hover:text-nature-300 hover:border-nature-400 hover:bg-oat-50 dark:hover:bg-nature-800 transition-all shadow-sm">
                             📷
                             <input
                                 type="file"
                                 accept="image/*"
                                 multiple
-                                className="hidden"
+                                // Off the screen, not 'hidden': display:none takes it out of the Tab order.
+                                aria-label={t('Add photo')}
+                                className="sr-only"
                                 onChange={(e) => {
                                     // Several in one go, up to the room left, each through the same 800 px redraw, in the order picked.
                                     const files = Array.from(e.target.files ?? []);
@@ -3171,11 +3173,14 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 setShowNewPost(false);
                 setShowPricingGuide(false);
                 // What is written keeps who it is for, put away as open; an edit's or a copy's words are the event's, and go.
-                if (audienceScope === 'group' && (eventEdit || eventIsCopy || !written())) audienceBecomes(EVERYONE);
+                // An event waits with any field of its own filled in, a start time with no title yet among them.
+                const eventWaits = newPostType === 'event' && (written() || !!eventStart);
+                if (audienceScope === 'group' && (eventEdit || eventIsCopy || !(written() || eventWaits))) audienceBecomes(EVERYONE);
                 else setAudience({ ...audience, kept: true });
                 // The pin goes off the map. Words that wait keep it, at the precision the member chose, never the exact spot behind an
                 // Approximate one: it is drawn again as the form opens (keptPinToDraw). With no words nothing waits, nor does it.
-                const waits = !eventEdit && !eventIsCopy && keptPostHasWords({ title: newPostTitle, description: newPostDescription, photos: newPostPhotos });
+                const waits = !eventEdit && !eventIsCopy
+                    && (eventWaits || keptPostHasWords({ title: newPostTitle, description: newPostDescription, photos: newPostPhotos }));
                 const pin = waits && postLat != null && postLng != null ? { lat: postLat, lng: postLng, approximate: postApproximate } : null;
                 takeKeptPinOff();
                 if (pin) {

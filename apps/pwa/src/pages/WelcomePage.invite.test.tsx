@@ -7,8 +7,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { WelcomePage } from './WelcomePage';
 import {
-    generateIdentity, importIdentity, loadIdentity, markInviteSent, savePendingJoin, PENDING_JOIN_TTL_MS, type BeanPoolIdentity, type PendingJoin,
+    generateIdentity, importIdentity, markInviteSent, savePendingJoin, PENDING_JOIN_TTL_MS, type BeanPoolIdentity, type PendingJoin,
 } from '../lib/identity';
+import { storedAccount } from '../lib/stored-account.test-support';
 import { resetCapturedAuthReturn } from '../lib/web-join';
 import { registerMember } from '../lib/api';
 import { openWithNodeName } from '../lib/member-name';
@@ -81,7 +82,7 @@ describe('an invite join saves its key only once the node has taken the invite (
 
         expect(await screen.findByText('Invalid invite code')).toBeInTheDocument();
         await waitFor(() => expect(screen.getByTestId('name-step-join')).not.toBeDisabled());
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(peekPending()).toBeUndefined();
         expect(peekInviteSent()).toBeUndefined();
         expect(screen.queryByText(/Choose your look/)).toBeNull();
@@ -91,8 +92,8 @@ describe('an invite join saves its key only once the node has taken the invite (
         const [first, second] = node.redeems();
         expect(node.redeems()).toHaveLength(2);
         expect(second.body.publicKey).toBe(first.body.publicKey);
-        expect(await loadIdentity()).toMatchObject({ publicKey: first.body.publicKey, callsign: 'Rowan', mnemonic: expect.any(Array) });
-        expect((await loadIdentity())!.mnemonic).toHaveLength(12);
+        expect(await storedAccount()).toMatchObject({ publicKey: first.body.publicKey, callsign: 'Rowan', mnemonic: expect.any(Array) });
+        expect((await storedAccount())!.mnemonic).toHaveLength(12);
         expect(peekPending()).toBeUndefined();
         expect(peekInviteSent()).toBeUndefined();
     });
@@ -110,13 +111,13 @@ describe('an invite join saves its key only once the node has taken the invite (
 
         expect(await screen.findByText(JOIN_LOST)).toBeInTheDocument();
         await waitFor(() => expect(screen.getByTestId('name-step-join')).not.toBeDisabled());
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
 
         tryAgain();
         await screen.findByText(/Choose your look/);
         const [first, second] = node.redeems();
         expect(second.body.publicKey).toBe(first.body.publicKey);
-        expect((await loadIdentity())?.publicKey).toBe(first.body.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(first.body.publicKey);
     });
 
     // The node as it is (engine/members.ts checkInvite, engine/invites.ts redeemInvite): once a key has used the code,
@@ -144,7 +145,7 @@ describe('an invite join saves its key only once the node has taken the invite (
 
         expect(await screen.findByText(JOIN_LOST)).toBeInTheDocument();
         await waitFor(() => expect(screen.getByTestId('name-step-join')).not.toBeDisabled());
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
 
         tryAgain();
         await screen.findByText(/Choose your look/);
@@ -154,7 +155,7 @@ describe('an invite join saves its key only once the node has taken the invite (
         const [first, second] = node.redeems();
         expect(node.redeems()).toHaveLength(2);
         expect(second.body.publicKey).toBe(first.body.publicKey);
-        expect((await loadIdentity())?.publicKey).toBe(first.body.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(first.body.publicKey);
         expect(peekPending()).toBeUndefined();
     });
 
@@ -176,7 +177,7 @@ describe('an invite join saves its key only once the node has taken the invite (
         tryAgain();
         expect(await screen.findByText('This invite has already been used')).toBeInTheDocument();
         expect(node.redeems()).toHaveLength(2);
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(peekPending()).toBeUndefined();
         expect(screen.queryByText(/Choose your look/)).toBeNull();
         // The first send's answer never came, so the refusal of the second doesn't settle it: the key stays on disk.
@@ -190,7 +191,7 @@ describe('an invite join saves its key only once the node has taken the invite (
 
         expect(await screen.findByText(/This invite has already been used — each one works exactly once/)).toBeInTheDocument();
         expect(node.redeems()).toHaveLength(0);
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(peekPending()).toBeUndefined();
     });
 
@@ -202,7 +203,7 @@ describe('an invite join saves its key only once the node has taken the invite (
         expect(await screen.findByText(MEMBER_TICKET_REFUSED_TEXT)).toBeInTheDocument();
         expect(MEMBER_TICKET_REFUSED_TEXT).toMatch(/only its admins bring people in/);
         expect(node.redeems()).toHaveLength(0);
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(peekPending()).toBeUndefined();
     });
 
@@ -212,7 +213,7 @@ describe('an invite join saves its key only once the node has taken the invite (
         await submitInvite();
 
         expect(await screen.findByText('This invite has already been used')).toBeInTheDocument();
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(screen.queryByText(/Choose your look/)).toBeNull();
     });
 
@@ -227,7 +228,7 @@ describe('an invite join saves its key only once the node has taken the invite (
         // Signed with the key it names, though that key was not saved here yet.
         expect(redeem.headers['X-Public-Key']).toBe(redeem.body.publicKey);
         expect(redeem.headers['X-Signature']).toEqual(expect.any(String));
-        expect(await loadIdentity()).toMatchObject({ publicKey: redeem.body.publicKey, callsign: 'Rowan' });
+        expect(await storedAccount()).toMatchObject({ publicKey: redeem.body.publicKey, callsign: 'Rowan' });
         expect(peekPending()).toBeUndefined();
         expect(peekInviteSent()).toBeUndefined();
     });
@@ -336,7 +337,7 @@ describe('← Back on the photo step changes the name on the same account (card 
         render(<WelcomePage onComplete={onComplete} onBack={vi.fn()} />);
         await submitInvite();
         await screen.findByText(/Choose your look/);
-        const saved = (await loadIdentity())!;
+        const saved = (await storedAccount())!;
         expect(saved).toMatchObject({ publicKey: node.redeems()[0].body.publicKey, callsign: 'Rowan' });
 
         fireEvent.click(screen.getByTestId('step-dots-back'));
@@ -362,7 +363,7 @@ describe('← Back on the photo step changes the name on the same account (card 
         expect(update.headers['X-Public-Key']).toBe(saved.publicKey);
         expect(update.body).toEqual({ publicKey: saved.publicKey, callsign: 'Robin' });
         expect(node.state.members.get(saved.publicKey)).toBe('Robin');
-        expect(await loadIdentity()).toEqual({ ...saved, callsign: 'Robin' });
+        expect(await storedAccount()).toEqual({ ...saved, callsign: 'Robin' });
         expect(peekInviteSent()).toBeUndefined();
         expect(peekPending()).toBeUndefined();
 
@@ -380,7 +381,7 @@ describe('← Back on the photo step changes the name on the same account (card 
         render(<WelcomePage onComplete={vi.fn()} />);
         await submitInvite();
         await screen.findByText(/Choose your look/);
-        const saved = (await loadIdentity())!;
+        const saved = (await storedAccount())!;
 
         await backAndRename('Rowan');
         await screen.findByText(/Choose your look/);
@@ -388,7 +389,7 @@ describe('← Back on the photo step changes the name on the same account (card 
         expect(screen.queryByTestId('welcome-held')).toBeNull();
         expect(node.redeems()).toHaveLength(1);
         expect(node.updates()).toHaveLength(0);
-        expect(await loadIdentity()).toEqual(saved);
+        expect(await storedAccount()).toEqual(saved);
         await expectWordsOf(saved);
     });
 
@@ -397,13 +398,13 @@ describe('← Back on the photo step changes the name on the same account (card 
         render(<WelcomePage onComplete={vi.fn()} />);
         await submitInvite();
         await screen.findByText(/Choose your look/);
-        const saved = (await loadIdentity())!;
+        const saved = (await storedAccount())!;
 
         await backAndRename('Sam');
         expect(await screen.findByRole('alert')).toHaveTextContent('"Sam" is already taken in this community. Pick one of the suggestions below, or choose another name.');
         expect(screen.queryByText(/Choose your look/)).toBeNull();
         expect(node.state.members.get(saved.publicKey)).toBe('Rowan');
-        expect(await loadIdentity()).toEqual(saved);
+        expect(await storedAccount()).toEqual(saved);
         const offered = await screen.findAllByRole('button', { name: /^Use the name Sam / });
         expect(offered).toHaveLength(3);
         // Each suggestion was checked free on the node, signed by this member's key, whose own name is left out, as a rename is.
@@ -420,7 +421,7 @@ describe('← Back on the photo step changes the name on the same account (card 
         fireEvent.click(screen.getByRole('button', { name: 'Next →' }));
         await screen.findByText(/Choose your look/);
         expect(node.state.members.get(saved.publicKey)).toBe(picked);
-        expect(await loadIdentity()).toEqual({ ...saved, callsign: picked });
+        expect(await storedAccount()).toEqual({ ...saved, callsign: picked });
         expect(node.redeems()).toHaveLength(1);
         expect(node.updates().map((u) => u.headers['X-Public-Key'])).toEqual([saved.publicKey, saved.publicKey]);
     });
@@ -430,13 +431,13 @@ describe('← Back on the photo step changes the name on the same account (card 
         render(<WelcomePage onComplete={vi.fn()} />);
         await submitInvite();
         await screen.findByText(/Choose your look/);
-        const saved = (await loadIdentity())!;
+        const saved = (await storedAccount())!;
 
         await backAndRename('ROWAN');
         await screen.findByText(/Choose your look/);
         expect(screen.queryByRole('alert')).toBeNull();
         expect(node.state.members.get(saved.publicKey)).toBe('ROWAN');
-        expect(await loadIdentity()).toEqual({ ...saved, callsign: 'ROWAN' });
+        expect(await storedAccount()).toEqual({ ...saved, callsign: 'ROWAN' });
     });
 
     /*
@@ -449,7 +450,7 @@ describe('← Back on the photo step changes the name on the same account (card 
         render(<WelcomePage onComplete={vi.fn()} />);
         await submitInvite();
         await screen.findByText(/Choose your look/);
-        const saved = (await loadIdentity())!;
+        const saved = (await storedAccount())!;
 
         await backAndRename('Rowan of the Valley Farm Wren');
         expect(await screen.findByRole('alert')).toHaveTextContent('Callsign must be at most 20 characters.');
@@ -458,13 +459,13 @@ describe('← Back on the photo step changes the name on the same account (card 
         expect(node.updates()).toHaveLength(0);
         expect(node.nameChecks()).toHaveLength(0);
         expect(node.state.members.get(saved.publicKey)).toBe('Rowan');
-        expect(await loadIdentity()).toEqual(saved);
+        expect(await storedAccount()).toEqual(saved);
 
         fireEvent.change(nameField(), { target: { value: 'Rowan of the Valleys' } });
         fireEvent.click(screen.getByRole('button', { name: 'Next →' }));
         await screen.findByText(/Choose your look/);
         expect(node.state.members.get(saved.publicKey)).toBe('Rowan of the Valleys');
-        expect(await loadIdentity()).toEqual({ ...saved, callsign: 'Rowan of the Valleys' });
+        expect(await storedAccount()).toEqual({ ...saved, callsign: 'Rowan of the Valleys' });
     });
 
     it('a taken name whose suggestions would run past 20 characters: only names of 20 or fewer are checked and offered', async () => {
@@ -490,7 +491,7 @@ describe('← Back on the photo step changes the name on the same account (card 
         render(<WelcomePage onComplete={onComplete} />);
         await submitInvite();
         await screen.findByText(/Choose your look/);
-        const saved = (await loadIdentity())!;
+        const saved = (await storedAccount())!;
 
         await backAndRename('Samantha Greenwood');
         const [first] = await screen.findAllByRole('button', { name: /^Use the name / });
@@ -508,7 +509,7 @@ describe('← Back on the photo step changes the name on the same account (card 
         // What App.tsx does with the account it is handed, as soon as it opens.
         await registerMember(opened.publicKey, opened.callsign);
         expect(node.state.members.get(saved.publicKey)).toBe(picked);
-        expect((await loadIdentity())!.callsign).toBe(picked);
+        expect((await storedAccount())!.callsign).toBe(picked);
     });
 
     it("the rename's answer lost: said so, the step stays on the same key, and Next again carries on", async () => {
@@ -516,19 +517,19 @@ describe('← Back on the photo step changes the name on the same account (card 
         render(<WelcomePage onComplete={vi.fn()} />);
         await submitInvite();
         await screen.findByText(/Choose your look/);
-        const saved = (await loadIdentity())!;
+        const saved = (await storedAccount())!;
 
         node.state.loseUpdate = true;
         await backAndRename('Robin');
         expect(await screen.findByRole('alert')).toHaveTextContent("Can't reach the community right now. Try again in a minute.");
         await waitFor(() => expect(screen.getByRole('button', { name: 'Next →' })).not.toBeDisabled());
         expect(screen.queryByText(/Choose your look/)).toBeNull();
-        expect((await loadIdentity())?.publicKey).toBe(saved.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(saved.publicKey);
 
         fireEvent.click(screen.getByRole('button', { name: 'Next →' }));
         await screen.findByText(/Choose your look/);
         expect(node.state.members.get(saved.publicKey)).toBe('Robin');
-        expect(await loadIdentity()).toEqual({ ...saved, callsign: 'Robin' });
+        expect(await storedAccount()).toEqual({ ...saved, callsign: 'Robin' });
         expect(node.redeems()).toHaveLength(1);
         await expectWordsOf(saved);
     });
@@ -545,7 +546,7 @@ describe('← Back on the photo step changes the name on the same account (card 
         render(<WelcomePage onComplete={onComplete} />);
         await submitInvite();
         await screen.findByText(/Choose your look/);
-        const saved = (await loadIdentity())!;
+        const saved = (await storedAccount())!;
 
         landsUnanswered(node);
         await backAndRename('Robin');
@@ -558,7 +559,7 @@ describe('← Back on the photo step changes the name on the same account (card 
         await screen.findByText(/Choose your look/);
         expect(node.updates().map((u) => u.body.callsign)).toEqual(['Robin', 'Rowan']);
         expect(node.state.members.get(saved.publicKey)).toBe('Rowan');
-        expect(await loadIdentity()).toEqual(saved);
+        expect(await storedAccount()).toEqual(saved);
 
         await expectWordsOf(saved);
         fireEvent.click(screen.getByRole('button', { name: 'Next →' }));
@@ -569,7 +570,7 @@ describe('← Back on the photo step changes the name on the same account (card 
         // What App.tsx does with the account it is handed, as soon as it opens: the node's name is this browser's already.
         expect(await openWithNodeName(opened)).toEqual({ isMember: true, identity: null });
         expect(node.state.members.get(saved.publicKey)).toBe('Rowan');
-        expect(await loadIdentity()).toEqual(saved);
+        expect(await storedAccount()).toEqual(saved);
     });
 
     it("a reload after the invite's answer was lost: the photo step comes from the kept key, and Back changes the name on that same key", async () => {
@@ -579,13 +580,13 @@ describe('← Back on the photo step changes the name on the same account (card 
         await submitInvite();
         expect(await screen.findByText(JOIN_LOST)).toBeInTheDocument();
         const key = node.redeems()[0].body.publicKey;
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
 
         // The tab is gone, and this browser opens the page again: the kept key is asked about, saved, and goes on.
         cleanup();
         render(<WelcomePage onComplete={vi.fn()} />);
         await screen.findByText(/Choose your look/);
-        const saved = (await loadIdentity())!;
+        const saved = (await storedAccount())!;
         expect(saved.publicKey).toBe(key);
 
         await backAndRename('Robin');
@@ -593,7 +594,7 @@ describe('← Back on the photo step changes the name on the same account (card 
         expect(node.redeems()).toHaveLength(1);
         expect(node.updates()[0].headers['X-Public-Key']).toBe(key);
         expect(node.state.members.get(key)).toBe('Robin');
-        expect(await loadIdentity()).toEqual({ ...saved, callsign: 'Robin' });
+        expect(await storedAccount()).toEqual({ ...saved, callsign: 'Robin' });
         expect(peekInviteSent()).toBeUndefined();
         await expectWordsOf(saved);
     });
@@ -603,7 +604,7 @@ describe('← Back on the photo step changes the name on the same account (card 
         render(<WelcomePage onComplete={vi.fn()} />);
         await submitInvite();
         await screen.findByText(/Choose your look/);
-        const saved = (await loadIdentity())!;
+        const saved = (await storedAccount())!;
         node.state.loseUpdate = true;
         await backAndRename('Robin');
         expect(await screen.findByRole('alert')).toHaveTextContent("Can't reach the community right now.");
@@ -611,7 +612,7 @@ describe('← Back on the photo step changes the name on the same account (card 
         // The app opens the saved account on the next load (App.tsx): the same key, and no second one anywhere. The node
         // has the new name; this browser's copy keeps the one it had until the app, opening, takes the node's (App.name.test).
         cleanup();
-        expect(await loadIdentity()).toEqual(saved);
+        expect(await storedAccount()).toEqual(saved);
         expect(peekInviteSent()).toBeUndefined();
         expect(peekPending()).toBeUndefined();
         expect(node.redeems()).toHaveLength(1);
@@ -644,7 +645,7 @@ describe('← Back on the photo step changes the name on the same account (card 
             const [redeem] = node.redeems();
             expect(redeem.body.callsign).toBe('Sam');
             expect(node.state.members.get(redeem.body.publicKey)).toBe('Sam2');
-            const saved = (await loadIdentity())!;
+            const saved = (await storedAccount())!;
             expect(saved).toMatchObject({ publicKey: redeem.body.publicKey, callsign: 'Sam2', mnemonic: expect.any(Array) });
             expect(screen.getByText('Sam2')).toBeInTheDocument();
             expect(screen.getByTestId('joined-as-note')).toHaveTextContent("You're Sam2 here: Sam was taken. Tap ‹ to change it.");
@@ -680,7 +681,7 @@ describe('← Back on the photo step changes the name on the same account (card 
             await screen.findByText(/Choose your look/);
             const key = node.redeems()[0].body.publicKey;
             expect(node.state.members.get(key)).toBe('Rowan of the Valley');
-            expect(await loadIdentity()).toMatchObject({ publicKey: key, callsign: 'Rowan of the Valley' });
+            expect(await storedAccount()).toMatchObject({ publicKey: key, callsign: 'Rowan of the Valley' });
             expect(screen.getByText('Rowan of the Valley')).toBeInTheDocument();
             expect(screen.getByTestId('joined-as-note')).toHaveTextContent("You're Rowan of the Valley here: a name here keeps 20 characters. Tap ‹ to change it.");
 
@@ -706,7 +707,7 @@ describe('← Back on the photo step changes the name on the same account (card 
             tryAgain();
             await screen.findByText(/Choose your look/);
             expect(node.redeems().map((r) => [r.body.publicKey, r.body.callsign])).toEqual([[key, 'Sam'], [key, 'Samuel']]);
-            expect(await loadIdentity()).toMatchObject({ publicKey: key, callsign: 'Sam2' });
+            expect(await storedAccount()).toMatchObject({ publicKey: key, callsign: 'Sam2' });
             expect(screen.getByText('Sam2')).toBeInTheDocument();
             expect(screen.getByTestId('joined-as-note')).toHaveTextContent('You joined as Sam2 on an earlier try. Tap ‹ to change it.');
         });
@@ -718,7 +719,7 @@ describe('← Back on the photo step changes the name on the same account (card 
             await submitInvite('Rowan');
             await screen.findByText(/Choose your look/);
             const key = node.redeems()[0].body.publicKey;
-            expect(await loadIdentity()).toMatchObject({ publicKey: key, callsign: 'Rowan' });
+            expect(await storedAccount()).toMatchObject({ publicKey: key, callsign: 'Rowan' });
             expect(screen.getByText('Rowan')).toBeInTheDocument();
             expect(screen.queryByText('Sam')).toBeNull();
             expect(screen.queryByTestId('joined-as-note')).toBeNull();
@@ -729,19 +730,19 @@ describe('← Back on the photo step changes the name on the same account (card 
             render(<WelcomePage onComplete={vi.fn()} />);
             await submitInvite();
             await screen.findByText(/Choose your look/);
-            const saved = (await loadIdentity())!;
+            const saved = (await storedAccount())!;
 
             failTheSaveAfterTheUpdate(node);
             await backAndRename('Robin');
             expect(await screen.findByRole('alert')).toHaveTextContent("Your new name is saved on the community, but this browser couldn't keep it. Try again.");
             expect(screen.queryByText(/Choose your look/)).toBeNull();
             expect(node.state.members.get(saved.publicKey)).toBe('Robin');
-            expect(await loadIdentity()).toEqual(saved);
+            expect(await storedAccount()).toEqual(saved);
 
             fireEvent.click(await screen.findByRole('button', { name: 'Try again' }));
             await screen.findByText(/Choose your look/);
             expect(screen.getByText('Robin')).toBeInTheDocument();
-            expect(await loadIdentity()).toEqual({ ...saved, callsign: 'Robin' });
+            expect(await storedAccount()).toEqual({ ...saved, callsign: 'Robin' });
             expect(node.updates()).toHaveLength(1);
             expect(node.redeems()).toHaveLength(1);
             await expectWordsOf(saved);
@@ -752,7 +753,7 @@ describe('← Back on the photo step changes the name on the same account (card 
             render(<WelcomePage onComplete={vi.fn()} />);
             await submitInvite();
             await screen.findByText(/Choose your look/);
-            const saved = (await loadIdentity())!;
+            const saved = (await storedAccount())!;
             failTheSaveAfterTheUpdate(node);
             await backAndRename('Robin');
             expect(await screen.findByRole('alert')).toHaveTextContent("couldn't keep it");
@@ -762,7 +763,7 @@ describe('← Back on the photo step changes the name on the same account (card 
             await screen.findByText(/Choose your look/);
             expect(node.updates().map((u) => u.body.callsign)).toEqual(['Robin', 'Rowan']);
             expect(node.state.members.get(saved.publicKey)).toBe('Rowan');
-            expect(await loadIdentity()).toEqual(saved);
+            expect(await storedAccount()).toEqual(saved);
         });
 
         it("the new name not kept here, then another sent whose answer is lost, then the first typed back: it goes to the node again, which may have the other (deciding pass 4114130860)", async () => {
@@ -770,7 +771,7 @@ describe('← Back on the photo step changes the name on the same account (card 
             render(<WelcomePage onComplete={vi.fn()} />);
             await submitInvite();
             await screen.findByText(/Choose your look/);
-            const saved = (await loadIdentity())!;
+            const saved = (await storedAccount())!;
             failTheSaveAfterTheUpdate(node);
             await backAndRename('Robin');
             expect(await screen.findByRole('alert')).toHaveTextContent("couldn't keep it");
@@ -787,7 +788,7 @@ describe('← Back on the photo step changes the name on the same account (card 
             await screen.findByText(/Choose your look/);
             expect(node.updates().map((u) => u.body.callsign)).toEqual(['Robin', 'Robyn', 'Robin']);
             expect(node.state.members.get(saved.publicKey)).toBe('Robin');
-            expect(await loadIdentity()).toEqual({ ...saved, callsign: 'Robin' });
+            expect(await storedAccount()).toEqual({ ...saved, callsign: 'Robin' });
         });
 
         it("the new name not kept here, and the tab closed instead: this browser opens its old name beside the node's new one, which the app then takes (App.name.test)", async () => {
@@ -795,7 +796,7 @@ describe('← Back on the photo step changes the name on the same account (card 
             render(<WelcomePage onComplete={vi.fn()} />);
             await submitInvite();
             await screen.findByText(/Choose your look/);
-            const saved = (await loadIdentity())!;
+            const saved = (await storedAccount())!;
             failTheSaveAfterTheUpdate(node);
             await backAndRename('Robin');
             expect(await screen.findByRole('alert')).toHaveTextContent("couldn't keep it");
@@ -803,7 +804,7 @@ describe('← Back on the photo step changes the name on the same account (card 
             // What the app opens with on the next load: this key with its old name here, and Robin on the node. App.tsx
             // takes the node's name then, and sends no register that would rename the member back (App.name.test).
             cleanup();
-            expect(await loadIdentity()).toEqual(saved);
+            expect(await storedAccount()).toEqual(saved);
             expect(node.state.members.get(saved.publicKey)).toBe('Robin');
             expect(registers(node)).toHaveLength(0);
         });
@@ -831,7 +832,7 @@ describe('a join sent from another tab while the invite is at the node (#1171 de
         await submitInvite();
 
         expect(await screen.findByTestId('join-held')).toHaveTextContent('may still go through');
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(peekPending()).toMatchObject({ identity: { publicKey: other.publicKey }, sentAt: t0 });
 
         // That join can no longer land: back to the invite page, and the same key goes in.
@@ -842,7 +843,7 @@ describe('a join sent from another tab while the invite is at the node (#1171 de
         await screen.findByText(/Choose your look/);
         const [first, second] = node.redeems();
         expect(second.body.publicKey).toBe(first.body.publicKey);
-        expect((await loadIdentity())?.publicKey).toBe(first.body.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(first.body.publicKey);
         // The other tab's key: only the node's word or the member lets it go.
         expect(peekPending()).toMatchObject({ identity: { publicKey: other.publicKey }, sentAt: t0 });
         expect(onComplete).not.toHaveBeenCalled();
@@ -910,13 +911,13 @@ describe('a key sent with an invite survives a reload (deciding pass 4111943146)
         render(<WelcomePage onComplete={vi.fn()} />);
         await sendAndLoseTheAnswer();
         const [redeem] = node.redeems();
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(peekInviteSent()?.identity.publicKey).toBe(redeem.body.publicKey);
 
         reopen();
         await screen.findByText(/Choose your look/);
         expect(node.probes()).toEqual([redeem.body.publicKey]);
-        const saved = await loadIdentity();
+        const saved = await storedAccount();
         expect(saved).toMatchObject({ publicKey: redeem.body.publicKey, callsign: 'Rowan' });
         expect(saved!.mnemonic).toHaveLength(12);
         expect(peekInviteSent()).toBeUndefined();
@@ -941,7 +942,7 @@ describe('a key sent with an invite survives a reload (deciding pass 4111943146)
         await submitInvite();
         expect(await screen.findByText('Invalid invite code')).toBeInTheDocument();
         await waitFor(() => expect(screen.getByTestId('name-step-join')).not.toBeDisabled());
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(peekInviteSent()).toBeUndefined();
         // The 400 alone didn't let the key go: the node was asked once, signed by the key, and said not a member (4112075324).
         const probes = () => node.calls.filter((c) => c.path.startsWith('/api/community/membership/'));
@@ -953,7 +954,7 @@ describe('a key sent with an invite survives a reload (deciding pass 4111943146)
         expect(screen.queryByRole('heading', { name: 'Finish joining' })).toBeNull();
         // Nothing kept, so the reload asks the node nothing.
         expect(probes()).toHaveLength(1);
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
     });
 
     it('the node unreachable at the reload: the key is kept and "Finish joining" is shown, never "already used"; a Retry once it answers completes', async () => {
@@ -969,7 +970,7 @@ describe('a key sent with an invite survives a reload (deciding pass 4111943146)
         expect(screen.getByTestId('invite-sent-unreachable')).toHaveTextContent('Rowan');
         expect(screen.queryByText(/already been used/)).toBeNull();
         expect(screen.queryByTestId('front-door')).toBeNull();
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(peekInviteSent()?.identity.publicKey).toBe(key);
 
         // Still no answer: said so, and the key stays.
@@ -980,7 +981,7 @@ describe('a key sent with an invite survives a reload (deciding pass 4111943146)
         node.state.down = false;
         fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
         await screen.findByText(/Choose your look/);
-        expect((await loadIdentity())?.publicKey).toBe(key);
+        expect((await storedAccount())?.publicKey).toBe(key);
         expect(peekInviteSent()).toBeUndefined();
         expect(node.redeems()).toHaveLength(1);
     });
@@ -1000,12 +1001,12 @@ describe('a key sent with an invite survives a reload (deciding pass 4111943146)
         reopen();
         expect(await screen.findByRole('heading', { name: 'Finish joining' })).toBeInTheDocument();
         expect(screen.getByTestId('invite-sent-unreachable')).toHaveTextContent("The community has you as Rowan, but this browser couldn't save the account.");
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(peekInviteSent()?.identity.publicKey).toBe(key);
 
         fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
         await screen.findByText(/Choose your look/);
-        expect((await loadIdentity())?.publicKey).toBe(key);
+        expect((await storedAccount())?.publicKey).toBe(key);
         expect(peekInviteSent()).toBeUndefined();
     });
 
@@ -1019,7 +1020,7 @@ describe('a key sent with an invite survives a reload (deciding pass 4111943146)
         const [redeem] = node.redeems();
         const kept = peekInviteSent();
         expect(kept?.identity.publicKey).toBe(redeem.body.publicKey);
-        expect((await loadIdentity())?.publicKey).toBe(other.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(other.publicKey);
         const sent = screen.getByTestId('welcome-held-sent');
         expect(sent).toHaveTextContent('The community took Rowan too');
         expect(sent).toHaveTextContent('This browser keeps Bea');
@@ -1051,7 +1052,7 @@ describe('a key sent with an invite survives a reload (deciding pass 4111943146)
         tryAgain();
         await screen.findByText(/Choose your look/);
         expect(node.redeems().map((r) => r.body.publicKey)).toEqual([key, key]);
-        expect((await loadIdentity())?.publicKey).toBe(key);
+        expect((await storedAccount())?.publicKey).toBe(key);
         expect(peekInviteSent()).toBeUndefined();
     });
 
@@ -1069,7 +1070,7 @@ describe('a key sent with an invite survives a reload (deciding pass 4111943146)
         await screen.findByText(/Choose your look/);
         expect(node.redeems()).toHaveLength(0);
         expect(node.probes()).toEqual([theirs.publicKey]);
-        expect(await loadIdentity()).toMatchObject({ publicKey: theirs.publicKey, callsign: 'Bea' });
+        expect(await storedAccount()).toMatchObject({ publicKey: theirs.publicKey, callsign: 'Bea' });
         expect(peekInviteSent()).toBeUndefined();
     });
 
@@ -1086,7 +1087,7 @@ describe('a key sent with an invite survives a reload (deciding pass 4111943146)
         await frontDoor();
         await waitFor(() => expect(peekInviteSent()).toBeUndefined());
         expect(node.probes()).toEqual([key]);
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
     });
 });
 
@@ -1147,7 +1148,7 @@ describe("a redeem's 400 lets the kept key go only once the node says it is not 
         // Asked once, signed by the key it names.
         expect(node.probes()).toHaveLength(1);
         expect(node.probes()[0].headers['X-Public-Key']).toBe(redeem.body.publicKey);
-        const saved = await loadIdentity();
+        const saved = await storedAccount();
         expect(saved).toMatchObject({ publicKey: redeem.body.publicKey, callsign: 'Rowan' });
         expect(saved!.mnemonic).toHaveLength(12);
         expect(peekInviteSent()).toBeUndefined();
@@ -1164,7 +1165,7 @@ describe("a redeem's 400 lets the kept key go only once the node says it is not 
         expect(await screen.findByText('Malformed or broken offline ticket payload')).toBeInTheDocument();
         await waitFor(() => expect(screen.getByTestId('name-step-join')).not.toBeDisabled());
         const [redeem] = node.redeems();
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(peekInviteSent()?.identity.publicKey).toBe(redeem.body.publicKey);
 
         // The tab is reloaded (or closed, or discarded), and the node answers now.
@@ -1172,7 +1173,7 @@ describe("a redeem's 400 lets the kept key go only once the node says it is not 
         cleanup();
         render(<WelcomePage onComplete={vi.fn()} />);
         await screen.findByText(/Choose your look/);
-        const saved = await loadIdentity();
+        const saved = await storedAccount();
         expect(saved).toMatchObject({ publicKey: redeem.body.publicKey, callsign: 'Rowan' });
         expect(saved!.mnemonic).toHaveLength(12);
         expect(peekInviteSent()).toBeUndefined();
@@ -1191,7 +1192,7 @@ describe("a redeem's 400 lets the kept key go only once the node says it is not 
         expect(await screen.findByText('This offline ticket has expired (maximum 30 days issuance)')).toBeInTheDocument();
         await waitFor(() => expect(peekInviteSent()).toBeUndefined());
         expect(node.calls.filter((c) => c.path.startsWith('/api/community/membership/'))).toHaveLength(1);
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
     });
 });
 
@@ -1222,7 +1223,7 @@ describe('an offline ticket gets past the pre-flight (4112846555)', () => {
         const redeems = node.calls.filter((c) => c.path === '/api/invite/redeem-offline');
         expect(redeems.map((c) => c.body.ticketB64)).toEqual([TICKET.slice(3)]);
         expect(screen.queryByText(/wasn't recognised/)).toBeNull();
-        expect(await loadIdentity()).toMatchObject({ publicKey: redeems[0].body.publicKey, callsign: 'Rowan' });
+        expect(await storedAccount()).toMatchObject({ publicKey: redeems[0].body.publicKey, callsign: 'Rowan' });
     });
 });
 
@@ -1244,7 +1245,7 @@ describe('the open door comes after a kept invite key (4112075367)', () => {
         expect(screen.queryByTestId('join-screen-lobby')).toBeNull();
         expect(screen.queryByTestId('join-start')).toBeNull();
         expect(peekPending()).toBeUndefined();
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(peekInviteSent()?.identity.publicKey).toBe(kept.publicKey);
         expect(node.calls.filter((c) => c.path.startsWith('/api/join'))).toHaveLength(0);
     });
@@ -1271,7 +1272,7 @@ describe('the open door comes after a kept invite key (4112075367)', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
         await screen.findByTestId('join-screen-lobby');
         expect(peekInviteSent()).toBeUndefined();
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
     });
 
     it('the open door, with a kept invite key the node has as a member: it is saved, and its photo and 12 words follow', async () => {
@@ -1281,7 +1282,7 @@ describe('the open door comes after a kept invite key (4112075367)', () => {
         render(<WelcomePage onComplete={vi.fn()} />);
 
         await screen.findByText(/Choose your look/);
-        expect(await loadIdentity()).toMatchObject({ publicKey: kept.publicKey, callsign: 'Rowan' });
+        expect(await storedAccount()).toMatchObject({ publicKey: kept.publicKey, callsign: 'Rowan' });
         expect(peekInviteSent()).toBeUndefined();
         expect(peekPending()).toBeUndefined();
         await expectWordsOf(kept);
@@ -1332,7 +1333,7 @@ describe('a sent door join that can no longer land, beside a kept invite key, on
         await screen.findByText(/Choose your look/);
         expect(n.probes()).toContain(doorKey.publicKey);
         expect(n.probes()).toContain(inviteKey.publicKey);
-        expect(await loadIdentity()).toMatchObject({ publicKey: inviteKey.publicKey, callsign: 'Rowan' });
+        expect(await storedAccount()).toMatchObject({ publicKey: inviteKey.publicKey, callsign: 'Rowan' });
         expect(peekInviteSent()).toBeUndefined();
         // The door join's key: only the node's word or the member lets it go.
         expect(peekPending()).toMatchObject({ identity: { publicKey: doorKey.publicKey }, sentAt: expect.any(Number) });
@@ -1368,7 +1369,7 @@ describe('a sent door join that can no longer land, beside a kept invite key, on
         expect(n.joins()[0].headers['X-Public-Key']).toBe(doorKey.publicKey);
         expect(screen.queryByText(/An invite sent from this browser is still being checked/)).toBeNull();
         await screen.findByText(/Choose your look/);
-        expect((await loadIdentity())?.publicKey).toBe(doorKey.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(doorKey.publicKey);
     });
 });
 

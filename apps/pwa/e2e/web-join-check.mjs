@@ -663,9 +663,11 @@ const SCENARIOS = [
             if ((await pendingKey(page)) !== null) throw new Failure('the pending join was left behind');
             // Settings says the sign-in is connected (G11-c), read from the node.
             await page.getByRole('button', { name: 'Settings' }).filter({ visible: true }).first().click();
-            const line = await page.getByTestId('signin-recovery').innerText({ timeout: 20_000 });
-            if (!/Sign-in recovery: connected \(Google\)/.test(line)) throw new Failure(`Settings says "${line.replace(/\s+/g, ' ')}"`);
-            await noSideScroll(page, 'Settings');
+            await page.getByTestId('settings-way-back').click({ timeout: 20_000 });
+            await page.getByTestId('way-back-sign-in').getByText('Connected', { exact: false }).first().waitFor({ timeout: 20_000 });
+            const line = (await page.getByTestId('way-back-sign-in').innerText()).replace(/\s+/g, ' ');
+            if (!/A sign-in ✓ Connected/.test(line) || !/Signing in with Google/.test(line)) throw new Failure(`Settings says "${line}"`);
+            await noSideScroll(page, 'Settings, Your way back in');
             await shot(page, view, 'settings');
         },
         join: joinOk(),

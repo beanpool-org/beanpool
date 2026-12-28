@@ -8,7 +8,6 @@ import { WebJoin, runStep, type JoinedResult } from './WebJoin';
 import {
     completePendingJoin,
     generateIdentity,
-    loadIdentity,
     loadPendingJoin,
     markInviteSent,
     savePendingJoin,
@@ -16,6 +15,7 @@ import {
     type BeanPoolIdentity,
     type PendingJoin,
 } from '../lib/identity';
+import { storedAccount } from '../lib/stored-account.test-support';
 import { readAuthReturn, resetCapturedAuthReturn } from '../lib/web-join';
 import { memoryIndexedDB, type MemoryIndexedDB } from '../lib/memory-indexeddb';
 import { openSeedFromSso } from '@beanpool/core';
@@ -127,7 +127,7 @@ describe('screens 0 to 3: from the lobby to leaving for the provider', () => {
         const nonceCall = node.calls.find((c) => c.path === '/api/join/sso-nonce')!;
         const pending = (await loadPendingJoin())!;
         expect(nonceCall.headers['X-Public-Key']).toBe(pending.identity.publicKey);
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
 
         fireEvent.click(screen.getByTestId('join-provider-google'));
         await waitFor(() => expect(navigate).toHaveBeenCalledTimes(1));
@@ -141,7 +141,7 @@ describe('screens 0 to 3: from the lobby to leaving for the provider', () => {
         expect(left).toMatchObject({ provider: 'google', nonce: NONCE, restored: false });
         expect(left.identity.callsign).toBe('Bea');
         expect(left.identity.mnemonic).toHaveLength(12);
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
     });
 
     it('Apple and Facebook go to their own pages with the same nonce', async () => {
@@ -265,7 +265,7 @@ describe('screen 4: the return, and each door answer → its screen', () => {
         const result = onJoined.mock.calls[0][0];
         expect(result).toMatchObject({ requestedCallsign: 'Alice', restored: false, recovery: null });
         expect(result.identity).toMatchObject({ publicKey: identity.publicKey, callsign: 'Alice2' });
-        expect(await loadIdentity()).toMatchObject({ publicKey: identity.publicKey, callsign: 'Alice2', mnemonic: identity.mnemonic });
+        expect(await storedAccount()).toMatchObject({ publicKey: identity.publicKey, callsign: 'Alice2', mnemonic: identity.mnemonic });
         expect(await loadPendingJoin()).toBeNull();
         // One join, signed by the pending key, carrying the token and the nonce the page sent it with, and (G11-c) the
         // key sealed to the same sign-in as its way back.
@@ -282,7 +282,7 @@ describe('screen 4: the return, and each door answer → its screen', () => {
         const { onJoined } = renderJoin({ authReturn: googleReturn() });
         expect(await screen.findByTestId('join-notice')).toHaveTextContent("You're in, but this browser couldn't save your account.");
         expect(onJoined).not.toHaveBeenCalled();
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect((await loadPendingJoin())?.identity.publicKey).toBe(identity.publicKey);
     });
 
@@ -291,7 +291,7 @@ describe('screen 4: the return, and each door answer → its screen', () => {
         stubNode({ '/api/join': () => json(409, { code: 'already_member', error: 'This key is already a member of this community.' }) });
         const { onJoined } = renderJoin({ authReturn: googleReturn() });
         await waitFor(() => expect(onJoined).toHaveBeenCalledTimes(1));
-        expect((await loadIdentity())?.publicKey).toBe(identity.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(identity.publicKey);
     });
 
     it('409 already_joined: the restore buttons, and the new key is thrown away', async () => {
@@ -309,7 +309,7 @@ describe('screen 4: the return, and each door answer → its screen', () => {
         expect(onRestore).toHaveBeenCalledWith('phone');
         expect(onJoined).not.toHaveBeenCalled();
         expect(await loadPendingJoin()).toBeNull();
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
     });
 
     it('401 sign_in: one automatic retry with a fresh nonce, back to the same provider', async () => {
@@ -354,7 +354,7 @@ describe('screen 4: the return, and each door answer → its screen', () => {
         const kept = (await loadPendingJoin())!;
         expect(kept.identity.publicKey).toBe(identity.publicKey);
         expect(kept.expiresAt).toBeGreaterThanOrEqual(before + 59 * 60 * 1000);
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
     });
 
     it("503: the node's text, and Try again sends the same sign-in (the node did not spend it)", async () => {
@@ -383,7 +383,7 @@ describe('screen 4: the return, and each door answer → its screen', () => {
         });
         const { onJoined } = renderJoin({ authReturn: googleReturn() });
         await waitFor(() => expect(onJoined).toHaveBeenCalledTimes(1));
-        expect((await loadIdentity())?.callsign).toBe('Alice7');
+        expect((await storedAccount())?.callsign).toBe('Alice7');
     });
 
     it('no answer and not a member: never a false success, and Try again is offered', async () => {
@@ -397,7 +397,7 @@ describe('screen 4: the return, and each door answer → its screen', () => {
         await waitFor(() => expect(screen.getByTestId('join-unknown')).toHaveTextContent("We can't tell if that worked, and you're not in yet."));
         expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
         expect(onJoined).not.toHaveBeenCalled();
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
     });
 
     it('404: the door is shut, said plainly on the lobby', async () => {
@@ -501,7 +501,7 @@ describe('a reload, and a key restored here', () => {
         const { onJoined } = renderJoin({ restored: { ...identity, callsign: 'Phoebe' } });
         await waitFor(() => expect(onJoined).toHaveBeenCalledTimes(1));
         expect(onJoined.mock.calls[0][0]).toMatchObject({ restored: true });
-        expect((await loadIdentity())?.publicKey).toBe(identity.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(identity.publicKey);
     });
 });
 
@@ -541,7 +541,7 @@ describe('a join that went out is never dropped until the node says its key is n
             requestedCallsign: null,
             identity: { publicKey: identity.publicKey, callsign: 'Alice', mnemonic: identity.mnemonic },
         });
-        expect(await loadIdentity()).toMatchObject({ publicKey: identity.publicKey, mnemonic: identity.mnemonic });
+        expect(await storedAccount()).toMatchObject({ publicKey: identity.publicKey, mnemonic: identity.mnemonic });
         expect(peekPending()).toBeUndefined();
         expect(node.calls.find((c) => c.path.startsWith('/api/community/membership/'))?.headers['X-Public-Key']).toBe(identity.publicKey);
         expect(node.joins()).toHaveLength(0);
@@ -568,13 +568,13 @@ describe('a join that went out is never dropped until the node says its key is n
         const { onJoined } = renderJoin();
         await waitFor(() => expect(screen.getByTestId('join-checking')).toHaveTextContent("We can't tell yet whether you joined as Alice. Your account is kept on this device."));
         expect(onJoined).not.toHaveBeenCalled();
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(peekPending()).toMatchObject({ identity: { publicKey: identity.publicKey, mnemonic: identity.mnemonic }, sentAt: t0 });
 
         reachable = true;
         fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
         await waitFor(() => expect(onJoined).toHaveBeenCalledTimes(1));
-        expect((await loadIdentity())?.publicKey).toBe(identity.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(identity.publicKey);
     });
 
     it('an answer the page cannot read (a Wi-Fi login page, a body without isMember) keeps it too', async () => {
@@ -670,7 +670,7 @@ describe('a join that went out is never dropped until the node says its key is n
         fireEvent.click(await screen.findByRole('button', { name: '← Back' }));
         await waitFor(() => expect(onJoined).toHaveBeenCalledTimes(1));
         expect(onJoined.mock.calls[0][0]).toMatchObject({ restored: false, identity: { publicKey: identity.publicKey } });
-        expect((await loadIdentity())?.publicKey).toBe(identity.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(identity.publicKey);
     });
 
     it('the pending join is marked sent before the join goes, and stays marked once the answer is lost', async () => {
@@ -711,7 +711,7 @@ describe('a join that went out is never dropped until the node says its key is n
         stubNode({ '/api/community/membership/': () => json(200, { isMember: true, callsign: 'Alice' }) });
         const { onJoined } = renderJoin();
         await waitFor(() => expect(onJoined).toHaveBeenCalledTimes(1));
-        expect(await loadIdentity()).toMatchObject({ publicKey: identity.publicKey, mnemonic: identity.mnemonic });
+        expect(await storedAccount()).toMatchObject({ publicKey: identity.publicKey, mnemonic: identity.mnemonic });
         expect(peekPending()).toBeUndefined();
     });
 
@@ -821,7 +821,7 @@ describe('one browser, one account: a join in a second tab never replaces the ac
         await startJoiningAs('Bea');
         expect(await screen.findByTestId('join-taken')).toHaveTextContent('Alice');
         expect(screen.getByTestId('join-screen-taken')).toHaveTextContent('Nothing was sent from this page');
-        expect(await loadIdentity()).toMatchObject({ publicKey: identity.publicKey, mnemonic: identity.mnemonic });
+        expect(await storedAccount()).toMatchObject({ publicKey: identity.publicKey, mnemonic: identity.mnemonic });
         expect(peekPending()).toBeUndefined();
         expect(node.joins()).toHaveLength(0);
         expect(onJoined).not.toHaveBeenCalled();
@@ -846,7 +846,7 @@ describe('one browser, one account: a join in a second tab never replaces the ac
         expect(screen.getByTestId('join-screen-taken')).toHaveTextContent('Nothing was sent from this page');
         expect(navigate).not.toHaveBeenCalled();
         expect(node.joins()).toHaveLength(0);
-        expect((await loadIdentity())?.publicKey).toBe(identity.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(identity.publicKey);
         expect(peekPending()).toBeUndefined();
         expect(onJoined).not.toHaveBeenCalled();
     });
@@ -867,7 +867,7 @@ describe('one browser, one account: a join in a second tab never replaces the ac
 
         // Once the page has acted on the node's yes, one way or the other: this browser's account is still tab A's.
         await waitFor(() => expect(onJoined.mock.calls.length + screen.queryAllByTestId('join-screen-taken').length).toBeGreaterThan(0));
-        expect(await loadIdentity()).toMatchObject({ publicKey: identity.publicKey, mnemonic: identity.mnemonic });
+        expect(await storedAccount()).toMatchObject({ publicKey: identity.publicKey, mnemonic: identity.mnemonic });
         await screen.findByTestId('join-screen-taken');
         // Bea's key, a member now, is kept here marked sent: nothing lets it go but the node or the member.
         expect(bea!.identity.publicKey).not.toBe(identity.publicKey);
@@ -896,7 +896,7 @@ describe('one browser, one account: a join in a second tab never replaces the ac
         expect(await screen.findByTestId('join-taken')).toHaveTextContent('Alice');
         expect(screen.getByTestId('join-screen-taken')).toHaveTextContent('Nothing was sent from this page');
         expect(peekPending()).toBeUndefined();
-        expect((await loadIdentity())?.publicKey).toBe(identity.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(identity.publicKey);
         expect(node.calls).toHaveLength(0);
     });
 
@@ -908,7 +908,7 @@ describe('one browser, one account: a join in a second tab never replaces the ac
         renderJoin({ authReturn: googleReturn() });
         expect(await screen.findByTestId('join-taken')).toHaveTextContent('Alice');
         expect(node.joins()).toHaveLength(0);
-        expect((await loadIdentity())?.publicKey).toBe(identity.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(identity.publicKey);
         expect(peekPending()).toBeUndefined();
     });
 });
@@ -925,7 +925,7 @@ describe('a key an invite went with, kept here unsettled (4112075367): no door j
         expect(await screen.findByTestId('join-notice')).toHaveTextContent('An invite sent from this browser is still being checked');
         expect(node.joins()).toHaveLength(0);
         expect(onJoined).not.toHaveBeenCalled();
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         const kept = await loadPendingJoin();
         expect(kept?.identity.publicKey).toBe(identity.publicKey);
         expect(kept?.sentAt).toBeUndefined();

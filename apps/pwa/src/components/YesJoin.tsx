@@ -12,7 +12,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { t } from '@beanpool/core';
-import type { BeanPoolIdentity } from '../lib/identity';
+import { getMnemonic, type BeanPoolIdentity } from '../lib/identity';
 import { forgetKnock, type RememberedKnock } from '../lib/knock';
 import { handoffUrl, holderPhoto, newHandoffNonce, runHandoff, type HandoffRun } from '../lib/handoff';
 import { keptLinkedPostAt, takeKeptLinkedPost } from '../lib/visitor-lobby';
@@ -62,16 +62,20 @@ export function YesJoin({ knock, name, identity, testId, onTapped, onJoined, rea
             nonce,
             listenOn: window,
             readyMs,
-            // Read at the answer, not before: the name the request sent (the one its members saw), else this account's.
-            account: async () => ({
-                account: {
-                    publicKey: identity.publicKey,
-                    privateKey: identity.privateKey,
-                    ...(identity.mnemonic?.length ? { mnemonic: [...identity.mnemonic] } : {}),
-                    callsign: typeof knock.callsign === 'string' && knock.callsign.trim() ? knock.callsign : identity.callsign,
-                },
-                photo: await holderPhoto(identity.publicKey),
-            }),
+            // Read at the answer, not before, the 12 words too: the name the request sent (the one its members saw), else this
+            // account's. Words that can't be read end it (the fallback card), never an account handed over without them.
+            account: async () => {
+                const [words, photo] = await Promise.all([getMnemonic(identity), holderPhoto(identity.publicKey)]);
+                return {
+                    account: {
+                        publicKey: identity.publicKey,
+                        privateKey: identity.privateKey,
+                        ...(words ? { mnemonic: [...words] } : {}),
+                        callsign: typeof knock.callsign === 'string' && knock.callsign.trim() ? knock.callsign : identity.callsign,
+                    },
+                    photo,
+                };
+            },
             // No answer from the page yet: the fallback card, while a late answer from that page is still taken.
             onLate: () => setState('fallback'),
             onSent: () => setState('running'),
@@ -121,7 +125,7 @@ export function YesJoin({ knock, name, identity, testId, onTapped, onJoined, rea
                     <p dir="auto" role="alert" className={NOTE}>{t("Couldn't open {name}'s page here. Allow pop-ups for this site and try again.", { name })}</p>
                     {/* Slice Y0's two routes, in its words: the 12 words at the community's page, or the phone. */}
                     <p dir="auto" className={NOTE}>
-                        {t('To join, open its page in this browser, tap Already a member and restore with your 12 words, then Join. Your 12 words are under Settings → Show my 12 words.')}
+                        {t('To join, open its page in this browser, tap Already a member and restore with your 12 words, then Join. Your 12 words are under Settings → Your way back in.')}
                     </p>
                     <div className="mt-2">
                         <a href={`${knock.url}/app?door=signin`} target="_blank" rel="noopener noreferrer" className={SECONDARY} data-testid={id('open')}>

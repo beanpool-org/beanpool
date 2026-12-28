@@ -1,10 +1,9 @@
 /**
  * Settings → "My key code" on the web (DESIGN-dm-key-signal-model §5, slice S3): the phone's card from Settings → Account
- * Protection, with its words unchanged (§4), at the head of the web's account-protection rows (before View Recovery Phrase
- * and the ways back). The digits are this browser's own key's code, the same as the phone's for that key, and showing
+ * Protection, with its words unchanged (§4), behind a row of its own after Your way back in (slice AS5). The digits are this browser's own key's code, the same as the phone's for that key, and showing
  * the card stores nothing.
  */
-import { render, screen, within, cleanup } from '@testing-library/react';
+import { fireEvent, render, screen, within, cleanup } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import path from 'node:path';
 import { SettingsPage } from './SettingsPage';
@@ -47,9 +46,18 @@ afterEach(() => {
 });
 
 describe('Settings → My key code (web)', () => {
-    it("shows this browser's own key code, the phone's digits for that key, with the phone's words, before View Recovery Phrase", async () => {
+    it("shows this browser's own key code, the phone's digits for that key, with the phone's words, behind a row of its own after Your way back in", async () => {
         const phone = await phoneHelper();
         render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+        // In ACCOUNT & IDENTITY, after the one row for the ways back; the code itself is not on the menu.
+        const section = screen.getByText('ACCOUNT & IDENTITY');
+        const wayBack = screen.getByTestId('settings-way-back');
+        const row = screen.getByTestId('settings-my-key-code');
+        expect(row).toHaveAccessibleName(/^My key code/);
+        expect(section.compareDocumentPosition(wayBack) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(wayBack.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(screen.queryByTestId('my-key-code')).toBeNull();
+        fireEvent.click(row);
         const card = await screen.findByTestId('my-key-code');
         expect(within(card).getByRole('heading', { name: 'My key code' })).toBeInTheDocument();
         const digits = within(card).getByTestId('my-key-code-digits');
@@ -59,12 +67,10 @@ describe('Settings → My key code (web)', () => {
         expect(within(card).getByText(`My key code: ${phone.keyCodeSpoken(phone.keyCodeOf(KEY)!)}`)).toHaveClass('sr-only');
         expect(within(card).getByText(BODY)).toBeInTheDocument();
         expect(card.textContent).not.toMatch(/verif/i);
-
-        // In ACCOUNT & IDENTITY, at the head of the account-protection rows.
-        const section = screen.getByText('ACCOUNT & IDENTITY');
-        const recovery = screen.getByText('View Recovery Phrase');
-        expect(section.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-        expect(card.compareDocumentPosition(recovery) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        // Its own screen, and back to the menu.
+        expect(screen.queryByText('ACCOUNT & IDENTITY')).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: '← Back to Settings' }));
+        expect(await screen.findByText('ACCOUNT & IDENTITY')).toBeInTheDocument();
     });
 
     it('the card writes nothing to localStorage, sessionStorage or IndexedDB', async () => {

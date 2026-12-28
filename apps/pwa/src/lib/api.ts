@@ -3946,17 +3946,26 @@ export async function stopEveryRecoveryCollection(): Promise<number> {
     throw new Error('The node did not say how many recovery sessions are still live');
 }
 
+/** The 403s that say the key has no account at this community (the phone's NO_ACCOUNT_THERE, utils/vault-move.ts). */
+const NO_ACCOUNT_THERE: ReadonlySet<unknown> = new Set(['account_closed', 'key_invalidated', 'not_a_member']);
+/** Whether a failed request is the community's own answer that this key has no account there: nothing there brings it back. */
+export function noAccountThere(error: unknown): boolean {
+    const said = error as { status?: unknown; code?: unknown } | null;
+    return said?.status === 403 && NO_ACCOUNT_THERE.has(said.code);
+}
+
 /**
  * The sign-ins that bring this account back, as the node holds them (`enrolledSso` of `POST /api/recovery/shares/status`,
  * signed): the one a browser joined the global community with (G11-c), and any a phone connected. An empty list is
- * "none"; null is "could not ask" (no answer, an older node, a body without the list), which says nothing either way.
+ * "none", as is the node saying the key has no account there; null is "could not ask" (no answer, any other refusal, a body
+ * without the list), which says nothing either way. Read by lib/way-back-answer.ts alone.
  */
 export async function getSignInRecovery(): Promise<string[] | null> {
     try {
         const res = await request<{ enrolledSso?: unknown }>('POST', '/api/recovery/shares/status', {});
         return Array.isArray(res?.enrolledSso) ? res.enrolledSso.filter((p): p is string => typeof p === 'string') : null;
-    } catch {
-        return null;
+    } catch (e) {
+        return noAccountThere(e) ? [] : null;
     }
 }
 

@@ -13,7 +13,8 @@ import { signedRequestBytes, signedRequestText } from '@beanpool/core';
 import { DeleteRunDialog } from '../components/DeleteRunDialog';
 import type { WebDeletePlan } from './delete-here';
 import { askToDelete, resetDeleteRunForTest, resumeDelete } from './delete-run';
-import { generateIdentity, importIdentity, loadIdentity, loadPendingJoin, savePendingJoin, wipeIdentity, type BeanPoolIdentity } from './identity';
+import { generateIdentity, importIdentity, loadPendingJoin, savePendingJoin, wipeIdentity, type BeanPoolIdentity } from './identity';
+import { storedAccount } from './stored-account.test-support';
 import { memoryIndexedDB } from './memory-indexeddb';
 import { hearNodeVersionForTests, resetNodeVersionGateForTests } from './node-version-gate';
 
@@ -104,7 +105,7 @@ async function anotherTabMakesIt(stored: Stored) {
 /** This browser holds what the other tab left, to the last word, and its settings and push are as they were. */
 async function expectNothingGone(stored: Stored, plan: WebDeletePlan) {
     const who = { same: kim, another: lee, none: null }[stored];
-    expect(await loadIdentity()).toEqual(who);
+    expect(await storedAccount()).toEqual(who);
     if (stored === 'none') expect((await loadPendingJoin())?.identity).toEqual(mia);
     expect(localStorage.getItem('beanpool-theme-mode')).toBe('dark');
     expect(localStorage.getItem('bp_node_url')).toBe(plan.kind === 'this-one' ? RIVERSIDE : null);
@@ -113,7 +114,7 @@ async function expectNothingGone(stored: Stored, plan: WebDeletePlan) {
 }
 /** What Kim's panel said would go, went. */
 async function expectKimsGone(plan: WebDeletePlan) {
-    expect(await loadIdentity()).toEqual(plan.kind === 'last' ? null : kim);
+    expect(await storedAccount()).toEqual(plan.kind === 'last' ? null : kim);
     expect(localStorage.getItem('beanpool-theme-mode')).toBe(plan.kind === 'last' ? null : 'dark');
     expect(localStorage.getItem('bp_node_url')).toBeNull();
     expect(unsubscribe).toHaveBeenCalledTimes(1);
@@ -193,7 +194,7 @@ const MOMENTS: Record<string, (plan: WebDeletePlan, now: Stored) => Promise<void
         resetDeleteRunForTest();
         render(<DeleteRunDialog />);
         // As App does: whoever's account the page loads with.
-        const loaded = await loadIdentity();
+        const loaded = await storedAccount();
         await act(async () => { if (loaded) resumeDelete(loaded); });
     },
 };

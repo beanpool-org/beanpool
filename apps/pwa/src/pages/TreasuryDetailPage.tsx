@@ -1,4 +1,5 @@
-import { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
+import { useState, useEffect, useCallback, useRef, Suspense } from 'react';
+import { lazyPage } from '../lib/lazy-page';
 import {
     getTreasury, getBalance, treasurySweep,
     treasuryApprove, treasuryReject, treasuryComplete,
@@ -46,7 +47,7 @@ import { TagPicker } from '../components/TagPicker';
 import { isUserBlocked, onBlocklistUpdated } from '../lib/blocklist';
 import { MemberSheet, type MemberSheetKind } from '../components/MemberSheet';
 import { EnterpriseDecisions } from '../components/EnterpriseDecisions';
-const EnterpriseLocationPicker = lazy(() => import('../components/EnterpriseLocationPicker').then(m => ({ default: m.EnterpriseLocationPicker })));
+const EnterpriseLocationPicker = lazyPage(() => import('../components/EnterpriseLocationPicker').then(m => ({ default: m.EnterpriseLocationPicker })), 'onClose');
 import { Sentence } from '../components/Sentence';
 import { sampleTreasuryDetail, sampleEnterpriseLedger, SampleHeader } from '../components/ShowcasePreviews';
 import {

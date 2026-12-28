@@ -3,6 +3,7 @@ import type { Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
 import fs from 'node:fs';
+import { preloadedScripts } from './src/lib/page-preloads';
 
 // The version the bundle displays when the node's /api/community/health is unreachable.
 // Order matters: the CI build arg wins, then the workspace root package.json (the single
@@ -91,6 +92,7 @@ export default defineConfig({
     build: {
         outDir: path.resolve(__dirname, '../server/public'),
         emptyOutDir: false,
+        modulePreload: { resolveDependencies: preloadedScripts },
         rollupOptions: { output: { manualChunks: wordsChunk, chunkFileNames: toolChunkFileName } },
     },
     test: {

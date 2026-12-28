@@ -7,7 +7,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { WelcomePage } from './WelcomePage';
-import { generateIdentity, importIdentity, loadIdentity, loadPendingJoin, seedViewedKey, type BeanPoolIdentity, type PendingJoin } from '../lib/identity';
+import { generateIdentity, importIdentity, loadPendingJoin, type BeanPoolIdentity, type PendingJoin } from '../lib/identity';
+import { storedAccount } from '../lib/stored-account.test-support';
 import { resetCapturedAuthReturn } from '../lib/web-join';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { WEB_REKEY_POLL_MS } from '../lib/web-rekey';
@@ -101,7 +102,7 @@ describe('An admin gave me a re-key code', () => {
         render(<WelcomePage onComplete={vi.fn()} />);
         fireEvent.click(await screen.findByRole('button', { name: 'Continue' }));
         expect(await screen.findByTestId('web-rekey-words')).toBeTruthy();
-        const saved = (await loadIdentity())!;
+        const saved = (await storedAccount())!;
         const said = () => calls.filter((c) => c.path === '/api/members/preferences');
         for (let i = 0; i < taps; i++) fireEvent.click(screen.getByRole('checkbox', { name: 'I’ve written my 12 words down' }));
         // The tick only ticks: nothing is said until Continue.
@@ -111,7 +112,8 @@ describe('An admin gave me a re-key code', () => {
         if (kept) await waitFor(() => expect(said()).toHaveLength(1));
         else await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
         expect(said().map((c) => [c.body, c.headers['X-Public-Key']])).toEqual(kept ? [[{ publicKey: saved.publicKey, preferences: { words_kept: true } }, saved.publicKey]] : []);
-        expect(localStorage.getItem(seedViewedKey(saved.publicKey))).toBe(kept ? 'true' : null);
+        // The account's word is the only note of it: none that the words were seen is kept in this browser.
+        expect(Object.keys(localStorage).filter((k) => /seed/i.test(k))).toEqual([]);
     });
 
     it('a new key is in the pending-join slot, marked sent, before the ask goes; the number shows; bound saves it', async () => {
@@ -139,12 +141,12 @@ describe('An admin gave me a re-key code', () => {
         expect(typeof atAsk!.sentAt).toBe('number');
         expect(ask.body).toMatchObject({ code: CODE, signedFor: 'localhost' });
         expect(ask.headers['X-Public-Key']).toBe(ask.body.newPublicKey);
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
 
         await act(async () => { await vi.advanceTimersByTimeAsync(WEB_REKEY_POLL_MS + 50); });
         expect(await screen.findByTestId('web-rekey-words')).toBeTruthy();
         expect(polls).toBeGreaterThanOrEqual(1);
-        const saved = (await loadIdentity())!;
+        const saved = (await storedAccount())!;
         expect(saved.publicKey).toBe(ask.body.newPublicKey);
         expect(saved.callsign).toBe('MiaMember');
         expect(saved.mnemonic?.length).toBe(12);
@@ -173,7 +175,7 @@ describe('An admin gave me a re-key code', () => {
         expect((await screen.findByTestId('web-rekey-number')).textContent).toBe('13');
         expect(calls.find((c) => c.path === '/api/member/re-enroll')!.body.newPublicKey).toBe(mine.publicKey);
         expect(await loadPendingJoin()).toBeNull();
-        expect((await loadIdentity())?.publicKey).toBe(mine.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(mine.publicKey);
     });
 
     it('a dead code: the node\'s one sentence, and the new key is let go', async () => {
@@ -185,6 +187,6 @@ describe('An admin gave me a re-key code', () => {
         fireEvent.click(await screen.findByRole('button', { name: 'Continue' }));
         expect(await screen.findByText('That code isn’t valid. Ask the admin for a new one.')).toBeTruthy();
         await waitFor(async () => expect(await loadPendingJoin()).toBeNull());
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
     });
 });

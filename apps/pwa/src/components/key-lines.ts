@@ -78,8 +78,8 @@ const FIXED: Readonly<Record<string, WordKey>> = {
     'These are the right words. Your community can see you checked them today.': word('These are the right words. Your community can see you checked them today.'),
     "These are the right words. We couldn't tell your community's server just now; check again later to record it.": word("These are the right words. We couldn't tell your community's server just now; check again later to record it."),
     "These aren't the words for this account.": word("These aren't the words for this account."),
-    "Can't find them? If this browser still has them, View Recovery Phrase (below) shows them.": word("Can't find them? If this browser still has them, View Recovery Phrase (below) shows them."),
-    "Can't find them? They aren't saved in this browser, so View Recovery Phrase can't show them.": word("Can't find them? They aren't saved in this browser, so View Recovery Phrase can't show them."),
+    "Can't find them? If this browser still has them, Your way back in (below) shows them.": word("Can't find them? If this browser still has them, Your way back in (below) shows them."),
+    "Can't find them? They aren't saved in this browser, so Your way back in can't show them.": word("Can't find them? They aren't saved in this browser, so Your way back in can't show them."),
     "Your 12 words aren't checked": word("Your 12 words aren't checked"),
     "If you lose this device you couldn't take over the server or open a backup.": word("If you lose this device you couldn't take over the server or open a backup."),
     'Time to check your 12 words': word('Time to check your 12 words'),
@@ -94,7 +94,7 @@ const FIXED: Readonly<Record<string, WordKey>> = {
     'Too many tries from this network. Please try again later.': word('Too many tries from this network. Please try again later.'),
     // lib/delete-here.ts: Settings' Delete my account, the key vault's copy.
     "If the phone app put a copy of your key in BeanPool's key vault, when you linked a sign-in there, deleting here doesn't remove it. Remove it in the phone app first: Settings → Your way back in → Where your account can be brought back from → Remove.": word("If the phone app put a copy of your key in BeanPool's key vault, when you linked a sign-in there, deleting here doesn't remove it. Remove it in the phone app first: Settings → Your way back in → Where your account can be brought back from → Remove."),
-    // lib/words-clipboard.ts: under Copy All Words.
+    // lib/words-clipboard.ts: under Copy.
     'If you stay on this screen, the copy clears from your clipboard after a minute. On an iPhone or iPad, in Safari or in Firefox, it clears at your first tap or key press after that minute. If you leave this screen or switch to another app or tab first, it stays: copy something else over it.': word('If you stay on this screen, the copy clears from your clipboard after a minute. On an iPhone or iPad, in Safari or in Firefox, it clears at your first tap or key press after that minute. If you leave this screen or switch to another app or tab first, it stays: copy something else over it.'),
 };
 

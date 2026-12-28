@@ -312,6 +312,8 @@ export default function SettingsScreen() {
     const [mode, setMode] = useState<SettingsMode>('menu');
     // A subpage opens at its top, and Back puts the list where the member left it (utils/subpage-at-top, sweep W31 = N13).
     const settingsScroll = useSubpageAtTop<KeyboardAwareScrollViewRef, SettingsMode>(mode, 'menu');
+    // Delete my account: what sits under its name box, button included, which the keyboard must not cover (measured, so it grows with the text size).
+    const [underDeleteName, setUnderDeleteName] = useState(0);
     // Where the list draws Holiday Mode, for the delete page's link to it.
     const holidayAt = React.useRef({ group: 0, row: 0 });
 
@@ -1941,7 +1943,7 @@ export default function SettingsScreen() {
             onScroll={settingsScroll.onScroll}
             style={styles.container}
             contentContainerStyle={[styles.content, { paddingBottom: 48 }]}
-            bottomOffset={16}
+            bottomOffset={mode === 'delete' ? underDeleteName + 8 : 16}
             refreshControl={
                 // Also inside the profile editor: the loader refreshes only the fields the member has not touched.
                 <RefreshControl
@@ -3238,6 +3240,7 @@ export default function SettingsScreen() {
                         onHoliday={() => { settingsScroll.landHomeAt(holidayAt.current.group + holidayAt.current.row - 80); setMode('menu'); }}
                         onDelete={() => void handleDeleteAccount()}
                         onBack={goBack}
+                        onRoomBelowName={setUnderDeleteName}
                     />
                 </View>
             )}
